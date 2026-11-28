@@ -20,6 +20,8 @@ const PHIM: Record<string, number> = {
   redis: 5,
   react: 4,
   typescript: 4,
+  'linux-bash': 4,
+  'github-actions': 4,
 };
 
 /** Lần dựng lại (đẩy đè R2) ⇒ tăng số để trình duyệt/CDN không giữ bản cũ. */

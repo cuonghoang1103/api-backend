@@ -16,6 +16,8 @@ const PHIM: Record<string, number> = {
   docker: 5,
   nodejs: 4,
   'spring-boot': 5,
+  git: 4,
+  redis: 5,
 };
 
 export interface PhimKhoa { src: string; poster: string; phut: number }

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/11/2026 — Ảnh AI (ve-ai) — 30 ảnh Dekiru báo "agy không tạo tệp" hai lượt liền
+- **Triệu chứng:** `ve-ai.mts --nhom dekiru` đẩy 18/48 rồi 0/30, mọi ảnh còn lại `✗ agy không tạo tệp`; luồng từ vựng cũng rụng dần.
+- **Nguyên nhân:** agy có hạn mức VẼ ẢNH riêng (khác hạn mức chữ); hết thì subagent báo `RESOURCE_EXHAUSTED (429) … reset after 4h37m` trong LỜI ĐÁP, còn `status` vẫn `SUCCESS` ⇒ `scripts/hinh/ve-ai.mts` chỉ bắt 429 ở nhánh ném lỗi nên coi như agy "quên" tạo tệp.
+- **Cách sửa:** đọc lời đáp, thấy `RESOURCE_EXHAUSTED|quota exceeded` ⇒ ném vào nhánh chờ giờ hồi sẵn có (commit 75af41f83).
+- **Ảnh hưởng:** không ảnh nào hỏng lên R2; chỉ phí lượt gọi. Ảnh Dekiru chậm ~4,5 giờ.
+- **Bài học:** công cụ AI có thể báo "thành công" mà nội dung là lỗi ⇒ luôn đọc lời đáp, không tin mỗi `status`.
+
 ### 29/11/2026 — Phim giới thiệu khoá — Flow chèn logo kênh TV/thương hiệu + màn hình sai phía + terminal toàn màn khó hiểu
 - **Triệu chứng:** cảnh Flow (Google) dựng cho phim giới thiệu có logo **VTV/VTVgo** ở góc trên phải (≈12/250 cảnh), chữ "Hanoi", túi giao hàng in **Grab**; user thấy màn hình điện thoại/máy tính vẫn hiện nội dung khi nhìn từ phía sau; terminal chiếm cả màn hình, người mới "nhìn mỗi dòng lệnh không hiểu".
 - **Nguyên nhân:** mô hình video tự "trang trí" theo dữ liệu học (đài VN, ứng dụng giao đồ), câu lệnh chưa ràng buộc vật lý; khuôn cũ dựng terminal trực tiếp (`ghep4.mjs` crop toàn khung).

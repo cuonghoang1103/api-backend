@@ -94,7 +94,7 @@ export const NGAY_1: NgayCauNen = {
     { w: 'busy', loai: 'adj', vi: 'bận', anh: 'ai-busy-worker', ex: 'We\'re busy now.', exVi: 'Bây giờ chúng tôi đang bận.' },
     { w: 'happy', loai: 'adj', vi: 'vui', anh: 'grinning-face', ex: 'She\'s happy today.', exVi: 'Hôm nay cô ấy vui.' },
     { w: 'cold', loai: 'adj', vi: 'lạnh', anh: 'cold-face', ex: 'It\'s cold outside.', exVi: 'Ngoài trời lạnh.' },
-    { w: 'new', loai: 'adj', vi: 'mới', anh: 'new-button', ex: 'It\'s a new phone.', exVi: 'Đó là một chiếc điện thoại mới.' },
+    { w: 'new', loai: 'adj', vi: 'mới', anh: 'sparkles', ex: 'It\'s a new phone.', exVi: 'Đó là một chiếc điện thoại mới.' },
     { w: 'old', loai: 'adj', vi: 'cũ; già', anh: 'ai-old-phone', ex: 'My laptop is old.', exVi: 'Laptop của tôi cũ rồi.' },
     { w: 'kind', loai: 'adj', vi: 'tốt bụng', anh: 'smiling-face-with-hearts', ex: 'Your mom is kind.', exVi: 'Mẹ bạn tốt bụng.' },
     { w: 'famous', loai: 'adj', vi: 'nổi tiếng', anh: 'star', ex: 'He\'s a famous singer.', exVi: 'Anh ấy là một ca sĩ nổi tiếng.' },

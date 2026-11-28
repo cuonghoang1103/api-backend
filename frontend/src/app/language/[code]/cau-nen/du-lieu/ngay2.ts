@@ -87,7 +87,7 @@ export const NGAY_2: NgayCauNen = {
     { w: 'laptop', loai: 'n', vi: 'máy tính xách tay', anh: 'laptop', ex: 'This laptop is very fast.', exVi: 'Cái laptop này rất nhanh.' },
     { w: 'phone', loai: 'n', vi: 'điện thoại', anh: 'mobile-phone', ex: 'Is that your phone?', exVi: 'Kia có phải điện thoại của bạn không?' },
     { w: 'bag', loai: 'n', vi: 'túi, cặp', anh: 'backpack', ex: 'My bag is heavy.', exVi: 'Cặp của tôi nặng.' },
-    { w: 'book', loai: 'n', vi: 'quyển sách', anh: 'blue-book', ex: 'These books are new.', exVi: 'Những quyển sách này mới.' },
+    { w: 'book', loai: 'n', vi: 'quyển sách', anh: 'books', ex: 'These books are new.', exVi: 'Những quyển sách này mới.' },
     { w: 'key', loai: 'n', vi: 'chìa khoá', anh: 'key', ex: 'Those are my keys.', exVi: 'Kia là chìa khoá của tôi.' },
     { w: 'wallet', loai: 'n', vi: 'cái ví', anh: 'purse', ex: 'Her wallet is red.', exVi: 'Ví của cô ấy màu đỏ.' },
     { w: 'chair', loai: 'n', vi: 'cái ghế', anh: 'chair', ex: 'This chair is comfortable.', exVi: 'Cái ghế này êm.' },

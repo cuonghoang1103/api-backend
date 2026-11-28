@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/11/2026 — Câu nền web/app — từ "new", "book" mãi không có ảnh dù ảnh đã lên R2
+- **Triệu chứng:** sau khi đẩy 20 ảnh Fluent còn thiếu (`len-r2.mts --thu`), `new` (Ngày 1) và `book` (Ngày 2) vẫn hiện ô trống/biểu tượng thay thế trên web và app; 18 ảnh còn lại hiện bình thường.
+- **Nguyên nhân:** trang câu nền đã GET `media.cuongthai.com/hoc/hinh/{new-button,blue-book}.webp` từ TRƯỚC khi ảnh có trên R2 ⇒ Cloudflare cache phản hồi **404** (`cf-cache-status: HIT`, `age` ~14 giờ) ⇒ đẩy lên R2 rồi CDN vẫn trả 404. Ảnh nào chưa ai mở thì 200 MISS bình thường.
+- **Cách sửa:** đổi sang ảnh Fluent cùng nghĩa đã có sẵn trên R2: `new-button` ⇒ `sparkles`, `blue-book` ⇒ `books` (`cau-nen/du-lieu/ngay1.ts`, `ngay2.ts`), xuất lại `content/ctlanguage/cau-nen/en.json`. Không có khoá Cloudflare trong `.env` để purge.
+- **Ảnh hưởng:** 2 từ thiếu ảnh trên web câu nền; app 1.0.5 (đọc `tu` từ API) không dính vì dùng tên mới.
+- **Bài học:** đúng bài học `os-10-1` (28/10): KHÔNG để trang web/app trỏ tới ảnh chưa đẩy lên R2 — CDN nhớ 404. Nội dung mới tham chiếu ảnh ⇒ đẩy ảnh TRƯỚC, deploy nội dung SAU; sau khi đẩy thì kiểm bằng GET + `cf-cache-status` (404 HIT ⇒ đổi tên hoặc purge trên dashboard Cloudflare). Ảnh `ai-*` của Dekiru đang vẽ dở cũng có nguy cơ y hệt.
+
 ### 29/11/2026 — Ảnh AI (ve-ai) — 30 ảnh Dekiru báo "agy không tạo tệp" hai lượt liền
 - **Triệu chứng:** `ve-ai.mts --nhom dekiru` đẩy 18/48 rồi 0/30, mọi ảnh còn lại `✗ agy không tạo tệp`; luồng từ vựng cũng rụng dần.
 - **Nguyên nhân:** agy có hạn mức VẼ ẢNH riêng (khác hạn mức chữ); hết thì subagent báo `RESOURCE_EXHAUSTED (429) … reset after 4h37m` trong LỜI ĐÁP, còn `status` vẫn `SUCCESS` ⇒ `scripts/hinh/ve-ai.mts` chỉ bắt 429 ở nhánh ném lỗi nên coi như agy "quên" tạo tệp.

@@ -13,6 +13,9 @@ const GOC_PHIM = 'https://media.cuongthai.com/hoc/veo/phim/';
 /** slug ⇒ thời lượng (phút, làm tròn) hiện trên nhãn. */
 const PHIM: Record<string, number> = {
   postgresql: 4,
+  docker: 5,
+  nodejs: 4,
+  'spring-boot': 5,
 };
 
 export interface PhimKhoa { src: string; poster: string; phut: number }

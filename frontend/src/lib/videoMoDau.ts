@@ -16,8 +16,10 @@ const PHIM: Record<string, number> = {
   docker: 5,
   nodejs: 4,
   'spring-boot': 5,
-  git: 4,
+  git: 5,
   redis: 5,
+  react: 4,
+  typescript: 4,
 };
 
 /** Lần dựng lại (đẩy đè R2) ⇒ tăng số để trình duyệt/CDN không giữ bản cũ. */
@@ -25,6 +27,9 @@ const BAN: Record<string, number> = {
   postgresql: 3,
   nodejs: 2,
   'spring-boot': 2,
+  git: 2,
+  redis: 2,
+  docker: 2,
 };
 
 export interface PhimKhoa { src: string; poster: string; phut: number }

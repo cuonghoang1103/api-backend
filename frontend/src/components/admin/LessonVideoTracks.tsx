@@ -39,7 +39,7 @@ export const emptyVideoTracks: VideoTracksValue = {
 
 const TRACKS: Array<{ key: VideoTrackKey; badge: string; title: string; blurb: string }> = [
   { key: 'VI', badge: 'VN', title: 'Bài giảng tiếng Việt', blurb: 'Video bạn tự quay. Dán link YouTube, hoặc chọn Direct để tải file lên R2.' },
-  { key: 'EN', badge: 'EN', title: 'Bài giảng tiếng Anh', blurb: 'Bản tiếng Anh của cùng bài học.' },
+  { key: 'EN', badge: 'EX', title: 'Tự giảng & thực hành (EX)', blurb: 'Video Cường tự quay: giảng lại kiến thức đã hiểu rồi làm bài tập (cột video_url_en).' },
   { key: 'YT', badge: 'YT', title: 'Video tuyển chọn trên YouTube', blurb: 'Video của người khác, dùng tạm khi chưa quay. Luôn ghi nguồn.' },
 ];
 
@@ -95,7 +95,7 @@ export default function LessonVideoTracks({
     <div className="rounded-xl border border-darkborder bg-darkbg/40 p-4 space-y-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <p className="text-sm font-medium text-text-secondary">Video bài học — 3 phiên bản</p>
-        <p className="text-xs text-text-muted">Học viên thấy nút <b>VN / EN / YT</b>; phiên bản chưa có sẽ hiện &ldquo;sắp có&rdquo;.</p>
+        <p className="text-xs text-text-muted">Học viên thấy nút <b>VN / EX / YT</b>; phiên bản chưa có sẽ hiện &ldquo;sắp có&rdquo;.</p>
       </div>
 
       {TRACKS.map((t) => {

@@ -82,10 +82,12 @@ interface FlatLesson {
    present — the switcher still shows all three so the learner can see what
    is coming, with the empty ones greyed out. */
 const VIDEO_TRACK_ORDER: VideoTrackKey[] = ['VI', 'EN', 'YT'];
-const TRACK_LABEL: Record<VideoTrackKey, string> = { VI: 'VN', EN: 'EN', YT: 'YT' };
+// 28/11/2026: ô EN đổi thành EX — video Cường TỰ GIẢNG lại bài + làm bài tập (người thật 100%). Khoá dữ liệu vẫn là
+// 'EN' (cột video_url_en) để không phải migrate; chỉ đổi nhãn/gợi ý.
+const TRACK_LABEL: Record<VideoTrackKey, string> = { VI: 'VN', EN: 'EX', YT: 'YT' };
 const TRACK_HINT: Record<VideoTrackKey, { vi: string; en: string }> = {
   VI: { vi: 'Bài giảng tiếng Việt', en: 'Vietnamese lecture' },
-  EN: { vi: 'Bài giảng tiếng Anh', en: 'English lecture' },
+  EN: { vi: 'Cường tự giảng lại & thực hành', en: 'Cuong explains it himself & practises' },
   YT: { vi: 'Video tuyển chọn trên YouTube', en: 'Hand-picked YouTube lecture' },
 };
 // Where the learner's last choice is remembered, so someone who prefers the

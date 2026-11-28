@@ -1390,3 +1390,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `--exclude /.rtq-tak` vào `day_ma` (bản lưu `dong-bo-linux.bak-2711.sh`), dừng vòng cũ bằng tệp `.dung`, chạy lại `nohup`. Không cần sudo.
 - **Ảnh hưởng:** 3 ngày video mới không tự lên web (phải gắn tay); cảnh báo `canh-loi` không bắt vì nó canh máy nhà, không canh Mac.
 - **Bài học:** vòng đồng bộ có `return 1` sớm phải BÁO ĐỘNG khi lỗi lặp (≥ N lần liên tiếp), không chỉ ghi log; `rsync --delete` vào thư mục người khác (root/docker) cũng ghi được ⇒ loại trừ thư mục lạ ở gốc.
+
+### 29/11/2026 — 2 luồng render đám mây (GCP) chạy 2 giờ không ra tập nào
+- **Triệu chứng:** `vbg-render@t1/t2` "active" từ 04:36 nhưng không có dòng `■`; log `render-sb-16-1.log` lặp `⏸ vast9 không vào được — chờ`; VM `ct-render-1` rảnh rồi bị Spot thu hồi 05:31 (TERMINATED).
+- **Nguyên nhân:** `dieu-phoi-linux/render.sh` dòng 12 lấy máy từ `DP_MAY_THUE` (mặc định thue3), nhưng môi trường systemd user của linux-nha còn `DP_MAY_THUE=vast9` từ đợt Vast cũ (`set-environment`, thắng cả `environment.d/vbg-may-thue.conf` = vast5). Mình chỉ sửa `Host thue3` trong `~/.ssh/config` mà không kiểm biến làn đang dùng.
+- **Cách sửa:** `systemctl --user set-environment DP_MAY_THUE=thue3` + ghi lại `environment.d/vbg-may-thue.conf` (bản cũ `.bak-2911`), restart t1/t2 ⇒ 06:41 "máy thuê: bat-dau". Thêm vòng `scratchpad/gcp-giu.sh` (Mac): VM bị `preempted` ⇒ tự `start` + cập nhật IP; tắt do tự-tắt-rảnh thì để yên.
+- **Ảnh hưởng:** mất ~2 giờ render (≈6–8 tập), VM chạy không ~55 phút (vài nghìn đồng).
+- **Bài học:** đổi máy render ⇒ nghiệm thu bằng log làn THẬT (`máy thuê: bat-dau` + tải CPU bên VM) trong 5 phút đầu, không tin "service active"; `systemctl --user show-environment` là chỗ biến cũ ẩn nấp. Máy Spot cần vòng tự bật lại.

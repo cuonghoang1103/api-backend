@@ -20,9 +20,17 @@ const PHIM: Record<string, number> = {
   redis: 5,
 };
 
+/** Lần dựng lại (đẩy đè R2) ⇒ tăng số để trình duyệt/CDN không giữ bản cũ. */
+const BAN: Record<string, number> = {
+  postgresql: 3,
+  nodejs: 2,
+  'spring-boot': 2,
+};
+
 export interface PhimKhoa { src: string; poster: string; phut: number }
 
 export function phimKhoa(slug: string): PhimKhoa | null {
   const phut = PHIM[slug];
-  return phut ? { src: `${GOC_PHIM}${slug}.mp4`, poster: `${GOC_PHIM}${slug}.jpg`, phut } : null;
+  const v = BAN[slug] ? `?v=${BAN[slug]}` : '';
+  return phut ? { src: `${GOC_PHIM}${slug}.mp4${v}`, poster: `${GOC_PHIM}${slug}.jpg${v}`, phut } : null;
 }

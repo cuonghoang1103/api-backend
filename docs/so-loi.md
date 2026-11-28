@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/11/2026 — Phim giới thiệu khoá — Flow chèn logo kênh TV/thương hiệu + màn hình sai phía + terminal toàn màn khó hiểu
+- **Triệu chứng:** cảnh Flow (Google) dựng cho phim giới thiệu có logo **VTV/VTVgo** ở góc trên phải (≈12/250 cảnh), chữ "Hanoi", túi giao hàng in **Grab**; user thấy màn hình điện thoại/máy tính vẫn hiện nội dung khi nhìn từ phía sau; terminal chiếm cả màn hình, người mới "nhìn mỗi dòng lệnh không hiểu".
+- **Nguyên nhân:** mô hình video tự "trang trí" theo dữ liệu học (đài VN, ứng dụng giao đồ), câu lệnh chưa ràng buộc vật lý; khuôn cũ dựng terminal trực tiếp (`ghep4.mjs` crop toàn khung).
+- **Cách sửa:** `trailer-khoa/khuon/do-logo.sh` ghép góc trên phải mọi cảnh để soát ⇒ `ffmpeg delogo` (hoặc cắt đoạn có logo); mọi câu lệnh Flow thêm "screens visible only from front side; no TV channel watermark"; terminal ⇒ hologram (`dung-holo.py`) trên cảnh nền nhân vật gõ phím + cảnh ẩn dụ đời thường trước mỗi đoạn code; phụ đề kiểu phim. Commit 60f4f4898…086be8b18.
+- **Ảnh hưởng:** 6 phim đầu phải dựng lại; chưa có bản lỗi logo nào lên web (đều bắt trước khi đẩy R2).
+- **Bài học:** ảnh/video AI luôn qua một bước soát hình máy móc (tấm ghép góc/khung) trước khi lên web; "build xanh" của video = soát mắt từng cảnh, không tin tên tệp.
+
 ### 28/11/2026 — App CT Language — thêm tiếng Nhật xong, "Luyện câu Dekiru" hiện "Dữ liệu mẫu" 2 bài (Release: mục bị ẩn 10 phút)
 - **Triệu chứng:** soát bản 1.0.4 trên máy ảo: thêm tiếng Nhật ⇒ tab Học ⇒ thẻ Dekiru gắn nhãn "Dữ liệu mẫu", "0/2 bài"; mở lại app thì đủ 10 bài. Log: `NSURLErrorDomain -999 "đã hủy"` cho `/ctlanguage/cau-nen?nn=ja`.
 - **Nguyên nhân:** `ios-app/…/CauNen/KhoCauNenCTL.swift › tai()` gọi mạng ngay trong `.task(id: nn)` của `HocCTL`/`LuyenCTL` (có `.id(nn)`); đổi/thêm ngôn ngữ dựng lại màn ⇒ task bị huỷ ⇒ URLSession -999 ⇒ nhánh `catch` coi như "máy chủ không có": DEBUG đặt dữ liệu mẫu, Release đặt `.khong` + khoá hỏi lại 10 phút.

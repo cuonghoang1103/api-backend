@@ -70,8 +70,10 @@ for (let i = 0; i < thieu.length; i += LO) {
     'Do not create any other files. When done, reply with the list of files saved.',
   ].join('\n');
   try {
-    execFileSync(AGY, ['-p', brief, '--model', 'gemini-3.8-flash-medium', '--sandbox', '--dangerously-skip-permissions',
-      '--print-timeout', '1800s', '--output-format', 'json'], { cwd: TAM, stdio: ['ignore', 'pipe', 'pipe'], timeout: 2_000_000, maxBuffer: 64 << 20 });
+    const ra = String(execFileSync(AGY, ['-p', brief, '--model', 'gemini-3.8-flash-medium', '--sandbox', '--dangerously-skip-permissions',
+      '--print-timeout', '1800s', '--output-format', 'json'], { cwd: TAM, stdio: ['ignore', 'pipe', 'pipe'], timeout: 2_000_000, maxBuffer: 64 << 20 }));
+    // 29/11: hết hạn mức VẼ ẢNH (riêng với hạn mức chữ) ⇒ agy vẫn trả status SUCCESS, lỗi 429 nằm trong lời đáp ⇒ ném để nhánh chờ bên dưới bắt.
+    if (/RESOURCE_EXHAUSTED|quota exceeded/i.test(ra)) throw Object.assign(new Error('RESOURCE_EXHAUSTED'), { stdout: ra.replace(/reset after ([0-9hms]+)/i, 'Resets in $1') });
   } catch (e: any) {
     const msg = String(e?.stdout ?? '') + String(e?.stderr ?? '');
     if (msg.includes('RESOURCE_EXHAUSTED')) {

@@ -18,7 +18,9 @@ const PHIEN_BAN = new Date().toISOString().slice(0, 10);
 
 type Cau = { id: string; cau: string; vi: string; doc?: string; ro?: string; khung?: string; dapAnKhac?: string[]; goiY?: string[]; manh?: string[]; ghiChu?: string };
 type Khung = { ma: string; mau: string; vi?: string; giaiThich?: string; viDu?: string[] };
-type DonVi = { so: number; ma: string; ten: string; moTa?: string; chuDe?: string; bieuTuong?: string; soCau: number; khung: Khung[]; cau: Cau[] };
+/** Từ của ngày/bài (29/11/2026, app 1.0.5) — `anh` = tên ảnh ở https://media.cuongthai.com/hoc/hinh/<anh>.webp (Fluent hoặc `ai-*`). */
+type Tu = { w: string; ro?: string; loai?: string; vi: string; hv?: string; nhom?: string; anh?: string; ex?: string; exVi?: string };
+type DonVi = { so: number; ma: string; ten: string; moTa?: string; chuDe?: string; bieuTuong?: string; soCau: number; khung: Khung[]; cau: Cau[]; tu?: Tu[] };
 
 const boRuby = (s: string) => s.replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
 const kanaRuby = (s: string) => s.replace(/\{[^|}]+\|([^}]+)\}/g, '$1');
@@ -76,13 +78,32 @@ async function xuatEn(): Promise<DonVi[] | null> {
         id: `en-${c.id}`, cau: c.en, vi: c.vi, khung: maKhung.get(c.khung), dapAnKhac: c.alt?.length ? c.alt : undefined,
         goiY: c.goi ? c.goi.split(/[,;·]\s*/).filter(Boolean) : undefined, ghiChu: c.loi,
       })),
+      tu: (d.tuVung ?? []).map((t: { w: string; loai?: string; vi: string; anh?: string; ex?: string; exVi?: string }) => ({
+        w: t.w, loai: t.loai, vi: t.vi, anh: t.anh || undefined, ex: t.ex, exVi: t.exVi,
+      })),
     });
   }
   return ds;
 }
 
+/** Khoá tra ảnh của từ Nhật — y hệt `khoaTu` trong frontend/src/components/sach-hoc/nhat/LuyenCau.tsx. */
+const khoaTuJa = (w: string) => boRuby(w).replace(/［[^］]*］/g, '').replace(/\s*\d+\s*$/, '').replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[～〜]/g, '').trim();
+
+async function tuJa(): Promise<(bai: number) => Tu[]> {
+  const d = await import(path.join(LANG, 'dekiru/bai/onTheData.ts'));
+  const a = await import(path.join(LANG, 'dekiru/bai/luyenCauAnh.ts'));
+  const hv = new Map((d.HAN as [string, number, string][]).map((h) => [h[0], h[2]] as const));
+  const anh = new Map((a.ANH_TU as { w: string; anh: string }[]).map((x) => [khoaTuJa(x.w), x.anh] as const));
+  return (bai) => (d.TU as [number, number, string, string, string, string][]).filter((t) => t[0] === bai).map(([, g, w, loai, ro, vi]) => {
+    const chu = [...boRuby(w)].filter((ch) => /[一-鿿]/.test(ch));
+    const h = chu.map((ch) => hv.get(ch)).filter(Boolean);
+    return { w, ro, loai, vi, hv: chu.length && h.length === chu.length ? h.join(' ') : undefined, nhom: d.NHOM[bai]?.[g] || undefined, anh: anh.get(khoaTuJa(w)) };
+  });
+}
+
 async function xuatJa(): Promise<DonVi[]> {
   const ds: DonVi[] = [];
+  const tuCuaBai = await tuJa();
   const nguon: Record<number, unknown[]> = {};
   for (const t of ['luyenCauB13.ts', 'luyenCauB47.ts', 'luyenCauB810.ts']) {
     const m = await import(path.join(LANG, 'dekiru/bai', t));
@@ -115,6 +136,7 @@ async function xuatJa(): Promise<DonVi[]> {
       so: n, ma: `ja-b${String(n).padStart(2, '0')}`, ten, chuDe: ngan(ten.replace(/^Bài\s*\d+\s*[·:—-]?\s*/, '')), bieuTuong: 'character.book.closed.fill',
       soCau: sach.length, khung: [...np.entries()].map(([mau, ma]) => ({ ma, mau, viDu: sach.filter((c) => c.khung === ma).slice(0, 2).map((c) => c.cau) })),
       cau: sach,
+      tu: tuCuaBai(n),
     });
   }
   return ds;
@@ -131,6 +153,11 @@ function kiem(nn: string, ds: DonVi[]): string[] {
       if (vi.has(c.vi)) loi.push(`${nn} ${d.ma}: vi trùng "${c.vi}"`); vi.add(c.vi);
       if (c.manh && c.manh.join('').replace(/\s/g, '') !== boRuby(c.cau).replace(/\s/g, '')) loi.push(`${nn} ${c.id}: manh không ghép lại thành câu`);
     }
+    if (!d.tu?.length) loi.push(`${nn} ${d.ma}: không có từ của ngày/bài`);
+    for (const t of d.tu ?? []) {
+      if (!t.w?.trim() || !t.vi?.trim()) loi.push(`${nn} ${d.ma}: từ thiếu w/vi`);
+      if (t.anh && !/^[a-z0-9-]+$/.test(t.anh)) loi.push(`${nn} ${d.ma}: tên ảnh lạ "${t.anh}"`);
+    }
   }
   return loi;
 }
@@ -140,6 +167,7 @@ const en = await xuatEn(); const ja = await xuatJa();
 const loi = [...(en ? kiem('en', en) : []), ...kiem('ja', ja)];
 if (en) writeFileSync(path.join(RA, 'en.json'), JSON.stringify({ nn: 'en', ten: '1000 câu nền', moTa: '30 ngày nói được câu tiếng Anh từ số 0 — dịch 2 chiều, nghe, nói, viết tay', kieu: 'ngay', mucTieuNgay: 34, phienBan: PHIEN_BAN, donVi: en }) + '\n');
 writeFileSync(path.join(RA, 'ja.json'), JSON.stringify({ nn: 'ja', ten: 'Luyện câu Dekiru Bài 1–10', moTa: 'JPD113 (Bài 1–3) + JPD123 (Bài 4–7) — dịch 2 chiều, nghe – chép, viết tay', kieu: 'bai', mucTieuNgay: 20, phienBan: PHIEN_BAN, donVi: ja }) + '\n');
-console.log(`en: ${en ? `${en.length} ngày · ${en.reduce((a, d) => a + d.cau.length, 0)} câu` : 'chưa có dữ liệu'} · ja: ${ja.length} bài · ${ja.reduce((a, d) => a + d.cau.length, 0)} câu`);
+const dem = (ds: DonVi[]) => { const t = ds.flatMap((d) => d.tu ?? []); return `${t.length} từ (${t.filter((x) => x.anh).length} có ảnh, ${t.filter((x) => x.anh?.startsWith('ai-')).length} ảnh AI)`; };
+console.log(`en: ${en ? `${en.length} ngày · ${en.reduce((a, d) => a + d.cau.length, 0)} câu · ${dem(en)}` : 'chưa có dữ liệu'} · ja: ${ja.length} bài · ${ja.reduce((a, d) => a + d.cau.length, 0)} câu · ${dem(ja)}`);
 if (loi.length) { console.error(`✗ ${loi.length} lỗi:\n` + loi.slice(0, 30).join('\n')); process.exit(1); }
 console.log('✓ kiểm sạch');

@@ -58,10 +58,10 @@ export default {
 
     /* ── Chương 5 — Tầng ảnh, cache & dựng nhanh ── */
     'dk-5-0-slides': { yt: 'kkpQ_UZn2uo', credit: "Docker — Supercharged Docker Build with BuildKit", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-01-slide-chuong-5-6879e87b.mp4' }, defaultVideoTrack: 'VI'},
-    'dk-5-1-cache-quyet-dinh': { yt: 'dSpOBSRJFwg', credit: "Amigoscode — Docker Tutorial - Improve Docker builds with Caching and Layers" },
+    'dk-5-1-cache-quyet-dinh': { yt: 'dSpOBSRJFwg', credit: "Amigoscode — Docker Tutorial - Improve Docker builds with Caching and Layers", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-02-cache-quyet-dinh-97a2143f.mp4' }, defaultVideoTrack: 'VI'},
     'dk-5-2-thu-tu': { yt: 'oZ9nyCWERYc', credit: "kubucation — Proper DOCKER CACHING: Speed up your build with this optimized Dockerfile", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-03-thu-tu-2fdb057b.mp4' }, defaultVideoTrack: 'VI'},
     'dk-5-3-cache-mount': { yt: '8fILYOtoesQ', credit: "Nilesh Gule — Supercharge Docker builds using Cache Mount", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-04-cache-mount-730fe50f.mp4' }, defaultVideoTrack: 'VI'},
-    'dk-5-4-cache-ci': { yt: '77j6JFBTmTc', credit: "anthonywritescode — docker: fast CI rebuilds with --cache-from (intermediate) anthony explains #448" },
+    'dk-5-4-cache-ci': { yt: '77j6JFBTmTc', credit: "anthonywritescode — docker: fast CI rebuilds with --cache-from (intermediate) anthony explains #448", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-05-cache-ci-f2ca7036.mp4' }, defaultVideoTrack: 'VI'},
     'dk-5-5-chan-doan-dung-cham': { yt: '3B89b_gXAPU', credit: "Ardan Labs — Docker BuildKit Tutorial: Why do we need a new Docker Builder?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-06-chan-doan-dung-cham-5bb8c05d.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 6 — Ảnh nhỏ và an toàn ── */
@@ -69,13 +69,13 @@ export default {
     'dk-6-1-multi-stage': { yt: 'V0kTEk7YA70', credit: "Raghav Dua — Docker Multistage builds explained in 8 minutes", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-02-multi-stage-47873f12.mp4' }, defaultVideoTrack: 'VI'},
     'dk-6-2-chon-anh-nen': { yt: '82ZCJw9poxM', credit: "DevOps & AI Toolkit — Containers Are Not VMs! Which Base Container (Docker) Images Should We Use?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-03-chon-anh-nen-5f9a43d8.mp4' }, defaultVideoTrack: 'VI'},
     'dk-6-3-cat-kich-thuoc': { yt: 't779DVjCKCs', credit: "Better Stack — Docker Image BEST Practices - From 1.2GB to 10MB", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-04-cat-kich-thuoc-42f5cd5f.mp4' }, defaultVideoTrack: 'VI'},
-    'dk-6-4-chay-an-toan': { yt: 'CQLtT_qeB40', credit: "HackerSploit — How To Secure & Harden Docker Containers" },
+    'dk-6-4-chay-an-toan': { yt: 'CQLtT_qeB40', credit: "HackerSploit — How To Secure & Harden Docker Containers", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-05-chay-an-toan-444e9c62.mp4' }, defaultVideoTrack: 'VI'},
     'dk-6-5-quet-chuoi-cung-ung': { yt: 'Kibk6qq7ZCs', credit: "Aqua Security Open Source — Generate SBOMs with Trivy & Scan SBOMs for vulnerabilities", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-06-quet-chuoi-cung-ung-6b520419.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 7 — Dữ liệu: volume, bind mount, tmpfs ── */
     'dk-7-0-slides': { yt: 'aEqxUnZuh8A', credit: "Elton Stoneman — DIAMOL 05: Using Docker volumes for persistent storage", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-01-slide-chuong-7-8c2734a0.mp4' }, defaultVideoTrack: 'VI'},
     'dk-7-1-ba-cach-gan': { yt: 'BJ-KwdBvbVE', credit: "Pål-Kristian Hamre — Docker Volumes Explained: Bind Mount vs Named Volume vs tmpfs", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-02-ba-cach-gan-e64b0f8f.mp4' }, defaultVideoTrack: 'VI'},
-    'dk-7-2-volume': { yt: 'r1tIdACdJeE', credit: "Network Direction — Learn Docker Storage (Volumes & Bind Mounts) | Docker Tutorial" },
+    'dk-7-2-volume': { yt: 'r1tIdACdJeE', credit: "Network Direction — Learn Docker Storage (Volumes & Bind Mounts) | Docker Tutorial", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-03-volume-41b0a93a.mp4' }, defaultVideoTrack: 'VI'},
     'dk-7-3-bind-mount': { yt: 'g76hYK4rTxw', credit: "Hỏi Dân IT — #8 DEV SERVER VỚI DOCKER BIND MOUNTS - LIVE RELOADING CODE | Docker Siêu Dễ Cho Beginners Từ A đến Z", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-04-bind-mount-ed8caad2.mp4' }, defaultVideoTrack: 'VI'},
     'dk-7-4-tmpfs-bi-mat': { yt: 'oU2nNBwlOTA', credit: "Infisical — The Best Way to Manage .env Variables in Docker (Compose, Secrets & More)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-05-tmpfs-bi-mat-eab8c7f0.mp4' }, defaultVideoTrack: 'VI'},
     'dk-7-5-sao-luu': { yt: 'ZEy8iFbgbPA', credit: "Christian Lempa — Migrate Docker Volumes from one Host to another // backup and restore", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-06-sao-luu-d8575a60.mp4' }, defaultVideoTrack: 'VI'},

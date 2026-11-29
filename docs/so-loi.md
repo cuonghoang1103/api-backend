@@ -1397,3 +1397,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `systemctl --user set-environment DP_MAY_THUE=thue3` + ghi lại `environment.d/vbg-may-thue.conf` (bản cũ `.bak-2911`), restart t1/t2 ⇒ 06:41 "máy thuê: bat-dau". Thêm vòng `scratchpad/gcp-giu.sh` (Mac): VM bị `preempted` ⇒ tự `start` + cập nhật IP; tắt do tự-tắt-rảnh thì để yên.
 - **Ảnh hưởng:** mất ~2 giờ render (≈6–8 tập), VM chạy không ~55 phút (vài nghìn đồng).
 - **Bài học:** đổi máy render ⇒ nghiệm thu bằng log làn THẬT (`máy thuê: bat-dau` + tải CPU bên VM) trong 5 phút đầu, không tin "service active"; `systemctl --user show-environment` là chỗ biến cũ ẩn nấp. Máy Spot cần vòng tự bật lại.
+
+### 29/11/2026 — OS for Developers hiện TRÙNG chương (11 chương cũ "Chương 2…12" nằm cạnh s01–s18)
+- **Triệu chứng:** `/courses/operating-systems-for-developers` có 29 chương / 172 bài; 47 bài cũ song ngữ không có trong repo, làm số "thiếu video" phình (kiem-video-web báo 48 bài thiếu, thật ra 0).
+- **Nguyên nhân:** khoá được viết lại (đổi slug/cấu trúc) nhưng `scripts/course-seed.mjs` không bao giờ xoá bài/chương không còn trong tệp (khác `academy-seed-course.mjs` có `pruneSections`).
+- **Cách sửa:** `scripts/don-bai-mo-coi.mjs` (mặc định chỉ liệt kê; `--khoa <slug> --apply` mới xoá; bỏ qua bài có video/slug NULL/khoá khớp < 50%) — chạy trong container prod, xoá 47 bài + 11 chương, user duyệt. API còn 18 chương/125 bài.
+- **Ảnh hưởng:** người học thấy hai bộ chương cho cùng nội dung; đếm video thiếu sai. 0 tiến độ học bị mất.
+- **Bài học:** "mồ côi" phải định nghĩa theo MỌI nguồn seed của khoá — chạy thử lần đầu trên mọi khoá báo 265 bài, trong đó 218 là bài Academy seed từ FLM/slide (không phải mồ côi). Luôn chạy liệt kê và đọc từng khoá trước khi `--apply`.

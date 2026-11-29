@@ -6,10 +6,10 @@ Dựng ngày **29/11/2026**. Không bảng CSDL nào.
 
 | Tệp | Loại | Nội dung |
 |---|---|---|
-| `chu.json` | sinh | 3.478 nhóm chữ (dạng Nhật + giản thể + phồn thể, âm HV, On/Kun, pinyin, cấp JLPT/HSK) |
-| `tu-ghep.json` | sinh | 2.173 từ ghép chung Nhật ↔ Trung, âm HV cả từ, nghĩa từng bên nếu kho có |
+| `chu.json` | sinh | 3.479 nhóm chữ (dạng Nhật + giản thể + phồn thể, âm HV, On/Kun, pinyin, cấp JLPT/HSK) |
+| `tu-ghep.json` | sinh | 2.178 từ ghép chung Nhật ↔ Trung, âm HV cả từ, nghĩa từng bên nếu kho có |
 | `bao-cao.json` | sinh | độ phủ âm HV theo cấp + danh sách chữ còn cần soát |
-| `sua-am.json` | **soạn tay** | âm HV cho 1.515 chữ (thắng mọi nguồn khác) + âm cả từ khi luật chọn âm sai |
+| `sua-am.json` | **soạn tay** | âm HV cho 2.193 chữ (thắng mọi nguồn khác) + âm cả từ khi luật chọn âm sai |
 | `ban-gia.json` | **soạn tay** | 84 cặp từ (41 bạn giả · 23 khác một phần · 20 đã soát giống) + 7 chữ đơn dễ nhầm |
 
 ## 1. Unicode Unihan 18.0.0 — Unicode License v3
@@ -24,11 +24,11 @@ Dựng ngày **29/11/2026**. Không bảng CSDL nào.
 - ⚠️ `kVietnamese` **trộn âm Nôm với âm Hán Việt** (強 "càng", 校 "chò giâu hiệu", 吶 "nói", 燕 "én") và thiếu âm của
   nhiều chữ hay gặp (做, 很, 她, 们…). Vì vậy Unihan chỉ là nguồn **cuối cùng**: âm sắp theo tương ứng thanh điệu
   Phổ thông ↔ Hán Việt (`tuDienChuan.sapHanViet`), và nhóm nào chỉ có âm Unihan mang cờ `canSoat` (giao diện ghi
-  "Âm theo Unihan — chưa soát tay"). Hiện còn 765 nhóm như vậy, gần hết là chữ HSK 7–9 hiếm gặp.
+  "Âm theo Unihan — chưa soát tay"). Hiện còn 89 nhóm chỉ có âm Unihan (78 mang cờ `canSoat`, 73 là HSK 7–9 — chủ yếu chữ khẩu ngữ/động tác tay như 掰 揍 蹭, chưa chắc âm nên để nguyên).
 
 ## 2. Âm Hán Việt SOẠN TAY — `sua-am.json` (Claude Opus soạn + soát, 29/11/2026)
 
-- 1.515 chữ: mọi chữ JLPT N5–N1 và HSK 1–6 mà Dekiru chưa có âm, cộng các chữ nhiều âm (行 HÀNH/HÀNG, 楽 LẠC/NHẠC,
+- 2.193 chữ (29/11: +677 chữ HSK 7–9 soát tay, thay ~130 âm Nôm của Unihan như 燕 "én"→YẾN, 薑 "gừng"→KHƯƠNG, 斧 "búa"→PHỦ): mọi chữ JLPT N5–N1 và HSK 1–6 mà Dekiru chưa có âm, cộng các chữ nhiều âm (行 HÀNH/HÀNG, 楽 LẠC/NHẠC,
   重 TRỌNG/TRÙNG…), để chọn đúng âm theo từng từ. Soạn theo âm Hán Việt thông dụng trong từ điển Hán Việt. Không
   chép nguyên một từ điển có bản quyền nào.
 - Chữ chưa chắc âm thì **để trống, không đoán** (`CHU_CHUA_RO` trong script: 亘 偲 傻 冴 槙).

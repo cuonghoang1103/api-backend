@@ -84,7 +84,7 @@ const HIRAGANA: Lesson = {
       caption: 'Những âm người Việt hay đọc sai',
       head: ['Chữ', 'Romaji', 'Đọc thế nào (so với tiếng Việt)'],
       rows: [
-        ['う', 'u', 'Môi **không tròn** như "u" của ta — nằm giữa "u" và "ư". Cuối câu です/ます, う gần như nuốt mất: desu → "đét(x)".'],
+        ['う', 'u', 'Môi **không tròn** như "u" của ta — nằm giữa "u" và "ư". Cuối です/ます, nguyên âm u của す gần như nuốt mất: desu → "đét(x)".'],
         ['え・お', 'e・o', 'え đọc như **"ê"**, お đọc như **"ô"** (không phải "e", "o" mở miệng rộng).'],
         ['し', 'shi', 'Như **"si"** uốn lưỡi nhẹ, không phải "xi".'],
         ['ち', 'chi', 'Như **"chi"** nhưng bật hơi hơn một chút.'],
@@ -124,7 +124,7 @@ const HIRAGANA: Lesson = {
         '**き ki** — chiếc chìa khoá (**ki**) có hai răng. **ひ hi** — cái miệng cười "**hi** hi".',
         '**ふ fu** — người nhảy múa trên núi **Fu**ji. **の no** — biển cấm "**No**" (vòng tròn gạch chéo).',
         '**ね ne** — con mèo (ねこ **ne**ko) cuộn đuôi. **ん n** — viết như chữ "n" viết tay kéo dài.',
-        '**ゆ yu** — con cá (**yu**) có mắt ở giữa. **お o** — người đang **ồ** lên có một giọt mồ hôi (cái chấm).',
+        '**ゆ yu** — con cá có mắt ở giữa đang bơi về phía bạn ("**you**"). **お o** — người đang **ồ** lên có một giọt mồ hôi (cái chấm).',
       ],
     },
     { t: 'h', text: '3. Đọc thử từ đầu tiên' },
@@ -340,7 +340,7 @@ const DAKUON: Lesson = {
         m('**じゅぎょう** (tiết học) đọc là gì?', ['jugyou', 'jiyugiyou', 'shugyou', 'zugyou'], 0, 'じゅ ju · ぎょ gyo · う u → **jugyou**.'),
         m('Từ nào nghĩa là **bệnh viện**?', ['びよういん', 'びょういん', 'びよいん', 'ぴょういん'], 1, 'びょういん (byouin, ょ nhỏ) = bệnh viện. びよういん (biyouin, よ to) = tiệm làm tóc.'),
         m('**りょこう** (du lịch) đọc là gì?', ['riyokou', 'ryokou', 'rokou', 'ryukou'], 1, 'りょ = **ryo** → ryokou.'),
-        m('**ひゃく** (một trăm) đọc là gì?', ['hiyaku', 'hyaku', 'byaku', 'hyuku'], 1, 'ひゃ = **hya** → hyaku. Sau ん thì đục thành びゃく: さんびゃく sanbyaku (300).'),
+        m('**ひゃく** (một trăm) đọc là gì?', ['hiyaku', 'hyaku', 'byaku', 'hyuku'], 1, 'ひゃ = **hya** → hyaku. Riêng 300 đục thành **さんびゃく** sanbyaku (còn 400 vẫn là よんひゃく yonhyaku — không phải cứ sau ん là đục).'),
         m('**ちゅうごく** (Trung Quốc) đọc là gì?', ['chuugoku', 'chiyuugoku', 'tsuugoku', 'shuugoku'], 0, 'ちゅ = chu, thêm う → **chuugoku**.'),
         m('Âm **nyu** viết thế nào?', ['にゆ', 'にゅ', 'ぬゅ', 'にょ'], 1, 'に + ゅ nhỏ = **にゅ nyu**. にゆ (ゆ to) là hai âm ni-yu.'),
       ],
@@ -541,7 +541,7 @@ const KATAKANA: Lesson = {
       items: [
         { q: 'カメラ', hint: 'máy ảnh', answers: ['kamera'] },
         { q: 'テニス', hint: 'quần vợt', answers: ['tenisu'] },
-        { q: 'ノート', hint: 'quyển vở', answers: ['nooto', 'nōto', 'noto'] },
+        { q: 'ノート', hint: 'quyển vở', answers: ['nooto', 'nōto'] },
         { q: 'ブラジル', hint: 'Brazil', answers: ['burajiru'] },
         { q: 'タイ', hint: 'Thái Lan', answers: ['tai'] },
         { q: 'ジュース', hint: 'nước hoa quả', answers: ['juusu', 'jūsu'] },
@@ -677,8 +677,8 @@ const AM_DAC_BIET: Lesson = {
       rows: [
         ['ま ば ぱ (m, b, p)', '**m** (khép môi)', 'さんぽ sanpo — đi dạo · しんぶん shinbun — báo · えんぴつ enpitsu — bút chì'],
         ['か が (k, g)', '**ng**', 'ぎんこう ginkou — ngân hàng · にほんご nihongo — tiếng Nhật'],
-        ['た だ な ら さ ざ (t, d, n, r, s, z)', '**n**', 'はんたい hantai — phản đối · みんな minna — mọi người · べんり benri — tiện lợi'],
-        ['Cuối từ, hoặc trước nguyên âm / や', 'n **mũi**, lưỡi không chạm', 'ほん hon — sách · きんえん kin\'en — cấm hút thuốc · ほんや hon\'ya — hiệu sách'],
+        ['た だ な ら ざ (t, d, n, r, z)', '**n**', 'はんたい hantai — phản đối · みんな minna — mọi người · べんり benri — tiện lợi'],
+        ['Cuối từ, hoặc trước nguyên âm / さ / は / や / わ', 'n **mũi**, lưỡi không chạm', 'ほん hon — sách · きんえん kin\'en — cấm hút thuốc · ほんや hon\'ya — hiệu sách'],
       ],
     },
     {
@@ -882,7 +882,7 @@ const CHAO_HOI: Lesson = {
       t: 'note',
       title: 'Cẩn thận — lỗi hay mất điểm tác phong',
       items: [
-        'Vào: **しつれい します** (hiện tại). Ra: **しつれい しました** (quá khứ). Nói ngược là sai.',
+        'Vào: **しつれい します** (hiện tại). Ra: **しつれい しました** (quá khứ) — lúc ra nói しつれいします cũng không sai, nhưng lúc VÀO tuyệt đối không nói しつれいしました.',
         'Cuối giờ thi dùng **ありがとうございました** (đã xong), không phải ありがとうございます.',
         'Đừng tự ngồi trước khi được mời. Đừng im lặng bước vào — **5 điểm chào hỏi mất trắng** dù trả lời hay.',
         'Xin nhắc lại câu hỏi được nói bằng tiếng Việt, nhưng nói tiếng Nhật (**もう いちど おねがいします**) vẫn đẹp hơn.',

@@ -2601,7 +2601,7 @@ export const SACH_11: Lesson = {
         C('{今|いま}の{生活|せいかつ}は{楽|たの}しいですか。', 'Ima no seikatsu wa tanoshii desu ka.', 'Cuộc sống bây giờ có vui không?'),
         S('はい、{楽|たの}しいです。{平日|へいじつ}は{学校|がっこう}で{勉強|べんきょう}して、{1週間|いっしゅうかん}に{2回|にかい}、カフェでアルバイトをしています。', 'Hai, tanoshii desu. Heijitsu wa gakkou de benkyou shite, isshuukan ni nikai, kafe de arubaito o shite imasu.', 'Vui ạ. Ngày thường em học ở trường, một tuần 2 lần làm thêm ở quán cà phê.'),
         C('{休|やす}みの{日|ひ}に、よく{何|なに}をしますか。', 'Yasumi no hi ni, yoku nani o shimasu ka.', 'Ngày nghỉ em hay làm gì?'),
-        S('{友達|ともだち}と{食事|しょくじ}をしたり、ホアンキエム{湖|こ}を{散歩|さんぽ}したりします。これから、{日本|にほん}へも{行|い}きたいです。', 'Tomodachi to shokuji o shitari, Hoankiemu-ko o sanpo shitari shimasu. Korekara, Nihon e mo ikitai desu.', 'Em đi ăn với bạn, đi dạo hồ Hoàn Kiếm… Sau này em cũng muốn đi Nhật.'),
+        S('{友達|ともだち}と{食事|しょくじ}をしたり、ホアンキエム{湖|こ}を{散歩|さんぽ}したりします。これから、{日本|にほん}へ{行|い}きたいです。', 'Tomodachi to shokuji o shitari, Hoankiemu-ko o sanpo shitari shimasu. Korekara, Nihon e ikitai desu.', 'Em đi ăn với bạn, đi dạo hồ Hoàn Kiếm… Sau này em muốn đi Nhật.'),
       ],
       [
         '3 câu gợi ý = 3 mẫu: **Nに{慣|な}れました** + **{初|はじ}めは～が、{今|いま}は～** (ポイント 100) · **～ています** (ポイント 98) · **～たり～たりします** (ポイント 99).',

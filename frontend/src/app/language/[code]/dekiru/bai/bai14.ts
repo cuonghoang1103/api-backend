@@ -1394,7 +1394,7 @@ const NGHE: Lesson = {
       title: 'Đồ vật số 1',
       note: 'Bắt: mùa nào, làm gì với nó, kết quả ra sao.',
       lines: [
-        { who: 'マルコ', voice: 'ja-nam', text: '{木村|きむら}さん、これは{何|なん}ですか。', ro: 'Kimura-san, kore wa nan desu ka.', vi: 'Kimura, cái này là gì vậy?' },
+        { who: 'マルコ', voice: 'ja-nam', text: '{木村|きむら}さん、これは{何|なん}ですか。', ro: 'Kimura-san, kore wa nan desu ka.', vi: 'Chị Kimura, cái này là gì vậy?' },
         { who: '{木村|きむら}', voice: 'ja-nu', text: 'これは{夏|なつ}、{使|つか}うものです。{窓|まど}のところにこれがあると、{風|かぜ}が{来|く}るとき、きれいな{音|おと}が{出|で}ます。その{音|おと}を{聞|き}くと、{涼|すず}しくなりますよ。', ro: 'Kore wa natsu, tsukau mono desu. Mado no tokoro ni kore ga aru to, kaze ga kuru toki, kirei na oto ga demasu. Sono oto o kiku to, suzushiku narimasu yo.', vi: 'Đây là đồ dùng vào mùa hè. Có nó ở chỗ cửa sổ thì khi gió thổi tới, nó phát ra tiếng hay. Nghe tiếng đó thì thấy mát đấy.' },
         { who: 'マルコ', voice: 'ja-nam', text: 'へえ、おもしろいですね。', ro: 'Hee, omoshiroi desu ne.', vi: 'Ồ, thú vị nhỉ.' },
       ],

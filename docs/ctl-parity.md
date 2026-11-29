@@ -180,7 +180,7 @@ Ghi `bai` / `baitap` tự động tính "hôm nay có học", nên chuỗi chung
 ### 3.4 Kho đề IELTS Nói + Viết — `GET /api/v1/ctlanguage/thi/kho-ielts/*` (29/11/2026, công khai, không cần JWT)
 
 - `GET /kho-ielts/noi?nhom=` ⇒ `{tong, nhom:[{id, ten, items:[{id, nhom, ten, tenVi, moTa, cueCard, deNoiId}]}]}`.
-  `GET /kho-ielts/noi/:id` ⇒ thẻ đầy đủ (`part1`, `part2{cueCard,goiY,cauChot}`, `part3`, `mau[]` band 7 & 8 + `phanTich`,
+  `GET /kho-ielts/noi/:id` ⇒ thẻ đầy đủ (`part1`, `part2{cueCard,goiY,cauChot: string[]}`, `part3`, `mau[]` band 7 & 8 + `phanTich`,
   `soSanh78`, `tuNangBand`, `loiNguoiViet`, `deNoiId`). Khuôn: `src/services/ctlanguage/khoIeltsThuan.ts › TheNoiKho`.
 - Thi thẻ với giám khảo AI: dùng nguyên luồng mục thi nói — `GET /ctlanguage/thi/noi/de/<deNoiId>`, `POST …/bat-dau`, chấm như đề
   `ielts-noi-de-N`. Cấp `IELTS-NOI-KHO` ⇒ lượt free tính riêng (1 thẻ/tuần), Pro không giới hạn. Kịch bản kho KHÔNG nằm trong

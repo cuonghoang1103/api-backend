@@ -14,7 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chuanHoaDapAn, kiemCap, kiemDe, type CauNghe, type CauThi, type DeThi, type NhomCau, type PhanThi } from '../src/services/ctlanguage/thiThuan.js';
 
-const thuMuc = path.join(process.cwd(), 'content', 'ctlanguage', 'de-thi');
+// DE_THI_DIR: soát đề nằm ngoài repo (làn Gemini soạn đề — 29/11/2026); mặc định thư mục đề của repo.
+const thuMuc = process.env.DE_THI_DIR || path.join(process.cwd(), 'content', 'ctlanguage', 'de-thi');
 const doiSo = process.argv.slice(2);
 const dungTuDien = doiSo.includes('--tu-dien');
 const chi = doiSo.filter((a) => !a.startsWith('--'));

@@ -1,0 +1,2599 @@
+{
+  "id": "hsk5-de-1",
+  "nn": "zh",
+  "kyThi": "HSK",
+  "cap": "HSK5",
+  "ten": "HSK 5 · Đề 1",
+  "moTa": "Đề thi thử HSK 5 đủ 100 câu (nghe 45 · đọc 45 · viết 10): đời sống đô thị, công viên bỏ túi, cải tạo phố cổ, đọc sâu, cộng đồng – nông sản sạch, giao lưu Việt–Trung, kỹ năng công sở và gia đình.",
+  "diemDat": 180,
+  "xepHang": true,
+  "phan": [
+    {
+      "id": "nghe",
+      "ten": "Nghe 听力",
+      "kyNang": "nghe",
+      "phut": 30,
+      "diemToiDa": 100,
+      "nhom": [
+        {
+          "huongDan": "Phần 1 — Nghe đoạn hội thoại ngắn và câu hỏi, chọn đáp án đúng. Chỉ nghe MỘT lần.",
+          "ngheLan": 1,
+          "cau": [
+            {
+              "id": "1",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "陈经理，那份合作合同我已经修改好了，是不是今天下午就可以发给客户签字？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "先别着急，里面新加了几条保密规定，你先交给法律部门审核一下，最晚星期四上午再发。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的让女的先做什么？"
+                }
+              ],
+              "de": "男的让女的先做什么？",
+              "luaChon": [
+                "立刻联系客户签字",
+                "重新起草保密规定",
+                "把合同送去审核",
+                "星期四下午再修改"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 你先交给法律部门审核一下，最晚星期四上午再发 — \"Cô đưa cho bộ phận pháp lý thẩm định trước đã, muộn nhất sáng thứ Năm hãy gửi.\" 合同 (hétong) = hợp đồng, 保密 (bǎomì) = bảo mật, 审核 (shěnhé) = thẩm định/xét duyệt. Gửi ký ngay bị bác (先别着急), thứ Năm là hạn gửi chứ không phải hạn sửa.",
+              "tu": [
+                "合同",
+                "审核",
+                "保密"
+              ]
+            },
+            {
+              "id": "2",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "小区北门的充电桩好像坏了，我下班回来找了一圈都没找到空位。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "物业群里刚才发通知了，北门正在检修，不过南门那边新装的快充桩今天已经开放使用了。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的告诉男的什么信息？"
+                }
+              ],
+              "de": "女的告诉男的什么信息？",
+              "luaChon": [
+                "南门可以给车充电",
+                "北门已经修好了",
+                "小区里禁止停车",
+                "物业明天发通知"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 北门正在检修，不过南门那边新装的快充桩今天已经开放使用了 — \"Cổng Bắc đang bảo trì, nhưng trụ sạc nhanh mới lắp bên cổng Nam hôm nay đã mở cho dùng rồi.\" 通知 (tōngzhī) = thông báo, 开放 (kāifàng) = mở cửa/đưa vào sử dụng. Cổng Bắc đang sửa chứ chưa xong, thông báo đã gửi vừa nãy chứ không phải ngày mai.",
+              "tu": [
+                "通知",
+                "开放",
+                "物业"
+              ]
+            },
+            {
+              "id": "3",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "地铁口新开了家越南滴漏咖啡馆，听说味道很正宗，周末咱们去尝尝吧？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "行啊，不过我同事上周六去的时候排了半个多小时队，咱们最好提前在网上订个位子。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的有什么建议？"
+                }
+              ],
+              "de": "男的有什么建议？",
+              "luaChon": [
+                "改去别家咖啡馆",
+                "找同事一起去",
+                "工作日中午再去",
+                "提前在网上订座"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe then chốt: 咱们最好提前在网上订个位子 — \"Chúng ta tốt nhất nên đặt chỗ trước trên mạng.\" 提前 (tíqián) = trước thời hạn, 订 (dìng) = đặt trước, 尝 (cháng) = nếm thử. Đồng nghiệp chỉ là người từng đi thứ Bảy tuần trước và phải xếp hàng, không có chuyện rủ đi cùng hay đổi quán.",
+              "tu": [
+                "提前",
+                "尝",
+                "正宗"
+              ]
+            },
+            {
+              "id": "4",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "你出差总带着电子阅读器，怎么这次买了这么多纸质书？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "平时在路上看小说用电子的确实轻便，但这几本是专业资料，纸质的翻起来顺手，也方便做笔记。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的为什么买这几本纸质书？"
+                }
+              ],
+              "de": "女的为什么买这几本纸质书？",
+              "luaChon": [
+                "电子阅读器坏了",
+                "方便查阅和做笔记",
+                "纸质书价格更便宜",
+                "路上看小说更清楚"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe then chốt: 这几本是专业资料，纸质的翻起来顺手，也方便做笔记 — \"Mấy cuốn này là tài liệu chuyên ngành, sách giấy lật tiện tay và cũng dễ ghi chú.\" 资料 (zīliào) = tài liệu, 笔记 (bǐjì) = ghi chú, 确实 (quèshí) = quả thật. Thiết bị đọc không hỏng và giá tiền không được nhắc tới.",
+              "tu": [
+                "资料",
+                "笔记",
+                "确实"
+              ]
+            },
+            {
+              "id": "5",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "哎呀，省博物馆的古代陶瓷展，这周末的预约名额全满了。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "没关系，这个月博物馆开设了夜场，星期三晚上开到九点，人少，而且门票还有剩余。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "关于省博物馆，可以知道什么？"
+                }
+              ],
+              "de": "关于省博物馆，可以知道什么？",
+              "luaChon": [
+                "星期三晚上可以参观",
+                "古代陶瓷展已经结束",
+                "周末现场还能买票",
+                "这个月免收门票费"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 这个月博物馆开设了夜场，星期三晚上开到九点，人少，而且门票还有剩余 — \"Tháng này bảo tàng mở suất tối, tối thứ Tư mở đến 9 giờ, ít người mà vé vẫn còn.\" 博物馆 (bówùguǎn) = bảo tàng, 预约 (yùyuē) = đặt lịch trước, 剩余 (shèngyú) = còn dư. Cuối tuần đã kín chỗ và không hề nói miễn phí vé.",
+              "tu": [
+                "博物馆",
+                "预约",
+                "剩余"
+              ]
+            },
+            {
+              "id": "6",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "你新租的那套房子离市中心是不是有点儿远？每天上班方便吗？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "远是远了点儿，坐地铁得四十分钟。不过阳台朝南，光线特别充足，周围又安静，我很满意。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的对新租的房子有什么看法？"
+                }
+              ],
+              "de": "女的对新租的房子有什么看法？",
+              "luaChon": [
+                "离地铁站太远了",
+                "房租比预算高很多",
+                "采光好而且很安静",
+                "打算很快再换一套"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 不过阳台朝南，光线特别充足，周围又安静，我很满意 — \"Nhưng ban công hướng nam, ánh sáng đặc biệt đầy đủ, xung quanh lại yên tĩnh, tôi rất hài lòng.\" 阳台 (yángtái) = ban công, 光线 (guāngxiàn) = ánh sáng, 充足 (chōngzú) = đầy đủ. Cô chỉ nói đi tàu mất 40 phút (xa trung tâm), không nói xa ga tàu hay định đổi nhà.",
+              "tu": [
+                "阳台",
+                "光线",
+                "充足"
+              ]
+            },
+            {
+              "id": "7",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "你这几天黑眼圈这么重，是不是晚上喝浓茶喝得睡不着？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "我晚饭后早就不喝茶了，主要是躺床上总忍不住刷短视频，一不小心就看到凌晨一点。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的最近为什么没睡好？"
+                }
+              ],
+              "de": "男的最近为什么没睡好？",
+              "luaChon": [
+                "晚上喝了太多浓茶",
+                "睡前一直在看手机",
+                "最近加班到凌晨",
+                "床铺睡起来不舒服"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe then chốt: 主要是躺床上总忍不住刷短视频，一不小心就看到凌晨一点 — \"Chủ yếu là nằm trên giường cứ không kìm được mà lướt video ngắn, sơ ý một chút đã xem tới một giờ sáng.\" 忍不住 (rěnbuzhù) = không nhịn được, 凌晨 (língchén) = rạng sáng. Uống trà đặc bị phủ định (早就不喝茶了), tăng ca không có trong bài.",
+              "tu": [
+                "忍不住",
+                "凌晨",
+                "主要"
+              ]
+            },
+            {
+              "id": "8",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "家里那台几乎没用过的榨汁机和几箱旧书，你打算怎么处理？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "直接扔了太可惜，我已经挂到二手交易平台上了，既能腾出空间，又能让需要的人继续用。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的怎么处理那些闲置物品？"
+                }
+              ],
+              "de": "女的怎么处理那些闲置物品？",
+              "luaChon": [
+                "全部分类扔掉了",
+                "打包送给了亲戚",
+                "收进储藏室留着",
+                "放到网上转卖了"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe then chốt: 我已经挂到二手交易平台上了，既能腾出空间，又能让需要的人继续用 — \"Tôi đã đăng lên nền tảng giao dịch đồ cũ rồi, vừa giải phóng không gian vừa để người cần dùng tiếp.\" 处理 (chǔlǐ) = xử lý, 平台 (píngtái) = nền tảng, 空间 (kōngjiān) = không gian. Vứt đi bị bác (直接扔了太可惜), tặng họ hàng không được nhắc.",
+              "tu": [
+                "处理",
+                "平台",
+                "空间"
+              ]
+            },
+            {
+              "id": "9",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "爷爷，以后复查不用大清早去医院排队了，用手机就能提前挂号。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "我年纪大了记不住那么多步骤，你拿支笔按顺序写在本子上，我照着操作就行。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "爷爷希望孙女帮他做什么？"
+                }
+              ],
+              "de": "爷爷希望孙女帮他做什么？",
+              "luaChon": [
+                "把操作步骤写下来",
+                "明天陪他去医院排队",
+                "替他保管好新手机",
+                "帮他约位熟悉的医生"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 你拿支笔按顺序写在本子上，我照着操作就行 — \"Cháu lấy bút ghi theo thứ tự vào vở, ông cứ làm theo là được.\" 挂号 (guàhào) = lấy số khám bệnh, 顺序 (shùnxù) = thứ tự, 操作 (cāozuò) = thao tác. Cháu nói không cần xếp hàng nữa, ông muốn tự thao tác theo ghi chép chứ không nhờ đi cùng.",
+              "tu": [
+                "挂号",
+                "顺序",
+                "操作"
+              ]
+            },
+            {
+              "id": "10",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "你准备汉语五级考试才半年，听力进步怎么这么明显？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "光背单词不够，我每天早晚各听十五分钟中文广播，遇到地道表达就记下来反复跟读。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的提高听力的方法是什么？"
+                }
+              ],
+              "de": "女的提高听力的方法是什么？",
+              "luaChon": [
+                "每天背大量新单词",
+                "报名参加了辅导班",
+                "坚持听广播并跟读",
+                "只做往年的模拟题"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 我每天早晚各听十五分钟中文广播，遇到地道表达就记下来反复跟读 — \"Sáng tối mỗi buổi tôi nghe đài tiếng Trung 15 phút, gặp cách diễn đạt tự nhiên thì ghi lại đọc theo nhiều lần.\" 明显 (míngxiǎn) = rõ rệt, 广播 (guǎngbō) = phát thanh/đài, 反复 (fǎnfù) = lặp đi lặp lại. Chỉ học từ bị bác (光背单词不够).",
+              "tu": [
+                "明显",
+                "广播",
+                "反复"
+              ]
+            },
+            {
+              "id": "11",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "你上个月去成都旅游，是不是在熊猫基地待得最开心？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "看熊猫当然有趣，不过让我印象最深的，其实是坐在老茶馆里喝盖碗茶，听当地老人聊天，特别放松。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "这次旅行让男的印象最深的是什么？"
+                }
+              ],
+              "de": "这次旅行让男的印象最深的是什么？",
+              "luaChon": [
+                "在基地近距离看熊猫",
+                "品尝各种麻辣小吃",
+                "认识了一位热心导游",
+                "在老茶馆里悠闲喝茶"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe then chốt: 不过让我印象最深的，其实是坐在老茶馆里喝盖碗茶，听当地老人聊天 — \"Nhưng điều làm tôi ấn tượng sâu sắc nhất thật ra là ngồi trong quán trà cổ uống trà chén có nắp, nghe các cụ địa phương trò chuyện.\" 基地 (jīdì) = khu căn cứ/bảo tồn, 当地 (dāngdì) = địa phương, 放松 (fàngsōng) = thư giãn. Xem gấu trúc chỉ là thú vị (当然有趣), không phải ấn tượng nhất.",
+              "tu": [
+                "基地",
+                "当地",
+                "放松"
+              ]
+            },
+            {
+              "id": "12",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "工作三年了，我每个月工资也不低，可到年底一看存款几乎没涨，真愁人。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "你试试记账吧，我从去年开始把每笔开销都分类记录，很快就发现不少完全不必要的冲动消费。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的建议男的怎么做？"
+                }
+              ],
+              "de": "女的建议男的怎么做？",
+              "luaChon": [
+                "换一份收入更高的工作",
+                "记录并分类每笔开销",
+                "把全部工资存进银行",
+                "请朋友帮忙管理财务"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe then chốt: 你试试记账吧，我从去年开始把每笔开销都分类记录 — \"Cậu thử ghi chép chi tiêu xem, từ năm ngoái mình phân loại ghi lại từng khoản chi.\" 存款 (cúnkuǎn) = tiền tiết kiệm, 冲动 (chōngdòng) = bốc đồng, 消费 (xiāofèi) = tiêu dùng. Đổi việc hay gửi hết ngân hàng đều không được đề cập.",
+              "tu": [
+                "存款",
+                "冲动",
+                "消费"
+              ]
+            },
+            {
+              "id": "13",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "我办公桌上这盆绿植叶子都发黄了，我明明天天给它浇水呀，怎么还越养越差？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "问题就出在浇得太勤了。这种植物怕积水，土不干就别浇，不然根部容易腐烂。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "这盆植物的叶子为什么发黄？"
+                }
+              ],
+              "de": "这盆植物的叶子为什么发黄？",
+              "luaChon": [
+                "浇水的次数太多了",
+                "办公室里缺少阳光",
+                "花盆太小装不下根",
+                "好几天忘记浇水了"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 问题就出在浇得太勤了。这种植物怕积水…不然根部容易腐烂 — \"Vấn đề chính ở chỗ tưới quá thường xuyên. Loại cây này sợ úng nước… nếu không rễ dễ thối.\" 植物 (zhíwù) = thực vật/cây cối, 明明 (míngmíng) = rõ ràng là, 不然 (bùrán) = nếu không thì. Thiếu nắng hay quên tưới đều sai ngược với lời nghe.",
+              "tu": [
+                "植物",
+                "明明",
+                "不然"
+              ]
+            },
+            {
+              "id": "14",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "明天上午的项目汇报只有十分钟，可我准备了三十多页幻灯片，总觉得每张都舍不得删。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "时间这么紧，讲太细反而抓不住重点。你把次要的数据放到附录里，正文只突出三个核心结论就够了。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的对男的汇报有什么建议？"
+                }
+              ],
+              "de": "女的对男的汇报有什么建议？",
+              "luaChon": [
+                "申请延长汇报的时间",
+                "多补充一些详细数据",
+                "精简内容并突出重点",
+                "把所有幻灯片都删掉"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 你把次要的数据放到附录里，正文只突出三个核心结论就够了 — \"Anh đưa số liệu thứ yếu vào phụ lục, phần chính chỉ cần làm nổi bật ba kết luận cốt lõi là đủ.\" 汇报 (huìbào) = báo cáo, 反而 (fǎn'ér) = trái lại, 突出 (tūchū) = làm nổi bật. Xin kéo dài hay xoá hết đều không phải ý cô.",
+              "tu": [
+                "汇报",
+                "反而",
+                "突出"
+              ]
+            },
+            {
+              "id": "15",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "听说你最近迷上游泳了？以前你下班不是总喊累，回家就躺着吗？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "老坐在电脑前，肩膀疼得厉害。报了个晚上的游泳班，游了一个月，不但不疼了，还认识了好几个志同道合的朋友。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的最初为什么去学游泳？"
+                }
+              ],
+              "de": "男的最初为什么去学游泳？",
+              "luaChon": [
+                "想在夏天去海边玩儿",
+                "为了结交更多新朋友",
+                "公司组织了游泳比赛",
+                "缓解久坐引起的肩疼"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe then chốt: 老坐在电脑前，肩膀疼得厉害。报了个晚上的游泳班 — \"Ngồi suốt trước máy tính, vai đau dữ dội. Đăng ký lớp bơi buổi tối…\" 肩膀 (jiānbǎng) = bờ vai, 厉害 (lìhai) = dữ dội/nặng. Bẫy: kết bạn mới là lợi ích thu được SAU KHI đi bơi (还认识了…), không phải lý do ban đầu.",
+              "tu": [
+                "肩膀",
+                "厉害",
+                "缓解"
+              ]
+            },
+            {
+              "id": "16",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "快过中秋节了，给客户准备的月饼礼盒还是照去年的标准订购吗？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "今年换一种吧，过度包装既花钱又不环保，咱们订那家老字号的低糖手工月饼，简单大方，大家也爱吃。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的想买什么样的月饼？"
+                }
+              ],
+              "de": "女的想买什么样的月饼？",
+              "luaChon": [
+                "包装豪华的高档礼盒",
+                "包装简单且低糖的",
+                "和去年完全一样的款式",
+                "价格最便宜的散装月饼"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe then chốt: 过度包装既花钱又不环保，咱们订那家老字号的低糖手工月饼，简单大方 — \"Bao bì quá cầu kỳ vừa tốn tiền vừa không thân thiện môi trường, ta đặt bánh trung thu thủ công ít đường của tiệm lâu đời đó, đơn giản trang nhã.\" 过度 (guòdù) = quá mức, 包装 (bāozhuāng) = bao bì, 手工 (shǒugōng) = thủ công. Bao bì xa hoa bị bác trực tiếp.",
+              "tu": [
+                "过度",
+                "包装",
+                "手工"
+              ]
+            },
+            {
+              "id": "17",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "你们部门实行每周两天居家办公以后，工作效率有没有受到影响？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "日常任务反而完成得更快，省下了每天两小时通勤时间。不过需要集体讨论方案时，还是面对面沟通更顺畅。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的认为居家办公怎么样？"
+                }
+              ],
+              "de": "男的认为居家办公怎么样？",
+              "luaChon": [
+                "适合处理日常任务",
+                "让工作效率明显下降",
+                "比面对面讨论更顺畅",
+                "每天都要延长工作时间"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 日常任务反而完成得更快，省下了每天两小时通勤时间。不过需要集体讨论方案时，还是面对面沟通更顺畅 — \"Nhiệm vụ hằng ngày ngược lại hoàn thành nhanh hơn… nhưng khi cần thảo luận phương án tập thể thì trao đổi trực tiếp vẫn trôi chảy hơn.\" 实行 (shíxíng) = thực thi, 效率 (xiàolǜ) = hiệu suất, 方案 (fāng'àn) = phương án. Hiệu suất không giảm mà tăng với việc hằng ngày.",
+              "tu": [
+                "实行",
+                "效率",
+                "方案"
+              ]
+            },
+            {
+              "id": "18",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "你家客厅空调昨晚不是嗡嗡作响吗？维修师傅来看过了吗，修一次贵不贵？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "我本来以为零件坏了，差点儿买新的，结果师傅拆开一看，全是灰尘堵住了过滤网，清洗完立刻就安静了。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "空调为什么发出响声？"
+                }
+              ],
+              "de": "空调为什么发出响声？",
+              "luaChon": [
+                "内部零件老化坏了",
+                "使用了十几年太旧了",
+                "过滤网积了太多灰尘",
+                "安装的位置不够平稳"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 哪儿用换零件啊，师傅拆开一看，全是灰尘堵住了过滤网，清洗干净后立刻就安静了 — \"Đâu có cần thay linh kiện, thợ tháo ra xem toàn là bụi bám kín lưới lọc, rửa sạch xong êm ngay.\" 拆 (chāi) = tháo ra, 灰尘 (huīchén) = bụi bẩn, 故障 (gùzhàng) = sự cố/hỏng hóc. Hỏng linh kiện chỉ là anh tưởng nhầm ban đầu.",
+              "tu": [
+                "拆",
+                "灰尘",
+                "故障"
+              ]
+            },
+            {
+              "id": "19",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "那场民族乐器和交响乐合作的音乐会，开票十分钟就被抢光了，你居然弄到了票？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "我哪有那么快的手速，是乐团里拉二胡的朋友留了两张中间排的赠票，特意送给咱们的。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的怎么得到音乐会门票的？"
+                }
+              ],
+              "de": "男的怎么得到音乐会门票的？",
+              "luaChon": [
+                "开票后在网上抢到的",
+                "乐团里的朋友赠送的",
+                "花高价从别人手里买的",
+                "参加抽奖活动赢来的"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe then chốt: 是乐团里拉二胡的朋友留了两张中间排的赠票，特意送给咱们的 — \"Là người bạn kéo đàn nhị hồ trong dàn nhạc giữ cho hai vé mời hàng giữa, cố ý tặng chúng ta.\" 居然 (jūrán) = không ngờ lại, 民族 (mínzú) = dân tộc, 特意 (tèyì) = cố ý/đặc biệt. Anh phủ nhận việc tự săn vé (我哪有那么快的手速).",
+              "tu": [
+                "居然",
+                "民族",
+                "特意"
+              ]
+            },
+            {
+              "id": "20",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "外面艳阳高照的，我们飞厦门的航班怎么突然通知延误两个小时？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "我刚查了航旅信息，不是这边天气有问题，而是厦门那边起了大雾，好多落地航班都在排队等待。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "航班为什么延误了？"
+                }
+              ],
+              "de": "航班为什么延误了？",
+              "luaChon": [
+                "出发机场下起暴雨",
+                "飞机需要临时检修",
+                "乘客还没全部登机",
+                "目的地机场有大雾"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe then chốt: 不是这边天气有问题，而是厦门那边起了大雾 — \"Không phải thời tiết bên này có vấn đề, mà là bên Hạ Môn có sương mù dày đặc.\" 航班 (hángbān) = chuyến bay, 延误 (yánwù) = hoãn/trễ chuyến, 雾 (wù) = sương mù. Sân bay đi đang nắng đẹp (艳阳高照), bảo dưỡng hay chờ khách không được nhắc.",
+              "tu": [
+                "航班",
+                "延误",
+                "雾"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 — Nghe đoạn hội thoại dài (4–5 lượt lời) và câu hỏi, chọn đáp án đúng. Chỉ nghe MỘT lần.",
+          "ngheLan": 1,
+          "cau": [
+            {
+              "id": "21",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "周末我去逛了城西那条改造后的老街，变化大得我差点儿认不出来了。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "我记得以前那儿房子挺破旧的，是不是把老建筑全拆了重建的？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "恰恰相反，设计师保留了青砖木门的原貌，只是把内部翻新了，引进了独立书店和手工皮具作坊。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "既留住了历史韵味，又增加了现代功能，难怪最近那么多年轻人去打卡。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "那条老街是怎么改造的？"
+                }
+              ],
+              "de": "那条老街是怎么改造的？",
+              "luaChon": [
+                "保留外貌并翻新内部",
+                "全部拆除后建了商场",
+                "只允许当地居民进入",
+                "改建成大型汽车站"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 恰恰相反，设计师保留了青砖木门的原貌，只是把内部翻新了 — \"Hoàn toàn ngược lại, kiến trúc sư giữ nguyên dáng vẻ tường gạch xanh cửa gỗ, chỉ cải tạo lại bên trong.\" 改造 (gǎizào) = cải tạo, 保留 (bǎoliú) = giữ lại, 拆 (chāi) = phá dỡ. Phương án phá bỏ toàn bộ bị bác thẳng bằng 恰恰相反.",
+              "tu": [
+                "改造",
+                "保留",
+                "建筑"
+              ]
+            },
+            {
+              "id": "22",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "听说你辞掉了广告公司的高薪职位，转行去当少儿美术老师了？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "对，上个月刚办完离职手续。朋友们一开始也都替我惋惜，觉得太冒险了。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "那你为什么还是下定决心换行业呢？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "以前天天熬夜赶方案，身体吃不消，也没成就感。现在虽然收入降了一些，但看着孩子们自由画画，我每天都很踏实。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "女的为什么决定转行？"
+                }
+              ],
+              "de": "女的为什么决定转行？",
+              "luaChon": [
+                "广告公司倒闭裁员了",
+                "想赚比以前更多的钱",
+                "原工作压力大缺成就感",
+                "朋友强烈推荐她去教书"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 以前天天熬夜赶方案，身体吃不消，也没成就感 — \"Trước kia ngày nào cũng thức đêm chạy phương án, sức khoẻ không chịu nổi, cũng chẳng có cảm giác thành tựu.\" 辞职/辞掉 (cídiào) = từ bỏ/nghỉ việc, 熬夜 (áoyè) = thức khuya, 成就感 (chéngjiùgǎn) = cảm giác thành tựu. Thu nhập mới còn GIẢM đi, và bạn bè ban đầu tiếc thay chứ không khuyên.",
+              "tu": [
+                "熬夜",
+                "方案",
+                "收入"
+              ]
+            },
+            {
+              "id": "23",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "这批从越南运过来的红心火龙果，客户反馈怎么样？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "味道特别受欢迎，甜度比上一批还高，复购率涨了不少。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "那运输过程中的损耗控制得还好吧？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "这次全程用了恒温冷链车，损耗率降到了百分之三以下，不过包装箱成本稍微涨了一点儿。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "下周开会咱们再跟供应商谈谈包装的事，争取把成本也压下来。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "关于这批火龙果，男的提到了什么？"
+                }
+              ],
+              "de": "关于这批火龙果，男的提到了什么？",
+              "luaChon": [
+                "运输损耗率明显上升",
+                "客户反馈好且损耗低",
+                "甜度不如上一批高",
+                "包装箱成本大幅下降"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe then chốt: 味道特别受欢迎，甜度比上一批还高…损耗率降到了百分之三以下 — \"Hương vị rất được ưa chuộng, độ ngọt còn cao hơn lô trước… tỷ lệ hao hụt giảm xuống dưới 3%.\" 客户 (kèhù) = khách hàng, 成本 (chéngběn) = chi phí, 运输 (yùnshū) = vận chuyển. Chi phí thùng đóng gói tăng nhẹ chứ không giảm, độ ngọt cao hơn chứ không kém.",
+              "tu": [
+                "客户",
+                "成本",
+                "运输"
+              ]
+            },
+            {
+              "id": "24",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "妈，您刚在手机上下载那个修图软件时，怎么全都点了允许啊？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "我怕不点允许就打不开，再说那上面字太小了，我哪看得清。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "修图软件只需要访问相册就够了，没必要让它读取您的通讯录和位置信息，容易泄露个人隐私。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "原来还有这么多讲究！那你快帮我到设置里把不需要的权限关掉吧。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "男的提醒妈妈注意什么？"
+                }
+              ],
+              "de": "男的提醒妈妈注意什么？",
+              "luaChon": [
+                "不要用手机下载软件",
+                "给手机换更大的屏幕",
+                "每天清理相册里的照片",
+                "谨慎授权以保护个人隐私"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe then chốt: 没必要让它读取您的通讯录和位置信息，容易泄露个人隐私 — \"Không cần thiết cho nó đọc danh bạ và vị trí của mẹ, dễ làm lộ quyền riêng tư cá nhân.\" 软件 (ruǎnjiàn) = phần mềm, 位置 (wèizhi) = vị trí, 隐私 (yǐnsī) = sự riêng tư. Anh không cấm mẹ tải phần mềm mà chỉ bảo tắt các quyền không cần thiết.",
+              "tu": [
+                "软件",
+                "位置",
+                "隐私"
+              ]
+            },
+            {
+              "id": "25",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "楼下王阿姨夸你家那只小狗真懂事，晚上从不乱叫，出门也总是乖乖跟着你。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "其实刚领养回来那两个月，它一听见走廊有动静就叫个不停，搞得我特别不好意思。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "后来是怎么改掉这个毛病的？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "我专门请教了训犬师，每天带它消耗足够体力，又坚持用零食奖励引导，练了一个多月才见效。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "关于男的养的小狗，可以知道什么？"
+                }
+              ],
+              "de": "关于男的养的小狗，可以知道什么？",
+              "luaChon": [
+                "经过训练才变得很乖",
+                "从小就从来不爱乱叫",
+                "是楼下王阿姨送给他的",
+                "每天都不愿意出门散步"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 刚领养回来那两个月，它一听见走廊有动静就叫个不停…我专门请教了训犬师…练了一个多月才见效 — \"Hai tháng đầu mới nhận nuôi nó cứ nghe tiếng động là sủa không ngừng… tôi đã nhờ chuyên gia huấn luyện… tập hơn một tháng mới có hiệu quả.\" 请教 (qǐngjiào) = thỉnh giáo/hỏi kinh nghiệm, 奖励 (jiǎnglì) = khen thưởng, 引导 (yǐndǎo) = hướng dẫn. Trước đây nó hay sủa chứ không phải từ nhỏ đã ngoan.",
+              "tu": [
+                "请教",
+                "奖励",
+                "引导"
+              ]
+            },
+            {
+              "id": "26",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "下个月在岘港举办的东亚文化交流论坛，咱们团队的行程都定下来了吗？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "机票和酒店已经确认好了，就是主旨演讲的同声传译还没最终敲定。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "离论坛只剩三周了，翻译人选可不能拖，必须找熟悉两地文化背景的专业译员。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "放心吧，外语学院的林教授推荐了两位经验丰富的译员，明天上午我安排线上面试。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "明天上午女的要做什么？"
+                }
+              ],
+              "de": "明天上午女的要做什么？",
+              "luaChon": [
+                "预订去岘港的机票酒店",
+                "拜访外语学院的林教授",
+                "线上面试两位专业译员",
+                "修改主旨演讲的中文稿"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 外语学院的林教授推荐了两位经验丰富的译员，明天上午我安排线上面试 — \"Giáo sư Lâm ở Học viện Ngoại ngữ giới thiệu hai phiên dịch viên giàu kinh nghiệm, sáng mai tôi sắp xếp phỏng vấn trực tuyến.\" 交流 (jiāoliú) = giao lưu, 确认 (quèrèn) = xác nhận, 推荐 (tuījiàn) = giới thiệu. Vé máy bay và khách sạn đã chốt xong rồi.",
+              "tu": [
+                "交流",
+                "确认",
+                "推荐"
+              ]
+            },
+            {
+              "id": "27",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "市图书馆旁边那家二十四小时书店，昨晚十一点多我去的时候，居然坐了大半屋子人。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "那么晚了，大家不都在家休息吗？去书店的大多是备考的大学生吧？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "不全是，我发现有刚下夜班的医生、准备演讲稿的上班族，还有单纯想找个安静角落读会儿书的市民。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "看来快节奏的城市生活里，人们真的很需要这样一处亮着灯的安静空间。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "女的在深夜的书店发现了什么？"
+                }
+              ],
+              "de": "女的在深夜的书店发现了什么？",
+              "luaChon": [
+                "晚上十一点后几乎没人",
+                "来读书的都是大学生",
+                "书店里的灯光太暗了",
+                "各行各业的人都在看书"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe then chốt: 不全是，我发现有刚下夜班的医生、准备演讲稿的上班族，还有单纯想找个安静角落读会儿书的市民 — \"Không hoàn toàn đâu, tôi thấy có bác sĩ vừa tan ca đêm, nhân viên văn phòng chuẩn bị bài phát biểu và cả người dân chỉ muốn tìm góc yên tĩnh đọc sách.\" 单纯 (dānchún) = đơn thuần, 角落 (jiǎoluò) = góc, 节奏 (jiézòu) = nhịp điệu. Chỉ có sinh viên bị bác rõ bằng 不全是.",
+              "tu": [
+                "单纯",
+                "角落",
+                "节奏"
+              ]
+            },
+            {
+              "id": "28",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "我的硕士论文还有两个月就要交初稿了，可一想到要写三万字，我就焦虑得不知从哪儿下手。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "我去年写论文时也一样。后来导师教我把大任务拆成每周的小目标，比如这周只整理文献，下周写完第一章。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "这样压力确实会小很多，不过我总担心写到一半方向偏了。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "那就别等全部写完再给导师看，每写完一章就约时间请导师提意见，能少走很多弯路。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "关于写论文，女的没有提到哪条建议？"
+                }
+              ],
+              "de": "关于写论文，女的没有提到哪条建议？",
+              "luaChon": [
+                "把大任务拆成每周目标",
+                "找同学帮忙修改文章",
+                "先花一周时间整理文献",
+                "每写完一章就请教导师"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe nhắc đủ 3 cách: 把大任务拆成每周的小目标 (chia thành mục tiêu tuần), 这周只整理文献 (tổng hợp tài liệu), 每写完一章就约时间请导师提意见 (viết xong mỗi chương nhờ giảng viên hướng dẫn góp ý). 论文 (lùnwén) = luận văn, 焦虑 (jiāolǜ) = lo âu, 导师 (dǎoshī) = giảng viên hướng dẫn. Không hề nhắc việc nhờ bạn học sửa bài ⇒ đáp án là lựa chọn thứ hai.",
+              "tu": [
+                "论文",
+                "焦虑",
+                "目标"
+              ]
+            },
+            {
+              "id": "29",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nu",
+                  "t": "听说你给老家爸妈的新房全装上了智能家电，他们用得习惯吗？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "刚开始我光顾着图新鲜，连窗帘和灯光都设成了手机控制，结果我爸晚上起夜找不到手机，气得直抱怨。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "老人确实更习惯顺手按开关，那你后来怎么解决的？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "我请电工保留了所有传统的墙壁开关，只保留了语音关灯和燃气报警这两个最实用的功能，现在他们夸方便极了。"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的后来对家里的设备做了什么调整？"
+                }
+              ],
+              "de": "男的后来对家里的设备做了什么调整？",
+              "luaChon": [
+                "保留传统开关并精简功能",
+                "把所有智能家电都退货了",
+                "给爸爸换了部新款手机",
+                "取消了燃气自动报警功能"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe then chốt: 我请电工保留了所有传统的墙壁开关，只保留了语音关灯和燃气报警这两个最实用的功能 — \"Tôi nhờ thợ điện giữ lại toàn bộ công tắc tường truyền thống, chỉ giữ hai tính năng thiết thực nhất là tắt đèn bằng giọng nói và báo rò ga.\" 抱怨 (bàoyuàn) = phàn nàn, 实用 (shíyòng) = thiết thực, 调整 (tiáozhěng) = điều chỉnh. Không trả hàng cũng không bỏ báo rò ga.",
+              "tu": [
+                "抱怨",
+                "实用",
+                "调整"
+              ]
+            },
+            {
+              "id": "30",
+              "kieu": "chon",
+              "nghe": [
+                {
+                  "g": "zh-nam",
+                  "t": "咱们社区下个月办的公益长跑活动，报名人数已经超过预期了吗？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "嗯，原计划招三百人，结果四天就报满了。报名费扣除基本物料开销后，将全部用来给山区小学添置图书。"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "真有意义！那我现在还能做什么，帮着跑个全程？"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "参赛名额已经满了，不过沿途的补给站还缺十来名负责发水和引导路线的志愿者，你要不要加入？"
+                },
+                {
+                  "g": "zh-nam",
+                  "t": "没问题，算我一个！"
+                },
+                {
+                  "g": "zh-nu",
+                  "t": "男的最后决定在活动中担任什么角色？"
+                }
+              ],
+              "de": "男的最后决定在活动中担任什么角色？",
+              "luaChon": [
+                "参加全程比赛的选手",
+                "负责筹集图书的老师",
+                "补给站发水和引路的志愿者",
+                "记录活动花销的会计"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe then chốt: 参赛名额已经满了，不过沿途的补给站还缺十来名负责发水和引导路线的志愿者，你要不要加入？ / 没问题，算我一个！ — \"Suất chạy đã kín rồi, nhưng các trạm tiếp sức dọc đường còn thiếu hơn chục tình nguyện viên phát nước và chỉ đường, anh tham gia không?\" – \"Không vấn đề, tính tôi một suất!\" 预期 (yùqī) = dự kiến, 公益 (gōngyì) = công ích/thiện nguyện, 志愿者 (zhìyuànzhě) = tình nguyện viên.",
+              "tu": [
+                "预期",
+                "公益",
+                "志愿者"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 (tiếp) — Nghe một đoạn văn ngắn rồi trả lời 3 câu hỏi. Chỉ nghe MỘT lần.",
+          "ngheLan": 1,
+          "nghe": [
+            {
+              "g": "zh-nu",
+              "t": "过去提到城市公园，人们往往会想到占地面积很大、离家挺远的郊区绿地，周末才能专门坐车去一趟。近年来，许多城市开始利用街角闲置的空地、拆迁后留下的边角地块，建设了一批小巧精致的“口袋公园”。"
+            },
+            {
+              "g": "zh-nu",
+              "t": "别看它们面积通常只有几百到几千平方米，里面的设施却非常贴心：有防滑的健身步道、遮阳的长椅，还有适合孩子玩耍的沙坑。清晨，附近老人来这儿打太极；午休时，写字楼里的年轻人端杯咖啡在树荫下放松片刻；傍晚，邻居们推着婴儿车聚在一起聊天。口袋公园把绿色送到了居民家门口，也悄悄拉近了人与人之间的距离。"
+            },
+            {
+              "g": "zh-nam",
+              "t": "“口袋公园”通常是建在什么地方的？"
+            },
+            {
+              "g": "zh-nam",
+              "t": "根据这段话，口袋公园有什么特点？"
+            },
+            {
+              "g": "zh-nam",
+              "t": "这段话主要想说明什么？"
+            }
+          ],
+          "cau": [
+            {
+              "id": "31",
+              "kieu": "chon",
+              "de": "“口袋公园”通常是建在什么地方的？",
+              "luaChon": [
+                "远离市区的郊区山地",
+                "街角闲置的小块空地",
+                "大型商场的屋顶平台",
+                "新建学校的教学楼旁"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe: 许多城市开始利用街角闲置的空地、拆迁后留下的边角地块，建设了一批小巧精致的“口袋公园” — \"Nhiều thành phố bắt đầu tận dụng khoảng đất trống bỏ không ở góc phố, mảnh đất góc cạnh sau giải toả để xây dựng loạt 'công viên bỏ túi'.\" 利用 (lìyòng) = tận dụng, 建设 (jiànshè) = xây dựng, 设施 (shèshī) = cơ sở vật chất. Ngoại ô xa xôi là đặc điểm của công viên truyền thống trước đây.",
+              "tu": [
+                "利用",
+                "建设",
+                "设施"
+              ]
+            },
+            {
+              "id": "32",
+              "kieu": "chon",
+              "de": "根据这段话，口袋公园有什么特点？",
+              "luaChon": [
+                "占地面积十分辽阔",
+                "只面向老年人开放",
+                "需要提前预约门票",
+                "面积虽小但设施贴心"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe: 别看它们面积通常只有几百到几千平方米，里面的设施却非常贴心 — \"Đừng thấy diện tích chúng thường chỉ vài trăm đến vài nghìn mét vuông, tiện ích bên trong lại rất chu đáo.\" 面积 (miànjī) = diện tích, 健身 (jiànshēn) = rèn luyện sức khoẻ, 距离 (jùlí) = khoảng cách. Bài nói rõ cả người già, người trẻ văn phòng lẫn trẻ nhỏ đều dùng.",
+              "tu": [
+                "面积",
+                "健身",
+                "距离"
+              ]
+            },
+            {
+              "id": "33",
+              "kieu": "chon",
+              "de": "这段话主要想说明什么？",
+              "luaChon": [
+                "口袋公园便利生活并拉近邻里距离",
+                "城市应该拆除所有传统大型公园",
+                "年轻上班族午休时间普遍不够长",
+                "新建住宅区必须配备大型游乐场"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe kết đoạn: 口袋公园把绿色送到了居民家门口，也悄悄拉近了人与人之间的距离 — \"Công viên bỏ túi đưa mảng xanh đến tận cửa nhà cư dân, đồng thời âm thầm kéo gần khoảng cách giữa người với người.\" 居民 (jūmín) = cư dân, 悄悄 (qiāoqiāo) = lặng lẽ/âm thầm. Không có ý phá bỏ công viên lớn hay phàn nàn giờ nghỉ trưa.",
+              "tu": [
+                "居民",
+                "悄悄",
+                "便利"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 (tiếp) — Nghe một đoạn văn ngắn rồi trả lời 3 câu hỏi. Chỉ nghe MỘT lần.",
+          "ngheLan": 1,
+          "nghe": [
+            {
+              "g": "zh-nam",
+              "t": "林远的家乡是一座有几百年历史的陶瓷古镇。前些年，由于老作坊的款式多年不变，加上年轻一代大多外出打工，镇上的陶瓷生意一天比一天冷清。大学学工业设计的林远毕业后，在城里工作了两年，却出人意料地辞职回到了家乡。"
+            },
+            {
+              "g": "zh-nam",
+              "t": "他没有否定老手艺，而是跟着村里的老师傅学了整整一年拉坯和配釉，摸透了传统工艺的精髓。接着，他结合现代审美，设计出线条简洁、轻便防烫的日常茶具，还把拉坯烧窑的过程拍成短视频发到网上。不到两年，小作坊的订单排到了三个月后，好几位原本在外务工的同乡也回来加入了他的团队。"
+            },
+            {
+              "g": "zh-nu",
+              "t": "以前镇上的陶瓷生意为什么越来越冷清？"
+            },
+            {
+              "g": "zh-nu",
+              "t": "林远回到家乡后，先做了什么？"
+            },
+            {
+              "g": "zh-nu",
+              "t": "林远的尝试带来了什么结果？"
+            }
+          ],
+          "cau": [
+            {
+              "id": "34",
+              "kieu": "chon",
+              "de": "以前镇上的陶瓷生意为什么越来越冷清？",
+              "luaChon": [
+                "当地缺少烧制陶瓷的原料",
+                "古镇交通不便无法运货",
+                "产品款式陈旧且年轻人流失",
+                "政府禁止老作坊继续生产"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe: 由于老作坊的款式多年不变，加上年轻一代大多外出打工，镇上的陶瓷生意一天比一天冷清 — \"Do mẫu mã xưởng cũ nhiều năm không đổi, cộng thêm thế hệ trẻ phần lớn đi làm ăn xa, việc buôn bán gốm sứ trong thị trấn ngày càng ảm đạm.\" 由于 (yóuyú) = do/bởi vì, 加上 (jiāshàng) = cộng thêm, 传统 (chuántǒng) = truyền thống. Thiếu nguyên liệu hay cấm sản xuất không được nhắc.",
+              "tu": [
+                "由于",
+                "加上",
+                "传统"
+              ]
+            },
+            {
+              "id": "35",
+              "kieu": "chon",
+              "de": "林远回到家乡后，先做了什么？",
+              "luaChon": [
+                "向老师傅系统学习传统手艺",
+                "立刻在网上直播卖传统花瓶",
+                "把村里的老作坊全部卖掉",
+                "邀请城里的设计师来办展览"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe: 他没有否定老手艺，而是跟着村里的老师傅学了整整一年拉坯和配釉，摸透了传统工艺的精髓 — \"Anh không phủ định nghề cũ, mà theo nghệ nhân lão làng học trọn một năm vuốt gốm và pha men, nắm vững tinh hoa kỹ nghệ truyền thống.\" 否定 (fǒudìng) = phủ định, 工艺 (gōngyì) = công nghệ/kỹ nghệ thủ công. Quay video ngắn là việc anh làm SAU khi thiết kế mẫu mới (接着…还…).",
+              "tu": [
+                "否定",
+                "工艺",
+                "结合"
+              ]
+            },
+            {
+              "id": "36",
+              "kieu": "chon",
+              "de": "林远的尝试带来了什么结果？",
+              "luaChon": [
+                "作品因为太贵一直卖不出去",
+                "他不得不再次回到城里打工",
+                "村里的老师傅都改行做电商",
+                "订单大增并吸引同乡回乡加入"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe: 不到两年，小作坊的订单排到了三个月后，好几位原本在外务工的同乡也回来加入了他的团队 — \"Chưa đầy hai năm, đơn hàng của xưởng nhỏ đã kín tới ba tháng sau, mấy người đồng hương vốn đi làm xa cũng quay về gia nhập đội ngũ của anh.\" 尝试 (chángshì) = thử nghiệm, 团队 (tuánduì) = đội ngũ, 辞职 (cízhí) = nghỉ việc.",
+              "tu": [
+                "尝试",
+                "团队",
+                "辞职"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 (tiếp) — Nghe một đoạn văn ngắn rồi trả lời 3 câu hỏi. Chỉ nghe MỘT lần.",
+          "ngheLan": 1,
+          "nghe": [
+            {
+              "g": "zh-nu",
+              "t": "在智能手机普及的今天，我们每天都在地铁上、排队时浏览大量短资讯，这被称为“碎片化阅读”。这种方式获取消息确实快捷，能帮我们迅速了解热点动态，但如果长期只依赖它，大脑就会习惯走马观花，遇到需要耐心思考的长文章，往往看不了两页就觉得烦躁。"
+            },
+            {
+              "g": "zh-nu",
+              "t": "相比之下，深度阅读就像给思维做长跑训练，能帮我们建立系统的知识结构，锻炼独立判断的能力。其实两种方式并不矛盾：通勤路上可以用碎片时间浏览新闻，而每天晚上不妨关掉消息提醒，留出半小时安静读一本好书。坚持下来，你会发现自己的专注力明显回升。"
+            },
+            {
+              "g": "zh-nam",
+              "t": "长期只进行“碎片化阅读”容易带来什么问题？"
+            },
+            {
+              "g": "zh-nam",
+              "t": "关于两种阅读方式，说话人是什么态度？"
+            },
+            {
+              "g": "zh-nam",
+              "t": "说话人建议大家晚上怎么做？"
+            }
+          ],
+          "cau": [
+            {
+              "id": "37",
+              "kieu": "chon",
+              "de": "长期只进行“碎片化阅读”容易带来什么问题？",
+              "luaChon": [
+                "无法及时了解热点新闻",
+                "每天浪费大量通勤时间",
+                "记不住手机上的短资讯",
+                "面对长文章容易缺乏耐心"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe: 如果长期只依赖它，大脑就会习惯走马观花，遇到需要耐心思考的长文章，往往看不了两页就觉得烦躁 — \"Nếu lâu dài chỉ phụ thuộc vào nó, não sẽ quen cưỡi ngựa xem hoa, gặp bài dài cần kiên nhẫn suy nghĩ thường chưa đọc nổi hai trang đã thấy bồn chồn.\" 依赖 (yīlài) = phụ thuộc, 思考 (sīkǎo) = suy nghĩ, 耐心 (nàixīn) = kiên nhẫn. Hiểu nhanh tin nóng là ưu điểm chứ không phải vấn đề.",
+              "tu": [
+                "依赖",
+                "思考",
+                "耐心"
+              ]
+            },
+            {
+              "id": "38",
+              "kieu": "chon",
+              "de": "关于两种阅读方式，说话人是什么态度？",
+              "luaChon": [
+                "应该彻底禁止碎片化阅读",
+                "两者不矛盾可以合理搭配",
+                "深度阅读已经完全过时了",
+                "碎片化阅读比深度阅读更系统"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe: 其实两种方式并不矛盾：通勤路上可以用碎片时间浏览新闻，而每天晚上不妨关掉消息提醒，留出半小时安静读一本好书 — \"Thật ra hai cách không mâu thuẫn: trên đường đi làm có thể dùng thời gian vụn xem tin, còn mỗi tối hãy tắt thông báo dành nửa tiếng đọc sách sâu.\" 矛盾 (máodùn) = mâu thuẫn, 浏览 (liúlǎn) = xem lướt, 独立 (dúlì) = độc lập.",
+              "tu": [
+                "矛盾",
+                "浏览",
+                "独立"
+              ]
+            },
+            {
+              "id": "39",
+              "kieu": "chon",
+              "de": "说话人建议大家晚上怎么做？",
+              "luaChon": [
+                "通过长跑来提高记忆力",
+                "整理白天看过的所有热点",
+                "关掉提醒安静读半小时书",
+                "睡前不要接触任何读物"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe: 每天晚上不妨关掉消息提醒，留出半小时安静读一本好书 — \"Mỗi tối ngại gì không tắt thông báo tin nhắn, dành ra nửa tiếng yên tĩnh đọc một cuốn sách hay.\" 不妨 (bùfáng) = ngại gì không/nên thử, 提醒 (tíxǐng) = nhắc nhở/thông báo, 判断 (pànduàn) = phán đoán. \"Chạy đường dài\" chỉ là phép ví von (就像给思维做长跑训练), không phải khuyên đi chạy buổi tối.",
+              "tu": [
+                "不妨",
+                "提醒",
+                "判断"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 (tiếp) — Nghe một đoạn văn ngắn rồi trả lời 3 câu hỏi. Chỉ nghe MỘT lần.",
+          "ngheLan": 1,
+          "nghe": [
+            {
+              "g": "zh-nam",
+              "t": "随着城市老年人口增多，不少高龄或独居老人面临“买菜难、做饭累”的困扰。近几年，很多街道办起了社区食堂，每天提供清淡软烂、少油少盐的家常菜，还给七十岁以上老人提供补贴价，十来块钱就能吃上一荤两素。"
+            },
+            {
+              "g": "zh-nam",
+              "t": "不过，单纯靠政府补贴很难让食堂长久维持下去。于是，不少运营者换了个思路：把食堂面向所有居民开放，不仅欢迎老人，也吸引周边写字楼的上班族来吃午饭，同时推出小碗菜和按重量计费，避免浪费。这样一来，客流量稳步增长，食堂实现收支平衡，老人也能长期享受到实惠可口的饭菜。"
+            },
+            {
+              "g": "zh-nu",
+              "t": "社区食堂最初主要是为了解决什么问题？"
+            },
+            {
+              "g": "zh-nu",
+              "t": "食堂采取了什么办法来实现长期稳定运营？"
+            },
+            {
+              "g": "zh-nu",
+              "t": "食堂推出小碗菜和按重量计费有什么好处？"
+            }
+          ],
+          "cau": [
+            {
+              "id": "40",
+              "kieu": "chon",
+              "de": "社区食堂最初主要是为了解决什么问题？",
+              "luaChon": [
+                "高龄和独居老人做饭不便",
+                "周边上班族午休时间太短",
+                "街道缺少高档聚餐的场所",
+                "年轻居民不会自己做家常菜"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Lời nghe: 不少高龄或独居老人面临“买菜难、做饭累”的困扰。近几年，很多街道办起了社区食堂 — \"Không ít người cao tuổi hoặc sống một mình đối mặt nỗi khổ 'mua rau khó, nấu cơm mệt'. Mấy năm gần đây nhiều khu phố mở căng-tin cộng đồng.\" 面临 (miànlín) = đối mặt, 困扰 (kùnrǎo) = phiền toái/khó khăn, 补贴 (bǔtiē) = trợ giá. Đón dân văn phòng là bước mở rộng về sau để cân bằng thu chi.",
+              "tu": [
+                "面临",
+                "困扰",
+                "补贴"
+              ]
+            },
+            {
+              "id": "41",
+              "kieu": "chon",
+              "de": "食堂采取了什么办法来实现长期稳定运营？",
+              "luaChon": [
+                "大幅提高老人的用餐价格",
+                "减少菜品种类只做早餐",
+                "向全体居民和上班族开放",
+                "完全依靠增加财政补贴"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe: 单纯靠政府补贴很难让食堂长久维持下去。于是，不少运营者换了个思路：把食堂面向所有居民开放，不仅欢迎老人，也吸引周边写字楼的上班族来吃午饭 — \"Chỉ dựa vào trợ cấp khó duy trì lâu dài… nên mở cửa cho mọi cư dân, thu hút cả nhân viên văn phòng xung quanh.\" 维持 (wéichí) = duy trì, 思路 (sīlù) = hướng suy nghĩ, 平衡 (pínghéng) = cân bằng.",
+              "tu": [
+                "维持",
+                "思路",
+                "平衡"
+              ]
+            },
+            {
+              "id": "42",
+              "kieu": "chon",
+              "de": "食堂推出小碗菜和按重量计费有什么好处？",
+              "luaChon": [
+                "能大幅缩短排队付款时间",
+                "有助于减少食物的浪费",
+                "让菜品口味变得更重",
+                "方便食堂只接待老年顾客"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe: 同时推出小碗菜和按重量计费，避免浪费 — \"Đồng thời đưa ra món bát nhỏ và tính tiền theo cân nặng để tránh lãng phí.\" 推出 (tuīchū) = tung ra/đưa ra, 避免 (bìmiǎn) = tránh, 浪费 (làngfèi) = lãng phí. Món ăn vốn thanh đạm (清淡) chứ không đậm vị hơn.",
+              "tu": [
+                "推出",
+                "避免",
+                "浪费"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 (tiếp) — Nghe một đoạn văn ngắn rồi trả lời 3 câu hỏi. Chỉ nghe MỘT lần.",
+          "ngheLan": 1,
+          "nghe": [
+            {
+              "g": "zh-nu",
+              "t": "现在东西坏了，很多人第一反应是扔掉买个新的，但在我们小区门口，周师傅和朋友合伙开的一家旧物修理铺却生意红火。店里不到二十平方米，墙上挂满了各式工具，不管是松动的木椅、失灵的电风扇，还是走时不准的老挂钟，经他们的手大多能重获新生。"
+            },
+            {
+              "g": "zh-nu",
+              "t": "上个月，一位女士抱着一台用了二十多年的旧收音机找上门来，说那是父亲留下的唯一念想，跑了好几家店都说没法修。周师傅对照电路图折腾了三个晚上，硬是配齐了零件把它修好了。周师傅常说，修理铺收费不高，赚不了大钱，但每修好一件旧物，既减少了浪费，又替顾客留住了一段珍贵的回忆。"
+            },
+            {
+              "g": "zh-nam",
+              "t": "周师傅和朋友开的是一家什么店？"
+            },
+            {
+              "g": "zh-nam",
+              "t": "那位女士为什么一定要修那台旧收音机？"
+            },
+            {
+              "g": "zh-nam",
+              "t": "周师傅怎么看待自己的这份工作？"
+            }
+          ],
+          "cau": [
+            {
+              "id": "43",
+              "kieu": "chon",
+              "de": "周师傅和朋友开的是一家什么店？",
+              "luaChon": [
+                "专门收购旧家电的回收站",
+                "销售手工木家具的商店",
+                "修理各种日常旧物的小铺",
+                "收藏古董钟表的博物馆"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Lời nghe: 周师傅和朋友合伙开的一家旧物修理铺却生意红火…不管是松动的木椅、失灵的电风扇，还是走时不准的老挂钟，经他们的手大多能重获新生 — \"Tiệm sửa đồ cũ mà chú Chu mở cùng bạn lại làm ăn phát đạt… ghế gỗ, quạt điện, đồng hồ treo tường cũ qua tay họ phần lớn hồi sinh.\" 修理 (xiūlǐ) = sửa chữa, 工具 (gōngjù) = dụng cụ. Họ sửa đồ chứ không thu mua phế liệu hay bán đồ gỗ mới.",
+              "tu": [
+                "修理",
+                "工具",
+                "反应"
+              ]
+            },
+            {
+              "id": "44",
+              "kieu": "chon",
+              "de": "那位女士为什么一定要修那台旧收音机？",
+              "luaChon": [
+                "它现在的市场价值特别高",
+                "市面上已经买不到收音机了",
+                "她想把收音机高价转卖出去",
+                "那是她父亲留下的珍贵纪念"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lời nghe: 一位女士抱着一台用了二十多年的旧收音机找上门来，说那是父亲留下的唯一念想 — \"Một chị ôm chiếc đài cũ dùng hơn 20 năm đến, nói đó là kỷ vật duy nhất bố để lại.\" 收音机 (shōuyīnjī) = máy thu thanh/đài, 唯一 (wéiyī) = duy nhất, 回忆 (huíyì) = ký ức/kỷ niệm. Giá trị thị trường hay bán lại không hề có trong bài.",
+              "tu": [
+                "收音机",
+                "唯一",
+                "回忆"
+              ]
+            },
+            {
+              "id": "45",
+              "kieu": "chon",
+              "de": "周师傅怎么看待自己的这份工作？",
+              "luaChon": [
+                "收费高而且工作非常轻松",
+                "收入虽不多但很有意义",
+                "打算不久后关店改做别的行当",
+                "只愿意修理结构简单的木家具"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Lời nghe: 修理铺收费不高，赚不了大钱，但每修好一件旧物，既减少了浪费，又替顾客留住了一段珍贵的回忆 — \"Tiệm sửa thu phí không cao, chẳng kiếm được bộn tiền, nhưng mỗi lần sửa xong một món đồ cũ vừa giảm lãng phí vừa giữ lại ký ức quý giá cho khách.\" 看待 (kàndài) = nhìn nhận, 珍贵 (zhēnguì) = quý giá, 减少 (jiǎnshǎo) = giảm bớt.",
+              "tu": [
+                "看待",
+                "珍贵",
+                "减少"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doc",
+      "ten": "Đọc 阅读",
+      "kyNang": "doc",
+      "phut": 45,
+      "diemToiDa": 100,
+      "nhom": [
+        {
+          "huongDan": "Phần 1 — Đọc đoạn văn có chỗ trống được đánh số, chọn từ / cụm từ / câu thích hợp nhất điền vào mỗi chỗ trống.",
+          "doan": "近年来，街头巷尾的新式茶饮店越来越常见。过去，不少年轻人觉得传统工夫茶泡起来太麻烦，口味也偏苦，因此更偏爱碳酸饮料。而新式茶饮在保留乌龙、茉莉、龙井等传统茶底的基础上，___(46)___了新鲜水果、鲜奶等原料，不仅口感更加丰富，也降低了喝茶的门槛。\n与此同时，消费者对健康的___(47)___越来越高。为了适应这一变化，许多茶饮品牌主动公开配料表，推出了无糖或少糖选项，并开始使用可降解的环保杯具。不过，业内人士也指出，随着市场竞争日益___(48)___，单靠好看的包装和短暂的营销噱头很难留住顾客。___(49)___，一个品牌才能在激烈的竞争中走得更远。",
+          "cau": [
+            {
+              "id": "46",
+              "kieu": "chon",
+              "de": "Chỗ trống (46)",
+              "luaChon": [
+                "避免",
+                "取消",
+                "融入",
+                "模仿"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Ngữ cảnh: \"trên nền trà truyền thống Ô Long, hoa nhài, Long Tỉnh, ___ thêm hoa quả tươi, sữa tươi\" ⇒ 融入 (róngrù) = hoà quyện, đưa vào kết hợp. 避免 (bìmiǎn) = tránh, 取消 (qǔxiāo) = huỷ bỏ, 模仿 (mófǎng) = bắt chước đều không hợp nghĩa kết hợp nguyên liệu.",
+              "tu": [
+                "融入",
+                "原料",
+                "口味"
+              ]
+            },
+            {
+              "id": "47",
+              "kieu": "chon",
+              "de": "Chỗ trống (47)",
+              "luaChon": [
+                "重视程度",
+                "怀疑态度",
+                "消费能力",
+                "生产速度"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Câu sau nói các thương hiệu chủ động công khai bảng thành phần và ra lựa chọn ít đường ⇒ vế trước là \"mức độ coi trọng sức khoẻ của người tiêu dùng ngày càng cao\" ⇒ 重视程度 (zhòngshì chéngdù). 怀疑 (huáiyí) = nghi ngờ, 生产 (shēngchǎn) = sản xuất không khớp ngữ cảnh người tiêu dùng.",
+              "tu": [
+                "重视",
+                "程度",
+                "消费者"
+              ]
+            },
+            {
+              "id": "48",
+              "kieu": "chon",
+              "de": "Chỗ trống (48)",
+              "luaChon": [
+                "稳定",
+                "轻松",
+                "明显",
+                "激烈"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Cụm cố định trong tiếng Trung: 竞争激烈 (jìngzhēng jīliè) = cạnh tranh gay gắt/khốc liệt (câu cuối cũng lặp lại 在激烈的竞争中). 稳定 (wěndìng) = ổn định, 轻松 (qīngsōng) = nhẹ nhàng không dùng để tả sức ép cạnh tranh gia tăng.",
+              "tu": [
+                "竞争",
+                "激烈",
+                "日益"
+              ]
+            },
+            {
+              "id": "49",
+              "kieu": "chon",
+              "de": "Chỗ trống (49)",
+              "luaChon": [
+                "只有把全部精力花在精美的包装上",
+                "只有严控茶叶品质并不断研发新品",
+                "只要请更多名人拍摄广告宣传片",
+                "只要每天在门店门口排队打折促销"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Câu trước đã bác bỏ việc chỉ dựa vào bao bì đẹp và chiêu trò tiếp thị ngắn hạn (单靠好看的包装和短暂的营销噱头很难留住顾客) ⇒ câu kết cần mẫu 只有…才… nhấn mạnh chất lượng cốt lõi: 只有严控茶叶品质并不断研发新品 (chỉ có kiểm soát chặt chất lượng trà và không ngừng nghiên cứu sản phẩm mới). 品质 (pǐnzhì) = phẩm chất/chất lượng, 研发 (yánfā) = nghiên cứu phát triển.",
+              "tu": [
+                "只有",
+                "品质",
+                "不断"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 1 — Đọc đoạn văn có chỗ trống được đánh số, chọn từ / cụm từ / câu thích hợp nhất điền vào mỗi chỗ trống.",
+          "doan": "如今，打开手机社交平台，随处可见朋友晒出的美食、旅行照片或升职喜讯。按理说，看到身边人过得好应该替他们高兴，可不少人刷着刷着，心里反而会冒出一股莫名的焦虑，甚至开始___(50)___自己是不是不够努力。\n心理学者指出，这种情绪在很大程度上源于“向上比较”。人们在网络上___(51)___展现自己最光鲜的一面，却很少提起背后的疲惫、迷茫与挫折。___(52)___，久而久之就容易产生落差感。想要摆脱这种困扰，不妨偶尔放下手机，把注意力重新拉回自己的生活节奏上，___(53)___今天的自己比昨天前进了一小步，就值得为自己鼓掌。",
+          "cau": [
+            {
+              "id": "50",
+              "kieu": "chon",
+              "de": "Chỗ trống (50)",
+              "luaChon": [
+                "表扬",
+                "怀疑",
+                "安慰",
+                "欣赏"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Vế trước nói nảy sinh nỗi lo âu vô cớ (莫名的焦虑), vế sau có tân ngữ nghi vấn 自己是不是不够努力 (liệu bản thân có phải chưa đủ cố gắng) ⇒ động từ 怀疑 (huáiyí) = nghi ngờ. 表扬 (biǎoyáng) = khen ngợi, 安慰 (ānwèi) = an ủi, 欣赏 (xīnshǎng) = thưởng thức đều trái sắc thái lo âu.",
+              "tu": [
+                "怀疑",
+                "焦虑",
+                "甚至"
+              ]
+            },
+            {
+              "id": "51",
+              "kieu": "chon",
+              "de": "Chỗ trống (51)",
+              "luaChon": [
+                "偶尔",
+                "未必",
+                "从来",
+                "往往"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Chỉ quy luật phổ biến có tính xu hướng (mọi người trên mạng thường phô bày mặt hào nhoáng nhất) ⇒ phó từ 往往 (wǎngwǎng) = thường xuyên/thường hay. 偶尔 (ǒu'ěr) = thỉnh thoảng, 未必 (wèibì) = chưa chắc, 从来 (cónglái) thường đi với câu phủ định đều không khớp.",
+              "tu": [
+                "往往",
+                "挫折",
+                "情绪"
+              ]
+            },
+            {
+              "id": "52",
+              "kieu": "chon",
+              "de": "Chỗ trống (52)",
+              "luaChon": [
+                "如果我们总拿自己的普通日常去对比别人的精彩瞬间",
+                "如果大家每天都在网上分享自己遇到的所有困难",
+                "虽然网络平台已经禁止用户发布旅行和美食照片",
+                "因为每个人的工作收入和生活条件本来完全相同"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Câu trước giải thích người khác chỉ đăng mặt đẹp nhất và giấu mệt mỏi, câu sau nói lâu dần dễ sinh cảm giác hụt hẫng (产生落差感) ⇒ nối ý hợp lý nhất là \"Nếu ta cứ đem đời thường bình dị của mình so với khoảnh khắc rực rỡ của người khác\". 日常 (rìcháng) = đời thường, 对比 (duìbǐ) = so sánh, 产生 (chǎnshēng) = nảy sinh.",
+              "tu": [
+                "日常",
+                "对比",
+                "产生"
+              ]
+            },
+            {
+              "id": "53",
+              "kieu": "chon",
+              "de": "Chỗ trống (53)",
+              "luaChon": [
+                "尽管",
+                "除非",
+                "只要",
+                "宁可"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Vế sau có 就值得为自己鼓掌 (là đáng tự vỗ tay khen mình rồi) ⇒ mẫu điều kiện đủ 只要…就… (chỉ cần… là…): \"Chỉ cần bản thân hôm nay tiến hơn hôm qua một bước nhỏ là đã đáng khen ngợi.\" 尽管 (mặc dù) đi với 还是/但是, 除非 (trừ phi) đi với 否则/才, 宁可 (thà) đi với 也不.",
+              "tu": [
+                "只要",
+                "摆脱",
+                "值得"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 1 — Đọc đoạn văn có chỗ trống được đánh số, chọn từ / cụm từ / câu thích hợp nhất điền vào mỗi chỗ trống.",
+          "doan": "在许多大城市的边缘，分布着大大小小的湖泊与沼泽，它们统称为湿地。湿地被科学家形象地比作“地球之肾”，在城市生态中___(54)___着不可替代的作用。每逢夏季暴雨来袭，湿地就像一块巨大的海绵，能够大量吸收并储存雨水，从而有效___(55)___城区发生内涝的风险。\n此外，水草丰美的湿地还是众多候鸟长途迁徙时的天然驿站。近年来，随着生态修复工程的持续___(56)___，不少曾经水质浑浊的湿地重新变得清澈起来，消失多年的水鸟也陆续飞了回来。如今，越来越多的城市在湿地外围修建了木栈道和观鸟台，___(57)___。",
+          "cau": [
+            {
+              "id": "54",
+              "kieu": "chon",
+              "de": "Chỗ trống (54)",
+              "luaChon": [
+                "发挥",
+                "发明",
+                "发表",
+                "发现"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Cụm động-tân cố định: 发挥作用 (fāhuī zuòyòng) = phát huy tác dụng. 发明 (fāmíng) = phát minh, 发表 (fābiǎo) = phát biểu/công bố, 发现 (fāxiàn) = phát hiện đều không kết hợp với 作用.",
+              "tu": [
+                "发挥",
+                "作用",
+                "生态"
+              ]
+            },
+            {
+              "id": "55",
+              "kieu": "chon",
+              "de": "Chỗ trống (55)",
+              "luaChon": [
+                "扩大",
+                "增加",
+                "降低",
+                "改变"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Đất ngập nước thấm và trữ lượng lớn nước mưa ⇒ \"nhờ đó giảm hiệu quả nguy cơ ngập úng nội đô\" ⇒ 降低风险 (jiàngdī fēngxiǎn) = giảm thiểu rủi ro. 从而 (cóng'ér) = nhờ đó/từ đó, 吸收 (xīshōu) = hấp thụ, 风险 (fēngxiǎn) = rủi ro. 扩大/增加 ngược nghĩa hoàn toàn.",
+              "tu": [
+                "降低",
+                "从而",
+                "风险"
+              ]
+            },
+            {
+              "id": "56",
+              "kieu": "chon",
+              "de": "Chỗ trống (56)",
+              "luaChon": [
+                "取消",
+                "推进",
+                "停顿",
+                "推迟"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Nhờ dự án phục hồi sinh thái liên tục được đẩy mạnh, nước trở nên trong sạch và chim quay về ⇒ 推进工程 (tuījìn gōngchéng) = thúc đẩy/triển khai công trình. 持续 (chíxù) = liên tục, 陆续 (lùxù) = lần lượt. 取消 (huỷ), 停顿 (đình trệ), 推迟 (hoãn) đều mâu thuẫn với kết quả tích cực sau đó.",
+              "tu": [
+                "推进",
+                "持续",
+                "陆续"
+              ]
+            },
+            {
+              "id": "57",
+              "kieu": "chon",
+              "de": "Chỗ trống (57)",
+              "luaChon": [
+                "禁止任何市民靠近湿地五公里以内",
+                "把所有天然湿地改建成大型商业广场",
+                "让候鸟不再飞到温暖的南方过冬",
+                "既方便市民亲近自然，又尽量不打扰鸟类栖息"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Lối đi gỗ và đài ngắm chim xây ở vòng NGOÀI (湿地外围) của vùng ngập nước nhằm dung hoà giữa trải nghiệm của người dân và bảo vệ chim ⇒ \"vừa thuận tiện cho người dân gần gũi thiên nhiên, vừa hạn chế tối đa làm phiền loài chim trú ngụ\". 尽量 (jǐnliàng) = cố gắng hết sức, 打扰 (dǎrǎo) = làm phiền.",
+              "tu": [
+                "尽量",
+                "打扰",
+                "自然"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 1 — Đọc đoạn văn có chỗ trống được đánh số, chọn từ / cụm từ / câu thích hợp nhất điền vào mỗi chỗ trống.",
+          "doan": "家具设计师许明曾接到一项任务：为小学设计一批新课桌椅。接到需求后，他没有急着坐在办公室里画图纸，而是向学校申请，连续两周坐在教室后排___(58)___孩子们上课。\n他很快发现了一个常被大人忽略的细节：同一个班里，最高和最矮的孩子身高相差近二十厘米，可他们用的却是完全一样高度的桌椅。个子高的孩子只能弯着腰写字，个子矮的则双脚悬空，坐久了既难受又容易影响视力和坐姿。于是，许明放弃了华而不实的外观装饰，将重点放在结构___(59)___上，设计出一款只需拧动侧边旋钮就能轻松升降的课桌椅。交付使用后，___(60)___，许明也更加确信，好设计永远来自对真实生活的细心体察。",
+          "cau": [
+            {
+              "id": "58",
+              "kieu": "chon",
+              "de": "Chỗ trống (58)",
+              "luaChon": [
+                "指挥",
+                "监督",
+                "观察",
+                "采访"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Anh ngồi cuối lớp suốt hai tuần để nhận ra chi tiết hay bị bỏ qua (发现了一个常被大人忽略的细节) ⇒ 观察 (guānchá) = quan sát. 忽略 (hūlüè) = bỏ qua, 细节 (xìjié) = chi tiết. 指挥 (chỉ huy), 监督 (giám sát), 采访 (phỏng vấn) không hợp vai nhà thiết kế ngồi lặng lẽ cuối lớp.",
+              "tu": [
+                "观察",
+                "忽略",
+                "细节"
+              ]
+            },
+            {
+              "id": "59",
+              "kieu": "chon",
+              "de": "Chỗ trống (59)",
+              "luaChon": [
+                "改良",
+                "破坏",
+                "重复",
+                "隐藏"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Anh từ bỏ trang trí hào nhoáng mà tập trung vào cải tiến kết cấu để bàn ghế nâng hạ dễ dàng ⇒ 结构改良 (jiégòu gǎiliáng) = cải tiến kết cấu. 放弃 (fàngqì) = từ bỏ, 结构 (jiégòu) = kết cấu. 破坏 (phá hoại), 重复 (lặp lại), 隐藏 (che giấu) đều sai nghĩa.",
+              "tu": [
+                "改良",
+                "放弃",
+                "结构"
+              ]
+            },
+            {
+              "id": "60",
+              "kieu": "chon",
+              "de": "Chỗ trống (60)",
+              "luaChon": [
+                "学校认为价格太低而拒绝验收",
+                "这款课桌椅赢得了师生们的一致好评",
+                "孩子们依然只能使用固定高度的旧桌子",
+                "许明决定今后不再承接任何家具项目"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Vế sau nói \"Hứa Minh cũng càng tin chắc thiết kế tốt luôn bắt nguồn từ sự quan sát tinh tế đời sống thực\" ⇒ kết quả sau khi bàn giao phải tích cực: \"mẫu bàn ghế này nhận được lời khen đồng loạt của thầy cô và học sinh.\" 赢得 (yíngdé) = giành được, 一致 (yīzhì) = nhất trí/đồng loạt, 好评 (hǎopíng) = đánh giá tốt.",
+              "tu": [
+                "赢得",
+                "一致",
+                "确信"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 — Đọc mỗi đoạn văn ngắn rồi chọn MỘT câu có nội dung khớp nhất với đoạn văn.",
+          "cau": [
+            {
+              "id": "61",
+              "kieu": "chon",
+              "de": "走在河内老城区的小巷里，随处能闻到浓郁的咖啡香。无论是坐在街边矮凳上慢慢等一杯滴漏咖啡，还是在百年老宅里品尝绵密香甜的鸡蛋咖啡，当地人把喝咖啡看作放慢脚步、与朋友闲聊的日常仪式，而不只是为了提神。",
+              "luaChon": [
+                "河内人把喝咖啡当作悠闲的日常交流方式",
+                "河内老城区里只有百年老宅才卖咖啡",
+                "鸡蛋咖啡因为太甜在当地很少有人喝",
+                "当地人喝咖啡主要只是为了熬夜提神"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn văn nêu rõ: 当地人把喝咖啡看作放慢脚步、与朋友闲聊的日常仪式，而不只是为了提神 (người dân địa phương coi uống cà phê là nghi thức thường ngày để chậm lại và trò chuyện cùng bạn bè, chứ không chỉ để tỉnh táo). 浓郁 (nóngyù) = đậm đà, 品尝 (pǐncháng) = thưởng thức, 仪式 (yíshì) = nghi thức. Ba phương án kia đều bóp méo hoặc phủ định ý gốc.",
+              "tu": [
+                "品尝",
+                "仪式",
+                "日常"
+              ]
+            },
+            {
+              "id": "62",
+              "kieu": "chon",
+              "de": "许多人面对待办清单时习惯一拖再拖，其实可以先试试“两分钟法则”：如果一件事在两分钟内就能完成，比如回复一封简短邮件、把桌面收拾整齐，就立刻动手，不要放进日程表里。养成这个习惯后，堆积的琐事会大幅减少，心情也会轻松许多。",
+              "luaChon": [
+                "所有重要工作都必须在两分钟内完成",
+                "越简单的事情越应该记进长期日程表",
+                "两分钟法则主要用来减少每天的睡眠时间",
+                "两分钟内能做完的小事应当马上动手处理"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn văn định nghĩa quy tắc hai phút: 如果一件事在两分钟内就能完成…就立刻动手，不要放进日程表里 (nếu một việc có thể làm xong trong hai phút thì bắt tay làm ngay, đừng đẩy vào lịch trình). 习惯 (xíguàn) = thói quen, 立刻 (lìkè) = lập tức, 减少 (jiǎnshǎo) = giảm bớt. Không nói mọi việc quan trọng đều làm trong 2 phút, cũng không liên quan giấc ngủ.",
+              "tu": [
+                "立刻",
+                "日程",
+                "减少"
+              ]
+            },
+            {
+              "id": "63",
+              "kieu": "chon",
+              "de": "近年来，欧洲和亚洲一些大城市的酒店、写字楼开始在屋顶放置蜂箱，开展“城市养蜂”。这些蜜蜂飞到周边公园和阳台采蜜的同时，能为城市里的花卉与果树传粉，促进植物生长。由于高楼屋顶人迹罕至，只要由专业人员定期照料，既安全又能改善局部生态。",
+              "luaChon": [
+                "城市养蜂会严重威胁写字楼上班族的安全",
+                "屋顶养蜂有助于城市植物传粉并改善生态",
+                "大城市里完全没有蜜蜂可以采蜜的花卉",
+                "屋顶的蜂箱不需要任何专业人员来照料"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đoạn văn nêu: 能为城市里的花卉与果树传粉，促进植物生长…只要由专业人员定期照料，既安全又能改善局部生态 (có thể thụ phấn cho hoa và cây ăn quả, thúc đẩy cây phát triển… chỉ cần người chuyên môn chăm sóc định kỳ thì vừa an toàn vừa cải thiện sinh thái cục bộ). 促进 (cùjìn) = thúc đẩy, 定期 (dìngqī) = định kỳ, 改善 (gǎishàn) = cải thiện.",
+              "tu": [
+                "促进",
+                "定期",
+                "改善"
+              ]
+            },
+            {
+              "id": "64",
+              "kieu": "chon",
+              "de": "不少上班族平时熬夜加班，总指望周末一觉睡到中午把缺的觉补回来。睡眠专家提醒，偶尔小睡片刻确实能缓解疲劳，但如果周末起床时间比工作日推迟三四个小时，反而会打乱人体生物钟，导致星期一早上更加昏沉无力。",
+              "luaChon": [
+                "周末睡到中午能彻底消除一周的疲劳",
+                "工作日熬夜对人体生物钟没有任何影响",
+                "周末过度晚起会打乱生物钟让人更疲惫",
+                "睡眠专家建议大家平时不要午睡片刻"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Đoạn văn cảnh báo: 如果周末起床时间比工作日推迟三四个小时，反而会打乱人体生物钟，导致星期一早上更加昏沉无力 (nếu cuối tuần dậy muộn hơn ngày thường 3–4 tiếng thì trái lại sẽ làm rối loạn đồng hồ sinh học, khiến sáng thứ Hai càng uể oải). 疲劳 (píláo) = mệt mỏi, 推迟 (tuīchí) = lùi lại/trễ hơn, 导致 (dǎozhì) = dẫn đến.",
+              "tu": [
+                "疲劳",
+                "推迟",
+                "导致"
+              ]
+            },
+            {
+              "id": "65",
+              "kieu": "chon",
+              "de": "与人交谈时，除了语言内容本身，非语言信号同样重要。对方讲话时，保持自然的眼神交流、微微点头回应，会传递出尊重与专注；相反，如果一边听一边频繁看表或低头回消息，即便嘴上说着“我在听”，对方也会觉得不受重视。",
+              "luaChon": [
+                "谈话时的眼神和动作能直接传递态度",
+                "交谈中只要说“我在听”就能让对方满意",
+                "聊天时低头看手机说明自己非常专注",
+                "非语言信号在沟通里不如字面意思重要"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn văn nhấn mạnh: 非语言信号同样重要。对方讲话时，保持自然的眼神交流、微微点头回应，会传递出尊重与专注 (tín hiệu phi ngôn ngữ cũng quan trọng không kém; giao tiếp bằng mắt tự nhiên, khẽ gật đầu truyền tải sự tôn trọng và tập trung). 传递 (chuándì) = truyền đạt, 尊重 (zūnzhòng) = tôn trọng, 频繁 (pínfán) = thường xuyên/liên tục.",
+              "tu": [
+                "传递",
+                "尊重",
+                "频繁"
+              ]
+            },
+            {
+              "id": "66",
+              "kieu": "chon",
+              "de": "为了丰富候车时间，一些城市的地铁换乘站和长途汽车站设立了自助漂流书架。乘客无需押金，也无需登记身份证，只需随手取一本在旅途中翻看，读完后再放回任意一个站点的书架，也可以把家中闲置的好书放上去与他人共享。",
+              "luaChon": [
+                "乘客必须交纳押金才能借走书架上的书",
+                "读完的书必须原路归还到同一个车站",
+                "漂流书架只允许乘客拿书不允许放书",
+                "自助漂流书架免押金并鼓励乘客共享书籍"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn văn viết: 乘客无需押金…读完后再放回任意一个站点的书架，也可以把家中闲置的好书放上去与他人共享 (hành khách không cần đặt cọc… đọc xong đặt lại kệ ở bất kỳ trạm nào, cũng có thể để sách hay ở nhà lên chia sẻ với mọi người). 无需 (wúxū) = không cần, 任意 (rènyì) = bất kỳ, 共享 (gòngxiǎng) = chia sẻ chung.",
+              "tu": [
+                "无需",
+                "任意",
+                "共享"
+              ]
+            },
+            {
+              "id": "67",
+              "kieu": "chon",
+              "de": "传统植物染使用板蓝根、栀子、苏木等天然草木提取色素，虽然固色过程比化学染料繁琐，同一批布料的颜色也可能存在细微差别，但成品色泽柔和耐看，且印染废水对环境负担小，如今正重新受到不少独立服装设计师的青睐。",
+              "luaChon": [
+                "传统植物染的操作过程比化学染料更简单",
+                "植物染虽工序繁琐但色泽自然且较为环保",
+                "植物染出来的每一块布料颜色都完全一致",
+                "现代服装设计师已经完全放弃植物染工艺"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đoạn văn nêu: 虽然固色过程比化学染料繁琐…但成品色泽柔和耐看，且印染废水对环境负担小 (tuy quá trình giữ màu cầu kỳ hơn thuốc nhuộm hoá học… nhưng màu sắc thành phẩm dịu mắt và nước thải ít gây gánh nặng cho môi trường). 提取 (tíqǔ) = chiết xuất, 负担 (fùdān) = gánh nặng, 环保/天然 (tiānrán) = tự nhiên. Ba lựa chọn kia đều nói ngược với bài.",
+              "tu": [
+                "提取",
+                "负担",
+                "柔和"
+              ]
+            },
+            {
+              "id": "68",
+              "kieu": "chon",
+              "de": "人工智能翻译工具如今已非常便捷，出国点餐、问路或查阅产品说明时，用手机拍一下就能迅速读懂大意。然而，文学作品中藏着双关、文化典故以及细腻的情感节奏，机器往往只能直译表层意思，难以替代优秀译者的创造性再现。",
+              "luaChon": [
+                "人工智能翻译工具已经能完全取代文学译者",
+                "出国旅游时用翻译软件几乎查不到产品说明",
+                "机器翻译适合日常查询但难胜任文学精译",
+                "文学作品里很少包含文化背景和细腻情感"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Đoạn văn đối lập rõ: 人工智能翻译工具如今已非常便捷 (công cụ dịch AI rất tiện cho gọi món, hỏi đường, xem hướng dẫn), 然而…机器往往只能直译表层意思，难以替代优秀译者的创造性再现 (tuy nhiên với tác phẩm văn học, máy khó thay thế dịch giả giỏi). 便捷 (biànjié) = tiện lợi, 迅速 (xùnsù) = nhanh chóng, 替代 (tìdài) = thay thế.",
+              "tu": [
+                "便捷",
+                "迅速",
+                "替代"
+              ]
+            },
+            {
+              "id": "69",
+              "kieu": "chon",
+              "de": "住在高层公寓里没院子，也能体会种菜的乐趣。近来不少上班族迷上了阳台水培：不用泥土，只需把生菜或薄荷苗放进装有营养液的管道架上，再定期换水、保持通风。这样既不会把地面弄脏，又能随时摘几片新鲜嫩叶做沙拉。",
+              "luaChon": [
+                "阳台水培不用泥土也能干净地种出蔬菜",
+                "水培蔬菜必须种在面积很大的乡下院子里",
+                "水培系统装好以后完全不需要换水或通风",
+                "阳台水培容易把公寓地面弄得全是泥土"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn văn nói: 不用泥土，只需把生菜或薄荷苗放进装有营养液的管道架上…既不会把地面弄脏，又能随时摘几片新鲜嫩叶 (không dùng đất, chỉ cần đặt cây giống vào giàn ống có dung dịch dinh dưỡng… vừa không làm bẩn sàn vừa hái được lá tươi bất cứ lúc nào). 体会 (tǐhuì) = cảm nhận/trải nghiệm, 乐趣 (lèqù) = niềm vui, 营养 (yíngyǎng) = dinh dưỡng.",
+              "tu": [
+                "体会",
+                "乐趣",
+                "营养"
+              ]
+            },
+            {
+              "id": "70",
+              "kieu": "chon",
+              "de": "以前逛超市买零食，很多人只看包装好不好看、价格便不便宜；如今，越来越多顾客习惯先把包装袋翻到背面，仔细查看配料表里的糖分、钠含量以及保质期。这一小小的举动，反映出大众饮食观念正从“吃饱吃香”转向“吃得明白、吃得健康”。",
+              "luaChon": [
+                "如今顾客买零食只关心价格是否最便宜",
+                "食品包装袋背面通常不再标注保质期",
+                "大众现在已经彻底不再购买超市零食",
+                "越来越多顾客通过看配料表来关注饮食健康"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn văn nêu: 越来越多顾客习惯先把包装袋翻到背面，仔细查看配料表里的糖分、钠含量以及保质期…反映出大众饮食观念正转向“吃得明白、吃得健康” (ngày càng nhiều khách quen lật mặt sau xem kỹ đường, natri và hạn sử dụng trong bảng thành phần, phản ánh quan niệm ăn uống chuyển sang ăn rõ ràng và lành mạnh). 反映 (fǎnyìng) = phản ánh, 观念 (guānniàn) = quan niệm, 饮食 (yǐnshí) = ăn uống.",
+              "tu": [
+                "反映",
+                "观念",
+                "饮食"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 3 — Đọc bài văn dài rồi trả lời 4 câu hỏi.",
+          "doan": "每天清晨五点半，天色还没完全亮，508路郊区公交车的司机赵师傅就已经坐在驾驶座上，仔细检查完刹车、灯光和车厢卫生。这条线路全长二十多公里，沿途经过好几个老村子和农贸市场，乘客大多是进城卖菜的农户，以及赶早去医院复查的老人。赵师傅在这条线上跑了整整十五年，对每一个站点、每一段坑洼路面都了如指掌。\n与市区主干道不同，郊区站点常常没有遮雨棚。赵师傅在驾驶座旁放了一个塑料收纳箱，里面常年备着七八把旧雨伞，全是他和家人从家里攒下来的。碰上突然下暴雨，看见没带伞的乘客在站台淋雨，他总会探出头递上一把：“先拿去用，哪天再坐我车时还回来就行。”让人暖心的是，十几年过去，箱子里的伞不仅没变少，反而越攒越多——不少借过伞的乘客还回来时，还顺手多放了一把自家闲置的伞。\n除了借伞，赵师傅还有个习惯：每次停站关门前，总要从后视镜里多看三秒，确认远处没有气喘吁吁跑来的老人或背着重筐的菜农，才慢慢起步。车队领导曾问他，这样会不会耽误准点率？赵师傅笑着回答：“多等三五秒，耽误不了整趟车的节奏，可对腿脚不方便的老人来说，错过这一班，就得在路边再等半个小时。”\n去年年底赵师傅退休那天，不少常坐508路的老乘客特意赶到终点站，有人提着自家种的橘子，有人送来一幅亲手写的书法，上面写着四个大字：“一路温情”。",
+          "cau": [
+            {
+              "id": "71",
+              "kieu": "chon",
+              "de": "关于508路公交车，下列哪项是正确的？",
+              "luaChon": [
+                "只在市区繁华商业街运行",
+                "乘客以进城菜农和老人居多",
+                "每个站点都建有宽敞的遮雨棚",
+                "每隔三五分钟就发出一班车"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đoạn 1 nêu rõ: 这条线路全长二十多公里，沿途经过好几个老村子和农贸市场，乘客大多是进城卖菜的农户，以及赶早去医院复查的老人 (hành khách phần lớn là nông dân vào phố bán rau và người già đi viện tái khám). 沿途 (yántú) = dọc đường, 乘客 (chéngkè) = hành khách. Bẫy: tuyến chạy ngoại ô, nhiều trạm không có mái che và cách nhau nửa tiếng một chuyến.",
+              "tu": [
+                "沿途",
+                "乘客",
+                "检查"
+              ]
+            },
+            {
+              "id": "72",
+              "kieu": "chon",
+              "de": "收纳箱里的雨伞为什么越来越多？",
+              "luaChon": [
+                "车队每个月都会统一采购新伞",
+                "很多乘客不小心把伞遗忘在车上",
+                "赵师傅每天去农贸市场低价收购",
+                "借伞的乘客还伞时常多放一把闲置伞"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn 2 viết: 不少借过伞的乘客还回来时，还顺手多放了一把自家闲置的伞 (nhiều hành khách từng mượn ô khi trả lại còn tiện tay đặt thêm một chiếc ô nhà không dùng tới). 反而 (fǎn'ér) = trái lại, 顺手 (shùnshǒu) = tiện tay, 闲置 (xiánzhì) = để không/ít dùng.",
+              "tu": [
+                "反而",
+                "顺手",
+                "收纳"
+              ]
+            },
+            {
+              "id": "73",
+              "kieu": "chon",
+              "de": "赵师傅每次停站关门前为什么总要多看三秒后视镜？",
+              "luaChon": [
+                "为了等远处赶来的老人和菜农",
+                "因为公交车的后视镜经常模糊",
+                "为了避让后面超车的私家轿车",
+                "担心车厢里的菜筐占住车门"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn 3 nêu: 每次停站关门前，总要从后视镜里多看三秒，确认远处没有气喘吁吁跑来的老人或背着重筐的菜农，才慢慢起步 (nhìn gương chiếu hậu thêm 3 giây để chắc chắn phía xa không có cụ già chạy hổn hển hay người bán rau gùi nặng đang tới). 确认 (quèrèn) = xác nhận, 耽误 (dānwu) = làm lỡ/trì hoãn, 错过 (cuòguò) = bỏ lỡ.",
+              "tu": [
+                "确认",
+                "耽误",
+                "错过"
+              ]
+            },
+            {
+              "id": "74",
+              "kieu": "chon",
+              "de": "这篇文章最适合的标题是什么？",
+              "luaChon": [
+                "郊区公交线路的改造计划",
+                "农贸市场里的热心菜农",
+                "508路上的十五年温情",
+                "如何提高公交车的准点率"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Toàn bài kể về 15 năm chú Triệu lái xe buýt tuyến 508 tận tâm giúp đỡ hành khách (cho mượn ô, chờ thêm vài giây) và khi nghỉ hưu được tặng bức thư pháp “一路温情” ⇒ tiêu đề phù hợp nhất là “508路上的十五年温情”. 退休 (tuìxiū) = nghỉ hưu, 书法 (shūfǎ) = thư pháp, 温情 (wēnqíng) = tình cảm ấm áp.",
+              "tu": [
+                "退休",
+                "书法",
+                "温情"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 3 — Đọc bài văn dài rồi trả lời 4 câu hỏi.",
+          "doan": "晚上七点，刚刚下班的周敏没有像往常一样回家点外卖、刷剧，而是背上画袋，快步走进了市民文化馆的教室。过去半年，像她这样下班后去上“市民夜校”的年轻人越来越多，书法、烘焙、木工、吉他、手机摄影甚至越南语基础课，往往一开放报名，几分钟内就被抢空。\n为什么节奏紧张的年轻上班族愿意把宝贵的晚间时间花在夜校上？首先，性价比是重要原因。由文化馆、社区中心等公益机构承办的夜校，一门十二节的课程通常只收几百元，远低于商业培训机构的收费，让大家敢于低成本“试错”。其次，夜校提供了一种没有考核压力的学习体验。在这里，没人关心你考多少分，能否拿证书，大家只是为了重拾儿时的兴趣，或者给单调的“两点一线”生活增添一点新鲜感。\n在周敏看来，夜校还有一个意想不到的收获——社交。白天在职场上，人与人沟通大多围绕业绩和汇报，难免带有防备心理；而在陶艺课或烘焙课上，来自不同行业的同学围着桌子切磋手艺、分享刚出炉的面包，很容易卸下疲惫，交到真诚的朋友。当然，也有业内人士提醒，夜校热度上升的同时，举办方更应把关师资水平与课程质量，避免流于形式，这样“夜校热”才能从一时潮流变成城市的常态文化。",
+          "cau": [
+            {
+              "id": "75",
+              "kieu": "chon",
+              "de": "市民夜校为什么特别受年轻上班族欢迎？",
+              "luaChon": [
+                "收费亲民且没有考试拿证的压力",
+                "毕业后保证推荐高薪工作岗位",
+                "上课时间安排在工作日中午休息时",
+                "所有课程都由商业培训机构免费提供"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn 2 chỉ ra hai nguyên nhân: một là học phí rẻ (一门十二节的课程通常只收几百元，远低于商业培训机构的收费), hai là học không áp lực thi cử (没有考核压力的学习体验…没人关心你考多少分，能否拿证书). 承办 (chéngbàn) = đứng ra tổ chức, 考核 (kǎohé) = kiểm tra đánh giá, 证书 (zhèngshū) = chứng chỉ.",
+              "tu": [
+                "承办",
+                "考核",
+                "证书"
+              ]
+            },
+            {
+              "id": "76",
+              "kieu": "chon",
+              "de": "文中第二段中的“两点一线”最可能指的是什么？",
+              "luaChon": [
+                "画画时常用的基础线条技法",
+                "从家里到文化馆的两条公交路线",
+                "每天只在公司和家之间往返的单调生活",
+                "白天上班和晚上上夜校的充实安排"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Đoạn 2 viết: 给单调的“两点一线”生活增添一点新鲜感 — “两点一线” là cách nói quen thuộc trong tiếng Trung chỉ cuộc sống đơn điệu ngày nào cũng chỉ đi qua lại giữa hai điểm là nhà và nơi làm việc. 单调 (dāndiào) = đơn điệu, 增添 (zēngtiān) = tăng thêm, 兴趣 (xìngqù) = hứng thú.",
+              "tu": [
+                "单调",
+                "增添",
+                "兴趣"
+              ]
+            },
+            {
+              "id": "77",
+              "kieu": "chon",
+              "de": "根据第三段，周敏在夜校获得了什么意外收获？",
+              "luaChon": [
+                "靠卖手工面包赚到了额外收入",
+                "结识了同公司的领导并得到升职",
+                "学会了如何快速完成职场业绩汇报",
+                "在轻松氛围中结交了不同行业的朋友"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn 3 viết: 在周敏看来，夜校还有一个意想不到的收获——社交…来自不同行业的同学围着桌子切磋手艺、分享刚出炉的面包，很容易卸下疲惫，交到真诚的朋友 (thu hoạch bất ngờ là giao lưu: kết bạn chân thành với bạn học từ nhiều ngành nghề trong không khí thoải mái). 收获 (shōuhuò) = thu hoạch, 难免 (nánmiǎn) = khó tránh khỏi, 行业 (hángyè) = ngành nghề.",
+              "tu": [
+                "收获",
+                "难免",
+                "行业"
+              ]
+            },
+            {
+              "id": "78",
+              "kieu": "chon",
+              "de": "业内人士对夜校的发展提出了什么建议？",
+              "luaChon": [
+                "大幅提高学费以减少报名人数",
+                "严控师资与课程质量避免流于形式",
+                "取消所有语言和艺术类的基础课程",
+                "增加严格的结业考试与评分制度"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Câu cuối bài: 举办方更应把关师资水平与课程质量，避免流于形式，这样“夜校热”才能从一时潮流变成城市的常态文化 (đơn vị tổ chức càng cần kiểm soát trình độ giáo viên và chất lượng khoá học, tránh làm cho có hình thức). 水平 (shuǐpíng) = trình độ, 形式 (xíngshì) = hình thức, 潮流 (cháoliú) = trào lưu.",
+              "tu": [
+                "水平",
+                "形式",
+                "潮流"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 3 — Đọc bài văn dài rồi trả lời 4 câu hỏi.",
+          "doan": "装修新房时，很多人把大部分预算花在沙发、家电上，却随手选了一种墙面颜色，以为“只要干净就行”。实际上，色彩对人的情绪、专注力乃至空间感都有着潜移默化的影响。\n空间心理学研究显示，浅米色、奶油白、淡灰等低饱和度的浅色系反射光线能力强，能让面积不大的小户型在视觉上显得更加宽敞明亮，也更容易搭配不同风格的家具。而在书房或工作角，适度加入淡蓝、豆绿等偏冷静的色调，有助于平复浮躁的心情，延长专注思考的时间。相反，大面积使用过于刺眼的大红、亮橙等高饱和暖色，虽然短时间内让人觉得热烈兴奋，但长期身处其中却容易引起视觉疲劳，甚至让人不知不觉感到烦躁。\n至于卧室，光线柔和的浅暖灰、木质原色或低明度的暖白往往更有利于放松神经、促进睡眠。不过，室内设计师也强调，色彩搭配并没有放之四海而皆准的固定公式。北方冬季漫长、日照偏少，家中适当增加暖色调织物，比如焦糖色抱枕或米黄窗帘，能有效中和寒冷感；而南方夏季湿热，多用清透的冷色调配饰则会带来视觉上的凉爽。归根结底，最理想的家居配色，既要考虑采光与地域气候，更要尊重居住者自己长期相处时的真实感受。",
+          "cau": [
+            {
+              "id": "79",
+              "kieu": "chon",
+              "de": "对于面积较小的房间，文章建议优先选用哪类墙面颜色？",
+              "luaChon": [
+                "高饱和度的亮橙色和正红色",
+                "色彩浓烈厚重的深紫色系",
+                "反光能力较强的浅米色或淡灰色",
+                "完全不反射光线的纯黑色墙面"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Đoạn 2 nêu rõ: 浅米色、奶油白、淡灰等低饱和度的浅色系反射光线能力强，能让面积不大的小户型在视觉上显得更加宽敞明亮 (tông màu sáng độ bão hoà thấp như be nhạt, trắng kem, xám nhạt phản xạ ánh sáng tốt, giúp căn hộ nhỏ trông rộng và sáng hơn). 预算 (yùsuàn) = ngân sách, 视觉 (shìjué) = thị giác, 宽敞 (kuānchang) = rộng rãi.",
+              "tu": [
+                "预算",
+                "视觉",
+                "宽敞"
+              ]
+            },
+            {
+              "id": "80",
+              "kieu": "chon",
+              "de": "长期处于大面积刺眼暖色的房间里，可能会产生什么后果？",
+              "luaChon": [
+                "容易引发视觉疲劳和烦躁情绪",
+                "能够显著延长专注思考的时间",
+                "让房间看起来比实际面积大一倍",
+                "有助于快速平复心情进入睡眠"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn 2 viết: 大面积使用过于刺眼的大红、亮橙等高饱和暖色…长期身处其中却容易引起视觉疲劳，甚至让人不知不觉感到烦躁 (dùng diện tích lớn màu nóng chói mắt… ở lâu dễ gây mỏi mắt, thậm chí bất giác thấy bực bội). 引起 (yǐnqǐ) = gây ra, 疲劳 (píláo) = mệt mỏi, 甚至 (shènzhì) = thậm chí.",
+              "tu": [
+                "引起",
+                "疲劳",
+                "甚至"
+              ]
+            },
+            {
+              "id": "81",
+              "kieu": "chon",
+              "de": "室内设计师为什么提到南北方的气候差异？",
+              "luaChon": [
+                "说明北方房子不能使用任何冷色调",
+                "举例说明家居配色应结合地域气候调整",
+                "证明南方居民比北方人更懂室内设计",
+                "建议南方家庭不要挂任何颜色的窗帘"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đoạn 3 nói: 色彩搭配并没有放之四海而皆准的固定公式 (phối màu không có công thức cố định), rồi lấy ví dụ miền Bắc mùa đông dài nên thêm vải tông ấm, miền Nam mùa hè nóng ẩm nên dùng phụ kiện tông lạnh để minh hoạ việc phối màu cần kết hợp khí hậu vùng miền. 固定 (gùdìng) = cố định, 适当 (shìdàng) = thích hợp, 气候 (qìhòu) = khí hậu.",
+              "tu": [
+                "固定",
+                "适当",
+                "气候"
+              ]
+            },
+            {
+              "id": "82",
+              "kieu": "chon",
+              "de": "作者认为最理想的家居配色应该遵循什么原则？",
+              "luaChon": [
+                "完全照搬杂志上最流行的配色模板",
+                "把所有预算都投入到墙面涂料上",
+                "整套房子每个房间都刷成完全相同的颜色",
+                "兼顾采光气候与居住者自身的长期感受"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Câu kết đoạn 3: 归根结底，最理想的家居配色，既要考虑采光与地域气候，更要尊重居住者自己长期相处时的真实感受 (suy cho cùng, phối màu lý tưởng vừa phải cân nhắc ánh sáng, khí hậu vùng miền, vừa tôn trọng cảm nhận chân thực lâu dài của người ở). 考虑 (kǎolǜ) = cân nhắc, 尊重 (zūnzhòng) = tôn trọng, 真实 (zhēnshí) = chân thực.",
+              "tu": [
+                "考虑",
+                "尊重",
+                "真实"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 3 — Đọc bài văn dài rồi trả lời 4 câu hỏi.",
+          "doan": "云雾山村海拔八百多米，气候湿润，村民世代靠种茶为生。可前些年，茶农们虽然起早贪黑，日子却不见宽裕：大家各自为战，为了提高产量，化肥和农药越用越多，茶叶品质反而不稳定，只能被茶商以很低的批发价收走。\n五年前，农学专业毕业的陈敏回到了家乡。她挨家挨户走访后提出，成立有机茶种植合作社，改用发酵农家肥和物理粘虫板替代化学农药，并统一采摘标准。一开始，不少老茶农直摇头：“不打农药，虫子把嫩芽啃光了怎么办？头两年产量肯定暴跌，一家老小喝西北风吗？”面对质疑，陈敏没有空口说大道理，而是先承包了村头十亩茶园做示范，同时请来母校的教授免费开田间技术课。\n转型头一年，示范茶园的亩产果然下降了近三成，但陈敏通过土壤改良和生态防虫，次年春茶的香气明显更纯正，顺利拿到了权威机构的有机认证。她又带着村里的年轻人设计了可追溯包装——顾客扫一下茶罐上的二维码，就能看到这批茶叶的产地海拔、采摘日期和农残检测报告。由于品质透明过硬，合作社的春茶直接卖到了大城市的精品茶馆和线上店铺，每斤售价比过去翻了一倍多。如今，全村九成以上的茶农都加入了合作社，曾经愁销路的山村茶园，重新飘出了致富的茶香。",
+          "cau": [
+            {
+              "id": "83",
+              "kieu": "chon",
+              "de": "五年前云雾山村的茶农为什么收入不高？",
+              "luaChon": [
+                "当地海拔太低不适合种茶",
+                "村民们普遍不愿意早起采茶",
+                "山村连年大旱导致茶树枯死",
+                "分散种植且滥用化肥影响品质"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn 1 nêu: 大家各自为战，为了提高产量，化肥和农药越用越多，茶叶品质反而不稳定，只能被茶商以很低的批发价收走 (mọi người làm riêng lẻ, dùng ngày càng nhiều phân hoá học và thuốc trừ sâu khiến chất lượng không ổn định, chỉ bán được giá buôn rất thấp). 产量 (chǎnliàng) = sản lượng, 稳定 (wěndìng) = ổn định, 批发 (pīfā) = bán buôn.",
+              "tu": [
+                "产量",
+                "稳定",
+                "批发"
+              ]
+            },
+            {
+              "id": "84",
+              "kieu": "chon",
+              "de": "面对老茶农的质疑，陈敏采取了什么做法？",
+              "luaChon": [
+                "强制要求全村立刻停止使用化肥",
+                "先承包十亩茶园做示范并请教授授课",
+                "自掏腰包高价买下全村所有旧茶叶",
+                "放弃合作社计划直接回城里找工作"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đoạn 2 viết: 面对质疑，陈敏没有空口说大道理，而是先承包了村头十亩茶园做示范，同时请来母校的教授免费开田间技术课 (đối mặt sự nghi ngờ, Trần Mẫn không nói suông mà nhận thầu 10 mẫu làm vườn mẫu và mời giáo sư trường cũ dạy kỹ thuật miễn phí). 面对 (miànduì) = đối mặt, 质疑 (zhìyí) = nghi vấn, 示范 (shìfàn) = làm mẫu.",
+              "tu": [
+                "面对",
+                "质疑",
+                "示范"
+              ]
+            },
+            {
+              "id": "85",
+              "kieu": "chon",
+              "de": "茶罐上的二维码起到什么作用？",
+              "luaChon": [
+                "用来在茶馆里领取免费茶具",
+                "方便茶农计算每天采摘的重量",
+                "让顾客查询产地日期与检测报告",
+                "自动提醒茶农什么时候该施肥"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Đoạn 3 nêu: 顾客扫一下茶罐上的二维码，就能看到这批茶叶的产地海拔、采摘日期和农残检测报告 (khách quét mã trên hộp trà sẽ thấy độ cao vùng trồng, ngày hái và báo cáo kiểm nghiệm dư lượng thuốc bảo vệ thực vật). 透明 (tòumíng) = minh bạch, 报告 (bàogào) = báo cáo, 认证 (rènzhèng) = chứng nhận.",
+              "tu": [
+                "透明",
+                "报告",
+                "认证"
+              ]
+            },
+            {
+              "id": "86",
+              "kieu": "chon",
+              "de": "关于转型后的示范茶园，下列哪项符合文意？",
+              "luaChon": [
+                "头一年亩产虽降但次年品质大幅提升",
+                "第一年就让全村茶叶产量翻了一倍",
+                "直到第五年才勉强卖出一小批春茶",
+                "到现在依然只有少数几户愿意加入"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn 3 viết: 转型头一年，示范茶园的亩产果然下降了近三成，但…次年春茶的香气明显更纯正，顺利拿到了权威机构的有机认证 (năm đầu chuyển đổi năng suất giảm gần 30%, nhưng năm sau hương trà thuần khiết rõ rệt và đạt chứng nhận hữu cơ). 下降 (xiàjiàng) = giảm xuống, 顺利 (shùnlì) = thuận lợi, 权威 (quánwēi) = có uy tín/thẩm quyền. Chú ý: tăng gấp đôi là GIÁ BÁN (售价), không phải sản lượng năm đầu.",
+              "tu": [
+                "下降",
+                "顺利",
+                "权威"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 3 — Đọc bài văn dài rồi trả lời 4 câu hỏi.",
+          "doan": "在公司当了五年项目主管的沈涛，一直自认为是个热心负责的领导。每当团队里的年轻同事来找他诉说工作难题，沈涛往往还没等对方把情况讲完，就立刻凭经验给出三四条具体办法：“这事简单，你明天先联系采购部，再把报价单改一下就行了。”\n起初，他觉得这样干脆利落、节省时间。可过了半年，他却隐隐察觉到不对劲：年轻同事遇到麻烦越来越不愿主动找他商量，即便开会讨论，大家也只低头记笔记，很少提出自己的想法。直到一次团队复盘会上，平时最坦率的助理小吴犹豫着说：“沈哥，您每次都把答案直接告诉我们，好像我们动不动就做错，久而久之，我们也不敢自己拿主意了。”\n这句话像一盆冷水，让沈涛彻底清醒过来。他意识到，很多人来找你倾诉，有时并不需要你马上替他们做决定，而是希望被认真倾听，在梳理问题的过程中自己找到方向。从那以后，沈涛给自己定了一条规则——“先问后说”。每当同事反映困难，他先耐心听完，再反问一句：“你目前想到哪几种解决思路？觉得哪种更可行？”\n没想到，这个小小的转变效果出奇地好。同事们不仅在思考中迅速成长起来，提出的许多新方案甚至比沈涛自己想的还要巧妙。沈涛终于明白，真正的帮助不是急于替别人铺好每一步路，而是给对方留出独立思考和承担责任的空间。",
+          "cau": [
+            {
+              "id": "87",
+              "kieu": "chon",
+              "de": "沈涛以前在同事找他诉说难题时，通常怎么处理？",
+              "luaChon": [
+                "常打断对方并直接给出解决办法",
+                "总是让同事回去自己查资料解决",
+                "花很长时间耐心听完后再提问题",
+                "把所有难题都推给采购部门处理"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Đoạn 1 nêu: 每当团队里的年轻同事来找他诉说工作难题，沈涛往往还没等对方把情况讲完，就立刻凭经验给出三四条具体办法 (chưa đợi đối phương nói xong tình hình, anh đã dựa vào kinh nghiệm đưa ngay 3–4 cách giải quyết cụ thể). 经验 (jīngyàn) = kinh nghiệm, 具体 (jùtǐ) = cụ thể, 干脆 (gāncuì) = dứt khoát/thẳng thừng.",
+              "tu": [
+                "经验",
+                "具体",
+                "干脆"
+              ]
+            },
+            {
+              "id": "88",
+              "kieu": "chon",
+              "de": "为什么年轻同事后来不愿主动找沈涛商量了？",
+              "luaChon": [
+                "沈涛从来不肯抽出时间参加复盘会",
+                "沈涛给出的建议总是完全不起作用",
+                "同事们觉得他平时对大家态度太冷淡",
+                "他直接给答案让同事失去自主思考的信心"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn 2 dẫn lời Tiểu Ngô: 您每次都把答案直接告诉我们，好像我们动不动就做错，久而久之，我们也不敢自己拿主意了 (anh lần nào cũng nói thẳng đáp án khiến tụi em thấy như mình hở ra là làm sai, lâu dần không dám tự quyết định nữa). 犹豫 (yóuyù) = do dự, 主动 (zhǔdòng) = chủ động, 主意 (zhǔyi) = chủ kiến/ý kiến.",
+              "tu": [
+                "犹豫",
+                "主动",
+                "主意"
+              ]
+            },
+            {
+              "id": "89",
+              "kieu": "chon",
+              "de": "沈涛后来定下的“先问后说”规则具体指什么？",
+              "luaChon": [
+                "先向公司高层请示再回复年轻同事",
+                "先耐心听完并引导同事说出自己的思路",
+                "先批评同事的失误再给出标准答案",
+                "先在会议上匿名投票表决所有方案"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đoạn 3 viết: 每当同事反映困难，他先耐心听完，再反问一句：“你目前想到哪几种解决思路？觉得哪种更可行？” (nghe hết kiên nhẫn rồi hỏi ngược lại xem đồng nghiệp đã nghĩ ra những hướng giải quyết nào và thấy cách nào khả thi hơn). 意识到 (yìshídào) = nhận thức ra, 倾听 (qīngtīng) = lắng nghe, 规则 (guīzé) = quy tắc.",
+              "tu": [
+                "意识到",
+                "倾听",
+                "规则"
+              ]
+            },
+            {
+              "id": "90",
+              "kieu": "chon",
+              "de": "沈涛从这次经历中领悟到了什么道理？",
+              "luaChon": [
+                "项目主管应该亲自替下属完成每项任务",
+                "在职场上遇到难题最好不要向领导反映",
+                "好的帮助是留出让对方思考与成长的空间",
+                "只有严厉批评才能促使年轻同事迅速进步"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Câu kết bài: 真正的帮助不是急于替别人铺好每一步路，而是给对方留出独立思考和承担责任的空间 (sự giúp đỡ thật sự không phải vội vàng trải sẵn từng bước cho người khác, mà là dành cho họ không gian độc lập suy nghĩ và gánh vác trách nhiệm). 转变 (zhuǎnbiàn) = chuyển biến, 承担 (chéngdān) = gánh vác, 责任 (zérèn) = trách nhiệm.",
+              "tu": [
+                "转变",
+                "承担",
+                "责任"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viet",
+      "ten": "Viết 书写",
+      "kyNang": "viet",
+      "phut": 40,
+      "diemToiDa": 100,
+      "nhom": [
+        {
+          "huongDan": "Phần 1 — Sắp xếp các từ / cụm từ đã xáo trộn thành MỘT câu hoàn chỉnh, đúng ngữ pháp.",
+          "cau": [
+            {
+              "id": "91",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "交给",
+                "这份申请表",
+                "填写完整后",
+                "前台工作人员",
+                "请把"
+              ],
+              "dapAn": [
+                "请把这份申请表填写完整后交给前台工作人员。"
+              ],
+              "giaiThich": "Câu chữ 把 liên động: 请把 + tân ngữ (这份申请表) + động từ 1 + kết quả (填写完整后) + động từ 2 + tân ngữ 2 (交给前台工作人员) ⇒ 请把这份申请表填写完整后交给前台工作人员 (Xin hãy điền đầy đủ mẫu đơn đăng ký này rồi giao cho nhân viên lễ tân). 申请 (shēnqǐng) = đăng ký/xin, 完整 (wánzhěng) = hoàn chỉnh.",
+              "tu": [
+                "把",
+                "申请",
+                "完整"
+              ]
+            },
+            {
+              "id": "92",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "采纳了",
+                "被",
+                "这个方案",
+                "评审委员会",
+                "意外地"
+              ],
+              "dapAn": [
+                "这个方案意外地被评审委员会采纳了。",
+                "这个方案被评审委员会意外地采纳了。"
+              ],
+              "giaiThich": "Câu bị động chữ 被 kèm trạng ngữ 意外地 (bất ngờ): chủ ngữ chịu tác động (这个方案) + 意外地 + 被 + chủ thể (评审委员会) + động từ + 了 ⇒ 这个方案意外地被评审委员会采纳了 (Phương án này bất ngờ được hội đồng thẩm định thông qua). Đặt 意外地 ngay trước 采纳了 cũng chấp nhận được. 方案 (fāng'àn) = phương án, 意外 (yìwài) = bất ngờ, 采纳 (cǎinà) = tiếp nhận/chấp thuận.",
+              "tu": [
+                "被",
+                "方案",
+                "意外"
+              ]
+            },
+            {
+              "id": "93",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "坚持到底",
+                "做出了决定",
+                "既然",
+                "就应该",
+                "你"
+              ],
+              "dapAn": [
+                "既然你做出了决定就应该坚持到底。",
+                "你既然做出了决定就应该坚持到底。"
+              ],
+              "giaiThich": "Mẫu câu suy luận 既然…就… (đã… thì…): 既然 + mệnh đề đã xác định, 就 + kết luận/lời khuyên ⇒ 既然你做出了决定，就应该坚持到底 (Cậu đã đưa ra quyết định rồi thì nên kiên trì đến cùng). Chủ ngữ 你 đứng trước hay sau 既然 đều đúng. 既然 (jìrán) = đã/một khi đã, 坚持 (jiānchí) = kiên trì.",
+              "tu": [
+                "既然",
+                "决定",
+                "坚持"
+              ]
+            },
+            {
+              "id": "94",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "否则",
+                "去现场看一看",
+                "很难了解真实情况",
+                "除非",
+                "亲自"
+              ],
+              "dapAn": [
+                "除非亲自去现场看一看否则很难了解真实情况。"
+              ],
+              "giaiThich": "Mẫu điều kiện duy nhất 除非…否则… (trừ phi… nếu không thì…): 除非 + điều kiện bắt buộc (亲自去现场看一看), 否则 + hậu quả (很难了解真实情况) ⇒ 除非亲自去现场看一看，否则很难了解真实情况 (Trừ phi tự mình đến hiện trường xem thử, nếu không rất khó hiểu tình hình thực tế). 除非 (chúfēi) = trừ phi, 否则 (fǒuzé) = nếu không thì, 亲自 (qīnzì) = đích thân.",
+              "tu": [
+                "除非",
+                "否则",
+                "亲自"
+              ]
+            },
+            {
+              "id": "95",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "正变得",
+                "新能源车的普及",
+                "越来越完善",
+                "城市的充电设施",
+                "随着"
+              ],
+              "dapAn": [
+                "随着新能源车的普及城市的充电设施正变得越来越完善。",
+                "城市的充电设施随着新能源车的普及正变得越来越完善。"
+              ],
+              "giaiThich": "Cụm giới từ 随着 + danh từ/cụm danh từ (cùng với việc…) làm trạng ngữ bối cảnh cho sự thay đổi ở vế chính: 随着新能源车的普及，城市的充电设施正变得越来越完善 (Cùng với sự phổ cập của xe năng lượng mới, hạ tầng sạc của thành phố đang ngày càng hoàn thiện). 随着 (suízhe) = cùng với/theo sự, 普及 (pǔjí) = phổ cập, 完善 (wánshàn) = hoàn thiện.",
+              "tu": [
+                "随着",
+                "普及",
+                "完善"
+              ]
+            },
+            {
+              "id": "96",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "青少年的成长",
+                "深远的影响",
+                "对",
+                "良好的睡眠习惯",
+                "有着"
+              ],
+              "dapAn": [
+                "良好的睡眠习惯对青少年的成长有着深远的影响。"
+              ],
+              "giaiThich": "Mẫu câu A + 对 + B + 有着 + định ngữ + 影响 (A có ảnh hưởng sâu rộng tới B): 良好的睡眠习惯对青少年的成长有着深远的影响 (Thói quen ngủ tốt có ảnh hưởng sâu rộng đến sự trưởng thành của thanh thiếu niên). 良好 (liánghǎo) = tốt đẹp, 成长 (chéngzhǎng) = trưởng thành, 深远 (shēnyuǎn) = sâu rộng.",
+              "tu": [
+                "良好",
+                "成长",
+                "影响"
+              ]
+            },
+            {
+              "id": "97",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "主动",
+                "抱怨环境不好",
+                "不如",
+                "寻找解决办法",
+                "与其"
+              ],
+              "dapAn": [
+                "与其抱怨环境不好不如主动寻找解决办法。"
+              ],
+              "giaiThich": "Mẫu lựa chọn 与其…不如… (thà… chi bằng…): đứng sau 与其 là cách nên bỏ (抱怨环境不好), đứng sau 不如 là cách nên chọn (主动寻找解决办法) ⇒ 与其抱怨环境不好，不如主动寻找解决办法 (Thay vì than phiền môi trường không tốt, chi bằng chủ động tìm cách giải quyết). 与其 (yǔqí) = thà rằng/thay vì, 抱怨 (bàoyuàn) = phàn nàn, 主动 (zhǔdòng) = chủ động.",
+              "tu": [
+                "与其",
+                "不如",
+                "抱怨"
+              ]
+            },
+            {
+              "id": "98",
+              "kieu": "sapXep",
+              "de": "Sắp xếp các từ thành câu đúng.",
+              "manh": [
+                "赢得了",
+                "年轻设计师",
+                "创意大奖",
+                "来自苏州的",
+                "今年的",
+                "那位"
+              ],
+              "dapAn": [
+                "那位来自苏州的年轻设计师赢得了今年的创意大奖。",
+                "来自苏州的那位年轻设计师赢得了今年的创意大奖。"
+              ],
+              "giaiThich": "Trật tự định ngữ nhiều tầng: số lượng/chỉ định (那位) + cụm giới từ (来自苏州的) + tính từ (年轻) + danh từ trung tâm (设计师) + vị ngữ (赢得了今年的创意大奖) ⇒ 那位来自苏州的年轻设计师赢得了今年的创意大奖 (Nhà thiết kế trẻ đến từ Tô Châu ấy đã giành giải thưởng sáng tạo năm nay). Đưa 来自苏州的 lên trước 那位 cũng đúng ngữ pháp. 赢得 (yíngdé) = giành được, 创意 (chuàngyì) = sáng tạo.",
+              "tu": [
+                "赢得",
+                "设计",
+                "创意"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 — Chọn MỘT đoạn văn khoảng 80 chữ đúng ngữ pháp, mạch lạc và đáp ứng đầy đủ yêu cầu đề bài. (Chuyển thể sang trắc nghiệm để chấm máy.)",
+          "cau": [
+            {
+              "id": "99",
+              "kieu": "chon",
+              "de": "Dùng ĐỦ và ĐÚNG cả 5 từ cho sẵn để viết một đoạn văn mạch lạc khoảng 80 chữ.\n5 từ cho sẵn: 克服、耐心、明显、收获、坚持",
+              "luaChon": [
+                "去年秋天，我开始在家学做手工面包。刚开始面团总是发不起来，烤出的面包又干又硬，我差点儿放弃。后来我请教了有经验的邻居，慢慢克服了揉面和控温的难题。只要保持耐心，按步骤反复练习，并一直坚持下去，两个月后我终于烤出了松软香甜的面包，也收获了满满的成就感。",
+                "去年秋天，我开始在家学做手工面包。刚开始面团总是发不起来，烤出的面包又干又硬，我差点儿放弃。后来我请教了有经验的邻居，认真记录每次配比，慢慢克服了揉面和控温的难题。只要保持耐心、坚持练习，技术就会有明显进步。如今我不仅能做出松软的面包，更收获了专注与成就感。",
+                "去年秋天，我开始在家学做手工面包。刚开始我克服了邻居的热情指导，烤出的面包又干又硬，我差点儿放弃。后来我每天耐心了一个小时，但是坚持了放弃这个想法。两个月后，我的厨房有了一件很明显的烤炉，我也非常收获，觉得以后再也不用去外面买面包了。",
+                "去年秋天，我决定坚持每天早起吃早饭。公司里的电脑昨天突然蓝屏，我耐心地修好了打印机，克服了冰箱里蔬菜不新鲜的问题。傍晚外面下了大雨，街道上的变化非常明显，最后我在书店里收获了一把漂亮的红雨伞，真是充实的一天。"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đoạn 2 dùng ĐỦ và ĐÚNG cả 5 từ (克服难题 = khắc phục khó khăn, 保持耐心 = giữ kiên nhẫn, 坚持练习 = kiên trì luyện tập, 明显进步 = tiến bộ rõ rệt, 收获专注与成就感 = gặt hái sự tập trung và thành tựu) và kể câu chuyện liền mạch. Đoạn 1 thiếu hẳn từ 明显 (míngxiǎn); đoạn 3 sai nghĩa và ngữ pháp (克服 không đi với 热情指导, 耐心 không làm động từ mang 了 + thời lượng, 坚持了放弃 mâu thuẫn); đoạn 4 dùng đủ 5 từ nhưng các câu rời rạc, lạc đề hoàn toàn.",
+              "tu": [
+                "克服",
+                "耐心",
+                "收获"
+              ]
+            },
+            {
+              "id": "100",
+              "kieu": "chon",
+              "de": "Hình: Trong một thư viện cộng đồng sáng sủa bên cửa sổ lớn, một ông lão tóc bạc đeo kính đang ngồi bên bàn gỗ, kiên nhẫn cầm tay hướng dẫn một cậu bé khoảng tám tuổi luyện viết chữ Hán bằng bút lông trên giấy tuyên; trên bàn có nghiên mực, ống cắm bút và hai tách trà nóng. Ngoài cửa sổ là hàng cây xanh.",
+              "anhTen": "hsk5-de-1-100",
+              "anhPrompt": "Flat vector illustration of a bright cozy community library by a large window with green trees outside. A kind silver-haired grandfather wearing glasses sits at a wooden table beside an eight-year-old boy, gently guiding the boy's hand to practice brush calligraphy on blank white rice paper. An inkstone, a brush holder, and two warm teacups rest on the wooden table. Warm sunlight, clean minimalist flat style, soft colors, absolutely no text, no Chinese characters, no numbers, no signs anywhere in the image.",
+              "luaChon": [
+                "周末下了一场大雪，公园里的草地和长椅都盖上了厚厚的白雪。银发苍苍的爷爷带着八岁的孙子来到户外空地上，爷孙俩戴着厚手套一起滚雪球、堆雪人，累了就在路边喝热水休息，笑声传遍了整个公园，显得热闹又温暖。",
+                "阳光透过社区图书馆的大窗户照在木桌上，窗外是一排翠绿的大树。白发爷爷戴着老花镜，独自坐在桌前安静地翻看当天的报纸；八岁的孙子则坐在旁边专心玩着平板电脑，桌上摆着两杯热茶，爷孙俩互不打扰，各自消磨着悠闲的周末上午。",
+                "在社区图书馆明亮的窗边，白发爷爷戴着眼镜坐在木桌旁，正耐心地把孙子手里的毛笔教在桌子上。虽然孙子只有八岁，但是被爷爷把毛笔字写得很感动，木桌上的砚台和两杯热茶也一边散发着香气，一边认真看着窗外翠绿的树木。",
+                "周末上午，阳光透过社区图书馆的大窗洒在木桌上，窗外绿树成荫。白发爷爷戴着眼镜，正俯下身握着八岁孙子的手，在宣纸上一笔一画地教他练习毛笔字。桌角摆着砚台、笔筒和两杯热茶，淡淡的茶香与墨香交织在一起，画面宁静而温馨，展现出传统文化在两代人之间的温暖传承。"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đoạn 4 khớp chính xác mọi chi tiết trong tranh (thư viện sáng sủa bên cửa sổ có cây xanh, ông tóc bạc đeo kính cầm tay dạy cháu tám tuổi viết bút lông trên giấy tuyên, trên bàn có nghiên mực, ống bút và hai tách trà nóng), hành văn tự nhiên, chuẩn ngữ pháp. Đoạn 1 sai hẳn bối cảnh (nặn người tuyết ngoài công viên); đoạn 2 sai hoạt động (ông đọc báo, cháu chơi máy tính bảng); đoạn 3 mắc hàng loạt lỗi ngữ pháp và kết hợp từ (把…教在桌子上, 被爷爷把毛笔字写得很感动, 两杯热茶…认真看着窗外). 传承 (chuánchéng) = kế thừa, 宁静 (níngjìng) = yên tĩnh.",
+              "tu": [
+                "毛笔",
+                "宁静",
+                "传承"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

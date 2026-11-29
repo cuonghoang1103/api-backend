@@ -139,7 +139,8 @@ test('MỌI đề trong repo hợp lệ; đủ đề theo từng cấp; mỗi ng
   for (const [nn, caps] of Object.entries(CAP_THEO_NN)) {
     for (const c of caps) {
       const n = de.filter((d) => d.nn === nn && d.cap === c.cap).length;
-      assert.ok(n >= (c.cap === 'HSKK-SO' ? 1 : 2), `${c.cap} mới có ${n} đề`);
+      // Cấp mới mở từ 29/11/2026 (làn Gemini soạn đề) được lên phòng thi từ đề đầu tiên.
+      assert.ok(n >= (c.cap === 'HSKK-SO' || ['HSK5', 'HSK6', 'HSK7-9', 'HSKK-TRUNG'].includes(c.cap) ? 1 : 2), `${c.cap} mới có ${n} đề`);
       assert.ok(SO_CAU_CHUAN[c.cap], `thiếu chuẩn số câu của ${c.cap}`);
     }
     assert.ok(de.some((d) => d.nn === nn && d.kyThi === 'XEP-LOP'), `thiếu bài xếp lớp ${nn}`);

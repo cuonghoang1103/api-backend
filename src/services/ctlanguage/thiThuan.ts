@@ -148,6 +148,13 @@ export const SO_CAU_CHUAN: Record<string, Record<string, number>> = {
   N3: { 'tu-vung': 35, 'ngu-phap': 39, nghe: 28 },
   IELTS: { nghe: 40, doc: 40 },
   'IELTS-VIET': { viet: 2 },
+  // 29/11/2026 (làn Gemini soạn đề HSK): HSK 5 (听力 20+25 · 阅读 15+10+20 · 书写 8+2), HSK 6 (听力 15+15+20 · 阅读 10+10+10+20 ·
+  // 书写 1 — 缩写 chuyển thể thành chọn bản tóm lược), HSK 7–9 theo HSK 3.0 (听力 40 · 阅读 47 · 书写 2 + 笔译 2 = viet 4 ·
+  // 口译 2 + 口语 5 = noi 7), HSKK trung cấp (nhắc lại 10 · tả tranh 2 · trả lời 2). Cấp chỉ lên CAP_THEO_NN khi đã có đề.
+  HSK5: { nghe: 45, doc: 45, viet: 10 },
+  HSK6: { nghe: 50, doc: 50, viet: 1 },
+  'HSK7-9': { nghe: 40, doc: 47, viet: 4, noi: 7 },
+  'HSKK-TRUNG': { noi: 14 },
 };
 
 /** Thứ tự + tên hiển thị các cấp theo ngôn ngữ (danh mục phòng thi). */
@@ -157,6 +164,7 @@ export const CAP_THEO_NN: Record<NnThi, Array<{ kyThi: string; cap: string; ten:
     { kyThi: 'HSK', cap: 'HSK2', ten: 'HSK 2', moTa: 'Nghe 35 câu · Đọc 25 câu · 55 phút · đạt 120/200' },
     { kyThi: 'HSK', cap: 'HSK3', ten: 'HSK 3', moTa: 'Nghe 40 · Đọc 30 · Viết 10 · 90 phút · đạt 180/300' },
     { kyThi: 'HSK', cap: 'HSK4', ten: 'HSK 4', moTa: 'Nghe 45 · Đọc 40 · Viết 15 · 105 phút · đạt 180/300' },
+    { kyThi: 'HSK', cap: 'HSK5', ten: 'HSK 5', moTa: 'Nghe 45 · Đọc 45 · Viết 10 · 115 phút · đạt 180/300' },
     { kyThi: 'HSKK', cap: 'HSKK-SO', ten: 'HSKK Sơ cấp', moTa: 'Nói: nhắc lại 15 · nghe-trả lời 10 · trả lời 2 · đạt 60/100' },
   ],
   ja: [

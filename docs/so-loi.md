@@ -1404,3 +1404,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `scripts/don-bai-mo-coi.mjs` (mặc định chỉ liệt kê; `--khoa <slug> --apply` mới xoá; bỏ qua bài có video/slug NULL/khoá khớp < 50%) — chạy trong container prod, xoá 47 bài + 11 chương, user duyệt. API còn 18 chương/125 bài.
 - **Ảnh hưởng:** người học thấy hai bộ chương cho cùng nội dung; đếm video thiếu sai. 0 tiến độ học bị mất.
 - **Bài học:** "mồ côi" phải định nghĩa theo MỌI nguồn seed của khoá — chạy thử lần đầu trên mọi khoá báo 265 bài, trong đó 218 là bài Academy seed từ FLM/slide (không phải mồ côi). Luôn chạy liệt kê và đọc từng khoá trước khi `--apply`.
+
+### 29/11/2026 — Colab đọc giọng: Whisper không nghe được câu nào (kết quả rỗng), thợ báo "✗ hỏng"
+- **Triệu chứng:** thợ Colab (`colab-giong/tho.sh`) đọc F5 xong nhưng `nghe-lo.py` in ra rỗng ⇒ `JSONDecodeError`; stderr có `⇒ CPU` rồi `TypeError: open() got an unexpected keyword argument 'metadata_errors'`.
+- **Nguyên nhân:** `pip install faster-whisper==1.2.1` trên Colab kéo PyAV/ctranslate2 bản MỚI hơn máy nhà (Colab: torch cu130, ctranslate2 4.9.1); faster-whisper 1.2.1 gọi `av.open(metadata_errors=…)` mà bản av đó không nhận ⇒ mọi câu đều hỏng, cả đường lùi CPU.
+- **Cách sửa:** ghim đúng bộ của máy nhà trong tho.sh: `faster-whisper==1.2.1 ctranslate2==4.8.1 av==18.1.0` (+ `f5-tts==1.1.22`), trỏ `LD_LIBRARY_PATH` vào `nvidia/*/lib`, thêm bước TỰ KIỂM Whisper GPU khi thợ khởi động.
+- **Ảnh hưởng:** 1 tập (agl-6-6) hỏng ở lần chạy đầu, không lọt gì ra ngoài (bên nhà chỉ nhận khi đủ wav + json từng câu).
+- **Bài học:** dựng lại môi trường ở máy khác ⇒ ghim MỌI phiên bản lấy từ máy đang chạy tốt (`pip show` bên nhà), không chỉ gói chính; có bước tự kiểm ngay lúc khởi động thay vì đợi việc thật hỏng.

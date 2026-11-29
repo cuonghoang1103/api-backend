@@ -8,12 +8,14 @@ import RobotAI from '@/components/academy/RobotAI';
 import { useLangUser } from '@/components/language/primitives';
 import { isReady, lessonText, type Course } from './course';
 import type { Lesson } from './types';
-import { Blocks } from './Blocks';
+import { Blocks, Inline } from './Blocks';
 import { GiaSu, type Turn } from './GiaSu';
 import { TutorCtx, CourseCtx, type TutorAsk } from './tutorContext';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo } from './useTienDo';
 import { TongQuanBuoi, KeHoach, dayDone } from './TongQuan';
+import { NhomHocList, NutHocTiep } from './NhomHocList';
+import { xepNhomHoc } from './nhomHoc';
 import { KanjiHost } from './KanjiSheet';
 import { DanhSachVideoBai, VideoBai, VideoTheoMuc, chiaNeo, neoId, veLessonVideo } from './VideoBai';
 import { docTruyVan, ghiTruyVan, laAppDesktop } from './moiTruong';
@@ -296,7 +298,7 @@ export default function CoursePage({ course, lessonExtra }: {
     onClear: () => setTurns([]),
   };
 
-  const tocItem = (l: Lesson, sub?: string) => {
+  const tocItem = (l: Lesson, sub?: string, so?: number) => {
     const ready = isReady(l);
     const isDone = tien.done.includes(l.id);
     return (
@@ -308,10 +310,13 @@ export default function CoursePage({ course, lessonExtra }: {
         className={`${s.tocItem} ${lesson?.id === l.id ? s.tocActive : ''}`}
         style={{ '--k': course.hue(l.kind) } as CSSProperties}
       >
-        <span className={`${s.tocDot} ${isDone ? s.tocDotDone : ''}`}>{isDone && <Check size={11} strokeWidth={3} />}</span>
+        <span className={`${s.tocDot} ${isDone ? s.tocDotDone : ''} ${so != null && !isDone ? s.tocDotSo : ''}`}>
+          {isDone ? <Check size={11} strokeWidth={3} /> : so ?? null}
+        </span>
         <span className="min-w-0">
-          <span className={s.tocKind}>{sub ?? course.label(l.kind)}</span>
-          {l.title}
+          <span className={s.tocKind}>{sub ?? course.label(l.kind)}{so != null && l.minutes ? ` · ~${l.minutes} phút` : ''}</span>
+          {/* {漢字|かな} ⇒ ruby (ẩn theo nút "Ẩn furigana"), không hiện thô cú pháp. */}
+          <Inline text={l.title} />
         </span>
       </button>
     );
@@ -469,6 +474,24 @@ export default function CoursePage({ course, lessonExtra }: {
                         📋 Tổng quan {course.dayName(d.n).toLowerCase()} — lộ trình &amp; video
                       </button>
                       {(() => {
+                        // Nhóm HỌC (29/11/2026, chung với app iOS): nhóm có số + Học tiếp; khoá không khai ⇒ cách cũ.
+                        const nh = xepNhomHoc(d.lessons, course.nhomHoc);
+                        if (nh) {
+                          return (
+                            <>
+                              <NutHocTiep nhom={nh} done={tien.done} onOpen={open} gon />
+                              <NhomHocList
+                                nhom={nh}
+                                done={tien.done}
+                                moKey={String(d.n)}
+                                mo={nhomMo}
+                                setMo={setNhomMo}
+                                activeId={lesson?.id}
+                                renderItem={(l, so) => tocItem(l, undefined, so)}
+                              />
+                            </>
+                          );
+                        }
                         const ng = course.nhomMuc?.(d.lessons);
                         if (!ng) return d.lessons.map((l) => tocItem(l));
                         return ng.map((n) => {

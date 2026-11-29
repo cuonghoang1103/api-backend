@@ -9,6 +9,7 @@
  */
 import type { Day, Kind, Lesson, LessonVideo, VideoNeoMap, Voice } from './types';
 import type { KanjiDict } from './kanji';
+import type { NhomHocKhoa } from './nhomHoc';
 import { dayMeta, isReady, type CourseManifest, type DayMeta, type VocabMeta } from './manifest';
 
 export { isReady };
@@ -62,6 +63,12 @@ export type CourseDef = {
    * Trả null = buổi ít bài, hiện phẳng như cũ. Không đổi nội dung bài, chỉ đổi cách xếp mục lục.
    */
   nhomMuc?: (lessons: Lesson[]) => NhomMuc[] | null;
+  /**
+   * (29/11/2026) Nhóm HỌC của mỗi bài — đặc tả chung web + app iOS (nhomHoc.ts): mục lục bài chia nhóm có số thứ tự,
+   * gập/mở, nút "Học tiếp". Có thì mục lục + Tổng quan dùng cái này thay `nhomMuc`; `nhomMuc` còn cho Bản sách (in).
+   * `scripts/sach-hoc-xuat.mts` ghi `nhomHoc`/`thuTuHoc` từng mục + `nhomHocDs` ở gốc index.json.
+   */
+  nhomHoc?: NhomHocKhoa;
   /**
    * Video của buổi n xếp theo THỨ TỰ HỌC (nhóm → đánh số 1…N, không lặp) — hiện đầu trang tổng quan buổi.
    * Rỗng = không có video ⇒ không hiện khối. Bấm một video mở bài chứa nó (video đã gắn đúng mục trong bài).

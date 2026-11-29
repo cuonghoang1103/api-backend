@@ -126,10 +126,14 @@ const vietCua = (l: Lesson) => {
     }),
   };
 };
-const baiMeta = (l: Lesson, nhom?: (l: Lesson) => string | undefined) => ({
+type GanNhomHoc = { nhomHoc: string; thuTuHoc: number };
+type NhomHocKhoa = { ds: { id: string; ten: string; bieuTuong: string; moTa: string; thuTu: number }[]; gan: (ls: Lesson[]) => Record<string, GanNhomHoc> | null };
+const baiMeta = (l: Lesson, nhom?: (l: Lesson) => string | undefined, nhomHoc?: GanNhomHoc) => ({
   id: l.id, kind: l.kind, title: l.title, goal: l.goal, minutes: l.minutes,
   ready: l.ready ?? !!l.blocks?.length,
   ...(nhom?.(l) ? { nhom: nhom(l) } : {}),
+  // Nhóm học (29/11/2026, đặc tả chung web + iOS — components/sach-hoc/nhomHoc.ts): app xếp theo (nhóm.thuTu, thuTuHoc, thứ tự gốc).
+  ...(nhomHoc ? { nhomHoc: nhomHoc.nhomHoc, thuTuHoc: nhomHoc.thuTuHoc } : {}),
   ...vietCua(l),
 });
 
@@ -140,6 +144,9 @@ async function xuatKhoa(spec: Spec): Promise<string> {
   const c = mod[spec.ten];
   if (!c?.days || !c?.load) throw new Error(`${relative(ROOT, spec.data)} không export ${spec.ten} (defineCourse)`);
   const nhom = spec.nhom ? await spec.nhom() : undefined;
+  // Khoá khai `nhomHoc` trong defineCourse (Dekiru) ⇒ gán nhóm học cho từng mục mỗi buổi; khoá khác để phẳng.
+  const nhomHoc = c.nhomHoc as NhomHocKhoa | undefined;
+  const ganBuoi = (ls: Lesson[]) => (nhomHoc ? nhomHoc.gan(ls) ?? {} : {});
   const dir = join(OUT, spec.khoa);
   // Dọn bản cũ: một buổi bị bỏ khỏi khoá thì tệp của nó cũng phải biến mất.
   rmSync(dir, { recursive: true, force: true });
@@ -183,7 +190,7 @@ async function xuatKhoa(spec: Spec): Promise<string> {
       soTu: sum.vocab.length,
       baiTap: sum.quizzes,
       // Bài con lấy từ NỘI DUNG vừa nạp (luôn đúng), cờ ready theo blocks.
-      bai: ls.map((l) => baiMeta(l, nhom)),
+      bai: (() => { const g = ganBuoi(ls); return ls.map((l) => baiMeta(l, nhom, g[l.id])); })(),
       ...(tep ?? {}),
     });
   }
@@ -234,7 +241,9 @@ async function xuatKhoa(spec: Spec): Promise<string> {
     nhanLoai: Object.fromEntries(KINDS.map((k) => [k, c.label(k)])),
     nhanLoaiPhu: Object.fromEntries(KINDS.map((k) => [k, c.en(k)])),
     mauLoai: Object.fromEntries(KINDS.map((k) => [k, c.hue(k)])),
-    gioiThieu: baiDu(c.intro),
+    gioiThieu: { ...baiDu(c.intro), ...(ganBuoi([c.intro])[c.intro.id] ?? {}) },
+    // Danh sách nhóm học (thứ tự hiện) — chỉ khoá có `nhomHoc`. Mục mang nhomHoc lạ ⇒ app dồn vào nhóm cuối.
+    ...(nhomHoc ? { nhomHocDs: [...nhomHoc.ds].sort((a, b) => a.thuTu - b.thuTu).map(({ id, ten, bieuTuong, moTa, thuTu }) => ({ id, ten, bieuTuong, moTa, thuTu })) } : {}),
     buoi,
     phu,
     ...them,

@@ -18,6 +18,7 @@ import { ON_113 } from './bai/jp113B3';
 import { VIDEO_NEO } from './videos';
 import { VIDEO_YT } from './videoYt';
 import { nhomMucDekiru } from './nhom';
+import { NHOM_HOC_DEKIRU, ganNhomHocDekiru } from './nhomHoc';
 import { videoLoTrinh } from './videoLoTrinh';
 
 export type { Ex, Block, Voice, Role, Kind, Lesson, Day } from '@/components/sach-hoc/types';
@@ -215,6 +216,8 @@ export const DEKIRU = defineCourse({
   videos: VIDEO_YT,
   // Mục lục mỗi bài gom 5 nhóm (học trước → luyện thêm → ôn thi → tra sách) — nhom.ts.
   nhomMuc: nhomMucDekiru,
+  // Nhóm HỌC mỗi bài (29/11/2026, chung với app iOS): 11 nhóm có thứ tự + Học tiếp — nhomHoc.ts.
+  nhomHoc: { ds: NHOM_HOC_DEKIRU, gan: ganNhomHocDekiru },
   videoLoTrinh,
   days: DAYS,
   // Chữ Hán: chữ của lớp (soạn tay) + chỉ mục từ đi chung (sinh lúc build) — tải chậm, 3 chunk.

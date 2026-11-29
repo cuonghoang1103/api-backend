@@ -1459,3 +1459,23 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** sửa tối thiểu trong `bai2/4/5/6/8/10.ts`, `luyenCauB13/B47/B810.ts`; xuất lại `cau-nen/ja.json`.
 - **Ảnh hưởng:** người học có thể chọn sai hoặc bị chấm sai ở vài câu, và học nhầm cách xưng hô.
 - **Bài học:** nội dung ngoại ngữ do AI soạn phải qua một vòng soát độc lập theo đúng tiêu chí "2 đáp án đúng · ví dụ khớp quy tắc · dịch khớp nghĩa" TRƯỚC khi người học dùng. Mục "cần người xem" được ghi trong báo cáo soát của phiên.
+
+## 29/11/2026 — Ảnh minh hoạ Web Security: CDN nhớ 404 do chính bước kiểm
+- **Triệu chứng:** 7 ảnh `images/courses/web-security/sec-1-*.webp` đã lên R2 (HEAD 200), nhưng GET vẫn trả 404 với `cf-cache-status: HIT`, `age` khoảng 1.500 giây.
+- **Nguyên nhân:** Claude `curl` các URL đó để xem CDN có nhớ 404 không, khi ảnh CHƯA lên R2. Chính lượt GET đó làm media.cuongthai.com lưu luôn câu trả lời 404.
+- **Cách sửa:** thêm `?v=2` cho 7 tham chiếu trong `content/courses/web-security/s01-injection.mjs` (và trong bản nháp `out/` của làn soạn để lần ghép sau giữ nguyên). Query string là một phần khoá cache, nên URL mới trả 200.
+- **Ảnh hưởng:** chưa tới người dùng, vì bài chưa deploy.
+- **Bài học:** KHÔNG GET một URL media trước khi tệp lên R2, kể cả chỉ để "kiểm". Muốn xem trạng thái thì dùng `curl -I` (HEAD). HEAD không bị nhớ như GET.
+
+## 29/11/2026 — Sách học: mỗi Bài là danh sách phẳng ~40 mục, mục lục web in thô furigana
+- **Triệu chứng:** user than (ảnh iPad) rằng Dekiru Bài 1 có khoảng 40 mục xếp liền một dải, không biết học gì trước. Mục lục web in thô `お{国|くに}はどちらですか` thay vì ruby.
+- **Nguyên nhân:**
+  - index.json của sách học không có thông tin nhóm hay thứ tự học. Bốn nguồn mục (bài chính · 6 buổi lớp · luyện thêm · slide) đổ chung một danh sách.
+  - Mục lục web dùng `{l.title}` thay cho `<Inline>` của `Blocks.tsx`.
+- **Cách sửa:**
+  - Luật nhóm duy nhất `dekiru/nhomHoc.ts` sinh `nhomHoc`, `thuTuHoc` và `nhomHocDs` trong `sach-hoc-xuat.mts`. Đủ 1262/1262 mục, không mục nào rơi vào nhóm mặc định.
+  - Thêm `NhomHocList.tsx`: các nhóm đánh số, gập/mở được, có nút "Học tiếp".
+  - Tiêu đề mục render bằng `<Inline>`.
+  - iOS làm cùng đặc tả (ios-app f580677).
+- **Ảnh hưởng:** người học bị ngợp và không có thứ tự học. Mục lục web của mọi khoá có furigana đều hiện cú pháp thô.
+- **Bài học:** khoá có nhiều nguồn mục thì phải xuất kèm thứ tự học. Giao diện danh sách nào in chữ do nội dung sinh ra cũng phải đi qua bộ render chung (`<Inline>`), không in chuỗi trần.

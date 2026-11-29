@@ -7,6 +7,8 @@ import type { Day, Lesson } from './types';
 import { Inline } from './Blocks';
 import { buildIcs, fmtDate, schedule, todayIso, WEEKDAYS, type Plan } from './useTienDo';
 import { play } from './audio';
+import { NhomHocList } from './NhomHocList';
+import { mucHocTiep, xepNhomHoc } from './nhomHoc';
 import s from './course.module.css';
 
 type Common = {
@@ -32,9 +34,13 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
   const sum = course.summary(day);
   const date = plan ? schedule(plan, DAYS.length)[day.n - 1] : null;
   const lessons = day.n === 1 ? [INTRO, ...day.lessons] : day.lessons;
-  const nhom = day.n === 1 ? null : course.nhomMuc?.(day.lessons) ?? null;
+  // Nhóm HỌC (29/11/2026, chung với app iOS — nhomHoc.ts) thắng nhóm cũ `nhomMuc`; khoá không khai ⇒ như cũ.
+  const nhomHoc = xepNhomHoc(lessons, course.nhomHoc);
+  const [nhomMo, setNhomMo] = useState<Record<string, boolean>>({});
+  const nhom = nhomHoc || day.n === 1 ? null : course.nhomMuc?.(day.lessons) ?? null;
+  const tiep = nhomHoc ? mucHocTiep(nhomHoc, done, isReady) : null;
   // "Học tiếp" đi theo thứ tự nhóm (cốt lõi trước), không theo thứ tự ghép tệp.
-  const firstTodo = (nhom ? nhom.flatMap((n) => n.lessons) : lessons).find((l) => isReady(l) && !done.includes(l.id));
+  const firstTodo = nhomHoc ? tiep?.lesson : (nhom ? nhom.flatMap((n) => n.lessons) : lessons).find((l) => isReady(l) && !done.includes(l.id));
 
   return (
     <>
@@ -64,8 +70,8 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
           {firstTodo && (
             <div className={s.nextBox}>
               <div className="min-w-0">
-                <div className={s.nextLabel}>Học tiếp</div>
-                <div className={s.nextTitle}>{course.label(firstTodo.kind)}: {firstTodo.title}</div>
+                <div className={s.nextLabel}>Học tiếp{tiep ? ` · ${tiep.nhom.bieuTuong} ${tiep.nhom.ten}` : ''}</div>
+                <div className={s.nextTitle}>{course.label(firstTodo.kind)}: <Inline text={firstTodo.title} /></div>
               </div>
               <button type="button" className={s.btn} onClick={() => onOpen(firstTodo)}>
                 <PlayCircle size={16} /> Vào học
@@ -111,19 +117,24 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
           <section className={s.gbox}>
             <div className={s.gboxTitle}>1. Các bài trong buổi</div>
             {(() => {
-              const hang = (l: Lesson) => {
+              const hang = (l: Lesson, so?: number) => {
                 const isDone = done.includes(l.id);
                 return (
                   <button key={l.id} type="button" className={s.checkRow} onClick={() => onOpen(l)} disabled={!isReady(l)}>
-                    <span className={`${s.tocDot} ${isDone ? s.tocDotDone : ''}`}>{isDone && <Check size={11} strokeWidth={3} />}</span>
+                    <span className={`${s.tocDot} ${isDone ? s.tocDotDone : ''} ${so != null && !isDone ? s.tocDotSo : ''}`}>{isDone ? <Check size={11} strokeWidth={3} /> : so ?? null}</span>
                     <span className="min-w-0 flex-1 text-left">
                       <span className={s.tocKind}>{course.label(l.kind)} · ~{l.minutes} phút</span>
-                      {l.title}
+                      <Inline text={l.title} />
                     </span>
                   </button>
                 );
               };
-              if (!nhom) return <div className={s.checklist}>{lessons.map(hang)}</div>;
+              if (nhomHoc) {
+                return (
+                  <NhomHocList nhom={nhomHoc} done={done} moKey={`tq${day.n}`} mo={nhomMo} setMo={setNhomMo} renderItem={(l, so) => hang(l, so)} />
+                );
+              }
+              if (!nhom) return <div className={s.checklist}>{lessons.map((l) => hang(l))}</div>;
               return nhom.map((n) => (
                 <details key={n.key} open={!!n.batDau} className={s.tqNhom}>
                   <summary className={s.tqNhomHead}>
@@ -131,7 +142,7 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
                     <small> · {n.lessons.filter((l) => done.includes(l.id)).length}/{n.lessons.length} mục</small>
                   </summary>
                   <p className={s.tocNhomMota}>{n.mota}</p>
-                  <div className={s.checklist}>{n.lessons.map(hang)}</div>
+                  <div className={s.checklist}>{n.lessons.map((l) => hang(l))}</div>
                 </details>
               ));
             })()}

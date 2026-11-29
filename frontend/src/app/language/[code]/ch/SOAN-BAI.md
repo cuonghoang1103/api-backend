@@ -107,3 +107,4 @@ Thêm `case N` vào `bai/index.ts` cho mỗi bài mới.
 | Bài | Trạng thái |
 |---|---|
 | 0–5 | đợt 1 (05/10/2026) |
+| 6–40 | làn Gemini (29/11/2026): soạn ⇒ máy kiểm ⇒ Sonnet soát ⇒ sửa; HSK 2 = Bài 21–40 (OUTLINE thêm khi ghép) |

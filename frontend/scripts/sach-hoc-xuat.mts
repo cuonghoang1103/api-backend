@@ -283,8 +283,12 @@ async function boThe() {
   const ot = await load(join(ROOT, 'src/components/sach-hoc/nhat/onThe.ts'));
   const cleanKana = (w: string) => ch.reading(w.replace(/［[^］]*］/g, '').replace(/\s*\d+\s*$/, '')).replace(/[（）()]/g, '').replace(/～/g, '').trim();
   const the: Record<string, unknown>[] = [];
+  // 29/11: ảnh thẻ từ (app CT Language đọc `anh` = tên ảnh hoc/hinh/<anh>.webp) — lấy từ ANH_TU, khoá y hệt khoaTuJa của scripts/xuat-cau-nen.mts.
+  const khoaTuJa = (w: string) => w.replace(/\{([^|}]+)\|[^}]*\}/g, '$1').replace(/［[^］]*］/g, '').replace(/\s*\d+\s*$/, '').replace(/（[^）]*）|\([^)]*\)/g, '').replace(/[～〜]/g, '').trim();
+  const anhTu = new Map(((await load(join(LANG, 'dekiru/bai/luyenCauAnh.ts'))).ANH_TU as { w: string; anh: string }[]).map((x) => [khoaTuJa(x.w), x.anh] as const));
   for (const [n, g, w, pos, ipa, vi] of d.TU as [number, number, string, string, string, string][]) {
-    the.push({ id: `t:${n}:${ch.bare(w)}`, loai: 'tu', n, nhom: d.NHOM[n]?.[g] ?? '', jp: w, kana: cleanKana(w), ro: ipa, vi, meta: pos, ansJp: ot.jpVariants(w, ipa), ansVi: ot.viAnswers(vi) });
+    const anh = anhTu.get(khoaTuJa(w));
+    the.push({ id: `t:${n}:${ch.bare(w)}`, loai: 'tu', n, nhom: d.NHOM[n]?.[g] ?? '', jp: w, kana: cleanKana(w), ro: ipa, vi, meta: pos, ...(anh ? { anh } : {}), ansJp: ot.jpVariants(w, ipa), ansVi: ot.viAnswers(vi) });
   }
   for (const [c0, n, hv, nghia, on, kun, slide] of d.HAN as [string, number, string, string, string, string, 0 | 1][]) {
     const kunList = kun.split('、').filter(Boolean);

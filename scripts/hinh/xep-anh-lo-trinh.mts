@@ -1,5 +1,5 @@
 // Chạy LẠI sau mỗi lần `tu-vung-ai.mts --lap` (lệnh đó xếp theo cấp). ve-ai giữ thứ tự khai trong tệp ⇒ từ học trước được vẽ trước.
-// Xếp lại scripts/hinh/ai/tu-vung.json theo thứ tự HỌC: EN theo ngày 1→60, JA theo cấp (600 từ đầu), EN theo ngày phần còn lại, rồi phần còn lại như cũ.
+// Xếp lại scripts/hinh/ai/tu-vung.json theo thứ tự HỌC: JA theo cấp (600 từ đầu — user học Nhật trước, 29/11), EN theo ngày 1→60, EN theo ngày phần còn lại, rồi phần còn lại như cũ.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const chuanNghia = (s: string) => s.normalize('NFC').toLowerCase().replace(/\s*\([^)]*\)\s*/g, ' ').split(/[;|]/)[0]!.trim().replace(/\s+/g, ' ');
@@ -12,7 +12,7 @@ const tuAnh = (lt: any) => lt.nhom.flatMap((n: any) => n.bai.flatMap((b: any) =>
 const en = khoHtv('en'); const ja = khoHtv('ja');
 const ngay = en.theoNgay!; const enNgay = tuAnh(ngay);
 const nDau = tuAnh({ nhom: [{ bai: ngay.nhom.flatMap((n: any) => n.bai).slice(0, 60) }] }).length;
-const thuTu = [...enNgay.slice(0, nDau), ...tuAnh(ja.theoCap).slice(0, 600), ...enNgay.slice(nDau), ...tuAnh(ja.theoCap), ...tuAnh(khoHtv('zh').theoCap)];
+const thuTu = [...tuAnh(ja.theoCap).slice(0, 600), ...enNgay.slice(0, nDau), ...enNgay.slice(nDau), ...tuAnh(ja.theoCap), ...tuAnh(khoHtv('zh').theoCap)];
 const ra: Record<string, string> = {}; let co = 0;
 for (const s of thuTu) if (P[s] && !(s in ra)) { ra[s] = P[s]; co++; }
 for (const [k, v] of Object.entries(P)) if (!(k in ra)) ra[k] = v;

@@ -885,7 +885,7 @@ const B1_SLOT10 = SLOT(
     HAN('④', '学', 'HỌC', 'học', 'ガク・ガッ', 'まな(ぶ)', [['{学生|がくせい}', 'học sinh, sinh viên'], ['{大学|だいがく}', 'đại học'], ['{学校|がっこう}', 'trường học']],
       'Hình đứa trẻ (子) dưới mái nhà đang học. Trong 学校 âm ガク rút thành ガッ: がっこう.', 'graduation-cap'),
     HAN('⑤', '生', 'SINH', 'sống; sinh ra', 'セイ・ジョウ', 'い(きる)・う(まれる)', [['{学生|がくせい}', 'sinh viên'], ['{先生|せんせい}', 'thầy cô giáo'], ['{誕生日|たんじょうび}', 'ngày sinh']],
-      'Hình mầm cây mọc lên khỏi mặt đất ⇒ sinh ra, sống. Trong 誕生日 đọc じょう.', 'hatching-chick'),
+      'Hình mầm cây mọc lên khỏi mặt đất ⇒ sinh ra, sống. Trong 誕生日 đọc じょう.', 'seedling'),
     HAN('⑥', '校', 'HIỆU', 'trường học', 'コウ', '—', [['{学校|がっこう}', 'trường học'], ['{高校|こうこう}', 'trường cấp 3'], ['{日本語|にほんご} {学校|がっこう}', 'trường tiếng Nhật']],
       'Bộ 木 (gỗ) bên trái + 交 (giao) — ngày xưa trường học là nhà gỗ nơi người ta gặp nhau. Chỉ đọc コウ.', 'school'),
     HAN('⑦', '日', 'NHẬT', 'mặt trời; ngày', 'ニチ・ニ', 'ひ・か', [['{日本|にほん}', 'Nhật Bản'], ['{誕生日|たんじょうび}', 'ngày sinh'], ['{三日|みっか}', 'ngày mùng 3']],

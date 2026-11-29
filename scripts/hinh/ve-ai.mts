@@ -62,7 +62,9 @@ if (chiKiem || !thieu.length) process.exit(0);
 const TAM = path.join(os.tmpdir(), `ve-ai-${process.pid}`); console.log(`luồng ${phanI}/${phanN}`);
 let moi = 0;
 for (let i = 0; i < thieu.length; i += LO) {
-  const lo = thieu.slice(i, i + LO);
+  // 29/11: ảnh có thể đã được vẽ nơi khác trong lúc chờ hạn mức (app Gemini trên Chrome — xem gemini-web-len.mts) ⇒ kiểm lại R2 từng lô.
+  const lo = (await Promise.all(thieu.slice(i, i + LO).map(async (s) => ((await headObject(KHOA(s))) ? null : s)))).filter((s): s is string => !!s);
+  if (!lo.length) continue;
   rmSync(TAM, { recursive: true, force: true }); mkdirSync(TAM, { recursive: true });
   const brief = [
     `Generate ${lo.length} separate images with your image generation tool and save each one as a PNG in the current directory with EXACTLY the file name given.`,

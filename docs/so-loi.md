@@ -1424,3 +1424,15 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
   - Thêm test giải mã. Test quét chạy với bản prod (75 tệp Dekiru), 0 khối chưa biết.
 - **Ảnh hưởng:** người học Dekiru trên iPhone/iPad không làm được phần luyện câu và tập viết trong sách từ 28/11 tới khi cài 1.0.6.
 - **Bài học:** web thêm loại khối mới cho khoá có app ⇒ chạy `KhoiSachHocDuTests` với `TEST_RUNNER_CT_SACHHOC_NGUON` trỏ vào bản xuất MỚI (hoặc tải từ prod) TRƯỚC khi deploy web, và lên lịch ra bản app cùng đợt. Ô "cần bản app mới" chỉ là lưới đỡ, không phải tính năng.
+
+## 29/11/2026 — Dekiru B1–2: 8 ảnh slide hỏng (CDN nhớ 404) + 231 từ B1–10 không ảnh
+- **Triệu chứng:** phiên iOS báo slide Bài 1–2 có ảnh vỡ (`keycap-4…10`, `hatching-chick`); thẻ từ Bài 1–10 có 231 từ không ảnh trên web, desktop, iOS.
+- **Nguyên nhân:**
+  - `slide113.ts` trỏ tới `keycap-*` / `hatching-chick` nhưng ảnh chưa bao giờ được đẩy R2. media.cuongthai.com nhớ luôn câu trả lời 404.
+  - `sach-hoc-xuat.mts › boThe()` không gắn `anh` cho thẻ loại `tu` ⇒ app không có ảnh để hiện.
+- **Cách sửa:**
+  - Đẩy `keycap-4…10` lên R2 (`len-r2.mts --thu`). Đổi `hatching-chick` (slug đã bị nhớ 404) thành `seedling` (chữ Hán 生).
+  - Vẽ 231 ảnh `ai-dk*` bằng app Gemini (`scripts/hinh/gemini-web-len.mts`), gắn vào `ANH_TU` CHỈ khi headObject thấy trên R2.
+  - `boThe()` gắn `anh` theo `ANH_TU`. Kết quả: 683/683 thẻ từ B1–10 có ảnh.
+- **Ảnh hưởng:** từ 28/11, người học Dekiru thấy ảnh vỡ ở 2 bài đầu và thẻ từ không có hình.
+- **Bài học:** ảnh phải nằm trên R2 TRƯỚC khi mã trỏ tới. Slug nào đã bị CDN nhớ 404 thì phải đổi tên, không chờ cache hết hạn. Thêm slug ảnh vào nội dung ⇒ `curl` kiểm 200.

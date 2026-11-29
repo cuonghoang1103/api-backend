@@ -1411,3 +1411,16 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** ghim đúng bộ của máy nhà trong tho.sh: `faster-whisper==1.2.1 ctranslate2==4.8.1 av==18.1.0` (+ `f5-tts==1.1.22`), trỏ `LD_LIBRARY_PATH` vào `nvidia/*/lib`, thêm bước TỰ KIỂM Whisper GPU khi thợ khởi động.
 - **Ảnh hưởng:** 1 tập (agl-6-6) hỏng ở lần chạy đầu, không lọt gì ra ngoài (bên nhà chỉ nhận khi đủ wav + json từng câu).
 - **Bài học:** dựng lại môi trường ở máy khác ⇒ ghim MỌI phiên bản lấy từ máy đang chạy tốt (`pip show` bên nhà), không chỉ gói chính; có bước tự kiểm ngay lúc khởi động thay vì đợi việc thật hỏng.
+
+### 29/11/2026 — App CT Language: 21 mục Dekiru Bài 1–10 chỉ hiện "Phần này cần bản app mới"
+- **Triệu chứng:** trong khoá Dekiru trên iOS, mục 🔁 Luyện câu (b1…b10-luyen-cau), ✍️ Tập viết (b1…b10-tap-viet) và Đề luyện VIẾT JPD113 (b3-thi-thu-viet-113) chỉ hiện ô "cần bản app mới". Không có bản app nào để cập nhật lên, kể cả 1.0.5 đang chờ duyệt. Ngoài ra, Học từ vựng › "Theo bài giáo trình" (ja) không có ảnh nào.
+- **Nguyên nhân:**
+  - Ngày 28/11 web thêm 3 loại khối `luyenCau` / `giayViet` / `moBai` (LuyenCau.tsx, GiayViet.tsx, Blocks2.tsx), nhưng app không đọc được. `KhoiBoc.giai` (ios-app `Shared/SachHoc/MoHinhSachHoc.swift`) ⇒ `.chuaBiet`.
+  - Test quét nội dung `KhoiSachHocDuTests` chỉ chạy trên bản xuất ở máy, nên không ai thấy.
+  - Từ vựng theo bài dựng từ on-the.json. Thẻ ở đó không có `anh`, và `tuCuaBuoi` cũng không gán ảnh.
+- **Cách sửa:**
+  - CT Language 1.0.6 (TestFlight): thêm `Shared/SachHoc/LuyenCauSH.swift` (mặc định che tiếng Nhật, chạm để xem đáp án. Có nút "Viết từng câu" ⇒ `TapVietCauCTL` (Pencil hoặc gõ phím) và nút "Luyện đủ cách" ⇒ Luyện câu Dekiru của bài. Có chép câu mẫu, viết đoạn với bài mẫu che sẵn, và nút mở bài).
+  - Từ vựng theo bài: đọc `anh` của thẻ, chưa có thì lấy từ trường `tu` của câu nền.
+  - Thêm test giải mã. Test quét chạy với bản prod (75 tệp Dekiru), 0 khối chưa biết.
+- **Ảnh hưởng:** người học Dekiru trên iPhone/iPad không làm được phần luyện câu và tập viết trong sách từ 28/11 tới khi cài 1.0.6.
+- **Bài học:** web thêm loại khối mới cho khoá có app ⇒ chạy `KhoiSachHocDuTests` với `TEST_RUNNER_CT_SACHHOC_NGUON` trỏ vào bản xuất MỚI (hoặc tải từ prod) TRƯỚC khi deploy web, và lên lịch ra bản app cùng đợt. Ô "cần bản app mới" chỉ là lưới đỡ, không phải tính năng.

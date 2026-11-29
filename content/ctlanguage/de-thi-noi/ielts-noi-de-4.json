@@ -3,8 +3,8 @@
  "nn": "en",
  "kyThi": "IELTS",
  "cap": "IELTS-NOI",
- "ten": "IELTS Speaking · Đề 4",
- "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (bậc thang band 4.0–8.0). Part 1: work or study · hometown · Part 2: a person you admire · Part 3: role models, fame and admiration",
+ "ten": "IELTS Speaking · Test đầu vào",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 4.0 → 8.0 (bậc thang)). Part 1: work or study · hometown · Part 2: a person you admire · Part 3: role models, fame and admiration",
  "phut": 13,
  "diemDat": 60,
  "diemToiDa": 90,
@@ -159,5 +159,6 @@
    "giayNoi": 0,
    "loi": "Thank you very much. That is the end of the speaking test."
   }
- ]
+ ],
+ "thuTu": 0
 }

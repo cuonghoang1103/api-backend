@@ -3,8 +3,8 @@
  "nn": "en",
  "kyThi": "IELTS",
  "cap": "IELTS-NOI",
- "ten": "IELTS Speaking · Đề 5",
- "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 6.0–7.5). Part 1: art · neighbours · Part 2: an important decision you made · Part 3: how people make decisions, advice, choice and technology",
+ "ten": "IELTS Speaking · Đề 6",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 6.0 → 7.5). Part 1: art · neighbours · Part 2: an important decision you made · Part 3: how people make decisions, advice, choice and technology",
  "phut": 13,
  "diemDat": 60,
  "diemToiDa": 90,
@@ -166,5 +166,6 @@
    "giayNoi": 0,
    "loi": "Thank you very much. That is the end of the speaking test."
   }
- ]
+ ],
+ "thuTu": 6
 }

@@ -16,8 +16,9 @@ export const NN_THI = ['en', 'ja', 'zh'] as const;
 export type NnThi = (typeof NN_THI)[number];
 
 /** Giọng đọc phần NGHE — phải có trong `GIONG` của `services/ielts/docTo.service.ts` (test đối chiếu). */
-export const GIONG_THI = ['uk-nu', 'uk-nam', 'us-nu', 'us-nam', 'au-nu', 'au-nam', 'ja-nu', 'ja-nam', 'ja2-nu', 'ja2-nam', 'zh-nu', 'zh-nam'] as const;
-const GIONG_THEO_NN: Record<NnThi, RegExp> = { en: /^(uk|us|au)-/, ja: /^ja2?-/, zh: /^zh-/ };
+/** ca/nz/ie (29/11/2026): đề IELTS 9–12 của web dùng giọng Canada / New Zealand / Ireland — app phát qua cùng `/ielts/doc` như sách học. */
+export const GIONG_THI = ['uk-nu', 'uk-nam', 'us-nu', 'us-nam', 'au-nu', 'au-nam', 'ca-nu', 'ca-nam', 'nz-nu', 'nz-nam', 'ie-nu', 'ie-nam', 'ja-nu', 'ja-nam', 'ja2-nu', 'ja2-nam', 'zh-nu', 'zh-nam'] as const;
+const GIONG_THEO_NN: Record<NnThi, RegExp> = { en: /^(uk|us|au|ca|nz|ie)-/, ja: /^ja2?-/, zh: /^zh-/ };
 
 export const KIEU_CAU = ['chon', 'sapXep', 'dien', 'noi', 'viet'] as const;
 export type KieuCau = (typeof KIEU_CAU)[number];
@@ -110,12 +111,24 @@ export interface DeThi {
   diemDat: number;
   /** Có lên bảng Vinh danh tuần không (phần nói tự chấm ⇒ false). */
   xepHang: boolean;
+  /** Thứ tự hiển thị trong cấp (nhỏ trước; thiếu ⇒ sau cùng, rồi theo id). Đề IELTS sinh từ web = số bộ đề web. */
+  thuTu?: number;
   phan: PhanThi[];
   /** Chỉ đề xếp lớp: `muc[i]` ứng với `phan[i]`; đạt ≥ `nguong`% phần i thì xét tiếp phần i+1; qua hết ⇒ `vuot`. */
   xepLop?: { nguong: number; muc: MucXepLop[]; vuot: MucXepLop };
 }
 
 export const KY_THI = ['HSK', 'HSKK', 'JLPT', 'IELTS', 'XEP-LOP'] as const;
+
+/**
+ * Số đề IELTS trên app (`ielts-de-N`, `ielts-viet-de-N`, `ielts-noi-de-N`) của một bộ đề web (`BO_DE` trong
+ * `frontend/…/ielts/thi-may/de/index.ts`) — MÃ ỔN ĐỊNH, lịch sử thi `ctl_luot_thi.de_id` trỏ vào nó, ĐỪNG đổi.
+ * 5 bộ đầu lên app 15/11/2026 theo thứ tự riêng (Đề 0 web = test đầu vào ⇒ 4, Đề 6 web ⇒ 5). Bộ khác: web 4, 5 ⇒ 6, 7;
+ * web ≥ 7 ⇒ web + 1. Tên + thứ tự hiển thị theo web (`ten`, `thuTu`). Sinh đề: `scripts/ctlanguage-ielts-tu-web.mts`.
+ */
+const SO_DE_IELTS_CU: Record<string, number> = { 'bo-01': 1, 'bo-02': 2, 'bo-03': 3, 'bo-00': 4, 'bo-06': 5 };
+export const soDeIeltsApp = (b: { id: string; so: number }): number => SO_DE_IELTS_CU[b.id] ?? (b.so <= 5 ? b.so + 2 : b.so + 1);
+
 
 /**
  * Số câu CHUẨN theo từng phần của mỗi cấp (đúng cấu trúc kỳ thi). Đề thiếu/thừa ⇒ kiểm đề báo lỗi.

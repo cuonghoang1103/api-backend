@@ -76,6 +76,10 @@ async function deDaThiTuanNay(userId: number, cap: string, bayGio: Date): Promis
 }
 
 /** Danh mục phòng thi của một ngôn ngữ: kỳ thi → cấp → đề (+ điểm cao nhất, lượt free còn lại nếu đã đăng nhập). */
+/** Theo `thuTu` (đề IELTS sinh từ web: đúng thứ tự bộ đề web), rồi theo id (số tự nhiên). */
+export const theoThuTu = (a: { id: string; thuTu?: number }, b: { id: string; thuTu?: number }): number =>
+  (a.thuTu ?? Number.MAX_SAFE_INTEGER) - (b.thuTu ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id, 'en', { numeric: true });
+
 export async function danhMuc(nnRaw: unknown, userId: number | null, bayGio = new Date()) {
   const nn = docNn(nnRaw);
   const de = [...kho().values()].filter((d) => d.nn === nn);
@@ -105,7 +109,7 @@ export async function danhMuc(nnRaw: unknown, userId: number | null, bayGio = ne
       return {
         ...c,
         deDaThiTuanNay: daThi,
-        de: de.filter((d) => d.cap === c.cap).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })).map((d) => ({
+        de: de.filter((d) => d.cap === c.cap).sort(theoThuTu).map((d) => ({
           ...tomTatDe(d),
           diemCaoNhat: caoNhat.get(d.id) ?? null,
           soLanThi: soLan.get(d.id) ?? 0,

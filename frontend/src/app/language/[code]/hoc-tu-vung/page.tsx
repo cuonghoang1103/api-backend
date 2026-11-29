@@ -25,6 +25,7 @@ import { OnThe } from '@/components/language/ctl/OnThe';
 import { TuCuaToi, type MucTuCuaToi } from '@/components/language/ctl/TuCuaToi';
 import { apiHocTuVung, loiMang, nnTuCode, type BaiHtv, type LoTrinhHtv, type NguPhapGoiY, type TheoHtv, type TomTatBaiHtv } from '@/lib/ctlanguage/api';
 import { useSoTu } from '@/lib/ctlanguage/dongBo';
+import { useChuoiChung } from '@/lib/ctlanguage/chuoi';
 import {
   MUC_TIEU_CHON, SO_NGAY_DOT, daGapTu, doiDot, donDotRong, dotDenHan, dotSapToi, moiHomNay, thuocTu, tienDoBai, tuCua, tuCuaDot,
   type DotOn, type KhoHtv, type TuHoc,
@@ -85,6 +86,8 @@ export default function HocTuVungPage() {
   const nn = nnTuCode(code);
   const kho = khoHtv.useGiaTri();
   const so = useSoTu();
+  // Chuỗi CHUNG của tài khoản (web · desktop · iOS, mọi nguồn) — số trên máy chỉ là lưới đỡ khi chưa tải / mất mạng.
+  const chuoiSv = useChuoiChung(so.dangNhap, so.guong.ngay.size);
   const { hien, nut: bao } = useBao();
   const [lt, setLt] = useState<LoTrinhHtv | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
@@ -190,7 +193,7 @@ export default function HocTuVungPage() {
   const dangOn = tatCaTu.filter((t) => !t.thuoc).sort((a, b) => Number(!!b.kho) - Number(!!a.kho));
   const khoDs = tatCaTu.filter((t) => t.kho);
   const tong = Math.max(lt?.tongTu ?? 0, tatCaTu.length);
-  const chuoi = so.dangNhap ? soNgayLienTiep(so.guong.ngay, new Date()) : null;
+  const chuoi = so.dangNhap ? Math.max(chuoiSv?.chuoi ?? 0, soNgayLienTiep(so.guong.ngay, new Date())) : null;
   const capTu = new Map<string, string>();
   for (const b of tatCaBai) for (const k of b.k ?? []) capTu.set(k, b.cap ?? '');
   const theoCap = new Map<string, number>();

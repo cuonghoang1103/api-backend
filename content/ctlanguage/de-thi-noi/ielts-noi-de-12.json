@@ -1,0 +1,171 @@
+{
+ "id": "ielts-noi-de-12",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS-NOI",
+ "ten": "IELTS Speaking · Đề 11",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 8.0). Part 1: numbers · clothes · Part 2: an achievement you did not think you were capable of · Part 3: recognising achievement, success and society",
+ "phut": 14,
+ "diemDat": 60,
+ "diemToiDa": 90,
+ "nguon": "noi-de11",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Part 1 · Introduction & interview",
+   "moTa": "Câu hỏi ngắn về bản thân, 4–5 phút",
+   "giayToiDa": 300
+  },
+  {
+   "id": "p2",
+   "ten": "Part 2 · Long turn",
+   "moTa": "Thẻ đề: 1 phút chuẩn bị, nói 1–2 phút",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p3",
+   "ten": "Part 3 · Discussion",
+   "moTa": "Thảo luận sâu hơn về chủ đề Part 2, 4–5 phút",
+   "giayToiDa": 300
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "Good afternoon. My name is CuongMini, and I will be your examiner today. Can you tell me your full name, please?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Thank you. Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about numbers. Are you good at remembering numbers, such as phone numbers or dates?",
+   "hoi": "Are you good at remembering numbers, such as phone numbers or dates?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you have a number that is special to you in some way?",
+   "hoi": "Do you have a number that is special to you in some way?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you think people need to be as good with numbers today as their parents were?",
+   "hoi": "Do you think people need to be as good with numbers today as their parents were?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Now let's talk about clothes. How much attention do you pay to what you wear?",
+   "hoi": "How much attention do you pay to what you wear?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Have your tastes in clothes changed since you were a teenager?",
+   "hoi": "Have your tastes in clothes changed since you were a teenager?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you think you can tell much about a person from their clothes?",
+   "hoi": "Do you think you can tell much about a person from their clothes?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "giayChuanBi": 60,
+   "giayNoi": 0,
+   "the": {
+    "de": "Describe an achievement that you did not think you were capable of.",
+    "goiY": [
+     "what you achieved",
+     "why you doubted that you could do it",
+     "what you did in order to succeed",
+     "and explain how this achievement changed the way you see yourself."
+    ]
+   },
+   "loi": "Thank you. Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic. Describe an achievement that you did not think you were capable of."
+  },
+  {
+   "phan": "p2",
+   "kieu": "noiDai",
+   "giayNoi": 120,
+   "hoi": "Describe an achievement that you did not think you were capable of. You should say: — what you achieved — why you doubted that you could do it — what you did in order to succeed and explain how this achievement changed the way you see yourself.",
+   "the": {
+    "de": "Describe an achievement that you did not think you were capable of.",
+    "goiY": [
+     "what you achieved",
+     "why you doubted that you could do it",
+     "what you did in order to succeed",
+     "and explain how this achievement changed the way you see yourself."
+    ]
+   },
+   "loi": "All right? Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up. Can you start speaking now, please?"
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Thank you. Do the people close to you know about this achievement?",
+   "hoi": "Do the people close to you know about this achievement?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Would you set yourself a similar challenge again?",
+   "hoi": "Would you set yourself a similar challenge again?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "We've been talking about the topic on your card, and I'd like to discuss with you one or two more general questions related to this. Let's consider first of all recognising achievement. What kinds of achievement are most admired in your country?",
+   "hoi": "What kinds of achievement are most admired in your country?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Why do some people play down their own achievements?",
+   "hoi": "Why do some people play down their own achievements?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "To what extent should schools reward effort rather than results?",
+   "hoi": "To what extent should schools reward effort rather than results?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Let's move on to success and society. What would happen if schools and companies stopped ranking people altogether?",
+   "hoi": "What would happen if schools and companies stopped ranking people altogether?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Do you think the way society defines success will change in the future?",
+   "hoi": "Do you think the way society defines success will change in the future?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "Thank you very much. That is the end of the speaking test."
+  }
+ ],
+ "thuTu": 11
+}

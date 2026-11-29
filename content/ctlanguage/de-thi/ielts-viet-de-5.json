@@ -3,8 +3,8 @@
  "nn": "en",
  "kyThi": "IELTS",
  "cap": "IELTS-VIET",
- "ten": "IELTS Writing · Đề 5",
- "moTa": "Academic Writing band 6.0–7.5: Task 1: commuting by transport type (bar chart) · Task 2: practical skills vs academic education",
+ "ten": "IELTS Writing · Đề 6",
+ "moTa": "Academic Writing band 6.0 → 7.5: Task 1: commuting by transport type (bar chart) · Task 2: practical skills vs academic education",
  "diemDat": 60,
  "xepHang": false,
  "phan": [
@@ -48,5 +48,6 @@
     }
    ]
   }
- ]
+ ],
+ "thuTu": 6
 }

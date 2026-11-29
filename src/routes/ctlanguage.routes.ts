@@ -15,6 +15,7 @@ import { isProEffective } from '../services/pro.service.js';
 import type { ApiResponse } from '../types/index.js';
 import { docHoSo, luuHoSo } from '../services/ctlanguage/hoSo.js';
 import { layCauNen } from '../services/ctlanguage/cauNen.js';
+import { layChuoiChung } from '../services/ctlanguage/chuoiChung.js';
 import { chiTiet, chuCuaNgay, chuHan, deTroChoi, goiOffline, theoBoThu, tra, vietTay } from '../services/ctlanguage/tuDien.js';
 import {
   baoCao, boChan, btvChon, chan, chiTietBai, chonHayNhat, dangBai, danhMuc, dsBai, dsBaiCuaNguoi, dsDaChan, khoaXem, luuBai, suaBai,
@@ -362,6 +363,15 @@ router.post('/ai/goi/cham', async (req: Request, res: Response<ApiResponse>, nex
 /** Hồ sơ học (ngôn ngữ đang học + lựa chọn làm quen + giờ nhắc). `data: null` khi chưa từng lưu. */
 router.get('/me', async (req: Request, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await docHoSo(req.userId!) }); } catch (e) { next(e); }
+});
+
+/**
+ * Chuỗi ngày học CHUNG (29/11/2026) — hợp mọi nguồn ghi ngày học của tài khoản (sổ tay app `so-tu` loai 'ngay', sách học
+ * + câu nền trên web `hoc_ngay`, phút học app, thẻ ôn web, thi). App iOS, widget và web đọc CÙNG con số này. Hợp đồng:
+ * docs/ctl-parity.md. Luật: `services/ctlanguage/chuoiChungThuan.ts`.
+ */
+router.get('/chuoi', async (req: Request, res: Response<ApiResponse>, next) => {
+  try { res.set('Cache-Control', 'no-store').json({ success: true, data: await layChuoiChung(req.userId!) }); } catch (e) { next(e); }
 });
 
 /** Ghi đè hồ sơ học. Thân sai hình dạng ⇒ 400 `CTL_HO_SO_SAI`. */

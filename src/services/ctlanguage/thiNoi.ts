@@ -21,7 +21,7 @@ import { logger } from '../../utils/logger.js';
 import { chamNoi as chamNoiIelts, ketQuaChamNoi as ketQuaChamNoiIelts, type BanGhiVao, type KetQuaChamNoi } from '../ielts/thiNoi.service.js';
 import { goiChamNoi } from '../ielts/troChuyen/troChuyenLuong.service.js';
 import { dauTuanVn, duocThi, type NnThi } from './thiThuan.js';
-import { docNn, napDe } from './thi.js';
+import { docNn, napDe, theoThuTu } from './thi.js';
 import {
   deNoiHskk, diemNhacLai, docChamHskk, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
   type BanGhiNoi, type DeNoi, type KetQuaThiNoi,
@@ -75,7 +75,7 @@ function trongTuan(bayGio: Date) {
 /** Danh mục đề nói của một ngôn ngữ (+ điểm cao nhất, được thi không nếu đã đăng nhập). */
 export async function danhMucNoi(nnRaw: unknown, userId: number | null, bayGio = new Date()) {
   const nn = docNn(nnRaw);
-  const de = [...kho().values()].filter((d) => d.nn === nn).sort((a, b) => a.cap.localeCompare(b.cap) || a.id.localeCompare(b.id, 'en', { numeric: true }));
+  const de = [...kho().values()].filter((d) => d.nn === nn).sort((a, b) => a.cap.localeCompare(b.cap) || theoThuTu(a, b));
   const laPro = userId ? await isProEffective(userId) : false;
   const cua = userId && de.length
     ? await prisma.ctlLuotThi.findMany({ where: { userId, nn, deId: { in: de.map((d) => d.id) } }, select: { deId: true, cap: true, diem: true, nopLuc: true, batDauLuc: true }, orderBy: { id: 'desc' }, take: 300 })

@@ -1,0 +1,1818 @@
+{
+ "id": "ielts-de-8",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS",
+ "ten": "IELTS Academic · Đề 7",
+ "thuTu": 7,
+ "moTa": "Listening + Reading đủ 80 câu, band 6.5. Nghe: Registering for a conference (US + NZ) · A new health centre & two-floor plan… Đọc: Sixty-six days (how long a habit takes to form)…",
+ "diemDat": 46,
+ "xepHang": true,
+ "phan": [
+  {
+   "id": "nghe",
+   "ten": "Listening",
+   "kyNang": "nghe",
+   "phut": 30,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     32,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     26,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     18,
+     5.5
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Part 1 — Câu 1–10. Callum (giọng New Zealand), chủ một công ty du lịch xe đạp nhỏ, gọi văn phòng hội thảo Coastal Tourism Conference để đăng ký; nhân viên Dana nói giọng Mỹ. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "COASTAL TOURISM CONFERENCE — REGISTRATION FORM\nCâu 1–5. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nName: Callum (1) ______\nOrganisation: Tidewater (2) ______\nFee to pay (two days): £(3) ______\nLunch included — dietary requirement: no (4) ______\nWill travel to the conference by (5) ______\n\nSESSIONS BOOKED\nCâu 6–10. Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSession: Marketing on social media · When / where: Thursday morning · Notes: limited to (6) ______ people; participants must bring a (7) ______\nSession: Dealing with complaints · When / where: Thursday afternoon, in the (8) ______ Room · Notes: led by a former hotel (9) ______\nSession: Conference dinner · When / where: Friday, 7.30 p.m. · Notes: takes place at the town's (10) ______",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 1. You will hear a man telephoning the office of a conference to register as a participant. First, you have some time to look at questions 1 to 10."
+      },
+      {
+       "g": "us-nu",
+       "t": "Good afternoon, Coastal Tourism Conference office. This is Dana."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Oh, hi. I'd like to register for the conference in March, please. I tried to do it online, but the form kept freezing on me."
+      },
+      {
+       "g": "us-nu",
+       "t": "I'm sorry about that. You're not the first. I can take your details over the phone. Could I have your name?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "Callum Haldane. That's H, A, L, D, A, N, E."
+      },
+      {
+       "g": "us-nu",
+       "t": "H, A, L, D, A, N, E. And which organisation are you with, Mr Haldane?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "Tidewater Cycles. You may have us on your list from two years ago as Tidewater Tours. We changed the name when we dropped the walking holidays and went over entirely to bikes. So it's Tidewater Cycles now."
+      },
+      {
+       "g": "us-nu",
+       "t": "Cycles. I'll update that. Now, the registration fee. The standard rate for the two days is £240."
+      },
+      {
+       "g": "nz-nam",
+       "t": "I thought there was an early rate. £180, wasn't it?"
+      },
+      {
+       "g": "us-nu",
+       "t": "There was, but it closed last Friday, I'm afraid. How many staff does your company have?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "Seven, including me."
+      },
+      {
+       "g": "us-nu",
+       "t": "Then you qualify as a small business, and that brings it down to £195."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Well, that's something. Go ahead with that."
+      },
+      {
+       "g": "us-nu",
+       "t": "Lunch is included on both days. Do you have any dietary requirements? Are you vegetarian, for instance?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "No, I eat meat and fish. The one thing I can't have is nuts. It's a proper allergy, so please do put it down."
+      },
+      {
+       "g": "us-nu",
+       "t": "I've written \"no nuts\", and the kitchen will be told. And how will you be travelling? I ask because parking at the venue is very limited."
+      },
+      {
+       "g": "nz-nam",
+       "t": "I was planning to drive up, but if parking's going to be a headache, I'll leave the car at home and come by train. The station's not far from the venue, is it?"
+      },
+      {
+       "g": "us-nu",
+       "t": "Ten minutes on foot. Now, as well as the main talks, you can sign up for workshops. Were there any that you had in mind?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "Yes. The one about marketing on social media, on Thursday morning."
+      },
+      {
+       "g": "us-nu",
+       "t": "Let me check whether there's room. The programme says twenty-five places, but the trainer has asked us to cut that to sixteen, so that she can give everybody individual help. You're in luck: there are two left. You will need to bring a laptop with you, though. People ask if a tablet will do, and it won't, because the software she uses doesn't run on them."
+      },
+      {
+       "g": "nz-nam",
+       "t": "A laptop's fine. And on Thursday afternoon I'd like to do the one called \"Dealing with complaints\"."
+      },
+      {
+       "g": "us-nu",
+       "t": "Good choice. That one's always popular. Make a note that it's moved, though. It was going to be in the Harbour Room, but we need that for the exhibition, so it'll be upstairs, in the Orchard Room."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Orchard Room. And who's running it? The programme only gives a name, Joanna Reeve. I assumed she was a hotel manager."
+      },
+      {
+       "g": "us-nu",
+       "t": "A lot of people assume that. In fact, she spent twenty years as a hotel inspector, so she's seen every complaint there is."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Even better. And is the dinner on Friday included in the fee?"
+      },
+      {
+       "g": "us-nu",
+       "t": "It is. It starts at half past seven. Last year we held it at the museum, and some people found that rather cold, so this year it's at the town's aquarium. You eat surrounded by the tanks."
+      },
+      {
+       "g": "nz-nam",
+       "t": "As long as they're not serving fish."
+      },
+      {
+       "g": "us-nu",
+       "t": "I couldn't possibly say. I'll email your confirmation this afternoon, Mr Haldane."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L1",
+       "kieu": "dien",
+       "dapAn": [
+        "Haldane"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCoastal Tourism Conference — Registration Form — Name: Callum ___",
+       "giaiThich": "\"Callum Haldane. That's H, A, L, D, A, N, E.\" — Dana đọc lại đúng từng chữ ⇒ Haldane. Giọng New Zealand: chữ \"A\" /eɪ/ nghe hơi dẹt, chữ \"E\" /iː/ dễ nghe thành \"I\" nếu chưa quen — hãy đối chiếu với lượt Dana (giọng Mỹ) nhắc lại."
+      },
+      {
+       "id": "L2",
+       "kieu": "dien",
+       "dapAn": [
+        "Cycles"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCoastal Tourism Conference — Registration Form — Organisation: Tidewater ___",
+       "giaiThich": "\"Tidewater Cycles. You may have us on your list from two years ago as Tidewater Tours. We changed the name… So it's Tidewater Cycles now.\" ⇒ Cycles (có \"s\"). Bẫy tên CŨ: \"Tours\" là tên hai năm trước. Thiếu \"s\" là sai — đây là kiểu lỗi số nhiều mà Tập 4 Ngày 1 luyện."
+      },
+      {
+       "id": "L3",
+       "kieu": "dien",
+       "dapAn": [
+        "195"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCoastal Tourism Conference — Registration Form — Fee to pay (two days): £___",
+       "giaiThich": "Ba mức phí: £240 (giá chuẩn), £180 (giá sớm — \"it closed last Friday\"), và vì công ty chỉ có bảy người: \"you qualify as a small business, and that brings it down to £195\" ⇒ 195. Phải nghe tới \"Go ahead with that\" mới chắc đây là mức anh trả."
+      },
+      {
+       "id": "L4",
+       "kieu": "dien",
+       "dapAn": [
+        "nuts"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCoastal Tourism Conference — Registration Form — Lunch included — dietary requirement: no ___",
+       "giaiThich": "Dana gợi ý \"vegetarian\" — Callum: \"No, I eat meat and fish. The one thing I can't have is nuts.\" — Dana ghi \"no nuts\" ⇒ nuts (số nhiều). Phiếu in sẵn \"no ___\" nên chỉ điền danh từ."
+      },
+      {
+       "id": "L5",
+       "kieu": "dien",
+       "dapAn": [
+        "train"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCoastal Tourism Conference — Registration Form — Will travel to the conference by ___",
+       "giaiThich": "\"I was planning to drive up, but if parking's going to be a headache, I'll leave the car at home and come by train.\" ⇒ train. Bẫy đổi ý: \"drive / car\" là kế hoạch BAN ĐẦU; \"on foot\" chỉ là quãng từ ga tới nơi họp."
+      },
+      {
+       "id": "L6",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSessions booked — Marketing on social media — Notes: limited to ___ people; participants must bring a (7) …",
+       "dapAn": [
+        "16",
+        "sixteen"
+       ],
+       "giaiThich": "\"The programme says twenty-five places, but the trainer has asked us to cut that to sixteen\" ⇒ 16. Bẫy: 25 là con số IN trong chương trình; \"two left\" là số chỗ còn trống. Ở tốc độ này \"sixteen\" /ˌsɪksˈtiːn/ dễ lẫn \"sixty\" /ˈsɪksti/ — nghe trọng âm rơi vào âm cuối."
+      },
+      {
+       "id": "L7",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSessions booked — Marketing on social media — Notes: limited to (6) … people; participants must bring a ___",
+       "dapAn": [
+        "laptop"
+       ],
+       "giaiThich": "\"You will need to bring a laptop with you, though. People ask if a tablet will do, and it won't\" ⇒ laptop. \"must bring\" = \"will need to bring\"; \"tablet\" bị bác ngay sau đó vì phần mềm không chạy."
+      },
+      {
+       "id": "L8",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSessions booked — Dealing with complaints — When / where: Thursday afternoon, in the ___ Room",
+       "dapAn": [
+        "Orchard"
+       ],
+       "giaiThich": "\"It was going to be in the Harbour Room, but we need that for the exhibition, so it'll be upstairs, in the Orchard Room.\" — Callum nhắc lại \"Orchard Room\" ⇒ Orchard. Bẫy phòng CŨ: Harbour. Chính tả: o-r-c-h-a-r-d (\"ch\" đọc /tʃ/)."
+      },
+      {
+       "id": "L9",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSessions booked — Dealing with complaints — Notes: led by a former hotel ___",
+       "dapAn": [
+        "inspector"
+       ],
+       "giaiThich": "Callum đoán \"hotel manager\" — Dana: \"A lot of people assume that. In fact, she spent twenty years as a hotel inspector\" ⇒ inspector. \"former\" = \"spent twenty years as\". \"In fact\" báo thông tin sửa lại điều vừa đoán."
+      },
+      {
+       "id": "L10",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSessions booked — Conference dinner — Notes: takes place at the town's ___",
+       "dapAn": [
+        "aquarium"
+       ],
+       "giaiThich": "\"Last year we held it at the museum, and some people found that rather cold, so this year it's at the town's aquarium.\" ⇒ aquarium (chính tả: a-q-u-a-r-i-u-m). Bẫy quá khứ: \"museum\" là NĂM NGOÁI."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 2 — Câu 11–20. Graham, quản lý Trung tâm Sức khoẻ Ferndale sắp mở cửa, nói với nhóm tình nguyện viên: vì sao mở muộn, toà nhà có gì đặc biệt, thẻ phòng tập, bãi đỗ xe, chỗ đang thiếu người; rồi chỉ các phòng trên sơ đồ HAI tầng. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 2. You will hear the manager of a new health centre talking to a group of volunteers before the building opens. First, you have some time to look at questions 11 to 20."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Good evening, and thank you all for coming. My name's Graham Ellis, and I'm the manager of the Ferndale Health and Wellbeing Centre, which finally opens its doors a week on Monday. As you've volunteered to help us, I'd like to tell you a little about the building, and then show you round it on the plan."
+      },
+      {
+       "g": "uk-nam",
+       "t": "I say \"finally\" because, as you'll know, we should have opened last autumn. I've heard people blame the wet winter, but in fact the builders lost barely a week to the weather. Nor was it a question of money. Unusually for a public project, we've come in slightly under budget. What held us up was the consultation with local residents. As a result of what you told us, the architects added a second lift and moved the main entrance so that it faces the square, and redrawing the plans cost us nearly five months. I think it was worth it."
+      },
+      {
+       "g": "uk-nam",
+       "t": "The building has had quite a lot of attention in the press. One article described it as being made entirely of recycled materials, which I'm afraid is an exaggeration: the timber in the café is second-hand, but that's all. And it certainly isn't big. There are only two floors. What does make it unusual is that, with the solar panels on the roof and a system that draws heat from the ground, it will produce the greater part of the energy it uses."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Upstairs there's a small gym, and I should explain how membership works, because you'll be asked. Anyone can join at the full price. There's also a cheaper off-peak membership, and places on that are limited. We did consider reserving them for the over-sixties, or for students, as other centres do. In the end, we decided that first choice should go to people who've been sent to us by their own doctor: someone recovering from a heart operation, say. If there are places left over, they'll be offered to everybody else."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Now, parking, which is the question I'm asked more than any other. The car park has only forty spaces. We were under some pressure to charge for it, and we've decided not to: it's free, however long you stay. And it isn't restricted to staff or to drivers with a disability, although some of the spaces by the door are marked for them. The condition is that you reserve your space on our website before you set out. Without a booking, the barrier won't lift."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And so to you, our volunteers. A lot of you put your names down for the welcome desk, and thanks to that, we now have more than enough people there. We also asked for drivers for the minibus, but it turns out that the insurance requires a professional licence, so we'll be paying for those. Where we're really short of help is outdoors. There's a garden at the back for patients and visitors, and at the moment we have exactly two people to look after it. If any of you could spare a morning a week, please see me afterwards."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Right. If you look at the plan, you'll see the two floors side by side, with the ground floor on the left. You come in through the main entrance, at the bottom. Reception is straight ahead of you, in the middle. The lift and the stairs are at the back, and the café is at the front, on your right."
+      },
+      {
+       "g": "uk-nam",
+       "t": "A lot of people expect to find the pharmacy next to the café. It isn't there. It's on the other side of the entrance: as you walk in, it's the first room on your left, in the front corner."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Go on past reception towards the lift, and there's a room in each of the back corners. The one on the left is the X-ray department, which most visitors won't need. The children's clinic is the one on the right, at the back, behind the café. It has its own waiting area, with toys."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Now take the lift up to the first floor. The gym I mentioned is at the front, directly above the pharmacy. Beside it, in the middle at the front, there's a smaller room with a large window looking out over the square. It sits right above the main entrance, and that's the community meeting room, which local groups can hire in the evenings."
+      },
+      {
+       "g": "uk-nam",
+       "t": "The counselling rooms need to be quiet and private, so we've put them as far from the gym as we could. They're at the back, in the corner directly above the children's clinic. The other back corner, above X-ray, is taken up by staff offices."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Finally, the health library, where anyone can come and read about a medical condition or use a computer. That's at the front of the first floor, but not on the gym side. It's in the opposite corner, over the café."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Do have a walk around after this. The staff will be happy to answer any questions."
+      }
+     ],
+     "ngheLan": 1,
+     "hinh": {
+      "w": 600,
+      "h": 400,
+      "chuThich": "Plan of the two floors (not to scale). The front of the building, with the main entrance, is at the bottom; the lift is at the back.",
+      "ve": [
+       {
+        "t": "text",
+        "x": 155,
+        "y": 40,
+        "s": "GROUND FLOOR",
+        "co": 12,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "text",
+        "x": 445,
+        "y": 40,
+        "s": "FIRST FLOOR",
+        "co": 12,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "rect",
+        "x": 30,
+        "y": 60,
+        "w": 250,
+        "h": 280,
+        "nen": "#f6f3ea"
+       },
+       {
+        "t": "rect",
+        "x": 30,
+        "y": 60,
+        "w": 90,
+        "h": 100
+       },
+       {
+        "t": "rect",
+        "x": 120,
+        "y": 60,
+        "w": 70,
+        "h": 50,
+        "nen": "#e4e4e4",
+        "nhan": "Lift"
+       },
+       {
+        "t": "rect",
+        "x": 190,
+        "y": 60,
+        "w": 90,
+        "h": 100
+       },
+       {
+        "t": "rect",
+        "x": 120,
+        "y": 180,
+        "w": 70,
+        "h": 40,
+        "nen": "#dbe7f3",
+        "nhan": "Reception"
+       },
+       {
+        "t": "rect",
+        "x": 30,
+        "y": 240,
+        "w": 90,
+        "h": 100
+       },
+       {
+        "t": "rect",
+        "x": 190,
+        "y": 240,
+        "w": 90,
+        "h": 100,
+        "nen": "#f3e7d3",
+        "nhan": "Café"
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          155,
+          392
+         ],
+         [
+          155,
+          346
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 222,
+        "y": 384,
+        "s": "Main entrance",
+        "co": 11,
+        "giua": true
+       },
+       {
+        "t": "rect",
+        "x": 320,
+        "y": 60,
+        "w": 250,
+        "h": 280,
+        "nen": "#f6f3ea"
+       },
+       {
+        "t": "rect",
+        "x": 320,
+        "y": 60,
+        "w": 90,
+        "h": 100
+       },
+       {
+        "t": "rect",
+        "x": 410,
+        "y": 60,
+        "w": 70,
+        "h": 50,
+        "nen": "#e4e4e4",
+        "nhan": "Lift"
+       },
+       {
+        "t": "rect",
+        "x": 480,
+        "y": 60,
+        "w": 90,
+        "h": 100
+       },
+       {
+        "t": "rect",
+        "x": 320,
+        "y": 240,
+        "w": 90,
+        "h": 100,
+        "nen": "#e3ecd6",
+        "nhan": "Gym"
+       },
+       {
+        "t": "rect",
+        "x": 410,
+        "y": 280,
+        "w": 70,
+        "h": 60
+       },
+       {
+        "t": "rect",
+        "x": 480,
+        "y": 240,
+        "w": 90,
+        "h": 100
+       },
+       {
+        "t": "text",
+        "x": 445,
+        "y": 384,
+        "s": "(square in front of the building)",
+        "co": 10,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "chu",
+        "k": "A",
+        "x": 75,
+        "y": 290
+       },
+       {
+        "t": "chu",
+        "k": "B",
+        "x": 75,
+        "y": 110
+       },
+       {
+        "t": "chu",
+        "k": "C",
+        "x": 235,
+        "y": 110
+       },
+       {
+        "t": "chu",
+        "k": "D",
+        "x": 365,
+        "y": 110
+       },
+       {
+        "t": "chu",
+        "k": "E",
+        "x": 525,
+        "y": 110
+       },
+       {
+        "t": "chu",
+        "k": "F",
+        "x": 525,
+        "y": 290
+       },
+       {
+        "t": "chu",
+        "k": "G",
+        "x": 445,
+        "y": 310
+       }
+      ]
+     },
+     "cau": [
+      {
+       "id": "L11",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat was the main reason why the centre opened later than planned?",
+       "luaChon": [
+        "Bad weather interrupted the building work.",
+        "Changes were made to the design.",
+        "There was not enough money."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Thời tiết: \"the builders lost barely a week\" (loại A); tiền: \"we've come in slightly under budget\" (loại C); \"What held us up was the consultation…: the architects added a second lift and moved the main entrance…, and redrawing the plans cost us nearly five months\" — thay đổi THIẾT KẾ ⇒ B. Đáp án không dùng chữ \"design\": phải suy từ \"added… moved… redrawing the plans\"."
+      },
+      {
+       "id": "L12",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nAccording to the speaker, what is unusual about the building?",
+       "luaChon": [
+        "It will generate most of its own power.",
+        "It is built entirely from recycled materials.",
+        "It is larger than other centres of its kind."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"made entirely of recycled materials… is an exaggeration\" (loại B — chỉ gỗ quán cà phê là đồ cũ); \"it certainly isn't big\" (loại C); \"What does make it unusual is that… it will produce the greater part of the energy it uses\" — \"generate most of its own power\" = \"produce the greater part of the energy it uses\" ⇒ A."
+      },
+      {
+       "id": "L13",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWho will be offered off-peak gym membership first?",
+       "luaChon": [
+        "people over the age of sixty",
+        "students",
+        "people recommended by a doctor"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"We did consider reserving them for the over-sixties, or for students… In the end, we decided that first choice should go to people who've been sent to us by their own doctor\" — \"recommended by a doctor\" = \"sent to us by their own doctor\"; \"offered… first\" = \"first choice\" ⇒ C. A và B là phương án ĐÃ CÂN NHẮC rồi bỏ (\"We did consider… In the end…\")."
+      },
+      {
+       "id": "L14",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does the speaker say about the car park?",
+       "luaChon": [
+        "A space has to be booked in advance.",
+        "A charge is made for long stays.",
+        "It is reserved for staff and disabled drivers."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Không thu phí: \"it's free, however long you stay\" (loại B); \"it isn't restricted to staff or to drivers with a disability\" (loại C); \"The condition is that you reserve your space on our website before you set out. Without a booking, the barrier won't lift.\" ⇒ A. \"booked in advance\" = \"reserve… before you set out\"."
+      },
+      {
+       "id": "L15",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhich job does the centre most need volunteers for?",
+       "luaChon": [
+        "welcoming visitors",
+        "looking after the garden",
+        "driving the minibus"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Quầy đón: \"we now have more than enough people there\" (loại A); lái minibus cần bằng chuyên nghiệp nên trung tâm thuê người (loại C); \"Where we're really short of help is outdoors. There's a garden at the back… we have exactly two people to look after it.\" ⇒ B. Phải nối \"outdoors\" với câu sau mới ra \"garden\"."
+      },
+      {
+       "id": "L16",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nFerndale Health and Wellbeing Centre — ground floor and first floor — Pharmacy",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"A lot of people expect to find the pharmacy next to the café. It isn't there. It's on the other side of the entrance: as you walk in, it's the first room on your left, in the front corner.\" ⇒ A (tầng trệt, góc trước bên trái). Bẫy: \"next to the café\" là điều người ta TƯỞNG."
+      },
+      {
+       "id": "L17",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nFerndale Health and Wellbeing Centre — ground floor and first floor — Children's clinic",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"there's a room in each of the back corners. The one on the left is the X-ray department… The children's clinic is the one on the right, at the back, behind the café.\" ⇒ C (tầng trệt, góc sau bên phải). Bẫy B: góc sau bên TRÁI là phòng X-quang — được nhắc trước để gài."
+      },
+      {
+       "id": "L18",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nFerndale Health and Wellbeing Centre — ground floor and first floor — Community meeting room",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Lên tầng một: phòng tập ở phía trước, trên hiệu thuốc; \"Beside it, in the middle at the front, there's a smaller room… It sits right above the main entrance, and that's the community meeting room\" ⇒ G (phòng nhỏ giữa, phía trước, ngay trên cửa chính). Phải ghép hai mốc: cạnh phòng tập + trên cửa chính."
+      },
+      {
+       "id": "L19",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nFerndale Health and Wellbeing Centre — ground floor and first floor — Counselling rooms",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"we've put them as far from the gym as we could. They're at the back, in the corner directly above the children's clinic.\" — phòng khám nhi là C (góc sau phải tầng trệt) ⇒ phòng ngay phía trên là E. Bẫy D: góc sau còn lại, \"above X-ray\", là văn phòng nhân viên. Câu này buộc bạn nhớ đáp án câu 17 — sai câu 17 dễ sai luôn câu 19."
+      },
+      {
+       "id": "L20",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nFerndale Health and Wellbeing Centre — ground floor and first floor — Health library",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"That's at the front of the first floor, but not on the gym side. It's in the opposite corner, over the café.\" ⇒ F (tầng một, góc trước bên phải, trên quán cà phê). \"over\" = \"above\". Bẫy G: cũng ở phía trước nhưng là phòng họp cộng đồng."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 3 — Câu 21–30. Bốn sinh viên ngang hàng — Priya (nữ, giọng Anh), Jake (nam, giọng Mỹ), Lachlan (nam, giọng Úc), Megan (nữ, giọng Canada) — tự đánh giá đồ án vừa làm xong: thử nghiệm cốc dùng lại (có đặt cọc) ở hai quán cà phê trong trường, để viết báo cáo đánh giá. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 3. You will hear four students, Priya, Jake, Lachlan and Megan, evaluating a project in which they tested a scheme for reusable cups in two university cafés. First, you have some time to look at questions 21 to 30."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Right. The evaluation report's due on the fifteenth, so let's work out what we actually think of our own project before we write anything. Shall we start with what went well?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Well, I'd have said the take-up. Four hundred and something people signed up for a cup in the first week."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Signed up, yes, Jake, but fewer than half of them used it more than twice. I don't think we can call that a success."
+      },
+      {
+       "g": "au-nam",
+       "t": "And I wouldn't boast about the cup itself, either. I thought the design was great until the complaints about the lid started coming in."
+      },
+      {
+       "g": "uk-nu",
+       "t": "What nobody can criticise is the data. Because every cup was scanned when it went out and again when it came back, we know exactly what happened to each one, day by day."
+      },
+      {
+       "g": "us-nam",
+       "t": "OK, I'll give you that. Dr Abara said she'd never had a student project with figures that complete."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Agreed. So that's our strong point: the quality of the data."
+      },
+      {
+       "g": "au-nam",
+       "t": "Yep, no argument from me."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Now the difficult part. We started three weeks late. How do we explain that?"
+      },
+      {
+       "g": "au-nam",
+       "t": "Wasn't it the cups? I remember us waiting around for a delivery."
+      },
+      {
+       "g": "ca-nu",
+       "t": "No, Lachlan. The cups came early, if anything. They sat in my room for a fortnight. And the cafés never caused us any trouble. Both managers said yes at the first meeting and never went back on it."
+      },
+      {
+       "g": "us-nam",
+       "t": "It was the paperwork. The university wouldn't let us handle people's deposits until the finance office and the ethics committee had both signed the project off, and that dragged on and on."
+      },
+      {
+       "g": "uk-nu",
+       "t": "That's right. So: waiting for the university's permission."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Speaking of the cafés, can we say something about the staff? Because I'd been dreading that part. I assumed they'd see the whole thing as extra work and want nothing to do with it, and they couldn't have been more helpful."
+      },
+      {
+       "g": "us-nam",
+       "t": "And we set aside a whole afternoon to train them, remember? They'd got the hang of the scanner in about ten minutes."
+      },
+      {
+       "g": "au-nam",
+       "t": "What I hadn't expected was how many ideas they'd have. It was one of the baristas who told us to put the return bin by the exit rather than at the counter. Returns went up by a third at that café the following week."
+      },
+      {
+       "g": "uk-nu",
+       "t": "That's what struck me, too: that they improved the scheme. Let's make that a point in the report. Then there's the big question. Why did so few cups come back at the library café?"
+      },
+      {
+       "g": "us-nam",
+       "t": "To me, it's obvious. The deposit was a pound. Nobody's going to walk back across campus for a pound."
+      },
+      {
+       "g": "ca-nu",
+       "t": "But the deposit was a pound at the science café as well, and they got eighty per cent of their cups back. So it can't simply be that."
+      },
+      {
+       "g": "au-nam",
+       "t": "Exams, then? People stop caring about anything else."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The trouble is, the numbers at the library began to fall in week two, and exams didn't start until week four."
+      },
+      {
+       "g": "us-nam",
+       "t": "Hm. So neither explanation really holds up."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Then I think we have to be honest and say that we can't account for it from what we've got. We'd need to go back and interview the people who kept their cups."
+      },
+      {
+       "g": "au-nam",
+       "t": "Fair enough. Better that than pretending."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Fine. Now, Dr Abara wants each of us to say what the group should have done differently. I'll start. I know some people on the course say that groups ought to meet more, but we met twice a week, and frankly, that was plenty. What we never had was somebody in charge. Every decision had to be argued out by all four of us, and some never got made at all. One person should have had the final say."
+      },
+      {
+       "g": "us-nam",
+       "t": "Mine's different. We launched in two cafés at once, for four weeks, without ever having tried the idea out anywhere. If we'd run it for just a few days at a single counter first, we'd have found out about the leaking lid before we'd handed out four hundred cups."
+      },
+      {
+       "g": "au-nam",
+       "t": "For me, it's the statistics. We spent weeks reading articles, which I don't regret. But we didn't go near the statistics adviser until week six, and she told us in half an hour that our sample was arranged wrongly. We should have gone to her at the very beginning."
+      },
+      {
+       "g": "ca-nu",
+       "t": "And I'd say our problem was memory, basically. We'd agree something on a Monday, and by Thursday none of us could say for certain what it was. Nobody ever wrote anything down. A simple log of what we'd decided, and why, would have saved us a lot of arguments."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Good. That's four different answers. Last thing: recommendations. I'd like to say that the scheme should go into every café on campus."
+      },
+      {
+       "g": "us-nam",
+       "t": "With a return rate that we can't explain? I think that's too soon, Priya."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Hm. I suppose you're right. Leave it out."
+      },
+      {
+       "g": "au-nam",
+       "t": "What about raising the deposit to two pounds?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "We've just agreed that we've no evidence the deposit was the problem."
+      },
+      {
+       "g": "au-nam",
+       "t": "True. Scrap that. But the lid has to change. Forty-one written complaints. We can't ignore those."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Definitely. A new lid goes in."
+      },
+      {
+       "g": "us-nam",
+       "t": "I still like the idea of an app instead of a deposit. You'd just scan your phone."
+      },
+      {
+       "g": "uk-nu",
+       "t": "It'd cost more than the entire project budget, Jake. Dr Abara would laugh."
+      },
+      {
+       "g": "us-nam",
+       "t": "OK, OK. Then how about what the manager of the science café suggested: ten pence off every drink if you bring the cup?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "Yes. It costs the café almost nothing, and it rewards people every single time rather than once."
+      },
+      {
+       "g": "au-nam",
+       "t": "I'm for that."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Me too. So that's our two recommendations. I'll draft the introduction tonight."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L21",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat do the students agree was the strongest aspect of their project?",
+       "luaChon": [
+        "the number of people who used the scheme",
+        "the design of the cup",
+        "the information that was collected"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Jake nêu số người đăng ký — Megan bác: chưa tới một nửa dùng quá hai lần (loại A); Lachlan: thiết kế bị phàn nàn về nắp (loại B); Priya: \"What nobody can criticise is the data\" — Jake: \"I'll give you that\", Megan: \"Agreed… the quality of the data\", Lachlan: \"no argument from me\" ⇒ cả bốn đồng ý ⇒ C (\"the information that was collected\" = \"the data\")."
+      },
+      {
+       "id": "L22",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did the project begin later than planned?",
+       "luaChon": [
+        "Official approval took a long time.",
+        "The cups were delivered late.",
+        "The cafés were slow to agree."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Lachlan đoán do cốc — Megan: \"The cups came early, if anything\" (loại B) và hai quản lý quán \"said yes at the first meeting and never went back on it\" (loại C); Jake: \"It was the paperwork. The university wouldn't let us handle people's deposits until the finance office and the ethics committee had both signed the project off, and that dragged on and on.\" — Priya chốt: \"waiting for the university's permission\" ⇒ A."
+      },
+      {
+       "id": "L23",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat surprised the students about the café staff?",
+       "luaChon": [
+        "their unwillingness to take part",
+        "their suggestions for improving the scheme",
+        "the amount of training they needed"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Megan TƯỞNG họ sẽ không muốn tham gia nhưng \"they couldn't have been more helpful\" (loại A); Jake: dành cả buổi chiều để đào tạo mà họ quen máy quét sau mười phút (loại C — bất ngờ là cần ÍT đào tạo, không phải nhiều); Lachlan: \"What I hadn't expected was how many ideas they'd have\" + ví dụ thùng trả cốc đặt ở lối ra; Priya: \"That's what struck me, too: that they improved the scheme.\" ⇒ B."
+      },
+      {
+       "id": "L24",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat do the students conclude about the low return rate at the library café?",
+       "luaChon": [
+        "The deposit was too small.",
+        "It was caused by the examination period.",
+        "They lack the information to explain it."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Jake: tiền cọc một bảng quá thấp — Megan bác: quán khoa học cũng cọc một bảng mà thu về 80% (loại A); Lachlan: mùa thi — Priya bác: số liệu giảm từ tuần 2, thi tới tuần 4 mới bắt đầu (loại B); Jake: \"neither explanation really holds up\"; Megan: \"we have to be honest and say that we can't account for it from what we've got\" ⇒ C. \"lack the information to explain it\" = \"can't account for it from what we've got\"."
+      },
+      {
+       "id": "L25",
+       "kieu": "chon",
+       "de": "What does each student think the group should have done differently? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\nPriya",
+       "luaChon": [
+        "A. held meetings more frequently",
+        "B. tested the scheme on a small scale first",
+        "C. given one person overall responsibility",
+        "D. asked for expert advice sooner",
+        "E. spent less time on background reading",
+        "F. kept a record of what was agreed"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Priya: \"we met twice a week, and frankly, that was plenty (bác A). What we never had was somebody in charge… One person should have had the final say.\" — \"given one person overall responsibility\" ⇒ C. Paraphrase mức 4: không có chữ \"responsibility\" trong lời thoại."
+      },
+      {
+       "id": "L26",
+       "kieu": "chon",
+       "de": "What does each student think the group should have done differently? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\nJake",
+       "luaChon": [
+        "A. held meetings more frequently",
+        "B. tested the scheme on a small scale first",
+        "C. given one person overall responsibility",
+        "D. asked for expert advice sooner",
+        "E. spent less time on background reading",
+        "F. kept a record of what was agreed"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Jake: \"We launched in two cafés at once… without ever having tried the idea out anywhere. If we'd run it for just a few days at a single counter first, we'd have found out about the leaking lid…\" — \"tested the scheme on a small scale first\" = chạy thử vài ngày ở MỘT quầy trước ⇒ B. Câu điều kiện loại 3 (\"If we'd run… we'd have found out\") là dấu hiệu \"lẽ ra nên\"."
+      },
+      {
+       "id": "L27",
+       "kieu": "chon",
+       "de": "What does each student think the group should have done differently? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\nLachlan",
+       "luaChon": [
+        "A. held meetings more frequently",
+        "B. tested the scheme on a small scale first",
+        "C. given one person overall responsibility",
+        "D. asked for expert advice sooner",
+        "E. spent less time on background reading",
+        "F. kept a record of what was agreed"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Lachlan: \"We spent weeks reading articles, which I don't regret (bác E). But we didn't go near the statistics adviser until week six… We should have gone to her at the very beginning.\" — \"asked for expert advice sooner\" ⇒ D. Bẫy E: việc đọc tài liệu được nhắc nhưng anh nói rõ KHÔNG tiếc."
+      },
+      {
+       "id": "L28",
+       "kieu": "chon",
+       "de": "What does each student think the group should have done differently? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\nMegan",
+       "luaChon": [
+        "A. held meetings more frequently",
+        "B. tested the scheme on a small scale first",
+        "C. given one person overall responsibility",
+        "D. asked for expert advice sooner",
+        "E. spent less time on background reading",
+        "F. kept a record of what was agreed"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Megan: \"Nobody ever wrote anything down. A simple log of what we'd decided, and why, would have saved us a lot of arguments.\" — \"kept a record of what was agreed\" = \"a simple log of what we'd decided\" ⇒ F. Bẫy A: họ thống nhất vào thứ Hai rồi quên vào thứ Năm — vấn đề là không GHI lại, không phải họp ít."
+      },
+      {
+       "id": "L29",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO recommendations do the students decide to include in their report?\n(Câu 29 và 30 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "extending the scheme to every café on campus",
+        "replacing the lid of the cup",
+        "increasing the deposit",
+        "developing a phone app",
+        "giving a discount to people who use the cup"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Hai khuyến nghị được chốt: (B) \"the lid has to change\" — Megan: \"Definitely. A new lid goes in.\"; (E) giảm 10 xu mỗi đồ uống nếu mang cốc — Megan, Lachlan, Priya đều đồng ý. Ba ý bị gạt: mở rộng ra mọi quán (\"too soon… Leave it out\"), tăng tiền cọc (\"no evidence… Scrap that\"), làm app (\"cost more than the entire project budget\") ⇒ B, E (thứ tự nào cũng được)."
+      },
+      {
+       "id": "L30",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO recommendations do the students decide to include in their report?\n(Câu 29 và 30 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "extending the scheme to every café on campus",
+        "replacing the lid of the cup",
+        "increasing the deposit",
+        "developing a phone app",
+        "giving a discount to people who use the cup"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đáp án thứ hai của cặp 29–30: (E) \"ten pence off every drink if you bring the cup\" — \"giving a discount to people who use the cup\"; Megan: \"it rewards people every single time rather than once\", Lachlan: \"I'm for that\", Priya: \"Me too. So that's our two recommendations.\" Mỗi đề xuất đều được NÊU rồi mới bị bác hoặc nhận — phải nghe phản ứng của người khác, không chỉ lời đề xuất ⇒ B, E."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 4 — Câu 31–40. Một giảng viên tâm lý học người Ireland giảng về độ tin cậy của trí nhớ: thí nghiệm kể lại truyện của Bartlett, thí nghiệm phim tai nạn xe của Loftus và Palmer, ký ức bị \"cấy\", rồi \"ký ức chớp sáng\" và hệ quả ở toà án. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "HOW RELIABLE IS MEMORY?\nCâu 31–35. Complete the notes below. Write ONE WORD ONLY for each answer.\nBartlett (1932)\n• students retold a folk tale: it grew shorter, and unfamiliar details were replaced (e.g. canoes became (31) ______)\n• 'schema' = a framework of existing knowledge and expectations\nLoftus and Palmer (1974)\n• students watched films of car accidents and were asked to estimate the cars' (32) ______\n• the question was the same for every group except for the (33) ______ that was used\n• a week later, many of the 'smashed' group reported seeing broken (34) ______\nCreating a memory (1995)\n• volunteers read about four childhood events, one of which was false\n• approximately a (35) ______ of them believed that the false event had happened\n\nFLASHBULB MEMORIES AND THE LAW\nCâu 36–40. Complete the summary below. Write ONE WORD ONLY for each answer.\nA 'flashbulb memory' is a vivid memory of the moment when a person heard some dramatic (36) ______. After the Challenger disaster, Neisser collected two accounts from each of his students, more than two years apart. Many of the later accounts were very different, but the students' (37) ______ in them remained high. This finding is especially important in the (38) ______, where a (39) ______ who picked out the wrong person has played a part in many wrongful convictions. As a result, the police officer who carries out an identification is now often a person who does not know the identity of the (40) ______.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 4. You will hear part of a psychology lecture about the reliability of human memory. First, you have some time to look at questions 31 to 40."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Good afternoon. Last week we looked at how much we forget. Today I want to ask a more uncomfortable question: how accurate is the part that we do remember? Most of us think of memory as a kind of recording, a film stored somewhere in the head that we can play back whenever we like. I hope to persuade you that a better comparison is with a story, which we rewrite slightly every time we tell it."
+      },
+      {
+       "g": "ie-nu",
+       "t": "The first person to demonstrate this was the British psychologist Frederic Bartlett, who worked at Cambridge. In a book published in 1932, he described what happened when he gave his English students a Native American folk tale and asked them to retell it, sometimes days later and sometimes after several years. You might expect that they would simply lose details, and they did: the story got shorter. But what interested Bartlett was that it also changed. Things that were unfamiliar became familiar. The canoes of the original turned into boats, and the characters who had gone to hunt seals went fishing instead. And the ghosts in the tale, the part that his students found hardest to make sense of, were frequently left out altogether."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Bartlett's conclusion was that we don't store events as they happened. We fit them into what he called a schema, by which he meant a framework made up of the things we already know and expect."
+      },
+      {
+       "g": "ie-nu",
+       "t": "His work was largely ignored for forty years. What brought it back was a series of experiments in the 1970s by the American psychologist Elizabeth Loftus. In the best known of them, carried out with John Palmer in 1974, students watched short films of car accidents and then answered questions. The key question was about speed, and it was worded differently for different groups. Some were asked how fast the cars were going when they hit each other. For others, the word was \"smashed\". Nothing else was altered: the verb was the only difference. Yet the \"smashed\" group gave an average estimate of nearly forty-one miles an hour, compared with about thirty-two for the mildest word that was tried. A single word had changed what people believed they'd seen."
+      },
+      {
+       "g": "ie-nu",
+       "t": "And it went further. A week later, the same students were asked whether they had seen any broken glass in the film. There wasn't any. But about a third of those who had heard the word \"smashed\" said yes, which was more than twice the proportion in the \"hit\" group. Now, it would be easy to assume that these people were just guessing, or trying to please the researcher. Loftus's argument was that the information supplied after the event had actually become part of the memory itself."
+      },
+      {
+       "g": "ie-nu",
+       "t": "She later showed that it's possible to go beyond altering a memory, and to create one. In a study published in 1995, volunteers were given a booklet describing four events from their childhood, which had been supplied by a relative. Three were true. The fourth, about being lost in a shopping centre at the age of five, had been invented. About a quarter of the volunteers came to accept it as real, and some added details of their own: what the person who found them had been wearing, for instance."
+      },
+      {
+       "g": "ie-nu",
+       "t": "What about memories that feel especially vivid, such as where you were when you heard a shocking piece of news? Psychologists call these flashbulb memories, and people are often certain that theirs are exact. In 1986, on the morning after the American space shuttle Challenger exploded, the psychologist Ulric Neisser asked his students to write down how they had heard about it. Two and a half years later, he asked them again. For around a quarter of them, the second account was wrong in almost every respect. A student who had originally been told by classmates now clearly remembered watching it on television with a roommate."
+      },
+      {
+       "g": "ie-nu",
+       "t": "What did not decline was their confidence. Shown the earlier version in their own handwriting, some of them insisted that it must be mistaken. So how sure a person feels tells us very little about whether that person is right."
+      },
+      {
+       "g": "ie-nu",
+       "t": "This matters outside the laboratory, and nowhere more than in the courts. Juries find a confident eyewitness extremely persuasive. Yet in the United States, of the convictions that have later been overturned by DNA evidence, around seventy per cent involved a witness who had identified the wrong person."
+      },
+      {
+       "g": "ie-nu",
+       "t": "In response, many police forces have changed their procedures. The officer who conducts an identification should now be someone who doesn't know which person is the suspect, so that he or she can't give anything away, even without meaning to. And the witness's level of certainty is written down immediately, before anything can happen to increase it."
+      },
+      {
+       "g": "ie-nu",
+       "t": "One last point, for those of you with exams approaching. None of this means that memory is hopeless. The same flexibility that allows it to be distorted is what allows us to update what we know. But it is a good reason to rely on your notes rather than on your impression of what was said, and that includes what I've said today."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L31",
+       "kieu": "dien",
+       "dapAn": [
+        "boats"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nHow reliable is memory? — students retold a folk tale: it grew shorter, and unfamiliar details were replaced (e.g. canoes became ___)",
+       "giaiThich": "\"Things that were unfamiliar became familiar. The canoes of the original turned into boats, and the characters who had gone to hunt seals went fishing instead.\" — \"became\" = \"turned into\" ⇒ boats (số nhiều, theo \"canoes\"). Giọng Ireland: \"boats\" có nguyên âm /oː/ thẳng, không lướt như giọng Anh."
+      },
+      {
+       "id": "L32",
+       "kieu": "dien",
+       "dapAn": [
+        "speed"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nHow reliable is memory? — students watched films of car accidents and were asked to estimate the cars' ___",
+       "giaiThich": "\"The key question was about speed\" — sinh viên phải ước lượng xe chạy nhanh bao nhiêu (\"how fast the cars were going\") ⇒ speed. Ghi chú đổi câu hỏi \"how fast\" thành danh từ."
+      },
+      {
+       "id": "L33",
+       "kieu": "dien",
+       "dapAn": [
+        "verb",
+        "word"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nHow reliable is memory? — the question was the same for every group except for the ___ that was used",
+       "giaiThich": "Một nhóm nghe \"hit\", nhóm khác nghe \"smashed\": \"Nothing else was altered: the verb was the only difference.\" — \"the same… except for the ___ that was used\" = \"the only difference\" ⇒ verb (\"word\" cũng được chấp nhận vì giảng viên nói \"the word was 'smashed'\" và \"A single word had changed…\")."
+      },
+      {
+       "id": "L34",
+       "kieu": "dien",
+       "dapAn": [
+        "glass"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nHow reliable is memory? — a week later, many of the 'smashed' group reported seeing broken ___",
+       "giaiThich": "\"A week later, the same students were asked whether they had seen any broken glass in the film. There wasn't any. But about a third of those who had heard the word 'smashed' said yes\" ⇒ glass. Ghi chú đã có \"broken\". Chú ý \"a third\" (1/3) ở đây khác \"a quarter\" (1/4) của câu 35."
+      },
+      {
+       "id": "L35",
+       "kieu": "dien",
+       "dapAn": [
+        "quarter"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nHow reliable is memory? — approximately a ___ of them believed that the false event had happened",
+       "giaiThich": "\"About a quarter of the volunteers came to accept it as real\" — \"approximately a ___ of them believed that the false event had happened\" ⇒ quarter. Bẫy số: \"four events\", \"the fourth\", \"the age of five\" đứng ngay trước; \"a third\" thuộc thí nghiệm kính vỡ."
+      },
+      {
+       "id": "L36",
+       "kieu": "dien",
+       "dapAn": [
+        "news"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nFlashbulb memories and the law — A 'flashbulb memory' is a vivid memory of the moment when a person heard some dramatic ___. After the Challenger disaster, Neisser collected two accounts from each of his students, more than two years apart. Many of the later accounts were very different, but the students' (37) … in them remained high. This finding is especially important in the (38) …, where a (39) … who picked out the wrong person has played a part in many wrongful convictions. As a result, the police officer who carries out an identification is now often a person who does not know the identity of the (40) ….",
+       "giaiThich": "\"memories that feel especially vivid, such as where you were when you heard a shocking piece of news\" — \"dramatic\" = \"shocking\" ⇒ news (danh từ không đếm được, luôn có \"s\")."
+      },
+      {
+       "id": "L37",
+       "kieu": "dien",
+       "dapAn": [
+        "confidence"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nFlashbulb memories and the law — A 'flashbulb memory' is a vivid memory of the moment when a person heard some dramatic (36) …. After the Challenger disaster, Neisser collected two accounts from each of his students, more than two years apart. Many of the later accounts were very different, but the students' ___ in them remained high. This finding is especially important in the (38) …, where a (39) … who picked out the wrong person has played a part in many wrongful convictions. As a result, the police officer who carries out an identification is now often a person who does not know the identity of the (40) ….",
+       "giaiThich": "\"What did not decline was their confidence.\" — bản tóm tắt: \"the students' ___ in them remained high\" = \"did not decline\" ⇒ confidence. Câu chẻ \"What did not decline was…\" đẩy đáp án xuống CUỐI câu. Không điền \"confident\" (tính từ) — sau sở hữu cách cần danh từ."
+      },
+      {
+       "id": "L38",
+       "kieu": "dien",
+       "dapAn": [
+        "courts",
+        "court"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nFlashbulb memories and the law — A 'flashbulb memory' is a vivid memory of the moment when a person heard some dramatic (36) …. After the Challenger disaster, Neisser collected two accounts from each of his students, more than two years apart. Many of the later accounts were very different, but the students' (37) … in them remained high. This finding is especially important in the ___, where a (39) … who picked out the wrong person has played a part in many wrongful convictions. As a result, the police officer who carries out an identification is now often a person who does not know the identity of the (40) ….",
+       "giaiThich": "\"This matters outside the laboratory, and nowhere more than in the courts.\" — \"especially important in the ___\" = \"nowhere more than in\" ⇒ courts. Bẫy: \"laboratory\" — bài nói điều này quan trọng BÊN NGOÀI phòng thí nghiệm."
+      },
+      {
+       "id": "L39",
+       "kieu": "dien",
+       "dapAn": [
+        "witness",
+        "eyewitness"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nFlashbulb memories and the law — A 'flashbulb memory' is a vivid memory of the moment when a person heard some dramatic (36) …. After the Challenger disaster, Neisser collected two accounts from each of his students, more than two years apart. Many of the later accounts were very different, but the students' (37) … in them remained high. This finding is especially important in the (38) …, where a ___ who picked out the wrong person has played a part in many wrongful convictions. As a result, the police officer who carries out an identification is now often a person who does not know the identity of the (40) ….",
+       "giaiThich": "\"around seventy per cent involved a witness who had identified the wrong person\" — \"a ___ who picked out the wrong person\" = \"a witness who had identified the wrong person\" (danh từ chỉ NGƯỜI — vì có who; \"identification\" có trong băng nhưng không đi với who); \"wrongful convictions\" = án bị DNA lật lại ⇒ witness (\"eyewitness\" — một từ, giảng viên cũng dùng — được chấp nhận)."
+      },
+      {
+       "id": "L40",
+       "kieu": "dien",
+       "dapAn": [
+        "suspect"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nFlashbulb memories and the law — A 'flashbulb memory' is a vivid memory of the moment when a person heard some dramatic (36) …. After the Challenger disaster, Neisser collected two accounts from each of his students, more than two years apart. Many of the later accounts were very different, but the students' (37) … in them remained high. This finding is especially important in the (38) …, where a (39) … who picked out the wrong person has played a part in many wrongful convictions. As a result, the police officer who carries out an identification is now often a person who does not know the identity of the ___.",
+       "giaiThich": "\"The officer who conducts an identification should now be someone who doesn't know which person is the suspect\" — \"does not know the identity of the ___\" ⇒ suspect (danh từ, nhấn âm ĐẦU /ˈsʌspekt/; động từ nhấn âm hai). Bẫy: \"witness\" — nhân chứng là người đi nhận diện, không phải người bị giấu danh tính."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "ten": "Academic Reading",
+   "kyNang": "doc",
+   "phut": 60,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     33,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     27,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     19,
+     5.5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Passage 1 — Câu 1–6. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+     "doan": "READING PASSAGE 1\nSIXTY-SIX DAYS\nWhat research really says about how long it takes to form a habit\n\nAsk how long it takes to form a new habit, and many people will answer without hesitation: twenty-one days. The figure appears in self-help books, on fitness websites and in advertisements for everything from language courses to diet plans. It is precise, it is encouraging, and it has almost no scientific basis.\nThe number can be traced to Maxwell Maltz, an American plastic surgeon. In a book published in 1960, Maltz remarked that his patients generally needed a minimum of about twenty-one days to become used to their new faces after an operation, and that people who had lost an arm or a leg went on feeling it for a similar length of time. He was describing how long it took to adjust to a change in one's body, not how long it took to learn a new behaviour, and he had carried out no experiment of any kind. Nevertheless, the book sold in its millions, and as later writers repeated the observation, the cautious words 'a minimum of about' quietly disappeared.\nPsychologists had been interested in habit long before Maltz. As early as 1890, the American thinker William James argued that the greater part of daily life is governed by habit, which spares us the effort of deciding each small action afresh. More than a century later, the psychologist Wendy Wood put a figure on James's claim. She asked a group of students to keep a diary and to note down, once an hour, what they were doing and what they were thinking about. Roughly 43 per cent of the actions they recorded were performed almost every day and in the same place, usually while the person's mind was on something else entirely.\nThe question of how long a habit takes to form was finally put to the test by Phillippa Lally and her colleagues at University College London, whose results first appeared in 2009. They recruited 96 volunteers, each of whom chose one simple action connected with eating, drinking or physical activity — eating a piece of fruit with lunch, for instance, or running for fifteen minutes before dinner — and tried to carry it out daily for twelve weeks. Every day, the volunteers logged on to a website to report whether they had performed the action and to rate how automatic it had felt, that is, how far they had done it without having to remind themselves.\nOn average, it took 66 days for a behaviour to become as automatic as it was ever going to be. The average, however, concealed enormous variation: the fastest volunteer reached that point in 18 days, while for the slowest the researchers calculated that 254 days would be needed — far longer than the study itself lasted. Much depended on the action. Drinking a glass of water after breakfast became automatic quickly, whereas habits that involved exercise took about one and a half times as long as those connected with food or drink. The most reassuring finding concerned mistakes. Missing a single day made no measurable difference to the final result, although volunteers who were inconsistent more generally were less likely to succeed.\nWhy does repetition work? According to Wood, a habit is not really a decision at all, but a link in memory between a situation and a response. Each time an action is repeated in the same setting, the link grows stronger, until the setting alone is enough to trigger the behaviour. This explains a striking result from another of her studies, in which people arriving at a cinema were handed boxes of popcorn that was a week old. Those who rarely ate popcorn at the cinema left most of it. Those who habitually did so ate just as much of the stale popcorn as they would have eaten of a fresh box, although they admitted afterwards that they had not enjoyed it. Their hands, it seems, had been responding to the cinema, not to the taste.\nThe same reasoning suggests when habits are easiest to change. If a habit is tied to its surroundings, then new surroundings should weaken it, and research on students who transferred from one university to another found exactly this: their old routines, whether of taking exercise or of watching television, survived the move only when the new environment closely resembled the old one. For anyone hoping to adopt a better habit, then, the evidence offers three pieces of advice. Attach the new action to something that you already do every day; begin at a moment when your routine has been disrupted in any case, such as after moving house; and expect the process to take about two months rather than three weeks — and possibly a great deal longer.",
+     "cau": [
+      {
+       "id": "R1",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe belief that a habit is formed in twenty-one days is backed by a large amount of research.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 1: con số 21 ngày \"is precise, it is encouraging, and it has almost no scientific basis\" — gần như KHÔNG có cơ sở khoa học, trái hẳn với \"backed by a large amount of research\" ⇒ FALSE. Bẫy: con số xuất hiện ở rất NHIỀU nơi (sách, website, quảng cáo) — nhiều nơi nhắc không phải là nhiều nghiên cứu."
+      },
+      {
+       "id": "R2",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nMaltz's remark was based on what he had noticed in the people he treated.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"Maltz remarked that his patients generally needed a minimum of about twenty-one days to become used to their new faces\" — \"the people he treated\" = \"his patients\"; \"what he had noticed\" = một nhận xét (remarked), không phải thí nghiệm ⇒ TRUE. Câu sau (\"he had carried out no experiment of any kind\") càng xác nhận: đây chỉ là quan sát."
+      },
+      {
+       "id": "R3",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nMaltz later objected to the way in which other writers had reported his words.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói các tác giả SAU lặp lại nhận xét và mấy chữ thận trọng \"a minimum of about\" lặng lẽ biến mất. KHÔNG có thông tin nào về việc Maltz phản ứng (phản đối, đồng ý, hay không biết) ⇒ NOT GIVEN. Bẫy band 7: nửa đầu câu hỏi (lời ông bị thuật sai) CÓ trong bài, nửa sau (ông phản đối) thì không — \"đúng một nửa\" không phải TRUE."
+      },
+      {
+       "id": "R4",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe students in Wood's diary study were often thinking about something unrelated while they carried out their habitual actions.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"…were performed almost every day and in the same place, usually while the person's mind was on something else entirely\" — \"often thinking about something unrelated\" = \"usually… mind was on something else entirely\" ⇒ TRUE. \"usually\" ↔ \"often\": mức độ khớp, không bị đẩy lên \"always\"."
+      },
+      {
+       "id": "R5",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe volunteers in Lally's study were all told to practise the same action.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"They recruited 96 volunteers, each of whom chose one simple action\" — MỖI người tự CHỌN một hành động (ăn trái cây, chạy 15 phút…), không phải tất cả được giao cùng một việc ⇒ FALSE. Hai điểm trái: \"chose\" ≠ \"were told\"; \"each… one action\" (mỗi người một việc khác) ≠ \"the same action\"."
+      },
+      {
+       "id": "R6",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe volunteers in Lally's study received payment for taking part.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài tả tình nguyện viên làm gì (chọn hành động, báo cáo trên website mỗi ngày trong 12 tuần) nhưng không hề nhắc tới tiền công hay phần thưởng ⇒ NOT GIVEN. \"volunteers\" không đủ để suy ra là không được trả tiền — người tham gia nghiên cứu thường vẫn nhận thù lao; đừng dùng suy đoán thay cho thông tin trong bài."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 7–10. Complete the table below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nSIXTY-SIX DAYS\nWhat research really says about how long it takes to form a habit\n\nAsk how long it takes to form a new habit, and many people will answer without hesitation: twenty-one days. The figure appears in self-help books, on fitness websites and in advertisements for everything from language courses to diet plans. It is precise, it is encouraging, and it has almost no scientific basis.\nThe number can be traced to Maxwell Maltz, an American plastic surgeon. In a book published in 1960, Maltz remarked that his patients generally needed a minimum of about twenty-one days to become used to their new faces after an operation, and that people who had lost an arm or a leg went on feeling it for a similar length of time. He was describing how long it took to adjust to a change in one's body, not how long it took to learn a new behaviour, and he had carried out no experiment of any kind. Nevertheless, the book sold in its millions, and as later writers repeated the observation, the cautious words 'a minimum of about' quietly disappeared.\nPsychologists had been interested in habit long before Maltz. As early as 1890, the American thinker William James argued that the greater part of daily life is governed by habit, which spares us the effort of deciding each small action afresh. More than a century later, the psychologist Wendy Wood put a figure on James's claim. She asked a group of students to keep a diary and to note down, once an hour, what they were doing and what they were thinking about. Roughly 43 per cent of the actions they recorded were performed almost every day and in the same place, usually while the person's mind was on something else entirely.\nThe question of how long a habit takes to form was finally put to the test by Phillippa Lally and her colleagues at University College London, whose results first appeared in 2009. They recruited 96 volunteers, each of whom chose one simple action connected with eating, drinking or physical activity — eating a piece of fruit with lunch, for instance, or running for fifteen minutes before dinner — and tried to carry it out daily for twelve weeks. Every day, the volunteers logged on to a website to report whether they had performed the action and to rate how automatic it had felt, that is, how far they had done it without having to remind themselves.\nOn average, it took 66 days for a behaviour to become as automatic as it was ever going to be. The average, however, concealed enormous variation: the fastest volunteer reached that point in 18 days, while for the slowest the researchers calculated that 254 days would be needed — far longer than the study itself lasted. Much depended on the action. Drinking a glass of water after breakfast became automatic quickly, whereas habits that involved exercise took about one and a half times as long as those connected with food or drink. The most reassuring finding concerned mistakes. Missing a single day made no measurable difference to the final result, although volunteers who were inconsistent more generally were less likely to succeed.\nWhy does repetition work? According to Wood, a habit is not really a decision at all, but a link in memory between a situation and a response. Each time an action is repeated in the same setting, the link grows stronger, until the setting alone is enough to trigger the behaviour. This explains a striking result from another of her studies, in which people arriving at a cinema were handed boxes of popcorn that was a week old. Those who rarely ate popcorn at the cinema left most of it. Those who habitually did so ate just as much of the stale popcorn as they would have eaten of a fresh box, although they admitted afterwards that they had not enjoyed it. Their hands, it seems, had been responding to the cinema, not to the taste.\nThe same reasoning suggests when habits are easiest to change. If a habit is tied to its surroundings, then new surroundings should weaken it, and research on students who transferred from one university to another found exactly this: their old routines, whether of taking exercise or of watching television, survived the move only when the new environment closely resembled the old one. For anyone hoping to adopt a better habit, then, the evidence offers three pieces of advice. Attach the new action to something that you already do every day; begin at a moment when your routine has been disrupted in any case, such as after moving house; and expect the process to take about two months rather than three weeks — and possibly a great deal longer.\n\n────────\nTHREE STUDIES OF HABIT\nCâu 7–10. Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nStudy: Wood: daily life · What the participants did: wrote in a (7) ______ every hour, giving their actions and thoughts · What was found: approximately 43% of actions were habits\nStudy: Lally: forming a habit · What the participants did: repeated one action daily and reported on a (8) ______ · What was found: average of 66 days; habits involving (9) ______ were the slowest to form\nStudy: Wood: the cinema · What the participants did: were given (10) ______ which was no longer fresh · What was found: regular eaters consumed the usual amount",
+     "cau": [
+      {
+       "id": "R7",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nThree studies of habit — Wood: daily life — What the participants did: wrote in a ___ every hour, giving their actions and thoughts",
+       "dapAn": [
+        "diary"
+       ],
+       "giaiThich": "\"She asked a group of students to keep a diary and to note down, once an hour, what they were doing and what they were thinking about.\" — bảng: \"wrote in a ___ every hour, giving their actions and thoughts\" ⇒ diary. \"every hour\" = \"once an hour\"; \"actions and thoughts\" = \"what they were doing and… thinking about\"."
+      },
+      {
+       "id": "R8",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nThree studies of habit — Lally: forming a habit — What the participants did: repeated one action daily and reported on a ___",
+       "dapAn": [
+        "website"
+       ],
+       "giaiThich": "\"Every day, the volunteers logged on to a website to report whether they had performed the action\" — bảng: \"repeated one action daily and reported on a ___\" ⇒ website."
+      },
+      {
+       "id": "R9",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nThree studies of habit — Lally: forming a habit — What was found: average of 66 days; habits involving ___ were the slowest to form",
+       "dapAn": [
+        "exercise"
+       ],
+       "giaiThich": "\"habits that involved exercise took about one and a half times as long as those connected with food or drink\" — \"the slowest to form\" = \"took… one and a half times as long\" (so sánh ngầm, không có chữ \"slowest\" trong bài) ⇒ exercise. Bẫy: \"water\" — uống nước sau bữa sáng là thói quen hình thành NHANH."
+      },
+      {
+       "id": "R10",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nThree studies of habit — Wood: the cinema — What the participants did: were given ___ which was no longer fresh",
+       "dapAn": [
+        "popcorn"
+       ],
+       "giaiThich": "\"people arriving at a cinema were handed boxes of popcorn that was a week old\" — \"no longer fresh\" = \"a week old\" / \"stale\" ⇒ popcorn. \"were given\" = \"were handed\". Cột kết quả \"regular eaters consumed the usual amount\" = \"ate just as much of the stale popcorn as they would have eaten of a fresh box\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 11–13. Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nSIXTY-SIX DAYS\nWhat research really says about how long it takes to form a habit\n\nAsk how long it takes to form a new habit, and many people will answer without hesitation: twenty-one days. The figure appears in self-help books, on fitness websites and in advertisements for everything from language courses to diet plans. It is precise, it is encouraging, and it has almost no scientific basis.\nThe number can be traced to Maxwell Maltz, an American plastic surgeon. In a book published in 1960, Maltz remarked that his patients generally needed a minimum of about twenty-one days to become used to their new faces after an operation, and that people who had lost an arm or a leg went on feeling it for a similar length of time. He was describing how long it took to adjust to a change in one's body, not how long it took to learn a new behaviour, and he had carried out no experiment of any kind. Nevertheless, the book sold in its millions, and as later writers repeated the observation, the cautious words 'a minimum of about' quietly disappeared.\nPsychologists had been interested in habit long before Maltz. As early as 1890, the American thinker William James argued that the greater part of daily life is governed by habit, which spares us the effort of deciding each small action afresh. More than a century later, the psychologist Wendy Wood put a figure on James's claim. She asked a group of students to keep a diary and to note down, once an hour, what they were doing and what they were thinking about. Roughly 43 per cent of the actions they recorded were performed almost every day and in the same place, usually while the person's mind was on something else entirely.\nThe question of how long a habit takes to form was finally put to the test by Phillippa Lally and her colleagues at University College London, whose results first appeared in 2009. They recruited 96 volunteers, each of whom chose one simple action connected with eating, drinking or physical activity — eating a piece of fruit with lunch, for instance, or running for fifteen minutes before dinner — and tried to carry it out daily for twelve weeks. Every day, the volunteers logged on to a website to report whether they had performed the action and to rate how automatic it had felt, that is, how far they had done it without having to remind themselves.\nOn average, it took 66 days for a behaviour to become as automatic as it was ever going to be. The average, however, concealed enormous variation: the fastest volunteer reached that point in 18 days, while for the slowest the researchers calculated that 254 days would be needed — far longer than the study itself lasted. Much depended on the action. Drinking a glass of water after breakfast became automatic quickly, whereas habits that involved exercise took about one and a half times as long as those connected with food or drink. The most reassuring finding concerned mistakes. Missing a single day made no measurable difference to the final result, although volunteers who were inconsistent more generally were less likely to succeed.\nWhy does repetition work? According to Wood, a habit is not really a decision at all, but a link in memory between a situation and a response. Each time an action is repeated in the same setting, the link grows stronger, until the setting alone is enough to trigger the behaviour. This explains a striking result from another of her studies, in which people arriving at a cinema were handed boxes of popcorn that was a week old. Those who rarely ate popcorn at the cinema left most of it. Those who habitually did so ate just as much of the stale popcorn as they would have eaten of a fresh box, although they admitted afterwards that they had not enjoyed it. Their hands, it seems, had been responding to the cinema, not to the taste.\nThe same reasoning suggests when habits are easiest to change. If a habit is tied to its surroundings, then new surroundings should weaken it, and research on students who transferred from one university to another found exactly this: their old routines, whether of taking exercise or of watching television, survived the move only when the new environment closely resembled the old one. For anyone hoping to adopt a better habit, then, the evidence offers three pieces of advice. Attach the new action to something that you already do every day; begin at a moment when your routine has been disrupted in any case, such as after moving house; and expect the process to take about two months rather than three weeks — and possibly a great deal longer.\n\n────────\nCâu 11–13. Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nWhat was Maxwell Maltz's profession? (11) ______\nHow many days did the quickest volunteer in Lally's study need to form a habit? (12) ______\nWhich change in a person's life is mentioned as a suitable time to start a new habit? (13) ______",
+     "cau": [
+      {
+       "id": "R11",
+       "kieu": "dien",
+       "dapAn": [
+        "plastic surgeon",
+        "surgeon",
+        "a plastic surgeon",
+        "a surgeon"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nWhat was Maxwell Maltz's profession? ___",
+       "giaiThich": "\"Maxwell Maltz, an American plastic surgeon\" ⇒ plastic surgeon (bác sĩ phẫu thuật thẩm mỹ). Hai từ, đúng giới hạn; không thêm \"American\" (thành ba từ — vượt giới hạn là sai dù đúng ý)."
+      },
+      {
+       "id": "R12",
+       "kieu": "dien",
+       "dapAn": [
+        "18",
+        "eighteen",
+        "18 days",
+        "eighteen days"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nHow many days did the quickest volunteer in Lally's study need to form a habit? ___",
+       "giaiThich": "\"the fastest volunteer reached that point in 18 days, while for the slowest… 254 days\" — \"quickest\" = \"fastest\" ⇒ 18. Ba con số dễ lẫn: 66 = trung bình; 254 = người CHẬM nhất (ước tính); 21 = con số huyền thoại."
+      },
+      {
+       "id": "R13",
+       "kieu": "dien",
+       "dapAn": [
+        "moving house",
+        "moving"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nWhich change in a person's life is mentioned as a suitable time to start a new habit? ___",
+       "giaiThich": "\"begin at a moment when your routine has been disrupted in any case, such as after moving house\" — \"a suitable time to start\" = \"begin at a moment when…\"; \"change in a person's life\" = nếp sinh hoạt bị xáo trộn ⇒ moving house. Ý này nối với nghiên cứu sinh viên chuyển trường ở đầu đoạn: môi trường mới làm thói quen cũ yếu đi."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 14–20. Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.",
+     "doan": "READING PASSAGE 2\nTHE MAN WHO FOOLED THE EXPERTS\nHow a disappointed painter produced the most famous forgeries of the twentieth century\n\nA  In May 1945, a few weeks after the liberation of the Netherlands, two officers called at the Amsterdam home of a wealthy painter and art dealer named Han van Meegeren. They had been tracing the history of a picture found in the private collection of Hermann Göring, one of the most powerful men in Nazi Germany: Christ with the Adulteress, a previously unknown work by the seventeenth-century Dutch master Johannes Vermeer. The trail of sales led back to van Meegeren. Selling a national treasure to the enemy was treason, and treason could carry the death penalty. After several weeks in prison, van Meegeren produced an astonishing defence. The picture was not a national treasure at all, he declared. He had painted it himself.\nB  Van Meegeren had been born in 1889 and had trained as an architect before turning to painting. His early exhibitions sold well, but he worked in the manner of the old masters at a time when modern art was sweeping across Europe, and critics dismissed his pictures as skilful imitations with nothing original to say. He never forgave them. By his own account, his purpose in turning to forgery was not profit: he would paint a 'Vermeer' so fine that the experts acclaimed it, and would then reveal the truth and make fools of them all. Whatever his first intentions may have been, the revelation never came. The money, it turned out, was too good.\nC  The technical difficulty was formidable. Oil paint takes decades to harden completely, and the usual way of checking the age of a picture was simple: a little alcohol rubbed on the surface will dissolve new paint but leave old paint untouched. Van Meegeren spent years searching for a way round this. He bought genuine seventeenth-century pictures of little value and scraped off the paint, which left him with an old canvas. He ground his own colours from the materials that Vermeer had used, including a costly blue made from the stone lapis lazuli. His great discovery was to mix these colours with a synthetic resin instead of oil. When the finished picture was baked in an oven for about two hours, its surface became as hard as that of a painting three centuries old. Finally, he rolled the canvas over a tube to produce a network of fine cracks, and rubbed black ink into them to imitate the dirt of three hundred years.\nD  His first major forgery, The Supper at Emmaus, was completed in 1937. Cleverly, he did not copy any existing picture. Scholars had long suspected that Vermeer, of whose work only about thirty-five examples survive, must have painted religious scenes early in his career which had since been lost, and van Meegeren supplied exactly what they were hoping to discover. The painting was shown to Abraham Bredius, then the most respected authority on Dutch art, who pronounced it not merely genuine but Vermeer's masterpiece. A museum in Rotterdam bought it for a sum equal to several million euros today, and crowds queued to admire it.\nE  More 'Vermeers' followed, and they made van Meegeren one of the richest men in the country. Yet the later pictures are far cruder than the first: the faces are heavy and the figures stiff. That they were accepted at all owed much to the war. Museums had hidden their real Vermeers in shelters for safety, so that no comparison could be made, and buyers competed in secrecy and in haste, anxious that such treasures should not be lost to the nation. It was one of these inferior works that Göring acquired in 1942, handing over 137 paintings from his own collection in exchange.\nF  Faced in 1945 with officials who refused to believe his confession, van Meegeren proposed a test: he would paint a new 'Vermeer' while guards looked on. Over the following months, in the presence of witnesses, he did so. A scientific commission led by the Belgian chemist Paul Coremans then examined the disputed pictures and detected the synthetic resin, a material that had not existed before the twentieth century. The charge of treason was dropped. In November 1947, van Meegeren was convicted of forgery and fraud, and was given a sentence of one year. He never served it, for he died of a heart attack at the end of the following month. By then, according to opinion polls, he had become one of the most popular men in the Netherlands: the trickster who had cheated Göring.\nG  The affair remains an uncomfortable one for the art world. To modern eyes, The Supper at Emmaus looks less like a Vermeer than like a painting of the 1930s — the faces, it has often been remarked, resemble those of the film stars of the period — and visitors wonder how anybody was deceived. The answer seems to be that every generation sees the past through its own taste, and that a forger who shares that taste is invisible to his contemporaries; only when fashion moves on does the forgery begin to show its age. If that is so, the lesson is a troubling one. The forgeries that hang undetected today are, by definition, the ones that still look right to us.",
+     "cau": [
+      {
+       "id": "R14",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph A",
+       "luaChon": [
+        "i. A demonstration carried out under supervision",
+        "ii. Conditions that discouraged close examination",
+        "iii. The financial losses suffered by museums",
+        "iv. A charge more serious than fraud",
+        "v. A weakness that only a later age can see",
+        "vi. Defeating a test of age",
+        "vii. Satisfying an existing expectation",
+        "viii. A wish to settle a score",
+        "ix. The first doubts expressed by scholars",
+        "x. Vermeer's own working methods"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn A: van Meegeren bị truy vì bán \"báu vật quốc gia\" cho kẻ thù — \"treason, and treason could carry the death penalty\"; để thoát, ông nhận mình là kẻ làm tranh GIẢ. Tội phản quốc nặng hơn nhiều so với tội lừa đảo ⇒ iv (A charge more serious than fraud). Bẫy i: đoạn A chỉ có lời KHAI, cuộc \"trình diễn\" có giám sát nằm ở đoạn F."
+      },
+      {
+       "id": "R15",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph B",
+       "luaChon": [
+        "i. A demonstration carried out under supervision",
+        "ii. Conditions that discouraged close examination",
+        "iii. The financial losses suffered by museums",
+        "iv. A charge more serious than fraud",
+        "v. A weakness that only a later age can see",
+        "vi. Defeating a test of age",
+        "vii. Satisfying an existing expectation",
+        "viii. A wish to settle a score",
+        "ix. The first doubts expressed by scholars",
+        "x. Vermeer's own working methods"
+       ],
+       "dapAn": 7,
+       "giaiThich": "Đoạn B: giới phê bình chê tranh ông là bắt chước, \"He never forgave them\"; mục đích làm giả \"was not profit\" mà để các chuyên gia khen rồi \"make fools of them all\" = trả đũa ⇒ viii (A wish to settle a score — \"settle a score\" = trả mối hận). Tiêu đề không có chữ nào trùng với đoạn: phải hiểu Ý. Bẫy ix: giới học giả ở đây CHÊ tranh thật của ông, không phải nghi ngờ tranh giả."
+      },
+      {
+       "id": "R16",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph C",
+       "luaChon": [
+        "i. A demonstration carried out under supervision",
+        "ii. Conditions that discouraged close examination",
+        "iii. The financial losses suffered by museums",
+        "iv. A charge more serious than fraud",
+        "v. A weakness that only a later age can see",
+        "vi. Defeating a test of age",
+        "vii. Satisfying an existing expectation",
+        "viii. A wish to settle a score",
+        "ix. The first doubts expressed by scholars",
+        "x. Vermeer's own working methods"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Đoạn C: phép thử tuổi tranh là bôi cồn (sơn mới tan, sơn cũ không); ông mất nhiều năm tìm cách \"round this\" — toan cũ, nhựa tổng hợp, nướng lò, vết nứt + mực ⇒ vi (Defeating a test of age). Bẫy x: đoạn có nhắc vật liệu Vermeer dùng (lapis lazuli) nhưng chỉ một chi tiết; đoạn nói về cách làm của VAN MEEGEREN."
+      },
+      {
+       "id": "R17",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph D",
+       "luaChon": [
+        "i. A demonstration carried out under supervision",
+        "ii. Conditions that discouraged close examination",
+        "iii. The financial losses suffered by museums",
+        "iv. A charge more serious than fraud",
+        "v. A weakness that only a later age can see",
+        "vi. Defeating a test of age",
+        "vii. Satisfying an existing expectation",
+        "viii. A wish to settle a score",
+        "ix. The first doubts expressed by scholars",
+        "x. Vermeer's own working methods"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Đoạn D: học giả vốn NGHI Vermeer từng vẽ tranh tôn giáo thời trẻ đã thất lạc; van Meegeren \"supplied exactly what they were hoping to discover\" ⇒ đáp ứng một kỳ vọng CÓ SẴN ⇒ vii. Bẫy iii: bảo tàng trả một khoản lớn, nhưng đoạn không nói về \"thiệt hại tài chính\" — một chi tiết không làm nên tiêu đề."
+      },
+      {
+       "id": "R18",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph E",
+       "luaChon": [
+        "i. A demonstration carried out under supervision",
+        "ii. Conditions that discouraged close examination",
+        "iii. The financial losses suffered by museums",
+        "iv. A charge more serious than fraud",
+        "v. A weakness that only a later age can see",
+        "vi. Defeating a test of age",
+        "vii. Satisfying an existing expectation",
+        "viii. A wish to settle a score",
+        "ix. The first doubts expressed by scholars",
+        "x. Vermeer's own working methods"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn E: tranh sau thô hơn nhiều, vậy mà vẫn lọt — \"owed much to the war\": tranh Vermeer thật bị cất trong hầm nên \"no comparison could be made\", người mua tranh nhau \"in secrecy and in haste\" ⇒ hoàn cảnh khiến không ai soi kỹ ⇒ ii. Bẫy iii: Göring đổi 137 bức tranh — vẫn không phải \"bảo tàng thiệt hại\"."
+      },
+      {
+       "id": "R19",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph F",
+       "luaChon": [
+        "i. A demonstration carried out under supervision",
+        "ii. Conditions that discouraged close examination",
+        "iii. The financial losses suffered by museums",
+        "iv. A charge more serious than fraud",
+        "v. A weakness that only a later age can see",
+        "vi. Defeating a test of age",
+        "vii. Satisfying an existing expectation",
+        "viii. A wish to settle a score",
+        "ix. The first doubts expressed by scholars",
+        "x. Vermeer's own working methods"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn F: quan chức không tin lời khai ⇒ ông đề nghị vẽ một \"Vermeer\" mới \"while guards looked on… in the presence of witnesses\" ⇒ i (A demonstration carried out under supervision). Phần sau (uỷ ban Coremans, bản án, cái chết) là hệ quả; ý mở đoạn và chi phối cả đoạn là cuộc chứng minh."
+      },
+      {
+       "id": "R20",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph G",
+       "luaChon": [
+        "i. A demonstration carried out under supervision",
+        "ii. Conditions that discouraged close examination",
+        "iii. The financial losses suffered by museums",
+        "iv. A charge more serious than fraud",
+        "v. A weakness that only a later age can see",
+        "vi. Defeating a test of age",
+        "vii. Satisfying an existing expectation",
+        "viii. A wish to settle a score",
+        "ix. The first doubts expressed by scholars",
+        "x. Vermeer's own working methods"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đoạn G: ngày nay bức tranh trông như tranh thập niên 1930; \"only when fashion moves on does the forgery begin to show its age\" — điểm yếu mà người ĐƯƠNG THỜI không thấy, chỉ thế hệ sau thấy ⇒ v. Bẫy ix: \"visitors wonder how anybody was deceived\" là người xem NGÀY NAY, không phải \"những nghi ngờ đầu tiên của học giả\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 21–24. Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 2\nTHE MAN WHO FOOLED THE EXPERTS\nHow a disappointed painter produced the most famous forgeries of the twentieth century\n\nA  In May 1945, a few weeks after the liberation of the Netherlands, two officers called at the Amsterdam home of a wealthy painter and art dealer named Han van Meegeren. They had been tracing the history of a picture found in the private collection of Hermann Göring, one of the most powerful men in Nazi Germany: Christ with the Adulteress, a previously unknown work by the seventeenth-century Dutch master Johannes Vermeer. The trail of sales led back to van Meegeren. Selling a national treasure to the enemy was treason, and treason could carry the death penalty. After several weeks in prison, van Meegeren produced an astonishing defence. The picture was not a national treasure at all, he declared. He had painted it himself.\nB  Van Meegeren had been born in 1889 and had trained as an architect before turning to painting. His early exhibitions sold well, but he worked in the manner of the old masters at a time when modern art was sweeping across Europe, and critics dismissed his pictures as skilful imitations with nothing original to say. He never forgave them. By his own account, his purpose in turning to forgery was not profit: he would paint a 'Vermeer' so fine that the experts acclaimed it, and would then reveal the truth and make fools of them all. Whatever his first intentions may have been, the revelation never came. The money, it turned out, was too good.\nC  The technical difficulty was formidable. Oil paint takes decades to harden completely, and the usual way of checking the age of a picture was simple: a little alcohol rubbed on the surface will dissolve new paint but leave old paint untouched. Van Meegeren spent years searching for a way round this. He bought genuine seventeenth-century pictures of little value and scraped off the paint, which left him with an old canvas. He ground his own colours from the materials that Vermeer had used, including a costly blue made from the stone lapis lazuli. His great discovery was to mix these colours with a synthetic resin instead of oil. When the finished picture was baked in an oven for about two hours, its surface became as hard as that of a painting three centuries old. Finally, he rolled the canvas over a tube to produce a network of fine cracks, and rubbed black ink into them to imitate the dirt of three hundred years.\nD  His first major forgery, The Supper at Emmaus, was completed in 1937. Cleverly, he did not copy any existing picture. Scholars had long suspected that Vermeer, of whose work only about thirty-five examples survive, must have painted religious scenes early in his career which had since been lost, and van Meegeren supplied exactly what they were hoping to discover. The painting was shown to Abraham Bredius, then the most respected authority on Dutch art, who pronounced it not merely genuine but Vermeer's masterpiece. A museum in Rotterdam bought it for a sum equal to several million euros today, and crowds queued to admire it.\nE  More 'Vermeers' followed, and they made van Meegeren one of the richest men in the country. Yet the later pictures are far cruder than the first: the faces are heavy and the figures stiff. That they were accepted at all owed much to the war. Museums had hidden their real Vermeers in shelters for safety, so that no comparison could be made, and buyers competed in secrecy and in haste, anxious that such treasures should not be lost to the nation. It was one of these inferior works that Göring acquired in 1942, handing over 137 paintings from his own collection in exchange.\nF  Faced in 1945 with officials who refused to believe his confession, van Meegeren proposed a test: he would paint a new 'Vermeer' while guards looked on. Over the following months, in the presence of witnesses, he did so. A scientific commission led by the Belgian chemist Paul Coremans then examined the disputed pictures and detected the synthetic resin, a material that had not existed before the twentieth century. The charge of treason was dropped. In November 1947, van Meegeren was convicted of forgery and fraud, and was given a sentence of one year. He never served it, for he died of a heart attack at the end of the following month. By then, according to opinion polls, he had become one of the most popular men in the Netherlands: the trickster who had cheated Göring.\nG  The affair remains an uncomfortable one for the art world. To modern eyes, The Supper at Emmaus looks less like a Vermeer than like a painting of the 1930s — the faces, it has often been remarked, resemble those of the film stars of the period — and visitors wonder how anybody was deceived. The answer seems to be that every generation sees the past through its own taste, and that a forger who shares that taste is invisible to his contemporaries; only when fashion moves on does the forgery begin to show its age. If that is so, the lesson is a troubling one. The forgeries that hang undetected today are, by definition, the ones that still look right to us.\n\n────────\nHOW VAN MEEGEREN MADE A 'VERMEER'\nCâu 21–24. Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\n→ cheap pictures from the seventeenth century were bought and their paint removed, to obtain an old (21) ______\n→ colours were prepared by hand and combined with a man-made (22) ______ in place of oil\n→ the completed picture was heated in an (23) ______ to harden it\n→ the picture was rolled so that cracks appeared; these were filled with black (24) ______",
+     "cau": [
+      {
+       "id": "R21",
+       "kieu": "dien",
+       "dapAn": [
+        "canvas"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow van Meegeren made a 'Vermeer' — cheap pictures from the seventeenth century were bought and their paint removed, to obtain an old ___",
+       "giaiThich": "\"He bought genuine seventeenth-century pictures of little value and scraped off the paint, which left him with an old canvas.\" — \"cheap\" = \"of little value\"; \"their paint removed\" = \"scraped off the paint\" ⇒ canvas (vải toan)."
+      },
+      {
+       "id": "R22",
+       "kieu": "dien",
+       "dapAn": [
+        "resin"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow van Meegeren made a 'Vermeer' — colours were prepared by hand and combined with a man-made ___ in place of oil",
+       "giaiThich": "\"His great discovery was to mix these colours with a synthetic resin instead of oil.\" — \"man-made\" = \"synthetic\"; \"combined with\" = \"mix… with\"; \"in place of\" = \"instead of\" ⇒ resin (nhựa). Không điền \"synthetic\": ô trống đứng SAU \"man-made\" nên cần danh từ."
+      },
+      {
+       "id": "R23",
+       "kieu": "dien",
+       "dapAn": [
+        "oven"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow van Meegeren made a 'Vermeer' — the completed picture was heated in an ___ to harden it",
+       "giaiThich": "\"When the finished picture was baked in an oven for about two hours, its surface became as hard as that of a painting three centuries old.\" — \"heated\" = \"baked\"; \"the completed picture\" = \"the finished picture\" ⇒ oven. Mạo từ \"an\" trước ô trống báo từ bắt đầu bằng nguyên âm."
+      },
+      {
+       "id": "R24",
+       "kieu": "dien",
+       "dapAn": [
+        "ink"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow van Meegeren made a 'Vermeer' — the picture was rolled so that cracks appeared; these were filled with black ___",
+       "giaiThich": "\"he rolled the canvas over a tube to produce a network of fine cracks, and rubbed black ink into them\" — \"filled with\" = \"rubbed… into them\" ⇒ ink. Bẫy: \"dirt\" — mực dùng để GIẢ LÀM bụi bẩn 300 năm; thứ ông bôi vào là mực."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 25–26. Choose TWO letters, A–E.",
+     "doan": "READING PASSAGE 2\nTHE MAN WHO FOOLED THE EXPERTS\nHow a disappointed painter produced the most famous forgeries of the twentieth century\n\nA  In May 1945, a few weeks after the liberation of the Netherlands, two officers called at the Amsterdam home of a wealthy painter and art dealer named Han van Meegeren. They had been tracing the history of a picture found in the private collection of Hermann Göring, one of the most powerful men in Nazi Germany: Christ with the Adulteress, a previously unknown work by the seventeenth-century Dutch master Johannes Vermeer. The trail of sales led back to van Meegeren. Selling a national treasure to the enemy was treason, and treason could carry the death penalty. After several weeks in prison, van Meegeren produced an astonishing defence. The picture was not a national treasure at all, he declared. He had painted it himself.\nB  Van Meegeren had been born in 1889 and had trained as an architect before turning to painting. His early exhibitions sold well, but he worked in the manner of the old masters at a time when modern art was sweeping across Europe, and critics dismissed his pictures as skilful imitations with nothing original to say. He never forgave them. By his own account, his purpose in turning to forgery was not profit: he would paint a 'Vermeer' so fine that the experts acclaimed it, and would then reveal the truth and make fools of them all. Whatever his first intentions may have been, the revelation never came. The money, it turned out, was too good.\nC  The technical difficulty was formidable. Oil paint takes decades to harden completely, and the usual way of checking the age of a picture was simple: a little alcohol rubbed on the surface will dissolve new paint but leave old paint untouched. Van Meegeren spent years searching for a way round this. He bought genuine seventeenth-century pictures of little value and scraped off the paint, which left him with an old canvas. He ground his own colours from the materials that Vermeer had used, including a costly blue made from the stone lapis lazuli. His great discovery was to mix these colours with a synthetic resin instead of oil. When the finished picture was baked in an oven for about two hours, its surface became as hard as that of a painting three centuries old. Finally, he rolled the canvas over a tube to produce a network of fine cracks, and rubbed black ink into them to imitate the dirt of three hundred years.\nD  His first major forgery, The Supper at Emmaus, was completed in 1937. Cleverly, he did not copy any existing picture. Scholars had long suspected that Vermeer, of whose work only about thirty-five examples survive, must have painted religious scenes early in his career which had since been lost, and van Meegeren supplied exactly what they were hoping to discover. The painting was shown to Abraham Bredius, then the most respected authority on Dutch art, who pronounced it not merely genuine but Vermeer's masterpiece. A museum in Rotterdam bought it for a sum equal to several million euros today, and crowds queued to admire it.\nE  More 'Vermeers' followed, and they made van Meegeren one of the richest men in the country. Yet the later pictures are far cruder than the first: the faces are heavy and the figures stiff. That they were accepted at all owed much to the war. Museums had hidden their real Vermeers in shelters for safety, so that no comparison could be made, and buyers competed in secrecy and in haste, anxious that such treasures should not be lost to the nation. It was one of these inferior works that Göring acquired in 1942, handing over 137 paintings from his own collection in exchange.\nF  Faced in 1945 with officials who refused to believe his confession, van Meegeren proposed a test: he would paint a new 'Vermeer' while guards looked on. Over the following months, in the presence of witnesses, he did so. A scientific commission led by the Belgian chemist Paul Coremans then examined the disputed pictures and detected the synthetic resin, a material that had not existed before the twentieth century. The charge of treason was dropped. In November 1947, van Meegeren was convicted of forgery and fraud, and was given a sentence of one year. He never served it, for he died of a heart attack at the end of the following month. By then, according to opinion polls, he had become one of the most popular men in the Netherlands: the trickster who had cheated Göring.\nG  The affair remains an uncomfortable one for the art world. To modern eyes, The Supper at Emmaus looks less like a Vermeer than like a painting of the 1930s — the faces, it has often been remarked, resemble those of the film stars of the period — and visitors wonder how anybody was deceived. The answer seems to be that every generation sees the past through its own taste, and that a forger who shares that taste is invisible to his contemporaries; only when fashion moves on does the forgery begin to show its age. If that is so, the lesson is a troubling one. The forgeries that hang undetected today are, by definition, the ones that still look right to us.",
+     "cau": [
+      {
+       "id": "R25",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO of the following statements are true of The Supper at Emmaus?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "It was a copy of a painting by Vermeer that had been lost.",
+        "It was less skilfully painted than the forgeries that came after it.",
+        "It was highly praised by a leading specialist.",
+        "It was the picture that came into Göring's possession.",
+        "It showed the kind of subject that Vermeer was thought to have painted when young."
+       ],
+       "dapAn": 2,
+       "giaiThich": "(C) \"Abraham Bredius, then the most respected authority on Dutch art, who pronounced it not merely genuine but Vermeer's masterpiece\" — \"a leading specialist\" = \"the most respected authority\". (E) học giả cho rằng Vermeer hẳn đã vẽ \"religious scenes early in his career\" và ông cung cấp đúng thứ đó. Loại A: \"he did not copy any existing picture\"; loại B: tranh SAU mới thô hơn (\"the later pictures are far cruder than the first\"); loại D: Göring mua Christ with the Adulteress ⇒ C, E (thứ tự nào cũng được)."
+      },
+      {
+       "id": "R26",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO of the following statements are true of The Supper at Emmaus?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "It was a copy of a painting by Vermeer that had been lost.",
+        "It was less skilfully painted than the forgeries that came after it.",
+        "It was highly praised by a leading specialist.",
+        "It was the picture that came into Göring's possession.",
+        "It showed the kind of subject that Vermeer was thought to have painted when young."
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đáp án thứ hai của cặp 25–26: (E) \"Scholars had long suspected that Vermeer… must have painted religious scenes early in his career which had since been lost\" — \"when young\" = \"early in his career\"; \"was thought to have painted\" = \"had long suspected that… must have painted\". Bẫy A dùng lại đúng chữ \"lost\": tranh tôn giáo bị cho là THẤT LẠC, nhưng bức Emmaus không chép lại bức nào cả ⇒ C, E."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 27–32. Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+     "doan": "READING PASSAGE 3\nTHE FEAR OF FEWER\nIs a falling population the disaster that many now predict?\n\nFor most of the last two centuries, the fear attached to population was the fear of too many. In 1798, the English clergyman Thomas Malthus argued that human numbers would always tend to grow faster than the supply of food, so that hunger was the natural condition of mankind. In 1968, the American biologist Paul Ehrlich opened a best-selling book with the announcement that the battle to feed humanity had already been lost, and that hundreds of millions of people would starve during the following decade. Both men were mistaken, and for the same reason: each assumed that the trends of his own day would continue indefinitely. Food production outran population, and then — a development that neither had foreseen — families almost everywhere began to shrink.\nToday the anxiety runs in the opposite direction. Roughly two-thirds of the world's people now live in countries where the average woman has fewer than the 2.1 children that are needed to keep a population stable in the long run. In South Korea, the figure has fallen below one. The United Nations expects the number of human beings to reach a peak of a little over ten billion in the 2080s and then to begin, slowly, to decline. Newspapers that once warned of a 'population bomb' now write of a 'demographic winter', and governments from Seoul to Budapest offer couples money to have children.\nIt would be foolish to dismiss these worries, but I believe that they deserve the same scepticism that the old ones turned out to merit. The central argument concerns what economists call the dependency ratio: as births fall and lives lengthen, a shrinking band of workers must support a growing number of pensioners. Stated like that, the arithmetic seems inescapable. Yet the calculation rests on a definition, not on a fact of nature. It counts everyone over sixty-five as dependent and everyone between fifteen and sixty-four as productive, as though a threshold chosen for the pension schemes of an earlier age, when few people lived long enough to collect anything, described the capacities of people now. Nor does the usual figure record what has been saved: a society with few children spends less on schools, and frees parents, above all mothers, for paid work.\nA second argument holds that ageing societies must lose their capacity for invention, since new ideas are supposed to come from the young. The evidence here is thinner than is generally supposed. It is true that mathematicians and poets often do their finest work early; but in fields that depend on accumulated experience — medicine, law, engineering, the management of large organisations — performance peaks much later. What matters for a country's prosperity is in any case not the number of its workers but what each of them produces, and nothing in the record suggests that productivity must fall when the workforce does. Japan, whose working-age population has been shrinking since the 1990s, is routinely held up as a warning. Measured by output per person of working age, however, its economy has grown about as fast as those of other rich countries over the same period. The country looks stagnant only if one insists on counting the total.\nNone of this means that decline is free of cost. Adjustment is hardest where the fall is steepest: a fertility rate of 1.7 presents a manageable problem and a rate below one a severe one, and it is misleading to discuss the two under the same heading. Rural regions empty first, leaving the old behind in villages that can no longer support a shop or a doctor. And pension systems designed on the assumption of perpetual growth will have to be redesigned, which no electorate enjoys. These are real difficulties. They are, however, difficulties of organisation rather than of survival, and they arrive slowly enough to be planned for — which is more than could be said of the famines that Malthus predicted.\nWhat I find most questionable is the conviction that governments can, or should, reverse the trend. The record of policies intended to raise the birth rate is poor. Generous payments tend to change the timing of births rather than their number: couples have the child that they already intended to have a little sooner, and the statistics show a brief rise followed by a fall. This should not surprise us. Fertility has fallen wherever women have gained an education and a real choice about the shape of their lives, and it is hard to regard that as a problem awaiting a cure. A policy that helps people to have the children they say they want — by making housing and childcare affordable, for instance — can be defended on its own terms. A policy that treats the birth rate as a target to be met treats citizens as a means to an end.\nThe deeper error, it seems to me, is the one that Malthus and Ehrlich made: mistaking a projection for a prophecy. A forecast for the year 2100 is a statement about the decisions of people who have not yet been born, made on the assumption that they will behave as we do. Demographers themselves are the first to say so; it is their readers who forget. A smaller population will bring problems that we can already name and others that we cannot. But a species that has spent two hundred years being wrong about its own numbers might, by now, have learned to hold its predictions lightly.",
+     "cau": [
+      {
+       "id": "R27",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nMalthus and Ehrlich went wrong in the same way.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"Both men were mistaken, and for the same reason: each assumed that the trends of his own day would continue indefinitely.\" — \"went wrong in the same way\" = \"mistaken… for the same reason\" ⇒ YES. Đoạn cuối nhắc lại: \"the one that Malthus and Ehrlich made\"."
+      },
+      {
+       "id": "R28",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nEhrlich's book attracted more readers than any earlier work on population.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ gọi sách của Ehrlich là \"a best-selling book\" — bán chạy, nhưng KHÔNG so với bất kỳ cuốn nào trước đó (kể cả tiểu luận của Malthus) ⇒ NOT GIVEN. Bẫy so sánh ngầm: \"best-selling\" không có nghĩa \"bán chạy NHẤT từ trước tới nay trong đề tài này\"."
+      },
+      {
+       "id": "R29",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe dependency ratio reflects a natural feature of human ageing.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"Yet the calculation rests on a definition, not on a fact of nature.\" — tác giả nói tỉ lệ phụ thuộc dựa trên một ĐỊNH NGHĨA (ngưỡng 65 tuổi do con người đặt), KHÔNG phải một sự thật tự nhiên ⇒ trái với \"reflects a natural feature of human ageing\" ⇒ NO."
+      },
+      {
+       "id": "R30",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nJapan's economic record has been misjudged because of the measure that is normally used.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Nhật thường bị nêu làm lời cảnh báo; nhưng \"Measured by output per person of working age… its economy has grown about as fast as those of other rich countries… The country looks stagnant only if one insists on counting the total.\" — đổi thước đo thì kết luận đổi ⇒ thành tích bị đánh giá sai vì thước đo thường dùng (tổng sản lượng) ⇒ YES. Ý ẩn: không có chữ \"misjudged\" hay \"measure\" trong bài."
+      },
+      {
+       "id": "R31",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe countryside will feel the effects of population decline later than the cities.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"Rural regions empty first, leaving the old behind in villages…\" — nông thôn vắng người TRƯỚC, tức chịu tác động SỚM hơn, trái với \"later than the cities\" ⇒ NO. Bài không dùng chữ \"cities\" — nhưng \"first\" đủ để phủ định \"later\"."
+      },
+      {
+       "id": "R32",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nPayments to parents have produced better results in Europe than in Asia.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Tác giả nói chung rằng thành tích của chính sách khuyến sinh \"is poor\" và tiền trợ cấp chỉ đổi THỜI ĐIỂM sinh. Seoul và Budapest được nhắc ở đoạn 2 như hai nơi trả tiền cho các cặp đôi, nhưng KHÔNG có so sánh kết quả giữa châu Âu và châu Á ⇒ NOT GIVEN. Bẫy: hai địa danh thuộc hai châu lục dễ gợi ra một phép so sánh không hề có trong bài."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 33–36. Choose the correct letter, A, B, C or D.",
+     "doan": "READING PASSAGE 3\nTHE FEAR OF FEWER\nIs a falling population the disaster that many now predict?\n\nFor most of the last two centuries, the fear attached to population was the fear of too many. In 1798, the English clergyman Thomas Malthus argued that human numbers would always tend to grow faster than the supply of food, so that hunger was the natural condition of mankind. In 1968, the American biologist Paul Ehrlich opened a best-selling book with the announcement that the battle to feed humanity had already been lost, and that hundreds of millions of people would starve during the following decade. Both men were mistaken, and for the same reason: each assumed that the trends of his own day would continue indefinitely. Food production outran population, and then — a development that neither had foreseen — families almost everywhere began to shrink.\nToday the anxiety runs in the opposite direction. Roughly two-thirds of the world's people now live in countries where the average woman has fewer than the 2.1 children that are needed to keep a population stable in the long run. In South Korea, the figure has fallen below one. The United Nations expects the number of human beings to reach a peak of a little over ten billion in the 2080s and then to begin, slowly, to decline. Newspapers that once warned of a 'population bomb' now write of a 'demographic winter', and governments from Seoul to Budapest offer couples money to have children.\nIt would be foolish to dismiss these worries, but I believe that they deserve the same scepticism that the old ones turned out to merit. The central argument concerns what economists call the dependency ratio: as births fall and lives lengthen, a shrinking band of workers must support a growing number of pensioners. Stated like that, the arithmetic seems inescapable. Yet the calculation rests on a definition, not on a fact of nature. It counts everyone over sixty-five as dependent and everyone between fifteen and sixty-four as productive, as though a threshold chosen for the pension schemes of an earlier age, when few people lived long enough to collect anything, described the capacities of people now. Nor does the usual figure record what has been saved: a society with few children spends less on schools, and frees parents, above all mothers, for paid work.\nA second argument holds that ageing societies must lose their capacity for invention, since new ideas are supposed to come from the young. The evidence here is thinner than is generally supposed. It is true that mathematicians and poets often do their finest work early; but in fields that depend on accumulated experience — medicine, law, engineering, the management of large organisations — performance peaks much later. What matters for a country's prosperity is in any case not the number of its workers but what each of them produces, and nothing in the record suggests that productivity must fall when the workforce does. Japan, whose working-age population has been shrinking since the 1990s, is routinely held up as a warning. Measured by output per person of working age, however, its economy has grown about as fast as those of other rich countries over the same period. The country looks stagnant only if one insists on counting the total.\nNone of this means that decline is free of cost. Adjustment is hardest where the fall is steepest: a fertility rate of 1.7 presents a manageable problem and a rate below one a severe one, and it is misleading to discuss the two under the same heading. Rural regions empty first, leaving the old behind in villages that can no longer support a shop or a doctor. And pension systems designed on the assumption of perpetual growth will have to be redesigned, which no electorate enjoys. These are real difficulties. They are, however, difficulties of organisation rather than of survival, and they arrive slowly enough to be planned for — which is more than could be said of the famines that Malthus predicted.\nWhat I find most questionable is the conviction that governments can, or should, reverse the trend. The record of policies intended to raise the birth rate is poor. Generous payments tend to change the timing of births rather than their number: couples have the child that they already intended to have a little sooner, and the statistics show a brief rise followed by a fall. This should not surprise us. Fertility has fallen wherever women have gained an education and a real choice about the shape of their lives, and it is hard to regard that as a problem awaiting a cure. A policy that helps people to have the children they say they want — by making housing and childcare affordable, for instance — can be defended on its own terms. A policy that treats the birth rate as a target to be met treats citizens as a means to an end.\nThe deeper error, it seems to me, is the one that Malthus and Ehrlich made: mistaking a projection for a prophecy. A forecast for the year 2100 is a statement about the decisions of people who have not yet been born, made on the assumption that they will behave as we do. Demographers themselves are the first to say so; it is their readers who forget. A smaller population will bring problems that we can already name and others that we cannot. But a species that has spent two hundred years being wrong about its own numbers might, by now, have learned to hold its predictions lightly.",
+     "cau": [
+      {
+       "id": "R33",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat is the writer's main point about Malthus and Ehrlich in the first paragraph?",
+       "luaChon": [
+        "They exaggerated the danger in order to attract attention.",
+        "They took it for granted that existing patterns would last.",
+        "They refused to accept evidence that families were becoming smaller.",
+        "They underestimated how quickly hunger would spread."
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"each assumed that the trends of his own day would continue indefinitely\" — \"took it for granted\" = \"assumed\"; \"existing patterns would last\" = \"the trends of his own day would continue\" ⇒ B. A: bài không nói họ cố ý phóng đại; C: gia đình thu nhỏ là điều \"neither had foreseen\" (không lường trước), không phải có bằng chứng mà từ chối; D: ngược — họ đánh giá QUÁ CAO nạn đói."
+      },
+      {
+       "id": "R34",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat does the writer suggest about the age of sixty-five?",
+       "luaChon": [
+        "It is the point at which most people's abilities begin to fail.",
+        "It differs considerably from one country to another.",
+        "It ought to be removed from official statistics altogether.",
+        "It was fixed in circumstances that no longer apply."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"as though a threshold chosen for the pension schemes of an earlier age, when few people lived long enough to collect anything, described the capacities of people now\" — ngưỡng 65 được chọn cho một thời KHÁC (ít ai sống tới lúc lĩnh lương hưu), nay không còn đúng ⇒ D. A ngược ý tác giả; B không được nhắc; C quá mạnh — tác giả phê phán cách dùng ngưỡng, không đòi bỏ khỏi thống kê."
+      },
+      {
+       "id": "R35",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nThe writer compares fertility rates of 1.7 and below one in order to show that",
+       "luaChon": [
+        "situations of very different seriousness are wrongly treated as one.",
+        "forecasts of population are rarely accurate.",
+        "most countries have nothing to be concerned about.",
+        "numbers are falling most rapidly in rural areas."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"a fertility rate of 1.7 presents a manageable problem and a rate below one a severe one, and it is misleading to discuss the two under the same heading\" — hai tình huống nặng nhẹ rất khác nhau bị gộp chung (\"under the same heading\" = \"treated as one\"; \"misleading\" = \"wrongly\") ⇒ A. C nói quá: 1,7 \"manageable\" chứ không phải \"nothing to be concerned about\", và không phải \"most countries\"; D: nông thôn ở câu SAU, là ý khác."
+      },
+      {
+       "id": "R36",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat is the writer's attitude to policies designed to raise the birth rate?",
+       "luaChon": [
+        "They would succeed if governments continued them for longer.",
+        "They are necessary because pension systems cannot be changed.",
+        "They are acceptable only when the aim is to support what people themselves want.",
+        "They have worked well in a small number of wealthy countries."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Tác giả phân biệt hai loại chính sách: giúp người dân có số con họ MUỐN (nhà ở, giữ trẻ vừa túi tiền) \"can be defended on its own terms\"; còn coi tỉ suất sinh là chỉ tiêu thì \"treats citizens as a means to an end\" ⇒ chỉ chấp nhận được khi nhằm hỗ trợ mong muốn của chính người dân ⇒ C. A, D trái với \"The record… is poor\"; B: tác giả nói hệ thống lương hưu SẼ phải thiết kế lại."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 37–40. Complete each sentence with the correct ending, A–F, below.",
+     "doan": "READING PASSAGE 3\nTHE FEAR OF FEWER\nIs a falling population the disaster that many now predict?\n\nFor most of the last two centuries, the fear attached to population was the fear of too many. In 1798, the English clergyman Thomas Malthus argued that human numbers would always tend to grow faster than the supply of food, so that hunger was the natural condition of mankind. In 1968, the American biologist Paul Ehrlich opened a best-selling book with the announcement that the battle to feed humanity had already been lost, and that hundreds of millions of people would starve during the following decade. Both men were mistaken, and for the same reason: each assumed that the trends of his own day would continue indefinitely. Food production outran population, and then — a development that neither had foreseen — families almost everywhere began to shrink.\nToday the anxiety runs in the opposite direction. Roughly two-thirds of the world's people now live in countries where the average woman has fewer than the 2.1 children that are needed to keep a population stable in the long run. In South Korea, the figure has fallen below one. The United Nations expects the number of human beings to reach a peak of a little over ten billion in the 2080s and then to begin, slowly, to decline. Newspapers that once warned of a 'population bomb' now write of a 'demographic winter', and governments from Seoul to Budapest offer couples money to have children.\nIt would be foolish to dismiss these worries, but I believe that they deserve the same scepticism that the old ones turned out to merit. The central argument concerns what economists call the dependency ratio: as births fall and lives lengthen, a shrinking band of workers must support a growing number of pensioners. Stated like that, the arithmetic seems inescapable. Yet the calculation rests on a definition, not on a fact of nature. It counts everyone over sixty-five as dependent and everyone between fifteen and sixty-four as productive, as though a threshold chosen for the pension schemes of an earlier age, when few people lived long enough to collect anything, described the capacities of people now. Nor does the usual figure record what has been saved: a society with few children spends less on schools, and frees parents, above all mothers, for paid work.\nA second argument holds that ageing societies must lose their capacity for invention, since new ideas are supposed to come from the young. The evidence here is thinner than is generally supposed. It is true that mathematicians and poets often do their finest work early; but in fields that depend on accumulated experience — medicine, law, engineering, the management of large organisations — performance peaks much later. What matters for a country's prosperity is in any case not the number of its workers but what each of them produces, and nothing in the record suggests that productivity must fall when the workforce does. Japan, whose working-age population has been shrinking since the 1990s, is routinely held up as a warning. Measured by output per person of working age, however, its economy has grown about as fast as those of other rich countries over the same period. The country looks stagnant only if one insists on counting the total.\nNone of this means that decline is free of cost. Adjustment is hardest where the fall is steepest: a fertility rate of 1.7 presents a manageable problem and a rate below one a severe one, and it is misleading to discuss the two under the same heading. Rural regions empty first, leaving the old behind in villages that can no longer support a shop or a doctor. And pension systems designed on the assumption of perpetual growth will have to be redesigned, which no electorate enjoys. These are real difficulties. They are, however, difficulties of organisation rather than of survival, and they arrive slowly enough to be planned for — which is more than could be said of the famines that Malthus predicted.\nWhat I find most questionable is the conviction that governments can, or should, reverse the trend. The record of policies intended to raise the birth rate is poor. Generous payments tend to change the timing of births rather than their number: couples have the child that they already intended to have a little sooner, and the statistics show a brief rise followed by a fall. This should not surprise us. Fertility has fallen wherever women have gained an education and a real choice about the shape of their lives, and it is hard to regard that as a problem awaiting a cure. A policy that helps people to have the children they say they want — by making housing and childcare affordable, for instance — can be defended on its own terms. A policy that treats the birth rate as a target to be met treats citizens as a means to an end.\nThe deeper error, it seems to me, is the one that Malthus and Ehrlich made: mistaking a projection for a prophecy. A forecast for the year 2100 is a statement about the decisions of people who have not yet been born, made on the assumption that they will behave as we do. Demographers themselves are the first to say so; it is their readers who forget. A smaller population will bring problems that we can already name and others that we cannot. But a species that has spent two hundred years being wrong about its own numbers might, by now, have learned to hold its predictions lightly.",
+     "cau": [
+      {
+       "id": "R37",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nThe usual calculation of the dependency ratio",
+       "luaChon": [
+        "A. mainly affect the moment at which children are born.",
+        "B. tends to be done best relatively late in life.",
+        "C. have been abandoned by most of the governments that tried them.",
+        "D. depends on choices that will be made by future generations.",
+        "E. leaves out the money that is saved when there are fewer children.",
+        "F. should be left for individual families to decide."
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"Nor does the usual figure record what has been saved: a society with few children spends less on schools\" — \"leaves out\" = \"Nor does… record\"; \"the money that is saved when there are fewer children\" = \"what has been saved… spends less on schools\" ⇒ E."
+      },
+      {
+       "id": "R38",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nWork that relies on long experience",
+       "luaChon": [
+        "A. mainly affect the moment at which children are born.",
+        "B. tends to be done best relatively late in life.",
+        "C. have been abandoned by most of the governments that tried them.",
+        "D. depends on choices that will be made by future generations.",
+        "E. leaves out the money that is saved when there are fewer children.",
+        "F. should be left for individual families to decide."
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"in fields that depend on accumulated experience — medicine, law, engineering… — performance peaks much later\" — \"relies on long experience\" = \"depend on accumulated experience\"; \"done best relatively late in life\" = \"performance peaks much later\" ⇒ B. Bẫy: nhà toán học và nhà thơ làm việc hay nhất khi TRẺ — nhưng đó là nhóm đối lập."
+      },
+      {
+       "id": "R39",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nSums of money offered to parents",
+       "luaChon": [
+        "A. mainly affect the moment at which children are born.",
+        "B. tends to be done best relatively late in life.",
+        "C. have been abandoned by most of the governments that tried them.",
+        "D. depends on choices that will be made by future generations.",
+        "E. leaves out the money that is saved when there are fewer children.",
+        "F. should be left for individual families to decide."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"Generous payments tend to change the timing of births rather than their number\" — \"the moment at which children are born\" = \"the timing of births\" ⇒ A. Về ngữ pháp, chủ ngữ số nhiều \"Sums of money\" chỉ hợp với A hoặc C (\"affect\" / \"have been\"); C sai vì bài không nói các chính phủ đã BỎ chính sách — Seoul và Budapest vẫn đang trả tiền."
+      },
+      {
+       "id": "R40",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA long-range population forecast",
+       "luaChon": [
+        "A. mainly affect the moment at which children are born.",
+        "B. tends to be done best relatively late in life.",
+        "C. have been abandoned by most of the governments that tried them.",
+        "D. depends on choices that will be made by future generations.",
+        "E. leaves out the money that is saved when there are fewer children.",
+        "F. should be left for individual families to decide."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"A forecast for the year 2100 is a statement about the decisions of people who have not yet been born\" — \"long-range forecast\" = \"forecast for the year 2100\"; \"choices… by future generations\" = \"decisions of people who have not yet been born\" ⇒ D. Bẫy F (\"should be left for individual families to decide\") nghe hợp với giọng bài, nhưng đó là điều nên để gia đình quyết định — số con — chứ không phải một bản DỰ BÁO."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

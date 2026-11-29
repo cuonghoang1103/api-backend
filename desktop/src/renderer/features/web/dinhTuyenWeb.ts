@@ -43,6 +43,16 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/language', nap: () => import('@/app/language/page') },
   // TĨNH trước ĐỘNG — xem cảnh báo ở đầu tệp.
   { mau: '/language/notebook', nap: () => import('@/app/language/notebook/page') },
+  // Trang chủ app CT Language (`/language/app/**`, 17/11/2026) — khung là server component async của Next ⇒ app không vẽ
+  // được, mở trên trình duyệt. PHẢI đứng trước `/language/:code` (không thì "app" bị đọc thành mã ngôn ngữ).
+  { mau: '/language/app', nap: () => import('./TrangChiTrenWeb') },
+  { mau: '/language/app/cap-nhat', nap: () => import('./TrangChiTrenWeb') },
+  { mau: '/language/app/cong-dong', nap: () => import('./TrangChiTrenWeb') },
+  { mau: '/language/app/gioi-thieu', nap: () => import('./TrangChiTrenWeb') },
+  { mau: '/language/app/huong-dan', nap: () => import('./TrangChiTrenWeb') },
+  { mau: '/language/app/pro', nap: () => import('./TrangChiTrenWeb') },
+  { mau: '/language/app/tinh-nang', nap: () => import('./TrangChiTrenWeb') },
+  { mau: '/language/app/tro-giup', nap: () => import('./TrangChiTrenWeb') },
   { mau: '/language/:code', nap: () => import('@/app/language/[code]/page') },
   { mau: '/language/:code/alphabet', nap: () => import('@/app/language/[code]/alphabet/page') },
   { mau: '/language/:code/alphabet/practice', nap: () => import('@/app/language/[code]/alphabet/practice/page') },
@@ -73,12 +83,18 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/language/:code/so-chuyen-nganh/:ma', nap: () => import('@/app/language/[code]/so-chuyen-nganh/[ma]/page') },
   // Nhận xét học tập tuần của CuongMini (24/11/2026) — số liệu thật + 3 điểm yếu + kế hoạch tuần sau (tiếng Anh).
   { mau: '/language/:code/nhan-xet-tuan', nap: () => import('@/app/language/[code]/nhan-xet-tuan/page') },
+  // Trò chơi học ngoại ngữ (29/11/2026, nguyên mẫu): Gấu Câu Chữ · Gấu Tai Thính.
+  { mau: '/language/:code/tro-choi', nap: () => import('@/app/language/[code]/tro-choi/page') },
+  { mau: '/language/:code/tro-choi/cau-chu', nap: () => import('@/app/language/[code]/tro-choi/cau-chu/page') },
+  { mau: '/language/:code/tro-choi/tai-thinh', nap: () => import('@/app/language/[code]/tro-choi/tai-thinh/page') },
   // Khoá học kiểu sách (28/09/2026): IELTS 4 kỹ năng và tiếng Nhật できる日本語 —
   // cùng bộ khung components/sach-hoc, tải nội dung từng buổi theo import().
   { mau: '/language/:code/ielts', nap: () => import('@/app/language/[code]/ielts/page') },
   { mau: '/language/:code/ielts/phong-thi', nap: () => import('@/app/language/[code]/ielts/phong-thi/page') },
   { mau: '/language/:code/ielts/luyen-them', nap: () => import('@/app/language/[code]/ielts/luyen-them/page') },
   { mau: '/language/:code/ielts/thi-may', nap: () => import('@/app/language/[code]/ielts/thi-may/page') },
+  // Phòng thi Speaking với giám khảo AI (29/11/2026 — web dẫn vào đây ở 9 chỗ, thiếu tuyến ⇒ "Không tìm thấy").
+  { mau: '/language/:code/ielts/thi-may/noi', nap: () => import('@/app/language/[code]/ielts/thi-may/noi/page') },
   { mau: '/language/:code/ielts/the-tu', nap: () => import('@/app/language/[code]/ielts/the-tu/page') },
   { mau: '/language/:code/ielts/so-loi', nap: () => import('@/app/language/[code]/ielts/so-loi/page') },
   // IELTS Tập 2 (12/11/2026) — khoá riêng cùng bộ khung sach-hoc (stage sach2).
@@ -95,6 +111,7 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/ielts/luyen-them', nap: () => import('@/app/language/[code]/ielts/luyen-them/page'), thamSoCo: { code: 'en' } },
   // Đợt 1 nâng cấp IELTS (07/10/2026): phòng thi máy tính, flashcard SRS, sổ lỗi.
   { mau: '/ielts/thi-may', nap: () => import('@/app/language/[code]/ielts/thi-may/page'), thamSoCo: { code: 'en' } },
+  { mau: '/ielts/thi-may/noi', nap: () => import('@/app/language/[code]/ielts/thi-may/noi/page'), thamSoCo: { code: 'en' } },
   { mau: '/ielts/the-tu', nap: () => import('@/app/language/[code]/ielts/the-tu/page'), thamSoCo: { code: 'en' } },
   { mau: '/ielts/so-loi', nap: () => import('@/app/language/[code]/ielts/so-loi/page'), thamSoCo: { code: 'en' } },
   { mau: '/ielts/tap-2', nap: () => import('@/app/language/[code]/ielts/tap-2/page'), thamSoCo: { code: 'en' } },

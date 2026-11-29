@@ -5,16 +5,20 @@
  * Ra content/ctlanguage/cau-nen/{en,ja}.json — tuyến GET /api/v1/ctlanguage/cau-nen đọc thẳng (không DB).
  * Kiểm (hỏng ⇒ thoát 1): id duy nhất · mỗi câu có cau + vi · `vi` không trùng trong một đơn vị · ≥ 4 câu/đơn vị ·
  * `manh` ghép lại = câu bỏ ruby + khoảng trắng.
- *   npx tsx scripts/xuat-cau-nen.mts
+ *   npx tsx scripts/xuat-cau-nen.mts          # ghi content/ctlanguage/cau-nen/{en,ja}.json
+ *   npx tsx scripts/xuat-cau-nen.mts --kiem   # KHÔNG ghi: bản trong content/ lệch nguồn web ⇒ thoát 1
+ * 29/11/2026: chạy TỰ ĐỘNG lúc dựng ảnh backend (Dockerfile.backend, trước `npm run build`) ⇒ app không còn lệch web vì
+ * quên chạy tay. `phienBan` chỉ đổi khi NỘI DUNG đổi (giữ ngày cũ nếu dữ liệu y hệt) — app không phải tải lại vô cớ.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const GOC = path.resolve(import.meta.dirname, '..');
 const LANG = path.join(GOC, 'frontend/src/app/language/[code]');
 const RA = path.join(GOC, 'content/ctlanguage/cau-nen');
 const PHIEN_BAN = new Date().toISOString().slice(0, 10);
+const KIEM = process.argv.includes('--kiem');
 
 type Cau = { id: string; cau: string; vi: string; doc?: string; ro?: string; khung?: string; dapAnKhac?: string[]; goiY?: string[]; manh?: string[]; ghiChu?: string };
 type Khung = { ma: string; mau: string; vi?: string; giaiThich?: string; viDu?: string[] };
@@ -162,11 +166,29 @@ function kiem(nn: string, ds: DonVi[]): string[] {
   return loi;
 }
 
-mkdirSync(RA, { recursive: true });
 const en = await xuatEn(); const ja = await xuatJa();
 const loi = [...(en ? kiem('en', en) : []), ...kiem('ja', ja)];
-if (en) writeFileSync(path.join(RA, 'en.json'), JSON.stringify({ nn: 'en', ten: '1000 câu nền', moTa: '30 ngày nói được câu tiếng Anh từ số 0 — dịch 2 chiều, nghe, nói, viết tay', kieu: 'ngay', mucTieuNgay: 34, phienBan: PHIEN_BAN, donVi: en }) + '\n');
-writeFileSync(path.join(RA, 'ja.json'), JSON.stringify({ nn: 'ja', ten: 'Luyện câu Dekiru Bài 1–10', moTa: 'JPD113 (Bài 1–3) + JPD123 (Bài 4–7) — dịch 2 chiều, nghe – chép, viết tay', kieu: 'bai', mucTieuNgay: 20, phienBan: PHIEN_BAN, donVi: ja }) + '\n');
+/** Nội dung tệp; `phienBan` giữ ngày của bản đang có khi phần còn lại y hệt. */
+function noiDung(tep: string, goi: Record<string, unknown>): string {
+  const moi = { ...goi, phienBan: PHIEN_BAN };
+  try {
+    const cu = JSON.parse(readFileSync(tep, 'utf8')) as Record<string, unknown>;
+    if (typeof cu.phienBan === 'string' && JSON.stringify({ ...cu, phienBan: PHIEN_BAN }) === JSON.stringify(moi)) moi.phienBan = cu.phienBan;
+  } catch { /* chưa có tệp */ }
+  return JSON.stringify(moi) + '\n';
+}
+const raTep: [string, string][] = [];
+if (en) raTep.push([path.join(RA, 'en.json'), noiDung(path.join(RA, 'en.json'), { nn: 'en', ten: '1000 câu nền', moTa: '30 ngày nói được câu tiếng Anh từ số 0 — dịch 2 chiều, nghe, nói, viết tay', kieu: 'ngay', mucTieuNgay: 34, phienBan: '', donVi: en })]);
+raTep.push([path.join(RA, 'ja.json'), noiDung(path.join(RA, 'ja.json'), { nn: 'ja', ten: 'Luyện câu Dekiru Bài 1–10', moTa: 'JPD113 (Bài 1–3) + JPD123 (Bài 4–7) — dịch 2 chiều, nghe – chép, viết tay', kieu: 'bai', mucTieuNgay: 20, phienBan: '', donVi: ja })]);
+if (KIEM) {
+  const lech = raTep.filter(([tep, nd]) => !existsSync(tep) || readFileSync(tep, 'utf8') !== nd).map(([tep]) => path.relative(GOC, tep));
+  if (lech.length) { console.error(`✗ câu nền của app lệch nguồn web (${lech.join(', ')}) — chạy: npx tsx scripts/xuat-cau-nen.mts`); process.exitCode = 1; }
+  else console.log('✓ câu nền của app khớp nguồn web');
+} else if (!loi.length) {
+  // Dữ liệu lỗi ⇒ KHÔNG ghi (giữ bản đang có — đã qua kiểm), thoát 1 ở cuối.
+  mkdirSync(RA, { recursive: true });
+  for (const [tep, nd] of raTep) writeFileSync(tep, nd);
+}
 const dem = (ds: DonVi[]) => { const t = ds.flatMap((d) => d.tu ?? []); return `${t.length} từ (${t.filter((x) => x.anh).length} có ảnh, ${t.filter((x) => x.anh?.startsWith('ai-')).length} ảnh AI)`; };
 console.log(`en: ${en ? `${en.length} ngày · ${en.reduce((a, d) => a + d.cau.length, 0)} câu · ${dem(en)}` : 'chưa có dữ liệu'} · ja: ${ja.length} bài · ${ja.reduce((a, d) => a + d.cau.length, 0)} câu · ${dem(ja)}`);
 if (loi.length) { console.error(`✗ ${loi.length} lỗi:\n` + loi.slice(0, 30).join('\n')); process.exit(1); }

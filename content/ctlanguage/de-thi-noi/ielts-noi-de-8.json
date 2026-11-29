@@ -1,0 +1,171 @@
+{
+ "id": "ielts-noi-de-8",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS-NOI",
+ "ten": "IELTS Speaking · Đề 7",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 6.5). Part 1: books · time management · Part 2: a rule you had to follow at school or at work · Part 3: rules for children, rules in society",
+ "phut": 13,
+ "diemDat": 60,
+ "diemToiDa": 90,
+ "nguon": "noi-de7",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Part 1 · Introduction & interview",
+   "moTa": "Câu hỏi ngắn về bản thân, 4–5 phút",
+   "giayToiDa": 300
+  },
+  {
+   "id": "p2",
+   "ten": "Part 2 · Long turn",
+   "moTa": "Thẻ đề: 1 phút chuẩn bị, nói 1–2 phút",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p3",
+   "ten": "Part 3 · Discussion",
+   "moTa": "Thảo luận sâu hơn về chủ đề Part 2, 4–5 phút",
+   "giayToiDa": 300
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "Good afternoon. My name is CuongMini, and I will be your examiner today. Can you tell me your full name, please?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Thank you. Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about books. What kinds of books do you enjoy reading?",
+   "hoi": "What kinds of books do you enjoy reading?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you prefer reading on paper or on a screen?",
+   "hoi": "Do you prefer reading on paper or on a screen?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Is there a book that you would like to read again?",
+   "hoi": "Is there a book that you would like to read again?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Now let's talk about time management. How do you plan your time when you have a lot to do?",
+   "hoi": "How do you plan your time when you have a lot to do?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Are you ever late for things?",
+   "hoi": "Are you ever late for things?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "What do you tend to waste time on?",
+   "hoi": "What do you tend to waste time on?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "giayChuanBi": 60,
+   "giayNoi": 0,
+   "the": {
+    "de": "Describe a rule that you had to follow at school or at work.",
+    "goiY": [
+     "what the rule was",
+     "who made it",
+     "how people reacted to it",
+     "and explain whether you think it was a good rule."
+    ]
+   },
+   "loi": "Thank you. Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic. Describe a rule that you had to follow at school or at work."
+  },
+  {
+   "phan": "p2",
+   "kieu": "noiDai",
+   "giayNoi": 120,
+   "hoi": "Describe a rule that you had to follow at school or at work. You should say: — what the rule was — who made it — how people reacted to it and explain whether you think it was a good rule.",
+   "the": {
+    "de": "Describe a rule that you had to follow at school or at work.",
+    "goiY": [
+     "what the rule was",
+     "who made it",
+     "how people reacted to it",
+     "and explain whether you think it was a good rule."
+    ]
+   },
+   "loi": "All right? Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up. Can you start speaking now, please?"
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Thank you. Do you still follow that rule today?",
+   "hoi": "Do you still follow that rule today?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Did anyone ever break it?",
+   "hoi": "Did anyone ever break it?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "We've been talking about the topic on your card, and I'd like to discuss with you one or two more general questions related to this. Let's consider first of all rules for children and teenagers. What kinds of rules do parents in your country usually set for their children?",
+   "hoi": "What kinds of rules do parents in your country usually set for their children?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Why do some teenagers break rules even when they understand the reasons for them?",
+   "hoi": "Why do some teenagers break rules even when they understand the reasons for them?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "To what extent should children be involved in making the rules they have to follow?",
+   "hoi": "To what extent should children be involved in making the rules they have to follow?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Let's move on to rules in society. Do you think there are more rules in everyday life now than there were in the past?",
+   "hoi": "Do you think there are more rules in everyday life now than there were in the past?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "How do you think the rules about using technology will change in the future?",
+   "hoi": "How do you think the rules about using technology will change in the future?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "Thank you very much. That is the end of the speaking test."
+  }
+ ],
+ "thuTu": 7
+}

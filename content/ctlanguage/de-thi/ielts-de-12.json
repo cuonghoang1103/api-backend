@@ -1,0 +1,1733 @@
+{
+ "id": "ielts-de-12",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS",
+ "ten": "IELTS Academic · Đề 11",
+ "thuTu": 11,
+ "moTa": "Listening + Reading đủ 80 câu, band 8.0. Nghe: Changing a ferry booking from a noisy café (Australian + Irish) · Welcome talk at a reopened lido & site plan… Đọc: The economy in a water tank (a hydraulic model of the national economy)…",
+ "diemDat": 46,
+ "xepHang": true,
+ "phan": [
+  {
+   "id": "nghe",
+   "ten": "Listening",
+   "kyNang": "nghe",
+   "phut": 30,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     32,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     26,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     18,
+     5.5
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Part 1 — Câu 1–10. Lachlan (giọng Úc) gọi hãng phà Skerry Line từ một quán cà phê ở bến cảng — máy pha cà phê và loa thông báo làm anh phải hỏi lại; nhân viên Aoife nói giọng Ireland (\"You're grand\" = không sao; \"the half one\" = 13 giờ 30; \"I've cabins free\" = tôi còn cabin). Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "SKERRY LINE FERRIES — BOOKING AMENDMENT\nCâu 1–5. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBooking reference: (1) ______\nLead passenger: Lachlan (2) ______\nRoute: Dunmarrow to St Brennan's\nPassengers: (3) ______ adults\nVehicle: hired campervan — length with bike rack (4) ______ metres; height 2.8 metres\nAccommodation on board: a (5) ______\n\nALTERNATIVE SAILINGS\nCâu 6–10. Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSailing: Tuesday 9 June, 13.30 · Ship: the (6) ______ · Details: no cabins left — the passengers would have to travel in the (7) ______ (rejected by customer)\nSailing: Wednesday 10 June, 07.15 · Ship: the Skerry Star · Details: cabin passengers get free (8) ______ · extra to pay: £(9) ______ · long vehicles must check in (10) ______ minutes before departure",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 1. You will hear a man telephoning a ferry company to change a booking. First, you have some time to look at questions 1 to 10."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Good afternoon, Skerry Line reservations, Aoife speaking. How can I help?"
+      },
+      {
+       "g": "au-nam",
+       "t": "Hi, Aoife. I've got a crossing booked with you for next week, and I need to make a couple of changes. Sorry about the racket, by the way. I'm in a café down at the harbour and they've just switched the coffee machine on."
+      },
+      {
+       "g": "ie-nu",
+       "t": "You're grand, I can hear you well enough. Have you got your booking reference there?"
+      },
+      {
+       "g": "au-nam",
+       "t": "I have. It's seven, seven, four, oh, nine, three. No, hang on, I'm reading the wrong line. That's the invoice number. The reference is four, one, double seven, oh, six."
+      },
+      {
+       "g": "ie-nu",
+       "t": "So that's 4 1 7 7 0 6. Lovely, it's coming up now. And could you give me the surname on the booking? The line dropped for a second there."
+      },
+      {
+       "g": "au-nam",
+       "t": "Sure. It's Gouldthorpe. That's G, O, U, L, D, then T, H, O, R, P, E. People always leave out the U."
+      },
+      {
+       "g": "ie-nu",
+       "t": "G, O, U, L, D, T, H, O, R, P, E. Got it, Mr Gouldthorpe. So I have you going from Dunmarrow to St Brennan's on Tuesday the ninth of June, on the seven fifteen sailing, two adults and a car. What is it you'd like to change?"
+      },
+      {
+       "g": "au-nam",
+       "t": "Two things, really. The first is the numbers. When I booked, it was just my wife and me. Then her sister said she'd come, and for a while it looked like the sister's husband as well, which would've made four. But he can't get the time off, so it's three adults now."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Three adults. That's no bother at all. And the second thing?"
+      },
+      {
+       "g": "au-nam",
+       "t": "We're not bringing the car any more. We've hired a campervan instead."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Ah. Then I'll need the length, because anything over six metres has to go down on the lower deck with the lorries."
+      },
+      {
+       "g": "au-nam",
+       "t": "I thought you might ask. The hire company's website says five point nine, but that's without the bike rack on the back, and we're taking two bikes. With the rack on, the man said to allow six point four metres."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Six point four. So that's the long-vehicle category, I'm afraid. And is it under three metres high?"
+      },
+      {
+       "g": "au-nam",
+       "t": "Sorry, there's an announcement going off here. Say that again?"
+      },
+      {
+       "g": "ie-nu",
+       "t": "The height. Is it under three metres?"
+      },
+      {
+       "g": "au-nam",
+       "t": "Oh, right. Yes, it's two point eight, according to the paperwork."
+      },
+      {
+       "g": "ie-nu",
+       "t": "That's fine, then. Now, where would you like to sit? The lounge is included in the fare. Reclining seats are eight pounds each. Or there are cabins, if anyone wants to lie down."
+      },
+      {
+       "g": "au-nam",
+       "t": "I'd have been happy in the lounge, to be honest, and my wife was all for the reclining seats. But her sister's a terrible sailor. She says the only way she gets through a crossing is flat on her back with the curtains shut. So we'd better have a cabin."
+      },
+      {
+       "g": "ie-nu",
+       "t": "A cabin it is. Right. Now, here's the problem, Mr Gouldthorpe. The seven fifteen on Tuesday is the small ship, and her lower deck's already full. I can't get a vehicle that length on to her."
+      },
+      {
+       "g": "au-nam",
+       "t": "Oh, no. So what are the options?"
+      },
+      {
+       "g": "ie-nu",
+       "t": "There are two. I could move you to the afternoon sailing the same day, the half one. That's on the Kittiwake."
+      },
+      {
+       "g": "au-nam",
+       "t": "The what, sorry? It's the coffee machine again."
+      },
+      {
+       "g": "ie-nu",
+       "t": "The Kittiwake. K, I, double T, I, W, A, K, E. It's a seabird."
+      },
+      {
+       "g": "au-nam",
+       "t": "Kittiwake. OK. And she's got room for the van?"
+      },
+      {
+       "g": "ie-nu",
+       "t": "Plenty. The trouble is the cabins. Every one on that sailing's gone, so the three of you would be in the lounge for the best part of four hours."
+      },
+      {
+       "g": "au-nam",
+       "t": "Then that's out. My sister-in-law would never forgive me. And we'd be landing after five, wouldn't we, and the campsite office shuts at five. What's the other one?"
+      },
+      {
+       "g": "ie-nu",
+       "t": "The other one is the same time, seven fifteen, but a day later, Wednesday the tenth. That's the Skerry Star, the big ship, so there's room on the lower deck, and I've cabins free. And with a cabin on a morning sailing, you all get breakfast included. It's not a huge spread, mind, but it's hot."
+      },
+      {
+       "g": "au-nam",
+       "t": "Free breakfast. Now you're talking. Is there wi-fi on board? My wife'll want to work."
+      },
+      {
+       "g": "ie-nu",
+       "t": "There is, but that you'd pay for, I'm afraid, even in a cabin. It's six pounds for the crossing."
+      },
+      {
+       "g": "au-nam",
+       "t": "She can pay that herself. So what's all this going to cost me, on top of what I've paid?"
+      },
+      {
+       "g": "ie-nu",
+       "t": "Let me add it up. The extra adult is twenty-nine pounds. The long-vehicle supplement is forty-six. And the cabin is fifty. Then normally there'd be an amendment fee of fifteen on top of that, which would make it a hundred and forty."
+      },
+      {
+       "g": "au-nam",
+       "t": "A hundred and forty. Right."
+      },
+      {
+       "g": "ie-nu",
+       "t": "But since it's our ship that can't take you, I'm not going to charge you the fee. So it's just the £125."
+      },
+      {
+       "g": "au-nam",
+       "t": "That's decent of you. I'll pay that now by card. And what time do we need to be there? It was forty-five minutes before, last time, I think."
+      },
+      {
+       "g": "ie-nu",
+       "t": "It is for cars. For anything going on the lower deck, though, we load you first, so we need you there earlier. Some people will tell you an hour, and that was true up to last year. It's seventy-five minutes now. So six o'clock at the latest, at lane one."
+      },
+      {
+       "g": "au-nam",
+       "t": "Seventy-five minutes. Six o'clock, lane one. We'll set an alarm. Thanks, Aoife, you've been great."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L1",
+       "kieu": "dien",
+       "dapAn": [
+        "417706",
+        "4 1 7 7 0 6"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSkerry Line Ferries — Booking Amendment — Booking reference: ___",
+       "giaiThich": "Dãy số ĐẦU TIÊN \"seven, seven, four, oh, nine, three\" là số HOÁ ĐƠN (\"I'm reading the wrong line. That's the invoice number\") — \"The reference is four, one, double seven, oh, six\" ⇒ 417706; Aoife đọc lại từng số. \"double seven\" = 77, \"oh\" = 0. Ở tốc độ thật bạn không kịp xoá — ghi cả hai dãy rồi gạch dãy sai."
+      },
+      {
+       "id": "L2",
+       "kieu": "dien",
+       "dapAn": [
+        "Gouldthorpe"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSkerry Line Ferries — Booking Amendment — Lead passenger: Lachlan ___",
+       "giaiThich": "\"It's Gouldthorpe. That's G, O, U, L, D, then T, H, O, R, P, E. People always leave out the U.\" ⇒ Gouldthorpe (11 chữ, có U sau O, kết thúc -thorpe). Aoife xin đánh vần vì \"The line dropped\" — và chính lời nhắc \"leave out the U\" là chỗ để kiểm."
+      },
+      {
+       "id": "L3",
+       "kieu": "dien",
+       "dapAn": [
+        "3",
+        "three"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSkerry Line Ferries — Booking Amendment — Passengers: ___ adults",
+       "giaiThich": "Ba con số: lúc đặt là HAI người → có lúc tưởng thành BỐN (\"which would've made four\") → anh rể không nghỉ được ⇒ \"so it's three adults now\" ⇒ 3. Bẫy số liệu đổi hai lần — \"would've made\" là câu giả định, không phải số thật."
+      },
+      {
+       "id": "L4",
+       "kieu": "dien",
+       "dapAn": [
+        "6.4",
+        "six point four"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSkerry Line Ferries — Booking Amendment — Vehicle: hired campervan — length with bike rack ___ metres; height 2.8 metres",
+       "giaiThich": "\"The hire company's website says five point nine, but that's without the bike rack… With the rack on, the man said to allow six point four metres.\" — phiếu ghi \"length with bike rack\" ⇒ 6.4. Bẫy 5.9 (chưa tính giá xe đạp) và \"six metres\" (ngưỡng của hãng), \"2.8\" là chiều cao đã in sẵn."
+      },
+      {
+       "id": "L5",
+       "kieu": "dien",
+       "dapAn": [
+        "cabin"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSkerry Line Ferries — Booking Amendment — Accommodation on board: a ___",
+       "giaiThich": "Ba lựa chọn chỗ ngồi: lounge (đã gồm trong vé — Lachlan thấy đủ), reclining seats (vợ anh thích), cabin. Người quyết định là NGƯỜI THỨ BA: chị vợ say sóng \"flat on her back with the curtains shut\" ⇒ \"So we'd better have a cabin\" ⇒ cabin. Hai phương án đầu được nêu kèm người ủng hộ để gài; ô 5 và ô 7 dùng chung cặp từ lounge / cabin — đừng điền ngược."
+      },
+      {
+       "id": "L6",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nAlternative sailings — Tuesday 9 June, 13.30 — Ship: the ___",
+       "dapAn": [
+        "Kittiwake"
+       ],
+       "giaiThich": "\"That's on the Kittiwake… K, I, double T, I, W, A, K, E. It's a seabird.\" ⇒ Kittiwake (double T). Lachlan không nghe được vì máy pha cà phê nên Aoife đánh vần — nhiễu nền của đề nằm ở đây: bạn có ĐÚNG MỘT lần nghe đánh vần. \"the half one\" (cách nói Ireland) = 13.30, đã in trong bảng."
+      },
+      {
+       "id": "L7",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nAlternative sailings — Tuesday 9 June, 13.30 — Details: no cabins left — the passengers would have to travel in the ___ (rejected by customer)",
+       "dapAn": [
+        "lounge"
+       ],
+       "giaiThich": "Chuyến 13.30: \"The trouble is the cabins. Every one on that sailing's gone, so the three of you would be in the lounge for the best part of four hours.\" ⇒ lounge. \"Every one\" = mọi cabin (tham chiếu ngược — nghe nhanh dễ tưởng \"everyone\"). Chính vì thế Lachlan loại chuyến này (\"Then that's out\")."
+      },
+      {
+       "id": "L8",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nAlternative sailings — Wednesday 10 June, 07.15 — Details: cabin passengers get free ___ · extra to pay: £(9) … · long vehicles must check in (10) … minutes before departure",
+       "dapAn": [
+        "breakfast"
+       ],
+       "giaiThich": "\"with a cabin on a morning sailing, you all get breakfast included\" — Lachlan nhắc lại \"Free breakfast\" ⇒ breakfast. Bẫy \"wi-fi\": có trên tàu nhưng \"that you'd pay for… even in a cabin\" (đảo tân ngữ lên đầu để nhấn — nghe \"that\" là biết sắp có ý ngược)."
+      },
+      {
+       "id": "L9",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nAlternative sailings — Wednesday 10 June, 07.15 — Details: cabin passengers get free (8) … · extra to pay: £___ · long vehicles must check in (10) … minutes before departure",
+       "dapAn": [
+        "125"
+       ],
+       "giaiThich": "Chuỗi số: 29 (thêm người) + 46 (xe dài) + 50 (cabin) — Aoife chưa đọc tổng thì đã cộng phí đổi vé 15 ⇒ \"a hundred and forty\"; rồi miễn phí đó: \"I'm not going to charge you the fee. So it's just the £125.\" ⇒ 125. Số 140 được nói HAI lần (Lachlan nhắc lại) trước khi bị rút — bẫy đậm nhất Part 1."
+      },
+      {
+       "id": "L10",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nAlternative sailings — Wednesday 10 June, 07.15 — Details: cabin passengers get free (8) … · extra to pay: £(9) … · long vehicles must check in ___ minutes before departure",
+       "dapAn": [
+        "75",
+        "seventy-five"
+       ],
+       "giaiThich": "Ba mốc: 45 phút (\"It is for cars\"), một giờ (\"that was true up to last year\"), \"It's seventy-five minutes now\" ⇒ 75. Bảng ghi \"long vehicles\" — đối chiếu loại xe để loại 45. Kiểm bằng phép tính: tàu 7.15, có mặt 6.00 ⇒ 75 phút."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 2 — Câu 11–20. Gareth, quản lý bể bơi ngoài trời Tidewell Lido (giọng Anh), nói với những người vừa mua vé mùa, ngay bên bể — có lớp bơi trẻ em và tiếng còi nên ông nói nhanh và to. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 2. You will hear the manager of an open-air swimming pool talking to a group of new season-ticket holders. First, you have some time to look at questions 11 to 20."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Morning, everyone, and thank you for coming down so early. Can you all hear me at the back? I'll do my best to shout over the under-eights, who've got their lesson in the shallow end, and you'll have to forgive the odd whistle. Right. Welcome to Tidewell Lido, and welcome in particular to those of you who've bought a season ticket for the first time."
+      },
+      {
+       "g": "uk-nam",
+       "t": "I'll start with an apology, because we promised you an opening in April and here we are in the middle of June. I've read all sorts of explanations online. No, the money didn't run out. The grant covered everything, with a little to spare. And although it was a wet winter, the builders only lost about a week to the weather. What actually happened is that when they lifted the old concrete around the pool, they found the original nineteen-thirties tiles underneath, in far better condition than anybody had imagined. Once something like that turns up, you can't just pour concrete back on top of it. Everything stopped for two months while the heritage people surveyed it, and I think when you see it, you'll agree it was worth the wait."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Now, the question I get asked more than any other: how cold is it? There's an idea going round that we switch the heating off in summer to save money, and another that we turn it up in winter to keep the regulars happy. We do neither. The new heat pumps hold the water at twenty-four degrees in January and in July alike. What changes is how it feels when you get out, and I can't do anything about that."
+      },
+      {
+       "g": "uk-nam",
+       "t": "The early session, six till eight, is back, and I know some of you asked for it to start at half past five. We did look at that, but we simply can't get lifeguards here at that hour, so the times stay as they were. And the price hasn't gone up either, you'll be pleased to hear. The one difference you'll notice is in the water. Until now, people chose whichever lane they liked, which led to a fair amount of bad temper. From this season each lane has a board at the end, slow, medium or fast, and we ask you to be honest with yourselves about which one you belong in."
+      },
+      {
+       "g": "uk-nam",
+       "t": "A word about the café, because it causes confusion every year. People assume it's ours. It isn't. It's a separate business, run by a bakery from the high street, which rents the space from us. That has two consequences. Your season ticket doesn't get you a discount there, whatever you may have been told, and if your coffee's cold, I'm afraid there's no point telling the lifeguards. On the other hand, you don't need to be a swimmer to use it. There's a door straight in from the street."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And one request before we walk round. I'm not going to ask you for money. The appeal reached its target in March, thanks to many of you. Nor am I looking for volunteer lifeguards, tempting as it is, because that takes a qualification and three months' training. What I would like is ten minutes of your time each month. The university's sports science department is studying how regular outdoor swimming affects people's sleep and mood over a year, and they need season-ticket holders to fill in a short online questionnaire. There are leaflets at reception."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Right, the layout, for those who don't know it. You've all got the plan on the back of your welcome sheet. The main pool runs across the middle. The entrance, with the turnstiles, is at the bottom of the plan, on the south side, and that long strip along the top, on the north side, is the sun terrace. The paddling pool is at the west end, on your left as you look at the plan, and the clock tower's at the east end."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Family changing rooms first. For years they were just inside the entrance, on the left as you came in, and parents had to carry small children the whole length of the building. That room's now the staff office. The family changing rooms have moved to the south-west corner, right beside the paddling pool, which is where they should have been all along."
+      },
+      {
+       "g": "uk-nam",
+       "t": "The sauna is new this year. You might expect to find it down by the changing rooms. In fact it's up on the sun terrace, right in the middle, directly across the water from the entrance, so you can sit in the warm and look down over the whole pool."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Lost property. Please don't ask at reception any more, because they'll only send you away. Everything that's handed in now goes to a little room in the base of the clock tower, at the east end of the pool. It's open for half an hour after each session."
+      },
+      {
+       "g": "uk-nam",
+       "t": "First aid, which I hope you won't need. As you come through the turnstiles, it's the door immediately on your right, with the green cross on it. The lifeguards' own room is up in the north-west corner of the terrace, but that's not where you go if you've cut your foot."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And finally the swim shop, for goggles, caps and towel hire. That's tucked away in the north-east corner, at the far end of the terrace. It shares a wall with the café, and you can actually reach it from the café without going outside. People keep looking for it in the south-east corner, beyond the first-aid room, but that's just a store for the lane ropes."
+      },
+      {
+       "g": "uk-nam",
+       "t": "That's quite enough from me. The water's waiting. Enjoy it."
+      }
+     ],
+     "ngheLan": 1,
+     "hinh": {
+      "w": 600,
+      "h": 420,
+      "chuThich": "Plan of the lido (not to scale). North is at the top; the entrance is on the south side.",
+      "ve": [
+       {
+        "t": "rect",
+        "x": 20,
+        "y": 30,
+        "w": 560,
+        "h": 350,
+        "nen": "#f4f1ea"
+       },
+       {
+        "t": "rect",
+        "x": 20,
+        "y": 30,
+        "w": 560,
+        "h": 76,
+        "nen": "#efe3c8"
+       },
+       {
+        "t": "text",
+        "x": 180,
+        "y": 96,
+        "s": "Sun terrace",
+        "co": 11,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "rect",
+        "x": 500,
+        "y": 36,
+        "w": 74,
+        "h": 64,
+        "nen": "#e3d2b4",
+        "nhan": "Café"
+       },
+       {
+        "t": "rect",
+        "x": 150,
+        "y": 150,
+        "w": 300,
+        "h": 110,
+        "nen": "#cfe3f1",
+        "nhan": "Main pool"
+       },
+       {
+        "t": "rect",
+        "x": 40,
+        "y": 165,
+        "w": 86,
+        "h": 70,
+        "nen": "#dcecf6",
+        "nhan": "Paddling pool"
+       },
+       {
+        "t": "rect",
+        "x": 506,
+        "y": 176,
+        "w": 56,
+        "h": 56,
+        "nen": "#e4e4e4"
+       },
+       {
+        "t": "text",
+        "x": 534,
+        "y": 166,
+        "s": "Clock tower",
+        "co": 10,
+        "giua": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          300,
+          414
+         ],
+         [
+          300,
+          384
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 384,
+        "y": 406,
+        "s": "Entrance (turnstiles)",
+        "co": 11,
+        "giua": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          40,
+          144
+         ],
+         [
+          40,
+          116
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 40,
+        "y": 158,
+        "s": "N",
+        "co": 12,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "chu",
+        "k": "A",
+        "x": 70,
+        "y": 62
+       },
+       {
+        "t": "chu",
+        "k": "B",
+        "x": 300,
+        "y": 62
+       },
+       {
+        "t": "chu",
+        "k": "C",
+        "x": 84,
+        "y": 318
+       },
+       {
+        "t": "chu",
+        "k": "D",
+        "x": 240,
+        "y": 350
+       },
+       {
+        "t": "chu",
+        "k": "E",
+        "x": 360,
+        "y": 350
+       },
+       {
+        "t": "chu",
+        "k": "F",
+        "x": 534,
+        "y": 204
+       },
+       {
+        "t": "chu",
+        "k": "G",
+        "x": 534,
+        "y": 346
+       },
+       {
+        "t": "chu",
+        "k": "H",
+        "x": 462,
+        "y": 62
+       }
+      ]
+     },
+     "cau": [
+      {
+       "id": "L11",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did the lido open later than planned?",
+       "luaChon": [
+        "There was not enough money to finish the work.",
+        "Something unexpected was uncovered during the work.",
+        "Bad weather held up the builders for months."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Hai lời đồn bị bác: \"No, the money didn't run out\" (loại A); thợ \"only lost about a week to the weather\" (loại C — không phải \"for months\"). \"when they lifted the old concrete… they found the original nineteen-thirties tiles underneath\" ⇒ B (\"Something unexpected was uncovered\"). Paraphrase mức 4: phương án không có chữ tiles hay found."
+      },
+      {
+       "id": "L12",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does the manager say about the temperature of the water?",
+       "luaChon": [
+        "It does not vary with the time of year.",
+        "It is raised during the winter months.",
+        "It is allowed to fall in summer."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Hai ý sai được nêu trước rồi bác gọn: \"We do neither.\" — \"The new heat pumps hold the water at twenty-four degrees in January and in July alike\" ⇒ A (\"does not vary with the time of year\"). \"alike\" cuối câu = như nhau."
+      },
+      {
+       "id": "L13",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat has changed about the early-morning session?",
+       "luaChon": [
+        "It begins half an hour earlier.",
+        "It has become more expensive.",
+        "Swimmers are now separated according to pace."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Mở sớm 5.30: \"the times stay as they were\" (loại A); \"the price hasn't gone up either\" (loại B); \"From this season each lane has a board at the end, slow, medium or fast\" ⇒ C (\"separated according to pace\"). Cụm báo đáp án: \"The one difference you'll notice…\"."
+      },
+      {
+       "id": "L14",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does the manager say about the café?",
+       "luaChon": [
+        "It is not operated by the lido.",
+        "It can only be used by swimmers.",
+        "It gives season-ticket holders reduced prices."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"People assume it's ours. It isn't. It's a separate business, run by a bakery from the high street\" ⇒ A. C sai: \"Your season ticket doesn't get you a discount there\"; B sai: \"you don't need to be a swimmer to use it\". Cả ba phương án đều được nhắc — hai cái ở dạng phủ định."
+      },
+      {
+       "id": "L15",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does the manager ask season-ticket holders to do?",
+       "luaChon": [
+        "contribute to a fund-raising appeal",
+        "train as volunteer lifeguards",
+        "provide information for a study"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"I'm not going to ask you for money\" (loại A); \"Nor am I looking for volunteer lifeguards\" (loại B — đảo ngữ phủ định \"Nor am I…\"); \"they need season-ticket holders to fill in a short online questionnaire\" cho nghiên cứu của trường đại học ⇒ C."
+      },
+      {
+       "id": "L16",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–H, next to Questions 16–20.\nTidewell Lido — Family changing rooms",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Chỗ CŨ: ngay trong cổng, bên trái (D) — \"That room's now the staff office.\" Chỗ mới: \"the south-west corner, right beside the paddling pool\" ⇒ C."
+      },
+      {
+       "id": "L17",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–H, next to Questions 16–20.\nTidewell Lido — Sauna",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"You might expect to find it down by the changing rooms. In fact it's up on the sun terrace, right in the middle, directly across the water from the entrance\" ⇒ B (giữa sân phơi nắng phía bắc, đối diện lối vào qua mặt bể). A và H cũng trên sân phơi nhưng ở hai GÓC."
+      },
+      {
+       "id": "L18",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–H, next to Questions 16–20.\nTidewell Lido — Lost property",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"Please don't ask at reception any more\" — \"a little room in the base of the clock tower, at the east end of the pool\" ⇒ F. Tháp đồng hồ đã in sẵn tên trên sơ đồ."
+      },
+      {
+       "id": "L19",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–H, next to Questions 16–20.\nTidewell Lido — First aid",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"As you come through the turnstiles, it's the door immediately on your right\" — bước vào từ phía NAM, mặt hướng bắc ⇒ tay phải là phía ĐÔNG ⇒ E. Bẫy A: phòng của cứu hộ ở góc tây bắc (\"that's not where you go\"); bẫy D: bên TRÁI lối vào là văn phòng. Lấy trái – phải theo người đang BƯỚC VÀO, không theo tờ giấy."
+      },
+      {
+       "id": "L20",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–H, next to Questions 16–20.\nTidewell Lido — Swim shop",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 7,
+       "giaiThich": "\"tucked away in the north-east corner, at the far end of the terrace. It shares a wall with the café\" ⇒ H (sát quán cà phê). Bẫy G: góc đông NAM \"that's just a store for the lane ropes\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 3 — Câu 21–30. Priya (giọng Canada) và Marcus (giọng Mỹ) vừa làm chuyến khảo sát THỬ (pilot) sinh vật nhỏ sống ở đáy một con suối — ấu trùng phù du (mayfly), cánh úp (stonefly)… — để đánh giá chất lượng nước; họ gặp giảng viên, Dr Rewi (giọng New Zealand), ở căng-tin giờ trưa vì phòng ông đang sơn — ồn, ba người nói nhanh và cắt lời nhau. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "PROCEDURE FOR THE MAIN SURVEY\nCâu 27–30. Complete the flow-chart below. Write ONE WORD ONLY for each answer.\n→ choose six sites, all with a gravel bed except the one by the footbridge\n→ write to the landowners to obtain their (27) ______ in writing\n→ the evening before each visit, check the river (28) ______ online and postpone if it has risen\n→ take a three-minute sample, photograph the tray and return the creatures; before moving on, clean boots and net to avoid spreading (29) ______ species\n→ afterwards, use a standard index to give every site a (30) ______",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 3. You will hear two environmental science students, Priya and Marcus, discussing a project with their tutor, Dr Rewi. First, you have some time to look at questions 21 to 30."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Priya, Marcus, over here. Sorry to drag you to the canteen. My office is being painted. It's a bit loud, so shout if you can't hear me. So, the river survey. I've read your report on the pilot. Before we get into it, remind me why you decided to sample the creatures living in the stream rather than test the water itself. A chemical kit would have given you numbers in five minutes."
+      },
+      {
+       "g": "us-nam",
+       "t": "It would, and honestly it would've been a lot less work for us. And I know the module handbook lists the chemical kits as the standard option. But a chemical test only tells you what the water's like at the moment you dip the strip in. If somebody dumped something in the river last Tuesday, it's long gone by Friday. The creatures can't leave. Whatever's living on the bottom has had to survive everything that's come down the river for months. That's the bit we needed."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Good. That's the right reason. And what came out of the pilot that you didn't see coming?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "Well, we'd predicted that the site just below the town would be the poorest, and actually it was pretty average, so we were wrong there. And we half expected not to find any stonefly larvae at all, because they need really clean water, and there they were at two of the sites. The thing that really threw us was the stretch below the old paper mill. The local paper still calls it the dirtiest bit of river in the county, and it had more mayfly larvae than anywhere else we looked."
+      },
+      {
+       "g": "us-nam",
+       "t": "Which makes sense once you find out the mill shut twenty years ago. The river's had time to recover. It's only the reputation that hasn't."
+      },
+      {
+       "g": "nz-nam",
+       "t": "That's also very typical, and it's a reason never to trust what people say about a river until you've looked. Now, your sites. I can see you're nervous about the number."
+      },
+      {
+       "g": "ca-nu",
+       "t": "We are. Four feels tiny."
+      },
+      {
+       "g": "nz-nam",
+       "t": "For a pilot, it isn't. Four is plenty to show you whether the method works, so I wouldn't lose sleep over that. And I've no objection to you borrowing the nets from the field centre either. Everyone does it. What does bother me is the date. You did all four sites on one morning, the day after that big storm. The river was well up, and a lot of what lives on the bottom will have been washed downstream overnight. You weren't sampling a normal river."
+      },
+      {
+       "g": "us-nam",
+       "t": "Yeah. We just went on the first free day we had. That's fair."
+      },
+      {
+       "g": "nz-nam",
+       "t": "So, site three, by the footbridge. Your numbers there are tiny, I gather."
+      },
+      {
+       "g": "us-nam",
+       "t": "They are, and my instinct is to drop it. The bottom's all mud there, not gravel, so kicking hardly brings anything up. It'd be one less site to worry about."
+      },
+      {
+       "g": "ca-nu",
+       "t": "But it's the only site below the new housing estate. If the run-off from the estate is doing any damage, that's where we'd see it. And we could just as easily keep it and put a paragraph in the report explaining about the mud."
+      },
+      {
+       "g": "nz-nam",
+       "t": "You could, although in my experience nobody reads that kind of paragraph. Look, at the moment each of you is guessing. Marcus, you're guessing it's the mud. Priya, you're guessing it's the estate. You've no evidence for either."
+      },
+      {
+       "g": "ca-nu",
+       "t": "So sample it again, and also somewhere with gravel just below it, and see whether the numbers come out the same?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "Exactly. There's a gravel stretch about fifty metres downstream. Do both on the same visit, and you compare."
+      },
+      {
+       "g": "us-nam",
+       "t": "OK. More work, but fine. I'm in."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Now, the way you actually collected the samples. What would you change?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "A couple of things. Last time each of us just kicked the gravel for as long as it felt right, and when we compared notes, Marcus had been going for about a minute and I'd been going for nearly five. So the samples can't be compared. This time it'll be exactly three minutes, timed on a phone."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Yes. That's essential."
+      },
+      {
+       "g": "us-nam",
+       "t": "And I'd like to take the trays back to the lab and sort them under a decent light, instead of crouching on the bank."
+      },
+      {
+       "g": "nz-nam",
+       "t": "In an ideal world, yes. But half of those creatures would be dead by the time you got them there, and you're meant to put them back. I'd drop that idea."
+      },
+      {
+       "g": "us-nam",
+       "t": "Fair enough. What about going out every two weeks instead of once a month? More data."
+      },
+      {
+       "g": "ca-nu",
+       "t": "We talked about that, and then we looked at our timetables. We'd never keep it up. Once a month is what we can actually manage. We also wondered about going in the afternoons, when the water's warmer, but in winter the light's gone by four, so we'll stick to mornings. The other real change is identification. Last time we named everything by eye on the bank, and there were a few we argued about, and once they were back in the river there was no way of checking."
+      },
+      {
+       "g": "us-nam",
+       "t": "Guilty. So from now on we photograph every tray before anything goes back, with a ruler in the shot."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Good. Then let's fix the procedure for the main survey, step by step, so it goes in your plan."
+      },
+      {
+       "g": "ca-nu",
+       "t": "OK. First we choose six sites, and this time all with a gravel bottom, apart from the one by the footbridge."
+      },
+      {
+       "g": "nz-nam",
+       "t": "And before you set foot on any of them, write to the landowners. Most of that bank is private, and you need their permission in writing. Don't assume that a footpath means you can get into the water."
+      },
+      {
+       "g": "us-nam",
+       "t": "Letters first. Then, the evening before each visit, we check the river level online. There's a website that shows it for every gauge on the river. If it's risen after rain, we postpone. We'll note the water temperature as well, but that's no reason to call anything off."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Right. The temperature goes in the notebook; the level decides whether you go."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Then the three-minute kick, sort the tray, photograph it, and put everything back."
+      },
+      {
+       "g": "nz-nam",
+       "t": "And one step people forget. Before you move on to the next site, clean your boots and the net properly. Not just to get the mud off. Rivers carry invasive species, tiny shrimps from abroad, crayfish disease, and the easiest way to move them upstream is on a student's boots."
+      },
+      {
+       "g": "us-nam",
+       "t": "Clean between sites. Every time."
+      },
+      {
+       "g": "nz-nam",
+       "t": "And afterwards, don't simply list what you found. Use the standard index and give every site a score. Creatures that can't tolerate pollution earn more points; the tough ones earn fewer. That's what lets you put six sites side by side."
+      },
+      {
+       "g": "ca-nu",
+       "t": "A score for each site. Got it. We'll send you the plan by Friday."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L21",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did the students choose to sample creatures rather than test the water chemically?",
+       "luaChon": [
+        "It required less time and effort.",
+        "It would reflect conditions in the river over a longer period.",
+        "It was the method recommended for the module."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Marcus nhượng bộ hai ý trước: bộ thử hoá học \"would've been a lot less work for us\" (loại A — lấy mẫu sinh vật TỐN công hơn), sổ tay môn học xếp bộ thử hoá học là \"standard option\" (loại C). Lý do thật: phép thử hoá học chỉ cho biết nước \"at the moment you dip the strip in\", còn sinh vật đáy \"has had to survive everything that's come down the river for months\" ⇒ B (phản ánh tình trạng sông trong một thời gian dài). Paraphrase mức 4: phương án không có chữ creatures hay months."
+      },
+      {
+       "id": "L22",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat surprised the students most in the pilot survey?",
+       "luaChon": [
+        "The site below the town was the poorest.",
+        "There were no stonefly larvae at any site.",
+        "A stretch regarded locally as badly polluted proved the most productive."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Hai dự đoán SAI của nhóm: điểm dưới thị trấn nghèo nhất — thực tế \"it was pretty average\" (loại A); không có ấu trùng stonefly — \"there they were at two of the sites\" (loại B). \"The thing that really threw us\" (= làm bất ngờ nhất): đoạn dưới nhà máy giấy cũ, báo địa phương gọi là \"the dirtiest bit of river\", lại nhiều ấu trùng phù du nhất ⇒ C (\"regarded locally as badly polluted… the most productive\")."
+      },
+      {
+       "id": "L23",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat is Dr Rewi's main concern about the pilot survey?",
+       "luaChon": [
+        "It was carried out in conditions that were not typical.",
+        "Too few sites were included.",
+        "The equipment had been borrowed."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Sinh viên lo con số 4 điểm — thầy gạt: \"I wouldn't lose sleep over that\" (loại B); mượn vợt \"I've no objection\" (loại C); \"What does bother me is the date… the day after that big storm… You weren't sampling a normal river.\" ⇒ A. Câu hỏi hỏi mối lo của THẦY, không phải của sinh viên."
+      },
+      {
+       "id": "L24",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat do they decide to do about the site by the footbridge?",
+       "luaChon": [
+        "remove it from the survey",
+        "sample it again together with a second site close by",
+        "keep it and explain the problem in the report"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Marcus muốn bỏ điểm này (A); Priya muốn giữ + viết một đoạn giải thích (C) — thầy: \"each of you is guessing… You've no evidence for either.\" Priya đề xuất lấy mẫu lại cùng một đoạn sỏi ngay dưới, thầy: \"Exactly… Do both on the same visit, and you compare\" ⇒ B. Ở Part 3 band 8, quyết định là ý THỨ BA, sau khi hai ý đầu cùng bị gác."
+      },
+      {
+       "id": "L25",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO changes will the students make to the way the samples are collected?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "limiting each sample to a fixed length of time",
+        "sorting the samples in the laboratory",
+        "visiting the sites more frequently",
+        "keeping a photographic record of each sample",
+        "changing the time of day of the visits"
+       ],
+       "dapAn": 0,
+       "giaiThich": "(A) lần trước mỗi người đá sỏi \"for as long as it felt right\" — \"This time it'll be exactly three minutes\" — thầy: \"That's essential.\" (D) chụp ảnh từng khay (câu 26). Bị gạt: mang về phòng thí nghiệm phân loại — \"I'd drop that idea\" (B); đi hai tuần một lần — \"We'd never keep it up\" (C); đổi sang buổi chiều — \"we'll stick to mornings\" (E) ⇒ A, D (thứ tự nào cũng được)."
+      },
+      {
+       "id": "L26",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO changes will the students make to the way the samples are collected?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "limiting each sample to a fixed length of time",
+        "sorting the samples in the laboratory",
+        "visiting the sites more frequently",
+        "keeping a photographic record of each sample",
+        "changing the time of day of the visits"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đáp án thứ hai của cặp 25–26: (D) lần trước gọi tên bằng mắt rồi thả về, không kiểm lại được ⇒ \"from now on we photograph every tray before anything goes back\" = \"keeping a photographic record of each sample\" ⇒ A, D."
+      },
+      {
+       "id": "L27",
+       "kieu": "dien",
+       "dapAn": [
+        "permission"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nProcedure for the main survey — write to the landowners to obtain their ___ in writing",
+       "giaiThich": "\"write to the landowners. Most of that bank is private, and you need their permission in writing.\" ⇒ permission. Lưu đồ \"obtain their ___ in writing\" khớp đúng cụm \"permission in writing\". Chính tả: p-e-r-m-i-s-s-i-o-n (đôi s)."
+      },
+      {
+       "id": "L28",
+       "kieu": "dien",
+       "dapAn": [
+        "level"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nProcedure for the main survey — the evening before each visit, check the river ___ online and postpone if it has risen",
+       "giaiThich": "\"the evening before each visit, we check the river level online… If it's risen after rain, we postpone.\" ⇒ level. Bẫy \"temperature\": cũng được ghi lại nhưng \"that's no reason to call anything off\"; thầy chốt \"the level decides whether you go\"."
+      },
+      {
+       "id": "L29",
+       "kieu": "dien",
+       "dapAn": [
+        "invasive"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nProcedure for the main survey — take a three-minute sample, photograph the tray and return the creatures; before moving on, clean boots and net to avoid spreading ___ species",
+       "giaiThich": "Thầy: rửa ủng và vợt \"Not just to get the mud off. Rivers carry invasive species\" ⇒ invasive (loài xâm hại — tính từ đứng trước \"species\" trong lưu đồ). Bẫy \"mud\": lý do hời hợt bị gạt bằng \"Not just…\". Chính tả: i-n-v-a-s-i-v-e."
+      },
+      {
+       "id": "L30",
+       "kieu": "dien",
+       "dapAn": [
+        "score"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nProcedure for the main survey — afterwards, use a standard index to give every site a ___",
+       "giaiThich": "\"don't simply list what you found. Use the standard index and give every site a score\" ⇒ score. Bẫy \"list\": cách làm bị bác (\"don't simply list\"); \"points\" là đơn vị cộng vào điểm của từng loài, không phải thứ cho mỗi điểm lấy mẫu. Priya nhắc lại \"A score for each site.\""
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 4 — Câu 31–40. Một giảng viên lịch sử khoa học (giọng Anh) giảng về việc dự báo thời tiết từ phỏng đoán thành khoa học — phòng bên đang khoan thay cửa sổ, bà nói nhanh và không dừng. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "THE HISTORY OF WEATHER FORECASTING\nCâu 31–40. Complete the notes below. Write ONE WORD ONLY for each answer.\nRobert FitzRoy (1850s–60s)\n• after a shipwreck in 1859, weather readings from the coast were sent to London by (31) ______\n• in harbours, storm warnings were given by raising (32) ______ on a mast\n• scientists criticised his forecasts, but the warnings were later restored because of pressure from (33) ______\nLewis Fry Richardson\n• made his first calculation while working as an (34) ______ driver in wartime\n• his result was wrong because of faulty (35) ______, not a faulty method\n• imagined 64,000 people calculating in a hall resembling a (36) ______\nComputers and chaos\n• 1950: the first computer forecast took about a (37) ______ to produce\n• Lorenz: a completely different result was caused simply by (38) ______ the figures he typed in\n• detailed forecasts cannot look further ahead than about two (39) ______\nToday\n• the model is run many times, so that forecasters can state a (40) ______",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 4. You will hear part of a lecture in a history of science course about weather forecasting. First, you have some time to look at questions 31 to 40."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Good afternoon. Before I begin, I should apologise for the drilling. They're replacing the windows in the next room, and I'm told it'll go on until four, so if I disappear under it, wave. Today I want to trace how forecasting the weather turned from guesswork into one of the quiet triumphs of modern science, and I'm going to do it through four people."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The first is Robert FitzRoy, a British naval officer, who in 1854 was put in charge of a small government office set up to collect weather observations from ships. For five years that's all it did: it collected. What changed things was a disaster. In October 1859 a violent storm wrecked a passenger ship off the coast of Wales, with the loss of about four hundred and fifty lives, and FitzRoy became convinced that the storm could have been seen coming. Observers around the coast were already taking readings. The difficulty had always been speed, because a report sent by post arrived after the weather it described. But by now there was the telegraph. FitzRoy arranged for readings from some fifteen coastal stations to be wired to London every morning, and when they suggested that a gale was on the way, he wired a warning back."
+      },
+      {
+       "g": "uk-nu",
+       "t": "At the harbour, the warning had to be visible to crews who might not be able to read. You might imagine flags, but flags are hard to make out in poor light. Instead, large canvas cones were hoisted on a mast, pointing up or down according to the direction from which the gale was expected. From 1861 FitzRoy went further and published a general prediction for the following day in a London newspaper, and it was he who gave us the word 'forecast', precisely because he didn't want to claim he was prophesying."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The reaction was mixed. Fellow scientists were scathing; they complained that the forecasts rested on experience and rules of thumb and not on any theory. After FitzRoy's death, an official committee had the storm warnings stopped. They were brought back within about a year, and the pressure to restore them didn't come from scientists, or from the newspapers. The loudest protests, by most accounts, came from fishermen, who had come to depend on them, whatever the professors thought."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The critics did have a point, though, and the man who answered it was Lewis Fry Richardson. Richardson was a mathematician, and he believed that, since the atmosphere obeys the laws of physics, tomorrow's weather could in principle be calculated from today's. He tested the idea in extraordinary circumstances. During the First World War he refused to fight on grounds of conscience, and served in France as an ambulance driver; between journeys to the front, he worked through the equations by hand, attempting to compute the change in the weather over central Europe during just six hours of a single day several years earlier."
+      },
+      {
+       "g": "uk-nu",
+       "t": "It took him weeks, and the answer was absurd: his figures showed the air pressure changing far more violently than it ever does in reality. Richardson published the result anyway, in 1922, failure and all. We now know that his method was essentially sound. What let him down was his data: the measurements he started from were slightly out of balance, and the equations magnified the error. He also saw the practical obstacle. To keep pace with the real weather, he estimated, you'd need sixty-four thousand people calculating simultaneously, and he pictured them seated in a vast circular hall like a theatre, with a conductor in the middle keeping them all in time. He wasn't joking, but he didn't expect to see it."
+      },
+      {
+       "g": "uk-nu",
+       "t": "What made the dream practical was, of course, the electronic computer. In 1950 a team in the United States ran Richardson's kind of calculation on one of the first such machines. It worked, in the sense that the result resembled what had actually happened. The catch was that a forecast for twenty-four hours ahead took almost exactly a day to produce, so the prediction and the weather arrived together. But machines get faster, and within a few years forecasts made this way were being issued routinely."
+      },
+      {
+       "g": "uk-nu",
+       "t": "For a time it seemed that accuracy was simply a matter of bigger computers. The person who showed otherwise was Edward Lorenz, an American meteorologist. In 1961, he wanted to repeat part of a calculation, and to save time he typed in numbers from an earlier print-out. When he came back with his coffee, the new run bore no resemblance to the old one. His first thought was a fault in the machine. In fact the cause was that the print-out showed three decimal places where the computer had been working with six. Merely rounding the numbers, a difference of less than one part in a thousand, had been enough to produce completely different weather a couple of months on."
+      },
+      {
+       "g": "uk-nu",
+       "t": "This is what later became known as the butterfly effect, and its consequence is sobering. Since we can never measure the present state of the atmosphere perfectly, there's a limit to how far ahead a detailed forecast can ever reach. It isn't a matter of days, as pessimists once said, and it will never be months. The usual estimate is about two weeks."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Forecasters have responded not by fighting that uncertainty but by measuring it. Rather than running the computer model once, they now run it perhaps fifty times, each with very slightly different starting conditions. Where the runs agree, confidence is high; where they scatter, it isn't. That's why a modern forecast doesn't promise you rain tomorrow. It gives you a probability, seventy per cent, say, and that number is a more honest piece of science than anything FitzRoy's critics could have asked for. Next week, we'll look at whether the same methods can be applied to climate."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L31",
+       "kieu": "dien",
+       "dapAn": [
+        "telegraph"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — after a shipwreck in 1859, weather readings from the coast were sent to London by ___",
+       "giaiThich": "\"a report sent by post arrived after the weather it described. But by now there was the telegraph… readings from some fifteen coastal stations to be wired to London every morning\" ⇒ telegraph. Bẫy \"post\": cách CŨ, quá chậm. Động từ \"wired\" (đánh điện) ở câu sau xác nhận."
+      },
+      {
+       "id": "L32",
+       "kieu": "dien",
+       "dapAn": [
+        "cones"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — in harbours, storm warnings were given by raising ___ on a mast",
+       "giaiThich": "\"You might imagine flags, but flags are hard to make out in poor light. Instead, large canvas cones were hoisted on a mast\" ⇒ cones (hình nón bằng vải bạt; số nhiều). \"raising… on a mast\" = \"hoisted on a mast\". Bẫy \"flags\" — bị bác bằng \"Instead\"."
+      },
+      {
+       "id": "L33",
+       "kieu": "dien",
+       "dapAn": [
+        "fishermen"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — scientists criticised his forecasts, but the warnings were later restored because of pressure from ___",
+       "giaiThich": "\"the pressure to restore them didn't come from scientists, or from the newspapers. The loudest protests, by most accounts, came from fishermen\" ⇒ fishermen. Hai nhóm bị bác đứng TRƯỚC đáp án; ghi chú đã có \"scientists criticised\" nên không thể là scientists. Chính tả: số nhiều -men."
+      },
+      {
+       "id": "L34",
+       "kieu": "dien",
+       "dapAn": [
+        "ambulance"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — made his first calculation while working as an ___ driver in wartime",
+       "giaiThich": "\"served in France as an ambulance driver; between journeys to the front, he worked through the equations by hand\" ⇒ ambulance. Bẫy \"mathematician\": nghề của ông, nhưng ghi chú hỏi việc ông làm TRONG chiến tranh và đã có sẵn chữ \"driver\". Chính tả: a-m-b-u-l-a-n-c-e."
+      },
+      {
+       "id": "L35",
+       "kieu": "dien",
+       "dapAn": [
+        "data"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — his result was wrong because of faulty ___, not a faulty method",
+       "giaiThich": "\"We now know that his method was essentially sound. What let him down was his data: the measurements he started from were slightly out of balance\" ⇒ data. Ghi chú \"not a faulty method\" = \"his method was essentially sound\". Câu chẻ \"What let him down was…\" báo nguyên nhân thật."
+      },
+      {
+       "id": "L36",
+       "kieu": "dien",
+       "dapAn": [
+        "theatre",
+        "theater"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — imagined 64,000 people calculating in a hall resembling a ___",
+       "giaiThich": "\"he pictured them seated in a vast circular hall like a theatre, with a conductor in the middle keeping them all in time\" ⇒ theatre (chính tả Mỹ \"theater\" cũng nhận). \"resembling\" = \"like\". Con số 64.000 đã in sẵn trong ghi chú — dùng nó làm mốc để bắt câu."
+      },
+      {
+       "id": "L37",
+       "kieu": "dien",
+       "dapAn": [
+        "day"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — 1950: the first computer forecast took about a ___ to produce",
+       "giaiThich": "\"a forecast for twenty-four hours ahead took almost exactly a day to produce, so the prediction and the weather arrived together\" ⇒ day. Bẫy \"twenty-four hours\": đó là khoảng dự báo, và ô chỉ nhận MỘT từ; \"about a ___\" cần danh từ số ít."
+      },
+      {
+       "id": "L38",
+       "kieu": "dien",
+       "dapAn": [
+        "rounding"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — Lorenz: a completely different result was caused simply by ___ the figures he typed in",
+       "giaiThich": "\"His first thought was a fault in the machine. In fact the cause was that the print-out showed three decimal places where the computer had been working with six. Merely rounding the numbers… had been enough\" ⇒ rounding (làm tròn số). Sau giới từ \"by\" cần V-ing. Bẫy \"fault\": phỏng đoán ĐẦU TIÊN, bị bác bằng \"In fact\"."
+      },
+      {
+       "id": "L39",
+       "kieu": "dien",
+       "dapAn": [
+        "weeks"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — detailed forecasts cannot look further ahead than about two ___",
+       "giaiThich": "\"It isn't a matter of days, as pessimists once said, and it will never be months. The usual estimate is about two weeks.\" ⇒ weeks. Ba đơn vị thời gian liền nhau, hai cái đầu bị phủ định — bẫy phủ định chuỗi điển hình của band 8."
+      },
+      {
+       "id": "L40",
+       "kieu": "dien",
+       "dapAn": [
+        "probability"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe history of weather forecasting — the model is run many times, so that forecasters can state a ___",
+       "giaiThich": "\"a modern forecast doesn't promise you rain tomorrow. It gives you a probability, seventy per cent, say\" ⇒ probability (xác suất). Chính tả: p-r-o-b-a-b-i-l-i-t-y. Bẫy \"confidence\" / \"uncertainty\": được nhắc ở câu trước nhưng thứ dự báo viên NÊU RA cho người dân là xác suất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "ten": "Academic Reading",
+   "kyNang": "doc",
+   "phut": 60,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     33,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     27,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     19,
+     5.5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Passage 1 — Câu 1–6. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+     "doan": "READING PASSAGE 1\nTHE ECONOMY IN A WATER TANK\nHow an engineer turned student used plumbing to explain the flow of a nation's money\n\nIn November 1949, the members of a seminar at the London School of Economics gathered to watch a demonstration by a man whom few of them knew. Bill Phillips was thirty-five, a mature student from New Zealand who had only just scraped through a degree in sociology, and what he wheeled into the room looked less like a contribution to economics than a piece of plumbing: a frame some two metres high, hung with transparent plastic tanks and pipes, through which pink-coloured water was driven by a motor said to have been salvaged from a wartime bomber. Some of the audience, it was later reported, had come expecting to be amused. Within a year, the inventor had been appointed to the teaching staff.\nNothing in Phillips's early life had pointed towards a university. Born on a dairy farm in 1914, he left school at fifteen to train as an electrician, and spent several years drifting through Australia, where he worked in a gold mine and hunted crocodiles, before reaching Britain in 1937. During the Second World War he was held for more than three years in a prison camp, where, at considerable risk, he built a radio small enough to be concealed from the guards. When he enrolled at the School after the war, what caught his attention was not his own subject but the new economics of John Maynard Keynes, which treated a nation's income as something that flowed in a circle between households, firms and the state.\nTo an engineer, this language of flows and reservoirs was familiar. The economists of the day could describe, with equations, the position in which an economy would eventually settle after, say, a rise in taxation. What they found far more difficult was to show what happened on the way there, since the necessary calculations, performed by hand, were hopelessly slow. Phillips's idea was to let water do the arithmetic. With the help of a friend, the economist Walter Newlyn, he spent the summer of 1949 assembling the machine in a garage belonging to his landlady in Croydon, south of London, at a cost of about £400.\nThe principle was simple: water stood for money. At the foot of the machine a pump lifted it to the top, from where it began to fall down a central channel as the nation's income. The first thing to happen to it, as to any income, was that part was drawn off to one side as taxes and held in a tank representing the government, which returned it to the main stream lower down as public spending. A little further on, a second share was diverted into a tank of savings, and re-entered the flow only at the rate at which firms were willing to invest. What remained ran on down the centre as household spending. Near the bottom, some of the stream leaked away to a tank standing for the rest of the world, in payment for imports, while a pipe brought in the money earned by exports. Whatever arrived in the tank at the base was the income available for the next circuit. The operator could alter the rate of tax, or people's willingness to save, by adjusting a series of valves, and the outcome was recorded by a pen which, attached to a float in the lowest tank, traced the changing level of national income on a moving sheet of paper.\nWhat the machine could do, and equations on a blackboard could not, was to show change as it happened. Open a valve to reduce taxation, and the observer saw the levels in every tank rise and fall, overshoot and settle, over several minutes. Its results were said to agree with the calculated answers to within a few per cent, a degree of precision that was more than adequate at a time when the official statistics themselves were far from exact. It was also, and this was perhaps its greatest value, a superb teaching device. Students who had struggled with the idea that saving and investment are separate decisions, taken by different people, could watch the two flows being regulated by separate valves.\nAbout a dozen machines were eventually built. Several went to universities, among them Cambridge, Oxford and Harvard; others were bought by a car manufacturer and by the central bank of Guatemala. It was in the United States that the device acquired the name by which it is now known, the MONIAC, apparently in imitation of ENIAC, one of the first electronic computers. The comparison was to prove an unfortunate one. Within a few years, electronic computers could solve the same problems more quickly, more precisely and without the risk of a flood, and one by one the water machines were pushed into storerooms.\nPhillips himself moved on. He became a professor at the School in 1958, the year in which he published the paper for which most economists remember him: a study of almost a century of British records suggesting that when unemployment was low, wages tended to rise more quickly. Yet in one respect the machine has outlived its rivals. Of the handful that survive, one, restored at the University of Cambridge, is still set running for students from time to time, and it still draws a crowd.",
+     "cau": [
+      {
+       "id": "R1",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nPhillips had obtained outstanding results in his degree by the time he demonstrated his machine.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Bài: Phillips \"had only just scraped through a degree in sociology\" — \"scrape through\" = đỗ vừa sát nút ⇒ trái với \"outstanding results\" ⇒ FALSE. Từ band 8 quyết định cả câu là một cụm động từ; không biết \"scrape through\" thì dễ chọn NOT GIVEN."
+      },
+      {
+       "id": "R2",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe radio that Phillips built in the prison camp was eventually found by his captors.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói ông dựng chiếc radio \"at considerable risk… small enough to be concealed from the guards\" — đủ nhỏ để GIẤU, không nói cuối cùng có bị phát hiện hay không ⇒ NOT GIVEN. Bẫy: \"risk\" + \"guards\" khiến người đọc tự viết tiếp câu chuyện (chọn FALSE vì \"giấu được\" — nhưng \"đủ nhỏ để giấu\" không khẳng định là không bao giờ bị tìm thấy)."
+      },
+      {
+       "id": "R3",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nBefore the machine existed, economists had no means of working out the final effect of a change in policy.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"The economists of the day could describe, with equations, the position in which an economy would eventually settle\" — họ TÍNH ĐƯỢC điểm cuối; cái khó là \"what happened on the way there\" ⇒ câu đề nói \"no means of working out the final effect\" ⇒ FALSE. Bẫy band 8: đề đổi \"quãng đường\" thành \"kết quả cuối\" — đúng chủ đề, sai vế."
+      },
+      {
+       "id": "R4",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nPhillips met the whole cost of building the machine out of his own pocket.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài cho biết chi phí \"at a cost of about £400\" và Newlyn GIÚP (\"With the help of a friend\") — nhưng \"help\" ở đây không nói là giúp tiền hay giúp công, và không nói ai trả ⇒ NOT GIVEN. Đừng suy \"ga-ra của bà chủ trọ ⇒ ông nghèo ⇒ có người cho vay\"."
+      },
+      {
+       "id": "R5",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe machine was accurate enough, given the quality of the economic data available in that period.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"a degree of precision that was more than adequate at a time when the official statistics themselves were far from exact\" — \"more than adequate\" = \"accurate enough\"; \"official statistics… far from exact\" = \"the quality of the economic data available\" ⇒ TRUE. Paraphrase mức 4: đổi cả hai vế + đổi cấu trúc (mệnh đề thời gian → \"given…\")."
+      },
+      {
+       "id": "R6",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe machine was given its present name in America.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"It was in the United States that the device acquired the name by which it is now known, the MONIAC\" — câu chẻ nhấn nơi chốn; \"acquired the name by which it is now known\" = \"was given its present name\" ⇒ TRUE."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 7–10. Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE ECONOMY IN A WATER TANK\nHow an engineer turned student used plumbing to explain the flow of a nation's money\n\nIn November 1949, the members of a seminar at the London School of Economics gathered to watch a demonstration by a man whom few of them knew. Bill Phillips was thirty-five, a mature student from New Zealand who had only just scraped through a degree in sociology, and what he wheeled into the room looked less like a contribution to economics than a piece of plumbing: a frame some two metres high, hung with transparent plastic tanks and pipes, through which pink-coloured water was driven by a motor said to have been salvaged from a wartime bomber. Some of the audience, it was later reported, had come expecting to be amused. Within a year, the inventor had been appointed to the teaching staff.\nNothing in Phillips's early life had pointed towards a university. Born on a dairy farm in 1914, he left school at fifteen to train as an electrician, and spent several years drifting through Australia, where he worked in a gold mine and hunted crocodiles, before reaching Britain in 1937. During the Second World War he was held for more than three years in a prison camp, where, at considerable risk, he built a radio small enough to be concealed from the guards. When he enrolled at the School after the war, what caught his attention was not his own subject but the new economics of John Maynard Keynes, which treated a nation's income as something that flowed in a circle between households, firms and the state.\nTo an engineer, this language of flows and reservoirs was familiar. The economists of the day could describe, with equations, the position in which an economy would eventually settle after, say, a rise in taxation. What they found far more difficult was to show what happened on the way there, since the necessary calculations, performed by hand, were hopelessly slow. Phillips's idea was to let water do the arithmetic. With the help of a friend, the economist Walter Newlyn, he spent the summer of 1949 assembling the machine in a garage belonging to his landlady in Croydon, south of London, at a cost of about £400.\nThe principle was simple: water stood for money. At the foot of the machine a pump lifted it to the top, from where it began to fall down a central channel as the nation's income. The first thing to happen to it, as to any income, was that part was drawn off to one side as taxes and held in a tank representing the government, which returned it to the main stream lower down as public spending. A little further on, a second share was diverted into a tank of savings, and re-entered the flow only at the rate at which firms were willing to invest. What remained ran on down the centre as household spending. Near the bottom, some of the stream leaked away to a tank standing for the rest of the world, in payment for imports, while a pipe brought in the money earned by exports. Whatever arrived in the tank at the base was the income available for the next circuit. The operator could alter the rate of tax, or people's willingness to save, by adjusting a series of valves, and the outcome was recorded by a pen which, attached to a float in the lowest tank, traced the changing level of national income on a moving sheet of paper.\nWhat the machine could do, and equations on a blackboard could not, was to show change as it happened. Open a valve to reduce taxation, and the observer saw the levels in every tank rise and fall, overshoot and settle, over several minutes. Its results were said to agree with the calculated answers to within a few per cent, a degree of precision that was more than adequate at a time when the official statistics themselves were far from exact. It was also, and this was perhaps its greatest value, a superb teaching device. Students who had struggled with the idea that saving and investment are separate decisions, taken by different people, could watch the two flows being regulated by separate valves.\nAbout a dozen machines were eventually built. Several went to universities, among them Cambridge, Oxford and Harvard; others were bought by a car manufacturer and by the central bank of Guatemala. It was in the United States that the device acquired the name by which it is now known, the MONIAC, apparently in imitation of ENIAC, one of the first electronic computers. The comparison was to prove an unfortunate one. Within a few years, electronic computers could solve the same problems more quickly, more precisely and without the risk of a flood, and one by one the water machines were pushed into storerooms.\nPhillips himself moved on. He became a professor at the School in 1958, the year in which he published the paper for which most economists remember him: a study of almost a century of British records suggesting that when unemployment was low, wages tended to rise more quickly. Yet in one respect the machine has outlived its rivals. Of the handful that survive, one, restored at the University of Cambridge, is still set running for students from time to time, and it still draws a crowd.\n\n────────\nHOW THE MACHINE REPRESENTED AN ECONOMY\nCâu 7–10. Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.\n• water (= money) was raised from the base to the top by a (7) ______\n• money collected as (8) ______ was held in the government tank and later came back as public spending\n• money set aside as (9) ______ rejoined the flow only when firms invested it\n• money spent on (10) ______ drained into a tank representing other countries\n• the operator changed conditions by means of valves; a pen drew the level of national income",
+     "cau": [
+      {
+       "id": "R7",
+       "kieu": "dien",
+       "dapAn": [
+        "pump"
+       ],
+       "de": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.\nHow the machine represented an economy — water (= money) was raised from the base to the top by a ___",
+       "giaiThich": "\"At the foot of the machine a pump lifted it to the top\" — \"raised from the base to the top by a ___\" ⇒ pump. Bẫy \"motor\" (đoạn 1: nước \"was driven by a motor\"): từ đó nằm ở phần kể chuyện; câu tả đúng việc ĐƯA NƯỚC LÊN ĐỈNH dùng \"pump\"."
+      },
+      {
+       "id": "R8",
+       "kieu": "dien",
+       "dapAn": [
+        "taxes"
+       ],
+       "de": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.\nHow the machine represented an economy — money collected as ___ was held in the government tank and later came back as public spending",
+       "giaiThich": "\"part was drawn off to one side as taxes and held in a tank representing the government, which returned it to the main stream lower down as public spending\" ⇒ taxes. Không điền \"taxation\" (xuất hiện ở đoạn khác, không nằm trong câu tả dòng chảy) hay \"tax\" (bài viết \"the rate of tax\" khi nói về van) — đề bắt chép đúng từ của câu chứa thông tin."
+      },
+      {
+       "id": "R9",
+       "kieu": "dien",
+       "dapAn": [
+        "savings"
+       ],
+       "de": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.\nHow the machine represented an economy — money set aside as ___ rejoined the flow only when firms invested it",
+       "giaiThich": "\"a second share was diverted into a tank of savings, and re-entered the flow only at the rate at which firms were willing to invest\" — \"set aside\" = \"diverted into a tank of\"; \"rejoined the flow only when firms invested it\" = \"re-entered the flow only at the rate…\" ⇒ savings."
+      },
+      {
+       "id": "R10",
+       "kieu": "dien",
+       "dapAn": [
+        "imports"
+       ],
+       "de": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.\nHow the machine represented an economy — money spent on ___ drained into a tank representing other countries",
+       "giaiThich": "\"some of the stream leaked away to a tank standing for the rest of the world, in payment for imports\" — \"drained into a tank representing other countries\" = \"leaked away to a tank standing for the rest of the world\" ⇒ imports. Bẫy \"exports\": dòng chảy NGƯỢC vào (\"a pipe brought in the money earned by exports\")."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 11–13. Complete the table below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE ECONOMY IN A WATER TANK\nHow an engineer turned student used plumbing to explain the flow of a nation's money\n\nIn November 1949, the members of a seminar at the London School of Economics gathered to watch a demonstration by a man whom few of them knew. Bill Phillips was thirty-five, a mature student from New Zealand who had only just scraped through a degree in sociology, and what he wheeled into the room looked less like a contribution to economics than a piece of plumbing: a frame some two metres high, hung with transparent plastic tanks and pipes, through which pink-coloured water was driven by a motor said to have been salvaged from a wartime bomber. Some of the audience, it was later reported, had come expecting to be amused. Within a year, the inventor had been appointed to the teaching staff.\nNothing in Phillips's early life had pointed towards a university. Born on a dairy farm in 1914, he left school at fifteen to train as an electrician, and spent several years drifting through Australia, where he worked in a gold mine and hunted crocodiles, before reaching Britain in 1937. During the Second World War he was held for more than three years in a prison camp, where, at considerable risk, he built a radio small enough to be concealed from the guards. When he enrolled at the School after the war, what caught his attention was not his own subject but the new economics of John Maynard Keynes, which treated a nation's income as something that flowed in a circle between households, firms and the state.\nTo an engineer, this language of flows and reservoirs was familiar. The economists of the day could describe, with equations, the position in which an economy would eventually settle after, say, a rise in taxation. What they found far more difficult was to show what happened on the way there, since the necessary calculations, performed by hand, were hopelessly slow. Phillips's idea was to let water do the arithmetic. With the help of a friend, the economist Walter Newlyn, he spent the summer of 1949 assembling the machine in a garage belonging to his landlady in Croydon, south of London, at a cost of about £400.\nThe principle was simple: water stood for money. At the foot of the machine a pump lifted it to the top, from where it began to fall down a central channel as the nation's income. The first thing to happen to it, as to any income, was that part was drawn off to one side as taxes and held in a tank representing the government, which returned it to the main stream lower down as public spending. A little further on, a second share was diverted into a tank of savings, and re-entered the flow only at the rate at which firms were willing to invest. What remained ran on down the centre as household spending. Near the bottom, some of the stream leaked away to a tank standing for the rest of the world, in payment for imports, while a pipe brought in the money earned by exports. Whatever arrived in the tank at the base was the income available for the next circuit. The operator could alter the rate of tax, or people's willingness to save, by adjusting a series of valves, and the outcome was recorded by a pen which, attached to a float in the lowest tank, traced the changing level of national income on a moving sheet of paper.\nWhat the machine could do, and equations on a blackboard could not, was to show change as it happened. Open a valve to reduce taxation, and the observer saw the levels in every tank rise and fall, overshoot and settle, over several minutes. Its results were said to agree with the calculated answers to within a few per cent, a degree of precision that was more than adequate at a time when the official statistics themselves were far from exact. It was also, and this was perhaps its greatest value, a superb teaching device. Students who had struggled with the idea that saving and investment are separate decisions, taken by different people, could watch the two flows being regulated by separate valves.\nAbout a dozen machines were eventually built. Several went to universities, among them Cambridge, Oxford and Harvard; others were bought by a car manufacturer and by the central bank of Guatemala. It was in the United States that the device acquired the name by which it is now known, the MONIAC, apparently in imitation of ENIAC, one of the first electronic computers. The comparison was to prove an unfortunate one. Within a few years, electronic computers could solve the same problems more quickly, more precisely and without the risk of a flood, and one by one the water machines were pushed into storerooms.\nPhillips himself moved on. He became a professor at the School in 1958, the year in which he published the paper for which most economists remember him: a study of almost a century of British records suggesting that when unemployment was low, wages tended to rise more quickly. Yet in one respect the machine has outlived its rivals. Of the handful that survive, one, restored at the University of Cambridge, is still set running for students from time to time, and it still draws a crowd.\n\n────────\nPHILLIPS AND HIS MACHINE\nCâu 11–13. Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nDate: summer 1949 · Event: the machine is assembled in a (11) ______ in Croydon\nDate: November 1949 · Event: the machine is shown to a group of economists in London\nDate: 1950s · Event: the machines are gradually replaced by electronic (12) ______\nDate: 1958 · Event: Phillips is made a (13) ______ and publishes his best-known paper",
+     "cau": [
+      {
+       "id": "R11",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nPhillips and his machine — summer 1949 — Event: the machine is assembled in a ___ in Croydon",
+       "dapAn": [
+        "garage"
+       ],
+       "giaiThich": "\"he spent the summer of 1949 assembling the machine in a garage belonging to his landlady in Croydon\" ⇒ garage. Bẫy \"seminar\" / \"School\": nơi TRÌNH DIỄN (hàng dưới của bảng), không phải nơi lắp."
+      },
+      {
+       "id": "R12",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nPhillips and his machine — 1950s — Event: the machines are gradually replaced by electronic ___",
+       "dapAn": [
+        "computers"
+       ],
+       "giaiThich": "\"Within a few years, electronic computers could solve the same problems more quickly… and one by one the water machines were pushed into storerooms\" ⇒ computers (số nhiều — bảng viết \"electronic ___\"). Mốc \"1950s\" trong bảng phải SUY từ \"Within a few years\" sau 1949 — bài không in con số đó ở câu này."
+      },
+      {
+       "id": "R13",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.\nPhillips and his machine — 1958 — Event: Phillips is made a ___ and publishes his best-known paper",
+       "dapAn": [
+        "professor"
+       ],
+       "giaiThich": "\"He became a professor at the School in 1958, the year in which he published the paper for which most economists remember him\" — \"is made a ___\" = \"became a\"; \"best-known paper\" = \"the paper for which most economists remember him\" ⇒ professor. Bẫy \"teaching staff\" (đoạn 1): đó là 1950, và là hai từ."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 14–18. Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.",
+     "doan": "READING PASSAGE 2\nTHE MAP INSIDE THE HEAD\nWhat rats, taxi drivers and a mobile game have revealed about how the brain knows where it is\n\nA  In the 1940s, the dominant school of American psychology held that an animal finding its way through a maze was merely repeating a chain of movements, each of which had been rewarded in the past. Edward Tolman, working in California, thought otherwise. In one of his experiments, rats that had learned a roundabout route to a food box found the usual path blocked and were offered a choice of new ones; a striking number chose the path that pointed directly at the place where the food lay, which no chain of remembered turns could explain. Tolman concluded, in a paper of 1948, that the animals carried something like a map of their surroundings. The suggestion was received politely and then largely set aside. A map was only a figure of speech as long as nobody could say where in the brain it was kept, or what it was made of.\nB  The first answer came in 1971 from John O'Keefe, an American working at University College London. Rather than examining what whole animals did, O'Keefe recorded the signals of individual nerve cells while rats wandered freely around a box. In a structure deep in the brain called the hippocampus, he came across cells that behaved in a way nobody had predicted. A given cell stayed almost silent until the rat entered one particular patch of floor, whereupon it fired rapidly; a neighbouring cell responded to a different patch, and a third to another. O'Keefe named them 'place cells', and argued that between them they formed exactly the kind of internal chart that Tolman had imagined. For some years, many of his colleagues remained unconvinced.\nC  A chart of that kind, however, is of limited use without some means of judging distance and direction, and the place cells offered no obvious way of supplying one. The missing element was found in 2005 by May-Britt and Edvard Moser, a Norwegian couple who had spent a short time in O'Keefe's laboratory before setting up their own in Trondheim. Recording from a region next to the hippocampus, they found cells which fired not at one location but at many, and when these locations were plotted on a plan of the floor they turned out to lie at the corners of a lattice of triangles, as regular as the pattern on a sheet of graph paper. These 'grid cells' appear to give the brain a scale against which movement can be measured. In 2014 O'Keefe and the Mosers shared a Nobel Prize.\nD  Whether any of this applied to people was a question taken up by Eleanor Maguire, also in London, who saw that the city possessed an unusual group of experts: the drivers of its black taxis, who must memorise some 25,000 streets before they are licensed. In 2000 Maguire reported that the rear part of the hippocampus was larger in these drivers than in other men, and largest in those who had been driving longest. Sceptics pointed out that people born with a generous hippocampus might simply be the ones drawn to the job. Maguire's team therefore followed 79 trainees, scanning them at the outset, when their brains did not differ from those of other people, and again four years later. The region had grown in the 39 who qualified, but not in those who gave up. Nor had an earlier comparison found any such enlargement in drivers of buses, who cover as many miles but follow fixed routes. There was a cost, too: on certain tests of memory for new visual information, the qualified drivers performed worse than the others.\nE  The same regions are among the first to be damaged in Alzheimer's disease, which may be why losing one's way in familiar surroundings is so often an early symptom, appearing before any obvious loss of memory. The difficulty for doctors has been to know what counts as normal for a person of a given age and background. In 2016 a team including Hugo Spiers, another London researcher, addressed the problem with a mobile game in which players steer a boat through a series of mazes. More than four million people took part, providing a standard against which an individual's performance might one day be assessed long before other signs of the illness appear.\nF  If the hippocampus grows with use, it is natural to wonder what happens when its work is handed to a machine. In a study published in 2017, Spiers asked volunteers lying in a scanner to find their way through a simulation of central London. When they planned routes for themselves, the hippocampus became markedly more active each time they entered a new street, and the more options the street offered, the stronger the response. When they merely followed spoken directions of the kind given by a satellite navigation system, no such activity was seen. It would be rash to conclude from this that such devices do lasting harm. The experiment lasted a matter of hours, and the few studies that have tracked habitual users over several years are too small to settle the matter.\nG  The most intriguing possibility raised by recent work is that the brain's cartography is not confined to physical space at all. It has long been puzzling that the hippocampus should be responsible both for recalling what happened last week and for finding the way home. Some researchers now suspect that these are aspects of a single function: that the machinery which evolved to chart territory was later borrowed to arrange other kinds of knowledge, so that facts, moments in time and even social relationships are stored according to how 'near' or 'far' they lie from one another. The evidence is still thin. But if the idea is right, the everyday habit of speaking of close friends, distant relatives and unfamiliar ground in an argument may be rather more than a metaphor.",
+     "cau": [
+      {
+       "id": "R14",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\nan account of how a rival explanation for a finding was eliminated",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"a rival explanation… eliminated\": đoạn D — người hoài nghi cho rằng người có hải mã to sẵn mới theo nghề (\"Sceptics pointed out…\"); nhóm Maguire \"therefore followed 79 trainees\", lúc đầu não họ không khác ai, sau bốn năm vùng đó lớn lên ở người đỗ ⇒ loại bỏ cách giải thích kia ⇒ D. Paraphrase mức 4: không chữ nào của câu hỏi có trong đoạn."
+      },
+      {
+       "id": "R15",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\nthe suggestion that some everyday expressions may reflect the way knowledge is actually organised",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Đoạn G, câu cuối: nếu giả thuyết đúng thì \"the everyday habit of speaking of close friends, distant relatives and unfamiliar ground in an argument may be rather more than a metaphor\" ⇒ G. \"everyday expressions\" = \"close friends, distant relatives…\"; \"the way knowledge is actually organised\" = \"stored according to how 'near' or 'far'\"."
+      },
+      {
+       "id": "R16",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\na result that an explanation based on habit was unable to account for",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn A: chuột chọn đường chỉ thẳng tới chỗ có thức ăn, \"which no chain of remembered turns could explain\" — \"an explanation based on habit\" = thuyết chuỗi động tác được thưởng ⇒ A. Bẫy B: đoạn B cũng có kết quả bất ngờ, nhưng không đặt nó đối lập với thuyết thói quen."
+      },
+      {
+       "id": "R17",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\na warning against reading too much into a small amount of research",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Đoạn F: \"It would be rash to conclude from this that such devices do lasting harm. The experiment lasted a matter of hours, and the few studies… are too small to settle the matter.\" ⇒ F. Bẫy E: đoạn E cũng nói về cái CHƯA biết (thế nào là bình thường) nhưng không cảnh báo chuyện suy diễn quá đà."
+      },
+      {
+       "id": "R18",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\na change of method that led to an observation nobody had expected",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn B: \"Rather than examining what whole animals did, O'Keefe recorded the signals of individual nerve cells\" (đổi phương pháp) → \"he came across cells that behaved in a way nobody had predicted\" ⇒ B. Bẫy C: vợ chồng Moser cũng ghi tín hiệu tế bào nhưng đoạn C không nói họ đổi phương pháp. Đáp án cả nhóm: D, G, A, F, B — đoạn C và E không dùng."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 19–22. Look at the following statements (Questions 19–22) and the list of researchers below. Match each statement with the correct researcher or researchers, A–E. NB You may use any letter only once.",
+     "doan": "READING PASSAGE 2\nTHE MAP INSIDE THE HEAD\nWhat rats, taxi drivers and a mobile game have revealed about how the brain knows where it is\n\nA  In the 1940s, the dominant school of American psychology held that an animal finding its way through a maze was merely repeating a chain of movements, each of which had been rewarded in the past. Edward Tolman, working in California, thought otherwise. In one of his experiments, rats that had learned a roundabout route to a food box found the usual path blocked and were offered a choice of new ones; a striking number chose the path that pointed directly at the place where the food lay, which no chain of remembered turns could explain. Tolman concluded, in a paper of 1948, that the animals carried something like a map of their surroundings. The suggestion was received politely and then largely set aside. A map was only a figure of speech as long as nobody could say where in the brain it was kept, or what it was made of.\nB  The first answer came in 1971 from John O'Keefe, an American working at University College London. Rather than examining what whole animals did, O'Keefe recorded the signals of individual nerve cells while rats wandered freely around a box. In a structure deep in the brain called the hippocampus, he came across cells that behaved in a way nobody had predicted. A given cell stayed almost silent until the rat entered one particular patch of floor, whereupon it fired rapidly; a neighbouring cell responded to a different patch, and a third to another. O'Keefe named them 'place cells', and argued that between them they formed exactly the kind of internal chart that Tolman had imagined. For some years, many of his colleagues remained unconvinced.\nC  A chart of that kind, however, is of limited use without some means of judging distance and direction, and the place cells offered no obvious way of supplying one. The missing element was found in 2005 by May-Britt and Edvard Moser, a Norwegian couple who had spent a short time in O'Keefe's laboratory before setting up their own in Trondheim. Recording from a region next to the hippocampus, they found cells which fired not at one location but at many, and when these locations were plotted on a plan of the floor they turned out to lie at the corners of a lattice of triangles, as regular as the pattern on a sheet of graph paper. These 'grid cells' appear to give the brain a scale against which movement can be measured. In 2014 O'Keefe and the Mosers shared a Nobel Prize.\nD  Whether any of this applied to people was a question taken up by Eleanor Maguire, also in London, who saw that the city possessed an unusual group of experts: the drivers of its black taxis, who must memorise some 25,000 streets before they are licensed. In 2000 Maguire reported that the rear part of the hippocampus was larger in these drivers than in other men, and largest in those who had been driving longest. Sceptics pointed out that people born with a generous hippocampus might simply be the ones drawn to the job. Maguire's team therefore followed 79 trainees, scanning them at the outset, when their brains did not differ from those of other people, and again four years later. The region had grown in the 39 who qualified, but not in those who gave up. Nor had an earlier comparison found any such enlargement in drivers of buses, who cover as many miles but follow fixed routes. There was a cost, too: on certain tests of memory for new visual information, the qualified drivers performed worse than the others.\nE  The same regions are among the first to be damaged in Alzheimer's disease, which may be why losing one's way in familiar surroundings is so often an early symptom, appearing before any obvious loss of memory. The difficulty for doctors has been to know what counts as normal for a person of a given age and background. In 2016 a team including Hugo Spiers, another London researcher, addressed the problem with a mobile game in which players steer a boat through a series of mazes. More than four million people took part, providing a standard against which an individual's performance might one day be assessed long before other signs of the illness appear.\nF  If the hippocampus grows with use, it is natural to wonder what happens when its work is handed to a machine. In a study published in 2017, Spiers asked volunteers lying in a scanner to find their way through a simulation of central London. When they planned routes for themselves, the hippocampus became markedly more active each time they entered a new street, and the more options the street offered, the stronger the response. When they merely followed spoken directions of the kind given by a satellite navigation system, no such activity was seen. It would be rash to conclude from this that such devices do lasting harm. The experiment lasted a matter of hours, and the few studies that have tracked habitual users over several years are too small to settle the matter.\nG  The most intriguing possibility raised by recent work is that the brain's cartography is not confined to physical space at all. It has long been puzzling that the hippocampus should be responsible both for recalling what happened last week and for finding the way home. Some researchers now suspect that these are aspects of a single function: that the machinery which evolved to chart territory was later borrowed to arrange other kinds of knowledge, so that facts, moments in time and even social relationships are stored according to how 'near' or 'far' they lie from one another. The evidence is still thin. But if the idea is right, the everyday habit of speaking of close friends, distant relatives and unfamiliar ground in an argument may be rather more than a metaphor.",
+     "cau": [
+      {
+       "id": "R19",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–22) and the list of researchers below. Match each statement with the correct researcher or researchers, A–E. NB You may use any letter only once.\ngathered information from a very large number of members of the public",
+       "luaChon": [
+        "A. Edward Tolman",
+        "B. John O'Keefe",
+        "C. May-Britt and Edvard Moser",
+        "D. Eleanor Maguire",
+        "E. Hugo Spiers"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Spiers (đoạn E): trò chơi di động — \"More than four million people took part\" ⇒ E. Bẫy D: Maguire có 79 học viên — \"trainees\", không phải \"members of the public\", và không \"very large\"."
+      },
+      {
+       "id": "R20",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–22) and the list of researchers below. Match each statement with the correct researcher or researchers, A–E. NB You may use any letter only once.\ninferred the existence of an internal map from behaviour alone",
+       "luaChon": [
+        "A. Edward Tolman",
+        "B. John O'Keefe",
+        "C. May-Britt and Edvard Moser",
+        "D. Eleanor Maguire",
+        "E. Hugo Spiers"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Tolman (đoạn A): chỉ quan sát chuột chọn đường rồi \"concluded… that the animals carried something like a map of their surroundings\" — không đo gì trong não ⇒ A (\"from behaviour alone\"). Bẫy B: O'Keefe nói về \"internal chart\" nhưng bằng tín hiệu tế bào, tức KHÔNG chỉ từ hành vi."
+      },
+      {
+       "id": "R21",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–22) and the list of researchers below. Match each statement with the correct researcher or researchers, A–E. NB You may use any letter only once.\nfound that one ability may be gained at the expense of another",
+       "luaChon": [
+        "A. Edward Tolman",
+        "B. John O'Keefe",
+        "C. May-Britt and Edvard Moser",
+        "D. Eleanor Maguire",
+        "E. Hugo Spiers"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Maguire (đoạn D): \"There was a cost, too: on certain tests of memory for new visual information, the qualified drivers performed worse than the others\" — giỏi tìm đường nhưng kém ở trí nhớ khác ⇒ D. Paraphrase mức 4: \"gained at the expense of another\" = \"a cost, too… performed worse\"."
+      },
+      {
+       "id": "R22",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–22) and the list of researchers below. Match each statement with the correct researcher or researchers, A–E. NB You may use any letter only once.\nmet with scepticism after linking the activity of single cells to an animal's position",
+       "luaChon": [
+        "A. Edward Tolman",
+        "B. John O'Keefe",
+        "C. May-Britt and Edvard Moser",
+        "D. Eleanor Maguire",
+        "E. Hugo Spiers"
+       ],
+       "dapAn": 1,
+       "giaiThich": "O'Keefe (đoạn B): mỗi tế bào phóng điện khi chuột vào MỘT khoảng sàn; \"For some years, many of his colleagues remained unconvinced.\" ⇒ B. Bẫy A: ý của Tolman cũng bị gác lại (\"received politely and then largely set aside\") nhưng ông không ghi hoạt động tế bào; chữ C (vợ chồng Moser) là phương án thừa."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 23–26. Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 2\nTHE MAP INSIDE THE HEAD\nWhat rats, taxi drivers and a mobile game have revealed about how the brain knows where it is\n\nA  In the 1940s, the dominant school of American psychology held that an animal finding its way through a maze was merely repeating a chain of movements, each of which had been rewarded in the past. Edward Tolman, working in California, thought otherwise. In one of his experiments, rats that had learned a roundabout route to a food box found the usual path blocked and were offered a choice of new ones; a striking number chose the path that pointed directly at the place where the food lay, which no chain of remembered turns could explain. Tolman concluded, in a paper of 1948, that the animals carried something like a map of their surroundings. The suggestion was received politely and then largely set aside. A map was only a figure of speech as long as nobody could say where in the brain it was kept, or what it was made of.\nB  The first answer came in 1971 from John O'Keefe, an American working at University College London. Rather than examining what whole animals did, O'Keefe recorded the signals of individual nerve cells while rats wandered freely around a box. In a structure deep in the brain called the hippocampus, he came across cells that behaved in a way nobody had predicted. A given cell stayed almost silent until the rat entered one particular patch of floor, whereupon it fired rapidly; a neighbouring cell responded to a different patch, and a third to another. O'Keefe named them 'place cells', and argued that between them they formed exactly the kind of internal chart that Tolman had imagined. For some years, many of his colleagues remained unconvinced.\nC  A chart of that kind, however, is of limited use without some means of judging distance and direction, and the place cells offered no obvious way of supplying one. The missing element was found in 2005 by May-Britt and Edvard Moser, a Norwegian couple who had spent a short time in O'Keefe's laboratory before setting up their own in Trondheim. Recording from a region next to the hippocampus, they found cells which fired not at one location but at many, and when these locations were plotted on a plan of the floor they turned out to lie at the corners of a lattice of triangles, as regular as the pattern on a sheet of graph paper. These 'grid cells' appear to give the brain a scale against which movement can be measured. In 2014 O'Keefe and the Mosers shared a Nobel Prize.\nD  Whether any of this applied to people was a question taken up by Eleanor Maguire, also in London, who saw that the city possessed an unusual group of experts: the drivers of its black taxis, who must memorise some 25,000 streets before they are licensed. In 2000 Maguire reported that the rear part of the hippocampus was larger in these drivers than in other men, and largest in those who had been driving longest. Sceptics pointed out that people born with a generous hippocampus might simply be the ones drawn to the job. Maguire's team therefore followed 79 trainees, scanning them at the outset, when their brains did not differ from those of other people, and again four years later. The region had grown in the 39 who qualified, but not in those who gave up. Nor had an earlier comparison found any such enlargement in drivers of buses, who cover as many miles but follow fixed routes. There was a cost, too: on certain tests of memory for new visual information, the qualified drivers performed worse than the others.\nE  The same regions are among the first to be damaged in Alzheimer's disease, which may be why losing one's way in familiar surroundings is so often an early symptom, appearing before any obvious loss of memory. The difficulty for doctors has been to know what counts as normal for a person of a given age and background. In 2016 a team including Hugo Spiers, another London researcher, addressed the problem with a mobile game in which players steer a boat through a series of mazes. More than four million people took part, providing a standard against which an individual's performance might one day be assessed long before other signs of the illness appear.\nF  If the hippocampus grows with use, it is natural to wonder what happens when its work is handed to a machine. In a study published in 2017, Spiers asked volunteers lying in a scanner to find their way through a simulation of central London. When they planned routes for themselves, the hippocampus became markedly more active each time they entered a new street, and the more options the street offered, the stronger the response. When they merely followed spoken directions of the kind given by a satellite navigation system, no such activity was seen. It would be rash to conclude from this that such devices do lasting harm. The experiment lasted a matter of hours, and the few studies that have tracked habitual users over several years are too small to settle the matter.\nG  The most intriguing possibility raised by recent work is that the brain's cartography is not confined to physical space at all. It has long been puzzling that the hippocampus should be responsible both for recalling what happened last week and for finding the way home. Some researchers now suspect that these are aspects of a single function: that the machinery which evolved to chart territory was later borrowed to arrange other kinds of knowledge, so that facts, moments in time and even social relationships are stored according to how 'near' or 'far' they lie from one another. The evidence is still thin. But if the idea is right, the everyday habit of speaking of close friends, distant relatives and unfamiliar ground in an argument may be rather more than a metaphor.\n\n────────\nMEASURING, AND LOSING, THE SENSE OF PLACE\nCâu 23–26. Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nPlace cells alone could not tell an animal how far it had travelled. The cells discovered by the Mosers fire at points which form a network of (23) ______, and this seems to supply a scale. In people, the regions concerned are damaged early in Alzheimer's disease, so that a tendency to get lost may be noticed before any clear decline in (24) ______. To establish what is normal, researchers collected results from a (25) ______ played by millions of people. Other work suggests that the hippocampus is less active when people depend on spoken (26) ______ than when they plan a route for themselves.",
+     "cau": [
+      {
+       "id": "R23",
+       "kieu": "dien",
+       "dapAn": [
+        "triangles"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nMeasuring, and losing, the sense of place — Place cells alone could not tell an animal how far it had travelled. The cells discovered by the Mosers fire at points which form a network of ___, and this seems to supply a scale. In people, the regions concerned are damaged early in Alzheimer's disease, so that a tendency to get lost may be noticed before any clear decline in (24) …. To establish what is normal, researchers collected results from a (25) … played by millions of people. Other work suggests that the hippocampus is less active when people depend on spoken (26) … than when they plan a route for themselves.",
+       "giaiThich": "Đoạn C: các điểm phóng điện \"turned out to lie at the corners of a lattice of triangles\" — \"a network of ___\" = \"a lattice of\" ⇒ triangles. Bẫy \"graph\" / \"paper\": chỉ là phép so sánh (\"as regular as the pattern on a sheet of graph paper\")."
+      },
+      {
+       "id": "R24",
+       "kieu": "dien",
+       "dapAn": [
+        "memory"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nMeasuring, and losing, the sense of place — Place cells alone could not tell an animal how far it had travelled. The cells discovered by the Mosers fire at points which form a network of (23) …, and this seems to supply a scale. In people, the regions concerned are damaged early in Alzheimer's disease, so that a tendency to get lost may be noticed before any clear decline in ___. To establish what is normal, researchers collected results from a (25) … played by millions of people. Other work suggests that the hippocampus is less active when people depend on spoken (26) … than when they plan a route for themselves.",
+       "giaiThich": "Đoạn E: lạc đường ở nơi quen là triệu chứng sớm, \"appearing before any obvious loss of memory\" — \"clear decline in ___\" = \"obvious loss of\" ⇒ memory."
+      },
+      {
+       "id": "R25",
+       "kieu": "dien",
+       "dapAn": [
+        "game"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nMeasuring, and losing, the sense of place — Place cells alone could not tell an animal how far it had travelled. The cells discovered by the Mosers fire at points which form a network of (23) …, and this seems to supply a scale. In people, the regions concerned are damaged early in Alzheimer's disease, so that a tendency to get lost may be noticed before any clear decline in (24) …. To establish what is normal, researchers collected results from a ___ played by millions of people. Other work suggests that the hippocampus is less active when people depend on spoken (26) … than when they plan a route for themselves.",
+       "giaiThich": "Đoạn E: \"a mobile game in which players steer a boat through a series of mazes. More than four million people took part\" ⇒ game. Tóm tắt viết \"a ___ played by millions\" — \"played\" gọi đúng danh từ; không điền \"boat\" hay \"mazes\" (chi tiết của trò chơi)."
+      },
+      {
+       "id": "R26",
+       "kieu": "dien",
+       "dapAn": [
+        "directions"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nMeasuring, and losing, the sense of place — Place cells alone could not tell an animal how far it had travelled. The cells discovered by the Mosers fire at points which form a network of (23) …, and this seems to supply a scale. In people, the regions concerned are damaged early in Alzheimer's disease, so that a tendency to get lost may be noticed before any clear decline in (24) …. To establish what is normal, researchers collected results from a (25) … played by millions of people. Other work suggests that the hippocampus is less active when people depend on spoken ___ than when they plan a route for themselves.",
+       "giaiThich": "Đoạn F: \"When they merely followed spoken directions of the kind given by a satellite navigation system, no such activity was seen.\" ⇒ directions. \"depend on\" = \"merely followed\"; \"plan a route for themselves\" = \"planned routes for themselves\". Bẫy \"options\": số lối rẽ của con phố — thuộc vế TỰ tìm đường."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 27–32. Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+     "doan": "READING PASSAGE 3\nDISCOVERED OR DEVISED?\nWhy the usual account of how painters learned to show depth may rest on a misleading word\n\nEvery schoolchild who has drawn a road narrowing towards the horizon has used a technique which, we are told, was 'discovered' in Florence in the early fifteenth century. The verb deserves more attention than it usually receives. One discovers what was already there: a continent, a planet, a law of nature. To say that linear perspective was discovered is to imply that it is simply the correct way of setting down the visible world on a flat surface, and that painters before the Renaissance, and painters outside Europe, had somehow failed to notice it. I want to argue that this implication is at best a half-truth, and that our understanding of the history of art has been distorted by it.\nThe story itself is not in dispute. At some point around 1420, the architect Filippo Brunelleschi painted a small panel showing the Baptistery in Florence as it appeared from the doorway of the cathedral opposite. He made a hole in the panel and invited people to stand on the same spot, look through the hole from the back, and hold up a mirror in front of it; when the mirror was lowered, the real building appeared where its painted reflection had been, and the two were said to be indistinguishable. The panel has not survived, and we know of it only from a biography written some decades after Brunelleschi's death. In 1435 the scholar Leon Battista Alberti set out the rules in writing, describing a picture as an open window through which the subject is seen, and within a generation the method had become part of every ambitious painter's training.\nNotice, however, what the demonstration required. The viewer had to use one eye, to keep it perfectly still, and to place it at a single point fixed in advance by the painter. Under those conditions the geometry is unanswerable: light travels in straight lines, and a picture constructed according to Alberti's rules will deliver to that one eye very nearly the same pattern of light as the scene itself. This is why I call the conventional account a half-truth rather than a falsehood. Perspective is not an arbitrary code like the alphabet, which might have been otherwise in every detail. Those critics who, in the twentieth century, declared it to be nothing more than a local habit of Western painters went too far, and the ease with which people brought up in quite different traditions learn to read a photograph counts heavily against them.\nBut nobody, outside Brunelleschi's experiment, has ever looked at the world in that way. We have two eyes, not one; they are never at rest, but jump several times a second from one point of interest to another; and we walk round things. What we call seeing a room is not a single snapshot but something assembled over time out of many glances and a good deal of memory. A perspective picture is faithful to one frozen instant of this process, taken from one position, and it buys that fidelity at a price. Objects at the edges of a wide view are stretched in ways that look wrong unless the spectator stands in exactly the right spot, and a painter who wishes to show what lies behind a wall, or both sides of a face, or what happened next, is simply forbidden to do so.\nSeen in this light, the pictorial systems that perspective displaced look less like failures and more like different choices. A Chinese handscroll of the eleventh century, which was unrolled a little at a time, leads the eye through a landscape much as a walker would pass through it, and has no single viewpoint for the good reason that a journey has none. Indeed, one Chinese critic of that period is recorded as having objected to a painter who showed the eaves of buildings as they appear from below, on the grounds that a picture ought to take in the whole of a scene rather than whatever happens to be visible from one spot. The painters of medieval Europe, for their part, made the most important figure the largest, a system that conveys rank at a glance, which is information of a kind that perspective is incapable of recording. To describe such artists as not yet having learned to draw 'correctly' is to judge them by a purpose that was not theirs.\nWhy, then, does perspective strike us as so obviously right? Part of the answer, I suspect, lies in the camera. A lens projects the world onto a flat plate from a single point, exactly as Alberti prescribed, and for nearly two centuries we have been surrounded by its products. It is often said that photography proved the Renaissance painters right. It would be more accurate to say that photography was built on the same assumption, and that it has trained us so thoroughly that we now mistake that assumption for vision itself. It is telling that when painters at the beginning of the twentieth century set out to break the habit, among them the Cubists, who showed an object from several sides at once, the public found the results not merely unfamiliar but 'wrong'.\nNone of this is intended to belittle the achievement. To have worked out a consistent geometrical method for one kind of picture was a remarkable intellectual feat, and its consequences reached far beyond painting: there are historians who trace a line from it to the technical drawing on which later engineering depended. My objection is only to the word. Perspective was not found lying in nature, waiting to be noticed; it was devised, for particular purposes, by people who valued one kind of truth, namely what a motionless observer sees at a single moment, above others. To call it an invention is not to deny that it works. It is to remember that it was a choice, and that every choice of this kind leaves something out.",
+     "cau": [
+      {
+       "id": "R27",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe word 'discovered' suggests that artists of other periods and places had overlooked something.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 1: nói phối cảnh được \"discovered\" là hàm ý rằng \"painters before the Renaissance, and painters outside Europe, had somehow failed to notice it\" ⇒ khớp \"artists of other periods and places had overlooked something\" ⇒ YES. Lưu ý: tác giả KHÔNG đồng ý với hàm ý ấy, nhưng câu đề chỉ hỏi chữ đó GỢI ra điều gì — đúng như tác giả nói."
+      },
+      {
+       "id": "R28",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nScholars disagree about whether the events described in the second paragraph took place.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Câu mở đoạn 2: \"The story itself is not in dispute.\" ⇒ trái với \"Scholars disagree\" ⇒ NO. Bẫy: chi tiết \"we know of it only from a biography written some decades after\" dễ khiến bạn nghĩ câu chuyện bị nghi ngờ — tác giả nêu nguồn mỏng nhưng vẫn khẳng định không ai tranh cãi."
+      },
+      {
+       "id": "R29",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nAlberti was present when Brunelleschi demonstrated his panel.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói năm 1435 Alberti \"set out the rules in writing\" — không có thông tin ông có mặt ở buổi trình diễn của Brunelleschi hay không ⇒ NOT GIVEN. Hai tên đứng gần nhau trong một đoạn không có nghĩa là hai người gặp nhau."
+      },
+      {
+       "id": "R30",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nPerspective is as much a matter of arbitrary agreement as the alphabet is.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"Perspective is not an arbitrary code like the alphabet, which might have been otherwise in every detail.\" ⇒ tác giả bác thẳng ⇒ NO. Đây là phần NHƯỢNG BỘ của bài (phối cảnh có cơ sở hình học) — người đọc lướt, chỉ nhớ luận điểm chính \"phối cảnh là phát minh\", sẽ chọn nhầm YES."
+      },
+      {
+       "id": "R31",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nPhotography has made it harder for people to see that perspective rests on an assumption.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 6: nhiếp ảnh \"has trained us so thoroughly that we now mistake that assumption for vision itself\" — ta lầm giả định với chính sự nhìn ⇒ khó nhận ra đó là giả định ⇒ YES. Paraphrase mức 4 (ý ẩn): bài không có chữ \"harder\" hay \"recognise\"."
+      },
+      {
+       "id": "R32",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe Cubists were directly influenced by the art of other continents.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói phái Lập thể \"showed an object from several sides at once\" và công chúng thấy \"wrong\" — không nói họ chịu ảnh hưởng từ nghệ thuật châu lục khác ⇒ NOT GIVEN. Bẫy kiến thức ngoài bài: ngoài đời điều này có thể đúng, nhưng YNNG chỉ chấm theo điều TÁC GIẢ viết."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 33–36. Choose the correct letter, A, B, C or D.",
+     "doan": "READING PASSAGE 3\nDISCOVERED OR DEVISED?\nWhy the usual account of how painters learned to show depth may rest on a misleading word\n\nEvery schoolchild who has drawn a road narrowing towards the horizon has used a technique which, we are told, was 'discovered' in Florence in the early fifteenth century. The verb deserves more attention than it usually receives. One discovers what was already there: a continent, a planet, a law of nature. To say that linear perspective was discovered is to imply that it is simply the correct way of setting down the visible world on a flat surface, and that painters before the Renaissance, and painters outside Europe, had somehow failed to notice it. I want to argue that this implication is at best a half-truth, and that our understanding of the history of art has been distorted by it.\nThe story itself is not in dispute. At some point around 1420, the architect Filippo Brunelleschi painted a small panel showing the Baptistery in Florence as it appeared from the doorway of the cathedral opposite. He made a hole in the panel and invited people to stand on the same spot, look through the hole from the back, and hold up a mirror in front of it; when the mirror was lowered, the real building appeared where its painted reflection had been, and the two were said to be indistinguishable. The panel has not survived, and we know of it only from a biography written some decades after Brunelleschi's death. In 1435 the scholar Leon Battista Alberti set out the rules in writing, describing a picture as an open window through which the subject is seen, and within a generation the method had become part of every ambitious painter's training.\nNotice, however, what the demonstration required. The viewer had to use one eye, to keep it perfectly still, and to place it at a single point fixed in advance by the painter. Under those conditions the geometry is unanswerable: light travels in straight lines, and a picture constructed according to Alberti's rules will deliver to that one eye very nearly the same pattern of light as the scene itself. This is why I call the conventional account a half-truth rather than a falsehood. Perspective is not an arbitrary code like the alphabet, which might have been otherwise in every detail. Those critics who, in the twentieth century, declared it to be nothing more than a local habit of Western painters went too far, and the ease with which people brought up in quite different traditions learn to read a photograph counts heavily against them.\nBut nobody, outside Brunelleschi's experiment, has ever looked at the world in that way. We have two eyes, not one; they are never at rest, but jump several times a second from one point of interest to another; and we walk round things. What we call seeing a room is not a single snapshot but something assembled over time out of many glances and a good deal of memory. A perspective picture is faithful to one frozen instant of this process, taken from one position, and it buys that fidelity at a price. Objects at the edges of a wide view are stretched in ways that look wrong unless the spectator stands in exactly the right spot, and a painter who wishes to show what lies behind a wall, or both sides of a face, or what happened next, is simply forbidden to do so.\nSeen in this light, the pictorial systems that perspective displaced look less like failures and more like different choices. A Chinese handscroll of the eleventh century, which was unrolled a little at a time, leads the eye through a landscape much as a walker would pass through it, and has no single viewpoint for the good reason that a journey has none. Indeed, one Chinese critic of that period is recorded as having objected to a painter who showed the eaves of buildings as they appear from below, on the grounds that a picture ought to take in the whole of a scene rather than whatever happens to be visible from one spot. The painters of medieval Europe, for their part, made the most important figure the largest, a system that conveys rank at a glance, which is information of a kind that perspective is incapable of recording. To describe such artists as not yet having learned to draw 'correctly' is to judge them by a purpose that was not theirs.\nWhy, then, does perspective strike us as so obviously right? Part of the answer, I suspect, lies in the camera. A lens projects the world onto a flat plate from a single point, exactly as Alberti prescribed, and for nearly two centuries we have been surrounded by its products. It is often said that photography proved the Renaissance painters right. It would be more accurate to say that photography was built on the same assumption, and that it has trained us so thoroughly that we now mistake that assumption for vision itself. It is telling that when painters at the beginning of the twentieth century set out to break the habit, among them the Cubists, who showed an object from several sides at once, the public found the results not merely unfamiliar but 'wrong'.\nNone of this is intended to belittle the achievement. To have worked out a consistent geometrical method for one kind of picture was a remarkable intellectual feat, and its consequences reached far beyond painting: there are historians who trace a line from it to the technical drawing on which later engineering depended. My objection is only to the word. Perspective was not found lying in nature, waiting to be noticed; it was devised, for particular purposes, by people who valued one kind of truth, namely what a motionless observer sees at a single moment, above others. To call it an invention is not to deny that it works. It is to remember that it was a choice, and that every choice of this kind leaves something out.",
+     "cau": [
+      {
+       "id": "R33",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat point does the writer make about the conditions of Brunelleschi's demonstration?",
+       "luaChon": [
+        "They were too elaborate for other painters to reproduce.",
+        "They reveal that the method holds good only for a viewer who is restricted in specific ways.",
+        "They suggest that his biographer exaggerated what had happened.",
+        "They were made less strict when Alberti wrote down the rules."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 3: người xem phải dùng MỘT mắt, giữ yên, đặt đúng MỘT điểm; \"Under those conditions the geometry is unanswerable\" ⇒ phương pháp chỉ đúng với người xem bị ràng buộc như thế ⇒ B. A, D không được nói; C lấy chi tiết tiểu sử ở đoạn 2 nhưng tác giả không hề nghi người viết tiểu sử."
+      },
+      {
+       "id": "R34",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nThe writer refers to the way people learn to read photographs in order to",
+       "luaChon": [
+        "show that photographs are more accurate than paintings.",
+        "explain how perspective spread beyond Europe.",
+        "suggest that twentieth-century critics paid too little attention to photography.",
+        "challenge the claim that perspective is purely a cultural habit."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"Those critics who… declared it to be nothing more than a local habit of Western painters went too far, and the ease with which people brought up in quite different traditions learn to read a photograph counts heavily against them.\" — việc đọc ảnh là BẰNG CHỨNG chống lại các nhà phê bình đó ⇒ D. Câu hỏi \"in order to\" hỏi CHỨC NĂNG của chi tiết: A, B là điều chi tiết có thể gợi ra nhưng tác giả không dùng nó để nói thế."
+      },
+      {
+       "id": "R35",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nAccording to the fourth paragraph, what is the 'price' paid by a perspective picture?",
+       "luaChon": [
+        "It has to leave out whatever cannot be seen from one place at one moment.",
+        "It takes far longer to produce than other kinds of picture.",
+        "It can be appreciated only by viewers who have been trained.",
+        "It makes distant objects appear smaller than they really are."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 4: tranh phối cảnh trung thành với \"one frozen instant… taken from one position, and it buys that fidelity at a price\"; cái giá: hoạ sĩ muốn vẽ thứ sau bức tường, hai bên khuôn mặt, chuyện xảy ra tiếp theo \"is simply forbidden to do so\" ⇒ A. D là hiện tượng của phối cảnh nhưng tác giả không gọi đó là cái giá; B, C không có trong bài."
+      },
+      {
+       "id": "R36",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat is the writer's main purpose in the passage as a whole?",
+       "luaChon": [
+        "to show that the painters of the Renaissance were less original than is generally believed",
+        "to argue that the painting of other traditions is superior to that of Europe",
+        "to question a term that misrepresents the nature of an achievement",
+        "to explain how the rules of perspective were gradually worked out"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Mở bài: \"The verb deserves more attention\"; kết bài: \"My objection is only to the word.\" — cả bài soi lại chữ \"discovered\" ⇒ C (question a term that misrepresents the nature of an achievement). A sai: \"None of this is intended to belittle the achievement\"; B sai: tác giả chỉ nói các hệ khác là \"different choices\", không nói hơn; D là nội dung một đoạn, không phải mục đích cả bài."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 37–40. Complete each sentence with the correct ending, A–F, below.",
+     "doan": "READING PASSAGE 3\nDISCOVERED OR DEVISED?\nWhy the usual account of how painters learned to show depth may rest on a misleading word\n\nEvery schoolchild who has drawn a road narrowing towards the horizon has used a technique which, we are told, was 'discovered' in Florence in the early fifteenth century. The verb deserves more attention than it usually receives. One discovers what was already there: a continent, a planet, a law of nature. To say that linear perspective was discovered is to imply that it is simply the correct way of setting down the visible world on a flat surface, and that painters before the Renaissance, and painters outside Europe, had somehow failed to notice it. I want to argue that this implication is at best a half-truth, and that our understanding of the history of art has been distorted by it.\nThe story itself is not in dispute. At some point around 1420, the architect Filippo Brunelleschi painted a small panel showing the Baptistery in Florence as it appeared from the doorway of the cathedral opposite. He made a hole in the panel and invited people to stand on the same spot, look through the hole from the back, and hold up a mirror in front of it; when the mirror was lowered, the real building appeared where its painted reflection had been, and the two were said to be indistinguishable. The panel has not survived, and we know of it only from a biography written some decades after Brunelleschi's death. In 1435 the scholar Leon Battista Alberti set out the rules in writing, describing a picture as an open window through which the subject is seen, and within a generation the method had become part of every ambitious painter's training.\nNotice, however, what the demonstration required. The viewer had to use one eye, to keep it perfectly still, and to place it at a single point fixed in advance by the painter. Under those conditions the geometry is unanswerable: light travels in straight lines, and a picture constructed according to Alberti's rules will deliver to that one eye very nearly the same pattern of light as the scene itself. This is why I call the conventional account a half-truth rather than a falsehood. Perspective is not an arbitrary code like the alphabet, which might have been otherwise in every detail. Those critics who, in the twentieth century, declared it to be nothing more than a local habit of Western painters went too far, and the ease with which people brought up in quite different traditions learn to read a photograph counts heavily against them.\nBut nobody, outside Brunelleschi's experiment, has ever looked at the world in that way. We have two eyes, not one; they are never at rest, but jump several times a second from one point of interest to another; and we walk round things. What we call seeing a room is not a single snapshot but something assembled over time out of many glances and a good deal of memory. A perspective picture is faithful to one frozen instant of this process, taken from one position, and it buys that fidelity at a price. Objects at the edges of a wide view are stretched in ways that look wrong unless the spectator stands in exactly the right spot, and a painter who wishes to show what lies behind a wall, or both sides of a face, or what happened next, is simply forbidden to do so.\nSeen in this light, the pictorial systems that perspective displaced look less like failures and more like different choices. A Chinese handscroll of the eleventh century, which was unrolled a little at a time, leads the eye through a landscape much as a walker would pass through it, and has no single viewpoint for the good reason that a journey has none. Indeed, one Chinese critic of that period is recorded as having objected to a painter who showed the eaves of buildings as they appear from below, on the grounds that a picture ought to take in the whole of a scene rather than whatever happens to be visible from one spot. The painters of medieval Europe, for their part, made the most important figure the largest, a system that conveys rank at a glance, which is information of a kind that perspective is incapable of recording. To describe such artists as not yet having learned to draw 'correctly' is to judge them by a purpose that was not theirs.\nWhy, then, does perspective strike us as so obviously right? Part of the answer, I suspect, lies in the camera. A lens projects the world onto a flat plate from a single point, exactly as Alberti prescribed, and for nearly two centuries we have been surrounded by its products. It is often said that photography proved the Renaissance painters right. It would be more accurate to say that photography was built on the same assumption, and that it has trained us so thoroughly that we now mistake that assumption for vision itself. It is telling that when painters at the beginning of the twentieth century set out to break the habit, among them the Cubists, who showed an object from several sides at once, the public found the results not merely unfamiliar but 'wrong'.\nNone of this is intended to belittle the achievement. To have worked out a consistent geometrical method for one kind of picture was a remarkable intellectual feat, and its consequences reached far beyond painting: there are historians who trace a line from it to the technical drawing on which later engineering depended. My objection is only to the word. Perspective was not found lying in nature, waiting to be noticed; it was devised, for particular purposes, by people who valued one kind of truth, namely what a motionless observer sees at a single moment, above others. To call it an invention is not to deny that it works. It is to remember that it was a choice, and that every choice of this kind leaves something out.",
+     "cau": [
+      {
+       "id": "R37",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA picture constructed according to Alberti's rules",
+       "luaChon": [
+        "A. conveys the relative importance of the people it shows.",
+        "B. has led people to confuse one way of making pictures with sight itself.",
+        "C. matches what is actually seen only from one fixed position.",
+        "D. presents a scene as it would unfold for somebody on the move.",
+        "E. was rejected by critics as soon as it appeared.",
+        "F. depends on the viewer's knowledge of geometry."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn 3: người xem phải dùng một mắt, đứng yên, ở đúng một điểm; khi đó tranh dựng theo luật Alberti \"will deliver to that one eye very nearly the same pattern of light as the scene itself\" ⇒ C (chỉ khớp với cái thấy từ MỘT vị trí cố định). Bẫy F: bài nói hình học \"is unanswerable\", không nói người xem phải BIẾT hình học."
+      },
+      {
+       "id": "R38",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA Chinese handscroll of the eleventh century",
+       "luaChon": [
+        "A. conveys the relative importance of the people it shows.",
+        "B. has led people to confuse one way of making pictures with sight itself.",
+        "C. matches what is actually seen only from one fixed position.",
+        "D. presents a scene as it would unfold for somebody on the move.",
+        "E. was rejected by critics as soon as it appeared.",
+        "F. depends on the viewer's knowledge of geometry."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn 5: cuộn tranh \"leads the eye through a landscape much as a walker would pass through it, and has no single viewpoint for the good reason that a journey has none\" ⇒ D (\"as it would unfold for somebody on the move\" — \"unfold\" còn gợi việc MỞ cuộn tranh từng chút)."
+      },
+      {
+       "id": "R39",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nThe system used by the painters of medieval Europe",
+       "luaChon": [
+        "A. conveys the relative importance of the people it shows.",
+        "B. has led people to confuse one way of making pictures with sight itself.",
+        "C. matches what is actually seen only from one fixed position.",
+        "D. presents a scene as it would unfold for somebody on the move.",
+        "E. was rejected by critics as soon as it appeared.",
+        "F. depends on the viewer's knowledge of geometry."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 5: hoạ sĩ trung cổ \"made the most important figure the largest, a system that conveys rank at a glance\" — \"rank\" = \"relative importance\" ⇒ A. Đừng chọn theo cảm giác \"tranh trung cổ = sai phối cảnh\": tác giả nói đó là một hệ thống có MỤC ĐÍCH riêng."
+      },
+      {
+       "id": "R40",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nThe camera",
+       "luaChon": [
+        "A. conveys the relative importance of the people it shows.",
+        "B. has led people to confuse one way of making pictures with sight itself.",
+        "C. matches what is actually seen only from one fixed position.",
+        "D. presents a scene as it would unfold for somebody on the move.",
+        "E. was rejected by critics as soon as it appeared.",
+        "F. depends on the viewer's knowledge of geometry."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 6: nhiếp ảnh \"was built on the same assumption, and… has trained us so thoroughly that we now mistake that assumption for vision itself\" ⇒ B (\"confuse one way of making pictures with sight itself\"). Bẫy E: thứ bị công chúng chê \"wrong\" là tranh Lập thể, không phải máy ảnh. Đáp án cả nhóm: C, D, A, B — E và F thừa."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

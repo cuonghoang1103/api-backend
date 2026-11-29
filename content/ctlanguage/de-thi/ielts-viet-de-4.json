@@ -3,8 +3,8 @@
  "nn": "en",
  "kyThi": "IELTS",
  "cap": "IELTS-VIET",
- "ten": "IELTS Writing · Đề 4",
- "moTa": "Academic Writing bậc thang band 4.0–8.0: Task 1: time spent reading by age group (single bar chart) · Task 2: is online learning as effective as the classroom? (opinion)",
+ "ten": "IELTS Writing · Test đầu vào",
+ "moTa": "Academic Writing band 4.0 → 8.0 (bậc thang): Task 1: time spent reading by age group (single bar chart) · Task 2: is online learning as effective as the classroom? (opinion)",
  "diemDat": 60,
  "xepHang": false,
  "phan": [
@@ -48,5 +48,6 @@
     }
    ]
   }
- ]
+ ],
+ "thuTu": 0
 }

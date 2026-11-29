@@ -4,7 +4,7 @@
  "kyThi": "IELTS",
  "cap": "IELTS-NOI",
  "ten": "IELTS Speaking · Đề 1",
- "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 3.5–4.5). Part 1: daily routine · family · Part 2: a place you like to go to in your free time · Part 3: places to relax, public places in cities",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 3.5 → 4.5). Part 1: daily routine · family · Part 2: a place you like to go to in your free time · Part 3: places to relax, public places in cities",
  "phut": 12,
  "diemDat": 60,
  "diemToiDa": 90,
@@ -166,5 +166,6 @@
    "giayNoi": 0,
    "loi": "Thank you very much. That is the end of the speaking test."
   }
- ]
+ ],
+ "thuTu": 1
 }

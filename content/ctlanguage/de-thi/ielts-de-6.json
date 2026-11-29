@@ -1,0 +1,1852 @@
+{
+ "id": "ielts-de-6",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS",
+ "ten": "IELTS Academic · Đề 4",
+ "thuTu": 4,
+ "moTa": "Listening + Reading đủ 80 câu, band 5.5. Nghe: Renting a car (US) · Nature reserve talk & map… Đọc: The mark of the criminal (fingerprints)…",
+ "diemDat": 46,
+ "xepHang": true,
+ "phan": [
+  {
+   "id": "nghe",
+   "ten": "Listening",
+   "kyNang": "nghe",
+   "phut": 30,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     32,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     26,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     18,
+     5.5
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Part 1 — Câu 1–10. Ryan gọi hãng Sunrise Car Rental (Mỹ) hỏi ba loại xe rồi đặt một chiếc. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "SUNRISE CAR RENTAL — TYPES OF CAR\nCâu 1–5. Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nType of car: Economy · Cost per day: $(1) ______ (rentals of under a week) · Notes: four seats, but space for only two (2) ______\nType of car: Midsize · Cost per day: $45 · Notes: larger trunk; price includes unlimited (3) ______\nType of car: SUV · Cost per day: $(4) ______ (special offer) · Notes: customers must return it with a full (5) ______\n\nSUNRISE CAR RENTAL — BOOKING FORM\nCâu 6–10. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCar chosen: Midsize\nCustomer's name: Ryan (6) ______\nPick-up location: the (7) ______ office\nPick-up date: (8) ______ June\nLength of rental: (9) ______ days\nSecond driver: the customer's (10) ______",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 1. You will hear a man telephoning a car rental company to book a car. First, you have some time to look at questions 1 to 10."
+      },
+      {
+       "g": "us-nu",
+       "t": "Thank you for calling Sunrise Car Rental. This is Dana. How can I help you today?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Hi, Dana. I'm flying into Portland next month with my family, and I'd like to rent a car. Could you tell me what you have available?"
+      },
+      {
+       "g": "us-nu",
+       "t": "Sure. We have three main types. The cheapest is our economy car. It's small, but it's very good on gas."
+      },
+      {
+       "g": "us-nam",
+       "t": "Your website says that one is $32 a day. Is that right?"
+      },
+      {
+       "g": "us-nu",
+       "t": "$32 is the rate if you keep the car for a week or longer. For a shorter rental, it's $38 a day."
+      },
+      {
+       "g": "us-nam",
+       "t": "I see. And how much luggage does it take? There'll be three of us."
+      },
+      {
+       "g": "us-nu",
+       "t": "Honestly, not much. There are seats for four people, but the trunk only has room for two suitcases."
+      },
+      {
+       "g": "us-nam",
+       "t": "Hmm, that could be a problem. What's the next size up?"
+      },
+      {
+       "g": "us-nu",
+       "t": "That's the midsize, at $45 a day. The trunk is a lot bigger. And with the midsize you get unlimited miles, so you can drive as far as you like and pay nothing extra. With the economy car, you only get a hundred miles a day."
+      },
+      {
+       "g": "us-nam",
+       "t": "That's good to know, because we're planning to drive all the way down the coast. Do you have anything larger?"
+      },
+      {
+       "g": "us-nu",
+       "t": "We have an SUV. In summer it's normally $70 a day, but there's a special offer on at the moment, so I can give it to you for $62."
+      },
+      {
+       "g": "us-nam",
+       "t": "And is insurance included in that?"
+      },
+      {
+       "g": "us-nu",
+       "t": "Basic insurance is included with all our cars. The only special rule for the SUV is that you have to bring it back with a full tank. If you don't, we charge you for the gas, and our price is pretty high."
+      },
+      {
+       "g": "us-nam",
+       "t": "OK. Well, the SUV is more than we need. I'll take the midsize."
+      },
+      {
+       "g": "us-nu",
+       "t": "Good choice. Let me get some details from you. Can I have your name, please?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Ryan Kowalski. That's K, O, W, A, L, S, K, I."
+      },
+      {
+       "g": "us-nu",
+       "t": "K, O, W, A, L, S, K, I. Got it. And will you be picking the car up at the airport?"
+      },
+      {
+       "g": "us-nam",
+       "t": "That was my plan. Is there a problem with that?"
+      },
+      {
+       "g": "us-nu",
+       "t": "No problem at all, but I should tell you that there's an extra fee of $50 at the airport office. If you collect the car from our downtown office, you don't pay that."
+      },
+      {
+       "g": "us-nam",
+       "t": "Our hotel is downtown anyway. We'll take a cab from the airport, and I'll pick the car up downtown."
+      },
+      {
+       "g": "us-nu",
+       "t": "Perfect. And what date do you need it from?"
+      },
+      {
+       "g": "us-nam",
+       "t": "We land on the evening of June thirteenth, but we won't need a car that night. So let's say the morning of the fourteenth."
+      },
+      {
+       "g": "us-nu",
+       "t": "June fourteenth. And how long would you like it for? A week?"
+      },
+      {
+       "g": "us-nam",
+       "t": "That's what I thought at first, but our flight home is on the twentieth, so we only need it for six days."
+      },
+      {
+       "g": "us-nu",
+       "t": "Six days. That's fine. Now, will anyone else be driving?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Yes. My brother was going to share the driving, but he can't come with us now. So it'll be my wife."
+      },
+      {
+       "g": "us-nu",
+       "t": "OK. There's usually a charge of ten dollars a day for a second driver, but we don't charge for a husband or wife. She'll just need to show her license when you pick up the car."
+      },
+      {
+       "g": "us-nam",
+       "t": "Great. That all sounds good."
+      },
+      {
+       "g": "us-nu",
+       "t": "Then I'll send you an email to confirm everything. Thanks for choosing Sunrise, Mr Kowalski."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L1",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — types of car — Economy — Cost per day: $___ (rentals of under a week)",
+       "dapAn": [
+        "38"
+       ],
+       "giaiThich": "Ryan đọc trên web $32 — Dana: \"$32 is the rate if you keep the car for a week or longer. For a shorter rental, it's $38 a day.\" Bảng ghi \"rentals of under a week\" = \"a shorter rental\" ⇒ 38. Bẫy giá có ĐIỀU KIỆN: $32 chỉ dành cho thuê từ một tuần (và cuối bài Ryan thuê 6 ngày)."
+      },
+      {
+       "id": "L2",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — types of car — Economy — Notes: four seats, but space for only two ___",
+       "dapAn": [
+        "suitcases"
+       ],
+       "giaiThich": "\"There are seats for four people, but the trunk only has room for two suitcases.\" ⇒ suitcases (số nhiều vì sau \"two\" — viết \"suitcase\" là mất điểm). \"trunk\" = cốp xe (Anh–Anh: boot). Bảng đã in sẵn \"four seats, but…\" ⇒ đáp án đứng sau \"but\"."
+      },
+      {
+       "id": "L3",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — types of car — Midsize — Notes: larger trunk; price includes unlimited ___",
+       "dapAn": [
+        "miles"
+       ],
+       "giaiThich": "\"with the midsize you get unlimited miles, so you can drive as far as you like and pay nothing extra\" ⇒ miles. Bẫy: \"a hundred miles a day\" là giới hạn của xe ECONOMY — ô trống cần danh từ sau \"unlimited\", không phải con số."
+      },
+      {
+       "id": "L4",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — types of car — SUV — Cost per day: $___ (special offer)",
+       "dapAn": [
+        "62"
+       ],
+       "giaiThich": "\"In summer it's normally $70 a day, but there's a special offer on at the moment, so I can give it to you for $62.\" ⇒ 62. Bảng ghi \"(special offer)\" ⇒ lấy giá khuyến mãi, không lấy giá thường lệ $70. \"normally… but…\" là khuôn bẫy quen thuộc."
+      },
+      {
+       "id": "L5",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — types of car — SUV — Notes: customers must return it with a full ___",
+       "dapAn": [
+        "tank"
+       ],
+       "giaiThich": "\"The only special rule for the SUV is that you have to bring it back with a full tank.\" — \"return it\" = \"bring it back\" ⇒ tank (bình xăng). Đừng điền \"gas\": \"a full gas\" sai ngữ pháp."
+      },
+      {
+       "id": "L6",
+       "kieu": "dien",
+       "dapAn": [
+        "Kowalski"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — Booking Form — Customer's name: Ryan ___",
+       "giaiThich": "\"Ryan Kowalski. That's K, O, W, A, L, S, K, I.\" — Dana đọc lại đúng từng chữ ⇒ Kowalski. Giọng Mỹ đọc chữ A /eɪ/, I /aɪ/ như Anh–Anh; chú ý W \"double-u\" và hai chữ K."
+      },
+      {
+       "id": "L7",
+       "kieu": "dien",
+       "dapAn": [
+        "downtown"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — Booking Form — Pick-up location: the ___ office",
+       "giaiThich": "Ryan định nhận xe ở sân bay (\"That was my plan\") — Dana báo phụ phí $50 ở sân bay; Ryan đổi ý: \"We'll take a cab from the airport, and I'll pick the car up downtown.\" ⇒ downtown (viết liền). \"airport\" là kế hoạch BAN ĐẦU đã bị thay."
+      },
+      {
+       "id": "L8",
+       "kieu": "dien",
+       "dapAn": [
+        "14",
+        "14th",
+        "fourteenth"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — Booking Form — Pick-up date: ___ June",
+       "giaiThich": "\"We land on the evening of June thirteenth, but we won't need a car that night. So let's say the morning of the fourteenth.\" ⇒ 14. Phiếu hỏi ngày NHẬN XE, không phải ngày hạ cánh (13). Cặp dễ lẫn khi nghe: thirteenth / fourteenth (và 20 \"twentieth\" là ngày bay về)."
+      },
+      {
+       "id": "L9",
+       "kieu": "dien",
+       "dapAn": [
+        "6",
+        "six"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — Booking Form — Length of rental: ___ days",
+       "giaiThich": "Dana gợi ý \"A week?\" — Ryan: \"That's what I thought at first, but our flight home is on the twentieth, so we only need it for six days.\" ⇒ 6. \"at first… but…\" báo đổi ý. (Cũng vì 6 ngày < một tuần nên giá $32 ở câu 1 không áp dụng.)"
+      },
+      {
+       "id": "L10",
+       "kieu": "dien",
+       "dapAn": [
+        "wife"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nSunrise Car Rental — Booking Form — Second driver: the customer's ___",
+       "giaiThich": "\"My brother was going to share the driving, but he can't come with us now. So it'll be my wife.\" ⇒ wife. Bẫy \"was going to… but…\": anh trai là kế hoạch đã HUỶ. Dana xác nhận: \"we don't charge for a husband or wife\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 2 — Câu 11–20. Callum, kiểm lâm của khu bảo tồn Heron Lake, giới thiệu khu bảo tồn cho nhóm tình nguyện viên mới rồi chỉ các địa điểm trên bản đồ. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 2. You will hear a ranger talking to a group of new volunteers at a nature reserve. First, you have some time to look at questions 11 to 20."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Good morning, everyone, and thank you for giving up your Saturday to join us as volunteers at Heron Lake. My name's Callum, and I'm one of the rangers here. Before we go outside, I'd like to tell you a little about the reserve and show you where things are."
+      },
+      {
+       "g": "uk-nam",
+       "t": "People often assume that this land used to be farmland, like everything around it. In fact, for nearly forty years a company dug sand and gravel out of the ground here. When the company left, the holes slowly filled with water, and that's how the lake was formed. You will see cattle on the reserve today, but we brought those in ourselves, to keep the grass short."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Now, some of you may have visited before, so let me tell you what has changed. The visitor centre isn't new, of course. That opened three years ago. What we finished this spring is the wooden boardwalk, which lets you cross the marsh without getting your feet wet. We'd also like a second car park, but we're still waiting for permission, so that won't happen this year."
+      },
+      {
+       "g": "uk-nam",
+       "t": "A word about the rules, because visitors will ask you. Dogs are welcome, as long as they are kept on a lead. Bicycles are fine too, on the main track. The one thing we never allow is leaving the marked paths. Many of our birds nest on the ground, and a single careless step can destroy a nest."
+      },
+      {
+       "g": "uk-nam",
+       "t": "The animals everybody wants to see are the otters. Most guidebooks will tell you to look for otters at dusk. That may be true elsewhere, but ours are most active just after sunrise, so tell visitors to come as early as they can. By the middle of the day, the otters are asleep, and nobody sees anything."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Right, please look at the map. We're in the visitor centre, at the bottom, just above the car park. The space right beside the visitor centre, on the left, is only where staff leave their vehicles. To reach the bird hide, take the path that goes left around the lake. The hide is the first thing you come to, on the edge of the water, just before the marsh begins."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Visitors often ask where they can eat their sandwiches. The picnic area isn't by the lake, because food attracts rats. It's beside the car park, on the east side."
+      },
+      {
+       "g": "uk-nam",
+       "t": "If you carry on along the path, past the marsh, you come to the river at the top of the map. The otter viewing platform is on this side of the river, a short distance to the west of the bridge."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Now cross the bridge. The wildflower meadow is on the far side of the river, and it's the only part of the reserve that lies north of it. It looks its best in June."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Come back over the bridge and keep following the path around the lake. At the north-east corner, a narrow path leads away from the water into the trees. The outdoor classroom is at the end of that path, in the middle of the woodland. School groups use it most weekdays."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And finally, the boat shed, where we keep the tools that you'll be using today. That's further down the east side of the lake, right on the shore, where the woodland meets the water. So, let's walk over there now and get started."
+      }
+     ],
+     "ngheLan": 1,
+     "hinh": {
+      "w": 560,
+      "h": 440,
+      "chuThich": "Map of the reserve (not to scale). North is at the top. You start at the visitor centre.",
+      "ve": [
+       {
+        "t": "rect",
+        "x": 0,
+        "y": 62,
+        "w": 560,
+        "h": 26,
+        "nen": "#cfe3f2",
+        "bo": 0
+       },
+       {
+        "t": "text",
+        "x": 70,
+        "y": 80,
+        "s": "River Ash",
+        "co": 11,
+        "nghieng": true
+       },
+       {
+        "t": "rect",
+        "x": 264,
+        "y": 56,
+        "w": 32,
+        "h": 38,
+        "nen": "#e4ddd0",
+        "bo": 1
+       },
+       {
+        "t": "text",
+        "x": 322,
+        "y": 52,
+        "s": "Bridge",
+        "co": 11,
+        "giua": true
+       },
+       {
+        "t": "rect",
+        "x": 18,
+        "y": 135,
+        "w": 112,
+        "h": 160,
+        "nen": "#e3ecd6",
+        "bo": 0
+       },
+       {
+        "t": "text",
+        "x": 74,
+        "y": 160,
+        "s": "Marsh",
+        "co": 12,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "rect",
+        "x": 432,
+        "y": 105,
+        "w": 116,
+        "h": 200,
+        "nen": "#cfe2c3",
+        "bo": 0
+       },
+       {
+        "t": "text",
+        "x": 490,
+        "y": 285,
+        "s": "Woodland",
+        "co": 12,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "path",
+        "d": "M170,215 a110,70 0 1,0 220,0 a110,70 0 1,0 -220,0",
+        "nen": "#cfe3f2",
+        "mau": "#7da7c7",
+        "day": 1
+       },
+       {
+        "t": "text",
+        "x": 280,
+        "y": 220,
+        "s": "LAKE",
+        "co": 13,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          280,
+          330
+         ],
+         [
+          165,
+          305
+         ],
+         [
+          140,
+          215
+         ],
+         [
+          165,
+          125
+         ],
+         [
+          280,
+          110
+         ],
+         [
+          395,
+          125
+         ],
+         [
+          420,
+          215
+         ],
+         [
+          395,
+          305
+         ],
+         [
+          280,
+          330
+         ]
+        ],
+        "dut": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          280,
+          110
+         ],
+         [
+          280,
+          94
+         ]
+        ],
+        "dut": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          280,
+          56
+         ],
+         [
+          280,
+          34
+         ]
+        ],
+        "dut": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          395,
+          125
+         ],
+         [
+          490,
+          150
+         ]
+        ],
+        "dut": true
+       },
+       {
+        "t": "rect",
+        "x": 232,
+        "y": 332,
+        "w": 96,
+        "h": 34,
+        "nen": "#dbe7f3",
+        "nhan": "Visitor centre"
+       },
+       {
+        "t": "rect",
+        "x": 222,
+        "y": 386,
+        "w": 116,
+        "h": 40,
+        "nen": "#e6e6e6",
+        "nhan": "Car park"
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          530,
+          48
+         ],
+         [
+          530,
+          16
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 516,
+        "y": 30,
+        "s": "N",
+        "co": 12,
+        "dam": true
+       },
+       {
+        "t": "chu",
+        "k": "A",
+        "x": 196,
+        "y": 350
+       },
+       {
+        "t": "chu",
+        "k": "B",
+        "x": 208,
+        "y": 290
+       },
+       {
+        "t": "chu",
+        "k": "C",
+        "x": 74,
+        "y": 225
+       },
+       {
+        "t": "chu",
+        "k": "D",
+        "x": 205,
+        "y": 106
+       },
+       {
+        "t": "chu",
+        "k": "E",
+        "x": 340,
+        "y": 28
+       },
+       {
+        "t": "chu",
+        "k": "F",
+        "x": 410,
+        "y": 262
+       },
+       {
+        "t": "chu",
+        "k": "G",
+        "x": 502,
+        "y": 152
+       },
+       {
+        "t": "chu",
+        "k": "H",
+        "x": 372,
+        "y": 406
+       }
+      ]
+     },
+     "cau": [
+      {
+       "id": "L11",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat was the land used for before it became a nature reserve?",
+       "luaChon": [
+        "growing crops",
+        "digging out sand and gravel",
+        "keeping cattle"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"People often assume that this land used to be farmland… In fact, for nearly forty years a company dug sand and gravel out of the ground here.\" ⇒ B. A (trồng trọt) là điều người ta TƯỞNG — \"In fact\" bác bỏ; C: bò có thật nhưng do khu bảo tồn đưa vào SAU này (\"we brought those in ourselves\")."
+      },
+      {
+       "id": "L12",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat is new at the reserve this year?",
+       "luaChon": [
+        "a boardwalk across the marsh",
+        "a visitor centre",
+        "a second car park"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"The visitor centre isn't new… That opened three years ago. What we finished this spring is the wooden boardwalk\" ⇒ A. B đã có từ ba năm trước; C mới là mong muốn, còn chờ giấy phép (\"that won't happen this year\"). Cả ba phương án đều được nhắc — phải nghe MỐC THỜI GIAN của từng thứ."
+      },
+      {
+       "id": "L13",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat are visitors to the reserve not allowed to do?",
+       "luaChon": [
+        "bring a dog",
+        "ride a bicycle",
+        "walk off the paths"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"Dogs are welcome, as long as they are kept on a lead. Bicycles are fine too… The one thing we never allow is leaving the marked paths.\" — \"walk off the paths\" = \"leaving the marked paths\" ⇒ C. A và B đều ĐƯỢC phép (có điều kiện). \"The one thing…\" báo đáp án."
+      },
+      {
+       "id": "L14",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nAccording to the ranger, when is the best time to see otters at Heron Lake?",
+       "luaChon": [
+        "early in the morning",
+        "around midday",
+        "in the evening"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"Most guidebooks will tell you to look for otters at dusk. That may be true elsewhere, but ours are most active just after sunrise\" — \"early in the morning\" = \"just after sunrise\" ⇒ A. C (buổi tối = dusk) là lời SÁCH, không phải lời kiểm lâm về hồ này; B: giữa ngày rái cá ngủ. Câu hỏi ghi rõ \"According to the ranger… at Heron Lake\"."
+      },
+      {
+       "id": "L15",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.\nHeron Lake Nature Reserve — Bird hide",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Từ visitor centre \"take the path that goes left around the lake. The hide is the first thing you come to, on the edge of the water, just before the marsh begins.\" ⇒ B (sát mép nước ở góc tây nam của hồ, trước khi lối đi vào vùng đầm lầy). Bẫy: A nằm sát bên trái visitor centre nhưng đó chỉ là chỗ nhân viên để xe; C nằm TRONG đầm lầy."
+      },
+      {
+       "id": "L16",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.\nHeron Lake Nature Reserve — Picnic area",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 7,
+       "giaiThich": "\"The picnic area isn't by the lake, because food attracts rats. It's beside the car park, on the east side.\" ⇒ H (bên phải bãi xe — bản đồ có mũi tên N chỉ lên, nên đông = bên phải). Bẫy: người nghe dễ đoán chỗ ăn ở ven hồ (B, F) — bị phủ định ngay."
+      },
+      {
+       "id": "L17",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.\nHeron Lake Nature Reserve — Otter viewing platform",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đi tiếp qua đầm lầy tới con sông ở phía trên bản đồ: \"The otter viewing platform is on this side of the river, a short distance to the west of the bridge.\" ⇒ D (bờ nam của sông, bên trái cây cầu). E ở bờ BÊN KIA sông nên loại."
+      },
+      {
+       "id": "L18",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.\nHeron Lake Nature Reserve — Wildflower meadow",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"Now cross the bridge. The wildflower meadow is on the far side of the river, and it's the only part of the reserve that lies north of it.\" ⇒ E — chữ duy nhất nằm phía bắc con sông."
+      },
+      {
+       "id": "L19",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.\nHeron Lake Nature Reserve — Outdoor classroom",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Quay lại qua cầu, đi tiếp vòng hồ: \"At the north-east corner, a narrow path leads away from the water into the trees. The outdoor classroom is at the end of that path, in the middle of the woodland.\" ⇒ G (cuối lối mòn, giữa rừng). F cũng ở phía đông nhưng nằm sát MÉP NƯỚC."
+      },
+      {
+       "id": "L20",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.\nHeron Lake Nature Reserve — Boat shed",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"the boat shed… That's further down the east side of the lake, right on the shore, where the woodland meets the water.\" ⇒ F (bờ đông của hồ, chỗ rừng chạm nước). \"further down\" = đi tiếp xuống phía nam so với lối rẽ vào rừng."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 3 — Câu 21–30. Thầy Reed giao cho hai sinh viên Maya và Leo thuyết trình về một bài báo nói về thử nghiệm \"tuần làm việc bốn ngày\" ở 72 công ty. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 3. You will hear a tutor and two business students, Maya and Leo, discussing an article about the four-day working week. First, you have some time to look at questions 21 to 30."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Come in, both of you. So, you're presenting the article on the four-day working week at next Thursday's seminar. Have you both read it?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "Yes, twice. Can I ask why you picked this one, Dr Reed? Is it because it's the latest research?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "Not at all. It's two years old, and more recent studies exist. And I didn't choose it because I agree with the writer, either. I'm not sure that I do. I chose it because it's a very clear example of how a writer uses evidence to support an argument, and that's what I'd like the class to think about."
+      },
+      {
+       "g": "us-nam",
+       "t": "That makes sense. Maya, what did you think of the trial itself?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "Well, I already knew that seventy-two companies had taken part, because it was in the news at the time. And the workers' pay stayed exactly the same, which is the whole idea. What I didn't expect was that, when the trial ended, only three of the companies returned to a five-day week. I found that amazing."
+      },
+      {
+       "g": "us-nam",
+       "t": "Me too. But I do have a problem with it. It isn't the length of the trial. Six months seems reasonable to me. And the writer clearly visited several of the workplaces. My problem is that every one of those companies volunteered. They already believed in the idea before they began, so of course they were pleased with the results."
+      },
+      {
+       "g": "uk-nam",
+       "t": "That's a fair point, Leo. Now, I have to go to a meeting, so I'll leave you two to plan. Go through the article section by section."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Thanks, Dr Reed. OK, Leo. Let's start with the introduction. I loved the story about the factory manager who was sure the idea would fail."
+      },
+      {
+       "g": "us-nam",
+       "t": "Yeah, it made me laugh. To be honest, it's the one part of the article that's fun to read. Everything after it is pretty dry."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Agreed. Then there's the background section, on the history of working hours. I checked the figures in it. They all come from a survey carried out more than twelve years ago. Working life has changed so much since then."
+      },
+      {
+       "g": "us-nam",
+       "t": "Right, so we can't really rely on that part. What about the description of the trial?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "It isn't too long, but there are so many numbers and percentages packed into one paragraph that I had to read it three times before I understood it."
+      },
+      {
+       "g": "us-nam",
+       "t": "Same here. I got completely lost. A simple table would have helped. Now, the interviews. I expected those to be the most convincing part of the article."
+      },
+      {
+       "g": "uk-nu",
+       "t": "And they weren't?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Well, the quotes are nice. But look at who the writer talked to: managers and full-time office staff. Nobody asked the part-time workers, and they're the people whose hours were most difficult to organize."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Good point. I hadn't noticed that. And the conclusion?"
+      },
+      {
+       "g": "us-nam",
+       "t": "At least it doesn't just repeat the results. But it's four lines! I wanted to know what the writer thinks governments should do next, and there's almost nothing."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Yes, there was room for a lot more. OK, so how do we begin the presentation?"
+      },
+      {
+       "g": "us-nam",
+       "t": "With a short summary of the article?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "Everyone will have read it, so that might be boring. What about a video clip from one of the companies?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Remember last time? The projector in that room wouldn't play any sound. I don't want to risk it."
+      },
+      {
+       "g": "uk-nu",
+       "t": "True. Then why don't we open by asking the class whether they would accept a four-day week if it meant longer days? Just a show of hands."
+      },
+      {
+       "g": "us-nam",
+       "t": "I like that. It gets people involved right away. Let's do that, and put the summary second."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Great. Before we meet again, I'll find a second article that we can compare with this one. Could you email Dr Reed and ask how long we've got?"
+      },
+      {
+       "g": "us-nam",
+       "t": "There's no need. He told us in class: fifteen minutes. I'll make a start on the slides instead."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Perfect. See you on Monday, then."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L21",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did Dr Reed choose this article for the seminar?",
+       "luaChon": [
+        "It was published very recently.",
+        "He agrees with its conclusions.",
+        "It shows how evidence can be used."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Maya đoán \"the latest research?\" — thầy: \"Not at all. It's two years old… And I didn't choose it because I agree with the writer, either… I chose it because it's a very clear example of how a writer uses evidence to support an argument\" ⇒ C. A và B đều bị chính thầy bác bỏ trước khi nêu lý do thật."
+      },
+      {
+       "id": "L22",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat surprised Maya about the trial?",
+       "luaChon": [
+        "the number of companies that took part",
+        "how few companies went back to five days",
+        "what happened to the workers' pay"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"I already knew that seventy-two companies had taken part… And the workers' pay stayed exactly the same… What I didn't expect was that… only three of the companies returned to a five-day week.\" — \"surprised\" = \"didn't expect\"; \"how few… went back\" = \"only three… returned\" ⇒ B. A: cô đã biết từ trước; C: lương không đổi, không có gì bất ngờ."
+      },
+      {
+       "id": "L23",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does Leo think is the main weakness of the trial?",
+       "luaChon": [
+        "The companies had chosen to take part.",
+        "It did not last long enough.",
+        "The writer did not see the workplaces."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"It isn't the length of the trial. Six months seems reasonable to me. And the writer clearly visited several of the workplaces. My problem is that every one of those companies volunteered.\" — \"had chosen to take part\" = \"volunteered\" ⇒ A. B và C bị Leo loại lần lượt rồi mới nói \"My problem is…\"."
+      },
+      {
+       "id": "L24",
+       "kieu": "chon",
+       "de": "What do the students say about each section of the article? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 24–28.\nthe introduction",
+       "luaChon": [
+        "A. It is difficult to follow.",
+        "B. It is the most convincing part.",
+        "C. It leaves out an important group of people.",
+        "D. It should have been longer.",
+        "E. It repeats information given earlier.",
+        "F. It uses information that is out of date.",
+        "G. It is more entertaining than the other sections."
+       ],
+       "dapAn": 6,
+       "giaiThich": "Phần mở bài: Maya thích câu chuyện ông quản đốc; Leo: \"it made me laugh. To be honest, it's the one part of the article that's fun to read. Everything after it is pretty dry.\" — \"more entertaining than the other sections\" = \"the one part… that's fun to read\" ⇒ G."
+      },
+      {
+       "id": "L25",
+       "kieu": "chon",
+       "de": "What do the students say about each section of the article? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 24–28.\nthe background section",
+       "luaChon": [
+        "A. It is difficult to follow.",
+        "B. It is the most convincing part.",
+        "C. It leaves out an important group of people.",
+        "D. It should have been longer.",
+        "E. It repeats information given earlier.",
+        "F. It uses information that is out of date.",
+        "G. It is more entertaining than the other sections."
+       ],
+       "dapAn": 5,
+       "giaiThich": "Phần bối cảnh: \"I checked the figures in it. They all come from a survey carried out more than twelve years ago. Working life has changed so much since then.\" — \"out of date\" = số liệu hơn 12 năm trước, nay đã khác ⇒ F. Leo chốt: \"we can't really rely on that part\"."
+      },
+      {
+       "id": "L26",
+       "kieu": "chon",
+       "de": "What do the students say about each section of the article? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 24–28.\nthe description of the trial",
+       "luaChon": [
+        "A. It is difficult to follow.",
+        "B. It is the most convincing part.",
+        "C. It leaves out an important group of people.",
+        "D. It should have been longer.",
+        "E. It repeats information given earlier.",
+        "F. It uses information that is out of date.",
+        "G. It is more entertaining than the other sections."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Phần mô tả thử nghiệm: \"It isn't too long, but there are so many numbers and percentages packed into one paragraph that I had to read it three times before I understood it.\" Leo: \"I got completely lost.\" — \"difficult to follow\" ⇒ A. Bẫy D: \"It isn't too long\" nói về độ dài nhưng KHÔNG phải ý \"lẽ ra nên dài hơn\"."
+      },
+      {
+       "id": "L27",
+       "kieu": "chon",
+       "de": "What do the students say about each section of the article? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 24–28.\nthe interviews",
+       "luaChon": [
+        "A. It is difficult to follow.",
+        "B. It is the most convincing part.",
+        "C. It leaves out an important group of people.",
+        "D. It should have been longer.",
+        "E. It repeats information given earlier.",
+        "F. It uses information that is out of date.",
+        "G. It is more entertaining than the other sections."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Phần phỏng vấn: Leo TƯỞNG đây là phần thuyết phục nhất (bẫy B — \"I expected…\", rồi \"the quotes are nice. But…\"). Nhận xét thật: \"Nobody asked the part-time workers, and they're the people whose hours were most difficult to organize.\" — \"leaves out an important group\" ⇒ C."
+      },
+      {
+       "id": "L28",
+       "kieu": "chon",
+       "de": "What do the students say about each section of the article? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 24–28.\nthe conclusion",
+       "luaChon": [
+        "A. It is difficult to follow.",
+        "B. It is the most convincing part.",
+        "C. It leaves out an important group of people.",
+        "D. It should have been longer.",
+        "E. It repeats information given earlier.",
+        "F. It uses information that is out of date.",
+        "G. It is more entertaining than the other sections."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Phần kết: \"At least it doesn't just repeat the results (loại E). But it's four lines! I wanted to know what the writer thinks governments should do next, and there's almost nothing.\" Maya: \"there was room for a lot more.\" — \"should have been longer\" ⇒ D."
+      },
+      {
+       "id": "L29",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nHow do Maya and Leo decide to begin their presentation?",
+       "luaChon": [
+        "by summarising the article",
+        "by showing a short video",
+        "by asking the class a question"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Ba phương án lần lượt: tóm tắt (Maya: \"that might be boring\") → video (Leo: máy chiếu không ra tiếng, \"I don't want to risk it\") → Maya: \"why don't we open by asking the class whether they would accept a four-day week…?\" — Leo: \"I like that… Let's do that, and put the summary second.\" ⇒ C. Tóm tắt vẫn có nhưng đứng THỨ HAI."
+      },
+      {
+       "id": "L30",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat will Leo do before the students' next meeting?",
+       "luaChon": [
+        "look for another article",
+        "begin preparing the slides",
+        "send an email to the tutor"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Maya sẽ tìm bài báo thứ hai (A là việc của MAYA) và nhờ Leo email thầy — Leo: \"There's no need. He told us in class: fifteen minutes. I'll make a start on the slides instead.\" — \"begin preparing\" = \"make a start on\" ⇒ B. \"instead\" báo việc thay thế cho C."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 4 — Câu 31–40. Một giảng viên người Canada giảng về cách trẻ nhỏ học tiếng mẹ đẻ: trước khi nói từ đầu tiên, những từ đầu tiên, ngữ pháp, rồi vai trò của người lớn. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "HOW CHILDREN LEARN THEIR FIRST LANGUAGE\nCâu 31–36. Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nBefore the first word\n• newborn babies already prefer their mother's (31) ______\n• 2 months: 'cooing' – soft sounds made up mostly of (32) ______\n• 6 months: 'babbling' – deaf babies babble using their (33) ______\n• 10–12 months: babies no longer notice sound differences that are not important in their own language\nFirst words\n• about 12 months: first word – usually names of people, food or (34) ______\n• 18 months: about (35) ______ words; after this, the 'word spurt'\nGrammar\n• about age 2: two-word sentences, e.g. 'more juice'\n• mistakes such as 'goed' and 'mouses' prove that children are discovering (36) ______, not copying adults\n\nCâu 37–40. Complete the sentences below. Write ONE WORD ONLY for each answer.\nIn the 1958 'wug test', children looked at a picture of an invented (37) ______.\nWhen adults talk to babies, their voices become higher and they speak more (38) ______.\nIn one study, babies learned foreign sounds from a real person but not from a (39) ______.\nAccording to the lecturer, what helps children most is everyday (40) ______.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 4. You will hear part of a lecture about how young children learn their first language. First, you have some time to look at questions 31 to 40."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Good afternoon. Today we're looking at one of the most remarkable things that human beings do. Within about four years, and without any formal teaching, almost every child learns to speak the language around them. How does that happen?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "Let's begin before the first word. Learning actually starts before birth. Tests show that newborn babies, only a few days old, already prefer their mother's voice to that of any other woman. They have been listening to it for months."
+      },
+      {
+       "g": "ca-nu",
+       "t": "At around two months, babies begin what we call cooing. These are soft, happy sounds, and they consist mainly of vowels. Consonants come later. By about six months, we hear babbling, where the baby repeats a syllable again and again: ba-ba-ba, da-da-da. Interestingly, deaf babies whose parents use sign language babble too. They do it with their hands."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Something else happens in the first year. A six-month-old baby can hear the difference between sounds from any language in the world. But research carried out here in Canada, in Vancouver, showed that by ten to twelve months babies stop noticing differences that don't matter in their own language. In a sense, they become specialists."
+      },
+      {
+       "g": "ca-nu",
+       "t": "The first real word usually appears at about twelve months. You might expect first words to be the names of toys. In fact, apart from the people around them and food, what children name most often is animals: dog, cat, duck."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Progress is slow to begin with. At eighteen months, a typical child can say about fifty words. Not five hundred, as some parents hope, but fifty. Then comes what researchers call the word spurt, when children suddenly start learning several new words every day."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Around the age of two, words are joined together into two-word sentences, like 'more juice' or 'daddy gone'. And soon after that, children start making some very interesting mistakes. They say 'goed' instead of 'went', and 'mouses' instead of 'mice'. No adult says these things, so the child cannot be copying. These errors show us that children are working out the rules of the language for themselves."
+      },
+      {
+       "g": "ca-nu",
+       "t": "This was demonstrated in a famous experiment in 1958, known as the wug test. Children were shown a drawing of an imaginary bird and told, 'This is a wug.' Then they saw two of them, and the researcher said, 'Now there are two…' Most four-year-olds answered 'wugs', a word they had never heard before."
+      },
+      {
+       "g": "ca-nu",
+       "t": "So what part do adults play? All over the world, adults change the way they talk when they speak to a baby. The pitch of the voice goes up. People often believe that they talk more loudly as well, but recordings show that loudness hardly changes. What they do is speak more slowly, and this seems to help babies to find where one word ends and the next begins."
+      },
+      {
+       "g": "ca-nu",
+       "t": "But the language has to come from a human being. In one well-known study, nine-month-old American babies spent twelve sessions with a Chinese speaker, who played with them and read to them, and they learned to recognize the sounds of Chinese. A second group watched exactly the same sessions as a video. They learned nothing at all."
+      },
+      {
+       "g": "ca-nu",
+       "t": "What does this mean for parents? The message from the research is quite simple. Children do not need expensive toys or special programs. What helps them most is ordinary, everyday conversation, in which the adult and the child take turns. Next week, we'll look at children who grow up with two languages."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L31",
+       "kieu": "dien",
+       "dapAn": [
+        "voice"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nHow children learn their first language — newborn babies already prefer their mother's ___",
+       "giaiThich": "\"newborn babies, only a few days old, already prefer their mother's voice to that of any other woman\" ⇒ voice. Ghi chú giữ nguyên cụm \"prefer their mother's…\" — nghe đúng cụm đó là bắt được."
+      },
+      {
+       "id": "L32",
+       "kieu": "dien",
+       "dapAn": [
+        "vowels"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nHow children learn their first language — 2 months: 'cooing' – soft sounds made up mostly of ___",
+       "giaiThich": "\"These are soft, happy sounds, and they consist mainly of vowels. Consonants come later.\" — \"made up mostly of\" = \"consist mainly of\" ⇒ vowels (nguyên âm; số nhiều). Bẫy: \"consonants\" (phụ âm) đến SAU, không thuộc giai đoạn cooing."
+      },
+      {
+       "id": "L33",
+       "kieu": "dien",
+       "dapAn": [
+        "hands"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nHow children learn their first language — 6 months: 'babbling' – deaf babies babble using their ___",
+       "giaiThich": "\"deaf babies whose parents use sign language babble too. They do it with their hands.\" — \"using their\" = \"with their\" ⇒ hands (số nhiều). Mốc nghe: \"six months… babbling… deaf babies\"."
+      },
+      {
+       "id": "L34",
+       "kieu": "dien",
+       "dapAn": [
+        "animals"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nHow children learn their first language — about 12 months: first word – usually names of people, food or ___",
+       "giaiThich": "\"You might expect first words to be the names of toys. In fact, apart from the people around them and food, what children name most often is animals: dog, cat, duck.\" ⇒ animals. Bẫy \"You might expect… In fact…\": \"toys\" là điều ta TƯỞNG. Ghi chú đã có \"people, food\" ⇒ ô trống là nhóm thứ ba."
+      },
+      {
+       "id": "L35",
+       "kieu": "dien",
+       "dapAn": [
+        "50",
+        "fifty"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nHow children learn their first language — 18 months: about ___ words; after this, the 'word spurt'",
+       "giaiThich": "\"At eighteen months, a typical child can say about fifty words. Not five hundred, as some parents hope, but fifty.\" ⇒ 50. Giảng viên nêu cả con số sai (500) để nhấn — cặp fifty / five hundred; \"eighteen months\" là mốc của dòng ghi chú."
+      },
+      {
+       "id": "L36",
+       "kieu": "dien",
+       "dapAn": [
+        "rules"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nHow children learn their first language — mistakes such as 'goed' and 'mouses' prove that children are discovering ___, not copying adults",
+       "giaiThich": "\"No adult says these things, so the child cannot be copying. These errors show us that children are working out the rules of the language for themselves.\" — \"prove\" = \"show us\"; \"discovering\" = \"working out\" ⇒ rules (số nhiều). Paraphrase đổi cả động từ lẫn cấu trúc — mức band 5.5–6."
+      },
+      {
+       "id": "L37",
+       "kieu": "dien",
+       "dapAn": [
+        "bird"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nIn the 1958 'wug test', children looked at a picture of an invented ___.",
+       "giaiThich": "\"Children were shown a drawing of an imaginary bird and told, 'This is a wug.'\" — \"looked at a picture\" = \"were shown a drawing\"; \"invented\" = \"imaginary\" ⇒ bird. Đừng điền \"wug\": đó là TÊN đặt cho con vật, và câu hỏi cần một danh từ chỉ loài."
+      },
+      {
+       "id": "L38",
+       "kieu": "dien",
+       "dapAn": [
+        "slowly"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nWhen adults talk to babies, their voices become higher and they speak more ___.",
+       "giaiThich": "\"The pitch of the voice goes up. People often believe that they talk more loudly as well, but recordings show that loudness hardly changes. What they do is speak more slowly\" ⇒ slowly. Bẫy: \"loudly\" là điều người ta TIN nhưng băng ghi âm cho thấy độ to hầu như không đổi. Cần trạng từ sau \"speak more…\" (không viết \"slow\")."
+      },
+      {
+       "id": "L39",
+       "kieu": "dien",
+       "dapAn": [
+        "video"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nIn one study, babies learned foreign sounds from a real person but not from a ___.",
+       "giaiThich": "Nhóm một học từ người nói tiếng Trung thật; \"A second group watched exactly the same sessions as a video. They learned nothing at all.\" — \"not from a…\" ⇒ video. Câu hỏi đảo thứ tự: người thật (học được) trước, video (không học được) sau."
+      },
+      {
+       "id": "L40",
+       "kieu": "dien",
+       "dapAn": [
+        "conversation"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nAccording to the lecturer, what helps children most is everyday ___.",
+       "giaiThich": "\"Children do not need expensive toys or special programs. What helps them most is ordinary, everyday conversation, in which the adult and the child take turns.\" ⇒ conversation. Câu hỏi lặp đúng cụm \"What helps… most\" — đáp án đứng ngay sau \"everyday\". Bẫy: \"toys\", \"programs\" là thứ KHÔNG cần."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "ten": "Academic Reading",
+   "kyNang": "doc",
+   "phut": 60,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     33,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     27,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     19,
+     5.5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Passage 1 — Câu 1–6. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+     "doan": "READING PASSAGE 1\nTHE MARK OF THE CRIMINAL\nHow the lines on our fingertips became evidence in court\n\nFor as long as there have been police, there has been the problem of proving who a person really is. In the nineteenth century, a criminal who had been arrested before could simply give a false name, and nobody could be sure of the truth. Photographs helped a little, but faces change, and searching through thousands of pictures took days. In the 1880s, the Paris police adopted a system invented by a clerk named Alphonse Bertillon, in which eleven parts of each prisoner's body, including the head, the left foot and the middle finger, were carefully measured and recorded on a card. The method worked, but it was slow, it required trained staff, and two officers measuring the same man often produced different figures.\nThe solution, it turned out, was at the end of everyone's fingers. The fine lines on the fingertips had been noticed long before: in ancient China, people pressed their fingers into clay to seal documents. But the idea of using these marks to identify individuals appeared only in the nineteenth century. In 1858, William Herschel, a British official working in India, asked a local businessman to press his hand in ink onto a contract. Herschel's aim was simply to frighten the man out of denying his signature later. Over the following years, however, he collected many prints, including his own, and noticed that they did not change as a person grew older.\nThe first person to suggest that fingerprints might catch criminals was Henry Faulds, a Scottish doctor working at a hospital in Tokyo. Faulds became interested when he saw the marks left by potters' fingers on ancient pots. In 1880, he published a letter in the scientific journal Nature, proposing that prints left at the scene of a crime could lead the police to the guilty person. He had already tested the idea himself: when the hospital was broken into, he compared the prints left behind with those of a member of staff whom the police had arrested, and showed that the man was innocent. When Faulds returned to Britain, he offered to help the London police set up a fingerprint office. The offer was refused.\nWhat the police needed was proof that no two people shared the same print, and a practical way of searching a large collection. The first was supplied by the scientist Francis Galton. In his book Finger Prints, published in 1892, Galton calculated that the chance of two individuals having identical prints was about one in 64 billion. He also described the basic patterns, known as loops, whorls and arches, that are still used today.\nIn the same year, on the other side of the world, fingerprints solved their first murder. In a small town in Argentina, two children were found dead in their home. Their mother, Francisca Rojas, accused a neighbour, who continued to say that he was innocent even after hours of questioning. Then an officer noticed a thumb mark in blood on a door. A piece of the wood was cut out and sent to Juan Vucetich, a police official who had begun collecting prisoners' prints the year before. The mark matched the mother's right thumb. Faced with this evidence, she confessed. Argentina soon became the first country to give up body measurements and rely on fingerprints alone.\nBritain followed. Edward Henry, a senior police officer in India, worked out a system of classification that allowed a single card to be found quickly among many thousands. In 1901, he opened the Fingerprint Bureau at Scotland Yard, the headquarters of the London police. The following year, a burglar named Harry Jackson, who had left his thumb print on a freshly painted window sill, became the first person in Britain to be convicted on fingerprint evidence. In 1905, the method was accepted in a British murder trial for the first time, when two brothers were found guilty after a print was discovered on an empty cash box.\nToday, computers can compare a print with millions of others in seconds, a search that once took trained officers weeks. Yet the final decision is still made by a human expert, and experts can be wrong. In 2004, the FBI wrongly linked an American lawyer to a bombing in Madrid because part of a print from the scene looked very similar to his; he was held for two weeks before the mistake was admitted. Cases like this are rare, but they are a reminder that a fingerprint is evidence to be weighed, not a proof that cannot be questioned.",
+     "cau": [
+      {
+       "id": "R1",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nBefore fingerprints were used, photographs gave the police a quick way of identifying prisoners.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Bài: \"Photographs helped a little, but faces change, and searching through thousands of pictures took days.\" — tìm ảnh mất NHIỀU NGÀY ⇒ trái với \"a quick way\" ⇒ FALSE. Bẫy: \"helped a little\" dễ khiến chọn TRUE nếu không đọc hết câu."
+      },
+      {
+       "id": "R2",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nBertillon's system depended on measuring different parts of a prisoner's body.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"eleven parts of each prisoner's body, including the head, the left foot and the middle finger, were carefully measured and recorded on a card\" — \"depended on measuring different parts\" khớp (đổi bị động → danh động từ) ⇒ TRUE."
+      },
+      {
+       "id": "R3",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nBertillon was later employed by police forces outside France.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói cảnh sát PARIS áp dụng hệ thống của Bertillon và nêu nhược điểm của nó; không có câu nào nói ông sau đó làm việc cho cảnh sát nước khác ⇒ NOT GIVEN. Đừng suy diễn từ việc hệ thống \"worked\"."
+      },
+      {
+       "id": "R4",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nHerschel first took a handprint in order to identify a criminal.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"Herschel's aim was simply to frighten the man out of denying his signature later.\" — mục đích là doạ để người đó không chối chữ ký trên HỢP ĐỒNG, không phải nhận dạng tội phạm ⇒ FALSE. Người đầu tiên nghĩ tới việc bắt tội phạm là Faulds (đoạn 3)."
+      },
+      {
+       "id": "R5",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nHerschel found that a person's fingerprints remain the same with age.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"he collected many prints, including his own, and noticed that they did not change as a person grew older\" — \"remain the same with age\" = \"did not change as a person grew older\" (đổi phủ định → khẳng định) ⇒ TRUE."
+      },
+      {
+       "id": "R6",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nFaulds received payment for the letter that appeared in Nature.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói Faulds \"published a letter in the scientific journal Nature\" — không hề nhắc tiền nhuận bút ⇒ NOT GIVEN. Bẫy: câu cuối đoạn có \"offer… refused\" nhưng đó là lời đề nghị với cảnh sát London, không liên quan."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 7–10. Complete the table below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE MARK OF THE CRIMINAL\nHow the lines on our fingertips became evidence in court\n\nFor as long as there have been police, there has been the problem of proving who a person really is. In the nineteenth century, a criminal who had been arrested before could simply give a false name, and nobody could be sure of the truth. Photographs helped a little, but faces change, and searching through thousands of pictures took days. In the 1880s, the Paris police adopted a system invented by a clerk named Alphonse Bertillon, in which eleven parts of each prisoner's body, including the head, the left foot and the middle finger, were carefully measured and recorded on a card. The method worked, but it was slow, it required trained staff, and two officers measuring the same man often produced different figures.\nThe solution, it turned out, was at the end of everyone's fingers. The fine lines on the fingertips had been noticed long before: in ancient China, people pressed their fingers into clay to seal documents. But the idea of using these marks to identify individuals appeared only in the nineteenth century. In 1858, William Herschel, a British official working in India, asked a local businessman to press his hand in ink onto a contract. Herschel's aim was simply to frighten the man out of denying his signature later. Over the following years, however, he collected many prints, including his own, and noticed that they did not change as a person grew older.\nThe first person to suggest that fingerprints might catch criminals was Henry Faulds, a Scottish doctor working at a hospital in Tokyo. Faulds became interested when he saw the marks left by potters' fingers on ancient pots. In 1880, he published a letter in the scientific journal Nature, proposing that prints left at the scene of a crime could lead the police to the guilty person. He had already tested the idea himself: when the hospital was broken into, he compared the prints left behind with those of a member of staff whom the police had arrested, and showed that the man was innocent. When Faulds returned to Britain, he offered to help the London police set up a fingerprint office. The offer was refused.\nWhat the police needed was proof that no two people shared the same print, and a practical way of searching a large collection. The first was supplied by the scientist Francis Galton. In his book Finger Prints, published in 1892, Galton calculated that the chance of two individuals having identical prints was about one in 64 billion. He also described the basic patterns, known as loops, whorls and arches, that are still used today.\nIn the same year, on the other side of the world, fingerprints solved their first murder. In a small town in Argentina, two children were found dead in their home. Their mother, Francisca Rojas, accused a neighbour, who continued to say that he was innocent even after hours of questioning. Then an officer noticed a thumb mark in blood on a door. A piece of the wood was cut out and sent to Juan Vucetich, a police official who had begun collecting prisoners' prints the year before. The mark matched the mother's right thumb. Faced with this evidence, she confessed. Argentina soon became the first country to give up body measurements and rely on fingerprints alone.\nBritain followed. Edward Henry, a senior police officer in India, worked out a system of classification that allowed a single card to be found quickly among many thousands. In 1901, he opened the Fingerprint Bureau at Scotland Yard, the headquarters of the London police. The following year, a burglar named Harry Jackson, who had left his thumb print on a freshly painted window sill, became the first person in Britain to be convicted on fingerprint evidence. In 1905, the method was accepted in a British murder trial for the first time, when two brothers were found guilty after a print was discovered on an empty cash box.\nToday, computers can compare a print with millions of others in seconds, a search that once took trained officers weeks. Yet the final decision is still made by a human expert, and experts can be wrong. In 2004, the FBI wrongly linked an American lawyer to a bombing in Madrid because part of a print from the scene looked very similar to his; he was held for two weeks before the mistake was admitted. Cases like this are rare, but they are a reminder that a fingerprint is evidence to be weighed, not a proof that cannot be questioned.\n\n────────\nSTEPS TOWARDS FINGERPRINT EVIDENCE\nCâu 7–10. Complete the table below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nYear: 1880 · Person: Henry Faulds · Country: Japan · Contribution: proposed using prints found where a crime took place; first noticed finger marks on old (7) ______\nYear: 1892 · Person: Francis Galton · Country: Britain · Contribution: wrote a (8) ______ showing how unlikely it was for two people to have the same print\nYear: 1892 · Person: Juan Vucetich · Country: Argentina · Contribution: identified a murderer from a mark left on a (9) ______\nYear: (10) ______ · Person: Edward Henry · Country: Britain · Contribution: started a fingerprint office for the London police",
+     "cau": [
+      {
+       "id": "R7",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nSteps towards fingerprint evidence — 1880 — Contribution: proposed using prints found where a crime took place; first noticed finger marks on old ___",
+       "dapAn": [
+        "pots"
+       ],
+       "giaiThich": "\"Faulds became interested when he saw the marks left by potters' fingers on ancient pots.\" — \"old\" = \"ancient\"; \"first noticed finger marks\" = \"saw the marks left by… fingers\" ⇒ pots (số nhiều). Đừng điền \"potters\" (thợ gốm — người, không phải vật mang dấu)."
+      },
+      {
+       "id": "R8",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nSteps towards fingerprint evidence — 1892 — Contribution: wrote a ___ showing how unlikely it was for two people to have the same print",
+       "dapAn": [
+        "book"
+       ],
+       "giaiThich": "\"In his book Finger Prints, published in 1892, Galton calculated that the chance of two individuals having identical prints was about one in 64 billion.\" — \"wrote a…\" ⇒ book; \"how unlikely\" = \"one in 64 billion\". Bẫy: \"letter\" là của Faulds (hàng trên)."
+      },
+      {
+       "id": "R9",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nSteps towards fingerprint evidence — 1892 — Contribution: identified a murderer from a mark left on a ___",
+       "dapAn": [
+        "door"
+       ],
+       "giaiThich": "\"Then an officer noticed a thumb mark in blood on a door. A piece of the wood was cut out and sent to Juan Vucetich\" ⇒ door. \"wood\" là chất liệu của mảnh cắt ra, nhưng sau \"left on a…\" cần vật mang dấu: cánh cửa."
+      },
+      {
+       "id": "R10",
+       "kieu": "dien",
+       "de": "Complete the table below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nSteps towards fingerprint evidence — Edward Henry — Year: ___",
+       "dapAn": [
+        "1901"
+       ],
+       "giaiThich": "\"In 1901, he opened the Fingerprint Bureau at Scotland Yard, the headquarters of the London police.\" — \"started a fingerprint office\" = \"opened the Fingerprint Bureau\" ⇒ 1901. Bẫy: 1902 (Harry Jackson) và 1905 (phiên toà giết người) đứng ngay sau."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 11–13. Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE MARK OF THE CRIMINAL\nHow the lines on our fingertips became evidence in court\n\nFor as long as there have been police, there has been the problem of proving who a person really is. In the nineteenth century, a criminal who had been arrested before could simply give a false name, and nobody could be sure of the truth. Photographs helped a little, but faces change, and searching through thousands of pictures took days. In the 1880s, the Paris police adopted a system invented by a clerk named Alphonse Bertillon, in which eleven parts of each prisoner's body, including the head, the left foot and the middle finger, were carefully measured and recorded on a card. The method worked, but it was slow, it required trained staff, and two officers measuring the same man often produced different figures.\nThe solution, it turned out, was at the end of everyone's fingers. The fine lines on the fingertips had been noticed long before: in ancient China, people pressed their fingers into clay to seal documents. But the idea of using these marks to identify individuals appeared only in the nineteenth century. In 1858, William Herschel, a British official working in India, asked a local businessman to press his hand in ink onto a contract. Herschel's aim was simply to frighten the man out of denying his signature later. Over the following years, however, he collected many prints, including his own, and noticed that they did not change as a person grew older.\nThe first person to suggest that fingerprints might catch criminals was Henry Faulds, a Scottish doctor working at a hospital in Tokyo. Faulds became interested when he saw the marks left by potters' fingers on ancient pots. In 1880, he published a letter in the scientific journal Nature, proposing that prints left at the scene of a crime could lead the police to the guilty person. He had already tested the idea himself: when the hospital was broken into, he compared the prints left behind with those of a member of staff whom the police had arrested, and showed that the man was innocent. When Faulds returned to Britain, he offered to help the London police set up a fingerprint office. The offer was refused.\nWhat the police needed was proof that no two people shared the same print, and a practical way of searching a large collection. The first was supplied by the scientist Francis Galton. In his book Finger Prints, published in 1892, Galton calculated that the chance of two individuals having identical prints was about one in 64 billion. He also described the basic patterns, known as loops, whorls and arches, that are still used today.\nIn the same year, on the other side of the world, fingerprints solved their first murder. In a small town in Argentina, two children were found dead in their home. Their mother, Francisca Rojas, accused a neighbour, who continued to say that he was innocent even after hours of questioning. Then an officer noticed a thumb mark in blood on a door. A piece of the wood was cut out and sent to Juan Vucetich, a police official who had begun collecting prisoners' prints the year before. The mark matched the mother's right thumb. Faced with this evidence, she confessed. Argentina soon became the first country to give up body measurements and rely on fingerprints alone.\nBritain followed. Edward Henry, a senior police officer in India, worked out a system of classification that allowed a single card to be found quickly among many thousands. In 1901, he opened the Fingerprint Bureau at Scotland Yard, the headquarters of the London police. The following year, a burglar named Harry Jackson, who had left his thumb print on a freshly painted window sill, became the first person in Britain to be convicted on fingerprint evidence. In 1905, the method was accepted in a British murder trial for the first time, when two brothers were found guilty after a print was discovered on an empty cash box.\nToday, computers can compare a print with millions of others in seconds, a search that once took trained officers weeks. Yet the final decision is still made by a human expert, and experts can be wrong. In 2004, the FBI wrongly linked an American lawyer to a bombing in Madrid because part of a print from the scene looked very similar to his; he was held for two weeks before the mistake was admitted. Cases like this are rare, but they are a reminder that a fingerprint is evidence to be weighed, not a proof that cannot be questioned.\n\n────────\nCâu 11–13. Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nOn which part of a building did Harry Jackson leave a print? (11) ______\nWhat object carried the print that was used as evidence in the 1905 trial? (12) ______\nFor how long was an American lawyer kept by the authorities in 2004? (13) ______",
+     "cau": [
+      {
+       "id": "R11",
+       "kieu": "dien",
+       "dapAn": [
+        "window sill",
+        "windowsill",
+        "a window sill"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nOn which part of a building did Harry Jackson leave a print? ___",
+       "giaiThich": "\"a burglar named Harry Jackson, who had left his thumb print on a freshly painted window sill\" ⇒ window sill (bệ cửa sổ — hai từ, đúng giới hạn). \"freshly painted\" là tính chất, không cần chép."
+      },
+      {
+       "id": "R12",
+       "kieu": "dien",
+       "dapAn": [
+        "cash box",
+        "a cash box",
+        "cashbox"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nWhat object carried the print that was used as evidence in the 1905 trial? ___",
+       "giaiThich": "\"two brothers were found guilty after a print was discovered on an empty cash box\" ⇒ cash box. Giới hạn HAI từ ⇒ không viết \"an empty cash box\" (4 từ — mất điểm dù đúng ý)."
+      },
+      {
+       "id": "R13",
+       "kieu": "dien",
+       "dapAn": [
+        "two weeks",
+        "2 weeks"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.\nFor how long was an American lawyer kept by the authorities in 2004? ___",
+       "giaiThich": "\"he was held for two weeks before the mistake was admitted\" — \"kept by the authorities\" = \"was held\" ⇒ two weeks. Bẫy: \"in seconds\" và \"weeks\" ở đầu đoạn nói về tốc độ tra cứu, không phải thời gian bị giam."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 14–20. Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.",
+     "doan": "READING PASSAGE 2\nCLEANING UP THE SKY\nSixty years of space flight have left a cloud of rubbish around the Earth. Can anything be done about it?\n\nA  When the Soviet Union launched Sputnik 1 in October 1957, the space around the Earth was empty. It is not empty now. Every rocket that has left the ground since then has left something behind: empty fuel tanks, dead satellites, bolts, lens covers, even a glove dropped by an astronaut. The European Space Agency estimates that more than 30,000 objects larger than ten centimetres are now circling the planet, together with about a million pieces between one and ten centimetres across. Only a small part of this cloud consists of working satellites. The rest is rubbish.\nB  It might seem that a piece of metal the size of a coin could do little harm. The danger lies in its speed. Objects in low orbit travel at about 28,000 kilometres an hour, roughly ten times faster than a bullet. At that speed, a collision with something no bigger than a cherry can destroy a satellite, and even smaller things matter. In 1983, the crew of an American space shuttle found a small pit in one of their windows. It had been made by a flake of paint. The window had to be replaced.\nC  The scientist who first understood where this could lead was Donald Kessler, who worked for NASA. In 1978, he pointed out that when two objects in orbit collide, they do not simply disappear: they break into hundreds of smaller pieces, each of which can hit something else. If there were enough objects in orbit, Kessler argued, one crash would cause another, and that would cause more, until some regions of space became too dangerous to use. Nobody would need to launch anything new for the process to continue. At the time, few people took much notice.\nD  Three decades later, his prediction began to look uncomfortably accurate. In 2007, China tested a weapon by firing a missile at one of its own old weather satellites. The test succeeded, and created more than 3,000 pieces large enough to be followed from the ground, the largest amount of debris ever produced by a single event. Then, in February 2009, an American communications satellite that was still in use ran into a Russian military satellite that had stopped working years before. The crash took place almost 800 kilometres above Siberia and produced around 2,000 large fragments. It was the first time that two complete satellites had hit each other, and the company operating the working satellite had received no warning that it was about to happen.\nE  For the moment, the main defence is to watch. Radar stations on the ground follow every object larger than about ten centimetres and calculate where each one is going. When a piece of debris is expected to pass too close, the operators of a satellite are told, and they can fire its engines and move it out of the way. The International Space Station has had to do this more than thirty times. On a few occasions, the warning has come too late for that, and the astronauts have been ordered to shelter inside the spacecraft that would carry them home. Each of these movements uses fuel, and so shortens the working life of the satellite.\nF  Watching, however, does not make the rubbish go away, and engineers have begun to test ways of collecting it. Some have suggested magnets or lasers. In 2018, a small satellite built by a British-led team was released from the space station to try two simpler ideas. In the first experiment, it threw a net over a small target and caught it. In the second, a few months later, it fired a harpoon into a metal panel. The idea is that a captured object can then be dragged down towards the Earth until it burns up in the atmosphere. Both tests worked, although a real dead satellite, which may be as big as a bus and turning over and over, will be far harder to catch.\nG  Most experts believe that it is cheaper not to create rubbish than to clean it up. For many years, an international guideline has said that a satellite should be brought down within 25 years of finishing its work; in 2022, the United States reduced this to five years for the companies that it licenses. New satellites are increasingly designed to fall back and burn up when their job is done. But the number of launches is rising fast, a single company now operates several thousand satellites, and a guideline is not a law. Above all, nobody has yet agreed who should pay to remove the thousands of dead objects that are already there, many of which were launched by governments or companies that no longer exist.",
+     "cau": [
+      {
+       "id": "R14",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.\nParagraph A",
+       "luaChon": [
+        "i. Experiments in catching rubbish",
+        "ii. A warning about a chain reaction",
+        "iii. The rising cost of launching satellites",
+        "iv. Why size is not what matters",
+        "v. Prevention, and a question that remains unanswered",
+        "vi. Where the rubbish came from and how much there is",
+        "vii. A disagreement between two space agencies",
+        "viii. Two events that proved a scientist right",
+        "ix. How spacecraft are kept safe at present"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Đoạn A: từ Sputnik 1957, mỗi lần phóng đều để lại thứ gì đó (bình nhiên liệu, vệ tinh chết, bu-lông…) = NGUỒN GỐC; ước tính 30.000 vật + một triệu mảnh = SỐ LƯỢNG ⇒ vi. Bẫy iii: đoạn có nhắc tên lửa, phóng — nhưng không nói gì về CHI PHÍ."
+      },
+      {
+       "id": "R15",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.\nParagraph B",
+       "luaChon": [
+        "i. Experiments in catching rubbish",
+        "ii. A warning about a chain reaction",
+        "iii. The rising cost of launching satellites",
+        "iv. Why size is not what matters",
+        "v. Prevention, and a question that remains unanswered",
+        "vi. Where the rubbish came from and how much there is",
+        "vii. A disagreement between two space agencies",
+        "viii. Two events that proved a scientist right",
+        "ix. How spacecraft are kept safe at present"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn B: mảnh kim loại cỡ đồng xu tưởng vô hại — \"The danger lies in its speed\"; một vảy sơn cũng làm rỗ cửa sổ tàu con thoi ⇒ điều quan trọng không phải KÍCH THƯỚC mà là tốc độ ⇒ iv. Tiêu đề diễn đạt bằng phủ định (\"not what matters\") — phải hiểu ý, không dò từ."
+      },
+      {
+       "id": "R16",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.\nParagraph C",
+       "luaChon": [
+        "i. Experiments in catching rubbish",
+        "ii. A warning about a chain reaction",
+        "iii. The rising cost of launching satellites",
+        "iv. Why size is not what matters",
+        "v. Prevention, and a question that remains unanswered",
+        "vi. Where the rubbish came from and how much there is",
+        "vii. A disagreement between two space agencies",
+        "viii. Two events that proved a scientist right",
+        "ix. How spacecraft are kept safe at present"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn C: Kessler (1978) chỉ ra một vụ va chạm sinh ra các mảnh gây vụ khác, rồi vụ khác nữa = phản ứng dây chuyền; \"few people took much notice\" = lời CẢNH BÁO ⇒ ii. Bẫy viii: đoạn này mới là dự đoán, chưa có sự kiện nào chứng minh."
+      },
+      {
+       "id": "R17",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.\nParagraph D",
+       "luaChon": [
+        "i. Experiments in catching rubbish",
+        "ii. A warning about a chain reaction",
+        "iii. The rising cost of launching satellites",
+        "iv. Why size is not what matters",
+        "v. Prevention, and a question that remains unanswered",
+        "vi. Where the rubbish came from and how much there is",
+        "vii. A disagreement between two space agencies",
+        "viii. Two events that proved a scientist right",
+        "ix. How spacecraft are kept safe at present"
+       ],
+       "dapAn": 7,
+       "giaiThich": "Đoạn D mở bằng \"his prediction began to look uncomfortably accurate\" rồi kể HAI sự kiện (2007 Trung Quốc bắn vệ tinh, 2009 hai vệ tinh đâm nhau) ⇒ \"Two events that proved a scientist right\" ⇒ viii. Bẫy vii: có hai nước (Mỹ, Nga) nhưng không có bất đồng giữa hai cơ quan vũ trụ."
+      },
+      {
+       "id": "R18",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.\nParagraph E",
+       "luaChon": [
+        "i. Experiments in catching rubbish",
+        "ii. A warning about a chain reaction",
+        "iii. The rising cost of launching satellites",
+        "iv. Why size is not what matters",
+        "v. Prevention, and a question that remains unanswered",
+        "vi. Where the rubbish came from and how much there is",
+        "vii. A disagreement between two space agencies",
+        "viii. Two events that proved a scientist right",
+        "ix. How spacecraft are kept safe at present"
+       ],
+       "dapAn": 8,
+       "giaiThich": "Đoạn E: \"For the moment, the main defence is to watch\" — radar theo dõi, vệ tinh và trạm ISS né tránh, phi hành gia trú ẩn = cách giữ an toàn HIỆN NAY ⇒ ix (\"at present\" = \"For the moment\")."
+      },
+      {
+       "id": "R19",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.\nParagraph F",
+       "luaChon": [
+        "i. Experiments in catching rubbish",
+        "ii. A warning about a chain reaction",
+        "iii. The rising cost of launching satellites",
+        "iv. Why size is not what matters",
+        "v. Prevention, and a question that remains unanswered",
+        "vi. Where the rubbish came from and how much there is",
+        "vii. A disagreement between two space agencies",
+        "viii. Two events that proved a scientist right",
+        "ix. How spacecraft are kept safe at present"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn F: \"engineers have begun to test ways of collecting it\" — thử lưới, thử lao móc, \"Both tests worked\" ⇒ i (\"experiments\" = \"tests\"; \"catching\" = \"collecting / caught\")."
+      },
+      {
+       "id": "R20",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–ix.\nParagraph G",
+       "luaChon": [
+        "i. Experiments in catching rubbish",
+        "ii. A warning about a chain reaction",
+        "iii. The rising cost of launching satellites",
+        "iv. Why size is not what matters",
+        "v. Prevention, and a question that remains unanswered",
+        "vi. Where the rubbish came from and how much there is",
+        "vii. A disagreement between two space agencies",
+        "viii. Two events that proved a scientist right",
+        "ix. How spacecraft are kept safe at present"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đoạn G: \"it is cheaper not to create rubbish than to clean it up\" + quy tắc 25 năm / 5 năm = PHÒNG NGỪA; câu cuối \"nobody has yet agreed who should pay\" = câu hỏi CHƯA có lời đáp ⇒ v. Bẫy iii: \"cheaper\", \"pay\" nói về chi phí DỌN rác, không phải chi phí phóng vệ tinh."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 21–24. Complete the summary using the list of words, A–H, below.",
+     "doan": "READING PASSAGE 2\nCLEANING UP THE SKY\nSixty years of space flight have left a cloud of rubbish around the Earth. Can anything be done about it?\n\nA  When the Soviet Union launched Sputnik 1 in October 1957, the space around the Earth was empty. It is not empty now. Every rocket that has left the ground since then has left something behind: empty fuel tanks, dead satellites, bolts, lens covers, even a glove dropped by an astronaut. The European Space Agency estimates that more than 30,000 objects larger than ten centimetres are now circling the planet, together with about a million pieces between one and ten centimetres across. Only a small part of this cloud consists of working satellites. The rest is rubbish.\nB  It might seem that a piece of metal the size of a coin could do little harm. The danger lies in its speed. Objects in low orbit travel at about 28,000 kilometres an hour, roughly ten times faster than a bullet. At that speed, a collision with something no bigger than a cherry can destroy a satellite, and even smaller things matter. In 1983, the crew of an American space shuttle found a small pit in one of their windows. It had been made by a flake of paint. The window had to be replaced.\nC  The scientist who first understood where this could lead was Donald Kessler, who worked for NASA. In 1978, he pointed out that when two objects in orbit collide, they do not simply disappear: they break into hundreds of smaller pieces, each of which can hit something else. If there were enough objects in orbit, Kessler argued, one crash would cause another, and that would cause more, until some regions of space became too dangerous to use. Nobody would need to launch anything new for the process to continue. At the time, few people took much notice.\nD  Three decades later, his prediction began to look uncomfortably accurate. In 2007, China tested a weapon by firing a missile at one of its own old weather satellites. The test succeeded, and created more than 3,000 pieces large enough to be followed from the ground, the largest amount of debris ever produced by a single event. Then, in February 2009, an American communications satellite that was still in use ran into a Russian military satellite that had stopped working years before. The crash took place almost 800 kilometres above Siberia and produced around 2,000 large fragments. It was the first time that two complete satellites had hit each other, and the company operating the working satellite had received no warning that it was about to happen.\nE  For the moment, the main defence is to watch. Radar stations on the ground follow every object larger than about ten centimetres and calculate where each one is going. When a piece of debris is expected to pass too close, the operators of a satellite are told, and they can fire its engines and move it out of the way. The International Space Station has had to do this more than thirty times. On a few occasions, the warning has come too late for that, and the astronauts have been ordered to shelter inside the spacecraft that would carry them home. Each of these movements uses fuel, and so shortens the working life of the satellite.\nF  Watching, however, does not make the rubbish go away, and engineers have begun to test ways of collecting it. Some have suggested magnets or lasers. In 2018, a small satellite built by a British-led team was released from the space station to try two simpler ideas. In the first experiment, it threw a net over a small target and caught it. In the second, a few months later, it fired a harpoon into a metal panel. The idea is that a captured object can then be dragged down towards the Earth until it burns up in the atmosphere. Both tests worked, although a real dead satellite, which may be as big as a bus and turning over and over, will be far harder to catch.\nG  Most experts believe that it is cheaper not to create rubbish than to clean it up. For many years, an international guideline has said that a satellite should be brought down within 25 years of finishing its work; in 2022, the United States reduced this to five years for the companies that it licenses. New satellites are increasingly designed to fall back and burn up when their job is done. But the number of launches is rising fast, a single company now operates several thousand satellites, and a guideline is not a law. Above all, nobody has yet agreed who should pay to remove the thousands of dead objects that are already there, many of which were launched by governments or companies that no longer exist.\n\n────────\nDEALING WITH SPACE DEBRIS\nCâu 21–24. Complete the summary using the list of words, A–H, below.\nAt present, pieces of debris are followed from the Earth by means of (21) ______. If one of them is going to come dangerously near, a spacecraft can change its (22) ______, although this reduces the time for which it can remain in use. Engineers are also looking for ways of removing debris. A team led from Britain has successfully caught a target in a (23) ______ and hit another with a harpoon. An object that has been captured in this way could then be pulled downwards and destroyed by the heat of the (24) ______.",
+     "cau": [
+      {
+       "id": "R21",
+       "kieu": "chon",
+       "luaChon": [
+        "A. atmosphere",
+        "B. engine",
+        "C. magnet",
+        "D. net",
+        "E. ocean",
+        "F. position",
+        "G. radar",
+        "H. shape"
+       ],
+       "dapAn": 6,
+       "de": "Complete the summary using the list of words, A–H, below.\nDealing with space debris — At present, pieces of debris are followed from the Earth by means of ___. If one of them is going to come dangerously near, a spacecraft can change its (22) …, although this reduces the time for which it can remain in use. Engineers are also looking for ways of removing debris. A team led from Britain has successfully caught a target in a (23) … and hit another with a harpoon. An object that has been captured in this way could then be pulled downwards and destroyed by the heat of the (24) ….",
+       "giaiThich": "\"Radar stations on the ground follow every object larger than about ten centimetres\" — \"followed from the Earth by means of…\" ⇒ G (radar)."
+      },
+      {
+       "id": "R22",
+       "kieu": "chon",
+       "luaChon": [
+        "A. atmosphere",
+        "B. engine",
+        "C. magnet",
+        "D. net",
+        "E. ocean",
+        "F. position",
+        "G. radar",
+        "H. shape"
+       ],
+       "dapAn": 5,
+       "de": "Complete the summary using the list of words, A–H, below.\nDealing with space debris — At present, pieces of debris are followed from the Earth by means of (21) …. If one of them is going to come dangerously near, a spacecraft can change its ___, although this reduces the time for which it can remain in use. Engineers are also looking for ways of removing debris. A team led from Britain has successfully caught a target in a (23) … and hit another with a harpoon. An object that has been captured in this way could then be pulled downwards and destroyed by the heat of the (24) ….",
+       "giaiThich": "\"they can fire its engines and move it out of the way\" — \"move it out of the way\" = thay đổi VỊ TRÍ ⇒ F (position). Bẫy B (engine): bài có \"fire its engines\" nhưng tàu không \"change its engine\"; H (shape) không được nhắc. Vế sau của câu tóm tắt = \"shortens the working life of the satellite\"."
+      },
+      {
+       "id": "R23",
+       "kieu": "chon",
+       "luaChon": [
+        "A. atmosphere",
+        "B. engine",
+        "C. magnet",
+        "D. net",
+        "E. ocean",
+        "F. position",
+        "G. radar",
+        "H. shape"
+       ],
+       "dapAn": 3,
+       "de": "Complete the summary using the list of words, A–H, below.\nDealing with space debris — At present, pieces of debris are followed from the Earth by means of (21) …. If one of them is going to come dangerously near, a spacecraft can change its (22) …, although this reduces the time for which it can remain in use. Engineers are also looking for ways of removing debris. A team led from Britain has successfully caught a target in a ___ and hit another with a harpoon. An object that has been captured in this way could then be pulled downwards and destroyed by the heat of the (24) ….",
+       "giaiThich": "\"In the first experiment, it threw a net over a small target and caught it.\" ⇒ D (net). Bẫy C (magnet): nam châm mới chỉ được ĐỀ XUẤT (\"Some have suggested magnets or lasers\"), chưa ai thử."
+      },
+      {
+       "id": "R24",
+       "kieu": "chon",
+       "luaChon": [
+        "A. atmosphere",
+        "B. engine",
+        "C. magnet",
+        "D. net",
+        "E. ocean",
+        "F. position",
+        "G. radar",
+        "H. shape"
+       ],
+       "dapAn": 0,
+       "de": "Complete the summary using the list of words, A–H, below.\nDealing with space debris — At present, pieces of debris are followed from the Earth by means of (21) …. If one of them is going to come dangerously near, a spacecraft can change its (22) …, although this reduces the time for which it can remain in use. Engineers are also looking for ways of removing debris. A team led from Britain has successfully caught a target in a (23) … and hit another with a harpoon. An object that has been captured in this way could then be pulled downwards and destroyed by the heat of the ___.",
+       "giaiThich": "\"a captured object can then be dragged down towards the Earth until it burns up in the atmosphere\" — \"pulled downwards and destroyed by the heat\" = \"dragged down… burns up\" ⇒ A (atmosphere). Bẫy E (ocean): không có chỗ nào nói rơi xuống biển."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 25–26. Choose TWO letters, A–E.",
+     "doan": "READING PASSAGE 2\nCLEANING UP THE SKY\nSixty years of space flight have left a cloud of rubbish around the Earth. Can anything be done about it?\n\nA  When the Soviet Union launched Sputnik 1 in October 1957, the space around the Earth was empty. It is not empty now. Every rocket that has left the ground since then has left something behind: empty fuel tanks, dead satellites, bolts, lens covers, even a glove dropped by an astronaut. The European Space Agency estimates that more than 30,000 objects larger than ten centimetres are now circling the planet, together with about a million pieces between one and ten centimetres across. Only a small part of this cloud consists of working satellites. The rest is rubbish.\nB  It might seem that a piece of metal the size of a coin could do little harm. The danger lies in its speed. Objects in low orbit travel at about 28,000 kilometres an hour, roughly ten times faster than a bullet. At that speed, a collision with something no bigger than a cherry can destroy a satellite, and even smaller things matter. In 1983, the crew of an American space shuttle found a small pit in one of their windows. It had been made by a flake of paint. The window had to be replaced.\nC  The scientist who first understood where this could lead was Donald Kessler, who worked for NASA. In 1978, he pointed out that when two objects in orbit collide, they do not simply disappear: they break into hundreds of smaller pieces, each of which can hit something else. If there were enough objects in orbit, Kessler argued, one crash would cause another, and that would cause more, until some regions of space became too dangerous to use. Nobody would need to launch anything new for the process to continue. At the time, few people took much notice.\nD  Three decades later, his prediction began to look uncomfortably accurate. In 2007, China tested a weapon by firing a missile at one of its own old weather satellites. The test succeeded, and created more than 3,000 pieces large enough to be followed from the ground, the largest amount of debris ever produced by a single event. Then, in February 2009, an American communications satellite that was still in use ran into a Russian military satellite that had stopped working years before. The crash took place almost 800 kilometres above Siberia and produced around 2,000 large fragments. It was the first time that two complete satellites had hit each other, and the company operating the working satellite had received no warning that it was about to happen.\nE  For the moment, the main defence is to watch. Radar stations on the ground follow every object larger than about ten centimetres and calculate where each one is going. When a piece of debris is expected to pass too close, the operators of a satellite are told, and they can fire its engines and move it out of the way. The International Space Station has had to do this more than thirty times. On a few occasions, the warning has come too late for that, and the astronauts have been ordered to shelter inside the spacecraft that would carry them home. Each of these movements uses fuel, and so shortens the working life of the satellite.\nF  Watching, however, does not make the rubbish go away, and engineers have begun to test ways of collecting it. Some have suggested magnets or lasers. In 2018, a small satellite built by a British-led team was released from the space station to try two simpler ideas. In the first experiment, it threw a net over a small target and caught it. In the second, a few months later, it fired a harpoon into a metal panel. The idea is that a captured object can then be dragged down towards the Earth until it burns up in the atmosphere. Both tests worked, although a real dead satellite, which may be as big as a bus and turning over and over, will be far harder to catch.\nG  Most experts believe that it is cheaper not to create rubbish than to clean it up. For many years, an international guideline has said that a satellite should be brought down within 25 years of finishing its work; in 2022, the United States reduced this to five years for the companies that it licenses. New satellites are increasingly designed to fall back and burn up when their job is done. But the number of launches is rising fast, a single company now operates several thousand satellites, and a guideline is not a law. Above all, nobody has yet agreed who should pay to remove the thousands of dead objects that are already there, many of which were launched by governments or companies that no longer exist.",
+     "cau": [
+      {
+       "id": "R25",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO of the following statements are true of the collision that took place in 2009?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "It happened above the sea.",
+        "One of the satellites involved was no longer working.",
+        "The owners of the satellites knew in advance that it would happen.",
+        "Nothing like it had happened between two whole satellites before.",
+        "It created more debris than any earlier event."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Hai ý ĐÚNG về vụ 2009 là B và D (thứ tự nào cũng được). B: \"a Russian military satellite that had stopped working years before\" = một trong hai vệ tinh không còn hoạt động. Loại A: vụ va chạm ở trên Siberia (đất liền), không phải trên biển."
+      },
+      {
+       "id": "R26",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO of the following statements are true of the collision that took place in 2009?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "It happened above the sea.",
+        "One of the satellites involved was no longer working.",
+        "The owners of the satellites knew in advance that it would happen.",
+        "Nothing like it had happened between two whole satellites before.",
+        "It created more debris than any earlier event."
+       ],
+       "dapAn": 3,
+       "giaiThich": "D: \"It was the first time that two complete satellites had hit each other\" = chưa từng xảy ra giữa hai vệ tinh nguyên vẹn (\"whole\" = \"complete\"). Loại C: công ty vận hành vệ tinh còn hoạt động \"had received no warning\" — không ai biết trước; loại E: lượng mảnh lớn nhất từ một sự kiện là vụ thử năm 2007 (hơn 3.000 so với khoảng 2.000)."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 27–32. Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+     "doan": "READING PASSAGE 3\nTHE SLOW REVOLUTION\nThe printing press is often said to have changed Europe overnight. The real story is more interesting\n\nAsk almost anyone to name the most important invention of the last thousand years, and there is a good chance that they will choose the printing press. The usual story is simple and dramatic. Around 1450, in the German city of Mainz, a goldsmith called Johannes Gutenberg found a way to print with movable metal letters. Books, which had been copied slowly by hand, suddenly became cheap and plentiful; knowledge escaped from the control of the Church and the rich; and the modern world was born. It is an attractive story, and parts of it are true. In my view, however, it gives one man and one machine far too much credit, and it hides what actually happened.\nTo begin with, Gutenberg did not invent printing. Chinese craftsmen had been printing whole pages from carved wooden blocks for centuries, and a Chinese inventor, Bi Sheng, made movable type from baked clay in about 1040. In Korea, a book was printed with movable metal type in 1377, more than seventy years before Gutenberg's Bible, and it still exists. What Gutenberg achieved was to bring several things together: a method of casting large numbers of identical metal letters, an ink that would stick to metal, and a press adapted from the kind used for making wine. That combination was a real achievement. But it is better described as a brilliant piece of engineering than as an idea that came from nowhere.\nNor did print make books cheap overnight. Gutenberg's famous Bible, completed in about 1455, was a luxury product. Only around 180 copies were made, and each one cost roughly what a clerk could earn in three years. The project did not even make its inventor rich: at about the time the Bibles were finished, Gutenberg lost a court case against the man who had lent him the money, and with it much of his equipment. For decades afterwards, printers copied the appearance of handwritten books as closely as they could, because that was what customers trusted. Many buyers still paid artists to add coloured decoration by hand.\nIt is true that the new technology spread with remarkable speed. By 1500, there were presses in more than 250 European towns, and they had produced millions of books. Yet who was reading them? In most of Europe at that time, probably fewer than one person in ten could read at all. Print did not create a reading public by itself. That took schools, and schools took another three hundred years to reach most children. The people who benefited first were those who could already read: priests, lawyers, merchants and scholars.\nThose who believe in the sudden revolution usually point to the religious conflicts of the sixteenth century. When Martin Luther attacked the practices of the Church in 1517, his words were printed and reprinted, and within a few weeks they were being read all over Germany. Without the press, it is said, his protest would have been forgotten. There is something in this. But the argument forgets that most of Luther's supporters could not read his pamphlets. They heard his ideas in sermons, in songs and in conversations in the marketplace. Print was one voice among many, and it was powerful mainly because it worked together with the spoken word, not because it replaced it.\nFinally, the traditional story suggests that the handwritten book simply disappeared. It did not. For at least two centuries after Gutenberg, people went on copying texts by hand: poems that were meant for a few friends, music, letters of news for wealthy subscribers, and anything that the authorities might not allow a printer to publish. A handwritten copy could be produced quietly, in a single room, without a heavy machine that officials could find and close down. Old technologies seldom vanish when a new one arrives. More often they find a smaller job that they do better.\nNone of this means that printing was unimportant. Over the long term, it changed how knowledge was stored and checked. Because hundreds of identical copies of a book existed, scholars in different countries could discuss the same page of the same text and correct each other's mistakes, something that had been almost impossible when every copy was slightly different. Maps, tables of numbers and scientific drawings could be reproduced without the errors that copyists introduced. These were enormous changes. They were also slow ones, and they depended on paper mills, postal services, schools and universities as much as on the press itself.\nWhy does it matter how we tell the story? Because we are living through another period in which a new technology is said to be changing everything at once. The history of print suggests that we should be careful with such claims. Great inventions do transform societies, but they rarely do it alone, they rarely do it quickly, and the old ways of doing things usually survive far longer than anyone expects.",
+     "cau": [
+      {
+       "id": "R27",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe popular account of Gutenberg's invention is entirely false.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Tác giả: \"It is an attractive story, and parts of it are true.\" — một PHẦN là đúng ⇒ trái với \"entirely false\" ⇒ NO. Từ cực đoan \"entirely\" là dấu hiệu cần kiểm; tác giả chỉ cho rằng câu chuyện đề cao quá mức một người và một cỗ máy."
+      },
+      {
+       "id": "R28",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nKorean printers had learned about movable type from China.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài nêu hai sự kiện riêng: Bi Sheng (Trung Quốc, khoảng 1040) và cuốn sách in chữ kim loại ở Triều Tiên (1377) — KHÔNG nói thợ in Triều Tiên có học từ Trung Quốc hay không ⇒ NOT GIVEN. Hai câu đứng cạnh nhau không có nghĩa là có quan hệ nhân quả."
+      },
+      {
+       "id": "R29",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nGutenberg's work should be regarded as an impressive technical accomplishment.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"That combination was a real achievement. But it is better described as a brilliant piece of engineering than as an idea that came from nowhere.\" — \"impressive technical accomplishment\" = \"a real achievement… a brilliant piece of engineering\" ⇒ YES. Tác giả hạ vai trò \"phát minh\" nhưng VẪN khen thành tựu kỹ thuật."
+      },
+      {
+       "id": "R30",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nEarly printers wanted their books to look different from handwritten ones.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"printers copied the appearance of handwritten books as closely as they could, because that was what customers trusted\" — họ cố làm cho GIỐNG, ngược với \"look different\" ⇒ NO."
+      },
+      {
+       "id": "R31",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nPrinting spread quickly mainly because town governments supported it.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Tác giả công nhận công nghệ lan nhanh (\"spread with remarkable speed\", hơn 250 thị trấn năm 1500) nhưng không nêu NGUYÊN NHÂN, càng không nhắc chính quyền thị trấn ⇒ NOT GIVEN. Nửa đầu câu hỏi đúng, nửa sau không có trong bài — kiểu bẫy \"đúng một nửa\"."
+      },
+      {
+       "id": "R32",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe first people to gain from printed books were those who were already literate.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"The people who benefited first were those who could already read: priests, lawyers, merchants and scholars.\" — \"gain from\" = \"benefited\"; \"already literate\" = \"could already read\" ⇒ YES."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 33–36. Complete each sentence with the correct ending, A–F, below.",
+     "doan": "READING PASSAGE 3\nTHE SLOW REVOLUTION\nThe printing press is often said to have changed Europe overnight. The real story is more interesting\n\nAsk almost anyone to name the most important invention of the last thousand years, and there is a good chance that they will choose the printing press. The usual story is simple and dramatic. Around 1450, in the German city of Mainz, a goldsmith called Johannes Gutenberg found a way to print with movable metal letters. Books, which had been copied slowly by hand, suddenly became cheap and plentiful; knowledge escaped from the control of the Church and the rich; and the modern world was born. It is an attractive story, and parts of it are true. In my view, however, it gives one man and one machine far too much credit, and it hides what actually happened.\nTo begin with, Gutenberg did not invent printing. Chinese craftsmen had been printing whole pages from carved wooden blocks for centuries, and a Chinese inventor, Bi Sheng, made movable type from baked clay in about 1040. In Korea, a book was printed with movable metal type in 1377, more than seventy years before Gutenberg's Bible, and it still exists. What Gutenberg achieved was to bring several things together: a method of casting large numbers of identical metal letters, an ink that would stick to metal, and a press adapted from the kind used for making wine. That combination was a real achievement. But it is better described as a brilliant piece of engineering than as an idea that came from nowhere.\nNor did print make books cheap overnight. Gutenberg's famous Bible, completed in about 1455, was a luxury product. Only around 180 copies were made, and each one cost roughly what a clerk could earn in three years. The project did not even make its inventor rich: at about the time the Bibles were finished, Gutenberg lost a court case against the man who had lent him the money, and with it much of his equipment. For decades afterwards, printers copied the appearance of handwritten books as closely as they could, because that was what customers trusted. Many buyers still paid artists to add coloured decoration by hand.\nIt is true that the new technology spread with remarkable speed. By 1500, there were presses in more than 250 European towns, and they had produced millions of books. Yet who was reading them? In most of Europe at that time, probably fewer than one person in ten could read at all. Print did not create a reading public by itself. That took schools, and schools took another three hundred years to reach most children. The people who benefited first were those who could already read: priests, lawyers, merchants and scholars.\nThose who believe in the sudden revolution usually point to the religious conflicts of the sixteenth century. When Martin Luther attacked the practices of the Church in 1517, his words were printed and reprinted, and within a few weeks they were being read all over Germany. Without the press, it is said, his protest would have been forgotten. There is something in this. But the argument forgets that most of Luther's supporters could not read his pamphlets. They heard his ideas in sermons, in songs and in conversations in the marketplace. Print was one voice among many, and it was powerful mainly because it worked together with the spoken word, not because it replaced it.\nFinally, the traditional story suggests that the handwritten book simply disappeared. It did not. For at least two centuries after Gutenberg, people went on copying texts by hand: poems that were meant for a few friends, music, letters of news for wealthy subscribers, and anything that the authorities might not allow a printer to publish. A handwritten copy could be produced quietly, in a single room, without a heavy machine that officials could find and close down. Old technologies seldom vanish when a new one arrives. More often they find a smaller job that they do better.\nNone of this means that printing was unimportant. Over the long term, it changed how knowledge was stored and checked. Because hundreds of identical copies of a book existed, scholars in different countries could discuss the same page of the same text and correct each other's mistakes, something that had been almost impossible when every copy was slightly different. Maps, tables of numbers and scientific drawings could be reproduced without the errors that copyists introduced. These were enormous changes. They were also slow ones, and they depended on paper mills, postal services, schools and universities as much as on the press itself.\nWhy does it matter how we tell the story? Because we are living through another period in which a new technology is said to be changing everything at once. The history of print suggests that we should be careful with such claims. Great inventions do transform societies, but they rarely do it alone, they rarely do it quickly, and the old ways of doing things usually survive far longer than anyone expects.",
+     "cau": [
+      {
+       "id": "R33",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nCraftsmen in China",
+       "luaChon": [
+        "A. disappeared within a few years of the first presses.",
+        "B. printed texts long before Gutenberg was born.",
+        "C. made a large profit from the sale of books.",
+        "D. cost far more than most people could afford.",
+        "E. took centuries to reach the majority of children.",
+        "F. lost a great deal as a result of a legal dispute."
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"Chinese craftsmen had been printing whole pages from carved wooden blocks for centuries\" (trước Gutenberg) ⇒ B \"printed texts long before Gutenberg was born\". Mọi đoạn kết đều ở quá khứ đơn nên không loại được bằng ngữ pháp — phải dựa vào nội dung."
+      },
+      {
+       "id": "R34",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nThe Gutenberg Bible",
+       "luaChon": [
+        "A. disappeared within a few years of the first presses.",
+        "B. printed texts long before Gutenberg was born.",
+        "C. made a large profit from the sale of books.",
+        "D. cost far more than most people could afford.",
+        "E. took centuries to reach the majority of children.",
+        "F. lost a great deal as a result of a legal dispute."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"was a luxury product… each one cost roughly what a clerk could earn in three years\" ⇒ D \"cost far more than most people could afford\" (suy ra từ ba năm lương). Bẫy A: thứ bị cho là \"biến mất\" là sách chép tay — và tác giả nói nó KHÔNG biến mất."
+      },
+      {
+       "id": "R35",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nGutenberg himself",
+       "luaChon": [
+        "A. disappeared within a few years of the first presses.",
+        "B. printed texts long before Gutenberg was born.",
+        "C. made a large profit from the sale of books.",
+        "D. cost far more than most people could afford.",
+        "E. took centuries to reach the majority of children.",
+        "F. lost a great deal as a result of a legal dispute."
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"Gutenberg lost a court case against the man who had lent him the money, and with it much of his equipment\" — \"a legal dispute\" = \"a court case\"; \"lost a great deal\" = \"much of his equipment\" ⇒ F. Bẫy C: \"The project did not even make its inventor rich\" — ngược hẳn với \"made a large profit\"."
+      },
+      {
+       "id": "R36",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nEducation in schools",
+       "luaChon": [
+        "A. disappeared within a few years of the first presses.",
+        "B. printed texts long before Gutenberg was born.",
+        "C. made a large profit from the sale of books.",
+        "D. cost far more than most people could afford.",
+        "E. took centuries to reach the majority of children.",
+        "F. lost a great deal as a result of a legal dispute."
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"That took schools, and schools took another three hundred years to reach most children.\" — \"centuries\" = \"three hundred years\"; \"the majority of children\" = \"most children\" ⇒ E."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 37–40. Choose the correct letter, A, B, C or D.",
+     "doan": "READING PASSAGE 3\nTHE SLOW REVOLUTION\nThe printing press is often said to have changed Europe overnight. The real story is more interesting\n\nAsk almost anyone to name the most important invention of the last thousand years, and there is a good chance that they will choose the printing press. The usual story is simple and dramatic. Around 1450, in the German city of Mainz, a goldsmith called Johannes Gutenberg found a way to print with movable metal letters. Books, which had been copied slowly by hand, suddenly became cheap and plentiful; knowledge escaped from the control of the Church and the rich; and the modern world was born. It is an attractive story, and parts of it are true. In my view, however, it gives one man and one machine far too much credit, and it hides what actually happened.\nTo begin with, Gutenberg did not invent printing. Chinese craftsmen had been printing whole pages from carved wooden blocks for centuries, and a Chinese inventor, Bi Sheng, made movable type from baked clay in about 1040. In Korea, a book was printed with movable metal type in 1377, more than seventy years before Gutenberg's Bible, and it still exists. What Gutenberg achieved was to bring several things together: a method of casting large numbers of identical metal letters, an ink that would stick to metal, and a press adapted from the kind used for making wine. That combination was a real achievement. But it is better described as a brilliant piece of engineering than as an idea that came from nowhere.\nNor did print make books cheap overnight. Gutenberg's famous Bible, completed in about 1455, was a luxury product. Only around 180 copies were made, and each one cost roughly what a clerk could earn in three years. The project did not even make its inventor rich: at about the time the Bibles were finished, Gutenberg lost a court case against the man who had lent him the money, and with it much of his equipment. For decades afterwards, printers copied the appearance of handwritten books as closely as they could, because that was what customers trusted. Many buyers still paid artists to add coloured decoration by hand.\nIt is true that the new technology spread with remarkable speed. By 1500, there were presses in more than 250 European towns, and they had produced millions of books. Yet who was reading them? In most of Europe at that time, probably fewer than one person in ten could read at all. Print did not create a reading public by itself. That took schools, and schools took another three hundred years to reach most children. The people who benefited first were those who could already read: priests, lawyers, merchants and scholars.\nThose who believe in the sudden revolution usually point to the religious conflicts of the sixteenth century. When Martin Luther attacked the practices of the Church in 1517, his words were printed and reprinted, and within a few weeks they were being read all over Germany. Without the press, it is said, his protest would have been forgotten. There is something in this. But the argument forgets that most of Luther's supporters could not read his pamphlets. They heard his ideas in sermons, in songs and in conversations in the marketplace. Print was one voice among many, and it was powerful mainly because it worked together with the spoken word, not because it replaced it.\nFinally, the traditional story suggests that the handwritten book simply disappeared. It did not. For at least two centuries after Gutenberg, people went on copying texts by hand: poems that were meant for a few friends, music, letters of news for wealthy subscribers, and anything that the authorities might not allow a printer to publish. A handwritten copy could be produced quietly, in a single room, without a heavy machine that officials could find and close down. Old technologies seldom vanish when a new one arrives. More often they find a smaller job that they do better.\nNone of this means that printing was unimportant. Over the long term, it changed how knowledge was stored and checked. Because hundreds of identical copies of a book existed, scholars in different countries could discuss the same page of the same text and correct each other's mistakes, something that had been almost impossible when every copy was slightly different. Maps, tables of numbers and scientific drawings could be reproduced without the errors that copyists introduced. These were enormous changes. They were also slow ones, and they depended on paper mills, postal services, schools and universities as much as on the press itself.\nWhy does it matter how we tell the story? Because we are living through another period in which a new technology is said to be changing everything at once. The history of print suggests that we should be careful with such claims. Great inventions do transform societies, but they rarely do it alone, they rarely do it quickly, and the old ways of doing things usually survive far longer than anyone expects.",
+     "cau": [
+      {
+       "id": "R37",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat is the writer's main point about the spread of Luther's ideas?",
+       "luaChon": [
+        "Printing played no real part in it.",
+        "It depended on ordinary people learning to read.",
+        "It would have happened faster without the Church.",
+        "Print mattered chiefly in combination with speech."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"Print was one voice among many, and it was powerful mainly because it worked together with the spoken word, not because it replaced it.\" — \"chiefly in combination with speech\" = \"mainly because it worked together with the spoken word\" ⇒ D. Loại A: tác giả thừa nhận \"There is something in this\"; loại B: phần lớn người ủng hộ KHÔNG biết đọc; C không được nhắc."
+      },
+      {
+       "id": "R38",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nAccording to the writer, one reason why people continued to copy texts by hand was that",
+       "luaChon": [
+        "printed books were full of mistakes.",
+        "it was easier to do without being noticed.",
+        "it cost less than printing a long book.",
+        "most copyists refused to work for printers."
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"A handwritten copy could be produced quietly, in a single room, without a heavy machine that officials could find and close down.\" — \"without being noticed\" = \"quietly… [không có máy để] officials could find\" ⇒ B. A, C, D: bài không nói sách in nhiều lỗi, không so giá, không nhắc người chép từ chối làm cho thợ in."
+      },
+      {
+       "id": "R39",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat does the writer say about the existence of many identical copies of a book?",
+       "luaChon": [
+        "It allowed scholars far apart to work on exactly the same text.",
+        "It meant that scholars no longer needed to travel.",
+        "It made maps much cheaper to buy.",
+        "It reduced the importance of universities."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"Because hundreds of identical copies of a book existed, scholars in different countries could discuss the same page of the same text and correct each other's mistakes\" — \"far apart\" = \"in different countries\"; \"exactly the same text\" = \"the same page of the same text\" ⇒ A. Bẫy C: bản đồ được in KHÔNG LỖI, bài không nói rẻ hơn; D ngược: thay đổi còn PHỤ THUỘC vào đại học."
+      },
+      {
+       "id": "R40",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhy does the writer believe that the history of printing is relevant today?",
+       "luaChon": [
+        "It shows that new technologies usually do harm.",
+        "It proves that great inventions are soon forgotten.",
+        "It encourages caution about what is claimed for new technology.",
+        "It explains why older technologies are superior."
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"we are living through another period in which a new technology is said to be changing everything at once. The history of print suggests that we should be careful with such claims.\" — \"encourages caution about what is claimed\" = \"should be careful with such claims\" ⇒ C. Loại A, D: tác giả không nói công nghệ mới có hại hay công nghệ cũ tốt hơn — chỉ nói cái cũ tồn tại lâu hơn ta tưởng."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

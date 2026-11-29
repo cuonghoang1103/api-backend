@@ -1,0 +1,2014 @@
+{
+ "id": "ielts-de-7",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS",
+ "ten": "IELTS Academic · Đề 5",
+ "thuTu": 5,
+ "moTa": "Listening + Reading đủ 80 câu, band 6.0. Nghe: Contents insurance enquiry (AU + UK) · Community centre talk & plan… Đọc: The paper promise (the history of banknotes)…",
+ "diemDat": 46,
+ "xepHang": true,
+ "phan": [
+  {
+   "id": "nghe",
+   "ten": "Listening",
+   "kyNang": "nghe",
+   "phut": 30,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     32,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     26,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     18,
+     5.5
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Part 1 — Câu 1–10. Daniel (giọng Anh) gọi hãng Northgate Insurance hỏi mua bảo hiểm đồ đạc (contents insurance) cho căn hộ thuê; nhân viên Mia nói giọng Úc. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "NORTHGATE INSURANCE — ENQUIRY FORM\nCâu 1–7. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nType of insurance: contents (rented flat)\nCustomer's name: Daniel (1) ______\nAddress: Flat 3, 48 Mill Lane, Leeds\nPosition of flat: on the (2) ______ floor (above a bakery)\nNumber of people living in the flat: (3) ______\nSecurity: no alarm, but there is a (4) ______ over the street entrance\nMost valuable item: a (5) ______ (cost £1,400)\nTotal value of contents: £(6) ______\nCover to begin on: (7) ______ August\n\nCâu 8–10. Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.\nHow much will Daniel pay each month for the policy he chooses? £(8) ______\nWhat must Daniel send to the company to prove the value of his most valuable item? (9) ______\nWithin how many working days are most claims paid? (10) ______",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 1. You will hear a man telephoning an insurance company to ask about insurance for the things in his flat. First, you have some time to look at questions 1 to 10."
+      },
+      {
+       "g": "au-nu",
+       "t": "Good morning, Northgate Insurance, Mia speaking. How can I help?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "Hi. I'd like to get a price for contents insurance, please. I'm renting a flat, and the policy I have at the moment is about to run out."
+      },
+      {
+       "g": "au-nu",
+       "t": "No worries. I'll just take a few details first. Could I have your full name?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "It's Daniel Whitlock. That's W, H, I, T, L, O, C, K."
+      },
+      {
+       "g": "au-nu",
+       "t": "W, H, I, T, L, O, C, K. Thanks, Daniel. And the address of the property?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "Flat 3, 48 Mill Lane, Leeds."
+      },
+      {
+       "g": "au-nu",
+       "t": "Is that a ground-floor flat? I have to ask, because it affects the price."
+      },
+      {
+       "g": "uk-nam",
+       "t": "No. The ground floor is a bakery. I always want to say that we're on the first floor, but there's another flat directly above the shop, and ours is above that. So it's the second floor."
+      },
+      {
+       "g": "au-nu",
+       "t": "Second floor. That actually helps you. And do you live there on your own?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "There were three of us until the spring, but one of my flatmates moved out to live with his girlfriend, so now there are just two of us."
+      },
+      {
+       "g": "au-nu",
+       "t": "OK. What about security? Is there a burglar alarm?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "No, there's no alarm, I'm afraid. The landlord keeps promising us one. But there is a camera above the main entrance, on the street. The bakery had it put in last year."
+      },
+      {
+       "g": "au-nu",
+       "t": "That counts. I'll make a note of it. Now, is there anything particularly valuable that you want to cover? For most people of your age, it's a laptop."
+      },
+      {
+       "g": "uk-nam",
+       "t": "My laptop actually belongs to the company I work for, so they insure it. The thing I'm worried about is my guitar. It was made by hand, and it cost me £1,400."
+      },
+      {
+       "g": "au-nu",
+       "t": "Right, I'll list that separately. And have you worked out what everything in the flat is worth altogether?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "I did it last night. It came to £9,000, but then I realised that I'd counted the television, and that's my flatmate's. Without it, the total is £8,500."
+      },
+      {
+       "g": "au-nu",
+       "t": "Fine. And when would you like the cover to begin? The first of September?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "A bit earlier, please. My present policy ends on the twenty-eighth of August, so the new one needs to start on the twenty-ninth."
+      },
+      {
+       "g": "au-nu",
+       "t": "Got it. Now, we have two policies that would suit you. Our Standard policy is £9 a month. It covers theft, fire and water damage, but only while your things are inside the flat."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Only inside? I take the guitar out most weekends. I play in a band."
+      },
+      {
+       "g": "au-nu",
+       "t": "Then you'd want our Plus policy. That covers your belongings anywhere in the country, and it's £14 a month."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Hmm. Is there a fee for setting it up as well? The last company charged me £25."
+      },
+      {
+       "g": "au-nu",
+       "t": "We don't charge anything for that. The monthly payment is all you'd pay."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Then I'll go for Plus."
+      },
+      {
+       "g": "au-nu",
+       "t": "Good. One more thing about the guitar. For any single item worth over a thousand pounds, we need proof of its value before the policy starts."
+      },
+      {
+       "g": "uk-nam",
+       "t": "I've got photos of it on my phone. Can I email you those?"
+      },
+      {
+       "g": "au-nu",
+       "t": "Photos are useful if it's ever stolen, but they don't show what it cost. What we need from you is the receipt. A scan of it is fine."
+      },
+      {
+       "g": "uk-nam",
+       "t": "I think I've still got it somewhere. And if I ever have to make a claim, how long does it take? Your advert says forty-eight hours."
+      },
+      {
+       "g": "au-nu",
+       "t": "Forty-eight hours is how quickly we promise to contact you. Most claims are actually paid within ten working days. A complicated one can take up to a month."
+      },
+      {
+       "g": "uk-nam",
+       "t": "That's fair enough. Let's go ahead, then."
+      },
+      {
+       "g": "au-nu",
+       "t": "Lovely. I'll email the documents to you this afternoon."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L1",
+       "kieu": "dien",
+       "dapAn": [
+        "Whitlock"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nNorthgate Insurance — Enquiry Form — Customer's name: Daniel ___",
+       "giaiThich": "\"It's Daniel Whitlock. That's W, H, I, T, L, O, C, K.\" — Mia đọc lại đúng từng chữ ⇒ Whitlock. Chú ý W \"double-u\", H /eɪtʃ/, và cụm cuối C-K. Giọng Úc của Mia đọc \"A\" hơi giống /aɪ/ — nhưng ở đây người đánh vần là Daniel (giọng Anh)."
+      },
+      {
+       "id": "L2",
+       "kieu": "dien",
+       "dapAn": [
+        "second",
+        "2nd"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nNorthgate Insurance — Enquiry Form — Position of flat: on the ___ floor (above a bakery)",
+       "giaiThich": "Mia hỏi \"ground-floor flat?\" — Daniel: tầng trệt là tiệm bánh; \"I always want to say that we're on the first floor, but there's another flat directly above the shop, and ours is above that. So it's the second floor.\" ⇒ second. Bẫy hai lớp: \"ground\" bị phủ định, \"first\" là điều anh HAY nói nhầm. (Anh–Anh: ground → first → second.)"
+      },
+      {
+       "id": "L3",
+       "kieu": "dien",
+       "dapAn": [
+        "2",
+        "two"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nNorthgate Insurance — Enquiry Form — Number of people living in the flat: ___",
+       "giaiThich": "\"There were three of us until the spring, but one of my flatmates moved out…, so now there are just two of us.\" ⇒ 2. Bẫy quá khứ / hiện tại: \"three\" là TRƯỚC mùa xuân; phiếu hỏi số người đang ở."
+      },
+      {
+       "id": "L4",
+       "kieu": "dien",
+       "dapAn": [
+        "camera"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nNorthgate Insurance — Enquiry Form — Security: no alarm, but there is a ___ over the street entrance",
+       "giaiThich": "\"No, there's no alarm, I'm afraid… But there is a camera above the main entrance, on the street.\" — phiếu: \"no alarm, but there is a ___ over the street entrance\" ⇒ camera. \"over\" = \"above\"; \"alarm\" đã in sẵn ở vế phủ định."
+      },
+      {
+       "id": "L5",
+       "kieu": "dien",
+       "dapAn": [
+        "guitar"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nNorthgate Insurance — Enquiry Form — Most valuable item: a ___ (cost £1,400)",
+       "giaiThich": "Mia đoán \"it's a laptop\" — Daniel: laptop là của công ty, công ty tự bảo hiểm; \"The thing I'm worried about is my guitar… it cost me £1,400.\" ⇒ guitar. Con số £1,400 in sẵn trên phiếu giúp xác nhận đúng món. Chính tả: g-u-i-t-a-r."
+      },
+      {
+       "id": "L6",
+       "kieu": "dien",
+       "dapAn": [
+        "8,500",
+        "8500"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nNorthgate Insurance — Enquiry Form — Total value of contents: £___",
+       "giaiThich": "\"It came to £9,000, but then I realised that I'd counted the television, and that's my flatmate's. Without it, the total is £8,500.\" ⇒ 8,500. Bẫy tự sửa: £9,000 là con số ĐẦU, tính nhầm cả ti-vi của bạn cùng nhà."
+      },
+      {
+       "id": "L7",
+       "kieu": "dien",
+       "dapAn": [
+        "29",
+        "29th",
+        "twenty-ninth"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nNorthgate Insurance — Enquiry Form — Cover to begin on: ___ August",
+       "giaiThich": "Mia gợi ý 1/9 — \"A bit earlier, please. My present policy ends on the twenty-eighth of August, so the new one needs to start on the twenty-ninth.\" ⇒ 29. Ba ngày được nhắc: 1/9 (gợi ý, bị bác), 28/8 (hợp đồng CŨ hết), 29/8 (hợp đồng MỚI bắt đầu) — phiếu hỏi ngày BẮT ĐẦU."
+      },
+      {
+       "id": "L8",
+       "kieu": "dien",
+       "dapAn": [
+        "14"
+       ],
+       "de": "Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.\nHow much will Daniel pay each month for the policy he chooses? £___",
+       "giaiThich": "Gói Standard £9 chỉ bảo hiểm đồ TRONG nhà; Daniel mang guitar đi diễn nên chọn Plus: \"it's £14 a month\" — và không có phí thiết lập (\"We don't charge anything for that\"; £25 là phí của hãng CŨ) ⇒ 14. Câu hỏi hỏi gói anh CHỌN: phải nghe tới \"Then I'll go for Plus\"."
+      },
+      {
+       "id": "L9",
+       "kieu": "dien",
+       "dapAn": [
+        "receipt",
+        "the receipt",
+        "a receipt"
+       ],
+       "de": "Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.\nWhat must Daniel send to the company to prove the value of his most valuable item? ___",
+       "giaiThich": "Daniel đề nghị gửi ảnh — Mia: \"Photos are useful if it's ever stolen, but they don't show what it cost. What we need from you is the receipt.\" ⇒ receipt (hoá đơn; chữ \"p\" câm — /rɪˈsiːt/). \"prove the value\" = \"proof of its value\"; \"photos\" bị bác vì không cho biết GIÁ."
+      },
+      {
+       "id": "L10",
+       "kieu": "dien",
+       "dapAn": [
+        "10",
+        "ten",
+        "10 days",
+        "ten days"
+       ],
+       "de": "Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.\nWithin how many working days are most claims paid? ___",
+       "giaiThich": "Quảng cáo ghi 48 giờ — Mia: \"Forty-eight hours is how quickly we promise to contact you. Most claims are actually paid within ten working days. A complicated one can take up to a month.\" ⇒ 10. Ba mốc thời gian, ba việc khác nhau: 48 giờ = liên hệ lại; 10 ngày = PHẦN LỚN hồ sơ được trả; một tháng = ca phức tạp."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 2 — Câu 11–20. Fiona, quản lý trung tâm cộng đồng Eastfield, nói với người dân trong buổi mở cửa: trung tâm vừa sửa xong có gì đổi, rồi chỉ các phòng trên sơ đồ. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 2. You will hear the manager of a community centre talking to local people at an open evening. First, you have some time to look at questions 11 to 20."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Good evening, everyone, and welcome to the open evening at Eastfield Community Centre. I'm Fiona, the centre manager. For those of you who haven't been inside since we reopened, I'll explain what has changed, and then I'll show you where everything is on the plan."
+      },
+      {
+       "g": "uk-nu",
+       "t": "As you know, we were closed for six months last year. A lot of people assume that was because of the roof. It's true that the roof of the main hall used to leak, but that was repaired several years ago. And although we would love to have more space, an extension was never something we could afford. No, what forced us to close was the heating system. It was forty years old, it failed its safety inspection, and the whole thing had to be taken out and replaced."
+      },
+      {
+       "g": "uk-nu",
+       "t": "People also ask me who paid for it all. The city council gave us a grant, and we're grateful, but it covered only about a tenth of the cost. A supermarket chain offered a much larger sum, on condition that its name went on the front of the building, and our committee turned that down. So the great majority of the money was raised by local residents, through sponsored walks, cake sales and hundreds of small donations."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Now, the café. It's still staffed entirely by our volunteers. We did talk to a catering company about taking it over, but nothing came of that. And I'm afraid the menu hasn't grown: it's still soup, sandwiches and cakes, because we have no licence to cook hot meals. What is different is the opening hours. The café used to shut at four, and it now stays open until nine, so people coming to evening classes can get something to eat."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Who uses the centre? Our club for the over-sixties is so popular that there's a waiting list, and the parent-and-toddler mornings are always busy. The people we hardly ever see are teenagers. So this year, they are the group we most want to bring in, and that's why we've set up a homework club and a music room, which I'll show you in a moment."
+      },
+      {
+       "g": "uk-nu",
+       "t": "One last practical point: booking a room. Please don't look for the paper forms at reception, because we've got rid of them. And I know many of you are used to ringing the office, but the phone is only answered in the mornings, and we can no longer take bookings that way. Everything now goes through the booking page on our website. It takes about two minutes."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Right, let's look at the plan. We're standing at the main entrance, at the bottom. Reception is just inside, on your right, and the café is opposite it, on your left. The corridor in front of you runs straight up to the main hall."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The art studio used to be next to the café, but the painters complained about the smell of soup. So we've moved it across the corridor. It's now the room immediately after reception, on the right-hand side."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The room that the artists left, next door to the café, has become the children's playroom. Parents can sit in the café and still hear what's going on."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Carry on up the corridor. The computer room is the last door on the left, just before you reach the hall. Don't confuse it with the room facing it, on the right. That's only a store room, and it's kept locked."
+      },
+      {
+       "g": "uk-nu",
+       "t": "At the top of the corridor, you'll see the doors of the main hall straight ahead of you. Don't go in. Turn left instead, and walk to the end. The music room is in the corner of the building, beside the hall. We put it there to keep the noise as far away from reception as possible."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Finally, the bicycle workshop, which our volunteers run on Saturday mornings. That isn't inside the building at all. From the hall doors, turn right, go past the kitchen and out through the side door. The workshop is the wooden hut in the garden."
+      },
+      {
+       "g": "uk-nu",
+       "t": "So, please have a good look around, and do ask me if you have any questions."
+      }
+     ],
+     "ngheLan": 1,
+     "hinh": {
+      "w": 560,
+      "h": 440,
+      "chuThich": "Plan of the ground floor (not to scale). You start at the main entrance, at the bottom.",
+      "ve": [
+       {
+        "t": "rect",
+        "x": 50,
+        "y": 40,
+        "w": 100,
+        "h": 120
+       },
+       {
+        "t": "rect",
+        "x": 150,
+        "y": 40,
+        "w": 250,
+        "h": 120,
+        "nen": "#dbe7f3",
+        "nhan": "Main hall"
+       },
+       {
+        "t": "rect",
+        "x": 400,
+        "y": 40,
+        "w": 100,
+        "h": 120
+       },
+       {
+        "t": "rect",
+        "x": 50,
+        "y": 160,
+        "w": 450,
+        "h": 30,
+        "nen": "#f6f3ea",
+        "bo": 0
+       },
+       {
+        "t": "text",
+        "x": 458,
+        "y": 180,
+        "s": "side door",
+        "co": 10,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "rect",
+        "x": 250,
+        "y": 190,
+        "w": 50,
+        "h": 210,
+        "nen": "#f6f3ea",
+        "bo": 0
+       },
+       {
+        "t": "text",
+        "x": 275,
+        "y": 300,
+        "s": "Corridor",
+        "co": 10,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "rect",
+        "x": 50,
+        "y": 190,
+        "w": 200,
+        "h": 70
+       },
+       {
+        "t": "rect",
+        "x": 50,
+        "y": 260,
+        "w": 200,
+        "h": 70
+       },
+       {
+        "t": "rect",
+        "x": 50,
+        "y": 330,
+        "w": 200,
+        "h": 70,
+        "nen": "#f3e7d3",
+        "nhan": "Café"
+       },
+       {
+        "t": "rect",
+        "x": 300,
+        "y": 190,
+        "w": 200,
+        "h": 70
+       },
+       {
+        "t": "rect",
+        "x": 300,
+        "y": 260,
+        "w": 200,
+        "h": 70
+       },
+       {
+        "t": "rect",
+        "x": 300,
+        "y": 330,
+        "w": 200,
+        "h": 70,
+        "nen": "#dbe7f3",
+        "nhan": "Reception"
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          500,
+          175
+         ],
+         [
+          532,
+          175
+         ],
+         [
+          532,
+          210
+         ]
+        ],
+        "dut": true
+       },
+       {
+        "t": "rect",
+        "x": 508,
+        "y": 210,
+        "w": 48,
+        "h": 56,
+        "nen": "#e3ecd6"
+       },
+       {
+        "t": "text",
+        "x": 532,
+        "y": 284,
+        "s": "Garden",
+        "co": 10,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          275,
+          436
+         ],
+         [
+          275,
+          404
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 340,
+        "y": 426,
+        "s": "Main entrance",
+        "co": 11,
+        "giua": true
+       },
+       {
+        "t": "chu",
+        "k": "A",
+        "x": 100,
+        "y": 100
+       },
+       {
+        "t": "chu",
+        "k": "B",
+        "x": 150,
+        "y": 225
+       },
+       {
+        "t": "chu",
+        "k": "C",
+        "x": 400,
+        "y": 225
+       },
+       {
+        "t": "chu",
+        "k": "D",
+        "x": 150,
+        "y": 295
+       },
+       {
+        "t": "chu",
+        "k": "E",
+        "x": 400,
+        "y": 295
+       },
+       {
+        "t": "chu",
+        "k": "F",
+        "x": 532,
+        "y": 238
+       },
+       {
+        "t": "chu",
+        "k": "G",
+        "x": 450,
+        "y": 108
+       }
+      ]
+     },
+     "cau": [
+      {
+       "id": "L11",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did the centre have to close for six months?",
+       "luaChon": [
+        "The roof needed to be repaired.",
+        "The heating had to be replaced.",
+        "The building was being made larger."
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"A lot of people assume that was because of the roof… that was repaired several years ago. And although we would love to have more space, an extension was never something we could afford. No, what forced us to close was the heating system… the whole thing had to be taken out and replaced.\" ⇒ B. A là điều người ta TƯỞNG (mái đã sửa từ lâu); C là mong muốn không đủ tiền làm."
+      },
+      {
+       "id": "L12",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhere did most of the money for the work come from?",
+       "luaChon": [
+        "the city council",
+        "a supermarket company",
+        "people who live in the area"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Hội đồng thành phố chỉ góp \"about a tenth\"; chuỗi siêu thị đề nghị khoản lớn nhưng bị từ chối (\"our committee turned that down\"); \"the great majority of the money was raised by local residents\" — \"people who live in the area\" = \"local residents\" ⇒ C. Bẫy B: khoản \"much larger sum\" KHÔNG bao giờ được nhận."
+      },
+      {
+       "id": "L13",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat has changed at the café?",
+       "luaChon": [
+        "It stays open later than before.",
+        "It now serves hot meals.",
+        "It is run by an outside company."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Vẫn do tình nguyện viên phục vụ (loại C — bàn với công ty nhưng \"nothing came of that\"); vẫn không có món nóng (loại B); \"What is different is the opening hours. The café used to shut at four, and it now stays open until nine\" ⇒ A. \"What is different is…\" báo đáp án sau hai ý KHÔNG đổi."
+      },
+      {
+       "id": "L14",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhich group does the centre most want to attract this year?",
+       "luaChon": [
+        "retired people",
+        "parents with small children",
+        "teenagers"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Câu lạc bộ người trên 60 đã kín chỗ, buổi cho cha mẹ và trẻ nhỏ luôn đông; \"The people we hardly ever see are teenagers. So this year, they are the group we most want to bring in\" ⇒ C. Phải hiểu \"they\" = teenagers ở câu trước (tham chiếu qua hai câu). A và B là nhóm ĐÃ đến nhiều."
+      },
+      {
+       "id": "L15",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nHow should people book a room now?",
+       "luaChon": [
+        "by telephoning the office",
+        "by using the website",
+        "by filling in a form at reception"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Phiếu giấy ở lễ tân đã bỏ (\"we've got rid of them\" — loại C); điện thoại chỉ trực buổi sáng và \"we can no longer take bookings that way\" (loại A); \"Everything now goes through the booking page on our website.\" ⇒ B."
+      },
+      {
+       "id": "L16",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nEastfield Community Centre — ground floor — Art studio",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"The art studio used to be next to the café… So we've moved it across the corridor. It's now the room immediately after reception, on the right-hand side.\" ⇒ E (bên phải hành lang, ngay sau lễ tân). Bẫy: D là vị trí CŨ (cạnh quán cà phê)."
+      },
+      {
+       "id": "L17",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nEastfield Community Centre — ground floor — Children's playroom",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"The room that the artists left, next door to the café, has become the children's playroom.\" ⇒ D (bên trái, sát quán cà phê). Phải nhớ thông tin câu trước: phòng mà hoạ sĩ BỎ LẠI chính là phòng cạnh quán cà phê."
+      },
+      {
+       "id": "L18",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nEastfield Community Centre — ground floor — Computer room",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"Carry on up the corridor. The computer room is the last door on the left, just before you reach the hall.\" ⇒ B. Bẫy C: phòng đối diện, bên PHẢI, chỉ là kho và luôn khoá (\"Don't confuse it with the room facing it\")."
+      },
+      {
+       "id": "L19",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nEastfield Community Centre — ground floor — Music room",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Tới cửa hội trường, đừng vào: \"Turn left instead, and walk to the end. The music room is in the corner of the building, beside the hall.\" ⇒ A (góc trên bên trái, cạnh hội trường). Bẫy G: cũng cạnh hội trường nhưng ở phía bên PHẢI, khu bếp."
+      },
+      {
+       "id": "L20",
+       "kieu": "chon",
+       "de": "Label the plan below. Write the correct letter, A–G, next to Questions 16–20.\nEastfield Community Centre — ground floor — Bicycle workshop",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"That isn't inside the building at all. From the hall doors, turn right, go past the kitchen and out through the side door. The workshop is the wooden hut in the garden.\" ⇒ F — chữ duy nhất nằm NGOÀI toà nhà. G nằm ở khu bếp mà bạn chỉ đi NGANG QUA."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 3 — Câu 21–30. Ba sinh viên ngang hàng — Eleanor (nữ, giọng Anh), Marcus (nam, giọng Úc), Hannah (nữ, giọng Mỹ) — bàn đề tài nghiên cứu \"vì sao sinh viên mua quần áo cũ\". Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 3. You will hear three students, Eleanor, Marcus and Hannah, planning a research project about why students buy second-hand clothes. First, you have some time to look at questions 21 to 30."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Right, are we all here? Let's get our research project organised. Marcus, you missed the first meeting, so shall we explain how we ended up with second-hand clothes as a topic?"
+      },
+      {
+       "g": "au-nam",
+       "t": "Please. I assumed it was Hannah's idea, since she works in that charity shop on the high street."
+      },
+      {
+       "g": "us-nu",
+       "t": "I do volunteer there, but that isn't the reason. And it wasn't Dr Osei's suggestion, either. She wanted us to look at fast fashion in general, and we had to persuade her. No, what decided it was the reading. Nearly all the existing studies are about shoppers over thirty. Hardly anybody has asked people of our age why they buy used clothes, so there's a real gap."
+      },
+      {
+       "g": "au-nam",
+       "t": "OK, that's a good argument. And how did the trial run of the questionnaire go?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "Mixed. Getting people to do it wasn't a problem. We had forty responses in two days, which is more than we needed. And nobody seemed confused by the wording of the questions. The trouble was the length. People told us that it took nearly twenty minutes, and several of them gave up halfway through. We'll have to cut it down."
+      },
+      {
+       "g": "au-nam",
+       "t": "Fine. Then there are the interviews. I'd assumed we would talk to people one at a time."
+      },
+      {
+       "g": "us-nu",
+       "t": "That's thirty separate appointments, Marcus. We simply don't have the weeks."
+      },
+      {
+       "g": "au-nam",
+       "t": "Video calls, then? They're quicker to arrange."
+      },
+      {
+       "g": "uk-nu",
+       "t": "I don't think people open up on a screen. What about seeing them four or five at a time? People love talking about clothes, and one person's story reminds another of theirs."
+      },
+      {
+       "g": "us-nu",
+       "t": "And six sessions would cover everybody. I like it."
+      },
+      {
+       "g": "au-nam",
+       "t": "All right, groups it is. There's one thing that bothers me about the results, though."
+      },
+      {
+       "g": "us-nu",
+       "t": "The size of the sample? Two hundred questionnaires is plenty for a project like this."
+      },
+      {
+       "g": "au-nam",
+       "t": "No, I'm happy with the numbers. And fashion doesn't change so fast that the data will be out of date by the summer. What worries me is honesty. Everyone likes to sound green. People will tell us they buy second-hand to protect the planet, when really it's to save money."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Then we should ask what they actually bought last month, not just what they believe. Now, let's divide up the work. First, the literature review."
+      },
+      {
+       "g": "us-nu",
+       "t": "That's the part I was dreading. It's a huge amount of reading."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Actually, I wrote about clothing and waste for a module last year, and Dr Osei says there's no rule against using that material again. Half the review exists already. We'd only need to bring it up to date."
+      },
+      {
+       "g": "au-nam",
+       "t": "Brilliant. What about analysing the questionnaires? I've never used the statistics program."
+      },
+      {
+       "g": "us-nu",
+       "t": "Me neither. Could we ask Dr Osei to go through the figures with us?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "She'd say that's our job. But the library runs a free workshop on the program every Wednesday. If the three of us go next week, we'll be able to do the analysis ourselves afterwards."
+      },
+      {
+       "g": "au-nam",
+       "t": "Good idea. I'll sign us up. Then there's typing up the interview recordings. That takes hours."
+      },
+      {
+       "g": "us-nu",
+       "t": "My roommate paid a company to do hers."
+      },
+      {
+       "g": "au-nam",
+       "t": "With what money? We have no budget at all. I think the only fair way is to split the recordings three ways, so that each of us types up two sessions."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Agreed. And the presentation at the end?"
+      },
+      {
+       "g": "us-nu",
+       "t": "I'd rather not design slides. I'm hopeless at it."
+      },
+      {
+       "g": "uk-nu",
+       "t": "I actually enjoy that kind of thing. Leave the whole presentation to me, and you two can concentrate on the written report."
+      },
+      {
+       "g": "au-nam",
+       "t": "Deal. So, what needs to happen before we meet again on Friday?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "The questionnaire has to be shortened. Hannah and I can rewrite it tonight."
+      },
+      {
+       "g": "us-nu",
+       "t": "Sure. Should we book a room for the group sessions as well?"
+      },
+      {
+       "g": "au-nam",
+       "t": "We can't, not until we know the dates. And there's no point emailing Dr Osei about them, because she's away until the twentieth."
+      },
+      {
+       "g": "uk-nu",
+       "t": "True. What we do need is volunteers. Marcus, could you design a poster asking people to take part?"
+      },
+      {
+       "g": "au-nam",
+       "t": "Yes, I'll do that, and I'll send it to you both for comments."
+      },
+      {
+       "g": "us-nu",
+       "t": "Great. Oh, and the article Dr Osei recommended? I've had a look at it, and it's about clothing factories, so I don't think any of us needs to read it."
+      },
+      {
+       "g": "uk-nu",
+       "t": "That saves some time. See you on Friday, then."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L21",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did the students choose second-hand clothes as their topic?",
+       "luaChon": [
+        "There is little research on people of their age.",
+        "One of them works in a second-hand shop.",
+        "Their supervisor proposed it."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Marcus đoán vì Hannah làm ở tiệm đồ cũ — Hannah: \"that isn't the reason. And it wasn't Dr Osei's suggestion, either… Nearly all the existing studies are about shoppers over thirty. Hardly anybody has asked people of our age… so there's a real gap.\" — \"little research on people of their age\" ⇒ A. B và C đều bị chính Hannah bác trước khi nêu lý do thật."
+      },
+      {
+       "id": "L22",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat problem did the students find when they tried out their questionnaire?",
+       "luaChon": [
+        "Too few people answered it.",
+        "Some of the questions were unclear.",
+        "It took too long to complete."
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"Getting people to do it wasn't a problem (loại A)… nobody seemed confused by the wording of the questions (loại B). The trouble was the length. People told us that it took nearly twenty minutes\" — \"took too long to complete\" ⇒ C. \"length\" ở đây là thời gian làm, hiểu nhờ câu ngay sau."
+      },
+      {
+       "id": "L23",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nHow do the students decide to carry out their interviews?",
+       "luaChon": [
+        "in small groups",
+        "with one person at a time",
+        "by video call"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Từng người một (Marcus) → Hannah: 30 cuộc hẹn, không đủ thời gian; video call (Marcus) → Eleanor: người ta không cởi mở qua màn hình; \"What about seeing them four or five at a time?\" — Hannah: \"I like it.\" — Marcus: \"All right, groups it is.\" ⇒ A. Phải nghe tới câu CHỐT của cả ba."
+      },
+      {
+       "id": "L24",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat is Marcus's main concern about the results?",
+       "luaChon": [
+        "The sample will be too small.",
+        "People may not give honest answers.",
+        "The information will soon be out of date."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Hannah đoán cỡ mẫu — Marcus: \"No, I'm happy with the numbers (loại A). And fashion doesn't change so fast that the data will be out of date by the summer (loại C). What worries me is honesty… People will tell us they buy second-hand to protect the planet, when really it's to save money.\" ⇒ B."
+      },
+      {
+       "id": "L25",
+       "kieu": "chon",
+       "de": "What do the students decide about each of the following tasks? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\nthe literature review",
+       "luaChon": [
+        "A. use work that has already been done",
+        "B. give it to one member of the group",
+        "C. ask their supervisor to help",
+        "D. attend a training session first",
+        "E. pay someone else to do it",
+        "F. share it equally"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Phần tổng quan tài liệu: Eleanor đã viết về quần áo và rác thải cho một môn năm ngoái, cô hướng dẫn cho dùng lại: \"Half the review exists already. We'd only need to bring it up to date.\" — \"use work that has already been done\" ⇒ A."
+      },
+      {
+       "id": "L26",
+       "kieu": "chon",
+       "de": "What do the students decide about each of the following tasks? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\nthe analysis of the questionnaires",
+       "luaChon": [
+        "A. use work that has already been done",
+        "B. give it to one member of the group",
+        "C. ask their supervisor to help",
+        "D. attend a training session first",
+        "E. pay someone else to do it",
+        "F. share it equally"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Phân tích bảng hỏi: Hannah đề nghị nhờ Dr Osei (bẫy C) — Eleanor: \"She'd say that's our job. But the library runs a free workshop on the program every Wednesday. If the three of us go next week, we'll be able to do the analysis ourselves afterwards.\" — \"attend a training session first\" = đi workshop trước rồi tự làm ⇒ D."
+      },
+      {
+       "id": "L27",
+       "kieu": "chon",
+       "de": "What do the students decide about each of the following tasks? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\ntyping up the interviews",
+       "luaChon": [
+        "A. use work that has already been done",
+        "B. give it to one member of the group",
+        "C. ask their supervisor to help",
+        "D. attend a training session first",
+        "E. pay someone else to do it",
+        "F. share it equally"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Gõ lại băng phỏng vấn: bạn cùng phòng Hannah thuê công ty (bẫy E) — Marcus: không có ngân sách; \"the only fair way is to split the recordings three ways, so that each of us types up two sessions\" — \"share it equally\" ⇒ F. Paraphrase mức 4: không có chữ \"share\" hay \"equally\" trong lời thoại."
+      },
+      {
+       "id": "L28",
+       "kieu": "chon",
+       "de": "What do the students decide about each of the following tasks? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 25–28.\nthe presentation",
+       "luaChon": [
+        "A. use work that has already been done",
+        "B. give it to one member of the group",
+        "C. ask their supervisor to help",
+        "D. attend a training session first",
+        "E. pay someone else to do it",
+        "F. share it equally"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Bài thuyết trình: Hannah không muốn làm slide; Eleanor: \"Leave the whole presentation to me, and you two can concentrate on the written report.\" — giao cho MỘT người ⇒ B."
+      },
+      {
+       "id": "L29",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things will be done before the students' next meeting?\n(Câu 29 và 30 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "rewriting the questionnaire",
+        "booking a room",
+        "designing a poster",
+        "emailing the supervisor",
+        "reading an article"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Hai việc sẽ làm trước thứ Sáu: (A) \"The questionnaire has to be shortened. Hannah and I can rewrite it tonight.\" và (C) Marcus làm poster tuyển người: \"Yes, I'll do that\". Ba việc còn lại bị gạt: đặt phòng (chưa biết ngày), email Dr Osei (cô đi vắng tới ngày 20), đọc bài báo (không liên quan) ⇒ A, C (thứ tự nào cũng được)."
+      },
+      {
+       "id": "L30",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things will be done before the students' next meeting?\n(Câu 29 và 30 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "rewriting the questionnaire",
+        "booking a room",
+        "designing a poster",
+        "emailing the supervisor",
+        "reading an article"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đáp án thứ hai của cặp 29–30: (C) \"Marcus, could you design a poster asking people to take part?\" — \"Yes, I'll do that, and I'll send it to you both for comments.\" Bẫy B, D, E đều được NÊU RA dưới dạng câu hỏi rồi bị bác (\"We can't…\", \"there's no point…\", \"I don't think any of us needs to read it\") ⇒ A, C."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 4 — Câu 31–40. Một giảng viên người New Zealand giảng về nông nghiệp đô thị: lịch sử (vườn thời chiến, Cuba, Christchurch), lợi ích, khó khăn, rồi mô tả chi tiết MỘT hệ thống nuôi cá kết hợp trồng rau (aquaponics). Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "URBAN AGRICULTURE\nCâu 31–36. Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nA long history\n• Second World War: 'victory gardens' in the USA grew about (31) ______% of the nation's fresh vegetables\n• Cuba, early 1990s: city gardens appeared after the country lost its supplies of (32) ______ and fertiliser\n• Christchurch: gardens were created on empty sites after the earthquakes\nBenefits\n• food is fresher, and less (33) ______ is required\n• indoor farms without soil: up to 90% less (34) ______ than a field\n• community gardens seem to reduce (35) ______, especially for old people who live alone\nProblems\n• indoor farms: the high cost of electricity for lighting\n• outdoor gardens: city soil may contain (36) ______ (once used in paint and petrol)\n\nHOW AN AQUAPONIC SYSTEM WORKS\nCâu 37–40. Complete the flow-chart below. Write ONE WORD ONLY for each answer.\n→ fish are kept in a large tank; their waste becomes ammonia\n→ the water is pumped through a filter, where (37) ______ change the ammonia into nitrates\n→ in the growing trays, the plants take in the nitrates through their (38) ______\n→ the clean water goes back to the fish tank by (39) ______\n→ apart from electricity, the only thing added each day is (40) ______ for the fish",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 4. You will hear part of a lecture about growing food in cities. First, you have some time to look at questions 31 to 40."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Good morning, everyone. In today's lecture I want to look at urban agriculture, which simply means producing food inside towns and cities. It's often presented as a brand-new idea. As we'll see, it is nothing of the kind."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Let's start with a little history. During the Second World War, governments encouraged ordinary families to grow vegetables wherever they could: in back gardens, in parks, even on the roofs of apartment buildings. In the United States, these were called victory gardens. By 1944 there were about twenty million of them, and it's estimated that they produced around 40 per cent of the fresh vegetables eaten in the country."
+      },
+      {
+       "g": "nz-nam",
+       "t": "A more recent example is Cuba. At the beginning of the 1990s, the country suddenly lost its imports of oil and chemical fertiliser. Tractors stood still, and the shops emptied. People responded by planting crops on every empty piece of land in Havana, and many of those city gardens are still producing food today."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Closer to home, some of you will remember what happened in Christchurch after the earthquakes of 2010 and 2011. Where buildings had been cleared away, volunteers created gardens on some of the empty sites. So, again and again, city farming has been a response to a crisis."
+      },
+      {
+       "g": "nz-nam",
+       "t": "What's different now is that people are choosing to do it. So what are the benefits? The most obvious one is freshness. A lettuce that is grown on a city rooftop can be on sale the same afternoon. You'll still find it wrapped in plastic, so I can't claim that packaging is reduced. But far less transport is required, and that means less fuel is burned."
+      },
+      {
+       "g": "nz-nam",
+       "t": "The second benefit surprises people. Many modern city farms are indoors, and the plants grow without soil, in a liquid that contains the minerals they need. You might assume that the big saving here is energy. It isn't, and I'll come back to that. The saving is water. Because every drop is collected and used again, these systems can need up to ninety per cent less water than a field producing the same crop."
+      },
+      {
+       "g": "nz-nam",
+       "t": "There are social benefits as well. Community gardens bring together neighbours who would otherwise never speak to each other. Organisers often report that the people who gain most are older residents who live alone. For them, the garden is less about vegetables than about company, and it seems to reduce loneliness."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Now for the problems. The first is energy. A plant grown indoors gets no sunshine, so the farm has to supply light, and electricity is usually one of its biggest costs. That is why indoor farms concentrate on salad leaves and herbs, which grow quickly and sell for a good price. Nobody is going to feed a city with wheat or rice that was grown under lamps."
+      },
+      {
+       "g": "nz-nam",
+       "t": "The second problem concerns outdoor gardens. City soil is not always clean. Near busy roads and old houses, it may contain lead, which was once added to both paint and petrol. The usual solution is to grow food in boxes that have been filled with fresh soil brought in from outside."
+      },
+      {
+       "g": "nz-nam",
+       "t": "I'd like to finish with one system in a little more detail, because it shows how clever these farms can be. It's called aquaponics, and it combines fish farming with growing vegetables. It starts with a large tank of fish. As the fish eat, they produce waste, and the waste turns into a chemical called ammonia, which would poison them if it stayed in the tank."
+      },
+      {
+       "g": "nz-nam",
+       "t": "So the water is pumped out of the tank and through a filter. It isn't really a filter in the normal sense. Living on the filter are bacteria, and they convert the ammonia into nitrates. Nitrates are exactly what plants need in order to grow."
+      },
+      {
+       "g": "nz-nam",
+       "t": "From there, the water flows into long trays where the vegetables are growing. There is no soil. The plants take up the nitrates through their roots, and in doing so they clean the water."
+      },
+      {
+       "g": "nz-nam",
+       "t": "The trays are built slightly higher than the fish tank. That means no second pump is needed: the clean water simply runs back down to the fish by gravity, and the cycle begins again."
+      },
+      {
+       "g": "nz-nam",
+       "t": "The result is two products, fish and vegetables, from one system. And apart from the electricity for the pump, the only thing the farmer has to add each day is food for the fish. Next week, we'll ask whether farms like this can ever make a profit."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L31",
+       "kieu": "dien",
+       "dapAn": [
+        "40",
+        "forty"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nUrban agriculture — Second World War: 'victory gardens' in the USA grew about ___% of the nation's fresh vegetables",
+       "giaiThich": "\"By 1944 there were about twenty million of them, and it's estimated that they produced around 40 per cent of the fresh vegetables eaten in the country.\" ⇒ 40. Bẫy: \"twenty million\" là SỐ VƯỜN; ghi chú có ký hiệu % sau ô trống ⇒ cần tỉ lệ. Giọng NZ: \"per cent\" nghe gần \"puh-sint\" (/e/ bị nâng gần /ɪ/)."
+      },
+      {
+       "id": "L32",
+       "kieu": "dien",
+       "dapAn": [
+        "oil"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nUrban agriculture — Cuba, early 1990s: city gardens appeared after the country lost its supplies of ___ and fertiliser",
+       "giaiThich": "\"At the beginning of the 1990s, the country suddenly lost its imports of oil and chemical fertiliser.\" — \"lost its supplies of\" = \"lost its imports of\" ⇒ oil. Ghi chú đã có \"fertiliser\" ⇒ ô trống là thứ còn lại trong cặp."
+      },
+      {
+       "id": "L33",
+       "kieu": "dien",
+       "dapAn": [
+        "transport"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nUrban agriculture — food is fresher, and less ___ is required",
+       "giaiThich": "\"You'll still find it wrapped in plastic, so I can't claim that packaging is reduced. But far less transport is required, and that means less fuel is burned.\" ⇒ transport. Bẫy: \"packaging\" bị chính giảng viên loại (\"I can't claim…\"); \"fuel\" là HỆ QUẢ, nhưng ghi chú dùng đúng khuôn \"less ___ is required\"."
+      },
+      {
+       "id": "L34",
+       "kieu": "dien",
+       "dapAn": [
+        "water"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nUrban agriculture — indoor farms without soil: up to 90% less ___ than a field",
+       "giaiThich": "\"You might assume that the big saving here is energy. It isn't, and I'll come back to that. The saving is water… these systems can need up to ninety per cent less water than a field producing the same crop.\" ⇒ water. Bẫy \"You might assume… It isn't\": \"energy\" là điều ta TƯỞNG — thật ra điện lại là vấn đề lớn nhất (phần Problems)."
+      },
+      {
+       "id": "L35",
+       "kieu": "dien",
+       "dapAn": [
+        "loneliness"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nUrban agriculture — community gardens seem to reduce ___, especially for old people who live alone",
+       "giaiThich": "\"the people who gain most are older residents who live alone. For them, the garden is less about vegetables than about company, and it seems to reduce loneliness.\" ⇒ loneliness (chính tả: lone-li-ness, giữ chữ \"e\"). Không điền \"alone\" (tính từ) — sau \"reduce\" cần danh từ."
+      },
+      {
+       "id": "L36",
+       "kieu": "dien",
+       "dapAn": [
+        "lead"
+       ],
+       "de": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nUrban agriculture — outdoor gardens: city soil may contain ___ (once used in paint and petrol)",
+       "giaiThich": "\"Near busy roads and old houses, it may contain lead, which was once added to both paint and petrol.\" ⇒ lead (chì — đọc /led/, khác động từ \"lead\" /liːd/). \"once used in\" = \"was once added to\"."
+      },
+      {
+       "id": "L37",
+       "kieu": "dien",
+       "dapAn": [
+        "bacteria"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow an aquaponic system works — the water is pumped through a filter, where ___ change the ammonia into nitrates",
+       "giaiThich": "\"Living on the filter are bacteria, and they convert the ammonia into nitrates.\" — \"change… into\" = \"convert… into\" ⇒ bacteria (đã là số nhiều; số ít: bacterium). Câu đảo ngữ \"Living on the filter are…\" khiến đáp án đứng SAU động từ."
+      },
+      {
+       "id": "L38",
+       "kieu": "dien",
+       "dapAn": [
+        "roots"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow an aquaponic system works — in the growing trays, the plants take in the nitrates through their ___",
+       "giaiThich": "\"The plants take up the nitrates through their roots, and in doing so they clean the water.\" — \"take in\" = \"take up\" ⇒ roots (số nhiều)."
+      },
+      {
+       "id": "L39",
+       "kieu": "dien",
+       "dapAn": [
+        "gravity"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow an aquaponic system works — the clean water goes back to the fish tank by ___",
+       "giaiThich": "\"That means no second pump is needed: the clean water simply runs back down to the fish by gravity\" ⇒ gravity (trọng lực). Bẫy: \"pump\" — máy bơm chỉ dùng ở chiều ĐI; chiều về thì không cần."
+      },
+      {
+       "id": "L40",
+       "kieu": "dien",
+       "dapAn": [
+        "food"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow an aquaponic system works — apart from electricity, the only thing added each day is ___ for the fish",
+       "giaiThich": "\"apart from the electricity for the pump, the only thing the farmer has to add each day is food for the fish\" ⇒ food. Lưu đồ giữ nguyên khuôn \"the only thing… is ___ for the fish\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "ten": "Academic Reading",
+   "kyNang": "doc",
+   "phut": 60,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     33,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     27,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     19,
+     5.5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Passage 1 — Câu 1–6. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+     "doan": "READING PASSAGE 1\nTHE PAPER PROMISE\nHow a piece of paper came to be worth more than the material it is printed on\n\nFor most of history, money was something that had value in itself. In many parts of Africa and Asia, people paid for goods with cowrie shells. The first coins, which were produced in the kingdom of Lydia, in what is now Turkey, in about 600 BC, were small lumps of a natural mixture of gold and silver. A coin was worth exactly what the metal in it was worth. The idea that a piece of paper, which costs almost nothing to make, could be exchanged for a horse or a house would have seemed ridiculous.\nThe idea was born in China, and it began as the answer to a practical problem. Around the year 1000, the coins used in the province of Sichuan were made of iron, and they were so heavy that a merchant making a large purchase needed a cart to carry his money. Merchants therefore began to leave their coins with shopkeepers whom they trusted, and the shopkeepers gave them a paper receipt in return. Before long, the receipts themselves were being passed from hand to hand as payment, since everybody knew that they could be turned back into coins. In 1024, the government took control of the system and started to print notes of its own. These were the first official banknotes in the world.\nWhen the Italian traveller Marco Polo reached China in the thirteenth century, paper money amazed him. He described how the ruler, Kublai Khan, had notes made from the bark of mulberry trees, each one marked with a red seal, and how people all over the empire accepted them as if they were pure gold. But the system had a weakness. Paper is cheap, and a government that is short of money can simply print more. Later rulers could not resist doing so. As the number of notes rose, each one bought less, and by the middle of the fifteenth century the Chinese had lost confidence in paper money so completely that it was given up. Silver took its place.\nEurope came to paper money late, and for much the same reason as Sichuan. In seventeenth-century Sweden, coins were made of copper, and the largest of them was a plate that weighed almost twenty kilograms. In 1661, a banker in Stockholm called Johan Palmstruch began to issue paper notes that could be exchanged for metal at his bank. They were the first banknotes in Europe, and they were an immediate success. Unfortunately, Palmstruch then repeated the mistake of the Chinese rulers: he issued more notes than he had metal to pay for. When large numbers of customers asked for their coins, the bank failed, and Palmstruch was sent to prison.\nFor the next three centuries, most paper money remained a promise of this kind: in theory, the owner of a note could exchange it for a fixed amount of gold or silver. That link was finally cut in 1971, when the United States announced that its dollars could no longer be exchanged for gold. Since then, a banknote has been worth something only because everybody agrees that it is.\nBecause a note is only as good as people's trust in it, the greatest enemy of paper money is the forger, and modern notes are designed to be as hard to copy as possible. Hold a typical note up to the light, and a second, paler face appears in the empty space beside the main portrait. This is the watermark, which is formed in the paper while it is being made and cannot be printed on afterwards. A thin metal thread, which is woven into the paper, runs from the top edge of the note to the bottom. In one corner there is a shiny patch known as a hologram, on which the picture changes when the note is tilted. Finally, the large numbers that show the value of the note are printed in a thick, raised ink that can be felt with a fingertip.\nThe latest development is to give up paper itself. In 1988, Australia became the first country to issue a note made of plastic. Plastic notes last far longer than paper ones and can include a transparent window that is extremely difficult to forge. Many other countries have since followed Australia's example. Whether notes of any kind have a long future is less certain. In Sweden, most payments are now made by card or by phone, and cash is used for only a small share of purchases. It would be a neat ending to the story if the country that gave Europe its first banknotes were also the first to stop using them.",
+     "cau": [
+      {
+       "id": "R1",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe earliest coins were made of pure gold.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Bài: những đồng xu đầu tiên \"were small lumps of a natural mixture of gold and silver\" — hợp kim vàng LẪN bạc, không phải vàng nguyên chất ⇒ FALSE. Bẫy: cụm \"pure gold\" có thật trong bài nhưng nằm ở đoạn 3 (người ta nhận tiền giấy \"as if they were pure gold\") — thấy từ quen đừng vội chọn TRUE."
+      },
+      {
+       "id": "R2",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nIn Sichuan, paper receipts were being used as money before the government printed any notes.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Trình tự trong đoạn 2: chủ tiệm đưa biên lai giấy → \"Before long, the receipts themselves were being passed from hand to hand as payment\" → MÃI TỚI \"In 1024, the government took control of the system and started to print notes of its own\". Biên lai được dùng như tiền TRƯỚC khi triều đình in ⇒ TRUE. Paraphrase đổi cấu trúc: \"used as money\" = \"passed from hand to hand as payment\"."
+      },
+      {
+       "id": "R3",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nMarco Polo took examples of Chinese paper money home with him.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói Marco Polo \"described\" tiền giấy (làm từ vỏ dâu, có dấu đỏ, được nhận như vàng) — KHÔNG có câu nào nói ông mang tiền giấy về Ý hay không ⇒ NOT GIVEN. Đừng suy \"ông tả kỹ thế chắc có mang về\" — đó là suy diễn ngoài bài."
+      },
+      {
+       "id": "R4",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nChina stopped using paper money after its notes had fallen in value.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"As the number of notes rose, each one bought less (= mất giá), and by the middle of the fifteenth century the Chinese had lost confidence in paper money so completely that it was given up.\" — \"stopped using\" = \"was given up\"; \"had fallen in value\" = \"each one bought less\" ⇒ TRUE. Paraphrase mức 3–4: không có chữ \"value\" nào trong câu gốc."
+      },
+      {
+       "id": "R5",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nPeople were unwilling to use Palmstruch's notes when they first appeared.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"They were the first banknotes in Europe, and they were an immediate success.\" — thành công NGAY, tức người ta sẵn lòng dùng ⇒ trái với \"unwilling… when they first appeared\" ⇒ FALSE. Bẫy: ngân hàng sụp đổ là chuyện VỀ SAU (\"then repeated the mistake…\"), không phải lúc giấy bạc mới ra."
+      },
+      {
+       "id": "R6",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nPalmstruch's notes were more popular in Stockholm than in other parts of Sweden.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói ngân hàng của Palmstruch ở Stockholm và giấy bạc \"were an immediate success\" — KHÔNG so sánh Stockholm với nơi nào khác ở Thuỵ Điển ⇒ NOT GIVEN. Câu hỏi ghép một chi tiết có thật (Stockholm, giấy bạc được ưa chuộng) với một phép SO SÁNH bài không hề làm — khuôn NOT GIVEN điển hình. Đừng nhầm với câu 5 (FALSE): câu 5 trái với \"immediate success\", câu 6 thì bài không đủ thông tin."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 7–9. Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE PAPER PROMISE\nHow a piece of paper came to be worth more than the material it is printed on\n\nFor most of history, money was something that had value in itself. In many parts of Africa and Asia, people paid for goods with cowrie shells. The first coins, which were produced in the kingdom of Lydia, in what is now Turkey, in about 600 BC, were small lumps of a natural mixture of gold and silver. A coin was worth exactly what the metal in it was worth. The idea that a piece of paper, which costs almost nothing to make, could be exchanged for a horse or a house would have seemed ridiculous.\nThe idea was born in China, and it began as the answer to a practical problem. Around the year 1000, the coins used in the province of Sichuan were made of iron, and they were so heavy that a merchant making a large purchase needed a cart to carry his money. Merchants therefore began to leave their coins with shopkeepers whom they trusted, and the shopkeepers gave them a paper receipt in return. Before long, the receipts themselves were being passed from hand to hand as payment, since everybody knew that they could be turned back into coins. In 1024, the government took control of the system and started to print notes of its own. These were the first official banknotes in the world.\nWhen the Italian traveller Marco Polo reached China in the thirteenth century, paper money amazed him. He described how the ruler, Kublai Khan, had notes made from the bark of mulberry trees, each one marked with a red seal, and how people all over the empire accepted them as if they were pure gold. But the system had a weakness. Paper is cheap, and a government that is short of money can simply print more. Later rulers could not resist doing so. As the number of notes rose, each one bought less, and by the middle of the fifteenth century the Chinese had lost confidence in paper money so completely that it was given up. Silver took its place.\nEurope came to paper money late, and for much the same reason as Sichuan. In seventeenth-century Sweden, coins were made of copper, and the largest of them was a plate that weighed almost twenty kilograms. In 1661, a banker in Stockholm called Johan Palmstruch began to issue paper notes that could be exchanged for metal at his bank. They were the first banknotes in Europe, and they were an immediate success. Unfortunately, Palmstruch then repeated the mistake of the Chinese rulers: he issued more notes than he had metal to pay for. When large numbers of customers asked for their coins, the bank failed, and Palmstruch was sent to prison.\nFor the next three centuries, most paper money remained a promise of this kind: in theory, the owner of a note could exchange it for a fixed amount of gold or silver. That link was finally cut in 1971, when the United States announced that its dollars could no longer be exchanged for gold. Since then, a banknote has been worth something only because everybody agrees that it is.\nBecause a note is only as good as people's trust in it, the greatest enemy of paper money is the forger, and modern notes are designed to be as hard to copy as possible. Hold a typical note up to the light, and a second, paler face appears in the empty space beside the main portrait. This is the watermark, which is formed in the paper while it is being made and cannot be printed on afterwards. A thin metal thread, which is woven into the paper, runs from the top edge of the note to the bottom. In one corner there is a shiny patch known as a hologram, on which the picture changes when the note is tilted. Finally, the large numbers that show the value of the note are printed in a thick, raised ink that can be felt with a fingertip.\nThe latest development is to give up paper itself. In 1988, Australia became the first country to issue a note made of plastic. Plastic notes last far longer than paper ones and can include a transparent window that is extremely difficult to forge. Many other countries have since followed Australia's example. Whether notes of any kind have a long future is less certain. In Sweden, most payments are now made by card or by phone, and cash is used for only a small share of purchases. It would be a neat ending to the story if the country that gave Europe its first banknotes were also the first to stop using them.\n\n────────\nCâu 7–9. Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nThe heaviest coin in seventeenth-century Sweden was a plate made of (7) ______.\nThe connection between banknotes and gold was finally broken in (8) ______.\nThe first country to produce banknotes made of (9) ______ was Australia.",
+     "cau": [
+      {
+       "id": "R7",
+       "kieu": "dien",
+       "dapAn": [
+        "copper"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nThe heaviest coin in seventeenth-century Sweden was a plate made of ___.",
+       "giaiThich": "\"In seventeenth-century Sweden, coins were made of copper, and the largest of them was a plate that weighed almost twenty kilograms.\" — \"the heaviest coin\" = \"the largest of them… weighed almost twenty kilograms\" ⇒ copper. Bẫy: \"iron\" là tiền của Tứ Xuyên (đoạn 2); \"metal\" quá chung, không chỉ ra chất liệu."
+      },
+      {
+       "id": "R8",
+       "kieu": "dien",
+       "dapAn": [
+        "1971"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nThe connection between banknotes and gold was finally broken in ___.",
+       "giaiThich": "\"That link was finally cut in 1971, when the United States announced that its dollars could no longer be exchanged for gold.\" — \"the connection… was finally broken\" = \"That link was finally cut\" ⇒ 1971. Bẫy năm: 1024 (triều đình Trung Quốc in tiền), 1661 (giấy bạc Thuỵ Điển), 1988 (tiền nhựa)."
+      },
+      {
+       "id": "R9",
+       "kieu": "dien",
+       "dapAn": [
+        "plastic"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nThe first country to produce banknotes made of ___ was Australia.",
+       "giaiThich": "\"In 1988, Australia became the first country to issue a note made of plastic.\" — \"produce banknotes\" = \"issue a note\" ⇒ plastic. Câu hỏi đảo trật tự (chất liệu trước, tên nước sau) nhưng thông tin giữ nguyên."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 10–13. Label the diagram below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE PAPER PROMISE\nHow a piece of paper came to be worth more than the material it is printed on\n\nFor most of history, money was something that had value in itself. In many parts of Africa and Asia, people paid for goods with cowrie shells. The first coins, which were produced in the kingdom of Lydia, in what is now Turkey, in about 600 BC, were small lumps of a natural mixture of gold and silver. A coin was worth exactly what the metal in it was worth. The idea that a piece of paper, which costs almost nothing to make, could be exchanged for a horse or a house would have seemed ridiculous.\nThe idea was born in China, and it began as the answer to a practical problem. Around the year 1000, the coins used in the province of Sichuan were made of iron, and they were so heavy that a merchant making a large purchase needed a cart to carry his money. Merchants therefore began to leave their coins with shopkeepers whom they trusted, and the shopkeepers gave them a paper receipt in return. Before long, the receipts themselves were being passed from hand to hand as payment, since everybody knew that they could be turned back into coins. In 1024, the government took control of the system and started to print notes of its own. These were the first official banknotes in the world.\nWhen the Italian traveller Marco Polo reached China in the thirteenth century, paper money amazed him. He described how the ruler, Kublai Khan, had notes made from the bark of mulberry trees, each one marked with a red seal, and how people all over the empire accepted them as if they were pure gold. But the system had a weakness. Paper is cheap, and a government that is short of money can simply print more. Later rulers could not resist doing so. As the number of notes rose, each one bought less, and by the middle of the fifteenth century the Chinese had lost confidence in paper money so completely that it was given up. Silver took its place.\nEurope came to paper money late, and for much the same reason as Sichuan. In seventeenth-century Sweden, coins were made of copper, and the largest of them was a plate that weighed almost twenty kilograms. In 1661, a banker in Stockholm called Johan Palmstruch began to issue paper notes that could be exchanged for metal at his bank. They were the first banknotes in Europe, and they were an immediate success. Unfortunately, Palmstruch then repeated the mistake of the Chinese rulers: he issued more notes than he had metal to pay for. When large numbers of customers asked for their coins, the bank failed, and Palmstruch was sent to prison.\nFor the next three centuries, most paper money remained a promise of this kind: in theory, the owner of a note could exchange it for a fixed amount of gold or silver. That link was finally cut in 1971, when the United States announced that its dollars could no longer be exchanged for gold. Since then, a banknote has been worth something only because everybody agrees that it is.\nBecause a note is only as good as people's trust in it, the greatest enemy of paper money is the forger, and modern notes are designed to be as hard to copy as possible. Hold a typical note up to the light, and a second, paler face appears in the empty space beside the main portrait. This is the watermark, which is formed in the paper while it is being made and cannot be printed on afterwards. A thin metal thread, which is woven into the paper, runs from the top edge of the note to the bottom. In one corner there is a shiny patch known as a hologram, on which the picture changes when the note is tilted. Finally, the large numbers that show the value of the note are printed in a thick, raised ink that can be felt with a fingertip.\nThe latest development is to give up paper itself. In 1988, Australia became the first country to issue a note made of plastic. Plastic notes last far longer than paper ones and can include a transparent window that is extremely difficult to forge. Many other countries have since followed Australia's example. Whether notes of any kind have a long future is less certain. In Sweden, most payments are now made by card or by phone, and cash is used for only a small share of purchases. It would be a neat ending to the story if the country that gave Europe its first banknotes were also the first to stop using them.",
+     "hinh": {
+      "w": 560,
+      "h": 330,
+      "chuThich": "Sơ đồ một tờ tiền hiện đại điển hình (tự vẽ, không mô phỏng tờ tiền thật nào)",
+      "ve": [
+       {
+        "t": "rect",
+        "x": 70,
+        "y": 96,
+        "w": 420,
+        "h": 160,
+        "nen": "#f3f6ee",
+        "bo": 1.5
+       },
+       {
+        "t": "circle",
+        "x": 190,
+        "y": 170,
+        "r": 44,
+        "nen": "#c9d6c2"
+       },
+       {
+        "t": "text",
+        "x": 190,
+        "y": 174,
+        "s": "main portrait",
+        "co": 10,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "circle",
+        "x": 316,
+        "y": 170,
+        "r": 34,
+        "nen": "#fafbf7"
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          392,
+          96
+         ],
+         [
+          392,
+          256
+         ]
+        ],
+        "dut": true,
+        "day": 2.5,
+        "mau": "#6b6b6b"
+       },
+       {
+        "t": "rect",
+        "x": 436,
+        "y": 108,
+        "w": 40,
+        "h": 32,
+        "nen": "#d7e4f5",
+        "bo": 1
+       },
+       {
+        "t": "text",
+        "x": 106,
+        "y": 240,
+        "s": "50",
+        "co": 26,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          316,
+          70
+         ],
+         [
+          316,
+          134
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 232,
+        "y": 22,
+        "s": "paler face, seen when the note is",
+        "co": 11,
+        "nghieng": true
+       },
+       {
+        "t": "text",
+        "x": 232,
+        "y": 38,
+        "s": "held up to the light:",
+        "co": 11,
+        "nghieng": true
+       },
+       {
+        "t": "o",
+        "n": 10,
+        "x": 316,
+        "y": 56
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          392,
+          284
+         ],
+         [
+          392,
+          258
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 300,
+        "y": 304,
+        "s": "metal",
+        "co": 12
+       },
+       {
+        "t": "o",
+        "n": 11,
+        "x": 374,
+        "y": 300
+       },
+       {
+        "t": "text",
+        "x": 416,
+        "y": 304,
+        "s": "(top to bottom)",
+        "co": 11,
+        "nghieng": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          488,
+          87
+         ],
+         [
+          464,
+          106
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 430,
+        "y": 38,
+        "s": "shiny patch – picture",
+        "co": 11,
+        "nghieng": true
+       },
+       {
+        "t": "text",
+        "x": 430,
+        "y": 52,
+        "s": "changes when tilted:",
+        "co": 11,
+        "nghieng": true
+       },
+       {
+        "t": "o",
+        "n": 12,
+        "x": 504,
+        "y": 72
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          106,
+          284
+         ],
+         [
+          106,
+          250
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 8,
+        "y": 304,
+        "s": "value printed in raised",
+        "co": 11,
+        "nghieng": true
+       },
+       {
+        "t": "o",
+        "n": 13,
+        "x": 176,
+        "y": 300
+       }
+      ]
+     },
+     "cau": [
+      {
+       "id": "R10",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD ONLY from the passage for each answer.\nHow a modern banknote is protected against forgery — Ô số 10 trên hình: ___",
+       "dapAn": [
+        "watermark"
+       ],
+       "giaiThich": "Nhãn: khuôn mặt nhạt hơn, thấy khi soi tờ tiền lên ánh sáng. Bài: \"Hold a typical note up to the light, and a second, paler face appears… This is the watermark\" ⇒ watermark (viết liền, một từ). Đừng điền \"portrait\" — đó là hình chính, đã in sẵn trên sơ đồ."
+      },
+      {
+       "id": "R11",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD ONLY from the passage for each answer.\nHow a modern banknote is protected against forgery — Ô số 11 trên hình: ___",
+       "dapAn": [
+        "thread"
+       ],
+       "giaiThich": "Nhãn \"metal ___ (top to bottom)\". Bài: \"A thin metal thread, which is woven into the paper, runs from the top edge of the note to the bottom.\" ⇒ thread (sợi chỉ kim loại). Ô trống đứng sau \"metal\" ⇒ cần danh từ mà \"metal\" bổ nghĩa."
+      },
+      {
+       "id": "R12",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD ONLY from the passage for each answer.\nHow a modern banknote is protected against forgery — Ô số 12 trên hình: ___",
+       "dapAn": [
+        "hologram"
+       ],
+       "giaiThich": "Nhãn: mảng lấp lánh, hình đổi khi nghiêng tờ tiền. Bài: \"In one corner there is a shiny patch known as a hologram, on which the picture changes when the note is tilted.\" ⇒ hologram. \"known as…\" là tín hiệu giới thiệu thuật ngữ — đáp án thường đứng ngay sau."
+      },
+      {
+       "id": "R13",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD ONLY from the passage for each answer.\nHow a modern banknote is protected against forgery — Ô số 13 trên hình: ___",
+       "dapAn": [
+        "ink"
+       ],
+       "giaiThich": "Nhãn \"value printed in raised ___\". Bài: \"the large numbers that show the value of the note are printed in a thick, raised ink that can be felt with a fingertip\" ⇒ ink. Bẫy: \"numbers\" là thứ ĐƯỢC in (đã có trong nhãn dưới dạng \"value\"), còn ô trống hỏi in BẰNG gì."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 14–18. Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.",
+     "doan": "READING PASSAGE 2\nSEEING WITH SOUND\nThe long search for the secret of how bats find their way in the dark\n\nA  On a summer evening, a single bat may catch several hundred insects in an hour. It does so in almost total darkness, at high speed, twisting between branches without ever touching one. How bats manage this was a mystery that took scientists about a hundred and fifty years to solve, and the story of the search shows how difficult it is to investigate a sense that human beings do not have.\nB  The first serious experiments were carried out in the 1790s by an Italian priest and scientist, Lazzaro Spallanzani. He had noticed that his pet owl became helpless when its candle went out, and flew into the walls, whereas bats in the same dark room flew perfectly. Curious, Spallanzani covered the eyes of some bats and, in later experiments, blinded them. They avoided obstacles as easily as before. He even released blinded bats outdoors and caught them again several days later: their stomachs were as full of insects as those of normal bats. Whatever was guiding the animals, it was not sight.\nC  A Swiss surgeon, Charles Jurine, read about this work and tried something different. He blocked the ears of his bats with wax, and found that they now crashed into everything in their path. Spallanzani repeated the experiment and got the same result. He was forced towards a conclusion that he himself found hard to accept: bats needed their ears in order to 'see'. Yet the room in which they flew seemed completely silent. What could they be listening to? Neither man could say, and their critics had an easy target. Georges Cuvier, the most respected zoologist in Europe, announced that bats simply felt their way, using a delicate sense of touch in their wings. He had not carried out a single experiment on the subject. All the same, his opinion was accepted, and the findings of Spallanzani and Jurine were forgotten for more than a century.\nD  The idea of sound returned for an unexpected reason. In 1912, after the passenger ship Titanic struck an iceberg and sank, the engineer Hiram Maxim suggested that ships could avoid such accidents by sending out sounds and listening for the echoes that came back from objects ahead. Bats, he added, probably did exactly this, using sounds too low for the human ear to detect. Maxim was right about the echoes and wrong about the pitch. In 1920, an English scientist, Hamilton Hartridge, proposed the opposite: that the sounds were too high for us to hear. Neither man could prove his case, however, because no instrument existed that was able to pick up such sounds.\nE  The proof came in 1938. Donald Griffin, a student at Harvard University, learned that a physics professor there, G. W. Pierce, had built a machine which turned very high sounds into sounds that people could hear. Griffin carried a cage of bats to Pierce's laboratory, and the loudspeaker filled the room with noise. Working with another student, Robert Galambos, he then showed that a bat whose mouth was covered was just as helpless as one whose ears were blocked. The animals were producing the sounds themselves and steering by the echoes. Griffin later gave this ability the name by which it is still known: echolocation. Not everyone was ready for the news. When the two young men first described their results at a scientific meeting, one well-known scientist was so unwilling to believe them that he took Galambos by the shoulders and shook him.\nF  We now know a good deal about how the system works. A hunting bat sends out short bursts of sound at frequencies far above the limit of human hearing. While it is searching, it produces about ten calls a second. Once it has detected an insect, the rate climbs steeply, and in the final moment before the catch there may be 200 calls a second. From the time that each echo takes to return, the bat judges the distance of its prey; from small changes in the pitch of the echo, it can tell how fast the insect is moving. The calls are extremely loud, and a bat would deafen itself if it heard them at full strength. To prevent this, it tightens a tiny muscle in its ear at the instant of each call, and relaxes it again in time to hear the echo.\nG  The insects are not helpless, however. Many moths have developed simple ears that are sensitive to exactly the frequencies that bats use. When such a moth hears a bat approaching, it turns and flies away; when the bat is very close, the moth folds its wings and drops towards the ground. Some tiger moths go further and produce rapid clicks of their own, which appear to confuse the bat as it attacks. Human beings have recently begun to learn from this contest. Engineers have used the same principle to design walking sticks for blind people, which send out high-pitched sounds and warn the user when an echo returns from an object ahead.",
+     "cau": [
+      {
+       "id": "R14",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\nan explanation of how a bat avoids damaging its own hearing",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Đoạn F: tiếng kêu rất to, dơi sẽ tự làm điếc mình — \"To prevent this, it tightens a tiny muscle in its ear at the instant of each call\" = cách dơi tránh làm hỏng thính giác của chính nó ⇒ F. Bẫy: đoạn C cũng nói về TAI dơi nhưng là tai bị người bịt sáp."
+      },
+      {
+       "id": "R15",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\na reference to a disaster that led to a new suggestion about bats",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn D: \"In 1912, after the passenger ship Titanic struck an iceberg and sank, the engineer Hiram Maxim suggested…\" — \"a disaster\" = vụ đắm tàu Titanic; \"a new suggestion about bats\" = \"Bats, he added, probably did exactly this\" ⇒ D. Câu hỏi không nhắc tên tàu hay tên người — phải tự nhận ra \"disaster\"."
+      },
+      {
+       "id": "R16",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\nan example of an opinion that was believed although it had never been tested",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn C: Cuvier tuyên bố dơi dùng xúc giác; \"He had not carried out a single experiment on the subject. All the same, his opinion was accepted\" — ý kiến được tin dù CHƯA TỪNG kiểm chứng ⇒ C. Bẫy: đoạn D có hai giả thuyết chưa chứng minh được (Maxim, Hartridge) nhưng bài không nói chúng được chấp nhận."
+      },
+      {
+       "id": "R17",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\na mention of equipment designed for people who are unable to see",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Đoạn G: \"Engineers have used the same principle to design walking sticks for blind people\" — \"equipment\" = \"walking sticks\"; \"people who are unable to see\" = \"blind people\" ⇒ G. Bẫy: đoạn B nói về DƠI bị làm mù, không phải thiết bị cho người."
+      },
+      {
+       "id": "R18",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Which paragraph contains the following information? Write the correct letter, A–G.\na description of a physical reaction to a piece of scientific news",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F",
+        "G. Paragraph G"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đoạn E: khi hai sinh viên trình bày kết quả, \"one well-known scientist was so unwilling to believe them that he took Galambos by the shoulders and shook him\" — nắm vai mà lắc = phản ứng BẰNG HÀNH ĐỘNG (\"physical\") trước một tin khoa học ⇒ E. Bẫy C: Cuvier cũng không tin Spallanzani và Jurine, nhưng ông chỉ \"announced\" (tuyên bố) — không có hành động nào. Phải suy từ việc làm cụ thể (paraphrase mức 4)."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 19–23. Look at the following statements (Questions 19–23) and the list of people below. Match each statement with the correct person, A–F.",
+     "doan": "READING PASSAGE 2\nSEEING WITH SOUND\nThe long search for the secret of how bats find their way in the dark\n\nA  On a summer evening, a single bat may catch several hundred insects in an hour. It does so in almost total darkness, at high speed, twisting between branches without ever touching one. How bats manage this was a mystery that took scientists about a hundred and fifty years to solve, and the story of the search shows how difficult it is to investigate a sense that human beings do not have.\nB  The first serious experiments were carried out in the 1790s by an Italian priest and scientist, Lazzaro Spallanzani. He had noticed that his pet owl became helpless when its candle went out, and flew into the walls, whereas bats in the same dark room flew perfectly. Curious, Spallanzani covered the eyes of some bats and, in later experiments, blinded them. They avoided obstacles as easily as before. He even released blinded bats outdoors and caught them again several days later: their stomachs were as full of insects as those of normal bats. Whatever was guiding the animals, it was not sight.\nC  A Swiss surgeon, Charles Jurine, read about this work and tried something different. He blocked the ears of his bats with wax, and found that they now crashed into everything in their path. Spallanzani repeated the experiment and got the same result. He was forced towards a conclusion that he himself found hard to accept: bats needed their ears in order to 'see'. Yet the room in which they flew seemed completely silent. What could they be listening to? Neither man could say, and their critics had an easy target. Georges Cuvier, the most respected zoologist in Europe, announced that bats simply felt their way, using a delicate sense of touch in their wings. He had not carried out a single experiment on the subject. All the same, his opinion was accepted, and the findings of Spallanzani and Jurine were forgotten for more than a century.\nD  The idea of sound returned for an unexpected reason. In 1912, after the passenger ship Titanic struck an iceberg and sank, the engineer Hiram Maxim suggested that ships could avoid such accidents by sending out sounds and listening for the echoes that came back from objects ahead. Bats, he added, probably did exactly this, using sounds too low for the human ear to detect. Maxim was right about the echoes and wrong about the pitch. In 1920, an English scientist, Hamilton Hartridge, proposed the opposite: that the sounds were too high for us to hear. Neither man could prove his case, however, because no instrument existed that was able to pick up such sounds.\nE  The proof came in 1938. Donald Griffin, a student at Harvard University, learned that a physics professor there, G. W. Pierce, had built a machine which turned very high sounds into sounds that people could hear. Griffin carried a cage of bats to Pierce's laboratory, and the loudspeaker filled the room with noise. Working with another student, Robert Galambos, he then showed that a bat whose mouth was covered was just as helpless as one whose ears were blocked. The animals were producing the sounds themselves and steering by the echoes. Griffin later gave this ability the name by which it is still known: echolocation. Not everyone was ready for the news. When the two young men first described their results at a scientific meeting, one well-known scientist was so unwilling to believe them that he took Galambos by the shoulders and shook him.\nF  We now know a good deal about how the system works. A hunting bat sends out short bursts of sound at frequencies far above the limit of human hearing. While it is searching, it produces about ten calls a second. Once it has detected an insect, the rate climbs steeply, and in the final moment before the catch there may be 200 calls a second. From the time that each echo takes to return, the bat judges the distance of its prey; from small changes in the pitch of the echo, it can tell how fast the insect is moving. The calls are extremely loud, and a bat would deafen itself if it heard them at full strength. To prevent this, it tightens a tiny muscle in its ear at the instant of each call, and relaxes it again in time to hear the echo.\nG  The insects are not helpless, however. Many moths have developed simple ears that are sensitive to exactly the frequencies that bats use. When such a moth hears a bat approaching, it turns and flies away; when the bat is very close, the moth folds its wings and drops towards the ground. Some tiger moths go further and produce rapid clicks of their own, which appear to confuse the bat as it attacks. Human beings have recently begun to learn from this contest. Engineers have used the same principle to design walking sticks for blind people, which send out high-pitched sounds and warn the user when an echo returns from an object ahead.",
+     "cau": [
+      {
+       "id": "R19",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–23) and the list of people below. Match each statement with the correct person, A–F.\nHe suggested that bats make sounds which are too high-pitched for people to hear.",
+       "luaChon": [
+        "A. Lazzaro Spallanzani",
+        "B. Charles Jurine",
+        "C. Georges Cuvier",
+        "D. Hiram Maxim",
+        "E. Hamilton Hartridge",
+        "F. Donald Griffin"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"In 1920, an English scientist, Hamilton Hartridge, proposed the opposite: that the sounds were too high for us to hear.\" ⇒ E. Bẫy chính: Maxim (D) cũng nói về âm thanh người không nghe được, nhưng là âm quá THẤP (\"too low for the human ear\") — bài nói rõ ông \"wrong about the pitch\"."
+      },
+      {
+       "id": "R20",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–23) and the list of people below. Match each statement with the correct person, A–F.\nHe demonstrated that bats could still find food when they had lost the use of their eyes.",
+       "luaChon": [
+        "A. Lazzaro Spallanzani",
+        "B. Charles Jurine",
+        "C. Georges Cuvier",
+        "D. Hiram Maxim",
+        "E. Hamilton Hartridge",
+        "F. Donald Griffin"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Spallanzani thả dơi đã bị làm mù ra ngoài rồi bắt lại: \"their stomachs were as full of insects as those of normal bats\" — vẫn kiếm được mồi dù không còn nhìn được ⇒ A. \"had lost the use of their eyes\" = \"blinded\"; \"find food\" = dạ dày đầy côn trùng (ý phải suy ra)."
+      },
+      {
+       "id": "R21",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–23) and the list of people below. Match each statement with the correct person, A–F.\nHe claimed that bats find their way by means of their wings.",
+       "luaChon": [
+        "A. Lazzaro Spallanzani",
+        "B. Charles Jurine",
+        "C. Georges Cuvier",
+        "D. Hiram Maxim",
+        "E. Hamilton Hartridge",
+        "F. Donald Griffin"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"Georges Cuvier… announced that bats simply felt their way, using a delicate sense of touch in their wings.\" — \"by means of their wings\" = \"sense of touch in their wings\" ⇒ C. \"claimed\" hợp với việc ông chỉ tuyên bố mà không thí nghiệm."
+      },
+      {
+       "id": "R22",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–23) and the list of people below. Match each statement with the correct person, A–F.\nHe was the first to discover what happened when bats were prevented from hearing.",
+       "luaChon": [
+        "A. Lazzaro Spallanzani",
+        "B. Charles Jurine",
+        "C. Georges Cuvier",
+        "D. Hiram Maxim",
+        "E. Hamilton Hartridge",
+        "F. Donald Griffin"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Jurine \"blocked the ears of his bats with wax, and found that they now crashed into everything in their path\" — rồi mới tới \"Spallanzani repeated the experiment\". Người ĐẦU TIÊN là Jurine ⇒ B. Bẫy: Spallanzani (A) cũng làm thí nghiệm này nhưng là người lặp lại; chữ \"first\" trong câu hỏi quyết định."
+      },
+      {
+       "id": "R23",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 19–23) and the list of people below. Match each statement with the correct person, A–F.\nHe invented the term that is now used for the bats' ability.",
+       "luaChon": [
+        "A. Lazzaro Spallanzani",
+        "B. Charles Jurine",
+        "C. Georges Cuvier",
+        "D. Hiram Maxim",
+        "E. Hamilton Hartridge",
+        "F. Donald Griffin"
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"Griffin later gave this ability the name by which it is still known: echolocation.\" — \"invented the term that is now used\" = \"gave this ability the name by which it is still known\" ⇒ F. Maxim (D) không được dùng — danh sách có 6 người cho 5 câu."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 24–26. Complete the summary below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.",
+     "doan": "READING PASSAGE 2\nSEEING WITH SOUND\nThe long search for the secret of how bats find their way in the dark\n\nA  On a summer evening, a single bat may catch several hundred insects in an hour. It does so in almost total darkness, at high speed, twisting between branches without ever touching one. How bats manage this was a mystery that took scientists about a hundred and fifty years to solve, and the story of the search shows how difficult it is to investigate a sense that human beings do not have.\nB  The first serious experiments were carried out in the 1790s by an Italian priest and scientist, Lazzaro Spallanzani. He had noticed that his pet owl became helpless when its candle went out, and flew into the walls, whereas bats in the same dark room flew perfectly. Curious, Spallanzani covered the eyes of some bats and, in later experiments, blinded them. They avoided obstacles as easily as before. He even released blinded bats outdoors and caught them again several days later: their stomachs were as full of insects as those of normal bats. Whatever was guiding the animals, it was not sight.\nC  A Swiss surgeon, Charles Jurine, read about this work and tried something different. He blocked the ears of his bats with wax, and found that they now crashed into everything in their path. Spallanzani repeated the experiment and got the same result. He was forced towards a conclusion that he himself found hard to accept: bats needed their ears in order to 'see'. Yet the room in which they flew seemed completely silent. What could they be listening to? Neither man could say, and their critics had an easy target. Georges Cuvier, the most respected zoologist in Europe, announced that bats simply felt their way, using a delicate sense of touch in their wings. He had not carried out a single experiment on the subject. All the same, his opinion was accepted, and the findings of Spallanzani and Jurine were forgotten for more than a century.\nD  The idea of sound returned for an unexpected reason. In 1912, after the passenger ship Titanic struck an iceberg and sank, the engineer Hiram Maxim suggested that ships could avoid such accidents by sending out sounds and listening for the echoes that came back from objects ahead. Bats, he added, probably did exactly this, using sounds too low for the human ear to detect. Maxim was right about the echoes and wrong about the pitch. In 1920, an English scientist, Hamilton Hartridge, proposed the opposite: that the sounds were too high for us to hear. Neither man could prove his case, however, because no instrument existed that was able to pick up such sounds.\nE  The proof came in 1938. Donald Griffin, a student at Harvard University, learned that a physics professor there, G. W. Pierce, had built a machine which turned very high sounds into sounds that people could hear. Griffin carried a cage of bats to Pierce's laboratory, and the loudspeaker filled the room with noise. Working with another student, Robert Galambos, he then showed that a bat whose mouth was covered was just as helpless as one whose ears were blocked. The animals were producing the sounds themselves and steering by the echoes. Griffin later gave this ability the name by which it is still known: echolocation. Not everyone was ready for the news. When the two young men first described their results at a scientific meeting, one well-known scientist was so unwilling to believe them that he took Galambos by the shoulders and shook him.\nF  We now know a good deal about how the system works. A hunting bat sends out short bursts of sound at frequencies far above the limit of human hearing. While it is searching, it produces about ten calls a second. Once it has detected an insect, the rate climbs steeply, and in the final moment before the catch there may be 200 calls a second. From the time that each echo takes to return, the bat judges the distance of its prey; from small changes in the pitch of the echo, it can tell how fast the insect is moving. The calls are extremely loud, and a bat would deafen itself if it heard them at full strength. To prevent this, it tightens a tiny muscle in its ear at the instant of each call, and relaxes it again in time to hear the echo.\nG  The insects are not helpless, however. Many moths have developed simple ears that are sensitive to exactly the frequencies that bats use. When such a moth hears a bat approaching, it turns and flies away; when the bat is very close, the moth folds its wings and drops towards the ground. Some tiger moths go further and produce rapid clicks of their own, which appear to confuse the bat as it attacks. Human beings have recently begun to learn from this contest. Engineers have used the same principle to design walking sticks for blind people, which send out high-pitched sounds and warn the user when an echo returns from an object ahead.\n\n────────\nHOW A BAT HUNTS\nCâu 24–26. Complete the summary below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nWhen a bat is looking for food, it makes roughly ten calls every second, but just before it catches an insect this figure may reach (24) ______. The bat works out the (25) ______ of the insect from the length of time that passes before an echo comes back. Because its calls are so loud, the bat protects itself by using a small (26) ______ in its ear whenever it calls.",
+     "cau": [
+      {
+       "id": "R24",
+       "kieu": "dien",
+       "dapAn": [
+        "200"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nHow a bat hunts — When a bat is looking for food, it makes roughly ten calls every second, but just before it catches an insect this figure may reach ___. The bat works out the (25) … of the insect from the length of time that passes before an echo comes back. Because its calls are so loud, the bat protects itself by using a small (26) … in its ear whenever it calls.",
+       "giaiThich": "Tóm tắt: lúc tìm mồi khoảng mười tiếng mỗi giây, ngay trước khi bắt con số này lên tới… Bài: \"in the final moment before the catch there may be 200 calls a second\" ⇒ 200. Số \"ten\" đã in sẵn trong tóm tắt."
+      },
+      {
+       "id": "R25",
+       "kieu": "dien",
+       "dapAn": [
+        "distance"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nHow a bat hunts — When a bat is looking for food, it makes roughly ten calls every second, but just before it catches an insect this figure may reach (24) …. The bat works out the ___ of the insect from the length of time that passes before an echo comes back. Because its calls are so loud, the bat protects itself by using a small (26) … in its ear whenever it calls.",
+       "giaiThich": "\"From the time that each echo takes to return, the bat judges the distance of its prey\" — \"works out\" = \"judges\"; \"the length of time that passes before an echo comes back\" = \"the time that each echo takes to return\"; \"the insect\" = \"its prey\" ⇒ distance. Bẫy: TỐC ĐỘ con mồi (\"how fast\") được suy từ cao độ của tiếng vang, không phải từ thời gian."
+      },
+      {
+       "id": "R26",
+       "kieu": "dien",
+       "dapAn": [
+        "muscle"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD AND/OR A NUMBER from the passage for each answer.\nHow a bat hunts — When a bat is looking for food, it makes roughly ten calls every second, but just before it catches an insect this figure may reach (24) …. The bat works out the (25) … of the insect from the length of time that passes before an echo comes back. Because its calls are so loud, the bat protects itself by using a small ___ in its ear whenever it calls.",
+       "giaiThich": "\"it tightens a tiny muscle in its ear at the instant of each call\" — \"small\" = \"tiny\"; \"whenever it calls\" = \"at the instant of each call\" ⇒ muscle. Cần danh từ số ít sau \"a small\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 27–32. Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+     "doan": "READING PASSAGE 3\nWORDS AND WORLDS\nDoes the language we speak decide how we think?\n\nFew ideas about language are as attractive as the belief that people who speak differently must also think differently. It appears in magazine articles about the 'untranslatable' words of other cultures, and in the frequently repeated claim that the Inuit peoples of the Arctic have dozens, or even hundreds, of words for snow. Linguists have been pointing out for decades that this claim is a wild exaggeration. It survives, I suspect, not because anyone has checked it but because it tells us something we would like to be true: that every language is a separate world.\nThe modern form of the idea is usually traced to Benjamin Lee Whorf, an American who earned his living as an inspector for a fire insurance company and studied languages in his spare time. In the 1930s, Whorf examined Hopi, a language spoken in Arizona, and announced that it contained no words or grammatical forms that referred to time as speakers of English understand it. From this he drew a dramatic conclusion. A Hopi speaker, he argued, did not simply talk about time in a different way but experienced it differently. On this view, a language is a kind of prison: we are able to think only those thoughts for which our mother tongue provides the means.\nIt was an exciting theory, and it was wrong. Whorf's knowledge of Hopi came largely from one speaker, who was living in New York. When the linguist Ekkehart Malotki published a detailed study of the language in 1983, he filled hundreds of pages with Hopi expressions for days, seasons, yesterday and tomorrow. More generally, the strong form of the theory fails a simple test. If we could not think anything for which our language lacked a word, we could never learn anything new, and translation would be impossible. Nor would anyone have had the common experience of knowing exactly what they mean and being unable to find the word for it. By the 1970s, most linguists regarded the whole subject as an embarrassment and preferred not to discuss it.\nIn my view, that reaction went too far. To say that language is not a prison is not to say that it has no influence at all. From the 1990s onwards, a new generation of researchers began to look for smaller effects, and to test them in experiments instead of simply drawing conclusions from grammar books, as Whorf had done. What they have found is far more modest than Whorf's vision but, unlike his, it rests on evidence.\nConsider space. Speakers of English usually describe the position of things in relation to their own bodies: the cup is to the left of the plate. Speakers of Guugu Yimithirr, an Aboriginal language of northern Australia, use the points of the compass instead. The cup is to the west of the plate, and they will warn you about an ant on your south leg. In order to speak the language at all, they have to know at every moment where north is, whether they are indoors, in the dark or in an unfamiliar place. Tests show that they do know, with an accuracy that outsiders find hard to believe. Nobody suggests that speakers of English are incapable of learning the compass points, or that speakers of Guugu Yimithirr are born with a special gift. The difference is one of habit. A language that requires you to pay attention to something thousands of times a day makes you very good at noticing it.\nColour provides a second example. Russian has no single word for blue. It treats light blue and dark blue as separate basic colours, as different from each other as green and blue are for a speaker of English. In an experiment published in 2007, volunteers were asked to tell similar shades of blue apart as quickly as they could. The Russian speakers were faster when the two shades fell on opposite sides of their light–dark boundary than when both belonged to the same category; the English speakers showed no such difference. Interestingly, the Russians' advantage disappeared when they had to repeat a string of numbers silently during the task, which kept the language areas of the mind busy. The effect is real, then, but it should be kept in proportion. It amounts to a fraction of a second, and English speakers can see both blues perfectly well.\nWhat should we conclude? The linguist Roman Jakobson offered what still seems to me the best summary: languages differ less in what they allow their speakers to say than in what they oblige them to say. An English speaker who mentions a neighbour does not have to reveal whether the neighbour is a man or a woman. A speaker of French or German has no choice, because the word itself must be either masculine or feminine. Every language pushes the attention of its speakers towards certain details and lets others pass unnoticed. A language, in other words, is not a prison but a lens. It does not prevent us from seeing anything, but it does encourage us to look in a particular direction.\nThis modest conclusion will disappoint those who hoped for separate worlds. It ought to please everybody else. If Whorf had been right, speakers of different languages could never fully understand one another, and learning a foreign language would be almost pointless. Because he was wrong, the opposite is true. Another language cannot give us a new mind, but it can show us what our own language has trained us to ignore. That seems to me a good enough reason to learn one.",
+     "cau": [
+      {
+       "id": "R27",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe story about Inuit words for snow remains popular because people find it appealing.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Tác giả: lời đồn ấy \"survives, I suspect, not because anyone has checked it but because it tells us something we would like to be true\" — tồn tại vì nó nói điều ta MUỐN tin = người ta thấy nó hấp dẫn ⇒ YES. \"I suspect\" cho biết đây là quan điểm của tác giả — đúng thứ dạng YNNG hỏi."
+      },
+      {
+       "id": "R28",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe study of languages was Whorf's main occupation.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Whorf \"earned his living as an inspector for a fire insurance company and studied languages in his spare time\" — nghề chính là thanh tra bảo hiểm, ngôn ngữ chỉ là việc lúc rảnh ⇒ trái với \"main occupation\" ⇒ NO."
+      },
+      {
+       "id": "R29",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nWhorf's ideas about Hopi were influenced by his work in insurance.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài có nhắc nghề bảo hiểm của Whorf VÀ ý tưởng của ông về tiếng Hopi, nhưng KHÔNG nói hai thứ ảnh hưởng tới nhau ⇒ NOT GIVEN. Bẫy \"hai mẩu thông tin có thật, mối liên hệ thì không\" — khuôn NOT GIVEN khó nhất ở band 6."
+      },
+      {
+       "id": "R30",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nMalotki's research confirmed what Whorf had said about the Hopi language.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Whorf nói tiếng Hopi không có từ chỉ thời gian; Malotki \"filled hundreds of pages with Hopi expressions for days, seasons, yesterday and tomorrow\" — tức BÁC BỎ, không xác nhận ⇒ NO. Tác giả còn nói thẳng: \"it was wrong\"."
+      },
+      {
+       "id": "R31",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nResearchers since the 1990s have used a more reliable method than Whorf did.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Thế hệ mới \"test them in experiments instead of simply drawing conclusions from grammar books, as Whorf had done\" và kết quả của họ \"unlike his, it rests on evidence\" — tác giả coi cách làm của họ đáng tin hơn ⇒ YES. \"a more reliable method\" là ý tổng hợp từ hai mệnh đề, không có nguyên chữ trong bài."
+      },
+      {
+       "id": "R32",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nSpeakers of Guugu Yimithirr find European languages difficult to learn.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài nói người nói tiếng ANH không phải là không học được phương hướng la bàn, và người Guugu Yimithirr không có \"năng khiếu bẩm sinh\" — nhưng KHÔNG hề bàn chuyện họ học ngôn ngữ châu Âu khó hay dễ ⇒ NOT GIVEN."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 33–36. Choose the correct letter, A, B, C or D.",
+     "doan": "READING PASSAGE 3\nWORDS AND WORLDS\nDoes the language we speak decide how we think?\n\nFew ideas about language are as attractive as the belief that people who speak differently must also think differently. It appears in magazine articles about the 'untranslatable' words of other cultures, and in the frequently repeated claim that the Inuit peoples of the Arctic have dozens, or even hundreds, of words for snow. Linguists have been pointing out for decades that this claim is a wild exaggeration. It survives, I suspect, not because anyone has checked it but because it tells us something we would like to be true: that every language is a separate world.\nThe modern form of the idea is usually traced to Benjamin Lee Whorf, an American who earned his living as an inspector for a fire insurance company and studied languages in his spare time. In the 1930s, Whorf examined Hopi, a language spoken in Arizona, and announced that it contained no words or grammatical forms that referred to time as speakers of English understand it. From this he drew a dramatic conclusion. A Hopi speaker, he argued, did not simply talk about time in a different way but experienced it differently. On this view, a language is a kind of prison: we are able to think only those thoughts for which our mother tongue provides the means.\nIt was an exciting theory, and it was wrong. Whorf's knowledge of Hopi came largely from one speaker, who was living in New York. When the linguist Ekkehart Malotki published a detailed study of the language in 1983, he filled hundreds of pages with Hopi expressions for days, seasons, yesterday and tomorrow. More generally, the strong form of the theory fails a simple test. If we could not think anything for which our language lacked a word, we could never learn anything new, and translation would be impossible. Nor would anyone have had the common experience of knowing exactly what they mean and being unable to find the word for it. By the 1970s, most linguists regarded the whole subject as an embarrassment and preferred not to discuss it.\nIn my view, that reaction went too far. To say that language is not a prison is not to say that it has no influence at all. From the 1990s onwards, a new generation of researchers began to look for smaller effects, and to test them in experiments instead of simply drawing conclusions from grammar books, as Whorf had done. What they have found is far more modest than Whorf's vision but, unlike his, it rests on evidence.\nConsider space. Speakers of English usually describe the position of things in relation to their own bodies: the cup is to the left of the plate. Speakers of Guugu Yimithirr, an Aboriginal language of northern Australia, use the points of the compass instead. The cup is to the west of the plate, and they will warn you about an ant on your south leg. In order to speak the language at all, they have to know at every moment where north is, whether they are indoors, in the dark or in an unfamiliar place. Tests show that they do know, with an accuracy that outsiders find hard to believe. Nobody suggests that speakers of English are incapable of learning the compass points, or that speakers of Guugu Yimithirr are born with a special gift. The difference is one of habit. A language that requires you to pay attention to something thousands of times a day makes you very good at noticing it.\nColour provides a second example. Russian has no single word for blue. It treats light blue and dark blue as separate basic colours, as different from each other as green and blue are for a speaker of English. In an experiment published in 2007, volunteers were asked to tell similar shades of blue apart as quickly as they could. The Russian speakers were faster when the two shades fell on opposite sides of their light–dark boundary than when both belonged to the same category; the English speakers showed no such difference. Interestingly, the Russians' advantage disappeared when they had to repeat a string of numbers silently during the task, which kept the language areas of the mind busy. The effect is real, then, but it should be kept in proportion. It amounts to a fraction of a second, and English speakers can see both blues perfectly well.\nWhat should we conclude? The linguist Roman Jakobson offered what still seems to me the best summary: languages differ less in what they allow their speakers to say than in what they oblige them to say. An English speaker who mentions a neighbour does not have to reveal whether the neighbour is a man or a woman. A speaker of French or German has no choice, because the word itself must be either masculine or feminine. Every language pushes the attention of its speakers towards certain details and lets others pass unnoticed. A language, in other words, is not a prison but a lens. It does not prevent us from seeing anything, but it does encourage us to look in a particular direction.\nThis modest conclusion will disappoint those who hoped for separate worlds. It ought to please everybody else. If Whorf had been right, speakers of different languages could never fully understand one another, and learning a foreign language would be almost pointless. Because he was wrong, the opposite is true. Another language cannot give us a new mind, but it can show us what our own language has trained us to ignore. That seems to me a good enough reason to learn one.",
+     "cau": [
+      {
+       "id": "R33",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nThe writer mentions the experience of being unable to find the right word in order to show that",
+       "luaChon": [
+        "translation between two languages is never exact.",
+        "a thought can exist without the words to express it.",
+        "most people know fewer words than they believe.",
+        "new ideas are hard to learn in a foreign language."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Lập luận đoạn 3: nếu không thể nghĩ điều ngôn ngữ thiếu từ thì… \"Nor would anyone have had the common experience of knowing exactly what they mean and being unable to find the word for it.\" Biết rõ mình muốn nói gì (CÓ ý nghĩ) mà chưa có từ ⇒ ý nghĩ tồn tại không cần từ ⇒ B. A: bài nói dịch sẽ \"impossible\" NẾU thuyết đúng — tức thực tế dịch được. C, D không được nhắc."
+      },
+      {
+       "id": "R34",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat point does the writer make about speakers of Guugu Yimithirr?",
+       "luaChon": [
+        "They are born with a sense of direction that other people lack.",
+        "They have no way of understanding the idea of left and right.",
+        "They become confused about direction when they are inside buildings.",
+        "Their skill is the result of the constant practice that their language demands."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"The difference is one of habit. A language that requires you to pay attention to something thousands of times a day makes you very good at noticing it.\" ⇒ D (kỹ năng đến từ luyện tập liên tục mà ngôn ngữ đòi hỏi). A bị bác thẳng (\"Nobody suggests… born with a special gift\"); C trái bài (họ biết hướng bắc \"whether they are indoors, in the dark…\"); B không có trong bài."
+      },
+      {
+       "id": "R35",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat does the writer say about the colour experiment of 2007?",
+       "luaChon": [
+        "The Russian speakers' advantage depended on their being free to use language in their heads.",
+        "The English speakers were unable to see any difference between light and dark blue.",
+        "The Russian speakers were quicker than the English speakers in every part of the test.",
+        "The size of the effect was greater than the researchers had expected."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"the Russians' advantage disappeared when they had to repeat a string of numbers silently during the task, which kept the language areas of the mind busy\" — khi phần ngôn ngữ của trí óc bận, lợi thế mất ⇒ lợi thế phụ thuộc vào việc được dùng ngôn ngữ trong đầu ⇒ A. B trái bài (\"English speakers can see both blues perfectly well\"); C: bài so người Nga với CHÍNH HỌ (khác nhóm màu / cùng nhóm màu), không nói họ nhanh hơn người Anh ở mọi phần; D không được nhắc — hiệu ứng chỉ \"a fraction of a second\"."
+      },
+      {
+       "id": "R36",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat is the writer's conclusion in the final paragraph?",
+       "luaChon": [
+        "Whorf's central claim deserves more respect than it receives today.",
+        "People who speak different languages can never completely understand each other.",
+        "Learning a foreign language makes us aware of things that our own language leads us to overlook.",
+        "Studying another language completely changes the way a person thinks."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn cuối: \"Another language cannot give us a new mind, but it can show us what our own language has trained us to ignore.\" — \"makes us aware of things… our own language leads us to overlook\" ⇒ C. D bị phủ định ở vế đầu (\"cannot give us a new mind\"); B là hệ quả NẾU Whorf đúng — mà ông sai (\"the opposite is true\"); A trái lập trường cả bài."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 37–40. Complete each sentence with the correct ending, A–F, below.",
+     "doan": "READING PASSAGE 3\nWORDS AND WORLDS\nDoes the language we speak decide how we think?\n\nFew ideas about language are as attractive as the belief that people who speak differently must also think differently. It appears in magazine articles about the 'untranslatable' words of other cultures, and in the frequently repeated claim that the Inuit peoples of the Arctic have dozens, or even hundreds, of words for snow. Linguists have been pointing out for decades that this claim is a wild exaggeration. It survives, I suspect, not because anyone has checked it but because it tells us something we would like to be true: that every language is a separate world.\nThe modern form of the idea is usually traced to Benjamin Lee Whorf, an American who earned his living as an inspector for a fire insurance company and studied languages in his spare time. In the 1930s, Whorf examined Hopi, a language spoken in Arizona, and announced that it contained no words or grammatical forms that referred to time as speakers of English understand it. From this he drew a dramatic conclusion. A Hopi speaker, he argued, did not simply talk about time in a different way but experienced it differently. On this view, a language is a kind of prison: we are able to think only those thoughts for which our mother tongue provides the means.\nIt was an exciting theory, and it was wrong. Whorf's knowledge of Hopi came largely from one speaker, who was living in New York. When the linguist Ekkehart Malotki published a detailed study of the language in 1983, he filled hundreds of pages with Hopi expressions for days, seasons, yesterday and tomorrow. More generally, the strong form of the theory fails a simple test. If we could not think anything for which our language lacked a word, we could never learn anything new, and translation would be impossible. Nor would anyone have had the common experience of knowing exactly what they mean and being unable to find the word for it. By the 1970s, most linguists regarded the whole subject as an embarrassment and preferred not to discuss it.\nIn my view, that reaction went too far. To say that language is not a prison is not to say that it has no influence at all. From the 1990s onwards, a new generation of researchers began to look for smaller effects, and to test them in experiments instead of simply drawing conclusions from grammar books, as Whorf had done. What they have found is far more modest than Whorf's vision but, unlike his, it rests on evidence.\nConsider space. Speakers of English usually describe the position of things in relation to their own bodies: the cup is to the left of the plate. Speakers of Guugu Yimithirr, an Aboriginal language of northern Australia, use the points of the compass instead. The cup is to the west of the plate, and they will warn you about an ant on your south leg. In order to speak the language at all, they have to know at every moment where north is, whether they are indoors, in the dark or in an unfamiliar place. Tests show that they do know, with an accuracy that outsiders find hard to believe. Nobody suggests that speakers of English are incapable of learning the compass points, or that speakers of Guugu Yimithirr are born with a special gift. The difference is one of habit. A language that requires you to pay attention to something thousands of times a day makes you very good at noticing it.\nColour provides a second example. Russian has no single word for blue. It treats light blue and dark blue as separate basic colours, as different from each other as green and blue are for a speaker of English. In an experiment published in 2007, volunteers were asked to tell similar shades of blue apart as quickly as they could. The Russian speakers were faster when the two shades fell on opposite sides of their light–dark boundary than when both belonged to the same category; the English speakers showed no such difference. Interestingly, the Russians' advantage disappeared when they had to repeat a string of numbers silently during the task, which kept the language areas of the mind busy. The effect is real, then, but it should be kept in proportion. It amounts to a fraction of a second, and English speakers can see both blues perfectly well.\nWhat should we conclude? The linguist Roman Jakobson offered what still seems to me the best summary: languages differ less in what they allow their speakers to say than in what they oblige them to say. An English speaker who mentions a neighbour does not have to reveal whether the neighbour is a man or a woman. A speaker of French or German has no choice, because the word itself must be either masculine or feminine. Every language pushes the attention of its speakers towards certain details and lets others pass unnoticed. A language, in other words, is not a prison but a lens. It does not prevent us from seeing anything, but it does encourage us to look in a particular direction.\nThis modest conclusion will disappoint those who hoped for separate worlds. It ought to please everybody else. If Whorf had been right, speakers of different languages could never fully understand one another, and learning a foreign language would be almost pointless. Because he was wrong, the opposite is true. Another language cannot give us a new mind, but it can show us what our own language has trained us to ignore. That seems to me a good enough reason to learn one.",
+     "cau": [
+      {
+       "id": "R37",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nWhorf claimed that speakers of Hopi",
+       "luaChon": [
+        "A. are forced to give information that speakers of English may leave out.",
+        "B. usually explain where things are by referring to their own bodies.",
+        "C. had more words for time than speakers of English.",
+        "D. did not experience time in the same way as speakers of English.",
+        "E. divide into two what English treats as a single colour.",
+        "F. find it impossible to learn the points of the compass."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"A Hopi speaker, he argued, did not simply talk about time in a different way but experienced it differently.\" — \"claimed\" = \"argued\"; \"did not experience time in the same way\" = \"experienced it differently\" ⇒ D. Bẫy C (\"có NHIỀU từ chỉ thời gian hơn tiếng Anh\"): Whorf nói điều NGƯỢC lại — tiếng Hopi \"contained no words or grammatical forms that referred to time\"; người tìm ra hàng trăm trang từ chỉ thời gian là Malotki, không phải Whorf (và câu hỏi hỏi điều WHORF khẳng định)."
+      },
+      {
+       "id": "R38",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nSpeakers of English",
+       "luaChon": [
+        "A. are forced to give information that speakers of English may leave out.",
+        "B. usually explain where things are by referring to their own bodies.",
+        "C. had more words for time than speakers of English.",
+        "D. did not experience time in the same way as speakers of English.",
+        "E. divide into two what English treats as a single colour.",
+        "F. find it impossible to learn the points of the compass."
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"Speakers of English usually describe the position of things in relation to their own bodies\" — \"explain where things are\" = \"describe the position of things\"; \"by referring to\" = \"in relation to\" ⇒ B. Bẫy F: bài nói ĐIỀU NGƯỢC LẠI — không ai cho rằng người nói tiếng Anh không học được phương hướng la bàn."
+      },
+      {
+       "id": "R39",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nSpeakers of Russian",
+       "luaChon": [
+        "A. are forced to give information that speakers of English may leave out.",
+        "B. usually explain where things are by referring to their own bodies.",
+        "C. had more words for time than speakers of English.",
+        "D. did not experience time in the same way as speakers of English.",
+        "E. divide into two what English treats as a single colour.",
+        "F. find it impossible to learn the points of the compass."
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"Russian has no single word for blue. It treats light blue and dark blue as separate basic colours\" — một màu của tiếng Anh (blue) thành HAI màu cơ bản trong tiếng Nga ⇒ E. Đáp án là ý tổng hợp của hai câu liền nhau."
+      },
+      {
+       "id": "R40",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nSpeakers of French or German",
+       "luaChon": [
+        "A. are forced to give information that speakers of English may leave out.",
+        "B. usually explain where things are by referring to their own bodies.",
+        "C. had more words for time than speakers of English.",
+        "D. did not experience time in the same way as speakers of English.",
+        "E. divide into two what English treats as a single colour.",
+        "F. find it impossible to learn the points of the compass."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Người nói tiếng Anh \"does not have to reveal whether the neighbour is a man or a woman. A speaker of French or German has no choice\" — \"are forced to give information\" = \"has no choice\"; \"may leave out\" = \"does not have to reveal\" ⇒ A. Đây là ví dụ cho ý của Jakobson: ngôn ngữ khác nhau ở điều chúng BUỘC ta nói."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

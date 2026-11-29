@@ -6,7 +6,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { napDe } from './thi.js';
 import { napDeNoi } from './thiNoi.js';
-import { kiemDe, tatCaCau } from './thiThuan.js';
+import path from 'node:path';
+import { kiemDe, soDeIeltsApp, tatCaCau } from './thiThuan.js';
 import {
   chuHanDau, deNoiHskk, deNoiIelts, diemNhacLai, doKhopNhacLai, docChamHskk, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
   type NguonNoiIelts,
@@ -92,19 +93,32 @@ test('docChamHskk: đọc JSON có chữ thừa, kẹp điểm, hỏng ⇒ null'
   assert.equal(docChamHskk('xin lỗi'), null);
 });
 
-test('MỌI đề trong repo hợp lệ: đề viết (kiemDe) + đề nói (kiemDeNoi); IELTS đủ 5 bộ L+R / Writing / Speaking', () => {
+test('MỌI đề trong repo hợp lệ: đề viết (kiemDe) + đề nói (kiemDeNoi); IELTS đủ MỌI bộ đề web L+R / Writing / Speaking', async () => {
   const de = napDe();
   const noi = napDeNoi();
   for (const d of de.values()) assert.deepEqual(kiemDe(d), [], d.id);
   for (const d of noi.values()) assert.deepEqual(kiemDeNoi(d), [], d.id);
-  for (const so of [1, 2, 3, 4, 5]) {
+  // Nguồn sự thật = BO_DE của web (29/11/2026: trước đó app chỉ có 5/13 bộ vì danh sách chép tay). Đường dẫn ghép chuỗi
+  // để tsc của backend không kéo cây frontend vào.
+  const nguon = path.join(process.cwd(), 'frontend/src/app/language/[code]/ielts/thi-may/de/index.ts');
+  const { BO_DE } = (await import(nguon)) as { BO_DE: { id: string; so: number; ten: string }[] };
+  assert.ok(BO_DE.length >= 13, `web có ${BO_DE.length} bộ`);
+  const daCo = new Set<number>();
+  for (const b of BO_DE) {
+    const so = soDeIeltsApp(b);
+    assert.ok(!daCo.has(so), `soDeIeltsApp trùng ở ${b.id}`);
+    daCo.add(so);
     const lr = de.get(`ielts-de-${so}`);
-    assert.ok(lr, `ielts-de-${so}`);
+    assert.ok(lr, `ielts-de-${so} (${b.id}) — chạy: npx tsx scripts/ctlanguage-ielts-tu-web.mts`);
     assert.equal(tatCaCau(lr!).length, 80);
     assert.ok(lr!.phan.every((p) => p.band?.length), 'Listening/Reading có bảng quy band');
+    assert.equal(lr!.thuTu, b.so, `${lr!.id}: thứ tự theo web`);
+    assert.ok(lr!.ten.endsWith(b.ten), `${lr!.id}: tên theo web (${lr!.ten} ≠ …${b.ten})`);
     assert.equal(tatCaCau(de.get(`ielts-viet-de-${so}`)!).filter((x) => x.cau.kieu === 'viet').length, 2);
     assert.ok(noi.get(`ielts-noi-de-${so}`), `ielts-noi-de-${so}`);
   }
+  // Mã cũ (lịch sử thi trỏ vào) giữ nguyên.
+  assert.deepEqual([{ id: 'bo-01', so: 1 }, { id: 'bo-00', so: 0 }, { id: 'bo-06', so: 6 }, { id: 'bo-04', so: 4 }, { id: 'bo-07', so: 7 }].map(soDeIeltsApp), [1, 4, 5, 6, 8]);
   assert.ok([...noi.values()].some((d) => d.kyThi === 'HSKK'));
   for (const id of ['hsk4-de-1', 'hsk4-de-2', 'jlpt-n3-de-1', 'jlpt-n3-de-2']) assert.ok(de.get(id), id);
 });

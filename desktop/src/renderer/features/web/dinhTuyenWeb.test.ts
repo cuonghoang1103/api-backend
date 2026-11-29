@@ -239,6 +239,26 @@ describe('khopTuyenWeb', () => {
     expect(thuocCayWeb('/code-labs')).toBe(false);
   });
 
+  /* CT Language (29/11/2026): web dẫn vào `/language/en/ielts/thi-may/noi` ở 9 chỗ mà bảng thiếu tuyến ⇒ app hiện
+     "Không tìm thấy". Đối chiếu THẲNG với thư mục như Code Lab / CT Work: trang language mới mà quên thêm là đỏ ngay. */
+  it('CT Language: mọi page.tsx dưới frontend/src/app/language đều có tuyến, và ngược lại', () => {
+    const tuThuMuc = mauTuCayWeb('/language');
+    expect(tuThuMuc.length, 'không đọc được cây /language — bộ kiểm hỏng').toBeGreaterThan(40);
+    const trongBang = TUYEN_WEB.map((t) => t.mau).filter((m) => m === '/language' || m.startsWith('/language/')).sort();
+    expect(trongBang).toEqual(tuThuMuc);
+    // Cây `/ielts` (mục IELTS trên thanh bên) phải phủ đúng các trang dưới `/language/:code/ielts`.
+    const ielts = tuThuMuc.filter((m) => m.startsWith('/language/:code/ielts')).map((m) => m.replace('/language/:code', ''));
+    const biDanh = TUYEN_WEB.map((t) => t.mau).filter((m) => m === '/ielts' || m.startsWith('/ielts/'));
+    for (const m of ielts) expect(biDanh, `thiếu bí danh ${m}`).toContain(m);
+    // Tĩnh thắng động: trang chủ app không bị đọc thành mã ngôn ngữ "app".
+    expect(khopTuyenWeb('/language/app')?.tuyen.mau).toBe('/language/app');
+    expect(khopTuyenWeb('/language/app/pro')?.tuyen.mau).toBe('/language/app/pro');
+    const noi = khopTuyenWeb('/language/en/ielts/thi-may/noi');
+    expect(noi?.tuyen.mau).toBe('/language/:code/ielts/thi-may/noi');
+    expect(noi?.thamSo).toEqual({ code: 'en' });
+    expect(khopTuyenWeb('/ielts/thi-may/noi')?.thamSo).toEqual({ code: 'en' });
+  });
+
   it('CT Work: mọi page.tsx dưới frontend/src/app/work đều có tuyến, và ngược lại', () => {
     const tuThuMuc = mauTuCayWeb('/work');
     expect(tuThuMuc.length, 'không đọc được cây /work — bộ kiểm hỏng').toBeGreaterThan(10);
@@ -331,7 +351,10 @@ describe('khopTuyenWeb', () => {
     // 24/11/2026: +5 mục app CT Language trên web (hoc-tu-vung, podcast, podcast/:id, so-chuyen-nganh, so-chuyen-nganh/:ma).
     // 24/11/2026: +2 CT Work Học tập & Lịch cá nhân (/work/hoc-tap, /work/hoc-tap/mon/:id).
     // 24/11/2026: +2 Nhận xét học tập tuần (/language/:code/nhan-xet-tuan và /ielts/nhan-xet-tuan).
-    expect(thay.size).toBe(229);
+    // 28/11/2026: +1 1000 câu nền (/language/:code/cau-nen) — quên cập nhật số ở đây (bộ kiểm đỏ từ hôm đó).
+    // 29/11/2026: +13 CT Language — /language/:code/ielts/thi-may/noi + /ielts/thi-may/noi, 3 trang trò chơi
+    // (/language/:code/tro-choi, …/cau-chu, …/tai-thinh), 8 trang chủ app /language/app/** (mở trên trình duyệt).
+    expect(thay.size).toBe(243);
   });
 });
 

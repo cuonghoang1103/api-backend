@@ -11,6 +11,10 @@
  */
 import { prisma } from '../../config/database.js';
 import { BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
+import { layChuoiChung } from '../ctlanguage/chuoiChung.js';
+import { day as daySoTu } from '../ctlanguage/soTuDongBo.js';
+import { logger } from '../../utils/logger.js';
+import { tinhChuoi } from '../ctlanguage/chuoiChungThuan.js';
 
 export const CAC_CHANG = ['stage1', 'stage2', 'stage3', 'stage4'] as const;
 export const PHAN_CUA_CHANG = [
@@ -32,9 +36,13 @@ export const SACH = 'sach1';
  * Mọi khoá kiểu sách dùng chung bảng tiến độ này: IELTS Tập 1 (sach1), IELTS Tập 2 (sach2, 12/11/2026 —
  * khoá riêng `/language/en/ielts/tap-2`, id `t2dN-…`), IELTS Tập 3 (sach3, 18/11/2026 — `/ielts/tap-3`, id `t3dN-…`), IELTS Tập 4 (sach4, `/ielts/tap-4`, id `t4dN-…`), IELTS Tập 5 (sach5, 24/11/2026, `/ielts/tap-5`, id `t5dN-…`), tiếng Nhật Dekiru (dekiru1), JP (jp1), CH (ch1).
  * 1000 câu nền — dịch 2 chiều (caunen1, 28/11/2026, `/language/en/cau-nen`): bai cnN / cnN-<bước>, baitap cnN-kiem, kehoach the-N (thẻ ôn lặp nén).
+ * Luyện câu Dekiru Bài 1–10 (dekirucau1, 29/11/2026 — app iOS đồng bộ tiến độ câu nền tiếng Nhật; CÙNG khuôn caunen1 với
+ * N = số bài: bai cnN / cnN-<bước>, baitap cnN-kiem, kehoach the-N). Hợp đồng: docs/ctl-parity.md.
  * Cột `stage` là VARCHAR(12) ⇒ thêm khoá mới chỉ cần thêm chuỗi ở đây, không migration.
  */
-export const CAC_SACH = [SACH, 'sach2', 'sach3', 'sach4', 'sach5', 'giaotiep1', 'caunen1', 'dekiru1', 'jp1', 'ch1'] as const;
+export const CAC_SACH = [SACH, 'sach2', 'sach3', 'sach4', 'sach5', 'giaotiep1', 'caunen1', 'dekirucau1', 'dekiru1', 'jp1', 'ch1'] as const;
+/** Khoá câu nền (thẻ ôn lặp nén trong `kehoach the-N`). */
+const CAU_NEN_STAGES = new Set<string>(['caunen1', 'dekirucau1']);
 const laMaSach = (v: string): boolean => (CAC_SACH as readonly string[]).includes(v);
 export const PHAN_SACH = ['bai', 'baitap', 'kehoach'] as const;
 
@@ -175,10 +183,13 @@ export async function ghiTienDo(
     }
     const xong = m.xong !== false;
     const diem = m.diem == null ? null : Math.max(0, Math.min(100, Math.round(Number(m.diem))));
+    // Thẻ ôn câu nền nén một đơn vị/dòng: tiếng Nhật tới ~80 câu/bài × ~34 ký tự ⇒ cần hơn 2.000 (cắt cụt = hỏng thẻ cuối).
+    const tranGhiChu = kind === 'kehoach' && CAU_NEN_STAGES.has(stage) ? 6000 : 2000;
+    const ghiChu = m.ghiChu == null ? null : String(m.ghiChu).slice(0, tranGhiChu);
     await prisma.ieltsProgress.upsert({
       where: { uk_ielts_tien_do: { userId, stage, kind, muc } },
-      create: { userId, stage, kind, muc, xong, diem, ghiChu: m.ghiChu?.slice(0, 2000) ?? null },
-      update: { xong, diem, ghiChu: m.ghiChu?.slice(0, 2000) ?? null },
+      create: { userId, stage, kind, muc, xong, diem, ghiChu },
+      update: { xong, diem, ghiChu },
     });
     ghi += 1;
     // Học bài / làm bài tập = một ngày có học (chuỗi ngày + màn chào). Lưu kế hoạch thì không tính.
@@ -194,30 +205,38 @@ const luiNgay = (day: string, n: number) => { const d = new Date(`${day}T00:00:0
 export async function ghiNgayHoc(userId: number, stage: string) {
   if (!laMaSach(stage)) throw new BadRequestError(`Khoá không hợp lệ: ${stage}`);
   const day = ngayVN();
-  await prisma.hocNgay.upsert({
+  const r = await prisma.hocNgay.upsert({
     where: { uk_hoc_ngay: { userId, stage, day } },
     create: { userId, stage, day },
     update: { soViec: { increment: 1 } },
+    select: { soViec: true },
   });
+  // Lần ĐẦU trong ngày của khoá này ⇒ ghi thêm bản ghi `ngay` vào sổ tay đồng bộ (29/11/2026): bản app iOS đang có
+  // (chỉ đếm ngày của sổ tay) thấy ngay ngày học trên web mà không cần phát hành app. Hỏng thì bỏ qua — chuỗi chung
+  // (`/ctlanguage/chuoi`) đã đọc `hoc_ngay` rồi.
+  if (r.soViec === 1) {
+    await daySoTu(userId, [{ loai: 'ngay', khoa: day, capNhat: new Date().toISOString() }])
+      .catch((e) => logger.warn('[ielts] ghi ngày học vào sổ tay lỗi — bỏ qua', { error: (e as Error)?.message }));
+  }
   return { day };
 }
 
-/** Chuỗi ngày học liên tiếp của một khoá (hôm nay chưa học thì đếm tới hôm qua) + 14 ngày gần nhất. */
+/**
+ * Chuỗi ngày học — từ 29/11/2026 cấp đầu là CHUỖI CHUNG mọi nguồn (web · desktop · iOS: sách học, câu nền, sổ tay app,
+ * thẻ ôn, thi…, xem `ctlanguage/chuoiChungThuan.ts`), để đổi thiết bị không thấy chuỗi đứt. Chuỗi riêng của khoá vẫn
+ * có trong `khoa` (cùng khuôn). Bản desktop cũ đọc cấp đầu ⇒ tự có chuỗi chung, không cần phát hành lại.
+ */
 export async function layChuoi(userId: number, stage: string) {
   if (!laMaSach(stage)) throw new BadRequestError(`Khoá không hợp lệ: ${stage}`);
   const homNay = ngayVN();
-  const ds = await prisma.hocNgay.findMany({ where: { userId, stage, day: { gte: luiNgay(homNay, 400) } }, select: { day: true, soViec: true } });
-  const co = new Map(ds.map((d) => [d.day, d.soViec]));
-  let d = co.has(homNay) ? homNay : luiNgay(homNay, 1);
-  let chuoi = 0;
-  while (co.has(d)) { chuoi++; d = luiNgay(d, 1); }
-  // Chuỗi dài nhất (để khen "kỷ lục mới").
-  const sx = [...co.keys()].sort();
-  let dai = 0, cur = 0, truoc = '';
-  for (const x of sx) { cur = truoc && luiNgay(x, 1) === truoc ? cur + 1 : 1; dai = Math.max(dai, cur); truoc = x; }
+  const [chung, ds] = await Promise.all([
+    layChuoiChung(userId),
+    prisma.hocNgay.findMany({ where: { userId, stage, day: { gte: luiNgay(homNay, 400) } }, select: { day: true, soViec: true } }),
+  ]);
+  const rieng = tinhChuoi(ds.map((d) => ({ day: d.day, nguon: 'khoa' as const, viec: d.soViec })), homNay);
   return {
-    homNay, chuoi, kyLuc: dai, tongNgay: co.size, daHocHomNay: co.has(homNay),
-    ngay: Array.from({ length: 14 }, (_, i) => { const x = luiNgay(homNay, 13 - i); return { day: x, viec: co.get(x) ?? 0 }; }),
+    ...chung,
+    khoa: { stage, chuoi: rieng.chuoi, kyLuc: rieng.kyLuc, tongNgay: rieng.tongNgay, daHocHomNay: rieng.daHocHomNay },
   };
 }
 

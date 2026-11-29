@@ -1,0 +1,171 @@
+{
+ "id": "ielts-noi-de-13",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS-NOI",
+ "ten": "IELTS Speaking · Đề 12",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 8.0). Part 1: mirrors · patience · Part 2: a conversation with a stranger that you still remember · Part 3: talking to strangers, trust in society",
+ "phut": 14,
+ "diemDat": 60,
+ "diemToiDa": 90,
+ "nguon": "noi-de12",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Part 1 · Introduction & interview",
+   "moTa": "Câu hỏi ngắn về bản thân, 4–5 phút",
+   "giayToiDa": 300
+  },
+  {
+   "id": "p2",
+   "ten": "Part 2 · Long turn",
+   "moTa": "Thẻ đề: 1 phút chuẩn bị, nói 1–2 phút",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p3",
+   "ten": "Part 3 · Discussion",
+   "moTa": "Thảo luận sâu hơn về chủ đề Part 2, 4–5 phút",
+   "giayToiDa": 300
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "Good afternoon. My name is CuongMini, and I will be your examiner today. Can you tell me your full name, please?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Thank you. Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about mirrors. How much time do you spend in front of a mirror on a typical day?",
+   "hoi": "How much time do you spend in front of a mirror on a typical day?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Have you ever chosen a mirror for your home, or would you know how to choose one?",
+   "hoi": "Have you ever chosen a mirror for your home, or would you know how to choose one?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Why do you think some people dislike seeing themselves in mirrors or in photos?",
+   "hoi": "Why do you think some people dislike seeing themselves in mirrors or in photos?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Now let's talk about patience. In what situations do you find it hardest to stay patient?",
+   "hoi": "In what situations do you find it hardest to stay patient?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Were you more patient or less patient when you were a child?",
+   "hoi": "Were you more patient or less patient when you were a child?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you think technology has made people less patient than they used to be?",
+   "hoi": "Do you think technology has made people less patient than they used to be?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "giayChuanBi": 60,
+   "giayNoi": 0,
+   "the": {
+    "de": "Describe a conversation you had with a stranger that you still remember.",
+    "goiY": [
+     "where and when the conversation took place",
+     "who the person was",
+     "what the two of you talked about",
+     "and explain why this conversation has stayed in your memory."
+    ]
+   },
+   "loi": "Thank you. Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic. Describe a conversation you had with a stranger that you still remember."
+  },
+  {
+   "phan": "p2",
+   "kieu": "noiDai",
+   "giayNoi": 120,
+   "hoi": "Describe a conversation you had with a stranger that you still remember. You should say: — where and when the conversation took place — who the person was — what the two of you talked about and explain why this conversation has stayed in your memory.",
+   "the": {
+    "de": "Describe a conversation you had with a stranger that you still remember.",
+    "goiY": [
+     "where and when the conversation took place",
+     "who the person was",
+     "what the two of you talked about",
+     "and explain why this conversation has stayed in your memory."
+    ]
+   },
+   "loi": "All right? Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up. Can you start speaking now, please?"
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Thank you. Did you ever see that person again?",
+   "hoi": "Did you ever see that person again?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Do you often start conversations with people you don't know?",
+   "hoi": "Do you often start conversations with people you don't know?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "We've been talking about the topic on your card, and I'd like to discuss with you one or two more general questions related to this. Let's consider first of all talking to strangers. In your country, in what situations do people usually talk to strangers?",
+   "hoi": "In your country, in what situations do people usually talk to strangers?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Why do some people find it much easier than others to start a conversation with someone they don't know?",
+   "hoi": "Why do some people find it much easier than others to start a conversation with someone they don't know?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "To what extent has technology changed the way strangers interact in public places?",
+   "hoi": "To what extent has technology changed the way strangers interact in public places?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Let's move on to trust in society. What would happen if people stopped trusting strangers altogether?",
+   "hoi": "What would happen if people stopped trusting strangers altogether?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Do you think people will become more willing or less willing to trust strangers in the future?",
+   "hoi": "Do you think people will become more willing or less willing to trust strangers in the future?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "Thank you very much. That is the end of the speaking test."
+  }
+ ],
+ "thuTu": 12
+}

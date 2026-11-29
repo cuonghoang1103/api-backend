@@ -1,0 +1,1846 @@
+{
+ "id": "ielts-de-11",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS",
+ "ten": "IELTS Academic · Đề 10",
+ "thuTu": 10,
+ "moTa": "Listening + Reading đủ 80 câu, band 7.5. Nghe: Renting a self-storage unit (US + AU) · Briefing for heritage weekend volunteers (Irish speaker)… Đọc: Reading the planet from the outside (what earthquakes reveal about the Earth's interior)…",
+ "diemDat": 46,
+ "xepHang": true,
+ "phan": [
+  {
+   "id": "nghe",
+   "ten": "Listening",
+   "kyNang": "nghe",
+   "phut": 30,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     32,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     26,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     18,
+     5.5
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Part 1 — Câu 1–10. Priya (giọng Úc) sắp ra nước ngoài làm việc, gọi công ty cho thuê kho tự quản Lockwood Self Storage; nhân viên Marcus nói giọng Mỹ, nói nhanh và dùng nhiều cách nói đời thường (\"scratch the bike\" = bỏ chiếc xe đạp khỏi danh sách, \"paying for air\" = trả tiền cho chỗ trống, \"what's the damage?\" = hết bao nhiêu tiền). Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "LOCKWOOD SELF STORAGE — QUOTATION\nCâu 1–6. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCustomer: Priya (1) ______\nItems: contents of a one-bedroom flat and a (2) ______\nMove-in date: Saturday (3) ______ August\nLength of stay: (4) ______ months\nRecommended unit: (5) ______ square feet\nMonthly charge after discount: £(6) ______\n\nLOCKWOOD SELF STORAGE — CONDITIONS\nCâu 7–10. Complete the table below. Write ONE WORD ONLY for each answer.\n: Access · Details: 6 a.m.–11 p.m. every day; customers get in using their own (7) ______\n: Insurance · Details: compulsory; the customer's own policy is accepted if a (8) ______ is shown\n: Items not allowed · Details: food, plants and (9) ______\n: Free of charge · Details: trolleys (at all times); a (10) ______ on the moving-in day (new customers only)",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 1. You will hear a woman telephoning a self-storage company to ask about renting a unit. First, you have some time to look at questions 1 to 10."
+      },
+      {
+       "g": "us-nam",
+       "t": "Lockwood Self Storage, Marcus speaking. What can I do for you?"
+      },
+      {
+       "g": "au-nu",
+       "t": "Hi Marcus. I'm heading overseas for work later this year and I need somewhere to leave pretty much everything I own. I've never rented storage before, so you'll have to walk me through it."
+      },
+      {
+       "g": "us-nam",
+       "t": "No problem at all, that's most of our customers. Let me open a quote. Can I grab your name?"
+      },
+      {
+       "g": "au-nu",
+       "t": "Priya Tindall. That's T, I, N, D, A, double L."
+      },
+      {
+       "g": "us-nam",
+       "t": "T, I, N, D, A, L, L. Got it. And what are we storing, Priya? Just give me a rough idea."
+      },
+      {
+       "g": "au-nu",
+       "t": "It's the contents of a one-bedroom flat, basically. A bed, a sofa, a desk, maybe twenty-five boxes. I was going to put my bike in as well, but my brother's offered to look after that, so scratch the bike. What he can't take is my kayak. It's four metres long and it lives in the hallway at the moment."
+      },
+      {
+       "g": "us-nam",
+       "t": "A kayak. Okay, that changes things a little, because of the length. I'll come back to that. When do you need to move in?"
+      },
+      {
+       "g": "au-nu",
+       "t": "My lease ends on Monday the thirty-first of August, so I was thinking the day before, the thirtieth."
+      },
+      {
+       "g": "us-nam",
+       "t": "The thirtieth's a Sunday, and the office is closed Sundays. You can get into a unit you already have, but we can't sign anyone up. Could you do the Saturday?"
+      },
+      {
+       "g": "au-nu",
+       "t": "The twenty-ninth? Yeah, that'd work. Actually it's better, it gives me a day to clean the flat. Put down the twenty-ninth."
+      },
+      {
+       "g": "us-nam",
+       "t": "Saturday the twenty-ninth of August. And how long for?"
+      },
+      {
+       "g": "au-nu",
+       "t": "Well, the job's a twelve-month contract. But I'm planning to travel for a couple of months when it finishes, so I wouldn't be back for the stuff until, what, fourteen months from now."
+      },
+      {
+       "g": "us-nam",
+       "t": "So I'll put fourteen rather than twelve. That actually helps you on price, I'll explain in a second. Now, size. For a one-bedroom flat we'd normally say fifty square feet, and honestly your furniture would fit in that. The trouble is the kayak. Our fifty-foot units are only three metres deep, so it wouldn't go in, not even on the diagonal. The next size up is seventy-five, and those are four and a half metres deep."
+      },
+      {
+       "g": "au-nu",
+       "t": "What about going bigger still, to be safe? A hundred?"
+      },
+      {
+       "g": "us-nam",
+       "t": "You could, but you'd be paying for air. Seventy-five is what I'd recommend."
+      },
+      {
+       "g": "au-nu",
+       "t": "Seventy-five it is. So what's the damage?"
+      },
+      {
+       "g": "us-nam",
+       "t": "The standard rate on a seventy-five is a hundred and twenty pounds a month. If you book online you get ten per cent off, so that's a hundred and eight. But that's for short stays. Anyone who commits to twelve months or more gets twenty per cent off instead, for the whole stay, which brings it down to ninety-six pounds a month."
+      },
+      {
+       "g": "au-nu",
+       "t": "Ninety-six. And the two discounts don't add together, I suppose."
+      },
+      {
+       "g": "us-nam",
+       "t": "Afraid not. It's one or the other."
+      },
+      {
+       "g": "au-nu",
+       "t": "Worth asking. Okay, how do I actually get in and out? Do you give me a key?"
+      },
+      {
+       "g": "us-nam",
+       "t": "There are no keys to the building. We used to issue swipe cards, but people kept losing them, so now every customer sets their own six-digit code and types it in at the gate and again at the lift. You're in any day from six in the morning till eleven at night. The only key involved is the one for the padlock on your own unit, and you bring or buy that yourself."
+      },
+      {
+       "g": "au-nu",
+       "t": "Fine. And insurance? Is that included?"
+      },
+      {
+       "g": "us-nam",
+       "t": "It isn't included, but it is compulsory. We sell cover at the desk, or, if your home contents policy already covers goods in storage, and a lot of them do, we'll accept that. We just need to see a certificate from your insurer. An email saying you're covered isn't enough, I'm afraid. It has to be the certificate."
+      },
+      {
+       "g": "au-nu",
+       "t": "I'll ring them. Is there anything I'm not allowed to put in there?"
+      },
+      {
+       "g": "us-nam",
+       "t": "The obvious ones: no food, and nothing alive, so no plants. And nothing that burns easily."
+      },
+      {
+       "g": "au-nu",
+       "t": "Hmm. I've got half a dozen tins of paint left over from decorating. Would they count?"
+      },
+      {
+       "g": "us-nam",
+       "t": "They would. Paint's the thing people most often get caught out by. Cleaning products are fine as long as the lids are on, but paint can't come in, sorry."
+      },
+      {
+       "g": "au-nu",
+       "t": "I'll give it to the neighbours, then. Last question. I don't have a car. Do you rent out vans?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Better than that. New customers get our van free for up to three hours on the day they move in. You just put back the fuel you use. Trolleys are free too, but then they're free for everybody, all the time. Boxes we do charge for."
+      },
+      {
+       "g": "au-nu",
+       "t": "A free van. That settles it. Can I pay the first month now?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Sure. Let me take you through to the payment page."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L1",
+       "kieu": "dien",
+       "dapAn": [
+        "Tindall"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nLockwood Self Storage — Quotation — Customer: Priya ___",
+       "giaiThich": "\"Priya Tindall. That's T, I, N, D, A, double L.\" — Marcus đọc lại từng chữ ⇒ Tindall. Chỗ hay sai: \"double L\" cuối tên (viết thiếu một chữ L là mất điểm). Giọng Úc: tên chữ \"A\" /æɪ/ nghe gần \"I\" — đối chiếu với lần Marcus (giọng Mỹ) đọc lại."
+      },
+      {
+       "id": "L2",
+       "kieu": "dien",
+       "dapAn": [
+        "kayak"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nLockwood Self Storage — Quotation — Items: contents of a one-bedroom flat and a ___",
+       "giaiThich": "\"I was going to put my bike in as well, but my brother's offered to look after that, so scratch the bike. What he can't take is my kayak.\" ⇒ kayak. Bẫy \"bike\": món đồ nói TRƯỚC nhưng đã bị gạch (\"scratch\" = bỏ đi). Chính tả: k-a-y-a-k (đọc xuôi ngược như nhau)."
+      },
+      {
+       "id": "L3",
+       "kieu": "dien",
+       "dapAn": [
+        "29",
+        "29th",
+        "twenty-ninth"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nLockwood Self Storage — Quotation — Move-in date: Saturday ___ August",
+       "giaiThich": "Ba ngày: 31 (hết hợp đồng thuê nhà, thứ Hai) → 30 (ý định đầu, nhưng là Chủ nhật — văn phòng đóng, không ký hợp đồng mới được) → \"Put down the twenty-ninth\" ⇒ 29. Phiếu in \"Saturday ___ August\" — dùng thứ trong tuần để tự kiểm."
+      },
+      {
+       "id": "L4",
+       "kieu": "dien",
+       "dapAn": [
+        "14",
+        "fourteen"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nLockwood Self Storage — Quotation — Length of stay: ___ months",
+       "giaiThich": "Hợp đồng làm việc 12 tháng + đi du lịch \"a couple of months\" ⇒ \"fourteen months from now\"; Marcus chốt \"So I'll put fourteen rather than twelve\" ⇒ 14. Bẫy \"twelve\": con số đầu tiên và được nhắc lại ba lần (twelve-month contract, rather than twelve, twelve months or more)."
+      },
+      {
+       "id": "L5",
+       "kieu": "dien",
+       "dapAn": [
+        "75",
+        "seventy-five"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nLockwood Self Storage — Quotation — Recommended unit: ___ square feet",
+       "giaiThich": "Ba cỡ: 50 (đủ cho đồ đạc nhưng sâu có 3 m — chiếc kayak 4 m không vào) → 75 (sâu 4,5 m) → 100 (Priya hỏi, Marcus bác: \"you'd be paying for air\") ⇒ \"Seventy-five is what I'd recommend\" ⇒ 75. Phiếu hỏi cỡ được KHUYÊN, không phải cỡ \"thông thường cho căn hộ một phòng ngủ\"."
+      },
+      {
+       "id": "L6",
+       "kieu": "dien",
+       "dapAn": [
+        "96",
+        "ninety-six"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nLockwood Self Storage — Quotation — Monthly charge after discount: £___",
+       "giaiThich": "Ba mức giá: £120 (giá chuẩn) → £108 (giảm 10% khi đặt trên mạng — chỉ cho thuê ngắn) → thuê từ 12 tháng trở lên giảm 20% \"which brings it down to ninety-six pounds a month\" ⇒ 96. Priya thuê 14 tháng nên hưởng mức 20%; hai mức giảm KHÔNG cộng (\"It's one or the other\") — ai tự tính 30% ra £84 là sai."
+      },
+      {
+       "id": "L7",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nLockwood Self Storage — conditions — Access — Details: 6 a.m.–11 p.m. every day; customers get in using their own ___",
+       "dapAn": [
+        "code"
+       ],
+       "giaiThich": "Priya hỏi có đưa chìa khoá không — \"There are no keys to the building. We used to issue swipe cards… so now every customer sets their own six-digit code\" ⇒ code. Bẫy \"key\" (chỉ dùng cho ổ khoá của ô kho riêng, khách tự mua) và \"cards\" (đã bỏ). Bảng viết \"their own ___\" = \"their own six-digit code\"."
+      },
+      {
+       "id": "L8",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nLockwood Self Storage — conditions — Insurance — Details: compulsory; the customer's own policy is accepted if a ___ is shown",
+       "dapAn": [
+        "certificate"
+       ],
+       "giaiThich": "\"We just need to see a certificate from your insurer. An email saying you're covered isn't enough… It has to be the certificate.\" ⇒ certificate. Bẫy \"email\": bị bác ngay sau. \"is shown\" = \"need to see\". Chính tả: c-e-r-t-i-f-i-c-a-t-e."
+      },
+      {
+       "id": "L9",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nLockwood Self Storage — conditions — Items not allowed — Details: food, plants and ___",
+       "dapAn": [
+        "paint"
+       ],
+       "giaiThich": "\"no food… no plants\" đã in sẵn trong bảng; \"nothing that burns easily\" là mô tả chung, chưa phải một từ điền được; Priya hỏi về mấy hộp sơn — \"paint can't come in\". ⇒ paint. Bẫy \"cleaning products\": được phép nếu đậy nắp (và hai từ, vượt giới hạn)."
+      },
+      {
+       "id": "L10",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nLockwood Self Storage — conditions — Free of charge — Details: trolleys (at all times); a ___ on the moving-in day (new customers only)",
+       "dapAn": [
+        "van"
+       ],
+       "giaiThich": "Priya hỏi thuê xe — \"New customers get our van free for up to three hours on the day they move in.\" ⇒ van. Bẫy \"trolleys\": cũng miễn phí nhưng cho MỌI khách, mọi lúc (đã in sẵn trong bảng); \"boxes\": phải trả tiền."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 2 — Câu 11–20. Aoife (giọng Ireland), điều phối tình nguyện viên của Heritage Open Weekend — dịp các toà nhà cổ trong thị trấn mở cửa miễn phí — phổ biến cho tình nguyện viên: vì sao năm nay kéo dài ba ngày, việc phải làm trước ca đầu, bữa trưa, cách xử lý câu hỏi khó; rồi điểm MỘT điều riêng phải nhớ ở từng toà trong sáu toà nhà. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 2. You will hear the volunteer coordinator of a heritage event giving a talk to new and returning volunteers. First, you have some time to look at questions 11 to 20."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Good evening, everyone, and thank you for coming out on such a wet night. My name's Aoife, I coordinate the volunteers for the Heritage Open Weekend, and for the next few minutes I'm going to run through how it all works, because quite a lot has changed since last year."
+      },
+      {
+       "g": "ie-nu",
+       "t": "The first change you'll have spotted on your rota: the Weekend now starts on a Friday, so it's three days rather than two. I've heard a couple of theories about why. One is that we've taken on more buildings. We haven't. With the Corn Exchange closed for repairs, we're actually one down, at eleven. The other theory is that it's to spread out the crowds after the queues last September, and I can see why people think so, but we've dealt with the queues separately, by introducing timed tickets. No, the Friday exists because our main sponsor asked us to set a day aside for schools. So on Friday every building is closed to the general public, and you'll have classes of ten- and eleven-year-olds instead, which, believe me, is a rather different experience."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Now, training. Those of you who've done this before will remember the briefing afternoon at the town hall. We've dropped that. Half of you couldn't get the time off work, and the half who came said it was too long. Instead, there's a forty-minute course on our website, covering fire safety and how to welcome visitors with disabilities, and it has to be finished before your first shift. The system tells me who's done it, so please don't leave it till the Thursday night. Your lanyard and your green volunteer jacket you don't need to fetch from anywhere. They'll be waiting for you at your building on the morning."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Lunch. Last year we delivered a packed lunch to every building, and a depressing amount of it went in the bin. So this year each of you gets a voucher, worth eight euros, which you can spend in any of the nine cafés around the market square. They're listed on the back. There is a hot meal as well, but that's the thank-you supper at the town hall on Sunday evening, once the doors have closed, so don't go looking for it at midday."
+      },
+      {
+       "g": "ie-nu",
+       "t": "And one more general point. Visitors will ask you things you can't answer. When was this window put in? Who paid for the roof? Please don't guess, and please don't read aloud from the printed guide, because frankly it only has the basics and they'll have read it already. I also don't want you phoning me. My phone is for emergencies: a fall, a lost child. What we've got instead are question cards. You write down the question and the visitor's email address, drop the card in the box, and one of the university's historians will send them a proper answer the following week. People loved that when we trialled it."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Right, the buildings. I can't cover all eleven tonight, but six of them have something particular that you need to keep in your head, so pens ready."
+      },
+      {
+       "g": "ie-nu",
+       "t": "The Old Customs House first. Everyone wants a picture from the big window over the harbour, and that's fine, let them snap away. What you do have to watch is the staircase. The top storey is still full of scaffolding, so the rope across the stairs on the first-floor landing stays where it is, and nobody, however nicely they ask, goes above it."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Merchants' Hall. The glory of the place is the painted ceiling, which dates from the sixteen-twenties, and strong light is slowly destroying the colours. So people may take photographs, but not with a flash, and on a phone that usually means showing them how to switch it off. We did think about making people hand in their bags there as well, but there's simply nowhere to keep them, so that idea's gone."
+      },
+      {
+       "g": "ie-nu",
+       "t": "The Ice House, in the grounds of the old hospital. It's an underground chamber where ice was stored before refrigeration, and it's tiny. The steps down are well lit and there's a handrail, so safety isn't my worry. Space is. Eight visitors is the absolute limit, and one of you stands at the top with a counter, clicking people in and clicking them out."
+      },
+      {
+       "g": "ie-nu",
+       "t": "St Brendan's Bell Tower. A hundred and twelve steps, I'm sorry to say. There's actually plenty of room on the viewing platform, so I'm not asking you to count heads, and children are welcome provided they can manage the climb. But we can't have people meeting each other on that narrow stair, so parties go up on the hour and on the half hour, with a guide, and at no other time. If someone arrives at five past, they wait."
+      },
+      {
+       "g": "ie-nu",
+       "t": "The Weavers' Cottage. Unusually, almost everything in it is a modern copy, so visitors can sit on the chairs, open the cupboards, even have a go on the loom. Hands are not the problem. Feet are. The floorboards upstairs have just been conserved at enormous expense, and everyone who goes in, including you, pulls on a pair of the blue covers from the basket by the door, over their shoes."
+      },
+      {
+       "g": "ie-nu",
+       "t": "And lastly the Printing Works on Quay Street, where the old presses will be running all day. There's no timetable there. The printers just keep going and people drift in and out. But these are heavy machines with moving parts at about the height of a small child's head. So anyone under twelve has to have a grown-up beside them the whole time. If you see a child on their own, stop what you're doing and find the parent."
+      },
+      {
+       "g": "ie-nu",
+       "t": "That's the essentials. Your building captain will fill in the rest on the morning. Now, who has questions?"
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L11",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy does the event last three days this year?",
+       "luaChon": [
+        "More buildings are taking part.",
+        "Too many people came at the same time last year.",
+        "One day has been reserved for a particular group."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Hai \"giả thuyết\" bị bác: thêm toà nhà — \"We haven't… we're actually one down\" (loại A); giãn đám đông sau cảnh xếp hàng năm ngoái — \"we've dealt with the queues separately, by introducing timed tickets\" (loại B). \"the Friday exists because our main sponsor asked us to set a day aside for schools\" ⇒ C (\"a particular group\" = học sinh các trường). Paraphrase mức 4: phương án không có chữ \"school\"."
+      },
+      {
+       "id": "L12",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat must all volunteers do before their first shift?",
+       "luaChon": [
+        "complete some training online",
+        "attend a meeting at the town hall",
+        "collect their jacket and lanyard"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Buổi họp ở toà thị chính: \"We've dropped that\" (loại B); áo và dây đeo \"you don't need to fetch from anywhere\" (loại C); \"there's a forty-minute course on our website… and it has to be finished before your first shift\" ⇒ A."
+      },
+      {
+       "id": "L13",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat arrangement has been made for the volunteers' lunch?",
+       "luaChon": [
+        "Food will be brought to each building.",
+        "They can eat at a choice of local businesses.",
+        "A meal will be served at the town hall."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Cơm hộp đưa tới từng toà là chuyện NĂM NGOÁI, bỏ vì lãng phí (loại A); bữa nóng ở toà thị chính là tiệc cảm ơn tối Chủ nhật, không phải bữa trưa (loại C); \"each of you gets a voucher… which you can spend in any of the nine cafés around the market square\" ⇒ B (\"a choice of local businesses\" = chín quán cà phê)."
+      },
+      {
+       "id": "L14",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat should volunteers do if they cannot answer a visitor's question?",
+       "luaChon": [
+        "look for the answer in the printed guide",
+        "telephone the coordinator",
+        "make a note of it for an expert"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"please don't read aloud from the printed guide\" (loại A); \"I also don't want you phoning me. My phone is for emergencies\" (loại B); thẻ ghi câu hỏi: \"You write down the question and the visitor's email address… one of the university's historians will send them a proper answer\" ⇒ C (\"an expert\" = nhà sử học của trường đại học)."
+      },
+      {
+       "id": "L15",
+       "kieu": "chon",
+       "de": "What must volunteers remember about each of the following buildings? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.\nThe Old Customs House",
+       "luaChon": [
+        "A. Flash photography is not allowed.",
+        "B. Only a small number of people may be inside at once.",
+        "C. Bags must be left at the entrance.",
+        "D. One level of the building is closed to visitors.",
+        "E. Visitors have to put on shoe covers.",
+        "F. Children must stay with an adult.",
+        "G. Visitors may only go in at set times.",
+        "H. Visitors must not touch the exhibits."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Old Customs House: chụp ảnh thì \"that's fine, let them snap away\" (loại A); \"The top storey is still full of scaffolding… nobody… goes above it\" ⇒ D (một tầng đóng cửa với khách). \"storey\" = \"level\"."
+      },
+      {
+       "id": "L16",
+       "kieu": "chon",
+       "de": "What must volunteers remember about each of the following buildings? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.\nMerchants' Hall",
+       "luaChon": [
+        "A. Flash photography is not allowed.",
+        "B. Only a small number of people may be inside at once.",
+        "C. Bags must be left at the entrance.",
+        "D. One level of the building is closed to visitors.",
+        "E. Visitors have to put on shoe covers.",
+        "F. Children must stay with an adult.",
+        "G. Visitors may only go in at set times.",
+        "H. Visitors must not touch the exhibits."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Merchants' Hall: trần vẽ thập niên 1620, ánh sáng mạnh làm hỏng màu — \"people may take photographs, but not with a flash\" ⇒ A. Bẫy C (gửi túi): \"We did think about… but… that idea's gone\"."
+      },
+      {
+       "id": "L17",
+       "kieu": "chon",
+       "de": "What must volunteers remember about each of the following buildings? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.\nThe Ice House",
+       "luaChon": [
+        "A. Flash photography is not allowed.",
+        "B. Only a small number of people may be inside at once.",
+        "C. Bags must be left at the entrance.",
+        "D. One level of the building is closed to visitors.",
+        "E. Visitors have to put on shoe covers.",
+        "F. Children must stay with an adult.",
+        "G. Visitors may only go in at set times.",
+        "H. Visitors must not touch the exhibits."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Ice House: \"safety isn't my worry. Space is. Eight visitors is the absolute limit\" ⇒ B (chỉ một số ít người vào cùng lúc). Bậc thang đủ sáng, có tay vịn — không phải vấn đề an toàn."
+      },
+      {
+       "id": "L18",
+       "kieu": "chon",
+       "de": "What must volunteers remember about each of the following buildings? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.\nSt Brendan's Bell Tower",
+       "luaChon": [
+        "A. Flash photography is not allowed.",
+        "B. Only a small number of people may be inside at once.",
+        "C. Bags must be left at the entrance.",
+        "D. One level of the building is closed to visitors.",
+        "E. Visitors have to put on shoe covers.",
+        "F. Children must stay with an adult.",
+        "G. Visitors may only go in at set times.",
+        "H. Visitors must not touch the exhibits."
+       ],
+       "dapAn": 6,
+       "giaiThich": "Bell Tower: \"I'm not asking you to count heads\" (loại B) và \"children are welcome\" (loại F); \"parties go up on the hour and on the half hour, with a guide, and at no other time\" ⇒ G (chỉ vào theo giờ định sẵn). Câu khó nhất của nhóm: hai phương án bị bác trước khi đáp án xuất hiện."
+      },
+      {
+       "id": "L19",
+       "kieu": "chon",
+       "de": "What must volunteers remember about each of the following buildings? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.\nThe Weavers' Cottage",
+       "luaChon": [
+        "A. Flash photography is not allowed.",
+        "B. Only a small number of people may be inside at once.",
+        "C. Bags must be left at the entrance.",
+        "D. One level of the building is closed to visitors.",
+        "E. Visitors have to put on shoe covers.",
+        "F. Children must stay with an adult.",
+        "G. Visitors may only go in at set times.",
+        "H. Visitors must not touch the exhibits."
+       ],
+       "dapAn": 4,
+       "giaiThich": "Weavers' Cottage: đồ đạc là bản sao nên được ngồi, mở tủ, thử khung dệt — \"Hands are not the problem\" (loại H). \"Feet are… everyone who goes in… pulls on a pair of the blue covers… over their shoes\" ⇒ E. Phải suy \"blue covers… over their shoes\" = \"shoe covers\"."
+      },
+      {
+       "id": "L20",
+       "kieu": "chon",
+       "de": "What must volunteers remember about each of the following buildings? Choose SIX answers from the box and write the correct letter, A–H, next to Questions 15–20.\nThe Printing Works",
+       "luaChon": [
+        "A. Flash photography is not allowed.",
+        "B. Only a small number of people may be inside at once.",
+        "C. Bags must be left at the entrance.",
+        "D. One level of the building is closed to visitors.",
+        "E. Visitors have to put on shoe covers.",
+        "F. Children must stay with an adult.",
+        "G. Visitors may only go in at set times.",
+        "H. Visitors must not touch the exhibits."
+       ],
+       "dapAn": 5,
+       "giaiThich": "Printing Works: \"There's no timetable there\" (loại G); máy nặng, bộ phận chuyển động ngang đầu trẻ nhỏ — \"anyone under twelve has to have a grown-up beside them the whole time\" ⇒ F. \"a grown-up\" = \"an adult\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 3 — Câu 21–30. Tom (giọng Anh) và Leila (giọng Canada), sinh viên ngành sử, gặp giảng viên Dr Whitaker (nam, giọng New Zealand) khi đã phỏng vấn được 6 trên 12 cựu công nhân của nhà máy giày Harland's (đã đóng cửa) cho dự án lịch sử truyền miệng. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "PROCEDURE FOR THE REMAINING INTERVIEWS\nCâu 28–30. Complete the flow-chart below. Write ONE WORD ONLY for each answer.\n→ Before the interview, send the interviewee a list of (28) ______.\n→ Open the interview by asking about an (29) ______ that the interviewee has brought.\n→ Record the interview.\n→ Within one day, write a (30) ______ of the interview and note the passages worth quoting.\n→ Send it to the interviewee to be checked.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 3. You will hear two history students, Tom and Leila, discussing their oral history project with their tutor, Dr Whitaker. First, you have some time to look at questions 21 to 30."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Come in, you two. Tom, Leila, grab a seat. So, the oral history project. You're about halfway through the interviews, is that right?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "Six done, six to go. And we've got the presentation in three weeks, so we wanted to check we're on the right track."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Good. Start by reminding me why Harland's. There must be a dozen closed factories in this town you could have picked."
+      },
+      {
+       "g": "uk-nam",
+       "t": "There are. And I should say, it's not the family connection, although Leila's got one."
+      },
+      {
+       "g": "ca-nu",
+       "t": "My grandfather worked there, yeah, but I only found that out after we'd chosen it. And it's not that the building's under threat either. It was turned into flats years ago, so there's nothing left to save."
+      },
+      {
+       "g": "uk-nam",
+       "t": "What decided it was a visit to the county archive. They've got the company's accounts, hundreds of photographs, even the wage books. But there's not one recording, not one written memoir, by anybody who actually stood on the factory floor. The workers' own version just isn't there."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Which is exactly the gap oral history exists to fill. And how did you find people? That's usually the hard part."
+      },
+      {
+       "g": "ca-nu",
+       "t": "It was, and not in the way we expected. We put a notice in the local paper, and we thought that'd bring in dozens. We got two replies. Then we tried a social media group for the town, and plenty of people answered, but they were mostly the children of workers, far too young to remember the place."
+      },
+      {
+       "g": "uk-nam",
+       "t": "We'd also assumed people would be nervous about being recorded. They weren't, at all. In the end, what cracked it was Mrs Okoro. She runs a lunch club for former Harland's staff. Leila rang her once, and she turned up the following week with a list of fourteen names. Ten of our twelve came from that one phone call."
+      },
+      {
+       "g": "nz-nam",
+       "t": "That's very common, actually. One well-connected person is worth any number of adverts. Now, I listened to your first two recordings. What did you make of them?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "Honestly, I was a bit frustrated. The sound's fine, we'd tested the recorder to death beforehand. But they kept going off the subject. We'd ask about the machines and get ten minutes on the works football team."
+      },
+      {
+       "g": "ca-nu",
+       "t": "I'm not sure that's the real issue, though, Tom. When I listened back, the football story was the best thing on the tape. The problem was us. Every time someone wandered, we dragged them back to question seven."
+      },
+      {
+       "g": "nz-nam",
+       "t": "I'm with Leila. You had eighteen questions and you were determined to get through all eighteen. You could hear the paper rustling. An interview isn't a questionnaire read aloud. Let them lead."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Okay. Point taken."
+      },
+      {
+       "g": "ca-nu",
+       "t": "There's something else we wanted to ask. Nearly everyone talks about the strike in seventy-nine, and they all describe it as going on right through the winter. Months. But the newspapers say it lasted three weeks."
+      },
+      {
+       "g": "uk-nam",
+       "t": "So do we go through the transcripts and put in the correct dates? Or just leave the strike out, since we can't trust what they say?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "Neither. By all means check the papers, as you've done. But you don't correct a memory, and you certainly don't throw it away. Ask yourselves why three weeks has become a whole winter in people's minds. What did those weeks mean to them? That's not an error to be cleaned up. It's evidence, and I'd give it a section of its own."
+      },
+      {
+       "g": "ca-nu",
+       "t": "That's a much more interesting way to look at it."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Now, names. Have you thought about that?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "We have, and we disagree. I'd take every name out. It's the safest thing."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And I'd say first names only. It keeps it human."
+      },
+      {
+       "g": "nz-nam",
+       "t": "In a town this size, a first name and a job title would identify anyone in thirty seconds, Tom. And Leila, some of these people are proud of what they did. They want to be on the record, surname and all. So it isn't your decision to make. Put the options on the consent form, full name, a made-up name, or nothing, and have each person tick the one they're comfortable with."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Fair enough. Can we talk about the presentation itself? We've got fifteen minutes."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Which is nothing. What were you planning to put in it?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "Extracts from the recordings, definitely. Thirty seconds each, three or four of them."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Yes. The voices are the whole point. Keep those."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Some of the interviewees lent us their own photographs, and we'd like to show a few."
+      },
+      {
+       "g": "nz-nam",
+       "t": "I'd be careful. Most of those were taken by the company's photographer, and nobody seems to know who owns the rights now. Until you do, leave them out."
+      },
+      {
+       "g": "ca-nu",
+       "t": "I've started drawing a map showing the streets where the workers lived. Nearly all of them were within half a mile of the gates."
+      },
+      {
+       "g": "nz-nam",
+       "t": "It's a lovely idea, and it belongs in the written report. In a quarter of an hour, though, it's a luxury. What the audience can't do without is some sense of the dates: when the place opened, when it was at its biggest, when it shut. One slide, a simple timeline. Put that in."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And I filmed the building as it is today, but it's pretty shaky."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Then you've answered your own question."
+      },
+      {
+       "g": "ca-nu",
+       "t": "So, for the six interviews we've still got. What should we change?"
+      },
+      {
+       "g": "nz-nam",
+       "t": "Let's build a procedure. First, contact. I gather you've been sending people the questions beforehand."
+      },
+      {
+       "g": "uk-nam",
+       "t": "We thought it was polite."
+      },
+      {
+       "g": "nz-nam",
+       "t": "It's polite, and it gives you rehearsed answers. Send them a list of topics instead. Four or five headings, no more, so they know the ground you'll cover without preparing a speech."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Topics, not questions. And how should we open? Tom suggested showing them one of the archive photographs."
+      },
+      {
+       "g": "nz-nam",
+       "t": "That can work, but you've only a handful of photographs and they're all of the managers. I'd ask each person to bring an object from their working life. A tool, a badge, a pay packet. Begin by getting them to tell you about it, and you'll find the first twenty minutes look after themselves."
+      },
+      {
+       "g": "uk-nam",
+       "t": "I like that. Then we record as before. And afterwards? Writing out a full transcript took me six hours for one interview."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Don't. Not for all of them. Within a day, while it's fresh, write a summary, a page at most, with the times of the passages you might quote. Transcribe only those passages. Then post the summary to the interviewee so that they can tell you if you've got anything wrong."
+      },
+      {
+       "g": "ca-nu",
+       "t": "That's so much more manageable. Thank you."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L21",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did Tom and Leila choose Harland's factory for their project?",
+       "luaChon": [
+        "A member of Leila's family had been employed there.",
+        "No accounts by its workers had been preserved.",
+        "The building was about to disappear."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Tom bác trước: \"it's not the family connection\" (loại A — ông của Leila làm ở đó nhưng cô biết SAU khi chọn); Leila bác: toà nhà đã thành căn hộ từ lâu, \"nothing left to save\" (loại C). \"What decided it was a visit to the county archive… there's not one recording, not one written memoir, by anybody who actually stood on the factory floor\" ⇒ B. Câu chẻ \"What decided it was…\" báo lý do THẬT."
+      },
+      {
+       "id": "L22",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat do the students say about finding people to interview?",
+       "luaChon": [
+        "Nearly all of them were reached through one individual.",
+        "Many of them were unwilling to be recorded.",
+        "A newspaper notice produced a good response."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Báo địa phương: \"We got two replies\" (loại C); tưởng người ta ngại ghi âm — \"They weren't, at all\" (loại B); \"what cracked it was Mrs Okoro… Ten of our twelve came from that one phone call\" ⇒ A. \"what cracked it\" = thứ giải quyết được vấn đề."
+      },
+      {
+       "id": "L23",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat do Leila and Dr Whitaker think went wrong in the first interviews?",
+       "luaChon": [
+        "The quality of the recordings was poor.",
+        "The interviewees talked about irrelevant matters.",
+        "The students kept too closely to what they had prepared."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Câu hỏi về ý của LEILA và DR WHITAKER, không phải Tom. Âm thanh \"fine\" (loại A). Tom cho là người kể lạc đề (B) — Leila phản đối: \"I'm not sure that's the real issue… The problem was us. Every time someone wandered, we dragged them back to question seven\"; thầy: \"I'm with Leila… An interview isn't a questionnaire read aloud\" ⇒ C. Bẫy B là ý của Tom — đúng nội dung, sai người."
+      },
+      {
+       "id": "L24",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does Dr Whitaker say about the interviewees' memories of the strike?",
+       "luaChon": [
+        "They deserve to be studied in their own right.",
+        "They should be corrected in the transcripts.",
+        "They are too unreliable to be included."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Tom nêu hai cách: sửa ngày trong bản chép (B) hoặc bỏ cuộc đình công (C) — \"Neither… you don't correct a memory, and you certainly don't throw it away… It's evidence, and I'd give it a section of its own\" ⇒ A (đáng được nghiên cứu như một đề tài riêng). \"in their own right\" = \"a section of its own\"."
+      },
+      {
+       "id": "L25",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nHow will the question of the interviewees' names be settled?",
+       "luaChon": [
+        "Only first names will be used.",
+        "Each interviewee will make the choice.",
+        "All names will be removed."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Leila: bỏ hết tên (C); Tom: chỉ tên gọi (A) — thầy bác cả hai (thị trấn nhỏ, tên gọi + chức việc là lộ; có người MUỐN được nêu tên): \"it isn't your decision to make… have each person tick the one they're comfortable with\" ⇒ B."
+      },
+      {
+       "id": "L26",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things will the students include in their presentation?\n(Câu 26 và 27 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "parts of the recorded interviews",
+        "photographs belonging to the interviewees",
+        "a map of where the workers lived",
+        "an outline of the main dates in the factory's history",
+        "a film of the building as it is now"
+       ],
+       "dapAn": 0,
+       "giaiThich": "(A) trích đoạn ghi âm: \"The voices are the whole point. Keep those.\" Bị gạt: ảnh của người kể — chưa rõ bản quyền, \"leave them out\" (B); bản đồ — \"it belongs in the written report… it's a luxury\" (C); phim quay toà nhà — rung, \"you've answered your own question\" (E) ⇒ A, D (thứ tự nào cũng được)."
+      },
+      {
+       "id": "L27",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things will the students include in their presentation?\n(Câu 26 và 27 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "parts of the recorded interviews",
+        "photographs belonging to the interviewees",
+        "a map of where the workers lived",
+        "an outline of the main dates in the factory's history",
+        "a film of the building as it is now"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đáp án thứ hai của cặp 26–27: (D) \"What the audience can't do without is some sense of the dates… One slide, a simple timeline. Put that in.\" — \"an outline of the main dates\" = \"a simple timeline\". Chú ý ý này KHÔNG do sinh viên đề xuất mà do thầy thêm vào ngay sau khi gạt bản đồ ⇒ A, D."
+      },
+      {
+       "id": "L28",
+       "kieu": "dien",
+       "dapAn": [
+        "topics"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nProcedure for the remaining interviews — Before the interview, send the interviewee a list of ___.",
+       "giaiThich": "Hai sinh viên vẫn gửi trước CÂU HỎI — \"It's polite, and it gives you rehearsed answers. Send them a list of topics instead.\" ⇒ topics; Leila nhắc lại \"Topics, not questions\". Bẫy \"questions\" (việc đang làm, bị thay) và \"headings\" (cách thầy tả các chủ đề — bốn năm \"headings\" — nhưng thứ được gửi là \"a list of topics\")."
+      },
+      {
+       "id": "L29",
+       "kieu": "dien",
+       "dapAn": [
+        "object"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nProcedure for the remaining interviews — Open the interview by asking about an ___ that the interviewee has brought.",
+       "giaiThich": "Tom gợi ý cho xem một tấm ảnh trong kho lưu trữ — thầy: ảnh ít và toàn chụp quản lý; \"I'd ask each person to bring an object from their working life\" ⇒ object. Lưu đồ viết \"an ___\" — mạo từ \"an\" loại luôn \"photograph\". Ba ví dụ \"A tool, a badge, a pay packet\" là minh hoạ, không phải đáp án."
+      },
+      {
+       "id": "L30",
+       "kieu": "dien",
+       "dapAn": [
+        "summary"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nProcedure for the remaining interviews — Within one day, write a ___ of the interview and note the passages worth quoting.",
+       "giaiThich": "Chép đầy đủ (transcript) mất 6 giờ một buổi — \"Don't. Not for all of them. Within a day… write a summary, a page at most, with the times of the passages you might quote.\" ⇒ summary. Bẫy \"transcript\": việc Tom ĐÃ làm, bị bác. \"Within one day\" = \"Within a day\"; bước cuối của lưu đồ \"Send it to the interviewee\" = \"post the summary to the interviewee\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 4 — Câu 31–40. Một giảng viên kiến trúc người Anh giảng về âm học phòng hoà nhạc: thí nghiệm của Wallace Sabine và công thức thời gian vang, vì sao các phòng \"hộp giày\" (Vienna, Amsterdam, Boston) nghe hay, thất bại của Philharmonic Hall ở New York (1962) và lời giải kiểu \"vườn nho\" của Berlin (1963). Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "THE ACOUSTICS OF CONCERT HALLS\nCâu 31–36. Complete the notes below. Write ONE WORD ONLY for each answer.\nSabine's experiments (from 1895)\n• Sabine taught (31) ______ at Harvard\n• he produced a note with an organ (32) ______ and timed how long it lasted\n• he changed the room by bringing in (33) ______ from a theatre\n• result: reverberation time depends on the room's (34) ______ and on how much absorbing material it contains\n'Shoebox' halls (Vienna, Amsterdam, Boston)\n• long, high and (35) ______\n• sound reflected from the side (36) ______ arrives just after the direct sound, creating a feeling of space\n\nTWO HALLS OF THE 1960S\nCâu 37–40. Complete the summary below. Write ONE WORD ONLY for each answer.\nPhilharmonic Hall in New York opened in 1962. Shortly before it was built, the planners demanded a larger number of (37) ______, and the original proportions were lost. As a result, the players on the platform were unable to (38) ______ one another, and for the audience the music lacked (39) ______. In Berlin, a year later, the audience was placed on terraces all round the orchestra, an arrangement that has become known as the (40) ______ layout; the low walls in front of the terraces provide the reflections that such a wide hall would otherwise lack.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 4. You will hear part of a lecture in an architecture course about the acoustics of concert halls. First, you have some time to look at questions 31 to 40."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Good afternoon. In the last session we dealt with how sound travels in the open air. Today we go indoors, and I want to take one building type, the concert hall, and use it to tell the story of how architectural acoustics became a science, and of what happens when that science is ignored, or overruled."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Until the very end of the nineteenth century, nobody could predict how a room would sound before it was built. Architects copied halls that had happened to work and hoped for the best. The person who changed that was Wallace Sabine. He wasn't an architect, and he had no musical training to speak of. He was a young lecturer in physics at Harvard, and in 1895 the university handed him an embarrassing problem. It had just opened a new lecture room in its art museum, and the room was useless: a speaker's words hung in the air for so long that each one ran into the next."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Sabine attacked the problem by measurement. Working at night, when the streets were quiet, he sounded a single organ pipe, stopped it, and timed with a stopwatch how long the note remained audible. In the empty room it was about five and a half seconds. Then he began changing the room. Night after night, he and his assistants carried in cushions borrowed from the seats of a nearby theatre, laid them out a few metres at a time, and measured again. The more cushions there were, the faster the sound died."
+      },
+      {
+       "g": "uk-nu",
+       "t": "After a very large number of measurements, he had a formula. The time a sound takes to fade away, the reverberation time as we now call it, depends on two things only: the volume of the room, and the total amount of absorbing material inside it. A bigger room rings for longer; more soft surfaces shorten the ring. What he had expected to matter, and what, to his surprise, made hardly any difference to that figure, was the room's shape."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The formula was put to work almost immediately. Sabine advised on Boston's new Symphony Hall, which opened in 1900, and which is usually described as the first auditorium to be designed around a calculated reverberation time, just under two seconds with an audience in place. It is still ranked among the finest halls in the world."
+      },
+      {
+       "g": "uk-nu",
+       "t": "But notice something. Boston's outline was borrowed from older European halls that had been built with no science at all, and that musicians already loved. The best-known survivors of that family are the Musikverein in Vienna, from 1870, and the Concertgebouw in Amsterdam, from 1888. All of these are what we call shoebox halls. They are long, they are high and, above all, they are narrow. For decades nobody could say why that mattered, since Sabine's formula takes no account of proportions. The explanation came only in the late 1960s, largely from the work of a New Zealander, Harold Marshall. In a narrow room, sound bounces off the side walls and reaches you a fraction of a second after the sound that comes straight from the stage. Because it arrives from the left and the right, your two ears receive slightly different signals, and the brain reads that difference as spaciousness, the feeling of being wrapped in the music. A reflection from the ceiling doesn't do the same job. It comes from above, it reaches both ears identically, and it adds loudness but no sense of space. So reverberation time, it turned out, was necessary but not sufficient."
+      },
+      {
+       "g": "uk-nu",
+       "t": "That lesson was learned the hard way in New York. Philharmonic Hall, the first building of the Lincoln Center, opened in 1962, and its acoustic consultants had studied more than fifty halls around the world before recommending a fairly traditional design. Late in the day, however, under pressure to make the building pay, the committee insisted on more seats. The plans were enlarged, the balconies were reshaped, and the consultants' proportions went out of the window. The opening night was a disaster. People often say that the hall was simply too reverberant. It wasn't. The complaints were more specific. On the platform, the musicians found that they couldn't hear each other, which makes playing together close to impossible. In the stalls, listeners heard plenty of violins and trumpets, but the sound had no bass; the cellos and double basses seemed to be playing in another room. Panels were moved, the ceiling was altered, and in 1976 the entire interior was torn out and rebuilt. It was rebuilt yet again, incidentally, and reopened in 2022."
+      },
+      {
+       "g": "uk-nu",
+       "t": "One year after New York's opening night, Berlin produced a very different answer. The architect of the Philharmonie, Hans Scharoun, wanted to do away with the division between performers at one end and listeners at the other. He put the orchestra near the middle and arranged the audience around it on irregular terraces, rising in blocks on every side, like the slopes of a valley planted with vines. The name stuck: it's known as the vineyard layout. Its critics predicted that a hall so wide could never work. But the terraces solved the problem that their width created. Each block has a low wall at the front, and those walls supply the early side reflections that the distant outer walls can't. Nobody sits more than about thirty metres from the conductor."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Most large halls built since have followed either Vienna or Berlin, and designers now test their ideas in computer simulations and in scale models before a single brick is laid. Next time, we'll look at how those models are made, and at how far we should trust them."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L31",
+       "kieu": "dien",
+       "dapAn": [
+        "physics"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe acoustics of concert halls — Sabine taught ___ at Harvard",
+       "giaiThich": "\"He wasn't an architect, and he had no musical training to speak of. He was a young lecturer in physics at Harvard\" ⇒ physics. Hai thứ bị bác (kiến trúc, âm nhạc) đứng TRƯỚC đáp án — kiểu \"not… nor… but\" của Part 4."
+      },
+      {
+       "id": "L32",
+       "kieu": "dien",
+       "dapAn": [
+        "pipe"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe acoustics of concert halls — he produced a note with an organ ___ and timed how long it lasted",
+       "giaiThich": "\"he sounded a single organ pipe, stopped it, and timed with a stopwatch how long the note remained audible\" ⇒ pipe. Ghi chú đã có \"organ\" nên chỉ điền một từ. Bẫy \"stopwatch\": dụng cụ ĐO, không phải thứ phát ra nốt nhạc."
+      },
+      {
+       "id": "L33",
+       "kieu": "dien",
+       "dapAn": [
+        "cushions"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe acoustics of concert halls — he changed the room by bringing in ___ from a theatre",
+       "giaiThich": "\"he and his assistants carried in cushions borrowed from the seats of a nearby theatre\" ⇒ cushions (đệm ghế; giữ số nhiều). \"bringing in… from a theatre\" = \"carried in… borrowed from… a nearby theatre\". Bẫy \"seats\": đệm lấy TỪ ghế, không phải mang ghế vào."
+      },
+      {
+       "id": "L34",
+       "kieu": "dien",
+       "dapAn": [
+        "volume"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe acoustics of concert halls — result: reverberation time depends on the room's ___ and on how much absorbing material it contains",
+       "giaiThich": "\"depends on two things only: the volume of the room, and the total amount of absorbing material inside it\" ⇒ volume (thể tích — không phải âm lượng). Bẫy \"shape\": điều ông TƯỞNG quan trọng nhưng \"made hardly any difference\" — nói SAU đáp án để gài người điền muộn."
+      },
+      {
+       "id": "L35",
+       "kieu": "dien",
+       "dapAn": [
+        "narrow"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe acoustics of concert halls — long, high and ___",
+       "giaiThich": "\"They are long, they are high and, above all, they are narrow.\" ⇒ narrow. Ghi chú đã in \"long, high and ___\"; \"above all\" báo đây là đặc điểm quan trọng nhất — phần sau của bài giải thích vì sao."
+      },
+      {
+       "id": "L36",
+       "kieu": "dien",
+       "dapAn": [
+        "walls"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nThe acoustics of concert halls — sound reflected from the side ___ arrives just after the direct sound, creating a feeling of space",
+       "giaiThich": "\"In a narrow room, sound bounces off the side walls and reaches you a fraction of a second after the sound that comes straight from the stage\" ⇒ walls. Bẫy \"ceiling\": phản xạ từ trần \"doesn't do the same job\" — tới hai tai giống nhau, thêm độ to nhưng không thêm cảm giác không gian. \"the direct sound\" = \"the sound that comes straight from the stage\"."
+      },
+      {
+       "id": "L37",
+       "kieu": "dien",
+       "dapAn": [
+        "seats"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nTwo halls of the 1960s — Philharmonic Hall in New York opened in 1962. Shortly before it was built, the planners demanded a larger number of ___, and the original proportions were lost. As a result, the players on the platform were unable to (38) … one another, and for the audience the music lacked (39) …. In Berlin, a year later, the audience was placed on terraces all round the orchestra, an arrangement that has become known as the (40) … layout; the low walls in front of the terraces provide the reflections that such a wide hall would otherwise lack.",
+       "giaiThich": "\"under pressure to make the building pay, the committee insisted on more seats\" ⇒ seats. \"demanded a larger number of\" = \"insisted on more\"; \"the planners\" = \"the committee\". Bẫy \"balconies\": bị SỬA hình dạng, không phải thứ được yêu cầu thêm."
+      },
+      {
+       "id": "L38",
+       "kieu": "dien",
+       "dapAn": [
+        "hear"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nTwo halls of the 1960s — Philharmonic Hall in New York opened in 1962. Shortly before it was built, the planners demanded a larger number of (37) …, and the original proportions were lost. As a result, the players on the platform were unable to ___ one another, and for the audience the music lacked (39) …. In Berlin, a year later, the audience was placed on terraces all round the orchestra, an arrangement that has become known as the (40) … layout; the low walls in front of the terraces provide the reflections that such a wide hall would otherwise lack.",
+       "giaiThich": "Bẫy lớn: \"People often say that the hall was simply too reverberant. It wasn't.\" Lời phàn nàn thật: \"the musicians found that they couldn't hear each other\" ⇒ hear (động từ nguyên mẫu sau \"unable to\"). \"one another\" = \"each other\"; \"players on the platform\" = \"On the platform, the musicians\"."
+      },
+      {
+       "id": "L39",
+       "kieu": "dien",
+       "dapAn": [
+        "bass"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nTwo halls of the 1960s — Philharmonic Hall in New York opened in 1962. Shortly before it was built, the planners demanded a larger number of (37) …, and the original proportions were lost. As a result, the players on the platform were unable to (38) … one another, and for the audience the music lacked ___. In Berlin, a year later, the audience was placed on terraces all round the orchestra, an arrangement that has become known as the (40) … layout; the low walls in front of the terraces provide the reflections that such a wide hall would otherwise lack.",
+       "giaiThich": "\"listeners heard plenty of violins and trumpets, but the sound had no bass\" ⇒ bass (âm trầm). \"the music lacked ___\" = \"the sound had no bass\". Chính tả: b-a-s-s (đọc /beɪs/, không viết \"base\"). Bẫy \"violins / trumpets\": thứ nghe RÕ."
+      },
+      {
+       "id": "L40",
+       "kieu": "dien",
+       "dapAn": [
+        "vineyard"
+       ],
+       "de": "Complete the summary below. Write ONE WORD ONLY for each answer.\nTwo halls of the 1960s — Philharmonic Hall in New York opened in 1962. Shortly before it was built, the planners demanded a larger number of (37) …, and the original proportions were lost. As a result, the players on the platform were unable to (38) … one another, and for the audience the music lacked (39) …. In Berlin, a year later, the audience was placed on terraces all round the orchestra, an arrangement that has become known as the ___ layout; the low walls in front of the terraces provide the reflections that such a wide hall would otherwise lack.",
+       "giaiThich": "\"like the slopes of a valley planted with vines. The name stuck: it's known as the vineyard layout.\" ⇒ vineyard (vườn nho — một từ, không tách \"vine yard\"). Bẫy \"vines\": hình ảnh so sánh, còn TÊN gọi là \"vineyard\"; \"terraces\" đã in trong bản tóm tắt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "ten": "Academic Reading",
+   "kyNang": "doc",
+   "phut": 60,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     33,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     27,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     19,
+     5.5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Passage 1 — Câu 1–6. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+     "doan": "READING PASSAGE 1\nREADING THE PLANET FROM THE OUTSIDE\nHow earthquakes revealed what no drill will ever reach\n\nThe travellers in Jules Verne's famous novel reached the centre of the Earth by climbing down the crater of a volcano. Their real counterparts have got nowhere near it. The deepest hole ever made lies on the Kola Peninsula, in the far north-west of Russia, where Soviet engineers began drilling in 1970 with the aim of going down fifteen kilometres. By 1989 they had reached 12,262 metres, and there they stopped. It was not the hardness of the rock that defeated them but heat: at the bottom of the hole the temperature was 180°C, almost twice what had been predicted, and rock that hot behaved less like a solid than like plastic, flowing back into the hole whenever the drill was withdrawn. Oil companies have since drilled wells that are longer, but these run at an angle or sideways; measured straight down, Kola has never been beaten. Yet the crust beneath the continents is, on average, about thirty-five kilometres thick, so the hole penetrates roughly a third of the outermost layer of a planet whose centre lies almost 6,400 kilometres below our feet.\nNearly everything that is known about what lies beneath has therefore been learned without going there, and the instrument of discovery has been the earthquake. When rock suddenly breaks, energy spreads outwards in waves, of which two kinds travel through the body of the planet. Primary waves, or P waves, squeeze and stretch the material in the direction in which they are moving, and they can cross solids, liquids and gases alike. Secondary waves, or S waves, shake the material from side to side. They are the slower of the two, and, crucially, they cannot pass through a liquid, which offers no resistance to being pushed sideways. Both kinds change speed, and therefore bend, wherever the material around them changes. A record made on the far side of the world is thus a coded account of everything the waves met on their way.\nOne of the first to read the code was Richard Oldham, a British geologist who had worked for many years in India. In 1906, comparing records of distant earthquakes, he found that S waves reached stations on the opposite side of the globe far later than they should have done, as though something deep inside had blocked the direct route. The Earth, he concluded, must have a central core made of different material from the rest. Three years later the Croatian scientist Andrija Mohorovičić examined the records of an earthquake near Zagreb, and noticed that stations beyond a certain distance had registered two sets of P waves rather than one. He realised that both came from the same shock. One set had travelled directly through the rocks near the surface, while the other had dived into denser rock below, where waves move faster, and had overtaken it. The boundary he had found, between the crust and the mantle beneath it, is still known by a shortened form of his name: the Moho.\nThe outline was filled in quickly. In 1913 Beno Gutenberg, working in Germany, calculated that the core begins about 2,900 kilometres down. In 1926 the English mathematician Harold Jeffreys showed that the core must be liquid, which explained why S waves did not cross it. A liquid core would also bend P waves sharply, much as a lens bends light, and so for any given earthquake there ought to be a broad ring on the distant surface of the globe where no direct P waves arrive at all. This ring became known as the shadow zone.\nIt was the shadow zone that troubled Inge Lehmann, who was in charge of Denmark's network of recording stations. The shadow was not completely dark. After a large earthquake in New Zealand in 1929, faint P waves turned up at European stations that lay inside the zone. Lehmann, who kept her data on cardboard cards filed, it is said, in empty oatmeal boxes, worked through the records by hand, and in 1936 she offered an explanation in a paper with one of the shortest titles in the scientific literature: P′. Inside the liquid core, she argued, there is a second, inner core, and it was from the surface of this inner core that the stray waves had been deflected into the shadow.\nThat the inner core is solid was suspected from the beginning, but it could not be demonstrated until several decades later, when more sensitive instruments became available. It is a ball of iron and nickel about 1,220 kilometres in radius, and it is thought to be roughly as hot as the surface of the Sun. It remains solid not in spite of its depth but because of it: the pressure at the centre is so great that the atoms cannot move apart, as they must if a metal is to melt. Around it, the liquid metal of the outer core is in constant motion, and it is this motion that generates the planet's magnetic field, without which a compass would be useless.\nLehmann died in 1993, at the age of 104. Nobody has seen what she discovered, and nobody ever will. The picture of the Earth's interior found in every textbook was assembled entirely from lines traced on paper, by people who reasoned patiently about why a wave had arrived a few seconds late, or had arrived where it had no business to arrive at all.",
+     "cau": [
+      {
+       "id": "R1",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nNo hole drilled since 1989 has been greater in length than the one at Kola.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Bài: \"Oil companies have since drilled wells that are longer, but these run at an angle or sideways; measured straight down, Kola has never been beaten.\" — đã có giếng DÀI hơn; Kola chỉ giữ kỷ lục về độ SÂU thẳng đứng ⇒ FALSE. Bẫy band 8: câu đề đổi \"deepest\" thành \"greater in length\" — người đọc lướt thấy \"has never been beaten\" là chọn TRUE."
+      },
+      {
+       "id": "R2",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe engineers at Kola had expected the rock at the bottom of the hole to be cooler than it was.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"the temperature was 180°C, almost twice what had been predicted\" — nhiệt độ thật gần gấp đôi dự tính ⇒ họ đã tưởng đá NGUỘI hơn ⇒ TRUE. Paraphrase đổi góc nhìn: \"almost twice what had been predicted\" → \"had expected… to be cooler than it was\"."
+      },
+      {
+       "id": "R3",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nP waves move through the Earth at a higher speed than S waves.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Về sóng S: \"They are the slower of the two\" ⇒ sóng P nhanh hơn ⇒ TRUE. Thông tin nằm ở câu nói về sóng S chứ không phải câu nói về sóng P — phải đảo chiều so sánh. Tên gọi \"Primary / Secondary\" (tới trước / tới sau) cũng xác nhận."
+      },
+      {
+       "id": "R4",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nOldham was the first scientist to record earthquake waves with an instrument.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói Oldham là \"One of the first to read the code\" và ông SO SÁNH các bản ghi (\"comparing records of distant earthquakes\") — không hề nói ai là người đầu tiên GHI được sóng bằng máy ⇒ NOT GIVEN. Bẫy: chữ \"first\" có trong bài nhưng gắn với việc ĐỌC (diễn giải), không phải việc ghi."
+      },
+      {
+       "id": "R5",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nMohorovičić believed that the two sets of waves he observed had been produced by two different earthquakes.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"He realised that both came from the same shock.\" — hai nhóm sóng cùng từ MỘT trận động đất, đi hai đường khác nhau ⇒ trái với \"two different earthquakes\" ⇒ FALSE."
+      },
+      {
+       "id": "R6",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nMost scientists rejected Lehmann's idea of an inner core when it was first published.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài kể Lehmann \"offered an explanation\" năm 1936 rồi nói chuyện lõi trong RẮN phải vài chục năm sau mới chứng minh được — không có thông tin nào về việc giới khoa học đón nhận hay bác bỏ ý tưởng lúc mới công bố ⇒ NOT GIVEN. Đừng suy từ \"could not be demonstrated until several decades later\": câu đó nói về tính RẮN của lõi, không nói về phản ứng của đồng nghiệp."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 7–10. Label the diagram below. Choose ONE WORD OR A NUMBER from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nREADING THE PLANET FROM THE OUTSIDE\nHow earthquakes revealed what no drill will ever reach\n\nThe travellers in Jules Verne's famous novel reached the centre of the Earth by climbing down the crater of a volcano. Their real counterparts have got nowhere near it. The deepest hole ever made lies on the Kola Peninsula, in the far north-west of Russia, where Soviet engineers began drilling in 1970 with the aim of going down fifteen kilometres. By 1989 they had reached 12,262 metres, and there they stopped. It was not the hardness of the rock that defeated them but heat: at the bottom of the hole the temperature was 180°C, almost twice what had been predicted, and rock that hot behaved less like a solid than like plastic, flowing back into the hole whenever the drill was withdrawn. Oil companies have since drilled wells that are longer, but these run at an angle or sideways; measured straight down, Kola has never been beaten. Yet the crust beneath the continents is, on average, about thirty-five kilometres thick, so the hole penetrates roughly a third of the outermost layer of a planet whose centre lies almost 6,400 kilometres below our feet.\nNearly everything that is known about what lies beneath has therefore been learned without going there, and the instrument of discovery has been the earthquake. When rock suddenly breaks, energy spreads outwards in waves, of which two kinds travel through the body of the planet. Primary waves, or P waves, squeeze and stretch the material in the direction in which they are moving, and they can cross solids, liquids and gases alike. Secondary waves, or S waves, shake the material from side to side. They are the slower of the two, and, crucially, they cannot pass through a liquid, which offers no resistance to being pushed sideways. Both kinds change speed, and therefore bend, wherever the material around them changes. A record made on the far side of the world is thus a coded account of everything the waves met on their way.\nOne of the first to read the code was Richard Oldham, a British geologist who had worked for many years in India. In 1906, comparing records of distant earthquakes, he found that S waves reached stations on the opposite side of the globe far later than they should have done, as though something deep inside had blocked the direct route. The Earth, he concluded, must have a central core made of different material from the rest. Three years later the Croatian scientist Andrija Mohorovičić examined the records of an earthquake near Zagreb, and noticed that stations beyond a certain distance had registered two sets of P waves rather than one. He realised that both came from the same shock. One set had travelled directly through the rocks near the surface, while the other had dived into denser rock below, where waves move faster, and had overtaken it. The boundary he had found, between the crust and the mantle beneath it, is still known by a shortened form of his name: the Moho.\nThe outline was filled in quickly. In 1913 Beno Gutenberg, working in Germany, calculated that the core begins about 2,900 kilometres down. In 1926 the English mathematician Harold Jeffreys showed that the core must be liquid, which explained why S waves did not cross it. A liquid core would also bend P waves sharply, much as a lens bends light, and so for any given earthquake there ought to be a broad ring on the distant surface of the globe where no direct P waves arrive at all. This ring became known as the shadow zone.\nIt was the shadow zone that troubled Inge Lehmann, who was in charge of Denmark's network of recording stations. The shadow was not completely dark. After a large earthquake in New Zealand in 1929, faint P waves turned up at European stations that lay inside the zone. Lehmann, who kept her data on cardboard cards filed, it is said, in empty oatmeal boxes, worked through the records by hand, and in 1936 she offered an explanation in a paper with one of the shortest titles in the scientific literature: P′. Inside the liquid core, she argued, there is a second, inner core, and it was from the surface of this inner core that the stray waves had been deflected into the shadow.\nThat the inner core is solid was suspected from the beginning, but it could not be demonstrated until several decades later, when more sensitive instruments became available. It is a ball of iron and nickel about 1,220 kilometres in radius, and it is thought to be roughly as hot as the surface of the Sun. It remains solid not in spite of its depth but because of it: the pressure at the centre is so great that the atoms cannot move apart, as they must if a metal is to melt. Around it, the liquid metal of the outer core is in constant motion, and it is this motion that generates the planet's magnetic field, without which a compass would be useless.\nLehmann died in 1993, at the age of 104. Nobody has seen what she discovered, and nobody ever will. The picture of the Earth's interior found in every textbook was assembled entirely from lines traced on paper, by people who reasoned patiently about why a wave had arrived a few seconds late, or had arrived where it had no business to arrive at all.",
+     "hinh": {
+      "w": 620,
+      "h": 400,
+      "chuThich": "Cross-section of the Earth (not to scale)",
+      "ve": [
+       {
+        "t": "circle",
+        "x": 230,
+        "y": 200,
+        "r": 150,
+        "nen": "#e9dcc3"
+       },
+       {
+        "t": "circle",
+        "x": 230,
+        "y": 200,
+        "r": 82,
+        "nen": "#f1c27d"
+       },
+       {
+        "t": "circle",
+        "x": 230,
+        "y": 200,
+        "r": 36,
+        "nen": "#d98b4a"
+       },
+       {
+        "t": "text",
+        "x": 230,
+        "y": 88,
+        "s": "mantle",
+        "co": 12,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "text",
+        "x": 230,
+        "y": 148,
+        "s": "outer core",
+        "co": 11,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "text",
+        "x": 230,
+        "y": 204,
+        "s": "inner core",
+        "co": 10,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "text",
+        "x": 230,
+        "y": 34,
+        "s": "earthquake",
+        "co": 12,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          230,
+          40
+         ],
+         [
+          230,
+          52
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          402,
+          104
+         ],
+         [
+          296,
+          148
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 408,
+        "y": 92,
+        "s": "the core begins at a depth of about",
+        "co": 11
+       },
+       {
+        "t": "o",
+        "n": 7,
+        "x": 452,
+        "y": 114
+       },
+       {
+        "t": "text",
+        "x": 506,
+        "y": 118,
+        "s": "km",
+        "co": 11
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          402,
+          196
+         ],
+         [
+          292,
+          196
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 408,
+        "y": 176,
+        "s": "S waves cannot cross this layer,",
+        "co": 11
+       },
+       {
+        "t": "text",
+        "x": 408,
+        "y": 206,
+        "s": "which is",
+        "co": 11
+       },
+       {
+        "t": "o",
+        "n": 8,
+        "x": 494,
+        "y": 202
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          402,
+          286
+         ],
+         [
+          250,
+          214
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 408,
+        "y": 274,
+        "s": "kept solid by the enormous",
+        "co": 11
+       },
+       {
+        "t": "o",
+        "n": 9,
+        "x": 452,
+        "y": 296
+       },
+       {
+        "t": "path",
+        "d": "M 84.5 236.3 A 150 150 0 0 0 133.6 314.9",
+        "mau": "#b3312c",
+        "day": 7
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          78,
+          336
+         ],
+         [
+          100,
+          286
+         ]
+        ],
+        "mui": true,
+        "mau": "#333"
+       },
+       {
+        "t": "text",
+        "x": 12,
+        "y": 352,
+        "s": "no direct P waves expected here:",
+        "co": 11
+       },
+       {
+        "t": "text",
+        "x": 12,
+        "y": 376,
+        "s": "the",
+        "co": 11
+       },
+       {
+        "t": "o",
+        "n": 10,
+        "x": 80,
+        "y": 372
+       },
+       {
+        "t": "text",
+        "x": 132,
+        "y": 376,
+        "s": "zone",
+        "co": 11
+       }
+      ]
+     },
+     "cau": [
+      {
+       "id": "R7",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD OR A NUMBER from the passage for each answer.\nThe interior of the Earth as revealed by earthquake waves — Ô số 7 trên hình: ___",
+       "dapAn": [
+        "2,900",
+        "2900"
+       ],
+       "giaiThich": "Hình: \"the core begins at a depth of about ___ km\" = \"calculated that the core begins about 2,900 kilometres down\" ⇒ 2,900. Bẫy số: 6,400 (tâm Trái Đất), 1,220 (bán kính lõi trong), 35 (độ dày vỏ)."
+      },
+      {
+       "id": "R8",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD OR A NUMBER from the passage for each answer.\nThe interior of the Earth as revealed by earthquake waves — Ô số 8 trên hình: ___",
+       "dapAn": [
+        "liquid"
+       ],
+       "giaiThich": "Hình chỉ vào lõi ngoài: \"S waves cannot cross this layer, which is ___\" = \"Harold Jeffreys showed that the core must be liquid, which explained why S waves did not cross it\" ⇒ liquid. Đoạn 2 đã chuẩn bị: sóng S \"cannot pass through a liquid\"."
+      },
+      {
+       "id": "R9",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD OR A NUMBER from the passage for each answer.\nThe interior of the Earth as revealed by earthquake waves — Ô số 9 trên hình: ___",
+       "dapAn": [
+        "pressure"
+       ],
+       "giaiThich": "Hình chỉ vào lõi trong: \"kept solid by the enormous ___\" = \"It remains solid not in spite of its depth but because of it: the pressure at the centre is so great that the atoms cannot move apart\" ⇒ pressure. Bẫy \"depth\": độ sâu là nguyên nhân gián tiếp, còn thứ \"enormous\" giữ cho kim loại rắn là áp suất; \"heat\" là thứ đáng lẽ làm nó chảy."
+      },
+      {
+       "id": "R10",
+       "kieu": "dien",
+       "de": "Label the diagram below. Choose ONE WORD OR A NUMBER from the passage for each answer.\nThe interior of the Earth as revealed by earthquake waves — Ô số 10 trên hình: ___",
+       "dapAn": [
+        "shadow"
+       ],
+       "giaiThich": "Hình: dải bề mặt xa tâm chấn \"no direct P waves expected here: the ___ zone\" = \"a broad ring… where no direct P waves arrive at all. This ring became known as the shadow zone.\" ⇒ shadow."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 11–13. Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nREADING THE PLANET FROM THE OUTSIDE\nHow earthquakes revealed what no drill will ever reach\n\nThe travellers in Jules Verne's famous novel reached the centre of the Earth by climbing down the crater of a volcano. Their real counterparts have got nowhere near it. The deepest hole ever made lies on the Kola Peninsula, in the far north-west of Russia, where Soviet engineers began drilling in 1970 with the aim of going down fifteen kilometres. By 1989 they had reached 12,262 metres, and there they stopped. It was not the hardness of the rock that defeated them but heat: at the bottom of the hole the temperature was 180°C, almost twice what had been predicted, and rock that hot behaved less like a solid than like plastic, flowing back into the hole whenever the drill was withdrawn. Oil companies have since drilled wells that are longer, but these run at an angle or sideways; measured straight down, Kola has never been beaten. Yet the crust beneath the continents is, on average, about thirty-five kilometres thick, so the hole penetrates roughly a third of the outermost layer of a planet whose centre lies almost 6,400 kilometres below our feet.\nNearly everything that is known about what lies beneath has therefore been learned without going there, and the instrument of discovery has been the earthquake. When rock suddenly breaks, energy spreads outwards in waves, of which two kinds travel through the body of the planet. Primary waves, or P waves, squeeze and stretch the material in the direction in which they are moving, and they can cross solids, liquids and gases alike. Secondary waves, or S waves, shake the material from side to side. They are the slower of the two, and, crucially, they cannot pass through a liquid, which offers no resistance to being pushed sideways. Both kinds change speed, and therefore bend, wherever the material around them changes. A record made on the far side of the world is thus a coded account of everything the waves met on their way.\nOne of the first to read the code was Richard Oldham, a British geologist who had worked for many years in India. In 1906, comparing records of distant earthquakes, he found that S waves reached stations on the opposite side of the globe far later than they should have done, as though something deep inside had blocked the direct route. The Earth, he concluded, must have a central core made of different material from the rest. Three years later the Croatian scientist Andrija Mohorovičić examined the records of an earthquake near Zagreb, and noticed that stations beyond a certain distance had registered two sets of P waves rather than one. He realised that both came from the same shock. One set had travelled directly through the rocks near the surface, while the other had dived into denser rock below, where waves move faster, and had overtaken it. The boundary he had found, between the crust and the mantle beneath it, is still known by a shortened form of his name: the Moho.\nThe outline was filled in quickly. In 1913 Beno Gutenberg, working in Germany, calculated that the core begins about 2,900 kilometres down. In 1926 the English mathematician Harold Jeffreys showed that the core must be liquid, which explained why S waves did not cross it. A liquid core would also bend P waves sharply, much as a lens bends light, and so for any given earthquake there ought to be a broad ring on the distant surface of the globe where no direct P waves arrive at all. This ring became known as the shadow zone.\nIt was the shadow zone that troubled Inge Lehmann, who was in charge of Denmark's network of recording stations. The shadow was not completely dark. After a large earthquake in New Zealand in 1929, faint P waves turned up at European stations that lay inside the zone. Lehmann, who kept her data on cardboard cards filed, it is said, in empty oatmeal boxes, worked through the records by hand, and in 1936 she offered an explanation in a paper with one of the shortest titles in the scientific literature: P′. Inside the liquid core, she argued, there is a second, inner core, and it was from the surface of this inner core that the stray waves had been deflected into the shadow.\nThat the inner core is solid was suspected from the beginning, but it could not be demonstrated until several decades later, when more sensitive instruments became available. It is a ball of iron and nickel about 1,220 kilometres in radius, and it is thought to be roughly as hot as the surface of the Sun. It remains solid not in spite of its depth but because of it: the pressure at the centre is so great that the atoms cannot move apart, as they must if a metal is to melt. Around it, the liquid metal of the outer core is in constant motion, and it is this motion that generates the planet's magnetic field, without which a compass would be useless.\nLehmann died in 1993, at the age of 104. Nobody has seen what she discovered, and nobody ever will. The picture of the Earth's interior found in every textbook was assembled entirely from lines traced on paper, by people who reasoned patiently about why a wave had arrived a few seconds late, or had arrived where it had no business to arrive at all.\n\n────────\nCâu 11–13. Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.\nWhat prevented the engineers at Kola from drilling any deeper? (11) ______\nIn which country did the earthquake occur whose records led Lehmann to her discovery? (12) ______\nWhat is produced by the movement of the outer core? (13) ______",
+     "cau": [
+      {
+       "id": "R11",
+       "kieu": "dien",
+       "dapAn": [
+        "heat",
+        "the heat"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.\nWhat prevented the engineers at Kola from drilling any deeper? ___",
+       "giaiThich": "\"It was not the hardness of the rock that defeated them but heat\" ⇒ heat. Câu chẻ phủ định \"It was not X… but Y\": X (độ cứng của đá) là bẫy. \"prevented… from drilling any deeper\" = \"defeated them\". Cũng nhận \"the heat\"."
+      },
+      {
+       "id": "R12",
+       "kieu": "dien",
+       "dapAn": [
+        "New Zealand"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.\nIn which country did the earthquake occur whose records led Lehmann to her discovery? ___",
+       "giaiThich": "\"After a large earthquake in New Zealand in 1929, faint P waves turned up at European stations\" ⇒ New Zealand. Bẫy \"Denmark\" (nơi Lehmann làm việc) và \"European stations\" (nơi GHI được sóng, không phải nơi xảy ra động đất); Zagreb là trận của Mohorovičić."
+      },
+      {
+       "id": "R13",
+       "kieu": "dien",
+       "dapAn": [
+        "magnetic field"
+       ],
+       "de": "Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.\nWhat is produced by the movement of the outer core? ___",
+       "giaiThich": "\"the liquid metal of the outer core is in constant motion, and it is this motion that generates the planet's magnetic field\" ⇒ magnetic field (hai từ — đúng giới hạn; \"planet's magnetic field\" là ba từ, vượt). \"produced by the movement\" = \"this motion that generates\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 14–20. Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.",
+     "doan": "READING PASSAGE 2\nA LANGUAGE IS BORN\nWhat a group of deaf schoolchildren in Nicaragua taught linguists\n\nA  Languages do not ordinarily begin. Every tongue spoken today was learned by its speakers from older speakers, who learned it from theirs, in a chain that disappears into prehistory and whose first links are beyond recovery. How a language might come into being where none existed was therefore regarded for a long time as a subject fit for speculation rather than research; in 1866 the leading linguistic society of Paris went so far as to announce that it would accept no more papers on the matter. That makes what happened in Nicaragua in the 1980s all the more remarkable. There, within the lifetime of people who are still alive, a language appeared where there had been none before, and researchers were on hand to watch.\nB  Until the late 1970s, deaf people in Nicaragua had little contact with one another. Most of them lived among hearing relatives, with whom they communicated by means of 'home signs': gestures invented within one family, adequate for everyday needs and understood by nobody outside it. The psychologist Susan Goldin-Meadow, who has studied such systems in several countries, has shown that they are more orderly than might be expected; a child will tend, for example, to arrange gestures in a consistent sequence. But a home-sign system has only one fluent user. It cannot be handed on, and it dies with the person who made it.\nC  The situation changed in 1977, when a centre for special education opened in the capital, Managua. A vocational school for deaf adolescents followed in 1980, and within a few years the two institutions were attended by more than four hundred deaf pupils. Nobody set out to give these pupils a sign language. On the contrary, their teachers, following the method then favoured in much of the world, tried to train them to lip-read and to speak Spanish, and signing was discouraged in the classroom. The lessons achieved very little. In the playground, however, and on the buses that carried them to and from school, the children pooled the gestures that each had brought from home, and a shared, makeshift means of communication arose.\nD  The staff could not follow what their pupils were saying to one another, and in 1986 the Ministry of Education asked for help from Judy Kegl, an American linguist who specialised in sign languages. Kegl began with the adolescents at the vocational school, and what she found there resembled a pidgin, the simplified contact language that arises when adults with no tongue in common have to deal with one another: the vocabulary was shared, but there were few fixed rules, and no two signers did things in quite the same way. It was when she turned to the primary school that she was astonished. The youngest children, who had been exposed to signing for the shortest time, signed faster and more fluently than their elders, and with regularities that the older pupils lacked. They were not simply imitating the model in front of them. They were improving on it.\nE  What that improvement consists of has been examined most closely by Ann Senghas, who has compared successive 'cohorts' of signers: those who entered the community before 1984, and those who arrived later. In a study published in 2004 with two colleagues, signers were shown a cartoon in which a cat, having swallowed a bowling ball, rolls helplessly down a steep street, and were asked to describe it. Hearing Spanish speakers, gesturing as they talked, typically made a single movement, the hand circling as it travelled downwards. So did most signers of the first cohort. The younger signers overwhelmingly did something different: they produced one sign for rolling, and then a separate sign for descending. The event had been broken into parts that could be combined with others, and it is precisely this building of messages out of discrete, reusable elements that distinguishes a language from pantomime, however expressive the pantomime may be.\nF  For some scholars, the conclusion is obvious. The psychologist Steven Pinker cited Nicaragua as the best evidence available that children are born equipped for grammar: given only fragmentary material to work with, they supply the structure themselves. The case also seemed to vindicate the linguist Derek Bickerton, who had argued years earlier, from his study of the creole languages of Hawaii and elsewhere, that when adults produce a pidgin it is their children who turn it into a complete language. The weakness of the argument from creoles had always been that the crucial generation was long dead. In Managua, it was sitting in the classroom.\nG  Others have drawn more cautious lessons. The language was not created by a single generation in a single leap: each cohort learned from the one before and passed on something richer to the next, and the process has not yet come to an end. Nor did the language spring from children's minds in isolation, for isolated home-signers, as Goldin-Meadow's work shows, get only so far. What Nicaragua added was a community of several hundred users, with new learners arriving every year. Age mattered too. Those who joined as adolescents or adults have, on the whole, never mastered the newer forms, however long they have used the language; those who arrived before the age of about ten acquired them without effort. Whether one reads all this as proof of an inborn faculty or of the power of social interaction probably depends on what one believed beforehand. What is not in dispute is that it took both young children and a crowd.",
+     "cau": [
+      {
+       "id": "R14",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph A",
+       "luaChon": [
+        "i. A dispute over who deserves the credit",
+        "ii. The limits of a system with a single user",
+        "iii. Earlier claims apparently confirmed",
+        "iv. A question long considered beyond investigation",
+        "v. How the language spread to neighbouring countries",
+        "vi. One event, two ways of conveying it",
+        "vii. The unplanned result of a policy that failed",
+        "viii. Why numbers and timing both mattered",
+        "ix. Teachers who learned from their pupils",
+        "x. Skill found where it was least expected"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn A: nguồn gốc ngôn ngữ từng bị coi là \"a subject fit for speculation rather than research\", hội ngôn ngữ học Paris năm 1866 còn từ chối nhận bài ⇒ iv (câu hỏi lâu nay bị coi là không nghiên cứu được). Tiêu đề không trùng chữ nào với đoạn — phải nắm Ý."
+      },
+      {
+       "id": "R15",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph B",
+       "luaChon": [
+        "i. A dispute over who deserves the credit",
+        "ii. The limits of a system with a single user",
+        "iii. Earlier claims apparently confirmed",
+        "iv. A question long considered beyond investigation",
+        "v. How the language spread to neighbouring countries",
+        "vi. One event, two ways of conveying it",
+        "vii. The unplanned result of a policy that failed",
+        "viii. Why numbers and timing both mattered",
+        "ix. Teachers who learned from their pupils",
+        "x. Skill found where it was least expected"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn B: \"home signs\" có trật tự nhất định nhưng \"has only one fluent user. It cannot be handed on, and it dies with the person who made it\" ⇒ ii (giới hạn của một hệ thống chỉ có một người dùng). Ý về Goldin-Meadow (có trật tự) chỉ là bước đệm trước \"But…\"."
+      },
+      {
+       "id": "R16",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph C",
+       "luaChon": [
+        "i. A dispute over who deserves the credit",
+        "ii. The limits of a system with a single user",
+        "iii. Earlier claims apparently confirmed",
+        "iv. A question long considered beyond investigation",
+        "v. How the language spread to neighbouring countries",
+        "vi. One event, two ways of conveying it",
+        "vii. The unplanned result of a policy that failed",
+        "viii. Why numbers and timing both mattered",
+        "ix. Teachers who learned from their pupils",
+        "x. Skill found where it was least expected"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Đoạn C: chính sách dạy đọc môi – nói tiếng Tây Ban Nha \"achieved very little\", nhưng ngoài sân chơi và trên xe buýt lũ trẻ tự gộp ký hiệu ⇒ kết quả không ai định trước của một chính sách thất bại ⇒ vii. \"Nobody set out to give these pupils a sign language\" = \"unplanned\". Bẫy ix: giáo viên KHÔNG học được gì từ học trò (đoạn D: họ không hiểu nổi)."
+      },
+      {
+       "id": "R17",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph D",
+       "luaChon": [
+        "i. A dispute over who deserves the credit",
+        "ii. The limits of a system with a single user",
+        "iii. Earlier claims apparently confirmed",
+        "iv. A question long considered beyond investigation",
+        "v. How the language spread to neighbouring countries",
+        "vi. One event, two ways of conveying it",
+        "vii. The unplanned result of a policy that failed",
+        "viii. Why numbers and timing both mattered",
+        "ix. Teachers who learned from their pupils",
+        "x. Skill found where it was least expected"
+       ],
+       "dapAn": 9,
+       "giaiThich": "Đoạn D: Kegl kinh ngạc vì lũ trẻ NHỎ NHẤT, tiếp xúc ít thời gian nhất, lại ra ký hiệu nhanh và có quy tắc hơn ⇒ x (kỹ năng ở nơi ít ngờ nhất). Bẫy ix (\"Teachers who learned from their pupils\"): đoạn chỉ nói giáo viên không theo kịp nên phải mời chuyên gia."
+      },
+      {
+       "id": "R18",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph E",
+       "luaChon": [
+        "i. A dispute over who deserves the credit",
+        "ii. The limits of a system with a single user",
+        "iii. Earlier claims apparently confirmed",
+        "iv. A question long considered beyond investigation",
+        "v. How the language spread to neighbouring countries",
+        "vi. One event, two ways of conveying it",
+        "vii. The unplanned result of a policy that failed",
+        "viii. Why numbers and timing both mattered",
+        "ix. Teachers who learned from their pupils",
+        "x. Skill found where it was least expected"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Đoạn E: cùng một cảnh con mèo lăn xuống dốc — người nghe + lứa đầu dùng MỘT cử động, lứa sau tách thành HAI ký hiệu nối tiếp ⇒ vi (một sự kiện, hai cách diễn đạt)."
+      },
+      {
+       "id": "R19",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph F",
+       "luaChon": [
+        "i. A dispute over who deserves the credit",
+        "ii. The limits of a system with a single user",
+        "iii. Earlier claims apparently confirmed",
+        "iv. A question long considered beyond investigation",
+        "v. How the language spread to neighbouring countries",
+        "vi. One event, two ways of conveying it",
+        "vii. The unplanned result of a policy that failed",
+        "viii. Why numbers and timing both mattered",
+        "ix. Teachers who learned from their pupils",
+        "x. Skill found where it was least expected"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn F: Pinker coi đây là bằng chứng tốt nhất cho năng lực ngữ pháp bẩm sinh; trường hợp này \"seemed to vindicate\" Bickerton, người đã lập luận từ nhiều năm trước ⇒ iii (những nhận định trước đó có vẻ được xác nhận). \"vindicate\" = chứng tỏ ai đó đã đúng; \"apparently\" trong tiêu đề khớp \"seemed to\". Bẫy i (tranh giành công lao): không có."
+      },
+      {
+       "id": "R20",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph G",
+       "luaChon": [
+        "i. A dispute over who deserves the credit",
+        "ii. The limits of a system with a single user",
+        "iii. Earlier claims apparently confirmed",
+        "iv. A question long considered beyond investigation",
+        "v. How the language spread to neighbouring countries",
+        "vi. One event, two ways of conveying it",
+        "vii. The unplanned result of a policy that failed",
+        "viii. Why numbers and timing both mattered",
+        "ix. Teachers who learned from their pupils",
+        "x. Skill found where it was least expected"
+       ],
+       "dapAn": 7,
+       "giaiThich": "Đoạn G: cần một CỘNG ĐỒNG vài trăm người, người mới tới mỗi năm (numbers) + tuổi bắt đầu trước khoảng mười (timing) ⇒ viii. Câu kết gói cả hai: \"it took both young children and a crowd\". Bẫy v (lan sang nước khác): không hề được nhắc."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 21–24. Look at the following statements (Questions 21–24) and the list of researchers below. Match each statement with the correct researcher, A–E.",
+     "doan": "READING PASSAGE 2\nA LANGUAGE IS BORN\nWhat a group of deaf schoolchildren in Nicaragua taught linguists\n\nA  Languages do not ordinarily begin. Every tongue spoken today was learned by its speakers from older speakers, who learned it from theirs, in a chain that disappears into prehistory and whose first links are beyond recovery. How a language might come into being where none existed was therefore regarded for a long time as a subject fit for speculation rather than research; in 1866 the leading linguistic society of Paris went so far as to announce that it would accept no more papers on the matter. That makes what happened in Nicaragua in the 1980s all the more remarkable. There, within the lifetime of people who are still alive, a language appeared where there had been none before, and researchers were on hand to watch.\nB  Until the late 1970s, deaf people in Nicaragua had little contact with one another. Most of them lived among hearing relatives, with whom they communicated by means of 'home signs': gestures invented within one family, adequate for everyday needs and understood by nobody outside it. The psychologist Susan Goldin-Meadow, who has studied such systems in several countries, has shown that they are more orderly than might be expected; a child will tend, for example, to arrange gestures in a consistent sequence. But a home-sign system has only one fluent user. It cannot be handed on, and it dies with the person who made it.\nC  The situation changed in 1977, when a centre for special education opened in the capital, Managua. A vocational school for deaf adolescents followed in 1980, and within a few years the two institutions were attended by more than four hundred deaf pupils. Nobody set out to give these pupils a sign language. On the contrary, their teachers, following the method then favoured in much of the world, tried to train them to lip-read and to speak Spanish, and signing was discouraged in the classroom. The lessons achieved very little. In the playground, however, and on the buses that carried them to and from school, the children pooled the gestures that each had brought from home, and a shared, makeshift means of communication arose.\nD  The staff could not follow what their pupils were saying to one another, and in 1986 the Ministry of Education asked for help from Judy Kegl, an American linguist who specialised in sign languages. Kegl began with the adolescents at the vocational school, and what she found there resembled a pidgin, the simplified contact language that arises when adults with no tongue in common have to deal with one another: the vocabulary was shared, but there were few fixed rules, and no two signers did things in quite the same way. It was when she turned to the primary school that she was astonished. The youngest children, who had been exposed to signing for the shortest time, signed faster and more fluently than their elders, and with regularities that the older pupils lacked. They were not simply imitating the model in front of them. They were improving on it.\nE  What that improvement consists of has been examined most closely by Ann Senghas, who has compared successive 'cohorts' of signers: those who entered the community before 1984, and those who arrived later. In a study published in 2004 with two colleagues, signers were shown a cartoon in which a cat, having swallowed a bowling ball, rolls helplessly down a steep street, and were asked to describe it. Hearing Spanish speakers, gesturing as they talked, typically made a single movement, the hand circling as it travelled downwards. So did most signers of the first cohort. The younger signers overwhelmingly did something different: they produced one sign for rolling, and then a separate sign for descending. The event had been broken into parts that could be combined with others, and it is precisely this building of messages out of discrete, reusable elements that distinguishes a language from pantomime, however expressive the pantomime may be.\nF  For some scholars, the conclusion is obvious. The psychologist Steven Pinker cited Nicaragua as the best evidence available that children are born equipped for grammar: given only fragmentary material to work with, they supply the structure themselves. The case also seemed to vindicate the linguist Derek Bickerton, who had argued years earlier, from his study of the creole languages of Hawaii and elsewhere, that when adults produce a pidgin it is their children who turn it into a complete language. The weakness of the argument from creoles had always been that the crucial generation was long dead. In Managua, it was sitting in the classroom.\nG  Others have drawn more cautious lessons. The language was not created by a single generation in a single leap: each cohort learned from the one before and passed on something richer to the next, and the process has not yet come to an end. Nor did the language spring from children's minds in isolation, for isolated home-signers, as Goldin-Meadow's work shows, get only so far. What Nicaragua added was a community of several hundred users, with new learners arriving every year. Age mattered too. Those who joined as adolescents or adults have, on the whole, never mastered the newer forms, however long they have used the language; those who arrived before the age of about ten acquired them without effort. Whether one reads all this as proof of an inborn faculty or of the power of social interaction probably depends on what one believed beforehand. What is not in dispute is that it took both young children and a crowd.",
+     "cau": [
+      {
+       "id": "R21",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 21–24) and the list of researchers below. Match each statement with the correct researcher, A–E.\nhad proposed, before the events in Nicaragua, that the young convert a rudimentary system into a full language",
+       "luaChon": [
+        "A. Susan Goldin-Meadow",
+        "B. Judy Kegl",
+        "C. Ann Senghas",
+        "D. Steven Pinker",
+        "E. Derek Bickerton"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"Derek Bickerton, who had argued years earlier, from his study of the creole languages… that when adults produce a pidgin it is their children who turn it into a complete language\" ⇒ E. \"before the events in Nicaragua\" = \"years earlier\"; \"a rudimentary system\" = \"a pidgin\"; \"the young\" = \"their children\". Bẫy D (Pinker): ông nói SAU, lấy Nicaragua làm bằng chứng."
+      },
+      {
+       "id": "R22",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 21–24) and the list of researchers below. Match each statement with the correct researcher, A–E.\nwas surprised to find that the newest learners outperformed more experienced ones",
+       "luaChon": [
+        "A. Susan Goldin-Meadow",
+        "B. Judy Kegl",
+        "C. Ann Senghas",
+        "D. Steven Pinker",
+        "E. Derek Bickerton"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Kegl: \"It was when she turned to the primary school that she was astonished. The youngest children… signed faster and more fluently than their elders\" ⇒ B. \"the newest learners\" = \"exposed to signing for the shortest time\"; \"outperformed\" = \"faster and more fluently\". Bẫy C (Senghas): bà SO SÁNH các lứa một cách có hệ thống, nhưng người \"was surprised\" là Kegl."
+      },
+      {
+       "id": "R23",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 21–24) and the list of researchers below. Match each statement with the correct researcher, A–E.\ndemonstrated that gestures devised within one household show a degree of regularity",
+       "luaChon": [
+        "A. Susan Goldin-Meadow",
+        "B. Judy Kegl",
+        "C. Ann Senghas",
+        "D. Steven Pinker",
+        "E. Derek Bickerton"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Goldin-Meadow \"has shown that they are more orderly than might be expected; a child will tend… to arrange gestures in a consistent sequence\" ⇒ A. \"devised within one household\" = \"invented within one family\"; \"a degree of regularity\" = \"more orderly than might be expected\"."
+      },
+      {
+       "id": "R24",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 21–24) and the list of researchers below. Match each statement with the correct researcher, A–E.\nregarded the Nicaraguan case as a sign that humans have a built-in capacity for grammar",
+       "luaChon": [
+        "A. Susan Goldin-Meadow",
+        "B. Judy Kegl",
+        "C. Ann Senghas",
+        "D. Steven Pinker",
+        "E. Derek Bickerton"
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"Steven Pinker cited Nicaragua as the best evidence available that children are born equipped for grammar\" ⇒ D. \"a built-in capacity\" = \"born equipped\". Phương án C (Senghas) không được dùng — bà mô tả hiện tượng chứ bài không gán cho bà quan điểm bẩm sinh."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 25–26. Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 2\nA LANGUAGE IS BORN\nWhat a group of deaf schoolchildren in Nicaragua taught linguists\n\nA  Languages do not ordinarily begin. Every tongue spoken today was learned by its speakers from older speakers, who learned it from theirs, in a chain that disappears into prehistory and whose first links are beyond recovery. How a language might come into being where none existed was therefore regarded for a long time as a subject fit for speculation rather than research; in 1866 the leading linguistic society of Paris went so far as to announce that it would accept no more papers on the matter. That makes what happened in Nicaragua in the 1980s all the more remarkable. There, within the lifetime of people who are still alive, a language appeared where there had been none before, and researchers were on hand to watch.\nB  Until the late 1970s, deaf people in Nicaragua had little contact with one another. Most of them lived among hearing relatives, with whom they communicated by means of 'home signs': gestures invented within one family, adequate for everyday needs and understood by nobody outside it. The psychologist Susan Goldin-Meadow, who has studied such systems in several countries, has shown that they are more orderly than might be expected; a child will tend, for example, to arrange gestures in a consistent sequence. But a home-sign system has only one fluent user. It cannot be handed on, and it dies with the person who made it.\nC  The situation changed in 1977, when a centre for special education opened in the capital, Managua. A vocational school for deaf adolescents followed in 1980, and within a few years the two institutions were attended by more than four hundred deaf pupils. Nobody set out to give these pupils a sign language. On the contrary, their teachers, following the method then favoured in much of the world, tried to train them to lip-read and to speak Spanish, and signing was discouraged in the classroom. The lessons achieved very little. In the playground, however, and on the buses that carried them to and from school, the children pooled the gestures that each had brought from home, and a shared, makeshift means of communication arose.\nD  The staff could not follow what their pupils were saying to one another, and in 1986 the Ministry of Education asked for help from Judy Kegl, an American linguist who specialised in sign languages. Kegl began with the adolescents at the vocational school, and what she found there resembled a pidgin, the simplified contact language that arises when adults with no tongue in common have to deal with one another: the vocabulary was shared, but there were few fixed rules, and no two signers did things in quite the same way. It was when she turned to the primary school that she was astonished. The youngest children, who had been exposed to signing for the shortest time, signed faster and more fluently than their elders, and with regularities that the older pupils lacked. They were not simply imitating the model in front of them. They were improving on it.\nE  What that improvement consists of has been examined most closely by Ann Senghas, who has compared successive 'cohorts' of signers: those who entered the community before 1984, and those who arrived later. In a study published in 2004 with two colleagues, signers were shown a cartoon in which a cat, having swallowed a bowling ball, rolls helplessly down a steep street, and were asked to describe it. Hearing Spanish speakers, gesturing as they talked, typically made a single movement, the hand circling as it travelled downwards. So did most signers of the first cohort. The younger signers overwhelmingly did something different: they produced one sign for rolling, and then a separate sign for descending. The event had been broken into parts that could be combined with others, and it is precisely this building of messages out of discrete, reusable elements that distinguishes a language from pantomime, however expressive the pantomime may be.\nF  For some scholars, the conclusion is obvious. The psychologist Steven Pinker cited Nicaragua as the best evidence available that children are born equipped for grammar: given only fragmentary material to work with, they supply the structure themselves. The case also seemed to vindicate the linguist Derek Bickerton, who had argued years earlier, from his study of the creole languages of Hawaii and elsewhere, that when adults produce a pidgin it is their children who turn it into a complete language. The weakness of the argument from creoles had always been that the crucial generation was long dead. In Managua, it was sitting in the classroom.\nG  Others have drawn more cautious lessons. The language was not created by a single generation in a single leap: each cohort learned from the one before and passed on something richer to the next, and the process has not yet come to an end. Nor did the language spring from children's minds in isolation, for isolated home-signers, as Goldin-Meadow's work shows, get only so far. What Nicaragua added was a community of several hundred users, with new learners arriving every year. Age mattered too. Those who joined as adolescents or adults have, on the whole, never mastered the newer forms, however long they have used the language; those who arrived before the age of about ten acquired them without effort. Whether one reads all this as proof of an inborn faculty or of the power of social interaction probably depends on what one believed beforehand. What is not in dispute is that it took both young children and a crowd.\n\n────────\nCâu 25–26. Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.\nApart from the playground, the place where the children first combined their home signs was on (25) ______.\nIn the 2004 study, hearing people and the earliest signers represented the cat's journey with one (26) ______ of the hand.",
+     "cau": [
+      {
+       "id": "R25",
+       "kieu": "dien",
+       "dapAn": [
+        "buses"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.\nApart from the playground, the place where the children first combined their home signs was on ___.",
+       "giaiThich": "\"In the playground, however, and on the buses that carried them to and from school, the children pooled the gestures that each had brought from home\" ⇒ buses. \"combined\" = \"pooled\". Bẫy \"classroom\": nơi ký hiệu bị CẤM."
+      },
+      {
+       "id": "R26",
+       "kieu": "dien",
+       "dapAn": [
+        "movement"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.\nIn the 2004 study, hearing people and the earliest signers represented the cat's journey with one ___ of the hand.",
+       "giaiThich": "\"Hearing Spanish speakers… typically made a single movement, the hand circling as it travelled downwards. So did most signers of the first cohort.\" ⇒ movement. \"one ___ of the hand\" = \"a single movement\"; \"the earliest signers\" = \"the first cohort\". Bẫy \"sign\": lứa SAU mới dùng \"one sign… a separate sign\" (hai ký hiệu)."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 27–32. Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+     "doan": "READING PASSAGE 3\nTHE ARITHMETIC OF FAIRNESS\nWhy an 'unbiased' algorithm may be a contradiction in terms\n\nWhen a bank refuses a loan, or a court refuses bail, the decision was until recently made by a person, and a person can be asked for reasons. Increasingly, the decision comes instead from a statistical model that has learned from earlier cases what kind of applicant tends to repay and what kind of defendant tends to reoffend. The advocates of such systems make a claim that is difficult to dismiss: human judges are inconsistent and are swayed by things that ought to be irrelevant, whereas a model at least treats like cases alike. Their opponents reply that a model trained on the record of an unjust past will reproduce that injustice, and will do so with an air of objectivity that it has not earned. I think that both sides are right, and that the most instructive episode in the short history of this debate shows why the argument cannot be settled by better engineering.\nThe episode concerns a program used in American courts to estimate how likely a defendant is to commit a further offence. In 2016, journalists at the news organisation ProPublica obtained the scores that had been given to more than seven thousand people arrested in a single county in Florida, and compared them with what those people actually did over the following two years. The result was stark. Among defendants who did not go on to reoffend, black defendants had been wrongly labelled as high-risk almost twice as often as white ones; among those who did reoffend, it was white defendants who had more often been wrongly rated as low-risk. The program, the journalists concluded, was biased.\nThe company that made it replied not by disputing these figures but by producing figures of its own. A score, it pointed out, meant the same thing whoever received it: of the defendants rated as high-risk, roughly the same proportion went on to reoffend whether they were black or white. By that test, which is the one most statisticians would have thought of first, the program was scrupulously even-handed. Race, moreover, was not among the pieces of information that it was given.\nWithin months, two groups of researchers, working independently, proved that the quarrel could not be resolved, because it was not a quarrel about facts. If two groups differ in how often the predicted outcome actually occurs among them, as the two groups in the Florida records did, then no predictor that makes any mistakes at all, however it is built, can meet both standards at once. Scores that mean the same for everyone entail unequal rates of error, and equal rates of error entail scores that mean different things. This is not a defect in one piece of software. It is arithmetic, and it applies with equal force to a human judge, whose errors have simply never been counted.\nThe usual response among engineers has been to treat the matter as one of selecting the right definition. There are by now some twenty formal definitions of fairness in the technical literature, together with software that will measure a model against any of them. I do not doubt the value of such tools; a bias cannot be corrected until it has been measured. But they encourage the belief that fairness is a property of the model. The Florida case suggests otherwise. Whether it is worse to detain a person who would have been harmless than to release one who will do harm, and how many errors of the first kind we will tolerate in order to prevent one of the second, are not questions that have a technical answer. They are the questions that legislatures and courts exist to decide, and they were being decided, in effect, by whoever chose the settings.\nA second difficulty lies upstream of the model altogether. What the program predicted was not crime but rearrest, since arrests are what the records contain. If the police patrol some districts more heavily than others, the residents of those districts will be arrested more often for the same behaviour, and a model that predicts those arrests perfectly will be perfectly faithful to the pattern of policing. Nor does it help to remove the sensitive category from the data, since an address, a school or an employment history will carry much the same information indirectly. Accuracy measured against a distorted record is not a virtue.\nNone of this is an argument for handing such decisions back to unaided human judgement. The studies we have of judges, loan officers and recruiters are hardly reassuring, and human beings suffer from one decisive disadvantage when compared with software: their reasoning cannot be inspected, run again on a different set of cases, or corrected at a single stroke. The errors of a model, once someone looks for them, can be counted, published and argued over, which is exactly what happened in Florida. It is a curious feature of the whole controversy that the scandal was possible only because the system was, in this narrow sense, more open to scrutiny than the judges it advised.\nMy conclusion is that the demand for 'unbiased' algorithms, understandable though it is, is a demand for something that cannot exist, and that it distracts attention from two demands that can be met. The first is that those who deploy a system should be obliged to state which errors it has been designed to minimise, and at whose expense: a choice that ought to be made in public, by people who can be held to account, and not left to a supplier. The second is that anyone affected by a decision should be able to learn the grounds for it and to contest it before a human being with the authority to overturn it. A system that satisfies both conditions will still make mistakes. But they will be mistakes that we have chosen to risk, and that seems to me to be as much as fairness can mean.",
+     "cau": [
+      {
+       "id": "R27",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe case made by supporters of decision-making software deserves to be taken seriously.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Tác giả: \"The advocates of such systems make a claim that is difficult to dismiss\" và sau đó \"I think that both sides are right\" ⇒ lập luận của phe ủng hộ đáng được coi trọng ⇒ YES. \"difficult to dismiss\" = \"deserves to be taken seriously\"."
+      },
+      {
+       "id": "R28",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe program examined by the journalists was in use in the courts of every American state.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói \"a program used in American courts\" và số liệu của \"a single county in Florida\" — không nói chương trình được dùng ở MỌI bang hay chỉ một số ⇒ NOT GIVEN. Bẫy khái quát hoá: \"American courts\" ≠ \"the courts of every American state\"."
+      },
+      {
+       "id": "R29",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe company showed that the journalists had made errors in their calculations.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"The company that made it replied not by disputing these figures but by producing figures of its own.\" — công ty KHÔNG chê số liệu của nhà báo sai, mà đưa ra một phép đo khác ⇒ trái với câu đề ⇒ NO."
+      },
+      {
+       "id": "R30",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe mathematical limit identified by the researchers affects human decision-makers as well as software.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"It is arithmetic, and it applies with equal force to a human judge, whose errors have simply never been counted.\" ⇒ YES. \"affects human decision-makers as well as software\" = \"applies with equal force to a human judge\"."
+      },
+      {
+       "id": "R31",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nSoftware that tests a model against definitions of fairness serves no useful purpose.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"I do not doubt the value of such tools; a bias cannot be corrected until it has been measured.\" — tác giả công nhận chúng có ích, chỉ phê phán niềm tin mà chúng tạo ra ⇒ trái với \"serves no useful purpose\" ⇒ NO. Bẫy: đoạn này phê phán, nên dễ đoán vội là tác giả phủ nhận công cụ."
+      },
+      {
+       "id": "R32",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nSome legislatures have already passed laws specifying which errors such systems should avoid.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Tác giả nói đó là câu hỏi \"that legislatures and courts exist to decide\" và trên thực tế đang do người chọn thiết lập quyết định — không có thông tin nào về việc đã có cơ quan lập pháp nào ban hành luật như thế hay chưa ⇒ NOT GIVEN."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 33–36. Choose the correct letter, A, B, C or D.",
+     "doan": "READING PASSAGE 3\nTHE ARITHMETIC OF FAIRNESS\nWhy an 'unbiased' algorithm may be a contradiction in terms\n\nWhen a bank refuses a loan, or a court refuses bail, the decision was until recently made by a person, and a person can be asked for reasons. Increasingly, the decision comes instead from a statistical model that has learned from earlier cases what kind of applicant tends to repay and what kind of defendant tends to reoffend. The advocates of such systems make a claim that is difficult to dismiss: human judges are inconsistent and are swayed by things that ought to be irrelevant, whereas a model at least treats like cases alike. Their opponents reply that a model trained on the record of an unjust past will reproduce that injustice, and will do so with an air of objectivity that it has not earned. I think that both sides are right, and that the most instructive episode in the short history of this debate shows why the argument cannot be settled by better engineering.\nThe episode concerns a program used in American courts to estimate how likely a defendant is to commit a further offence. In 2016, journalists at the news organisation ProPublica obtained the scores that had been given to more than seven thousand people arrested in a single county in Florida, and compared them with what those people actually did over the following two years. The result was stark. Among defendants who did not go on to reoffend, black defendants had been wrongly labelled as high-risk almost twice as often as white ones; among those who did reoffend, it was white defendants who had more often been wrongly rated as low-risk. The program, the journalists concluded, was biased.\nThe company that made it replied not by disputing these figures but by producing figures of its own. A score, it pointed out, meant the same thing whoever received it: of the defendants rated as high-risk, roughly the same proportion went on to reoffend whether they were black or white. By that test, which is the one most statisticians would have thought of first, the program was scrupulously even-handed. Race, moreover, was not among the pieces of information that it was given.\nWithin months, two groups of researchers, working independently, proved that the quarrel could not be resolved, because it was not a quarrel about facts. If two groups differ in how often the predicted outcome actually occurs among them, as the two groups in the Florida records did, then no predictor that makes any mistakes at all, however it is built, can meet both standards at once. Scores that mean the same for everyone entail unequal rates of error, and equal rates of error entail scores that mean different things. This is not a defect in one piece of software. It is arithmetic, and it applies with equal force to a human judge, whose errors have simply never been counted.\nThe usual response among engineers has been to treat the matter as one of selecting the right definition. There are by now some twenty formal definitions of fairness in the technical literature, together with software that will measure a model against any of them. I do not doubt the value of such tools; a bias cannot be corrected until it has been measured. But they encourage the belief that fairness is a property of the model. The Florida case suggests otherwise. Whether it is worse to detain a person who would have been harmless than to release one who will do harm, and how many errors of the first kind we will tolerate in order to prevent one of the second, are not questions that have a technical answer. They are the questions that legislatures and courts exist to decide, and they were being decided, in effect, by whoever chose the settings.\nA second difficulty lies upstream of the model altogether. What the program predicted was not crime but rearrest, since arrests are what the records contain. If the police patrol some districts more heavily than others, the residents of those districts will be arrested more often for the same behaviour, and a model that predicts those arrests perfectly will be perfectly faithful to the pattern of policing. Nor does it help to remove the sensitive category from the data, since an address, a school or an employment history will carry much the same information indirectly. Accuracy measured against a distorted record is not a virtue.\nNone of this is an argument for handing such decisions back to unaided human judgement. The studies we have of judges, loan officers and recruiters are hardly reassuring, and human beings suffer from one decisive disadvantage when compared with software: their reasoning cannot be inspected, run again on a different set of cases, or corrected at a single stroke. The errors of a model, once someone looks for them, can be counted, published and argued over, which is exactly what happened in Florida. It is a curious feature of the whole controversy that the scandal was possible only because the system was, in this narrow sense, more open to scrutiny than the judges it advised.\nMy conclusion is that the demand for 'unbiased' algorithms, understandable though it is, is a demand for something that cannot exist, and that it distracts attention from two demands that can be met. The first is that those who deploy a system should be obliged to state which errors it has been designed to minimise, and at whose expense: a choice that ought to be made in public, by people who can be held to account, and not left to a supplier. The second is that anyone affected by a decision should be able to learn the grounds for it and to contest it before a human being with the authority to overturn it. A system that satisfies both conditions will still make mistakes. But they will be mistakes that we have chosen to risk, and that seems to me to be as much as fairness can mean.",
+     "cau": [
+      {
+       "id": "R33",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat did the two groups of researchers mentioned in the fourth paragraph establish?",
+       "luaChon": [
+        "that the program could be redesigned to satisfy both of its critics and its makers",
+        "that the disagreement had arisen from the way the data were collected",
+        "that two reasonable requirements cannot both be fulfilled when groups differ",
+        "that the journalists had been right and the company wrong"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn 4: khi hai nhóm khác nhau về tỉ lệ kết cục thật, \"no predictor that makes any mistakes at all, however it is built, can meet both standards at once\" ⇒ C. Loại A (\"however it is built\" — không thiết kế nào làm được); loại B (không phải do cách thu dữ liệu — \"it was not a quarrel about facts\"); loại D (không bên nào sai về số liệu)."
+      },
+      {
+       "id": "R34",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat is the writer's objection to treating fairness as a matter of choosing the right definition?",
+       "luaChon": [
+        "It makes bias in a model harder to measure.",
+        "It presents a moral and political choice as though it were a technical one.",
+        "It requires more definitions than engineers are able to test.",
+        "It has been rejected by the courts."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 5: các công cụ \"encourage the belief that fairness is a property of the model\"; nhưng giam nhầm người vô hại tệ hơn hay thả nhầm kẻ nguy hiểm tệ hơn \"are not questions that have a technical answer. They are the questions that legislatures and courts exist to decide\" ⇒ B (biến một lựa chọn đạo đức – chính trị thành chuyện kỹ thuật). Loại A: tác giả nói công cụ GIÚP đo thiên lệch."
+      },
+      {
+       "id": "R35",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat point does the writer make about rearrest in the sixth paragraph?",
+       "luaChon": [
+        "A model may predict it correctly and still reflect how unevenly areas are policed.",
+        "Records of it are less complete than records of convictions.",
+        "Its link with race disappears once addresses are removed from the data.",
+        "The police have come to depend too heavily on predictions of it."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 6: \"a model that predicts those arrests perfectly will be perfectly faithful to the pattern of policing\" ⇒ A (dự đoán đúng mà vẫn phản ánh việc tuần tra không đều). Loại C: bỏ thuộc tính nhạy cảm \"Nor does it help\" — địa chỉ vẫn mang cùng thông tin; B và D không được nói tới."
+      },
+      {
+       "id": "R36",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhy does the writer describe the controversy as 'curious' in the seventh paragraph?",
+       "luaChon": [
+        "Judges turned out to be more accurate than the program.",
+        "The public showed little interest in the journalists' findings.",
+        "The company welcomed the criticism it received.",
+        "The fault came to light because software is easier to examine than people are."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn 7: \"the scandal was possible only because the system was, in this narrow sense, more open to scrutiny than the judges it advised\" ⇒ D (lỗi lộ ra vì phần mềm dễ soi hơn con người). Điều \"curious\" là nghịch lý: thứ bị lên án lại minh bạch hơn thứ nó thay thế. Loại A: bài nói các nghiên cứu về thẩm phán \"hardly reassuring\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 37–40. Complete the summary using the list of words, A–H, below.",
+     "doan": "READING PASSAGE 3\nTHE ARITHMETIC OF FAIRNESS\nWhy an 'unbiased' algorithm may be a contradiction in terms\n\nWhen a bank refuses a loan, or a court refuses bail, the decision was until recently made by a person, and a person can be asked for reasons. Increasingly, the decision comes instead from a statistical model that has learned from earlier cases what kind of applicant tends to repay and what kind of defendant tends to reoffend. The advocates of such systems make a claim that is difficult to dismiss: human judges are inconsistent and are swayed by things that ought to be irrelevant, whereas a model at least treats like cases alike. Their opponents reply that a model trained on the record of an unjust past will reproduce that injustice, and will do so with an air of objectivity that it has not earned. I think that both sides are right, and that the most instructive episode in the short history of this debate shows why the argument cannot be settled by better engineering.\nThe episode concerns a program used in American courts to estimate how likely a defendant is to commit a further offence. In 2016, journalists at the news organisation ProPublica obtained the scores that had been given to more than seven thousand people arrested in a single county in Florida, and compared them with what those people actually did over the following two years. The result was stark. Among defendants who did not go on to reoffend, black defendants had been wrongly labelled as high-risk almost twice as often as white ones; among those who did reoffend, it was white defendants who had more often been wrongly rated as low-risk. The program, the journalists concluded, was biased.\nThe company that made it replied not by disputing these figures but by producing figures of its own. A score, it pointed out, meant the same thing whoever received it: of the defendants rated as high-risk, roughly the same proportion went on to reoffend whether they were black or white. By that test, which is the one most statisticians would have thought of first, the program was scrupulously even-handed. Race, moreover, was not among the pieces of information that it was given.\nWithin months, two groups of researchers, working independently, proved that the quarrel could not be resolved, because it was not a quarrel about facts. If two groups differ in how often the predicted outcome actually occurs among them, as the two groups in the Florida records did, then no predictor that makes any mistakes at all, however it is built, can meet both standards at once. Scores that mean the same for everyone entail unequal rates of error, and equal rates of error entail scores that mean different things. This is not a defect in one piece of software. It is arithmetic, and it applies with equal force to a human judge, whose errors have simply never been counted.\nThe usual response among engineers has been to treat the matter as one of selecting the right definition. There are by now some twenty formal definitions of fairness in the technical literature, together with software that will measure a model against any of them. I do not doubt the value of such tools; a bias cannot be corrected until it has been measured. But they encourage the belief that fairness is a property of the model. The Florida case suggests otherwise. Whether it is worse to detain a person who would have been harmless than to release one who will do harm, and how many errors of the first kind we will tolerate in order to prevent one of the second, are not questions that have a technical answer. They are the questions that legislatures and courts exist to decide, and they were being decided, in effect, by whoever chose the settings.\nA second difficulty lies upstream of the model altogether. What the program predicted was not crime but rearrest, since arrests are what the records contain. If the police patrol some districts more heavily than others, the residents of those districts will be arrested more often for the same behaviour, and a model that predicts those arrests perfectly will be perfectly faithful to the pattern of policing. Nor does it help to remove the sensitive category from the data, since an address, a school or an employment history will carry much the same information indirectly. Accuracy measured against a distorted record is not a virtue.\nNone of this is an argument for handing such decisions back to unaided human judgement. The studies we have of judges, loan officers and recruiters are hardly reassuring, and human beings suffer from one decisive disadvantage when compared with software: their reasoning cannot be inspected, run again on a different set of cases, or corrected at a single stroke. The errors of a model, once someone looks for them, can be counted, published and argued over, which is exactly what happened in Florida. It is a curious feature of the whole controversy that the scandal was possible only because the system was, in this narrow sense, more open to scrutiny than the judges it advised.\nMy conclusion is that the demand for 'unbiased' algorithms, understandable though it is, is a demand for something that cannot exist, and that it distracts attention from two demands that can be met. The first is that those who deploy a system should be obliged to state which errors it has been designed to minimise, and at whose expense: a choice that ought to be made in public, by people who can be held to account, and not left to a supplier. The second is that anyone affected by a decision should be able to learn the grounds for it and to contest it before a human being with the authority to overturn it. A system that satisfies both conditions will still make mistakes. But they will be mistakes that we have chosen to risk, and that seems to me to be as much as fairness can mean.\n\n────────\nTHE WRITER'S CONCLUSION\nCâu 37–40. Complete the summary using the list of words, A–H, below.\nThe writer regards the call for software that is entirely free of bias as (37) ______, and proposes two requirements in its place. First, an organisation that uses such a system should have to declare which kinds of error it is intended to reduce. This choice should be made (38) ______, by people who are (39) ______, and not by the firm that supplies the system. Second, a person affected by a decision should be told the reasons for it and should be able to (40) ______ it before someone with the power to reverse it.",
+     "cau": [
+      {
+       "id": "R37",
+       "kieu": "chon",
+       "luaChon": [
+        "A. accountable",
+        "B. quickly",
+        "C. challenge",
+        "D. unrealistic",
+        "E. qualified",
+        "F. openly",
+        "G. accept",
+        "H. dangerous"
+       ],
+       "dapAn": 3,
+       "de": "Complete the summary using the list of words, A–H, below.\nThe writer's conclusion — The writer regards the call for software that is entirely free of bias as ___, and proposes two requirements in its place. First, an organisation that uses such a system should have to declare which kinds of error it is intended to reduce. This choice should be made (38) …, by people who are (39) …, and not by the firm that supplies the system. Second, a person affected by a decision should be told the reasons for it and should be able to (40) … it before someone with the power to reverse it.",
+       "giaiThich": "\"the demand for 'unbiased' algorithms… is a demand for something that cannot exist\" ⇒ D unrealistic (phi thực tế). Bẫy H \"dangerous\": tác giả nói yêu cầu ấy \"understandable\" và làm lạc hướng chú ý, không nói nó nguy hiểm."
+      },
+      {
+       "id": "R38",
+       "kieu": "chon",
+       "luaChon": [
+        "A. accountable",
+        "B. quickly",
+        "C. challenge",
+        "D. unrealistic",
+        "E. qualified",
+        "F. openly",
+        "G. accept",
+        "H. dangerous"
+       ],
+       "dapAn": 5,
+       "de": "Complete the summary using the list of words, A–H, below.\nThe writer's conclusion — The writer regards the call for software that is entirely free of bias as (37) …, and proposes two requirements in its place. First, an organisation that uses such a system should have to declare which kinds of error it is intended to reduce. This choice should be made ___, by people who are (39) …, and not by the firm that supplies the system. Second, a person affected by a decision should be told the reasons for it and should be able to (40) … it before someone with the power to reverse it.",
+       "giaiThich": "\"a choice that ought to be made in public\" ⇒ F openly (công khai) — đổi loại từ: cụm giới từ \"in public\" → trạng từ \"openly\". Bẫy B \"quickly\": không có ý về tốc độ."
+      },
+      {
+       "id": "R39",
+       "kieu": "chon",
+       "luaChon": [
+        "A. accountable",
+        "B. quickly",
+        "C. challenge",
+        "D. unrealistic",
+        "E. qualified",
+        "F. openly",
+        "G. accept",
+        "H. dangerous"
+       ],
+       "dapAn": 0,
+       "de": "Complete the summary using the list of words, A–H, below.\nThe writer's conclusion — The writer regards the call for software that is entirely free of bias as (37) …, and proposes two requirements in its place. First, an organisation that uses such a system should have to declare which kinds of error it is intended to reduce. This choice should be made (38) …, by people who are ___, and not by the firm that supplies the system. Second, a person affected by a decision should be told the reasons for it and should be able to (40) … it before someone with the power to reverse it.",
+       "giaiThich": "\"by people who can be held to account, and not left to a supplier\" ⇒ A accountable (chịu trách nhiệm giải trình) — đổi cấu trúc bị động \"can be held to account\" → tính từ. Bẫy E \"qualified\": bài không đòi người có chuyên môn, mà đòi người phải chịu trách nhiệm."
+      },
+      {
+       "id": "R40",
+       "kieu": "chon",
+       "luaChon": [
+        "A. accountable",
+        "B. quickly",
+        "C. challenge",
+        "D. unrealistic",
+        "E. qualified",
+        "F. openly",
+        "G. accept",
+        "H. dangerous"
+       ],
+       "dapAn": 2,
+       "de": "Complete the summary using the list of words, A–H, below.\nThe writer's conclusion — The writer regards the call for software that is entirely free of bias as (37) …, and proposes two requirements in its place. First, an organisation that uses such a system should have to declare which kinds of error it is intended to reduce. This choice should be made (38) …, by people who are (39) …, and not by the firm that supplies the system. Second, a person affected by a decision should be told the reasons for it and should be able to ___ it before someone with the power to reverse it.",
+       "giaiThich": "\"to contest it before a human being with the authority to overturn it\" ⇒ C challenge (\"contest\" = \"challenge\": phản đối, khiếu nại). \"someone with the power to reverse it\" = \"a human being with the authority to overturn it\". Bẫy G \"accept\": ngược nghĩa."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

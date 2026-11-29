@@ -1,0 +1,171 @@
+{
+ "id": "ielts-noi-de-11",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS-NOI",
+ "ten": "IELTS Speaking · Đề 10",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 7.5). Part 1: colours · weekends · Part 2: a tradition in your family or community that you hope will continue · Part 3: why traditions survive or die out, traditions and the modern world",
+ "phut": 14,
+ "diemDat": 60,
+ "diemToiDa": 90,
+ "nguon": "noi-de10",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Part 1 · Introduction & interview",
+   "moTa": "Câu hỏi ngắn về bản thân, 4–5 phút",
+   "giayToiDa": 300
+  },
+  {
+   "id": "p2",
+   "ten": "Part 2 · Long turn",
+   "moTa": "Thẻ đề: 1 phút chuẩn bị, nói 1–2 phút",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p3",
+   "ten": "Part 3 · Discussion",
+   "moTa": "Thảo luận sâu hơn về chủ đề Part 2, 4–5 phút",
+   "giayToiDa": 300
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "Good afternoon. My name is CuongMini, and I will be your examiner today. Can you tell me your full name, please?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Thank you. Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about colours. Is there a colour you would never choose for your clothes?",
+   "hoi": "Is there a colour you would never choose for your clothes?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do colours affect your mood at all?",
+   "hoi": "Do colours affect your mood at all?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Are any colours thought to be lucky or unlucky in your country?",
+   "hoi": "Are any colours thought to be lucky or unlucky in your country?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Now let's talk about weekends. How do you usually spend your weekends?",
+   "hoi": "How do you usually spend your weekends?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you prefer to plan your weekends or to leave them free?",
+   "hoi": "Do you prefer to plan your weekends or to leave them free?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Are your weekends now different from the ones you had as a child?",
+   "hoi": "Are your weekends now different from the ones you had as a child?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "giayChuanBi": 60,
+   "giayNoi": 0,
+   "the": {
+    "de": "Describe a tradition in your family or community that you hope will continue.",
+    "goiY": [
+     "what the tradition is",
+     "when and how it is carried out",
+     "who takes part in it",
+     "and explain why you hope it will continue."
+    ]
+   },
+   "loi": "Thank you. Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic. Describe a tradition in your family or community that you hope will continue."
+  },
+  {
+   "phan": "p2",
+   "kieu": "noiDai",
+   "giayNoi": 120,
+   "hoi": "Describe a tradition in your family or community that you hope will continue. You should say: — what the tradition is — when and how it is carried out — who takes part in it and explain why you hope it will continue.",
+   "the": {
+    "de": "Describe a tradition in your family or community that you hope will continue.",
+    "goiY": [
+     "what the tradition is",
+     "when and how it is carried out",
+     "who takes part in it",
+     "and explain why you hope it will continue."
+    ]
+   },
+   "loi": "All right? Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up. Can you start speaking now, please?"
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Thank you. Do younger members of your family feel the same way about it?",
+   "hoi": "Do younger members of your family feel the same way about it?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Has the tradition changed at all since you were a child?",
+   "hoi": "Has the tradition changed at all since you were a child?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "We've been talking about the topic on your card, and I'd like to discuss with you one or two more general questions related to this. Let's consider first of all why traditions survive or die out. How do children in your country usually learn about traditional customs?",
+   "hoi": "How do children in your country usually learn about traditional customs?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Why do some traditions survive for centuries while others die out within a generation?",
+   "hoi": "Why do some traditions survive for centuries while others die out within a generation?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "To what extent should governments spend public money on keeping traditions alive?",
+   "hoi": "To what extent should governments spend public money on keeping traditions alive?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Let's move on to traditions and the modern world. Is it ever right to give up a tradition that some people still value?",
+   "hoi": "Is it ever right to give up a tradition that some people still value?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Do you think traditions around the world will become more alike in the future?",
+   "hoi": "Do you think traditions around the world will become more alike in the future?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "Thank you very much. That is the end of the speaking test."
+  }
+ ],
+ "thuTu": 10
+}

@@ -1,0 +1,1780 @@
+{
+ "id": "ielts-de-9",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS",
+ "ten": "IELTS Academic · Đề 8",
+ "thuTu": 8,
+ "moTa": "Listening + Reading đủ 80 câu, band 7.0. Nghe: Booking a removal company (Irish + UK) · A lantern festival guide & site map… Đọc: The view from above (archaeology from the air)…",
+ "diemDat": 46,
+ "xepHang": true,
+ "phan": [
+  {
+   "id": "nghe",
+   "ten": "Listening",
+   "kyNang": "nghe",
+   "phut": 30,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     32,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     26,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     18,
+     5.5
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Part 1 — Câu 1–10. Declan (giọng Ireland) sắp chuyển từ căn hộ trong thành phố về một ngôi nhà ở làng Ashcombe, gọi công ty chuyển nhà Brightway Removals; nhân viên Sophie nói giọng Anh. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "BRIGHTWAY REMOVALS — BOOKING FORM\nCâu 1–6. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nCustomer: Declan (1) ______\nMoving from: flat on Quayside Road, (2) ______ floor (lift too small for furniture)\nMoving to: 27 (3) ______ Lane, Ashcombe\nDate of move: Saturday (4) ______ March\nLarge items: two sofas, fridge-freezer, oak (5) ______\nTotal price (customer packing): £(6) ______\n\nCâu 7–10. Complete the sentences below. Write ONE WORD ONLY for each answer.\nBrightway will supply the customer with (7) ______ at no extra cost.\nIf the customer packs (8) ______ himself, they will not be insured.\nThe customer must obtain a (9) ______ from the council for the van.\nTo reserve the date, the customer must pay a (10) ______ online.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 1. You will hear a man telephoning a removal company to arrange a house move. First, you have some time to look at questions 1 to 10."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Good morning, Brightway Removals, Sophie speaking. How can I help?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "Morning, Sophie. I'm moving house in March and I was hoping to get a price from you. A friend of mine used you last year and said you were grand."
+      },
+      {
+       "g": "uk-nu",
+       "t": "That's nice to hear. I'll take a few details first. Can I have your name?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "Declan Fennelly. That's F, E, double N, E, double L, Y."
+      },
+      {
+       "g": "uk-nu",
+       "t": "F, E, N, N, E, L, L, Y. And where are you moving from, Mr Fennelly?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "A flat in the city centre, on Quayside Road. We're on the fourth floor. Sorry, no, I tell a lie, it's the fifth. I always forget that the floor at street level has shops on it, so I don't count it. But it's the fifth."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Fifth floor. Is there a lift?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "There is, but you'd barely get a bicycle into it. The furniture will have to go down the stairs, I'm afraid."
+      },
+      {
+       "g": "uk-nu",
+       "t": "That's all right, we're used to it. And the new address?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "Twenty-seven Mallow Lane, in Ashcombe. Mallow is M, A, double L, O, W, like the town in Cork."
+      },
+      {
+       "g": "uk-nu",
+       "t": "M, A, L, L, O, W. Lovely. Did you have a date in mind?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "Saturday the fourteenth of March, if you can do it."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Let me look. Oh dear, the fourteenth is completely full, I'm afraid. Saturdays in spring go very quickly. I could do Friday the thirteenth, or the following Saturday, the twenty-first."
+      },
+      {
+       "g": "ie-nam",
+       "t": "I'm not superstitious, but I'm working on the Friday, so it'll have to be the twenty-first. My lease runs until the end of the month, so that's no bother."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Saturday the twenty-first, then. Now, roughly how much is there? Are there any very large or heavy items?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "There was going to be a piano, but my sister's taking that off my hands, thank God. So the big things are two sofas, the fridge-freezer, and an old oak wardrobe that belonged to my grandmother. It weighs a ton, and it doesn't come apart."
+      },
+      {
+       "g": "uk-nu",
+       "t": "I'll note the wardrobe, so the team bring extra straps. Right, for a two-bedroom flat going about thirty miles, the standard price is six hundred and ninety pounds. If you'd like us to do all the packing as well, that adds two hundred and ten, so nine hundred altogether."
+      },
+      {
+       "g": "ie-nam",
+       "t": "Nine hundred! No, we'll pack ourselves. We've plenty of time."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Then it's six ninety. Oh, but I should have said: because it's a Saturday, there's a weekend charge of forty-five pounds on top, which brings you to £735."
+      },
+      {
+       "g": "ie-nam",
+       "t": "Seven thirty-five. Well, I can't change the day, so go on, put that down."
+      },
+      {
+       "g": "uk-nu",
+       "t": "If you're packing yourselves, we'll deliver thirty boxes to the flat a week before, and there's no charge for those. Tape you'll need to buy, I'm afraid, but any hardware shop has it."
+      },
+      {
+       "g": "ie-nam",
+       "t": "Free boxes. That's something. And are things insured if we pack them ourselves? I've a lot of glasses and plates."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Glasses and plates are covered, as long as they're in our boxes. The one thing we can't insure if you've packed it yourself is mirrors. They crack so easily that we only cover them if our own staff have wrapped them. The team can do that on the day."
+      },
+      {
+       "g": "ie-nam",
+       "t": "Grand. I've only the one big mirror, so they can deal with it. Is there anything else I need to sort out?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "Parking. Is Quayside Road residents only?"
+      },
+      {
+       "g": "ie-nam",
+       "t": "It is. You need a permit even to stop there for ten minutes."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Then you'll need to apply to the council for a temporary parking permit for our van. It's free, but it can take ten days, so please do it soon. People sometimes ask the council to suspend the whole street, but that costs a fortune and you don't need it. A permit is enough."
+      },
+      {
+       "g": "ie-nam",
+       "t": "A permit. I'll do that this week. And how do I confirm the booking? Do you want the whole lot now?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "No, the full amount isn't due until the day of the move. To secure the date, we just ask for a deposit of ten per cent. I'll email you a link this afternoon and you can pay it online."
+      },
+      {
+       "g": "ie-nam",
+       "t": "Perfect. Thanks a million, Sophie."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L1",
+       "kieu": "dien",
+       "dapAn": [
+        "Fennelly"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Customer: Declan ___",
+       "giaiThich": "\"Declan Fennelly. That's F, E, double N, E, double L, Y.\" — Sophie đọc lại từng chữ ⇒ Fennelly. Hai chữ đôi (\"double N\", \"double L\") là chỗ hay thiếu chữ. Giọng Ireland: \"double\" có /ʊ/ ngắn, \"Y\" /waɪ/ rõ."
+      },
+      {
+       "id": "L2",
+       "kieu": "dien",
+       "dapAn": [
+        "fifth",
+        "5th",
+        "5"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Moving from: flat on Quayside Road, ___ floor (lift too small for furniture)",
+       "giaiThich": "\"We're on the fourth floor. Sorry, no, I tell a lie, it's the fifth.\" — \"I tell a lie\" là cách người Anh – Ireland nói \"tôi nói nhầm\" ⇒ fifth. Sophie xác nhận \"Fifth floor\". Bẫy sửa số: \"fourth\" là con số ĐẦU TIÊN bạn nghe. Giọng Ireland: \"fourth\" có \"r\" rõ, \"th\" gần /t/."
+      },
+      {
+       "id": "L3",
+       "kieu": "dien",
+       "dapAn": [
+        "Mallow"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Moving to: 27 ___ Lane, Ashcombe",
+       "giaiThich": "\"Twenty-seven Mallow Lane… Mallow is M, A, double L, O, W\" ⇒ Mallow. Số 27 đã in sẵn trên phiếu; chỉ điền tên đường. \"like the town in Cork\" chỉ là lời giải thích thêm."
+      },
+      {
+       "id": "L4",
+       "kieu": "dien",
+       "dapAn": [
+        "21",
+        "21st",
+        "twenty-first"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Date of move: Saturday ___ March",
+       "giaiThich": "Ngày đầu tiên: \"the fourteenth\" — \"completely full\"; Sophie đề nghị thứ Sáu 13 hoặc thứ Bảy 21; Declan bận thứ Sáu ⇒ \"it'll have to be the twenty-first\" ⇒ 21. Phiếu in \"Saturday ___ March\" — đối chiếu \"Saturday\": 13 là thứ Sáu nên chắc chắn sai."
+      },
+      {
+       "id": "L5",
+       "kieu": "dien",
+       "dapAn": [
+        "wardrobe"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Large items: two sofas, fridge-freezer, oak ___",
+       "giaiThich": "\"There was going to be a piano, but my sister's taking that… So the big things are two sofas, the fridge-freezer, and an old oak wardrobe\" ⇒ wardrobe (tủ quần áo). Bẫy: \"piano\" — món đồ ĐÃ bỏ khỏi danh sách. Phiếu đã có \"oak\" nên chỉ điền một từ."
+      },
+      {
+       "id": "L6",
+       "kieu": "dien",
+       "dapAn": [
+        "735"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nBrightway Removals — Booking Form — Total price (customer packing): £___",
+       "giaiThich": "Ba con số: £690 (giá chuẩn) → £900 (thêm dịch vụ đóng gói — Declan từ chối: \"we'll pack ourselves\") → \"because it's a Saturday, there's a weekend charge of forty-five pounds on top, which brings you to £735\" ⇒ 735. Phiếu ghi \"customer packing\" nên loại 900; phải nghe tới phụ phí cuối tuần mới ra số đúng."
+      },
+      {
+       "id": "L7",
+       "kieu": "dien",
+       "dapAn": [
+        "boxes"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nBrightway will supply the customer with ___ at no extra cost.",
+       "giaiThich": "\"we'll deliver thirty boxes to the flat a week before, and there's no charge for those. Tape you'll need to buy\" — \"at no extra cost\" = \"no charge\" ⇒ boxes (số nhiều). Bẫy \"tape\": thứ khách phải TỰ mua."
+      },
+      {
+       "id": "L8",
+       "kieu": "dien",
+       "dapAn": [
+        "mirrors"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nIf the customer packs ___ himself, they will not be insured.",
+       "giaiThich": "Declan hỏi về \"glasses and plates\" — được bảo hiểm; \"The one thing we can't insure if you've packed it yourself is mirrors\" ⇒ mirrors. Câu đề \"If the customer packs ___ himself, they will not be insured\" — \"they\" số nhiều ⇒ \"mirrors\" có \"s\". Bẫy \"glasses / plates\": nhắc trước để gài."
+      },
+      {
+       "id": "L9",
+       "kieu": "dien",
+       "dapAn": [
+        "permit"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nThe customer must obtain a ___ from the council for the van.",
+       "giaiThich": "\"you'll need to apply to the council for a temporary parking permit for our van… People sometimes ask the council to suspend the whole street, but… you don't need it. A permit is enough.\" ⇒ permit. \"obtain… from the council\" = \"apply to the council for\". Bẫy \"suspension\" (phong toả cả phố) — bị bác ngay."
+      },
+      {
+       "id": "L10",
+       "kieu": "dien",
+       "dapAn": [
+        "deposit"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nTo reserve the date, the customer must pay a ___ online.",
+       "giaiThich": "Declan hỏi có phải trả hết không — \"the full amount isn't due until the day of the move. To secure the date, we just ask for a deposit of ten per cent… you can pay it online.\" ⇒ deposit (tiền đặt cọc). \"To reserve the date\" = \"To secure the date\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 2 — Câu 11–20. Kirsty, giám đốc lễ hội đèn lồng Riverside Lantern Festival (giọng Úc), nói trên đài địa phương: vì sao đổi ngày, có gì mới, xưởng làm đèn lồng, đi lại, cần tình nguyện viên vì sao; rồi chỉ các điểm trên sơ đồ công viên Castle Park. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 2. You will hear the director of a lantern festival talking on a local radio programme. First, you have some time to look at questions 11 to 20."
+      },
+      {
+       "g": "au-nu",
+       "t": "Thanks for having me. Yes, the Riverside Lantern Festival is back for its twelfth year, and I know a lot of your listeners have noticed that it's a fortnight later than usual. Some people have assumed that's to avoid the football derby, which was on the same weekend last year, and others think we were scared off by the rain we had in 2024. Neither is right. The footbridge over the river is being strengthened at the moment, and the engineers simply can't finish before the middle of October. Since the bridge is where the whole procession normally crosses, we had no real choice."
+      },
+      {
+       "g": "au-nu",
+       "t": "People always ask what's new. The night market isn't, I should say: it's back for the fourth year, with about sixty stalls. We had hoped to end the evening with fireworks this time, but the council turned that down because of the swans nesting on the lake, and quite right too. What is new is a competition. Every primary school in the district has been invited to build a giant lantern, and the winning design will lead the procession. Twenty-two schools have entered, which is far more than we expected."
+      },
+      {
+       "g": "au-nu",
+       "t": "Then there are the lantern-making workshops, which are always popular. There's a common belief that they're just for children, and that isn't true: half of the places are kept for adults. Up to last year we charged five dollars a session, but this year a local building society is paying for the materials, so they're free. The one thing I'd stress is that you can't just turn up. Every place has to be reserved on our website beforehand, and once a session is full, it's full."
+      },
+      {
+       "g": "au-nu",
+       "t": "Getting there. Please don't drive into the town centre. All three car parks near the park will be closed on the Saturday so that the procession can assemble there. The railway company had promised us an extra late train, but because of engineering work on the line that's no longer happening. So by far the best way to come is the park-and-ride. Buses leave the football stadium every ten minutes from four o'clock until midnight, and the return ticket is just two dollars."
+      },
+      {
+       "g": "au-nu",
+       "t": "And finally, we need volunteers, more of them than ever. It isn't that we're expecting bigger crowds. Our forecast is around twenty thousand people, which is about the same as last year. And our regular volunteers have been wonderfully loyal; nearly all of them are coming back. The problem is the bridge again. Because the procession can't cross it, it has to take a much longer way round, through the old town, and the route is now almost twice as long. We need stewards along every metre of it."
+      },
+      {
+       "g": "au-nu",
+       "t": "Now, if you've got the festival map in front of you, or you've downloaded it, let me take you round. North is at the top, so the river runs along the top of the map, and the main gate is at the bottom, on the southern side of the park. The bandstand, where the music happens, is right in the centre."
+      },
+      {
+       "g": "au-nu",
+       "t": "First, the lantern workshop tent. If you walk north from the bandstand towards the river, you'll find it about halfway between the two, directly opposite the closed footbridge. You can't miss it. It's the tent with the paper dragon on the roof."
+      },
+      {
+       "g": "au-nu",
+       "t": "First aid. People tend to look for it beside the bandstand, because that's where it was years ago. These days it's right by the main gate. As you come in through the gate, it's the tent immediately on your right. On your left there's the information desk."
+      },
+      {
+       "g": "au-nu",
+       "t": "The night market has moved. Last year we squeezed it in beside the lake, on the western side, and it got far too crowded. This year the stalls are along the eastern edge of the park, next to the East Gate, so you can come straight in from the high street."
+      },
+      {
+       "g": "au-nu",
+       "t": "We've also created a quiet zone, for anyone who finds the noise and the crowds too much. Families with young children have asked for this for years. We wanted it as far from the music as possible, so it's in the north-east corner of the park, right beside the river."
+      },
+      {
+       "g": "au-nu",
+       "t": "And the point where lost children are looked after. That used to be at the main gate, but parents found it hard to get back through the crowds. So now it's in the middle of the park, between the lake and the bandstand, where stewards from every side can reach it quickly."
+      },
+      {
+       "g": "au-nu",
+       "t": "That's the plan. See you all on the eighteenth, and don't forget to book those workshops."
+      }
+     ],
+     "ngheLan": 1,
+     "hinh": {
+      "w": 600,
+      "h": 420,
+      "chuThich": "Map of the festival site (not to scale). North is at the top; the main gate is on the southern side of the park.",
+      "ve": [
+       {
+        "t": "rect",
+        "x": 0,
+        "y": 18,
+        "w": 600,
+        "h": 38,
+        "nen": "#d6e6f2",
+        "nhan": "River Lenn"
+       },
+       {
+        "t": "rect",
+        "x": 280,
+        "y": 10,
+        "w": 40,
+        "h": 54,
+        "nen": "#e4e4e4"
+       },
+       {
+        "t": "text",
+        "x": 300,
+        "y": 78,
+        "s": "footbridge (closed)",
+        "co": 10,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "rect",
+        "x": 20,
+        "y": 90,
+        "w": 560,
+        "h": 280,
+        "nen": "#eef3e6"
+       },
+       {
+        "t": "rect",
+        "x": 50,
+        "y": 150,
+        "w": 120,
+        "h": 90,
+        "nen": "#cfe0ee",
+        "nhan": "Lake"
+       },
+       {
+        "t": "circle",
+        "x": 300,
+        "y": 230,
+        "r": 34,
+        "nen": "#f3e7d3",
+        "nhan": "Bandstand"
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          300,
+          412
+         ],
+         [
+          300,
+          374
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 360,
+        "y": 404,
+        "s": "Main gate",
+        "co": 11,
+        "giua": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          596,
+          260
+         ],
+         [
+          584,
+          260
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 556,
+        "y": 300,
+        "s": "East Gate",
+        "co": 10,
+        "giua": true
+       },
+       {
+        "t": "text",
+        "x": 556,
+        "y": 312,
+        "s": "(high street)",
+        "co": 9,
+        "giua": true,
+        "nghieng": true
+       },
+       {
+        "t": "line",
+        "d": [
+         [
+          560,
+          140
+         ],
+         [
+          560,
+          104
+         ]
+        ],
+        "mui": true
+       },
+       {
+        "t": "text",
+        "x": 560,
+        "y": 156,
+        "s": "N",
+        "co": 12,
+        "dam": true,
+        "giua": true
+       },
+       {
+        "t": "chu",
+        "k": "A",
+        "x": 300,
+        "y": 130
+       },
+       {
+        "t": "chu",
+        "k": "B",
+        "x": 110,
+        "y": 300
+       },
+       {
+        "t": "chu",
+        "k": "C",
+        "x": 250,
+        "y": 340
+       },
+       {
+        "t": "chu",
+        "k": "D",
+        "x": 350,
+        "y": 340
+       },
+       {
+        "t": "chu",
+        "k": "E",
+        "x": 500,
+        "y": 120
+       },
+       {
+        "t": "chu",
+        "k": "F",
+        "x": 530,
+        "y": 260
+       },
+       {
+        "t": "chu",
+        "k": "G",
+        "x": 220,
+        "y": 200
+       },
+       {
+        "t": "chu",
+        "k": "H",
+        "x": 400,
+        "y": 230
+       }
+      ]
+     },
+     "cau": [
+      {
+       "id": "L11",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy is the festival being held later than usual this year?",
+       "luaChon": [
+        "It would have clashed with a sporting event.",
+        "Work is being carried out on a structure the procession uses.",
+        "The weather was poor at last year's festival."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Trận derby (A) và cơn mưa năm 2024 (C) đều bị bác: \"Neither is right.\" — \"The footbridge over the river is being strengthened… Since the bridge is where the whole procession normally crosses\" ⇒ B (\"work… on a structure the procession uses\" = cầu đi bộ đang gia cố). Paraphrase mức 4: phương án không có chữ \"bridge\"."
+      },
+      {
+       "id": "L12",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat is new at this year's festival?",
+       "luaChon": [
+        "a night market",
+        "a fireworks display",
+        "a competition for schools"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Chợ đêm \"isn't [new]… it's back for the fourth year\" (loại A); pháo hoa \"the council turned that down\" (loại B); \"What is new is a competition. Every primary school in the district has been invited to build a giant lantern\" ⇒ C."
+      },
+      {
+       "id": "L13",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does the speaker say about the lantern-making workshops?",
+       "luaChon": [
+        "Places must be booked in advance.",
+        "They are intended mainly for children.",
+        "There is a small charge for materials."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"There's a common belief that they're just for children, and that isn't true\" (loại B); năm nay miễn phí vì có nhà tài trợ trả tiền vật liệu (loại C); \"Every place has to be reserved on our website beforehand\" ⇒ A (\"booked in advance\" = \"reserved… beforehand\")."
+      },
+      {
+       "id": "L14",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nHow does the speaker advise people to travel to the festival?",
+       "luaChon": [
+        "by car to the town centre",
+        "by train",
+        "by bus from the stadium"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"Please don't drive into the town centre\" (loại A); chuyến tàu thêm \"is no longer happening\" (loại B); \"by far the best way to come is the park-and-ride. Buses leave the football stadium every ten minutes\" ⇒ C. Phải nối \"park-and-ride\" với câu sau mới thấy \"bus from the stadium\"."
+      },
+      {
+       "id": "L15",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy does the festival need more volunteers this year?",
+       "luaChon": [
+        "More visitors are expected.",
+        "The procession will be longer.",
+        "Many previous volunteers will not return."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Lượng khách \"about the same as last year\" (loại A); tình nguyện viên cũ \"nearly all of them are coming back\" (loại C); \"Because the procession can't cross it, it has to take a much longer way round… the route is now almost twice as long\" ⇒ B. Câu này nối lại lý do của câu 11 — cây cầu."
+      },
+      {
+       "id": "L16",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 16–20.\nRiverside Lantern Festival — Castle Park — Lantern workshop tent",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"If you walk north from the bandstand towards the river, you'll find it about halfway between the two, directly opposite the closed footbridge\" ⇒ A (giữa sân khấu và sông, đối diện cầu)."
+      },
+      {
+       "id": "L17",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 16–20.\nRiverside Lantern Festival — Castle Park — First aid",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Bẫy: \"People tend to look for it beside the bandstand\" (H — chỗ CŨ). \"As you come in through the gate, it's the tent immediately on your right\" — đi vào từ cổng NAM, mặt hướng bắc ⇒ tay phải là phía ĐÔNG ⇒ D. Bên trái (C) là quầy thông tin. Lỗi hay gặp: lấy trái – phải theo tờ bản đồ thay vì theo hướng người bước vào."
+      },
+      {
+       "id": "L18",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 16–20.\nRiverside Lantern Festival — Castle Park — Night market",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"Last year we squeezed it in beside the lake, on the western side\" (B — chỗ năm ngoái) — \"This year the stalls are along the eastern edge of the park, next to the East Gate\" ⇒ F."
+      },
+      {
+       "id": "L19",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 16–20.\nRiverside Lantern Festival — Castle Park — Quiet zone",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"as far from the music as possible, so it's in the north-east corner of the park, right beside the river\" ⇒ E (góc đông bắc, cạnh sông). \"the music\" = sân khấu Bandstand ở giữa — xa nhất là một góc."
+      },
+      {
+       "id": "L20",
+       "kieu": "chon",
+       "de": "Label the map below. Write the correct letter, A–H, next to Questions 16–20.\nRiverside Lantern Festival — Castle Park — Lost children point",
+       "luaChon": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+       ],
+       "dapAn": 6,
+       "giaiThich": "\"That used to be at the main gate\" (C — chỗ cũ) — \"now it's in the middle of the park, between the lake and the bandstand\" ⇒ G. Bẫy H: cũng sát sân khấu nhưng ở phía ĐÔNG, không nằm giữa hồ và sân khấu."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 3 — Câu 21–30. Ben (sinh viên năm cuối ngành xã hội học, giọng Mỹ) gặp người hướng dẫn, Dr Okafor (nữ, giọng Canada), để bàn bản nháp luận văn về việc vì sao tình nguyện viên RỜI BỎ một tổ chức thiện nguyện ngân hàng thực phẩm (Harbour Food Trust). Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 3. You will hear a sociology student, Ben, discussing the draft of his dissertation with his supervisor, Dr Okafor. First, you have some time to look at questions 21 to 30."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Come in, Ben, sit down. I've read the draft twice, so let's go through it properly. Before we start, remind me why you moved away from your original question. You were going to look at why people start volunteering, weren't you?"
+      },
+      {
+       "g": "us-nam",
+       "t": "I was. People assume it's because the Food Trust offered me their records, but honestly that came later, after I'd already changed my mind. And you had said the first topic was too broad, which was fair, but I could have narrowed it down. What really did it was the literature search. There are literally hundreds of studies on why people start volunteering, and almost nothing on why they give up. It felt like a gap that someone ought to fill."
+      },
+      {
+       "g": "ca-nu",
+       "t": "That's a good reason, and you should say so in exactly those words in the introduction. Now, the survey. I can see you're worried about the response rate, because you apologise for it twice. Don't. Forty-one per cent is very respectable for a postal survey. And the questions themselves are clear and short, so that's not an issue either."
+      },
+      {
+       "g": "us-nam",
+       "t": "So what's the problem? I can tell there is one."
+      },
+      {
+       "g": "ca-nu",
+       "t": "It's who answered. You sent the survey out through the Trust's mailing list, and nearly everyone on that list is still volunteering. So the people your dissertation is actually about, the ones who left, hardly appear in the survey at all. That needs to be acknowledged, clearly, as a limitation."
+      },
+      {
+       "g": "us-nam",
+       "t": "Right. I hadn't really thought of it like that. But the interviews make up for it a bit, I think, because all twelve of those were people who'd left."
+      },
+      {
+       "g": "ca-nu",
+       "t": "They do. They're the heart of the dissertation. What came out of them that you didn't expect?"
+      },
+      {
+       "g": "us-nam",
+       "t": "Well, I went in assuming that the main reason would be time. People get new jobs, they have kids, that kind of thing. And a few did mention that, but always as a secondary thing, almost an excuse. I also thought there might be friction with the paid staff, but that only came up once. What came up again and again was being given work that had nothing to do with what they could do. One woman was a qualified accountant, and they had her stuffing envelopes for six months. Another was a chef, and he spent every shift carrying boxes."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Which is a striking finding, and it's well supported. Now, what about the interview with the Trust's director? At the moment it sits in the middle of your findings chapter."
+      },
+      {
+       "g": "us-nam",
+       "t": "I know. I wasn't sure about it. Should I take it out completely?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "No, don't throw it away. But she's not a volunteer and she's never left, so it can't be evidence for your question. Use it in the introduction, to explain how the Trust is organised and why it relies on volunteers. As background, it's very useful."
+      },
+      {
+       "g": "us-nam",
+       "t": "OK, so it becomes context rather than data. Got it. What else should I do before the next draft?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "Two things, and they matter. First, you volunteered at the Trust yourself for two years, didn't you? You need to state that clearly in the methodology, and say how you dealt with it, because some of your interviewees knew you personally. Examiners will want to see that you've thought about your own position."
+      },
+      {
+       "g": "us-nam",
+       "t": "I mention it in the acknowledgements."
+      },
+      {
+       "g": "ca-nu",
+       "t": "That's not enough. It belongs in the methods. Second, the literature review is far too long. It's almost a third of the whole dissertation. I'd like you to cut it by about a third and keep only what you actually use later."
+      },
+      {
+       "g": "us-nam",
+       "t": "I was wondering whether I should compare the Trust with another charity, to make the findings stronger."
+      },
+      {
+       "g": "ca-nu",
+       "t": "It's a nice idea, but you'd need a whole new set of interviews, and there isn't time before May. Leave that for the section on further research. And before you ask, please don't try to contact more former volunteers through the Trust's newsletter. Their consent forms don't cover that, and the ethics committee would stop you."
+      },
+      {
+       "g": "us-nam",
+       "t": "Fair enough. Could you go through the chapters one at a time? I'd like to know where I stand."
+      },
+      {
+       "g": "ca-nu",
+       "t": "Of course. The introduction is readable, but most of its second half says the same things as the opening of the literature review, almost word for word in places. One of them has to go."
+      },
+      {
+       "g": "us-nam",
+       "t": "I suspected that. And the methodology?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "What's there is accurate, but there's hardly anything. Half a page. You don't explain how you chose the twelve interviewees, or how you analysed what they said. It needs to be three or four times the length."
+      },
+      {
+       "g": "us-nam",
+       "t": "Ouch. And the findings?"
+      },
+      {
+       "g": "ca-nu",
+       "t": "The findings are the best thing in it, by some distance. The quotations are vivid and you organise them well. I wouldn't change much at all."
+      },
+      {
+       "g": "us-nam",
+       "t": "That's a relief. And the conclusion? I was quite pleased with that."
+      },
+      {
+       "g": "ca-nu",
+       "t": "It's well written, but it goes too far. You interviewed twelve people from one food bank, and the conclusion talks about why volunteers leave charities everywhere. Your evidence can't carry that. Keep the argument, but make the claims fit the data."
+      },
+      {
+       "g": "us-nam",
+       "t": "Understood. I'll have a new draft to you in three weeks."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L21",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did Ben change the focus of his dissertation?",
+       "luaChon": [
+        "He discovered that little research had been done on the new question.",
+        "He was given access to a charity's records.",
+        "His supervisor said that the original topic was too broad."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Ben bác hai lý do người ta tưởng: hồ sơ của tổ chức \"came later\" (loại B); đề tài quá rộng \"was fair, but I could have narrowed it down\" (loại C); \"What really did it was the literature search… almost nothing on why they give up\" ⇒ A. \"What really did it was…\" = câu chẻ báo lý do THẬT."
+      },
+      {
+       "id": "L22",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat is Dr Okafor's main criticism of Ben's survey?",
+       "luaChon": [
+        "Too few people replied to it.",
+        "Some of the questions were difficult to understand.",
+        "It mostly reached people who had not left the charity."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Tỉ lệ trả lời 41% \"is very respectable\" (loại A); câu hỏi \"clear and short\" (loại B); \"It's who answered… nearly everyone on that list is still volunteering. So the people your dissertation is actually about, the ones who left, hardly appear\" ⇒ C."
+      },
+      {
+       "id": "L23",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat did Ben find most surprising in his interviews?",
+       "luaChon": [
+        "Many volunteers had left because they had too little time.",
+        "Many volunteers felt that their abilities were not being used.",
+        "Many volunteers had disagreed with the paid staff."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Thiếu thời gian: \"always as a secondary thing, almost an excuse\" (loại A); mâu thuẫn với nhân viên \"only came up once\" (loại C); \"What came up again and again was being given work that had nothing to do with what they could do\" + kế toán bỏ thư vào phong bì, đầu bếp khuân thùng ⇒ B. Paraphrase mức 4: \"abilities were not being used\" phải suy từ hai ví dụ."
+      },
+      {
+       "id": "L24",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat do they decide to do with the interview with the charity's director?",
+       "luaChon": [
+        "use it to provide background information",
+        "remove it from the dissertation",
+        "keep it as part of the findings"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Ben hỏi có bỏ hẳn không — \"No, don't throw it away\" (loại B); \"it can't be evidence for your question\" (loại C — không giữ trong phần kết quả); \"Use it in the introduction, to explain how the Trust is organised… As background, it's very useful.\" — Ben chốt \"it becomes context rather than data\" ⇒ A."
+      },
+      {
+       "id": "L25",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things does Dr Okafor ask Ben to do before the next draft?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "carry out a comparison with another charity",
+        "shorten the review of previous research",
+        "contact more former volunteers",
+        "interview the charity's director again",
+        "explain his own connection with the charity"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Dr Okafor nói \"Two things, and they matter\": (E) Ben phải nêu rõ trong phần phương pháp việc anh từng làm tình nguyện ở đó hai năm (\"Examiners will want to see that you've thought about your own position\"); (B) \"the literature review is far too long… cut it by about a third\". Bị gạt: so sánh với tổ chức khác \"there isn't time\" (A), liên hệ thêm người cũ qua bản tin \"the ethics committee would stop you\" (C); phỏng vấn lại giám đốc không hề được đề nghị (D) ⇒ B, E (thứ tự nào cũng được)."
+      },
+      {
+       "id": "L26",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things does Dr Okafor ask Ben to do before the next draft?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "carry out a comparison with another charity",
+        "shorten the review of previous research",
+        "contact more former volunteers",
+        "interview the charity's director again",
+        "explain his own connection with the charity"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đáp án thứ hai của cặp 25–26: (B) \"I'd like you to cut it by about a third and keep only what you actually use later\" — \"shorten the review of previous research\" = cắt literature review. Ben tưởng nhắc trong lời cảm ơn là đủ — \"That's not enough. It belongs in the methods.\" ⇒ B, E."
+      },
+      {
+       "id": "L27",
+       "kieu": "chon",
+       "de": "What comment does Dr Okafor make about each section of Ben's draft? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.\nIntroduction",
+       "luaChon": [
+        "A. It is the strongest part of the draft.",
+        "B. It repeats material from another section.",
+        "C. It should be moved to an earlier position.",
+        "D. It relies on sources that are out of date.",
+        "E. It makes claims that the evidence cannot support.",
+        "F. It does not contain enough detail."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Introduction: \"most of its second half says the same things as the opening of the literature review, almost word for word in places\" ⇒ B (lặp nội dung phần khác). Bẫy C: \"One of them has to go\" là bỏ đi, không phải chuyển lên trước."
+      },
+      {
+       "id": "L28",
+       "kieu": "chon",
+       "de": "What comment does Dr Okafor make about each section of Ben's draft? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.\nMethodology",
+       "luaChon": [
+        "A. It is the strongest part of the draft.",
+        "B. It repeats material from another section.",
+        "C. It should be moved to an earlier position.",
+        "D. It relies on sources that are out of date.",
+        "E. It makes claims that the evidence cannot support.",
+        "F. It does not contain enough detail."
+       ],
+       "dapAn": 5,
+       "giaiThich": "Methodology: \"What's there is accurate, but there's hardly anything. Half a page… It needs to be three or four times the length.\" ⇒ F (không đủ chi tiết). \"accurate\" loại các phương án chê nội dung sai."
+      },
+      {
+       "id": "L29",
+       "kieu": "chon",
+       "de": "What comment does Dr Okafor make about each section of Ben's draft? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.\nFindings",
+       "luaChon": [
+        "A. It is the strongest part of the draft.",
+        "B. It repeats material from another section.",
+        "C. It should be moved to an earlier position.",
+        "D. It relies on sources that are out of date.",
+        "E. It makes claims that the evidence cannot support.",
+        "F. It does not contain enough detail."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Findings: \"The findings are the best thing in it, by some distance\" ⇒ A. \"the strongest part\" = \"the best thing in it\"; \"by some distance\" = hơn hẳn."
+      },
+      {
+       "id": "L30",
+       "kieu": "chon",
+       "de": "What comment does Dr Okafor make about each section of Ben's draft? Choose FOUR answers from the box and write the correct letter, A–F, next to Questions 27–30.\nConclusion",
+       "luaChon": [
+        "A. It is the strongest part of the draft.",
+        "B. It repeats material from another section.",
+        "C. It should be moved to an earlier position.",
+        "D. It relies on sources that are out of date.",
+        "E. It makes claims that the evidence cannot support.",
+        "F. It does not contain enough detail."
+       ],
+       "dapAn": 4,
+       "giaiThich": "Conclusion: phỏng vấn 12 người ở MỘT ngân hàng thực phẩm mà kết luận về \"why volunteers leave charities everywhere. Your evidence can't carry that.\" ⇒ E (khẳng định vượt quá bằng chứng). Bẫy: \"It's well written\" mở đầu — lời khen trước khi chê. Phương án D (nguồn cũ) không được nói về chương nào."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 4 — Câu 31–40. Một giảng viên quy hoạch đô thị người New Zealand giảng về \"đô thị thông minh\": hình mẫu ban đầu, ai cổ vũ nó, ba lời phê phán, rồi ba trường hợp — Songdo (Hàn Quốc), Rio de Janeiro (Brazil), Toronto (Canada) — và bài học. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "SMART CITIES\nCâu 31–35. Complete the notes below. Write ONE WORD ONLY for each answer.\nThe original idea\n• sensors would collect data so that a city could be managed like a (31) ______\n• the idea was mainly promoted by (32) ______ companies\nCriticisms\n• residents were rarely (33) ______ about the plans\n• the systems were very costly to (34) ______ over time\n• the data could be used for the (35) ______ of ordinary people\n\nTHREE SMART CITY PROJECTS\nCâu 36–40. Complete the table below. Write ONE WORD ONLY for each answer.\nCity: Songdo, South Korea · Project: a new district built on land taken from the (36) ______ · Outcome: for years, many flats and offices were (37) ______\nCity: Rio de Janeiro, Brazil · Project: an operations centre set up after serious (38) ______ and landslides in 2010 · Outcome: better cooperation between emergency services\nCity: Toronto, Canada · Project: a new neighbourhood planned on the city's (39) ______ · Outcome: abandoned in 2020 after long arguments about (40) ______",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 4. You will hear part of a lecture in an urban planning course about smart cities. First, you have some time to look at questions 31 to 40."
+      },
+      {
+       "g": "nz-nu",
+       "t": "Kia ora, everyone, and welcome back. Last week we looked at how cities have traditionally been planned, on paper, by architects and engineers. Today I want to talk about an idea that dominated discussions of urban planning for about fifteen years, and that you will certainly come across in your careers: the smart city. I'll describe what it promised, look at what has actually happened in three places, and then suggest what we might learn from them."
+      },
+      {
+       "g": "nz-nu",
+       "t": "The term became popular towards the end of the 2000s, and the basic idea was attractive. Cities generate enormous amounts of information: about traffic, about energy and water use, about crime, about the movement of people. If you could place sensors everywhere and collect all of that information in one place, the argument went, you could manage the city far more efficiently. Later writers sometimes compared the city to a living organism, but that wasn't the image in the early brochures. The comparison you saw again and again was with a machine: measure every part, feed the measurements into a computer, and adjust the controls."
+      },
+      {
+       "g": "nz-nu",
+       "t": "It's worth asking who was making that argument. It wasn't, on the whole, city governments, and it certainly wasn't urban planners. The idea was promoted above all by large technology companies, which had a great deal to sell: sensors, networks, software and, of course, long contracts to maintain them."
+      },
+      {
+       "g": "nz-nu",
+       "t": "By the early 2010s, the criticisms were growing, and they fell into three groups. The first was that the people who actually lived in these cities were seldom consulted. Plans were drawn up between officials and companies, and residents found out about them afterwards, often from the newspapers. The second concerned money. Installing the equipment was usually paid for, at least in part, by the companies or by special government grants. What cities discovered was that the real expense came later. A sensor network has to be repaired, updated and eventually replaced, and many cities found that these systems were extremely expensive to maintain, long after the publicity had died down. And the third criticism was the most serious. A network that can count cars can also follow people. Critics warned that the same data could easily be used for the surveillance of ordinary citizens, and in some countries, that is exactly what happened."
+      },
+      {
+       "g": "nz-nu",
+       "t": "Let's turn to the examples. The first is Songdo, in South Korea, which was probably the most ambitious attempt to build a smart city from nothing. It's a new business district near the city of Incheon, and the whole district was built on land reclaimed from the sea. Every building was to be connected to a central network; rubbish was to be removed through underground pipes rather than by lorries; there were sensors in the roads and screens in the apartments. Technically, much of it worked. The trouble was that people were slow to come. For years, visitors described the district as strangely quiet, and many of the flats and offices remained empty long after they had been finished. A city, it turns out, needs more than infrastructure. It needs reasons for people to want to live there."
+      },
+      {
+       "g": "nz-nu",
+       "t": "The second example is very different. Rio de Janeiro, in Brazil, didn't try to build a new city. Instead, it built an operations centre, a large room full of screens which brings together information from dozens of city departments: transport, police, weather, the fire service. The centre was set up at the end of 2010, after heavy rain earlier that year had caused serious floods and landslides in which more than two hundred people died. Its achievements are more modest than the advertising suggested, but most observers agree that it has improved the way the emergency services work together, which was the problem it was designed to solve."
+      },
+      {
+       "g": "nz-nu",
+       "t": "The third case is Toronto, in Canada. In 2017, a company owned by the same group as Google was chosen to develop a neighbourhood on the city's waterfront, on land that had been used for industry. The plans were remarkable: heated pavements, buildings made of timber, traffic lights that responded to pedestrians. But from the start the project was criticised, above all because of concerns about privacy. Who would own the data collected from people walking down the street, and what would be done with it? The arguments went on for more than two years. In May 2020, the company withdrew. It gave economic uncertainty as its reason, but few people believe that the controversy over data had nothing to do with it."
+      },
+      {
+       "g": "nz-nu",
+       "t": "So what can we learn? I'd suggest three things. First, the most successful projects start with a problem, not with a technology. Rio had a specific problem, coordinating emergencies, and a solution that fitted it. Songdo had a great deal of technology looking for a purpose. Second, the cost of a system is not the cost of installing it. Any proposal you see in your career should include a realistic estimate of what it will cost to run in ten years' time. And third, residents have to be involved from the beginning, not informed at the end. That's partly a matter of fairness, but it's also practical: people who don't trust a system will find ways to avoid it."
+      },
+      {
+       "g": "nz-nu",
+       "t": "Next week, we'll look at cities which have taken these lessons on board, and at some smaller projects that have quietly succeeded."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L31",
+       "kieu": "dien",
+       "dapAn": [
+        "machine"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nSmart cities — sensors would collect data so that a city could be managed like a ___",
+       "giaiThich": "\"Later writers sometimes compared the city to a living organism, but that wasn't the image in the early brochures. The comparison you saw again and again was with a machine\" ⇒ machine. Bẫy \"organism\": so sánh của người viết SAU, bị bác bằng \"but that wasn't…\"."
+      },
+      {
+       "id": "L32",
+       "kieu": "dien",
+       "dapAn": [
+        "technology"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nSmart cities — the idea was mainly promoted by ___ companies",
+       "giaiThich": "\"It wasn't, on the whole, city governments, and it certainly wasn't urban planners. The idea was promoted above all by large technology companies\" ⇒ technology. Hai chủ thể bị bác đứng TRƯỚC đáp án."
+      },
+      {
+       "id": "L33",
+       "kieu": "dien",
+       "dapAn": [
+        "consulted"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nSmart cities — residents were rarely ___ about the plans",
+       "giaiThich": "\"the people who actually lived in these cities were seldom consulted\" — \"rarely\" = \"seldom\" ⇒ consulted (dạng quá khứ phân từ, sau \"were\")."
+      },
+      {
+       "id": "L34",
+       "kieu": "dien",
+       "dapAn": [
+        "maintain"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nSmart cities — the systems were very costly to ___ over time",
+       "giaiThich": "Lắp đặt thường được công ty / quỹ chính phủ trả; \"the real expense came later… these systems were extremely expensive to maintain\" ⇒ maintain. Bẫy \"install\": chi phí lắp đặt KHÔNG phải điều thành phố bất ngờ. \"over time\" = \"long after the publicity had died down\"."
+      },
+      {
+       "id": "L35",
+       "kieu": "dien",
+       "dapAn": [
+        "surveillance"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nSmart cities — the data could be used for the ___ of ordinary people",
+       "giaiThich": "\"Critics warned that the same data could easily be used for the surveillance of ordinary citizens\" ⇒ surveillance (sự giám sát). Chính tả: s-u-r-v-e-i-l-l-a-n-c-e (hai \"l\"). \"ordinary people\" = \"ordinary citizens\"."
+      },
+      {
+       "id": "L36",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nThree smart city projects — Songdo, South Korea — Project: a new district built on land taken from the ___",
+       "dapAn": [
+        "sea"
+       ],
+       "giaiThich": "\"the whole district was built on land reclaimed from the sea\" — \"land taken from the ___\" = \"land reclaimed from the sea\" ⇒ sea."
+      },
+      {
+       "id": "L37",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nThree smart city projects — Songdo, South Korea — Outcome: for years, many flats and offices were ___",
+       "dapAn": [
+        "empty"
+       ],
+       "giaiThich": "\"many of the flats and offices remained empty long after they had been finished\" ⇒ empty. Bẫy \"quiet\": \"strangely quiet\" là lời tả của khách tham quan về CẢ khu, còn bảng hỏi về căn hộ và văn phòng."
+      },
+      {
+       "id": "L38",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nThree smart city projects — Rio de Janeiro, Brazil — Project: an operations centre set up after serious ___ and landslides in 2010",
+       "dapAn": [
+        "floods"
+       ],
+       "giaiThich": "\"after heavy rain earlier that year had caused serious floods and landslides\" ⇒ floods (\"landslides\" đã in sẵn trong bảng nên ô trống chỉ còn là floods; chép đúng dạng số nhiều của băng). Bẫy \"rain\": mưa là NGUYÊN NHÂN của lũ, không phải \"serious ___\"."
+      },
+      {
+       "id": "L39",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nThree smart city projects — Toronto, Canada — Project: a new neighbourhood planned on the city's ___",
+       "dapAn": [
+        "waterfront"
+       ],
+       "giaiThich": "\"to develop a neighbourhood on the city's waterfront, on land that had been used for industry\" ⇒ waterfront (khu ven hồ / ven nước). Một từ ghép, không tách \"water front\"."
+      },
+      {
+       "id": "L40",
+       "kieu": "dien",
+       "de": "Complete the table below. Write ONE WORD ONLY for each answer.\nThree smart city projects — Toronto, Canada — Outcome: abandoned in 2020 after long arguments about ___",
+       "dapAn": [
+        "privacy"
+       ],
+       "giaiThich": "\"from the start the project was criticised, above all because of concerns about privacy… The arguments went on for more than two years.\" ⇒ privacy. Bẫy \"economic uncertainty\": lý do CÔNG TY nêu ra, nhưng bảng hỏi các cuộc tranh cãi kéo dài; bẫy \"data\" — chủ đề của tranh cãi, nhưng từ người giảng dùng cho mối lo là \"privacy\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "ten": "Academic Reading",
+   "kyNang": "doc",
+   "phut": 60,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     33,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     27,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     19,
+     5.5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Passage 1 — Câu 1–4. Reading Passage 1 has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F.",
+     "doan": "READING PASSAGE 1\nTHE VIEW FROM ABOVE\nHow aircraft, lasers and satellites have changed the search for the past\n\nA  For most of its history, archaeology has been carried out on the ground, with a spade. An excavation reveals a great deal about a small area, but it is slow and expensive, and it is by its nature destructive: once a layer of soil has been removed, it can never again be examined in its original position. Since the early twentieth century, however, a growing share of archaeological discoveries has been made not by digging but by looking down from above — first from aircraft, then from satellites, and most recently with lasers that can, in effect, see through a forest.\nB  The potential of the aerial view was recognised almost as soon as people could fly. During the First World War, pilots photographing enemy positions noticed patterns in the fields below that had nothing to do with the fighting: the faint outlines of ancient enclosures, roads and buildings. One of those who studied such photographs was O. G. S. Crawford, who in 1920 became the first archaeology officer of the Ordnance Survey, the British government's map-making agency. Crawford spent much of the following decade arguing that photography from the air should become a routine part of archaeological work, and in 1928 he published, together with a wealthy amateur archaeologist named Alexander Keiller, who had paid for the flights, a book of photographs of southern England that demonstrated what could be achieved.\nC  What made the photographs so revealing was a phenomenon that farmers had long observed without understanding its significance. Where an ancient ditch has filled up with soil, the ground holds more moisture, and a crop growing above it tends to grow taller and to stay green for longer. Over a buried wall, by contrast, the soil is shallow and dries out quickly, so that the plants above it are stunted and ripen early. From ground level these differences are almost invisible, but from a height of a few hundred metres they form clear lines of light and dark, the 'cropmarks' that have led to the discovery of many thousands of sites. They are, however, frustratingly unreliable. They appear only in certain crops, notably cereals, and only in certain conditions, so that a field may show nothing for decades and then, in a single dry summer, display an entire settlement. In the heatwave of 2018, aerial surveyors in Britain and Ireland recorded hundreds of previously unknown sites in a matter of weeks.\nD  Cropmarks are of no help where the ground is covered by trees, and for most of the twentieth century the world's great forests remained closed to aerial survey. That changed with lidar, a technique in which an aircraft fires hundreds of thousands of laser pulses at the ground every second and records how long each one takes to return. In a forest, most of the pulses strike leaves and branches, but a small proportion pass through gaps in the canopy and reach the earth. Computer software then removes every point that does not belong to the ground, leaving a detailed model of the bare surface. In 2012, a lidar survey of the area around Angkor in Cambodia showed that the famous temples had been surrounded by an extensive network of streets, ponds and canals, all hidden by vegetation, and that the medieval city had been far larger than anyone had believed. Six years later, a survey of the forests of northern Guatemala identified more than 60,000 structures built by the Maya, many of them in areas that had been thought almost empty.\nE  The most recent addition to the archaeologist's equipment is the satellite. Commercial satellites now photograph the entire surface of the earth at resolutions fine enough to show a single block of stone, and they can record wavelengths of light, such as infrared, that the human eye cannot detect. Because buried materials affect the health of the vegetation above them, images taken in these wavelengths can reveal features that would be invisible in an ordinary photograph. Satellites have proved particularly valuable in regions where political conflict makes fieldwork dangerous or impossible. They have also been used to monitor looting: by comparing images taken a few months apart, researchers can count the pits dug by illegal treasure hunters and identify the sites that are most at risk, so that the authorities know where protection is needed most urgently.\nF  None of these methods has made the spade unnecessary. An image from above can show that something lies beneath the surface, but it can rarely reveal the age of that thing, or what it was used for; a dark circle in a field might be a prehistoric burial mound or a nineteenth-century pond. The usual practice is therefore to treat aerial evidence as a means of deciding where to dig, and to test the most promising features with a small trench, or with instruments that measure the magnetism or the electrical resistance of the soil. The result has been a quiet change in the way that archaeologists think about the past. Instead of studying isolated sites, they increasingly study entire landscapes — the fields, tracks and boundaries that connected one settlement to another — and this, perhaps, is the most valuable thing that the view from above has given them.",
+     "cau": [
+      {
+       "id": "R1",
+       "kieu": "chon",
+       "de": "Reading Passage 1 has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F.\na way in which a new technique has helped to prevent damage to sites",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F"
+       ],
+       "dapAn": 4,
+       "giaiThich": "\"a way in which a new technique has helped to prevent damage to sites\" — đoạn E: vệ tinh được dùng \"to monitor looting\": so ảnh cách nhau vài tháng để đếm hố đào trộm, xác định di chỉ nguy cấp \"so that the authorities know where protection is needed most urgently\" ⇒ E. Paraphrase mức 4: \"prevent damage\" không có trong bài, phải suy từ \"looting… at risk… protection\". Bẫy A: đoạn A nói khai quật PHÁ HUỶ (\"destructive\") — nói về thiệt hại nhưng không phải cách NGĂN thiệt hại."
+      },
+      {
+       "id": "R2",
+       "kieu": "chon",
+       "de": "Reading Passage 1 has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F.\nan explanation of why a certain kind of evidence may be visible in one year but not in another",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"why a certain kind of evidence may be visible in one year but not in another\" — đoạn C: cropmark chỉ hiện ở một số cây trồng và điều kiện nhất định, \"so that a field may show nothing for decades and then, in a single dry summer, display an entire settlement\" ⇒ C. \"visible in one year but not in another\" = \"show nothing for decades… then, in a single dry summer\". Bẫy D: rừng che mặt đất là lý do KHÔNG BAO GIỜ thấy, không phải năm có năm không."
+      },
+      {
+       "id": "R3",
+       "kieu": "chon",
+       "de": "Reading Passage 1 has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F.\na reason why a traditional method of investigation cannot be repeated",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"a reason why a traditional method of investigation cannot be repeated\" — đoạn A: khai quật \"is by its nature destructive: once a layer of soil has been removed, it can never again be examined in its original position\" ⇒ A. \"cannot be repeated\" là ý ẩn của \"can never again be examined in its original position\". Bẫy F: đoạn F nói vẫn phải đào — nhưng không nói vì sao không làm lại được."
+      },
+      {
+       "id": "R4",
+       "kieu": "chon",
+       "de": "Reading Passage 1 has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F.\na change in the scale at which the past is studied",
+       "luaChon": [
+        "A. Paragraph A",
+        "B. Paragraph B",
+        "C. Paragraph C",
+        "D. Paragraph D",
+        "E. Paragraph E",
+        "F. Paragraph F"
+       ],
+       "dapAn": 5,
+       "giaiThich": "\"a change in the scale at which the past is studied\" — đoạn F: \"Instead of studying isolated sites, they increasingly study entire landscapes\" — từ từng di chỉ lẻ sang cả vùng cảnh quan = đổi QUY MÔ nghiên cứu ⇒ F. Bẫy D: Angkor \"far larger than anyone had believed\" là thành phố LỚN hơn, không phải cách nghiên cứu đổi quy mô. Chữ \"scale\" không có trong bài."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 5–10. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this",
+     "doan": "READING PASSAGE 1\nTHE VIEW FROM ABOVE\nHow aircraft, lasers and satellites have changed the search for the past\n\nA  For most of its history, archaeology has been carried out on the ground, with a spade. An excavation reveals a great deal about a small area, but it is slow and expensive, and it is by its nature destructive: once a layer of soil has been removed, it can never again be examined in its original position. Since the early twentieth century, however, a growing share of archaeological discoveries has been made not by digging but by looking down from above — first from aircraft, then from satellites, and most recently with lasers that can, in effect, see through a forest.\nB  The potential of the aerial view was recognised almost as soon as people could fly. During the First World War, pilots photographing enemy positions noticed patterns in the fields below that had nothing to do with the fighting: the faint outlines of ancient enclosures, roads and buildings. One of those who studied such photographs was O. G. S. Crawford, who in 1920 became the first archaeology officer of the Ordnance Survey, the British government's map-making agency. Crawford spent much of the following decade arguing that photography from the air should become a routine part of archaeological work, and in 1928 he published, together with a wealthy amateur archaeologist named Alexander Keiller, who had paid for the flights, a book of photographs of southern England that demonstrated what could be achieved.\nC  What made the photographs so revealing was a phenomenon that farmers had long observed without understanding its significance. Where an ancient ditch has filled up with soil, the ground holds more moisture, and a crop growing above it tends to grow taller and to stay green for longer. Over a buried wall, by contrast, the soil is shallow and dries out quickly, so that the plants above it are stunted and ripen early. From ground level these differences are almost invisible, but from a height of a few hundred metres they form clear lines of light and dark, the 'cropmarks' that have led to the discovery of many thousands of sites. They are, however, frustratingly unreliable. They appear only in certain crops, notably cereals, and only in certain conditions, so that a field may show nothing for decades and then, in a single dry summer, display an entire settlement. In the heatwave of 2018, aerial surveyors in Britain and Ireland recorded hundreds of previously unknown sites in a matter of weeks.\nD  Cropmarks are of no help where the ground is covered by trees, and for most of the twentieth century the world's great forests remained closed to aerial survey. That changed with lidar, a technique in which an aircraft fires hundreds of thousands of laser pulses at the ground every second and records how long each one takes to return. In a forest, most of the pulses strike leaves and branches, but a small proportion pass through gaps in the canopy and reach the earth. Computer software then removes every point that does not belong to the ground, leaving a detailed model of the bare surface. In 2012, a lidar survey of the area around Angkor in Cambodia showed that the famous temples had been surrounded by an extensive network of streets, ponds and canals, all hidden by vegetation, and that the medieval city had been far larger than anyone had believed. Six years later, a survey of the forests of northern Guatemala identified more than 60,000 structures built by the Maya, many of them in areas that had been thought almost empty.\nE  The most recent addition to the archaeologist's equipment is the satellite. Commercial satellites now photograph the entire surface of the earth at resolutions fine enough to show a single block of stone, and they can record wavelengths of light, such as infrared, that the human eye cannot detect. Because buried materials affect the health of the vegetation above them, images taken in these wavelengths can reveal features that would be invisible in an ordinary photograph. Satellites have proved particularly valuable in regions where political conflict makes fieldwork dangerous or impossible. They have also been used to monitor looting: by comparing images taken a few months apart, researchers can count the pits dug by illegal treasure hunters and identify the sites that are most at risk, so that the authorities know where protection is needed most urgently.\nF  None of these methods has made the spade unnecessary. An image from above can show that something lies beneath the surface, but it can rarely reveal the age of that thing, or what it was used for; a dark circle in a field might be a prehistoric burial mound or a nineteenth-century pond. The usual practice is therefore to treat aerial evidence as a means of deciding where to dig, and to test the most promising features with a small trench, or with instruments that measure the magnetism or the electrical resistance of the soil. The result has been a quiet change in the way that archaeologists think about the past. Instead of studying isolated sites, they increasingly study entire landscapes — the fields, tracks and boundaries that connected one settlement to another — and this, perhaps, is the most valuable thing that the view from above has given them.",
+     "cau": [
+      {
+       "id": "R5",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nNobody had held a post in archaeology at the Ordnance Survey before Crawford.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"Crawford, who in 1920 became the first archaeology officer of the Ordnance Survey\" — \"the first\" ⇒ trước ông không ai giữ chức đó ⇒ TRUE. Paraphrase đổi góc nhìn (mức 4): bài nói \"ông là người ĐẦU TIÊN\", câu hỏi nói \"KHÔNG AI trước ông\" — cùng một sự thật."
+      },
+      {
+       "id": "R6",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe book that Crawford published in 1928 was the first collection of aerial photographs of ancient sites to appear in any country.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nói cuốn sách 1928 \"demonstrated what could be achieved\" — KHÔNG so với sách nào khác, ở nước nào khác ⇒ NOT GIVEN. Bẫy so sánh ngầm: chữ \"first\" xuất hiện ngay câu trước (chức vụ đầu tiên) dễ khiến bạn gán \"first\" cho cả cuốn sách."
+      },
+      {
+       "id": "R7",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nThe effect of buried features on crops had been noticed before its importance to archaeology was understood.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"a phenomenon that farmers had long observed without understanding its significance\" — nông dân thấy hiện tượng từ lâu mà chưa hiểu ý nghĩa (với khảo cổ) ⇒ TRUE. \"had been noticed before its importance… was understood\" = \"had long observed without understanding its significance\". Không nói ai nhận thấy cũng không sao — câu hỏi dùng bị động."
+      },
+      {
+       "id": "R8",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nPlants growing above a buried wall usually remain green longer than the plants around them.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Trên tường chôn: \"the plants above it are stunted and ripen early\" — còi cọc và chín SỚM (tức vàng sớm). Cây \"stay green for longer\" là cây trên MƯƠNG lấp đất ⇒ câu hỏi gán đặc điểm của mương cho tường ⇒ FALSE. Bẫy đảo đối tượng: hai vế đối lập nằm cạnh nhau, nối bằng \"by contrast\"."
+      },
+      {
+       "id": "R9",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nLidar is of little value in areas that are covered by forest.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn D: cropmark vô dụng dưới tán rừng, nhưng \"That changed with lidar\" — một phần nhỏ xung laser \"pass through gaps in the canopy and reach the earth\"; khảo sát Angkor và rừng Guatemala tìm ra hàng chục nghìn công trình ⇒ lidar có giá trị ĐẶC BIỆT ở vùng rừng ⇒ FALSE. Bẫy: \"of no help where the ground is covered by trees\" ở đầu đoạn nói về CROPMARK, không phải lidar."
+      },
+      {
+       "id": "R10",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information FALSE if the statement contradicts the information NOT GIVEN if there is no information on this\nSatellite images are less expensive to obtain than photographs taken from aircraft.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn E nói vệ tinh \"commercial\", độ phân giải cao, ghi được tia hồng ngoại, hữu ích ở vùng xung đột — KHÔNG có thông tin giá so với ảnh chụp từ máy bay ⇒ NOT GIVEN. Chữ \"commercial\" gợi tiền nhưng không cho biết đắt hay rẻ."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 11–13. Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE VIEW FROM ABOVE\nHow aircraft, lasers and satellites have changed the search for the past\n\nA  For most of its history, archaeology has been carried out on the ground, with a spade. An excavation reveals a great deal about a small area, but it is slow and expensive, and it is by its nature destructive: once a layer of soil has been removed, it can never again be examined in its original position. Since the early twentieth century, however, a growing share of archaeological discoveries has been made not by digging but by looking down from above — first from aircraft, then from satellites, and most recently with lasers that can, in effect, see through a forest.\nB  The potential of the aerial view was recognised almost as soon as people could fly. During the First World War, pilots photographing enemy positions noticed patterns in the fields below that had nothing to do with the fighting: the faint outlines of ancient enclosures, roads and buildings. One of those who studied such photographs was O. G. S. Crawford, who in 1920 became the first archaeology officer of the Ordnance Survey, the British government's map-making agency. Crawford spent much of the following decade arguing that photography from the air should become a routine part of archaeological work, and in 1928 he published, together with a wealthy amateur archaeologist named Alexander Keiller, who had paid for the flights, a book of photographs of southern England that demonstrated what could be achieved.\nC  What made the photographs so revealing was a phenomenon that farmers had long observed without understanding its significance. Where an ancient ditch has filled up with soil, the ground holds more moisture, and a crop growing above it tends to grow taller and to stay green for longer. Over a buried wall, by contrast, the soil is shallow and dries out quickly, so that the plants above it are stunted and ripen early. From ground level these differences are almost invisible, but from a height of a few hundred metres they form clear lines of light and dark, the 'cropmarks' that have led to the discovery of many thousands of sites. They are, however, frustratingly unreliable. They appear only in certain crops, notably cereals, and only in certain conditions, so that a field may show nothing for decades and then, in a single dry summer, display an entire settlement. In the heatwave of 2018, aerial surveyors in Britain and Ireland recorded hundreds of previously unknown sites in a matter of weeks.\nD  Cropmarks are of no help where the ground is covered by trees, and for most of the twentieth century the world's great forests remained closed to aerial survey. That changed with lidar, a technique in which an aircraft fires hundreds of thousands of laser pulses at the ground every second and records how long each one takes to return. In a forest, most of the pulses strike leaves and branches, but a small proportion pass through gaps in the canopy and reach the earth. Computer software then removes every point that does not belong to the ground, leaving a detailed model of the bare surface. In 2012, a lidar survey of the area around Angkor in Cambodia showed that the famous temples had been surrounded by an extensive network of streets, ponds and canals, all hidden by vegetation, and that the medieval city had been far larger than anyone had believed. Six years later, a survey of the forests of northern Guatemala identified more than 60,000 structures built by the Maya, many of them in areas that had been thought almost empty.\nE  The most recent addition to the archaeologist's equipment is the satellite. Commercial satellites now photograph the entire surface of the earth at resolutions fine enough to show a single block of stone, and they can record wavelengths of light, such as infrared, that the human eye cannot detect. Because buried materials affect the health of the vegetation above them, images taken in these wavelengths can reveal features that would be invisible in an ordinary photograph. Satellites have proved particularly valuable in regions where political conflict makes fieldwork dangerous or impossible. They have also been used to monitor looting: by comparing images taken a few months apart, researchers can count the pits dug by illegal treasure hunters and identify the sites that are most at risk, so that the authorities know where protection is needed most urgently.\nF  None of these methods has made the spade unnecessary. An image from above can show that something lies beneath the surface, but it can rarely reveal the age of that thing, or what it was used for; a dark circle in a field might be a prehistoric burial mound or a nineteenth-century pond. The usual practice is therefore to treat aerial evidence as a means of deciding where to dig, and to test the most promising features with a small trench, or with instruments that measure the magnetism or the electrical resistance of the soil. The result has been a quiet change in the way that archaeologists think about the past. Instead of studying isolated sites, they increasingly study entire landscapes — the fields, tracks and boundaries that connected one settlement to another — and this, perhaps, is the most valuable thing that the view from above has given them.\n\n────────\nFROM THE AIR TO THE GROUND\nCâu 11–13. Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nA lidar survey depends on the few laser pulses that find their way through openings in the (11) ______ of a forest; software then turns the remaining points into a model of the bare ground. Like every other method of looking from above, however, lidar seldom tells archaeologists the (12) ______ of a feature or what its purpose was. Aerial evidence is therefore used mainly to decide where excavation should take place, and promising features are checked by digging a small (13) ______ or by measuring certain properties of the soil.",
+     "cau": [
+      {
+       "id": "R11",
+       "kieu": "dien",
+       "dapAn": [
+        "canopy"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nFrom the air to the ground — A lidar survey depends on the few laser pulses that find their way through openings in the ___ of a forest; software then turns the remaining points into a model of the bare ground. Like every other method of looking from above, however, lidar seldom tells archaeologists the (12) … of a feature or what its purpose was. Aerial evidence is therefore used mainly to decide where excavation should take place, and promising features are checked by digging a small (13) … or by measuring certain properties of the soil.",
+       "giaiThich": "\"a small proportion pass through gaps in the canopy and reach the earth\" — \"openings in the ___ of a forest\" = \"gaps in the canopy\" ⇒ canopy (tán rừng). Bẫy: \"leaves\" / \"branches\" — đó là thứ xung laser ĐẬP vào, không phải chỗ có khe hở."
+      },
+      {
+       "id": "R12",
+       "kieu": "dien",
+       "dapAn": [
+        "age"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nFrom the air to the ground — A lidar survey depends on the few laser pulses that find their way through openings in the (11) … of a forest; software then turns the remaining points into a model of the bare ground. Like every other method of looking from above, however, lidar seldom tells archaeologists the ___ of a feature or what its purpose was. Aerial evidence is therefore used mainly to decide where excavation should take place, and promising features are checked by digging a small (13) … or by measuring certain properties of the soil.",
+       "giaiThich": "\"it can rarely reveal the age of that thing, or what it was used for\" — \"seldom tells… the ___ of a feature or what its purpose was\" ⇒ age. \"seldom\" = \"rarely\"; \"what its purpose was\" = \"what it was used for\" đã chiếm vế sau nên ô trống là vế đầu."
+      },
+      {
+       "id": "R13",
+       "kieu": "dien",
+       "dapAn": [
+        "trench"
+       ],
+       "de": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.\nFrom the air to the ground — A lidar survey depends on the few laser pulses that find their way through openings in the (11) … of a forest; software then turns the remaining points into a model of the bare ground. Like every other method of looking from above, however, lidar seldom tells archaeologists the (12) … of a feature or what its purpose was. Aerial evidence is therefore used mainly to decide where excavation should take place, and promising features are checked by digging a small ___ or by measuring certain properties of the soil.",
+       "giaiThich": "\"to test the most promising features with a small trench, or with instruments that measure the magnetism or the electrical resistance of the soil\" — \"checked by digging a small ___\" ⇒ trench (hố thám sát). \"measuring certain properties of the soil\" đã gói vế \"magnetism… resistance\", nên không điền \"magnetism\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 14–20. Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.",
+     "doan": "READING PASSAGE 2\nTHE LONG ROAD TO CHEAP SUNLIGHT\nHow the solar cell went from laboratory curiosity to one of the world's main sources of new electricity\n\nA  In 1839, a nineteen-year-old Frenchman named Edmond Becquerel was experimenting with metal plates placed in a solution that conducted electricity when he noticed something curious: the current flowing between the plates grew slightly stronger when they were exposed to light. Becquerel had discovered what is now called the photovoltaic effect, the direct conversion of light into electricity. Nobody at the time had any idea how it worked, and for the rest of the century it remained a scientific curiosity, of interest chiefly to physicists who were studying the nature of light and who saw no reason to think that it might one day be put to work.\nB  The first attempt to make practical use of the effect came in the 1880s. In New York, the inventor Charles Fritts coated a thin layer of the element selenium with an even thinner film of gold and announced, with great confidence, that his device would one day compete with the coal-burning power stations that were then being built. His cells converted only about one per cent of the sunlight that fell on them into electricity, and most scientists regarded them as little more than a toy, partly because nobody could explain where the energy was coming from. That objection was not finally answered until 1905, when Albert Einstein proposed that light consists of tiny packets of energy which can knock electrons loose from certain materials. It was this work, rather than his theory of relativity, for which he was later awarded the Nobel Prize.\nC  The breakthrough came, as many did in the middle of the twentieth century, from the research laboratories of the American telephone company Bell. In the early 1950s, an engineer named Daryl Chapin was asked to find a source of power for telephone equipment in remote, humid regions, where ordinary batteries deteriorated quickly. Selenium proved hopeless. But two of his colleagues, the chemist Calvin Fuller and the physicist Gerald Pearson, had been working for quite different reasons with silicon to which small amounts of other elements had been added, and when Chapin tested their material in sunlight, it performed far better than anything he had tried. In April 1954, the three men demonstrated a silicon cell that converted about six per cent of the sunlight reaching it into electricity, and one newspaper greeted the announcement as possibly the beginning of a new era.\nD  The new cell, however, was extraordinarily expensive. In the mid-1950s the electricity it produced cost many times as much as power from the grid, and the first consumer products to use it, such as a solar-powered radio, sold poorly. What rescued the technology was a customer for whom the price hardly mattered. Satellites needed a source of power that would last for years without refuelling, and in 1958 the United States launched Vanguard 1, a small satellite powered partly by solar cells. Its chemical batteries were exhausted within a few months, but its solar-powered transmitter continued to send signals until 1964, and the satellite itself is still in orbit today. Within a decade, almost every satellite carried solar panels, and space would remain the solar cell's principal market for many years.\nE  It was on Earth, though, that the price had to fall, and for that to happen, demand on a far larger scale was needed. The oil crisis of 1973 persuaded several governments to fund research into alternatives to fossil fuels, and solar cells began to find small markets in places that no power line reached: lighthouses, navigation buoys, remote telecommunications masts and offshore oil platforms. The decisive change came in 2000, when Germany introduced a law that guaranteed households and businesses which installed solar panels a fixed payment for every unit of electricity they supplied to the grid, for a period of twenty years. Similar schemes followed in other countries, and the sudden growth in demand persuaded manufacturers, above all in China, to build factories on a scale that had never been seen before.\nF  The effect on prices has been dramatic. Since the mid-1970s, the cost of solar modules has fallen by more than 99 per cent. The pattern was described by Richard Swanson, the founder of an American solar company, who observed that every time the total number of modules ever manufactured doubled, their price fell by about a fifth. The rule, which has held with remarkable consistency for decades, reflects not one great invention but thousands of small improvements: thinner slices of silicon, less waste when cutting them, larger factories and more automated production lines. By 2020, the International Energy Agency was describing the best solar projects as offering some of the cheapest electricity ever produced.\nG  Cheap panels have not solved every problem. The sun does not shine at night, and the output of a solar farm varies with the weather and the seasons, so that a power system which relies heavily on solar energy must find ways of storing electricity or of matching demand to supply. The panels themselves contain materials that are difficult to recover, and the first generation of large installations will reach the end of its working life within the next two decades, creating a considerable quantity of waste. These, however, are problems of a kind that the industry has grown used to solving. A technology that spent more than a century as a curiosity, and two decades as an expensive tool for space engineers, has become, within a single generation, one of the main sources of new electricity in the world.",
+     "cau": [
+      {
+       "id": "R14",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph A",
+       "luaChon": [
+        "i. Official guarantees that transformed demand",
+        "ii. A customer to whom cost mattered little",
+        "iii. A single invention that cut costs",
+        "iv. Scepticism that theory eventually removed",
+        "v. Many modest gains rather than one breakthrough",
+        "vi. Rivalry between laboratories on two continents",
+        "vii. A curiosity with no obvious use",
+        "viii. Difficulties that have yet to be overcome",
+        "ix. An answer found in a colleague's work",
+        "x. The first solar panels on people's homes"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Đoạn A: Becquerel phát hiện hiệu ứng quang điện, không ai hiểu cơ chế, nó \"remained a scientific curiosity… who saw no reason to think that it might one day be put to work\" ⇒ vii (A curiosity with no obvious use). Bẫy iv: đoạn A chưa có hoài nghi nào bị lý thuyết gỡ — đó là đoạn B."
+      },
+      {
+       "id": "R15",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph B",
+       "luaChon": [
+        "i. Official guarantees that transformed demand",
+        "ii. A customer to whom cost mattered little",
+        "iii. A single invention that cut costs",
+        "iv. Scepticism that theory eventually removed",
+        "v. Many modest gains rather than one breakthrough",
+        "vi. Rivalry between laboratories on two continents",
+        "vii. A curiosity with no obvious use",
+        "viii. Difficulties that have yet to be overcome",
+        "ix. An answer found in a colleague's work",
+        "x. The first solar panels on people's homes"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn B: pin của Fritts bị giới khoa học coi như đồ chơi \"partly because nobody could explain where the energy was coming from\"; phản bác đó \"was not finally answered until 1905\" — Einstein đưa ra lý thuyết ⇒ hoài nghi bị LÝ THUYẾT gỡ bỏ ⇒ iv. Bẫy x: Fritts không lắp pin lên nhà ai trong bài này — đừng điền theo hiểu biết ngoài bài."
+      },
+      {
+       "id": "R16",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph C",
+       "luaChon": [
+        "i. Official guarantees that transformed demand",
+        "ii. A customer to whom cost mattered little",
+        "iii. A single invention that cut costs",
+        "iv. Scepticism that theory eventually removed",
+        "v. Many modest gains rather than one breakthrough",
+        "vi. Rivalry between laboratories on two continents",
+        "vii. A curiosity with no obvious use",
+        "viii. Difficulties that have yet to be overcome",
+        "ix. An answer found in a colleague's work",
+        "x. The first solar panels on people's homes"
+       ],
+       "dapAn": 8,
+       "giaiThich": "Đoạn C: Chapin được giao tìm nguồn điện cho thiết bị điện thoại; selen thất bại; hai đồng nghiệp Fuller và Pearson \"had been working for quite different reasons with silicon\", và vật liệu của HỌ cho kết quả tốt ⇒ lời giải nằm trong việc của đồng nghiệp ⇒ ix. Bẫy vi: chỉ có một phòng thí nghiệm (Bell) — không có \"rivalry\"."
+      },
+      {
+       "id": "R17",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph D",
+       "luaChon": [
+        "i. Official guarantees that transformed demand",
+        "ii. A customer to whom cost mattered little",
+        "iii. A single invention that cut costs",
+        "iv. Scepticism that theory eventually removed",
+        "v. Many modest gains rather than one breakthrough",
+        "vi. Rivalry between laboratories on two continents",
+        "vii. A curiosity with no obvious use",
+        "viii. Difficulties that have yet to be overcome",
+        "ix. An answer found in a colleague's work",
+        "x. The first solar panels on people's homes"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn D: pin silic quá đắt, radio dùng pin bán ế; \"What rescued the technology was a customer for whom the price hardly mattered\" — vệ tinh ⇒ ii (A customer to whom cost mattered little). Tiêu đề gần như dịch lại câu chủ đề, nhưng câu này đứng GIỮA đoạn — người chỉ đọc câu đầu (\"extraordinarily expensive\") dễ chọn sai."
+      },
+      {
+       "id": "R18",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph E",
+       "luaChon": [
+        "i. Official guarantees that transformed demand",
+        "ii. A customer to whom cost mattered little",
+        "iii. A single invention that cut costs",
+        "iv. Scepticism that theory eventually removed",
+        "v. Many modest gains rather than one breakthrough",
+        "vi. Rivalry between laboratories on two continents",
+        "vii. A curiosity with no obvious use",
+        "viii. Difficulties that have yet to be overcome",
+        "ix. An answer found in a colleague's work",
+        "x. The first solar panels on people's homes"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn E: \"The decisive change came in 2000\": luật của Đức \"guaranteed… a fixed payment for every unit of electricity… for a period of twenty years\", các nước khác làm theo, nhu cầu tăng vọt ⇒ i (Official guarantees that transformed demand). Bẫy x: \"households… which installed solar panels\" — có nhà dân lắp pin, nhưng ý đoạn là CHÍNH SÁCH bảo đảm tạo cầu, không phải \"những tấm pin đầu tiên trên mái nhà\"."
+      },
+      {
+       "id": "R19",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph F",
+       "luaChon": [
+        "i. Official guarantees that transformed demand",
+        "ii. A customer to whom cost mattered little",
+        "iii. A single invention that cut costs",
+        "iv. Scepticism that theory eventually removed",
+        "v. Many modest gains rather than one breakthrough",
+        "vi. Rivalry between laboratories on two continents",
+        "vii. A curiosity with no obvious use",
+        "viii. Difficulties that have yet to be overcome",
+        "ix. An answer found in a colleague's work",
+        "x. The first solar panels on people's homes"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đoạn F: giá giảm hơn 99%; quy luật Swanson \"reflects not one great invention but thousands of small improvements\" ⇒ v (Many modest gains rather than one breakthrough). Bẫy iii (\"A single invention that cut costs\") nói NGƯỢC đúng câu then chốt — tiêu đề nhiễu được dựng để bắt người chỉ thấy \"invention\"."
+      },
+      {
+       "id": "R20",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph G",
+       "luaChon": [
+        "i. Official guarantees that transformed demand",
+        "ii. A customer to whom cost mattered little",
+        "iii. A single invention that cut costs",
+        "iv. Scepticism that theory eventually removed",
+        "v. Many modest gains rather than one breakthrough",
+        "vi. Rivalry between laboratories on two continents",
+        "vii. A curiosity with no obvious use",
+        "viii. Difficulties that have yet to be overcome",
+        "ix. An answer found in a colleague's work",
+        "x. The first solar panels on people's homes"
+       ],
+       "dapAn": 7,
+       "giaiThich": "Đoạn G: \"Cheap panels have not solved every problem\" — trời tối, thời tiết, lưu trữ, vật liệu khó thu hồi, rác thải khi tấm pin hết đời ⇒ viii (Difficulties that have yet to be overcome). Câu cuối đoạn nhìn lại cả chặng đường nhưng chỉ là câu kết; ý chi phối đoạn là các khó khăn CÒN LẠI."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 21–23. Look at the following statements (Questions 21–23) and the list of people below. Match each statement with the correct person, A–E.",
+     "doan": "READING PASSAGE 2\nTHE LONG ROAD TO CHEAP SUNLIGHT\nHow the solar cell went from laboratory curiosity to one of the world's main sources of new electricity\n\nA  In 1839, a nineteen-year-old Frenchman named Edmond Becquerel was experimenting with metal plates placed in a solution that conducted electricity when he noticed something curious: the current flowing between the plates grew slightly stronger when they were exposed to light. Becquerel had discovered what is now called the photovoltaic effect, the direct conversion of light into electricity. Nobody at the time had any idea how it worked, and for the rest of the century it remained a scientific curiosity, of interest chiefly to physicists who were studying the nature of light and who saw no reason to think that it might one day be put to work.\nB  The first attempt to make practical use of the effect came in the 1880s. In New York, the inventor Charles Fritts coated a thin layer of the element selenium with an even thinner film of gold and announced, with great confidence, that his device would one day compete with the coal-burning power stations that were then being built. His cells converted only about one per cent of the sunlight that fell on them into electricity, and most scientists regarded them as little more than a toy, partly because nobody could explain where the energy was coming from. That objection was not finally answered until 1905, when Albert Einstein proposed that light consists of tiny packets of energy which can knock electrons loose from certain materials. It was this work, rather than his theory of relativity, for which he was later awarded the Nobel Prize.\nC  The breakthrough came, as many did in the middle of the twentieth century, from the research laboratories of the American telephone company Bell. In the early 1950s, an engineer named Daryl Chapin was asked to find a source of power for telephone equipment in remote, humid regions, where ordinary batteries deteriorated quickly. Selenium proved hopeless. But two of his colleagues, the chemist Calvin Fuller and the physicist Gerald Pearson, had been working for quite different reasons with silicon to which small amounts of other elements had been added, and when Chapin tested their material in sunlight, it performed far better than anything he had tried. In April 1954, the three men demonstrated a silicon cell that converted about six per cent of the sunlight reaching it into electricity, and one newspaper greeted the announcement as possibly the beginning of a new era.\nD  The new cell, however, was extraordinarily expensive. In the mid-1950s the electricity it produced cost many times as much as power from the grid, and the first consumer products to use it, such as a solar-powered radio, sold poorly. What rescued the technology was a customer for whom the price hardly mattered. Satellites needed a source of power that would last for years without refuelling, and in 1958 the United States launched Vanguard 1, a small satellite powered partly by solar cells. Its chemical batteries were exhausted within a few months, but its solar-powered transmitter continued to send signals until 1964, and the satellite itself is still in orbit today. Within a decade, almost every satellite carried solar panels, and space would remain the solar cell's principal market for many years.\nE  It was on Earth, though, that the price had to fall, and for that to happen, demand on a far larger scale was needed. The oil crisis of 1973 persuaded several governments to fund research into alternatives to fossil fuels, and solar cells began to find small markets in places that no power line reached: lighthouses, navigation buoys, remote telecommunications masts and offshore oil platforms. The decisive change came in 2000, when Germany introduced a law that guaranteed households and businesses which installed solar panels a fixed payment for every unit of electricity they supplied to the grid, for a period of twenty years. Similar schemes followed in other countries, and the sudden growth in demand persuaded manufacturers, above all in China, to build factories on a scale that had never been seen before.\nF  The effect on prices has been dramatic. Since the mid-1970s, the cost of solar modules has fallen by more than 99 per cent. The pattern was described by Richard Swanson, the founder of an American solar company, who observed that every time the total number of modules ever manufactured doubled, their price fell by about a fifth. The rule, which has held with remarkable consistency for decades, reflects not one great invention but thousands of small improvements: thinner slices of silicon, less waste when cutting them, larger factories and more automated production lines. By 2020, the International Energy Agency was describing the best solar projects as offering some of the cheapest electricity ever produced.\nG  Cheap panels have not solved every problem. The sun does not shine at night, and the output of a solar farm varies with the weather and the seasons, so that a power system which relies heavily on solar energy must find ways of storing electricity or of matching demand to supply. The panels themselves contain materials that are difficult to recover, and the first generation of large installations will reach the end of its working life within the next two decades, creating a considerable quantity of waste. These, however, are problems of a kind that the industry has grown used to solving. A technology that spent more than a century as a curiosity, and two decades as an expensive tool for space engineers, has become, within a single generation, one of the main sources of new electricity in the world.",
+     "cau": [
+      {
+       "id": "R21",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 21–23) and the list of people below. Match each statement with the correct person, A–E.\nHe accounted for the ability of some materials to produce electricity from light.",
+       "luaChon": [
+        "A. Edmond Becquerel",
+        "B. Charles Fritts",
+        "C. Albert Einstein",
+        "D. Daryl Chapin",
+        "E. Richard Swanson"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"He accounted for the ability of some materials to produce electricity from light\" = GIẢI THÍCH cơ chế: Einstein \"proposed that light consists of tiny packets of energy which can knock electrons loose from certain materials\" ⇒ C. Bẫy A: Becquerel PHÁT HIỆN hiệu ứng nhưng \"Nobody at the time had any idea how it worked\". \"accounted for\" = explained."
+      },
+      {
+       "id": "R22",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 21–23) and the list of people below. Match each statement with the correct person, A–E.\nHe made predictions about his invention that were far too optimistic.",
+       "luaChon": [
+        "A. Edmond Becquerel",
+        "B. Charles Fritts",
+        "C. Albert Einstein",
+        "D. Daryl Chapin",
+        "E. Richard Swanson"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Fritts \"announced, with great confidence, that his device would one day compete with the coal-burning power stations\" trong khi pin chỉ đạt khoảng 1% ⇒ dự đoán quá lạc quan ⇒ B. \"far too optimistic\" không có trong bài — phải ghép lời tuyên bố với con số 1% và phản ứng \"little more than a toy\"."
+      },
+      {
+       "id": "R23",
+       "kieu": "chon",
+       "de": "Look at the following statements (Questions 21–23) and the list of people below. Match each statement with the correct person, A–E.\nHe identified a regular connection between the quantity produced and the price.",
+       "luaChon": [
+        "A. Edmond Becquerel",
+        "B. Charles Fritts",
+        "C. Albert Einstein",
+        "D. Daryl Chapin",
+        "E. Richard Swanson"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Swanson \"observed that every time the total number of modules ever manufactured doubled, their price fell by about a fifth\" — \"a regular connection between the quantity produced and the price\" ⇒ E. \"regular\" = \"held with remarkable consistency\"; \"quantity produced\" = \"total number of modules ever manufactured\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 24–26. Complete the summary using the list of words, A–G, below.",
+     "doan": "READING PASSAGE 2\nTHE LONG ROAD TO CHEAP SUNLIGHT\nHow the solar cell went from laboratory curiosity to one of the world's main sources of new electricity\n\nA  In 1839, a nineteen-year-old Frenchman named Edmond Becquerel was experimenting with metal plates placed in a solution that conducted electricity when he noticed something curious: the current flowing between the plates grew slightly stronger when they were exposed to light. Becquerel had discovered what is now called the photovoltaic effect, the direct conversion of light into electricity. Nobody at the time had any idea how it worked, and for the rest of the century it remained a scientific curiosity, of interest chiefly to physicists who were studying the nature of light and who saw no reason to think that it might one day be put to work.\nB  The first attempt to make practical use of the effect came in the 1880s. In New York, the inventor Charles Fritts coated a thin layer of the element selenium with an even thinner film of gold and announced, with great confidence, that his device would one day compete with the coal-burning power stations that were then being built. His cells converted only about one per cent of the sunlight that fell on them into electricity, and most scientists regarded them as little more than a toy, partly because nobody could explain where the energy was coming from. That objection was not finally answered until 1905, when Albert Einstein proposed that light consists of tiny packets of energy which can knock electrons loose from certain materials. It was this work, rather than his theory of relativity, for which he was later awarded the Nobel Prize.\nC  The breakthrough came, as many did in the middle of the twentieth century, from the research laboratories of the American telephone company Bell. In the early 1950s, an engineer named Daryl Chapin was asked to find a source of power for telephone equipment in remote, humid regions, where ordinary batteries deteriorated quickly. Selenium proved hopeless. But two of his colleagues, the chemist Calvin Fuller and the physicist Gerald Pearson, had been working for quite different reasons with silicon to which small amounts of other elements had been added, and when Chapin tested their material in sunlight, it performed far better than anything he had tried. In April 1954, the three men demonstrated a silicon cell that converted about six per cent of the sunlight reaching it into electricity, and one newspaper greeted the announcement as possibly the beginning of a new era.\nD  The new cell, however, was extraordinarily expensive. In the mid-1950s the electricity it produced cost many times as much as power from the grid, and the first consumer products to use it, such as a solar-powered radio, sold poorly. What rescued the technology was a customer for whom the price hardly mattered. Satellites needed a source of power that would last for years without refuelling, and in 1958 the United States launched Vanguard 1, a small satellite powered partly by solar cells. Its chemical batteries were exhausted within a few months, but its solar-powered transmitter continued to send signals until 1964, and the satellite itself is still in orbit today. Within a decade, almost every satellite carried solar panels, and space would remain the solar cell's principal market for many years.\nE  It was on Earth, though, that the price had to fall, and for that to happen, demand on a far larger scale was needed. The oil crisis of 1973 persuaded several governments to fund research into alternatives to fossil fuels, and solar cells began to find small markets in places that no power line reached: lighthouses, navigation buoys, remote telecommunications masts and offshore oil platforms. The decisive change came in 2000, when Germany introduced a law that guaranteed households and businesses which installed solar panels a fixed payment for every unit of electricity they supplied to the grid, for a period of twenty years. Similar schemes followed in other countries, and the sudden growth in demand persuaded manufacturers, above all in China, to build factories on a scale that had never been seen before.\nF  The effect on prices has been dramatic. Since the mid-1970s, the cost of solar modules has fallen by more than 99 per cent. The pattern was described by Richard Swanson, the founder of an American solar company, who observed that every time the total number of modules ever manufactured doubled, their price fell by about a fifth. The rule, which has held with remarkable consistency for decades, reflects not one great invention but thousands of small improvements: thinner slices of silicon, less waste when cutting them, larger factories and more automated production lines. By 2020, the International Energy Agency was describing the best solar projects as offering some of the cheapest electricity ever produced.\nG  Cheap panels have not solved every problem. The sun does not shine at night, and the output of a solar farm varies with the weather and the seasons, so that a power system which relies heavily on solar energy must find ways of storing electricity or of matching demand to supply. The panels themselves contain materials that are difficult to recover, and the first generation of large installations will reach the end of its working life within the next two decades, creating a considerable quantity of waste. These, however, are problems of a kind that the industry has grown used to solving. A technology that spent more than a century as a curiosity, and two decades as an expensive tool for space engineers, has become, within a single generation, one of the main sources of new electricity in the world.\n\n────────\nFROM SPACE TO THE ROOFTOP\nCâu 24–26. Complete the summary using the list of words, A–G, below.\nWhen silicon cells first appeared, they were far too (24) ______ to compete with electricity from the grid. Space programmes, however, needed power that would last for years, and on Vanguard 1 the solar cells continued to work long after the satellite's (25) ______ had run out. Back on Earth, after the oil crisis of 1973, solar power was used mainly in (26) ______ locations which had no connection to the grid, until government schemes created demand on a mass scale.",
+     "cau": [
+      {
+       "id": "R24",
+       "kieu": "chon",
+       "luaChon": [
+        "A. heavy",
+        "B. transmitter",
+        "C. batteries",
+        "D. unreliable",
+        "E. expensive",
+        "F. isolated",
+        "G. crowded"
+       ],
+       "dapAn": 4,
+       "de": "Complete the summary using the list of words, A–G, below.\nFrom space to the rooftop — When silicon cells first appeared, they were far too ___ to compete with electricity from the grid. Space programmes, however, needed power that would last for years, and on Vanguard 1 the solar cells continued to work long after the satellite's (25) … had run out. Back on Earth, after the oil crisis of 1973, solar power was used mainly in (26) … locations which had no connection to the grid, until government schemes created demand on a mass scale.",
+       "giaiThich": "\"The new cell, however, was extraordinarily expensive… the electricity it produced cost many times as much as power from the grid\" ⇒ E (expensive). Bẫy D \"unreliable\": bài không chê pin kém tin cậy — vệ tinh còn chạy tới 1964."
+      },
+      {
+       "id": "R25",
+       "kieu": "chon",
+       "luaChon": [
+        "A. heavy",
+        "B. transmitter",
+        "C. batteries",
+        "D. unreliable",
+        "E. expensive",
+        "F. isolated",
+        "G. crowded"
+       ],
+       "dapAn": 2,
+       "de": "Complete the summary using the list of words, A–G, below.\nFrom space to the rooftop — When silicon cells first appeared, they were far too (24) … to compete with electricity from the grid. Space programmes, however, needed power that would last for years, and on Vanguard 1 the solar cells continued to work long after the satellite's ___ had run out. Back on Earth, after the oil crisis of 1973, solar power was used mainly in (26) … locations which had no connection to the grid, until government schemes created demand on a mass scale.",
+       "giaiThich": "\"Its chemical batteries were exhausted within a few months, but its solar-powered transmitter continued to send signals until 1964\" — \"the solar cells continued to work long after the satellite's ___ had run out\" ⇒ C (batteries). \"run out\" = \"were exhausted\". Bẫy B \"transmitter\": máy phát là thứ VẪN chạy nhờ pin mặt trời."
+      },
+      {
+       "id": "R26",
+       "kieu": "chon",
+       "luaChon": [
+        "A. heavy",
+        "B. transmitter",
+        "C. batteries",
+        "D. unreliable",
+        "E. expensive",
+        "F. isolated",
+        "G. crowded"
+       ],
+       "dapAn": 5,
+       "de": "Complete the summary using the list of words, A–G, below.\nFrom space to the rooftop — When silicon cells first appeared, they were far too (24) … to compete with electricity from the grid. Space programmes, however, needed power that would last for years, and on Vanguard 1 the solar cells continued to work long after the satellite's (25) … had run out. Back on Earth, after the oil crisis of 1973, solar power was used mainly in ___ locations which had no connection to the grid, until government schemes created demand on a mass scale.",
+       "giaiThich": "\"solar cells began to find small markets in places that no power line reached: lighthouses, navigation buoys, remote telecommunications masts and offshore oil platforms\" — hải đăng, phao, cột viễn thông xa, giàn khoan = nơi BIỆT LẬP ⇒ F (isolated). Câu tóm tắt đã có \"which had no connection to the grid\", nên ô trống là tính từ chỉ vị trí. Bẫy G \"crowded\" — ngược nghĩa."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 27–32. Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this",
+     "doan": "READING PASSAGE 3\nTHE TROUBLE WITH NUDGES\nCan small changes in the way choices are presented really change how people behave?\n\nFew ideas from the social sciences have travelled as quickly from the seminar room to the corridors of government as the 'nudge'. The term was popularised by the economist Richard Thaler and the legal scholar Cass Sunstein in a book published in 2008, and it rests on a simple observation: people do not always choose in the careful, calculating way that traditional economic models assume. They procrastinate, they follow the crowd, and they are strongly influenced by the way in which a choice is presented to them. If that is so, Thaler and Sunstein argued, governments and businesses can steer people towards better decisions — saving more, eating more healthily — not by banning anything or by changing prices, but by redesigning the context in which decisions are made, while leaving everyone free to choose otherwise.\nThe idea proved irresistible to politicians. It promised results at almost no cost, and it allowed them to act without being accused of heavy-handed regulation. In 2010 the British government set up a Behavioural Insights Team, soon known as the 'Nudge Unit', and within a decade some two hundred organisations applying similar methods had been established around the world. Thaler was awarded the Nobel Prize in economics in 2017, fifteen years after the psychologist Daniel Kahneman had received the same honour for research that had laid much of the foundation for the field.\nSome of the early successes were genuinely impressive, and they share a feature that is worth noticing. The most celebrated concerns pensions. When American companies changed their rules so that new employees were enrolled in a savings plan automatically unless they asked to leave it, instead of having to ask to join, the proportion who saved rose dramatically — not because anyone's interests or incentives had changed, but because most people simply accept whichever option has been selected for them. Defaults of this kind work because they exploit inertia, one of the most dependable features of human behaviour. It is no accident that the strongest evidence for nudging concerns decisions which are made once and then left alone.\nThe difficulty is that most of the problems that governments care about are not like this. Eating, exercising, paying bills on time and using less energy are decisions that people make again and again, and it is precisely here that the evidence is weakest. A letter telling households how their energy use compares with that of their neighbours may reduce consumption slightly, but the effect tends to fade once the letters stop. A canteen that places fruit at eye level and moves chocolate out of easy reach may well sell more fruit; whether its customers eat less chocolate over the course of a week is another matter entirely.\nThere is also reason to suspect that the published evidence flatters the approach. Academic journals have traditionally preferred studies that report striking effects, and experiments that find nothing are less likely to be written up at all. When researchers compared the results published in journals with those of more than a hundred trials run by two government nudge units, which were obliged to report every result they obtained, the average effect in the government trials turned out to be roughly a sixth of the size. Small effects are not worthless: a measure that costs almost nothing and changes the behaviour of a few per cent of a large population can still be a sensible investment. But they are a long way from the transformations that were once promised.\nMy deeper objection, however, is not that nudges achieve too little but that their popularity may encourage governments to attempt too little. A nudge is attractive precisely because it asks nothing of the powerful. Encouraging people to choose healthier food is cheaper and less controversial than regulating what manufacturers put into it; sending reminders about saving is easier than raising the wages from which savings must come. The danger is that the modest tool becomes a substitute for the difficult policy rather than a complement to it — that, faced with a problem whose causes are structural, a government reaches for a better-designed leaflet. Some of the most prominent researchers in the field have themselves begun to warn against exactly this.\nThen there is the question of manipulation, which defenders of nudging tend to answer too quickly. Their standard reply is that every choice has to be presented in some way, so that there is no neutral option: a canteen must put the fruit somewhere. This is true, and it is a good reason not to regard every nudge as sinister. But it does not follow that all designs are equally innocent. A default that serves the chooser's own interests, and that could be explained openly without losing its effect, seems to me unobjectionable. One that works only because people fail to notice it, or that serves the interests of whoever designed it, is something else — and the techniques that encourage saving are used every day by companies that make subscriptions easy to start and almost impossible to cancel.\nNone of this means that the behavioural insight was mistaken. The discovery that small details of presentation can change what people do is real, and any government that ignores it will design worse forms, worse letters and worse websites. But the lesson I draw is a humbler one than that of the early enthusiasts. Nudges are best understood as a way of making good policies work better, not as a way of avoiding the need for them. Used like that, they deserve a modest and permanent place in the practice of government. Treated as a cheap alternative to everything else, they will disappoint the very people who rely on them most.",
+     "cau": [
+      {
+       "id": "R27",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThaler and Sunstein proposed that certain harmful options should be removed altogether.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Thaler và Sunstein chủ trương lái người ta tới lựa chọn tốt hơn \"not by banning anything or by changing prices… while leaving everyone free to choose otherwise\" — KHÔNG loại bỏ lựa chọn nào ⇒ trái với \"should be removed altogether\" ⇒ NO."
+      },
+      {
+       "id": "R28",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nPart of the appeal of nudges to politicians was that they seemed inexpensive.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"The idea proved irresistible to politicians. It promised results at almost no cost\" — \"seemed inexpensive\" = \"promised results at almost no cost\"; \"part of the appeal\" vì còn lý do thứ hai (tránh bị chê can thiệp nặng tay) ⇒ YES."
+      },
+      {
+       "id": "R29",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe award of the Nobel Prize to Thaler was criticised by other economists.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài chỉ nêu Thaler nhận Nobel năm 2017, 15 năm sau Kahneman — KHÔNG nói ai phản đối hay chỉ trích giải thưởng ⇒ NOT GIVEN. Bài CÓ phê phán (ở đoạn 4–7), nhưng phê phán CÚ HÍCH, không phải giải Nobel — đừng chuyển thái độ của tác giả sang \"other economists\"."
+      },
+      {
+       "id": "R30",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nAutomatic enrolment increased saving because it altered the financial rewards that employees received.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"the proportion who saved rose dramatically — not because anyone's interests or incentives had changed, but because most people simply accept whichever option has been selected for them\" — tác giả bác thẳng lý do \"financial rewards\" ⇒ NO. \"altered the financial rewards\" = \"incentives had changed\" (bị phủ định bằng \"not because\")."
+      },
+      {
+       "id": "R31",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nLetters comparing a household's energy use with its neighbours' stop having any effect within a year.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Bài nói thư so sánh \"may reduce consumption slightly, but the effect tends to fade once the letters stop\" — hiệu quả NHẠT DẦN khi thôi gửi thư; không có mốc \"within a year\", không nói \"stop having ANY effect\" ⇒ NOT GIVEN. Bẫy \"đúng một nửa\" + con số tự thêm: hướng đúng (giảm) nhưng mức độ và thời gian không có trong bài."
+      },
+      {
+       "id": "R32",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer NO if the statement contradicts the claims of the writer NOT GIVEN if it is impossible to say what the writer thinks about this\nThe gap between the results of academic and government studies can be partly explained by which studies get published.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"There is also reason to suspect that the published evidence flatters the approach\": tạp chí chuộng kết quả ấn tượng, thí nghiệm không ra gì ít được đăng; còn các đơn vị chính phủ \"were obliged to report every result\" và hiệu quả chỉ bằng khoảng 1/6 ⇒ khoảng cách một phần do việc CHỌN đăng ⇒ YES. \"partly\" khớp với \"reason to suspect\" — tác giả không nói đó là lý do duy nhất."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 33–36. Choose the correct letter, A, B, C or D.",
+     "doan": "READING PASSAGE 3\nTHE TROUBLE WITH NUDGES\nCan small changes in the way choices are presented really change how people behave?\n\nFew ideas from the social sciences have travelled as quickly from the seminar room to the corridors of government as the 'nudge'. The term was popularised by the economist Richard Thaler and the legal scholar Cass Sunstein in a book published in 2008, and it rests on a simple observation: people do not always choose in the careful, calculating way that traditional economic models assume. They procrastinate, they follow the crowd, and they are strongly influenced by the way in which a choice is presented to them. If that is so, Thaler and Sunstein argued, governments and businesses can steer people towards better decisions — saving more, eating more healthily — not by banning anything or by changing prices, but by redesigning the context in which decisions are made, while leaving everyone free to choose otherwise.\nThe idea proved irresistible to politicians. It promised results at almost no cost, and it allowed them to act without being accused of heavy-handed regulation. In 2010 the British government set up a Behavioural Insights Team, soon known as the 'Nudge Unit', and within a decade some two hundred organisations applying similar methods had been established around the world. Thaler was awarded the Nobel Prize in economics in 2017, fifteen years after the psychologist Daniel Kahneman had received the same honour for research that had laid much of the foundation for the field.\nSome of the early successes were genuinely impressive, and they share a feature that is worth noticing. The most celebrated concerns pensions. When American companies changed their rules so that new employees were enrolled in a savings plan automatically unless they asked to leave it, instead of having to ask to join, the proportion who saved rose dramatically — not because anyone's interests or incentives had changed, but because most people simply accept whichever option has been selected for them. Defaults of this kind work because they exploit inertia, one of the most dependable features of human behaviour. It is no accident that the strongest evidence for nudging concerns decisions which are made once and then left alone.\nThe difficulty is that most of the problems that governments care about are not like this. Eating, exercising, paying bills on time and using less energy are decisions that people make again and again, and it is precisely here that the evidence is weakest. A letter telling households how their energy use compares with that of their neighbours may reduce consumption slightly, but the effect tends to fade once the letters stop. A canteen that places fruit at eye level and moves chocolate out of easy reach may well sell more fruit; whether its customers eat less chocolate over the course of a week is another matter entirely.\nThere is also reason to suspect that the published evidence flatters the approach. Academic journals have traditionally preferred studies that report striking effects, and experiments that find nothing are less likely to be written up at all. When researchers compared the results published in journals with those of more than a hundred trials run by two government nudge units, which were obliged to report every result they obtained, the average effect in the government trials turned out to be roughly a sixth of the size. Small effects are not worthless: a measure that costs almost nothing and changes the behaviour of a few per cent of a large population can still be a sensible investment. But they are a long way from the transformations that were once promised.\nMy deeper objection, however, is not that nudges achieve too little but that their popularity may encourage governments to attempt too little. A nudge is attractive precisely because it asks nothing of the powerful. Encouraging people to choose healthier food is cheaper and less controversial than regulating what manufacturers put into it; sending reminders about saving is easier than raising the wages from which savings must come. The danger is that the modest tool becomes a substitute for the difficult policy rather than a complement to it — that, faced with a problem whose causes are structural, a government reaches for a better-designed leaflet. Some of the most prominent researchers in the field have themselves begun to warn against exactly this.\nThen there is the question of manipulation, which defenders of nudging tend to answer too quickly. Their standard reply is that every choice has to be presented in some way, so that there is no neutral option: a canteen must put the fruit somewhere. This is true, and it is a good reason not to regard every nudge as sinister. But it does not follow that all designs are equally innocent. A default that serves the chooser's own interests, and that could be explained openly without losing its effect, seems to me unobjectionable. One that works only because people fail to notice it, or that serves the interests of whoever designed it, is something else — and the techniques that encourage saving are used every day by companies that make subscriptions easy to start and almost impossible to cancel.\nNone of this means that the behavioural insight was mistaken. The discovery that small details of presentation can change what people do is real, and any government that ignores it will design worse forms, worse letters and worse websites. But the lesson I draw is a humbler one than that of the early enthusiasts. Nudges are best understood as a way of making good policies work better, not as a way of avoiding the need for them. Used like that, they deserve a modest and permanent place in the practice of government. Treated as a cheap alternative to everything else, they will disappoint the very people who rely on them most.",
+     "cau": [
+      {
+       "id": "R33",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat point does the writer make about the pension example in the third paragraph?",
+       "luaChon": [
+        "It shows that people respond most strongly to financial rewards.",
+        "It is typical of the decisions that governments most want to influence.",
+        "Its success depended on a choice that people seldom return to.",
+        "Its results were later found to have been exaggerated."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Câu chốt đoạn 3: \"It is no accident that the strongest evidence for nudging concerns decisions which are made once and then left alone\" — quỹ hưu tự ghi danh thành công vì đó là quyết định làm MỘT lần rồi để yên ⇒ C (\"a choice that people seldom return to\"). A ngược (\"not because… incentives had changed\"); B ngược với câu mở đoạn 4 (\"most of the problems that governments care about are not like this\"); D không được nhắc."
+      },
+      {
+       "id": "R34",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nThe writer refers to the canteen in the fourth paragraph in order to suggest that",
+       "luaChon": [
+        "a change in one situation may not alter behaviour as a whole.",
+        "people choose healthy food whenever it is easy to reach.",
+        "canteens have been slow to adopt behavioural methods.",
+        "nudges work better in public places than in the home."
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"may well sell more fruit; whether its customers eat less chocolate over the course of a week is another matter entirely\" — đổi một chỗ (quầy) chưa chắc đổi hành vi TỔNG THỂ (cả tuần) ⇒ A. B nói quá (\"whenever\"); C, D không có trong bài. \"is another matter\" = cách nói hoài nghi của tác giả (Tập 4 Ngày 9 — giọng điệu)."
+      },
+      {
+       "id": "R35",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat is the writer's main concern in the sixth paragraph?",
+       "luaChon": [
+        "Nudges are too costly for most governments to use widely.",
+        "Manufacturers have successfully opposed the use of nudges.",
+        "Researchers in the field have exaggerated its achievements.",
+        "Nudges may be used in place of measures that deal with the real causes of a problem."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"The danger is that the modest tool becomes a substitute for the difficult policy rather than a complement to it — that, faced with a problem whose causes are structural, a government reaches for a better-designed leaflet\" ⇒ D (\"used in place of measures that deal with the real causes\"). A ngược (cú hích hấp dẫn vì RẺ); B: bài nói quản lý nhà sản xuất khó, không nói họ phản đối cú hích; C: các nhà nghiên cứu CẢNH BÁO, không phải phóng đại."
+      },
+      {
+       "id": "R36",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nAccording to the writer, which kind of default is acceptable?",
+       "luaChon": [
+        "one that has been tested in a large number of trials",
+        "one that would still work if people were told about it",
+        "one that has been designed by an independent organisation",
+        "one that people are unlikely to notice"
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"A default that serves the chooser's own interests, and that could be explained openly without losing its effect, seems to me unobjectionable\" — \"would still work if people were told about it\" = \"could be explained openly without losing its effect\" ⇒ B. Bẫy D ngược hẳn: loại \"works only because people fail to notice it\" là loại tác giả BÁC; A, C không được nhắc."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 37–40. Complete each sentence with the correct ending, A–F, below.",
+     "doan": "READING PASSAGE 3\nTHE TROUBLE WITH NUDGES\nCan small changes in the way choices are presented really change how people behave?\n\nFew ideas from the social sciences have travelled as quickly from the seminar room to the corridors of government as the 'nudge'. The term was popularised by the economist Richard Thaler and the legal scholar Cass Sunstein in a book published in 2008, and it rests on a simple observation: people do not always choose in the careful, calculating way that traditional economic models assume. They procrastinate, they follow the crowd, and they are strongly influenced by the way in which a choice is presented to them. If that is so, Thaler and Sunstein argued, governments and businesses can steer people towards better decisions — saving more, eating more healthily — not by banning anything or by changing prices, but by redesigning the context in which decisions are made, while leaving everyone free to choose otherwise.\nThe idea proved irresistible to politicians. It promised results at almost no cost, and it allowed them to act without being accused of heavy-handed regulation. In 2010 the British government set up a Behavioural Insights Team, soon known as the 'Nudge Unit', and within a decade some two hundred organisations applying similar methods had been established around the world. Thaler was awarded the Nobel Prize in economics in 2017, fifteen years after the psychologist Daniel Kahneman had received the same honour for research that had laid much of the foundation for the field.\nSome of the early successes were genuinely impressive, and they share a feature that is worth noticing. The most celebrated concerns pensions. When American companies changed their rules so that new employees were enrolled in a savings plan automatically unless they asked to leave it, instead of having to ask to join, the proportion who saved rose dramatically — not because anyone's interests or incentives had changed, but because most people simply accept whichever option has been selected for them. Defaults of this kind work because they exploit inertia, one of the most dependable features of human behaviour. It is no accident that the strongest evidence for nudging concerns decisions which are made once and then left alone.\nThe difficulty is that most of the problems that governments care about are not like this. Eating, exercising, paying bills on time and using less energy are decisions that people make again and again, and it is precisely here that the evidence is weakest. A letter telling households how their energy use compares with that of their neighbours may reduce consumption slightly, but the effect tends to fade once the letters stop. A canteen that places fruit at eye level and moves chocolate out of easy reach may well sell more fruit; whether its customers eat less chocolate over the course of a week is another matter entirely.\nThere is also reason to suspect that the published evidence flatters the approach. Academic journals have traditionally preferred studies that report striking effects, and experiments that find nothing are less likely to be written up at all. When researchers compared the results published in journals with those of more than a hundred trials run by two government nudge units, which were obliged to report every result they obtained, the average effect in the government trials turned out to be roughly a sixth of the size. Small effects are not worthless: a measure that costs almost nothing and changes the behaviour of a few per cent of a large population can still be a sensible investment. But they are a long way from the transformations that were once promised.\nMy deeper objection, however, is not that nudges achieve too little but that their popularity may encourage governments to attempt too little. A nudge is attractive precisely because it asks nothing of the powerful. Encouraging people to choose healthier food is cheaper and less controversial than regulating what manufacturers put into it; sending reminders about saving is easier than raising the wages from which savings must come. The danger is that the modest tool becomes a substitute for the difficult policy rather than a complement to it — that, faced with a problem whose causes are structural, a government reaches for a better-designed leaflet. Some of the most prominent researchers in the field have themselves begun to warn against exactly this.\nThen there is the question of manipulation, which defenders of nudging tend to answer too quickly. Their standard reply is that every choice has to be presented in some way, so that there is no neutral option: a canteen must put the fruit somewhere. This is true, and it is a good reason not to regard every nudge as sinister. But it does not follow that all designs are equally innocent. A default that serves the chooser's own interests, and that could be explained openly without losing its effect, seems to me unobjectionable. One that works only because people fail to notice it, or that serves the interests of whoever designed it, is something else — and the techniques that encourage saving are used every day by companies that make subscriptions easy to start and almost impossible to cancel.\nNone of this means that the behavioural insight was mistaken. The discovery that small details of presentation can change what people do is real, and any government that ignores it will design worse forms, worse letters and worse websites. But the lesson I draw is a humbler one than that of the early enthusiasts. Nudges are best understood as a way of making good policies work better, not as a way of avoiding the need for them. Used like that, they deserve a modest and permanent place in the practice of government. Treated as a cheap alternative to everything else, they will disappoint the very people who rely on them most.",
+     "cau": [
+      {
+       "id": "R37",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA decision that is taken only once",
+       "luaChon": [
+        "A. does not prove that every design is equally acceptable.",
+        "B. may still be worth the small cost involved.",
+        "C. is the kind most easily influenced by a default.",
+        "D. produced effects considerably smaller than those reported in journals.",
+        "E. have rarely been repeated by independent researchers.",
+        "F. tends to grow stronger over time."
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"Defaults of this kind work because they exploit inertia… the strongest evidence for nudging concerns decisions which are made once and then left alone\" — \"A decision that is taken only once is the kind most easily influenced by a default\" ⇒ C."
+      },
+      {
+       "id": "R38",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nTrials run by government nudge units",
+       "luaChon": [
+        "A. does not prove that every design is equally acceptable.",
+        "B. may still be worth the small cost involved.",
+        "C. is the kind most easily influenced by a default.",
+        "D. produced effects considerably smaller than those reported in journals.",
+        "E. have rarely been repeated by independent researchers.",
+        "F. tends to grow stronger over time."
+       ],
+       "dapAn": 3,
+       "giaiThich": "\"the average effect in the government trials turned out to be roughly a sixth of the size\" (so với kết quả đăng tạp chí) ⇒ \"Trials run by government nudge units produced effects considerably smaller than those reported in journals\" ⇒ D. Bẫy E (cũng chủ ngữ số nhiều): bài không nói các thử nghiệm ít được lặp lại — ngữ pháp loại được B, C, F nhưng phải đọc mới loại được E."
+      },
+      {
+       "id": "R39",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA small change in the behaviour of a large population",
+       "luaChon": [
+        "A. does not prove that every design is equally acceptable.",
+        "B. may still be worth the small cost involved.",
+        "C. is the kind most easily influenced by a default.",
+        "D. produced effects considerably smaller than those reported in journals.",
+        "E. have rarely been repeated by independent researchers.",
+        "F. tends to grow stronger over time."
+       ],
+       "dapAn": 1,
+       "giaiThich": "\"a measure that costs almost nothing and changes the behaviour of a few per cent of a large population can still be a sensible investment\" — \"may still be worth the small cost involved\" ⇒ B. \"a sensible investment\" ↔ \"worth the cost\". Bẫy F: bài nói hiệu quả NHẠT dần (đoạn 4), không mạnh lên."
+      },
+      {
+       "id": "R40",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nThe argument that a choice can never be presented neutrally",
+       "luaChon": [
+        "A. does not prove that every design is equally acceptable.",
+        "B. may still be worth the small cost involved.",
+        "C. is the kind most easily influenced by a default.",
+        "D. produced effects considerably smaller than those reported in journals.",
+        "E. have rarely been repeated by independent researchers.",
+        "F. tends to grow stronger over time."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Lập luận \"every choice has to be presented in some way, so that there is no neutral option\" — tác giả nhận là đúng, \"But it does not follow that all designs are equally innocent\" ⇒ \"does not prove that every design is equally acceptable\" ⇒ A. \"does not follow\" = \"does not prove\"; \"innocent\" = \"acceptable\". Câu nhượng bộ rồi phản bác — khuôn lập luận của Passage 3 band 7."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

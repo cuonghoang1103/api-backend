@@ -82,6 +82,13 @@ RUN npx prisma generate 2>&1 | tail -5 || \
        echo "No prisma cache — prisma generate must succeed" && exit 1; \
      fi)
 
+# CT Language (29/11/2026): sinh lại dữ liệu app iOS TỪ NGUỒN WEB ngay trong ảnh — câu nền (content/ctlanguage/cau-nen)
+# + MỌI bộ đề IELTS của phòng thi web (content/ctlanguage/de-thi*/ielts-*). Trước đó hai script này chạy TAY nên app lệch
+# web (đề IELTS 5/13). Chỉ dùng tsx + frontend/src (có trong ngữ cảnh build, không cần frontend/node_modules).
+# Hỏng thì KHÔNG chặn deploy: script không ghi khi lỗi ⇒ ảnh giữ bản đã commit (đã qua test), log ghi ⚠ để sửa.
+RUN (npx tsx scripts/xuat-cau-nen.mts || echo "⚠ CT Language: xuat-cau-nen lỗi — giữ content/ctlanguage/cau-nen đã commit") && \
+    (npx tsx scripts/ctlanguage-ielts-tu-web.mts || echo "⚠ CT Language: ctlanguage-ielts-tu-web lỗi — giữ đề IELTS đã commit")
+
 # TypeScript compilation
 # 22/10/2026: tsc hết bộ nhớ (exit 134, "Aborted (core dumped)") khi bộ lệnh CuongMini/MCP (parity 1–3 + feed, kiểu zod
 # rất nặng) lớn lên — heap mặc định của Node không đủ. Chỉ ở stage dựng; ảnh chạy không mang biến này.

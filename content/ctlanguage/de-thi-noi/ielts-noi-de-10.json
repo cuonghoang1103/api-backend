@@ -1,0 +1,171 @@
+{
+ "id": "ielts-noi-de-10",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS-NOI",
+ "ten": "IELTS Speaking · Đề 9",
+ "moTa": "Giám khảo AI hỏi đủ Part 1–2–3 (band 7.0 → 7.5). Part 1: photography · celebrations · Part 2: a time when you persuaded someone to look at a decision differently · Part 3: changing opinions, persuasion and public debate",
+ "phut": 14,
+ "diemDat": 60,
+ "diemToiDa": 90,
+ "nguon": "noi-de9",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Part 1 · Introduction & interview",
+   "moTa": "Câu hỏi ngắn về bản thân, 4–5 phút",
+   "giayToiDa": 300
+  },
+  {
+   "id": "p2",
+   "ten": "Part 2 · Long turn",
+   "moTa": "Thẻ đề: 1 phút chuẩn bị, nói 1–2 phút",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p3",
+   "ten": "Part 3 · Discussion",
+   "moTa": "Thảo luận sâu hơn về chủ đề Part 2, 4–5 phút",
+   "giayToiDa": 300
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "Good afternoon. My name is CuongMini, and I will be your examiner today. Can you tell me your full name, please?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Thank you. Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about photography. Do you take a lot of photographs?",
+   "hoi": "Do you take a lot of photographs?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you prefer taking photographs of people or of places?",
+   "hoi": "Do you prefer taking photographs of people or of places?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Why do you think some people rarely look at the photographs they have taken?",
+   "hoi": "Why do you think some people rarely look at the photographs they have taken?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Now let's talk about celebrations. What do people in your country usually celebrate?",
+   "hoi": "What do people in your country usually celebrate?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "How do you usually celebrate good news of your own?",
+   "hoi": "How do you usually celebrate good news of your own?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "Do you think celebrations are becoming more or less important in people's lives?",
+   "hoi": "Do you think celebrations are becoming more or less important in people's lives?",
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "giayChuanBi": 60,
+   "giayNoi": 0,
+   "the": {
+    "de": "Describe a time when you persuaded someone to look at a decision differently.",
+    "goiY": [
+     "who the person was",
+     "what they had decided to do",
+     "what you said to them",
+     "and explain why your words made a difference."
+    ]
+   },
+   "loi": "Thank you. Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic. Describe a time when you persuaded someone to look at a decision differently."
+  },
+  {
+   "phan": "p2",
+   "kieu": "noiDai",
+   "giayNoi": 120,
+   "hoi": "Describe a time when you persuaded someone to look at a decision differently. You should say: — who the person was — what they had decided to do — what you said to them and explain why your words made a difference.",
+   "the": {
+    "de": "Describe a time when you persuaded someone to look at a decision differently.",
+    "goiY": [
+     "who the person was",
+     "what they had decided to do",
+     "what you said to them",
+     "and explain why your words made a difference."
+    ]
+   },
+   "loi": "All right? Remember, you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up. Can you start speaking now, please?"
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Thank you. Do you find it easy to persuade other people?",
+   "hoi": "Do you find it easy to persuade other people?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "Did that person ever tell you what they thought of your advice?",
+   "hoi": "Did that person ever tell you what they thought of your advice?",
+   "giayNoi": 30
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "We've been talking about the topic on your card, and I'd like to discuss with you one or two more general questions related to this. Let's consider first of all changing opinions. How do people in your country usually react when someone disagrees with them in public?",
+   "hoi": "How do people in your country usually react when someone disagrees with them in public?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Why do some people find it so hard to admit that they were wrong?",
+   "hoi": "Why do some people find it so hard to admit that they were wrong?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "To what extent should politicians be criticised for changing their position on an issue?",
+   "hoi": "To what extent should politicians be criticised for changing their position on an issue?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Let's move on to persuasion and public debate. What would happen if social media showed people only opinions that were different from their own?",
+   "hoi": "What would happen if social media showed people only opinions that were different from their own?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "hoi",
+   "loi": "Do you think it will become easier or harder to change people's minds in the future?",
+   "hoi": "Do you think it will become easier or harder to change people's minds in the future?",
+   "giayNoi": 60
+  },
+  {
+   "phan": "p3",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "Thank you very much. That is the end of the speaking test."
+  }
+ ],
+ "thuTu": 9
+}

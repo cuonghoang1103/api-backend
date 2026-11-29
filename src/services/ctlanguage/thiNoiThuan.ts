@@ -49,6 +49,8 @@ export interface DeNoi {
   /** Điểm đạt: IELTS = band × 10 (60 = band 6.0) trên 90; HSKK = 60 trên 100. */
   diemDat: number;
   diemToiDa: number;
+  /** Thứ tự hiển thị trong cấp (đề IELTS sinh từ web = số bộ đề web). */
+  thuTu?: number;
   /** id đề gốc (đề IELTS Speaking của web / đề HSKK của phòng thi) — ghi vào sổ chấm. */
   nguon?: string;
   phan: PhanNoi[];

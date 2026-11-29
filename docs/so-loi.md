@@ -5,6 +5,38 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/11/2026 — CT Language — chuỗi ngày học đứt khi đổi thiết bị (web ↔ iPad)
+- **Triệu chứng:** học đều mỗi ngày, nhưng học trên iPad thì chuỗi trên web không tăng, và ngược lại. Widget, nhắc học của app cũng không thấy ngày học sách trên web.
+- **Nguyên nhân:** có hai hệ chuỗi tách nhau. Web đếm `hoc_ngay` theo từng khoá (`ielts.service.ts › layChuoi`, `/ielts/chuoi?stage=`). App iOS đếm bản ghi `ngay` của sổ tay (`ctl_so_tu_muc`) và không bao giờ gọi `/ielts/chuoi`. Sách học và câu nền trên web thì không ghi `ngay` vào sổ tay.
+- **Cách sửa:** một luật chung `src/services/ctlanguage/chuoiChungThuan.ts` + `chuoiChung.ts`, hợp 6 nguồn (hoc_ngay · sổ tay · phút học app · thẻ ôn web · thi máy · thi app), không đổi schema.
+  - `GET /ctlanguage/chuoi` mới cho app.
+  - `GET /ielts/chuoi` trả chuỗi chung ở cấp đầu, chuỗi riêng của khoá nằm trong `khoa`.
+  - Lần học đầu trong ngày trên web ghi thêm bản ghi `ngay` vào sổ tay, nên bản iOS đang có thấy ngay.
+  - Trang Học từ vựng đọc chuỗi chung (`lib/ctlanguage/chuoi.ts`).
+- **Ảnh hưởng:** mọi người học dùng từ hai nền tảng trở lên. Đây là con số họ nhìn thấy nhiều nhất.
+- **Bài học:** một khái niệm người dùng thấy ở nhiều nơi (chuỗi, tiến độ, Pro) phải có MỘT luật ở máy chủ. Mỗi client tự đếm là sẽ lệch.
+
+### 29/11/2026 — CT Language — app chỉ có 5/13 đề IELTS, câu nền phụ thuộc chạy script tay
+- **Triệu chứng:** phòng thi web có 13 bộ đề IELTS, còn app iOS chỉ có 5. Đề 4–12 của web (soạn 18–24/11) không bao giờ lên app.
+- **Nguyên nhân:**
+  - `scripts/ctlanguage-ielts-tu-web.mts` khai TAY 5 bộ và chỉ chạy tay (lần cuối 15/11).
+  - `scripts/xuat-cau-nen.mts` cũng chạy tay. Bộ kiểm giọng `GIONG_THI` còn thiếu ca/nz/ie, trong khi đề 9–12 dùng các giọng này.
+- **Cách sửa:**
+  - Script đọc thẳng `BO_DE` của web. Mã đề ổn định nằm ở `thiThuan.ts › soDeIeltsApp` (5 mã cũ giữ nguyên để lịch sử thi không gãy). Tên và thứ tự (`thuTu`) lấy theo web.
+  - Thêm cờ `--kiem` cho cả hai script.
+  - `Dockerfile.backend` chạy cả hai script trước `npm run build`. Nếu lỗi thì không chặn deploy và giữ bản đã commit.
+  - Mở `GIONG_THI` cho ca/nz/ie.
+  - Test `thiNoiThuan.test.ts` đối chiếu với `BO_DE`.
+- **Ảnh hưởng:** 8 bộ đề (32 đề app) chưa từng lên app. Tên "Đề 4 / Đề 5" trên app lệch với web (thực ra là Test đầu vào / Đề 6).
+- **Bài học:** dữ liệu "sinh từ nguồn khác" không được có danh sách chép tay. Bước sinh phải nằm trong build, không nằm trong trí nhớ người chạy.
+
+### 29/11/2026 — App desktop — "Không tìm thấy" khi vào phòng thi Speaking IELTS
+- **Triệu chứng:** trong app desktop, bấm vào Speaking (`/language/en/ielts/thi-may/noi`, web dẫn tới ở 9 chỗ) thì hiện "Không tìm thấy". `/language/app` thì bị đọc thành mã ngôn ngữ "app", ra trang hỏng.
+- **Nguyên nhân:** bảng tuyến `desktop/src/renderer/features/web/dinhTuyenWeb.ts` liệt kê tay và thiếu `thi-may/noi`, 3 trang trò chơi, 8 trang `/language/app/**`. Phép kiểm "mọi page.tsx có tuyến" mới chỉ có cho Code Lab và CT Work. Bộ đếm mẫu (`toBe(229)`) đã đỏ từ 28/11 vì thêm `cau-nen` mà quên tăng số.
+- **Cách sửa:** thêm các tuyến còn thiếu (kể cả bí danh `/ielts/thi-may/noi`). `/language/app/**` vào `TrangChiTrenWeb.tsx`, có nút mở trên trình duyệt vì khung của trang này là server component async. Thêm test đối chiếu thư mục `frontend/src/app/language` + bí danh `/ielts`. Số mẫu đổi thành 243.
+- **Ảnh hưởng:** người dùng desktop 0.5.233 không thi được Speaking. Cần phát hành desktop thì mới tới tay họ.
+- **Bài học:** mọi cây web nhúng vào desktop phải có test đối chiếu thư mục. Sửa `frontend/src/app/language/**` thì phải phát hành desktop (docs/ctl-parity.md).
+
 ### 29/11/2026 — Câu nền web/app — từ "new", "book" mãi không có ảnh dù ảnh đã lên R2
 - **Triệu chứng:** sau khi đẩy 20 ảnh Fluent còn thiếu (`len-r2.mts --thu`), `new` (Ngày 1) và `book` (Ngày 2) vẫn hiện ô trống/biểu tượng thay thế trên web và app; 18 ảnh còn lại hiện bình thường.
 - **Nguyên nhân:** trang câu nền đã GET `media.cuongthai.com/hoc/hinh/{new-button,blue-book}.webp` từ TRƯỚC khi ảnh có trên R2 ⇒ Cloudflare cache phản hồi **404** (`cf-cache-status: HIT`, `age` ~14 giờ) ⇒ đẩy lên R2 rồi CDN vẫn trả 404. Ảnh nào chưa ai mở thì 200 MISS bình thường.

@@ -4,7 +4,7 @@
  "kyThi": "IELTS",
  "cap": "IELTS-VIET",
  "ten": "IELTS Writing · Đề 1",
- "moTa": "Academic Writing band 3.5–4.5: Task 1: visitors to three city attractions, 2014–2024 (line graph) · Task 2: should students be allowed to bring mobile phones to school? (opinion)",
+ "moTa": "Academic Writing band 3.5 → 4.5: Task 1: visitors to three city attractions, 2014–2024 (line graph) · Task 2: should students be allowed to bring mobile phones to school? (opinion)",
  "diemDat": 60,
  "xepHang": false,
  "phan": [
@@ -48,5 +48,6 @@
     }
    ]
   }
- ]
+ ],
+ "thuTu": 1
 }

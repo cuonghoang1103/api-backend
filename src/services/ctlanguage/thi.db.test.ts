@@ -150,7 +150,8 @@ t('xếp lớp: lưu gợi ý cấp, không lên bảng; lịch sử trả đủ
 t('thi nói giám khảo AI: danh mục, mở lượt (free 1 đề/cấp/tuần, đếm RIÊNG với thi viết), lời theo kịch bản, chặn lượt lạ', async () => {
   const noi = await import('./thiNoi.js');
   const dm = await noi.danhMucNoi('en', null, T0);
-  assert.deepEqual(dm.items.map((d) => d.id), ['ielts-noi-de-1', 'ielts-noi-de-2', 'ielts-noi-de-3', 'ielts-noi-de-4', 'ielts-noi-de-5']);
+  // Đủ MỌI bộ đề web, theo thứ tự bộ đề web (Test đầu vào = ielts-noi-de-4 đứng đầu; Đề 6 web = ielts-noi-de-5) — 29/11/2026.
+  assert.deepEqual(dm.items.map((d) => d.id), [4, 1, 2, 3, 6, 7, 5, 8, 9, 10, 11, 12, 13].map((n) => `ielts-noi-de-${n}`));
   assert.ok(dm.items.every((d) => d.cap === 'IELTS-NOI' && d.duocThi && d.phan.length === 3));
   const zh = await noi.danhMucNoi('zh', free, T0);
   const hskk = zh.items.find((d) => d.kyThi === 'HSKK')!;
@@ -165,7 +166,7 @@ t('thi nói giám khảo AI: danh mục, mở lượt (free 1 đề/cấp/tuần
   await noi.batDauNoi(pro, 'ielts-noi-de-1', sau(100));
   await noi.batDauNoi(pro, 'ielts-noi-de-2', sau(101));
   const dm2 = await noi.danhMucNoi('en', free, sau(105));
-  assert.deepEqual(dm2.items.map((d) => d.duocThi), [true, false, false, false, false]);
+  assert.deepEqual(dm2.items.map((d) => [d.id, d.duocThi]).filter(([, duoc]) => duoc), [['ielts-noi-de-1', true]]);
 
   // Lời giám khảo: đúng câu của kịch bản; người khác / bước lạ / lượt quá hạn bị từ chối.
   const de = noi.deNoiCho('ielts-noi-de-1');

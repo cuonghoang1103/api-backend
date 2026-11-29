@@ -1,0 +1,1631 @@
+{
+ "id": "ielts-de-10",
+ "nn": "en",
+ "kyThi": "IELTS",
+ "cap": "IELTS",
+ "ten": "IELTS Academic · Đề 9",
+ "thuTu": 9,
+ "moTa": "Listening + Reading đủ 80 câu, band 7.0 → 7.5. Nghe: Booking a dog into boarding kennels (Canadian + UK) · Welcome talk for new allotment holders (Australian speaker)… Đọc: The foxes of Novosibirsk (an experiment in domestication)…",
+ "diemDat": 46,
+ "xepHang": true,
+ "phan": [
+  {
+   "id": "nghe",
+   "ten": "Listening",
+   "kyNang": "nghe",
+   "phut": 30,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     32,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     26,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     18,
+     5.5
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Part 1 — Câu 1–10. Marc (người Canada gốc Quebec, sống ở Anh) gọi tới Hollybank Kennels — nơi trông chó khi chủ đi vắng — để gửi con chó Juno trong kỳ nghỉ tháng Bảy; nhân viên Alison nói giọng Anh. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "HOLLYBANK KENNELS — BOOKING FORM\nCâu 1–6. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nOwner's surname: (1) ______\nDog: Juno (collie cross) — age on vet's records: (2) ______\nArrival: Friday (3) ______ July, 2–4 p.m. · Collection: Sunday 2 August\nType of kennel: (4) ______ kennel\nPrice per night: £(5) ______\nKennel cough vaccine: given within the past (6) ______ months (and at least two weeks before arrival)\n\nNOTES FOR THE OWNER\nCâu 7–10. Complete the notes below. Write ONE WORD ONLY for each answer.\n• Bring: a (7) ______ from home (beds and bowls are provided)\n• Medication: must be in its original (8) ______, with the vet's label\n• Last morning: (9) ______ booked (£15)\n• Updates: a (10) ______ will be sent every three days",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 1. You will hear a man telephoning a boarding kennels to arrange for his dog to stay there while he is on holiday. First, you have some time to look at questions 1 to 10."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Hollybank Kennels, Alison speaking."
+      },
+      {
+       "g": "ca-nam",
+       "t": "Oh, hi there. I'm calling to see if you've got space for a dog in July. We're going to be away for a couple of weeks, and a neighbour of ours recommended you."
+      },
+      {
+       "g": "uk-nu",
+       "t": "July's busy, but let me take your details and we'll see. Can I start with your surname?"
+      },
+      {
+       "g": "ca-nam",
+       "t": "Sure, it's Thibault. That's T, H, I, B, A, U, L, T."
+      },
+      {
+       "g": "uk-nu",
+       "t": "T, H, I, B, A, U, L, T. Is that a French name?"
+      },
+      {
+       "g": "ca-nam",
+       "t": "French-Canadian, yeah. My family's from Quebec, although I've been over here nine years now. Nobody ever spells it right, so don't worry."
+      },
+      {
+       "g": "uk-nu",
+       "t": "I think I've got it. And the dog's name?"
+      },
+      {
+       "g": "ca-nam",
+       "t": "Juno. J, U, N, O. She's a collie cross."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Lovely. And how old is Juno?"
+      },
+      {
+       "g": "ca-nam",
+       "t": "Well, that's a good question. She was a rescue, so nobody really knows. My wife's convinced she's about eight, because she's getting a bit grey around the face. But the vet's records say six, so I guess that's the official figure."
+      },
+      {
+       "g": "uk-nu",
+       "t": "We go by the vet's records, so I'll put six. Now, which dates were you thinking of?"
+      },
+      {
+       "g": "ca-nam",
+       "t": "We fly out on Saturday the eighteenth of July, but it's a seven a.m. flight, so there's no way I can bring her that morning. Could I drop her off the day before?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "Friday the seventeenth. Yes, that's fine. Arrivals are between two and four in the afternoon. And when are you back?"
+      },
+      {
+       "g": "ca-nam",
+       "t": "We land on the Sunday, the second of August, so I could pick her up that day, or on the Monday if you're closed."
+      },
+      {
+       "g": "uk-nu",
+       "t": "No, we're open on Sunday mornings. So that's sixteen nights. Now, we have three kinds of kennel. The standard ones are indoors, and the dogs go out to the exercise field twice a day. Then there are the garden kennels, which each have their own little outdoor run, so the dog can go in and out as she likes. And there are two deluxe rooms, which are heated and have a sofa and a radio, believe it or not."
+      },
+      {
+       "g": "ca-nam",
+       "t": "A radio! No, I don't think Juno needs heating in July, or a sofa. But she hates being shut in. At home she's in and out of the yard all day. So I think the garden one would suit her."
+      },
+      {
+       "g": "uk-nu",
+       "t": "The garden kennel. Good choice. Now, the prices. The standard is twenty-four pounds a night, and the garden kennel is normally twenty-nine."
+      },
+      {
+       "g": "ca-nam",
+       "t": "OK. Twenty-nine times sixteen. That adds up."
+      },
+      {
+       "g": "uk-nu",
+       "t": "It does, but because you're staying more than fourteen nights, you get our long-stay rate, which for the garden kennel is £26 a night."
+      },
+      {
+       "g": "ca-nam",
+       "t": "Twenty-six. That's better. I'll take that."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Now, vaccinations. Is Juno up to date?"
+      },
+      {
+       "g": "ca-nam",
+       "t": "She had all her regular shots in the spring. Is there anything else she needs?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "The important one for us is kennel cough, which isn't always included. She must have had it within the past twelve months, and, this is what catches people out, not less than two weeks before she arrives, because it takes a while to work."
+      },
+      {
+       "g": "ca-nam",
+       "t": "Right. I'm fairly sure she hasn't had that one, so I'll call the vet today. Two weeks before, at the latest."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Exactly. And bring the certificate with you when you come."
+      },
+      {
+       "g": "ca-nam",
+       "t": "Will do. And what should I bring for her? Her bed, her bowls?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "No need for either. We provide beds and bowls, and we wash them every day, so we'd actually rather you didn't. What we do suggest is a blanket from home. Something that smells familiar helps them settle on the first night."
+      },
+      {
+       "g": "ca-nam",
+       "t": "A blanket. Easy. What about toys? She has a rubber ball she's crazy about."
+      },
+      {
+       "g": "uk-nu",
+       "t": "I'd leave toys at home, honestly. They get chewed, or they end up in the wrong kennel, and then we have a very upset owner."
+      },
+      {
+       "g": "ca-nam",
+       "t": "Fair enough. Now, she's on tablets for her joints, one a day. I was going to count them out into one of those plastic organisers with the days of the week on."
+      },
+      {
+       "g": "uk-nu",
+       "t": "I'm afraid we can't accept them like that. Any medication has to come in the original box, with the vet's label on it, so that our staff can check the dose."
+      },
+      {
+       "g": "ca-nam",
+       "t": "The original box. OK. Now, when we collect her, she's going to smell of kennel, I guess. Could you give her a bath on the last day?"
+      },
+      {
+       "g": "uk-nu",
+       "t": "We don't do a bath by itself, but you can book her in for grooming on her last morning. That's a wash, a brush and her nails trimmed, for fifteen pounds."
+      },
+      {
+       "g": "ca-nam",
+       "t": "Go on, then, put her down for the grooming. My wife will thank you. One last thing. Will we hear how she's doing? My daughter's going to worry."
+      },
+      {
+       "g": "uk-nu",
+       "t": "Of course. Some kennels send a photo every day, but we found that people just got a picture of a dog asleep. So what we do is send a short video every three days, by text, and there's no charge for it."
+      },
+      {
+       "g": "ca-nam",
+       "t": "A video every three days. She'll love that. Great, let's go ahead and book."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L1",
+       "kieu": "dien",
+       "dapAn": [
+        "Thibault"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nHollybank Kennels — Booking Form — Owner's surname: ___",
+       "giaiThich": "\"it's Thibault. That's T, H, I, B, A, U, L, T.\" — Alison đọc lại từng chữ ⇒ Thibault. Tên gốc Pháp: nghe như \"Tee-bo\", chữ H và đuôi -AULT không phát âm ⇒ KHÔNG thể đoán chính tả, phải chép theo lần đánh vần (bạn có hai lần nghe)."
+      },
+      {
+       "id": "L2",
+       "kieu": "dien",
+       "dapAn": [
+        "6",
+        "six"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nHollybank Kennels — Booking Form — Dog: Juno (collie cross) — age on vet's records: ___",
+       "giaiThich": "Hai con số: vợ Marc \"convinced she's about eight\"; \"But the vet's records say six\" — phiếu ghi \"age on vet's records\" và Alison chốt \"I'll put six\" ⇒ 6. Bẫy: \"eight\" được nói TRƯỚC và kèm lý do nghe rất thuyết phục (lông mặt đã bạc)."
+      },
+      {
+       "id": "L3",
+       "kieu": "dien",
+       "dapAn": [
+        "17",
+        "17th",
+        "seventeenth"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nHollybank Kennels — Booking Form — Arrival: Friday ___ July, 2–4 p.m. · Collection: Sunday 2 August",
+       "giaiThich": "\"We fly out on Saturday the eighteenth of July… Could I drop her off the day before?\" — Alison: \"Friday the seventeenth\" ⇒ 17. Phiếu in sẵn \"Friday\" ⇒ loại 18 (thứ Bảy). Bẫy: ngày bay là con số nghe ĐẦU TIÊN."
+      },
+      {
+       "id": "L4",
+       "kieu": "dien",
+       "dapAn": [
+        "garden"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nHollybank Kennels — Booking Form — Type of kennel: ___ kennel",
+       "giaiThich": "Ba loại: standard (trong nhà), garden (có sân riêng), deluxe (có sưởi, sofa, radio). Marc bác deluxe (\"I don't think Juno needs heating in July, or a sofa\"), và vì Juno \"hates being shut in\" ⇒ \"I think the garden one would suit her\" ⇒ garden."
+      },
+      {
+       "id": "L5",
+       "kieu": "dien",
+       "dapAn": [
+        "26"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nHollybank Kennels — Booking Form — Price per night: £___",
+       "giaiThich": "Ba mức giá: £24 (standard) → £29 (garden, giá thường) → ở hơn 14 đêm được \"long-stay rate, which for the garden kennel is £26 a night\" ⇒ 26. Marc còn nhẩm \"Twenty-nine times sixteen\" để gài bạn viết 29."
+      },
+      {
+       "id": "L6",
+       "kieu": "dien",
+       "dapAn": [
+        "12",
+        "twelve"
+       ],
+       "de": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.\nHollybank Kennels — Booking Form — Kennel cough vaccine: given within the past ___ months (and at least two weeks before arrival)",
+       "giaiThich": "\"She must have had it within the past twelve months, and… not less than two weeks before she arrives\" ⇒ ô trống đi với \"months\" ⇒ 12. Bẫy \"two\": số tuần tối thiểu TRƯỚC khi đến — đã in sẵn trong ngoặc trên phiếu; Marc còn nhắc lại \"Two weeks before\"."
+      },
+      {
+       "id": "L7",
+       "kieu": "dien",
+       "dapAn": [
+        "blanket"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nNotes for the owner — Bring: a ___ from home (beds and bowls are provided)",
+       "giaiThich": "Marc hỏi mang \"Her bed, her bowls?\" — \"No need for either… What we do suggest is a blanket from home.\" ⇒ blanket. Bẫy: bed, bowls (trại đã có), toys (nên để ở nhà)."
+      },
+      {
+       "id": "L8",
+       "kieu": "dien",
+       "dapAn": [
+        "box"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nNotes for the owner — Medication: must be in its original ___, with the vet's label",
+       "giaiThich": "Marc định chia thuốc vào hộp nhựa theo ngày (\"plastic organisers\") — \"I'm afraid we can't accept them like that. Any medication has to come in the original box, with the vet's label on it\" ⇒ box. \"organiser(s)\" là phương án bị từ chối."
+      },
+      {
+       "id": "L9",
+       "kieu": "dien",
+       "dapAn": [
+        "grooming"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nNotes for the owner — Last morning: ___ booked (£15)",
+       "giaiThich": "Marc xin tắm (\"a bath on the last day\") — \"We don't do a bath by itself, but you can book her in for grooming on her last morning… for fifteen pounds\" và Marc đồng ý \"put her down for the grooming\" ⇒ grooming (dịch vụ tắm – chải – cắt móng). Viết \"bath\" là sai: đó là thứ trại KHÔNG nhận làm riêng."
+      },
+      {
+       "id": "L10",
+       "kieu": "dien",
+       "dapAn": [
+        "video"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nNotes for the owner — Updates: a ___ will be sent every three days",
+       "giaiThich": "\"Some kennels send a photo every day, but… what we do is send a short video every three days\" ⇒ video. Bẫy \"photo\": việc của các trại KHÁC, và là \"every day\" chứ không phải \"every three days\"."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 2 — Câu 11–20. Greg (giọng Úc), thư ký của hội Fernhill Allotments — khu đất chia thành nhiều ô nhỏ cho người dân thuê trồng rau — nói chuyện với 14 thành viên mới trước khi dẫn họ đi xem ô đất. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 2. You will hear the secretary of an allotment association talking to a group of new members. First, you have some time to look at questions 11 to 20."
+      },
+      {
+       "g": "au-nam",
+       "t": "Right, good morning everyone, and welcome to Fernhill Allotments. I'm Greg, the site secretary, and I'll take about ten minutes to tell you how the place works before we walk round. There are fourteen of you starting this spring, which is the biggest group of new members we've ever had."
+      },
+      {
+       "g": "au-nam",
+       "t": "One reason there are so many of you is that last year we cut most of the full-sized plots in two. People tend to assume we did that to bring the waiting list down, and it has helped, there's no denying it. The council would probably have asked us to do it sooner or later as well. But that's not what was behind it. A full plot is two hundred and fifty square metres, and for somebody with a job and a family, that's simply too much. Every summer we had a dozen of them disappearing under weeds, and the people on either side were fed up. A half plot is something you can actually keep on top of."
+      },
+      {
+       "g": "au-nam",
+       "t": "Now, what do we expect from you? Don't panic when you see your plot this morning. Some of them haven't been touched for two years, and nobody's asking you to clear the whole thing by June. The rule is that by your three-month inspection, a quarter of the plot should have something growing in it. That's all. We do run a beginners' session on the first Sunday of every month, and I'd recommend it, but whether you come is entirely up to you."
+      },
+      {
+       "g": "au-nam",
+       "t": "A word about bonfires, because they cause more arguments than anything else. A few years back you could light one any evening you liked, and the houses on Mill Lane complained, quite rightly. The committee came very close to banning fires altogether. What we settled on in the end is this: fires are allowed from the start of November to the end of February, and at no other time. In those months you can burn on any day of the week, as long as it's dry material and you stay with it."
+      },
+      {
+       "g": "au-nam",
+       "t": "People always ask me what to plant first. Everyone wants to begin with salad, lettuce and so on, because it's quick. Well, on this site the slugs will have it before you do. Others dream of raspberries and strawberries, and you should grow them eventually, but you'll wait a couple of years for a decent crop. My advice is boring: put in potatoes. They break up the ground for you, they more or less look after themselves, and it's very hard to get them wrong. Once you've had one good harvest, you'll have the confidence to try the rest."
+      },
+      {
+       "g": "au-nam",
+       "t": "And if something goes wrong, say you find your shed's been broken into, or there's a tap left running. Please don't ring me, because I'm at work all day and I won't pick up. There's still an incident book in the trading hut, but nobody opens it until Saturday. The quickest way by far is to put a message in the members' online group. Someone on the committee will see it within the hour."
+      },
+      {
+       "g": "au-nam",
+       "t": "OK, let me run through the facilities, because several things have changed this year."
+      },
+      {
+       "g": "au-nam",
+       "t": "First, the tool shed, the green one by the main gate. It's full of spades, forks and wheelbarrows that anyone can borrow, and there's nothing to pay. It used to be left open, but after we lost three wheelbarrows in one winter, it's now locked. So before you can use it, you'll need to get a key from me, and I ask for a ten-pound deposit, which you get back when you leave."
+      },
+      {
+       "g": "au-nam",
+       "t": "The water tanks. There are four big tanks along the central path, filled from a borehole. Unfortunately the pump packed up a fortnight ago, and the part won't arrive until the end of the month. So for now the tanks are empty and you can't use them, I'm sorry to say. In the meantime there's a mains tap by the gate, but go easy on it, because we pay for that water."
+      },
+      {
+       "g": "au-nam",
+       "t": "The compost bays. If you came to the open day last autumn, you'll remember them just inside the gate, on the left. They're not there any more. We had complaints about the smell from the houses, so over the winter we rebuilt them at the far end of the site, behind the orchard. It's a longer walk with a wheelbarrow, but it keeps the peace."
+      },
+      {
+       "g": "au-nam",
+       "t": "Then there's the trading hut, where you can buy seeds, compost and canes at about half the price of a garden centre. It's run entirely by volunteers, and no, I'm not asking any of you to volunteer in your first year. Because of that, it's only open on Saturday and Sunday mornings, nine till twelve. Don't turn up on a Wednesday and expect to find anyone."
+      },
+      {
+       "g": "au-nam",
+       "t": "Lastly, the rotavator, which is a petrol machine for digging over rough ground, and believe me, you'll want it. There's only one, and it's very popular in spring. You don't pay anything, and we supply the fuel, but you do have to write your name on the sheet on the noticeboard beforehand, and you can have it for one day at a time. If your name's not on the sheet, you don't get it. It's as simple as that."
+      },
+      {
+       "g": "au-nam",
+       "t": "Right. Let's go and find your plots."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L11",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did the association divide most of its full-sized plots?",
+       "luaChon": [
+        "The waiting list had become too long.",
+        "Many of the larger plots were not being looked after.",
+        "The council had told the association to create more plots."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Danh sách chờ (A) \"has helped\", hội đồng thành phố (C) \"would probably have asked us\" — cả hai có thật nhưng \"that's not what was behind it\". Lý do thật: ô lớn quá sức, \"Every summer we had a dozen of them disappearing under weeds\" ⇒ B (\"not being looked after\" = bị cỏ dại nuốt)."
+      },
+      {
+       "id": "L12",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat must new members do during their first three months?",
+       "luaChon": [
+        "bring part of their plot into use",
+        "remove all the weeds from their plot",
+        "attend a session for beginners"
+       ],
+       "dapAn": 0,
+       "giaiThich": "\"nobody's asking you to clear the whole thing\" (loại B); buổi cho người mới \"whether you come is entirely up to you\" (loại C — có thật nhưng KHÔNG bắt buộc); \"by your three-month inspection, a quarter of the plot should have something growing in it\" ⇒ A (\"bring part of their plot into use\" = một phần tư ô có cây trồng)."
+      },
+      {
+       "id": "L13",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat is the association's current rule about bonfires?",
+       "luaChon": [
+        "They are not allowed at any time.",
+        "They may be lit on any evening.",
+        "They are permitted only during part of the year."
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"any evening you liked\" là quy định CŨ (loại B); \"came very close to banning fires altogether\" — suýt cấm, chưa cấm (loại A); \"fires are allowed from the start of November to the end of February, and at no other time\" ⇒ C (\"only during part of the year\"). Câu hỏi có chữ \"current\" — chú ý thì của từng câu Greg nói."
+      },
+      {
+       "id": "L14",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat does the speaker advise beginners to grow first?",
+       "luaChon": [
+        "potatoes",
+        "salad leaves",
+        "soft fruit"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Rau xà lách: \"the slugs will have it before you do\" (loại B); dâu, mâm xôi (= soft fruit): \"you'll wait a couple of years\" (loại C); \"My advice is boring: put in potatoes.\" ⇒ A. Paraphrase: \"soft fruit\" không hề được nói ra — bạn phải tự gom raspberries + strawberries."
+      },
+      {
+       "id": "L15",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nHow should members report a problem on the site?",
+       "luaChon": [
+        "by telephoning the secretary",
+        "by writing in a book in the trading hut",
+        "by posting in the members' online group"
+       ],
+       "dapAn": 2,
+       "giaiThich": "\"Please don't ring me\" (loại A); sổ sự cố ở quầy \"nobody opens it until Saturday\" (loại B); \"The quickest way by far is to put a message in the members' online group.\" ⇒ C."
+      },
+      {
+       "id": "L16",
+       "kieu": "chon",
+       "de": "What does the speaker say about each of the following facilities? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.\nTool shed",
+       "luaChon": [
+        "A. It cannot be used at present.",
+        "B. Members need to obtain a key for it.",
+        "C. It is available only at weekends.",
+        "D. Members have to put their name down in advance.",
+        "E. It is in a different place from before.",
+        "F. There is a charge each time it is used.",
+        "G. New members are expected to help run it."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Nhà kho dụng cụ: \"it's now locked. So before you can use it, you'll need to get a key from me\" ⇒ B. Bẫy F (mất phí): \"there's nothing to pay\" — 10 bảng chỉ là tiền ĐẶT CỌC, trả lại khi rời hội, không phải phí mỗi lần dùng."
+      },
+      {
+       "id": "L17",
+       "kieu": "chon",
+       "de": "What does the speaker say about each of the following facilities? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.\nWater tanks",
+       "luaChon": [
+        "A. It cannot be used at present.",
+        "B. Members need to obtain a key for it.",
+        "C. It is available only at weekends.",
+        "D. Members have to put their name down in advance.",
+        "E. It is in a different place from before.",
+        "F. There is a charge each time it is used.",
+        "G. New members are expected to help run it."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Bồn nước: máy bơm hỏng hai tuần trước, \"for now the tanks are empty and you can't use them\" ⇒ A (\"cannot be used at present\"). \"pay for that water\" nói về vòi nước máy ở cổng, không phải bồn (bẫy F)."
+      },
+      {
+       "id": "L18",
+       "kieu": "chon",
+       "de": "What does the speaker say about each of the following facilities? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.\nCompost bays",
+       "luaChon": [
+        "A. It cannot be used at present.",
+        "B. Members need to obtain a key for it.",
+        "C. It is available only at weekends.",
+        "D. Members have to put their name down in advance.",
+        "E. It is in a different place from before.",
+        "F. There is a charge each time it is used.",
+        "G. New members are expected to help run it."
+       ],
+       "dapAn": 4,
+       "giaiThich": "Ô ủ phân: trước ở ngay trong cổng, \"They're not there any more… we rebuilt them at the far end of the site, behind the orchard\" ⇒ E (\"in a different place from before\")."
+      },
+      {
+       "id": "L19",
+       "kieu": "chon",
+       "de": "What does the speaker say about each of the following facilities? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.\nTrading hut",
+       "luaChon": [
+        "A. It cannot be used at present.",
+        "B. Members need to obtain a key for it.",
+        "C. It is available only at weekends.",
+        "D. Members have to put their name down in advance.",
+        "E. It is in a different place from before.",
+        "F. There is a charge each time it is used.",
+        "G. New members are expected to help run it."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Quầy bán vật tư: \"it's only open on Saturday and Sunday mornings\" ⇒ C. Bẫy G: \"run entirely by volunteers\" nhưng \"I'm not asking any of you to volunteer in your first year\" — thành viên mới KHÔNG phải giúp."
+      },
+      {
+       "id": "L20",
+       "kieu": "chon",
+       "de": "What does the speaker say about each of the following facilities? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 16–20.\nRotavator",
+       "luaChon": [
+        "A. It cannot be used at present.",
+        "B. Members need to obtain a key for it.",
+        "C. It is available only at weekends.",
+        "D. Members have to put their name down in advance.",
+        "E. It is in a different place from before.",
+        "F. There is a charge each time it is used.",
+        "G. New members are expected to help run it."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Máy xới đất: \"You don't pay anything\" (loại F), \"but you do have to write your name on the sheet on the noticeboard beforehand\" ⇒ D (\"put their name down in advance\")."
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 3 — Câu 21–30. Priya (giọng Mỹ) và Callum (giọng Anh), sinh viên địa lý, gặp giảng viên hướng dẫn Dr Brennan (nữ, giọng Ireland) để bàn bản nháp báo cáo thực địa về một con sông hai năm sau khi người ta DỠ đập tràn Millbrook (weir = đập thấp chắn ngang sông). Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "HOW THE RIVERBED WAS SURVEYED\nCâu 27–30. Complete the flow-chart below. Write ONE WORD ONLY for each answer.\n→ a (27) ______ is fixed across the river between two posts\n→ every half metre, a stone is picked up without looking (100 stones per line)\n→ the (28) ______ of each stone is measured on the bank\n→ the riverbed is photographed from above, with a (29) ______ included to show the scale\n→ all the figures are entered into a (30) ______, which calculates the average size",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 3. You will hear two geography students, Priya and Callum, discussing the draft of their fieldwork report with their tutor, Dr Brennan. First, you have some time to look at questions 21 to 30."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Come in, Priya, Callum. I've had a look at the draft of the river report. Before we get into it, remind me how you ended up with the Millbrook weir. There must be a dozen rivers closer to campus."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Well, I grew up about ten minutes from it, so I knew the place, but honestly that's not why we picked it."
+      },
+      {
+       "g": "us-nu",
+       "t": "No. What decided it was the data. The rivers trust had been surveying that stretch for three years before the weir came out, so we had something to compare our results with. Most removal projects don't have that."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And then it was all over the local news, which was nice, but we'd already chosen it by then."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Good. A proper baseline is rare, so make more of it in the introduction. Now, the results. Was there anything you didn't expect?"
+      },
+      {
+       "g": "us-nu",
+       "t": "Not upstream. Everything we'd read said that once a weir goes, the mud gets washed away and the gravel bed comes back, and that's exactly what we found."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And the fish numbers were up, which again is what the textbooks tell you. The thing that did take us by surprise was below the weir. There's a bend about two hundred metres down, and the bank there has been eaten away, quite badly. There's a footpath that's now about a metre from the edge."
+      },
+      {
+       "g": "us-nu",
+       "t": "We think it's all the sediment that was released, changing where the current runs. Nobody had predicted that."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Then that's your most interesting finding, and at the moment it's hidden on page nine. Bring it forward. Now, the questionnaire for local residents. Priya, you wrote in the margin that you were worried about it."
+      },
+      {
+       "g": "us-nu",
+       "t": "Yeah. I thought some of the questions were kind of leading. Like, \"How has the river improved?\" assumes that it has improved."
+      },
+      {
+       "g": "ie-nu",
+       "t": "I looked for that, and in fact I thought the wording was fair. You did offer \"it has got worse\" as a choice. My concern is different. How many replies did you get?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "Nineteen."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Nineteen. So when you write \"most residents welcomed the change\", you're talking about ten or eleven people. You simply can't generalise from that. Quote what they said, by all means, but don't turn it into percentages."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Should we have done it online? We might have reached more people."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Possibly, but that's not the issue now. Just be honest about the number. Next, the presentation. How are you going to show the audience what's happened to the channel?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "I'd love to use drone footage. You'd see the whole bend from above."
+      },
+      {
+       "g": "us-nu",
+       "t": "Callum, we've been through this. We don't have permission to fly there, and half the river's under trees anyway."
+      },
+      {
+       "g": "uk-nam",
+       "t": "OK, OK. Then the photographs. We've got a set from the trust and a set of our own."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Taken at the same time of year?"
+      },
+      {
+       "g": "us-nu",
+       "t": "No, that's the trouble. Theirs are from August, when the river's low, and ours are from March. They look like two different rivers, and it has nothing to do with the weir."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Then I wouldn't rely on them. What about your own measurements?"
+      },
+      {
+       "g": "us-nu",
+       "t": "We could draw two cross-sections of the channel at the bend, one from the trust's figures and one from ours, and put them side by side. You'd see straight away how much bank has gone."
+      },
+      {
+       "g": "ie-nu",
+       "t": "That's the one. Simple, and it's your own data. Now, what's left to do before you hand it in?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "I was wondering if we should go back and take another set of readings, so we've got two seasons."
+      },
+      {
+       "g": "ie-nu",
+       "t": "In an ideal world, yes. But the river's far too high at the moment, and you've got three weeks. Leave it. What I do want is a proper section on the weaknesses of your method. There isn't one, and examiners look for it."
+      },
+      {
+       "g": "us-nu",
+       "t": "OK. Should we talk to the trust again? The officer offered."
+      },
+      {
+       "g": "ie-nu",
+       "t": "You've got their full report, haven't you? I don't think another conversation would add much. And your reference list is fine, by the way, there's plenty there. The other thing is the background section. It's twelve hundred words out of four thousand. Cut it by half."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Ouch. All right."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Now, for the presentation you'll need one slide on how you surveyed the riverbed. Talk me through it as you'd tell the audience."
+      },
+      {
+       "g": "us-nu",
+       "t": "Sure. So first we choose a spot and stretch a tape across the river, from one bank to the other, fixed to a post on each side. That gives us our line."
+      },
+      {
+       "g": "uk-nam",
+       "t": "Then one of us wades along it, and every half metre they reach down, without looking, and pick up whichever stone their finger touches first. A hundred stones for each line."
+      },
+      {
+       "g": "ie-nu",
+       "t": "And you measure them how?"
+      },
+      {
+       "g": "uk-nam",
+       "t": "With a ruler, on the bank. The first day we got that wrong, actually. We were measuring the longest side of each stone, and it's not the length you want, it's the width, the middle dimension, because that's what decides whether the stone will go through a sieve."
+      },
+      {
+       "g": "us-nu",
+       "t": "So we had to do the first forty again. After that, we take a photograph of the bed at each point, looking straight down. You're supposed to put a scale card in the picture, but we left ours in the lab, so we used a coin instead. It works just as well."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Say that in the presentation. It's honest, and people remember it."
+      },
+      {
+       "g": "uk-nam",
+       "t": "And then back at the flat, everything gets typed into a spreadsheet, which works out the average size for each line, and we compare that with the trust's numbers."
+      },
+      {
+       "g": "ie-nu",
+       "t": "Good. Tape, stones, photograph, spreadsheet. Keep it to that, and don't read it off the slide."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L21",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhy did the students choose the Millbrook weir for their project?",
+       "luaChon": [
+        "One of them was already familiar with the area.",
+        "Information collected before the removal was available.",
+        "The removal had attracted attention in the media."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Callum lớn lên gần đó nhưng \"that's not why we picked it\" (loại A); tin tức đến SAU: \"we'd already chosen it by then\" (loại C). Priya: \"What decided it was the data. The rivers trust had been surveying that stretch for three years before the weir came out\" ⇒ B."
+      },
+      {
+       "id": "L22",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhich of their findings did the students not expect?",
+       "luaChon": [
+        "The riverbed above the weir had returned to gravel.",
+        "The number of fish had risen.",
+        "Part of the bank below the weir had been worn away."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Sỏi trở lại ở thượng lưu \"that's exactly what we found\" (đúng dự đoán — loại A); cá tăng \"is what the textbooks tell you\" (loại B). \"The thing that did take us by surprise was below the weir… the bank there has been eaten away\" ⇒ C (\"worn away\" = \"eaten away\"). Câu hỏi có \"not expect\" — hai phương án kia đều là kết quả THẬT nhưng đã lường trước."
+      },
+      {
+       "id": "L23",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nWhat is Dr Brennan's criticism of the residents' questionnaire?",
+       "luaChon": [
+        "Too few people answered it to support general claims.",
+        "Some questions pushed people towards a particular answer.",
+        "It ought to have been carried out online."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Câu hỏi dẫn dắt là nỗi lo của PRIYA; Dr Brennan: \"I thought the wording was fair\" (loại B). \"My concern is different… Nineteen… You simply can't generalise from that.\" ⇒ A. Làm trực tuyến: \"that's not the issue now\" (loại C). Câu hỏi hỏi ý của AI — đọc kỹ chủ ngữ."
+      },
+      {
+       "id": "L24",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B or C.\nHow do they decide to show the change in the river channel in their presentation?",
+       "luaChon": [
+        "with film taken from the air",
+        "with a pair of diagrams based on measurements",
+        "with photographs taken before and after"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Drone: không có giấy phép, sông nằm dưới tán cây (loại A); ảnh: chụp khác mùa, \"I wouldn't rely on them\" (loại C). Priya: \"We could draw two cross-sections of the channel… one from the trust's figures and one from ours\" — Dr Brennan: \"That's the one.\" ⇒ B (\"a pair of diagrams based on measurements\" = hai mặt cắt)."
+      },
+      {
+       "id": "L25",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things does Dr Brennan tell the students to do before they submit the report?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "take further measurements at the river",
+        "discuss the limitations of their method",
+        "speak to the rivers trust again",
+        "add more sources to the reference list",
+        "make the background section shorter"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Dr Brennan: \"What I do want is a proper section on the weaknesses of your method.\" ⇒ B (\"limitations\" = \"weaknesses\"). Loại A (đo thêm: \"Leave it\"), C (gặp lại tổ chức: \"I don't think another conversation would add much\"), D (tài liệu tham khảo: \"is fine… there's plenty there\")."
+      },
+      {
+       "id": "L26",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO things does Dr Brennan tell the students to do before they submit the report?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "take further measurements at the river",
+        "discuss the limitations of their method",
+        "speak to the rivers trust again",
+        "add more sources to the reference list",
+        "make the background section shorter"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Việc thứ hai: \"The other thing is the background section. It's twelve hundred words out of four thousand. Cut it by half.\" ⇒ E. Hai đáp án là B, E — thứ tự không quan trọng."
+      },
+      {
+       "id": "L27",
+       "kieu": "dien",
+       "dapAn": [
+        "tape"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow the riverbed was surveyed — a ___ is fixed across the river between two posts",
+       "giaiThich": "\"first we choose a spot and stretch a tape across the river, from one bank to the other, fixed to a post on each side\" ⇒ tape (thước dây). \"fixed… between two posts\" = \"fixed to a post on each side\"."
+      },
+      {
+       "id": "L28",
+       "kieu": "dien",
+       "dapAn": [
+        "width"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow the riverbed was surveyed — the ___ of each stone is measured on the bank",
+       "giaiThich": "Ngày đầu đo sai: \"We were measuring the longest side of each stone, and it's not the length you want, it's the width\" ⇒ width. Bẫy: \"length\" (cách đo SAI) và \"ruler\" (dụng cụ — không hợp ngữ pháp với \"the ___ of each stone\")."
+      },
+      {
+       "id": "L29",
+       "kieu": "dien",
+       "dapAn": [
+        "coin"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow the riverbed was surveyed — the riverbed is photographed from above, with a ___ included to show the scale",
+       "giaiThich": "\"You're supposed to put a scale card in the picture, but we left ours in the lab, so we used a coin instead.\" ⇒ coin. Bẫy \"card\": thứ ĐÁNG LẼ phải dùng nhưng họ quên mang."
+      },
+      {
+       "id": "L30",
+       "kieu": "dien",
+       "dapAn": [
+        "spreadsheet"
+       ],
+       "de": "Complete the flow-chart below. Write ONE WORD ONLY for each answer.\nHow the riverbed was surveyed — all the figures are entered into a ___, which calculates the average size",
+       "giaiThich": "\"everything gets typed into a spreadsheet, which works out the average size for each line\" ⇒ spreadsheet (viết liền, một từ). \"entered into\" = \"typed into\"; \"calculates\" = \"works out\". Dr Brennan nhắc lại cả bốn bước: \"Tape, stones, photograph, spreadsheet.\""
+      }
+     ]
+    },
+    {
+     "huongDan": "Part 4 — Câu 31–40. Một giảng viên (giọng New Zealand) giảng về \"citizen science\" — nghiên cứu khoa học có người dân tham gia: cuộc đếm chim Giáng sinh (1900), dự án phân loại thiên hà Galaxy Zoo (2007), vì sao người ta tham gia, hai vấn đề (độ chính xác, độ lệch của dữ liệu), câu hỏi đạo đức và tương lai. Cả part là MỘT bài nghe liền, chỉ nghe MỘT lần — bấm nghe rồi lướt qua các câu của part trong lúc nghe.",
+     "doan": "CITIZEN SCIENCE\nCâu 31–36. Complete the notes below. Write ONE WORD ONLY for each answer.\nThe Christmas Bird Count (from 1900)\n• proposed as an alternative to a traditional (31) ______\n• its long record shows that birds' winter ranges have moved (32) ______\nGalaxy Zoo (2007)\n• volunteers were asked to classify a million galaxies by (33) ______\n• a (34) ______ from the Netherlands found a new type of object\n• survey: most volunteers want to make a (35) ______ to research\nProblems\n• accuracy: can be dealt with by training and checking\n• bias: most records are made near (36) ______ and roads, at weekends, in good weather\n\nCâu 37–40. Complete the sentences below. Write ONE WORD ONLY for each answer.\nTo reduce bias, volunteers are asked to say how much (37) ______ they spent on their observations.\nCritics claim that universities are using volunteers as free (38) ______.\nThe locations of some rare species are hidden because of the danger from (39) ______.\nThe lecturer believes that taking part in research increases people's (40) ______ in science.",
+     "nghe": [
+      {
+       "g": "uk-nu",
+       "t": "Part 4. You will hear part of a lecture about citizen science, in which members of the public help to carry out research. First, you have some time to look at questions 31 to 40."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Good afternoon. Today's topic is what's usually called citizen science, meaning research in which some of the work is done by members of the public rather than by paid scientists. It's often presented as something new, a product of the internet. In fact, it's the paid scientist who is the recent invention. Until the late nineteenth century, almost everyone who studied nature did so in their spare time."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Let me begin with the example that's usually treated as the starting point of the modern movement. In North America in the eighteen hundreds, there was a popular tradition on Christmas Day in which teams of men went out with guns and competed to see who could kill the most birds. It was simply a hunt. In nineteen hundred, an ornithologist called Frank Chapman suggested that people might go out and count the birds instead. Twenty-seven people took part that first year. The Christmas Bird Count has been held every winter since, and tens of thousands now join in."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Chapman couldn't have known how valuable this would become. Because the count has been done in the same way for more than a century, researchers have been able to show that the winter ranges of many species have shifted steadily north, by hundreds of kilometres in some cases, as the climate has warmed. No professional survey has anything like that length of record."
+      },
+      {
+       "g": "nz-nam",
+       "t": "The second example is from two thousand and seven. A group of astronomers at Oxford had images of about a million galaxies from a survey telescope, and they needed each one sorted according to its shape, essentially whether it was a spiral or a smooth, rounded blob. Computers at that time were poor at this. One research student had done fifty thousand himself in a week and, understandably, didn't fancy doing the rest. So they put the images on a website, called it Galaxy Zoo, and asked for help. They thought it might take a few years. Within a day, they were receiving something like seventy thousand classifications an hour. And because every galaxy was looked at by dozens of people, the combined answer turned out to be as reliable as an expert's."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Something else happened that nobody had planned for. A Dutch teacher called Hanny van Arkel noticed a strange glowing patch beside one galaxy and asked on the forum what it was. Nobody knew. It proved to be a completely new kind of object, a cloud of gas lit up by a galaxy that has since gone dark, and it's still known by the Dutch name she gave it. A computer wouldn't have asked the question. That's the real strength of volunteers: not only that there are many of them, but that they're curious."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Why do people do it? You might guess it's because the websites are designed to feel like games. But when the volunteers were surveyed, the commonest answer by far was the wish to make a contribution to real research. Entertainment came a long way down the list."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Now, the problems. The obvious one is accuracy, and it's actually the easier one to deal with. Beginners do make mistakes, but if you train people, ask for a photograph, and have unusual records checked by an experienced reviewer, the error rate becomes very low."
+      },
+      {
+       "g": "nz-nam",
+       "t": "The harder problem is bias. Volunteers go where it's convenient and pleasant to go. So the records are concentrated near cities and along roads, they're made at weekends, and in good weather. People also report what excites them. Nobody bothers to record a sparrow, but everybody records an eagle. The result is that a map which claims to show where the birds are is partly a map of where the birdwatchers are."
+      },
+      {
+       "g": "nz-nam",
+       "t": "There are ways of correcting for this. The most useful has been to ask volunteers to report not just the highlights but everything they saw, and, crucially, to state how much time they spent looking. Once you know how long someone was out there, a record of nothing becomes informative: it tells you the bird probably wasn't there."
+      },
+      {
+       "g": "nz-nam",
+       "t": "There are ethical questions as well. These projects rely on millions of hours of unpaid work. Some researchers now list volunteers as authors on their papers. Critics reply that this is a small reward, and that universities are in effect treating the public as free labour, to do work for which they'd otherwise have to hire assistants. I have some sympathy with that view."
+      },
+      {
+       "g": "nz-nam",
+       "t": "A different kind of risk comes from openness itself. When a volunteer posted the exact position of a rare orchid on one platform, the plants had been dug up within days. The threat wasn't from developers or farmers, it was from collectors. Most platforms now automatically blur the location of sensitive species."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Finally, where is this heading? Software can now classify galaxies and identify birds from photographs remarkably well, and it learned to do so, of course, from the examples that volunteers had labelled. So is the volunteer no longer needed? I don't think so. The human role is moving towards the difficult cases, the ones the machine isn't sure about. And there's a benefit that has nothing to do with data. People who've taken part in research understand how uncertain and how careful it is, and I'd argue that this is one of the few things that reliably builds public trust in science."
+      },
+      {
+       "g": "nz-nam",
+       "t": "Next week, we'll look at how these projects are designed."
+      }
+     ],
+     "ngheLan": 1,
+     "cau": [
+      {
+       "id": "L31",
+       "kieu": "dien",
+       "dapAn": [
+        "hunt"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nCitizen science — proposed as an alternative to a traditional ___",
+       "giaiThich": "Truyền thống ngày Giáng sinh: các đội mang súng thi bắn chim — \"It was simply a hunt.\" — rồi Chapman đề nghị \"count the birds instead\" ⇒ cuộc đếm ra đời để THAY cho một cuộc săn ⇒ hunt."
+      },
+      {
+       "id": "L32",
+       "kieu": "dien",
+       "dapAn": [
+        "north",
+        "northwards",
+        "northward"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nCitizen science — its long record shows that birds' winter ranges have moved ___",
+       "giaiThich": "\"the winter ranges of many species have shifted steadily north… as the climate has warmed\" ⇒ north. \"have moved\" = \"have shifted\"."
+      },
+      {
+       "id": "L33",
+       "kieu": "dien",
+       "dapAn": [
+        "shape"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nCitizen science — volunteers were asked to classify a million galaxies by ___",
+       "giaiThich": "\"they needed each one sorted according to its shape, essentially whether it was a spiral or a smooth, rounded blob\" ⇒ shape. \"classify… by\" = \"sorted according to\". Đừng viết \"spiral\": đó là MỘT trong hai loại hình dạng."
+      },
+      {
+       "id": "L34",
+       "kieu": "dien",
+       "dapAn": [
+        "teacher"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nCitizen science — a ___ from the Netherlands found a new type of object",
+       "giaiThich": "\"A Dutch teacher called Hanny van Arkel noticed a strange glowing patch\" ⇒ teacher (\"from the Netherlands\" = \"Dutch\"). Bẫy \"student\": người tự phân loại 50.000 ảnh là nghiên cứu sinh ở Oxford, không phải người phát hiện vật thể mới."
+      },
+      {
+       "id": "L35",
+       "kieu": "dien",
+       "dapAn": [
+        "contribution"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nCitizen science — survey: most volunteers want to make a ___ to research",
+       "giaiThich": "Tưởng là vì trang web giống trò chơi (\"games\") nhưng khảo sát cho thấy \"the commonest answer by far was the wish to make a contribution to real research\" ⇒ contribution. Sau \"make a\" phải là danh từ — không viết \"contribute\"."
+      },
+      {
+       "id": "L36",
+       "kieu": "dien",
+       "dapAn": [
+        "cities"
+       ],
+       "de": "Complete the notes below. Write ONE WORD ONLY for each answer.\nCitizen science — bias: most records are made near ___ and roads, at weekends, in good weather",
+       "giaiThich": "\"the records are concentrated near cities and along roads, they're made at weekends, and in good weather\" ⇒ cities (số nhiều). Chính tả: city → cities."
+      },
+      {
+       "id": "L37",
+       "kieu": "dien",
+       "dapAn": [
+        "time"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nTo reduce bias, volunteers are asked to say how much ___ they spent on their observations.",
+       "giaiThich": "\"to report not just the highlights but everything they saw, and, crucially, to state how much time they spent looking\" ⇒ time. Ý đứng sau chữ \"crucially\" — tín hiệu rằng điều quan trọng nhất sắp tới; \"everything they saw\" là yêu cầu thứ nhất, không điền được vào \"how much ___\"."
+      },
+      {
+       "id": "L38",
+       "kieu": "dien",
+       "dapAn": [
+        "labour",
+        "labor"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nCritics claim that universities are using volunteers as free ___.",
+       "giaiThich": "\"universities are in effect treating the public as free labour\" ⇒ labour (Anh) / labor (Mỹ) — cả hai được chấp nhận. Bẫy \"assistants\": người mà trường LẼ RA phải thuê."
+      },
+      {
+       "id": "L39",
+       "kieu": "dien",
+       "dapAn": [
+        "collectors"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nThe locations of some rare species are hidden because of the danger from ___.",
+       "giaiThich": "Vị trí cây lan hiếm bị lộ, vài ngày sau cây bị đào: \"The threat wasn't from developers or farmers, it was from collectors.\" ⇒ collectors. Hai danh từ bị bác đứng ngay trước đáp án."
+      },
+      {
+       "id": "L40",
+       "kieu": "dien",
+       "dapAn": [
+        "trust"
+       ],
+       "de": "Complete the sentences below. Write ONE WORD ONLY for each answer.\nThe lecturer believes that taking part in research increases people's ___ in science.",
+       "giaiThich": "\"this is one of the few things that reliably builds public trust in science\" ⇒ trust. \"increases\" = \"builds\". Câu chốt của bài giảng — đừng buông bút khi nghe \"Finally\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc",
+   "ten": "Academic Reading",
+   "kyNang": "doc",
+   "phut": 60,
+   "diemToiDa": 40,
+   "band": [
+    [
+     39,
+     9
+    ],
+    [
+     37,
+     8.5
+    ],
+    [
+     35,
+     8
+    ],
+    [
+     33,
+     7.5
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     27,
+     6.5
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     19,
+     5.5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     13,
+     4.5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     8,
+     3.5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2.5
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "nhom": [
+    {
+     "huongDan": "Passage 1 — Câu 1–6. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+     "doan": "READING PASSAGE 1\nTHE FOXES OF NOVOSIBIRSK\nA sixty-year experiment in turning a wild animal into a tame one\n\nIn 1959, at a research institute in the Siberian city of Novosibirsk, a geneticist named Dmitri Belyaev began an experiment that he knew he would not live to see completed. Its aim was to repeat, within a human lifetime, a process that had originally taken thousands of years: the transformation of a wild animal into a domestic one. Belyaev was interested above all in the dog. Nobody doubted that dogs were descended from wolves, but nobody could explain why domestic animals of quite different species, including dogs, pigs, cattle and rabbits, had come to share so many features that their wild ancestors lacked, among them patches of white fur, drooping ears and tails that curl upwards. Charles Darwin had noticed the pattern a century earlier and had been unable to account for it.\nBelyaev's suggestion was that early farmers and hunters had not deliberately chosen any of these features. What they had chosen, he argued, was temperament: an animal that panicked or bit could not be kept, and so, generation after generation, only the calmest individuals were allowed to breed. If the physical changes had arrived as an unintended by-product of this preference, then selecting for tameness alone ought to be enough to produce them. It was an idea that could be tested, though not, at that time, openly. Genetics had been condemned in the Soviet Union since the late 1940s as a false science, and Belyaev himself had lost a senior post in Moscow for refusing to renounce it. He therefore presented his project to the authorities as a study of animal physiology, intended to raise the output of the country's fur farms.\nThe animal he selected was the silver fox, a dark-coated variety of the red fox that had been bred in cages for its fur for decades without ever becoming tame. From farms in Estonia, he and a young colleague, Lyudmila Trut, who was to run the work from day to day, obtained 130 animals. The procedure they devised was simple and was applied without exception. When the cubs were a month old, an experimenter offered them food by hand while attempting to stroke them, and the test was repeated at monthly intervals until the animals approached maturity. Each fox was then given a score according to how it had responded, and only those that had shown the least fear and aggression became the parents of the next generation. The standard was severe: never more than a fifth of the females qualified, and a far smaller proportion of the males.\nTwo precautions were taken to ensure that any change would be inherited rather than learned. The foxes were not trained in any way, and their contact with people was restricted to the brief periods of testing, so that no animal could simply grow accustomed to human company. Later, the researchers went further, exchanging newborn cubs between tame mothers and mothers from an ordinary farm population. The cubs grew up to behave like their biological parents, not like the females that had raised them.\nResults came with a speed that astonished even Belyaev. By the fourth generation, a few cubs were wagging their tails when a person approached. By the sixth, some were whimpering for attention and licking the experimenters' hands, and the team had to create a new category, the 'elite', to describe them. Within twenty generations, such animals made up about a third of the population; today, they are the great majority. More remarkable still was what accompanied the change. Although appearance had played no part in the selection, foxes began to be born with a white star on the forehead, then with floppy ears and curled tails, and eventually with shorter, broader muzzles. Tests showed that the tame animals produced markedly lower levels of the hormones associated with stress, and Belyaev came to believe that selection for behaviour had altered the timing of development itself, so that the foxes kept the characteristics of cubs into adult life.\nBelyaev died in 1985, and the experiment very nearly died a few years after him. When the Soviet Union collapsed, the institute's funding all but disappeared, and Trut was forced to reduce the population sharply; to feed the animals that remained, some foxes were sold abroad as pets. What rescued the project was publicity. An article that Trut wrote for an American science magazine in 1999 brought the foxes to international attention, and with it came foreign collaborators and foreign money. Since then, the animals' DNA has been sequenced, and several regions of the genome that differ consistently between tame and ordinary foxes have been identified.\nThe experiment has not escaped criticism. In 2019, a group of biologists pointed out that the founding animals had not been truly wild: their ancestors had been raised on fur farms in Canada since the late nineteenth century, where white markings were already known and where farmers may well have favoured animals that were easier to handle. On this view, some of the famous features were present in the population from the start and merely became more common. The critics also doubted whether a single 'domestication syndrome', shared by all domestic species, exists at all. Few of them, however, dispute the central finding. In a few decades, and by selecting for nothing except behaviour, the Novosibirsk team produced animals that actively seek out human company, and showed that, whatever else domestication involves, it need not take thousands of years.",
+     "cau": [
+      {
+       "id": "R1",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.\nDarwin put forward an explanation for the features that domestic animals have in common.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 1: Darwin \"had noticed the pattern… and had been unable to account for it\" — ông THẤY hiện tượng nhưng KHÔNG giải thích được ⇒ trái với \"put forward an explanation\" ⇒ FALSE. Bẫy: tên Darwin + \"noticed\" dễ khiến bạn chọn TRUE khi đọc lướt."
+      },
+      {
+       "id": "R2",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.\nBelyaev thought that the people who first kept animals had selected them for the way they behaved.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 2: nông dân, thợ săn thời đầu \"had not deliberately chosen any of these features. What they had chosen… was temperament\" (tính khí) — chỉ con điềm tĩnh nhất được sinh sản ⇒ khớp \"selected them for the way they behaved\" ⇒ TRUE. Paraphrase đổi loại từ: temperament → the way they behaved."
+      },
+      {
+       "id": "R3",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.\nSoviet officials were not told the real purpose of the fox experiment.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 2: ý tưởng kiểm chứng được \"though not, at that time, openly\"; ông \"presented his project to the authorities as a study of animal physiology, intended to raise the output of the country's fur farms\" — tức là khai một mục đích KHÁC ⇒ nhà chức trách không được biết mục đích thật ⇒ TRUE. Ý ẩn (mức 4): bài không viết \"concealed\", bạn phải suy từ \"presented… as\"."
+      },
+      {
+       "id": "R4",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.\nThe foxes obtained from Estonia were calmer than those kept on other fur farms.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn 3 chỉ nói 130 con cáo lấy \"From farms in Estonia\" — KHÔNG so tính khí cáo Estonia với cáo trại khác. Câu trước còn nói cáo bạc nuôi nhiều thập kỷ \"without ever becoming tame\", nhưng đó là nói chung, không phải phép so sánh giữa các trại ⇒ NOT GIVEN. Đừng tự suy \"chọn Estonia chắc vì cáo hiền hơn\"."
+      },
+      {
+       "id": "R5",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.\nMale and female foxes were chosen for breeding in equal proportions.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 3: \"never more than a fifth of the females qualified, and a far smaller proportion of the males\" — tỉ lệ cáo đực được chọn THẤP hơn nhiều ⇒ trái với \"in equal proportions\" ⇒ FALSE."
+      },
+      {
+       "id": "R6",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.\nMost of the foxes sold as pets in the 1990s went to buyers in the United States.",
+       "luaChon": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn 6: \"some foxes were sold abroad as pets\" — chỉ nói bán ra nước ngoài, không nói nước nào. Bẫy: ngay câu sau có \"an American science magazine\" và \"foreign money\" — chữ \"American\" thuộc về TẠP CHÍ, không phải người mua cáo ⇒ NOT GIVEN."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 7–10. Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE FOXES OF NOVOSIBIRSK\nA sixty-year experiment in turning a wild animal into a tame one\n\nIn 1959, at a research institute in the Siberian city of Novosibirsk, a geneticist named Dmitri Belyaev began an experiment that he knew he would not live to see completed. Its aim was to repeat, within a human lifetime, a process that had originally taken thousands of years: the transformation of a wild animal into a domestic one. Belyaev was interested above all in the dog. Nobody doubted that dogs were descended from wolves, but nobody could explain why domestic animals of quite different species, including dogs, pigs, cattle and rabbits, had come to share so many features that their wild ancestors lacked, among them patches of white fur, drooping ears and tails that curl upwards. Charles Darwin had noticed the pattern a century earlier and had been unable to account for it.\nBelyaev's suggestion was that early farmers and hunters had not deliberately chosen any of these features. What they had chosen, he argued, was temperament: an animal that panicked or bit could not be kept, and so, generation after generation, only the calmest individuals were allowed to breed. If the physical changes had arrived as an unintended by-product of this preference, then selecting for tameness alone ought to be enough to produce them. It was an idea that could be tested, though not, at that time, openly. Genetics had been condemned in the Soviet Union since the late 1940s as a false science, and Belyaev himself had lost a senior post in Moscow for refusing to renounce it. He therefore presented his project to the authorities as a study of animal physiology, intended to raise the output of the country's fur farms.\nThe animal he selected was the silver fox, a dark-coated variety of the red fox that had been bred in cages for its fur for decades without ever becoming tame. From farms in Estonia, he and a young colleague, Lyudmila Trut, who was to run the work from day to day, obtained 130 animals. The procedure they devised was simple and was applied without exception. When the cubs were a month old, an experimenter offered them food by hand while attempting to stroke them, and the test was repeated at monthly intervals until the animals approached maturity. Each fox was then given a score according to how it had responded, and only those that had shown the least fear and aggression became the parents of the next generation. The standard was severe: never more than a fifth of the females qualified, and a far smaller proportion of the males.\nTwo precautions were taken to ensure that any change would be inherited rather than learned. The foxes were not trained in any way, and their contact with people was restricted to the brief periods of testing, so that no animal could simply grow accustomed to human company. Later, the researchers went further, exchanging newborn cubs between tame mothers and mothers from an ordinary farm population. The cubs grew up to behave like their biological parents, not like the females that had raised them.\nResults came with a speed that astonished even Belyaev. By the fourth generation, a few cubs were wagging their tails when a person approached. By the sixth, some were whimpering for attention and licking the experimenters' hands, and the team had to create a new category, the 'elite', to describe them. Within twenty generations, such animals made up about a third of the population; today, they are the great majority. More remarkable still was what accompanied the change. Although appearance had played no part in the selection, foxes began to be born with a white star on the forehead, then with floppy ears and curled tails, and eventually with shorter, broader muzzles. Tests showed that the tame animals produced markedly lower levels of the hormones associated with stress, and Belyaev came to believe that selection for behaviour had altered the timing of development itself, so that the foxes kept the characteristics of cubs into adult life.\nBelyaev died in 1985, and the experiment very nearly died a few years after him. When the Soviet Union collapsed, the institute's funding all but disappeared, and Trut was forced to reduce the population sharply; to feed the animals that remained, some foxes were sold abroad as pets. What rescued the project was publicity. An article that Trut wrote for an American science magazine in 1999 brought the foxes to international attention, and with it came foreign collaborators and foreign money. Since then, the animals' DNA has been sequenced, and several regions of the genome that differ consistently between tame and ordinary foxes have been identified.\nThe experiment has not escaped criticism. In 2019, a group of biologists pointed out that the founding animals had not been truly wild: their ancestors had been raised on fur farms in Canada since the late nineteenth century, where white markings were already known and where farmers may well have favoured animals that were easier to handle. On this view, some of the famous features were present in the population from the start and merely became more common. The critics also doubted whether a single 'domestication syndrome', shared by all domestic species, exists at all. Few of them, however, dispute the central finding. In a few decades, and by selecting for nothing except behaviour, the Novosibirsk team produced animals that actively seek out human company, and showed that, whatever else domestication involves, it need not take thousands of years.\n\n────────\nHOW THE FOXES WERE SELECTED AND CHECKED\nCâu 7–10. Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\n→ from the age of one month, each cub was offered (7) ______ by a researcher who also tried to touch it\n→ the test was carried out every month, after which each animal was awarded a (8) ______\n→ only the animals displaying the lowest levels of fear and (9) ______ were allowed to breed\n→ later check: newborn cubs were swapped between tame and ordinary (10) ______, but still behaved like their biological parents",
+     "cau": [
+      {
+       "id": "R7",
+       "kieu": "dien",
+       "dapAn": [
+        "food"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow the foxes were selected and checked — from the age of one month, each cub was offered ___ by a researcher who also tried to touch it",
+       "giaiThich": "Đoạn 3: \"When the cubs were a month old, an experimenter offered them food by hand while attempting to stroke them\" — \"tried to touch it\" = \"attempting to stroke them\" ⇒ food."
+      },
+      {
+       "id": "R8",
+       "kieu": "dien",
+       "dapAn": [
+        "score"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow the foxes were selected and checked — the test was carried out every month, after which each animal was awarded a ___",
+       "giaiThich": "Đoạn 3: \"the test was repeated at monthly intervals… Each fox was then given a score according to how it had responded\" — \"was awarded\" = \"was given\" ⇒ score. Ô trống đứng sau mạo từ \"a\" ⇒ danh từ số ít."
+      },
+      {
+       "id": "R9",
+       "kieu": "dien",
+       "dapAn": [
+        "aggression"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow the foxes were selected and checked — only the animals displaying the lowest levels of fear and ___ were allowed to breed",
+       "giaiThich": "Đoạn 3: \"only those that had shown the least fear and aggression became the parents of the next generation\" — \"displaying the lowest levels of\" = \"had shown the least\"; \"allowed to breed\" = \"became the parents\" ⇒ aggression."
+      },
+      {
+       "id": "R10",
+       "kieu": "dien",
+       "dapAn": [
+        "mothers"
+       ],
+       "de": "Complete the flow-chart below. Choose ONE WORD ONLY from the passage for each answer.\nHow the foxes were selected and checked — later check: newborn cubs were swapped between tame and ordinary ___, but still behaved like their biological parents",
+       "giaiThich": "Đoạn 4: \"exchanging newborn cubs between tame mothers and mothers from an ordinary farm population\" — \"swapped\" = \"exchanging\" ⇒ mothers (số nhiều). Bẫy \"parents / females\": hai từ này ở câu sau, nói về kết quả chứ không phải đối tượng được đổi con."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 1 — Câu 11–13. Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+     "doan": "READING PASSAGE 1\nTHE FOXES OF NOVOSIBIRSK\nA sixty-year experiment in turning a wild animal into a tame one\n\nIn 1959, at a research institute in the Siberian city of Novosibirsk, a geneticist named Dmitri Belyaev began an experiment that he knew he would not live to see completed. Its aim was to repeat, within a human lifetime, a process that had originally taken thousands of years: the transformation of a wild animal into a domestic one. Belyaev was interested above all in the dog. Nobody doubted that dogs were descended from wolves, but nobody could explain why domestic animals of quite different species, including dogs, pigs, cattle and rabbits, had come to share so many features that their wild ancestors lacked, among them patches of white fur, drooping ears and tails that curl upwards. Charles Darwin had noticed the pattern a century earlier and had been unable to account for it.\nBelyaev's suggestion was that early farmers and hunters had not deliberately chosen any of these features. What they had chosen, he argued, was temperament: an animal that panicked or bit could not be kept, and so, generation after generation, only the calmest individuals were allowed to breed. If the physical changes had arrived as an unintended by-product of this preference, then selecting for tameness alone ought to be enough to produce them. It was an idea that could be tested, though not, at that time, openly. Genetics had been condemned in the Soviet Union since the late 1940s as a false science, and Belyaev himself had lost a senior post in Moscow for refusing to renounce it. He therefore presented his project to the authorities as a study of animal physiology, intended to raise the output of the country's fur farms.\nThe animal he selected was the silver fox, a dark-coated variety of the red fox that had been bred in cages for its fur for decades without ever becoming tame. From farms in Estonia, he and a young colleague, Lyudmila Trut, who was to run the work from day to day, obtained 130 animals. The procedure they devised was simple and was applied without exception. When the cubs were a month old, an experimenter offered them food by hand while attempting to stroke them, and the test was repeated at monthly intervals until the animals approached maturity. Each fox was then given a score according to how it had responded, and only those that had shown the least fear and aggression became the parents of the next generation. The standard was severe: never more than a fifth of the females qualified, and a far smaller proportion of the males.\nTwo precautions were taken to ensure that any change would be inherited rather than learned. The foxes were not trained in any way, and their contact with people was restricted to the brief periods of testing, so that no animal could simply grow accustomed to human company. Later, the researchers went further, exchanging newborn cubs between tame mothers and mothers from an ordinary farm population. The cubs grew up to behave like their biological parents, not like the females that had raised them.\nResults came with a speed that astonished even Belyaev. By the fourth generation, a few cubs were wagging their tails when a person approached. By the sixth, some were whimpering for attention and licking the experimenters' hands, and the team had to create a new category, the 'elite', to describe them. Within twenty generations, such animals made up about a third of the population; today, they are the great majority. More remarkable still was what accompanied the change. Although appearance had played no part in the selection, foxes began to be born with a white star on the forehead, then with floppy ears and curled tails, and eventually with shorter, broader muzzles. Tests showed that the tame animals produced markedly lower levels of the hormones associated with stress, and Belyaev came to believe that selection for behaviour had altered the timing of development itself, so that the foxes kept the characteristics of cubs into adult life.\nBelyaev died in 1985, and the experiment very nearly died a few years after him. When the Soviet Union collapsed, the institute's funding all but disappeared, and Trut was forced to reduce the population sharply; to feed the animals that remained, some foxes were sold abroad as pets. What rescued the project was publicity. An article that Trut wrote for an American science magazine in 1999 brought the foxes to international attention, and with it came foreign collaborators and foreign money. Since then, the animals' DNA has been sequenced, and several regions of the genome that differ consistently between tame and ordinary foxes have been identified.\nThe experiment has not escaped criticism. In 2019, a group of biologists pointed out that the founding animals had not been truly wild: their ancestors had been raised on fur farms in Canada since the late nineteenth century, where white markings were already known and where farmers may well have favoured animals that were easier to handle. On this view, some of the famous features were present in the population from the start and merely became more common. The critics also doubted whether a single 'domestication syndrome', shared by all domestic species, exists at all. Few of them, however, dispute the central finding. In a few decades, and by selecting for nothing except behaviour, the Novosibirsk team produced animals that actively seek out human company, and showed that, whatever else domestication involves, it need not take thousands of years.\n\n────────\nCâu 11–13. Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.\nThe earliest change in the foxes' appearance was a white mark on the head in the shape of a (11) ______.\nTame foxes were found to have smaller quantities of certain (12) ______ that are linked to stress.\nCritics have noted that the foxes' ancestors had been farmed in (13) ______ long before the experiment began.",
+     "cau": [
+      {
+       "id": "R11",
+       "kieu": "dien",
+       "dapAn": [
+        "star"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.\nThe earliest change in the foxes' appearance was a white mark on the head in the shape of a ___.",
+       "giaiThich": "Đoạn 5: \"foxes began to be born with a white star on the forehead, then with floppy ears and curled tails, and eventually with shorter, broader muzzles\" — \"began… then… eventually\" cho thứ tự ⇒ thay đổi SỚM NHẤT là đốm trắng hình ngôi sao ⇒ star. \"on the head\" = \"on the forehead\"."
+      },
+      {
+       "id": "R12",
+       "kieu": "dien",
+       "dapAn": [
+        "hormones"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.\nTame foxes were found to have smaller quantities of certain ___ that are linked to stress.",
+       "giaiThich": "Đoạn 5: \"the tame animals produced markedly lower levels of the hormones associated with stress\" — \"smaller quantities\" = \"lower levels\"; \"linked to\" = \"associated with\" ⇒ hormones."
+      },
+      {
+       "id": "R13",
+       "kieu": "dien",
+       "dapAn": [
+        "Canada"
+       ],
+       "de": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.\nCritics have noted that the foxes' ancestors had been farmed in ___ long before the experiment began.",
+       "giaiThich": "Đoạn 7: nhóm phê bình năm 2019 chỉ ra tổ tiên của đàn cáo \"had been raised on fur farms in Canada since the late nineteenth century\" ⇒ Canada. Bẫy \"Estonia\": nơi Belyaev LẤY cáo (đoạn 3), không phải nơi tổ tiên chúng được nuôi từ trước."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 14–20. Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.",
+     "doan": "READING PASSAGE 2\nSILVER, SHIPS AND SWEET POTATOES\nWhen did globalisation begin?\n\nA  Ask when globalisation began, and most people will name a recent decade. For some, it arrived with the cheap flights and computer networks of the late twentieth century; for others, with the steamships of the nineteenth. Economists generally favour the later dates, on the grounds that only then did trade become large in relation to what countries produced. Historians, who dislike vague beginnings, have proposed many earlier candidates, but few of them have been as bold as Dennis Flynn and Arturo Giráldez, two scholars who argue that the birth of global trade can be assigned not merely to a century but to a single year: 1571.\nB  That was the year in which Spain founded the city of Manila, in the Philippines. Long before then, caravans and ships had joined Europe, Africa and Asia, and since the voyages of Columbus, Europe had been tied to the Americas. What was missing was a regular route across the Pacific. Manila supplied it. From then on, great ships known as galleons sailed every year from Acapulco, on the coast of Mexico, carrying American silver, and returned loaded with Chinese silk and porcelain. For Flynn and Giráldez, this was the moment at which all the inhabited continents began to exchange goods directly and continuously, and in quantities large enough to matter to each of them. The route was to remain in use, with few interruptions, for almost two and a half centuries.\nC  The cargo was silver because of circumstances at the two ends of the route. In China, where roughly a quarter of the world's people lived, the paper currency had lost its value, and from the 1570s the government insisted that taxes be paid in silver. The country's own mines could not begin to meet the need, with the result that the metal was worth about twice as much there as in Europe. A merchant who could carry silver from one side of the world to the other was, in effect, guaranteed a profit, and the trade went on for as long as that difference lasted. Meanwhile, in 1545, the Spanish had come upon a mountain in the Andes that seemed to be made of the stuff. The town of Potosí, which grew up beside it at an altitude of some 4,000 metres, had by the early seventeenth century around 160,000 inhabitants, more than most of the capitals of Europe.\nD  It is easy to describe this trade in terms of prices and tonnages, and to forget who made it possible. The ore of Potosí was dug out by indigenous men who were conscripted from villages hundreds of kilometres away and sent underground for a week at a time; many were killed by rockfalls, and many more by the mercury with which the metal was separated from the rock. A priest who visited the mines in their early years described them as a mouth of hell, into which great numbers of people entered every year. Nor was the sea much kinder. The eastward crossing from Manila could last six months, and a galleon often reached Mexico having buried a third of its crew on the way.\nE  Goods and people were not all that travelled. In 1972, the historian Alfred Crosby gave the name 'the Columbian Exchange' to something that, he complained, earlier accounts of the period had treated as a footnote: the transfer of plants, animals and diseases between the hemispheres. Its effects in China were profound. Maize and sweet potatoes, both American crops, would grow on dry hillsides where rice could not, and farmers carried them into uplands that had never been cultivated. The extra food supported a rapid growth in population, but the stripping of the slopes also brought erosion, and with it worse floods in the valleys below. In Europe, meanwhile, the potato, another American plant, was to play a comparable part in feeding a growing population. As the writer Charles Mann has put it, ecosystems that had been separate for millions of years were suddenly thrown together.\nF  Not everyone is persuaded that any of this deserves the name of globalisation. The economists Kevin O'Rourke and Jeffrey Williamson accept that ships crossed the oceans in the sixteenth century, but deny that long journeys are the point. A world economy, in their view, exists only when markets are so closely joined that the price of the same commodity in distant places is pulled together. When they examined the records, they found no such convergence before the 1820s. Until then, they argue, intercontinental trade was largely confined to luxuries for the rich, sold by monopolies that kept prices far apart, and the lives of ordinary people were scarcely touched by it. Their test has the merit of being measurable, which the rival account, with its talk of links and influences, is not.\nG  Flynn and Giráldez reply that this standard is too narrow. A Chinese peasant family that survived on sweet potatoes, they point out, had been affected by events on the other side of the world, whatever was happening to the price of grain. It is hard to see how the argument could be settled by further evidence, since the two sides do not disagree about the facts; they disagree about what the term ought to cover. Perhaps the fairest comment was made long before the term existed. Writing in 1776, Adam Smith called the discovery of America and of a sea route to Asia the two greatest events in recorded history, and then added that, in the two or three centuries since, it was impossible for their consequences to have been seen in full.",
+     "cau": [
+      {
+       "id": "R14",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph A",
+       "luaChon": [
+        "i. A dispute that turns on a definition",
+        "ii. Why one metal travelled so far",
+        "iii. The decline of a trading empire",
+        "iv. An unusually exact answer to an open question",
+        "v. Living cargo and its lasting consequences",
+        "vi. The last link in a chain",
+        "vii. Those who bore the cost",
+        "viii. A stricter test, which the early period fails",
+        "ix. Advances that made longer voyages possible",
+        "x. How governments tried to limit the trade"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn A: câu hỏi \"toàn cầu hoá bắt đầu khi nào\" thường nhận câu trả lời mơ hồ (một thập kỷ, một thế kỷ); Flynn và Giráldez gán cho nó \"not merely… a century but… a single year: 1571\" ⇒ tiêu đề iv \"An unusually exact answer to an open question\". Tiêu đề không trùng chữ nào với đoạn — phải nắm Ý."
+      },
+      {
+       "id": "R15",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph B",
+       "luaChon": [
+        "i. A dispute that turns on a definition",
+        "ii. Why one metal travelled so far",
+        "iii. The decline of a trading empire",
+        "iv. An unusually exact answer to an open question",
+        "v. Living cargo and its lasting consequences",
+        "vi. The last link in a chain",
+        "vii. Those who bore the cost",
+        "viii. A stricter test, which the early period fails",
+        "ix. Advances that made longer voyages possible",
+        "x. How governments tried to limit the trade"
+       ],
+       "dapAn": 5,
+       "giaiThich": "Đoạn B: các châu lục khác đã nối với nhau từ trước; \"What was missing was a regular route across the Pacific. Manila supplied it.\" ⇒ Manila là mắt xích CUỐI khép vòng ⇒ vi \"The last link in a chain\". Bẫy ix (tiến bộ kỹ thuật cho hải trình dài): đoạn có tàu galleon nhưng không nói về kỹ thuật."
+      },
+      {
+       "id": "R16",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph C",
+       "luaChon": [
+        "i. A dispute that turns on a definition",
+        "ii. Why one metal travelled so far",
+        "iii. The decline of a trading empire",
+        "iv. An unusually exact answer to an open question",
+        "v. Living cargo and its lasting consequences",
+        "vi. The last link in a chain",
+        "vii. Those who bore the cost",
+        "viii. A stricter test, which the early period fails",
+        "ix. Advances that made longer voyages possible",
+        "x. How governments tried to limit the trade"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn C mở bằng \"The cargo was silver because of circumstances at the two ends of the route\" rồi giải thích cầu ở Trung Quốc (thuế nộp bằng bạc, giá gấp đôi) và cung ở Potosí ⇒ ii \"Why one metal travelled so far\". Bẫy x: \"the government insisted that taxes be paid in silver\" có chữ government nhưng đó là tạo cầu, không phải hạn chế buôn bán."
+      },
+      {
+       "id": "R17",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph D",
+       "luaChon": [
+        "i. A dispute that turns on a definition",
+        "ii. Why one metal travelled so far",
+        "iii. The decline of a trading empire",
+        "iv. An unusually exact answer to an open question",
+        "v. Living cargo and its lasting consequences",
+        "vi. The last link in a chain",
+        "vii. Those who bore the cost",
+        "viii. A stricter test, which the early period fails",
+        "ix. Advances that made longer voyages possible",
+        "x. How governments tried to limit the trade"
+       ],
+       "dapAn": 6,
+       "giaiThich": "Đoạn D: \"to forget who made it possible\" — thợ mỏ bản địa bị cưỡng bức, chết vì sập hầm và thuỷ ngân; thuỷ thủ chết một phần ba trên đường ⇒ vii \"Those who bore the cost\" (cost = cái giá bằng mạng người, không phải tiền). Bẫy: \"prices and tonnages\" ở câu đầu là thứ đoạn này bảo ĐỪNG chỉ nhìn vào."
+      },
+      {
+       "id": "R18",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph E",
+       "luaChon": [
+        "i. A dispute that turns on a definition",
+        "ii. Why one metal travelled so far",
+        "iii. The decline of a trading empire",
+        "iv. An unusually exact answer to an open question",
+        "v. Living cargo and its lasting consequences",
+        "vi. The last link in a chain",
+        "vii. Those who bore the cost",
+        "viii. A stricter test, which the early period fails",
+        "ix. Advances that made longer voyages possible",
+        "x. How governments tried to limit the trade"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đoạn E: \"the transfer of plants, animals and diseases between the hemispheres\" (= living cargo) và hệ quả lâu dài ở Trung Quốc (dân số tăng, xói mòn, lũ) ⇒ v \"Living cargo and its lasting consequences\"."
+      },
+      {
+       "id": "R19",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph F",
+       "luaChon": [
+        "i. A dispute that turns on a definition",
+        "ii. Why one metal travelled so far",
+        "iii. The decline of a trading empire",
+        "iv. An unusually exact answer to an open question",
+        "v. Living cargo and its lasting consequences",
+        "vi. The last link in a chain",
+        "vii. Those who bore the cost",
+        "viii. A stricter test, which the early period fails",
+        "ix. Advances that made longer voyages possible",
+        "x. How governments tried to limit the trade"
+       ],
+       "dapAn": 7,
+       "giaiThich": "Đoạn F: O'Rourke và Williamson đặt tiêu chuẩn chặt hơn — kinh tế thế giới chỉ có khi giá hội tụ — và \"found no such convergence before the 1820s\" ⇒ thời kỳ đầu KHÔNG đạt ⇒ viii \"A stricter test, which the early period fails\". Bẫy iii (đế quốc thương mại suy tàn): đoạn có \"monopolies\" nhưng không nói về suy tàn."
+      },
+      {
+       "id": "R20",
+       "kieu": "chon",
+       "de": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, i–x.\nParagraph G",
+       "luaChon": [
+        "i. A dispute that turns on a definition",
+        "ii. Why one metal travelled so far",
+        "iii. The decline of a trading empire",
+        "iv. An unusually exact answer to an open question",
+        "v. Living cargo and its lasting consequences",
+        "vi. The last link in a chain",
+        "vii. Those who bore the cost",
+        "viii. A stricter test, which the early period fails",
+        "ix. Advances that made longer voyages possible",
+        "x. How governments tried to limit the trade"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn G: hai phía \"do not disagree about the facts; they disagree about what the term ought to cover\" ⇒ cuộc tranh cãi xoay quanh ĐỊNH NGHĨA ⇒ i \"A dispute that turns on a definition\" (\"turn on\" = phụ thuộc vào)."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 21–24. Look at the following ideas (Questions 21–24) and the list of people below. Match each idea with the correct person or people, A–E.",
+     "doan": "READING PASSAGE 2\nSILVER, SHIPS AND SWEET POTATOES\nWhen did globalisation begin?\n\nA  Ask when globalisation began, and most people will name a recent decade. For some, it arrived with the cheap flights and computer networks of the late twentieth century; for others, with the steamships of the nineteenth. Economists generally favour the later dates, on the grounds that only then did trade become large in relation to what countries produced. Historians, who dislike vague beginnings, have proposed many earlier candidates, but few of them have been as bold as Dennis Flynn and Arturo Giráldez, two scholars who argue that the birth of global trade can be assigned not merely to a century but to a single year: 1571.\nB  That was the year in which Spain founded the city of Manila, in the Philippines. Long before then, caravans and ships had joined Europe, Africa and Asia, and since the voyages of Columbus, Europe had been tied to the Americas. What was missing was a regular route across the Pacific. Manila supplied it. From then on, great ships known as galleons sailed every year from Acapulco, on the coast of Mexico, carrying American silver, and returned loaded with Chinese silk and porcelain. For Flynn and Giráldez, this was the moment at which all the inhabited continents began to exchange goods directly and continuously, and in quantities large enough to matter to each of them. The route was to remain in use, with few interruptions, for almost two and a half centuries.\nC  The cargo was silver because of circumstances at the two ends of the route. In China, where roughly a quarter of the world's people lived, the paper currency had lost its value, and from the 1570s the government insisted that taxes be paid in silver. The country's own mines could not begin to meet the need, with the result that the metal was worth about twice as much there as in Europe. A merchant who could carry silver from one side of the world to the other was, in effect, guaranteed a profit, and the trade went on for as long as that difference lasted. Meanwhile, in 1545, the Spanish had come upon a mountain in the Andes that seemed to be made of the stuff. The town of Potosí, which grew up beside it at an altitude of some 4,000 metres, had by the early seventeenth century around 160,000 inhabitants, more than most of the capitals of Europe.\nD  It is easy to describe this trade in terms of prices and tonnages, and to forget who made it possible. The ore of Potosí was dug out by indigenous men who were conscripted from villages hundreds of kilometres away and sent underground for a week at a time; many were killed by rockfalls, and many more by the mercury with which the metal was separated from the rock. A priest who visited the mines in their early years described them as a mouth of hell, into which great numbers of people entered every year. Nor was the sea much kinder. The eastward crossing from Manila could last six months, and a galleon often reached Mexico having buried a third of its crew on the way.\nE  Goods and people were not all that travelled. In 1972, the historian Alfred Crosby gave the name 'the Columbian Exchange' to something that, he complained, earlier accounts of the period had treated as a footnote: the transfer of plants, animals and diseases between the hemispheres. Its effects in China were profound. Maize and sweet potatoes, both American crops, would grow on dry hillsides where rice could not, and farmers carried them into uplands that had never been cultivated. The extra food supported a rapid growth in population, but the stripping of the slopes also brought erosion, and with it worse floods in the valleys below. In Europe, meanwhile, the potato, another American plant, was to play a comparable part in feeding a growing population. As the writer Charles Mann has put it, ecosystems that had been separate for millions of years were suddenly thrown together.\nF  Not everyone is persuaded that any of this deserves the name of globalisation. The economists Kevin O'Rourke and Jeffrey Williamson accept that ships crossed the oceans in the sixteenth century, but deny that long journeys are the point. A world economy, in their view, exists only when markets are so closely joined that the price of the same commodity in distant places is pulled together. When they examined the records, they found no such convergence before the 1820s. Until then, they argue, intercontinental trade was largely confined to luxuries for the rich, sold by monopolies that kept prices far apart, and the lives of ordinary people were scarcely touched by it. Their test has the merit of being measurable, which the rival account, with its talk of links and influences, is not.\nG  Flynn and Giráldez reply that this standard is too narrow. A Chinese peasant family that survived on sweet potatoes, they point out, had been affected by events on the other side of the world, whatever was happening to the price of grain. It is hard to see how the argument could be settled by further evidence, since the two sides do not disagree about the facts; they disagree about what the term ought to cover. Perhaps the fairest comment was made long before the term existed. Writing in 1776, Adam Smith called the discovery of America and of a sea route to Asia the two greatest events in recorded history, and then added that, in the two or three centuries since, it was impossible for their consequences to have been seen in full.",
+     "cau": [
+      {
+       "id": "R21",
+       "kieu": "chon",
+       "de": "Look at the following ideas (Questions 21–24) and the list of people below. Match each idea with the correct person or people, A–E.\nThe movement of living things between continents had been given too little attention.",
+       "luaChon": [
+        "A. Dennis Flynn and Arturo Giráldez",
+        "B. Alfred Crosby",
+        "C. Charles Mann",
+        "D. Kevin O'Rourke and Jeffrey Williamson",
+        "E. Adam Smith"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn E: Crosby đặt tên \"the Columbian Exchange\" cho điều mà — theo lời ông phàn nàn (\"he complained\") — \"earlier accounts of the period had treated as a footnote\" (coi như chú thích nhỏ = ít được chú ý) — sự di chuyển của cây, con, bệnh giữa hai bán cầu ⇒ B. Bẫy C (Charles Mann): cũng ở đoạn E và cũng nói về hệ sinh thái, nhưng Mann chỉ MÔ TẢ hệ quả, không nói nó từng bị xem nhẹ."
+      },
+      {
+       "id": "R22",
+       "kieu": "chon",
+       "de": "Look at the following ideas (Questions 21–24) and the list of people below. Match each idea with the correct person or people, A–E.\nWhat matters is how closely markets are connected, not how far goods are carried.",
+       "luaChon": [
+        "A. Dennis Flynn and Arturo Giráldez",
+        "B. Alfred Crosby",
+        "C. Charles Mann",
+        "D. Kevin O'Rourke and Jeffrey Williamson",
+        "E. Adam Smith"
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn F: O'Rourke và Williamson \"deny that long journeys are the point. A world economy… exists only when markets are so closely joined that the price of the same commodity in distant places is pulled together\" ⇒ D. Paraphrase đổi cấu trúc: \"not how far goods are carried\" = \"deny that long journeys are the point\"."
+      },
+      {
+       "id": "R23",
+       "kieu": "chon",
+       "de": "Look at the following ideas (Questions 21–24) and the list of people below. Match each idea with the correct person or people, A–E.\nA change in what poor families ate is evidence that the world was already linked.",
+       "luaChon": [
+        "A. Dennis Flynn and Arturo Giráldez",
+        "B. Alfred Crosby",
+        "C. Charles Mann",
+        "D. Kevin O'Rourke and Jeffrey Williamson",
+        "E. Adam Smith"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn G: Flynn và Giráldez đáp rằng \"A Chinese peasant family that survived on sweet potatoes… had been affected by events on the other side of the world\" ⇒ đổi món ăn của nhà nghèo = bằng chứng thế giới đã nối ⇒ A. Bẫy B (Crosby): khoai lang nằm ở đoạn E gần tên Crosby, nhưng người DÙNG nó làm bằng chứng cho toàn cầu hoá sớm là Flynn và Giráldez."
+      },
+      {
+       "id": "R24",
+       "kieu": "chon",
+       "de": "Look at the following ideas (Questions 21–24) and the list of people below. Match each idea with the correct person or people, A–E.\nThe full results of an event may not be visible even long after it has happened.",
+       "luaChon": [
+        "A. Dennis Flynn and Arturo Giráldez",
+        "B. Alfred Crosby",
+        "C. Charles Mann",
+        "D. Kevin O'Rourke and Jeffrey Williamson",
+        "E. Adam Smith"
+       ],
+       "dapAn": 4,
+       "giaiThich": "Đoạn G: Adam Smith (1776) \"added that, in the two or three centuries since, it was impossible for their consequences to have been seen in full\" ⇒ kết quả đầy đủ của một sự kiện có thể chưa thấy được dù đã rất lâu ⇒ E."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 2 — Câu 25–26. Choose TWO letters, A–E.",
+     "doan": "READING PASSAGE 2\nSILVER, SHIPS AND SWEET POTATOES\nWhen did globalisation begin?\n\nA  Ask when globalisation began, and most people will name a recent decade. For some, it arrived with the cheap flights and computer networks of the late twentieth century; for others, with the steamships of the nineteenth. Economists generally favour the later dates, on the grounds that only then did trade become large in relation to what countries produced. Historians, who dislike vague beginnings, have proposed many earlier candidates, but few of them have been as bold as Dennis Flynn and Arturo Giráldez, two scholars who argue that the birth of global trade can be assigned not merely to a century but to a single year: 1571.\nB  That was the year in which Spain founded the city of Manila, in the Philippines. Long before then, caravans and ships had joined Europe, Africa and Asia, and since the voyages of Columbus, Europe had been tied to the Americas. What was missing was a regular route across the Pacific. Manila supplied it. From then on, great ships known as galleons sailed every year from Acapulco, on the coast of Mexico, carrying American silver, and returned loaded with Chinese silk and porcelain. For Flynn and Giráldez, this was the moment at which all the inhabited continents began to exchange goods directly and continuously, and in quantities large enough to matter to each of them. The route was to remain in use, with few interruptions, for almost two and a half centuries.\nC  The cargo was silver because of circumstances at the two ends of the route. In China, where roughly a quarter of the world's people lived, the paper currency had lost its value, and from the 1570s the government insisted that taxes be paid in silver. The country's own mines could not begin to meet the need, with the result that the metal was worth about twice as much there as in Europe. A merchant who could carry silver from one side of the world to the other was, in effect, guaranteed a profit, and the trade went on for as long as that difference lasted. Meanwhile, in 1545, the Spanish had come upon a mountain in the Andes that seemed to be made of the stuff. The town of Potosí, which grew up beside it at an altitude of some 4,000 metres, had by the early seventeenth century around 160,000 inhabitants, more than most of the capitals of Europe.\nD  It is easy to describe this trade in terms of prices and tonnages, and to forget who made it possible. The ore of Potosí was dug out by indigenous men who were conscripted from villages hundreds of kilometres away and sent underground for a week at a time; many were killed by rockfalls, and many more by the mercury with which the metal was separated from the rock. A priest who visited the mines in their early years described them as a mouth of hell, into which great numbers of people entered every year. Nor was the sea much kinder. The eastward crossing from Manila could last six months, and a galleon often reached Mexico having buried a third of its crew on the way.\nE  Goods and people were not all that travelled. In 1972, the historian Alfred Crosby gave the name 'the Columbian Exchange' to something that, he complained, earlier accounts of the period had treated as a footnote: the transfer of plants, animals and diseases between the hemispheres. Its effects in China were profound. Maize and sweet potatoes, both American crops, would grow on dry hillsides where rice could not, and farmers carried them into uplands that had never been cultivated. The extra food supported a rapid growth in population, but the stripping of the slopes also brought erosion, and with it worse floods in the valleys below. In Europe, meanwhile, the potato, another American plant, was to play a comparable part in feeding a growing population. As the writer Charles Mann has put it, ecosystems that had been separate for millions of years were suddenly thrown together.\nF  Not everyone is persuaded that any of this deserves the name of globalisation. The economists Kevin O'Rourke and Jeffrey Williamson accept that ships crossed the oceans in the sixteenth century, but deny that long journeys are the point. A world economy, in their view, exists only when markets are so closely joined that the price of the same commodity in distant places is pulled together. When they examined the records, they found no such convergence before the 1820s. Until then, they argue, intercontinental trade was largely confined to luxuries for the rich, sold by monopolies that kept prices far apart, and the lives of ordinary people were scarcely touched by it. Their test has the merit of being measurable, which the rival account, with its talk of links and influences, is not.\nG  Flynn and Giráldez reply that this standard is too narrow. A Chinese peasant family that survived on sweet potatoes, they point out, had been affected by events on the other side of the world, whatever was happening to the price of grain. It is hard to see how the argument could be settled by further evidence, since the two sides do not disagree about the facts; they disagree about what the term ought to cover. Perhaps the fairest comment was made long before the term existed. Writing in 1776, Adam Smith called the discovery of America and of a sea route to Asia the two greatest events in recorded history, and then added that, in the two or three centuries since, it was impossible for their consequences to have been seen in full.",
+     "cau": [
+      {
+       "id": "R25",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO of the following statements does the writer make about American crops in China?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng TRƯỚC theo bảng chữ cái.)",
+       "luaChon": [
+        "They could be grown on land that was unsuitable for the traditional crop.",
+        "They were introduced on the orders of the government.",
+        "They took the place of rice in the diet of the wealthy.",
+        "Their cultivation resulted in damage to the environment.",
+        "They caused the price of grain to fall sharply."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Hai ý ở đoạn E — (A) \"would grow on dry hillsides where rice could not\" ⇒ trồng được ở đất không hợp cây truyền thống (rice = \"the traditional crop\"); (D) \"the stripping of the slopes also brought erosion, and with it worse floods\" ⇒ hại môi trường. Loại B (không nhắc lệnh của triều đình — \"the government\" ở đoạn C là chuyện thuế bạc), C (không nói người giàu bỏ gạo), E (giá ngũ cốc chỉ được nhắc ở đoạn G, không nói giảm)."
+      },
+      {
+       "id": "R26",
+       "kieu": "chon",
+       "de": "Choose TWO letters, A–E.\nWhich TWO of the following statements does the writer make about American crops in China?\n(Câu 25 và 26 cùng một câu hỏi — ở câu này chọn đáp án đứng SAU theo bảng chữ cái.)",
+       "luaChon": [
+        "They could be grown on land that was unsuitable for the traditional crop.",
+        "They were introduced on the orders of the government.",
+        "They took the place of rice in the diet of the wealthy.",
+        "Their cultivation resulted in damage to the environment.",
+        "They caused the price of grain to fall sharply."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Ý thứ hai của cặp A, D: canh tác trên sườn đồi làm đất bị xói mòn và lũ ở thung lũng nặng hơn ⇒ D \"resulted in damage to the environment\". Thứ tự hai chữ không quan trọng; mỗi chữ đúng một điểm."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 27–30. Choose the correct letter, A, B, C or D.",
+     "doan": "READING PASSAGE 3\nDRAWING THE LINE\nIs there a test that separates science from its imitations?\n\nAlmost everyone agrees that astronomy is a science and that astrology is not. Asked to say what the difference consists in, however, most of us hesitate, and the hesitation is not a sign of ignorance: the question has defeated some of the ablest philosophers of the past hundred years. Nor is it of interest to philosophers alone. Judges must decide what may be taught in science lessons, governments which research to pay for, and patients which treatments to trust, and each of these decisions assumes that a line can be drawn somewhere.\nThe most celebrated attempt to draw it was made by Karl Popper. As a young man in Vienna in 1919, Popper was struck by a contrast. Einstein's new theory of gravity had just made a prediction that might easily have turned out to be wrong: that light from distant stars would be bent by a precise amount as it passed the sun. An expedition to observe an eclipse found that it was. The psychological theories of Freud and Adler, which were then the talk of the city, ran no comparable risk. Whatever a patient did, however surprising, their supporters could show that the theory had expected it. Popper concluded that this apparent strength was in fact a weakness. A theory that forbids nothing, he reasoned, tells us nothing; what marks a theory as scientific is that some possible observation would refute it.\nPopper's criterion has had a remarkable career outside philosophy. Working scientists like to quote it, and in 1982 an American judge, required to rule on whether a doctrine known as 'creation science' could be taught in the state schools of Arkansas, listed it among the essential characteristics of science. I suspect, though, that its popularity owes more to its convenience than to its accuracy. It is brief, it flatters scientists by presenting them as fearless critics of their own ideas, and it offers anyone who needs one a ready-made test.\nThe difficulty is that the history of science does not obey it. In the early nineteenth century, astronomers found that the planet Uranus was not following the path that Newton's laws laid down for it. On a strict reading of Popper, Newton had been refuted. No astronomer drew that conclusion, and it would have been absurd to do so, given how much the theory had already explained. Instead, the Frenchman Urbain Le Verrier supposed that an unseen planet was pulling Uranus off course, and calculated where it must be. In 1846, Neptune was found almost exactly there. Encouraged, Le Verrier turned to a similar irregularity in the orbit of Mercury and proposed another hidden planet, which he named Vulcan. Astronomers searched for it for decades. It did not exist: the irregularity was genuine, and it was accounted for only in 1915, by Einstein. The same manoeuvre had been a triumph on one occasion and a blind alley on the next, and nothing in Popper's rule could have told the astronomers in advance which it would be.\nBehind the episode lies a point of logic. No hypothesis faces the evidence by itself. A prediction follows from a theory only when many further assumptions are added, about the instruments, for instance, or about what else is present in the sky, and when the prediction fails, the failure announces that something is wrong without saying what. Thomas Kuhn, whose study of scientific change appeared in 1962, added that protecting a theory in these circumstances is not a lapse from proper method but the normal state of affairs. Most scientists, most of the time, are not trying to overthrow anything. They are solving puzzles within a framework that they take for granted, and a discipline whose members were for ever challenging its foundations would never get anywhere.\nImre Lakatos tried to rescue what he could. We should assess, he proposed, not a single theory at a single moment but a whole programme of research as it develops. A programme is progressing if the adjustments made to protect it lead to new predictions which then succeed, as with Neptune, and it is degenerating if they serve only to explain failures away afterwards. This is a real improvement, yet it surrenders the thing that made Popper's test attractive, for the verdict can be delivered only with hindsight. Lakatos himself conceded that a degenerating programme might one day recover, so that nobody could be called irrational for remaining loyal to it. A standard that cannot say when it is time to give up is of little use to a judge who has to decide this afternoon.\nBy 1983, the philosopher Larry Laudan felt able to pronounce the whole problem dead. The sciences, he argued, are too various to share any single feature, and the word 'pseudoscience' expresses disapproval without describing anything. For some years, this became the standard view. I do not think that we should accept it. That no sharp boundary exists does not mean that there is no difference: there is no instant at which day turns into night, but noon is not midnight.\nA more promising approach, to my mind, gives up the search for a test that can be applied to theories and looks at the conduct of the people who hold them. Do they invite criticism from outsiders? Do they publish their methods so that others can repeat the work, and revise their claims when the repetition fails? Has the stock of results on which everyone can rely grown over time? Judged in this way, astrology fails, though not for the reason usually given. Its claims can be tested; many of them have been, and they did not survive. It fails because its practitioners carried on exactly as before. That, I think, is what Popper had glimpsed in Vienna. His mistake was to take a virtue of communities for a logical property of theories.",
+     "cau": [
+      {
+       "id": "R27",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat did Popper notice about the theories of Freud and Adler?",
+       "luaChon": [
+        "They had led to predictions which were later shown to be false.",
+        "Their supporters were unwilling to discuss them with outsiders.",
+        "They seemed to be consistent with any behaviour at all.",
+        "They had borrowed some of their ideas from physics."
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn 2: với thuyết của Freud và Adler, \"Whatever a patient did, however surprising, their supporters could show that the theory had expected it\" ⇒ thuyết khớp với MỌI hành vi ⇒ C. Loại A (chính vì KHÔNG có dự đoán nào có thể sai — \"ran no comparable risk\"), B (không nói họ từ chối bàn luận), D (Einstein được nhắc để ĐỐI CHIẾU, không phải nguồn vay mượn)."
+      },
+      {
+       "id": "R28",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nThe writer describes the search for Vulcan in order to show that",
+       "luaChon": [
+        "astronomers of the period often made careless calculations.",
+        "a way of defending a theory that had worked once could also fail.",
+        "Newton's laws had already been given up by most scientists.",
+        "Le Verrier was less able than his reputation suggested."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 4: cùng một cách cứu lý thuyết (giả định một hành tinh chưa thấy) thắng lớn với Neptune rồi thất bại với Vulcan — \"The same manoeuvre had been a triumph on one occasion and a blind alley on the next\" ⇒ B. Câu hỏi MỤC ĐÍCH (\"in order to show that\"): đừng chọn theo chi tiết. Loại A, D (không chê tính toán hay năng lực của Le Verrier), C (không ai bỏ Newton — \"No astronomer drew that conclusion\")."
+      },
+      {
+       "id": "R29",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nWhat does the writer see as the main limitation of Lakatos's proposal?",
+       "luaChon": [
+        "It can be applied only to the physical sciences.",
+        "It takes no account of the history of science.",
+        "It is too complicated for non-specialists to use.",
+        "It allows a judgement to be made only after the event."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn 6: đề xuất của Lakatos \"surrenders the thing that made Popper's test attractive, for the verdict can be delivered only with hindsight\" ⇒ chỉ phán được SAU khi việc đã rồi ⇒ D (\"after the event\" = \"with hindsight\"). Loại B: Lakatos chính là người tính tới lịch sử (đánh giá cả chương trình theo thời gian)."
+      },
+      {
+       "id": "R30",
+       "kieu": "chon",
+       "de": "Choose the correct letter, A, B, C or D.\nIn the final paragraph, the writer says that astrology is not a science because",
+       "luaChon": [
+        "those who practise it took no notice of unfavourable results.",
+        "its claims are too vague to be checked.",
+        "it has never produced a successful prediction.",
+        "its methods have never been made public."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn cuối: chiêm tinh thất bại \"though not for the reason usually given. Its claims can be tested; many of them have been, and they did not survive. It fails because its practitioners carried on exactly as before\" ⇒ người hành nghề phớt lờ kết quả bất lợi ⇒ A. Bẫy B là \"lý do thường được nêu\" mà tác giả BÁC (\"Its claims can be tested\"); C không được nói; D: việc công bố phương pháp là một câu hỏi chung, không phải kết luận về chiêm tinh."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 31–36. Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "doan": "READING PASSAGE 3\nDRAWING THE LINE\nIs there a test that separates science from its imitations?\n\nAlmost everyone agrees that astronomy is a science and that astrology is not. Asked to say what the difference consists in, however, most of us hesitate, and the hesitation is not a sign of ignorance: the question has defeated some of the ablest philosophers of the past hundred years. Nor is it of interest to philosophers alone. Judges must decide what may be taught in science lessons, governments which research to pay for, and patients which treatments to trust, and each of these decisions assumes that a line can be drawn somewhere.\nThe most celebrated attempt to draw it was made by Karl Popper. As a young man in Vienna in 1919, Popper was struck by a contrast. Einstein's new theory of gravity had just made a prediction that might easily have turned out to be wrong: that light from distant stars would be bent by a precise amount as it passed the sun. An expedition to observe an eclipse found that it was. The psychological theories of Freud and Adler, which were then the talk of the city, ran no comparable risk. Whatever a patient did, however surprising, their supporters could show that the theory had expected it. Popper concluded that this apparent strength was in fact a weakness. A theory that forbids nothing, he reasoned, tells us nothing; what marks a theory as scientific is that some possible observation would refute it.\nPopper's criterion has had a remarkable career outside philosophy. Working scientists like to quote it, and in 1982 an American judge, required to rule on whether a doctrine known as 'creation science' could be taught in the state schools of Arkansas, listed it among the essential characteristics of science. I suspect, though, that its popularity owes more to its convenience than to its accuracy. It is brief, it flatters scientists by presenting them as fearless critics of their own ideas, and it offers anyone who needs one a ready-made test.\nThe difficulty is that the history of science does not obey it. In the early nineteenth century, astronomers found that the planet Uranus was not following the path that Newton's laws laid down for it. On a strict reading of Popper, Newton had been refuted. No astronomer drew that conclusion, and it would have been absurd to do so, given how much the theory had already explained. Instead, the Frenchman Urbain Le Verrier supposed that an unseen planet was pulling Uranus off course, and calculated where it must be. In 1846, Neptune was found almost exactly there. Encouraged, Le Verrier turned to a similar irregularity in the orbit of Mercury and proposed another hidden planet, which he named Vulcan. Astronomers searched for it for decades. It did not exist: the irregularity was genuine, and it was accounted for only in 1915, by Einstein. The same manoeuvre had been a triumph on one occasion and a blind alley on the next, and nothing in Popper's rule could have told the astronomers in advance which it would be.\nBehind the episode lies a point of logic. No hypothesis faces the evidence by itself. A prediction follows from a theory only when many further assumptions are added, about the instruments, for instance, or about what else is present in the sky, and when the prediction fails, the failure announces that something is wrong without saying what. Thomas Kuhn, whose study of scientific change appeared in 1962, added that protecting a theory in these circumstances is not a lapse from proper method but the normal state of affairs. Most scientists, most of the time, are not trying to overthrow anything. They are solving puzzles within a framework that they take for granted, and a discipline whose members were for ever challenging its foundations would never get anywhere.\nImre Lakatos tried to rescue what he could. We should assess, he proposed, not a single theory at a single moment but a whole programme of research as it develops. A programme is progressing if the adjustments made to protect it lead to new predictions which then succeed, as with Neptune, and it is degenerating if they serve only to explain failures away afterwards. This is a real improvement, yet it surrenders the thing that made Popper's test attractive, for the verdict can be delivered only with hindsight. Lakatos himself conceded that a degenerating programme might one day recover, so that nobody could be called irrational for remaining loyal to it. A standard that cannot say when it is time to give up is of little use to a judge who has to decide this afternoon.\nBy 1983, the philosopher Larry Laudan felt able to pronounce the whole problem dead. The sciences, he argued, are too various to share any single feature, and the word 'pseudoscience' expresses disapproval without describing anything. For some years, this became the standard view. I do not think that we should accept it. That no sharp boundary exists does not mean that there is no difference: there is no instant at which day turns into night, but noon is not midnight.\nA more promising approach, to my mind, gives up the search for a test that can be applied to theories and looks at the conduct of the people who hold them. Do they invite criticism from outsiders? Do they publish their methods so that others can repeat the work, and revise their claims when the repetition fails? Has the stock of results on which everyone can rely grown over time? Judged in this way, astrology fails, though not for the reason usually given. Its claims can be tested; many of them have been, and they did not survive. It fails because its practitioners carried on exactly as before. That, I think, is what Popper had glimpsed in Vienna. His mistake was to take a virtue of communities for a logical property of theories.",
+     "cau": [
+      {
+       "id": "R31",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.\nThe problem of separating science from non-science has practical consequences.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 1: câu hỏi này không chỉ của triết gia — \"Judges must decide what may be taught…, governments which research to pay for, and patients which treatments to trust\" ⇒ có hệ quả thực tế ⇒ YES."
+      },
+      {
+       "id": "R32",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.\nPopper's test became widely known mainly because it describes accurately what scientists do.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 3: \"I suspect… that its popularity owes more to its convenience than to its accuracy\" ⇒ nổi tiếng vì TIỆN, không phải vì đúng ⇒ trái với \"mainly because it describes accurately what scientists do\" ⇒ NO. Bẫy: chữ \"accuracy / accurately\" xuất hiện ở cả hai nơi — đọc cho hết cấu trúc \"more to X than to Y\"."
+      },
+      {
+       "id": "R33",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.\nThe judge in the 1982 case came to the wrong decision.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn 3 chỉ kể thẩm phán năm 1982 \"listed it among the essential characteristics of science\" — tác giả chê tiêu chí của Popper, nhưng KHÔNG nói phán quyết đúng hay sai (thậm chí không nói phán quyết là gì) ⇒ NOT GIVEN. Đừng suy \"tiêu chí sai ⇒ phán quyết sai\"."
+      },
+      {
+       "id": "R34",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.\nIt was unreasonable of astronomers to keep Newton's theory when Uranus failed to behave as expected.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 4: không nhà thiên văn nào kết luận Newton bị bác, \"and it would have been absurd to do so, given how much the theory had already explained\" ⇒ giữ thuyết Newton là HỢP LÝ ⇒ trái với \"unreasonable\" ⇒ NO. Phủ định kép: absurd to reject = reasonable to keep."
+      },
+      {
+       "id": "R35",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.\nKuhn had studied the history of science in greater depth than Popper had.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 2,
+       "giaiThich": "Đoạn 5 chỉ nói Kuhn có \"study of scientific change\" xuất bản 1962 — KHÔNG so độ sâu nghiên cứu lịch sử của Kuhn với Popper ⇒ NOT GIVEN. Kiến thức ngoài bài (Kuhn là nhà sử học khoa học) không được dùng."
+      },
+      {
+       "id": "R36",
+       "kieu": "chon",
+       "de": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.\nThe lack of a clear boundary between two things does not prove that they are the same.",
+       "luaChon": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 7: \"That no sharp boundary exists does not mean that there is no difference: there is no instant at which day turns into night, but noon is not midnight.\" ⇒ khớp ⇒ YES. Câu đề khái quát hoá (\"two things\") điều tác giả nói về khoa học / nguỵ khoa học qua ví dụ ngày – đêm."
+      }
+     ]
+    },
+    {
+     "huongDan": "Passage 3 — Câu 37–40. Complete each sentence with the correct ending, A–F, below.",
+     "doan": "READING PASSAGE 3\nDRAWING THE LINE\nIs there a test that separates science from its imitations?\n\nAlmost everyone agrees that astronomy is a science and that astrology is not. Asked to say what the difference consists in, however, most of us hesitate, and the hesitation is not a sign of ignorance: the question has defeated some of the ablest philosophers of the past hundred years. Nor is it of interest to philosophers alone. Judges must decide what may be taught in science lessons, governments which research to pay for, and patients which treatments to trust, and each of these decisions assumes that a line can be drawn somewhere.\nThe most celebrated attempt to draw it was made by Karl Popper. As a young man in Vienna in 1919, Popper was struck by a contrast. Einstein's new theory of gravity had just made a prediction that might easily have turned out to be wrong: that light from distant stars would be bent by a precise amount as it passed the sun. An expedition to observe an eclipse found that it was. The psychological theories of Freud and Adler, which were then the talk of the city, ran no comparable risk. Whatever a patient did, however surprising, their supporters could show that the theory had expected it. Popper concluded that this apparent strength was in fact a weakness. A theory that forbids nothing, he reasoned, tells us nothing; what marks a theory as scientific is that some possible observation would refute it.\nPopper's criterion has had a remarkable career outside philosophy. Working scientists like to quote it, and in 1982 an American judge, required to rule on whether a doctrine known as 'creation science' could be taught in the state schools of Arkansas, listed it among the essential characteristics of science. I suspect, though, that its popularity owes more to its convenience than to its accuracy. It is brief, it flatters scientists by presenting them as fearless critics of their own ideas, and it offers anyone who needs one a ready-made test.\nThe difficulty is that the history of science does not obey it. In the early nineteenth century, astronomers found that the planet Uranus was not following the path that Newton's laws laid down for it. On a strict reading of Popper, Newton had been refuted. No astronomer drew that conclusion, and it would have been absurd to do so, given how much the theory had already explained. Instead, the Frenchman Urbain Le Verrier supposed that an unseen planet was pulling Uranus off course, and calculated where it must be. In 1846, Neptune was found almost exactly there. Encouraged, Le Verrier turned to a similar irregularity in the orbit of Mercury and proposed another hidden planet, which he named Vulcan. Astronomers searched for it for decades. It did not exist: the irregularity was genuine, and it was accounted for only in 1915, by Einstein. The same manoeuvre had been a triumph on one occasion and a blind alley on the next, and nothing in Popper's rule could have told the astronomers in advance which it would be.\nBehind the episode lies a point of logic. No hypothesis faces the evidence by itself. A prediction follows from a theory only when many further assumptions are added, about the instruments, for instance, or about what else is present in the sky, and when the prediction fails, the failure announces that something is wrong without saying what. Thomas Kuhn, whose study of scientific change appeared in 1962, added that protecting a theory in these circumstances is not a lapse from proper method but the normal state of affairs. Most scientists, most of the time, are not trying to overthrow anything. They are solving puzzles within a framework that they take for granted, and a discipline whose members were for ever challenging its foundations would never get anywhere.\nImre Lakatos tried to rescue what he could. We should assess, he proposed, not a single theory at a single moment but a whole programme of research as it develops. A programme is progressing if the adjustments made to protect it lead to new predictions which then succeed, as with Neptune, and it is degenerating if they serve only to explain failures away afterwards. This is a real improvement, yet it surrenders the thing that made Popper's test attractive, for the verdict can be delivered only with hindsight. Lakatos himself conceded that a degenerating programme might one day recover, so that nobody could be called irrational for remaining loyal to it. A standard that cannot say when it is time to give up is of little use to a judge who has to decide this afternoon.\nBy 1983, the philosopher Larry Laudan felt able to pronounce the whole problem dead. The sciences, he argued, are too various to share any single feature, and the word 'pseudoscience' expresses disapproval without describing anything. For some years, this became the standard view. I do not think that we should accept it. That no sharp boundary exists does not mean that there is no difference: there is no instant at which day turns into night, but noon is not midnight.\nA more promising approach, to my mind, gives up the search for a test that can be applied to theories and looks at the conduct of the people who hold them. Do they invite criticism from outsiders? Do they publish their methods so that others can repeat the work, and revise their claims when the repetition fails? Has the stock of results on which everyone can rely grown over time? Judged in this way, astrology fails, though not for the reason usually given. Its claims can be tested; many of them have been, and they did not survive. It fails because its practitioners carried on exactly as before. That, I think, is what Popper had glimpsed in Vienna. His mistake was to take a virtue of communities for a logical property of theories.",
+     "cau": [
+      {
+       "id": "R37",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA theory that is compatible with every possible observation",
+       "luaChon": [
+        "A. gives us no information about the world.",
+        "B. would be unable to make any progress.",
+        "C. is normally abandoned by its supporters at once.",
+        "D. does not reveal which of the ideas behind it is mistaken.",
+        "E. can be recognised by one essential feature.",
+        "F. may nevertheless become successful again."
+       ],
+       "dapAn": 0,
+       "giaiThich": "Đoạn 2: \"A theory that forbids nothing… tells us nothing\" — \"compatible with every possible observation\" = \"forbids nothing\"; \"gives us no information\" = \"tells us nothing\" ⇒ A."
+      },
+      {
+       "id": "R38",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA prediction that turns out to be false",
+       "luaChon": [
+        "A. gives us no information about the world.",
+        "B. would be unable to make any progress.",
+        "C. is normally abandoned by its supporters at once.",
+        "D. does not reveal which of the ideas behind it is mistaken.",
+        "E. can be recognised by one essential feature.",
+        "F. may nevertheless become successful again."
+       ],
+       "dapAn": 3,
+       "giaiThich": "Đoạn 5: \"when the prediction fails, the failure announces that something is wrong without saying what\" ⇒ không chỉ ra giả định nào sai ⇒ D. Bẫy C (\"bị bỏ ngay\"): chính là điều lịch sử cho thấy KHÔNG xảy ra."
+      },
+      {
+       "id": "R39",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA field in which basic principles were constantly questioned",
+       "luaChon": [
+        "A. gives us no information about the world.",
+        "B. would be unable to make any progress.",
+        "C. is normally abandoned by its supporters at once.",
+        "D. does not reveal which of the ideas behind it is mistaken.",
+        "E. can be recognised by one essential feature.",
+        "F. may nevertheless become successful again."
+       ],
+       "dapAn": 1,
+       "giaiThich": "Đoạn 5 (Kuhn): \"a discipline whose members were for ever challenging its foundations would never get anywhere\" ⇒ không tiến được ⇒ B. \"field\" = \"discipline\"; \"basic principles\" = \"foundations\"; \"constantly questioned\" = \"for ever challenging\"."
+      },
+      {
+       "id": "R40",
+       "kieu": "chon",
+       "de": "Complete each sentence with the correct ending, A–F, below.\nA research programme that is currently in decline",
+       "luaChon": [
+        "A. gives us no information about the world.",
+        "B. would be unable to make any progress.",
+        "C. is normally abandoned by its supporters at once.",
+        "D. does not reveal which of the ideas behind it is mistaken.",
+        "E. can be recognised by one essential feature.",
+        "F. may nevertheless become successful again."
+       ],
+       "dapAn": 5,
+       "giaiThich": "Đoạn 6: \"Lakatos himself conceded that a degenerating programme might one day recover\" ⇒ chương trình đang suy thoái vẫn có thể thành công trở lại ⇒ F. \"in decline\" = \"degenerating\". Bẫy E (\"một đặc điểm cốt lõi\"): là điều Laudan PHỦ NHẬN ở đoạn 7."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

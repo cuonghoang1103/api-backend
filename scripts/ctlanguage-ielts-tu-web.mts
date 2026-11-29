@@ -3,31 +3,31 @@
  * theo đúng khuôn thi thử (`content/ctlanguage/de-thi/_KHUON.md`) — KHÔNG chép tay: chạy lại script là có bản mới.
  *
  *   npx tsx scripts/ctlanguage-ielts-tu-web.mts          # ghi đè ielts-de-*.json, ielts-viet-de-*.json, de-thi-noi/ielts-noi-de-*.json
+ *   npx tsx scripts/ctlanguage-ielts-tu-web.mts --kiem   # KHÔNG ghi: bản trong content/ lệch nguồn web ⇒ thoát 1
+ *
+ * 29/11/2026: danh sách bộ đề lấy THẲNG từ `BO_DE` của web (`thi-may/de/index.ts`) — trước đó chép tay 5 bộ nên app
+ * chỉ có 5/13 đề. Bộ đề mới thêm trên web tự lên app ở lần dựng ảnh backend kế tiếp (Dockerfile.backend chạy script này
+ * trước `npm run build`, xem docs/ctl-parity.md). Bộ thiếu kỹ năng nào thì bỏ đề app của kỹ năng đó.
  *
  * Mỗi bộ web (Listening + Reading + Writing + Speaking) ⇒ 3 đề app:
  *   · `ielts-de-N`       (cap IELTS)      Listening 40 câu (4 part, mỗi part MỘT bài nghe liền) + Reading 40 câu (3 passage)
  *   · `ielts-viet-de-N`  (cap IELTS-VIET) Writing Task 1 + Task 2 (`kieu: viet`, AI chấm qua /ielts/thi-may/cham-viet)
  *   · `de-thi-noi/ielts-noi-de-N` (cap IELTS-NOI) kịch bản giám khảo Part 1–2–3 (`services/ctlanguage/thiNoi.ts`)
+ * Số N là MÃ ỔN ĐỊNH (lịch sử thi `ctl_luot_thi.de_id` trỏ vào nó) — xem `soApp`. Tên hiển thị + thứ tự (`thuTu`) theo web.
  * Đổi dạng câu: ô điền ⇒ `dien`; mcq / T-F-NG / nối / tiêu đề / bản đồ ⇒ `chon` (hộp chữ cái thành danh sách lựa chọn);
  * "Choose TWO" ⇒ hai câu `chon` (chữ cái đứng trước / đứng sau theo bảng chữ cái). Hình (bản đồ, sơ đồ) giữ nguyên khuôn `hinh`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { kiemDe, type BangBand, type CauThi, type DeThi, type NhomCau, type PhanThi } from '../src/services/ctlanguage/thiThuan.js';
+import { kiemDe, soDeIeltsApp as soApp, type BangBand, type CauThi, type DeThi, type NhomCau, type PhanThi } from '../src/services/ctlanguage/thiThuan.js';
 import { kiemDeNoi, deNoiIelts, type NguonNoiIelts } from '../src/services/ctlanguage/thiNoiThuan.js';
 
 const GOC = path.join(process.cwd(), 'frontend/src/app/language/[code]/ielts/thi-may/de');
 const RA = path.join(process.cwd(), 'content/ctlanguage/de-thi');
 const RA_NOI = path.join(process.cwd(), 'content/ctlanguage/de-thi-noi');
+const KIEM = process.argv.includes('--kiem');
 
-/** Bộ đề web ⇒ số đề trên app (xếp theo độ khó tăng dần; Đề 0 web là test đầu vào bậc thang ⇒ đề 4). */
-const BO = [
-  { so: 1, nghe: 'nghe-de1', doc: 'doc-de1', viet: 'viet-de1', noi: 'noi-de1', muc: 'band 3.5–4.5' },
-  { so: 2, nghe: 'nghe-de2', doc: 'doc-de2', viet: 'viet-de2', noi: 'noi-de2', muc: 'band 4.5' },
-  { so: 3, nghe: 'nghe-de3', doc: 'doc-de3', viet: 'viet-de3', noi: 'noi-de3', muc: 'band 5.0' },
-  { so: 4, nghe: 'nghe-00', doc: 'doc-00', viet: 'viet-00', noi: 'noi-00', muc: 'bậc thang band 4.0–8.0' },
-  { so: 5, nghe: 'nghe-01', doc: 'doc-01', viet: 'viet-01', noi: 'noi-06', muc: 'band 6.0–7.5' },
-];
+type BoWeb = { id: string; so: number; ten: string; capDo: string; nghe?: string; doc?: string; viet?: string; noi?: string };
 
 const BAND_NGHE: BangBand = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [0, 2]];
 const BAND_DOC: BangBand = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [0, 2]];
@@ -204,24 +204,62 @@ function deViet(so: number, muc: string, d: Bat): DeThi {
   };
 }
 
-fs.mkdirSync(RA_NOI, { recursive: true });
+const { BO_DE } = (await import(path.join(GOC, 'index.ts'))) as { BO_DE: BoWeb[] };
+const daCo = new Map<number, string>();
+for (const b of BO_DE) {
+  const so = soApp(b);
+  if (daCo.has(so)) throw new Error(`soApp trùng: ${b.id} và ${daCo.get(so)} cùng ra ielts-de-${so}`);
+  daCo.set(so, b.id);
+}
+
 let loi = 0;
-const ghi = (tep: string, v: unknown) => fs.writeFileSync(tep, `${JSON.stringify(v, null, 1)}\n`);
-for (const b of BO) {
-  const [nghe, doc, viet, noi] = await Promise.all([nap(b.nghe), nap(b.doc), nap(b.viet), nap(b.noi)]);
-  const de: DeThi = {
-    id: `ielts-de-${b.so}`, nn: 'en', kyThi: 'IELTS', cap: 'IELTS', ten: `IELTS Academic · Đề ${b.so}`,
-    moTa: `Listening + Reading đủ 80 câu, ${b.muc}. Nghe: ${String(nghe.moTa).split(' · ').slice(0, 2).join(' · ')}… Đọc: ${String(doc.moTa).split(' · ')[0]}…`.slice(0, 300),
-    diemDat: 46, xepHang: true, phan: [phanNghe(nghe), phanDoc(doc)],
-  };
-  const v = deViet(b.so, b.muc, viet);
-  const n = deNoiIelts(b.so, b.muc, noi as NguonNoiIelts, b.noi);
-  for (const [ten, l] of [[de.id, kiemDe(de)], [v.id, kiemDe(v)], [n.id, kiemDeNoi(n)]] as const) {
-    if (l.length) { loi++; console.error(`✗ ${ten}:`); for (const x of l.slice(0, 20)) console.error(`    ${x}`); }
+const raTep = new Map<string, string>();
+const ghi = (tep: string, v: unknown) => raTep.set(tep, `${JSON.stringify(v, null, 1)}\n`);
+const tenBo = (b: BoWeb) => b.ten;
+for (const b of BO_DE) {
+  const so = soApp(b);
+  const muc = b.capDo.replace(/^Band/, 'band');
+  const [nghe, doc, viet, noi] = await Promise.all([b.nghe, b.doc, b.viet, b.noi].map((id) => (id && fs.existsSync(path.join(GOC, `${id}.ts`)) ? nap(id) : null)));
+  const ra: string[] = [];
+  if (nghe && doc) {
+    const de: DeThi = {
+      id: `ielts-de-${so}`, nn: 'en', kyThi: 'IELTS', cap: 'IELTS', ten: `IELTS Academic · ${tenBo(b)}`, thuTu: b.so,
+      moTa: `Listening + Reading đủ 80 câu, ${muc}. Nghe: ${String(nghe.moTa).split(' · ').slice(0, 2).join(' · ')}… Đọc: ${String(doc.moTa).split(' · ')[0]}…`.slice(0, 300),
+      diemDat: 46, xepHang: true, phan: [phanNghe(nghe), phanDoc(doc)],
+    };
+    const l = kiemDe(de);
+    if (l.length) { loi++; console.error(`✗ ${de.id}:`); for (const x of l.slice(0, 20)) console.error(`    ${x}`); }
+    ghi(path.join(RA, `${de.id}.json`), de);
+    ra.push(`${de.id} (${de.phan.map((p) => `${p.ten} ${p.nhom.reduce((a, g) => a + g.cau.length, 0)}`).join(' · ')})`);
   }
-  ghi(path.join(RA, `${de.id}.json`), de);
-  ghi(path.join(RA, `${v.id}.json`), v);
-  ghi(path.join(RA_NOI, `${n.id}.json`), n);
-  console.log(`✓ ${de.id} (${de.phan.map((p) => `${p.ten} ${p.nhom.reduce((a, g) => a + g.cau.length, 0)}`).join(' · ')}) · ${v.id} · ${n.id} (${n.buoc.length} bước)`);
+  if (viet) {
+    const v = { ...deViet(so, muc, viet), ten: `IELTS Writing · ${tenBo(b)}`, thuTu: b.so };
+    const l = kiemDe(v);
+    if (l.length) { loi++; console.error(`✗ ${v.id}:`); for (const x of l.slice(0, 20)) console.error(`    ${x}`); }
+    ghi(path.join(RA, `${v.id}.json`), v);
+    ra.push(v.id);
+  }
+  if (noi && b.noi) {
+    const n = { ...deNoiIelts(so, muc, noi as NguonNoiIelts, b.noi), ten: `IELTS Speaking · ${tenBo(b)}`, thuTu: b.so };
+    const l = kiemDeNoi(n);
+    if (l.length) { loi++; console.error(`✗ ${n.id}:`); for (const x of l.slice(0, 20)) console.error(`    ${x}`); }
+    ghi(path.join(RA_NOI, `${n.id}.json`), n);
+    ra.push(`${n.id} (${n.buoc.length} bước)`);
+  }
+  console.log(`${ra.length ? '✓' : '·'} ${b.id} (${tenBo(b)}) ⇒ ${ra.length ? ra.join(' · ') : 'chưa đủ kỹ năng — bỏ qua'}`);
 }
 if (loi) process.exit(1);
+
+if (KIEM) {
+  const lech = [...raTep].filter(([tep, nd]) => !fs.existsSync(tep) || fs.readFileSync(tep, 'utf8') !== nd).map(([tep]) => path.relative(process.cwd(), tep));
+  if (lech.length) {
+    console.error(`✗ ${lech.length} tệp đề IELTS của app lệch nguồn web — chạy: npx tsx scripts/ctlanguage-ielts-tu-web.mts\n  ${lech.join('\n  ')}`);
+    process.exit(1);
+  }
+  console.log(`✓ ${raTep.size} tệp đề IELTS của app khớp nguồn web`);
+} else {
+  fs.mkdirSync(RA, { recursive: true });
+  fs.mkdirSync(RA_NOI, { recursive: true });
+  for (const [tep, nd] of raTep) fs.writeFileSync(tep, nd);
+  console.log(`✓ ghi ${raTep.size} tệp (${BO_DE.length} bộ đề web)`);
+}

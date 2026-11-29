@@ -5,6 +5,18 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/11/2026 — CT Language — kho từ gắn sai cấp hàng loạt (ZH/JA), câu ví dụ JA không có cách đọc
+- **Triệu chứng:** `scripts/ctlanguage-do-phu.mts` đo lệch cấp ≥ 2 bậc so với danh sách chuẩn: ZH 1.007 mục (vd 虾 HSK2 trong khi chuẩn là 7–9, 菜单 HSK1 trong khi chuẩn HSK2), JA kho chủ đề 695 mục, cộng 886 mục N5 "ảo" nằm ngoài danh sách (柳, 蜘蛛, 授業料 đều gắn N5). Cả 4.135 câu ví dụ JA của kho chủ đề đều thiếu `viDuDoc`.
+- **Nguyên nhân:** cấp do LLM ước lúc sinh kho chủ đề (`scripts/ctlanguage/sinh-chu-de-tu.mts`), không đối chiếu danh sách chuẩn nào (trước 29/11 repo chưa có danh sách chuẩn). Với ZH, `capUoc` chỉ đúng 49,8%. Khuôn JA cho phép bỏ trống `viDuDoc` nên không có gì chặn.
+- **Cách sửa:** `scripts/ctlanguage-gan-cap-chuan.mts --ghi`.
+  - ZH: mọi mục khớp HSK 3.0 đều gắn đúng cấp chuẩn; thang kho chỉ tới HSK6 nên chuẩn 7–9 gắn HSK6.
+  - JA: chỉ gắn lại khi lệch ≥ 2 bậc, trừ lời chào/cụm cố định. Mục ngoài danh sách mà chứa kanji N2/N1 thì nâng cấp, có trừ phần là từ JLPT ghép lại (結婚式 ⊃ 結婚).
+  - Mục ngoài chuẩn gắn `capUoc` và được ghi vào `content/ctlanguage/chuan/gan-cap.json`.
+  - `viDuDoc` JA do Gemini sinh dưới dạng furigana `{漢字|よみ}`. Máy kiểm: bỏ furigana phải ra đúng câu gốc và cách đọc phải toàn kana. Sonnet soát mẫu 10%. Đã gắn 4.041/4.135 câu.
+  - Lúc soát mẫu lộ thêm lỗi: 94 câu ví dụ JA lẫn tiếng Trung, Hàn hoặc Nga (`很好看`, `每天`, `病了`, `银行贷款`, `여름에도`…). Gemini đã bịa cách đọc cho những câu này, nên cả 94 câu bị loại và CHƯA gắn `viDuDoc`. Danh sách cần viết lại ở `content/ctlanguage/chuan/cau-ja-can-sua.json`.
+- **Ảnh hưởng:** lộ trình "theo cấp" xếp từ khó vào bài nhập môn và ngược lại. Người học N5/HSK1 gặp 柳, 虾 ngay đầu, còn 菜单 lại nằm sai bậc. Người học không đọc được câu ví dụ có kanji chưa học.
+- **Bài học:** máy kiểm "bỏ furigana ra đúng câu gốc" không bắt được câu gốc đã hỏng sẵn; phải soát cả chính câu gốc. Cấp do LLM ước phải đo bằng danh sách chuẩn trước khi dùng để xếp lộ trình. Danh sách cộng đồng (JLPT/tanos) thì chỉ tin khi lệch lớn, và phải soát những chỗ nó xếp kỳ quặc (ありがとう ở N3).
+
 ### 29/11/2026 — CT Language — trò chơi: ảnh vẽ sẵn chữ đáp án, sổ nhớ khoá theo nguồn, giọng đọc đọc cả câu tiếng Việt (bắt được trước khi ship)
 - **Triệu chứng:**
   - Ở Tai Thính / Câu Chữ, 32 ảnh AI của Dekiru in sẵn chữ đáp án hoặc nghĩa (`ai-dk4-furui` in "古い", `ai-dk5-kinou` in "昨日 / Hôm qua"), lộ đáp án. Ảnh `ai-dk3-mainichi` còn lọt cả lời nhắc vẽ "ABSOLUTELY NO Letters…".

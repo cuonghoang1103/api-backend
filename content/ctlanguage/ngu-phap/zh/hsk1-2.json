@@ -127,6 +127,7 @@
       ],
       "luuY": [
         "Trật tự ngược tiếng Việt: \"sách của tôi\" = 我的书 (người sở hữu đứng trước). Không nói 书的我.",
+        "Với người thân hoặc tập thể của mình thường bỏ 的: 我爸爸, 我妈妈, 我们学校 (tự nhiên hơn 我的爸爸).",
         "的 đọc nhẹ: de."
       ],
       "soSanh": [
@@ -497,7 +498,7 @@
           "lc": [
             "二",
             "两",
-            "第二",
+            "两个",
             "二十个"
           ],
           "da": 1,

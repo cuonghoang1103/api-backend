@@ -1436,3 +1436,26 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
   - `boThe()` gắn `anh` theo `ANH_TU`. Kết quả: 683/683 thẻ từ B1–10 có ảnh.
 - **Ảnh hưởng:** từ 28/11, người học Dekiru thấy ảnh vỡ ở 2 bài đầu và thẻ từ không có hình.
 - **Bài học:** ảnh phải nằm trên R2 TRƯỚC khi mã trỏ tới. Slug nào đã bị CDN nhớ 404 thì phải đổi tên, không chờ cache hết hạn. Thêm slug ảnh vào nội dung ⇒ `curl` kiểm 200.
+
+## 29/11/2026 — Cửa chất lượng video Antigravity đứng: 96 tập chờ, chỉ 1 luồng Gemini chạy
+- **Triệu chứng:** `cong-agl.log` từ 15:12 chỉ còn dòng `✗ chụp: ĐĨA < 15 GB — DỪNG`. 96 tập đã soạn nằm chờ cửa. Nhiều tập trượt bị bỏ qua tới 90 phút.
+- **Nguyên nhân:**
+  - Cache webpack của Remotion (`video-bai-giang/node_modules/.cache/webpack`) phình 6,9 GB, ổ Mac còn 13 GB.
+  - `cong-agl.sh` chỉ nhả khoá `cong-khoa-<id>` bằng `trap … EXIT`. Mọi nhánh `continue` (soát chưa xong, kiem-nhe, chụp) giữ khoá tới lúc dọn khoá cũ hơn 90 phút.
+- **Cách sửa:**
+  - Trước mỗi lần chụp, xoá thư mục cache webpack cũ hơn 20 phút.
+  - Đầu mỗi vòng lặp nhả khoá của tập trước (biến `CUR`).
+  - Mở thêm luồng soạn Gemini (aws, jp Bài 8–10, prna) vì 3/4 luồng cũ đã soạn hết khoá.
+- **Ảnh hưởng:** khoảng 30 phút không có tập nào qua cửa, hàng giọng ở máy nhà không được bổ sung.
+- **Bài học:** ổ đầy làm cửa dừng mà không báo. Mỗi lượt kiểm 4 giờ phải đếm số tập chờ cửa và số luồng soạn đang chạy, không chỉ đọc dòng cuối log.
+
+## 29/11/2026 — Dekiru B1–10: 28 lỗi kiến thức nhỏ (soát Opus trước buổi học)
+- **Triệu chứng:** không ai báo. User học Dekiru Bài 1–10 lần đầu nên không tự bắt được lỗi. Soát chủ động bằng 4 agent Opus, mỗi agent một cụm bài.
+- **Nguyên nhân:**
+  - Câu trắc nghiệm có 2 đáp án đúng (私 わたくし, 十分 じゅうぶん, どこにも, ベトナムの冬).
+  - Ví dụ không khớp quy tắc: います lại ví dụ bằng 来ます; câu hỏi bằng động từ mà đáp そうです.
+  - Câu đúng bị gạch như câu sai; 兄と妻 bị hiểu thành "vợ tôi"; tự khen 料理が上手です.
+  - Bản dịch lệch: それ dịch là "kia"; パク/ワン (nữ) bị gọi là "anh".
+- **Cách sửa:** sửa tối thiểu trong `bai2/4/5/6/8/10.ts`, `luyenCauB13/B47/B810.ts`; xuất lại `cau-nen/ja.json`.
+- **Ảnh hưởng:** người học có thể chọn sai hoặc bị chấm sai ở vài câu, và học nhầm cách xưng hô.
+- **Bài học:** nội dung ngoại ngữ do AI soạn phải qua một vòng soát độc lập theo đúng tiêu chí "2 đáp án đúng · ví dụ khớp quy tắc · dịch khớp nghĩa" TRƯỚC khi người học dùng. Mục "cần người xem" được ghi trong báo cáo soát của phiên.

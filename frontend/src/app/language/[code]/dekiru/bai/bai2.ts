@@ -139,7 +139,7 @@ const HOI_THOAI: Lesson = {
     { t: 'h', text: 'Tình huống 2 — いくらですか: Hỏi giá rồi mua' },
     {
       t: 'p',
-      text: 'Nataphon ở khu quần áo tầng 2. Cô hỏi giá cái áo phông mình đang cầm, cái quần ở xa, rồi quyết định mua.',
+      text: 'Nataphon ở khu quần áo tầng 2. Anh hỏi giá cái áo phông mình đang cầm, cái quần ở xa, rồi quyết định mua.',
     },
     {
       t: 'dialogue',
@@ -1011,7 +1011,7 @@ const NGU_PHAP: Lesson = {
         { who: '{店員|てんいん}', role: 'b', text: 'それは{牛肉|ぎゅうにく}の{料理|りょうり}です。', ro: 'Sore wa gyuuniku no ryouri desu.', vi: 'Đó là món thịt bò.' },
         { who: 'A', role: 'a', text: 'じゃ、これは{何|なん}のジュースですか。', ro: 'Ja, kore wa nan no juusu desu ka.', vi: 'Vậy đây là nước ép gì?' },
         { who: '{店員|てんいん}', role: 'b', text: 'リンゴのジュースです。', ro: 'Ringo no juusu desu.', vi: 'Nước táo ạ.' },
-        { who: 'A', role: 'a', text: 'それは{野菜|やさい}のスープですか。', ro: 'Sore wa yasai no suupu desu ka.', vi: 'Kia là súp rau à?' },
+        { who: 'A', role: 'a', text: 'それは{野菜|やさい}のスープですか。', ro: 'Sore wa yasai no suupu desu ka.', vi: 'Cái đó là súp rau à?' },
         { who: '{店員|てんいん}', role: 'b', text: 'いいえ、{野菜|やさい}のスープじゃありません。{魚|さかな}のスープです。', ro: 'Iie, yasai no suupu ja arimasen. Sakana no suupu desu.', vi: 'Không, không phải súp rau. Là súp cá.' },
       ],
     },

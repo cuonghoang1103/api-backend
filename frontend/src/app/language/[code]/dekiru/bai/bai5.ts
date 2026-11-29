@@ -636,7 +636,7 @@ const NGU_PHAP: Lesson = {
       items: [
         '**Động từ, tính từ な, danh từ**: phủ định quá khứ = phủ định hiện tại + **でした** (ません**でした**, じゃありません**でした**).',
         '**Tính từ い** tự chia: bỏ い → **かった**; phủ định くない → **くなかった**; rồi thêm です. **KHÔNG** bao giờ có ~~い**でした**~~.',
-        'じゃありません／じゃありませんでした nói trang trọng hơn là では ありません／ではありませんでした — cả hai đều đúng khi thi.',
+        'ではありません／ではありませんでした là cách nói trang trọng hơn của じゃありません／じゃありませんでした — cả hai đều đúng khi thi.',
       ],
     },
 

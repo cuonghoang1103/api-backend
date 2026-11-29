@@ -344,7 +344,7 @@ const TU_VUNG: Lesson = {
         { w: '{信号|しんごう}', pos: 'danh từ', ipa: 'shingou', vi: 'đèn giao thông, đèn tín hiệu', ex: '{2|ふた}つ{目|め}の{信号|しんごう}を{右|みぎ}に{曲|ま}がります。', exRo: 'Futatsume no shingou o migi ni magarimasu.', exVi: 'Rẽ phải ở đèn giao thông thứ hai.' },
         { w: '{橋|はし}', pos: 'danh từ', ipa: 'hashi', vi: 'cây cầu (khác はし = đũa, Bài 7 — cùng âm)', ex: 'ここから{大|おお}きい{橋|はし}が{見|み}えます。', exRo: 'Koko kara ookii hashi ga miemasu.', exVi: 'Từ đây nhìn thấy cây cầu lớn.' },
         { w: '{道|みち}', pos: 'danh từ', ipa: 'michi', vi: 'đường, con đường; đường đi (道がわかりません = không biết đường)', ex: 'この{道|みち}をまっすぐ{行|い}ってください。', exRo: 'Kono michi o massugu itte kudasai.', exVi: 'Hãy đi thẳng con đường này.' },
-        { w: '～つ{目|め}', pos: 'hậu tố', ipa: '~tsume', vi: 'thứ ~ (một つ目 = thứ nhất, 二つ目 = thứ hai, 三つ目 = thứ ba)', ex: '{3|みっ}つ{目|め}の{角|かど}を{左|ひだり}に{曲|ま}がってください。', exRo: 'Mittsume no kado o hidari ni magatte kudasai.', exVi: 'Rẽ trái ở góc phố thứ ba.' },
+        { w: '～つ{目|め}', pos: 'hậu tố', ipa: '~tsume', vi: 'thứ ~ (一つ目 = thứ nhất, 二つ目 = thứ hai, 三つ目 = thứ ba)', ex: '{3|みっ}つ{目|め}の{角|かど}を{左|ひだり}に{曲|ま}がってください。', exRo: 'Mittsume no kado o hidari ni magatte kudasai.', exVi: 'Rẽ trái ở góc phố thứ ba.' },
         { w: 'まっすぐ', pos: 'phó từ', ipa: 'massugu', vi: 'thẳng (đi thẳng)', ex: '{駅|えき}を{出|で}て、まっすぐ{行|い}ってください。', exRo: 'Eki o dete, massugu itte kudasai.', exVi: 'Ra khỏi ga rồi đi thẳng.' },
         { w: '{曲|ま}がります［{曲|ま}がる］1', pos: 'động từ nhóm 1', ipa: 'magarimasu [magaru]', vi: 'rẽ, quẹo (chỗ rẽ + を, hướng + に)', ex: '{交差点|こうさてん}を{右|みぎ}に{曲|ま}がります。', exRo: 'Kousaten o migi ni magarimasu.', exVi: 'Rẽ phải ở ngã tư.' },
         { w: '{渡|わた}ります［{渡|わた}る］1', pos: 'động từ nhóm 1', ipa: 'watarimasu [wataru]', vi: 'băng qua, sang (cầu, đường) — 橋を渡ります', ex: 'あの{橋|はし}を{渡|わた}ってください。', exRo: 'Ano hashi o watatte kudasai.', exVi: 'Hãy qua cây cầu kia.' },
@@ -1086,7 +1086,7 @@ const NGU_PHAP: Lesson = {
       t: 'note',
       title: 'Lỗi hay mắc — を chỉ nơi đi qua',
       items: [
-        '~~{橋|はし}に{渡|わた}ります~~ → **{橋|はし}を{渡|わた}ります**. ~~{交差点|こうさてん}で{曲|ま}がります~~ → **{交差点|こうさてん}を**{曲|ま}がります.',
+        '~~{橋|はし}に{渡|わた}ります~~ → **{橋|はし}を{渡|わた}ります**. Chỗ rẽ: sách dạy **{交差点|こうさてん}を**{曲|ま}がります ({交差点|こうさてん}で{曲|ま}がります người Nhật cũng nói, nhưng bài này và bài thi dùng **を**).',
         'Hai trợ từ trong một câu rẽ: **{角|かど}を** (rẽ ở đâu) **{右|みぎ}に** (rẽ về hướng nào) {曲|ま}がります.',
         'Phân biệt với nơi đến (**へ／に**): {駅|えき}**へ**{行|い}きます (đi tới ga) ↔ {駅|えき}**を**{出|で}ます (rời ga) ↔ {道|みち}**を**{歩|ある}きます (đi trên đường).',
       ],

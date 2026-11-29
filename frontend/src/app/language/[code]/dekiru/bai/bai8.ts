@@ -1394,7 +1394,7 @@ const KANJI: Lesson = {
       t: 'note',
       title: 'Cách đọc bất quy tắc cần thuộc lòng (hay ra đề)',
       items: [
-        '**{上手|じょうず}** jouzu · **{下手|へた}** heta — không đọc ~~うえて~~, ~~したて~~, ~~かしゅ~~.',
+        '**{上手|じょうず}** jouzu · **{下手|へた}** heta — không đọc ~~うえて~~, ~~したて~~.',
         '**お{父|とう}さん · お{母|かあ}さん · お{兄|にい}さん · お{姉|ねえ}さん** — chữ đứng trong từ tôn kính đọc **とう・かあ・にい・ねえ**, khác {父|ちち}・{母|はは}・{兄|あに}・{姉|あね}.',
         '**{1人|ひとり} · {2人|ふたり}** — đọc kiểu Nhật; từ 3 trở đi mới là にん ({3人|さんにん}). **{4人|よにん}** yonin.',
         '**{息子|むすこ}** musuko — 息 thường đọc いき/ソク, ở đây đọc đặc biệt むす.',
@@ -1408,7 +1408,7 @@ const KANJI: Lesson = {
       title: 'Đọc chữ Hán — chọn cách đọc đúng',
       items: [
         { q: '両親', options: ['りょうおや', 'りょうしん', 'りょしん', 'りょうじん'], correct: 1, why: '両 リョウ + 親 シン = **りょうしん** — bố mẹ.' },
-        { q: '兄弟', options: ['けいてい', 'きょうだい', 'あにおとうと', 'きょうてい'], correct: 1, why: '**きょうだい** — anh chị em (đọc đặc biệt).' },
+        { q: '兄弟', options: ['けいてい', 'きょうだい', 'あにおとうと', 'きょうてい'], correct: 1, why: '兄 キョウ + 弟 ダイ = **きょうだい** — anh chị em (không đọc けいてい).' },
         { q: 'お兄さん', options: ['おあにさん', 'おにいさん', 'おけいさん', 'おにさん'], correct: 1, why: '**おにいさん** — anh trai (người khác).' },
         { q: 'お姉さん', options: ['おあねさん', 'おねえさん', 'おねさん', 'おしさん'], correct: 1, why: '**おねえさん** — trường âm ねえ.' },
         { q: '妹', options: ['いもうと', 'おとうと', 'いもと', 'まい'], correct: 0, why: '**いもうと** — em gái. おとうと là {弟|おとうと} (em trai).' },
@@ -1798,7 +1798,7 @@ const NOI: Lesson = {
         { who: 'Giám thị', role: 'examiner', text: '{友達|ともだち}はどんな{人|ひと}ですか。', ro: 'Tomodachi wa donna hito desu ka.', vi: 'Bạn của bạn là người thế nào?' },
         { who: 'Bạn', role: 'candidate', text: '{背|せ}が{高|たか}くて、おもしろい{人|ひと}です。サッカーが{上手|じょうず}です。', ro: 'Se ga takakute, omoshiroi hito desu. Sakkaa ga jouzu desu.', vi: 'Là người cao và vui tính. Đá bóng giỏi ạ.' },
         { who: 'Giám thị', role: 'examiner', text: 'あなたは{何|なに}が{上手|じょうず}ですか。', ro: 'Anata wa nani ga jouzu desu ka.', vi: 'Bạn giỏi cái gì?' },
-        { who: 'Bạn', role: 'candidate', text: '{料理|りょうり}が{少|すこ}し{上手|じょうず}です。でも、{歌|うた}は{下手|へた}です。', ro: 'Ryouri ga sukoshi jouzu desu. Demo, uta wa heta desu.', vi: 'Em nấu ăn hơi được một chút. Nhưng hát thì dở ạ.' },
+        { who: 'Bạn', role: 'candidate', text: '{料理|りょうり}が{少|すこ}しできます。でも、{歌|うた}は{下手|へた}です。', ro: 'Ryouri ga sukoshi dekimasu. Demo, uta wa heta desu.', vi: 'Em nấu ăn được một chút. Nhưng hát thì dở ạ.' },
         { who: 'Giám thị', role: 'examiner', text: 'お{父|とう}さんは{背|せ}が{高|たか}いですか。', ro: 'Otousan wa se ga takai desu ka.', vi: 'Bố bạn có cao không?' },
         { who: 'Bạn', role: 'candidate', text: 'いいえ、{父|ちち}は{背|せ}が{高|たか}くないです。', ro: 'Iie, chichi wa se ga takakunai desu.', vi: 'Không ạ, bố em không cao.' },
         { who: 'Giám thị', role: 'examiner', text: '{日本語|にほんご}の{先生|せんせい}はどんな{人|ひと}ですか。', ro: 'Nihongo no sensei wa donna hito desu ka.', vi: 'Cô giáo tiếng Nhật của bạn là người thế nào?' },
@@ -2008,8 +2008,8 @@ const NOI: Lesson = {
           vi: 'Tuần trước là sinh nhật tôi. Bạn tôi làm bánh kem. Park tặng tôi sợi dây chuyền. Tôi nhận từ điển của đàn anh. Bà ở quê cũng gửi thiệp. Tôi rất vui.',
         },
         {
-          en: 'この{人|ひと}はわたしのあにです。おおさかにすんでいます。デパートではたらいています。あには{背|せ}がたかくて、かっこいいです。サッカーもじょうずです。らいげつ、あにの{結婚式|けっこんしき}があります。わたしはあにとつまにプレゼントをあげたいです。',
-          ro: 'Kono hito wa watashi no ani desu. Oosaka ni sunde imasu. Depaato de hataraite imasu. Ani wa se ga takakute, kakkoii desu. Sakkaa mo jouzu desu. Raigetsu, ani no kekkonshiki ga arimasu. Watashi wa ani to tsuma ni purezento o agetai desu.',
+          en: 'この{人|ひと}はわたしのあにです。おおさかにすんでいます。デパートではたらいています。あには{背|せ}がたかくて、かっこいいです。サッカーもじょうずです。らいげつ、あにの{結婚式|けっこんしき}があります。わたしはあにとあにのつまにプレゼントをあげたいです。',
+          ro: 'Kono hito wa watashi no ani desu. Oosaka ni sunde imasu. Depaato de hataraite imasu. Ani wa se ga takakute, kakkoii desu. Sakkaa mo jouzu desu. Raigetsu, ani no kekkonshiki ga arimasu. Watashi wa ani to ani no tsuma ni purezento o agetai desu.',
           vi: 'Người này là anh trai tôi. Anh sống ở Osaka, làm ở trung tâm thương mại. Anh tôi cao và đẹp trai. Đá bóng cũng giỏi. Tháng sau có đám cưới anh tôi. Tôi muốn tặng quà cho anh và vợ anh ấy.',
         },
       ],

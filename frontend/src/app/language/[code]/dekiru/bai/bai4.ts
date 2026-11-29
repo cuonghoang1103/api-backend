@@ -2233,7 +2233,7 @@ const BAI_TAP: Lesson = {
         { q: '私の町は緑＿多いです。', options: ['を', 'が', 'に', 'で'], correct: 1, why: 'N1 は N2 **が** A (đặc điểm).' },
         { q: '海＿山があります。 (biển và núi)', options: ['そして', 'と', 'が', 'も'], correct: 1, why: 'Nối hai danh từ → **と**. そして nối hai câu.' },
         { q: 'パースは小さいです＿、いいところです。', options: ['そして', 'と', 'が', 'ね'], correct: 2, why: 'Hai ý ngược chiều → **が** (nhưng).' },
-        { q: 'ベトナム＿冬、何を食べますか。 (ở Việt Nam, ăn — hành động)', options: ['に', 'で', 'の', 'が'], correct: 1, why: 'Nơi xảy ra hành động {食|た}べます → **で** (Bài 3). Khác với "có ở" → に.' },
+        { q: 'ベトナム＿冬、何を食べますか。 (ở Việt Nam, ăn — hành động)', options: ['に', 'で', 'を', 'が'], correct: 1, why: 'Nơi xảy ra hành động {食|た}べます → **で** (Bài 3). Khác với "có ở" → に.' },
         { q: 'ハノイは暑いです。ダナン＿暑いです。 (Đà Nẵng cũng nóng)', options: ['は', 'も', 'が', 'の'], correct: 1, why: '"Cũng" → **も** (Bài 1).' },
       ],
     },

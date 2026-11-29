@@ -43,6 +43,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/language', nap: () => import('@/app/language/page') },
   // TĨNH trước ĐỘNG — xem cảnh báo ở đầu tệp.
   { mau: '/language/notebook', nap: () => import('@/app/language/notebook/page') },
+  // Trang trình diễn linh vật Gấu CT (29/11/2026, chưa gắn menu) — tĩnh, đứng trước `/language/:code`.
+  { mau: '/language/linh-vat', nap: () => import('@/app/language/linh-vat/page') },
   // Trang chủ app CT Language (`/language/app/**`, 17/11/2026) — khung là server component async của Next ⇒ app không vẽ
   // được, mở trên trình duyệt. PHẢI đứng trước `/language/:code` (không thì "app" bị đọc thành mã ngôn ngữ).
   { mau: '/language/app', nap: () => import('./TrangChiTrenWeb') },

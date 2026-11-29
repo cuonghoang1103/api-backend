@@ -357,7 +357,8 @@ describe('khopTuyenWeb', () => {
     // 29/11/2026: +2 Kho đề IELTS Nói + Viết (/language/:code/ielts/kho-de + /ielts/kho-de).
     // 29/11/2026: +1 trò chơi thứ ba Gấu Đối Đáp (/language/:code/tro-choi/doi-dap).
     // 29/11/2026: +1 ⭐ Cầu Hán Việt (/language/:code/han-viet).
-    expect(thay.size).toBe(247);
+    // 29/11/2026: +1 trang trình diễn linh vật Gấu CT (/language/linh-vat).
+    expect(thay.size).toBe(248);
   });
 });
 

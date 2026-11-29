@@ -670,7 +670,7 @@ const D11_GRAMMAR: Lesson = {
       title: "Người Việt hay sai với in / on / at",
       items: [
         "~~in Monday~~ / ~~at Monday~~ → **on** Monday. ~~on 2020~~ / ~~at 2020~~ → **in** 2020. ~~on the morning~~ → **in** the morning (nhưng **on** Monday morning).",
-        "~~in the night~~ → **at night**. ~~in the weekend~~ → **at** the weekend (Anh-Anh) / **on** the weekend (Anh-Mỹ).",
+        "Nói \"vào ban đêm\" chung chung: ~~in the night~~ → **at night** (I study **at night**). Riêng **in the night** = \"trong đêm (một đêm cụ thể)\" vẫn đúng: I woke up **in the night**. ~~in the weekend~~ → **at** the weekend (Anh-Anh) / **on** the weekend (Anh-Mỹ).",
         "Thừa giới từ trước last / next / this / every: ~~in last year~~ → **last year** · ~~on every Sunday~~ → **every Sunday**.",
         "~~in the end of 2020~~ → **at the end of** 2020. **In the end** (không có of) nghĩa khác: **cuối cùng thì** (sau nhiều chuyện).",
         "~~arrive to Hanoi~~ → arrive **in** Hanoi (thành phố, nước) / arrive **at** the airport (một điểm). ~~in home~~ → **at home**.",
@@ -1451,7 +1451,7 @@ const D11_HOMEWORK: Lesson = {
       items: [
         { q: "(1) I ___ a lot of mistakes in my first essay.", options: ["did", "took", "made"], correct: 2, why: "**make** a mistake → quá khứ **made**." },
         { q: "(2) My sister ___ the housework at weekends.", options: ["does", "makes", "takes"], correct: 0, why: "**do** the housework / homework." },
-        { q: "(3) There was a ___ wind during the storm.", options: ["heavy", "strong", "high"], correct: 1, why: "**strong** wind (gió mạnh). heavy đi với **rain**, high đi với **price / level**." },
+        { q: "(3) There was a ___ wind during the storm.", options: ["heavy", "strong", "big"], correct: 1, why: "**strong** wind (gió mạnh). heavy đi với **rain**; ~~big wind~~ không tự nhiên. (Bản tin thời tiết còn nói **high winds** — cũng đúng.)" },
         { q: "(4) Smartphones have a negative effect ___ children's eyesight.", options: ["to", "for", "on"], correct: 2, why: "effect / impact **on**." },
         { q: "(5) What is the best solution ___ traffic jams?", options: ["to", "of", "for"], correct: 0, why: "a solution **to** + vấn đề." },
         { q: "(6) Câu nào đúng?", options: ["She plays very well the piano.", "She very well plays the piano.", "She plays the piano very well."], correct: 2, why: "Trạng từ cách thức (very well) đứng **sau tân ngữ** (the piano)." },

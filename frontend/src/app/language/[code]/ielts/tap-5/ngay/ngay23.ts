@@ -38,7 +38,7 @@ export const NGAY_23: Lesson[] = [
         t: "recap",
         title: "Bài này học gì · đẩy tiêu chí nào",
         items: [
-          "Đẩy **GRA 7 → 8**. Bảng mô tả band 8: ==đa số câu không lỗi, chỉ thỉnh thoảng sai nhỏ==. Đếm thực tế: một bài 280 từ có từ 3 lỗi trở lên là đã tụt về 7. Đích của Tập 5: **0–1 lỗi mỗi bài**.",
+          "Đẩy **GRA 7 → 8**. Bảng mô tả band 8: ==đa số câu không lỗi, chỉ thỉnh thoảng sai nhỏ==. Bảng mô tả không đặt ngưỡng số lỗi; kinh nghiệm thực tế: bài 280 từ có từ 3–4 lỗi trở lên, nhất là lỗi lặp cùng một loại, thường khó giữ được 8. Đích của Tập 5: **0–1 lỗi mỗi bài**.",
           "Lỗi của người band 7.5 không còn là lỗi **không biết** mà là lỗi **biết nhưng sót** — bạn biết the number of đi với is, nhưng đến câu thứ 11 thì quên. Lỗi kiểu này chỉ bắt được bằng soát có hệ thống.",
           "**6 lượt giữ nguyên thứ tự** của Tập 3 Ngày 27 (lần 1) và Tập 4 Ngày 21 (lần 2): Động từ → Danh từ → Ranh giới câu → Song song + từ loại → Liên kết → Chính tả + đề. Lần 3 thêm vào mỗi lượt những lỗi tinh của band 7.5.",
           "Phòng thi không có 15 phút: bản **“3 + 2” trong 4 phút** — ba lượt chung + hai **lượt của tôi** lấy từ sổ lỗi Đề 9, Đề 10 và bài kiểm tra chặng 3.",

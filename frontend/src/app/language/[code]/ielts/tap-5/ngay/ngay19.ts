@@ -215,7 +215,7 @@ export const NGAY_19: Lesson[] = [
         t: "note",
         title: "⚠️ Sai kinh điển của người Việt ở câu giả định",
         items: [
-          "~~The doctor suggested that he takes a break.~~ → he **take** (Mỹ, trang trọng) hoặc he **should take** (Anh). ~~suggested him to take~~ luôn sai: suggest không đi với tân ngữ + to V.",
+          "The doctor suggested that he **takes** a break: tiếng Anh-Anh chấp nhận, nhưng Task 2 trang trọng nên viết he **take** (giả định) hoặc he **should take**. ~~suggested him to take~~ luôn sai: suggest không đi với tân ngữ + to V.",
           "~~It is essential that the law is enforced.~~ Không sai hẳn trong tiếng Anh-Anh thân mật, nhưng trong Task 2 band 8 hãy viết **be enforced** hoặc **should be enforced**.",
           "~~They demanded that the company doesn't raise prices.~~ → that the company **not raise** prices. Phủ định của giả định là **not + V**.",
           "~~I wish I can speak French.~~ → I wish I **could** speak French. Ước về hiện tại dùng quá khứ; ước về quá khứ dùng had V3.",

@@ -121,7 +121,7 @@ export const NGAY_17: Lesson[] = [
           "~~in the 2020~~ → **in 2020**. Thập kỷ mới có the: in the 2020s.",
           "~~the most of~~ · ~~most of people~~ → **most people** / **most of the people in the survey**.",
           "~~an advice · a research · an evidence · a progress · a feedback~~: năm danh từ này ==không bao giờ== nhận a/an, kể cả khi có tính từ (~~a good advice~~).",
-          "~~The Vietnam~~ · ~~the Hanoi~~. Chỉ tên nước có chữ chung mới có the: the United Kingdom, the Netherlands, the Philippines.",
+          "~~The Vietnam~~ · ~~the Hanoi~~. Chỉ tên nước chứa danh từ chung (the United Kingdom, the Czech Republic) hoặc ở dạng số nhiều (the Netherlands, the Philippines) mới có the.",
           "Bỏ the trước same, first, only, next, following: ~~at same time~~ → at **the** same time.",
           "~~the youth people~~ → **young people** (nói chung) hoặc **the young** (cả nhóm, trang trọng).",
         ],

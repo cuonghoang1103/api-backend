@@ -288,7 +288,7 @@ export const NGAY_4: Lesson[] = [
       },
 
       { t: "h", text: "9. 🔊 Phát âm — trọng âm của từ dài" },
-      { t: "p", text: "Từ ít gặp mà đặt sai trọng âm thì giám khảo không nhận ra từ — mất cả điểm LR lẫn P. Quy tắc nhanh: từ tận cùng **-ate** (động từ 3 âm tiết trở lên) nhấn âm thứ ba từ cuối (exAcerbate, perPEtuate, subSTANtiate); **-ity / -ety / -ive / -ous / -ion** nhấn ngay trước đuôi (proPENsity, perVAsive, TEnuous, ramifiCAtion). Ngoại lệ phải thuộc: **IMpetus**, **CAveat**, **Onus**, **SAlient**, **TANgible**, comMENsurate, diCHOtomy, panaCEa." },
+      { t: "p", text: "Từ ít gặp mà đặt sai trọng âm thì giám khảo không nhận ra từ — mất cả điểm LR lẫn P. Quy tắc nhanh: từ tận cùng **-ate** (động từ 3 âm tiết trở lên) nhấn âm thứ ba từ cuối (exAcerbate, perPEtuate, subSTANtiate); **-ity / -ety / -ive / -ion** nhấn ngay trước đuôi (proPENsity, perVAsive, ramifiCAtion). Đuôi **-ous** KHÔNG có quy tắc chắc (TEnuous, meTIculous, uBIquitous) — thuộc từng từ. Các từ phải thuộc: **IMpetus**, **CAveat**, **Onus**, **SAlient**, **TANgible**, comMENsurate, diCHOtomy, panaCEa." },
       {
         t: "phatam", id: "t5d4-phat-am", title: "Đọc to — từ dài đặt đúng trọng âm",
         note: "Gõ nhịp tay vào âm tiết mang trọng âm của từ in đậm trong đầu bạn trước khi đọc. Âm không nhấn đọc nhẹ thành /ə/ hoặc /ɪ/.",

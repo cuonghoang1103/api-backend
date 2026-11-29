@@ -538,9 +538,9 @@ export const NGAY_2: Lesson[] = [
         t: "table",
         head: ["Tiêu chí", "Band 7", "Band 8", "Chữ đổi"],
         rows: [
-          ["**TR** — trả lời đề", "đủ mọi phần; lập trường rõ suốt bài; ý chính được mở rộng và chống đỡ, nhưng **có chỗ khái quát quá** hoặc ý phụ thiếu tập trung", "trả lời **thấu đáo** mọi phần; ý **phát triển tốt**, liên quan, được mở rộng và chống đỡ", "khái quát → đào sâu"],
+          ["**TR** — trả lời đề", "đủ mọi phần; lập trường rõ suốt bài; ý chính được mở rộng và chống đỡ, nhưng **có chỗ khái quát quá** hoặc ý phụ thiếu tập trung", "trả lời **đủ và thoả đáng** mọi phần (band 9 mới là “trọn vẹn”); lập trường rõ, **phát triển tốt**; ý liên quan, được mở rộng và chống đỡ tốt", "khái quát → đào sâu"],
           ["**CC** — mạch lạc, liên kết", "tổ chức logic, tiến triển rõ; từ nối đa dạng, **có chỗ thừa / thiếu**", "xâu chuỗi ý **logic**; xử lý tốt **mọi mặt** của liên kết; chia đoạn đủ và hợp lý", "máy móc → tự nhiên"],
-          ["**LR** — từ vựng", "đủ rộng để có chút linh hoạt và chính xác; dùng từ ít gặp, có ý thức về văn phong và collocation; **thỉnh thoảng sai**", "vốn rộng, dùng trôi chảy để truyền **nghĩa chính xác**; từ ít gặp dùng **khéo**; sai **rất hiếm**", "dùng tạm → chính xác"],
+          ["**LR** — từ vựng", "đủ rộng để có chút linh hoạt và chính xác; dùng từ ít gặp, có ý thức về văn phong và collocation; **thỉnh thoảng sai**", "vốn rộng, dùng trôi chảy, linh hoạt để truyền **nghĩa chính xác**; từ ít gặp dùng **khéo**, chỉ **thỉnh thoảng** chọn từ / collocation chưa chuẩn; lỗi chính tả, cấu tạo từ **rất hiếm**", "dùng tạm → chính xác"],
           ["**GRA** — ngữ pháp", "nhiều cấu trúc phức; câu không lỗi **thường xuyên**; còn một số lỗi", "phạm vi rộng; **đa số** câu không lỗi; sai lặt vặt rất hiếm", "còn lỗi → sạch"],
         ],
         caption: "Diễn đạt lại từ bảng mô tả band công khai của IELTS Writing Task 2",
@@ -551,7 +551,7 @@ export const NGAY_2: Lesson[] = [
         items: [
           "**“Band 8 phải dài.”** Sai. Bài mẫu band 8 hôm nay 298 từ; bài band 7 là 264. Hơn nhau 34 từ — chỗ khác là ==mỗi câu làm được nhiều việc hơn==.",
           "**“Band 8 phải dùng từ hiếm.”** Sai. Mô tả viết “dùng khéo”, không viết “dùng nhiều”. Một từ hiếm đặt sai chỗ kéo LR xuống 7.",
-          "**“Band 8 không được sai lỗi nào.”** Sai. “Sai lặt vặt rất hiếm” vẫn là band 8. Nhưng lỗi thì và lỗi hoà hợp chủ – vị không được coi là lặt vặt.",
+          "**“Band 8 không được sai lỗi nào.”** Sai. “Sai lặt vặt rất hiếm” vẫn là band 8. Nhưng mô tả nói rõ lỗi phải **không có hệ thống**: sai thì hay sai hoà hợp chủ – vị lặp lại nhiều lần là lỗi hệ thống, không còn là band 8.",
         ],
       },
 
@@ -722,9 +722,9 @@ export const NGAY_2: Lesson[] = [
         rows: [
           ["nói rằng", "say · think", "**argue** (có lập luận) · **claim** (chưa chắc đúng) · **contend** (kiên quyết) · **concede** (thừa nhận ý đối phương)", "mỗi động từ mang thái độ của người viết"],
           ["điểm xấu", "disadvantage · problem", "**drawback** (điểm trừ của một lựa chọn) · **shortcoming** (chỗ kém của một hệ thống) · **flaw** (lỗi trong lập luận, thiết kế)", "chọn theo thứ bị chê"],
-          ["lớn", "big · huge", "**considerable** (đáng kể) · **substantial** (lớn về lượng) · **sweeping** (thay đổi rộng khắp)", "sweeping chỉ đi với reform, change, powers"],
+          ["lớn", "big · huge", "**considerable** (đáng kể) · **substantial** (lớn về lượng) · **sweeping** (thay đổi rộng khắp)", "sweeping hay đi với reform, change, powers, cuts (sweeping generalisation = khái quát quá đà)"],
           ["quan trọng", "important", "**crucial** (thiếu là hỏng) · **pivotal** (điểm xoay) · **central to**", ""],
-          ["không quan trọng", "not important · small", "**trivial** · **marginal** · **negligible** (nhỏ tới mức bỏ qua được)", "negligible dùng cho số lượng"],
+          ["không quan trọng", "not important · small", "**trivial** · **marginal** · **negligible** (nhỏ tới mức bỏ qua được)", "negligible hay đi với số lượng, chi phí, tác động"],
           ["người dân", "people", "**residents** (của một khu) · **citizens** (của một nước) · **the electorate** (cử tri) · **taxpayers** (khi nói tiền)", "chọn theo vai của họ trong câu"],
         ],
       },
@@ -1371,7 +1371,7 @@ export const NGAY_2: Lesson[] = [
         id: "t5d2-bt-viet",
         title: "VII. Chọn phương án đúng",
         items: [
-          { q: "Theo mô tả band, chỗ khác nhau chính giữa TR band 7 và band 8 là:", options: ["band 8 dài hơn 50 từ", "band 7 có chỗ khái quát quá; band 8 ý phát triển tốt, thấu đáo", "band 8 có nhiều ý hơn", "band 8 có số liệu"], correct: 1, why: "Chữ đổi: khái quát → đào sâu. Số ý thường ÍT hơn." },
+          { q: "Theo mô tả band, chỗ khác nhau chính giữa TR band 7 và band 8 là:", options: ["band 8 dài hơn 50 từ", "band 7 có chỗ khái quát quá; band 8 ý phát triển tốt, mở rộng và chống đỡ tốt", "band 8 có nhiều ý hơn", "band 8 có số liệu"], correct: 1, why: "Chữ đổi: khái quát → đào sâu. Số ý thường ÍT hơn." },
           { q: "Câu nào là mắt xích ② (cơ chế — vì sao)?", options: ["Residents should have more say.", "A budget that ignores local knowledge will tend to fund what is visible from the town hall rather than what is needed.", "For example, parks.", "In conclusion, I agree."], correct: 1, why: "Giải thích vì sao thiếu hiểu biết địa phương dẫn tới chi sai." },
           { q: "Câu nào nối bằng quy chiếu thay cho từ nối đầu câu?", options: ["Moreover, it costs money.", "Secondly, there is turnout.", "Such items rarely win a show of hands.", "Furthermore, people are busy."], correct: 2, why: "Such items chỉ lại danh sách ở câu trước." },
           { q: "“Opponents ___ that the scheme is cheap, but offer no evidence.” Từ đúng sắc thái:", options: ["concede", "claim", "prove", "admit"], correct: 1, why: "claim = khẳng định chưa có chứng cứ." },

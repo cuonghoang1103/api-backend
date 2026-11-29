@@ -708,7 +708,7 @@ const D12_SPEAKING: Lesson = {
       items: [
         "~~According to me,…~~ → **In my opinion, / In my view, / Personally,** — according to dùng cho **người / nguồn khác** (according to my teacher).",
         "~~In my opinion, I think…~~ (lặp ý) → chọn **một**. Cũng tránh ~~I think that in my opinion~~.",
-        "~~I think it's not a good idea.~~ → **I don't think it's a good idea.** Tiếng Anh tự nhiên phủ định ở **think**, không ở vế sau.",
+        "I think it's not a good idea. (không sai ngữ pháp nhưng kém tự nhiên) → **I don't think it's a good idea.** Người bản xứ thường phủ định ở **think**, không ở vế sau.",
         "Trả lời cụt ~~Yes.~~ / ~~I don't know.~~ — giám khảo chấm **khả năng nói**, không chấm ý đúng sai. Không biết thì vẫn nói: “I've never really thought about it, but **I'd guess**…”",
         "~~For example like…~~ (thừa) → **For example,** hoặc **like** — một trong hai.",
         "~~I agree with this.~~ khi giám khảo **chưa nêu** ý kiến nào — chỉ dùng agree / disagree khi câu hỏi có một ý kiến sẵn (Some people say… Do you agree?).",

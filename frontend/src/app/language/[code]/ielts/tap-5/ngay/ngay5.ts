@@ -289,7 +289,7 @@ export const NGAY_5: Lesson[] = [
           "~~The reason is because wages are low.~~ → The reason is **that** wages are low.",
           "~~Nobody knows why did the project fail.~~ → Nobody knows why the project **failed**. (trật tự câu kể)",
           "~~Despite that funding has doubled…~~ → **Despite the fact that** funding has doubled… / **Although** funding has doubled…",
-          "~~What the residents want are more buses.~~ → What the residents want **is** more buses. (What-clause làm chủ ngữ → số ít)",
+          "~~What the residents want are more buses.~~ → What the residents want **is** more buses. (What-clause làm chủ ngữ → số ít là chuẩn an toàn; “are” trước bổ ngữ số nhiều có gặp trong văn nói, nhưng trong bài thi dùng **is**)",
         ],
       },
       { t: "rule", formula: "S + V + that / whether / wh- + S + V   ·   What + S + V + is …   ·   the fact that + S + V   ·   It is + adj + that …", vi: "Mệnh đề danh ngữ luôn theo trật tự câu kể; làm chủ ngữ thì động từ chính số ít; đồng vị thì mệnh đề sau that phải đủ thành phần." },
@@ -452,7 +452,7 @@ export const NGAY_5: Lesson[] = [
         items: [
           { q: "The reason for the delay [is because] the funding was approved late.", answers: ["is that"], hint: "The reason is that…" },
           { q: "Having interviewed forty residents, [the results showed] strong opposition to the plan.", answers: ["the researchers found", "the team found", "the researchers recorded", "the researchers discovered"], hint: "Ai phỏng vấn? — người nghiên cứu, không phải results." },
-          { q: "What matters most to voters [are] jobs and housing.", answers: ["is"], hint: "What-clause làm chủ ngữ → số ít." },
+          { q: "What matters most to voters [are] jobs and housing.", answers: ["is"], hint: "What-clause làm chủ ngữ → số ít (chuẩn an toàn trong bài viết, kể cả khi bổ ngữ số nhiều)." },
           { q: "The firm recruited fifty graduates, [most of them] left within a year.", answers: ["most of whom"], hint: "Hai mệnh đề nối bằng dấu phẩy → cần đại từ quan hệ." },
           { q: "[Despite that] the law was changed in 2015, little has improved.", answers: ["Despite the fact that", "Although", "Even though", "Though"], hint: "despite + N / the fact that; hoặc although + mệnh đề." },
           { q: "The number of households that own two or more cars [have doubled] since 2000.", answers: ["has doubled"], hint: "Danh từ chính: The number → số ít." },

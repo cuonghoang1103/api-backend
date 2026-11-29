@@ -597,7 +597,7 @@ export const NGAY_22: Lesson[] = [
         t: "note", title: "⚠️ Lỗi người Việt nghe thấy nhiều nhất ở Part 1 Đề 10",
         items: [
           "~~I would never choose the yellow colour.~~ → I'd never wear yellow. Màu sắc không cần the… colour; dùng thẳng tên màu.",
-          "~~Colours make my mood become happy.~~ → Bright colours tend to lift my mood. (make + O + V nguyên, không become; lift / brighten someone's mood là collocation đúng.)",
+          "~~Colours make my mood become happy.~~ → Bright colours tend to lift my mood. (make + O + adj là đủ — make me happy, không cần “become”, và mood không “happy” được; lift / brighten someone's mood là collocation đúng.)",
           "~~In my country, red is lucky colour.~~ → Red's considered lucky here. Thiếu mạo từ, và Part 1 nên dùng here / where I'm from thay vì “in my country” lặp lại.",
           "~~When I was child…~~ → When I was a child / As a kid… — thiếu mạo từ a là lỗi GRA cơ bản giám khảo nghe ngay.",
         ],

@@ -904,7 +904,7 @@ const D10_SPEAKING: Lesson = {
       items: [
         "Đặt trạng từ **sau động từ thường** theo kiểu tiếng Việt “tôi đi thường xuyên”: ~~I go usually to school by bus.~~ → **I usually go to school by bus.**",
         "Đặt **trước be**: ~~I usually am busy.~~ → **I am usually busy.**",
-        "~~one time a week~~, ~~two times a week~~ → **once** a week, **twice** a week. Từ ba trở lên mới dùng **times**: three times a week.",
+        "~~one time a week~~ → **once** a week; two times a week (văn nói Mỹ vẫn gặp, nhưng kém tự nhiên) → **twice** a week. Từ ba trở lên mới dùng **times**: three times a week.",
         "~~I always never~~, ~~I don't never~~ (phủ định hai lần) → **I never…** hoặc **I don't ever…**",
         "**sometimes** (thỉnh thoảng) ≠ **sometime** (một lúc nào đó): Let's meet **sometime** next week.",
         "Dùng tiếp diễn cho thói quen: ~~I am usually going to bed at 11.~~ → **I usually go to bed at 11.**",

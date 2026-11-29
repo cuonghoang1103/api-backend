@@ -207,7 +207,7 @@ export const NGAY_8: Lesson[] = [
       {
         t: "note", title: "⚠️ Người Việt hay sai với nhóm từ Ageing",
         items: [
-          "~~the olds~~ / ~~old people~~ trong bài viết → **older people** · **the elderly** · **older adults**. “the old” đọc lên thiếu tôn trọng.",
+          "~~the olds~~ (sai: tính từ không thêm -s) → **older people** · **the elderly** · **older adults**. **old people** / **the old** không sai ngữ pháp nhưng đọc lên khá sỗ — bài học thuật nên dùng ba cách trên.",
           "**fertility rate** ≠ **birth rate**; **life expectancy** ≠ **healthy life expectancy**. Dùng đúng cặp là dấu hiệu band 8.",
           "~~suffer dementia~~ → **have / live with / develop** dementia. ~~send parents to nursing house~~ → place a parent **in a care home**.",
           "**retire** là nội động từ: ~~He was retired at 60~~ → He **retired** at 60. (be retired = đang là người đã nghỉ hưu.)",

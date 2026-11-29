@@ -1,0 +1,2231 @@
+{
+ "ma": "chuan-hsk12-5",
+ "nn": "zh",
+ "ten": "Bù HSK2 · từ chuẩn HSK 3.0 còn thiếu · 3",
+ "moTa": "Từ HSK2 theo chuẩn HSK 3.0 mà các chủ đề chưa dạy (办法, 必须, 变成, 不但, 差不多…) — kèm câu ví dụ, pinyin cả câu và lỗi người Việt hay mắc.",
+ "nhom": "hsk",
+ "cap": "HSK2",
+ "tu": [
+  {
+   "chu": "套",
+   "doc": "tào",
+   "loai": "mw",
+   "nghia": "bộ (quần áo, sách, đồ dùng); căn (nhà, căn hộ)",
+   "cap": "HSK2",
+   "viDu": "妹妹昨天买了一套新衣服。",
+   "viDuDoc": "Mèimei zuótiān mǎi le yī tào xīn yīfu.",
+   "viDuNghia": "Hôm qua em gái tôi mua một bộ quần áo mới.",
+   "cumTu": [
+    "一套衣服",
+    "一套房子",
+    "一套书",
+    "一套桌椅"
+   ],
+   "ghiChu": "Người Việt hay quên 套 còn là lượng từ của nhà ở (一套房子 một căn nhà/căn hộ); với áo quần lẻ từng chiếc dùng 件, cả bộ mới dùng 套."
+  },
+  {
+   "chu": "特别",
+   "doc": "tèbié",
+   "loai": "adv",
+   "nghia": "rất, vô cùng (phó từ); đặc biệt, khác thường (tính từ)",
+   "cap": "HSK2",
+   "viDu": "这个电影特别有意思。",
+   "viDuDoc": "Zhège diànyǐng tèbié yǒuyìsi.",
+   "viDuNghia": "Bộ phim này cực kỳ thú vị.",
+   "cumTu": [
+    "特别好",
+    "特别喜欢",
+    "特别好吃",
+    "很特别"
+   ],
+   "ghiChu": "Trong văn nói rất hay dùng làm phó từ chỉ mức độ (mạnh hơn 很, đặt trước tính từ hoặc động từ tâm lý); ngoài ra còn dùng như tính từ với nghĩa 'đặc biệt'."
+  },
+  {
+   "chu": "特点",
+   "doc": "tèdiǎn",
+   "loai": "n",
+   "nghia": "đặc điểm, nét đặc trưng",
+   "cap": "HSK2",
+   "viDu": "这个地方的菜很有特点。",
+   "viDuDoc": "Zhège dìfang de cài hěn yǒu tèdiǎn.",
+   "viDuNghia": "Món ăn ở vùng này rất có nét đặc trưng.",
+   "cumTu": [
+    "有特点",
+    "主要特点",
+    "共同特点",
+    "地方特点"
+   ],
+   "ghiChu": "Tương ứng từ Hán Việt 'đặc điểm'; khi muốn khen cái gì có nét riêng hay dùng cụm 很有特点 chứ không dùng 很特点."
+  },
+  {
+   "chu": "提",
+   "doc": "tí",
+   "loai": "v",
+   "nghia": "xách, nhấc lên; nhắc đến, nêu ra",
+   "cap": "HSK2",
+   "viDu": "她手里提着两个大包。",
+   "viDuDoc": "Tā shǒulǐ tí zhe liǎng gè dà bāo.",
+   "viDuNghia": "Tay cô ấy đang xách hai cái túi lớn.",
+   "cumTu": [
+    "提包",
+    "提问题",
+    "提意见",
+    "别提了"
+   ],
+   "ghiChu": "Đọc là tí (không đọc dī ở cấp HSK2); chỉ hành động xách đồ buông thõng bằng tay, khác với 拿 (cầm nói chung) hay 抱 (ôm)."
+  },
+  {
+   "chu": "提出",
+   "doc": "tíchū",
+   "loai": "v",
+   "nghia": "đưa ra, nêu ra, đề xuất",
+   "cap": "HSK2",
+   "viDu": "课上她提出了一个好问题。",
+   "viDuDoc": "Kèshàng tā tíchū le yī gè hǎo wèntí.",
+   "viDuNghia": "Trên lớp cô ấy đã nêu ra một câu hỏi hay.",
+   "cumTu": [
+    "提出问题",
+    "提出意见",
+    "提出要求",
+    "提出建议"
+   ],
+   "ghiChu": "Thường đi với tân ngữ trừu tượng như 问题 (câu hỏi), 意见 (ý kiến), 要求 (yêu cầu), không dùng cho hành động lấy đồ vật ra ngoài."
+  },
+  {
+   "chu": "提到",
+   "doc": "tídào",
+   "loai": "v",
+   "nghia": "nhắc đến, đề cập đến",
+   "cap": "HSK2",
+   "viDu": "老师今天提到了这件事。",
+   "viDuDoc": "Lǎoshī jīntiān tídào le zhè jiàn shì.",
+   "viDuNghia": "Hôm nay thầy giáo đã nhắc đến chuyện này.",
+   "cumTu": [
+    "提到过",
+    "提到他",
+    "提到这件事",
+    "上面提到"
+   ],
+   "ghiChu": "Khác với 提出 (chủ động đưa ra đề xuất hoặc câu hỏi), 提到 chỉ việc nói qua hoặc nhắc tới ai đó, việc gì đó trong cuộc trò chuyện."
+  },
+  {
+   "chu": "提高",
+   "doc": "tígāo",
+   "loai": "v",
+   "nghia": "nâng cao, cải thiện, tăng lên",
+   "cap": "HSK2",
+   "viDu": "她的汉语提高得很快。",
+   "viDuDoc": "Tā de Hànyǔ tígāo de hěn kuài.",
+   "viDuNghia": "Tiếng Trung của cô ấy tiến bộ rất nhanh.",
+   "cumTu": [
+    "提高水平",
+    "提高成绩",
+    "提高速度",
+    "有所提高"
+   ],
+   "ghiChu": "Chỉ dùng cho trình độ, chất lượng, năng lực hay giá cả tăng lên; không dùng cho chiều cao cơ thể (cao lên phải dùng 长高)."
+  },
+  {
+   "chu": "题",
+   "doc": "tí",
+   "loai": "n",
+   "nghia": "câu hỏi (bài thi, bài tập), đề bài",
+   "cap": "HSK2",
+   "viDu": "今天考试的题都不难。",
+   "viDuDoc": "Jīntiān kǎoshì de tí dōu bù nán.",
+   "viDuNghia": "Các câu hỏi trong bài thi hôm nay đều không khó.",
+   "cumTu": [
+    "做题",
+    "考试题",
+    "一道题",
+    "做错题"
+   ],
+   "ghiChu": "Thường chỉ từng câu trong bài tập hoặc bài kiểm tra (做题 làm bài/làm đề); khi nói 'vấn đề, thắc mắc' nói chung thì dùng 问题."
+  },
+  {
+   "chu": "天上",
+   "doc": "tiānshàng",
+   "loai": "n",
+   "nghia": "trên trời, bầu trời",
+   "cap": "HSK2",
+   "viDu": "你看，天上有很多白云。",
+   "viDuDoc": "Nǐ kàn, tiānshàng yǒu hěn duō báiyún.",
+   "viDuNghia": "Bạn nhìn kìa, trên trời có rất nhiều mây trắng.",
+   "cumTu": [
+    "在天上",
+    "天上飞",
+    "天上的云",
+    "天上的星星"
+   ],
+   "ghiChu": "Là danh từ nơi chốn (ở trên trời nói 在天上); đừng đảo chữ thành 上天 vì 上天 mang nghĩa 'ông trời' hoặc 'bay lên trời'."
+  },
+  {
+   "chu": "听讲",
+   "doc": "tīngjiǎng",
+   "loai": "v",
+   "nghia": "nghe giảng",
+   "cap": "HSK2",
+   "viDu": "学生们都在教室里听讲。",
+   "viDuDoc": "Xuéshengmen dōu zài jiàoshì lǐ tīngjiǎng.",
+   "viDuNghia": "Các học sinh đều đang nghe giảng trong lớp học.",
+   "cumTu": [
+    "认真听讲",
+    "专心听讲",
+    "上课听讲",
+    "好好听讲"
+   ],
+   "ghiChu": "Chuyên dùng cho việc nghe thầy cô giảng bài hoặc nghe diễn thuyết; phân biệt với 听课 (dự giờ/học tiết học) và 听说 (nghe nói)."
+  },
+  {
+   "chu": "听说",
+   "doc": "tīngshuō",
+   "loai": "v",
+   "nghia": "nghe nói, nghe kể",
+   "cap": "HSK2",
+   "viDu": "我听说这家店的面条很好吃。",
+   "viDuDoc": "Wǒ tīngshuō zhè jiā diàn de miàntiáo hěn hǎochī.",
+   "viDuNghia": "Tôi nghe nói mì ở quán này rất ngon.",
+   "cumTu": [
+    "听说过",
+    "我听说",
+    "听朋友说",
+    "听说这里"
+   ],
+   "ghiChu": "Đứng trước cả một mệnh đề để thuật lại thông tin nghe được; khi muốn nói rõ 'nghe ai nói' thì tách ra thành 听 + người + 说 (ví dụ: 听朋友说)."
+  },
+  {
+   "chu": "挺",
+   "doc": "tǐng",
+   "loai": "adv",
+   "nghia": "khá, rất (văn nói)",
+   "cap": "HSK2",
+   "viDu": "这件衣服挺好看的，买吧！",
+   "viDuDoc": "Zhè jiàn yīfu tǐng hǎokàn de, mǎi ba!",
+   "viDuNghia": "Chiếc áo này khá đẹp đấy, mua đi!",
+   "cumTu": [
+    "挺好的",
+    "挺忙的",
+    "挺有意思",
+    "挺不错"
+   ],
+   "ghiChu": "Rất phổ biến trong văn nói thân mật, thường đi theo khung 挺 + tính từ + 的 để câu tự nhiên hơn. Chỉ không đặt 不 trước 挺 (không nói 不挺好); dạng 挺 + 不 + tính từ như 挺不错 vẫn dùng được."
+  },
+  {
+   "chu": "挺好",
+   "doc": "tǐnghǎo",
+   "loai": "phr",
+   "nghia": "khá tốt, ổn lắm",
+   "cap": "HSK2",
+   "viDu": "这里离公司很近，挺好的。",
+   "viDuDoc": "Zhèlǐ lí gōngsī hěn jìn, tǐnghǎo de.",
+   "viDuNghia": "Ở đây rất gần công ty, khá là ổn.",
+   "cumTu": [
+    "挺好的",
+    "感觉挺好",
+    "味道挺好",
+    "身体挺好"
+   ],
+   "ghiChu": "Cụm khẩu ngữ hay dùng để khen nhẹ nhàng hoặc đáp lại lời hỏi thăm; thường thêm 的 thành 挺好的 cho ngữ khí mềm mại, tự nhiên."
+  },
+  {
+   "chu": "通",
+   "doc": "tōng",
+   "loai": "v",
+   "nghia": "thông, nối thông, liên lạc được",
+   "cap": "HSK2",
+   "viDu": "电话通了，快跟妈妈说话吧。",
+   "viDuDoc": "Diànhuà tōng le, kuài gēn māma shuōhuà ba.",
+   "viDuNghia": "Điện thoại nối máy rồi, mau nói chuyện với mẹ đi.",
+   "cumTu": [
+    "电话通了",
+    "打通",
+    "通车",
+    "走不通"
+   ],
+   "ghiChu": "Hay đứng sau 打 làm bổ ngữ kết quả (打通了 gọi nối máy được), hoặc chỉ đường sá, tàu xe đã thông suốt (路通了)."
+  },
+  {
+   "chu": "同样",
+   "doc": "tóngyàng",
+   "loai": "adj",
+   "nghia": "giống nhau, như nhau; cũng vậy, tương tự",
+   "cap": "HSK2",
+   "viDu": "我们两个买了同样的手机。",
+   "viDuDoc": "Wǒmen liǎng gè mǎi le tóngyàng de shǒujī.",
+   "viDuNghia": "Hai đứa chúng tôi mua cùng một mẫu điện thoại.",
+   "cumTu": [
+    "同样的问题",
+    "同样重要",
+    "同样的事",
+    "同样喜欢"
+   ],
+   "ghiChu": "Khác với 相同 (chủ yếu làm vị ngữ: A和B相同), 同样 thường làm định ngữ trước danh từ (同样的 + N) hoặc làm phó từ nghĩa là 'cũng... như thế'."
+  },
+  {
+   "chu": "推",
+   "doc": "tuī",
+   "loai": "v",
+   "nghia": "đẩy; lùi lại, hoãn",
+   "cap": "HSK2",
+   "viDu": "这扇门要往里推。",
+   "viDuDoc": "Zhè shàn mén yào wǎng lǐ tuī.",
+   "viDuNghia": "Cánh cửa này phải đẩy vào trong.",
+   "cumTu": [
+    "推门",
+    "推开",
+    "推车",
+    "往前推"
+   ],
+   "ghiChu": "Trái nghĩa với 拉 (kéo), rất hay thấy trên cửa kính; chú ý đặt cụm chỉ hướng 往… trước 推 (往里推 đẩy vào trong), không đặt sau động từ."
+  },
+  {
+   "chu": "外地",
+   "doc": "wàidì",
+   "loai": "n",
+   "nghia": "nơi khác, tỉnh ngoài, địa phương khác",
+   "cap": "HSK2",
+   "viDu": "我朋友从外地来看我了。",
+   "viDuDoc": "Wǒ péngyou cóng wàidì lái kàn wǒ le.",
+   "viDuNghia": "Bạn tôi từ tỉnh khác đến thăm tôi.",
+   "cumTu": [
+    "外地人",
+    "去外地",
+    "从外地来",
+    "外地工作"
+   ],
+   "ghiChu": "Chỉ vùng miền hay thành phố khác trong cùng một nước (trái nghĩa với 本地 người/nơi bản địa), tránh nhầm với 外国 (nước ngoài)."
+  },
+  {
+   "chu": "外卖",
+   "doc": "wàimài",
+   "loai": "n",
+   "nghia": "đồ ăn giao tận nơi, đồ ăn mang về",
+   "cap": "HSK2",
+   "viDu": "今天太累了，我们点外卖吧。",
+   "viDuDoc": "Jīntiān tài lèi le, wǒmen diǎn wàimài ba.",
+   "viDuNghia": "Hôm nay mệt quá, tụi mình đặt đồ ăn giao về đi.",
+   "cumTu": [
+    "点外卖",
+    "叫外卖",
+    "送外卖",
+    "外卖小哥"
+   ],
+   "ghiChu": "Từ thông dụng hằng ngày; khi nói 'đặt đồ ăn giao tận nơi' phải dùng động từ 点外卖 hoặc 叫外卖, không nói 买外卖."
+  },
+  {
+   "chu": "完",
+   "doc": "wán",
+   "loai": "v",
+   "nghia": "xong, hết, hoàn thành",
+   "cap": "HSK2",
+   "viDu": "我已经写完今天的作业了。",
+   "viDuDoc": "Wǒ yǐjīng xiě wán jīntiān de zuòyè le.",
+   "viDuNghia": "Tôi đã làm xong bài tập hôm nay rồi.",
+   "cumTu": [
+    "做完",
+    "吃完",
+    "看完",
+    "卖完了"
+   ],
+   "ghiChu": "Thường gắn ngay sau động từ làm bổ ngữ kết quả (V + 完) thay vì đứng một mình; phủ định luôn dùng 没 (没写完 chưa viết xong), không dùng 不."
+  },
+  {
+   "chu": "完全",
+   "doc": "wánquán",
+   "loai": "adv",
+   "nghia": "hoàn toàn, trọn vẹn",
+   "cap": "HSK2",
+   "viDu": "他的话我完全听懂了。",
+   "viDuDoc": "Tā de huà wǒ wánquán tīngdǒng le.",
+   "viDuNghia": "Những gì anh ấy nói tôi hiểu hoàn toàn rồi.",
+   "cumTu": [
+    "完全不同",
+    "完全一样",
+    "完全明白",
+    "不完全"
+   ],
+   "ghiChu": "Chú ý vị trí chữ 不: 完全不 (hoàn toàn không — phủ định toàn bộ) khác nghĩa hẳn với 不完全 (không hoàn toàn — phủ định một phần)."
+  },
+  {
+   "chu": "晚报",
+   "doc": "wǎnbào",
+   "loai": "n",
+   "nghia": "báo buổi chiều, báo tối",
+   "cap": "HSK2",
+   "viDu": "爸爸吃完晚饭喜欢看晚报。",
+   "viDuDoc": "Bàba chī wán wǎnfàn xǐhuan kàn wǎnbào.",
+   "viDuNghia": "Bố tôi ăn tối xong thích đọc báo chiều.",
+   "cumTu": [
+    "看晚报",
+    "买晚报",
+    "今天的晚报",
+    "一份晚报"
+   ],
+   "ghiChu": "Chỉ báo giấy phát hành buổi chiều hoặc tối (đối lập với 早报 báo sáng). Thường dùng 看晚报 trong khẩu ngữ; 读报 / 读晚报 cũng đúng, hơi sách vở hơn."
+  },
+  {
+   "chu": "晚餐",
+   "doc": "wǎncān",
+   "loai": "n",
+   "nghia": "bữa tối",
+   "cap": "HSK2",
+   "viDu": "今天晚上我们一起吃晚餐吧。",
+   "viDuDoc": "Jīntiān wǎnshang wǒmen yīqǐ chī wǎncān ba.",
+   "viDuNghia": "Tối nay chúng ta cùng ăn tối nhé.",
+   "cumTu": [
+    "吃晚餐",
+    "准备晚餐",
+    "丰盛的晚餐",
+    "晚餐时间"
+   ],
+   "ghiChu": "Sắc thái lịch sự và trang trọng hơn 晚饭 (văn nói hằng ngày), hay dùng trong nhà hàng, khách sạn hoặc lời mời ăn tối."
+  },
+  {
+   "chu": "晚会",
+   "doc": "wǎnhuì",
+   "loai": "n",
+   "nghia": "đêm hội, tiệc tối, buổi liên hoan tối",
+   "cap": "HSK2",
+   "viDu": "学校明天晚上有新年晚会。",
+   "viDuDoc": "Xuéxiào míngtiān wǎnshang yǒu xīnnián wǎnhuì.",
+   "viDuNghia": "Tối mai trường có đêm hội đón năm mới.",
+   "cumTu": [
+    "新年晚会",
+    "春节晚会",
+    "参加晚会",
+    "举办晚会"
+   ],
+   "ghiChu": "Chỉ buổi liên hoan, biểu diễn văn nghệ hay dạ hội buổi tối (như 新年晚会); không dùng cho cuộc họp công việc buổi tối (晚上开会)."
+  },
+  {
+   "chu": "网站",
+   "doc": "wǎngzhàn",
+   "loai": "n",
+   "nghia": "trang web, website",
+   "cap": "HSK2",
+   "viDu": "我常在这个网站上买东西。",
+   "viDuDoc": "Wǒ cháng zài zhège wǎngzhàn shàng mǎi dōngxi.",
+   "viDuNghia": "Tôi hay mua đồ trên trang web này.",
+   "cumTu": [
+    "购物网站",
+    "视频网站",
+    "上网站",
+    "打开网站"
+   ],
+   "ghiChu": "Khi nói 'làm gì trên trang web', phải đặt cụm nơi chốn 在网站上 trước động từ (在网站上买东西), tránh đặt cuối câu theo trật tự tiếng Việt."
+  },
+  {
+   "chu": "为",
+   "doc": "wèi",
+   "loai": "prep",
+   "nghia": "vì, cho (wèi); làm, là, trở thành (wéi)",
+   "cap": "HSK2",
+   "viDu": "妈妈每天早上都为我做早饭。",
+   "viDuDoc": "Māma měitiān zǎoshang dōu wèi wǒ zuò zǎofàn.",
+   "viDuNghia": "Sáng nào mẹ cũng nấu bữa sáng cho tôi.",
+   "cumTu": [
+    "为你高兴",
+    "为大家服务",
+    "为什么",
+    "成为"
+   ],
+   "ghiChu": "Từ đa âm: đọc wèi khi làm giới từ chỉ đối tượng/mục đích (cụm 为 + người đặt trước động từ, khác trật tự tiếng Việt); đọc wéi khi mang nghĩa 'làm, trở thành' (như 成为)."
+  },
+  {
+   "chu": "为什么",
+   "doc": "wèishénme",
+   "loai": "pron",
+   "nghia": "tại sao, vì sao",
+   "cap": "HSK2",
+   "viDu": "你今天为什么来得这么晚？",
+   "viDuDoc": "Nǐ jīntiān wèishénme lái de zhème wǎn?",
+   "viDuNghia": "Sao hôm nay bạn đến muộn thế?",
+   "cumTu": [
+    "为什么不",
+    "为什么呢",
+    "不知道为什么"
+   ],
+   "ghiChu": "Có thể đứng trước hoặc sau chủ ngữ (为什么你… / 你为什么…), nhưng đặt sau chủ ngữ sẽ tự nhiên hơn; câu trả lời thường mở đầu bằng 因为 (bởi vì)."
+  },
+  {
+   "chu": "闻",
+   "doc": "wén",
+   "loai": "v",
+   "nghia": "ngửi",
+   "cap": "HSK2",
+   "viDu": "你闻一下，这是什么菜？",
+   "viDuDoc": "Nǐ wén yīxià, zhè shì shénme cài?",
+   "viDuNghia": "Bạn ngửi thử xem, đây là món gì thế?",
+   "cumTu": [
+    "闻一闻",
+    "闻一下",
+    "闻起来",
+    "新闻"
+   ],
+   "ghiChu": "Trong tiếng Trung hiện đại, 闻 đứng riêng làm động từ nghĩa là 'ngửi' bằng mũi; người Việt dễ nhầm với nghĩa Hán Việt cổ 'văn' là 'nghe' (như trong 新闻 tin tức)."
+  },
+  {
+   "chu": "问路",
+   "doc": "wènlù",
+   "loai": "v",
+   "nghia": "hỏi đường",
+   "cap": "HSK2",
+   "viDu": "我们去前面的商店问路吧。",
+   "viDuDoc": "Wǒmen qù qiánmiàn de shāngdiàn wènlù ba.",
+   "viDuNghia": "Chúng ta đến cửa hàng phía trước hỏi đường đi.",
+   "cumTu": [
+    "去问路",
+    "向人问路",
+    "问个路",
+    "问一下路"
+   ],
+   "ghiChu": "Là động từ ly hợp (问 + 路) nên không mang trực tiếp tân ngữ phía sau; muốn nói 'hỏi đường anh ấy' phải dùng 向他问路 hoặc 跟他问路, không nói 问路他."
+  },
+  {
+   "chu": "午餐",
+   "doc": "wǔcān",
+   "loai": "n",
+   "nghia": "bữa trưa",
+   "cap": "HSK2",
+   "viDu": "你今天的午餐想吃什么？",
+   "viDuDoc": "Nǐ jīntiān de wǔcān xiǎng chī shénme?",
+   "viDuNghia": "Bữa trưa hôm nay bạn muốn ăn gì?",
+   "cumTu": [
+    "吃午餐",
+    "工作午餐",
+    "免费午餐",
+    "午餐时间"
+   ],
+   "ghiChu": "Sắc thái trang trọng hơn 午饭 (văn nói thân mật); thường gặp trên thực đơn, thông báo văn phòng hoặc khách sạn (như 工作午餐 bữa trưa công sở)."
+  },
+  {
+   "chu": "午睡",
+   "doc": "wǔshuì",
+   "loai": "v",
+   "nghia": "ngủ trưa; giấc ngủ trưa",
+   "cap": "HSK2",
+   "viDu": "我每天中午都要午睡半小时。",
+   "viDuDoc": "Wǒ měitiān zhōngwǔ dōu yào wǔshuì bàn xiǎoshí.",
+   "viDuNghia": "Trưa nào tôi cũng phải ngủ trưa nửa tiếng.",
+   "cumTu": [
+    "午睡一会儿",
+    "午睡时间",
+    "习惯午睡",
+    "每天午睡"
+   ],
+   "ghiChu": "Vừa dùng làm động từ vừa làm danh từ, gọn và hơi trang trọng hơn cụm khẩu ngữ phổ biến 睡午觉 (ngủ trưa)."
+  },
+  {
+   "chu": "西餐",
+   "doc": "xīcān",
+   "loai": "n",
+   "nghia": "món Âu, đồ ăn phương Tây",
+   "cap": "HSK2",
+   "viDu": "星期六我们去吃西餐怎么样？",
+   "viDuDoc": "Xīngqīliù wǒmen qù chī xīcān zěnmeyàng?",
+   "viDuNghia": "Thứ Bảy tụi mình đi ăn món Âu nhé?",
+   "cumTu": [
+    "吃西餐",
+    "西餐厅",
+    "做西餐",
+    "爱吃西餐"
+   ],
+   "ghiChu": "Đối lập với 中餐 (món Trung Hoa); nhà hàng món Âu gọi là 西餐厅 và không nói 西饭."
+  },
+  {
+   "chu": "西方",
+   "doc": "xīfāng",
+   "loai": "n",
+   "nghia": "phương Tây; phía tây",
+   "cap": "HSK2",
+   "viDu": "很多西方人都喜欢喝咖啡。",
+   "viDuDoc": "Hěn duō xīfāng rén dōu xǐhuan hē kāfēi.",
+   "viDuNghia": "Rất nhiều người phương Tây đều thích uống cà phê.",
+   "cumTu": [
+    "西方国家",
+    "西方文化",
+    "西方人",
+    "西方电影"
+   ],
+   "ghiChu": "Khi chỉ phương hướng địa lý hằng ngày thường dùng 西边 (phía tây), còn 西方 chủ yếu dùng chỉ phương Tây về văn hóa, lịch sử, quốc gia."
+  },
+  {
+   "chu": "西医",
+   "doc": "xīyī",
+   "loai": "n",
+   "nghia": "Tây y; bác sĩ Tây y",
+   "cap": "HSK2",
+   "viDu": "他生病了，想去医院看西医。",
+   "viDuDoc": "Tā shēngbìng le, xiǎng qù yīyuàn kàn xīyī.",
+   "viDuNghia": "Anh ấy bị ốm rồi, muốn đến bệnh viện khám Tây y.",
+   "cumTu": [
+    "看西医",
+    "西医医院",
+    "中西医",
+    "学西医"
+   ],
+   "ghiChu": "Đối lập với 中医 (Đông y/Trung y); có thể chỉ cả nền y học hiện đại lẫn bác sĩ Tây y (看西医 đi khám bác sĩ Tây y)."
+  },
+  {
+   "chu": "习惯",
+   "doc": "xíguàn",
+   "loai": "n",
+   "nghia": "thói quen; quen với",
+   "cap": "HSK2",
+   "viDu": "每天跑步是一个好习惯。",
+   "viDuDoc": "Měitiān pǎobù shì yī gè hǎo xíguàn.",
+   "viDuNghia": "Chạy bộ mỗi ngày là một thói quen tốt.",
+   "cumTu": [
+    "好习惯",
+    "生活习惯",
+    "习惯了",
+    "不习惯"
+   ],
+   "ghiChu": "Vừa là danh từ (好习惯 thói quen tốt) vừa là động từ (习惯了 đã quen rồi); khi làm động từ có thể nối thẳng tân ngữ không cần giới từ, như 习惯这里的天气."
+  },
+  {
+   "chu": "洗澡",
+   "doc": "xǐzǎo",
+   "loai": "v",
+   "nghia": "tắm, tắm rửa",
+   "cap": "HSK2",
+   "viDu": "外面太热了，我回家就想洗澡。",
+   "viDuDoc": "Wàimiàn tài rè le, wǒ huíjiā jiù xiǎng xǐzǎo.",
+   "viDuNghia": "Ngoài trời nóng quá, tôi về nhà là muốn tắm ngay.",
+   "cumTu": [
+    "洗个澡",
+    "洗热水澡",
+    "去洗澡",
+    "洗完澡"
+   ],
+   "ghiChu": "Là động từ ly hợp (洗 + 澡), khi thêm thời lượng hay lượng từ phải chèn vào giữa như 洗个澡 (tắm một cái), 洗了十分钟澡, không nói 洗澡十分钟."
+  },
+  {
+   "chu": "下周",
+   "doc": "xiàzhōu",
+   "loai": "n",
+   "nghia": "tuần sau, tuần tới",
+   "cap": "HSK2",
+   "viDu": "我们下周要去北京旅游。",
+   "viDuDoc": "Wǒmen xiàzhōu yào qù Běijīng lǚyóu.",
+   "viDuNghia": "Tuần sau chúng tôi sẽ đi du lịch Bắc Kinh.",
+   "cumTu": [
+    "下周一",
+    "下周末",
+    "到下周",
+    "下周见"
+   ],
+   "ghiChu": "Ngắn gọn hơn 下个星期 (rất hay dùng trong tin nhắn và công việc); nhớ đặt từ chỉ thời gian 下周 trước động từ, tránh đặt cuối câu như tiếng Việt."
+  },
+  {
+   "chu": "相同",
+   "doc": "xiāngtóng",
+   "loai": "adj",
+   "nghia": "giống nhau, tương đồng",
+   "cap": "HSK2",
+   "viDu": "这两件衣服的颜色相同。",
+   "viDuDoc": "Zhè liǎng jiàn yīfu de yánsè xiāngtóng.",
+   "viDuNghia": "Màu sắc của hai chiếc áo này giống nhau.",
+   "cumTu": [
+    "完全相同",
+    "不相同",
+    "相同的地方",
+    "意思相同"
+   ],
+   "ghiChu": "Trang trọng hơn 一样 và không đi với phó từ mức độ như 很 (không nói 很相同, chỉ nói 完全相同 hoặc 基本相同); trái nghĩa là 不同."
+  },
+  {
+   "chu": "响",
+   "doc": "xiǎng",
+   "loai": "v",
+   "nghia": "kêu, reo, vang lên; to, vang",
+   "cap": "HSK2",
+   "viDu": "你的手机响了，快看看是谁。",
+   "viDuDoc": "Nǐ de shǒujī xiǎng le, kuài kànkan shì shéi.",
+   "viDuNghia": "Điện thoại của bạn reo kìa, mau xem ai gọi đi.",
+   "cumTu": [
+    "手机响了",
+    "电话响了",
+    "响起来",
+    "声音很响"
+   ],
+   "ghiChu": "Đừng nhầm chữ 响 (kêu, reo) với 想 (nghĩ, nhớ, muốn) vì đọc giống hệt là xiǎng; 响 có bộ 口 (miệng) liên quan đến âm thanh."
+  },
+  {
+   "chu": "想到",
+   "doc": "xiǎngdào",
+   "loai": "v",
+   "nghia": "nghĩ ra, nghĩ tới; nhớ tới",
+   "cap": "HSK2",
+   "viDu": "我没想到他今天会来。",
+   "viDuDoc": "Wǒ méi xiǎngdào tā jīntiān huì lái.",
+   "viDuNghia": "Tôi không ngờ hôm nay anh ấy lại đến.",
+   "cumTu": [
+    "没想到",
+    "想到办法",
+    "想到你"
+   ],
+   "ghiChu": "Bổ ngữ kết quả 到 nhấn mạnh đã nghĩ ra hoặc lường tới; phủ định thường dùng 没想到 (không ngờ), không dùng 不想到."
+  },
+  {
+   "chu": "想法",
+   "doc": "xiǎngfǎ",
+   "loai": "n",
+   "nghia": "suy nghĩ, ý tưởng, quan điểm",
+   "cap": "HSK2",
+   "viDu": "你的这个想法非常好。",
+   "viDuDoc": "Nǐ de zhège xiǎngfǎ fēicháng hǎo.",
+   "viDuNghia": "Ý tưởng này của bạn rất hay.",
+   "cumTu": [
+    "好想法",
+    "新想法",
+    "我的想法",
+    "有想法"
+   ],
+   "ghiChu": "Là danh từ nên dùng với lượng từ 个 (一个想法), hay đi với 有 hoặc 说说; đừng nhầm với 办法 (biện pháp, cách giải quyết)."
+  },
+  {
+   "chu": "想起",
+   "doc": "xiǎngqǐ",
+   "loai": "v",
+   "nghia": "nhớ lại, chợt nhớ ra",
+   "cap": "HSK2",
+   "viDu": "看到这本书，我想起了王老师。",
+   "viDuDoc": "Kàndào zhè běn shū, wǒ xiǎngqǐ le Wáng lǎoshī.",
+   "viDuNghia": "Nhìn thấy cuốn sách này, tôi lại nhớ đến thầy Vương.",
+   "cumTu": [
+    "想起来",
+    "想起过去",
+    "想起一件事"
+   ],
+   "ghiChu": "Dùng khi chợt nhớ lại người hay chuyện đã từng biết; khác với 想到 (nghĩ ra ý mới hoặc lường tới khả năng). Văn nói hay thêm 来 thành 想起来."
+  },
+  {
+   "chu": "相机",
+   "doc": "xiàngjī",
+   "loai": "n",
+   "nghia": "máy ảnh",
+   "cap": "HSK2",
+   "viDu": "去北京旅游，我买了新相机。",
+   "viDuDoc": "Qù Běijīng lǚyóu, wǒ mǎi le xīn xiàngjī.",
+   "viDuNghia": "Đi du lịch Bắc Kinh nên tôi mua máy ảnh mới.",
+   "cumTu": [
+    "新相机",
+    "带相机",
+    "买相机",
+    "数码相机"
+   ],
+   "ghiChu": "Là cách gọi ngắn gọn của 照相机, rất phổ biến trong đời sống. Chú ý đọc thanh 4 xiàngjī, tránh đọc nhầm thành thanh 1 xiāngjī."
+  },
+  {
+   "chu": "像",
+   "doc": "xiàng",
+   "loai": "v",
+   "nghia": "giống, trông giống như; như, ví dụ như",
+   "cap": "HSK2",
+   "viDu": "妹妹的眼睛很像妈妈。",
+   "viDuDoc": "Mèimei de yǎnjing hěn xiàng māma.",
+   "viDuNghia": "Đôi mắt của em gái rất giống mẹ.",
+   "cumTu": [
+    "很像",
+    "像……一样",
+    "好像"
+   ],
+   "ghiChu": "Có thể nhận phó từ mức độ đứng trước (很像, 真像) và thường dùng trong cấu trúc 像……一样 (giống như...). Khác với 好像 (hình như, có vẻ)."
+  },
+  {
+   "chu": "小声",
+   "doc": "xiǎoshēng",
+   "loai": "adj",
+   "nghia": "nhỏ tiếng, nói khẽ, hạ giọng",
+   "cap": "HSK2",
+   "viDu": "教室里大家都在小声说话。",
+   "viDuDoc": "Jiàoshì lǐ dàjiā dōu zài xiǎoshēng shuōhuà.",
+   "viDuNghia": "Trong lớp mọi người đều đang nói chuyện nhỏ tiếng.",
+   "cumTu": [
+    "小声说话",
+    "小声问",
+    "小声一点儿"
+   ],
+   "ghiChu": "Thường đặt trực tiếp trước động từ (小声说, 小声问) làm trạng ngữ; người Việt hay dịch sát thành 说话小声 là sai trật tự từ."
+  },
+  {
+   "chu": "小时候",
+   "doc": "xiǎoshíhou",
+   "loai": "n",
+   "nghia": "hồi nhỏ, thời thơ ấu",
+   "cap": "HSK2",
+   "viDu": "我小时候很喜欢吃西瓜。",
+   "viDuDoc": "Wǒ xiǎoshíhou hěn xǐhuan chī xīguā.",
+   "viDuNghia": "Hồi nhỏ tôi rất thích ăn dưa hấu.",
+   "cumTu": [
+    "我小时候",
+    "小时候的事",
+    "小时候的照片"
+   ],
+   "ghiChu": "Danh từ chỉ thời gian nên đặt đầu câu hoặc ngay sau chủ ngữ (我小时候...), không đặt cuối câu như tiếng Việt; chữ 候 đọc thanh nhẹ."
+  },
+  {
+   "chu": "小组",
+   "doc": "xiǎozǔ",
+   "loai": "n",
+   "nghia": "nhóm nhỏ, tổ",
+   "cap": "HSK2",
+   "viDu": "我们小组有五个同学。",
+   "viDuDoc": "Wǒmen xiǎozǔ yǒu wǔ gè tóngxué.",
+   "viDuNghia": "Nhóm chúng tôi có năm bạn học.",
+   "cumTu": [
+    "学习小组",
+    "工作小组",
+    "我们小组",
+    "分小组"
+   ],
+   "ghiChu": "Dùng phổ biến trong học tập và công việc (nhóm bài tập, tổ dự án), lượng từ là 个; đừng nhầm với 班 (lớp học) hay 队 (đội thể thao)."
+  },
+  {
+   "chu": "笑话",
+   "doc": "xiàohua",
+   "loai": "n",
+   "nghia": "chuyện cười; chế giễu, cười nhạo (động từ)",
+   "cap": "HSK2",
+   "viDu": "他讲的笑话真有意思！",
+   "viDuDoc": "Tā jiǎng de xiàohua zhēn yǒuyìsi!",
+   "viDuNghia": "Chuyện cười anh ấy kể thật thú vị!",
+   "cumTu": [
+    "讲笑话",
+    "听笑话",
+    "别笑话我"
+   ],
+   "ghiChu": "Chữ 话 đọc thanh nhẹ xiàohua. Vừa là danh từ (chuyện cười, đi với 讲), vừa là động từ (chế giễu: 别笑话他), cần xem ngữ cảnh để dịch đúng."
+  },
+  {
+   "chu": "笑话儿",
+   "doc": "xiàohuar",
+   "loai": "n",
+   "nghia": "chuyện cười, mẩu chuyện vui (khẩu ngữ)",
+   "cap": "HSK2",
+   "viDu": "今天我给你讲个笑话儿吧。",
+   "viDuDoc": "Jīntiān wǒ gěi nǐ jiǎng gè xiàohuar ba.",
+   "viDuNghia": "Hôm nay để tôi kể cho bạn một chuyện cười nhé.",
+   "cumTu": [
+    "讲笑话儿",
+    "听笑话儿",
+    "闹笑话儿"
+   ],
+   "ghiChu": "Là dạng uốn lưỡi (儿化) của 笑话, mang sắc thái khẩu ngữ thân mật ở miền Bắc Trung Quốc; chỉ dùng với nghĩa danh từ, không dùng làm động từ chế giễu."
+  },
+  {
+   "chu": "鞋",
+   "doc": "xié",
+   "loai": "n",
+   "nghia": "giày, dép",
+   "cap": "HSK2",
+   "viDu": "这双白鞋很好看，也不贵。",
+   "viDuDoc": "Zhè shuāng bái xié hěn hǎokàn, yě bù guì.",
+   "viDuNghia": "Đôi giày trắng này rất đẹp mà cũng không đắt.",
+   "cumTu": [
+    "一双鞋",
+    "穿鞋",
+    "运动鞋",
+    "买鞋"
+   ],
+   "ghiChu": "Lượng từ là 双 (一双鞋 - một đôi giày) hoặc 只 (一只鞋 - một chiếc giày), tránh dùng nhầm 个. Văn nói cũng rất hay gọi là 鞋子."
+  },
+  {
+   "chu": "心里",
+   "doc": "xīnli",
+   "loai": "n",
+   "nghia": "trong lòng, trong tâm trí",
+   "cap": "HSK2",
+   "viDu": "知道你要来，我心里很高兴。",
+   "viDuDoc": "Zhīdao nǐ yào lái, wǒ xīnli hěn gāoxìng.",
+   "viDuNghia": "Biết bạn sắp đến, trong lòng tôi rất vui.",
+   "cumTu": [
+    "心里高兴",
+    "心里难过",
+    "心里想",
+    "在心里"
+   ],
+   "ghiChu": "Dùng rất tự nhiên trong văn nói để chỉ cảm xúc hoặc suy nghĩ nội tâm, thường không cần thêm 在 phía trước (我心里很高兴); chữ 里 đọc thanh nhẹ."
+  },
+  {
+   "chu": "心中",
+   "doc": "xīnzhōng",
+   "loai": "n",
+   "nghia": "trong lòng, trong tim (trang trọng)",
+   "cap": "HSK2",
+   "viDu": "妈妈在我心中最重要。",
+   "viDuDoc": "Māma zài wǒ xīnzhōng zuì zhòngyào.",
+   "viDuNghia": "Trong lòng tôi, mẹ là người quan trọng nhất.",
+   "cumTu": [
+    "在我心中",
+    "心中想",
+    "心中有数"
+   ],
+   "ghiChu": "Nghĩa giống 心里 nhưng mang sắc thái văn viết hoặc trang trọng, giàu cảm xúc hơn; hay dùng trong cụm 在……心中 thay vì hội thoại thường ngày."
+  },
+  {
+   "chu": "行动",
+   "doc": "xíngdòng",
+   "loai": "v",
+   "nghia": "hành động, bắt tay làm; hành động, việc làm",
+   "cap": "HSK2",
+   "viDu": "别只说不做，快行动吧！",
+   "viDuDoc": "Bié zhǐ shuō bù zuò, kuài xíngdòng ba!",
+   "viDuNghia": "Đừng chỉ nói mà không làm, mau hành động đi!",
+   "cumTu": [
+    "开始行动",
+    "马上行动",
+    "一起行动",
+    "实际行动"
+   ],
+   "ghiChu": "Dùng được cả làm động từ (快行动) lẫn danh từ (看他的行动). Khác với 活动 (hoạt động, sự kiện), 行动 nhấn mạnh việc bắt tay thực hiện."
+  },
+  {
+   "chu": "休假",
+   "doc": "xiūjià",
+   "loai": "v",
+   "nghia": "nghỉ phép, nghỉ lễ",
+   "cap": "HSK2",
+   "viDu": "下个星期我休假，准备去旅游。",
+   "viDuDoc": "Xià gè xīngqī wǒ xiūjià, zhǔnbèi qù lǚyóu.",
+   "viDuNghia": "Tuần sau tôi nghỉ phép, định đi du lịch.",
+   "cumTu": [
+    "回家休假",
+    "出国休假",
+    "休假几天"
+   ],
+   "ghiChu": "Là động từ ly hợp (có thể nói 休三天假), thường dùng cho người đi làm nghỉ phép có kỳ hạn; khác với 放假 (nghỉ học, nghỉ lễ chung theo lịch)."
+  },
+  {
+   "chu": "许多",
+   "doc": "xǔduō",
+   "loai": "adj",
+   "nghia": "rất nhiều, nhiều",
+   "cap": "HSK2",
+   "viDu": "公园里有许多人在跑步。",
+   "viDuDoc": "Gōngyuán lǐ yǒu xǔduō rén zài pǎobù.",
+   "viDuNghia": "Trong công viên có rất nhiều người đang chạy bộ.",
+   "cumTu": [
+    "许多人",
+    "许多书",
+    "许多问题",
+    "许多时间"
+   ],
+   "ghiChu": "Nghĩa tương đương 很多 nhưng hơi trang trọng hơn; đặt trực tiếp trước danh từ và không thêm 很 phía trước (không nói 很许多)."
+  },
+  {
+   "chu": "选",
+   "doc": "xuǎn",
+   "loai": "v",
+   "nghia": "chọn, lựa chọn; bầu chọn",
+   "cap": "HSK2",
+   "viDu": "这两件衣服你选哪一件？",
+   "viDuDoc": "Zhè liǎng jiàn yīfu nǐ xuǎn nǎ yī jiàn?",
+   "viDuNghia": "Hai chiếc áo này bạn chọn chiếc nào?",
+   "cumTu": [
+    "选衣服",
+    "选课",
+    "选一个",
+    "选对了"
+   ],
+   "ghiChu": "Dùng phổ biến trong văn nói hơn 选择 (lựa chọn - trang trọng hơn); sinh viên hay dùng cụm 选课 (đăng ký chọn môn học)."
+  },
+  {
+   "chu": "眼",
+   "doc": "yǎn",
+   "loai": "n",
+   "nghia": "mắt; cái nhìn (lượng từ: 看一眼)",
+   "cap": "HSK2",
+   "viDu": "别一直看手机，对眼不好。",
+   "viDuDoc": "Bié yīzhí kàn shǒujī, duì yǎn bù hǎo.",
+   "viDuNghia": "Đừng nhìn điện thoại suốt, không tốt cho mắt đâu.",
+   "cumTu": [
+    "看一眼",
+    "眼不好",
+    "眼药水",
+    "眨眼"
+   ],
+   "ghiChu": "Khi chỉ bộ phận cơ thể thường dùng 眼睛 hơn là đứng riêng chữ 眼; ngoài ra 眼 rất hay làm lượng từ chỉ cái nhìn thoáng qua (看一眼 - nhìn một cái)."
+  },
+  {
+   "chu": "样子",
+   "doc": "yàngzi",
+   "loai": "n",
+   "nghia": "dáng vẻ, bộ dạng; kiểu dáng, mẫu mã",
+   "cap": "HSK2",
+   "viDu": "这件衣服的样子很不错。",
+   "viDuDoc": "Zhè jiàn yīfu de yàngzi hěn bùcuò.",
+   "viDuNghia": "Kiểu dáng chiếc áo này rất ổn.",
+   "cumTu": [
+    "什么样子",
+    "这个样子",
+    "衣服的样子",
+    "看样子"
+   ],
+   "ghiChu": "Chữ 子 đọc thanh nhẹ yàngzi. Ngoài nghĩa kiểu dáng hay dáng vẻ, cụm 看样子 (xem ra, có vẻ như) rất hay dùng đầu câu trong văn nói."
+  },
+  {
+   "chu": "药水",
+   "doc": "yàoshuǐ",
+   "loai": "n",
+   "nghia": "thuốc nước, dung dịch thuốc",
+   "cap": "HSK2",
+   "viDu": "医生让我每天用这种药水。",
+   "viDuDoc": "Yīshēng ràng wǒ měitiān yòng zhè zhǒng yàoshuǐ.",
+   "viDuNghia": "Bác sĩ bảo tôi mỗi ngày dùng loại thuốc nước này.",
+   "cumTu": [
+    "眼药水",
+    "涂药水",
+    "买药水",
+    "一瓶药水"
+   ],
+   "ghiChu": "Chỉ thuốc dạng lỏng dùng nhỏ, bôi hoặc uống (như thuốc nhỏ mắt 眼药水), khác với 药片 (thuốc viên). Không dịch thành thuốc sắc Đông y (中药)."
+  },
+  {
+   "chu": "也许",
+   "doc": "yěxǔ",
+   "loai": "adv",
+   "nghia": "có lẽ, có thể, biết đâu",
+   "cap": "HSK2",
+   "viDu": "明天很冷，也许会下雪。",
+   "viDuDoc": "Míngtiān hěn lěng, yěxǔ huì xiàxuě.",
+   "viDuNghia": "Ngày mai rất lạnh, có lẽ sẽ có tuyết rơi.",
+   "cumTu": [
+    "也许会",
+    "也许是",
+    "也许吧"
+   ],
+   "ghiChu": "Đặt trước động từ hoặc trước chủ ngữ (也许明天会下雨); khác với 可能 (có thể làm vị ngữ: 很有可能), 也许 chỉ làm phó từ, không đứng sau 很."
+  },
+  {
+   "chu": "夜",
+   "doc": "yè",
+   "loai": "n",
+   "nghia": "đêm, ban đêm",
+   "cap": "HSK2",
+   "viDu": "昨天下了一夜的大雨。",
+   "viDuDoc": "Zuótiān xià le yī yè de dàyǔ.",
+   "viDuNghia": "Hôm qua trời mưa to suốt cả đêm.",
+   "cumTu": [
+    "半夜",
+    "一夜",
+    "夜里",
+    "日夜"
+   ],
+   "ghiChu": "Không dùng lượng từ 个 phía trước (nói 一夜, không nói 一个夜). Văn nói chỉ buổi tối thường dùng 晚上, còn 夜 nhấn mạnh khoảng đêm khuya."
+  },
+  {
+   "chu": "一部分",
+   "doc": "yībùfen",
+   "loai": "n",
+   "nghia": "một phần, một bộ phận",
+   "cap": "HSK2",
+   "viDu": "这只是工作的一部分。",
+   "viDuDoc": "Zhè zhǐ shì gōngzuò de yībùfen.",
+   "viDuNghia": "Đây chỉ là một phần của công việc thôi.",
+   "cumTu": [
+    "一部分人",
+    "工作的一部分",
+    "大部分"
+   ],
+   "ghiChu": "Khi đứng trước danh từ chỉ người/vật không cần thêm 的 (一部分学生); chú ý chữ 分 đọc thanh nhẹ và 一 đọc biến điệu thành yí trong văn nói."
+  },
+  {
+   "chu": "一定",
+   "doc": "yīdìng",
+   "loai": "adv",
+   "nghia": "nhất định, chắc chắn; nhất định, ở mức độ nào đó (tính từ)",
+   "cap": "HSK2",
+   "viDu": "这个电影很好看，你一定要看！",
+   "viDuDoc": "Zhège diànyǐng hěn hǎokàn, nǐ yīdìng yào kàn!",
+   "viDuNghia": "Bộ phim này hay lắm, bạn nhất định phải xem nhé!",
+   "cumTu": [
+    "一定要",
+    "一定会",
+    "不一定",
+    "一定能"
+   ],
+   "ghiChu": "Phủ định là 不一定 (chưa chắc), còn 一定不 mang nghĩa 'nhất định không'; hai cách đặt 不 khác hẳn nghĩa nên người học rất dễ nhầm."
+  },
+  {
+   "chu": "一路平安",
+   "doc": "yīlùpíng'ān",
+   "loai": "phr",
+   "nghia": "thượng lộ bình an, đi đường bình an",
+   "cap": "HSK2",
+   "viDu": "你要走了，祝你一路平安！",
+   "viDuDoc": "Nǐ yào zǒu le, zhù nǐ yīlùpíng'ān!",
+   "viDuNghia": "Bạn sắp đi rồi, chúc bạn thượng lộ bình an nhé!",
+   "cumTu": [
+    "祝你一路平安",
+    "祝大家一路平安"
+   ],
+   "ghiChu": "Câu chúc quen thuộc khi tiễn người đi xa, thường đi sau 祝你 hoặc 祝您; phù hợp với mọi phương tiện đi lại và dùng được cho cả người lớn tuổi."
+  },
+  {
+   "chu": "一路顺风",
+   "doc": "yīlùshùnfēng",
+   "loai": "phr",
+   "nghia": "thuận buồm xuôi gió, đi đường suôn sẻ",
+   "cap": "HSK2",
+   "viDu": "祝您这次旅游一路顺风！",
+   "viDuDoc": "Zhù nín zhè cì lǚyóu yīlùshùnfēng!",
+   "viDuNghia": "Chúc bác chuyến du lịch này thuận buồm xuôi gió!",
+   "cumTu": [
+    "祝你一路顺风",
+    "祝您一路顺风"
+   ],
+   "ghiChu": "Gần nghĩa với 一路平安 khi tiễn người đi xa; lưu ý một số người kiêng chúc 一路顺风 khi đi máy bay (vì máy bay cất/hạ cánh cần gió ngược), lúc đó nên dùng 一路平安."
+  },
+  {
+   "chu": "以上",
+   "doc": "yǐshàng",
+   "loai": "n",
+   "nghia": "trở lên, trên (số lượng, mức độ); trên đây, vừa nêu",
+   "cap": "HSK2",
+   "viDu": "六岁以上的孩子要买票。",
+   "viDuDoc": "Liù suì yǐshàng de háizi yào mǎi piào.",
+   "viDuNghia": "Trẻ em từ sáu tuổi trở lên phải mua vé.",
+   "cumTu": [
+    "十岁以上",
+    "一百块以上",
+    "以上内容"
+   ],
+   "ghiChu": "Luôn đặt SAU con số hoặc mốc (六岁以上), ngược với trật tự 'trên 6 tuổi' trong tiếng Việt; thường bao gồm cả con số mốc đó."
+  },
+  {
+   "chu": "以外",
+   "doc": "yǐwài",
+   "loai": "n",
+   "nghia": "ngoài, ngoài ra, bên ngoài (phạm vi)",
+   "cap": "HSK2",
+   "viDu": "除了汉语以外，我还学英语。",
+   "viDuDoc": "Chúle Hànyǔ yǐwài, wǒ hái xué Yīngyǔ.",
+   "viDuNghia": "Ngoài tiếng Trung ra, tôi còn học tiếng Anh.",
+   "cumTu": [
+    "除了……以外",
+    "工作以外",
+    "学校以外"
+   ],
+   "ghiChu": "Rất hay đi trong cặp 除了……以外 (ngoài... ra); luôn đặt SAU danh từ hoặc cụm từ, tránh đặt trước danh từ như tiếng Việt."
+  },
+  {
+   "chu": "以为",
+   "doc": "yǐwéi",
+   "loai": "v",
+   "nghia": "tưởng rằng, cứ ngỡ là",
+   "cap": "HSK2",
+   "viDu": "我以为你今天不来上课。",
+   "viDuDoc": "Wǒ yǐwéi nǐ jīntiān bù lái shàngkè.",
+   "viDuNghia": "Tôi cứ tưởng hôm nay bạn không đi học.",
+   "cumTu": [
+    "我以为",
+    "还以为",
+    "真以为"
+   ],
+   "ghiChu": "Thường dùng khi suy đoán sai sự thật (tưởng là... nhưng thực tế không phải); đừng nhầm với 认为 (cho rằng - nêu quan điểm nghiêm túc)."
+  },
+  {
+   "chu": "以下",
+   "doc": "yǐxià",
+   "loai": "n",
+   "nghia": "trở xuống, dưới; sau đây, dưới đây",
+   "cap": "HSK2",
+   "viDu": "这家饭馆的菜都在五十块以下。",
+   "viDuDoc": "Zhè jiā fànguǎn de cài dōu zài wǔshí kuài yǐxià.",
+   "viDuNghia": "Các món ở quán ăn này đều dưới năm mươi tệ.",
+   "cumTu": [
+    "五十块以下",
+    "十岁以下",
+    "以下几个问题"
+   ],
+   "ghiChu": "Trái nghĩa với 以上; khi chỉ số lượng/mức độ thì đặt SAU con số (五十块以下), còn khi liệt kê (sau đây) thì đặt TRƯỚC danh từ (以下问题)."
+  },
+  {
+   "chu": "一般",
+   "doc": "yībān",
+   "loai": "adv",
+   "nghia": "thường, thông thường; bình thường, tạm được (tính từ)",
+   "cap": "HSK2",
+   "viDu": "我晚上一般十一点睡觉。",
+   "viDuDoc": "Wǒ wǎnshang yībān shíyī diǎn shuìjiào.",
+   "viDuNghia": "Buổi tối tôi thường đi ngủ lúc mười một giờ.",
+   "cumTu": [
+    "一般人",
+    "一般来说",
+    "很一般",
+    "一般不"
+   ],
+   "ghiChu": "Làm phó từ nghĩa là 'thường' (đặt trước động từ); khi làm tính từ đi sau 很 (很一般) lại mang sắc thái chê nhẹ 'cũng bình thường thôi, không đặc sắc'."
+  },
+  {
+   "chu": "一点点",
+   "doc": "yīdiǎndiǎn",
+   "loai": "phr",
+   "nghia": "một chút xíu, một tí tẹo",
+   "cap": "HSK2",
+   "viDu": "我只会说一点点汉语。",
+   "viDuDoc": "Wǒ zhǐ huì shuō yīdiǎndiǎn Hànyǔ.",
+   "viDuNghia": "Tôi chỉ biết nói một chút xíu tiếng Trung thôi.",
+   "cumTu": [
+    "一点点水",
+    "一点点时间",
+    "贵一点点",
+    "一点点钱"
+   ],
+   "ghiChu": "Lặp lại chữ 点 để nhấn mạnh lượng rất ít (ít hơn 一点儿), mang sắc thái nhẹ nhàng, thân mật; đặt trước danh từ (一点点时间) hoặc sau tính từ (贵一点点)."
+  },
+  {
+   "chu": "一生",
+   "doc": "yīshēng",
+   "loai": "n",
+   "nghia": "cả đời, suốt đời",
+   "cap": "HSK2",
+   "viDu": "这件事我一生都不会忘。",
+   "viDuDoc": "Zhè jiàn shì wǒ yīshēng dōu bù huì wàng.",
+   "viDuNghia": "Chuyện này cả đời tôi cũng sẽ không quên.",
+   "cumTu": [
+    "人的一生",
+    "一生平安",
+    "我的一生"
+   ],
+   "ghiChu": "Hơi trang trọng và mang sắc thái văn viết hơn 一辈子 (cả đời - thông dụng trong văn nói); đồng âm hoàn toàn với 医生 (bác sĩ) nên cần dựa vào ngữ cảnh."
+  },
+  {
+   "chu": "意见",
+   "doc": "yìjiàn",
+   "loai": "n",
+   "nghia": "ý kiến, góp ý; bất mãn, không hài lòng",
+   "cap": "HSK2",
+   "viDu": "对这件事，你有什么意见？",
+   "viDuDoc": "Duì zhè jiàn shì, nǐ yǒu shénme yìjiàn?",
+   "viDuNghia": "Về chuyện này, bạn có ý kiến gì không?",
+   "cumTu": [
+    "有意见",
+    "提意见",
+    "不同意见",
+    "好意见"
+   ],
+   "ghiChu": "Cẩn thận sắc thái: nói 对他有意见 thường mang nghĩa 'không hài lòng / có thành kiến với anh ấy', khác với 提意见 (đóng góp ý kiến)."
+  },
+  {
+   "chu": "意思",
+   "doc": "yìsi",
+   "loai": "n",
+   "nghia": "ý nghĩa, nghĩa; ý định, ý muốn; thú vị",
+   "cap": "HSK2",
+   "viDu": "请问，这个词是什么意思？",
+   "viDuDoc": "Qǐngwèn, zhège cí shì shénme yìsi?",
+   "viDuNghia": "Xin hỏi, từ này có nghĩa là gì?",
+   "cumTu": [
+    "什么意思",
+    "有意思",
+    "不好意思",
+    "我的意思"
+   ],
+   "ghiChu": "Chữ 思 đọc thanh nhẹ yìsi. Từ này xuất hiện trong nhiều cụm cố định cực kỳ quen thuộc như 有意思 (thú vị), 不好意思 (ngại quá / xin lỗi), đừng dịch rời từng chữ."
+  },
+  {
+   "chu": "因为",
+   "doc": "yīnwèi",
+   "loai": "conj",
+   "nghia": "vì, bởi vì",
+   "cap": "HSK2",
+   "viDu": "因为下雨，所以我没去跑步。",
+   "viDuDoc": "Yīnwèi xiàyǔ, suǒyǐ wǒ méi qù pǎobù.",
+   "viDuNghia": "Vì trời mưa nên tôi không đi chạy bộ.",
+   "cumTu": [
+    "因为……所以……",
+    "因为下雨",
+    "因为忙"
+   ],
+   "ghiChu": "Thường đi cặp với 所以 (因为……所以……); có thể lược một trong hai từ, nhưng khi giữ cả hai thì 因为 luôn đứng ở vế nguyên nhân phía trước."
+  },
+  {
+   "chu": "阴",
+   "doc": "yīn",
+   "loai": "adj",
+   "nghia": "âm u, nhiều mây (thời tiết); râm mát",
+   "cap": "HSK2",
+   "viDu": "天阴了，我们快回家吧。",
+   "viDuDoc": "Tiān yīn le, wǒmen kuài huíjiā ba.",
+   "viDuNghia": "Trời âm u rồi, chúng mình mau về nhà thôi.",
+   "cumTu": [
+    "阴天",
+    "天阴了",
+    "多云转阴"
+   ],
+   "ghiChu": "Thường nói 天阴了 (trời trở âm u) hoặc dùng danh từ 阴天 (trời nhiều mây); đối lập với 晴 (nắng ráo)."
+  },
+  {
+   "chu": "音节",
+   "doc": "yīnjié",
+   "loai": "n",
+   "nghia": "âm tiết",
+   "cap": "HSK2",
+   "viDu": "一个汉字一般读一个音节。",
+   "viDuDoc": "Yī gè Hànzì yībān dú yī gè yīnjié.",
+   "viDuNghia": "Một chữ Hán thường đọc thành một âm tiết.",
+   "cumTu": [
+    "汉语音节",
+    "一个音节",
+    "读音节"
+   ],
+   "ghiChu": "Thuật ngữ ngôn ngữ học hay gặp khi học phát âm và pinyin; trong tiếng Trung mỗi âm tiết gồm thanh mẫu, vận mẫu và thanh điệu."
+  },
+  {
+   "chu": "应该",
+   "doc": "yīnggāi",
+   "loai": "v",
+   "nghia": "nên, phải; hẳn là, chắc là",
+   "cap": "HSK2",
+   "viDu": "你生病了，应该多休息。",
+   "viDuDoc": "Nǐ shēngbìng le, yīnggāi duō xiūxi.",
+   "viDuNghia": "Bạn bị ốm rồi, nên nghỉ ngơi nhiều vào.",
+   "cumTu": [
+    "应该去",
+    "不应该",
+    "应该会",
+    "应该的"
+   ],
+   "ghiChu": "Động từ năng nguyện đặt trước động từ chính; khi ai đó cảm ơn mình, có thể đáp lịch sự 应该的 (việc nên làm mà / không có gì)."
+  },
+  {
+   "chu": "英文",
+   "doc": "yīngwén",
+   "loai": "n",
+   "nghia": "tiếng Anh, chữ Anh",
+   "cap": "HSK2",
+   "viDu": "她每天晚上都读英文书。",
+   "viDuDoc": "Tā měitiān wǎnshang dōu dú Yīngwén shū.",
+   "viDuNghia": "Mỗi tối cô ấy đều đọc sách tiếng Anh.",
+   "cumTu": [
+    "英文书",
+    "英文歌",
+    "英文名字",
+    "写英文"
+   ],
+   "ghiChu": "Nghiêng về văn viết và chữ viết tiếng Anh (英文书, 英文名字), còn 英语 thiên về ngôn ngữ nói hay môn học; trong giao tiếp nhiều lúc dùng thay nhau được."
+  },
+  {
+   "chu": "影片",
+   "doc": "yǐngpiàn",
+   "loai": "n",
+   "nghia": "phim ảnh; bộ phim",
+   "cap": "HSK2",
+   "viDu": "周末我想去看这部新影片。",
+   "viDuDoc": "Zhōumò wǒ xiǎng qù kàn zhè bù xīn yǐngpiàn.",
+   "viDuNghia": "Cuối tuần mình muốn đi xem bộ phim mới này.",
+   "cumTu": [
+    "新影片",
+    "短影片",
+    "一部影片",
+    "看影片"
+   ],
+   "ghiChu": "Trang trọng hơn 电影 (phim điện ảnh), thường dùng khi nói về tác phẩm phim hoặc video; giao tiếp hằng ngày hay nói 看电影 hơn 看影片."
+  },
+  {
+   "chu": "永远",
+   "doc": "yǒngyuǎn",
+   "loai": "adv",
+   "nghia": "mãi mãi; vĩnh viễn",
+   "cap": "HSK2",
+   "viDu": "我永远不会忘记你的帮助。",
+   "viDuDoc": "Wǒ yǒngyuǎn bù huì wàngjì nǐ de bāngzhù.",
+   "viDuNghia": "Mình sẽ không bao giờ quên sự giúp đỡ của bạn.",
+   "cumTu": [
+    "永远不会",
+    "永远记得",
+    "永远在一起"
+   ],
+   "ghiChu": "Phó từ đặt trước động từ hoặc tính từ; người Việt hay đặt sai ở cuối câu theo kiểu tiếng Việt ('nhớ mãi mãi' phải nói 永远记得, không nói 记得永远)."
+  },
+  {
+   "chu": "有人",
+   "doc": "yǒurén",
+   "loai": "phr",
+   "nghia": "có người; ai đó",
+   "cap": "HSK2",
+   "viDu": "外面好像有人在叫你。",
+   "viDuDoc": "Wàimiàn hǎoxiàng yǒurén zài jiào nǐ.",
+   "viDuNghia": "Bên ngoài hình như có ai đang gọi bạn kìa.",
+   "cumTu": [
+    "有人说",
+    "有人吗",
+    "有人在",
+    "有人来"
+   ],
+   "ghiChu": "Dùng mở đầu mệnh đề khi không rõ hoặc không cần nêu rõ tên ai; hỏi 'ở đây có ai không' thì đặt địa điểm lên trước thành 这里有人吗."
+  },
+  {
+   "chu": "有点儿",
+   "doc": "yǒudiǎnr",
+   "loai": "adv",
+   "nghia": "hơi; có chút (thường mang ý chưa vừa ý)",
+   "cap": "HSK2",
+   "viDu": "这件衣服有点儿贵，我再看看。",
+   "viDuDoc": "Zhè jiàn yīfu yǒudiǎnr guì, wǒ zài kànkan.",
+   "viDuNghia": "Chiếc áo này hơi đắt, để mình xem thêm đã.",
+   "cumTu": [
+    "有点儿累",
+    "有点儿贵",
+    "有点儿冷",
+    "有点儿忙"
+   ],
+   "ghiChu": "Đặt TRƯỚC tính từ và thường mang sắc thái không hài lòng (有点儿贵); đừng nhầm với 一点儿 đặt SAU tính từ (贵一点儿, đắt hơn một chút)."
+  },
+  {
+   "chu": "又",
+   "doc": "yòu",
+   "loai": "adv",
+   "nghia": "lại (đã xảy ra lần nữa); vừa… vừa…",
+   "cap": "HSK2",
+   "viDu": "今天又下雨了，我们不出去了。",
+   "viDuDoc": "Jīntiān yòu xiàyǔ le, wǒmen bù chūqù le.",
+   "viDuNghia": "Hôm nay trời lại mưa rồi, tụi mình không ra ngoài nữa nhé.",
+   "cumTu": [
+    "又来了",
+    "又…又…",
+    "又下雨了",
+    "又忘了"
+   ],
+   "ghiChu": "Dùng cho hành động ĐÃ lặp lại (quá khứ/hiện tại) hoặc kết cấu 又…又… (vừa… vừa…); khác với 再 dùng cho việc CHƯA xảy ra trong tương lai."
+  },
+  {
+   "chu": "原来",
+   "doc": "yuánlái",
+   "loai": "adv",
+   "nghia": "hóa ra; vốn dĩ, trước đây",
+   "cap": "HSK2",
+   "viDu": "原来这家店的菜这么好吃！",
+   "viDuDoc": "Yuánlái zhè jiā diàn de cài zhème hǎochī!",
+   "viDuNghia": "Hóa ra đồ ăn của quán này ngon đến thế!",
+   "cumTu": [
+    "原来如此",
+    "原来的地方",
+    "原来是这样"
+   ],
+   "ghiChu": "Nghĩa 'hóa ra' dùng khi mới phát hiện ra sự thật bất ngờ; nghĩa 'ban đầu/trước đây' thường đứng trước danh từ kèm 的 (原来的学校)."
+  },
+  {
+   "chu": "原因",
+   "doc": "yuányīn",
+   "loai": "n",
+   "nghia": "nguyên nhân; lý do",
+   "cap": "HSK2",
+   "viDu": "你知道他今天没来的原因吗？",
+   "viDuDoc": "Nǐ zhīdào tā jīntiān méi lái de yuányīn ma?",
+   "viDuNghia": "Bạn có biết lý do hôm nay anh ấy không đến không?",
+   "cumTu": [
+    "什么原因",
+    "主要原因",
+    "找原因",
+    "因为这个原因"
+   ],
+   "ghiChu": "Là danh từ nên không đặt trực tiếp trước mệnh đề thay cho liên từ 因为 (bởi vì); khi hỏi nguyên nhân thường dùng cụm 什么原因."
+  },
+  {
+   "chu": "院",
+   "doc": "yuàn",
+   "loai": "n",
+   "nghia": "sân; viện (bệnh viện, học viện)",
+   "cap": "HSK2",
+   "viDu": "这个小院里有很多树和花。",
+   "viDuDoc": "Zhège xiǎo yuàn lǐ yǒu hěnduō shù hé huā.",
+   "viDuNghia": "Trong khu sân nhỏ này có rất nhiều cây và hoa.",
+   "cumTu": [
+    "医院",
+    "学院",
+    "小院",
+    "电影院"
+   ],
+   "ghiChu": "Khẩu ngữ nói sân nhà thường dùng 院子; chữ 院 đứng riêng hay làm thành tố ghép tên cơ quan, địa điểm như 医院, 学院, 电影院."
+  },
+  {
+   "chu": "院长",
+   "doc": "yuànzhǎng",
+   "loai": "n",
+   "nghia": "viện trưởng (bệnh viện, học viện)",
+   "cap": "HSK2",
+   "viDu": "这位是我们医院的新院长。",
+   "viDuDoc": "Zhè wèi shì wǒmen yīyuàn de xīn yuànzhǎng.",
+   "viDuNghia": "Vị này là viện trưởng mới của bệnh viện chúng tôi.",
+   "cumTu": [
+    "医院院长",
+    "学院院长",
+    "老院长",
+    "副院长"
+   ],
+   "ghiChu": "Chữ 长 ở đây đọc là zhǎng (người đứng đầu), không đọc cháng (dài); khi xưng hô lịch sự thường đặt họ lên trước như 王院长."
+  },
+  {
+   "chu": "月份",
+   "doc": "yuèfèn",
+   "loai": "n",
+   "nghia": "tháng (trong năm)",
+   "cap": "HSK2",
+   "viDu": "一年里你最喜欢哪个月份？",
+   "viDuDoc": "Yī nián lǐ nǐ zuì xǐhuan nǎge yuèfèn?",
+   "viDuNghia": "Trong một năm bạn thích tháng nào nhất?",
+   "cumTu": [
+    "哪个月份",
+    "不同月份",
+    "三月份",
+    "月份不同"
+   ],
+   "ghiChu": "Dùng để chỉ khái niệm 'tháng' chung chung hoặc gọi tên tháng (三月份); không dùng để đếm khoảng thời gian (nói 三个月, không nói 三个月份)."
+  },
+  {
+   "chu": "越",
+   "doc": "yuè",
+   "loai": "adv",
+   "nghia": "càng (thường dùng trong 越…越…)",
+   "cap": "HSK2",
+   "viDu": "雨越下越大，我们快回家吧。",
+   "viDuDoc": "Yǔ yuè xià yuè dà, wǒmen kuài huíjiā ba.",
+   "viDuNghia": "Mưa càng lúc càng to rồi, tụi mình mau về nhà thôi.",
+   "cumTu": [
+    "越…越…",
+    "越大越好",
+    "越多越好",
+    "越早越好"
+   ],
+   "ghiChu": "Thường đi thành cặp 越A越B (càng A càng B) và KHÔNG thêm 很 phía sau (nói 越好, không nói 越很好)."
+  },
+  {
+   "chu": "越来越",
+   "doc": "yuèláiyuè",
+   "loai": "adv",
+   "nghia": "càng ngày càng",
+   "cap": "HSK2",
+   "viDu": "我的汉语说得越来越好了。",
+   "viDuDoc": "Wǒ de Hànyǔ shuō de yuèláiyuè hǎo le.",
+   "viDuNghia": "Tiếng Trung của mình nói càng ngày càng tốt rồi.",
+   "cumTu": [
+    "越来越好",
+    "越来越多",
+    "越来越冷",
+    "越来越快"
+   ],
+   "ghiChu": "Đặt trước tính từ hoặc động từ tâm lý (越来越喜欢), tuyệt đối không chèn phó từ mức độ 很/非常 vào giữa (không nói 越来越很好)."
+  },
+  {
+   "chu": "咱",
+   "doc": "zán",
+   "loai": "pron",
+   "nghia": "chúng ta; mình (khẩu ngữ thân mật)",
+   "cap": "HSK2",
+   "viDu": "时间不早了，咱快点儿走吧。",
+   "viDuDoc": "Shíjiān bù zǎo le, zán kuàidiǎnr zǒu ba.",
+   "viDuNghia": "Muộn rồi, tụi mình đi nhanh thôi.",
+   "cumTu": [
+    "咱俩",
+    "咱家",
+    "咱走吧",
+    "咱一起去"
+   ],
+   "ghiChu": "Rất khẩu ngữ và thân mật, phổ biến ở miền Bắc Trung Quốc; hay dùng thay 咱们 (chúng ta), tránh dùng trong văn viết hoặc tình huống trang trọng."
+  },
+  {
+   "chu": "咱们",
+   "doc": "zánmen",
+   "loai": "pron",
+   "nghia": "chúng ta (gồm cả người nghe)",
+   "cap": "HSK2",
+   "viDu": "中午咱们一起去吃午饭吧。",
+   "viDuDoc": "Zhōngwǔ zánmen yīqǐ qù chī wǔfàn ba.",
+   "viDuNghia": "Trưa nay tụi mình cùng đi ăn trưa nhé.",
+   "cumTu": [
+    "咱们一起",
+    "咱们走吧",
+    "咱们班",
+    "咱们家"
+   ],
+   "ghiChu": "Khác với 我们 (có thể là 'chúng tôi' không gồm người nghe), 咱们 luôn bao gồm cả người nói lẫn người nghe và mang sắc thái gần gũi, khẩu ngữ."
+  },
+  {
+   "chu": "脏",
+   "doc": "zāng",
+   "loai": "adj",
+   "nghia": "bẩn; dơ",
+   "cap": "HSK2",
+   "viDu": "你的白鞋脏了，快去洗吧。",
+   "viDuDoc": "Nǐ de bái xié zāng le, kuài qù xǐ ba.",
+   "viDuNghia": "Đôi giày trắng của bạn bẩn rồi, mau đi giặt đi.",
+   "cumTu": [
+    "很脏",
+    "脏衣服",
+    "手脏了",
+    "房间很脏"
+   ],
+   "ghiChu": "Từ đa âm: nghĩa 'bẩn' ở HSK2 đọc là zāng (thanh 1), đừng đọc nhầm thành zàng (thanh 4, nghĩa là nội tạng như 心脏)."
+  },
+  {
+   "chu": "早就",
+   "doc": "zǎojiù",
+   "loai": "adv",
+   "nghia": "đã từ lâu; đã sớm",
+   "cap": "HSK2",
+   "viDu": "这件事我早就知道了。",
+   "viDuDoc": "Zhè jiàn shì wǒ zǎojiù zhīdào le.",
+   "viDuNghia": "Chuyện này mình đã biết từ lâu rồi.",
+   "cumTu": [
+    "早就知道",
+    "早就忘了",
+    "早就准备好了",
+    "早就来了"
+   ],
+   "ghiChu": "Nhấn mạnh việc đã xảy ra hoặc hoàn thành từ rất sớm, đặt trước động từ và thường đi kèm trợ từ 了 ở cuối câu."
+  },
+  {
+   "chu": "怎么办",
+   "doc": "zěnmebàn",
+   "loai": "phr",
+   "nghia": "làm sao bây giờ; phải làm thế nào",
+   "cap": "HSK2",
+   "viDu": "手机没电了，现在怎么办？",
+   "viDuDoc": "Shǒujī méi diàn le, xiànzài zěnmebàn?",
+   "viDuNghia": "Điện thoại hết pin rồi, giờ phải làm sao đây?",
+   "cumTu": [
+    "该怎么办",
+    "那怎么办",
+    "不知道怎么办"
+   ],
+   "ghiChu": "Dùng khi gặp rắc rối và muốn hỏi cách giải quyết; khác với 怎么做 dùng để hỏi cách thức thực hiện một việc cụ thể."
+  },
+  {
+   "chu": "怎样",
+   "doc": "zěnyàng",
+   "loai": "pron",
+   "nghia": "như thế nào; ra sao",
+   "cap": "HSK2",
+   "viDu": "我们怎样去火车站最快？",
+   "viDuDoc": "Wǒmen zěnyàng qù huǒchēzhàn zuì kuài?",
+   "viDuNghia": "Tụi mình đi ra ga tàu hỏa bằng cách nào là nhanh nhất?",
+   "cumTu": [
+    "怎样学习",
+    "怎样做",
+    "怎么样"
+   ],
+   "ghiChu": "Nghĩa tương đương 怎么 và 怎么样 nhưng thiên về văn viết hơn; giao tiếp hằng ngày người Trung Quốc dùng 怎么/怎么样 nhiều hơn."
+  },
+  {
+   "chu": "占",
+   "doc": "zhàn",
+   "loai": "v",
+   "nghia": "chiếm (chỗ, thời gian, tỉ lệ)",
+   "cap": "HSK2",
+   "viDu": "这张大桌子占了很多地方。",
+   "viDuDoc": "Zhè zhāng dà zhuōzi zhàn le hěnduō dìfang.",
+   "viDuNghia": "Chiếc bàn lớn này chiếm nhiều chỗ quá.",
+   "cumTu": [
+    "占地方",
+    "占时间",
+    "占座位",
+    "占一半"
+   ],
+   "ghiChu": "Nghĩa 'chiếm chỗ/thời gian/tỉ lệ' đọc thanh 4 (zhàn); muốn nói giữ chỗ ngồi thường dùng cụm 占座位 hoặc 占座."
+  },
+  {
+   "chu": "站住",
+   "doc": "zhànzhù",
+   "loai": "v",
+   "nghia": "đứng lại; dừng bước",
+   "cap": "HSK2",
+   "viDu": "快站住，别往前走了！",
+   "viDuDoc": "Kuài zhànzhù, bié wǎng qián zǒu le!",
+   "viDuNghia": "Mau đứng lại, đừng đi về phía trước nữa!",
+   "cumTu": [
+    "快站住",
+    "别动，站住",
+    "站住脚"
+   ],
+   "ghiChu": "Gồm 站 (đứng) + bổ ngữ kết quả 住 (chặt, cố định), nhấn mạnh việc dừng hẳn lại; khẩu khí khá mạnh, nói với người lạ dễ bị gắt nếu không thêm 请."
+  },
+  {
+   "chu": "长大",
+   "doc": "zhǎngdà",
+   "loai": "v",
+   "nghia": "lớn lên; trưởng thành",
+   "cap": "HSK2",
+   "viDu": "弟弟长大了，比我还要高。",
+   "viDuDoc": "Dìdi zhǎngdà le, bǐ wǒ hái yào gāo.",
+   "viDuNghia": "Em trai đã lớn rồi, còn cao hơn cả mình nữa.",
+   "cumTu": [
+    "长大以后",
+    "慢慢长大",
+    "孩子长大了"
+   ],
+   "ghiChu": "Chữ 长 ở đây đọc là zhǎng (sinh trưởng, lớn lên), không đọc cháng (dài); khi nói 'sau khi lớn lên' dùng 长大以后."
+  },
+  {
+   "chu": "找出",
+   "doc": "zhǎochū",
+   "loai": "v",
+   "nghia": "tìm ra; phát hiện ra",
+   "cap": "HSK2",
+   "viDu": "我已经找出了这个问题的原因。",
+   "viDuDoc": "Wǒ yǐjīng zhǎochū le zhège wèntí de yuányīn.",
+   "viDuNghia": "Mình đã tìm ra nguyên nhân của vấn đề này rồi.",
+   "cumTu": [
+    "找出原因",
+    "找出问题",
+    "找出办法",
+    "找出错字"
+   ],
+   "ghiChu": "Kết cấu động từ 找 + bổ ngữ xu hướng 出, nhấn mạnh kết quả tìm thấy sau quá trình tìm kiếm; khác với 找 chỉ hành động đang tìm."
+  },
+  {
+   "chu": "照相",
+   "doc": "zhàoxiàng",
+   "loai": "v",
+   "nghia": "chụp ảnh",
+   "cap": "HSK2",
+   "viDu": "公园的花真美，我们去照相吧。",
+   "viDuDoc": "Gōngyuán de huā zhēn měi, wǒmen qù zhàoxiàng ba.",
+   "viDuNghia": "Hoa trong công viên đẹp quá, tụi mình đi chụp ảnh đi.",
+   "cumTu": [
+    "去照相",
+    "照相机",
+    "一起照相",
+    "喜欢照相"
+   ],
+   "ghiChu": "Là động từ ly hợp nên KHÔNG thêm tân ngữ trực tiếp phía sau (không nói 照相花); muốn nói chụp cho ai dùng 给 + người + 照相, khẩu ngữ nay cũng rất hay nói 拍照."
+  },
+  {
+   "chu": "这么",
+   "doc": "zhème",
+   "loai": "pron",
+   "nghia": "thế này; đến mức này",
+   "cap": "HSK2",
+   "viDu": "你今天怎么来得这么早？",
+   "viDuDoc": "Nǐ jīntiān zěnme lái de zhème zǎo?",
+   "viDuNghia": "Sao hôm nay bạn đến sớm thế?",
+   "cumTu": [
+    "这么大",
+    "这么早",
+    "这么好吃",
+    "这么做"
+   ],
+   "ghiChu": "Đặt TRƯỚC tính từ hoặc động từ (这么贵, 这么说), người Việt hay đặt sai sau tính từ kiểu 'đắt thế này'; khác với 那么 dùng cho sự việc ở xa hoặc người khác vừa nhắc."
+  },
+  {
+   "chu": "这时候",
+   "doc": "zhèshíhou",
+   "loai": "phr",
+   "nghia": "lúc này; vào thời điểm này",
+   "cap": "HSK2",
+   "viDu": "这时候路上车很多，坐地铁吧。",
+   "viDuDoc": "Zhèshíhou lùshang chē hěnduō, zuò dìtiě ba.",
+   "viDuNghia": "Giờ này ngoài đường đông xe lắm, đi tàu điện ngầm đi.",
+   "cumTu": [
+    "就在这时候",
+    "这时候才",
+    "到这时候"
+   ],
+   "ghiChu": "Chỉ thời điểm hiện tại hoặc mốc thời gian đang kể đến, thường đứng đầu câu hoặc ngay sau chủ ngữ; văn viết hay rút gọn thành 这时."
+  },
+  {
+   "chu": "这样",
+   "doc": "zhèyàng",
+   "loai": "pron",
+   "nghia": "như thế này; như vậy",
+   "cap": "HSK2",
+   "viDu": "你这样做就对了，别担心。",
+   "viDuDoc": "Nǐ zhèyàng zuò jiù duì le, bié dānxīn.",
+   "viDuNghia": "Bạn làm như vậy là đúng rồi, đừng lo lắng.",
+   "cumTu": [
+    "这样做",
+    "这样的人",
+    "原来是这样",
+    "就这样吧"
+   ],
+   "ghiChu": "Có thể làm định ngữ (这样的人) hoặc vị ngữ (就是这样); khác với 这么 hay đặt trước tính từ chỉ mức độ (nói 这么高, không nói 这样高)."
+  },
+  {
+   "chu": "真正",
+   "doc": "zhēnzhèng",
+   "loai": "adj",
+   "nghia": "thật sự; chân chính",
+   "cap": "HSK2",
+   "viDu": "真正的朋友会在你难过时帮你。",
+   "viDuDoc": "Zhēnzhèng de péngyou huì zài nǐ nánguò shí bāng nǐ.",
+   "viDuNghia": "Người bạn thật sự sẽ giúp bạn những lúc bạn buồn.",
+   "cumTu": [
+    "真正的朋友",
+    "真正的原因",
+    "真正明白",
+    "真正喜欢"
+   ],
+   "ghiChu": "Nhấn mạnh tính chân thật, đúng bản chất; khi bổ nghĩa cho danh từ cần có 的 (真正的朋友), sắc thái mạnh và trang trọng hơn chữ 真 đơn lẻ."
+  },
+  {
+   "chu": "正常",
+   "doc": "zhèngcháng",
+   "loai": "adj",
+   "nghia": "bình thường; đúng quy luật",
+   "cap": "HSK2",
+   "viDu": "刚学汉语觉得难是很正常的。",
+   "viDuDoc": "Gāng xué Hànyǔ juéde nán shì hěn zhèngcháng de.",
+   "viDuNghia": "Mới học tiếng Trung thấy khó là chuyện rất bình thường.",
+   "cumTu": [
+    "很正常",
+    "不正常",
+    "正常工作",
+    "正常时间"
+   ],
+   "ghiChu": "Chỉ trạng thái hợp quy luật, không bất thường (sức khỏe, máy móc, tâm lý); đừng nhầm với 普通 (bình thường nghĩa là phổ thông, không có gì đặc biệt)."
+  },
+  {
+   "chu": "正好",
+   "doc": "zhènghǎo",
+   "loai": "adv",
+   "nghia": "vừa khéo, đúng lúc; vừa vặn",
+   "cap": "HSK2",
+   "viDu": "我正好要去超市，一起走吧。",
+   "viDuDoc": "Wǒ zhènghǎo yào qù chāoshì, yīqǐ zǒu ba.",
+   "viDuNghia": "Mình vừa khéo cũng định đi siêu thị, cùng đi nhé.",
+   "cumTu": [
+    "正好合身",
+    "正好在这儿",
+    "时间正好",
+    "来得正好"
+   ],
+   "ghiChu": "Diễn tả sự trùng hợp vừa vặn về thời gian, kích cỡ hay số lượng; khác với 刚好 ở chỗ 正好 còn làm được vị ngữ tính từ (như 这件衣服正好)."
+  },
+  {
+   "chu": "正确",
+   "doc": "zhèngquè",
+   "loai": "adj",
+   "nghia": "chính xác; đúng đắn",
+   "cap": "HSK2",
+   "viDu": "请用正确的方法学习汉语。",
+   "viDuDoc": "Qǐng yòng zhèngquè de fāngfǎ xuéxí Hànyǔ.",
+   "viDuNghia": "Hãy dùng phương pháp đúng đắn để học tiếng Trung.",
+   "cumTu": [
+    "正确答案",
+    "正确方法",
+    "回答正确",
+    "非常正确"
+   ],
+   "ghiChu": "Trang trọng và chuẩn mực hơn 对, thường đi với danh từ trừu tượng như 答案 (đáp án), 方法 (phương pháp); giao tiếp nhẹ nhàng hay dùng 对."
+  },
+  {
+   "chu": "正是",
+   "doc": "zhèngshì",
+   "loai": "phr",
+   "nghia": "chính là; đúng là",
+   "cap": "HSK2",
+   "viDu": "这正是我一直想买的那本书。",
+   "viDuDoc": "Zhè zhèngshì wǒ yīzhí xiǎng mǎi de nà běn shū.",
+   "viDuNghia": "Đây chính là cuốn sách mình luôn muốn mua.",
+   "cumTu": [
+    "这正是",
+    "现在正是",
+    "正是时候",
+    "正是因为"
+   ],
+   "ghiChu": "Nhấn mạnh sự trùng khớp chính xác, hơi trang trọng hơn 就是; chú ý đừng nhầm với từ đồng âm 正式 (zhèngshì, chính thức)."
+  },
+  {
+   "chu": "只能",
+   "doc": "zhǐnéng",
+   "loai": "phr",
+   "nghia": "chỉ có thể; đành phải",
+   "cap": "HSK2",
+   "viDu": "没买到票，我们只能明天再去。",
+   "viDuDoc": "Méi mǎidào piào, wǒmen zhǐnéng míngtiān zài qù.",
+   "viDuNghia": "Không mua được vé rồi, tụi mình đành để mai đi lại vậy.",
+   "cumTu": [
+    "只能这样",
+    "只能等",
+    "只能自己做",
+    "只能明天去"
+   ],
+   "ghiChu": "Diễn tả không còn lựa chọn nào khác, đặt trước động từ; đừng nhầm với liên từ 只要 (chỉ cần) dùng để nối mệnh đề điều kiện."
+  },
+  {
+   "chu": "只要",
+   "doc": "zhǐyào",
+   "loai": "conj",
+   "nghia": "chỉ cần",
+   "cap": "HSK2",
+   "viDu": "只要天天练习，汉语就能学好。",
+   "viDuDoc": "Zhǐyào tiāntiān liànxí, Hànyǔ jiù néng xuéhǎo.",
+   "viDuNghia": "Chỉ cần luyện tập mỗi ngày thì sẽ học giỏi tiếng Trung.",
+   "cumTu": [
+    "只要…就…",
+    "只要有时间",
+    "只要你喜欢"
+   ],
+   "ghiChu": "Thường đi cặp với 就 (只要…就…, chỉ cần… là…) để nêu điều kiện đủ; đừng nhầm với 只有…才… (chỉ có… mới…, điều kiện cần)."
+  },
+  {
+   "chu": "中餐",
+   "doc": "zhōngcān",
+   "loai": "n",
+   "nghia": "món Trung Quốc; bữa trưa",
+   "cap": "HSK2",
+   "viDu": "外国朋友都很喜欢吃中餐。",
+   "viDuDoc": "Wàiguó péngyou dōu hěn xǐhuan chī zhōngcān.",
+   "viDuNghia": "Bạn bè nước ngoài đều rất thích ăn món Trung Quốc.",
+   "cumTu": [
+    "吃中餐",
+    "中餐馆",
+    "中餐和西餐"
+   ],
+   "ghiChu": "Thường chỉ ẩm thực Trung Hoa (đối lập với 西餐), ngoài ra còn có nghĩa là bữa trưa trên lịch trình hoặc thực đơn; khẩu ngữ nói bữa trưa hay dùng 午饭."
+  },
+  {
+   "chu": "中级",
+   "doc": "zhōngjí",
+   "loai": "adj",
+   "nghia": "trung cấp; bậc trung",
+   "cap": "HSK2",
+   "viDu": "下个月我要上中级汉语课。",
+   "viDuDoc": "Xià ge yuè wǒ yào shàng zhōngjí Hànyǔ kè.",
+   "viDuNghia": "Tháng sau mình sẽ học lớp tiếng Trung trình độ trung cấp.",
+   "cumTu": [
+    "中级班",
+    "中级汉语",
+    "中级水平",
+    "初级和中级"
+   ],
+   "ghiChu": "Đứng trực tiếp trước danh từ để chỉ trình độ giữa 初级 (sơ cấp) và 高级 (cao cấp), không kết hợp với phó từ mức độ 很 (không nói 很中级)."
+  },
+  {
+   "chu": "中年",
+   "doc": "zhōngnián",
+   "loai": "n",
+   "nghia": "tuổi trung niên",
+   "cap": "HSK2",
+   "viDu": "那位中年医生对我非常好。",
+   "viDuDoc": "Nà wèi zhōngnián yīshēng duì wǒ fēicháng hǎo.",
+   "viDuNghia": "Vị bác sĩ trung niên đó đối xử với mình rất tốt.",
+   "cumTu": [
+    "中年人",
+    "中年老师",
+    "到了中年"
+   ],
+   "ghiChu": "Chỉ độ tuổi khoảng 40–59; khi muốn chỉ người ở độ tuổi này thường nói 中年人, không dùng 中年 đứng riêng để gọi trực tiếp một người."
+  },
+  {
+   "chu": "中小学",
+   "doc": "zhōngxiǎoxué",
+   "loai": "n",
+   "nghia": "trường tiểu học và trung học; phổ thông",
+   "cap": "HSK2",
+   "viDu": "我家附近有很好的中小学。",
+   "viDuDoc": "Wǒ jiā fùjìn yǒu hěn hǎo de zhōngxiǎoxué.",
+   "viDuNghia": "Gần nhà mình có những trường tiểu học và trung học rất tốt.",
+   "cumTu": [
+    "中小学校",
+    "中小学老师",
+    "中小学生"
+   ],
+   "ghiChu": "Cách gọi gộp 中学 (trung học) và 小学 (tiểu học); học sinh hai cấp này gọi là 中小学生, luôn giữ trật tự 中 trước 小."
+  },
+  {
+   "chu": "中心",
+   "doc": "zhōngxīn",
+   "loai": "n",
+   "nghia": "trung tâm; trọng tâm",
+   "cap": "HSK2",
+   "viDu": "这个大公园就在城市中心。",
+   "viDuDoc": "Zhège dà gōngyuán jiù zài chéngshì zhōngxīn.",
+   "viDuNghia": "Công viên lớn này nằm ngay trung tâm thành phố.",
+   "cumTu": [
+    "市中心",
+    "购物中心",
+    "学习中心",
+    "中心问题"
+   ],
+   "ghiChu": "Dùng được cả nghĩa địa lý (市中心, trung tâm thành phố) lẫn nghĩa trừu tượng (中心思想, ý chính); khác với 中间 chỉ vị trí 'ở giữa' hai vật."
+  },
+  {
+   "chu": "中医",
+   "doc": "zhōngyī",
+   "loai": "n",
+   "nghia": "Đông y; bác sĩ Đông y",
+   "cap": "HSK2",
+   "viDu": "奶奶生病时喜欢看中医。",
+   "viDuDoc": "Nǎinai shēngbìng shí xǐhuan kàn zhōngyī.",
+   "viDuNghia": "Bà nội lúc ốm thích đi khám Đông y.",
+   "cumTu": [
+    "看中医",
+    "中医医院",
+    "学中医",
+    "中西医"
+   ],
+   "ghiChu": "Vừa chỉ nền y học cổ truyền Trung Quốc (đối lập với 西医, Tây y), vừa chỉ bác sĩ Đông y; 'đi khám Đông y' nói là 看中医."
+  },
+  {
+   "chu": "重视",
+   "doc": "zhòngshì",
+   "loai": "v",
+   "nghia": "coi trọng; chú trọng",
+   "cap": "HSK2",
+   "viDu": "年轻人现在越来越重视健康了。",
+   "viDuDoc": "Niánqīngrén xiànzài yuèláiyuè zhòngshì jiànkāng le.",
+   "viDuNghia": "Giới trẻ bây giờ càng ngày càng coi trọng sức khỏe.",
+   "cumTu": [
+    "非常重视",
+    "重视健康",
+    "重视教育",
+    "高度重视"
+   ],
+   "ghiChu": "Là động từ tâm lý nên đi được với phó từ mức độ như 很重视, 非常重视; chú ý đọc là zhòngshì (coi trọng), đừng đọc nhầm 重 thành chóng."
+  },
+  {
+   "chu": "主要",
+   "doc": "zhǔyào",
+   "loai": "adj",
+   "nghia": "chủ yếu; chính",
+   "cap": "HSK2",
+   "viDu": "我的主要工作是教汉语。",
+   "viDuDoc": "Wǒ de zhǔyào gōngzuò shì jiāo Hànyǔ.",
+   "viDuNghia": "Công việc chính của tôi là dạy tiếng Trung.",
+   "cumTu": [
+    "主要工作",
+    "主要问题",
+    "主要原因"
+   ],
+   "ghiChu": "Đứng trước danh từ làm định ngữ (主要工作) hoặc trước động từ làm trạng ngữ (主要学习汉语). Không dùng với phó từ mức độ kiểu 很主要 để nói \"rất quan trọng\" (khi đó phải dùng 重要)."
+  },
+  {
+   "chu": "装",
+   "doc": "zhuāng",
+   "loai": "v",
+   "nghia": "đựng, bỏ vào; giả vờ",
+   "cap": "HSK2",
+   "viDu": "我的书包里装着电脑和水。",
+   "viDuDoc": "Wǒ de shūbāo lǐ zhuāng zhe diànnǎo hé shuǐ.",
+   "viDuNghia": "Trong ba lô của tôi có đựng máy tính và nước.",
+   "cumTu": [
+    "装东西",
+    "装满",
+    "装进包里",
+    "装作"
+   ],
+   "ghiChu": "Ở HSK2 thường gặp nhất với nghĩa \"đựng, cho vào trong vật chứa\" (túi, cốc, hộp), khác với 放 (đặt, để nói chung). Ngoài ra còn mang nghĩa \"giả vờ\" (装睡) hoặc \"lắp đặt\" (装空调)."
+  },
+  {
+   "chu": "准确",
+   "doc": "zhǔnquè",
+   "loai": "adj",
+   "nghia": "chính xác, chuẩn xác",
+   "cap": "HSK2",
+   "viDu": "他的回答非常准确。",
+   "viDuDoc": "Tā de huídá fēicháng zhǔnquè.",
+   "viDuNghia": "Câu trả lời của anh ấy rất chính xác.",
+   "cumTu": [
+    "很准确",
+    "准确时间",
+    "发音准确"
+   ],
+   "ghiChu": "Thường dùng cho câu trả lời, số liệu, thời gian hoặc phát âm (回答准确, 发音准确). Khác với 对 (đúng/sai nói chung), 准确 nhấn mạnh mức độ chuẩn sát, không sai lệch."
+  },
+  {
+   "chu": "自己",
+   "doc": "zìjǐ",
+   "loai": "pron",
+   "nghia": "tự mình, bản thân",
+   "cap": "HSK2",
+   "viDu": "周末我喜欢自己在家做饭。",
+   "viDuDoc": "Zhōumò wǒ xǐhuan zìjǐ zài jiā zuòfàn.",
+   "viDuNghia": "Cuối tuần tôi thích tự nấu cơm ở nhà.",
+   "cumTu": [
+    "我自己",
+    "自己做",
+    "自己去",
+    "自己的"
+   ],
+   "ghiChu": "Đứng sau đại từ để nhấn mạnh (我自己, 他自己) hoặc đứng trước động từ với nghĩa \"tự làm\". Người Việt cần chú ý đặt 自己 trước động từ và cụm địa điểm (自己在家做饭), không đặt cuối câu."
+  },
+  {
+   "chu": "字典",
+   "doc": "zìdiǎn",
+   "loai": "n",
+   "nghia": "từ điển (tra từng chữ)",
+   "cap": "HSK2",
+   "viDu": "我昨天买了一本新字典。",
+   "viDuDoc": "Wǒ zuótiān mǎi le yī běn xīn zìdiǎn.",
+   "viDuNghia": "Hôm qua tôi đã mua một cuốn từ điển mới.",
+   "cumTu": [
+    "查字典",
+    "一本字典",
+    "电子字典"
+   ],
+   "ghiChu": "Phân biệt 字典 (tra từng chữ Hán đơn lẻ) với 词典 (tra từ ghép nhiều chữ), dù tiếng Việt hay gọi chung là \"từ điển\". Lượng từ đi kèm là 本 (一本字典)."
+  },
+  {
+   "chu": "走过",
+   "doc": "zǒuguò",
+   "loai": "v",
+   "nghia": "đi qua, bước ngang qua",
+   "cap": "HSK2",
+   "viDu": "我每天上班都要走过那个公园。",
+   "viDuDoc": "Wǒ měitiān shàngbān dōu yào zǒuguò nàge gōngyuán.",
+   "viDuNghia": "Mỗi ngày đi làm tôi đều đi qua công viên đó.",
+   "cumTu": [
+    "走过公园",
+    "走过桥",
+    "走过马路",
+    "从这里走过"
+   ],
+   "ghiChu": "Ở đây 过 đọc thanh 4 (guò) chỉ hướng \"đi ngang qua, băng qua\", khác với trợ từ 过 thanh nhẹ (zǒuguo, \"đã từng đi\"). Chỉ dùng khi đi bộ; đi bằng xe cộ thì dùng 经过 hoặc 路过."
+  },
+  {
+   "chu": "走进",
+   "doc": "zǒujìn",
+   "loai": "v",
+   "nghia": "đi vào, bước vào",
+   "cap": "HSK2",
+   "viDu": "老师笑着走进了教室。",
+   "viDuDoc": "Lǎoshī xiào zhe zǒujìn le jiàoshì.",
+   "viDuNghia": "Thầy giáo mỉm cười bước vào lớp học.",
+   "cumTu": [
+    "走进教室",
+    "走进房间",
+    "走进公园",
+    "走进来"
+   ],
+   "ghiChu": "Gồm động từ 走 (đi bộ) và bổ ngữ xu hướng 进 (vào trong), dùng khi tự bước vào một không gian hay khu vực. Tân ngữ chỉ nơi chốn đặt sau 走进 (走进教室), không tách chèn vào giữa."
+  },
+  {
+   "chu": "走开",
+   "doc": "zǒukāi",
+   "loai": "v",
+   "nghia": "đi ra chỗ khác, tránh ra",
+   "cap": "HSK2",
+   "viDu": "我走开一会儿，请帮我看看包。",
+   "viDuDoc": "Wǒ zǒukāi yīhuìr, qǐng bāng wǒ kànkan bāo.",
+   "viDuNghia": "Mình đi ra ngoài một lát, bạn trông giúp mình cái túi nhé.",
+   "cumTu": [
+    "走开一会儿",
+    "别走开",
+    "快走开"
+   ],
+   "ghiChu": "Nói về bản thân (走开一会儿) mang nghĩa trung tính là \"rời chỗ một lát\". Nhưng bảo người khác \"你走开\" thì sắc thái khá gắt, thiếu lịch sự (như \"đi chỗ khác đi\"), tránh dùng với người lạ hay cấp trên."
+  },
+  {
+   "chu": "组",
+   "doc": "zǔ",
+   "loai": "n",
+   "nghia": "nhóm, tổ; (lượng từ) nhóm, bộ",
+   "cap": "HSK2",
+   "viDu": "今天上课，我们都在第一组。",
+   "viDuDoc": "Jīntiān shàngkè, wǒmen dōu zài dìyī zǔ.",
+   "viDuNghia": "Hôm nay lên lớp, chúng tôi đều ở chung nhóm một.",
+   "cumTu": [
+    "第一组",
+    "一组",
+    "学习组",
+    "分组"
+   ],
+   "ghiChu": "Vừa là danh từ chỉ tổ/nhóm (第一组), vừa dùng làm lượng từ cho tập hợp người hay vật đi theo bộ (一组同学, 一组照片). Đừng nhìn nhầm mặt chữ với 姐 (jiě, chị gái)."
+  },
+  {
+   "chu": "组长",
+   "doc": "zǔzhǎng",
+   "loai": "n",
+   "nghia": "tổ trưởng, nhóm trưởng",
+   "cap": "HSK2",
+   "viDu": "这件事你先问问组长吧。",
+   "viDuDoc": "Zhè jiàn shì nǐ xiān wènwen zǔzhǎng ba.",
+   "viDuNghia": "Chuyện này bạn hỏi thử nhóm trưởng trước đi.",
+   "cumTu": [
+    "当组长",
+    "小组长",
+    "工作组长"
+   ],
+   "ghiChu": "Chữ 长 trong từ này đọc thanh 3 là zhǎng (người đứng đầu), giống trong 班长 (lớp trưởng), 校长 (hiệu trưởng); người mới học hay đọc nhầm thành cháng (dài)."
+  },
+  {
+   "chu": "作文",
+   "doc": "zuòwén",
+   "loai": "n",
+   "nghia": "bài văn, bài tập làm văn",
+   "cap": "HSK2",
+   "viDu": "你今天的汉语作文写完了吗？",
+   "viDuDoc": "Nǐ jīntiān de Hànyǔ zuòwén xiěwán le ma?",
+   "viDuNghia": "Bạn đã viết xong bài văn tiếng Trung hôm nay chưa?",
+   "cumTu": [
+    "写作文",
+    "一篇作文",
+    "汉语作文",
+    "交作文"
+   ],
+   "ghiChu": "Chủ yếu dùng trong học tập để chỉ bài tập làm văn ở trường hoặc phần thi viết (写作文), không dùng cho bài báo hay bài viết đăng mạng (khi đó dùng 文章). Lượng từ hay dùng là 篇."
+  },
+  {
+   "chu": "作用",
+   "doc": "zuòyòng",
+   "loai": "n",
+   "nghia": "tác dụng, vai trò",
+   "cap": "HSK2",
+   "viDu": "这个药很贵，但是真有作用。",
+   "viDuDoc": "Zhège yào hěn guì, dànshì zhēn yǒu zuòyòng.",
+   "viDuNghia": "Thuốc này đắt thật, nhưng đúng là có tác dụng.",
+   "cumTu": [
+    "有作用",
+    "起作用",
+    "没有作用",
+    "大作用"
+   ],
+   "ghiChu": "Là danh từ, thường đi với động từ 有 (có tác dụng) hoặc 起 (phát huy tác dụng). Không dùng như động từ nối thẳng tân ngữ như cách nói \"tác dụng lên...\" trong tiếng Việt."
+  },
+  {
+   "chu": "座",
+   "doc": "zuò",
+   "loai": "mw",
+   "nghia": "lượng từ cho núi, cầu, tòa nhà lớn",
+   "cap": "HSK2",
+   "viDu": "我们学校后面有一座大山。",
+   "viDuDoc": "Wǒmen xuéxiào hòumiàn yǒu yī zuò dà shān.",
+   "viDuNghia": "Phía sau trường học của chúng tôi có một ngọn núi lớn.",
+   "cumTu": [
+    "一座山",
+    "一座桥",
+    "一座大楼",
+    "一座城市"
+   ],
+   "ghiChu": "Dùng cho các công trình hoặc vật thể to lớn, cố định như núi, cầu, tòa nhà, thành phố (一座山, 一座桥). Chú ý phân biệt mặt chữ với động từ 坐 (ngồi, không có bộ 广)."
+  },
+  {
+   "chu": "做到",
+   "doc": "zuòdào",
+   "loai": "v",
+   "nghia": "làm được, thực hiện được",
+   "cap": "HSK2",
+   "viDu": "每天早上六点起床，我做到了！",
+   "viDuDoc": "Měitiān zǎoshang liù diǎn qǐchuáng, wǒ zuòdào le!",
+   "viDuNghia": "Dậy lúc sáu giờ sáng mỗi ngày, tôi đã làm được rồi!",
+   "cumTu": [
+    "能做到",
+    "做得到",
+    "做不到",
+    "已经做到"
+   ],
+   "ghiChu": "Nhấn mạnh kết quả đã đạt được mục tiêu hoặc lời hứa, khác với 做 chỉ nói hành động làm. Muốn nói \"không thể làm nổi\" phải dùng 做不到 (bổ ngữ khả năng), không nói 不做到."
+  },
+  {
+   "chu": "做法",
+   "doc": "zuòfǎ",
+   "loai": "n",
+   "nghia": "cách làm, phương pháp làm",
+   "cap": "HSK2",
+   "viDu": "这个菜的做法一点儿也不难。",
+   "viDuDoc": "Zhège cài de zuòfǎ yīdiǎnr yě bù nán.",
+   "viDuNghia": "Cách làm món này chẳng khó chút nào.",
+   "cumTu": [
+    "菜的做法",
+    "这种做法",
+    "好的做法",
+    "换个做法"
+   ],
+   "ghiChu": "Dùng được cả cho cách chế biến món ăn (菜的做法) lẫn cách xử lý công việc, ứng xử (你的做法很对). Viết đúng chữ 做 (làm), tránh viết nhầm thành 作 trong 作文 hay 作用."
+  }
+ ]
+}

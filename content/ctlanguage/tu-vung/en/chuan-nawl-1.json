@@ -1,7 +1,7 @@
 {
  "ma": "chuan-nawl-1",
  "nn": "en",
- "ten": "Bù NAWL · từ học thuật còn thiếu",
+ "ten": "Bù NAWL · từ học thuật còn thiếu · 1",
  "moTa": "Từ học thuật (New Academic Word List) mà kho chưa có — gặp dày trong bài đọc IELTS Academic: absorption, approximation, antibody, altitude…",
  "nhom": "ielts",
  "cap": "C1",
@@ -1110,6 +1110,1235 @@
     "transmissible (adj)"
    ],
    "ghiChu": "Dùng rộng rãi cho cả tín hiệu, điện năng lẫn mầm bệnh (viral transmission). Nhấn âm hai /-ˈmɪʃ-/ và lưu ý chính tả có hai chữ \"s\", một chữ \"n\" (khác với động từ gốc \"transmit\")."
+  },
+  {
+   "chu": "occurrence",
+   "doc": "/əˈkʌrəns/",
+   "loai": "n",
+   "nghia": "sự xuất hiện, sự xảy ra; sự việc, hiện tượng",
+   "cap": "C1",
+   "viDu": "Extreme heatwaves have become a frequent occurrence across southern Europe over the past two decades.",
+   "viDuNghia": "Các đợt nắng nóng cực đoan đã trở thành hiện tượng xảy ra thường xuyên ở Nam Âu trong hai thập kỷ qua.",
+   "cumTu": [
+    "a common occurrence",
+    "a rare occurrence",
+    "the occurrence of",
+    "natural occurrence"
+   ],
+   "hoTu": [
+    "occur (v)",
+    "reoccur (v)"
+   ],
+   "ghiChu": "Hay viết sai chính tả thành 'occurence' (thiếu một chữ r) và đọc nhầm nguyên âm đầu thành /ɒ/ thay vì /ə/. Rất chuộng trong IELTS Writing Task 2 để thay cho 'event' hay 'happening' khi nói về hiện tượng."
+  },
+  {
+   "chu": "maternal",
+   "doc": "/məˈtɜːnl/",
+   "loai": "adj",
+   "nghia": "thuộc về người mẹ, bên ngoại; mang tính làm mẹ",
+   "cap": "C1",
+   "viDu": "Improved access to rural clinics has significantly reduced maternal mortality rates in developing countries.",
+   "viDuNghia": "Việc cải thiện khả năng tiếp cận phòng khám nông thôn đã giúp giảm đáng kể tỷ lệ tử vong ở sản phụ tại các nước đang phát triển.",
+   "cumTu": [
+    "maternal mortality",
+    "maternal health",
+    "maternal instinct",
+    "maternal grandmother"
+   ],
+   "hoTu": [
+    "maternity (n)",
+    "maternally (adv)"
+   ],
+   "ghiChu": "Dễ nhầm với 'maternity' (thai sản, danh từ hay ghép trong 'maternity leave') và trái nghĩa với 'paternal' (thuộc về cha/bên nội). Chú ý trọng âm rơi vào âm tiết thứ hai /məˈtɜːnl/."
+  },
+  {
+   "chu": "axis",
+   "doc": "/ˈæksɪs/",
+   "loai": "n",
+   "nghia": "trục (toạ độ, trục quay); phe Trục (Axis powers)",
+   "cap": "C1",
+   "viDu": "In this line graph, the horizontal axis represents time while the vertical axis shows annual revenue.",
+   "viDuNghia": "Trong biểu đồ đường này, trục ngang biểu thị thời gian còn trục dọc thể hiện doanh thu hằng năm.",
+   "cumTu": [
+    "horizontal axis",
+    "vertical axis",
+    "the Earth's axis",
+    "rotate on an axis"
+   ],
+   "hoTu": [
+    "axial (adj)"
+   ],
+   "ghiChu": "Số nhiều bất quy tắc là 'axes' (/ˈæksiːz/), đừng viết 'axises' và tránh nhầm với 'axes' (/ˈæksɪz/, số nhiều của 'axe' - cái rìu). Từ cực kỳ hữu ích khi mô tả biểu đồ trong IELTS Writing Task 1."
+  },
+  {
+   "chu": "locus",
+   "doc": "/ˈləʊkəs/",
+   "loai": "n",
+   "nghia": "vị trí, tâm điểm; vị trí gen trên nhiễm sắc thể (sinh học)",
+   "cap": "C2",
+   "viDu": "Geneticists identified a specific chromosomal locus associated with increased resistance to seasonal viral infections.",
+   "viDuNghia": "Các nhà di truyền học đã xác định một vị trí cụ thể trên nhiễm sắc thể liên quan đến khả năng kháng virus theo mùa cao hơn.",
+   "cumTu": [
+    "gene locus",
+    "locus of control",
+    "chromosomal locus",
+    "the locus of power"
+   ],
+   "hoTu": [
+    "locate (v)",
+    "location (n)"
+   ],
+   "ghiChu": "Số nhiều gốc Latin là 'loci' (/ˈləʊsaɪ/), thường gặp trong di truyền học, toán học (quỹ tích) và tâm lý học ('locus of control' - vị trí kiểm soát). Văn phong rất học thuật, không dùng thay cho 'place' trong giao tiếp hằng ngày."
+  },
+  {
+   "chu": "approximation",
+   "doc": "/əˌprɒksɪˈmeɪʃn/",
+   "loai": "n",
+   "nghia": "sự ước lượng, giá trị xấp xỉ",
+   "cap": "C1",
+   "viDu": "Because exact census figures were unavailable, the economists relied on a rough approximation of household income.",
+   "viDuNghia": "Do không có số liệu điều tra dân số chính xác, các nhà kinh tế phải dựa vào mức ước tính sơ bộ về thu nhập hộ gia đình.",
+   "cumTu": [
+    "a rough approximation",
+    "a close approximation",
+    "an approximation of",
+    "numerical approximation"
+   ],
+   "hoTu": [
+    "approximate (adj)",
+    "approximate (v)",
+    "approximately (adv)"
+   ],
+   "ghiChu": "Thường đi với giới từ 'of' hoặc 'to' ('a close approximation to reality'). Người học hay dùng 'approximately' (phó từ) rất quen nhưng lại ít đổi sang danh từ 'approximation' khi cần diễn đạt trang trọng trong bài viết học thuật."
+  },
+  {
+   "chu": "sin",
+   "doc": "/sɪn/",
+   "loai": "n",
+   "nghia": "tội lỗi (đạo đức, tôn giáo); hành vi sai trái",
+   "cap": "C1",
+   "viDu": "Medieval theologians debated how moral responsibility shaped society's views of virtue and sin.",
+   "viDuNghia": "Các nhà thần học thời Trung cổ tranh luận về cách trách nhiệm đạo đức định hình quan niệm của xã hội về đức hạnh và tội lỗi.",
+   "cumTu": [
+    "commit a sin",
+    "original sin",
+    "deadly sin",
+    "live in sin"
+   ],
+   "hoTu": [
+    "sin (v)",
+    "sinful (adj)",
+    "sinner (n)"
+   ],
+   "ghiChu": "Phân biệt với 'crime' (tội phạm theo luật pháp): 'sin' mang nghĩa tội lỗi về mặt tôn giáo hoặc đạo đức. Lưu ý trong toán học, ký hiệu 'sin' là viết tắt của 'sine' và đọc là /saɪn/, không đọc là /sɪn/."
+  },
+  {
+   "chu": "classification",
+   "doc": "/ˌklæsɪfɪˈkeɪʃn/",
+   "loai": "n",
+   "nghia": "sự phân loại; hệ thống phân loại",
+   "cap": "B2",
+   "viDu": "Modern biology relies on DNA analysis to refine the classification of closely related marine species.",
+   "viDuNghia": "Sinh học hiện đại dựa vào phân tích ADN để hoàn thiện việc phân loại các loài sinh vật biển có họ hàng gần.",
+   "cumTu": [
+    "classification system",
+    "scientific classification",
+    "classification of",
+    "age classification"
+   ],
+   "hoTu": [
+    "classify (v)",
+    "classified (adj)",
+    "class (n)"
+   ],
+   "ghiChu": "Trọng âm chính nằm ngay trước đuôi '-tion' (/ˌklæsɪfɪˈkeɪʃn/), đừng nhấn sai ở âm đầu như động từ 'classify'. Thường dùng với giới từ 'of' (phân loại cái gì) và 'into' (thành các nhóm nào)."
+  },
+  {
+   "chu": "syndrome",
+   "doc": "/ˈsɪndrəʊm/",
+   "loai": "n",
+   "nghia": "hội chứng (y học, tâm lý, xã hội)",
+   "cap": "C1",
+   "viDu": "Chronic workplace stress can gradually trigger burnout syndrome among healthcare professionals working extended shifts.",
+   "viDuNghia": "Căng thẳng công việc kéo dài có thể dần gây ra hội chứng kiệt sức ở các nhân viên y tế phải làm việc tăng ca liên tục.",
+   "cumTu": [
+    "impostor syndrome",
+    "burnout syndrome",
+    "chronic fatigue syndrome",
+    "metabolic syndrome"
+   ],
+   "ghiChu": "Người Việt hay đọc nhầm thành /sɪnˈdrɒm/ theo thói quen phiên âm; chuẩn Anh-Anh nhấn âm đầu với nguyên âm đôi /ˈsɪndrəʊm/. Khác với 'symptom' (triệu chứng đơn lẻ), 'syndrome' là tập hợp nhiều triệu chứng đi cùng nhau."
+  },
+  {
+   "chu": "comparative",
+   "doc": "/kəmˈpærətɪv/",
+   "loai": "adj",
+   "nghia": "so sánh, đối chiếu; tương đối",
+   "cap": "B2",
+   "viDu": "A comparative study of urban transport networks revealed why rail investment lowers commuter emissions.",
+   "viDuNghia": "Một nghiên cứu so sánh các mạng lưới giao thông đô thị đã cho thấy lý do đầu tư vào đường sắt giúp giảm khí thải đi lại.",
+   "cumTu": [
+    "comparative study",
+    "comparative analysis",
+    "comparative advantage",
+    "in comparative comfort"
+   ],
+   "hoTu": [
+    "compare (v)",
+    "comparison (n)",
+    "comparatively (adv)"
+   ],
+   "ghiChu": "Đừng nhầm với 'comparable' (tương đương, có thể sánh được): 'comparative' nghĩa là mang tính so sánh hoặc tương đối. Chú ý trọng âm ở âm thứ hai /kəmˈpærətɪv/, không đọc thành /kɒmˈpeərətɪv/."
+  },
+  {
+   "chu": "activate",
+   "doc": "/ˈæktɪveɪt/",
+   "loai": "v",
+   "nghia": "kích hoạt, khởi động; làm hoạt hóa (sinh hóa)",
+   "cap": "B2",
+   "viDu": "When pathogens enter the bloodstream, specialized proteins immediately activate the body's immune response.",
+   "viDuNghia": "Khi mầm bệnh xâm nhập vào máu, các protein chuyên biệt lập tức kích hoạt phản ứng miễn dịch của cơ thể.",
+   "cumTu": [
+    "activate a mechanism",
+    "activate an alarm",
+    "activate a gene",
+    "activate an account"
+   ],
+   "hoTu": [
+    "activation (n)",
+    "active (adj)",
+    "deactivate (v)"
+   ],
+   "ghiChu": "Là ngoại động từ nên đi thẳng với tân ngữ ('activate a system'), không thêm giới từ 'on' hay 'up'. Chú ý bật rõ âm cuối /t/ và nhấn mạnh âm đầu /ˈæktɪveɪt/."
+  },
+  {
+   "chu": "vocabulary",
+   "doc": "/vəˈkæbjələri/",
+   "loai": "n",
+   "nghia": "vốn từ vựng, hệ thống từ vựng",
+   "cap": "B2",
+   "viDu": "Extensive academic reading helps university students expand their specialized vocabulary across different disciplines.",
+   "viDuNghia": "Việc đọc nhiều tài liệu học thuật giúp sinh viên đại học mở rộng vốn từ vựng chuyên ngành trong nhiều lĩnh vực khác nhau.",
+   "cumTu": [
+    "academic vocabulary",
+    "expand one's vocabulary",
+    "active vocabulary",
+    "rich vocabulary"
+   ],
+   "ghiChu": "Lỗi cực phổ biến của người Việt là nói 'many vocabularies' để chỉ 'nhiều từ mới'; hãy dùng 'many new words' hoặc 'a wide vocabulary' (chỉ dùng số nhiều khi nói về nhiều hệ thống từ vựng khác nhau). Nhấn âm hai /vəˈkæbjələri/."
+  },
+  {
+   "chu": "utterance",
+   "doc": "/ˈʌtərəns/",
+   "loai": "n",
+   "nghia": "phát ngôn, lời nói ra (ngôn ngữ học); sự thốt ra",
+   "cap": "C2",
+   "viDu": "Linguists recorded thousands of spontaneous utterances to examine how toddlers acquire complex sentence structures.",
+   "viDuNghia": "Các nhà ngôn ngữ học đã ghi lại hàng nghìn phát ngôn tự phát để tìm hiểu cách trẻ nhỏ tiếp thu cấu trúc câu phức tạp.",
+   "cumTu": [
+    "spoken utterance",
+    "give utterance to",
+    "single utterance",
+    "spontaneous utterance"
+   ],
+   "hoTu": [
+    "utter (v)",
+    "utterly (adv)"
+   ],
+   "ghiChu": "Từ mang sắc thái học thuật hoặc rất trang trọng, đặc biệt phổ biến trong ngôn ngữ học (chỉ một đơn vị lời nói trọn vẹn) thay cho 'statement' hay 'remark'. Lưu ý động từ 'utter' (thốt ra) khác nghĩa với tính từ 'utter' (hoàn toàn)."
+  },
+  {
+   "chu": "encode",
+   "doc": "/ɪnˈkəʊd/",
+   "loai": "v",
+   "nghia": "mã hóa (dữ liệu, thông tin, ký ức, gen)",
+   "cap": "C1",
+   "viDu": "During deep sleep, the human brain consolidates and encodes newly learned information into long-term memory.",
+   "viDuNghia": "Trong giấc ngủ sâu, não bộ con người củng cố và mã hóa thông tin mới học vào trí nhớ dài hạn.",
+   "cumTu": [
+    "encode information",
+    "encode data",
+    "encode memories",
+    "genetically encoded"
+   ],
+   "hoTu": [
+    "encoding (n)",
+    "encoder (n)",
+    "decode (v)",
+    "code (n)"
+   ],
+   "ghiChu": "Phân biệt với 'encrypt' (mã hóa để bảo mật, tránh người khác đọc được): 'encode' dùng rộng hơn, chỉ việc chuyển thông tin sang một dạng mã nhất định (trong tin học, tâm lý học, di truyền học). Từ trái nghĩa là 'decode'."
+  },
+  {
+   "chu": "induction",
+   "doc": "/ɪnˈdʌkʃn/",
+   "loai": "n",
+   "nghia": "phép quy nạp; sự cảm ứng (vật lý); khóa hội nhập nhân viên mới",
+   "cap": "C1",
+   "viDu": "Scientific induction allows researchers to formulate general theories from repeated empirical observations.",
+   "viDuNghia": "Phép suy luận quy nạp cho phép các nhà nghiên cứu xây dựng lý thuyết khái quát từ những quan sát thực nghiệm lặp lại.",
+   "cumTu": [
+    "logical induction",
+    "electromagnetic induction",
+    "induction programme",
+    "induction course"
+   ],
+   "hoTu": [
+    "induce (v)",
+    "inductive (adj)",
+    "inductively (adv)"
+   ],
+   "ghiChu": "Đừng nhầm với 'deduction' (diễn dịch: từ nguyên lý chung suy ra trường hợp cụ thể), còn 'induction' là quy nạp (từ nhiều quan sát cụ thể rút ra quy luật chung). Trong Anh-Anh, từ này còn hay chỉ buổi định hướng cho nhân viên mới."
+  },
+  {
+   "chu": "manuscript",
+   "doc": "/ˈmænjuskrɪpt/",
+   "loai": "n",
+   "nghia": "bản thảo (bài báo, sách chưa xuất bản); bản chép tay cổ",
+   "cap": "C1",
+   "viDu": "Every submitted manuscript undergoes rigorous peer review before being accepted by an international academic journal.",
+   "viDuNghia": "Mọi bản thảo gửi đến đều phải trải qua quá trình phản biện nghiêm ngặt trước khi được tạp chí học thuật quốc tế chấp nhận.",
+   "cumTu": [
+    "submit a manuscript",
+    "illuminated manuscript",
+    "unpublished manuscript",
+    "original manuscript"
+   ],
+   "ghiChu": "Chú ý cụm phụ âm cuối /-pt/ và nhấn âm đầu /ˈmænjuskrɪpt/, không nhấn âm cuối. Trong giới xuất bản và nghiên cứu, 'manuscript' dùng cho cả bản thảo đánh máy gửi đăng tạp chí, không chỉ tài liệu viết tay."
+  },
+  {
+   "chu": "commonly",
+   "doc": "/ˈkɒmənli/",
+   "loai": "adv",
+   "nghia": "thường xuyên, phổ biến, hay được (dùng/biết đến)",
+   "cap": "B2",
+   "viDu": "Renewable energy subsidies are commonly used by governments to accelerate the transition away from fossil fuels.",
+   "viDuNghia": "Các khoản trợ cấp năng lượng tái tạo thường được chính phủ sử dụng để đẩy nhanh quá trình rời bỏ nhiên liệu hóa thạch.",
+   "cumTu": [
+    "commonly known as",
+    "commonly used",
+    "commonly held belief",
+    "most commonly"
+   ],
+   "hoTu": [
+    "common (adj)",
+    "uncommon (adj)",
+    "commonality (n)"
+   ],
+   "ghiChu": "Hay đứng trước phân từ quá khứ trong cấu trúc bị động học thuật như 'commonly known as' hay 'commonly associated with'. Tránh dùng thay cho 'usually' khi nói về thói quen cá nhân hằng ngày (nói 'I usually wake up early', không nói 'I commonly wake up early')."
+  },
+  {
+   "chu": "grammatical",
+   "doc": "/ɡrəˈmætɪkl/",
+   "loai": "adj",
+   "nghia": "thuộc về ngữ pháp; đúng ngữ pháp",
+   "cap": "B2",
+   "viDu": "Automated writing tools can detect basic grammatical errors, yet they often struggle with subtle contextual nuance.",
+   "viDuNghia": "Các công cụ viết tự động có thể phát hiện lỗi ngữ pháp cơ bản, nhưng thường gặp khó khăn với những sắc thái ngữ cảnh tinh tế.",
+   "cumTu": [
+    "grammatical error",
+    "grammatical structure",
+    "grammatical accuracy",
+    "grammatical rule"
+   ],
+   "hoTu": [
+    "grammar (n)",
+    "grammatically (adv)",
+    "ungrammatical (adj)"
+   ],
+   "ghiChu": "Trọng âm dịch chuyển sang âm tiết thứ hai /ɡrəˈmætɪkl/, khác với danh từ 'grammar' (/ˈɡræmə/) nhấn âm đầu. Đây cũng là thuật ngữ trong tiêu chí chấm IELTS Writing và Speaking ('Grammatical Range and Accuracy')."
+  },
+  {
+   "chu": "amplitude",
+   "doc": "/ˈæmplɪtjuːd/",
+   "loai": "n",
+   "nghia": "biên độ (sóng, dao động); độ rộng, mức độ lớn",
+   "cap": "C2",
+   "viDu": "Seismographs measure the amplitude of seismic waves to estimate the total energy released by an earthquake.",
+   "viDuNghia": "Máy đo địa chấn đo biên độ sóng địa chấn để ước tính tổng năng lượng giải phóng từ một trận động đất.",
+   "cumTu": [
+    "wave amplitude",
+    "high amplitude",
+    "amplitude modulation",
+    "peak amplitude"
+   ],
+   "hoTu": [
+    "ample (adj)",
+    "amplify (v)",
+    "amplification (n)"
+   ],
+   "ghiChu": "Phát âm chuẩn Anh-Anh có âm /j/ ở đuôi /-tjuːd/ (/ˈæmplɪtjuːd/), khác với Anh-Mỹ /-tuːd/. Tránh nhầm với 'altitude' (độ cao so với mực nước biển) hay 'attitude' (thái độ)."
+  },
+  {
+   "chu": "cortex",
+   "doc": "/ˈkɔːteks/",
+   "loai": "n",
+   "nghia": "vỏ não; lớp vỏ ngoài của cơ quan (giải phẫu, thực vật)",
+   "cap": "C2",
+   "viDu": "Functional brain scans show that the prefrontal cortex plays a vital role in complex decision-making.",
+   "viDuNghia": "Ảnh chụp não chức năng cho thấy vỏ não trước trán đóng vai trò thiết yếu trong việc ra quyết định phức tạp.",
+   "cumTu": [
+    "cerebral cortex",
+    "prefrontal cortex",
+    "visual cortex",
+    "motor cortex"
+   ],
+   "hoTu": [
+    "cortical (adj)"
+   ],
+   "ghiChu": "Dạng tính từ tương ứng là 'cortical', còn số nhiều học thuật là 'cortices' (hoặc 'cortexes'). Lưu ý âm Anh-Anh không bật /r/ ở giữa (/ˈkɔːteks/) và đừng bỏ âm cuối /-ks/."
+  },
+  {
+   "chu": "systematic",
+   "doc": "/ˌsɪstəˈmætɪk/",
+   "loai": "adj",
+   "nghia": "có hệ thống, bài bản, theo quy trình rõ ràng",
+   "cap": "B2",
+   "viDu": "Conducting a systematic review of existing clinical trials requires strict criteria for selecting reliable evidence.",
+   "viDuNghia": "Việc thực hiện tổng quan có hệ thống các thử nghiệm lâm sàng hiện có đòi hỏi tiêu chí chặt chẽ để chọn lọc bằng chứng đáng tin cậy.",
+   "cumTu": [
+    "systematic review",
+    "systematic approach",
+    "systematic analysis",
+    "systematic error"
+   ],
+   "hoTu": [
+    "system (n)",
+    "systematically (adv)",
+    "systematize (v)"
+   ],
+   "ghiChu": "Rất dễ nhầm với 'systemic' (mang tính hệ thống, ăn sâu vào toàn bộ cơ chế/cơ thể như 'systemic racism'): 'systematic' nghĩa là làm việc có phương pháp, ngăn nắp, theo trình tự. Trọng âm chính rơi vào âm tiết thứ ba /-ˈmæt-/."
+  },
+  {
+   "chu": "dependence",
+   "doc": "/dɪˈpendəns/",
+   "loai": "n",
+   "nghia": "sự phụ thuộc, lệ thuộc; tình trạng nghiện",
+   "cap": "C1",
+   "viDu": "Reducing economic dependence on imported fuel remains a major strategic priority for island nations.",
+   "viDuNghia": "Giảm sự phụ thuộc kinh tế vào nhiên liệu nhập khẩu vẫn là ưu tiên chiến lược hàng đầu của các quốc đảo.",
+   "cumTu": [
+    "dependence on",
+    "heavy dependence",
+    "economic dependence",
+    "drug dependence"
+   ],
+   "hoTu": [
+    "depend (v)",
+    "dependent (adj)",
+    "independence (n)"
+   ],
+   "ghiChu": "Luôn đi kèm giới từ 'on' hoặc 'upon' ('dependence on fossil fuels'), không dùng 'with' hay 'to'. Chú ý danh từ viết đuôi '-ence' còn tính từ 'dependent' viết đuôi '-ent', rất hay bị viết nhầm."
+  },
+  {
+   "chu": "substitution",
+   "doc": "/ˌsʌbstɪˈtjuːʃn/",
+   "loai": "n",
+   "nghia": "sự thay thế, phép thế (toán, hóa, ngôn ngữ)",
+   "cap": "C1",
+   "viDu": "Dietary substitution of whole fruit for refined sugar can lower the risk of developing type 2 diabetes.",
+   "viDuNghia": "Việc thay thế đường tinh luyện bằng trái cây nguyên quả trong chế độ ăn có thể giảm nguy cơ mắc tiểu đường tuýp 2.",
+   "cumTu": [
+    "substitution of A for B",
+    "lexical substitution",
+    "import substitution",
+    "make a substitution"
+   ],
+   "hoTu": [
+    "substitute (v)",
+    "substitute (n)",
+    "substitutable (adj)"
+   ],
+   "ghiChu": "Cẩn thận giới từ đi kèm: 'substitution of A for B' nghĩa là dùng A thay thế cho B (A là cái mới), ngược với trật tự của 'replace B with A'. Nhấn âm tiết thứ ba /ˌsʌbstɪˈtjuːʃn/."
+  },
+  {
+   "chu": "conceptual",
+   "doc": "/kənˈseptʃuəl/",
+   "loai": "adj",
+   "nghia": "thuộc về khái niệm, mang tính lý thuyết, trừu tượng",
+   "cap": "C1",
+   "viDu": "Before collecting survey data, doctoral candidates must establish a clear conceptual framework for their dissertation.",
+   "viDuNghia": "Trước khi thu thập dữ liệu khảo sát, các nghiên cứu sinh phải xây dựng khung khái niệm rõ ràng cho luận án của mình.",
+   "cumTu": [
+    "conceptual framework",
+    "conceptual model",
+    "conceptual understanding",
+    "conceptual art"
+   ],
+   "hoTu": [
+    "concept (n)",
+    "conceptually (adv)",
+    "conceptualize (v)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm thứ hai /kənˈseptʃuəl/, khác với danh từ 'concept' (/ˈkɒnsept/) nhấn âm đầu. Rất hay xuất hiện trong viết học thuật đại học qua cụm cố định 'conceptual framework' (khung khái niệm)."
+  },
+  {
+   "chu": "detection",
+   "doc": "/dɪˈtekʃn/",
+   "loai": "n",
+   "nghia": "sự phát hiện, dò tìm (bệnh, lỗi, tín hiệu)",
+   "cap": "C1",
+   "viDu": "Early detection through regular screening programmes dramatically improves survival rates for several types of cancer.",
+   "viDuNghia": "Phát hiện sớm thông qua các chương trình tầm soát định kỳ giúp cải thiện đáng kể tỷ lệ sống sót ở nhiều loại ung thư.",
+   "cumTu": [
+    "early detection",
+    "escape detection",
+    "fraud detection",
+    "detection rate"
+   ],
+   "hoTu": [
+    "detect (v)",
+    "detector (n)",
+    "detectable (adj)"
+   ],
+   "ghiChu": "Khác với 'discovery' (khám phá ra điều mới chưa từng biết đến), 'detection' nhấn mạnh việc dò ra thứ ẩn giấu, khó thấy như bệnh lý, gian lận hay chất độc. Rất hay dùng trong cụm 'early detection' ở IELTS Writing."
+  },
+  {
+   "chu": "neural",
+   "doc": "/ˈnjʊərəl/",
+   "loai": "adj",
+   "nghia": "thuộc về thần kinh, nơ-ron",
+   "cap": "C1",
+   "viDu": "Artificial neural networks process vast image datasets to recognize patterns with remarkable speed and accuracy.",
+   "viDuNghia": "Mạng nơ-ron nhân tạo xử lý các tập dữ liệu hình ảnh khổng lồ để nhận diện quy luật với tốc độ và độ chính xác ấn tượng.",
+   "cumTu": [
+    "neural network",
+    "neural pathway",
+    "neural activity",
+    "neural plasticity"
+   ],
+   "hoTu": [
+    "neuron (n)",
+    "neurology (n)",
+    "neuroscience (n)"
+   ],
+   "ghiChu": "Rất dễ nhầm chính tả và phát âm với 'neutral' (trung lập, /ˈnjuːtrəl/). Trong tiếng Anh hiện đại, 'neural' vừa dùng trong sinh học thần kinh vừa cực kỳ phổ biến trong lĩnh vực trí tuệ nhân tạo ('neural network')."
+  },
+  {
+   "chu": "enzyme",
+   "doc": "/ˈenzaɪm/",
+   "loai": "n",
+   "nghia": "enzym, men sinh học (chất xúc tác sinh học)",
+   "cap": "C1",
+   "viDu": "Digestive enzymes break down complex dietary proteins into smaller amino acids that the intestine can absorb.",
+   "viDuNghia": "Các enzym tiêu hóa phân giải protein phức tạp trong thức ăn thành những axit amin nhỏ hơn mà ruột có thể hấp thụ.",
+   "cumTu": [
+    "digestive enzyme",
+    "enzyme activity",
+    "enzyme deficiency",
+    "liver enzyme"
+   ],
+   "hoTu": [
+    "enzymatic (adj)"
+   ],
+   "ghiChu": "Người Việt rất hay đọc sai âm tiết thứ hai thành /ɪm/ theo thói quen tiếng Việt ('en-zim'); phát âm chuẩn tiếng Anh là /ˈenzaɪm/ (vần /aɪm/) và nhấn âm đầu."
+  },
+  {
+   "chu": "conception",
+   "doc": "/kənˈsepʃn/",
+   "loai": "n",
+   "nghia": "quan niệm, nhận thức; sự hình thành ý tưởng; sự thụ thai",
+   "cap": "C1",
+   "viDu": "Historical archives reveal how public conceptions of childhood shifted considerably after the Industrial Revolution.",
+   "viDuNghia": "Tư liệu lưu trữ lịch sử cho thấy quan niệm của công chúng về tuổi thơ đã thay đổi đáng kể sau Cách mạng Công nghiệp.",
+   "cumTu": [
+    "have no conception of",
+    "popular conception",
+    "from conception to completion",
+    "moment of conception"
+   ],
+   "hoTu": [
+    "conceive (v)",
+    "misconception (n)",
+    "conceivable (adj)"
+   ],
+   "ghiChu": "Phân biệt với 'concept' (khái niệm trừu tượng chung): 'conception' nhấn mạnh cách một người hoặc xã hội hình dung về điều gì đó, và trong y học còn nghĩa là sự thụ thai. Từ phái sinh rất hay gặp trong IELTS là 'misconception' (hiểu lầm)."
+  },
+  {
+   "chu": "ex",
+   "doc": "/eks/",
+   "loai": "part",
+   "nghia": "cựu-, trước đây (tiền tố chỉ chức vụ, vai trò cũ)",
+   "cap": "B2",
+   "viDu": "Vocational training programmes help ex-offenders secure stable employment and lower regional reoffending rates.",
+   "viDuNghia": "Các chương trình đào tạo nghề giúp người từng phạm tội tìm được việc làm ổn định và giảm tỷ lệ tái phạm trong khu vực.",
+   "cumTu": [
+    "ex-president",
+    "ex-employee",
+    "ex-offender",
+    "ex-student"
+   ],
+   "ghiChu": "Khi dùng làm tiền tố trước danh từ, luôn có dấu gạch nối ('ex-minister', 'ex-member'), còn nếu muốn văn phong trang trọng nhất trong bài viết học thuật, nên dùng tính từ 'former'. Đứng một mình làm danh từ ('my ex' - người yêu cũ) chỉ dùng trong văn nói thân mật."
+  },
+  {
+   "chu": "sperm",
+   "doc": "/spɜːm/",
+   "loai": "n",
+   "nghia": "tinh trùng; tinh dịch (sinh học)",
+   "cap": "C1",
+   "viDu": "Environmental pollutants such as heavy metals have been linked to declining sperm quality in several population studies.",
+   "viDuNghia": "Các chất ô nhiễm môi trường như kim loại nặng được cho là có liên quan đến sự suy giảm chất lượng tinh trùng trong nhiều nghiên cứu dân số.",
+   "cumTu": [
+    "sperm cell",
+    "sperm count",
+    "sperm donor",
+    "sperm bank"
+   ],
+   "ghiChu": "Vừa dùng như danh từ không đếm được, vừa có dạng số nhiều giữ nguyên là 'sperm' (không thêm '-s', ví dụ 'millions of sperm'). Chú ý đọc nguyên âm dài /ɜː/ kiểu Anh-Anh, không bật âm /r/."
+  },
+  {
+   "chu": "quantitative",
+   "doc": "/ˈkwɒntɪtətɪv/",
+   "loai": "adj",
+   "nghia": "định lượng, liên quan đến số liệu đo đếm được",
+   "cap": "C1",
+   "viDu": "Sociologists frequently combine quantitative survey statistics with in-depth interviews to validate their research findings.",
+   "viDuNghia": "Các nhà xã hội học thường kết hợp số liệu khảo sát định lượng với phỏng vấn sâu để kiểm chứng kết quả nghiên cứu.",
+   "cumTu": [
+    "quantitative research",
+    "quantitative data",
+    "quantitative analysis",
+    "quantitative easing"
+   ],
+   "hoTu": [
+    "quantity (n)",
+    "quantify (v)",
+    "quantitatively (adv)"
+   ],
+   "ghiChu": "Hay bị nhầm lẫn cả viết lẫn đọc với từ đối lập 'qualitative' (định tính). Đừng đọc nuốt âm tiết ở giữa; chuẩn Anh-Anh có bốn âm tiết và nhấn âm đầu /ˈkwɒntɪtətɪv/."
+  },
+  {
+   "chu": "instability",
+   "doc": "/ˌɪnstəˈbɪləti/",
+   "loai": "n",
+   "nghia": "sự bất ổn, tình trạng không ổn định",
+   "cap": "C1",
+   "viDu": "Prolonged political instability often discourages foreign investors from funding long-term manufacturing projects in emerging markets.",
+   "viDuNghia": "Tình trạng bất ổn chính trị kéo dài thường khiến các nhà đầu tư nước ngoài e ngại tài trợ cho các dự án sản xuất dài hạn ở thị trường mới nổi.",
+   "cumTu": [
+    "political instability",
+    "economic instability",
+    "financial instability",
+    "emotional instability"
+   ],
+   "hoTu": [
+    "stable (adj)",
+    "unstable (adj)",
+    "stability (n)"
+   ],
+   "ghiChu": "Lỗi cực phổ biến là viết thành 'unstability' theo tính từ 'unstable'; danh từ phủ định chuẩn phải dùng tiền tố 'in-' ('instability'). Rất hữu ích trong IELTS Writing Task 2 về chủ đề kinh tế và xã hội."
+  },
+  {
+   "chu": "specification",
+   "doc": "/ˌspesɪfɪˈkeɪʃn/",
+   "loai": "n",
+   "nghia": "thông số kỹ thuật; bản mô tả yêu cầu chi tiết",
+   "cap": "C1",
+   "viDu": "All bridge components must meet strict engineering specifications before construction teams can begin final assembly.",
+   "viDuNghia": "Mọi bộ phận của cây cầu phải đáp ứng các thông số kỹ thuật nghiêm ngặt trước khi đội thi công có thể bắt đầu lắp ráp hoàn thiện.",
+   "cumTu": [
+    "technical specification",
+    "design specification",
+    "meet specifications",
+    "build to specification"
+   ],
+   "hoTu": [
+    "specify (v)",
+    "specific (adj)",
+    "specifically (adv)"
+   ],
+   "ghiChu": "Thường dùng ở dạng số nhiều 'specifications' khi nói về bộ thông số kỹ thuật của sản phẩm hoặc dự án (trong giao tiếp công việc hay viết tắt là 'specs'). Nhấn trọng âm chính ở âm thứ tư /-ˈkeɪ-/."
+  },
+  {
+   "chu": "classify",
+   "doc": "/ˈklæsɪfaɪ/",
+   "loai": "v",
+   "nghia": "phân loại, xếp loại; xếp vào diện bảo mật",
+   "cap": "B2",
+   "viDu": "Botanists classify flowering plants according to shared structural traits and evolutionary relationships.",
+   "viDuNghia": "Các nhà thực vật học phân loại thực vật có hoa dựa trên đặc điểm cấu trúc chung và mối quan hệ tiến hóa.",
+   "cumTu": [
+    "classify as",
+    "classify into",
+    "classify according to",
+    "classify data"
+   ],
+   "hoTu": [
+    "classification (n)",
+    "classified (adj)",
+    "classifier (n)"
+   ],
+   "ghiChu": "Hay dùng ở thể bị động với hai giới từ khác nghĩa: 'be classified into groups' (được chia thành các nhóm) và 'be classified as endangered' (được xếp vào diện nguy cấp). Chú ý đuôi '-fy' đọc là /faɪ/, nhấn âm đầu."
+  },
+  {
+   "chu": "physician",
+   "doc": "/fɪˈzɪʃn/",
+   "loai": "n",
+   "nghia": "bác sĩ y khoa, bác sĩ nội khoa",
+   "cap": "C1",
+   "viDu": "Shortages of primary care physicians have forced many rural hospitals to expand telemedicine consultations.",
+   "viDuNghia": "Tình trạng thiếu bác sĩ chăm sóc ban đầu đã buộc nhiều bệnh viện nông thôn phải mở rộng dịch vụ khám bệnh từ xa.",
+   "cumTu": [
+    "primary care physician",
+    "family physician",
+    "attending physician",
+    "consult a physician"
+   ],
+   "ghiChu": "Lỗi nhầm nghĩa rất phổ biến của người Việt là tưởng 'physician' là 'nhà vật lý' (nhà vật lý là 'physicist' /ˈfɪzɪsɪst/). Trong Anh-Anh, 'physician' thường chỉ bác sĩ nội khoa (phân biệt với 'surgeon' - bác sĩ phẫu thuật), còn trong Anh-Mỹ chỉ bác sĩ nói chung."
+  },
+  {
+   "chu": "computation",
+   "doc": "/ˌkɒmpjuˈteɪʃn/",
+   "loai": "n",
+   "nghia": "sự tính toán, xử lý tính toán (máy tính, toán học)",
+   "cap": "C1",
+   "viDu": "High-resolution climate simulations require massive parallel computation to predict regional rainfall patterns accurately.",
+   "viDuNghia": "Các mô phỏng khí hậu độ phân giải cao đòi hỏi năng lực tính toán song song khổng lồ để dự báo chính xác quy luật mưa theo vùng.",
+   "cumTu": [
+    "parallel computation",
+    "numerical computation",
+    "complex computation",
+    "quantum computation"
+   ],
+   "hoTu": [
+    "compute (v)",
+    "computer (n)",
+    "computational (adj)"
+   ],
+   "ghiChu": "So với 'calculation' (tính toán số học nói chung), 'computation' trang trọng hơn và thường gắn với tính toán phức tạp bằng thuật toán hoặc máy tính. Chú ý trọng âm rơi vào âm thứ ba /-ˈteɪ-/, nguyên âm đầu là /ɒ/."
+  },
+  {
+   "chu": "oral",
+   "doc": "/ˈɔːrəl/",
+   "loai": "adj",
+   "nghia": "bằng lời nói, vấn đáp; thuộc về miệng, đường uống (y học)",
+   "cap": "B2",
+   "viDu": "Undergraduate students must complete both a written dissertation and an oral examination before graduating.",
+   "viDuNghia": "Sinh viên đại học phải hoàn thành cả luận văn viết lẫn kỳ thi vấn đáp trước khi tốt nghiệp.",
+   "cumTu": [
+    "oral examination",
+    "oral presentation",
+    "oral history",
+    "oral medication"
+   ],
+   "hoTu": [
+    "orally (adv)"
+   ],
+   "ghiChu": "Phân biệt với 'verbal' (liên quan đến ngôn từ, đôi khi gồm cả viết) và tránh nhầm phát âm với 'aural' (thuộc thính giác, trong Anh-Anh đồng âm /ˈɔːrəl/). Thường chỉ đứng trước danh từ ('an oral exam'), hiếm khi đặt sau động từ 'be'."
+  },
+  {
+   "chu": "mid",
+   "doc": "/mɪd/",
+   "loai": "adj",
+   "nghia": "giữa, ở khoảng giữa (chỉ đứng trước danh từ)",
+   "cap": "B2",
+   "viDu": "Manufacturing output fell sharply during the mid-1990s before recovering through export-oriented trade reforms.",
+   "viDuNghia": "Sản lượng sản xuất giảm mạnh vào giữa thập niên 1990 trước khi phục hồi nhờ các cải cách thương mại hướng về xuất khẩu.",
+   "cumTu": [
+    "in mid-air",
+    "the mid-1990s",
+    "mid-century",
+    "mid-level"
+   ],
+   "hoTu": [
+    "middle (n)",
+    "midst (n)",
+    "midway (adv)"
+   ],
+   "ghiChu": "Chỉ dùng đứng ngay trước danh từ (thường có gạch nối như 'mid-century', 'mid-March', 'mid-level'), tuyệt đối không dùng độc lập sau động từ 'be' hay thay cho 'in the middle of'. Rất hữu ích để mô tả mốc thời gian trong IELTS Writing Task 1."
+  },
+  {
+   "chu": "variant",
+   "doc": "/ˈveəriənt/",
+   "loai": "n",
+   "nghia": "biến thể, dạng biến đổi (sinh học, ngôn ngữ)",
+   "cap": "C1",
+   "viDu": "Public health laboratories continuously sequence viral samples to monitor whether new variants evade existing vaccines.",
+   "viDuNghia": "Các phòng thí nghiệm y tế công cộng liên tục giải trình tự mẫu virus để theo dõi liệu các biến thể mới có né tránh được vắc-xin hiện tại hay không.",
+   "cumTu": [
+    "genetic variant",
+    "viral variant",
+    "regional variant",
+    "spelling variant"
+   ],
+   "hoTu": [
+    "vary (v)",
+    "variation (n)",
+    "variable (adj)"
+   ],
+   "ghiChu": "Đừng nhầm với 'variation' (sự biến thiên, mức độ thay đổi) hay 'variable' (biến số): 'variant' là danh từ đếm được chỉ chính phiên bản/biến thể cụ thể. Phát âm Anh-Anh bắt đầu bằng nguyên âm đôi /ˈveə-/."
+  },
+  {
+   "chu": "evolutionary",
+   "doc": "/ˌiːvəˈluːʃənəri/",
+   "loai": "adj",
+   "nghia": "thuộc về tiến hóa; mang tính phát triển dần dần",
+   "cap": "C1",
+   "viDu": "Fossil discoveries in East Africa have transformed our understanding of early human evolutionary history.",
+   "viDuNghia": "Những phát hiện hóa thạch ở Đông Phi đã làm thay đổi nhận thức của chúng ta về lịch sử tiến hóa sơ khai của loài người.",
+   "cumTu": [
+    "evolutionary biology",
+    "evolutionary process",
+    "evolutionary theory",
+    "evolutionary change"
+   ],
+   "hoTu": [
+    "evolve (v)",
+    "evolution (n)",
+    "evolutionist (n)"
+   ],
+   "ghiChu": "Phân biệt rõ với 'revolutionary' (mang tính cách mạng, thay đổi đột ngột): 'evolutionary' chỉ sự tiến hóa hoặc chuyển biến từ từ qua thời gian dài. Trong Anh-Anh, âm tiết đầu thường đọc là /iː/ (/ˌiːvəˈluːʃənəri/)."
+  },
+  {
+   "chu": "estimation",
+   "doc": "/ˌestɪˈmeɪʃn/",
+   "loai": "n",
+   "nghia": "sự ước tính, phép ước lượng; sự đánh giá, nhìn nhận",
+   "cap": "C1",
+   "viDu": "Accurate estimation of future groundwater reserves depends on long-term rainfall records and satellite imagery.",
+   "viDuNghia": "Việc ước tính chính xác trữ lượng nước ngầm trong tương lai phụ thuộc vào dữ liệu lượng mưa dài hạn và ảnh vệ tinh.",
+   "cumTu": [
+    "in one's estimation",
+    "cost estimation",
+    "statistical estimation",
+    "rise in someone's estimation"
+   ],
+   "hoTu": [
+    "estimate (v)",
+    "estimate (n)",
+    "underestimate (v)",
+    "overestimate (v)"
+   ],
+   "ghiChu": "Phân biệt với 'estimate' (danh từ đếm được chỉ con số/bản ước tính cụ thể như 'a rough estimate'): 'estimation' thường không đếm được, chỉ quá trình ước lượng hoặc sự đánh giá chủ quan ('in my estimation')."
+  },
+  {
+   "chu": "nonlinear",
+   "doc": "/ˌnɒnˈlɪniə/",
+   "loai": "adj",
+   "nghia": "phi tuyến tính; không theo đường thẳng",
+   "cap": "C1",
+   "viDu": "Climate scientists rely on nonlinear models to predict sudden shifts in global weather patterns.",
+   "viDuNghia": "Các nhà khoa học khí hậu dựa vào những mô hình phi tuyến tính để dự báo các biến đổi đột ngột của thời tiết toàn cầu.",
+   "cumTu": [
+    "nonlinear equation",
+    "nonlinear relationship",
+    "nonlinear model"
+   ],
+   "hoTu": [
+    "linear (adj)",
+    "nonlinearity (n)",
+    "linearly (adv)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm tiết thứ hai /ˈlɪn/, tránh đọc nhầm thành /laɪ/. Thường xuất hiện trong toán học, khoa học dữ liệu và bài đọc IELTS Academic khi mô tả quan hệ không tăng giảm tỷ lệ thuận."
+  },
+  {
+   "chu": "compact",
+   "doc": "/kəmˈpækt/",
+   "loai": "adj",
+   "nghia": "gọn nhẹ; nén chặt, đặc khít",
+   "cap": "B2",
+   "viDu": "Modern urban planners prefer compact cities because they lower commuting distances and energy consumption.",
+   "viDuNghia": "Các nhà quy hoạch đô thị hiện đại ưa chuộng mô hình thành phố nén vì chúng giảm quãng đường di chuyển và lượng tiêu thụ năng lượng.",
+   "cumTu": [
+    "compact design",
+    "compact city",
+    "compact structure"
+   ],
+   "hoTu": [
+    "compaction (n)",
+    "compactly (adv)",
+    "compactness (n)"
+   ],
+   "ghiChu": "Ở dạng tính từ nhấn âm hai /kəmˈpækt/, không nhấn âm đầu như danh từ /ˈkɒmpækt/ (hiệp ước, hộp phấn). Chú ý bật rõ âm cuối /kt/; rất hữu ích trong IELTS Writing chủ đề đô thị hóa hoặc công nghệ."
+  },
+  {
+   "chu": "morphology",
+   "doc": "/mɔːˈfɒlədʒi/",
+   "loai": "n",
+   "nghia": "hình thái học (sinh học, ngôn ngữ học)",
+   "cap": "C1",
+   "viDu": "By analyzing leaf morphology, botanists can classify closely related plant species more accurately.",
+   "viDuNghia": "Bằng cách phân tích hình thái học của lá, các nhà thực vật học có thể phân loại những loài cây có họ hàng gần chính xác hơn.",
+   "cumTu": [
+    "cell morphology",
+    "plant morphology",
+    "word morphology"
+   ],
+   "hoTu": [
+    "morphological (adj)",
+    "morphologically (adv)",
+    "morphologist (n)"
+   ],
+   "ghiChu": "Nhấn âm thứ hai /ˈfɒl/, người Việt hay đọc sai trọng âm về âm đầu. Là danh từ không đếm được khi chỉ bộ môn khoa học, hay gặp trong bài đọc học thuật về sinh học và ngôn ngữ học."
+  },
+  {
+   "chu": "separation",
+   "doc": "/ˌsepəˈreɪʃən/",
+   "loai": "n",
+   "nghia": "sự tách biệt, sự phân tách; sự ly thân",
+   "cap": "B2",
+   "viDu": "Effective waste separation at the household level significantly improves city recycling rates.",
+   "viDuNghia": "Việc phân tách rác hiệu quả ngay tại hộ gia đình giúp cải thiện đáng kể tỷ lệ tái chế của thành phố.",
+   "cumTu": [
+    "waste separation",
+    "separation of powers",
+    "clear separation"
+   ],
+   "hoTu": [
+    "separate (v)",
+    "separate (adj)",
+    "separately (adv)"
+   ],
+   "ghiChu": "Rất dễ viết sai chính tả thành \"seperation\" (chữ đúng là -par-). Thường đi với giới từ \"from\" hoặc \"between\" (separation between A and B) trong văn viết trang trọng."
+  },
+  {
+   "chu": "convergence",
+   "doc": "/kənˈvɜːdʒəns/",
+   "loai": "n",
+   "nghia": "sự hội tụ; sự đồng quy",
+   "cap": "C1",
+   "viDu": "The convergence of digital media and mobile computing has reshaped how students access information.",
+   "viDuNghia": "Sự hội tụ giữa truyền thông số và điện toán di động đã định hình lại cách sinh viên tiếp cận thông tin.",
+   "cumTu": [
+    "technological convergence",
+    "point of convergence",
+    "economic convergence"
+   ],
+   "hoTu": [
+    "converge (v)",
+    "convergent (adj)"
+   ],
+   "ghiChu": "Nhấn âm hai /ˈvɜː/, nhớ đọc rõ âm cuối /ns/ và phân biệt với từ trái nghĩa \"divergence\" (sự phân kỳ). Trong bài viết học thuật thường đi với giới từ \"of\" hoặc \"between\"."
+  },
+  {
+   "chu": "sufficiently",
+   "doc": "/səˈfɪʃəntli/",
+   "loai": "adv",
+   "nghia": "một cách đầy đủ, đủ mức",
+   "cap": "B2",
+   "viDu": "The sample size was not sufficiently large to draw reliable conclusions about the entire population.",
+   "viDuNghia": "Cỡ mẫu chưa đủ lớn để rút ra những kết luận đáng tin cậy về toàn bộ quần thể.",
+   "cumTu": [
+    "sufficiently large",
+    "sufficiently accurate",
+    "sufficiently detailed"
+   ],
+   "hoTu": [
+    "sufficient (adj)",
+    "sufficiency (n)",
+    "insufficient (adj)",
+    "insufficiently (adv)"
+   ],
+   "ghiChu": "Là cách diễn đạt học thuật hơn \"enough\" và luôn đứng trước tính từ hoặc phó từ (sufficiently large), ngược vị trí với \"enough\" (large enough). Rất phù hợp để nâng cấp từ vựng trong IELTS Writing."
+  },
+  {
+   "chu": "interface",
+   "doc": "/ˈɪntəfeɪs/",
+   "loai": "n",
+   "nghia": "giao diện; bề mặt tiếp xúc, điểm giao thoa",
+   "cap": "B2",
+   "viDu": "A clear user interface reduces training costs and helps researchers manage complex datasets easily.",
+   "viDuNghia": "Một giao diện người dùng rõ ràng giúp giảm chi phí đào tạo và hỗ trợ nhà nghiên cứu quản lý các tập dữ liệu phức tạp dễ dàng.",
+   "cumTu": [
+    "user interface",
+    "graphical interface",
+    "at the interface between"
+   ],
+   "hoTu": [
+    "interface (v)"
+   ],
+   "ghiChu": "Ngoài nghĩa quen thuộc \"giao diện phần mềm\", trong văn học thuật từ này còn chỉ vùng giao thoa giữa hai lĩnh vực hoặc hai bề mặt (the interface between science and policy). Nhấn âm đầu /ˈɪn/ và giữ âm cuối /s/."
+  },
+  {
+   "chu": "verbal",
+   "doc": "/ˈvɜːbəl/",
+   "loai": "adj",
+   "nghia": "bằng lời nói; thuộc ngôn từ",
+   "cap": "B2",
+   "viDu": "Early childhood teachers emphasize both verbal communication and visual cues to support language development.",
+   "viDuNghia": "Giáo viên mầm non chú trọng cả giao tiếp bằng lời nói lẫn tín hiệu trực quan để hỗ trợ phát triển ngôn ngữ.",
+   "cumTu": [
+    "verbal communication",
+    "verbal agreement",
+    "verbal skills",
+    "verbal abuse"
+   ],
+   "hoTu": [
+    "verbally (adv)",
+    "nonverbal (adj)",
+    "verbalize (v)"
+   ],
+   "ghiChu": "Người Việt hay nghĩ \"verbal\" chỉ có nghĩa \"nói miệng\"; thực ra trong học thuật nó còn mang nghĩa \"bằng ngôn từ\" (đối lập với cử chỉ, hình ảnh). Nếu cần phân biệt rạch ròi với văn viết, hãy dùng \"oral\" hoặc \"spoken\"."
+  },
+  {
+   "chu": "equality",
+   "doc": "/ɪˈkwɒləti/",
+   "loai": "n",
+   "nghia": "sự bình đẳng; sự ngang bằng",
+   "cap": "B2",
+   "viDu": "Public policies that promote gender equality in higher education contribute to long-term economic growth.",
+   "viDuNghia": "Các chính sách công thúc đẩy bình đẳng giới trong giáo dục đại học góp phần vào tăng trưởng kinh tế dài hạn.",
+   "cumTu": [
+    "gender equality",
+    "social equality",
+    "racial equality",
+    "equality of opportunity"
+   ],
+   "hoTu": [
+    "equal (adj)",
+    "equally (adv)",
+    "inequality (n)",
+    "equalize (v)"
+   ],
+   "ghiChu": "Trọng âm chuyển sang âm hai /ˈkwɒl/, không đọc giống \"equal\" /ˈiːkwəl/. Khi viết luận IELTS chủ đề xã hội, cần phân biệt với \"equity\" (sự công bằng có xét đến hoàn cảnh khác nhau)."
+  },
+  {
+   "chu": "gradient",
+   "doc": "/ˈɡreɪdiənt/",
+   "loai": "n",
+   "nghia": "độ dốc; gradien (tốc độ biến thiên theo không gian)",
+   "cap": "C1",
+   "viDu": "Water flows rapidly down a steep gradient, accelerating soil erosion across deforested mountain slopes.",
+   "viDuNghia": "Nước chảy xiết xuống sườn có độ dốc lớn, đẩy nhanh quá trình xói mòn đất trên các triền núi bị phá rừng.",
+   "cumTu": [
+    "steep gradient",
+    "temperature gradient",
+    "concentration gradient"
+   ],
+   "hoTu": [
+    "grade (n)",
+    "gradual (adj)"
+   ],
+   "ghiChu": "Âm đầu là /ɡreɪ/, tránh đọc thành /ɡrɑː/. Trong khoa học tự nhiên (sinh, hóa, lý), \"gradient\" thường chỉ mức chênh lệch nồng độ hoặc nhiệt độ giữa hai vùng chứ không chỉ riêng độ dốc địa hình."
+  },
+  {
+   "chu": "tumor",
+   "doc": "/ˈtjuːmə/",
+   "loai": "n",
+   "nghia": "khối u",
+   "cap": "B2",
+   "viDu": "Modern scanning techniques allow doctors to detect a brain tumor at a much earlier stage.",
+   "viDuNghia": "Các kỹ thuật chụp chiếu hiện đại giúp bác sĩ phát hiện khối u não ở giai đoạn sớm hơn nhiều.",
+   "cumTu": [
+    "benign tumor",
+    "malignant tumor",
+    "brain tumor",
+    "tumor growth"
+   ],
+   "hoTu": [
+    "tumorous (adj)"
+   ],
+   "ghiChu": "\"Tumor\" là chính tả Anh-Mỹ, còn Anh-Anh viết là \"tumour\"; cần giữ nhất quán một kiểu trong bài thi viết. Khi đọc kiểu Anh-Anh chú ý âm /j/ trong /ˈtjuːmə/ và không uốn lưỡi âm /r/ cuối."
+  },
+  {
+   "chu": "diagnostic",
+   "doc": "/ˌdaɪəɡˈnɒstɪk/",
+   "loai": "adj",
+   "nghia": "thuộc về chẩn đoán",
+   "cap": "C1",
+   "viDu": "Portable diagnostic tools have dramatically improved healthcare delivery in remote rural clinics.",
+   "viDuNghia": "Các thiết bị chẩn đoán di động đã cải thiện đáng kể dịch vụ chăm sóc sức khỏe tại những phòng khám nông thôn vùng sâu.",
+   "cumTu": [
+    "diagnostic tool",
+    "diagnostic test",
+    "diagnostic criteria",
+    "diagnostic imaging"
+   ],
+   "hoTu": [
+    "diagnose (v)",
+    "diagnosis (n)",
+    "diagnostician (n)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm ba /ˈnɒs/, dễ đọc nhầm sang âm đầu giống động từ \"diagnose\". Chú ý giữ âm /ɡ/ giữa từ và không nhầm loại từ với danh từ \"diagnosis\"."
+  },
+  {
+   "chu": "continuity",
+   "doc": "/ˌkɒntɪˈnjuːəti/",
+   "loai": "n",
+   "nghia": "tính liên tục, sự liên tiếp không gián đoạn",
+   "cap": "C1",
+   "viDu": "Maintaining continuity in patient care is essential when transferring records between primary clinics and hospitals.",
+   "viDuNghia": "Duy trì tính liên tục trong chăm sóc bệnh nhân là điều thiết yếu khi chuyển hồ sơ giữa phòng khám ban đầu và bệnh viện.",
+   "cumTu": [
+    "business continuity",
+    "sense of continuity",
+    "historical continuity",
+    "continuity of care"
+   ],
+   "hoTu": [
+    "continue (v)",
+    "continuous (adj)",
+    "continual (adj)",
+    "discontinuity (n)"
+   ],
+   "ghiChu": "Nhấn âm ba /ˈnjuː/, người Việt dễ đọc nhầm theo động từ \"continue\" thành /kənˈtɪnjuːti/. Thường là danh từ không đếm được và mang văn phong trang trọng trong báo cáo, luận văn."
+  },
+  {
+   "chu": "variability",
+   "doc": "/ˌveəriəˈbɪləti/",
+   "loai": "n",
+   "nghia": "tính biến thiên, độ biến động",
+   "cap": "C1",
+   "viDu": "Increased climate variability poses serious risks to smallholder farmers who depend on predictable rainfall.",
+   "viDuNghia": "Sự biến động khí hậu gia tăng gây ra những rủi ro nghiêm trọng cho nông dân sản xuất nhỏ vốn phụ thuộc vào lượng mưa ổn định.",
+   "cumTu": [
+    "climate variability",
+    "genetic variability",
+    "high variability",
+    "seasonal variability"
+   ],
+   "hoTu": [
+    "vary (v)",
+    "variable (adj)",
+    "variation (n)",
+    "invariable (adj)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào /ˈbɪl/, không nhấn âm đầu như \"variable\". Cần phân biệt với \"variety\" (sự đa dạng phong phú): \"variability\" nhấn mạnh mức độ thay đổi thất thường hoặc độ phân tán số liệu."
+  },
+  {
+   "chu": "outer",
+   "doc": "/ˈaʊtə/",
+   "loai": "adj",
+   "nghia": "ở phía ngoài, bên ngoài",
+   "cap": "B2",
+   "viDu": "A thick outer layer of bark protects the tree trunk from extreme cold and insect damage.",
+   "viDuNghia": "Một lớp vỏ dày bên ngoài bảo vệ thân cây khỏi cái lạnh khắc nghiệt và sự phá hoại của côn trùng.",
+   "cumTu": [
+    "outer layer",
+    "outer space",
+    "outer surface",
+    "outer suburbs"
+   ],
+   "hoTu": [
+    "out (adv)",
+    "outermost (adj)",
+    "inner (adj)"
+   ],
+   "ghiChu": "Chỉ đứng trước danh từ (outer layer, outer wall), không đứng sau động từ \"be\" (không viết \"the wall is outer\"). Tránh nhầm cách dùng với \"outside\" vốn có thể làm giới từ hoặc danh từ."
+  },
+  {
+   "chu": "notation",
+   "doc": "/nəʊˈteɪʃən/",
+   "loai": "n",
+   "nghia": "hệ thống ký hiệu (toán học, âm nhạc)",
+   "cap": "C1",
+   "viDu": "Standardized mathematical notation enables scholars from different countries to share proofs without ambiguity.",
+   "viDuNghia": "Hệ thống ký hiệu toán học chuẩn hóa giúp các học giả từ nhiều quốc gia chia sẻ chứng minh mà không gây hiểu nhầm.",
+   "cumTu": [
+    "mathematical notation",
+    "musical notation",
+    "scientific notation",
+    "shorthand notation"
+   ],
+   "hoTu": [
+    "note (n)",
+    "notate (v)",
+    "annotation (n)"
+   ],
+   "ghiChu": "Dễ nhầm với \"note\" (ghi chú) hoặc \"notion\" (khái niệm, ý niệm). \"Notation\" chỉ riêng hệ thống ký hiệu quy ước dùng trong các lĩnh vực như toán học, hóa học, âm nhạc hay tin học."
+  },
+  {
+   "chu": "probe",
+   "doc": "/prəʊb/",
+   "loai": "v",
+   "nghia": "thăm dò, khảo sát kỹ; điều tra sâu",
+   "cap": "C1",
+   "viDu": "Researchers used high-resolution microscopes to probe the structure of individual protein molecules.",
+   "viDuNghia": "Các nhà nghiên cứu đã dùng kính hiển vi độ phân giải cao để thăm dò cấu trúc của từng phân tử protein riêng lẻ.",
+   "cumTu": [
+    "probe into",
+    "probe the causes of",
+    "deeply probe"
+   ],
+   "hoTu": [
+    "probe (n)",
+    "probing (adj)"
+   ],
+   "ghiChu": "Chú ý nguyên âm đôi /əʊ/ và đóng môi ở âm cuối /b/. Khi mang nghĩa điều tra vụ việc thường đi với giới từ \"into\" (probe into); ngoài ra dạng danh từ còn chỉ đầu dò khoa học hoặc tàu thăm dò vũ trụ."
+  },
+  {
+   "chu": "mathematical",
+   "doc": "/ˌmæθəˈmætɪkəl/",
+   "loai": "adj",
+   "nghia": "thuộc về toán học; chính xác như toán học",
+   "cap": "B2",
+   "viDu": "Civil engineers build mathematical models to test bridge stability before construction begins.",
+   "viDuNghia": "Các kỹ sư xây dựng lập mô hình toán học để kiểm tra độ ổn định của cầu trước khi khởi công.",
+   "cumTu": [
+    "mathematical model",
+    "mathematical formula",
+    "mathematical proof",
+    "mathematical reasoning"
+   ],
+   "hoTu": [
+    "mathematics (n)",
+    "mathematician (n)",
+    "mathematically (adv)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm ba /ˈmæt/, nhớ đặt đầu lưỡi giữa hai răng cho âm /θ/ đầu từ. Trong văn viết học thuật, không dùng danh từ \"math\" đứng trước danh từ thay cho tính từ \"mathematical\" (nên viết mathematical analysis)."
+  },
+  {
+   "chu": "non",
+   "doc": "/nɒn/",
+   "loai": "part",
+   "nghia": "phi-, không, bất- (tiền tố phủ định)",
+   "cap": "B2",
+   "viDu": "Developing nations are investing heavily in solar power to reduce reliance on non-renewable fuels.",
+   "viDuNghia": "Các quốc gia đang phát triển đang đầu tư mạnh vào điện mặt trời để giảm phụ thuộc vào nhiên liệu không tái tạo.",
+   "cumTu": [
+    "non-renewable energy",
+    "non-profit organization",
+    "non-native speaker",
+    "non-essential"
+   ],
+   "hoTu": [
+    "nonetheless (adv)",
+    "nonexistent (adj)"
+   ],
+   "ghiChu": "Tiền tố \"non-\" mang nghĩa phủ định trung tính (chỉ không thuộc nhóm đó), khác với \"un-\" hay \"in-\" thường mang sắc thái chê (vd: non-professional khác unprofessional). Tiếng Anh-Anh thường có gạch nối, còn Anh-Mỹ hay viết liền."
+  },
+  {
+   "chu": "disturbance",
+   "doc": "/dɪˈstɜːbəns/",
+   "loai": "n",
+   "nghia": "sự xáo trộn, sự nhiễu loạn; sự gây rối",
+   "cap": "B2",
+   "viDu": "Frequent human disturbance near nesting sites can cause wild birds to leave their habitats.",
+   "viDuNghia": "Sự xáo trộn thường xuyên do con người gần khu vực làm tổ có thể khiến các loài chim hoang dã rời bỏ môi trường sống của chúng.",
+   "cumTu": [
+    "ecological disturbance",
+    "sleep disturbance",
+    "civil disturbance",
+    "cause a disturbance"
+   ],
+   "hoTu": [
+    "disturb (v)",
+    "disturbing (adj)",
+    "disturbed (adj)",
+    "undisturbed (adj)"
+   ],
+   "ghiChu": "Nhấn âm hai /ˈstɜː/, nhớ đọc rõ âm cuối /ns/. Trong văn học thuật (sinh thái, khí tượng, y học), từ này mang nghĩa trung tính là \"sự nhiễu loạn/xáo trộn\", không chỉ mang nghĩa \"gây mất trật tự\"."
+  },
+  {
+   "chu": "rotation",
+   "doc": "/rəʊˈteɪʃən/",
+   "loai": "n",
+   "nghia": "sự tự quay, vòng xoay; sự luân canh, luân phiên",
+   "cap": "B2",
+   "viDu": "Traditional crop rotation helps restore soil nutrients naturally without relying heavily on chemical fertilizers.",
+   "viDuNghia": "Phương pháp luân canh truyền thống giúp phục hồi dưỡng chất cho đất một cách tự nhiên mà không phụ thuộc nhiều vào phân bón hóa học.",
+   "cumTu": [
+    "crop rotation",
+    "Earth's rotation",
+    "in rotation",
+    "axis of rotation"
+   ],
+   "hoTu": [
+    "rotate (v)",
+    "rotational (adj)",
+    "rotary (adj)"
+   ],
+   "ghiChu": "Phân biệt với \"revolution\" trong thiên văn học: \"rotation\" là tự quay quanh trục (tạo ngày và đêm), còn \"revolution\" là quay quanh thiên thể khác. Cụm \"in rotation\" mang nghĩa \"lần lượt luân phiên\"."
   }
  ]
 }

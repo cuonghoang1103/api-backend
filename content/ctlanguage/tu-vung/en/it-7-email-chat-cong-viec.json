@@ -337,7 +337,7 @@
    "chu": "bcc",
    "doc": "/ˌbiː siː ˈsiː/",
    "loai": "n",
-   "nghia": "gửi ẩn danh sách nhận (BCC)",
+   "nghia": "bản sao ẩn (BCC) — người nhận khác không thấy địa chỉ này",
    "cap": "B2",
    "viDu": "Put everyone in bcc so they can't see each other's emails.",
    "viDuNghia": "Cho mọi người vào BCC để họ không thấy email của nhau.",
@@ -696,7 +696,7 @@
    "nghia": "như vậy có dễ hiểu không?",
    "cap": "A2",
    "viDu": "We cache the result for one hour. Does that make sense?",
-   "viDuNghia": "Mình lưu đệm kết quả một giờ. Như vậy có hợp lý không?",
+   "viDuNghia": "Mình lưu đệm kết quả một giờ. Như vậy có dễ hiểu không?",
    "ghiChu": "Hỏi để chắc người nghe hiểu; trả lời: \"Yes, makes sense.\""
   },
   {

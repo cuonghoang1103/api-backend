@@ -8,7 +8,7 @@
  "tu": [
   {
    "chu": "reopen",
-   "doc": "/riˈəʊpən/",
+   "doc": "/ˌriːˈəʊpən/",
    "loai": "v",
    "nghia": "mở lại (issue, pull request đã đóng)",
    "cap": "B1",
@@ -174,10 +174,10 @@
    "chu": "upstream",
    "doc": "/ˌʌpˈstriːm/",
    "loai": "n",
-   "nghia": "kho/nhánh gốc phía trên (để đồng bộ)",
+   "nghia": "nhánh upstream (nhánh trên remote mà nhánh local theo dõi để push/pull); khi fork: kho gốc",
    "cap": "C1",
    "viDu": "Your branch has no upstream branch. Use git push -u origin feature.",
-   "viDuNghia": "Nhánh của bạn chưa có nhánh gốc phía trên. Dùng git push -u origin feature.",
+   "viDuNghia": "Nhánh của bạn chưa gắn nhánh upstream trên remote. Dùng git push -u origin feature.",
    "ghiChu": "Khi fork, \"upstream\" thường là kho gốc của tác giả, \"origin\" là bản fork của bạn."
   },
   {
@@ -380,7 +380,7 @@
   {
    "chu": "force push",
    "doc": "/fɔːs pʊʃ/",
-   "loai": "n",
+   "loai": "v",
    "nghia": "đẩy ép (ghi đè lịch sử trên máy chủ)",
    "cap": "C1",
    "viDu": "Never force push to a shared branch.",

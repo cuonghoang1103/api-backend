@@ -431,7 +431,7 @@ export const NGAY_21: Lesson[] = [
         title: "⚠️ Cẩn thận với từ nối kết quả",
         items: [
           "~~The survey covered one city, therefore the findings are limited.~~ ⇒ comma splice. Sửa: dấu chấm / chấm phẩy trước therefore, hoặc dùng **, so**.",
-          "~~As a result of~~ và **As a result,** khác nhau: As a result **of** the storm (+ danh từ = nguyên nhân) ↔ There was a storm. **As a result,** roads were closed (+ câu = kết quả).",
+          "**As a result of** và **As a result,** khác nhau: As a result **of** the storm (+ danh từ = nguyên nhân) ↔ There was a storm. **As a result,** roads were closed (+ câu = kết quả).",
           "~~So, the government should act.~~ ở đầu câu văn viết học thuật ⇒ đổi thành Therefore, / For this reason,. Khi NÓI thì So,… hoàn toàn tự nhiên.",
           "**, V-ing** chỉ đúng khi “cả sự việc ở vế trước” gây ra kết quả. Đừng dùng khi hai vế không có quan hệ nhân quả.",
         ],

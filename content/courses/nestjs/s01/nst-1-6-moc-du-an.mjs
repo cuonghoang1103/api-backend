@@ -4,6 +4,7 @@
  * curl trong container nst-run-* (Node v22.23.5, Nest 12.6.0) qua t16.sh. PATCH {"id":99,…} ghi đè id ⇒ phòng 1 "biến mất"
  * (để dành cho chương 4 — whitelist).
  */
+import G16 from '../giang/nst-01-6.mjs';
 import { lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -42,7 +43,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Mốc 1 của đề tài bạn chọn ở bài 0.2: dự án Nest 12 chạy được, một tài nguyên CRUD lưu trong bộ nhớ với mã trạng thái đúng, README chạy được, MOI-TRUONG.md, commit đầu. Ví dụ chạy thật cho đề cuối khoá (tài nguyên rooms) — kèm lỗ hổng cố ý để lại cho chương 4.',
-  content: `
+  content: `${G16}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Project milestone 1</span>
 <h2>1.6 — Milestone 1: a skeleton that runs, and your first resource</h2>

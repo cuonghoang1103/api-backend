@@ -5,6 +5,7 @@
  * So sánh Spring MVC: Filter → DispatcherServlet → HandlerInterceptor.preHandle → argument resolver/@Valid → controller →
  * postHandle → @ControllerAdvice (đối chiếu docs.spring.io, mức khái niệm — không chạy Spring trong bài này).
  */
+import G14 from '../giang/nst-01-4.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -47,7 +48,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Bản đồ cả chương 3 trong một thí nghiệm: mỗi lớp (middleware, guard, interceptor, pipe, handler, filter) in một dòng log, chạy bốn request thật — bình thường, pipe từ chối, handler ném lỗi, guard chặn. Mỗi lớp trả lời câu hỏi nào, biết gì về handler, lỗi đi đường nào. So với chuỗi middleware Express và Filter/HandlerInterceptor/@ControllerAdvice của Spring.',
-  content: `
+  content: `${G14}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.4</span>
 <h2>1.4 — Seven stops between the socket and your handler</h2>

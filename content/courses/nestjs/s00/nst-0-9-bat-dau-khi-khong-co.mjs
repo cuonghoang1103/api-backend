@@ -8,6 +8,7 @@
  * công bố 01/08/2025, @nestjs/devtools-integration ≤ 0.2.0, sửa 0.2.1); Socket blog. Lấy 24/11/2026.
  * Tình huống đồ án Express 2.000 dòng: MINH HOẠ (ghi rõ trong bài).
  */
+import G09 from '../giang/nst-00-9.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const THE = [
@@ -102,7 +103,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Đồ án Express không cấu trúc lớn lên thành gì (minh hoạ), mass assignment chạy thật trên Express và bị Nest chặn — kèm cái bẫy mất dữ liệu phát hiện lúc soạn, sự cố thật GitHub 2012 và CVE-2025-54782 của chính Nest, rồi lộ trình học tối thiểu/đầy đủ.',
-  content: `
+  content: `${G09}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Start here</span>
 <h2>What happens without structure — and why structure alone does not make you safe</h2>

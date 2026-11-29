@@ -5,6 +5,7 @@
  * Máy nhà (Fedora, Node v22.22.2) cho SWC (@swc/core 1.16.22 bản glibc): tsc ~1,7 s vs swc ~0,9 s cả lệnh; swc KHÔNG kiểm kiểu
  * (exit 0 với lỗi TS2322), --type-check thì exit 1. Thư mục scratchpad/nst/lab/c1 (o12/ chứa output đã cắt gọn).
  */
+import G12 from '../giang/nst-01-2.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,7 +41,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Điều gì xảy ra từ node dist/main.js tới "successfully started": NestFactory dựng cây module, tạo provider, nối route; đọc từng dòng log khởi động. Express hay Fastify bên dưới (và cái giá khi đổi). nest build sinh gì trong dist, start:dev, SWC nhanh gấp đôi nhưng không kiểm kiểu. nest g resource sinh gì, hai lỗi kinh điển: quên provider (sập ngay, exit 1) và quên controller (404 im lặng).',
-  content: `
+  content: `${G12}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.2</span>
 <h2>1.2 — From <code>node dist/main.js</code> to "successfully started": what Nest does in 10 milliseconds</h2>

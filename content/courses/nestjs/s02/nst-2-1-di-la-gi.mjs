@@ -4,6 +4,7 @@
  * khong-di.ts (new bên trong vs constructor injection), container.ts (52 dòng) + demo.ts (8 thí nghiệm),
  * vong-tdz.ts (vòng giữa hai class ESM ⇒ ReferenceError lúc nạp), bài tập container2.ts + baitap.ts (useExisting, transient).
  */
+import G21 from '../giang/nst-02-1.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -46,7 +47,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Vì sao "new" bên trong constructor làm mã khó test, và đảo ngược điều khiển giải quyết thế nào. Tự viết một DI container 52 dòng: đọc design:paramtypes, tạo singleton, nhận token chuỗi/symbol, useValue/useFactory, báo thiếu provider và phát hiện phụ thuộc vòng. Thấy vì sao interface không làm token được, và vì sao hai class phụ thuộc vòng trong ESM sập ngay lúc nạp — nền cho cả Chương 2.',
-  content: `
+  content: `${G21}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.1</span>
 <h2>2.1 — The cook does not go shopping</h2>

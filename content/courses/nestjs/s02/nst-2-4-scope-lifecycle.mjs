@@ -6,6 +6,7 @@
  * ro-bt.ts (bài tập: REQUEST scope), hooks.ts chạy làm PID 1 trong container rồi `docker stop` (HOOKS=1: 0,2 s, exit 0; HOOKS=0: 10,1 s, exit 137).
  * Sự cố thật: Steam 25/12/2015 — cấu hình cache phục vụ trang của người đã đăng nhập cho người khác, ~34 000 tài khoản (Valve, 30/12/2015).
  */
+import G24 from '../giang/nst-02-4.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -42,7 +43,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Ba scope chạy thật và đếm số lần tạo: singleton (1 controller cho 3000 request), request (3003 controller — scope lan ngược lên cả chuỗi), transient (mỗi nơi một logger). Bẫy: chỉ cần @Inject(REQUEST) là provider ngầm thành request scope. Lỗi kinh điển: cất dữ liệu request vào trường của singleton ⇒ An nhận số điện thoại của Bình (liên hệ sự cố Steam 2015). Lifecycle hook theo thứ tự cây module, và tắt êm trong Docker: enableShutdownHooks ⇒ 0,2 giây, exit 0; thiếu ⇒ 10 giây, exit 137.',
-  content: `
+  content: `${G24}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.4</span>
 <h2>2.4 — How many of you are there, and when do you wake up?</h2>

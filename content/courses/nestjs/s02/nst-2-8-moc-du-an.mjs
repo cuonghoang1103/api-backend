@@ -5,6 +5,7 @@
  * do-thi.ts in đồ thị module thật từ ModulesContainer; t28.sh curl trong container nst-run-* (Node v22.23.5, Nest 12.6.0);
  * bookings.service.spec.ts 2 test xanh với đồng hồ cố định (Vitest 4.1.12 máy nhà).
  */
+import G28 from '../giang/nst-02-8.mjs';
 import { lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -54,7 +55,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Mốc 2 của đề tài: mỗi tính năng một module, chỉ export thứ module khác cần, một module hạ tầng @Global có lý do, không vòng phụ thuộc, sơ đồ module trong README in ra từ chính container của Nest. Ví dụ chạy thật cho đề cuối khoá: thêm BookingsModule (kiểm phòng, sức chứa, quá khứ, trùng giờ ⇒ 404/400/409) dùng RoomsService được export, Clock tiêm được để test với giờ cố định.',
-  content: `
+  content: `${G28}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Project</span>
 <h2>2.8 — Milestone 2: walls inside your project</h2>

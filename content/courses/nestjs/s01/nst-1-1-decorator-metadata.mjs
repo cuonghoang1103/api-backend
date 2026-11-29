@@ -7,6 +7,7 @@
  * ⇒ TS1206 "Decorators are not valid here." ở decorator tham số. Bài typescript-14-4 dạy decorator TC39 — bài này chỉ dạy
  * phần Nest cần (legacy + metadata), liên kết chéo sang đó cho cú pháp.
  */
+import G11 from '../giang/nst-01-1.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,7 +41,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Decorator kiểu cũ (experimentalDecorators) là hàm chạy MỘT lần lúc định nghĩa class, chỉ để ghi metadata; emitDecoratorMetadata cho TypeScript ghi kiểu tham số constructor (design:paramtypes) — thứ DI của Nest đọc. Thí nghiệm thật: thứ tự chạy, tắt metadata, decorator chuẩn TC39 báo TS1206, rồi tự viết một router @Controller/@Get/@Param 62 dòng chạy được bằng curl.',
-  content: `
+  content: `${G11}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.1</span>
 <h2>1.1 — Decorators are not magic: they write sticky notes, and Nest reads them later</h2>

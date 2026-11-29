@@ -6,6 +6,7 @@
  * Sự cố thật: Knight Capital 01/08/2012 — cờ cấu hình dùng lại bật đường mã cũ "Power Peg" trên 1/8 máy chủ chưa cập nhật,
  * hơn 4 triệu lệnh trong 45 phút, lỗ hơn 460 triệu USD (SEC, thông cáo 2013-222, 16/10/2013).
  */
+import G27 from '../giang/nst-02-7.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -37,7 +38,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Lab Chương 2: OrdersService chỉ biết abstract class PaymentGateway; PaymentModule chọn VNPAY, MoMo hay cổng giả bằng biến môi trường qua useFactory + inject, và từ chối khởi động khi tên lạ. Chạy thật ba cấu hình, 5 test xanh (chọn cổng, tên lạ, unit với cổng giả, e2e 201/400). Bài tập thêm: thêm ZaloPay mà orders.ts không đổi dòng nào; chặn cổng giả ở production — kèm sự cố Knight Capital 2012 (cờ cấu hình cũ, 45 phút, 460 triệu USD). 5 câu phỏng vấn của Chương 2.',
-  content: `
+  content: `${G27}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lab</span>
 <h2>2.7 — Lab: one service, three payment gateways</h2>

@@ -5,6 +5,13 @@
  * Các hằng MA.. và OUT.. sinh bằng scratchpad/sb/tam/s02/build.sh + gen-ma.mjs (chuỗi JSON, không cần escape template).
  */
 import { java, yml, out, tl, giai } from './_chung.mjs';
+import G21 from './giang/sb-02-1.mjs';
+import G22 from './giang/sb-02-2.mjs';
+import G23 from './giang/sb-02-3.mjs';
+import G24 from './giang/sb-02-4.mjs';
+import G25 from './giang/sb-02-5.mjs';
+import G26 from './giang/sb-02-6.mjs';
+import G27 from './giang/sb-02-7.mjs';
 
 // ===== Bài 2.1 =====
 const MA21_DATA = java("record Booking(long id, String lab, String student, String status, int hours, LocalDate date) {}\n\nclass Data {\n    static final List<Booking> BOOKINGS = List.of(\n        new Booking(1, \"Lab AI\",   \"an\",   \"APPROVED\", 2, LocalDate.of(2026, 11, 20)),\n        new Booking(2, \"Lab IoT\",  \"binh\", \"PENDING\",  3, LocalDate.of(2026, 11, 20)),\n        new Booking(3, \"Lab AI\",   \"chi\",  \"APPROVED\", 1, LocalDate.of(2026, 11, 21)),\n        new Booking(4, \"Lab Mạng\", \"an\",   \"REJECTED\", 2, LocalDate.of(2026, 11, 21)),\n        new Booking(5, \"Lab IoT\",  \"dung\", \"APPROVED\", 4, LocalDate.of(2026, 11, 22)),\n        new Booking(6, \"Lab AI\",   \"binh\", \"CANCELLED\",2, LocalDate.of(2026, 11, 22)),\n        new Booking(7, \"Lab Mạng\", \"chi\",  \"APPROVED\", 3, LocalDate.of(2026, 11, 23)));\n}");
@@ -1856,7 +1863,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'filter/map/reduce, groupingBy và collector hạ nguồn, toMap trùng khoá, lười và ngắt sớm, dùng một lần, toList không sửa được, parallel stream mất phần tử, đo for/stream/parallel, I/O chặn trong common pool.',
-      content: L21_EN + L21_VI,
+      content: G21 + L21_EN + L21_VI,
     },
     {
       title: '2.2 — Optional and null safety|||2.2 — Optional và an toàn null',
@@ -1864,7 +1871,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Optional làm kiểu trả về, orElse vs orElseGet, orElseThrow, chỗ không dùng Optional, NPE biết nói (JEP 358), JSpecify trong Spring 7 + NullAway chạy thật, sự cố Google Cloud 12/6/2025.',
-      content: L22_EN + L22_VI,
+      content: G22 + L22_EN + L22_VI,
     },
     {
       title: '2.3 — Threads, ExecutorService and CompletableFuture|||2.3 — Thread, ExecutorService và CompletableFuture',
@@ -1872,7 +1879,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'start vs run, giá của 10 000 luồng, pool + Future + hết giờ, quên shutdown, CompletableFuture 900 → 400 ms, 1 000 request vào Spring Boot với 200 luồng Tomcat, phụ thuộc chậm kéo sập ứng dụng.',
-      content: L23_EN + L23_VI,
+      content: G23 + L23_EN + L23_VI,
     },
     {
       title: '2.4 — Race conditions, locks and atomic types|||2.4 — Tranh chấp dữ liệu, khoá và kiểu atomic',
@@ -1880,7 +1887,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'count++ mất cập nhật và javap, synchronized/AtomicInteger/LongAdder, HashMap và check-then-act, volatile, deadlock + thread dump, bean singleton có trạng thái, SimpleDateFormat, mất điện Bắc Mỹ 2003.',
-      content: L24_EN + L24_VI,
+      content: G24 + L24_EN + L24_VI,
     },
     {
       title: '2.5 — Virtual threads (Java 21)|||2.5 — Virtual thread (Java 21)',
@@ -1888,7 +1895,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: '10 000 luồng nền tảng vs 100 000 virtual thread đo thật, spring.threads.virtual.enabled 5,2 → 1,3 giây, pinning trên Java 21, sự cố Netflix 2024, pool DB vẫn là nút thắt, so với Node.js.',
-      content: L25_EN + L25_VI,
+      content: G25 + L25_EN + L25_VI,
     },
     {
       title: '2.6 — JVM memory and garbage collection|||2.6 — Bộ nhớ JVM và thu gom rác',
@@ -1896,7 +1903,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Heap/stack/metaspace, rò bộ nhớ + histogram + heap dump, so Serial/Parallel/G1/ZGC đo thật, -Xmx trong container và exit 137, jcmd và JFR, Discord 2020.',
-      content: L26_EN + L26_VI,
+      content: G26 + L26_EN + L26_VI,
     },
     {
       title: '2.7 — Chapter 2 lab + interview questions|||2.7 — Lab chương 2 + câu hỏi phỏng vấn',
@@ -1904,7 +1911,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Thống kê 200 000 lượt đặt: Stream, Optional, bộ đếm 8 luồng an toàn, gọi 6 lab song song có hết giờ; tệp khởi đầu + bộ kiểm 6 mục, thang điểm, lời giải ẩn, 5 câu phỏng vấn chương 2.',
-      content: L27_EN + L27_VI,
+      content: G27 + L27_EN + L27_VI,
     },
     {
       title: '2.8 — Chapter 2 quiz|||2.8 — Kiểm tra chương 2',

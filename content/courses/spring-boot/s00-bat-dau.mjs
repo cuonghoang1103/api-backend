@@ -6,6 +6,10 @@
  * KHÔNG dùng backtick trần trong content; mã mẫu đi qua java()/bash()/… của _chung.mjs.
  */
 import { java, bash, yml, props, xml, sql, out, tl, giai } from './_chung.mjs';
+import G08 from './giang/sb-00-8.mjs';
+import G09 from './giang/sb-00-9.mjs';
+import G01 from './giang/sb-00-1.mjs';
+import G02 from './giang/sb-00-2.mjs';
 
 /* ═══════════════════════════ 0.8 — Bắt đầu tại đây (1/2) ═══════════════════════════ */
 const MA_CONTROLLER = java(`
@@ -1693,7 +1697,7 @@ export default {
       dangKyDuAn: true,
       isFreePreview: true,
       description: 'Spring vs Spring Boot, lịch sử có nguồn 2002–2026, vì sao doanh nghiệp chọn Java, so sánh với Node.js và lộ trình cả khoá.',
-      content: L08_EN + L08_VI,
+      content: G08 + L08_EN + L08_VI,
     },
     {
       title: 'Start here (2/2) — Boilerplate without Spring, and how to study this course|||Bắt đầu tại đây (2/2) — Không có Spring thì phải viết bao nhiêu code thừa, và cách học khoá này',
@@ -1701,7 +1705,7 @@ export default {
       type: 'LESSON',
       isFreePreview: true,
       description: 'Equifax, Spring4Shell, Log4Shell, Actuator; cùng endpoint viết tay bị SQL injection (chạy thật) và cách học không bỏ cuộc.',
-      content: L09_EN + L09_VI,
+      content: G09 + L09_EN + L09_VI,
     },
     {
       title: '0.1 — Installing the JDK and creating a project with Spring Initializr|||0.1 — Cài JDK và tạo dự án bằng Spring Initializr',
@@ -1709,7 +1713,7 @@ export default {
       type: 'LESSON',
       isFreePreview: true,
       description: 'JDK 21 Temurin, Maven vs Gradle, start.spring.io, Maven Wrapper, hai lỗi khởi động đầu tiên và PostgreSQL trong Docker.',
-      content: L01_EN + L01_VI,
+      content: G01 + L01_EN + L01_VI,
     },
     {
       title: '0.2 — Anatomy of a Spring Boot project|||0.2 — Giải phẫu một dự án Spring Boot',
@@ -1717,7 +1721,7 @@ export default {
       type: 'LESSON',
       isFreePreview: true,
       description: '@SpringBootApplication, ba tầng controller/service/repository, 190 bean và proxy, quét package, thứ tự cấu hình, pom.xml, báo cáo --debug, Lab Mục 0.',
-      content: L02_EN + L02_VI,
+      content: G02 + L02_EN + L02_VI,
     },
     {
       title: '0.3 — Section 0 quiz|||0.3 — Kiểm tra Mục 0',

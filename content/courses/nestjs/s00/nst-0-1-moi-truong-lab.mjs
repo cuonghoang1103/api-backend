@@ -7,6 +7,7 @@
  * Node 22 ⇒ "Must use import to load ES Module … Use Node v24.9+"; thử transformIgnorePatterns vẫn hỏng.
  * (3) node_modules cài trên glibc chép vào alpine ⇒ Vitest "Cannot find native binding" (rolldown) — để dành chương 11.
  */
+import G01 from '../giang/nst-00-1.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const THE = [
@@ -153,7 +154,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Cài Nest CLI 12 trên Node 22, tạo dự án ESM (Vitest) hoặc CommonJS (Jest), đọc từng tệp sinh ra, chạy và test lần đầu, dựng PostgreSQL trong Docker — kèm hai sự cố thật gặp lúc soạn (npm 10.9 cài hỏng, Jest 30 không nạp được gói ESM trên Node 22) và cách xử lý.',
-  content: `
+  content: `${G01}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.1</span>
 <h2>0.1 — Set up once, correctly: Node 22, Nest CLI 12, a project that runs and a test that passes</h2>

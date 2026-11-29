@@ -7,6 +7,7 @@
  * path-to-regexp 0.1.7 / 0.1.10 / 0.1.12 / 8.4.2 trên máy nhà (Node v22.22.2); express 4.20.0→0.1.10, 4.21.2→0.1.12;
  * @nestjs/platform-express 10.4.4→express 4.21.0 (ghim đúng), 10.4.14 (09/12/2024)→4.21.2 (npm registry, đã GET 24/11/2026).
  */
+import G13 from '../giang/nst-01-3.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -39,7 +40,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Mọi decorator của controller, mỗi cái một curl thật: @Param/@Query luôn là chuỗi, query lặp khoá thành mảng, body chỉ đọc JSON, POST mặc định 201, @HttpCode/@Header/@Redirect, trả Promise và Observable. @Res() làm request treo nếu quên gửi; passthrough. Thứ tự route (users/me bị :id nuốt), ký tự đại diện có tên của Express 5. Góc hacker: CVE-2024-45296/52798 — hai tham số trong một đoạn URL làm treo CPU, đo thật.',
-  content: `
+  content: `${G13}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lesson 1.3</span>
 <h2>1.3 — Controllers: one decorator, one curl</h2>

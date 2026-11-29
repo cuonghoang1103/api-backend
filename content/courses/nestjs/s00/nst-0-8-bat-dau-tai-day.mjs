@@ -6,6 +6,7 @@
  * (@nestjs/core 25.391.280; express 209.772.988), nestjs.com mục "Trusted by…", docs.nestjs.com Introduction — tất cả lấy 24/11/2026.
  * Không trùng: nodejs (Express/REST nền), typescript 14.4 (decorator), SDN302 8.1 (Nest nhập môn) — chỉ dẫn link.
  */
+import G08 from '../giang/nst-00-8.mjs';
 import { nguon, lienKet, lienKetAcademy } from '../_chung.mjs';
 
 const THE = [
@@ -83,7 +84,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'NestJS là gì và vì sao ra đời (2017, cảm hứng Angular, tới Nest 12 tháng 8/2026), khác Express, Fastify, Hono và Spring Boot ra sao, cần nền gì, học xong làm được gì, công ty lớn nào dùng (có nguồn), học kèm khoá nào — và chạy thật một ứng dụng Nest một tệp.',
-  content: `
+  content: `${G08}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Start here</span>
 <h2>Hello. Let us learn the Node.js framework that gives a team one shared shape for a backend</h2>

@@ -5,6 +5,7 @@
  * forRootAsync + isGlobal; đủ biến / thiếu biến ⇒ từ chối khởi động), feature.ts (bài tập forRoot global + forFeature theo tên).
  * @nestjs/config chưa cài ở lab này — ConfigModule thật dạy ở Chương 5; ở đây dùng EnvService tí hon.
  */
+import G25 from '../giang/nst-02-5.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -36,7 +37,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Vì sao ConfigModule.forRoot() nhận tham số: một DynamicModule chỉ là object { module, providers, exports } do hàm tĩnh trả về. Tự viết StorageModule.register (hai module tính năng, hai cấu hình, hai service), rồi để ConfigurableModuleBuilder sinh forRoot + forRootAsync có isGlobal; forRootAsync với useFactory + inject từ chối khởi động khi thiếu biến môi trường. Quy ước register / forRoot / forFeature để đọc được mọi thư viện Nest.',
-  content: `
+  content: `${G25}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.5</span>
 <h2>2.5 — A module that takes arguments</h2>

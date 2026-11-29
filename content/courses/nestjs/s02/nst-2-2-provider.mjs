@@ -5,6 +5,7 @@
  * loi.ts (interface ⇒ lỗi resolve), importtype.ts (import type ⇒ paramtypes = Function),
  * checkout.spec.ts (Vitest 4.1.12 trên máy nhà, Node v22.22.2: overrideProvider().useValue).
  */
+import G22 from '../giang/nst-02-2.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -37,7 +38,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Một module Nest 12 dùng đủ sáu kiểu provider trong một lần chạy thật: abstract class làm token, useValue với token chuỗi, token symbol, useFactory bất đồng bộ có inject (Nest chờ 300 ms), useExisting làm bí danh, @Optional. Hai lỗi resolve hay gặp nhất và gốc của chúng (interface ⇒ Object, import type ⇒ Function). Thay bản thật bằng bản giả trong test bằng overrideProvider.',
-  content: `
+  content: `${G22}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.2</span>
 <h2>2.2 — Six ways to say "here is how to build it"</h2>

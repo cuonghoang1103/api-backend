@@ -5,6 +5,7 @@
  * @PostConstruct/@PreDestroy, vòng qua constructor ⇒ BeanCurrentlyInCreationException, thiếu bean ⇒ NoSuchBeanDefinitionException;
  * đã lược 2 dòng tiêu đề cảnh báo JUL "Nov 24, 2026 … refresh"). Phía Nest: lab/c2/app/src/b26/vong.ts (CircularDependencyException) + output 2.2.
  */
+import G26 from '../giang/nst-02-6.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -52,7 +53,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Cùng thí nghiệm thanh toán của bài 2.2 viết lại bằng Spring Framework 7.0.9 và chạy thật trên JDK 25: interface + @Bean, @Qualifier, Optional, prototype, @PostConstruct/@PreDestroy, rồi hai lỗi khởi động đặt cạnh lỗi tương ứng của Nest (vòng phụ thuộc, thiếu bean). Bảng dịch 14 dòng Nest ↔ Spring, ba khác biệt thật sự (quét classpath, module là bức tường, interface bị xoá), và câu "DI là gì" trong phỏng vấn trả lời cho cả hai phía.',
-  content: `
+  content: `${G26}
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.6</span>
 <h2>2.6 — Same ideas, two dialects</h2>

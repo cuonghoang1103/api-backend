@@ -3,6 +3,7 @@
  * mốc mỗi chương, bảo vệ cuối khoá) và đề cuối khoá = Dự án 1 lộ trình Node (API đặt lịch phòng lab, cùng LabFlow).
  * Bài không có mã chạy; mốc từng chương trỏ tới slug bài mốc trong khung (nst-N-M-moc-du-an).
  */
+import G02 from '../giang/nst-00-2.mjs';
 import { lienKet } from '../_chung.mjs';
 
 const THE = [
@@ -87,7 +88,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Năm đề tài gợi ý + đề tự chọn cho dự án xuyên suốt, mốc dự án sau mỗi chương, đề cuối khoá API đặt lịch phòng lab (cùng đề Dự án 1 lộ trình Node), rubric 100 điểm và cách đăng ký đề tài.',
-  content: `
+  content: `${G02}
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.2</span>
 <h2>0.2 — Learn by building: your topic, one milestone per chapter, and a capstone you can defend</h2>

@@ -6,6 +6,12 @@
  * KHÔNG dùng backtick trần trong content; mã mẫu đi qua java()/bash()/… của _chung.mjs.
  */
 import { java, bash, out, tl, giai } from './_chung.mjs';
+import G11 from './giang/sb-01-1.mjs';
+import G12 from './giang/sb-01-2.mjs';
+import G13 from './giang/sb-01-3.mjs';
+import G14 from './giang/sb-01-4.mjs';
+import G15 from './giang/sb-01-5.mjs';
+import G16 from './giang/sb-01-6.mjs';
 
 /* ═══════════════════════════ 1.1 — Record, var và tính bất biến ═══════════════════════════ */
 const MA_CLASS_CU = java(`
@@ -2574,7 +2580,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Record sinh gì (javap), compact constructor, bất biến nông, var và các lỗi của nó, vì sao record không làm entity, Jackson 3 và mass assignment (GitHub 2012).',
-      content: L11_EN + L11_VI,
+      content: G11 + L11_EN + L11_VI,
     },
     {
       title: '1.2 — Sealed types, pattern matching and switch expressions|||1.2 — Sealed, pattern matching và switch expression',
@@ -2582,7 +2588,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Máy trạng thái lượt đặt bằng sealed + record, switch đầy đủ không default, record pattern và guard, lỗi biên dịch khi thêm trạng thái, Knight Capital 2012, so với TypeScript.',
-      content: L12_EN + L12_VI,
+      content: G12 + L12_EN + L12_VI,
     },
     {
       title: '1.3 — Generics, functional interfaces and lambdas|||1.3 — Generics, interface hàm và lambda',
@@ -2590,7 +2596,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Type erasure và raw type, PECS, Function/Predicate/Supplier/Consumer, method reference, effectively final, invokedynamic, mẫu template của Spring.',
-      content: L13_EN + L13_VI,
+      content: G13 + L13_EN + L13_VI,
     },
     {
       title: '1.4 — Exceptions: checked vs unchecked|||1.4 — Exception: checked vs unchecked',
@@ -2598,7 +2604,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Cây Throwable, vì sao Spring chọn unchecked, @Transactional và rollback, try-with-resources, giữ nguyên nhân, đọc stack trace, bốn thói quen xấu, Patreon 2015.',
-      content: L14_EN + L14_VI,
+      content: G14 + L14_EN + L14_VI,
     },
     {
       title: '1.5 — Collections: choosing List, Set, Map — and equals/hashCode|||1.5 — Collections: chọn đúng List, Set, Map — và equals/hashCode',
@@ -2606,7 +2612,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'ArrayList vs LinkedList đo thật, HashMap bên trong (bucket, 0,75, treeify), equals/hashCode hỏng, HashDoS 2011, collection bất biến, TreeMap/LinkedHashMap/LRU, sắp xếp tiếng Việt.',
-      content: L15_EN + L15_VI,
+      content: G15 + L15_EN + L15_VI,
     },
     {
       title: '1.6 — Chapter 1 lab + interview questions|||1.6 — Lab chương 1 + câu hỏi phỏng vấn',
@@ -2614,7 +2620,7 @@ export default {
       type: 'LESSON',
       isFreePreview: false,
       description: 'Lõi luật đặt phòng LabFlow bằng record + sealed + exception + collections: tệp khởi đầu, 11 mục kiểm, thang điểm, lời giải ẩn, 5 câu phỏng vấn Java core.',
-      content: L16_EN + L16_VI,
+      content: G16 + L16_EN + L16_VI,
     },
     {
       title: '1.7 — Chapter 1 quiz|||1.7 — Kiểm tra chương 1',

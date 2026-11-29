@@ -5,6 +5,7 @@
  * hệt, 2 dòng khác (404 route lạ và JSON hỏng — dạng lỗi mặc định của Nest; bản Express có lỗi code "INTERNAL" với 400).
  * wc -l: Express 81 dòng, Nest 93 dòng. Vitest 4.1.12 trên máy nhà (Node v22.22.2): 2 test đơn vị + 2 e2e (supertest) xanh.
  */
+import G15 from '../giang/nst-01-5.mjs';
 import { nguon, lienKet } from '../_chung.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -37,7 +38,7 @@ export default {
   type: 'LESSON',
   isFreePreview: true,
   description: 'Viết lại Notes API của khoá Node.js (bài 5.5) bằng Nest, giữ NGUYÊN hợp đồng: phân trang, tìm kiếm, 201 + Location, 422 khi thiếu title, 404 NOTE_NOT_FOUND, 204 khi xoá. Chạy cùng một kịch bản curl cho cả hai bản và diff: 10/12 phản hồi giống, 2 chỗ khác chỉ ra việc của chương 3. So số dòng (81 vs 93 — Nest không ngắn hơn), chỗ đặt logic, cách test (createTestingModule + useValue, e2e không mở cổng). Kèm 5 câu phỏng vấn của Chương 1.',
-  content: `
+  content: `${G15}
 <div class="ml-en">
 <span class="eyebrow">Chapter 1 · Lab</span>
 <h2>1.5 — Lab: same contract, two frameworks</h2>

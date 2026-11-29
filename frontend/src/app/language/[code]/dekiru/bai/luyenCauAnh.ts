@@ -369,7 +369,7 @@ export const ANH_TU: { w: string; anh: string }[] = [
   { w: '送ります', anh: 'envelope-with-arrow' },
   { w: '電話します', anh: 'telephone-receiver' },
   { w: '結婚します', anh: 'ring' },
-  { w: '両親', anh: 'ai-parents' },
+  { w: '両親', anh: 'ai-parents-2' },
   { w: '息子', anh: 'boy' },
   { w: '娘', anh: 'girl' },
   { w: '兄弟', anh: 'ai-siblings' },

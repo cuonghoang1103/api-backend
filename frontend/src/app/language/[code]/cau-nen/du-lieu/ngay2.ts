@@ -96,7 +96,7 @@ export const NGAY_2: NgayCauNen = {
     { w: 'password', loai: 'n', vi: 'mật khẩu', anh: 'locked-with-key', ex: 'My password is too long.', exVi: 'Mật khẩu của tôi dài quá.' },
     { w: 'screen', loai: 'n', vi: 'màn hình', anh: 'desktop-computer', ex: 'That screen is very big.', exVi: 'Màn hình kia rất to.' },
     { w: 'boss', loai: 'n', vi: 'sếp', anh: 'office-worker', ex: 'Their boss is from Japan.', exVi: 'Sếp của họ đến từ Nhật.' },
-    { w: 'parents', loai: 'n', vi: 'bố mẹ', anh: 'ai-parents', ex: 'My parents are teachers.', exVi: 'Bố mẹ tôi là giáo viên.' },
+    { w: 'parents', loai: 'n', vi: 'bố mẹ', anh: 'ai-parents-2', ex: 'My parents are teachers.', exVi: 'Bố mẹ tôi là giáo viên.' },
     { w: 'brother', loai: 'n', vi: 'anh trai / em trai', anh: 'boy', ex: 'Is he your brother?', exVi: 'Anh ấy là anh trai bạn à?' },
     { w: 'cheap', loai: 'adj', vi: 'rẻ', anh: 'coin', ex: 'These shoes are cheap.', exVi: 'Đôi giày này rẻ.' },
     { w: 'expensive', loai: 'adj', vi: 'đắt', anh: 'money-bag', ex: 'That watch is expensive.', exVi: 'Cái đồng hồ kia đắt.' },

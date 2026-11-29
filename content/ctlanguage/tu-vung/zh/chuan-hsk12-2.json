@@ -814,7 +814,7 @@
     "很晚",
     "晚饭"
    ],
-   "ghiChu": "Trái nghĩa với 早 (sớm). Khẩu ngữ hay nói 来晚了 (đến muộn), còn đi học/đi làm trễ giờ thường dùng 迟到了 (trang trọng hơn). Đứng trước danh từ còn mang nghĩa \"buổi tối\" như 晚饭, 晚安."
+   "ghiChu": "Trái nghĩa với 早 (sớm). Khẩu ngữ hay nói 来晚了 (đến muộn), còn đi học/đi làm trễ giờ thường dùng 迟到了. Đứng trước danh từ còn mang nghĩa \"buổi tối\" như 晚饭, 晚安."
   },
   {
    "chu": "网上",
@@ -878,7 +878,7 @@
     "忘记名字",
     "不会忘记"
    ],
-   "ghiChu": "Đồng nghĩa với 忘 nhưng dùng được trong cả văn nói và văn viết, sắc thái đầy đủ và trang trọng hơn. Khi kèm động từ phụ nên đặt 了 cuối câu (忘记带手机了, tránh nói *忘记了带手机)."
+   "ghiChu": "Đồng nghĩa với 忘 nhưng dùng được trong cả văn nói và văn viết, sắc thái đầy đủ và trang trọng hơn. Khi kèm động từ phía sau, nói 忘记带手机了 hay 忘记了带手机 đều được."
   },
   {
    "chu": "问",
@@ -1129,7 +1129,7 @@
     "要下雨了",
     "要不要"
    ],
-   "ghiChu": "Phủ định của 要 (muốn) là 不想 (không muốn), KHÔNG dùng 不要 — vì 不要 mang nghĩa cấm đoán ('đừng'). Khi gọi đồ ăn, thức uống, dùng 我要... tự nhiên hơn 我想...."
+   "ghiChu": "Phủ định của 要 + động từ (muốn làm gì) thường là 不想 (不想去); vì 不要 + động từ hay mang nghĩa khuyên cấm 'đừng' (不要去). Còn 不要 + danh từ vẫn là 'không lấy, không cần' (我不要这个). Khi gọi đồ ăn, thức uống, dùng 我要... tự nhiên hơn 我想...."
   },
   {
    "chu": "也",
@@ -1264,7 +1264,7 @@
     "一些书",
     "买一些"
    ],
-   "ghiChu": "一些 dùng được cho cả danh từ đếm được (一些人) lẫn không đếm được (一些水), nhưng tuyệt đối không chèn lượng từ 个 ở giữa (không nói 一些个人). Lượng của 一些 nhiều hơn 一点儿."
+   "ghiChu": "一些 dùng được cho cả danh từ đếm được (一些人) lẫn không đếm được (一些水), nhưng tuyệt đối không chèn lượng từ 个 ở giữa (không nói 一些个人)."
   },
   {
    "chu": "用",
@@ -1742,7 +1742,7 @@
    "cap": "HSK1",
    "viDu": "前面往左走就是医院。",
    "viDuDoc": "Qiánmiàn wǎng zuǒ zǒu jiù shì yīyuàn.",
-   "viDuNghia": "Phía trước rẽ trái đi thẳng là tới bệnh viện.",
+   "viDuNghia": "Đến phía trước rẽ trái là tới bệnh viện.",
    "cumTu": [
     "左边",
     "左手",

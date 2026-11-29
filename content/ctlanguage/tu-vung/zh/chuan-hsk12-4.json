@@ -84,7 +84,7 @@
     "接孩子",
     "去机场接"
    ],
-   "ghiChu": "Người Việt rất hay dịch \"nghe điện thoại\" thành 听电话, nhưng tiếng Trung phải nói 接电话. Ngoài ra 接 còn dùng cực kỳ phổ biến với nghĩa đón người (接孩子, 接朋友)."
+   "ghiChu": "Người Việt hay dịch \"nghe (bắt máy) điện thoại\" thành 听电话, nhưng cách nói tự nhiên nhất là 接电话. Ngoài ra 接 còn dùng cực kỳ phổ biến với nghĩa đón người (接孩子, 接朋友)."
   },
   {
    "chu": "接到",
@@ -1198,7 +1198,7 @@
     "玻璃瓶子",
     "一个瓶子"
    ],
-   "ghiChu": "\"瓶子\" là danh từ chỉ bản thân cái chai/lọ (đếm bằng \"个\": 一个瓶子); khi làm lượng từ đựng chất lỏng thì bỏ \"子\", nói \"一瓶水\" chứ không nói \"一瓶子水\"."
+   "ghiChu": "\"瓶子\" là danh từ chỉ bản thân cái chai/lọ (đếm bằng \"个\": 一个瓶子); khi làm lượng từ đựng chất lỏng thì thường bỏ \"子\", nói \"一瓶水\" (一瓶子水 là khẩu ngữ, nhấn mạnh 'cả một chai đầy')."
   },
   {
    "chu": "其他",
@@ -1222,9 +1222,9 @@
    "loai": "n",
    "nghia": "trong đó, trong số đó",
    "cap": "HSK2",
-   "viDu": "桌上三本书，其中一本是我的。",
-   "viDuDoc": "Zhuōshang sān běn shū, qízhōng yī běn shì wǒ de.",
-   "viDuNghia": "Trong ba quyển sách trên bàn, có một quyển là của tôi.",
+   "viDu": "桌上有三本书，其中一本是我的。",
+   "viDuDoc": "Zhuōshang yǒu sān běn shū, qízhōng yī běn shì wǒ de.",
+   "viDuNghia": "Trên bàn có ba quyển sách, trong đó một quyển là của tôi.",
    "cumTu": [
     "其中一个",
     "其中之一",
@@ -1810,7 +1810,7 @@
     "写生词",
     "很多生词"
    ],
-   "ghiChu": "Chữ 生 ở đây nghĩa là 'lạ, chưa quen' (như trong 陌生), không phải 'sinh ra'. Khi học ngoại ngữ phải dùng 生词, tránh dịch từng chữ thành 新词 (từ ngữ mới xuất hiện trong xã hội)."
+   "ghiChu": "Chữ 生 ở đây nghĩa là 'lạ, chưa quen' (như trong 陌生), không phải 'sinh ra'. Sách học ngoại ngữ gọi từ mới của bài là 生词; còn 新词 thường hiểu là từ ngữ mới xuất hiện trong xã hội."
   },
   {
    "chu": "生活",
@@ -2066,7 +2066,7 @@
     "送给妈妈",
     "送给你"
    ],
-   "ghiChu": "Người Việt dễ dịch sát 'tặng món quà cho ai' (送礼物给他), nhưng cách nói chuẩn và tự nhiên hơn là 送给 + người + đồ vật (送给她一本书) hoặc nêu món đồ trước rồi mới 送给 + người."
+   "ghiChu": "Có thể nói 送给 + người + đồ vật (送给她一本书), hoặc nêu món đồ trước rồi mới 送给 + người (买了一件衣服送给妹妹); kiểu 送礼物给他 cũng đúng."
   },
   {
    "chu": "算",
@@ -2091,7 +2091,7 @@
    "nghia": "tuy, mặc dù",
    "cap": "HSK2",
    "viDu": "虽然今天下雨，但是他还是来了。",
-   "viDuDoc": "Suīrán jīntiān xiàyǔ, dànshì tā háishì lái le.",
+   "viDuDoc": "Suīrán jīntiān xiàyǔ, dànshì tā háishi lái le.",
    "viDuNghia": "Tuy hôm nay trời mưa nhưng anh ấy vẫn đến.",
    "cumTu": [
     "虽然……但是……",

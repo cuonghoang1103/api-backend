@@ -319,7 +319,7 @@
    "nghia": "ăn; uống (thuốc)",
    "cap": "HSK1",
    "viDu": "早饭你想吃鸡蛋还是面条？",
-   "viDuDoc": "Zǎofàn nǐ xiǎng chī jīdàn háishì miàntiáo?",
+   "viDuDoc": "Zǎofàn nǐ xiǎng chī jīdàn háishi miàntiáo?",
    "viDuNghia": "Bữa sáng bạn muốn ăn trứng hay ăn mì?",
    "cumTu": [
     "吃饭",
@@ -548,7 +548,7 @@
     "地上的水",
     "掉在地上"
    ],
-   "ghiChu": "Người Việt quen nói 'dưới đất' hay 'dưới sàn' nên hay dịch sai thành 地下; thực tế 地下 chỉ 'dưới lòng đất' (như hầm ngầm), còn trên bề mặt đất/sàn nhà phải dùng 地上 (đọc thanh nhẹ dìshang)."
+   "ghiChu": "Người Việt quen nói 'dưới đất' hay 'dưới sàn' nên hay dịch thành 地下; nhưng 地下 (dìxià) thường hiểu là 'dưới lòng đất' (như hầm ngầm), còn trên bề mặt đất/sàn nhà nói chuẩn nhất là 地上 (đọc thanh nhẹ dìshang)."
   },
   {
    "chu": "电视机",
@@ -1174,19 +1174,19 @@
   },
   {
    "chu": "记住",
-   "doc": "jìzhu",
+   "doc": "jìzhù",
    "loai": "v",
    "nghia": "nhớ kỹ, ghi nhớ chắc",
    "cap": "HSK1",
    "viDu": "你的名字我记住了。",
-   "viDuDoc": "Nǐ de míngzi wǒ jìzhu le.",
+   "viDuDoc": "Nǐ de míngzi wǒ jìzhù le.",
    "viDuNghia": "Tên của bạn tôi nhớ kỹ rồi.",
    "cumTu": [
     "记住名字",
     "没记住",
     "一定记住"
    ],
-   "ghiChu": "Có bổ ngữ kết quả 住 nên nhấn mạnh đã nhớ chắc, không quên được nữa (khác với 记 chỉ quá trình cố nhớ). Không nhớ nổi nói 记不住; chữ 住 đọc thanh nhẹ (jìzhu)."
+   "ghiChu": "Có bổ ngữ kết quả 住 nên nhấn mạnh đã nhớ chắc, không quên được nữa (khác với 记 chỉ quá trình cố nhớ). Không nhớ nổi nói 记不住."
   },
   {
    "chu": "家里",
@@ -1714,7 +1714,7 @@
     "没有问题",
     "还没有"
    ],
-   "ghiChu": "Là dạng phủ định duy nhất của 有 (tuyệt đối không nói 不有). Khi trả lời ngắn cho câu hỏi 'có không / đã chưa', phải đáp 没有 chứ không thể nói cộc lốc một chữ 没."
+   "ghiChu": "Là dạng phủ định duy nhất của 有 (tuyệt đối không nói 不有). Khi trả lời ngắn cho câu hỏi 'có không / đã chưa', đáp đầy đủ là 没有 (đáp một chữ 没 chỉ gặp trong khẩu ngữ thân mật)."
   },
   {
    "chu": "们",

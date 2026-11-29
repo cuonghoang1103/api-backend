@@ -645,7 +645,7 @@ export const MANIFEST: CourseManifest = {
       {"w":"manipulate","pos":"v","ipa":"/məˈnɪpjuleɪt/","vi":"thao túng; điều khiển khéo"},
       {"w":"minimise","pos":"v","ipa":"/ˈmɪnɪmaɪz/","vi":"giảm tới mức thấp nhất"},
       {"w":"nuclear","pos":"adj","ipa":"/ˈnjuːkliə/","vi":"(thuộc) hạt nhân"},
-      {"w":"offset","pos":"v","ipa":"/ˈɒfset/","vi":"bù lại, bù đắp"},
+      {"w":"offset","pos":"v","ipa":"/ˌɒfˈset/","vi":"bù lại, bù đắp"},
       {"w":"paragraph","pos":"n","ipa":"/ˈpærəɡrɑːf/","vi":"đoạn văn"},
       {"w":"plus","pos":"prep, n, adj","ipa":"/plʌs/","vi":"cộng với; điểm cộng"},
       {"w":"practitioner","pos":"n","ipa":"/prækˈtɪʃənə/","vi":"người hành nghề (y, luật)"},

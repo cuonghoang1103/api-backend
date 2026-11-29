@@ -403,7 +403,7 @@ export const NGAY_3: Lesson[] = [
         title: "⚠️ Lỗi tinh ở band 6.5",
         items: [
           "**Dùng had cho việc xảy ra SAU**: ~~He graduated in 2010 and then had found a job.~~ → …and then **found** a job. had chỉ dành cho việc **trước**.",
-          "**Quên lùi thì khi tường thuật**: ~~The survey showed that most people have changed their habits.~~ → …most people **had changed** their habits.",
+          "**Lùi thì khi tường thuật**: The survey showed that most people **had changed** their habits — cách an toàn, đúng chuẩn khi thuật lại kết quả của một cuộc khảo sát đã xong. Giữ **have changed** không sai: nó dùng được khi bạn muốn nói kết quả ấy vẫn còn đúng đến hôm nay, nhưng phải là chủ ý của bạn, đừng để do quên lùi thì.",
           "**when** đổi nghĩa theo thì: When I arrived, the lecture **started** (tôi đến rồi bài giảng mới bắt đầu) ≠ When I arrived, the lecture **had started** (tôi đến muộn).",
           "**Bị động của QKHT** = had **been** + V3: The site **had been abandoned** for decades. ~~had abandoned~~ ở đây sai nghĩa.",
         ],

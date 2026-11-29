@@ -89,7 +89,7 @@ export const NGAY_15: NgayCauNen = {
     tieuDe: 'Nhắn tin hỏi han buổi tối',
     luot: [
       { vai: 'A', ten: 'Mai', en: 'Hey! How was your day?', vi: 'Ê! Hôm nay của cậu thế nào?' },
-      { vai: 'B', ten: 'Hoàng', en: 'Long! I overslept, so I missed the bus.', vi: 'Dài lắm! Tớ ngủ quên nên lỡ xe buýt.' },
+      { vai: 'B', ten: 'Hoàng', en: 'Long day! I overslept, so I missed the bus.', vi: 'Dài lắm! Tớ ngủ quên nên lỡ xe buýt.' },
       { vai: 'A', ten: 'Mai', en: 'Oh no. Were you late for the exam?', vi: 'Ôi. Thế có muộn giờ thi không?' },
       { vai: 'B', ten: 'Hoàng', en: 'Only five minutes. The teacher was nice about it.', vi: 'Chỉ năm phút thôi. Thầy cũng dễ tính.' },
       { vai: 'A', ten: 'Mai', en: 'Good. What are you doing now?', vi: 'May thế. Giờ cậu đang làm gì?' },
@@ -119,7 +119,7 @@ export const NGAY_15: NgayCauNen = {
     { id: 'cn15-04', vi: 'Xe buýt đến muộn mười phút.', en: 'The bus was ten minutes late.', khung: WAS },
     { id: 'cn15-05', vi: 'Vì thế tôi đến lớp muộn.', en: 'So I was late for class.', alt: ['So I got to class late.'], khung: 'So + ' + WAS },
     { id: 'cn15-06', vi: 'Thầy giáo không vui lắm.', en: 'The teacher wasn\'t very happy.', khung: "S + wasn't + very + Adj" },
-    { id: 'cn15-07', vi: 'Buổi trưa tôi ăn cơm với bạn ở căng tin.', en: 'At noon, I had lunch with my friends in the cafeteria.', alt: ['I had lunch with my friends in the cafeteria at noon.', 'At noon, I had lunch with friends in the cafeteria.'], khung: PAST },
+    { id: 'cn15-07', vi: 'Buổi trưa tôi ăn cơm với bạn ở căng tin.', en: 'At noon, I had lunch with my friends in the cafeteria.', alt: ['I had lunch with my friends in the cafeteria at noon.', 'At noon, I had lunch with friends in the cafeteria.', 'At noon, I had lunch with a friend in the cafeteria.', 'At noon, I had lunch with my friend in the cafeteria.'], khung: PAST },
     { id: 'cn15-08', vi: 'Buổi chiều chúng tôi làm việc nhóm.', en: 'In the afternoon, we worked in groups.', alt: ['We worked in groups in the afternoon.', 'We did group work in the afternoon.'], khung: PAST },
     { id: 'cn15-09', vi: 'Bài tập khó nhưng thú vị.', en: 'The assignment was hard but interesting.', alt: ['The assignment was difficult but interesting.'], khung: WAS },
     { id: 'cn15-10', vi: 'Tôi về đến nhà lúc năm giờ.', en: 'I got home at five.', alt: ['I got home at 5 o\'clock.', 'I got home at 5 p.m.'], khung: PAST, goi: 'về đến nhà = get home (không có to)' },

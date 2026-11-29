@@ -89,7 +89,7 @@ export const NGAY_29: NgayCauNen = {
       { vai: 'A', ten: 'Người phỏng vấn', en: 'What was the hardest part?', vi: 'Phần nào khó nhất?' },
       { vai: 'B', ten: 'Khoa', en: 'The payment feature. It was harder than I thought, but I learned a lot.', vi: 'Phần thanh toán ạ. Nó khó hơn em nghĩ, nhưng em học được rất nhiều.' },
       { vai: 'A', ten: 'Người phỏng vấn', en: 'Great. If we offer you the job, when can you start?', vi: 'Tốt. Nếu công ty nhận, khi nào em bắt đầu được?' },
-      { vai: 'B', ten: 'Khoa', en: 'I can start next Monday. I\'m really excited about this opportunity.', vi: 'Em bắt đầu được từ thứ Hai tuần sau. Em rất mong có cơ hội này.' },
+      { vai: 'B', ten: 'Khoa', en: 'I can start next Monday. I\'m really excited about this opportunity.', vi: 'Em bắt đầu được từ thứ Hai tuần sau. Em rất hào hứng với cơ hội này.' },
     ],
   },
   viet: {

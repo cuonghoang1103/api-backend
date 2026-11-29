@@ -138,7 +138,7 @@ export const NGAY_11: NgayCauNen = {
     { id: 'cn11-18', vi: 'Cô ấy đang mặc áo đỏ.', en: 'She\'s wearing a red shirt.', alt: ['She\'s wearing a red top.'], khung: ING },
     { id: 'cn11-19', vi: 'Server đang chạy chậm.', en: 'The server is running slowly.', alt: ['The server is running slow.', 'The server is slow right now.'], khung: ING },
     { id: 'cn11-20', vi: 'Chúng tôi đang làm một dự án mới.', en: 'We\'re working on a new project.', khung: ING },
-    { id: 'cn11-21', vi: 'Anh ấy không nghe máy vì đang lái xe.', en: 'He isn\'t answering because he\'s driving.', khung: NOT + ' + because + …' },
+    { id: 'cn11-21', vi: 'Anh ấy không nghe máy vì đang lái xe.', en: 'He isn\'t answering because he\'s driving.', alt: ['He isn\'t answering his phone because he\'s driving.', 'He\'s not picking up because he\'s driving.'], khung: NOT + ' + because + …' },
     { id: 'cn11-22', vi: 'Bạn có đang dùng máy in không?', en: 'Are you using the printer?', khung: Q },
     { id: 'cn11-23', vi: 'Tôi đang tải file về.', en: 'I\'m downloading the file.', khung: ING },
     { id: 'cn11-24', vi: 'Giá nhà đang tăng.', en: 'House prices are going up.', alt: ['House prices are rising.', 'Housing prices are going up.'], khung: ING },

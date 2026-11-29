@@ -87,7 +87,7 @@ export const NGAY_26: NgayCauNen = {
     { w: 'ticket', loai: 'n', vi: 'phiếu việc (Jira…)', anh: 'ticket', ex: 'Please create a ticket for it.', exVi: 'Tạo ticket cho việc đó nhé.' },
     { w: 'sprint', loai: 'n', vi: 'chu kỳ làm việc 1–2 tuần', anh: 'stopwatch', ex: 'This sprint ends on Friday.', exVi: 'Sprint này kết thúc thứ Sáu.' },
     { w: 'estimate', loai: 'v/n', vi: 'ước lượng', anh: 'triangular-ruler', ex: 'Can you estimate this task?', exVi: 'Em ước lượng việc này được không?' },
-    { w: 'status', loai: 'n', vi: 'tình trạng', anh: 'bar-chart', ex: 'The ticket is still in progress.', exVi: 'Ticket vẫn đang được làm.' },
+    { w: 'status', loai: 'n', vi: 'tình trạng', anh: 'bar-chart', ex: 'Please update the status of your tickets.', exVi: 'Nhớ cập nhật trạng thái ticket của mình nhé.' },
     { w: 'demo', loai: 'v/n', vi: 'trình diễn sản phẩm', anh: 'desktop-computer', ex: 'The demo went well.', exVi: 'Buổi demo suôn sẻ.' },
     { w: 'staging', loai: 'n', vi: 'môi trường thử trước khi lên thật', anh: 'construction', ex: 'Test it on staging first.', exVi: 'Thử trên staging trước đã.' },
     { w: 'branch', loai: 'n', vi: 'nhánh (git)', anh: 'evergreen-tree', ex: 'Create a new branch.', exVi: 'Tạo nhánh mới đi.' },

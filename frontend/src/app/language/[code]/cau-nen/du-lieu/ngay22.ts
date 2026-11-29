@@ -164,6 +164,6 @@ export const NGAY_22: NgayCauNen = {
     { id: 'cn22-31', vi: 'Từ khi bắt đầu thực tập, tôi đã học được rất nhiều.', en: 'I\'ve learned a lot since I started my internship.', alt: ['I\'ve learned so much since I started my internship.', 'I have learnt a lot since I started my internship.'], khung: 'S + have + V3 + since + S + V2' },
     { id: 'cn22-32', vi: 'Mọi người đến đủ chưa?', en: 'Has everyone arrived?', alt: ['Is everyone here?', 'Has everybody arrived?', 'Is everybody here?', 'Has everyone arrived yet?'], khung: YET },
     { id: 'cn22-33', vi: 'Tôi đợi cả tiếng rồi.', en: 'I\'ve been waiting for an hour.', alt: ['I\'ve waited for an hour.', 'I\'ve been waiting for an hour already.'], khung: FOR },
-    { id: 'cn22-34', vi: 'Đây là lần đầu tiên tôi đến đây.', en: 'This is my first time here.', alt: ['It\'s my first time here.', 'This is the first time I\'ve been here.'], khung: 'This is the first time + S + have + V3' },
+    { id: 'cn22-34', vi: 'Đây là lần đầu tiên tôi đến đây.', en: 'This is my first time here.', alt: ['It\'s my first time here.', 'This is the first time I\'ve been here.'], khung: 'This is my first time + … · This is the first time + S + have + V3' },
   ],
 };

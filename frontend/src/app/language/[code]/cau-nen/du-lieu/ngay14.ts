@@ -150,7 +150,7 @@ export const NGAY_14: NgayCauNen = {
     { id: 'cn14-20', vi: 'Bạn có thấy chìa khoá của tôi không?', en: 'Did you see my keys?', alt: ['Have you seen my keys?'], khung: Q },
     { id: 'cn14-21', vi: 'Tôi tình cờ gặp lại một người bạn cũ.', en: 'I ran into an old friend.', alt: ['I met an old friend by chance.', 'I bumped into an old friend.'], khung: V2, goi: 'tình cờ gặp = run into (ran into)' },
     { id: 'cn14-22', vi: 'Anh ấy không nói gì cả.', en: 'He didn\'t say anything.', khung: NOT, loi: '~~He didn\'t say nothing~~ — tiếng Anh chuẩn chỉ phủ định một lần' },
-    { id: 'cn14-23', vi: 'Mình đã đặt bàn lúc 7 giờ.', en: 'I booked a table for 7.', alt: ['I reserved a table for 7.', 'I booked a table for 7 o\'clock.'], khung: V2 },
+    { id: 'cn14-23', vi: 'Mình đã đặt bàn lúc 7 giờ.', en: 'I booked a table for 7 o\'clock.', alt: ['I booked a table for 7 p.m.', 'I reserved a table for 7 o\'clock.', 'I reserved a table for 7 p.m.'], khung: V2 },
     { id: 'cn14-24', vi: 'Tôi tốt nghiệp cấp ba năm 2023.', en: 'I graduated from high school in 2023.', alt: ['I finished high school in 2023.'], khung: V2 },
     { id: 'cn14-25', vi: 'Bạn đã nói với sếp chưa?', en: 'Did you tell the boss?', alt: ['Did you tell your boss?', 'Have you told the boss?'], khung: Q },
     { id: 'cn14-26', vi: 'Hôm qua tôi ở nhà đọc sách.', en: 'I stayed home and read a book yesterday.', alt: ['Yesterday I stayed home and read a book.', 'I stayed at home and read a book yesterday.'], khung: V2 + ' + and + V2' },

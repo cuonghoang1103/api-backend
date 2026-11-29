@@ -52,8 +52,8 @@ for (const nn of ['en', 'ja', 'zh'] as const) {
       assert.ok(nho.length <= lt.nhom.length + 6, `${lt.theo}: ${nho.length} bài < 10 từ`);
     }
     const dem = (lt: typeof k.theoCap) => lt.nhom.reduce((s, n) => s + n.bai.reduce((x, b) => x + b.tu.length, 0), 0);
-    // Theo chủ đề = lộ trình chung + nhóm CHUYÊN NGÀNH (`cn-…`, chỉ ở đây, không lặp từ chung).
-    const chung = { ...k.theoChuDe, nhom: k.theoChuDe.nhom.filter((n) => !n.ma.startsWith('cn-')) };
+    // Theo chủ đề = lộ trình chung + nhóm CHỈ-CHỦ-ĐỀ: chuyên ngành (`cn-…`) và Tiếng Anh IT (`bs-it-…`, 29/11) — không lặp từ chung.
+    const chung = { ...k.theoChuDe, nhom: k.theoChuDe.nhom.filter((n) => !n.ma.startsWith('cn-') && !n.ma.startsWith('bs-it-')) };
     assert.equal(dem(k.theoCap), dem(chung));
     if (nn === 'en') {
       assert.ok(k.theoChuDe.nhom.some((n) => n.ma.startsWith('cn-')), 'en: thiếu nhóm chuyên ngành');

@@ -1,0 +1,880 @@
+{
+ "ma": "it-9-hoi-dap-di-lam",
+ "nn": "en",
+ "ten": "Tiếng Anh IT · Hỏi – đáp đi làm & phỏng vấn",
+ "moTa": "Câu hỏi và câu trả lời trọn vẹn hay gặp khi phỏng vấn thực tập và khi làm việc hằng ngày (hỏi việc, báo tiến độ, nhờ giúp, xin quyền) — học nguyên câu để nói ngay.",
+ "nhom": "cong-viec-it",
+ "cap": "B1",
+ "tu": [
+  {
+   "chu": "tell me about yourself",
+   "doc": "/tel miː əˈbaʊt jɔːˈself/",
+   "loai": "phr",
+   "nghia": "hãy giới thiệu về bản thân bạn",
+   "cap": "A2",
+   "viDu": "Let's start. Tell me about yourself.",
+   "viDuNghia": "Mình bắt đầu nhé. Bạn giới thiệu về bản thân đi.",
+   "ghiChu": "Câu mở đầu gần như mọi buổi phỏng vấn. Trả lời 1–2 phút: đang học gì, đã làm dự án gì, muốn làm gì — không kể đời tư.",
+   "anh": "waving-hand"
+  },
+  {
+   "chu": "why do you want to work here?",
+   "doc": "/waɪ duː juː wɒnt tə wɜːk hɪə/",
+   "loai": "phr",
+   "nghia": "vì sao bạn muốn làm ở đây?",
+   "cap": "A2",
+   "viDu": "Why do you want to work here instead of a bigger company?",
+   "viDuNghia": "Vì sao bạn muốn làm ở đây thay vì một công ty lớn hơn?",
+   "ghiChu": "Trả lời bằng điều cụ thể về công ty (sản phẩm, công nghệ, dự án) — tìm hiểu trước khi đi phỏng vấn."
+  },
+  {
+   "chu": "what are your strengths?",
+   "doc": "/wɒt ɑː jɔː streŋθs/",
+   "loai": "phr",
+   "nghia": "điểm mạnh của bạn là gì?",
+   "cap": "A2",
+   "viDu": "What are your strengths as a developer?",
+   "viDuNghia": "Điểm mạnh của bạn khi làm lập trình viên là gì?",
+   "ghiChu": "Nêu 1–2 điểm kèm ví dụ thật: \"I learn fast — I picked up React in two weeks for my project.\"",
+   "anh": "trophy"
+  },
+  {
+   "chu": "what are your weaknesses?",
+   "doc": "/wɒt ɑː jɔː ˈwiːknəsɪz/",
+   "loai": "phr",
+   "nghia": "điểm yếu của bạn là gì?",
+   "cap": "A2",
+   "viDu": "What are your weaknesses, and how are you working on them?",
+   "viDuNghia": "Điểm yếu của bạn là gì, và bạn đang khắc phục thế nào?",
+   "ghiChu": "Nêu điểm yếu thật nhưng không chí mạng, và việc bạn đang làm để cải thiện (vd tiếng Anh nói)."
+  },
+  {
+   "chu": "walk me through your project",
+   "doc": "/wɔːk miː θruː jɔː ˈprɒdʒekt/",
+   "loai": "phr",
+   "nghia": "kể chi tiết cho tôi về dự án của bạn",
+   "cap": "B1",
+   "viDu": "Walk me through your project from the database to the UI.",
+   "viDuNghia": "Kể chi tiết dự án của bạn từ cơ sở dữ liệu tới giao diện.",
+   "ghiChu": "\"Walk someone through\" = giải thích từng bước. Chuẩn bị sẵn: mục đích, công nghệ, phần bạn làm, khó khăn, kết quả."
+  },
+  {
+   "chu": "what was your role in the project?",
+   "doc": "/wɒt wɒz jɔː rəʊl ɪn ðə ˈprɒdʒekt/",
+   "loai": "phr",
+   "nghia": "vai trò của bạn trong dự án là gì?",
+   "cap": "A2",
+   "viDu": "It was a team project. What was your role in the project?",
+   "viDuNghia": "Đó là dự án nhóm. Vai trò của bạn trong dự án là gì?",
+   "ghiChu": "Nói rõ phần CHÍNH TAY bạn làm, dùng \"I\" chứ không chỉ \"we\"."
+  },
+  {
+   "chu": "what tech stack did you use?",
+   "doc": "/wɒt tek stæk dɪd juː juːz/",
+   "loai": "phr",
+   "nghia": "bạn đã dùng những công nghệ nào?",
+   "cap": "B1",
+   "viDu": "What tech stack did you use for the back end?",
+   "viDuNghia": "Bạn dùng những công nghệ gì cho phần backend?",
+   "ghiChu": "\"Tech stack\" = bộ công nghệ (vd React + Node.js + PostgreSQL). Hiểu vì sao mình chọn từng thứ."
+  },
+  {
+   "chu": "what's the most challenging bug you've fixed?",
+   "doc": "/wɒts ðə məʊst ˈtʃælɪndʒɪŋ bʌɡ juːv fɪkst/",
+   "loai": "phr",
+   "nghia": "lỗi khó nhất bạn từng sửa là gì?",
+   "cap": "B1",
+   "viDu": "Tell me — what's the most challenging bug you've fixed?",
+   "viDuNghia": "Kể tôi nghe — lỗi khó nhất bạn từng sửa là gì?",
+   "ghiChu": "Kể theo thứ tự: triệu chứng → cách tìm → nguyên nhân → cách sửa → bài học.",
+   "anh": "bug"
+  },
+  {
+   "chu": "how do you handle tight deadlines?",
+   "doc": "/haʊ duː juː ˈhændl taɪt ˈdedlaɪnz/",
+   "loai": "phr",
+   "nghia": "bạn xử lý thế nào khi hạn chót gấp?",
+   "cap": "B1",
+   "viDu": "How do you handle tight deadlines in a team project?",
+   "viDuNghia": "Trong dự án nhóm, bạn xử lý thế nào khi hạn chót gấp?",
+   "ghiChu": "Nói về chia việc, ưu tiên phần quan trọng, báo sớm khi có nguy cơ trễ."
+  },
+  {
+   "chu": "how do you handle conflict in a team?",
+   "doc": "/haʊ duː juː ˈhændl ˈkɒnflɪkt ɪn ə tiːm/",
+   "loai": "phr",
+   "nghia": "bạn xử lý mâu thuẫn trong nhóm thế nào?",
+   "cap": "B1",
+   "viDu": "How do you handle conflict in a team when people disagree?",
+   "viDuNghia": "Khi mọi người bất đồng, bạn xử lý mâu thuẫn trong nhóm thế nào?",
+   "ghiChu": "Kể một tình huống thật và cách bạn lắng nghe, đưa dữ liệu ra bàn thay vì cãi."
+  },
+  {
+   "chu": "where do you see yourself in five years?",
+   "doc": "/weə duː juː siː jɔːˈself ɪn faɪv jɪəz/",
+   "loai": "phr",
+   "nghia": "5 năm nữa bạn thấy mình ở đâu?",
+   "cap": "B1",
+   "viDu": "Where do you see yourself in five years?",
+   "viDuNghia": "5 năm nữa bạn thấy mình ở vị trí nào?",
+   "ghiChu": "Nêu hướng phát triển nghề (vd thành backend developer vững, dẫn dắt nhóm nhỏ)."
+  },
+  {
+   "chu": "do you have any questions for us?",
+   "doc": "/duː juː hæv ˈeni ˈkwestʃənz fər ʌs/",
+   "loai": "phr",
+   "nghia": "bạn có câu hỏi nào cho chúng tôi không?",
+   "cap": "A2",
+   "viDu": "That's all from my side. Do you have any questions for us?",
+   "viDuNghia": "Phía tôi hết rồi. Bạn có câu hỏi nào cho chúng tôi không?",
+   "ghiChu": "Luôn chuẩn bị 1–2 câu hỏi; nói \"No\" dễ bị coi là không quan tâm.",
+   "anh": "red-question-mark"
+  },
+  {
+   "chu": "what are your salary expectations?",
+   "doc": "/wɒt ɑː jɔː ˈsæləri ˌekspekˈteɪʃnz/",
+   "loai": "phr",
+   "nghia": "bạn mong muốn mức lương bao nhiêu?",
+   "cap": "B1",
+   "viDu": "Before we finish, what are your salary expectations?",
+   "viDuNghia": "Trước khi kết thúc, bạn mong muốn mức lương bao nhiêu?",
+   "ghiChu": "Nêu một khoảng (range) sau khi tìm hiểu mặt bằng; thực tập sinh có thể hỏi lại công ty hỗ trợ bao nhiêu.",
+   "anh": "dollar-banknote"
+  },
+  {
+   "chu": "when can you start?",
+   "doc": "/wen kæn juː stɑːt/",
+   "loai": "phr",
+   "nghia": "khi nào bạn có thể bắt đầu?",
+   "cap": "A1",
+   "viDu": "If we make you an offer, when can you start?",
+   "viDuNghia": "Nếu chúng tôi mời bạn làm, khi nào bạn bắt đầu được?",
+   "ghiChu": "Trả lời ngày cụ thể; nói rõ lịch học nếu còn đi học.",
+   "anh": "spiral-calendar"
+  },
+  {
+   "chu": "could you speak more slowly, please?",
+   "doc": "/kʊd juː spiːk mɔː ˈsləʊli pliːz/",
+   "loai": "phr",
+   "nghia": "bạn nói chậm hơn được không?",
+   "cap": "A2",
+   "viDu": "Sorry, could you speak more slowly, please?",
+   "viDuNghia": "Xin lỗi, bạn nói chậm hơn được không?",
+   "ghiChu": "Hoàn toàn bình thường khi phỏng vấn/họp với người nước ngoài — hỏi lại tốt hơn đoán sai."
+  },
+  {
+   "chu": "let me think about that for a moment",
+   "doc": "/let miː θɪŋk əˈbaʊt ðæt fər ə ˈməʊmənt/",
+   "loai": "phr",
+   "nghia": "cho tôi nghĩ một chút",
+   "cap": "A2",
+   "viDu": "That's interesting. Let me think about that for a moment.",
+   "viDuNghia": "Hay đấy. Cho tôi nghĩ một chút.",
+   "ghiChu": "Câu mua thời gian lịch sự, tốt hơn im lặng.",
+   "anh": "thinking-face"
+  },
+  {
+   "chu": "that's a good question",
+   "doc": "/ðæts ə ɡʊd ˈkwestʃən/",
+   "loai": "phr",
+   "nghia": "câu hỏi hay đấy",
+   "cap": "A1",
+   "viDu": "That's a good question. I think it depends on the traffic.",
+   "viDuNghia": "Câu hỏi hay đấy. Tôi nghĩ nó tuỳ vào lượng truy cập.",
+   "ghiChu": "Câu đệm tự nhiên trước khi trả lời câu khó."
+  },
+  {
+   "chu": "I don't know, but I'll find out",
+   "doc": "/aɪ dəʊnt nəʊ bʌt aɪl faɪnd aʊt/",
+   "loai": "phr",
+   "nghia": "tôi chưa biết, nhưng tôi sẽ tìm hiểu",
+   "cap": "A2",
+   "viDu": "I don't know, but I'll find out and tell you tomorrow.",
+   "viDuNghia": "Tôi chưa biết, nhưng tôi sẽ tìm hiểu và báo bạn ngày mai.",
+   "ghiChu": "Thành thật được đánh giá cao hơn bịa; khi phỏng vấn có thể nói cách mình sẽ tìm."
+  },
+  {
+   "chu": "could you give me an example?",
+   "doc": "/kʊd juː ɡɪv miː ən ɪɡˈzɑːmpl/",
+   "loai": "phr",
+   "nghia": "bạn cho tôi một ví dụ được không?",
+   "cap": "A2",
+   "viDu": "I'm not sure I understand. Could you give me an example?",
+   "viDuNghia": "Tôi chưa chắc mình hiểu. Bạn cho tôi một ví dụ được không?",
+   "ghiChu": "Hỏi khi yêu cầu còn mơ hồ."
+  },
+  {
+   "chu": "what do you mean by that?",
+   "doc": "/wɒt duː juː miːn baɪ ðæt/",
+   "loai": "phr",
+   "nghia": "ý bạn là sao?",
+   "cap": "A2",
+   "viDu": "What do you mean by that? Do you mean the mobile app?",
+   "viDuNghia": "Ý bạn là sao? Có phải bạn nói ứng dụng điện thoại?",
+   "ghiChu": "Nói giọng nhẹ nhàng; giọng gắt có thể nghe như bắt bẻ."
+  },
+  {
+   "chu": "how long will it take?",
+   "doc": "/haʊ lɒŋ wɪl ɪt teɪk/",
+   "loai": "phr",
+   "nghia": "việc này mất bao lâu?",
+   "cap": "A1",
+   "viDu": "How long will it take to fix the bug?",
+   "viDuNghia": "Sửa lỗi này mất bao lâu?",
+   "ghiChu": "Khi bị hỏi: trả lời một khoảng và điều kiện (\"about two days, if the API is ready\").",
+   "anh": "stopwatch"
+  },
+  {
+   "chu": "when is the deadline?",
+   "doc": "/wen ɪz ðə ˈdedlaɪn/",
+   "loai": "phr",
+   "nghia": "hạn chót là khi nào?",
+   "cap": "A1",
+   "viDu": "When is the deadline for this task?",
+   "viDuNghia": "Hạn chót của việc này là khi nào?",
+   "ghiChu": "Hỏi ngay khi nhận việc, kèm múi giờ nếu làm với khách nước ngoài.",
+   "anh": "alarm-clock"
+  },
+  {
+   "chu": "who should I ask about this?",
+   "doc": "/huː ʃʊd aɪ ɑːsk əˈbaʊt ðɪs/",
+   "loai": "phr",
+   "nghia": "tôi nên hỏi ai về việc này?",
+   "cap": "A2",
+   "viDu": "I can't find the API docs. Who should I ask about this?",
+   "viDuNghia": "Tôi không tìm thấy tài liệu API. Tôi nên hỏi ai về việc này?",
+   "ghiChu": "Câu cực hữu ích ở tuần đầu đi làm."
+  },
+  {
+   "chu": "is this a bug or a feature?",
+   "doc": "/ɪz ðɪs ə bʌɡ ɔːr ə ˈfiːtʃə/",
+   "loai": "phr",
+   "nghia": "đây là lỗi hay là tính năng?",
+   "cap": "A2",
+   "viDu": "The page logs me out every hour. Is this a bug or a feature?",
+   "viDuNghia": "Trang tự đăng xuất tôi mỗi giờ. Đây là lỗi hay là tính năng?",
+   "ghiChu": "Câu đùa quen thuộc của dân IT; cũng là câu hỏi thật khi chưa rõ yêu cầu."
+  },
+  {
+   "chu": "can you reproduce it?",
+   "doc": "/kæn juː ˌriːprəˈdjuːs ɪt/",
+   "loai": "phr",
+   "nghia": "bạn tái hiện được lỗi không?",
+   "cap": "B1",
+   "viDu": "I saw the error once. Can you reproduce it?",
+   "viDuNghia": "Tôi thấy lỗi đó một lần. Bạn tái hiện được không?",
+   "ghiChu": "\"Reproduce\" = làm lỗi xảy ra lại theo các bước; tái hiện được mới sửa chắc được."
+  },
+  {
+   "chu": "which branch should I use?",
+   "doc": "/wɪtʃ brɑːntʃ ʃʊd aɪ juːz/",
+   "loai": "phr",
+   "nghia": "tôi nên dùng nhánh nào?",
+   "cap": "A2",
+   "viDu": "Which branch should I use — main or develop?",
+   "viDuNghia": "Tôi nên dùng nhánh nào — main hay develop?",
+   "ghiChu": "Hỏi trước khi tạo nhánh tính năng mới."
+  },
+  {
+   "chu": "did you push your changes?",
+   "doc": "/dɪd juː pʊʃ jɔː ˈtʃeɪndʒɪz/",
+   "loai": "phr",
+   "nghia": "bạn đã push thay đổi chưa?",
+   "cap": "A2",
+   "viDu": "I can't see your code. Did you push your changes?",
+   "viDuNghia": "Tôi không thấy code của bạn. Bạn đã push thay đổi chưa?",
+   "ghiChu": "Commit chỉ nằm trên máy bạn; phải push thì người khác mới thấy."
+  },
+  {
+   "chu": "have you pulled the latest code?",
+   "doc": "/hæv juː pʊld ðə ˈleɪtɪst kəʊd/",
+   "loai": "phr",
+   "nghia": "bạn đã pull code mới nhất chưa?",
+   "cap": "B1",
+   "viDu": "Have you pulled the latest code? I fixed it this morning.",
+   "viDuNghia": "Bạn đã pull code mới nhất chưa? Tôi sửa sáng nay rồi.",
+   "ghiChu": "Nhiều \"lỗi\" biến mất sau git pull."
+  },
+  {
+   "chu": "it works on my machine",
+   "doc": "/ɪt wɜːks ɒn maɪ məˈʃiːn/",
+   "loai": "phr",
+   "nghia": "trên máy tôi thì chạy được",
+   "cap": "A2",
+   "viDu": "It works on my machine, but it fails on the server.",
+   "viDuNghia": "Trên máy tôi thì chạy, nhưng lên máy chủ thì lỗi.",
+   "ghiChu": "Câu kinh điển (và hay bị trêu) — thường do khác phiên bản, biến môi trường, hệ điều hành.",
+   "anh": "laptop"
+  },
+  {
+   "chu": "I'm stuck on this",
+   "doc": "/aɪm stʌk ɒn ðɪs/",
+   "loai": "phr",
+   "nghia": "tôi đang bí chỗ này",
+   "cap": "A2",
+   "viDu": "I'm stuck on this error. Can you help me?",
+   "viDuNghia": "Tôi đang bí lỗi này. Bạn giúp tôi được không?",
+   "ghiChu": "Báo sớm khi bí quá 30–60 phút thay vì im lặng cả ngày."
+  },
+  {
+   "chu": "can you review my pull request?",
+   "doc": "/kæn juː rɪˈvjuː maɪ pʊl rɪˈkwest/",
+   "loai": "phr",
+   "nghia": "bạn review pull request của tôi được không?",
+   "cap": "B1",
+   "viDu": "Hi Nam, can you review my pull request when you have time?",
+   "viDuNghia": "Chào Nam, khi nào rảnh bạn review pull request của tôi được không?",
+   "ghiChu": "Gửi kèm link PR và tóm tắt ngắn đã thay đổi gì."
+  },
+  {
+   "chu": "do you have a minute?",
+   "doc": "/duː juː hæv ə ˈmɪnɪt/",
+   "loai": "phr",
+   "nghia": "bạn có rảnh một phút không?",
+   "cap": "A1",
+   "viDu": "Do you have a minute? I have a quick question.",
+   "viDuNghia": "Bạn có rảnh một phút không? Tôi có câu hỏi nhanh.",
+   "ghiChu": "Cách mở lời lịch sự trước khi hỏi đồng nghiệp đang bận."
+  },
+  {
+   "chu": "what's the priority?",
+   "doc": "/wɒts ðə praɪˈɒrəti/",
+   "loai": "phr",
+   "nghia": "việc nào ưu tiên trước?",
+   "cap": "A2",
+   "viDu": "I have three tasks. What's the priority?",
+   "viDuNghia": "Tôi có ba việc. Việc nào ưu tiên trước?",
+   "ghiChu": "Hỏi quản lý khi có nhiều việc cùng lúc."
+  },
+  {
+   "chu": "should I fix this now or later?",
+   "doc": "/ʃʊd aɪ fɪks ðɪs naʊ ɔː ˈleɪtə/",
+   "loai": "phr",
+   "nghia": "tôi nên sửa cái này ngay hay để sau?",
+   "cap": "A2",
+   "viDu": "Should I fix this now or later, after the demo?",
+   "viDuNghia": "Tôi nên sửa cái này ngay hay để sau buổi demo?",
+   "ghiChu": "Hỏi để không bỏ dở việc quan trọng hơn."
+  },
+  {
+   "chu": "I'm almost done",
+   "doc": "/aɪm ˈɔːlməʊst dʌn/",
+   "loai": "phr",
+   "nghia": "tôi sắp xong rồi",
+   "cap": "A1",
+   "viDu": "I'm almost done. I just need to write the tests.",
+   "viDuNghia": "Tôi sắp xong rồi. Chỉ còn viết test.",
+   "ghiChu": "Nên kèm phần còn lại và thời gian dự kiến."
+  },
+  {
+   "chu": "I need more time",
+   "doc": "/aɪ niːd mɔː taɪm/",
+   "loai": "phr",
+   "nghia": "tôi cần thêm thời gian",
+   "cap": "A1",
+   "viDu": "I need more time — the API changed yesterday.",
+   "viDuNghia": "Tôi cần thêm thời gian — API vừa đổi hôm qua.",
+   "ghiChu": "Nói kèm lý do và mốc mới; báo càng sớm càng tốt."
+  },
+  {
+   "chu": "I've finished the task",
+   "doc": "/aɪv ˈfɪnɪʃt ðə tɑːsk/",
+   "loai": "phr",
+   "nghia": "tôi đã làm xong việc",
+   "cap": "A2",
+   "viDu": "I've finished the task and moved the ticket to Review.",
+   "viDuNghia": "Tôi đã làm xong việc và chuyển ticket sang Review.",
+   "ghiChu": "Kèm bằng chứng: link PR, ảnh chụp, kết quả test.",
+   "anh": "check-mark-button"
+  },
+  {
+   "chu": "it's ready for review",
+   "doc": "/ɪts ˈredi fə rɪˈvjuː/",
+   "loai": "phr",
+   "nghia": "đã sẵn sàng để review",
+   "cap": "A2",
+   "viDu": "I fixed the login page. It's ready for review.",
+   "viDuNghia": "Tôi đã sửa trang đăng nhập. Đã sẵn sàng để review.",
+   "ghiChu": "Câu báo trong kênh nhóm hoặc trong ticket."
+  },
+  {
+   "chu": "sorry, I didn't catch that",
+   "doc": "/ˈsɒri aɪ ˈdɪdnt kætʃ ðæt/",
+   "loai": "phr",
+   "nghia": "xin lỗi, tôi chưa nghe rõ",
+   "cap": "A2",
+   "viDu": "Sorry, I didn't catch that. Could you say it again?",
+   "viDuNghia": "Xin lỗi, tôi chưa nghe rõ. Bạn nói lại được không?",
+   "ghiChu": "\"Catch\" ở đây = nghe kịp; tự nhiên hơn \"I don't understand\"."
+  },
+  {
+   "chu": "could you share your screen?",
+   "doc": "/kʊd juː ʃeə jɔː skriːn/",
+   "loai": "phr",
+   "nghia": "bạn chia sẻ màn hình được không?",
+   "cap": "A2",
+   "viDu": "Could you share your screen and show me the error?",
+   "viDuNghia": "Bạn chia sẻ màn hình và chỉ tôi lỗi được không?",
+   "ghiChu": "Nhanh hơn nhiều so với tả lỗi bằng lời.",
+   "anh": "desktop-computer"
+  },
+  {
+   "chu": "let's discuss it after the meeting",
+   "doc": "/lets dɪˈskʌs ɪt ˈɑːftə ðə ˈmiːtɪŋ/",
+   "loai": "phr",
+   "nghia": "mình bàn chuyện này sau buổi họp nhé",
+   "cap": "A2",
+   "viDu": "That's a detail. Let's discuss it after the meeting.",
+   "viDuNghia": "Đó là chi tiết. Mình bàn chuyện này sau buổi họp nhé.",
+   "ghiChu": "Giữ buổi họp chung đúng giờ."
+  },
+  {
+   "chu": "what did you work on yesterday?",
+   "doc": "/wɒt dɪd juː wɜːk ɒn ˈjestədeɪ/",
+   "loai": "phr",
+   "nghia": "hôm qua bạn làm gì?",
+   "cap": "A2",
+   "viDu": "What did you work on yesterday, and what's next?",
+   "viDuNghia": "Hôm qua bạn làm gì, và tiếp theo làm gì?",
+   "ghiChu": "Câu hỏi 1 của daily stand-up; trả lời ngắn 1–2 câu."
+  },
+  {
+   "chu": "what are you working on today?",
+   "doc": "/wɒt ɑː juː ˈwɜːkɪŋ ɒn təˈdeɪ/",
+   "loai": "phr",
+   "nghia": "hôm nay bạn làm gì?",
+   "cap": "A2",
+   "viDu": "What are you working on today?",
+   "viDuNghia": "Hôm nay bạn làm việc gì?",
+   "ghiChu": "Câu hỏi 2 của daily stand-up."
+  },
+  {
+   "chu": "do you have any blockers?",
+   "doc": "/duː juː hæv ˈeni ˈblɒkəz/",
+   "loai": "phr",
+   "nghia": "bạn có đang vướng gì không?",
+   "cap": "B1",
+   "viDu": "Before we finish — do you have any blockers?",
+   "viDuNghia": "Trước khi kết thúc — bạn có đang vướng gì không?",
+   "ghiChu": "Câu hỏi 3 của daily stand-up; có vướng thì nói rõ cần ai giúp."
+  },
+  {
+   "chu": "I'll finish it by tomorrow",
+   "doc": "/aɪl ˈfɪnɪʃ ɪt baɪ təˈmɒrəʊ/",
+   "loai": "phr",
+   "nghia": "tôi sẽ xong trước ngày mai",
+   "cap": "A2",
+   "viDu": "Don't worry, I'll finish it by tomorrow.",
+   "viDuNghia": "Đừng lo, tôi sẽ xong trước ngày mai.",
+   "ghiChu": "\"By tomorrow\" = muộn nhất là ngày mai; \"until tomorrow\" = kéo dài tới ngày mai (nghĩa khác)."
+  },
+  {
+   "chu": "could you help me with this?",
+   "doc": "/kʊd juː help miː wɪð ðɪs/",
+   "loai": "phr",
+   "nghia": "bạn giúp tôi việc này được không?",
+   "cap": "A1",
+   "viDu": "Could you help me with this SQL query?",
+   "viDuNghia": "Bạn giúp tôi câu truy vấn SQL này được không?",
+   "ghiChu": "Nói rõ đã thử những gì để người giúp đỡ mất thời gian."
+  },
+  {
+   "chu": "how does this work?",
+   "doc": "/haʊ dʌz ðɪs wɜːk/",
+   "loai": "phr",
+   "nghia": "cái này hoạt động thế nào?",
+   "cap": "A1",
+   "viDu": "How does this work? Where is the data stored?",
+   "viDuNghia": "Cái này hoạt động thế nào? Dữ liệu lưu ở đâu?",
+   "ghiChu": "Câu hỏi khi đọc code/hệ thống mới."
+  },
+  {
+   "chu": "where can I find the documentation?",
+   "doc": "/weə kæn aɪ faɪnd ðə ˌdɒkjumenˈteɪʃn/",
+   "loai": "phr",
+   "nghia": "tôi tìm tài liệu ở đâu?",
+   "cap": "A2",
+   "viDu": "Where can I find the documentation for this API?",
+   "viDuNghia": "Tôi tìm tài liệu của API này ở đâu?",
+   "ghiChu": "Đọc tài liệu trước khi hỏi người khác chi tiết.",
+   "anh": "page-facing-up"
+  },
+  {
+   "chu": "who's responsible for this?",
+   "doc": "/huːz rɪˈspɒnsəbl fə ðɪs/",
+   "loai": "phr",
+   "nghia": "ai phụ trách việc này?",
+   "cap": "B1",
+   "viDu": "The server is down. Who's responsible for this?",
+   "viDuNghia": "Máy chủ sập rồi. Ai phụ trách việc này?",
+   "ghiChu": "Hỏi để biết liên hệ ai, không phải để đổ lỗi."
+  },
+  {
+   "chu": "what's the expected behavior?",
+   "doc": "/wɒts ðiː ɪkˈspektɪd bɪˈheɪvjə/",
+   "loai": "phr",
+   "nghia": "đúng ra nó phải chạy thế nào?",
+   "cap": "B1",
+   "viDu": "What's the expected behavior when the user enters a wrong password?",
+   "viDuNghia": "Đúng ra hệ thống phải làm gì khi người dùng nhập sai mật khẩu?",
+   "ghiChu": "Một mục bắt buộc trong báo cáo lỗi (bug report)."
+  },
+  {
+   "chu": "what's the actual behavior?",
+   "doc": "/wɒts ðiː ˈæktʃuəl bɪˈheɪvjə/",
+   "loai": "phr",
+   "nghia": "thực tế nó đang chạy thế nào?",
+   "cap": "B1",
+   "viDu": "And what's the actual behavior? Does it crash?",
+   "viDuNghia": "Còn thực tế nó chạy thế nào? Có bị văng không?",
+   "ghiChu": "Đi đôi với expected behavior trong báo cáo lỗi."
+  },
+  {
+   "chu": "steps to reproduce",
+   "doc": "/steps tə ˌriːprəˈdjuːs/",
+   "loai": "n",
+   "nghia": "các bước tái hiện lỗi",
+   "cap": "B1",
+   "viDu": "Steps to reproduce: 1. Log in. 2. Click Profile. 3. See error.",
+   "viDuNghia": "Các bước tái hiện: 1. Đăng nhập. 2. Bấm Hồ sơ. 3. Thấy lỗi.",
+   "ghiChu": "Mục đầu tiên trong mẫu báo lỗi trên GitHub/Jira."
+  },
+  {
+   "chu": "can you send me the logs?",
+   "doc": "/kæn juː send miː ðə lɒɡz/",
+   "loai": "phr",
+   "nghia": "bạn gửi tôi log được không?",
+   "cap": "A2",
+   "viDu": "Can you send me the logs from this morning?",
+   "viDuNghia": "Bạn gửi tôi log sáng nay được không?",
+   "ghiChu": "Nhớ xoá mật khẩu, token trong log trước khi gửi.",
+   "anh": "scroll"
+  },
+  {
+   "chu": "have you tried restarting it?",
+   "doc": "/hæv juː traɪd ˌriːˈstɑːtɪŋ ɪt/",
+   "loai": "phr",
+   "nghia": "bạn đã thử khởi động lại chưa?",
+   "cap": "A2",
+   "viDu": "Have you tried restarting it?",
+   "viDuNghia": "Bạn đã thử khởi động lại chưa?",
+   "ghiChu": "Câu kinh điển của bộ phận hỗ trợ IT — và nó hay hiệu quả thật.",
+   "anh": "counterclockwise-arrows-button"
+  },
+  {
+   "chu": "which version are you using?",
+   "doc": "/wɪtʃ ˈvɜːʃn ɑː juː ˈjuːzɪŋ/",
+   "loai": "phr",
+   "nghia": "bạn đang dùng phiên bản nào?",
+   "cap": "A2",
+   "viDu": "Which version are you using? Run node -v to check.",
+   "viDuNghia": "Bạn đang dùng phiên bản nào? Chạy node -v để kiểm tra.",
+   "ghiChu": "Câu hỏi đầu tiên khi một lỗi chỉ xảy ra trên máy một người."
+  },
+  {
+   "chu": "what error message do you see?",
+   "doc": "/wɒt ˈerə ˈmesɪdʒ duː juː siː/",
+   "loai": "phr",
+   "nghia": "bạn thấy thông báo lỗi gì?",
+   "cap": "A2",
+   "viDu": "What error message do you see? Can you copy it here?",
+   "viDuNghia": "Bạn thấy thông báo lỗi gì? Dán vào đây được không?",
+   "ghiChu": "Dán nguyên văn chữ lỗi (không chỉ ảnh mờ) để người khác tìm được."
+  },
+  {
+   "chu": "can you walk me through it?",
+   "doc": "/kæn juː wɔːk miː θruː ɪt/",
+   "loai": "phr",
+   "nghia": "bạn giải thích từng bước cho tôi được không?",
+   "cap": "B1",
+   "viDu": "I don't understand the flow. Can you walk me through it?",
+   "viDuNghia": "Tôi chưa hiểu luồng xử lý. Bạn giải thích từng bước cho tôi được không?",
+   "ghiChu": "\"Walk through\" = đi qua từng bước."
+  },
+  {
+   "chu": "why did you choose this approach?",
+   "doc": "/waɪ dɪd juː tʃuːz ðɪs əˈprəʊtʃ/",
+   "loai": "phr",
+   "nghia": "vì sao bạn chọn cách làm này?",
+   "cap": "B1",
+   "viDu": "Why did you choose this approach instead of using a library?",
+   "viDuNghia": "Vì sao bạn chọn cách này thay vì dùng thư viện?",
+   "ghiChu": "Hay gặp khi review code và phỏng vấn; trả lời bằng ưu/nhược đã cân nhắc."
+  },
+  {
+   "chu": "what would you do differently?",
+   "doc": "/wɒt wʊd juː duː ˈdɪfrəntli/",
+   "loai": "phr",
+   "nghia": "nếu làm lại bạn sẽ làm khác thế nào?",
+   "cap": "B1",
+   "viDu": "Looking back, what would you do differently?",
+   "viDuNghia": "Nhìn lại, nếu làm lại bạn sẽ làm khác thế nào?",
+   "ghiChu": "Cho thấy bạn biết rút kinh nghiệm."
+  },
+  {
+   "chu": "tell me about a time when you made a mistake",
+   "doc": "/tel miː əˈbaʊt ə taɪm wen juː meɪd ə mɪˈsteɪk/",
+   "loai": "phr",
+   "nghia": "kể về một lần bạn mắc lỗi",
+   "cap": "B1",
+   "viDu": "Tell me about a time when you made a mistake at work or school.",
+   "viDuNghia": "Kể về một lần bạn mắc lỗi khi đi làm hoặc đi học.",
+   "ghiChu": "Câu hỏi hành vi (behavioral); trả lời theo khung STAR: Situation – Task – Action – Result."
+  },
+  {
+   "chu": "how do you keep up with new technology?",
+   "doc": "/haʊ duː juː kiːp ʌp wɪð njuː tekˈnɒlədʒi/",
+   "loai": "phr",
+   "nghia": "bạn cập nhật công nghệ mới bằng cách nào?",
+   "cap": "B1",
+   "viDu": "Things change fast. How do you keep up with new technology?",
+   "viDuNghia": "Mọi thứ thay đổi nhanh. Bạn cập nhật công nghệ mới thế nào?",
+   "ghiChu": "Kể nguồn cụ thể: tài liệu chính thức, dự án tự làm, khoá học."
+  },
+  {
+   "chu": "are you comfortable working in English?",
+   "doc": "/ɑː juː ˈkʌmftəbl ˈwɜːkɪŋ ɪn ˈɪŋɡlɪʃ/",
+   "loai": "phr",
+   "nghia": "bạn có thoải mái làm việc bằng tiếng Anh không?",
+   "cap": "A2",
+   "viDu": "Our client is in Japan. Are you comfortable working in English?",
+   "viDuNghia": "Khách của chúng tôi ở Nhật. Bạn làm việc bằng tiếng Anh có ổn không?",
+   "ghiChu": "Trả lời thật: \"I can read documents and write emails well, and I'm improving my speaking.\""
+  },
+  {
+   "chu": "thank you for the opportunity",
+   "doc": "/θæŋk juː fə ðiː ˌɒpəˈtjuːnəti/",
+   "loai": "phr",
+   "nghia": "cảm ơn vì đã cho tôi cơ hội",
+   "cap": "A2",
+   "viDu": "Thank you for the opportunity to interview with your team.",
+   "viDuNghia": "Cảm ơn vì đã cho tôi cơ hội phỏng vấn với nhóm.",
+   "ghiChu": "Câu kết phỏng vấn và đầu email cảm ơn sau phỏng vấn.",
+   "anh": "handshake"
+  },
+  {
+   "chu": "why should we hire you?",
+   "doc": "/waɪ ʃʊd wiː ˈhaɪə juː/",
+   "loai": "phr",
+   "nghia": "vì sao chúng tôi nên tuyển bạn?",
+   "cap": "A2",
+   "viDu": "We have many candidates. Why should we hire you?",
+   "viDuNghia": "Chúng tôi có nhiều ứng viên. Vì sao nên tuyển bạn?",
+   "ghiChu": "Nối điểm mạnh của bạn với đúng điều công ty đang cần."
+  },
+  {
+   "chu": "how do you prioritize your tasks?",
+   "doc": "/haʊ duː juː praɪˈɒrətaɪz jɔː tɑːsks/",
+   "loai": "phr",
+   "nghia": "bạn sắp xếp thứ tự ưu tiên công việc thế nào?",
+   "cap": "B1",
+   "viDu": "You have five tasks due this week. How do you prioritize your tasks?",
+   "viDuNghia": "Tuần này có năm việc đến hạn. Bạn ưu tiên thế nào?",
+   "ghiChu": "Nói về mức khẩn cấp, mức quan trọng, phụ thuộc giữa các việc."
+  },
+  {
+   "chu": "how would you test this?",
+   "doc": "/haʊ wʊd juː test ðɪs/",
+   "loai": "phr",
+   "nghia": "bạn sẽ kiểm thử cái này thế nào?",
+   "cap": "B1",
+   "viDu": "Here is a login form. How would you test this?",
+   "viDuNghia": "Đây là một form đăng nhập. Bạn sẽ kiểm thử nó thế nào?",
+   "ghiChu": "Nêu ca bình thường, ca biên (rỗng, quá dài), ca lỗi, ca bảo mật."
+  },
+  {
+   "chu": "what's the time complexity?",
+   "doc": "/wɒts ðə taɪm kəmˈpleksəti/",
+   "loai": "phr",
+   "nghia": "độ phức tạp thời gian là bao nhiêu?",
+   "cap": "B2",
+   "viDu": "Your solution works. What's the time complexity?",
+   "viDuNghia": "Lời giải của bạn chạy được. Độ phức tạp thời gian là bao nhiêu?",
+   "ghiChu": "Trả lời bằng Big-O: \"O of n log n\" = O(n log n)."
+  },
+  {
+   "chu": "can I ask a clarifying question?",
+   "doc": "/kæn aɪ ɑːsk ə ˈklærəfaɪɪŋ ˈkwestʃən/",
+   "loai": "phr",
+   "nghia": "tôi hỏi để làm rõ một chút được không?",
+   "cap": "B1",
+   "viDu": "Before I start coding, can I ask a clarifying question?",
+   "viDuNghia": "Trước khi code, tôi hỏi để làm rõ một chút được không?",
+   "ghiChu": "Rất nên hỏi ở vòng phỏng vấn code: input có thể rỗng không, dữ liệu lớn cỡ nào…"
+  },
+  {
+   "chu": "so, if I understand correctly",
+   "doc": "/səʊ ɪf aɪ ˌʌndəˈstænd kəˈrektli/",
+   "loai": "phr",
+   "nghia": "vậy, nếu tôi hiểu đúng thì…",
+   "cap": "B1",
+   "viDu": "So, if I understand correctly, the user can only upload one file?",
+   "viDuNghia": "Vậy, nếu tôi hiểu đúng thì người dùng chỉ được tải một tệp?",
+   "ghiChu": "Nhắc lại yêu cầu bằng lời của mình để chắc đã hiểu đúng."
+  },
+  {
+   "chu": "what are the next steps?",
+   "doc": "/wɒt ɑː ðə nekst steps/",
+   "loai": "phr",
+   "nghia": "các bước tiếp theo là gì?",
+   "cap": "A2",
+   "viDu": "Thank you for your time. What are the next steps?",
+   "viDuNghia": "Cảm ơn anh đã dành thời gian. Các bước tiếp theo là gì ạ?",
+   "ghiChu": "Hỏi cuối phỏng vấn để biết bao giờ có kết quả, còn vòng nào."
+  },
+  {
+   "chu": "what does a typical day look like?",
+   "doc": "/wɒt dʌz ə ˈtɪpɪkl deɪ lʊk laɪk/",
+   "loai": "phr",
+   "nghia": "một ngày làm việc bình thường ở đây ra sao?",
+   "cap": "B1",
+   "viDu": "What does a typical day look like for an intern here?",
+   "viDuNghia": "Một ngày bình thường của thực tập sinh ở đây ra sao?",
+   "ghiChu": "Câu hỏi hay để hỏi ngược nhà tuyển dụng."
+  },
+  {
+   "chu": "I'm a fast learner",
+   "doc": "/aɪm ə fɑːst ˈlɜːnə/",
+   "loai": "phr",
+   "nghia": "tôi học nhanh",
+   "cap": "A2",
+   "viDu": "I'm a fast learner — I learned Docker in a week for my project.",
+   "viDuNghia": "Tôi học nhanh — tôi học Docker trong một tuần cho dự án.",
+   "ghiChu": "Luôn kèm bằng chứng, không chỉ nói suông."
+  },
+  {
+   "chu": "I'm willing to learn",
+   "doc": "/aɪm ˈwɪlɪŋ tə lɜːn/",
+   "loai": "phr",
+   "nghia": "tôi sẵn sàng học hỏi",
+   "cap": "A2",
+   "viDu": "I haven't used Spring Boot, but I'm willing to learn.",
+   "viDuNghia": "Tôi chưa dùng Spring Boot, nhưng tôi sẵn sàng học.",
+   "ghiChu": "Câu trả lời tốt khi bị hỏi công nghệ chưa biết."
+  },
+  {
+   "chu": "I'm looking for an internship",
+   "doc": "/aɪm ˈlʊkɪŋ fər ən ˈɪntɜːnʃɪp/",
+   "loai": "phr",
+   "nghia": "tôi đang tìm chỗ thực tập",
+   "cap": "A2",
+   "viDu": "I'm looking for an internship in back-end development.",
+   "viDuNghia": "Tôi đang tìm chỗ thực tập mảng backend.",
+   "ghiChu": "Câu mở đầu khi nhắn tin cho nhà tuyển dụng trên LinkedIn."
+  },
+  {
+   "chu": "I'm majoring in software engineering",
+   "doc": "/aɪm ˈmeɪdʒərɪŋ ɪn ˈsɒftweər ˌendʒɪˈnɪərɪŋ/",
+   "loai": "phr",
+   "nghia": "tôi học chuyên ngành kỹ thuật phần mềm",
+   "cap": "A2",
+   "viDu": "I'm a third-year student, and I'm majoring in software engineering.",
+   "viDuNghia": "Tôi là sinh viên năm ba, học chuyên ngành kỹ thuật phần mềm.",
+   "ghiChu": "\"Major in\" = học chuyên ngành."
+  },
+  {
+   "chu": "I was responsible for the back end",
+   "doc": "/aɪ wɒz rɪˈspɒnsəbl fə ðə ˈbæk end/",
+   "loai": "phr",
+   "nghia": "tôi phụ trách phần backend",
+   "cap": "B1",
+   "viDu": "In our team project, I was responsible for the back end.",
+   "viDuNghia": "Trong dự án nhóm, tôi phụ trách phần backend.",
+   "ghiChu": "Thay \"back end\" bằng phần của bạn: the database, the UI, testing…"
+  },
+  {
+   "chu": "I worked in a team of five",
+   "doc": "/aɪ wɜːkt ɪn ə tiːm əv faɪv/",
+   "loai": "phr",
+   "nghia": "tôi làm trong một nhóm năm người",
+   "cap": "A2",
+   "viDu": "I worked in a team of five, and we used Scrum.",
+   "viDuNghia": "Tôi làm trong một nhóm năm người, và chúng tôi dùng Scrum.",
+   "ghiChu": "Câu mở đầu khi kể về dự án nhóm (SWP391, đồ án).",
+   "anh": "busts-in-silhouette"
+  },
+  {
+   "chu": "can you type it in the chat?",
+   "doc": "/kæn juː taɪp ɪt ɪn ðə tʃæt/",
+   "loai": "phr",
+   "nghia": "bạn gõ vào khung chat được không?",
+   "cap": "A2",
+   "viDu": "I can't hear the URL clearly. Can you type it in the chat?",
+   "viDuNghia": "Tôi nghe không rõ đường link. Bạn gõ vào khung chat được không?",
+   "ghiChu": "Cứu cánh khi nghe không kịp tên riêng, số, đường link.",
+   "anh": "speech-balloon"
+  },
+  {
+   "chu": "let's wrap up",
+   "doc": "/lets ræp ʌp/",
+   "loai": "phr",
+   "nghia": "mình kết thúc nhé",
+   "cap": "B1",
+   "viDu": "We're out of time, so let's wrap up.",
+   "viDuNghia": "Hết giờ rồi, mình kết thúc nhé.",
+   "ghiChu": "\"Wrap up\" = gói lại, kết thúc buổi họp."
+  },
+  {
+   "chu": "I'll update the ticket",
+   "doc": "/aɪl ʌpˈdeɪt ðə ˈtɪkɪt/",
+   "loai": "phr",
+   "nghia": "tôi sẽ cập nhật ticket",
+   "cap": "A2",
+   "viDu": "Got it. I'll update the ticket after the call.",
+   "viDuNghia": "Rõ rồi. Tôi sẽ cập nhật ticket sau cuộc gọi.",
+   "ghiChu": "Giữ ticket luôn đúng tình trạng thật."
+  },
+  {
+   "chu": "it should be fixed now",
+   "doc": "/ɪt ʃʊd biː fɪkst naʊ/",
+   "loai": "phr",
+   "nghia": "giờ chắc đã sửa xong rồi",
+   "cap": "A2",
+   "viDu": "I deployed a patch. It should be fixed now — can you check again?",
+   "viDuNghia": "Tôi đã deploy bản vá. Giờ chắc đã sửa xong — bạn kiểm tra lại giúp nhé?",
+   "ghiChu": "\"Should\" = theo tôi là vậy, nhưng nhờ người khác xác nhận.",
+   "anh": "wrench"
+  },
+  {
+   "chu": "it's not working",
+   "doc": "/ɪts nɒt ˈwɜːkɪŋ/",
+   "loai": "phr",
+   "nghia": "nó không chạy",
+   "cap": "A1",
+   "viDu": "I clicked the button, but it's not working.",
+   "viDuNghia": "Tôi đã bấm nút nhưng nó không chạy.",
+   "ghiChu": "Câu quá chung — nên nói thêm: làm gì, thấy gì, lỗi gì."
+  },
+  {
+   "chu": "can you give me access?",
+   "doc": "/kæn juː ɡɪv miː ˈækses/",
+   "loai": "phr",
+   "nghia": "bạn cấp quyền cho tôi được không?",
+   "cap": "A2",
+   "viDu": "Can you give me access to the GitHub repo?",
+   "viDuNghia": "Bạn cấp quyền vào kho GitHub cho tôi được không?",
+   "ghiChu": "Nói rõ cần quyền gì (read/write/admin) và để làm gì.",
+   "anh": "key"
+  },
+  {
+   "chu": "is the server down?",
+   "doc": "/ɪz ðə ˈsɜːvə daʊn/",
+   "loai": "phr",
+   "nghia": "máy chủ sập à?",
+   "cap": "A2",
+   "viDu": "The website won't load. Is the server down?",
+   "viDuNghia": "Web không vào được. Máy chủ sập à?",
+   "ghiChu": "\"Down\" = sập, không chạy; \"up\" = đang chạy."
+  },
+  {
+   "chu": "can we roll back?",
+   "doc": "/kæn wiː rəʊl bæk/",
+   "loai": "phr",
+   "nghia": "mình quay lại bản trước được không?",
+   "cap": "B1",
+   "viDu": "The new version breaks checkout. Can we roll back?",
+   "viDuNghia": "Bản mới làm hỏng thanh toán. Mình quay lại bản trước được không?",
+   "ghiChu": "Cụm động từ \"roll back\" tách rời; danh từ \"rollback\" viết liền."
+  }
+ ]
+}

@@ -1,0 +1,880 @@
+{
+ "ma": "it-7-email-chat-cong-viec",
+ "nn": "en",
+ "ten": "Tiếng Anh IT · Email & chat công việc",
+ "moTa": "Câu chữ trong email, Slack, Teams khi đi làm: please find attached, keep me posted, any update on this?, EOD, LGTM… kèm sắc thái lịch sự để trả lời cho đúng.",
+ "nhom": "cong-viec-it",
+ "cap": "B1",
+ "tu": [
+  {
+   "chu": "hope this email finds you well",
+   "doc": "/həʊp ðɪs ˈiːmeɪl faɪndz juː wel/",
+   "loai": "phr",
+   "nghia": "hy vọng bạn vẫn khoẻ (câu mở đầu email)",
+   "cap": "B1",
+   "viDu": "Dear Mr. Smith, I hope this email finds you well.",
+   "viDuNghia": "Kính gửi ông Smith, hy vọng ông vẫn khoẻ.",
+   "ghiChu": "Câu mở đầu lịch sự, hơi trang trọng; với đồng nghiệp thân chỉ cần \"Hi Nam,\".",
+   "anh": "e-mail"
+  },
+  {
+   "chu": "I hope you're doing well",
+   "doc": "/aɪ həʊp jʊə ˈduːɪŋ wel/",
+   "loai": "phr",
+   "nghia": "mong bạn vẫn ổn",
+   "cap": "A2",
+   "viDu": "Hi Linh, I hope you're doing well.",
+   "viDuNghia": "Chào Linh, mong bạn vẫn ổn.",
+   "ghiChu": "Mở đầu email/tin nhắn thân thiện, dùng được với cả sếp."
+  },
+  {
+   "chu": "just a quick reminder",
+   "doc": "/dʒʌst ə kwɪk rɪˈmaɪndə/",
+   "loai": "phr",
+   "nghia": "xin nhắc nhanh",
+   "cap": "B1",
+   "viDu": "Just a quick reminder that the demo is at 3 p.m. today.",
+   "viDuNghia": "Xin nhắc nhanh là buổi demo lúc 3 giờ chiều nay.",
+   "ghiChu": "Cách nhắc việc nhẹ nhàng, không gây áp lực.",
+   "anh": "alarm-clock"
+  },
+  {
+   "chu": "gentle reminder",
+   "doc": "/ˈdʒentl rɪˈmaɪndə/",
+   "loai": "n",
+   "nghia": "lời nhắc nhẹ",
+   "cap": "B2",
+   "viDu": "Gentle reminder: please submit your timesheet by Friday.",
+   "viDuNghia": "Nhắc nhẹ: vui lòng nộp bảng chấm công trước thứ Sáu.",
+   "ghiChu": "Hay dùng khi nhắc lần hai mà vẫn muốn lịch sự."
+  },
+  {
+   "chu": "as discussed",
+   "doc": "/æz dɪˈskʌst/",
+   "loai": "phr",
+   "nghia": "như đã trao đổi",
+   "cap": "B1",
+   "viDu": "As discussed, I've attached the updated design.",
+   "viDuNghia": "Như đã trao đổi, tôi gửi kèm bản thiết kế đã cập nhật.",
+   "ghiChu": "Mở đầu email tóm lại điều đã thống nhất trong họp/cuộc gọi."
+  },
+  {
+   "chu": "as per our conversation",
+   "doc": "/æz pɜːr ˈaʊə ˌkɒnvəˈseɪʃn/",
+   "loai": "phr",
+   "nghia": "theo cuộc trao đổi của chúng ta",
+   "cap": "B2",
+   "viDu": "As per our conversation, I will finish the API by Thursday.",
+   "viDuNghia": "Theo cuộc trao đổi, tôi sẽ làm xong API trước thứ Năm.",
+   "ghiChu": "Trang trọng hơn \"as discussed\"."
+  },
+  {
+   "chu": "looking forward to hearing from you",
+   "doc": "/ˈlʊkɪŋ ˈfɔːwəd tə ˈhɪərɪŋ frəm juː/",
+   "loai": "phr",
+   "nghia": "mong sớm nhận được phản hồi của bạn",
+   "cap": "B1",
+   "viDu": "Thank you for your time. Looking forward to hearing from you.",
+   "viDuNghia": "Cảm ơn anh đã dành thời gian. Mong sớm nhận được phản hồi.",
+   "ghiChu": "Câu kết email xin việc, email gửi khách. Sau \"to\" là V-ing: hearing, không phải hear."
+  },
+  {
+   "chu": "please let me know if you have any questions",
+   "doc": "/pliːz let mi nəʊ ɪf juː hæv ˈeni ˈkwestʃənz/",
+   "loai": "phr",
+   "nghia": "có câu hỏi gì cứ cho tôi biết nhé",
+   "cap": "A2",
+   "viDu": "I've shared the document. Please let me know if you have any questions.",
+   "viDuNghia": "Tôi đã chia sẻ tài liệu. Có câu hỏi gì cứ cho tôi biết nhé.",
+   "ghiChu": "Câu kết email phổ biến nhất ở công ty."
+  },
+  {
+   "chu": "feel free to reach out",
+   "doc": "/fiːl friː tə riːtʃ aʊt/",
+   "loai": "phr",
+   "nghia": "cứ thoải mái liên hệ",
+   "cap": "B1",
+   "viDu": "If you need anything, feel free to reach out.",
+   "viDuNghia": "Nếu cần gì, cứ thoải mái liên hệ nhé.",
+   "ghiChu": "\"Reach out\" = liên hệ (văn công sở Mỹ)."
+  },
+  {
+   "chu": "I'll get back to you",
+   "doc": "/aɪl ɡet bæk tə juː/",
+   "loai": "phr",
+   "nghia": "tôi sẽ trả lời bạn sau",
+   "cap": "A2",
+   "viDu": "Let me check with the team and I'll get back to you.",
+   "viDuNghia": "Để tôi hỏi lại nhóm rồi trả lời bạn sau.",
+   "ghiChu": "Câu cứu cánh khi chưa có câu trả lời — nhưng nhớ trả lời thật."
+  },
+  {
+   "chu": "circle back",
+   "doc": "/ˈsɜːkl bæk/",
+   "loai": "phr",
+   "nghia": "quay lại bàn sau",
+   "cap": "C1",
+   "viDu": "Let's circle back on this after the release.",
+   "viDuNghia": "Mình quay lại bàn chuyện này sau khi phát hành nhé.",
+   "ghiChu": "Văn công sở Mỹ; nhiều người thấy hơi sáo rỗng."
+  },
+  {
+   "chu": "loop in",
+   "doc": "/luːp ɪn/",
+   "loai": "phr",
+   "nghia": "kéo (ai) vào cuộc trao đổi",
+   "cap": "B2",
+   "viDu": "Let me loop in Hoa from the QA team.",
+   "viDuNghia": "Để tôi kéo Hoa bên QA vào cuộc trao đổi.",
+   "ghiChu": "Thường là thêm người đó vào email (CC) hoặc thread chat."
+  },
+  {
+   "chu": "keep me posted",
+   "doc": "/kiːp mi ˈpəʊstɪd/",
+   "loai": "phr",
+   "nghia": "báo tin cho tôi nhé (khi có cập nhật)",
+   "cap": "B1",
+   "viDu": "Thanks for fixing it. Keep me posted.",
+   "viDuNghia": "Cảm ơn đã sửa. Có gì mới báo tôi nhé.",
+   "ghiChu": "Sếp hay nói khi giao việc; nghĩa là chủ động cập nhật tiến độ."
+  },
+  {
+   "chu": "keep someone in the loop",
+   "doc": "/kiːp ˈsʌmwʌn ɪn ðə luːp/",
+   "loai": "phr",
+   "nghia": "cập nhật thông tin cho ai đó thường xuyên",
+   "cap": "B2",
+   "viDu": "Please keep me in the loop on the deployment.",
+   "viDuNghia": "Vui lòng cập nhật cho tôi về việc triển khai.",
+   "ghiChu": "\"In the loop\" = nắm được thông tin; \"out of the loop\" = không biết gì."
+  },
+  {
+   "chu": "heads-up",
+   "doc": "/ˈhedz ʌp/",
+   "loai": "n",
+   "nghia": "báo trước, lưu ý trước",
+   "cap": "B2",
+   "viDu": "Just a heads-up: the server will restart at 10 p.m.",
+   "viDuNghia": "Báo trước: máy chủ sẽ khởi động lại lúc 10 giờ tối.",
+   "ghiChu": "Danh từ, thường đi với \"a\": give someone a heads-up.",
+   "anh": "warning"
+  },
+  {
+   "chu": "sorry for the delay",
+   "doc": "/ˈsɒri fə ðə dɪˈleɪ/",
+   "loai": "phr",
+   "nghia": "xin lỗi vì chậm trễ",
+   "cap": "A2",
+   "viDu": "Sorry for the delay — here is the report.",
+   "viDuNghia": "Xin lỗi vì chậm trễ — báo cáo đây ạ.",
+   "ghiChu": "Mở đầu khi trả lời muộn."
+  },
+  {
+   "chu": "noted",
+   "doc": "/ˈnəʊtɪd/",
+   "loai": "adj",
+   "nghia": "đã ghi nhận",
+   "cap": "B1",
+   "viDu": "Noted, thanks!",
+   "viDuNghia": "Đã ghi nhận, cảm ơn!",
+   "ghiChu": "Trả lời ngắn khi nhận thông tin; người Việt hay viết \"well noted\" (kiểu tiếng Anh châu Á), \"Noted, thanks\" tự nhiên hơn.",
+   "anh": "check-mark"
+  },
+  {
+   "chu": "works for me",
+   "doc": "/wɜːks fə miː/",
+   "loai": "phr",
+   "nghia": "tôi thấy ổn, được đấy",
+   "cap": "A2",
+   "viDu": "Meeting at 2 p.m.? Works for me.",
+   "viDuNghia": "Họp lúc 2 giờ chiều? Tôi thấy ổn.",
+   "ghiChu": "Đồng ý một đề xuất giờ/ý tưởng.",
+   "anh": "thumbs-up"
+  },
+  {
+   "chu": "on it",
+   "doc": "/ɒn ɪt/",
+   "loai": "phr",
+   "nghia": "đang làm ngay đây",
+   "cap": "B1",
+   "viDu": "— The build is broken. — On it!",
+   "viDuNghia": "— Build hỏng rồi. — Đang xử lý ngay!",
+   "ghiChu": "Trả lời một chữ trong chat: nhận việc và làm luôn."
+  },
+  {
+   "chu": "will do",
+   "doc": "/wɪl duː/",
+   "loai": "phr",
+   "nghia": "sẽ làm ạ, được ạ",
+   "cap": "A2",
+   "viDu": "— Please update the ticket. — Will do.",
+   "viDuNghia": "— Cập nhật ticket nhé. — Được ạ.",
+   "ghiChu": "Trả lời ngắn khi được nhờ việc."
+  },
+  {
+   "chu": "thanks for the heads-up",
+   "doc": "/θæŋks fə ðə ˈhedz ʌp/",
+   "loai": "phr",
+   "nghia": "cảm ơn đã báo trước",
+   "cap": "B2",
+   "viDu": "Thanks for the heads-up, I'll save my work.",
+   "viDuNghia": "Cảm ơn đã báo trước, tôi sẽ lưu bài.",
+   "ghiChu": "Đáp lại một lời báo trước."
+  },
+  {
+   "chu": "any update on this?",
+   "doc": "/ˈeni ˈʌpdeɪt ɒn ðɪs/",
+   "loai": "phr",
+   "nghia": "việc này có gì mới chưa?",
+   "cap": "A2",
+   "viDu": "Hi Minh, any update on this?",
+   "viDuNghia": "Chào Minh, việc này có gì mới chưa?",
+   "ghiChu": "Câu hỏi tiến độ phổ biến; nhận được thì nên trả lời dù chưa xong."
+  },
+  {
+   "chu": "just checking in",
+   "doc": "/dʒʌst ˈtʃekɪŋ ɪn/",
+   "loai": "phr",
+   "nghia": "chỉ hỏi thăm (tình hình) chút",
+   "cap": "B1",
+   "viDu": "Just checking in — how is the migration going?",
+   "viDuNghia": "Hỏi chút — việc chuyển dữ liệu tới đâu rồi?",
+   "ghiChu": "Cách hỏi tiến độ mềm mỏng."
+  },
+  {
+   "chu": "touch base",
+   "doc": "/tʌtʃ beɪs/",
+   "loai": "phr",
+   "nghia": "trao đổi nhanh, liên lạc ngắn",
+   "cap": "B2",
+   "viDu": "Let's touch base tomorrow morning.",
+   "viDuNghia": "Sáng mai mình trao đổi nhanh nhé.",
+   "ghiChu": "Văn công sở Mỹ, nghĩa là nói chuyện ngắn để cập nhật."
+  },
+  {
+   "chu": "PTO",
+   "doc": "/ˌpiː tiː ˈəʊ/",
+   "loai": "n",
+   "nghia": "ngày nghỉ phép có lương",
+   "cap": "B2",
+   "viDu": "I'm on PTO next week.",
+   "viDuNghia": "Tuần sau tôi nghỉ phép.",
+   "ghiChu": "Paid Time Off (Mỹ). Anh – Anh hay nói annual leave/holiday.",
+   "anh": "spiral-calendar"
+  },
+  {
+   "chu": "OOO",
+   "doc": "/ˌəʊ əʊ ˈəʊ/",
+   "loai": "adj",
+   "nghia": "vắng mặt (không ở văn phòng)",
+   "cap": "B2",
+   "viDu": "I'll be OOO on Friday.",
+   "viDuNghia": "Thứ Sáu tôi vắng mặt.",
+   "ghiChu": "Out Of Office; hay ghi trên lịch và trạng thái Slack."
+  },
+  {
+   "chu": "EOD",
+   "doc": "/ˌiː əʊ ˈdiː/",
+   "loai": "n",
+   "nghia": "cuối ngày làm việc",
+   "cap": "B1",
+   "viDu": "I'll send it by EOD.",
+   "viDuNghia": "Tôi sẽ gửi trước cuối ngày.",
+   "ghiChu": "End Of Day; với khách nước ngoài nên ghi rõ múi giờ (EOD ICT/GMT+7).",
+   "anh": "alarm-clock"
+  },
+  {
+   "chu": "EOW",
+   "doc": "/ˌiː əʊ ˈdʌbljuː/",
+   "loai": "n",
+   "nghia": "cuối tuần (làm việc)",
+   "cap": "B2",
+   "viDu": "Can you finish the review by EOW?",
+   "viDuNghia": "Bạn review xong trước cuối tuần được không?",
+   "ghiChu": "End Of Week — thường hiểu là chiều thứ Sáu."
+  },
+  {
+   "chu": "TL;DR",
+   "doc": "/ˌtiː el diː ˈɑː/",
+   "loai": "phr",
+   "nghia": "tóm tắt ngắn (dài quá không đọc)",
+   "cap": "B2",
+   "viDu": "TL;DR: the bug is fixed, deploy tonight.",
+   "viDuNghia": "Tóm lại: lỗi đã sửa, tối nay deploy.",
+   "ghiChu": "Too Long; Didn't Read — đặt đầu/cuối tin nhắn dài để tóm tắt."
+  },
+  {
+   "chu": "IMO",
+   "doc": "/ˌaɪ em ˈəʊ/",
+   "loai": "phr",
+   "nghia": "theo tôi",
+   "cap": "B2",
+   "viDu": "IMO we should use PostgreSQL here.",
+   "viDuNghia": "Theo tôi chỗ này nên dùng PostgreSQL.",
+   "ghiChu": "In My Opinion; dạng mềm hơn: IMHO (in my humble opinion)."
+  },
+  {
+   "chu": "AFAIK",
+   "doc": "/ˌeɪ ef eɪ ˈkeɪ/",
+   "loai": "phr",
+   "nghia": "theo như tôi biết",
+   "cap": "C1",
+   "viDu": "AFAIK the API doesn't support pagination.",
+   "viDuNghia": "Theo như tôi biết thì API không hỗ trợ phân trang.",
+   "ghiChu": "As Far As I Know — báo là mình không chắc chắn 100%."
+  },
+  {
+   "chu": "BTW",
+   "doc": "/ˌbiː tiː ˈdʌbljuː/",
+   "loai": "phr",
+   "nghia": "nhân tiện",
+   "cap": "A2",
+   "viDu": "BTW, the meeting moved to 4 p.m.",
+   "viDuNghia": "Nhân tiện, buổi họp dời sang 4 giờ chiều.",
+   "ghiChu": "By The Way."
+  },
+  {
+   "chu": "bcc",
+   "doc": "/ˌbiː siː ˈsiː/",
+   "loai": "n",
+   "nghia": "gửi ẩn danh sách nhận (BCC)",
+   "cap": "B2",
+   "viDu": "Put everyone in bcc so they can't see each other's emails.",
+   "viDuNghia": "Cho mọi người vào BCC để họ không thấy email của nhau.",
+   "ghiChu": "Blind carbon copy: người nhận không thấy ai được BCC."
+  },
+  {
+   "chu": "reply in thread",
+   "doc": "/rɪˈplaɪ ɪn θred/",
+   "loai": "phr",
+   "nghia": "trả lời trong luồng",
+   "cap": "B1",
+   "viDu": "Please reply in thread to keep the channel clean.",
+   "viDuNghia": "Vui lòng trả lời trong luồng để kênh gọn gàng.",
+   "ghiChu": "Slack/Teams: bấm \"Reply in thread\" thay vì gửi tin mới ra kênh.",
+   "anh": "speech-balloon"
+  },
+  {
+   "chu": "DM",
+   "doc": "/ˌdiː ˈem/",
+   "loai": "n",
+   "nghia": "tin nhắn riêng",
+   "cap": "B1",
+   "viDu": "Send me a DM with the password, not in the channel.",
+   "viDuNghia": "Gửi mật khẩu cho tôi qua tin nhắn riêng, đừng gửi vào kênh.",
+   "ghiChu": "Direct Message; cũng là động từ: \"DM me\"."
+  },
+  {
+   "chu": "huddle",
+   "doc": "/ˈhʌdl/",
+   "loai": "n",
+   "nghia": "cuộc gọi nhanh (Slack)",
+   "cap": "B2",
+   "viDu": "Let's start a huddle to fix this together.",
+   "viDuNghia": "Mở cuộc gọi nhanh để cùng sửa nhé.",
+   "ghiChu": "Tính năng gọi thoại nhanh trong Slack; nghĩa gốc là chụm lại bàn bạc."
+  },
+  {
+   "chu": "I'm off today",
+   "doc": "/aɪm ɒf təˈdeɪ/",
+   "loai": "phr",
+   "nghia": "hôm nay tôi nghỉ",
+   "cap": "A2",
+   "viDu": "I'm off today, but I'll check messages tomorrow.",
+   "viDuNghia": "Hôm nay tôi nghỉ, mai tôi sẽ xem tin nhắn.",
+   "ghiChu": "\"Off\" = không làm việc. \"Day off\" = ngày nghỉ."
+  },
+  {
+   "chu": "on leave",
+   "doc": "/ɒn liːv/",
+   "loai": "phr",
+   "nghia": "đang nghỉ phép",
+   "cap": "B1",
+   "viDu": "Huy is on leave until Monday.",
+   "viDuNghia": "Huy nghỉ phép tới thứ Hai.",
+   "ghiChu": "Sick leave = nghỉ ốm, annual leave = nghỉ phép năm."
+  },
+  {
+   "chu": "running late",
+   "doc": "/ˈrʌnɪŋ leɪt/",
+   "loai": "phr",
+   "nghia": "đang tới muộn",
+   "cap": "A2",
+   "viDu": "Sorry, I'm running late. I'll join in 5 minutes.",
+   "viDuNghia": "Xin lỗi, tôi tới muộn. 5 phút nữa tôi vào.",
+   "ghiChu": "Báo trước khi sắp trễ họp.",
+   "anh": "stopwatch"
+  },
+  {
+   "chu": "can we hop on a call?",
+   "doc": "/kæn wi hɒp ɒn ə kɔːl/",
+   "loai": "phr",
+   "nghia": "mình gọi nhanh được không?",
+   "cap": "B1",
+   "viDu": "This is hard to explain in text. Can we hop on a call?",
+   "viDuNghia": "Khó giải thích bằng chữ quá. Mình gọi nhanh được không?",
+   "ghiChu": "\"Hop on\" = tham gia nhanh, thân mật."
+  },
+  {
+   "chu": "quick call",
+   "doc": "/kwɪk kɔːl/",
+   "loai": "n",
+   "nghia": "cuộc gọi nhanh",
+   "cap": "A2",
+   "viDu": "Do you have time for a quick call?",
+   "viDuNghia": "Bạn có thời gian gọi nhanh không?",
+   "ghiChu": "Thường 5–15 phút."
+  },
+  {
+   "chu": "can you hear me?",
+   "doc": "/kæn juː hɪə miː/",
+   "loai": "phr",
+   "nghia": "bạn có nghe tôi nói không?",
+   "cap": "A1",
+   "viDu": "Can you hear me? I think my mic isn't working.",
+   "viDuNghia": "Bạn có nghe tôi nói không? Hình như micro của tôi không chạy.",
+   "ghiChu": "Câu đầu tiên của rất nhiều buổi họp online."
+  },
+  {
+   "chu": "you're on mute",
+   "doc": "/jʊər ɒn mjuːt/",
+   "loai": "phr",
+   "nghia": "bạn đang tắt micro",
+   "cap": "A2",
+   "viDu": "Sorry, you're on mute.",
+   "viDuNghia": "Xin lỗi, bạn đang tắt micro.",
+   "ghiChu": "Phím tắt bật/tắt micro: Zoom Alt+A, Google Meet Ctrl+D.",
+   "anh": "bell-with-slash"
+  },
+  {
+   "chu": "my internet is unstable",
+   "doc": "/maɪ ˈɪntənet ɪz ʌnˈsteɪbl/",
+   "loai": "phr",
+   "nghia": "mạng của tôi đang chập chờn",
+   "cap": "B1",
+   "viDu": "My internet is unstable, so I'll turn off my camera.",
+   "viDuNghia": "Mạng của tôi chập chờn nên tôi tắt camera.",
+   "ghiChu": "Câu xin lỗi khi tiếng bị rè, hình bị đứng."
+  },
+  {
+   "chu": "let's take this offline",
+   "doc": "/lets teɪk ðɪs ˌɒfˈlaɪn/",
+   "loai": "phr",
+   "nghia": "mình bàn riêng sau nhé (ngoài cuộc họp)",
+   "cap": "C1",
+   "viDu": "This is getting detailed — let's take this offline.",
+   "viDuNghia": "Chuyện này chi tiết quá — mình bàn riêng sau nhé.",
+   "ghiChu": "Không phải \"ngắt mạng\": nghĩa là đừng bàn tiếp trong họp chung, nói riêng sau."
+  },
+  {
+   "chu": "per my last email",
+   "doc": "/pɜː maɪ lɑːst ˈiːmeɪl/",
+   "loai": "phr",
+   "nghia": "như email trước tôi đã nói",
+   "cap": "C1",
+   "viDu": "Per my last email, the deadline is Friday.",
+   "viDuNghia": "Như email trước tôi đã nói, hạn chót là thứ Sáu.",
+   "ghiChu": "Nghe hơi gắt (\"tôi đã nói rồi mà\"); dùng cẩn thận."
+  },
+  {
+   "chu": "to whom it may concern",
+   "doc": "/tə huːm ɪt meɪ kənˈsɜːn/",
+   "loai": "phr",
+   "nghia": "kính gửi những ai có liên quan",
+   "cap": "B2",
+   "viDu": "To whom it may concern, I am writing to apply for the internship.",
+   "viDuNghia": "Kính gửi quý công ty, tôi viết thư này để ứng tuyển thực tập.",
+   "ghiChu": "Rất trang trọng, khi không biết tên người nhận. Biết tên thì viết \"Dear Ms. Lan,\"."
+  },
+  {
+   "chu": "dear team",
+   "doc": "/dɪə tiːm/",
+   "loai": "phr",
+   "nghia": "gửi cả nhóm",
+   "cap": "A2",
+   "viDu": "Dear team, the release is scheduled for Monday.",
+   "viDuNghia": "Gửi cả nhóm, bản phát hành dự kiến vào thứ Hai.",
+   "ghiChu": "Mở đầu email gửi cả nhóm; thân mật hơn: \"Hi all,\"."
+  },
+  {
+   "chu": "forwarded message",
+   "doc": "/ˈfɔːwədɪd ˈmesɪdʒ/",
+   "loai": "n",
+   "nghia": "thư được chuyển tiếp",
+   "cap": "B1",
+   "viDu": "---------- Forwarded message ---------",
+   "viDuNghia": "---------- Thư được chuyển tiếp ---------",
+   "ghiChu": "Dòng Gmail chèn khi bạn bấm Forward; nội dung gốc nằm bên dưới."
+  },
+  {
+   "chu": "auto-reply",
+   "doc": "/ˈɔːtəʊ rɪˈplaɪ/",
+   "loai": "n",
+   "nghia": "thư trả lời tự động",
+   "cap": "B1",
+   "viDu": "I'm away until Monday. This is an auto-reply.",
+   "viDuNghia": "Tôi vắng mặt tới thứ Hai. Đây là thư trả lời tự động.",
+   "ghiChu": "Còn gọi là out-of-office reply."
+  },
+  {
+   "chu": "email signature",
+   "doc": "/ˈiːmeɪl ˈsɪɡnətʃə/",
+   "loai": "n",
+   "nghia": "chữ ký email",
+   "cap": "B1",
+   "viDu": "Add your phone number to your email signature.",
+   "viDuNghia": "Thêm số điện thoại vào chữ ký email.",
+   "ghiChu": "Đoạn tên, chức danh, liên hệ tự chèn cuối mỗi thư.",
+   "anh": "writing-hand"
+  },
+  {
+   "chu": "check your spam folder",
+   "doc": "/tʃek jɔː spæm ˈfəʊldə/",
+   "loai": "phr",
+   "nghia": "kiểm tra thư mục thư rác",
+   "cap": "A2",
+   "viDu": "Didn't get the email? Check your spam folder.",
+   "viDuNghia": "Không nhận được email? Kiểm tra thư mục thư rác.",
+   "ghiChu": "Gmail còn tab Promotions/Updates; Outlook gọi là Junk."
+  },
+  {
+   "chu": "schedule send",
+   "doc": "/ˈʃedjuːl send/",
+   "loai": "phr",
+   "nghia": "hẹn giờ gửi",
+   "cap": "B1",
+   "viDu": "Use schedule send so the email arrives at 8 a.m.",
+   "viDuNghia": "Dùng hẹn giờ gửi để email tới lúc 8 giờ sáng.",
+   "ghiChu": "Gmail: mũi tên cạnh nút Send > Schedule send. Hợp khi làm với khách khác múi giờ.",
+   "anh": "alarm-clock"
+  },
+  {
+   "chu": "action required",
+   "doc": "/ˈækʃn rɪˈkwaɪəd/",
+   "loai": "phr",
+   "nghia": "cần bạn xử lý",
+   "cap": "B1",
+   "viDu": "Action required: verify your billing information.",
+   "viDuNghia": "Cần xử lý: xác minh thông tin thanh toán của bạn.",
+   "ghiChu": "Tiêu đề email cần bạn làm gì đó. Cẩn thận lừa đảo giả danh.",
+   "anh": "red-exclamation-mark"
+  },
+  {
+   "chu": "no action needed",
+   "doc": "/nəʊ ˈækʃn ˈniːdɪd/",
+   "loai": "phr",
+   "nghia": "không cần làm gì",
+   "cap": "B1",
+   "viDu": "This is just an update — no action needed.",
+   "viDuNghia": "Đây chỉ là thông tin cập nhật — không cần làm gì.",
+   "ghiChu": "Báo để biết, đọc xong là xong."
+  },
+  {
+   "chu": "for your review",
+   "doc": "/fər jɔː rɪˈvjuː/",
+   "loai": "phr",
+   "nghia": "gửi để bạn xem xét",
+   "cap": "B1",
+   "viDu": "Attached is the draft for your review.",
+   "viDuNghia": "Gửi kèm bản nháp để bạn xem xét.",
+   "ghiChu": "Người nhận được kỳ vọng đọc và góp ý."
+  },
+  {
+   "chu": "for your approval",
+   "doc": "/fər jɔːr əˈpruːvl/",
+   "loai": "phr",
+   "nghia": "gửi để bạn duyệt",
+   "cap": "B2",
+   "viDu": "Please find the budget for your approval.",
+   "viDuNghia": "Gửi bạn bảng ngân sách để duyệt.",
+   "ghiChu": "Người nhận được kỳ vọng đồng ý hoặc không."
+  },
+  {
+   "chu": "please advise",
+   "doc": "/pliːz ədˈvaɪz/",
+   "loai": "phr",
+   "nghia": "xin cho ý kiến/chỉ dẫn",
+   "cap": "B2",
+   "viDu": "The client wants a new deadline. Please advise.",
+   "viDuNghia": "Khách muốn hạn chót mới. Xin anh cho ý kiến.",
+   "ghiChu": "Trang trọng; nghĩa là \"tôi nên làm gì?\"."
+  },
+  {
+   "chu": "please confirm",
+   "doc": "/pliːz kənˈfɜːm/",
+   "loai": "phr",
+   "nghia": "vui lòng xác nhận",
+   "cap": "A2",
+   "viDu": "Please confirm that you received the files.",
+   "viDuNghia": "Vui lòng xác nhận là bạn đã nhận được tệp.",
+   "ghiChu": "Người gửi chờ bạn trả lời \"Confirmed\"/\"Received, thanks\"."
+  },
+  {
+   "chu": "kindly",
+   "doc": "/ˈkaɪndli/",
+   "loai": "adv",
+   "nghia": "vui lòng (lịch sự)",
+   "cap": "B1",
+   "viDu": "Kindly send the invoice by Monday.",
+   "viDuNghia": "Vui lòng gửi hoá đơn trước thứ Hai.",
+   "ghiChu": "Phổ biến trong email ở châu Á/Ấn Độ; người Mỹ thấy hơi cứng, hay dùng \"Could you please…\"."
+  },
+  {
+   "chu": "at your earliest convenience",
+   "doc": "/ət jɔːr ˈɜːliɪst kənˈviːniəns/",
+   "loai": "phr",
+   "nghia": "khi nào bạn tiện sớm nhất",
+   "cap": "C1",
+   "viDu": "Please reply at your earliest convenience.",
+   "viDuNghia": "Vui lòng trả lời khi nào bạn tiện sớm nhất.",
+   "ghiChu": "Lịch sự nhưng nghĩa thật là \"càng sớm càng tốt\"."
+  },
+  {
+   "chu": "apologies for any inconvenience",
+   "doc": "/əˈpɒlədʒiz fər ˈeni ˌɪnkənˈviːniəns/",
+   "loai": "phr",
+   "nghia": "xin lỗi vì mọi bất tiện",
+   "cap": "B2",
+   "viDu": "The site will be down for an hour. Apologies for any inconvenience.",
+   "viDuNghia": "Trang sẽ ngừng một giờ. Xin lỗi vì mọi bất tiện.",
+   "ghiChu": "Câu chuẩn trong thông báo bảo trì, sự cố."
+  },
+  {
+   "chu": "I'd appreciate it if",
+   "doc": "/aɪd əˈpriːʃieɪt ɪt ɪf/",
+   "loai": "phr",
+   "nghia": "tôi sẽ rất cảm kích nếu",
+   "cap": "B2",
+   "viDu": "I'd appreciate it if you could review my PR today.",
+   "viDuNghia": "Tôi sẽ rất cảm kích nếu bạn review PR của tôi hôm nay.",
+   "ghiChu": "Cách nhờ rất lịch sự."
+  },
+  {
+   "chu": "could you please",
+   "doc": "/kʊd juː pliːz/",
+   "loai": "phr",
+   "nghia": "bạn có thể vui lòng…",
+   "cap": "A2",
+   "viDu": "Could you please send me the logs?",
+   "viDuNghia": "Bạn có thể gửi tôi log được không?",
+   "ghiChu": "Cách nhờ vả an toàn, dùng với cả sếp và khách."
+  },
+  {
+   "chu": "I was wondering if",
+   "doc": "/aɪ wɒz ˈwʌndərɪŋ ɪf/",
+   "loai": "phr",
+   "nghia": "tôi đang tự hỏi liệu… (nhờ vả rất lịch sự)",
+   "cap": "B1",
+   "viDu": "I was wondering if you could help me with this bug.",
+   "viDuNghia": "Không biết anh có thể giúp em lỗi này không ạ.",
+   "ghiChu": "Lịch sự hơn \"Can you…?\"; hợp khi nhờ người cấp trên."
+  },
+  {
+   "chu": "just to clarify",
+   "doc": "/dʒʌst tə ˈklærəfaɪ/",
+   "loai": "phr",
+   "nghia": "cho tôi làm rõ chút",
+   "cap": "B1",
+   "viDu": "Just to clarify, should the button be blue or green?",
+   "viDuNghia": "Cho tôi hỏi rõ chút, nút màu xanh dương hay xanh lá?",
+   "ghiChu": "Mở đầu câu hỏi xác nhận trước khi làm — tránh làm sai."
+  },
+  {
+   "chu": "correct me if I'm wrong",
+   "doc": "/kəˈrekt mi ɪf aɪm rɒŋ/",
+   "loai": "phr",
+   "nghia": "nếu tôi sai thì sửa giúp",
+   "cap": "B1",
+   "viDu": "Correct me if I'm wrong, but the API returns XML, right?",
+   "viDuNghia": "Nếu tôi sai thì sửa giúp, API trả về XML đúng không?",
+   "ghiChu": "Cách nêu ý kiến khiêm tốn."
+  },
+  {
+   "chu": "does that make sense?",
+   "doc": "/dʌz ðæt meɪk sens/",
+   "loai": "phr",
+   "nghia": "như vậy có dễ hiểu không?",
+   "cap": "A2",
+   "viDu": "We cache the result for one hour. Does that make sense?",
+   "viDuNghia": "Mình lưu đệm kết quả một giờ. Như vậy có hợp lý không?",
+   "ghiChu": "Hỏi để chắc người nghe hiểu; trả lời: \"Yes, makes sense.\""
+  },
+  {
+   "chu": "happy to help",
+   "doc": "/ˈhæpi tə help/",
+   "loai": "phr",
+   "nghia": "rất vui được giúp",
+   "cap": "A2",
+   "viDu": "— Thanks for your help! — Happy to help!",
+   "viDuNghia": "— Cảm ơn đã giúp! — Rất vui được giúp!",
+   "ghiChu": "Đáp lại lời cảm ơn trong công việc."
+  },
+  {
+   "chu": "thank you for your patience",
+   "doc": "/θæŋk juː fə jɔː ˈpeɪʃns/",
+   "loai": "phr",
+   "nghia": "cảm ơn bạn đã kiên nhẫn chờ",
+   "cap": "B1",
+   "viDu": "Thank you for your patience while we fix the issue.",
+   "viDuNghia": "Cảm ơn bạn đã kiên nhẫn chờ trong lúc chúng tôi sửa lỗi.",
+   "ghiChu": "Thay cho \"sorry for the delay\" khi muốn tích cực."
+  },
+  {
+   "chu": "thanks for flagging this",
+   "doc": "/θæŋks fə ˈflæɡɪŋ ðɪs/",
+   "loai": "phr",
+   "nghia": "cảm ơn đã báo vấn đề này",
+   "cap": "B2",
+   "viDu": "Thanks for flagging this, I'll fix it now.",
+   "viDuNghia": "Cảm ơn đã báo vấn đề này, tôi sửa ngay.",
+   "ghiChu": "\"Flag\" = đánh dấu, báo cho người khác chú ý."
+  },
+  {
+   "chu": "good catch",
+   "doc": "/ɡʊd kætʃ/",
+   "loai": "phr",
+   "nghia": "phát hiện hay đấy",
+   "cap": "B1",
+   "viDu": "Good catch! I forgot to handle the null case.",
+   "viDuNghia": "Phát hiện hay đấy! Tôi quên xử lý trường hợp null.",
+   "ghiChu": "Khen khi ai đó tìm ra lỗi trong code/tài liệu của mình.",
+   "anh": "eyes"
+  },
+  {
+   "chu": "nice work",
+   "doc": "/naɪs wɜːk/",
+   "loai": "phr",
+   "nghia": "làm tốt lắm",
+   "cap": "A1",
+   "viDu": "Nice work on the new dashboard!",
+   "viDuNghia": "Bảng điều khiển mới làm tốt lắm!",
+   "ghiChu": "Lời khen ngắn trong chat.",
+   "anh": "raising-hands"
+  },
+  {
+   "chu": "I'll look into it",
+   "doc": "/aɪl lʊk ˈɪntə ɪt/",
+   "loai": "phr",
+   "nghia": "tôi sẽ xem xét việc này",
+   "cap": "A2",
+   "viDu": "Thanks for reporting the bug. I'll look into it.",
+   "viDuNghia": "Cảm ơn đã báo lỗi. Tôi sẽ xem xét.",
+   "ghiChu": "Nhận việc tìm hiểu, chưa hứa sửa xong khi nào."
+  },
+  {
+   "chu": "let me check",
+   "doc": "/let mi tʃek/",
+   "loai": "phr",
+   "nghia": "để tôi kiểm tra",
+   "cap": "A1",
+   "viDu": "Let me check and get back to you.",
+   "viDuNghia": "Để tôi kiểm tra rồi trả lời bạn.",
+   "ghiChu": "Câu mua thời gian khi chưa biết câu trả lời."
+  },
+  {
+   "chu": "I'll take care of it",
+   "doc": "/aɪl teɪk keər əv ɪt/",
+   "loai": "phr",
+   "nghia": "để tôi lo việc này",
+   "cap": "A2",
+   "viDu": "Don't worry, I'll take care of it.",
+   "viDuNghia": "Đừng lo, để tôi lo việc này.",
+   "ghiChu": "Nhận trách nhiệm làm một việc."
+  },
+  {
+   "chu": "unread",
+   "doc": "/ʌnˈred/",
+   "loai": "adj",
+   "nghia": "chưa đọc",
+   "cap": "B1",
+   "viDu": "You have 12 unread messages.",
+   "viDuNghia": "Bạn có 12 tin nhắn chưa đọc.",
+   "ghiChu": "Đọc /ʌnˈred/ — \"read\" ở đây là quá khứ phân từ.",
+   "anh": "incoming-envelope"
+  },
+  {
+   "chu": "pinned message",
+   "doc": "/pɪnd ˈmesɪdʒ/",
+   "loai": "n",
+   "nghia": "tin nhắn được ghim",
+   "cap": "B1",
+   "viDu": "The meeting link is in the pinned message.",
+   "viDuNghia": "Link họp nằm trong tin nhắn được ghim.",
+   "ghiChu": "Xem ở biểu tượng ghim đầu kênh.",
+   "anh": "pushpin"
+  },
+  {
+   "chu": "set status",
+   "doc": "/set ˈsteɪtəs/",
+   "loai": "phr",
+   "nghia": "đặt trạng thái",
+   "cap": "B1",
+   "viDu": "Set status: In a meeting until 3 p.m.",
+   "viDuNghia": "Đặt trạng thái: Đang họp tới 3 giờ chiều.",
+   "ghiChu": "Slack/Teams: báo người khác bạn đang bận, đi ăn, nghỉ ốm."
+  },
+  {
+   "chu": "thumbs up",
+   "doc": "/θʌmz ʌp/",
+   "loai": "n",
+   "nghia": "biểu tượng ngón cái (đồng ý/đã xem)",
+   "cap": "A2",
+   "viDu": "Just react with a thumbs up if you agree.",
+   "viDuNghia": "Nếu đồng ý thì thả ngón cái là được.",
+   "ghiChu": "Trong chat công việc, 👍 thường nghĩa là \"đã đọc/đồng ý\", không cần trả lời bằng chữ.",
+   "anh": "thumbs-up"
+  },
+  {
+   "chu": "screen share",
+   "doc": "/skriːn ʃeə/",
+   "loai": "n",
+   "nghia": "chia sẻ màn hình",
+   "cap": "A2",
+   "viDu": "Start a screen share so we can see the error.",
+   "viDuNghia": "Chia sẻ màn hình để mọi người thấy lỗi.",
+   "ghiChu": "Tắt thông báo và đóng tab riêng tư trước khi chia sẻ.",
+   "anh": "desktop-computer"
+  },
+  {
+   "chu": "Re:",
+   "doc": "/riː/",
+   "loai": "phr",
+   "nghia": "trả lời về (tiền tố tiêu đề email)",
+   "cap": "B1",
+   "viDu": "Re: Meeting tomorrow",
+   "viDuNghia": "Trả lời: Cuộc họp ngày mai",
+   "ghiChu": "Email client tự thêm khi bạn bấm Reply."
+  },
+  {
+   "chu": "Fwd:",
+   "doc": "/ˈfɔːwəd/",
+   "loai": "phr",
+   "nghia": "chuyển tiếp (tiền tố tiêu đề email)",
+   "cap": "B1",
+   "viDu": "Fwd: Invoice for October",
+   "viDuNghia": "Chuyển tiếp: Hoá đơn tháng 10",
+   "ghiChu": "Có khi viết \"Fw:\"; tự thêm khi bấm Forward."
+  },
+  {
+   "chu": "see attached",
+   "doc": "/siː əˈtætʃt/",
+   "loai": "phr",
+   "nghia": "xem tệp đính kèm",
+   "cap": "B1",
+   "viDu": "See attached for the full test report.",
+   "viDuNghia": "Xem tệp đính kèm để có báo cáo kiểm thử đầy đủ.",
+   "ghiChu": "Ngắn gọn hơn \"please find attached\".",
+   "anh": "page-facing-up"
+  },
+  {
+   "chu": "follow-up email",
+   "doc": "/ˈfɒləʊ ʌp ˈiːmeɪl/",
+   "loai": "n",
+   "nghia": "email nhắc lại / email tiếp nối",
+   "cap": "B1",
+   "viDu": "Send a follow-up email after the interview.",
+   "viDuNghia": "Gửi email cảm ơn và nhắc lại sau buổi phỏng vấn.",
+   "ghiChu": "Danh từ có gạch nối (follow-up); động từ không gạch (follow up)."
+  }
+ ]
+}

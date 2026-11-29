@@ -1,0 +1,665 @@
+{
+ "ma": "it-8-hop-quy-trinh",
+ "nn": "en",
+ "ten": "Tiếng Anh IT · Họp & quy trình làm việc",
+ "moTa": "Từ trong họp và quy trình Agile/Scrum: one-on-one, roadmap, user story, acceptance criteria, unblock, on hold, postmortem, timesheet… — theo kịp buổi họp với đội nước ngoài.",
+ "nhom": "cong-viec-it",
+ "cap": "B1",
+ "tu": [
+  {
+   "chu": "one-on-one",
+   "doc": "/ˌwʌn ɒn ˈwʌn/",
+   "loai": "n",
+   "nghia": "buổi gặp riêng (một kèm một với quản lý)",
+   "cap": "B1",
+   "viDu": "I have a one-on-one with my manager every Thursday.",
+   "viDuNghia": "Thứ Năm nào tôi cũng có buổi gặp riêng với quản lý.",
+   "ghiChu": "Viết tắt 1:1. Dịp để nói về khó khăn, mục tiêu, góp ý — không chỉ báo cáo việc.",
+   "anh": "busts-in-silhouette"
+  },
+  {
+   "chu": "all-hands",
+   "doc": "/ˈɔːl hændz/",
+   "loai": "n",
+   "nghia": "họp toàn công ty",
+   "cap": "B2",
+   "viDu": "The CEO will announce the new office at the all-hands.",
+   "viDuNghia": "CEO sẽ công bố văn phòng mới trong buổi họp toàn công ty.",
+   "ghiChu": "Còn gọi là all-hands meeting / town hall."
+  },
+  {
+   "chu": "planning poker",
+   "doc": "/ˈplænɪŋ ˈpəʊkə/",
+   "loai": "n",
+   "nghia": "ước lượng bằng thẻ bài (planning poker)",
+   "cap": "C1",
+   "viDu": "We used planning poker to estimate the login story.",
+   "viDuNghia": "Chúng tôi dùng planning poker để ước lượng story đăng nhập.",
+   "ghiChu": "Mỗi người lật thẻ điểm cùng lúc (1, 2, 3, 5, 8, 13…) để tránh nghe theo người khác."
+  },
+  {
+   "chu": "WIP limit",
+   "doc": "/ˌdʌbljuː aɪ ˈpiː ˈlɪmɪt/",
+   "loai": "n",
+   "nghia": "giới hạn số việc đang làm",
+   "cap": "C1",
+   "viDu": "Our WIP limit is three tasks per person.",
+   "viDuNghia": "Giới hạn việc đang làm của nhóm là ba việc mỗi người.",
+   "ghiChu": "Kanban: không nhận việc mới khi cột In Progress đã đầy."
+  },
+  {
+   "chu": "to do",
+   "doc": "/tə ˈduː/",
+   "loai": "n",
+   "nghia": "cần làm (cột việc chưa bắt đầu)",
+   "cap": "A1",
+   "viDu": "Move the ticket from To Do to In Progress.",
+   "viDuNghia": "Chuyển ticket từ Cần làm sang Đang làm.",
+   "ghiChu": "Ba cột cơ bản của bảng: To Do → In Progress → Done."
+  },
+  {
+   "chu": "in review",
+   "doc": "/ɪn rɪˈvjuː/",
+   "loai": "phr",
+   "nghia": "đang được review",
+   "cap": "B1",
+   "viDu": "The task is in review; waiting for approval.",
+   "viDuNghia": "Việc đang được review; chờ duyệt.",
+   "ghiChu": "Cột giữa In Progress và Done trên Jira/CT Work."
+  },
+  {
+   "chu": "ready for QA",
+   "doc": "/ˈredi fə ˌkjuː ˈeɪ/",
+   "loai": "phr",
+   "nghia": "sẵn sàng cho QA kiểm thử",
+   "cap": "B2",
+   "viDu": "The feature is deployed to staging and ready for QA.",
+   "viDuNghia": "Tính năng đã lên staging và sẵn sàng cho QA kiểm thử.",
+   "ghiChu": "Báo cho tester biết có thể bắt đầu test."
+  },
+  {
+   "chu": "release date",
+   "doc": "/rɪˈliːs deɪt/",
+   "loai": "n",
+   "nghia": "ngày phát hành",
+   "cap": "B1",
+   "viDu": "The release date is 15 December.",
+   "viDuNghia": "Ngày phát hành là 15/12.",
+   "ghiChu": "Lùi ngày gọi là \"push back the release date\".",
+   "anh": "spiral-calendar"
+  },
+  {
+   "chu": "roadmap",
+   "doc": "/ˈrəʊdmæp/",
+   "loai": "n",
+   "nghia": "lộ trình (kế hoạch sản phẩm theo thời gian)",
+   "cap": "B2",
+   "viDu": "Payment integration is on the roadmap for Q2.",
+   "viDuNghia": "Tích hợp thanh toán nằm trong lộ trình quý 2.",
+   "ghiChu": "Q1–Q4 = quý 1–4.",
+   "anh": "world-map"
+  },
+  {
+   "chu": "timeline",
+   "doc": "/ˈtaɪmlaɪn/",
+   "loai": "n",
+   "nghia": "mốc thời gian, tiến độ dự kiến",
+   "cap": "B1",
+   "viDu": "What's the timeline for this project?",
+   "viDuNghia": "Tiến độ dự kiến của dự án này thế nào?",
+   "ghiChu": "Hỏi về các mốc bắt đầu–kết thúc."
+  },
+  {
+   "chu": "product manager",
+   "doc": "/ˈprɒdʌkt ˈmænɪdʒə/",
+   "loai": "n",
+   "nghia": "quản lý sản phẩm (PM)",
+   "cap": "B1",
+   "viDu": "The product manager decides which features to build first.",
+   "viDuNghia": "Quản lý sản phẩm quyết định làm tính năng nào trước.",
+   "ghiChu": "Viết tắt PM — dễ nhầm với project manager (quản lý dự án), cũng viết tắt PM."
+  },
+  {
+   "chu": "senior developer",
+   "doc": "/ˈsiːniə dɪˈveləpə/",
+   "loai": "n",
+   "nghia": "lập trình viên cấp cao",
+   "cap": "B1",
+   "viDu": "Ask a senior developer to review your code.",
+   "viDuNghia": "Nhờ một lập trình viên cấp cao review code của bạn.",
+   "ghiChu": "Các bậc hay gặp: intern → fresher → junior → middle → senior → lead."
+  },
+  {
+   "chu": "knowledge transfer",
+   "doc": "/ˈnɒlɪdʒ ˈtrænsfɜː/",
+   "loai": "n",
+   "nghia": "chuyển giao kiến thức",
+   "cap": "C1",
+   "viDu": "Before he leaves, we need a knowledge transfer session.",
+   "viDuNghia": "Trước khi anh ấy nghỉ, mình cần buổi chuyển giao kiến thức.",
+   "ghiChu": "Viết tắt KT; người cũ giải thích hệ thống cho người mới."
+  },
+  {
+   "chu": "P0",
+   "doc": "/ˌpiː ˈzɪərəʊ/",
+   "loai": "n",
+   "nghia": "mức ưu tiên cao nhất (khẩn cấp)",
+   "cap": "C1",
+   "viDu": "This is a P0 bug — the checkout page is down.",
+   "viDuNghia": "Đây là lỗi P0 — trang thanh toán đang sập.",
+   "ghiChu": "P0 > P1 > P2 > P3; P0 thường phải bỏ mọi việc khác để sửa ngay.",
+   "anh": "fire"
+  },
+  {
+   "chu": "pros and cons",
+   "doc": "/ˌprəʊz ən ˈkɒnz/",
+   "loai": "n",
+   "nghia": "ưu và nhược điểm",
+   "cap": "B1",
+   "viDu": "Let's list the pros and cons of each option.",
+   "viDuNghia": "Mình liệt kê ưu nhược điểm của từng phương án nhé.",
+   "ghiChu": "Hay dùng khi chọn công nghệ, kiến trúc."
+  },
+  {
+   "chu": "align on",
+   "doc": "/əˈlaɪn ɒn/",
+   "loai": "phr",
+   "nghia": "thống nhất về",
+   "cap": "C1",
+   "viDu": "Let's align on the API design before we start coding.",
+   "viDuNghia": "Mình thống nhất thiết kế API trước khi bắt đầu code nhé.",
+   "ghiChu": "Văn công sở: \"Are we aligned?\" = mình thống nhất chưa?"
+  },
+  {
+   "chu": "take ownership",
+   "doc": "/teɪk ˈəʊnəʃɪp/",
+   "loai": "phr",
+   "nghia": "nhận trách nhiệm (làm chủ việc)",
+   "cap": "B2",
+   "viDu": "Can you take ownership of the deployment script?",
+   "viDuNghia": "Bạn nhận trách nhiệm phần script triển khai được không?",
+   "ghiChu": "Nghĩa là chịu trách nhiệm tới cùng, không chỉ làm phần được giao."
+  },
+  {
+   "chu": "recap",
+   "doc": "/ˈriːkæp/",
+   "loai": "n",
+   "nghia": "tóm tắt lại",
+   "cap": "B2",
+   "viDu": "Here's a quick recap of today's meeting.",
+   "viDuNghia": "Đây là tóm tắt nhanh buổi họp hôm nay.",
+   "ghiChu": "Cũng là động từ: \"Let me recap.\""
+  },
+  {
+   "chu": "meeting notes",
+   "doc": "/ˈmiːtɪŋ nəʊts/",
+   "loai": "n",
+   "nghia": "ghi chép cuộc họp",
+   "cap": "A2",
+   "viDu": "I'll share the meeting notes after the call.",
+   "viDuNghia": "Tôi sẽ gửi ghi chép cuộc họp sau cuộc gọi.",
+   "ghiChu": "Ghi: quyết định, việc ai làm (action items), hạn.",
+   "anh": "memo"
+  },
+  {
+   "chu": "time-box",
+   "doc": "/ˈtaɪm bɒks/",
+   "loai": "v",
+   "nghia": "đóng khung thời gian (giới hạn thời gian cho việc)",
+   "cap": "C1",
+   "viDu": "Let's time-box this discussion to 10 minutes.",
+   "viDuNghia": "Mình giới hạn phần thảo luận này trong 10 phút nhé.",
+   "ghiChu": "Hết giờ thì dừng dù chưa xong, để không lan man.",
+   "anh": "timer-clock"
+  },
+  {
+   "chu": "in scope",
+   "doc": "/ɪn skəʊp/",
+   "loai": "phr",
+   "nghia": "nằm trong phạm vi",
+   "cap": "B2",
+   "viDu": "Is mobile support in scope for this release?",
+   "viDuNghia": "Hỗ trợ điện thoại có nằm trong phạm vi bản phát hành này không?",
+   "ghiChu": "Ngược: out of scope."
+  },
+  {
+   "chu": "deprioritize",
+   "doc": "/ˌdiːpraɪˈɒrətaɪz/",
+   "loai": "v",
+   "nghia": "hạ mức ưu tiên",
+   "cap": "C1",
+   "viDu": "We decided to deprioritize the dark mode feature.",
+   "viDuNghia": "Chúng tôi quyết định hạ ưu tiên tính năng dark mode.",
+   "ghiChu": "Chưa bỏ, chỉ làm sau."
+  },
+  {
+   "chu": "ship it",
+   "doc": "/ʃɪp ɪt/",
+   "loai": "phr",
+   "nghia": "phát hành đi (đưa lên cho người dùng)",
+   "cap": "B2",
+   "viDu": "Tests are green — ship it!",
+   "viDuNghia": "Test xanh hết rồi — phát hành đi!",
+   "ghiChu": "\"Ship\" = phát hành sản phẩm/tính năng; câu khẩu hiệu vui của dân dev.",
+   "anh": "rocket"
+  },
+  {
+   "chu": "deadline extension",
+   "doc": "/ˈdedlaɪn ɪkˈstenʃn/",
+   "loai": "n",
+   "nghia": "gia hạn hạn chót",
+   "cap": "B2",
+   "viDu": "Can I ask for a deadline extension of two days?",
+   "viDuNghia": "Tôi xin gia hạn hạn chót thêm hai ngày được không?",
+   "ghiChu": "Xin SỚM, kèm lý do và mốc mới cụ thể."
+  },
+  {
+   "chu": "on hold",
+   "doc": "/ɒn həʊld/",
+   "loai": "phr",
+   "nghia": "tạm hoãn",
+   "cap": "B1",
+   "viDu": "The project is on hold until the client confirms the budget.",
+   "viDuNghia": "Dự án tạm hoãn tới khi khách xác nhận ngân sách.",
+   "ghiChu": "Trạng thái ticket hay gặp; \"put something on hold\" = tạm dừng việc đó.",
+   "anh": "pause-button"
+  },
+  {
+   "chu": "unblock",
+   "doc": "/ʌnˈblɒk/",
+   "loai": "v",
+   "nghia": "gỡ vướng (giúp ai đó làm tiếp được)",
+   "cap": "C1",
+   "viDu": "Can you unblock me? I need access to the staging server.",
+   "viDuNghia": "Bạn gỡ vướng giúp tôi được không? Tôi cần quyền vào máy chủ staging.",
+   "ghiChu": "Ngược với blocked/blocker."
+  },
+  {
+   "chu": "crunch time",
+   "doc": "/ˈkrʌntʃ taɪm/",
+   "loai": "n",
+   "nghia": "giai đoạn nước rút",
+   "cap": "C1",
+   "viDu": "It's crunch time before the release, so we're working late.",
+   "viDuNghia": "Đang giai đoạn nước rút trước phát hành nên cả nhóm làm muộn.",
+   "ghiChu": "Hay gặp ở công ty game, khởi nghiệp."
+  },
+  {
+   "chu": "WFH",
+   "doc": "/ˌdʌbljuː ef ˈeɪtʃ/",
+   "loai": "n",
+   "nghia": "làm việc ở nhà",
+   "cap": "B1",
+   "viDu": "I'm WFH today, ping me on Slack.",
+   "viDuNghia": "Hôm nay tôi làm ở nhà, nhắn tôi qua Slack nhé.",
+   "ghiChu": "Work From Home."
+  },
+  {
+   "chu": "weekly sync",
+   "doc": "/ˈwiːkli sɪŋk/",
+   "loai": "n",
+   "nghia": "họp đồng bộ hằng tuần",
+   "cap": "B2",
+   "viDu": "We discuss blockers in the weekly sync.",
+   "viDuNghia": "Chúng tôi bàn các vướng mắc trong buổi họp hằng tuần.",
+   "ghiChu": "\"Sync\" ở đây = cuộc họp ngắn để mọi người nắm tình hình."
+  },
+  {
+   "chu": "status meeting",
+   "doc": "/ˈsteɪtəs ˈmiːtɪŋ/",
+   "loai": "n",
+   "nghia": "họp báo cáo tình hình",
+   "cap": "B1",
+   "viDu": "In the status meeting, each person shares their progress.",
+   "viDuNghia": "Trong buổi họp báo cáo, mỗi người kể tiến độ của mình.",
+   "ghiChu": "Chuẩn bị trước: đã xong gì, đang làm gì, vướng gì."
+  },
+  {
+   "chu": "postmortem",
+   "doc": "/ˌpəʊstˈmɔːtəm/",
+   "loai": "n",
+   "nghia": "họp phân tích sau sự cố",
+   "cap": "C1",
+   "viDu": "We'll write a postmortem to explain why the site went down.",
+   "viDuNghia": "Chúng tôi sẽ viết bản phân tích sau sự cố để giải thích vì sao web sập.",
+   "ghiChu": "Gồm: chuyện gì xảy ra, nguyên nhân gốc, cách sửa, cách phòng lần sau."
+  },
+  {
+   "chu": "blameless",
+   "doc": "/ˈbleɪmləs/",
+   "loai": "adj",
+   "nghia": "không đổ lỗi (tìm nguyên nhân, không tìm thủ phạm)",
+   "cap": "C1",
+   "viDu": "Our postmortems are blameless.",
+   "viDuNghia": "Các buổi phân tích sự cố của chúng tôi không đổ lỗi cho ai.",
+   "ghiChu": "Văn hoá giúp mọi người dám báo lỗi sớm."
+  },
+  {
+   "chu": "cadence",
+   "doc": "/ˈkeɪdns/",
+   "loai": "n",
+   "nghia": "nhịp (tần suất đều đặn)",
+   "cap": "C1",
+   "viDu": "We release on a two-week cadence.",
+   "viDuNghia": "Chúng tôi phát hành theo nhịp hai tuần một lần.",
+   "ghiChu": "\"Meeting cadence\" = họp bao lâu một lần."
+  },
+  {
+   "chu": "grooming",
+   "doc": "/ˈɡruːmɪŋ/",
+   "loai": "n",
+   "nghia": "chuẩn bị backlog (tên cũ của refinement)",
+   "cap": "C1",
+   "viDu": "Backlog grooming is on Wednesday afternoon.",
+   "viDuNghia": "Buổi chuẩn bị backlog vào chiều thứ Tư.",
+   "ghiChu": "Nhiều công ty đã đổi sang chữ \"refinement\"."
+  },
+  {
+   "chu": "definition of ready",
+   "doc": "/ˌdefɪˈnɪʃn əv ˈredi/",
+   "loai": "n",
+   "nghia": "tiêu chí sẵn sàng (đủ điều kiện để bắt đầu làm)",
+   "cap": "C1",
+   "viDu": "This story doesn't meet the definition of ready yet.",
+   "viDuNghia": "Story này chưa đạt tiêu chí sẵn sàng.",
+   "ghiChu": "Viết tắt DoR: có mô tả rõ, acceptance criteria, ước lượng."
+  },
+  {
+   "chu": "code complete",
+   "doc": "/kəʊd kəmˈpliːt/",
+   "loai": "adj",
+   "nghia": "đã code xong (chưa test hết)",
+   "cap": "C1",
+   "viDu": "The feature is code complete, but QA hasn't tested it.",
+   "viDuNghia": "Tính năng đã code xong nhưng QA chưa test.",
+   "ghiChu": "Khác \"done\": done thường gồm cả review, test, deploy."
+  },
+  {
+   "chu": "QA sign-off",
+   "doc": "/ˌkjuː eɪ ˈsaɪn ɒf/",
+   "loai": "n",
+   "nghia": "QA xác nhận đạt",
+   "cap": "C1",
+   "viDu": "We need QA sign-off before the release.",
+   "viDuNghia": "Cần QA xác nhận đạt trước khi phát hành.",
+   "ghiChu": "\"Sign off\" = ký duyệt, đồng ý chính thức.",
+   "anh": "check-mark-button"
+  },
+  {
+   "chu": "UAT",
+   "doc": "/ˌjuː eɪ ˈtiː/",
+   "loai": "n",
+   "nghia": "kiểm thử chấp nhận của người dùng",
+   "cap": "C1",
+   "viDu": "The client will do UAT next week.",
+   "viDuNghia": "Tuần sau khách sẽ làm kiểm thử chấp nhận.",
+   "ghiChu": "User Acceptance Testing: khách tự dùng thử và xác nhận trước khi nghiệm thu."
+  },
+  {
+   "chu": "go/no-go",
+   "doc": "/ˌɡəʊ ˌnəʊ ˈɡəʊ/",
+   "loai": "adj",
+   "nghia": "quyết định làm hay không (phát hành hay hoãn)",
+   "cap": "C1",
+   "viDu": "We'll have a go/no-go meeting on Friday morning.",
+   "viDuNghia": "Sáng thứ Sáu sẽ họp quyết định phát hành hay hoãn.",
+   "ghiChu": "Kiểm checklist cuối trước khi lên production."
+  },
+  {
+   "chu": "release plan",
+   "doc": "/rɪˈliːs plæn/",
+   "loai": "n",
+   "nghia": "kế hoạch phát hành",
+   "cap": "B2",
+   "viDu": "The release plan includes a rollback step.",
+   "viDuNghia": "Kế hoạch phát hành có bước rollback.",
+   "ghiChu": "Gồm: ngày giờ, ai làm gì, cách kiểm, cách quay lui."
+  },
+  {
+   "chu": "watcher",
+   "doc": "/ˈwɒtʃə/",
+   "loai": "n",
+   "nghia": "người theo dõi (ticket)",
+   "cap": "B2",
+   "viDu": "Add me as a watcher so I get updates.",
+   "viDuNghia": "Thêm tôi làm người theo dõi để tôi nhận cập nhật.",
+   "ghiChu": "Jira: biểu tượng con mắt; không phải người làm việc.",
+   "anh": "eye"
+  },
+  {
+   "chu": "time tracking",
+   "doc": "/taɪm ˈtrækɪŋ/",
+   "loai": "n",
+   "nghia": "theo dõi thời gian làm việc",
+   "cap": "B2",
+   "viDu": "Use time tracking to log hours on each ticket.",
+   "viDuNghia": "Dùng chức năng theo dõi thời gian để ghi giờ cho từng ticket.",
+   "ghiChu": "Công ty outsource tính tiền khách theo giờ ghi ở đây.",
+   "anh": "stopwatch"
+  },
+  {
+   "chu": "log time",
+   "doc": "/lɒɡ taɪm/",
+   "loai": "phr",
+   "nghia": "ghi giờ làm",
+   "cap": "B2",
+   "viDu": "Don't forget to log time before Friday.",
+   "viDuNghia": "Đừng quên ghi giờ làm trước thứ Sáu.",
+   "ghiChu": "Cùng nghĩa log hours / log work."
+  },
+  {
+   "chu": "timesheet",
+   "doc": "/ˈtaɪmʃiːt/",
+   "loai": "n",
+   "nghia": "bảng chấm công (ghi giờ làm)",
+   "cap": "B1",
+   "viDu": "Submit your timesheet every Friday.",
+   "viDuNghia": "Nộp bảng chấm công mỗi thứ Sáu.",
+   "ghiChu": "Ghi đúng giờ thật; công ty dùng để tính lương/tính tiền khách.",
+   "anh": "clipboard"
+  },
+  {
+   "chu": "person-day",
+   "doc": "/ˈpɜːsn deɪ/",
+   "loai": "n",
+   "nghia": "ngày công (một người làm một ngày)",
+   "cap": "C1",
+   "viDu": "The feature will take about five person-days.",
+   "viDuNghia": "Tính năng này mất khoảng năm ngày công.",
+   "ghiChu": "Còn gọi man-day; dùng khi báo giá, ước lượng dự án."
+  },
+  {
+   "chu": "Jira",
+   "doc": "/ˈdʒɪərə/",
+   "loai": "name",
+   "nghia": "Jira (phần mềm quản lý công việc)",
+   "cap": "B1",
+   "viDu": "Create a ticket in Jira and assign it to me.",
+   "viDuNghia": "Tạo một ticket trên Jira rồi giao cho tôi.",
+   "ghiChu": "Phần mềm phổ biến nhất ở công ty phần mềm; đọc \"chi-ra\"."
+  },
+  {
+   "chu": "swimlane",
+   "doc": "/ˈswɪmleɪn/",
+   "loai": "n",
+   "nghia": "làn ngang trên bảng công việc",
+   "cap": "C1",
+   "viDu": "Each developer has their own swimlane on the board.",
+   "viDuNghia": "Mỗi lập trình viên có một làn ngang riêng trên bảng.",
+   "ghiChu": "Hàng ngang chia bảng Kanban theo người/epic/mức ưu tiên."
+  },
+  {
+   "chu": "unassigned",
+   "doc": "/ˌʌnəˈsaɪnd/",
+   "loai": "adj",
+   "nghia": "chưa giao cho ai",
+   "cap": "B2",
+   "viDu": "There are five unassigned bugs in the backlog.",
+   "viDuNghia": "Có năm lỗi chưa giao cho ai trong backlog.",
+   "ghiChu": "Muốn nhận thì \"assign to me\"."
+  },
+  {
+   "chu": "cannot reproduce",
+   "doc": "/ˈkænɒt ˌriːprəˈdjuːs/",
+   "loai": "phr",
+   "nghia": "không tái hiện được (lỗi)",
+   "cap": "C1",
+   "viDu": "Closed as cannot reproduce. Please add more details.",
+   "viDuNghia": "Đóng vì không tái hiện được. Vui lòng thêm chi tiết.",
+   "ghiChu": "Viết tắt CNR; người báo lỗi nên ghi rõ bước làm, trình duyệt, ảnh/video."
+  },
+  {
+   "chu": "works as intended",
+   "doc": "/wɜːks æz ɪnˈtendɪd/",
+   "loai": "phr",
+   "nghia": "chạy đúng như thiết kế (không phải lỗi)",
+   "cap": "B2",
+   "viDu": "This isn't a bug — it works as intended.",
+   "viDuNghia": "Đây không phải lỗi — nó chạy đúng như thiết kế.",
+   "ghiChu": "Nhãn đóng ticket; cùng nghĩa \"by design\"."
+  },
+  {
+   "chu": "by design",
+   "doc": "/baɪ dɪˈzaɪn/",
+   "loai": "phr",
+   "nghia": "cố ý như vậy (do thiết kế)",
+   "cap": "B2",
+   "viDu": "The button is hidden for guests by design.",
+   "viDuNghia": "Nút bị ẩn với khách là có chủ đích.",
+   "ghiChu": "Không phải lỗi; muốn đổi thì gửi yêu cầu tính năng."
+  },
+  {
+   "chu": "quick win",
+   "doc": "/kwɪk wɪn/",
+   "loai": "n",
+   "nghia": "việc nhỏ làm nhanh mà có ích ngay",
+   "cap": "B2",
+   "viDu": "Fixing the typo on the homepage is a quick win.",
+   "viDuNghia": "Sửa lỗi chính tả trên trang chủ là việc nhỏ có ích ngay.",
+   "ghiChu": "Hay làm trước để tạo động lực.",
+   "anh": "trophy"
+  },
+  {
+   "chu": "low-hanging fruit",
+   "doc": "/ˌləʊ ˌhæŋɪŋ ˈfruːt/",
+   "loai": "n",
+   "nghia": "việc dễ ăn (dễ làm, hiệu quả cao)",
+   "cap": "C1",
+   "viDu": "Let's start with the low-hanging fruit.",
+   "viDuNghia": "Mình bắt đầu từ những việc dễ ăn trước.",
+   "ghiChu": "Thành ngữ: quả mọc thấp, dễ hái."
+  },
+  {
+   "chu": "deep dive",
+   "doc": "/ˈdiːp daɪv/",
+   "loai": "n",
+   "nghia": "tìm hiểu sâu",
+   "cap": "C1",
+   "viDu": "Let's do a deep dive into the performance issue.",
+   "viDuNghia": "Mình tìm hiểu sâu vấn đề hiệu năng nhé.",
+   "ghiChu": "Cũng là động từ: deep-dive into the logs."
+  },
+  {
+   "chu": "agenda item",
+   "doc": "/əˈdʒendə ˈaɪtəm/",
+   "loai": "n",
+   "nghia": "mục trong chương trình họp",
+   "cap": "B2",
+   "viDu": "We have three agenda items today.",
+   "viDuNghia": "Hôm nay có ba mục cần bàn.",
+   "ghiChu": "Muốn bàn thêm thì \"add it to the agenda\"."
+  },
+  {
+   "chu": "follow-up meeting",
+   "doc": "/ˈfɒləʊ ʌp ˈmiːtɪŋ/",
+   "loai": "n",
+   "nghia": "cuộc họp tiếp theo (để bàn tiếp)",
+   "cap": "B2",
+   "viDu": "Let's schedule a follow-up meeting next week.",
+   "viDuNghia": "Mình hẹn một cuộc họp tiếp theo vào tuần sau.",
+   "ghiChu": "Khi họp chưa xong việc."
+  },
+  {
+   "chu": "meeting link",
+   "doc": "/ˈmiːtɪŋ lɪŋk/",
+   "loai": "n",
+   "nghia": "đường link họp",
+   "cap": "A2",
+   "viDu": "The meeting link is in the calendar invite.",
+   "viDuNghia": "Link họp nằm trong lời mời trên lịch.",
+   "ghiChu": "Google Meet / Zoom / Teams.",
+   "anh": "link"
+  },
+  {
+   "chu": "join the meeting",
+   "doc": "/dʒɔɪn ðə ˈmiːtɪŋ/",
+   "loai": "phr",
+   "nghia": "vào cuộc họp",
+   "cap": "A2",
+   "viDu": "Click here to join the meeting.",
+   "viDuNghia": "Bấm vào đây để vào cuộc họp.",
+   "ghiChu": "Nút \"Join now\"/\"Join meeting\"."
+  },
+  {
+   "chu": "meeting invite",
+   "doc": "/ˈmiːtɪŋ ˈɪnvaɪt/",
+   "loai": "n",
+   "nghia": "lời mời họp",
+   "cap": "B1",
+   "viDu": "I sent you a meeting invite for Monday at 10.",
+   "viDuNghia": "Tôi đã gửi lời mời họp thứ Hai lúc 10 giờ.",
+   "ghiChu": "Bấm Yes/No/Maybe để trả lời; \"Maybe\" = tentative.",
+   "anh": "spiral-calendar"
+  },
+  {
+   "chu": "dial in",
+   "doc": "/ˈdaɪəl ɪn/",
+   "loai": "phr",
+   "nghia": "gọi vào (cuộc họp qua điện thoại)",
+   "cap": "C1",
+   "viDu": "If your internet is bad, you can dial in by phone.",
+   "viDuNghia": "Nếu mạng kém, bạn có thể gọi vào bằng điện thoại.",
+   "ghiChu": "Lời mời Zoom/Teams có số điện thoại để dial in."
+  },
+  {
+   "chu": "optional attendee",
+   "doc": "/ˈɒpʃənl əˌtenˈdiː/",
+   "loai": "n",
+   "nghia": "người dự không bắt buộc",
+   "cap": "B2",
+   "viDu": "You're an optional attendee, so join only if you're free.",
+   "viDuNghia": "Bạn là người dự không bắt buộc, rảnh thì vào.",
+   "ghiChu": "Trên lời mời họp: Required / Optional."
+  },
+  {
+   "chu": "organizer",
+   "doc": "/ˈɔːɡənaɪzə/",
+   "loai": "n",
+   "nghia": "người tổ chức (cuộc họp)",
+   "cap": "B1",
+   "viDu": "Only the organizer can start the recording.",
+   "viDuNghia": "Chỉ người tổ chức mới bắt đầu ghi hình được.",
+   "ghiChu": "Anh – Anh viết organiser."
+  },
+  {
+   "chu": "co-host",
+   "doc": "/ˌkəʊ ˈhəʊst/",
+   "loai": "n",
+   "nghia": "người đồng chủ trì (họp online)",
+   "cap": "B2",
+   "viDu": "Make me a co-host so I can share my screen.",
+   "viDuNghia": "Đặt tôi làm đồng chủ trì để tôi chia sẻ màn hình.",
+   "ghiChu": "Zoom: co-host có thể tắt micro người khác, quản lý phòng."
+  },
+  {
+   "chu": "breakout room",
+   "doc": "/ˈbreɪkaʊt ruːm/",
+   "loai": "n",
+   "nghia": "phòng thảo luận nhóm nhỏ (họp online)",
+   "cap": "C1",
+   "viDu": "We'll split into breakout rooms for 15 minutes.",
+   "viDuNghia": "Mình chia vào phòng nhóm nhỏ trong 15 phút.",
+   "ghiChu": "Tính năng Zoom/Teams dùng nhiều trong lớp học online."
+  }
+ ]
+}

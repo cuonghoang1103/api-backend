@@ -331,7 +331,9 @@ export function napBoSung(nn: NnCdt, thuMuc = THU_MUC_BO_SUNG): BoTuBoSung[] {
   return ra.sort((a, b) => CAP_CUA[nn].indexOf(a.cap) - CAP_CUA[nn].indexOf(b.cap));
 }
 
-const BIEU_TUONG_BO: Record<string, string> = { ielts: 'graduationcap.fill', 'giao-tiep': 'bubble.left.and.bubble.right.fill', hsk: 'character.book.closed.fill', jlpt: 'character.book.closed.fill' };
+const BIEU_TUONG_BO: Record<string, string> = { ielts: 'graduationcap.fill', 'giao-tiep': 'bubble.left.and.bubble.right.fill', hsk: 'character.book.closed.fill', jlpt: 'character.book.closed.fill', 'cong-viec-it': 'laptopcomputer' };
+/** Bộ bổ sung KHÔNG chen vào lộ trình "theo ngày" (IELTS 0→8) — chỉ ở "theo chủ đề" (29/11: Tiếng Anh IT màn hình & công việc). */
+const NHOM_CHI_CHU_DE = new Set(['cong-viec-it']);
 
 export function nguonCua(nn: NnCdt, thuMucBoSung = THU_MUC_BO_SUNG): NhomNguonHtv[] {
   const chuDe: NhomNguonHtv[] = chuDeCua(nn).map(({ c, tep }) => {
@@ -339,7 +341,7 @@ export function nguonCua(nn: NnCdt, thuMucBoSung = THU_MUC_BO_SUNG): NhomNguonHt
     return { ma: c.ma, ten: h.ten, moTa: h.moTa, bieuTuong: c.bieuTuong, anh: h.anh, boSung: false, tu: tep.tu };
   });
   const boSung: NhomNguonHtv[] = napBoSung(nn, thuMucBoSung).map((b) => ({
-    ma: `bs-${b.ma}`, ten: b.ten, moTa: b.moTa, bieuTuong: BIEU_TUONG_BO[b.nhom] ?? 'books.vertical.fill', anh: null, boSung: true, tu: b.tu,
+    ma: `bs-${b.ma}`, ten: b.ten, moTa: b.moTa, bieuTuong: BIEU_TUONG_BO[b.nhom] ?? 'books.vertical.fill', anh: null, boSung: true, ...(NHOM_CHI_CHU_DE.has(b.nhom) ? { chiChuDe: true } : {}), tu: b.tu,
   }));
   return [...chuDe, ...boSung, ...nguonChuyenNganh(nn)];
 }

@@ -77,6 +77,6 @@
     {"chu":"消防士","doc":"しょうぼうし","nghia":"lính cứu hỏa","loai":"n","cap":"N1","capUoc":true,"nhom":"Phòng cháy & sơ tán","viDu":"兄は消防士です。","viDuDoc":"あにはしょうぼうしです。","viDuNghia":"Anh trai tôi là lính cứu hỏa.","anh":"firefighter"},
     {"chu":"火災報知器","doc":"かさいほうちき","nghia":"thiết bị báo cháy","loai":"n","cap":"N2","capUoc":true,"nhom":"Phòng cháy & sơ tán","viDu":"火災報知器が鳴っています。","viDuDoc":"かさいほうちきがなっています。","viDuNghia":"Thiết bị báo cháy đang kêu."},
     {"chu":"消火","doc":"しょうか","nghia":"chữa cháy; dập lửa","loai":"n","cap":"N4","capUoc":true,"nhom":"Phòng cháy & sơ tán","viDu":"消火器を使って火を消しました。","viDuDoc":"しょうかきをつかってひをけしました。","viDuNghia":"Đã dùng bình chữa cháy để dập lửa.","anh":"fire-extinguisher"},
-    {"chu":"引火","doc":"いんか","nghia":"bắt lửa; bén lửa","loai":"n","cap":"N4","capUoc":true,"nhom":"Phòng cháy & sơ tán","viDu":"газ Benzin很容易引火。","viDuNghia":"Xăng dầu rất dễ bắt lửa."},
+    {"chu":"引火","doc":"いんか","nghia":"bắt lửa; bén lửa","loai":"n","cap":"N4","capUoc":true,"nhom":"Phòng cháy & sơ tán","viDu":"ガソリンは引火しやすいです。","viDuDoc":"ガソリンはいんかしやすいです。","viDuNghia":"Xăng rất dễ bắt lửa."},
     {"chu":"防火","doc":"ぼうか","nghia":"phòng cháy","loai":"n","cap":"N2","nhom":"Phòng cháy & sơ tán"}
   ]}

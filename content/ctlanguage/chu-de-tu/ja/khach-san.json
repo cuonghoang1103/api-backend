@@ -16,7 +16,7 @@
     {"chu":"キャンセル","doc":"キャンセル","nghia":"hủy đặt phòng","loai":"n","cap":"N4","capUoc":true,"nhom":"Đặt phòng","viDu":"予約をキャンセルしてもいいですか。","viDuDoc":"よやくをキャンセルしてもいいですか。","viDuNghia":"Tôi có thể hủy đặt phòng được không?"},
     {"chu":"プラン","doc":"プラン","nghia":"gói lưu trú","loai":"n","cap":"N4","nhom":"Đặt phòng","viDu":"旅行のプランを立てましょう。","viDuDoc":"りょこうのプランをたてましょう。","viDuNghia":"Hãy lập kế hoạch cho chuyến đi du lịch."},
     {"chu":"旅館","doc":"りょかん","nghia":"nhà trọ kiểu Nhật","loai":"n","cap":"N5","nhom":"Đặt phòng","viDu":"旅館では仲居さんがお部屋までご案内します。","viDuDoc":"りょかんではなかいさんがおへやまでごあんないします。","viDuNghia":"Ở ryokan, nhân viên phục vụ dẫn khách tới phòng."},
-    {"chu":"宿","doc":"やど","nghia":"chỗ trọ","loai":"n","cap":"N4","nhom":"Đặt phòng","viDu":"今晚の宿はどこにしますか。","viDuNghia":"Tối nay ở nhà nghỉ nào vậy?"},
+    {"chu":"宿","doc":"やど","nghia":"chỗ trọ","loai":"n","cap":"N4","nhom":"Đặt phòng","viDu":"今晩の宿はどこにしますか。","viDuDoc":"こんばんのやどはどこにしますか。","viDuNghia":"Tối nay bạn định ở chỗ trọ nào?"},
     {"chu":"滞在","doc":"たいざい","nghia":"thời gian lưu trú","loai":"n","cap":"N4","nhom":"Đặt phòng","viDu":"この都市に三日間滞在するつもりです。","viDuDoc":"このとしにみっかかんたいざいするつもりです。","viDuNghia":"Tôi định lưu trú ở thành phố này ba ngày."},
     {"chu":"いらっしゃいませ","doc":"いらっしゃいませ","nghia":"kính chào quý khách","loai":"phr","cap":"N5","capUoc":true,"nhom":"Nhận & trả phòng","viDu":"いらっしゃいませ。こちらのお席へどうぞ。","viDuDoc":"いらっしゃいませ。こちらのおせきへどうぞ。","viDuNghia":"Xin chào quý khách. Mời ngồi bàn này ạ."},
     {"chu":"フロント","doc":"フロント","nghia":"quầy lễ tân","loai":"n","cap":"N1","nhom":"Nhận & trả phòng","viDu":"何かございましたらフロントまでお電話ください。","viDuDoc":"なにかございましたらフロントまでおでんわください。","viDuNghia":"Có gì xin quý khách gọi xuống lễ tân.","anh":"bellhop-bell"},

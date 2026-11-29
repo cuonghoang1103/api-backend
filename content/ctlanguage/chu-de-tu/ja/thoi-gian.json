@@ -67,7 +67,7 @@
     {"chu":"毎月","doc":"まいつき","nghia":"mỗi tháng","loai":"adv","cap":"N5","nhom":"Tần suất","viDu":"毎月、映画を二本見ます。","viDuDoc":"まいつき、えいがをにほんみます。","viDuNghia":"Mỗi tháng, tôi xem hai bộ phim."},
     {"chu":"毎年","doc":"まいとし","nghia":"mỗi năm","loai":"adv","cap":"N5","nhom":"Tần suất","viDu":"毎年、夏休みに国へ帰ります。","viDuDoc":"まいとし、なつやすみにくにへかえります。","viDuNghia":"Mỗi năm, vào kỳ nghỉ hè tôi về nước."},
     {"chu":"回","doc":"かい","nghia":"lần","loai":"mw","cap":"N5","nhom":"Tần suất","viDu":"一週間に三回、日本語の授業があります。","viDuDoc":"いっしゅうかんにさんかい、にほんごのじゅぎょうがあります。","viDuNghia":"Một tuần có ba lần học tiếng Nhật."},
-    {"chu":"毎回","doc":"まいかい","nghia":"mỗi lần","loai":"adv","cap":"N5","capUoc":true,"nhom":"Tần suất","viDu":"每次会います。","viDuNghia":"Mỗi lần gặp nhau."},
+    {"chu":"毎回","doc":"まいかい","nghia":"mỗi lần","loai":"adv","cap":"N5","capUoc":true,"nhom":"Tần suất","viDu":"毎回、会うのが楽しみです。","viDuDoc":"まいかい、あうのがたのしみです。","viDuNghia":"Mỗi lần gặp nhau tôi đều rất mong chờ."},
     {"chu":"また","doc":"また","nghia":"lại, lần nữa","loai":"adv","cap":"N5","nhom":"Tần suất","viDu":"また 来ます。","viDuDoc":"また きます。","viDuNghia":"Tôi sẽ đến lại."},
     {"chu":"あまり","doc":"あまり","nghia":"không thường lắm","loai":"adv","cap":"N5","capUoc":true,"nhom":"Tần suất","viDu":"あまりテレビを見ません。","viDuDoc":"あまりテレビをみません。","viDuNghia":"Tôi không xem tivi nhiều lắm."},
     {"chu":"全然","doc":"ぜんぜん","nghia":"hoàn toàn không","loai":"adv","cap":"N4","nhom":"Tần suất","viDu":"全然行きません。","viDuDoc":"ぜんぜんいきません。","viDuNghia":"Tôi hoàn toàn không đi."},

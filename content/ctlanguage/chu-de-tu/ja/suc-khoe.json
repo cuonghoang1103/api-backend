@@ -17,7 +17,7 @@
     {"chu":"寒気","doc":"さむけ","nghia":"ớn lạnh","loai":"n","cap":"N1","nhom":"Triệu chứng","viDu":"熱があるから、寒気がする。","viDuDoc":"ねつがあるから、さむけがする。","viDuNghia":"Vì tôi bị sốt nên cảm thấy ớn lạnh.","anh":"cold-face"},
     {"chu":"痛み","doc":"いたみ","nghia":"cơn đau","loai":"n","cap":"N3","nhom":"Triệu chứng","viDu":"頭の痛みが止まらない。","viDuDoc":"あたまのいたみがとまらない。","viDuNghia":"Cơn đau đầu không ngừng lại được."},
     {"chu":"疲れる","doc":"つかれる","nghia":"mệt mỏi","loai":"v","cap":"N5","nhom":"Triệu chứng","viDu":"今日は仕事でとても疲れました。","viDuDoc":"きょうはしごとでとてもつかれました。","viDuNghia":"Hôm nay làm việc mệt quá.","anh":"tired-face"},
-    {"chu":"腫れる","doc":"はれる","nghia":"sưng","loai":"v","cap":"N1","nhom":"Triệu chứng","viDu":"足を扭傷して、腫れました。","viDuNghia":"Tôi bị trật chân nên sưng lên."},
+    {"chu":"腫れる","doc":"はれる","nghia":"sưng","loai":"v","cap":"N1","nhom":"Triệu chứng","viDu":"足をひねると、腫れることがあります。","viDuDoc":"あしをひねると、はれることがあります。","viDuNghia":"Bị trật chân thì có khi sẽ sưng lên."},
     {"chu":"吐く","doc":"はく","nghia":"nôn","loai":"v","cap":"N4","nhom":"Triệu chứng","viDu":"たくさん飲んで、吐きました。","viDuDoc":"たくさんのんで、はきました。","viDuNghia":"Tôi uống quá nhiều nên đã nôn.","anh":"face-vomiting"},
     {"chu":"病気","doc":"びょうき","nghia":"bệnh","loai":"n","cap":"N5","nhom":"Bệnh thường gặp","viDu":"病気になりました。","viDuDoc":"びょうきになりました。","viDuNghia":"Tôi bị ốm rồi.","anh":"face-with-thermometer"},
     {"chu":"風邪","doc":"かぜ","nghia":"cảm lạnh","loai":"n","cap":"N5","nhom":"Bệnh thường gặp","viDu":"風邪を引いて学校を休みました。","viDuDoc":"かぜをひいてがっこうをやすみました。","viDuNghia":"Tôi bị cảm nên đã nghỉ học.","anh":"cold-face"},

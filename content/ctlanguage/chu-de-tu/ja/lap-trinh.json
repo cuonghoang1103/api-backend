@@ -42,7 +42,7 @@
     {"chu":"接続","doc":"せつぞく","nghia":"kết nối","loai":"n","cap":"N3","nhom":"Dữ liệu & mạng","viDu":"サーバーに接続します。","viDuDoc":"サーバーにせつぞくします。","viDuNghia":"Tôi kết nối với máy chủ.","anh":"link"},
     {"chu":"通信","doc":"つうしん","nghia":"truyền dữ liệu","loai":"n","cap":"N3","nhom":"Dữ liệu & mạng","viDu":"通信が速いです。","viDuDoc":"つうしんがはやいです。","viDuNghia":"Kết nối mạng nhanh."},
     {"chu":"サーバー","doc":"サーバー","nghia":"máy chủ","loai":"n","cap":"N3","capUoc":true,"nhom":"Dữ liệu & mạng"},
-    {"chu":"データベース","doc":"データベース","nghia":"cơ sở dữ liệu","loai":"n","cap":"N3","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"большой databaseには重要な情報が保存されています。","viDuNghia":"Cơ sở dữ liệu lớn lưu trữ thông tin quan trọng."},
+    {"chu":"データベース","doc":"データベース","nghia":"cơ sở dữ liệu","loai":"n","cap":"N3","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"データベースには重要な情報が保存されています。","viDuDoc":"データベースにはじゅうようなじょうほうがほぞんされています。","viDuNghia":"Cơ sở dữ liệu lưu trữ thông tin quan trọng."},
     {"chu":"ウェブサイト","doc":"ウェブサイト","nghia":"trang web","loai":"n","cap":"N4","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"ウェブサイトを開きます。","viDuDoc":"ウェブサイトをひらきます。","viDuNghia":"Tôi mở trang web.","anh":"globe-with-meridians"},
     {"chu":"ブラウザ","doc":"ブラウザ","nghia":"trình duyệt","loai":"n","cap":"N3","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"ブラウザで検索します。","viDuDoc":"ブラウザでけんさくします。","viDuNghia":"Tôi tìm kiếm bằng trình duyệt."},
     {"chu":"ダウンロード","doc":"ダウンロード","nghia":"tải xuống","loai":"n","cap":"N5","capUoc":true,"nhom":"Dữ liệu & mạng","viDu":"資料をダウンロードします。","viDuDoc":"しりょうをダウンロードします。","viDuNghia":"Tôi tải tài liệu xuống.","anh":"down-arrow"},

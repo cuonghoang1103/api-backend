@@ -12,7 +12,7 @@
     {"chu":"客","doc":"きゃく","nghia":"khách hàng","loai":"n","cap":"N5","nhom":"Cửa hàng & chợ","viDu":"店に客がたくさんいます。","viDuDoc":"みせにきゃくがたくさんいます。","viDuNghia":"Có nhiều khách trong cửa hàng."},
     {"chu":"売り場","doc":"うりば","nghia":"quầy bán hàng","loai":"n","cap":"N5","nhom":"Cửa hàng & chợ","viDu":"靴の売り場は二階です。","viDuDoc":"くつのうりばはにかいです。","viDuNghia":"Khu bán giày ở tầng hai."},
     {"chu":"棚","doc":"たな","nghia":"kệ hàng","loai":"n","cap":"N3","nhom":"Cửa hàng & chợ","viDu":"重い物は棚の下の段に置いてください。","viDuDoc":"おもいものはたなのしたのだんにおいてください。","viDuNghia":"Đồ nặng để ở tầng dưới của kệ."},
-    {"chu":"並ぶ","doc":"ならぶ","nghia":"xếp hàng","loai":"v","cap":"N5","nhom":"Cửa hàng & chợ","viDu":"试食の前にはとても長い列が並んでいます。","viDuNghia":"Có một hàng dài rất đông người xếp trước chỗ thử đồ ăn."},
+    {"chu":"並ぶ","doc":"ならぶ","nghia":"xếp hàng","loai":"v","cap":"N5","nhom":"Cửa hàng & chợ","viDu":"試食の前には長い列に並ぶ人が多いです。","viDuDoc":"ししょくのまえにはながいれつにならぶひとがおおいです。","viDuNghia":"Trước quầy ăn thử có nhiều người xếp hàng dài."},
     {"chu":"試着","doc":"しちゃく","nghia":"việc mặc thử","loai":"n","cap":"N5","capUoc":true,"nhom":"Cửa hàng & chợ","viDu":"このシャツを試着してもいいですか。","viDuDoc":"このシャツをしちゃくしてもいいですか。","viDuNghia":"Tôi mặc thử cái áo này được không?"},
     {"chu":"試食","doc":"ししょく","nghia":"việc ăn thử","loai":"n","cap":"N5","capUoc":true,"nhom":"Cửa hàng & chợ","viDu":"試食してもいいですか。","viDuDoc":"ししょくしてもいいですか。","viDuNghia":"Tôi có thể nếm thử được không?"},
     {"chu":"買い物袋","doc":"かいものぶくろ","nghia":"túi đi chợ","loai":"n","cap":"N2","capUoc":true,"nhom":"Cửa hàng & chợ","viDu":"買い物袋を持ちます。","viDuDoc":"かいものぶくろをもちます。","viDuNghia":"Tôi mang túi đi chợ.","anh":"shopping-bags"},

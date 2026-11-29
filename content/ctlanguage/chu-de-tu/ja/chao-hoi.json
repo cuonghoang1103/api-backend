@@ -26,7 +26,7 @@
     {"chu":"どうも","doc":"どうも","nghia":"cảm ơn nhé","loai":"intj","cap":"N5","nhom":"Cảm ơn & xin lỗi","viDu":"どうも、助かったよ。","viDuDoc":"どうも、たすかったよ。","viDuNghia":"Cảm ơn nhé, may có bạn giúp."},
     {"chu":"すみません","doc":"すみません","nghia":"xin lỗi; làm ơn","loai":"intj","cap":"N5","nhom":"Cảm ơn & xin lỗi","viDu":"すみません、駅はどこですか。","viDuDoc":"すみません、えきはどこですか。","viDuNghia":"Xin lỗi, ga xe lửa ở đâu vậy ạ?"},
     {"chu":"ごめんなさい","doc":"ごめんなさい","nghia":"xin lỗi","loai":"phr","cap":"N5","nhom":"Cảm ơn & xin lỗi","viDu":"ごめんなさい、遅れました。","viDuDoc":"ごめんなさい、おくれました。","viDuNghia":"Xin lỗi, tôi đã đến muộn."},
-    {"chu":"ごめん","doc":"ごめん","nghia":"xin lỗi nhé","loai":"intj","cap":"N4","capUoc":true,"nhom":"Cảm ơn & xin lỗi","viDu":"ごめん、遲れた。","viDuNghia":"Xin lỗi, tớ đến muộn rồi."},
+    {"chu":"ごめん","doc":"ごめん","nghia":"xin lỗi nhé","loai":"intj","cap":"N4","capUoc":true,"nhom":"Cảm ơn & xin lỗi","viDu":"ごめん、遅れた。","viDuDoc":"ごめん、おくれた。","viDuNghia":"Xin lỗi, tớ đến muộn rồi."},
     {"chu":"すみませんでした","doc":"すみませんでした","nghia":"tôi xin lỗi vì chuyện vừa rồi","loai":"phr","cap":"N5","capUoc":true,"nhom":"Cảm ơn & xin lỗi","viDu":"遅れてすみませんでした。","viDuDoc":"おくれてすみませんでした。","viDuNghia":"Xin lỗi vì tôi đã đến muộn."},
     {"chu":"申し訳ありません","doc":"もうしわけありません","nghia":"tôi thành thật xin lỗi","loai":"phr","cap":"N3","capUoc":true,"nhom":"Cảm ơn & xin lỗi","viDu":"間違えて申し訳ありません。","viDuDoc":"まちがえてもうしわけありません。","viDuNghia":"Tôi thành thật xin lỗi vì đã nhầm."},
     {"chu":"失礼しました","doc":"しつれいしました","nghia":"xin lỗi vì đã thất lễ","loai":"phr","cap":"N5","capUoc":true,"nhom":"Cảm ơn & xin lỗi","viDu":"失礼しました。名前を まちがえました。","viDuDoc":"しつれいしました。なまえを まちがえました。","viDuNghia":"Xin lỗi. Tôi đã nhầm tên."},

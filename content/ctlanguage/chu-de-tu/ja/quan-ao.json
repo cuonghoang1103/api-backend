@@ -71,7 +71,7 @@
     {"chu":"ゆったり","doc":"ゆったり","nghia":"rộng rãi, thoải mái","loai":"adv","cap":"N3","capUoc":true,"nhom":"Chất liệu & kích cỡ","viDu":"ゆったりした服が好き。","viDuDoc":"ゆったりしたふくがすき。","viDuNghia":"Tôi thích quần áo rộng rãi."},
     {"chu":"きつい","doc":"きつい","nghia":"chật, bó","loai":"adj","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"このズボンはきつい。","viDuDoc":"このズボンはきつい。","viDuNghia":"Chiếc quần này chật."},
     {"chu":"生地","doc":"きじ","nghia":"vải","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"柔らかい生地ですね。","viDuDoc":"やわらかいきじですね。","viDuNghia":"Vải mềm nhỉ."},
-    {"chu":"綿","doc":"めん","nghia":"vải cotton","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"绵で化粧を落とします。","viDuNghia":"Dùng bông tẩy trang để tẩy son phấn."},
+    {"chu":"綿","doc":"めん","nghia":"vải cotton","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"綿で化粧を落とします。","viDuDoc":"めんでけしょうをおとします。","viDuNghia":"Tôi dùng bông để tẩy trang."},
     {"chu":"ウール","doc":"ウール","nghia":"len","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"このコートはウール製だ。","viDuDoc":"このコートはウールせいだ。","viDuNghia":"Áo khoác này làm bằng len.","anh":"yarn"},
     {"chu":"シルク","doc":"シルク","nghia":"lụa","loai":"n","cap":"N3","capUoc":true,"nhom":"Chất liệu & kích cỡ"},
     {"chu":"ポリエステル","doc":"ポリエステル","nghia":"vải polyester","loai":"n","cap":"N3","capUoc":true,"nhom":"Chất liệu & kích cỡ"},

@@ -32,7 +32,7 @@
     {"chu":"プリンター","doc":"プリンター","nghia":"máy in","loai":"n","cap":"N4","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"プリンターで印刷する。","viDuDoc":"プリンターでいんさつする。","viDuNghia":"In bằng máy in.","anh":"printer"},
     {"chu":"スピーカー","doc":"スピーカー","nghia":"loa","loai":"n","cap":"N2","nhom":"Máy tính & thiết bị","anh":"speaker-high-volume"},
     {"chu":"容量","doc":"ようりょう","nghia":"dung lượng","loai":"n","cap":"N3","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"バッテリーの容量をチェックしてください。","viDuDoc":"バッテリーのようりょうをチェックしてください。","viDuNghia":"Hãy kiểm tra dung lượng của pin."},
-    {"chu":"機能","doc":"きのう","nghia":"tính năng","loai":"n","cap":"N3","nhom":"Máy tính & thiết bị","viDu":"このカメラの機能は 많다。","viDuNghia":"Máy ảnh này có nhiều tính năng."},
+    {"chu":"機能","doc":"きのう","nghia":"tính năng","loai":"n","cap":"N3","nhom":"Máy tính & thiết bị","viDu":"このカメラは機能が多いです。","viDuDoc":"このカメラはきのうがおおいです。","viDuNghia":"Chiếc máy ảnh này có nhiều tính năng."},
     {"chu":"操作","doc":"そうさ","nghia":"thao tác","loai":"n","cap":"N3","nhom":"Máy tính & thiết bị","viDu":"この装置は操作が難しい。","viDuDoc":"このそうちはそうさがむずかしい。","viDuNghia":"Thiết bị này khó thao tác."},
     {"chu":"ソフトウェア","doc":"ソフトウェア","nghia":"phần mềm","loai":"n","cap":"N3","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"このソフトウェアは無料でダウンロードできます。","viDuDoc":"このソフトウェアはむりょうでダウンロードできます。","viDuNghia":"Phần mềm này có thể tải xuống miễn phí."},
     {"chu":"ハードウェア","doc":"ハードウェア","nghia":"phần cứng","loai":"n","cap":"N3","capUoc":true,"nhom":"Máy tính & thiết bị","viDu":"新しいハードウェアを導入しました。","viDuDoc":"あたらしいハードウェアをどうにゅうしました。","viDuNghia":"Đã đưa vào sử dụng phần cứng mới."},

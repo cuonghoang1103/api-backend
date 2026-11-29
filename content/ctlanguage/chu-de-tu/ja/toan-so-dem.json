@@ -91,7 +91,7 @@
     {"chu":"枚","doc":"まい","nghia":"tờ, cái (vật mỏng)","loai":"mw","cap":"N5","nhom":"Cách đếm & lượng từ","viDu":"紙を五枚ください。","viDuDoc":"かみをごまいください。","viDuNghia":"Làm ơn cho tôi năm tờ giấy."},
     {"chu":"個","doc":"こ","nghia":"cái (vật nhỏ)","loai":"mw","cap":"N5","nhom":"Cách đếm & lượng từ","viDu":"みかんを一個食べました。","viDuDoc":"みかんをいっこたべました。","viDuNghia":"Tôi đã ăn một quả quýt."},
     {"chu":"本","doc":"ほん","nghia":"cây, chiếc (vật dài)","loai":"mw","cap":"N5","nhom":"Cách đếm & lượng từ","viDu":"ボールペンを三本買いました。","viDuDoc":"ボールペンをさんぼんかいました。","viDuNghia":"Tôi đã mua ba cây bút bi."},
-    {"chu":"冊","doc":"さつ","nghia":"quyển, cuốn","loai":"mw","cap":"N5","nhom":"Cách đếm & lượng từ","viDu":"この 本を さんにん 给ってください。","viDuNghia":"Hãy chia cho mỗi người 3 cuốn sách này."},
+    {"chu":"冊","doc":"さつ","nghia":"quyển, cuốn","loai":"mw","cap":"N5","nhom":"Cách đếm & lượng từ","viDu":"この本を三冊ください。","viDuDoc":"このほんをさんさつください。","viDuNghia":"Cho tôi ba quyển sách này."},
     {"chu":"台","doc":"だい","nghia":"chiếc (xe, máy móc)","loai":"mw","cap":"N5","nhom":"Cách đếm & lượng từ","viDu":"車を二台持っています。","viDuDoc":"くるまをにだいもっています。","viDuNghia":"Tôi có hai chiếc ô tô."},
     {"chu":"階","doc":"かい","nghia":"tầng, lầu","loai":"mw","cap":"N5","nhom":"Cách đếm & lượng từ","viDu":"私の教室は三階です。","viDuDoc":"わたしのきょうしつはさんがいです。","viDuNghia":"Phòng học của tôi ở tầng ba."},
     {"chu":"ふたり","doc":"ふたり","nghia":"hai người","loai":"num","cap":"N5","capUoc":true,"nhom":"Cách đếm & lượng từ","viDu":"ふたりで旅行しました。","viDuDoc":"ふたりでりょこうしました。","viDuNghia":"Hai chúng tôi đã đi du lịch."},

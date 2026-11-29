@@ -11,7 +11,7 @@
     {"chu":"撮る","doc":"とる","nghia":"chụp ảnh","loai":"v","cap":"N5","nhom":"Sở thích phổ biến","viDu":"すみません、写真を撮ってもらえますか。","viDuDoc":"すみません、しゃしんをとってもらえますか。","viDuNghia":"Xin lỗi, bạn chụp ảnh giúp tôi được không?","anh":"camera"},
     {"chu":"カラオケ","doc":"カラオケ","nghia":"hát karaoke","loai":"n","cap":"N5","capUoc":true,"nhom":"Sở thích phổ biến","viDu":"会社の人とカラオケに行きました。","viDuDoc":"かいしゃのひととカラオケにいきました。","viDuNghia":"Tôi đã đi hát karaoke với đồng nghiệp.","anh":"microphone"},
     {"chu":"ショッピング","doc":"ショッピング","nghia":"mua sắm","loai":"n","cap":"N5","capUoc":true,"nhom":"Sở thích phổ biến","viDu":"日曜日にショッピングに行きます。","viDuDoc":"にちようびにショッピングにいきます。","viDuNghia":"Chủ nhật tôi đi mua sắm.","anh":"shopping-bags"},
-    {"chu":"テレビを見る","doc":"テレビをみる","nghia":"xem ti vi","loai":"phr","cap":"N5","capUoc":true,"nhom":"Sở thích phổ biến","viDu":"天晚上テレビを見ます。","viDuNghia":"Tối nay tôi xem ti vi.","anh":"television"},
+    {"chu":"テレビを見る","doc":"テレビをみる","nghia":"xem ti vi","loai":"phr","cap":"N5","capUoc":true,"nhom":"Sở thích phổ biến","viDu":"毎晩、テレビを見る。","viDuDoc":"まいばん、テレビをみる。","viDuNghia":"Mỗi tối tôi xem ti vi.","anh":"television"},
     {"chu":"映画を見る","doc":"えいがをみる","nghia":"xem phim","loai":"phr","cap":"N3","capUoc":true,"nhom":"Sở thích phổ biến","viDu":"週末に友達と映画を見ます。","viDuDoc":"しゅうまつにともだちとえいがをみます。","viDuNghia":"Cuối tuần tôi xem phim cùng bạn bè.","anh":"cinema"},
     {"chu":"料理する","doc":"りょうりする","nghia":"nấu ăn","loai":"v","cap":"N3","capUoc":true,"nhom":"Sở thích phổ biến","viDu":"周末は自分で料理します。","viDuDoc":"しゅうまつはじぶんでりょうりします。","viDuNghia":"Cuối tuần tôi tự nấu ăn.","anh":"cooking"},
     {"chu":"聴く","doc":"きく","nghia":"nghe chăm chú","loai":"v","cap":"N1","capUoc":true,"nhom":"Sở thích phổ biến","viDu":"ゆっくり音楽を聴きましょう。","viDuDoc":"ゆっくりおんがくをききましょう。","viDuNghia":"Hãy nghe nhạc thật chậm rãi.","anh":"headphone"},
@@ -92,10 +92,10 @@
     {"chu":"苦手","doc":"にがて","nghia":"không giỏi; không thích lắm","loai":"adj","cap":"N4","nhom":"Nói về sở thích"},
     {"chu":"集める","doc":"あつめる","nghia":"sưu tầm","loai":"v","cap":"N4","nhom":"Nói về sở thích","viDu":"切手を、集めるのが趣味です。","viDuDoc":"きってを、あつめるのがしゅみです。","viDuNghia":"Sưu tầm tem là sở thích của tôi."},
     {"chu":"始める","doc":"はじめる","nghia":"bắt đầu","loai":"v","cap":"N5","nhom":"Nói về sở thích","viDu":"最近、ピアノを始めました。","viDuDoc":"さいきん、ピアノをはじめました。","viDuNghia":"gần đây tôi bắt đầu học piano"},
-    {"chu":"続ける","doc":"つづける","nghia":"tiếp tục","loai":"v","cap":"N4","nhom":"Nói về sở thích","viDu":"毎日、运动を続けることが必要です。","viDuNghia":"Việc tiếp tục tập thể dục hàng ngày là cần thiết."},
+    {"chu":"続ける","doc":"つづける","nghia":"tiếp tục","loai":"v","cap":"N4","nhom":"Nói về sở thích","viDu":"毎日、運動を続けることが必要です。","viDuDoc":"まいにち、うんどうをつづけることがひつようです。","viDuNghia":"Việc tiếp tục tập thể dục mỗi ngày là cần thiết."},
     {"chu":"はまる","doc":"はまる","nghia":"mê mẩn; say mê","loai":"v","cap":"N1","nhom":"Nói về sở thích","viDu":"最近、編み物にはまっています。","viDuDoc":"さいきん、あみものにはまっています。","viDuNghia":"gần đây tôi mê đan len"},
     {"chu":"楽しみ","doc":"たのしみ","nghia":"niềm vui; điều mong chờ","loai":"n","cap":"N5","nhom":"Nói về sở thích","viDu":"週末の旅行が楽しみです。","viDuDoc":"しゅうまつのりょこうがたのしみです。","viDuNghia":"Tôi rất mong chờ chuyến du lịch cuối tuần."},
-    {"chu":"余暇","doc":"よか","nghia":"thời gian rảnh","loai":"n","cap":"N1","nhom":"Nói về sở thích","viDu":"余暇を利用して日本語を勉强しています。","viDuNghia":"Tôi đang học tiếng Nhật vào thời gian rảnh rỗi."},
+    {"chu":"余暇","doc":"よか","nghia":"thời gian rảnh","loai":"n","cap":"N1","nhom":"Nói về sở thích","viDu":"余暇を利用して日本語を勉強しています。","viDuDoc":"よかをりようしてにほんごをべんきょうしています。","viDuNghia":"Tôi tận dụng thời gian rảnh để học tiếng Nhật."},
     {"chu":"夢中","doc":"むちゅう","nghia":"say mê","loai":"adj","cap":"N3","nhom":"Nói về sở thích","viDu":"ゲームに夢中になって食事を忘れた。","viDuDoc":"ゲームにむちゅうになってしょくじをわすれた。","viDuNghia":"Tôi say mê chơi game đến mức quên ăn."},
     {"chu":"気分転換","doc":"きぶんてんかん","nghia":"đổi không khí; thư giãn","loai":"n","cap":"N3","capUoc":true,"nhom":"Nói về sở thích"}
   ]}

@@ -1,6 +1,6 @@
 {"ma":"cong-so","nn":"ja","tu":[
     {"chu":"会社","doc":"かいしゃ","nghia":"công ty","loai":"n","cap":"N5","nhom":"Văn phòng","viDu":"会社は 駅の 近くです。","viDuDoc":"かいしゃは えきの ちかくです。","viDuNghia":"Công ty ở gần ga.","anh":"office-building"},
-    {"chu":"事務所","doc":"じむしょ","nghia":"văn phòng","loai":"n","cap":"N4","nhom":"Văn phòng","viDu":"，A社の事務所はあのビルの三階にあります。","viDuNghia":"Văn phòng công ty A nằm ở tầng ba tòa nhà kia.","anh":"office-building"},
+    {"chu":"事務所","doc":"じむしょ","nghia":"văn phòng","loai":"n","cap":"N4","nhom":"Văn phòng","viDu":"A社の事務所はあのビルの三階にあります。","viDuDoc":"エーしゃのじむしょはあのビルのさんがいにあります。","viDuNghia":"Văn phòng của công ty A ở tầng ba của tòa nhà kia.","anh":"office-building"},
     {"chu":"オフィス","doc":"オフィス","nghia":"văn phòng","loai":"n","cap":"N4","nhom":"Văn phòng","viDu":"オフィスにいます。","viDuDoc":"オフィスにいます。","viDuNghia":"Tôi đang ở văn phòng.","anh":"office-building"},
     {"chu":"職場","doc":"しょくば","nghia":"nơi làm việc","loai":"n","cap":"N3","nhom":"Văn phòng","viDu":"職場の人たちはとても親切です。","viDuDoc":"しょくばのひとたちはとてもしんせつです。","viDuNghia":"Những người ở nơi làm việc rất tốt bụng."},
     {"chu":"机","doc":"つくえ","nghia":"bàn làm việc","loai":"n","cap":"N5","nhom":"Văn phòng","viDu":"机を片付けます。","viDuDoc":"つくえをかたづけます。","viDuNghia":"Tôi dọn bàn làm việc.","anh":"ai-tu-ban-lam-viec-0a15"},
@@ -27,7 +27,7 @@
     {"chu":"社長","doc":"しゃちょう","nghia":"giám đốc công ty","loai":"n","cap":"N5","nhom":"Chức vụ & phòng ban","viDu":"社長に相談します。","viDuDoc":"しゃちょうにそうだんします。","viDuNghia":"Tôi hỏi ý kiến giám đốc."},
     {"chu":"部長","doc":"ぶちょう","nghia":"trưởng phòng","loai":"n","cap":"N5","nhom":"Chức vụ & phòng ban","viDu":"部長に報告します。","viDuDoc":"ぶちょうにほうこくします。","viDuNghia":"Tôi báo cáo với trưởng phòng."},
     {"chu":"課長","doc":"かちょう","nghia":"trưởng bộ phận","loai":"n","cap":"N5","nhom":"Chức vụ & phòng ban","viDu":"課長 は 明日 来ます。","viDuDoc":"かちょう は あした きます。","viDuNghia":"Trưởng phòng sẽ đến vào ngày mai."},
-    {"chu":"役職","doc":"やくしょく","nghia":"chức vụ","loai":"n","cap":"N2","nhom":"Chức vụ & phòng ban","viDu":"彼女は управляющего кресло занимает。","viDuNghia":"Cô ấy giữ chức vụ quản lý."},
+    {"chu":"役職","doc":"やくしょく","nghia":"chức vụ","loai":"n","cap":"N2","nhom":"Chức vụ & phòng ban","viDu":"彼女は部長の役職についています。","viDuDoc":"かのじょはぶちょうのやくしょくについています。","viDuNghia":"Cô ấy giữ chức vụ trưởng phòng."},
     {"chu":"担当","doc":"たんとう","nghia":"người phụ trách","loai":"n","cap":"N4","nhom":"Chức vụ & phòng ban","viDu":"私はこのプロジェクトの担当です。","viDuDoc":"わたしはこのプロジェクトのたんとうです。","viDuNghia":"Tôi là người phụ trách dự án này."},
     {"chu":"正社員","doc":"せいしゃいん","nghia":"nhân viên chính thức","loai":"n","cap":"N4","capUoc":true,"nhom":"Chức vụ & phòng ban","viDu":"来年から正社員になる予定です。","viDuDoc":"らいねんからせいしゃいんになるよていです。","viDuNghia":"Từ năm sau tôi dự kiến thành nhân viên chính thức."},
     {"chu":"契約社員","doc":"けいやくしゃいん","nghia":"nhân viên hợp đồng","loai":"n","cap":"N2","capUoc":true,"nhom":"Chức vụ & phòng ban","viDu":"私は契約社員として、この会社で働いています。","viDuDoc":"わたしはけいやくしゃいんとして、このかいしゃではたらいています。","viDuNghia":"Tôi đang làm việc ở công ty này với tư cách nhân viên hợp đồng."},
@@ -39,7 +39,7 @@
     {"chu":"営業","doc":"えいぎょう","nghia":"kinh doanh, bán hàng","loai":"n","cap":"N4","nhom":"Chức vụ & phòng ban","viDu":"四月から営業部に配属されました。","viDuDoc":"しがつからえいぎょうぶにはいぞくされました。","viDuNghia":"Từ tháng Tư tôi được phân về phòng kinh doanh."},
     {"chu":"人事","doc":"じんじ","nghia":"công tác nhân sự","loai":"n","cap":"N3","nhom":"Chức vụ & phòng ban","viDu":"人事の herramient に相談しました。","viDuDoc":"じんじの herramient にそうだんしました。","viDuNghia":"Tôi đã hỏi ý kiến nhân viên phòng nhân sự."},
     {"chu":"会議","doc":"かいぎ","nghia":"cuộc họp","loai":"n","cap":"N5","nhom":"Họp & báo cáo","viDu":"午後三時から会議があります。","viDuDoc":"ごごさんじからかいぎがあります。","viDuNghia":"Từ 3 giờ chiều có cuộc họp."},
-    {"chu":"打合せ","doc":"うちあわせ","nghia":"buổi trao đổi công việc","loai":"n","cap":"N2","nhom":"Họp & báo cáo","viDu":"明日客戶と打合せがあります。","viDuNghia":"Ngày mai có buổi thảo luận với khách hàng."},
+    {"chu":"打合せ","doc":"うちあわせ","nghia":"buổi trao đổi công việc","loai":"n","cap":"N2","nhom":"Họp & báo cáo","viDu":"明日、お客さんと打合せがあります。","viDuDoc":"あした、おきゃくさんとうちあわせがあります。","viDuNghia":"Ngày mai tôi có buổi trao đổi với khách hàng."},
     {"chu":"参加","doc":"さんか","nghia":"tham gia","loai":"v","cap":"N4","nhom":"Họp & báo cáo","viDu":"会議に参加します。","viDuDoc":"かいぎにさんかします。","viDuNghia":"Tôi tham gia cuộc họp."},
     {"chu":"議題","doc":"ぎだい","nghia":"chủ đề cuộc họp","loai":"n","nhom":"Họp & báo cáo","viDu":"今日の議題は来期の予算です。","viDuDoc":"きょうのぎだいはらいきのよさんです。","viDuNghia":"Chủ đề hôm nay là ngân sách kỳ tới."},
     {"chu":"意見","doc":"いけん","nghia":"ý kiến","loai":"n","cap":"N4","nhom":"Họp & báo cáo","viDu":"意見を聞かせてください。","viDuDoc":"いけんをきかせてください。","viDuNghia":"Xin cho tôi biết ý kiến."},
@@ -59,10 +59,10 @@
     {"chu":"交渉","doc":"こうしょう","nghia":"đàm phán","loai":"v","cap":"N2","nhom":"Họp & báo cáo","viDu":"会社と労働条件について交渉中です。","viDuDoc":"かいしゃとろうどうじょうけんについてこうしょうちゅうです。","viDuNghia":"Đang trong quá trình đàm phán với công ty về điều kiện lao động."},
     {"chu":"仕事","doc":"しごと","nghia":"công việc","loai":"n","cap":"N5","nhom":"Công việc hằng ngày","viDu":"父の仕事はエンジニアです。","viDuDoc":"ちちのしごとはエンジニアです。","viDuNghia":"Công việc của bố tôi là kỹ sư."},
     {"chu":"出勤","doc":"しゅっきん","nghia":"đi làm","loai":"v","cap":"N2","nhom":"Công việc hằng ngày","viDu":"毎日 eight時に出勤します。","viDuDoc":"まいにち eightじにしゅっきんします。","viDuNghia":"Mỗi ngày tôi đi làm lúc 8 giờ."},
-    {"chu":"通勤","doc":"つうきん","nghia":"đi lại giữa nhà và chỗ làm","loai":"v","cap":"N4","nhom":"Công việc hằng ngày","viDu":"，每天，通勤時間在一小時左右。","viDuNghia":"Ngày nào cũng mất khoảng một tiếng để đi làm."},
+    {"chu":"通勤","doc":"つうきん","nghia":"đi lại giữa nhà và chỗ làm","loai":"v","cap":"N4","nhom":"Công việc hằng ngày","viDu":"毎日、通勤に一時間ぐらいかかります。","viDuDoc":"まいにち、つうきんにいちじかんぐらいかかります。","viDuNghia":"Mỗi ngày tôi mất khoảng một tiếng để đi làm."},
     {"chu":"勤務","doc":"きんむ","nghia":"làm việc","loai":"v","cap":"N1","nhom":"Công việc hằng ngày","viDu":"父は銀行に勤務しています。","viDuDoc":"ちちはぎんこうにきんむしています。","viDuNghia":"Bố tôi đang làm việc tại ngân hàng."},
     {"chu":"在宅勤務","doc":"ざいたくきんむ","nghia":"làm việc tại nhà","loai":"v","nhom":"Công việc hằng ngày","viDu":"水曜日は在宅勤務です。","viDuDoc":"すいようびはざいたくきんむです。","viDuNghia":"Thứ Tư tôi làm việc ở nhà."},
-    {"chu":"休憩","doc":"きゅうけい","nghia":"nghỉ giải lao","loai":"v","cap":"N4","nhom":"Công việc hằng ngày","viDu":"，午後の作業の前に十分钟休憩を取りましょう。","viDuNghia":"Trước khi làm việc buổi chiều, hãy nghỉ giải lao 10 phút nhỉ."},
+    {"chu":"休憩","doc":"きゅうけい","nghia":"nghỉ giải lao","loai":"v","cap":"N4","nhom":"Công việc hằng ngày","viDu":"午後の作業の前に、少し休憩を取りましょう。","viDuDoc":"ごごのさぎょうのまえに、すこしきゅうけいをとりましょう。","viDuNghia":"Trước khi làm việc buổi chiều, chúng ta nghỉ giải lao một chút nhé."},
     {"chu":"残業","doc":"ざんぎょう","nghia":"làm thêm giờ","loai":"v","cap":"N5","capUoc":true,"nhom":"Công việc hằng ngày","viDu":"今日は残業で遅くなります。","viDuDoc":"きょうはざんぎょうでおそくなります。","viDuNghia":"Hôm nay tôi tăng ca nên sẽ về muộn."},
     {"chu":"遅刻","doc":"ちこく","nghia":"đi làm muộn","loai":"v","cap":"N3","nhom":"Công việc hằng ngày","viDu":"電車が遅れて、遅刻しそうです。","viDuDoc":"でんしゃがおくれて、ちこくしそうです。","viDuNghia":"Tàu chậm nên có lẽ tôi sẽ đến muộn."},
     {"chu":"早退","doc":"そうたい","nghia":"về sớm","loai":"v","nhom":"Công việc hằng ngày","viDu":"体調が悪いので早退させてください。","viDuDoc":"たいちょうがわるいのでそうたいさせてください。","viDuNghia":"Tôi không khoẻ, cho tôi về sớm ạ."},
@@ -94,5 +94,5 @@
     {"chu":"経費","doc":"けいひ","nghia":"chi phí công việc","loai":"n","cap":"N1","nhom":"Lương & chế độ","viDu":"タクシー代は経費で落とせますか。","viDuDoc":"タクシーだいはけいひでおとせますか。","viDuNghia":"Tiền taxi có tính vào chi phí công ty được không?"},
     {"chu":"精算","doc":"せいさん","nghia":"quyết toán chi phí","loai":"v","cap":"N3","nhom":"Lương & chế độ","viDu":"出張費を精算します。","viDuDoc":"しゅっちょうひをせいさんします。","viDuNghia":"Tôi quyết toán chi phí công tác."},
     {"chu":"待遇","doc":"たいぐう","nghia":"chế độ đãi ngộ","loai":"n","cap":"N1","nhom":"Lương & chế độ","viDu":"この会社の待遇ははとても良い。","viDuDoc":"このかいしゃのたいぐうははとてもよい。","viDuNghia":"Đãi ngộ của công ty này rất tốt."},
-    {"chu":"就業規則","doc":"しゅうぎょうきそく","nghia":"nội quy lao động","loai":"n","cap":"N2","capUoc":true,"nhom":"Lương & chế độ","viDu":"<X>就業規則</X>を熟了 Required>する必要がある。","viDuNghia":"Cần phải hiểu rõ nội quy lao động."}
+    {"chu":"就業規則","doc":"しゅうぎょうきそく","nghia":"nội quy lao động","loai":"n","cap":"N2","capUoc":true,"nhom":"Lương & chế độ","viDu":"就業規則をよく読む必要があります。","viDuDoc":"しゅうぎょうきそくをよくよむひつようがあります。","viDuNghia":"Cần đọc kỹ nội quy lao động."}
   ]}

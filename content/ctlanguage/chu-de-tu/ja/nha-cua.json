@@ -75,7 +75,7 @@
     {"chu":"壊れる","doc":"こわれる","nghia":"bị hỏng","loai":"v","cap":"N4","nhom":"Việc nhà","viDu":"この機械は古すぎて、壊れやすいです。","viDuDoc":"このきかいはふるすぎて、こわれやすいです。","viDuNghia":"Máy này quá cũ nên dễ bị hỏng."},
     {"chu":"水漏れ","doc":"みずもれ","nghia":"rò rỉ nước","loai":"n","cap":"N1","capUoc":true,"nhom":"Việc nhà","viDu":"水道から水漏れしています。","viDuDoc":"すいどうからみずもれしています。","viDuNghia":"Nước đang rò rỉ từ đường ống nước.","anh":"droplet"},
     {"chu":"アパート","doc":"アパート","nghia":"căn hộ cho thuê","loai":"n","cap":"N5","nhom":"Thuê nhà & chuyển nhà","viDu":"駅の近くのアパートに住んでいます。","viDuDoc":"えきのちかくのアパートにすんでいます。","viDuNghia":"Tôi sống ở căn hộ gần nhà ga."},
-    {"chu":"マンション","doc":"マンション","nghia":"chung cư","loai":"n","cap":"N2","nhom":"Thuê nhà & chuyển nhà","viDu":"あのマンションは电梯があります。","viDuNghia":"Tòa nhà chung cư kia có thang máy."},
+    {"chu":"マンション","doc":"マンション","nghia":"chung cư","loai":"n","cap":"N2","nhom":"Thuê nhà & chuyển nhà","viDu":"あのマンションにはエレベーターがあります。","viDuDoc":"あのマンションにはエレベーターがあります。","viDuNghia":"Tòa chung cư kia có thang máy."},
     {"chu":"家賃","doc":"やちん","nghia":"tiền thuê nhà","loai":"n","cap":"N3","nhom":"Thuê nhà & chuyển nhà","viDu":"この部屋の家賃は月七万円です。","viDuDoc":"このへやのやちんはつきななまんえんです。","viDuNghia":"Tiền thuê phòng này là 70.000 yên một tháng."},
     {"chu":"大家さん","doc":"おおやさん","nghia":"chủ nhà cho thuê","loai":"n","cap":"N4","capUoc":true,"nhom":"Thuê nhà & chuyển nhà","viDu":"大家さんに家賃を払います。","viDuDoc":"おおやさんにやちんをはらいます。","viDuNghia":"Tôi trả tiền thuê nhà cho chủ nhà."},
     {"chu":"鍵","doc":"かぎ","nghia":"chìa khóa","loai":"n","cap":"N5","nhom":"Thuê nhà & chuyển nhà","viDu":"鍵をかけるのを忘れました。","viDuDoc":"かぎをかけるのをわすれました。","viDuNghia":"Tôi quên khoá cửa.","anh":"key"},

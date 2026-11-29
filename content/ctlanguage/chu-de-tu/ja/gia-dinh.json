@@ -65,7 +65,7 @@
     {"chu":"生まれる","doc":"うまれる","nghia":"chào đời","loai":"v","cap":"N5","nhom":"Cưới hỏi & sinh nở","viDu":"赤ちゃんが生まれた。","viDuDoc":"あかちゃんがうまれた。","viDuNghia":"Em bé chào đời rồi.","anh":"baby"},
     {"chu":"誕生日","doc":"たんじょうび","nghia":"sinh nhật","loai":"n","cap":"N5","nhom":"Cưới hỏi & sinh nở","viDu":"友達の誕生日パーティーに来ました。","viDuDoc":"ともだちのたんじょうびパーティーにきました。","viDuNghia":"Tôi đến dự tiệc sinh nhật của bạn.","anh":"birthday-cake"},
     {"chu":"祝う","doc":"いわう","nghia":"chúc mừng, ăn mừng","loai":"v","cap":"N3","nhom":"Cưới hỏi & sinh nở","viDu":"祖母の九十歳の誕生日を家族で祝った。","viDuDoc":"そぼのきゅうじゅっさいのたんじょうびをかぞくでいわった。","viDuNghia":"Cả nhà sum họp chúc mừng sinh nhật lần thứ 90 của bà.","anh":"party-popper"},
-    {"chu":"幸せ","doc":"しあわせ","nghia":"hạnh phúc","loai":"adj","cap":"N4","nhom":"Cưới hỏi & sinh nở","viDu":"家族在一起生活很幸せです。","viDuNghia":"Sống cùng gia đình thật hạnh phúc.","anh":"smiling-face"},
+    {"chu":"幸せ","doc":"しあわせ","nghia":"hạnh phúc","loai":"adj","cap":"N4","nhom":"Cưới hỏi & sinh nở","viDu":"家族と一緒に暮らして、幸せです。","viDuDoc":"かぞくといっしょにくらして、しあわせです。","viDuNghia":"Sống cùng gia đình, tôi thấy hạnh phúc.","anh":"smiling-face"},
     {"chu":"既婚","doc":"きこん","nghia":"đã kết hôn","loai":"n","cap":"N1","nhom":"Cưới hỏi & sinh nở","viDu":"彼は既婚です。","viDuDoc":"かれはきこんです。","viDuNghia":"Anh ấy đã kết hôn rồi."},
     {"chu":"未婚","doc":"みこん","nghia":"chưa kết hôn","loai":"n","cap":"N1","nhom":"Cưới hỏi & sinh nở","viDu":"彼女は未婚です。","viDuDoc":"かのじょはみこんです。","viDuNghia":"Cô ấy chưa kết hôn."},
     {"chu":"再婚","doc":"さいこん","nghia":"việc tái hôn","loai":"n","cap":"N2","capUoc":true,"nhom":"Cưới hỏi & sinh nở","viDu":"母は再婚しました。","viDuDoc":"はははさいこんしました。","viDuNghia":"Mẹ đã tái hôn."},

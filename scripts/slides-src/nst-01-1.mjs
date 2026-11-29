@@ -510,7 +510,7 @@ $ curl localhost:3000/khong-co
 {"message":"Not Found"}`, { sm: true, hl: [6, 8] })}
 ${two(
   box('Startup log', '<code>Mapped {/notes, GET}</code> prints while <b>reading labels at startup</b> — Nest’s <code>RouterExplorer</code> logs the same.', 'lam'),
-  box('Notice /notes/abc', 'Path params arrive as strings and we have <b>no validation step</b>, so <code>Number("abc")</code> yields <code>null</code>.', ''),
+  box('Notice /notes/abc', 'Path params arrive as strings and we have <b>no validation step</b>, so <code>Number("abc")</code> yields <code>NaN</code> — no note matches, so the response shows <code>"note": null</code>.', ''),
 )}`,
   },
 

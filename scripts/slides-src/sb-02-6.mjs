@@ -477,7 +477,7 @@ while (System.currentTimeMillis() < end) {
       { crit: true, co: 19, hl: [2] },
     )}
     ${two(
-      box('Why ZGC tied G1 at 1 GB', 'On a 1 GB heap with 4 busy CPUs, the remaining ≈ 7 ms delay is <b>OS scheduling</b>, not GC. ZGC pays off on multi-GB heaps (Java 21 JEP 439; Java 23 made generational ZGC the only mode).', 'lam'),
+      box('Why ZGC tied G1 at 1 GB', 'On a 1 GB heap with 4 busy CPUs, the remaining ≈ 7 ms delay is <b>OS scheduling</b>, not GC. ZGC pays off on multi-GB heaps (Java 21 JEP 439; generational ZGC became default in Java 23 (JEP 474) and the only mode in Java 24 (JEP 490)).', 'lam'),
       box('Measure before switching', 'Keep <b>G1</b> unless latency measurements on <i>your</i> service prove GC pauses are the bottleneck; then test ZGC and measure again. Switching GC without data is cargo cult.', 'xanh'),
     )}`,
   },

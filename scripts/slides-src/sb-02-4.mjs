@@ -783,6 +783,6 @@ chm.put(k, n == null ? 1 : n + 1);`, { sm: true })
       <li>Deadlocks: enforce a <b>consistent lock order</b>, use <code class="i">tryLock</code> with timeout, inspect the <b>thread dump</b></li>
       <li>Keep Spring singleton beans <b>stateless</b> and prefer immutable helpers (<code class="i">DateTimeFormatter</code>)</li>
     </ul>
-    ${box('Next &amp; further reading', 'Next: <b>Chapter 3 — Spring core</b> (how Spring creates and wires singleton beans). Go deeper: <b>JLS §17</b> (Threads &amp; Locks) and <b>ConcurrentHashMap</b> Java 21 Javadoc.', 'lam')}`,
+    ${box('Next &amp; further reading', 'Next: <b>Lesson 2.5 — virtual threads</b>, then Chapter 3 — Spring core (how Spring creates and wires singleton beans). Go deeper: <b>JLS §17</b> (Threads &amp; Locks) and <b>ConcurrentHashMap</b> Java 21 Javadoc.', 'lam')}`,
   },
 ]);

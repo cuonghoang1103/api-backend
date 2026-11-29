@@ -123,7 +123,7 @@
     "お仕事",
     "お元気"
    ],
-   "ghiChu": "Thường gắn trước từ thuần Nhật như お茶, お金 để tỏ sự lịch sự; từ gốc Hán thường dùng ご～ như ご家族 (trừ vài ngoại lệ quen thuộc như お電話, お仕事). Không gắn tùy tiện vào mọi danh từ, nhất là từ ngoại lai."
+   "ghiChu": "Thường gắn trước từ thuần Nhật như お茶, お金 để tỏ sự lịch sự; từ gốc Hán thường dùng ご～ như ご家族 (trừ vài ngoại lệ quen thuộc như お電話, お時間). Không gắn tùy tiện vào mọi danh từ, nhất là từ ngoại lai."
   },
   {
    "chu": "大きな",
@@ -542,7 +542,7 @@
     "四時",
     "四つ"
    ],
-   "ghiChu": "Số 4 có hai cách đọc là し và よん; trong tháng (四月 しがつ) bắt buộc đọc し, còn trong giờ (四時 よじ) hay đếm số thông thường hay dùng よん để tránh âm し trùng với 死 (chết)."
+   "ghiChu": "Số 4 có hai cách đọc là し và よん; trong tháng (四月 しがつ) bắt buộc đọc し, giờ thì đọc よ (四時 よじ), còn đếm số thông thường hay dùng よん để tránh âm し trùng với 死 (chết)."
   },
   {
    "chu": "しかし",
@@ -761,7 +761,7 @@
   {
    "chu": "それでは",
    "doc": "それでは",
-   "romaji": "soredeha",
+   "romaji": "soredewa",
    "loai": "conj",
    "nghia": "vậy thì, thế thì",
    "cap": "N5",
@@ -807,7 +807,7 @@
     "古い建物",
     "建物に入る"
    ],
-   "ghiChu": "Chỉ chung mọi tòa nhà, công trình (nhà ở, bảo tàng, văn phòng...), rộng hơn ビル (cao ốc hiện đại). Chú ý đọc âm kun là たてもの, không đọc theo âm Hán Việt."
+   "ghiChu": "Chỉ chung mọi tòa nhà, công trình (nhà ở, bảo tàng, văn phòng...), rộng hơn ビル (cao ốc hiện đại). Chú ý đọc âm kun là たてもの (建 = たて, 物 = もの), không đọc âm On."
   },
   {
    "chu": "誰か",
@@ -896,7 +896,7 @@
   {
    "chu": "では",
    "doc": "では",
-   "romaji": "deha",
+   "romaji": "dewa",
    "loai": "conj",
    "nghia": "vậy thì, thế thì",
    "cap": "N5",
@@ -1027,7 +1027,7 @@
     "りんごやバナナなど",
     "スポーツなど"
    ],
-   "ghiChu": "Thường đi thành cặp với trợ từ や (AやBなど) để nêu vài ví dụ tiêu biểu. Tránh ghép など với と (AとBなど nghe lệch vì と vốn dùng để liệt kê đầy đủ)."
+   "ghiChu": "Thường đi thành cặp với trợ từ や (AやBなど) để nêu vài ví dụ tiêu biểu. AとBなど cũng đúng ngữ pháp, nhưng khi chỉ nêu vài ví dụ tiêu biểu thì AやBなど tự nhiên hơn."
   },
   {
    "chu": "灰皿",
@@ -1248,7 +1248,7 @@
     "夕飯を食べる",
     "夕飯の時間"
    ],
-   "ghiChu": "Đồng nghĩa với 晩ご飯 (ばんごはん) và 夕食 (ゆうしょく), nhưng 夕飯 mang sắc thái thân mật, gia đình hơn 夕食. Chú ý đọc là ゆうはん, không biến âm chữ 飯 thành ばん."
+   "ghiChu": "Đồng nghĩa với 晩ご飯 (ばんごはん) và 夕食 (ゆうしょく), nhưng 夕飯 mang sắc thái thân mật, gia đình hơn 夕食. Chú ý đọc là ゆうはん (飯 = はん); đừng nhầm với 晩 (ばん) trong 晩ご飯."
   },
   {
    "chu": "ゆっくりと",
@@ -1319,21 +1319,21 @@
    "ghiChu": "Vừa chỉ máy thu thanh vừa chỉ chương trình phát thanh. Nghe nội dung cụ thể qua đài thì dùng trợ từ で (ラジオでニュースを聞く), còn nghe đài nói chung dùng を (ラジオを聞く)."
   },
   {
-   "chu": "ラジオカセ",
-   "doc": "ラジオカセ",
-   "romaji": "rajiokase",
+   "chu": "ラジカセ",
+   "doc": "ラジカセ",
+   "romaji": "rajikase",
    "loai": "n",
    "nghia": "máy radio kết hợp băng cát-sét",
    "cap": "N5",
-   "viDu": "部屋に古いラジオカセがあります。",
-   "viDuDoc": "へやにふるいラジオカセがあります。",
+   "viDu": "部屋に古いラジカセがあります。",
+   "viDuDoc": "へやにふるいラジカセがあります。",
    "viDuNghia": "Trong phòng có một chiếc máy radio cát-sét cũ.",
    "cumTu": [
-    "ラジオカセを聞く",
-    "古いラジオカセ",
-    "ラジオカセで録音する"
+    "ラジカセで聞く",
+    "古いラジカセ",
+    "ラジカセで録音する"
    ],
-   "ghiChu": "Là dạng viết tắt của ラジオカセットレコーダー (xuất hiện trong danh sách từ vựng JLPT cũ). Trong giao tiếp thực tế, người Nhật hầu như chỉ dùng dạng ngắn gọn hơn là ラジカセ."
+   "ghiChu": "Là dạng viết tắt của ラジオカセットレコーダー (máy radio cát-sét, có trong danh sách từ vựng JLPT cũ). Đồ dùng kiểu cũ nên ngày nay ít gặp; đừng viết thành ラジオカセ."
   },
   {
    "chu": "りっぱ",
@@ -1367,7 +1367,7 @@
     "零度",
     "零点"
    ],
-   "ghiChu": "Trong đời sống hằng ngày người Nhật thường dùng ゼロ hoặc số 0 hơn là chữ 零; 零 hay xuất hiện trong các từ ghép như 零時 (0 giờ), 零度 (0 độ). Tránh nhầm cách đọc れい với ゼロ khi viết hiragana."
+   "ghiChu": "Trong đời sống hằng ngày người Nhật thường dùng ゼロ hoặc số 0 hơn là chữ 零; 零 hay xuất hiện trong các từ ghép như 零時 (0 giờ), 零度 (0 độ). Chữ 零 đọc là れい; ゼロ là từ ngoại lai cùng nghĩa, nói hằng ngày phổ biến hơn."
   },
   {
    "chu": "レコード",

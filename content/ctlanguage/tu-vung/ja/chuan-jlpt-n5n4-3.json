@@ -276,7 +276,7 @@
     "～以外の",
     "それ以外"
    ],
-   "ghiChu": "Rất hay nhầm với từ đồng âm 意外 (いがい: bất ngờ, ngoài dự đoán). 以外 luôn đặt ngay sau danh từ để loại trừ (N + 以外)."
+   "ghiChu": "Rất hay nhầm với từ đồng âm 意外 (いがい: bất ngờ, ngoài dự đoán). 以外 thường đặt ngay sau danh từ để loại trừ (N + 以外)."
   },
   {
    "chu": "遊び",
@@ -381,7 +381,7 @@
    "ghiChu": "Động từ nhóm 1 (滑ります), đừng nhầm sang nhóm 2 (滑ます). Ngoài nghĩa trượt chân hay trượt tuyết, văn nói còn dùng để chỉ 'thi trượt' (試験に滑る)."
   },
   {
-   "chu": "～(に) よると",
+   "chu": "～によると",
    "doc": "～によると",
    "romaji": "niyoruto",
    "loai": "phr",
@@ -620,7 +620,7 @@
    "ghiChu": "Là tôn kính ngữ, chỉ dùng khi hỏi hoặc nói về sự hiểu biết của người khác (ご存じですか). Khi tự trả lời 'tôi biết', phải dùng 知っています hoặc 存じております."
   },
   {
-   "chu": "下る",
+   "chu": "下がる",
    "doc": "さがる",
    "romaji": "sagaru",
    "loai": "v",
@@ -634,7 +634,7 @@
     "値段が下がる",
     "後ろに下がる"
    ],
-   "ghiChu": "Thực tế hiện đại thường viết kèm が là 下がる (さがる); dạng 下る không có が rất dễ bị đọc nhầm thành くだる (xuôi dòng). Tự động từ nhóm 1, đi với trợ từ が."
+   "ghiChu": "Viết đúng là 下がる (có が); chữ 下る không có が đọc là くだる (đi xuống dốc, xuôi dòng) — từ khác. Tự động từ nhóm 1, đi với trợ từ が; tha động từ tương ứng là 下げる (đi với を)."
   },
   {
    "chu": "～代",
@@ -652,7 +652,7 @@
     "食事代",
     "部屋代"
    ],
-   "ghiChu": "Gắn sau danh từ chỉ dịch vụ, đồ dùng để chỉ chi phí (電気代, タクシー代) hoặc sau số tròn chục để chỉ độ tuổi (二十代); tránh nhầm cách đọc với ～台 (～だい, đếm máy móc, xe cộ)."
+   "ghiChu": "Gắn sau danh từ chỉ dịch vụ, đồ dùng để chỉ chi phí (電気代, タクシー代) hoặc sau số tròn chục để chỉ độ tuổi (二十代); tránh nhầm chữ với ～台 (cũng đọc だい, dùng đếm máy móc, xe cộ)."
   },
   {
    "chu": "様",
@@ -774,21 +774,21 @@
    "ghiChu": "Thường viết bằng hiragana và chủ yếu gặp ở dạng phủ định ～てもかまいません (làm ... cũng không sao), mang sắc thái lịch sự hơn ～てもいいです một chút."
   },
   {
-   "chu": "落す",
+   "chu": "落とす",
    "doc": "おとす",
    "romaji": "otosu",
    "loai": "v",
    "nghia": "làm rơi, đánh rơi; giảm xuống (tốc độ)",
    "cap": "N4",
-   "viDu": "よくかぎを落すので、気をつけています。",
+   "viDu": "よくかぎを落とすので、気をつけています。",
    "viDuDoc": "よくかぎをおとすので、きをつけています。",
    "viDuNghia": "Vì hay làm rơi chìa khóa nên tôi đang rất cẩn thận.",
    "cumTu": [
-    "さいふを落す",
-    "かぎを落す",
-    "スピードを落す"
+    "さいふを落とす",
+    "かぎを落とす",
+    "スピードを落とす"
    ],
-   "ghiChu": "Hiện nay thường viết thêm âm と thành 落とす; là tha động từ đi với を (làm rơi), phân biệt với tự động từ 落ちる (bị rơi, đi với が)."
+   "ghiChu": "Viết chuẩn là 落とす (dạng 落す là cách viết cũ, ít dùng); là tha động từ đi với を (làm rơi), phân biệt với tự động từ 落ちる (bị rơi, đi với が)."
   },
   {
    "chu": "割れる",
@@ -1112,7 +1112,7 @@
     "道が込む",
     "店が込んでいる"
    ],
-   "ghiChu": "Thường viết bằng chữ 混む hoặc hiragana こむ khi nói về đông người, tắc đường; luôn chia ở thể 込んでいる để tả trạng thái đang đông."
+   "ghiChu": "Thường viết bằng chữ 混む hoặc hiragana こむ khi nói về đông người, tắc đường; muốn tả trạng thái đang đông thì dùng thể 込んでいる (thể 込む dùng khi nói chung, vd 週末は道が込む)."
   },
   {
    "chu": "この頃",
@@ -1248,7 +1248,7 @@
     "人が集まる",
     "みんなが集まる"
    ],
-   "ghiChu": "Tự động từ, địa điểm tập trung đi với trợ từ に (駅の前に集まる), tránh dùng nhầm で; khác với tha động từ 集める (thu thập, đi với を)."
+   "ghiChu": "Tự động từ; nơi mọi người tụ về thường đi với trợ từ に (駅の前に集まる); khác với tha động từ 集める (thu thập, đi với を)."
   },
   {
    "chu": "関係",

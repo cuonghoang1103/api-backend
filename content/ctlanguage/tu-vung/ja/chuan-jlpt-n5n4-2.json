@@ -21,7 +21,7 @@
     "中央区",
     "北区"
    ],
-   "ghiChu": "Gắn sau tên địa danh để chỉ quận thuộc các thành phố lớn ở Nhật như Tokyo hay Osaka. Khác với tiếng Việt, không dùng 区 đứng một mình như một danh từ độc lập."
+   "ghiChu": "Gắn sau tên địa danh để chỉ quận thuộc các thành phố lớn ở Nhật như Tokyo hay Osaka. Cũng dùng như danh từ khi nói về quận nơi mình ở (区の図書館: thư viện quận, 区役所: ủy ban quận)."
   },
   {
    "chu": "すっと",
@@ -344,7 +344,7 @@
     "食べ過ぎる",
     "高過ぎる"
    ],
-   "ghiChu": "Ngoài nghĩa thời gian trôi qua (時を過ぎる), từ này rất hay ghép sau động từ hoặc tính từ (thường viết kana すぎる) để diễn tả mức độ quá đà như 食べすぎる (ăn quá nhiều)."
+   "ghiChu": "Ngoài nghĩa thời gian trôi qua (時間が過ぎる), từ này rất hay ghép sau động từ hoặc tính từ (thường viết kana すぎる) để diễn tả mức độ quá đà như 食べすぎる (ăn quá nhiều)."
   },
   {
    "chu": "すると",
@@ -528,7 +528,7 @@
     "人形を作る",
     "人形を飾る"
    ],
-   "ghiChu": "Chú ý âm biến đổi đọc là にんぎょう, không đọc theo âm Hán Việt là にんけい. Từ này chỉ búp bê nói chung, còn thú nhồi bông gọi riêng là ぬいぐるみ."
+   "ghiChu": "Chú ý chữ 形 ở đây đọc là ぎょう (にんぎょう), không đọc けい như trong 形容詞. Từ này chỉ búp bê nói chung, còn thú nhồi bông gọi riêng là ぬいぐるみ."
   },
   {
    "chu": "利用",
@@ -765,7 +765,7 @@
     "匂いがする",
     "花の匂い"
    ],
-   "ghiChu": "Luôn dùng mẫu '匂いがする' (có mùi), tránh dịch theo tiếng Việt thành '匂いがある'. Chữ 匂い thường chỉ mùi dễ chịu hoặc trung tính, còn 臭い (cùng đọc におい) nghiêng về mùi khó chịu."
+   "ghiChu": "Nói 'có mùi' tự nhiên nhất là mẫu '匂いがする' (匂いがある ít dùng hơn, chủ yếu khi tả đặc điểm của vật). Chữ 匂い thường chỉ mùi dễ chịu hoặc trung tính, còn 臭い (cùng đọc におい) nghiêng về mùi khó chịu."
   },
   {
    "chu": "ベル",
@@ -889,7 +889,7 @@
   {
    "chu": "または",
    "doc": "または",
-   "romaji": "mataha",
+   "romaji": "matawa",
    "loai": "conj",
    "nghia": "hoặc, hay là",
    "cap": "N4",
@@ -1051,7 +1051,7 @@
    "viDuNghia": "Con gái của anh Yamada là sinh viên đại học phải không ạ?",
    "cumTu": [
     "社長のお嬢さん",
-    "お嬢さん学校",
+    "お宅のお嬢さん",
     "かわいいお嬢さん"
    ],
    "ghiChu": "Chỉ dùng để gọi con gái của người khác một cách tôn trọng; tuyệt đối không dùng cho con gái của chính mình (phải dùng 娘 - むすめ)."
@@ -1176,7 +1176,7 @@
    "ghiChu": "Là danh từ hình thức (形式名詞), đi sau thể thông thường (N + のはず / Na + なはず) để suy đoán dựa trên cơ sở chắc chắn. Khác với でしょう (phỏng đoán chung chung) và べき (nên làm theo bổn phận)."
   },
   {
-   "chu": "楽む",
+   "chu": "楽しむ",
    "doc": "たのしむ",
    "romaji": "tanoshimu",
    "loai": "v",
@@ -1190,7 +1190,7 @@
     "音楽を楽しむ",
     "食事を楽しむ"
    ],
-   "ghiChu": "Cách viết đúng và thông dụng là 楽しむ (có chữ し ở giữa). Là tha động từ đi với を, khác với tính từ 楽しい (vui vẻ) mô tả cảm xúc."
+   "ghiChu": "Viết đúng là 楽しむ (có し, không viết 楽む). Là tha động từ đi với を, khác với tính từ 楽しい (vui vẻ) mô tả cảm xúc."
   },
   {
    "chu": "ごらんになる",
@@ -1350,7 +1350,7 @@
    "doc": "～ちゃん",
    "romaji": "chan",
    "loai": "part",
-   "nghia": "tiếp tố: gọi thân mật (trẻ em, bạn gái, thú cưng)",
+   "nghia": "tiếp tố: gọi thân mật (trẻ em, bạn nữ thân, thú cưng)",
    "cap": "N4",
    "viDu": "妹のみかちゃんは今年六さいです。",
    "viDuDoc": "いもうとのみかちゃんはことしろくさいです。",
@@ -1360,7 +1360,7 @@
     "おばあちゃん",
     "花子ちゃん"
    ],
-   "ghiChu": "Gắn sau tên trẻ nhỏ, bạn thân (nhất là nữ) hoặc thú cưng để tỏ sự thân mật, dễ thương. Không dùng cho người lớn tuổi hơn hay cấp trên."
+   "ghiChu": "Gắn sau tên trẻ nhỏ, bạn thân (nhất là nữ) hoặc thú cưng để tỏ sự thân mật, dễ thương. Không gắn vào tên người lớn tuổi hơn hay cấp trên (riêng cách gọi trong nhà như おばあちゃん, お兄ちゃん thì dùng bình thường)."
   }
  ]
 }

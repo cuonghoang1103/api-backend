@@ -54,6 +54,8 @@ import s from './hub.module.css';
 const SECTIONS = [
   { key: 'alphabet', label: 'Bảng chữ cái', desc: 'Chữ cái & phát âm', icon: Type, hue: '#6366f1' },
   { key: 'hanzi', label: 'Luyện viết chữ Hán', desc: 'Nét mẫu, tô theo & viết', icon: PenTool, hue: '#e11d48' },
+  // ✍️ 29/11/2026 — chỉ tiếng Trung: 1.200 chữ HSK 1–4 theo nét (dữ liệu tĩnh, khách luyện được).
+  { key: 'viet-chu', label: 'Luyện viết chữ HSK', desc: 'HSK 1–4 · 1.200 chữ theo nét', icon: PenTool, hue: '#dc2626' },
   { key: 'vocab', label: 'Từ vựng', desc: 'Học từ theo chủ đề', icon: BookOpen, hue: '#10b981' },
   { key: 'grammar', label: 'Ngữ pháp', desc: 'Cấu trúc câu', icon: GraduationCap, hue: '#f59e0b' },
   { key: 'listening', label: 'Nghe', desc: 'Luyện nghe & shadowing', icon: Headphones, hue: '#0ea5e9' },
@@ -70,6 +72,8 @@ const SECTIONS = [
 // would promise a page with nothing in it.
 const CJK_ONLY = new Set(['hanzi']);
 const CJK_CODES = new Set(['ja', 'zh']);
+/** Mục chỉ tiếng Trung + số mục cố định (không nằm trong `counts` của CSDL — tránh hiện "Sắp có"). */
+const ZH_ONLY: Record<string, number> = { 'viet-chu': 1200 };
 
 const AI_SECTIONS = new Set(['writing', 'roleplay', 'translate', 'grammar-check']);
 
@@ -208,12 +212,15 @@ export default function LanguageHomePage() {
   }, [code, isAuthenticated]);
 
   const m = useMotion();
-  const counts = useMemo(() => (lang?.counts ?? undefined) as Record<string, number> | undefined, [lang]);
+  const counts = useMemo(
+    () => (lang?.counts ? { ...(lang.counts as Record<string, number>), ...(code === 'zh' ? ZH_ONLY : {}) } : undefined),
+    [lang, code],
+  );
 
   // Hanzi only exists in Japanese and Chinese — showing the tile on English
   // would promise a page with nothing in it.
   const visible = useMemo(
-    () => SECTIONS.filter((sec) => !CJK_ONLY.has(sec.key) || CJK_CODES.has(code)),
+    () => SECTIONS.filter((sec) => (!CJK_ONLY.has(sec.key) || CJK_CODES.has(code)) && (!(sec.key in ZH_ONLY) || code === 'zh')),
     [code],
   );
   const learnSections = useMemo(() => visible.filter((sec) => !AI_SECTIONS.has(sec.key)), [visible]);

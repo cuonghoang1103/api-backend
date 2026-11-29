@@ -87,6 +87,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/language/:code/nhan-xet-tuan', nap: () => import('@/app/language/[code]/nhan-xet-tuan/page') },
   // ⭐ Cầu Hán Việt (29/11/2026) — chữ Hán JA/ZH + âm Hán Việt + từ ghép chung; thẻ chữ Hán Dekiru dẫn vào `?c=`.
   { mau: '/language/:code/han-viet', nap: () => import('@/app/language/[code]/han-viet/page') },
+  // ✍️ Luyện viết chữ Hán tiếng Trung theo nét (29/11/2026) — HSK 1–4, `?cap=&c=` qua kho truy vấn của shim.
+  { mau: '/language/:code/viet-chu', nap: () => import('@/app/language/[code]/viet-chu/page') },
   // Trò chơi học ngoại ngữ (29/11/2026, nguyên mẫu): Gấu Câu Chữ · Gấu Tai Thính.
   { mau: '/language/:code/tro-choi', nap: () => import('@/app/language/[code]/tro-choi/page') },
   { mau: '/language/:code/tro-choi/cau-chu', nap: () => import('@/app/language/[code]/tro-choi/cau-chu/page') },

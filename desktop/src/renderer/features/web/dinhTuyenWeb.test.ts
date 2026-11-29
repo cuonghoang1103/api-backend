@@ -34,6 +34,7 @@ describe('khopTuyenWeb', () => {
     expect(khopTuyenWeb('/roadmap/frontend')?.thamSo).toEqual({ slug: 'frontend' });
     const s = khopTuyenWeb('/language/zh/hanzi');
     expect(s?.tuyen.mau).toBe('/language/:code/hanzi');
+    expect(khopTuyenWeb('/language/zh/viet-chu')?.tuyen.mau).toBe('/language/:code/viet-chu');
     expect(s?.thamSo).toEqual({ code: 'zh' });
   });
 
@@ -358,7 +359,8 @@ describe('khopTuyenWeb', () => {
     // 29/11/2026: +1 trò chơi thứ ba Gấu Đối Đáp (/language/:code/tro-choi/doi-dap).
     // 29/11/2026: +1 ⭐ Cầu Hán Việt (/language/:code/han-viet).
     // 29/11/2026: +1 trang trình diễn linh vật Gấu CT (/language/linh-vat).
-    expect(thay.size).toBe(248);
+    // 29/11/2026: +1 ✍️ Luyện viết chữ Hán tiếng Trung theo nét (/language/:code/viet-chu).
+    expect(thay.size).toBe(249);
   });
 });
 

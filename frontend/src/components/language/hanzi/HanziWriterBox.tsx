@@ -33,8 +33,12 @@ interface Props {
   showGrid?: boolean;
   onQuizComplete?: (r: { mistakes: number }) => void;
   onStrokeWrong?: (strokeNum: number) => void;
+  /** Nét vừa viết ĐÚNG (số nét đã đúng = strokeNum + 1). */
+  onStrokeRight?: (strokeNum: number) => void;
   onReady?: (strokeCount: number) => void;
   onError?: (msg: string) => void;
+  /** Nguồn nét riêng (vd luyện viết HSK: `/ctlanguage/zh-net/chu/:chu`). Vắng ⇒ `/my-language/hanzi-stroke`. */
+  loadData?: (c: string) => Promise<CharacterJson>;
 }
 
 // Data is immutable per character, so a character fetched once should never be
@@ -59,7 +63,7 @@ async function loadChar(c: string, lang: 'ja' | 'zh', onError?: (m: string) => v
 }
 
 export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function HanziWriterBox(
-  { char, lang = 'ja', size = 260, mode, showOutline = true, showGrid = true, onQuizComplete, onStrokeWrong, onReady, onError },
+  { char, lang = 'ja', size = 260, mode, showOutline = true, showGrid = true, onQuizComplete, onStrokeWrong, onStrokeRight, onReady, onError, loadData },
   ref,
 ) {
   const holder = useRef<HTMLDivElement | null>(null);
@@ -69,13 +73,15 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
 
   // Keep callbacks in refs: the writer is built once per char, and rebuilding it
   // whenever a parent re-renders would restart the animation mid-stroke.
-  const cbs = useRef({ onQuizComplete, onStrokeWrong, onReady, onError });
-  cbs.current = { onQuizComplete, onStrokeWrong, onReady, onError };
+  const cbs = useRef({ onQuizComplete, onStrokeWrong, onStrokeRight, onReady, onError, loadData });
+  cbs.current = { onQuizComplete, onStrokeWrong, onStrokeRight, onReady, onError, loadData };
 
   useEffect(() => {
     let alive = true;
     let created: unknown = null;
     setLoading(true);
+    const nap = (c: string, onErr?: (m: string) => void) =>
+      cbs.current.loadData ? cbs.current.loadData(c) : loadChar(c, lang, onErr);
 
     (async () => {
       try {
@@ -101,7 +107,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
           // Beginners' strokes are rough; the library's default is unforgiving
           // enough that a correct stroke often reads as wrong.
           leniency: 1.35,
-          charDataLoader: (c: string) => loadChar(c, lang, cbs.current.onError),
+          charDataLoader: (c: string) => nap(c, cbs.current.onError),
         });
         if (!alive) return;
         created = w;
@@ -109,7 +115,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
 
         // strokeCount only exists once the data has actually landed.
         try {
-          const data = await loadChar(char, lang);
+          const data = await nap(char);
           if (alive && data) cbs.current.onReady?.(data.strokes.length);
         } catch {
           /* the writer itself still works; only the stroke count is unknown */
@@ -145,6 +151,9 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
       onMistake: (s: { strokeNum: number }) => {
         mistakes++;
         cbs.current.onStrokeWrong?.(s.strokeNum);
+      },
+      onCorrectStroke: (s: { strokeNum: number }) => {
+        cbs.current.onStrokeRight?.(s.strokeNum);
       },
       onComplete: (r: { totalMistakes: number }) => {
         cbs.current.onQuizComplete?.({ mistakes: r?.totalMistakes ?? mistakes });

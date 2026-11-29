@@ -1050,6 +1050,7 @@ for route in \
     ctlanguage/vong-quay \
     ctlanguage/nhan-xet-tuan \
     ctlanguage/han-viet \
+    ctlanguage/zh-net \
     xuong-3d/bo-phan \
     gifs \
     toc-do-mang/ping \

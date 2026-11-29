@@ -42,7 +42,7 @@ Trang không vẽ được trong app, như server component async của `/langua
 | Luyện câu Dekiru (JA) | ✅ (khối `luyenCau` trong sách) | ✅ | ✅ | `dekiru/bai/luyenCau*.ts` → `ja.json` → cùng API | Web: tiến độ CHỈ ở localStorage (`dekiru-luyencau-v1`) — việc còn lại |
 | Kho đề IELTS Nói + Viết (29/11) | ✅ `/ielts/kho-de` | ⚠️ tuyến có, cần phát hành bản mới | ❌ chưa có màn (API sẵn — mục 3.4) | JSON `content/ctlanguage/kho-ielts/{noi,viet}/` (Gemini soạn → máy kiểm → Claude soát) → `GET /ctlanguage/thi/kho-ielts/*` | Thẻ Nói = kịch bản giám khảo `ielts-noi-kho-NNN` (cấp `IELTS-NOI-KHO`, không vào `/noi/danh-muc`) |
 | Thi máy IELTS L/R/W/S | ✅ 13 bộ | ✅ (+ tuyến `thi-may/noi` từ 29/11) | ✅ **13 bộ** (từ 29/11) | `thi-may/de/*.ts` + `BO_DE` → `content/ctlanguage/de-thi*/ielts-*` (**tự sinh lúc dựng ảnh**) | Lịch sử thi vẫn ở hai sổ (`/ielts/thi-may/luot` ↔ `/ctlanguage/thi/lich-su`) |
-| Thi HSK / HSKK / JLPT | ❌ | ❌ | ✅ | `content/ctlanguage/de-thi/{hsk,jlpt}*` | |
+| Thi HSK / HSKK / JLPT | ❌ | ❌ | ✅ | `content/ctlanguage/de-thi/{hsk,jlpt}*` | 29/11: thêm cấp HSK5 (`SO_CAU_CHUAN` đã có HSK6 · HSK7-9 · HSKK-TRUNG, cấp chỉ vào `CAP_THEO_NN` khi có đề). Câu có tranh có thể mang `anhTen` + `anhPrompt` (CHƯA vẽ — app bỏ qua; chỉ khi ảnh đã lên R2 mới thêm trường URL, khuôn sẽ khai riêng) |
 | Chuỗi ngày học | ✅ chuỗi CHUNG | ✅ chuỗi CHUNG | ⚠️ chưa đọc chuỗi chung | `GET /ctlanguage/chuoi` (mục 3.1) | Đợt này |
 | Học từ vựng · podcast · sổ chuyên ngành · phát âm | ✅ | ✅ | ✅ | `/ctlanguage/tu-vung|podcast|so-chuyen-nganh|phat-am` | |
 | Sổ từ + thẻ SM-2 + ngày học | ✅ | ✅ | ✅ | `/ctlanguage/so-tu` | SM-2 + giới hạn 200 free cài hai lần (TS ↔ Swift) |
@@ -51,6 +51,7 @@ Trang không vẽ được trong app, như server component async của `/langua
 | Từ điển đầy đủ, dịch AI, ngữ pháp CTL, cộng đồng, khám phá, bài AI, vòng quay, học qua video, chữ nền pinyin/IPA | ⚠️/❌ | ⚠️/❌ | ✅ | `/ctlanguage/*` | Web chỉ tra nhanh |
 | Trò chơi (Câu Chữ · Tai Thính · Đối Đáp) + sổ nhớ Leitner | ✅ `/language/<nn>/tro-choi` (ja · zh · en, có menu) | ✅ tuyến (29/11, cần phát hành bản mới) | ⚠️ 5 trò cũ + Tai Thính; chưa sổ nhớ server, chưa Đối Đáp | `/ctlanguage/tro-choi` (mục 3.5) | iOS dựng Đối Đáp + nối sổ nhớ |
 | ⭐ Cầu Hán Việt (JA/ZH, 29/11) | ✅ `/language/{ja,zh}/han-viet` + nút trên thẻ chữ Hán Dekiru | ⚠️ tuyến có, cần phát hành bản mới | ❌ chưa có màn (API sẵn — mục 3.6) | `content/ctlanguage/han-viet/` (Unihan + soạn tay, `scripts/ctlanguage-han-viet.mts`) → `GET /ctlanguage/han-viet` | Dữ liệu tĩnh, công khai, không CSDL |
+| ✍️ Luyện viết chữ Hán tiếng Trung (ZH, 29/11) | ✅ `/language/zh/viet-chu` (HSK 1–4, 1.200 chữ) | ⚠️ tuyến có, cần phát hành bản mới | ❌ chưa có màn (API sẵn — mục 3.7, iPad + Pencil) | `content/ctlanguage/zh-net/` (Make Me a Hanzi, APL, `scripts/zh-net-tach.mjs`) → `GET /ctlanguage/zh-net` | Dữ liệu tĩnh, công khai; tiến độ web CHỈ ở localStorage |
 | Nhận xét tuần CuongMini · Sổ lỗi IELTS · Sách gốc Dekiru · Tài liệu riêng IELTS | ✅ | ✅ | ❌ | `/ctlanguage/nhan-xet-tuan`, `/ielts/so-loi`… | |
 | Trang kỹ năng cũ (vocab, grammar, roleplay, reading…) | ✅ | ✅ | ❌ | `/my-language/*` (hệ cũ) | Trùng `/ctlanguage/*`, cần quyết bỏ hay gộp |
 | Trang chủ app `/language/app/**` | ✅ | ↗ mở trình duyệt | — | Server component | |
@@ -322,6 +323,62 @@ Nguồn và giấy phép: `content/ctlanguage/han-viet/NGUON.md`.
 - `npx tsx scripts/ctlanguage-han-viet.mts --kiem`
 - `npx tsx --test src/services/ctlanguage/hanViet.test.ts src/routes/ctlanguage.hanViet.routes.test.ts`
 
+### 3.7 ✍️ Luyện viết chữ Hán tiếng Trung — `GET /api/v1/ctlanguage/zh-net` (29/11/2026, công khai, không cần JWT)
+
+Luyện viết **theo nét** 1.200 chữ giản thể HSK 3.0 cấp 1–4: xem thứ tự nét (hoạt hình) → tô theo nét mờ (chấm từng
+nét) → viết từ trí nhớ. Dữ liệu nét tĩnh trong repo (`content/ctlanguage/zh-net/hsk-{1..4}.json`), nguồn + giấy phép
+ở `content/ctlanguage/zh-net/NGUON.md`: **Make Me a Hanzi / hanzi-writer-data — Arphic Public License**. Pinyin, âm
+Hán Việt, nghĩa ghép lúc chạy từ Cầu Hán Việt (mục 3.6). Giới hạn 300 lần/phút/IP. Dịch vụ: `src/services/ctlanguage/zhNet.ts`.
+
+| Tuyến | Cache | Trả về |
+|---|---|---|
+| `GET /ctlanguage/zh-net` | 1 giờ | `data: { dinhDang: "hanzi-writer", heToaDo: { canh: 1024, yHuongLen: true, bienDoi }, cap: [{ cap: "1", soChu: 300 }, …], ghiCong }` |
+| `GET /ctlanguage/zh-net/cap/:cap` (`1`–`4`, nhận cả `hsk2`) | 1 giờ | `data: { cap, chu: [{ c, soNet, py: [], hv: [], nghia, en }], ghiCong }` đúng thứ tự HSK · 400 `CTL_ZH_NET_CAP` |
+| `GET /ctlanguage/zh-net/cap/:cap/net` | 1 ngày | **không bọc** `success/data`: nguyên tệp `{ _banQuyen, cap, soChu, thieu: [], chu: { "<chữ>": NetChu } }` (0,6–0,8 MB, gzip ≈ ¼) — app tải MỘT lần mỗi cấp, luyện ngoại tuyến |
+| `GET /ctlanguage/zh-net/chu/:chu` (đúng 1 chữ, URL-encode) | 1 ngày | **không bọc**: `NetChu & { cap }` — đúng `CharacterJson` của hanzi-writer · 400 `CTL_ZH_NET_CHU` · 404 (ngoài HSK 1–4 ⇒ lùi `GET /my-language/hanzi-stroke/:chu?lang=zh`, đủ 9.500 chữ, cùng khuôn) |
+
+**NetChu (một chữ)**
+
+```
+{ strokes: ["M 350 571 Q 380 593 … Z", …]   // đường BAO từng nét (đa giác kín, tô fill), ĐÚNG thứ tự viết
+  medians: [[[x,y], [x,y], …], …]            // đường TIM từng nét, điểm đầu = chỗ đặt bút, theo chiều viết
+  radStrokes: [0, 1]                         // chỉ số nét thuộc bộ thủ (tô màu riêng — móc trí nhớ); có thể []
+  cap: "1" }                                 // chỉ ở /chu/:chu
+```
+
+- Hệ toạ độ **1024 × 1024, trục y HƯỚNG LÊN**: vẽ cần `scale(1,-1) translate(0,-900)`, tức `y_màn = 900 − y`
+  (SwiftUI/CoreGraphics: `CGAffineTransform(a:1,b:0,c:0,d:-1,tx:0,ty:900)` rồi co về cạnh ô).
+- `strokes.length === medians.length` luôn đúng (script `--kiem` + test chặn).
+
+**Đặc tả màn iOS (iPad + Apple Pencil)** — bám web `frontend/src/app/language/[code]/viet-chu/page.tsx`, dùng chung
+logic với hanzi-writer (`HanziWriterBox`):
+
+- **Lưới chọn chữ**: thanh HSK 1–4 + ô tìm (chữ · pinyin không dấu · âm HV · nghĩa). Ô chữ hiện chữ + `py[0] · hv[0]`;
+  xanh ✓ = đã nhớ, cam = đã viết. Mở chữ: thẻ trái ô viết (cạnh 320–420 pt trên iPad), phải pinyin + 🔊 (TTS `zh-CN`),
+  âm Hán Việt IN HOA, nghĩa (`nghia` ?? `en`), số nét, ≤ 4 từ ghép (`GET /ctlanguage/han-viet/:chu`, lọc `zh` chứa chữ).
+- **Chặng 1 · Xem nét**: lần lượt từng nét — vẽ `medians[i]` thành nét dày (~ 128 đơn vị) có `strokeEnd` chạy 0 → 1
+  (~ 0,6–1 s/nét, nghỉ 180 ms), CẮT (clip) bởi `strokes[i]` ⇒ ra đúng hình nét bút lông. Nét bộ thủ màu riêng.
+- **Chặng 2 · Tô theo**: hiện cả chữ mờ (outline). Người viết một nét ⇒ **chấm ngay** nét đang chờ `i`:
+  lấy mẫu lại nét người viết và `medians[i]` thành N điểm cách đều (web dùng hanzi-writer `leniency: 1.35`; tự cài thì
+  N = 10, chuẩn hoá về khung 1024), so (a) khoảng cách trung bình điểm-điểm, (b) điểm đầu / điểm cuối (đúng CHIỀU
+  viết), (c) độ dài tương đối. Đạt ⇒ tô đặc `strokes[i]`, sang nét `i+1`; không đạt ⇒ nháy đỏ, đếm 1 lần sai; sai 3
+  lần cùng nét ⇒ chớp gợi ý nét đúng (`showHintAfterMisses: 3`). Nét đúng hình nhưng SAI THỨ TỰ = sai (đúng thứ tự là
+  điều cần học). Hiện "Nét đúng k/n · nét sai m".
+- **Chặng 3 · Nhớ & viết**: như chặng 2 nhưng KHÔNG có chữ mờ. Xong chữ với ≤ 1 lần sai ⇒ đánh dấu **đã nhớ**.
+- **Pencil**: chỉ nhận `UITouch.type == .pencil` khi người dùng bật "Chỉ dùng bút" (mặc định nhận cả ngón tay); lấy
+  `coalescedTouches` cho nét mịn; tắt cuộn trong ô viết; độ dày nét mực theo `force` (không ảnh hưởng chấm).
+- **Ngoại tuyến**: tải `/cap/:cap/net` một lần (ETag/`max-age` 1 ngày), lưu đĩa; lưới đọc `/cap/:cap` (nhẹ).
+- **Ghi công bắt buộc (APL)**: ở cuối màn hoặc trang Giới thiệu — "Nét chữ: Make Me a Hanzi (hanzi-writer-data) —
+  © Arphic Technology 1999, Arphic Public License." (trường `ghiCong`).
+- **Tiến độ**: web hiện lưu localStorage `ctl:zh-viet-chu:v1` = `{ "<chữ>": { nho, sai, lan } }` (luật ở
+  `frontend/src/lib/ctlanguage/zhNetTienDo.ts`). CHƯA có tuyến đồng bộ máy chủ — xem mục 5.
+- Liên kết sâu web: `/language/zh/viet-chu?cap=2&c=爱`.
+
+**Kiểm**
+
+- `node scripts/zh-net-tach.mjs --kiem` (từng chữ khớp gói nguồn, giấy phép nguyên văn)
+- `npx tsx --test src/routes/ctlanguage.zhNet.routes.test.ts frontend/src/lib/ctlanguage/zhNetTienDo.test.ts`
+
 ## 4. Nguồn dữ liệu tự sinh (không còn chạy tay)
 
 | Dữ liệu app | Sinh từ | Lệnh | Khi nào chạy |
@@ -339,6 +396,8 @@ Nguồn và giấy phép: `content/ctlanguage/han-viet/NGUON.md`.
 
 ## 5. Việc còn lại (chưa làm ở đợt 29/11)
 
+- Luyện viết chữ HSK (mục 3.7): màn iOS iPad/Pencil; tuyến đồng bộ tiến độ (`nho/sai/lan`) lên máy chủ + đưa chữ
+  hay sai vào ôn tập; mở rộng HSK 5–9 (chạy lại `scripts/zh-net-tach.mjs` với thêm cấp); desktop phát hành bản có tuyến `viet-chu`.
 - iOS: làm theo mục 3.1–3.3 (phiên iOS).
 - Web: Luyện câu Dekiru (`components/sach-hoc/nhat/LuyenCau.tsx`) vẫn chỉ lưu localStorage. Cần chuyển sang
   `dekirucau1` theo khuôn mục 3.2. Khó ở chỗ kho hiện khoá theo NỘI DUNG câu (`khoaCau`), cần đổi sang mã `ja-bN-<băm>`.

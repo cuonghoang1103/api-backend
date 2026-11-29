@@ -38,6 +38,7 @@ import type { LanguageOverview } from '@/types/language';
 import type { PracticeStateDto } from '@/lib/language-api';
 import { EmptyState, useLangUser } from '@/components/language/primitives';
 import { useMotion, useCountUp } from '@/lib/motion';
+import { GauMua, skinTheoNgonNgu } from '@/components/linh-vat';
 import s from './hub.module.css';
 
 /**
@@ -224,7 +225,7 @@ export default function LanguageHomePage() {
     return (
       <div className={s.root}>
         <div className={s.notFound}>
-          <EmptyState emoji="🔎" title="Không tìm thấy ngôn ngữ" hint="Ngôn ngữ này chưa tồn tại hoặc đã bị ẩn." />
+          <EmptyState title="Không tìm thấy ngôn ngữ" hint="Ngôn ngữ này chưa tồn tại hoặc đã bị ẩn." />
           <div className="mt-6">
             <Link href="/language" className={s.notFoundLink}>
               ← Về danh sách ngôn ngữ
@@ -272,10 +273,22 @@ export default function LanguageHomePage() {
       <motion.div variants={m.pageEnter} initial="hidden" animate="show" className={s.wrap}>
         {/* ── Đầu trang: tiến độ của mình trước, rồi mới đến việc phải làm. ── */}
         <motion.header variants={m.childEnter} className={s.head}>
-          <div className="min-w-0">
-            <p className={s.eyebrow}>{name} · Khoá của bạn</p>
-            <h1 className={s.h1}>{heading}</h1>
-            <p className={s.lede}>{lede}</p>
+          <div className={s.chao}>
+            {/* Gấu CT vẫy chào: skin theo ngôn ngữ (ja yukata · zh lễ hội · en đồng phục), phụ kiện + hạt rơi theo mùa hiện tại. */}
+            <div className={s.chaoGau}>
+              <GauMua
+                bieuCam={st && st.streak > 0 ? 'cuoi' : 'vui'}
+                dang="vayChao"
+                skin={skinTheoNgonNgu(code)}
+                kichThuoc={148}
+                nhan={`Gấu CT chào bạn tới khoá ${name}`}
+              />
+            </div>
+            <div className="min-w-0">
+              <p className={s.eyebrow}>{name} · Khoá của bạn</p>
+              <h1 className={s.h1}>{heading}</h1>
+              <p className={s.lede}>{lede}</p>
+            </div>
           </div>
           {isAuthenticated && st && (
             <div className={s.stats}>

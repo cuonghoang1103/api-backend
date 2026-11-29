@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { play, setDefaultVoice, stopAudio } from '@/components/sach-hoc/audio';
 import type { Voice } from '@/components/sach-hoc/types';
 import { useLangUser } from '@/components/language/primitives';
+import { HuyHieuGau, TaiGau, XeMayChayNgang, skinTheoNgonNgu } from '@/components/linh-vat';
 import Gau from './Gau';
 import {
   TEN_HOP, TEN_NN, TEN_PHU, anhTu, congXu, danhDauHomNay, demSoNho, docKyLuc, docLuaChon, docSoNho, dongBoSoNho, ghiKyLuc,
@@ -96,7 +97,7 @@ export function ChuaCoNgonNgu({ code }: { code: string }) {
     <div className={s.root}>
       <div className={s.wrap}>
         <div className={s.the} style={{ textAlign: 'center', padding: 40, marginTop: 40 }}>
-          <Gau size={96} />
+          <Gau tamTrang="cho" size={110} />
           <h2 className={s.h2}>Trò chơi có cho tiếng Nhật, tiếng Trung và tiếng Anh</h2>
           <p className={s.mo}>Mục đang mở: <b>{code}</b>.</p>
           <div className={s.hangNut} style={{ justifyContent: 'center' }}>
@@ -181,7 +182,7 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
         <section className={s.the}>
           <h3 className={s.h3}>1 · Chọn bộ {game.donVi} <span className={s.mo}>(chạm để bật/tắt)</span></h3>
           {loi && <p className={s.canhBao}>{loi}</p>}
-          {!bo && <p className={s.mo}>Đang nạp bộ {game.donVi}…</p>}
+          {!bo && !loi && <TaiGau chu={`Đang nạp bộ ${game.donVi}…`} co={140} />}
           {nhom.map(({ n, ds }) => (
             <div key={n} className={s.nhomBo}>
               <div className={s.nhomBoTen}>{TEN_NHOM_BO[n]}</div>
@@ -284,6 +285,7 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
   const [tt, setTt] = useState<{ kyLucMoi: boolean; xu: number; tongXu: number; chuoi: number } | null>(null);
   const [gui, setGui] = useState<KqGuiDiem | null | 'dang' | 'khach'>('dang');
   const [bang, setBang] = useState<DongXepHang[] | null>(null);
+  const [xeChay, setXeChay] = useState(false);
 
   useEffect(() => {
     const xu = xuCuaVan(kq);
@@ -306,18 +308,29 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
   const tong = kq.dung + kq.sai;
   const tiLe = tong ? Math.round((kq.dung / tong) * 100) : 0;
   const sao = tiLe >= 90 && kq.dung >= 8 ? 3 : tiLe >= 70 && kq.dung >= 5 ? 2 : kq.dung >= 1 ? 1 : 0;
+  const tuyetDoi = kq.sai === 0 && kq.dung >= 8;
+  const chuoi7 = (tt?.chuoi ?? 0) >= 7;
+  // Kỷ lục mới ⇒ gấu phóng xe máy ngang màn hình một lượt.
+  useEffect(() => { if (tt?.kyLucMoi && kq.diem > 0) setXeChay(true); }, [tt?.kyLucMoi, kq.diem]);
   const saiGon = kq.tuSai.filter((m, i, a) => a.findIndex((x) => x.k === m.k) === i);
   const cauSai = (kq.cauSai ?? []).filter((m, i, a) => a.findIndex((x) => x.k === m.k) === i);
 
   return (
     <div className={s.ket} style={{ ['--c1' as string]: game.mau[0], ['--c2' as string]: game.mau[1] }}>
+      {xeChay && <XeMayChayNgang onXong={() => setXeChay(false)} />}
       <div className={s.ketDau}>
-        <Gau tamTrang={sao >= 2 ? 'vui' : sao === 1 ? 'cho' : 'buon'} size={110} />
+        <Gau tamTrang={sao >= 3 ? 'thang' : sao === 2 ? 'vui' : sao === 1 ? 'cho' : 'buon'} size={128} skin={skinTheoNgonNgu(kq.nn)} nhan={sao >= 2 ? 'Gấu CT ăn mừng' : sao === 1 ? 'Gấu CT' : 'Gấu CT hơi buồn'} />
         <div>
           <div className={s.kicker}>{kq.ly ?? 'Xong ván'} · {game.ten}</div>
           <div className={s.ketDiem}>{kq.diem}<small> điểm</small></div>
           <div className={s.sao} aria-label={`${sao} trên 3 sao`}>{[1, 2, 3].map((i) => <span key={i} className={i <= sao ? s.saoBat : ''} style={{ animationDelay: `${i * 0.18}s` }}>★</span>)}</div>
           {tt?.kyLucMoi && kq.diem > 0 && <div className={s.kyLucMoi}>🏆 Kỷ lục mới!</div>}
+          {(tuyetDoi || chuoi7) && (
+            <div className={s.ketHuyHieu}>
+              {tuyetDoi && <span title="Không sai câu nào"><HuyHieuGau loai="diemTuyetDoi" kichThuoc={72} /></span>}
+              {chuoi7 && <span title={`${tt?.chuoi} ngày liên tiếp`}><HuyHieuGau loai="chuoi7" kichThuoc={72} /></span>}
+            </div>
+          )}
         </div>
       </div>
       <div className={s.ketSo}>

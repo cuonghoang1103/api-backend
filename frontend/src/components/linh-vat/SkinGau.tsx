@@ -8,18 +8,29 @@
  *
  * Thêm skin mới: thêm mã vào `SKIN_GAU` (hinhGau.ts) rồi thêm nhánh ở ba hàm dưới + `mauTayAo`.
  */
-import { HINH, elip, vien, type SkinGau } from './hinhGau';
+import { HINH, elip, sao, vien, type SkinGau } from './hinhGau';
 
 const YUKATA = { nen: '#3F4FA0', bong: '#2F3C80', hoa: '#93A4EE', co: '#F6F0E1', obi: '#E0563F', obiBong: '#BF4230' };
 const LE_HOI = { nen: '#D9372C', bong: '#B32820', vang: '#F6C445', vangBong: '#D9A326' };
 const HOC_SINH = { nen: '#2C3E73', bong: '#1F2D57', ve: '#3D5396', somi: '#F8FAFC', caVat: '#D9372C', vang: '#F6C445' };
 const TOT_NGHIEP = { nen: '#2A3553', bong: '#1B2440', vang: '#F6C445' };
 
+/** Skin "áo trơn": thân một màu + tay áo có cổ tay — chi tiết riêng vẽ thêm trong `AoThan`. */
+const AO_TRON: Partial<Record<SkinGau, { nen: string; bong: string; coTay: string; ten: string }>> = {
+  totNghiep: { nen: TOT_NGHIEP.nen, bong: TOT_NGHIEP.bong, coTay: TOT_NGHIEP.vang, ten: 'totnghiep' },
+  aoLen: { nen: '#E8743B', bong: '#C95A28', coTay: '#F6C99A', ten: 'aolen' },
+  phiHanhGia: { nen: '#F4F6FA', bong: '#D3D9E5', coTay: '#F0676B', ten: 'phihanhgia' },
+  phuThuy: { nen: '#6B46C1', bong: '#54349E', coTay: '#F6C445', ten: 'phuthuy' },
+  sieuAnhHung: { nen: '#E0483E', bong: '#BC362E', coTay: '#FFD84D', ten: 'sieuanhhung' },
+};
+
 /** Màu tay áo — tay phụ vẽ đè phía trước (chống cằm, khoanh tay) dùng để khớp với áo. `null` = tay trần. */
 export function mauTayAo(skin: SkinGau): { nen: string; bong: string } | null {
   if (skin === 'yukata') return { nen: YUKATA.nen, bong: YUKATA.bong };
   if (skin === 'leHoi') return { nen: LE_HOI.nen, bong: LE_HOI.bong };
   if (skin === 'hocSinh') return { nen: HOC_SINH.nen, bong: HOC_SINH.bong };
+  const tron = AO_TRON[skin];
+  if (tron) return { nen: tron.nen, bong: tron.bong };
   return null;
 }
 
@@ -87,6 +98,56 @@ export function AoThan({ skin, clip }: { skin: SkinGau; clip: string }) {
       </g>
     );
   }
+  const tron = AO_TRON[skin];
+  if (tron) {
+    return (
+      <g clipPath={`url(#${clip})`} data-lop={`skin-${tron.ten}-than`}>
+        <path d={HINH.than} fill={tron.bong} />
+        <g transform="translate(-4 -7)">
+          <path d={HINH.than} fill={tron.nen} />
+        </g>
+        {skin === 'totNghiep' && (
+          <>
+            <path d="M172 240H228L200 296Z" fill="#F8FAFC" />
+            <path d="M164 242L178 240L204 296L196 306Z" fill={TOT_NGHIEP.vang} />
+            <path d="M236 242L222 240L196 296L204 306Z" fill={TOT_NGHIEP.vang} />
+          </>
+        )}
+        {skin === 'aoLen' && (
+          <>
+            <path d="M110 340H290V362H110Z" fill={tron.coTay} />
+            <path d="M132 340v22M154 340v22M176 340v22M198 340v22M220 340v22M242 340v22M264 340v22" fill="none" stroke="#E2AC74" strokeWidth={3} />
+            <path d="M150 276l12 10l12-10M188 276l12 10l12-10M226 276l12 10l12-10M169 306l12 10l12-10M207 306l12 10l12-10" fill="none" stroke="#F6A46E" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+          </>
+        )}
+        {skin === 'phiHanhGia' && (
+          <>
+            <path d={vien(166, 268, 68, 46, 10)} fill="#D3D9E5" />
+            <path d={elip(182, 284, 6)} fill="#F0676B" />
+            <path d={elip(200, 284, 6)} fill="#FFD84D" />
+            <path d={elip(218, 284, 6)} fill="#4FB6E3" />
+            <path d={vien(176, 298, 48, 7, 3.5)} fill="#8FA3C8" />
+            <path d="M110 336H290V346H110Z" fill="#F0676B" />
+          </>
+        )}
+        {skin === 'phuThuy' && (
+          <>
+            <path d={sao(160, 300, 10, 4.4)} fill="#FFD84D" />
+            <path d={sao(240, 286, 7, 3.2)} fill="#FFD84D" />
+            <path d={sao(214, 330, 8, 3.6)} fill="#FFD84D" />
+            <path d="M110 348H290V362H110Z" fill={tron.coTay} />
+          </>
+        )}
+        {skin === 'sieuAnhHung' && (
+          <>
+            <path d={elip(200, 292, 30)} fill="#FFD84D" />
+            <path d={sao(200, 292, 20, 9)} fill="#E0483E" />
+            <path d="M110 330H290V344H110Z" fill="#FFD84D" />
+          </>
+        )}
+      </g>
+    );
+  }
   return null;
 }
 
@@ -113,6 +174,17 @@ export function TayAo({ skin, ben, clip }: { skin: SkinGau; ben: 'T' | 'P'; clip
       </g>
     );
   }
+  const tron = AO_TRON[skin];
+  if (tron) {
+    return (
+      <g clipPath={`url(#${clip})`} data-lop={`skin-${tron.ten}-tay-${ben}`}>
+        <g transform={lat}>
+          <path d="M104 206H160V284H104Z" fill={tron.nen} />
+          <path d="M104 275H160V284H104Z" fill={tron.coTay} />
+        </g>
+      </g>
+    );
+  }
   return null;
 }
 
@@ -135,6 +207,25 @@ export function MuDau({ skin }: { skin: SkinGau }) {
         <path d="M158 62Q160 30 200 30Q240 30 242 62Q200 50 158 62Z" fill={LE_HOI.nen} />
         <path d="M158 62Q200 50 242 62L241 54Q200 42 159 54Z" fill={LE_HOI.vang} />
         <path d={elip(200, 28, 7)} fill={LE_HOI.vang} />
+      </g>
+    );
+  }
+  return null;
+}
+
+/** Mảnh SAU LƯNG (áo choàng) — vẽ trước cả hai tay, trong cụm thân trên. */
+export function SauLung({ skin, id }: { skin: SkinGau; id: string }) {
+  if (skin === 'sieuAnhHung') {
+    const d = 'M152 224Q84 296 70 376Q136 396 200 382Q264 396 330 376Q316 296 248 224Z';
+    return (
+      <g data-lop="skin-sieuanhhung-ao-choang">
+        <clipPath id={`${id}-choang`}>
+          <path d={d} />
+        </clipPath>
+        <path d={d} fill="#2A52B8" />
+        <g clipPath={`url(#${id}-choang)`}>
+          <path d={d} fill="#3D6BE0" transform="translate(-6 -6)" />
+        </g>
       </g>
     );
   }

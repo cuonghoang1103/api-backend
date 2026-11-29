@@ -53,11 +53,11 @@ const KHO: Record<string, string[]> = {
   ],
   moi: [
     'Bắt đầu thôi!',
-    'Chào bạn, mình là Bíp! Hôm nay học gì đây?',
+    'Chào bạn, mình là Gấu CT! Hôm nay học gì đây?',
     'Mỗi ngày một chút là đủ. Vào học nào!',
   ],
   tiep: [
-    'Hôm nay học tiếp {khoa} nhé 🐼',
+    'Hôm nay học tiếp {khoa} nhé 🐻',
     'Quay lại {khoa} nào, mình đi cùng bạn!',
   ],
 };

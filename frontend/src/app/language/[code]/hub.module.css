@@ -121,6 +121,13 @@
 @media (min-width: 768px) {
   .head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
 }
+.chao { display: flex; align-items: flex-end; gap: 18px; min-width: 0; }
+.chaoGau { flex: none; margin-bottom: -6px; }
+@media (max-width: 520px) {
+  .chao { gap: 10px; }
+  .chaoGau { width: 104px; }
+  .chaoGau svg { width: 104px !important; height: auto !important; }
+}
 .eyebrow {
   font-size: 12px;
   font-weight: 600;

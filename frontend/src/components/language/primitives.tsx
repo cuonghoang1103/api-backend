@@ -4,7 +4,7 @@
  * Theme-aware (CSS vars, never `dark:`); neon-violet accents; mobile-first.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Mascot } from './mascot/mascot';
+import { GauCT } from '@/components/linh-vat';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -297,7 +297,7 @@ export function EmptyState({
       {emoji ? (
         <div className="mb-3 text-5xl">{emoji}</div>
       ) : (
-        <Mascot character="grumpy" emotion="happy" size={92} className="mb-2" />
+        <GauCT bieuCam="vui" dang="docSach" kichThuoc={132} nhan="" className="mb-2" />
       )}
       <p className="font-round font-bold text-text-secondary">{title}</p>
       {hint && <p className="mt-1 max-w-sm px-4 text-sm text-text-muted">{hint}</p>}

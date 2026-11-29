@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { hoTro3D } from './hoTro3D';
-import GauBip from '../mascot/GauBip';
+import { GauCT } from '@/components/linh-vat';
 import { MascotBubble } from '../mascot/MascotBubble';
 import type { SanKhauLoTrinh, ViTriChang, ViTriNhan } from './sanKhauLoTrinh';
 import type { ChangLoTrinh, NutLoTrinh } from './loTrinhData';
@@ -186,7 +186,7 @@ export default function LoTrinh3D({
             {hienTaiIdx >= 0 && (
               <div ref={gauRef} className={s.gau} style={{ display: 'none' }}>
                 <span className={s.gauBong} aria-hidden />
-                <GauBip emotion={nut.every((x) => x.xong) ? 'cheer' : 'happy'} size={112} nhinTheoTro={false} />
+                {nut.every((x) => x.xong) ? <GauCT bieuCam="cuoi" dang="coVu" kichThuoc={104} bongDat={false} /> : <GauCT bieuCam="vui" dang="vayChao" kichThuoc={104} bongDat={false} />}
               </div>
             )}
             {hienTaiIdx >= 0 && (

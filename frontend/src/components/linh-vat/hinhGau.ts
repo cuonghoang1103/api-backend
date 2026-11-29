@@ -39,8 +39,38 @@ export type BieuCamGau = (typeof BIEU_CAM_GAU)[number];
 export const DANG_GAU = ['dung', 'vayChao', 'coVu', 'nhay', 'docSach', 'chiTay'] as const;
 export type DangGau = (typeof DANG_GAU)[number];
 
-export const SKIN_GAU = ['khong', 'yukata', 'leHoi', 'hocSinh', 'totNghiep'] as const;
+export const SKIN_GAU = ['khong', 'yukata', 'leHoi', 'hocSinh', 'totNghiep', 'aoLen', 'phiHanhGia', 'phuThuy', 'sieuAnhHung'] as const;
 export type SkinGau = (typeof SKIN_GAU)[number];
+
+/** Phụ kiện ĐẦU (mũ, kính…). Khác skin: skin là quần áo gắn vào thân/tay; phụ kiện chỉ gắn vào cụm đầu nên
+ *  ghép được với mọi skin (vd. yukata + mũ len mùa đông). */
+export const PHU_KIEN_GAU = [
+  'khong', 'nonLa', 'taiNghe', 'kinhRam', 'muLen', 'hoaTai', 'laPhong', 'muBaoHiem', 'vuongMien', 'muPhuThuy', 'matNa', 'muPhiHanh',
+] as const;
+export type PhuKienGau = (typeof PHU_KIEN_GAU)[number];
+
+export const MUA_GAU = ['xuan', 'he', 'thu', 'dong'] as const;
+export type MuaGau = (typeof MUA_GAU)[number];
+
+/** Mùa theo lịch miền Bắc Việt Nam: xuân 2–4 · hè 5–7 · thu 8–10 · đông 11–1. */
+export function muaTheoNgay(ngay: Date = new Date()): MuaGau {
+  const th = ngay.getMonth() + 1;
+  if (th >= 2 && th <= 4) return 'xuan';
+  if (th >= 5 && th <= 7) return 'he';
+  if (th >= 8 && th <= 10) return 'thu';
+  return 'dong';
+}
+
+/** Skin theo ngôn ngữ đang học (màn chào khu ngôn ngữ). */
+export function skinTheoNgonNgu(code: string): SkinGau {
+  if (code === 'ja') return 'yukata';
+  if (code === 'zh') return 'leHoi';
+  if (code === 'en') return 'hocSinh';
+  return 'khong';
+}
+
+export const HUY_HIEU_GAU = ['chuoi7', 'giaiTuan', 'bai100', 'totNghiep', 'tu1000', 'diemTuyetDoi'] as const;
+export type HuyHieuGauMa = (typeof HUY_HIEU_GAU)[number];
 
 export const MIENG_GAU = ['mim', 'haRong', 'cuoiTo', 'meu', 'o', 'ngap', 'lech'] as const;
 export type MiengGau = (typeof MIENG_GAU)[number];
@@ -73,7 +103,37 @@ export const TEN_SKIN: Record<SkinGau, string> = {
   yukata: 'Yukata (Nhật)',
   leHoi: 'Áo đỏ lễ hội (Trung)',
   hocSinh: 'Đồng phục (IELTS)',
-  totNghiep: 'Mũ tốt nghiệp',
+  totNghiep: 'Tốt nghiệp',
+  aoLen: 'Áo len (mùa thu)',
+  phiHanhGia: 'Phi hành gia',
+  phuThuy: 'Phù thuỷ',
+  sieuAnhHung: 'Siêu anh hùng',
+};
+
+export const TEN_PHU_KIEN: Record<PhuKienGau, string> = {
+  khong: 'Không',
+  nonLa: 'Nón lá',
+  taiNghe: 'Tai nghe',
+  kinhRam: 'Kính râm',
+  muLen: 'Mũ len',
+  hoaTai: 'Hoa anh đào',
+  laPhong: 'Lá phong',
+  muBaoHiem: 'Mũ bảo hiểm',
+  vuongMien: 'Vương miện',
+  muPhuThuy: 'Mũ phù thuỷ',
+  matNa: 'Mặt nạ',
+  muPhiHanh: 'Mũ phi hành',
+};
+
+export const TEN_MUA: Record<MuaGau, string> = { xuan: 'Xuân', he: 'Hè', thu: 'Thu', dong: 'Đông' };
+
+export const TEN_HUY_HIEU: Record<HuyHieuGauMa, string> = {
+  chuoi7: 'Chuỗi 7 ngày',
+  giaiTuan: 'Vô địch giải tuần',
+  bai100: '100 bài học',
+  totNghiep: 'Hoàn thành khoá',
+  tu1000: '1000 từ',
+  diemTuyetDoi: 'Điểm tuyệt đối',
 };
 
 /** Thông số khuôn mặt cho một biểu cảm. Góc tính bằng độ, CHIỀU DƯƠNG = xuôi kim đồng hồ; số ghi cho mắt/mày
@@ -188,6 +248,34 @@ export function taiKhia(cx: number, cy: number, R: number, r: number, goc: numbe
   return `M${lam(p1[0])} ${lam(p1[1])}A${R} ${R} 0 1 1 ${lam(p2[0])} ${lam(p2[1])}A${r} ${r} 0 0 0 ${lam(p1[0])} ${lam(p1[1])}Z`;
 }
 
+/** Khối "ống cong": đường bậc hai P0 → (điều khiển C) → P2 có bề dày `rong`, hai đầu tròn — thành MỘT đường khép
+ *  kín tô đặc (thay cho nét dày), nên nhận được lớp bóng phẳng như mọi khối khác và xuất sang iOS là `Path` thường. */
+export function ongCong(p0: readonly [number, number], c: readonly [number, number], p2: readonly [number, number], rong: number, doan = 14): string {
+  const r = rong / 2;
+  const trai: string[] = [];
+  const phai: string[] = [];
+  for (let i = 0; i <= doan; i++) {
+    const t = i / doan;
+    const x = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p2[0];
+    const y = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p2[1];
+    let tx = 2 * (1 - t) * (c[0] - p0[0]) + 2 * t * (p2[0] - c[0]);
+    let ty = 2 * (1 - t) * (c[1] - p0[1]) + 2 * t * (p2[1] - c[1]);
+    const dai = Math.hypot(tx, ty) || 1;
+    tx /= dai;
+    ty /= dai;
+    trai.push(`${lam(x + ty * r)} ${lam(y - tx * r)}`);
+    phai.unshift(`${lam(x - ty * r)} ${lam(y + tx * r)}`);
+  }
+  return `M${trai.join('L')}A${r} ${r} 0 0 1 ${phai[0]}L${phai.slice(1).join('L')}A${r} ${r} 0 0 1 ${trai[0]}Z`;
+}
+
+/** Hướng sáng CHUNG (trên-trái): bản màu nền của tay/chân lệch (dx, dy) theo MÀN HÌNH. Khối bị xoay `goc` độ rồi kéo
+ *  dài `dai` theo trục dọc thì độ lệch phải quy ngược về hệ của khối — nếu không, bóng quay theo tay và đổi phía. */
+export function lechTheoSang(goc: number, dai = 1, dx = -3, dy = -5): { x: number; y: number } {
+  const g = (goc * Math.PI) / 180;
+  return { x: lam(dx * Math.cos(g) + dy * Math.sin(g)), y: lam((-dx * Math.sin(g) + dy * Math.cos(g)) / dai) };
+}
+
 /** Tâm xoay (đơn vị khung vẽ). */
 export const TAM = {
   vaiT: [132, 232],
@@ -211,8 +299,16 @@ export const HINH = {
   taiTrongP: elip(279, 73, 15),
   than: 'M200 196C250 196 282 236 282 296C282 340 250 360 200 360C150 360 118 340 118 296C118 236 150 196 200 196Z',
   bung: elip(200, 286, 54, 56),
-  tayT: vien(107, 210, 50, 102, 25),
-  tayP: vien(243, 210, 50, 102, 25),
+  // Tay: vai tròn R25, thuôn nhẹ về bàn tay tròn R23 (khối tô, không phải nét) — mềm hơn thanh bo góc đều.
+  tayT: 'M107 235A25 25 0 0 1 157 235C158 258 156 276 155 289A23 23 0 0 1 109 289C108 276 106 258 107 235Z',
+  tayP: 'M243 235A25 25 0 0 1 293 235C294 258 292 276 291 289A23 23 0 0 1 245 289C244 276 242 258 243 235Z',
+  // Tay phụ vẽ đè phía trước (khối tô từ ống cong).
+  tayChongCam: ongCong([146, 322], [136, 262], [184, 220], 40),
+  banChongCam: elip(188, 214, 21),
+  tayKhoanhT: ongCong([134, 262], [166, 304], [240, 295], 36),
+  tayKhoanhP: ongCong([266, 262], [234, 304], [160, 295], 36),
+  banKhoanhT: elip(244, 294, 18),
+  banKhoanhP: elip(156, 294, 18),
   demT: elip(132, 290, 13, 13),
   demP: elip(268, 290, 13, 13),
   ngonP: vien(260, 290, 16, 38, 8),

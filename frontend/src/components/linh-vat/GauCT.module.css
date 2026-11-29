@@ -290,3 +290,13 @@
     transition: none !important;
   }
 }
+
+/* Bản màu nền của tay/chân trượt theo hướng sáng chung khi tay xoay (cùng nhịp với `.tay`). */
+.bongTruot {
+  transition: transform 0.5s var(--de);
+}
+
+/* Biến thể chỉ đầu (avatar): cắt gọn trong khung vuông. */
+.chiDau {
+  overflow: hidden;
+}

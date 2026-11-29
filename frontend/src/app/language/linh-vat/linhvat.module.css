@@ -218,3 +218,80 @@
     min-height: 340px;
   }
 }
+
+/* ── Cảnh mới: xe máy, bốn mùa, huy hiệu, avatar ── */
+.canhXe {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.canhXe .sanKhau {
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.cotXe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oTinh {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.luoiMua {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  justify-items: center;
+}
+
+.oMua {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.h3 {
+  margin: 22px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.ghiChu {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff3d6;
+  box-shadow: inset 0 0 0 1px var(--border-color);
+  overflow: hidden;
+}
+
+:global(html.theme-dark) .avatar {
+  background: #3a2f1c;
+}
+
+@media (max-width: 720px) {
+  .canhXe {
+    grid-template-columns: 1fr;
+  }
+}

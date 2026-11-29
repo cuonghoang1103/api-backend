@@ -1,0 +1,257 @@
+/* Cảnh ghép của Gấu CT: xe máy, bốn mùa, huy hiệu. Số đo chép sang DAC-TA-GAU.md (mục 9–11) cho iOS. */
+
+/* ── Xe máy ── */
+.xeMay {
+  overflow: visible;
+}
+
+.bongXe {
+  fill: rgba(60, 40, 10, 0.13);
+}
+
+:global(html.theme-dark) .bongXe {
+  fill: rgba(0, 0, 0, 0.42);
+}
+
+.banh {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: banhQuay 0.7s linear infinite;
+}
+
+@keyframes banhQuay {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.nhun {
+  animation: nhun 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes nhun {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2.5px);
+  }
+}
+
+.khanBay {
+  animation: khanPhap 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes khanPhap {
+  from {
+    transform: rotate(-5deg) scaleY(0.94);
+  }
+  to {
+    transform: rotate(6deg) scaleY(1.06);
+  }
+}
+
+.co {
+  animation: coPhap 0.46s ease-in-out infinite alternate;
+}
+
+@keyframes coPhap {
+  from {
+    transform: skewY(-7deg) scaleX(0.96);
+  }
+  to {
+    transform: skewY(7deg) scaleX(1.03);
+  }
+}
+
+.gio {
+  stroke: #9fb7c9;
+  animation: gioTroi 0.9s linear infinite both;
+}
+
+:global(html.theme-dark) .gio {
+  stroke: #5b6b80;
+}
+
+@keyframes gioTroi {
+  0% {
+    transform: translateX(-26px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(26px);
+    opacity: 0;
+  }
+}
+
+.khoi {
+  fill: #c9d6e2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: khoiTan 1.35s ease-out infinite both;
+}
+
+:global(html.theme-dark) .khoi {
+  fill: #55627a;
+}
+
+@keyframes khoiTan {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(44px, -14px) scale(1.7);
+    opacity: 0;
+  }
+}
+
+.chayNgang {
+  position: fixed;
+  left: 0;
+  bottom: max(6vh, 24px);
+  z-index: 70;
+  pointer-events: none;
+  animation: chayNgang 3.2s linear both;
+}
+
+@keyframes chayNgang {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-110%);
+  }
+}
+
+.taiGau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.taiChu {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted, #6b7280);
+}
+
+/* ── Bốn mùa: hạt rơi (cánh hoa, lá, tuyết) ── */
+.mua {
+  display: block;
+  overflow: visible;
+  flex: none;
+}
+
+.hatRoi {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hatRoi var(--tg, 5s) linear infinite both;
+  animation-delay: var(--tre, 0s);
+}
+
+@keyframes hatRoi {
+  0% {
+    transform: translate(0, -40px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--lac, 18px), 190px) rotate(calc(var(--xoay, 200deg) / 2));
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 430px) rotate(var(--xoay, 200deg));
+    opacity: 0;
+  }
+}
+
+.tiaNang {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tiaNang 14s linear infinite;
+}
+
+@keyframes tiaNang {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Huy hiệu ── */
+.huyHieu {
+  display: block;
+  overflow: visible;
+  flex: none;
+}
+
+.khoa {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.lua {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: luaChay 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes luaChay {
+  from {
+    transform: scale(1, 1) skewX(-1.5deg);
+  }
+  to {
+    transform: scale(0.97, 1.05) skewX(2deg);
+  }
+}
+
+.nhapNhay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nhapNhay 1.5s ease-in-out infinite both;
+}
+
+@keyframes nhapNhay {
+  0%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.chuHuyHieu {
+  font: 800 17px/1 ui-rounded, 'Nunito', system-ui, sans-serif;
+  text-anchor: middle;
+}
+
+/* Đứng yên (prop dongDay=false đi qua lớp `tinh` của GauCT) + máy đặt giảm chuyển động. */
+@media (prefers-reduced-motion: reduce) {
+  .xeMay *,
+  .mua *,
+  .huyHieu * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .chayNgang {
+    display: none;
+  }
+}

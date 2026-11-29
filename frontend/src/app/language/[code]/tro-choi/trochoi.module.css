@@ -136,6 +136,7 @@
 /* ── Màn kết ── */
 .ket { max-width: 760px; margin: 12px auto 0; background: var(--lh-surface); border: 1px solid var(--lh-line); border-radius: 28px; padding: 26px 24px; box-shadow: var(--lh-shadow); animation: ketVao 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
 .ketDau { display: flex; align-items: center; gap: 18px; justify-content: center; }
+.ketHuyHieu { display: flex; gap: 10px; margin-top: 8px; }
 .ketDiem { font-family: var(--font-fraunces), Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .ketDiem small { font-size: 18px; font-family: var(--font-inter), Inter, sans-serif; color: var(--lh-ink-3); font-weight: 600; }
 .sao { font-size: 34px; letter-spacing: 4px; color: var(--lh-line); }

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
-import Gau from './Gau';
+import { GauMua, skinTheoNgonNgu } from '@/components/linh-vat';
 import { ChuaCoNgonNgu, KhungTrang, SoNhoDongBo, datNnTroChoi } from './Chung';
 import { GAME_CAU_CHU, GAME_DOI_DAP, GAME_TAI_THINH } from './danhMuc';
 import { CanhHoXemThu } from './cau-chu/ManCauChu';
@@ -64,7 +64,7 @@ export default function TroChoiPage() {
             <div><b>{tk ? tk.toiHan : '—'}</b><small>tới hạn ôn</small></div>
           </div>
         </div>
-        <div className={s.heroGau}><Gau tamTrang="vui" size={150} /></div>
+        <div className={s.heroGau}><GauMua bieuCam="vui" dang="vayChao" skin={skinTheoNgonNgu(nn)} kichThuoc={176} nhan="Gấu CT vẫy chào" /></div>
       </header>
 
       <div className={s.luoiGame}>

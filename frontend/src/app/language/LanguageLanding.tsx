@@ -107,7 +107,7 @@ export default function LanguageLanding({ daiApp }: { daiApp?: ReactNode }) {
           transition={{ duration: 0.35 }}
           className={s.hero}
         >
-          {/* 🐼 Gấu Bíp 3D chào khi vào trang — bên phải tiêu đề; bấm vào để nói chuyện. Tải chậm, không chặn trang. */}
+          {/* 🐻 Gấu CT (theo mùa) chào khi vào trang — bên phải tiêu đề; bấm vào để nói chuyện. Tải chậm, không chặn trang. */}
           <div className={s.gau}>
             <GauChao
               variant="bip"

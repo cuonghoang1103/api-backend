@@ -1,6 +1,6 @@
 'use client';
 /**
- * 🐼💬 Gấu Bíp + bong bóng thoại + nút loa — khối "chào" ở đầu trang /language (và nơi khác cần gấu nói).
+ * 🐻💬 Gấu CT (từ 29/11/2026 thay gấu pixel Bíp ở vai linh vật chính — gấu pixel chỉ còn là mặt AI chat) + bong bóng thoại + nút loa — khối "chào" ở đầu trang /language (và nơi khác cần gấu nói).
  *
  * Hai cách dùng:
  *  - `tinhHinh` (trạng thái học: ngày vắng, thẻ đến hạn, chuỗi ngày) ⇒ tự chọn cảm xúc + câu (trangThaiBip.ts):
@@ -11,7 +11,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import GauBip, { type CamXucGau, type VariantGau } from './GauBip';
+import { type CamXucGau, type VariantGau } from './GauBip';
+import { GauMua, type MiengGau } from '@/components/linh-vat';
+import { GAU_CT_THEO_CAM_XUC } from './gauCtTheoCamXuc';
 import { MascotBubble } from './MascotBubble';
 import { gauTat, datGauTat, noi, dungNoi, daTuongTac } from './giongGau';
 import { getLine, type Emotion } from '@/lib/mascotData';
@@ -40,7 +42,7 @@ const VONG: { cam: CamXucGau; cau: string }[] = [
   { cam: 'comeback', cau: 'A, bạn quay lại rồi!' },
   { cam: 'sleepy', cau: 'Hoáp… buồn ngủ quá.' },
   { cam: 'sleep', cau: 'Zzz…' },
-  { cam: 'happy', cau: 'Học tiếp nào! 🐼' },
+  { cam: 'happy', cau: 'Học tiếp nào! 🐻' },
 ];
 const VUI: CamXucGau[] = ['happy', 'cheer', 'comeback', 'celebrate', 'correct', 'streak'];
 
@@ -113,6 +115,18 @@ export default function GauChao({
     setLanNoi((n) => n + 1);
   };
 
+  // Nhép miệng khi đang nói: luân phiên ba hình miệng (đặc tả Gấu CT mục 3).
+  const [nhep, setNhep] = useState<MiengGau | undefined>(undefined);
+  useEffect(() => {
+    if (!dangNoi) { setNhep(undefined); return; }
+    const VONG_MIENG: MiengGau[] = ['haRong', 'mim', 'o', 'mim'];
+    let i = 0;
+    const h = setInterval(() => setNhep(VONG_MIENG[i++ % VONG_MIENG.length]), 150);
+    return () => clearInterval(h);
+  }, [dangNoi]);
+  const hinh = GAU_CT_THEO_CAM_XUC[cam];
+  void vayKey;
+
   const doiTat = () => {
     const m = !tat;
     setTat(m);
@@ -125,11 +139,13 @@ export default function GauChao({
   return (
     <div className={`relative flex ${doc ? 'flex-col-reverse items-center' : huong === 'trai' ? 'flex-row-reverse items-end' : 'flex-row items-end'} gap-2 sm:gap-3 ${className}`}>
       <div className="relative">
-        <GauBip emotion={cam} talking={dangNoi} size={size} variant={variant} vayKey={vayKey} onClick={bam} ariaLabel="Bấm để Bíp nói chuyện" />
+        <button type="button" onClick={bam} aria-label="Bấm để Gấu nói chuyện" className="block cursor-pointer rounded-3xl border-0 bg-transparent p-0 outline-offset-4">
+          <GauMua bieuCam={hinh.bieuCam} dang={hinh.dang} mieng={hinh.bieuCam === 'buonNgu' ? undefined : nhep} kichThuoc={Math.round(size * 0.86)} nhan="" />
+        </button>
         <button
           type="button"
           onClick={doiTat}
-          aria-label={tat ? 'Bật tiếng Bíp' : 'Tắt tiếng Bíp'}
+          aria-label={tat ? 'Bật tiếng Gấu' : 'Tắt tiếng Gấu'}
           aria-pressed={tat}
           title={tat ? 'Bật tiếng' : 'Tắt tiếng'}
           className="absolute bottom-1 right-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] text-text-secondary shadow-sm transition hover:text-text-primary"

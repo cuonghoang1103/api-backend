@@ -1078,7 +1078,7 @@ const NGU_PHAP: Lesson = {
           examples: [
             { en: '{昨日|きのう}、{何|なに}（を）した？——{友達|ともだち}と{映画|えいが}（を）{見|み}た。', ro: 'Kinou, nani (o) shita? — Tomodachi to eiga (o) mita.', vi: 'Hôm qua làm gì? — Xem phim với bạn. (câu mẫu của sách)' },
             { en: '{週末|しゅうまつ}、{何|なに}した？——{新|あたら}しいデパート{行|い}った。——どうだった？——{人|ひと}が{多|おお}かった。', ro: 'Shuumatsu, nani shita? — Atarashii depaato itta. — Dou datta? — Hito ga ookatta.', vi: 'Cuối tuần làm gì? — Đi trung tâm thương mại mới. — Thế nào? — Đông người lắm.' },
-            { en: '「キングマン」{見|み}た？——ううん、{見|み}なかった。', ro: '"Kinguman" mita? — Uun, minakatta.', vi: 'Xem phim "Kingman" chưa? (đã xem không?) — Không, không xem.' },
+            { en: '「キングマン」{見|み}た？——ううん、{見|み}なかった。', ro: '"Kinguman" mita? — Uun, minakatta.', vi: 'Có xem phim "Kingman" không? — Không, không xem. (見なかった = đã không xem; "chưa xem" là まだ見てない)' },
           ],
         },
         {
@@ -1381,7 +1381,7 @@ const KANJI: Lesson = {
       title: 'Cách đọc bất quy tắc hay gặp trong bài (thuộc lòng)',
       items: [
         '**Đọc cả cụm (熟字訓)**: {一人|ひとり} (~~いちにん~~), {二人|ふたり}, {今日|きょう}, {上手|じょうず} — không ghép từ âm từng chữ.',
-        '**Biến âm đục** khi ghép: ひとり + くらし → ひとり**ぐ**らし; さん + ほ → さん**ぽ**; ちゅう + こく → ちゅう**ごく**.',
+        '**Biến âm** khi ghép (đục / bán đục): ひとり + くらし → ひとり**ぐ**らし; さん + ほ → さん**ぽ** (bán đục); ちゅう + こく → ちゅう**ごく**.',
         '**Âm ngắt っ** khi On gặp phụ âm k/s/t/p: にち + き → **にっ**き; ざつ + し → **ざっ**し; いち + しゅうかん → **いっ**しゅうかん; ひき + こし → **ひっ**こし.',
         '**Một chữ nhiều âm On**: 日 = ニチ ({毎日|まいにち}) / ジツ ({平日|へいじつ}); 人 = ジン ({日本人|にほんじん}) / ニン ({三人|さんにん}); 生 = セイ ({生活|せいかつ}) / ショウ ({一生|いっしょう} — "cả đời").',
       ],

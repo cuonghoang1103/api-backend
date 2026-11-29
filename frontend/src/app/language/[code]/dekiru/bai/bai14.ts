@@ -782,7 +782,7 @@ const NGU_PHAP: Lesson = {
         'Là **"phải"** chứ không phải "không": câu có hai chữ phủ định (なければ + なりません) nhưng nghĩa khẳng định — "không làm thì không được" = **phải làm**.',
         'Quá khứ: ～なければなりません**でした** (đã phải): {高校生|こうこうせい}のとき、{制服|せいふく}を{着|き}なければなりませんでした.',
         'Nhóm 1 đuôい → **わ**: {払|はら}い → {払|はら}**わ**なければ; nhóm 3 {来|き}ます → **{来|こ}**なければ.',
-        'Đọc liền, nhấn rõ **ke**: shinake**re**ba narimasen — trong bài nghe, nghe được なければ là biết "phải".',
+        'Đọc liền, nhấn rõ **ke**: shina**ke**reba narimasen — trong bài nghe, nghe được なければ là biết "phải".',
       ],
     },
 
@@ -1228,7 +1228,7 @@ const KANJI: Lesson = {
       t: 'note',
       title: 'Cách đọc bất quy tắc hay gặp',
       items: [
-        '**Đọc cả cụm (熟字訓)** — không ghép từ âm từng chữ: {田舎|いなか} (~~でんしゃ~~), {唐辛子|とうがらし} (辛子 → がらし), お{土産|みやげ} (Bài 10), {今日|きょう}. {布団|ふとん} thì ghép âm bình thường nhưng 団 đọc âm hiếm **トン**.',
+        '**Đọc cả cụm (熟字訓)** — không ghép từ âm từng chữ: {田舎|いなか} (~~でんしゃ~~), お{土産|みやげ} (Bài 10), {今日|きょう}. {唐辛子|とうがらし} KHÔNG phải đọc cả cụm: とう (On) + からし → がらし (biến âm đục, xem dòng dưới). {布団|ふとん} thì ghép âm bình thường nhưng 団 đọc âm hiếm **トン**.',
         '**Biến âm đục** khi ghép: {番|ばん} + {組|くみ} → ばん**ぐみ**; {唐|とう} + {辛子|からし} → とう**がらし**; {一人|ひとり} + {暮|く}らし → ひとり**ぐ**らし.',
         '**Âm ngắt っ** khi On gặp phụ âm k/t/p/s: {食|しょく} + {券|けん} → **しょっ**けん; {出|しゅつ} + {発|はつ} → **しゅっ**ぱつ; {一|いち} + {回|かい} → **いっ**かい.',
         '**Một chữ nhiều âm On**: 化 = ケ ({化粧|けしょう}) / カ ({文化|ぶんか}); 便 = ベン ({便利|べんり}) / ビン ({郵便|ゆうびん}); 団 = トン ({布団|ふとん}) / ダン ({団体|だんたい}).',
@@ -1244,7 +1244,7 @@ const KANJI: Lesson = {
         { q: 'お釣り', options: ['おつり', 'おちょうり', 'おとり', 'おづり'], correct: 0, why: '**おつり** — tiền thừa.' },
         { q: '電気', options: ['でんき', 'てんき', 'でんけ', 'でんぎ'], correct: 0, why: '**でんき** (天気 てんき = thời tiết).' },
         { q: '開きます (cửa mở)', options: ['ひらきます', 'あきます', 'かいきます', 'あけます'], correct: 1, why: 'ドアが**あきます** (sách: ドアが開きません). ひらきます cũng là cách đọc của 開く nhưng câu này dùng あきます.' },
-        { q: '唐辛子', options: ['とうしんし', 'からからし', 'とうがらし', 'とうからこ'], correct: 2, why: 'Đọc cả cụm: **とうがらし**.' },
+        { q: '唐辛子', options: ['とうしんし', 'からからし', 'とうがらし', 'とうからこ'], correct: 2, why: '唐 とう + 辛子 からし (biến âm → がらし) = **とうがらし**.' },
         { q: '風鈴', options: ['かぜりん', 'ふうれい', 'ふうりん', 'ふりん'], correct: 2, why: '**ふうりん** — chuông gió.' },
         { q: '布団', options: ['ふだん', 'ぬのだん', 'ふとん', 'ふどん'], correct: 2, why: '団 đọc **トン** ở đây: ふとん.' },
         { q: 'お湯', options: ['おみず', 'おゆ', 'おとう', 'おあつ'], correct: 1, why: '**おゆ** — nước nóng.' },

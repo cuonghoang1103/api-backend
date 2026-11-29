@@ -653,7 +653,7 @@ const NGU_PHAP: Lesson = {
             { en: 'けがをしたんです。', ro: 'Kega o shita n desu.', vi: 'Tôi bị thương (chuyện là thế). — câu mẫu của sách (quá khứ: した + んです)' },
             { en: '{頭|あたま}が{痛|いた}いんです。', ro: 'Atama ga itai n desu.', vi: 'Tôi đau đầu. — câu mẫu của sách (イA + んです)' },
             { en: '{食欲|しょくよく}がないんです。', ro: 'Shokuyoku ga nai n desu.', vi: 'Tôi không muốn ăn. (ある → ない)' },
-            { en: '{昨日|きのう}、{全然|ぜんぜん}{寝|ね}なかったんです。', ro: 'Kinou, zenzen nenakatta n desu.', vi: 'Hôm qua tôi không ngủ được chút nào. (quá khứ phủ định)' },
+            { en: '{昨日|きのう}、{全然|ぜんぜん}{寝|ね}なかったんです。', ro: 'Kinou, zenzen nenakatta n desu.', vi: 'Hôm qua tôi không ngủ chút nào. (quá khứ phủ định)' },
             { en: '{昨日|きのう}は{頭|あたま}が{痛|いた}かったんです。', ro: 'Kinou wa atama ga itakatta n desu.', vi: 'Hôm qua tôi bị đau đầu. (イA quá khứ)' },
           ],
         },
@@ -889,7 +889,7 @@ const NGU_PHAP: Lesson = {
         '~~{食事|しょくじ}{前|まえ}に~~ (thiếu の) → **{食事|しょくじ}の{前|まえ}に**. (Trên túi thuốc có chữ {食前|しょくぜん} — là từ ghép viết tắt, khác.)',
         '~~{1週間|いっしゅうかん}の{前|まえ}に~~ → khoảng thời gian **không có の**: {1週間|いっしゅうかん}{前|まえ}に.',
         '**{前|まえ}** ở Bài 2 là **phía trước (vị trí)**: {駅|えき}の{前|まえ}に (trước ga). Bài 12 là **trước (thời gian)**: {食事|しょくじ}の{前|まえ}に. Cùng chữ, cùng の — phân biệt bằng N là nơi hay là sự kiện.',
-        '{来|き}ます → từ điển **{来|く}る**: {病院|びょういん}へ**{来|く}る**{前|まえ}に (~~来る~~ đọc くる, không phải きる).',
+        '{来|き}ます → từ điển **{来|く}る**: {病院|びょういん}へ**{来|く}る**{前|まえ}に (来る đọc **くる**, không phải ~~きる~~).',
       ],
     },
 

@@ -241,7 +241,7 @@ const HOI_THOAI: Lesson = {
         { who: '{店員|てんいん}', role: 'examiner', text: 'いらっしゃいませ。お{水|みず}をどうぞ。メニューを{見|み}たら、{呼|よ}んでください。', ro: 'Irasshaimase. Omizu o douzo. Menyuu o mitara, yonde kudasai.', vi: 'Xin mời quý khách. Mời dùng nước. Xem thực đơn xong xin gọi tôi.' },
         { who: 'メアリー', role: 'c', text: 'あのう、すみません。このコップが{汚|よご}れています。', ro: 'Anou, sumimasen. Kono koppu ga yogorete imasu.', vi: 'Dạ, xin lỗi. Cái cốc này bị bẩn.' },
         { who: '{店員|てんいん}', role: 'examiner', text: 'あっ、すみません。すぐ{新|あたら}しいのを{持|も}ってきます。', ro: 'A, sumimasen. Sugu atarashii no o motte kimasu.', vi: 'Ôi, xin lỗi quý khách. Tôi mang cốc mới đến ngay.' },
-        { who: 'ワン', role: 'a', text: 'あ、それから、{私|わたし}のコップも{割|わ}れています。', ro: 'A, sorekara, watashi no koppu mo warete imasu.', vi: 'À, còn nữa, cốc của tôi cũng bị mẻ.' },
+        { who: 'ワン', role: 'a', text: 'あ、それから、{私|わたし}のコップも{割|わ}れています。', ro: 'A, sorekara, watashi no koppu mo warete imasu.', vi: 'À, còn nữa, cốc của tôi cũng bị nứt.' },
         { who: '{店員|てんいん}', role: 'examiner', text: '{本当|ほんとう}にすみません。', ro: 'Hontou ni sumimasen.', vi: 'Thật sự xin lỗi quý khách.' },
         { who: 'メアリー', role: 'c', text: 'あと、{下|した}にフォークが{落|お}ちていますよ。', ro: 'Ato, shita ni fooku ga ochite imasu yo.', vi: 'Còn nữa, dưới sàn có cái dĩa rơi kìa.' },
         { who: '{店員|てんいん}', role: 'examiner', text: 'あっ、ありがとうございます。すぐ{新|あたら}しいフォークを{持|も}ってきます。', ro: 'A, arigatou gozaimasu. Sugu atarashii fooku o motte kimasu.', vi: 'Ôi, cảm ơn quý khách. Tôi mang dĩa mới đến ngay.' },
@@ -1557,7 +1557,7 @@ const NGHE: Lesson = {
       items: [
         { q: 'Đoạn 1 là cặp nào?', options: ['ⓑ', 'ⓒ', 'ⓓ', 'ⓕ'], correct: 2, why: '{電気|でんき}が{消|き}えています・{閉|し}まっています → quán cà phê đóng cửa = **ⓓ**.' },
         { q: 'Đoạn 2 là cặp nào?', options: ['ⓐ', 'ⓑ', 'ⓔ', 'ⓕ'], correct: 0, why: 'Xe không nhúc nhích, xe tải **{倒|たお}れています**, "xuống ở đây" (降りて) → đang trên xe buýt = **ⓐ**.' },
-        { q: 'Đoạn 2: vì sao xe không đi?', options: ['{台風|たいふう}で', '{事故|じこ}で', '{雨|あめ}で', '{お祭|まつ}りで'], correct: 1, why: '**この{事故|じこ}で**、{止|と}まっている (ポイント 124).' },
+        { q: 'Đoạn 2: vì sao xe không đi?', options: ['{台風|たいふう}で', '{事故|じこ}で', '{雨|あめ}で', 'お{祭|まつ}りで'], correct: 1, why: '**この{事故|じこ}で**、{止|と}まっている (ポイント 124).' },
       ],
     },
 
@@ -2011,7 +2011,7 @@ const BAI_TAP: Lesson = {
         { q: 'このコップは＿います。{水|みず}を{入|い}れないでください。', options: ['{汚|よご}れて', '{割|わ}れて', '{閉|し}まって', '{混|こ}んで'], correct: 1, why: 'Cốc **vỡ** thì không đựng nước được → {割|わ}れて.' },
         { q: '{明日|あした}は＿{晴|は}れると{思|おも}います。 (gần như chắc chắn)', options: ['たぶん', 'きっと', 'もし', 'なんと'], correct: 1, why: 'Gần như chắc chắn → **きっと**.' },
         { q: '＿{雨|あめ}が{降|ふ}ったら、うちにいます。', options: ['きっと', 'もし', 'たぶん', 'なんと'], correct: 1, why: 'Giả định + たら → **もし**.' },
-        { q: 'スピーチコンテストで、なんと{1|いち}＿になりました！', options: ['{位|い}', '{回|かい}', '{度|ど}', '{番|ばん}'], correct: 0, why: 'Hạng → **～{位|い}**.' },
+        { q: 'スピーチコンテストで、なんと{1|いち}＿になりました！', options: ['{位|い}', '{回|かい}', '{度|ど}', '{枚|まい}'], correct: 0, why: 'Hạng → **～{位|い}**.' },
       ],
     },
     {

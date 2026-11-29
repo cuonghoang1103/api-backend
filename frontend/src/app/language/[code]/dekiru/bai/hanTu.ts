@@ -1473,7 +1473,7 @@ export const HAN_TU: Record<string, HanTu> = {
   '医': {
     hv: 'Y', nghia: 'y, chữa bệnh', en: 'medicine / doctor',
     on: ['イ'], kun: [],
-    nho: 'Cái hộp (匚) đựng mũi tên (矢): mũi tên đã được nhổ ra, cất đi — việc của thầY thuốc.',
+    nho: 'Cái hộp (匚) đựng mũi tên (矢): mũi tên đã được nhổ ra, cất đi — việc của thầy thuốc.',
     tu: [
       { w: '{医者|いしゃ}', ro: 'isha', vi: 'bác sĩ' },
       { w: '{歯医者|はいしゃ}', ro: 'haisha', vi: 'nha sĩ' },

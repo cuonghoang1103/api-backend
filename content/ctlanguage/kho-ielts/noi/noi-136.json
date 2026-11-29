@@ -1,0 +1,219 @@
+{
+  "id": "noi-136",
+  "nhom": "y-tuong",
+  "ten": "A job you would like to pursue in the future",
+  "tenVi": "Một công việc bạn muốn theo đuổi trong tương lai",
+  "moTa": "Part 1: work & study · future plans · Part 2: a job you would like to pursue in the future · Part 3: career choices, job satisfaction and the future of work",
+  "part1": [
+    {
+      "chuDe": "Work and study",
+      "cau": [
+        "Are you currently working or studying?",
+        "What part of your current work or studies do you enjoy most?",
+        "Do you prefer working alone or as part of a team?"
+      ]
+    },
+    {
+      "chuDe": "Future plans",
+      "cau": [
+        "Is it important for you to have a clear long-term career plan?",
+        "Who do you usually talk to when you need advice about your future?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a job you would like to pursue in the future.\n\nYou should say:\n• what the job involves\n• what skills or qualifications it requires\n• how you first became interested in it\n\nand explain why this kind of work appeals to you.",
+    "goiY": [
+      "Chọn một công việc CỤ THỂ và có góc nhìn riêng (ví dụ kỹ sư hỗ trợ tiếp cận số, nhà phân tích dữ liệu giao thông, thiết kế trải nghiệm người dùng…) thay vì nói chung chung \"I want to be a manager/engineer\" để dễ có chi tiết đắt.",
+      "Đi đúng 4 ý của thẻ: mô tả công việc hằng ngày (không chỉ nêu chức danh) → tách kỹ năng cứng và kỹ năng mềm → kể MỘT sự kiện cụ thể đã khơi gợi hứng thú → nêu lý do thật sự thu hút bạn.",
+      "Phối hợp thì linh hoạt: hiện tại đơn khi mô tả bản chất công việc và kỹ năng; quá khứ đơn / quá khứ hoàn thành khi kể khoảnh khắc nảy sinh hứng thú; cấu trúc điều kiện \"would\" hoặc đảo ngữ \"Had I not…\" ở phần kết.",
+      "Dùng các cụm tự nhiên cho chủ đề nghề nghiệp như \"blend of technical rigour and empathy\", \"tangible payoff\", \"hit home\", \"optional extra\". Tránh lặp mãi \"interesting\", \"good salary\", \"passion\".",
+      "Khép bài bằng sự kết nối giữa năng lực hiện tại của bản thân và giá trị xã hội của công việc — vừa tự nhiên vừa nâng độ chín chắn lên band 8."
+    ],
+    "cauChot": [
+      "Do you think you will still want the same job ten years from now?",
+      "Would your family support you if you decided to switch to that field?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Choosing a career",
+      "cau": [
+        "How do young people in your country usually decide which career path to follow?",
+        "Why do so many university graduates end up working in fields unrelated to their degrees?",
+        "To what extent should salary be the main factor when choosing a job?"
+      ]
+    },
+    {
+      "chuDe": "The future of work",
+      "cau": [
+        "What would happen if most routine office jobs were automated over the next decade?",
+        "Do you think people in the future will change careers far more frequently than previous generations did?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a job you would like to pursue in the future.",
+      "band": "Band 7.0",
+      "s": "A job I'd really like to do in the future is becoming a digital accessibility specialist. Basically, this role involves testing websites and mobile apps to make sure that people with disabilities — like visual impairments or hearing loss — can use them easily. So instead of just building new features, you work closely with designers and programmers to fix small barriers, such as unreadable colours — sorry, low-contrast text — missing captions, or buttons that don't work with a keyboard.\n\nIn terms of skills, it actually requires a mix of technical knowledge and empathy. You need a solid background in front-end coding and web standards, and also you should understand how assistive tools like screen readers work. A computer science degree is helpful, I mean, it's not strictly required, because practical certificates and hands-on testing matter just as much.\n\nI first got interested in this field about a year ago, when I helped my grandfather book a hospital appointment on a clinic app. The text was tiny, the buttons were confusing, and then he almost gave up in frustration. Actually, a few weeks later I joined an elective workshop at university about inclusive design, and then I realised there is whole career dedicated to solving exactly that problem.\n\nThis kind of work appeals to me because it combines my IT background with a clear human purpose. In software development, it's easy to spend months building an app that only makes minor improvement to a business. By contrast, an accessibility specialist can do a big impact on how many elderly person or disabled users live independently. For me, knowing that my code directly helps someone feel included would be really rewarding.",
+      "phanTich": [
+        "**FC**: trả lời đầy đủ 4 ý theo trật tự rõ ràng, phát triển được câu chuyện có ví dụ thực tế về ông nội. Điểm dừng ở band 7 là thói quen lặp từ nối (\"actually\" 2 lần, \"and then\" 2 lần, \"really\" 2 lần) kèm một chỗ tự sửa nhẹ (\"unreadable colours — sorry, low-contrast text\") và từ đệm \"I mean\" khi chỉnh ý.",
+        "**LR**: vốn từ chuyên ngành khá tốt và đúng chủ đề (\"visual impairments\", \"low-contrast text\", \"assistive tools\", \"screen readers\", \"inclusive design\", \"hands-on testing\"), nhưng còn lỗi kết hợp từ điển hình: \"do a big impact on\" (chuẩn là \"have a big impact on\" hoặc \"make a real difference to\").",
+        "**GRA**: sử dụng được mệnh đề quan hệ, câu ghép tương phản (\"By contrast\"), danh động từ làm chủ ngữ (\"knowing that my code…\"). Tuy nhiên có 3 lỗi ngữ pháp nhỏ đặc trưng của người Việt: thiếu mạo từ ở \"there is whole career\" (\"a whole career\") và \"makes minor improvement\" (\"a minor improvement\"), cùng lỗi số ít/nhiều ở \"many elderly person\" (phải là \"many elderly people\").",
+        "**P**: cần đọc chắc trọng âm \"accessibility\" /əkˌsesəˈbɪləti/ (nhấn chính ở âm 4), \"specialist\" /ˈspeʃəlɪst/ âm đầu, \"certificate\" /səˈtɪfɪkət/ âm hai (không đọc nặng âm cuối /keɪt/); giữ rõ âm cuối /s/ và /z/ trong \"involves\", \"standards\", \"barriers\" và ngắt nhịp ngắn sau \"Basically,\" để giọng nói thoáng hơn.",
+        "**Muốn lên band 8.0**: thay \"do a big impact\" bằng collocation chuẩn, sửa dứt điểm lỗi thiếu mạo từ và số nhiều, bỏ lặp \"and then / actually\", đồng thời thêm cấu trúc nâng cao như đảo ngữ điều kiện hoặc câu chẻ để tăng độ thuyết phục ở đoạn kết."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a job you would like to pursue in the future.",
+      "band": "Band 8.0",
+      "s": "A role I'd genuinely love to move into over the next few years is digital accessibility engineering. Put simply, it involves auditing websites and mobile apps to ensure that people with visual, hearing, or motor impairments can navigate them without hitting dead ends. Rather than churning out flashy features, you collaborate with designers and developers to weave in things like screen-reader labels, keyboard navigation, and clear colour contrast from the start.\n\nTo do it well, you need an unusual blend of technical rigour and genuine empathy. A degree in computer science or software engineering certainly helps, since you have to read front-end code fluently and spot why an interface breaks under assistive technology. Just as important, though, are patience and the ability to persuade busy product teams that accessibility isn't an optional extra to tack on before launch.\n\nMy interest was sparked completely by accident during a university hackathon last spring. A visually impaired guest tester volunteered to try our team's prototype, and within thirty seconds he was trapped on the sign-up screen because our custom buttons had no text labels. Watching him struggle with something I'd coded so carelessly really hit home — it exposed how many taken-for-granted assumptions I'd been making as a developer.\n\nWhat draws me to this field is how tangible the payoff feels. Much of modern tech work can seem strangely abstract, optimising click rates that nobody notices. Accessibility, on the other hand, quietly opens doors for millions of older and disabled users. Had I not sat beside that tester that afternoon, I'd probably still be chasing conventional backend roles. Instead, I've found a niche that marries what I'm good at with work that genuinely matters.",
+      "phanTich": [
+        "**FC**: mạch nói liền lạc, tự nhiên như đang trò chuyện chuyên sâu về định hướng cá nhân. Bốn ý nối nhau bằng diễn tiến nội dung rõ ràng (bản chất công việc → yêu cầu kỹ năng → bước ngoặt ở buổi hackathon → giá trị lâu dài) mà không cần đánh dấu máy móc. Câu kết đọng lại một thông điệp cá nhân rõ nét.",
+        "**LR**: chọn từ rất chính xác và uyển chuyển: \"auditing websites\", \"churning out flashy features\", \"weave in\", \"technical rigour\", \"optional extra to tack on\", \"taken-for-granted assumptions\", \"tangible payoff\", \"conventional backend roles\", \"marries what I'm good at with…\". Hai cụm hình ảnh \"hitting dead ends\" và \"hit home\" xuất hiện rất khéo, đúng ngữ cảnh nói.",
+        "**GRA**: cấu trúc phức đa dạng và chuẩn xác hoàn toàn: cụm mở gọn \"Put simply\", phân từ \"Rather than churning out…\", \"Watching him struggle…\", \"optimising click rates…\"; đảo ngữ nhấn bổ ngữ \"Just as important, though, are patience…\"; quá khứ hoàn thành tiếp diễn \"I'd been making\"; câu chẻ \"What draws me to this field is…\"; đảo ngữ điều kiện loại 3 hỗn hợp \"Had I not sat beside that tester that afternoon, I'd probably still be chasing…\".",
+        "**P**: trọng âm cần giữ chuẩn ở \"engineering\" /ˌendʒɪˈnɪərɪŋ/ âm ba, \"collaborate\" /kəˈlæbəreɪt/ âm hai, \"prototype\" /ˈprəʊtətaɪp/ âm đầu, \"conventional\" /kənˈvenʃənl/ âm hai; đọc rõ đuôi -ed ở \"sparked\" /t/, \"trapped\" /t/, \"exposed\" /d/; nối âm tự nhiên \"move‿into\", \"tack‿on\", \"hit‿home\"; nhấn tương phản \"strangely ABstract\" ↔ \"TANgible the payoff\" và chậm nhẹ ở câu điều kiện cuối."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Is it important for you to have a clear long-term career plan?",
+      "band": "Band 8.0",
+      "s": "To a point, yes, though I've learnt not to carve it in stone. Having a rough three-year direction stops me from drifting and helps me decide which skills are actually worth investing time in. At the same time, the tech industry shifts so rapidly that a rigid ten-year roadmap usually ends up outdated before you're halfway through it. So I prefer clear short-term milestones with room to pivot.",
+      "phanTich": [
+        "**FC**: trả lời có sắc thái ngay từ đầu (\"To a point, yes\") rồi cân bằng hai vế (ích lợi của hướng đi 3 năm ↔ hạn chế của kế hoạch cứng nhắc 10 năm) trước khi chốt quan điểm cá nhân. Gọn ~69 từ, trôi chảy đúng nhịp Part 1.",
+        "**LR**: cụm từ linh hoạt, tự nhiên: \"carve it in stone\" (một thành ngữ duy nhất dùng rất hợp ngữ cảnh), \"a rough three-year direction\", \"stops me from drifting\", \"rigid ten-year roadmap\", \"short-term milestones\", \"room to pivot\".",
+        "**GRA**: phối hợp mượt danh động từ làm chủ ngữ (\"Having a rough three-year direction stops…\"), mệnh đề quan hệ có giới từ ở cuối (\"which skills are actually worth investing time in\"), và mệnh đề kết quả \"so rapidly that…\".",
+        "**P**: nhấn tương phản \"THREE-year direction\" ↔ \"TEN-year roadmap\", \"SHORt-term milestones\"; trọng âm \"industry\" /ˈɪndəstri/ âm đầu, \"outdated\" /ˌaʊtˈdeɪtɪd/ âm hai; nối âm \"carve‿it‿in\", \"ends‿up‿outdated\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should salary be the main factor when choosing a job?",
+      "band": "Band 8.0",
+      "s": "I'd say salary should be a baseline requirement rather than the sole driver, though that balance obviously shifts depending on your circumstances. If you're supporting parents or paying off tuition, financial stability isn't a luxury — it's non-negotiable, and pretending money doesn't matter is pretty unrealistic. Once a job covers your basic needs and lets you save a modest amount, however, extra pay tends to deliver diminishing returns compared with things like decent management, reasonable hours, or genuine room to grow. Plenty of people chase the highest offer straight out of university, only to burn out within eighteen months because the daily work drains them. So pay ought to filter options in or out, not dictate the final choice on its own.",
+      "phanTich": [
+        "**FC**: câu hỏi mức độ \"To what extent…?\" ⇒ xác lập lập trường có điều kiện ngay câu đầu (\"baseline requirement rather than the sole driver\") → phân tách theo hoàn cảnh tài chính → giải thích cơ chế \"lợi ích giảm dần\" sau ngưỡng đủ sống → dẫn chứng thực tế → đúc kết rõ ràng. Mạch phản biện chắc và sâu.",
+        "**LR**: dùng từ kinh tế – nghề nghiệp vừa vặn, không phô trương: \"baseline requirement\", \"sole driver\", \"non-negotiable\", \"deliver diminishing returns\", \"burn out\", \"drains them\", \"filter options in or out\".",
+        "**GRA**: câu điều kiện loại 1 kết hợp vế giải thích sau gạch ngang, mệnh đề thời gian \"Once a job covers…\", cấu trúc \"only to + V\" diễn tả kết quả trái mong đợi (\"only to burn out within eighteen months\"), và động từ khuyết thiếu \"ought to\" tạo sắc thái lập luận chín chắn.",
+        "**P**: trọng âm \"circumstances\" /ˈsɜːkəmstɑːnsɪz/ âm đầu, \"stability\" /stəˈbɪləti/ âm hai, \"non-negotiable\" /ˌnɒnnɪˈɡəʊʃəbl/ âm ba, \"diminishing\" /dɪˈmɪnɪʃɪŋ/ âm hai; nhấn cặp tương phản \"BASEline requirement\" ↔ \"SOLE driver\", \"FILTER options in or out\" ↔ \"not DICtate the final choice\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Do you think people in the future will change careers far more frequently than previous generations did?",
+      "band": "Band 8.0",
+      "s": "Almost certainly, for both structural and cultural reasons. On the structural side, entire job categories now evolve or shrink within a single decade as automation reshapes how companies operate, so sticking with one narrow specialism for forty years is simply becoming less viable. Culturally, too, younger workers no longer view staying at one employer for life as a badge of honour; if a role stops teaching them anything, they're far more willing to retrain and move across industries. That said, I doubt constant reinvention will be effortless for everyone. Switching tracks gets noticeably harder once you have a family to support, so while career mobility will definitely rise, it may remain a privilege concentrated among people who can afford the time and cost of reskilling.",
+      "phanTich": [
+        "**FC**: dự đoán rõ ngay đầu câu (\"Almost certainly\"), tách hai động lực (cơ cấu thị trường ↔ văn hoá lao động), rồi thêm một nhượng bộ sâu sắc (\"That said…\") chỉ ra bất bình đẳng về khả năng chuyển nghề. Cách triển khai rất đúng chuẩn band 8+.",
+        "**LR**: từ vựng chính xác, sắc thái học thuật vừa phải trong văn nói: \"structural and cultural reasons\", \"narrow specialism\", \"less viable\", \"a badge of honour\", \"constant reinvention\", \"switching tracks\", \"career mobility\", \"cost of reskilling\".",
+        "**GRA**: sử dụng linh hoạt \"as\" chỉ diễn biến song song, danh động từ làm chủ ngữ (\"sticking with one narrow specialism…\", \"Switching tracks…\"), nhượng bộ hai tầng (\"That said… while career mobility will definitely rise, it may remain…\"), và mệnh đề quan hệ xác định ở câu kết.",
+        "**P**: trọng âm \"structural\" /ˈstrʌktʃərəl/ âm đầu, \"automation\" /ˌɔːtəˈmeɪʃn/ âm ba, \"specialism\" /ˈspeʃəlɪzəm/ âm đầu, \"viable\" /ˈvaɪəbl/ âm đầu, \"mobility\" /məʊˈbɪləti/ âm hai; nhấn nhẹ \"NOT everyone\" ngầm qua \"effortless for EVeryone\" và ngắt hơi rõ trước \"That said,\" để báo hiệu chuyển hướng lập luận."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Đủ 4 ý nhưng còn lặp từ nối (\"actually\", \"and then\") và phải chèn chỗ tự sửa (\"unreadable colours — sorry, low-contrast text\", \"I mean, it's not strictly required\").",
+      "band8": "Diễn đạt liền mạch, mở đầu gọn bằng \"Put simply\", chuyển ý tự nhiên qua từng mốc nội dung (\"To do it well…\", \"My interest was sparked…\", \"What draws me to this field…\") và khép bài có sức nặng."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Có một số từ chuyên ngành tốt (\"screen readers\", \"inclusive design\") nhưng vướng collocation chưa chuẩn (\"do a big impact on\") và dùng từ đánh giá chung chung (\"really rewarding\").",
+      "band8": "Từ vựng chính xác, linh hoạt và giàu hình ảnh tự nhiên (\"churning out flashy features\", \"technical rigour\", \"taken-for-granted assumptions\", \"tangible payoff\", \"marries what I'm good at with…\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn 3 lỗi ngữ pháp nhỏ về mạo từ và số nhiều (\"there is whole career\", \"makes minor improvement\", \"many elderly person\") dù ý vẫn dễ hiểu.",
+      "band8": "Gần như không lỗi, dùng tự nhiên đảo ngữ bổ ngữ (\"Just as important, though, are patience…\"), câu chẻ (\"What draws me to this field is…\") và đảo ngữ điều kiện hỗn hợp (\"Had I not sat beside that tester… I'd probably still be chasing…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Dễ đọc sai trọng âm các từ dài như \"accessibility\" hoặc \"certificate\" và mất nhịp nhẹ ở đoạn ngập ngừng sửa từ.",
+      "band8": "Kiểm soát tốt trọng âm từ đa âm tiết (\"collaborate\", \"conventional\", \"engineering\"), phát âm đủ đuôi -ed (\"sparked\" /t/, \"exposed\" /d/) và nhấn tương phản rõ giữa \"abstract\" và \"tangible\"."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "churn out",
+      "vi": "sản xuất hàng loạt một cách vội vã, ít chăm chút chất lượng",
+      "viDu": "I would rather build useful tools than spend my career churning out flashy features nobody needs."
+    },
+    {
+      "en": "hit home",
+      "vi": "khiến ai đó thấm thía, tác động mạnh vào nhận thức",
+      "viDu": "Seeing a visually impaired user struggle with our app really hit home for the whole team."
+    },
+    {
+      "en": "taken-for-granted assumptions",
+      "vi": "những giả định mặc nhiên mà ta ít khi đặt câu hỏi",
+      "viDu": "Testing software with older users quickly exposes our taken-for-granted assumptions about design."
+    },
+    {
+      "en": "tangible payoff",
+      "vi": "thành quả cụ thể, nhìn thấy rõ bằng mắt",
+      "viDu": "What attracts me to healthcare tech is the tangible payoff of seeing patients benefit directly."
+    },
+    {
+      "en": "optional extra",
+      "vi": "phần phụ thêm không bắt buộc",
+      "viDu": "Good companies treat digital accessibility as a core standard rather than an optional extra."
+    },
+    {
+      "en": "deliver diminishing returns",
+      "vi": "mang lại lợi ích tăng thêm ngày càng ít đi",
+      "viDu": "Beyond a comfortable income, working much longer hours for extra pay often delivers diminishing returns."
+    },
+    {
+      "en": "a badge of honour",
+      "vi": "niềm tự hào, dấu ấn đáng hãnh diện",
+      "viDu": "Unlike their parents, many young graduates no longer treat working unpaid overtime as a badge of honour."
+    },
+    {
+      "en": "switch tracks",
+      "vi": "chuyển hướng nghề nghiệp sang một mảng khác",
+      "viDu": "Learning basic data analysis helped my cousin switch tracks from accounting to product management."
+    },
+    {
+      "en": "carve something in stone",
+      "vi": "ấn định cứng nhắc không thể thay đổi",
+      "viDu": "It helps to have clear career goals, but I prefer not to carve my five-year plan in stone."
+    },
+    {
+      "en": "blend of A and B",
+      "vi": "sự kết hợp hài hoà giữa hai yếu tố",
+      "viDu": "Product design appeals to me because it demands a rare blend of analytical thinking and empathy."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "This job can do a big impact on many elderly person.",
+      "dung": "This job can have a real impact on many elderly people.",
+      "viSao": "Dùng \"have an impact on\" (không dùng \"do an impact\") và dạng số nhiều của \"person\" trong ngữ cảnh chung là \"people\"."
+    },
+    {
+      "sai": "I want to apply a job in IT company after graduate.",
+      "dung": "I want to apply for a job at an IT company after graduating.",
+      "viSao": "Thiếu giới từ \"for\" sau \"apply\", thiếu mạo từ \"an\" trước \"IT company\", và sau giới từ \"after\" phải dùng V-ing (\"graduating\") hoặc danh từ (\"graduation\")."
+    },
+    {
+      "sai": "There is whole career focused on helping disabled users.",
+      "dung": "There is a whole career focused on helping disabled users.",
+      "viSao": "Danh từ đếm được số ít \"career\" cần có mạo từ \"a\" đứng trước \"whole\" — lỗi bỏ quên mạo từ rất phổ biến ở người Việt."
+    },
+    {
+      "sai": "Salary is the most important thing for me to choose a job.",
+      "dung": "Salary is the main factor I consider when choosing a job.",
+      "viSao": "Cách diễn đạt \"important thing for me to choose\" mang dấu vết dịch từng chữ từ tiếng Việt; dùng \"main factor\" và \"when choosing\" tự nhiên hơn nhiều."
+    },
+    {
+      "sai": "Phát âm \"certificate\" thành /sɜːtɪfɪˈkeɪt/ (nhấn âm cuối) hoặc \"colleague\" thành /kɒˈliːɡ/.",
+      "dung": "\"certificate\" /səˈtɪfɪkət/ (nhấn âm hai, âm cuối nhẹ /kət/) và \"colleague\" /ˈkɒliːɡ/ (nhấn âm đầu).",
+      "viSao": "Nhầm đuôi danh từ \"-ate\" với động từ và đặt sai trọng âm là hai lỗi phát âm rất hay gặp trong chủ đề công việc."
+    }
+  ]
+}

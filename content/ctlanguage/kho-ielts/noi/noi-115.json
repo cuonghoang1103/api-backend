@@ -1,0 +1,219 @@
+{
+  "id": "noi-115",
+  "nhom": "hoat-dong",
+  "ten": "An activity you do to stay healthy",
+  "tenVi": "Một hoạt động bạn làm để giữ gìn sức khỏe",
+  "moTa": "Part 1: keeping fit · sleep and daily habits · Part 2: an activity you do to stay healthy · Part 3: modern lifestyles, workplace wellbeing and fitness technology",
+  "part1": [
+    {
+      "chuDe": "Keeping fit",
+      "cau": [
+        "What do you usually do to keep fit and healthy?",
+        "Did you play many sports when you were at school?",
+        "Is it easy for people in your city to find places to exercise?"
+      ]
+    },
+    {
+      "chuDe": "Sleep and daily habits",
+      "cau": [
+        "Do you think you get enough sleep during the working week?",
+        "Have your health habits changed much over the last few years?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe an activity that you do to stay healthy.\n\nYou should say:\n• what the activity is\n• when and where you usually do it\n• how you first got into it\n\nand explain how it helps you stay healthy.",
+    "goiY": [
+      "Chọn MỘT hoạt động cụ thể bạn duy trì đều đặn (đánh cầu lông, bơi buổi sáng, tập bodyweight, đạp xe…) thay vì trả lời chung chung \"go to the gym\" để dễ kể chi tiết sống động.",
+      "Bám sát 4 ý thẻ theo thứ tự: HOẠT ĐỘNG LÀ GÌ → LỊCH & ĐỊA ĐIỂM CỤ THỂ → CƠ DUYÊN BẮT ĐẦU (nên có một vấn đề sức khỏe nhỏ thúc đẩy bạn bắt đầu) → LỢI ÍCH THỂ CHẤT & TINH THẦN.",
+      "Chuyển thì động từ mượt giữa các ý: hiện tại đơn cho thói quen đều đặn (\"we book a court twice a week\"), quá khứ đơn + quá khứ hoàn thành cho lúc mới bắt đầu (\"a friend had dropped out\"), và hiện tại hoàn thành tiếp diễn cho quãng thời gian duy trì (\"I've been playing for about a year and a half\").",
+      "Ghi nhớ vài cụm đắt cho chủ đề sức khỏe văn phòng: \"hunched over a laptop\", \"feel like a chore\", \"build up stamina\", \"unplug from screens\", \"clear my head\" — tránh dùng cụm sáo kiểu \"health is wealth\".",
+      "Ở ý cuối, tách rõ HAI khía cạnh (thể chất + tinh thần) rồi khép bài bằng một câu so sánh điều kiện cho thấy vì sao bạn duy trì được môn này lâu dài."
+    ],
+    "cauChot": [
+      "Is this activity popular with people of all ages in your country?",
+      "Would you like to try any other sports or exercises in the future?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Modern lifestyles and staying active",
+      "cau": [
+        "What are the most popular ways for people of different ages to keep fit in your country?",
+        "Why do many office workers struggle to exercise regularly even when they know it is good for them?",
+        "To what extent should employers be responsible for their employees' physical and mental health?"
+      ]
+    },
+    {
+      "chuDe": "Public health and fitness technology",
+      "cau": [
+        "What would happen if governments made public sports facilities completely free for everyone?",
+        "Do you think fitness apps and wearable devices will make people healthier in the long run?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe an activity that you do to stay healthy.",
+      "band": "Band 7.0",
+      "s": "The main activity I do to stay healthy is playing badminton — actually, doubles badminton with a small group of friends. It's a really popular sport in Vietnam, and for me it's the only exercise I've been able to stick with for more than a few months.\n\nWe usually play twice a week, on Tuesday and Thursday evenings around six-thirty, right after we finish work. We rent a playground — sorry, an indoor badminton court — about ten minutes from my flat in Hanoi. There are four of us, mostly former university classmates, so we split the court fee and play for about ninety minutes. And then sometimes we grab a quick drink together afterwards before heading home.\n\nI actually first got into it about a year and a half ago. I am working as a software engineer since two years ago, and during my first year I sat in front of a computer all day without moving much. After a few months, my shoulder and back was always painful, and I felt tired even on weekends. One evening, a friend invited me to join his group because someone couldn't come. I mean, at first I was terrible and missed half the shots, so I was completely exhausted after twenty minutes, but I really enjoyed the friendly competition and decided to keep going.\n\nSince I started to do badminton regularly, I've noticed a big difference. Physically, my posture is much better and I don't get that stiff neck any more. Also, it helps me reduce my heavy stress after work, because you have to focus completely on the shuttlecock, so you stop thinking about work emails. Overall, it help me sleep much better at night.",
+      "phanTich": [
+        "**FC**: Triển khai đủ 4 ý thẻ theo trình tự hợp lý và giữ được độ dài chuẩn 2 phút. Tuy nhiên, còn lặp nhẹ một số từ đệm/từ nối quen thuộc (\"actually\", \"And then\", \"Also\") cùng hai chỗ tự chỉnh câu ngắn (\"rent a playground — sorry, an indoor badminton court —\", \"I mean, at first…\").",
+        "**LR**: Vốn từ rõ ràng, tự nhiên với bối cảnh đời thường (\"stick with\", \"split the court fee\", \"stiff neck\", \"shuttlecock\"), nhưng có 2 lỗi collocation: \"do badminton\" (đúng phải là \"play badminton\") và \"reduce my heavy stress\" (tự nhiên hơn là \"relieve stress\" hoặc \"unwind after a stressful day\").",
+        "**GRA**: Biết dùng hiện tại hoàn thành (\"I've been able to…\", \"I've noticed…\") và mệnh đề quan hệ, nhưng vướng 3 lỗi ngữ pháp điển hình của người học Việt: sai thì với \"since\" ở \"I am working as a software engineer since two years ago\" (đúng: \"I've been working… for two years\"), sai hòa hợp chủ–vị số nhiều ở \"my shoulder and back was always painful\" (đúng: \"were always sore/aching\"), và quên chia ngôi ba số ít ở câu cuối \"it help me sleep\" (đúng: \"it helps me sleep\").",
+        "**P**: Chú ý âm cuối /s/ /t/ /d/ ở \"classmates\" /ˈklɑːsmeɪts/, \"exhausted\" /ɪɡˈzɔːstɪd/, \"helps\" /helps/; giữ đúng trọng âm của \"badminton\" /ˈbædmɪntən/ (âm đầu), \"posture\" /ˈpɒstʃə/ (âm đầu), \"shuttlecock\" /ˈʃʌtlkɒk/ (âm đầu); nối âm \"stick‿with\", \"got‿into‿it\".",
+        "**Muốn lên band 8.0**: Sửa dứt điểm 3 lỗi thì/hòa hợp chủ–vị/chia động từ, thay \"do badminton\" và \"reduce my heavy stress\" bằng cách diễn đạt tự nhiên hơn, đồng thời mở rộng đoạn cuối với cấu trúc so sánh kép hoặc câu điều kiện để câu chuyện có chiều sâu hơn."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe an activity that you do to stay healthy.",
+      "band": "Band 8.0",
+      "s": "The main thing I do to stay healthy is play doubles badminton, which I've been keeping up pretty consistently for the past year and a half. It might sound fairly ordinary in Vietnam, where people play on practically every street corner, but it's been a real turning point for my routine.\n\nI play twice a week, on Tuesday and Thursday evenings around half past six, as soon as I log off from work. Three former university classmates and I book an indoor court about ten minutes from my flat in Hanoi. We split the fee, play non-stop for ninety minutes, and usually end up completely drenched in sweat.\n\nI first got into it almost by accident. After landing my first full-time job as a software developer, I was spending nine hours a day hunched over a laptop, and my neck and lower back were constantly aching. One Thursday, a mate messaged to ask if I could fill in for someone who'd dropped out at the last minute. Even though I was hopelessly rusty and gasping for air after ten minutes, I caught the bug almost immediately because the games were so lively.\n\nPhysically, it's done wonders for my stamina and posture — reaching overhead and moving laterally loosens up all the stiffness from desk work, without ever feeling like a chore. What really keeps me coming back, though, is the mental side of it. It forces me to unplug from screens completely: the faster the rally gets, the less room there is in your head for unfinished tasks or messy code. If I'd tried to drag myself onto a treadmill every evening, I'd have quit within a fortnight, whereas badminton never feels like an obligation.",
+      "phanTich": [
+        "**FC**: Mạch nói tự nhiên, linh hoạt và giàu nhịp điệu: mở bằng nhận xét văn hóa quen thuộc ở Việt Nam, chuyển gọn qua lịch chơi → cơ duyên tình cờ → hai tầng lợi ích (thể chất + tinh thần). Liên kết ý mượt mà không cần từ nối nặng nề (\"I first got into it…\", \"Physically…\", \"What really keeps me coming back, though…\").",
+        "**LR**: Từ vựng chuẩn xác, giàu hình ảnh đời thực: \"log off from work\", \"drenched in sweat\", \"hunched over a laptop\", \"fill in for someone\", \"hopelessly rusty\", \"gasping for air\", \"moving laterally\", \"feeling like a chore\", \"unplug from screens\". Cụm thành ngữ \"caught the bug\" (bắt đầu mê mẩn) được dùng tự nhiên, vừa vặn.",
+        "**GRA**: Phối hợp chắc chắn nhiều cấu trúc nâng cao: hiện tại hoàn thành tiếp diễn (\"I've been keeping up…\"), quá khứ hoàn thành (\"who'd dropped out\"), câu chẻ nhấn ý (\"What really keeps me coming back, though, is…\"), so sánh kép (\"the faster the rally gets, the less room there is…\"), và câu điều kiện loại 3 đối chiếu bằng \"whereas\" (\"If I'd tried…, I'd have quit…, whereas…\").",
+        "**P**: Nhấn rõ tương phản \"PHYSically…\" ↔ \"the MENtal side of it\", và cặp nhịp ở so sánh kép \"the FASTer the rally gets, / the LESS room there is\"; trọng âm chuẩn cho \"consistently\" /kənˈsɪstəntli/ (âm hai), \"stamina\" /ˈstæmɪnə/ (âm đầu), \"laterally\" /ˈlætərəli/ (âm đầu), \"obligation\" /ˌɒblɪˈɡeɪʃn/ (âm ba); nối âm \"log‿off\", \"fill‿in‿for\", \"drenched‿in\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Have your health habits changed much over the last few years?",
+      "band": "Band 8.0",
+      "s": "Quite a bit, actually. When I was at university, I used to pull all-nighters before deadlines and live on instant noodles and iced milk coffee, assuming my body could handle anything. Once I started working full-time, though, that caught up with me pretty fast. Nowadays I'm much more disciplined about going to bed before midnight, cooking simple meals, and getting some proper exercise twice a week.",
+      "phanTich": [
+        "**FC**: Mở bằng cụm đáp tự nhiên (\"Quite a bit, actually\"), dựng rõ bước chuyển quá khứ – hiện tại có nguyên nhân (đi làm toàn thời gian ⇒ sức khỏe xuống dốc nhanh ⇒ thay đổi nề nếp) trong đúng độ dài chuẩn Part 1.",
+        "**LR**: Dùng cụm văn nói rất sát trải nghiệm sinh viên/người mới đi làm Việt Nam: \"pull all-nighters\", \"live on instant noodles\", \"caught up with me\", \"disciplined about\", \"proper exercise\".",
+        "**GRA**: Đối chiếu thời gian mượt bằng \"used to + V\" kết hợp mệnh đề phân từ (\"assuming my body could handle anything\"), \"Once + quá khứ đơn\", và cấu trúc song song sau giới từ \"disciplined about + V-ing\" (\"going…, cooking…, and getting…\").",
+        "**P**: Nhấn đối lập \"at uniVERsity\" ↔ \"NOWadays\"; chú ý trọng âm \"disciplined\" /ˈdɪsəplɪnd/ (âm đầu, c câm), \"assuming\" /əˈsjuːmɪŋ/ (âm hai); nối âm \"Quite‿a‿bit\", \"live‿on\", \"caught‿up‿with\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should employers be responsible for their employees' physical and mental health?",
+      "band": "Band 8.0",
+      "s": "I think employers carry a significant share of the responsibility, though certainly not all of it. After all, people spend a huge chunk of their waking hours at work, so if a company creates an environment with unrealistic deadlines, terrible seating, and a culture of answering messages at eleven at night, it can't really pretend that burnout is purely a personal issue. At the very least, organisations should be expected to provide safe working conditions, reasonable hours, and genuine boundaries between work and rest. That said, you can't expect a boss to police what staff eat for dinner or force them to go for a run. So it works best as a shared arrangement: companies set up a healthy framework, and individuals decide how to take care of themselves outside it.",
+      "phanTich": [
+        "**FC**: Với câu hỏi \"To what extent…?\", câu mở đầu xác định ngay ranh giới trách nhiệm (\"a significant share… though certainly not all of it\"), chứng minh vai trò của doanh nghiệp bằng thực tế công việc cụ thể, rồi dùng \"That said\" để đặt giới hạn hợp lý và chốt bằng mô hình phân vai rõ ràng.",
+        "**LR**: Từ vựng chuẩn chủ đề sức khỏe nơi làm việc, không cứng nhắc: \"a huge chunk of their waking hours\", \"unrealistic deadlines\", \"burnout\", \"genuine boundaries\", \"police what staff eat\" (dùng động từ \"police\" rất tự nhiên nghĩa là giám sát chặt), \"a shared arrangement\", \"a healthy framework\".",
+        "**GRA**: Câu điều kiện loại 1 kết hợp liệt kê song song 3 yếu tố, cấu trúc bị động với động từ khuyết thiếu (\"should be expected to provide…\"), mệnh đề danh ngữ (\"what staff eat for dinner\"), và câu ghép dấu hai chấm tổng kết gọn hai vế đối ứng.",
+        "**P**: Ngắt cụm ý rõ ở \"a sigNIFicant share… though CERtainly not ALL of it\"; trọng âm \"responsibility\" /rɪˌspɒnsəˈbɪləti/ (âm bốn), \"unrealistic\" /ˌʌnrɪəˈlɪstɪk/ (âm ba), \"boundaries\" /ˈbaʊndriz/ (âm đầu), \"arrangement\" /əˈreɪndʒmənt/ (âm hai); nhấn giọng vào \"burnout\" và \"shared arrangement\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Do you think fitness apps and wearable devices will make people healthier in the long run?",
+      "band": "Band 8.0",
+      "s": "They might help at the margins, but I'm sceptical that technology alone will transform public health. On the positive side, things like smartwatches and step counters are great for awareness — a lot of office workers don't realise how sedentary they actually are until a watch buzzes to tell them they've barely walked two thousand steps all day. They can also give beginners a gentle nudge through streaks and reminders. The problem is that the novelty tends to wear off after a few months, and for some people, tracking every calorie or heart-rate dip can even turn exercise into another source of anxiety. Ultimately, lasting health still depends on things an app can't fix, like affordable nutritious food, walkable cities, and having enough free time after work.",
+      "phanTich": [
+        "**FC**: Câu hỏi dự đoán tương lai được mở bằng lập trường tỉnh táo có hedging (\"help at the margins, but I'm sceptical…\"), ghi nhận đúng lợi ích khởi đầu (nhận thức + cú huých nhẹ), chỉ ra hai giới hạn (hết mới lạ + áp lực số liệu), rồi nâng tầm câu trả lời bằng những yếu tố nền tảng ngoài công nghệ.",
+        "**LR**: Từ vựng sắc sảo và đúng ngữ cảnh: \"at the margins\", \"sceptical\", \"sedentary\", \"a gentle nudge\", \"streaks\", \"the novelty tends to wear off\", \"heart-rate dip\", \"walkable cities\". Không dùng sáo ngữ công nghệ.",
+        "**GRA**: Mệnh đề danh ngữ sau tính từ (\"sceptical that…\"), cấu trúc nhấn mức độ (\"how sedentary they actually are until…\"), danh động từ làm chủ ngữ phức (\"tracking every calorie or heart-rate dip can even turn…\"), và mệnh đề quan hệ rút gọn ở câu kết (\"things an app can't fix\").",
+        "**P**: Nhấn rõ \"techNOlogy alone\" để dẫn sang yếu tố nền tảng cuối bài; trọng âm \"sceptical\" /ˈskeptɪkl/ (âm đầu), \"sedentary\" /ˈsedntri/ (âm đầu), \"novelty\" /ˈnɒvlti/ (âm đầu), \"anxiety\" /æŋˈzaɪəti/ (âm hai), \"nutritious\" /njuːˈtrɪʃəs/ (âm hai); nối âm \"wear‿off\", \"turn‿exercise‿into\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 diễn đạt đủ ý nhưng còn dùng từ nối lặp (\"actually\", \"And then\", \"Also\") và có hai chỗ tự sửa khi diễn đạt (\"rent a playground — sorry, an indoor badminton court —\", \"I mean, at first…\"), câu chốt hơi cụt (\"Overall, it help me sleep much better at night\").",
+      "band8": "Bài 8 triển khai mạch lạc, tự nhiên không vấp (\"I first got into it almost by accident…\", \"Physically…\", \"What really keeps me coming back, though…\") và khép lại bằng một phép so sánh giả định sâu sắc (\"If I'd tried to drag myself onto a treadmill…\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài từ đúng chủ đề (\"shuttlecock\", \"stiff neck\") nhưng vẫn sai collocation cơ bản (\"do badminton\", \"reduce my heavy stress\") và diễn đạt thể chất hơi đơn giản (\"was always painful\", \"completely exhausted\").",
+      "band8": "Bài 8 chọn từ vựng chính xác, sinh động (\"drenched in sweat\", \"hunched over a laptop\", \"fill in for someone\", \"hopelessly rusty\", \"gasping for air\", \"unplug from screens\") cùng thành ngữ tự nhiên \"caught the bug\" đặt đúng chỗ."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 vướng 3 lỗi ngữ pháp rõ: dùng hiện tại tiếp diễn với \"since\" (\"I am working… since two years ago\"), sai hòa hợp chủ–vị số nhiều (\"my shoulder and back was\"), và quên chia ngôi ba số ít (\"it help me sleep\").",
+      "band8": "Bài 8 sử dụng đa dạng cấu trúc phức chính xác: hiện tại hoàn thành tiếp diễn (\"I've been keeping up\"), quá khứ hoàn thành (\"who'd dropped out\"), câu chẻ (\"What really keeps me coming back…\"), so sánh kép (\"the faster…, the less…\") và điều kiện loại 3 (\"If I'd tried…, I'd have quit…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều cụm dễ rơi âm cuối /s/ (\"helps\", \"classmates\", \"shots\") và ít cấu trúc nhấn tương phản nên giọng kể dễ đều đều.",
+      "band8": "Bài 8 tận dụng tốt nhịp lên xuống và nhấn tương phản rõ ở \"PHYSically… the MENtal side\" và câu so sánh kép \"the FASTer the rally gets, the LESS room…\", thể hiện ngữ điệu nói tự nhiên của Band 8."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "hunched over a laptop",
+      "vi": "ngồi khom lưng dán mắt vào máy tính xách tay",
+      "viDu": "Spending eight hours hunched over a laptop every day quickly takes a toll on your neck and shoulders."
+    },
+    {
+      "en": "fill in for someone",
+      "vi": "chơi thế / làm thay chỗ cho ai",
+      "viDu": "I only started playing regularly after a colleague asked me to fill in for someone who was away."
+    },
+    {
+      "en": "catch the bug",
+      "vi": "bắt đầu mê mẩn, bị cuốn vào một sở thích",
+      "viDu": "She went along to a climbing gym out of curiosity and caught the bug after her very first session."
+    },
+    {
+      "en": "drenched in sweat",
+      "vi": "ướt đẫm mồ hôi",
+      "viDu": "After ninety minutes of fast doubles matches, all four of us are usually drenched in sweat."
+    },
+    {
+      "en": "feel like a chore",
+      "vi": "cảm thấy như một việc vặt nặng nhọc, gượng ép",
+      "viDu": "The best way to stay active is to pick a sport that never feels like a chore."
+    },
+    {
+      "en": "unplug from screens",
+      "vi": "tạm ngắt kết nối khỏi các màn hình điện tử",
+      "viDu": "An evening badminton game is one of the few times in the week when I properly unplug from screens."
+    },
+    {
+      "en": "do wonders for something",
+      "vi": "mang lại tác dụng tuyệt vời cho điều gì",
+      "viDu": "Switching to regular evening exercise has done wonders for both my sleep and my concentration."
+    },
+    {
+      "en": "a sedentary lifestyle",
+      "vi": "lối sống ít vận động, ngồi nhiều",
+      "viDu": "Many young developers fall into a sedentary lifestyle without even noticing how little they move."
+    },
+    {
+      "en": "the novelty wears off",
+      "vi": "cảm giác mới lạ dần phai nhạt",
+      "viDu": "People often buy expensive fitness trackers, only to stop checking them once the novelty wears off."
+    },
+    {
+      "en": "a gentle nudge",
+      "vi": "một cú huých nhẹ nhàng, lời nhắc khéo",
+      "viDu": "Hourly stand-up reminders can give busy office workers a gentle nudge to stretch their legs."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I like to do badminton with my friends twice a week.",
+      "dung": "I like to play badminton with my friends twice a week.",
+      "viSao": "Với các môn thể thao dùng bóng/cầu và thi đấu (badminton, football, tennis), tiếng Anh luôn dùng \"play\", không dùng \"do\" (\"do\" dùng cho yoga, aerobics, martial arts)."
+    },
+    {
+      "sai": "I am working as a developer since two years ago.",
+      "dung": "I have been working as a developer for two years.",
+      "viSao": "Hành động bắt đầu trong quá khứ kéo dài đến hiện tại phải dùng hiện tại hoàn thành (tiếp diễn), không dùng hiện tại tiếp diễn; và đi với khoảng thời gian phải dùng \"for\", không dùng \"since … ago\"."
+    },
+    {
+      "sai": "Playing sports helps me reduce my heavy stress.",
+      "dung": "Playing sports helps me relieve stress / unwind after work.",
+      "viSao": "Người Việt hay dịch thẳng \"giảm căng thẳng nặng\" thành \"reduce heavy stress\"; collocation tự nhiên là \"relieve/ease stress\" hoặc \"let off steam\"."
+    },
+    {
+      "sai": "My neck and back was painful after sitting all day.",
+      "dung": "My neck and back were aching / sore after sitting all day.",
+      "viSao": "Chủ ngữ ghép \"my neck and back\" là số nhiều nên động từ phải chia \"were\"; đồng thời với nhức mỏi cơ bắp, \"sore\" hoặc \"aching\" tự nhiên hơn \"painful\"."
+    },
+    {
+      "sai": "Phát âm \"sedentary\" nhấn âm hai (/sɪˈdentəri/) và đọc \"stamina\" nhấn âm hai (/stæˈmiːnə/).",
+      "dung": "Cả \"sedentary\" (/ˈsedntri/) và \"stamina\" (/ˈstæmɪnə/) đều nhấn âm ĐẦU.",
+      "viSao": "Đây là hai từ rất đắt ở chủ đề sức khỏe nhưng người Việt thường vô thức chuyển trọng âm vào âm tiết thứ hai."
+    }
+  ]
+}

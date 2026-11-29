@@ -1,0 +1,112 @@
+{
+  "id": "viet2-068",
+  "task": 2,
+  "dang": "adv-disadv",
+  "chuDe": "technology",
+  "ten": "Companies using facial recognition technology in workplaces",
+  "de": "An increasing number of companies are adopting facial recognition technology in the workplace to monitor attendance, control access and track staff activity.\n\nDo the advantages of this practice outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Ngày càng nhiều doanh nghiệp áp dụng công nghệ nhận diện khuôn mặt tại nơi làm việc để chấm công, kiểm soát ra vào và theo dõi hoạt động của nhân viên.\n\nLợi ích của việc này có lớn hơn những bất lợi hay không?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Paraphrase xu hướng doanh nghiệp dùng nhận diện khuôn mặt để chấm công, kiểm soát cửa và theo dõi nhân viên; nêu lập trường đánh giá rõ ràng: dù tiện lợi và tăng an ninh, bất lợi về dữ liệu sinh trắc học và văn hóa tin cậy vẫn lớn hơn trong đa số môi trường làm việc thông thường."
+    },
+    {
+      "phan": "Body 1 (Lợi ích trong vận hành và an ninh)",
+      "y": "Thừa nhận công bằng các điểm mạnh: xác thực không chạm giảm ùn tắc giờ cao điểm ở bệnh viện/nhà máy lớn, xóa tình trạng mất thẻ hay chấm công hộ; tăng độ an toàn ở khu vực hạn chế như phòng thí nghiệm dược phẩm, trung tâm dữ liệu hay kho tiền."
+    },
+    {
+      "phan": "Body 2 (Vì sao bất lợi nặng hơn)",
+      "y": "Phân tích hai rủi ro vượt trội: (1) dữ liệu khuôn mặt không thể đổi mới như mật khẩu hay thẻ từ nên rò rỉ dữ liệu kéo theo nguy cơ đánh cắp danh tính vĩnh viễn; (2) mở rộng camera vào bàn làm việc biến quản lý thành giám sát xâm lấn, làm nhân viên phòng thủ, giảm sáng tạo và tăng nghỉ việc."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại rằng ngoài các khu vực đòi hỏi an ninh đặc biệt, rủi ro quyền riêng tư không thể đảo ngược và tác hại lên tinh thần nhân viên lớn hơn nhiều so với sự tiện lợi hành chính."
+    }
+  ],
+  "tuVung": [
+    { "en": "facial recognition software", "vi": "phần mềm nhận diện khuôn mặt" },
+    { "en": "contactless authentication", "vi": "xác thực không chạm" },
+    { "en": "biometric profiles / data", "vi": "hồ sơ / dữ liệu sinh trắc học" },
+    { "en": "clock in for colleagues", "vi": "chấm công hộ đồng nghiệp" },
+    { "en": "restricted spaces", "vi": "khu vực hạn chế ra vào" },
+    { "en": "irreversible privacy hazards", "vi": "rủi ro quyền riêng tư không thể đảo ngược" },
+    { "en": "identity fraud", "vi": "gian lận, đánh cắp danh tính" },
+    { "en": "intrusive surveillance", "vi": "sự giám sát xâm lấn" },
+    { "en": "routine oversight", "vi": "sự quản lý, theo dõi thông thường" },
+    { "en": "corrosive effect on staff morale", "vi": "tác động bào mòn tinh thần nhân viên" },
+    { "en": "less invasive tools", "vi": "công cụ ít xâm phạm hơn" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Nowadays, many businesses are installing facial recognition systems in offices and factories to record attendance, manage building access, and monitor staff behaviour. Although this technology offers some clear practical benefits for employers, I believe that the disadvantages related to employee privacy and workplace stress outweigh these advantages.\n\nFirst of all, using facial recognition at work can bring many conveniences for both companies and workers. Employees no longer have to carry identity cards or remember passwords, which saves time when entering large buildings during busy morning hours. Moreover, the technology helps prevent staff from clocking in for their colleagues, so payroll records become more accurate and managers can monitor attendance more easily. In high-security areas such as banks or research laboratories, scanning faces also ensures that only authorised people can enter sensitive rooms, reducing the risk of theft or data leaks.\n\nHowever, the drawbacks of this practice are much more serious. To begin with, storing biometric data creates a major security risk because hackers could steal facial records, which could lead to a serious damage for employees' personal lives and financial safety. In addition, some companies might collect this personal data without giving workers a clear choice to refuse. Secondly, constant tracking can make workers feeling watched all the time, creating an uncomfortable environment where trust between managers and staff breaks down. For example, if cameras record how long workers stay at their desks, employees may become anxious and less creative rather than genuinely more productive.\n\nIn conclusion, even though facial recognition technology makes workplace entry faster and improves attendance tracking, I think the disadvantages clearly outweigh the advantages. Protecting employees' personal data and maintaining a healthy, trusting work culture should be far more important than administrative convenience.",
+      "nhanXet": [
+        "**TR**: Trả lời đúng câu hỏi so sánh ('outweigh') với lập trường rõ từ mở bài tới kết bài và bao quát đủ ba ngữ cảnh trong đề (chấm công, ra vào, theo dõi). Tuy nhiên, bài mới chỉ khẳng định bất lợi nặng hơn chứ chưa đào sâu vì sao dữ liệu sinh trắc học nguy hiểm hơn mật khẩu thông thường hay phân biệt giữa khu vực an ninh cao với văn phòng bình thường.",
+        "**CC**: Chia 4 đoạn cân đối, mạch lập luận rõ ràng giữa mặt lợi và mặt hại. Điểm kéo lại ở band 7 là cách nối đoạn và nối ý còn hơi khuôn mẫu ('First of all', 'Moreover', 'However', 'To begin with', 'Secondly', 'In conclusion').",
+        "**LR**: Có nhiều từ vựng sát chủ đề ('biometric data', 'authorised people', 'clocking in', 'payroll records', 'administrative convenience'), nhưng còn cụm chưa chuẩn như 'bring many conveniences' (nên dùng 'offer considerable convenience' vì 'convenience' theo nghĩa tiện lợi nói chung là danh từ không đếm được) và cụm hơi chung chung 'an uncomfortable environment'.",
+        "**GRA**: Dùng được mệnh đề quan hệ không xác định, câu điều kiện và mệnh đề phân từ rút gọn, nhưng mắc 3 lỗi ngữ pháp tiêu biểu: (1) 'many conveniences' → 'considerable convenience'; (2) 'lead to a serious damage for employees' personal lives' → bỏ 'a' và đổi giới từ 'for' thành 'to' ('lead to serious damage to…'); (3) 'make workers feeling watched' → 'make workers feel watched' ('make sb + V nguyên mẫu').",
+        "**Muốn lên band 8.0**: Làm sắc nét phép so sánh vì sao bất lợi vượt trội (tính không thể đặt lại của dữ liệu khuôn mặt; nghịch lý giám sát làm giảm năng suất), khoanh rõ phạm vi áp dụng hợp lý và giảm bớt từ nối liệt kê."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Facial recognition software is increasingly used by employers to log attendance, regulate entry, and even monitor desk activity. While this technology delivers undeniable gains in efficiency and physical security, I contend that its drawbacks for biometric privacy and workplace trust outweigh those advantages in most ordinary business settings.\n\nThe operational appeal of facial scanning is easy to understand. In large hospitals or manufacturing plants where hundreds of workers arrive simultaneously, contactless authentication eliminates queues, lost swipe cards, and the common abuse of colleagues clocking in for one another. Beyond routine administration, the technology genuinely strengthens security in restricted spaces — such as pharmaceutical laboratories, data centres, or cash vaults — where verifying identity accurately prevents costly breaches. Where employers confine facial recognition strictly to such access points, it solves real logistical and safety problems with minimal friction.\n\nYet once companies collect biometric profiles or extend scanning into everyday work areas, the risks become disproportionately severe. Unlike a compromised password or keycard, a person's facial geometry cannot be reset; if an employer's server is breached, staff face permanent exposure to identity fraud. Equally damaging is the cultural cost of continuous monitoring. When software tracks how frequently an employee leaves their workstation or analyses their facial expressions during calls, routine oversight mutates into intrusive surveillance. Workers who feel distrusted rarely produce their best ideas; instead, they grow defensive, performative, and eager to leave, ultimately undermining the very productivity employers hoped to boost.\n\nIn conclusion, although facial recognition streamlines entry and protects sensitive facilities, its irreversible privacy hazards and corrosive effect on staff morale outweigh its convenience for general workplace management. Outside genuinely high-security zones, companies would do far better to rely on less invasive tools.",
+      "nhanXet": [
+        "**TR**: Đáp ứng trọn vẹn câu hỏi đánh giá ('outweigh') bằng lập trường sắc bén và có ranh giới thực tế ('in most ordinary business settings', 'Outside genuinely high-security zones'). Thân 1 công nhận lợi ích xác đáng ở bệnh viện, nhà máy và khu hạn chế; thân 2 chứng minh thuyết phục vì sao rủi ro nặng hơn qua tính không thể đặt lại của dữ liệu khuôn mặt và nghịch lý giám sát làm sụt giảm chính năng suất doanh nghiệp mong muốn.",
+        "**CC**: Chuyển mạch tự nhiên và có lớp lang: từ ưu điểm vận hành/an ninh → ranh giới áp dụng ('Where employers confine…') → đảo chiều sang rủi ro sinh trắc học và văn hóa ('Yet once companies…', 'Equally damaging is…'). Không lạm dụng từ nối liệt kê, liên kết chặt qua tham chiếu ('those advantages', 'such access points', 'the very productivity').",
+        "**LR**: Vốn từ phong phú, chính xác và tự nhiên: 'contactless authentication', 'costly breaches', 'disproportionately severe', 'facial geometry', 'permanent exposure to identity fraud', 'routine oversight mutates into intrusive surveillance', 'performative', 'corrosive effect on staff morale'. Không có lỗi collocation hay từ sáo rỗng.",
+        "**GRA**: Kiểm soát tốt nhiều cấu trúc linh hoạt: mệnh đề trạng ngữ chỉ phạm vi ('Where employers confine…'), đảo ngữ nhấn mạnh ('Equally damaging is the cultural cost…'), câu ghép dấu chấm phẩy, mệnh đề phân từ chỉ hệ quả ('ultimately undermining the very productivity employers hoped to boost') và cấu trúc đối chiếu 'Unlike…'; không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ lợi – hại và khẳng định bất lợi lớn hơn, nhưng lập luận về rủi ro dữ liệu còn chung ('hackers could steal facial records') và chưa phân tách khu an ninh cao với văn phòng thường.",
+      "band8": "Chứng minh rõ trọng lượng vượt trội của bất lợi qua cơ chế đặc thù ('a person's facial geometry cannot be reset') và nghịch lý năng suất, đồng thời khoanh ranh giới rõ cho 'genuinely high-security zones'."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Chủ yếu nối ý bằng chuỗi dấu hiệu quen thuộc ('First of all', 'Moreover', 'However', 'To begin with', 'Secondly').",
+      "band8": "Chuyển hướng mượt bằng câu điều kiện ranh giới ('Where employers confine…') và câu chuyển đối lập tự nhiên ('Yet once companies…', 'Equally damaging is…')."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng sai số nhiều với danh từ không đếm được ('bring many conveniences') và một số diễn đạt còn chung chung ('an uncomfortable environment', 'much more serious').",
+      "band8": "Dùng cụm từ chuẩn xác, giàu sắc thái học thuật như 'contactless authentication', 'disproportionately severe', 'mutates into intrusive surveillance' và 'corrosive effect on staff morale'."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn 3 lỗi ngữ pháp nhỏ về danh từ không đếm được, giới từ và mẫu động từ ('many conveniences', 'a serious damage for', 'make workers feeling watched').",
+      "band8": "Vận dụng chính xác đảo ngữ ('Equally damaging is…'), mệnh đề 'Where…', dấu chấm phẩy liên kết chặt và cụm phân từ rút gọn ('ultimately undermining…') không lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "bring many conveniences for companies",
+      "dung": "offer considerable convenience to companies",
+      "viSao": "'Convenience' với nghĩa 'sự tiện lợi' là danh từ không đếm được nên không đi với 'many' hay thêm '-s'; chỉ đếm được khi chỉ tiện nghi vật chất ('modern conveniences')."
+    },
+    {
+      "sai": "cause a serious damage for employees",
+      "dung": "cause serious damage to employees",
+      "viSao": "'Damage' (thiệt hại) là danh từ không đếm được nên không dùng mạo từ 'a', và luôn đi với giới từ 'to' (damage to sth/sb), không phải 'for'."
+    },
+    {
+      "sai": "make employees feeling stressed",
+      "dung": "make employees feel stressed",
+      "viSao": "Cấu trúc chủ động của 'make' là 'make somebody + V nguyên mẫu (bare infinitive)', không dùng V-ing."
+    },
+    {
+      "sai": "steal personal informations",
+      "dung": "steal personal information / data",
+      "viSao": "'Information' không đếm được trong tiếng Anh nên không bao giờ có dạng số nhiều 'informations'."
+    },
+    {
+      "sai": "concerned about the privacy at work",
+      "dung": "concerned about privacy at work",
+      "viSao": "Khi nói về 'quyền riêng tư' nói chung, không đặt 'the' trước danh từ trừu tượng 'privacy'."
+    }
+  ]
+}

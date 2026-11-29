@@ -1,0 +1,220 @@
+{
+  "id": "noi-077",
+  "nhom": "trai-nghiem",
+  "ten": "A time when you helped a stranger",
+  "tenVi": "Một lần bạn giúp đỡ một người lạ",
+  "moTa": "Part 1: helping others & neighbours · Part 2: a time when you helped someone you did not know · Part 3: everyday kindness, urban trust and community service",
+  "part1": [
+    {
+      "chuDe": "Helping others",
+      "cau": [
+        "Do you often help friends or family members with everyday tasks?",
+        "What kind of things do people usually ask you for help with?",
+        "How do you feel when you have to ask someone else for a favour?"
+      ]
+    },
+    {
+      "chuDe": "Neighbours and community",
+      "cau": [
+        "Do you know most of the people who live near you?",
+        "Why do you think neighbours in big cities sometimes know very little about one another?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you helped someone you did not know.\n\nYou should say:\n• who the person was and where you met them\n• what problem they were having\n• how you helped them\n\nand explain how you felt about the experience afterwards.",
+    "goiY": [
+      "Chọn một tình huống giúp đỡ ĐỜI THƯỜNG nhưng có chi tiết cụ thể (chỉ đường cho người lớn tuổi từ quê lên, giúp người bị hỏng xe hoặc lạc bến xe buýt) — không cần câu chuyện anh hùng; chi tiết nhỏ, thật sẽ dễ nói tự nhiên và giàu cảm xúc hơn.",
+      "Dẫn chuyện theo 4 nhịp rõ ràng: khung cảnh lúc gặp (thời tiết, giờ cao điểm, người đó trông thế nào) → rắc rối họ đang kẹt (tại sao họ không tự xử lý được) → từng bước bạn làm để giúp → cảm xúc và suy ngẫm đọng lại sau đó.",
+      "Phối hợp bộ thì kể chuyện cho mượt: quá khứ tiếp diễn dựng nền ('I was heading back…', 'commuters were rushing past…'), quá khứ hoàn thành cho việc xảy ra trước ('his phone had died', 'he'd just got off a coach'), và quá khứ đơn cho chuỗi hành động chính.",
+      "Dùng các cụm miêu tả cảm xúc và giao tiếp tự nhiên thay cho 'very worried / very happy': visibly flustered, put someone's mind at ease, caught up in our own bubbles, go a long way, turn someone's evening around.",
+      "Kết bài bằng một nhận xét trung thực về chính mình (ví dụ thú nhận ban đầu suýt bước qua như bao người khác, và nhận ra chỉ mười lăm phút nhỏ bé lại có ý nghĩa thế nào) — tránh giọng kể khoe công."
+    ],
+    "cauChot": [
+      "Did you ever see that person again afterwards?",
+      "Would you say people in your city are generally willing to help strangers?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Helping strangers in modern society",
+      "cau": [
+        "In what ways does helping strangers in small towns differ from helping strangers in large cities?",
+        "Why are some people hesitant to step in and help a stranger in public?",
+        "To what extent should schools make community service a compulsory part of education?"
+      ]
+    },
+    {
+      "chuDe": "Trust and kindness in the future",
+      "cau": [
+        "What would happen to a neighbourhood if residents relied entirely on paid services and apps rather than helping one another?",
+        "Do you think digital technology will make it easier or harder for strangers to trust one another in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you helped someone you did not know.",
+      "band": "Band 7.0",
+      "s": "I would like to describe a time last year when I helped an elderly man near a busy bus station in Ho Chi Minh City. I was a final-year IT student walking to the bus stop after an evening class. Actually, it was Friday rush hour, so the pavement was crowded with people hurrying home.\n\nI noticed an old man in his late sixties standing by the entrance with two heavy plastic bags. He was look very confused, and he kept holding out a small paper — I mean, a piece of paper — to people passing by, but most commuters just walked straight past. When I stopped to ask, he explained he had just come from the Mekong Delta to visit his daughter. However, he could not find her rented room because the street address had a confusing alley number, and also his basic phone ran out of battery — sorry, had run out of battery during the coach trip.\n\nSo I used my own smartphone to call his daughter's number written on the paper and explained where we were standing. And then I checked the alley on my map app and realised it was only a ten-minute walk away. Since his bags were really heavy, I offered to carry one of them and walked with him to the entrance of the alley, where his daughter came out to meet him. She thanked me warmly and offered me some countryside fruit.\n\nAfterwards, I felt a warm heart, even though it only took fifteen minutes of my evening. Actually, it showed me how stressful big cities feel for older people without smartphones, and I was glad I gave him a big help.",
+      "phanTich": [
+        "**FC**: Kể đủ 4 ý theo đúng trình tự thẻ với bối cảnh gần gũi, dễ hình dung. Tuy nhiên còn lặp từ nối ('Actually', 'So', 'And then') và xuất hiện hai lần dừng tự sửa nhẹ ('a small paper — I mean, a piece of paper —', 'ran out of battery — sorry, had run out of battery') — biểu hiện điển hình của band 7 khi vừa kể vừa soát độ chính xác.",
+        "**LR**: Vốn từ đủ rõ ràng để tường thuật sự việc ('rush hour', 'pavement', 'commuters', 'confusing alley number'). Nhưng còn hai cụm dịch sát tiếng Việt chưa tự nhiên: 'felt a warm heart' (nên là 'felt genuinely warmed' hoặc 'left me feeling quietly pleased') và 'gave him a big help' (không đi với 'big help' kiểu này, nên đổi thành 'was able to lend him a hand' hoặc 'helped him out').",
+        "**GRA**: Biết tự sửa thì quá khứ hoàn thành ('had run out of battery') và dùng được mệnh đề quan hệ nơi chốn ('where his daughter came out…'). Dù vậy vẫn mắc lỗi ngữ pháp khá lộ ở động từ to be + động từ nguyên mẫu ('He was look very confused' → phải là 'He looked very confused') và mở bài hơi công thức ('I would like to describe…').",
+        "**P**: Chú ý trọng âm 'elderly' /ˈeldəli/ (âm đầu), 'confusing' /kənˈfjuːzɪŋ/ (âm hai), 'commuters' /kəˈmjuːtəz/ (âm hai), 'entrance' /ˈentrəns/ (âm đầu). Bật rõ âm cuối -ed trong 'noticed' /t/, 'offered' /d/, 'crowded' /ɪd/ và nối âm ở 'walked‿with him', 'ran‿out‿of battery'.",
+        "**Muốn lên band 8.0**: Loại bỏ lỗi cơ bản 'was look', thay hai cụm dịch word-by-word bằng cách diễn đạt tự nhiên, bỏ các từ đệm lặp 'Actually / So / And then', và thêm chiều sâu phản chiếu ở phần kết (so sánh khoảnh khắc suýt bỏ qua với cảm giác sau khi dừng lại)."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you helped someone you did not know.",
+      "band": "Band 8.0",
+      "s": "One moment that still stands out to me happened last autumn near a busy bus interchange in Ho Chi Minh City. I was heading back to my dorm on a humid Friday evening, headphones on, with commuters rushing to beat the traffic.\n\nNear the kerb, I spotted an elderly man in his late sixties clutching two bulging woven bags and a smudged scrap of paper. He looked visibly flustered, glancing up whenever someone walked past, though most commuters barely broke stride. I paused and asked if he was alright. It turned out he'd just got off a provincial coach to visit his daughter, only to get stuck: her room was tucked inside one of those mazes of narrow alleys, and his keypad phone had died on the way.\n\nI rang his daughter from my phone to put both their minds at ease and tell her where we were. After pulling up the address on a map app, I realised the alley entrance was only ten minutes away on foot, so I grabbed one of his heavy bags — which smelled faintly of dried mangoes — and walked him over. By the time we reached the corner, his daughter was already waving from the doorway, looking hugely relieved.\n\nWhat stayed with me afterwards wasn't just the warm feeling of doing a good deed; it was how close I'd come to walking straight past him. Had I kept walking, I'd have forgotten about him within five minutes. Seeing how fifteen minutes of my time could completely turn a stranger's evening around reminded me how intimidating a fast-moving city must feel without a smartphone, and how far a tiny gesture can really go.",
+      "phanTich": [
+        "**FC**: Vào chuyện thẳng và giàu hình ảnh ('One moment that still stands out to me…'), đi mượt qua đủ 4 ý của thẻ với mạch chuyển tự nhiên theo dòng sự việc ('Near the kerb…', 'It turned out…', 'By the time we reached…', 'What stayed with me afterwards…'). Độ dài chuẩn 2 phút, chi tiết vừa đủ đắt (mùi xoài khô, tai nghe, dòng người vội vã) giúp câu chuyện sống động mà không lan man.",
+        "**LR**: Từ vựng miêu tả tinh tế, giàu cảm quan mà vẫn rất đời thường: 'bulging woven bags', 'smudged scrap of paper', 'visibly flustered', 'barely broke stride', 'mazes of narrow alleys', 'put both their minds at ease', 'turn a stranger's evening around'. Thành ngữ 'barely broke stride' và cụm kết 'how far a tiny gesture can really go' dùng cực kỳ tiết chế và tự nhiên.",
+        "**GRA**: Phối hợp nhuần nhuyễn quá khứ tiếp diễn dựng nền ('heading back…', 'rushing to beat…'), quá khứ hoàn thành ('he'd just got off…', 'had died…', 'how close I'd come to walking…'), câu chẻ tương phản ('What stayed with me afterwards wasn't just…; it was…'), đảo ngữ điều kiện loại 3 ('Had I kept walking, I'd have forgotten…') và danh động từ làm chủ ngữ ('Seeing how fifteen minutes… reminded me…').",
+        "**P**: Nhấn rõ cặp tương phản ở câu chẻ 'WASN'T just the warm feeling… it was how CLOSE I'd come to walking straight PAST him'; trọng âm chuẩn 'interchange' /ˈɪntətʃeɪndʒ/ (âm đầu), 'flustered' /ˈflʌstəd/ (âm đầu), 'provincial' /prəˈvɪnʃl/ (âm hai), 'intimidating' /ɪnˈtɪmɪdeɪtɪŋ/ (âm hai); nối âm 'turned‿out', 'grabbed‿one‿of his', 'walked‿him‿over'.",
+        "**Muốn lên band 8.5**: Giữ một khoảng nghỉ ngắn đầy chủ ý trước câu đảo ngữ 'Had I kept walking…' và hạ giọng trầm hơn ở câu kết để nhấn sắc thái tự chiêm nghiệm."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "How do you feel when you have to ask someone else for a favour?",
+      "band": "Band 8.0",
+      "s": "To be honest, I feel a bit awkward about it at first, mainly because I hate feeling like I'm imposing on someone's time. So if it's something I can figure out by myself, even if it takes twice as long, I usually will. That said, once I remind myself how happy I actually feel when a friend asks me for help, it becomes much easier to swallow my pride and just ask.",
+      "phanTich": [
+        "**FC**: Trả lời thật và có sắc thái tâm lý rõ ngay từ đầu ('feel a bit awkward about it at first'), nêu thói quen cá nhân rồi lật nhẹ bằng một góc nhìn trưởng thành hơn ('That said, once I remind myself…'), dài ~72 từ — rất vừa nhịp Part 1.",
+        "**LR**: Các cụm văn nói tự nhiên và giàu sắc thái: 'imposing on someone's time', 'figure out by myself', 'twice as long', 'swallow my pride'.",
+        "**GRA**: Kết hợp gọn câu điều kiện lồng nhượng bộ ('if it's something I can figure out…, even if it takes twice as long, I usually will' — có ellipsis tự nhiên cuối câu), cùng cấu trúc mệnh đề thời gian ('once I remind myself how happy I actually feel…').",
+        "**P**: Nhấn nhẹ tương phản 'when a FRIEND asks ME for help'; trọng âm 'awkward' /ˈɔːkwəd/ (âm đầu, âm cuối /əd/ yếu), 'imposing' /ɪmˈpəʊzɪŋ/ (âm hai); nối âm 'imposing‿on someone's time', 'figure‿out'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why are some people hesitant to step in and help a stranger in public?",
+      "band": "Band 8.0",
+      "s": "I think it's rarely pure selfishness; more often it's a mix of caution and social awkwardness. In big cities especially, people are constantly warned about scams or sudden confrontations, so their first instinct when a stranger approaches is to stay guarded rather than get involved. On top of that, when a street is crowded, there's a strange tendency to assume somebody more qualified — or simply less busy — is about to step up, which means everyone ends up waiting for someone else to move first. People also worry about misreading the situation and embarrassing themselves if the person didn't actually want help. Put those three doubts together, and walking past starts to feel like the safest default.",
+      "phanTich": [
+        "**FC**: Bác bỏ cách nhìn phiến diện ngay câu mở ('rarely pure selfishness') rồi bóc tách ba cơ chế tâm lý – xã hội rõ rệt (cảnh giác rủi ro/lừa đảo, hiệu ứng đám đông ỷ lại, và nỗi sợ hiểu nhầm gây ngại ngùng), khép bằng một câu tổng hợp sắc sảo ('Put those three doubts together…').",
+        "**LR**: Từ vựng chuẩn xác cho chủ đề tâm lý xã hội: 'pure selfishness', 'social awkwardness', 'sudden confrontations', 'stay guarded', 'step up', 'misreading the situation', 'the safest default'. Dùng hedging hợp lý ('I think', 'rarely', 'more often', 'a strange tendency').",
+        "**GRA**: Cấu trúc đa dạng: cặp đối lập 'rather than', mệnh đề quan hệ nối kết quả ('which means everyone ends up waiting…'), câu điều kiện ngầm định bằng mệnh lệnh thức ('Put those three doubts together, and walking past starts to feel…'), và cụm chêm giữa dấu gạch ngang ('— or simply less busy —').",
+        "**P**: Nhấn tương phản 'RARELY pure SELFishness; more OFten it's a mix of CAUtion and social AWKwardness'; trọng âm 'confrontations' /ˌkɒnfrʌnˈteɪʃnz/ (âm ba), 'qualified' /ˈkwɒlɪfaɪd/ (âm đầu), 'embarrassing' /ɪmˈbærəsɪŋ/ (âm hai), 'default' /dɪˈfɔːlt/ (âm hai); ngắt nhịp rõ quanh cụm chêm."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should schools make community service a compulsory part of education?",
+      "band": "Band 8.0",
+      "s": "I'm broadly in favour of including it, though I think keeping it short and genuinely meaningful matters far more than chasing a high number of mandatory hours. On the positive side, nudging teenagers out of their academic bubble to help at a local library, clean up a canal, or spend time with elderly residents teaches practical empathy that no textbook can really deliver. However, the moment community service becomes just another box to tick for a university application, students can easily grow cynical and treat it like an unpaid chore. So ideally, schools should require a modest baseline while letting pupils choose causes they actually care about, because voluntary ownership is what turns an obligation into a lasting habit.",
+      "phanTich": [
+        "**FC**: Xác định lập trường có điều kiện ngay câu đầu ('broadly in favour…, though…'), cân bằng rõ hai mặt (lợi ích giáo dục sự thấu cảm thực tế ↔ nguy cơ biến thành thủ tục đối phó để làm đẹp hồ sơ), rồi đề xuất giải pháp dung hòa ('a modest baseline while letting pupils choose…').",
+        "**LR**: Diễn đạt sắc bén, giàu hình ảnh: 'nudging teenagers out of their academic bubble', 'practical empathy', 'another box to tick', 'grow cynical', 'an unpaid chore', 'a modest baseline', 'voluntary ownership'.",
+        "**GRA**: Danh động từ làm chủ ngữ ('keeping it short… matters far more than chasing…', 'nudging teenagers… teaches…'), mệnh đề thời gian nhấn mạnh ('the moment community service becomes…'), mệnh đề câu chẻ khép bài ('voluntary ownership is what turns an obligation into a lasting habit').",
+        "**P**: Nhấn tương phản 'turns an obliGAtion into a LASTing HAbit'; trọng âm 'compulsory' /kəmˈpʌlsəri/ (âm hai), 'mandatory' /ˈmændətəri/ (âm đầu), 'empathy' /ˈempəθi/ (âm đầu), 'cynical' /ˈsɪnɪkl/ (âm đầu), 'obligation' /ˌɒblɪˈɡeɪʃn/ (âm ba); bật rõ âm cuối /t/ ở 'short', 'modest' và âm /z/ ở 'causes'."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 mở đầu công thức ('I would like to describe…'), lặp các từ nối quen thuộc ('Actually', 'So', 'And then') và hai lần khựng tự sửa ('a small paper — I mean, a piece of paper —', 'ran out of battery — sorry, had run out of battery').",
+      "band8": "Bài 8 vào chuyện ngay bằng khung cảnh sống động ('One moment that still stands out to me…'), chuyển nhịp bằng chi tiết tự nhiên ('Near the kerb…', 'By the time we reached…') và khép bằng nhận xét tự soi chiếu sâu sắc thay vì chỉ nói vui."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 diễn đạt hiểu được ý nhưng dính hai cụm dịch sát tiếng Việt không tự nhiên là 'felt a warm heart' và 'gave him a big help', đồng thời mô tả nhân vật còn khá chung chung ('two heavy plastic bags', 'very confused').",
+      "band8": "Bài 8 chọn từ cụ thể và giàu cảm quan ('bulging woven bags', 'smudged scrap of paper', 'visibly flustered', 'barely broke stride', 'put both their minds at ease') và giữ thành ngữ tiết chế, đúng chỗ."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc một lỗi ngữ pháp rõ ('He was look very confused') và chủ yếu dựa vào câu đơn, câu ghép cơ bản với 'and / so / because'.",
+      "band8": "Bài 8 sạch lỗi và vận dụng tự nhiên câu chẻ tương phản ('What stayed with me afterwards wasn't just…; it was…'), quá khứ hoàn thành ('how close I'd come to walking…') và đảo ngữ điều kiện loại 3 ('Had I kept walking, I'd have forgotten…')."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ bị đều giọng vì ít cấu trúc tương phản; người Việt ở band này thường quên bật đuôi -ed trong 'noticed', 'offered' và dễ nhầm trọng âm 'commuters' hoặc 'confusing'.",
+      "band8": "Bài 8 tạo rõ cao độ nhấn tương phản ('WASN'T just the warm feeling… how CLOSE I'd come to walking straight PAST him'), đọc chuẩn các từ khó như 'provincial' /prəˈvɪnʃl/, 'intimidating' /ɪnˈtɪmɪdeɪtɪŋ/ và nối âm tự nhiên."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "visibly flustered",
+      "vi": "trông rõ vẻ lúng túng, bối rối",
+      "viDu": "The elderly passenger looked visibly flustered as buses kept pulling in and out of the crowded terminal."
+    },
+    {
+      "en": "barely break stride",
+      "vi": "hầu như không hề dừng bước hay chậm lại",
+      "viDu": "During evening rush hour, most commuters are so focused on getting home that they barely break stride when someone looks lost."
+    },
+    {
+      "en": "put someone's mind at ease",
+      "vi": "làm cho ai đó yên tâm, bớt lo lắng",
+      "viDu": "A two-minute phone call to his daughter was enough to put both of their minds at ease."
+    },
+    {
+      "en": "turn someone's evening around",
+      "vi": "làm thay đổi hẳn buổi tối (đang căng thẳng thành nhẹ nhõm) của ai đó",
+      "viDu": "It surprised me how easily fifteen minutes of simple help could turn a stranger's stressful evening around."
+    },
+    {
+      "en": "go a long way",
+      "vi": "có tác dụng lớn, mang lại nhiều giá trị hơn tưởng tượng",
+      "viDu": "In a fast-paced city, a small gesture of patience towards a newcomer can go a remarkably long way."
+    },
+    {
+      "en": "impose on someone's time",
+      "vi": "làm phiền thời gian của ai đó",
+      "viDu": "Many people hesitate to ask neighbours for a favour because they hate feeling like they are imposing on their neighbours' time."
+    },
+    {
+      "en": "stay guarded",
+      "vi": "giữ thái độ đề phòng, cảnh giác",
+      "viDu": "After hearing endless stories about street scams, city residents often choose to stay guarded around strangers."
+    },
+    {
+      "en": "step in",
+      "vi": "chủ động bước vào can thiệp hoặc giúp đỡ",
+      "viDu": "When everyone assumes another bystander will step in, a person who genuinely needs assistance can be left waiting."
+    },
+    {
+      "en": "another box to tick",
+      "vi": "một đầu mục làm cho xong thủ tục, thiếu thực chất",
+      "viDu": "Compulsory volunteering loses its educational value the moment students treat it as just another box to tick."
+    },
+    {
+      "en": "practical empathy",
+      "vi": "sự thấu cảm thực tế (qua trải nghiệm hành động, không chỉ lý thuyết)",
+      "viDu": "Helping elderly neighbours with everyday errands builds a kind of practical empathy that classroom lessons rarely match."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "He was look very confused.",
+      "dung": "He looked very confused. / He was looking very confused.",
+      "viSao": "Không bao giờ ghép 'was/were' trực tiếp với động từ nguyên mẫu ('look'); với động từ chỉ trạng thái cảm nhận như 'look + tính từ', dùng quá khứ đơn 'looked' là tự nhiên nhất."
+    },
+    {
+      "sai": "I gave him a big help.",
+      "dung": "I lent him a hand / I helped him out / I was able to help him a lot.",
+      "viSao": "Lỗi nằm ở động từ: dùng 'be a big help' hoặc 'give/lend someone a hand', 'help someone out'; không nói 'give a big help'."
+    },
+    {
+      "sai": "Afterwards, I felt a warm heart.",
+      "dung": "Afterwards, I felt genuinely warmed / It really warmed my heart.",
+      "viSao": "Dịch từng chữ từ 'cảm thấy ấm lòng' sang 'felt a warm heart' không tồn tại trong tiếng Anh tự nhiên; dùng 'it warmed my heart' hoặc 'felt quietly pleased'."
+    },
+    {
+      "sai": "He held a small paper with the address.",
+      "dung": "He was holding a small piece/scrap of paper with the address.",
+      "viSao": "'Paper' (tờ giấy viết ghi chú) là danh từ không đếm được nên cần đơn vị 'a piece/scrap of paper'; 'a paper' thường mang nghĩa tờ báo hoặc bài nghiên cứu."
+    },
+    {
+      "sai": "Đọc 'compulsory' nhấn âm đầu /ˈkɒmpʌlsəri/ hoặc đọc đuôi 'awkward' thành /ˈɔːkwɔːd/.",
+      "dung": "'compulsory' /kəmˈpʌlsəri/ (nhấn âm hai); 'awkward' /ˈɔːkwəd/ (âm cuối /wəd/, nguyên âm yếu /ə/, không phải /ɔː/).",
+      "viSao": "Cả hai từ này đều rất hay dùng khi bàn về giúp đỡ người khác và hoạt động cộng đồng; đọc sai âm hoặc sai trọng âm dễ gây ngắt mạch nghe."
+    }
+  ]
+}

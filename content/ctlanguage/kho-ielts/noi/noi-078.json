@@ -1,0 +1,219 @@
+{
+  "id": "noi-078",
+  "nhom": "trai-nghiem",
+  "ten": "A time when you had to wait for something important",
+  "tenVi": "Một lần bạn phải chờ đợi một điều quan trọng",
+  "moTa": "Part 1: patience · waiting in daily life · Part 2: a time when you had to wait for something important · Part 3: patience in modern society, instant gratification and long-term goals",
+  "part1": [
+    {
+      "chuDe": "Waiting in daily life",
+      "cau": [
+        "Do you consider yourself a patient person?",
+        "What do you usually do to pass the time when you have to wait in a queue?",
+        "Does waiting in heavy traffic annoy you more than waiting for a friend who is late?"
+      ]
+    },
+    {
+      "chuDe": "Patience and time",
+      "cau": [
+        "Are there any situations where you do not mind waiting at all?",
+        "Do you think people today are less patient than people were in the past?",
+        "How do you usually feel when you are waiting for important news or results?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you had to wait for something important.\n\nYou should say:\n• what you were waiting for\n• how long you had to wait\n• what you did while you were waiting\n\nand explain how you felt during and after the wait.",
+    "goiY": [
+      "Chọn một cuộc chờ đợi có HỆ QUẢ RÕ (kết quả phỏng vấn công việc đầu tiên, kết quả học bổng, giấy báo nhập học hoặc phản hồi visa) chứ đừng chọn chờ xe buýt hay xếp hàng mua trà sữa — đề yêu cầu \"something important\".",
+      "Tách rõ 4 chặng theo thẻ: đang chờ điều gì & vì sao nó quan trọng → thời gian chờ (tạo tương phản giữa dự kiến và thực tế, ví dụ hẹn 5 ngày nhưng kéo dài gần 3 tuần) → hành động cụ thể trong lúc chờ (từ lo lắng kiểm tra email liên tục đến việc tự lập lại nhịp sinh hoạt) → cảm xúc TRONG lúc chờ và SAU khi có kết quả.",
+      "Phối thì chính xác: quá khứ đơn cho diễn biến chính; quá khứ hoàn thành cho việc đã làm trước lúc chờ (\"I'd stumbled slightly on one question\"); quá khứ tiếp diễn cho trạng thái kéo dài (\"I was refreshing my inbox every ten minutes\").",
+      "Tránh lặp \"very nervous / very happy\": dùng các sắc thái cụ thể hơn như \"stuck in limbo\", \"on edge\", \"put my mind at ease\", \"sheer relief\", \"take my mind off it\".",
+      "Đoạn kết nên chỉ ra sự chuyển biến cảm xúc bất ngờ (thay vì vui vỡ oà lại thấy nhẹ nhõm đến lặng người) kèm một bài học ngắn về cách đối mặt với sự bất định."
+    ],
+    "cauChot": [
+      "Did that experience make you more patient in other situations?",
+      "When you are waiting for big news, do you prefer to talk about it with others or keep it to yourself?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Patience in modern society",
+      "cau": [
+        "In what kinds of situations do people in your country most often have to wait?",
+        "Why do modern technologies seem to have made people less willing to wait?",
+        "To what extent is patience still an essential skill for success at work or university?"
+      ]
+    },
+    {
+      "chuDe": "Waiting and decision-making",
+      "cau": [
+        "What would happen if people always got what they wanted instantly without waiting?",
+        "Do you think future generations will find it harder to commit to long-term goals that take years to pay off?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you had to wait for something important.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a time when I had to wait for the final result of a graduate software developer job I applied for last year in Ho Chi Minh City. It was my first serious application after finishing university, and the company worked on mobile apps that I actually used every day, so I really wanted to get in.\n\nAfter the technical interview, the HR team told me they would reply within five working days. However, I ended up waiting for about two weeks — sorry, nearly three weeks in total, because the hiring manager had to go on a sudden business trip. That extra delay felt like one of the longest week of my life.\n\nDuring the first few days, I kept checking my email all the time, even late at night. Actually, I couldn't focus on anything properly because I kept replaying the interview answers in my head. And then I realised that worrying wouldn't change anything, so I tried to kill my worry by keeping busy. I spent my mornings fixing small bugs in a personal coding project, and in the evenings I went jogging near my apartment and prepared for another interview.\n\nDuring the wait, I felt under heavy stress, I mean, not only because I wanted the job, but because I didn't know if I should renew my room contract or keep searching. When the offer email finally comes into my inbox on a Thursday morning, I was honestly more relieved than excited. Looking back, waiting for email like that taught me how to stay calm when things are outside my control.",
+      "phanTich": [
+        "**FC**: trả lời đầy đủ 4 ý theo đúng thứ tự thẻ và giữ mạch kể hợp lý (~270 từ). Tuy nhiên, còn lặp từ nối \"actually\" (2 lần) và \"and then\", có chỗ tự sửa nhẹ kiểu tìm mốc chính xác (\"about two weeks — sorry, nearly three weeks\") và ngập ngừng \"I mean\" — đúng hồ sơ band 7.",
+        "**LR**: có từ vựng chủ đề nghề nghiệp tốt (\"technical interview\", \"hiring manager\", \"renew my room contract\", \"relieved\"), nhưng còn 2 cụm chưa chuẩn collocation tự nhiên: \"kill my worry\" (dịch theo kiểu \"giết nỗi lo\" — nên nói \"take my mind off it\" hoặc \"ease my anxiety\") và \"under heavy stress\" (thường đi với \"under intense pressure\" hoặc \"a great deal of stress\").",
+        "**GRA**: sử dụng được mệnh đề quan hệ và lời nói gián tiếp (\"told me they would reply…\"), nhưng mắc 3 lỗi ngữ pháp nhỏ điển hình của người Việt: thiếu số nhiều sau \"one of the\" (\"one of the longest week\" → \"weeks\"), trượt thì sang hiện tại giữa chuyện quá khứ (\"finally comes into my inbox\" → \"finally came / landed in my inbox\"), và thiếu mạo từ (\"waiting for email like that\" → \"waiting for an email like that\").",
+        "**P**: cẩn thận âm cuối /s/ và /t/ dễ rơi ở \"weeks\" /wiːks/, \"bugs\" /bʌɡz/, \"applied\" /əˈplaɪd/, \"relieved\" /rɪˈliːvd/; trọng âm \"developer\" /dɪˈveləpə/ rơi vào âm hai, \"contract\" (danh từ) /ˈkɒntrækt/ âm đầu (khác động từ /kənˈtrækt/), \"application\" /ˌæplɪˈkeɪʃn/ âm ba; chú ý nhấn nhẹ vào cặp đối \"more reLIEVED than exCIted\"."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you had to wait for something important.",
+      "band": "Band 8.0",
+      "s": "The wait that immediately comes to mind happened last spring, right after I graduated in Ho Chi Minh City, when I was waiting to hear back about my first full-time software engineering role. It wasn't a massive corporation, just a mid-sized product team whose work I genuinely admired, so landing that offer mattered a great deal to me.\n\nAt the end of the final technical round, the recruiter said they'd be in touch within five working days. Those five days somehow stretched into nearly three weeks, mainly because the engineering lead was away at a conference and the team had a product launch to deal with. Every silent afternoon made those nineteen days feel twice as long.\n\nFor the first few days, I handled it pretty badly — I was refreshing my inbox every ten minutes and picking apart a system-design question I felt I'd answered clumsily. Eventually, though, I realised I was only driving myself round the bend, so I forced myself back into a proper routine. I spent my mornings polishing a side project for my portfolio, went for late-afternoon runs along the canal to burn off the tension, and lined up two backup interviews so my entire future didn't hinge on a single email.\n\nWhat made the wait so draining wasn't really the fear of rejection; it was being stuck in limbo, unsure whether to sign a flat lease or keep hunting. When the offer finally landed on a Thursday morning, my first reaction wasn't even excitement — just sheer, quiet relief. Had I let myself sit around staring at my phone for three weeks, I'd have been a wreck, so the whole ordeal ended up teaching me that waiting is bearable as long as you keep moving.",
+      "phanTich": [
+        "**FC**: trả lời trọn vẹn 4 ý đúng trình tự với chiều sâu tâm lý rõ rệt: giá trị của công việc → thời gian chờ kéo dài ngoài dự kiến → bước ngoặt hành vi (từ ám ảnh sang chủ động lập nhịp sống) → phân biệt sắc thái cảm xúc trong và sau khi chờ. Chuyển ý mượt mà (\"Those five days somehow stretched…\", \"Eventually, though…\", \"What made the wait so draining…\"), khép bằng một đúc kết tự nhiên.",
+        "**LR**: vốn từ rộng và chính xác theo ngữ cảnh: \"landing that offer\", \"stretched into\", \"picking apart\", \"driving myself round the bend\" (một thành ngữ văn nói duy nhất, đặt đúng chỗ), \"burn off the tension\", \"lined up two backup interviews\", \"hinge on\", \"stuck in limbo\", \"sheer, quiet relief\", \"ordeal\".",
+        "**GRA**: kiểm soát vững cấu trúc phức đa dạng: mệnh đề quan hệ sở hữu (\"whose work I genuinely admired\"), quá khứ tiếp diễn mô tả thói quen gây khó chịu (\"I was refreshing… and picking apart…\"), câu chẻ nhấn nguyên nhân (\"What made the wait so draining wasn't…; it was…\"), và đảo ngữ điều kiện loại 3 (\"Had I let myself sit around…, I'd have been a wreck\").",
+        "**P**: ngắt nhóm ý và nhấn tương phản rõ ở hai câu then chốt: \"wasn't really the fear of reJECtion; / it was being stuck in LIMbo\" và \"wasn't even exCITEment — / just SHEER, quiet reLIEF\"; trọng âm \"recruiter\" /rɪˈkruːtə/ âm hai, \"portfolio\" /pɔːtˈfəʊliəʊ/ âm hai, \"ordeal\" /ɔːˈdiːl/ âm hai, \"bearable\" /ˈbeərəbl/ âm đầu; nối âm \"hear‿back‿about\", \"burn‿off\", \"sit‿around\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you think people today are less patient than people were in the past?",
+      "band": "Band 8.0",
+      "s": "On the whole, yes, though I don't think it's a character flaw so much as a habit we've been trained into. When you can order dinner, stream a film, or message someone across the world in seconds, your brain quietly resets what feels like a normal delay. Even I catch myself getting mildly irritated if a web page takes four seconds to load, which would have sounded absurd twenty years ago.",
+      "phanTich": [
+        "**FC**: chốt lập trường ngay kèm sắc thái phân tích (\"On the whole, yes, though…\"), nêu cơ chế hình thành thói quen rồi chốt bằng ví dụ bản thân rất gần gũi (~70 từ, vừa vặn cho Part 1).",
+        "**LR**: cụm từ chuẩn xác và tự nhiên: \"On the whole\", \"character flaw\", \"trained into\", \"quietly resets\", \"catch myself getting mildly irritated\", \"sounded absurd\".",
+        "**GRA**: cấu trúc so sánh \"not A so much as B\", bị động với giới từ cuối câu (\"a habit we've been trained into\"), mệnh đề quan hệ nối tiếp cả ý trước (\"which would have sounded absurd twenty years ago\") dùng điều kiện ẩn trong quá khứ.",
+        "**P**: nhấn tương phản \"not a CHAracter flaw so much as a HAbit\", \"FOUR seconds\" và \"TWENty years ago\"; trọng âm \"character\" /ˈkærəktə/ âm đầu (ch = /k/), \"irritated\" /ˈɪrɪteɪtɪd/ âm đầu, \"absurd\" /əbˈsɜːd/ âm hai; nối âm \"catch myself getting\" và \"sounded‿absurd\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do modern technologies seem to have made people less willing to wait?",
+      "band": "Band 8.0",
+      "s": "I'd say it's largely because digital platforms are deliberately engineered to remove every bit of friction. Whether it's next-day delivery, one-tap payments, or short-form videos that start playing the moment you swipe, we're constantly rewarded for acting on impulse and almost never asked to pause. Once that becomes your everyday baseline, any real-world delay — a slow queue at a clinic, or a bureaucratic form that takes a week — feels disproportionately frustrating, even though it's completely normal. There's also the transparency angle: when an app shows a delivery rider moving dot by dot on a map, you end up monitoring every minute instead of simply letting the wait happen in the background.",
+      "phanTich": [
+        "**FC**: đi thẳng vào hai cơ chế cốt lõi của công nghệ (thiết kế triệt tiêu ma sát làm thay đổi chuẩn mực chờ đợi; cơ chế theo dõi trực tiếp khiến người dùng để tâm từng phút), mỗi ý có ví dụ đời sống cụ thể mà không bị dàn trải.",
+        "**LR**: từ vựng chính xác, tự nhiên: \"deliberately engineered\", \"remove every bit of friction\", \"acting on impulse\", \"everyday baseline\", \"disproportionately frustrating\", \"bureaucratic form\", \"transparency angle\", \"in the background\".",
+        "**GRA**: cấu trúc \"Whether it's A, B, or C\", câu bị động linh hoạt (\"are deliberately engineered\", \"we're constantly rewarded… and almost never asked\"), mệnh đề thời gian với \"Once\", và chêm giải thích giữa hai gạch ngang giữ nhịp nói tự nhiên.",
+        "**P**: trọng âm \"deliberately\" /dɪˈlɪbərətli/ âm hai, \"bureaucratic\" /ˌbjʊərəˈkrætɪk/ âm ba, \"disproportionately\" /ˌdɪsprəˈpɔːʃənətli/ âm ba, \"transparency\" /trænˈspærənsi/ âm hai; ngắt nhịp gọn trước và sau cụm chêm \"— a slow queue at a clinic, or a bureaucratic form that takes a week —\" để giữ mạch câu chính."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent is patience still an essential skill for success at work or university?",
+      "band": "Band 8.0",
+      "s": "To a very large extent — arguably even more so now that quick shortcuts are everywhere. Almost any meaningful skill — whether you're learning to write clean code, mastering a foreign language, or conducting proper research — has a long plateau where you're putting in hours without seeing dramatic progress. People who expect rapid feedback tend to switch tracks just before things start clicking. At work, too, patience shows up in how you deal with difficult projects and colleagues; rushing a decision or losing your temper rarely fixes a messy problem. That said, I don't think patience should mean passivity — the sweet spot is being steady enough to stay the course while still knowing when an approach genuinely isn't working.",
+      "phanTich": [
+        "**FC**: trả lời đúng dạng câu hỏi mức độ ngay từ cụm đầu (\"To a very large extent\"), triển khai hai ngữ cảnh đúng đề (học tập: giai đoạn chững lại; công việc: xử lý dự án và đồng nghiệp), rồi nhượng bộ khéo léo phân biệt \"patience\" với \"passivity\" ở câu chốt.",
+        "**LR**: collocation sắc nét: \"a long plateau\", \"putting in hours\", \"dramatic progress\", \"switch tracks\", \"before things start clicking\", \"passivity\", \"the sweet spot\", \"stay the course\".",
+        "**GRA**: liên từ nguyên nhân \"now that\", câu chêm liệt kê song song \"whether you're learning…, mastering…, or conducting…\", danh động từ làm chủ ngữ (\"rushing a decision or losing your temper\"), và kết cấu \"being steady enough to… while still knowing when…\".",
+        "**P**: trọng âm \"arguably\" /ˈɑːɡjuəbli/ âm đầu, \"plateau\" /ˈplætəʊ/ âm đầu (đuôi -eau đọc /əʊ/), \"colleagues\" /ˈkɒliːɡz/ âm đầu, \"passivity\" /pæˈsɪvəti/ âm hai; nhấn tương phản rõ ở câu nhượng bộ \"don't think PAtience should mean pasSIvity\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 đi đủ 4 ý nhưng còn lặp \"actually\" và \"and then\", tự sửa giữa câu (\"two weeks — sorry, nearly three weeks\") và ngập ngừng \"I mean\" trước khi giải thích nguyên nhân căng thẳng.",
+      "band8": "Bài 8 nối ý mạch lạc bằng mốc chuyển nội dung (\"Those five days somehow stretched…\", \"Eventually, though…\", \"What made the wait so draining…\"), ngắt nghỉ theo ý tưởng chứ không vì tìm từ, và chốt bằng bài học gắn chặt câu chuyện."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài cách diễn đạt còn dịch sát tiếng Việt hoặc lệch collocation như \"kill my worry\" và \"under heavy stress\", làm giảm độ tự nhiên ở đoạn tả tâm trạng.",
+      "band8": "Bài 8 dùng cụm chuẩn xác, giàu sắc thái hơn như \"picking apart\", \"burn off the tension\", \"hinge on a single email\", \"stuck in limbo\", \"sheer, quiet relief\" và đặt đúng một thành ngữ tự nhiên \"driving myself round the bend\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc 3 lỗi nhỏ phổ biến ở thí sinh Việt Nam: quên số nhiều (\"one of the longest week\"), trượt thì hiện tại giữa chuyện quá khứ (\"finally comes into my inbox\") và thiếu mạo từ (\"waiting for email like that\").",
+      "band8": "Bài 8 làm chủ chuỗi câu phức sạch lỗi: \"whose work I genuinely admired\", quá khứ tiếp diễn tả sự bồn chồn lặp lại, câu chẻ \"What made the wait so draining wasn't…; it was…\" và đảo ngữ điều kiện loại 3 \"Had I let myself sit around…\"."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều cụm dễ rơi âm cuối /s/ và /d/ như \"weeks\", \"bugs\", \"relieved\", và nhịp kể ở đoạn giữa hơi phẳng vì câu nối bằng \"and then / so\".",
+      "band8": "Bài 8 có cấu trúc đối lập rõ ràng giúp tạo ngữ điệu nhấn tự nhiên (\"reJECtion… LIMbo\", \"exCITEment… SHEER, quiet reLIEF\") cùng chỗ dừng ngắn tạo điểm nhấn trước kết quả cuối."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "be stuck in limbo",
+      "vi": "rơi vào trạng thái lửng lơ, chờ đợi không biết bước tiếp theo ra sao",
+      "viDu": "Waiting three weeks for a visa decision left me stuck in limbo because I could not book my flight."
+    },
+    {
+      "en": "stretch into (weeks / months)",
+      "vi": "kéo dài thành (nhiều tuần / nhiều tháng ngoài dự kiến)",
+      "viDu": "What was supposed to be a brief two-day delay somehow stretched into nearly a fortnight."
+    },
+    {
+      "en": "hinge on something",
+      "vi": "phụ thuộc hoàn toàn vào điều gì đó",
+      "viDu": "I lined up a few backup interviews so my plans would not hinge on a single offer."
+    },
+    {
+      "en": "pick apart",
+      "vi": "soi xét, mổ xẻ quá kỹ từng lỗi nhỏ",
+      "viDu": "After the exam, there is no point picking apart every single answer you cannot change."
+    },
+    {
+      "en": "burn off tension",
+      "vi": "giải toả căng thẳng (thường qua vận động)",
+      "viDu": "Going for a brisk run in the evening helped me burn off tension while I waited for the results."
+    },
+    {
+      "en": "sheer relief",
+      "vi": "cảm giác nhẹ nhõm hoàn toàn",
+      "viDu": "When I saw the confirmation email, my first reaction was sheer relief rather than excitement."
+    },
+    {
+      "en": "act on impulse",
+      "vi": "hành động theo cảm tính nhất thời, thiếu cân nhắc",
+      "viDu": "One-click shopping apps make it far easier for consumers to act on impulse."
+    },
+    {
+      "en": "hit / go through a long plateau",
+      "vi": "trải qua giai đoạn chững lại kéo dài (chưa thấy tiến bộ rõ)",
+      "viDu": "Almost every language learner goes through a long plateau before their speaking suddenly feels smoother."
+    },
+    {
+      "en": "stay the course",
+      "vi": "kiên trì theo đuổi đến cùng dù gặp khó khăn",
+      "viDu": "Finishing a demanding degree requires enough patience to stay the course when motivation dips."
+    },
+    {
+      "en": "drive someone round the bend",
+      "vi": "làm ai đó phát điên, bực bội đến mất kiên nhẫn",
+      "viDu": "Refreshing my inbox every five minutes was only driving me round the bend."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I tried to kill my worry by watching movies.",
+      "dung": "I tried to take my mind off it / ease my anxiety by watching films.",
+      "viSao": "\"Kill\" chỉ đi với \"time\" (\"kill time\"), không dùng với \"worry\" hay \"stress\"; hãy dùng \"take my mind off it\" hoặc \"ease my anxiety\"."
+    },
+    {
+      "sai": "I was under heavy stress during that week.",
+      "dung": "I was under intense pressure / a great deal of stress during that week.",
+      "viSao": "\"Heavy\" không kết hợp tự nhiên với \"stress\"; người bản xứ dùng \"intense / immense / enormous pressure\" hoặc \"a lot of stress\"."
+    },
+    {
+      "sai": "That was one of the longest week of my life.",
+      "dung": "That was one of the longest weeks of my life.",
+      "viSao": "Cấu trúc \"one of the + so sánh nhất\" luôn đi kèm danh từ SỐ NHIỀU; người Việt rất hay bỏ quên âm /s/ cuối từ \"weeks\"."
+    },
+    {
+      "sai": "I waited my friend for thirty minutes.",
+      "dung": "I waited for my friend for thirty minutes.",
+      "viSao": "\"Wait\" là nội động từ nên bắt buộc có giới từ \"for\" trước đối tượng chờ (\"wait for someone/something\"), khác với \"await\" không cần \"for\"."
+    },
+    {
+      "sai": "Phát âm \"patient\" (kiên nhẫn) giống \"passion\" (đam mê) hoặc quên âm /t/ cuối.",
+      "dung": "\"patient\" /ˈpeɪʃnt/ (nguyên âm đôi /eɪ/ + âm cuối /t/) ≠ \"passion\" /ˈpæʃn/ (/æ/).",
+      "viSao": "Rút gọn nguyên âm /eɪ/ thành /æ/ và bỏ âm /t/ cuối khiến giám khảo nghe nhầm \"patient\" thành \"passion\"."
+    }
+  ]
+}

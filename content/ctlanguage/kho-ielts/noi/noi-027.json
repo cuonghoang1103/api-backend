@@ -1,0 +1,218 @@
+{
+  "id": "noi-027",
+  "nhom": "noi-chon",
+  "ten": "A quiet reading space or bookshop you like visiting",
+  "tenVi": "Một thư viện, hiệu sách hoặc không gian đọc bạn yêu thích",
+  "moTa": "Part 1: reading habits · Part 2: a library, bookshop or reading space you enjoy spending time in · Part 3: reading culture and the future of libraries",
+  "part1": [
+    {
+      "chuDe": "Reading habits",
+      "cau": [
+        "Do you read much in your free time?",
+        "What kind of books or articles do you usually gravitate towards?",
+        "Do you prefer reading printed books or reading on a screen?"
+      ]
+    },
+    {
+      "chuDe": "Quiet places",
+      "cau": [
+        "Where do you usually go when you need to concentrate?",
+        "Has the way you read changed since you started university or work?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a library, bookshop or reading space you enjoy spending time in.\n\nYou should say:\n• where it is and what it looks like\n• how often you go there and what you usually do\n• what kind of atmosphere it has\n\nand explain why you enjoy spending time in this place.",
+    "goiY": [
+      "Chọn MỘT góc đọc cụ thể có cá tính (tiệm sách cũ trong chung cư, thư viện tầng cao, góc đọc không Wi-Fi) thay vì mô tả chung chung \"it is big, quiet and comfortable\".",
+      "Ý 1 miêu tả theo hướng đi vào không gian: lối vào → bên trong → ánh sáng/cửa sổ, dùng 2–3 chi tiết cảm quan (kệ gỗ kịch trần, đèn vàng, mùi giấy cũ, tiếng quạt trần).",
+      "Ý 2–3 dùng hiện tại đơn cho thói quen (kèm \"every other Saturday\", \"I'll order…\") và tạo đối chiếu ngắn với quán cà phê ồn ào hoặc thư viện quá nghiêm trang để làm rõ bầu không khí.",
+      "Ý cuối nối thẳng với trải nghiệm thật của bản thân (cả tuần nhìn màn hình, cần một nơi kéo lại khả năng đọc chậm và tập trung) để bài nói có chiều sâu."
+    ],
+    "cauChot": [
+      "Have you ever recommended this place to any of your friends?",
+      "Do you think spaces like this will still be popular in ten years' time?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Reading culture",
+      "cau": [
+        "How have people's reading habits changed in recent years?",
+        "Why do some people still choose independent bookshops when buying online is cheaper and faster?",
+        "To what extent can schools encourage children to read for pleasure rather than just for exams?"
+      ]
+    },
+    {
+      "chuDe": "Public libraries and the future",
+      "cau": [
+        "What would happen to a city if all of its public libraries were closed down?",
+        "Do you think physical books and libraries will still play an important role fifty years from now?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a library, bookshop or reading space you enjoy spending time in.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a small second-hand bookshop and reading room that I love going to in District 3, Ho Chi Minh City. It's hidden on the second floor of an old apartment building, so you have to walk up a narrow concrete staircase to reach it. Inside, it isn't huge, actually, maybe the size of a normal living room, with tall wooden shelves along every wall and a long wooden table next to two big windows overlooking some old trees.\n\nI've discovered it about a year ago, and now I usually go there every second Saturday morning after a tiring week of working as a junior developer. When I arrive, I normally spend twenty minutes looking through the translated science-fiction and essay shelves. And then I pick a book, buy a glass of iced jasmine tea from the owner, and sit near the window for two or three hour. Sometimes I bring a paperback from home — sorry, I mean, a book I bought somewhere else — and the owner never minds as long as I buy a drink.\n\nWhat makes the atmosphere special is that it's genuinely peaceful without feeling too strict like an university library. There is no loud pop music, and actually they don't even offer Wi-Fi, which I thought was strange at first. You can just hear the ceiling fans spinning and people turning pages.\n\nI enjoy spending time there because it helps me take a break from screens. All week I stare at code and notifications, and then my brain feels really crowded. When I sit in that quiet room, I can read slowly and focus on one thing at a time, so I always leave feeling much more refreshed.",
+      "phanTich": [
+        "**FC**: trả lời đầy đủ 4 ý theo đúng thứ tự thẻ, có mạch miêu tả không gian → thói quen → bầu không khí → lý do yêu thích. Vẫn còn lặp từ đệm và từ nối (\"actually\" 2 lần, \"and then\" 2 lần) kèm một nhịp tự sửa giữa câu (\"bring a paperback from home — sorry, I mean, a book I bought somewhere else\"), điển hình của band 7.",
+        "**LR**: vốn từ miêu tả đủ rõ (\"second-hand bookshop\", \"narrow concrete staircase\", \"translated science-fiction\", \"genuinely peaceful\", \"refreshed\"), nhưng còn cụm chưa thật chuẩn collocation như \"my brain feels really crowded\" (tự nhiên hơn: \"my head feels cluttered\") và lặp lại từ đơn giản (\"wooden shelves… wooden table\", \"buy a glass… buy a drink\").",
+        "**GRA**: kết hợp được mệnh đề quan hệ không xác định (\"which I thought was strange\"), câu chẻ (\"What makes the atmosphere special is…\") và \"as long as\". Tuy nhiên còn 3 lỗi ngữ pháp nhỏ người Việt hay mắc: dùng hiện tại hoàn thành với mốc quá khứ xác định \"I've discovered it about a year ago\" (sửa: \"I discovered it…\"), thiếu số nhiều ở \"two or three hour\" (sửa: \"hours\"), và sai mạo từ ở \"an university library\" (sửa: \"a university library\" vì \"university\" bắt đầu bằng âm /j/).",
+        "**P**: chú ý âm đầu /j/ trong \"university\" /ˌjuːnɪˈvɜːsəti/ (không phải /ʌ/), âm cuối /z/ ở \"shelves\" /ʃelvz/, \"trees\" /triːz/, \"pages\" /ˈpeɪdʒɪz/; trọng âm \"atmosphere\" /ˈætməsfɪə/ (âm đầu), \"developer\" /dɪˈveləpə/ (âm hai), \"genuinely\" /ˈdʒenjuɪnli/ (âm đầu).",
+        "**Muốn lên band 8.0**: sửa 3 lỗi thì – số nhiều – mạo từ \"a/an\", thay các từ lặp \"wooden / buy / and then\" bằng từ cụ thể hơn (\"oak table\", \"order a glass\", \"After that\"), và nâng diễn đạt cảm giác tâm lý bằng cụm tự nhiên như \"resets my attention span\"."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a library, bookshop or reading space you enjoy spending time in.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about a tucked-away second-hand bookshop and reading loft in District 3, Ho Chi Minh City, which I've been visiting regularly for the past year. To get there, you climb a narrow, slightly crumbling concrete staircase in an old apartment block and push open a heavy timber door. Once you're inside, the street noise drops away almost completely. Floor-to-ceiling wooden shelves line three walls, warm brass lamps hang over a long oak table, and tall louvered windows open out onto a row of tamarind trees.\n\nI usually make the trip every other Saturday morning after a heavy week writing code. First, I like to browse the translated essays and vintage paperbacks stacked near the counter, because the owner leaves little handwritten notes tucked inside books she's enjoyed. After that, I'll order a glass of iced jasmine tea, claim a corner seat by the window, and lose myself in a chapter or two for a couple of hours.\n\nThe atmosphere is what keeps me coming back. Unlike a university library, it never feels sterile or intimidating, yet it avoids the frantic buzz of laptop cafes. There's deliberately no background playlist and no Wi-Fi password on the wall, so the only sounds are the soft hum of ceiling fans and the occasional rustle of pages. Everyone sits in companionable silence, absorbed in their own world.\n\nFor me, the main draw is how effortlessly it resets my attention span. Having spent five days juggling work messages and endless browser tabs, I often forget what it feels like to read without rushing. Stepping into that sunlit room forces me to slow down, and I always walk back downstairs with a noticeably clearer head.",
+      "phanTich": [
+        "**FC**: bố cục 4 ý rõ ràng, có chiều sâu cảm quan và diễn biến tự nhiên từ lối vào lên không gian, thói quen, bầu không khí đến tác động tinh thần. Liên kết ý mượt không lệ thuộc từ nối cứng (\"Once you're inside…\", \"After that…\", \"The atmosphere is what…\", \"For me, the main draw is…\"). Câu kết khép hình ảnh \"walk back downstairs with a noticeably clearer head\" rất gọn.",
+        "**LR**: chọn từ chính xác, giàu chất văn nói tự nhiên: \"tucked-away\", \"drops away\", \"floor-to-ceiling\", \"every other Saturday\", \"claim a corner seat\", \"lose myself in\", \"sterile or intimidating\", \"frantic buzz\", \"companionable silence\", \"resets my attention span\", \"juggling work messages\". Không có từ đao to búa lớn hay thành ngữ sáo mòn.",
+        "**GRA**: kiểm soát vững nhiều cấu trúc phức hầu như không lỗi: hiện tại hoàn thành tiếp diễn (\"which I've been visiting\"), \"will\" chỉ thói quen hiện tại (\"I'll order…\"), câu chẻ (\"The atmosphere is what keeps me coming back\"), phân từ hoàn thành rút gọn mệnh đề nguyên nhân (\"Having spent five days juggling…\"), danh động từ làm chủ ngữ (\"Stepping into that sunlit room forces me…\").",
+        "**P**: trọng âm Anh–Anh cần chắc: \"deliberately\" /dɪˈlɪbərətli/ (âm hai), \"intimidating\" /ɪnˈtɪmɪdeɪtɪŋ/ (âm hai), \"companionable\" /kəmˈpænjənəbl/ (âm hai), \"effortlessly\" /ˈefətləsli/ (âm đầu), \"noticeably\" /ˈnəʊtɪsəbli/ (âm đầu); chú ý âm câm /t/ trong \"rustle\" /ˈrʌsl/; nối âm tự nhiên \"open‿out‿onto\", \"lose‿myself‿in\" và hạ giọng êm ở \"absorbed in their own world\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer reading printed books or reading on a screen?",
+      "band": "Band 8.0",
+      "s": "For anything long or reflective, I'm firmly in the printed-book camp. I spend nine hours a day staring at code on a monitor, so picking up a tablet at night feels too much like going back to work. Paper also anchors my memory better — I can literally picture where a paragraph sat on the page. That said, I still read technical documentation and news on my phone for pure convenience.",
+      "phanTich": [
+        "**FC**: trả lời rõ lập trường ngay câu đầu, đưa hai lý do cụ thể (tránh mệt màn hình sau giờ làm; giấy giúp nhớ vị trí đoạn văn tốt hơn) rồi khép bằng một nhượng bộ ngắn tự nhiên (\"That said…\").",
+        "**LR**: cụm văn nói rất linh hoạt và sắc nét: \"firmly in the printed-book camp\", \"anchors my memory\", \"picture where a paragraph sat on the page\", \"technical documentation\", \"for pure convenience\".",
+        "**GRA**: danh động từ làm chủ ngữ (\"picking up a tablet at night feels…\"), câu ghép với \"so\", mệnh đề danh ngữ (\"where a paragraph sat on the page\"), cụm chuyển nhượng bộ \"That said\" đúng văn nói band 8.",
+        "**P**: trọng âm \"reflective\" /rɪˈflektɪv/ (âm hai), \"literally\" /ˈlɪtərəli/ (âm đầu), \"documentation\" /ˌdɒkjumenˈteɪʃn/ (nhấn chính âm bốn), \"convenience\" /kənˈviːniəns/ (âm hai); nhấn rõ tương phản \"long or reFLEC-tive\" ↔ \"TECHnical documentation\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some people still choose independent bookshops when buying online is cheaper and faster?",
+      "band": "Band 8.0",
+      "s": "I think it comes down to serendipity, which online algorithms are surprisingly bad at recreating. When you shop on a huge platform, you're mostly shown books that resemble whatever you've already clicked on, so your taste stays in a narrow loop. Walking into a small independent bookshop is the opposite: someone with genuine knowledge has curated the tables, and you're far more likely to stumble onto an author you'd never have thought to search for. Beyond that, people aren't just paying for a physical object — they're paying for an unhurried afternoon and the pleasure of talking to a bookseller who actually reads. In a way, the slightly higher price is the cost of keeping a neighbourhood cultural spot alive.",
+      "phanTich": [
+        "**FC**: nêu lập luận trung tâm ngay câu đầu (tính tình cờ — serendipity), đối chiếu trực tiếp thuật toán mua sắm trực tuyến với trải nghiệm tuyển chọn của hiệu sách độc lập, rồi mở rộng thêm tầng giá trị cộng đồng bằng \"Beyond that\" và kết gọn bằng \"In a way\".",
+        "**LR**: dùng từ chính xác và tinh tế: \"comes down to\", \"serendipity\", \"resemble\", \"in a narrow loop\", \"curated the tables\", \"stumble onto\", \"an unhurried afternoon\", \"a neighbourhood cultural spot\".",
+        "**GRA**: mệnh đề quan hệ không xác định (\"which online algorithms are surprisingly bad at recreating\"), bị động hiện tại đơn (\"you're mostly shown\"), danh động từ làm chủ ngữ (\"Walking into a small independent bookshop is…\"), cấu trúc giả định quá khứ (\"you'd never have thought to search for\"), nhấn tương phản (\"aren't just paying for… — they're paying for…\").",
+        "**P**: trọng âm \"serendipity\" /ˌserənˈdɪpəti/ (âm ba), \"algorithms\" /ˈælɡərɪðəmz/ (âm đầu, chú ý âm /ð/), \"curated\" /kjʊəˈreɪtɪd/ (âm hai), \"neighbourhood\" /ˈneɪbəhʊd/ (âm đầu); ngắt hơi trước dấu gạch ngang và nhấn rõ cặp đối \"not just a PHYsical object — an unHURried afternoon\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen to a city if all of its public libraries were closed down?",
+      "band": "Band 8.0",
+      "s": "On the surface, wealthier residents might barely notice at first, because they can easily buy books, pay for co-working spaces, or read online at home. The real damage would fall quietly on everyone else. Public libraries are some of the very last indoor spaces in a modern city where you're welcome to sit for hours without spending a single dong. If they disappeared, students from cramped homes would lose a safe, quiet place to study, and elderly or lower-income residents would lose free access to computers, newspapers, and basic community events. Over time, I suspect a city without libraries would become noticeably more divided, simply because quietness, warmth, and learning would all turn into things you have to pay for.",
+      "phanTich": [
+        "**FC**: xử lý câu hỏi giả định theo đúng chiến lược tách nhóm đối tượng (người khá giả ít thấy ngay ↔ học sinh nhà chật, người lớn tuổi, người thu nhập thấp chịu thiệt nặng), nêu rõ cơ chế \"không gian công cộng không cần chi tiền\", rồi kết bằng hệ quả dài hạn ở cấp độ xã hội.",
+        "**LR**: diễn đạt sắc sảo, tự nhiên mà không nặng thuật ngữ: \"On the surface\", \"barely notice\", \"the real damage would fall quietly on\", \"cramped homes\", \"free access to\", \"noticeably more divided\", \"turn into things you have to pay for\".",
+        "**GRA**: kiểm soát chắc động từ khuyết thiếu giả định xuyên suốt bài (\"might barely notice\", \"would fall\", \"would lose\", \"would become\"), câu điều kiện loại 2 (\"If they disappeared, … would lose…\"), mệnh đề quan hệ với trạng từ nơi chốn (\"where you're welcome to sit…\"), cấu trúc nguyên nhân (\"simply because…\").",
+        "**P**: trọng âm \"wealthier\" /ˈwelθiə/ (âm đầu, âm /θ/), \"residents\" /ˈrezɪdənts/ (âm đầu), \"access\" /ˈækses/ (âm đầu), \"community\" /kəˈmjuːnəti/ (âm hai), \"divided\" /dɪˈvaɪdɪd/ (âm hai); đọc chậm rãi và nhấn nhịp ba ở đoạn chốt \"QUIetness, WARMTH, and LEARning\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Nói đủ 4 ý nhưng còn lặp từ đệm và liên từ đơn giản (\"actually\" hai lần, \"and then\" hai lần) và phải dừng tự sửa giữa chừng (\"bring a paperback from home — sorry, I mean, a book I bought somewhere else\").",
+      "band8": "Chuyển cảnh tự nhiên theo hành trình bước vào không gian (\"Once you're inside…\", \"After that…\", \"The atmosphere is what…\", \"For me, the main draw is…\"), không lặp từ nối và khép bài bằng hình ảnh đối ứng với lúc bước vào."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Diễn đạt dễ hiểu nhưng còn lặp từ cơ bản (\"wooden shelves… wooden table\", \"buy a glass… buy a drink\") và có cụm dịch sát nghĩa hơi gượng (\"my brain feels really crowded\").",
+      "band8": "Từ vựng giàu hình ảnh và chuẩn collocation (\"tucked-away\", \"floor-to-ceiling\", \"sterile or intimidating\", \"frantic buzz\", \"companionable silence\", \"resets my attention span\", \"a noticeably clearer head\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Đã dùng câu chẻ và mệnh đề quan hệ, nhưng còn 3 lỗi ngữ pháp nhỏ điển hình: dùng hiện tại hoàn thành với mốc quá khứ (\"I've discovered it about a year ago\"), thiếu số nhiều (\"two or three hour\") và sai mạo từ (\"an university library\").",
+      "band8": "Đa dạng cấu trúc phức chính xác: hiện tại hoàn thành tiếp diễn (\"which I've been visiting\"), \"will\" chỉ thói quen (\"I'll order…\"), phân từ hoàn thành mở đầu câu (\"Having spent five days juggling…\") và danh động từ làm chủ ngữ (\"Stepping into that sunlit room forces me…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Dễ đọc nhầm \"an university\" do tưởng chữ \"u\" luôn là nguyên âm, dễ nuốt âm cuối /z/ ở \"shelves\", \"trees\", \"pages\" và giữ ngữ điệu khá phẳng khi liệt kê thói quen.",
+      "band8": "Kiểm soát tốt trọng âm từ dài (\"deliberately\", \"intimidating\", \"companionable\"), đọc chuẩn âm câm ở \"rustle\" /ˈrʌsl/ và tạo nhịp giọng êm, chậm rãi đúng với sắc thái yên tĩnh của câu chuyện."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "tucked-away (spot / bookshop)",
+      "vi": "(chỗ/tiệm) nằm nép mình, khuất nẻo, khó thấy ngay từ mặt đường",
+      "viDu": "There is a tucked-away reading room above an old cafe near my office that hardly anyone knows about."
+    },
+    {
+      "en": "floor-to-ceiling shelves",
+      "vi": "kệ sách cao chạm trần",
+      "viDu": "The bookshop felt cosy right away thanks to its floor-to-ceiling shelves packed with second-hand novels."
+    },
+    {
+      "en": "every other (Saturday / week)",
+      "vi": "cách một (thứ Bảy / tuần) một lần",
+      "viDu": "I try to visit the municipal library every other weekend to borrow a couple of non-fiction titles."
+    },
+    {
+      "en": "lose oneself in (a book)",
+      "vi": "đắm chìm hoàn toàn vào (cuốn sách)",
+      "viDu": "Once I sit near the window with a pot of tea, I can easily lose myself in a good biography for hours."
+    },
+    {
+      "en": "companionable silence",
+      "vi": "sự im lặng dễ chịu, có cảm giác đồng hành cùng người xung quanh",
+      "viDu": "What I love about reading spaces is the companionable silence of strangers quietly turning pages."
+    },
+    {
+      "en": "reset one's attention span",
+      "vi": "lấy lại / làm mới khả năng tập trung bền bỉ",
+      "viDu": "Spending two offline hours in a bookshop helps reset my attention span after days of short videos."
+    },
+    {
+      "en": "a clearer head",
+      "vi": "đầu óc sáng suốt, nhẹ nhõm hơn",
+      "viDu": "Even an hour of quiet reading on Sunday afternoon leaves me with a much clearer head for Monday."
+    },
+    {
+      "en": "stumble onto (an author / title)",
+      "vi": "tình cờ bắt gặp, phát hiện ra (tác giả / đầu sách)",
+      "viDu": "Browsing physical shelves makes it much easier to stumble onto an author you would never search for online."
+    },
+    {
+      "en": "be in the ... camp",
+      "vi": "thuộc phe / nghiêng hẳn về lựa chọn...",
+      "viDu": "When it comes to long novels, I am still firmly in the printed-book camp rather than using an e-reader."
+    },
+    {
+      "en": "cramped homes / living spaces",
+      "vi": "nhà cửa / không gian sống chật hẹp",
+      "viDu": "Public libraries remain vital for students from cramped homes who need a calm desk to prepare for exams."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "It feels less strict than an university library.",
+      "dung": "It feels less strict than a university library.",
+      "viSao": "Dùng \"a\" hay \"an\" phụ thuộc vào ÂM đọc, không phải chữ cái; \"university\" bắt đầu bằng phụ âm /j/ (/ˌjuːnɪˈvɜːsəti/) nên phải dùng \"a\"."
+    },
+    {
+      "sai": "I have discovered this bookshop about a year ago.",
+      "dung": "I discovered this bookshop about a year ago.",
+      "viSao": "Khi có mốc thời gian quá khứ đã chấm dứt (\"a year ago\", \"last summer\"), bắt buộc dùng quá khứ đơn thay vì hiện tại hoàn thành."
+    },
+    {
+      "sai": "I stay there for two or three hour.",
+      "dung": "I stay there for two or three hours.",
+      "viSao": "Danh từ đếm được sau số từ lớn hơn 1 luôn phải có đuôi số nhiều \"-s/-es\" và bật rõ âm cuối /z/ khi nói."
+    },
+    {
+      "sai": "The quiet space there makes me very relax.",
+      "dung": "The quiet space there makes me feel really relaxed.",
+      "viSao": "\"Relax\" là động từ, không phải tính từ; sau \"make somebody\" cần \"feel + tính từ\" (\"feel relaxed\"). Người Việt hay dịch thẳng \"làm tôi rất thư giãn\" thành \"makes me very relax\"."
+    },
+    {
+      "sai": "Đọc \"library\" kiểu \"lai-bơ-ri\", thiếu âm /r/ thứ nhất, hoặc đọc \"rustle\" có âm /t/.",
+      "dung": "\"library\" /ˈlaɪbrəri/ (hoặc /ˈlaɪbri/ gọn nhưng rõ âm /br/) và \"rustle\" /ˈrʌsl/ (chữ \"t\" câm).",
+      "viSao": "Người Việt hay bỏ âm /r/ trong cụm phụ âm \"br\" của \"library\" và đọc chữ \"t\" trong nhóm \"-stle\" (rustle, castle, whistle đều câm \"t\")."
+    }
+  ]
+}

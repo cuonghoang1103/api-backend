@@ -1,0 +1,113 @@
+{
+  "id": "viet2-003",
+  "task": 2,
+  "dang": "opinion",
+  "chuDe": "crime",
+  "ten": "Community service instead of prison for first-time non-violent offenders",
+  "de": "Some people argue that first-time offenders who commit non-violent crimes should be required to perform community service rather than be sent to prison.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một số người cho rằng những người phạm tội lần đầu với các hành vi phi bạo lực nên bị buộc lao động công ích thay vì bị phạt tù.\n\nBạn đồng ý hay không đồng ý ở mức độ nào?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Dẫn vào thực tế án tù ngắn cho tội nhẹ lần đầu ít giúp cải tạo mà tốn ngân sách; viết lại đề và nêu rõ lập trường có ranh giới: phần lớn đồng ý với lao động công ích, miễn là được giám sát chặt và loại trừ các vụ gian lận tài chính đặc biệt nghiêm trọng."
+    },
+    {
+      "phan": "Body 1 (Lý do ủng hộ lao động công ích)",
+      "y": "Phân tích tác hại của nhà tù với người phạm tội nhẹ lần đầu (tiếp xúc tội phạm chuyên nghiệp, đứt gãy việc làm – gia đình, dễ tái phạm) qua ví dụ cụ thể (người trẻ trộm vặt hoặc phá hoại nhỏ); đối chiếu với lợi ích của lao động công ích (giữ việc làm, thấy trách nhiệm với cộng đồng, tiết kiệm chi phí giam giữ)."
+    },
+    {
+      "phan": "Body 2 (Nhượng bộ phản biện và giới hạn)",
+      "y": "Thừa nhận lo ngại về tính răn đe nếu hình phạt lỏng lẻo, nhưng phản biện rằng giám sát nghiêm ngặt và phạt tù ngay khi vi phạm sẽ giữ được sức nặng; đồng thời xác định ranh giới cho khái niệm 'phi bạo lực' (lừa đảo quy mô lớn làm trắng tay nhiều gia đình vẫn cần án tù tương xứng)."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại lập trường ủng hộ lao động công ích cho đa số người phạm tội phi bạo lực lần đầu, đi kèm điều kiện thực thi nghiêm và phạm vi áp dụng rõ ràng."
+    }
+  ],
+  "tuVung": [
+    { "en": "first-time offender", "vi": "người phạm tội lần đầu" },
+    { "en": "non-violent crime / petty offence", "vi": "tội phi bạo lực / tội nhẹ" },
+    { "en": "custodial sentence", "vi": "án phạt tù giam" },
+    { "en": "non-custodial penalty", "vi": "hình phạt không giam giữ" },
+    { "en": "curb reoffending", "vi": "kiềm chế tình trạng tái phạm" },
+    { "en": "seasoned criminals", "vi": "tội phạm chuyên nghiệp, dày dạn" },
+    { "en": "sever ties with", "vi": "cắt đứt mối liên hệ với" },
+    { "en": "weaken deterrence", "vi": "làm suy yếu tính răn đe" },
+    { "en": "breach one's terms", "vi": "vi phạm các điều kiện thi hành án" },
+    { "en": "large-scale corporate fraud", "vi": "gian lận doanh nghiệp quy mô lớn" },
+    { "en": "hold wrongdoers accountable", "vi": "buộc người vi phạm chịu trách nhiệm" },
+    { "en": "rehabilitate offenders", "vi": "cải tạo người phạm tội" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "In many countries today, there is a debate about how first-time offenders who commit non-violent crimes should be punished. Some people believe that community service is a better option than imprisonment. I completely agree with this view because prison often creates more problems than it solves for minor offenders.\n\nFirstly, sending first-time non-violent offenders to the prison can have serious negative effects on their future. Inside prison, they are forced to live with dangerous criminals, which may influence them to commit more serious offences after release. Moreover, having a prison record makes it very difficult for them to find a stable job and get back to the normal life. For example, a young person who steals goods from a shop could lose their chance of a good career if they are locked up, instead of learning from their mistake in a safe environment.\n\nSecondly, community service can bring many benefits for the society as well as the offenders themselves. Instead of wasting public money on keeping minor criminals in jail, where a large amount of taxpayers' money are spent on food and security, authorities can make them do useful unpaid work. Tasks such as cleaning public parks or repairing community buildings help offenders understand the value of hard work and prevent them to commit further crimes. In addition, victims and local residents may feel that justice is done when offenders contribute directly to the neighbourhood.\n\nIn conclusion, I strongly agree that non-violent first-time offenders should be given community service rather than prison sentences. This approach not only avoids the harmful environment of jail, but also allows offenders to repay society and rebuild their lives in a more positive way.",
+      "nhanXet": [
+        "**TR**: Trả lời trực diện câu hỏi với lập trường rõ xuyên suốt ('I completely agree' → 'I strongly agree') và bám đúng đối tượng 'first-time non-violent offenders'. Tuy nhiên lập luận còn một chiều, chưa xét phản biện về tính răn đe hay các tội phi bạo lực nghiêm trọng như lừa đảo lớn; ví dụ 'a young person who steals goods from a shop' mới dừng ở mức khái quát.",
+        "**CC**: Bố cục 4 đoạn mạch lạc, mỗi đoạn thân bài một luận điểm chính. Dẫu vậy, cách chuyển ý còn thiên về từ nối máy móc đầu câu ('Firstly', 'Moreover', 'Secondly', 'In addition', 'In conclusion') thay vì nối bằng tham chiếu và quan hệ ngữ nghĩa.",
+        "**LR**: Dùng đúng nhiều cụm chủ đề ('imprisonment', 'minor offenders', 'prison record', 'unpaid work', 'repay society'), nhưng còn 2 cụm chưa thật tự nhiên: 'get back to the normal life' (nên đổi thành 'return to normal life' hoặc 'reintegrate into society') và 'bring many benefits for the society' (nên sửa thành 'benefit society' hoặc 'bring significant benefits to society').",
+        "**GRA**: Có mệnh đề quan hệ không xác định, câu điều kiện và cấu trúc 'not only… but also', nhưng còn 3 lỗi ngữ pháp nhỏ quen thuộc của người Việt: (1) 'to the prison' → bỏ 'the' thành 'to prison' khi nói việc đi tù nói chung; (2) 'a large amount of taxpayers' money are spent' → 'is spent' vì 'money' không đếm được; (3) 'prevent them to commit further crimes' → 'prevent them from committing further crimes'.",
+        "**Muốn lên band 8.0**: Xác định ranh giới rõ cho lập trường (nhắc điều kiện giám sát và ngoại lệ với tội gian lận lớn), triển khai ví dụ thành chuỗi hệ quả cụ thể, bỏ bộ từ nối khuôn mẫu và soát kỹ mạo từ, hòa hợp chủ – vị cùng mẫu động từ sau 'prevent'."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Short custodial sentences for minor, non-violent offences have long been criticised for failing to curb reoffending while draining public budgets. Consequently, many argue that first-time offenders in this category should perform community service instead of going to prison. I largely agree, provided such schemes are strictly supervised and grave financial crimes remain exceptions.\n\nThe most compelling case for community service is that prison routinely damages people who might otherwise be rehabilitated. Crowded jails place petty offenders alongside seasoned criminals, exposing them to harmful peer networks while severing ties with family and employers. Consider a young adult convicted of minor vandalism or shoplifting: a six-month sentence can leave them jobless, stigmatised, and far more likely to reoffend upon release. By contrast, mandatory unpaid work — such as restoring local parks or assisting at municipal shelters — keeps the individual in regular employment, confronts them with the civic value of their neighbourhood, and spares taxpayers the steep cost of incarceration.\n\nCritics understandably worry that non-custodial penalties may appear lenient and weaken deterrence. That concern is valid wherever community orders are poorly enforced, yet it is an argument for tighter oversight rather than automatic imprisonment. Electronic check-ins, clear completion hours, and swift custody for those who breach their terms preserve both credibility and fairness. Equally, the term \"non-violent\" needs careful definition. Perpetrators of large-scale corporate fraud who knowingly wipe out ordinary families' savings cause devastation that cannot be answered with weekend litter-picking; for such offences, a custodial sentence remains proportionate.\n\nIn conclusion, community service is a far more constructive and economical response than prison for most first-time, non-violent offenders. When backed by rigorous enforcement and reserved for genuinely minor offences, it holds wrongdoers accountable without trapping them in a cycle of reoffending.",
+      "nhanXet": [
+        "**TR**: Trả lời trọn vẹn câu hỏi mức độ ('To what extent') bằng lập trường có ranh giới ngay mở bài ('I largely agree, provided such schemes are strictly supervised and grave financial crimes remain exceptions') và giữ vững tới kết bài. Luận điểm sâu, có ví dụ cụ thể theo chuỗi hệ quả ('a six-month sentence can leave them jobless, stigmatised, and far more likely to reoffend') và nhượng bộ – phản biện sắc bén ở thân 2.",
+        "**CC**: Tiến trình lập luận chặt chẽ: lợi ích cải tạo – kinh tế → xử lý phản biện về tính răn đe → khoanh giới hạn khái niệm 'non-violent'. Liên kết mượt nhờ từ thay thế và tham chiếu ('in this category', 'such schemes', 'That concern', 'for such offences') mà không lạm dụng chuỗi từ nối liệt kê.",
+        "**LR**: Vốn từ học thuật chính xác, tự nhiên và sát chủ đề hình sự: 'curb reoffending', 'seasoned criminals', 'severing ties with', 'mandatory unpaid work', 'spares taxpayers the steep cost of incarceration', 'tighter oversight', 'breach their terms', 'proportionate'. Không có từ phô trương hay lỗi kết hợp từ.",
+        "**GRA**: Cấu trúc câu linh hoạt và kiểm soát tốt: mệnh đề phân từ rút gọn ('exposing them… while severing…'), cấu trúc điều kiện 'provided such schemes are…', dấu gạch ngang chêm ví dụ gọn gàng, câu ghép dấu chấm phẩy và mệnh đề quan hệ phức hợp; không mắc lỗi ngữ pháp hay dấu câu."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu lập trường rõ ('I completely agree') nhưng chỉ lập luận một chiều, chưa đụng tới phản biện về tính răn đe hay ranh giới của tội phi bạo lực, và ví dụ 'a young person who steals goods from a shop' còn khá chung.",
+      "band8": "Định rõ phạm vi đồng ý ('provided such schemes are strictly supervised and grave financial crimes remain exceptions'), mở ví dụ thành chuỗi hệ quả cụ thể và xử lý phản biện về tính răn đe lẫn lừa đảo quy mô lớn."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Chủ yếu dựa vào khung từ nối cơ học đầu câu ('Firstly', 'Moreover', 'Secondly', 'In addition') nên nhịp đoạn hơi đều và dễ đoán.",
+      "band8": "Chuyển ý bằng nội dung và tham chiếu tự nhiên ('The most compelling case', 'By contrast', 'That concern is valid', 'Equally', 'for such offences'), giúp mạch bài liền khối."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Diễn đạt rõ ràng nhưng còn cụm chưa chuẩn collocation như 'bring many benefits for the society' và 'get back to the normal life', đồng thời lặp từ 'prison' và 'offenders'.",
+      "band8": "Dùng thuật ngữ và collocation chính xác, đa dạng sắc thái như 'custodial sentences', 'curb reoffending', 'severing ties with', 'tighter oversight' và 'steep cost of incarceration'."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Kiểm soát tốt câu cơ bản nhưng còn 3 lỗi nhỏ về mạo từ ('to the prison'), hòa hợp chủ – vị ('a large amount of taxpayers' money are spent') và mẫu động từ ('prevent them to commit').",
+      "band8": "Kết hợp mượt mà mệnh đề phân từ ('exposing them… while severing…'), câu điều kiện 'provided…', chêm ví dụ bằng dấu gạch ngang và câu ghép dấu chấm phẩy với độ chính xác cao."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "send criminals to the prison",
+      "dung": "send offenders to prison",
+      "viSao": "Khi nói 'đi tù' theo chức năng giam giữ chung (không chỉ một tòa nhà nhà tù cụ thể), tiếng Anh dùng 'to prison / in prison' không có 'the'."
+    },
+    {
+      "sai": "do a crime / make a crime",
+      "dung": "commit a crime / commit an offence",
+      "viSao": "Người Việt hay dịch sát chữ 'làm/gây tội'; collocation chuẩn trong tiếng Anh là 'commit a crime / an offence'."
+    },
+    {
+      "sai": "prevent offenders to reoffend",
+      "dung": "prevent offenders from reoffending",
+      "viSao": "Động từ 'prevent / deter / stop' đi với giới từ 'from + V-ing', không dùng 'to + V' như 'force' hay 'allow'."
+    },
+    {
+      "sai": "a large amount of money are spent on jails",
+      "dung": "a large amount of money is spent on jails",
+      "viSao": "'Money' và cụm 'a large amount of + danh từ không đếm được' luôn chia động từ số ít, dù đứng gần danh từ số nhiều như 'taxpayers''."
+    },
+    {
+      "sai": "bring benefits for the society",
+      "dung": "benefit society / bring benefits to society",
+      "viSao": "'Society' mang nghĩa xã hội nói chung không cần 'the', và danh từ 'benefit' đi với giới từ 'to' chứ không phải 'for'."
+    }
+  ]
+}

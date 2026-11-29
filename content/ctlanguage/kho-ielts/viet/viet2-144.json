@@ -1,0 +1,145 @@
+{
+  "id": "viet2-144",
+  "task": 2,
+  "dang": "positive-negative",
+  "chuDe": "housing",
+  "ten": "The rise of living in very small homes",
+  "de": "In recent years, an increasing number of people have chosen to live in very small homes, such as micro-apartments and tiny houses.\n\nIs this a positive or negative development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Trong những năm gần đây, ngày càng nhiều người lựa chọn sống trong những ngôi nhà rất nhỏ, chẳng hạn như căn hộ siêu nhỏ và nhà tí hon. Đây là một xu hướng tích cực hay tiêu cực?",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại xu hướng sống trong căn hộ siêu nhỏ và nhà tí hon. Nêu lập trường rõ ràng có điều kiện: đây nhìn chung là xu hướng tích cực về tài chính và môi trường, với điều kiện đó là sự lựa chọn tự nguyện chứ không phải hệ quả của khủng hoảng nhà ở."
+    },
+    {
+      "phan": "Body 1 (Mặt tích cực nổi trội)",
+      "y": "Triển khai hai lợi ích cốt lõi: (1) khả năng chi trả và vị trí thuận tiện — giúp người trẻ, sinh viên, người nghỉ hưu sống gần nơi làm việc, phương tiện công cộng thay vì gánh nợ mua nhà ngoại ô; (2) lợi ích sinh thái và lối sống tối giản — tiêu tốn ít vật liệu xây dựng và điện năng, đồng thời hạn chế tích trữ đồ đạc thừa thãi."
+    },
+    {
+      "phan": "Body 2 (Rủi ro tiêu cực & cách nhìn cân bằng)",
+      "y": "Thừa nhận những rủi ro thực tế khi không gian quá chật: giảm sự riêng tư, gây căng thẳng cho gia đình có con nhỏ hoặc người làm việc tại nhà, và nguy cơ chủ đầu tư trục lợi bằng căn hộ kém chất lượng giá cao. Phản biện nhẹ: đây là lỗi của thiếu quy chuẩn chứ không phải bản chất của nhà nhỏ — nếu có quy định diện tích tối thiểu, ánh sáng tự nhiên và không gian công cộng tốt xung quanh, nhà nhỏ vẫn đảm bảo chất lượng sống."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại lập trường: xét tổng thể, xu hướng nhà nhỏ là sự thích ứng tích cực trước áp lực kinh tế và môi trường, miễn là được bảo vệ bằng các tiêu chuẩn thiết kế rõ ràng."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "compact living",
+      "vi": "lối sống trong không gian gọn nhỏ"
+    },
+    {
+      "en": "housing deprivation",
+      "vi": "tình trạng thiếu thốn / bức bối về nhà ở"
+    },
+    {
+      "en": "outpace wages",
+      "vi": "tăng nhanh hơn mức lương"
+    },
+    {
+      "en": "the urban fringe",
+      "vi": "khu vực rìa đô thị / ngoại ô"
+    },
+    {
+      "en": "ecological benefit",
+      "vi": "lợi ích về mặt sinh thái"
+    },
+    {
+      "en": "curb consumer excess",
+      "vi": "kiềm chế thói tiêu dùng quá mức"
+    },
+    {
+      "en": "cramped interiors",
+      "vi": "không gian nội thất chật chội"
+    },
+    {
+      "en": "erode privacy",
+      "vi": "làm xói mòn sự riêng tư"
+    },
+    {
+      "en": "substandard units",
+      "vi": "những căn hộ dưới chuẩn chất lượng"
+    },
+    {
+      "en": "inflated rents",
+      "vi": "mức tiền thuê bị đẩy lên quá cao"
+    },
+    {
+      "en": "financially liberating",
+      "vi": "giải phóng áp lực tài chính"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Recently, a growing number of people, especially in major cities, have decided to live in very small homes like micro-apartments and tiny houses. Although compact living can create certain inconveniences, I consider this to be a largely positive development because of its financial and environmental benefits.\n\nFirst of all, living in a smaller home makes housing much more affordable. Property prices and rents have increased rapidly in many urban areas, so young workers and single residents often struggle to buy or rent a traditional house. By choosing a micro-apartment, they can save a big amount of money on monthly bills and live closer to their workplace, which reduces commuting time. Furthermore, smaller dwellings are better for the environment. They require less building materials to construct and consume far less electricity for heating and cooling, helping residents lower their carbon footprint and avoid buying unnecessary furniture.\n\nOn the other hand, there are some drawbacks that should not be ignored. The main concern is that living in very tight space can make pressure on mental health, particularly when people have to work from home or share the place with a partner. Lack of storage and personal privacy can easily lead to frustration over time. In addition, some property developers might take advantage of this trend to build poorly designed flats while still charging high rent. However, these problems can be minimised if local councils enforce basic standards for natural light, ventilation and minimum room size.\n\nIn conclusion, despite valid worries about comfort and privacy, the shift towards smaller homes is mainly a positive trend. As long as small dwellings are well designed and properly regulated, they offer an affordable and sustainable way of living in crowded cities.",
+      "nhanXet": [
+        "**TR** Xác định lập trường rõ ngay mở bài (\"a largely positive development\") và giữ vững tới kết bài; thân 2 có nhượng bộ các rủi ro rồi phản hồi bằng giải pháp quản lý nên lập luận khá cân bằng. Tuy nhiên, bài chưa phân biệt sâu giữa việc người dân CHỦ ĐỘNG chọn nhà nhỏ với việc bị ép buộc do giá nhà leo thang, và một số ví dụ còn ngắn gọn.",
+        "**CC** Bố cục 4 đoạn rõ ràng, dễ theo dõi. Song mạch nối vẫn phụ thuộc vào chuỗi từ nối đầu câu quen thuộc (\"First of all\", \"Furthermore\", \"On the other hand\", \"In addition\", \"However\", \"In conclusion\"), chưa tạo được sự chuyển tiếp tinh tế qua cấu trúc câu hay tham chiếu.",
+        "**LR** Từ vựng chủ đề khá tốt (\"compact living\", \"smaller dwellings\", \"carbon footprint\", \"ventilation\"), nhưng có hai cụm chưa tự nhiên ở văn viết học thuật: \"save a big amount of money\" nên nâng thành \"save a substantial amount of money\", và \"make pressure on mental health\" phải sửa thành \"put pressure on\" hoặc \"strain mental health\".",
+        "**GRA** Sử dụng đa dạng câu ghép và câu phức, nhưng mắc hai lỗi ngữ pháp nhỏ điển hình: (1) \"require **less** building materials\" → \"require **fewer** building materials\" (\"materials\" là danh từ đếm được số nhiều nên dùng \"fewer\", không dùng \"less\"); (2) \"living in very tight **space**\" → \"in **a** very tight space\" hoặc \"in very tight **spaces**\" (thiếu mạo từ hoặc dạng số nhiều).",
+        "**Muốn lên band 8.0** Làm sắc lập trường bằng cách phân biệt rõ \"sự lựa chọn tự nguyện\" với \"sự thiếu thốn nhà ở\", thay các cụm nối liệt kê bằng chuyển ý theo nghĩa, đồng thời rà soát kỹ phân biệt \"fewer / less\" và các cụm động từ đi với \"pressure\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Across crowded metropolitan areas and rural retreats alike, micro-apartments and minimalist tiny houses have shifted from architectural curiosities to a mainstream housing option. Provided that compact living remains a genuine choice rather than a symptom of housing deprivation, I regard this trend as broadly positive for both household finances and the environment.\n\nThe clearest advantage lies in affordability and urban access. With property prices outpacing wages in many cities, compact homes allow young professionals, students and retirees to live within walking distance of jobs, transit and public parks instead of committing half their income to a mortgage on the urban fringe. Beyond cost, smaller footprints carry an unmistakable ecological benefit. A 25-square-metre flat requires a fraction of the timber, concrete and energy needed to build and heat a detached house, while naturally curbing consumer excess: when shelf space is finite, residents think twice before accumulating possessions they rarely use.\n\nAdmittedly, the trend carries real risks if it is driven by scarcity rather than preference. Cramped interiors can erode privacy and strain mental wellbeing, especially for couples, families with children or remote workers who spend entire days inside a single room. There is also a danger that profit-driven developers exploit the minimalist label to market substandard, poorly lit units at inflated rents. Yet these drawbacks reflect weak regulation rather than an inherent flaw in compact living itself. Where city planners enforce sensible minimum space rules, mandate good daylight and invest in welcoming parks and public libraries nearby, small homes can function comfortably because the surrounding neighbourhood serves as an extension of private space.\n\nIn conclusion, the growing popularity of very small homes is on balance a welcome adaptation to economic and environmental pressures. Safeguarded by clear design standards, compact housing offers a sustainable, financially liberating way to live without sacrificing everyday dignity.",
+      "nhanXet": [
+        "**TR** Lập trường chặt chẽ và có ranh giới rất sắc bén ngay từ mở bài (\"Provided that compact living remains a genuine choice rather than a symptom of housing deprivation\"). Ý được triển khai sâu và cụ thể (so sánh căn hộ 25 m² với nhà tách biệt, giải thích cơ chế \"khi kệ chứa có hạn thì người ở ít tích trữ đồ thừa\", và chỉ ra cách khu phố xung quanh đóng vai trò phần mở rộng của không gian riêng), tạo ra lập luận thuyết phục ở tầm band 8.",
+        "**CC** Tổ chức 4 đoạn cân đối, mỗi câu đều đẩy lập luận tiến lên mà không cần các từ nối cơ học như \"Firstly / Moreover\". Liên kết dựa vào chuyển ý logic và tham chiếu (\"Beyond cost\", \"Admittedly, the trend…\", \"Yet these drawbacks reflect…\", \"Where city planners…\", \"Safeguarded by clear design standards\").",
+        "**LR** Vốn từ rộng, sắc sảo và hoàn toàn tự nhiên: \"architectural curiosities\", \"housing deprivation\", \"outpacing wages\", \"the urban fringe\", \"curbing consumer excess\", \"cramped interiors\", \"erode privacy\", \"substandard, poorly lit units at inflated rents\", \"financially liberating\". Không có lỗi collocation.",
+        "**GRA** Cấu trúc câu đa dạng và giàu tính kiểm soát: mệnh đề điều kiện \"Provided that…\", cụm \"With + N + V-ing\" (\"With property prices outpacing wages\"), dấu hai chấm giải thích, mệnh đề \"Where city planners…\", cụm phân từ quá khứ mở đầu câu (\"Safeguarded by clear design standards\"). Toàn bài không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu rõ lập trường tích cực và có nhắc tới rủi ro, nhưng lập luận vẫn ở mức phổ thông và chưa phân biệt giữa lựa chọn tự nguyện với sự ép buộc của thị trường.",
+      "band8": "Đặt ranh giới sắc nét ngay mở bài (\"genuine choice rather than a symptom of housing deprivation\") và giải thích sâu vì sao nhà nhỏ vẫn đáng sống khi gắn với tiện ích công cộng của cả khu phố."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Liên kết chủ yếu dựa vào chuỗi từ nối đầu câu quen thuộc như \"First of all\", \"Furthermore\", \"On the other hand\", \"In addition\", \"However\".",
+      "band8": "Chuyển mạch tinh tế bằng cụm dẫn theo ý và tham chiếu như \"Beyond cost\", \"Admittedly\", \"Yet these drawbacks reflect…\", \"Where city planners…\"."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng truyền đạt tốt nhưng còn hai cụm kém tự nhiên là \"save a big amount of money\" và \"make pressure on mental health\".",
+      "band8": "Dùng nhiều cụm từ học thuật tự nhiên, chính xác như \"outpacing wages\", \"curbing consumer excess\", \"erode privacy\", \"inflated rents\", \"financially liberating\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc lỗi lượng từ \"less building materials\" (phải dùng \"fewer\") và thiếu mạo từ trong \"living in very tight space\".",
+      "band8": "Vận dụng linh hoạt \"Provided that…\", \"With property prices outpacing…\", \"Where city planners…\" và cụm phân từ \"Safeguarded by…\" với độ chính xác hoàn toàn."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Tiny houses require less building materials than traditional houses.",
+      "dung": "Tiny houses require fewer building materials than traditional houses.",
+      "viSao": "\"fewer\" đi với danh từ đếm được số nhiều (\"materials\"), còn \"less\" đi với danh từ không đếm được (\"electricity\", \"space\")."
+    },
+    {
+      "sai": "Living in a cramped flat can make pressure on mental health.",
+      "dung": "Living in a cramped flat can put pressure on / strain mental health.",
+      "viSao": "\"pressure\" đi với động từ \"put\" hoặc \"place\" (put pressure on), không ghép với \"make\"."
+    },
+    {
+      "sai": "Young people can save a big amount of money on rent.",
+      "dung": "Young people can save a substantial / considerable amount of money on rent.",
+      "viSao": "\"a big amount of money\" mang sắc thái khẩu ngữ; trong IELTS Academic Writing nên dùng \"substantial\", \"significant\" hoặc \"considerable\"."
+    },
+    {
+      "sai": "Living in very tight space is uncomfortable for families.",
+      "dung": "Living in a very tight space / in very tight spaces is uncomfortable for families.",
+      "viSao": "Khi \"space\" chỉ một không gian cụ thể có tính từ miêu tả như \"tight\", cần có mạo từ \"a\" hoặc chia số nhiều."
+    },
+    {
+      "sai": "Viết bài theo kiểu hai mặt cân bằng mà không chốt rõ xu hướng này là tích cực hay tiêu cực.",
+      "dung": "Nêu lập trường rõ ràng ngay mở bài (ví dụ: nhìn chung tích cực, kèm điều kiện rõ) và giữ nhất quán đến kết bài.",
+      "viSao": "Đề \"Is this a positive or negative development?\" đòi hỏi quan điểm rõ ràng; nếu chỉ nói 50–50 không nghiêng bên nào, Task Response sẽ bị giới hạn."
+    }
+  ]
+}

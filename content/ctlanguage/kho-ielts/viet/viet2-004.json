@@ -1,0 +1,141 @@
+{
+  "id": "viet2-004",
+  "task": 2,
+  "dang": "opinion",
+  "chuDe": "housing",
+  "ten": "Renting a home versus buying one",
+  "de": "Some people believe that renting a home is a better choice than buying one.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một số người cho rằng thuê nhà là lựa chọn tốt hơn so với mua nhà.\n\nBạn đồng ý hay không đồng ý ở mức độ nào?\n\nHãy đưa ra lý do cho câu trả lời của bạn và bao gồm bất kỳ ví dụ liên quan nào từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Nêu bối cảnh tranh luận giữa thuê nhà và mua nhà; đưa lập trường rõ có giới hạn: không đồng ý ở mức độ lớn — thuê nhà hợp lý trong giai đoạn dịch chuyển sớm, nhưng về dài hạn sở hữu nhà vẫn là lựa chọn vượt trội hơn cho đa số người đã ổn định."
+    },
+    {
+      "phan": "Body 1 (Nhượng bộ lợi ích của thuê nhà)",
+      "y": "Công nhận những tình huống thuê nhà thực sự có lợi: sự linh hoạt nghề nghiệp cho sinh viên hoặc người trẻ dễ chuyển thành phố khi có cơ hội việc làm; tránh rủi ro tài chính ban đầu lớn và không phải gánh các chi phí sửa chữa cấu trúc tốn kém như mái nhà hay hệ thống sưởi."
+    },
+    {
+      "phan": "Body 2 (Vì sao mua nhà tốt hơn về dài hạn)",
+      "y": "Triển khai hai lợi thế quyết định khi đã định cư: (1) tích luỹ tài sản thay vì mất trắng tiền thuê tăng dần theo lạm phát, giúp an toàn tài chính khi về hưu; (2) sự ổn định lâu dài về nơi ở — tự do cải tạo không gian và cho con học cố định gần nhà mà không lo bị tăng giá thuê đột ngột hay bị đòi nhà."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại ranh giới lập trường: thuê nhà là bước đệm thiết thực khi còn dịch chuyển, còn mua nhà mang lại tài sản và sự an tâm vượt trội trong suốt đời người."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "build equity in a property",
+      "vi": "tích luỹ giá trị sở hữu thực trong bất động sản"
+    },
+    {
+      "en": "upfront financial commitment",
+      "vi": "cam kết tài chính ban đầu lớn"
+    },
+    {
+      "en": "mortgage repayments",
+      "vi": "các khoản trả góp vay mua nhà"
+    },
+    {
+      "en": "structural repairs",
+      "vi": "sửa chữa phần kết cấu công trình"
+    },
+    {
+      "en": "geographic mobility",
+      "vi": "khả năng dịch chuyển linh hoạt về địa lý"
+    },
+    {
+      "en": "steep rent increases",
+      "vi": "việc gia hạn hợp đồng thuê với mức giá tăng mạnh"
+    },
+    {
+      "en": "security of tenure",
+      "vi": "sự đảm bảo ổn định về quyền cư trú"
+    },
+    {
+      "en": "hedge against inflation",
+      "vi": "lá chắn chống lại lạm phát"
+    },
+    {
+      "en": "at short notice",
+      "vi": "trong thời gian báo trước rất ngắn"
+    },
+    {
+      "en": "put down roots",
+      "vi": "an cư lạc nghiệp, ổn định lâu dài tại một nơi"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Whether it is wiser to rent a property or purchase one has long been a topic of debate. Although renting offers useful flexibility in certain stages of life, I mostly disagree with the idea that it is better than buying a home overall.\n\nFirstly, it must be admitted that renting has clear benefits for young people and mobile workers. Tenants do not need to pay a big amount of money as a deposit, which makes moving into a new city much easier. For example, a recent graduate who changes jobs frequently can move close to a new office without spending months trying to sell a house. Moreover, renters usually do not have to worry about repairing fee when the roof leaks or the heating breaks down, because these major costs belong to the landlord.\n\nHowever, buying a home brings far stronger advantages in the long term. The main reason is financial security. While rent payments disappear every month, mortgage payments slowly turn into a valuable asset that homeowners can rely on when they retire. Even if a person cannot afford to buying a large house immediately, owning a modest apartment protects them from rising rents over the years. In addition, owning a home gives families a sense of stable that renting rarely provides. Homeowners can decorate or renovate their space freely and keep their children in the same neighbourhood school without fearing that the landlord will suddenly ask them to leave.\n\nIn conclusion, renting is certainly practical for people who need freedom to relocate. Nevertheless, for most adults seeking long-term wealth and stability, purchasing a home remains the superior choice.",
+      "nhanXet": [
+        "**TR**: Lập trường rõ ràng và nhất quán xuyên suốt (không đồng ý phần lớn), có thừa nhận trường hợp thuê nhà phù hợp rồi chứng minh lợi ích dài hạn của mua nhà. Tuy nhiên, ý \"pay a big amount of money as a deposit\" và ví dụ sinh viên mới ra trường còn khá quen thuộc, chưa mở rộng sâu về chi phí giao dịch hay rủi ro lạm phát tiền thuê.",
+        "**CC**: Bố cục 4 đoạn rõ, câu chủ đề mạch lạc. Cách nối ý vẫn hơi dựa vào chuỗi từ nối quen thuộc (\"Firstly\", \"Moreover\", \"However\", \"In addition\") nên sự liên kết chưa đạt độ tự nhiên kín đáo của band 8.",
+        "**LR**: Diễn đạt rõ ràng, có một số cụm ổn như \"mobile workers\", \"valuable asset\", \"modest apartment\". Còn hai chỗ diễn đạt chưa tự nhiên: \"pay a big amount of money\" (nên dùng \"make a large upfront deposit / down payment\") và \"repairing fee\" (thiếu mạo từ/số nhiều và sai danh từ ghép — phải là \"repair bills / maintenance costs\").",
+        "**GRA**: Sử dụng đa dạng mệnh đề nhượng bộ \"Although / While / Even if\" và mệnh đề quan hệ. Vẫn còn hai lỗi ngữ pháp nhỏ đặc trưng: \"afford to buying\" (sau \"afford\" là \"to + V nguyên mẫu\" — sửa thành \"afford to buy\") và \"a sense of stable\" (sau giới từ \"of\" cần danh từ — sửa thành \"a sense of stability\").",
+        "**Muốn lên band 8**: Soát kỹ từ loại sau giới từ và động từ theo sau \"afford\"; thay cụm chung chung \"big amount of money\" bằng từ vựng tài chính chính xác hơn (\"equity\", \"transaction taxes\", \"inflation\"); liên kết câu bằng quan hệ logic thay vì mở đầu bằng \"Firstly / Moreover / In addition\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Choosing whether to rent or buy a home is one of the largest financial decisions most adults face. While renting makes clear practical sense during transitional stages of life, I largely disagree that it is the better option overall; once people settle in one place, homeownership offers far stronger financial and personal security.\n\nRenting undeniably excels when flexibility matters most. Early in a career, or in industries where workers move frequently between cities, tenancy spares households the heavy upfront commitment of a deposit and transaction taxes. A software consultant offered a promotion in another region can relocate at short notice rather than waiting months for a buyer or losing money on selling fees. Renting also insulates occupants from unpredictable maintenance bills: when a boiler fails or a roof needs replacing, the expense falls on the landlord instead of draining a tenant's emergency savings.\n\nOnce a household intends to put down roots, however, the balance tilts decisively toward buying. Over twenty or thirty years, mortgage repayments gradually build equity in a real asset, whereas rent disappears each month and typically rises alongside inflation. By retirement, an owner who has paid off a modest property faces dramatically lower living costs than a lifelong tenant paying market rates on a fixed pension. Beyond finances, ownership provides security of tenure that rental agreements seldom match. Families can adapt their living space as children grow and remain within the same school district without the constant threat of steep rent increases or sudden eviction.\n\nIn conclusion, renting serves well as a convenient bridge during mobile or uncertain years, not as a superior permanent arrangement. Over a lifetime, the wealth accumulation and everyday stability of owning a home clearly outweigh the flexibility of tenancy.",
+      "nhanXet": [
+        "**TR**: Trả lời sắc sảo câu hỏi \"To what extent\" bằng lập trường có ranh giới rõ ràng ngay từ mở bài (thuê nhà thắng ở giai đoạn dịch chuyển; mua nhà vượt trội khi đã ổn định) và giữ vững ranh giới đó tới kết bài. Mọi luận điểm đều được phát triển tới tận hệ quả thực tế (nghỉ hưu với lương hưu cố định, con cái ổn định trường học).",
+        "**CC**: 4 đoạn mạch lạc với câu chủ đề sắc gọn (\"Renting undeniably excels when…\", \"Once a household intends to put down roots, however…\"). Liên kết chủ yếu bằng chuyển ý ngữ nghĩa và đối chiếu trực tiếp (\"Renting also insulates…\", \"whereas\", \"By retirement\", \"Beyond finances\") mà không cần dùng tới các từ nối liệt kê.",
+        "**LR**: Vốn từ chủ đề nhà ở và tài chính cá nhân chính xác, tự nhiên và không hề phô trương: \"transitional stages of life\", \"heavy upfront commitment\", \"transaction taxes\", \"at short notice\", \"insulates occupants from\", \"build equity\", \"security of tenure\", \"steep rent increases\", \"lifelong tenant\".",
+        "**GRA**: Cấu trúc câu biến hoá tốt và hoàn toàn chuẩn xác: mệnh đề danh từ làm chủ ngữ (\"Choosing whether to rent or buy…\"), mệnh đề phân từ rút gọn (\"A software consultant offered a promotion…\", \"paying market rates\"), dấu chấm phẩy và dấu hai chấm đúng chức năng học thuật, đối lập bằng \"whereas\" và \"rather than\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Đưa lập trường rõ và đủ ý hai phía nhưng các luận điểm tài chính mới dừng ở mức nền tảng (\"mortgage payments slowly turn into a valuable asset\"), chưa đặt trong khung thời gian cả vòng đời.",
+      "band8": "Xác định ranh giới lập trường sắc nét (\"transitional stages\" đối lập với \"put down roots\") và đối chiếu cụ thể tình cảnh khi nghỉ hưu giữa chủ nhà đã trả hết nợ và người thuê suốt đời sống bằng lương hưu cố định."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Chuyển đoạn và chuyển ý vẫn dựa vào bộ nối quen thuộc \"Firstly\", \"Moreover\", \"However\", \"In addition\".",
+      "band8": "Chuyển mạch tinh tế nhờ trạng ngữ thời gian – điều kiện và phép nối theo khía cạnh (\"Once a household intends to put down roots, however…\", \"By retirement…\", \"Beyond finances…\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Còn các cách diễn đạt hơi thô hoặc sai dạng ghép như \"pay a big amount of money\" và \"repairing fee\".",
+      "band8": "Dùng chính xác cụm từ chuyên biệt mà vẫn tự nhiên: \"upfront commitment\", \"transaction taxes\", \"build equity in a real asset\", \"security of tenure\", \"steep rent increases\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc hai lỗi ngữ pháp điển hình là sai mẫu động từ (\"afford to buying\") và nhầm từ loại sau giới từ (\"a sense of stable\").",
+      "band8": "Làm chủ câu phức nhiều tầng, phân từ rút gọn (\"A software consultant offered a promotion…\"), dấu câu học thuật linh hoạt và sạch lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "cannot afford to buying a house",
+      "dung": "cannot afford to buy a house",
+      "viSao": "Động từ \"afford\" luôn đi với \"to + V nguyên mẫu\" (hoặc danh từ), không đi với \"to + V-ing\"."
+    },
+    {
+      "sai": "a sense of stable",
+      "dung": "a sense of stability",
+      "viSao": "Sau giới từ \"of\" phải là danh từ (\"stability\"), không dùng tính từ (\"stable\")."
+    },
+    {
+      "sai": "pay a big amount of money",
+      "dung": "pay a large sum / make a substantial upfront deposit",
+      "viSao": "\"Big amount\" là cách dịch sát từ \"số tiền lớn\"; trong văn viết học thuật dùng \"large sum / substantial amount\" tự nhiên hơn."
+    },
+    {
+      "sai": "repairing fee",
+      "dung": "repair bills / maintenance costs",
+      "viSao": "\"Fee\" thường dùng cho lệ phí dịch vụ cố định (tuition fee, entry fee), còn chi phí sửa chữa nhà cửa dùng \"repair bills\" hoặc \"maintenance costs\"."
+    },
+    {
+      "sai": "rent a house for living",
+      "dung": "rent a home to live in",
+      "viSao": "Không dịch từng chữ \"để sống\" thành \"for living\"; dùng \"to live in\" (có giới từ \"in\" vì \"live in a home\")."
+    }
+  ]
+}

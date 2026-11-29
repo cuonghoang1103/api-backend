@@ -1,0 +1,219 @@
+{
+  "id": "noi-050",
+  "nhom": "do-vat",
+  "ten": "A piece of furniture or decoration in your home you like",
+  "tenVi": "Một món đồ nội thất hoặc trang trí trong nhà bạn thích",
+  "moTa": "Part 1: home and rooms · personal objects · Part 2: a piece of furniture or decoration in your home that you really like · Part 3: home design, living spaces and furniture consumption",
+  "part1": [
+    {
+      "chuDe": "Home and rooms",
+      "cau": [
+        "Which room in your home do you spend the most time in?",
+        "Do you prefer a room with lots of decorations or a fairly minimalist space?",
+        "If you could change one thing about the furniture in your room, what would it be?"
+      ]
+    },
+    {
+      "chuDe": "Personal objects",
+      "cau": [
+        "Do you like keeping old objects around the house, or do you prefer replacing them with new ones?",
+        "Why do some people enjoy rearranging their furniture from time to time?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a piece of furniture or decoration in your home that you really like.\n\nYou should say:\n• what it is and where it is placed in your home\n• how you or your family got it\n• what it looks like and how it is used\n\nand explain why this piece means so much to you.",
+    "goiY": [
+      "Chọn MỘT món đồ có câu chuyện và dấu ấn sử dụng thật (chiếc bàn gỗ cũ từ ông bà, giá sách tự lắp, chiếc đèn bàn hay bức tranh treo tường), tránh tả một món đồ mới mua chỉ vì \"đẹp và tiện\" vì rất khó kéo dài ý cuối.",
+      "Đi đúng 4 ý thẻ: nó là gì và đặt ở đâu → nguồn gốc/cách bạn có được nó → ngoại hình (chất liệu, màu sắc, vết thời gian) và công dụng hằng ngày → lý do nó có ý nghĩa tinh thần.",
+      "Phối hợp thì tự nhiên: hiện tại đơn để mô tả hình dáng và vị trí; quá khứ đơn khi kể lúc nhận/tân trang món đồ (\"my dad and I sanded it down…\"); hiện tại hoàn thành cho thời gian gắn bó (\"it's been sitting under my window for three years\").",
+      "Dùng các từ mô tả chất liệu và cảm giác đời thực: \"solid wood\", \"visible grain\", \"brass handles\", \"wobbly flat-pack desk\", \"sentimental value\", \"anchor the room\".",
+      "Khép bài bằng ý nghĩa lớn hơn của món đồ (giúp căn phòng trọ có cảm giác như nhà thật, hoặc kết nối ký ức gia đình với cuộc sống tự lập hiện tại)."
+    ],
+    "cauChot": [
+      "Would you take this piece with you if you moved to another city?",
+      "Do other members of your family like it as much as you do?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Home design and living spaces",
+      "cau": [
+        "How has the style of furniture in Vietnamese homes changed compared with your grandparents' generation?",
+        "Why do people often spend a great deal of money on decorating their homes even when few guests visit?",
+        "To what extent does the design of a living space affect a person's mood and productivity?"
+      ]
+    },
+    {
+      "chuDe": "Furniture, consumption and future homes",
+      "cau": [
+        "What would happen if more consumers chose to repair and reuse old furniture instead of buying cheap flat-pack items?",
+        "Do you think people's homes will look very different in thirty years' time?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a piece of furniture or decoration in your home that you really like.",
+      "band": "Band 7.0",
+      "s": "Today I'd like to describe an old wooden study desk in my rented studio apartment in Da Nang. It's placed right under the window, so during the day I get plenty of natural light whenever I sit down to work.\n\nActually, I didn't buy it from a shop. It originally belonged to my grandfather, who used to be a high-school teacher in Hue. Three years ago, when my grandparents moved into a smaller house, they didn't have enough space for all their furniture, so they gave the desk to me when I started my first job as a software engineer. Before moving it in, my dad and I spent a weekend cleaning it and — sorry, sanding the top — and putting fresh oil on the wood.\n\nIn terms of appearance, it's not modern at all, which is actually what I like about it. It's made from thick brown wood, about one and a half metres wide, with two deep drawers on the right. The metal handles are a bit dark now, and one drawer sticks slightly in humid weather. Even so, it's super sturdy. Every day I use it for my laptop, an extra monitor, and my study notebooks, and sometimes I eat dinner there when I'm too tired to cook.\n\nThis desk means a lot to me for two reasons. First, unlike cheap desks that easily shake after a few months, it's really strong and very fit with my small room. Second, there are still faint ink marks on the corner from my grandfather's old pens, and seeing them always remind me of how patient he was. In a rented flat where nothing else is mine, that desk makes the place feel like home.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự thẻ, có chi tiết cụ thể (bàn của ông ngoại ở Huế, vết mực ở góc bàn). Có 1 chỗ tự sửa lời (\"— sorry, sanding the top —\") và hơi lặp \"Actually\" / \"actually\" cũng như kiểu liệt kê \"First… Second…\" khá quen thuộc ở band 7.",
+        "**LR**: vốn từ tả đồ đạc tương đối tốt (\"studio apartment\", \"natural light\", \"sturdy\", \"faint ink marks\"). Có 1 chỗ sai collocation do dịch từ tiếng Việt: \"very fit with my small room\" (chuẩn là \"fits my small room really well\" hoặc \"suits my small room\") và \"easily shake\" (tự nhiên hơn là \"start to wobble\").",
+        "**GRA**: dùng tốt mệnh đề quan hệ không xác định (\"who used to be…\", \"which is actually what…\") và câu phức có điều kiện ngầm. Còn 1 lỗi hòa hợp chủ–vị điển hình của người Việt ở đoạn cuối: \"seeing them always remind me\" (chủ ngữ danh động từ số ít → phải là \"reminds me\").",
+        "**P**: chú ý âm cuối /s/ và /z/ ở \"drawers\", \"handles\", \"marks\", \"reminds\"; trọng âm \"furniture\" /ˈfɜːnɪtʃə/ (âm đầu), \"apartment\" /əˈpɑːtmənt/ (âm hai), \"originally\" /əˈrɪdʒənəli/ (âm hai); phân biệt đuôi -ed: \"rented\" /ɪd/, \"placed\" /t/, \"belonged\" /d/.",
+        "**Muốn lên band 8.0**: sửa dứt điểm \"very fit with\" và lỗi chia động từ \"remind\", thay cấu trúc liệt kê \"First… Second…\" bằng mạch liên kết tự nhiên và dùng từ miêu tả chất liệu/cảm xúc sắc nét hơn."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a piece of furniture or decoration in your home that you really like.",
+      "band": "Band 8.0",
+      "s": "The piece of furniture I'm most attached to is an old wooden writing desk that sits right beneath the window of my rented flat in Da Nang. Because the apartment is fairly compact, that corner has basically become the anchor of the whole room.\n\nI didn't actually buy it. It used to belong to my grandfather, a retired secondary-school teacher in Hue. When my grandparents downsized to a single-storey house three years ago, they asked whether I wanted it for my first flat after university. My dad and I drove up to Hue to collect it, and before hauling it upstairs, we spent a Sunday afternoon sanding down decades of scratches and rubbing fresh oil into the timber.\n\nIt's nothing flashy, yet it has real character. Cut from solid honey-brown wood with a clear, natural grain, it's wide enough to hold my laptop, a second monitor, a warm desk lamp, and a mug of coffee without ever feeling cramped. On the right are two deep drawers with slightly tarnished brass handles that still stick a little whenever Da Nang gets humid. I spend easily eight hours a day at it — coding remotely during the week, studying in the evenings, and occasionally eating a late bowl of noodles when I can't face washing up.\n\nWhat makes it mean so much to me goes well beyond practicality. Most budget flat-pack desks start to wobble after a year, whereas this one feels built to outlast me. More importantly, along one edge there are still faint ink stains left by my grandfather's fountain pens. In a rented place filled with temporary things, having something sturdy that carries a bit of family history makes the room genuinely feel like mine.",
+      "phanTich": [
+        "**FC**: đi qua đủ 4 ý theo đúng thứ tự với cách dẫn tự nhiên, không đánh số \"First / Second\". Từ chi tiết vật lý (vị trí dưới cửa sổ, vết trầy, tay nắm đồng thau) chuyển rất êm sang giá trị tinh thần ở đoạn kết, tạo cảm giác một bài kể chuyện có đầu có đuôi.",
+        "**LR**: vốn từ miêu tả nội thất và cảm xúc giàu sắc thái, dùng rất chuẩn xác: \"attached to\", \"the anchor of the whole room\", \"downsized\", \"sanding down\", \"natural grain\", \"tarnished brass handles\", \"budget flat-pack desks\", \"wobble\", \"built to outlast me\", \"faint ink stains\". Không dùng thành ngữ phô trương.",
+        "**GRA**: nhiều cấu trúc phức tự nhiên và sạch lỗi: đảo ngữ nhẹ chỉ vị trí (\"On the right are two deep drawers…\"), cụm phân từ quá khứ mở câu (\"Cut from solid honey-brown wood…\"), mệnh đề danh ngữ với \"whether\", câu chẻ (\"What makes it mean so much to me goes…\"), đối lập \"whereas\" và cụm danh động từ làm chủ ngữ (\"having something sturdy that carries… makes…\").",
+        "**P**: nhấn tương phản rõ ở câu \"MOST budget flat-pack desks start to WOBble after a year, / whereas THIS one feels built to outLAST me\"; trọng âm từ \"attached\" /əˈtætʃt/ (âm hai), \"compact\" /kəmˈpækt/ (âm hai khi là tính từ), \"character\" /ˈkærəktə/ (âm đầu, ch = /k/), \"practicality\" /ˌpræktɪˈkæləti/ (âm ba); nối âm \"sits‿right\", \"sanding‿down\", \"built‿to\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer a room with lots of decorations or a fairly minimalist space?",
+      "band": "Band 8.0",
+      "s": "Definitely closer to minimalist, though not so bare that it feels like a hotel room. I work from home quite a bit, and I've noticed that visual clutter quietly drains my focus. At the same time, I still like having a few meaningful touches — a small plant, a framed photo, a warm lamp — so the space feels lived-in without becoming overwhelming.",
+      "phanTich": [
+        "**FC**: chọn lập trường rõ ngay từ cụm đầu rồi lập tức thêm sắc thái cân bằng (\"though not so bare that…\"), giải thích lý do gắn với thói quen làm việc tại nhà và chốt bằng vài chi tiết cụ thể.",
+        "**LR**: cụm từ tả không gian tự nhiên và đắt: \"bare\", \"visual clutter\", \"quietly drains my focus\", \"meaningful touches\", \"lived-in\" (có hơi ấm người ở), \"overwhelming\".",
+        "**GRA**: dùng gọn cấu trúc \"so + adj + that\", hiện tại hoàn thành với \"I've noticed that…\", cụm chêm ví dụ sau gạch ngang và \"without + V-ing\".",
+        "**P**: nhấn nhẹ tương phản \"NOT so BARE\" và \"LIVED-in without becoming overWHELMing\"; trọng âm \"minimalist\" /ˈmɪnɪməlɪst/ (âm đầu), \"visual\" /ˈvɪʒuəl/ (âm đầu), \"overwhelming\" /ˌəʊvəˈwelmɪŋ/ (âm ba); giữ âm cuối /s/ ở \"drains\", \"touches\", \"feels\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent does the design of a living space affect a person's mood and productivity?",
+      "band": "Band 8.0",
+      "s": "Far more than most of us realise, I'd say, especially now that so many people work or study from home. Natural light, airflow, and even whether a room has a sensible layout quietly shape your energy levels throughout the day. If you're stuck in a dim, cramped room where your bed is inches from your laptop, your brain never really draws a line between resting and working, which makes it harder to switch off at night and harder to concentrate in the morning. That said, I wouldn't go so far as to claim good design can fix everything; a designer apartment won't magically make someone motivated if they hate their job. Still, as a daily background influence, your surroundings definitely nudge your habits in one direction or the other.",
+      "phanTich": [
+        "**FC**: trả lời câu hỏi mức độ ngay câu đầu (\"Far more than most of us realise\"), giải thích cơ chế tâm lý bằng ví dụ rất đời thực (phòng chật, giường sát bàn làm việc khiến não không tách được nghỉ và làm), nhượng bộ giới hạn của thiết kế (\"That said…\"), rồi chốt lại vai trò thực sự (\"a daily background influence\").",
+        "**LR**: diễn đạt chuẩn xác và linh hoạt: \"airflow\", \"a sensible layout\", \"dim, cramped room\", \"draws a line between\", \"switch off\", \"go so far as to claim\", \"background influence\", \"nudge your habits\".",
+        "**GRA**: mở câu bằng so sánh rút gọn, mệnh đề danh ngữ với \"whether\", câu điều kiện kết hợp mệnh đề quan hệ \"where…\" và \"which makes it harder to… and harder to…\" (song song), cùng hedging tự nhiên \"I wouldn't go so far as to claim…\".",
+        "**P**: nhấn cặp tương phản \"switch OFF at NIGHT\" và \"CONcentrate in the MORning\"; trọng âm \"productivity\" /ˌprɒdʌkˈtɪvəti/ (âm ba), \"sensible\" /ˈsensəbl/ (âm đầu), \"concentrate\" /ˈkɒnsntreɪt/ (âm đầu), \"motivated\" /ˈməʊtɪveɪtɪd/ (âm đầu); nối âm \"Far‿more\", \"stuck‿in\", \"switch‿off\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if more consumers chose to repair and reuse old furniture instead of buying cheap flat-pack items?",
+      "band": "Band 8.0",
+      "s": "In the long run, the most obvious change would be a huge drop in landfill waste, because cheap chipboard furniture tends to fall apart the moment you try moving house and rarely gets recycled. Economically, though, the picture would be more mixed. Mass-market retailers that rely on rapid turnover would clearly feel the pinch, whereas local carpenters, upholsterers, and second-hand workshops could see a real revival. You'd probably also notice a shift in how people buy things in the first place: if consumers expected to keep a table for twenty years rather than two, they'd start paying far more attention to durability and timeless design instead of chasing whatever trend happens to be popular online that season.",
+      "phanTich": [
+        "**FC**: câu hỏi giả định \"What would happen if…?\" ⇒ phân tích hệ quả theo 3 tầng hợp lý: môi trường (giảm rác thải chôn lấp), kinh tế (hai chiều: hãng bán lẻ đại trà gặp khó ↔ thợ mộc và xưởng sửa đồ khởi sắc), và hành vi tiêu dùng (chuyển sang độ bền thay vì chạy theo mốt).",
+        "**LR**: từ vựng chủ đề tiêu dùng bền vững chính xác, tự nhiên: \"landfill waste\", \"chipboard furniture\", \"fall apart\", \"rapid turnover\", \"feel the pinch\" (dùng đúng một thành ngữ, rất hợp ngữ cảnh kinh tế), \"upholsterers\", \"a real revival\", \"durability\", \"timeless design\".",
+        "**GRA**: nhất quán sử dụng câu điều kiện loại 2 và động từ khuyết thiếu giả định xuyên suốt bài (\"would be…\", \"would clearly feel…\", \"could see…\", \"You'd probably also notice…\", \"if consumers expected…, they'd start paying…\"), kết hợp đối lập \"whereas\" và mệnh đề danh ngữ \"whatever trend happens to be…\".",
+        "**P**: nhấn tương phản \"TWENty years rather than TWO\" và \"duraBIlity and TIMEless design\"; trọng âm \"economically\" /ˌiːkəˈnɒmɪkli/ (âm ba), \"retailers\" /ˈriːteɪləz/ (âm đầu), \"upholsterers\" /ʌpˈhəʊlstərəz/ (âm hai), \"durability\" /ˌdjʊərəˈbɪləti/ (âm ba); chú ý âm cuối /z/ ở \"retailers\", \"carpenters\", \"workshops\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 đi đủ 4 ý nhưng còn tự sửa lời giữa câu (\"— sorry, sanding the top —\"), lặp \"Actually\" và chia ý cuối theo kiểu liệt kê \"First… Second…\" khá quen thuộc.",
+      "band8": "Bài 8 mở bài trực diện và liên kết tự nhiên giữa chi tiết vật lý với cảm xúc (\"It's nothing flashy, yet it has real character\", \"What makes it mean so much to me goes well beyond practicality\"), mạch nói rất êm."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có từ vựng đúng ngữ cảnh (\"sturdy\", \"faint ink marks\") nhưng mắc lỗi kết hợp từ \"very fit with my small room\" và diễn đạt hơi đơn giản (\"easily shake\", \"not modern at all\").",
+      "band8": "Bài 8 dùng từ giàu chất liệu và chính xác (\"the anchor of the whole room\", \"downsized\", \"natural grain\", \"tarnished brass handles\", \"start to wobble\", \"built to outlast me\"), tạo hình ảnh rất rõ."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có mệnh đề quan hệ và câu ghép nhưng mắc lỗi hòa hợp chủ–vị đặc trưng (\"seeing them always remind me\") và cấu trúc câu mở đầu còn đều nhau.",
+      "band8": "Bài 8 đa dạng hóa cấu trúc mượt mà: cụm phân từ mở câu (\"Cut from solid honey-brown wood…\"), đảo ngữ vị trí (\"On the right are two deep drawers…\"), câu chẻ và đối lập \"whereas\", không mắc lỗi ngữ pháp."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ bị khựng nhẹ ở chỗ tự sửa và giảm độ tự nhiên khi chuyển bằng \"In terms of appearance\" hay \"First… Second…\".",
+      "band8": "Bài 8 tạo nhịp nhấn tương phản rõ ràng (\"MOST budget flat-pack desks… whereas THIS one…\") và giữ được tông giọng ấm áp, chân thật xuyên suốt."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "be attached to something",
+      "vi": "gắn bó tình cảm với món đồ nào đó",
+      "viDu": "Even though the armchair looks worn, I'm too attached to it to throw it away."
+    },
+    {
+      "en": "anchor the room",
+      "vi": "làm điểm tựa, trung tâm bố cục của cả căn phòng",
+      "viDu": "A large wooden dining table often anchors the room in an open-plan apartment."
+    },
+    {
+      "en": "downsize to a smaller house",
+      "vi": "chuyển sang một ngôi nhà nhỏ gọn hơn",
+      "viDu": "Once their children moved out, my parents decided to downsize to a smaller apartment near the park."
+    },
+    {
+      "en": "sand something down",
+      "vi": "chà nhám bề mặt (gỗ) cho nhẵn lại",
+      "viDu": "Rather than replacing the scratched table, we sanded it down and applied a fresh coat of oil."
+    },
+    {
+      "en": "have real character",
+      "vi": "có nét riêng, có hồn và dấu ấn cá nhân",
+      "viDu": "Second-hand wooden pieces may have minor scratches, but they often have far more character than mass-produced items."
+    },
+    {
+      "en": "flat-pack furniture",
+      "vi": "đồ nội thất đóng gói phẳng để người mua tự lắp ráp",
+      "viDu": "Flat-pack furniture is affordable for students, though it rarely survives more than a couple of house moves."
+    },
+    {
+      "en": "built to outlast someone / built to last",
+      "vi": "được làm cực kỳ bền, dùng lâu dài qua nhiều thế hệ",
+      "viDu": "Traditional solid-timber wardrobes were built to last, unlike many lightweight cabinets sold today."
+    },
+    {
+      "en": "visual clutter",
+      "vi": "sự bừa bộn về mặt thị giác (quá nhiều đồ bày biện)",
+      "viDu": "Clearing visual clutter off my desk makes it much easier to concentrate during long coding sessions."
+    },
+    {
+      "en": "feel lived-in",
+      "vi": "có cảm giác ấm cúng, có hơi ấm người sống (không lạnh lẽo như phòng mẫu)",
+      "viDu": "Adding a few bookshelves and a woven rug immediately made the new flat feel lived-in."
+    },
+    {
+      "en": "draw a line between A and B",
+      "vi": "vạch rõ ranh giới giữa hai việc/không gian",
+      "viDu": "In a tiny studio flat, it can be hard to draw a line between your workspace and your resting area."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "My room has a lot of nice furnitures.",
+      "dung": "My room has a lot of nice furniture / several nice pieces of furniture.",
+      "viSao": "\"Furniture\" là danh từ KHÔNG đếm được, không bao giờ thêm \"-s\"; muốn đếm phải dùng \"a piece of furniture\" hoặc \"pieces of furniture\"."
+    },
+    {
+      "sai": "This desk is very fit with my small room.",
+      "dung": "This desk fits my small room really well / suits my small room.",
+      "viSao": "Dịch thẳng từ \"rất hợp với\". \"Fit\" là động từ đi trực tiếp với tân ngữ (không có \"very\" trước động từ và không có \"with\")."
+    },
+    {
+      "sai": "Seeing those marks always remind me of my grandfather.",
+      "dung": "Seeing those marks always reminds me of my grandfather.",
+      "viSao": "Khi chủ ngữ là danh động từ (\"Seeing those marks\"), động từ chính luôn chia ở ngôi thứ ba số ít (\"reminds\"), bất kể danh từ đứng gần nó ở số nhiều."
+    },
+    {
+      "sai": "It is make by wood from my grandfather.",
+      "dung": "It's made of solid wood and was passed down from my grandfather.",
+      "viSao": "Chất liệu vẫn nhìn thấy nguyên bản dùng \"made of\" (không dùng \"make by\" — thiếu phân từ quá khứ và sai giới từ)."
+    },
+    {
+      "sai": "Phát âm \"furniture\" thành /ˈfʌnɪtʃə/ hoặc \"drawer\" thành /ˈdrɑːwə/ (2 âm tiết tách rời).",
+      "dung": "\"furniture\" /ˈfɜːnɪtʃə/ (âm dài /ɜː/, nhấn âm đầu) và \"drawer\" /drɔː/ (1 âm tiết theo Anh–Anh).",
+      "viSao": "Người Việt hay đọc nhầm nguyên âm của \"furniture\" và đọc tách \"drawer\" thành hai âm tiết như từ \"draw-er\"."
+    }
+  ]
+}

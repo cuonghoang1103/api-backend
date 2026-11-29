@@ -1,0 +1,219 @@
+{
+  "id": "noi-113",
+  "nhom": "hoat-dong",
+  "ten": "A hobby you share with a friend or family member",
+  "tenVi": "Một sở thích bạn cùng làm với bạn bè hoặc người thân",
+  "moTa": "Part 1: free time · hobbies and leisure · Part 2: a hobby that you share with a friend or family member · Part 3: shared leisure, work-life balance and changing hobbies",
+  "part1": [
+    {
+      "chuDe": "Free time and hobbies",
+      "cau": [
+        "What do you usually like to do when you have a free afternoon?",
+        "Did you have a hobby as a child that you no longer do today?",
+        "Do you prefer hobbies you can do alone or activities you share with others?"
+      ]
+    },
+    {
+      "chuDe": "Making time for leisure",
+      "cau": [
+        "Is it easy for you to find enough time for your hobbies during a busy week?",
+        "Do you think it is important for adults to have a hobby outside work or study?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a hobby that you share with a friend or family member.\n\nYou should say:\n• what the hobby is and who you share it with\n• how you both got into it\n• how often and where you usually do it\n\nand explain why doing this hobby together means so much to you.",
+    "goiY": [
+      "Chọn MỘT sở thích có lịch trình và không gian cụ thể (đạp xe sáng sớm với bố, chạy bộ với bạn thân, pha cà phê pour-over với anh trai…) để dễ dựng hình ảnh thay vì nói mơ hồ \"we like listening to music\".",
+      "Nêu rõ lý do hai người cùng bắt đầu (một bước ngoặt sức khỏe, công việc ít vận động…) — điều này tạo cầu nối tự nhiên từ quá khứ sang hiện tại.",
+      "Phối hợp thì linh hoạt: quá khứ đơn / quá khứ hoàn thành cho lúc bắt đầu (\"we'd rarely spent much time together\"), hiện tại đơn cho thói quen hàng tuần, và hiện tại hoàn thành cho kết quả đến bây giờ.",
+      "Ở ý cuối, đừng chỉ nói \"it makes us closer\" — hãy giải thích CƠ CHẾ vì sao cùng làm việc gì đó lại khiến hai người dễ nói chuyện hơn (ví dụ không có áp lực ngồi đối diện).",
+      "Khép bài bằng một câu phản chiếu giá trị lâu dài của thói quen đó với mối quan hệ, giọng tự nhiên và ấm áp."
+    ],
+    "cauChot": [
+      "Would you like to try any other hobbies with your father in the future?",
+      "Do other members of your family share this interest as well?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Shared hobbies and relationships",
+      "cau": [
+        "What kinds of hobbies are most commonly shared between different generations in your country?",
+        "Why do shared hobbies often strengthen relationships more effectively than simply spending time chatting?",
+        "To what extent do people today treat hobbies as a way to achieve something rather than simply to relax?"
+      ]
+    },
+    {
+      "chuDe": "Leisure time and modern life",
+      "cau": [
+        "What would happen if people had much shorter working weeks and far more leisure time?",
+        "How do you think the types of hobbies people pursue will change over the next twenty years?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a hobby that you share with a friend or family member.",
+      "band": "Band 7.0",
+      "s": "I would like to talk about early-morning cycling, which is a hobby I share with my father. Actually, neither of us was very sporty before, so my mother was really surprised when we started doing cycling together about a year and a half ago.\n\nWe got into it mainly for health reasons. After I graduated and started working as a software developer in Hanoi, I spent almost ten hours a day sitting in front of a laptop and I gained quite a lot of weight. At the same time, my dad's doctor told him that his knees were getting weak and he needed gentle exercise instead of jogging. So one weekend, we went to a local shop and bought two second-hand bicycle — sorry, hybrid bikes — and promised each other we would actually use them.\n\nNow we usually go cycling every Sunday morning at around half past five, before the traffic and heat get too bad. We ride along the river dyke near our neighbourhood, doing a loop of about twenty kilometres, and then we stop at a small pavement stall for iced black coffee and sticky rice. Actually, when it rains heavily, we skip the ride, but most Sundays we stick to the routine.\n\nDoing this hobby together means a lot to me because, when I was growing up, my dad and I didn't really talk much except about school grades or money. Since I start cycling with him, it has become much easier to open up my feelings about work stress or future plans. Because we are riding side by side and focusing on the road, there is no awkwardness at all, and I feel like I finally know my dad as a real friend.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự, kể có đầu có đuôi và chạm được vào cảm xúc gia đình. Tuy nhiên còn lặp \"actually\" hai lần, dùng từ nối hơi đều (\"and then\", \"So one weekend\") và có một chỗ ngập ngừng tự sửa giữa câu (\"bought two second-hand bicycle — sorry, hybrid bikes\").",
+        "**LR**: vốn từ đủ diễn đạt rõ ý (\"local shop\", \"pavement stall\", \"stick to the routine\", \"awkwardness\"), nhưng còn vài collocation chưa tự nhiên kiểu dịch từ tiếng Việt: \"doing cycling\" (tiếng Anh dùng \"go cycling\" hoặc \"take up cycling\"), \"open up my feelings\" (nên dùng \"open up about\" hoặc \"talk openly about\").",
+        "**GRA**: sử dụng được câu phức với \"when\", \"after\", \"because\" và tường thuật gián tiếp, nhưng có 2 lỗi ngữ pháp nhỏ rất phổ biến ở người Việt: thiếu -s số nhiều ở \"two second-hand bicycle\" (dù tự sửa ở vế sau) và nhầm thì quá khứ sau \"Since\" ở \"Since I start cycling\" (phải là \"Since I started cycling\").",
+        "**P**: cần chú ý âm cuối /s/ và /t/ trong \"graduated\" /ˈɡrædʒueɪtɪd/, \"promised\" /ˈprɒmɪst/ (đuôi -ed là /t/), \"kilometres\" /kɪˈlɒmɪtəz/; trọng âm \"developer\" /dɪˈveləpə/ âm hai, \"neighbourhood\" /ˈneɪbəhʊd/ âm đầu, \"awkwardness\" /ˈɔːkwədnəs/ âm đầu.",
+        "**Muốn lên band 8**: sửa dứt điểm lỗi thì sau \"since\" và collocation \"go/take up cycling\", bỏ lặp \"actually\", đồng thời dùng thêm một cấu trúc nhấn như câu chẻ hoặc đảo ngữ điều kiện ở đoạn giải thích ý nghĩa."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a hobby that you share with a friend or family member.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about early-morning cycling, a hobby I've been sharing with my father for roughly a year and a half now. Funny enough, neither of us was remotely athletic before, so the rest of the family fully expected the bikes to end up gathering dust in the hallway.\n\nWe actually stumbled into it out of necessity. Once I started my first job as a software developer in Hanoi, I was spending ten hours a day hunched over a screen and feeling constantly sluggish. Around the same time, my dad's doctor advised him to switch to low-impact exercise to protect his knees. So we chipped in together for two second-hand hybrid bikes, mainly to keep each other accountable.\n\nThese days, we head out almost every Sunday at half past five, well before the heat and motorbike traffic build up. We follow a quiet twenty-kilometre loop along the river embankment, where the air still feels cool and the city looks half asleep, and then we reward ourselves with iced black coffee at a tiny plastic-stool stall on the way home.\n\nWhat makes this routine mean so much to me isn't really the fitness side, welcome as that is. Growing up, my dad and I rarely spoke beyond exam results and practical errands, and sitting face to face at dinner could sometimes feel strangely stiff. Cycling side by side removes all of that pressure — you can let a silence hang for five minutes, and then suddenly find yourself talking honestly about work stress or career doubts. Had we never bought those bikes, I doubt our relationship would have evolved from parent and teenager into genuine adult friendship the way it has.",
+      "phanTich": [
+        "**FC**: bố cục tự nhiên như một cuộc trò chuyện thật, chuyển đoạn mượt mà nhờ móc nối ý nghĩa (\"Funny enough\", \"We actually stumbled into it\", \"These days\", \"What makes this routine mean so much to me\"). Đặc biệt ý cuối đi sâu vào CƠ CHẾ (ngồi đạp song song giúp xóa áp lực giao tiếp trực diện), đúng chuẩn phát triển ý band 8.",
+        "**LR**: cụm từ và collocation chọn lọc, tự nhiên, không phô trương: \"remotely athletic\", \"gathering dust\", \"stumbled into it out of necessity\", \"hunched over a screen\", \"low-impact exercise\", \"keep each other accountable\", \"river embankment\", \"let a silence hang\". Thành ngữ \"gathering dust\" dùng một lần cực khéo.",
+        "**GRA**: đa dạng cấu trúc phức chính xác gần như tuyệt đối: hiện tại hoàn thành tiếp diễn (\"I've been sharing\"), nhượng bộ rút gọn (\"welcome as that is\"), mệnh đề quan hệ nơi chốn (\"where the air still feels cool...\"), câu chẻ (\"What makes this routine mean so much to me isn't...\"), đảo ngữ điều kiện loại 3 (\"Had we never bought those bikes, I doubt our relationship would have evolved...\").",
+        "**P**: nhấn tương phản ở \"from PArent and TEENager / into GENuine ADult FRIENdship\"; trọng âm \"athletic\" /æθˈletɪk/ âm hai, \"accountable\" /əˈkaʊntəbl/ âm hai, \"embankment\" /ɪmˈbæŋkmənt/ âm hai, \"genuine\" /ˈdʒenjuɪn/ âm đầu; nối âm \"stumbled‿into‿it\", \"chipped‿in together\", \"out‿of necessity\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer hobbies you can do alone or activities you share with others?",
+      "band": "Band 8.0",
+      "s": "I'd say I need a mix of both, depending on how drained I feel. After a hectic week full of team meetings, solo hobbies like reading or tinkering with side projects help me recharge without having to make small talk. At the weekend, though, doing something active with a friend or family member is much more rewarding, because you're far less likely to cancel when someone else is counting on you.",
+      "phanTich": [
+        "**FC**: tránh trả lời một chiều bằng cách cân bằng hai nhu cầu theo mức năng lượng trong tuần (trong tuần cần nạp pin một mình → cuối tuần thích hoạt động chung để giữ động lực). Gọn gàng, ~70 từ, mạch lạc tự nhiên.",
+        "**LR**: cụm văn nói đúng ngữ cảnh: \"depending on how drained I feel\", \"hectic week\", \"tinkering with side projects\", \"make small talk\", \"more rewarding\", \"counting on you\".",
+        "**GRA**: cấu trúc \"without having to + V\", đối lập tự nhiên bằng \"though\" đặt giữa câu (\"At the weekend, though, ...\"), danh động từ làm chủ ngữ (\"doing something active...\") và \"far less likely to + V\".",
+        "**P**: nhấn nhẹ tương phản \"SOlo hobbies\" và \"something ACtive with a FRIEND\"; trọng âm \"hectic\" /ˈhektɪk/ âm đầu, \"recharge\" /ˌriːˈtʃɑːdʒ/ âm hai, \"rewarding\" /rɪˈwɔːdɪŋ/ âm hai; giữ âm cuối /t/ ở \"hectic\", \"project(s)\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do shared hobbies often strengthen relationships more effectively than simply spending time chatting?",
+      "band": "Band 8.0",
+      "s": "I think it's largely because a shared activity takes the spotlight off the conversation itself. When two people sit across a table purely to catch up, especially if they belong to different generations or haven't seen each other in a while, silences can quickly feel awkward, and people fall back on safe, repetitive topics. By contrast, when you're cooking, hiking, or cycling together, your hands and attention are occupied, so conversation happens organically in the gaps. There's also the effect of working towards a small common goal — whether that's finishing a trail or learning a tricky chord. Sharing those minor struggles and small wins builds trust and a stock of inside jokes that polite small talk rarely creates.",
+      "phanTich": [
+        "**FC**: phân tích hai cơ chế tâm lý rõ ràng: hoạt động chung giảm áp lực phải duy trì hội thoại trực diện, và trải nghiệm vượt qua thử thách nhỏ cùng nhau tạo sự tin cậy. Mỗi cơ chế đều có minh họa đời thực ngắn gọn.",
+        "**LR**: cách diễn đạt sắc sảo và rất tự nhiên: \"takes the spotlight off\", \"catch up\", \"fall back on safe, repetitive topics\", \"happens organically in the gaps\", \"a tricky chord\", \"minor struggles and small wins\", \"inside jokes\".",
+        "**GRA**: mệnh đề điều kiện lồng trong mệnh đề thời gian (\"When two people sit..., especially if they belong...\"), chuyển ý đối chiếu \"By contrast\", cấu trúc \"whether that's + V-ing or V-ing\", danh động từ làm chủ ngữ (\"Sharing those minor struggles...\").",
+        "**P**: ngắt ý rõ ở \"safe, rePEtitive TOpics\" và nhấn tương phản \"minor STRUGgles and small WINS\"; trọng âm \"repetitive\" /rɪˈpetətɪv/ âm hai, \"organically\" /ɔːˈɡænɪkli/ âm hai, \"generations\" /ˌdʒenəˈreɪʃnz/ âm ba; nối âm \"takes‿the spotlight‿off\", \"fall‿back‿on\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent do people today treat hobbies as a way to achieve something rather than simply to relax?",
+      "band": "Band 8.0",
+      "s": "To a noticeable extent, especially among younger adults in big cities. These days, it's surprisingly easy for a casual pastime to turn into another performance metric. People track their running pace on apps, post polished photos of their baking online, or feel pressured to turn a creative skill into a side hustle that brings in extra income. To be fair, having a clear target can be genuinely motivating — training for a half-marathon, for example, gives your routine structure and a real sense of progress. The downside, though, is that once you start measuring every free hour by output or likes, the activity stops offering the mental break you picked it up for in the first place. So while ambition has its place, I think we've partly forgotten the value of being happily average at something we enjoy.",
+      "phanTich": [
+        "**FC**: xác định mức độ ngay câu đầu (\"To a noticeable extent\") và thu hẹp nhóm đối tượng hợp lý (người trẻ ở đô thị lớn), đưa dẫn chứng cụ thể → nhượng bộ mặt tích cực của việc đặt mục tiêu → chỉ ra nghịch lý khi quá đo đếm → chốt lại bằng một nhận xét sâu sắc.",
+        "**LR**: từ vựng thời sự và chuẩn xác: \"casual pastime\", \"performance metric\", \"polished photos\", \"side hustle\", \"mental break\", \"in the first place\", \"happily average\". Đúng giọng nói tự nhiên của thí sinh band 8.",
+        "**GRA**: cấu trúc \"it's surprisingly easy for + O + to V\", liệt kê ba động từ song song gọn gàng, nhượng bộ mở bằng \"To be fair\" với chêm ví dụ giữa hai gạch ngang, câu kết dùng \"while\" đối lập kèm mệnh đề quan hệ rút gọn (\"something we enjoy\").",
+        "**P**: hạ giọng nhấn cụm đắt ở cuối câu kết \"being HAppily AVerage at something we enJOY\"; trọng âm \"noticeable\" /ˈnəʊtɪsəbl/ âm đầu, \"metric\" /ˈmetrɪk/ âm đầu, \"motivating\" /ˈməʊtɪveɪtɪŋ/ âm đầu, \"average\" /ˈævərɪdʒ/ âm đầu (2–3 âm tiết nhẹ); nối âm \"turn‿into‿another\", \"picked‿it‿up\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 đi đủ 4 ý nhưng lặp \"actually\" hai lần, chuyển đoạn bằng \"So one weekend\" và \"Now\", đồng thời có chỗ ngập ngừng tự sửa từ (\"two second-hand bicycle — sorry, hybrid bikes\").",
+      "band8": "Bài 8 dẫn chuyện tự nhiên bằng các cụm chuyển mượt (\"Funny enough\", \"We actually stumbled into it\", \"These days\", \"What makes this routine mean so much\"), đào sâu cơ chế vì sao đạp xe song song giúp hai bố con dễ mở lòng."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài cách diễn đạt dịch sát tiếng Việt như \"started doing cycling\" và \"open up my feelings\", vốn từ mô tả không khí còn khá đơn giản.",
+      "band8": "Bài 8 dùng từ và collocation chuẩn bản xứ như \"hunched over a screen\", \"low-impact exercise\", \"keep each other accountable\", \"let a silence hang\" và chêm khéo thành ngữ \"gathering dust\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc hai lỗi ngữ pháp nhỏ điển hình: thiếu số nhiều ở \"two second-hand bicycle\" và chia sai thì hiện tại ở \"Since I start cycling with him\".",
+      "band8": "Bài 8 kiểm soát chắc ngữ pháp với đa dạng cấu trúc cao cấp: hiện tại hoàn thành tiếp diễn (\"I've been sharing\"), nhượng bộ rút gọn (\"welcome as that is\"), câu chẻ và đảo ngữ điều kiện loại 3 (\"Had we never bought those bikes...\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhịp câu khá đều và dễ lộ lỗi nuốt âm cuối /s/, /t/ trong \"bicycle(s)\", \"promised\", \"start(ed)\".",
+      "band8": "Bài 8 tạo sẵn điểm nhấn ngữ điệu tương phản (\"from parent and teenager into genuine adult friendship\") và có cụm ngắt nhịp rõ ở đoạn kể về những khoảng lặng tự nhiên khi đạp xe."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "stumble into a hobby",
+      "vi": "tình cờ bén duyên với một sở thích",
+      "viDu": "We stumbled into early-morning cycling mostly for health reasons, yet it quickly became our favourite weekly ritual."
+    },
+    {
+      "en": "keep each other accountable",
+      "vi": "nhắc nhở / giữ kỷ luật cho nhau cùng duy trì",
+      "viDu": "Training with a close friend makes it much easier to keep each other accountable on rainy mornings."
+    },
+    {
+      "en": "gather dust",
+      "vi": "bị bỏ xó đóng bụi (không dùng đến)",
+      "viDu": "Half the gym gear people buy in January ends up gathering dust in a corner by March."
+    },
+    {
+      "en": "low-impact exercise",
+      "vi": "bài tập ít gây áp lực lên khớp",
+      "viDu": "Swimming and cycling are ideal forms of low-impact exercise for older adults with stiff knees."
+    },
+    {
+      "en": "be hunched over a screen",
+      "vi": "ngồi khom lưng dán mắt vào màn hình",
+      "viDu": "After spending nine hours a day hunched over a screen, getting outdoors feels essential rather than optional."
+    },
+    {
+      "en": "take the spotlight off",
+      "vi": "giảm bớt sự chú ý / áp lực dồn vào điều gì",
+      "viDu": "Doing an activity side by side takes the spotlight off the conversation so people relax more quickly."
+    },
+    {
+      "en": "fall back on safe topics",
+      "vi": "quay về những chủ đề xã giao an toàn",
+      "viDu": "When a catch-up feels stiff, relatives often fall back on safe topics like weather or work."
+    },
+    {
+      "en": "turn into a side hustle",
+      "vi": "biến thành nghề tay trái kiếm tiền",
+      "viDu": "Many young hobbyists feel subtle pressure to turn a relaxing craft into a profitable side hustle."
+    },
+    {
+      "en": "a performance metric",
+      "vi": "thước đo thành tích",
+      "viDu": "Fitness apps can accidentally turn a gentle weekend jog into just another performance metric."
+    },
+    {
+      "en": "happen organically",
+      "vi": "diễn ra một cách tự nhiên, không gượng ép",
+      "viDu": "The best family conversations tend to happen organically while people are cooking or driving together."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "We started doing cycling together last year.",
+      "dung": "We started cycling together last year. / We took up cycling together last year.",
+      "viSao": "Không dùng \"do cycling\"; với các môn đuôi \"-ing\" như cycling, swimming, hiking, dùng \"go + V-ing\", \"start + V-ing\" hoặc \"take up + V-ing\"."
+    },
+    {
+      "sai": "Since I start cycling with my dad, we talk much more.",
+      "dung": "Since I started cycling with my dad, we've been talking much more.",
+      "viSao": "Mệnh đề sau \"since\" chỉ mốc thời gian trong quá khứ phải chia quá khứ đơn (\"started\"), còn mệnh đề chính chia hiện tại hoàn thành hoặc hiện tại hoàn thành tiếp diễn."
+    },
+    {
+      "sai": "It helps me open up my feelings with him.",
+      "dung": "It helps me open up to him about my feelings.",
+      "viSao": "\"Open up\" là nội động từ (không đi trực tiếp với tân ngữ \"my feelings\"); mẫu đúng là \"open up to someone about something\"."
+    },
+    {
+      "sai": "We bought two second-hand bicycle.",
+      "dung": "We bought two second-hand bicycles.",
+      "viSao": "Người Việt hay quên bật âm /z/ số nhiều sau số đếm từ hai trở lên khi nói nhanh."
+    },
+    {
+      "sai": "Đọc \"average\" thành 3 âm tiết nặng /ˈævəreɪdʒ/ hoặc nhấn sai \"athletic\" thành /ˈæθletɪk/.",
+      "dung": "Đọc đúng là \"average\" /ˈævərɪdʒ/ (đuôi /ɪdʒ/, không phải /eɪdʒ/) và \"athletic\" /æθˈletɪk/ (nhấn âm hai).",
+      "viSao": "Đuôi \"-age\" không nhấn trong từ nhiều âm tiết đọc là /ɪdʒ/, còn tính từ đuôi \"-ic\" hầu như luôn nhấn âm tiết ngay trước \"-ic\"."
+    }
+  ]
+}

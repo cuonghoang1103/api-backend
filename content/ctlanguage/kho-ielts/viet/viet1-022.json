@@ -1,0 +1,126 @@
+{
+  "id": "viet1-022",
+  "task": 1,
+  "dang": "pie",
+  "chuDe": "government",
+  "ten": "Sources of a city council's income in 2024",
+  "de": "The pie chart below shows the breakdown of a city council's annual income by source in 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ tròn dưới đây thể hiện cơ cấu nguồn thu hằng năm của một hội đồng thành phố theo từng nguồn trong năm 2024.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "pie",
+    "title": "Sources of a city council's income, 2024 (%)",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "slices": [
+      { "label": "Local property taxes", "value": 38 },
+      { "label": "Central government grants", "value": 27 },
+      { "label": "Business rates and licences", "value": 14 },
+      { "label": "Public service fees", "value": 10 },
+      { "label": "Parking charges and fines", "value": 7 },
+      { "label": "Investments and other sources", "value": 4 }
+    ]
+  },
+  "moTaSo": "PIE chart showing the percentage breakdown of one city council's annual income across six sources in 2024 (totalling 100%). Local property taxes: 38%. Central government grants: 27%. Business rates and licences: 14%. Public service fees: 10%. Parking charges and fines: 7%. Investments and other sources: 4%. Main features: funding was heavily concentrated in just two primary sources—local property taxes (38%) and central government grants (27%)—which together generated 65% (nearly two-thirds) of the entire budget, with property taxes leading grants by 11 percentage points. Two mid-sized sources—business rates and licences (14%) and public service fees (10%)—accounted for a combined 24% (nearly a quarter). The two smallest categories were parking charges and fines (7%, exactly half the share of business rates) and investments and other sources (4%, roughly a tenth of local property taxes), contributing only 11% combined. A strong answer groups the six slices by magnitude rather than listing them mechanically, uses past simple tense for 2024, distinguishes percentage points from percentages, and does not speculate on policy reasons.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề trong 1 câu: đổi \"shows the breakdown of\" thành \"illustrates the proportions of / compares the shares of\", đổi \"annual income by source\" thành \"revenue derived from six different sources\" và giữ mốc năm 2024."
+    },
+    {
+      "phan": "Overview",
+      "y": "Nêu 2 ý khái quát KHÔNG có số liệu chi tiết: (1) ngân sách phụ thuộc nặng vào hai nguồn chính là thuế tài sản địa phương và trợ cấp chính phủ trung ương (cộng gần hai phần ba); (2) các khoản phí dịch vụ, phí đỗ xe và nguồn khác chỉ chiếm tỷ trọng nhỏ."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Nhóm hai nguồn lớn nhất: local property taxes dẫn đầu (38%), central government grants đứng thứ hai (27%, kém 11 điểm phần trăm); cộng gộp hai nguồn đạt 65%, để lại hơn một phần ba cho bốn nguồn còn lại."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Nhóm bốn nguồn nhỏ theo hai tầng: tầng trung gồm business rates and licences (14%) và public service fees (10%, cộng 24% ≈ gần một phần tư); tầng thấp nhất gồm parking charges and fines (7%, đúng bằng một nửa business rates) và investments and other sources (4%, xấp xỉ một phần mười thuế tài sản)."
+    }
+  ],
+  "tuVung": [
+    { "en": "annual revenue / municipal funding", "vi": "nguồn thu hằng năm / ngân sách đô thị" },
+    { "en": "revenue stream", "vi": "nguồn thu, dòng doanh thu" },
+    { "en": "constitute the single largest source", "vi": "tạo thành nguồn lớn nhất duy nhất" },
+    { "en": "account for + X%", "vi": "chiếm X% (tỷ trọng)" },
+    { "en": "percentage points", "vi": "điểm phần trăm (dùng cho hiệu của hai tỷ lệ %)" },
+    { "en": "combined share", "vi": "tỷ trọng gộp chung" },
+    { "en": "mid-tier sources", "vi": "các nguồn ở mức trung bình" },
+    { "en": "bring in / generate revenue", "vi": "mang lại / tạo ra nguồn thu" },
+    { "en": "stand at + X%", "vi": "ở mức X%" },
+    { "en": "a comparatively small share", "vi": "một tỷ trọng tương đối nhỏ" },
+    { "en": "roughly a tenth of", "vi": "xấp xỉ một phần mười của" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The pie chart shows the percentage of income that a city council received from six different sources in 2024.\n\nOverall, it can be seen that local property taxes and central government grants made up the biggest part of the council's total income. On the other hand, parking charges and fines as well as investments and other sources contributed only small shares.\n\nFirstly, local property taxes were the largest source of money, accounting for 38% of total revenue. Central government grants came in second place with 27%, which was 11% lower than local property taxes. Together, these two sources provided 65% of the income for city council.\n\nLooking at the other categories, business rates and licences accounted for 14% of the total. Moreover, public service fees brought in 10% of annual income, which was slightly lower than business rates. In addition, parking charges and fines was responsible for 7% of the budget, exactly half the figure for business rates and licences. Finally, investments and other sources make up the smallest share at 4%.",
+      "nhanXet": [
+        "**TA**: Đủ cả 6 nguồn thu và số liệu khớp hoàn toàn, có overview rõ ràng không chứa số. Tuy nhiên overview còn khái quát chung chung (chưa gom được hai nguồn lớn đạt gần hai phần ba), thân 2 còn liệt kê lần lượt từng lát thay vì gom tầng trung (14% + 10% = 24%), và viết \"11% lower than local property taxes\" sai bản chất so sánh tỷ lệ — phải là \"11 percentage points lower\".",
+        "**CC**: Chia 4 đoạn hợp lý (mở bài – overview – nhóm lớn – nhóm nhỏ), nhưng lạm dụng từ nối máy móc kiểu liệt kê (\"Overall, it can be seen that\", \"Firstly\", \"Moreover\", \"In addition\", \"Finally\").",
+        "**LR**: Dùng được từ vựng chủ đề như \"total revenue\", \"annual income\", \"brought in\", nhưng lặp cụm \"accounted for\" / \"sources\" và còn vài cách diễn đạt hơi đơn giản hoặc thiếu sắc thái học thuật (\"the biggest part\", \"source of money\", \"came in second place\").",
+        "**GRA**: Có câu phức với mệnh đề quan hệ và phân từ (\"accounting for 38%\", \"which was slightly lower\"), nhưng còn 3 lỗi ngữ pháp nhỏ điển hình: (1) \"for city council\" → sửa thành \"for the city council\" (thiếu mạo từ xác định); (2) \"parking charges and fines was responsible\" → sửa thành \"were responsible\" (chủ ngữ ghép số nhiều); (3) \"investments and other sources make up\" → sửa thành \"made up\" (lệch sang thì hiện tại đơn dù số liệu thuộc năm 2024).",
+        "**Muốn lên band 8.0**: Gom hai nguồn trung bình thành tổng 24% (gần một phần tư), bỏ chuỗi từ nối \"Firstly / Moreover / In addition\", đổi \"11%\" thành \"11 percentage points\" và sửa triệt để 3 lỗi mạo từ, hòa hợp chủ–vị và thì nêu trên."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The pie chart illustrates the proportions of a city council's annual income derived from six different sources in 2024.\n\nOverall, municipal funding depended heavily on just two primary streams—local property taxes and central government grants—which together provided nearly two-thirds of the budget. By contrast, fees, parking revenue and miscellaneous income each represented a comparatively small share.\n\nLocal property taxes constituted the single largest source of revenue, accounting for 38% of total income. Central government grants ranked second at 27%, eleven percentage points below property taxation. Combined, these two sources supplied 65% of all council funds, leaving just over a third to be raised through the remaining four categories.\n\nAmong the smaller streams, business rates and licences generated 14% of the total, followed by public service fees at 10%; together, these two mid-tier sources made up almost a quarter of the council's budget (24%). Revenue from parking charges and fines stood at 7%, exactly half the share brought in by business rates. Finally, investments and other sources contributed the smallest proportion at just 4%, roughly a tenth of the share from local property taxes.",
+      "nhanXet": [
+        "**TA**: Trả lời trọn vẹn mọi yêu cầu: mở bài paraphrase gọn, overview 2 câu tổng hợp được mức độ tập trung vào hai nguồn chính (gần hai phần ba) đối lập với nhóm nhỏ hơn mà không đưa số thô. Hai đoạn thân bài gom số liệu theo quy mô, kết hợp cộng gộp (65%, 24%) và đối chiếu tỷ lệ chính xác (kém 11 điểm phần trăm, bằng đúng một nửa, xấp xỉ một phần mười), không suy đoán nguyên nhân.",
+        "**CC**: Bố cục 4 đoạn mạch lạc, chuyển ý mượt mà nhờ cụm định vị chủ đề (\"Among the smaller streams\") và tham chiếu (\"these two sources\", \"these two mid-tier sources\", \"the share brought in by business rates\") thay cho từ nối cơ học. Mạch so sánh đi tự nhiên từ lớn nhất đến nhỏ nhất.",
+        "**LR**: Vốn từ học thuật chính xác và đa dạng, tránh lặp: \"municipal funding\", \"primary streams\", \"constituted the single largest source\", \"property taxation\", \"mid-tier sources\", \"miscellaneous income\", \"roughly a tenth of\". Dùng chuẩn \"percentage points\" khi nêu độ chênh giữa 38% và 27%.",
+        "**GRA**: Cấu trúc câu linh hoạt và chính xác xuyên suốt: cụm phân từ rút gọn (\"derived from\", \"accounting for\", \"leaving just over a third to be raised\", \"followed by\", \"brought in by\"), mệnh đề quan hệ kết hợp dấu gạch ngang nhấn mạnh, phân từ đầu câu (\"Combined, these two sources...\"), và thì quá khứ đơn nhất quán cho năm 2024."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Đủ số liệu 6 lát nhưng thân 2 kể tuần tự từng mục và dùng nhầm \"11% lower than local property taxes\" thay vì điểm phần trăm, overview cũng chưa lượng hóa khái quát được tỷ trọng gộp của hai nguồn lớn nhất.",
+      "band8": "Tổng hợp sắc nét ngay ở overview (\"together provided nearly two-thirds of the budget\"), gom nhóm có cộng gộp (\"Combined, these two sources supplied 65%\", \"almost a quarter of the council's budget (24%)\") và dùng chuẩn \"eleven percentage points below\" cùng phép so sánh tỷ lệ \"roughly a tenth of\"."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng khung nối máy móc ở đầu câu (\"Overall, it can be seen that\", \"Firstly\", \"Moreover\", \"In addition\", \"Finally\") khiến mạch đọc rời rạc như một danh sách.",
+      "band8": "Liên kết tự nhiên bằng tham chiếu và phân tầng nội dung (\"these two sources\", \"Among the smaller streams\", \"these two mid-tier sources\"), chỉ dùng từ nối đúng chỗ (\"By contrast\", \"Finally\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lặp các động từ quen thuộc (\"accounted for\", \"made up\") và dùng diễn đạt hơi khẩu ngữ như \"the biggest part\", \"source of money\", \"came in second place\".",
+      "band8": "Biến hóa ngôn ngữ kinh tế–hành chính tự nhiên và chính xác: \"municipal funding\", \"primary streams\", \"constituted the single largest source\", \"ranked second\", \"stood at 7%\", \"miscellaneous income\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn 3 lỗi nhỏ về mạo từ (\"for city council\"), hòa hợp chủ–vị (\"parking charges and fines was\") và lệch thì (\"make up\" cho mốc năm 2024).",
+      "band8": "Cấu trúc phức đa dạng và không mắc lỗi: phân từ chỉ kết quả (\"leaving just over a third to be raised\"), cụm phân từ bị động (\"derived from\", \"brought in by\"), dấu chấm phẩy liên kết hai mệnh đề gọn gàng."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Central government grants were 11% lower than local property taxes.",
+      "dung": "Central government grants were 11 percentage points lower than local property taxes.",
+      "viSao": "Hiệu số giữa 38% và 27% là 11 điểm phần trăm (percentage points), không phải giảm 11% (11% của 38% chỉ khoảng 4,2 điểm)."
+    },
+    {
+      "sai": "Investments and other sources make up the smallest share at 4% in 2024.",
+      "dung": "Investments and other sources made up the smallest share at 4% in 2024.",
+      "viSao": "Biểu đồ nêu rõ mốc thời gian quá khứ (năm 2024), nên động từ báo cáo số liệu phải chia nhất quán ở thì quá khứ đơn (\"made up\") thay vì trượt sang hiện tại đơn."
+    },
+    {
+      "sai": "Parking charges and fines was 7% of the income.",
+      "dung": "Parking charges and fines accounted for 7% of the income.",
+      "viSao": "Thứ nhất, \"parking charges and fines\" là chủ ngữ ghép số nhiều nên động từ phải chia số nhiều; thứ hai, trong Task 1 cần dùng động từ mô tả tỷ trọng như \"accounted for / made up / stood at\" thay vì \"was + %\"."
+    },
+    {
+      "sai": "This provided 65% of the income for city council.",
+      "dung": "This provided 65% of the income for the city council.",
+      "viSao": "Danh từ đếm được số ít đã xác định từ câu trước (\"a city council\" → \"the city council\") bắt buộc có mạo từ \"the\"."
+    },
+    {
+      "sai": "Local property taxes accounted for 38% because house prices were high.",
+      "dung": "Local property taxes accounted for 38% of total income, making them the largest source.",
+      "viSao": "IELTS Writing Task 1 chỉ báo cáo và so sánh số liệu có trong biểu đồ, tuyệt đối không suy đoán nguyên nhân ngoài hình."
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "id": "noi-062",
+  "nhom": "su-kien",
+  "ten": "A live music performance you attended",
+  "tenVi": "Một buổi biểu diễn nhạc sống bạn đã đi xem",
+  "moTa": "Part 1: listening to music · live venues · Part 2: a live music performance you attended · Part 3: live performances, streaming and supporting independent musicians",
+  "part1": [
+    {
+      "chuDe": "Listening to music",
+      "cau": [
+        "What kind of music do you usually listen to when you want to relax?",
+        "Has your taste in music changed much since you were a teenager?",
+        "Do you prefer listening to music on headphones or through speakers?"
+      ]
+    },
+    {
+      "chuDe": "Live music",
+      "cau": [
+        "Are there many places to watch live music where you live?",
+        "Do you enjoy going to crowded concerts, or do you prefer smaller venues?",
+        "Would you ever want to learn to play a musical instrument properly?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a live music performance you attended.\n\nYou should say:\n• when and where the performance took place\n• who was performing and who you went with\n• what the atmosphere and music were like\n\nand explain why this performance stood out for you.",
+    "goiY": [
+      "Chọn MỘT buổi diễn cụ thể bạn có thể tả bằng cảm quan (ánh sáng, khoảng cách với sân khấu, âm thanh, một chi tiết bất ngờ như mất điện, trời mưa lất phất hoặc cả khán phòng hát theo) thay vì kể chung chung một đại nhạc hội quá lớn mà bạn đứng tít phía sau.",
+      "Đi đúng khung 4 ý theo mạch thời gian: bối cảnh thời gian & địa điểm (ngắn gọn 2–3 câu) → nghệ sĩ & người đi cùng → không khí & âm nhạc (đây là đoạn giàu hình ảnh nhất) → lý do buổi diễn đọng lại lâu (dành khoảng 30–35% thời lượng, đối chiếu với cách nghe nhạc thường ngày qua tai nghe).",
+      "Phối thì linh hoạt: quá khứ đơn kể diễn biến chính; quá khứ hoàn thành / QKHT tiếp diễn cho nền trước buổi diễn (\"I'd been following them online for ages\", \"I'd just come off a stressful exam week\"); câu điều kiện loại 3 hoặc đảo ngữ ở đoạn kết (\"Had the power stayed on…\").",
+      "Dùng các cụm tự nhiên cho chủ đề nhạc sống: \"catch someone live\", \"stripped-back\", \"an intimate venue\", \"carry across the room\", \"unplugged\", \"a shared moment\" — tránh lạm dụng \"very good / very exciting\".",
+      "Khép bài bằng một nhận xét ngắn về ý nghĩa của nhạc sống đối với riêng bạn thay vì chốt cụt \"That's why I liked it\"."
+    ],
+    "cauChot": [
+      "Would you like to see that group perform live again?",
+      "Do you usually buy recordings or souvenirs after a live show?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Live performances and recorded music",
+      "cau": [
+        "How is watching a concert in person different from listening to the same songs at home?",
+        "Why do people still pay high ticket prices for live shows when music is so cheap to stream?",
+        "To what extent does technology, such as giant screens and digital effects, improve a live concert?"
+      ]
+    },
+    {
+      "chuDe": "The music industry and audiences",
+      "cau": [
+        "What would happen to independent musicians if small local music venues disappeared?",
+        "Do you think virtual reality concerts will eventually replace traditional live performances in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a live music performance you attended.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a live music performance I went to last October in Ho Chi Minh City. It took place in a small — sorry, a medium-sized garden café in District 3 that hosts acoustic nights every weekend. Actually, I had just finished my midterm exams at university, so I really wanted to do something relaxing.\n\nThe performers were a local acoustic band from Da Lat, with a female singer, a guitarist, and a guy playing a wooden box drum. I went there with two of my classmate from the IT department. Actually, we hadn't planned it early; we only bought the tickets on Friday afternoon because one of them saw a post online.\n\nWhen we arrived, the yard was already full, and there were warm yellow lights hanging in the trees, which made a really cosy atmosphere. I mean, it wasn't like a huge stadium show at all, so we sat quite close to the stage and could hear the singer directly. They started with slow folk songs, and then they played some upbeat indie tracks that most young people knew. Halfway through, light rain starts falling, and then the staff handed out thin plastic raincoats, and nobody actually left their seat.\n\nThis performance stood out for me because I had only been to loud outdoor concert before, where you mostly look at a big screen. Here, everything felt very close and real. And then during the final song, the audience sang the chorus quietly together, which gave me a very deep feeling. It helped me forget all my coding deadlines for a few hours, and it's definitely a night I still remember clearly.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự thẻ và giữ được độ dài (~280 từ) với mạch kể rõ ràng. Tuy nhiên, còn lặp từ nối \"actually\" (3 lần) và \"and then\" (3 lần), kèm vài chỗ tự sửa nhẹ kiểu tìm cách diễn đạt (\"in a small — sorry, a medium-sized garden café\", \"I mean, it wasn't like…\") — đúng đặc trưng band 7: trôi chảy nói dài được nhưng đôi chỗ lặp liên từ và ngập ngừng nhẹ.",
+        "**LR**: vốn từ đủ tốt để mô tả bối cảnh (\"acoustic nights\", \"upbeat indie tracks\", \"wooden box drum\", \"handed out\"), nhưng có vài lựa chọn chưa chuẩn collocation tự nhiên: \"made a really cosy atmosphere\" (nên dùng \"created a really cosy atmosphere\"), \"hear the singer directly\" (người bản xứ thường nói \"hear the singer clearly up close\" hoặc \"see the singer perform live\"), và \"gave me a very deep feeling\" (dịch sát tiếng Việt \"cảm giác sâu sắc\" — nên nói \"left a lasting impression on me\" hoặc \"moved me\").",
+        "**GRA**: sử dụng được mệnh đề quan hệ (\"that hosts…\", \"where you mostly look…\") và quá khứ hoàn thành (\"had just finished\", \"hadn't planned\"), nhưng còn 3 lỗi ngữ pháp nhỏ điển hình của người Việt: thiếu \"s\" số nhiều (\"two of my classmate\" → \"two of my classmates\"), trượt thì sang hiện tại giữa mạch quá khứ (\"light rain starts falling\" → \"started falling\"), và thiếu mạo từ (\"loud outdoor concert\" → \"loud outdoor concerts\" hoặc \"a loud outdoor concert\").",
+        "**P**: chú ý giữ âm cuối /s/ và /t/ ở các danh từ số nhiều và động từ quá khứ dễ nuốt như \"tickets\" /ˈtɪkɪts/, \"exams\" /ɪɡˈzæmz/, \"finished\" /ˈfɪnɪʃt/, \"left\" /left/; trọng âm \"acoustic\" /əˈkuːstɪk/ rơi vào âm hai, \"guitarist\" /ɡɪˈtɑːrɪst/ âm hai, \"atmosphere\" /ˈætməsfɪə/ âm đầu; tránh đọc đều đều các mệnh đề nối bằng \"and then\" mà nên hạ giọng chốt ý rồi chuyển nhịp.",
+        "**Muốn lên band 8.0**: thay các chuỗi \"and then / actually\" bằng mốc chuyển tự nhiên (\"What struck me…\", \"Halfway through the set…\"), sửa dứt điểm 3 lỗi số nhiều / mạo từ / thì, và đào sâu hơn lý do buổi diễn khác biệt bằng cách đối chiếu với trải nghiệm nghe nhạc hằng ngày."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a live music performance you attended.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about an intimate rooftop gig I went to last November, tucked away above an old bookshop in Hanoi's Old Quarter. I'd just come off the back of a gruelling capstone sprint for my computer science degree, so I was desperate for an evening away from a screen.\n\nThe act was a four-piece indie folk band from Da Lat that I'd been following online for ages, though I'd never caught them live. I went with two coursemates — one of whom plays bass, so he'd been nudging us to book weeks earlier. Since the terrace held barely eighty people, we sat on wooden benches just metres from the microphones.\n\nWhat struck me straight away was how stripped-back the evening felt. There was no flashy lighting, just warm bulbs overhead and the faint hum of traffic below. The lead singer had this slightly raspy, unhurried voice that carried effortlessly across the rooftop. Halfway through the set, though, a drizzle rolled in and the power abruptly flickered out. Instead of stopping, the guitarist stepped off the stage, perched on a stool right among us, and played completely unplugged while the crowd tapped out the rhythm on their knees.\n\nThat ten-minute detour is really why the night has stayed with me. Most of the music I listen to nowadays is fed to me by an algorithm through noise-cancelling headphones — polished, predictable, and oddly solitary. Had the electricity stayed on, it would still have been a lovely gig, no doubt, but losing the speakers stripped away every barrier between the band and the room. Walking downstairs afterwards, I remember thinking that live music isn't about perfection at all; it's about sharing a moment that can never quite be repeated.",
+      "phanTich": [
+        "**FC**: triển khai đủ 4 ý thẻ theo trình tự mạch lạc và tạo được đường dây cảm xúc rõ: mệt mỏi sau dự án → không gian nhỏ ấm cúng → sự cố mất điện bất ngờ → chiêm nghiệm về bản chất của nhạc sống. Chuyển ý hoàn toàn tự nhiên, không lặp liên từ (\"The act was…\", \"What struck me straight away…\", \"Halfway through the set, though…\", \"That ten-minute detour…\"). Câu cuối khép bài sắc gọn bằng một nhận xét đúc kết.",
+        "**LR**: từ vựng chính xác, giàu hình ảnh mà không phô trương: \"an intimate rooftop gig\", \"tucked away\", \"come off the back of a gruelling capstone sprint\", \"caught them live\", \"stripped-back\", \"carried effortlessly\", \"flickered out\", \"completely unplugged\", \"oddly solitary\". Dùng đúng một vài cụm văn nói rất đắt (\"for ages\", \"no doubt\") đúng ngữ cảnh.",
+        "**GRA**: đa dạng cấu trúc phức tự nhiên và chính xác: phân từ rút gọn mở câu và bổ nghĩa (\"tucked away above…\", \"Walking downstairs afterwards…\"), quá khứ hoàn thành tiếp diễn (\"I'd been following…\", \"he'd been nudging…\"), mệnh đề quan hệ kèm lượng từ (\"one of whom plays bass\"), câu chẻ (\"What struck me straight away was…\"), và đảo ngữ điều kiện loại 3 (\"Had the electricity stayed on, it would still have been…\").",
+        "**P**: nhấn tương phản ở hai câu chốt để tạo sắc thái cảm xúc: \"POLished, preDICtable, and oddly SOLitary\" và \"isn't about perFECtion at all; it's about SHARing a moment\"; chú ý trọng âm \"intimate\" /ˈɪntɪmət/ âm đầu, \"algorithm\" /ˈælɡərɪðəm/ âm đầu, \"effortlessly\" /ˈefətləsli/ âm đầu, \"abruptly\" /əˈbrʌptli/ âm hai; nối âm tự nhiên \"tucked‿away\", \"stepped‿off\", \"tapped‿out\"; phát âm rõ đuôi -ed: \"flickered\" /d/, \"perched\" /t/, \"repeated\" /ɪd/."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Has your taste in music changed much since you were a teenager?",
+      "band": "Band 8.0",
+      "s": "Quite a lot, actually. When I was in high school, I mostly listened to high-energy pop and electronic tracks — basically whatever was loud enough to wake me up before morning classes. Nowadays I've mellowed out a fair bit and gravitate towards acoustic indie or instrumental lo-fi, especially while I'm coding. I think once your days get noisier and more mentally demanding, you start looking for music that calms your head rather than adds to the racket.",
+      "phanTich": [
+        "**FC**: trả lời trực tiếp ngay từ câu đầu (\"Quite a lot, actually\"), đối chiếu rõ quá khứ – hiện tại rồi chốt bằng một lý do khái quát. Dài 76 từ (~25–30 giây), gọn và đầy đủ cho Part 1.",
+        "**LR**: collocation và cụm động từ tự nhiên theo chủ đề âm nhạc: \"high-energy pop\", \"mellowed out a fair bit\", \"gravitate towards\", \"mentally demanding\", \"adds to the racket\" (từ văn nói rất tự nhiên cho tiếng ồn ào).",
+        "**GRA**: phối thì chuẩn giữa quá khứ đơn (\"When I was… I mostly listened…\") và hiện tại hoàn thành / hiện tại đơn (\"I've mellowed out… and gravitate…\"), kết hợp mệnh đề trạng ngữ với \"once\" và cấu trúc đối lập \"rather than\".",
+        "**P**: nhấn tương phản giữa \"HIGH school\" và \"NOWadays\", \"CALMS your head\" và \"ADDS to the racket\"; trọng âm \"electronic\" /ˌelekˈtrɒnɪk/ âm ba, \"instrumental\" /ˌɪnstrəˈmentl/ âm ba, \"gravitate\" /ˈɡrævɪteɪt/ âm đầu; nối âm \"mellowed‿out‿a fair bit\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do people still pay high ticket prices for live shows when music is so cheap to stream?",
+      "band": "Band 8.0",
+      "s": "I think it comes down to the fact that a concert isn't really a substitute for a streaming track — they're selling two completely different things. Streaming gives you convenience and crystal-clear audio, whereas a live show sells a sense of occasion and belonging. When you're standing in a room with hundreds or thousands of people singing the same chorus, there's an emotional energy you simply can't replicate through earbuds on a commute. On top of that, people increasingly value experiences over possessions, especially younger listeners who want memories they can share with friends. There's also a slight fear of missing out, of course — a studio album will still be there next year, but a particular tour won't.",
+      "phanTich": [
+        "**FC**: phát triển câu hỏi nguyên nhân theo ba lớp mạch lạc: tái định nghĩa bản chất (nhạc số ≠ nhạc sống) → trải nghiệm tập thể và xu hướng coi trọng trải nghiệm → yếu tố khan hiếm thời điểm (\"fear of missing out\"). Liên kết trơn tru bằng \"whereas\", \"On top of that\", \"There's also\" mà không máy móc.",
+        "**LR**: cụm từ chuẩn xác và tự nhiên: \"a substitute for\", \"crystal-clear audio\", \"a sense of occasion and belonging\", \"replicate\", \"value experiences over possessions\", \"fear of missing out\".",
+        "**GRA**: câu phức đa dạng với danh ngữ \"comes down to the fact that…\", mệnh đề đối lập \"whereas\", rút gọn quan hệ \"energy you simply can't replicate\", hiện tại phân từ \"people singing the same chorus\", và tỉnh lược cuối câu \"a particular tour won't [be there]\".",
+        "**P**: nhấn tương phản \"a STUdio album will still be there next year, / but a parTIcular tour WON'T\"; trọng âm \"substitute\" /ˈsʌbstɪtjuːt/ âm đầu, \"replicate\" /ˈreplɪkeɪt/ âm đầu, \"possessions\" /pəˈzeʃnz/ âm hai, \"particular\" /pəˈtɪkjələ/ âm hai; ngắt nhịp nhẹ sau dấu gạch ngang trước \"they're selling…\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen to independent musicians if small local music venues disappeared?",
+      "band": "Band 8.0",
+      "s": "Honestly, I think the whole music ecosystem would suffer far more than most people realise. Small venues act as a kind of testing ground where emerging bands learn how to hold an audience, tighten up their live sound, and build a loyal local following before they're anywhere near ready for major festivals. Without those spaces, new artists would have to rely almost entirely on social media algorithms to get noticed, which tends to reward short, catchy clips rather than musicianship. In the long run, you'd probably see a much narrower mainstream dominated by acts that already have big backing, while riskier, more original genres would quietly dry up. Even established stars had to start in tiny rooms somewhere, so losing that bottom rung would eventually affect the top as well.",
+      "phanTich": [
+        "**FC**: xử lý câu hỏi giả định theo chuỗi nhân quả rõ ràng: vai trò \"vườn ươm\" của sân khấu nhỏ → hệ quả trước mắt (phụ thuộc thuật toán mạng xã hội) → hệ quả dài hạn (thị trường thu hẹp, dòng nhạc mới mai một) → mở rộng ảnh hưởng tới cả nghệ sĩ lớn.",
+        "**LR**: hình ảnh và từ vựng học thuật pha văn nói rất chuẩn: \"music ecosystem\", \"testing ground\", \"emerging bands\", \"hold an audience\", \"build a loyal local following\", \"big backing\", \"dry up\", \"that bottom rung\" (nấc thang đầu tiên — ẩn dụ dùng khéo, một lần duy nhất).",
+        "**GRA**: điều kiện loại 2 xuyên suốt và nhất quán (\"would suffer\", \"Without those spaces, new artists would have to…\", \"you'd probably see…\", \"would quietly dry up\"), kết hợp mệnh đề quan hệ chỉ nơi chốn (\"where emerging bands learn…\") và mệnh đề tương phản \"while\".",
+        "**P**: trọng âm \"ecosystem\" /ˈiːkəʊsɪstəm/ âm đầu, \"emerging\" /ɪˈmɜːdʒɪŋ/ âm hai, \"musicianship\" /mjuˈzɪʃnʃɪp/ âm hai, \"genres\" /ˈʒɒnrəz/ (âm đầu /ʒ/, không đọc /ɡ/ hay /dʒ/); hạ giọng chắc chắn ở cặp đối \"losing that BOTtom rung would eventually affect the TOP as well\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ ý nhưng lặp liên từ nói như \"actually\" (3 lần) và \"and then\" (3 lần), kèm ngập ngừng tự sửa (\"a small — sorry, a medium-sized garden café\"), và đoạn kết chỉ dừng ở cảm nhận chung \"forget all my coding deadlines\".",
+      "band8": "Bài 8 chuyển ý mượt bằng cụm nội dung (\"What struck me straight away…\", \"Halfway through the set, though…\", \"That ten-minute detour…\"), không lặp liên từ, và nâng đoạn kết thành sự đối chiếu sâu giữa nhạc thuật toán và khoảnh khắc sống không thể lặp lại."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vốn từ khá nhưng vẫn dính vài cụm chưa chuẩn collocation hoặc dịch sát từ tiếng Việt như \"made a really cosy atmosphere\", \"hear the singer directly\" và \"gave me a very deep feeling\".",
+      "band8": "Bài 8 dùng từ chuẩn xác và giàu sắc thái hơn hẳn như \"tucked away\", \"caught them live\", \"stripped-back\", \"carried effortlessly\", \"flickered out\", \"oddly solitary\" mà vẫn tự nhiên như lời kể thật."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 dùng được quá khứ hoàn thành nhưng mắc 3 lỗi nhỏ phổ biến: thiếu số nhiều (\"two of my classmate\"), trượt thì sang hiện tại (\"light rain starts falling\"), và thiếu mạo từ (\"loud outdoor concert\").",
+      "band8": "Bài 8 kiểm soát ngữ pháp gần như không lỗi và dùng linh hoạt cấu trúc nâng cao: quá khứ hoàn thành tiếp diễn (\"I'd been following…\"), \"one of whom plays bass\", phân từ mở câu (\"Walking downstairs afterwards…\"), và đảo ngữ điều kiện loại 3 (\"Had the electricity stayed on…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ rơi vào nhịp đều đều do các câu nối dài bằng \"and then\" và dễ mất âm cuối /s/ /t/ ở \"classmates\", \"tickets\", \"started\", khiến câu chuyện thiếu điểm nhấn cảm xúc.",
+      "band8": "Bài 8 tạo sẵn nhiều điểm nhấn tương phản tự nhiên (\"polished, predictable, and oddly solitary\"; \"perfection… sharing a moment\") và các khoảng ngắt mang nghĩa trước chi tiết bước ngoặt, giúp ngữ điệu sống động và thuyết phục hơn."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "catch someone live",
+      "vi": "xem ai đó biểu diễn trực tiếp",
+      "viDu": "I'd listened to their albums for years before I finally managed to catch them live in Hanoi."
+    },
+    {
+      "en": "an intimate venue",
+      "vi": "không gian biểu diễn nhỏ, ấm cúng, gần gũi",
+      "viDu": "Acoustic sets usually work far better in an intimate venue than in a massive stadium."
+    },
+    {
+      "en": "stripped-back (sound / performance)",
+      "vi": "mộc mạc, tối giản (ít hiệu ứng, tập trung vào giọng hát và nhạc cụ)",
+      "viDu": "Their stripped-back arrangement made the lyrics stand out much more than the studio recording."
+    },
+    {
+      "en": "carry across (a room / venue)",
+      "vi": "vang vọng, lan toả rõ khắp không gian (giọng hát, âm thanh)",
+      "viDu": "Even without heavy amplification, her voice carried effortlessly across the entire courtyard."
+    },
+    {
+      "en": "play unplugged",
+      "vi": "chơi nhạc mộc không dùng thiết bị khuếch đại điện",
+      "viDu": "When the sound system failed, the band stayed calm and played unplugged for ten minutes."
+    },
+    {
+      "en": "a sense of occasion",
+      "vi": "cảm giác trang trọng, đặc biệt của một dịp đáng nhớ",
+      "viDu": "Dressing up and queuing outside the theatre gives a live concert a real sense of occasion."
+    },
+    {
+      "en": "a testing ground",
+      "vi": "môi trường thử nghiệm, nơi rèn luyện kỹ năng trước khi ra sân khấu lớn",
+      "viDu": "Local clubs serve as a vital testing ground for young musicians trying out original material."
+    },
+    {
+      "en": "hold an audience",
+      "vi": "giữ chân, cuốn hút được khán giả",
+      "viDu": "It takes real stage presence to hold an audience when you are performing solo with just a guitar."
+    },
+    {
+      "en": "build a loyal following",
+      "vi": "xây dựng được lượng người hâm mộ trung thành",
+      "viDu": "By playing small gigs every month, the quartet gradually built a loyal following across the city."
+    },
+    {
+      "en": "gravitate towards",
+      "vi": "dần có xu hướng nghiêng về, bị thu hút bởi",
+      "viDu": "As I got older, I began to gravitate towards softer jazz and acoustic folk rather than loud dance music."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The lights made a very cosy atmosphere.",
+      "dung": "The lights created a really cosy atmosphere.",
+      "viSao": "Trong tiếng Anh, \"atmosphere\" đi với \"create / build / generate\", không dùng \"make\" do dịch từng chữ từ \"tạo ra không khí\"."
+    },
+    {
+      "sai": "I really enjoy to listen live music at weekends.",
+      "dung": "I really enjoy listening to live music at weekends.",
+      "viSao": "\"Enjoy\" đi với V-ing (không dùng \"to + V\"), và \"listen\" bắt buộc có giới từ \"to\" trước tân ngữ; người Việt hay bỏ \"to\" vì dịch thẳng \"nghe nhạc\" (\"hear live music\" cũng đúng, nhưng \"listen live music\" thì sai)."
+    },
+    {
+      "sai": "I went to the show with two of my classmate.",
+      "dung": "I went to the show with two of my classmates.",
+      "viSao": "Sau \"two of my / one of my\" danh từ bắt buộc ở dạng số nhiều; người Việt hay quên bật âm cuối /s/ khi nói."
+    },
+    {
+      "sai": "Phát âm \"genre\" là /ˈɡenrə/ hoặc /ˈdʒenrə/.",
+      "dung": "/ˈʒɒnrə/ (số nhiều: /ˈʒɒnrəz/).",
+      "viSao": "\"Genre\" là từ mượn tiếng Pháp nên chữ \"g\" đọc là /ʒ/ (giống âm trong \"vision\"), không đọc thành /ɡ/ hay /dʒ/."
+    },
+    {
+      "sai": "This concert gave me a very deep feeling.",
+      "dung": "This concert left a lasting impression on me. / That night really stayed with me.",
+      "viSao": "\"Deep feeling\" là cách dịch sát từ \"cảm giác sâu sắc\" và nghe không tự nhiên; dùng \"leave a lasting impression\" hoặc \"stay with someone\" tự nhiên và ăn điểm LR hơn."
+    }
+  ]
+}

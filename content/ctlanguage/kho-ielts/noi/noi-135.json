@@ -1,0 +1,220 @@
+{
+  "id": "noi-135",
+  "nhom": "y-tuong",
+  "ten": "A goal for the next five years",
+  "tenVi": "Một mục tiêu bạn muốn đạt được trong năm năm tới",
+  "moTa": "Part 1: planning & personal goals · Part 2: a goal that you would like to achieve in the next five years · Part 3: long-term ambition, career planning and uncertainty",
+  "part1": [
+    {
+      "chuDe": "Making plans",
+      "cau": [
+        "Do you prefer planning your week in advance or taking things day by day?",
+        "What tools or apps do you use to keep track of your tasks?",
+        "How do you usually react when an important plan suddenly falls through?"
+      ]
+    },
+    {
+      "chuDe": "Personal goals",
+      "cau": [
+        "Are your personal goals today very different from the ones you had at school?",
+        "Do you find it helpful to tell other people about your goals, or do you prefer keeping them to yourself?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a goal that you would like to achieve in the next five years.\n\nYou should say:\n• what the goal is\n• when and why you first set it\n• what steps you need to take to reach it\n\nand explain how achieving this goal would change your life.",
+    "goiY": [
+      "Chọn một mục tiêu CỤ THỂ và có lý do đời thực (ví dụ: mở xưởng phần mềm nhỏ, chuyển sang vị trí trưởng nhóm kỹ thuật, mua nhà hoặc về gần gia đình), tránh nói chung chung kiểu 'become rich and successful' — càng cụ thể thì phần 'steps' và 'change your life' càng dễ nói sâu.",
+      "Đi theo 4 bước mạch lạc: gọi tên mục tiêu thật rõ trong 2 câu → kể khoảnh khắc khiến bạn nảy ra mục tiêu đó → chia 2–3 bước chuẩn bị thực tế (kỹ năng, tài chính, thử nghiệm nhỏ) → phân tích thay đổi về cả công việc lẫn chất lượng sống.",
+      "Phối hợp linh hoạt các thì: hiện tại đơn / 'would like to' để nêu mục tiêu, quá khứ đơn + quá khứ hoàn thành cho sự kiện khơi nguồn, và điều kiện loại 2 ('would give me…', 'Were I to…') cho phần tác động tương lai.",
+      "Dùng các cụm tự nhiên cho chủ đề kế hoạch dài hạn: build up a financial cushion, get something off the ground, work on my own terms, test the waters, make a tangible difference.",
+      "Khép bài bằng một góc nhìn thực tế (ví dụ thừa nhận con đường sẽ không bằng phẳng nhưng hành trình chuẩn bị đã đáng giá) — giám khảo band 8 đánh giá cao sự chín chắn thay vì lời hứa hoa mỹ."
+    ],
+    "cauChot": [
+      "Have you already started taking steps towards this goal?",
+      "Do you think it is difficult to stay motivated over a five-year period?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Setting long-term goals",
+      "cau": [
+        "How do the ambitions of people in their twenties typically differ from those of people in their forties?",
+        "Why do so many people abandon long-term goals even when those goals genuinely matter to them?",
+        "To what extent should schools and universities teach students how to plan their careers?"
+      ]
+    },
+    {
+      "chuDe": "Planning in an uncertain world",
+      "cau": [
+        "What would happen if young people stopped making multi-year plans altogether because the job market changes so fast?",
+        "Do you think five-year career plans will still be realistic in the coming decades?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a goal that you would like to achieve in the next five years.",
+      "band": "Band 7.0",
+      "s": "One goal I really want to achieve in the next five years is building a small software studio with a close university friend. Right now, I am working as a backend developer for an outsourcing company in Hanoi. Actually, I do not want to create a huge start-up — I mean, we just want to design simple, affordable apps for small local businesses, like neighbourhood clinics or family-run repair shops.\n\nI first thought of this goal about a year ago when I visited my uncle in Da Nang. He owns a small motorbike repair shop, and he was always stressed because he wrote all customer appointments and spare parts in paper notebooks. So I spent one weekend building a very basic tracking sheet for him, and then I saw how much easier his workday became. That moment really gave me an inspiration to look beyond corporate outsourcing projects.\n\nTo reach this goal, I need to take a few steps. First, I should stay at my current company for two more years so I can get a high experience in system design and also learn how to talk with clients directly. Also, I have to save enough money — sorry, build enough savings — to cover my living costs for at least one year before quitting my job. And then, on weekends, we plan to test a prototype with two or three local shops.\n\nIf I will achieve this goal, it would change my life quite a lot. Not only would it give me more freedom in time, but it would also allow me to move back closer to my parents in central Vietnam. More importantly, I would feel much prouder knowing my work actually helps real people in my own community.",
+      "phanTich": [
+        "**FC**: Bài trả lời đủ 4 ý theo thứ tự thẻ, có ví dụ cụ thể về xưởng sửa xe của người chú giúp câu chuyện thuyết phục. Tuy nhiên vẫn lặp các từ nối đơn giản ('Actually', 'So', 'And then', 'Also') và có hai chỗ tự sửa khi diễn đạt ('huge start-up — I mean…', 'save enough money — sorry, build enough savings —') — dấu hiệu quen thuộc ở band 7.",
+        "**LR**: Từ vựng chuyên ngành và đời sống ổn ('outsourcing company', 'neighbourhood clinics', 'tracking sheet', 'prototype'). Vẫn còn 3 lựa chọn chưa chuẩn tự nhiên: 'gave me an inspiration' ('inspiration' không đếm được trong nghĩa này, nên dùng 'inspired me'), 'get a high experience' (sai collocation, phải là 'gain solid experience'), và 'freedom in time' (dịch từ 'tự do thời gian', nên đổi thành 'flexibility over my schedule').",
+        "**GRA**: Có cố gắng dùng đảo ngữ 'Not only would it… but it would also…', nhưng mắc lỗi điều kiện rất phổ biến của người Việt: 'If I will achieve this goal, it would change…' (phải là 'If I achieve… it will change…' hoặc 'If I achieved… it would change…'). Ngoài ra câu đầu và đoạn 3 chủ yếu dùng cấu trúc đơn giản, ít nén ý.",
+        "**P**: Lưu ý trọng âm 'developer' /dɪˈveləpə/ (âm hai), 'affordable' /əˈfɔːdəbl/ (âm hai), 'outsourcing' /ˈaʊtsɔːsɪŋ/ (âm đầu), 'prototype' /ˈprəʊtətaɪp/ (âm đầu). Bật rõ âm cuối /s/ trong 'clinics', 'parts', 'costs', và đuôi -ed trong 'stressed' /t/, 'visited' /ɪd/. Nối âm mượt ở 'thought‿of this', 'talk‿with clients'.",
+        "**Muốn lên band 8.0**: Sửa ngay lỗi 'If I will… would' sang điều kiện loại 2 chuẩn hoặc đảo ngữ 'Were I to…', thay 3 cụm dịch từng chữ bằng collocation tự nhiên, đồng thời bỏ bớt dấu tự sửa và đào sâu hơn cảm giác ý nghĩa công việc ở đoạn cuối."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a goal that you would like to achieve in the next five years.",
+      "band": "Band 8.0",
+      "s": "Over the next five years, the main goal I'm working towards is launching a small, self-sustaining software studio with a close friend from university. I'm currently a backend developer at an outsourcing firm in Hanoi, and rather than chasing a massive venture-backed start-up, I'd love to build simple, affordable management tools for family-run businesses — places like neighbourhood clinics or local repair shops.\n\nThe idea first took shape about a year ago during a visit to my uncle's motorbike workshop in Da Nang. He'd been juggling customer bookings and spare-part orders in dog-eared paper notebooks, which left him exhausted every evening. I spent a quiet weekend putting together a basic web tracker for him, and seeing how much everyday stress one tiny tool took off his shoulders genuinely shifted how I thought about my own career.\n\nOf course, getting something like this off the ground won't happen overnight, so I've broken it into three practical stages. For the next couple of years, I plan to stay put at my current job to sharpen my system-design skills and learn how senior engineers handle demanding clients. Alongside that, I'm setting aside a fixed slice of my salary to build a financial cushion, so we won't be forced to take on bad contracts out of panic. Meanwhile, my friend and I intend to test a rough prototype with a handful of local shop owners on weekends before quitting anything.\n\nWere I to pull it off, it would reshape my life in two big ways. Practically, it'd give me the autonomy to move back closer to my parents in central Vietnam. Just as importantly, instead of ticking off anonymous tickets for distant clients, I'd be doing work that makes a tangible difference to people I can actually meet face to face.",
+      "phanTich": [
+        "**FC**: Mở đầu gọn và đúng trọng tâm ('Over the next five years, the main goal I'm working towards is…'), chuyển tiếp liền mạch giữa hiện tại → nguồn cảm hứng → kế hoạch 3 giai đoạn → tác động đời sống bằng mốc tự nhiên ('The idea first took shape…', 'Of course…', 'Alongside that…', 'Practically… Just as importantly…'). Không ngập ngừng tìm từ, ý được phát triển có chiều sâu và tính thực tế cao.",
+        "**LR**: Chuỗi collocation chính xác, mang màu sắc người làm nghề thật: 'self-sustaining software studio', 'venture-backed start-up', 'dog-eared paper notebooks', 'build a financial cushion', 'rough prototype', 'ticking off anonymous tickets', 'tangible difference'. Dùng đúng một thành ngữ tự nhiên ('getting something like this off the ground') cùng cụm văn nói đắt ('stay put', 'pull it off').",
+        "**GRA**: Kiểm soát tốt sự pha trộn thì (hiện tại tiếp diễn cho kế hoạch đang chạy, quá khứ hoàn thành tiếp diễn 'He'd been juggling…', phân từ hiện tại 'seeing how much…', mệnh đề nguyên nhân – kết quả), và đặc biệt là đảo ngữ điều kiện loại 2 tự nhiên ('Were I to pull it off, it would reshape my life…') không hề gượng ép.",
+        "**P**: Nhấn rõ cặp đối lập ở đoạn cuối: 'ticking off aNONymous tickets for DIStant clients' vs. 'people I can ACtually meet face to FACE'; trọng âm chuẩn 'self-sustaining' /ˌself səˈsteɪnɪŋ/, 'autonomy' /ɔːˈtɒnəmi/ (âm hai), 'tangible' /ˈtændʒəbl/ (âm đầu), 'anonymous' /əˈnɒnɪməs/ (âm hai); nối âm 'took‿off his shoulders', 'pull‿it‿off', 'set‿aside'.",
+        "**Muốn lên band 8.5**: Chậm lại nửa nhịp ở cụm 'instead of ticking off anonymous tickets for distant clients' để tạo độ tương phản rõ bằng ngữ điệu và giúp người nghe cảm nhận được động lực thật đằng sau mục tiêu."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you find it helpful to tell other people about your goals, or do you prefer keeping them to yourself?",
+      "band": "Band 8.0",
+      "s": "I generally keep them to myself, at least in the early stages. I've noticed that if I announce a big plan too soon, the praise I get almost tricks my brain into feeling like I've already done the work, which quietly kills my drive. Once I've actually made some visible progress, though, I don't mind sharing it with one or two close friends who'll give me honest feedback rather than polite encouragement.",
+      "phanTich": [
+        "**FC**: Trả lời dứt khoát ngay câu đầu ('keep them to myself, at least in the early stages'), đưa ra cơ chế tâm lý rất sắc gọn rồi bổ sung một ngoại lệ có điều kiện ('Once I've actually made some visible progress, though…') — trọn vẹn trong ~72 từ.",
+        "**LR**: Diễn đạt tinh tế và rất tự nhiên: 'in the early stages', 'tricks my brain into feeling like', 'quietly kills my drive', 'visible progress', 'polite encouragement'.",
+        "**GRA**: Phối hợp mượt hiện tại hoàn thành ('I've noticed', 'Once I've actually made…'), câu điều kiện loại 0/1, mệnh đề quan hệ không xác định ('which quietly kills…') và mệnh đề quan hệ xác định ('who'll give me…').",
+        "**P**: Nhấn tương phản 'HONest feedback' với 'poLITE enCOURagement'; trọng âm 'announce' /əˈnaʊns/ (âm hai), 'encouragement' /ɪnˈkʌrɪdʒmənt/ (âm hai), 'visible' /ˈvɪzəbl/ (âm đầu); nối âm 'at‿least‿in the early stages', 'tricks my brain‿into'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do so many people abandon long-term goals even when those goals genuinely matter to them?",
+      "band": "Band 8.0",
+      "s": "I think the biggest culprit is the gap between how exciting a goal feels on day one and how repetitive the middle stretch actually is. Starting out gives you a rush of motivation, whereas six months in, you're still putting in the hours with very little visible reward to show for it. On top of that, people often set targets based on an idealised version of their future schedule, forgetting that work deadlines, family obligations, or simple exhaustion will inevitably get in the way. When they miss a week or two, they tend to treat it as total failure rather than a normal hiccup, and once that all-or-nothing mindset kicks in, quietly giving up starts to feel like a relief.",
+      "phanTich": [
+        "**FC**: Phân tích hai nguyên nhân tâm lý có chiều sâu (khoảng cách giữa hào hứng ban đầu và giai đoạn giữa nhàm chán; lập kế hoạch dựa trên lịch trình lý tưởng hóa rồi rơi vào tâm lý 'được ăn cả ngã về không'), nối mạch bằng chuỗi nhân quả chặt chẽ mà không cần đánh số 'Firstly / Secondly'.",
+        "**LR**: Từ vựng sắc nét, giàu tính diễn giải: 'the biggest culprit', 'the middle stretch', 'a rush of motivation', 'visible reward to show for it', 'an idealised version', 'a normal hiccup', 'all-or-nothing mindset', 'kicks in'.",
+        "**GRA**: Cấu trúc đa dạng và chính xác: mệnh đề danh ngữ ('between how exciting… and how repetitive…'), đối lập với 'whereas', phân từ hiện tại ('forgetting that…'), mệnh đề thời gian ('When they miss…', 'once that… kicks in') và danh động từ làm chủ ngữ ('quietly giving up starts to feel…').",
+        "**P**: Nhấn tương phản 'exCIting… on day ONE' với 'rePEtitive the MIDdle stretch'; trọng âm 'culprit' /ˈkʌlprɪt/ (âm đầu), 'repetitive' /rɪˈpetətɪv/ (âm hai), 'inevitably' /ɪnˈevɪtəbli/ (âm hai), 'obligations' /ˌɒblɪˈɡeɪʃnz/ (âm ba); ngắt hơi nhẹ sau 'On top of that,'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if young people stopped making multi-year plans altogether because the job market changes so fast?",
+      "band": "Band 8.0",
+      "s": "At first glance, dropping long-term plans might sound quite sensible — after all, rigid five-year roadmaps can easily fall apart when an entire industry shifts. Yet if young people stopped thinking more than a few months ahead, I suspect many would end up drifting from one short-term trend to the next without ever building deep expertise. Things like leadership, technical mastery, or professional trust simply take years of compounding effort; you can't improvise them on the spot. So rather than abandoning long-term planning completely, what makes more sense is keeping a clear direction while staying flexible about the route — treating a five-year goal as a compass instead of a fixed train timetable.",
+      "phanTich": [
+        "**FC**: Bắt đầu bằng một nhượng bộ hợp lý ('At first glance… might sound quite sensible'), lập tức chuyển hướng phân tích hệ quả nếu bỏ hẳn kế hoạch dài hạn (trôi dạt theo xu hướng ngắn hạn, không tích lũy được năng lực chiều sâu), và khép bằng một giải pháp dung hòa có hình ảnh so sánh đắt ('a compass instead of a fixed train timetable').",
+        "**LR**: Diễn đạt mạch lạc, giàu sức gợi: 'rigid five-year roadmaps', 'drifting from one short-term trend to the next', 'compounding effort', 'improvise them on the spot', 'keeping a clear direction while staying flexible about the route'.",
+        "**GRA**: Điều kiện loại 2 cho câu hỏi giả định ('if young people stopped… many would end up drifting…'), giới từ + danh động từ ('without ever building…'), câu chẻ nhấn giải pháp ('what makes more sense is keeping…'), mệnh đề phân từ mở rộng ('treating a five-year goal as…').",
+        "**P**: Nhấn tương phản rõ ở câu kết 'a COMpass instead of a fixed TRAIN timetable'; trọng âm 'sensible' /ˈsensəbl/ (âm đầu), 'expertise' /ˌekspɜːˈtiːz/ (âm cuối!), 'improvise' /ˈɪmprəvaɪz/ (âm đầu), 'abandoning' /əˈbændənɪŋ/ (âm hai); nối âm 'At first‿glance', 'end‿up drifting'."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 diễn đạt đủ ý nhưng còn phụ thuộc từ nối quen ('Actually', 'So', 'And then', 'Also') và có hai lần khựng tự sửa ('huge start-up — I mean…', 'save enough money — sorry, build enough savings —').",
+      "band8": "Bài 8 triển khai liền mạch theo cấu trúc vấn đề → nguồn cảm hứng → lộ trình 3 giai đoạn → tác động hai tầng ('Practically… Just as importantly…'), ngắt nghỉ hoàn toàn theo nhịp ý và không chêm từ đệm thừa."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài cụm dịch sát tiếng Việt và sai collocation như 'gave me an inspiration', 'get a high experience', và 'freedom in time', làm giảm độ tự nhiên.",
+      "band8": "Bài 8 dùng cụm từ sắc nét, đúng văn cảnh kỹ sư phần mềm ('self-sustaining software studio', 'dog-eared paper notebooks', 'build a financial cushion', 'ticking off anonymous tickets') và một thành ngữ rất tự nhiên ('getting something like this off the ground')."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc lỗi câu điều kiện dễ mất điểm ('If I will achieve this goal, it would change…') và phần lớn các câu giữ mẫu chủ ngữ + động từ quen thuộc.",
+      "band8": "Bài 8 hầu như không lỗi, kết hợp quá khứ hoàn thành tiếp diễn ('He'd been juggling…'), mệnh đề phân từ ('seeing how much everyday stress…') và đảo ngữ điều kiện loại 2 mượt mà ('Were I to pull it off, it would reshape my life…')."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ rơi vào nhịp đều và có nguy cơ nhấn sai trọng âm các từ như 'developer', 'affordable' hoặc nuốt âm cuối /s/ trong 'clinics', 'costs'.",
+      "band8": "Bài 8 tạo rõ ngữ điệu nhấn tương phản giữa công việc hiện tại và mục tiêu tương lai ('aNONymous tickets for DIStant clients' vs. 'meet face to FACE'), nối âm tự nhiên ('took‿off', 'pull‿it‿off') và tách nhịp dứt khoát ở câu đảo ngữ."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "get something off the ground",
+      "vi": "khởi động thành công một dự án/kế hoạch từ giai đoạn đầu",
+      "viDu": "It usually takes more patience and savings than people expect to get an independent software studio off the ground."
+    },
+    {
+      "en": "build a financial cushion",
+      "vi": "tích lũy một khoản dự phòng tài chính an toàn",
+      "viDu": "Before leaving a steady salary, I want to build a financial cushion that can cover at least a year of living expenses."
+    },
+    {
+      "en": "pull something off",
+      "vi": "thực hiện thành công một việc không dễ dàng",
+      "viDu": "Relocating closer to family while keeping my career on track won't be simple, but it'll feel wonderful if I can pull it off."
+    },
+    {
+      "en": "stay put",
+      "vi": "ở nguyên vị trí/chỗ làm hiện tại thêm một thời gian",
+      "viDu": "For now, I've decided to stay put at my current company so I can absorb as much system-design experience as possible."
+    },
+    {
+      "en": "make a tangible difference",
+      "vi": "tạo ra sự thay đổi cụ thể, nhìn thấy rõ được",
+      "viDu": "What motivates me most is building small tools that make a tangible difference to local shop owners."
+    },
+    {
+      "en": "take shape",
+      "vi": "bắt đầu thành hình, trở nên rõ nét (ý tưởng, kế hoạch)",
+      "viDu": "My five-year plan really started to take shape after I spent a weekend helping my uncle organise his workshop."
+    },
+    {
+      "en": "the middle stretch",
+      "vi": "chặng giữa kéo dài và dễ nản nhất của một hành trình",
+      "viDu": "Most people are full of enthusiasm at the start, yet they lose momentum during the repetitive middle stretch."
+    },
+    {
+      "en": "compounding effort",
+      "vi": "nỗ lực tích lũy dần theo thời gian để tạo hiệu ứng cộng dồn",
+      "viDu": "Deep technical judgment isn't something you pick up overnight; it comes from years of compounding effort."
+    },
+    {
+      "en": "all-or-nothing mindset",
+      "vi": "tư duy cực đoan kiểu được ăn cả ngã về không",
+      "viDu": "An all-or-nothing mindset makes people quit their fitness or study goals the moment they miss a single week."
+    },
+    {
+      "en": "fall through",
+      "vi": "đổ bể, không thành (kế hoạch, dự định)",
+      "viDu": "Even if a carefully made career plan falls through, the skills you built along the way are rarely wasted."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "If I will achieve this goal, it would change my life.",
+      "dung": "If I achieved this goal, it would change my life. / If I achieve this goal, it will change my life.",
+      "viSao": "Không dùng 'will' trong mệnh đề điều kiện 'If…', và phải giữ thống nhất giữa điều kiện loại 1 (hiện tại đơn – will) hoặc loại 2 (quá khứ đơn – would)."
+    },
+    {
+      "sai": "I want to get a high experience in system design.",
+      "dung": "I want to gain solid / hands-on experience in system design.",
+      "viSao": "'Experience' không đi với 'high' và không dùng mạo từ 'a' khi nói về kinh nghiệm làm việc nói chung; collocation chuẩn là 'gain/build experience'."
+    },
+    {
+      "sai": "That moment gave me an inspiration.",
+      "dung": "That moment inspired me / gave me real inspiration.",
+      "viSao": "Trong nghĩa 'nguồn cảm hứng tinh thần', 'inspiration' thường là danh từ không đếm được, không thêm 'an'."
+    },
+    {
+      "sai": "Running my own business gives me more freedom in time.",
+      "dung": "Running my own business gives me more flexibility over my schedule / control over my time.",
+      "viSao": "'Freedom in time' là cách dịch từng chữ từ 'tự do về thời gian'; người bản xứ nói 'control over my time' hoặc 'flexibility over my schedule'."
+    },
+    {
+      "sai": "Đọc 'expertise' nhấn âm đầu /ˈekspɜːtaɪz/ hoặc đọc 'autonomy' nhấn âm đầu.",
+      "dung": "'expertise' /ˌekspɜːˈtiːz/ (nhấn âm cuối, đuôi /iːz/); 'autonomy' /ɔːˈtɒnəmi/ (nhấn âm hai).",
+      "viSao": "Hai từ này xuất hiện rất thường xuyên khi bàn về mục tiêu nghề nghiệp ở Part 2–3; sai trọng âm dễ làm mất điểm độ rõ ràng phát âm."
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "id": "noi-028",
+  "nhom": "noi-chon",
+  "ten": "A place where you like to study or work outside your home",
+  "tenVi": "Một nơi bạn thích học tập hoặc làm việc bên ngoài nhà mình",
+  "moTa": "Part 1: study and work routines · cafés and libraries · Part 2: a place where you like to study or work outside your home · Part 3: public study spaces, remote work and productivity",
+  "part1": [
+    {
+      "chuDe": "Study and work routines",
+      "cau": [
+        "Do you prefer studying or working in the morning or late at night?",
+        "What kind of environment helps you concentrate best?",
+        "Do you find it easy to stay focused when there are other people around?"
+      ]
+    },
+    {
+      "chuDe": "Cafés and libraries",
+      "cau": [
+        "How often do you go to libraries or coffee shops to get things done?",
+        "What makes a café comfortable enough to spend a few hours in?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a place where you like to study or work outside your home.\n\nYou should say:\n• where this place is and what it looks like\n• how often you go there and what you usually do\n• what makes the atmosphere suitable for focusing\n\nand explain why you prefer going there rather than staying at home.",
+    "goiY": [
+      "Chọn MỘT địa điểm thật cụ thể (một quán cà phê sách trong hẻm, phòng đọc tầng hai thư viện trường hoặc một không gian làm việc yên tĩnh) thay vì nói chung chung về 'coffee shops in my city'.",
+      "Ý 1 nên có 2–3 chi tiết cảm quan dễ hình dung: ánh sáng tự nhiên, mùi cà phê và giấy cũ, bàn gỗ dài nhìn ra ban công, ổ cắm điện — giúp bài nói tự nhiên chứ không khô khan.",
+      "Thì động từ: dùng hiện tại đơn cho thói quen ('I usually head over…', 'I tend to…'), xen cấu trúc điều kiện/tương phản khi so sánh với việc ở nhà ('With my bed two paces from my desk…').",
+      "Tận dụng các cụm tự nhiên chủ đề tập trung và không gian: 'tucked down a quiet alley', 'hit a rare sweet spot', 'gentle accountability', 'blur the line between…', 'flip a mental switch'.",
+      "Khép bài bằng lợi ích tâm lý dài hạn: tách bạch không gian nghỉ ngơi và không gian làm việc — khi gấp máy ra về là đầu óc được ngắt hẳn khỏi công việc."
+    ],
+    "cauChot": [
+      "Do you ever go to this place with friends or colleagues?",
+      "Has this place become more crowded recently?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Public spaces for work and study",
+      "cau": [
+        "What kinds of places do students and young professionals in your country usually choose when they want to work outside home?",
+        "Why do many people feel more productive in a café or library than in their own bedroom?",
+        "To what extent should local governments invest more money in free public libraries when so much information is online?"
+      ]
+    },
+    {
+      "chuDe": "Remote work and changing workspaces",
+      "cau": [
+        "What would happen if most office jobs became permanently remote and traditional company offices disappeared?",
+        "Do you think the way workspaces are designed will look very different twenty years from now?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a place where you like to study or work outside your home.",
+      "band": "Band 7.0",
+      "s": "A place I really enjoy going to when I need to study or code outside my room is a small two-storey book café tucked in quiet alley in Phu Nhuan District. It's about fifteen minutes from my rented flat by motorbike. Downstairs, there's a coffee counter and shelves of second-hand books, and upstairs there's a shared — sorry, a long wooden table next to a wide glass window. Outside is a balcony with pink flowers — I mean, bougainvillea — so the room gets lots of soft natural light.\n\nActually, I go there about two or three times a week, mostly on weekday mornings or Saturday afternoons. Whenever I have a difficult programming task or want to practise writing essays, I pack my laptop and headphones and spend around three or four hours there.\n\nWhat makes the atmosphere so suitable is the balance of quietness and energy. They play very soft musics in the background, and there are power sockets under almost every seat. Also, most people upstairs are university students or freelancers working quietly on their screens, so nobody talks loudly. Seeing everyone else working seriously actually helps me concentrate with my work much better.\n\nI prefer going there rather than staying at home because my bedroom has too many distractions. My desk is right next to my bed, so it's very easy to lie down for a quick break and waste an hour on my phone. Going to this café helps me do a good focus and make my productivity higher, because once I buy a coffee and open my laptop, I know I'm there to get things done.",
+      "phanTich": [
+        "**FC**: Bài nói mạch lạc, đi đủ 4 ý theo đúng trình tự thẻ với độ dài chuẩn (~268 từ). Tuy nhiên còn lặp thói quen nối câu ('Actually, …', 'actually helps me', 'Also, …') và có hai nhịp tự sửa tìm từ diễn đạt ('a shared — sorry, a long wooden table', 'pink flowers — I mean, bougainvillea').",
+        "**LR**: Dùng được nhiều từ sát chủ đề ('second-hand books', 'power sockets', 'freelancers', 'distractions', 'get things done'), nhưng vướng 2 cụm chưa chuẩn collocation: 'do a good focus' (tự nhiên nên nói 'stay properly focused' hoặc 'maintain my focus') và 'make my productivity higher' (nên dùng 'boost my productivity').",
+        "**GRA**: Có câu phức đa dạng ('Whenever I have…', 'What makes the atmosphere so suitable is…', 'Seeing everyone else working…'), nhưng vẫn sót 3 lỗi ngữ pháp người Việt hay gặp: thiếu mạo từ ở 'in quiet alley' (đúng: 'in a quiet alley'), chia số nhiều cho danh từ không đếm được 'soft musics' (đúng: 'soft music'), và sai giới từ 'concentrate with my work' (đúng: 'concentrate on my work').",
+        "**P**: Chú ý trọng âm từ nhiều âm tiết: 'atmosphere' /ˈætməsfɪə/ (nhấn âm 1), 'concentrate' /ˈkɒnsntreɪt/ (âm 1), 'productivity' /ˌprɒdʌkˈtɪvəti/ (âm 3), 'bougainvillea' /ˌbuːɡənˈvɪliə/. Giữ âm cuối /s/ ở 'shelves', 'sockets', 'distractions' và nối âm 'tucked‿in', 'get‿things‿done'.",
+        "**Muốn lên band 8.0**: Xử lý 3 lỗi mạo từ/danh từ không đếm được/giới từ, thay 'do a good focus' bằng cách diễn đạt tự nhiên hơn (như 'flip a mental switch' hay 'blur the line between…') và giảm lặp 'Actually / Also'."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a place where you like to study or work outside your home.",
+      "band": "Band 8.0",
+      "s": "One spot I keep going back to whenever I need to get serious work done is a small two-storey book café tucked down a quiet alley in Phu Nhuan District. From the outside you'd almost walk straight past it, since there's barely a sign above the door. Downstairs smells faintly of roasted coffee and old paperbacks, while the upper floor opens into a bright room with a long timber desk facing a balcony draped in bougainvillea.\n\nI usually head over two or three times a week, mostly on weekday mornings when I'm working remotely as a junior developer, or on Saturdays to revise. I order an iced black coffee, claim a corner seat near a socket, and block out three or four hours for tasks that demand deep concentration, like debugging code or drafting essays.\n\nWhat makes the space work so well is that it hits a rare sweet spot. It isn't dead silent like a traditional library, where even unzipping a backpack feels intrusive, yet it never gets rowdy either. There's just a low hum of keyboards and quiet page-turning, plus a room full of regulars absorbed in their own screens. That subtle sense of shared focus acts like gentle accountability — you feel mildly embarrassed scrolling through short videos when everyone around you is head-down.\n\nAbove all, I prefer it to staying home because my bedroom blurs the line between resting and working. With my bed two paces from my desk, a five-minute breather routinely stretches into an hour. Walking to that café flips a mental switch: once I sit down, my brain knows it's time to focus, and when I pack up, work stays behind.",
+      "phanTich": [
+        "**FC**: Mạch kể mượt mà (~277 từ), dẫn dắt tự nhiên từ ấn tượng bên ngoài → không gian bên trong → thói quen sử dụng → cơ chế tập trung → lý do tâm lý. Không dùng từ nối máy móc; câu cuối khép bài trọn vẹn bằng hình ảnh 'work stays behind'.",
+        "**LR**: Từ vựng giàu sắc thái cảm quan và đúng văn nói tự nhiên: 'tucked down a quiet alley', 'smells faintly of', 'draped in', 'claim a corner seat', 'block out three or four hours', 'hits a rare sweet spot', 'feels intrusive', 'a low hum of keyboards', 'gentle accountability', 'blurs the line between', 'flips a mental switch'. Chỉ dùng hai hình ảnh ẩn dụ nhẹ rất hợp ngữ cảnh, không phô trương.",
+        "**GRA**: Kiểm soát tốt loạt cấu trúc phức hầu như không lỗi: câu điều kiện ẩn 'you'd almost walk straight past it', đối lập 'while…', 'yet…', câu chẻ 'What makes the space work so well is that…', mệnh đề quan hệ không xác định 'where even unzipping a backpack feels intrusive', cấu trúc 'With + N + cụm giới từ' ('With my bed two paces from my desk…'), hiện tại đơn diễn tả quy luật thói quen rất mượt.",
+        "**P**: Nhấn cặp tương phản rõ ràng: 'it ISN'T dead SIlent… yet it never gets ROWdy either', 'blurs the line between RESting and WORking'. Trọng âm Anh–Anh: 'intrusive' /ɪnˈtruːsɪv/ (âm 2), 'accountability' /əˌkaʊntəˈbɪləti/ (âm 4), 'routinely' /ruːˈtiːnli/ (âm 2), 'developer' /dɪˈveləpə/ (âm 2). Ngắt nhịp gọn sau dấu hai chấm ở câu chốt cuối và hạ giọng chắc ở 'work stays behind'.",
+        "**Muốn chắc band 8.5**: Giảm nhẹ tốc độ ở hình ảnh 'even unzipping a backpack feels intrusive' với chút giọng tự trào — giám khảo band 8.5–9 đánh giá rất cao sắc thái thái độ thể hiện qua ngữ điệu."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "What kind of environment helps you concentrate best?",
+      "band": "Band 8.0",
+      "s": "Ideally, somewhere with plenty of natural light and a gentle level of background noise. Complete silence actually makes me oddly restless — I start noticing every tiny sound, like a ticking clock or a motorbike three streets away. On the other hand, loud chatter breaks my train of thought immediately, so a calm café with soft ambient noise and a decent desk is pretty much my ideal setup.",
+      "phanTich": [
+        "**FC**: Trả lời thẳng trọng tâm bằng một công thức rõ (ánh sáng tự nhiên + tiếng ồn nền nhẹ), rồi giải thích cả hai thái cực (quá im lặng vs quá ồn) để chốt lại bối cảnh lý tưởng (~67 từ).",
+        "**LR**: Collocation tự nhiên và chuẩn xác: 'oddly restless', 'a ticking clock', 'breaks my train of thought', 'soft ambient noise', 'my ideal setup'.",
+        "**GRA**: Mở câu linh hoạt bằng cụm trạng ngữ 'Ideally, somewhere with…', dùng dấu gạch ngang chêm ví dụ tự nhiên, đối lập gọn bằng 'On the other hand… so…'.",
+        "**P**: Nhấn tương phản 'ComPLETE silence' vs 'LOUD chatter'; trọng âm 'ideally' /aɪˈdɪəli/ (âm 2), 'ambient' /ˈæmbiənt/ (âm 1); nối âm 'makes‿me', 'train‿of‿thought'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do many people feel more productive in a café or library than in their own bedroom?",
+      "band": "Band 8.0",
+      "s": "I think a huge part of it is psychological cues. Our bedrooms are wired in our brains for sleep, comfort and scrolling through our phones, so when you try to write a report three feet from your pillow, you're constantly fighting your own habits. Stepping into a library or a quiet café strips away those familiar triggers. There's also a mild form of social pressure at play — what people sometimes call 'body doubling'. Even though nobody in the room knows what you're working on, simply being surrounded by strangers who look focused makes you far less likely to slack off. Plus, once you've made the effort to commute there and buy a drink, you naturally feel obliged to make the trip count.",
+      "phanTich": [
+        "**FC**: Triển khai ba cơ chế tâm lý bổ trợ cho nhau theo chiều sâu: tín hiệu không gian ('psychological cues') → áp lực xã hội tích cực ('body doubling') → hiệu ứng chi phí bỏ ra ('made the effort to commute… make the trip count'). Chuyển ý mượt mà không liệt kê 'Firstly / Secondly' (~122 từ).",
+        "**LR**: Từ vựng chính xác, sắc nét cho chủ đề tâm lý học ứng dụng: 'psychological cues', 'wired in our brains for', 'strips away those familiar triggers', 'at play', 'slack off', 'feel obliged to', 'make the trip count'.",
+        "**GRA**: Mệnh đề nhượng bộ 'Even though nobody in the room knows what you're working on', danh động từ bị động làm chủ ngữ 'simply being surrounded by strangers who look focused makes you…', hiện tại hoàn thành chỉ điều kiện hoàn tất 'once you've made the effort to…'.",
+        "**P**: Trọng âm: 'psychological' /ˌsaɪkəˈlɒdʒɪkl/ (p câm, nhấn âm 3), 'productive' /prəˈdʌktɪv/ (âm 2), 'obliged' /əˈblaɪdʒd/ (âm 2, rõ đuôi /dʒd/). Nhấn nhẹ 'THOSE familiar triggers' và 'make the trip COUNT'; nối âm 'wired‿in', 'strips‿away'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should local governments invest more money in free public libraries when so much information is online?",
+      "band": "Band 8.0",
+      "s": "I'd say they still deserve substantial funding, though probably for different reasons than in the past. If we only see libraries as warehouses for printed books, then yes, the internet has obviously made part of that role less urgent. However, in crowded cities where many students and young workers live in cramped shared rooms, a free, air-conditioned, quiet place to study is something you can't download. Beyond that, public libraries act as one of the last truly open community spaces where you aren't expected to spend money just to sit down for an afternoon. So rather than cutting their budgets, I think local authorities should keep investing in them — perhaps shifting more of that spending towards comfortable seating, reliable Wi-Fi and workshops, instead of purely physical shelves.",
+      "phanTich": [
+        "**FC**: Trả lời đúng dạng câu hỏi mức độ ngay câu đầu ('still deserve substantial funding, though…'), nhượng bộ vai trò cũ của sách giấy rồi bật sang hai giá trị mới không thể thay thế (không gian học miễn phí ở đô thị chật chội; không gian cộng đồng không bắt tiêu tiền), khép bằng đề xuất phân bổ ngân sách thực tế (~127 từ).",
+        "**LR**: Diễn đạt sắc sảo, giàu hình ảnh thuyết phục: 'substantial funding', 'warehouses for printed books', 'cramped shared rooms', 'something you can't download', 'truly open community spaces', 'cutting their budgets', 'shifting more of that spending towards'.",
+        "**GRA**: Câu điều kiện phản biện 'If we only see libraries as…, then yes…', mệnh đề quan hệ phức 'in crowded cities where many students…', cấu trúc nhấn 'rather than cutting…, I think… should… — perhaps shifting… instead of…'.",
+        "**P**: Nhấn tương phản rõ ở câu đắt nhất bài: 'a free, air-conditioned, quiet place to study is something you CAN'T downLOAD'. Trọng âm: 'substantial' /səbˈstænʃl/ (âm 2), 'authorities' /ɔːˈθɒrətiz/ (âm 2), 'budgets' /ˈbʌdʒɪts/ (âm 1); nối âm 'part‿of‿that', 'sit‿down'."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 nói đủ ý và rõ ràng nhưng lặp thói quen nối câu ('Actually…', 'actually helps me', 'Also…') và có hai nhịp ngập ngừng tự sửa từ ('a shared — sorry, a long wooden table', 'pink flowers — I mean, bougainvillea').",
+      "band8": "Bài 8 dẫn dắt bằng hình ảnh và logic không gian ('From the outside…', 'Downstairs… while the upper floor…', 'Above all…'), không bị gián đoạn tìm từ và chốt bài gọn gàng bằng nhận xét về ranh giới tâm lý."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có từ vựng đủ dùng nhưng vướng hai cụm chưa tự nhiên do dịch sát tiếng Việt ('do a good focus', 'make my productivity higher'), phần tả không gian còn đơn giản ('lots of soft natural light', 'too many distractions').",
+      "band8": "Bài 8 dùng cụm tự nhiên và giàu hình ảnh hơn hẳn: 'tucked down a quiet alley', 'hits a rare sweet spot', 'feels intrusive', 'gentle accountability', 'blurs the line between resting and working', 'flips a mental switch'."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 dùng được câu phức nhưng vẫn mắc 3 lỗi nhỏ điển hình: thiếu mạo từ ('in quiet alley'), chia số nhiều danh từ không đếm được ('soft musics') và nhầm giới từ ('concentrate with my work').",
+      "band8": "Bài 8 sử dụng chuỗi cấu trúc nâng cao sạch lỗi: điều kiện ẩn ('you'd almost walk straight past it'), mệnh đề quan hệ kết hợp danh động từ ('where even unzipping a backpack feels intrusive') và cấu trúc 'With my bed two paces from my desk…'."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ rơi vào nhịp đều đều do cấu trúc liệt kê ('there's… and… so…'), người nói cũng dễ bỏ sót âm cuối /s/ ở 'shelves / sockets' và nhấn sai 'atmosphere' hoặc 'productivity'.",
+      "band8": "Bài 8 tạo điểm nhấn rõ qua các cặp đối lập ('dead SIlent… ROWdy', 'RESting and WORking') và biết ngắt hơi có chủ đích sau dấu gạch ngang và dấu hai chấm để câu kết có sức nặng."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "tucked down a quiet alley",
+      "vi": "nằm nép mình trong một con hẻm yên tĩnh",
+      "viDu": "My favourite study café is tucked down a quiet alley just five minutes from the main road."
+    },
+    {
+      "en": "block out (a few hours)",
+      "vi": "dành riêng một khoảng thời gian cố định không để bị làm phiền",
+      "viDu": "On Saturday mornings, I try to block out three hours purely for writing practice."
+    },
+    {
+      "en": "hit a sweet spot",
+      "vi": "đạt được điểm cân bằng lý tưởng",
+      "viDu": "The café hits a sweet spot between being quiet enough to read and lively enough to keep me awake."
+    },
+    {
+      "en": "a low hum of (keyboards / conversation)",
+      "vi": "tiếng rì rầm khe khẽ dễ chịu (của bàn phím / trò chuyện)",
+      "viDu": "I focus much better with a low hum of background noise than in total silence."
+    },
+    {
+      "en": "blur the line between A and B",
+      "vi": "làm mờ ranh giới giữa A và B",
+      "viDu": "Working from your bedroom every day quickly blurs the line between earning a living and unwinding."
+    },
+    {
+      "en": "flip a mental switch",
+      "vi": "bật công tắc tinh thần (chuyển trạng thái tâm trí sang làm việc)",
+      "viDu": "Stepping into a library flips a mental switch that makes it much easier to ignore my phone."
+    },
+    {
+      "en": "break someone's train of thought",
+      "vi": "làm đứt mạch suy nghĩ của ai đó",
+      "viDu": "Even a brief phone call at the next table can break my train of thought when I'm debugging."
+    },
+    {
+      "en": "gentle accountability",
+      "vi": "sự nhắc nhở / áp lực tự giác nhẹ nhàng (từ môi trường xung quanh)",
+      "viDu": "Studying alongside other quiet regulars gives me a sense of gentle accountability."
+    },
+    {
+      "en": "slack off",
+      "vi": "lơ là, làm việc chểnh mảng",
+      "viDu": "When nobody is around to see my screen, it's far too tempting to slack off for twenty minutes."
+    },
+    {
+      "en": "make the trip count",
+      "vi": "tận dụng xứng đáng công đi lại",
+      "viDu": "After riding twenty minutes in the heat to reach the library, I always feel motivated to make the trip count."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "They play soft musics in the background.",
+      "dung": "They play soft music in the background.",
+      "viSao": "'Music' là danh từ không đếm được trong tiếng Anh nên không thêm '-s'; muốn đếm dùng 'pieces of music' hoặc 'songs'."
+    },
+    {
+      "sai": "It helps me concentrate with my work much better.",
+      "dung": "It helps me concentrate on my work much better.",
+      "viSao": "Dịch thói quen từ 'tập trung với / vào'; cả 'concentrate' và 'focus' đều đi với giới từ 'on', không dùng 'with'."
+    },
+    {
+      "sai": "Going to a café helps me do a good focus.",
+      "dung": "Going to a café helps me stay focused / maintain my focus.",
+      "viSao": "Không dùng động từ 'do' đi với 'focus'; dùng tính từ 'stay focused' hoặc collocation 'keep / maintain one's focus'."
+    },
+    {
+      "sai": "It is tucked in quiet alley near my house.",
+      "dung": "It is tucked down a quiet alley near my house.",
+      "viSao": "Thiếu mạo từ bất định 'a' trước danh từ đếm được số ít 'alley' — lỗi rất phổ biến khi nói nhanh ở Part 2."
+    },
+    {
+      "sai": "Nhấn trọng âm 'atmosphere' thành /ætˈmɒsfɪə/ hoặc đọc 'comfortable' thành 4 âm tiết 'com-for-ta-ble'.",
+      "dung": "'atmosphere' /ˈætməsfɪə/ (nhấn âm 1) và 'comfortable' /ˈkʌmftəbl/ (chỉ 3 âm tiết tự nhiên, nuốt âm '-or-').",
+      "viSao": "Đọc theo mặt chữ khiến nhịp câu bị cứng và nặng; giảm âm giữa ở 'comfortable' giúp câu nói trôi chảy hơn rõ rệt."
+    }
+  ]
+}

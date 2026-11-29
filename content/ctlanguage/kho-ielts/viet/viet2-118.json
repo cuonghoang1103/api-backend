@@ -1,0 +1,141 @@
+{
+  "id": "viet2-118",
+  "task": 2,
+  "dang": "two-part",
+  "chuDe": "communication",
+  "ten": "Fear of public speaking: causes and ways to overcome it",
+  "de": "Many people feel anxious or frightened when they have to speak in front of an audience, even when they know their subject well.\n\nWhy do so many people experience this fear, and what practical steps can they take to overcome it?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Nhiều người cảm thấy lo lắng hoặc sợ hãi khi phải nói trước đám đông, ngay cả khi họ nắm rất vững chủ đề của mình.\n\nVì sao có nhiều người trải qua nỗi sợ này như vậy, và họ có thể thực hiện những bước thiết thực nào để vượt qua nó?\n\nHãy đưa ra lý do cho câu trả lời của bạn và bao gồm bất kỳ ví dụ liên quan nào từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại hiện tượng nhiều người có năng lực vẫn căng thẳng khi thuyết trình trước đám đông; nêu rõ luận điểm trả lời cả hai câu hỏi: nỗi sợ chủ yếu bắt nguồn từ áp lực bị đánh giá xã hội cùng việc ít được rèn luyện, và có thể khắc phục bằng thực hành tăng dần kết hợp thay đổi trọng tâm sang người nghe."
+    },
+    {
+      "phan": "Body 1 (Nguyên nhân)",
+      "y": "Trình bày hai nguyên nhân rõ rệt và có chiều sâu: (1) nỗi sợ mất thể diện và bị phán xét công khai, khiến người nói khuếch đại những lỗi nhỏ (ví dụ cụ thể: kỹ sư giỏi giải thích mạch lạc với đồng nghiệp nhưng cứng họng khi báo cáo quý); (2) hệ thống giáo dục nặng thi viết, ít cơ hội tập nói nên người trưởng thành lạ lẫm với việc kiểm soát nhịp thở, ánh mắt và sự hồi hộp."
+    },
+    {
+      "phan": "Body 2 (Cách khắc phục)",
+      "y": "Nêu hai giải pháp cụ thể kèm đánh giá mức độ hiệu quả: (1) tiếp xúc tăng dần trong môi trường ít áp lực (phát biểu trong nhóm nhỏ, quay video tự tập, tham gia câu lạc bộ nói) để quen dần với ánh nhìn; (2) chuẩn bị theo dàn ý thay vì học thuộc lòng từng chữ và tập trung vào giá trị mang lại cho khán giả thay vì hình ảnh bản thân. So sánh: mẹo hít thở giúp dịu tức thời, nhưng thực hành đều đặn mới tạo tự tin bền vững."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Tóm lược ngắn gọn hai gốc rễ của nỗi sợ và khẳng định lại con đường khắc phục hiệu quả nhất mà không đưa thêm ý mới."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "fear of social scrutiny",
+      "vi": "nỗi sợ bị đánh giá, soi xét trước đám đông"
+    },
+    {
+      "en": "deliver a presentation",
+      "vi": "thực hiện bài thuyết trình"
+    },
+    {
+      "en": "go blank",
+      "vi": "đầu óc trống rỗng, quên sạch ý đang nói"
+    },
+    {
+      "en": "graduated exposure",
+      "vi": "sự tiếp xúc tăng dần theo từng mức độ"
+    },
+    {
+      "en": "low-stakes setting",
+      "vi": "môi trường ít áp lực, ít rủi ro"
+    },
+    {
+      "en": "memorise a script word for word",
+      "vi": "học thuộc lòng kịch bản từng chữ một"
+    },
+    {
+      "en": "keep one's composure",
+      "vi": "giữ được sự bình tĩnh, điềm tĩnh"
+    },
+    {
+      "en": "heightened self-consciousness",
+      "vi": "cảm giác tự ti, quá để tâm đến bản thân"
+    },
+    {
+      "en": "command an audience's attention",
+      "vi": "thu hút và làm chủ sự chú ý của khán giả"
+    },
+    {
+      "en": "reframe one's mindset",
+      "vi": "định khung lại tư duy, thay đổi góc nhìn"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Speaking in front of a large group of people is a common fear, even among individuals who understand their topic thoroughly. This anxiety usually comes from the fear of being judged and a lack of regular practice, and it can be reduced through careful preparation and gradual training.\n\nThere are two main reasons why public speaking makes so many people nervous. Firstly, most speakers worry about making mistakes and losing face in front of others. When dozens of eyes are looking at them, even a small pause feels embarrassing, so they become afraid from forgetting their words. Secondly, many adults rarely had chances to make a speech in front of crowded people during their school years. Because education systems mostly test students through written exams, speaking on a stage feels unfamiliar and stressful. For example, a student who gets high scores in essays may still feel very anxious when giving a short presentation in class.\n\nHowever, people can take practical steps to manage this problem. In addition to preparing clear notes, nervous speakers should start practising in small and friendly groups, such as speaking up during team meetings or joining a local speaking club. Repeating this habit will help them overcoming their fear step by step and build up a strong confidence. Moreover, speakers should avoid memorising every single sentence, because forgetting one word can cause panic. Instead, focusing on key ideas and practising deep breathing before going on stage can make them feel much calmer.\n\nIn conclusion, public speaking anxiety is mainly caused by social pressure and limited experience. By practising regularly in smaller settings and changing how they prepare, most people can gradually become more confident speakers.",
+      "nhanXet": [
+        "**TR**: Trả lời đủ cả hai câu hỏi với dung lượng cân đối (Thân 1 nêu hai nguyên nhân, Thân 2 nêu hai cách khắc phục) và giữ mạch nhất quán tới kết bài. Tuy nhiên, ví dụ ở Thân 1 (\"a student who gets high scores in essays…\") còn khá chung chung, chưa đào sâu cơ chế tâm lý hay đánh giá xem bước nào hiệu quả lâu dài hơn ở Thân 2.",
+        "**CC**: Bố cục 4 đoạn rõ ràng, dễ theo dõi. Điểm kéo xuống band 7 là cách nối câu còn hơi máy móc theo khuôn danh sách (\"Firstly\", \"Secondly\", \"However\", \"In addition to\", \"Moreover\") thay vì liên kết mượt bằng tham chiếu và quan hệ ý.",
+        "**LR**: Dùng được một số cụm khá tốt như \"understand their topic thoroughly\", \"losing face\", \"practical steps\". Tuy vậy còn hai chỗ chưa chuẩn collocation/đếm được: \"make a speech in front of crowded people\" (nên đổi thành \"give a speech in front of a large audience\") và \"build up a strong confidence\" (\"confidence\" không đếm được, không dùng mạo từ \"a\" — sửa thành \"build lasting confidence\").",
+        "**GRA**: Có câu phức với \"When\", \"Because\", \"who\", \"Instead\". Còn hai lỗi ngữ pháp điển hình của người Việt: \"afraid from forgetting\" (sai giới từ — phải là \"afraid of forgetting\") và \"help them overcoming\" (sau \"help sb\" dùng động từ nguyên mẫu có hoặc không có \"to\" — phải là \"help them overcome\").",
+        "**Muốn lên band 8**: Cụ thể hoá ví dụ thay vì nói chung chung về sinh viên; thay các từ nối mở đầu quen thuộc bằng phép tham chiếu (\"such scrutiny\", \"this unfamiliarity\"); đánh giá xem giữa mẹo trấn tĩnh tức thời và rèn luyện lâu dài, yếu tố nào quyết định; và soát kỹ giới từ cố định cùng danh từ không đếm được."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Addressing a room full of listeners unsettles even capable, well-informed adults. This dread arises chiefly from fear of public judgement and a scarcity of structured practice, and it is best overcome through graduated exposure paired with a shift in focus away from the speaker.\n\nAt the heart of public-speaking anxiety lies heightened self-consciousness. Unlike a private conversation, where a stumble passes unnoticed, a spoken mistake before an audience feels exposed and permanent. Perfectionist habits worsen this pressure by turning ordinary pauses into perceived failure. A skilled software engineer who explains intricate systems effortlessly to a colleague may freeze during a quarterly briefing, simply because every hesitation seems magnified by an expectant crowd. Compounding this vulnerability is simple unfamiliarity. Most schools assess students overwhelmingly through silent written work, leaving adults with little experience of pacing their voice, holding eye contact, or managing the rush of adrenaline that attention naturally triggers.\n\nOvercoming such anxiety therefore requires practical conditioning rather than mere reassurance. The most reliable step is graduated exposure in low-stakes settings: contributing briefly in small meetings, recording short practice talks, or joining a local speaking group gradually teaches the nervous system to treat an audience as routine rather than threatening. Equally helpful is changing how a talk is prepared. Relying on a clear outline with a few anchor points instead of memorising a script word for word removes the terror of going blank, while focusing on what listeners need to understand quiets self-doubt. Breathing exercises can ease physical tension beforehand, yet it is repeated real-world delivery that builds lasting composure.\n\nIn conclusion, fear of public speaking reflects both social vulnerability and lack of familiarity. By combining steady, low-pressure practice with listener-centred preparation, most speakers can replace apprehension with genuine confidence.",
+      "nhanXet": [
+        "**TR**: Giải quyết trọn vẹn hai vế câu hỏi với độ sâu rõ rệt: hai nguyên nhân khác tầng (tâm lý tự soi xét + sự thiếu rèn luyện từ môi trường học đường), có ví dụ giàu ngữ cảnh (kỹ sư phần mềm báo cáo quý), và hai giải pháp cụ thể đi kèm đánh giá sắc bén (so sánh mẹo hít thở tức thời với việc thực hành lặp lại ngoài đời thực).",
+        "**CC**: Mạch lập luận chuyển mượt từ gốc rễ tâm lý sang yếu tố môi trường rồi sang giải pháp tương ứng. Liên kết chủ yếu bằng tham chiếu và từ vựng (\"This dread\", \"this pressure\", \"Compounding this vulnerability\", \"such anxiety\", \"Equally helpful\") mà hầu như không phải lệ thuộc vào chuỗi từ nối danh sách.",
+        "**LR**: Vốn từ phong phú, chính xác và hoàn toàn tự nhiên, không gồng từ hiếm: \"scarcity of structured practice\", \"graduated exposure\", \"heightened self-consciousness\", \"intricate systems\", \"an expectant crowd\", \"low-stakes settings\", \"memorising a script word for word\", \"anchor points\", \"builds lasting composure\".",
+        "**GRA**: Cấu trúc ngữ pháp linh hoạt và sạch lỗi: đảo vị ngữ nhấn mạnh (\"At the heart of… lies…\", \"Compounding this vulnerability is…\", \"Equally helpful is…\"), mệnh đề quan hệ không xác định (\"where a stumble passes unnoticed\"), phân từ rút gọn (\"leaving adults with…\"), câu chẻ (\"it is repeated real-world delivery that builds…\")."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Đủ ý cho cả hai câu hỏi nhưng ví dụ còn đại khái (\"a student who gets high scores in essays may still feel very anxious\") và các giải pháp chỉ dừng ở mức liệt kê lời khuyên.",
+      "band8": "Mỗi nguyên nhân và giải pháp đều được mở thành chuỗi logic chặt kèm ví dụ cụ thể (\"A skilled software engineer… may freeze during a quarterly briefing\") và có đánh giá xếp hạng hiệu quả giữa kỹ thuật hít thở và thực hành thực tế."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc nhiều vào từ nối đầu câu quen thuộc như \"Firstly\", \"Secondly\", \"However\", \"In addition to\", \"Moreover\" nên nhịp chuyển đoạn hơi cơ học.",
+      "band8": "Chuyển ý tự nhiên nhờ phép tham chiếu và đảo cấu trúc chủ đề (\"Compounding this vulnerability is…\", \"Overcoming such anxiety therefore requires…\", \"Equally helpful is…\"), tạo độ mạch lạc liền mạch đúng chuẩn band 8."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng nhìn chung đạt yêu cầu nhưng còn lặp \"fear / nervous / anxious\" và vướng hai cụm chưa tự nhiên: \"make a speech in front of crowded people\" và \"build up a strong confidence\".",
+      "band8": "Collocation sắc nét và đa dạng sắc thái: \"fear of public judgement\", \"graduated exposure in low-stakes settings\", \"memorising a script word for word\", \"listener-centred preparation\", \"replace apprehension with genuine confidence\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Dùng được câu ghép và câu phức cơ bản nhưng vẫn sót lỗi ngữ pháp nhỏ đặc trưng như \"afraid from forgetting\" và \"help them overcoming\".",
+      "band8": "Kiểm soát hoàn toàn câu phức nhiều tầng, đảo ngữ nhấn chủ đề (\"At the heart of… lies…\"), câu chẻ (\"it is repeated real-world delivery that…\") và không mắc lỗi ngữ pháp nào."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "afraid from speaking in public",
+      "dung": "afraid of speaking in public",
+      "viSao": "Tính từ \"afraid\" luôn đi với giới từ \"of\" (hoặc \"to + V\"), không đi với \"from\"."
+    },
+    {
+      "sai": "make a speech in front of crowded people",
+      "dung": "give a speech in front of a large audience / a crowd",
+      "viSao": "\"Crowded\" dùng để mô tả địa điểm đông đúc (a crowded room), không đứng trước \"people\" để chỉ đám đông."
+    },
+    {
+      "sai": "build up a strong confidence",
+      "dung": "build lasting confidence / gain confidence",
+      "viSao": "\"Confidence\" là danh từ không đếm được nên không đi kèm mạo từ \"a\"."
+    },
+    {
+      "sai": "help them overcoming this fear",
+      "dung": "help them overcome / to overcome this fear",
+      "viSao": "Cấu trúc chuẩn là \"help + tân ngữ + (to) V nguyên mẫu\", không dùng V-ing."
+    },
+    {
+      "sai": "lack of practices",
+      "dung": "a lack of practice",
+      "viSao": "Khi mang nghĩa sự rèn luyện nói chung, \"practice\" là danh từ không đếm được và không thêm \"s\"."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "viet1-053",
+  "task": 1,
+  "dang": "map",
+  "chuDe": "urbanisation",
+  "ten": "Changes in the village of Oakbridge, 2000 and today",
+  "de": "The maps below show the village of Oakbridge in 2000 and as it is today.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Hai bản đồ dưới đây cho thấy ngôi làng Oakbridge vào năm 2000 và hiện nay.\n\nTóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "map",
+    "title": "Village of Oakbridge, 2000",
+    "note": "Số liệu tự đặt cho bài luyện (bản đồ làng hư cấu, không phải địa danh thật). Phía bắc ở trên.",
+    "map": {
+      "cols": 14,
+      "rows": 10,
+      "paths": [
+        { "x": 0, "y": 4.6, "w": 14, "h": 0.8, "label": "Main Road" }
+      ],
+      "boxes": [
+        { "x": 0.4, "y": 0.4, "w": 6.6, "h": 3.8, "label": "Farmland" },
+        { "x": 7.4, "y": 0.4, "w": 6.2, "h": 1.8, "label": "Woodland" },
+        { "x": 7.4, "y": 2.6, "w": 3.0, "h": 1.6, "label": "Cottages" },
+        { "x": 10.8, "y": 2.6, "w": 2.8, "h": 1.6, "label": "Village shop" },
+        { "x": 0.4, "y": 5.8, "w": 6.6, "h": 3.8, "label": "Farmland" },
+        { "x": 7.4, "y": 5.8, "w": 2.8, "h": 1.7, "label": "Post office" },
+        { "x": 7.4, "y": 7.9, "w": 2.8, "h": 1.7, "label": "Village green" },
+        { "x": 10.6, "y": 5.8, "w": 3.0, "h": 3.8, "label": "Orchard" }
+      ]
+    }
+  },
+  "figure2": {
+    "kind": "map",
+    "title": "Village of Oakbridge, today",
+    "note": "Số liệu tự đặt cho bài luyện (bản đồ làng hư cấu, không phải địa danh thật). Phía bắc ở trên.",
+    "map": {
+      "cols": 14,
+      "rows": 10,
+      "paths": [
+        { "x": 0, "y": 4.6, "w": 14, "h": 0.8, "label": "Main Road" },
+        { "x": 6.1, "y": 0, "w": 0.9, "h": 4.6, "label": "Oak Road" }
+      ],
+      "boxes": [
+        { "x": 0.4, "y": 0.4, "w": 5.3, "h": 3.8, "label": "Housing estate" },
+        { "x": 7.4, "y": 0.4, "w": 3.0, "h": 1.8, "label": "Woodland" },
+        { "x": 10.8, "y": 0.4, "w": 2.8, "h": 1.8, "label": "Sports field" },
+        { "x": 7.4, "y": 2.6, "w": 3.0, "h": 1.6, "label": "Cottages" },
+        { "x": 10.8, "y": 2.6, "w": 2.8, "h": 1.6, "label": "Supermarket" },
+        { "x": 0.4, "y": 5.8, "w": 3.1, "h": 3.8, "label": "Primary school" },
+        { "x": 3.9, "y": 5.8, "w": 3.1, "h": 3.8, "label": "Housing" },
+        { "x": 7.4, "y": 5.8, "w": 2.8, "h": 1.7, "label": "Medical centre" },
+        { "x": 7.4, "y": 7.9, "w": 2.8, "h": 1.7, "label": "Village green" },
+        { "x": 10.6, "y": 5.8, "w": 3.0, "h": 3.8, "label": "Apartments" }
+      ]
+    }
+  },
+  "moTaSo": "TWO MAPS of the fictional village of Oakbridge in 2000 and today (north is at the top). MAP 1 (2000): Main Road runs east-west across the centre of the village. The entire western half, both north and south of Main Road, is occupied by Farmland. In the north-east, Woodland stretches along the northern edge, with Cottages and a Village shop to its south beside Main Road. In the south-east, a Post office sits beside Main Road with a Village green directly south of it, and an Orchard fills the far south-eastern corner. MAP 2 (today): Main Road remains in the same position, and a new road, Oak Road, now branches north from Main Road between the western and eastern halves. All farmland has been developed: the north-western farmland is now a Housing estate (west of Oak Road), and the south-western farmland has been replaced by a Primary school in the far south-west and Housing immediately east of it. In the north-east, the eastern half of the Woodland has been cleared for a Sports field (leaving the western half intact), the Cottages remain unchanged, and the Village shop has been replaced by a Supermarket. In the south-east, the Post office has been replaced by a Medical centre, the Orchard has given way to Apartments, and the Village green remains unchanged.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề bằng từ khác: hai bản đồ minh họa ngôi làng Oakbridge đã được tái phát triển như thế nào từ năm 2000 đến hiện tại (tránh lặp nguyên cụm 'show the village ... as it is today')."
+    },
+    {
+      "phan": "Overview",
+      "y": "Khái quát 2 ý lớn không liệt kê chi tiết: (1) làng chuyển từ một làng nông nghiệp sang khu dân cư đông đúc hơn với tiện ích hiện đại; (2) toàn bộ đất nông nghiệp và vườn cây ăn quả đã bị xây kín, chỉ còn Main Road, dãy nhà tranh (cottages), bãi cỏ làng (village green) và một phần rừng cây được giữ lại."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Mô tả nửa phía tây (nơi biến đổi mạnh nhất): năm 2000 cả bắc và nam Main Road đều là đất nông nghiệp; hiện nay phía tây bắc thành khu nhà ở (housing estate) có đường mới Oak Road nối từ Main Road lên phía bắc, còn phía tây nam có trường tiểu học ở góc tây nam và khu nhà ở ngay sát phía đông."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Mô tả nửa phía đông (thay đổi có chọn lọc hơn): phía đông bắc mất một nửa rừng cây cho sân thể thao, cửa hàng làng thành siêu thị, dãy cottages giữ nguyên; phía đông nam bưu điện thành trung tâm y tế, vườn cây ăn quả thành chung cư, bãi cỏ làng vẫn giữ nguyên."
+    }
+  ],
+  "tuVung": [
+    { "en": "undergo a transition from ... into ...", "vi": "trải qua sự chuyển đổi từ ... sang ..." },
+    { "en": "a built-up residential settlement", "vi": "khu dân cư có mật độ xây dựng cao" },
+    { "en": "modern amenities", "vi": "các tiện ích hiện đại" },
+    { "en": "be built over", "vi": "bị xây dựng công trình đè lên (đất trống/đất nông nghiệp)" },
+    { "en": "branch north from", "vi": "rẽ nhánh về phía bắc từ (một con đường)" },
+    { "en": "give way to", "vi": "nhường chỗ cho (công trình mới)" },
+    { "en": "be cleared to make room for", "vi": "bị phát quang/dọn sạch để lấy chỗ cho" },
+    { "en": "stand on the site of", "vi": "tọa lạc trên nền cũ của" },
+    { "en": "be retained / remain intact", "vi": "được giữ lại / vẫn còn nguyên vẹn" },
+    { "en": "in the far south-west", "vi": "ở góc cực tây nam" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The two maps show the changes that happened in the village of Oakbridge between 2000 and the present day.\n\nOverall, the village has become much more developed over the period, with most of the farmland being replaced by housing and new public facilities. Only a few original features such as the cottages and village green remain unchanged.\n\nFirst of all, in 2000, the western half of Oakbridge was completely covered by farmland on both sides of Main Road. Today, this agricultural land has been removed. In the north-west, a large housing estate was built, and a new road called Oak Road now runs north from Main Road next to it. In the south-west, the farmland was replaced with a primary school on western side and more housing next to it.\n\nOn the other hand, the eastern part of the village also saw several changes. In the north-east, half of the woodland has been cut down to build a sports field, while the cottages stayed the same and the village shop turned into a supermarket. South of Main Road, the post office was changed to a medical centre, and the orchard made way to apartments. However, the village green in the south-east is still in the same place.",
+      "nhanXet": [
+        "**TA**: Có overview rõ và báo cáo đủ hầu hết hạng mục của hai bản đồ, nhưng overview nói 'most of the farmland' là chưa thật chính xác vì toàn bộ đất nông nghiệp đã biến mất, đồng thời chưa nhắc đến việc Main Road và một phần rừng cây vẫn còn. Cách khái quát 'much more developed' còn hơi chung, chưa nêu rõ sự đổi chức năng từ làng nông nghiệp sang khu dân cư.",
+        "**CC**: Chia 4 đoạn hợp lý (tây – đông), nhưng từ nối hơi máy móc và một chỗ lệch logic: dùng 'On the other hand' mở thân 2 để nói về nửa phía đông dù cả hai nửa đều thay đổi mạnh (không phải quan hệ tương phản); 'First of all' và 'However' mang dáng dấp liệt kê.",
+        "**LR**: Có vốn từ tả bản đồ cơ bản ('housing estate', 'public facilities', 'woodland'), nhưng một số động từ thiếu sắc thái học thuật hoặc không chuẩn kết hợp từ: 'agricultural land has been removed' (đất không 'bị xóa bỏ' mà nên dùng 'built over' hoặc 'converted'), 'was changed to' (nên dùng 'has been replaced by'), 'stayed the same' còn khẩu ngữ.",
+        "**GRA**: Dùng được câu ghép và thể bị động, nhưng có 3 lỗi điển hình của người Việt: (1) trộn lẫn quá khứ đơn ('was built', 'was replaced', 'stayed', 'turned into') với hiện tại hoàn thành ('has been removed', 'has been cut down') khi tả thay đổi kéo dài tới 'today' — nên thống nhất hiện tại hoàn thành bị động; (2) thiếu mạo từ xác định trong 'on western side' (sửa thành 'on the western side'); (3) sai giới từ cố định trong 'made way to apartments' (phải là 'made way for' hoặc 'gave way to').",
+        "**Muốn lên band 8.0**: Viết lại overview nêu rõ sự chuyển đổi chức năng (nông nghiệp → khu dân cư + tiện ích), thống nhất thì hiện tại hoàn thành bị động cho mọi biến đổi từ 2000 đến nay, bỏ 'On the other hand', và sửa ba lỗi ngữ pháp/giới từ nêu trên."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The two maps illustrate how Oakbridge village has been redeveloped since 2000.\n\nOverall, Oakbridge has undergone a transition from a largely agricultural village into a built-up residential settlement with modern amenities. All farmland and the orchard have been built over, leaving Main Road, the cottages, the village green and part of the woodland as the only surviving features.\n\nThe most extensive changes have occurred in the western half, previously farmland on either side of Main Road. To the north, a large housing estate occupies this land, served by a new road, Oak Road, branching north from Main Road. To the south, the former fields have given way to a primary school in the far south-west and further housing immediately to its east.\n\nRedevelopment has also reshaped the eastern half, though more selectively. In the north-east, the eastern half of the woodland has been cleared to make room for a sports field, and the village shop has been replaced by a supermarket, while the neighbouring cottages have been retained. South of Main Road, a medical centre now stands on the site of the former post office, and apartments have replaced the orchard, leaving the village green intact.",
+      "nhanXet": [
+        "**TA**: Overview sắc nét và hoàn toàn chính xác: nêu bật sự chuyển đổi vai trò cả ngôi làng (từ làng nông nghiệp thành khu dân cư có tiện ích hiện đại), khẳng định toàn bộ đất nông nghiệp và vườn cây ăn quả đã bị xây đè, đồng thời liệt kê đủ 4 yếu tố còn giữ lại. Hai đoạn thân bài phủ trọn 100% chi tiết của cả hai bản đồ, có định vị chính xác ('in the far south-west', 'immediately to its east') và không suy đoán nguyên nhân.",
+        "**CC**: Tổ chức không gian mạch lạc theo trục Tây (biến đổi toàn diện) → Đông (biến đổi có chọn lọc), trong mỗi khu đi từ bắc xuống nam. Liên kết tự nhiên bằng tham chiếu và cấu trúc câu ('this land', 'the former fields', 'immediately to its east', 'though more selectively') thay vì từ nối liệt kê.",
+        "**LR**: Từ vựng thay đổi đa dạng và chuẩn sắc thái: 'undergone a transition', 'built-up residential settlement', 'built over', 'branching north from', 'given way to', 'cleared to make room for', 'retained', 'stands on the site of', 'intact'. Không lặp động từ và không phô từ.",
+        "**GRA**: Kiểm soát chuẩn hệ thống thì (hiện tại hoàn thành bị động 'has been cleared', 'have been retained' cho thay đổi đến nay; hiện tại đơn 'occupies', 'now stands' cho hiện trạng). Cấu trúc đa dạng, gọn và tự nhiên: cụm đồng vị rút gọn ('previously farmland on either side of Main Road'), cụm phân từ quá khứ và hiện tại ('served by...', 'branching north from...', 'leaving the village green intact'), mệnh đề đối lập 'while...', hoàn toàn không mắc lỗi."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview nói 'most of the farmland' bị thay thế là thiếu chính xác so với hình (thực tế 100% đất nông nghiệp biến mất) và nhận xét 'much more developed' còn chung chung.",
+      "band8": "Overview nêu chính xác bản chất thay đổi ('a transition from a largely agricultural village into a built-up residential settlement') và chỉ đúng toàn bộ 4 yếu tố còn lại từ năm 2000."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng từ nối cơ học và chưa khớp quan hệ ý ('First of all', 'On the other hand' dù cả hai nửa đều tái phát triển mạnh, 'However' ở câu cuối).",
+      "band8": "Chuyển đoạn bằng nhận định so sánh ('The most extensive changes...' → 'Redevelopment has also reshaped the eastern half, though more selectively') và gắn kết bằng tham chiếu không gian mượt mà."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng động từ chưa tự nhiên cho địa lý/quy hoạch ('agricultural land has been removed', 'was changed to', 'stayed the same').",
+      "band8": "Chọn động từ và cụm cố định đúng ngữ cảnh quy hoạch ('built over', 'given way to', 'cleared to make room for', 'stands on the site of', 'leaving the village green intact')."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc lỗi trộn thì quá khứ đơn ('was built', 'turned into') với hiện tại hoàn thành ('has been cut down'), thiếu 'the' trong 'on western side' và sai giới từ 'made way to'.",
+      "band8": "Dùng thì nhất quán theo mốc thời gian và vận dụng mượt cụm phân từ rút gọn ('served by a new road, Oak Road, branching north from Main Road', 'leaving ... intact') mà không mắc lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The orchard made way to apartments.",
+      "dung": "The orchard made way for apartments. / The orchard gave way to apartments.",
+      "viSao": "Người Việt rất hay nhầm giới từ của hai cụm đồng nghĩa 'make way FOR' và 'give way TO'."
+    },
+    {
+      "sai": "The farmland was removed and a housing estate was built.",
+      "dung": "The farmland has been cleared / built over, and a housing estate has been built.",
+      "viSao": "Khi bản đồ thứ hai là 'today', cần dùng hiện tại hoàn thành bị động ('has been...') cho thay đổi kéo dài đến hiện tại; ngoài ra đất nông nghiệp không 'removed' mà dùng 'cleared' hoặc 'built over'."
+    },
+    {
+      "sai": "A primary school was built on the left of the map.",
+      "dung": "A primary school has been built in the south-west of the village.",
+      "viSao": "Bản đồ địa lý luôn định vị bằng bốn phương (north, south, east, west), không dùng 'on the left / at the top' theo thói quen mô tả hình tiếng Việt."
+    },
+    {
+      "sai": "The village shop was replaced to a supermarket to serve more residents.",
+      "dung": "The village shop has been replaced by a supermarket.",
+      "viSao": "Mắc hai lỗi cùng lúc: giới từ đúng là 'replaced BY/WITH' (không dùng 'to') và Task 1 không suy đoán mục đích hay nguyên nhân ngoài bản đồ ('to serve more residents')."
+    },
+    {
+      "sai": "In north-west, a housing estate occupies the land.",
+      "dung": "In the north-west, a housing estate occupies the land.",
+      "viSao": "Các cụm chỉ phương hướng đi với giới từ 'in' luôn cần mạo từ 'the' ('in the north-west', 'to the south of')."
+    }
+  ]
+}

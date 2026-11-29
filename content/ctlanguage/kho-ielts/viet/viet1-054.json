@@ -1,0 +1,308 @@
+{
+  "id": "viet1-054",
+  "task": 1,
+  "dang": "map",
+  "chuDe": "education",
+  "ten": "A university campus before and after redevelopment",
+  "de": "The maps below show the layout of a university campus in 2005 and after its redevelopment today.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Hai bản đồ dưới đây cho thấy bố cục của một khuôn viên đại học vào năm 2005 và sau khi được tái quy hoạch cho đến ngày nay.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và trình bày những đặc điểm chính, đồng thời so sánh khi phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "map",
+    "title": "University campus, 2005",
+    "note": "Số liệu tự đặt cho bài luyện (bản đồ khuôn viên hư cấu; phía bắc ở trên).",
+    "map": {
+      "cols": 14,
+      "rows": 10,
+      "paths": [
+        {
+          "x": 0,
+          "y": 4.6,
+          "w": 14,
+          "h": 0.8,
+          "label": "Campus Road (vehicle access)"
+        }
+      ],
+      "pins": [
+        {
+          "x": 0.6,
+          "y": 5.0,
+          "label": "Main Entrance"
+        }
+      ],
+      "boxes": [
+        {
+          "x": 0.4,
+          "y": 0.4,
+          "w": 3.8,
+          "h": 3.8,
+          "label": "Arts Building"
+        },
+        {
+          "x": 4.8,
+          "y": 0.4,
+          "w": 4.0,
+          "h": 1.7,
+          "label": "Library"
+        },
+        {
+          "x": 4.8,
+          "y": 2.5,
+          "w": 4.0,
+          "h": 1.7,
+          "label": "Administration"
+        },
+        {
+          "x": 9.4,
+          "y": 0.4,
+          "w": 4.2,
+          "h": 3.8,
+          "label": "Sports Field"
+        },
+        {
+          "x": 0.4,
+          "y": 5.8,
+          "w": 3.8,
+          "h": 3.6,
+          "label": "Car Park"
+        },
+        {
+          "x": 4.8,
+          "y": 5.8,
+          "w": 4.0,
+          "h": 3.6,
+          "label": "Lawn and Trees"
+        },
+        {
+          "x": 9.4,
+          "y": 5.8,
+          "w": 4.2,
+          "h": 3.6,
+          "label": "Science Block"
+        }
+      ]
+    }
+  },
+  "figure2": {
+    "kind": "map",
+    "title": "University campus, today",
+    "note": "Số liệu tự đặt cho bài luyện (bản đồ khuôn viên hư cấu; phía bắc ở trên).",
+    "map": {
+      "cols": 14,
+      "rows": 10,
+      "paths": [
+        {
+          "x": 0,
+          "y": 4.6,
+          "w": 14,
+          "h": 0.8,
+          "label": "Pedestrian Walkway"
+        }
+      ],
+      "pins": [
+        {
+          "x": 0.6,
+          "y": 5.0,
+          "label": "Main Entrance"
+        }
+      ],
+      "boxes": [
+        {
+          "x": 0.4,
+          "y": 0.4,
+          "w": 3.8,
+          "h": 3.8,
+          "label": "Arts Building"
+        },
+        {
+          "x": 4.8,
+          "y": 0.4,
+          "w": 4.0,
+          "h": 3.8,
+          "label": "Expanded Library"
+        },
+        {
+          "x": 9.4,
+          "y": 0.4,
+          "w": 4.2,
+          "h": 1.7,
+          "label": "Student Residences"
+        },
+        {
+          "x": 9.4,
+          "y": 2.5,
+          "w": 4.2,
+          "h": 1.7,
+          "label": "Indoor Sports Centre"
+        },
+        {
+          "x": 0.4,
+          "y": 5.8,
+          "w": 3.8,
+          "h": 1.7,
+          "label": "Admin & Student Hub"
+        },
+        {
+          "x": 0.4,
+          "y": 7.8,
+          "w": 3.8,
+          "h": 1.6,
+          "label": "Bus & Bike Hub"
+        },
+        {
+          "x": 4.8,
+          "y": 5.8,
+          "w": 4.0,
+          "h": 1.7,
+          "label": "Lecture Theatre"
+        },
+        {
+          "x": 4.8,
+          "y": 7.8,
+          "w": 4.0,
+          "h": 1.6,
+          "label": "Garden Courtyard"
+        },
+        {
+          "x": 9.4,
+          "y": 5.8,
+          "w": 4.2,
+          "h": 3.6,
+          "label": "Science Block"
+        }
+      ]
+    }
+  },
+  "moTaSo": "TWO MAPS of a fictional university campus in 2005 and today (north is at the top). A central east-west route runs across the middle from the Main Entrance at the western end. MAP 1 (2005): Campus Road (vehicle access) runs east-west. North of the road, from west to east: Arts Building (north-west); Library (north-centre) with Administration directly south of it; Sports Field occupying the north-east. South of the road, from west to east: Car Park (south-west); Lawn and Trees (south-centre); Science Block (south-east). MAP 2 (today): Campus Road has been converted into a Pedestrian Walkway, while the Main Entrance stays at the western end. North of the walkway: Arts Building is unchanged; the Library has expanded southward over the former Administration site to roughly double in size (Expanded Library); the Sports Field has been built over and replaced by Student Residences (north) and an Indoor Sports Centre (immediately south of the residences). South of the walkway: the Car Park has been replaced by an Admin & Student Hub (northern half) and a Bus & Bike Hub (southern half); the Lawn and Trees have been halved, with a Lecture Theatre built on the northern half and a smaller Garden Courtyard remaining in the south; the Science Block in the south-east remains unchanged. Main features: shift from a car-accessible campus with large open green areas to a denser, pedestrian-friendly campus with housing, teaching, student services and public transport; only the Arts Building, Science Block and Main Entrance position are unaltered.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề: hai bản đồ so sánh bố cục của một khuôn viên đại học vào năm 2005 với diện mạo sau tái quy hoạch ở thời điểm hiện tại."
+    },
+    {
+      "phan": "Overview",
+      "y": "Tóm tắt hai nét lớn nhất: (1) khuôn viên chuyển từ mô hình cho ô tô đi vào, nhiều mảng xanh mở sang khuôn viên dày đặc công trình hơn, ưu tiên người đi bộ, nhà ở sinh viên và giao thông công cộng; (2) chỉ còn Arts Building, Science Block và vị trí cổng chính giữ nguyên."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Tuyến đường trục và khu vực phía bắc (tây → đông): Campus Road trở thành Pedestrian Walkway; Arts Building không đổi; Library mở rộng gấp đôi về phía nam trên nền khu Administration cũ; Sports Field ở phía đông bắc nhường chỗ cho Student Residences và Indoor Sports Centre."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Khu vực phía nam lối đi bộ (tây → đông): Car Park phía tây nam được thay bằng Admin & Student Hub cùng Bus & Bike Hub; bãi cỏ và cây (Lawn and Trees) bị chia đôi thành Lecture Theatre ở phía bắc và Garden Courtyard nhỏ hơn ở phía nam; Science Block phía đông nam giữ nguyên."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "redeveloped design / layout",
+      "vi": "bố cục sau khi tái quy hoạch"
+    },
+    {
+      "en": "pedestrianise",
+      "vi": "chuyển thành khu / đường dành riêng cho người đi bộ"
+    },
+    {
+      "en": "remain unaltered / untouched",
+      "vi": "giữ nguyên không thay đổi"
+    },
+    {
+      "en": "expand southward onto the site of",
+      "vi": "mở rộng về phía nam trên nền đất của"
+    },
+    {
+      "en": "be built over to accommodate",
+      "vi": "được xây công trình lên trên để bố trí"
+    },
+    {
+      "en": "make way for",
+      "vi": "nhường chỗ cho"
+    },
+    {
+      "en": "give way to",
+      "vi": "bị thay thế bởi / nhường chỗ cho"
+    },
+    {
+      "en": "sustainable transit",
+      "vi": "giao thông bền vững (xe buýt, xe đạp)"
+    },
+    {
+      "en": "adjacent to",
+      "vi": "liền kề với"
+    },
+    {
+      "en": "more compact",
+      "vi": "gọn hơn / nhỏ hơn"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The two maps compare the layout of a university campus in 2005 with how it looks today following redevelopment.\n\nOverall, the campus has become much more built-up, with more academic and student facilities replacing green spaces and parking. In addition, cars are no longer allowed inside, while the Arts Building and the Science Block remain unchanged.\n\nLooking at the northern half of the campus, the Arts Building in the north-west has stayed the same. Next to it, the old Administration block has been removed so that the Library is expanded southward to double its size. Furthermore, the Sports Field in the north-east has been demolished and replaced by Student Residences in the north and an Indoor Sports Centre below them.\n\nTurning to the middle and southern parts, Campus Road has been converted into a pedestrian walkway, though the Main Entrance remains at the western end. In the south-west, the Car Park has given way for an Admin & Student Hub and a Bus & Bike Hub. Finally, a new Lecture Theatre has been built on northern half of the former Lawn and Trees, leaving a smaller Garden Courtyard in the south, while the Science Block in the south-east is untouched.",
+      "nhanXet": [
+        "**TA** Báo cáo đầy đủ tất cả hạng mục trên hai bản đồ và nêu được bức tranh tổng thể ở overview (xây dựng dày hơn, cấm ô tô, hai khối nhà giữ nguyên). Tuy nhiên cách gom ý trong overview vẫn hơi rời giữa câu đầu và câu \"In addition\".",
+        "**CC** Phân khu Bắc – Nam rõ ràng giúp người đọc theo dõi được không gian, nhưng còn dùng các từ nối đầu câu mang tính liệt kê (\"In addition\", \"Furthermore\", \"Finally\") thay vì nối bằng quan hệ không gian liên tục.",
+        "**LR** Có nhiều cụm đúng chủ đề (\"more built-up\", \"converted into\", \"untouched\"), nhưng có hai chỗ dùng từ chưa thật chuẩn: dùng \"demolished\" cho \"Sports Field\" (sân cỏ mở không 'phá dỡ' như toà nhà — nên dùng \"cleared\" hoặc \"built over\"), và dùng \"below them\" theo góc nhìn trang giấy thay vì phương hướng địa lý (\"immediately south of them\").",
+        "**GRA** Dùng tốt hiện tại hoàn thành bị động ở phần lớn câu, nhưng mắc ba lỗi nhỏ: (1) \"so that the Library is expanded\" lệch sang hiện tại đơn trong mạch hiện tại hoàn thành → sửa \"has been expanded\"; (2) \"given way for\" sai giới từ cố định → sửa \"given way to\" hoặc \"made way for\"; (3) \"built on northern half\" thiếu mạo từ xác định → sửa \"built on the northern half\".",
+        "**Muốn lên band 8.0** Gộp xu hướng chức năng vào một câu overview chặt chẽ, thay vị trí trên trang (\"below\") bằng phương hướng (\"south of\"), chọn đúng động từ cho đất trống (\"built over\"), và kiểm tra kỹ giới từ đi kèm động từ thay đổi."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The two maps compare the layout of a university campus in 2005 with its redeveloped design today.\n\nOverall, the campus has been transformed from a car-accessible site with generous open space into a denser, pedestrian-friendly environment offering residential, teaching, and public-transport facilities. Only the Arts Building in the north-west and the Science Block in the south-east remain unaltered, along with the position of the main entrance.\n\nThe central artery, formerly Campus Road, has been pedestrianised, dividing the grounds cleanly into northern and southern zones. North of this walkway, the Library has roughly doubled in size by expanding southward onto the site once occupied by the Administration block. Further east, the entire Sports Field has been built over to accommodate Student Residences to the north and an Indoor Sports Centre immediately south of them.\n\nSouth of the walkway, redevelopment has prioritised student services and sustainable transit. The former Car Park in the south-west has made way for an Admin & Student Hub alongside a Bus & Bike Hub. Adjacent to these, the Lawn and Trees have been halved: a Lecture Theatre now occupies the northern portion, leaving a more compact Garden Courtyard to the south, directly west of the unchanged Science Block.",
+      "nhanXet": [
+        "**TA** Đáp ứng trọn vẹn mọi khía cạnh: overview khái quát sắc nét bước chuyển đổi vai trò của khuôn viên (từ nơi cho ô tô đi vào, nhiều đất mở sang không gian dày đặc, thân thiện với người đi bộ) đồng thời nêu chính xác ba yếu tố giữ nguyên. Hai thân bài phủ kín mọi công trình cũ và mới mà không rơi vào liệt kê máy móc.",
+        "**CC** Bố cục không gian rất dễ hình dung: lấy tuyến đường trục ở giữa làm mốc chia khuôn viên thành khu Bắc và khu Nam, rồi đi tuần tự từ tây sang đông. Các cụm định vị đầu câu (\"North of this walkway\", \"Further east\", \"South of the walkway\", \"Adjacent to these\") thay hoàn toàn cho từ nối liệt kê.",
+        "**LR** Vốn từ miêu tả quy hoạch đô thị và thay đổi không gian chính xác, tự nhiên: \"car-accessible site\", \"generous open space\", \"central artery\", \"pedestrianised\", \"built over to accommodate\", \"made way for\", \"sustainable transit\", \"more compact\". Mỗi động từ thay đổi khớp đúng bản chất đối tượng (đường được \"pedestrianised\", sân cỏ được \"built over\", bãi cỏ được \"halved\").",
+        "**GRA** Kết hợp nhuần nhuyễn hiện tại hoàn thành bị động, hiện tại đơn cho trạng thái hiện tại, cụm phân từ rút gọn (\"offering...\", \"dividing...\", \"once occupied by...\", \"leaving...\"), và mệnh đề giải thích sau dấu hai chấm để nén thông tin gọn mà vẫn tự nhiên. Không mắc lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview nêu thay đổi theo hai ý tách rời (\"more built-up\" và \"cars are no longer allowed\"), chưa khái quát rõ tính chất quy hoạch tổng thể.",
+      "band8": "Overview gói trọn bản chất chuyển đổi chức năng trong một câu cô đọng (\"from a car-accessible site with generous open space into a denser, pedestrian-friendly environment\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Còn dùng các từ nối liệt kê (\"In addition\", \"Furthermore\", \"Finally\") để ghép các hạng mục rời rạc.",
+      "band8": "Liên kết bằng trục không gian rõ ràng (\"The central artery... dividing the grounds\", \"North of this walkway\", \"Further east\", \"Adjacent to these\"), không cần từ nối máy móc."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng sai kết hợp từ \"Sports Field ... has been demolished\" và dùng từ chỉ vị trí trên trang \"below them\" thay cho phương hướng.",
+      "band8": "Dùng đúng sắc thái từng loại thay đổi (\"built over to accommodate\", \"pedestrianised\", \"have been halved\") và định vị chuẩn la bàn (\"immediately south of them\", \"directly west of\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn ba lỗi nhỏ: lệch thì \"is expanded\", sai giới từ \"given way for\", và thiếu mạo từ \"on northern half\".",
+      "band8": "Kiểm soát hoàn toàn thì hiện tại hoàn thành bị động, giới từ cố định (\"made way for\"), mạo từ và cụm phân từ rút gọn mà không có lỗi nào."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The Car Park has given way for a Student Hub.",
+      "dung": "The Car Park has given way to (hoặc made way for) a Student Hub.",
+      "viSao": "Hai cụm đồng nghĩa nhưng khác giới từ: 'give way TO' và 'make way FOR'. Rất nhiều thí sinh Việt trộn nhầm thành 'give way for'."
+    },
+    {
+      "sai": "The Sports Field has been demolished to build Student Residences.",
+      "dung": "The Sports Field has been built over (hoặc cleared/replaced) to accommodate Student Residences.",
+      "viSao": "'Demolish' chỉ dùng cho công trình có kết cấu xây dựng (nhà, kho, bức tường); không dùng cho bãi cỏ, cánh đồng hay sân thể thao ngoài trời."
+    },
+    {
+      "sai": "The Indoor Sports Centre is located below the Student Residences.",
+      "dung": "The Indoor Sports Centre is located immediately south of the Student Residences.",
+      "viSao": "Khi mô tả bản đồ có hướng bắc ở trên, cần dùng phương hướng địa lý (north/south/east/west) thay vì vị trí trên trang giấy (above/below/on the left/on the right)."
+    },
+    {
+      "sai": "Since 2005, Campus Road was converted into a pedestrian walkway.",
+      "dung": "Since 2005, Campus Road has been converted into a pedestrian walkway.",
+      "viSao": "Khi bản đồ thứ hai là mốc hiện tại ('today'), những thay đổi kéo dài từ quá khứ tới nay phải dùng thì hiện tại hoàn thành bị động thay vì quá khứ đơn."
+    },
+    {
+      "sai": "A Lecture Theatre has been built on northern half of the lawn.",
+      "dung": "A Lecture Theatre has been built on the northern half of the lawn.",
+      "viSao": "Các danh từ chỉ phương hướng hoặc phần xác định của khu vực (the north-east, the northern half, the western end) luôn cần mạo từ 'the'."
+    }
+  ]
+}

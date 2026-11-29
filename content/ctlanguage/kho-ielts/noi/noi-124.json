@@ -1,0 +1,219 @@
+{
+  "id": "noi-124",
+  "nhom": "truyen-thong",
+  "ten": "A film that made you laugh unexpectedly",
+  "tenVi": "Một bộ phim khiến bạn cười nhiều hơn mong đợi",
+  "moTa": "Part 1: films & cinema · humour & laughter · Part 2: a film that made you laugh more than you expected · Part 3: comedy across cultures and humour in modern media",
+  "part1": [
+    {
+      "chuDe": "Films and cinema",
+      "cau": [
+        "Do you prefer watching films at the cinema or at home?",
+        "What kind of films do you usually avoid watching?",
+        "Have your tastes in films changed much since you were a teenager?"
+      ]
+    },
+    {
+      "chuDe": "Humour and laughter",
+      "cau": [
+        "What kinds of things usually make you laugh in everyday life?",
+        "Do you think you are good at telling jokes?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a film that made you laugh more than you expected.\n\nYou should say:\n• what the film was about\n• when and where you watched it\n• who you watched it with\n\nand explain why it amused you so much.",
+    "goiY": [
+      "Chọn MỘT bộ phim có bối cảnh gần gũi (hài tình huống đời thường, hài công sở hoặc phim độc lập) để dễ tả chi tiết hơn là cố tóm tắt phim siêu anh hùng nhiều tuyến nhân vật. Ghi 4 từ khoá: PLOT · WHEN/WHERE · WHO · WHY FUNNY.",
+      "Tạo độ tương phản cho chữ \"more than you expected\": nêu ngắn gọn vì sao ban đầu bạn không kỳ vọng (áp-phích sơ sài, đi xem cho có lệ, vừa mệt sau tuần làm việc) rồi mới bật sang cảm giác bị cuốn vào tiếng cười.",
+      "Đừng chỉ nói \"it was very funny\" — hãy kể LẠI MỘT cảnh ngắn làm ví dụ cụ thể (người nói gì, chuyện gì xảy ra xung quanh) và nêu kiểu hài (hài mặt lạnh deadpan, hài tình huống, lời thoại tự nhiên).",
+      "Phối hợp thì tự nhiên: quá khứ đơn kể buổi đi xem; quá khứ hoàn thành cho kỳ vọng trước đó (\"I'd half expected…\"); hiện tại đơn khi thuật lại nội dung phim (\"There's a scene where…\").",
+      "Dùng một vài cụm đúng chủ đề phim hài như \"deadpan humour\", \"running gag\", \"caught me off guard\", \"lose it\" (cười vỡ oà). Khép bài bằng cảm giác lúc bước ra khỏi rạp hoặc một nhận xét ngắn về sức mạnh của lối kể chuyện mộc mạc."
+    ],
+    "cauChot": [
+      "Would you watch that film again, or do you think comedies only work once?",
+      "Do your friends usually share your sense of humour?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Comedy and culture",
+      "cau": [
+        "What types of comedy tend to be most popular with audiences in your country?",
+        "Why do some jokes fail to translate well from one language or culture to another?",
+        "To what extent does a good comedy need to reflect real social problems?"
+      ]
+    },
+    {
+      "chuDe": "Humour in modern media",
+      "cau": [
+        "What would happen if filmmakers stopped taking risks with satire out of fear of offending audiences?",
+        "Do you think short online comedy clips will eventually replace full-length comedy films in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a film that made you laugh more than you expected.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a Vietnamese indie comedy called Night Shift at Alley Four, which I watched a few months ago. It's a low-budget film about three university students who work overnight at small convenience store in Ho Chi Minh City. Nothing dramatic happens in the plot, actually — the whole story takes place during one rainy night when the store's fridge — sorry, the ice-cream freezer — breaks down, a stray cat refuses to leave the counter, and then a bunch of unusual midnight customers keep walking in.\n\nI watched it on a Friday evening back in October, right after my team finished a really heavy week at work. I didn't feel like going out, so I just stayed in my rented room and streamed it on my laptop. Actually, I watched it with two close friends from university, Minh and Tuan, who had dropped by with some fried chicken. I mean, none of us had high expectations because the poster looked a bit amateur, and then we only clicked on it since we couldn't agree on anything else.\n\nWhat made it so funny for me was how ordinary everything felt. Instead of using loud jokes or silly faces, the actors stayed completely serious even when the situation got ridiculous. For instance, there's a scene where a polite old man tries to return a half-eaten ice cream, and then the clerk argues with him about store policy while rainwater is flooding the floor. Also, the dialogue sounded just like how young people talk in real life, with a lot of funny detail about working late. It really helped me release heavy stress, and honestly it was one of the funniest movie I've seen this year, making a much better impression for me than most big-budget comedies.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự thẻ và giữ được mạch kể dài gần 2 phút. Tuy nhiên, còn lặp từ nối quen tay (\"actually\" 2 lần, \"and then\" 3 lần, \"really\" 2 lần) và có một chỗ tự sửa nhẹ (\"the store's fridge — sorry, the ice-cream freezer\") cùng đệm ngập ngừng \"I mean\" để sắp xếp ý — đúng dáng dấp band 7.",
+        "**LR**: vốn từ đủ linh hoạt cho chủ đề phim ảnh (\"low-budget\", \"stray cat\", \"streamed it\", \"amateur\", \"store policy\"), nhưng còn hai cụm chưa chuẩn collocation: \"release heavy stress\" (tự nhiên hơn là \"relieve stress\" hoặc \"unwind after a stressful week\") và \"making a much better impression for me\" (giới từ chuẩn là \"make an impression ON someone\").",
+        "**GRA**: dùng được mệnh đề quan hệ, hiện tại đơn để tóm tắt phim, quá khứ hoàn thành (\"had dropped by\"), câu chẻ đơn giản (\"What made it so funny for me was…\"). Còn 3 lỗi ngữ pháp nhỏ kiểu người Việt: thiếu mạo từ ở \"at small convenience store\" (phải là \"at a small convenience store\"), thiếu số nhiều ở \"a lot of funny detail\" (\"funny details\") và \"one of the funniest movie\" (\"one of the funniest movies\").",
+        "**P**: cần chú ý âm cuối /s/ và /z/ ở \"breaks\", \"refuses\", \"argues\" để không bị nuốt khi kể nhanh; trọng âm của \"convenience\" /kənˈviːniəns/ rơi vào âm hai, \"ridiculous\" /rɪˈdɪkjələs/ âm hai, \"policy\" /ˈpɒləsi/ âm đầu; ngắt nhịp gọn quanh phần tự sửa \"— sorry, the ice-cream freezer —\" để không làm đứt dòng câu.",
+        "**Muốn lên band 8.0**: bỏ thói quen lặp \"and then / actually\", sửa 3 lỗi mạo từ – số nhiều, thay \"loud jokes or silly faces\" bằng từ chính xác hơn (\"loud slapstick\", \"deadpan humour\") và khép bài bằng một cấu trúc phức chắc tay như đảo ngữ điều kiện."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a film that made you laugh more than you expected.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about a low-budget Vietnamese indie comedy called Night Shift at Alley Four, which caught me completely off guard a few months back. The premise couldn't be simpler: three exhausted part-time clerks have to survive a single monsoon night in a cramped convenience store after the main freezer packs up, a stubborn ginger cat claims the cash register, and a steady stream of eccentric midnight regulars wanders in.\n\nI ended up seeing it on a rain-soaked Friday evening last October at a tiny independent screening room in District 3. My older sister had booked two tickets on a whim and practically dragged me away from my laptop after a brutal week of fixing software bugs. To be honest, I went along purely to be polite — the promotional poster looked painfully amateur, and I'd half expected to spend ninety minutes checking my watch.\n\nWhat completely won me over, though, was the film's bone-dry, deadpan humour. Rather than leaning on loud slapstick or exaggerated reactions, the director let the absurdity build quietly out of everyday urban annoyances. There's a brilliant running gag where a painfully polite retiree tries to exchange a melted tub of ice cream, while two clerks debate company policy in hushed tones as ankle-deep rainwater creeps across the tiles. Every time the scene seemed ready to settle down, another tiny disaster escalated it.\n\nWatching it in a packed room made it funnier still — laughter is infectious when forty strangers lose it at the exact same throwaway line. Had I judged the film solely by its trailer, I'd have skipped it without a second thought. Instead, I walked out with aching ribs and a fresh appreciation for how sharp unpretentious storytelling can be.",
+      "phanTich": [
+        "**FC**: triển khai mạch lạc, đúng 4 ý theo diễn biến tự nhiên từ giới thiệu ngắn gọn → hoàn cảnh đi xem miễn cưỡng → lý do thấy buồn cười kèm một cảnh minh hoạ giàu chi tiết → trải nghiệm tập thể trong rạp và câu kết đúc kết. Chuyển ý mượt bằng dấu mốc nội dung (\"The premise couldn't be simpler\", \"I ended up seeing it…\", \"What completely won me over, though…\", \"Instead…\"), không lặp từ nối máy móc.",
+        "**LR**: dùng từ linh hoạt, chính xác và có màu sắc văn nói tự nhiên: \"caught me completely off guard\" (thành ngữ dùng đúng một lần, rất khéo), \"packs up\" (hỏng), \"on a whim\", \"deadpan humour\", \"loud slapstick\", \"running gag\", \"throwaway line\", \"lose it\" (cười vỡ oà), \"aching ribs\", \"unpretentious storytelling\". Không phô từ học thuật gượng gạo.",
+        "**GRA**: đa dạng cấu trúc phức và không lỗi: so sánh nhấn \"The premise couldn't be simpler\"; quá khứ hoàn thành \"had booked\", \"I'd half expected\"; câu chẻ \"What completely won me over, though, was…\"; cụm phân từ \"Rather than leaning on…\", \"Watching it in a packed room…\"; đảo ngữ điều kiện loại 3 \"Had I judged the film solely by its trailer, I'd have skipped it…\".",
+        "**P**: trọng âm cần chắc ở \"eccentric\" /ɪkˈsentrɪk/ âm hai, \"promotional\" /prəˈməʊʃənl/ âm hai, \"absurdity\" /əbˈsɜːdəti/ âm hai, \"infectious\" /ɪnˈfekʃəs/ âm hai, \"unpretentious\" /ˌʌnprɪˈtenʃəs/ âm ba; đọc rõ đuôi -ed: \"cramped\" /t/, \"dragged\" /d/, \"escalated\" /ɪd/; nối âm tự nhiên \"caught‿me\", \"went‿along\", \"walked‿out\"; nhấn tương phản \"painfully AMateur\" và hạ giọng ấm ở câu khép \"unpretentious storytelling can be\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Have your tastes in films changed much since you were a teenager?",
+      "band": "Band 8.0",
+      "s": "Quite a bit, actually. When I was sixteen, I was all about big action blockbusters — the louder the explosions, the better. Nowadays, though, I find myself gravitating towards slower, character-driven films and dry comedies. I think once you start working full-time, your attention span shifts: you still want to switch off, of course, but you're far pickier about whether the writing actually treats you like an adult.",
+      "phanTich": [
+        "**FC**: trả lời trực tiếp ngay từ cụm đầu (\"Quite a bit, actually\"), đối chiếu rõ hai giai đoạn (năm 16 tuổi ↔ hiện tại) rồi giải thích nguyên nhân ngắn gọn. Độ dài ~68 từ, vừa đẹp cho Part 1 khoảng 25–30 giây.",
+        "**LR**: cụm văn nói tự nhiên, chính xác: \"all about\", \"action blockbusters\", \"gravitating towards\", \"character-driven films\", \"dry comedies\", \"switch off\" (thư giãn đầu óc), \"far pickier about\".",
+        "**GRA**: so sánh kép rút gọn \"the louder the explosions, the better\"; cấu trúc \"find myself + V-ing\"; mệnh đề thời gian với \"once\" và \"whether\" làm tân ngữ giới từ \"about\".",
+        "**P**: nhấn tương phản \"When I was sixTEEN… NOWadays, though…\"; trọng âm \"blockbusters\" /ˈblɒkbʌstəz/ âm đầu, \"gravitating\" /ˈɡrævɪteɪtɪŋ/ âm đầu; nối âm \"find‿myself\", \"switch‿off\", \"treats‿you\" (/tʃuː/)."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some jokes fail to translate well from one language or culture to another?",
+      "band": "Band 8.0",
+      "s": "I think it comes down to two things: wordplay and shared context. On the language side, a lot of humour depends on puns, double meanings, or a very specific rhythm — and the moment you translate a pun literally, the timing evaporates. Even when the words themselves are simple, though, jokes usually lean on unspoken cultural references: local stereotypes, old television ads, or attitudes towards authority that insiders recognise in half a second. If you have to stop and explain the background in a footnote, the joke's already dead. That's why physical comedy travels so easily around the world, whereas witty dialogue often loses half its spark across borders.",
+      "phanTich": [
+        "**FC**: tách rõ hai nguyên nhân (ngôn ngữ: chơi chữ, nhịp điệu ↔ ngữ cảnh văn hoá ngầm), triển khai cơ chế vì sao trò đùa hỏng khi phải giải thích, rồi khép bằng phép đối chiếu thuyết phục giữa hài hình thể và hài thoại.",
+        "**LR**: từ vựng chính xác, sắc nét: \"comes down to\", \"shared context\", \"wordplay\", \"double meanings\", \"the timing evaporates\", \"unspoken cultural references\", \"in half a second\", \"loses half its spark across borders\".",
+        "**GRA**: kết hợp trơn tru câu phức nhân quả \"the moment you translate…\", nhượng bộ \"Even when… though\", mệnh đề quan hệ xác định \"that insiders recognise\", điều kiện loại 1 \"If you have to stop…\", và đối lập \"whereas\".",
+        "**P**: trọng âm \"literally\" /ˈlɪtərəli/ âm đầu, \"evaporates\" /ɪˈvæpəreɪts/ âm hai, \"stereotypes\" /ˈsteriətaɪps/ âm đầu, \"authority\" /ɔːˈθɒrəti/ âm hai; ngắt nhịp có chủ ý trước \"the joke's already dead\" và nhấn cặp đối \"PHYSiCal comedy\" ↔ \"WITty dialogue\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if filmmakers stopped taking risks with satire out of fear of offending audiences?",
+      "band": "Band 8.0",
+      "s": "In the short term, I suppose studios might avoid a few loud arguments online, which is probably why some producers play it so safe nowadays. Over time, though, comedy would become noticeably blander and far less memorable. Good satire isn't just about making people chuckle; it holds up a mirror to habits and institutions we'd rather not question directly. If writers constantly censored themselves to keep every single viewer comfortable, films would end up feeling like inoffensive corporate commercials. Admittedly, there's a fine line between punching up at genuine hypocrisy and simply being cruel, so I'm not saying anything goes. Still, a culture that stops laughing at itself usually loses a very healthy safety valve.",
+      "phanTich": [
+        "**FC**: xử lý câu hỏi giả định bằng cách tách ngắn hạn ↔ dài hạn, phân tích vai trò xã hội của châm biếm, rồi nhượng bộ hợp lý (\"Admittedly, there's a fine line…\") trước khi đưa kết luận cô đọng. Mạch lập luận cân bằng, chín chắn.",
+        "**LR**: dùng từ linh hoạt và đúng sắc thái: \"play it so safe\", \"noticeably blander\", \"holds up a mirror to\", \"corporate commercials\", \"a fine line between\", \"punching up at genuine hypocrisy\", \"anything goes\", \"a healthy safety valve\".",
+        "**GRA**: điều kiện loại 2 tự nhiên (\"would become\", \"If writers constantly censored themselves… films would end up feeling…\"), mệnh đề quan hệ nối tiếp \"which is probably why…\", rút gọn \"we'd rather not question\", và tương phản bằng \"Admittedly… Still…\".",
+        "**P**: trọng âm \"satire\" /ˈsætaɪə/ âm đầu, \"institutions\" /ˌɪnstɪˈtjuːʃnz/ âm ba, \"corporate\" /ˈkɔːpərət/ âm đầu (2–3 âm tiết gọn, không đọc tách bốn âm), \"hypocrisy\" /hɪˈpɒkrəsi/ âm hai; nhấn nhẹ \"NOT just about making people chuckle\" và hạ giọng chắc ở \"a very healthy safety valve\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Kể đủ 4 ý nhưng lặp từ nối quen tay (\"and then\" 3 lần, \"actually\" 2 lần) và có chỗ ngập ngừng tự sửa (\"the store's fridge — sorry, the ice-cream freezer\", \"I mean, none of us…\").",
+      "band8": "Chuyển cảnh bằng dấu mốc nội dung tự nhiên (\"The premise couldn't be simpler\", \"What completely won me over, though…\", \"Instead…\"), triển khai có cao trào và không ngập ngừng tìm từ."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng từ phổ thông lặp lại (\"really heavy week\", \"silly faces\") và mắc hai lỗi kết hợp từ chưa chuẩn (\"release heavy stress\", \"making a much better impression for me\").",
+      "band8": "Chọn từ chính xác, đúng sắc thái phim hài (\"deadpan humour\", \"loud slapstick\", \"running gag\", \"throwaway line\", \"unpretentious storytelling\") và dùng thành ngữ \"caught me completely off guard\" rất tự nhiên."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Câu nhìn chung rõ nghĩa nhưng còn 3 lỗi ngữ pháp nhỏ (\"at small convenience store\", \"a lot of funny detail\", \"one of the funniest movie\") và cấu trúc ít biến hoá hơn.",
+      "band8": "Đa dạng cấu trúc phức không lỗi: câu chẻ (\"What completely won me over…\"), phân từ (\"Rather than leaning on…\", \"Watching it in a packed room…\") và đảo ngữ điều kiện loại 3 (\"Had I judged the film solely by its trailer, I'd have skipped it…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Nhịp nói đều nhưng dễ bị đứt mạch quanh phần tự sửa và dễ nuốt âm cuối /s/ /z/ ở các động từ kể chuyện thì hiện tại (\"breaks\", \"refuses\", \"argues\").",
+      "band8": "Có chủ ý nhấn tương phản (\"painfully AMateur\", \"forty strangers lose it\"), nối âm mượt (\"went‿along\", \"walked‿out\") và kiểm soát trọng âm tốt ở từ đa âm tiết như \"eccentric\", \"absurdity\", \"unpretentious\"."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "catch someone off guard",
+      "vi": "khiến ai đó bất ngờ hoàn toàn",
+      "viDu": "The quiet indie comedy caught me completely off guard and had the whole room laughing."
+    },
+    {
+      "en": "deadpan humour",
+      "vi": "kiểu hài mặt lạnh, nói chuyện cực kỳ nghiêm túc giữa tình huống trớ trêu",
+      "viDu": "I prefer deadpan humour to exaggerated facial expressions because it feels much sharper."
+    },
+    {
+      "en": "running gag",
+      "vi": "chi tiết gây cười lặp đi lặp lại xuyên suốt bộ phim",
+      "viDu": "The broken freezer turned into a brilliant running gag that got funnier each time it appeared."
+    },
+    {
+      "en": "slapstick comedy",
+      "vi": "hài hình thể (té ngã, hành động cường điệu)",
+      "viDu": "Slapstick comedy travels well across borders since it does not rely heavily on wordplay."
+    },
+    {
+      "en": "on a whim",
+      "vi": "ngẫu hứng, chợt nảy ra ý định",
+      "viDu": "My sister booked two tickets to a late-night screening on a whim after dinner."
+    },
+    {
+      "en": "win someone over",
+      "vi": "chinh phục được ai đó (sau khi họ ban đầu còn nghi ngờ)",
+      "viDu": "I was sceptical during the opening credits, but the sharp dialogue quickly won me over."
+    },
+    {
+      "en": "throwaway line",
+      "vi": "câu thoại buông lửng tưởng chừng vô tình nhưng lại rất duyên",
+      "viDu": "The biggest laugh of the evening actually came from a quiet throwaway line near the end."
+    },
+    {
+      "en": "gravitate towards",
+      "vi": "có xu hướng nghiêng về, bị hút về phía",
+      "viDu": "As I have got older, I tend to gravitate towards character-driven films rather than loud blockbusters."
+    },
+    {
+      "en": "hold up a mirror to",
+      "vi": "phản chiếu chân thực (một vấn đề hay thói quen xã hội)",
+      "viDu": "Good satire holds up a mirror to everyday absurdities that people usually ignore."
+    },
+    {
+      "en": "play it safe",
+      "vi": "chọn cách an toàn, tránh rủi ro",
+      "viDu": "Major film studios often play it safe with predictable sequels instead of backing original scripts."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The film made me laugh very much and release heavy stress.",
+      "dung": "The film had me laughing non-stop and really helped me unwind.",
+      "viSao": "Không dùng \"very much\" ở cuối câu khẳng định kiểu dịch từng chữ từ \"rất nhiều\", và tiếng Anh không kết hợp \"release heavy stress\" (dùng \"relieve stress\" hoặc \"unwind\")."
+    },
+    {
+      "sai": "It is one of the funniest movie I have ever saw.",
+      "dung": "It is one of the funniest films I have ever seen.",
+      "viSao": "Sau \"one of the + tính từ so sánh nhất\" danh từ phải ở số nhiều (films/movies), và hiện tại hoàn thành dùng phân từ hai \"seen\", không dùng quá khứ đơn \"saw\"."
+    },
+    {
+      "sai": "The comedy made a good impression for me.",
+      "dung": "The comedy made a lasting impression on me.",
+      "viSao": "Người Việt hay dịch \"tạo ấn tượng cho tôi\" thành \"for me\", nhưng cụm chuẩn là \"make an impression ON someone\"."
+    },
+    {
+      "sai": "I watched it in my laptop with my friends.",
+      "dung": "I watched it on my laptop with a couple of friends.",
+      "viSao": "Thiết bị màn hình (phone, laptop, TV) dùng giới từ \"on\", không dùng \"in\"."
+    },
+    {
+      "sai": "Phát âm \"comedy\" thành /kəˈmedi/ (nhấn âm hai) hoặc \"satire\" thành /səˈtaɪə/.",
+      "dung": "\"comedy\" /ˈkɒmədi/ (nhấn âm đầu) và \"satire\" /ˈsætaɪə/ (nhấn âm đầu).",
+      "viSao": "Đặt sai trọng âm ở từ chủ đề cốt lõi khiến người nghe phải khựng lại dù ngữ pháp đúng."
+    }
+  ]
+}

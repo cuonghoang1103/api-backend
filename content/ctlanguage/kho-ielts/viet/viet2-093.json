@@ -1,0 +1,113 @@
+{
+  "id": "viet2-093",
+  "task": 2,
+  "dang": "problem-solution",
+  "chuDe": "cities",
+  "ten": "Causes of and solutions to urban noise pollution",
+  "de": "In many large cities, noise pollution has become a serious everyday problem for residents.\n\nWhat are the main causes of this problem? What measures could be taken to reduce it?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Tại nhiều thành phố lớn, ô nhiễm tiếng ồn đã trở thành một vấn đề nghiêm trọng hằng ngày đối với cư dân.\n\nNhững nguyên nhân chính của vấn đề này là gì? Những biện pháp nào có thể được thực hiện để giảm thiểu nó?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Đặt vấn đề rằng ô nhiễm tiếng ồn ít được nhắc bằng ô nhiễm không khí nhưng âm thầm bào mòn giấc ngủ và sức khỏe tim mạch; nêu định hướng rõ: nguyên nhân cốt lõi đến từ giao thông cơ giới dày đặc và quy hoạch xây dựng thiếu vùng đệm, nên cần kết hợp hạ tầng giao thông êm hơn với quy định âm học chặt chẽ."
+    },
+    {
+      "phan": "Body 1 (Nguyên nhân chính)",
+      "y": "Phân tích hai nguồn ồn lớn nhất: (1) giao thông đường bộ (động cơ đốt trong, ma sát lốp, xe tải giao hàng rạng sáng, thói quen bấm còi dọc trục đường hẹp có tường bê tông dội âm); (2) xây dựng và quy hoạch hỗn hợp (đóng cọc, sửa đường ban đêm, cục nóng điều hòa công nghiệp, tụ điểm giải trí sát khu dân cư khiến cơ thể không có khoảng lặng hồi phục)."
+    },
+    {
+      "phan": "Body 2 (Giải pháp khớp nguyên nhân và đánh giá hiệu quả)",
+      "y": "Đề xuất giải pháp tương ứng từng nguyên nhân kèm đánh giá tốc độ/tính khả thi: với giao thông — chuyển sang xe buýt điện, rải nhựa đường xốp giảm ồn, giới hạn giờ xe tải và tốc độ (xe điện giảm tiếng động cơ nhanh ở tốc độ thấp nhưng tiếng lốp vẫn cần cải tạo mặt đường); với xây dựng/giải trí — giờ giới nghiêm ban đêm, vách chắn ồn bắt buộc và quy chuẩn kính hai lớp (cải tạo khu cũ chậm và tốn kém, song siết giờ giới nghiêm đem lại hiệu quả tức thì)."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Tóm tắt hai nhóm nguyên nhân chính và khẳng định hướng đi khả thi nhất là ghép biện pháp thực thi tức thời với đầu tư giao thông và thiết kế đô thị dài hạn."
+    }
+  ],
+  "tuVung": [
+    { "en": "chronic noise pollution", "vi": "ô nhiễm tiếng ồn kéo dài, mãn tính" },
+    { "en": "cardiovascular well-being", "vi": "sức khỏe tim mạch" },
+    { "en": "combustion engines", "vi": "động cơ đốt trong" },
+    { "en": "tyre friction", "vi": "ma sát lốp xe" },
+    { "en": "narrow arterial roads", "vi": "các tuyến đường trục hẹp" },
+    { "en": "mixed-use zoning", "vi": "quy hoạch khu hỗn hợp (nhà ở lẫn thương mại)" },
+    { "en": "porous low-noise asphalt", "vi": "nhựa đường xốp giảm tiếng ồn" },
+    { "en": "electric bus fleets", "vi": "đội xe buýt điện" },
+    { "en": "night-time curfews", "vi": "giờ giới nghiêm ban đêm (cấm gây ồn)" },
+    { "en": "mandatory acoustic hoardings", "vi": "rào chắn cách âm bắt buộc quanh công trường" },
+    { "en": "double-glazed windows", "vi": "cửa sổ kính hai lớp cách âm" },
+    { "en": "retrofit older districts", "vi": "cải tạo, nâng cấp các khu dân cư cũ" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "In many major cities around the world, noise pollution has become a serious issue that harms the daily lives of urban residents. This problem is mainly caused by heavy traffic and constant urban construction, and it requires coordinated action from both governments and city planners.\n\nThere are two primary reasons behind excessive noise in big cities. Firstly, a big amount of vehicles on busy streets, including cars, buses, and motorbikes, creates continuous engine noise and horn sounds throughout the day. This traffic noise is especially disturbing for families living near main roads, as it can affect to residents' sleep and concentration. In addition, rapid city development leads to frequent building projects and road repairs. Heavy machinery such as drills and cranes makes heavy noise from early morning until late at night, leaving nearby communities with very little peace and quiet.\n\nTo solve this problem, local authorities should introduce several practical measures. First, governments can invest more in quiet electric buses and metro systems while encouraging citizens using public transport instead of private vehicles. Reducing the number of petrol cars on the road would lower noise levels significantly. Secondly, officials should pass stricter rules on construction sites, such as banning noisy work at night and requiring companies to put up sound barriers. Planting more trees along busy roads is also a useful way to absorb sound and make neighbourhoods more pleasant.\n\nIn conclusion, urban noise pollution is mainly driven by dense road traffic and ongoing construction work. By promoting cleaner, quieter transport and enforcing tighter regulations on building sites, cities can reduce noise effectively and protect the health and well-being of their citizens.",
+      "nhanXet": [
+        "**TR**: Trả lời cân đối cả hai vế nguyên nhân và giải pháp, bám sát bối cảnh đô thị lớn. Tuy vậy, giải pháp ở thân 2 vẫn thiên về liệt kê biện pháp phổ biến ('invest more in…', 'pass stricter rules', 'planting more trees') mà chưa đánh giá giới hạn chi phí hay tốc độ phát huy tác dụng của từng giải pháp.",
+        "**CC**: Tổ chức 4 đoạn gọn gàng, ý tưởng đi theo trật tự dễ theo dõi. Tuy nhiên bài dùng nhiều dấu hiệu nối máy móc ('Firstly', 'In addition', 'To solve this problem', 'First', 'Secondly', 'In conclusion') thay vì kết nối mềm bằng nội dung.",
+        "**LR**: Dùng hợp lý nhiều từ vựng chủ đề ('urban residents', 'excessive noise', 'sound barriers', 'absorb sound', 'tighter regulations'), song còn 2 cụm chưa tự nhiên: 'a big amount of vehicles' (nên đổi thành 'a large number of vehicles' hoặc 'a high volume of traffic') và 'makes heavy noise' (không kết hợp 'heavy' với 'noise'; chuẩn là 'generates loud / excessive noise').",
+        "**GRA**: Có sử dụng mệnh đề phân từ ('leaving nearby communities…'), câu điều kiện giả định và câu phức, nhưng mắc 3 lỗi ngữ pháp quen thuộc của người Việt: (1) 'a big amount of vehicles' → 'a large number of vehicles' ('amount' không đi với danh từ đếm được); (2) 'affect to residents' sleep' → 'affect residents' sleep' ('affect' không đi với 'to'); (3) 'encouraging citizens using public transport' → 'encouraging citizens to use public transport' ('encourage sb to V').",
+        "**Muốn lên band 8.0**: Giải thích cơ chế khuếch đại tiếng ồn trong đô thị (nhà sát mặt đường, quy hoạch hỗn hợp), ghép giải pháp tương xứng với từng nguyên nhân kèm câu đánh giá tính khả thi/tốc độ tác dụng, và xóa bỏ các lỗi giới từ/mẫu động từ."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "While air quality dominates public debate about urban health, chronic noise pollution quietly erodes sleep, concentration, and cardiovascular well-being across major cities. Stemming largely from dense motor traffic and poorly buffered urban development, this problem can only be eased by combining cleaner transport infrastructure with enforceable acoustic planning.\n\nThe single largest contributor to city noise is road transport. Combustion engines, tyre friction against hard asphalt, pre-dawn delivery lorries, and habitual horn use generate an unrelenting background roar, particularly along narrow arterial roads lined directly with apartment blocks where concrete facades amplify sound rather than absorb it. Compounding this is relentless urban redevelopment and mixed-use zoning. Pile-driving on high-rise sites, overnight utility repairs, industrial air-conditioning units, and late-night entertainment venues frequently operate metres from residential windows. Because residents face noise both during the day and at night, their bodies rarely get the quiet intervals needed to recover from stress.\n\nTackling these sources calls for targeted intervention rather than piecemeal appeals for courtesy. To curb traffic noise, municipalities should accelerate the transition to electric bus fleets, resurface busy corridors with porous low-noise asphalt, and restrict heavy freight deliveries to designated daytime windows with lower speed limits. Electric fleets cut engine roar rapidly at urban speeds, although reducing tyre noise still depends on road upgrades. Meanwhile, construction and nightlife disturbances require strict night-time curfews, mandatory acoustic hoardings around building sites, and building codes demanding double-glazed windows in new housing. While retrofitting older districts is costly and gradual, enforcing curfews immediately provides rapid relief.\n\nIn conclusion, urban noise stems chiefly from congested motor traffic and inadequately regulated construction and zoning. Pairing immediate enforcement — such as night-time curfews and site barriers — with long-term investment in electric transit and quieter road design offers the most realistic route to calmer cities.",
+      "nhanXet": [
+        "**TR**: Trả lời sâu sắc và cân bằng cả hai câu hỏi. Thân 1 mổ xẻ cơ chế tạo và khuếch đại tiếng ồn rất thuyết phục (động cơ, ma sát lốp, tường bê tông dội âm, quy hoạch hỗn hợp làm mất khoảng lặng ban đêm). Thân 2 đưa giải pháp cụ thể theo từng nguyên nhân kèm đánh giá thực tế về giới hạn và tốc độ hiệu quả ('although reducing tyre noise still depends on road upgrades'; 'While retrofitting older districts is costly and gradual, enforcing curfews immediately provides rapid relief').",
+        "**CC**: Mạch văn chặt chẽ và tự nhiên: câu chủ đề định hướng rõ, chuyển ý mượt giữa hai nguyên nhân bằng đảo ngữ ('Compounding this is…') và giữa hai nhóm giải pháp bằng cấu trúc mục đích – đối chiếu ('To curb traffic noise…', 'Meanwhile…'). Hầu như không có từ nối rập khuôn.",
+        "**LR**: Vốn từ chủ đề đô thị – âm học chính xác và dùng tự nhiên: 'chronic noise pollution', 'cardiovascular well-being', 'tyre friction', 'narrow arterial roads', 'concrete facades amplify sound', 'mixed-use zoning', 'porous low-noise asphalt', 'mandatory acoustic hoardings', 'retrofitting older districts'. Không phô từ, không sai collocation.",
+        "**GRA**: Cấu trúc câu phong phú và chính xác cao: cụm phân từ mở đầu ('Stemming largely from…'), đảo ngữ với phân từ ('Compounding this is…'), mệnh đề phân từ rút gọn ('lined directly with…', 'demanding double-glazed windows'), câu nhượng bộ 'While…' và câu ghép dùng dấu gạch ngang gọn gàng ở kết bài; không mắc lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ nguyên nhân (giao thông, xây dựng) và giải pháp, nhưng giải pháp mang tính liệt kê chung ('invest more in…', 'pass stricter rules') và chưa đánh giá tính khả thi hay tốc độ hiệu quả.",
+      "band8": "Đào sâu cơ chế dội âm và quy hoạch hỗn hợp ở thân 1, đồng thời ghép giải pháp trúng từng nguồn ồn kèm đánh giá thực tế ('Electric fleets cut engine roar rapidly…, although reducing tyre noise still depends on road upgrades')."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng nhiều dấu hiệu nối quen thuộc đầu câu ('Firstly', 'In addition', 'To solve this problem', 'First', 'Secondly') tạo cảm giác hơi máy móc.",
+      "band8": "Liên kết ý uyển chuyển bằng đảo ngữ ('Compounding this is…'), cụm chỉ mục đích ('To curb traffic noise…') và đối chiếu giữa ngắn hạn – dài hạn mà không cần đánh số."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng rõ nghĩa nhưng mắc lỗi collocation ('a big amount of vehicles', 'makes heavy noise') và diễn đạt còn phổ thông.",
+      "band8": "Sử dụng chính xác các cụm chuyên biệt và tự nhiên như 'tyre friction', 'unrelenting background roar', 'mixed-use zoning', 'porous low-noise asphalt' và 'mandatory acoustic hoardings'."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp tiêu biểu về từ chỉ lượng, giới từ và mẫu động từ ('a big amount of vehicles', 'affect to residents' sleep', 'encouraging citizens using').",
+      "band8": "Vận dụng linh hoạt cụm phân từ đầu câu ('Stemming largely from…'), đảo ngữ ('Compounding this is…') và mệnh đề nhượng bộ ('While retrofitting older districts is costly…') hoàn toàn chính xác."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Noise pollution affects to residents' sleep.",
+      "dung": "Noise pollution affects residents' sleep.",
+      "viSao": "'Affect' là ngoại động từ đi trực tiếp với tân ngữ (affect sth), không thêm giới từ 'to' (nhầm với danh từ 'have an effect on')."
+    },
+    {
+      "sai": "A big amount of vehicles cause loud noise.",
+      "dung": "A large number of vehicles generate loud noise.",
+      "viSao": "'Amount of' chỉ dùng cho danh từ không đếm được (traffic, noise); với danh từ đếm được số nhiều như 'vehicles' phải dùng 'a large number of'."
+    },
+    {
+      "sai": "encourage citizens using public transport",
+      "dung": "encourage citizens to use public transport",
+      "viSao": "Cấu trúc chuẩn là 'encourage somebody to do something', không dùng V-ing sau tân ngữ."
+    },
+    {
+      "sai": "Construction machines make heavy noise.",
+      "dung": "Construction machinery generates excessive / loud noise.",
+      "viSao": "Trong tiếng Anh không dùng 'heavy noise' (chỉ có 'heavy traffic / heavy rain'); đi với 'noise' dùng 'loud / excessive / constant / chronic noise'."
+    },
+    {
+      "sai": "There are many noises in the city.",
+      "dung": "There is a great deal of noise in the city.",
+      "viSao": "'Noise' khi nói về tiếng ồn nói chung (ô nhiễm tiếng ồn) là danh từ không đếm được, không chia số nhiều với 'many'."
+    }
+  ]
+}

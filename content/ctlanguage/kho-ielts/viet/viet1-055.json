@@ -1,0 +1,165 @@
+{
+  "id": "viet1-055",
+  "task": 1,
+  "dang": "map",
+  "chuDe": "urban-development",
+  "ten": "Coastline of the seaside town of Saltmere, 1980 and today",
+  "de": "The maps below show the coastline of the seaside town of Saltmere in 1980 and at the present day.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Hai bản đồ dưới đây cho thấy khu vực bờ biển của thị trấn ven biển Saltmere vào năm 1980 và hiện nay.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời đưa ra so sánh ở những chỗ thích hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "map",
+    "title": "Saltmere coastline, 1980",
+    "note": "Số liệu tự đặt cho bài luyện — bản đồ thị trấn hư cấu (phía bắc ở trên).",
+    "map": {
+      "cols": 16,
+      "rows": 10,
+      "paths": [
+        { "x": 0, "y": 4.0, "w": 16, "h": 0.7, "label": "Coast Road" },
+        { "x": 0, "y": 8.0, "w": 16, "h": 2.0, "label": "Sea" }
+      ],
+      "boxes": [
+        { "x": 0.4, "y": 0.4, "w": 4.2, "h": 3.2, "label": "Cottages" },
+        { "x": 5.0, "y": 0.4, "w": 5.2, "h": 1.5, "label": "Farmland" },
+        { "x": 5.0, "y": 2.2, "w": 5.2, "h": 1.4, "label": "Local shops" },
+        { "x": 10.6, "y": 0.4, "w": 5.0, "h": 3.2, "label": "Pine forest" },
+        { "x": 0.4, "y": 5.0, "w": 4.2, "h": 2.7, "label": "Fishing boats & jetty" },
+        { "x": 5.0, "y": 5.0, "w": 6.4, "h": 2.7, "label": "Natural sandy beach" },
+        { "x": 11.8, "y": 5.0, "w": 3.8, "h": 2.7, "label": "Sand dunes" }
+      ],
+      "pins": [
+        { "x": 15.0, "y": 8.8, "label": "Lighthouse" }
+      ]
+    }
+  },
+  "figure2": {
+    "kind": "map",
+    "title": "Saltmere coastline, present day",
+    "note": "Số liệu tự đặt cho bài luyện — bản đồ thị trấn hư cấu (phía bắc ở trên).",
+    "map": {
+      "cols": 16,
+      "rows": 10,
+      "paths": [
+        { "x": 0, "y": 4.0, "w": 16, "h": 0.7, "label": "Coast Road (widened)" },
+        { "x": 6.2, "y": 5.0, "w": 9.4, "h": 0.6, "label": "Promenade" },
+        { "x": 0, "y": 8.0, "w": 16, "h": 2.0, "label": "Sea" }
+      ],
+      "boxes": [
+        { "x": 0.4, "y": 0.4, "w": 4.2, "h": 3.2, "label": "Cottages" },
+        { "x": 5.0, "y": 0.4, "w": 5.2, "h": 1.5, "label": "Car park" },
+        { "x": 5.0, "y": 2.2, "w": 5.2, "h": 1.4, "label": "Shops & cafés" },
+        { "x": 10.6, "y": 0.4, "w": 5.0, "h": 3.2, "label": "Resort hotel" },
+        { "x": 0.4, "y": 5.0, "w": 5.6, "h": 2.7, "label": "Marina" },
+        { "x": 6.2, "y": 5.8, "w": 5.2, "h": 1.9, "label": "Managed beach" },
+        { "x": 11.8, "y": 5.8, "w": 3.8, "h": 1.9, "label": "Seafront hotel" }
+      ],
+      "pins": [
+        { "x": 15.0, "y": 8.8, "label": "Lighthouse" }
+      ]
+    }
+  },
+  "moTaSo": "TWO MAPS of the coastline of a fictional seaside town, Saltmere: 1980 and the present day. North is at the top; the sea runs along the southern edge; Coast Road runs east–west across the middle. MAP 1 (1980): north of Coast Road (west to east) — Cottages (north-west); Farmland (north-centre) with Local shops south of it beside Coast Road; Pine forest (north-east). South of Coast Road (west to east) — Fishing boats & jetty (south-west); a wide Natural sandy beach (centre); Sand dunes (south-east). A Lighthouse sits in the sea off the south-eastern corner. MAP 2 (present day): Coast Road has been widened. North of Coast Road — Cottages remain unchanged (north-west); Farmland has been replaced by a Car park; Local shops have been converted/upgraded into Shops & cafés; Pine forest has been cleared for a Resort hotel (north-east). South of Coast Road — Fishing boats & jetty have been replaced by a larger Marina extending further east into the former beach area; a new Promenade runs eastwards along the seafront from the marina; the Natural sandy beach has shrunk into a smaller Managed beach south of the promenade; Sand dunes have been replaced by a Seafront hotel (south-east). The Lighthouse in the sea remains unchanged. Main features: Saltmere has been transformed from a quiet fishing and farming town into a developed tourist resort; natural landscapes (pine forest, farmland, sand dunes, natural beach) have been cleared or reduced to make way for hotels, a marina, a promenade and visitor parking; only the cottages and offshore lighthouse remain intact.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề bài bằng cách diễn đạt khác: hai bản đồ minh hoạ sự thay đổi của dải bờ biển thị trấn Saltmere từ năm 1980 đến nay."
+    },
+    {
+      "phan": "Overview",
+      "y": "Hai câu khái quát bản chất thay đổi: (1) thị trấn chuyển mình từ khu dân cư đánh cá – nông nghiệp yên tĩnh thành điểm nghỉ dưỡng du lịch phát triển; (2) hầu hết cảnh quan tự nhiên bị thu hẹp hoặc xóa bỏ để xây khách sạn và tiện ích du lịch, chỉ còn khu nhà nhỏ phía tây bắc và ngọn hải đăng giữ nguyên."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Nhóm thay đổi ở dải ven biển phía nam Coast Road (từ tây sang đông): bến thuyền cá và cầu tàu thành bến du thuyền lớn hơn lấn sang bãi biển; bãi cát tự nhiên thu hẹp thành bãi biển có quản lý do bị lối đi dạo (promenade) mới cắt phần phía bắc; đồi cát phía đông nam nhường chỗ cho khách sạn sát biển; hải đăng ngoài khơi giữ nguyên."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Nhóm thay đổi ở tuyến đường và khu nội địa phía bắc Coast Road: đường Coast Road được mở rộng; khu nhà nhỏ (cottages) phía tây bắc được giữ lại; đất nông nghiệp thành bãi đỗ xe; cửa hàng địa phương nâng cấp thành cửa hàng và quán cà phê; toàn bộ rừng thông phía đông bắc bị phát quang để xây khách sạn nghỉ dưỡng."
+    }
+  ],
+  "tuVung": [
+    { "en": "be transformed from… into…", "vi": "chuyển mình hoàn toàn từ… thành…" },
+    { "en": "leave … unchanged / intact", "vi": "giữ nguyên … không thay đổi" },
+    { "en": "give way to", "vi": "nhường chỗ cho" },
+    { "en": "make way for", "vi": "dọn chỗ / nhường mặt bằng cho" },
+    { "en": "be cleared to accommodate", "vi": "bị phát quang để xây dựng / đáp ứng" },
+    { "en": "shrink into", "vi": "thu hẹp lại thành" },
+    { "en": "extend into", "vi": "mở rộng lấn sang" },
+    { "en": "be widened", "vi": "được mở rộng (đường)" },
+    { "en": "be retained / preserved", "vi": "được giữ lại, bảo tồn" },
+    { "en": "a promenade", "vi": "lối đi dạo ven biển" },
+    { "en": "off the south-eastern coast", "vi": "ngoài khơi phía đông nam" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The two maps compare the coastline of a seaside town called Saltmere in 1980 and at the present time.\n\nOverall, the town has experienced many major changes, becoming more modern and focused on tourism. Most natural areas have disappeared to build new hotels and facilities, while only the cottages and the lighthouse have stayed the same.\n\nLooking at the area south of Coast Road, in 1980 there were fishing boats and a jetty in the south-west, a natural sandy beach in the centre, and sand dunes in the south-east. Today, the fishing boats and jetty has been replaced by a larger marina. In addition, a new promenade has been built along the seafront, so the sandy beach is now smaller and has become a managed beach. Moreover, the sand dunes have made way to a seafront hotel, although the lighthouse in the sea remains unchanged.\n\nTurning to the north of Coast Road, the road has been widened. The cottages in the north-west are still there, but the farmland has been turned into a car park and the local shops have been upgraded into shops and cafés. Finally, the pine forest in north-east has been cleared for a resort hotel.",
+      "nhanXet": [
+        "**TA**: Báo cáo đầy đủ toàn bộ các công trình và khu vực trên cả hai bản đồ, có overview nêu rõ xu hướng du lịch hoá và các hạng mục giữ nguyên. Tuy vậy, overview dùng cụm khá chung chung (`experienced many major changes, becoming more modern`), và thân bài 1 chưa chỉ rõ bến du thuyền mở rộng về phía đông lấn vào bãi biển.",
+        "**CC**: Tổ chức hai đoạn thân bài hợp lý theo ranh giới Coast Road (`Looking at the area south of Coast Road`, `Turning to the north of Coast Road`). Điểm trừ là vẫn dùng các từ nối mang tính liệt kê (`In addition`, `Moreover`, `Finally`) và câu đầu thân 2 (`Turning to the north of Coast Road, the road has been widened`) gộp đường vào phần phía bắc hơi thiếu chặt chẽ.",
+        "**LR**: Dùng được các động từ miêu tả biến đổi (`replaced by`, `widened`, `turned into`, `upgraded into`, `cleared`), nhưng còn vài cụm diễn đạt kém tự nhiên như `disappeared to build` (lệch chủ thể hành động — thiên nhiên không tự xây khách sạn, nên đổi thành `have been cleared to make room for`) và `are still there` (hơi văn nói so với `have been retained`).",
+        "**GRA**: Áp dụng đúng thì hiện tại hoàn thành bị động cho phần lớn thay đổi, nhưng dính ba lỗi ngữ pháp – giới từ điển hình của người Việt: `the fishing boats and jetty has been replaced` (sai hoà hợp chủ – vị với chủ ngữ ghép → `have been replaced`), `have made way to` (nhầm giới từ giữa `make way for` và `give way to` → `have made way for`), và `in north-east` (thiếu `the` trước phương hướng → `in the north-east`).",
+        "**Muốn lên band 8.0**: Nêu cụ thể sự chuyển đổi chức năng ở overview (từ đánh cá – nông nghiệp sang nghỉ dưỡng), miêu tả sắc hơn sự thu hẹp của bãi biển do cả marina lẫn promenade, dùng từ vựng trang trọng thay `are still there`, và soát kỹ hoà hợp chủ – vị, mạo từ `the` trước hướng la bàn cùng giới từ cố định."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The two maps illustrate how the coastline of the seaside town of Saltmere has changed between 1980 and the present day.\n\nOverall, Saltmere has been transformed from a quiet fishing and farming community into a developed tourist resort. Almost all natural areas have been cleared to accommodate hotels and leisure facilities, leaving only the north-western cottages and the offshore lighthouse unchanged.\n\nSouth of Coast Road, the fishing boats and jetty in the south-west have been replaced by a wider marina extending into the western end of the shore. Consequently, the original natural sandy beach has shrunk into a smaller managed beach, also narrowed along its northern edge by a new promenade stretching east from the marina. Further east, the sand dunes have given way to a seafront hotel, while the lighthouse off the south-eastern coast remains intact.\n\nNorth of Coast Road, which has itself been widened, the cottages in the north-west have been retained. However, the farmland to their east has been turned into a car park, and the local shops along the road have been converted into a row of shops and cafés. Finally, the pine forest filling the north-east has been cleared to make way for a resort hotel.",
+      "nhanXet": [
+        "**TA**: Phủ kín mọi chi tiết của hai bản đồ mà không biến thành danh sách khô khan. Overview đạt chuẩn band 8 khi nắm bắt đúng sự chuyển đổi vai trò của thị trấn (từ cộng đồng đánh cá – nông nghiệp thành khu nghỉ dưỡng) và sự suy giảm cảnh quan tự nhiên. Thân bài 1 chỉ ra chính xác hai tác nhân thu hẹp bãi cát (bến du thuyền lấn phía tây và lối đi dạo cắt phía bắc) mà không suy diễn nguyên nhân ngoài bản đồ.",
+        "**CC**: Phân chia không gian mạch lạc lấy Coast Road làm trục (`South of Coast Road` → `North of Coast Road`), đồng thời di chuyển nhất quán từ tây sang đông giúp người đọc dễ hình dung hình dạng bản đồ. Liên kết tự nhiên bằng trạng ngữ vị trí và tham chiếu (`Consequently`, `Further east`, `which has itself been widened`, `to their east`).",
+        "**LR**: Hệ động từ miêu tả thay đổi bản đồ phong phú và chuẩn sắc thái từng đối tượng: `cleared` dùng cho rừng thông, `widened` cho đường, `shrunk into` cho bãi biển, `retained` và `remains intact` cho hạng mục giữ nguyên, `given way to` và `make way for` đều dùng đúng giới từ.",
+        "**GRA**: Kiểm soát chuẩn xác thì hiện tại hoàn thành bị động xuyên suốt (`have been retained`, `have been converted into`), kết hợp linh hoạt hiện tại đơn cho trạng thái hiện tại (`remains intact`), mệnh đề quan hệ không xác định (`which has itself been widened`) và cụm phân từ rút gọn (`leaving only… unchanged`, `extending into…`, `stretching east…`, `filling the north-east`). Toàn bài sạch lỗi.",
+        "**Muốn lên band 8.5–9.0**: Có thể gộp gọn thêm một nhận xét đối chiếu giữa hai bờ đường ở câu mở thân 2 (ví dụ: sự thương mại hoá không chỉ diễn ra sát biển mà còn lan vào nội địa) để tăng tính khái quát."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview hơi khái quát chung (`experienced many major changes, becoming more modern`) và chưa làm rõ việc bến du thuyền mở rộng lấn vào phần phía tây của bãi cát.",
+      "band8": "Overview nêu trúng bản chất đổi chức năng (`from a quiet fishing and farming community into a developed tourist resort`) và thân bài 1 chỉ rõ bãi biển bị thu hẹp ở cả hai phía (`wider marina extending into the western end` và `narrowed along its northern edge by a new promenade`)."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Chuyển ý bằng các cụm từ nối quen thuộc (`In addition`, `Moreover`, `Finally`) và gộp phần mở rộng đường hơi vội ở đầu thân 2.",
+      "band8": "Dùng trục phương hướng từ tây sang đông kết hợp mệnh đề quan hệ lồng ghép gọn (`North of Coast Road, which has itself been widened`, `Further east`, `to their east`), tạo bố cục không gian rất dễ hình dung."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Còn cách diễn đạt mang sắc thái nói (`are still there`) và lỗi chủ thể kết hợp từ (`natural areas have disappeared to build new hotels`).",
+      "band8": "Từ vựng học thuật chính xác theo từng loại địa hình (`cleared to accommodate`, `shrunk into`, `remains intact`, `retained`, `offshore lighthouse`), không lặp từ."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Cấu trúc câu tương đối đơn điệu và mắc 3 lỗi điển hình về hoà hợp chủ – vị, giới từ và mạo từ (`boats and jetty has been replaced`, `made way to`, `in north-east`).",
+      "band8": "Kết hợp nhuần nhuyễn hiện tại hoàn thành bị động với nhiều cụm phân từ (`leaving only… unchanged`, `stretching east`, `filling the north-east`), hoàn toàn không lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The pine forest in north-east has been cleared.",
+      "dung": "The pine forest in the north-east has been cleared.",
+      "viSao": "Khi dùng phương hướng như danh từ chỉ khu vực (`in the north`, `in the north-east`, `to the south of`), bắt buộc phải có mạo từ `the`."
+    },
+    {
+      "sai": "The sand dunes have made way to a seafront hotel.",
+      "dung": "The sand dunes have made way for a seafront hotel.",
+      "viSao": "Rất nhiều thí sinh nhầm giới từ giữa hai cụm gần nghĩa: phải là `make way FOR` và `give way TO`."
+    },
+    {
+      "sai": "The pine forest has been demolished to build a resort hotel.",
+      "dung": "The pine forest has been cleared to make way for a resort hotel.",
+      "viSao": "`Demolish` chỉ dùng cho công trình nhân tạo (nhà cửa, kho bãi); với cây cối hoặc rừng phải dùng `clear`, `cut down` hoặc `fell`."
+    },
+    {
+      "sai": "The cottages are on the top left and the lighthouse is on the bottom right.",
+      "dung": "The cottages are in the north-west and the lighthouse is off the south-eastern coast.",
+      "viSao": "Khi bản đồ có định hướng bắc – nam, phải dùng phương hướng la bàn (`north-west`, `south-east`, `south of`), không dùng `top left / bottom right`."
+    },
+    {
+      "sai": "The farmland became a car park because more tourists drove to the town.",
+      "dung": "The farmland has been converted into a car park.",
+      "viSao": "Thứ nhất, mốc `1980` đến `present day` ưu tiên thì hiện tại hoàn thành bị động (`has been converted`); thứ hai, không suy đoán nguyên nhân ngoài bản đồ."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "id": "viet1-047",
+  "task": 1,
+  "dang": "process",
+  "chuDe": "manufacturing",
+  "ten": "How chocolate is produced from cocoa beans",
+  "de": "The diagram below illustrates the stages involved in the commercial production of chocolate from cocoa beans.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Sơ đồ dưới đây minh hoạ các giai đoạn trong quy trình sản xuất sô-cô-la thương mại từ hạt ca-cao.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời đưa ra so sánh ở những chỗ thích hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "process",
+    "title": "Commercial production of chocolate from cocoa beans",
+    "note": "Số liệu tự đặt cho bài luyện — sơ đồ quy trình sản xuất minh hoạ.",
+    "steps": [
+      { "label": "Harvest ripe cocoa pods", "note": "Picked by hand from cacao trees" },
+      { "label": "Split pods and extract beans", "note": "White pulp and raw beans removed" },
+      { "label": "Ferment beans under leaves", "note": "5–7 days to develop flavour" },
+      { "label": "Sun-dry fermented beans", "note": "Spread outdoors for 1–2 weeks" },
+      { "label": "Pack and transport to factory", "note": "Dried beans packed in sacks" },
+      { "label": "Roast dried beans", "note": "Heated at around 130°C" },
+      { "label": "Crack and winnow shells", "note": "Outer husks separated from cocoa nibs" },
+      { "label": "Grind nibs into cocoa liquor", "note": "Pressed into thick liquid paste" },
+      { "label": "Mix and conch ingredients", "note": "Blended with sugar, milk and cocoa butter" },
+      { "label": "Temper, mould and cool bars", "note": "Solidified into finished chocolate bars" }
+    ]
+  },
+  "moTaSo": "LINEAR MANUFACTURING PROCESS with 10 steps showing how commercial chocolate bars are made from cocoa beans. Farm phase (steps 1–5): (1) Harvest ripe cocoa pods — picked by hand from cacao trees. (2) Split pods and extract beans — white pulp and raw beans removed. (3) Ferment beans under leaves — 5–7 days to develop flavour. (4) Sun-dry fermented beans — spread outdoors for 1–2 weeks. (5) Pack and transport to factory — dried beans packed in sacks. Factory phase (steps 6–10): (6) Roast dried beans — heated at around 130°C. (7) Crack and winnow shells — outer husks separated from cocoa nibs. (8) Grind nibs into cocoa liquor — pressed into thick liquid paste. (9) Mix and conch ingredients — blended with sugar, milk and cocoa butter. (10) Temper, mould and cool bars — solidified into finished chocolate bars. Main features: linear 10-stage sequence divided into manual agricultural preparation and mechanised factory processing; raw beans are transformed through fermentation, drying, roasting and grinding before additional ingredients are blended in and cooled into solid bars.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề bài ngắn gọn bằng từ đồng nghĩa: sơ đồ minh hoạ quy trình 10 bước biến hạt ca-cao thô thành thanh sô-cô-la thành phẩm."
+    },
+    {
+      "phan": "Overview",
+      "y": "Khái quát toàn bộ quy trình (không kể lẻ từng bước): đây là chuỗi tuyến tính gồm hai giai đoạn chính — thu hoạch và sơ chế thủ công tại nông trại, tiếp theo là chế biến công nghiệp tại nhà máy; hạt thô được lên men, phơi, rang, nghiền trước khi phối trộn nguyên liệu phụ và làm nguội thành thanh."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Mô tả giai đoạn nông trại (bước 1–5): hái quả ca-cao chín bằng tay, bổ quả lấy hạt và lớp thịt trắng, ủ lên men dưới lá 5–7 ngày để tạo hương vị, phơi nắng 1–2 tuần, rồi đóng bao vận chuyển tới nhà máy."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Mô tả giai đoạn nhà máy (bước 6–10): rang hạt khô ở khoảng 130°C, đập và sàng tách vỏ ngoài để lấy nhân ca-cao (cocoa nibs), nghiền ép thành khối nhão lỏng (cocoa liquor), trộn với đường, sữa, bơ ca-cao và nghiền mịn (conching), cuối cùng gia nhiệt ổn định (temper), đổ khuôn và làm nguội thành thanh sô-cô-la."
+    }
+  ],
+  "tuVung": [
+    { "en": "a linear sequence", "vi": "một chuỗi quy trình tuyến tính" },
+    { "en": "harvest ripe pods by hand", "vi": "thu hoạch quả chín bằng tay" },
+    { "en": "extract the beans", "vi": "tách lấy hạt" },
+    { "en": "ferment under leaves", "vi": "lên men dưới lớp lá" },
+    { "en": "spread outdoors to sun-dry", "vi": "trải ngoài trời phơi nắng" },
+    { "en": "crack and winnow", "vi": "đập vỡ và sàng tách vỏ" },
+    { "en": "outer husks / shells", "vi": "lớp vỏ ngoài" },
+    { "en": "cocoa nibs", "vi": "nhân hạt ca-cao đã tách vỏ" },
+    { "en": "grind into a thick paste", "vi": "nghiền thành hỗn hợp sệt" },
+    { "en": "conch / conching", "vi": "công đoạn nghiền đảo làm mịn sô-cô-la" },
+    { "en": "temper and pour into moulds", "vi": "ổn định nhiệt và đổ vào khuôn" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The diagram shows the stages of how chocolate is made from cocoa beans in a commercial process.\n\nOverall, there are ten main steps in the production of chocolate, starting with harvesting pods on farms and ending with cooling the finished bars in a factory. The process involves both manual work and machine processing.\n\nFirstly, the process begins from harvesting ripe cocoa pods by hand from cacao trees. Secondly, workers split the pods to take out the white pulp and raw beans. After that, the beans are covered under leaves to ferment for 5 to 7 days so that they can develop flavour. Next, the fermented beans are dried in the sun for 1 to 2 weeks. Then, they are packed in sacks and transported to a factory.\n\nIn the factory, the dried beans are roasted at around 130°C. After roasting, the beans are cracked and winnowed so that the outer shells are separated with the cocoa nibs. Following this, the nibs are ground into a thick paste called cocoa liquor. Then, this paste is mixed and conched with sugar, milk and cocoa butter. Finally, the mixture is tempered, poured into mould and cooled to become chocolate bars.",
+      "nhanXet": [
+        "**TA**: Trình bày đầy đủ cả 10 bước theo đúng trình tự, có overview rõ điểm đầu – điểm cuối và sự kết hợp giữa công việc thủ công với máy móc. Tuy nhiên, phần thân bài kể tuần tự từng câu đơn lẻ thay vì nhóm các bước liên tiếp thành câu ghép mượt mà hơn.",
+        "**CC**: Chia đoạn hợp lý (nông trại ở thân 1, nhà máy ở thân 2), dễ theo dõi. Điểm hạn chế rõ nhất là chuỗi từ nối đầu câu lặp và máy móc (`Firstly`, `Secondly`, `After that`, `Next`, `Then`, `Following this`, `Then`, `Finally`).",
+        "**LR**: Giữ đúng thuật ngữ chuyên biệt từ sơ đồ (`ferment`, `winnowed`, `cocoa liquor`, `conched`, `tempered`), nhưng có vài chỗ diễn đạt chưa thật tự nhiên: `covered under leaves` (nên viết `placed under leaves` hoặc `covered with leaves`) và `to become chocolate bars` (chưa sắc bằng `to form finished bars`).",
+        "**GRA**: Dùng được thì hiện tại đơn bị động xuyên suốt bài quy trình, song mắc ba lỗi ngữ pháp – giới từ tiêu biểu của người Việt: `begins from harvesting` (sai giới từ → `begins with harvesting`), `separated with the cocoa nibs` (sai giới từ → `separated from the cocoa nibs`) và `poured into mould` (thiếu số nhiều cho danh từ đếm được → `poured into moulds`).",
+        "**Muốn lên band 8.0**: Gộp hai bước kề nhau vào cùng một câu phức bằng `after which`, `Once dried`, `Upon arrival` hoặc mệnh đề quan hệ; bỏ bớt từ nối đầu câu lặp; và kiểm tra kỹ giới từ đi với động từ (`begin with`, `separate from`) cùng số ít – số nhiều."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The diagram illustrates the ten-stage process by which raw cocoa beans are turned into finished chocolate bars.\n\nOverall, this linear sequence falls into two main phases: manual harvesting and preparation on the farm, followed by factory processing. Raw beans are fermented, dried, roasted and ground into paste before other ingredients are added and the mixture is cooled into solid bars.\n\nInitially, ripe cocoa pods are picked by hand from cacao trees and split open to extract the beans and white pulp inside. The beans are then fermented under leaves for 5 to 7 days to develop their flavour, after which they are spread outdoors to sun-dry for 1 to 2 weeks. Once dried, the beans are packed into sacks and shipped to a factory.\n\nUpon arrival, they are roasted at around 130°C, then cracked and winnowed to separate the outer husks from the cocoa nibs. Next, the nibs are ground and pressed into a thick paste called cocoa liquor, which is subsequently blended with sugar, milk and cocoa butter during conching. Finally, the chocolate is tempered, poured into moulds and cooled to form finished bars.",
+      "nhanXet": [
+        "**TA**: Bao quát trọn vẹn toàn bộ 10 bước cùng các chi tiết quan trọng (5–7 ngày, 1–2 tuần, khoảng 130°C, thành phần phối trộn). Overview cô đọng trong hai câu, khái quát được cả cấu trúc hai pha (nông trại – nhà máy) lẫn các biến đổi vật lý – hóa học cốt lõi của hạt ca-cao.",
+        "**CC**: Mạch văn trôi chảy và tiết kiệm chữ nhờ gộp nhóm bước thông minh theo địa điểm. Phép nối chuyển tiếp đa dạng và tự nhiên (`Initially`, `after which`, `Once dried`, `Upon arrival`, `which is subsequently`, `Finally`), tránh hoàn toàn cảm giác liệt kê từng gạch đầu dòng.",
+        "**LR**: Kết hợp linh hoạt giữa ngôn ngữ học thuật chuẩn mực (`linear sequence`, `falls into two main phases`, `extract`, `subsequently blended`) và thuật ngữ chuẩn của sơ đồ (`sun-dry`, `winnowed`, `outer husks`, `cocoa nibs`, `conching`, `tempered`). Không có lỗi collocation.",
+        "**GRA**: Kiểm soát xuất sắc thì hiện tại đơn bị động kết hợp chủ động có chủ đích (`falls into`, `to develop`, `to form`), mệnh đề quan hệ có giới từ (`by which`), mệnh đề quan hệ nối tiếp (`after which`, `which is subsequently blended`), và cụm phân từ rút gọn (`Once dried`). Toàn bài chính xác ngữ pháp.",
+        "**Muốn lên band 8.5–9.0**: Có thể đổi `the chocolate is tempered` ở câu cuối thành `the refined mixture is tempered` để phân biệt chính xác bán thành phẩm với thanh sô-cô-la hoàn chỉnh ở cuối câu."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ 10 bước và hai giai đoạn chính, nhưng trình bày từng bước khá rời rạc nên mối liên kết giữa các công đoạn (ví dụ gộp bước hái – bổ quả hay nghiền – phối trộn) chưa thật gọn.",
+      "band8": "Overview tóm lược được cả hai pha lẫn bản chất biến đổi của nguyên liệu (`fermented, dried, roasted and ground into paste`), đồng thời gộp mượt các bước liên tiếp để báo cáo súc tích hơn."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc nhiều vào trạng từ chỉ thứ tự đặt đầu câu (`Firstly`, `Secondly`, `After that`, `Next`, `Then`, `Following this`), tạo nhịp viết đều đều.",
+      "band8": "Liên kết tự nhiên bằng cấu trúc chuyển tiếp ngắn và mệnh đề quan hệ (`after which`, `Once dried`, `Upon arrival`, `which is subsequently`), giảm hẳn dấu hiệu liên kết cơ học."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng được thuật ngữ trong hình nhưng còn cách ghép từ chưa chuẩn (`covered under leaves`) và động từ hơi đơn giản (`take out`, `become chocolate bars`).",
+      "band8": "Chọn động từ chính xác và tự nhiên trong ngữ cảnh chế biến (`extract`, `spread outdoors to sun-dry`, `shipped`, `blended`, `form finished bars`), không mắc lỗi kết hợp từ."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Câu đơn và câu ghép ngắn lặp cấu trúc; còn 3 lỗi ngữ pháp rõ (`begins from`, `separated with`, `poured into mould`).",
+      "band8": "Đa dạng cấu trúc phức (`process by which`, `Once dried`, `after which`, `which is subsequently blended`), kiểm soát chuẩn bị động hiện tại đơn và không có lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The process begins from harvesting ripe cocoa pods.",
+      "dung": "The process begins with harvesting ripe cocoa pods.",
+      "viSao": "Ảnh hưởng cách nói tiếng Việt \"bắt đầu từ\", nhiều bạn viết `begin from / start from`. Trong tiếng Anh học thuật, giới từ chuẩn đi với quy trình là `begin with / start with`."
+    },
+    {
+      "sai": "The outer shells are separated with the cocoa nibs.",
+      "dung": "The outer shells are separated from the cocoa nibs.",
+      "viSao": "Động từ `separate A from B` (tách A khỏi B) luôn đi với `from`, không dùng `with` theo kiểu dịch từng chữ \"tách với\"."
+    },
+    {
+      "sai": "The mixture is poured into mould.",
+      "dung": "The mixture is poured into moulds.",
+      "viSao": "Danh từ đếm được số ít `mould` không thể đứng trơ không có mạo từ; trong sản xuất hàng loạt phải dùng số nhiều `moulds`."
+    },
+    {
+      "sai": "Next, the dried beans roast at around 130°C.",
+      "dung": "Next, the dried beans are roasted at around 130°C.",
+      "viSao": "Với quy trình sản xuất công nghiệp, nguyên liệu chịu tác động của con người/máy móc nên cần câu bị động hiện tại đơn (`are roasted`), tránh viết câu chủ động gây hiểu nhầm."
+    },
+    {
+      "sai": "First, pods are harvested. Second, pods are split. Third, beans are fermented.",
+      "dung": "Initially, ripe pods are harvested and split open, after which the beans are fermented under leaves.",
+      "viSao": "Tách mỗi bước thành một câu ngắn với `First / Second / Third` sẽ chặn điểm CC và GRA ở mức band 6–7; cần gộp các bước liền kề bằng liên từ và mệnh đề quan hệ."
+    }
+  ]
+}

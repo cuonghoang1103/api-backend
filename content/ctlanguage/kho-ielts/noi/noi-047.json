@@ -1,0 +1,218 @@
+{
+  "id": "noi-047",
+  "nhom": "do-vat",
+  "ten": "A meaningful piece of clothing you treasure",
+  "tenVi": "Một món đồ mặc có ý nghĩa đặc biệt với bạn",
+  "moTa": "Part 1: clothes & shopping · Part 2: an item of clothing that means a great deal to you · Part 3: fashion, personal identity and sustainable clothing",
+  "part1": [
+    {
+      "chuDe": "Clothes and style",
+      "cau": [
+        "What kind of clothes do you feel most comfortable wearing day to day?",
+        "Do you dress differently for work or university compared with weekends?",
+        "Are there any colours or styles you tend to avoid?"
+      ]
+    },
+    {
+      "chuDe": "Buying clothes",
+      "cau": [
+        "How often do you buy new clothes?",
+        "Do you think you spend more or less on clothes than your friends do?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe an item of clothing that means a great deal to you.\n\nYou should say:\n• what the item of clothing looks like\n• how you came to own it\n• when and where you usually wear it\n\nand explain why this piece of clothing is so special to you.",
+    "goiY": [
+      "Chọn MỘT món đồ có câu chuyện rõ ràng (áo khoác bố để lại sửa vừa dáng, áo len người thân đan, áo dài may dịp quan trọng) thay vì món đồ hiệu chỉ vì \"nó đắt và đẹp\".",
+      "Ý 1 miêu tả nhanh bằng 3 chi tiết cụ thể (chất liệu, nút áo hoặc lớp lót, một dấu vết thời gian nhỏ) để người nghe hình dung ngay món đồ.",
+      "Ý 2 dùng quá khứ đơn kết hợp cấu trúc sai khiến bị động (\"had it tailored\", \"have the shoulders taken in\") để kể nguồn gốc món đồ gọn và tự nhiên.",
+      "Ý cuối chuyển từ giá trị vật chất sang cảm xúc hoặc vai trò tinh thần (cảm giác vững tâm trước buổi thuyết trình, sợi dây kết nối với gia đình) và thử kết bằng một câu điều kiện đảo ngữ ngắn."
+    ],
+    "cauChot": [
+      "Would you ever consider giving this item away or passing it on?",
+      "Do you tend to keep old clothes for a long time?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Clothing and identity",
+      "cau": [
+        "How much can you really tell about a person from the way they dress?",
+        "Why do many workplaces still expect employees to follow a dress code?",
+        "To what extent has social media made young people dress more alike than previous generations?"
+      ]
+    },
+    {
+      "chuDe": "Fast fashion and the future",
+      "cau": [
+        "What would happen if governments placed a heavy tax on cheap, disposable clothing?",
+        "Do you think people will care more about repairing and keeping clothes in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe an item of clothing that means a great deal to you.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a dark navy wool blazer that has been in my wardrobe for almost three years now. It's a fairly classic jacket with slightly structured shoulders, two dark buttons, and a smooth red lining inside. If you look closely near the left sleeve, there's actually a tiny stitch where my mum repaired a small tear, so it definitely doesn't look brand new, though the fabric is still in very good condition.\n\nThis jacket actually used to belong to my dad back in the late 1990s. He bought it for his first formal job in Hue and kept it carefully stored in his closet for decades. Right before I graduated from university and went for my first interview at IT company in Da Nang, he took it out and brought me to a local tailor to make it smaller — sorry, I mean, to adjust the shoulders and sleeves so it would fit me properly.\n\nI don't wear it every day because my office is quite casual and Da Nang gets very hot in the summer. Instead, I usually put it on during chilly winter evenings, or for important occasion like weddings, Tet family dinners, and big presentations at work. And then whenever I wear it, colleagues often ask me which shop I bought it from.\n\nThe reason it's so special to me is not because it's expensive, actually it's because of what it represents. Every time I put on the blazer before a nervous meeting, I remember my dad standing beside me in that tiny tailor shop, checking the sleeves like I was still a kid. It makes me to feel both more confident and very supported, even when I live far from home.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự thẻ và kể được câu chuyện có cảm xúc thật. Tuy nhiên, còn lặp từ đệm \"actually\" (3 lần), dùng \"and then\" hơi quen miệng và có một nhịp tự sửa khi tìm động từ chính xác hơn cho việc sửa áo (\"to make it smaller — sorry, I mean, to adjust the shoulders and sleeves\").",
+        "**LR**: từ vựng về quần áo khá rõ (\"wool blazer\", \"structured shoulders\", \"lining\", \"repaired a small tear\", \"tailor\"), nhưng có chỗ dùng sai collocation tính từ ở \"before a nervous meeting\" (cuộc họp không tự \"lo lắng\" — nên sửa thành \"before a nerve-racking meeting\" hoặc \"when I'm nervous before a meeting\") và cụm \"make it smaller\" hơi thô so với \"have it taken in\".",
+        "**GRA**: dùng được \"used to\", câu điều kiện loại 1 và \"whenever\". Vẫn còn 3 lỗi ngữ pháp nhỏ điển hình của người Việt: thiếu mạo từ ở \"at IT company\" (sửa: \"at an IT company\"), thiếu số nhiều ở \"for important occasion\" (sửa: \"for important occasions\"), và thêm \"to\" thừa sau \"make\" ở \"makes me to feel\" (sửa: \"makes me feel\").",
+        "**P**: chú ý âm cuối /z/ ở \"shoulders\" /ˈʃəʊldəz/, \"buttons\" /ˈbʌtnz/, \"sleeves\" /sliːvz/, \"weddings\" /ˈwedɪŋz/; trọng âm \"wardrobe\" /ˈwɔːdrəʊb/ (âm đầu), \"casual\" /ˈkæʒuəl/ (âm đầu, âm giữa /ʒ/), \"colleagues\" /ˈkɒliːɡz/ (âm đầu); tránh đọc dính \"actually\" quá nhanh và lặp đều ở đầu vế.",
+        "**Muốn lên band 8.0**: sửa dứt điểm 3 lỗi mạo từ – số nhiều – \"make + O + V\", dùng cấu trúc bị động sai khiến (\"have the shoulders taken in\") thay cho nhịp tự sửa, và thay \"nervous meeting\" bằng collocation chuẩn."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe an item of clothing that means a great deal to you.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about a dark navy wool-blend blazer that's easily the most meaningful thing hanging in my wardrobe. Visually, it's quite understated: structured shoulders, matte horn buttons, and a deep burgundy lining that only shows when you take it off. The fabric has softened slightly over the years, and there's a neat, almost invisible mend near the left cuff where my mum patched a tiny snag, which somehow gives it even more character.\n\nWhat makes its history special is that it originally belonged to my father. He had it tailored in Hue in the late nineties for his very first office job and kept it carefully stored with cedar blocks long after he outgrew it. Right before I graduated and moved to Da Nang for my first role as a junior developer, he took me to an elderly tailor down our street to have the shoulders taken in and the sleeves shortened so it would sit cleanly on my frame.\n\nBecause Da Nang is humid for most of the year and my tech office is fairly casual, I save it for cooler winter evenings and moments that matter — client demos, family dinners at Tet, or close friends' weddings. Oddly enough, whenever I wear it out, people assume it came from some boutique brand.\n\nThe reason I treasure it has nothing to do with fashion or price. Stepping into a jacket my dad wore when he was starting out makes me feel grounded, almost as if I'm carrying a quiet piece of home into a room full of strangers. Had I simply bought a brand-new blazer off the rack, it would've served the same purpose, yet it could never give me that steady boost of confidence right before a tough presentation.",
+      "phanTich": [
+        "**FC**: bố cục 4 ý chặt chẽ, giàu chi tiết tinh tế mà vẫn giữ giọng kể chuyện tự nhiên (miêu tả ngoại hình tinh gọn → nguồn gốc hai thế hệ → dịp mặc thực tế → ý nghĩa tinh thần). Chuyển mạch mượt nhờ câu chủ đề mở ý (\"Visually…\", \"What makes its history special…\", \"Oddly enough…\", \"The reason I treasure it…\"), kết bài lắng đọng bằng một giả định đối chiếu.",
+        "**LR**: vốn từ chủ đề thời trang – may mặc rất chính xác và tự nhiên: \"wool-blend blazer\", \"understated\", \"deep burgundy lining\", \"patched a tiny snag\", \"outgrew it\", \"have the shoulders taken in\", \"sit cleanly on my frame\", \"off the rack\" (mua may sẵn — thành ngữ dùng đúng một lần, đúng ngữ cảnh), \"feel grounded\", \"steady boost of confidence\".",
+        "**GRA**: kiểm soát linh hoạt nhiều cấu trúc phức hầu như không lỗi: câu chẻ (\"What makes its history special is that…\"), cấu trúc sai khiến bị động hai lần tự nhiên (\"had it tailored\", \"have the shoulders taken in and the sleeves shortened\"), mệnh đề quan hệ không xác định (\"which somehow gives it…\"), danh động từ làm chủ ngữ (\"Stepping into a jacket… makes me feel…\"), đảo ngữ điều kiện loại 3 kết hợp hỗn hợp (\"Had I simply bought… it would've served…, yet it could never give…\").",
+        "**P**: trọng âm Anh–Anh cần chắc: \"understated\" /ˌʌndəˈsteɪtɪd/ (nhấn chính ở \"sta\"), \"burgundy\" /ˈbɜːɡəndi/ (âm đầu), \"tailored\" /ˈteɪləd/ (âm đầu), \"boutique\" /buːˈtiːk/ (âm hai), \"humid\" /ˈhjuːmɪd/ (âm đầu, rõ /hj/); nối âm tự nhiên \"take‿it‿off\", \"wear‿it‿out\", \"off the rack\"; nói chậm, tách nhịp nhẹ ở câu điều kiện đảo ngữ cuối để nhấn tương phản \"BRAND-new blazer off the RACK\" ↔ \"steady boost of CONfidence\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you dress differently for work or university compared with weekends?",
+      "band": "Band 8.0",
+      "s": "Not dramatically, to be honest, since software teams in Vietnam tend to be fairly relaxed about clothes. On weekdays I still stick to clean basics — usually a plain polo or a collared shirt with dark chinos — just so I look put-together if a client video call pops up. Once Saturday hits, though, I live in oversized cotton T-shirts and shorts, mostly because the heat makes anything heavier feel like punishment.",
+      "phanTich": [
+        "**FC**: trả lời trực tiếp với sắc thái thực tế (\"Not dramatically, to be honest\"), phân biệt nhẹ giữa trang phục ngày thường và cuối tuần kèm lý do sát đời sống (họp video với khách hàng ↔ thời tiết nóng).",
+        "**LR**: cụm văn nói rất đắt và đúng ngữ cảnh: \"stick to clean basics\", \"collared shirt\", \"look put-together\" (trông gọn gàng, chỉn chu), \"pops up\", \"live in oversized cotton T-shirts\", \"feel like punishment\".",
+        "**GRA**: mệnh đề nguyên nhân với \"since\", mục đích với \"just so\", câu điều kiện thực tế (\"if a client video call pops up\"), mệnh đề thời gian tự nhiên (\"Once Saturday hits, though…\"), \"make + O + V\" chính xác (\"makes anything heavier feel…\").",
+        "**P**: trọng âm \"dramatically\" /drəˈmætɪkli/ (âm hai), \"relaxed\" /rɪˈlækst/ (2 âm tiết, đuôi -ed đọc /t/ thành cụm /kst/, tránh đọc thành ba âm \"re-lax-ed\"), \"collared\" /ˈkɒləd/ (âm đầu), \"punishment\" /ˈpʌnɪʃmənt/ (âm đầu); nhấn rõ tương phản \"On WEEKdays… Once SAturday hits\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do many workplaces still expect employees to follow a dress code?",
+      "band": "Band 8.0",
+      "s": "I think there are two main forces behind it, one external and one psychological. On the outside, dress codes act as a quick visual signal to clients or customers that an organisation takes itself seriously. In fields like banking, law, or healthcare, trust is built in the first thirty seconds, and smart attire removes unnecessary doubt before anyone has even spoken. Internally, though, dressing slightly more formally creates a mental boundary between home life and work mode — something plenty of remote workers realised they missed during lockdown. Of course, overly rigid rules can feel outdated in creative or tech sectors, which is why so many modern offices have settled on smart-casual rather than full suits.",
+      "phanTich": [
+        "**FC**: chia nguyên nhân thành hai trục rõ rệt (đối ngoại: tín hiệu tạo niềm tin với khách hàng ↔ đối nội: ranh giới tâm lý giữa nhà và nơi làm việc), dẫn ví dụ gần gũi (làm việc từ xa), rồi chốt bằng một nhượng bộ cân bằng cho ngành sáng tạo và công nghệ.",
+        "**LR**: từ vựng chính xác, tự nhiên ở tầm Part 3: \"visual signal\", \"takes itself seriously\", \"smart attire\", \"removes unnecessary doubt\", \"mental boundary\", \"overly rigid rules\", \"feel outdated\", \"settled on smart-casual\".",
+        "**GRA**: đồng vị ngữ tóm khung ngay đầu câu (\"one external and one psychological\"), bị động (\"trust is built\"), danh động từ làm chủ ngữ (\"dressing slightly more formally creates…\"), câu chêm giải thích sau gạch ngang, mệnh đề quan hệ nối tiếp cả ý (\"which is why so many modern offices have settled on…\").",
+        "**P**: trọng âm \"psychological\" /ˌsaɪkəˈlɒdʒɪkl/ (p câm, nhấn âm ba), \"organisation\" /ˌɔːɡənaɪˈzeɪʃn/ (nhấn chính âm bốn), \"attire\" /əˈtaɪə/ (âm hai), \"rigid\" /ˈrɪdʒɪd/ (âm đầu), \"creative\" /kriˈeɪtɪv/ (âm hai); nhấn tương phản rõ \"On the OUTside… InTERnally, though…\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if governments placed a heavy tax on cheap, disposable clothing?",
+      "band": "Band 8.0",
+      "s": "In the short term, it would almost certainly trigger a backlash, because fast fashion isn't only bought by people chasing trends — it's also what lower-income families rely on to clothe growing children affordably. If prices jumped overnight without any support, the people who can least afford it would take the hardest hit. Over a longer stretch, however, a well-designed tax could reshape consumer habits in a fairly healthy way. Once a flimsy T-shirt costs nearly as much as a durable one, shoppers have a genuine incentive to buy fewer pieces, look after them properly, or turn to second-hand markets. For that to work fairly, though, governments would probably need to pair the tax with tax breaks on repairs and local tailoring, rather than just penalising buyers.",
+      "phanTich": [
+        "**FC**: trả lời câu hỏi giả định theo trục thời gian và đa chiều: ngắn hạn (phản ứng dữ dội vì ảnh hưởng trực tiếp gia đình thu nhập thấp) → dài hạn (tác động tích cực làm thay đổi hành vi mua sắm) → giải pháp đi kèm để chính sách công bằng (giảm thuế cho sửa chữa, may đo).",
+        "**LR**: cụm từ học thuật tự nhiên và giàu sức thuyết phục: \"trigger a backlash\", \"chasing trends\", \"take the hardest hit\", \"reshape consumer habits\", \"flimsy T-shirt\" ↔ \"durable one\", \"genuine incentive\", \"pair the tax with tax breaks\", \"penalising buyers\".",
+        "**GRA**: kiểm soát chắc nhóm động từ giả định (\"would almost certainly trigger\", \"could reshape\", \"would probably need to\"), câu điều kiện loại 2 (\"If prices jumped overnight…, the people who can least afford it would take…\"), cấu trúc so sánh (\"nearly as much as\"), \"For + O + to V\" mở câu rất gọn (\"For that to work fairly, though…\").",
+        "**P**: trọng âm \"affordably\" /əˈfɔːdəbli/ (âm hai), \"durable\" /ˈdjʊərəbl/ (âm đầu), \"incentive\" /ɪnˈsentɪv/ (âm hai), \"penalising\" /ˈpiːnəlaɪzɪŋ/ (âm đầu); chú ý động từ \"clothe\" /kləʊð/ (có âm /ð/ cuối, khác với \"cloth\" /klɒθ/); nhấn rõ cặp đối \"a FLIMsy T-shirt\" ↔ \"a DUrable one\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Nói đủ 4 ý nhưng lặp từ đệm \"actually\" tới 3 lần, dùng \"and then\" quen miệng và phải khựng lại tự sửa cụm diễn đạt (\"to make it smaller — sorry, I mean, to adjust the shoulders and sleeves\").",
+      "band8": "Dẫn chuyện mượt từ chi tiết ngoại hình sang lịch sử hai thế hệ, dịp mặc và ý nghĩa tinh thần bằng cụm chuyển tự nhiên (\"Visually…\", \"What makes its history special…\", \"Oddly enough…\"), khép bài bằng câu điều kiện đảo ngữ giàu dư âm."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Đủ từ vựng cơ bản về quần áo nhưng có collocation lệch sắc thái (\"before a nervous meeting\") và cách diễn đạt còn thô (\"make it smaller\", \"smooth red lining\").",
+      "band8": "Từ vựng chính xác, tinh tế và đúng ngữ cảnh may mặc (\"understated\", \"deep burgundy lining\", \"patched a tiny snag\", \"outgrew it\", \"have the shoulders taken in\", \"sit cleanly on my frame\", \"off the rack\", \"feel grounded\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Dùng được câu ghép và \"used to\", nhưng mắc 3 lỗi ngữ pháp nhỏ điển hình: thiếu mạo từ (\"at IT company\"), thiếu số nhiều (\"for important occasion\") và thêm \"to\" thừa sau \"make\" (\"makes me to feel\").",
+      "band8": "Sử dụng linh hoạt nhiều cấu trúc phức hầu như không lỗi: câu chẻ (\"What makes its history special is that…\"), bị động sai khiến (\"had it tailored\", \"have the shoulders taken in\"), \"almost as if\", và đảo ngữ điều kiện loại 3 (\"Had I simply bought…, it would've served…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Dễ nuốt âm cuối /z/ ở loạt danh từ số nhiều (\"shoulders\", \"buttons\", \"sleeves\", \"weddings\") và nói khá phẳng qua các câu kể lặp \"actually\".",
+      "band8": "Làm chủ trọng âm từ ít gặp (\"understated\", \"burgundy\", \"boutique\", \"humid\"), nối âm mượt (\"take‿it‿off\", \"wear‿it‿out\") và biết chậm nhịp để nhấn tương phản ở câu đảo ngữ chốt bài."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "understated (style / design)",
+      "vi": "tinh tế, nhã nhặn, không phô trương",
+      "viDu": "I prefer understated colours like navy and charcoal because they never go out of fashion."
+    },
+    {
+      "en": "have something taken in",
+      "vi": "đi bóp / sửa (quần áo) cho ôm vừa vặn hơn",
+      "viDu": "The waist of the trousers was slightly loose, so I had them taken in by a tailor near my flat."
+    },
+    {
+      "en": "sit cleanly on one's frame",
+      "vi": "đứng phom, ôm gọn gàng theo dáng người",
+      "viDu": "A simple jacket looks far smarter when the shoulders sit cleanly on your frame."
+    },
+    {
+      "en": "off the rack",
+      "vi": "(quần áo) may sẵn hàng loạt ngoài cửa hàng, không phải may đo",
+      "viDu": "Because I have narrow shoulders, buying a blazer off the rack rarely fits as well as a tailored one."
+    },
+    {
+      "en": "outgrow (a piece of clothing)",
+      "vi": "mặc chật đi do lớn lên hoặc thay đổi vóc dáng",
+      "viDu": "Children outgrow coats so fast that many parents prefer buying second-hand winter clothes."
+    },
+    {
+      "en": "look put-together",
+      "vi": "trông gọn gàng, chỉnh chu, có gu",
+      "viDu": "Even on casual days, wearing clean shoes and an ironed shirt helps you look put-together."
+    },
+    {
+      "en": "feel grounded",
+      "vi": "cảm thấy vững tâm, điềm tĩnh và gắn kết với thực tế",
+      "viDu": "Wearing a family keepsake during a stressful interview somehow helps me feel grounded."
+    },
+    {
+      "en": "smart attire",
+      "vi": "trang phục lịch sự, chỉn chu",
+      "viDu": "Although many offices have relaxed their rules, smart attire is still expected at client meetings."
+    },
+    {
+      "en": "trigger a backlash",
+      "vi": "gây ra làn sóng phản ứng gay gắt",
+      "viDu": "A sudden tax on budget clothing would almost certainly trigger a backlash among working families."
+    },
+    {
+      "en": "flimsy (fabric / clothing)",
+      "vi": "mỏng manh, dễ rách, kém bền",
+      "viDu": "Ultra-cheap T-shirts are often made from flimsy fabric that loses its shape after three washes."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "This jacket makes me to feel more confident.",
+      "dung": "This jacket makes me feel more confident.",
+      "viSao": "Cấu trúc \"make + tân ngữ + động từ nguyên mẫu KHÔNG to\"; nhiều người Việt hay thêm \"to\" do nhầm với \"help / want / allow\"."
+    },
+    {
+      "sai": "I wear it before a nervous meeting.",
+      "dung": "I wear it before a nerve-racking meeting / when I'm nervous before a meeting.",
+      "viSao": "\"Nervous\" dùng cho cảm xúc của NGƯỜI, không dùng để bổ nghĩa cho sự vật/cuộc họp; dùng \"nerve-racking\" hoặc \"stressful\" cho cuộc họp."
+    },
+    {
+      "sai": "I went to a tailor to make the jacket smaller.",
+      "dung": "I went to a tailor to have the jacket taken in / altered.",
+      "viSao": "Dịch từng chữ \"làm cho áo nhỏ lại\" nghe không tự nhiên; tiếng Anh dùng \"have + đồ + taken in / altered\" cho việc sửa quần áo ở tiệm may."
+    },
+    {
+      "sai": "I only wear it for important occasion.",
+      "dung": "I only wear it for important occasions / on special occasions.",
+      "viSao": "\"Occasion\" là danh từ đếm được; khi nói chung về các dịp quan trọng phải chia số nhiều \"occasions\" (hoặc có mạo từ \"an important occasion\")."
+    },
+    {
+      "sai": "Đọc \"clothes\" thành hai âm tiết (/kləʊðɪz/) và \"casual\" nhấn sai hoặc thiếu âm /ʒ/.",
+      "dung": "\"clothes\" đọc 1 âm tiết /kləʊðz/ (hoặc /kləʊz/) và \"casual\" /ˈkæʒuəl/ (nhấn âm đầu, âm giữa /ʒ/ như trong \"measure\").",
+      "viSao": "Người Việt hay tách \"-es\" trong \"clothes\" thành một âm tiết riêng như \"watches\", trong khi \"clothes\" chỉ có duy nhất một âm tiết."
+    }
+  ]
+}

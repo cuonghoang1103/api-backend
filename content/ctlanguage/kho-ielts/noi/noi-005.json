@@ -1,0 +1,220 @@
+{
+  "id": "noi-005",
+  "nhom": "nguoi",
+  "ten": "A person who handles problems well under pressure",
+  "tenVi": "Người giỏi giải quyết vấn đề dưới áp lực",
+  "moTa": "Part 1: stress and daily pressure · asking for help · Part 2: a person you know who is good at solving problems under pressure · Part 3: decision-making under pressure and workplace stress",
+  "part1": [
+    {
+      "chuDe": "Stress and daily pressure",
+      "cau": [
+        "What kind of things usually make you feel stressed during a normal week?",
+        "Do you prefer dealing with a stressful task straight away or taking a short break first?",
+        "How do you usually unwind after a particularly demanding day?"
+      ]
+    },
+    {
+      "chuDe": "Asking for help",
+      "cau": [
+        "Who do you normally turn to when you run into a tricky problem?",
+        "Do you find it easy or difficult to ask other people for help?",
+        "Why do you think some people prefer to work out problems completely on their own?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a person you know who is good at solving problems under pressure.\n\nYou should say:\n• who this person is and how you know them\n• what kind of stressful situations they often face\n• an example of a time you saw them handle a difficult problem\n\nand explain what you admire about the way they react under pressure.",
+    "goiY": [
+      "Chọn MỘT người cụ thể mà bạn từng trực tiếp chứng kiến họ xử lý sự cố (trưởng nhóm kỹ thuật, đàn anh câu lạc bộ, chủ quán nơi làm thêm, người thân), tránh nói chung chung về người nổi tiếng.",
+      "Đi theo khung 4 phần đúng thứ tự thẻ: giới thiệu người đó và mối quan hệ → bối cảnh áp lực họ thường gặp → MỘT sự cố cụ thể có diễn biến rõ ràng → điều bạn ngưỡng mộ ở cách họ phản ứng.",
+      "Phối hợp thì động từ rõ ràng: hiện tại đơn khi mô tả tính chất công việc hằng ngày; quá khứ đơn và quá khứ tiếp diễn để dựng lại cảnh sự cố; quá khứ hoàn thành cho nguyên nhân xảy ra trước đó (\"a small update had triggered…\").",
+      "Dùng một vài cụm nói tự nhiên về áp lực mà không phô từ: \"keep a cool head\", \"in the heat of the moment\", \"narrow down the cause\", \"point fingers\", \"talk someone through\".",
+      "Khép bài bằng tác động thực tế của người đó lên chính bạn — chẳng hạn thói quen bạn học theo mỗi khi gặp tình huống gấp — thay vì kết cụt bằng \"That's all\"."
+    ],
+    "cauChot": [
+      "Do you think you are similar to this person when things go wrong?",
+      "Have you ever asked them how they learned to stay so calm?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Decision-making under pressure",
+      "cau": [
+        "What kinds of jobs require people to stay calm and make quick decisions?",
+        "Why do some people perform better under pressure while others freeze up?",
+        "To what extent is the ability to handle stress something people are born with rather than a skill they can learn?"
+      ]
+    },
+    {
+      "chuDe": "Workplace pressure and modern life",
+      "cau": [
+        "What would happen if workplaces tried to remove all deadlines and time pressure from employees?",
+        "Do you think young people will face more or less pressure at work in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a person you know who is good at solving problems under pressure.",
+      "band": "Band 7.0",
+      "s": "Today I want to talk about my team leader, Tuan, who stays very calm when things go wrong. I've known him for about a year and a half since I joined a software company in Ho Chi Minh City as a junior developer. Actually, he interviewed me and later trained me on our main system.\n\nBecause he's in charge of our backend team, he faces heavy pressure quite often. Most of our clients run online stores, so whenever a website slows down or crashes during a sale, Tuan is the first person they call. Also, deadlines in IT are very tight, and a bug often shows up hours before a product launch.\n\nI remember one evening last November, right before the 11/11 shopping event. Around nine o'clock, our payment service suddenly started failing, and orders couldn't go through. Everyone on the call was panicking and talking at once — I mean, I even felt my hands shaking because I thought I did a mistake in my code earlier that day. Actually, Tuan didn't raise his voice at all. First, he told everyone to stop guessing and check the error logs. And then he split us into two groups: two people checked the database, and two others prepared to roll back the latest update. After forty minutes, he found a wrong cache setting and fixed it before midnight.\n\nWhat I really admire about him is that he never blames anyone when there is crisis. Instead of getting angry, he focuses on finding solution step by step, and then the next morning he calmly explains how we can avoid it next time. That makes me feel safe to learn from him.",
+      "phanTich": [
+        "**FC**: nói đủ dài và trả lời đủ 4 ý theo đúng thứ tự thẻ, mạch truyện dễ theo dõi. Tuy nhiên, người nói lặp từ nối quen miệng (\"Actually\" hai lần, \"And then\" hai lần), và có chỗ tự ngắt để bổ sung ý (\"— I mean, I even felt…\") dù không ảnh hưởng lớn đến hiểu nghĩa.",
+        "**LR**: vốn từ đủ dùng cho chủ đề công việc IT (\"backend team\", \"error logs\", \"roll back the latest update\", \"product launch\"). Có 2 chỗ chưa chuẩn collocation: \"heavy pressure\" (nên dùng \"intense pressure\" hoặc \"a lot of pressure\") và \"did a mistake\" (phải là \"made a mistake\").",
+        "**GRA**: kết hợp được mệnh đề quan hệ (\"who stays very calm\"), mệnh đề thời gian (\"whenever a website slows down\") và câu chẻ (\"What I really admire about him is…\"). Còn 2 lỗi mạo từ quen thuộc của người Việt ở đoạn cuối: \"when there is crisis\" (thiếu \"a\" → \"when there's a crisis\") và \"finding solution\" (thiếu \"a\" → \"finding a solution\").",
+        "**P**: chú ý âm cuối /s/ và /z/ ở số nhiều (\"deadlines\", \"orders\", \"error logs\"); trọng âm từ \"developer\" /dɪˈveləpə/ nhấn âm hai và \"November\" /nəʊˈvembə/ nhấn âm hai; phân biệt đuôi -ed: \"trained\" /d/, \"crashed\" /t/, \"started\" /ɪd/. Ngữ điệu nên hạ rõ ở câu kết để tạo cảm giác khép bài chắc chắn.",
+        "**Muốn lên band 8.0**: thay \"heavy pressure\" và \"did a mistake\" bằng collocation chuẩn, soát dứt điểm mạo từ trước danh từ đếm được số ít, và nâng phần cuối từ mức mô tả chung sang phân tích CƠ CHẾ cách anh ấy làm dịu cả nhóm."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a person you know who is good at solving problems under pressure.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about Tuan, my senior tech lead at a software firm in Ho Chi Minh City. I've been working under him for just over a year, ever since I graduated, and he's easily the most composed person I've met in a crisis.\n\nBecause he oversees our payment platform, high-stakes situations come with the territory. Whenever a major client runs a flash sale, ten minutes of downtime costs serious money, so the phone rings the moment anything looks off.\n\nThe clearest example was late one evening last November, on the eve of a massive online promotion. Around nine, our checkout service began timing out. Within minutes, the call had turned chaotic — people were talking over each other, throwing out wild theories, and I was quietly terrified that a line of code I'd pushed earlier had broken the system. Tuan didn't get flustered for a second. He simply asked everyone to mute their mics, shared the live logs, and divided us into two tracks: two of us traced recent database queries while another pair prepared a clean rollback. Meanwhile, he sent a brief, honest update to the client so they wouldn't keep calling. Roughly forty minutes later, we'd narrowed it down to a misconfigured cache setting and brought everything back online.\n\nWhat I admire most is how he separates the problem from the person. In the heat of the moment, there's zero finger-pointing; he slows the room down by lowering his voice, and saves the lessons for the next morning once tempers have cooled. Watching him has taught me that staying calm under pressure isn't really about having all the answers — it's about keeping enough headroom to ask the right next question.",
+      "phanTich": [
+        "**FC**: đi qua đủ 4 ý theo đúng trình tự thẻ với nhịp kể như một cảnh phim thực tế (giới thiệu → tính chất công việc → cao trào lúc 9 giờ tối → phân tích điều ngưỡng mộ và bài học cá nhân). Chuyển ý mượt bằng dấu mốc ngữ cảnh (\"The clearest example was…\", \"Meanwhile…\", \"What I admire most is…\"), hoàn toàn không lặp từ nối máy móc.",
+        "**LR**: từ vựng chính xác, giàu sắc thái công việc nhưng tự nhiên như lời nói hằng ngày: \"composed\", \"high-stakes situations\", \"come with the territory\", \"timing out\", \"talking over each other\", \"get flustered\", \"narrowed it down to\", \"misconfigured\", \"finger-pointing\", \"headroom\". Cụm thành ngữ \"in the heat of the moment\" dùng đúng một lần và rất khớp ngữ cảnh.",
+        "**GRA**: kiểm soát vững nhiều cấu trúc phức: hiện tại hoàn thành tiếp diễn (\"I've been working under him\"), quá khứ hoàn thành đặt nền (\"had turned chaotic\", \"a line of code I'd pushed earlier had broken…\", \"we'd narrowed it down\"), câu chẻ (\"What I admire most is how…\"), cấu trúc tương phản (\"isn't really about… — it's about…\") và danh động từ làm chủ ngữ (\"Watching him has taught me…\").",
+        "**P**: nhấn tương phản rõ ở câu kết: \"ISN'T really about having all the ANswers — it's about keeping enough HEADroom to ask the RIGHT next question\"; trọng âm từ \"composed\" /kəmˈpəʊzd/ (âm hai), \"chaotic\" /keɪˈɒtɪk/ (ch đọc /k/), \"terrified\" /ˈterɪfaɪd/ (âm đầu), \"misconfigured\" /ˌmɪskənˈfɪɡəd/ (âm ba); chú ý nối âm \"working‿under\", \"brought‿everything\" và âm cuối /t/ /d/ ở \"shared\", \"divided\", \"cooled\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Why do you think some people prefer to work out problems completely on their own?",
+      "band": "Band 8.0",
+      "s": "I think it's often a mix of pride and habit. Some people worry that asking for help will make them look less capable, especially at work where everyone's trying to prove themselves. On top of that, figuring something out yourself can feel genuinely satisfying — once you've struggled with a problem and cracked it, the lesson tends to stick much better than if someone simply handed you the answer.",
+      "phanTich": [
+        "**FC**: trả lời trực diện bằng hai lý do bổ sung cho nhau (cái tôi/nỗi ngại bị đánh giá kém và cảm giác thỏa mãn khi tự giải ra), triển khai gọn trong khoảng 25–30 giây với nhịp tự nhiên.",
+        "**LR**: cụm từ gọn và đúng văn nói: \"a mix of pride and habit\", \"look less capable\", \"prove themselves\", \"cracked it\" (giải ra được vấn đề hóc búa), \"the lesson tends to stick\", \"handed you the answer\".",
+        "**GRA**: dùng linh hoạt danh động từ làm chủ ngữ (\"asking for help will…\", \"figuring something out yourself can…\"), mệnh đề quan hệ với \"where\", hiện tại hoàn thành sau \"once\" và câu điều kiện giả định \"than if someone simply handed…\".",
+        "**P**: nhấn nhẹ vào cặp đối \"PRIDE and HABit\" và \"CRACKED it\" để thể hiện thái độ; trọng âm \"capable\" /ˈkeɪpəbl/ (âm đầu), \"genuinely\" /ˈdʒenjuɪnli/ (âm đầu), \"satisfying\" /ˈsætɪsfaɪɪŋ/ (âm đầu); nối âm tự nhiên ở \"mix‿of\", \"look‿less\", \"handed‿you\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some people perform better under pressure while others freeze up?",
+      "band": "Band 8.0",
+      "s": "I'd say a lot of it comes down to how familiar the situation feels and how people interpret that rush of adrenaline. For someone who's practised a skill hundreds of times — a surgeon, say, or an experienced engineer — pressure tends to narrow their focus and cut out distractions, because their habits take over automatically. By contrast, if you're facing something unfamiliar or you're terrified of failing in front of others, the exact same physical response feels overwhelming rather than sharpening. Your working memory gets crowded out by worry, so even simple steps suddenly seem hard to recall. In other words, it's rarely just a matter of willpower; preparation and mindset usually decide which way someone tips.",
+      "phanTich": [
+        "**FC**: đưa ra hai yếu tố giải thích ngay từ câu mở (mức độ quen thuộc và cách diễn giải phản ứng căng thẳng), rồi đối chiếu hai nhóm người bằng ví dụ cụ thể trước khi đúc kết lại cơ chế ở câu cuối. Lập luận liền mạch, không dùng khuôn \"Firstly / Secondly\".",
+        "**LR**: từ vựng chính xác cho tâm lý và hiệu suất: \"comes down to\", \"that rush of adrenaline\", \"narrow their focus\", \"cut out distractions\", \"take over automatically\", \"working memory\", \"crowded out by worry\", \"which way someone tips\".",
+        "**GRA**: kết hợp chêm ví dụ tự nhiên (\"— a surgeon, say, or an experienced engineer —\"), câu điều kiện loại 0 với hai vế song song (\"if you're facing… or you're terrified…\"), bị động (\"gets crowded out\") và mệnh đề danh ngữ (\"which way someone tips\").",
+        "**P**: ngắt nhịp rõ quanh cụm chêm \"a SURgeon, say, / or an exPErienced engiNEER\" và nhấn tương phản \"overWHELMing rather than SHARpening\"; trọng âm \"familiar\" /fəˈmɪliə/ (âm hai), \"interpret\" /ɪnˈtɜːprɪt/ (âm hai), \"adrenaline\" /əˈdrenəlɪn/ (âm hai), \"distractions\" /dɪˈstrækʃnz/ (âm hai); giữ rõ âm cuối /s/ ở \"habits\", \"steps\", \"distractions\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent is the ability to handle stress something people are born with rather than a skill they can learn?",
+      "band": "Band 8.0",
+      "s": "I'd lean towards saying it's mostly learned, though temperament clearly gives some people a head start. You do notice that certain individuals are naturally slower to panic, perhaps because they're less reactive by nature. Even so, staying effective under pressure depends heavily on routines you build over time — things like knowing how to prioritise, breaking a messy task into smaller steps, or simply recognising when you need to pause for ten seconds and breathe. Pilots and emergency workers aren't chosen purely for calm personalities; they're drilled in checklists until steady behaviour becomes second nature. So while genetics might set the baseline, I'd argue that training and experience do most of the heavy lifting.",
+      "phanTich": [
+        "**FC**: câu hỏi mức độ \"To what extent…?\" ⇒ xác lập quan điểm có sắc thái ngay câu đầu (\"mostly learned, though temperament clearly gives some people a head start\"), nhượng bộ phần bẩm sinh, rồi chứng minh phần rèn luyện bằng cơ chế cụ thể và ví dụ nghề phi công/cứu hộ, khép lại bằng câu tổng hợp cân bằng.",
+        "**LR**: dùng thành thục cụm tự nhiên và chính xác: \"lean towards saying\", \"temperament\", \"gives some people a head start\", \"less reactive by nature\", \"prioritise\", \"drilled in checklists\", \"becomes second nature\", \"set the baseline\", \"do most of the heavy lifting\" (ẩn dụ văn nói dùng đúng một lần, rất vừa vặn).",
+        "**GRA**: nhấn mạnh bằng trợ động từ (\"You do notice that…\"), cấu trúc nhượng bộ (\"Even so,…\", \"while genetics might set…\"), liệt kê song song với danh động từ (\"knowing…, breaking…, or simply recognising…\") và bị động (\"aren't chosen…; they're drilled…\").",
+        "**P**: nhấn trợ động từ \"You DO notice\" và tương phản \"set the BASEline\" với \"HEAvy lifting\"; trọng âm \"temperament\" /ˈtemprəmənt/ (âm đầu, 3 âm tiết), \"prioritise\" /praɪˈɒrətaɪz/ (âm hai), \"emergency\" /ɪˈmɜːdʒənsi/ (âm hai), \"genetics\" /dʒəˈnetɪks/ (âm hai); nối âm ở \"head‿start\", \"pause‿for\", \"most‿of\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ 4 ý theo thứ tự nhưng lặp từ nối quen miệng như \"Actually\" và \"And then\", đồng thời có nhịp tự ngắt để chỉnh ý (\"— I mean, I even felt…\") và khép bài hơi đơn giản.",
+      "band8": "Bài 8 chuyển cảnh tự nhiên bằng mốc thời gian và ngữ cảnh (\"The clearest example was…\", \"Meanwhile…\", \"What I admire most is…\"), đẩy được cao trào sự cố và khép bằng nhận xét đúc kết sâu sắc."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có từ vựng đúng mảng IT (\"error logs\", \"roll back\") nhưng vẫn mắc lỗi kết hợp từ như \"heavy pressure\" và \"did a mistake\", diễn đạt còn khá trung tính.",
+      "band8": "Bài 8 chọn từ vừa chính xác vừa có hình ảnh sống động (\"high-stakes situations\", \"come with the territory\", \"get flustered\", \"narrowed it down to\", \"finger-pointing\", \"keeping enough headroom\") mà không hề phô trương."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có mệnh đề quan hệ và câu chẻ nhưng vẫn để lọt lỗi mạo từ quen thuộc ở cuối bài (\"when there is crisis\", \"finding solution\") và chủ yếu dùng quá khứ đơn đều đều.",
+      "band8": "Bài 8 phối hợp nhuần nhuyễn hiện tại hoàn thành tiếp diễn (\"I've been working\"), quá khứ hoàn thành đặt nền (\"a line of code I'd pushed earlier had broken…\"), câu chẻ và tương phản song song, hầu như không lỗi."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 đọc rõ ý nhưng dễ đều giọng ở chuỗi câu tường thuật \"First… And then…\" và dễ rơi âm cuối /s/, /d/ ở các từ kỹ thuật quen thuộc.",
+      "band8": "Bài 8 tạo điểm rơi ngữ điệu tự nhiên qua nhịp chêm giải thích, nhấn tương phản rõ ở câu kết (\"ISN'T really about… — it's about…\") và giữ sắc thái bình tĩnh khớp với nhân vật đang kể."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "keep a cool head",
+      "vi": "giữ được cái đầu lạnh, bình tĩnh xử lý",
+      "viDu": "Even when the client threatened to cancel the contract, our manager kept a cool head and proposed a realistic timeline."
+    },
+    {
+      "en": "come with the territory",
+      "vi": "là điều tất yếu đi kèm với một vai trò/công việc nào đó",
+      "viDu": "Late-night troubleshooting simply comes with the territory when you maintain a live payment system."
+    },
+    {
+      "en": "get flustered",
+      "vi": "bị rối trí, cuống lên",
+      "viDu": "He rarely gets flustered during tough meetings, even when people interrupt him with difficult questions."
+    },
+    {
+      "en": "narrow something down to",
+      "vi": "khoanh vùng, thu hẹp nguyên nhân/lựa chọn xuống còn",
+      "viDu": "By checking the server logs systematically, we narrowed the problem down to a single memory leak."
+    },
+    {
+      "en": "in the heat of the moment",
+      "vi": "trong lúc nóng vội, căng thẳng cao độ",
+      "viDu": "It is easy to say something unfair in the heat of the moment when a deadline is only an hour away."
+    },
+    {
+      "en": "point fingers / finger-pointing",
+      "vi": "đổ lỗi cho người khác",
+      "viDu": "Instead of wasting time on finger-pointing, a good leader gets everyone focused on fixing the immediate issue."
+    },
+    {
+      "en": "freeze up",
+      "vi": "đứng hình, bị đơ không phản ứng được vì căng thẳng",
+      "viDu": "Some students know the material thoroughly, yet they still freeze up as soon as the exam clock starts."
+    },
+    {
+      "en": "talk over each other",
+      "vi": "nói át nhau, tranh nhau nói",
+      "viDu": "Once everyone started talking over each other on the call, it became impossible to make a clear decision."
+    },
+    {
+      "en": "become second nature",
+      "vi": "trở thành phản xạ tự nhiên như bản năng",
+      "viDu": "After years of running emergency drills, following the safety checklist becomes second nature to the crew."
+    },
+    {
+      "en": "give someone a head start",
+      "vi": "cho ai đó một lợi thế xuất phát ban đầu",
+      "viDu": "A naturally calm temperament may give you a head start, but stress management still takes deliberate practice."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "He always under a lot of pressure at work.",
+      "dung": "He's always under a lot of pressure at work.",
+      "viSao": "\"Under pressure\" là cụm giới từ, không phải động từ, nên câu vẫn cần \"be\" (\"He is under pressure\"). Người Việt hay bỏ \"be\" vì tiếng Việt nói \"Anh ấy luôn chịu áp lực\". Collocation hay dùng: \"under intense / enormous pressure\"."
+    },
+    {
+      "sai": "I was afraid that I did a mistake in my code.",
+      "dung": "I was afraid that I'd made a mistake in my code.",
+      "viSao": "Lỗi collocation rất phổ biến do dịch từ \"làm sai\". Luôn dùng \"make a mistake\", không dùng \"do a mistake\"."
+    },
+    {
+      "sai": "When there is crisis, he focuses on finding solution.",
+      "dung": "When there's a crisis, he focuses on finding a solution.",
+      "viSao": "Người Việt hay quên mạo từ \"a/an\" trước danh từ đếm được số ít (\"a crisis\", \"a solution\", \"a deadline\")."
+    },
+    {
+      "sai": "Everyone was very stress and couldn't calm.",
+      "dung": "Everyone was really stressed and couldn't stay calm.",
+      "viSao": "\"Stress\" là danh từ/động từ chứ không phải tính từ mô tả cảm xúc (phải dùng \"stressed\"); còn \"calm\" là tính từ nên cần động từ nối như \"stay calm\" hoặc \"keep calm\"."
+    },
+    {
+      "sai": "Phát âm \"chaotic\" thành /ˈtʃaʊtɪk/ hoặc \"developer\" nhấn âm đầu /ˈdevələpə/.",
+      "dung": "\"chaotic\" /keɪˈɒtɪk/ (ch = /k/, nhấn âm hai) và \"developer\" /dɪˈveləpə/ (nhấn âm hai).",
+      "viSao": "Hai từ rất hay xuất hiện trong chủ đề công việc/sự cố nhưng dễ bị đọc sai phụ âm đầu \"ch\" hoặc đặt nhầm trọng âm sang âm tiết đầu."
+    }
+  ]
+}

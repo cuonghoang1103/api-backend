@@ -1,0 +1,219 @@
+{
+  "id": "noi-049",
+  "nhom": "do-vat",
+  "ten": "A handmade object that someone gave you",
+  "tenVi": "Một món đồ thủ công mà ai đó tặng bạn",
+  "moTa": "Part 1: Gifts & handmade crafts · Part 2: a handmade object that someone gave you · Part 3: craftsmanship, gift-giving culture and mass production",
+  "part1": [
+    {
+      "chuDe": "Giving and receiving gifts",
+      "cau": [
+        "Do you enjoy choosing gifts for other people?",
+        "On what occasions do people in your country usually exchange gifts?",
+        "Do you prefer receiving practical gifts or sentimental ones?"
+      ]
+    },
+    {
+      "chuDe": "Making things by hand",
+      "cau": [
+        "Did you make many things by hand when you were a child?",
+        "Would you like to learn a traditional craft in the future?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a handmade object that someone gave you.\n\nYou should say:\n• what the object is and what it looks like\n• who gave it to you and when you received it\n• how you use or keep it now\n\nand explain why this gift is meaningful to you.",
+    "goiY": [
+      "Chọn MỘT món đồ thủ công nhỏ, gần gũi nhưng có chi tiết cảm quan rõ (chiếc cốc gốm tự nặn, khăn len đan tay, bao sổ da khâu tay…) để dễ tả chất liệu, màu sắc và dấu vết làm bằng tay.",
+      "Ý 1 (món đồ là gì và trông ra sao) tránh chỉ nói \"it is beautiful and cute\": tả trọng lượng, bề mặt men/vải, màu sắc và một \"khuyết điểm đáng yêu\" chứng tỏ là đồ làm thủ công (vành hơi lệch, dấu tay mờ, chữ cái khắc dưới đáy).",
+      "Ý 2 (ai tặng và khi nào) gắn với một dấu mốc cá nhân cụ thể (tốt nghiệp đại học, tối trước ngày đi làm chính thức đầu tiên) để phần giải thích ý nghĩa phía sau có sức nặng tự nhiên.",
+      "Ý 4 (vì sao có ý nghĩa) làm nổi bật SỰ TRÁI TÍNH hoặc công sức của người tặng (ví dụ: chị gái vốn làm kế toán khô khan nhưng vẫn dành ba chiều Chủ nhật đi học gốm), rồi chốt bằng cảm xúc mỗi khi dùng món đồ đó.",
+      "Phối hợp thì linh hoạt: hiện tại đơn khi tả đồ vật và cách dùng bây giờ; quá khứ đơn / quá khứ hoàn thành khi kể lúc được tặng; có thể gài một câu đảo ngữ điều kiện \"Had she simply bought…\" ở đoạn kết."
+    ],
+    "cauChot": [
+      "Have you ever made a gift by hand for someone else?",
+      "Do you think you will still keep this object ten years from now?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Handmade goods and gift-giving",
+      "cau": [
+        "How has the way people choose and exchange gifts changed compared to your parents' generation?",
+        "Why do people often value a handmade gift more than a more expensive item bought from a shop?",
+        "To what extent is it worth paying extra for handmade products when mass-produced alternatives are just as functional?"
+      ]
+    },
+    {
+      "chuDe": "Traditional crafts and the future",
+      "cau": [
+        "What would happen if traditional local crafts disappeared completely from a country's culture?",
+        "Do you think interest in handmade objects will grow or decline as automation and AI advance in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a handmade object that someone gave you.",
+      "band": "Band 7.0",
+      "s": "I'd like to describe a handmade ceramic coffee mug that sits on my desk every day. Visually, it's slightly heavier than a normal mug from a supermarket, and it has a kind of rough — sorry, matte green glaze that fades into brown clay near the bottom. The rim isn't completely round — I mean, you can clearly tell it was shaped by hand rather than by a machine — and my initials are scratched neatly on bottom of the mug.\n\nIt was given to me by my older sister about a year ago, right before I started my first full-time job as a software developer in Hanoi. Actually, I was really surprised when I unwrapped it, because she works as an accountant and she wasn't used to do anything artistic at all. She later told me she had joined a weekend pottery workshop and spent three Sunday afternoons shaping, glazing, and firing it.\n\nNowadays, I use this mug every mornings when I make filter coffee before opening my laptop. And then, as soon as I finish drinking, I always wash it carefully by hand instead of leaving it in the sink with other dishes. When I moved to a new rented room last month, I wrapped it in a thick sweater so it wouldn't crack on the motorbike.\n\nActually, this gift has a very special value in my mind because of the effort behind it. My sister is usually super busy and practical, so the fact that she put a lot of time and heart into making something just for me meant a great deal. Even though it isn't perfect, holding it every morning reminds me to slow down and remember who supports me.",
+      "phanTich": [
+        "**FC**: Bài kể đủ 4 ý theo trình tự hợp lý và giữ được độ dài chuẩn (~282 từ). Tuy nhiên có lặp \"Actually\" (2 lần), dùng \"And then\" hơi cơ học khi nối ý ở đoạn 3, và xuất hiện 2 chỗ dừng tự sửa/giải thích lại (\"rough — sorry, matte…\", \"I mean, you can clearly tell…\") — đúng mức band 7.",
+        "**LR**: Từ vựng mô tả đồ thủ công khá tốt (\"ceramic coffee mug\", \"matte green glaze\", \"pottery workshop\", \"shaping, glazing, and firing\"), nhưng có 2 diễn đạt hơi dịch sát từ tiếng Việt: \"has a very special value in my mind\" (nên dùng \"holds deep sentimental value for me\") và \"put a lot of time and heart into making\" (nên gọn hơn thành \"poured so much time and care into making\").",
+        "**GRA**: Phối hợp được bị động (\"was given to me\", \"was shaped by hand\"), quá khứ hoàn thành (\"had joined\") và nhượng bộ (\"Even though\"). Tuy nhiên còn 3 lỗi ngữ pháp nhỏ điển hình: thiếu mạo từ \"on bottom of the mug\" (phải là \"on the bottom\"), dùng sai cấu trúc \"wasn't used to do\" (phải là \"wasn't used to doing\"), và thêm -s sai sau \"every\" (\"every mornings\" → \"every morning\").",
+        "**P**: Chú ý trọng âm từ \"ceramic\" /səˈræmɪk/ (nhấn âm hai), \"initials\" /ɪˈnɪʃlz/ (âm hai), \"accountant\" /əˈkaʊntənt/ (âm hai), \"sweater\" /ˈswetə/ (đọc /e/, không đọc /iː/); giữ chắc âm cuối /t/ /d/ ở \"scratched\" /skrætʃt/, \"unwrapped\" /ʌnˈræpt/, \"wrapped\" /ræpt/; tránh đọc thừa /z/ ở \"every morning\".",
+        "**Muốn lên band 8.0**: Sửa triệt để lỗi \"be used to + V-ing\", \"every + danh từ số ít\" và mạo từ \"the\"; thay các cụm kể đều đặn bằng chi tiết sắc hơn (ví dụ sự tương phản giữa món đồ gốm mộc và công việc IT trước màn hình)."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a handmade object that someone gave you.",
+      "band": "Band 8.0",
+      "s": "The handmade object that immediately comes to mind is a stoneware coffee mug my older sister made for me. It's a touch heavier than anything you'd pick up in a shop, finished in a speckled sage-green glaze that fades into raw clay near the base. If you look closely, there's a slight wobble along the rim and a faint thumbprint beside the handle, with my initials carved neatly underneath.\n\nShe gave it to me the evening before I started my first full-time job as a junior developer in Hanoi. What caught me completely off guard was that she's a fiercely practical accountant who'd never shown the slightest interest in arts or crafts. As it turned out, she'd quietly signed up for a weekend pottery studio and spent three Sunday afternoons throwing, glazing, and waiting for it to come out of the kiln.\n\nThese days, it's the one mug I reach for every single morning when I brew filter coffee at my desk. I'm ridiculously careful with it — I never leave it near the edge of the table, and I rinse it straight away rather than letting it pile up in the sink. When I moved flats a few months ago, it travelled tucked inside a wool jumper in my backpack.\n\nWhat makes the mug so meaningful isn't really how it looks, charming as it is, but how out of character the gesture was. It was a genuine labour of love from someone who normally shows care by checking my budget. Had she simply ordered a pricey thermal flask online, I'd have appreciated it, of course — yet holding something slightly uneven and unmistakably hers feels like a quiet counterweight to days spent staring at identical digital screens.",
+      "phanTich": [
+        "**FC**: Trình bày trôi chảy, giàu hình ảnh và cảm xúc tiết chế, đi đủ 4 ý theo dòng kể tự nhiên từ diện mạo → bối cảnh nhận quà → cách nâng niu hằng ngày → ý nghĩa sâu xa. Chuyển ý mượt bằng dấu mốc thời gian và đánh giá cá nhân (\"What caught me completely off guard\", \"These days\", \"What makes the mug so meaningful\"), khép lại bằng hình ảnh đối chiếu rất đắt giữa chiếc cốc mộc và màn hình kỹ thuật số.",
+        "**LR**: Chọn từ cực kỳ chính xác cho đồ gốm và sắc thái tình cảm: \"stoneware\", \"speckled sage-green glaze\", \"raw clay\", \"slight wobble along the rim\", \"caught me completely off guard\", \"fiercely practical\", \"throwing… out of the kiln\", \"out of character\", \"unmistakably hers\", \"a quiet counterweight to\". Thành ngữ \"a labour of love\" dùng đúng một lần, hoàn toàn vừa vặn.",
+        "**GRA**: Kiểm soát vững nhiều cấu trúc nâng cao không lỗi: cụm phân từ rút gọn \"finished in…\", cấu trúc \"with + O + V3\" (\"with my initials carved neatly underneath\"), câu chẻ \"What caught me… was that…\", \"What makes the mug so meaningful isn't…, charming as it is, but…\" (kèm đảo ngữ nhượng bộ \"charming as it is\"), và đảo ngữ điều kiện loại 3 \"Had she simply ordered…, I'd have appreciated it\".",
+        "**P**: Trọng âm \"stoneware\" /ˈstəʊnweə/ (âm đầu), \"accountant\" /əˈkaʊntənt/ (âm hai), \"unmistakably\" /ˌʌnmɪˈsteɪkəbli/ (âm ba), \"counterweight\" /ˈkaʊntəweɪt/ (âm đầu), \"identical\" /aɪˈdentɪkl/ (âm hai); chú ý âm cuối \"kiln\" /kɪln/ và đuôi -ed \"carved\" /kɑːvd/, \"tucked\" /tʌkt/; nhấn tương phản \"slightly unEVen and unmistakably HERS\" ↔ \"iDENtical DIGital screens\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer receiving practical gifts or sentimental ones?",
+      "band": "Band 8.0",
+      "s": "To be honest, I lean towards practical gifts — partly because I live in a small rented flat and hate cluttering up my shelves with things that just gather dust. That said, the best presents usually hit a sweet spot between the two: something I genuinely use every day, like a good mug or a sturdy backpack, that still reminds me of the person who chose it.",
+      "phanTich": [
+        "**FC**: Nêu thiên hướng ngay câu đầu kèm lý do thực tế (phòng trọ nhỏ), rồi mở rộng bằng ý dung hoà thông minh (\"hit a sweet spot between the two\") kèm ví dụ cụ thể. Dài ~66 từ, gọn gàng và tự nhiên đúng Part 1.",
+        "**LR**: Collocation tự nhiên, giàu sắc thái đời thường: \"lean towards\", \"cluttering up my shelves\", \"gather dust\", \"hit a sweet spot\", \"sturdy backpack\".",
+        "**GRA**: Phối hợp mượt mệnh đề nguyên nhân \"partly because…\", mệnh đề quan hệ xác định \"things that just gather dust\", chuyển ý nhượng bộ \"That said,\", và mệnh đề quan hệ lồng \"something I genuinely use…, that still reminds me of…\".",
+        "**P**: Trọng âm \"sentimental\" /ˌsentɪˈmentl/ (âm ba), \"cluttering\" /ˈklʌtərɪŋ/ (âm đầu), \"genuinely\" /ˈdʒenjuɪnli/ (âm đầu); nối âm \"lean‿towards\", \"cluttering‿up\", \"gather dust\"; nhấn nhẹ vào \"PRACtical\" và \"USE every day\" để làm rõ quan điểm."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do people often value a handmade gift more than a more expensive item bought from a shop?",
+      "band": "Band 8.0",
+      "s": "I think it comes down to what the gift actually signals: time and attention rather than spare cash. Almost anyone with a bank card can click \"buy now\" in thirty seconds, so a high price tag doesn't necessarily prove that someone thought carefully about you. Making something by hand, on the other hand, demands patience, a willingness to get things slightly wrong, and hours that the giver could easily have spent elsewhere. Because time is the one resource none of us can earn back, receiving a handmade piece feels far more personal. There's also an element of uniqueness — even a small flaw turns the object into a one-off, whereas a luxury brand item is still identical to thousands of others sitting on store shelves.",
+      "phanTich": [
+        "**FC**: Trả lời câu hỏi nguyên nhân bằng lập luận hai tầng sắc bén: tầng thứ nhất là tín hiệu về thời gian và sự để tâm (đối lập hành động bấm \"buy now\" trong 30 giây với nhiều giờ tự làm); tầng thứ hai là tính độc bản của khuyết điểm thủ công so với hàng hiệu sản xuất hàng loạt.",
+        "**LR**: Từ vựng chính xác, sắc thái phân tích tốt: \"comes down to\", \"signals\", \"spare cash\", \"price tag\", \"a willingness to get things slightly wrong\", \"earn back\", \"a one-off\", \"luxury brand item\", \"sitting on store shelves\".",
+        "**GRA**: Mệnh đề danh ngữ \"what the gift actually signals\", cấu trúc tương phản \"rather than\" và \"on the other hand\", danh động từ làm chủ ngữ \"Making something by hand… demands…\", mệnh đề quan hệ rút gọn \"the one resource none of us can earn back\", và liên từ đối lập \"whereas\".",
+        "**P**: Trọng âm \"necessarily\" /ˌnesəˈserəli/ (nhấn âm ba), \"uniqueness\" /juːˈniːknəs/ (âm hai), \"luxury\" /ˈlʌkʃəri/ (âm đầu, đọc /kʃ/), \"identical\" /aɪˈdentɪkl/ (âm hai); nhấn tương phản \"TIME and atTENtion\" ↔ \"SPARE cash\", \"ONE-off\" ↔ \"THOUsands of others\"; ngắt cụm ý gọn trước dấu gạch ngang."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent is it worth paying extra for handmade products when mass-produced alternatives are just as functional?",
+      "band": "Band 8.0",
+      "s": "It really depends on the category of product and what you expect from it. For everyday essentials that wear out quickly — charging cables, say, or basic kitchen utensils — paying triple for a handmade version rarely makes practical sense when a factory-made one does the job reliably. Where the extra cost does seem worthwhile, though, is with items you intend to keep for years, such as leather goods, ceramics, or furniture. With those, you aren't just paying for function; you're paying for durability, repairability, and the livelihood of a skilled artisan rather than a faceless supply chain. So while I wouldn't buy everything handmade, selectively investing in a few well-crafted pieces often works out better in the long run.",
+      "phanTich": [
+        "**FC**: Xử lý xuất sắc câu hỏi mức độ bằng cách tách hai nhóm hàng theo tiêu chí thời gian sử dụng (đồ tiêu hao hằng ngày ↔ đồ dùng bền nhiều năm), đưa ví dụ cụ thể cho cả hai phía, rồi chốt bằng quan điểm cân bằng (\"selectively investing…\").",
+        "**LR**: Vốn từ kinh tế – tiêu dùng linh hoạt, tự nhiên: \"everyday essentials\", \"wear out quickly\", \"makes practical sense\", \"durability\", \"repairability\", \"the livelihood of a skilled artisan\", \"faceless supply chain\", \"well-crafted pieces\", \"works out better in the long run\".",
+        "**GRA**: Câu chẻ nhấn mạnh kết hợp trợ động từ nhấn \"Where the extra cost does seem worthwhile, though, is with…\", cấu trúc đối lập \"you aren't just paying for…; you're paying for…\", mệnh đề nhượng bộ mở đầu câu kết \"while I wouldn't buy everything handmade, …\", và mệnh đề quan hệ rút gọn \"items you intend to keep for years\".",
+        "**P**: Trọng âm \"category\" /ˈkætəɡəri/ (âm đầu), \"utensils\" /juːˈtenslz/ (âm hai), \"durability\" /ˌdjʊərəˈbɪləti/ (âm ba), \"livelihood\" /ˈlaɪvlihʊd/ (âm đầu), \"artisan\" /ˌɑːtɪˈzæn/ (hoặc /ˈɑːtɪzæn/); nhấn trợ động từ \"DOES seem worthwhile\" và đối lập \"FUNCtion\" ↔ \"duraBIlity, repairaBIlity\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 nói đủ 4 ý và mạch rõ nhưng lặp từ nối \"Actually\" (2 lần), nối câu bằng \"And then\" ở đoạn 3, và có 2 chỗ dừng tự sửa/diễn giải lại (\"rough — sorry, matte…\", \"I mean, you can clearly tell…\").",
+      "band8": "Bài 8 mở bài trực diện và chuyển ý linh hoạt theo mạch cảm xúc (\"What caught me completely off guard\", \"These days\", \"What makes the mug so meaningful\"), đồng thời tạo được câu kết sâu sắc đối chiếu đồ thủ công với công việc IT."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 tả được chất liệu cơ bản (\"matte green glaze\", \"pottery workshop\") nhưng có 2 cụm bị ảnh hưởng dịch word-by-word từ tiếng Việt: \"has a very special value in my mind\" và \"put a lot of time and heart into making\".",
+      "band8": "Bài 8 dùng từ chuyên biệt và tinh tế hơn hẳn (\"stoneware\", \"speckled sage-green glaze\", \"slight wobble along the rim\", \"out of character\", \"quiet counterweight\") và chêm đúng chỗ thành ngữ \"a labour of love\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 vẫn mắc 3 lỗi ngữ pháp cơ bản điển hình của người Việt: \"on bottom of the mug\" (thiếu mạo từ \"the\"), \"wasn't used to do\" (sai dạng V-ing sau \"be used to\"), và \"every mornings\" (thêm -s sau \"every\").",
+      "band8": "Bài 8 sạch lỗi và vận dụng mượt nhiều cấu trúc nâng cao: \"with my initials carved neatly underneath\", câu chẻ kèm đảo ngữ nhượng bộ (\"What makes the mug so meaningful isn't…, charming as it is, but…\") và đảo ngữ điều kiện loại 3 (\"Had she simply ordered…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ vấp ở âm cuối /s/ (thêm thừa trong \"every mornings\") và cụm phụ âm đuôi -ed (\"scratched\", \"unwrapped\"), ngữ điệu kể chuyện đều đều nên đoạn nói về ý nghĩa món quà chưa thật sự nổi bật.",
+      "band8": "Bài 8 nhấn tương phản rõ ở câu kết (\"slightly unEVen and unmistakably HERS\" ↔ \"iDENtical DIGital screens\"), xử lý gọn các từ nhiều âm tiết như \"unmistakably\" và \"counterweight\", kết hợp ngắt nhịp chậm ở vế đảo ngữ."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "a labour of love",
+      "vi": "một việc/món đồ làm ra hoàn toàn bằng tâm huyết và tình cảm chứ không vì tiền",
+      "viDu": "Knitting that wool scarf took her three winters, so it really was a labour of love."
+    },
+    {
+      "en": "catch someone off guard",
+      "vi": "khiến ai đó bất ngờ hoàn toàn, không kịp trở tay",
+      "viDu": "Her handmade birthday gift caught me completely off guard because she rarely does crafts."
+    },
+    {
+      "en": "out of character",
+      "vi": "khác hẳn tính cách, thói quen thường ngày của ai đó",
+      "viDu": "Signing up for a weekend pottery class was totally out of character for my pragmatic sister."
+    },
+    {
+      "en": "hold deep sentimental value",
+      "vi": "mang giá trị tinh thần sâu sắc",
+      "viDu": "Even though the wooden box cost almost nothing to make, it holds deep sentimental value for our family."
+    },
+    {
+      "en": "hit a sweet spot",
+      "vi": "đạt được điểm cân bằng lý tưởng giữa hai yếu tố",
+      "viDu": "A hand-stitched notebook hits a sweet spot between practical usefulness and personal thoughtfulness."
+    },
+    {
+      "en": "gather dust",
+      "vi": "bị bỏ xó bám bụi vì không ai dùng đến",
+      "viDu": "I'd rather receive something modest I'll actually use than a decorative ornament that just gathers dust."
+    },
+    {
+      "en": "a one-off",
+      "vi": "món đồ độc bản, chỉ có duy nhất một cái",
+      "viDu": "Because each ceramic bowl is glazed by hand, every single piece is essentially a one-off."
+    },
+    {
+      "en": "wear out quickly",
+      "vi": "nhanh hỏng, nhanh mòn khi sử dụng",
+      "viDu": "There is little point spending a fortune on everyday essentials that wear out quickly."
+    },
+    {
+      "en": "a quiet counterweight to",
+      "vi": "một đối trọng dịu nhẹ, giúp cân bằng lại (điều gì đó căng thẳng/lạnh lẽo)",
+      "viDu": "Working with clay at weekends has become a quiet counterweight to spending forty hours a week writing code."
+    },
+    {
+      "en": "the livelihood of a skilled artisan",
+      "vi": "kế sinh nhai của một nghệ nhân lành nghề",
+      "viDu": "Paying a bit extra for local pottery helps sustain the livelihood of a skilled artisan."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "She wasn't used to do anything artistic.",
+      "dung": "She wasn't used to doing anything artistic.",
+      "viSao": "\"Be used to\" (quen với việc gì) đi với danh từ hoặc V-ing, khác với \"used to + V nguyên mẫu\" (đã từng làm gì trong quá khứ)."
+    },
+    {
+      "sai": "I use this mug every mornings before work.",
+      "dung": "I use this mug every morning before work.",
+      "viSao": "Sau \"every\" luôn là danh từ đếm được số ít (\"every morning\", \"every day\"), không thêm -s."
+    },
+    {
+      "sai": "My initials are carved on bottom of the mug.",
+      "dung": "My initials are carved on the bottom of the mug.",
+      "viSao": "Cụm chỉ vị trí \"on the bottom of / at the top of / in the middle of\" luôn cần mạo từ \"the\"."
+    },
+    {
+      "sai": "This gift has a very special value in my mind.",
+      "dung": "This gift holds deep sentimental value for me / means a great deal to me.",
+      "viSao": "Dịch thẳng \"có giá trị đặc biệt trong tâm trí tôi\" nghe gượng; tiếng Anh tự nhiên dùng \"hold sentimental value\" hoặc \"mean a great deal to someone\"."
+    },
+    {
+      "sai": "Đọc \"ceramic\" nhấn âm đầu /ˈserəmɪk/ và \"luxury\" đọc thành /lắc-xơ-ri/.",
+      "dung": "ceramic /səˈræmɪk/ (nhấn âm 2) · luxury /ˈlʌkʃəri/ (nhấn âm 1, cụm x = /kʃ/).",
+      "viSao": "Sai trọng âm và sai phụ âm giữa ở các từ mô tả chất liệu và phân khúc hàng hoá là lỗi phát âm phổ biến của người Việt ở chủ đề đồ vật."
+    }
+  ]
+}

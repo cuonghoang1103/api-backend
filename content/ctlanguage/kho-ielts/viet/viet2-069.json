@@ -1,0 +1,145 @@
+{
+  "id": "viet2-069",
+  "task": 2,
+  "dang": "adv-disadv",
+  "chuDe": "childhood",
+  "ten": "Structured after-school activities for children",
+  "de": "In many places, school-age children now spend much of their free time in structured after-school programmes, such as music lessons, sports coaching and academic clubs, rather than playing freely on their own.\n\nDo the advantages of this trend outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Ở nhiều nơi, trẻ em trong độ tuổi đi học hiện nay dành phần lớn thời gian rảnh cho các chương trình ngoại khoá có tổ chức như lớp học nhạc, huấn luyện thể thao và câu lạc bộ học thuật, thay vì tự do vui chơi theo ý mình. Lợi ích của xu hướng này có vượt trội hơn bất lợi hay không?",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại bối cảnh trẻ em ngày càng kín lịch với các lớp ngoại khoá có tổ chức thay vì chơi tự do. Nêu rõ lập trường: dù có những lợi ích nhất định, bất lợi sẽ vượt trội khi các hoạt động này lấn át hoàn toàn thời gian chơi tự do và nghỉ ngơi."
+    },
+    {
+      "phan": "Body 1 (Lợi ích — nhượng bộ)",
+      "y": "Thừa nhận hai lợi ích thực tế: (1) dưới sự hướng dẫn bài bản, trẻ học được kỹ năng chuyên biệt (nhạc cụ, bơi lội, thể thao) và rèn tính kỷ luật qua quá trình luyện tập; (2) giải quyết nhu cầu trông nom an toàn cho phụ huynh đi làm, giúp trẻ tránh lạm dụng màn hình."
+    },
+    {
+      "phan": "Body 2 (Bất lợi vượt trội)",
+      "y": "Phân tích hai hệ quả lớn khi lịch trình quá dày: (1) mất không gian chơi tự do — nơi trẻ tự nghĩ trò chơi, thương lượng luật với bạn bè, qua đó phát triển trí tưởng tượng, tự chủ và giải quyết mâu thuẫn; (2) kiệt sức và áp lực sớm khi liên tục di chuyển giữa các lớp, làm mất thời gian trò chuyện thư thả cùng gia đình."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại lập trường: hoạt động có tổ chức chỉ phát huy tác dụng khi ở mức vừa phải; một khi chúng chiếm hết khoảng trống cho sự tự chủ và hồi phục, cái giá phải trả lớn hơn lợi ích đạt được."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "structured after-school programmes",
+      "vi": "các chương trình ngoại khoá có tổ chức"
+    },
+    {
+      "en": "unstructured play",
+      "vi": "vui chơi tự do, không theo khuôn khổ định sẵn"
+    },
+    {
+      "en": "crowd out",
+      "vi": "lấn át, đẩy ra ngoài (chiếm mất chỗ của thứ khác)"
+    },
+    {
+      "en": "developmental gains",
+      "vi": "những lợi ích về mặt phát triển"
+    },
+    {
+      "en": "skilled guidance",
+      "vi": "sự hướng dẫn có chuyên môn"
+    },
+    {
+      "en": "offer peace of mind",
+      "vi": "mang lại sự yên tâm"
+    },
+    {
+      "en": "passive scrolling",
+      "vi": "việc lướt màn hình thụ động"
+    },
+    {
+      "en": "self-regulation",
+      "vi": "khả năng tự điều chỉnh bản thân"
+    },
+    {
+      "en": "conflict resolution",
+      "vi": "kỹ năng giải quyết mâu thuẫn"
+    },
+    {
+      "en": "emotional wellbeing",
+      "vi": "sức khoẻ tinh thần / cảm xúc"
+    },
+    {
+      "en": "in moderation",
+      "vi": "ở mức độ vừa phải"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Today, many school-age children spend a large part of their afternoon in organised activities such as music classes, sports teams and tutoring clubs, instead of playing freely at home. While these programmes offer clear benefits for children's development, I believe that the disadvantages outweigh the advantages when their schedule becomes too full.\n\nOn the one hand, structured after-school activities can help young people build useful skills at an early age. For example, children who join in team sports or music lessons often learn discipline, time management and how to cooperate with others. Moreover, these classes keep children in a safe environment while their parents are still at work, so they spend less time watching television or playing video games. In addition, taking part in organised clubs allows children to discover new talents and make new friends outside their regular school class.\n\nOn the other hand, spending too much time on scheduled activities can bring negative effects on children's wellbeing. Firstly, children who rush from school to several evening classes often feels exhausted and have very little time to relax. Without enough rest, their academic performance and mood can suffer. Secondly, an overly busy routine reduces the opportunity for unstructured play, which is essential for creativity. When adults always plan what children should do, young people may struggle to entertain themselves or solve problems independently. Furthermore, tight schedules leave families with less free time to eat together and talk about their daily life.\n\nIn conclusion, although organised after-school programmes provide valuable skills and safe supervision, the drawbacks are more significant if children have almost no free time left. Parents should ensure that their children maintain a healthy balance between structured learning and independent play.",
+      "nhanXet": [
+        "**TR** Trả lời đủ cả hai mặt lợi – hại và nêu lập trường rõ ràng ngay mở bài (\"I believe that the disadvantages outweigh the advantages when their schedule becomes too full\"), giữ nhất quán tới kết bài. Tuy nhiên, một số ý còn hơi khái quát (ví dụ \"discover new talents and make new friends\", \"academic performance and mood can suffer\") và chưa triển khai thành tình huống cụ thể để làm rõ vì sao mất thời gian chơi tự do lại ảnh hưởng lâu dài.",
+        "**CC** Bố cục 4 đoạn rõ ràng, mỗi đoạn một chức năng. Tuy vậy, việc chuyển ý còn mang tính khuôn mẫu khi dùng dày các từ nối đầu câu (\"On the one hand\", \"Moreover\", \"In addition\", \"On the other hand\", \"Firstly\", \"Secondly\", \"Furthermore\", \"In conclusion\"), khiến mạch đọc hơi máy móc thay vì liên kết tự nhiên bằng tham chiếu.",
+        "**LR** Từ vựng chủ đề khá tốt (\"structured after-school activities\", \"overly busy routine\", \"unstructured play\", \"safe supervision\"), nhưng còn hai chỗ kết hợp từ chưa thật tự nhiên: \"join in team sports\" nên sửa thành \"take part in team sports\" hoặc \"join sports teams\", và \"bring negative effects on\" nên đổi thành \"have a negative effect on\" hoặc \"adversely affect\".",
+        "**GRA** Câu phức đa dạng (mệnh đề quan hệ, mệnh đề \"While\", câu điều kiện \"if\"), nhưng còn ba lỗi ngữ pháp nhỏ thường gặp ở người Việt: (1) \"children who rush from school to several evening classes often **feels** exhausted\" → \"**feel**\" (hoà hợp chủ–vị với chủ ngữ số nhiều \"children\" ở xa động từ); (2) \"a large part of their **afternoon**\" → \"**afternoons**\" (số nhiều tương ứng với \"many school-age children\"); (3) \"talk about their daily **life**\" → \"daily **lives**\".",
+        "**Muốn lên band 8.0** Giảm bớt từ nối liệt kê kiểu \"Moreover / In addition / Furthermore\" bằng cách nối ý qua đại từ tham chiếu, đào sâu cơ chế tác động của chơi tự do bằng ví dụ cụ thể (trẻ tự đặt luật chơi, tự xử lý tranh cãi), và rà soát kỹ hoà hợp chủ–vị cùng danh từ số ít/số nhiều."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Across many cities, the afternoons of school-age children are now mapped out almost as tightly as an adult working week, filled with sports coaching, music tuition and enrichment clubs. Although structured programmes provide genuine developmental gains, I believe their drawbacks outweigh their benefits once they crowd out unstructured play and simple rest.\n\nThere is little doubt that well-run after-school activities serve a constructive purpose. Under skilled guidance, children can acquire abilities—from swimming to playing the violin—that most parents cannot teach at home, while learning the patience required to improve over months of practice. Such programmes also answer a practical need for working families: knowing a child is supervised on a football pitch or in a chess club offers peace of mind and provides a healthier alternative to hours of passive scrolling on a tablet.\n\nYet when organised sessions occupy nearly every waking hour after school, the hidden costs become substantial. Unstructured play is not wasted time; when children invent their own games in a park or negotiate the rules of a neighbourhood match without a coach stepping in, they practise imagination, self-regulation and conflict resolution. Removing that freedom risks producing capable rule-followers who feel lost whenever no instructions are given. Equally concerning is sheer fatigue. A ten-year-old shuttled from school to piano practice and then to an English class often arrives home too drained for unhurried family conversation or quiet reading, turning childhood itself into a cycle of performance and deadlines.\n\nIn conclusion, organised after-school activities are valuable in moderation, as they nurture specific skills in a safe setting. However, when they leave little room for autonomy, boredom and recovery, the long-term cost to a child's creativity and emotional wellbeing outweighs those advantages.",
+      "nhanXet": [
+        "**TR** Lập trường sắc nét, có điều kiện rõ ràng ngay từ mở bài (\"once they crowd out unstructured play and simple rest\") và nhất quán tới câu kết. Ý được đào sâu theo chuỗi nguyên nhân – hệ quả kèm ví dụ giàu hình ảnh: trẻ tự đặt luật trong trận bóng xóm giúp rèn \"self-regulation and conflict resolution\", còn đứa trẻ 10 tuổi chạy sô giữa lớp piano và tiếng Anh minh hoạ trực tiếp cho tình trạng kiệt sức.",
+        "**CC** Mạch chuyển giữa các đoạn và trong từng đoạn rất mượt, hầu như không dùng từ nối liệt kê cơ học. Liên kết dựa vào tham chiếu và logic đối lập (\"Such programmes\", \"Yet when organised sessions…\", \"Removing that freedom\", \"Equally concerning is sheer fatigue\", \"those advantages\"), đúng đặc trưng liên kết tự nhiên của band 8.",
+        "**LR** Vốn từ rộng, chính xác và tự nhiên, không phô trương: \"mapped out\", \"enrichment clubs\", \"crowd out\", \"developmental gains\", \"passive scrolling\", \"capable rule-followers\", \"unhurried family conversation\", \"in moderation\". Kết hợp từ chuẩn xác xuyên suốt bài.",
+        "**GRA** Cấu trúc câu phong phú và linh hoạt: cụm phân từ mở rộng (\"filled with…\", \"shuttled from…\", \"turning childhood itself into…\"), gạch ngang chêm bổ sung (\"—from swimming to playing the violin—\"), chủ ngữ V-ing (\"Removing that freedom risks producing…\"), đảo ngữ nhấn mạnh (\"Equally concerning is sheer fatigue\"). Toàn bài không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Đủ hai mặt lợi – hại nhưng lập luận còn dừng ở mức nêu ý tổng quát như \"discover new talents and make new friends\" hay \"academic performance and mood can suffer\" mà chưa phân tích cơ chế tâm lý.",
+      "band8": "Giải thích sâu cơ chế tác động qua tình huống cụ thể: trẻ tự thương lượng luật chơi không có huấn luyện viên giúp hình thành \"self-regulation and conflict resolution\", còn lịch chạy sô biến tuổi thơ thành \"a cycle of performance and deadlines\"."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa nhiều vào các từ nối đầu câu khuôn mẫu như \"On the one hand\", \"Moreover\", \"In addition\", \"Firstly\", \"Secondly\", \"Furthermore\" nên nhịp đoạn còn hơi cứng.",
+      "band8": "Liên kết liền mạch bằng tham chiếu và chuyển ý theo nghĩa như \"Such programmes\", \"Removing that freedom\", \"Equally concerning is sheer fatigue\", không gây cảm giác liệt kê."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng đáp ứng tốt chủ đề nhưng còn hai cụm chưa chuẩn tự nhiên là \"join in team sports\" và \"bring negative effects on\".",
+      "band8": "Dùng từ giàu sắc thái, chính xác và hoàn toàn tự nhiên như \"mapped out\", \"crowd out\", \"passive scrolling\", \"capable rule-followers\", \"unhurried family conversation\" mà không sai collocation."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Có câu phức tốt nhưng vướng ba lỗi nhỏ về hoà hợp chủ–vị (\"children who rush… often feels\") và số ít/số nhiều (\"their afternoon\", \"their daily life\").",
+      "band8": "Kiểm soát hoàn hảo nhiều cấu trúc bậc cao như đảo ngữ \"Equally concerning is sheer fatigue\", cụm phân từ \"A ten-year-old shuttled from…\" và câu chêm giải thích, không mắc lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Children join in many after-school activities.",
+      "dung": "Children take part in / participate in many after-school activities.",
+      "viSao": "\"join in\" thường dùng cho việc nhập cuộc một trò chơi hay cuộc trò chuyện đang diễn ra; với câu lạc bộ hoặc hoạt động ngoại khoá, dùng \"join + N\" (không có \"in\") hoặc \"take part in\"."
+    },
+    {
+      "sai": "Busy schedules bring negative effects on children's health.",
+      "dung": "Busy schedules have a negative effect on children's health.",
+      "viSao": "Dịch trực tiếp từ \"mang lại tác động xấu\" dễ tạo ra \"bring effects on\"; trong tiếng Anh chuẩn, \"effect\" đi với động từ \"have\" (have an effect on)."
+    },
+    {
+      "sai": "Children who attend many evening classes often feels tired.",
+      "dung": "Children who attend many evening classes often feel tired.",
+      "viSao": "Khi chủ ngữ số nhiều (\"Children\") bị tách xa động từ bởi mệnh đề quan hệ, người Việt hay chia nhầm động từ ở dạng số ít."
+    },
+    {
+      "sai": "Parents want their children to have a free time to relax.",
+      "dung": "Parents want their children to have free time to relax.",
+      "viSao": "\"time\" với nghĩa thời gian nói chung là danh từ không đếm được, không đi với mạo từ \"a\"."
+    },
+    {
+      "sai": "There are both advantages and disadvantages, so it depends on each family.",
+      "dung": "While these activities offer clear benefits, their drawbacks outweigh the advantages when schedules leave no room for free play.",
+      "viSao": "Với câu hỏi \"Do the advantages outweigh the disadvantages?\", kết luận lửng lơ kiểu \"tuỳ gia đình\" sẽ khiến tiêu chí Task Response bị kéo xuống vì thiếu lập trường rõ ràng."
+    }
+  ]
+}

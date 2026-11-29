@@ -1,0 +1,191 @@
+{
+  "id": "viet1-003",
+  "task": 1,
+  "dang": "line",
+  "chuDe": "technology",
+  "ten": "Households with internet access in three countries, 1998–2023",
+  "de": "The line graph below shows the percentage of households with internet access in three countries between 1998 and 2023.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ đường dưới đây cho thấy tỉ lệ phần trăm hộ gia đình có kết nối internet tại ba quốc gia từ năm 1998 đến năm 2023.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và trình bày những đặc điểm chính, đồng thời so sánh khi phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "line",
+    "title": "Households with internet access in three countries, 1998–2023",
+    "unit": "% of households",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": [
+      "1998",
+      "2003",
+      "2008",
+      "2013",
+      "2018",
+      "2023"
+    ],
+    "series": [
+      {
+        "name": "Country A",
+        "values": [
+          28,
+          50,
+          70,
+          82,
+          87,
+          90
+        ]
+      },
+      {
+        "name": "Country B",
+        "values": [
+          14,
+          30,
+          56,
+          78,
+          91,
+          96
+        ]
+      },
+      {
+        "name": "Country C",
+        "values": [
+          4,
+          9,
+          20,
+          38,
+          62,
+          76
+        ]
+      }
+    ]
+  },
+  "moTaSo": "Line graph showing the percentage of households with internet access in three fictional countries (Country A, Country B, Country C) measured every five years from 1998 to 2023. Country A: 28% (1998), 50% (2003), 70% (2008), 82% (2013), 87% (2018), 90% (2023). Country B: 14% (1998), 30% (2003), 56% (2008), 78% (2013), 91% (2018), 96% (2023). Country C: 4% (1998), 9% (2003), 20% (2008), 38% (2013), 62% (2018), 76% (2023). Main features: strong upward trend in all three countries over the 25-year span; Country A started highest (28%, double Country B's 14%) and led until 2013 before its growth slowed to end at 90%; Country B saw the largest overall increase (+82 percentage points), overtaking Country A between 2013 and 2018 to finish highest at 96%; Country C remained lowest throughout, rising slowly to 20% by 2008 before surging to 76% in 2023 and narrowing the gap with Country A to 14 percentage points.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề: biểu đồ đường theo dõi tỉ lệ hộ gia đình có kết nối internet ở ba quốc gia trong giai đoạn một phần tư thế kỷ từ 1998 đến 2023."
+    },
+    {
+      "phan": "Overview",
+      "y": "Nêu xu hướng chung và các điểm nổi bật (không kèm số): cả ba nước đều tăng mạnh từ mức thiểu số lên phổ biến; Country A dẫn đầu phần lớn thời gian nhưng Country B tăng tổng cộng mạnh nhất và vượt lên dẫn đầu ở thập niên cuối; Country C luôn thấp nhất nhưng thu hẹp đáng kể khoảng cách sau năm 2008."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Nhóm hai nước dẫn đầu và sự đảo ngôi (Country A & Country B): năm 1998 Country A dẫn đầu ở 28% (gấp đôi Country B ở 14%); Country A tăng nhanh tới 70% (2008) rồi chậm dần đạt 90% (2023); trong khi đó Country B tăng đều và mạnh từ 30% (2003) lên 78% (2013), vượt Country A lên 91% (2018) và đạt 96% (2023)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Quỹ đạo bứt tốc muộn của Country C và đối chiếu cuối kỳ: khởi điểm rất thấp 4% (1998), tăng chậm lên 9% (2003) và 20% (2008), sau đó tăng tốc mạnh lên 38% (2013), 62% (2018) và kết thúc ở 76% (2023) — vượt ba phần tư số hộ và chỉ còn kém Country A 14 điểm phần trăm."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "home connectivity",
+      "vi": "kết nối mạng tại nhà"
+    },
+    {
+      "en": "clear front-runner",
+      "vi": "quốc gia dẫn đầu rõ rệt"
+    },
+    {
+      "en": "lose momentum",
+      "vi": "mất đà tăng / chậm lại"
+    },
+    {
+      "en": "edge up to",
+      "vi": "nhích dần lên mức"
+    },
+    {
+      "en": "sustained upward trajectory",
+      "vi": "quỹ đạo đi lên bền bỉ"
+    },
+    {
+      "en": "overtake / surpass",
+      "vi": "vượt qua (về tỉ lệ/số liệu)"
+    },
+    {
+      "en": "near-universal coverage",
+      "vi": "độ phủ gần như toàn dân"
+    },
+    {
+      "en": "delayed surge",
+      "vi": "đợt tăng vọt đến muộn"
+    },
+    {
+      "en": "lag behind",
+      "vi": "tụt lại phía sau"
+    },
+    {
+      "en": "percentage points",
+      "vi": "điểm phần trăm (hiệu của hai tỉ lệ %)"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The line graph shows the proportion of households that had internet access in three countries from 1998 to 2023.\n\nOverall, internet access rose sharply in all three countries over the period. Although Country A started as the highest, Country B overtook it in the last decade to finish in first place, while Country C remained the lowest throughout.\n\nRegarding Country A, household access stood in 28% in 1998, which was twice as high as Country B at 14%. Country A climbed quickly to 50% in 2003 and 70% in 2008, before growing more slowly to reach to 90% in 2023. In contrast, Country B experienced steady and rapid growth, rising from 30% in 2003 to 78% in 2013. Moreover, it surpassed Country A by 2018 at 91% and ended at 96% in 2023, 6% ahead of Country A.\n\nAs for Country C, it started at just 4% in 1998 and grew slowly to 9% in 2003 and 20% in 2008. After that, it witnessed a big increase, climbing to 38% in 2013, 62% in 2018, and finally 76% in 2023.",
+      "nhanXet": [
+        "**TA** Báo cáo chính xác xu hướng lớn, thời điểm đảo ngôi và đầy đủ số liệu then chốt. Tuy nhiên đoạn về Country C chủ yếu liệt kê tuần tự sáu mốc năm mà thiếu phép so sánh tương quan cuối kỳ (chỉ còn kém Country A bao nhiêu điểm phần trăm), đồng thời nhầm đơn vị hiệu số ở cuối thân 1 (\"6% ahead\" phải là \"six percentage points ahead\").",
+        "**CC** Chia đoạn rõ ràng (A & B ở thân 1, C ở thân 2), nhưng cách mở câu và nối ý còn khuôn mẫu với hàng loạt cụm chuyển đầu câu (\"Regarding\", \"In contrast\", \"Moreover\", \"As for\", \"After that\").",
+        "**LR** Sử dụng được nhiều động từ tăng trưởng phù hợp (\"climbed quickly\", \"surpassed\", \"rose sharply\"), nhưng vẫn có cụm thiếu trang trọng hoặc kém sắc như \"a big increase\" (nên dùng \"a sharp acceleration\" hoặc \"a marked surge\") và nhầm \"%\" với \"percentage points\".",
+        "**GRA** Kiểm soát khá tốt thì quá khứ đơn, mệnh đề quan hệ và cụm phân từ, nhưng còn hai lỗi ngữ pháp nhỏ về giới từ: (1) \"stood in 28%\" sai giới từ đi với mức số liệu → sửa \"stood at 28%\"; (2) \"to reach to 90%\" thừa giới từ \"to\" vì \"reach\" là ngoại động từ → sửa \"to reach 90%\".",
+        "**Muốn lên band 8.0** Bỏ thói quen liệt kê từng mốc năm đơn lẻ ở Country C để nhấn vào hai pha tăng chậm/tăng vọt kèm so sánh cuối kỳ, dùng đúng \"percentage points\", và đa dạng hoá cách chuyển ý thay cho \"Regarding / As for / Moreover\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The line graph tracks the proportion of households with internet access across three nations over a quarter-century from 1998 to 2023.\n\nOverall, home connectivity expanded dramatically in all three countries, shifting from a minority service to the norm. While Country A led for most of the period, Country B recorded the steepest total rise and overtook it in the final decade; Country C lagged behind throughout, yet narrowed the gap considerably after 2008.\n\nIn 1998, Country A was the clear front-runner at 28%, double Country B's figure of 14%. Access in Country A climbed swiftly to 50% in 2003 and 70% by 2008, before losing momentum and edging up to 90% in 2023. Country B followed a more sustained upward trajectory: after rising from 30% in 2003 to 78% in 2013, it surpassed Country A to reach 91% in 2018 and achieved near-universal coverage of 96% by 2023.\n\nCountry C experienced a delayed surge. Beginning at just 4% in 1998, its rate rose modestly to 9% in 2003 and 20% in 2008. Thereafter, adoption accelerated sharply, jumping to 38% in 2013 and 62% in 2018 before finishing at 76%—over three quarters of households, and just 14 percentage points behind Country A.",
+      "nhanXet": [
+        "**TA** Chọn lọc và đối chiếu số liệu rất thuyết phục: overview tóm được cả bức tranh phổ cập chung, sự đảo ngôi giữa Country A và B, lẫn việc Country C thu hẹp khoảng cách sau 2008. Hai thân bài không kể máy móc từng điểm mà làm nổi bật tốc độ tăng trưởng khác nhau và chốt bằng phép so sánh chuẩn xác (\"over three quarters of households, and just 14 percentage points behind Country A\").",
+        "**CC** Mạch văn gọn và tự nhiên: thân 1 đặt hai nước dẫn đầu cạnh nhau để làm rõ điểm giao cắt, thân 2 mở bằng câu chủ đề cô đọng (\"Country C experienced a delayed surge.\") định khung cho cả đoạn. Liên kết dùng tham chiếu và mốc thời gian (\"its rate\", \"Thereafter\") thay vì chuỗi từ nối đầu câu lặp khuôn.",
+        "**LR** Từ vựng học thuật giàu sắc thái và hoàn toàn tự nhiên: \"a quarter-century\", \"home connectivity\", \"from a minority service to the norm\", \"clear front-runner\", \"losing momentum and edging up\", \"sustained upward trajectory\", \"near-universal coverage\", \"delayed surge\", \"adoption accelerated sharply\". Dùng chuẩn đơn vị \"percentage points\".",
+        "**GRA** Cấu trúc linh hoạt, hầu như không lặp mẫu câu và không mắc lỗi: kết hợp mệnh đề nhượng bộ (\"While...\"), dấu chấm phẩy và dấu hai chấm nối mạch hợp lý, cụm phân từ mở câu và kết câu (\"Beginning at...\", \"jumping to... before finishing at...\"), cùng thì quá khứ đơn nhất quán cho giai đoạn 1998–2023."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ điểm đảo ngôi nhưng kết đoạn Country C bằng liệt kê ba mốc năm liên tiếp và nhầm \"6% ahead\" thay vì điểm phần trăm.",
+      "band8": "Nhấn rõ hai pha phát triển của từng đường, bổ sung nhận xét thu hẹp khoảng cách trong overview và chốt bằng đối chiếu chuẩn xác (\"just 14 percentage points behind Country A\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc vào nhóm từ chuyển đoạn đầu câu quen thuộc (\"Regarding Country A\", \"In contrast\", \"Moreover\", \"As for Country C\").",
+      "band8": "Chuyển mạch tự nhiên bằng câu chủ đề gọn (\"Country C experienced a delayed surge.\") và mốc thời gian tích hợp vào câu (\"In 1998\", \"Thereafter\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng diễn đạt chung chung, hơi thiếu trang trọng như \"witnessed a big increase\" và lặp \"Country A / Country B / internet access\".",
+      "band8": "Biến hoá từ ngữ tự nhiên và chính xác: \"home connectivity\", \"losing momentum and edging up\", \"near-universal coverage\", \"adoption accelerated sharply\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn hai lỗi giới từ tiêu biểu (\"stood in 28%\" và \"to reach to 90%\"), độ đa dạng cấu trúc ở mức khá nhưng còn đều.",
+      "band8": "Không mắc lỗi ngữ pháp; sử dụng linh hoạt mệnh đề nhượng bộ, dấu hai chấm giải thích, cụm phân từ rút gọn và dấu gạch ngang nhấn mạnh số liệu đối chiếu."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Country A climbed slowly to reach to 90% in 2023.",
+      "dung": "Country A edged up to reach 90% in 2023.",
+      "viSao": "'Reach' là ngoại động từ đi thẳng với tân ngữ (reach 90%), không có 'to' theo sau. Chỉ dùng 'to' với các nội động từ như 'rise to', 'climb to', 'increase to'."
+    },
+    {
+      "sai": "In 1998, household internet access stood in 28%.",
+      "dung": "In 1998, household internet access stood at 28%.",
+      "viSao": "Khi nêu mức cụ thể của một tỉ lệ hoặc con số, tiếng Anh dùng giới từ 'at' (stand at, start at, peak at, finish at), không dùng 'in' hay 'with'."
+    },
+    {
+      "sai": "In 2023, Country B was 6% higher than Country A.",
+      "dung": "In 2023, Country B was 6 percentage points ahead of Country A.",
+      "viSao": "Hiệu của 96% và 90% là 6 ĐIỂM PHẦN TRĂM (percentage points), không phải 6% (vì 96% hơn 90% khoảng 6,7% về tỉ lệ tương đối). Đây là lỗi học thuật rất hay bị trừ điểm Task Achievement/LR ở band 7–8."
+    },
+    {
+      "sai": "Country C witnessed a big increase after 2008.",
+      "dung": "Country C experienced a sharp surge (hoặc a marked rise) after 2008.",
+      "viSao": "'Big' là tính từ thông tục, không phù hợp văn phong IELTS Academic Task 1. Hãy dùng 'sharp', 'steep', 'dramatic' hoặc 'marked'."
+    },
+    {
+      "sai": "From 1998 to 2023, internet access increases dramatically in all three countries.",
+      "dung": "From 1998 to 2023, internet access increased dramatically in all three countries.",
+      "viSao": "Mọi mốc năm trên biểu đồ (1998–2023) đều đã kết thúc trong quá khứ nên toàn bộ bài phải dùng thì quá khứ đơn, không dùng thì hiện tại đơn."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "viet2-005",
+  "task": 2,
+  "dang": "opinion",
+  "chuDe": "media",
+  "ten": "Banning commercial advertising aimed at children",
+  "de": "Commercial advertisements directed specifically at children should be banned completely across all media, including television and online platforms.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Các quảng cáo thương mại nhắm trực tiếp vào trẻ em nên bị cấm hoàn toàn trên mọi phương tiện truyền thông, bao gồm truyền hình và các nền tảng trực tuyến.\n\nBạn đồng ý hay không đồng ý ở mức độ nào?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo những ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại bối cảnh quảng cáo thương mại nhắm vào trẻ em trên TV và nền tảng số; nêu rõ lập trường có giới hạn: đồng ý cấm hoàn toàn quảng cáo thương mại nhắm trực tiếp vào trẻ nhỏ, nhưng vẫn cho phép thông tin quảng bá rõ ràng hướng tới phụ huynh về sản phẩm giáo dục hay văn hoá."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Giải thích hai lý do cốt lõi ủng hộ lệnh cấm: (1) trẻ nhỏ chưa đủ trưởng thành nhận thức để phân biệt quảng cáo với nội dung giải trí, nhất là khi người sáng tạo nội dung trực tuyến lồng ghép sản phẩm; (2) quảng cáo kích thích thói quen ăn uống kém lành mạnh và tạo áp lực đòi mua sắm lên cha mẹ (pester power). Đưa ví dụ cụ thể về video mở hộp đồ chơi hoặc ngũ cốc nhiều đường."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Nhượng bộ các phản biện phổ biến (quảng cáo tài trợ cho chương trình thiếu nhi miễn phí; trách nhiệm thuộc về cha mẹ), sau đó phản biện lại bằng tính thực tế của thuật toán số và các mô hình đài công cộng/thuê bao; đồng thời xác định ranh giới hợp lý của lệnh cấm để không cản trở việc giới thiệu sách, bảo tàng hay câu lạc bộ thể thao tới phụ huynh."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại lập trường nhất quán với mở bài: cấm quảng cáo thương mại hướng thẳng tới trẻ nhỏ, trong khi giữ kênh thông tin minh bạch dành cho người lớn."
+    }
+  ],
+  "tuVung": [
+    { "en": "cognitive maturity", "vi": "sự trưởng thành về mặt nhận thức" },
+    { "en": "persuasive intent", "vi": "ý đồ thuyết phục (của quảng cáo)" },
+    { "en": "blur the boundary between A and B", "vi": "làm mờ ranh giới giữa A và B" },
+    { "en": "paid endorsement", "vi": "sự quảng bá có trả phí (của người nổi tiếng/KOL)" },
+    { "en": "pester power", "vi": "áp lực đòi hỏi dai dẳng của trẻ nhỏ đối với cha mẹ" },
+    { "en": "ultra-processed snacks", "vi": "đồ ăn vặt siêu chế biến" },
+    { "en": "targeted algorithms", "vi": "thuật toán nhắm mục tiêu" },
+    { "en": "parental supervision", "vi": "sự giám sát của phụ huynh" },
+    { "en": "public broadcasting", "vi": "truyền hình/phát thanh công cộng" },
+    { "en": "draw a clear distinction between", "vi": "vạch ra ranh giới rõ ràng giữa" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Nowadays, companies spend a huge amount of money to promote toys, snacks and games directly to young viewers on television and social media. Some people believe that all commercial advertisements targeting children should be completely prohibited. I strongly agree with this view because young audiences cannot judge marketing messages properly and such campaigns often harm family life.\n\nFirstly, the children under ten years old do not have enough maturity for understanding the true purpose of advertising. Unlike adults, who know that commercials are designed to sell products, young viewers tend to believe every promise they see on screen. When bright cartoons or popular online creators promote sugary drinks and fast food, children quickly develop unhealthy eating habits. Furthermore, these advertisements have a strong influence on their daily desires, which takes a negative effect on both their physical health and their attitude toward money.\n\nSecondly, advertising aimed at children creates big pressure on parents. After watching endless promotions for expensive toys, branded clothes or video games, kids repeatedly ask their mothers and fathers to buy those items. If families have a limited budget, refusing these requests can make parents to feel stressed and lead to frequent arguments at home. On the other hand, some people argue that advertisements provide funding for free children's programmes and help television channels survive. However, governments and subscription services can support educational shows without exposing kids to constant commercial messages.\n\nIn conclusion, I completely agree that commercial advertising aimed at children should be banned across television and online platforms. Protecting young people from manipulation and reducing unnecessary financial stress on families are far more important than the profits of marketing companies.",
+      "nhanXet": [
+        "**TR** Trả lời đúng dạng đề và giữ lập trường đồng ý rõ ràng từ đầu đến cuối; các ý chính (trẻ thiếu nhận thức, tác hại sức khoẻ, áp lực lên cha mẹ, nhượng bộ nguồn tài trợ) đều sát đề. Tuy nhiên ví dụ còn khái quát (\"bright cartoons or popular online creators promote sugary drinks\") và phản biện ở thân 2 chỉ lướt qua trong một câu, chưa phân tích giới hạn hay phạm vi thực thi của lệnh cấm.",
+        "**CC** Chia 4 đoạn cân đối, mạch ý dễ theo dõi. Điểm trừ ở band 7 là cách nối câu hơi máy móc với chuỗi từ nối quen thuộc đầu câu (\"Firstly\", \"Furthermore\", \"Secondly\", \"On the other hand\", \"However\", \"In conclusion\"), thiếu liên kết ngầm bằng tham chiếu hoặc diễn đạt lại ý.",
+        "**LR** Từ vựng chủ đề khá ổn (\"young viewers\", \"marketing messages\", \"limited budget\", \"manipulation\"), nhưng còn hai cụm kết hợp từ chưa tự nhiên: \"takes a negative effect on\" (đúng phải là \"has a negative effect on\") và \"creates big pressure on\" (tự nhiên hơn là \"puts considerable pressure on\"). Cụm \"Nowadays\" ở mở bài cũng hơi mòn.",
+        "**GRA** Dùng được mệnh đề quan hệ không xác định (\"Unlike adults, who know...\") và câu điều kiện loại 1. Tuy nhiên còn 3 lỗi ngữ pháp nhỏ điển hình của người Việt: (1) \"the children under ten years old\" thừa mạo từ \"the\" khi nói chung → \"children under ten years old\"; (2) \"enough maturity for understanding\" sai cấu trúc → \"enough maturity to understand\"; (3) \"make parents to feel stressed\" sai dạng động từ sau \"make\" → \"make parents feel stressed\".",
+        "**Muốn lên band 8.0** Thay câu mở bằng bối cảnh cụ thể hơn thay vì \"Nowadays\"; dựng một ví dụ có diễn biến rõ (ví dụ video mở hộp đồ chơi trên máy tính bảng); xử lý phản biện sâu hơn và xác định ranh giới của lệnh cấm; bỏ các lỗi mạo từ và mẫu động từ."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "From cartoon-branded snacks on television to sponsored unboxing videos on tablets, children are routinely addressed as consumers long before they understand how commerce works. While I believe a total ban on all child-related promotion would go too far, I largely agree that commercial advertising aimed directly at young children should be prohibited across both broadcast and digital media.\n\nThe central reason for restricting such campaigns is that young children lack the cognitive maturity to recognise persuasive intent. Whereas most adults can view a commercial with scepticism, a seven-year-old watching a favourite online creator praise a sugary cereal or collectible toy rarely distinguishes a paid endorsement from friendly advice. Digital platforms worsen this vulnerability by embedding promotions inside games and short-form clips, blurring the boundary between entertainment and sales. Beyond shaping diets towards ultra-processed snacks, this constant exposure fuels what researchers call pester power, turning ordinary supermarket trips into recurring disputes when parents refuse costly purchases.\n\nOpponents of a ban contend that advertising pays for free children's entertainment and that regulating screen time should remain a matter of parental supervision. Both points carry weight, yet neither reflects how modern media actually operates. Public broadcasters and ad-free subscription libraries already demonstrate that quality youth programming can thrive without commercial targeting, and even attentive parents cannot monitor every clip served by targeted algorithms. Nevertheless, lawmakers should draw a clear distinction between selling consumer goods to minors and informing adults about cultural or educational opportunities. Banning profit-driven ads aimed at children need not prevent publishers, museums or local sports clubs from advertising books and activities to parents.\n\nIn conclusion, commercial advertising directed at young children exploits an unavoidable gap in their judgement and deserves to be outlawed across traditional and online channels alike. Provided that transparent promotion aimed at parents remains permitted, such a ban protects childhood without depriving families of useful information.",
+      "nhanXet": [
+        "**TR** Trả lời trọn vẹn câu hỏi \"To what extent\" bằng lập trường có ranh giới rõ ràng ngay từ mở bài (cấm quảng cáo thương mại nhắm thẳng trẻ nhỏ, nhưng vẫn cho phép thông tin minh bạch hướng tới phụ huynh) và giữ xuyên suốt tới kết bài. Thân 1 phân tích sâu cơ chế nhận thức kèm ví dụ cụ thể (trẻ bảy tuổi xem video mở hộp ngũ cốc/đồ chơi trên máy tính bảng); thân 2 nhượng bộ thực chất hai phản biện mạnh nhất rồi đáp lại bằng lập luận thực tiễn.",
+        "**CC** Bố cục 4 đoạn chặt chẽ, mỗi đoạn đảm nhận một vai trò rõ. Liên kết tự nhiên không gây chú ý nhờ tham chiếu và tóm lược ý (\"such campaigns\", \"this vulnerability\", \"Both points carry weight, yet neither...\", \"such a ban\"), tránh hoàn toàn kiểu liệt kê máy móc \"Firstly / Secondly / Moreover\".",
+        "**LR** Từ vựng chính xác, tự nhiên và giàu sắc thái học thuật mà không phô trương: \"cognitive maturity\", \"persuasive intent\", \"paid endorsement\", \"blurring the boundary between\", \"ultra-processed snacks\", \"pester power\", \"targeted algorithms\", \"depriving families of\". Không có lỗi collocation hay cụm sáo rỗng.",
+        "**GRA** Kiểm soát tốt cấu trúc đa dạng và không lỗi: mệnh đề tương phản \"Whereas...\", phân từ hiện tại chỉ kết quả (\"blurring the boundary...\", \"turning ordinary supermarket trips into...\"), danh động từ làm chủ ngữ (\"Banning profit-driven ads aimed at children need not prevent...\"), điều kiện rút gọn (\"Provided that...\")."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Giữ lập trường đồng ý rõ ràng (\"I strongly agree with this view\") nhưng lập luận một chiều, ví dụ còn khái quát (\"bright cartoons or popular online creators\") và chỉ bác phản biện bằng một câu ngắn.",
+      "band8": "Xác lập lập trường có ranh giới sắc nét (\"a total ban on all child-related promotion would go too far, I largely agree...\"), triển khai ví dụ cụ thể về trẻ bảy tuổi xem video mở hộp và tách bạch rõ quảng cáo thương mại nhắm vào trẻ với thông tin văn hoá gửi phụ huynh."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng chuỗi từ nối cố định ở đầu câu và đầu đoạn (\"Firstly\", \"Furthermore\", \"Secondly\", \"On the other hand\", \"However\") nên mạch liên kết còn lộ rõ khung mẫu.",
+      "band8": "Chuyển ý mượt bằng tham chiếu và cụm bao quát (\"such campaigns\", \"Beyond shaping diets...\", \"Both points carry weight, yet neither...\"), giúp dòng lập luận liền mạch mà hầu như không cần từ nối liệt kê."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Có vốn từ chủ đề cơ bản nhưng mắc hai lỗi kết hợp từ (\"takes a negative effect on\", \"creates big pressure on\") và dùng mở đầu quen mòn (\"Nowadays\").",
+      "band8": "Kết hợp từ chuẩn xác và mang sắc thái đúng bối cảnh truyền thông số (\"recognise persuasive intent\", \"blurring the boundary between entertainment and sales\", \"targeted algorithms\", \"ad-free subscription libraries\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Cấu trúc tương đối ổn nhưng còn ba lỗi ngữ pháp nhỏ làm mất điểm chính xác: thừa \"the\" (\"the children under ten\"), sai cấu trúc \"enough maturity for understanding\" và sai mẫu động từ \"make parents to feel stressed\".",
+      "band8": "Sử dụng linh hoạt nhiều cấu trúc phức (\"Whereas most adults...\", cụm phân từ \"turning ordinary supermarket trips into...\", \"Provided that transparent promotion...\") với độ chính xác xuyên suốt bài."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The children cannot understand advertisements.",
+      "dung": "Children cannot understand advertisements.",
+      "viSao": "Khi nói về trẻ em nói chung ở dạng số nhiều, tiếng Anh không dùng mạo từ \"the\"; người Việt hay dịch sát chữ \"những đứa trẻ\" thành \"the children\"."
+    },
+    {
+      "sai": "Advertisements make children to want expensive toys.",
+      "dung": "Advertisements make children want expensive toys.",
+      "viSao": "Cấu trúc chủ động là \"make + tân ngữ + động từ nguyên mẫu không to\"; chỉ khi chuyển sang bị động mới dùng \"be made to do\"."
+    },
+    {
+      "sai": "Marketing campaigns take a negative effect on young viewers.",
+      "dung": "Marketing campaigns have a negative effect on young viewers.",
+      "viSao": "Collocation chuẩn với \"effect\" là \"have an effect on\" hoặc \"exert an influence on\", không dùng động từ \"take\"."
+    },
+    {
+      "sai": "Online ads have a strong influence to children's habits.",
+      "dung": "Online ads have a strong influence on children's habits.",
+      "viSao": "Danh từ \"influence\" và \"impact\" đi với giới từ \"on\", không đi với \"to\" (dù tiếng Việt dịch là \"ảnh hưởng tới\")."
+    },
+    {
+      "sai": "Young kids do not have enough maturity for judging commercials.",
+      "dung": "Young kids do not have enough maturity to judge commercials.",
+      "viSao": "Sau \"enough + danh từ\" khi chỉ mục đích/khả năng thực hiện hành động, phải dùng \"to + động từ nguyên mẫu\" thay vì \"for + V-ing\"."
+    }
+  ]
+}

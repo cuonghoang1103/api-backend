@@ -1,0 +1,220 @@
+{
+  "id": "noi-082",
+  "nhom": "trai-nghiem",
+  "ten": "A time when you received good news",
+  "tenVi": "Một lần bạn nhận được tin vui",
+  "moTa": "Part 1: sharing news & current events · Part 2: a time when you received good news · Part 3: sharing personal milestones, social media and positive news",
+  "part1": [
+    {
+      "chuDe": "Sharing news",
+      "cau": [
+        "How do you usually share important news with your family?",
+        "Do you prefer hearing important news by phone call or by text message?",
+        "Who is usually the first person you tell when something good happens to you?"
+      ]
+    },
+    {
+      "chuDe": "Keeping up with news",
+      "cau": [
+        "How do you usually keep up with current events?",
+        "Do you think there is too much negative news in the media nowadays?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you received some good news.\n\nYou should say:\n• what the good news was\n• when and how you received it\n• who you shared the news with\n\nand explain why this news meant so much to you.",
+    "goiY": [
+      "Chọn MỘT tin vui có bối cảnh chờ đợi hoặc áp lực trước đó (trúng tuyển thực tập/công việc đầu tiên, đỗ học bổng, người thân nhận kết quả khám sức khoẻ bình thường) — có \"trước và sau\" rõ thì bài nói mới có lực cảm xúc.",
+      "Dùng thì quá khứ hoàn thành cho quãng thời gian chuẩn bị/lo lắng trước đó (\"I'd already been turned down twice…\"), quá khứ đơn cho khoảnh khắc nhận tin và người bạn báo tin đầu tiên.",
+      "Thêm 1–2 chi tiết cảm quan của đúng khoảnh khắc nhận tin (đang ngồi ở đâu, tiếng chuông hay dòng tiêu đề email, phản ứng trong vài giây đầu) thay vì chỉ nói chung chung \"I was very happy\".",
+      "Tránh mấy thành ngữ sáo mòn kiểu học thuộc như \"over the moon\" hay \"on cloud nine\"; hãy diễn tả tự nhiên hơn: \"a huge weight lifted off my shoulders\", \"quietly thrilled\", \"it took a second to sink in\".",
+      "Ở ý cuối \"why this news meant so much\", đào sâu ý nghĩa tinh thần (giảm gánh nặng cho gia đình, lấy lại tự tin sau thất bại) và khép bằng một câu chiêm nghiệm ngắn."
+    ],
+    "cauChot": [
+      "Did you celebrate after hearing that news?",
+      "Do you think good news feels better when it is unexpected?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Sharing personal news",
+      "cau": [
+        "How does the way people share good news today differ from the way previous generations did?",
+        "Why are some people reluctant to share their good news on social media?",
+        "To what extent does receiving unexpected good news affect a person's long-term happiness?"
+      ]
+    },
+    {
+      "chuDe": "Good news in the media",
+      "cau": [
+        "What would happen if major news organisations focused mostly on positive stories rather than crises?",
+        "Do you think people will rely more on private messaging than public platforms to share life updates in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you received some good news.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a time last year when I got an email saying I had been accepted into a paid summer software internship in Hanoi. For a third-year IT student like me, getting a real internship at a proper tech company was something I had been hoping for all semester.\n\nActually, the news came on a Friday evening in May, right when I was about to give up. I had sent out more than ten applications, and then most companies didn't even reply to me. After my interview with this firm, they said they would let me know in next week, so I kept refreshing my phone — I mean, my inbox — every hour. When the subject line finally appeared and started with \"Congratulations\", I actually had to read it twice because I couldn't believe it.\n\nThe very first person I told was my roommate, who was sitting next to me playing a game. I just turned my laptop screen towards him, and then he jumped up and gave me a high-five. Right after that, I made a video call to my parents back in my hometown. My mum looked so relieved, and my dad immediately started giving me an advice about how to behave in an office.\n\nThis news meant a lot to me mainly because it gave me a strong relief after months of self-doubt. Seeing my classmates get offers early had made me feel quite left behind, so getting accepted finally proved that my hard work was paying off. Also, earning a small stipend meant I could cover my own rent for the summer instead of asking my parents for money, which made me feel much more independent.",
+      "phanTich": [
+        "**FC**: Đi đủ 4 ý theo đúng thứ tự thẻ (trúng thực tập IT → tối thứ Sáu qua email → báo bạn cùng phòng và gọi video cho bố mẹ → lý do có ý nghĩa), câu chuyện mạch lạc và tự nhiên. Tuy nhiên còn lặp từ nối quen thuộc (\"Actually\", \"and then\", \"Also\") và có một chỗ ngập ngừng tự sửa từ (\"refreshing my phone — I mean, my inbox\").",
+        "**LR**: Dùng tốt từ vựng đời sống sinh viên (\"third-year IT student\", \"subject line\", \"self-doubt\", \"left behind\", \"paying off\", \"small stipend\"), nhưng có một cụm ghép từ chưa tự nhiên: \"gave me a strong relief\" (người bản ngữ dùng \"brought me a huge sense of relief\" hoặc \"was a massive relief\").",
+        "**GRA**: Có câu phức đa dạng ở mức khá tốt (quá khứ hoàn thành tiếp diễn \"had been hoping\", mệnh đề quan hệ không xác định \"who was sitting…\", danh động từ làm chủ ngữ \"Seeing my classmates…\"). Vẫn sót hai lỗi ngữ pháp nhỏ điển hình của người Việt: \"in next week\" (thừa giới từ \"in\", hoặc trong tường thuật nên đổi thành \"the following week\") và dùng mạo từ \"an\" trước danh từ không đếm được \"an advice\" (phải là \"some advice\" hoặc \"a piece of advice\").",
+        "**P**: Chú ý phát rõ đuôi -ed: \"accepted\" /əkˈseptɪd/, \"refreshed\" /rɪˈfreʃt/ (/t/), \"proved\" /pruːvd/ (/d/); trọng âm \"internship\" /ˈɪntɜːnʃɪp/ âm đầu, \"stipend\" /ˈstaɪpend/ âm đầu, \"independent\" /ˌɪndɪˈpendənt/ âm ba; chú ý nối âm \"read‿it twice\", \"turned my laptop\".",
+        "**Muốn lên band 8.0**: Sửa sạch lỗi giới từ và danh từ không đếm được; giảm lặp \"actually / and then\"; thêm một cấu trúc phức chắc tay (câu chẻ hoặc đảo ngữ điều kiện) và làm khoảnh khắc nhận tin sống động hơn."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you received some good news.",
+      "band": "Band 8.0",
+      "s": "The good news that still stands out most clearly to me was getting a phone call offering me my first full-time job as a junior backend developer. This happened roughly eight months ago, not long after I'd graduated from university in Da Nang.\n\nIt caught me completely off guard on a rainy Tuesday afternoon. I'd already been turned down after two earlier final rounds, so by the time I finished my third interview with this small product company, I'd quietly convinced myself not to expect anything. I was sitting in a noisy café near my rented room, rewriting my CV for the next batch of applications, when an unfamiliar landline number came up on my screen. As soon as the hiring manager said they'd like to bring me on board, I remember just staring at my iced coffee for a couple of seconds while it sank in.\n\nThe first person I called was my father. I'd barely hung up with the hiring manager before dialling him, because he'd quietly covered two extra months of my rent without ever pressuring me about when I'd find work. He isn't an overly emotional man, so all he said was, \"I knew you'd get there,\" yet I could hear the relief in his voice straight away. Later that evening, I texted my closest university friends and treated them to hotpot.\n\nWhat made that call mean so much wasn't just the salary or the job title. It was the feeling that a stubborn spell of self-doubt had finally broken. Had that offer come right after graduation, I'd probably have taken it for granted; receiving it after months of rejection made me genuinely grateful for the patience of the people around me.",
+      "phanTich": [
+        "**FC**: Kể chuyện có nhịp điệu và chiều sâu cảm xúc rõ rệt: đặt bối cảnh hai lần bị từ chối → khoảnh khắc nhận cuộc gọi ở quán cà phê mưa → cuộc gọi cho bố → ý nghĩa sâu xa. Chuyển ý mượt bằng mạch thời gian và cảm xúc (\"It caught me completely off guard…\", \"The first person I called…\", \"What made that call mean so much…\"), không hề gượng ép hay liệt kê máy móc.",
+        "**LR**: Từ vựng linh hoạt, chuẩn xác và giàu màu sắc tự nhiên: \"stands out most clearly\", \"caught me completely off guard\", \"turned down\", \"bring me on board\", \"while it sank in\", \"quietly covered\", \"a stubborn spell of self-doubt\", \"taken it for granted\". Các cụm thành ngữ nhẹ (\"caught me off guard\", \"sank in\") dùng rất khéo, hoà vào giọng kể.",
+        "**GRA**: Kiểm soát ngữ pháp sắc nét với nhiều cấu trúc phức tự nhiên: quá khứ hoàn thành (\"I'd already been turned down\", \"I'd quietly convinced myself\"), cấu trúc \"barely… before…\" (\"I'd barely hung up… before dialling him\"), câu chẻ (\"What made that call mean so much wasn't just… It was…\"), và đảo ngữ điều kiện loại 3 chuẩn xác ở câu kết (\"Had that offer come right after graduation, I'd probably have taken it for granted\").",
+        "**P**: Trọng âm \"developer\" /dɪˈveləpə/ âm hai, \"unfamiliar\" /ˌʌnfəˈmɪliə/ âm ba, \"manager\" /ˈmænɪdʒə/ âm đầu, \"rejection\" /rɪˈdʒekʃn/ âm hai; câu trích của người bố \"I KNEW you'd get there\" nói chậm, ấm và hạ giọng nhẹ ở cuối; nhấn tương phản rõ ở câu cuối \"AFTER graduation\" ↔ \"after months of reJECtion\".",
+        "**Muốn chắc band 8.5**: Ngừng một nhịp rất ngắn trước \"while it sank in\" để mô phỏng đúng cảm giác khựng lại vài giây khi nhận tin vui bất ngờ."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer hearing important news by phone call or by text message?",
+      "band": "Band 8.0",
+      "s": "It depends a bit on how close I am to the person, though on the whole I'd rather get a phone call. A text is convenient when you're in a meeting, of course, but it strips out tone of voice, so it's surprisingly easy to misread how the other person actually feels. With a quick call, you hear their excitement or hesitation straight away, which makes the moment feel far more real.",
+      "phanTich": [
+        "**FC**: Mở đầu bằng câu rào đón tự nhiên (\"It depends a bit on… though on the whole…\"), nhượng bộ ưu điểm của nhắn tin rồi đưa lý do rõ ràng cho lựa chọn gọi điện — trọn ý trong khoảng 30 giây, không lan man.",
+        "**LR**: Diễn đạt gọn và đắt: \"on the whole\", \"strips out tone of voice\", \"surprisingly easy to misread\", \"excitement or hesitation straight away\".",
+        "**GRA**: Mệnh đề danh ngữ (\"how close I am\", \"how the other person actually feels\"), cấu trúc \"would rather + V\", liên từ đối lập (\"of course, but…\"), và mệnh đề quan hệ nối tiếp cả ý (\"which makes the moment feel far more real\").",
+        "**P**: Trọng âm \"convenient\" /kənˈviːniənt/ âm hai, \"hesitation\" /ˌhezɪˈteɪʃn/ âm ba; nhấn tương phản \"A TEXT is convenient… With a quick CALL…\"; nối âm mượt \"strips‿out\", \"straight‿away\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why are some people reluctant to share their good news on social media?",
+      "band": "Band 8.0",
+      "s": "I'd say there are two main reasons, one social and one fairly personal. On the social side, people are much more conscious nowadays of coming across as boastful, especially when friends or colleagues in their feed might be going through a rough patch financially or professionally. Posting a promotion or a new flat can unintentionally sound like showing off, even if that wasn't the intention at all. On a more personal level, there's also a quiet fear of jinxing things — plenty of people prefer to keep a new job or a relationship private until it feels completely settled. So rather than broadcasting every milestone to hundreds of acquaintances, they'd rather celebrate privately with the few people who genuinely care.",
+      "phanTich": [
+        "**FC**: Tách rõ hai lớp nguyên nhân ngay câu đầu (\"one social and one fairly personal\") rồi phát triển từng lớp có ví dụ thực tế (thăng chức, mua nhà, công việc mới) và kết bằng một câu tổng hợp đối chiếu \"broadcasting\" ↔ \"celebrate privately\".",
+        "**LR**: Vốn từ tự nhiên, sắc thái tinh tế: \"coming across as boastful\", \"going through a rough patch\", \"unintentionally sound like showing off\", \"a quiet fear of jinxing things\", \"completely settled\", \"broadcasting every milestone to hundreds of acquaintances\".",
+        "**GRA**: Cấu trúc \"conscious of + V-ing\", mệnh đề nhượng bộ (\"even if that wasn't the intention at all\"), mệnh đề thời gian (\"until it feels completely settled\"), và đối chiếu với \"rather than + V-ing… they'd rather + V\".",
+        "**P**: Trọng âm \"conscious\" /ˈkɒnʃəs/ âm đầu, \"financially\" /faɪˈnænʃəli/ âm hai, \"unintentionally\" /ˌʌnɪnˈtenʃənəli/ âm ba, \"acquaintances\" /əˈkweɪntənsɪz/ âm hai; nhấn tương phản rõ \"HUNDreds of acquaintances\" với \"the FEW people who genuinely care\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if major news organisations focused mostly on positive stories rather than crises?",
+      "band": "Band 8.0",
+      "s": "At first, people would probably feel noticeably calmer, because constant exposure to disasters and political conflict does take a toll on everyday mental health. In the longer run, though, I think it would create a much bigger problem: public trust in the media would erode very quickly. One of journalism's core jobs is to hold institutions accountable and warn citizens about risks — whether that's a public health issue, inflation, or an environmental problem. If major outlets glossed over those realities to keep audiences cheerful, people would simply assume important facts were being hidden from them and drift towards unreliable rumours online. So the real answer probably isn't replacing bad news with good news, but balancing urgent reporting with stories that show genuine progress.",
+      "phanTich": [
+        "**FC**: Xử lý xuất sắc câu hỏi giả định \"What would happen if…?\": tách hai giai đoạn ngắn hạn (dịu căng thẳng) và dài hạn (xói mòn niềm tin, tin đồn lên ngôi), giải thích chức năng cốt lõi của báo chí, rồi đề xuất hướng cân bằng ở câu cuối.",
+        "**LR**: Từ vựng học thuật nhưng vẫn mượt văn nói: \"constant exposure to\", \"take a toll on\", \"erode very quickly\", \"hold institutions accountable\", \"glossed over those realities\", \"drift towards unreliable rumours\", \"urgent reporting\".",
+        "**GRA**: Điều kiện loại 2 xuyên suốt mạch giả định (\"would probably feel\", \"would erode\", \"If major outlets glossed over… people would simply assume…\"), nhấn bằng trợ động từ (\"does take a toll\"), bị động quá khứ tiếp diễn trong câu tường thuật (\"were being hidden from them\"), và cấu trúc \"not X, but Y\" khép bài.",
+        "**P**: Trọng âm \"political\" /pəˈlɪtɪkl/ âm hai, \"accountable\" /əˈkaʊntəbl/ âm hai, \"environmental\" /ɪnˌvaɪrənˈmentl/ âm bốn, \"unreliable\" /ˌʌnrɪˈlaɪəbl/ âm ba; nhấn trợ động từ \"DOES take a toll\" và cặp đối \"replacing BAD news with GOOD news\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ các chặng của câu chuyện nhưng vẫn lặp vài từ nối đơn giản (\"Actually\", \"and then\", \"Also\") và có chỗ tự sửa từ khi đang nói (\"refreshing my phone — I mean, my inbox\").",
+      "band8": "Bài 8 dẫn chuyện có cao trào và độ lắng tự nhiên (\"It caught me completely off guard…\", \"I'd barely hung up…\", \"What made that call mean so much…\"), không ngắt vì tìm từ và kết bài bằng một chiêm nghiệm sâu."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài cụm tốt (\"self-doubt\", \"left behind\", \"small stipend\") nhưng ghép từ chưa tự nhiên ở \"gave me a strong relief\" và diễn đạt cảm xúc còn khá trực diện.",
+      "band8": "Bài 8 dùng collocation và hình ảnh tinh tế như \"caught me completely off guard\", \"bring me on board\", \"while it sank in\", \"a stubborn spell of self-doubt\", \"taken it for granted\" hoàn toàn tự nhiên, không phô trương."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc hai lỗi ngữ pháp nhỏ điển hình của người Việt là thừa giới từ trong \"in next week\" và dùng \"an\" với danh từ không đếm được trong \"giving me an advice\".",
+      "band8": "Bài 8 kiểm soát ngữ pháp sạch lỗi với chuỗi cấu trúc phức đa dạng: \"I'd barely hung up… before dialling\", câu chẻ \"What made that call mean so much wasn't just…\", và đảo ngữ điều kiện loại 3 \"Had that offer come right after graduation…\"."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều từ đuôi -ed dễ đọc sai hoặc nuốt âm (\"accepted\", \"refreshed\", \"proved\") và ít câu trích hoặc cặp tương phản rõ để thể hiện ngữ điệu cảm xúc.",
+      "band8": "Bài 8 tạo nhịp nói tự nhiên có lời trích của người bố (\"I KNEW you'd get there\") và cặp nhấn tương phản sắc nét ở câu kết (\"right AFTER graduation\" ↔ \"after months of reJECtion\")."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "catch someone off guard",
+      "vi": "làm ai đó bất ngờ, không kịp trở tay",
+      "viDu": "The offer call caught me completely off guard because I hadn't expected to hear back until Monday."
+    },
+    {
+      "en": "sink in",
+      "vi": "(tin tức, cảm xúc) dần thấm vào, mất một lúc mới tin là thật",
+      "viDu": "I had to read the acceptance email twice before the news actually sank in."
+    },
+    {
+      "en": "a huge sense of relief",
+      "vi": "cảm giác nhẹ nhõm vô cùng",
+      "viDu": "Hearing that the test results were normal brought our whole family a huge sense of relief."
+    },
+    {
+      "en": "bring someone on board",
+      "vi": "tuyển dụng / mời ai gia nhập đội ngũ",
+      "viDu": "The team lead rang to say they'd be delighted to bring me on board as a junior developer."
+    },
+    {
+      "en": "take (something) for granted",
+      "vi": "coi điều gì là hiển nhiên, không biết trân trọng",
+      "viDu": "Receiving an offer after several rejections taught me never to take a good opportunity for granted."
+    },
+    {
+      "en": "go through a rough patch",
+      "vi": "trải qua giai đoạn khó khăn, chật vật",
+      "viDu": "I hesitated to post my news online because a close friend was going through a rough patch at work."
+    },
+    {
+      "en": "come across as boastful",
+      "vi": "tạo cảm giác khoe khoang trong mắt người khác",
+      "viDu": "Many young adults keep milestones quiet so they don't come across as boastful on social media."
+    },
+    {
+      "en": "jinx (something)",
+      "vi": "nói trước bước không qua, làm hỏng vận may",
+      "viDu": "She didn't tell anyone about the scholarship interview in case she somehow jinxed it."
+    },
+    {
+      "en": "take a toll on",
+      "vi": "gây ảnh hưởng xấu, bào mòn (sức khoẻ, tinh thần)",
+      "viDu": "Reading alarming headlines first thing every morning can gradually take a toll on your mood."
+    },
+    {
+      "en": "hold (someone/institutions) accountable",
+      "vi": "yêu cầu chịu trách nhiệm, giám sát trách nhiệm",
+      "viDu": "Even though tough stories can feel stressful, journalists still need to hold public institutions accountable."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I received a good news yesterday.",
+      "dung": "I received some good news / a piece of good news yesterday.",
+      "viSao": "\"News\" là danh từ KHÔNG đếm được (dù có chữ \"s\" ở cuối), nên không bao giờ đi với \"a/an\" và luôn chia động từ số ít (\"The news was…\")."
+    },
+    {
+      "sai": "My dad gave me an advice about office life.",
+      "dung": "My dad gave me some advice / a piece of advice about office life.",
+      "viSao": "Giống \"news\", \"advice\" là danh từ không đếm được trong tiếng Anh; không dùng \"an advice\" hay \"advices\"."
+    },
+    {
+      "sai": "They said they would call me in next week.",
+      "dung": "They said they would call me next week / the following week.",
+      "viSao": "Không dùng giới từ \"in/on/at\" trước \"next / last / this + thời gian\" (next week, last month, this Friday)."
+    },
+    {
+      "sai": "The email gave me a strong relief.",
+      "dung": "The email brought me a huge sense of relief / was a massive relief.",
+      "viSao": "\"Strong relief\" là cách dịch từng chữ từ \"nhẹ nhõm mạnh/lớn\"; collocation chuẩn với \"relief\" là \"a huge / massive / enormous sense of relief\"."
+    },
+    {
+      "sai": "Đọc nhầm \"news\" thành /njuːs/ (âm /s/ vô thanh) hoặc đọc \"relieved\" thành 3 âm tiết có đuôi /ɪd/.",
+      "dung": "\"news\" /njuːz/ (âm cuối /z/ hữu thanh); \"relieved\" /rɪˈliːvd/ (kết bằng /vd/, không thêm âm tiết).",
+      "viSao": "Âm cuối /z/ trong \"news\" rất hay bị người Việt đọc thành /s/; còn \"relieved\" kết thúc bằng /v/ nên đuôi -ed đọc là /d/ nối gọn, không đọc \"re-lie-ved\"."
+    }
+  ]
+}

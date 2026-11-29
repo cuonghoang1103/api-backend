@@ -1,0 +1,220 @@
+{
+  "id": "noi-004",
+  "nhom": "nguoi",
+  "ten": "A friend whose personality is very different from yours",
+  "tenVi": "Một người bạn có tính cách rất khác bạn",
+  "moTa": "Part 1: Friends & socialising · Part 2: a friend whose personality is very different from yours · Part 3: friendship dynamics, personality differences and teamwork",
+  "part1": [
+    {
+      "chuDe": "Friends",
+      "cau": [
+        "Do you prefer having a few close friends or a large circle of acquaintances?",
+        "How do you usually keep in touch with friends who live far away?",
+        "Have the qualities you look for in a friend changed since you were a teenager?"
+      ]
+    },
+    {
+      "chuDe": "Spending time with others",
+      "cau": [
+        "What do you and your friends usually do when you meet up at weekends?",
+        "Do you find it easy to start a conversation with someone you have just met?",
+        "Is it important for you to spend some time alone every week?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a friend whose personality is very different from yours.\n\nYou should say:\n• who this friend is and how you met\n• how your personalities are different\n• what you usually do when you spend time together\n\nand explain why you still get along well despite these differences.",
+    "goiY": [
+      "Chọn MỘT người bạn thật rõ nét đối lập với bạn (ví dụ: bạn hướng nội, thích lên kế hoạch ↔ bạn kia hướng ngoại, ngẫu hứng), tránh kể chung chung kiểu \"he is funny and kind\".",
+      "Ý 2 (khác nhau thế nào) dùng cặp đối chiếu cụ thể qua hành vi hằng ngày thay vì chỉ liệt kê tính từ: dùng cấu trúc \"Whereas I tend to…\", \"By contrast, he's the kind of person who…\".",
+      "Ý 3 (làm gì khi đi cùng nhau) kể 1–2 thói quen gắn với bối cảnh Việt Nam gần gũi (uống cà phê vỉa hè, chạy bộ, đánh cầu lông, làm đồ án chung) để bài có nhịp sinh động và chi tiết thật.",
+      "Ý 4 (vì sao vẫn hợp nhau) nói sâu về cơ chế bổ trợ: hai tính cách giúp nhau cân bằng ra sao, không phán xét nhau thế nào. Dùng một câu điều kiện đảo ngữ nhẹ hoặc câu chẻ để khép bài tự nhiên.",
+      "Phối hợp thì rõ ràng: quá khứ đơn / quá khứ hoàn thành khi kể lúc mới quen; hiện tại đơn và hiện tại hoàn thành cho thói quen và tình bạn hiện tại."
+    ],
+    "cauChot": [
+      "Do your other friends get along with this person too?",
+      "Do you think you have become more like each other over time?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Friendship and personality",
+      "cau": [
+        "In what ways do adult friendships differ from the friendships people form at school?",
+        "Why are people sometimes drawn to friends whose personalities are the opposite of their own?",
+        "To what extent do shared values matter more than similar personalities in a lasting friendship?"
+      ]
+    },
+    {
+      "chuDe": "Differences in teams and society",
+      "cau": [
+        "What would happen if everyone working in the same team had the exact same personality type?",
+        "Do you think social media will make it easier or harder for people to form friendships with those who think differently in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a friend whose personality is very different from yours.",
+      "band": "Band 7.0",
+      "s": "I want to talk about my close friend Minh, who has a completely opposite personality to me. We met about three years ago in our first year at university in Ho Chi Minh City, when we were put in same group for a coding competition. Actually, at first I thought we wouldn't be able to work together, because we approached everything so differently.\n\nTo be honest, I'm quite quiet and organised. I like making a clear plan before I start anything, and I usually prefer staying at home or working with my headphones on. Minh, on the other hand, is a very outgoing person who love talking to everyone. He can start a friendly chat with a coffee shop owner or a total stranger within two minutes. And then, he is also super spontaneous — I mean, he doesn't like planning ahead, and he often decides to take a motorbike trip on Friday night without checking the weather.\n\nWhen we spend time together, we usually go for iced coffee in District 3 or eat street food after work. Sometimes we also play badminton on Sunday mornings, or we sit in a cafe to work on our own side projects. Actually, during those sessions he keeps coming up with wild ideas, and then I am the one who writes down the steps to make them realistic.\n\nEven though we are so different, we get along really well because we balance each other out. Minh gives me a good energy and encourages me to try new things instead of worrying too much. In return, he says I help him stay focused when he gets — sorry, when he takes on too many projects at once. Over time we've made a deep trust, and I think our differences actually make our friendship stronger.",
+      "phanTich": [
+        "**FC**: Trả lời đủ 4 ý theo đúng thứ tự thẻ và giữ mạch nói liên tục ~2 phút. Tuy nhiên còn lặp từ nối quen tay như \"Actually\" (2 lần), \"and then\" (2 lần), \"also\" (2 lần), và có 2 chỗ ngập ngừng tự sửa nhỏ (\"I mean, he doesn't like…\", \"when he gets — sorry, when he takes on…\") — đúng đặc trưng band 7.",
+        "**LR**: Diễn đạt đủ linh hoạt để kể tính cách đối lập (\"completely opposite personality\", \"super spontaneous\", \"balance each other out\", \"make them realistic\"), nhưng có 2 cụm chưa chuẩn collocation bản xứ: \"gives me a good energy\" (nên dùng \"brings great energy\" / \"lifts my mood\") và \"made a deep trust\" (nên dùng \"built a strong sense of trust\").",
+        "**GRA**: Dùng được mệnh đề quan hệ, câu ghép tương phản (\"on the other hand\", \"Even though\"), thì quá khứ và hiện tại nhìn chung ổn định. Còn 3 lỗi ngữ pháp nhỏ điển hình của người Việt: thiếu mạo từ \"in same group\" (phải là \"in the same group\"), sai hoà hợp chủ-vị \"a very outgoing person who love talking\" (phải là \"loves\"), và cụm \"a good energy\" (\"energy\" không đếm được trong nghĩa này).",
+        "**P**: Chú ý âm cuối /s/ /z/ dễ rớt ở \"loves\" /lʌvz/, \"decides\" /dɪˈsaɪdz/, \"differences\" /ˈdɪfrənsɪz/; trọng âm từ \"personality\" /ˌpɜːsəˈnæləti/ (nhấn âm ba), \"spontaneous\" /spɒnˈteɪniəs/ (nhấn âm hai), \"competition\" /ˌkɒmpəˈtɪʃn/ (nhấn âm ba); nối âm mượt ở \"get‿along\", \"balance‿each‿other‿out\".",
+        "**Muốn lên band 8.0**: Thay cụm từ nối lặp bằng chuyển ý tự nhiên theo mạch truyện, sửa dứt điểm lỗi hoà hợp chủ-vị và mạo từ, đồng thời dùng động từ/collocation giàu hình ảnh hơn thay cho tính từ chung chung như \"very outgoing\" hay \"wild ideas\"."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a friend whose personality is very different from yours.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about my close friend Minh, who's about as different from me in temperament as two people can reasonably be. We met three years ago when we were randomly paired for a weekend hackathon at university in Ho Chi Minh City. At the time, I'd never met anyone quite so restless, and I remember thinking the forty-eight hours were going to feel very long.\n\nIn almost every way, we're chalk and cheese. I'm fairly introverted and methodical — I like mapping out my week in advance, and I'm happiest working quietly with headphones on. Minh, by contrast, is irrepressibly outgoing and thrives on improvisation. He'll happily strike up a conversation with a café barista or a security guard, and he treats deadlines more as rough suggestions than fixed rules.\n\nWhen we catch up now, we've fallen into a comfortable rhythm. Most Saturday evenings we grab a bowl of pho or iced coffee at a pavement stall in District 3, or cycle along the canal to unwind after work. Every now and then we'll spend a Sunday afternoon tinkering with a small software project, where Minh pitches half a dozen ambitious ideas and I quietly figure out which one won't crash.\n\nWhat keeps us close, I think, is that our traits complement each other rather than clash. Minh gently pulls me out of my shell without ever being pushy, while I tend to act as a sounding board whenever he gets carried away with a new plan. There's also zero judgement between us; neither of us expects the other to change. Had we been more alike, I honestly doubt we'd have challenged each other half as much — and that's probably why the friendship has lasted so well.",
+      "phanTich": [
+        "**FC**: Trình bày trôi chảy, phát triển cả 4 ý theo trình tự tự nhiên với mở bài gợi tò mò (\"I remember thinking the forty-eight hours were going to feel very long\") và kết bài sâu sắc. Chuyển ý mượt mà không lặp khung cứng (\"At the time\", \"In almost every way\", \"When we catch up now\", \"What keeps us close\"); mọi khoảng ngắt đều phục vụ nhấn ý chứ không để tìm từ.",
+        "**LR**: Dùng từ chính xác, có sắc thái riêng: \"temperament\", \"methodical\", \"irrepressibly outgoing\", \"thrives on improvisation\", \"strike up a conversation\", \"fallen into a comfortable rhythm\", \"tinkering with\", \"complement rather than clash\", \"a sounding board\", \"gets carried away\". Thành ngữ \"chalk and cheese\" và \"pulls me out of my shell\" xuất hiện đúng ngữ cảnh, không hề gượng ép.",
+        "**GRA**: Cấu trúc phức phong phú và kiểm soát tốt: so sánh mở rộng \"as different from me… as two people can reasonably be\", quá khứ hoàn thành \"I'd never met\", mệnh đề quan hệ nơi chốn/tình huống \"where Minh pitches…\", câu chẻ \"What keeps us close, I think, is that…\", và đảo ngữ điều kiện loại 3 tự nhiên ở câu kết \"Had we been more alike, I honestly doubt we'd have challenged each other half as much\".",
+        "**P**: Nhấn tương phản rõ giữa hai tính cách: \"I'm fairly INtroverted and meTHODical… Minh, by CONtrast, is irrePRESsibly outGOing\"; trọng âm \"temperament\" /ˈtemprəmənt/ (3 âm tiết, không đọc 4), \"methodical\" /məˈθɒdɪkl/ (âm hai), \"improvisation\" /ˌɪmprəvaɪˈzeɪʃn/ (âm bốn), \"complement\" /ˈkɒmplɪment/ (âm đầu); nối âm \"strike‿up‿a conversation\", \"pulls me‿out‿of my shell\"; hạ giọng tự tin ở vế kết đảo ngữ."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer having a few close friends or a large circle of acquaintances?",
+      "band": "Band 8.0",
+      "s": "Definitely a few close friends. I'm quite introverted, so keeping up with dozens of casual contacts drains my energy pretty quickly. With a small circle, though, you can skip the small talk and just be honest about how your week's actually going. It's nice to know plenty of friendly faces at work, of course, but when things get stressful, I'd much rather call one person who really knows me.",
+      "phanTich": [
+        "**FC**: Trả lời thẳng trọng tâm ngay câu đầu (\"Definitely a few close friends\"), giải thích lý do cá nhân, đối chiếu nhẹ với việc quen biết rộng ở chỗ làm rồi chốt lại bằng tình huống cụ thể. Độ dài gọn gàng (~69 từ), nhịp nói tự nhiên đúng Part 1.",
+        "**LR**: Collocation tự nhiên, đúng văn nói: \"keeping up with\", \"casual contacts\", \"drains my energy\", \"skip the small talk\", \"friendly faces\", \"rather call one person\". Không phô trương từ học thuật không cần thiết cho Part 1.",
+        "**GRA**: Phối hợp mượt giữa danh động từ làm chủ ngữ (\"keeping up with… drains…\"), nhượng bộ văn nói (\"though\", \"of course, but…\"), mệnh đề thời gian (\"when things get stressful\"), và \"would rather\" kèm mệnh đề quan hệ (\"one person who really knows me\").",
+        "**P**: Nhấn đối lập \"a FEW close friends\" với \"DOZens of casual contacts\", \"ONE person who REALly knows me\"; trọng âm \"definitely\" /ˈdefɪnətli/ (âm đầu), \"introverted\" /ˈɪntrəvɜːtɪd/ (âm đầu), \"acquaintances\" /əˈkweɪntənsɪz/ (âm hai, chú ý đuôi /ɪz/); nối âm \"drains my‿energy\", \"skip the small talk\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why are people sometimes drawn to friends whose personalities are the opposite of their own?",
+      "band": "Band 8.0",
+      "s": "I think a big part of it is psychological balance. When you spend time with someone who handles life differently, you get to borrow traits you don't naturally have yourself — a cautious person, for instance, often appreciates a friend who nudges them to take a chance now and then, while someone more impulsive might quietly rely on a calmer friend to keep them grounded. There's also the simple fact that opposites rarely compete for the same role in a room. If two people are equally loud and eager to lead every conversation, friction tends to build up fairly fast. By contrast, when one person enjoys talking and the other genuinely enjoys listening, the dynamic feels effortless rather than tiring.",
+      "phanTich": [
+        "**FC**: Phát triển câu hỏi nguyên nhân theo hai tầng lập luận mạch lạc: bổ trợ tâm lý (kèm ví dụ hai chiều giữa người thận trọng và người bốc đồng) và tránh xung đột vai trò trong giao tiếp. Mỗi ý đều giải thích cơ chế rõ ràng, không liệt kê kiểu \"Firstly, Secondly\".",
+        "**LR**: Từ vựng sắc nét, diễn đạt tinh tế: \"psychological balance\", \"borrow traits\", \"nudges them to take a chance\", \"keep them grounded\", \"compete for the same role\", \"friction tends to build up\", \"the dynamic feels effortless\". Cách diễn đạt \"borrow traits\" và \"compete for the same role\" rất giàu sức gợi mà vẫn tự nhiên.",
+        "**GRA**: Dùng đa dạng mệnh đề thời gian và quan hệ (\"someone who handles…\", \"traits you don't naturally have\"), đối lập song song (\"while someone more impulsive might…\"), câu điều kiện loại 0/1 phân tích quy luật xã hội (\"If two people are… friction tends to…\"), và cấu trúc \"rather than\" gọn gàng ở cuối.",
+        "**P**: Ngắt cụm ý rõ ở dấu gạch ngang chêm ví dụ (\"— a cautious person, / for instance, / often appreciates…\"); trọng âm \"psychological\" /ˌsaɪkəˈlɒdʒɪkl/ (p câm, nhấn âm ba), \"impulsive\" /ɪmˈpʌlsɪv/ (âm hai), \"dynamic\" /daɪˈnæmɪk/ (âm hai), \"genuinely\" /ˈdʒenjuɪnli/ (âm đầu); nhấn tương phản \"TALKing\" và \"LIStening\", \"EFfortless\" và \"TIring\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent do shared values matter more than similar personalities in a lasting friendship?",
+      "band": "Band 8.0",
+      "s": "To a very large extent, I'd say — in fact, I think shared values are almost non-negotiable over the long run, whereas matching personalities are more of a nice bonus. Two friends can have completely different habits or energy levels and still respect each other deeply, provided they agree on the basics, such as loyalty, honesty, and how they treat other people. On the other hand, if you get along on the surface because you both love the same jokes, yet you fundamentally disagree on what counts as fair or respectful, cracks usually start to show as soon as life gets complicated. That said, some overlap in temperament still helps day to day, simply because it makes spending time together feel relaxed rather than like constant compromise.",
+      "phanTich": [
+        "**FC**: Trả lời đúng trọng tâm câu hỏi mức độ ngay lập tức (\"To a very large extent\"), phân biệt rõ vai trò của giá trị cốt lõi so với tính cách, đưa kịch bản phản chứng khi thiếu giá trị chung, rồi nhượng bộ hợp lý ở câu cuối (\"That said…\"). Lập luận cân bằng, đúng chuẩn Part 3 band 8.",
+        "**LR**: Dùng chính xác từ vựng trừu tượng và hedging tự nhiên: \"almost non-negotiable\", \"over the long run\", \"a nice bonus\", \"on the surface\", \"fundamentally disagree\", \"what counts as\", \"cracks usually start to show\", \"overlap in temperament\", \"constant compromise\".",
+        "**GRA**: Phối hợp trơn tru câu phức tương phản (\"whereas…\", \"yet…\"), điều kiện trang trọng nhẹ (\"provided they agree on…\"), mệnh đề danh ngữ (\"what counts as fair or respectful\"), mệnh đề thời gian (\"as soon as life gets complicated\"), và danh động từ làm tân ngữ (\"makes spending time together feel relaxed\").",
+        "**P**: Trọng âm \"non-negotiable\" /ˌnɒn nɪˈɡəʊʃəbl/ (nhấn âm ba), \"fundamentally\" /ˌfʌndəˈmentəli/ (âm ba), \"compromise\" /ˈkɒmprəmaɪz/ (âm đầu, đuôi /maɪz/ không đọc /mɪz/); nhấn tương phản \"shared VALues\" với \"matching persoNAlities\", \"reLAXED\" với \"CONstant COMpromise\"; hạ giọng chắc ở \"That said,\" để báo hiệu ý nhượng bộ."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 nói đủ dài và đủ 4 ý nhưng lặp một số từ nối quán tính (\"Actually\" 2 lần, \"and then\" 2 lần) và có 2 nhịp tự sửa vì tìm diễn đạt (\"I mean…\", \"when he gets — sorry, when he takes on…\").",
+      "band8": "Bài 8 chuyển ý theo dòng kể chuyện tự nhiên (\"At the time\", \"In almost every way\", \"When we catch up now\", \"What keeps us close\") mà không lặp từ nối, mở bài gợi tình huống và kết bài đúc kết được giá trị của tình bạn."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 diễn đạt rõ ý nhưng dùng nhiều tính từ phổ thông (\"very outgoing\", \"super spontaneous\", \"wild ideas\") và mắc 2 lỗi kết hợp từ chưa tự nhiên (\"gives me a good energy\", \"made a deep trust\").",
+      "band8": "Bài 8 chọn từ chính xác và giàu sắc thái hơn (\"irrepressibly outgoing\", \"thrives on improvisation\", \"tinkering with\", \"complement rather than clash\"), đồng thời lồng ghép khéo cụm \"chalk and cheese\" và \"a sounding board\" đúng ngữ cảnh."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 kiểm soát được câu ghép và câu phức cơ bản nhưng còn 3 lỗi ngữ pháp nhỏ làm mất điểm: thiếu mạo từ (\"in same group\"), sai chia động từ (\"who love talking\") và dùng danh từ không đếm được với \"a\" (\"a good energy\").",
+      "band8": "Bài 8 gần như không có lỗi ngữ pháp và dùng đa dạng cấu trúc nâng cao một cách tự nhiên: quá khứ hoàn thành (\"I'd never met\"), câu chẻ (\"What keeps us close… is that…\") và đảo ngữ điều kiện loại 3 (\"Had we been more alike, I honestly doubt…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Ở bài 7, lỗi rớt âm cuối /s/ /z/ trong \"love(s)\", \"decides\" dễ đi kèm lỗi ngữ pháp, và nhịp nói đều đều quanh các câu liệt kê \"And then, he is also…\" khiến câu chuyện thiếu điểm nhấn.",
+      "band8": "Bài 8 tạo cơ hội nhấn tương phản rõ ràng giữa hai tính cách (\"INtroverted and meTHODical\" ↔ \"irrePRESsibly outGOing\"), nối âm mượt ở các cụm cố định và thay đổi ngữ điệu rõ ở câu đảo ngữ khép bài."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "chalk and cheese",
+      "vi": "khác nhau một trời một vực (về tính cách, sở thích)",
+      "viDu": "My brother and I are chalk and cheese when it comes to how we spend our weekends."
+    },
+    {
+      "en": "thrive on improvisation",
+      "vi": "rất hợp với việc ứng biến, làm việc ngẫu hứng",
+      "viDu": "While I prefer a strict schedule, Minh genuinely thrives on improvisation."
+    },
+    {
+      "en": "strike up a conversation",
+      "vi": "bắt chuyện một cách tự nhiên với ai đó",
+      "viDu": "She has a knack for striking up a conversation with anyone waiting in the same queue."
+    },
+    {
+      "en": "pull someone out of their shell",
+      "vi": "giúp ai đó cởi mở, bớt rụt rè hơn",
+      "viDu": "Having an outgoing roommate slowly pulled me out of my shell during university."
+    },
+    {
+      "en": "act as a sounding board",
+      "vi": "đóng vai người lắng nghe và góp ý khách quan cho ý tưởng của ai",
+      "viDu": "Whenever he's considering a career move, I act as a sounding board to help him weigh the pros and cons."
+    },
+    {
+      "en": "get carried away",
+      "vi": "bị cuốn đi quá đà vì quá hào hứng",
+      "viDu": "He sometimes gets carried away with ambitious side projects and forgets his main deadlines."
+    },
+    {
+      "en": "complement rather than clash",
+      "vi": "bổ trợ cho nhau thay vì xung đột",
+      "viDu": "Our working styles complement rather than clash, which makes group tasks much smoother."
+    },
+    {
+      "en": "fall into a comfortable rhythm",
+      "vi": "dần hình thành một nhịp sinh hoạt/giao tiếp ăn ý, thoải mái",
+      "viDu": "After a few months of working nearby, we fell into a comfortable rhythm of meeting every Saturday."
+    },
+    {
+      "en": "keep someone grounded",
+      "vi": "giúp ai đó giữ được sự tỉnh táo, thực tế",
+      "viDu": "A practical friend can keep you grounded when you are tempted to make a hasty decision."
+    },
+    {
+      "en": "skip the small talk",
+      "vi": "bỏ qua chuyện xã giao để nói thẳng vào chuyện thật",
+      "viDu": "What I love about old friends is that you can skip the small talk and be completely honest."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "He is a very outgoing person who love talking to everyone.",
+      "dung": "He is a very outgoing person who loves talking to everyone.",
+      "viSao": "Động từ trong mệnh đề quan hệ phải chia theo danh từ đứng trước (\"a person\" là số ít → \"loves\"); người Việt hay quên đuôi -s/-es khi nói nhanh."
+    },
+    {
+      "sai": "We made a very deep trust after three years.",
+      "dung": "We built a strong sense of trust after three years.",
+      "viSao": "Dịch thẳng \"tạo dựng niềm tin\" sang \"make trust\" bị sai collocation; tiếng Anh tự nhiên dùng \"build trust\" hoặc \"develop a sense of trust\"."
+    },
+    {
+      "sai": "He gives me a good energy whenever we hang out.",
+      "dung": "He brings great energy / lifts my mood whenever we hang out.",
+      "viSao": "\"Energy\" ở nghĩa năng lượng tích cực là danh từ không đếm được nên không đi với \"a\", và thường đi với \"bring\" hơn là \"give\"."
+    },
+    {
+      "sai": "We were put in same group for a coding competition.",
+      "dung": "We were put in the same group for a coding competition.",
+      "viSao": "Trước \"same\" luôn phải có mạo từ \"the\" (\"the same group\", \"the same time\"); người Việt rất hay bỏ quên \"the\" khi nói nhanh."
+    },
+    {
+      "sai": "Đọc \"temperament\" thành 4 âm tiết /tem-pơ-ra-mần/ và \"personality\" nhấn âm đầu.",
+      "dung": "temperament /ˈtemprəmənt/ (3 âm tiết, nhấn âm 1) · personality /ˌpɜːsəˈnæləti/ (nhấn âm 3).",
+      "viSao": "Nhấn sai trọng âm các từ mô tả tính cách rất dễ làm giám khảo nghe khựng; âm giữa của \"temperament\" thường được nuốt gọn thành 3 âm tiết."
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "id": "noi-123",
+  "nhom": "truyen-thong",
+  "ten": "A documentary or TV series watched recently",
+  "tenVi": "Một phim tài liệu hoặc phim dài tập bạn mới xem gần đây",
+  "moTa": "Part 1: watching habits & documentaries · Part 2: a documentary or TV series that you watched recently · Part 3: documentaries, streaming algorithms and the future of television",
+  "part1": [
+    {
+      "chuDe": "Watching TV and streaming",
+      "cau": [
+        "How often do you watch TV programmes or online series during the week?",
+        "Do you prefer watching something on your own or with friends and family?",
+        "What kind of programmes do you usually avoid watching?"
+      ]
+    },
+    {
+      "chuDe": "Documentaries and short videos",
+      "cau": [
+        "Have you ever watched a documentary that taught you something unexpected?",
+        "Do you watch many short videos online?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a documentary or TV series that you watched recently.\n\nYou should say:\n• what it was about\n• when and where you watched it\n• what made it stand out from other programmes\n\nand explain how you felt after watching it.",
+    "goiY": [
+      "Chọn MỘT bộ phim tài liệu hoặc mini-series có chủ đề gần với đời sống của bạn (đô thị, công nghệ, ẩm thực, môi trường) thay vì kể một bộ phim giải trí dài hàng chục tập — dễ tóm tắt cốt lõi trong 20 giây mà không sa vào kể lể nhân vật.",
+      "Đi đúng 4 nhịp của thẻ: nội dung chính → bối cảnh lúc xem (thời điểm + không gian + lý do bấm xem) → điểm khác biệt so với các chương trình cùng thể loại → cảm xúc và góc nhìn thay đổi sau khi xem.",
+      "Chia thì rõ ràng: dùng quá khứ đơn cho trải nghiệm lúc xem (watched, stumbled across), hiện tại đơn khi tóm tắt nội dung phim (follows, examines), và hiện tại hoàn thành hoặc quá khứ đơn cho tác động còn lại tới bây giờ.",
+      "Dùng các cụm đánh giá phim tự nhiên thay cho 'very interesting / meaningful': struck a chord, heavy-handed, day-to-day trade-offs, stayed with me, refreshingly balanced.",
+      "Khép bài bằng một liên hệ nhỏ với đời sống thường ngày của chính bạn (ví dụ cách bạn nhìn lại đường phố hay thói quen của mình sau khi xem) — tránh câu kết sáo như 'In conclusion, it was a great show'."
+    ],
+    "cauChot": [
+      "Would you recommend this programme to your friends?",
+      "Do you usually enjoy watching programmes on similar topics?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Documentaries and public awareness",
+      "cau": [
+        "How do documentaries differ from daily news reports in the way they inform the public?",
+        "Why do some viewers still prefer fictional series over documentaries even when both deal with serious real-world issues?",
+        "To what extent can a single documentary actually change public behaviour or government policy?"
+      ]
+    },
+    {
+      "chuDe": "Streaming platforms and the future of television",
+      "cau": [
+        "What would happen if streaming algorithms only recommended programmes that matched a viewer's existing tastes?",
+        "Do you think traditional television broadcasting will still have a meaningful role in twenty years' time?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a documentary or TV series that you watched recently.",
+      "band": "Band 7.0",
+      "s": "Today I want to talk about a documentary mini-series that I watched recently called Rivers Under Concrete. It has three — sorry, three episodes, and each one is around forty-five minutes long. Basically, it is about how fast-growing Asian cities try to solve urban flooding. Instead of just building taller walls or bigger concrete pipes, the documentary shows how some cities are reopening old canals and restoring small wetland areas so rainwater has somewhere natural to go.\n\nActually, I watched it about two weeks ago on a rainy Sunday afternoon in my rented apartment in Ho Chi Minh City. The week before that, my street got flooded after heavy raining, and my motorbike nearly stopped in the middle of the road. So when the series popped up on my streaming homepage, I decided to click on it while I was waiting for the storm to pass, and then I ended up watching all three episodes in one sitting.\n\nWhat made it stand out from other programmes was the way it told the story. Usually, environmental documentaries use dramatic music and make you feel very guilty. However, this one actually followed ordinary people like drainage engineers, city planners, and street vendors. I mean, it showed why fixing flooding is not simple at all, because a lot of big city have limited budgets and crowded housing. It really brought a lot of knowledge to me without feeling like a boring university lecture.\n\nAfter watching it, I felt both worried and quite hopeful. Honestly, it made a strong impression for me, and when I commute to work now, I actually notice the clogged drains and construction sites much more than before. It reminded me that city problems need long-term planning rather than quick solutions.",
+      "phanTich": [
+        "**FC**: Trả lời đủ 4 ý theo đúng thứ tự thẻ và duy trì mạch kể khá tốt (~2 phút). Tuy nhiên còn lặp từ nối quen thuộc ('Actually' 3 lần, 'and then', 'So') và có chỗ tự sửa nhẹ ('three — sorry, three episodes', 'I mean, it showed…') — đặc trưng rất rõ của band 7 khi đang vừa kể vừa sắp xếp ý.",
+        "**LR**: Vốn từ đủ rộng để bàn về chủ đề đô thị ('urban flooding', 'drainage engineers', 'in one sitting', 'clogged drains'). Dù vậy vẫn có 3 cụm chưa chuẩn collocation tự nhiên: 'heavy raining' (nên là 'heavy rain' hoặc 'a heavy downpour'), 'brought a lot of knowledge to me' (dịch từ tiếng Việt, nên đổi thành 'taught me a huge amount'), và 'made a strong impression for me' (sai giới từ, phải là 'made a strong impression on me').",
+        "**GRA**: Có sử dụng mệnh đề quan hệ, câu ghép đối lập ('Instead of…', 'However…') và quá khứ tiếp diễn ('while I was waiting…'). Nhưng còn lỗi số nhiều điển hình của người Việt ('a lot of big city' → 'a lot of big cities'), mở bài hơi công thức ('Today I want to talk about…'), và chưa có cấu trúc nâng cao nổi bật như quá khứ hoàn thành lồng bối cảnh hay đảo ngữ điều kiện.",
+        "**P**: Chú ý trọng âm từ nhiều âm tiết dễ đọc sai: 'documentary' /ˌdɒkjuˈmentri/ (nhấn âm ba), 'concrete' /ˈkɒŋkriːt/ (nhấn âm đầu), 'environmental' /ɪnˌvaɪrənˈmentl/ (nhấn âm bốn), 'episodes' /ˈepɪsəʊdz/ (âm cuối /z/). Nối âm tự nhiên ở 'popped‿up', 'ended‿up', 'in‿one sitting'. Cần bật rõ đuôi -ed trong 'flooded' /ɪd/ và 'watched' /t/.",
+        "**Muốn lên band 8.0**: Bỏ mở bài học thuộc 'Today I want to talk about…', sửa triệt để 3 lỗi collocation và lỗi số nhiều, giảm lặp 'actually', đồng thời nâng phần cảm nhận cuối từ nhận xét chung chung sang góc nhìn cá nhân sâu hơn có liên hệ với nghề nghiệp hoặc thói quen tư duy của bạn."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a documentary or TV series that you watched recently.",
+      "band": "Band 8.0",
+      "s": "A programme that's really stayed with me recently is a three-part documentary called Rivers Under Concrete. It explores how rapidly expanding Asian cities are trying to tackle seasonal flooding — not by pouring yet more concrete into drains and sea walls, but by bringing buried canals and urban wetlands back to life so water has somewhere natural to settle.\n\nI stumbled across it a couple of weekends ago on a dreary Sunday afternoon in my flat in Ho Chi Minh City. To be honest, the timing probably had a lot to do with why I clicked on it: only days earlier, I'd had to push my flooded motorbike through knee-deep water on my way home from the office. I meant to watch twenty minutes over coffee, yet I ended up getting through all three episodes in one go.\n\nWhat set it apart from most environmental programmes was its tone. Rather than relying on gloomy narration and heavy-handed warnings, the filmmakers followed civil engineers, city planners, and local stallholders going about their daily work. You could actually see the messy trade-offs involved — how widening a canal might protect a neighbourhood, while displacing families who've lived along its banks for decades. Had it been just another doom-and-gloom lecture, I'd probably have switched it off halfway through.\n\nAfter the final episode, I was left with a strange mix of unease and guarded optimism. The whole thing hit quite close to home, and it subtly changed how I look at the streets on my daily commute. As a software developer, I'm used to thinking of glitches as problems you can patch cleanly overnight, so seeing how slow, human, and political urban solutions really are was a genuinely humbling reminder.",
+      "phanTich": [
+        "**FC**: Mở bài trực tiếp, tự nhiên ('A programme that's really stayed with me…'), đi mượt qua đủ 4 ý của thẻ với mạch chuyển bằng tình huống thực tế ('the timing probably had a lot to do with…', 'What set it apart…', 'After the final episode…'). Độ dài vừa vặn cho 2 phút, ngắt nghỉ theo nhịp nội dung thay vì chêm từ đệm, và khép bài bằng một liên hệ nghề nghiệp rất riêng.",
+        "**LR**: Từ vựng chính xác, giàu sắc thái mà không phô trương: 'tackle seasonal flooding', 'bringing buried canals… back to life', 'dreary Sunday afternoon', 'heavy-handed warnings', 'messy trade-offs', 'guarded optimism', 'patch cleanly overnight', 'a genuinely humbling reminder'. Dùng đúng một thành ngữ tự nhiên, khớp ngữ cảnh ('hit quite close to home').",
+        "**GRA**: Kết hợp linh hoạt nhiều cấu trúc phức: quá khứ hoàn thành đặt nền ('I'd had to push…'), mệnh đề phân từ ('going about their daily work', 'displacing families…'), câu chẻ ('What set it apart… was its tone'), cấu trúc tương phản ('Rather than relying on…'), đảo ngữ điều kiện loại 3 tự nhiên ('Had it been just another doom-and-gloom lecture, I'd probably have switched it off…') và danh động từ làm chủ ngữ ('seeing how slow… was…').",
+        "**P**: Tạo nhấn tương phản rõ ở 'NOT by pouring yet more CONcrete… but by bringing buried caNALS… back to LIFE'; đọc chuẩn trọng âm 'documentary' /ˌdɒkjuˈmentri/, 'seasonal' /ˈsiːzənl/, 'optimism' /ˈɒptɪmɪzm/ (âm đầu), 'political' /pəˈlɪtɪkl/ (âm hai); nối âm 'stumbled‿across‿it', 'switched‿it‿off'; hạ giọng chậm rãi ở cụm kết 'a genuinely humbling reminder'.",
+        "**Muốn lên band 8.5**: Giữ tốc độ kể hơi chậm lại ở câu nêu mâu thuẫn ('while displacing families who've lived along its banks for decades') để ngữ điệu truyền đạt rõ sự đồng cảm thay vì đọc đều giọng."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you watch many short videos online?",
+      "band": "Band 8.0",
+      "s": "More than I probably mean to, to be honest. After a long day of staring at code, I'm often too tired to commit an hour to a full series, so I'll end up scrolling through short clips on my phone — mostly cooking tips, street-food reviews, or quick tech breakdowns. They're a handy way to unwind, though I do have to catch myself before twenty minutes quietly turns into an hour.",
+      "phanTich": [
+        "**FC**: Trả lời thẳng và tự nhiên ngay câu đầu ('More than I probably mean to, to be honest'), kể thói quen cá nhân gắn với lịch làm việc, nêu ví dụ cụ thể ('cooking tips, street-food reviews, or quick tech breakdowns') rồi chốt bằng một nhận xét đời thường, dài ~70 từ — rất vừa nhịp Part 1.",
+        "**LR**: Các cụm văn nói tự nhiên và giàu chi tiết: 'staring at code', 'commit an hour to', 'end up scrolling through', 'quick tech breakdowns', 'a handy way to unwind', 'catch myself before…'.",
+        "**GRA**: Câu mở so sánh lược gọn tự nhiên ('More than I probably mean to'), cấu trúc 'too + adj + to V', 'end up + V-ing', trợ động từ nhấn mạnh ('I do have to catch myself…') và sự hòa hợp số ít chuẩn cho khoảng thời gian ('twenty minutes quietly turns into an hour').",
+        "**P**: Nhấn tương phản 'commit an HOUR to a full SEries' với 'scrolling through SHORT clips' và trợ động từ 'I DO have to catch myself'; trọng âm 'commit' /kəˈmɪt/ (âm hai), 'unwind' /ˌʌnˈwaɪnd/ (âm hai), 'quietly' /ˈkwaɪətli/ (âm đầu); nối âm 'end‿up scrolling', 'turns‿into an‿hour'; bật rõ âm cuối /z/ ở 'reviews', 'breakdowns' và /s/ ở 'tips', 'clips'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent can a single documentary actually change public behaviour or government policy?",
+      "band": "Band 8.0",
+      "s": "I think a single documentary rarely changes policy on its own, though it can be a surprisingly powerful spark. What it does well is make an abstract problem feel urgent and human — people might ignore dry reports about river pollution for years, yet a striking image of a neighbourhood they recognise suddenly gets everyone talking. That said, public outrage tends to fade within a few weeks unless something else is already in place, such as active community groups or officials who were quietly looking for an excuse to act. So in my view, a film doesn't usually push through reform single-handedly; rather, it shifts the public mood enough for slower, less glamorous efforts behind the scenes to finally gain traction.",
+      "phanTich": [
+        "**FC**: Mở đầu định vị mức độ rất rõ ('rarely changes policy on its own, though…'), sau đó phân tích điểm mạnh của phim tài liệu (biến vấn đề trừu tượng thành cụ thể), tiếp bằng bước nhượng bộ sắc bén ('That said, public outrage tends to fade…') và chốt bằng một kết luận cân bằng về vai trò thực sự của phim.",
+        "**LR**: Từ vựng linh hoạt, chính xác cho chủ đề xã hội: 'a surprisingly powerful spark', 'dry reports', 'public outrage tends to fade', 'push through reform single-handedly', 'shifts the public mood', 'gain traction' (cụm ẩn dụ tự nhiên, không sáo). Hedging mượt: 'I think', 'tends to', 'in my view', 'usually'.",
+        "**GRA**: Câu chẻ nhấn chức năng ('What it does well is make…'), mệnh đề nhượng bộ ('though it can be…', 'unless something else is already in place'), mệnh đề quan hệ ('officials who were quietly looking for…'), cấu trúc 'enough for + O + to V' ở câu chốt.",
+        "**P**: Nhấn tương phản 'RARELY changes policy on its OWN' và 'a surprisingly POWerful spark'; trọng âm 'abstract' /ˈæbstrækt/ (tính từ nhấn âm đầu), 'behaviour' /bɪˈheɪvjə/ (âm hai), 'glamorous' /ˈɡlæmərəs/ (âm đầu); tách nhịp rõ quanh 'That said,' và dấu chấm phẩy trước 'rather,'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if streaming algorithms only recommended programmes that matched a viewer's existing tastes?",
+      "band": "Band 8.0",
+      "s": "In the short term, viewers would probably feel quite satisfied, because there's an obvious comfort in always being handed something familiar after work. Over time, though, I think both audiences and filmmakers would lose out. For viewers, their cultural diet would become narrower and narrower without them really noticing — they'd stop stumbling across foreign films, quirky documentaries, or perspectives that gently challenge how they see the world. Meanwhile, production studios would have an even stronger incentive to play it safe and greenlight endless copies of whatever already performed well last year. Ironically, a system built to maximise satisfaction could end up making entertainment feel strangely repetitive, because some of our favourite discoveries are the ones we'd never have searched for ourselves.",
+      "phanTich": [
+        "**FC**: Đáp đúng câu hỏi giả định bằng cách tách hai khung thời gian (ngắn hạn: thoải mái ↔ dài hạn: thiệt hại cho cả hai phía — khán giả và nhà sản xuất), rồi khép bằng một nghịch lý thuyết phục ('Ironically, a system built to maximise satisfaction…').",
+        "**LR**: Các cụm tự nhiên, giàu hình ảnh: 'cultural diet', 'stumbling across', 'quirky documentaries', 'have an even stronger incentive to', 'play it safe', 'greenlight endless copies', 'maximise satisfaction'. Dùng thành ngữ 'play it safe' đúng một lần, rất hợp ngữ cảnh kinh doanh nội dung.",
+        "**GRA**: Điều kiện loại 2 xuyên suốt câu hỏi giả định ('would probably feel', 'would lose out', 'would become', 'they'd stop', 'would have'); bị động danh động từ ('always being handed something familiar'); so sánh kép tăng tiến ('narrower and narrower'); phân từ quá khứ rút gọn mệnh đề quan hệ ('a system built to maximise…'); điều kiện hoàn thành ở mệnh đề quan hệ cuối ('the ones we'd never have searched for ourselves').",
+        "**P**: Nhấn tương phản khung thời gian 'In the SHORT term… Over TIME, though…'; trọng âm 'algorithms' /ˈælɡərɪðmz/ (âm đầu), 'incentive' /ɪnˈsentɪv/ (âm hai), 'ironically' /aɪˈrɒnɪkli/ (âm hai), 'repetitive' /rɪˈpetətɪv/ (âm hai); bật rõ âm cuối /t/ ở 'comfort' và /z/ ở 'discoveries'."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 mở đầu hơi sách vở ('Today I want to talk about…'), lặp 'Actually' ba lần và có chỗ tự sửa khi tìm từ ('three — sorry, three episodes', 'I mean, it showed…'), khiến nhịp kể đôi lúc khựng nhẹ.",
+      "band8": "Bài 8 vào thẳng chủ đề một cách tự nhiên ('A programme that's really stayed with me…'), dùng mốc kể chuyện mượt ('the timing probably had a lot to do with…', 'What set it apart…') và khép bài bằng suy ngẫm gắn với nghề lập trình của người nói."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 dùng được từ đúng mảng ('urban flooding', 'drainage engineers') nhưng mắc lỗi kết hợp từ do dịch sát tiếng Việt như 'heavy raining', 'brought a lot of knowledge to me', 'made a strong impression for me'.",
+      "band8": "Bài 8 chọn collocation chuẩn xác và giàu sắc thái ('tackle seasonal flooding', 'heavy-handed warnings', 'messy trade-offs', 'guarded optimism') và lồng một thành ngữ vừa vặn ('hit quite close to home') không hề phô trương."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 chủ yếu dựa vào câu đơn và câu ghép quen thuộc ('However…', 'So when…'), đồng thời dính lỗi số nhiều cơ bản ('a lot of big city') và chưa khai thác đa dạng thì hay cấu trúc nhấn.",
+      "band8": "Bài 8 hầu như không lỗi, kết hợp tự nhiên quá khứ hoàn thành ('I'd had to push…'), câu chẻ ('What set it apart… was…'), phân từ hiện tại ('displacing families…') và đảo ngữ điều kiện loại 3 ('Had it been just another doom-and-gloom lecture…')."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ rơi vào giọng kể đều do nhiều câu trúc tương tự nhau; người học Việt ở mức này hay nuốt âm cuối /z/ ở 'episodes', 'cities' và nhầm trọng âm 'documentary' hoặc 'environmental'.",
+      "band8": "Bài 8 tạo rõ nhịp nhấn tương phản ('NOT by pouring yet more CONcrete… but by bringing buried caNALS…'), tách nhóm ý quanh dấu gạch ngang và hạ giọng có chủ ý ở câu đúc kết 'a genuinely humbling reminder'."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "stay with someone",
+      "vi": "đọng lại lâu trong tâm trí ai đó (phim, sách, câu chuyện)",
+      "viDu": "Even weeks after finishing the final episode, the stories of those coastal residents really stayed with me."
+    },
+    {
+      "en": "stumble across something",
+      "vi": "tình cờ bắt gặp (một chương trình, bài viết hay)",
+      "viDu": "I wasn't actively looking for a documentary; I just stumbled across it while scrolling through the homepage."
+    },
+    {
+      "en": "get through something in one go",
+      "vi": "xem/đọc hết trọn bộ trong một mạch",
+      "viDu": "Each episode ended on such a thoughtful note that I ended up getting through the whole mini-series in one go."
+    },
+    {
+      "en": "heavy-handed",
+      "vi": "nặng nề, áp đặt, thiếu tinh tế (cách truyền tải thông điệp)",
+      "viDu": "I usually avoid documentaries that feel too heavy-handed and tell the audience exactly what to think."
+    },
+    {
+      "en": "messy trade-offs",
+      "vi": "những sự đánh đổi phức tạp, khó vẹn cả đôi đường",
+      "viDu": "Good journalism shows the messy trade-offs behind urban planning instead of pretending there is a simple fix."
+    },
+    {
+      "en": "hit close to home",
+      "vi": "chạm đúng thực tế gần gũi với bản thân",
+      "viDu": "The scenes of commuters wading through flooded streets hit pretty close to home after last month's downpour."
+    },
+    {
+      "en": "guarded optimism",
+      "vi": "sự lạc quan thận trọng",
+      "viDu": "The series didn't promise miracles, which is why it left me with a sense of guarded optimism."
+    },
+    {
+      "en": "gain traction",
+      "vi": "bắt đầu được chú ý rộng rãi và tạo đà tiến triển",
+      "viDu": "A viral documentary can help a long-ignored environmental proposal finally gain traction among policymakers."
+    },
+    {
+      "en": "play it safe",
+      "vi": "chọn phương án an toàn, ngại mạo hiểm sáng tạo",
+      "viDu": "When viewing data drives every decision, streaming studios are tempted to play it safe and fund predictable sequels."
+    },
+    {
+      "en": "cultural diet",
+      "vi": "thực đơn văn hóa (những nội dung mình xem, đọc, nghe hằng ngày)",
+      "viDu": "Relying solely on recommendation feeds can quietly shrink your cultural diet over time."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "This documentary made a strong impression for me.",
+      "dung": "This documentary made a strong impression on me.",
+      "viSao": "Cụm chuẩn là 'make an impression on someone', không dùng 'for'. Người Việt hay dịch chữ 'đối với tôi' thành 'for me'."
+    },
+    {
+      "sai": "My street was flooded after heavy raining.",
+      "dung": "My street was flooded after heavy rain / a heavy downpour.",
+      "viSao": "'Rain' là danh từ không đếm được dùng trực tiếp với 'heavy'; không biến thành 'heavy raining' như cụm 'trời mưa to'."
+    },
+    {
+      "sai": "It brought a lot of knowledge to me.",
+      "dung": "It taught me a great deal / It gave me real insight into the issue.",
+      "viSao": "Dịch từng chữ từ 'mang lại cho tôi nhiều kiến thức' nghe cứng và không tự nhiên trong tiếng Anh nói."
+    },
+    {
+      "sai": "A lot of big city face flooding every year.",
+      "dung": "A lot of big cities face flooding every year.",
+      "viSao": "Lỗi quên thêm số nhiều sau 'a lot of / many / several' rất hay gặp khi nói nhanh, đặc biệt khi động từ theo sau không lộ rõ chủ ngữ số ít."
+    },
+    {
+      "sai": "Đọc 'documentary' nhấn âm đầu /ˈdɒkjumentri/ hoặc bỏ âm cuối trong 'episodes'.",
+      "dung": "Nhấn âm ba: /ˌdɒkjuˈmentri/ (Anh–Anh) và bật rõ /z/ cuối trong 'episodes' /ˈepɪsəʊdz/.",
+      "viSao": "Nhầm trọng âm từ khóa chính của đề và nuốt âm cuối số nhiều làm giám khảo dễ hạ điểm tiêu chí Pronunciation xuống band 6–7."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "noi-083",
+  "nhom": "trai-nghiem",
+  "ten": "A time you felt proud of a family member",
+  "tenVi": "Một lần bạn cảm thấy tự hào về một người thân trong gia đình",
+  "moTa": "Part 1: family life · sharing achievements · Part 2: a time when you felt very proud of a member of your family · Part 3: pride, family expectations and lifelong learning",
+  "part1": [
+    {
+      "chuDe": "Family life",
+      "cau": [
+        "How much time do you usually spend with your family during a normal week?",
+        "Who in your family do you usually turn to when you need advice?",
+        "Do you and your family have any small traditions that you still keep up?"
+      ]
+    },
+    {
+      "chuDe": "Sharing achievements",
+      "cau": [
+        "How does your family usually celebrate when someone achieves something important?",
+        "Do people in your family talk openly about their achievements, or are they quite modest?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you felt very proud of a member of your family.\n\nYou should say:\n• who the family member was\n• what they achieved or did\n• what challenges they had to overcome\n\nand explain why this moment made you feel so proud.",
+    "goiY": [
+      "Không cần chọn thành tích lớn lao như đoạt giải quốc gia — một nỗ lực đời thường rất thật (mẹ học phần mềm bán hàng ở tuổi năm mươi, anh trai tự chuyển ngành, em gái vượt sợ nói trước đám đông) thường giàu cảm xúc và dễ kể sâu hơn. Ghi 4 từ khoá: WHO · ACHIEVED · CHALLENGES · WHY PROUD.",
+      "Ý 3 (challenges) là chìa khoá khiến cảm giác tự hào có sức nặng: nêu rõ điểm xuất phát khó khăn và một tình huống cụ thể họ từng nản hoặc gặp trục trặc trước khi làm được.",
+      "Dùng bộ thì kể chuyện rõ ràng: quá khứ đơn cho diễn biến chính, quá khứ tiếp diễn cho cảnh nền (\"she was quietly walking a neighbour through…\"), quá khứ hoàn thành cho điều xảy ra trước đó (\"she had barely touched a laptop\").",
+      "Ý 4 (why so proud) đừng chỉ lặp \"because she worked hard\" — hãy nói điều đó thay đổi cách bạn nhìn nhận về sự dũng cảm hoặc việc học ở tuổi trung niên ra sao.",
+      "Dùng một cụm nói tự nhiên như \"start from scratch\", \"get the hang of\", \"brush it off\", và khép bằng một khoảnh khắc nhỏ có thật (nụ cười, câu nói hoặc bài học cho chính bạn)."
+    ],
+    "cauChot": [
+      "Did you tell that family member how proud you felt at the time?",
+      "Has that experience influenced the way you approach difficult goals yourself?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Pride and family expectations",
+      "cau": [
+        "What kinds of achievements tend to make parents most proud in your country?",
+        "Why do some families find it difficult to express pride or affection openly?",
+        "To what extent can high family expectations help young people succeed?"
+      ]
+    },
+    {
+      "chuDe": "Effort, age and recognition",
+      "cau": [
+        "What would happen if schools and families praised effort more than final exam results?",
+        "Do you think the way families define success will change in the coming decades?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you felt very proud of a member of your family.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a time last year when I felt really proud of my mother. She's in her early fifties and has run a small tailoring shop in Da Nang for almost twenty years. Actually, for most of her life, she only kept track of orders and payments in a thick paper notebook.\n\nLast autumn, small businesses in our area had to switch to electronic invoices and basic accounting software. At first, everyone in my family assumed I would just handle the computer work for her on weekends, since I'm an IT student. However, she insisted on learning it herself so she wouldn't have to depend on me every time a customer asked for a receipt. She bought a second-hand laptop and asked me to show her the basics.\n\nTo be honest, it was really difficult for her in the beginning. She had never use laptop properly before, so even small things like switching tabs or typing shortcuts felt very — sorry, quite confusing. Because the software had some English terms, she kept pressing the wrong button and closing her work by mistake. And then, she could only practise late at night after spending ten hours sewing and talking to customers. Still, she didn't gave up; she wrote every single step into a little notebook with coloured pens.\n\nThe moment that made me super proud happened about two months later, during a busy week before Tet. I walked into her shop and saw her calmly showing our neighbour, who runs a noodle stall, how to issue an e-invoice on screen. She didn't even notice me watching. Seeing her win that difficulty at her age made me realise how brave she actually is, and it made me stop complaining about my own university courses.",
+      "phanTich": [
+        "**FC**: kể đủ 4 ý theo mạch chuyện tự nhiên (~295 từ), có khoảnh khắc cao trào rõ ràng (mẹ chỉ lại cho hàng xóm). Tuy nhiên vẫn lặp từ nối văn nói (\"Actually\" 2 lần, \"And then\"), có một nhịp ngập ngừng tự sửa (\"very — sorry, quite confusing\") và đôi chỗ chuyển sang từ quá suồng sã (\"super proud\").",
+        "**LR**: kể chuyện giàu chi tiết gần gũi (\"thick paper notebook\", \"second-hand laptop\", \"coloured pens\"), nhưng có lỗi kết hợp từ do dịch sát tiếng Việt: \"win that difficulty\" (đúng phải là \"overcome that obstacle / hurdle\"), và lặp các từ đơn giản (\"really proud\", \"really difficult\").",
+        "**GRA**: dùng được mệnh đề quan hệ (\"who runs a noodle stall\"), \"so she wouldn't have to…\" và chủ ngữ V-ing (\"Seeing her… made me realise…\"). Tuy vậy mắc 3 lỗi ngữ pháp rõ của người Việt: chia sai quá khứ phân từ và thiếu mạo từ (\"never use laptop\" → \"never used a laptop\"), chia sai động từ sau trợ động từ quá khứ (\"she didn't gave up\" → \"she didn't give up\").",
+        "**P**: chú ý giữ âm cuối /t/ /d/ ở \"assumed\" /əˈsjuːmd/, \"insisted\" /ɪnˈsɪstɪd/, \"realise\" /ˈrɪəlaɪz/; trọng âm \"electronic\" /ˌelɪkˈtrɒnɪk/ (âm ba), \"invoices\" /ˈɪnvɔɪsɪz/ (âm đầu), \"account\"/\"accounting\" /əˈkaʊntɪŋ/ (âm hai); phân biệt rõ /s/ và /ʃ/ ở \"showing\" vs \"sewing\".",
+        "**Muốn lên band 8.0**: sửa sạch lỗi động từ bất quy tắc sau \"had / didn't\" và mạo từ \"a laptop\", thay \"win that difficulty\" và \"super proud\" bằng diễn đạt tự nhiên giàu sắc thái hơn, đồng thời mở rộng ý cuối về bài học bạn rút ra cho bản thân."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you felt very proud of a member of your family.",
+      "band": "Band 8.0",
+      "s": "The moment that immediately comes to mind is watching my mum master a piece of digital accounting software last year. She's in her early fifties and has run a small neighbourhood tailoring shop in Da Nang for nearly two decades, recording every order and fabric cost by hand in a worn ledger.\n\nWhen local tax rules pushed small shops towards electronic invoicing, my first instinct — as the IT student in the house — was to offer to handle it for her every weekend. She turned me down flat. She didn't want to feel helpless whenever a customer needed a receipt, so she picked up a second-hand laptop and decided to learn from scratch.\n\nThose first few weeks were genuinely tough on her. Having barely touched a keyboard before, she found the cluttered menus and stray English terms intimidating, and more than once she accidentally wiped an entire form right after finishing it. On top of that, she could only practise at ten o'clock at night after a full day on her feet with customers. Yet rather than giving up, she drew tiny diagrams of every screen in a notepad and worked through them methodically until she got the hang of it.\n\nThe moment that really hit home came a couple of months later, during the hectic week before Tet. I dropped by her shop unannounced and caught her calmly walking the woman from the noodle stall next door through issuing an e-invoice, click by click, without once glancing at her notes. What filled me with pride wasn't some grand trophy — it was the quiet courage to be an awkward beginner again in your fifties. Watching her made my own complaints about tough university modules feel pretty small.",
+      "phanTich": [
+        "**FC**: đi mạch lạc qua đủ 4 ý (là ai → làm được gì → vượt qua thử thách nào → vì sao tự hào) với nhịp kể giàu hình ảnh và cảm xúc tiết chế. Chuyển đoạn gắn chặt vào diễn biến (\"When local tax rules…\", \"Those first few weeks…\", \"The moment that really hit home…\"), khép bài tinh tế bằng sự tự soi chiếu của người kể.",
+        "**LR**: từ vựng có màu sắc đời sống, chính xác mà không gượng ép: \"worn ledger\", \"turned me down flat\", \"learn from scratch\", \"cluttered menus\", \"stray English terms\", \"worked through them methodically\", \"got the hang of it\", \"dropped by unannounced\", \"walking [someone] through\", \"awkward beginner\". Thành ngữ \"hit home\" dùng đúng một lần, rất tự nhiên.",
+        "**GRA**: kiểm soát chắc đa dạng cấu trúc phức gần như không lỗi: cụm phân từ hoàn thành (\"Having barely touched a keyboard before…\"), \"rather than + V-ing\", mệnh đề quan hệ đảo/rút gọn, câu chẻ nhấn tương phản (\"What filled me with pride wasn't some grand trophy — it was the quiet courage to…\"), và cụm \"without once + V-ing\" (\"without once glancing at her notes\").",
+        "**P**: trọng âm chuẩn Anh–Anh: \"methodically\" /məˈθɒdɪkli/ (âm hai), \"intimidating\" /ɪnˈtɪmɪdeɪtɪŋ/ (âm hai), \"ledger\" /ˈledʒə/ (âm đầu), \"unannounced\" /ˌʌnəˈnaʊnst/ (âm ba); nhấn tương phản rõ ở câu chốt \"WASN'T some grand TROphy — it was the QUIet COUrage…\"; giữ rõ phụ âm cuối -ed ở \"wiped\" /waɪpt/, \"cluttered\" /ˈklʌtəd/, \"dropped\" /drɒpt/."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do people in your family talk openly about their achievements, or are they quite modest?",
+      "band": "Band 8.0",
+      "s": "Definitely on the modest side. In my family, bragging is quietly frowned upon, so if someone gets a scholarship or a promotion, it usually comes up almost by accident over dinner — and they'll immediately play it down as luck. Still, you can tell how pleased everyone is from the small gestures, like my dad quietly cooking someone's favourite dish the next evening.",
+      "phanTich": [
+        "**FC**: trả lời trực tiếp ngay từ câu mở (\"Definitely on the modest side\"), minh hoạ bằng thói quen cụ thể trên mâm cơm rồi xoay nhẹ bằng \"Still\" để cho thấy cách gia đình thể hiện niềm vui kín đáo — tự nhiên, khoảng 65 từ.",
+        "**LR**: cụm từ chuẩn xác và đậm sắc thái văn hoá: \"on the modest side\", \"quietly frowned upon\", \"comes up almost by accident\", \"play it down as luck\", \"small gestures\".",
+        "**GRA**: bị động tự nhiên (\"bragging is quietly frowned upon\"), điều kiện loại 1 diễn tả thói quen (\"if someone gets…, it usually comes up… and they'll immediately…\"), và mệnh đề danh ngữ với \"how\" (\"tell how pleased everyone is\").",
+        "**P**: nhấn nhẹ đối lập giữa \"play it DOWN\" và \"SMALL gestures\"; trọng âm \"modest\" /ˈmɒdɪst/ (âm đầu), \"promotion\" /prəˈməʊʃn/ (âm hai), \"scholarship\" /ˈskɒləʃɪp/ (âm đầu); nối âm \"frowned‿upon\", \"play‿it down\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some families find it difficult to express pride or affection openly?",
+      "band": "Band 8.0",
+      "s": "A lot of it comes down to generational habits and cultural norms. Older generations in Vietnam, for instance, often grew up in tougher economic times where love was shown through sacrifice — working long hours, paying for extra classes, making sure everyone was fed — rather than through spoken compliments. There's also an unspoken worry that praising a child too warmly might make them complacent, so parents hold back out of a desire to keep them sharp. Over time, that restraint becomes a household habit: even when parents are bursting with pride inside, saying the actual words feels strangely awkward, almost theatrical. So affection still exists, of course — it's just translated into practical care instead of direct praise.",
+      "phanTich": [
+        "**FC**: đưa hai nguyên nhân gắn liền bối cảnh văn hoá (thói quen thế hệ thể hiện tình thương qua hành động hy sinh; nỗi lo khen nhiều khiến con chủ quan), rồi giải thích cơ chế khiến sự kìm nén trở thành thói quen lâu dài và chốt bằng một câu tóm gọn cân bằng.",
+        "**LR**: từ vựng chính xác và tinh tế cho chủ đề tâm lý gia đình: \"comes down to\", \"cultural norms\", \"spoken compliments\", \"unspoken worry\", \"complacent\", \"hold back\", \"restraint\", \"bursting with pride\", \"almost theatrical\", \"translated into practical care\".",
+        "**GRA**: chêm liệt kê giải thích giữa hai gạch ngang (\"— working long hours, paying…, making sure… —\"), cấu trúc đối chiếu \"rather than through\", danh động từ làm chủ ngữ (\"saying the actual words feels strangely awkward\"), và câu bị động mang hình ảnh (\"it's just translated into practical care\").",
+        "**P**: trọng âm \"generational\" /ˌdʒenəˈreɪʃənl/ (âm ba), \"complacent\" /kəmˈpleɪsnt/ (âm hai), \"restraint\" /rɪˈstreɪnt/ (âm hai), \"theatrical\" /θiˈætrɪkl/ (âm hai); hạ giọng nhẹ, chân thành ở câu khép \"practical care instead of direct praise\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent can high family expectations help young people succeed?",
+      "band": "Band 8.0",
+      "s": "Up to a point, they can be a real anchor. Knowing that your parents believe you're capable of serious work often pushes you past that early stage where you'd otherwise give up, and it can build solid study habits that stay with you well into adulthood. Where high expectations start to backfire, though, is when they're rigid rather than supportive — when a family fixes on one narrow career path and treats anything else as a disappointment. At that point, young people stop taking healthy risks because they're terrified of failing in front of the people they love most. So I'd say expectations work best when they're high on effort and integrity, but flexible about the exact destination.",
+      "phanTich": [
+        "**FC**: trả lời rõ mức độ ngay câu mở (\"Up to a point\"), phân tích mặt tích cực trước khi chỉ ra ranh giới nơi kỳ vọng phản tác dụng (cứng nhắc vs hỗ trợ), rồi chốt bằng một tiêu chí phân biệt rất rõ ràng ở câu cuối (cao về nỗ lực & nhân cách, linh hoạt về đích đến).",
+        "**LR**: collocation tự nhiên và sắc bén: \"a real anchor\", \"solid study habits\", \"well into adulthood\", \"backfire\", \"rigid rather than supportive\", \"fixes on one narrow career path\", \"taking healthy risks\", \"effort and integrity\".",
+        "**GRA**: chủ ngữ danh động từ (\"Knowing that your parents believe… often pushes…\"), điều kiện ẩn với \"otherwise\" (\"where you'd otherwise give up\"), câu chẻ \"Where high expectations start to backfire, though, is when…\", và cấu trúc đối xứng cuối câu (\"high on… but flexible about…\").",
+        "**P**: nhấn tương phản \"RIGid rather than supPORTive\" và \"HIGH on effort and inTEGrity, but FLEXible about the exact destiNAtion\"; trọng âm \"adulthood\" /ˈædʌlthʊd/ (âm đầu), \"integrity\" /ɪnˈteɡrəti/ (âm hai), \"destination\" /ˌdestɪˈneɪʃn/ (âm ba); chú ý âm /k/ trong \"anchor\" /ˈæŋkə/ (ch = /k/) và bật rõ /t/ cuối ở \"effort\", \"point\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ mạch chuyện nhưng lặp từ nối văn nói (\"Actually\", \"And then\"), có chỗ ngập ngừng tự sửa (\"very — sorry, quite confusing\") và đôi lúc dùng cách nói hơi suồng sã (\"super proud\").",
+      "band8": "Bài 8 dẫn chuyện trôi chảy, tạo cao trào giàu hình ảnh bằng chuyển ý gắn thời điểm (\"When local tax rules…\", \"Those first few weeks…\", \"The moment that really hit home…\") và kết bằng một nhận xét sâu sắc về lòng can đảm."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có chi tiết đời thường tốt nhưng vướng lỗi kết hợp từ kiểu dịch sát tiếng Việt (\"win that difficulty\") và lặp các từ nhấn đơn giản (\"really proud\", \"really difficult\").",
+      "band8": "Bài 8 dùng vốn từ giàu sắc thái và hoàn toàn tự nhiên như \"worn ledger\", \"turned me down flat\", \"learn from scratch\", \"worked through them methodically\", \"got the hang of it\", \"awkward beginner\", kèm một thành ngữ đúng chỗ (\"hit home\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc hai lỗi hình thái động từ cơ bản gây mất điểm nặng (\"She had never use laptop\" và \"she didn't gave up\") bên cạnh lỗi thiếu mạo từ trước \"laptop\".",
+      "band8": "Bài 8 kiểm soát chắc các cấu trúc bậc cao không lỗi: phân từ hoàn thành (\"Having barely touched a keyboard before…\"), \"without once + V-ing\" (\"without once glancing at her notes\"), và câu chẻ đối lập (\"What filled me with pride wasn't… — it was…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều cặp dễ nhầm âm hoặc rớt âm cuối (\"assumed\", \"insisted\", \"showing\" vs \"sewing\") và ít điểm nhấn ngữ điệu ở khoảnh khắc cao trào.",
+      "band8": "Bài 8 tạo điểm nhấn cảm xúc rõ rệt nhờ tương phản ngữ điệu ở câu chốt (\"WASN'T some grand TROphy — it was the QUIet COUrage…\") và ngắt cụm ý gọn quanh phần chêm \"— as the IT student in the house —\"."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "learn from scratch",
+      "vi": "học lại từ con số không",
+      "viDu": "Even in his late forties, my uncle decided to learn graphic design from scratch after switching careers."
+    },
+    {
+      "en": "get the hang of something",
+      "vi": "nắm được cách làm, bắt đầu quen tay với việc gì",
+      "viDu": "The spreadsheet shortcuts looked baffling at first, but she got the hang of them after a few evenings of practice."
+    },
+    {
+      "en": "hit home",
+      "vi": "thấm thía, chạm sâu vào cảm xúc / nhận thức",
+      "viDu": "How hard my parents had worked only really hit home when I started paying my own rent."
+    },
+    {
+      "en": "turn someone down flat",
+      "vi": "từ chối thẳng thừng, dứt khoát",
+      "viDu": "When I offered to fill in the forms for him, my grandfather turned me down flat and insisted on doing it himself."
+    },
+    {
+      "en": "walk someone through something",
+      "vi": "hướng dẫn ai từng bước một",
+      "viDu": "She calmly walked our neighbour through setting up the e-invoice app without checking her notes."
+    },
+    {
+      "en": "play something down",
+      "vi": "nói giảm đi, khiêm tốn hạ nhẹ tầm quan trọng của thành tích",
+      "viDu": "Whenever my sister wins a design award, she tends to play it down as a stroke of luck."
+    },
+    {
+      "en": "burst with pride",
+      "vi": "vỡ oà niềm tự hào",
+      "viDu": "My dad rarely gives compliments, yet you could tell he was bursting with pride at my brother's graduation."
+    },
+    {
+      "en": "up to a point",
+      "vi": "đến một chừng mực nhất định (hedging rất tốt ở Part 3)",
+      "viDu": "Strict family expectations can keep teenagers focused up to a point, beyond which they mostly create anxiety."
+    },
+    {
+      "en": "backfire",
+      "vi": "phản tác dụng",
+      "viDu": "Comparing siblings constantly often backfires by creating resentment rather than motivation."
+    },
+    {
+      "en": "on the modest side",
+      "vi": "có phần khiêm tốn",
+      "viDu": "Most people in my extended family are on the modest side when it comes to talking about promotions."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "She had never use laptop before, so she didn't gave up easily.",
+      "dung": "She had never used a laptop before, yet she didn't give up easily.",
+      "viSao": "Sau \"had\" phải là quá khứ phân từ (used), sau \"didn't\" phải là động từ nguyên mẫu (give), và \"laptop\" đếm được số ít cần mạo từ \"a\"."
+    },
+    {
+      "sai": "Seeing her win that difficulty made me very proud.",
+      "dung": "Seeing her overcome that obstacle made me deeply proud.",
+      "viSao": "Dịch từng chữ \"chiến thắng khó khăn\" sang \"win difficulty\" không tự nhiên; tiếng Anh dùng \"overcome a difficulty / an obstacle / a hurdle\"."
+    },
+    {
+      "sai": "I'm very proud about my mother for what she did.",
+      "dung": "I'm very proud of my mother for what she did.",
+      "viSao": "Tính từ \"proud\" luôn đi với giới từ \"of\" (proud of someone/something), không dùng \"about\"."
+    },
+    {
+      "sai": "My mother opened a small shop since twenty years.",
+      "dung": "My mother has run a small shop for twenty years.",
+      "viSao": "\"Since\" đi với mốc thời gian (since 2006), còn khoảng thời gian (twenty years) phải dùng \"for\" cùng thì hiện tại hoàn thành."
+    },
+    {
+      "sai": "Đọc \"complacent\" nhấn âm đầu thành /ˈkɒmpləsənt/ hoặc nhầm phát âm \"sewing\" thành /ˈsuːɪŋ/.",
+      "dung": "\"complacent\" /kəmˈpleɪsnt/ (nhấn âm 2) · \"sewing\" /ˈsəʊɪŋ/ (đồng âm với \"sowing\", không phải /suː/).",
+      "viSao": "\"Sew\" có cách viết dễ đánh lừa nên rất hay bị đọc sai nguyên âm; \"complacent\" nhấn vào âm tiết thứ hai."
+    }
+  ]
+}

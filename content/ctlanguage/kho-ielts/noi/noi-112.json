@@ -1,0 +1,219 @@
+{
+  "id": "noi-112",
+  "nhom": "hoat-dong",
+  "ten": "A sport you would like to learn",
+  "tenVi": "Một môn thể thao bạn muốn học",
+  "moTa": "Part 1: keeping fit · learning new sports · Part 2: a sport you would like to learn · Part 3: sports participation, school PE and community facilities",
+  "part1": [
+    {
+      "chuDe": "Keeping fit",
+      "cau": [
+        "Do you do any regular exercise during the week?",
+        "What sports are most popular among young people in your country?",
+        "Do you prefer exercising alone or with other people?"
+      ]
+    },
+    {
+      "chuDe": "Learning new sports",
+      "cau": [
+        "Did you play many sports when you were at school?",
+        "Do you enjoy watching sports on television or online?",
+        "Is it easy for adults to start learning a new sport where you live?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a sport you would like to learn.\n\nYou should say:\n• what the sport is\n• how you first became interested in it\n• how difficult you think it would be to learn\n\nand explain why you would like to try this sport.",
+    "goiY": [
+      "Chọn một môn thể thao có đặc trưng kỹ thuật rõ ràng và hơi mới lạ với bản thân (như leo núi trong nhà bouldering, bắn cung, chèo ván đứng SUP, hoặc tennis) để dễ nói sâu ở ý \"khó ở đâu\" và \"vì sao muốn thử\" — tránh chọn môn quá quen mà bạn vốn đã biết chơi.",
+      "Đi đúng 4 ý theo mạch hợp lý: giới thiệu ngắn gọn môn thể thao (nếu ít phổ biến thì giải thích 1 câu ngắn) → kể khoảnh khắc cụ thể khiến bạn bị cuốn hút (đi xem bạn chơi, thấy một buổi tập…) → phân tích thẳng thắn 2–3 thử thách khi mới học (thể lực, kỹ thuật, tâm lý) → lý do thực tế gắn với nhịp sống hiện tại của bạn.",
+      "Phối thì linh hoạt: \"would like to\" / \"would be\" cho giả định tương lai; quá khứ đơn cho lần đầu tiếp xúc (\"dragged me along\", \"I'd assumed it was…\"); hiện tại đơn khi liên hệ với công việc hoặc thói quen sinh hoạt hằng ngày.",
+      "Dùng các cụm từ tự nhiên về học kỹ năng vận động: \"a steep learning curve\", \"brute strength\", \"balance and footwork\", \"get the hang of\", \"switch off from work\", \"a welcoming vibe\".",
+      "Khép bài bằng một kế hoạch gần có tính thực tế (ví dụ định đăng ký khoá cơ bản vào tháng tới) thay vì kết chung chung \"It is good for my health\"."
+    ],
+    "cauChot": [
+      "Do you think you will actually start learning it this year?",
+      "Would you prefer to take lessons with a coach or practise informally with friends?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Sports and society",
+      "cau": [
+        "How do the sports people choose to play change as they get older?",
+        "Why do some adults hesitate to take up a new sport even when they know exercise is good for them?",
+        "To what extent should schools treat physical education as seriously as academic subjects?"
+      ]
+    },
+    {
+      "chuDe": "Public investment and the future of sport",
+      "cau": [
+        "What would happen to public health if cities stopped funding free parks and community sports facilities?",
+        "Do you think traditional outdoor sports will lose popularity to esports and indoor fitness apps in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a sport you would like to learn.",
+      "band": "Band 7.0",
+      "s": "A sport I would really like to learn is indoor bouldering, which is basically climbing short rock walls without ropes, with thick soft mats on the floor underneath. I've never tried it properly myself, so it's still completely new to me.\n\nI first became interested in it about six months ago when a colleague from my software team invited me to watch a weekend climbing event in Ho Chi Minh City. Actually, before going there, I thought climbing was only for people with very big muscles. However, when I watched the climbers, I was surprised because some quite slim people climbed much better than stronger guys just by using good balance and clever body movements. And then after watching them for an hour, I realised it looked almost like solving a puzzle.\n\nTo be honest, I think it would be quite difficult for me to learn at the beginning. I sit at a desk all day writing code, so my upper body isn't very strong — sorry, I mean my grip and forearms would probably get tired after ten minutes. Also, I imagine my hands would hurt a lot, and I might feel a bit scared when I have to jump down from top of the wall.\n\nEven so, I really want to try it for two reasons. First, unlike running on a treadmill, which I find quite boring, bouldering forces you to concentrate fully so you can't think about work emails. And then the people at the climbing gym seemed very friendly; they kept giving advice to each other. So I think it would be a great way to do strong exercise and meet new friends at the same time.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự thẻ và giải thích rõ môn thể thao ngay mở đầu (~280 từ). Mạch nói khá tự nhiên nhưng vẫn lặp \"and then\" (2 lần), liệt kê kiểu \"First, … And then…\", kèm một đoạn ngập ngừng tự sửa (\"isn't very strong — sorry, I mean my grip…\") — tiêu biểu cho mức band 7.",
+        "**LR**: dùng được vài cụm khá tốt (\"soft mats\", \"solving a puzzle\", \"upper body\", \"treadmill\"), nhưng còn cụm hơi đơn giản hoặc lệch collocation: \"very big muscles\" (nên dùng \"pure brute strength\"), và \"do strong exercise\" (dịch sát từ \"tập thể dục mạnh\" — nên nói \"get a proper workout\" hoặc \"do vigorous exercise\").",
+        "**GRA**: sử dụng được mệnh đề quan hệ không xác định (\"which is basically…\", \"which I find quite boring\") và câu điều kiện giả định \"would\", nhưng còn 2–3 lỗi ngữ pháp nhỏ: thiếu mạo từ (\"from top of the wall\" → \"from the top of the wall\"), chọn từ nối/lặp cấu trúc hơi đơn giản (\"very big\", \"very friendly\", \"quite slim\", \"quite difficult\", \"quite boring\").",
+        "**P**: chú ý âm cuối /s/ và /t/ ở \"ropes\" /rəʊps/, \"mats\" /mæts/, \"forearms\" /ˈfɔːrɑːmz/, \"climbed\" /klaɪmd/ (chữ \"b\" câm, không đọc /b/); trọng âm \"colleague\" /ˈkɒliːɡ/ âm đầu, \"concentrate\" /ˈkɒnsntreɪt/ âm đầu, \"bouldering\" /ˈbəʊldərɪŋ/ âm đầu; ngắt nhịp rõ ở mệnh đề chêm \"which I find quite boring\"."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a sport you would like to learn.",
+      "band": "Band 8.0",
+      "s": "The sport I'd really love to take up is indoor bouldering — climbing relatively low walls without ropes, with thick crash mats underneath to break your fall. I've always been more of a casual jogger, so it would be a complete departure from what I'm used to.\n\nI first got hooked about six months ago, when a colleague from my development team dragged me along to a newly opened climbing gym in Ho Chi Minh City to watch an amateur weekend competition. Until then, I'd assumed climbing was all about brute arm strength. What took me completely aback was watching fairly slight climbers glide up awkward routes simply by shifting their weight and reading the holds — almost like working through a physical puzzle.\n\nI'm under no illusions about how tough the early stages would be. Because I spend most weekdays hunched over a keyboard, I'd face a pretty steep learning curve: aching forearms, raw fingertips, and the habit of trying to haul myself up with my arms instead of trusting my feet. I'd also need a few sessions just to get over the mild jolt of dropping onto the mat from four metres up.\n\nStill, that mix of physical and mental challenge is precisely why it appeals to me. When I run on a treadmill, my mind drifts straight back to unfinished code and deadlines, whereas bouldering demands total focus on the next move — there's simply no room left to worry about work. On top of that, the atmosphere around the mats looked unusually welcoming, with strangers cheering each other on and swapping tips on tricky routes. I'm actually planning to sign up for a beginner's intro class next month, just to see whether I can get the hang of it.",
+      "phanTich": [
+        "**FC**: đi gọn và mạch lạc qua đủ 4 ý thẻ với sự phát triển ý sâu sắc: định nghĩa súc tích → cú đảo ngược định kiến khi đi xem trực tiếp → phân tích cụ thể thử thách thể chất lẫn tâm lý → đối chiếu với công việc lập trình và chốt bằng kế hoạch thực tế. Chuyển ý tự nhiên (\"Until then…\", \"I'm under no illusions…\", \"Still, that mix of physical and mental challenge…\"), không hề liệt kê máy móc.",
+        "**LR**: từ vựng chính xác, gợi hình mà không phô trương: \"take up\", \"break your fall\", \"a complete departure from\", \"got hooked\", \"brute arm strength\", \"took me completely aback\", \"hunched over a keyboard\", \"a steep learning curve\", \"haul myself up\", \"get the hang of it\" (một cụm thành ngữ văn nói duy nhất ở câu cuối, dùng rất tự nhiên).",
+        "**GRA**: kiểm soát chắc loạt cấu trúc phức: danh ngữ bổ nghĩa mở rộng, câu chẻ (\"What took me completely aback was watching…\"), quá khứ hoàn thành đặt nền (\"I'd assumed…\"), đối chiếu bằng \"whereas\", cụm giới từ \"with strangers cheering… and swapping…\", và câu điều kiện giả định \"would\" xuyên suốt nhất quán.",
+        "**P**: nhấn tương phản tự nhiên ở \"HAUL myself up with my ARMS instead of TRUSTing my FEET\" và \"TREADmill… BOULdering\"; trọng âm \"relatively\" /ˈrelətɪvli/ âm đầu, \"amateur\" /ˈæmətə/ âm đầu, \"competition\" /ˌkɒmpəˈtɪʃn/ âm ba, \"precisely\" /prɪˈsaɪsli/ âm hai; giữ \"b\" câm trong \"climbing\" /ˈklaɪmɪŋ/ và \"climbers\" /ˈklaɪməz/; nối âm \"dragged‿me‿along\", \"get‿the hang‿of‿it\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Is it easy for adults to start learning a new sport where you live?",
+      "band": "Band 8.0",
+      "s": "It's getting noticeably easier, at least in big cities like Ho Chi Minh City. Over the past few years, loads of beginner-friendly clubs have popped up — everything from pickleball and badminton groups to weekend running crews you can find through social media. The trickier part isn't finding a class or a court; it's carving out regular time after long workdays and getting past the awkwardness of being a complete beginner.",
+      "phanTich": [
+        "**FC**: trả lời có sắc thái theo phạm vi địa lý (\"at least in big cities\"), đưa ví dụ cụ thể tại Việt Nam rồi chuyển sang khía cạnh khó thực sự (thời gian và tâm lý người mới). Khoảng 70 từ, gọn và sắc cho Part 1.",
+        "**LR**: cụm từ hiện đại, tự nhiên: \"noticeably easier\", \"beginner-friendly\", \"popped up\", \"weekend running crews\", \"carving out regular time\", \"getting past the awkwardness\".",
+        "**GRA**: hiện tại tiếp diễn chỉ xu hướng (\"It's getting…\"), hiện tại hoàn thành với \"Over the past few years\", mệnh đề quan hệ rút gọn (\"crews you can find…\"), và cấu trúc tương phản nhấn ý \"The trickier part isn't A; it's B\".",
+        "**P**: nhấn tương phản \"isn't FINding a class or a court; / it's CARving out regular time\"; trọng âm \"noticeably\" /ˈnəʊtɪsəbli/ âm đầu, \"awkwardness\" /ˈɔːkwədnəs/ âm đầu (chữ \"w\" trong \"awk\" không đọc riêng), \"badminton\" /ˈbædmɪntən/ âm đầu; nối âm \"popped‿up\", \"carving‿out\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some adults hesitate to take up a new sport even when they know exercise is good for them?",
+      "band": "Band 8.0",
+      "s": "I think the biggest barrier is often psychological rather than physical. Once you're in your twenties or thirties, you're used to being reasonably competent at your job and daily life, so stepping onto a court or into a gym and looking clumsy in front of strangers feels genuinely uncomfortable. On top of that, adults are juggling tighter schedules and lower energy levels after work, which makes the initial learning curve look far more daunting than just going for a solo walk. There's also the practical cost to consider: buying gear and paying for coaching feels risky if you aren't sure you'll stick with it past the first month. So people put it off, even when they genuinely want to get active.",
+      "phanTich": [
+        "**FC**: mở bài bằng một nhận định bao quát (rào cản tâm lý lớn hơn thể chất), phân tích cơ chế tâm lý ngại vụng về ở người trưởng thành, sau đó mở rộng sang áp lực thời gian/năng lượng và rủi ro chi phí trước khi chốt hệ quả.",
+        "**LR**: từ vựng chính xác, tự nhiên: \"psychological rather than physical\", \"reasonably competent\", \"looking clumsy\", \"juggling tighter schedules\", \"daunting\", \"stick with it\", \"put it off\".",
+        "**GRA**: \"be used to + V-ing\", mệnh đề quan hệ nối cả mệnh đề trước (\"which makes the initial learning curve look…\"), câu điều kiện hiện tại với \"if\", và đa dạng danh động từ làm chủ ngữ (\"stepping onto…\", \"buying gear and paying for coaching\").",
+        "**P**: nhấn tương phản \"psychoLOgical rather than PHYsical\"; trọng âm \"psychological\" /ˌsaɪkəˈlɒdʒɪkl/ âm ba (p câm), \"competent\" /ˈkɒmpɪtənt/ âm đầu, \"clumsy\" /ˈklʌmzi/ âm đầu, \"daunting\" /ˈdɔːntɪŋ/ âm đầu; ngắt nhịp nhẹ sau dấu hai chấm trước \"buying gear…\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen to public health if cities stopped funding free parks and community sports facilities?",
+      "band": "Band 8.0",
+      "s": "The most obvious consequence would be a much wider health gap between higher- and lower-income residents. People who can afford private gym memberships or boutique fitness studios would probably stay active, whereas families on tighter budgets, older residents, and teenagers would lose their main safe spaces to move around. Over time, that kind of drop in everyday activity would almost certainly push up rates of chronic conditions like obesity, diabetes, and cardiovascular disease, which would end up costing the healthcare system far more than maintaining the parks ever did. Just as importantly, community courts and parks aren't only about physical fitness — they're where neighbours actually cross paths, so cutting them would quietly erode mental wellbeing and social cohesion as well.",
+      "phanTich": [
+        "**FC**: xử lý câu hỏi giả định ở hai tầng rõ ràng: bất bình đẳng tiếp cận vận động → chi phí y tế dài hạn (chỉ ra nghịch lý kinh tế: cắt ngân sách công viên lại tốn tiền y tế hơn) → mở rộng sang sức khoẻ tinh thần và gắn kết cộng đồng.",
+        "**LR**: cụm từ học thuật tự nhiên về y tế công cộng và đô thị: \"health gap\", \"boutique fitness studios\", \"on tighter budgets\", \"chronic conditions\", \"cardiovascular disease\", \"cross paths\", \"erode mental wellbeing and social cohesion\".",
+        "**GRA**: điều kiện loại 2 kiểm soát đều (\"would be\", \"would probably stay\", \"would lose\", \"would almost certainly push up\", \"would quietly erode\"), đối lập với \"whereas\", mệnh đề quan hệ nối ý \"which would end up costing…\", và so sánh ẩn \"far more than maintaining the parks ever did\".",
+        "**P**: trọng âm \"consequence\" /ˈkɒnsɪkwəns/ âm đầu, \"obesity\" /əʊˈbiːsəti/ âm hai, \"diabetes\" /ˌdaɪəˈbiːtiːz/ âm ba, \"cardiovascular\" /ˌkɑːdiəʊˈvæskjələ/ âm bốn, \"cohesion\" /kəʊˈhiːʒn/ âm hai; nhấn tương phản \"PHYsical fitness\" và \"MENtal wellbeing\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 nói đủ 4 ý nhưng còn dựa vào khuôn liệt kê \"First, … And then…\", có đoạn tự sửa giữa chừng (\"isn't very strong — sorry, I mean my grip…\") và lặp \"quite\" nhiều lần (\"quite slim\", \"quite difficult\", \"quite boring\").",
+      "band8": "Bài 8 liên kết ý tự nhiên không cần đánh số (\"Until then…\", \"I'm under no illusions…\", \"Still, that mix of physical and mental challenge…\"), giữ mạch trôi chảy và khép bằng một kế hoạch thực tế cụ thể ở tháng tới."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 còn vài cụm đơn giản hoặc dịch sát tiếng Việt như \"very big muscles\" và \"do strong exercise\", khiến cách diễn đạt về thể chất thiếu sắc nét.",
+      "band8": "Bài 8 dùng từ chuẩn xác và giàu hình ảnh như \"break your fall\", \"brute arm strength\", \"took me completely aback\", \"hunched over a keyboard\", \"a steep learning curve\", \"haul myself up\" và \"get the hang of it\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc lỗi thiếu mạo từ (\"from top of the wall\" thay vì \"from the top of the wall\") và phần lớn câu vẫn dựa vào cấu trúc mệnh đề đơn giản nối bằng \"so / because / and then\".",
+      "band8": "Bài 8 vận dụng mượt nhiều cấu trúc phức sạch lỗi: câu chẻ \"What took me completely aback was watching…\", quá khứ hoàn thành \"I'd assumed…\", tương phản \"whereas\", và cụm giới từ phân từ \"with strangers cheering… and swapping…\"."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ bị lặp nhịp và dễ phát âm sai chữ \"b\" câm trong \"climbed / climbers\" hoặc nuốt âm cuối /s/ ở \"ropes / mats / forearms\".",
+      "band8": "Bài 8 có nhiều cặp ý đối lập rõ ràng giúp thể hiện trọng âm câu tự nhiên (\"HAUL myself up with my ARMS… TRUSTing my FEET\"; \"TREADmill… BOULdering\") và nhịp ngắt gọn quanh dấu gạch ngang."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "take up (a sport / hobby)",
+      "vi": "bắt đầu theo đuổi một môn thể thao hay sở thích mới",
+      "viDu": "More office workers in Vietnam are taking up badminton or running to stay active after work."
+    },
+    {
+      "en": "a steep learning curve",
+      "vi": "giai đoạn đầu khó khăn, đòi hỏi phải học nhiều trong thời gian ngắn",
+      "viDu": "Tennis has a fairly steep learning curve because even serving consistently takes months of practice."
+    },
+    {
+      "en": "brute strength",
+      "vi": "sức mạnh cơ bắp thuần tuý (không dùng kỹ thuật)",
+      "viDu": "Good climbers rely far more on balance and footwork than on brute strength."
+    },
+    {
+      "en": "get the hang of something",
+      "vi": "nắm được cách làm, bắt đầu quen tay quen chân với việc gì",
+      "viDu": "Archery looks intimidating at first, yet most beginners get the hang of the basic stance within a few lessons."
+    },
+    {
+      "en": "break one's fall",
+      "vi": "giảm chấn động khi rơi xuống",
+      "viDu": "Bouldering gyms cover the entire floor with thick padded mats to break your fall safely."
+    },
+    {
+      "en": "take someone aback",
+      "vi": "làm ai đó bất ngờ, ngạc nhiên",
+      "viDu": "What took me aback was how calm and strategic the sport turned out to be."
+    },
+    {
+      "en": "hunched over a keyboard",
+      "vi": "ngồi khom lưng trước bàn phím",
+      "viDu": "After spending eight hours hunched over a keyboard, I need an activity that stretches my whole body."
+    },
+    {
+      "en": "carve out time",
+      "vi": "thu xếp, chắt chiu thời gian giữa lịch trình bận rộn",
+      "viDu": "The hardest part of starting a new sport as an adult is carving out two evenings a week to practise."
+    },
+    {
+      "en": "stick with something",
+      "vi": "kiên trì gắn bó, không bỏ cuộc giữa chừng",
+      "viDu": "Having a training partner makes it much easier to stick with a workout routine through busy months."
+    },
+    {
+      "en": "social cohesion",
+      "vi": "sự gắn kết cộng đồng, xã hội",
+      "viDu": "Free public courts do more than improve fitness; they strengthen social cohesion across the neighbourhood."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I want to learn a sport to do strong exercise.",
+      "dung": "I want to learn a sport to get a proper workout / do vigorous exercise.",
+      "viSao": "\"Strong\" không đi với \"exercise\" theo kiểu dịch từng chữ \"tập thể dục mạnh\"; hãy dùng \"vigorous exercise\" hoặc \"get a proper workout\"."
+    },
+    {
+      "sai": "I might feel scared jumping from top of the wall.",
+      "dung": "I might feel scared jumping from the top of the wall.",
+      "viSao": "Cụm chỉ vị trí xác định luôn cần mạo từ \"the\": \"the top of…\", \"the bottom of…\", \"the middle of…\"."
+    },
+    {
+      "sai": "I want to play swimming / play yoga / play bouldering.",
+      "dung": "I want to go swimming / do yoga / go bouldering (hoặc try bouldering).",
+      "viSao": "\"Play\" chỉ dùng cho môn có bóng hoặc thi đấu đối kháng (play tennis, play football); môn đuôi -ing dùng \"go\" (go climbing/swimming), môn cá nhân không bóng dùng \"do\" (do yoga/martial arts)."
+    },
+    {
+      "sai": "Phát âm chữ \"b\" trong \"climb / climbing / climber\" thành /klaɪmb/.",
+      "dung": "/klaɪm/, /ˈklaɪmɪŋ/, /ˈklaɪmə/ (âm \"b\" hoàn toàn câm).",
+      "viSao": "Nhóm \"mb\" ở cuối âm tiết gốc trong tiếng Anh (climb, thumb, bomb) có chữ \"b\" câm — đọc bật /b/ là lỗi phát âm rất dễ bị giám khảo chú ý."
+    },
+    {
+      "sai": "I'm interesting in learning indoor climbing.",
+      "dung": "I'm interested in learning indoor climbing.",
+      "viSao": "Tính từ đuôi \"-ed\" diễn tả cảm xúc của người (\"I'm interested\"), còn đuôi \"-ing\" mô tả tính chất của sự vật (\"The sport is interesting\")."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "noi-080",
+  "nhom": "trai-nghiem",
+  "ten": "A time when you tried a new food for the first time",
+  "tenVi": "Một lần bạn thử một món ăn mới lần đầu tiên",
+  "moTa": "Part 1: eating habits · trying new dishes · Part 2: a time when you tried a new food for the first time · Part 3: food culture, eating habits and globalisation of cuisine",
+  "part1": [
+    {
+      "chuDe": "Food and cooking",
+      "cau": [
+        "What kind of food do you usually eat on a normal weekday?",
+        "Do you enjoy cooking for yourself, or do you prefer eating out?",
+        "Is there any type of food that you disliked as a child but enjoy now?"
+      ]
+    },
+    {
+      "chuDe": "Trying new dishes",
+      "cau": [
+        "Are you generally willing to try unfamiliar dishes when you visit a new place?",
+        "Why do you think some people prefer sticking to foods they already know?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you tried a new food for the first time.\n\nYou should say:\n• what the food was and where you tried it\n• why you decided to try it\n• what it tasted like\n\nand explain how you felt about the experience.",
+    "goiY": [
+      "Chọn MỘT món có chi tiết cảm quan rõ rệt (mùi, kết cấu, vị) như natto Nhật Bản, cà ri Ấn Độ, lẩu cay Tứ Xuyên… để tránh nói chung chung kiểu \"it was very delicious\".",
+      "Nói rõ động lực thử món đó (đồng nghiệp mời, tò mò khi đi du lịch, thử thách nhỏ trong bữa trưa) để bài kể có tình huống và tương tác người với người.",
+      "Chia phần miêu tả vị thành hai nhịp: ấn tượng ban đầu trước khi ăn (nhìn/ngửi thấy gì) → cảm giác thật khi nếm miếng đầu tiên (kết cấu, hậu vị), dùng quá khứ đơn kết hợp quá khứ hoàn thành (\"I'd seen videos of it online\").",
+      "Dùng tính từ và cụm từ ẩm thực chuẩn thay cho \"good / bad / weird\": \"pungent aroma\", \"nutty and savoury\", \"slimy texture\", \"an acquired taste\", \"overpowering\".",
+      "Khép bài bằng một suy nghĩ ngắn rút ra từ trải nghiệm — ví dụ nhận ra ấn tượng thị giác đôi khi đánh lừa vị giác — để tạo chiều sâu band 8."
+    ],
+    "cauChot": [
+      "Have you eaten that food again since then?",
+      "Would you recommend it to your friends?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Food culture and habits",
+      "cau": [
+        "How have young people's eating habits in your country changed compared to their parents' generation?",
+        "Why are people often hesitant to try traditional dishes from unfamiliar cultures?",
+        "To what extent does a country's cuisine reflect its history and geography?"
+      ]
+    },
+    {
+      "chuDe": "Globalisation and the future of food",
+      "cau": [
+        "What would happen if traditional home cooking were largely replaced by convenience food and delivery apps?",
+        "Do you think people's diets will become more uniform around the world in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you tried a new food for the first time.",
+      "band": "Band 7.0",
+      "s": "I want to talk about the first time I tried natto, which is a traditional Japanese dish made from fermented soybeans. It happened about eight months ago in the pantry of my software company in Ho Chi Minh City during a normal lunch break.\n\nActually, I decided to try it because a senior engineer from our partner team in Tokyo was visiting our office for two weeks. One afternoon, he bought a few small plastic boxes of natto from Japanese supermarket in District 1 and asked if anyone wanted to taste it. Most of my teammates stepped back immediately when he opened the lid, because the smell was quite strong. I had seen many funny reaction videos on YouTube before, and I didn't want to look rude, so I raised my hand and said I would give it a try.\n\nHe showed me how to mix the beans with a tiny packet of soy sauce and yellow mustard — I mean, Japanese mustard — and stir it fast with chopsticks until white sticky lines appeared everywhere. When I put a spoonful over hot white rice and took my first bite, I was honestly surprised. It didn't taste as terrible as it smelled. Actually, the flavour was a bit nutty and salty, kind of like roasted beans mixed with dark soy sauce, and then there was a slightly bitter taste at the end. However, the slimy texture felt really strange in my mouth, and it was hard to swallow quickly.\n\nOverall, I felt quite proud of myself for not chickening out. Even though I probably won't eat it every week, the experience opened my mind about foreign food and taught me not to judge a dish only by how it looks or smells.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng trình tự thẻ, mạch chuyện rõ ràng từ hoàn cảnh đến cảm nhận. Tuy nhiên còn lặp \"actually\" hai lần, dùng nối hơi đều (\"and then\", \"However\", \"Overall\") và có một chỗ dừng tự sửa nhẹ (\"yellow mustard — I mean, Japanese mustard\").",
+        "**LR**: có một số từ đúng chủ đề như \"fermented soybeans\", \"nutty\", \"slimy texture\", \"chickening out\", nhưng một vài cụm còn dịch sát hoặc chưa thật tự nhiên: \"white sticky lines\" (nên dùng \"sticky strands\"), \"opened my mind about foreign food\" (nên dùng \"broadened my palate\" hoặc \"made me more adventurous with food\"), \"a bit... kind of like...\" hơi dàn trải.",
+        "**GRA**: kiểm soát tốt câu ghép và câu phức với \"because\", \"when\", \"even though\", và dùng được quá khứ hoàn thành (\"I had seen\"), nhưng còn lỗi thiếu mạo từ rất điển hình của người Việt ở \"from Japanese supermarket\" (thiếu \"a\" → \"from a Japanese supermarket\").",
+        "**P**: cần giữ rõ âm cuối /s/ và /t/ trong \"soybeans\" /ˈsɔɪbiːnz/, \"chopsticks\" /ˈtʃɒpstɪks/, \"mustard\" /ˈmʌstəd/; trọng âm \"traditional\" /trəˈdɪʃənl/ âm hai, \"fermented\" /fəˈmentɪd/ âm hai, \"engineer\" /ˌendʒɪˈnɪə/ âm ba.",
+        "**Muốn lên band 8**: rà lỗi mạo từ \"a/an/the\", thay các cụm mô tả chung chung (\"quite strong\", \"really strange\") bằng từ vị giác/khứu giác chính xác hơn (\"pungent\", \"earthy\", \"mellow\"), và thêm cấu trúc nhấn như câu chẻ hoặc mệnh đề phân từ."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you tried a new food for the first time.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about the first time I tried natto, a traditional Japanese dish of fermented soybeans, about eight months ago. It wasn't in a fancy restaurant at all — it happened in the tiny office pantry of the software firm where I work in Ho Chi Minh City.\n\nA senior engineer from our partner office in Tokyo was visiting for a couple of weeks, and one lunchtime he brought in a few chilled packs from a Japanese grocer nearby, half-jokingly challenging our team to try them. The moment he peeled back the foil lid, a pungent, earthy smell drifted across the table, and almost everyone immediately backed away. I'd watched plenty of clips of foreigners grimacing at it online, so I was tempted to pass as well, yet I hated the idea of seeming impolite — plus, to be honest, sheer curiosity got the better of me.\n\nHe showed me how to whip the beans briskly with chopsticks, mixing in a tiny sachet of savoury sauce and hot mustard until they were coated in sticky, cobweb-like strands. Bracing myself for the worst, I spooned a little over piping-hot white rice and took a tentative bite. What caught me completely off guard was how mild the actual taste was. Beneath the sharp smell, the beans were nutty, mellow, and surprisingly comforting, with just a faint bitter aftertaste. The real hurdle wasn't the flavour at all; it was the slippery, gooey texture.\n\nLooking back, I'm really glad I didn't chicken out. It's definitely an acquired taste, and I wouldn't crave it every day, yet eating it twice more since then has taught me how much of our fussiness about food is simply visual habit.",
+      "phanTich": [
+        "**FC**: câu chuyện dẫn dắt mượt mà với nhịp độ tự nhiên, chuyển cảnh khéo (\"The moment he peeled back...\", \"Bracing myself for the worst...\", \"Looking back...\"), phát triển sâu cả khía cạnh mùi, kết cấu lẫn tâm lý thay vì chỉ tả ngon hay dở.",
+        "**LR**: giàu từ cảm quan chính xác và sắc nét: \"chilled packs\", \"pungent, earthy smell\", \"grimacing\", \"whip the beans briskly\", \"cobweb-like strands\", \"tentative bite\", \"mellow\", \"faint bitter aftertaste\", \"visual habit\". Hai cụm thành ngữ \"got the better of me\" và \"an acquired taste\" đặt cực kỳ đúng ngữ cảnh, không lộ vẻ học thuộc.",
+        "**GRA**: kết hợp linh hoạt nhiều cấu trúc khó mà không lỗi: mệnh đề thời gian không liên từ (\"The moment he peeled back...\"), quá khứ hoàn thành (\"I'd watched\"), mệnh đề phân từ mở đầu câu (\"Bracing myself for the worst, ...\"), câu chẻ (\"What caught me completely off guard was how mild...\"), đối lập nhấn mạnh (\"The real hurdle wasn't...; it was...\"), danh động từ làm chủ ngữ (\"eating it twice more since then has taught me...\").",
+        "**P**: nhấn tương phản rõ ở \"wasn't the FLAvour at all; / it was the SLIPpery, GOOey TEXture\"; trọng âm \"fermented\" /fəˈmentɪd/ âm hai, \"pungent\" /ˈpʌndʒənt/ âm đầu, \"savoury\" /ˈseɪvəri/ âm đầu, \"tentative\" /ˈtentətɪv/ âm đầu, \"acquired\" /əˈkwaɪəd/ âm hai; nối âm \"peeled‿back\", \"caught‿me completely‿off guard\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Why do you think some people prefer sticking to foods they already know?",
+      "band": "Band 8.0",
+      "s": "I'd say it's mostly about comfort and predictability. When you've had a long, tiring day, ordering a familiar meal guarantees you won't waste money or end up disappointed. On top of that, taste is closely tied to childhood habit — if you've grown up with certain spices and textures, anything completely outside that range can feel risky rather than exciting, even if there's nothing objectively strange about it.",
+      "phanTich": [
+        "**FC**: trả lời câu \"Why\" ở Part 1 bằng hai lý do nối tiếp gọn gàng (tính an toàn/đỡ tốn tiền khi mệt mỏi → thói quen vị giác từ nhỏ), mở rộng ngắn gọn đúng 68 từ, không lan man.",
+        "**LR**: từ vựng tự nhiên và chính xác cho câu hỏi tâm lý ăn uống: \"comfort and predictability\", \"end up disappointed\", \"closely tied to childhood habit\", \"outside that range\", \"objectively strange\".",
+        "**GRA**: câu phức với \"When + hiện tại hoàn thành\" (\"When you've had...\"), danh động từ làm chủ ngữ (\"ordering a familiar meal guarantees...\"), câu điều kiện kèm nhượng bộ (\"if you've grown up..., ... even if there's nothing...\").",
+        "**P**: nhấn cặp tương phản \"RISky rather than exCIting\"; trọng âm \"predictability\" /prɪˌdɪktəˈbɪləti/ âm bốn, \"guarantees\" /ˌɡærənˈtiːz/ âm ba, \"objectively\" /əbˈdʒektɪvli/ âm hai; giữ rõ đuôi /z/ ở \"guarantees\", \"spices\" /ˈspaɪsɪz/."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent does a country's cuisine reflect its history and geography?",
+      "band": "Band 8.0",
+      "s": "To a huge extent — in fact, I think food is probably one of the clearest records we have of both. Geographically, climate and terrain have always dictated what people can grow or catch, which explains why coastal regions rely so heavily on seafood and fish sauce, whereas colder inland areas lean towards preserved meats and hearty stews. Historically, you can trace trade routes, migration, and even colonisation just by looking at a local menu. Here in Vietnam, for instance, crusty baguettes and strong drip coffee sit naturally alongside rice noodles and fresh herbs, telling you a great deal about past influences without a single history book. Of course, global supply chains have blurred those boundaries a bit today, since you can buy salmon or avocados almost anywhere, yet the underlying flavour profile of most cuisines is still deeply rooted in place and past.",
+      "phanTich": [
+        "**FC**: nêu mức độ rõ ngay câu đầu (\"To a huge extent\"), tách mạch lạc hai vế của câu hỏi (Geography → History), đưa ví dụ cụ thể gần gũi (ẩm thực Việt Nam), rồi nhượng bộ ngắn về toàn cầu hóa ở câu cuối trước khi chốt lại lập trường.",
+        "**LR**: vốn từ học thuật nhưng vẫn mang giọng nói tự nhiên: \"terrain\", \"dictated\", \"preserved meats and hearty stews\", \"trace trade routes\", \"blurred those boundaries\", \"underlying flavour profile\", \"deeply rooted in place and past\".",
+        "**GRA**: mệnh đề quan hệ không xác định chỉ kết quả (\"which explains why...\"), tương phản với \"whereas\", cụm phân từ hiện tại (\"telling you a great deal...\"), nhượng bộ ba vế ở câu kết (\"Of course..., since..., yet...\").",
+        "**P**: ngắt cụm rõ ở phần ví dụ \"crusty baGUETTES / and strong drip COFfee / sit NATurally alongside RICE noodles / and fresh HERBS\"; trọng âm \"geography\" /dʒiˈɒɡrəfi/ âm hai nhưng \"geographically\" /ˌdʒiːəˈɡræfɪkli/ âm ba, \"colonisation\" /ˌkɒlənaɪˈzeɪʃn/ âm bốn, \"cuisine\" /kwɪˈziːn/ âm hai."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if traditional home cooking were largely replaced by convenience food and delivery apps?",
+      "band": "Band 8.0",
+      "s": "In the short term, people would obviously save a lot of time and hassle, especially young workers living in tiny flats with barely a stove to cook on. Over the long run, though, I think we'd lose far more than just nutrition. For one thing, heavily processed meals tend to pack in extra salt, sugar, and oil to stay tasty in transit, so public health costs would almost certainly climb. Just as importantly, a great deal of family knowledge gets passed down quietly in the kitchen — not from written recipes, but by watching a parent adjust a broth by taste. If an entire generation stopped cooking altogether, those everyday family rituals and regional dishes could quietly fade out within a couple of decades, leaving us with faster meals but a noticeably thinner culture.",
+      "phanTich": [
+        "**FC**: trả lời câu giả định bằng cách tách hai khung thời gian (ngắn hạn nhượng bộ tiện lợi → dài hạn phân tích hai hệ quả: sức khỏe cộng đồng và đứt gãy tri thức gia đình), kết bằng một câu tổng hợp giàu sức nặng.",
+        "**LR**: cụm từ chuẩn xác, giàu sắc thái: \"time and hassle\", \"heavily processed meals\", \"pack in extra salt\", \"in transit\", \"passed down quietly\", \"adjust a broth by taste\", \"fade out\", \"a noticeably thinner culture\".",
+        "**GRA**: câu điều kiện loại 2 xuyên suốt và nhất quán (\"would obviously save\", \"we'd lose\", \"would almost certainly climb\", \"If an entire generation stopped..., ... could quietly fade out\"), bị động với \"get\" (\"gets passed down\"), cấu trúc phân từ kết câu (\"leaving us with...\").",
+        "**P**: nhấn tương phản \"FAster meals / but a noticeably THINner culture\"; trọng âm \"nutrition\" /njuːˈtrɪʃn/ âm hai, \"processed\" /ˈprəʊsest/ (Anh–Anh nhấn âm đầu), \"rituals\" /ˈrɪtʃuəlz/ âm đầu, \"decades\" /ˈdekeɪdz/ âm đầu; nối âm \"save‿a lot‿of\", \"passed‿down\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 trình bày đủ 4 ý nhưng lặp \"actually\" hai lần, chuyển đoạn bằng từ nối sách vở (\"However\", \"Overall\") và có chỗ ngập ngừng tự sửa (\"yellow mustard — I mean, Japanese mustard\").",
+      "band8": "Bài 8 chuyển cảnh tự nhiên theo dòng cảm giác (\"The moment he peeled back...\", \"Bracing myself for the worst...\", \"Looking back...\"), không lặp từ nối và tạo được bất ngờ rõ rệt giữa ấn tượng mùi với vị thật."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 miêu tả mùi vị còn đơn giản hoặc hơi sát nghĩa tiếng Việt như \"the smell was quite strong\", \"white sticky lines\" và \"opened my mind about foreign food\".",
+      "band8": "Bài 8 chọn lọc từ cảm quan đắt và chuẩn collocation như \"pungent, earthy smell\", \"cobweb-like strands\", \"faint bitter aftertaste\", \"visual habit\", đồng thời dùng khéo thành ngữ \"an acquired taste\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 kiểm soát tốt câu ghép cơ bản nhưng còn mắc lỗi thiếu mạo từ ở \"from Japanese supermarket\" và dùng nhiều mẫu câu chủ ngữ \"I\" nối tiếp.",
+      "band8": "Bài 8 đa dạng chủ ngữ và cấu trúc phức hoàn toàn chính xác: phân từ mở câu (\"Bracing myself...\"), câu chẻ (\"What caught me completely off guard was...\"), mệnh đề đối lập (\"The real hurdle wasn't...; it was...\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 nhiều câu kể phẳng nên khó nhấn sắc thái ngạc nhiên; dễ mắc lỗi thiếu âm cuối /s/, /t/ ở \"chopsticks\", \"soybeans\" hoặc nhấn sai \"fermented\".",
+      "band8": "Bài 8 có các cặp đối lập sắc nét (\"wasn't the flavour...; it was the slippery, gooey texture\") giúp người nói lên xuống ngữ điệu tự nhiên và thể hiện thái độ rõ ràng."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "an acquired taste",
+      "vi": "món phải ăn nhiều lần mới thấy thích (vị kén người ăn)",
+      "viDu": "Fermented dishes like natto or blue cheese are definitely an acquired taste for most newcomers."
+    },
+    {
+      "en": "a pungent, earthy smell",
+      "vi": "mùi hăng nồng và thoảng mùi đất / lên men",
+      "viDu": "As soon as he peeled back the lid, a pungent, earthy smell filled the office pantry."
+    },
+    {
+      "en": "catch someone off guard",
+      "vi": "khiến ai đó bất ngờ hoàn toàn",
+      "viDu": "How mild and nutty the beans actually tasted caught me completely off guard."
+    },
+    {
+      "en": "brace oneself for the worst",
+      "vi": "chuẩn bị tâm lý cho tình huống tệ nhất",
+      "viDu": "Bracing myself for the worst, I took a tiny spoonful of the dish over warm rice."
+    },
+    {
+      "en": "a faint bitter aftertaste",
+      "vi": "hậu vị hơi đắng nhẹ",
+      "viDu": "The sauce was rich and savoury at first, leaving only a faint bitter aftertaste."
+    },
+    {
+      "en": "get the better of someone",
+      "vi": "thắng thế / thôi thúc khiến ai đó không cưỡng lại được",
+      "viDu": "I was nervous about trying raw marinated crab, yet sheer curiosity got the better of me."
+    },
+    {
+      "en": "stick to familiar foods",
+      "vi": "chỉ trung thành với những món quen thuộc",
+      "viDu": "After a stressful day at work, most people prefer to stick to familiar foods rather than experiment."
+    },
+    {
+      "en": "be deeply rooted in",
+      "vi": "bắt nguồn sâu xa từ",
+      "viDu": "A region's traditional recipes are usually deeply rooted in its local climate and history."
+    },
+    {
+      "en": "be passed down",
+      "vi": "được truyền lại (qua các thế hệ)",
+      "viDu": "Everyday cooking instincts are often passed down simply by watching parents prepare family meals."
+    },
+    {
+      "en": "blur the boundaries",
+      "vi": "làm mờ ranh giới",
+      "viDu": "Global food imports and delivery apps have blurred the boundaries between regional cuisines."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "He bought it from Japanese supermarket near our office.",
+      "dung": "He bought it from a Japanese supermarket near our office.",
+      "viSao": "Danh từ đếm được số ít (\"supermarket\") bắt buộc phải có mạo từ \"a/an/the\" hoặc từ hạn định đứng trước."
+    },
+    {
+      "sai": "The food had a very heavy taste and strange smell.",
+      "dung": "The food had a very strong/rich flavour and a pungent smell.",
+      "viSao": "Người Việt hay dịch \"đậm vị / nặng mùi\" thành \"heavy taste\"; tiếng Anh dùng \"strong/rich flavour\" cho vị đậm và \"pungent/sharp smell\" cho mùi nồng."
+    },
+    {
+      "sai": "I tried to eat natto for the first time.",
+      "dung": "I tried natto for the first time. / I tried eating natto for the first time.",
+      "viSao": "\"Try + N\" hoặc \"try + V-ing\" nghĩa là ăn thử xem ra sao; còn \"try to V\" lại mang nghĩa \"cố gắng làm nhưng khó thực hiện\"."
+    },
+    {
+      "sai": "Đọc \"cuisine\" thành /ˈkjuːzaɪn/ hoặc /kuɪˈsaɪn/.",
+      "dung": "Đọc đúng là /kwɪˈziːn/ (nhấn âm hai, chữ \"s\" đọc thành /z/, đuôi \"-ine\" đọc /iːn/).",
+      "viSao": "\"Cuisine\" là từ mượn tiếng Pháp xuất hiện liên tục ở Part 3 chủ đề ẩm thực; đọc sai làm giảm rõ rệt điểm Pronunciation."
+    },
+    {
+      "sai": "Đọc \"fermented\" nhấn âm đầu /ˈfɜːmentɪd/ hoặc bỏ âm /ɪd/ ở cuối.",
+      "dung": "Đọc đúng là /fəˈmentɪd/ (nhấn âm hai, bật rõ đuôi /ɪd/).",
+      "viSao": "Từ có đuôi \"-t\" khi thêm \"-ed\" phải đọc thêm một âm tiết /ɪd/ và \"ferment\" (động từ/tính từ quá khứ) nhấn âm hai."
+    }
+  ]
+}

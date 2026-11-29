@@ -1,0 +1,219 @@
+{
+  "id": "noi-137",
+  "nhom": "y-tuong",
+  "ten": "A practical invention you wish someone would create",
+  "tenVi": "Một phát minh thực tế bạn mong ai đó tạo ra",
+  "moTa": "Part 1: everyday technology · problem-solving · Part 2: a practical invention you wish someone would create · Part 3: innovation, adoption and the future of technology",
+  "part1": [
+    {
+      "chuDe": "Everyday technology",
+      "cau": [
+        "Which piece of technology do you use most often in a typical day?",
+        "Is there a household device you think you could easily live without?",
+        "Do you usually buy new gadgets as soon as they come out, or wait a while?"
+      ]
+    },
+    {
+      "chuDe": "Inventions and problem-solving",
+      "cau": [
+        "Have you ever tried to fix a broken device yourself instead of replacing it?",
+        "What small everyday problem do you think technology still hasn't solved well?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a practical invention that you wish someone would create.\n\nYou should say:\n• what the invention would be\n• how it would work\n• who would benefit from it most\n\nand explain how it would make daily life better.",
+    "goiY": [
+      "Chọn một phát minh gần với đời sống hằng ngày và giải quyết một phiền toái có thật (lưới cửa sổ khử ồn mà vẫn thoáng khí, giá phơi đồ cảm biến mưa tự động, tai nghe dịch trực tiếp mượt mà...) — tránh ý tưởng quá viễn tưởng kiểu cỗ máy thời gian vì khó giải thích cơ chế \"how it would work\".",
+      "Thì động từ chủ đạo là điều kiện loại 2 và động từ khuyết thiếu giả định (\"it would be...\", \"it could filter out...\", \"if you installed one, you wouldn't have to...\"), kết hợp hiện tại đơn khi mô tả vấn đề thực tế hôm nay.",
+      "Ở ý \"how it would work\", chỉ cần giải thích cơ chế trực quan dễ hình dung trong 3–4 câu (so sánh với một thiết bị quen thuộc như tai nghe chống ồn), đừng sa đà vào thuật ngữ kỹ thuật rối rắm.",
+      "Ý \"who would benefit\" nên chia 2–3 nhóm cụ thể (sinh viên / người làm việc từ xa, người lớn tuổi, gia đình sống mặt đường) để câu trả lời có chiều sâu xã hội.",
+      "Ý cuối nhấn vào sự đánh đổi (trade-off) mà phát minh này phá vỡ được — vừa thoáng khí vừa yên tĩnh, tiết kiệm điện, ngủ sâu hơn — và khép bằng một câu bình luận thực tế về tính khả thi."
+    ],
+    "cauChot": [
+      "Would you be willing to pay a high price for something like that?",
+      "Do you think an invention like that could actually exist in the next ten years?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Innovation and everyday life",
+      "cau": [
+        "Which modern inventions have had the biggest impact on how families live together?",
+        "Why do some genuinely useful inventions fail to become popular with the public?",
+        "To what extent should governments fund scientific research that has no immediate commercial use?"
+      ]
+    },
+    {
+      "chuDe": "Technology, creativity and the future",
+      "cau": [
+        "What would happen if most new inventions in the future were designed by artificial intelligence rather than humans?",
+        "Do you think future inventions will focus more on convenience or on solving environmental problems?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a practical invention that you wish someone would create.",
+      "band": "Band 7.0",
+      "s": "If I could ask engineers to invent one practical thing, it would be a noise-cancelling window screen that still lets fresh air come inside. Actually, I got this idea because my rented flat in Hanoi faces a pretty busy street, and the traffic noise drives me crazy.\n\nBasically, it would look like a normal thin insect screen that you attach to an open window frame. The clever part is how it works — sorry, how it would work. Tiny microphones built around the frame would pick up outside noises like motorbike horns, buses, and construction drilling. And then very small speakers inside the mesh would send out opposite sound waves to cancel most of the noise, pretty much like noise-cancelling headphones do, except for a whole room. You could also control it from a phone app, I mean, switch between full quiet mode for sleeping and a lighter mode so you can still hear rain or someone knocking.\n\nI think city people who live near main road would benefit from it the most. Especially university students and remote workers like me, who have to join online meetings from small apartments. Elderly people and families with young babies would also love it, because not everyone can afford thick double-glazed windows.\n\nThis invention would make daily life much better because right now, in hot and humid weather, you always have a hard choice. Either you open the window for fresh breeze and suffer from loud horns, or you close everything tight and turn on the air conditioner all day. Actually, having this screen would solve that problem completely, help people sleep deeper, and even lower their electricity bills. It sounds a bit futuristic, but I really hope someone builds it soon.",
+      "phanTich": [
+        "**FC**: Trả lời đủ cả 4 ý rõ ràng theo đúng trình tự (~286 từ) và liên hệ thực tế khá tự nhiên. Tuy nhiên còn lặp từ nối quen miệng (\"Actually\" hai lần, \"And then\"), kèm hai chỗ ngập ngừng tự sửa (\"how it works — sorry, how it would work\", \"I mean, ...\").",
+        "**LR**: Diễn đạt ý kỹ thuật khá dễ hiểu (\"insect screen\", \"opposite sound waves\", \"double-glazed windows\", \"electricity bills\"), nhưng có hai cụm còn thiếu tự nhiên: \"city people\" (nên dùng \"city dwellers\" hoặc \"urban residents\") và \"have a hard choice\" (collocation tự nhiên hơn là \"face a frustrating trade-off\" hoặc \"be forced to choose between...\").",
+        "**GRA**: Kiểm soát tốt câu điều kiện loại 2 ở phần lớn bài, nhưng bị trượt thì một nhịp sang hiện tại (\"how it works\" rồi tự sửa), thiếu mạo từ / số nhiều trong \"near main road\" (đúng: \"near main roads\" hoặc \"near a main road\") và thiếu \"a\" trong \"for fresh breeze\" (đúng: \"for a fresh breeze\").",
+        "**P**: Chú ý trọng âm \"practical\" /ˈpræktɪkl/ (âm đầu), \"microphones\" /ˈmaɪkrəfəʊnz/ (âm đầu, giữ âm cuối /z/), \"electricity\" /ɪˌlekˈtrɪsəti/ (âm ba, dễ nhấn nhầm sang âm hai); phát âm rõ âm cuối /t/ trong \"quiet\", \"light\", \"tight\" và /d/ trong \"humid\", \"afford\"; tránh đọc \"would\" quá nặng làm câu giả định mất tự nhiên (nên giảm âm /wəd/ hoặc nối gọn \"it'd\").",
+        "**Muốn lên band 8.0**: Thay \"Actually / And then\" bằng liên kết theo quan hệ ý, dùng collocation chính xác (\"city dwellers\", \"trade-off\", \"shut out the street noise\"), giữ chắc mạch giả định không trượt thì và bổ sung một cấu trúc phức như câu chẻ hoặc mệnh đề phân từ."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a practical invention that you wish someone would create.",
+      "band": "Band 8.0",
+      "s": "One practical invention I'd love to see someone build is a breathable active noise-cancelling window screen — essentially a pair of noise-cancelling headphones scaled up to fit an open window.\n\nOn the surface, it would look no different from a slim magnetic mosquito net. Built into the edges of the frame, however, would be tiny directional microphones that constantly sample incoming street noise — motorbike horns, braking buses, and early-morning construction. A small processor would analyse those frequencies in real time and instruct micro-speakers woven through the mesh to emit an inverted sound wave, cancelling out the harsh rumble before it ever reached the room. Because the mesh itself would remain porous, a natural breeze could still pass straight through. Ideally, you'd have a simple dial on the frame to toggle between near-silence for deep focus and a lighter filter that lets rain or voices through.\n\nThe biggest beneficiaries would undoubtedly be city dwellers in dense, humid places like Hanoi, where I live. Students, developers, and remote workers trying to take calls from small rented flats would get immediate relief, as would light sleepers and families with young children who can't justify the cost of heavy double-glazing.\n\nWhat makes the idea so appealing to me is that it would finally break a frustrating daily trade-off. Right now, for half the year, you either leave your window open and put up with relentless traffic, or seal yourself inside a stuffy box with the air conditioning running nonstop. A screen like that wouldn't just give people calmer homes and better sleep; it would cut down on energy waste too. Even if it took another decade to get the physics right, I'd be first in line to buy one.",
+      "phanTich": [
+        "**FC**: Mở bài bằng phép ví von cô đọng (\"essentially a pair of noise-cancelling headphones scaled up to fit an open window\") giúp người nghe nắm ngay ý tưởng. Bốn ý nối tiếp mạch lạc, không đánh số, giải thích cơ chế rõ ràng rồi mở rộng sang tác động xã hội và môi trường (~285 từ), khép lại bằng một câu nhượng bộ duyên dáng.",
+        "**LR**: Từ vựng linh hoạt, chính xác và không phô trương: \"breathable\", \"scaled up\", \"directional microphones\", \"inverted sound wave\", \"porous\", \"toggle between\", \"city dwellers\", \"light sleepers\", \"break a frustrating daily trade-off\", \"relentless traffic\", \"cut down on energy waste\", \"first in line\" (1 thành ngữ tự nhiên ở cuối bài).",
+        "**GRA**: Phối hợp mượt nhiều cấu trúc nâng cao đúng ngữ cảnh giả định: đảo ngữ vị trí (\"Built into the edges of the frame, however, would be...\"), mệnh đề phân từ rút gọn (\"woven through the mesh\", \"cancelling out the harsh rumble\"), đảo trợ động từ đồng tình (\"as would light sleepers...\"), câu chẻ (\"What makes the idea so appealing to me is that...\"), cấu trúc \"not just...; it would... too\", và nhượng bộ điều kiện (\"Even if it took another decade..., I'd be...\").",
+        "**P**: Trọng âm chuẩn Anh–Anh: \"beneficiaries\" /ˌbenɪˈfɪʃəriz/ (âm ba), \"frequencies\" /ˈfriːkwənsiz/ (âm đầu), \"porous\" /ˈpɔːrəs/ (âm đầu), \"relentless\" /rɪˈlentləs/ (âm hai), \"decade\" /ˈdekeɪd/ (âm đầu); nối âm \"scaled‿up\", \"cancelling‿out\", \"cut‿down‿on\"; nhấn tương phản rõ ở \"either leave your window Open... or SEAL yourself inside a stuffy box\" và hạ giọng nhẹ ở \"I'd be first in line to buy one\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "What small everyday problem do you think technology still hasn't solved well?",
+      "band": "Band 8.0",
+      "s": "Honestly, printers — and I say that as someone who works in software. We have phones that can translate languages in real time, yet the moment you need to print a single two-page form, the printer suddenly decides it's offline or refuses to print black text because it's out of yellow ink. For a piece of hardware that's been around for decades, it's astonishing how unreliable they still are.",
+      "phanTich": [
+        "**FC**: Chọn một vấn đề đời thường ai cũng đồng cảm, tạo tương phản hài hước giữa AI/điện thoại hiện đại với máy in cũ kỹ, và khép lại bằng một nhận xét đúc kết (~68 từ).",
+        "**LR**: Dùng từ tự nhiên, có giọng điệu cá nhân: \"in real time\", \"refuses to print\", \"out of yellow ink\", \"a piece of hardware\", \"astonishing how unreliable\".",
+        "**GRA**: Câu chêm xác lập góc nhìn (\"and I say that as someone who works in software\"), mệnh đề thời gian rút gọn (\"the moment you need to...\"), cấu trúc giả chủ ngữ \"it's astonishing how + adj + S + V\".",
+        "**P**: Trọng âm \"hardware\" /ˈhɑːdweə/ (âm đầu), \"astonishing\" /əˈstɒnɪʃɪŋ/ (âm hai), \"unreliable\" /ˌʌnrɪˈlaɪəbl/ (âm ba); ngắt nghỉ có ý hài hước sau \"Honestly, printers —\" và nhấn tương phản \"BLACK text... YELlow ink\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some genuinely useful inventions fail to become popular with the public?",
+      "band": "Band 8.0",
+      "s": "Usually it comes down to timing and habit rather than the quality of the idea itself. An invention might solve a real problem on paper, yet if it requires people to completely change an ingrained daily routine, most consumers won't bother unless the payoff is dramatic. Cost and infrastructure play a huge role too. Think about early electric cars: the concept made complete sense, but without affordable batteries or widespread charging stations, ordinary drivers simply couldn't make the switch. Sometimes a great product just arrives five years too early, before the supporting ecosystem exists. And frankly, poor marketing matters as well — if people don't immediately see how a gadget fits into their own lives, a slightly weaker competitor that's easier to use will almost always win out.",
+      "phanTich": [
+        "**FC**: Mở bằng nguyên nhân gốc rễ (thời điểm và thói quen, không chỉ chất lượng sản phẩm) → phân tích rào cản tâm lý (thói quen cố hữu) → chuyển sang rào cản chi phí và hạ tầng kèm ví dụ xe điện đời đầu → bổ sung yếu tố tiếp thị và tính dễ dùng ở cuối (~132 từ).",
+        "**LR**: Collocation tự nhiên, học thuật vừa phải: \"comes down to\", \"on paper\", \"ingrained daily routine\", \"unless the payoff is dramatic\", \"make the switch\", \"supporting ecosystem\", \"win out\".",
+        "**GRA**: Đối chiếu bằng \"rather than\", mệnh đề điều kiện hỗn hợp (\"if it requires..., most consumers won't bother unless...\"), dấu hai chấm giải thích ví dụ (\"Think about early electric cars: ...\"), mệnh đề quan hệ xác định (\"a slightly weaker competitor that's easier to use\").",
+        "**P**: Trọng âm \"infrastructure\" /ˈɪnfrəstrʌktʃə/ (âm đầu), \"ingrained\" /ɪnˈɡreɪnd/ (âm hai), \"ecosystem\" /ˈiːkəʊsɪstəm/ (âm đầu), \"competitor\" /kəmˈpetɪtə/ (âm hai); nhấn tương phản \"on PAper\" vs. \"inGRAINED daily routine\" và nối âm \"comes‿down‿to\", \"win‿out\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should governments fund scientific research that has no immediate commercial use?",
+      "band": "Band 8.0",
+      "s": "To a very large extent, I'd argue, precisely because private companies rarely will. Businesses answer to shareholders and quarterly results, so they naturally focus on projects that can turn a profit within a few years. Pure, curiosity-driven science doesn't work on that timetable, yet it's where many of our biggest breakthroughs come from — technologies like GPS, medical imaging, and the early internet all started as basic research with no obvious business model at the time. That doesn't mean governments should hand out blank cheques without oversight, of course. Public money is limited, so there still has to be transparent peer review and some balance between blue-sky research and urgent practical needs like clean energy or healthcare. Still, cutting basic science funding to chase short-term returns tends to be a false economy in the long run.",
+      "phanTich": [
+        "**FC**: Nêu rõ lập trường mức độ ngay cụm đầu (\"To a very large extent\") + lý do tức thì (tư nhân ít chịu gánh rủi ro dài hạn) → ví dụ thực tế (GPS, chẩn đoán hình ảnh, internet sơ khai) → nhượng bộ về giám sát ngân sách công (\"That doesn't mean governments should hand out blank cheques...\") → câu kết tổng hợp (~141 từ).",
+        "**LR**: Từ vựng chính xác, tự nhiên ở tầm band 8: \"quarterly results\", \"turn a profit\", \"curiosity-driven science\", \"breakthroughs\", \"hand out blank cheques\", \"transparent peer review\", \"blue-sky research\", \"a false economy in the long run\".",
+        "**GRA**: Rút gọn trợ động từ (\"precisely because private companies rarely will\"), câu chẻ với \"where\" (\"it's where many of our biggest breakthroughs come from\"), danh động từ làm chủ ngữ (\"cutting basic science funding to chase short-term returns tends to be...\"), và rào đón chuẩn mực (\"I'd argue\", \"of course\", \"tends to be\").",
+        "**P**: Trọng âm \"commercial\" /kəˈmɜːʃl/ (âm hai), \"curiosity\" /ˌkjʊəriˈɒsəti/ (âm ba), \"transparent\" /trænˈspærənt/ (âm hai), \"economy\" /ɪˈkɒnəmi/ (âm hai); nhấn cặp đối \"SHORT-term returns... in the LONG run\" và ngắt hơi nhẹ ở \"GPS, / medical imaging, / and the early internet\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Phát triển đủ 4 ý và ví dụ gần gũi, nhưng lặp \"Actually\" hai lần, \"And then\" và có hai đoạn ngập ngừng tự sửa (\"how it works — sorry, how it would work\", \"I mean, ...\").",
+      "band8": "Mở đầu bằng hình ảnh so sánh sắc nét (\"noise-cancelling headphones scaled up to fit an open window\"), chuyển đoạn mượt theo logic nhân–quả và không vấp vì tìm từ hay sửa thì."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng được từ vựng kỹ thuật cơ bản (\"insect screen\", \"opposite sound waves\"), nhưng còn cụm hơi thô hoặc dịch từ tiếng Việt như \"city people\" và \"have a hard choice\".",
+      "band8": "Từ vựng chính xác và tự nhiên hơn hẳn: \"directional microphones\", \"inverted sound wave\", \"porous\", \"city dwellers\", \"light sleepers\", \"break a frustrating daily trade-off\", \"first in line\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Chủ yếu dùng mẫu \"would + V\" đơn giản, có một lần trượt thì sang hiện tại rồi phải tự sửa, kèm lỗi thiếu mạo từ/số nhiều (\"near main road\", \"for fresh breeze\").",
+      "band8": "Duy trì chuẩn mạch giả định đồng thời phối hợp tự nhiên đảo ngữ vị trí (\"Built into the edges... would be...\"), phân từ rút gọn (\"woven through the mesh\"), \"as would light sleepers\" và câu chẻ (\"What makes the idea so appealing...\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Dễ đọc nặng động từ \"would\" khiến nhịp câu giả định bị khựng và dễ bỏ âm cuối ở \"quiet\", \"humid\", hoặc nhấn nhầm \"electricity\".",
+      "band8": "Giảm âm và rút gọn tự nhiên (\"I'd love\", \"you'd have\", \"wouldn't just\"), nhấn tương phản tốt giữa hai vế đánh đổi (\"leave your window Open... or SEAL yourself inside\") và giữ đúng trọng âm từ đa âm tiết (\"beneficiaries\", \"frequencies\")."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "scale something up",
+      "vi": "nhân rộng quy mô, phóng lớn một giải pháp/thiết bị",
+      "viDu": "The hardest challenge for engineers is often scaling a lab prototype up for ordinary households."
+    },
+    {
+      "en": "in real time",
+      "vi": "theo thời gian thực, ngay tức thì",
+      "viDu": "The processor would filter out traffic noise in real time without delaying the sound of someone speaking nearby."
+    },
+    {
+      "en": "cancel out (noise)",
+      "vi": "triệt tiêu, khử (tiếng ồn)",
+      "viDu": "Active headphones use inverted sound waves to cancel out the constant hum of an aircraft cabin."
+    },
+    {
+      "en": "toggle between (modes)",
+      "vi": "chuyển đổi qua lại giữa (các chế độ)",
+      "viDu": "Users could easily toggle between complete quiet for sleeping and a lighter setting during the day."
+    },
+    {
+      "en": "break a trade-off",
+      "vi": "phá vỡ sự đánh đổi (không còn phải chọn một bỏ một)",
+      "viDu": "Good design breaks the old trade-off between keeping a home cool and keeping energy bills reasonable."
+    },
+    {
+      "en": "put up with something",
+      "vi": "chịu đựng điều gì khó chịu",
+      "viDu": "Residents living along busy avenues have to put up with horns and exhaust fumes every morning."
+    },
+    {
+      "en": "ingrained daily routine",
+      "vi": "thói quen hằng ngày đã ăn sâu",
+      "viDu": "People rarely adopt a new app if it forces them to abandon an ingrained daily routine."
+    },
+    {
+      "en": "make the switch",
+      "vi": "chuyển đổi sang dùng cái mới",
+      "viDu": "Once charging stations became easier to find, far more commuters felt confident enough to make the switch to electric scooters."
+    },
+    {
+      "en": "blue-sky research",
+      "vi": "nghiên cứu cơ bản mang tính khám phá, chưa nhắm ứng dụng thương mại ngay",
+      "viDu": "Without public funding for blue-sky research, many foundational medical technologies would never have emerged."
+    },
+    {
+      "en": "a false economy",
+      "vi": "cách tiết kiệm tưởng rẻ nhưng thực ra tốn kém hơn về lâu dài",
+      "viDu": "Cutting science budgets to save money this year often turns out to be a false economy a decade later."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "If someone invents this machine, it will be very benefit for city people.",
+      "dung": "If someone invented this device, it would be hugely beneficial for city dwellers.",
+      "viSao": "Ba lỗi phổ biến ghép chung: dùng \"benefit\" (danh từ/động từ) thay tính từ \"beneficial\"; dùng điều kiện loại 1 thay vì loại 2 cho giả định chưa có thật; và dùng \"city people\" thay collocation chuẩn \"city dwellers\"."
+    },
+    {
+      "sai": "People who live near main road have to close window for quiet.",
+      "dung": "People who live near main roads have to keep their windows shut for some peace and quiet.",
+      "viSao": "Thiếu số nhiều/mạo từ ở danh từ đếm được (\"main roads\", \"their windows\"), và \"for quiet\" nghe cụt — tiếng Anh tự nhiên dùng \"for peace and quiet\" hoặc \"to shut out the noise\"."
+    },
+    {
+      "sai": "This invention will help us saving a lot of electricity.",
+      "dung": "This invention would help us save a lot of electricity.",
+      "viSao": "Sau \"help someone\" dùng nguyên mẫu có \"to\" hoặc không \"to\" (\"help us save / to save\"), KHÔNG dùng V-ing."
+    },
+    {
+      "sai": "Đọc \"technology\" nhấn âm đầu /ˈtek.nɒ.lə.dʒi/ hoặc \"electricity\" nhấn âm hai /ɪˈlek.trɪ.sə.ti/.",
+      "dung": "\"technology\" /tekˈnɒlədʒi/ (nhấn âm hai); \"electricity\" /ɪˌlekˈtrɪsəti/ (nhấn âm ba — đuôi -ity kéo trọng âm về âm tiết đứng ngay trước nó).",
+      "viSao": "Quy tắc rất đáng nhớ cho người Việt: hầu hết từ kết thúc bằng -ity, -ical, -tion đều có trọng âm rơi vào âm tiết ngay trước hậu tố."
+    },
+    {
+      "sai": "I wish someone can create a machine like that.",
+      "dung": "I wish someone could / would create a device like that.",
+      "viSao": "Sau \"I wish\" cho mong muốn không có thật ở hiện tại hoặc tương lai phải lùi thì sang quá khứ giả định (\"could\" / \"would\"), không dùng \"can\" hay \"will\"."
+    }
+  ]
+}

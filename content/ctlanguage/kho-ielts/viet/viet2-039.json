@@ -1,0 +1,141 @@
+{
+  "id": "viet2-039",
+  "task": 2,
+  "dang": "discussion",
+  "chuDe": "environment",
+  "ten": "Responsibility for climate action: governments or individuals",
+  "de": "Some people argue that governments should take the main responsibility for tackling climate change, while others believe that ordinary individuals have a more important role to play.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một số người cho rằng chính phủ nên gánh vác trách nhiệm chính trong việc ứng phó với biến đổi khí hậu, trong khi những người khác tin rằng các cá nhân bình thường đóng vai trò quan trọng hơn.\n\nHãy thảo luận cả hai quan điểm này và đưa ra ý kiến của riêng bạn.\n\nHãy đưa ra lý do cho câu trả lời của bạn và bao gồm bất kỳ ví dụ liên quan nào từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Nêu bối cảnh tranh luận về vai trò của nhà nước và người dân trong ứng phó biến đổi khí hậu; đưa rõ lập trường cá nhân ngay từ mở bài: thói quen cá nhân rất cần thiết để tạo văn hoá tiêu dùng và sự ủng hộ xã hội, nhưng trách nhiệm chính phải thuộc về chính phủ."
+    },
+    {
+      "phan": "Body 1 (Quan điểm nhấn mạnh vai trò cá nhân)",
+      "y": "Trình bày công bằng lý lẽ của phía ủng hộ hành động cá nhân: phát thải quốc gia suy cho cùng bắt nguồn từ hàng triệu lựa chọn thường nhật về đi lại, ăn uống và tiêu dùng; khi số đông thay đổi thói quen (đạp xe, giảm thịt đỏ, chọn đồ bền), doanh nghiệp chịu áp lực đổi mới còn chính trị gia có cơ sở xã hội để ban hành luật mạnh tay mà không gặp phản ứng dữ dội."
+    },
+    {
+      "phan": "Body 2 (Quan điểm nhấn mạnh vai trò chính phủ + đánh giá của người viết)",
+      "y": "Giải thích vì sao trách nhiệm chính phải thuộc về nhà nước: lựa chọn cá nhân bị giới hạn chặt bởi hạ tầng (người sống ở ngoại ô thiếu tàu xe công cộng khó bỏ ô tô); không hộ gia đình nào tự khử carbon cho lưới điện quốc gia hay buộc ngành công nghiệp nặng giảm thải. Chỉ chính phủ có quyền lập pháp và ngân sách để đánh thuế carbon, trợ giá năng lượng tái tạo, siết tiêu chuẩn công trình và xây giao thông công cộng."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại mối quan hệ bổ trợ giữa hai phía: nỗ lực cá nhân là tín hiệu ủng hộ quan trọng nhưng không thể thay thế cải cách cấu trúc do nhà nước dẫn dắt."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "tackle climate change",
+      "vi": "ứng phó, giải quyết biến đổi khí hậu"
+    },
+    {
+      "en": "curb carbon emissions",
+      "vi": "kiềm chế, cắt giảm lượng phát thải carbon"
+    },
+    {
+      "en": "decarbonise the power grid",
+      "vi": "khử carbon cho mạng lưới điện quốc gia"
+    },
+    {
+      "en": "regulatory authority",
+      "vi": "thẩm quyền ban hành và thực thi quy định"
+    },
+    {
+      "en": "subsidise renewable energy",
+      "vi": "trợ giá cho năng lượng tái tạo"
+    },
+    {
+      "en": "structural reform",
+      "vi": "cải cách mang tính cấu trúc, hệ thống"
+    },
+    {
+      "en": "consumer demand",
+      "vi": "nhu cầu của người tiêu dùng"
+    },
+    {
+      "en": "public backlash",
+      "vi": "làn sóng phản đối từ công chúng"
+    },
+    {
+      "en": "low-carbon living",
+      "vi": "lối sống phát thải carbon thấp"
+    },
+    {
+      "en": "bear primary responsibility",
+      "vi": "gánh vác trách nhiệm chính"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Climate change is one of the most urgent challenges facing humanity today, and people disagree over whether governments or ordinary citizens should bear the main responsibility for solving it. While individual habits certainly matter, I believe that governments have a far more decisive role to play.\n\nOn the one hand, supporters of individual action argue that daily choices add up to a huge effect. Every household uses electricity, buys food, and chooses how to travel, so changing personal behaviour can lower demand for polluting products. For example, if millions of citizens use public transport, reduce meat consumption, and avoid single-use plastic, companies will have to produce greener goods to keep their customers. Furthermore, active citizens can raise awareness in their communities and encourage their neighbours taking care of the environment in everyday life.\n\nOn the other hand, relying mainly on individuals is not enough to protect the climate change effectively. Most greenhouse gases come from heavy industries, power stations, and national transport systems, which ordinary people cannot control directly. Only governments have the power to pass strictly laws, tax heavy polluters, and invest in clean energy such as wind and solar farms. In addition, public policy shapes the choices available to citizens. When a city builds reliable bus and metro lines across residential areas, commuting without a car becomes realistic for everyone, which can do a big impact on national emissions.\n\nIn conclusion, although ordinary people help create demand for sustainable products and support greener lifestyles, only governments possess the legal authority and budget to transform whole industries. Therefore, national leaders should take the primary responsibility for addressing climate change.",
+      "nhanXet": [
+        "**TR**: Thảo luận công bằng cả hai quan điểm và nêu rõ ý kiến cá nhân xuyên suốt từ mở bài đến kết bài. Tuy nhiên, phần phân tích ở Thân 1 dừng ở các ví dụ khá quen (nhựa dùng một lần, giảm thịt, giao thông công cộng) và chưa làm rõ vai trò chính trị của sự đồng thuận công chúng đối với chính sách khí hậu.",
+        "**CC**: Bố cục 4 đoạn rõ ràng, phân tách rạch ròi hai phía lập luận. Cách dẫn nối hơi khuôn mẫu (\"On the one hand\", \"For example\", \"Furthermore\", \"On the other hand\", \"In addition\", \"Therefore\").",
+        "**LR**: Vốn từ chủ đề môi trường tương đối tốt (\"urgent challenges\", \"single-use plastic\", \"heavy polluters\", \"legal authority\"). Còn hai lỗi kết hợp từ/diễn đạt đáng chú ý: \"protect the climate change\" (không \"bảo vệ biến đổi khí hậu\" — phải là \"tackle / combat climate change\" hoặc \"protect the climate\") và \"do a big impact on\" (sai động từ đi với \"impact\" — phải là \"have a major impact on\").",
+        "**GRA**: Dùng được câu điều kiện loại 1, mệnh đề quan hệ không xác định (\"which ordinary people cannot control\"). Còn hai lỗi ngữ pháp nhỏ: \"encourage their neighbours taking care\" (sau \"encourage sb\" phải dùng \"to + V\" — sửa thành \"to take care\") và \"pass strictly laws\" (dùng trạng từ thay cho tính từ trước danh từ — phải là \"strict laws\").",
+        "**Muốn lên band 8**: Kiểm soát tuyệt đối collocation chủ đề môi trường (\"tackle climate change\", \"have an impact on\") và từ loại/mẫu động từ; nâng chiều sâu lập luận bằng cách chỉ ra giới hạn thực tế của lựa chọn cá nhân khi thiếu hạ tầng công cộng."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Addressing climate change demands effort across society, yet disagreement persists over whether states or citizens should carry the primary burden. Although everyday habits help shape consumer demand and public support, I believe governments must take the lead because only public policy can reshape the industries and infrastructure behind most emissions.\n\nThose who stress individual responsibility rightly observe that national emissions ultimately reflect millions of household choices. What people eat, how they heat their homes, and whether they drive or cycle all send commercial signals. When large numbers of consumers cut back on red meat, favour repairable goods over disposable fashion, or switch to public transit, businesses face genuine pressure to offer greener alternatives. Equally important, visible public commitment gives politicians the mandate to pass ambitious rules. Without citizens willing to adjust their routines, top-down measures frequently provoke public backlash and stall before they take effect.\n\nEven so, expecting private restraint to do the heaviest lifting overlooks how tightly personal options are constrained by existing systems. A commuter living in a suburb without dependable trains has little realistic choice but to drive, and no household can single-handedly decarbonise a national power grid or compel steelmakers to cut pollution. Only governments wield the regulatory authority and budget required to price carbon, subsidise renewable energy, enforce building efficiency standards, and expand clean public transport. By altering the rules of the economy, state action makes low-carbon living affordable and effortless rather than a sacrifice reserved for committed minorities.\n\nIn conclusion, individual behaviour matters as a catalyst for cultural change and political will, yet it cannot substitute for systemic reform. Primary responsibility for tackling climate change must therefore rest with governments.",
+      "nhanXet": [
+        "**TR**: Thảo luận sâu sắc, cân bằng cả hai phía và giữ vững quan điểm cá nhân xuyên suốt. Thân 1 không chỉ kể vài hành động xanh quen thuộc mà phân tích hai cơ chế tác động thực sự của công dân (tín hiệu thương mại và nền tảng đồng thuận chính trị); Thân 2 chứng minh thuyết phục vì sao lựa chọn cá nhân bị bó hẹp bởi hạ tầng và cần quyền lực nhà nước dẫn dắt.",
+        "**CC**: Tổ chức 4 đoạn chặt chẽ, câu mở thân bài định vị rõ quan điểm đang xét (\"Those who stress individual responsibility…\", \"Even so, expecting private restraint…\"). Liên kết tinh tế qua phép thế và mạch ý (\"all send commercial signals\", \"Equally important\", \"Even so\", \"By altering the rules of the economy\"), hoàn toàn không gượng ép.",
+        "**LR**: Ngôn ngữ học thuật giàu độ chính xác và sắc thái tự nhiên: \"carry the primary burden\", \"send commercial signals\", \"disposable fashion\", \"mandate to pass ambitious rules\", \"provoke public backlash\", \"single-handedly decarbonise a national power grid\", \"wield the regulatory authority\", \"catalyst for cultural change\".",
+        "**GRA**: Cấu trúc ngữ pháp linh hoạt và chuẩn mực xuyên suốt: chuỗi mệnh đề danh từ làm chủ ngữ (\"What people eat, how they heat…, and whether they drive…\"), cụm V-ing chủ ngữ (\"expecting private restraint to do…\"), cấu trúc \"have little realistic choice but to + V\", đối lập gọn bằng \"rather than\", không mắc lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Đủ cả hai quan điểm và ý kiến riêng nhưng lập luận về vai trò cá nhân còn quen mặt (nhựa, giảm thịt) và chưa phân tích mối liên hệ giữa đồng thuận xã hội với khả năng ban hành luật.",
+      "band8": "Mở rộng lập luận ở tầng hệ thống: chỉ ra cá nhân tạo tín hiệu thị trường và nền tảng chính trị tránh \"public backlash\", còn nhà nước mới tháo gỡ nút thắt hạ tầng cho người sống ở ngoại ô thiếu tàu điện."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa vào hệ từ nối cơ bản \"On the one hand / Furthermore / On the other hand / In addition\" để phân ý trong đoạn.",
+      "band8": "Chuyển ý bằng quan hệ logic nội tại và phép đối chiếu tự nhiên (\"Equally important\", \"Even so\", \"By altering the rules of the economy\"), giúp bài đọc liền mạch mà không lộ khung."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Vướng hai lỗi collocation dễ mất điểm: \"protect the climate change\" và \"do a big impact on\".",
+      "band8": "Collocation chính xác và giàu lực biểu đạt như \"decarbonise a national power grid\", \"wield the regulatory authority\", \"price carbon\", \"provoke public backlash\", \"catalyst for cultural change\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn hai lỗi hình thái/mẫu câu quen thuộc là \"encourage their neighbours taking care\" và \"pass strictly laws\".",
+      "band8": "Vận dụng nhuần nhuyễn chuỗi mệnh đề danh từ làm chủ ngữ (\"What people eat, how they heat…\"), cấu trúc \"little realistic choice but to drive\" và viết sạch lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "protect the climate change",
+      "dung": "tackle / combat / address climate change",
+      "viSao": "\"Protect\" có nghĩa là bảo vệ cái tốt (protect the environment); với vấn đề tiêu cực như \"climate change\" phải dùng \"tackle / combat / address\"."
+    },
+    {
+      "sai": "do a big impact on emissions",
+      "dung": "have a major / significant impact on emissions",
+      "viSao": "Danh từ \"impact\" đi với động từ \"have\" hoặc \"make\", không đi với \"do\"."
+    },
+    {
+      "sai": "encourage citizens taking public transport",
+      "dung": "encourage citizens to take public transport",
+      "viSao": "Cấu trúc chuẩn là \"encourage + tân ngữ + to + V nguyên mẫu\", không dùng V-ing."
+    },
+    {
+      "sai": "pass strictly laws",
+      "dung": "pass strict laws",
+      "viSao": "Đứng trước danh từ \"laws\" để bổ nghĩa phải là tính từ \"strict\", không dùng trạng từ \"strictly\"."
+    },
+    {
+      "sai": "government should responsible for this issue",
+      "dung": "governments should be responsible for this issue",
+      "viSao": "\"Responsible\" là tính từ nên bắt buộc có động từ \"be\" đứng trước; đồng thời \"government\" đếm được nên cần mạo từ \"the\" hoặc dùng số nhiều \"governments\"."
+    }
+  ]
+}

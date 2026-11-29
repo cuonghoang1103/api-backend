@@ -1,0 +1,219 @@
+{
+  "id": "noi-138",
+  "nhom": "y-tuong",
+  "ten": "A change to improve your school or workplace",
+  "tenVi": "Một thay đổi giúp cải thiện trường học hoặc nơi làm việc của bạn",
+  "moTa": "Part 1: work or study environment · routine & rules · Part 2: a change you would like to see made at your school or workplace · Part 3: workplace reform, productivity and organisational culture",
+  "part1": [
+    {
+      "chuDe": "Work and study environment",
+      "cau": [
+        "What do you like most about the place where you currently study or work?",
+        "Do you find it easy to concentrate in your classroom or office?",
+        "Would you prefer a quiet private space or a lively shared space when working?"
+      ]
+    },
+    {
+      "chuDe": "Routine and rules",
+      "cau": [
+        "Are there any rules at your school or workplace that you think are especially useful?",
+        "How do you usually react when your daily routine changes unexpectedly?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a change you would like to see made at your school or workplace.\n\nYou should say:\n• what the change would be\n• what problem currently exists\n• how this change could be put into practice\n\nand explain how it would benefit the people there.",
+    "goiY": [
+      "Chọn MỘT thay đổi cụ thể, khả thi về quy trình làm việc/học tập (ví dụ: sáng không họp 2 buổi/tuần, phòng tự học đặt chỗ theo khung giờ, lịch làm việc linh hoạt khung giờ lõi…) thay vì ước chung chung \"tăng lương\" hay \"giảm bài tập\". Ghi 4 từ khoá: CHANGE · PROBLEM · HOW · BENEFIT.",
+      "Ý 2 (what problem currently exists) mô tả rõ NỖI ĐAU thực tế hằng ngày bằng chi tiết cụ thể (lịch họp cắt vụn buổi sáng khiến công việc cần tập trung bị đẩy sang tối muộn). Dùng hiện tại đơn / hiện tại tiếp diễn.",
+      "Ý 3 (how to put into practice) cho thấy bạn nghĩ thực tế: đề xuất chạy thử 1 tháng trong một nhóm trước, chuyển báo cáo tiến độ ngắn sang tin nhắn viết, vẫn chừa cửa cho việc khẩn cấp. Dùng câu điều kiện loại 2 và động từ khuyết thiếu (\"would\", \"could\", \"might\").",
+      "Ý 4 (benefits) tách hai lớp lợi ích: lợi ích cho cá nhân (bớt mệt mỏi tinh thần, đỡ làm muộn) VÀ lợi ích cho tổ chức (chất lượng sản phẩm tốt hơn, các buổi họp còn lại ngắn gọn, đúng trọng tâm hơn).",
+      "Tránh lặp \"it would be good for…\" — thay bằng các cụm tự nhiên như \"cut down on\", \"get into a proper flow\", \"run a one-month pilot\", \"pay off for everyone\"."
+    ],
+    "cauChot": [
+      "Have you ever suggested this change to anyone in charge?",
+      "Do you think most of your colleagues or classmates would agree with you?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Improving workplaces and schools",
+      "cau": [
+        "What kinds of changes do employees or students most often ask for in your country?",
+        "Why are many organisations slow to adopt practical suggestions from junior staff or students?",
+        "To what extent should employees have a say in how their workplace is run?"
+      ]
+    },
+    {
+      "chuDe": "The future of work and study",
+      "cau": [
+        "What would happen if most companies allowed employees to design their own working hours completely?",
+        "How do you think office and university environments will change over the next decade?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a change you would like to see made at your school or workplace.",
+      "band": "Band 7.0",
+      "s": "If I could change one thing at the software company where I work in Hanoi, I would introduce two \"no-meeting mornings\" every week, maybe on Tuesday and Thursday until twelve o'clock. Actually, I'm a junior developer on a team of around twelve people, and this is something many of my teammates often complain about.\n\nRight now, the main problem is that our mornings are full of short meetings. We have a daily check-in at nine, and then another call with the design team at ten, and sometimes a quick catch-up with a manager at eleven. Because coding requires deep focus, every time a meeting interrupts us, it takes like twenty — sorry, about twenty or thirty minutes just to remember what we were doing. As a result, a lot of us end up staying late in office to finish our actual tasks.\n\nTo put this change into practice, I think the company doesn't need a complicated system. Management could just test it for one month in the engineering department first. For simple progress updates, people can write a short message in our group chat instead of booking a thirty-minute call. Of course, if there will be a real emergency, like a website crash, we can still talk immediately.\n\nI believe this change would do a big improvement for everyone. First, developers and designers would feel less stressed because they can finish their main work during normal hours. And also, I mean, the meetings we still keep in the afternoon would probably become shorter and more organised, since people would prepare better before inviting the whole team.",
+      "phanTich": [
+        "**FC**: trả lời trọn vẹn 4 ý của thẻ với ví dụ công sở cụ thể (~265 từ), lập luận hợp lý. Tuy vậy vẫn lặp từ nối văn nói (\"Actually\", \"and then\", \"And also\") và có hai nhịp ngập ngừng/tự sửa nhỏ (\"like twenty — sorry, about twenty or thirty minutes\", \"And also, I mean…\").",
+        "**LR**: dùng được nhiều từ vựng công sở đúng bối cảnh (\"daily check-in\", \"quick catch-up\", \"deep focus\", \"progress updates\"), nhưng có 1–2 chỗ chưa chuẩn collocation/register: \"do a big improvement\" (đúng phải là \"bring about a huge improvement\" hoặc \"make a big difference\") và dùng \"like\" mang tính khẩu ngữ quá suồng sã.",
+        "**GRA**: sử dụng được câu điều kiện loại 2 ở mở bài (\"If I could change…, I would introduce…\") và mệnh đề quan hệ. Tuy nhiên mắc 3 lỗi ngữ pháp tiêu biểu: thiếu mạo từ (\"staying late in office\" → \"in the office\"), dùng \"will\" trong mệnh đề \"if\" (\"if there will be a real emergency\" → \"if there is a real emergency\" hoặc \"if there were…\"), và trộn \"can\" với bối cảnh giả định đang dùng \"would/could\" (\"people can write… they can finish…\").",
+        "**P**: chú ý âm cuối /s/ /z/ ở \"mornings\", \"tasks\" /tɑːsks/ (cụm phụ âm cuối /sks/ hay bị đọc thiếu), \"updates\"; trọng âm \"department\" /dɪˈpɑːtmənt/ (âm hai), \"emergency\" /ɪˈmɜːdʒənsi/ (âm hai), \"organised\" /ˈɔːɡənaɪzd/ (âm đầu); tránh nuốt đuôi /t/ ở \"management\", \"department\".",
+        "**Muốn lên band 8.0**: giữ nhất quán thì giả định (\"could / would\") xuyên suốt bài, sửa sạch lỗi \"if + will\" và mạo từ \"in the office\", thay \"do a big improvement\" bằng collocation chuẩn và dùng câu chuyển ý giàu sắc thái hơn thay cho \"And also\"."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a change you would like to see made at your school or workplace.",
+      "band": "Band 8.0",
+      "s": "If there's one change I'd love to see at the software firm where I work in Hanoi, it's a company-wide \"no-meeting morning\" twice a week — say, every Tuesday and Thursday until midday. It sounds like a modest policy, yet I think it would transform how our team actually gets things done.\n\nAt the moment, our calendars are so chopped up that proper concentration is almost impossible. We'll have a stand-up at nine, a design sync at ten, and then an unplanned half-hour call before lunch. With programming, you can't just pause mid-thought and pick up seamlessly afterwards; once your concentration's broken, it easily takes half an hour to rebuild the mental picture of a bug. Because of that, most of us end up doing our real coding after six o'clock, when the office finally goes quiet.\n\nPutting it into practice wouldn't require any extra budget. Management could simply run a one-month trial with the engineering team first, mark those two mornings as blocked on everyone's calendar, and shift routine status updates to a brief written thread in our team chat. Obviously, genuine emergencies — like a payment server going down — would still override the rule, so nobody would be left high and dry.\n\nThe payoff would go well beyond saving time. Developers and designers would have uninterrupted stretches to get into a proper flow, which would mean fewer careless bugs and far fewer late nights. Just as importantly, I suspect our afternoon meetings would become sharper and shorter too, because once calendar time feels scarce, people think twice before pulling six colleagues into a room.",
+      "phanTich": [
+        "**FC**: đi mạch lạc đủ 4 ý thẻ (đề xuất → vấn đề hiện tại → cách triển khai → lợi ích) với giọng nói tự nhiên, thuyết phục. Chuyển đoạn bằng nội dung thực thay vì từ nối máy móc (\"At the moment…\", \"Putting it into practice wouldn't…\", \"The payoff would go well beyond…\", \"Just as importantly…\"), khép bằng một nhận xét sâu sắc về tâm lý họp hành.",
+        "**LR**: collocation chuẩn xác và sống động: \"company-wide\", \"chopped up\", \"pick up seamlessly\", \"rebuild the mental picture\", \"run a one-month trial\", \"override the rule\", \"uninterrupted stretches\", \"get into a proper flow\", \"calendar time feels scarce\". Thành ngữ \"left high and dry\" dùng một lần duy nhất, đúng chỗ.",
+        "**GRA**: giữ nhất quán hệ thống giả định loại 2 (\"wouldn't require\", \"could simply run\", \"would still override\", \"would go well beyond\") xen lẫn hiện tại đơn cho thực trạng; dùng khéo cấu trúc \"so + adj + that\", danh động từ làm chủ ngữ (\"Putting it into practice…\"), mệnh đề quan hệ nối ý (\", which would mean…\"), và chêm giải thích giữa hai gạch ngang.",
+        "**P**: nhấn tương phản \"MODest policy, yet it would transFORM…\", \"FEWer careless bugs and far FEWer late nights\"; trọng âm chuẩn Anh–Anh: \"colleagues\" /ˈkɒliːɡz/ (âm đầu), \"uninterrupted\" /ˌʌnɪntəˈrʌptɪd/ (âm chính ở rup), \"emergencies\" /ɪˈmɜːdʒənsiz/ (âm hai), \"seamlessly\" /ˈsiːmləsli/ (âm đầu); giữ rõ phụ âm cuối ở \"chopped up\" /tʃɒpt‿ʌp/, \"blocked\" /blɒkt/."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Would you prefer a quiet private space or a lively shared space when working?",
+      "band": "Band 8.0",
+      "s": "It honestly depends on the task in front of me. When I'm debugging code or reading something dense, I definitely need a quiet corner where nobody's tapping me on the shoulder every ten minutes. On the other hand, if we're brainstorming a new feature, being in a lively shared room makes it much easier to bounce ideas off each other without turning every tiny question into a formal meeting.",
+      "phanTich": [
+        "**FC**: mở bằng câu định khung thực tế (\"It honestly depends on the task in front of me\"), sau đó tách rõ hai tình huống đối lập (công việc cần tập trung sâu ↔ làm việc nhóm lên ý tưởng), mạch gọn trong khoảng 70 từ.",
+        "**LR**: cụm từ công việc tự nhiên: \"reading something dense\", \"tapping me on the shoulder\", \"brainstorming a new feature\", \"bounce ideas off each other\", \"turning every tiny question into a formal meeting\".",
+        "**GRA**: dùng linh hoạt mệnh đề thời gian và điều kiện với thì hiện tại tiếp diễn (\"When I'm debugging…\", \"if we're brainstorming…\"), mệnh đề quan hệ với \"where\", và chủ ngữ danh động từ (\"being in a lively shared room makes it much easier to…\").",
+        "**P**: nhấn cặp tương phản \"QUIet corner\" ↔ \"LIVEly shared room\"; nối âm \"bounce‿ideas‿off‿each other\"; trọng âm \"formal\" /ˈfɔːml/ (âm đầu), \"definitely\" /ˈdefɪnətli/ (âm đầu, 3 âm tiết gọn)."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why are many organisations slow to adopt practical suggestions from junior staff or students?",
+      "band": "Band 8.0",
+      "s": "I'd put it down to two things: hierarchy and risk aversion. In a lot of traditional companies and universities, ideas are still judged partly by who voices them rather than on their own merits, so a sensible proposal from a first-year student or a junior developer can easily get brushed aside as naive. Even when managers genuinely listen, changing an established routine feels risky to the person who has to sign off on it. If the status quo is mildly inefficient, nobody gets blamed; if a new experiment goes wrong, the manager's reputation is on the line. Unless an organisation actively rewards small, low-risk trials, people near the top almost always default to leaving things as they are.",
+      "phanTich": [
+        "**FC**: trả lời câu hỏi \"Why…\" bằng cách gọi tên hai nguyên nhân cốt lõi ngay câu đầu (\"hierarchy and risk aversion\"), giải thích cơ chế tâm lý ở cả phía nhân sự trẻ lẫn người quản lý, rồi chốt bằng một điều kiện khái quát ở câu cuối.",
+        "**LR**: từ vựng tổ chức chuẩn xác và giàu sắc thái: \"put it down to\", \"risk aversion\", \"on their own merits\", \"get brushed aside as naive\", \"sign off on\", \"the status quo\", \"on the line\", \"default to leaving things as they are\".",
+        "**GRA**: bị động linh hoạt (\"are still judged\", \"get brushed aside\", \"gets blamed\"), cấu trúc song song điều kiện đối xứng (\"If the status quo is…, nobody gets blamed; if a new experiment goes wrong, the manager's reputation is on the line\"), và câu điều kiện phủ định với \"Unless\".",
+        "**P**: trọng âm \"hierarchy\" /ˈhaɪərɑːki/ (âm đầu), \"aversion\" /əˈvɜːʃn/ (âm hai), \"naive\" /naɪˈiːv/ (âm hai), \"inefficient\" /ˌɪnɪˈfɪʃnt/ (âm ba), \"reputation\" /ˌrepjuˈteɪʃn/ (âm ba); ngắt nhịp rõ ở dấu chấm phẩy để làm nổi bật sự bất đối xứng rủi ro."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if most companies allowed employees to design their own working hours completely?",
+      "band": "Band 8.0",
+      "s": "At first, I think morale would jump sharply, especially for parents, night owls, and anyone who currently loses two hours a day to rush-hour traffic. People could match demanding tasks to the hours when their energy actually peaks. Over time, though, complete freedom would probably create a hidden coordination tax. If half a team works early mornings and the other half logs on at midnight, simple decisions that used to take five minutes could drag on for two days, and newer staff might feel isolated without mentors around in real time. So I suspect most companies would eventually drift back towards a middle ground — flexible start and finish times, perhaps, anchored around three or four shared core hours.",
+      "phanTich": [
+        "**FC**: câu hỏi giả định \"What would happen if…\" ⇒ phân tích theo tiến trình thời gian (\"At first… Over time, though… So I suspect… eventually…\"), cân bằng cả lợi ích ngắn hạn lẫn mặt trái dài hạn rồi đưa ra dự đoán dung hoà hợp lý.",
+        "**LR**: diễn đạt tự nhiên, sắc sảo: \"morale would jump sharply\", \"night owls\", \"rush-hour traffic\", \"energy actually peaks\", \"coordination tax\" (cách ví von ngắn gọn, thông minh), \"drag on\", \"in real time\", \"drift back towards a middle ground\", \"shared core hours\".",
+        "**GRA**: kiểm soát vững hệ thống giả định loại 2 (\"would jump\", \"could match\", \"would probably create\", \"could drag on\", \"might feel\", \"would eventually drift back\"), mệnh đề quan hệ hạn định (\"simple decisions that used to take five minutes\"), và cụm phân từ quá khứ nối cuối câu (\"anchored around three or four shared core hours\").",
+        "**P**: trọng âm \"morale\" /məˈrɑːl/ (âm hai — tránh nhầm với \"moral\" /ˈmɒrəl/ âm đầu!), \"coordination\" /kəʊˌɔːdɪˈneɪʃn/ (âm chính ở na), \"isolated\" /ˈaɪsəleɪtɪd/ (âm đầu), \"anchored\" /ˈæŋkəd/ (ch = /k/); nhấn tương phản \"At FIRST…\" ↔ \"Over TIME, though…\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 trình bày rõ ràng nhưng lặp từ nối đơn giản (\"and then\", \"And also\") và có chỗ ngập ngừng tự sửa giữa chừng (\"like twenty — sorry, about twenty or thirty minutes\", \"And also, I mean…\").",
+      "band8": "Bài 8 liên kết đoạn bằng mạch nhân – quả và tiến triển tự nhiên (\"At the moment…\", \"Putting it into practice…\", \"The payoff would go well beyond…\", \"Just as importantly…\"), trôi chảy không ngập ngừng và kết bằng một nhận xét đắt giá."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 dùng được từ đúng chủ đề nhưng còn lỗi kết hợp từ như \"do a big improvement\" và từ đệm quá suồng sã (\"it takes like twenty\").",
+      "band8": "Bài 8 chọn lọc cụm tự nhiên và chính xác cao như \"calendars are so chopped up\", \"rebuild the mental picture\", \"run a one-month trial\", \"override the rule\", \"get into a proper flow\", kèm một thành ngữ dùng khéo (\"left high and dry\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 bị trượt khỏi thì giả định sang hiện tại (\"people can write… they can finish…\") và mắc lỗi cơ bản: \"if there will be a real emergency\" cùng \"staying late in office\".",
+      "band8": "Bài 8 duy trì nhất quán câu điều kiện giả định (\"wouldn't require\", \"could simply run\", \"would still override\") và kết hợp mượt cấu trúc \"so… that\", chủ ngữ V-ing (\"Putting it into practice…\") và mệnh đề quan hệ nối ý (\", which would mean…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều cụm phụ âm cuối dễ rơi mất âm (\"tasks\", \"updates\", \"organised\") và nhịp nói khá phẳng khi liệt kê chuỗi \"We have…, and then…, and sometimes…\".",
+      "band8": "Bài 8 tạo điểm nhấn ngữ điệu rõ qua các cặp đối lập (\"MODest policy… transFORM\", \"FEWer careless bugs… far FEWer late nights\") và ngắt cụm ý hợp lý quanh phần chêm giải thích."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "put something into practice",
+      "vi": "đưa một ý tưởng/chính sách vào thực tế",
+      "viDu": "The timetable reform sounds sensible on paper, but putting it into practice will take careful planning."
+    },
+    {
+      "en": "get into a proper flow",
+      "vi": "vào guồng tập trung sâu",
+      "viDu": "Without constant chat notifications, it is much easier to get into a proper flow while writing code."
+    },
+    {
+      "en": "run a (one-month) trial / pilot",
+      "vi": "chạy thử nghiệm (trong một tháng)",
+      "viDu": "Instead of changing the policy overnight, management could run a one-month trial with a single team."
+    },
+    {
+      "en": "bounce ideas off each other",
+      "vi": "trao đổi, tung hứng ý tưởng với nhau",
+      "viDu": "Sitting near designers makes it effortless to bounce ideas off each other before building a prototype."
+    },
+    {
+      "en": "have a say in",
+      "vi": "có tiếng nói, quyền góp ý trong việc gì",
+      "viDu": "Employees tend to stay more motivated when they have a genuine say in how their daily workflow is structured."
+    },
+    {
+      "en": "brush something aside",
+      "vi": "gạt phắt đi, phớt lờ (một góp ý/lo ngại)",
+      "viDu": "Junior staff stop speaking up if their suggestions are repeatedly brushed aside without explanation."
+    },
+    {
+      "en": "sign off on",
+      "vi": "phê duyệt chính thức",
+      "viDu": "Even small workflow changes can take weeks when three different managers have to sign off on them."
+    },
+    {
+      "en": "the status quo",
+      "vi": "hiện trạng đang có",
+      "viDu": "Many organisations cling to the status quo simply because experimenting carries personal risk for decision-makers."
+    },
+    {
+      "en": "drift back towards a middle ground",
+      "vi": "dần quay về phương án dung hoà ở giữa",
+      "viDu": "After testing fully remote work, several firms drifted back towards a middle ground with two office days a week."
+    },
+    {
+      "en": "override a rule",
+      "vi": "tạm vượt qua / có ngoại lệ ưu tiên hơn một quy tắc",
+      "viDu": "A critical server outage would obviously override the no-meeting rule."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "If there will be an emergency, we can still have a meeting.",
+      "dung": "If there is an emergency, we can still hold a meeting. / If there were an emergency, we could still meet.",
+      "viSao": "Không dùng \"will\" trong mệnh đề điều kiện bắt đầu bằng \"if\" (dù nói về tương lai)."
+    },
+    {
+      "sai": "This policy will do a big improvement for our company.",
+      "dung": "This policy would bring about a major improvement / make a huge difference for our company.",
+      "viSao": "Dịch từng chữ từ \"tạo ra cải thiện\" khiến dùng sai động từ \"do\"; \"improvement\" đi với \"make / bring about / lead to\"."
+    },
+    {
+      "sai": "Many developers have to stay late in office to finish tasks.",
+      "dung": "Many developers have to stay late in the office to finish their tasks.",
+      "viSao": "Danh từ đếm được số ít \"office\" cần mạo từ \"the\" (\"in the office\" / \"at the office\"), trừ cụm cố định như \"at work\"."
+    },
+    {
+      "sai": "We should discuss about this change with our manager.",
+      "dung": "We should discuss this change with our manager.",
+      "viSao": "\"Discuss\" là ngoại động từ, đi thẳng với tân ngữ — không thêm \"about\" như cách dịch \"thảo luận về\"."
+    },
+    {
+      "sai": "Đọc nhầm \"morale\" (tinh thần làm việc) giống \"moral\" (đạo đức) và bỏ âm /s/ cuối trong \"tasks\".",
+      "dung": "\"morale\" /məˈrɑːl/ (nhấn âm 2) ≠ \"moral\" /ˈmɒrəl/ (nhấn âm 1); \"tasks\" /tɑːsks/ bật đủ cụm phụ âm cuối.",
+      "viSao": "Hai từ nhìn gần giống nhau nhưng khác trọng âm và nghĩa; cụm /sks/ cuối từ dễ bị lược thành /tɑːk/."
+    }
+  ]
+}

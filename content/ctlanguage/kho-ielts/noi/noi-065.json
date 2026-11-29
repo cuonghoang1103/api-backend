@@ -1,0 +1,219 @@
+{
+  "id": "noi-065",
+  "nhom": "su-kien",
+  "ten": "A graduation or prize-giving ceremony you attended",
+  "tenVi": "Một buổi lễ tốt nghiệp hoặc lễ trao giải bạn từng tham dự",
+  "moTa": "Part 1: ceremonies · celebrating achievements · Part 2: a graduation or prize-giving ceremony you attended · Part 3: formal ceremonies, public recognition and academic awards",
+  "part1": [
+    {
+      "chuDe": "Ceremonies",
+      "cau": [
+        "Do you enjoy attending formal ceremonies?",
+        "What kinds of ceremonies are most important in your country?",
+        "Do you think people dress as formally for ceremonies nowadays as they used to?"
+      ]
+    },
+    {
+      "chuDe": "Celebrating achievements",
+      "cau": [
+        "How do you usually mark a personal achievement, like finishing a big project?",
+        "Do you prefer celebrating achievements with a large group or just a few close people?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a graduation or prize-giving ceremony that you attended.\n\nYou should say:\n• when and where the ceremony took place\n• who was being honoured\n• what happened during the event\n\nand explain how you felt about attending it.",
+    "goiY": [
+      "Chọn MỘT buổi lễ cụ thể có cảm xúc thật (lễ tốt nghiệp đại học của bản thân/anh chị, hoặc lễ trao giải đồ án sinh viên) để dễ kể chi tiết khung cảnh thay vì kể chung chung nhiều buổi lễ.",
+      "Đi theo khung 4 nhịp khớp đúng thứ tự thẻ: MỐC THỜI GIAN & ĐỊA ĐIỂM → AI ĐƯỢC VINH DANH → DIỄN BIẾN CHÍNH (2–3 cảnh đắt giá thay vì liệt kê từng tiết mục) → CẢM XÚC & Ý NGHĨA ĐỌNG LẠI.",
+      "Phối hợp thì động từ linh hoạt: quá khứ đơn cho diễn biến chính của buổi lễ, quá khứ hoàn thành cho sự chuẩn bị trước đó (\"my parents had taken an overnight coach…\"), và quá khứ tiếp diễn cho khung cảnh xung quanh.",
+      "Ưu tiên cụm tự nhiên đúng văn nói như \"mark the end of a chapter\", \"burst into applause\", \"sink in\", \"put things into perspective\" — tránh nhồi cụm sáo rỗng kiểu \"on cloud nine\" hay \"over the moon\".",
+      "Đừng kết bằng \"That's all\"; hãy khép bài bằng một câu phản chiếu giá trị lâu dài của buổi lễ (chẳng hạn nhận ra buổi lễ đó còn quan trọng với bố mẹ mình hơn cả bản thân mình)."
+    ],
+    "cauChot": [
+      "Did you take many photographs at that ceremony?",
+      "Do you still keep in touch with the people who were honoured that day?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Formal ceremonies and public recognition",
+      "cau": [
+        "What kinds of achievements are usually recognised with public ceremonies in your country?",
+        "Why do many families consider formal ceremonies like graduations so important, even when they are expensive?",
+        "To what extent do public awards motivate people to work harder?"
+      ]
+    },
+    {
+      "chuDe": "Awards and tradition in the future",
+      "cau": [
+        "What would happen if schools and universities stopped giving out academic prizes altogether?",
+        "Do you think traditional formal ceremonies will remain as meaningful to younger generations in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a graduation or prize-giving ceremony that you attended.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about my own university graduation ceremony, which took place last July at my campus in Ho Chi Minh City. It was held in main auditorium on a very hot Sunday morning, and the place was completely packed with students and families.\n\nActually, the ceremony was held to honour around three hundred final-year students from the software engineering faculty, including me and most of my close friends. My parents have taken an early bus from our hometown in Central Vietnam just to be there, because I'm the first person in my family to finish a university degree.\n\nSo, when the event started, the dean gave a long speech about how fast the tech industry is changing, and then a couple of top students shared their memories of university life. After that — I mean, after the speeches — they started calling our names one by one. We had to walk across the stage in our heavy blue gowns to shake hands with the dean and receive our degree folders. Whenever a popular student went up, most of student in the back rows made a loud applause and cheered, which made the atmosphere much more relaxed. And then, after the official part ended, everyone rushed outside to take group photos and throw their caps into the air.\n\nTo be honest, before that day I thought graduations were just a formality. However, when I walked off the stage and saw my mum wiping her eyes, I suddenly felt really proud and grateful. It made me realise how much my family had sacrificed for my education, and I think it's a memory I will always keep with me.",
+      "phanTich": [
+        "**FC**: Trả lời đầy đủ cả 4 ý theo đúng thứ tự thẻ và giữ được mạch kể trọn vẹn khoảng 2 phút. Tuy nhiên, đôi chỗ còn lặp từ nối quen thuộc (\"Actually\", \"So\", \"And then\") và có một nhịp tự sửa ngắn (\"After that — I mean, after the speeches —\") cho thấy người nói vẫn cần sắp xếp lại câu khi kể chi tiết.",
+        "**LR**: Vốn từ đủ diễn đạt rõ bối cảnh và cảm xúc (\"completely packed\", \"a formality\", \"sacrificed for my education\"), nhưng vướng một collocation chưa tự nhiên: \"made a loud applause\" (đúng phải là \"broke into loud applause\" hoặc \"gave a big round of applause\").",
+        "**GRA**: Có sử dụng mệnh đề quan hệ không xác định (\"which took place…\"), mệnh đề thời gian (\"Whenever…\") và quá khứ hoàn thành ở đoạn kết (\"had sacrificed\"), nhưng còn 3 lỗi ngữ pháp nhỏ điển hình: thiếu mạo từ \"the\" ở \"in main auditorium\" (đúng: \"in the main auditorium\"), chia sai thì \"My parents have taken\" trong mạch kể quá khứ (đúng: \"had taken\"), và thiếu \"the\" cùng số nhiều ở \"most of student\" (đúng: \"most of the students\").",
+        "**P**: Cần chú ý phát âm rõ âm cuối -ed: \"packed\" /pækt/ và \"rushed\" /rʌʃt/ đọc /t/, còn \"honoured\" /ˈɒnəd/ đọc /d/; giữ đúng trọng âm của \"ceremony\" /ˈserəməni/ (âm đầu), \"auditorium\" /ˌɔːdɪˈtɔːriəm/ (âm ba), \"formality\" /fɔːˈmæləti/ (âm hai); nối âm tự nhiên ở \"walk‿across\", \"shake‿hands\" và nhấn giọng rõ vào \"wiping her eyes\" để truyền tải cảm xúc.",
+        "**Muốn lên band 8.0**: Thay các đoạn liệt kê \"and then… after that…\" bằng dấu mốc cảnh cụ thể, sửa 3 lỗi mạo từ/thì/số nhiều, thay \"made a loud applause\" bằng cụm tự nhiên hơn và khai thác sâu hơn cảm xúc đối lập giữa suy nghĩ trước và trong buổi lễ."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a graduation or prize-giving ceremony that you attended.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about my own university graduation ceremony, which was held last July in the main auditorium at my university in Ho Chi Minh City. It was one of those stifling summer mornings outside, so stepping into the freezing air-conditioned hall felt like entering a different world.\n\nThe ceremony was honouring roughly three hundred software engineering graduates, including me and the small group of classmates I'd spent four years debugging assignments with. What made it especially meaningful was that my parents had taken an overnight coach from Central Vietnam to attend, since I was the first in our family to complete a degree.\n\nThings began fairly formally, with the faculty dean giving a short, surprisingly funny address about how quickly our technical skills would go out of date. Once the roll call started, we filed up onto the stage one by one in heavy navy gowns for a brief handshake and a photo. Every time someone from our project team went up, the back rows burst into applause and whistled, which broke the stiffness straight away. Afterwards, everyone spilled out into the courtyard to throw caps and take endless family photos.\n\nHad you asked me the week before, I'd probably have dismissed the whole thing as an expensive formality. Yet what struck me most wasn't actually holding the diploma — it was glancing down from the stage and spotting my dad clutching his phone with both hands so he wouldn't miss the shot. It didn't quite sink in until that moment how much the day meant to them. Looking back, the ceremony really put four stressful years into perspective and gave all of us a proper sense of closure.",
+      "phanTich": [
+        "**FC**: Mạch kể giàu hình ảnh và có độ chuyển cảnh mượt mà không cần từ nối máy móc (\"Things began fairly formally…\", \"Once the roll call started…\", \"Afterwards…\", \"Had you asked me…\"). Cả 4 ý thẻ được triển khai cân đối, đặc biệt ý cuối có bước ngoặt tâm lý rõ rệt từ coi nhẹ đến xúc động, khép bài tự nhiên bằng nhận xét khái quát.",
+        "**LR**: Chọn từ chính xác và giàu cảm quan mà không phô trương: \"stifling summer mornings\", \"debugging assignments\", \"go out of date\", \"filed up onto the stage\", \"broke the stiffness\", \"spilled out into the courtyard\", \"clutching his phone\", \"a proper sense of closure\". Hai cụm thành ngữ tự nhiên \"didn't quite sink in\" và \"put … into perspective\" được đặt đúng cao trào.",
+        "**GRA**: Cấu trúc đa dạng và gần như không lỗi: quá khứ hoàn thành đặt nền (\"I'd spent…\", \"had taken an overnight coach\"), câu chẻ kết hợp đối chiếu (\"What struck me most wasn't actually holding the diploma — it was glancing down…\"), cụm phân từ (\"clutching his phone\"), và đảo ngữ câu điều kiện hỗn hợp/loại 3 rất tự nhiên (\"Had you asked me the week before, I'd probably have dismissed…\").",
+        "**P**: Nhấn tương phản rõ ở \"STIFling summer mornings… FREEZing air-conditioned hall\" và \"wasn't actually holding the diPLOma — it was GLANcing down…\"; chú ý trọng âm \"ceremony\" /ˈserəməni/ (âm đầu), \"graduates\" /ˈɡrædʒuəts/ (âm đầu, đuôi /-əts/ khi là danh từ), \"diploma\" /dɪˈpləʊmə/ (âm hai), \"closure\" /ˈkləʊʒə/ (âm đầu); nối âm \"spilled‿out‿into\", \"sink‿in\" và hạ nhịp chậm lại ở câu cuối để tạo độ lắng."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer celebrating achievements with a large group or just a few close people?",
+      "band": "Band 8.0",
+      "s": "Definitely a few close people. When there's a huge crowd, you end up spending half the evening making small talk and posing for photos, so you barely get a chance to actually unwind. With two or three good friends, though, you can just grab a proper meal, laugh about the stressful parts that led up to it, and enjoy the moment without feeling on display.",
+      "phanTich": [
+        "**FC**: Trả lời thẳng trọng tâm ngay ba từ đầu (\"Definitely a few close people\"), lập tức giải thích bằng phép đối chiếu hai hoàn cảnh (đám đông ↔ nhóm nhỏ) nên ý rất tròn và chặt trong khoảng 25–30 giây.",
+        "**LR**: Dùng cụm văn nói tự nhiên và đúng ngữ cảnh: \"making small talk\", \"posing for photos\", \"actually unwind\", \"grab a proper meal\", \"led up to it\", \"feeling on display\" (cảm giác như đang bị trưng bày/chú ý quá mức).",
+        "**GRA**: Phối hợp mượt cấu trúc \"end up + V-ing\", mệnh đề chỉ kết quả \"so you barely get a chance to…\", từ nối nhượng bộ văn nói đặt giữa câu \"though\", chuỗi động từ song song \"grab…, laugh…, and enjoy…\" kèm cụm giới từ \"without + V-ing\".",
+        "**P**: Nhấn rõ \"DEFinitely\" /ˈdefɪnətli/ (âm đầu, thường đọc 3 âm tiết trong văn nói tự nhiên) và tương phản \"a HUGE crowd\" ↔ \"TWO or THREE good friends\"; chú ý âm cuối /d/ ở \"crowd\" /kraʊd/ và /t/ ở \"moment\" /ˈməʊmənt/; nối âm \"end‿up\", \"grab‿a\", \"led‿up‿to\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent do public awards motivate people to work harder?",
+      "band": "Band 8.0",
+      "s": "I'd say they help up to a point, particularly in the short term, because people naturally like having their effort acknowledged in front of their peers. If you know a scholarship or an employee-of-the-year title is on the table, it can give you that extra push to finish something to a higher standard. Having said that, I think their effect is fairly limited once the initial excitement wears off. In fact, if an organisation relies too heavily on public prizes, it can easily backfire: only a handful of top performers feel they have a realistic shot at winning, while everyone else quietly disengages. So awards work best as a bonus rather than the main engine of motivation.",
+      "phanTich": [
+        "**FC**: Với câu hỏi mức độ \"To what extent…?\", câu đầu định vị rõ ngay giới hạn (\"up to a point, particularly in the short term\"), phân tích mặt tích cực rồi chuyển mạch phản biện bằng \"Having said that\" để chỉ ra hệ quả ngược, khép lại bằng một nguyên tắc tổng kết rất gãy gọn.",
+        "**LR**: Dùng từ học thuật nhưng vẫn mang chất nói tự nhiên: \"acknowledged in front of their peers\", \"on the table\", \"extra push\", \"wears off\", \"backfire\", \"a handful of top performers\", \"a realistic shot at winning\", \"quietly disengages\", \"the main engine of motivation\".",
+        "**GRA**: Câu phức đa tầng: bị động \"having their effort acknowledged\", câu điều kiện loại 1 kết hợp mệnh đề danh ngữ \"If you know…\", cụm chuyển ý phân từ hoàn thành \"Having said that\", câu ghép hai vế tương phản dùng \"while\", và cấu trúc so sánh định nghĩa \"as a bonus rather than…\".",
+        "**P**: Ngắt hơi rõ quanh dấu hai chấm trước lời giải thích \"it can easily BACKfire: / only a HANDful…\"; trọng âm \"acknowledged\" /əkˈnɒlɪdʒd/ (âm hai), \"scholarship\" /ˈskɒləʃɪp/ (âm đầu), \"organisation\" /ˌɔːɡənaɪˈzeɪʃn/ (âm bốn), \"disengages\" /ˌdɪsɪnˈɡeɪdʒɪz/ (âm ba); nhấn tương phản \"a BOnus rather than the MAIN engine\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if schools and universities stopped giving out academic prizes altogether?",
+      "band": "Band 8.0",
+      "s": "Honestly, I doubt the sky would fall in, though you'd definitely see a mix of positive and negative shifts. On the upside, removing prizes might take some of the unhealthy pressure off students who treat grades like a zero-sum competition, and it could encourage more genuine collaboration instead of people hoarding notes before exams. On the other hand, you'd lose a simple way of signalling standout effort, especially for students from less advantaged backgrounds whose achievements might otherwise go unnoticed when they apply for jobs or further study. So I suspect the gap wouldn't stay empty for long — universities would simply invent other labels, like honours lists or special commendations, to serve the same purpose.",
+      "phanTich": [
+        "**FC**: Với câu hỏi giả định \"What would happen if…?\", câu mở đầu dùng cách nói tự nhiên có thái độ riêng (\"I doubt the sky would fall in\"), cân bằng hai chiều tác động rõ rệt (\"On the upside… On the other hand…\"), rồi đẩy lập luận thêm một bước sâu sắc hơn bằng dự đoán hệ thống sẽ tự tạo nhãn thay thế.",
+        "**LR**: Từ vựng chính xác, sắc nét đúng chủ đề giáo dục: \"a zero-sum competition\", \"genuine collaboration\", \"hoarding notes\", \"signalling standout effort\", \"less advantaged backgrounds\", \"go unnoticed\", \"honours lists\", \"special commendations\". Dùng một thành ngữ nhẹ \"the sky would fall in\" rất đúng chất phản hồi giả định.",
+        "**GRA**: Kiểm soát tốt chuỗi câu điều kiện loại 2 xuyên suốt (\"would\", \"might\", \"could\", \"wouldn't\"), mệnh đề quan hệ sở hữu nâng cao (\"whose achievements might otherwise go unnoticed\"), mệnh đề danh động từ làm chủ ngữ (\"removing prizes might…\"), và cụm chêm giải thích giữa hai dấu phẩy.",
+        "**P**: Nhấn rõ đối lập \"On the UPside\" và \"On the OTHer hand\"; trọng âm \"collaboration\" /kəˌlæbəˈreɪʃn/ (âm bốn), \"advantaged\" /ədˈvɑːntɪdʒd/ (âm hai), \"unnoticed\" /ʌnˈnəʊtɪst/ (âm hai), \"commendations\" /ˌkɒmenˈdeɪʃnz/ (âm ba); nối âm \"take‿some‿of\", \"standout‿effort\" và hạ giọng dứt khoát ở vế dự đoán cuối."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 nối ý hơi tuần tự bằng các từ nối lặp lại (\"Actually\", \"So\", \"and then\", \"And then\") và có một chỗ ngập ngừng tự chỉnh mạch (\"After that — I mean, after the speeches —\"), khiến đoạn giữa nghe hơi giống liệt kê lịch trình.",
+      "band8": "Bài 8 chuyển cảnh tự nhiên bằng mốc diễn biến (\"Things began fairly formally…\", \"Once the roll call started…\", \"Afterwards…\") và tạo cao trào cảm xúc có điểm ngoặt ở đoạn cuối (\"Had you asked me… Yet what struck me most…\"), không cần từ nối thừa."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 dùng từ rõ ý nhưng còn phổ thông (\"very hot\", \"really proud\") và mắc lỗi ghép từ không tự nhiên \"made a loud applause\" thay vì cụm chuẩn tiếng Anh.",
+      "band8": "Bài 8 chọn từ giàu sắc thái và chuẩn collocation (\"stifling summer mornings\", \"filed up onto the stage\", \"burst into applause\", \"broke the stiffness\", \"a proper sense of closure\"), kết hợp khéo hai cụm thành ngữ \"didn't quite sink in\" và \"put … into perspective\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có câu ghép và mệnh đề quan hệ nhưng vẫn dính 3 lỗi nhỏ người Việt hay gặp: thiếu mạo từ (\"in main auditorium\"), lệch thì quá khứ hoàn thành (\"My parents have taken\"), và sai cấu trúc \"most of student\".",
+      "band8": "Bài 8 kiểm soát chắc thì quá khứ hoàn thành (\"had taken an overnight coach\"), kết hợp tự nhiên câu chẻ nhấn mạnh (\"what struck me most wasn't… it was…\"), cụm phân từ (\"clutching his phone\") và đảo ngữ điều kiện (\"Had you asked me… I'd probably have dismissed…\") không lỗi."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhịp kể đều, ít cặp tương phản nên khó tạo điểm nhấn ngữ điệu; người học dễ nuốt âm cuối /t/ /d/ ở chuỗi động từ quá khứ như \"packed\", \"rushed\", \"walked\" và đọc sai trọng âm \"auditorium\".",
+      "band8": "Bài 8 có sẵn các cặp đối lập rõ để lên xuống giọng tự nhiên (\"STIFling… FREEZing\", \"holding the diPLOma… GLANcing down\") và một câu chốt lắng nhịp (\"It didn't quite sink in until that moment…\"), giúp thể hiện thái độ người nói rõ nét."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "mark the end of a chapter",
+      "vi": "đánh dấu khép lại một chặng đường",
+      "viDu": "For most graduates, walking across the stage marks the end of an exhausting but memorable chapter."
+    },
+    {
+      "en": "burst into applause",
+      "vi": "vỡ òa trong tiếng vỗ tay",
+      "viDu": "As soon as the winning team's name was announced, the whole auditorium burst into applause."
+    },
+    {
+      "en": "file up onto the stage",
+      "vi": "xếp hàng nối đuôi nhau bước lên sân khấu",
+      "viDu": "The prize winners filed up onto the stage one by one to collect their certificates."
+    },
+    {
+      "en": "break the stiffness",
+      "vi": "phá tan không khí gượng gạo, trang nghiêm quá mức",
+      "viDu": "The dean opened with a self-deprecating joke, which immediately broke the stiffness in the room."
+    },
+    {
+      "en": "not quite sink in",
+      "vi": "chưa kịp thấm / chưa hoàn toàn tin là thật",
+      "viDu": "Even after I held the trophy in my hands, it didn't quite sink in that our team had won."
+    },
+    {
+      "en": "put something into perspective",
+      "vi": "đặt điều gì vào đúng góc nhìn/tầm quan trọng của nó",
+      "viDu": "Seeing how proud my parents looked really put all those sleepless exam nights into perspective."
+    },
+    {
+      "en": "a sense of closure",
+      "vi": "cảm giác khép lại trọn vẹn",
+      "viDu": "Attending the graduation ceremony gave us a proper sense of closure before everyone moved to different cities."
+    },
+    {
+      "en": "dismiss something as a formality",
+      "vi": "gạt đi, coi điều gì chỉ là thủ tục hình thức",
+      "viDu": "A lot of students dismiss graduation ceremonies as a formality until the actual day arrives."
+    },
+    {
+      "en": "have one's effort acknowledged",
+      "vi": "được ghi nhận nỗ lực của mình",
+      "viDu": "Most people feel genuinely encouraged when they have their quiet, behind-the-scenes effort acknowledged."
+    },
+    {
+      "en": "a zero-sum competition",
+      "vi": "cuộc cạnh tranh có người thắng ắt có kẻ thua",
+      "viDu": "When schools obsess over rankings, learning can turn into a stressful zero-sum competition."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Everyone made a loud applause when he went on stage.",
+      "dung": "Everyone broke into loud applause / gave him a big round of applause when he went on stage.",
+      "viSao": "Tiếng Việt nói \"tạo ra tiếng vỗ tay lớn\" nên nhiều bạn ghép \"make applause\"; \"applause\" là danh từ không đếm được và không đi với \"make\"."
+    },
+    {
+      "sai": "Most of student wore traditional dress for the ceremony.",
+      "dung": "Most of the students / Most students wore traditional dress for the ceremony.",
+      "viSao": "Sau \"most of\" bắt buộc có từ hạn định (\"the\", \"my\"…) và danh từ đếm được phải chia số nhiều; nếu bỏ \"of\" thì dùng thẳng \"most students\"."
+    },
+    {
+      "sai": "I graduated university in 2025.",
+      "dung": "I graduated from university in 2025.",
+      "viSao": "Người Việt hay dịch thẳng \"tốt nghiệp đại học\" bỏ giới từ; trong tiếng Anh chuẩn (đặc biệt Anh–Anh), \"graduate\" cần \"from\" trước tên trường hoặc bậc học."
+    },
+    {
+      "sai": "My parents have travelled five hours to attend my graduation last July.",
+      "dung": "My parents had travelled five hours to attend my graduation last July.",
+      "viSao": "Khi toàn bộ câu chuyện đã ở mốc quá khứ (\"last July\"), hành động xảy ra trước đó phải lùi về quá khứ hoàn thành (\"had travelled\"), không dùng hiện tại hoàn thành."
+    },
+    {
+      "sai": "Phát âm \"ceremony\" nhấn âm hai (/səˈreməni/) và đọc danh từ \"graduate\" là /ˈɡrædʒueɪt/.",
+      "dung": "\"ceremony\" nhấn âm đầu /ˈserəməni/; danh từ \"graduate\" đọc đuôi /-ət/ (/ˈɡrædʒuət/), chỉ động từ mới đọc /-eɪt/.",
+      "viSao": "Đây là hai lỗi trọng âm và phân biệt từ loại rất phổ biến khiến điểm Pronunciation bị kẹt ở band 6.5–7.0 khi nói chủ đề lễ tốt nghiệp."
+    }
+  ]
+}

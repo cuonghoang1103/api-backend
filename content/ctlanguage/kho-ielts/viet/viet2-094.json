@@ -1,0 +1,141 @@
+{
+  "id": "viet2-094",
+  "task": 2,
+  "dang": "problem-solution",
+  "chuDe": "society",
+  "ten": "Loneliness in densely populated cities",
+  "de": "Despite living surrounded by thousands of neighbours in densely populated cities, a growing number of people report feeling deeply lonely.\n\nWhat are the main causes of this problem, and what measures can be taken to address it?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Mặc dù sống giữa hàng nghìn người hàng xóm tại các thành phố đông đúc, ngày càng có nhiều người cho biết họ cảm thấy vô cùng cô đơn. Những nguyên nhân chính của vấn đề này là gì, và có thể áp dụng những biện pháp nào để giải quyết?",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Nêu nghịch lý giữa mật độ dân cư cao và sự cô đơn nơi đô thị. Tóm lược định hướng bài viết: nguyên nhân đến từ lối sống bận rộn, di chuyển chỗ ở thường xuyên và thiếu không gian gặp gỡ đời thường; giải pháp đòi hỏi kết hợp quy hoạch đô thị với cải thiện văn hoá làm việc."
+    },
+    {
+      "phan": "Body 1 (Nguyên nhân)",
+      "y": "Phân tích hai nhóm nguyên nhân gắn chặt nhau: (1) sự thiếu ổn định trong công việc và nhà ở (chuyển chỗ ở liên tục, làm thêm giờ, kẹt xe kéo dài khiến người dân không còn thời gian lẫn năng lượng nuôi dưỡng tình bạn); (2) thiết kế đô thị khép kín cộng với dịch vụ giao tận nhà khiến các va chạm giao tiếp nhỏ hằng ngày ở chợ hay quán xá biến mất."
+    },
+    {
+      "phan": "Body 2 (Giải pháp + đánh giá)",
+      "y": "Đề xuất hai hướng giải pháp khớp đúng nguyên nhân: (1) chính quyền và quy hoạch ưu tiên đường đi bộ, công viên nhỏ, thư viện, trung tâm cộng đồng tổ chức câu lạc bộ miễn phí và khu chung cư có không gian sinh hoạt chung; (2) doanh nghiệp hạn chế tăng ca kéo dài và hỗ trợ giờ làm linh hoạt. Đánh giá ngắn: cải thiện giờ làm và sinh hoạt cộng đồng cho hiệu quả nhanh hơn, còn quy hoạch đô thị giúp duy trì gắn kết lâu dài."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Tóm tắt nguyên nhân cốt lõi và khẳng định chỉ khi kết hợp giờ giấc làm việc lành mạnh với không gian công cộng thân thiện thì các đô thị đông đúc mới thực sự trở thành cộng đồng gắn kết."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "densely populated cities",
+      "vi": "các thành phố đông dân cư"
+    },
+    {
+      "en": "physical proximity",
+      "vi": "sự gần gũi về khoảng cách vật lý"
+    },
+    {
+      "en": "transient lifestyles",
+      "vi": "lối sống nay đây mai đó, thiếu cố định"
+    },
+    {
+      "en": "casual encounters",
+      "vi": "những cuộc gặp gỡ tình cờ đời thường"
+    },
+    {
+      "en": "a sense of belonging",
+      "vi": "cảm giác thuộc về một cộng đồng"
+    },
+    {
+      "en": "walkable streets",
+      "vi": "những con phố thuận tiện cho người đi bộ"
+    },
+    {
+      "en": "communal lounges",
+      "vi": "phòng sinh hoạt chung (trong khu căn hộ)"
+    },
+    {
+      "en": "curb chronic overtime",
+      "vi": "hạn chế tình trạng làm thêm giờ triền miên"
+    },
+    {
+      "en": "alleviate loneliness",
+      "vi": "làm dịu bớt / giảm thiểu sự cô đơn"
+    },
+    {
+      "en": "sustain community ties",
+      "vi": "duy trì sự gắn kết cộng đồng"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Even though large cities bring millions of residents close together, many urban dwellers experience a strong sense of isolation. This essay will examine the main reasons behind urban loneliness and suggest practical steps that can be taken to reduce it.\n\nThere are two major causes of this issue. Firstly, the fast pace of city life leaves people with very little time to build genuine friendships. Many workers have to spend long hours in the office and endure heavy traffic every day, so they feel too tired to socialise in the evening. Secondly, modern urban lifestyles have become increasingly individualistic. People often move to different districts for job opportunities, which make it hard to form lasting ties with neighbours. Moreover, online services such as food delivery and streaming apps allow residents to meet most of their daily needs without leaving their apartment, reducing face-to-face contact.\n\nTo tackle this problem, both local governments and communities need to take action. On the one hand, city authorities should invest more in shared public spaces like parks, libraries and community centres. When these places host free events such as book clubs or exercise classes, residents have natural chances to meet people who live nearby. On the other hand, employers and housing developers can also play a role. Companies could encourage healthier working hours so that staff have energy for social life, while new apartment buildings should include common areas where neighbours can gather and talk.\n\nIn conclusion, loneliness in busy cities mainly results from demanding schedules, frequent relocation and convenient technology that limits human interaction. However, by creating welcoming public spaces and promoting a better work-life balance, cities can gradually solve the loneliness and help residents feel more connected.",
+      "nhanXet": [
+        "**TR** Trả lời cân đối cả hai vế nguyên nhân và giải pháp, ý logic và bám sát đề. Tuy nhiên, câu mở bài kiểu thông báo (\"This essay will examine… and suggest…\") còn khá rập khuôn, và phần giải pháp mới dừng ở mức đề xuất mà chưa đánh giá giải pháp nào tác động nhanh hay bền vững hơn.",
+        "**CC** Phân đoạn hợp lý (một thân bài cho nguyên nhân, một thân bài cho giải pháp), mạch ý dễ theo dõi. Dù vậy, các từ nối chuyển ý hơi khuôn sáo và lặp khuôn (\"Firstly\", \"Secondly\", \"Moreover\", \"On the one hand\", \"On the other hand\", \"In conclusion\"); đặc biệt cặp \"On the one hand / On the other hand\" dùng để liệt kê hai giải pháp bổ trợ nhau là chưa thật hợp sắc thái đối lập.",
+        "**LR** Có nhiều cụm từ tốt đúng chủ đề (\"urban dwellers\", \"a strong sense of isolation\", \"form lasting ties\", \"demanding schedules\"), nhưng còn hai cụm chưa tự nhiên: \"natural chances\" nên sửa thành \"natural opportunities\", và \"solve the loneliness\" nên đổi thành \"alleviate loneliness\" hoặc \"ease urban loneliness\" (\"loneliness\" là cảm xúc/tình trạng, không đi tự nhiên với \"solve\").",
+        "**GRA** Đa số câu rõ ràng và chính xác, nhưng mắc ba lỗi ngữ pháp nhỏ: (1) \"which **make** it hard\" → \"which **makes** it hard\" (đại từ quan hệ \"which\" thay cho cả mệnh đề trước nên động từ chia số ít); (2) \"without leaving their **apartment**\" → \"their **apartments**\" (số nhiều khớp với \"residents\"); (3) \"have energy for **social life**\" → \"**a** social life\" và \"solve **the** loneliness\" (thừa \"the\" trước danh từ trừu tượng nói chung).",
+        "**Muốn lên band 8.0** Thay câu mở bài khuôn mẫu bằng câu nêu trực tiếp góc nhìn nguyên nhân – giải pháp, bỏ cặp \"On the one hand / On the other hand\" khi không có ý tương phản, đồng thời thêm một câu đánh giá ngắn so sánh tốc độ và độ bền của các biện pháp."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Physical proximity does not guarantee human connection. In sprawling high-rise cities, one can share a lift with dozens of people every morning and still pass a week without a meaningful conversation. This paradox stems primarily from transient, overworked lifestyles and the erosion of everyday gathering spaces, and reversing it requires coordinated changes in both urban design and working culture.\n\nA major driver of urban loneliness is the instability built into modern city careers. Residents routinely relocate between districts for work or affordable rent, leaving few settled long enough to turn polite acquaintances into trusted friends. Compounding this mobility is a culture of long hours and exhausting commutes, which drains the social energy needed to maintain relationships. At the same time, the architecture and convenience of contemporary cities quietly discourage casual encounters. When groceries, meals and entertainment arrive at the doorstep via an app, the small daily interactions at local markets or neighbourhood cafés that once anchored a sense of belonging gradually disappear.\n\nAddressing the problem therefore calls for measures that restore ordinary, low-pressure contact. At the municipal level, planners should prioritise walkable streets, pocket parks and public libraries offering free clubs and volunteering schemes, making social life a natural part of neighbourhood routine. Housing regulations can likewise encourage apartment blocks to incorporate shared courtyards or communal lounges instead of sealed-off corridors. Yet physical spaces alone are insufficient if people lack the time to use them; employers also need to curb chronic overtime and support flexible schedules. Of these approaches, workplace reform and local club initiatives can bring quicker relief, while thoughtful urban design is what sustains community ties over the long term.\n\nIn conclusion, city dwellers often feel isolated because mobility, overwork and privatised convenience have stripped away routine human contact. Only by pairing healthier working patterns with neighbourhoods built for gathering can busy cities become genuinely liveable communities.",
+      "nhanXet": [
+        "**TR** Giải quyết thấu đáo cả hai câu hỏi với độ sâu rõ rệt: thay vì liệt kê rời rạc, thân 1 nối mạch giữa tính di động nghề nghiệp, áp lực giờ làm và sự biến mất của giao tiếp tình cờ hằng ngày; thân 2 nêu giải pháp cụ thể theo từng chủ thể (chính quyền quy hoạch, quy chuẩn chung cư, doanh nghiệp) và có câu đánh giá tốc độ – độ bền của giải pháp (\"Of these approaches, workplace reform… while thoughtful urban design…\").",
+        "**CC** Mở bài tự nhiên bằng nhận định ngắn giàu sức gợi rồi dẫn vào luận điểm chính mà không dùng câu thông báo máy móc. Liên kết trong bài tinh tế bằng tham chiếu và cấu trúc nối ý: \"This paradox\", \"Compounding this mobility is…\", \"At the same time\", \"Addressing the problem therefore…\", \"Yet physical spaces alone…\", \"Of these approaches\".",
+        "**LR** Từ vựng phong phú, sắc bén và chuẩn collocation: \"sprawling high-rise cities\", \"transient, overworked lifestyles\", \"erosion of everyday gathering spaces\", \"turn polite acquaintances into trusted friends\", \"anchored a sense of belonging\", \"pocket parks\", \"sealed-off corridors\", \"curb chronic overtime\", \"privatised convenience\".",
+        "**GRA** Kiểm soát xuất sắc nhiều cấu trúc phức tạp: đảo ngữ mở đầu câu (\"Compounding this mobility is a culture of…\", \"Only by pairing… can busy cities become…\"), mệnh đề phân từ chỉ hệ quả (\"leaving few settled…\", \"making social life…\"), câu chẻ (\"is what sustains community ties\"), câu ghép dấu chấm phẩy chặt chẽ. Không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ nguyên nhân và giải pháp nhưng mở bài còn khuôn mẫu (\"This essay will examine…\") và thân 2 mới chỉ liệt kê biện pháp mà chưa đánh giá tính khả thi hay hiệu quả dài hạn.",
+      "band8": "Đặt vấn đề trực tiếp từ nghịch lý đô thị, phân tích sâu mối liên hệ giữa các nguyên nhân và chốt thân 2 bằng câu đánh giá rõ rệt (\"workplace reform… can bring quicker relief, while thoughtful urban design is what sustains community ties\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng nhiều từ nối đầu câu cơ học và dùng cặp \"On the one hand / On the other hand\" cho hai giải pháp bổ trợ nhau chứ không đối lập.",
+      "band8": "Chuyển ý tự nhiên theo logic nội tại bằng \"This paradox\", \"Compounding this mobility is…\", \"Yet physical spaces alone…\", không gượng ép hay lặp mẫu."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng khá rõ nhưng còn cụm thiếu tự nhiên như \"natural chances\" và \"solve the loneliness\".",
+      "band8": "Dùng nhiều cụm từ giàu hình ảnh và chuẩn xác như \"erosion of everyday gathering spaces\", \"anchored a sense of belonging\", \"sealed-off corridors\", \"curb chronic overtime\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn lỗi hoà hợp chủ–vị với mệnh đề quan hệ (\"which make it hard\"), thiếu số nhiều (\"their apartment\") và lỗi mạo từ (\"energy for social life\", \"the loneliness\").",
+      "band8": "Vận dụng linh hoạt hai dạng đảo ngữ (\"Compounding this mobility is…\", \"Only by pairing… can…\"), câu chẻ và cụm phân từ mà không có lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Local governments should solve the loneliness in big cities.",
+      "dung": "Local governments should help alleviate / address loneliness in big cities.",
+      "viSao": "\"loneliness\" là trạng thái cảm xúc không đếm được: không thêm \"the\" khi nói chung, và không ghép với \"solve\" (thường dùng \"alleviate\", \"reduce\", \"ease\" hoặc \"combat\")."
+    },
+    {
+      "sai": "People move to new districts frequently, which make it difficult to know neighbours.",
+      "dung": "People move to new districts frequently, which makes it difficult to get to know neighbours.",
+      "viSao": "Khi \"which\" thay cho toàn bộ mệnh đề đứng trước, động từ theo sau luôn phải chia ở ngôi thứ ba số ít (\"makes\")."
+    },
+    {
+      "sai": "Busy workers do not have time for social life.",
+      "dung": "Busy workers do not have time for a social life.",
+      "viSao": "Dù \"life\" nói chung có thể không đếm được, cụm \"a social life\" (đời sống giao lưu cá nhân) thường đi với mạo từ \"a\" (have a social life)."
+    },
+    {
+      "sai": "People feel lonely because they always use smartphones.",
+      "dung": "Relying on apps for groceries and entertainment reduces the casual daily encounters that used to foster neighbourhood ties.",
+      "viSao": "Đổ lỗi đơn giản cho điện thoại nghe chung chung (mức band 6–7); cần chỉ rõ cơ chế vì sao công nghệ làm giảm tương tác trực tiếp trong đời sống đô thị."
+    },
+    {
+      "sai": "On the one hand, the government should build parks. On the other hand, companies should reduce working hours.",
+      "dung": "City planners should invest in welcoming parks, while employers also need to curb excessive working hours.",
+      "viSao": "\"On the one hand … On the other hand\" chỉ dùng cho hai mặt TƯƠNG PHẢN (lợi – hại, hai quan điểm trái chiều), không dùng để liệt kê hai giải pháp cùng hỗ trợ nhau."
+    }
+  ]
+}

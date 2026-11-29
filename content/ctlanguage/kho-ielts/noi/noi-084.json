@@ -1,0 +1,219 @@
+{
+  "id": "noi-084",
+  "nhom": "trai-nghiem",
+  "ten": "A time when you saw something interesting on social media",
+  "tenVi": "Một lần bạn thấy nội dung thú vị trên mạng xã hội",
+  "moTa": "Part 1: social media · sharing online · Part 2: a time when you saw something interesting on social media · Part 3: viral content, online misinformation and recommendation algorithms",
+  "part1": [
+    {
+      "chuDe": "Social media",
+      "cau": [
+        "Which social media platforms do you use most often?",
+        "When during the day do you usually check social media?",
+        "Do you prefer reading posts or watching short videos online?"
+      ]
+    },
+    {
+      "chuDe": "Sharing online",
+      "cau": [
+        "Do you often post about your own life, or do you mostly just browse?",
+        "Why do you think some people decide to take a break from social media?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you saw something interesting on social media.\n\nYou should say:\n• when you saw it and which platform you were using\n• what the post or video was about\n• how other people reacted to it\n\nand explain why you found it so interesting.",
+    "goiY": [
+      "Tránh chọn một video hài hay tin giải trí thoáng qua vì khó phân tích sâu ở ý cuối; hãy chọn MỘT bài viết hoặc video ngắn khiến bạn học được điều mới hoặc thay đổi góc nhìn (ví dụ: dự án lưu giữ biển hiệu cũ, mẹo khoa học, câu chuyện cộng đồng).",
+      "Bám đúng 4 ý thẻ theo trình tự: BỐI CẢNH LƯỚT MẠNG (lúc nào, nền tảng nào) → NỘI DUNG BÀI ĐĂNG (mô tả cụ thể hình ảnh/câu chuyện) → PHẢN ỨNG CỘNG ĐỒNG (bình luận, chia sẻ ra sao) → LÝ DO CUỐN HÚT BẠN.",
+      "Dùng quá khứ tiếp diễn kết hợp quá khứ đơn cho khoảnh khắc tình cờ bắt gặp (\"I was mindlessly scrolling through… when I stumbled across…\"), và quá khứ hoàn thành cho điều bạn chưa từng để ý trước đó.",
+      "Chọn cụm tự nhiên đúng văn nói mạng xã hội như \"stumble across\", \"gain traction\", \"chime in\", \"give something a second glance\" — không cần cố chen từ vựng công nghệ quá hàn lâm.",
+      "Khép bài bằng tác động thực tế sau khi tắt điện thoại (bạn để ý xung quanh khác đi thế nào, hoặc đã lưu/chia sẻ nó cho ai), thay vì chỉ nói \"it was very interesting and educational\"."
+    ],
+    "cauChot": [
+      "Did you share that post with anyone else?",
+      "Do you still follow the person or page that created it?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Online content and public attention",
+      "cau": [
+        "What kinds of posts or videos tend to go viral among young people in your country?",
+        "Why do people often share things on social media without checking whether they are accurate?",
+        "To what extent has social media improved people's access to educational content?"
+      ]
+    },
+    {
+      "chuDe": "Algorithms and the future of information",
+      "cau": [
+        "What would happen if social media platforms removed recommendation algorithms and only showed posts in chronological order?",
+        "Do you think social media will eventually replace traditional news outlets for most people?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you saw something interesting on social media.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about an interesting post that I came across on Facebook a few months ago. Actually, it was on a rainy Tuesday night after I finished debugging a stubborn piece of code for work, and I was lying on my bed scrolling my phone — I mean, scrolling through my news feed just to relax.\n\nThe post was shared in a Vietnamese design group, and it was about a small group of designer who spent their weekends photographing old hand-painted shop signs in narrow alleyways around Ho Chi Minh City. Many of those old shops were being renovated or torn down, so the team took clear photos of the lettering, sorry, the painted letters, and turned them into free digital fonts that anyone could download. They posted side-by-side pictures showing a faded noodle-shop sign from the 1980s next to the clean computer font they created from it.\n\nAnd then I scrolled down to the comment section, and the post had already attracted a huge amount of comments and shares. Older users were commenting to guess which street each sign came from, and younger people were tagging their friends or offering to take photos of old signs in their own hometowns. Some people even asked how they could donate to support the project.\n\nThe main reason I found it so interesting is that I have never noticed those signs before, even though I walk past them every single day. Also, as someone who works in IT, I really liked how they used modern software to do a very creative job for preserving local culture. It reminded me that social media isn't only a waste of time.",
+      "phanTich": [
+        "**FC**: Kể mạch lạc, đủ cả 4 ý theo đúng thứ tự thẻ và độ dài chuẩn 2 phút. Tuy nhiên, có vài chỗ lặp từ nối quen tay (\"Actually\", \"And then\", \"Also\") cùng hai nhịp tự sửa nhỏ (\"scrolling my phone — I mean, scrolling through…\", \"the lettering, sorry, the painted letters\") đặc trưng của mức Band 7.",
+        "**LR**: Từ vựng đủ linh hoạt để miêu tả một dự án khá cụ thể (\"stubborn piece of code\", \"side-by-side pictures\", \"faded noodle-shop sign\"), nhưng vướng 2 lỗi collocation: \"a huge amount of comments\" (\"amount\" chỉ đi với danh từ không đếm được, đúng phải là \"a huge number of comments\") và \"do a very creative job for preserving\" (đúng phải là \"do a great job of preserving\").",
+        "**GRA**: Có câu phức hợp lý (\"even though I walk past them…\", \"as someone who works in IT…\"), nhưng mắc 3 lỗi ngữ pháp nhỏ: thiếu số nhiều ở \"a small group of designer\" (đúng: \"designers\"), thiếu giới từ \"through\" ở lần nói đầu \"scrolling my phone\" (đã tự sửa ngay), và lệch thì \"I have never noticed\" khi đang nói về cảm nhận lúc đó trong quá khứ (đúng: \"I had never noticed\").",
+        "**P**: Cần chú ý âm cuối /s/ và /z/ ở \"signs\" /saɪnz/, \"fonts\" /fɒnts/, \"comments\" /ˈkɒments/; trọng âm đúng của \"renovated\" /ˈrenəveɪtɪd/ (âm đầu), \"alleyways\" /ˈæliweɪz/ (âm đầu), \"preserving\" /prɪˈzɜːvɪŋ/ (âm hai); nối âm \"came‿across\", \"torn‿down\" và tách nhịp rõ hơn khi chuyển sang phần giải thích cuối.",
+        "**Muốn lên band 8.0**: Thay cách kể \"And then… Also…\" bằng cấu trúc nối ý tự nhiên hơn, sửa lỗi \"amount of\" + danh từ đếm được và lùi thì quá khứ hoàn thành chuẩn xác, đồng thời nâng đoạn kết bằng một góc nhìn sâu hơn về sự giao thoa giữa công nghệ và di sản đời thường."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you saw something interesting on social media.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about a post I stumbled across on Facebook a few months ago. It was late on a rainy Tuesday evening; I'd just finished debugging a stubborn piece of code for work and was mindlessly scrolling through a Vietnamese design community to switch off.\n\nThe post was a photo carousel by a handful of young graphic designers who spend their weekends documenting old hand-painted shop signs tucked away in older neighbourhoods of Ho Chi Minh City. Because so many of those storefronts are being renovated or knocked down, they photograph the weathered lettering, trace every curve digitally, and release the result as free open-source fonts. Seeing a faded 1970s tailor's sign side by side with a crisp digital typeface was genuinely striking.\n\nWhat surprised me just as much was how fast it gained traction. Within hours, the thread had racked up thousands of shares and comments. Older commenters were chiming in to identify specific alleys they grew up in, while students from Hanoi and Da Nang were offering to photograph disappearing signs in their own cities so the archive could expand.\n\nMuch as I usually treat social media as harmless background noise, that post really hooked me. Partly, it appealed to the software developer in me — I love the idea of borrowing open-source culture to protect everyday visual heritage instead of locking history away in a museum. More than that, it changed how I look at my own daily commute. If I hadn't come across that thread, I'd probably still walk past those tiny family shops without giving them a second glance.",
+      "phanTich": [
+        "**FC**: Diễn biến tự nhiên, trôi chảy từ bối cảnh cá nhân → nội dung dự án → hiệu ứng cộng đồng → hai tầng lý do cuốn hút (góc nhìn dân IT + tác động đến đời sống hằng ngày). Mọi chuyển ý đều mềm mượt (\"What surprised me just as much…\", \"Much as I usually treat…\", \"More than that…\"), không có chỗ ngập ngừng tìm từ.",
+        "**LR**: Vốn từ phong phú, chính xác và đậm màu sắc cá nhân: \"mindlessly scrolling\", \"tucked away\", \"weathered lettering\", \"crisp digital typeface\", \"gained traction\", \"chiming in\", \"everyday visual heritage\", \"background noise\". Hai cụm thành ngữ nói tự nhiên \"racked up\" và \"without giving them a second glance\" dùng rất đắt và vừa liều lượng.",
+        "**GRA**: Kiểm soát tốt loạt cấu trúc nâng cao hầu như không lỗi: quá khứ hoàn thành kết hợp quá khứ tiếp diễn (\"I'd just finished… and was mindlessly scrolling…\"), danh động từ làm chủ ngữ (\"Seeing a faded… was genuinely striking\"), câu chẻ (\"What surprised me just as much was…\"), nhượng bộ trang nhã (\"Much as I usually treat…\"), và câu điều kiện hỗn hợp loại 3–2 ở câu chốt (\"If I hadn't come across…, I'd probably still walk past…\").",
+        "**P**: Nhấn tương phản \"a FADED 1970s tailor's sign\" ↔ \"a CRISP digital typeface\", và \"OLDer commenters\" ↔ \"STUdents from Hanoi and Da Nang\"; trọng âm chuẩn cho \"carousel\" /ˌkærəˈsel/ (âm ba), \"neighbourhoods\" /ˈneɪbəhʊdz/ (âm đầu), \"archive\" /ˈɑːkaɪv/ (âm đầu, ch = /k/), \"heritage\" /ˈherɪtɪdʒ/ (âm đầu); nối âm \"stumbled‿across\", \"racked‿up\", \"chiming‿in\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you often post about your own life, or do you mostly just browse?",
+      "band": "Band 8.0",
+      "s": "I'm very much a lurker, to be honest. I probably only upload something once every couple of months — usually a trip photo or a major milestone — because I'm not keen on sharing every tiny detail of my day. Most of the time, I just browse to keep up with friends, follow tech news, or save recipes I'll probably never actually cook.",
+      "phanTich": [
+        "**FC**: Trả lời trực tiếp với sắc thái tự giễu nhẹ nhàng, đưa ra tần suất cụ thể kèm lý do, rồi liệt kê mục đích sử dụng thật hằng ngày và kết bằng một câu hóm hỉnh tự nhiên (\"save recipes I'll probably never actually cook\").",
+        "**LR**: Chọn đúng từ vựng văn nói về mạng xã hội: \"a lurker\" (người chỉ xem ít đăng), \"a major milestone\", \"not keen on\", \"keep up with friends\". Tự nhiên như giao tiếp thật, không gượng gạo.",
+        "**GRA**: Phối hợp mượt dấu gạch ngang chêm giải thích (\"— usually a trip photo or a major milestone —\"), cụm \"keen on + V-ing\", cấu trúc mục đích song song (\"to keep up…, follow…, or save…\") và mệnh đề quan hệ rút gọn (\"recipes I'll probably never actually cook\").",
+        "**P**: Nhấn nhẹ ở \"LURker\" /ˈlɜːkə/ (không đọc âm /r/ theo Anh–Anh) và \"NEVer actually cook\" để bật chất hài nhẹ; chú ý trọng âm \"milestone\" /ˈmaɪlstəʊn/ (âm đầu), \"recipes\" /ˈresəpiz/ (3 âm tiết, KHÔNG đọc thành /rɪˈsaɪps/); nối âm \"keep‿up‿with\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do people often share things on social media without checking whether they are accurate?",
+      "band": "Band 8.0",
+      "s": "I think a lot of it comes down to emotion and speed. Social media is built around quick reactions, so when a headline makes you angry, shocked, or even just amused, hitting share feels almost automatic before your critical thinking has had a chance to catch up. There's also a strong social element to it. People often forward a post not because they've verified the facts, but because it fits what they already believe or makes them look well-informed in front of their circle. On top of that, fact-checking takes genuine effort — you have to open another tab, look for a reliable source, and read past the headline — and most of us simply aren't willing to do that when we're scrolling on the bus.",
+      "phanTich": [
+        "**FC**: Phân tích câu hỏi nguyên nhân theo ba tầng mạch lạc (cảm xúc & tốc độ nền tảng → động cơ xã hội/định kiến xác nhận → sự tốn công của việc kiểm chứng), mỗi tầng đều có cơ chế rõ và ví dụ đời thực (\"scrolling on the bus\") giúp lập luận thuyết phục mà không mang giọng bài luận.",
+        "**LR**: Diễn đạt gãy gọn và chuẩn xác: \"comes down to\", \"hitting share\", \"catch up\", \"verified the facts\", \"well-informed\", \"in front of their circle\", \"fact-checking\", \"read past the headline\".",
+        "**GRA**: Mệnh đề đối chiếu \"not because… but because…\", thì hiện tại hoàn thành kết hợp động từ khuyết thiếu hàm ý thời gian (\"before your critical thinking has had a chance to catch up\"), mệnh đề chêm giải thích giữa hai dấu gạch ngang liệt kê 3 động từ song song, và rút gọn đại từ chỉ định tự nhiên (\"aren't willing to do that\").",
+        "**P**: Nhấn cặp tương phản \"NOT because they've verified the FACTS, / but because it FITS what they already beLIEVE\"; chú ý trọng âm \"accurate\" /ˈækjərət/ (âm đầu), \"automatic\" /ˌɔːtəˈmætɪk/ (âm ba), \"verified\" /ˈverɪfaɪd/ (âm đầu), \"reliable\" /rɪˈlaɪəbl/ (âm hai); giữ nhịp vừa phải ở đoạn liệt kê giữa hai dấu gạch ngang."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if social media platforms removed recommendation algorithms and only showed posts in chronological order?",
+      "band": "Band 8.0",
+      "s": "In the short run, I suspect most people would actually spend far less time on these apps, because without an algorithm constantly feeding you tailored clips, the feed would quickly run out of fresh things to look at. That could be quite healthy in terms of cutting down mindless scrolling and reducing how fast outrage spreads. However, it wouldn't be entirely positive. Smaller creators and niche communities — like independent artists or educators — rely heavily on algorithmic discovery to reach an audience beyond their existing followers. If everything went purely chronological, the loudest accounts that post twenty times a day would drown everyone else out, while thoughtful creators who publish once a week would almost vanish from view.",
+      "phanTich": [
+        "**FC**: Trả lời câu hỏi giả định theo cấu trúc hai mặt cân bằng và có chiều sâu: dự đoán ngay hệ quả ngắn hạn tích cực (giảm thời gian lướt vô thức, giảm lan truyền phẫn nộ) rồi lật lại mặt trái ít người nghĩ tới (tài khoản đăng dày đặc lấn át người sáng tạo nhỏ và nội dung chất lượng).",
+        "**LR**: Dùng thuật ngữ vừa tầm, tự nhiên: \"tailored clips\", \"mindless scrolling\", \"outrage spreads\", \"niche communities\", \"algorithmic discovery\", \"existing followers\", \"drown everyone else out\", \"vanish from view\".",
+        "**GRA**: Duy trì nhất quán hệ thống giả định loại 2 (\"would spend\", \"would quickly run out\", \"could be\", \"wouldn't be\", \"If everything went…, … would drown…\"), cấu trúc \"without + N + V-ing\" (\"without an algorithm constantly feeding you…\"), và hai mệnh đề đối lập cân xứng dùng \"while\".",
+        "**P**: Nhấn đối lập \"post TWENty times a day\" ↔ \"publish ONCE a week\"; chú ý trọng âm \"algorithm\" /ˈælɡərɪðəm/ (âm đầu) so với \"algorithmic\" /ˌælɡəˈrɪðmɪk/ (âm ba), \"chronological\" /ˌkrɒnəˈlɒdʒɪkl/ (âm ba), \"niche\" /niːʃ/ (đọc như \"neesh\", không đọc /nɪtʃ/ theo kiểu Anh–Anh chuẩn); nối âm \"run‿out‿of\", \"drown‿everyone\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 có mạch rõ nhưng thỉnh thoảng phụ thuộc từ nối đơn giản (\"Actually\", \"And then\", \"Also\") và có hai lần khựng để chỉnh lại cách diễn đạt (\"scrolling my phone — I mean…\", \"the lettering, sorry, the painted letters\").",
+      "band8": "Bài 8 chuyển ý mượt mà hoàn toàn bằng cấu trúc nội dung (\"What surprised me just as much…\", \"Much as I usually treat…\", \"More than that…\"), kể chuyện liền mạch và khép lại bằng một suy ngẫm rõ ràng về thói quen hằng ngày."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 diễn đạt hiểu được nhưng còn dùng cụm chưa chuẩn collocation (\"a huge amount of comments\", \"do a very creative job for preserving\") và từ miêu tả còn khá chung (\"clean computer font\", \"a waste of time\").",
+      "band8": "Bài 8 sử dụng từ vựng chính xác, giàu sắc thái (\"stumbled across\", \"weathered lettering\", \"crisp digital typeface\", \"gained traction\", \"chiming in\", \"everyday visual heritage\") và hai thành ngữ vừa vặn (\"racked up\", \"without giving them a second glance\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 vướng 3 lỗi ngữ pháp nhỏ điển hình: thiếu số nhiều ở \"a small group of designer\", dùng sai thì hiện tại hoàn thành \"I have never noticed\" trong ngữ cảnh quá khứ, và bỏ sót giới từ \"through\" khi nói lần đầu.",
+      "band8": "Bài 8 kết hợp linh hoạt nhiều cấu trúc phức gần như không lỗi: quá khứ hoàn thành + tiếp diễn (\"I'd just finished… and was mindlessly scrolling\"), nhượng bộ (\"Much as I usually treat…\"), câu chẻ (\"What surprised me…\") và điều kiện hỗn hợp (\"If I hadn't come across…, I'd probably still walk past…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ rơi vào giọng kể ngang vì ít cấu trúc đối chiếu; các từ số nhiều kết thúc bằng /s/ /z/ như \"signs\", \"fonts\", \"comments\" và nhịp tự sửa dễ làm gián đoạn độ trôi chảy âm điệu.",
+      "band8": "Bài 8 tạo nhiều điểm nhấn ngữ điệu tự nhiên qua các cặp đối lập (\"FADED… CRISP\", \"OLDer commenters… STUdents\") và cụm nhấn cảm xúc (\"really HOOKED me\"), giúp người nghe nắm rõ thái độ hứng thú của thí sinh."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "stumble across something",
+      "vi": "tình cờ bắt gặp điều gì",
+      "viDu": "I wasn't even looking for design content when I stumbled across that post late at night."
+    },
+    {
+      "en": "mindlessly scroll through",
+      "vi": "lướt (mạng xã hội) một cách vô thức",
+      "viDu": "Many people end up mindlessly scrolling through short videos for an hour before going to sleep."
+    },
+    {
+      "en": "gain traction",
+      "vi": "nhanh chóng thu hút sự chú ý, bắt đầu lan tỏa mạnh",
+      "viDu": "Within a couple of hours, the thread gained traction and spread far beyond its original group."
+    },
+    {
+      "en": "chime in",
+      "vi": "góp lời, tham gia vào cuộc trò chuyện/bình luận",
+      "viDu": "Several older residents chimed in to explain the history behind each neighbourhood shop."
+    },
+    {
+      "en": "without giving something a second glance",
+      "vi": "không buồn ngoái nhìn lại lần hai",
+      "viDu": "Before seeing that project, I used to walk past those weathered signs without giving them a second glance."
+    },
+    {
+      "en": "read past the headline",
+      "vi": "đọc kỹ nội dung bài chứ không chỉ lướt tiêu đề",
+      "viDu": "A lot of online arguments happen because people react emotionally without ever reading past the headline."
+    },
+    {
+      "en": "verify the facts",
+      "vi": "kiểm chứng thông tin/sự thật",
+      "viDu": "Even sensible people sometimes forward dramatic posts before taking a minute to verify the facts."
+    },
+    {
+      "en": "tailored content / clips",
+      "vi": "nội dung được cá nhân hóa theo sở thích từng người",
+      "viDu": "Recommendation engines keep users hooked by constantly serving up tailored clips."
+    },
+    {
+      "en": "drown someone out",
+      "vi": "lấn át, khiến tiếng nói của ai bị chìm nghỉm",
+      "viDu": "In a purely chronological feed, high-volume accounts could easily drown smaller creators out."
+    },
+    {
+      "en": "a lurker",
+      "vi": "người chủ yếu xem tàu ngầm trên mạng xã hội, hiếm khi đăng bài",
+      "viDu": "I've had social media accounts for years, though I've always been more of a lurker than an active poster."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The post got a huge amount of comments and likes.",
+      "dung": "The post got a huge number of comments and likes.",
+      "viSao": "\"Amount of\" chỉ đi với danh từ không đếm được (như \"attention\", \"information\"); với danh từ đếm được số nhiều như \"comments\" phải dùng \"number of\"."
+    },
+    {
+      "sai": "I was surfing Facebook when I saw an interesting news.",
+      "dung": "I was scrolling through Facebook when I saw an interesting piece of news / post.",
+      "viSao": "Người Việt hay dịch \"lướt Facebook\" thành \"surf Facebook\" (tự nhiên hơn là \"scroll through\") và hay dùng \"a/an\" trước \"news\" dù \"news\" là danh từ không đếm được."
+    },
+    {
+      "sai": "They did a great job for preserving old street signs.",
+      "dung": "They did a great job of preserving old street signs.",
+      "viSao": "Cụm cố định đúng là \"do a good/great job of + V-ing\" (hoặc \"with + N\"), không dùng giới từ \"for\"."
+    },
+    {
+      "sai": "I have never noticed those signs before I saw that post.",
+      "dung": "I had never noticed those signs before I saw that post.",
+      "viSao": "Hành động \"chưa từng để ý\" xảy ra trước mốc quá khứ \"saw that post\" nên phải dùng quá khứ hoàn thành (\"had never noticed\")."
+    },
+    {
+      "sai": "Phát âm \"algorithm\" nhấn âm hai (/ælˈɡɒrɪðəm/) và đọc \"archive\" thành /ˈɑːtʃaɪv/.",
+      "dung": "\"algorithm\" nhấn âm đầu /ˈælɡərɪðəm/; \"archive\" có \"ch\" đọc là /k/: /ˈɑːkaɪv/.",
+      "viSao": "Các từ mượn gốc Hy Lạp chứa \"ch\" (\"archive\", \"chaotic\", \"character\") đọc /k/, còn \"algorithm\" rất hay bị dịch sai trọng âm sang âm hai."
+    }
+  ]
+}

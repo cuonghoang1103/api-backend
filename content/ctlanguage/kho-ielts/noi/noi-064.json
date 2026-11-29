@@ -1,0 +1,220 @@
+{
+  "id": "noi-064",
+  "nhom": "su-kien",
+  "ten": "A foreign festival you would like to experience",
+  "tenVi": "Một lễ hội ở nước ngoài bạn muốn trải nghiệm",
+  "moTa": "Part 1: public holidays & cultural events · Part 2: a festival in another country you would like to experience · Part 3: cultural festivals, tourism and preserving traditions",
+  "part1": [
+    {
+      "chuDe": "Public holidays and festivals",
+      "cau": [
+        "What is the biggest traditional festival in your country?",
+        "Do you prefer spending public holidays with family or travelling with friends?",
+        "How have the ways people celebrate holidays changed since you were a child?"
+      ]
+    },
+    {
+      "chuDe": "Cultural events",
+      "cau": [
+        "Do you enjoy going to crowded street events or parades?",
+        "Would you like to learn more about traditions from other cultures?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a festival in another country that you would like to experience.\n\nYou should say:\n• what the festival is and where it takes place\n• how you first learnt about it\n• what people usually do during the festival\n\nand explain why you would like to experience it in person.",
+    "goiY": [
+      "Chọn MỘT lễ hội nước ngoài có hình ảnh và hoạt động đặc trưng rõ ràng (như Gion Matsuri ở Kyoto, Songkran ở Chiang Mai, Lễ hội đèn lồng Pingxi ở Đài Loan) thay vì nói chung chung về Christmas hay New Year.",
+      "Đi theo khung 4 phần rõ mạch: tên & địa điểm → cơ duyên biết đến (dùng quá khứ đơn / quá khứ hoàn thành) → hoạt động chính (hiện tại đơn kèm chi tiết âm thanh, màu sắc) → lý do muốn trải nghiệm tận mắt (câu điều kiện / giả định: \"I'd love to…\", \"what draws me most is…\").",
+      "Đừng đọc thuộc thông tin như trang Wikipedia; hãy lồng góc nhìn cá nhân của người trẻ Việt Nam — chẳng hạn so sánh nhẹ với lễ hội ở quê nhà hoặc giải thích điều gì khiến bạn tò mò.",
+      "Dùng các cụm tự nhiên về văn hoá & lễ hội: \"soak up the atmosphere\", \"steeped in tradition\", \"passed down through generations\", \"a living ritual\" — tối đa 1–2 cụm mang sắc thái hình ảnh, không nhồi từ hiếm.",
+      "Khép bài bằng một câu tổng kết nhẹ về cảm nhận hoặc kế hoạch thực tế (ví dụ muốn đi vào dịp nào, với ai) thay vì nói \"That's all\"."
+    ],
+    "cauChot": [
+      "Would you prefer to go to this festival alone or with friends?",
+      "Have you ever been to a festival outside Vietnam?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Festivals and cultural identity",
+      "cau": [
+        "What are the main differences between traditional festivals and modern entertainment festivals?",
+        "Why do some young people seem less interested in traditional festivals than older generations?",
+        "To what extent does tourism help preserve local festivals rather than damage them?"
+      ]
+    },
+    {
+      "chuDe": "Globalisation and the future of traditions",
+      "cau": [
+        "What would happen if countries stopped observing traditional public festivals altogether?",
+        "Do you think international festivals from other cultures will eventually replace local ones in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a festival in another country that you would like to experience.",
+      "band": "Band 7.0",
+      "s": "Well, a foreign festival that I really want to experience one day is Songkran, which is the traditional New Year festival in Thailand. It takes place in mid-April every year, and although people celebrate it all over the country, the place I want to visit most is Chiang Mai in the north, because I heard the celebration there lasts longer and feels more traditional than in Bangkok.\n\nActually, I first learnt about Songkran about three years ago from my older cousin. He was doing an exchange semester in Thailand, and then he sent our family group chat short videos of people laughing around the old river — sorry, I mean the old moat in the city centre. Before that, I only knew Thailand for its beaches and street food, so I was surprised by how lively the city looked.\n\nFrom what my cousin told me, the festival has two very different sides. In the morning, local families usually visit temple to pray and pour scented water over Buddha statues and elders' hands to show respect. And then in the afternoon, the mood changes completely, and everyone goes outside with water guns and buckets to make a big water fight in the hot weather.\n\nI would love to experience it in person for a couple of reasons. Firstly, April is right after my final university exams, so joining such a cheerful event would be a great way to release stress. Also, because Thailand is close to Vietnam, it's actually affordable for a student like me. More importantly, I want to feel the culture closely instead of just watching videos, especially seeing how people keep the respectful morning ritual while having fun together on the streets.",
+      "phanTich": [
+        "**FC**: Trả lời đủ 4 ý theo đúng thứ tự thẻ (Songkran ở Chiang Mai → biết qua anh họ → hoạt động sáng & chiều → lý do muốn đi), nói được dài và mạch lạc. Tuy nhiên vẫn còn lặp từ nối đơn giản (\"Actually\", \"and then\", \"Firstly\", \"Also\") và có một chỗ tự sửa từ (\"around the old river — sorry, I mean the old moat\") — đúng đặc trưng band 7.0.",
+        "**LR**: Có vốn từ chủ đề khá ổn (\"traditional New Year\", \"exchange semester\", \"scented water\", \"show respect\", \"morning ritual\"), nhưng có hai chỗ ghép từ chưa chuẩn tự nhiên: \"make a big water fight\" (nên dùng \"take part in a huge water fight\" hoặc \"have a massive water fight\") và \"feel the culture closely\" (nên dùng \"experience the culture first-hand\" hoặc \"soak up the local culture\").",
+        "**GRA**: Dùng được mệnh đề quan hệ (\"which is…\"), câu nhượng bộ (\"although people celebrate…\"), quá khứ tiếp diễn (\"was doing\"). Có hai lỗi ngữ pháp nhỏ kiểu người Việt hay mắc: thiếu mạo từ/số nhiều ở \"visit temple\" (phải là \"visit temples\" hoặc \"visit a temple\") và \"release stress\" hơi gượng (nên là \"relieve stress\" hoặc \"let off steam\"); ngoài ra câu chủ yếu vẫn theo mạch thẳng, ít cấu trúc phức đa dạng.",
+        "**P**: Chú ý âm cuối /s/ và /t/ ở \"lasts\" /lɑːsts/, \"moat\" /məʊt/, \"buckets\" /ˈbʌkɪts/; trọng âm \"traditional\" /trəˈdɪʃənl/ nhấn âm hai, \"affordable\" /əˈfɔːdəbl/ nhấn âm hai; tránh đọc ngang ở đoạn đối lập \"In the morning… And then in the afternoon…\" — cần nhấn mạnh hai mốc thời gian.",
+        "**Muốn lên band 8.0**: Thay các từ nối sách giáo khoa (\"Firstly\", \"Also\") bằng cách chuyển ý tự nhiên theo nội dung; sửa lỗi mạo từ/collocation; thêm chiều sâu cảm xúc hoặc một câu điều kiện/đối chiếu sắc hơn ở phần giải thích."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a festival in another country that you would like to experience.",
+      "band": "Band 8.0",
+      "s": "The festival I'd love to experience in person is Gion Matsuri, which takes place every July in Kyoto, Japan. Although events run throughout the month, the real centrepiece is the grand procession of towering wooden floats in mid-July, along with the lantern-lit evenings just before it.\n\nI actually stumbled across it a couple of years ago while taking a break from university exams. A short documentary popped up in my recommendations, showing local craftsmen assembling a massive float using only ropes and wooden joints — not a single nail. That detail stuck with me, and later a senior developer on my team who'd worked in Osaka told me that seeing it live felt nothing like a typical tourist parade.\n\nFrom what I've read and heard, the build-up is almost as memorable as the main march. During the evenings beforehand, known as Yoiyama, central streets are closed to traffic, glowing lanterns hang from the floats, and you can hear slow flute and drum music drifting over the crowd while people stroll around in summer cotton robes. Then, on the morning of the parade, teams of volunteers pull these multi-storey wooden structures through the city, pausing at major intersections to heave them round ninety-degree turns to cheers from the onlookers.\n\nWhat draws me to Gion Matsuri isn't just the spectacle itself, though it clearly looks extraordinary. It's the sense that it's still a living neighbourhood ritual rather than a show staged purely for visitors. Having spent most of my working days staring at code in Hanoi, I'd find it genuinely grounding to stand beside something built by hand over centuries. If I manage to save enough leave next summer, I'd really like to be there — not to tick off a landmark, just to take it in slowly.",
+      "phanTich": [
+        "**FC**: Mạch kể cuốn hút, đi đủ 4 ý đúng trình tự thẻ với độ chuyển mượt tự nhiên (\"I actually stumbled across it…\", \"From what I've read and heard…\", \"What draws me to… isn't just…\"). Ý cuối mở rộng sâu bằng góc nhìn cá nhân của một lập trình viên ở Hà Nội, khép bài bằng nhận xét tinh tế thay vì câu kết rập khuôn.",
+        "**LR**: Collocations và hình ảnh sắc nét, không hề phô trương: \"the real centrepiece\", \"stumbled across\", \"stuck with me\", \"drifting over the crowd\", \"a living neighbourhood ritual\", \"staged purely for visitors\", \"genuinely grounding\", \"tick off a landmark\", \"take it in slowly\". Dùng thành ngữ/cụm văn nói rất tiết chế và trúng ngữ cảnh.",
+        "**GRA**: Đa dạng cấu trúc phức chính xác: nhượng bộ (\"Although events run…\"), rút gọn mệnh đề phân từ (\"showing local craftsmen assembling…\", \"pausing at major intersections to heave…\", \"Having spent most of my working days staring…\"), quá khứ hoàn thành (\"who'd worked in Osaka\"), câu chẻ phủ định–khẳng định (\"What draws me to Gion Matsuri isn't just… It's the sense that…\"), điều kiện loại 1 tự nhiên (\"If I manage to save…\").",
+        "**P**: Trọng âm chuẩn Anh–Anh: \"documentary\" /ˌdɒkjuˈmentri/ nhấn âm ba, \"procession\" /prəˈseʃn/ nhấn âm hai, \"neighbourhood\" /ˈneɪbəhʊd/ âm đầu, \"extraordinary\" /ɪkˈstrɔːdnri/ nhấn âm hai (không đọc tách \"extra-ordinary\"); nhấn tương phản ở \"not to TICK off a landmark, just to TAKE it in slowly\"; nối âm mượt \"stumbled‿across\", \"built‿by hand\", \"take‿it‿in\".",
+        "**Muốn chắc band 8.5**: Ngừng nhịp ngắn có chủ ý ngay trước cụm chêm \"— not a single nail\" để tạo điểm nhấn kể chuyện như người bản ngữ."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "How have the ways people celebrate holidays changed since you were a child?",
+      "band": "Band 8.0",
+      "s": "Quite a lot, to be honest. When I was growing up, holidays like Tet revolved almost entirely around visiting relatives and spending days cooking at home. Nowadays, though, a lot of younger families treat long breaks as a rare chance to travel, or they simply order prepared dishes so nobody is stuck in the kitchen all week. The core idea of gathering is still there, I'd say, just in a much more relaxed, less exhausting form.",
+      "phanTich": [
+        "**FC**: Mở đầu thẳng vào trọng tâm (\"Quite a lot, to be honest\"), đối chiếu rõ quá khứ và hiện tại bằng hai ví dụ rất đời (du lịch, đặt đồ ăn sẵn), rồi chốt bằng một nhận xét cân bằng — gọn gàng, đúng tầm 30–35 giây của Part 1.",
+        "**LR**: Cụm tự nhiên, đúng văn nói: \"revolved almost entirely around\", \"treat long breaks as a rare chance to\", \"stuck in the kitchen\", \"the core idea of gathering\", \"less exhausting form\".",
+        "**GRA**: Đối chiếu thì linh hoạt giữa quá khứ (\"When I was growing up… revolved…\") và hiện tại (\"Nowadays, though… treat… order…\"), kết hợp câu ghép có mệnh đề mục đích (\"so nobody is stuck…\") và cụm rút gọn ở cuối câu.",
+        "**P**: Nhấn tương phản \"When I was GROWing up… NOWadays, though…\"; chú ý âm cuối /d/ ở \"revolved\" /rɪˈvɒlvd/, \"prepared\" /prɪˈpeəd/, \"relaxed\" /rɪˈlækst/ (/t/); \"exhausting\" /ɪɡˈzɔːstɪŋ/ (h câm)."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some young people seem less interested in traditional festivals than older generations?",
+      "band": "Band 8.0",
+      "s": "I think it mostly comes down to a gap between the pace of modern life and the way many traditional festivals are structured. Older generations grew up in tighter communities where those occasions were the highlight of the whole year, both socially and spiritually. For people in their twenties today, though, entertainment is available on demand, so a slow ritual whose original meaning was never really explained to them can easily feel repetitive or distant. There's also a practical side: if you work long hours in a big city, a holiday often feels like your only chance to catch up on sleep rather than attend formal ceremonies. Having said that, I don't think young people reject tradition altogether — they just tend to connect with it when they understand the story behind it.",
+      "phanTich": [
+        "**FC**: Phân tích hai tầng nguyên nhân (nhịp sống & sự mất kết nối về ý nghĩa; áp lực thực tế của người trẻ đi làm), mỗi tầng đều giải thích CƠ CHẾ chứ không liệt kê sáo rỗng, rồi khép bằng một nhượng bộ sắc sảo (\"Having said that…\").",
+        "**LR**: Từ vựng chính xác, tự nhiên: \"comes down to a gap between\", \"tighter communities\", \"the highlight of the whole year\", \"available on demand\", \"feel repetitive or distant\", \"catch up on sleep\", \"reject tradition altogether\".",
+        "**GRA**: Mệnh đề quan hệ sở hữu rất gọn (\"a slow ritual whose original meaning was never really explained to them\"), câu điều kiện loại 0 (\"if you work… often feels like…\"), \"rather than + V nguyên mẫu\", và cụm chuyển nhượng bộ chuẩn văn nói học thuật (\"Having said that\").",
+        "**P**: Trọng âm \"generations\" /ˌdʒenəˈreɪʃnz/ âm ba, \"spiritually\" /ˈspɪrɪtʃuəli/ âm đầu, \"repetitive\" /rɪˈpetətɪv/ âm hai, \"ceremonies\" /ˈserəməniz/ âm đầu; hạ nhẹ giọng trước dấu hai chấm ở \"There's also a practical side:\" rồi lên nhịp rõ ở phần giải thích."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent does tourism help preserve local festivals rather than damage them?",
+      "band": "Band 8.0",
+      "s": "I'd say it's very much a double-edged sword, depending on who remains in control of the event. On the positive side, tourism brings in funding and outside attention, which can genuinely rescue a shrinking local custom — young artisans are far more likely to learn a traditional craft or dance if there's an audience willing to pay for it. The risk, however, is that once an event is redesigned purely for visitor convenience, it starts to lose its soul. Sacred rituals get shortened to fit tour schedules, and local residents end up feeling like performers in their own hometown. So tourism probably helps preserve a festival only up to a point; beyond that, unless the community sets clear boundaries, it preserves the shell while quietly hollowing out the meaning.",
+      "phanTich": [
+        "**FC**: Trả lời đúng dạng \"To what extent…?\" ngay câu đầu với điều kiện rõ ràng (\"depending on who remains in control\"), cân bằng hai mặt lợi–hại kèm cơ chế cụ thể, rồi chốt bằng một giới hạn rất chặt (\"only up to a point; beyond that…\").",
+        "**LR**: Diễn đạt giàu sắc thái mà không phô từ: \"a double-edged sword\" (dùng 1 idiom đúng chỗ), \"rescue a shrinking local custom\", \"visitor convenience\", \"lose its soul\", \"sets clear boundaries\", \"preserves the shell while quietly hollowing out the meaning\".",
+        "**GRA**: Mệnh đề quan hệ nối tiếp (\"which can genuinely rescue…\"), điều kiện loại 1 kết hợp mệnh đề thời gian (\"once an event is redesigned…\"), câu bị động với \"get\" tự nhiên trong văn nói (\"get shortened to fit…\"), cấu trúc phủ định điều kiện \"unless\" và câu tương phản khép ý.",
+        "**P**: Trọng âm \"convenience\" /kənˈviːniəns/ âm hai, \"artisans\" /ˌɑːtɪˈzænz/ hoặc /ˈɑːtɪzænz/, \"boundaries\" /ˈbaʊndriz/ hai âm tiết; nhấn tương phản rõ ở cụm cuối \"preserves the SHELL while quietly hollowing out the MEANing\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ ý nhưng nối đoạn còn dựa vào từ nối quen thuộc (\"Actually\", \"And then\", \"Firstly\", \"Also\") và có chỗ tự sửa giữa câu (\"around the old river — sorry, I mean the old moat\").",
+      "band8": "Bài 8 chuyển ý hoàn toàn bằng móc nội dung (\"I actually stumbled across it…\", \"From what I've read and heard…\", \"What draws me to…\"), không vấp tìm từ và khép bài bằng một góc nhìn cá nhân có chiều sâu."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có từ đúng chủ đề (\"scented water\", \"morning ritual\") nhưng mắc collocation chưa chuẩn như \"make a big water fight\", \"release stress\" và \"feel the culture closely\".",
+      "band8": "Bài 8 dùng collocation sắc và linh hoạt như \"the real centrepiece\", \"drifting over the crowd\", \"a living neighbourhood ritual\", \"genuinely grounding\", \"take it in slowly\" mà không nhồi từ hiếm."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có câu phức cơ bản nhưng chủ yếu vẫn đi theo cấu trúc S–V thẳng và mắc lỗi ngữ pháp nhỏ như thiếu mạo từ/số nhiều ở \"visit temple\".",
+      "band8": "Bài 8 kết hợp mượt nhiều cấu trúc nâng cao không lỗi: phân từ hoàn thành (\"Having spent most of my working days staring…\"), câu chẻ (\"What draws me to Gion Matsuri isn't just…\"), quá khứ hoàn thành (\"who'd worked\") và mệnh đề phân từ (\"pausing at major intersections\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều cụm dễ rơi âm cuối với người Việt như \"lasts\", \"buckets\", \"moat\" và nhịp kể hai buổi sáng–chiều dễ bị đọc đều đều nếu không tách nhấn tương phản.",
+      "band8": "Bài 8 tạo sẵn đất cho ngữ điệu và nhấn tương phản tự nhiên (\"not to TICK off a landmark, just to TAKE it in slowly\") cùng khoảng ngắt mang nghĩa trước \"— not a single nail\"."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "soak up the atmosphere",
+      "vi": "đắm mình tận hưởng không khí (lễ hội, nơi chốn)",
+      "viDu": "Even if I didn't buy anything at the street stalls, I'd be happy just walking around to soak up the atmosphere."
+    },
+    {
+      "en": "stumble across (something)",
+      "vi": "tình cờ bắt gặp, tình cờ biết đến",
+      "viDu": "I stumbled across a short film about Kyoto's summer festival while browsing late at night."
+    },
+    {
+      "en": "a living ritual / tradition",
+      "vi": "một nghi lễ / truyền thống vẫn sống động trong đời sống thật (không chỉ để trình diễn)",
+      "viDu": "What makes the parade special is that it remains a living ritual shaped by local residents."
+    },
+    {
+      "en": "steeped in tradition",
+      "vi": "đậm đà truyền thống lâu đời",
+      "viDu": "Kyoto is steeped in tradition, so even a small neighbourhood ceremony carries centuries of history."
+    },
+    {
+      "en": "staged purely for visitors",
+      "vi": "được dàn dựng hoàn toàn chỉ để phục vụ khách du lịch",
+      "viDu": "Travellers can usually tell straight away when a folk performance is staged purely for visitors."
+    },
+    {
+      "en": "experience (something) first-hand",
+      "vi": "tận mắt, trực tiếp trải nghiệm điều gì",
+      "viDu": "Watching clips online is fun, yet nothing compares to experiencing a street procession first-hand."
+    },
+    {
+      "en": "hollow out the meaning",
+      "vi": "làm rỗng mất ý nghĩa cốt lõi bên trong",
+      "viDu": "Over-commercialisation can keep the colourful costumes while quietly hollowing out the meaning of a festival."
+    },
+    {
+      "en": "passed down through generations",
+      "vi": "được truyền từ đời này sang đời khác",
+      "viDu": "The technique of tying the wooden beams without nails has been passed down through generations."
+    },
+    {
+      "en": "take (something) in slowly",
+      "vi": "từ từ cảm nhận, thu vào tầm mắt",
+      "viDu": "Instead of rushing from one attraction to the next, I'd rather stay in one square and take it in slowly."
+    },
+    {
+      "en": "catch up on sleep",
+      "vi": "ngủ bù (sau thời gian làm việc/học căng thẳng)",
+      "viDu": "For many young office workers, a long public holiday is mainly a chance to catch up on sleep."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "People make a big festival in April.",
+      "dung": "People hold / celebrate a big festival in April.",
+      "viSao": "Dịch từng chữ từ \"làm lễ hội\". Trong tiếng Anh dùng \"hold a festival\" (tổ chức) hoặc \"celebrate a festival\" (ăn mừng), không dùng \"make\"."
+    },
+    {
+      "sai": "Local families usually visit temple in the morning.",
+      "dung": "Local families usually visit temples / visit a temple in the morning.",
+      "viSao": "Danh từ đếm được số ít (\"temple\") không được đứng trơ một mình; phải dùng số nhiều (\"temples\") hoặc có mạo từ (\"a/the temple\")."
+    },
+    {
+      "sai": "I want to release stress during the holiday.",
+      "dung": "I want to relieve stress / unwind during the holiday.",
+      "viSao": "Người Việt hay dịch \"xả stress\" thành \"release stress\", nhưng collocation tự nhiên là \"relieve stress\", \"reduce stress\" hoặc \"unwind\"."
+    },
+    {
+      "sai": "I want to go to Japan to feel the culture closely.",
+      "dung": "I want to go to Japan to experience the culture first-hand.",
+      "viSao": "\"Feel the culture closely\" là cách dịch từ \"cảm nhận văn hoá gần gũi\"; tiếng Anh tự nhiên dùng \"experience the culture first-hand\" hoặc \"immerse myself in the culture\"."
+    },
+    {
+      "sai": "Đọc \"festival\" nhấn âm hai (/fesˈtɪvəl/) hoặc nuốt âm cuối /l/ và /s/ ở \"festivals\".",
+      "dung": "/ˈfestɪvl/ (nhấn âm đầu) và số nhiều /ˈfestɪvlz/.",
+      "viSao": "Nhiều bạn nhấn nhầm sang âm hai theo thói quen; cần nhấn rõ âm đầu \"FES-ti-val\" và phát rõ âm cuối /z/ khi nói số nhiều."
+    }
+  ]
+}

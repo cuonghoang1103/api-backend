@@ -1,0 +1,218 @@
+{
+  "id": "noi-002",
+  "nhom": "nguoi",
+  "ten": "An older person whose life story fascinates you",
+  "tenVi": "Người lớn tuổi có câu chuyện cuộc đời thú vị",
+  "moTa": "Part 1: neighbours & older generations · Part 2: an older person whose life story you find fascinating · Part 3: ageing, life experience and intergenerational ties",
+  "part1": [
+    {
+      "chuDe": "Neighbours",
+      "cau": [
+        "Do you know many of the people who live near you?",
+        "Are there many older residents in your neighbourhood?",
+        "Do you think neighbours are less close today than they used to be?"
+      ]
+    },
+    {
+      "chuDe": "Spending time with older people",
+      "cau": [
+        "Do you often have conversations with older relatives or family friends?",
+        "What do you enjoy most about talking to people from an older generation?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe an older person you know whose life story you find fascinating.\n\nYou should say:\n• who this person is and how you know them\n• what kind of life they have led\n• how you first heard about their story\n\nand explain why you find their life story so interesting.",
+    "goiY": [
+      "Chọn MỘT người cụ thể gần gũi (hàng xóm về hưu, ông bà, bác thợ thủ công) có ít nhất hai chặng đời tương phản rõ rệt thay vì kể liệt kê năm sinh – trường học – công việc.",
+      "Đi đúng khung 4 ý: giới thiệu nhân vật và ấn tượng ban đầu → tóm tắt hai chặng đời chính bằng quá khứ đơn kết hợp quá khứ hoàn thành → dựng lại MỘT buổi trò chuyện bạn tình cờ nghe chuyện → rút ra điều khiến câu chuyện chạm tới chính bạn.",
+      "Thêm 1–2 chi tiết cảm quan nhỏ (cuốn sổ nhật ký ố vàng, chén trà nóng, tiếng đồng hồ lách tách) để bài nói có giọng kể chuyện thay vì đọc tiểu sử.",
+      "Ở ý cuối, nối câu chuyện của họ với nỗi lo thực tế của người trẻ hôm nay (chuyển ngành, áp lực công nghệ thay đổi nhanh) và khép bài bằng một câu phản chiếu tự nhiên, không kết bằng \"That's all\"."
+    ],
+    "cauChot": [
+      "Do you still keep in touch with this person regularly?",
+      "Would you like to have a life as varied as theirs?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Life experience and wisdom",
+      "cau": [
+        "In what ways do older people contribute to families and communities in your country?",
+        "Why do some young people hesitate to take advice from older generations?",
+        "To what extent is personal experience still valuable in a world where information is available online?"
+      ]
+    },
+    {
+      "chuDe": "Intergenerational relationships",
+      "cau": [
+        "What would happen if younger and older generations stopped living close to one another?",
+        "Do you think society's attitude towards ageing will change much in the coming decades?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe an older person you know whose life story you find fascinating.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about Mr Minh, a retired neighbour living across the alley from my parents' house in Hanoi. He's in his late seventies, and actually I've known him since childhood, though I mostly just waved hello when riding past.\n\nHe has had a really unusual life for someone so quiet today. In the 1970s, he was radio operator on a merchant ship travelling along the coast to Singapore and Japan. And then, after fifteen years at sea, his eyesight got worse and he wanted to stay with his young kids. So he decided to do a completely different job — sorry, I mean, he taught himself to repair mechanical watches. He opened a small store for fixing watches near our market and ran it for thirty years.\n\nI actually found out about this by accident two years ago. One rainy Sunday, my grandfather's watch stopped working, so I took it to Mr Minh. He poured green tea and pulled out a tin full of tiny brass gears and many small tool. While he was opening the watch, I noticed a faded photo on his shelf which showing a young man beside a ship, and then he told me everything.\n\nI find his story really inspiring because he never complained about starting from zero. Nowadays, people my age get stressed just learning a new programming language, whereas Mr Minh rebuilt his whole career in his forties without the internet. Talking to him always makes me feel calmer about my own future.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự thẻ và kể được mạch chuyện rõ ràng, dài khoảng 2 phút. Tuy nhiên, còn lặp từ nối/đệm quen miệng (\"actually\" 2 lần, \"and then\" 2 lần, \"really\" 2 lần) và có một nhịp ngập ngừng tự sửa khi tìm cách diễn đạt (\"do a completely different job — sorry, I mean, he taught himself…\"), đúng dấu hiệu band 7.",
+        "**LR**: vốn từ đủ linh hoạt cho chủ đề (\"merchant ship\", \"mechanical watches\", \"faded photo\", \"rebuilt his whole career\"), nhưng có vài cụm hơi dài dòng hoặc chưa chuẩn collocation: \"do a completely different job\" (tự nhiên hơn: \"switch careers / retrain in a completely different trade\") và \"opened a small store for fixing watches\" (nên dùng \"set up a tiny watch-repair shop\").",
+        "**GRA**: dùng được mệnh đề quan hệ, câu ghép tương phản với \"whereas\" và quá khứ tiếp diễn xen quá khứ đơn (\"While he was opening… I noticed…\"). Vẫn còn 3 lỗi ngữ pháp nhỏ điển hình của người Việt: thiếu mạo từ ở \"he was radio operator\" (sửa: \"he was a radio operator\"), thiếu số nhiều ở \"many small tool\" (sửa: \"many small tools\"), và lỗi rút gọn mệnh đề quan hệ ở \"which showing a young man\" (sửa: \"showing a young man\" hoặc \"which showed a young man\").",
+        "**P**: chú ý âm cuối /s/, /z/, /d/ ở \"parents'\" /ˈpeərənts/, \"gears\" /ɡɪəz/, \"complained\" /kəmˈpleɪnd/; trọng âm từ khó: \"mechanic\" /məˈkænɪk/ → \"mechanical\" /məˈkænɪkl/ (âm hai), \"operator\" /ˈɒpəreɪtə/ (âm đầu), \"merchant\" /ˈmɜːtʃənt/ (âm đầu); tránh lên giọng đều đều ở cuối các câu nối bằng \"and then\".",
+        "**Muốn lên band 8.0**: xử lý triệt để 3 lỗi mạo từ – số nhiều – mệnh đề quan hệ, thay \"and then / actually\" lặp lại bằng các mốc chuyển tự nhiên (\"It turns out…\", \"Before I knew it…\"), và cô đọng cụm \"store for fixing watches\" thành danh từ ghép chuẩn."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe an older person you know whose life story you find fascinating.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about Mr Minh, a retired neighbour in his late seventies living across the alley from my parents' house in Hanoi. Growing up, I mostly knew him as the quiet gentleman tending orchids on his balcony, so I had no idea what an extraordinary life he'd led until recently.\n\nIt turns out that throughout his twenties, he worked as a radio operator aboard merchant vessels, sailing up and down the coast to Singapore and Kobe. When his eyesight began to deteriorate and he wanted to be home for his children, he gave up the sea altogether. Rather than taking whatever odd jobs came along, he apprenticed himself to an elderly craftsman and opened a tiny watch-repair booth near our market, which he ran for well over three decades.\n\nI only stumbled across this story one pouring Sunday during my final year at university. My grandfather's watch had jammed, so I took it over to Mr Minh. He brewed lotus tea, laid out microscopic springs on a cloth, and caught me glancing at a yellowed logbook on his shelf. Before I knew it, two hours had slipped by while he talked me through storms at sea and the patience needed to reassemble a Swiss watch.\n\nWhat strikes me most about his story isn't the travel itself — it's his quiet willingness to start over from scratch without making a fuss. As a junior software engineer, I often panic when a framework becomes obsolete. Yet here was a man who'd reinvented his entire livelihood in his late thirties, purely through curiosity and grit. Whenever I feel anxious about my career, remembering that afternoon puts everything back into perspective.",
+      "phanTich": [
+        "**FC**: triển khai đủ 4 ý theo mạch kể có độ tương phản rõ (ấn tượng bình dị ban đầu → hai chặng đời ngoạn mục → khoảnh khắc phát hiện câu chuyện → ý nghĩa cá nhân). Chuyển ý trơn tru không dựa vào liên từ máy móc: \"It turns out that…\", \"Rather than…\", \"I only stumbled across…\", \"Before I knew it…\", \"What strikes me most…\". Các chỗ ngắt đều là ngắt theo cụm ý để nhấn nội dung.",
+        "**LR**: dùng từ vựng chính xác, gợi hình mà không phô trương: \"tending orchids\", \"merchant vessels\", \"eyesight began to deteriorate\", \"apprenticed himself to\", \"stumbled across\", \"yellowed logbook\", \"talked me through\", \"becomes obsolete\", \"reinvented his entire livelihood\". Hai cụm thành ngữ/bán thành ngữ dùng rất đúng chỗ và tiết chế: \"start over from scratch\" và \"puts everything back into perspective\".",
+        "**GRA**: đa dạng cấu trúc phức và hầu như không lỗi: phân từ mở câu (\"Growing up, …\", \"sailing up and down…\"), quá khứ hoàn thành đặt nền (\"he'd led\", \"had jammed\", \"had slipped by\", \"who'd reinvented\"), \"Rather than + V-ing\", mệnh đề quan hệ không xác định (\"which he ran for well over three decades\"), câu chẻ nhấn ý (\"What strikes me most… isn't… it's…\"), đảo ngữ trạng từ nơi chốn (\"Yet here was a man who'd…\").",
+        "**P**: trọng âm Anh–Anh cần chắc: \"extraordinary\" /ɪkˈstrɔːdnri/ (âm hai, đọc gọn 4 âm tiết), \"deteriorate\" /dɪˈtɪəriəreɪt/ (âm hai), \"microscopic\" /ˌmaɪkrəˈskɒpɪk/ (âm ba), \"obsolete\" /ˌɒbsəˈliːt/ (âm cuối), \"livelihood\" /ˈlaɪvlihʊd/ (âm đầu); nối âm tự nhiên \"stumbled‿across\", \"slipped‿by\", \"puts‿everything\"; hạ giọng chậm rãi và nhấn rõ cặp tương phản \"isn't the TRAvel itself… it's his quiet WILlingness\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "What do you enjoy most about talking to people from an older generation?",
+      "band": "Band 8.0",
+      "s": "Honestly, I love how unhurried they are. Most conversations with my friends bounce from one topic to another while we're glancing at our phones, whereas older relatives actually settle in and tell a proper story. I also find their sense of perspective reassuring — when you've lived through genuine hardship, a stressful week at work doesn't look nearly as dramatic, and that calm tends to rub off on me.",
+      "phanTich": [
+        "**FC**: trả lời thẳng vào câu hỏi với hai ý bổ sung cho nhau (nhịp trò chuyện chậm rãi đối lập với bạn đồng trang lứa; góc nhìn điềm tĩnh giúp mình bớt lo âu), độ dài gọn khoảng 25–30 giây đúng nhịp Part 1.",
+        "**LR**: cụm từ nói rất tự nhiên và chuẩn sắc thái: \"how unhurried they are\", \"bounce from one topic to another\", \"settle in\", \"a proper story\", \"sense of perspective\", \"lived through genuine hardship\", \"rub off on me\" (lan sang mình).",
+        "**GRA**: câu cảm thán danh ngữ (\"how unhurried they are\"), tương phản bằng \"whereas\", hiện tại hoàn thành chỉ trải nghiệm (\"when you've lived through…\"), so sánh giảm nhẹ tự nhiên (\"doesn't look nearly as dramatic\").",
+        "**P**: trọng âm \"unhurried\" /ʌnˈhʌrid/ (âm hai), \"perspective\" /pəˈspektɪv/ (âm hai), \"reassuring\" /ˌriːəˈʃʊərɪŋ/ (âm ba), \"dramatic\" /drəˈmætɪk/ (âm hai); nối âm \"rub‿off‿on me\" và nhấn tương phản \"my FRIENDS… whereas OLder relatives\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do some young people hesitate to take advice from older generations?",
+      "band": "Band 8.0",
+      "s": "I think a big part of it is the speed at which the job market and everyday life have changed. When an older relative insists that you should stick with one stable company for twenty years, they're speaking from a world where loyalty really was rewarded with security. To someone in their early twenties today, though, that can sound slightly out of touch, because industries shift so quickly. There's also the tone in which advice is delivered. Even when the point itself is sound, if it comes across as a lecture rather than a conversation, most young people instinctively push back. So it's rarely a lack of respect; it's usually a mismatch between the world the advice came from and the one we're actually navigating.",
+      "phanTich": [
+        "**FC**: tách rõ hai tầng nguyên nhân (bối cảnh kinh tế – việc làm thay đổi nhanh khiến lời khuyên dễ lệch thời; cách truyền đạt mang tính răn dạy tạo phản xạ phòng thủ), có ví dụ cụ thể và câu chốt đúc kết sắc gọn mà không cần \"Firstly / Secondly\".",
+        "**LR**: diễn đạt học thuật vừa phải mà vẫn giữ chất văn nói: \"stick with one stable company\", \"sound slightly out of touch\", \"the point itself is sound\", \"comes across as a lecture\", \"instinctively push back\", \"a mismatch between…\", \"the one we're actually navigating\".",
+        "**GRA**: giới từ đứng trước mệnh đề quan hệ rất gọn (\"the speed at which…\", \"the tone in which…\"), bị động (\"was rewarded with\", \"is delivered\"), mệnh đề điều kiện lồng nhượng bộ (\"Even when… if it comes across…\"), câu đối xứng khép ý với dấu chấm phẩy (\"it's rarely…; it's usually…\").",
+        "**P**: trọng âm \"security\" /sɪˈkjʊərəti/ (âm hai), \"industries\" /ˈɪndəstriz/ (âm đầu, tránh nhấn âm hai), \"instinctively\" /ɪnˈstɪŋktɪvli/ (âm hai), \"navigating\" /ˈnævɪɡeɪtɪŋ/ (âm đầu); nhấn trợ động từ khẳng định \"loyalty REALly was rewarded\" và cặp đối \"a LECture rather than a converSAtion\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent is personal experience still valuable in a world where information is available online?",
+      "band": "Band 8.0",
+      "s": "I'd say it's still hugely valuable, though in a slightly different way than before. What the internet gives you is raw information — tutorials, statistics, step-by-step instructions — and for straightforward problems, searching online is obviously faster than asking a grandparent. Where lived experience still beats a search engine, however, is in judgement. Knowing how to handle an awkward disagreement at work, or recognising when a decision that looks great on paper will fall apart in practice, isn't something you absorb from a five-minute article. Online advice tends to be tidy and general, whereas real life is messy. So I think the two complement each other: the web saves us time on facts, while older people still teach us how to weigh trade-offs and stay steady when things go wrong.",
+      "phanTich": [
+        "**FC**: câu đầu trả lời ngay mức độ kèm sắc thái điều chỉnh (\"hugely valuable, though in a slightly different way\"), sau đó phân tách rõ ranh giới giữa \"raw information\" (internet thắng) và \"judgement\" (kinh nghiệm sống thắng), rồi chốt bằng quan hệ bổ trợ.",
+        "**LR**: cặp khái niệm đối lập rất chặt và tự nhiên: \"raw information\" ↔ \"lived experience / judgement\", \"straightforward problems\", \"looks great on paper\", \"fall apart in practice\", \"tidy and general\" ↔ \"messy\", \"complement each other\", \"weigh trade-offs\", \"stay steady\".",
+        "**GRA**: hai câu chẻ liên tiếp đổi cấu trúc khéo léo (\"What the internet gives you is…\", \"Where lived experience still beats… is in…\"), danh động từ làm chủ ngữ phức (\"Knowing how to… or recognising when… isn't…\"), mệnh đề quan hệ xác định lồng bên trong (\"a decision that looks great on paper\"), tương phản \"whereas\" và \"while\".",
+        "**P**: trọng âm \"tutorials\" /tjuːˈtɔːriəlz/ (âm hai), \"statistics\" /stəˈtɪstɪks/ (âm hai), \"straightforward\" /ˌstreɪtˈfɔːwəd/ (nhấn chính ở \"for\"), \"complement\" /ˈkɒmplɪment/ (âm đầu); đọc chậm và tách cụm rõ ở \"on PAper\" ↔ \"in PRACtice\", \"TI-dy and GENeral\" ↔ \"MESsy\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Kể đủ mạch 4 ý nhưng còn lặp từ đệm và liên từ đơn giản (\"actually\" hai lần, \"and then\" hai lần) và có một nhịp tự sửa khi lúng túng diễn đạt (\"do a completely different job — sorry, I mean, he taught himself…\").",
+      "band8": "Chuyển cảnh trơn tru bằng cụm tự nhiên (\"It turns out that…\", \"I only stumbled across…\", \"Before I knew it…\"), tạo được tương phản rõ giữa ấn tượng ban đầu với quá khứ của nhân vật và khép bài bằng câu đúc kết liền mạch."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Diễn đạt rõ nghĩa nhưng còn vài cụm hơi sơ lược hoặc lệch collocation như \"do a completely different job\", \"opened a small store for fixing watches\" và lặp tính từ \"really\" (\"really unusual\", \"really inspiring\").",
+      "band8": "Từ vựng chính xác, giàu sắc thái hình ảnh (\"tending orchids\", \"merchant vessels\", \"apprenticed himself to\", \"becomes obsolete\", \"reinvented his entire livelihood\") và dùng tiết chế hai cụm thành ngữ tự nhiên (\"start over from scratch\", \"puts everything back into perspective\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Đã dùng được câu ghép với \"whereas\" và quá khứ tiếp diễn, nhưng vẫn mắc 3 lỗi nhỏ dễ thấy: thiếu mạo từ (\"he was radio operator\"), thiếu số nhiều (\"many small tool\") và rút gọn mệnh đề quan hệ sai (\"which showing\").",
+      "band8": "Kiểm soát chắc nhiều cấu trúc phức hầu như không lỗi: phân từ mở câu (\"Growing up, …\"), quá khứ hoàn thành đặt nền (\"he'd led\", \"had slipped by\"), \"Rather than + V-ing\", câu chẻ (\"What strikes me most… isn't… it's…\") và đảo ngữ (\"Yet here was a man…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Người học ở mức 7 dễ đọc đều nhịp qua các câu kể nối bằng \"and then\" và nuốt âm cuối /s/, /z/ ở \"gears\", \"parents'\" hoặc nhấn sai trọng âm từ dài như \"mechanical\".",
+      "band8": "Ngắt cụm theo ý rõ ràng, kiểm soát tốt trọng âm từ học thuật (\"extraordinary\", \"deteriorate\", \"obsolete\") và dùng nhấn tương phản có chủ đích ở câu chốt (\"isn't the TRAvel itself… it's his quiet WILlingness\")."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "in his/her late seventies",
+      "vi": "ở độ tuổi cuối bảy mươi (77–79)",
+      "viDu": "Even though my uncle is in his late seventies, he still walks three kilometres every morning."
+    },
+    {
+      "en": "lead an extraordinary life",
+      "vi": "sống một cuộc đời phi thường, nhiều trải nghiệm đáng nể",
+      "viDu": "Looking at her quiet daily routine, you would never guess she had led such an extraordinary life."
+    },
+    {
+      "en": "stumble across (a story)",
+      "vi": "tình cờ biết được / bắt gặp (một câu chuyện)",
+      "viDu": "I stumbled across my grandmother's old letters while helping my parents clear out the attic."
+    },
+    {
+      "en": "start over from scratch",
+      "vi": "bắt đầu lại từ con số không",
+      "viDu": "Moving to a new city at forty meant starting over from scratch, yet she never lost her optimism."
+    },
+    {
+      "en": "reinvent one's livelihood",
+      "vi": "làm lại / chuyển hướng hoàn toàn kế sinh nhai",
+      "viDu": "When the factory closed, several older workers managed to reinvent their livelihoods by opening repair workshops."
+    },
+    {
+      "en": "put something into perspective",
+      "vi": "giúp nhìn nhận mọi việc đúng tầm mức, bớt bi quan",
+      "viDu": "Hearing about the shortages my grandparents faced really puts my minor exam stress into perspective."
+    },
+    {
+      "en": "talk someone through something",
+      "vi": "kể chậm rãi / dẫn giải chi tiết cho ai hiểu từng bước",
+      "viDu": "He spent an hour talking me through the old photographs he had kept from his years at sea."
+    },
+    {
+      "en": "sound out of touch",
+      "vi": "nghe có vẻ xa rời thực tế hiện tại",
+      "viDu": "Advice about sticking with one employer for life can sometimes sound a bit out of touch to new graduates."
+    },
+    {
+      "en": "lived experience",
+      "vi": "trải nghiệm thực tế đã tự mình đi qua",
+      "viDu": "No online forum can fully replace the lived experience of someone who has survived a major setback."
+    },
+    {
+      "en": "rub off on someone",
+      "vi": "ảnh hưởng tự nhiên, lan truyền sang ai (thói quen, thái độ)",
+      "viDu": "Whenever I visit my retired neighbour, his calm attitude towards life seems to rub off on me."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "He was radio operator on a ship.",
+      "dung": "He was a radio operator on a ship.",
+      "viSao": "Trước danh từ đếm được chỉ nghề nghiệp số ít luôn cần mạo từ \"a/an\"; người Việt hay bỏ vì tiếng Việt không có mạo từ."
+    },
+    {
+      "sai": "He has seventy-eight years old.",
+      "dung": "He is seventy-eight years old / He is in his late seventies.",
+      "viSao": "Dịch từng chữ từ \"có 78 tuổi\" sang \"has\"; tiếng Anh luôn dùng động từ \"be\" để nói tuổi."
+    },
+    {
+      "sai": "I noticed a photo which showing a young man.",
+      "dung": "I noticed a photo showing a young man / which showed a young man.",
+      "viSao": "Lỗi trộn hai cách viết mệnh đề quan hệ: đã giữ \"which\" thì phải chia động từ có thì, còn rút gọn bằng V-ing thì bỏ \"which\"."
+    },
+    {
+      "sai": "He has many interesting life experience.",
+      "dung": "He has a wealth of life experience / many interesting life experiences.",
+      "viSao": "\"Experience\" khi mang nghĩa kinh nghiệm chung là danh từ không đếm được (dùng \"a lot of / a wealth of\"); chỉ thêm \"-s\" khi nói từng trải nghiệm riêng lẻ."
+    },
+    {
+      "sai": "Đọc \"industries\" nhấn âm hai (/ɪnˈdʌstriz/) và \"mechanical\" nhấn âm đầu (/ˈmekənɪkl/).",
+      "dung": "\"industries\" /ˈɪndəstriz/ (nhấn âm đầu) và \"mechanical\" /məˈkænɪkl/ (nhấn âm hai).",
+      "viSao": "Người Việt hay đọc \"industry\" giống \"industrial\" (/ɪnˈdʌstriəl/) nên trượt trọng âm; còn các từ đuôi \"-ical\" luôn nhấn ngay âm tiết trước nó."
+    }
+  ]
+}

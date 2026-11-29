@@ -1,0 +1,125 @@
+{
+  "id": "viet1-030",
+  "task": 1,
+  "dang": "table",
+  "chuDe": "climate",
+  "ten": "July weather conditions in four cities",
+  "de": "The table below compares four cities in terms of their total hours of sunshine, number of rainy days and average temperature in July.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Bảng dưới đây so sánh bốn thành phố về tổng số giờ nắng, số ngày mưa và nhiệt độ trung bình trong tháng Bảy.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "table",
+    "title": "Weather conditions in four cities in July",
+    "unit": "hours / days / °C (see row labels)",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["City A", "City B", "City C", "City D"],
+    "series": [
+      { "name": "Sunshine (hours)", "values": [330, 190, 220, 110] },
+      { "name": "Rain (days)", "values": [2, 18, 10, 16] },
+      { "name": "Average temperature (°C)", "values": [28, 31, 21, 12] }
+    ]
+  },
+  "moTaSo": "TABLE with mixed units comparing four cities (City A, City B, City C, City D) on three weather indicators in July. Sunshine (hours): City A 330, City B 190, City C 220, City D 110. Rain (days): City A 2, City B 18, City C 10, City D 16. Average temperature (°C): City A 28, City B 31, City C 21, City D 12. Main features: strong contrasts across all three measures, with a notable decoupling between heat and sunshine/dryness in City B. City A is by far the sunniest (330 hours—three times City D's 110 hours) and driest (only 2 rainy days—a ninth as many as City B), while also being warm (28°C). City B is the hottest (31°C, 3°C above City A and 19°C above City D) yet also the wettest (18 rainy days) with substantially fewer sunshine hours (190) than either City A or City C. City C occupies a moderate middle position on every measure (220 sunshine hours—double City D's figure—10 rainy days, and 21°C). City D is both the coldest (12°C) and the least sunny (110 hours), as well as the second wettest (16 rainy days). A strong answer uses present simple tense (general seasonal averages), keeps all three units explicit and accurate, highlights the contrast between City A and City B as well as City D's cool, gloomy profile, and avoids speculating on geographical hemispheres or climates not named in the table.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Paraphrase đề trong 1 câu: nêu rõ bảng so sánh bốn thành phố theo ba chỉ số thời tiết khác đơn vị (tổng giờ nắng, số ngày mưa, nhiệt độ trung bình) vào tháng Bảy."
+    },
+    {
+      "phan": "Overview",
+      "y": "Tóm tắt bức tranh chung KHÔNG dùng số: thời tiết chênh lệch rõ rệt — City A nắng nhiều và khô nhất; City B nóng nhất nhưng đồng thời mưa nhiều nhất; City D lạnh và ít nắng nhất; City C ôn hòa ở mức giữa trên cả ba tiêu chí."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Gom chỉ số nhiệt độ và giờ nắng để làm nổi bật điểm đối lập thú vị: City B nóng nhất (31°C, hơn City A 3°C) nhưng City A lại nắng vượt trội (330 giờ so với 190 giờ); City C ôn hòa (21°C, 220 giờ — gấp đôi City D); City D thấp nhất cả hai mặt (12°C, thấp hơn City B 19°C; 110 giờ — bằng một phần ba City A)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Tách riêng lượng ngày mưa để so sánh gọn sắc: City B ẩm ướt nhất (18 ngày mưa), sát nút là City D (16 ngày); City C ở giữa (10 ngày); City A khô ráo vượt trội với chỉ 2 ngày mưa (bằng một phần chín so với City B)."
+    }
+  ],
+  "tuVung": [
+    { "en": "vary sharply / differ markedly", "vi": "khác biệt rõ rệt" },
+    { "en": "frequent rainfall", "vi": "mưa thường xuyên" },
+    { "en": "occupy a moderate middle ground", "vi": "nằm ở mức trung bình ôn hòa" },
+    { "en": "record / log + X hours of sunshine", "vi": "ghi nhận X giờ nắng" },
+    { "en": "a mild 21°C", "vi": "mức nhiệt ôn hòa 21°C" },
+    { "en": "an equally marked contrast", "vi": "một sự tương phản rõ rệt không kém" },
+    { "en": "closely followed by", "vi": "theo sát ngay sau là" },
+    { "en": "remain overwhelmingly dry", "vi": "vẫn cực kỳ khô ráo" },
+    { "en": "a third as much sunshine as", "vi": "lượng nắng chỉ bằng một phần ba so với" },
+    { "en": "a ninth as many (rainy days) as", "vi": "số ngày mưa chỉ bằng một phần chín so với" },
+    { "en": "across all three measures", "vi": "trên cả ba chỉ số" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The table gives information about the number of hours of sunshine, the days of rain and the average temperature in four different cities in July.\n\nOverall, it is clear that City A has the most sunshine and the least rain, while City B has the highest temperature and the most rainy days. In addition, City D is the coldest city with the lowest amount of sunshine.\n\nFirstly, looking at sunshine and temperature, City A receives 330 hours of sunshine, which is the highest figure, and its average temperature is 28°C. By contrast, City B is hotter with 31°C, although it only gets 190 hours of sunshine. Furthermore, City C has 220 hours of sunshine and a temperature of 21°C. City D has the lowest figures in both categories, with only 110 hours of sunshine and average temperature of 12°C.\n\nRegarding rainfall, City B experiences the highest numbers of rain days, at 18 days in July. Moreover, City D is also quite wet, having 16 rainy days. City C fall in the middle with 10 days of rain, while City A is much drier than other cities, with only 2 rainy days.",
+      "nhanXet": [
+        "**TA**: Báo cáo đủ cả 12 con số với đúng ba loại đơn vị (hours, days, °C) và giữ nhất quán thì hiện tại đơn cho dữ liệu khí hậu trung bình. Tuy nhiên overview bỏ sót vị thế trung gian của City C, còn thân 1 mô tả bốn thành phố khá tuần tự (A → B → C → D) mà chưa khai thác phép so sánh bội số/hiệu số (gấp đôi, một phần ba, chênh 19°C).",
+        "**CC**: Chia 4 đoạn rõ ràng, tách được nhóm nắng–nhiệt và nhóm mưa, nhưng phụ thuộc nhiều vào từ nối đầu câu quen thuộc (\"Overall, it is clear that\", \"In addition\", \"Firstly\", \"Furthermore\", \"Moreover\").",
+        "**LR**: Dùng đúng thuật ngữ cơ bản về thời tiết, nhưng còn lặp cấu trúc từ (\"has\", \"the highest\", \"the lowest\", \"figures\") và dùng cụm chưa thật tự nhiên như \"the days of rain\" (nên là \"the number of rainy days\") và \"the lowest amount of sunshine\" (nên là \"the fewest hours of sunshine\").",
+        "**GRA**: Có câu phức với mệnh đề quan hệ và nhượng bộ (\"which is the highest figure\", \"although it only gets\"), nhưng mắc 3 lỗi nhỏ điển hình của người Việt: (1) \"and average temperature of 12°C\" → sửa thành \"and an average temperature of 12°C\" (thiếu mạo từ \"an\" trước cụm danh từ đếm được số ít); (2) \"the highest numbers of rain days\" → sửa thành \"the highest number of rainy days\" (dùng sai số nhiều \"numbers\" cho một thành phố, đồng thời dùng tính từ \"rainy\"); (3) \"City C fall in the middle\" → sửa thành \"City C falls\" (lỗi hòa hợp chủ–vị với chủ ngữ số ít). Ngoài ra, \"than other cities\" đúng ngữ pháp nhưng có thể nâng cấp thành \"than the other cities\" để chỉ rõ ba thành phố còn lại trong bảng.",
+        "**Muốn lên band 8.0**: Đưa vị thế ôn hòa của City C vào overview, thêm phép so sánh bội số/chênh lệch cụ thể (\"double\", \"a third as much\", \"19°C colder\"), giảm từ nối liệt kê và sửa 3 lỗi mạo từ, số ít/nhiều và hòa hợp chủ–vị ở trên."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The table compares four cities in terms of total sunshine hours, rainy days and average temperatures in July.\n\nOverall, July weather varies sharply across the four locations. City A is by far the sunniest and driest, whereas City B combines the highest temperature with the most frequent rain. Conversely, City D is both the coolest and least sunny, while City C occupies a moderate middle ground on all three measures.\n\nRegarding temperature and sunshine, City B is the hottest at an average of 31°C, three degrees warmer than City A (28°C). Yet City A enjoys considerably more sunlight, recording 330 hours compared with 190 hours in City B. City C averages a mild 21°C and 220 hours of sunshine, double the sunshine total of City D. At 12°C and 110 hours, City D is 19°C colder than City B and receives only a third as much sunshine as City A.\n\nRainfall shows an equally marked contrast. City B is the wettest at 18 rainy days, closely followed by City D (16 days). City C sits in the middle with 10 rainy days, whereas City A remains overwhelmingly dry, seeing rain on just 2 days—a ninth as many as City B.",
+      "nhanXet": [
+        "**TA**: Nắm trọn vẹn bức tranh cả 4 thành phố trên đủ 3 đơn vị (hours, days, °C) mà không lẫn đơn vị. Overview 3 câu khái quát sắc nét mọi cực trị lẫn vị thế trung dung của City C, đồng thời nhấn mạnh điểm nghịch lý nổi bật ở City B (nóng nhất nhưng mưa nhiều nhất). Thân bài chọn phép so sánh có giá trị (chênh 3°C và 19°C, gấp đôi, bằng một phần ba, bằng một phần chín) mà không suy đoán vị trí địa lý.",
+        "**CC**: Tổ chức 4 đoạn cân đối; thân 1 ghép nhiệt độ với giờ nắng để làm bật tương phản A–B và C–D, thân 2 đi trọn về số ngày mưa từ cao đến thấp. Chuyển ý mượt bằng \"Yet\", \"Conversely\", \"Regarding temperature and sunshine\", \"Rainfall shows an equally marked contrast\" — không có từ nối máy móc.",
+        "**LR**: Diễn đạt giàu sắc thái và tự nhiên đúng văn phong học thuật: \"varies sharply\", \"combines the highest temperature with the most frequent rain\", \"occupies a moderate middle ground\", \"enjoys considerably more sunlight\", \"averages a mild 21°C\", \"an equally marked contrast\", \"remains overwhelmingly dry\". Phân biệt chuẩn \"as much sunshine\" (không đếm được) và \"as many [rainy days]\" (đếm được).",
+        "**GRA**: Kiểm soát ngữ pháp chắc chắn và linh hoạt: cấu trúc đồng vị gọn (\"three degrees warmer than City A (28°C)\", \"double the sunshine total of City D\"), cụm giới từ mở đầu câu (\"At 12°C and 110 hours, City D is...\"), phân từ chỉ kèm theo (\"recording 330 hours compared with...\", \"seeing rain on just 2 days\"), thì hiện tại đơn chính xác xuyên suốt."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ 12 số liệu nhưng overview chưa nhắc đến vị trí trung bình của City C, và thân 1 liệt kê lần lượt từng thành phố (\"City A receives... City B is hotter... City C has... City D has...\") thiếu các phép đối chiếu tỷ lệ.",
+      "band8": "Overview bao quát đủ cả bốn thành phố kể cả \"City C occupies a moderate middle ground\", còn thân bài làm nổi bật quan hệ số liệu qua đối chiếu chính xác (\"double the sunshine total of City D\", \"19°C colder than City B\", \"a third as much sunshine\", \"a ninth as many as City B\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Lệ thuộc vào loạt từ nối cố định đầu câu (\"Overall, it is clear that\", \"In addition\", \"Firstly\", \"Furthermore\", \"Moreover\").",
+      "band8": "Mạch ý chuyển bằng câu chủ đề định hướng (\"Rainfall shows an equally marked contrast\") và liên từ tương phản gọn (\"Yet\", \"whereas\", \"Conversely\"), không gây cảm giác gượng ép."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lặp từ \"has / highest / lowest / figures\" và có cụm chưa tự nhiên như \"the days of rain\", \"rain days\", \"the lowest amount of sunshine\".",
+      "band8": "Đa dạng hóa động từ và cụm mô tả thời tiết rất tự nhiên (\"recording 330 hours\", \"averages a mild 21°C\", \"remains overwhelmingly dry\", \"seeing rain on just 2 days\") và phân biệt chính xác \"as much\" với \"as many\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp nhỏ về thiếu mạo từ (\"and average temperature\"), số ít/nhiều (\"the highest numbers of rain days\") và hòa hợp chủ–vị (\"City C fall\").",
+      "band8": "Sử dụng nhuần nhuyễn cụm đồng vị, phân từ hiện tại/quá khứ (\"closely followed by\", \"seeing rain on\"), cụm giới từ đầu câu (\"At 12°C and 110 hours\") và không mắc lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "City B experiences the highest numbers of rain days in July.",
+      "dung": "City B experiences the highest number of rainy days in July.",
+      "viSao": "Khi nêu một chỉ số của một thành phố phải dùng danh từ số ít \"the highest number of\" (không thêm \"s\"), đồng thời dùng tính từ \"rainy days\" tự nhiên hơn \"rain days\"."
+    },
+    {
+      "sai": "City D has only 110 hours of sunshine and average temperature of 12°C.",
+      "dung": "City D has only 110 hours of sunshine and an average temperature of 12°C.",
+      "viSao": "\"Average temperature\" là cụm danh từ đếm được số ít nên bắt buộc có mạo từ \"an\" đứng trước."
+    },
+    {
+      "sai": "City D has a third as many sunshine as City A.",
+      "dung": "City D receives a third as much sunshine as City A.",
+      "viSao": "\"Sunshine\" là danh từ không đếm được nên phải đi với \"much\" (chỉ \"rainy days\" và \"hours\" mới dùng \"many\")."
+    },
+    {
+      "sai": "City B had 18 rain days and 31°C in July.",
+      "dung": "City B has 18 rainy days and an average temperature of 31°C in July.",
+      "viSao": "Ba lỗi thường gặp: (1) bảng không ghi năm quá khứ nên phải dùng thì hiện tại đơn (\"has\"); (2) dùng tính từ \"rainy days\" tự nhiên hơn \"rain days\"; (3) lỗi zeugma — không ghép chung một động từ \"has/had\" cho hai đối tượng khác loại (\"18 rainy days\" và \"31°C\"), mà cần viết rõ danh từ \"an average temperature of 31°C\"."
+    },
+    {
+      "sai": "City D is cold at 12°C because it is in the southern hemisphere.",
+      "dung": "City D is the coolest location, averaging just 12°C in July.",
+      "viSao": "Bảng không hề cho biết vị trí bán cầu của các thành phố; thêm suy đoán địa lý là lỗi đưa thông tin ngoài đề trong Task 1."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "noi-079",
+  "nhom": "trai-nghiem",
+  "ten": "A time when you got lost in an unfamiliar place",
+  "tenVi": "Một lần bạn bị lạc ở nơi xa lạ",
+  "moTa": "Part 1: maps & directions · local travel · Part 2: a time when you got lost in an unfamiliar place · Part 3: navigation skills, technology dependence and exploring unfamiliar places",
+  "part1": [
+    {
+      "chuDe": "Maps and directions",
+      "cau": [
+        "Do you think you have a good sense of direction?",
+        "Do you usually rely on digital maps when you visit a new neighbourhood?",
+        "How do you feel when a stranger stops you to ask for directions?"
+      ]
+    },
+    {
+      "chuDe": "Local travel",
+      "cau": [
+        "Do you enjoy exploring unfamiliar parts of your own city?",
+        "Have you ever visited a small town or village where it was hard to get around?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you got lost in an unfamiliar place.\n\nYou should say:\n• where you were going\n• how you ended up getting lost\n• what you did to find your way back\n\nand explain how you felt about the experience afterwards.",
+    "goiY": [
+      "Chọn MỘT tình huống bị lạc có bối cảnh cụ thể (đi du lịch một mình ở Đà Lạt, vào hẻm sâu tìm quán cà phê, lạc trong khu phố cổ…) để dễ tả chi tiết cảm quan như sương mù, con dốc, hàng rào giống hệt nhau.",
+      "Đi đúng 4 ý theo mạch kịch tính tăng dần: định đi đâu và vì sao chủ quan → bước ngoặt khiến bạn lạc (hết pin, rẽ tắt, mất sóng) → cách xử lý để tìm đường về → cảm xúc sau khi nhìn lại.",
+      "Chú ý tách rõ cảm xúc \"lúc đó\" (at the time — bối rối, hơi ngượng) và \"sau này nhìn lại\" (looking back — thấy đáng nhớ, học được bài học), tránh chỉ nói một câu \"I felt happy at the end\".",
+      "Kiểm soát chặt thì quá khứ: quá khứ đơn cho chuỗi sự kiện chính; quá khứ hoàn thành cho bối cảnh xảy ra trước (\"a thick mist had crept down…\"); quá khứ tiếp diễn cho hành động đang diễn ra lúc gặp người giúp đỡ.",
+      "Dùng một vài cụm tự nhiên về phương hướng như \"lose my bearings\", \"off track\", \"swallow my pride\", \"catch sight of a landmark\". Khép bài bằng một câu điều kiện đảo ngữ (\"Had my phone not died…\") để tạo ấn tượng band 8."
+    ],
+    "cauChot": [
+      "Do you still rely on your phone as much when you travel now?",
+      "Have you ever been back to that place since then?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Navigation and technology",
+      "cau": [
+        "How has the way people find their way around changed compared with twenty years ago?",
+        "Why do some people seem to navigate effortlessly while others get disoriented very easily?",
+        "To what extent has relying on GPS apps weakened our natural sense of direction?"
+      ]
+    },
+    {
+      "chuDe": "Exploring unfamiliar places",
+      "cau": [
+        "What would happen if digital navigation services suddenly became unavailable for a whole week in a major city?",
+        "Do you think traditional paper maps will disappear completely in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you got lost in an unfamiliar place.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a time I got completely lost in Da Lat about two years ago. I was taking a short solo trip right after finishing my final university exams, and one late afternoon I decided to walk to a quiet hillside cafe that I'd seen on a travel blog. The place was supposed to be only twenty minutes away from my guesthouse, so I didn't bother bringing a power bank or checking the route carefully.\n\nEverything was fine at first, and then my map app suggested a shortcut through some narrow residential lanes. Actually, it was around four — no, closer to five o'clock — and the chilly mountain air made my phone battery ran off really fast. Before I reached the cafe, the screen went completely black. I mean, I tried to keep walking uphill because I thought I remembered the road, and then I somehow ended up walking in circles. Because every streets on the hillside had similar concrete walls and little flower gardens, I honestly couldn't tell which way led back to town, and the sky gets dark very quickly in Da Lat.\n\nAfter wandering around for nearly forty minutes, I stopped outside a small grocery shop and asked the woman running it for help. She laughed warmly when I described the cafe, because I had walked in the exact opposite direction. She gave me a really helpful advice, sketched a rough route on a scrap of paper, and pointed me towards the main market road.\n\nLooking back, I felt embarrassed at the moment because I'd been too dependent on my phone. Still, once I found my way back, I actually laughed about it, and it reminded me to pay more attention to real landmarks instead of staring at a screen.",
+      "phanTich": [
+        "**FC**: câu chuyện đi đủ 4 ý theo trình tự thời gian dễ theo dõi và có độ dài tốt (~295 từ). Vẫn còn dấu hiệu band 7 ở việc lặp từ nối (\"and then\" 2 lần, \"actually\" 2 lần, \"really\" 2 lần) cùng một chỗ tự sửa nhẹ (\"around four — no, closer to five o'clock\") và cụm đệm \"I mean\".",
+        "**LR**: có một số cụm khá tự nhiên cho chủ đề du lịch – đường sá (\"walking in circles\", \"sketched a rough route\", \"scrap of paper\", \"real landmarks\"), nhưng còn hai chỗ dùng sai cụm từ: \"battery ran off\" (phải là \"ran out\" hoặc \"died\") và \"felt embarrassed at the moment\" (\"at the moment\" dùng cho hiện tại; quá khứ phải nói \"at the time\").",
+        "**GRA**: dùng được quá khứ tiếp diễn, quá khứ hoàn thành (\"I'd seen\", \"I had walked\") và câu phức với \"once\". Còn 3 lỗi ngữ pháp nhỏ kiểu người Việt: \"every streets\" (sau \"every\" là danh từ số ít \"every street\"), trượt thì về hiện tại đơn ở \"the sky gets dark\" (phải là \"got dark\" hoặc \"was getting dark\") và dùng mạo từ \"a\" với danh từ không đếm được ở \"a really helpful advice\" (phải là \"some really helpful advice\").",
+        "**P**: chú ý âm cuối /t/ và /d/ ở các động từ quá khứ \"reached\" /t/, \"laughed\" /t/, \"sketched\" /t/, \"wandered\" /d/; trọng âm \"residential\" /ˌrezɪˈdenʃl/ âm ba, \"opposite\" /ˈɒpəzɪt/ âm đầu, \"embarrassed\" /ɪmˈbærəst/ âm hai; giữ tốc độ ổn định sau đoạn tự sửa giờ để câu không bị chững lại.",
+        "**Muốn lên band 8.0**: sửa 3 lỗi ngữ pháp về \"every + N số ít\", thống nhất thì quá khứ, bỏ \"a\" trước \"advice\"; thay \"ran off / at the moment\" bằng collocation chuẩn; và thêm chi tiết cảm quan sống động hơn cùng một cấu trúc điều kiện nâng cao ở câu kết."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you got lost in an unfamiliar place.",
+      "band": "Band 8.0",
+      "s": "A time I lost my bearings completely happened about two years ago in Da Lat, during a short break after I'd wrapped up my final university project. One misty late afternoon, I set off on foot for a tiny coffee roastery tucked away in the pine hills. Because it looked barely two kilometres from my guesthouse on the map, I left my power bank behind, feeling blissfully overconfident.\n\nThings went sideways when my navigation app nudged me off the main road onto a shortcut through winding terraced alleys. The chilly highland air drained the last ten percent of my battery in minutes, and before I could even screenshot the route, the screen went dead. By then a thick mist had crept down the slope, and every narrow lane looked interchangeable — the same weathered concrete gates, the same barking dogs behind them. After twenty minutes of looping past the exact same blue mailbox twice, it dawned on me that I'd wandered thoroughly off track.\n\nEventually I swallowed my pride and approached an elderly flower grower who was trimming chrysanthemums outside her gate. She didn't recognise the roastery's English name, yet without hesitating she put down her shears and walked me two steep corners back to a main junction where I could catch sight of the town's radio tower. Before leaving, she even pointed me towards a tiny pavement stall selling steaming hot soy milk.\n\nAt the time I felt mildly foolish for trusting a blinking dot over my own eyes. Looking back, though, getting lost turned out to be the highlight of that trip. Had my phone not died, I'd have rushed straight to a trendy cafe and missed the warmest twenty minutes of genuine hospitality I experienced all weekend.",
+      "phanTich": [
+        "**FC**: kể chuyện cực kỳ cuốn hút, tự nhiên như đang thuật lại ký ức thật với nhịp độ lên xuống rõ ràng (chủ quan rời nhà nghỉ → rẽ tắt, sập nguồn, sương mù xuống → gặp bà cụ trồng hoa → nhìn lại đầy trân trọng). Chuyển ý linh hoạt bằng diễn biến thời gian và trạng thái (\"Things went sideways when…\", \"By then…\", \"Eventually…\", \"At the time… Looking back, though…\").",
+        "**LR**: vốn từ rộng, giàu hình ảnh nhưng hoàn toàn vừa tầm văn nói tự nhiên: \"lost my bearings\", \"tucked away\", \"blissfully overconfident\", \"went sideways\", \"winding terraced alleys\", \"interchangeable\", \"it dawned on me\", \"off track\", \"swallowed my pride\", \"catch sight of\", \"genuine hospitality\".",
+        "**GRA**: sử dụng chính xác và biến hoá nhiều cấu trúc phức: quá khứ hoàn thành đặt nền (\"I'd wrapped up\", \"had crept\", \"I'd wandered\"), cụm phân từ (\"feeling blissfully overconfident\", \"tucked away\", \"selling steaming hot soy milk\"), cấu trúc nhấn \"it dawned on me that…\", và đảo ngữ điều kiện loại 3 khép bài đầy cảm xúc (\"Had my phone not died, I'd have rushed straight… and missed…\").",
+        "**P**: trọng âm chuẩn ở \"interchangeable\" /ˌɪntəˈtʃeɪndʒəbl/ âm ba, \"chrysanthemums\" /krɪˈzænθəməmz/ âm hai, \"hospitality\" /ˌhɒspɪˈtæləti/ âm ba; đọc rõ đuôi -ed ở \"wrapped\" /t/, \"drained\" /d/, \"approached\" /t/, \"rushed\" /t/; nối âm \"set‿off‿on‿foot\", \"dawned‿on‿me\", \"turned‿out\"; ngắt nhịp ngắn trước \"the exact same blue mailbox twice\" để tạo nhấn hài hước."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you think you have a good sense of direction?",
+      "band": "Band 8.0",
+      "s": "Fairly decent, I'd say, as long as I'm outdoors and can spot a few landmarks. Once I've walked a neighbourhood twice, I usually build a rough mental map without thinking about it. Put me inside a huge shopping mall or an underground car park, though, and all of that goes straight out the window — I'm almost guaranteed to come out on the wrong street.",
+      "phanTich": [
+        "**FC**: trả lời cân bằng ngay lập tức (khá ổn ở ngoài trời ↔ tệ hẳn trong trung tâm thương mại/hầm xe), kèm hình ảnh đời thường dí dỏm. Dài ~65 từ, tự nhiên đúng khung Part 1.",
+        "**LR**: từ vựng tự nhiên, đúng văn nói: \"fairly decent\", \"spot a few landmarks\", \"build a rough mental map\", \"goes straight out the window\" (thành ngữ dùng một lần, duyên dáng), \"almost guaranteed to\".",
+        "**GRA**: điều kiện với \"as long as\", mệnh đề thời gian với \"Once\", và câu điều kiện mệnh lệnh thức văn nói \"Put me inside…, though, and all of that goes…\" — rất tự nhiên ở band 8.",
+        "**P**: nhấn tương phản \"OUTdoors\" ↔ \"INside a huge shopping mall\", \"WRONG street\"; trọng âm \"landmarks\" /ˈlændmɑːks/ âm đầu, \"guaranteed\" /ˌɡærənˈtiːd/ âm ba; nối âm \"as‿long‿as\", \"come‿out‿on\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent has relying on GPS apps weakened our natural sense of direction?",
+      "band": "Band 8.0",
+      "s": "Quite considerably, I think, although it's probably less about losing an ability forever and more about letting a skill go rusty. When you follow turn-by-turn voice prompts, your brain barely needs to register street names, sun direction, or how two neighbourhoods connect — you just obey the next arrow. I've noticed it in myself: I can drive to a friend's district five times using my phone and still draw a blank the sixth time if my signal drops. That said, GPS hasn't wiped out spatial awareness for everyone. Delivery riders and taxi drivers still build remarkably detailed mental maps because they're actively scanning traffic and shortcuts all day. So it's really passive reliance, rather than the technology itself, that dulls our instincts.",
+      "phanTich": [
+        "**FC**: câu hỏi mức độ ⇒ định mức rõ ngay từ đầu (\"Quite considerably\") rồi tinh chỉnh sắc thái (không mất vĩnh viễn mà bị \"gỉ\" do ít dùng) → giải thích cơ chế não bộ → ví dụ cá nhân ngắn → nhượng bộ bằng nhóm tài xế giao hàng → đúc kết nguyên nhân cốt lõi là sự lệ thuộc thụ động.",
+        "**LR**: chọn từ sắc bén và chính xác: \"go rusty\", \"turn-by-turn voice prompts\", \"register street names\", \"draw a blank\", \"wiped out spatial awareness\", \"passive reliance\", \"dulls our instincts\".",
+        "**GRA**: cấu trúc đối chiếu \"less about + V-ing… and more about + V-ing\", mệnh đề danh ngữ \"how two neighbourhoods connect\", nhượng bộ \"That said…\", và câu chẻ khép bài \"it's really passive reliance, rather than the technology itself, that dulls our instincts\".",
+        "**P**: trọng âm \"considerably\" /kənˈsɪdərəbli/ âm hai, \"spatial\" /ˈspeɪʃl/ âm đầu, \"remarkably\" /rɪˈmɑːkəbli/ âm hai, \"reliance\" /rɪˈlaɪəns/ âm hai; nhấn tương phản \"PASsive reliance\" ↔ \"the techNOlogy itself\" và hạ giọng dứt khoát ở \"dulls our instincts\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if digital navigation services suddenly became unavailable for a whole week in a major city?",
+      "band": "Band 8.0",
+      "s": "For the first couple of days, it would be mild chaos, especially in sprawling cities with dense webs of backstreets. Ride-hailing and food delivery platforms would virtually grind to a halt, since their entire model depends on real-time routing and live traffic updates. Commuters heading anywhere unfamiliar would probably cause smaller bottlenecks simply by slowing down to read street signs. By day three or four, though, I suspect people would adapt surprisingly quickly. Older locals and shopkeepers would suddenly become the most valuable guides on the block, and people would start planning routes ahead instead of improvising on the move. Ironically, it might even force a bit more face-to-face conversation between strangers — though nobody would actually want to give up live traffic alerts for good.",
+      "phanTich": [
+        "**FC**: xử lý câu hỏi giả định theo tiến trình thời gian (2 ngày đầu hỗn loạn, nhất là dịch vụ giao hàng/xe công nghệ → từ ngày thứ ba thích nghi nhanh) rồi kết bằng một nhận xét hóm hỉnh kèm giới hạn thực tế (\"though nobody would actually want…\"). Rất có chiều sâu và thực tế.",
+        "**LR**: từ vựng đô thị – công nghệ tự nhiên, chuẩn xác: \"sprawling cities\", \"dense webs of backstreets\", \"ride-hailing\", \"grind to a halt\", \"real-time routing\", \"bottlenecks\", \"improvising on the move\", \"for good\".",
+        "**GRA**: duy trì nhất quán câu điều kiện loại 2 giả định (\"would be\", \"would virtually grind\", \"would probably cause\", \"would adapt\", \"might even force\"), mệnh đề phân từ rút gọn (\"Commuters heading anywhere unfamiliar…\"), và cách dùng \"by + V-ing\" chỉ phương tiện.",
+        "**P**: trọng âm \"unavailable\" /ˌʌnəˈveɪləbl/ âm ba, \"platforms\" /ˈplætfɔːmz/ âm đầu, \"virtually\" /ˈvɜːtʃuəli/ âm đầu, \"ironically\" /aɪˈrɒnɪkli/ âm hai; đọc rõ âm cuối /s/ /z/ trong \"updates\", \"bottlenecks\", \"alerts\" và nhấn nhẹ \"for GOOD\" ở cuối câu."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Kể đủ 4 ý nhưng lặp lại một số từ nối (\"and then\", \"actually\") và có chỗ ngập ngừng chỉnh lại chi tiết (\"around four — no, closer to five o'clock\", \"I mean, I tried…\").",
+      "band8": "Chuyển cảnh mạch lạc theo đúng nhịp câu chuyện (\"Things went sideways when…\", \"By then…\", \"Eventually…\", \"At the time… Looking back, though…\"), không ngập ngừng tìm từ và kết bài gọn gàng."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng nhìn chung rõ nhưng mắc hai lỗi cụm từ tự nhiên (\"battery ran off\" thay vì \"ran out / died\" và \"at the moment\" thay vì \"at the time\") cùng cách tả cảnh còn đơn giản.",
+      "band8": "Từ vựng giàu sức gợi và chuẩn xác hoàn toàn (\"lost my bearings\", \"blissfully overconfident\", \"winding terraced alleys\", \"interchangeable\", \"swallowed my pride\", \"genuine hospitality\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn 3 lỗi ngữ pháp nhỏ (\"every streets\", trượt thì \"the sky gets dark\", dùng \"a\" với danh từ không đếm được \"a really helpful advice\") làm giảm độ ổn định câu.",
+      "band8": "Không lỗi ngữ pháp, kết hợp tự nhiên quá khứ hoàn thành, phân từ (\"feeling blissfully overconfident\"), cấu trúc \"it dawned on me that…\" và đảo ngữ điều kiện loại 3 (\"Had my phone not died, I'd have rushed…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Dễ nuốt đuôi -ed của chuỗi động từ quá khứ (\"reached\", \"laughed\", \"sketched\") và khựng nhẹ ở chỗ tự sửa thời gian.",
+      "band8": "Kiểm soát chắc trọng âm các từ dài (\"interchangeable\", \"chrysanthemums\", \"hospitality\"), nối âm mượt (\"set‿off‿on‿foot\", \"dawned‿on‿me\") và biết ngắt nhịp nhấn ý hài hước."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "lose one's bearings",
+      "vi": "mất phương hướng, không còn biết mình đang ở đâu",
+      "viDu": "Once the fog rolled in over the hillside, I completely lost my bearings within ten minutes."
+    },
+    {
+      "en": "tucked away",
+      "vi": "nằm khuất, ẩn mình ở một góc yên tĩnh khó tìm",
+      "viDu": "We were looking for a small noodle shop tucked away at the end of a narrow alley."
+    },
+    {
+      "en": "go sideways",
+      "vi": "đi chệch hướng, bắt đầu gặp rắc rối bất ngờ",
+      "viDu": "Our weekend road trip went sideways as soon as my phone lost reception in the mountains."
+    },
+    {
+      "en": "wander off track",
+      "vi": "đi chệch khỏi lộ trình ban đầu",
+      "viDu": "Without clear road signs, it is surprisingly easy to wander off track in an unfamiliar town."
+    },
+    {
+      "en": "swallow one's pride",
+      "vi": "gạt bỏ sĩ diện (để nhờ giúp đỡ hoặc nhận sai)",
+      "viDu": "After circling the same block twice, I finally swallowed my pride and asked a security guard for directions."
+    },
+    {
+      "en": "dawn on someone",
+      "vi": "chợt vỡ lẽ, bất ngờ nhận ra điều gì",
+      "viDu": "It suddenly dawned on me that I had been walking away from the train station the whole time."
+    },
+    {
+      "en": "go rusty",
+      "vi": "bị mai một, lục nghề vì lâu không dùng đến",
+      "viDu": "My natural sense of direction has gone rather rusty since I started relying on map apps every day."
+    },
+    {
+      "en": "draw a blank",
+      "vi": "đầu óc trống rỗng, không nhớ nổi điều gì",
+      "viDu": "Even though I had visited that district before, I drew a complete blank when my phone battery died."
+    },
+    {
+      "en": "grind to a halt",
+      "vi": "dừng trệ hoàn toàn, tê liệt",
+      "viDu": "Without live GPS routing, most urban delivery services would quickly grind to a halt."
+    },
+    {
+      "en": "improvise on the move",
+      "vi": "tùy cơ ứng biến ngay trong lúc di chuyển",
+      "viDu": "Instead of memorising routes beforehand, younger commuters are used to improvising on the move."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "My phone battery ran off, so I couldn't open the map.",
+      "dung": "My phone battery ran out (or died), so I couldn't open the map.",
+      "viSao": "Hết pin dùng \"run out\" hoặc \"die\", không dùng \"run off\" (nghĩa là bỏ chạy)."
+    },
+    {
+      "sai": "She gave me a really helpful advice to find the main road.",
+      "dung": "She gave me some really helpful advice on how to find the main road.",
+      "viSao": "\"Advice\" là danh từ không đếm được trong tiếng Anh nên không dùng mạo từ \"a\" phía trước (dùng \"some advice\" hoặc \"a piece of advice\")."
+    },
+    {
+      "sai": "Every streets looked the same and I felt scared at the moment.",
+      "dung": "Every street looked the same and I felt nervous at the time.",
+      "viSao": "Sau \"every\" luôn là danh từ số ít (\"every street\"); và để chỉ \"vào lúc đó\" trong quá khứ phải dùng \"at the time\", còn \"at the moment\" chỉ hiện tại."
+    },
+    {
+      "sai": "I asked a local woman the way to come back my hotel.",
+      "dung": "I asked a local woman for directions back to my hotel.",
+      "viSao": "Không dịch từng chữ \"quay về khách sạn\" thành \"come back my hotel\" (thiếu giới từ \"to\"); tự nhiên hơn là \"ask someone for directions back to…\"."
+    },
+    {
+      "sai": "Phát âm \"opposite\" thành /ɒˈpɒzɪt/ (nhấn âm hai) hoặc nuốt âm /t/ ở cuối \"lost\", \"left\", \"reached\".",
+      "dung": "\"opposite\" /ˈɒpəzɪt/ (nhấn âm đầu) và bật nhẹ âm cuối /t/ ở \"lost\", \"left\", \"reached\".",
+      "viSao": "Nuốt âm cuối /t/ khiến người nghe khó phân biệt thì quá khứ và dễ nhầm \"lost\" với \"loss\"."
+    }
+  ]
+}

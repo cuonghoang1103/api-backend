@@ -1,0 +1,111 @@
+{
+  "id": "viet2-070",
+  "task": 2,
+  "dang": "adv-disadv",
+  "chuDe": "finance",
+  "ten": "Moving towards a completely cashless society",
+  "de": "In an increasing number of countries, people rely on mobile apps and bank cards for almost every purchase, and some predict that physical cash will soon disappear altogether.\n\nDo the advantages of a completely cashless society outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Ở ngày càng nhiều quốc gia, người dân dựa vào ứng dụng di động và thẻ ngân hàng cho hầu hết mọi giao dịch mua sắm, và một số người dự đoán tiền mặt sẽ sớm biến mất hoàn toàn.\n\nLiệu những lợi ích của một xã hội hoàn toàn không tiền mặt có vượt trội hơn những bất lợi hay không?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo những ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại xu hướng thanh toán số và viễn cảnh tiền mặt biến mất hoàn toàn; đưa ra lập trường đánh giá rõ ngay từ đầu: dù thanh toán số rất tiện lợi và minh bạch, những bất lợi của việc XÓA BỎ HOÀN TOÀN tiền mặt (loại trừ tài chính, rủi ro sập hệ thống, mất quyền riêng tư) vẫn nặng hơn lợi ích."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Trình bày công tâm các lợi ích của thanh toán không tiền mặt: tốc độ giao dịch nhanh cho người tiêu dùng và cửa hàng nhỏ (giảm thời gian đếm tiền, tránh tiền giả), đồng thời tạo dấu vết kiểm toán giúp cơ quan thuế hạn chế kinh tế ngầm và rửa tiền."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Phân tích vì sao bất lợi của việc bỏ hẳn tiền mặt vượt trội hơn lợi ích: (1) loại trừ người cao tuổi, người không có tài khoản ngân hàng hoặc tiểu thương vùng nông thôn phải gánh phí giao dịch thẻ; (2) tạo điểm yếu hệ thống khi mất điện, lỗi ngân hàng hoặc tấn công mạng làm tê liệt giao dịch thiết yếu; (3) xóa bỏ lớp riêng tư tài chính thường ngày khi mọi khoản chi đều bị tổ chức trung gian ghi lại."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại: thanh toán số nên được khuyến khích rộng rãi, nhưng giữ tiền mặt như một phương án dự phòng là cần thiết vì cái giá của việc loại bỏ hoàn toàn quá lớn."
+    }
+  ],
+  "tuVung": [
+    { "en": "streamline everyday commerce", "vi": "tinh giản / làm trơn tru các giao dịch thương mại hằng ngày" },
+    { "en": "counterfeit banknotes", "vi": "tiền giấy giả" },
+    { "en": "an electronic audit trail", "vi": "dấu vết kiểm toán điện tử" },
+    { "en": "curb tax evasion", "vi": "kiềm chế tình trạng trốn thuế" },
+    { "en": "launder illicit funds", "vi": "rửa tiền bất hợp pháp" },
+    { "en": "financial exclusion", "vi": "sự loại trừ tài chính (bị gạt khỏi hệ thống tài chính)" },
+    { "en": "card-processing fees", "vi": "phí xử lý giao dịch thẻ" },
+    { "en": "a single point of failure", "vi": "điểm yếu duy nhất dễ làm sập toàn hệ thống" },
+    { "en": "financial privacy", "vi": "quyền riêng tư tài chính" },
+    { "en": "a reliable fallback", "vi": "phương án dự phòng đáng tin cậy" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Digital payment methods such as banking apps and contactless cards have become part of everyday life in many nations, leading some people to expect the complete disappearance of coins and banknotes. In my opinion, although a cashless society brings certain risks, its advantages still outweigh its disadvantages.\n\nFirstly, paying digitally makes daily transactions much more convenient and secure for ordinary consumers. People do not need to carry heavy wallets, search for small change or worrying about losing cash on crowded buses. For shops and restaurants, electronic systems make payments become faster during busy hours and save staff time when counting money at the end of the day. Moreover, because every transfer leaves a clear digital record, governments can track business income more easily, which helps reduce tax evasion and reduce the crime rate of stealing money from small stores.\n\nOn the other hand, removing physical cash completely would create clear difficulties for some vulnerable groups in society. Older people who are not familiar in using smartphones, as well as low-income citizens without bank accounts, could struggle to buy basic goods like groceries or bus tickets. Because digital systems depend on electricity and internet connections, so a technical failure or power cut can suddenly stop people from shopping. However, these problems can be solved if banks improve their security systems and local authorities provide free digital training for elderly residents.\n\nIn conclusion, while the shift away from cash raises concerns about technology failures and elderly users, the benefits of speed, convenience and financial transparency are far greater. With proper support from governments and banks, moving towards a cashless society is largely a positive step forward.",
+      "nhanXet": [
+        "**TR** Trả lời đúng câu hỏi \"outweigh\" với lập trường rõ ràng (lợi ích vượt trội hơn bất lợi) và bàn cả hai mặt. Tuy nhiên, phần phản biện các bất lợi ở cuối thân 2 còn hơi giản đơn và lạc quan quá mức (\"these problems can be solved if banks improve their security systems...\") mà chưa giải quyết được gốc rễ như mất điện diện rộng hay quyền riêng tư, cũng chưa chú ý đủ tới mức độ tuyệt đối của cụm \"completely cashless\".",
+        "**CC** Bố cục 4 đoạn rõ ràng, dễ theo dõi. Cách liên kết còn mang hơi hướng công thức band 7 với chuỗi từ nối đầu câu lặp nhịp (\"Firstly\", \"Moreover\", \"On the other hand\", \"However\", \"In conclusion\").",
+        "**LR** Từ vựng chủ đề tài chính – thanh toán khá tốt (\"contactless cards\", \"tax evasion\", \"financial transparency\"), nhưng có hai cụm diễn đạt rườm rà/chưa tự nhiên: \"make payments become faster\" (thừa \"become\" → \"make payments faster\" hoặc \"speed up payments\") và \"reduce the crime rate of stealing money\" (lủng củng → \"reduce theft and robbery\").",
+        "**GRA** Viết được câu phức có mệnh đề quan hệ không xác định (\"which helps reduce...\") và câu điều kiện loại 1. Tuy nhiên còn 3 lỗi ngữ pháp rõ của người Việt: (1) \"carry heavy wallets, search for small change or worrying about\" lệch cấu trúc song song → \"carry heavy wallets, search for small change or worry about\"; (2) \"familiar in using\" sai giới từ → \"familiar with using\"; (3) \"Because ..., so ...\" dùng thừa hai liên từ nguyên nhân – kết quả trong cùng một câu → bỏ \"so\".",
+        "**Muốn lên band 8.0** Khai thác sâu hơn tính chất \"hoàn toàn không tiền mặt\" (so sánh giữa thanh toán số phổ biến với việc xoá sổ hoàn toàn tiền mặt), mở rộng chiều sâu của các rủi ro (quyền riêng tư, phí giao dịch cho hộ kinh doanh nhỏ) và loại bỏ lỗi cấu trúc song song, giới từ, cũng như cặp \"Because… so…\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Mobile wallets and contactless cards now handle the majority of everyday purchases in many economies, prompting predictions that coins and banknotes will soon vanish altogether. Although digital payments offer undeniable gains in convenience and oversight, I believe the disadvantages of eliminating physical cash completely outweigh those benefits.\n\nThere is no doubt that electronic payments streamline everyday commerce. Commuters can tap a phone to board a train without fumbling for change, while cafés and supermarkets spend far less time counting tills, transporting cash or checking for counterfeit banknotes. On a broader scale, electronic transactions leave an audit trail that helps tax authorities curb under-the-table income and makes it harder for criminal networks to launder illicit funds. For most urban consumers during ordinary times, a digital system feels faster, cleaner and safer.\n\nYet abolishing banknotes altogether would turn that convenience into a serious vulnerability. First, a completely cashless economy deepens financial exclusion: elderly pensioners unfamiliar with smartphones, travellers without local accounts and rural market vendors operating on thin margins—who can ill afford card-processing fees—would all be placed at a disadvantage. Second, relying exclusively on electronic networks creates a single point of failure. When a storm knocks out power lines, or when a banking glitch or cyberattack disrupts payment servers, an entire city can lose the ability to buy food and medicine within minutes. Finally, when every prescription, donation and bus fare is logged by private payment processors, ordinary citizens surrender an everyday layer of financial privacy that physical cash quietly protects.\n\nIn conclusion, digital payments clearly merit widespread adoption because of their speed and transparency. Even so, the risks of exclusion, system fragility and lost privacy are too steep to justify banning banknotes altogether; physical cash should remain available as a reliable fallback.",
+      "nhanXet": [
+        "**TR** Nắm trúng trọng tâm của từ khoá \"completely cashless\": công nhận đầy đủ lợi ích của thanh toán số nhưng chỉ ra thuyết phục vì sao việc xoá bỏ hoàn toàn tiền mặt lại gây ra ba bất lợi nặng nề hơn (loại trừ tài chính, điểm yếu hệ thống, mất quyền riêng tư). Lập trường rõ ràng, sắc bén và nhất quán từ câu luận điểm tới câu kết.",
+        "**CC** Cấu trúc 4 đoạn cân xứng; bước chuyển từ thân 1 sang thân 2 bằng câu nối mang tính đối lập sắc nét (\"Yet abolishing banknotes altogether would turn that convenience into a serious vulnerability.\") gắn chặt hai đoạn bằng chính logic nội dung. Tham chiếu (\"those benefits\", \"that convenience\", \"Even so\") hoạt động tự nhiên, không phô bày dấu nối cơ học.",
+        "**LR** Từ vựng học thuật và tài chính chính xác, giàu hình ảnh thực tế: \"fumbling for change\", \"counting tills\", \"counterfeit banknotes\", \"an audit trail\", \"under-the-table income\", \"thin margins\", \"card-processing fees\", \"a single point of failure\", \"a reliable fallback\". Hoàn toàn không có sáo ngữ hay lỗi kết hợp từ.",
+        "**GRA** Sử dụng linh hoạt và chính xác các cấu trúc phức: phân từ hiện tại đầu câu kết nối nguyên nhân (\"prompting predictions that...\"), mệnh đề nhượng bộ \"Although...\", cấu trúc bổ sung bằng cặp gạch ngang (\"—who can ill afford card-processing fees—\"), mệnh đề thời gian song song (\"When a storm..., or when a banking glitch...\"), và dấu chấm phẩy liên kết hai vế kết luận chặt chẽ."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ hai mặt và chọn lập trường lợi ích vượt trội, nhưng xử lý rủi ro còn đơn giản (\"these problems can be solved if banks improve their security systems\") và chưa tách bạch giữa \"dùng nhiều thanh toán số\" với \"xoá bỏ hoàn toàn tiền mặt\".",
+      "band8": "Đánh trúng sắc thái \"completely cashless\", phát triển sâu cả ba nhóm rủi ro (loại trừ tài chính, điểm yếu hạ tầng, quyền riêng tư) với tình huống cụ thể (bão mất điện, mua thuốc/thực phẩm, phí thẻ của tiểu thương) và đưa ra kết luận giữ tiền mặt làm phương án dự phòng."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa vào chuỗi từ nối quen thuộc ở đầu câu (\"Firstly\", \"Moreover\", \"On the other hand\", \"However\", \"In conclusion\") để dẫn ý giữa các câu và đoạn.",
+      "band8": "Chuyển đoạn bằng câu tổng kết gắn liền ý trước (\"Yet abolishing banknotes altogether would turn that convenience into a serious vulnerability.\") và kết nối mượt nhờ tham chiếu (\"those benefits\", \"Even so\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Có vốn từ chủ đề ở mức khá nhưng còn hai diễn đạt chưa tự nhiên (\"make payments become faster\", \"reduce the crime rate of stealing money\").",
+      "band8": "Dùng thuật ngữ và cụm từ tự nhiên, sắc sảo đúng ngữ cảnh kinh tế – công nghệ (\"streamline everyday commerce\", \"counterfeit banknotes\", \"audit trail\", \"financial exclusion\", \"a single point of failure\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc ba lỗi ngữ pháp đặc trưng của thí sinh Việt: lệch cấu trúc song song (\"search for small change or worrying\"), sai giới từ (\"familiar in using\") và lỗi thừa liên từ kép (\"Because ..., so ...\").",
+      "band8": "Kiểm soát hoàn chỉnh nhiều kiểu câu phức (mệnh đề phân từ \"prompting predictions that...\", cụm xen kẽ \"—who can ill afford...—\", dấu chấm phẩy cân vế ở kết bài) mà không có lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Because digital payments rely on electricity, so a power cut stops shopping.",
+      "dung": "Because digital payments rely on electricity, a power cut stops shopping.",
+      "viSao": "Trong tiếng Việt ta nói \"Bởi vì... nên...\", nhưng trong tiếng Anh chỉ dùng MỘT trong hai liên từ (\"Because...\" HOẶC \"..., so...\"), không bao giờ ghép cả hai trong cùng một câu."
+    },
+    {
+      "sai": "Elderly residents are not familiar in using mobile banking apps.",
+      "dung": "Elderly residents are not familiar with using mobile banking apps.",
+      "viSao": "Tính từ \"familiar\" đi với giới từ \"with\" (quen thuộc với việc gì) hoặc \"to\" (quen thuộc đối với ai), không đi với \"in\"."
+    },
+    {
+      "sai": "Shoppers do not need to carry wallets or worrying about theft.",
+      "dung": "Shoppers do not need to carry wallets or worry about theft.",
+      "viSao": "Hai động từ nối bởi \"or\" sau \"need to\" phải song song cùng dạng nguyên mẫu (\"carry ... or worry\"), không đổi vế sau sang V-ing."
+    },
+    {
+      "sai": "Contactless cards make payments become faster at busy supermarkets.",
+      "dung": "Contactless cards make payments faster at busy supermarkets.",
+      "viSao": "Cấu trúc chuẩn là \"make + tân ngữ + tính từ\" (\"make payments faster\"); thêm \"become\" là thừa và dịch sát chữ từ tiếng Việt \"làm cho... trở nên nhanh hơn\"."
+    },
+    {
+      "sai": "Going cashless can reduce the crime rate of stealing money.",
+      "dung": "Going cashless can reduce theft and robbery.",
+      "viSao": "Diễn đạt \"crime rate of stealing money\" vừa rườm rà vừa sai kết hợp từ; nên dùng trực tiếp danh từ chỉ loại tội phạm như \"theft\", \"petty theft\" hoặc \"robbery\"."
+    }
+  ]
+}

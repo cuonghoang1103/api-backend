@@ -1,0 +1,219 @@
+{
+  "id": "noi-126",
+  "nhom": "truyen-thong",
+  "ten": "A podcast or radio show you enjoy",
+  "tenVi": "Một podcast hoặc chương trình radio bạn thích nghe",
+  "moTa": "Part 1: listening habits · podcasts & radio · Part 2: a podcast or radio show you enjoy listening to · Part 3: audio media, attention and public broadcasting",
+  "part1": [
+    {
+      "chuDe": "Listening habits",
+      "cau": [
+        "Do you prefer listening to audio content or watching videos in your free time?",
+        "When during the day do you usually listen to music or spoken programmes?",
+        "Has the way you listen to audio changed much over the past few years?"
+      ]
+    },
+    {
+      "chuDe": "Podcasts and radio",
+      "cau": [
+        "Are podcasts popular among young people in your country?",
+        "Do you ever listen to traditional radio programmes?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a podcast or radio show that you enjoy listening to.\n\nYou should say:\n• what the show is called and what it is about\n• when and where you usually listen to it\n• what makes the host or format engaging\n\nand explain why you would recommend it to other people.",
+    "goiY": [
+      "Chọn MỘT chương trình có chủ đề cụ thể (công nghệ đời thường, lịch sử đô thị, tài chính cá nhân cho sinh viên, thiết kế sản phẩm…) thay vì nói chung chung \"a podcast about self-improvement\". Ghi 4 từ khoá: SHOW · WHEN/WHERE · FORMAT · WHY RECOMMEND.",
+      "Ý 2 (when & where) gắn với sinh hoạt thật để lời kể sống động: đi xe buýt giờ tan tầm, rửa bát, phơi đồ buổi tối khi mắt đã mỏi vì nhìn màn hình máy tính cả ngày.",
+      "Ý 3 (host/format) đừng chỉ khen \"interesting\" hay \"funny\" — hãy tả CÁCH họ dẫn: hỏi nối tiếp sát điều người nghe thắc mắc, không ngắt lời khách mời, giải thích khái niệm khó bằng ví dụ đời thường. Dùng thì hiện tại đơn cho đặc điểm chương trình, xen quá khứ đơn cho một tập ấn tượng gần đây.",
+      "Ý 4 (why recommend) mở rộng sang giá trị lâu dài: luyện tai nghe tiếng Anh tự nhiên không kịch bản, giữ sự tò mò về thế giới xung quanh, và cho mắt được nghỉ thay vì lướt video ngắn.",
+      "Dùng một cụm văn nói tự nhiên đúng chỗ (\"rest my eyes\", \"goes over your head\", \"zone out\", \"unpack a topic\") và khép bằng nhận xét gọn về vai trò của chương trình trong nhịp sống hằng ngày."
+    ],
+    "cauChot": [
+      "Do you ever listen to the same episode more than once?",
+      "Would you ever consider starting a podcast of your own?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Podcasts and traditional media",
+      "cau": [
+        "How do podcasts differ from traditional radio programmes in the way people use them?",
+        "Why do so many people prefer long-form audio conversations to short news clips nowadays?",
+        "To what extent can independent podcasters replace professional journalists?"
+      ]
+    },
+    {
+      "chuDe": "Audio media and the future",
+      "cau": [
+        "What would happen if most news and educational content shifted entirely from print to audio?",
+        "Do you think traditional radio will still have a meaningful audience in twenty years' time?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a podcast or radio show that you enjoy listening to.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a podcast that I listen to almost every week, which is called Late-Shift Builders. Actually, it's an English show hosted by two former software engineers, and every episode they invite ordinary engineers or designers to talk about systems we use every day, like traffic lights, hospital booking apps, or bus timetables. I found it about a year ago when I was still in my final year at university.\n\nUsually I listen to it on bus — sorry, on the bus when I commute home from my office in Ho Chi Minh City, or sometimes when I'm doing chores like washing dishes at night. Because I work as a junior developer, I spend almost eight hours looking at a screen, so audio is much better for my eyes than watching YouTube. Each episode lasts about forty minutes, which fits my trip quite well.\n\nWhat I like about the hosts is that their style is very relaxed and easy to follow. They don't just ask boring questions from a list; actually, they listen carefully and then ask follow-up questions that a normal listener would want to know. Last month I listen to an episode about how airport luggage belts work, and they explained it so clearly without using too many technical jargon. I mean, even my sister, who studies accounting, could enjoy it.\n\nI would definitely recommend this show to other people, especially students and young workers. First, it gives you a lot of practical informations about how everyday things are built. And then, it's also a great way to practise natural English without feeling like you're studying. So yeah, it's a very useful way to relax after a tired day at work.",
+      "phanTich": [
+        "**FC**: trả lời đủ 4 ý theo đúng thứ tự thẻ và nói được độ dài tốt (~285 từ), ý rõ ràng. Tuy nhiên còn lặp từ nối văn nói (\"Actually\" 2 lần, \"and then\" 2 lần, khép bằng \"So yeah\"), có chỗ tự sửa nhẹ (\"on bus — sorry, on the bus\") và ngập ngừng tìm diễn đạt (\"I mean, even my sister…\").",
+        "**LR**: vốn từ đủ linh hoạt cho chủ đề truyền thông và công nghệ (\"former software engineers\", \"follow-up questions\", \"technical jargon\", \"commute home\"), nhưng có vài lựa chọn chưa chuẩn collocation/tính từ: \"after a tired day\" (đúng phải là \"a tiring day\"), \"practical informations\" (danh từ không đếm được), và hơi lặp tính từ đơn giản (\"very relaxed\", \"very useful\").",
+        "**GRA**: dùng được mệnh đề quan hệ không xác định (\"which fits my trip quite well\", \"who studies accounting\") và câu phức có \"without + V-ing\". Tuy vậy có 3 lỗi nhỏ điển hình người Việt hay mắc: quên mạo từ (\"on bus\" dù đã tự sửa), sai thì quá khứ (\"Last month I listen to\" → \"listened to\"), và sai số nhiều với danh từ không đếm được (\"too many technical jargon\" → \"too much technical jargon\"; \"practical informations\" → \"practical information\").",
+        "**P**: cần chú ý âm cuối /t/ và /d/ ở \"last month\", \"explained\" /ɪkˈspleɪnd/, \"relaxed\" /rɪˈlækst/; trọng âm \"engineers\" /ˌendʒɪˈnɪəz/ rơi vào âm cuối, \"developer\" /dɪˈveləpə/ rơi vào âm hai, \"ordinary\" /ˈɔːdnri/ rơi vào âm đầu; nối âm tự nhiên \"listen‿to‿it\", \"fits my trip\".",
+        "**Muốn lên band 8.0**: sửa sạch 3 lỗi ngữ pháp cơ bản (thì quá khứ, danh từ không đếm được, tính từ -ed/-ing), thay \"And then\" / \"So yeah\" bằng chuyển ý gắn nội dung, và thêm một chi tiết cụ thể hơn về cảm giác khác biệt giữa nghe podcast với lướt video ngắn."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a podcast or radio show that you enjoy listening to.",
+      "band": "Band 8.0",
+      "s": "The show I've been hooked on for the past year is an independent podcast called Late-Shift Builders. It's hosted by two former software engineers who interview the people behind everyday systems we rarely think twice about — things like traffic-light timing, hospital queues, or how a city's bus timetable gets rebuilt after a road closure.\n\nI mostly listen to it on the evening bus home through Ho Chi Minh City, or while I'm cooking dinner in my tiny flat. Since I stare at a code editor for eight hours a day, the last thing I want in the evening is another glowing screen. An episode runs for roughly forty-five minutes, which covers the whole ride from my office to my doorstep.\n\nWhat really sets the show apart, though, is the hosts' pacing. Unlike a lot of tech podcasts that chase viral hot takes or worship billionaire founders, they treat each episode like a calm workshop conversation. They leave brief pauses while a guest thinks through an answer, and whenever a term starts to go over a non-specialist's head, one of them gently asks for a plain-English example. I still remember an episode on airport baggage routing where the guest used a kitchen conveyor belt to explain sorting errors — it made a dry topic oddly gripping.\n\nI'd recommend it to pretty much anyone, not just people in IT. On a practical level, it's a painless way to train your ear for unscripted, natural English. More importantly, it restores a bit of quiet curiosity about the ordinary world around you. Compared with endlessly scrolling short clips, coming away from a single thoughtful conversation leaves my mind clearer rather than drained.",
+      "phanTich": [
+        "**FC**: đi mạch lạc qua đủ 4 ý thẻ (tên & nội dung → lúc/nơi nghe → điều khiến người dẫn & format cuốn hút → lý do nên giới thiệu) với chuyển đoạn tự nhiên bằng chủ ngữ và tương phản (\"Since I stare…\", \"What really sets the show apart, though…\", \"On a practical level… More importantly…\"). Ngắt nghỉ vì cấu trúc ý, không lặp từ nối máy móc, khép bài gọn bằng phép so sánh với thói quen lướt video ngắn.",
+        "**LR**: collocation chính xác, giàu sắc thái nhưng không phô từ hiếm: \"hooked on\", \"rarely think twice about\", \"glowing screen\", \"chase viral hot takes\", \"plain-English example\", \"oddly gripping\", \"train your ear for unscripted, natural English\", \"leaves my mind clearer rather than drained\". Thành ngữ \"go over a non-specialist's head\" dùng đúng một lần, đúng ngữ cảnh.",
+        "**GRA**: kiểm soát chắc đa dạng cấu trúc phức gần như không lỗi: mệnh đề quan hệ rút gọn (\"everyday systems we rarely think twice about\"), câu chẻ nhấn mạnh (\"What really sets the show apart, though, is…\"), mệnh đề trạng ngữ tương phản (\"Unlike a lot of tech podcasts that…\"), mệnh đề nhượng bộ/thời gian với \"whenever\", và cụm phân từ quá khứ so sánh (\"Compared with endlessly scrolling short clips, coming away from… leaves…\").",
+        "**P**: nhấn tương phản rõ ở \"the LAST thing I want… is another GLOWing screen\" và \"leaves my mind CLEARer rather than DRAINED\"; trọng âm chuẩn Anh–Anh: \"independent\" /ˌɪndɪˈpendənt/ (âm ba), \"specialist\" /ˈspeʃəlɪst/ (âm đầu), \"curiosity\" /ˌkjʊəriˈɒsəti/ (âm ba), \"conveyor\" /kənˈveɪə/ (âm hai); nối âm \"hooked‿on\", \"sets the show‿apart\", giữ âm cuối /t/ /d/ ở \"rebuilt\", \"drained\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer listening to audio content or watching videos in your free time?",
+      "band": "Band 8.0",
+      "s": "These days I lean towards audio, mainly because my job already keeps me glued to a monitor all day. With a podcast or an audiobook, I can rest my eyes and still get things done around the house, like tidying up or making dinner. That said, if I'm trying to learn something visual — say, a cooking technique or a software tool — a short video obviously beats just hearing someone describe it.",
+      "phanTich": [
+        "**FC**: trả lời thẳng lựa chọn (\"lean towards audio\"), đưa lý do cá nhân kèm ví dụ sinh hoạt, rồi khéo léo thêm ngoại lệ bằng \"That said\" để câu trả lời cân bằng và tự nhiên trong khoảng 70 từ.",
+        "**LR**: cụm văn nói tự nhiên và chính xác: \"lean towards\", \"glued to a monitor\", \"rest my eyes\", \"get things done around the house\", \"beats just hearing someone describe it\".",
+        "**GRA**: kết hợp trôi chảy mệnh đề nguyên nhân (\"mainly because…\"), chêm ví dụ văn nói (\"— say, a cooking technique… —\"), câu điều kiện loại 1 (\"if I'm trying to learn… a short video obviously beats…\") và động từ tri giác + tân ngữ + V nguyên mẫu (\"hearing someone describe it\").",
+        "**P**: nhấn tương phản \"AUdio\" vs \"VISual\"; giảm âm tự nhiên ở \"get things done‿around the house\"; trọng âm \"technique\" /tekˈniːk/ (âm hai), \"obviously\" /ˈɒbviəsli/ (âm đầu)."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do so many people prefer long-form audio conversations to short news clips nowadays?",
+      "band": "Band 8.0",
+      "s": "I think a big part of it is fatigue with how rushed modern media feels. A thirty-second clip almost forces the speaker to oversimplify or sound dramatic just to hold your attention, whereas a ninety-minute conversation gives ideas room to breathe. You actually get to hear someone hesitate, qualify a claim, or admit they aren't sure, which makes the whole discussion feel far more trustworthy. There's also a practical side to it: people are constantly multitasking — commuting, exercising, doing housework — and long audio slots neatly into those stretches of dead time without demanding your eyes. So it's a mix of craving depth and wanting something that fits effortlessly around a busy schedule.",
+      "phanTich": [
+        "**FC**: tách rõ hai tầng nguyên nhân (tâm lý chán ngán tin giật gân ↔ tính thực dụng khi làm nhiều việc cùng lúc), phát triển mỗi ý bằng cơ chế cụ thể (30 giây ép giản lược; nghe người nói chần chừ tạo độ tin cậy), rồi tổng kết một câu gọn bằng \"So it's a mix of…\".",
+        "**LR**: từ vựng sắc nét, đúng register thảo luận: \"fatigue with\", \"oversimplify\", \"gives ideas room to breathe\", \"qualify a claim\", \"trustworthy\", \"slots neatly into\", \"stretches of dead time\", \"craving depth\", \"fits effortlessly around\".",
+        "**GRA**: đối chiếu bằng \"whereas\", động từ tri giác + nguyên mẫu (\"hear someone hesitate, qualify… or admit…\"), mệnh đề quan hệ nối cả mệnh đề trước (\", which makes…\"), cụm liệt kê V-ing giữa hai gạch ngang, và danh động từ song song ở câu kết (\"craving depth and wanting something that…\").",
+        "**P**: trọng âm \"fatigue\" /fəˈtiːɡ/ (âm hai, không đọc thành /ˈfætɪɡ/), \"oversimplify\" /ˌəʊvəˈsɪmplɪfaɪ/ (âm chính ở sim), \"trustworthy\" /ˈtrʌstwɜːði/ (âm đầu), \"effortlessly\" /ˈefətləsli/ (âm đầu); ngắt hơi trước \"whereas\" và nhấn mạnh \"THIRty-second clip\" đối lập với \"NINEty-minute conversation\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent can independent podcasters replace professional journalists?",
+      "band": "Band 8.0",
+      "s": "Only to a limited extent, in my view. Independent hosts are brilliant at commentary, interviewing niche experts, and giving a voice to communities that mainstream outlets overlook. Where they fall short, though, is original investigative reporting. Proper journalism takes budgets, legal backing, editors who double-check every source, and months of quiet fieldwork — things a solo creator working from a spare bedroom simply can't sustain. Worse still, without institutional standards, it's easy for a charismatic host to blur the line between informed analysis and confident guesswork. So I see the two as complementary rather than interchangeable: podcasters can deepen public understanding of a story, but we still rely on newsrooms to uncover and verify the facts in the first place.",
+      "phanTich": [
+        "**FC**: trả lời thẳng mức độ ngay câu đầu (\"Only to a limited extent, in my view\"), thừa nhận thế mạnh của podcaster trước khi chỉ ra giới hạn cốt lõi (phóng sự điều tra & kiểm chứng), rồi kết bằng góc nhìn bổ trợ (\"complementary rather than interchangeable\").",
+        "**LR**: từ vựng chủ đề báo chí chính xác mà không nặng nề: \"niche experts\", \"mainstream outlets\", \"fall short\", \"investigative reporting\", \"legal backing\", \"fieldwork\", \"charismatic host\", \"blur the line between\", \"confident guesswork\", \"complementary rather than interchangeable\".",
+        "**GRA**: câu chẻ \"Where they fall short, though, is…\", đồng vị ngữ tóm tắt sau gạch ngang (\"— things a solo creator working from a spare bedroom simply can't sustain\"), rút gọn mệnh đề với phân từ (\"working from…\"), và cấu trúc \"it's easy for + O + to V\".",
+        "**P**: trọng âm \"investigative\" /ɪnˈvestɪɡətɪv/ (âm hai), \"charismatic\" /ˌkærɪzˈmætɪk/ (âm ba, ch = /k/), \"complementary\" /ˌkɒmplɪˈmentri/ (âm ba), \"interchangeable\" /ˌɪntəˈtʃeɪndʒəbl/ (âm ba); hạ giọng dứt khoát ở \"in the first place\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 đi đủ ý nhưng phụ thuộc nhiều vào từ nối văn nói lặp lại (\"Actually\", \"and then\", \"So yeah\") và có chỗ ngập ngừng tự sửa (\"on bus — sorry, on the bus\", \"I mean, even my sister…\").",
+      "band8": "Bài 8 chuyển ý mượt bằng mạch logic và tương phản (\"Since I stare…\", \"What really sets the show apart, though…\", \"On a practical level… More importantly…\"), không cần tự sửa và khép bài bằng sự đối chiếu sắc nét với thói quen lướt video ngắn."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vốn từ khá ổn nhưng dùng vài tính từ chung chung (\"very relaxed\", \"very useful\") và dính lỗi collocation/dạng từ như \"after a tired day\" và \"practical informations\".",
+      "band8": "Bài 8 chọn cụm tự nhiên, giàu hình ảnh và chuẩn xác như \"glowing screen\", \"chase viral hot takes\", \"oddly gripping\", \"plain-English example\" và dùng khéo đúng một thành ngữ (\"go over a non-specialist's head\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có câu phức nhưng vẫn mắc lỗi ngữ pháp căn bản làm giảm độ tin cậy: quên mạo từ (\"on bus\"), nhầm thì quá khứ (\"Last month I listen to\"), và sai danh từ không đếm được (\"too many technical jargon\").",
+      "band8": "Bài 8 kiểm soát chắc câu chẻ (\"What really sets the show apart…\"), mệnh đề quan hệ rút gọn (\"everyday systems we rarely think twice about\"), và cụm phân từ đối chiếu (\"Compared with endlessly scrolling short clips, coming away from… leaves…\") mà không mắc lỗi."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ rơi vào nhịp đều đều do câu dài nối bằng \"and\" / \"so\", lại có nhiều từ dễ sót âm cuối -ed/-s như \"explained\", \"relaxed\", \"informations\".",
+      "band8": "Bài 8 có các cặp nhấn tương phản tự nhiên (\"the LAST thing… GLOWing screen\", \"CLEARer rather than DRAINED\") giúp người nghe nắm ngay thái độ và trọng tâm ý ở từng đoạn."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "be hooked on (a show / podcast)",
+      "vi": "rất mê, nghiện theo dõi (một chương trình)",
+      "viDu": "I've been hooked on this weekly science podcast ever since a colleague recommended it to me."
+    },
+    {
+      "en": "go over someone's head",
+      "vi": "quá khó hiểu đối với ai đó",
+      "viDu": "The host pauses to give everyday examples whenever the financial terms start to go over the listeners' heads."
+    },
+    {
+      "en": "set something apart",
+      "vi": "tạo nên điểm khác biệt nổi bật",
+      "viDu": "What sets the programme apart is its calm, unhurried pace compared with noisy talk radio."
+    },
+    {
+      "en": "train your ear for",
+      "vi": "luyện tai nghe để quen với (giọng điệu, ngôn ngữ)",
+      "viDu": "Listening to unscripted interviews is a great way to train your ear for natural spoken English."
+    },
+    {
+      "en": "give ideas room to breathe",
+      "vi": "cho ý tưởng đủ không gian để phân tích sâu",
+      "viDu": "Unlike short social-media clips, a forty-minute episode gives complex ideas room to breathe."
+    },
+    {
+      "en": "slot neatly into",
+      "vi": "lắp khớp gọn gàng vào (lịch trình, khoảng thời gian)",
+      "viDu": "Because each episode lasts half an hour, it slots neatly into my morning walk to campus."
+    },
+    {
+      "en": "blur the line between A and B",
+      "vi": "làm mờ ranh giới giữa A và B",
+      "viDu": "Some opinionated podcasts blur the line between careful reporting and personal speculation."
+    },
+    {
+      "en": "chase viral hot takes",
+      "vi": "chạy theo các phát ngôn gây sốc để câu tương tác",
+      "viDu": "I stopped following shows that chase viral hot takes rather than interviewing people with real experience."
+    },
+    {
+      "en": "fall short (of)",
+      "vi": "chưa đáp ứng được, còn thiếu hụt ở mặt nào đó",
+      "viDu": "Independent creators are great at storytelling, though they often fall short when it comes to fact-checking."
+    },
+    {
+      "en": "leave someone feeling drained",
+      "vi": "khiến ai đó thấy cạn năng lượng, mệt mỏi",
+      "viDu": "Scrolling through short videos late at night usually leaves me feeling drained rather than rested."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "It gives me a lot of useful informations and knowledges.",
+      "dung": "It gives me a lot of useful information and insight.",
+      "viSao": "\"Information\" và \"knowledge\" là danh từ không đếm được trong tiếng Anh, không bao giờ thêm -s."
+    },
+    {
+      "sai": "I like to relax with a podcast after a tired day.",
+      "dung": "I like to unwind with a podcast after a tiring day.",
+      "viSao": "Tính từ đuôi -ed (tired) chỉ cảm xúc của người; đuôi -ing (tiring) mô tả sự vật/một ngày gây ra sự mệt mỏi."
+    },
+    {
+      "sai": "I listen this podcast every morning on bus.",
+      "dung": "I listen to this podcast every morning on the bus.",
+      "viSao": "Người Việt hay dịch trực tiếp \"nghe podcast\" mà bỏ giới từ \"to\" sau \"listen\" và quên mạo từ \"the\" trong \"on the bus\"."
+    },
+    {
+      "sai": "The host speaks very nature English, without too many jargon.",
+      "dung": "The host speaks very natural English, without too much jargon.",
+      "viSao": "Nhầm danh từ \"nature\" với tính từ \"natural\", và \"jargon\" là danh từ không đếm được nên đi với \"much\", không dùng \"many\"."
+    },
+    {
+      "sai": "Đọc \"episode\" thành /ˈepɪsəʊd/ nhưng nhấn sai sang âm hai hoặc nuốt âm cuối /d/; đọc \"fatigue\" thành /ˈfætɪɡ/.",
+      "dung": "\"episode\" /ˈepɪsəʊd/ (nhấn âm 1, rõ /d/ cuối) · \"fatigue\" /fəˈtiːɡ/ (nhấn âm 2, nguyên âm dài /iː/).",
+      "viSao": "Từ mượn gốc Pháp như \"fatigue\", \"technique\" hay bị người học Việt đánh trọng âm đầu theo thói quen tiếng Anh."
+    }
+  ]
+}

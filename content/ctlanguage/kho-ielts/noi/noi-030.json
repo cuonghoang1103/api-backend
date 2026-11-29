@@ -1,0 +1,219 @@
+{
+  "id": "noi-030",
+  "nhom": "noi-chon",
+  "ten": "A coastal, lakeside or riverside place you have visited",
+  "tenVi": "Một vùng biển, hồ hoặc ven sông bạn từng đến",
+  "moTa": "Part 1: water and outdoor places · short trips · Part 2: a seaside, lake or riverside place you have visited · Part 3: coastal tourism and urban waterfronts",
+  "part1": [
+    {
+      "chuDe": "Water and outdoor places",
+      "cau": [
+        "Do you live near a river, a lake, or the sea?",
+        "How often do you spend time near water when you want to relax?",
+        "What activities do people in your area usually do by a lake or river?"
+      ]
+    },
+    {
+      "chuDe": "Short trips",
+      "cau": [
+        "Do you prefer going to the coast or to the mountains for a weekend getaway?",
+        "Why do you think so many city residents like taking short trips to natural places?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a seaside, lake or riverside place you have visited.\n\nYou should say:\n• where this place is and when you went there\n• who you went with and what the place looked like\n• what you did while you were there\n\nand explain how you felt about spending time in that place.",
+    "goiY": [
+      "Chọn MỘT vùng nước cụ thể mà bạn nhớ rõ chi tiết cảm quan (âm thanh sóng, màu nước, gió sáng sớm, mùi hải sản nướng) — có thể là một vịnh nhỏ yên tĩnh ven biển miền Trung, một góc hồ sớm ở Hà Nội, hay bến sông quê — tránh kể kiểu danh sách điểm check-in.",
+      "Tách rõ 4 chặng theo thẻ: vị trí và thời điểm đi → đi cùng ai và khung cảnh nhìn thấy → những việc đã làm → cảm giác thật của bạn khi ở đó và sau khi trở về.",
+      "Tả cảnh bằng chi tiết tương phản thay vì chỉ nói \"very beautiful\": so sánh nơi đó với những bãi biển đông resort cao tầng (\"Instead of high-rise hotels, there were low tiled-roof houses…\").",
+      "Kết hợp thì quá khứ đơn cho chuỗi hoạt động, quá khứ tiếp diễn cho khung cảnh nền (\"fishermen were hauling in…\"), và quá khứ hoàn thành cho trạng thái trước chuyến đi (\"we'd just finished our final exams\").",
+      "Chốt bài bằng cảm giác lắng đọng về tinh thần (nhịp sống chậm, tạm tách khỏi màn hình) thay vì lặp lại \"I really liked it and want to go back\"."
+    ],
+    "cauChot": [
+      "Would you like to live near the sea or a lake one day?",
+      "Do you think that place is still as quiet as when you visited it?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Tourism and natural coastlines",
+      "cau": [
+        "How have popular seaside and lakeside destinations in your country changed over the past twenty years?",
+        "Why do people seem drawn to living or holidaying near water?",
+        "To what extent should local governments limit tourism to protect rivers, lakes, and beaches?"
+      ]
+    },
+    {
+      "chuDe": "Waterfront development and the future",
+      "cau": [
+        "What would happen if cities prioritised commercial buildings over public parks along their rivers and lakes?",
+        "Do you think climate change will change the way people use coastal areas in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a seaside, lake or riverside place you have visited.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about a quiet seaside village just south of Quy Nhon, which is a coastal city in central Vietnam. I went there last July, right after my final exams in my third year of university, because I needed a proper break after weeks of studying.\n\nI travelled there with two close friends from my computer science class. Actually, we didn't stay in the busy city centre; instead, we found a small homestay right next to the beach. The place looked very peaceful and — how do I say it — untouched compared to famous tourist beaches. Instead of tall hotels, there were small houses with red roofs, green hills behind the village, and a short strip of golden sand. In the morning, you could see dozens of round basket boats floating on very clear blue water, and fishing nets drying along the narrow path.\n\nWhile we were there for three days, we didn't make a strict schedule at all. Every morning we woke up around five to watch the local fishermen bring back fresh squid, and then we went swimming when the sea was super calm. In the afternoon, we rented motorbike to ride along the coastal road and stopped at small coffee shops. And then in the evening, we sat on plastic chairs near the shore, ate grilled seafood, and talked until late.\n\nTo be honest, spending time there gave me a very strong feeling of freedom. Living in Hanoi, I always look at laptop screens and hear traffic noise, so hearing only waves for three days helped my mind completely relax. It left a big impression to me, and I still think about that quiet beach whenever I feel burned out.",
+      "phanTich": [
+        "**FC**: trả lời đầy đủ 4 ý đúng thứ tự thẻ, mạch kể rõ ràng và có chi tiết cảm quan dễ hình dung. Vẫn còn dấu hiệu ngập ngừng tìm từ (\"— how do I say it — untouched\") và hơi lặp từ nối kể chuyện (\"Actually\", \"and then\", \"And then\").",
+        "**LR**: vốn từ mô tả cảnh biển khá tự nhiên (\"coastal city\", \"golden sand\", \"basket boats\", \"fishing nets\", \"burned out\"). Có 1 lỗi collocation/giới từ đặc trưng là \"left a big impression to me\" (chuẩn là \"made/left a lasting impression on me\") và dùng \"super calm\" hơi giản đơn lặp sắc thái.",
+        "**GRA**: sử dụng tốt mệnh đề quan hệ không xác định (\"which is a coastal city\"), đối lập (\"Instead of tall hotels, there were…\") và danh động từ làm chủ ngữ (\"spending time there gave me…\"). Còn 2 lỗi nhỏ quen thuộc của người Việt: \"rented motorbike\" (thiếu mạo từ/số nhiều → \"rented motorbikes\") và \"make a strict schedule\" (nên dùng \"stick to / set a strict schedule\").",
+        "**P**: chú ý phụ âm cuối /s/ và /z/ ở \"exams\", \"hills\", \"boats\", \"waves\"; trọng âm từ \"coastal\" /ˈkəʊstl/ (âm đầu), \"seafood\" /ˈsiːfuːd/ (âm đầu), \"schedule\" /ˈʃedjuːl/ (Anh–Anh); nối âm ở \"right‿after\", \"next‿to\", \"look‿at\".",
+        "**Muốn lên band 8.0**: bỏ cụm ngập ngừng tìm từ, sửa \"left a big impression to me\" thành cụm tự nhiên hơn, thay chuỗi \"and then\" bằng cấu trúc mệnh đề linh hoạt và đẩy chiều sâu cảm xúc ở đoạn kết."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a seaside, lake or riverside place you have visited.",
+      "band": "Band 8.0",
+      "s": "I'd like to describe a small fishing cove just south of Quy Nhon, on Vietnam's central coast. I went there last July with two close friends from my computer science course, right after we'd wrapped up our third-year exams and were desperate to get away from Hanoi for a few days.\n\nWhat struck me first was how unspoilt it still felt. Rather than a row of high-rise resorts, the bay was lined with low, weathered houses tucked against steep green hills. A narrow concrete lane wound past drying fishing nets straight down to a curved stretch of coarse golden sand, where dozens of round basket boats sat bobbing in remarkably clear turquoise water.\n\nWe stayed for three days and deliberately kept our plans loose. Most mornings we dragged ourselves out of bed before dawn to watch local fishermen haul in their overnight catch, then slipped into the sea while the surface was still glassy and cool. Once the midday heat kicked in, we'd shelter in a tiny hammock cafe overlooking the rocks, reading or doing next to nothing. In the late afternoon, we rented motorbikes and followed a winding coastal road that opened onto dramatic cliffs, before heading back to eat freshly grilled squid on low plastic stools by the shore.\n\nHonestly, I hadn't realised how badly I needed that kind of quiet until I got there. For months, my days had been packed with deadlines, traffic, and glowing screens, whereas down by that bay nobody seemed to be in a hurry or glued to their phone. Coming away from it, I felt genuinely recharged — not the restless excitement of a busy holiday, just a calm, grounded sense that life doesn't always have to move at full speed.",
+      "phanTich": [
+        "**FC**: đi trọn 4 ý theo đúng trình tự thẻ với nhịp miêu tả giàu hình ảnh và cảm xúc có độ lắng. Chuyển đoạn bằng tiêu điểm ngữ nghĩa (\"What struck me first was…\", \"We stayed for three days…\", \"Honestly, I hadn't realised…\") nên bài nói chảy liền mạch mà không cần dấu nối liệt kê.",
+        "**LR**: từ vựng tả cảnh và cảm giác rất sắc nét nhưng hoàn toàn vừa tầm văn nói: \"fishing cove\", \"wrapped up\", \"unspoilt\", \"weathered houses\", \"bobbing\", \"glassy\", \"doing next to nothing\", \"glued to their phone\", \"recharged\", \"grounded\". Cụm thành ngữ dùng rất tiết chế (\"at full speed\").",
+        "**GRA**: đa dạng cấu trúc phức chính xác: quá khứ hoàn thành (\"we'd wrapped up\", \"I hadn't realised\", \"my days had been packed with\"), câu chẻ (\"What struck me first was how…\"), \"would\" cho thói quen quá khứ (\"we'd shelter in a tiny hammock cafe\"), phân từ hiện tại bổ nghĩa (\"overlooking the rocks\", \"Coming away from it\") và đối lập \"whereas\".",
+        "**P**: nhấn biểu cảm ở cặp tương phản đoạn kết: \"NOT the restless exCITEment of a busy holiday, / just a CALM, GROUNded sense…\"; trọng âm từ \"turquoise\" /ˈtɜːkwɔɪz/ (âm đầu), \"deliberately\" /dɪˈlɪbərətli/ (âm hai), \"coastal\" /ˈkəʊstl/ (âm đầu), \"dramatic\" /drəˈmætɪk/ (âm hai); chú ý âm cuối /t/ /d/ ở \"wrapped\", \"tucked\", \"packed\", \"grounded\" và nối âm \"get‿away\", \"haul‿in\", \"glued‿to\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Why do you think so many city residents like taking short trips to natural places?",
+      "band": "Band 8.0",
+      "s": "Mainly because city life is relentless — constant noise, concrete, and the feeling that you're always slightly behind schedule. Even a two-day trip to a lake or the coast gives your brain a break from all that stimulation. And because it's short, you don't have to burn through half your annual leave or spend a fortune, so it's an easy reset button whenever work starts piling up.",
+      "phanTich": [
+        "**FC**: vào thẳng ý chính trong câu đầu, giải thích cơ chế tâm lý (tách khỏi kích thích đô thị) rồi thêm góc thực tế (ngắn ngày, không tốn nhiều phép hay tiền) — cô đọng, tròn ý trong khoảng 25–30 giây.",
+        "**LR**: chọn từ giàu sắc thái đô thị và đời sống: \"relentless\", \"behind schedule\", \"stimulation\", \"burn through half your annual leave\", \"spend a fortune\", \"an easy reset button\", \"piling up\".",
+        "**GRA**: dùng tự nhiên câu rút gọn mở đầu (\"Mainly because…\"), cấu trúc chêm liệt kê giải thích sau dấu gạch ngang, mệnh đề kết quả với \"so\" và mệnh đề thời gian \"whenever work starts piling up\".",
+        "**P**: ngắt rõ nhịp ba yếu tố \"constant NOISE, / CONcrete, / and the feeling…\" để nhấn sự dồn dập; trọng âm \"relentless\" /rɪˈlentləs/ (âm hai), \"stimulation\" /ˌstɪmjʊˈleɪʃn/ (âm ba), \"annual\" /ˈænjuəl/ (âm đầu); nối âm \"burn‿through\", \"piling‿up\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do people seem drawn to living or holidaying near water?",
+      "band": "Band 8.0",
+      "s": "I think there's both a sensory and a psychological side to it. On a purely sensory level, water brings open horizons, cooler breezes, and a steady rhythm — the sound of waves or a flowing river — that tends to quieten a busy mind in a way streets and buildings rarely do. Psychologically, living near water has also been associated with escape and leisure for generations, so the moment we see a shoreline, we almost switch into a slower gear automatically. There's a practical legacy too, of course: historically, towns grew around rivers and harbours for trade and food, so being close to water is something humans have been wired to find reassuring for a very long time.",
+      "phanTich": [
+        "**FC**: tách câu trả lời thành hai lớp chính (giác quan và tâm lý), rồi bổ sung một góc lịch sử – thực tiễn làm chiều sâu. Mỗi ý đều có lời giải thích rõ cơ chế chứ không chỉ liệt kê tính từ.",
+        "**LR**: cụm diễn đạt tinh tế và tự nhiên: \"open horizons\", \"a steady rhythm\", \"quieten a busy mind\", \"associated with escape and leisure\", \"switch into a slower gear\", \"a practical legacy\", \"wired to find reassuring\".",
+        "**GRA**: cấu trúc \"both a… and a…\", chêm giải thích giữa hai dấu gạch ngang, so sánh hành động với \"in a way… rarely do\", hiện tại hoàn thành bị động (\"has also been associated with\", \"have been wired to\") và mệnh đề thời gian \"the moment we see…\".",
+        "**P**: nhấn tương phản giữa các lớp lập luận \"On a purely SENsory level… / PsychoLOGically… / There's a PRACtical legacy too…\"; trọng âm \"horizons\" /həˈraɪznz/ (âm hai), \"psychological\" /ˌsaɪkəˈlɒdʒɪkl/ (âm ba, p câm), \"leisure\" /ˈleʒə/ (Anh–Anh, âm đầu), \"reassuring\" /ˌriːəˈʃʊərɪŋ/ (âm ba); nối âm \"drawn‿to\", \"switch‿into\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should local governments limit tourism to protect rivers, lakes, and beaches?",
+      "band": "Band 8.0",
+      "s": "Quite firmly, I'd say, whenever an area is clearly approaching its environmental limit, though an outright ban rarely makes sense either. The problem with uncontrolled tourism is that it destroys the very scenery people came to enjoy — once a bay is choked with plastic waste and concrete hotels, visitors simply move on to the next unspoilt spot and leave the locals with the damage. That said, coastal communities often depend heavily on tourism for their livelihoods, so restrictions have to be smart rather than heavy-handed. Capping daily visitor numbers in fragile zones, enforcing strict sewage rules on resorts, and charging a modest conservation fee seem far more sustainable than simply shutting places down or letting developers build unchecked.",
+      "phanTich": [
+        "**FC**: xác định mức độ ngay đầu câu (\"Quite firmly… though an outright ban rarely makes sense either\"), nêu hệ quả dài hạn của du lịch không kiểm soát, nhượng bộ bài toán sinh kế của người dân địa phương (\"That said…\"), rồi đề xuất nhóm giải pháp cụ thể theo hướng cân bằng.",
+        "**LR**: vốn từ môi trường – chính sách rất chuẩn và tự nhiên: \"environmental limit\", \"outright ban\", \"choked with plastic waste\", \"livelihoods\", \"heavy-handed\", \"capping daily visitor numbers\", \"fragile zones\", \"conservation fee\", \"build unchecked\".",
+        "**GRA**: mở câu bằng trạng ngữ ngắn gọn + hedging, mệnh đề quan hệ lược \"that\" (\"the very scenery people came to enjoy\"), cụm danh động từ song song làm chủ ngữ (\"Capping…, enforcing…, and charging… seem…\") và so sánh \"far more sustainable than…\".",
+        "**P**: nhấn rõ cặp đối lập \"SMART rather than heavy-HANded\" và hạ giọng ở phần giải pháp cuối; trọng âm \"environmental\" /ɪnˌvaɪrənˈmentl/ (âm tư), \"livelihoods\" /ˈlaɪvlihʊdz/ (âm đầu), \"fragile\" /ˈfrædʒaɪl/ (âm đầu, Anh–Anh), \"sustainable\" /səˈsteɪnəbl/ (âm hai); giữ âm cuối /z/ ở \"zones\", \"resorts\", \"livelihoods\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể trôi chảy và đủ 4 ý nhưng bị ngập ngừng tìm từ (\"— how do I say it — untouched\") và lặp lối nối câu đơn giản (\"Actually\", \"and then\", \"And then\").",
+      "band8": "Bài 8 phát triển cảnh vật và cảm xúc theo trình tự tự nhiên (\"What struck me first was…\", \"Once the midday heat kicked in…\", \"Coming away from it…\"), không ngắt vì tìm từ và kết bài có độ sâu."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có từ vựng đúng chủ đề biển (\"basket boats\", \"fishing nets\") nhưng còn mắc lỗi collocation \"left a big impression to me\" và dùng cách miêu tả hơi chung (\"super calm\", \"very peaceful\").",
+      "band8": "Bài 8 miêu tả giàu hình ảnh và chính xác hơn hẳn (\"fishing cove\", \"weathered houses\", \"bobbing\", \"glassy\", \"doing next to nothing\", \"a calm, grounded sense\") mà vẫn giữ đúng chất văn nói."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có một số câu phức ổn nhưng sót lỗi danh từ đếm được (\"rented motorbike\") và quanh quẩn ở thì quá khứ đơn khi kể chuỗi hoạt động.",
+      "band8": "Bài 8 kết hợp linh hoạt quá khứ hoàn thành (\"we'd wrapped up\", \"I hadn't realised\"), \"would\" cho thói quen quá khứ (\"we'd shelter\"), mệnh đề phân từ (\"overlooking the rocks\", \"Coming away from it\") và không lỗi ngữ pháp."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có thể bị đều nhịp khi liệt kê chuỗi thời gian (\"Every morning… In the afternoon… And then in the evening…\") và dễ nuốt âm cuối /s/ ở danh từ số nhiều.",
+      "band8": "Bài 8 tạo nhịp nhấn tương phản rõ ở phần cảm xúc cuối (\"NOT the restless excitement… just a CALM, grounded sense\") và ngắt cụm ý tự nhiên quanh các chi tiết miêu tả."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "a stretch of sand / coastline",
+      "vi": "một dải cát / đoạn bờ biển",
+      "viDu": "Behind the village lay a quiet stretch of golden sand with barely a dozen people on it."
+    },
+    {
+      "en": "unspoilt scenery",
+      "vi": "cảnh quan còn hoang sơ, chưa bị thương mại hóa",
+      "viDu": "Many travellers head to smaller coastal towns in search of unspoilt scenery away from big resorts."
+    },
+    {
+      "en": "wrap something up",
+      "vi": "hoàn tất, khép lại (kỳ thi, dự án)",
+      "viDu": "As soon as we wrapped up our final exams, we booked overnight train tickets to the coast."
+    },
+    {
+      "en": "keep one's plans loose",
+      "vi": "để lịch trình thoải mái, không lên kế hoạch quá chặt",
+      "viDu": "On short seaside trips, I prefer to keep my plans loose rather than rushing from one attraction to another."
+    },
+    {
+      "en": "haul in a catch",
+      "vi": "kéo lưới / đưa mẻ cá đánh bắt vào bờ",
+      "viDu": "Early risers can watch local fishermen haul in their morning catch right before sunrise."
+    },
+    {
+      "en": "do next to nothing",
+      "vi": "gần như chẳng làm gì cả (nghỉ ngơi hoàn toàn)",
+      "viDu": "Spending an entire afternoon in a hammock doing next to nothing was surprisingly restorative."
+    },
+    {
+      "en": "switch into a slower gear",
+      "vi": "chuyển sang nhịp sống chậm rãi hơn",
+      "viDu": "Being beside a quiet lake helps people switch into a slower gear almost immediately."
+    },
+    {
+      "en": "be choked with something",
+      "vi": "bị nghẹt, dày đặc (rác thải, xe cộ)",
+      "viDu": "Without proper waste management, popular beaches can quickly become choked with single-use plastic."
+    },
+    {
+      "en": "cap visitor numbers",
+      "vi": "giới hạn số lượng du khách tối đa",
+      "viDu": "Some national parks cap daily visitor numbers during peak season to protect fragile coastlines."
+    },
+    {
+      "en": "feel genuinely recharged",
+      "vi": "cảm thấy thực sự hồi phục năng lượng",
+      "viDu": "Even two days away from the city left me feeling genuinely recharged for the new semester."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "That seaside village left a big impression to me.",
+      "dung": "That seaside village made / left a lasting impression on me.",
+      "viSao": "Danh từ \"impression\" đi với giới từ \"on\" (không phải \"to\") và thường kết hợp với \"lasting\", \"strong\", \"vivid\" thay vì \"big\"."
+    },
+    {
+      "sai": "We rented motorbike to go around the beach.",
+      "dung": "We rented motorbikes to ride along the coast.",
+      "viSao": "\"Motorbike\" là danh từ đếm được nên phải có mạo từ (\"a motorbike\") hoặc số nhiều (\"motorbikes\"); ngoài ra nên dùng \"ride\" với xe máy thay vì \"go around\"."
+    },
+    {
+      "sai": "The beach has very fresh air and beautiful sceneries.",
+      "dung": "The beach has fresh sea air and stunning scenery.",
+      "viSao": "\"Scenery\" là danh từ KHÔNG đếm được trong tiếng Anh, tuyệt đối không thêm \"-ies\" thành số nhiều."
+    },
+    {
+      "sai": "I felt very relax when I watched the sea.",
+      "dung": "I felt really relaxed when I looked out over the sea.",
+      "viSao": "\"Relax\" là động từ; mô tả cảm giác của người phải dùng tính từ đuôi -ed (\"relaxed\"), và \"look out over the sea\" tự nhiên hơn \"watch the sea\"."
+    },
+    {
+      "sai": "Phát âm \"island\" đọc cả âm /s/ thành /ˈaɪslənd/ hoặc \"coastal\" mất âm /t/ và /l/.",
+      "dung": "\"island\" /ˈaɪlənd/ (âm s câm) và \"coastal\" /ˈkəʊstl/ (nhấn âm đầu, giữ rõ /st/ + /l/).",
+      "viSao": "Đây là hai từ xuất hiện rất nhiều trong đề biển đảo nhưng người Việt hay đọc theo mặt chữ hoặc nuốt cụm phụ âm cuối."
+    }
+  ]
+}

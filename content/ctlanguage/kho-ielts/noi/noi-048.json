@@ -1,0 +1,220 @@
+{
+  "id": "noi-048",
+  "nhom": "do-vat",
+  "ten": "Something you bought that turned out to be a waste of money",
+  "tenVi": "Một món đồ bạn đã mua nhưng hóa ra lại lãng phí tiền",
+  "moTa": "Part 1: shopping habits · spending and saving · Part 2: something you bought that turned out to be a waste of money · Part 3: impulse buying, online marketing and consumer culture",
+  "part1": [
+    {
+      "chuDe": "Shopping habits",
+      "cau": [
+        "Do you usually compare prices before buying something expensive?",
+        "Do you prefer shopping online or going to physical stores?",
+        "How do you decide whether an item is actually worth the money?"
+      ]
+    },
+    {
+      "chuDe": "Spending and saving",
+      "cau": [
+        "Are you generally careful with your money, or do you sometimes buy things on impulse?",
+        "Have your spending habits changed much over the last few years?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe something you bought that turned out to be a waste of money.\n\nYou should say:\n• what the item was and when you bought it\n• why you decided to buy it in the first place\n• why you ended up not using it much\n\nand explain what you learnt from this purchase.",
+    "goiY": [
+      "Chọn một món đồ đời thường, hơi buồn cười nhẹ (máy pha cà phê cầm tay, đai chống gù, dụng cụ tập tại nhà mua lúc flash sale…) thay vì một cú lừa quá nặng nề — giọng tự trào nhẹ luôn rất tự nhiên ở Part 2.",
+      "Tạo độ tương phản rõ giữa KỲ VỌNG ở ý 2 (quảng cáo lung linh, đồng hồ đếm ngược giảm giá, tự thuyết phục rằng sẽ tiết kiệm) và THỰC TẾ ở ý 3 (phiền khi vệ sinh, pin yếu, dùng 3–4 lần rồi bỏ xó).",
+      "Thì động từ: dùng quá khứ hoàn thành tiếp diễn ('I'd been spending…') cho thói quen trước lúc mua, quá khứ đơn cho diễn biến, hiện tại hoàn thành tiếp diễn ('it's been gathering dust ever since') cho trạng thái hiện tại, và đảo ngữ điều kiện loại 3 ('Had I checked…') khi rút kinh nghiệm.",
+      "Tận dụng các cụm tự nhiên đúng chủ đề mua sắm: 'talk myself into believing', 'pay for itself', 'the novelty wore off', 'gathering dust', 'a cooling-off rule'.",
+      "Khép bài bằng MỘT nguyên tắc cụ thể bạn đang áp dụng hôm nay (quy tắc chờ 48 giờ trước khi đặt hàng) — vừa trả lời trọn ý cuối, vừa có câu kết gọn."
+    ],
+    "cauChot": [
+      "What did you eventually do with that item?",
+      "Have you made a similar impulsive purchase since then?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Impulse buying and online marketing",
+      "cau": [
+        "What kinds of products do young adults tend to regret buying most often?",
+        "Why do online flash sales and short product videos persuade so many people to buy things they do not really need?",
+        "To what extent are companies responsible when consumers spend money on low-quality goods?"
+      ]
+    },
+    {
+      "chuDe": "Consumer culture and sustainability",
+      "cau": [
+        "What would happen if people suddenly stopped buying non-essential items for a whole year?",
+        "Do you think future generations will be more mindful about consumption than people are today?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe something you bought that turned out to be a waste of money.",
+      "band": "Band 7.0",
+      "s": "Something I bought that turned out to be a complete waste of money was a portable battery-powered espresso machine. I ordered it online about eight months ago during a quick sale — I mean, a flash sale — right after I get my first full-time salary as a junior developer in Da Nang.\n\nActually, I decided to buy it because I was spending quite a lot on morning coffee near my office. One night around midnight, I saw a short video showing someone pouring hot water into this sleek black cylinder, pressing a single button, and getting rich coffee right at their desk. There was a forty-percent discount with a countdown timer, so I told myself it would save me money within a month.\n\nHowever, when the package arrived, reality was very different. First, the tiny water tank barely made half a cup, and then the battery died after just three time and took two hours to charge. Even worse, cleaning the narrow rubber ring — sorry, I mean the seal — in office sink without splashing coffee grounds everywhere took nearly ten minutes every morning. Actually, after four frustrating days, I rinsed it out, put it back in its box, and left it in the back of my kitchen cupboard. I haven't touched it since.\n\nThis purchase taught me a clear lesson about not doing an impulse shopping late at night. Now, whenever I see a gadget advertised online with a big discount, I wait two full days before clicking buy. Most of the time, the excitement fades completely and I realise I never actually needed it in the first place.",
+      "phanTich": [
+        "**FC**: Bài nói mạch lạc, đi đủ 4 ý theo đúng thứ tự với độ dài chuẩn (~268 từ) và có câu chuyện cụ thể dễ đồng cảm. Tuy nhiên lặp 'Actually' ba lần ('Actually, I decided…', 'Actually, after four…', 'never actually needed') và có hai nhịp ngập ngừng tự sửa từ ('a quick sale — I mean, a flash sale', 'rubber ring — sorry, I mean the seal').",
+        "**LR**: Dùng được nhiều cụm khá sát chủ đề ('battery-powered', 'sleek black cylinder', 'countdown timer', 'coffee grounds', 'the excitement fades completely'), nhưng vướng lỗi collocation 'doing an impulse shopping' (tự nhiên nên nói 'buying things on impulse' hoặc 'making an impulse purchase').",
+        "**GRA**: Có sử dụng mệnh đề phân từ ('showing someone pouring…'), danh động từ làm chủ ngữ ('cleaning… took nearly ten minutes') và hiện tại hoàn thành ('I haven't touched it since'). Vẫn còn 3 lỗi ngữ pháp nhỏ điển hình: trượt thì hiện tại ở 'after I get my first full-time salary' (đúng: 'got'), thiếu số nhiều ở 'after just three time' (đúng: 'three times'), và thiếu mạo từ ở 'in office sink' (đúng: 'in an office sink').",
+        "**P**: Chú ý trọng âm và âm khó: 'espresso' /eˈspresəʊ/ (không đọc thành 'ex-presso'), 'portable' /ˈpɔːtəbl/ (âm 1), 'cylinder' /ˈsɪlɪndə/ (âm 1), 'cupboard' /ˈkʌbəd/ (âm 'p' câm). Giữ rõ đuôi -ed: 'ordered' /d/, 'rinsed' /t/, 'touched' /t/ và nối âm 'turned‿out', 'put‿it‿back'.",
+        "**Muốn lên band 8.0**: Sửa 3 lỗi thì/số nhiều/mạo từ, đổi 'doing an impulse shopping' sang cụm tự nhiên, bỏ các từ 'Actually' thừa và thêm một cấu trúc điều kiện loại 3 đảo ngữ ('Had I checked…') để nâng độ đa dạng ngữ pháp."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe something you bought that turned out to be a waste of money.",
+      "band": "Band 8.0",
+      "s": "One purchase I still slightly cringe at is a portable, battery-powered espresso maker I ordered about eight months ago. It happened during a midnight flash sale, right after my first full-time payslip came through as a junior developer in Da Nang.\n\nAt the time, the logic felt watertight. I'd been spending a fair bit on iced coffee outside my office every morning, and a slick thirty-second clip made this gadget look effortless — pour in hot water, press one button, and you'd supposedly have café-grade espresso at your desk. With a countdown timer flashing forty per cent off, I talked myself into believing it would pay for itself within a month.\n\nOnce it actually turned up, though, the novelty wore off in about forty-eight hours. The tank barely held enough water for a decent shot, the battery went flat after three uses and took two hours to recharge, and rinsing coffee grounds out of the fiddly little seals in an office sink made a right mess. On top of that, the coffee tasted lukewarm and watery. After four mildly infuriating mornings, I wiped it dry, slipped it back into its box, and pushed it to the back of my kitchen cupboard, where it's been gathering dust ever since.\n\nLooking back, what it really taught me is not to confuse buying a clever gadget with building a daily habit. Had I checked a few independent reviews instead of falling for a countdown clock, I'd have saved myself both the money and the clutter. Nowadays I stick to a strict forty-eight-hour cooling-off rule for anything non-essential — and nine times out of ten, the urge simply evaporates by day two.",
+      "phanTich": [
+        "**FC**: Mạch kể trôi chảy và giàu sức thuyết phục (~277 từ), xây dựng rõ đối lập giữa lý lẽ tưởng chừng chặt chẽ lúc mua và thực tế phiền toái sau đó. Chuyển ý hoàn toàn tự nhiên ('At the time…', 'Once it actually turned up, though…', 'Looking back…', 'Nowadays…') và kết gọn bằng một thói quen thực tế.",
+        "**LR**: Collocation và sắc thái văn nói chính xác, tự nhiên: 'slightly cringe at', 'felt watertight', 'a slick thirty-second clip', 'talked myself into believing', 'pay for itself', 'the novelty wore off', 'went flat', 'fiddly little seals', 'lukewarm and watery', 'gathering dust' (một thành ngữ đời thường đặt rất đúng chỗ), 'cooling-off rule', 'the urge simply evaporates'.",
+        "**GRA**: Chuỗi cấu trúc phức linh hoạt và sạch lỗi: quá khứ hoàn thành tiếp diễn ('I'd been spending'), cấu trúc 'With + N + V-ing' ('With a countdown timer flashing…'), mệnh đề quan hệ không xác định kết hợp hiện tại hoàn thành tiếp diễn ('where it's been gathering dust ever since'), câu chẻ đối lập ('what it really taught me is not to confuse… with…') và ĐẢO NGỮ điều kiện loại 3 ('Had I checked…, I'd have saved myself…').",
+        "**P**: Nhấn sắc thái tự trào ở 'supposedly' /səˈpəʊzɪdli/ (âm 2) và cặp tương phản 'confuse BUYing a clever gadget with BUILDing a daily habit'. Trọng âm Anh–Anh: 'espresso' /eˈspresəʊ/ (không thêm âm /k/), 'cupboard' /ˈkʌbəd/ (âm 'p' câm), 'infuriating' /ɪnˈfjʊərieɪtɪŋ/ (âm 2), 'evaporates' /ɪˈvæpəreɪts/ (âm 2). Nối âm 'turned‿up', 'wore‿off', 'wiped‿it‿dry'.",
+        "**Muốn chắc band 8.5**: Ngừng một nhịp rất ngắn trước 'and nine times out of ten' rồi thả giọng nhẹ ở 'evaporates by day two' để giữ chất kể chuyện tự nhiên thay vì đọc thuộc lòng."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "How do you decide whether an item is actually worth the money?",
+      "band": "Band 8.0",
+      "s": "I usually think in terms of cost per use rather than just the sticker price. If I'm buying a decent mechanical keyboard or a pair of running shoes that I'll use every single day for two years, I don't mind paying a bit extra for durability. On the other hand, even a cheap gadget is overpriced if it ends up sitting in a drawer after a week.",
+      "phanTich": [
+        "**FC**: Mở đầu bằng một tiêu chí rõ ràng ('cost per use rather than just the sticker price'), minh họa ngay bằng hai ví dụ đối lập (món đắt nhưng dùng hằng ngày vs món rẻ nhưng bỏ xó) — ngắn gọn, sắc bén (~67 từ).",
+        "**LR**: Từ vựng chủ đề chi tiêu chuẩn xác và tự nhiên: 'cost per use', 'sticker price', 'durability', 'overpriced', 'ends up sitting in a drawer'.",
+        "**GRA**: Phối hợp mượt cấu trúc 'rather than', câu điều kiện thực tế lồng mệnh đề quan hệ ('If I'm buying… that I'll use…'), và đối lập 'On the other hand… even a cheap gadget is… if…'.",
+        "**P**: Nhấn cặp tương phản 'COST per use' vs 'STICKer price' và 'even a CHEAP gadget is overPRICED'. Trọng âm: 'mechanical' /məˈkænɪkl/ (âm 2), 'durability' /ˌdjʊərəˈbɪləti/ (âm 3); nối âm 'ends‿up', 'sitting‿in‿a'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do online flash sales and short product videos persuade so many people to buy things they do not really need?",
+      "band": "Band 8.0",
+      "s": "Because they're deliberately engineered to short-circuit careful thinking. A short product video usually shows an item solving a minor annoyance in fifteen seconds flat, under studio lighting, so your brain jumps straight to imagining a tidier, easier version of your life without picturing any of the drawbacks. Then the flash sale adds artificial scarcity — a ticking clock and a pop-up claiming only three pieces are left. That sense of urgency triggers a fear of missing out, so instead of asking 'Do I actually need this?', you end up asking 'What if it's more expensive tomorrow?' Once a shopper's framed the decision around losing a bargain rather than spending money, clicking checkout feels almost like being smart.",
+      "phanTich": [
+        "**FC**: Phân tích cơ chế tâm lý theo chuỗi hai bước rất rõ: video ngắn tạo ảo giác giải quyết vấn đề không nhược điểm → flash sale tạo khan hiếm giả để đánh tráo câu hỏi trong đầu người mua ('Do I actually need this?' → 'What if it's more expensive tomorrow?'). Kết bằng một câu chốt sắc sảo (~116 từ).",
+        "**LR**: Diễn đạt sắc nét, vừa học thuật vừa giàu tính nói: 'deliberately engineered to', 'short-circuit careful thinking', 'in fifteen seconds flat', 'artificial scarcity', 'a ticking clock', 'triggers a fear of missing out', 'framed the decision around', 'losing a bargain'.",
+        "**GRA**: Bị động mở rộng ('engineered to…'), mệnh đề phân từ ('solving a minor annoyance…', 'claiming only three pieces…'), câu hỏi trích trực tiếp đặt song song để nhấn tương phản, và hiện tại hoàn thành rút gọn ('Once a shopper's framed…') nối với danh động từ chủ ngữ ('clicking checkout feels…').",
+        "**P**: Tách nhịp và nâng giọng nhẹ ở hai câu hỏi trích: 'Do I ACtually need this?' vs 'What if it's more exPENsive tomorrow?'. Trọng âm: 'deliberately' /dɪˈlɪbərətli/ (âm 2), 'scarcity' /ˈskeəsəti/ (âm 1), 'artificial' /ˌɑːtɪˈfɪʃl/ (âm 3); nối âm 'engineered‿to', 'fear‿of'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent are companies responsible when consumers spend money on low-quality goods?",
+      "band": "Band 8.0",
+      "s": "I'd say they carry a significant share of the blame, though certainly not all of it. Where companies clearly cross the line is when they use misleading demonstrations, hide key limitations in tiny print, or pay for fake five-star reviews. In those cases, even a fairly careful buyer can be taken in, so tighter consumer-protection rules are completely justified. Having said that, shoppers also bear some responsibility when expectations are simply unrealistic. If someone buys an ultra-cheap electronic device for a fraction of what reputable brands charge, they can't really act shocked when it breaks after two weeks. So ideally, accountability works from both ends: honest marketing and clear return policies from businesses, paired with a bit of healthy scepticism from buyers.",
+      "phanTich": [
+        "**FC**: Trả lời đúng dạng mức độ ngay câu đầu ('a significant share of the blame, though certainly not all of it'), chia rõ hai phía trách nhiệm bằng tiêu chí minh bạch (gian dối thông tin → lỗi doanh nghiệp; kỳ vọng phi thực tế với hàng siêu rẻ → lỗi người mua), khép bằng giải pháp cân bằng (~122 từ).",
+        "**LR**: Từ vựng sắc sảo cho chủ đề bảo vệ người tiêu dùng: 'carry a significant share of the blame', 'cross the line', 'misleading demonstrations', 'tiny print', 'be taken in' (bị đánh lừa — phrasal verb chuẩn), 'a fraction of', 'reputable brands', 'healthy scepticism'.",
+        "**GRA**: Câu chẻ địa điểm trừu tượng ('Where companies clearly cross the line is when they…'), chuyển ý nhượng bộ tự nhiên ('Having said that, …'), câu điều kiện tổng quát ('If someone buys… they can't really act shocked when…'), cụm phân từ quá khứ kết bài ('paired with…').",
+        "**P**: Nhấn rõ cặp đối xứng ở câu kết: 'HOnest marketing and clear reTURN policies from BUSinesses, / paired with a bit of healthy SCEPticism from BUYers'. Trọng âm Anh–Anh: 'scepticism' /ˈskeptɪsɪzəm/ (âm 1, âm 'sc' đọc /sk/), 'reputable' /ˈrepjətəbl/ (âm 1), 'accountability' /əˌkaʊntəˈbɪləti/ (âm 4)."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ 4 ý và rõ diễn biến nhưng lặp từ nối 'Actually' tới ba lần ('Actually, I decided…', 'Actually, after four…', 'never actually needed') và có hai chỗ ngập ngừng tự sửa từ ('a quick sale — I mean, a flash sale', 'rubber ring — sorry, I mean the seal').",
+      "band8": "Bài 8 chuyển đoạn gọn gàng bằng mốc thời gian và góc nhìn ('At the time…', 'Once it actually turned up, though…', 'Looking back…', 'Nowadays…'), không ngắt quãng tìm từ và giữ nhịp kể có điểm rơi rõ ràng."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có từ miêu tả cụ thể ('countdown timer', 'coffee grounds') nhưng mắc lỗi collocation 'doing an impulse shopping' và nhiều chỗ diễn đạt còn trung tính ('reality was very different', 'save me money').",
+      "band8": "Bài 8 dùng loạt cụm tự nhiên, giàu sắc thái biểu cảm như 'still slightly cringe at', 'felt watertight', 'talked myself into believing', 'the novelty wore off', 'fiddly little seals', 'gathering dust' và 'the urge simply evaporates'."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 kiểm soát được câu ghép và danh động từ nhưng vẫn dính 3 lỗi nhỏ: trượt thì hiện tại ('after I get'), bỏ số nhiều ('after just three time') và thiếu mạo từ ('in office sink').",
+      "band8": "Bài 8 vận dụng tự nhiên và chính xác quá khứ hoàn thành tiếp diễn ('I'd been spending'), cấu trúc 'With a countdown timer flashing…', câu chẻ đối chiếu ('what it really taught me is not to confuse… with…') và đảo ngữ điều kiện loại 3 ('Had I checked…, I'd have saved…')."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ bị đọc phẳng ở đoạn liệt kê sự cố ('First… and then… Even worse…'), đồng thời người học hay đọc sai 'espresso' thành 'ex-presso' hoặc đọc lộ âm 'p' trong 'cupboard'.",
+      "band8": "Bài 8 khai thác tốt ngữ điệu tự trào ở 'supposedly', nhấn tương phản rõ ở 'BUYing a clever gadget' vs 'BUILDing a daily habit' và biết ngắt nhịp trước vế kết 'nine times out of ten'."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "talk oneself into (doing something)",
+      "vi": "tự thuyết phục bản thân (làm điều gì đó dù ban đầu hơi phân vân)",
+      "viDu": "I talked myself into buying the gadget by pretending it would save me money every morning."
+    },
+    {
+      "en": "pay for itself",
+      "vi": "tự hoàn vốn (nhờ tiết kiệm được chi phí tương đương số tiền bỏ ra)",
+      "viDu": "A reliable coffee grinder will usually pay for itself within a few months if you brew at home."
+    },
+    {
+      "en": "the novelty wears off",
+      "vi": "cảm giác mới mẻ, hào hứng ban đầu qua đi",
+      "viDu": "Once the novelty wears off, most trendy kitchen appliances end up shoved into a cupboard."
+    },
+    {
+      "en": "gather dust",
+      "vi": "bị bỏ xó lâu ngày không dùng đến, đóng bụi",
+      "viDu": "My old exercise bike has been gathering dust in the corner of my room since last summer."
+    },
+    {
+      "en": "a cooling-off rule / period",
+      "vi": "nguyên tắc / khoảng thời gian chờ cho nguội bớt cảm xúc trước khi quyết định",
+      "viDu": "Sticking to a forty-eight-hour cooling-off rule has stopped me from making dozens of impulse buys."
+    },
+    {
+      "en": "cost per use",
+      "vi": "chi phí tính trên mỗi lần sử dụng",
+      "viDu": "When you judge clothes by cost per use, a durable jacket is often cheaper than three flimsy ones."
+    },
+    {
+      "en": "artificial scarcity",
+      "vi": "sự khan hiếm giả tạo (do người bán tạo ra để thúc ép mua nhanh)",
+      "viDu": "Countdown timers and 'only two left' banners rely on artificial scarcity to rush shoppers."
+    },
+    {
+      "en": "be taken in (by something)",
+      "vi": "bị lừa / bị thuyết phục nhầm bởi quảng cáo hay vẻ bề ngoài",
+      "viDu": "Even cautious consumers can be taken in by slick product videos and paid reviews."
+    },
+    {
+      "en": "healthy scepticism",
+      "vi": "sự hoài nghi lành mạnh / tỉnh táo khi tiếp nhận thông tin",
+      "viDu": "Treating viral product reviews with a bit of healthy scepticism can save you a lot of money."
+    },
+    {
+      "en": "the urge evaporates",
+      "vi": "cơn thèm mua / sự thôi thúc tan biến hết",
+      "viDu": "If I leave an item in my online basket overnight, the urge to buy it usually evaporates by morning."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "This taught me not to do an impulse shopping online.",
+      "dung": "This taught me not to buy things on impulse / not to make impulse purchases online.",
+      "viSao": "'Shopping' là danh từ không đếm được nên không đi với 'an', và tiếng Anh không dùng 'do an impulse shopping'; dùng 'buy on impulse' hoặc 'make an impulse purchase'."
+    },
+    {
+      "sai": "The battery died after just three time.",
+      "dung": "The battery went flat after just three uses / three times.",
+      "viSao": "Bỏ sót '-s' số nhiều sau số đếm 'three' là lỗi rất hay gặp khi nói nhanh; với số lần dùng đồ vật, 'three uses' còn tự nhiên hơn 'three times'."
+    },
+    {
+      "sai": "I bought it right after I get my first salary.",
+      "dung": "I bought it right after I got my first salary / payslip.",
+      "viSao": "Trượt từ quá khứ đơn ('bought') sang hiện tại đơn ('get') trong cùng một câu kể chuyện quá khứ."
+    },
+    {
+      "sai": "Cleaning it in office sink took ten minutes.",
+      "dung": "Cleaning it in an office sink took ten minutes.",
+      "viSao": "Thiếu mạo từ 'an / the' trước danh từ đếm được số ít 'office sink'."
+    },
+    {
+      "sai": "Đọc 'espresso' thành /ekˈspresəʊ/ ('ex-presso') và đọc lộ âm /p/ trong 'cupboard' (/ˈkʌpbɔːd/).",
+      "dung": "'espresso' /eˈspresəʊ/ (không có âm /k/) và 'cupboard' /ˈkʌbəd/ (âm 'p' hoàn toàn câm).",
+      "viSao": "Ảnh hưởng từ chính tả của chữ 'express' và đọc ghép cơ học 'cup + board', dễ làm giám khảo chú ý vì đây là hai từ rất quen thuộc."
+    }
+  ]
+}

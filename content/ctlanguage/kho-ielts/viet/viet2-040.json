@@ -1,0 +1,111 @@
+{
+  "id": "viet2-040",
+  "task": 2,
+  "dang": "discussion",
+  "chuDe": "education",
+  "ten": "Formal written examinations versus continuous assessment",
+  "de": "Some educators argue that formal written examinations are the fairest way to measure a student's academic ability, while others believe that continuous assessment through coursework and projects gives a more accurate picture.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một số nhà giáo dục cho rằng các kỳ thi viết chính thức là cách công bằng nhất để đo lường năng lực học thuật của học sinh, trong khi những người khác tin rằng đánh giá liên tục thông qua bài tập quá trình và dự án mang lại bức tranh chính xác hơn.\n\nHãy thảo luận cả hai quan điểm này và đưa ra ý kiến của riêng bạn.\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo những ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại hai quan điểm tranh luận về cách đánh giá năng lực học sinh; nêu rõ quan điểm cá nhân ngay ở mở bài: không phương pháp nào đủ toàn diện khi đứng riêng lẻ, nên mô hình kết hợp giữa đánh giá quá trình và kỳ thi có giám sát là đáng tin cậy nhất."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích quan điểm ủng hộ kỳ thi viết: điều kiện chuẩn hoá đảm bảo tính công bằng, ngăn chặn việc nhờ làm hộ hay phụ thuộc vào công cụ AI tạo sinh, đồng thời đo khả năng truy xuất kiến thức và lập luận dưới áp lực thời gian. Sau đó chỉ ra giới hạn: nén cả năm học vào một buổi thi dễ khiến bệnh tật hay tâm lý căng thẳng che mờ năng lực thật."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Phân tích quan điểm ủng hộ đánh giá liên tục kết hợp quan điểm cá nhân: dự án, báo cáo thí nghiệm và hồ sơ nghiên cứu phản ánh sát cách làm việc trí óc ở đại học và công sở (kèm ví dụ cụ thể về học sinh làm thí nghiệm khoa học nhiều tuần). Thừa nhận điểm yếu (chênh lệch hỗ trợ tại nhà, đạo văn, tải chấm bài lớn) để lý giải vì sao nên kết hợp bài quá trình với kỳ thi ngắn hoặc vấn đáp xác minh."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Tóm lược ưu điểm riêng của hai hình thức và khẳng định lại giải pháp cân bằng giữa đánh giá quá trình và kiểm tra giám sát."
+    }
+  ],
+  "tuVung": [
+    { "en": "standardised conditions", "vi": "điều kiện chuẩn hoá (đồng nhất cho mọi thí sinh)" },
+    { "en": "continuous assessment", "vi": "đánh giá liên tục / đánh giá quá trình" },
+    { "en": "independent authorship", "vi": "tính độc lập của bài làm (tự thí sinh viết)" },
+    { "en": "retrieve knowledge under time constraints", "vi": "truy xuất kiến thức dưới áp lực thời gian" },
+    { "en": "sustained analytical thinking", "vi": "tư duy phân tích bền bỉ (theo thời gian dài)" },
+    { "en": "obscure genuine competence", "vi": "che mờ năng lực thực sự" },
+    { "en": "unequal home support", "vi": "sự chênh lệch về hỗ trợ tại nhà" },
+    { "en": "marking workload", "vi": "khối lượng công việc chấm bài" },
+    { "en": "a weighted combination", "vi": "sự kết hợp có phân bổ tỷ trọng" },
+    { "en": "oral defence", "vi": "buổi bảo vệ / kiểm tra vấn đáp" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "How to evaluate academic performance accurately has long been debated among teachers and policymakers. While some educators claim that formal written exams offer the fairest measurement of student ability, others prefer continuous assessment such as essays and projects. In my opinion, combining both approaches is the best solution for modern schools.\n\nOn the one hand, supporters of traditional examinations point out that every candidate takes the same paper in a controlled room. This format makes cheating much more difficult and ensures that grades reflect the student's own effort rather than help from parents or online tools. In addition, exams push learners to revise thoroughly and organise their thoughts quickly. However, relying solely on final tests creates a lot of pressures, and capable students may fail to do their best performance simply because they feel anxious or unwell on exam day. Moreover, written exams sometimes reward learners who are good at memorising informations rather than thinking critically.\n\nOn the other hand, continuous assessment allows students to demonstrate a wider range of abilities over a whole semester. Completing research reports and group projects can help students developing practical skills like time management, teamwork and problem solving. For example, a history student who spends several weeks collecting sources and writing an essay shows deeper understanding than someone answering short questions in one hour. Nevertheless, coursework is not completely fair either, since wealthier learners may receive private tutoring at home and gain high results unfairly.\n\nIn conclusion, both formal examinations and ongoing coursework have clear strengths and limitations. Therefore, I believe educational institutions should use a mixture of the two methods so that students are judged both fairly and accurately.",
+      "nhanXet": [
+        "**TR** Thảo luận đủ hai quan điểm và nêu quan điểm cá nhân rõ ràng ngay từ mở bài cho tới kết bài. Tuy nhiên, phần đánh giá sự kết hợp ở thân bài chưa được phân tích sâu (chưa nói kết hợp như thế nào để khắc phục điểm yếu của từng phương pháp) và ví dụ môn Lịch sử còn hơi sơ lược.",
+        "**CC** Chia 4 đoạn hợp lý, lập luận sáng rõ. Cách chuyển ý mang tính công thức đặc trưng của band 7 (\"On the one hand\", \"In addition\", \"However\", \"Moreover\", \"On the other hand\", \"Nevertheless\", \"In conclusion\"), thiếu sự gắn kết tinh tế hơn giữa phần thảo luận và quan điểm cá nhân.",
+        "**LR** Có vốn từ giáo dục phù hợp (\"controlled room\", \"revise thoroughly\", \"private tutoring\", \"ongoing coursework\"), nhưng còn hai cụm diễn đạt chưa chuẩn tự nhiên: \"do their best performance\" (tự nhiên hơn là \"perform at their best\") và \"gain high results\" (chuẩn collocation là \"achieve high scores / results\").",
+        "**GRA** Kết hợp được câu phức, mệnh đề quan hệ và cấu trúc so sánh. Còn 3 lỗi ngữ pháp nhỏ quen thuộc của người học Việt Nam: (1) \"a lot of pressures\" dùng số nhiều không tự nhiên ở nghĩa áp lực chung → \"a great deal of pressure\"; (2) \"memorising informations\" thêm \"-s\" vào danh từ không đếm được → \"memorising information\"; (3) \"help students developing\" sai mẫu động từ → \"help students develop\" hoặc \"help students to develop\".",
+        "**Muốn lên band 8.0** Nêu cụ thể hơn cơ chế kết hợp (ví dụ: dùng bài kiểm tra ngắn có giám sát hoặc vấn đáp để xác minh bài quá trình), cập nhật yếu tố thực tế như công cụ AI tạo sinh ở bài làm tại nhà, và bỏ bớt từ nối đầu câu lặp nhịp."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Educators have long disagreed over whether a student's academic ability is best judged through formal written examinations or through ongoing coursework and projects. While supervised exams remain indispensable for ensuring fairness and comparability, I believe that combining them with continuous assessment provides a far more accurate measure of genuine capability.\n\nThe strongest case for written examinations rests on standardised conditions. When every candidate answers the same questions within the same time limit and without external assistance, schools can be confident that grades reflect independent authorship. That safeguard has grown even more important as generative software makes it easy to outsource take-home assignments. Formal tests also measure how effectively learners retrieve core knowledge and build a coherent argument under pressure. Yet compressing a full year of study into a single morning carries an obvious flaw: a sudden illness, severe test anxiety or an unfavourable set of questions can obscure genuine competence and reduce rich subjects to narrow recall.\n\nAdvocates of continuous assessment rightly argue that essays, laboratory reports and extended projects mirror how intellectual work is actually performed at university and in professional life. A biology student who designs an experiment, troubleshoots failed trials and refines a report over several weeks demonstrates sustained analytical thinking that a two-hour paper can barely capture. Admittedly, coursework is vulnerable to unequal home support and places a heavy marking workload on teachers. For that reason, I favour a weighted combination in which ongoing assignments carry substantial value, anchored by shorter supervised exams or brief oral defences that verify whether students truly grasp the work they submit.\n\nIn conclusion, exams guarantee a level playing field whereas continuous assessment reveals depth of understanding over time. Pairing the two methods—using coursework to capture complex skills and supervised testing to confirm authenticity—offers the most dependable picture of what a learner can do.",
+      "nhanXet": [
+        "**TR** Xử lý cân bằng cả hai quan điểm và lồng ghép quan điểm cá nhân rõ ràng, nhất quán từ mở bài đến kết bài. Điểm mạnh nổi bật ở band 8 là không chỉ nói chung chung \"kết hợp cả hai\" mà đề xuất cơ chế cụ thể (phân bổ tỷ trọng kèm bài kiểm tra ngắn hoặc vấn đáp xác minh), đồng thời gắn lập luận với bối cảnh hiện đại (công cụ AI tạo sinh) và ví dụ có chiều sâu về sinh viên Sinh học làm thí nghiệm.",
+        "**CC** Mạch văn tiến triển rất tự nhiên: mỗi đoạn nêu thế mạnh cốt lõi trước rồi mới chỉ ra giới hạn, tạo cầu nối logic sang đoạn kế tiếp. Các phương tiện tham chiếu và thay thế (\"That safeguard\", \"For that reason\", \"Pairing the two methods\") làm tròn vai trò liên kết mà không phải lạm dụng từ nối liệt kê.",
+        "**LR** Vốn từ rộng, sắc nét và chính xác về sắc thái: \"standardised conditions\", \"independent authorship\", \"outsource take-home assignments\", \"obscure genuine competence\", \"troubleshoots failed trials\", \"sustained analytical thinking\", \"a level playing field\". Không có từ phô trương hay lỗi kết hợp từ.",
+        "**GRA** Đa dạng cấu trúc phức tạp và chuẩn xác hoàn toàn: mệnh đề nhượng bộ \"While...\", chủ ngữ V-ing (\"compressing a full year of study into a single morning carries...\"), mệnh đề quan hệ có giới từ (\"a weighted combination in which...\"), phân từ quá khứ bổ nghĩa (\"anchored by shorter supervised exams...\"), và cụm xen kẽ dùng dấu gạch ngang hợp lý ở kết bài."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ hai mặt và chọn kết hợp cả hai (\"combining both approaches is the best solution\"), nhưng dừng ở mức khái quát mà chưa giải thích cách kết hợp cụ thể để xử lý nhược điểm từng bên.",
+      "band8": "Đào sâu lý do bối cảnh hiện đại (\"generative software makes it easy to outsource take-home assignments\"), lấy ví dụ cụ thể về quy trình làm thí nghiệm và chỉ rõ cơ chế kết hợp (\"anchored by shorter supervised exams or brief oral defences\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc nhiều vào cặp từ nối quen thuộc ở đầu câu (\"On the one hand\", \"In addition\", \"However\", \"Moreover\", \"On the other hand\", \"Nevertheless\"), khiến nhịp câu hơi đều và dễ đoán.",
+      "band8": "Liên kết bằng quan hệ ý nghĩa và tham chiếu chính xác (\"That safeguard\", \"Yet compressing...\", \"Admittedly... For that reason...\"), tạo độ trôi chảy tự nhiên giữa phân tích và lập trường."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng đúng các từ cơ bản của chủ đề giáo dục nhưng còn lỗi kết hợp từ (\"do their best performance\", \"gain high results\") và diễn đạt hơi giản đơn (\"wealthier learners\", \"short questions\").",
+      "band8": "Sử dụng dày đặc collocation học thuật tự nhiên và chính xác (\"independent authorship\", \"obscure genuine competence\", \"sustained analytical thinking\", \"marking workload\", \"confirm authenticity\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Có cấu trúc câu phức nhưng còn ba lỗi nhỏ về danh từ đếm được/không đếm được và mẫu động từ (\"a lot of pressures\", \"memorising informations\", \"help students developing\").",
+      "band8": "Kiểm soát chắc chắn các cấu trúc bậc cao như mệnh đề quan hệ \"in which\", phân từ rút gọn \"anchored by...\", câu song song đối lập \"whereas\", và không mắc lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Exams only test how well students memorise informations.",
+      "dung": "Exams only test how well students memorise information.",
+      "viSao": "\"Information\" là danh từ không đếm được trong tiếng Anh, không bao giờ thêm \"-s\" ở cuối (tương tự \"knowledge\", \"research\", \"homework\")."
+    },
+    {
+      "sai": "Coursework helps students developing independent thinking.",
+      "dung": "Coursework helps students develop independent thinking.",
+      "viSao": "Động từ \"help\" theo sau bởi \"tân ngữ + V nguyên mẫu\" (hoặc \"to + V\"), không dùng dạng \"V-ing\"."
+    },
+    {
+      "sai": "Students can gain high results with private tutors.",
+      "dung": "Students can achieve high results with private tutors.",
+      "viSao": "\"Result\" hay \"grade/score\" thường đi với động từ \"achieve\", \"obtain\" hoặc \"get\"; \"gain\" hay đi với \"experience\", \"confidence\", \"insight\"."
+    },
+    {
+      "sai": "Nervous candidates cannot do their best performance in an exam.",
+      "dung": "Nervous candidates cannot perform at their best in an exam.",
+      "viSao": "Không dùng \"do a performance\" trong ngữ cảnh thi cử; nên dùng động từ \"perform at one's best\" hoặc \"deliver a strong performance\"."
+    },
+    {
+      "sai": "Final examinations create a lot of pressures for teenagers.",
+      "dung": "Final examinations create a great deal of pressure for teenagers.",
+      "viSao": "Khi nói chung về áp lực tâm lý, \"pressure\" thường dùng ở dạng không đếm được (\"a lot of / a great deal of pressure\"), chỉ dùng số nhiều khi nhấn mạnh các nguồn áp lực cụ thể khác nhau (\"financial and social pressures\")."
+    }
+  ]
+}

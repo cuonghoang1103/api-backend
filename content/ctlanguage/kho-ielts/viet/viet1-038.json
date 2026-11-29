@@ -1,0 +1,136 @@
+{
+  "id": "viet1-038",
+  "task": 1,
+  "dang": "mixed",
+  "chuDe": "energy",
+  "ten": "A city's energy sources and electricity prices in 2024",
+  "de": "The pie chart below shows the proportion of electricity generated from different energy sources in one city in 2024. The table compares the average household and commercial electricity prices for three of those sources in the same year.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ tròn dưới đây cho thấy tỷ lệ điện năng được tạo ra từ các nguồn năng lượng khác nhau tại một thành phố trong năm 2024. Bảng số liệu so sánh giá điện trung bình dành cho hộ gia đình và khách hàng thương mại đối với ba trong số các nguồn đó trong cùng năm.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "pie",
+    "title": "Electricity generation by energy source in one city, 2024 (%)",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "slices": [
+      { "label": "Natural gas", "value": 42 },
+      { "label": "Coal", "value": 23 },
+      { "label": "Wind", "value": 19 },
+      { "label": "Solar", "value": 11 },
+      { "label": "Hydroelectric and other", "value": 5 }
+    ]
+  },
+  "figure2": {
+    "kind": "table",
+    "title": "Average electricity prices by source and customer type, 2024",
+    "unit": "cents per kWh",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["Natural gas", "Wind", "Solar"],
+    "series": [
+      { "name": "Household price", "values": [24, 16, 19] },
+      { "name": "Commercial price", "values": [18, 12, 14] }
+    ]
+  },
+  "moTaSo": "MIXED charts for one city in 2024. (1) Pie chart: percentage of electricity generated from five energy sources (totalling 100%). Natural gas: 42%. Coal: 23%. Wind: 19%. Solar: 11%. Hydroelectric and other: 5%. (2) Table: average electricity prices in cents per kWh for THREE of those sources (Natural gas, Wind, Solar), broken down by customer type. Household price: Natural gas 24, Wind 16, Solar 19 cents per kWh. Commercial price: Natural gas 18, Wind 12, Solar 14 cents per kWh. Main features: in the pie chart, fossil fuels dominated electricity supply, with natural gas (42%) and coal (23%) accounting for a combined 65% (nearly two-thirds); the remaining 35% came mainly from renewables, with wind (19%) and solar (11%) contributing 30% together, while hydroelectric and other sources made up just 5%. In the table, households consistently paid more than commercial customers across all three sources, by 4 to 6 cents per kWh (6 cents more for gas, 5 for solar, and 4 for wind). Comparing across the two visuals, natural gas was the most expensive of the three priced sources for both customer groups (24 and 18 cents) despite generating the largest share of electricity, whereas wind was the cheapest (16 and 12 cents), with solar in between (19 and 14 cents). IMPORTANT: the table covers only three of the five sources (coal and hydroelectric are omitted), so a strong answer must not claim natural gas was the most expensive of all five sources, and must not speculate on why gas remained dominant despite its higher price.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Nêu đủ CẢ HAI hình trong 1 câu ghép bằng \"while\": biểu đồ tròn cho biết tỷ trọng điện sản xuất từ năm nguồn năm 2024, còn bảng so sánh giá điện hộ gia đình và thương mại của ba nguồn trong cùng năm."
+    },
+    {
+      "phan": "Overview",
+      "y": "Overview 2 tầng KHÔNG chứa số: (1) ở biểu đồ tròn, nhiên liệu hóa thạch chiếm gần hai phần ba sản lượng, dẫn đầu là khí đốt tự nhiên; (2) ở bảng giá, hộ gia đình luôn trả cao hơn doanh nghiệp, và đáng chú ý là trong ba nguồn có giá thì khí đốt đắt nhất dù chiếm tỷ trọng lớn nhất, còn điện gió rẻ nhất."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Trình bày biểu đồ tròn theo hai nhóm đối lập: nhiên liệu hóa thạch gồm natural gas (42%) và coal (23%) đạt tổng 65%; phần 35% còn lại chủ yếu đến từ năng lượng tái tạo, gồm wind (19%) và solar (11%, cộng 30%), còn hydroelectric and other nhỏ nhất ở mức 5%."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Trình bày bảng giá theo chênh lệch hộ gia đình – thương mại (cao hơn 4–6 xu/kWh) rồi đi từ đắt đến rẻ trong ba nguồn được liệt kê: natural gas (24 so với 18 xu), solar (19 và 14 xu), và wind rẻ nhất cho cả hai nhóm (16 và 12 xu)."
+    }
+  ],
+  "tuVung": [
+    { "en": "energy mix / electricity generation", "vi": "cơ cấu năng lượng / sản lượng phát điện" },
+    { "en": "fossil fuels", "vi": "nhiên liệu hóa thạch (khí đốt, than)" },
+    { "en": "renewable sources / renewables", "vi": "các nguồn năng lượng tái tạo" },
+    { "en": "a combined 65%", "vi": "tổng cộng 65%" },
+    { "en": "the remaining share", "vi": "phần tỷ trọng còn lại" },
+    { "en": "household tariffs", "vi": "biểu giá điện hộ gia đình" },
+    { "en": "commercial rates", "vi": "mức giá điện thương mại" },
+    { "en": "exceed + N + by + X", "vi": "vượt quá cái gì bao nhiêu" },
+    { "en": "the costliest / priciest option", "vi": "lựa chọn đắt đỏ nhất" },
+    { "en": "the three priced / listed sources", "vi": "ba nguồn có nêu giá / được liệt kê" },
+    { "en": "respectively", "vi": "lần lượt tương ứng" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The pie chart shows the percentage of electricity from different energy sources in a city in 2024, and the table show the average electricity prices for households and businesses for three sources in that year.\n\nOverall, it can be seen that natural gas was the main energy source in the city, while hydroelectric and other sources had the smallest share. Moreover, household electricity prices were higher than commercial prices for all three sources, and wind was the cheapest.\n\nFirstly, in the pie chart, natural gas made up the largest proportion at 42%. Coal was the second largest source, with 23% of total electricity. In addition, wind power accounted for 19% and solar power accounted for 11%. Finally, hydroelectric and other sources made up only 5% of the city's electricity.\n\nRegarding the table, natural gas had the most expensive price, costing 24 cents per kWh for households and 18 cents per kWh for commercial users. Solar power was cheaper, at 19 cents for households and 14 cents for commercial customers. Meanwhile, wind electricity costed 16 cents per kWh for households and 12 cents for businesses, making it the lowest price in table.",
+      "nhanXet": [
+        "**TA**: Đề cập đủ cả hai hình ở mở bài, overview và hai thân bài, báo cáo chính xác toàn bộ 5 lát bánh và 6 mức giá trong bảng. Tuy nhiên overview mới dừng ở việc nhặt cực đại–cực tiểu từng hình mà chưa gom nhóm nhiên liệu hóa thạch vs tái tạo và chưa nối tương phản giữa hai hình (khí đốt chiếm tỷ trọng lớn nhất nhưng lại đắt nhất trong ba nguồn có giá); thân 1 cũng liệt kê tuần tự từng lát thay vì cộng gộp 65% và 30%.",
+        "**CC**: Phân đoạn rõ ràng (thân 1 = biểu đồ tròn, thân 2 = bảng), nhưng lạm dụng chuỗi từ nối máy móc (\"Overall, it can be seen that\", \"Moreover\", \"Firstly\", \"In addition\", \"Finally\").",
+        "**LR**: Diễn đạt rõ nghĩa với từ vựng đúng chủ đề, nhưng lặp nhiều từ cơ bản (\"show\", \"made up\", \"accounted for\", \"for households\") và mắc lỗi kết hợp từ như \"had the most expensive price\" (giá đi với \"highest\", không đi với \"most expensive\" — phải viết \"was the most expensive source\" hoặc \"carried the highest price\").",
+        "**GRA**: Có câu phức với phân từ hiện tại (\"costing 24 cents\", \"making it...\"), nhưng mắc 3 lỗi ngữ pháp rõ ràng: (1) \"the table show\" → sửa thành \"the table shows\" (lỗi hòa hợp chủ–vị với chủ ngữ số ít); (2) \"wind electricity costed\" → sửa thành \"cost\" (quá khứ của động từ bất quy tắc \"cost\" vẫn là \"cost\"); (3) \"in table\" → sửa thành \"in the table\" (thiếu mạo từ xác định).",
+        "**Muốn lên band 8.0**: Gom nhiên liệu hóa thạch (65%) đối lập với tái tạo (30%) ở thân 1, nối điểm tương phản giữa hai hình ngay trong overview, nêu phạm vi chênh lệch giá (4–6 xu/kWh), thay \"most expensive price\" và sửa triệt để 3 lỗi ngữ pháp trên."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The pie chart illustrates the shares of electricity generated from five sources in one city in 2024, while the table compares household and commercial electricity prices for three of those sources in the same year.\n\nOverall, fossil fuels supplied nearly two-thirds of the city's power, led by natural gas. Among the three priced sources, households consistently paid more than businesses, and natural gas was the costliest option despite generating the largest share of electricity, whereas wind was the cheapest.\n\nIn 2024, natural gas accounted for 42% of total generation, followed by coal at 23%, giving fossil fuels a combined 65%. The remaining 35% came mainly from renewables, with wind contributing 19% and solar 11% (30% together). Hydroelectric and other sources formed the smallest segment at just 5%.\n\nTurning to prices, household tariffs exceeded commercial rates for all three listed sources by 4 to 6 cents per kWh. Natural gas was the priciest, costing households 24 cents per kWh compared with 18 cents for businesses. Solar ranked second at 19 and 14 cents respectively, while wind was the cheapest for both groups at 16 and 12 cents per kWh.",
+      "nhanXet": [
+        "**TA**: Xử lý xuất sắc dạng mixed charts: mở bài gọi đúng cả hai hình, overview 2 câu tổng quát đủ cả hai nguồn dữ liệu và khéo léo chỉ ra điểm đối lập đáng chú ý giữa hai hình (khí đốt đắt nhất dù chiếm thị phần lớn nhất) mà không suy đoán nguyên nhân. Đặc biệt cẩn trọng về phạm vi dữ liệu khi giới hạn đúng \"Among the three priced sources\" và \"for all three listed sources\" (không gộp nhầm than và thủy điện vào so sánh giá).",
+        "**CC**: 4 đoạn gọn chặt, phân công rạch ròi (thân 1 = cơ cấu nguồn điện theo cặp hóa thạch 65% vs tái tạo 30%; thân 2 = giá điện mở bằng chênh lệch chung 4–6 xu rồi xếp hạng 3 nguồn). Chuyển đoạn tự nhiên bằng \"Turning to prices\" và nối ý mượt bằng cấu trúc nội tại, không lạm dụng từ nối cơ học.",
+        "**LR**: Vốn từ chủ đề năng lượng và giá cả chính xác, không lặp: \"fossil fuels\", \"renewables\", \"total generation\", \"household tariffs\", \"commercial rates\", \"exceeded... by\", \"the costliest option\", \"the priciest\", \"respectively\". Dùng chính xác đơn vị \"cents per kWh\" xuyên suốt.",
+        "**GRA**: Đa dạng cấu trúc phức mà ngắn gọn, không có lỗi ngữ pháp: liên từ tương phản (\"while\", \"whereas\"), cụm giới từ nhượng bộ + V-ing (\"despite generating the largest share\"), phân từ rút gọn chỉ kết quả và bị động (\"generated from\", \"led by\", \"followed by\", \"giving fossil fuels a combined 65%\", \"costing households...\"), cấu trúc \"with + N + V-ing\" (\"with wind contributing 19% and solar 11%\"), và thì quá khứ đơn nhất quán cho năm 2024."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview chỉ liệt kê cao–thấp rời rạc của từng hình, chưa nối hai hình với nhau và thân 1 chưa cộng gộp hóa thạch (65%) hay gió–mặt trời (30%).",
+      "band8": "Overview vừa gom được \"fossil fuels supplied nearly two-thirds\" vừa nối sắc nét hai hình (\"natural gas was the costliest option despite generating the largest share\") đồng thời rào chính xác phạm vi \"Among the three priced sources\"."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng chuỗi từ nối kiểu danh sách (\"Overall, it can be seen that\", \"Moreover\", \"Firstly\", \"In addition\", \"Finally\") và lặp cấu trúc câu đơn điệu trong thân 1.",
+      "band8": "Chuyển đoạn mượt bằng \"Turning to prices\", gom ý theo tương quan (hóa thạch vs tái tạo; chênh lệch chung 4–6 xu rồi xếp hạng từng nguồn) và dùng \"respectively\" giúp câu gọn, mạch lạc."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lặp \"show\", \"made up\", \"accounted for\" và mắc lỗi kết hợp từ \"had the most expensive price\" (giá phải là \"highest\", nguồn điện mới là \"most expensive\").",
+      "band8": "Kết hợp từ chuẩn xác và biến hóa linh hoạt: \"household tariffs exceeded commercial rates\", \"a combined 65%\", \"the costliest option\", \"the priciest\", \"ranked second at 19 and 14 cents respectively\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp: hòa hợp chủ–vị (\"the table show\"), chia sai quá khứ bất quy tắc (\"costed\" thay vì \"cost\") và thiếu mạo từ (\"in table\").",
+      "band8": "Kiểm soát hoàn hảo các cấu trúc nâng cao như \"despite generating\", \"giving fossil fuels a combined 65%\", \"with wind contributing 19% and solar 11%\" và thì quá khứ đơn xuyên suốt không lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Wind electricity costed 16 cents per kWh for households.",
+      "dung": "Wind electricity cost 16 cents per kWh for households.",
+      "viSao": "\"Cost\" là động từ bất quy tắc có cả ba dạng giống nhau (cost – cost – cost); không có dạng \"costed\" khi nói về mức giá."
+    },
+    {
+      "sai": "Natural gas had the most expensive price in the table.",
+      "dung": "Natural gas was the most expensive source / carried the highest price among the three listed sources.",
+      "viSao": "Trong tiếng Anh, \"price\" đi với \"high / low\" chứ không đi với \"expensive / cheap\" (chính sản phẩm hay nguồn năng lượng mới \"expensive / cheap\")."
+    },
+    {
+      "sai": "Natural gas was the most expensive of all five energy sources.",
+      "dung": "Natural gas was the most expensive of the three priced sources.",
+      "viSao": "Bẫy rất hay gặp ở dạng mixed chart: bảng giá chỉ liệt kê 3 nguồn (khí đốt, gió, mặt trời), không có số liệu giá của than và thủy điện nên không được suy ra cho cả 5 nguồn."
+    },
+    {
+      "sai": "The pie chart shows energy sources in 2024, and natural gas accounts for 42%.",
+      "dung": "The pie chart illustrates energy sources in 2024, when natural gas accounted for 42% of generation.",
+      "viSao": "Câu mở bài giới thiệu biểu đồ dùng hiện tại đơn (\"illustrates\"), nhưng khi báo cáo số liệu của năm quá khứ 2024 phải chuyển sang quá khứ đơn (\"accounted for\")."
+    },
+    {
+      "sai": "Wind electricity had the lowest price in table.",
+      "dung": "Wind electricity had the lowest price in the table.",
+      "viSao": "Chỉ thiếu mạo từ xác định \"the\" trước \"table\": phải viết \"in the table\" (bảng số liệu đã xác định từ đề bài)."
+    }
+  ]
+}

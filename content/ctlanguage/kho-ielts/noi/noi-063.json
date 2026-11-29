@@ -1,0 +1,219 @@
+{
+  "id": "noi-063",
+  "nhom": "su-kien",
+  "ten": "An exciting sports event you watched",
+  "tenVi": "Một sự kiện thể thao hấp dẫn bạn đã xem",
+  "moTa": "Part 1: watching sports · live games vs television · Part 2: an exciting sports event you watched · Part 3: major sporting events, athletes and commercialisation of sport",
+  "part1": [
+    {
+      "chuDe": "Watching sports",
+      "cau": [
+        "Do you enjoy watching sports in your free time?",
+        "Which sport is the most popular to watch in your country?",
+        "Do you prefer watching a match live at a stadium or on a screen at home?"
+      ]
+    },
+    {
+      "chuDe": "Sports and daily life",
+      "cau": [
+        "Did you follow any sports teams when you were growing up?",
+        "Do you think children today watch more or less sport than previous generations?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe an exciting sports event you watched.\n\nYou should say:\n• what sport it was and where you watched it\n• who you watched it with\n• what happened during the event\n\nand explain why it was so exciting for you.",
+    "goiY": [
+      "Chọn MỘT trận đấu cụ thể có diễn biến lật ngược thế cờ (chung kết giải sinh viên, bán kết bóng đá khu vực, trận cầu lông đôi nam…) thay vì kể chung chung nhiều trận.",
+      "Dựng khung 4 đoạn tự nhiên theo thứ tự thẻ: bối cảnh trận đấu + địa điểm → đi xem cùng ai → 2–3 bước ngoặt cao trào → vì sao hồi hộp đến vậy (kết bằng cảm giác sau trận).",
+      "Phối hợp thì chuẩn: quá khứ tiếp diễn cho khung cảnh và bầu không khí (\"the crowd was chanting\", \"rain was pouring down\"), quá khứ đơn cho diễn biến chính, quá khứ hoàn thành cho tiền đề (\"our faculty hadn't reached the final in years\").",
+      "Dùng từ vựng thể thao đúng collocation như \"underdogs\", \"equalise in stoppage time\", \"penalty shoot-out\", \"on the edge of our seats\" (chọn 1–2 cụm đắt, đừng nhồi thành ngữ).",
+      "Khép bài bằng một nhận xét ngắn về điều khiến khoảnh khắc đó đáng nhớ — ví dụ cảm giác gắn kết của cả khán đài — tuyệt đối không kết bằng \"That's all\"."
+    ],
+    "cauChot": [
+      "Would you like to attend more live sporting events in the future?",
+      "Do you ever play that sport yourself?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Sporting events and spectators",
+      "cau": [
+        "How does the atmosphere of a live sports event differ from watching it on television?",
+        "Why do major sporting events often bring strangers together so easily?",
+        "To what extent should governments spend public money on hosting international sporting competitions?"
+      ]
+    },
+    {
+      "chuDe": "Money and the future of sport",
+      "cau": [
+        "What would happen if top professional athletes were paid far less than they are today?",
+        "How do you think technology will change the way people experience live sport in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe an exciting sports event you watched.",
+      "band": "Band 7.0",
+      "s": "I would like to talk about a football match I watched about two years ago when I was still a student in Ho Chi Minh City. It was the final of our university championship, and it took place at the main outdoor stadium on campus. Actually, I don't normally watch college sports, because I usually spend my evenings coding, so this was quite rare for me.\n\nI went there with three roommates from my dormitory. One of our classmates from the IT department was playing as the goalkeeper, so we felt like we really had to show up and support him. When we arrived, the concrete stands were already full, and we had to squeeze onto the top row. People were banging plastic bottles to make noise.\n\nFor most of the game, we were losing one-nil to the civil engineering team, who were much stronger. And then, in the last ten minutes, heavy tropical rain suddenly started falling, so the grass became very slippery. Actually, I thought it was completely over. Our goalkeeper jumped and blocked a very fast shot — I mean, a free kick from close range — and then in the final minute, our captain made a goal from a corner kick. Because the score was tied, both teams went to penalty kicks. After five tense rounds, our striker kicked the winning ball into the corner, and all the student on our side ran down the steps cheering.\n\nIt was so exciting for me because nobody expected our IT team to win at all. Also, shouting in the rain with hundreds of people gave me a really special feeling you cannot get on TV. Even now, whenever we meet up, we still talk about that afternoon.",
+      "phanTich": [
+        "**FC**: nói đủ dài, mạch lạc và đi đúng 4 ý của thẻ (môn gì & ở đâu → xem cùng ai → diễn biến → vì sao hào hứng). Tuy nhiên mạch kể còn lặp từ nối \"and then\", \"actually\" hai lần và có một chỗ ngập ngừng tự sửa (\"blocked a very fast shot — I mean, a free kick\") — dấu hiệu điển hình của band 7.",
+        "**LR**: vốn từ đủ linh hoạt để kể trọn tình huống (\"concrete stands\", \"squeeze onto\", \"slippery\", \"tied\"), nhưng còn vài collocation chưa chuẩn bản xứ: \"made a goal\" (nên dùng \"scored a goal\" hoặc \"equalised\"), \"kicked the winning ball\" (nên dùng \"converted the decisive penalty\" hoặc \"tucked away the winner\"), \"a really special feeling\" hơi chung chung.",
+        "**GRA**: dùng được câu phức với \"because\", \"when\", \"who\", \"whenever\", đa số câu đúng ngữ pháp, nhưng còn vài lỗi nhỏ kiểu người Việt: thiếu số nhiều ở \"all the student\" (phải là \"all the students\"), dùng \"started falling\" hơi cứng so với \"came pouring down\", và cấu trúc kể chuỗi \"so... and then...\" lặp lại khá đều.",
+        "**P**: cần chú ý âm cuối /s/ và /t/ trong \"roommates\" /ˈruːmmeɪts/, \"stands\" /stændz/, \"blocked\" /blɒkt/ (đuôi -ed đọc /t/, không đọc /ɪd/); trọng âm \"championship\" /ˈtʃæmpiənʃɪp/ âm đầu, \"dormitory\" /ˈdɔːmətri/ âm đầu, \"engineering\" /ˌendʒɪˈnɪərɪŋ/ nhấn âm ba.",
+        "**Muốn lên band 8**: bỏ lặp \"and then / actually\", thay collocation yếu (\"made a goal\" → \"headed home the equaliser\") và thêm một cấu trúc nâng cao tự nhiên như câu chẻ (\"What made it unforgettable was...\") hoặc đảo ngữ điều kiện ở đoạn kết."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe an exciting sports event you watched.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about an inter-university football final I watched live about two years ago, back when I was in my third year in Ho Chi Minh City. It was held at our campus stadium, which is basically a worn-out pitch surrounded by concrete stands, nothing fancy at all, yet it was completely packed that afternoon.\n\nI went along with three dormmates, mainly because a quiet guy from our computer science class was starting in goal. Usually I'd rather stay indoors and catch up on sleep, so I only tagged along out of loyalty, fully expecting us to get thrashed by the civil engineering team, who'd won the tournament twice running.\n\nSure enough, we fell behind early and spent almost the entire second half defending desperately. Then, with barely ten minutes left, a sudden tropical downpour turned the pitch into a mud bath, and weirdly, that levelled the playing field. Our classmate pulled off a fingertip save from a blistering free kick, and moments later, deep into stoppage time, our captain rose above two defenders to head home an equaliser from a corner. The whole stand erupted. That forced a penalty shoot-out in the pouring rain, and after four nerve-racking kicks apiece, our striker calmly chipped the decisive fifth penalty right down the middle.\n\nWhat made it so thrilling wasn't just the comeback itself, though being massive underdogs certainly helped. It was the sheer contrast between how casually we'd turned up and how completely swept up we got by the end. We were drenched to the skin, hoarse from shouting, and hugging complete strangers around us. Had I stayed back in my room and checked the score on my phone, I'd never have understood why live sport gets under people's skin the way it does.",
+      "phanTich": [
+        "**FC**: dòng chảy rất tự nhiên, có nhịp kể tăng dần kịch tính (tâm thế thờ ơ ban đầu → bị dẫn bàn → cơn mưa đổi cục diện → cú cứu thua & bàn gỡ phút bù giờ → loạt luân lưu → dư âm). Chuyển ý mượt bằng dấu mốc ngữ cảnh (\"Sure enough\", \"Then, with barely ten minutes left\", \"What made it so thrilling\"), ngắt nhịp theo ý chứ không tìm từ.",
+        "**LR**: từ vựng chính xác, giàu hình ảnh và đúng ngữ cảnh thể thao mà không phô trương: \"worn-out pitch\", \"tagged along out of loyalty\", \"twice running\", \"pulled off a fingertip save\", \"deep into stoppage time\", \"head home an equaliser\", \"nerve-racking\", \"drenched to the skin\". Thành ngữ \"levelled the playing field\" và \"gets under people's skin\" dùng đúng chỗ, tự nhiên.",
+        "**GRA**: đa dạng cấu trúc phức gần như không lỗi: quá khứ hoàn thành đặt nền (\"who'd won\", \"how casually we'd turned up\"), cấu trúc phân từ (\"surrounded by\", \"fully expecting\"), câu chẻ (\"What made it so thrilling wasn't just...\"), đảo ngữ điều kiện loại 3 khép bài (\"Had I stayed back in my room..., I'd never have understood...\").",
+        "**P**: nhấn tương phản ở \"HOW casually we'd turned UP / and HOW completely swept UP we got\"; trọng âm \"tournament\" /ˈtʊənəmənt/ âm đầu, \"equaliser\" /ˈiːkwəlaɪzə/ âm đầu, \"decisive\" /dɪˈsaɪsɪv/ âm hai; phát âm rõ đuôi -ed: \"packed\" /t/, \"erupted\" /ɪd/, \"drenched\" /t/; nối âm \"pulled‿off‿a\", \"out‿of loyalty\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer watching a match live at a stadium or on a screen at home?",
+      "band": "Band 8.0",
+      "s": "Honestly, it depends on the match. For a routine league game, I'd much rather watch at home, because you get replays, close-ups, and a comfortable sofa without queueing for transport afterwards. That said, for a big final, nothing really beats being in the stands. You might miss a few tactical details from a distance, yet hearing thousands of people gasp at the exact same second is something a television screen simply can't replicate.",
+      "phanTich": [
+        "**FC**: mở đầu bằng cách tách hai trường hợp gọn gàng (\"it depends on the match\"), đối chiếu rõ giữa trận thường và trận chung kết rồi khép bằng một hình ảnh cảm quan cụ thể. Độ dài ~75 từ, vừa vặn cho một câu trả lời Part 1 band 8.",
+        "**LR**: dùng tự nhiên các cụm \"routine league game\", \"close-ups\", \"queueing for transport\", \"nothing really beats\", \"tactical details\", \"gasp at the exact same second\", \"replicate\". Không hoa mỹ, đúng văn nói.",
+        "**GRA**: sử dụng \"would much rather + V\", nhượng bộ chuyển ý bằng \"That said\", cấu trúc \"might + V..., yet + V-ing làm chủ ngữ\" (\"hearing thousands of people gasp... is something...\") với mệnh đề quan hệ rút gọn ở cuối.",
+        "**P**: nhấn nhẹ tương phản giữa \"rouTINE league game\" và \"BIG final\"; chú ý \"queueing\" /ˈkjuːɪŋ/ (không đọc âm u thừa), \"tactical\" /ˈtæktɪkl/ âm đầu, \"replicate\" /ˈreplɪkeɪt/ âm đầu; nối âm \"much‿rather\", \"in‿the stands\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do major sporting events often bring strangers together so easily?",
+      "band": "Band 8.0",
+      "s": "I think it comes down to having an instant, uncomplicated common cause. In everyday life, especially in big cities, people tend to stay inside their own bubbles and hesitate to talk to strangers because they're unsure what they have in common. At a major tournament, though, all of those usual barriers drop away for ninety minutes. Everyone wearing the same colours wants the exact same outcome, and the swings in emotion — from anxiety to sudden relief — happen so fast that people naturally turn to whoever is standing next to them. I'd also say sport gives people a rare, socially acceptable excuse to show strong emotion in public. Normally you wouldn't hug a stranger on the street, whereas when a last-minute goal goes in, nobody thinks twice about it.",
+      "phanTich": [
+        "**FC**: phân tích hai tầng nguyên nhân rõ ràng: tạo mục tiêu chung tức thì xóa rào cản đời thường, và cho phép bộc lộ cảm xúc mạnh một cách được xã hội chấp nhận. Có ví dụ tương phản cụ thể ở cuối, không liệt kê máy móc \"Firstly / Secondly\".",
+        "**LR**: cụm từ chuẩn xác, sắc nét: \"comes down to\", \"an instant, uncomplicated common cause\", \"stay inside their own bubbles\", \"barriers drop away\", \"swings in emotion\", \"socially acceptable excuse\", \"thinks twice about it\".",
+        "**GRA**: danh động từ sau giới từ (\"to having\"), mệnh đề danh ngữ (\"what they have in common\"), cấu trúc \"so... that\" kèm chêm giữa hai gạch ngang (\"— from anxiety to sudden relief —\"), \"whoever is standing next to them\", đối chiếu hiện tại/giả định với \"whereas\".",
+        "**P**: ngắt cụm rõ ở phần chêm \"from anXIety / to sudden reLIEF\"; trọng âm \"barriers\" /ˈbæriəz/ âm đầu, \"anxiety\" /æŋˈzaɪəti/ âm hai, \"acceptable\" /əkˈseptəbl/ âm hai; nối âm \"comes‿down to\", \"thinks‿twice‿about‿it\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should governments spend public money on hosting international sporting competitions?",
+      "band": "Band 8.0",
+      "s": "Only to a very limited extent, in my view, unless the infrastructure is genuinely needed anyway. On the positive side, hosting a major competition can speed up upgrades to public transport, put a city on the global map, and inspire young people to take up sport. The problem is that those benefits are often overstated, while the costs are almost always underestimated. We've all seen examples of huge stadiums sitting half-empty once the cameras leave, draining maintenance budgets that could have gone towards schools or hospitals. So I suppose the sensible approach is for governments to prioritise existing venues and only invest public funds in projects that clearly serve residents long after the closing ceremony. If a bid relies entirely on national pride rather than a realistic long-term plan, it's hard to justify.",
+      "phanTich": [
+        "**FC**: trả lời trực diện mức độ ngay câu đầu (\"Only to a very limited extent\") kèm điều kiện, sau đó nhượng bộ mặt tích cực rồi phản biện bằng mặt trái thực tế và khép lại bằng một tiêu chí đánh giá hợp lý. Bố cục chặt đúng chuẩn Part 3 band 8.",
+        "**LR**: ngôn ngữ bình luận sắc sảo nhưng tự nhiên: \"speed up upgrades\", \"put a city on the global map\", \"overstated / underestimated\" (cặp đối ý), \"sitting half-empty\", \"draining maintenance budgets\", \"closing ceremony\", \"hard to justify\".",
+        "**GRA**: điều kiện mở rộng với \"unless\", chuỗi động từ song song (\"speed up..., put..., and inspire...\"), phân từ hiện tại chỉ hệ quả (\"draining maintenance budgets\"), câu điều kiện ẩn \"could have gone towards\", cấu trúc \"for + O + to V\" (\"for governments to prioritise...\").",
+        "**P**: nhấn cặp tương phản \"often overSTATED / almost always underEStimated\"; trọng âm \"infrastructure\" /ˈɪnfrəstrʌktʃə/ âm đầu, \"maintenance\" /ˈmeɪntənəns/ âm đầu (không đọc /meɪnˈteɪnəns/), \"prioritise\" /praɪˈɒrətaɪz/ âm hai, \"ceremony\" /ˈserəməni/ âm đầu; hạ giọng dứt khoát ở câu kết."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ ý nhưng còn lặp từ nối \"and then\", \"actually\" và xuất hiện chỗ ngập ngừng tự sửa giữa câu (\"blocked a very fast shot — I mean, a free kick\"), khiến nhịp kể đôi lúc bị khựng.",
+      "band8": "Bài 8 dẫn chuyện có cao trào rõ rệt với mốc chuyển tự nhiên (\"Sure enough\", \"with barely ten minutes left\", \"What made it so thrilling\"), ngắt nhịp để tạo kịch tính chứ không vì tìm từ."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 dùng vài cụm dịch sát nghĩa hoặc chung chung như \"made a goal\", \"kicked the winning ball\" và \"a really special feeling\", nên chưa lột tả hết sắc thái thể thao.",
+      "band8": "Bài 8 dùng collocation thể thao chính xác và gợi hình như \"pulled off a fingertip save\", \"head home an equaliser\", \"drenched to the skin\" và lồng idiom \"levelled the playing field\" rất vừa tay."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 chủ yếu dùng cấu trúc câu kể đơn/kép lặp nhịp (\"so... and then...\") và còn lỗi nhỏ kiểu thiếu số nhiều ở \"all the student\".",
+      "band8": "Bài 8 kết hợp linh hoạt quá khứ hoàn thành (\"who'd won\"), mệnh đề phân từ (\"fully expecting\"), câu chẻ (\"What made it so thrilling wasn't just...\") và đảo ngữ điều kiện loại 3 (\"Had I stayed back...\") mà không mắc lỗi."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều câu đều nhịp nên khó tạo điểm nhấn cảm xúc; người học dễ nuốt âm cuối /s/, /t/ trong \"all the student(s)\", \"blocked\", \"stands\".",
+      "band8": "Bài 8 có sẵn cấu trúc đối lập và nhịp câu dài–ngắn xen kẽ (\"The whole stand erupted.\") giúp người nói tự nhiên nhấn trọng âm câu và giãn nhịp ở các mốc cao trào."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "pull off a save / comeback",
+      "vi": "thực hiện pha cứu thua / màn lội ngược dòng ngoạn mục",
+      "viDu": "Our goalkeeper pulled off an unbelievable fingertip save in the final minute of the match."
+    },
+    {
+      "en": "level the playing field",
+      "vi": "làm cân bằng lại thế trận / san bằng lợi thế",
+      "viDu": "The sudden downpour actually levelled the playing field against the much stronger defending champions."
+    },
+    {
+      "en": "in stoppage time",
+      "vi": "ở những phút bù giờ",
+      "viDu": "They conceded a heartbreaking equaliser deep in stoppage time just when victory looked certain."
+    },
+    {
+      "en": "be drenched to the skin",
+      "vi": "ướt sũng từ đầu đến chân",
+      "viDu": "Everyone in the open stands was drenched to the skin, yet nobody thought about leaving early."
+    },
+    {
+      "en": "get swept up in the atmosphere",
+      "vi": "bị cuốn hoàn toàn vào bầu không khí",
+      "viDu": "Even friends who rarely follow football got swept up in the atmosphere once the shoot-out began."
+    },
+    {
+      "en": "be massive underdogs",
+      "vi": "bị đánh giá là đội cửa dưới hoàn toàn",
+      "viDu": "Going into the final as massive underdogs actually took a lot of pressure off the players."
+    },
+    {
+      "en": "get under someone's skin",
+      "vi": "khiến ai đó bị cuốn hút / ám ảnh sâu sắc (hoặc khó chịu, tùy ngữ cảnh)",
+      "viDu": "Watching a tense final from the stands showed me how easily live sport gets under people's skin."
+    },
+    {
+      "en": "put a city on the global map",
+      "vi": "đưa một thành phố lên bản đồ thế giới (trở nên nổi tiếng toàn cầu)",
+      "viDu": "Supporters argue that hosting an international tournament can put a lesser-known city on the global map."
+    },
+    {
+      "en": "drain maintenance budgets",
+      "vi": "ngốn sạch ngân sách bảo trì",
+      "viDu": "Oversized stadiums that sit empty after a tournament can drain maintenance budgets for decades."
+    },
+    {
+      "en": "twice running",
+      "vi": "hai lần liên tiếp",
+      "viDu": "Their faculty had won the inter-university championship twice running before we finally beat them."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Our captain made a goal in the last minute.",
+      "dung": "Our captain scored a goal in the last minute.",
+      "viSao": "Người Việt hay dịch chữ \"ghi bàn / làm bàn\" thành \"make a goal\"; collocation chuẩn trong bóng đá là \"score a goal\" hoặc \"net an equaliser\"."
+    },
+    {
+      "sai": "I went to see football with my friend.",
+      "dung": "I went to watch a football match with my friends.",
+      "viSao": "Dùng \"watch\" cho sự kiện thể thao đang diễn ra (không dùng \"see football\"), và nhớ thêm -s số nhiều khi đi cùng nhiều bạn."
+    },
+    {
+      "sai": "The stadium was very crowded of people.",
+      "dung": "The stadium was packed with spectators. / The stadium was very crowded.",
+      "viSao": "\"Crowded\" đi với \"with\" (hoặc đứng một mình), không đi với \"of\"; dùng \"packed with\" tự nhiên và sát band 8 hơn."
+    },
+    {
+      "sai": "Đọc \"maintenance\" thành /meɪnˈteɪnəns/ theo động từ \"maintain\".",
+      "dung": "Đọc đúng là /ˈmeɪntənəns/ (nhấn âm đầu, âm hai đọc nhẹ /tə/).",
+      "viSao": "Nhiều người Việt kéo trọng âm từ động từ gốc \"maintain\" sang danh từ, làm sai trọng âm từ rất phổ biến ở Part 3."
+    },
+    {
+      "sai": "Nuốt âm cuối /t/ ở đuôi -ed trong \"packed\", \"blocked\", \"cheered\" hoặc đọc tất cả thành /ɪd/.",
+      "dung": "Phát âm rõ \"packed\" /pækt/, \"blocked\" /blɒkt/, \"cheered\" /tʃɪəd/ và chỉ đọc /ɪd/ sau âm /t/ hoặc /d/ như \"erupted\" /ɪˈrʌptɪd/.",
+      "viSao": "Kể chuyện Part 2 dùng rất nhiều động từ quá khứ; phát âm sai hoặc bỏ đuôi -ed khiến giám khảo nghe nhầm thì động từ (ảnh hưởng cả P lẫn GRA)."
+    }
+  ]
+}

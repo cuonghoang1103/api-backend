@@ -1,0 +1,145 @@
+{
+  "id": "viet2-067",
+  "task": 2,
+  "dang": "adv-disadv",
+  "chuDe": "education",
+  "ten": "Studying abroad for a university degree",
+  "de": "An increasing number of students are choosing to travel to another country to complete their university degree rather than studying in their own nation.\n\nDo the advantages of studying abroad for a university degree outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Ngày càng nhiều sinh viên lựa chọn sang một quốc gia khác để hoàn thành bằng đại học thay vì học tập trong nước.\n\nLợi ích của việc đi du học lấy bằng đại học có lớn hơn những bất lợi hay không?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ liên quan từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại xu hướng ngày càng nhiều người chọn ra nước ngoài học đại học và nêu rõ lập trường cân nhắc hai mặt: dù chi phí tài chính và áp lực thích nghi là đáng kể, lợi ích học thuật và trưởng thành lâu dài vẫn lớn hơn nếu kế hoạch tài chính nằm trong khả năng chi trả."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích bất lợi chính một cách thực chất (không xem nhẹ): gánh nặng học phí quốc tế và sinh hoạt phí có thể đẩy gia đình trung lưu vào nợ nần, kéo theo áp lực tâm lý nặng nề lên sinh viên; cùng với đó là cú sốc văn hoá, rào cản ngôn ngữ học thuật và cảm giác cô đơn khi xa gia đình."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Chứng minh vì sao lợi ích bền vững và vượt trội hơn: tiếp cận phương pháp giảng dạy phản biện, cơ sở nghiên cứu và môi trường đa văn hoá (ví dụ cụ thể về sinh viên kỹ thuật hoặc kiến trúc làm dự án nhóm quốc tế); đồng thời rèn tính tự lập và khả năng ứng biến từ việc tự xoay xở cuộc sống."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Cân đo lại hai vế một cách nhất quán: bất lợi thường tập trung ở giai đoạn đầu hoặc khi vay mượn quá sức, còn nền tảng tư duy rộng mở và sự tự chủ lại theo người học suốt sự nghiệp, nên lợi ích nhìn chung vẫn lớn hơn."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "pursue an undergraduate degree abroad",
+      "vi": "theo học bằng cử nhân ở nước ngoài"
+    },
+    {
+      "en": "impose a considerable financial burden",
+      "vi": "tạo ra gánh nặng tài chính đáng kể"
+    },
+    {
+      "en": "tuition fees and living expenses",
+      "vi": "học phí và chi phí sinh hoạt"
+    },
+    {
+      "en": "cultural dislocation",
+      "vi": "sự lạc lõng / hụt hẫng về văn hoá"
+    },
+    {
+      "en": "academic conventions",
+      "vi": "quy chuẩn / nếp học thuật (như thảo luận nhóm, trích dẫn)"
+    },
+    {
+      "en": "unfamiliar territory",
+      "vi": "môi trường / lĩnh vực hoàn toàn xa lạ"
+    },
+    {
+      "en": "cross-cultural collaboration",
+      "vi": "hợp tác liên văn hoá"
+    },
+    {
+      "en": "intellectual breadth",
+      "vi": "tầm nhìn và bề rộng tri thức"
+    },
+    {
+      "en": "personal autonomy",
+      "vi": "tính tự chủ cá nhân"
+    },
+    {
+      "en": "tip the balance in favour of",
+      "vi": "nghiêng cán cân về phía"
+    },
+    {
+      "en": "crippling debt",
+      "vi": "khoản nợ nặng nề làm tê liệt tài chính"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Nowadays, more and more young people decide to go overseas to get their university degree instead of studying in their home country. Although this trend brings several difficulties related to money and culture, I believe that the benefits are greater than the drawbacks.\n\nOn the one hand, studying in foreign country can create serious challenges for students and their families. Firstly, the tuition fee for international students are usually very expensive, and living costs such as rent and food also put a heavy financial pressure on parents. In many cases, families have to borrow money or use most of their savings to support their children. Moreover, young learners often find it hard to adapt with a new academic environment and a different lifestyle. Because they live far away from home, they may experience loneliness and homesickness, especially in the first year.\n\nOn the other hand, the advantages of overseas education are very significant for a student's future. First of all, studying at a foreign university allows students to access better teaching methods and modern facilities. They can learn how to think independently and work with classmates from many nations, which helps them broaden their horizon. In addition, living alone overseas teaches young people important life skills. For instance, they must manage their own budget, cook their own meals, and solve daily problems by themselves. As a result, they become more mature and confident, and employers often prefer graduates who have international experience.\n\nIn conclusion, despite the high cost and emotional stress of studying abroad, the academic quality and personal growth that students gain make this choice worthwhile. Therefore, I think the advantages clearly outweigh the disadvantages.",
+      "nhanXet": [
+        "**TR** Trả lời đủ hai mặt lợi – hại và giữ lập trường nhất quán từ mở bài đến kết bài (\"the benefits are greater than the drawbacks\"). Tuy nhiên, một số luận điểm còn hơi chung chung và chưa đào sâu cơ chế: ở thân 2, câu \"employers often prefer graduates who have international experience\" nêu kết luận nhưng chưa giải thích cụ thể vì sao nhà tuyển dụng đánh giá cao hay lợi ích nào thật sự nặng ký hơn gánh nặng tài chính.",
+        "**CC** Bố cục 4 đoạn mạch lạc, mỗi đoạn có câu chủ đề rõ. Điểm giới hạn ở band 7 là hệ thống từ nối mang tính khuôn mẫu, dễ đoán đầu câu (\"On the one hand\", \"Firstly\", \"Moreover\", \"On the other hand\", \"First of all\", \"In addition\", \"As a result\", \"In conclusion\") thay vì liên kết mượt bằng tham chiếu và chuyển ý tự nhiên.",
+        "**LR** Từ vựng đúng chủ đề và đủ linh hoạt (\"tuition fee\", \"living costs\", \"homesickness\", \"independent\"), nhưng còn vài cụm chưa chuẩn tự nhiên: \"put a heavy financial pressure on\" (\"pressure\" không đếm được ở nghĩa này → sửa thành \"place heavy financial pressure on\" hoặc \"impose a heavy financial burden on\"); \"broaden their horizon\" (thiếu số nhiều → \"broaden their horizons\"); mở bài dùng \"Nowadays, more and more\" hơi quen thuộc.",
+        "**GRA** Biết kết hợp câu ghép, mệnh đề nhượng bộ (\"Although…\") và mệnh đề quan hệ (\"which helps them…\", \"who have international experience\"). Tuy vậy còn 3 lỗi ngữ pháp nhỏ điển hình: (1) \"studying in foreign country\" thiếu mạo từ → \"in a foreign country\"; (2) \"the tuition fee for international students are\" lệch hoà hợp chủ – vị → \"tuition fees for international students are\"; (3) \"adapt with a new academic environment\" sai giới từ → \"adapt to a new academic environment\".",
+        "**Muốn lên band 8.0** Sửa ba lỗi ngữ pháp và hai lỗi collocation trên; thay ví dụ liệt kê chung (\"manage their own budget, cook their own meals\") bằng một tình huống cụ thể hơn; nêu rõ điều kiện để lợi ích vượt bất lợi (ví dụ tài chính không rơi vào nợ nần quá sức) và giảm bớt từ nối đầu câu kiểu danh sách."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Each year, a growing number of school leavers choose to leave their home countries to pursue an undergraduate degree abroad. While this path carries substantial financial and emotional costs, I believe its long-term intellectual and personal rewards outweigh the drawbacks, provided that a family does not take on crippling debt to fund it.\n\nThe disadvantages are neither trivial nor rare. International tuition fees and living expenses in popular destination countries often exceed what an ordinary household earns in several years. When middle-income parents liquidate their savings or borrow heavily to pay for a degree, the resulting obligation can place intense pressure on a nineteen-year-old, who may feel compelled to chase the highest-paying job immediately rather than explore genuine interests. Beyond finances, cultural dislocation takes a quiet toll. Navigating unfamiliar academic conventions, such as seminar debate or independent research, in a second language while far from family support can leave students isolated during periods of stress or illness.\n\nEven so, the advantages tend to prove more enduring. Studying within a different educational tradition exposes undergraduates to alternative ways of questioning evidence and solving problems. An architecture or engineering student collaborating on studio projects with peers from diverse backgrounds, for example, quickly discovers that design assumptions taken for granted at home are neither universal nor always optimal. Equally valuable is the personal autonomy forged outside the lecture hall. Securing accommodation, dealing with local bureaucracy and balancing part-time work in unfamiliar territory cultivate resilience and cross-cultural adaptability that remain assets long after graduation.\n\nIn conclusion, studying abroad is not a risk-free investment, as its financial strain and initial isolation are real. Nevertheless, whereas those pressures are largely concentrated in the early years, the intellectual breadth and self-reliance gained last throughout a career, tipping the balance firmly in favour of an overseas degree.",
+      "nhanXet": [
+        "**TR** Trả lời trọn vẹn câu hỏi \"outweigh\" với lập trường có điều kiện rõ ràng ngay mở bài (\"provided that a family does not take on crippling debt to fund it\") và cân đo trực tiếp ở kết bài (áp lực tập trung ở giai đoạn đầu đối lập với lợi ích kéo dài suốt sự nghiệp). Ý tưởng phát triển theo chuỗi nhân quả sắc nét và có ví dụ cụ thể, tự nhiên (gia đình trung lưu phải rút tiết kiệm tạo áp lực nghề nghiệp cho sinh viên 19 tuổi; sinh viên kiến trúc/kỹ thuật nhận ra giả định thiết kế không phải lúc nào cũng phổ quát).",
+        "**CC** Mạch lập luận chặt chẽ và tự nhiên: đi từ thừa nhận bất lợi có chiều sâu (tài chính → tâm lý → văn hoá học thuật) sang bước ngoặt gọn gàng (\"Even so, the advantages tend to prove more enduring.\") rồi phân tích hai trụ cột lợi ích (trong giảng đường → ngoài giảng đường). Liên kết chủ yếu bằng tham chiếu và quan hệ ý nghĩa (\"this path\", \"the resulting obligation\", \"Beyond finances\", \"Equally valuable is…\", \"those pressures\") nên hầu như không tạo cảm giác gượng ép.",
+        "**LR** Vốn từ rộng, chính xác và hoàn toàn tự nhiên, không phô trương: \"school leavers\", \"crippling debt\", \"liquidate their savings\", \"cultural dislocation takes a quiet toll\", \"unfamiliar academic conventions\", \"assumptions taken for granted\", \"personal autonomy forged outside the lecture hall\", \"tipping the balance firmly in favour of\". Không có lỗi kết hợp từ hay câu mở sáo.",
+        "**GRA** Cấu trúc câu đa dạng, linh hoạt và sạch lỗi: mệnh đề điều kiện (\"provided that…\"), cụm danh động từ làm chủ ngữ dài (\"Navigating unfamiliar academic conventions… can leave…\"), đảo ngữ nhấn mạnh tự nhiên (\"Equally valuable is the personal autonomy…\"), phân từ rút gọn (\"collaborating on studio projects\", \"forged outside the lecture hall\", \"tipping the balance…\"), mệnh đề đối lập (\"whereas those pressures are…\")."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ hai mặt lợi – hại nhưng ý còn hơi bề mặt và ví dụ mang tính liệt kê chung (\"manage their own budget, cook their own meals\"), chưa giải thích sâu vì sao lợi ích nặng ký hơn chi phí.",
+      "band8": "Đặt lập trường có ranh giới thực tế (\"provided that a family does not take on crippling debt\"), đào sâu hệ quả tâm lý của nợ học phí và đối chiếu trực tiếp tính ngắn hạn của bất lợi với tính lâu dài của lợi ích (\"concentrated in the early years\" vs \"last throughout a career\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc nhiều vào cụm nối đầu câu mang tính công thức (\"On the one hand\", \"Firstly\", \"Moreover\", \"First of all\", \"In addition\", \"As a result\").",
+      "band8": "Chuyển đoạn và nối câu mềm bằng logic nội tại và phép quy chiếu (\"The disadvantages are neither trivial nor rare\", \"Beyond finances\", \"Even so\", \"Equally valuable is…\", \"those pressures\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng từ đúng chủ đề nhưng còn diễn đạt phổ thông và mắc lỗi collocation (\"put a heavy financial pressure on\", \"broaden their horizon\", \"Nowadays, more and more\").",
+      "band8": "Diễn đạt giàu sắc thái và chuẩn xác tuyệt đối với nhiều cụm học thuật tự nhiên (\"liquidate their savings\", \"cultural dislocation takes a quiet toll\", \"academic conventions\", \"assumptions taken for granted\", \"tipping the balance firmly in favour of\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Có câu phức và mệnh đề quan hệ nhưng còn 3 lỗi ngữ pháp cơ bản về mạo từ (\"in foreign country\"), hoà hợp chủ – vị (\"the tuition fee … are\") và giới từ (\"adapt with\").",
+      "band8": "Kiểm soát hoàn toàn câu phức nhiều tầng mà không có lỗi, kết hợp nhuần nhuyễn đảo ngữ nhấn mạnh (\"Equally valuable is…\"), chủ ngữ V-ing mở rộng và cụm phân từ rút gọn (\"forged outside…\", \"tipping the balance…\")."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "adapt with a new culture",
+      "dung": "adapt to a new culture",
+      "viSao": "Động từ \"adapt\" luôn đi với giới từ \"to\" (thích nghi với); người Việt hay dịch thẳng \"với\" thành \"with\"."
+    },
+    {
+      "sai": "put a heavy financial pressure on parents",
+      "dung": "place heavy financial pressure on parents / impose a heavy financial burden on parents",
+      "viSao": "\"Pressure\" ở nghĩa áp lực chung là danh từ không đếm được nên không dùng mạo từ \"a\"; nếu muốn dùng \"a\", hãy đổi sang danh từ đếm được \"burden\"."
+    },
+    {
+      "sai": "broaden their horizon",
+      "dung": "broaden their horizons",
+      "viSao": "Trong cụm cố định mang nghĩa mở mang tầm nhìn, \"horizons\" luôn ở dạng số nhiều."
+    },
+    {
+      "sai": "study in foreign country",
+      "dung": "study in a foreign country / study abroad",
+      "viSao": "\"Country\" là danh từ đếm được số ít nên bắt buộc có mạo từ \"a\" khi nói chung; hoặc dùng trực tiếp trạng từ \"abroad\" (không có \"in\" phía trước)."
+    },
+    {
+      "sai": "the tuition fee for international students are high",
+      "dung": "tuition fees for international students are high / the tuition fee … is high",
+      "viSao": "Khi có cụm giới từ dài (\"for international students\") chen giữa chủ ngữ và động từ, người học dễ chia động từ theo danh từ gần nhất (\"students\") thay vì danh từ chính (\"fee\")."
+    }
+  ]
+}

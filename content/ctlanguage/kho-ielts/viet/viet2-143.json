@@ -1,0 +1,141 @@
+{
+  "id": "viet2-143",
+  "task": 2,
+  "dang": "positive-negative",
+  "chuDe": "family",
+  "ten": "Families having fewer children than in the past",
+  "de": "In many parts of the world, families are choosing to have fewer children than previous generations did.\n\nIs this a positive or negative development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Ở nhiều nơi trên thế giới, các gia đình đang lựa chọn sinh ít con hơn so với các thế hệ trước.\n\nĐây là một xu hướng tích cực hay tiêu cực?\n\nHãy đưa ra lý do cho câu trả lời của bạn và bao gồm bất kỳ ví dụ liên quan nào từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại xu hướng quy mô gia đình thu nhỏ ở nhiều quốc gia; nêu lập trường dứt khoát ngay từ đầu: tuy mang lại lợi ích rõ rệt cho từng hộ gia đình và môi trường, xét tổng thể dài hạn đây chủ yếu là xu hướng tiêu cực."
+    },
+    {
+      "phan": "Body 1 (Nhượng bộ mặt tích cực)",
+      "y": "Thừa nhận những lợi ích có thật để lập luận cân bằng: cha mẹ tập trung tốt hơn nguồn lực tài chính và thời gian cho giáo dục, sức khoẻ của từng đứa trẻ; phụ nữ có thêm không gian phát triển sự nghiệp và độc lập tài chính; áp lực lên nhà ở, nước sạch và tài nguyên ở đô thị đông đúc phần nào giảm bớt."
+    },
+    {
+      "phan": "Body 2 (Mặt tiêu cực chiếm ưu thế)",
+      "y": "Phân tích hai hệ luỵ sâu rộng ở tầm quốc gia và gia đình: (1) cơ cấu dân số già hoá làm thu hẹp lực lượng lao động trong khi chi phí lương hưu và y tế phình to, buộc phải tăng thuế hoặc nâng tuổi nghỉ hưu; (2) áp lực chăm sóc cha mẹ già dồn toàn bộ lên vai người con một không có anh chị em san sẻ."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại đánh giá tổng thể: lợi ích trước mắt ở cấp độ gia đình không đủ bù đắp những căng thẳng nhân khẩu học và gánh nặng chăm sóc lâu dài."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "declining birth rates",
+      "vi": "tỉ lệ sinh suy giảm"
+    },
+    {
+      "en": "shrinking working-age population",
+      "vi": "lực lượng dân số trong độ tuổi lao động thu hẹp"
+    },
+    {
+      "en": "ageing demographic profile",
+      "vi": "cơ cấu dân số già hoá"
+    },
+    {
+      "en": "strain public pension systems",
+      "vi": "gây áp lực lên hệ thống lương hưu công"
+    },
+    {
+      "en": "concentrate household resources",
+      "vi": "tập trung nguồn lực gia đình"
+    },
+    {
+      "en": "financial independence",
+      "vi": "sự độc lập về tài chính"
+    },
+    {
+      "en": "ease pressure on urban infrastructure",
+      "vi": "giảm áp lực lên hạ tầng đô thị"
+    },
+    {
+      "en": "shoulder the caregiving burden",
+      "vi": "gánh vác trọng trách chăm sóc người thân"
+    },
+    {
+      "en": "raise the retirement age",
+      "vi": "nâng độ tuổi nghỉ hưu"
+    },
+    {
+      "en": "long-term demographic imbalance",
+      "vi": "sự mất cân bằng nhân khẩu học dài hạn"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Nowadays, couples in many countries decide to have less children than their parents and grandparents did. Although smaller families bring some clear advantages for individual households, I believe this is largely a negative development in the long run.\n\nOn the one hand, having fewer children can improve the quality of family life. When parents only need to raise one or two children, they can spend more money and time on each child's education and healthcare. For example, a small family in a big city may afford a better school and extracurricular classes without falling into heavy debt. Furthermore, mothers often have more opportunities to continue their careers instead of staying at home for many years. Slower population growth can also reduce pressure on housing, transport, and natural resources in crowded cities.\n\nOn the other hand, the long-term disadvantages for society are much more serious. Firstly, as birth rates drop, the number of elderly people are increasing quickly while fewer young workers enter the job market. This creates a big pressure to governments, which have to fund pensions and medical services with less tax revenue. This problem is already visible in several developed countries and will probably become more serious in the coming decades. Secondly, children who grow up without brothers or sisters may face emotional and practical difficulties later in life. When their parents become old and need support, an only child has to take care for them alone, which can be exhausting both financially and mentally.\n\nIn conclusion, while having smaller families helps parents invest more in their children and enjoy greater career freedom, the economic burden of an ageing population and the heavy responsibility placed on young adults make this trend predominantly negative.",
+      "nhanXet": [
+        "**TR**: Đưa ra quan điểm rõ ngay mở bài và giữ nhất quán đến kết bài, có cả nhượng bộ lợi ích lẫn phân tích hai hệ luỵ chính. Tuy nhiên các ý ở Thân 1 liệt kê hơi dàn trải (giáo dục, sự nghiệp của mẹ, tài nguyên) nên phần môi trường mới chỉ lướt qua trong một câu ngắn.",
+        "**CC**: Tổ chức 4 đoạn cân đối và mạch lạc. Việc mở đầu đoạn và ý theo cặp quen thuộc \"On the one hand / Furthermore / On the other hand / Firstly / Secondly\" khiến liên kết hơi lộ và cứng ở mức band 7.",
+        "**LR**: Diễn đạt trôi chảy, có các cụm tốt như \"falling into heavy debt\", \"tax revenue\", \"predominantly negative\". Còn hai chỗ diễn đạt chưa chuẩn tự nhiên: \"a big pressure to governments\" (nên viết \"places heavy pressure on governments\") và \"take care for them\" (sai giới từ của cụm cố định — phải là \"take care of them\" hoặc \"care for them\").",
+        "**GRA**: Biết dùng mệnh đề nhượng bộ \"Although / while\", mệnh đề quan hệ không xác định \"which have to…\". Vẫn còn hai lỗi ngữ pháp quen thuộc của người Việt: \"have less children\" (\"children\" đếm được số nhiều — phải dùng \"fewer children\") và \"the number of elderly people are increasing\" (\"the number of + N số nhiều\" đi với động từ số ít — phải là \"is increasing\").",
+        "**Muốn lên band 8**: Tránh dùng \"less\" với danh từ đếm được và cẩn thận hoà hợp chủ–vị sau \"the number of\"; đào sâu hệ quả cụ thể của già hoá dân số (tăng thuế, nâng tuổi nghỉ hưu) thay vì nói chung chung; giảm bớt chuỗi từ nối \"Firstly / Secondly / On the one hand\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Across much of the world, couples are raising noticeably smaller families than previous generations did. While this shift offers genuine advantages for individual households and urban environments, I consider it a predominantly negative development once its lasting economic and social consequences are taken into account.\n\nIt is easy to see why many parents view smaller families positively. Raising one or two children rather than four allows families to concentrate their income, time, and attention on each child's schooling and wellbeing. A dual-income couple in an expensive city can often afford quality childcare and university savings for a single child without jeopardising their own financial stability. Equally important, smaller households give women far greater scope to build uninterrupted careers and maintain financial independence. Beyond the home, slower population growth eases strain on crowded transit networks, freshwater supplies, and urban housing.\n\nNevertheless, sustained low birth rates reshape a nation's age structure in ways that prove difficult to reverse. As the working-age population shrinks relative to retirees, public finances come under severe stress: fewer taxpayers must support rising pension and healthcare bills, leaving governments with unwelcome choices such as steeper payroll taxes or a higher retirement age. Alongside this macroeconomic squeeze lies a quieter strain within families themselves. An only child who enters midlife without siblings often shoulders the full practical and emotional burden of caring for ageing parents alone—arranging hospital visits, managing household finances, and coping with emergencies without anyone to share the load.\n\nIn conclusion, smaller families can widen personal choice and deepen parental investment in the short term. Over decades, however, the demographic imbalance and solitary caregiving pressures created by falling birth rates outweigh those gains, making the trend largely negative overall.",
+      "nhanXet": [
+        "**TR**: Lập trường sắc nét, có chiều sâu và nhất quán từ đầu đến cuối. Thân 1 nhượng bộ thực chất bằng các lợi ích cụ thể ở cả cấp hộ gia đình lẫn đô thị; Thân 2 triển khai hai hệ luỵ trọng tâm theo chuỗi nhân quả rõ ràng (thu hẹp lực lượng lao động → gánh nặng thuế/tuổi hưu; con một → gánh nặng chăm sóc cha mẹ già kèm chi tiết cụ thể).",
+        "**CC**: Bố cục 4 đoạn rất chặt, câu chủ đề định hướng chuẩn xác. Các ý nối nhau bằng quan hệ ngữ nghĩa và tham chiếu tinh tế (\"this shift\", \"Beyond the home\", \"Nevertheless\", \"Alongside this macroeconomic squeeze lies…\", \"those gains\"), tạo mạch đọc tự nhiên không phô từ nối.",
+        "**LR**: Từ vựng học thuật chính xác, giàu sắc thái nhưng hoàn toàn tự nhiên: \"jeopardising their own financial stability\", \"uninterrupted careers\", \"eases strain on\", \"reshape a nation's age structure\", \"steeper payroll taxes\", \"macroeconomic squeeze\", \"shoulders the full practical and emotional burden\", \"solitary caregiving pressures\".",
+        "**GRA**: Cấu trúc câu đa dạng và chuẩn xác xuyên suốt: mệnh đề thời gian – điều kiện (\"once its lasting… consequences are taken into account\"), phân từ chỉ hệ quả (\"leaving governments with…\"), đảo ngữ trạng ngữ vị trí (\"Alongside this macroeconomic squeeze lies…\"), cụm giải thích sau dấu gạch ngang dài tăng độ cụ thể mà vẫn gọn gàng."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ cả mặt tốt và mặt xấu nhưng các hệ quả kinh tế còn dừng ở mức khái quát (\"have to fund pensions and medical services with less tax revenue\"), chưa phân tích tác động cụ thể lên người lao động.",
+      "band8": "Đào sâu từng chuỗi hệ quả với ví dụ cụ thể ở cả tầm vĩ mô (\"steeper payroll taxes or a higher retirement age\") lẫn đời sống gia đình (\"arranging hospital visits, managing household finances, and coping with emergencies\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa vào khung nối khuôn mẫu \"On the one hand… Furthermore… On the other hand… Firstly… Secondly…\" làm nhịp bài hơi đều và dễ đoán.",
+      "band8": "Liên kết bằng diễn tiến không gian – tầng nấc (\"Beyond the home\", \"Alongside this macroeconomic squeeze lies…\", \"Over decades, however…\"), giữ mạch chuyển ý kín đáo và hiệu quả."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Một số cụm diễn đạt còn chịu ảnh hưởng dịch thẳng từ tiếng Việt như \"a big pressure to governments\" và sai giới từ cụm cố định \"take care for them\".",
+      "band8": "Collocation chuẩn xác và giàu sức gợi như \"concentrate their income\", \"jeopardising their own financial stability\", \"public finances come under severe stress\", \"shoulders the full practical and emotional burden\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn sót lỗi phân biệt lượng từ (\"less children\") và lỗi hoà hợp chủ – vị kinh điển (\"the number of elderly people are increasing\").",
+      "band8": "Kiểm soát hoàn hảo mọi cấu trúc nâng cao, từ đảo ngữ vị trí (\"Alongside this macroeconomic squeeze lies a quieter strain…\") tới phân từ chỉ kết quả và câu phức dài không lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "have less children than before",
+      "dung": "have fewer children than before",
+      "viSao": "\"Children\" là danh từ đếm được số nhiều nên phải dùng \"fewer\"; \"less\" chỉ dùng với danh từ không đếm được."
+    },
+    {
+      "sai": "the number of elderly people are rising",
+      "dung": "the number of elderly people is rising",
+      "viSao": "\"The number of + N số nhiều\" có chủ ngữ chính là \"number\" (số ít) nên chia động từ số ít; phân biệt với \"a number of + N số nhiều\" chia số nhiều."
+    },
+    {
+      "sai": "take care for ageing parents",
+      "dung": "take care of / care for ageing parents",
+      "viSao": "Người học hay trộn hai cụm gần nghĩa: \"take care of\" đi với \"of\", còn động từ \"care\" mới đi với \"for\"."
+    },
+    {
+      "sai": "create a big pressure to governments",
+      "dung": "put / place heavy pressure on governments",
+      "viSao": "\"Pressure\" không đếm được trong ngữ cảnh này và luôn đi với giới từ \"on\", không đi với \"to\"."
+    },
+    {
+      "sai": "an ageing population society",
+      "dung": "an ageing society / an ageing population",
+      "viSao": "Dư danh từ do dịch từng chữ từ \"xã hội dân số già\"; chỉ cần chọn một trong hai cụm tự nhiên trong tiếng Anh."
+    }
+  ]
+}

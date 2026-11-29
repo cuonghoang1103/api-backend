@@ -1,0 +1,220 @@
+{
+  "id": "noi-114",
+  "nhom": "hoat-dong",
+  "ten": "A way you relax after a long day",
+  "tenVi": "Cách bạn thư giãn sau một ngày dài",
+  "moTa": "Part 1: evening routines & free time · Part 2: a way you relax after a long day · Part 3: work-life balance, leisure habits and rest in modern society",
+  "part1": [
+    {
+      "chuDe": "Evenings and winding down",
+      "cau": [
+        "What do you usually do when you get home in the evening?",
+        "Do you find it easy to switch off from work or study at the end of the day?",
+        "Do you prefer relaxing on your own or spending time with other people after a busy day?"
+      ]
+    },
+    {
+      "chuDe": "Weekends and free time",
+      "cau": [
+        "Do you think you have enough free time during the week?",
+        "How is the way you relax now different from how you relaxed when you were younger?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a way you like to relax after a long day.\n\nYou should say:\n• what you do to relax\n• where and when you usually do it\n• whether you do it alone or with others\n\nand explain why this helps you unwind so effectively.",
+    "goiY": [
+      "Chọn MỘT thói quen cụ thể có trình tự và hình ảnh rõ (đi bộ quanh hồ buổi tối không xem điện thoại, tự nấu một bữa cơm đơn giản trong khi nghe nhạc acoustic, pha trà ngồi ban công đọc sách giấy) thay vì liệt kê chung chung \"I listen to music and surf the internet\".",
+      "Chủ đạo là thì hiện tại đơn cho thói quen, nhưng nên lồng thêm một đoạn ngắn ở quá khứ đơn / hiện tại hoàn thành kể bạn bắt đầu thói quen đó từ khi nào và vì sao — giúp đa dạng ngữ pháp tự nhiên.",
+      "Với ý \"alone or with others\", đừng chỉ trả lời \"alone\"; hãy nêu lý do ngắn (cần yên tĩnh sau cả ngày nói chuyện/họp) và thêm một ngoại lệ nhỏ (thỉnh thoảng cuối tuần rủ bạn hoặc người cùng phòng).",
+      "Ở ý cuối \"why this helps you unwind\", giải thích CƠ CHẾ thư giãn thật sự: tách khỏi màn hình máy tính, tạo ranh giới rõ giữa giờ làm và buổi tối, giúp đầu óc lắng xuống thay vì mệt thêm như khi lướt mạng xã hội.",
+      "Dùng cụm nói tự nhiên về nghỉ ngơi: \"wind down\", \"switch off\", \"clear my head\", \"draw a line under the workday\", \"recharge my batteries\" (dùng tiết chế, tránh sáo rỗng)."
+    ],
+    "cauChot": [
+      "Do you do this every day, or only when you feel stressed?",
+      "Would you recommend this way of relaxing to your friends?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Rest and work-life balance",
+      "cau": [
+        "How do the ways older people relax differ from the ways younger adults relax?",
+        "Why do many people feel guilty about doing nothing in their spare time?",
+        "To what extent are employers responsible for making sure their staff can truly switch off after work?"
+      ]
+    },
+    {
+      "chuDe": "Leisure in a connected world",
+      "cau": [
+        "What would happen if companies were legally banned from contacting employees outside working hours?",
+        "Do you think people will have healthier ways of relaxing in the future, or will screen-based leisure dominate even more?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a way you like to relax after a long day.",
+      "band": "Band 7.0",
+      "s": "Well, my favourite way to relax after a long and tiring day is cooking a simple dinner while listening to acoustic music. It might sound like a chore to some people, especially when they are already exhausted, but for me it is actually the calmest part of my evening.\n\nI usually do this around half past six in the tiny shared kitchen of my rented apartment in Ho Chi Minh City, right after I finish my university classes or my part-time coding shifts. First, I put my phone face down on the counter, turn on some slow music — sorry, acoustic playlists — on a small Bluetooth speaker, and then I spend about thirty minute chopping vegetables and frying something simple like eggs or stir-fried tofu with rice.\n\nMost of the time, I do it completely alone, because after spending the whole day talking in group meetings or staring at a laptop, I really need some quiet space. However, on Friday evenings, my flatmate sometimes joins me at kitchen, and then we chat about our week while sharing the food we made.\n\nI think this routine helps me unwind so well for two main reasons. Firstly, cooking keeps my hands busy with very simple steps, so it helps me release my mind from stress about assignments and deadlines. Unlike scrolling on my phone, which actually makes my eyes feel more tired, making a warm homemade meal gives me a small sense of achievement. Also, eating healthy food I cooked myself always makes my mood become better, and by the time I wash the dishes, I feel much fresher and ready for the rest of the night.",
+      "phanTich": [
+        "**FC**: Trả lời đủ 4 ý theo đúng thứ tự thẻ (nấu ăn nghe nhạc → lúc 6h30 ở bếp chung → thường làm một mình, thứ Sáu có bạn cùng phòng → lý do thư giãn hiệu quả), có đối lập nhẹ với việc lướt điện thoại. Tuy nhiên vẫn lặp từ nối cơ bản (\"actually\", \"and then\", \"Firstly\", \"Also\") và có một chỗ tự sửa từ (\"slow music — sorry, acoustic playlists\").",
+        "**LR**: Có vốn từ đời sống tốt (\"a chore\", \"part-time coding shifts\", \"a small sense of achievement\", \"homemade meal\"), nhưng mắc hai diễn đạt gượng kiểu dịch từ tiếng Việt: \"release my mind from stress\" (nên dùng \"take my mind off stress\" hoặc \"clear my head\") và \"makes my mood become better\" (rườm rà — chỉ cần \"lifts my mood\" hoặc \"puts me in a much better mood\").",
+        "**GRA**: Dùng được câu ghép, mệnh đề quan hệ không xác định (\"which actually makes…\"), cụm thời gian (\"by the time I wash…\"). Còn sót hai lỗi ngữ pháp nhỏ phổ biến ở người Việt: thiếu \"s\" số nhiều sau số đếm ở \"thirty minute\" (phải là \"thirty minutes\") và thiếu mạo từ \"the\" ở \"joins me at kitchen\" (phải là \"joins me in the kitchen\").",
+        "**P**: Chú ý âm cuối /s/ và /t/ ở \"shifts\" /ʃɪfts/, \"playlists\" /ˈpleɪlɪsts/, \"vegetables\" /ˈvedʒtəblz/ (chỉ đọc 3 âm tiết, không đọc \"ve-ge-ta-bles\"); trọng âm \"acoustic\" /əˈkuːstɪk/ nhấn âm hai, \"exhausted\" /ɪɡˈzɔːstɪd/ âm hai (h câm), \"routine\" /ruːˈtiːn/ âm hai.",
+        "**Muốn lên band 8.0**: Sửa sạch lỗi mạo từ và danh từ số nhiều; thay hai cụm dịch word-by-word bằng collocation gọn (\"take my mind off\", \"lifts my mood\"); bỏ chuỗi \"Firstly / Also / and then\" để chuyển ý mượt theo mạch nội dung."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a way you like to relax after a long day.",
+      "band": "Band 8.0",
+      "s": "My favourite way to wind down after a demanding day is taking a slow, unhurried walk around a small tree-lined lake near my flat in Hanoi. It sounds almost too ordinary to count as a proper hobby, yet it's become the one ritual I genuinely look forward to every evening.\n\nI usually head out at around half past seven, shortly after I've closed my work laptop and eaten a light dinner. I picked up the habit about a year ago, when I started working full-time as a software tester and realised that collapsing onto my bed with my phone wasn't actually resting me at all. So now I put my phone on silent, slip on a pair of trainers, and do two steady loops along the lakeside path, which takes roughly forty minutes. On my way back, I often stop at a tiny pavement stall for a cup of warm unsweetened tea.\n\nFor the most part, I prefer doing this on my own. After nine hours of Slack messages and stand-up meetings, having forty minutes where nobody expects an answer from me feels oddly restorative. That said, once or twice a week a colleague who lives nearby tags along, and we end up chatting about everything except work.\n\nWhat makes the walk so effective is that it creates a clear boundary between my workday and my evening. Focusing on distant streetlamps and the breeze off the water gives my eyes a genuine break from screens, and somehow the steady pace untangles half-formed thoughts without me even trying. By the time I unlock my front door, the day's tension has usually faded into the background.",
+      "phanTich": [
+        "**FC**: Kể mạch lạc, có cấu trúc tự nhiên từ giới thiệu thói quen → thời gian, địa điểm & nguồn gốc hình thành → đi một mình hay cùng người khác → cơ chế thư giãn. Chuyển ý mượt mà không dùng \"Firstly / Secondly\" (\"I usually head out…\", \"For the most part…\", \"That said…\", \"What makes the walk so effective is…\"). Câu kết khép bài êm, giàu hình ảnh.",
+        "**LR**: Từ vựng chính xác, tự nhiên đúng văn nói band 8: \"wind down\", \"a demanding day\", \"picked up the habit\", \"collapsing onto my bed\", \"oddly restorative\", \"tags along\", \"creates a clear boundary\", \"untangles half-formed thoughts\", \"faded into the background\". Không phô từ học thuật gượng gạo mà vẫn cực kỳ gợi cảm giác.",
+        "**GRA**: Kiểm soát tốt nhiều cấu trúc phức đa dạng: hiện tại hoàn thành kết hợp quá khứ đơn (\"after I've closed…\", \"I picked up… when I started… and realised that…\"), mệnh đề quan hệ nơi chốn/tình huống (\"forty minutes where nobody expects an answer from me\"), câu chẻ (\"What makes the walk so effective is that…\"), danh động từ làm chủ ngữ (\"Focusing on distant streetlamps… gives…\"), và hiện tại hoàn thành với \"By the time\" (\"By the time I unlock… has usually faded…\").",
+        "**P**: Trọng âm \"ordinary\" /ˈɔːdnri/ nhấn âm đầu (3 âm tiết gọn), \"colleague\" /ˈkɒliːɡ/ âm đầu, \"restorative\" /rɪˈstɔːrətɪv/ âm hai, \"boundary\" /ˈbaʊndri/ 2 âm tiết; nhấn tương phản rõ \"chatting about EVerything except WORK\" và \"gives my EYES a genuine break from SCREENS\"; nối âm mượt \"wind‿down\", \"picked‿up the habit\", \"tags‿along\".",
+        "**Muốn chắc band 8.5**: Kéo chậm nhẹ tốc độ ở câu cuối (\"By the time I unlock my front door, / the day's tension has usually faded into the background\") để giọng nói khớp với cảm giác thư thả của nội dung."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you find it easy to switch off from work or study at the end of the day?",
+      "band": "Band 8.0",
+      "s": "Not always, to be honest, especially when I leave a tricky bug unsolved at the end of the afternoon. Even after I shut my laptop, part of my brain keeps running through possible fixes while I'm having dinner. What helps is having a small physical cue — like going for a short walk or changing out of work clothes — to signal that the workday is officially over.",
+      "phanTich": [
+        "**FC**: Mở đầu thật thà có rào đón (\"Not always, to be honest\"), đưa ngay một ví dụ nghề nghiệp rất cụ thể (\"a tricky bug unsolved\"), rồi chốt bằng cách mình xử lý vấn đề — tròn ý, đúng nhịp Part 1 (~30 giây).",
+        "**LR**: Collocations sát đời sống thực tế: \"a tricky bug unsolved\", \"running through possible fixes\", \"a small physical cue\", \"signal that the workday is officially over\".",
+        "**GRA**: Mệnh đề thời gian với hiện tại tiếp diễn (\"while I'm having dinner\"), cấu trúc \"leave + O + tính từ\" (\"leave a tricky bug unsolved\"), và câu chẻ rút gọn (\"What helps is having… to signal that…\").",
+        "**P**: Trọng âm \"especially\" /ɪˈspeʃəli/ âm hai, \"officially\" /əˈfɪʃəli/ âm hai; nối âm mượt \"switch‿off\", \"part‿of my brain\", \"changing‿out‿of\"; chú ý âm cuối /d/ ở \"unsolved\" /ʌnˈsɒlvd/."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do many people feel guilty about doing nothing in their spare time?",
+      "band": "Band 8.0",
+      "s": "I think a lot of it stems from how strongly modern culture ties personal worth to productivity. From school onwards, we're praised for staying busy, picking up extra skills, or working on a side project, so an unscheduled afternoon can quietly start to feel like wasted time rather than necessary recovery. Social media reinforces that mindset too, because you're constantly seeing peers post about marathon training, online courses, or career milestones, which makes simply sitting on the sofa look somehow lazy by comparison. Ironically, though, treating rest as something you have to earn tends to backfire: people either burn out or end up half-resting while scrolling anxiously, without getting any real relief from either work or leisure.",
+      "phanTich": [
+        "**FC**: Phân tích có chiều sâu theo hai tầng nguyên nhân (văn hoá đồng nhất giá trị bản thân với năng suất từ thời đi học; hiệu ứng so sánh trên mạng xã hội), rồi đưa ra một hệ quả nghịch lý (\"Ironically, though…\") cho thấy tư duy phản biện sắc bén của band 8.",
+        "**LR**: Vốn từ học thuật pha văn nói rất mượt: \"stems from\", \"ties personal worth to productivity\", \"an unscheduled afternoon\", \"reinforces that mindset\", \"career milestones\", \"tends to backfire\", \"burn out\", \"half-resting while scrolling anxiously\".",
+        "**GRA**: Cấu trúc bị động (\"we're praised for staying busy\"), mệnh đề quan hệ nối tiếp ý trước (\"which makes simply sitting on the sofa look somehow lazy\"), danh động từ làm chủ ngữ (\"treating rest as something you have to earn tends to…\"), và cặp \"either… or…\" kết hợp \"neither/without… either… or…\".",
+        "**P**: Trọng âm \"productivity\" /ˌprɒdʌkˈtɪvəti/ âm ba, \"ironically\" /aɪˈrɒnɪkli/ âm hai, \"anxiously\" /ˈæŋkʃəsli/ âm đầu, \"leisure\" /ˈleʒə/ (Anh–Anh đọc âm /e/, không phải /iː/); nhấn rõ cặp đối \"WASTed time rather than NECessary recovery\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent are employers responsible for making sure their staff can truly switch off after work?",
+      "band": "Band 8.0",
+      "s": "To a very large extent, I'd say, even though individual employees obviously have to set some boundaries of their own. The reason the heavier responsibility lies with employers is simple: power isn't equal in a workplace. You can tell junior staff to mute their work chat at six o'clock, but if managers routinely send urgent messages at ten at night — and praise the people who reply straight away — then nobody actually feels safe ignoring them. In that kind of culture, rest exists only on paper. So while workers still need to manage their own habits and avoid checking emails out of boredom, it's really leadership that sets the tone, both through realistic workloads and by modelling healthy hours themselves.",
+      "phanTich": [
+        "**FC**: Trả lời dứt khoát câu hỏi mức độ ngay từ đầu (\"To a very large extent, I'd say\") kèm nhượng bộ ngắn (\"even though individual employees…\"), chứng minh bằng cơ chế quyền lực trong công ty và tình huống rất thực tế (sếp nhắn lúc 10 giờ đêm), rồi khép lại bằng sự phân chia trách nhiệm cân bằng.",
+        "**LR**: Diễn đạt sắc và chuẩn ngữ cảnh công sở: \"set some boundaries of their own\", \"the heavier responsibility lies with\", \"routinely send urgent messages\", \"exists only on paper\", \"out of boredom\", \"sets the tone\", \"realistic workloads\", \"modelling healthy hours\".",
+        "**GRA**: Nhượng bộ hai tầng (\"even though…\", \"So while workers still need to…\"), điều kiện loại 0 có chêm giải thích giữa gạch ngang (\"if managers routinely send… — and praise… — then nobody actually feels safe ignoring them\"), câu chẻ nhấn mạnh (\"it's really leadership that sets the tone\"), và song song \"both through… and by…\".",
+        "**P**: Trọng âm \"employees\" /ɪmˈplɔɪiːz/ nhấn âm hai (cũng gặp /ˌemplɔɪˈiːz/ nhấn âm ba), \"responsibility\" /rɪˌspɒnsəˈbɪləti/ âm bốn, \"routinely\" /ruːˈtiːnli/ âm hai, \"ignoring\" /ɪɡˈnɔːrɪŋ/ âm hai; hạ giọng chắc chắn ở câu ngắn tạo điểm nhấn \"In that kind of culture, / rest exists only on PAper.\""
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 trình bày đủ 4 ý rõ ràng nhưng vẫn dựa vào các từ nối quen thuộc (\"actually\", \"and then\", \"Firstly\", \"Also\") và có một chỗ tự sửa từ khi đang kể (\"some slow music — sorry, acoustic playlists\").",
+      "band8": "Bài 8 chuyển đoạn tự nhiên bằng mạch thói quen và góc nhìn (\"I usually head out…\", \"For the most part…\", \"That said…\", \"What makes the walk so effective is…\"), không lặp từ nối và có câu khép bài giàu sức gợi."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài cụm tốt (\"a chore\", \"sense of achievement\") nhưng mắc hai diễn đạt gượng kiểu dịch từng chữ là \"release my mind from stress\" và \"makes my mood become better\".",
+      "band8": "Bài 8 sử dụng collocation chính xác, mượt mà như \"wind down\", \"a demanding day\", \"oddly restorative\", \"tags along\", \"creates a clear boundary\", \"untangles half-formed thoughts\", \"faded into the background\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 kết hợp được câu phức cơ bản nhưng sót hai lỗi ngữ pháp nhỏ điển hình của người Việt là thiếu số nhiều ở \"thirty minute\" và thiếu mạo từ ở \"joins me at kitchen\".",
+      "band8": "Bài 8 sạch lỗi và đa dạng cấu trúc phức tự nhiên: câu chẻ (\"What makes the walk so effective is that…\"), mệnh đề quan hệ (\"forty minutes where nobody expects an answer from me\"), danh động từ làm chủ ngữ và hiện tại hoàn thành với \"By the time\"."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều từ dễ mắc lỗi trọng âm và âm cuối với người Việt như \"vegetables\", \"shifts\", \"playlists\", \"exhausted\", và nhịp kể khá phẳng giữa các câu.",
+      "band8": "Bài 8 tận dụng tốt nhấn tương phản (\"EVerything except WORK\", \"gives my EYES a genuine break from SCREENS\") và nhịp chậm dần ở câu kết để truyền tải đúng sắc thái thư giãn."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "wind down",
+      "vi": "thả lỏng, giảm nhịp để nghỉ ngơi sau khi làm việc căng thẳng",
+      "viDu": "A slow evening walk helps me wind down far better than watching short videos on my phone."
+    },
+    {
+      "en": "switch off (from work)",
+      "vi": "ngắt kết nối hoàn toàn khỏi công việc/học hành trong đầu",
+      "viDu": "Many remote workers struggle to switch off when their desk sits right next to their bed."
+    },
+    {
+      "en": "take my mind off (something)",
+      "vi": "giúp quên bớt, tạm không nghĩ đến chuyện căng thẳng",
+      "viDu": "Chopping vegetables and following a simple recipe really takes my mind off looming deadlines."
+    },
+    {
+      "en": "create a clear boundary",
+      "vi": "tạo ranh giới rõ ràng (giữa công việc và cuộc sống riêng)",
+      "viDu": "Shutting my laptop and stepping outside creates a clear boundary between office hours and personal time."
+    },
+    {
+      "en": "oddly restorative",
+      "vi": "giúp hồi phục tinh thần một cách kỳ lạ/bất ngờ",
+      "viDu": "Sitting quietly on a bench by the lake for twenty minutes can feel oddly restorative after a noisy day."
+    },
+    {
+      "en": "tag along",
+      "vi": "đi cùng, đi ké theo ai đó (văn nói tự nhiên)",
+      "viDu": "I usually walk alone, though a neighbour who works in tech occasionally tags along on Friday nights."
+    },
+    {
+      "en": "untangle half-formed thoughts",
+      "vi": "gỡ rối những suy nghĩ còn đang lộn xộn, dang dở trong đầu",
+      "viDu": "Walking without headphones seems to untangle half-formed thoughts from a busy day at work."
+    },
+    {
+      "en": "burn out",
+      "vi": "kiệt sức về cả thể chất lẫn tinh thần do làm việc quá tải",
+      "viDu": "If employees treat every spare hour as another chance to be productive, they eventually burn out."
+    },
+    {
+      "en": "set the tone",
+      "vi": "định hình bầu không khí / văn hoá chung (của tập thể, tổ chức)",
+      "viDu": "Senior managers set the tone for work-life balance simply by avoiding late-night messages."
+    },
+    {
+      "en": "fade into the background",
+      "vi": "mờ nhạt dần, lùi ra phía sau (căng thẳng, lo âu)",
+      "viDu": "Once I step into the cool evening air, all the small frustrations of the workday fade into the background."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Cooking makes my mood become better.",
+      "dung": "Cooking lifts my mood / puts me in a better mood.",
+      "viSao": "Dịch từng chữ từ \"làm tâm trạng trở nên tốt hơn\"; tiếng Anh tự nhiên dùng \"lift someone's mood\" hoặc \"put someone in a better mood\", không ghép \"make … become\"."
+    },
+    {
+      "sai": "I spend thirty minute cooking in kitchen.",
+      "dung": "I spend thirty minutes cooking in the kitchen.",
+      "viSao": "Hai lỗi kinh điển: quên thêm \"s\" số nhiều sau số đếm (\"thirty minutes\") và thiếu mạo từ \"the\" trước không gian quen thuộc trong nhà (\"in the kitchen\")."
+    },
+    {
+      "sai": "Listening music helps me release stress.",
+      "dung": "Listening to music helps me relieve stress / unwind.",
+      "viSao": "\"Listen\" luôn cần giới từ \"to\" khi có tân ngữ (\"listen to music\"); và dùng \"relieve stress\" chứ không dùng \"release stress\"."
+    },
+    {
+      "sai": "I feel very relax after walking around the lake.",
+      "dung": "I feel very relaxed after walking around the lake.",
+      "viSao": "\"Relax\" là động từ; sau \"feel\" để chỉ cảm xúc của người phải dùng tính từ đuôi -ed (\"relaxed\"), không dùng dạng nguyên mẫu."
+    },
+    {
+      "sai": "Đọc \"vegetables\" thành 4 âm tiết (/ˌvedʒəˈteɪblz/) và \"leisure\" sai nguyên âm.",
+      "dung": "\"vegetables\" /ˈvedʒtəblz/ (3 âm tiết, nhấn âm đầu); \"leisure\" Anh–Anh /ˈleʒə/ (Anh–Mỹ /ˈliːʒər/).",
+      "viSao": "Người Việt hay đọc tách từng chữ cái ở \"vegetables\" và đọc nhầm \"leisure\" thành \"lay-sure\"; chú ý nuốt nhẹ âm giữa ở \"veg-ta-bles\" và phát âm /ʒ/ đúng ở \"leisure\"."
+    }
+  ]
+}

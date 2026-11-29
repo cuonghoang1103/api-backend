@@ -1,0 +1,219 @@
+{
+  "id": "noi-081",
+  "nhom": "trai-nghiem",
+  "ten": "A time when you made a mistake at school or work",
+  "tenVi": "Một lần bạn mắc lỗi ở trường hoặc nơi làm việc",
+  "moTa": "Part 1: work habits · dealing with mistakes · Part 2: a time when you made a mistake at school or at work · Part 3: workplace culture, accountability and human error",
+  "part1": [
+    {
+      "chuDe": "Work and study routines",
+      "cau": [
+        "Are you more careful when you are working alone or as part of a team?",
+        "Do you usually double-check your work before submitting it?",
+        "What time of day do you tend to make the fewest mistakes?"
+      ]
+    },
+    {
+      "chuDe": "Dealing with mistakes",
+      "cau": [
+        "How do you usually feel right after you realise you have made a careless mistake?",
+        "Do you prefer people to point out your mistakes straight away or tell you privately later?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a time when you made a mistake at school or at work.\n\nYou should say:\n• when and where it happened\n• what the mistake was\n• how you dealt with it\n\nand explain what you learnt from the experience.",
+    "goiY": [
+      "Chọn MỘT sự cố cụ thể nhưng đủ \"có hậu quả\" để tạo kịch tính (xoá nhầm dữ liệu, gửi sai tệp cho khách, nhầm lịch thuyết trình nhóm...) — tránh kể chuyện quá nhỏ kiểu viết sai một chữ hay đi trễ năm phút vì khó kéo dài phần bài học.",
+      "Thì động từ: quá khứ đơn cho diễn biến chính, quá khứ hoàn thành cho việc xảy ra trước đó (\"I'd tested it on the staging server...\"), kết hợp hiện tại đơn ở đoạn cuối khi nói về thói quen mới bạn giữ đến tận hôm nay.",
+      "Ở ý 3 (how you dealt with it), đừng chỉ nói \"I fixed it\": hãy kể khoảnh khắc do dự đầu tiên (muốn tự giấu rồi sửa âm thầm) trước khi quyết định báo ngay cho sếp/thầy — chi tiết tâm lý này giúp bài nói rất thật.",
+      "Ý cuối (what you learnt) chia hai tầng: bài học kỹ thuật/thực hành (dùng checklist, kiểm tra môi trường trước khi chạy) và bài học thái độ (nhận lỗi sớm giữ được niềm tin).",
+      "Vài cụm tự nhiên hợp chủ đề: \"own up to\", \"cover it up\", \"a momentary lapse\", \"turn a slip-up into a disaster\", \"earn someone's trust\"."
+    ],
+    "cauChot": [
+      "Have you ever made a similar mistake since then?",
+      "Do you think your team lead handled the situation well?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Attitudes towards mistakes",
+      "cau": [
+        "How are mistakes usually treated in schools compared to workplaces in your country?",
+        "Why are many employees reluctant to admit a mistake to their managers?",
+        "To what extent is making mistakes necessary for someone to become truly skilled at a job?"
+      ]
+    },
+    {
+      "chuDe": "Accountability and risk",
+      "cau": [
+        "What would happen in an organisation if employees were never punished for serious errors?",
+        "Do you think automated systems will eliminate most human error in the workplace in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a time when you made a mistake at school or at work.",
+      "band": "Band 7.0",
+      "s": "I'm going to talk about a stressful mistake I made about eight months ago, during my second month as a junior software developer at a medium-sized company in Da Nang.\n\nIt was late on a Friday afternoon, and our team was preparing a small update for an internal scheduling app that around a hundred staffs used every day. Because I was still new, I wanted to look fast and helpful. Earlier that morning, I had written a database cleanup script and tested it on our practice server, and everything worked fine. However, when I ran it again before leaving, I forgot to check which server my terminal was connected to, and then I accidentally ran it on the live database. Within two seconds, I deleted the entire shift schedule for next week.\n\nActually, for the first thirty seconds my heart was beating fast, and I even thought about fixing it quietly by myself so nobody would know. But then I realised I might make things worse, so I walked straight over to my team lead, Minh, and told him honestly what happened — sorry, what had happened. Luckily, he stayed calm. He locked the system so nobody could overwrite the data, and then he showed me how to restore the hourly backup. Within an hour, we recovered almost all the records, and I emailed the operations team an apology to re-enter a few recent entries.\n\nFrom that experience, I learnt two big lesson. First, I mean, you should never rely only on memory for risky tasks, so now I always use a checklist. More importantly, hiding a mistake out of shame only makes it bigger, while admitting it immediately actually made my manager trust me more.",
+      "phanTich": [
+        "**FC**: Kể đầy đủ 4 ý theo mạch thời gian rõ ràng (~285 từ), có chi tiết tâm lý tự nhiên ở phần xử lý sự cố. Tuy nhiên còn lặp từ nối \"and then\", \"Actually\", và có hai chỗ ngập ngừng / tự sửa (\"what happened — sorry, what had happened\", \"First, I mean, ...\").",
+        "**LR**: Dùng được từ vựng chuyên môn vừa đủ dễ hiểu (\"database cleanup script\", \"hourly backup\", \"overwrite the data\", \"operations team\"), nhưng còn hai chỗ chọn từ chưa thật tự nhiên: \"a hundred staffs\" (\"staff\" là danh từ không đếm được/tập hợp, không thêm -s; nên nói \"a hundred staff members\") và \"practice server\" (trong ngành gọi là \"staging server\" hoặc \"test server\").",
+        "**GRA**: Có cố gắng dùng quá khứ hoàn thành (\"I had written...\") và tự sửa được thì ở giữa bài, nhưng vẫn để sót hai lỗi ngữ pháp điển hình của người Việt: \"a hundred staffs\" (lỗi danh từ không đếm được) và quên \"s\" số nhiều ở \"two big lesson\" (đúng: \"two big lessons\").",
+        "**P**: Chú ý âm cuối /t/ và /d/ ở động từ đuôi -ed: \"worked\" /wɜːkt/, \"locked\" /lɒkt/, \"realised\" /ˈrɪəlaɪzd/, \"deleted\" /dɪˈliːtɪd/; trọng âm \"developer\" /dɪˈveləpə/ (âm hai), \"schedule\" Anh–Anh /ˈʃedjuːl/ (không đọc lẫn /sk/ rồi lại nhấn sai); giữ rõ âm cuối /z/ ở \"lessons\", \"records\", \"seconds\".",
+        "**Muốn lên band 8.0**: Rà dứt điểm danh từ không đếm được (\"staff\") và số nhiều sau số đếm (\"two lessons\"), bớt \"and then / Actually / I mean\" bằng cách ghép câu với phân từ hoặc câu chẻ, và thêm một cấu trúc đảo ngữ điều kiện để nâng phần bài học cuối bài."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a time when you made a mistake at school or at work.",
+      "band": "Band 8.0",
+      "s": "The mistake that still makes me wince happened about eight months ago, during my second month as a junior developer at a mid-sized software firm in Da Nang.\n\nIt was late on a Friday afternoon, and we were pushing a routine update to an internal scheduling tool used by roughly a hundred staff members. Eager to look quick and dependable, I decided to run a short cleanup script I'd already tested on our staging server earlier that day. What I didn't notice was that my terminal window was still connected to the live production database. I hit enter, and in less than two seconds I'd wiped out the entire company's shift roster for the following week.\n\nFor half a minute I completely froze, and if I'm honest, my first instinct was to quietly patch things up before anyone caught on. Thankfully, common sense kicked in. I walked straight over to my team lead, Minh, and owned up on the spot. To his credit, he didn't raise his voice at all; he simply froze the tool so no new data could overwrite the logs, then guided me through restoring the automated hourly backup. Within an hour we'd recovered nearly everything, leaving only a handful of late-afternoon entries that we asked the operations staff to re-submit, along with a frank apology.\n\nThat afternoon taught me two lessons no university lecture ever could. Practically, I stopped trusting my own memory under pressure and set up colour-coded prompts and a short checklist for production tasks. More broadly, I realised it's rarely the initial slip-up that destroys trust — it's trying to cover it up. Had I panicked and hidden it for another hour, a manageable mistake would've turned into a genuine crisis.",
+      "phanTich": [
+        "**FC**: Dựng lại sự cố mạch lạc từ bối cảnh → nguyên nhân chủ quan → khoảnh khắc hoảng loạn và cách xử lý → bài học hai tầng (~285 từ). Nhịp kể có cao trào và khoảng lắng tự nhiên, không hề lặp từ nối cơ học hay ngập ngừng tìm từ.",
+        "**LR**: Từ vựng chuẩn sắc thái công sở–công nghệ và giàu sức gợi: \"makes me wince\", \"routine update\", \"staging server\", \"wiped out the entire company's shift roster\", \"caught on\", \"owned up on the spot\", \"to his credit\", \"a handful of\", \"initial slip-up\", \"cover it up\", \"a genuine crisis\". Các cụm thành ngữ nhẹ (\"owned up\", \"cover it up\") hoà tự nhiên vào văn nói.",
+        "**GRA**: Chuỗi cấu trúc phức chính xác gần như tuyệt đối: cụm tính từ đầu câu (\"Eager to look quick and dependable, I decided...\"), câu chẻ (\"What I didn't notice was that...\"; \"it's rarely the initial slip-up that destroys trust — it's...\"), quá khứ hoàn thành chuẩn thời gian (\"I'd wiped out\", \"we'd recovered\"), mệnh đề phân từ kết quả (\"leaving only a handful of...\"), và đảo ngữ điều kiện loại 3 (\"Had I panicked and hidden it..., a manageable mistake would've turned into...\").",
+        "**P**: Trọng âm chuẩn Anh–Anh: \"developer\" /dɪˈveləpə/ (âm hai), \"database\" /ˈdeɪtəbeɪs/ (âm đầu), \"apology\" /əˈpɒlədʒi/ (âm hai), \"manageable\" /ˈmænɪdʒəbl/ (âm đầu), \"genuine\" /ˈdʒenjuɪn/ (âm đầu); nối âm mượt \"wiped‿out\", \"owned‿up‿on‿the‿spot\", \"cover‿it‿up\"; nhấn tương phản rõ ở câu chẻ \"rarely the initial SLIP-up... it's trying to COVer it up\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer people to point out your mistakes straight away or tell you privately later?",
+      "band": "Band 8.0",
+      "s": "It really depends on the stakes. If I'm about to send out a buggy piece of code or mispronounce a client's name in a meeting, I'd much rather someone jumped in straight away before any real damage is done. For anything less urgent, though — like feedback on my presentation style — a quiet word afterwards is far more helpful, because you can actually take it in instead of getting defensive.",
+      "phanTich": [
+        "**FC**: Tách ngay hai tình huống theo tiêu chí rõ ràng (mức độ cấp bách/hậu quả) thay vì chọn cứng một bên, giải thích gọn lý do tâm lý ở vế sau (~70 từ).",
+        "**LR**: Cụm nói tự nhiên: \"depends on the stakes\", \"a buggy piece of code\", \"jumped in straight away\", \"a quiet word afterwards\", \"take it in\", \"getting defensive\".",
+        "**GRA**: Cấu trúc \"would rather + S + V-ed\" (\"I'd much rather someone jumped in...\") rất chuẩn band 8, kết hợp mệnh đề điều kiện và cụm chêm giải thích giữa hai dấu gạch ngang.",
+        "**P**: Trọng âm \"mispronounce\" /ˌmɪsprəˈnaʊns/ (âm ba), \"presentation\" /ˌpreznˈteɪʃn/ (âm ba), \"defensive\" /dɪˈfensɪv/ (âm hai); nối âm \"send‿out\", \"jumped‿in\", \"take‿it‿in\" và nhấn tương phản \"STRAIGHT away\" ↔ \"AFterwards\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why are many employees reluctant to admit a mistake to their managers?",
+      "band": "Band 8.0",
+      "s": "Most of the time it comes down to fear of how the manager will react rather than a lack of honesty. In a lot of workplaces, especially fairly hierarchical ones, admitting an error still feels risky — people worry it'll stick to their reputation, hurt their performance review, or make them look incompetent in front of colleagues. There's also a strong element of saving face, which can be particularly powerful for younger staff who are still trying to prove themselves. Ironically, that fear tends to backfire on the company itself. When employees feel they'll be blamed the moment something goes wrong, they naturally try to patch things up in secret, and by the time the manager finally finds out, a small technical slip has usually snowballed into something far more expensive to fix.",
+      "phanTich": [
+        "**FC**: Xác định nguyên nhân chính từ văn hoá quản lý (sợ phản ứng của sếp hơn là thiếu trung thực) → bổ sung tầng tâm lý xã hội (giữ thể diện ở nhân sự trẻ) → chỉ ra hệ quả ngược đời cho chính doanh nghiệp bằng chuỗi nhân quả rõ ràng (~135 từ).",
+        "**LR**: Diễn đạt sắc bén, đúng chủ đề công sở: \"fairly hierarchical\", \"stick to their reputation\", \"performance review\", \"incompetent\", \"saving face\" (1 thành ngữ đúng ngữ cảnh), \"prove themselves\", \"patch things up in secret\", \"snowballed into\".",
+        "**GRA**: Tương phản với \"rather than\", mệnh đề danh ngữ tỉnh lược \"that\" (\"people worry it'll stick...\"), mệnh đề quan hệ không xác định (\"which can be particularly powerful...\"), và hai mệnh đề thời gian lồng nhau (\"the moment something goes wrong\", \"by the time the manager finally finds out\").",
+        "**P**: Trọng âm \"hierarchical\" /ˌhaɪəˈrɑːkɪkl/ (âm ba), \"reputation\" /ˌrepjuˈteɪʃn/ (âm ba), \"incompetent\" /ɪnˈkɒmpɪtənt/ (âm hai), \"colleagues\" /ˈkɒliːɡz/ (âm đầu); nhấn từ mang thái độ \"IRonically\" và nối âm \"comes‿down‿to\", \"finds‿out\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen in an organisation if employees were never punished for serious errors?",
+      "band": "Band 8.0",
+      "s": "At first glance it might sound like a wonderfully supportive culture, yet in practice I think standards would slip fairly quickly. There's a huge difference between an honest mistake made in good faith and a serious error caused by repeated carelessness or ignoring safety rules. If there were zero consequences for the second kind, conscientious workers would soon feel resentful — why stay late double-checking your work if someone who cuts corners gets treated the exact same way? In high-stakes fields like aviation, healthcare, or finance, a total lack of accountability could obviously put lives or livelihoods at risk. So the healthiest approach isn't a blame-free free-for-all, nor is it harsh punishment for every slip; it's a fair system that forgives genuine first-time errors while drawing a firm line against negligence.",
+      "phanTich": [
+        "**FC**: Xử lý câu hỏi giả định rất có chiều sâu: nhượng bộ cảm giác ban đầu (\"At first glance...\") → tách rạch ròi hai loại lỗi (lỗi vô ý thiện chí ↔ cẩu thả lặp lại) → phân tích hai hệ quả (mất công bằng nội bộ + rủi ro ở ngành trọng yếu) → kết bằng nguyên tắc cân bằng (~136 từ).",
+        "**LR**: Vốn từ phong phú, chuẩn xác: \"standards would slip\", \"in good faith\", \"conscientious workers\", \"resentful\", \"cuts corners\", \"high-stakes fields\", \"livelihoods\", \"drawing a firm line against negligence\".",
+        "**GRA**: Điều kiện loại 2 xuyên suốt (\"If there were..., conscientious workers would...\"), câu hỏi tu từ làm sống giọng nói (\"why stay late double-checking...\"), đảo ngữ phủ định tự nhiên (\"nor is it harsh punishment...\"), và câu chẻ đối lập cuối bài (\"it's a fair system that forgives... while drawing...\").",
+        "**P**: Trọng âm \"conscientious\" /ˌkɒnʃiˈenʃəs/ (âm ba), \"resentful\" /rɪˈzentfl/ (âm hai), \"accountability\" /əˌkaʊntəˈbɪləti/ (âm bốn), \"negligence\" /ˈneɡlɪdʒəns/ (âm đầu); lên giọng nhẹ ở câu hỏi tu từ \"gets treated the exact same WAY?\" rồi hạ giọng dứt khoát ở vế đối \"against NEGligence\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Kể đủ 4 ý và có tình tiết tâm lý chân thật, nhưng còn lặp \"and then\" hai lần, \"Actually\" và có hai đoạn tự sửa/ngập ngừng (\"what happened — sorry, what had happened\", \"First, I mean, ...\").",
+      "band8": "Chuyển cảnh mượt và giàu kịch tính (\"For half a minute I completely froze... Thankfully, common sense kicked in\"), không ngập ngừng vì tìm từ và tách hai tầng bài học rất gọn ở đoạn kết."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng được từ ngữ phù hợp bối cảnh IT (\"cleanup script\", \"hourly backup\"), nhưng sai cách dùng \"a hundred staffs\" và dùng cụm chưa chuẩn ngành là \"practice server\".",
+      "band8": "Từ vựng chính xác, giàu sắc thái và đúng ngữ cảnh công sở: \"makes me wince\", \"staging server\", \"wiped out the entire company's shift roster\", \"owned up on the spot\", \"to his credit\", \"initial slip-up\", \"cover it up\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Biết dùng quá khứ hoàn thành nhưng phải tự sửa một lần, và vẫn để lọt hai lỗi quen thuộc của người Việt là thêm -s vào danh từ không đếm được (\"staffs\") và bỏ -s số nhiều (\"two big lesson\").",
+      "band8": "Kết hợp tự nhiên nhiều cấu trúc nâng cao không lỗi: cụm tính từ đầu câu (\"Eager to look quick...\"), câu chẻ (\"What I didn't notice was...\"), phân từ kết quả (\"leaving only a handful...\") và đảo ngữ điều kiện loại 3 (\"Had I panicked and hidden it...\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Dễ đọc trượt âm cuối /t/ /d/ ở hàng loạt động từ quá khứ (\"worked\", \"locked\", \"realised\") và dễ nuốt âm /z/ số nhiều ở \"lessons\", \"records\".",
+      "band8": "Giữ chắc âm cuối -ed và số nhiều, nối âm tự nhiên (\"wiped‿out\", \"owned‿up‿on‿the‿spot\") và nhấn tương phản rõ ở câu chốt (\"rarely the initial SLIP-up... it's trying to COVer it up\")."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "own up to something",
+      "vi": "thẳng thắn thừa nhận lỗi lầm",
+      "viDu": "It takes courage to own up to a mistake in front of your whole team, especially when you are new."
+    },
+    {
+      "en": "cover something up",
+      "vi": "che giấu, bưng bít (lỗi lầm)",
+      "viDu": "Trying to cover up an accounting error usually causes far more trouble than the error itself."
+    },
+    {
+      "en": "catch on",
+      "vi": "nhận ra, phát hiện ra",
+      "viDu": "I briefly hoped I could restore the file before anyone on the operations team caught on."
+    },
+    {
+      "en": "to someone's credit",
+      "vi": "đáng khen cho ai (thừa nhận cách xử lý tốt của họ)",
+      "viDu": "To my manager's credit, she focused on fixing the bug first instead of blaming me in public."
+    },
+    {
+      "en": "an initial slip-up",
+      "vi": "một sơ suất ban đầu",
+      "viDu": "Most employers can forgive an initial slip-up as long as you learn from it and prevent a repeat."
+    },
+    {
+      "en": "wipe out (data / records)",
+      "vi": "xoá sạch (dữ liệu / bản ghi)",
+      "viDu": "One mistyped command was enough to wipe out an entire week of scheduling records."
+    },
+    {
+      "en": "snowball into something",
+      "vi": "phình to ra nhanh chóng thành một vấn đề lớn",
+      "viDu": "Without early communication, a minor misunderstanding with a client can quickly snowball into a serious dispute."
+    },
+    {
+      "en": "cut corners",
+      "vi": "làm ẩu, làm tắt để tiết kiệm thời gian/công sức",
+      "viDu": "Tight deadlines often tempt inexperienced staff to cut corners on testing."
+    },
+    {
+      "en": "in good faith",
+      "vi": "với thiện chí, hoàn toàn trung thực không cố ý sai",
+      "viDu": "Managers should distinguish between an error made in good faith and careless negligence."
+    },
+    {
+      "en": "draw a firm line against something",
+      "vi": "vạch ra ranh giới rõ ràng, kiên quyết không chấp nhận điều gì",
+      "viDu": "A fair workplace supports learning while still drawing a firm line against repeated safety violations."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "There were around a hundred staffs using that application.",
+      "dung": "There were around a hundred staff members / employees using that application.",
+      "viSao": "\"Staff\" trong tiếng Anh là danh từ tập hợp không đếm được nên KHÔNG thêm \"s\" thành \"staffs\". Muốn đếm từng người hãy dùng \"staff members\" hoặc \"employees\"."
+    },
+    {
+      "sai": "I did a big mistake at work last year.",
+      "dung": "I made a big mistake at work last year.",
+      "viSao": "Dịch trực tiếp \"làm sai\" sang \"do a mistake\". Collocation cố định trong tiếng Anh luôn là \"make a mistake\"."
+    },
+    {
+      "sai": "From that incident, I learnt two big lesson.",
+      "dung": "From that incident, I learnt two big lessons.",
+      "viSao": "Rất nhiều người Việt quên thêm âm cuối /s/ /z/ cho danh từ số nhiều ngay cả khi phía trước đã có số đếm \"two\", \"three\", \"many\"."
+    },
+    {
+      "sai": "I apologised my manager for deleting the file.",
+      "dung": "I apologised to my manager for deleting the file.",
+      "viSao": "Động từ \"apologise\" là nội động từ nên bắt buộc phải có giới từ \"to\" trước người nhận lời xin lỗi (\"apologise to someone for something\")."
+    },
+    {
+      "sai": "Đọc đuôi -ed của \"worked\", \"locked\" thành /ɪd/ (/wɜː.kɪd/) hoặc bỏ hẳn âm cuối /t/.",
+      "dung": "\"worked\" /wɜːkt/, \"locked\" /lɒkt/, \"wiped\" /waɪpt/ (sau âm vô thanh /k/, /p/ đọc gọn là /t/, chỉ đọc /ɪd/ sau /t/ hoặc /d/ như \"deleted\" /dɪˈliːtɪd/).",
+      "viSao": "Đọc thừa một âm tiết /ɪd/ hoặc nuốt mất âm /t/ cuối khiến giám khảo nghe nhầm sang thì hiện tại đơn, ảnh hưởng cả điểm Phát âm (P) lẫn Ngữ pháp (GRA)."
+    }
+  ]
+}

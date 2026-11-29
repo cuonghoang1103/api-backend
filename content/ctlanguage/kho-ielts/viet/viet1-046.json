@@ -1,0 +1,181 @@
+{
+  "id": "viet1-046",
+  "task": 1,
+  "dang": "process",
+  "chuDe": "nature",
+  "ten": "The life cycle of a frog",
+  "de": "The diagram below shows the stages in the life cycle of a frog.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Sơ đồ dưới đây cho thấy các giai đoạn trong vòng đời của một con ếch.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và trình bày những đặc điểm chính, đồng thời so sánh khi phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "process",
+    "title": "The life cycle of a frog",
+    "note": "Số liệu tự đặt cho bài luyện (sơ đồ chu trình sinh học minh hoạ, trình bày theo thứ tự các bước).",
+    "steps": [
+      {
+        "label": "Adult frogs mate in water",
+        "note": "Spring; female lays egg clusters"
+      },
+      {
+        "label": "Fertilised eggs form frogspawn",
+        "note": "Floating jelly-like mass on pond surface"
+      },
+      {
+        "label": "Embryos develop inside eggs",
+        "note": "Lasts 1 to 3 weeks"
+      },
+      {
+        "label": "Tadpoles hatch from eggs",
+        "note": "Gills and long tail; cling to water plants"
+      },
+      {
+        "label": "Tadpoles grow hind legs",
+        "note": "Swim freely and feed on algae"
+      },
+      {
+        "label": "Front legs appear; lungs form",
+        "note": "Gills fade; tail begins to shrink"
+      },
+      {
+        "label": "Froglet moves onto land",
+        "note": "Short tail; breathes air with lungs"
+      },
+      {
+        "label": "Young frog matures into adult",
+        "note": "Tail gone; full adult in 2 to 4 years; cycle repeats"
+      }
+    ]
+  },
+  "moTaSo": "Natural cyclical process diagram showing eight stages in the life cycle of a frog. Stage 1: Adult frogs mate in water in spring, and the female lays egg clusters. Stage 2: Fertilised eggs form frogspawn, a floating jelly-like mass on the pond surface. Stage 3: Embryos develop inside the eggs for 1 to 3 weeks. Stage 4: Tadpoles hatch from the eggs with gills and a long tail, clinging to water plants. Stage 5: Tadpoles grow hind legs, swim freely, and feed on algae. Stage 6: Front legs appear and lungs form, while the gills fade and the tail begins to shrink. Stage 7: The froglet, now with a short tail, moves onto land and breathes air with its lungs. Stage 8: The young frog loses its tail completely and matures into a full adult in 2 to 4 years, after which the cycle repeats. Main features: continuous natural cycle of eight stages; major transition from an aquatic egg/larval phase to terrestrial adulthood; physical metamorphosis from gills and a tail to lungs and four legs. Active voice is mainly appropriate because biological development occurs naturally.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề bằng từ khác: sơ đồ minh hoạ các giai đoạn sinh học mà một con ếch trải qua từ khi còn là trứng cho đến lúc trưởng thành."
+    },
+    {
+      "phan": "Overview",
+      "y": "Nêu bức tranh tổng thể (không đi sâu chi tiết): đây là chu trình tự nhiên khép kín gồm tám giai đoạn, đánh dấu bước chuyển từ đời sống hoàn toàn dưới nước sang trên cạn, kèm quá trình biến thái rõ rệt (từ mang sang phổi, mọc đủ bốn chân và tiêu biến đuôi)."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Giai đoạn dưới nước (bước 1–5): mùa xuân ếch trưởng thành giao phối, đẻ từng cụm trứng thụ tinh nổi thành ổ trứng (frogspawn); phôi phát triển 1–3 tuần rồi nở thành nòng nọc có mang, đuôi dài bám cây thuỷ sinh; sau đó nòng nọc bơi tự do, ăn tảo và mọc chân sau."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Giai đoạn biến thái, lên cạn và khép vòng đời (bước 6–8): chân trước mọc ra, phổi hình thành trong khi mang mờ dần và đuôi ngắn lại; ếch con đuôi ngắn (froglet) lên bờ hít thở không khí; đuôi biến mất hẳn và sau 2–4 năm ếch trưởng thành hoàn toàn, quay lại sinh sản để chu trình lặp lại."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "continuous natural cycle",
+      "vi": "chu trình tự nhiên liên tục / khép kín"
+    },
+    {
+      "en": "aquatic existence",
+      "vi": "đời sống dưới nước"
+    },
+    {
+      "en": "undergo metamorphosis",
+      "vi": "trải qua quá trình biến thái"
+    },
+    {
+      "en": "fertilised eggs / frogspawn",
+      "vi": "trứng đã thụ tinh / ổ trứng ếch"
+    },
+    {
+      "en": "hatch from eggs",
+      "vi": "nở ra từ trứng (dùng thể chủ động)"
+    },
+    {
+      "en": "cling to aquatic plants",
+      "vi": "bám vào thực vật thuỷ sinh"
+    },
+    {
+      "en": "graze on algae",
+      "vi": "ăn tảo"
+    },
+    {
+      "en": "hind legs / front legs",
+      "vi": "chân sau / chân trước"
+    },
+    {
+      "en": "gradually recede / shrink",
+      "vi": "dần tiêu biến / co ngắn lại"
+    },
+    {
+      "en": "reach full maturity",
+      "vi": "đạt đến độ trưởng thành hoàn toàn"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The diagram illustrates the different stages in the life cycle of a frog.\n\nOverall, this is a natural and continuous process consisting of eight stages, beginning with eggs in water and ending with a fully grown frog that can live on land and start the cycle again.\n\nFirstly, in spring, adult frogs mate in water and the female lays clusters of fertilised eggs, which form a floating jelly mass called frogspawn on the pond surface. After that, embryos develop inside these eggs for one to three weeks before the tadpoles are hatched from the eggs. At this stage, tadpoles have gills and a long tail, and they cling to water plants. Next, they begin to swim freely, feed on algae, and grow hind legs.\n\nIn the second half of the cycle, front legs appear and lungs form, while the gills slowly go away and the tail shrinks. Following this, the young creature becomes a froglet with a short tail and move onto land to breathe air. Finally, the tail disappears completely, and the young frog matures into an adult in between two to four years, allowing the cycle to repeat.",
+      "nhanXet": [
+        "**TA** Đáp ứng đủ yêu cầu: phủ trọn cả tám giai đoạn, có overview nêu tính tuần hoàn và điểm đầu – cuối (từ trứng dưới nước đến ếch trưởng thành lên cạn). Tuy nhiên overview chưa gom được sự thay đổi hình thể cốt lõi (từ mang sang phổi, mọc chân, mất đuôi) thành nét khái quát rõ rệt như band 8.",
+        "**CC** Bố cục 4 đoạn hợp lý, chia hai thân bài theo hai pha phát triển. Dù vậy, mạch nối còn hơi máy móc khi đặt hàng loạt từ nối tuần tự ở đầu câu (\"Firstly\", \"After that\", \"Next\", \"Following this\", \"Finally\"), tạo cảm giác liệt kê bước.",
+        "**LR** Dùng đúng nhiều từ chuyên đề (\"clusters of fertilised eggs\", \"frogspawn\", \"cling to water plants\", \"feed on algae\"), nhưng còn vài chỗ chưa sắc nét về văn phong học thuật: \"slowly go away\" hơi văn nói (nên thay bằng \"gradually fade\"); \"floating jelly mass\" nên viết \"jelly-like mass\".",
+        "**GRA** Đa số câu rõ ràng, có mệnh đề quan hệ không xác định và cụm phân từ, nhưng vẫn còn ba lỗi ngữ pháp nhỏ điển hình: (1) \"the tadpoles are hatched\" lạm dụng bị động cho nội động từ tự nhiên → sửa \"tadpoles hatch\"; (2) \"becomes a froglet ... and move\" sai hoà hợp chủ–vị ở động từ thứ hai → sửa \"moves\"; (3) \"in between two to four years\" trộn hai cấu trúc → sửa \"within two to four years\" hoặc \"in two to four years\".",
+        "**Muốn lên band 8.0** Bổ sung nét biến thái hình thể vào overview, thay chuỗi từ nối đầu câu bằng mệnh đề thời gian (\"once\", \"until\", \"whereupon\"), và rà kỹ thể chủ động cho các động từ sinh học tự nhiên."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The diagram illustrates the biological stages through which a frog develops from an egg into a mature adult.\n\nOverall, the life cycle is a continuous, eight-stage natural process marked by a dramatic transition from an entirely aquatic existence to life on land. During this metamorphosis, the creature shifts from breathing through gills to using lungs, grows four limbs, and gradually loses its tail.\n\nThe cycle begins in spring when adult frogs mate in a pond and the female deposits clusters of fertilised eggs, which float on the surface as jelly-like frogspawn. Over the next one to three weeks, embryos develop inside the eggs until tadpoles hatch. Initially, these larvae possess gills and a long tail and cling to aquatic plants; before long, however, they swim freely, graze on algae, and develop hind legs.\n\nMetamorphosis continues once front legs emerge and lungs form, at which point the gills fade and the tail starts to recede. Now a short-tailed froglet, the amphibian leaves the water to breathe air on land. Once its tail has vanished altogether, the young frog takes between two and four years to reach full maturity, whereupon it returns to water to breed and the cycle repeats.",
+      "nhanXet": [
+        "**TA** Hoàn thành xuất sắc mọi yêu cầu: mở bài viết lại đề tự nhiên; overview hai câu tóm gọn cả quy mô (tám giai đoạn tuần hoàn), sự đổi môi trường sống (từ nước lên cạn) lẫn biến đổi giải phẫu chính (mang sang phổi, mọc bốn chi, mất đuôi). Hai thân bài tường thuật chính xác mọi chi tiết trên sơ đồ mà không suy diễn ngoài hình.",
+        "**CC** Mạch văn liền lạc, liên kết gần như vô hình: chia thân 1 cho pha dưới nước và thân 2 cho pha biến thái – lên cạn. Thay cho chuỗi từ nối liệt kê, bài dùng tham chiếu (\"these larvae\", \"the amphibian\") và mệnh đề quan hệ/thời gian (\"until\", \"once\", \"at which point\", \"whereupon\") để đẩy tiến trình tự nhiên.",
+        "**LR** Từ vựng chính xác, tự nhiên và giàu sắc thái sinh học mà không gượng ép: \"deposits clusters of fertilised eggs\", \"jelly-like frogspawn\", \"graze on algae\", \"recede\", \"short-tailed froglet\", \"vanished altogether\", \"reach full maturity\". Diễn đạt linh hoạt tên chủ thể (\"the creature\", \"these larvae\", \"the amphibian\", \"the young frog\") để tránh lặp từ.",
+        "**GRA** Kiểm soát cấu trúc đa dạng và chính xác tuyệt đối: mệnh đề quan hệ kèm giới từ (\"through which\", \"at which point\", \"whereupon\"), cụm đồng vị đứng đầu câu (\"Now a short-tailed froglet, the amphibian...\"), hiện tại hoàn thành chỉ điều kiện hoàn tất (\"Once its tail has vanished\"), và giữ nhất quán thì hiện tại đơn thể chủ động cho chu trình tự nhiên."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview chỉ nêu số giai đoạn và điểm đầu – cuối (\"beginning with eggs in water and ending with a fully grown frog\"), chưa tóm tắt sự thay đổi cơ thể cốt lõi.",
+      "band8": "Overview bao quát cả chuyển dịch môi trường lẫn biến thái sinh học (\"shifts from breathing through gills to using lungs, grows four limbs, and gradually loses its tail\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa nhiều vào từ nối đầu câu kiểu danh sách (\"Firstly\", \"After that\", \"Next\", \"Following this\", \"Finally\"), khiến nhịp đọc hơi rời.",
+      "band8": "Chuyển bước mượt nhờ mệnh đề thời gian và quan hệ (\"until tadpoles hatch\", \"at which point\", \"whereupon\") cùng từ tham chiếu thay chủ ngữ (\"these larvae\", \"the amphibian\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng một số cụm còn thông tục hoặc kém chính xác như \"gills slowly go away\" và \"a floating jelly mass\".",
+      "band8": "Chọn động từ và tính từ học thuật gọn, trúng nghĩa: \"deposits clusters\", \"jelly-like frogspawn\", \"graze on algae\", \"the tail starts to recede\", \"vanished altogether\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc ba lỗi nhỏ làm giảm độ chắc chắn: bị động sai ở \"the tadpoles are hatched\", sai chia động từ \"and move\", và gộp cấu trúc \"in between two to four years\".",
+      "band8": "Không có lỗi ngữ pháp; dùng thành thạo thể chủ động cho quá trình tự nhiên, mệnh đề quan hệ với giới từ (\"through which\", \"at which point\") và cụm đồng vị mở câu (\"Now a short-tailed froglet, ...\")."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Tadpoles are hatched from the eggs and are grown hind legs.",
+      "dung": "Tadpoles hatch from the eggs and grow hind legs.",
+      "viSao": "Nhiều người Việt học thuộc mẹo 'Task 1 Process dùng bị động' rồi áp dụng máy móc cho quy trình tự nhiên. Các động từ phát triển sinh học như hatch, grow, develop, shrink, mature phải dùng thể chủ động."
+    },
+    {
+      "sai": "The young frog becomes an adult in between 2 to 4 years.",
+      "dung": "The young frog matures into an adult in 2 to 4 years (hoặc between 2 and 4 years).",
+      "viSao": "Không ghép 'between' với 'to', và tránh đặt 'in' ngay trước 'between'. Hãy chọn một trong hai khung chuẩn: 'between A and B' hoặc 'in/within A to B'."
+    },
+    {
+      "sai": "The froglet has a short tail and move onto land.",
+      "dung": "The froglet has a short tail and moves onto land.",
+      "viSao": "Khi một chủ ngữ số ít đi với hai động từ nối bằng 'and', người Việt hay quên chia 's/es' cho động từ thứ hai đứng xa chủ ngữ."
+    },
+    {
+      "sai": "In conclusion, the frog goes through eight stages to become an adult.",
+      "dung": "Overall, the life cycle is a continuous, eight-stage natural process...",
+      "viSao": "IELTS Writing Task 1 không có đoạn kết luận ('In conclusion'); thay vào đó cần một đoạn Overview rõ ràng, thường đặt ngay sau phần mở bài."
+    },
+    {
+      "sai": "Firstly, ... Secondly, ... Thirdly, ... Next, ... Then, ... Finally, ...",
+      "dung": "The cycle begins when ...; Over the next few weeks, ...; Once front legs emerge, ...",
+      "viSao": "Lặp chuỗi từ nối tuần tự ở mọi câu là dấu hiệu điển hình của band 6–7. Để lên band 8, cần xen kẽ mệnh đề thời gian và từ tham chiếu."
+    }
+  ]
+}

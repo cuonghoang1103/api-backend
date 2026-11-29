@@ -1,0 +1,125 @@
+{
+  "id": "viet1-031",
+  "task": 1,
+  "dang": "table",
+  "chuDe": "education",
+  "ten": "Adults with a university degree in five countries by gender, 2024",
+  "de": "The table below shows the percentage of adults with a university degree in five countries, broken down by gender, in 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Bảng dưới đây cho thấy tỉ lệ người trưởng thành có bằng đại học tại năm quốc gia, phân theo giới tính, vào năm 2024.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời so sánh khi phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "table",
+    "title": "Adults with a university degree in five countries, by gender, 2024",
+    "unit": "% of adults",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["Country A", "Country B", "Country C", "Country D", "Country E"],
+    "series": [
+      { "name": "Men", "values": [48, 41, 38, 27, 19] },
+      { "name": "Women", "values": [56, 45, 30, 35, 21] },
+      { "name": "Overall", "values": [52, 43, 34, 31, 20] }
+    ]
+  },
+  "moTaSo": "Table showing the percentage of adults with a university degree in five countries (Country A to Country E) in 2024, broken down by Men, Women, and Overall. Country A: Men 48%, Women 56%, Overall 52%. Country B: Men 41%, Women 45%, Overall 43%. Country C: Men 38%, Women 30%, Overall 34%. Country D: Men 27%, Women 35%, Overall 31%. Country E: Men 19%, Women 21%, Overall 20%. Main features: tertiary attainment varied substantially, with Country A (52%) recording more than double the rate of Country E (20%). Women outnumbered men among degree holders in four of the five countries (A, B, D, and E), while Country C was the sole exception, with men ahead by eight percentage points (38% vs 30%). Country A and Country D also had eight-point gaps, but in favour of women (56% vs 48% and 35% vs 27%); Country B had a four-point female lead (45% vs 41%), and Country E had the smallest gender gap of just two percentage points (21% vs 19%). Note: no time trend is shown (single year 2024), so verbs of change (rise/fall) must not be used.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề: bảng so sánh tỉ lệ nam, nữ và toàn bộ người trưởng thành có bằng đại học tại năm quốc gia (Country A–E) vào năm 2024."
+    },
+    {
+      "phan": "Overview",
+      "y": "Hai đặc điểm nổi bật nhất, không đưa số liệu chi tiết: (1) mức độ sở hữu bằng đại học chênh lệch rất lớn giữa các nước, Country A cao hơn gấp đôi Country E; (2) phụ nữ có tỉ lệ cao hơn nam giới ở bốn trên năm nước, chỉ riêng Country C ngược lại."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Nhóm hai cực (cao nhất và thấp nhất): Country A dẫn đầu cách biệt (52% chung; 56% nữ, 48% nam), tiếp theo là Country B (43% chung; nữ 45% nhỉnh hơn nam 41% đúng bốn điểm phần trăm). Đối lập ở cuối bảng là Country E (chỉ 20%, tức 1/5 người lớn), đồng thời có khoảng cách giới hẹp nhất (21% nữ so với 19% nam)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "So sánh cặp giữa bảng (Country C và Country D): tỉ lệ chung khá gần nhau (34% và 31%) nhưng cơ cấu giới tính hoàn toàn trái ngược. Country C là ngoại lệ duy nhất với nam dẫn trước (38% so với 30%), còn Country D có nữ vượt nam đúng cùng khoảng cách tám điểm phần trăm (35% so với 27%)."
+    }
+  ],
+  "tuVung": [
+    { "en": "tertiary attainment", "vi": "trình độ giáo dục đại học" },
+    { "en": "hold a university degree", "vi": "có bằng đại học" },
+    { "en": "educated to degree level", "vi": "được đào tạo đến bậc đại học" },
+    { "en": "lead the table by a clear margin", "vi": "dẫn đầu bảng với khoảng cách rõ rệt" },
+    { "en": "the sole exception", "vi": "ngoại lệ duy nhất" },
+    { "en": "narrower female advantage", "vi": "lợi thế nghiêng về nữ hẹp hơn" },
+    { "en": "at the opposite end", "vi": "ở thái cực ngược lại / cuối bảng" },
+    { "en": "post similar overall rates", "vi": "ghi nhận tỉ lệ chung tương đương" },
+    { "en": "opposite gender patterns", "vi": "xu hướng giới tính trái ngược" },
+    { "en": "outstrip sb by an eight-point margin", "vi": "vượt ai với cách biệt tám điểm phần trăm" },
+    { "en": "vary widely", "vi": "biến thiên / chênh lệch rộng" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The table provides information about the percentage of adults who had a university degree in five different countries, according to gender, in 2024.\n\nOverall, Country A had the highest proportion of university graduates, whereas Country E had the lowest. In addition, women were more educated than men in most of the countries, except for Country C.\n\nLooking at the top countries, Country A recorded the highest overall figure at 52%, with 56% of women and 48% of men holding a degree. Country B was in the second place with 43% overall, where 45% of women and 41% of men were graduates. By contrast, Country E had the lowest numbers across all columns, standing at only 20% overall, 21% for women and 19% for men.\n\nMeanwhile, Country C and Country D were in the middle, with overall percentages of 34% and 31% respectively. However, their gender breakdown was different. Country C was the only nation where men had a higher rate than women, at 38% compared to 30%. On the other hand, in Country D, women reached 35% while men were lower at 27%.",
+      "nhanXet": [
+        "**TA**: Overview nêu được cả hai điểm chính (nước cao nhất/thấp nhất và xu hướng giới tính cùng ngoại lệ Country C); thân bài báo cáo chính xác tất cả 15 con số và chia nhóm khá hợp lý. Tuy nhiên, bài còn thiếu các so sánh sắc nét hơn: chưa nêu Country A cao hơn gấp đôi Country E, chưa chỉ ra khoảng cách giới nhỏ nhất ở Country E và sự đối xứng 8 điểm phần trăm giữa Country C và Country D.",
+        "**CC**: Tổ chức 4 đoạn rõ ràng, có gom nhóm cực trị và nhóm giữa. Điểm hạn chế là tần suất từ nối đầu câu khá dày và mang tính công thức (*In addition*, *Looking at the top countries*, *By contrast*, *Meanwhile*, *However*, *On the other hand*).",
+        "**LR**: Diễn đạt rõ ràng, có từ vựng chủ đề ổn (*university graduates*, *overall figure*, *gender breakdown*). Tuy nhiên có vài cụm chưa chính xác: *\"women were more educated than men\"* (khái quát quá — bảng chỉ đo tỉ lệ có bằng đại học), *\"lowest numbers\"* (bảng là tỉ lệ %, nên dùng *lowest proportions / rates*), *\"according to gender\"* (nên dùng *by gender* hoặc *broken down by gender*).",
+        "**GRA**: Kiểm soát tốt câu ghép và mệnh đề quan hệ, nhưng còn hai lỗi ngữ pháp nhỏ người Việt hay gặp: (1) *\"was in the second place\"* → thừa mạo từ **the** (**in second place** hoặc **ranked second**); (2) *\"while men were lower at 27%\"* → so sánh lệch chủ ngữ, dùng tính từ *lower* cho người (**while the figure for men was lower, at 27%**).",
+        "**Muốn lên band 8.0**: Đưa phép so sánh tỉ lệ (hơn gấp đôi) và biên độ chênh lệch giới (bốn điểm, tám điểm, hẹp nhất), thay các cụm khái quát như *more educated* bằng từ chính xác (*tertiary attainment*, *degree holders*), cắt bớt từ nối đầu câu và rà kỹ lỗi mạo từ + chủ ngữ so sánh."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The table compares the proportions of male, female, and all adults holding a university degree across five countries in 2024.\n\nOverall, tertiary attainment varied widely, with Country A recording more than double the rate of Country E. Women were more likely than men to hold a degree in four of the five nations, leaving Country C as the sole exception.\n\nCountry A led the table by a clear margin, with 52% of its adult population educated to degree level, including 56% of women and 48% of men. Country B ranked second overall at 43%, displaying a narrower female advantage of four percentage points (45% versus 41%). At the opposite end, only one in five adults in Country E (20%) held a degree, and the gap between women (21%) and men (19%) was the smallest in the dataset.\n\nIn the middle of the ranking, Country C and Country D posted similar overall rates, at 34% and 31%, yet showed opposite gender patterns. Country C had a markedly higher share of male graduates (38%) than female ones (30%), whereas in Country D women outstripped men by the same eight-point margin, at 35% compared with 27%.",
+      "nhanXet": [
+        "**TA**: Chọn lọc và liên kết số liệu cực kỳ thuyết phục cho bảng dữ liệu tĩnh (không có thời gian). Overview hai câu gói gọn biên độ chênh lệch (hơn gấp đôi) lẫn quy luật giới tính và ngoại lệ duy nhất. Hai đoạn thân bài gom nhóm thông minh (hai cực ở Thân 1; cặp giữa bảng đối nghịch nhau ở Thân 2), chỉ ra chính xác cả khoảng cách giới nhỏ nhất ở Country E và sự đối xứng tám điểm phần trăm giữa Country C và Country D.",
+        "**CC**: Không lệ thuộc từ nối công thức; mạch bài chảy tự nhiên nhờ các cụm định vị vị trí trong bảng (*Country A led the table*, *Country B ranked second*, *At the opposite end*, *In the middle of the ranking*) và phép thay thế tinh tế (*female ones*, *the same eight-point margin*).",
+        "**LR**: Vốn từ học thuật chính xác, cô đọng và tự nhiên: *tertiary attainment*, *educated to degree level*, *led the table by a clear margin*, *narrower female advantage*, *posted similar overall rates*, *opposite gender patterns*, *outstripped*, *eight-point margin*. Không dùng động từ tăng/giảm cho bảng một năm duy nhất.",
+        "**GRA**: Cấu trúc phong phú và sạch lỗi: cụm *with + N + V-ing / V-ed* (*with Country A recording...*, *with 52% of its adult population educated to degree level, including...*), phân từ hiện tại (*leaving Country C...*, *displaying...*), mệnh đề đối lập (*yet showed...*, *whereas...*), và cụm quy đổi phân số (*only one in five adults*) kết hợp dấu ngoặc gọn gàng."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ 15 số liệu nhưng thiếu chiều sâu so sánh: không chỉ ra Country A cao hơn gấp đôi Country E, không nhận xét khoảng cách giới hẹp nhất ở Country E hay biên độ 8 điểm giống nhau ở Country C và D.",
+      "band8": "Đào sâu quan hệ giữa các con số ngay từ overview (*\"more than double the rate of Country E\"*) tới thân bài (*\"the smallest in the dataset\"*, *\"outstripped men by the same eight-point margin\"*)."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc nhiều vào chuỗi từ nối đầu câu quen thuộc (*\"In addition\"*, *\"Looking at...\"*, *\"By contrast\"*, *\"Meanwhile\"*, *\"However\"*, *\"On the other hand\"*).",
+      "band8": "Tạo liên kết bằng trục thứ hạng và phép thay thế tự nhiên (*\"led the table\"*, *\"At the opposite end\"*, *\"In the middle of the ranking\"*, *\"female ones\"*, *\"the same eight-point margin\"*)."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Có vài từ chưa thật chuẩn với bảng phần trăm (*\"lowest numbers\"*, *\"more educated\"* quá rộng so với bằng đại học, *\"according to gender\"*).",
+      "band8": "Từ vựng chính xác tuyệt đối với bản chất dữ liệu (*\"tertiary attainment\"*, *\"educated to degree level\"*, *\"narrower female advantage\"*, *\"posted similar overall rates\"*)."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn hai lỗi nhỏ (*\"in the second place\"* thừa mạo từ, *\"men were lower at 27%\"* lệch đối tượng so sánh) và câu chủ yếu theo mẫu đơn – ghép quen thuộc.",
+      "band8": "Không lỗi ngữ pháp; sử dụng mượt mà cụm phân từ (*\"leaving...\"*, *\"displaying...\"*), cấu trúc *\"with 52% of its adult population educated to degree level, including...\"* và đối lập bằng *\"yet\"* / *\"whereas\"*."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Country B was in the second place with 43%.",
+      "dung": "Country B was in second place / ranked second at 43%.",
+      "viSao": "Cụm cố định \"in first/second/third place\" KHÔNG có mạo từ \"the\"; hoặc dùng động từ \"ranked second\" sẽ gọn và học thuật hơn."
+    },
+    {
+      "sai": "In Country D, women reached 35% while men were lower at 27%.",
+      "dung": "In Country D, 35% of women held a degree, whereas the figure for men was lower at 27%.",
+      "viSao": "Không dùng \"men were lower\" (người không \"thấp hơn\" về tỉ lệ); chủ ngữ của \"was lower\" phải là \"the figure / rate / proportion for men\"."
+    },
+    {
+      "sai": "Country E had the lowest numbers across all columns.",
+      "dung": "Country E had the lowest proportions / percentages across all columns.",
+      "viSao": "Bảng biểu diễn tỉ lệ phần trăm (%), không phải số lượng người tuyệt đối, nên tránh dùng \"numbers\" dễ gây sai bản chất dữ liệu."
+    },
+    {
+      "sai": "The percentage of graduates dropped from 52% in Country A to 20% in Country E.",
+      "dung": "The percentage of graduates ranged from 52% in Country A to 20% in Country E.",
+      "viSao": "Bảng chỉ có MỘT mốc thời gian (2024), không có biến động theo thời gian, nên tuyệt đối không dùng động từ tăng/giảm như \"dropped\", \"fell\", \"rose\"."
+    },
+    {
+      "sai": "Women were more educated than men in four countries.",
+      "dung": "Women were more likely than men to hold a university degree in four countries.",
+      "viSao": "\"More educated\" quá chung chung (gồm cả cao đẳng, nghề, trung học); bảng chỉ đo riêng bằng đại học (university degree)."
+    }
+  ]
+}

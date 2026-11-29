@@ -1,0 +1,138 @@
+{
+  "id": "viet1-023",
+  "task": 1,
+  "dang": "pie",
+  "chuDe": "environment",
+  "ten": "Household waste composition in one city, 1995 and 2025",
+  "de": "The pie charts below compare the composition of household waste in one city in 1995 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Hai biểu đồ tròn dưới đây so sánh thành phần rác thải sinh hoạt tại một thành phố vào năm 1995 và năm 2025.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời so sánh khi phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "pie",
+    "title": "Household waste composition in one city, 1995",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "slices": [
+      { "label": "Food and garden waste", "value": 42 },
+      { "label": "Paper and cardboard", "value": 26 },
+      { "label": "Plastics", "value": 10 },
+      { "label": "Glass", "value": 9 },
+      { "label": "Metal", "value": 7 },
+      { "label": "Other", "value": 6 }
+    ]
+  },
+  "figure2": {
+    "kind": "pie",
+    "title": "Household waste composition in one city, 2025",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "slices": [
+      { "label": "Food and garden waste", "value": 31 },
+      { "label": "Paper and cardboard", "value": 18 },
+      { "label": "Plastics", "value": 24 },
+      { "label": "Glass", "value": 8 },
+      { "label": "Metal", "value": 6 },
+      { "label": "Other", "value": 13 }
+    ]
+  },
+  "moTaSo": "Two pie charts comparing the composition of household waste in one city in 1995 and 2025 (each totals 100%). 1995: Food and garden waste 42%, Paper and cardboard 26%, Plastics 10%, Glass 9%, Metal 7%, Other 6%. 2025: Food and garden waste 31%, Paper and cardboard 18%, Plastics 24%, Glass 8%, Metal 6%, Other 13%. Main features: food and garden waste remained the largest single category in both years despite falling sharply (42% to 31%), and paper and cardboard also fell substantially (26% to 18%); together these two dropped from over two thirds (68%) in 1995 to just under half (49%) in 2025. By contrast, plastics more than doubled (10% to 24%), overtaking paper and cardboard to become the second-largest category by 2025, and other waste more than doubled (6% to 13%). Glass (9% to 8%) and metal (7% to 6%) changed very little, each declining by a single percentage point, with metal becoming the smallest category in 2025. Note: the charts show proportions (percentages), not total tonnes/amounts of waste.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề: nêu hai biểu đồ tròn so sánh tỉ trọng của sáu loại rác thải sinh hoạt tại một thành phố vào hai mốc 1995 và 2025."
+    },
+    {
+      "phan": "Overview",
+      "y": "Hai câu khái quát, không số liệu: (1) rác thực phẩm và sân vườn vẫn chiếm tỉ trọng lớn nhất dù giảm mạnh cùng với giấy/bìa cứng; (2) nhựa và rác khác tăng mạnh, trong đó nhựa vượt giấy/bìa cứng lên vị trí thứ hai năm 2025."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Gom hai nhóm lớn nhưng GIẢM tỉ trọng (thực phẩm–sân vườn và giấy–bìa cứng): năm 1995 chiếm 42% và 26% (cộng gộp 68%, hơn hai phần ba tổng lượng rác); đến 2025 giảm còn 31% và 18% (gộp lại chỉ còn 49%, chưa tới một nửa)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Gom các nhóm TĂNG mạnh và nhóm ÍT ĐỔI: nhựa tăng hơn gấp đôi từ 10% lên 24%; rác khác cũng tăng hơn gấp đôi từ 6% (nhỏ nhất 1995) lên 13%. Ngược lại, thủy tinh (9% → 8%) và kim loại (7% → 6%) gần như ổn định, mỗi loại chỉ nhích xuống đúng một điểm phần trăm."
+    }
+  ],
+  "tuVung": [
+    { "en": "domestic rubbish / household waste", "vi": "rác thải sinh hoạt" },
+    { "en": "waste stream", "vi": "nhóm / dòng rác thải" },
+    { "en": "account for / make up", "vi": "chiếm (tỉ trọng bao nhiêu)" },
+    { "en": "combined share", "vi": "tỉ trọng gộp chung" },
+    { "en": "just under half / over two thirds", "vi": "chưa tới một nửa / hơn hai phần ba" },
+    { "en": "more than double", "vi": "tăng hơn gấp đôi" },
+    { "en": "overtake sth to become...", "vi": "vượt qua ... để trở thành..." },
+    { "en": "organic waste", "vi": "rác hữu cơ (thay cho food and garden waste)" },
+    { "en": "classified as other", "vi": "được xếp vào nhóm khác" },
+    { "en": "edge down by a single percentage point", "vi": "giảm nhẹ đúng một điểm phần trăm" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The pie charts show how household waste in one city was divided into six different types in 1995 and 2025.\n\nOverall, food and garden waste was the biggest proportion in both years, although it decreased significantly over the period. Moreover, plastics and other waste experienced a noticeable rise, whereas glass and metal stayed almost the same.\n\nIn 1995, food and garden waste made up the largest share of household waste at 42%, followed by paper and cardboard at 26%. Plastics accounted for 10%, while glass and metal represented 9% and 7% respectively. The smallest category in that year was other waste, which contributed only 6% of total.\n\nBy 2025, there were clear changes in waste composition. The share of food and garden waste fell to 31%, and paper and cardboard also decreased to 18%. In contrast, plastics grew rapidly to 24%, becoming second largest type of waste. In addition, the other category more than doubled to reach 13%. Finally, glass and metal declined slightly, dropping to 8% and 6% in 2025.",
+      "nhanXet": [
+        "**TA**: Nêu đầy đủ cả sáu hạng mục cho hai năm và có overview rõ ràng, không số liệu. Tuy nhiên, cách chia thân bài theo từng năm (Thân 1 = 1995, Thân 2 = 2025) khiến bài thiên về liệt kê hai danh sách rời rạc hơn là tổng hợp xu hướng (chưa gộp 42% + 26% = 68% so với 31% + 18% = 49% và chưa nhấn việc nhựa vượt giấy ngay ở overview).",
+        "**CC**: Đoạn văn rõ mạch thời gian nhưng lạm dụng từ nối đầu câu quen thuộc (*Moreover*, *In contrast*, *In addition*, *Finally*), khiến sự liên kết hơi cơ học.",
+        "**LR**: Dùng được các động từ biểu đồ tròn tốt (*made up*, *accounted for*, *represented*, *more than doubled*). Còn vài chỗ chưa thật chuẩn: *\"food and garden waste was the biggest proportion\"* (rác *chiếm* tỉ trọng chứ không *là* tỉ trọng) và *\"plastics grew rapidly\"* (với tỉ lệ phần trăm nên dùng *rose sharply* hoặc *expanded*, tránh *grew* dễ gợi cảm giác tăng khối lượng tuyệt đối).",
+        "**GRA**: Câu phức đúng cơ bản nhưng mắc hai lỗi mạo từ đặc trưng của người Việt: (1) *\"only 6% of total\"* → thiếu **the** (**of the total**); (2) *\"becoming second largest type of waste\"* → thiếu **the** trước so sánh nhất (**becoming the second-largest type of waste**).",
+        "**Muốn lên band 8.0**: Đổi cách chia thân bài sang gom nhóm theo XU HƯỚNG (nhóm giảm ↔ nhóm tăng và nhóm ổn định), gộp tỉ lệ để tạo so sánh sắc nét (hơn hai phần ba → chưa tới một nửa), thay thế danh từ linh hoạt (*organic waste*, *domestic rubbish*) và kiểm kỹ mạo từ *the* trước so sánh nhất và *the total*."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The two pie charts compare the shares of six categories of household waste in one city in 1995 and 2025.\n\nOverall, food and garden waste remained the largest component in both years, even though its share fell substantially alongside that of paper and cardboard. By contrast, plastics and other waste expanded sharply, with plastics overtaking paper and cardboard to become the second-largest waste stream by 2025.\n\nIn 1995, food and garden waste accounted for 42% of all domestic rubbish, while paper and cardboard made up a further 26%, meaning these two categories together represented over two thirds (68%) of the total. By 2025, however, organic waste had declined to 31% and paper and cardboard to 18%, reducing their combined share to just under half (49%).\n\nMeanwhile, the proportion of plastics more than doubled from 10% in 1995 to 24% in 2025. Waste classified as other showed a similar jump, climbing from the smallest share at 6% to 13%. Conversely, glass and metal changed very little over the thirty-year period, each edging down by a single percentage point from 9% to 8% and from 7% to 6% respectively.",
+      "nhanXet": [
+        "**TA**: Tổng hợp cực tốt thay vì liệt kê từng bánh. Overview hai câu bao trọn cả nhóm giảm, nhóm tăng lẫn sự đổi ngôi giữa nhựa và giấy/bìa cứng. Thân bài làm nổi bật phép cộng gộp có ý nghĩa (68% xuống 49%), mức tăng hơn gấp đôi của nhựa và rác khác, cũng như sự ổn định của thủy tinh và kim loại — không hề nhầm giữa tỉ trọng (%) và tổng khối lượng rác.",
+        "**CC**: Chia thân bài theo xu hướng (Thân 1: hai nhóm lớn cùng giảm; Thân 2: hai nhóm tăng mạnh đối lập với hai nhóm ít biến động) giúp mọi câu đều có tính so sánh. Liên kết mượt nhờ đại từ và cụm quy chiếu (*its share*, *that of paper and cardboard*, *these two categories together*, *their combined share*, *a similar jump*).",
+        "**LR**: Từ vựng chính xác, tự nhiên và giàu biến thể: *component*, *waste stream*, *domestic rubbish*, *organic waste*, *combined share*, *classified as other*, *edging down by a single percentage point*. Dùng phân số song song với số liệu (*over two thirds (68%)*, *just under half (49%)*) rất tự nhiên.",
+        "**GRA**: Đa dạng cấu trúc và hoàn toàn chính xác: mệnh đề nhượng bộ (*even though...*), cấu trúc *with + N + V-ing* (*with plastics overtaking...*), phân từ chỉ kết quả (*meaning...*, *reducing...*, *climbing...*, *each edging down...*), thì quá khứ hoàn thành dùng đúng chỗ với mốc *By 2025* (*had declined*), và lược động từ gọn gàng (*and paper and cardboard to 18%*)."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Chia thân bài theo năm (1995 rồi 2025) nên chủ yếu liệt kê hai lần sáu hạng mục, không gộp tổng hai nhóm lớn và không nêu sự đổi vị trí thứ hai trong overview.",
+      "band8": "Gom theo xu hướng giảm – tăng – ổn định, nêu rõ sự đổi ngôi ngay ở overview (*\"plastics overtaking paper and cardboard\"*) và tổng hợp nhóm lớn (*\"over two thirds (68%)\"* xuống *\"just under half (49%)\"*)."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng chuỗi từ nối đầu câu khá máy móc (*\"Moreover\"*, *\"In contrast\"*, *\"In addition\"*, *\"Finally\"*) để ghép các câu liệt kê.",
+      "band8": "Mạch liên kết tự nhiên nhờ phép thay thế và quy chiếu ý (*\"alongside that of\"*, *\"these two categories together\"*, *\"their combined share\"*, *\"a similar jump\"*)."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Có chỗ diễn đạt chưa chuẩn về tỉ trọng (*\"food and garden waste was the biggest proportion\"*, *\"plastics grew rapidly\"*) và lặp *\"waste\"* khá nhiều.",
+      "band8": "Phân biệt rõ danh từ chỉ rác và tỉ trọng, đổi từ linh hoạt (*\"domestic rubbish\"*, *\"organic waste\"*, *\"waste stream\"*, *\"edging down by a single percentage point\"*)."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc hai lỗi thiếu mạo từ *the* phổ biến (*\"6% of total\"*, *\"becoming second largest type\"*) và cấu trúc câu đơn giản hơn.",
+      "band8": "Không lỗi ngữ pháp; kết hợp nhuần nhuyễn quá khứ hoàn thành với *\"By 2025... had declined\"*, cấu trúc tuyệt đối *\"each edging down...\"* và *\"with plastics overtaking...\"*."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Other waste contributed only 6% of total.",
+      "dung": "Other waste contributed only 6% of the total.",
+      "viSao": "Cụm cố định trong bài biểu đồ tròn luôn có mạo từ \"the\": \"of the total\" (của tổng thể)."
+    },
+    {
+      "sai": "Plastics became second largest category in 2025.",
+      "dung": "Plastics became the second-largest category in 2025.",
+      "viSao": "Trước so sánh nhất (largest, second-largest, third-highest) luôn phải có mạo từ \"the\"."
+    },
+    {
+      "sai": "Food and garden waste was the biggest proportion in both years.",
+      "dung": "Food and garden waste accounted for the largest proportion in both years.",
+      "viSao": "Một loại rác không \"là\" (was) một tỉ lệ phần trăm; nó \"chiếm\" (accounted for / made up / represented) tỉ lệ đó."
+    },
+    {
+      "sai": "The amount of food waste fell sharply from 42% to 31%.",
+      "dung": "The proportion / share of food waste fell sharply from 42% to 31%.",
+      "viSao": "Biểu đồ tròn chỉ cho biết TỈ TRỌNG (proportion / share / percentage), KHÔNG cho biết tổng khối lượng (amount / tonnes). Nếu tổng rác tăng, 31% năm 2025 thậm chí có thể nặng hơn 42% năm 1995."
+    },
+    {
+      "sai": "Plastics increased because people bought more packaged food.",
+      "dung": "The share of plastics more than doubled, rising from 10% to 24%.",
+      "viSao": "Không tự giải thích nguyên nhân ngoài biểu đồ trong IELTS Writing Task 1."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "noi-029",
+  "nhom": "noi-chon",
+  "ten": "A house or flat you would like to live in one day",
+  "tenVi": "Ngôi nhà hoặc căn hộ bạn muốn sống trong tương lai",
+  "moTa": "Part 1: Accommodation & neighbourhoods · Part 2: a house or flat you would like to live in one day · Part 3: housing design, urban living and the future of homes",
+  "part1": [
+    {
+      "chuDe": "Your current home",
+      "cau": [
+        "Do you live in a house or an apartment at the moment?",
+        "Which room in your home do you spend the most time in?",
+        "Is there anything you would like to change about where you live now?"
+      ]
+    },
+    {
+      "chuDe": "Neighbourhoods",
+      "cau": [
+        "What do you like most about the neighbourhood you currently live in?",
+        "Would you prefer to live in the centre of a city or in a quieter suburb?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a house or flat you would like to live in one day.\n\nYou should say:\n• where it would be located\n• what it would look like inside and outside\n• who you would want to live there with\n\nand explain why this kind of home appeals to you.",
+    "goiY": [
+      "Chọn một ngôi nhà/căn hộ THỰC TẾ, có gu riêng (ví dụ: căn hộ hai phòng ngủ ngập nắng gần biển Đà Nẵng, hoặc nhà hai tầng có sân nhỏ ngoại ô) — tránh mô tả biệt thự siêu sang chung chung kiểu \"a huge villa with a swimming pool and cinema\" vì dễ sáo rỗng.",
+      "Đề là giả định tương lai ⇒ dùng nhất quán \"would\", \"I'd love it to have…\", \"Ideally, it'd be…\", tránh trượt về thì hiện tại đơn toàn bài.",
+      "Ý 2 (bên trong & bên ngoài) chia rõ 2 góc nhìn bằng chi tiết cảm quan: ánh sáng tự nhiên, vật liệu gỗ, ban công có cây, góc bàn làm việc tách biệt với phòng ngủ.",
+      "Ý 4 (vì sao thu hút) nối ngược về nơi bạn ĐANG ở hiện tại (phòng trọ chật, hẻm ồn) để tạo tương phản tự nhiên: điều bạn khao khát không phải sự xa hoa mà là ánh sáng, sự yên tĩnh và ranh giới giữa làm việc – nghỉ ngơi.",
+      "Gài 1–2 cụm đúng mảng kiến trúc – không gian sống như \"cross-ventilation\", \"open-plan layout\", \"breathing room\", và khép bằng một nhận xét về ý nghĩa của từ \"home\"."
+    ],
+    "cauChot": [
+      "Do you think you will realistically be able to live in a place like that?",
+      "Would you prefer to buy a home or rent one in the long run?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Housing choices and design",
+      "cau": [
+        "How have people's housing preferences in your country changed over the past few decades?",
+        "Why do so many young people choose to live in small city flats even when houses in smaller towns are much cheaper?",
+        "To what extent does the design of a home affect the wellbeing of the people living in it?"
+      ]
+    },
+    {
+      "chuDe": "Cities and the future of housing",
+      "cau": [
+        "What would happen if cities focused only on building high-rise apartment blocks rather than green public spaces?",
+        "How do you think the way homes are designed will change over the next thirty years?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a house or flat you would like to live in one day.",
+      "band": "Band 7.0",
+      "s": "One day, I'd really love to live in a modest two-bedroom flat in Da Nang, somewhere in a quiet residential street not far from the beach. Right now I'm renting a small studio in Hanoi, so whenever I imagine my future home, I always picture being close to the sea and away from heavy traffic, while still being about ten minutes from cafes and offices.\n\nAs for how it would look, I don't want anything super luxurious. Actually, on the outside it would just be a low-rise building with wide balconies and lots of green plants. Inside, there would be a lot of natural lights because I'd want big glass windows facing east. I'd probably choose simple wooden furniture and white walls so the space feels bigger. And also, I'd need a separate corner for my desk and monitors — I mean, because I work in software, it's important to do my work peacefully without seeing my bed right behind me.\n\nIf I will have enough savings in the future, I'd want to live there with my future partner, and maybe adopt a small dog. I'd also keep the second bedroom tidy — sorry, I meant set up as a study room with a sofa bed, so my parents could stay over whenever they visit from north of Vietnam.\n\nThis kind of home appeals to me mainly because it offers a very quiet atmosphere of living. After spending years in a noisy rented room in a narrow alley, I've realised that space and sunlight matter much more than fancy decoration. Actually, having a calm place where I can cook dinner and switch off after coding all day would make a huge difference to my happiness.",
+      "phanTich": [
+        "**FC**: Trả lời đủ 4 ý theo đúng thứ tự thẻ đề và giữ mạch kể dài, rõ ràng (~283 từ). Tuy nhiên có chỗ lặp từ nối \"Actually\" (2 lần), \"And also\", và 2 nhịp dừng tự sửa nhỏ (\"I mean, because…\", \"tidy — sorry, I meant set up as…\"), khiến độ trôi chảy dừng ở mức band 7.",
+        "**LR**: Có vốn từ đủ để miêu tả không gian sống (\"modest two-bedroom flat\", \"low-rise building\", \"narrow alley\", \"switch off\"), nhưng có 2 cụm chưa tự nhiên với người bản xứ: \"do my work peacefully\" (nên nói \"work without distractions\" / \"work in peace\") và \"a very quiet atmosphere of living\" (nên dùng \"a calm, unhurried way of living\" / \"a peaceful living environment\").",
+        "**GRA**: Kiểm soát tốt câu giả định với \"would\" ở phần lớn bài, nhưng mắc 3 lỗi ngữ pháp người Việt rất hay gặp: danh từ không đếm được dùng số nhiều \"a lot of natural lights\" (phải là \"natural light\"), dùng \"will\" trong mệnh đề \"If\" loại 1 (\"If I will have enough savings\" → \"If I have enough savings\"), và thiếu mạo từ \"the\" trong \"from north of Vietnam\" (phải là \"from the north of Vietnam\").",
+        "**P**: Chú ý trọng âm từ \"residential\" /ˌrezɪˈdenʃl/ (nhấn âm ba), \"luxurious\" /lʌɡˈʒʊəriəs/ (âm hai), \"atmosphere\" /ˈætməsfɪə/ (âm đầu), \"decoration\" /ˌdekəˈreɪʃn/ (âm ba); cẩn thận âm cuối /t/ và /s/ ở \"modest\", \"plants\", \"savings\"; nối âm tự nhiên ở \"far‿from\", \"stay‿over\", \"switch‿off\".",
+        "**Muốn lên band 8.0**: Loại bỏ lỗi \"If + will\" và mạo từ \"the\", thay các cụm mô tả chung chung (\"big glass windows\", \"fancy decoration\") bằng chi tiết cụ thể hơn về kiến trúc và ánh sáng, đồng thời tăng cấu trúc phức như câu chẻ hoặc mệnh đề phân từ."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a house or flat you would like to live in one day.",
+      "band": "Band 8.0",
+      "s": "If I could choose my ideal home a few years from now, it would be a sunlit two-bedroom flat on a middle floor of a low-rise building in Da Nang. Ideally, it'd sit on a leafy side street — close enough to cycle to the beach before work, yet within ten minutes of good coffee shops and co-working spaces.\n\nI've never been drawn to huge, flashy houses. What I picture instead is a modest footprint designed really thoughtfully. Inside, there'd be an open-plan living area with pale timber floors, built-in bookshelves, and wide sliding doors opening onto a deep balcony so the whole place gets proper cross-ventilation. In the smaller room, I'd set up a dedicated desk by the window for my monitors, keeping my work neatly out of sight once the laptop closes. Outside, the building itself would be understated — warm concrete and slatted wood — with terracotta pots of herbs and bougainvillea lining the railing.\n\nI'd love to share it with a future partner, and keep a fold-out sofa in the study so my parents could stay comfortably whenever they travel down from the north. Having enough room to host friends for a home-cooked meal without everyone squeezing around a coffee table would be a real treat.\n\nThis kind of flat appeals to me largely because of where I live now. After four years renting a cramped, dimly lit room down a noisy Hanoi alley, it feels a world away from my current routine. To me, true comfort isn't square footage or expensive marble; it's daylight, fresh air, and a quiet sense of breathing room. Were I ever lucky enough to settle into a space like that, I think coming home each evening would actually feel like resting.",
+      "phanTich": [
+        "**FC**: Bố cục bốn ý liền mạch, có chiều sâu cá nhân khi gắn ước mơ với thực tế ở phòng trọ chật tại Hà Nội. Chuyển ý tự nhiên qua sắc thái đánh giá (\"Ideally\", \"What I picture instead\", \"This kind of flat appeals to me largely because…\"), không lặp khung liên từ; câu cuối đúc kết gọn về cảm giác \"thực sự được nghỉ ngơi\".",
+        "**LR**: Vốn từ mảng kiến trúc và không gian sống rất chuẩn xác, không phô trương: \"sunlit\", \"leafy side street\", \"modest footprint\", \"open-plan living area\", \"pale timber floors\", \"proper cross-ventilation\", \"understated\", \"slatted wood\", \"cramped, dimly lit room\", \"square footage\", \"a quiet sense of breathing room\". Thành ngữ \"a world away from\" dùng đúng một lần, rất vừa vặn.",
+        "**GRA**: Đa dạng cấu trúc nâng cao và gần như sạch lỗi: câu điều kiện loại 2 xuyên suốt tự nhiên, câu chẻ \"What I picture instead is…\", cụm phân từ rút gọn \"wide sliding doors opening onto…\", \"keeping my work neatly out of sight\", danh động từ làm chủ ngữ \"Having enough room to host… would be…\", cấu trúc nhấn tương phản \"isn't…; it's…\", và đảo ngữ điều kiện loại 2 cuối bài \"Were I ever lucky enough to settle into…\".",
+        "**P**: Nhấn tương phản rõ ở câu then chốt: \"true comfort ISN'T square footage or expensive MARble; / it's DAYlight, fresh AIR, and a quiet sense of BREATHing room\"; trọng âm \"balcony\" /ˈbælkəni/ (âm đầu), \"ventilation\" /ˌventɪˈleɪʃn/ (âm ba), \"understated\" /ˌʌndəˈsteɪtɪd/ (âm ba), \"bougainvillea\" /ˌbuːɡənˈvɪliə/ (âm ba); nối âm \"sit‿on‿a\", \"world‿away\", \"settle‿into\"; hạ giọng nhẹ ở vế kết \"would actually feel like resting\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Is there anything you would like to change about where you live now?",
+      "band": "Band 8.0",
+      "s": "If I could change one thing, it would definitely be the noise insulation. My flat overlooks a narrow street where delivery motorbikes and street vendors start passing through at six in the morning, so lying in at weekends is practically impossible. Apart from that, I'd love a slightly bigger kitchen counter — right now, chopping vegetables and washing up at the same time feels like a game of Tetris.",
+      "phanTich": [
+        "**FC**: Chọn ngay hai điểm cụ thể (cách âm và diện tích bếp), mỗi ý đều có hình ảnh đời thường sinh động khiến câu trả lời Part 1 khoảng 68 từ nghe cực kỳ thật và tự nhiên.",
+        "**LR**: Dùng từ chuẩn xác theo đúng ngữ cảnh: \"noise insulation\", \"overlooks a narrow street\", \"lying in at weekends\" (ngủ nướng cuối tuần — rất tự nhiên kiểu Anh), \"practically impossible\", \"kitchen counter\", cùng so sánh hóm hỉnh \"feels like a game of Tetris\".",
+        "**GRA**: Mở đầu bằng câu điều kiện loại 2 \"If I could change one thing, it would definitely be…\", mệnh đề quan hệ nơi chốn \"where delivery motorbikes…\", và danh động từ làm chủ ngữ kép \"lying in at weekends is…\", \"chopping vegetables and washing up… feels like…\".",
+        "**P**: Trọng âm \"insulation\" /ˌɪnsjuˈleɪʃn/ (âm ba), \"practically\" /ˈpræktɪkli/ (3 âm tiết, âm đầu), \"vegetables\" /ˈvedʒtəblz/ (3 âm tiết, không đọc 4); nối âm \"overlooks‿a\", \"lying‿in‿at\", \"washing‿up\"; nâng giọng nhẹ hài hước ở \"a game of Tetris\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent does the design of a home affect the wellbeing of the people living in it?",
+      "band": "Band 8.0",
+      "s": "To a much greater extent than most people realise, I think — especially now that so many of us work or study from home. Natural light and airflow, for example, aren't just aesthetic extras; spending eight hours a day in a dark, stuffy room gradually drags down your mood and saps your concentration, even if you can't quite put your finger on why. Layout matters just as much. When a flat has nowhere quiet to retreat to, minor disagreements between family members or housemates tend to escalate far more easily. Of course, good design can't solve deeper financial or personal stress on its own, and plenty of people live happily in very modest spaces. Still, a thoughtfully planned home quietly removes dozens of tiny daily frustrations.",
+      "phanTich": [
+        "**FC**: Nêu mức độ ngay câu đầu (\"To a much greater extent than most people realise\"), tách hai khía cạnh thiết kế rõ ràng (ánh sáng/thông gió và bố cục không gian), có cơ chế tác động tâm lý, rồi nhượng bộ hợp lý (\"Of course, good design can't solve…\") trước khi chốt câu đúc kết.",
+        "**LR**: Từ vựng chính xác, tự nhiên: \"aesthetic extras\", \"stuffy room\", \"drags down your mood\", \"saps your concentration\", \"put your finger on why\", \"nowhere quiet to retreat to\", \"tend to escalate\", \"thoughtfully planned\", \"tiny daily frustrations\".",
+        "**GRA**: So sánh mở rộng mở câu, cụm nguyên nhân \"now that…\", danh động từ làm chủ ngữ \"spending eight hours… gradually drags down…\", nhượng bộ \"even if…\" và \"Of course… Still,…\", mệnh đề thời gian \"When a flat has…\".",
+        "**P**: Trọng âm \"aesthetic\" /iːsˈθetɪk/ (âm hai), \"concentration\" /ˌkɒnsnˈtreɪʃn/ (âm ba), \"escalate\" /ˈeskəleɪt/ (âm đầu), \"frustrations\" /frʌˈstreɪʃnz/ (âm hai); ngắt cụm ý quanh \"for example,\" và dấu chấm phẩy sau \"aesthetic extras\"; nhấn tương phản \"AREN'T just aesthetic extras\" và \"QUietly removes\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if cities focused only on building high-rise apartment blocks rather than green public spaces?",
+      "band": "Band 8.0",
+      "s": "In the short term, you might ease housing pressure a little, since high-rises pack a lot of people onto a small footprint. Over time, though, I think the city would start to feel noticeably harsher and more isolating. Without parks or shaded pavements, temperatures climb higher because concrete traps heat, and residents have far fewer free places to exercise, walk their children, or simply sit outside after work. What worries me most is the social side: when the only shared spaces left are shopping malls and cafés, people only mingle if they can afford to spend money. So you'd probably end up with a city that looks impressive on a skyline postcard, yet feels exhausting and slightly lonely at street level.",
+      "phanTich": [
+        "**FC**: Xử lý câu hỏi giả định rất sắc bén bằng cách tách ngắn hạn (nhượng bộ: giảm áp lực nhà ở) và dài hạn (ba hệ quả liên kết: nhiệt độ đô thị, sức khỏe/sinh hoạt miễn phí, và khoảng cách xã hội), rồi khép lại bằng hình ảnh đối chiếu \"skyline postcard\" ↔ \"at street level\".",
+        "**LR**: Collocation đô thị học chính xác mà dễ nghe: \"ease housing pressure\", \"small footprint\", \"noticeably harsher and more isolating\", \"shaded pavements\", \"traps heat\", \"mingle\", \"end up with\", \"skyline postcard\", \"at street level\".",
+        "**GRA**: Giả định nhất quán bằng \"might\" / \"would\", liên từ nhượng bộ đặt giữa câu \"Over time, though,\", cấu trúc \"Without + N, …\", câu chẻ \"What worries me most is…\", điều kiện trong mệnh đề thời gian \"when the only shared spaces left are…, people only mingle if…\", và mệnh đề quan hệ tương phản \"that looks impressive…, yet feels exhausting…\".",
+        "**P**: Trọng âm \"isolating\" /ˈaɪsəleɪtɪŋ/ (âm đầu), \"temperatures\" /ˈtemprətʃəz/ (3 âm tiết, không đọc 4), \"residents\" /ˈrezɪdənts/ (âm đầu), \"exhausting\" /ɪɡˈzɔːstɪŋ/ (h câm, âm hai); nhấn tương phản \"SHORT term\" ↔ \"Over TIME\", \"SKYline postcard\" ↔ \"STREET level\"; nối âm \"pack‿a lot‿of\", \"end‿up with\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ 4 ý nhưng lặp lại \"Actually\" (2 lần), dùng từ nối đơn giản \"And also\" và có 2 nhịp dừng tự sửa (\"I mean, because…\", \"tidy — sorry, I meant set up as…\") làm mạch nói hơi khựng.",
+      "band8": "Bài 8 dẫn dắt mượt qua từng ý với khung chuyển tự nhiên (\"Ideally\", \"What I picture instead\", \"This kind of flat appeals to me largely because…\"), đối chiếu khéo giữa hiện tại và tương lai để kết bài giàu cảm xúc."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 dùng được từ đúng chủ đề nhưng còn chung chung (\"big glass windows\", \"fancy decoration\") và mắc 2 cụm chưa tự nhiên: \"do my work peacefully\" và \"a very quiet atmosphere of living\".",
+      "band8": "Bài 8 dùng từ vựng kiến trúc và không gian sống sắc nét, chuẩn collocation (\"modest footprint\", \"pale timber floors\", \"proper cross-ventilation\", \"understated\", \"dimly lit room\", \"breathing room\") và chêm khéo \"a world away from\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc 3 lỗi ngữ pháp rõ ràng làm cản đường lên band 8: \"natural lights\" (thêm -s cho danh từ không đếm được), \"If I will have enough savings\" (dùng will sau If), và \"from north of Vietnam\" (thiếu mạo từ the).",
+      "band8": "Bài 8 duy trì câu giả định \"would\" chính xác suốt bài, kết hợp trơn tru câu chẻ (\"What I picture instead is…\"), phân từ rút gọn (\"doors opening onto…\", \"keeping my work…\"), và đảo ngữ điều kiện loại 2 (\"Were I ever lucky enough…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhịp kể đều đều và dễ lộ lỗi âm cuối /s/ /z/ khi lỡ thêm sai vào \"lights\" hoặc rớt âm cuối ở \"plants\", \"savings\", khiến câu trả lời kém tự nhiên ở các đoạn miêu tả chi tiết.",
+      "band8": "Bài 8 tạo điểm nhấn ngữ điệu sắc nét ở câu đối chiếu trung tâm (\"ISN'T square footage or expensive MARble; it's DAYlight, fresh AIR…\"), kiểm soát trọng âm các từ dài như \"ventilation\" và \"understated\" và hạ giọng êm ở câu kết."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "a modest footprint",
+      "vi": "diện tích sàn vừa phải, không phô trương",
+      "viDu": "Even with a modest footprint, a clever layout can make an apartment feel airy and comfortable."
+    },
+    {
+      "en": "proper cross-ventilation",
+      "vi": "sự thông gió chéo tự nhiên tốt (gió lùa qua hai phía)",
+      "viDu": "In Vietnam's humid summers, proper cross-ventilation saves a huge amount on air-conditioning."
+    },
+    {
+      "en": "an open-plan living area",
+      "vi": "không gian sinh hoạt chung thiết kế mở (liền bếp và phòng khách)",
+      "viDu": "An open-plan living area makes it much easier to chat with guests while cooking."
+    },
+    {
+      "en": "a quiet sense of breathing room",
+      "vi": "cảm giác thoáng đãng, có không gian để thở và nghỉ ngơi",
+      "viDu": "Moving out of the crowded city centre gave me a quiet sense of breathing room I didn't realise I needed."
+    },
+    {
+      "en": "a world away from",
+      "vi": "khác hẳn một trời một vực so với (môi trường, nhịp sống nào đó)",
+      "viDu": "Waking up to the sound of birds on a quiet side street feels a world away from living beside a main road."
+    },
+    {
+      "en": "noise insulation",
+      "vi": "khả năng cách âm",
+      "viDu": "Good noise insulation is the very first thing I check whenever I inspect a flat to rent."
+    },
+    {
+      "en": "drag down someone's mood",
+      "vi": "kéo tụt tâm trạng của ai đó xuống",
+      "viDu": "Living in a dark room with no window can quietly drag down your mood over the winter months."
+    },
+    {
+      "en": "ease housing pressure",
+      "vi": "giảm bớt áp lực về nhu cầu nhà ở",
+      "viDu": "Building well-connected commuter towns could help ease housing pressure in major cities."
+    },
+    {
+      "en": "cramped and dimly lit",
+      "vi": "chật chội và thiếu ánh sáng",
+      "viDu": "Most student rentals near my old campus were cramped and dimly lit, though the rent was affordable."
+    },
+    {
+      "en": "lie in at weekends",
+      "vi": "ngủ nướng vào cuối tuần",
+      "viDu": "Because the street outside is so quiet, I can finally lie in at weekends without waking up at dawn."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "If I will have enough savings, I'd like to buy a flat near the sea.",
+      "dung": "If I have enough savings, I'd like to buy a flat near the sea.",
+      "viSao": "Không dùng \"will\" ngay sau \"if\" trong mệnh đề điều kiện chỉ tương lai; dùng hiện tại đơn (loại 1) hoặc quá khứ đơn (loại 2: \"If I had…\")."
+    },
+    {
+      "sai": "The living room would have a lot of natural lights.",
+      "dung": "The living room would have a lot of natural light.",
+      "viSao": "\"Light\" với nghĩa ánh sáng (ánh nắng, ánh sáng tự nhiên) là danh từ không đếm được; \"lights\" số nhiều chỉ dùng cho bóng đèn hoặc đèn đường."
+    },
+    {
+      "sai": "My parents live in north of Vietnam.",
+      "dung": "My parents live in the north of Vietnam.",
+      "viSao": "Khi chỉ phương hướng/vùng miền đi với \"of\" (\"the north/south/centre of…\"), tiếng Anh bắt buộc có mạo từ \"the\"."
+    },
+    {
+      "sai": "This area has a very quiet atmosphere of living.",
+      "dung": "This area offers a peaceful living environment / a calm way of living.",
+      "viSao": "Dịch từng chữ từ \"không khí sống\" sang \"atmosphere of living\" nghe nặng và không tự nhiên; nên dùng \"living environment\" hoặc \"a peaceful atmosphere\"."
+    },
+    {
+      "sai": "Đọc \"balcony\" nhấn âm hai /bælˈkəʊni/ và \"vegetables\" thành 4 âm tiết /ve-gi-tây-bồ/.",
+      "dung": "balcony /ˈbælkəni/ (nhấn âm 1) · vegetables /ˈvedʒtəblz/ (3 âm tiết, nhấn âm 1).",
+      "viSao": "Đây là hai từ rất hay xuất hiện khi tả căn hộ và căn bếp; nhấn sai trọng âm hoặc đọc thừa âm tiết làm giảm độ tự nhiên ở tiêu chí Pronunciation."
+    }
+  ]
+}

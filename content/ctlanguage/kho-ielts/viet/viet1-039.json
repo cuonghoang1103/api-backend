@@ -1,0 +1,135 @@
+{
+  "id": "viet1-039",
+  "task": 1,
+  "dang": "mixed",
+  "chuDe": "environment",
+  "ten": "Plastic bag consumption in four countries and bag tax revenue, 2015–2025",
+  "de": "The bar chart below compares the average number of single-use plastic bags used per person in four countries in 2015 and 2025. The line graph shows the annual revenue raised from a plastic bag tax in Country B over the same period.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ cột dưới đây so sánh số lượng trung bình túi ni-lông dùng một lần mà mỗi người sử dụng tại bốn quốc gia vào năm 2015 và năm 2025. Biểu đồ đường cho thấy nguồn thu hằng năm từ thuế túi ni-lông ở Quốc gia B trong cùng giai đoạn.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời đưa ra so sánh ở những chỗ thích hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "bar",
+    "title": "Annual single-use plastic bag consumption per person, 2015 and 2025",
+    "unit": "bags per person",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["Country A", "Country B", "Country C", "Country D"],
+    "series": [
+      { "name": "2015", "values": [240, 310, 180, 120] },
+      { "name": "2025", "values": [140, 45, 75, 110] }
+    ]
+  },
+  "figure2": {
+    "kind": "line",
+    "title": "Annual plastic bag tax revenue in Country B, 2015–2025",
+    "unit": "million USD",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["2015", "2017", "2019", "2021", "2023", "2025"],
+    "series": [
+      { "name": "Tax revenue", "values": [18, 42, 34, 22, 14, 9] }
+    ]
+  },
+  "moTaSo": "MIXED charts. (1) Grouped bar chart: average annual single-use plastic bag consumption per person (bags per person) in four countries in 2015 and 2025. Country A: 240 (2015), 140 (2025). Country B: 310 (2015), 45 (2025). Country C: 180 (2015), 75 (2025). Country D: 120 (2015), 110 (2025). (2) Line graph: annual plastic bag tax revenue in Country B from 2015 to 2025 (million USD), measured every two years: 18 (2015), 42 (2017), 34 (2019), 22 (2021), 14 (2023), 9 (2025). Main features: consumption fell in all four countries, but at very different rates, changing the rankings; Country B saw the sharpest fall (from highest at 310 to lowest at 45, an 85% drop); Country C more than halved (180 to 75); Country A fell by 100 bags (240 to 140) to become the top user in 2025; Country D barely changed (120 to 110). In Country B, bag tax revenue more than doubled from 18 million USD in 2015 to a peak of 42 million USD in 2017, then declined steadily to 9 million USD in 2025 (half its 2015 level).",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Paraphrase đầy đủ cả hai biểu đồ: biểu đồ cột so sánh lượng tiêu thụ túi ni-lông dùng một lần bình quân đầu người ở 4 quốc gia (2015 và 2025), còn biểu đồ đường theo dõi nguồn thu thuế túi ni-lông hằng năm tại Country B trong cùng giai đoạn 10 năm."
+    },
+    {
+      "phan": "Overview",
+      "y": "Hai câu khái quát, không nêu số: (1) mức dùng túi giảm ở cả 4 nước nhưng biên độ chênh lệch lớn khiến thứ hạng đảo lộn; (2) nguồn thu thuế của Country B tăng mạnh giai đoạn đầu rồi giảm liên tục về mức thấp nhất năm 2025."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích biểu đồ cột theo nhóm thay đổi thay vì liệt kê đều: nêu thứ hạng xuất phát năm 2015 (B cao nhất 310, tiếp đến A 240, C 180, D thấp nhất 120), sau đó làm nổi bật cú giảm mạnh nhất của B (xuống 45, giảm 85%), mức giảm hơn một nửa của C (75), việc A tụt xuống 140 nhưng lên đứng đầu năm 2025, và mức giảm rất nhẹ của D (110)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Phân tích biểu đồ đường của Country B theo diễn biến thời gian: tăng hơn gấp đôi từ 18 triệu USD (2015) lên đỉnh 42 triệu USD (2017), sau đó đi xuống đều qua các mốc 2019 (34), 2021 (22), 2023 (14) và chạm đáy 9 triệu USD năm 2025 (bằng một nửa năm đầu)."
+    }
+  ],
+  "tuVung": [
+    { "en": "single-use plastic bag consumption", "vi": "mức tiêu thụ túi ni-lông dùng một lần" },
+    { "en": "per person / per capita", "vi": "bình quân đầu người" },
+    { "en": "alter the rankings", "vi": "làm thay đổi thứ hạng" },
+    { "en": "register the steepest drop", "vi": "ghi nhận mức giảm mạnh nhất" },
+    { "en": "plunge by 85%", "vi": "lao dốc 85%" },
+    { "en": "more than halve", "vi": "giảm hơn một nửa" },
+    { "en": "edge down", "vi": "giảm nhẹ, nhích xuống" },
+    { "en": "tax receipts / tax revenue", "vi": "nguồn thu từ thuế" },
+    { "en": "reach a peak of / peak at", "vi": "đạt đỉnh ở mức" },
+    { "en": "enter a sustained downward trend", "vi": "bước vào xu hướng giảm kéo dài" },
+    { "en": "the heaviest consumer", "vi": "nước tiêu thụ nhiều nhất" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The bar chart shows the average amount of single-use plastic bags used per person in four countries in 2015 and 2025. The line graph gives information about the yearly income from a plastic bag tax in Country B between 2015 and 2025.\n\nOverall, plastic bag usage decreased in all four countries over the ten years, with Country B seeing the biggest drop. Furthermore, tax revenue in Country B increased at first and then fell steadily until 2025.\n\nFirstly, in 2015, people in Country B used the most bags at 310 per person, followed by Country A with 240, Country C with 180, and Country D with 120. By 2025, Country B dropped sharply to only 45 bags per person, which was the lowest figure. Similarly, Country C fell from 180 to 75 bags. Moreover, Country A declined to 140 bags and became highest consumer in 2025. In contrast, Country D decreased only slightly to 110 bags.\n\nSecondly, revenue from the bag tax in Country B started at 18 million USD in 2015 and peaked to 42 million USD in 2017. After that, it fell steadily to 34 million in 2019, 22 million in 2021, and 14 million in 2023, before reaching 9 million USD in 2025.",
+      "nhanXet": [
+        "**TA**: Đề cập đủ cả hai biểu đồ ở mở bài và overview, báo cáo đúng 14 con số then chốt và không suy đoán nguyên nhân ngoài hình. Tuy nhiên, overview mới dừng ở mức nêu hướng tăng/giảm, chưa khái quát được việc thứ hạng bị thay đổi rõ rệt (B từ cao nhất xuống thấp nhất, A lên đầu); thân bài 2 hơi mang tính liệt kê đều từng mốc năm.",
+        "**CC**: Chia 4 đoạn rõ ràng theo từng biểu đồ, mạch dễ theo dõi. Điểm trừ là lạm dụng từ nối liệt kê máy móc ở đầu câu (`Firstly`, `Secondly`, `Furthermore`, `Moreover`, `After that`) thay vì dùng phép tham chiếu hoặc cấu trúc mệnh đề để nối ý mượt hơn.",
+        "**LR**: Từ vựng đủ rõ để diễn đạt xu hướng (`dropped sharply`, `fell steadily`, `lowest figure`), nhưng lặp từ khá nhiều (`decreased`, `fell`, `bags`). Có một lỗi kết hợp từ điển hình: `average amount of single-use plastic bags` (sai vì `bags` đếm được, phải sửa thành `average number of single-use plastic bags`).",
+        "**GRA**: Có câu phức với mệnh đề quan hệ (`which was the lowest figure`) và cấu trúc `with + N + V-ing`, song còn hai lỗi ngữ pháp nhỏ làm mất điểm chính xác: `became highest consumer` (thiếu mạo từ `the` trước so sánh nhất → `became the highest consumer`) và `peaked to 42 million USD` (sai giới từ đi với `peak` → `peaked at 42 million USD`).",
+        "**Muốn lên band 8.0**: Thay chuỗi liên từ `Firstly / Secondly / Moreover` bằng câu chuyển ý tự nhiên (`Meanwhile`), khái quát sự đảo thứ hạng ngay trong overview, thêm phép tính so sánh như `plunging by 85%` hoặc `half its starting level`, và soát kỹ mạo từ cùng giới từ đi với số liệu."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The bar chart compares average annual single-use plastic bag consumption per person in four countries in 2015 and 2025, while the line graph tracks yearly bag-tax revenue in Country B over the same decade.\n\nOverall, bag usage fell across all four nations, though the scale of decline differed sharply and altered their rankings. In Country B, tax receipts rose briefly before entering a sustained downward trend.\n\nIn 2015, Country B was the heaviest consumer at 310 bags per person, followed by Country A (240), Country C (180) and Country D (120). By 2025, Country B had registered the steepest drop, plunging by 85% to 45 bags and moving from highest to lowest. Country C more than halved its figure to 75, whereas Country A fell by 100 bags to 140, becoming the largest user. Conversely, Country D changed little, edging down to 110.\n\nMeanwhile, Country B's annual tax revenue more than doubled from 18 million USD in 2015 to a peak of 42 million USD in 2017. It then declined continuously to 34 million in 2019, 22 million in 2021 and 14 million in 2023, ending at 9 million USD in 2025, half its starting level.",
+      "nhanXet": [
+        "**TA**: Mở bài gộp gọn cả hai biểu đồ; overview sắc nét, không chứa số liệu nhưng bắt trúng hai điểm cốt lõi là sự đảo lộn thứ hạng tiêu thụ và diễn biến tăng ngắn rồi giảm kéo dài của tiền thuế. Số liệu chọn lọc chính xác ở cả hai hình, bổ sung phép so sánh có giá trị (`plunging by 85%`, `more than halved`, `half its starting level`) và hoàn toàn không suy diễn nguyên nhân ngoài dữ liệu.",
+        "**CC**: Bố cục 4 đoạn cân đối, mỗi đoạn thân bài xử lý dứt điểm một biểu đồ và chuyển đoạn mượt bằng `Meanwhile`. Liên kết ý tinh tế nhờ tham chiếu và cấu trúc song song (`over the same decade`, `its figure`, `It then declined`, `its starting level`), không phụ thuộc vào chuỗi từ nối cơ học.",
+        "**LR**: Diễn đạt phong phú và hoàn toàn tự nhiên, tránh lặp từ nhờ thay đổi linh hoạt đối tượng (`consumption`, `bag usage`, `the heaviest consumer`, `the largest user`, `tax receipts`). Động từ mô tả mức độ thay đổi chính xác theo sắc thái (`plunging`, `more than halved`, `edging down`, `more than doubled`).",
+        "**GRA**: Kiểm soát tốt sự phối hợp thì (quá khứ đơn kết hợp quá khứ hoàn thành `By 2025, Country B had registered...`), mệnh đề nhượng bộ và đối lập (`though`, `whereas`), cùng các cụm phân từ rút gọn chỉ kết quả (`plunging by 85%`, `becoming the largest user`, `edging down to 110`, `ending at 9 million USD`). Toàn bài không có lỗi ngữ pháp hay giới từ.",
+        "**Muốn lên band 8.5–9.0**: Có thể tạo thêm một liên hệ chéo thuần số liệu ở câu cuối (chẳng hạn nhận xét rằng cả mức tiêu thụ túi lẫn nguồn thu thuế của Country B đều giảm xuống mức thấp nhất vào năm 2025) mà vẫn giữ nguyên tính khách quan."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview chỉ nêu xu hướng chung (`decreased in all four countries`, `increased at first and then fell steadily`) và thân bài 1 chủ yếu thuật lại số đầu – cuối từng nước mà ít đối chiếu tỷ lệ thay đổi.",
+      "band8": "Overview tổng hợp được tác động lên thứ hạng (`differed sharply and altered their rankings`), còn thân bài làm nổi bật biên độ biến động bằng phép so sánh chính xác (`plunging by 85%`, `more than halved`, `half its starting level`)."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa vào khung liên từ liệt kê hơi cứng (`Firstly`, `Secondly`, `Furthermore`, `Moreover`), khiến nhịp đọc tách rời từng câu.",
+      "band8": "Chuyển đoạn và nối câu tự nhiên bằng quan hệ đối lập và tham chiếu (`while`, `whereas`, `Conversely`, `Meanwhile`, `its starting level`), giúp mạch văn liền khối."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lặp các động từ quen thuộc (`decreased`, `fell`) và mắc lỗi kết hợp từ cơ bản với danh từ đếm được (`average amount of single-use plastic bags`).",
+      "band8": "Chọn động từ và danh từ đúng sắc thái mức độ (`registered the steepest drop`, `edging down`, `tax receipts`, `sustained downward trend`) mà không phô trương từ hiếm."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Chủ yếu dùng thì quá khứ đơn đều nhau và mắc 2 lỗi nhỏ về mạo từ và giới từ (`became highest consumer`, `peaked to 42 million USD`).",
+      "band8": "Kết hợp chuẩn xác quá khứ hoàn thành với `By 2025` (`had registered`), dùng đa dạng cụm phân từ chỉ kết quả (`becoming the largest user`, `ending at 9 million USD`) và không mắc lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The average amount of plastic bags used per person",
+      "dung": "The average number of plastic bags used per person",
+      "viSao": "Tiếng Việt đều dịch là \"lượng\", nên nhiều bạn dùng `amount` cho mọi danh từ. `Amount of` chỉ đi với danh từ không đếm được; `plastic bags` đếm được số nhiều nên phải dùng `number of`."
+    },
+    {
+      "sai": "Tax revenue peaked to 42 million USD in 2017.",
+      "dung": "Tax revenue peaked at 42 million USD in 2017.",
+      "viSao": "Động từ `peak` luôn đi với giới từ `at` khi nêu giá trị đỉnh (tương tự `stand at`, `end at`), không dùng `to` như `rise to` hay `increase to`."
+    },
+    {
+      "sai": "Country A became highest consumer in 2025.",
+      "dung": "Country A became the highest consumer in 2025.",
+      "viSao": "Người Việt hay quên mạo từ `the` trước cụm danh từ có tính từ so sánh nhất (`the highest`, `the steepest`, `the lowest`)."
+    },
+    {
+      "sai": "Tax revenue fell because people started bringing reusable cloth bags.",
+      "dung": "Tax revenue fell steadily from 42 million USD in 2017 to 9 million USD in 2025.",
+      "viSao": "Biểu đồ không hề nhắc tới túi vải tái sử dụng. Task 1 chỉ báo cáo dữ liệu hiển thị trên hình; tự suy diễn nguyên nhân ngoài biểu đồ sẽ làm giảm điểm Task Achievement."
+    },
+    {
+      "sai": "In conclusion, plastic bag consumption dropped in all countries.",
+      "dung": "Overall, plastic bag usage fell across all four nations.",
+      "viSao": "Task 1 là báo cáo dữ liệu nên dùng đoạn Overview (`Overall`), không viết kết luận kiểu Task 2 bằng `In conclusion`."
+    }
+  ]
+}

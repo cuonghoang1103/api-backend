@@ -1,0 +1,123 @@
+{
+  "id": "viet1-012",
+  "task": 1,
+  "dang": "bar",
+  "chuDe": "education",
+  "ten": "Full-time employment of vocational graduates across five fields, 2015 and 2025",
+  "de": "The bar chart compares the percentage of vocational college graduates in one region who found full-time employment within a year of completing their training across five fields in 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ cột so sánh tỷ lệ sinh viên tốt nghiệp trường nghề tại một khu vực tìm được việc làm toàn thời gian trong vòng một năm sau khi hoàn thành khóa đào tạo ở năm lĩnh vực vào năm 2015 và năm 2025.\n\nTóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "bar",
+    "title": "Full-time employment of vocational graduates within one year, 2015 and 2025",
+    "unit": "% of graduates",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["Healthcare", "Information Technology", "Electrical Trades", "Hospitality", "Graphic Design"],
+    "series": [
+      { "name": "2015", "values": [78, 66, 72, 62, 54] },
+      { "name": "2025", "values": [86, 88, 76, 52, 42] }
+    ]
+  },
+  "moTaSo": "Grouped bar chart comparing the percentage of vocational college graduates in one region who found full-time employment within one year of completing their training across five fields in 2015 and 2025 (unit: % of graduates). Healthcare: 78% (2015) and 86% (2025). Information Technology: 66% (2015) and 88% (2025). Electrical Trades: 72% (2015) and 76% (2025). Hospitality: 62% (2015) and 52% (2025). Graphic Design: 54% (2015) and 42% (2025). Main features: outcomes diverged over the decade, with three technical and healthcare fields improving (Information Technology +22 percentage points, Healthcare +8 percentage points, Electrical Trades +4 percentage points) while two service and creative fields declined (Hospitality -10 percentage points, Graphic Design -12 percentage points). Information Technology recorded the sharpest rise, overtaking Healthcare to lead in 2025 at 88%, whereas Graphic Design remained the lowest in both years and fell below half to 42%. The gap between the highest and lowest fields almost doubled from 24 percentage points in 2015 (78% vs 54%) to 46 percentage points in 2025 (88% vs 42%).",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề bằng từ khác: biểu đồ cột minh họa tỷ lệ học viên tốt nghiệp trường nghề tại một khu vực có việc làm toàn thời gian trong vòng mười hai tháng sau đào tạo ở năm lĩnh vực vào hai năm 2015 và 2025."
+    },
+    {
+      "phan": "Overview",
+      "y": "Nêu xu hướng tổng quát không đưa số chi tiết: kết quả việc làm phân hóa sau một thập kỷ — ba lĩnh vực kỹ thuật và y tế cải thiện trong khi khách sạn - nhà hàng và thiết kế đồ họa suy giảm; công nghệ thông tin có bước nhảy mạnh nhất để vượt y tế lên dẫn đầu năm 2025, còn thiết kế đồ họa thấp nhất ở cả hai năm."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Gom nhóm ba lĩnh vực tăng: đưa công nghệ thông tin lên đầu với mức tăng 22 điểm phần trăm (66% → 88%); đối chiếu với y tế vốn dẫn đầu năm 2015 (78%) nhưng tăng khiêm tốn hơn lên 86% và tụt xuống thứ hai; chốt gọn bằng ngành điện tăng nhẹ 4 điểm phần trăm (72% → 76%)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Gom nhóm hai lĩnh vực giảm và kết bằng so sánh chênh lệch: khách sạn - nhà hàng giảm 10 điểm phần trăm (62% → 52%, vẫn nhỉnh hơn một nửa), thiết kế đồ họa giảm sâu hơn 12 điểm phần trăm (54% → 42%); hệ quả là khoảng cách giữa lĩnh vực cao nhất và thấp nhất gần như tăng gấp đôi, từ 24 điểm phần trăm năm 2015 lên 46 điểm phần trăm năm 2025."
+    }
+  ],
+  "tuVung": [
+    { "en": "secure full-time work", "vi": "tìm được / có được việc làm toàn thời gian" },
+    { "en": "employment outcomes", "vi": "kết quả việc làm (sau tốt nghiệp)" },
+    { "en": "diverge over the decade", "vi": "phân hóa theo hai chiều trái ngược trong suốt một thập kỷ" },
+    { "en": "lose ground", "vi": "suy giảm vị thế / tụt lùi" },
+    { "en": "percentage points", "vi": "điểm phần trăm (đơn vị đo hiệu giữa hai số %)" },
+    { "en": "overtake … to lead", "vi": "vượt qua … để vươn lên dẫn đầu" },
+    { "en": "rise more modestly", "vi": "tăng khiêm tốn hơn" },
+    { "en": "slip to second place", "vi": "tụt xuống vị trí thứ hai" },
+    { "en": "post a smaller gain", "vi": "ghi nhận mức tăng nhỏ hơn" },
+    { "en": "suffer a steeper decline", "vi": "chịu mức suy giảm sâu hơn" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The bar chart shows the percentage of vocational college graduates in one region who found full-time work within one year of finishing their training in five fields in 2015 and 2025.\n\nOverall, employment rates increased in three fields, while Hospitality and Graphic Design experienced a decline. Information Technology had the biggest growth and became the top field in 2025, replacing Healthcare.\n\nFirst of all, in 2015, Healthcare had the highest employment rate at 78%, followed by Electrical Trades at 72% and Information Technology at 66%. By 2025, the figure for Healthcare rose to 86%, and Electrical Trades made a slight increase to 76%. Meanwhile, full-time employment in Information Technology jumped sharply and reached to 88% in 2025, making this field the leader.\n\nOn the other hand, the other two fields saw a noticeable decline of full-time employment over the ten-year period. Hospitality fell from 62% in 2015 to 52% in 2025. Furthermore, Graphic Design had lowest employment rate in both years, dropping from 54% to 42%. In general, there was a much wider gap between the highest and lowest fields in 2025 than in 2015.",
+      "nhanXet": [
+        "**TA**: Nắm đúng xu hướng chính, có overview rõ ràng và báo cáo chính xác đủ 10 số liệu của năm lĩnh vực ở cả hai năm. Tuy nhiên, thân 1 đẩy Information Technology xuống cuối đoạn khiến biến động lớn nhất bị mờ sau hai ngành tăng ít hơn, và câu chốt 'a much wider gap' ở cuối thân 2 còn chung chung do chưa lượng hóa khoảng cách (24 lên 46 điểm phần trăm).",
+        "**CC**: Gom nhóm 3 lĩnh vực tăng – 2 lĩnh vực giảm hợp lý, nhưng lạm dụng khá nhiều từ nối khuôn mẫu đầu câu ('First of all', 'Meanwhile', 'On the other hand', 'Furthermore', 'In general'), trong đó 'Furthermore' nối hai câu ngắn về Hospitality và Graphic Design khiến đoạn văn hơi rời.",
+        "**LR**: Vốn từ đủ rõ ràng cho đề bài ('employment rates', 'ten-year period', 'noticeable decline'), nhưng mắc hai lỗi kết hợp từ và giới từ phổ biến của người Việt: 'made a slight increase' (không tự nhiên — phải sửa thành 'saw a slight increase' hoặc 'rose slightly') và 'a noticeable decline of full-time employment' (sai giới từ — phải là 'a noticeable decline in full-time employment').",
+        "**GRA**: Biết dùng cấu trúc phân từ ('followed by...', 'making this field...', 'dropping from...'), nhưng còn hai lỗi ngữ pháp nhỏ đặc trưng: thừa giới từ 'to' sau ngoại động từ 'reach' trong 'reached to 88%' (sửa thành 'reached 88%') và thiếu mạo từ xác định 'the' trước so sánh nhất trong 'had lowest employment rate' (sửa thành 'had the lowest employment rate').",
+        "**Muốn lên band 8.0**: Đưa Information Technology lên đầu thân 1 và lượng hóa mức thay đổi bằng 'percentage points' (+22, +4, -10, -12 điểm phần trăm), cụ thể hóa khoảng cách 24 → 46 điểm phần trăm ở cuối thân 2, giảm bớt từ nối đầu câu và sửa dứt điểm bốn lỗi 'made a slight increase', 'decline of', 'reached to' và thiếu 'the'."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The bar chart illustrates the proportion of vocational graduates in one region securing full-time work within twelve months of completing their training across five fields in 2015 and 2025.\n\nOverall, employment outcomes diverged over the decade, with technical and healthcare fields improving while hospitality and graphic design lost ground. The sharpest shift occurred in information technology, which overtook healthcare to lead in 2025, whereas graphic design recorded the lowest proportion in both years.\n\nThree fields saw stronger full-time employment, headed by information technology. Its rate climbed by 22 percentage points, rising from 66% in 2015 to 88% a decade later. By contrast, healthcare—the clear leader in 2015 at 78%—rose more modestly to 86%, slipping to second place. Electrical trades posted a smaller gain of 4 percentage points, moving from 72% to 76%.\n\nConversely, employment rates fell markedly in the remaining two fields. The figure for hospitality dropped by 10 percentage points, from 62% to 52%, leaving just over half employed full-time. Graphic design suffered an even steeper decline of 12 percentage points, falling from 54% to 42%. As a result, the gap between the strongest and weakest fields almost doubled, widening from 24 percentage points in 2015 to 46 in 2025.",
+      "nhanXet": [
+        "**TA**: Overview sắc nét ở mức band 8: gom đúng tính chất hai nhóm ngành (kỹ thuật – y tế cải thiện trong khi khách sạn – thiết kế đồ họa đi xuống) và nêu rõ hai cực dẫn đầu/thấp nhất. Hai đoạn thân bài phủ đủ 10 con số gốc kèm các phép so sánh định lượng chuẩn xác bằng 'percentage points' (+22, +4, -10, -12 điểm phần trăm; khoảng cách gần như tăng gấp đôi từ 24 lên 46 điểm phần trăm) và không suy đoán nguyên nhân ngoài biểu đồ.",
+        "**CC**: Tổ chức mạch lạc theo hai chiều xu hướng (tăng ↔ giảm), ưu tiên điểm nổi bật nhất ngay đầu thân 1 thay vì liệt kê máy móc theo thứ tự cột. Liên kết tinh tế qua tham chiếu và quan hệ tương phản – hệ quả ('Its rate', 'a decade later', 'By contrast', 'Conversely', 'the remaining two fields', 'As a result').",
+        "**LR**: Từ vựng học thuật chính xác, tự nhiên và đa dạng, tránh lặp 'increase / decrease': 'employment outcomes', 'diverged over the decade', 'lost ground', 'The sharpest shift', 'rose more modestly', 'slipping to second place', 'posted a smaller gain', 'suffered an even steeper decline', 'almost doubled'. Dùng chuẩn 'percentage points' để phân biệt với '%'.",
+        "**GRA**: Vận dụng linh hoạt nhiều cấu trúc phức gọn ghẽ: cấu trúc 'with + N + V-ing' trong overview, mệnh đề quan hệ không xác định (', which overtook...'), cụm chen giữa hai dấu gạch ngang ('—the clear leader in 2015 at 78%—'), cụm phân từ quá khứ và hiện tại ('headed by...', 'rising from...', 'slipping to...', 'leaving just over half employed full-time', 'widening from...'). Không mắc lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ 10 số liệu gốc nhưng không lượng hóa mức biến động theo điểm phần trăm và câu cuối 'a much wider gap' thiếu con số chứng minh.",
+      "band8": "Làm nổi bật sự phân hóa hai nhóm ngành ('employment outcomes diverged over the decade') và lượng hóa sắc nét từng biến động ('climbed by 22 percentage points', 'almost doubled, widening from 24 percentage points in 2015 to 46 in 2025')."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc nhiều vào từ nối đầu câu quen thuộc ('First of all', 'Meanwhile', 'On the other hand', 'Furthermore', 'In general') và để bước nhảy lớn nhất ở cuối thân 1.",
+      "band8": "Đặt điểm nổi bật nhất ngay câu mở thân 1 ('Three fields saw stronger full-time employment, headed by information technology') và liên kết các vế bằng tham chiếu cùng quan hệ đối lập – hệ quả gọn ghẽ."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng còn đơn giản và mắc lỗi kết hợp từ/giới từ điển hình ('made a slight increase', 'a noticeable decline of full-time employment').",
+      "band8": "Dùng chuỗi từ vựng học thuật đa dạng, tự nhiên và chuẩn xác về mặt số liệu ('lost ground', 'rose more modestly', 'posted a smaller gain', 'suffered an even steeper decline', 'percentage points')."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn hai lỗi ngữ pháp nhỏ phổ biến: thừa giới từ sau ngoại động từ ('reached to 88%') và thiếu 'the' trước so sánh nhất ('had lowest employment rate').",
+      "band8": "Kết hợp nhuần nhuyễn 'with + N + V-ing', mệnh đề quan hệ, cụm chen ('—the clear leader in 2015 at 78%—') và các cụm phân từ rút gọn ('leaving just over half employed full-time') mà không mắc lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Electrical Trades made a slight increase to 76% in 2025.",
+      "dung": "Electrical Trades saw a slight increase to 76% in 2025.",
+      "viSao": "Không ghép 'make' với 'an increase/a decrease'; trong văn phong IELTS Task 1 cần dùng 'see / record / post / experience an increase' hoặc dùng động từ trực tiếp ('rose slightly')."
+    },
+    {
+      "sai": "The two fields saw a noticeable decline of full-time employment.",
+      "dung": "The two fields saw a noticeable decline in full-time employment.",
+      "viSao": "Danh từ chỉ xu hướng ('increase / decrease / decline / rise / fall') đi với giới từ 'in' trước đối tượng thay đổi; 'of' chỉ đứng trước con số đo mức thay đổi (ví dụ: 'a decline of 12 percentage points')."
+    },
+    {
+      "sai": "Full-time employment in Information Technology reached to 88% in 2025.",
+      "dung": "Full-time employment in Information Technology reached 88% in 2025.",
+      "viSao": "'Reach' là ngoại động từ đi thẳng với tân ngữ/số liệu ('reach 88%'), tuyệt đối không thêm giới từ 'to' như cách dịch từng chữ 'đạt tới'."
+    },
+    {
+      "sai": "Graphic Design had lowest employment rate in both years.",
+      "dung": "Graphic Design had the lowest employment rate in both years.",
+      "viSao": "Cấu trúc so sánh nhất luôn bắt buộc có mạo từ xác định 'the' đứng trước ('the lowest employment rate', 'the highest proportion')."
+    },
+    {
+      "sai": "Information Technology increased by 22%, from 66% in 2015 to 88% in 2025.",
+      "dung": "Information Technology increased by 22 percentage points, from 66% in 2015 to 88% in 2025.",
+      "viSao": "Khi trừ trực tiếp hai số phần trăm (88% − 66% = 22), đơn vị phải là 'percentage points' (điểm phần trăm); viết 'increased by 22%' nghĩa là tăng thêm 22% của 66% (chỉ lên khoảng 80,5%), gây sai bản chất số liệu."
+    }
+  ]
+}

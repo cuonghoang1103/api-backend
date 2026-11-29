@@ -1,0 +1,124 @@
+{
+  "id": "viet1-013",
+  "task": 1,
+  "dang": "bar",
+  "chuDe": "health",
+  "ten": "Weekly exercise participation by age group and gender",
+  "de": "The bar chart below shows the percentage of men and women in five age groups in one country who exercised at least three times a week in 2023.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ cột dưới đây cho thấy tỉ lệ nam giới và nữ giới ở năm nhóm tuổi tại một quốc gia tập thể dục ít nhất ba lần mỗi tuần vào năm 2023.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo những đặc điểm chính, đồng thời so sánh khi phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "bar",
+    "title": "People exercising at least three times a week, by age group and gender, 2023",
+    "unit": "% of each group",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["18–24", "25–34", "35–44", "45–54", "55 and over"],
+    "series": [
+      { "name": "Men", "values": [64, 58, 46, 39, 32] },
+      { "name": "Women", "values": [48, 52, 50, 45, 36] }
+    ]
+  },
+  "moTaSo": "Grouped bar chart showing the percentage of men and women in five age groups in one country who exercised at least three times a week in 2023. Men: 18–24: 64%, 25–34: 58%, 35–44: 46%, 45–54: 39%, 55 and over: 32%. Women: 18–24: 48%, 25–34: 52%, 35–44: 50%, 45–54: 45%, 55 and over: 36%. Main features: regular exercise generally declined with age for both sexes, but much more steeply for men (halving from 64% to 32%) than for women (peaking at 52% in 25–34 before falling more gradually to 36%). Gender crossover: men were markedly more active in the two youngest groups (64% vs 48% and 58% vs 52%), whereas women had higher participation rates in all three older groups aged 35 and above (50% vs 46%, 45% vs 39%, and 36% vs 32%). The widest gender gap occurred in the 18–24 bracket (16 percentage points), while gaps in the older brackets were smaller (4 to 6 percentage points). No reasons are given in the chart.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề bằng từ của bạn: nêu loại biểu đồ (bar chart), đối tượng so sánh (proportions of men and women), năm nhóm tuổi (five age brackets) tập thể dục ít nhất ba lần/tuần năm 2023 tại một quốc gia."
+    },
+    {
+      "phan": "Overview",
+      "y": "Hai ý lớn, KHÔNG đưa số liệu: (1) tỉ lệ tập thể dục đều giảm ở các nhóm tuổi cao hơn ở cả hai giới, nhưng nam giảm dốc hơn nữ rõ rệt; (2) có điểm đảo chiều theo giới — nam năng động hơn ở hai nhóm trẻ nhất, còn nữ vượt lên ở cả ba nhóm từ 35 tuổi trở lên."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Báo cáo xu hướng của nam giới từ trẻ đến già: cao nhất toàn biểu đồ ở nhóm 18–24 (64%), giảm liên tục qua 25–34 (58%), 35–44 (46%), 45–54 (39%) xuống mức thấp nhất 32% ở nhóm 55+ — đúng bằng một nửa nhóm trẻ nhất."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Báo cáo xu hướng của nữ giới và so sánh khoảng cách giới: nữ đạt đỉnh muộn hơn ở nhóm 25–34 (52%, cao hơn mức 48% của nhóm 18–24), giữ ở 50% (35–44) rồi giảm nhẹ hơn xuống 45% và 36%, vượt nam ở cả ba nhóm từ 35 trở lên. Chốt bằng quy mô chênh lệch giới (lớn nhất 16 điểm phần trăm ở 18–24; không quá 6 điểm ở nhóm lớn tuổi)."
+    }
+  ],
+  "tuVung": [
+    { "en": "age bracket / age cohort", "vi": "nhóm tuổi (tránh lặp age group)" },
+    { "en": "participation rate", "vi": "tỉ lệ tham gia" },
+    { "en": "decline steeply / fall continuously", "vi": "giảm dốc / giảm liên tục" },
+    { "en": "across the age spectrum", "vi": "xuyên suốt các bậc tuổi" },
+    { "en": "edge down", "vi": "giảm nhẹ, nhích xuống" },
+    { "en": "overtake sb/sth", "vi": "vượt qua về tỉ lệ/thứ hạng" },
+    { "en": "remain ahead at...", "vi": "tiếp tục dẫn trước ở mức..." },
+    { "en": "gender gap", "vi": "khoảng cách giữa hai giới" },
+    { "en": "percentage points", "vi": "điểm phần trăm (hiệu của hai số %)" },
+    { "en": "reach a low of...", "vi": "chạm mức thấp nhất là..." },
+    { "en": "from 35 upwards", "vi": "từ 35 tuổi trở lên" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The bar chart illustrates the percentage of males and females in five age groups in one country who did exercise at least three times per week in 2023.\n\nOverall, the proportion of people doing regular exercise decreased in older age groups for both genders. Furthermore, men exercised more than women in the younger groups, while women had higher figures in the older groups.\n\nLooking at the younger age groups, men aged 18–24 had the highest rate of exercise, with 64%, compared to 48% for women in the same group. In the 25–34 bracket, the figure for men dropped slightly to 58%, whereas the percentage of women increased to 52%, which was the highest level for female.\n\nTurning to the older age groups, the situation reversed. Among 35–44-year-olds, 50% of women exercised regularly, which was slightly higher than men at 46%. Similarly, in the 45–54 group, women stood at 45% while men fell to 39%. Finally, in the 55 and over category, participation declined to its lowest point for both sexes, at 36% for women and 32% for men.",
+      "nhanXet": [
+        "**TA**: Bài có overview rõ ràng, bao quát đủ cả hai đặc điểm lớn (giảm theo tuổi và đảo chiều giữa nam–nữ) và đưa đủ số liệu chính xác cho cả năm nhóm tuổi. Tuy nhiên, thân bài đi lần lượt từng nhóm tuổi nên chưa làm nổi bật mức giảm một nửa của nam giới (64% xuống 32%) và chưa so sánh độ lớn của khoảng cách giới (16 điểm phần trăm ở nhóm trẻ nhất so với 4–6 điểm ở các nhóm lớn hơn).",
+        "**CC**: Bố cục 4 đoạn hợp lý, chia hai nhóm trẻ và ba nhóm lớn tuổi khá rõ. Điểm trừ là từ nối đầu câu hơi máy móc và lặp mô-típ chuyển đoạn (*Furthermore*, *Looking at the younger age groups*, *Turning to the older age groups*, *Similarly*, *Finally*).",
+        "**LR**: Từ vựng đủ dùng và nhìn chung tự nhiên (*bracket*, *participation*, *reversed*, *stood at*). Tuy vậy vẫn lặp khá nhiều từ cơ bản (*age groups / groups*, *highest / higher*, *exercise / exercised*), đồng thời một số cách diễn đạt còn hơi đơn giản và kém sắc thái học thuật hơn band 8 (như *did exercise*, *had higher figures*, *the situation reversed*).",
+        "**GRA**: Kiểm soát tốt câu phức và thì quá khứ đơn, nhưng còn hai lỗi ngữ pháp nhỏ điển hình: (1) *\"highest level for female\"* → dùng danh từ đếm được dạng số ít không mạo từ, cần đổi sang số nhiều (**for females** hoặc **for women**); (2) *\"which was slightly higher than men at 46%\"* → so sánh lệch đối tượng giữa tỉ lệ và người (**than the figure for men, at 46%**).",
+        "**Muốn lên band 8.0**: Nhóm thân bài theo quỹ đạo từng giới (nam giảm dốc liên tục, nữ đạt đỉnh ở 25–34 rồi giảm nhẹ), bổ sung phép so sánh tỉ lệ (64% gấp đôi 32%) và độ rộng khoảng cách giới, bớt từ nối đầu câu công thức và rà kỹ lỗi mạo từ, số nhiều, đối tượng so sánh."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The bar chart compares the proportions of men and women across five age brackets in one country who exercised at least three times a week in 2023.\n\nOverall, regular exercise generally declined with age for both sexes, though far more sharply among men than among women. While men were notably more active in the two youngest groups, women recorded higher participation rates in every bracket from 35 upwards.\n\nMale exercise rates fell continuously across the age spectrum. Men aged 18–24 were the most active group overall at 64%, followed by those aged 25–34 at 58%. Participation then dropped to 46% among 35–44-year-olds and 39% among 45–54-year-olds, before reaching a low of 32% in the 55 and over category, exactly half the youngest male rate.\n\nWomen displayed a gentler pattern, peaking not in the youngest bracket (48%) but among 25–34-year-olds at 52%. Their figure edged down to 50% for the 35–44 group, overtaking men for the first time, and remained ahead at 45% in the 45–54 bracket and 36% among those aged 55 and over. Consequently, the gender gap was widest in the 18–24 group at 16 percentage points, whereas differences in older cohorts never exceeded six percentage points.",
+      "nhanXet": [
+        "**TA**: Chọn lọc và tổng hợp xuất sắc. Overview gọn hai câu, không số liệu, nêu trúng cả chênh lệch độ dốc (*far more sharply among men*) lẫn điểm đảo chiều theo giới (*from 35 upwards*). Thân bài không liệt kê đơn thuần mà chỉ ra các mối liên hệ quan trọng: tỉ lệ nam giảm đúng một nửa (64% → 32%), nữ đạt đỉnh muộn ở 25–34, vượt nam từ nhóm 35–44 và khoảng cách giới thu hẹp mạnh từ 16 điểm phần trăm xuống không quá 6 điểm.",
+        "**CC**: Tổ chức thân bài theo hai quỹ đạo giới tính (Thân 1: nam; Thân 2: nữ + chốt khoảng cách giới) giúp mạch so sánh rất sáng. Liên kết tự nhiên bằng tham chiếu và cấu trúc ngữ nghĩa (*Male exercise rates*, *those aged 25–34*, *Their figure*, *older cohorts*) thay vì lạm dụng từ nối đầu câu.",
+        "**LR**: Vốn từ phong phú, chính xác và tự nhiên: *age brackets*, *age spectrum*, *participation rates*, *displayed a gentler pattern*, *edged down*, *overtaking men*, *gender gap*, *percentage points*, *cohorts*. Không có lỗi kết hợp từ hay dùng từ phô trương.",
+        "**GRA**: Cấu trúc đa dạng và chính xác tuyệt đối: mệnh đề nhượng bộ (*While men were..., women recorded...*), cụm rút gọn với *though* (*though far more sharply...*), phân từ hiện tại (*before reaching...*, *peaking not in... but among...*, *overtaking men...*), cấu trúc tương phản *not... but...* và thì quá khứ đơn nhất quán xuyên suốt."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview chỉ nêu xu hướng chung (*\"decreased in older age groups\"*) và thân bài đi từng nhóm tuổi, chưa nêu mức giảm một nửa của nam hay so sánh độ rộng chênh lệch giới.",
+      "band8": "Overview phân biệt ngay độ dốc (*\"far more sharply among men\"*) và điểm đảo chiều (*\"from 35 upwards\"*), còn thân bài chốt các so sánh đắt giá như *\"exactly half the youngest male rate\"* và *\"widest in the 18–24 group at 16 percentage points\"*."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa nhiều vào từ nối đầu câu mang tính công thức (*\"Furthermore\"*, *\"Looking at the younger age groups\"*, *\"Turning to the older age groups\"*, *\"Similarly\"*, *\"Finally\"*).",
+      "band8": "Chuyển mạch bằng chủ ngữ định hướng và phép thay thế tự nhiên (*\"Male exercise rates\"*, *\"Women displayed a gentler pattern\"*, *\"Their figure\"*, *\"older cohorts\"*), chỉ dùng rất ít từ nối như *\"Overall\"* và *\"Consequently\"*."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lặp từ khá rõ (*\"age groups / groups\"*, *\"highest / higher\"*, *\"exercise / exercised\"*) và còn vài cách diễn đạt hơi đơn giản, chung chung (*\"did exercise\"*, *\"had higher figures\"*).",
+      "band8": "Đa dạng cách gọi đối tượng và sắc thái xu hướng rất chuẩn (*\"age brackets\"*, *\"across the age spectrum\"*, *\"edged down\"*, *\"percentage points\"*, *\"never exceeded\"*), không một lỗi collocation."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Còn hai lỗi ngữ pháp nhỏ điển hình: thiếu dạng số nhiều (*\"for female\"*) và so sánh lệch đối tượng (*\"higher than men at 46%\"*).",
+      "band8": "Hầu như không có lỗi; dùng linh hoạt phân từ (*\"peaking not in... but among...\"*, *\"overtaking men for the first time\"*) và mệnh đề nhượng bộ/đối lập (*\"though far more sharply\"*, *\"whereas differences...\"*)."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "In 2023, the percentage of men aged 18–24 who exercised regularly is 64%.",
+      "dung": "In 2023, the percentage of men aged 18–24 who exercised regularly was 64%.",
+      "viSao": "Số liệu thuộc một mốc năm đã qua (2023) nên phải dùng thì quá khứ đơn (\"was 64%\"), tránh thói quen chia hiện tại đơn khi đọc số liệu trên biểu đồ."
+    },
+    {
+      "sai": "50% of women exercised regularly, higher than men at 46%.",
+      "dung": "50% of women exercised regularly, higher than the figure for men at 46%.",
+      "viSao": "Lỗi so sánh lệch đối tượng: không thể so sánh một tỉ lệ (50%) trực tiếp với con người (\"men\"); phải so sánh với \"the figure / rate / proportion for men\"."
+    },
+    {
+      "sai": "This was the highest level for female.",
+      "dung": "This was the highest level for females / women.",
+      "viSao": "\"Female\" khi dùng làm danh từ đếm được cần dạng số nhiều \"females\" (hoặc tự nhiên hơn trong bài viết xã hội là \"women\"), không để dạng số ít không mạo từ."
+    },
+    {
+      "sai": "The gap between men and women was 16%.",
+      "dung": "The gap between men and women was 16 percentage points.",
+      "viSao": "Hiệu của hai con số phần trăm (64% trừ 48%) là 16 \"percentage points\" (điểm phần trăm), không viết \"16%\" vì dễ hiểu nhầm là mức chênh lệch tương đối."
+    },
+    {
+      "sai": "Men exercised more because they have more free time than women.",
+      "dung": "Men recorded higher exercise rates than women in the two youngest brackets.",
+      "viSao": "Task 1 tuyệt đối không suy đoán nguyên nhân ngoài biểu đồ; chỉ mô tả và so sánh những gì số liệu thể hiện."
+    }
+  ]
+}

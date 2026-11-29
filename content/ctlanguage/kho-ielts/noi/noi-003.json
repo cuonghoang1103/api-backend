@@ -1,0 +1,220 @@
+{
+  "id": "noi-003",
+  "nhom": "nguoi",
+  "ten": "An unusually curious or creative child you know",
+  "tenVi": "Một đứa trẻ đặc biệt tò mò hoặc sáng tạo mà bạn quen",
+  "moTa": "Part 1: childhood · spending time with children · Part 2: an unusually curious or creative child you know · Part 3: children's curiosity, structured play and creativity in education",
+  "part1": [
+    {
+      "chuDe": "Childhood",
+      "cau": [
+        "Did you ask a lot of questions when you were a child?",
+        "What kinds of games or activities did you enjoy most growing up?",
+        "Do you still keep in touch with any friends from your childhood?"
+      ]
+    },
+    {
+      "chuDe": "Spending time with children",
+      "cau": [
+        "Do you often spend time with young children in your family or neighbourhood?",
+        "What do you think makes adults enjoy talking to children?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a child you know who is unusually curious or creative.\n\nYou should say:\n• who the child is and how you know them\n• what makes them so curious or creative\n• a specific example of something they did or made\n\nand explain how you feel when you spend time with them.",
+    "goiY": [
+      "Chọn MỘT em nhỏ cụ thể bạn hay gặp (cháu ruột, em họ, con hàng xóm khoảng 6–9 tuổi) thay vì kể chung chung về trẻ con. Ghi nhanh 4 từ khóa: AI · ĐẶC ĐIỂM · MỘT LẦN CỤ THỂ · CẢM NHẬN.",
+      "Ở ý 2, tránh lặp các tính từ sáo như 'very smart / very creative'. Hãy CHỨNG MINH bằng thói quen cụ thể: hay tháo đồ hỏng để xem bên trong, hỏi tới cùng khi chưa hiểu cơ chế, hay tái chế hộp giấy thành mô hình.",
+      "Ý 3 là trọng tâm để kéo dài tự nhiên: kể MỘT kỷ niệm ngắn theo trình tự thời gian (quá khứ hoàn thành đặt bối cảnh như 'had finally given up', quá khứ đơn cho chuỗi hành động), thêm 2–3 chi tiết hình ảnh để câu chuyện sống động.",
+      "Dùng một vài cụm tự nhiên đúng chủ đề như 'take something apart', 'what sets him apart', 'dive in and tweak things', 'come away feeling…' — tránh nhồi nhét thành ngữ học thuộc.",
+      "Khép bài ở ý 4 bằng một so sánh nhỏ giữa đứa trẻ và chính mình (người lớn thường ngại thử sai), kết bằng một nhận xét nhẹ nhàng về sự tò mò thay vì nói 'That's all'."
+    ],
+    "cauChot": [
+      "Do you think this child will stay just as creative when they grow up?",
+      "Do other members of your family encourage their curiosity?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Curiosity and childhood development",
+      "cau": [
+        "How does the way children play today differ from how your parents' generation played?",
+        "Why do many people seem to become less curious as they get older?",
+        "To what extent should parents give young children structured activities rather than free time?"
+      ]
+    },
+    {
+      "chuDe": "Creativity in schools and society",
+      "cau": [
+        "What would happen if schools stopped grading students on memorised facts and focused mainly on creative projects?",
+        "Do you think creativity will become more valuable than technical knowledge in the workplace of the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a child you know who is unusually curious or creative.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about my nephew, Minh, who is seven years old. He is my older sister's son, and because they live quite close to my parents' house in Hanoi, I see him almost every weekend.\n\nActually, what makes him so curious is that he never accepts a simple answer. Whenever he sees an object he doesn't understand, he immediately starts to make a lot of questions, like why the kettle stops boiling by itself or where the water goes after it drains. And then, instead of just playing with normal plastic toys, he loves collecting different kind of cardboard boxes, bottle caps and old tape to build his own models.\n\nA specific example happened last Tet holiday. Our old desk fan stopped working, so my dad wants to throw it away. Minh stopped him and begged me to help him open the back cover. I took out a screwdriver and stayed next to him while he looked closely at the wires and the motor — sorry, I mean the copper coil inside. He asked how electricity can make metal spin. And then later that afternoon, he surprised everyone. He took an empty shoebox, cut two holes on the side, put a small cup of ice inside, and taped a tiny USB fan from my bag on top. He called it his homemade air conditioner, and actually, cool air really came out of the straws he stuck in front.\n\nSpending time with him always gives me a big impression. As a computer science student, I spend most days staring at screens, so watching him test ideas without worrying about failing is very refreshing. He reminds me to stay curious about simple things around us, even as an adult.",
+      "phanTich": [
+        "**FC**: Nói được đủ dài (~288 từ), trả lời trọn vẹn 4 ý theo đúng thứ tự thẻ và có câu chuyện cụ thể rõ ràng. Tuy nhiên mạch nối đôi chỗ còn lặp thói quen ('Actually, …', 'and actually, …'; lặp 'And then' hai lần) và có một nhịp ngập ngừng tự sửa từ ('the motor — sorry, I mean the copper coil inside').",
+        "**LR**: Vốn từ đủ rộng để diễn tả chi tiết đồ vật ('screwdriver', 'copper coil', 'homemade air conditioner', 'very refreshing'), nhưng mắc 2 lỗi collocation điển hình: 'make a lot of questions' (nên dùng 'ask a lot of questions' hoặc 'fire off endless questions') và 'gives me a big impression' (tự nhiên phải là 'leaves a lasting impression on me').",
+        "**GRA**: Có sử dụng mệnh đề quan hệ, câu phức với 'whenever', 'instead of', 'while'. Vẫn còn 3 lỗi ngữ pháp nhỏ phổ biến ở người học Việt: thiếu số nhiều ở 'different kind of' (đúng: 'different kinds of'), trượt thì hiện tại giữa đoạn kể quá khứ ở 'so my dad wants to throw it away' (đúng: 'wanted') và 'how electricity can make metal spin' (nên lùi thì 'could make').",
+        "**P**: Chú ý trọng âm từ nhiều âm tiết như 'curious' /ˈkjʊəriəs/ (nhấn âm 1, tránh đọc thành 'kiu-ri-ớt'), 'electricity' /ˌelɪkˈtrɪsəti/ (nhấn âm 3), 'refreshing' /rɪˈfreʃɪŋ/ (âm 2). Giữ rõ âm cuối /s/ và /t/ ở 'boxes', 'wants', 'stopped' /stɒpt/ và nối âm 'look‿closely', 'came‿out‿of'.",
+        "**Muốn lên band 8.0**: Thay các từ nối lặp ('And then', 'Actually') bằng mốc tự nhiên ('A couple of hours later', 'Rather than'), sửa 3 lỗi thì/số nhiều/collocation nêu trên và bổ sung 1–2 cấu trúc nâng cao tự nhiên (quá khứ hoàn thành đặt bối cảnh, câu nhấn hoặc đảo nhượng bộ)."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a child you know who is unusually curious or creative.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about my seven-year-old nephew, Minh. He's my older sister's son, and since their place is only a ten-minute ride from mine in Hanoi, I usually pop over on Sundays.\n\nWhat sets him apart from most kids his age isn't just that he asks endless questions — plenty of seven-year-olds do that — it's that he rarely lets an answer slide until he can test it himself. Rather than sticking to store-bought toys, he treats packaging, rubber bands and broken gadgets as raw materials. My sister jokes that she can't throw away a cardboard box without submitting a formal request first.\n\nOne afternoon last Tet really sticks in my mind. An old desk fan at my parents' house had finally given up, and my dad was about to bin it when Minh asked if we could take it apart first. With me keeping an eye on the screwdriver, he examined the blades and the tiny copper motor, quizzing me on how electricity could possibly make metal spin without anything touching it. A couple of hours later, he emerged from the living room clutching a shoebox with drinking straws poked through the front, a mug of ice tucked inside, and a portable USB fan he'd borrowed from my laptop bag taped over a hole in the lid. Crude as it looked, it actually blew a faint stream of chilled air.\n\nWhenever I spend a few hours with him, I come away feeling both amused and slightly humbled. Working in software, I often overthink problems before even trying a prototype, whereas Minh just dives in and tweaks things as he goes. Being around him is a gentle reminder that curiosity isn't something we outgrow naturally — we mostly just stop making room for it.",
+      "phanTich": [
+        "**FC**: Mạch kể tự nhiên như người nói bản xứ ở tốc độ vừa phải (~292 từ), đi gọn qua cả 4 ý mà không cần dấu hiệu đánh số. Chuyển đoạn bằng mốc ngữ nghĩa ('What sets him apart…', 'One afternoon last Tet…', 'A couple of hours later…', 'Whenever I spend…') và kết bằng một nhận xét sâu sắc về cách người lớn đánh mất sự tò mò.",
+        "**LR**: Collocation và cụm động từ sắc nét, đúng văn nói: 'pop over', 'sets him apart', 'lets an answer slide', 'store-bought toys', 'had finally given up', 'bin it', 'take it apart', 'quizzing me on', 'tucked inside', 'dives in and tweaks things as he goes', 'making room for it'. Không dùng từ hiếm gượng ép; chi tiết đùa 'submitting a formal request' tạo cá tính rất tự nhiên.",
+        "**GRA**: Chuỗi cấu trúc phức linh hoạt và chính xác: câu chẻ đối lập với dấu gạch ngang chêm ý ('What sets him apart… isn't just that… — plenty of seven-year-olds do that — it's that…'), quá khứ hoàn thành đặt nền ('had finally given up', 'he'd borrowed'), cụm phân từ đồng chủ ngữ ('clutching a shoebox…', 'Working in software…'), cấu trúc nhượng bộ đảo 'Crude as it looked', đối lập với 'whereas'.",
+        "**P**: Nhấn tương phản rõ ở câu định nghĩa: 'it ISN'T just that he asks ENDless questions… it's that he rarely lets an answer SLIDE until he can TEST it himself'. Trọng âm chuẩn Anh–Anh: 'packaging' /ˈpækɪdʒɪŋ/ (âm 1), 'prototype' /ˈprəʊtətaɪp/ (âm 1), 'emerged' /ɪˈmɜːdʒd/ (âm 2, rõ đuôi /dʒd/), 'curiosity' /ˌkjʊəriˈɒsəti/ (âm 3). Hạ giọng, nói chậm nhẹ ở câu chốt cuối bài.",
+        "**Muốn chắc band 8.5**: Tạo một nhịp ngắt ngắn có chủ đích trước câu 'Crude as it looked' và trước vế sau dấu gạch ngang '— we mostly just stop making room for it' để truyền tải sắc thái hài hước lẫn chiêm nghiệm qua ngữ điệu."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "What do you think makes adults enjoy talking to children?",
+      "band": "Band 8.0",
+      "s": "I think it's mostly their honesty and the sheer unpredictability of where a conversation might go. With adults, you often fall into polite small talk about work or traffic, whereas a six-year-old will jump straight from asking what you had for lunch to wondering whether clouds weigh anything. It forces you to slow down and explain things simply, which can be surprisingly refreshing.",
+      "phanTich": [
+        "**FC**: Trả lời trực tiếp bằng hai yếu tố then chốt ('honesty', 'unpredictability'), minh họa ngay bằng phép đối chiếu sống động giữa cuộc trò chuyện người lớn và trẻ con, rồi chốt bằng hiệu ứng tâm lý (~63 từ, vừa tầm Part 1 band 8).",
+        "**LR**: Dùng từ chính xác, giàu hình ảnh đời thường: 'sheer unpredictability', 'fall into polite small talk', 'jump straight from… to wondering…', 'surprisingly refreshing'.",
+        "**GRA**: Phối hợp tự nhiên cấu trúc nhấn trọng tâm ('I think it's mostly… and the sheer…'), mệnh đề tương phản 'whereas', mệnh đề danh ngữ 'whether clouds weigh anything', và mệnh đề quan hệ không xác định 'which can be surprisingly refreshing'.",
+        "**P**: Nhấn mạnh cặp tương phản 'With ADULTS… whereas a SIX-year-old…'; trọng âm 'unpredictability' /ˌʌnprɪˌdɪktəˈbɪləti/ (nhấn chính âm 5), 'honesty' /ˈɒnəsti/ (h câm); nối âm 'fall‿into', 'had‿for'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do many people seem to become less curious as they get older?",
+      "band": "Band 8.0",
+      "s": "I'd say it comes down to a mix of routine and the fear of looking foolish. When you're a child, nobody expects you to know how the world works, so asking a basic question carries zero social cost. By the time you're in your twenties or thirties, though, admitting you don't understand something can feel awkward, especially at work, so people quietly nod along instead of digging deeper. On top of that, adult life rewards efficiency. Once you've found a way of doing your job or managing your day that works well enough, there's very little incentive to poke around and ask 'why' — you just stick to what's familiar because your time and mental energy are already stretched thin.",
+      "phanTich": [
+        "**FC**: Mở đầu bằng khung hai nguyên nhân rõ ('routine' và 'fear of looking foolish'), triển khai từng nguyên nhân kèm cơ chế xã hội cụ thể (chi phí xã hội khi hỏi câu cơ bản; áp lực hiệu suất ở tuổi trưởng thành) thay vì liệt kê rời rạc (~119 từ).",
+        "**LR**: Diễn đạt trừu tượng tự nhiên, không sách vở: 'comes down to', 'carries zero social cost', 'quietly nod along', 'digging deeper', 'rewards efficiency', 'little incentive to poke around', 'stretched thin' (1 thành ngữ dùng cực khéo ở cuối câu).",
+        "**GRA**: Mệnh đề thời gian 'By the time you're…', danh động từ làm chủ ngữ ('asking a basic question carries…', 'admitting you don't understand…'), hiện tại hoàn thành chỉ điều kiện thực tế ('Once you've found a way… that works well enough'), cấu trúc chêm nhấn mạnh bằng dấu gạch ngang.",
+        "**P**: Nhấn rõ từ mang nghĩa cốt lõi 'ZEro social cost', 'rewards efFIciency', 'STRETCHED thin'. Trọng âm: 'efficiency' /ɪˈfɪʃnsi/ (âm 2), 'incentive' /ɪnˈsentɪv/ (âm 2), 'familiar' /fəˈmɪliə/ (âm 2); nối âm 'comes‿down', 'nod‿along'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should parents give young children structured activities rather than free time?",
+      "band": "Band 8.0",
+      "s": "Up to a point, structured activities are genuinely helpful, though I think many parents today tip the balance too far in that direction. Having a weekly music lesson or swimming class teaches children discipline, patience and how to follow guidance from someone outside the family. The problem arises when every single afternoon is booked solid. If a child never gets the chance to feel slightly bored, they rarely have to invent their own games or figure out what genuinely interests them. So while a light framework gives children useful skills and a sense of routine, I'd argue that unstructured playtime should still make up the bulk of their week, at least during primary school.",
+      "phanTich": [
+        "**FC**: Trả lời đúng dạng câu hỏi mức độ 'To what extent…?' ngay từ cụm đầu ('Up to a point… though…'), nhượng bộ lợi ích của hoạt động có lịch trình rồi chỉ ra giới hạn ('never gets the chance to feel slightly bored'), kết bằng lập trường cân bằng có điều kiện ('at least during primary school') (~114 từ).",
+        "**LR**: Cụm từ học thuật mềm kết hợp văn nói chuẩn band 8: 'tip the balance too far', 'follow guidance', 'booked solid', 'invent their own games', 'a light framework', 'make up the bulk of their week'.",
+        "**GRA**: Danh động từ làm chủ ngữ ('Having a weekly music lesson… teaches…'), câu điều kiện loại 0/1 nêu hệ quả tâm lý ('If a child never gets… they rarely have to…'), mệnh đề nhượng bộ 'while a light framework gives…, I'd argue that…', hedging tự nhiên ('genuinely', 'slightly', 'at least').",
+        "**P**: Nhấn tương phản 'STRUCtured activities' vs 'unSTRUCtured playtime', nhấn 'EVEry single afternoon' và 'slightly BORED'. Trọng âm: 'discipline' /ˈdɪsəplɪn/ (âm 1, không nhấn âm 2), 'guidance' /ˈɡaɪdns/ (âm 1), 'routine' /ruːˈtiːn/ (âm 2); chú ý âm cuối /s/ ở 'skills', 'games', 'interests'."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ ý nhưng lặp thói quen nối câu ('Actually…', 'and actually…', hai lần 'And then') và có một nhịp tự sửa tìm từ ('the motor — sorry, I mean the copper coil inside').",
+      "band8": "Bài 8 liên kết bằng mốc ngữ nghĩa linh hoạt ('What sets him apart…', 'One afternoon last Tet…', 'A couple of hours later…'), phát triển ý có chiều sâu và khép bài bằng một đúc kết về sự tò mò của người lớn."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 diễn đạt rõ ràng nhưng mắc lỗi collocation do dịch từ tiếng Việt như 'make a lot of questions' và 'gives me a big impression', từ miêu tả còn ở mức an toàn ('normal plastic toys', 'very refreshing').",
+      "band8": "Bài 8 chọn cụm tự nhiên và chính xác cao như 'lets an answer slide', 'store-bought toys', 'had finally given up', 'quizzing me on', 'dives in and tweaks things as he goes', tạo sắc thái cá nhân mà không phô từ hiếm."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có dùng câu phức nhưng vẫn trượt 3 lỗi ngữ pháp nhỏ: thiếu số nhiều ('different kind of'), lệch thì trong đoạn kể quá khứ ('my dad wants', 'electricity can make').",
+      "band8": "Bài 8 làm chủ chuỗi cấu trúc phức đa dạng và sạch lỗi: câu chẻ đối lập có chêm ý, quá khứ hoàn thành đặt nền ('had finally given up', 'he'd borrowed'), cụm phân từ ('clutching a shoebox…') và đảo ngữ nhượng bộ ('Crude as it looked')."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Ở bài 7, giọng kể đều và các từ nối lặp dễ làm nhịp nói đơn điệu; người học dễ bỏ sót âm cuối /t/ ở 'stopped' hoặc nhấn sai 'curious' và 'electricity'.",
+      "band8": "Bài 8 tạo nhiều cặp nhấn tương phản rõ ('ISN'T just… it's that…', 'overthink… whereas Minh just dives in') cùng các khoảng dừng có chủ ý trước dấu gạch ngang cuối để thể hiện thái độ chiêm nghiệm."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "set someone apart (from)",
+      "vi": "làm ai đó nổi bật / khác biệt so với những người khác",
+      "viDu": "What really sets my nephew apart from other kids his age is how patiently he tests his own ideas."
+    },
+    {
+      "en": "take something apart",
+      "vi": "tháo rời một món đồ (để xem cấu tạo bên trong)",
+      "viDu": "Whenever a toy stops working, he asks if he can take it apart to see what broke inside."
+    },
+    {
+      "en": "let an answer slide",
+      "vi": "bỏ qua / chấp nhận đại một câu trả lời mà không hỏi thêm",
+      "viDu": "Even when adults try to brush him off, he rarely lets a vague answer slide."
+    },
+    {
+      "en": "quiz someone on something",
+      "vi": "hỏi dồn / hỏi liên tục ai về điều gì",
+      "viDu": "He spent twenty minutes quizzing me on how Wi-Fi signals travel through concrete walls."
+    },
+    {
+      "en": "dive in and figure it out",
+      "vi": "bắt tay vào làm ngay rồi tự tìm hiểu dần",
+      "viDu": "Children tend to dive in and figure things out through trial and error rather than reading instructions."
+    },
+    {
+      "en": "come away feeling (+ adj)",
+      "vi": "rời đi với cảm giác gì sau một cuộc gặp / trải nghiệm",
+      "viDu": "Every time I babysit her for an afternoon, I come away feeling surprisingly energised."
+    },
+    {
+      "en": "carry zero social cost",
+      "vi": "không phải trả giá về mặt thể diện / không ngại bị đánh giá",
+      "viDu": "At the age of six, admitting you have no idea how something works carries zero social cost."
+    },
+    {
+      "en": "tip the balance too far",
+      "vi": "làm mất cân bằng, nghiêng quá đà về một phía",
+      "viDu": "Filling a child's entire weekend with extra classes can tip the balance too far away from free play."
+    },
+    {
+      "en": "booked solid",
+      "vi": "kín lịch hoàn toàn, không còn chỗ trống",
+      "viDu": "Many primary-school pupils in big cities have schedules that are booked solid from Monday to Sunday."
+    },
+    {
+      "en": "make room for something",
+      "vi": "dành chỗ / dành thời gian cho điều gì",
+      "viDu": "As adults, we don't lose our curiosity overnight — we simply stop making room for it."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "He always makes a lot of questions about everything.",
+      "dung": "He always asks a lot of questions about everything.",
+      "viSao": "Dịch từng chữ từ 'đặt câu hỏi' trong tiếng Việt. Tiếng Anh dùng collocation 'ask a question', không dùng 'make a question'."
+    },
+    {
+      "sai": "Spending time with him gives me a big impression.",
+      "dung": "Spending time with him leaves a lasting impression on me.",
+      "viSao": "Cụm chuẩn là 'leave / make an impression on someone', không dùng 'give an impression' với nghĩa gây ấn tượng sâu sắc cho mình."
+    },
+    {
+      "sai": "He collects different kind of box to make toy.",
+      "dung": "He collects different kinds of boxes to make toys.",
+      "viSao": "Người Việt hay bỏ danh từ số nhiều sau 'different' và danh từ đếm được nói chung; cần thêm -s/-es và đọc rõ âm cuối /z/ /ɪz/."
+    },
+    {
+      "sai": "Last Tet, our fan stopped working, so my dad wants to throw it away.",
+      "dung": "Last Tet, our fan stopped working, so my dad wanted to throw it away.",
+      "viSao": "Khi kể câu chuyện quá khứ dài ở Part 2, thí sinh Việt rất dễ bị trượt về thì hiện tại đơn ở giữa đoạn vì tiếng Việt không chia động từ theo thì."
+    },
+    {
+      "sai": "Đọc đuôi 'curious' thành 'ớt'/'út' (/ˈkjʊəriɒs/) hoặc nhấn 'discipline' thành /dɪˈsɪplɪn/.",
+      "dung": "'curious' /ˈkjʊəriəs/ (âm 1, nguyên âm ngắn /ə/ ở cuối) và 'discipline' /ˈdɪsəplɪn/ (nhấn âm 1, âm 'c' câm).",
+      "viSao": "Ảnh hưởng cách đọc mặt chữ và nhầm quy luật trọng âm với từ gốc Pháp; đọc đúng trọng âm giúp giám khảo nghe tự nhiên hơn hẳn."
+    }
+  ]
+}

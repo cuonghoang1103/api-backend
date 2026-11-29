@@ -1,0 +1,145 @@
+{
+  "id": "viet2-142",
+  "task": 2,
+  "dang": "positive-negative",
+  "chuDe": "news-media",
+  "ten": "Getting news mainly from short videos",
+  "de": "An increasing proportion of the population now relies primarily on short video clips on social media platforms, rather than newspapers or full-length broadcasts, to keep up with current events.\n\nIs this a positive or a negative development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một tỷ lệ ngày càng lớn dân số hiện nay chủ yếu dựa vào các đoạn video ngắn trên nền tảng mạng xã hội, thay vì báo giấy hay các bản tin truyền hình đầy đủ, để cập nhật thời sự.\n\nĐây là một xu hướng tích cực hay tiêu cực?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ liên quan từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại xu hướng chuyển từ báo chí, bản tin truyền thống sang video ngắn trên mạng xã hội; nêu rõ lập trường phân định vai trò: video ngắn hữu ích như một điểm khởi đầu nhanh gọn, nhưng lấy nó làm nguồn tin CHÍNH lại là xu hướng tiêu cực vì hy sinh bối cảnh, kiểm chứng và chiều sâu."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Thừa nhận những ưu điểm thực tế của định dạng này: tính tức thời và dễ tiếp cận giúp người bận rộn nắm nhanh tin khẩn cấp (cảnh báo thời tiết khắc nghiệt, thay đổi giao thông hay chính sách mới) nhờ phụ đề, hình ảnh trực quan; đồng thời kéo nhóm khán giả trẻ vốn ít đọc báo dài quay lại quan tâm tới thời sự."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Phân tích hai lý do cốt lõi khiến việc coi video ngắn là nguồn tin chính mang lại hệ quả tiêu cực: (1) giới hạn thời lượng buộc phải cắt bỏ bối cảnh lịch sử và góc nhìn đối lập — ví dụ một trích đoạn phát biểu 30 giây của chính trị gia tách khỏi ngữ cảnh dễ gây hiểu sai nghiêm trọng; (2) thuật toán ưu tiên sự giật gân và cảm xúc hơn độ chính xác, làm lan rộng tin giả và củng cố buồng vang thông tin."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại ranh giới: video ngắn chỉ nên đóng vai trò cánh cửa dẫn vào tin tức, còn việc dựa chủ yếu vào nó làm suy yếu tư duy phản biện của công chúng nên nhìn chung là xu hướng tiêu cực."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "short-form video",
+      "vi": "video định dạng ngắn"
+    },
+    {
+      "en": "keep up with current events",
+      "vi": "cập nhật tin tức thời sự"
+    },
+    {
+      "en": "eyewitness footage",
+      "vi": "hình ảnh / thước phim do nhân chứng ghi lại"
+    },
+    {
+      "en": "civic awareness",
+      "vi": "nhận thức công dân về các vấn đề xã hội"
+    },
+    {
+      "en": "strip away context",
+      "vi": "tước bỏ bối cảnh"
+    },
+    {
+      "en": "competing perspectives",
+      "vi": "các góc nhìn đối lập / trái chiều"
+    },
+    {
+      "en": "algorithmic incentives",
+      "vi": "động cơ / cơ chế thúc đẩy của thuật toán"
+    },
+    {
+      "en": "outrage over accuracy",
+      "vi": "sự phẫn nộ (gây sốc) lấn át tính chính xác"
+    },
+    {
+      "en": "fact-checking",
+      "vi": "kiểm chứng thông tin"
+    },
+    {
+      "en": "echo chambers",
+      "vi": "buồng vang thông tin (chỉ tiếp xúc quan điểm giống mình)"
+    },
+    {
+      "en": "primary news diet",
+      "vi": "nguồn tin tức chủ đạo hằng ngày"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Nowadays, many people prefer watching short videos on social media instead of reading newspapers or watching full news programmes to stay informed. Although this habit is very convenient for busy audiences, I believe that getting news mainly from short clips is largely a negative development.\n\nOn the one hand, short news videos bring clear practical benefits. Firstly, they allow commuters and young workers to catch up the latest news in just a few minutes during their daily breaks. Because these clips combine spoken summaries with subtitles and visuals, viewers can quickly understand breaking events such as storms or public transport disruptions. In addition, this attractive format encourages teenagers who rarely read traditional newspapers to pay more attention to national and global affairs. For people who previously ignored the news completely, watching a brief clip is at least a useful first step toward staying informed.\n\nOn the other hand, relying on brief clips as a main source of information causes serious problems. Firstly, a video lasting under a minute suffers from lack of detailed explanation, so complex topics like economic policies or international conflicts are often oversimplified. Moreover, on social media platforms, fake news are spreading quickly because anyone can upload dramatic videos without checking the facts. Over time, constantly watching fast clips can also reduce people's ability to concentrate in reading long articles and make people become lazy to think critically about what they hear. As a result, many viewers form strong opinions based on incomplete stories rather than verified journalism.\n\nIn conclusion, while short videos are a quick and accessible way to notice major events, they fail to provide depth and reliability. Therefore, I think the shift towards short-form video as a primary news source is mostly a negative trend.",
+      "nhanXet": [
+        "**TR** Xác định rõ lập trường ngay mở bài và giữ nhất quán đến kết bài (\"largely a negative development\"), bám đúng từ khoá \"mainly\" của đề bài. Tuy vậy, thân 2 gom ba ý hơi dàn trải (thiếu chi tiết, tin giả, giảm khả năng tập trung) khiến mỗi ý mới dừng ở mức giải thích ngắn chứ chưa đào sâu cơ chế nền tảng (ví dụ thuật toán ưu tiên cảm xúc hay tình huống cụ thể về trích đoạn bị cắt ngữ cảnh).",
+        "**CC** Chia 4 đoạn cân đối, mạch lập luận rõ ràng giữa lợi và hại. Điểm hạn chế ở band 7 là hệ thống từ nối còn công thức và lặp lại (\"On the one hand\", \"Firstly\", \"In addition\", \"On the other hand\", \"Firstly\", \"Moreover\", \"In conclusion\").",
+        "**LR** Từ vựng đúng chủ đề và tương đối rõ ràng (\"breaking events\", \"oversimplified\", \"think critically\"), nhưng có 2 cụm thiếu tự nhiên: \"catch up the latest news\" (thiếu giới từ \"on\" → \"catch up on / keep up with the latest news\"); \"make people become lazy to think critically\" (diễn đạt kiểu dịch từ tiếng Việt → nên viết \"erode people's willingness to think critically\" hoặc \"discourage critical thinking\").",
+        "**GRA** Sử dụng được câu phức có mệnh đề nhượng bộ (\"Although…\", \"while…\"), mệnh đề quan hệ (\"who rarely read…\") và phân từ rút gọn (\"lasting under a minute\"). Tuy nhiên vẫn còn 3 lỗi ngữ pháp nhỏ: (1) \"suffers from lack of detailed explanation\" thiếu mạo từ → \"from a lack of detailed explanation\"; (2) \"fake news are spreading quickly\" sai hoà hợp chủ – vị vì \"news\" không đếm được → \"fake news spreads quickly / is spreading quickly\"; (3) \"concentrate in reading long articles\" sai giới từ → \"concentrate on reading long articles\".",
+        "**Muốn lên band 8.0** Sửa ba lỗi ngữ pháp và hai lỗi collocation trên; tập trung phát triển sâu hai trụ cột mạnh nhất ở thân 2 (bóp méo ngữ cảnh và cơ chế thuật toán) kèm ví dụ cụ thể thay vì liệt kê ba ý ngắn."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "For a growing share of the public, keeping up with current events no longer means reading a morning newspaper or watching an evening bulletin, but scrolling through sixty-second clips on social media. While short-form video lowers barriers to awareness, relying on it as a primary news diet is, on balance, a negative development because the format inherently sacrifices context, verification and depth.\n\nUsed as an entry point, brief video reports do serve a useful purpose. By pairing captions and graphics with eyewitness footage, a short clip enables commuters or people with limited reading time to grasp urgent developments, such as severe weather alerts or major transport closures, almost instantaneously. The format has also widened civic awareness among younger audiences who rarely engage with traditional journalism, occasionally prompting curious viewers to search for fuller coverage afterwards.\n\nThe difficulty arises when such clips replace more thorough reporting altogether. Complex issues like healthcare funding, inflation or regional diplomacy rarely fit into sixty seconds without stripping away historical background and competing perspectives. A half-minute excerpt of a politician's remark, lifted cleanly from the debate surrounding it, can mislead millions far more effectively than a lengthy article ever could. Compounding this distortion are the algorithmic incentives of social platforms. Because feeds promote whatever holds attention longest, creators are rewarded for outrage over accuracy, leaving viewers exposed to unverified claims and trapped in echo chambers that repeat their existing views.\n\nIn conclusion, short news videos have genuine value as a rapid alert system that draws busy audiences toward public affairs. Yet because depending on them primarily erodes nuanced understanding and elevates sensationalism over careful fact-checking, this shift represents a predominantly negative development.",
+      "nhanXet": [
+        "**TR** Đánh trúng bản chất từ khoá \"primarily\" của đề bằng sự phân định sắc bén giữa \"used as an entry point\" (điểm khởi đầu hữu ích) và \"relying on it as a primary news diet\" (nguồn tin chính — tiêu cực). Các luận điểm được phát triển sâu theo mạch nhân quả kèm ví dụ đời thực thuyết phục (cảnh báo thời tiết/đóng cửa giao thông; trích đoạn 30 giây phát biểu chính trị gia bị tách khỏi cuộc tranh luận).",
+        "**CC** Mạch văn chuyển động cực kỳ tự nhiên: thừa nhận giá trị ở mức bổ trợ → đặt ranh giới rõ ở câu chủ đề thân 2 (\"The difficulty arises when such clips replace more thorough reporting altogether.\") → đi từ giới hạn của chính định dạng video sang cơ chế thuật toán (\"Compounding this distortion are…\"). Liên kết hoàn toàn nhờ mạch ý và tham chiếu (\"The format\", \"such clips\", \"this distortion\", \"this shift\") mà không cần dùng \"Firstly / Moreover / In addition\".",
+        "**LR** Vốn từ học thuật chính xác, giàu sức biểu đạt mà vẫn tự nhiên: \"primary news diet\", \"lowers barriers to awareness\", \"eyewitness footage\", \"grasp urgent developments\", \"stripping away historical background and competing perspectives\", \"lifted cleanly from the debate surrounding it\", \"algorithmic incentives\", \"outrage over accuracy\", \"echo chambers\", \"elevates sensationalism over careful fact-checking\". Không có lỗi collocation.",
+        "**GRA** Cấu trúc ngữ pháp linh hoạt và hoàn toàn sạch lỗi: tương phản song song ngay mở bài (\"no longer means reading…, but scrolling…\"), đảo ngữ phân từ tự nhiên (\"Compounding this distortion are the algorithmic incentives…\"), mệnh đề quan hệ không xác định/rút gọn (\"lifted cleanly from the debate surrounding it\"), phân từ chỉ hệ quả (\"leaving viewers exposed to… and trapped in…\") và mệnh đề danh từ (\"whatever holds attention longest\")."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đúng lập trường tiêu cực nhưng thân 2 dàn trải ba ý ngắn (thiếu chi tiết, tin giả, giảm tập trung) và thiếu ví dụ cụ thể minh hoạ cơ chế bóp méo thông tin.",
+      "band8": "Phân biệt rõ vai trò \"entry point\" với \"primary news diet\", tập trung đào sâu hai vấn đề cốt lõi là cắt xén ngữ cảnh (ví dụ trích đoạn 30 giây của chính trị gia) và cơ chế thuật toán ưu tiên sự phẫn nộ hơn kiểm chứng."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc vào chuỗi từ nối quen thuộc ở đầu câu (\"On the one hand\", \"Firstly\", \"In addition\", \"On the other hand\", \"Moreover\").",
+      "band8": "Liên kết liền mạch bằng câu chuyển bản lề và đảo ngữ nối ý (\"Used as an entry point\", \"The difficulty arises when…\", \"Compounding this distortion are…\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng rõ ý nhưng còn cụm dịch theo thói quen tiếng Việt và thiếu giới từ cố định (\"catch up the latest news\", \"make people become lazy to think critically\").",
+      "band8": "Dùng từ cô đọng, chính xác và tự nhiên ở mức cao (\"eyewitness footage\", \"stripping away historical background\", \"algorithmic incentives\", \"outrage over accuracy\", \"echo chambers\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp tiêu biểu gồm thiếu mạo từ (\"from lack of\"), hoà hợp chủ – vị với danh từ không đếm được (\"fake news are spreading\") và sai giới từ (\"concentrate in\").",
+      "band8": "Không có lỗi ngữ pháp; kết hợp tinh tế đảo ngữ phân từ (\"Compounding this distortion are…\"), cụm phân từ rút gọn (\"lifted cleanly…\", \"leaving viewers exposed…\") và mệnh đề danh từ (\"whatever holds attention longest\")."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "fake news are spreading quickly on social media",
+      "dung": "fake news spreads quickly / is spreading quickly on social media",
+      "viSao": "\"News\" tuy có đuôi \"-s\" nhưng là danh từ KHÔNG đếm được, luôn đi với động từ chia ở số ít."
+    },
+    {
+      "sai": "catch up the latest news",
+      "dung": "catch up on / keep up with the latest news",
+      "viSao": "Với tin tức, sự việc: \"catch up on the news\" (cập nhật bù) hoặc \"keep up with the news\" (theo kịp); \"catch up with\" chủ yếu dùng cho người (đuổi kịp ai). Không bỏ giới từ."
+    },
+    {
+      "sai": "concentrate in reading long articles",
+      "dung": "concentrate on reading long articles",
+      "viSao": "Động từ \"concentrate\" (và \"focus\") luôn đi với giới từ \"on\", không dùng \"in\"."
+    },
+    {
+      "sai": "suffer from lack of detailed explanation",
+      "dung": "suffer from a lack of detailed explanation",
+      "viSao": "Khi \"lack\" đóng vai trò danh từ sau giới từ (\"from\", \"because of\", \"due to\"), cần dùng mạo từ \"a\" (\"a lack of…\")."
+    },
+    {
+      "sai": "make people become lazy to think critically",
+      "dung": "discourage people from thinking critically / erode critical thinking",
+      "viSao": "\"Lazy to + V\" là cách dịch từng từ từ tiếng Việt (\"lười suy nghĩ\") không tự nhiên trong văn học thuật tiếng Anh; nên dùng \"discourage sb from V-ing\" hoặc \"reluctant to + V\"."
+    }
+  ]
+}

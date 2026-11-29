@@ -1,0 +1,219 @@
+{
+  "id": "noi-125",
+  "nhom": "truyen-thong",
+  "ten": "An advertisement that left a lasting impression on you",
+  "tenVi": "Một quảng cáo để lại ấn tượng sâu sắc với bạn",
+  "moTa": "Part 1: advertisements · media habits · Part 2: an advertisement that left a lasting impression on you · Part 3: advertising psychology, consumer behaviour and ethics",
+  "part1": [
+    {
+      "chuDe": "Advertisements",
+      "cau": [
+        "Do you usually pay attention to advertisements you see online?",
+        "Have you ever bought something mainly because of an advertisement?",
+        "What kind of advertisements do you find most annoying?"
+      ]
+    },
+    {
+      "chuDe": "Media and daily habits",
+      "cau": [
+        "Where do you mostly come across advertisements in your daily routine?",
+        "Do you prefer watching short videos or reading articles when you want to learn about a new product?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe an advertisement that left a lasting impression on you.\n\nYou should say:\n• what product or service it was advertising\n• where and when you first saw it\n• what happened in the advertisement\n\nand explain why it has stayed in your memory.",
+    "goiY": [
+      "Chọn MỘT quảng cáo cụ thể có câu chuyện hoặc chi tiết hình ảnh rõ (quảng cáo Tết, ứng dụng, đồ gia dụng, vali du lịch...) thay vì nói chung chung về thương hiệu. Ghi nhanh 4 từ khoá trong 1 phút chuẩn bị: PRODUCT · WHERE/WHEN · STORY · WHY.",
+      "Ý 1–2 lồng tự nhiên thành phần mở: nêu tên loại sản phẩm trước rồi đặt bối cảnh thật (đang làm việc muộn, chuẩn bị về quê Tết, lướt YouTube...) để người nghe thấy khoảnh khắc đó sống động.",
+      "Ý 3 kể bằng thì quá khứ đơn kết hợp hiện tại miêu tả cảnh quay nếu cần, nhưng giữ nhất quán — tốt nhất dùng quá khứ đơn xuyên suốt lúc kể lại những gì diễn ra trên màn hình, chen quá khứ hoàn thành cho chi tiết xảy ra trước.",
+      "Ý cuối (why it has stayed in your memory) nói dài nhất: đối chiếu nó với đa số quảng cáo ồn ào khác, chỉ ra cơ chế khiến nó chạm cảm xúc mà không gây phản cảm, rồi kết bằng tác động lâu dài lên hành vi mua sắm của bạn.",
+      "Dùng 1–2 cụm tự nhiên đúng chủ đề như \"hit the skip button\", \"struck a chord\", \"hard sell\", \"came straight to mind\" — tránh nhồi thành ngữ học thuộc."
+    ],
+    "cauChot": [
+      "Do you think that kind of quiet storytelling works for most products?",
+      "Have you shared that advertisement with anyone else?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Advertising and consumer behaviour",
+      "cau": [
+        "How has advertising changed compared to twenty or thirty years ago?",
+        "Why do so many advertisements rely on emotion rather than simply listing a product's features?",
+        "To what extent does targeted online advertising actually influence what people decide to buy?"
+      ]
+    },
+    {
+      "chuDe": "Ethics and the future of advertising",
+      "cau": [
+        "What would happen if governments banned all advertisements aimed at children?",
+        "Do you think people will become more resistant to advertising in the future, or easier to persuade?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe an advertisement that left a lasting impression on you.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about an advertisement for a Vietnamese luggage brand that I saw about two years ago. Actually, it promoted a line of durable suitcases, though you wouldn't know that until the end.\n\nI first came across it on YouTube, late one evening in January, just two weeks before Tet. I was living in small rented room in Ho Chi Minh City back then, finishing some coding work, and I put on a playlist to relax. Normally I skip ads immediately, and then this two-minute clip popped up without loud music or any discount banner, so I kept watching.\n\nIn the video, there was almost no talking. It followed a young worker over five year — sorry, five years — of travelling back to his hometown. At first, he had a cheap battered suitcase held together with a strap. And then each year showed a small change: one year he brought a jacket for his dad, another year he couldn't get a train ticket so he just mailed a cardboard box. Actually, in the final scene he walked out of the station with a sturdy new suitcase, and his parents were waiting outside in the rain. Only in the last five seconds did the brand logo appear with a short line about carrying what matters.\n\nThe reason it made a strong memory in my mind is that it didn't feel like a very pushy marketing way of selling things. I mean, most online ads shout at you to buy something right now, whereas this one felt honest and relatable for anyone living far from home. Even though I didn't buy a suitcase that night, months later when I needed one for a work trip, that brand was the first name I searched for.",
+      "phanTich": [
+        "**FC**: Trả lời đầy đủ 4 ý của thẻ theo đúng mạch thời gian và dài đúng chuẩn 2 phút (~285 từ). Tuy nhiên còn lặp từ nối văn nói quen miệng (\"Actually\" hai lần, \"and then\" hai lần) và có hai chỗ hơi ngập ngừng / tự sửa nhỏ (\"five year — sorry, five years\", \"I mean, ...\").",
+        "**LR**: Từ vựng đủ linh hoạt cho chủ đề quảng cáo (\"durable suitcases\", \"came across\", \"battered suitcase\", \"cardboard box\", \"relatable\"), nhưng vẫn có hai cụm dịch từ tiếng Việt chưa chuẩn collocation: \"made a strong memory in my mind\" (nên đổi thành \"stayed with me\" hoặc \"left a lasting impression on me\") và \"a very pushy marketing way of selling things\" (dài dòng, nên gọn thành \"a hard sell\" hoặc \"pushy sales pitch\").",
+        "**GRA**: Dùng được câu quá khứ, mệnh đề quan hệ và đảo ngữ đơn giản (\"Only in the last five seconds did...\"), nhưng mắc hai lỗi ngữ pháp điển hình của người Việt: thiếu mạo từ \"a\" trong \"living in small rented room\" (đúng: \"in a small rented room\") và quên số nhiều ở lần nói đầu \"over five year\" trước khi kịp tự sửa.",
+        "**P**: Chú ý âm cuối /s/ và /z/ ở danh từ số nhiều như \"suitcases\" /ˈsuːtkeɪsɪz/, \"weeks\" /wiːks/, \"years\" /jɪəz/; trọng âm \"advertisement\" /ədˈvɜːtɪsmənt/ (Anh–Anh nhấn âm hai, không đọc /æd.vərˈtaɪz.mənt/ sai nhịp); nối âm tự nhiên \"came‿across‿it\", \"kept‿watching\"; hạ giọng cuối câu để đỡ cảm giác liệt kê khi lặp \"and then\".",
+        "**Muốn lên band 8.0**: Bỏ \"Actually\" và \"and then\" thừa bằng cách đổi cấu trúc câu (dùng mệnh đề phân từ, \"whereas\", câu chẻ), thay hai cụm dịch word-by-word bằng collocation chuẩn và rà kỹ mạo từ \"a/an\" trước danh từ đếm được số ít."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe an advertisement that left a lasting impression on you.",
+      "band": "Band 8.0",
+      "s": "The advertisement that immediately comes to mind is a short video for a home-grown Vietnamese luggage brand, specifically a range of mid-priced travel suitcases.\n\nI first stumbled across it on YouTube about two years ago, late on a weeknight in January when Tet was just around the corner. I'd been working overtime in my tiny rented flat in Ho Chi Minh City and put a music playlist on in the background. Usually my thumb hovers over the skip button before an ad even finishes loading, yet this one opened in complete silence with the sound of rain against a train window, which caught me off guard.\n\nWhat happened on screen was remarkably restrained. There was virtually no dialogue — just five brief snapshots following the same young worker's journeys home across five consecutive years. At first he's dragging a battered plastic suitcase held shut with a bungee cord; the next year he's squeezing gifts into a slightly bigger bag; then comes a quiet winter when he can't afford the fare and only mails a parcel back. By the final frame, he's wheeling a sleek, sturdy case out of the station towards his parents. Only in the last few seconds did a clean brand logo fade in with a single line about carrying what matters.\n\nIt's stayed with me because it refused to go for the hard sell. Had it opened with flashing discounts or a cheerful jingle, I'd have tuned out in three seconds flat. Instead, it respected the viewer's intelligence and struck a chord with anyone who's moved away from home to study or work. I didn't rush out to buy a suitcase that night, of course, but six months later, when mine broke before a work trip, that brand was the very first name I looked up.",
+      "phanTich": [
+        "**FC**: Triển khai mượt trọn 4 ý thẻ theo trình tự tự nhiên, không đánh số hay lặp từ nối cơ học. Chuyển mạch bằng khung cảnh và quan hệ nhân quả (\"Usually my thumb hovers... yet...\", \"What happened on screen was...\", \"It's stayed with me because...\"). Độ dài vừa vặn (~295 từ), nhịp kể giàu hình ảnh và khép lại bằng hệ quả thực tế rất thuyết phục.",
+        "**LR**: Dùng từ chính xác, tự nhiên và giàu sắc thái: \"home-grown\", \"stumbled across\", \"caught me off guard\", \"remarkably restrained\", \"five consecutive years\", \"battered plastic suitcase\", \"go for the hard sell\", \"tuned out\", \"struck a chord\". Thành ngữ \"struck a chord\" dùng đúng một lần, hoà vào mạch nói chứ không phô trương.",
+        "**GRA**: Đa dạng cấu trúc phức mà vẫn giữ văn phong nói: quá khứ hoàn thành tiếp diễn (\"I'd been working overtime\"), mệnh đề quan hệ nối tiếp (\"which caught me off guard\"), hiện tại lịch sử khi dựng lại cảnh quay (\"he's dragging... he's squeezing... he's wheeling\"), đảo ngữ trạng từ (\"Only in the last few seconds did...\") và đảo ngữ điều kiện loại 3 (\"Had it opened with flashing discounts..., I'd have tuned out...\").",
+        "**P**: Trọng âm chuẩn Anh–Anh: \"advertisement\" /ədˈvɜːtɪsmənt/ (âm hai), \"consecutive\" /kənˈsekjətɪv/ (âm hai), \"restrained\" /rɪˈstreɪnd/ (âm cuối /nd/), \"intelligence\" /ɪnˈtelɪdʒəns/ (âm hai); nối âm \"stumbled‿across‿it\", \"caught‿me‿off‿guard\", \"looked‿up\"; nhấn tương phản rõ ở \"didn't RUSH out to buy... but SIX months later...\" và hạ giọng dứt khoát ở cụm kết \"the very first name I looked up\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "What kind of advertisements do you find most annoying?",
+      "band": "Band 8.0",
+      "s": "Definitely the unskippable video ads that blast out at twice the volume of whatever you were watching. I don't mind a quiet banner on the side of a webpage, because you can just ignore it, but an auto-playing clip that freezes my browser or interrupts a tutorial mid-sentence drives me up the wall. Ironically, the louder they are, the less likely I am to ever buy from that company.",
+      "phanTich": [
+        "**FC**: Vào thẳng câu trả lời ngay cụm đầu (\"Definitely...\"), đối chiếu giữa dạng quảng cáo chấp nhận được và dạng gây khó chịu, rồi khép bằng một nhận xét mỉa mai ngắn gọn (~68 từ, khoảng 25 giây nói tự nhiên).",
+        "**LR**: Cụm tự nhiên đúng ngữ cảnh số hoá: \"unskippable video ads\", \"blast out at twice the volume\", \"auto-playing clip\", \"mid-sentence\", \"drives me up the wall\" (1 thành ngữ văn nói vừa mức).",
+        "**GRA**: Mệnh đề quan hệ xác định nối tiếp (\"that blast out... of whatever you were watching\"), mệnh đề nhượng bộ/nhân quả tự nhiên, và so sánh kép cuối câu (\"the louder they are, the less likely I am to...\").",
+        "**P**: Trọng âm \"definitely\" /ˈdefɪnətli/ (âm đầu, không nuốt thành 2 âm tiết), \"tutorial\" /tjuːˈtɔːriəl/ (âm hai), \"ironically\" /aɪˈrɒnɪkli/ (âm hai); nhấn tương phản \"the LOUDer they are, / the LESS likely I am...\" với ngữ điệu hạ cuối câu."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do so many advertisements rely on emotion rather than simply listing a product's features?",
+      "band": "Band 8.0",
+      "s": "I think the main reason is that most everyday products are fairly similar once you look past the packaging. If two brands of coffee or two mid-range phones offer almost the exact same specifications, listing numbers on a screen isn't going to make anyone remember you. Emotion is what creates a shortcut in people's heads. When an ad ties a brand to a feeling — comfort, nostalgia, or the sense of belonging — consumers don't have to compare twenty technical details; they just go with the name that feels familiar. To be fair, feature-heavy ads still work for big, analytical purchases like laptops or appliances, where buyers actively research specs. For routine shopping, though, people rarely decide with a spreadsheet; they buy first on feeling and justify it with logic afterwards.",
+      "phanTich": [
+        "**FC**: Mở bằng lý do cốt lõi (sản phẩm đại trà ngày càng giống nhau) → giải thích cơ chế tâm lý (cảm xúc tạo lối tắt trong trí nhớ) → nhượng bộ rõ ràng cho nhóm sản phẩm cần thông số (\"To be fair, feature-heavy ads still work for...\") → đúc kết sắc gọn ở câu cuối (~134 từ).",
+        "**LR**: Diễn đạt linh hoạt và giàu hình ảnh: \"look past the packaging\", \"specifications\", \"creates a shortcut in people's heads\", \"ties a brand to a feeling\", \"feature-heavy ads\", \"decide with a spreadsheet\", \"justify it with logic afterwards\".",
+        "**GRA**: Mệnh đề thời gian điều kiện (\"once you look past...\"), câu chẻ nhấn mạnh (\"Emotion is what creates...\"), chêm liệt kê giữa hai dấu gạch ngang (\"— comfort, nostalgia, or the sense of belonging —\"), mệnh đề quan hệ với \"where\" (\"where buyers actively research specs\"), và cấu trúc song song ở câu kết.",
+        "**P**: Trọng âm \"specifications\" /ˌspesɪfɪˈkeɪʃnz/ (âm bốn), \"nostalgia\" /nɒˈstældʒə/ (âm hai), \"analytical\" /ˌænəˈlɪtɪkl/ (âm ba), \"appliances\" /əˈplaɪənsɪz/ (âm hai); ngắt hơi nhẹ ở cụm chêm \"comfort, / nostalgia, / or the sense of belonging\" và nhấn cặp đối \"on FEELing... with LOgic\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent does targeted online advertising actually influence what people decide to buy?",
+      "band": "Band 8.0",
+      "s": "Probably more than most of us like to admit, though I'd say it's better at nudging existing desires than creating brand-new ones out of thin air. If an algorithm keeps showing me ads for mechanical keyboards, it's usually because I've already been searching for one, and seeing the same model follow me across three apps does wear down my resistance over time. Where it really has power is with impulse purchases — small, affordable things you didn't realise you wanted until a clever video catches you late at night. That said, targeted ads can easily backfire. When they feel too intrusive, or keep promoting an item you already bought last week, people just get irritated and install an ad blocker. So their influence is real, but it's far from absolute.",
+      "phanTich": [
+        "**FC**: Trả lời trực diện câu hỏi mức độ \"To what extent...?\" ngay câu đầu bằng đánh giá cân bằng (ảnh hưởng nhiều nhưng theo cơ chế thúc đẩy nhu cầu sẵn có), chia hai tình huống (nhu cầu sẵn có vs. mua bốc đồng), rồi phản biện bằng trường hợp phản tác dụng (\"That said, targeted ads can easily backfire\") và kết gói gọn mức độ (~135 từ).",
+        "**LR**: Chính xác với ngữ cảnh công nghệ–tiếp thị: \"nudging existing desires\", \"out of thin air\", \"wear down my resistance\", \"impulse purchases\", \"backfire\", \"intrusive\", \"ad blocker\", \"far from absolute\".",
+        "**GRA**: So sánh kèm rào đón tự nhiên (\"Probably more than most of us like to admit\"), nhấn mạnh bằng trợ động từ (\"does wear down\"), câu chẻ với \"Where\" (\"Where it really has power is with...\"), hiện tại hoàn thành tiếp diễn (\"I've already been searching\"), và mệnh đề thời gian phức hợp.",
+        "**P**: Trọng âm \"algorithm\" /ˈælɡərɪðəm/ (âm đầu), \"resistance\" /rɪˈzɪstəns/ (âm hai), \"impulse\" /ˈɪmpʌls/ (âm đầu), \"intrusive\" /ɪnˈtruːsɪv/ (âm hai), \"absolute\" /ˈæbsəluːt/ (âm đầu); nhấn trợ động từ \"DOES wear down\" và nối âm \"out‿of‿thin‿air\", \"install‿an‿ad‿blocker\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Kể đủ 4 ý và mạch thời gian rõ, nhưng còn lặp từ nối quen miệng (\"Actually\", \"and then\" lặp nhiều lần) và có ngập ngừng tự sửa (\"five year — sorry, five years\", \"I mean, ...\").",
+      "band8": "Chuyển mạch hoàn toàn tự nhiên bằng ngữ cảnh và tương phản (\"Usually my thumb hovers... yet...\", \"Instead, it respected...\"), không ngập ngừng vì tìm từ và kết bài bằng hệ quả thực tế thuyết phục."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng được từ đúng chủ đề như \"durable suitcases\", \"battered suitcase\", nhưng mắc lỗi collocation do dịch từ tiếng Việt như \"made a strong memory in my mind\" và \"a very pushy marketing way of selling things\".",
+      "band8": "Từ vựng chuẩn xác, cô đọng và giàu sắc thái: \"home-grown\", \"remarkably restrained\", \"caught me off guard\", \"go for the hard sell\", \"tuned out\", \"struck a chord\" (dùng 1 thành ngữ rất tự nhiên)."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Chủ yếu dùng câu ghép và quá khứ đơn, còn mắc lỗi mạo từ \"living in small rented room\" và lỗi số nhiều \"five year\" (phải tự sửa) trước khi tiếp tục.",
+      "band8": "Kiểm soát mượt hàng loạt cấu trúc phức không lỗi: quá khứ hoàn thành tiếp diễn (\"I'd been working\"), hiện tại lịch sử dựng cảnh (\"he's dragging...\"), đảo ngữ trạng từ (\"Only in the last few seconds did...\") và đảo ngữ điều kiện loại 3 (\"Had it opened..., I'd have tuned out\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Dễ rơi vào nhịp kể đều đều do nối câu bằng \"and then\", dễ nuốt âm cuối /s/ /z/ trong \"years\", \"weeks\" và nhấn nhầm trọng âm từ dài như \"advertisement\".",
+      "band8": "Ngắt nhịp có chủ đích để tạo tương phản cảm xúc (\"didn't RUSH out... but SIX months later...\"), nối âm mượt (\"stumbled‿across‿it\") và xử lý gọn âm cuối cũng như trọng âm từ khó (\"consecutive\", \"restrained\")."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "leave a lasting impression on someone",
+      "vi": "để lại ấn tượng lâu dài cho ai",
+      "viDu": "A simple thirty-second commercial can leave a lasting impression on viewers if the story feels genuine."
+    },
+    {
+      "en": "stumble across something",
+      "vi": "tình cờ bắt gặp cái gì",
+      "viDu": "I stumbled across that advert while scrolling through a video feed late at night."
+    },
+    {
+      "en": "catch someone off guard",
+      "vi": "làm ai bất ngờ, không kịp trở tay",
+      "viDu": "The sudden silence at the start of the clip caught me off guard and stopped me from hitting skip."
+    },
+    {
+      "en": "go for the hard sell",
+      "vi": "bán hàng kiểu ép mua, quảng cáo dồn dập lộ liễu",
+      "viDu": "Brands that go for the hard sell often alienate younger audiences who prefer subtle storytelling."
+    },
+    {
+      "en": "strike a chord with someone",
+      "vi": "chạm đúng cảm xúc, tạo sự đồng cảm với ai",
+      "viDu": "The Tet campaign struck a chord with students and workers living far away from their families."
+    },
+    {
+      "en": "tune out",
+      "vi": "phớt lờ, không thèm nghe/chú ý nữa",
+      "viDu": "Once a presenter starts reading a long list of discounts, most viewers simply tune out."
+    },
+    {
+      "en": "impulse purchase",
+      "vi": "món đồ mua theo cảm hứng, mua bốc đồng",
+      "viDu": "Short, upbeat social media ads are particularly effective at triggering impulse purchases."
+    },
+    {
+      "en": "wear down someone's resistance",
+      "vi": "làm mòn sự kháng cự / khiến ai dần xiêu lòng",
+      "viDu": "Seeing the same jacket appear in your feed every morning can gradually wear down your resistance."
+    },
+    {
+      "en": "backfire",
+      "vi": "phản tác dụng, gây hiệu ứng ngược",
+      "viDu": "Overly aggressive pop-up ads tend to backfire because they make users associate the brand with irritation."
+    },
+    {
+      "en": "word-of-mouth recommendation",
+      "vi": "lời giới thiệu truyền miệng",
+      "viDu": "Even with massive marketing budgets, a word-of-mouth recommendation from a friend still carries more weight."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "This advertisement made a strong memory in my mind.",
+      "dung": "This advertisement left a lasting impression on me. / This advertisement has stayed with me.",
+      "viSao": "Dịch từng chữ từ \"tạo ký ức mạnh trong tâm trí\". Tiếng Anh dùng collocation \"leave a lasting impression\" hoặc \"stay with someone\"."
+    },
+    {
+      "sai": "I saw an advertise on YouTube yesterday.",
+      "dung": "I saw an advertisement / an advert / an ad on YouTube yesterday.",
+      "viSao": "\"Advertise\" là động từ (quảng cáo), không phải danh từ. Danh từ là \"advertisement\" (viết tắt \"ad\" hoặc \"advert\")."
+    },
+    {
+      "sai": "I was living in small rented room in Ho Chi Minh City.",
+      "dung": "I was living in a small rented room in Ho Chi Minh City.",
+      "viSao": "Người Việt hay quên mạo từ \"a/an\" trước cụm danh từ đếm được số ít (\"room\"), đặc biệt khi phía trước có nhiều tính từ."
+    },
+    {
+      "sai": "Đọc \"advertisement\" thành /æd.vəˈtaɪz.mənt/ (nhấn sai vào \"tise\") hoặc \"commercial\" nuốt âm cuối /l/.",
+      "dung": "Anh–Anh: /ədˈvɜːtɪsmənt/ (nhấn âm hai, đuôi -tise đọc ngắn /tɪs/); Anh–Mỹ: /ˌædvərˈtaɪzmənt/; \"commercial\" /kəˈmɜːʃl/ giữ rõ âm /l/ cuối.",
+      "viSao": "Nhiều người học ghép cách đọc động từ \"advertise\" (/ˈædvətaɪz/) vào danh từ \"advertisement\" theo lối nửa Anh nửa Mỹ nên sai trọng âm."
+    },
+    {
+      "sai": "Many companies use emotional to attract customers.",
+      "dung": "Many companies use emotion / emotional appeals to attract customers.",
+      "viSao": "Nhầm tính từ \"emotional\" thành danh từ. Sau động từ \"use\" cần danh từ \"emotion\" hoặc cụm danh từ \"emotional storytelling / emotional appeals\"."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "viet1-002",
+  "task": 1,
+  "dang": "line",
+  "chuDe": "media",
+  "ten": "Cinema ticket sales and streaming subscriptions, 2010–2025",
+  "de": "The line graph below shows the number of cinema tickets sold and the number of video streaming subscriptions in one country between 2010 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ đường dưới đây cho thấy số lượng vé xem phim bán ra và số lượt đăng ký dịch vụ xem phim trực tuyến tại một quốc gia trong giai đoạn 2010–2025.\n\nTóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "line",
+    "title": "Cinema tickets sold and video streaming subscriptions in one country, 2010–2025",
+    "unit": "millions",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["2010", "2013", "2016", "2019", "2022", "2025"],
+    "series": [
+      { "name": "Cinema tickets sold", "values": [120, 118, 110, 102, 64, 72] },
+      { "name": "Streaming subscriptions", "values": [8, 18, 42, 76, 114, 136] }
+    ]
+  },
+  "moTaSo": "Line graph with two lines showing the number of cinema tickets sold and the number of video streaming subscriptions (in millions) in one country at three-year intervals from 2010 to 2025. Cinema tickets sold: 120 million (2010), 118 million (2013), 110 million (2016), 102 million (2019), 64 million (2022), 72 million (2025). Streaming subscriptions: 8 million (2010), 18 million (2013), 42 million (2016), 76 million (2019), 114 million (2022), 136 million (2025). Main features: the two series moved in opposite directions; streaming subscriptions grew continuously and seventeen-fold overall (from 8 to 136 million), overtaking cinema ticket sales between 2019 and 2022 and ending 64 million higher (also surpassing cinema's 2010 peak of 120 million); cinema ticket sales declined gradually from 120 to 102 million by 2019, fell sharply to a low of 64 million in 2022, and recovered slightly to 72 million in 2025, still 40% below their 2010 level.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề bằng từ khác: biểu đồ đường theo dõi lượng vé rạp chiếu phim bán ra cùng với số lượt đăng ký xem trực tuyến tại một quốc gia giai đoạn 2010–2025."
+    },
+    {
+      "phan": "Overview",
+      "y": "Tóm tắt 2 đặc điểm nổi bật không ghi số liệu: (1) hai đường đi ngược chiều hoàn toàn — đăng ký xem trực tuyến tăng mạnh liên tục còn vé rạp giảm sâu dù có hồi nhẹ về cuối; (2) xem trực tuyến vượt vé rạp trong giai đoạn 2019–2022 và kết thúc vượt cả mức đỉnh ban đầu của rạp."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Trình bày điểm xuất phát so sánh (2010: 120 triệu vé rạp so với chỉ 8 triệu đăng ký trực tuyến) rồi đi trọn đường vé rạp: giảm dần tới 102 triệu (2019), lao dốc xuống đáy 64 triệu (2022), hồi nhẹ lên 72 triệu (2025) nhưng vẫn thấp hơn 40% so với năm 2010."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Đi trọn đường xem trực tuyến theo giai đoạn tăng tốc: tăng hơn gấp đôi lên 18 triệu (2013), tăng vọt qua 42 triệu (2016) và 76 triệu (2019), lên 114 triệu (2022) khi vượt mặt vé rạp, rồi tăng chậm lại đôi chút để đạt đỉnh 136 triệu năm 2025 (gấp 17 lần năm 2010 và cao hơn vé rạp 64 triệu)."
+    }
+  ],
+  "tuVung": [
+    { "en": "follow opposite trajectories", "vi": "đi theo hai quỹ đạo ngược chiều nhau" },
+    { "en": "a modest late recovery", "vi": "sự phục hồi nhẹ vào giai đoạn cuối" },
+    { "en": "exceed an initial peak", "vi": "vượt qua mức đỉnh ban đầu" },
+    { "en": "ease down gradually", "vi": "giảm nhẹ dần dần" },
+    { "en": "plunge to a low of", "vi": "lao dốc xuống mức đáy là" },
+    { "en": "rebound slightly to", "vi": "bật tăng nhẹ trở lại mức" },
+    { "en": "accelerate sharply", "vi": "tăng tốc mạnh mẽ" },
+    { "en": "brisk growth", "vi": "đà tăng trưởng nhanh/mạnh" },
+    { "en": "the pace of expansion moderated", "vi": "tốc độ tăng trưởng chậm lại đôi chút" },
+    { "en": "reach a peak of", "vi": "đạt mức đỉnh là" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The line graph compares the number of cinema tickets sold and video streaming subscriptions in one country from 2010 to 2025, measured in millions.\n\nOverall, cinema ticket sales experienced a downward trend during the period, while streaming subscriptions increased sharply. As a result, streaming overtook cinema and became much more popular by 2025.\n\nIn 2010, cinema tickets started at a very high level of 120 million. Between 2010 and 2019, the figure decreased slightly to 118 million in 2013, 110 million in 2016 and 102 million in 2019. However, there was a dramatic fall to a low point of 64 million in 2022. After that, ticket sales recovered slightly to 72 million in 2025, which was still much lower than the beginning.\n\nOn the other hand, streaming subscriptions began at only 8 million in 2010. In addition, the number rose steadily to 18 million in 2013 and 42 million in 2016, before jumping to 76 million in 2019. Between 2019 and 2022, streaming subscriptions continued to grow fast to 114 million, overtaking cinema tickets. Finally, it reached to a peak of 136 million in 2025.",
+      "nhanXet": [
+        "**TA**: Có overview đúng hướng và nhắc đủ số liệu chính, nhưng cách triển khai ở hai thân bài còn thiên về liệt kê cơ học từng mốc năm ('118 million in 2013, 110 million in 2016 and 102 million in 2019') thay vì gom giai đoạn và nêu quy mô thay đổi (giảm 40%, tăng gấp 17 lần, khoảng cách cuối kỳ 64 triệu). Overview cũng chưa nêu giai đoạn cắt nhau (2019–2022) và chi tiết mức đỉnh 2025 của streaming vượt cả điểm khởi đầu của rạp.",
+        "**CC**: Bố cục 4 đoạn rõ, nhưng từ nối còn máy móc và một chỗ dùng chưa chuẩn: 'In addition' không phù hợp để nối mốc thời gian tiếp theo trong cùng một xu hướng; 'After that' và 'Finally' làm đoạn văn có cảm giác kể tuần tự từng bước.",
+        "**LR**: Diễn đạt xu hướng rõ ràng ('downward trend', 'dramatic fall', 'overtaking'), nhưng còn cụm hơi khẩu ngữ hoặc thiếu chính xác: 'grow fast' (nên thay bằng 'rise rapidly' hoặc 'surge'), 'a very high level' (khá đơn giản), và 'lower than the beginning' so sánh lệch đối tượng (nên là 'lower than its initial level').",
+        "**GRA**: Câu đa phần rõ nghĩa nhưng mắc 3 lỗi ngữ pháp nhỏ điển hình: (1) 'reached to a peak of' — 'reach' là ngoại động từ, KHÔNG đi với 'to' (sửa: 'reached a peak of'); (2) 'Finally, it reached...' — đại từ 'it' không khớp chủ ngữ số nhiều 'streaming subscriptions' ở câu trước (sửa: 'they' hoặc 'the total'); (3) 'much lower than the beginning' — thiếu giới từ/danh từ tương ứng khi so sánh (sửa: 'much lower than at the beginning').",
+        "**Muốn lên band 8.0**: Gom các năm ổn định (2010–2019) thay vì liệt kê từng mốc, bổ sung so sánh quy mô (giảm 40%, gấp 17 lần, chênh 64 triệu), bỏ 'In addition' và sửa dứt điểm lỗi 'reach to' và hoà hợp đại từ."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The line graph tracks cinema ticket sales alongside the number of video streaming subscriptions in one country between 2010 and 2025.\n\nOverall, the two figures followed opposite trajectories: streaming subscriptions expanded rapidly throughout the period, whereas cinema sales declined substantially despite a modest late recovery. Having overtaken cinema tickets between 2019 and 2022, streaming finished well ahead, even exceeding cinema's initial peak.\n\nIn 2010, cinema tickets dominated the market at 120 million, compared with just 8 million streaming subscriptions. Over the following nine years, ticket sales eased down gradually to 102 million in 2019 before plunging to a low of 64 million in 2022. Although sales rebounded slightly to 72 million by 2025, this remained 40% below their 2010 level.\n\nBy contrast, streaming subscriptions grew continuously from their modest starting point. After more than doubling to 18 million by 2013, subscriptions accelerated sharply to 42 million in 2016 and 76 million in 2019. Growth remained brisk over the next three years, lifting the total to 114 million in 2022 and surpassing cinema sales. Although the pace of expansion moderated thereafter, subscriptions reached a peak of 136 million in 2025—seventeen times their 2010 figure and 64 million higher than cinema ticket sales.",
+      "nhanXet": [
+        "**TA**: Chọn lọc và tổng hợp số liệu rất tốt: overview gói gọn cả xu hướng đối nghịch, điểm cắt nhau (2019–2022), lẫn chi tiết đáng giá là streaming vượt cả đỉnh 2010 của vé rạp. Thân bài không liệt kê máy móc từng năm mà gom chặng 2010–2019 gọn gàng, đồng thời làm sắc nét quy mô thay đổi bằng các phép tính chuẩn xác (giảm 40%, tăng gấp 17 lần, khoảng cách 64 triệu năm 2025) và không hề suy đoán nguyên nhân ngoài biểu đồ.",
+        "**CC**: Bố cục 4 đoạn hợp lý, chuyển đoạn dứt khoát ('By contrast'), liên kết giữa các câu tự nhiên nhờ cụm mốc thời gian và tham chiếu ('Over the following nine years', 'this remained', 'from their modest starting point', 'thereafter') thay cho từ nối liệt kê.",
+        "**LR**: Vốn từ mô tả xu hướng phong phú và tự nhiên, mỗi giai đoạn dùng đúng sắc thái: 'followed opposite trajectories', 'eased down gradually', 'plunging to a low of', 'rebounded slightly', 'accelerated sharply', 'remained brisk', 'the pace of expansion moderated'.",
+        "**GRA**: Đa dạng cấu trúc phức ở mức band 8 mà vẫn gọn gàng: cụm phân từ hoàn thành ('Having overtaken...'), mệnh đề nhượng bộ ('Although sales rebounded...', 'Although the pace...'), cụm phân từ chỉ hệ quả ('lifting the total to 114 million ... and surpassing cinema sales'), cụm đồng vị bổ sung sau dấu gạch ngang ('—seventeen times their 2010 figure and 64 million higher...'). Thì quá khứ đơn nhất quán, không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Liệt kê tuần tự từng mốc năm ('118 million in 2013, 110 million in 2016 and 102 million in 2019') và thiếu các phép so sánh quy mô giúp nổi bật bức tranh lớn.",
+      "band8": "Gom chặng hợp lý ('Over the following nine years, ticket sales eased down gradually to 102 million') và bổ sung so sánh sắc nét ('40% below their 2010 level', 'seventeen times their 2010 figure', '64 million higher')."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng từ nối rời rạc và lệch chức năng ('In addition' trong mạch diễn tiến thời gian, 'After that', 'Finally').",
+      "band8": "Kết nối mượt bằng thời gian và tham chiếu ('Over the following nine years', 'over the next three years', 'thereafter') cùng cấu trúc phân từ nối hai mệnh đề liền mạch."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng xu hướng ở mức quen thuộc và có cụm hơi khẩu ngữ ('a very high level', 'grow fast', 'lower than the beginning').",
+      "band8": "Từ vựng đa dạng, đúng sắc thái từng giai đoạn ('eased down gradually', 'plunging to a low of', 'rebounded slightly', 'the pace of expansion moderated')."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc lỗi giới từ với động từ ('reached to a peak'), lệch số đại từ ('streaming subscriptions ... it reached') và so sánh thiếu tương xứng ('lower than the beginning').",
+      "band8": "Kiểm soát hoàn chỉnh cấu trúc phức ('Having overtaken...', 'lifting the total ... and surpassing...') và không mắc lỗi ngữ pháp hay giới từ."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Streaming subscriptions reached to a peak of 136 million in 2025.",
+      "dung": "Streaming subscriptions reached a peak of 136 million in 2025.",
+      "viSao": "'Reach' là ngoại động từ, đi thẳng với tân ngữ; người Việt hay dịch 'đạt tới' nên thêm nhầm giới từ 'to'."
+    },
+    {
+      "sai": "Cinema ticket sales dropped sharply in 2022 because of the COVID-19 pandemic.",
+      "dung": "Cinema ticket sales plunged to a low of 64 million in 2022.",
+      "viSao": "Task 1 chỉ báo cáo thông tin có trên biểu đồ; tuyệt đối không tự suy đoán hoặc đưa kiến thức bên ngoài như đại dịch vào bài viết."
+    },
+    {
+      "sai": "The number of cinema tickets was 120 millions in 2010.",
+      "dung": "The number of cinema tickets stood at 120 million in 2010.",
+      "viSao": "Khi đứng sau một con số cụ thể, 'million / thousand / hundred' giữ dạng số ít, không thêm '-s' (chỉ dùng 'millions of tickets' khi không có số đếm trước)."
+    },
+    {
+      "sai": "Cinema tickets decreased from 120 million to 72 million, which was much lower than the beginning.",
+      "dung": "Cinema ticket sales fell from 120 million to 72 million, remaining well below their initial level.",
+      "viSao": "Hai vế so sánh phải cùng loại (lượng vé so với mức lượng vé ban đầu, không so lượng vé trực tiếp với danh từ 'the beginning')."
+    },
+    {
+      "sai": "Streaming subscriptions increased from 8 million in 2010 to 136 million in 2025, and it surpassed cinema.",
+      "dung": "Streaming subscriptions rose from 8 million in 2010 to 136 million in 2025, surpassing cinema ticket sales.",
+      "viSao": "'Subscriptions' là danh từ số nhiều nên không thể thay bằng 'it'; có thể dùng 'they', 'the figure' hoặc rút gọn bằng cụm phân từ 'surpassing...'."
+    }
+  ]
+}

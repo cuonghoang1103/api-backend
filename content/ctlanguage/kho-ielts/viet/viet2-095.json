@@ -1,0 +1,111 @@
+{
+  "id": "viet2-095",
+  "task": 2,
+  "dang": "problem-solution",
+  "chuDe": "environment",
+  "ten": "Causes and measures for household food waste",
+  "de": "A large proportion of the food purchased by households is thrown away before it is eaten, contributing to both financial loss and environmental harm.\n\nWhat are the main causes of household food waste, and what measures could be taken to reduce it?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một tỷ lệ lớn thực phẩm do các hộ gia đình mua về bị vứt bỏ trước khi kịp ăn, gây ra cả tổn thất tài chính lẫn tác hại môi trường.\n\nNhững nguyên nhân chính gây ra lãng phí thực phẩm trong hộ gia đình là gì, và những biện pháp nào có thể được áp dụng để giảm thiểu tình trạng này?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo những ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại hiện tượng hộ gia đình vứt bỏ lượng lớn thực phẩm ăn được; nêu hướng lập luận xuyên suốt: nguyên nhân bắt nguồn từ thói quen mua sắm bị chi phối bởi khuyến mãi siêu thị, nhịp sống bận rộn và hiểu lầm nhãn hạn sử dụng; giải pháp cần phối hợp cải cách bán lẻ với thay đổi thói quen bếp núc và cơ chế phí rác địa phương."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích hai nhóm nguyên nhân chính có liên hệ chặt chẽ: (1) siêu thị khuyến khích mua dư bằng gói đóng sẵn cỡ lớn và ưu đãi \"mua hai tặng một\", cộng với lịch làm việc bận rộn khiến gia đình đặt đồ ăn ngoài để rau củ héo úa trong tủ lạnh; (2) nhầm lẫn giữa nhãn \"best before\" (chất lượng tối ưu) với \"use by\" (an toàn thực phẩm) khiến nhiều thực phẩm vẫn còn ăn tốt bị vứt bỏ."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Đề xuất các biện pháp cụ thể gắn đúng gốc rễ và đánh giá hiệu quả: (1) cơ quan quản lý và siêu thị chuẩn hoá nhãn hạn sử dụng, bán nông sản rời với định lượng nhỏ không đội giá, bỏ khuyến mãi mua nhiều trên hàng nhanh hỏng; (2) chính quyền địa phương áp dụng thu gom rác hữu cơ tách riêng và tính phí rác theo khối lượng, kết hợp thói quen lập danh sách mua sắm và cấp đông đồ dư. Xếp hạng: cải cách bán lẻ tạo kết quả nhanh nhất, còn thay đổi hành vi giữ kết quả bền vững."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Tóm gọn nguyên nhân cốt lõi và nhấn mạnh vai trò bổ trợ giữa quy định bán lẻ với thói quen tiêu dùng tại nhà."
+    }
+  ],
+  "tuVung": [
+    { "en": "perishable produce", "vi": "nông sản / thực phẩm tươi sống dễ hỏng" },
+    { "en": "multi-buy promotions", "vi": "chương trình khuyến mãi mua số lượng lớn (mua 2 tặng 1…)" },
+    { "en": "impulse over-purchasing", "vi": "việc mua sắm dư thừa theo cảm hứng" },
+    { "en": "best-before date", "vi": "hạn sử dụng tốt nhất về chất lượng/hương vị" },
+    { "en": "perfectly edible", "vi": "hoàn toàn còn ăn được" },
+    { "en": "short-shelf-life items", "vi": "các mặt hàng có thời hạn bảo quản ngắn" },
+    { "en": "price penalty", "vi": "mức giá đắt hơn (khi mua gói nhỏ)" },
+    { "en": "pay-as-you-throw scheme", "vi": "cơ chế tính phí rác thải theo lượng thải ra" },
+    { "en": "meal planning", "vi": "lập kế hoạch bữa ăn" },
+    { "en": "store leftovers properly", "vi": "bảo quản thức ăn thừa đúng cách" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "In many parts of the world, families throw away a big amount of edible food every week, wasting household income and damaging the environment. This essay will examine the main reasons behind this growing problem and suggest practical measures to reduce it.\n\nThere are two primary causes of food waste at home. Firstly, many families tend buying more groceries than they actually need because supermarkets regularly promote bulk discounts and oversized packages. When working parents feel too tired to cook after a long day at the office, they order takeaway meals instead, and fresh vegetables spoil quickly in the refrigerator. Secondly, one of the biggest reason for household waste is misunderstanding expiry dates. Many shoppers throw away the fresh food, yoghurt or bread as soon as the date on the label passes, even when those items are still safe for eating.\n\nTo address this issue, both retailers and consumers need to take practical action. Supermarkets should sell smaller portions at reasonable prices and stop offering multi-buy deals on perishable products that spoil quickly. In addition, governments should launch public campaigns to rise public awareness of what different food labels actually mean in daily life. At the same time, families can reduce waste by planning weekly menus before shopping, writing a clear shopping list and freezing leftover dishes so that nothing goes unused.\n\nIn conclusion, household food waste mainly results from excessive buying, busy lifestyles and confusion over food labels. By combining smarter supermarket practices with better shopping and cooking habits at home, societies can significantly cut down the amount of edible food ending up in landfills.",
+      "nhanXet": [
+        "**TR** Trả lời đủ hai câu hỏi (nguyên nhân và biện pháp) với bố cục cân đối, ý sát thực tế. Tuy nhiên phần giải pháp dừng ở mức liệt kê lời khuyên chung (\"governments should launch public campaigns...\", \"families can reduce waste...\"), chưa đánh giá tính khả thi, hạn chế hay tốc độ tác động của từng biện pháp.",
+        "**CC** Chia 4 đoạn rõ ràng, có câu mở định hướng ở mở bài và câu chủ đề ở từng thân bài. Liên kết vẫn còn thiên về công thức quen thuộc (\"This essay will examine...\", \"Firstly\", \"Secondly\", \"To address this issue\", \"In addition\", \"At the same time\", \"In conclusion\").",
+        "**LR** Từ vựng chủ đề môi trường – tiêu dùng khá tốt (\"bulk discounts\", \"leftover dishes\", \"landfills\"), nhưng mắc hai lỗi kết hợp từ và chọn từ: \"a big amount of\" (tự nhiên hơn là \"a large amount of\") và \"rise public awareness\" (nhầm nội động từ \"rise\" với ngoại động từ \"raise\" → \"raise public awareness\").",
+        "**GRA** Viết được câu phức thời gian, mệnh đề mục đích \"so that\" và mệnh đề quan hệ rút gọn (\"ending up in landfills\"). Tuy nhiên còn 3 lỗi ngữ pháp nhỏ dễ gặp ở người Việt: (1) \"tend buying\" sai mẫu động từ → \"tend to buy\"; (2) \"one of the biggest reason\" thiếu \"-s\" ở danh từ số nhiều → \"one of the biggest reasons\"; (3) \"throw away the fresh food\" thừa \"the\" khi nói chung và \"safe for eating\" kém tự nhiên hơn \"safe to eat\".",
+        "**Muốn lên band 8.0** Bỏ câu mở bài công thức \"This essay will examine...\" để nêu thẳng ý chính của cả bài; thêm biện pháp ở cấp chính quyền địa phương có tính ràng buộc rõ (như tính phí rác theo khối lượng) rồi đánh giá biện pháp nào tác động nhanh, biện pháp nào bền vững; sửa triệt để lỗi mẫu động từ và \"rise/raise\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Across developed and rapidly urbanising economies alike, a substantial share of the groceries bought by households ends up in the bin rather than on the table. This waste stems largely from supermarket incentives, hectic domestic routines and widespread confusion over date labels, and curbing it requires pairing retail reform with clearer incentives and habits at home.\n\nTwo closely linked drivers explain why edible food is discarded so routinely. Modern retail layouts actively encourage impulse over-purchasing: multi-buy promotions and oversized pre-packaged portions nudge shoppers to take home more perishable produce than a family can realistically finish in a week. When long commuting hours prompt busy adults to order takeaway instead of cooking, those extra vegetables wilt at the back of the refrigerator. Compounding this pattern is a misunderstanding of packaging labels. Many consumers treat \"best before\" dates—which indicate peak flavour or texture rather than safety—as strict expiry deadlines, discarding unopened bread, yoghurt or dry goods that remain perfectly edible.\n\nReducing household waste therefore calls for action on both sides of the checkout counter. Regulators and supermarkets should simplify labelling so that safety-critical \"use by\" dates are unmistakably separated from quality advice, while selling loose produce and smaller packs without a steep price penalty; ending multi-buy discounts on short-shelf-life items would curb overbuying almost overnight. At the municipal level, councils can introduce separate food-scrap collection alongside pay-as-you-throw waste fees, making the financial cost of throwing away groceries immediately visible. Admittedly, pricing and retail rules alone cannot organise a busy kitchen, so simple habits such as weekly meal planning and freezing surplus portions remain vital. Of these measures, retail reform promises the fastest drop in waste, whereas behavioural shifts are what sustain it.\n\nIn conclusion, households discard food primarily because retail marketing invites overbuying and date labels invite unnecessary caution. Reforming how supermarkets package and discount food will deliver rapid progress, provided it is backed by practical kitchen routines and local waste incentives.",
+      "nhanXet": [
+        "**TR** Giải quyết trọn vẹn cả hai vế nguyên nhân và biện pháp với chiều sâu phân tích rất rõ. Mở bài nêu thẳng luận điểm tóm lược cả nguyên nhân lẫn giải pháp thay vì dùng câu mẫu sáo rỗng. Điểm sáng ở thân 2 là mọi biện pháp đều khớp đúng nguyên nhân đã nêu, nêu rõ chủ thể thực thi (cơ quan quản lý, siêu thị, chính quyền địa phương, gia đình), có nhượng bộ thực tế (\"Admittedly, pricing and retail rules alone cannot organise a busy kitchen\") và xếp hạng tốc độ – độ bền của hai nhóm giải pháp.",
+        "**CC** Mạch logic nối kết chặt chẽ từ thân 1 sang thân 2 bằng hình ảnh chuyển ý sắc sảo (\"on both sides of the checkout counter\"). Trong từng đoạn, câu văn liên kết bằng đảo ngữ nhấn mạnh (\"Compounding this pattern is...\"), tham chiếu chính xác (\"those extra vegetables\", \"Of these measures\") và cặp đối lập \"whereas\" mà không cần chuỗi từ nối liệt kê.",
+        "**LR** Từ vựng tự nhiên, cụ thể và giàu tính chính xác theo chủ đề: \"impulse over-purchasing\", \"perishable produce\", \"wilt at the back of the refrigerator\", \"peak flavour or texture\", \"steep price penalty\", \"short-shelf-life items\", \"pay-as-you-throw waste fees\", \"surplus portions\". Không có lỗi collocation hay từ phô trương.",
+        "**GRA** Kiểm soát vững chắc và không lỗi trên nhiều cấu trúc bậc cao: đảo ngữ phân từ (\"Compounding this pattern is a misunderstanding...\"), cụm giải thích bằng gạch ngang (\"—which indicate peak flavour or texture rather than safety—\"), phân từ hiện tại chỉ hệ quả (\"making the financial cost... immediately visible\"), câu chẻ rút gọn (\"are what sustain it\") và liên từ điều kiện (\"provided it is backed by...\")."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ nguyên nhân và giải pháp (\"Supermarkets should sell smaller portions...\", \"governments should launch public campaigns...\"), nhưng các biện pháp chỉ dừng ở mức đề xuất chung chung, thiếu đánh giá hiệu quả hay thứ tự ưu tiên.",
+      "band8": "Đặt biện pháp khớp trực tiếp từng nguyên nhân (đơn giản hoá nhãn \"use by\", bỏ khuyến mãi mua nhiều cho hàng nhanh hỏng, phí rác \"pay-as-you-throw\"), biết nhượng bộ giới hạn của chính sách và xếp hạng rõ tác động nhanh – bền (\"retail reform promises the fastest drop... whereas behavioural shifts are what sustain it\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Mở bài bằng câu công thức (\"This essay will examine...\") và chuyển ý chủ yếu bằng các từ nối đầu câu quen thuộc (\"Firstly\", \"Secondly\", \"In addition\", \"At the same time\").",
+      "band8": "Giới thiệu thẳng luận điểm ở mở bài và liên kết mượt bằng tham chiếu, đảo ngữ nối ý (\"Compounding this pattern is...\") và ẩn dụ gọn gàng (\"on both sides of the checkout counter\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Vốn từ chủ đề ổn nhưng còn lỗi collocation và nhầm từ loại cơ bản (\"a big amount of\", \"rise public awareness\").",
+      "band8": "Dùng cụm từ tự nhiên và chính xác cao trong ngữ cảnh bán lẻ và quản lý rác thải (\"impulse over-purchasing\", \"perishable produce\", \"price penalty\", \"short-shelf-life items\", \"pay-as-you-throw waste fees\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc ba lỗi ngữ pháp nhỏ làm giảm độ chính xác: sai mẫu động từ (\"tend buying\"), thiếu số nhiều sau \"one of\" (\"one of the biggest reason\") và thừa mạo từ / sai cấu trúc tính từ (\"throw away the fresh food\", \"safe for eating\").",
+      "band8": "Vận dụng nhuần nhuyễn các cấu trúc nâng cao (đảo ngữ \"Compounding this pattern is...\", cụm xen kẽ dấu gạch ngang, mệnh đề phân từ \"making the financial cost... immediately visible\", \"provided it is backed by...\") với độ chính xác hoàn toàn."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Families tend buying more groceries than they can finish.",
+      "dung": "Families tend to buy more groceries than they can finish.",
+      "viSao": "Động từ \"tend\" luôn đi với \"to + động từ nguyên mẫu\" (\"tend to do something\"), không đi với \"V-ing\"."
+    },
+    {
+      "sai": "Governments should run campaigns to rise public awareness.",
+      "dung": "Governments should run campaigns to raise public awareness.",
+      "viSao": "\"Rise\" là nội động từ (tự tăng lên, không có tân ngữ theo sau); muốn nói \"nâng cao nhận thức\" phải dùng ngoại động từ \"raise\" (\"raise awareness\")."
+    },
+    {
+      "sai": "One of the biggest reason for food waste is poor planning.",
+      "dung": "One of the biggest reasons for food waste is poor planning.",
+      "viSao": "Sau cấu trúc \"one of the + so sánh nhất\", danh từ bắt buộc phải ở dạng số nhiều (\"reasons\"), còn động từ chính chia theo \"one\" (số ít: \"is\")."
+    },
+    {
+      "sai": "Households throw away a big amount of edible food every week.",
+      "dung": "Households throw away a large amount of edible food every week.",
+      "viSao": "\"Amount\" trong văn viết học thuật đi với \"large\", \"considerable\" hoặc \"substantial\"; không kết hợp tự nhiên với \"big\"."
+    },
+    {
+      "sai": "Many items are discarded even though they are still safe for eating.",
+      "dung": "Many items are discarded even though they are still safe to eat.",
+      "viSao": "Các tính từ chỉ mức độ an toàn hoặc thuận tiện như \"safe\", \"easy\", \"difficult\" đi với \"to + động từ nguyên mẫu\" (\"safe to eat\"), tự nhiên hơn hẳn \"for + V-ing\"."
+    }
+  ]
+}

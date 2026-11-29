@@ -1,0 +1,123 @@
+{
+  "id": "viet1-011",
+  "task": 1,
+  "dang": "bar",
+  "chuDe": "technology",
+  "ten": "Children's daily screen time by age group, 2014 and 2024",
+  "de": "The bar chart below shows the average number of hours per day spent on screens by children in five age groups in one country in 2014 and 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ cột dưới đây cho thấy số giờ trung bình mỗi ngày mà trẻ em thuộc năm nhóm tuổi tại một quốc gia dành cho màn hình vào năm 2014 và năm 2024.\n\nTóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "bar",
+    "title": "Average daily screen time of children by age group, 2014 and 2024",
+    "unit": "hours per day",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["3–5", "6–8", "9–11", "12–14", "15–17"],
+    "series": [
+      { "name": "2014", "values": [0.8, 1.5, 2.4, 3.2, 3.8] },
+      { "name": "2024", "values": [1.4, 2.3, 3.6, 4.7, 5.2] }
+    ]
+  },
+  "moTaSo": "Grouped bar chart comparing the average daily screen time (in hours per day) of children across five age groups in one country in 2014 and 2024. Aged 3–5: 0.8 hours (2014), 1.4 hours (2024) — up 0.6 hours or 75%. Aged 6–8: 1.5 hours (2014), 2.3 hours (2024) — up 0.8 hours. Aged 9–11: 2.4 hours (2014), 3.6 hours (2024) — up 1.2 hours or 50%. Aged 12–14: 3.2 hours (2014), 4.7 hours (2024) — up 1.5 hours (the largest absolute rise). Aged 15–17: 3.8 hours (2014), 5.2 hours (2024) — up 1.4 hours (highest in both years). Main features: screen time rose substantially in every age bracket over the decade; usage increased consistently with age in both years; 15–17-year-olds had the highest figures throughout while 12–14-year-olds saw the steepest absolute jump; 3–5-year-olds had the lowest daily averages yet experienced the fastest proportional rise (75%); by 2024, 9–11-year-olds (3.6 hours) nearly matched the 2014 average of 15–17-year-olds (3.8 hours).",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề trong 1 câu: đổi 'the average number of hours per day spent on screens' thành 'the average daily screen time', giữ đủ 5 nhóm tuổi và hai mốc 2014, 2024."
+    },
+    {
+      "phan": "Overview",
+      "y": "Tóm tắt hai quy luật chính (không đưa số liệu): (1) thời gian dùng màn hình tăng mạnh ở cả năm nhóm tuổi sau mười năm; (2) ở cả hai năm, thời lượng tăng đều theo độ tuổi — nhóm lớn nhất dùng lâu nhất, còn nhóm nhỏ nhất dùng ít nhất nhưng có tốc độ tăng tương đối nhanh nhất."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích ba nhóm lớn hơn (15–17, 12–14, 9–11): nêu nhóm 15–17 cao nhất cả hai năm (3.8 lên 5.2 giờ); chỉ ra nhóm 12–14 có mức tăng tuyệt đối mạnh nhất (+1.5 giờ, từ 3.2 lên 4.7) giúp thu hẹp khoảng cách với nhóm lớn nhất; nêu nhóm 9–11 tăng đúng 50% (2.4 lên 3.6 giờ), gần bằng mức của nhóm 15–17 mười năm trước."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Phân tích hai nhóm nhỏ tuổi (6–8 và 3–5): nhấn mạnh mức sử dụng thấp hơn hẳn nhưng vẫn tăng rõ rệt; nhóm 6–8 từ 1.5 lên 2.3 giờ; nhóm 3–5 thấp nhất cả hai năm (0.8 lên 1.4 giờ) nhưng tăng tới 75%, mức tăng tương đối lớn nhất biểu đồ."
+    }
+  ],
+  "tuVung": [
+    { "en": "average daily screen time", "vi": "thời gian dùng màn hình trung bình mỗi ngày" },
+    { "en": "across every age bracket", "vi": "ở mọi khung độ tuổi" },
+    { "en": "increase steadily with age", "vi": "tăng đều theo độ tuổi" },
+    { "en": "record / log the highest average", "vi": "ghi nhận mức trung bình cao nhất" },
+    { "en": "the largest absolute jump", "vi": "bước nhảy tuyệt đối lớn nhất" },
+    { "en": "narrow the gap with", "vi": "thu hẹp khoảng cách với" },
+    { "en": "the oldest cohort", "vi": "nhóm tuổi lớn nhất" },
+    { "en": "the fastest proportional growth", "vi": "tốc độ tăng theo tỉ lệ nhanh nhất" },
+    { "en": "the sharpest relative increase", "vi": "mức tăng tương đối mạnh nhất" },
+    { "en": "remain well below", "vi": "vẫn thấp hơn đáng kể so với" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The bar chart illustrates the average daily hours that children in five different age groups spent on screens in one country in 2014 and 2024.\n\nOverall, children in all age groups used screens more in 2024 than in 2014. In addition, older children always spent more time on screens than younger children in both years.\n\nFirstly, the oldest group, aged 15–17, had the highest screen time, increasing from 3.8 hours per day in 2014 to 5.2 hours in 2024. Similarly, children aged 12–14 saw a big growth from 3.2 hours to 4.7 hours per day. Moreover, the 9–11 group also went up noticeably, from 2.4 hours in 2014 to 3.6 hours in 2024.\n\nSecondly, the two youngest groups spent much less time on screen in both years. Children aged 6–8 averaged 1.5 hours a day in 2014, and this figure rose to 2.3 hours in 2024. Finally, 3–5-year-olds had the lowest number, at 0.8 hours in 2014, before going up to 1.4 hours ten years later. Although their daily time was still smallest, it grew faster than other groups in percentage terms.",
+      "nhanXet": [
+        "**TA** Báo cáo đầy đủ số liệu của cả 5 nhóm tuổi trong hai năm và có overview rõ hai chiều so sánh (theo năm và theo độ tuổi). Tuy nhiên bài dừng ở việc liệt kê từng nhóm tăng bao nhiêu, chưa nêu bật được đâu là mức tăng tuyệt đối lớn nhất (nhóm 12–14) hay mức tăng tương đối nhanh nhất bằng số cụ thể, cũng chưa có phép so sánh chéo thú vị giữa các nhóm tuổi.",
+        "**CC** Phân đoạn rõ (nhóm lớn ở thân 1, nhóm nhỏ ở thân 2), nhưng cách nối câu khá máy móc với hàng loạt từ nối đầu câu: \"In addition\", \"Firstly\", \"Similarly\", \"Moreover\", \"Secondly\", \"Finally\".",
+        "**LR** Từ vựng nhìn chung đúng chủ đề nhưng còn vài cách diễn đạt kém tự nhiên: \"saw a big growth\" (\"growth\" không đếm được nên không đi với \"a\", và \"big\" hơi khẩu ngữ — nên dùng \"experienced a sharp rise\") và \"had the lowest number\" (chỉ thời lượng nên dùng \"average\" hoặc \"figure\" thay vì \"number\").",
+        "**GRA** Đa số câu chính xác, có dùng mệnh đề nhượng bộ (\"Although…\") và phân từ (\"increasing from…\"), nhưng còn 2 lỗi nhỏ hay gặp ở người Việt: \"on screen\" (nên dùng số nhiều \"on screens\" như đề bài) và thiếu mạo từ \"the\" trước so sánh nhất trong \"was still smallest\" (đúng: \"was still the smallest\").",
+        "**Muốn lên band 8.0** Sửa 2 lỗi ngữ pháp nhỏ trên, giảm từ nối liệt kê, thay bằng tham chiếu linh hoạt và bổ sung phép so sánh chéo giữa các nhóm tuổi (ví dụ nhóm 9–11 năm 2024 gần chạm mức của nhóm 15–17 năm 2014) cùng con số % tăng trưởng (50%, 75%)."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The bar chart compares the average daily screen time of children across five age brackets in one country in 2014 and 2024.\n\nOverall, daily screen use rose considerably across every age group over the decade, while in both years time spent on screens increased steadily with age. Older teenagers consistently recorded the highest averages, whereas the youngest children logged the lowest figures despite experiencing the fastest proportional growth.\n\nAmong older children, 15–17-year-olds spent the longest time on screens in both years, rising from 3.8 hours a day in 2014 to 5.2 hours in 2024. However, the 12–14 bracket registered the largest absolute jump, climbing by 1.5 hours from 3.2 to 4.7 hours and narrowing the gap with the oldest cohort. Daily use among 9–11-year-olds increased by exactly 50%, moving from 2.4 to 3.6 hours — almost matching the average recorded by 15–17-year-olds ten years earlier.\n\nYounger children spent substantially less time using screens, though their figures also rose noticeably. Those aged 6–8 averaged 1.5 hours per day in 2014 compared with 2.3 hours in 2024. Preschoolers aged 3–5 remained well below all other groups, yet their daily average climbed from 0.8 to 1.4 hours, a 75% rise that represented the sharpest relative increase in the chart.",
+      "nhanXet": [
+        "**TA** Hoàn thành xuất sắc yêu cầu chọn lọc và so sánh: overview hai câu súc tích tóm gọn cả xu hướng theo thời gian, quy luật theo độ tuổi và điểm nổi bật về tăng trưởng tương đối. Thân bài bao quát trọn 10 giá trị mà không hề liệt kê khô khan, đồng thời chỉ rõ bước nhảy tuyệt đối lớn nhất (1.5 giờ ở nhóm 12–14), mức tăng tương đối nhanh nhất (75% ở nhóm 3–5) và phép so sánh chéo giữa nhóm 9–11 năm 2024 với nhóm 15–17 năm 2014.",
+        "**CC** Bố cục 4 đoạn hợp lý (3 nhóm lớn / 2 nhóm nhỏ), chuyển ý tự nhiên ngay từ cụm đầu đoạn (\"Among older children\", \"Younger children\"). Sử dụng tham chiếu và danh từ thay thế mượt mà (\"the oldest cohort\", \"their figures\", \"Those aged 6–8\", \"Preschoolers\") nên hầu như không cần từ nối liệt kê.",
+        "**LR** Từ vựng học thuật chính xác, tránh lặp cụm \"age group\" nhờ biến hoá linh hoạt (\"age brackets\", \"15–17-year-olds\", \"the oldest cohort\", \"preschoolers\"). Các cụm mô tả dữ liệu tự nhiên và phân biệt rõ hai khái niệm: \"the largest absolute jump\" đối lập với \"the fastest proportional growth\" / \"the sharpest relative increase\".",
+        "**GRA** Đa dạng cấu trúc phức tạp và chính xác xuyên suốt: mệnh đề nhượng bộ và đối lập (\"whereas… despite experiencing…\", \"though…\", \"yet…\"), phân từ rút gọn mở rộng ý (\"rising from…\", \"climbing by… and narrowing…\", \"moving from… — almost matching…\"), đồng vị ngữ kèm mệnh đề quan hệ (\"a 75% rise that represented…\"). Không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ số liệu nhưng tả từng cột tuần tự, chỉ nói mơ hồ \"grew faster than other groups in percentage terms\" mà không chỉ rõ chênh lệch tuyệt đối hay phép so sánh chéo giữa các nhóm tuổi.",
+      "band8": "Phân biệt sắc nét mức tăng tuyệt đối lớn nhất (\"climbing by 1.5 hours\") với mức tăng tương đối mạnh nhất (\"a 75% rise\"), đồng thời tạo so sánh chéo đáng chú ý (\"almost matching the average recorded by 15–17-year-olds ten years earlier\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Lạm dụng chuỗi từ nối tuần tự \"In addition\", \"Firstly\", \"Similarly\", \"Moreover\", \"Secondly\", \"Finally\", khiến bài mang cảm giác ghép từng câu rời.",
+      "band8": "Mở đoạn bằng nhóm đối tượng (\"Among older children\", \"Younger children\") và nối ý bằng tương phản nhẹ (\"However\", \"yet\") cùng tham chiếu (\"their figures\", \"the oldest cohort\"), tạo mạch văn liền khối."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Còn lặp cụm \"age groups\" / \"children aged…\" và mắc hai lỗi kết hợp từ: \"saw a big growth\" (\"growth\" không đếm được) và \"had the lowest number\" (không khớp đơn vị giờ).",
+      "band8": "Biến hoá từ chỉ nhóm tuổi mượt mà (\"age brackets\", \"the oldest cohort\", \"preschoolers\") và dùng collocation chuẩn xác như \"logged the lowest figures\", \"registered the largest absolute jump\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc hai lỗi ngữ pháp nhỏ làm mất điểm chính xác: \"on screen\" (thiếu số nhiều) và \"was still smallest\" (thiếu \"the\").",
+      "band8": "Dùng nhuần nhuyễn cụm phân từ kép (\"climbing by… and narrowing…\"), gạch ngang nhấn mạnh kèm phân từ (\"— almost matching…\") và đồng vị ngữ mở rộng (\"a 75% rise that represented…\") hoàn toàn không lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Children aged 12–14 saw a big growth from 3.2 to 4.7 hours.",
+      "dung": "Children aged 12–14 experienced a sharp rise from 3.2 to 4.7 hours.",
+      "viSao": "\"Growth\" thường là danh từ không đếm được trong văn học thuật (không dùng \"a big growth\" theo kiểu dịch từng từ); nên dùng \"a sharp/marked rise\" hoặc \"considerable growth\"."
+    },
+    {
+      "sai": "The 3–5 age group had the lowest number of screen time.",
+      "dung": "The 3–5 age group recorded the lowest average screen time / the lowest figure.",
+      "viSao": "\"Screen time\" là danh từ không đếm được nên không đi với \"number of\"; để tránh lặp \"time\", dùng \"figure\" hoặc \"average\"."
+    },
+    {
+      "sai": "Their daily screen time was still smallest among all groups.",
+      "dung": "Their daily screen time was still the smallest among all groups.",
+      "viSao": "Tính từ so sánh nhất khi đứng sau \"be\" để so sánh các đối tượng khác nhau cần mạo từ \"the\" (\"the smallest\"); người Việt rất dễ quên \"the\" ở vị trí này."
+    },
+    {
+      "sai": "15–17 years old spent 5.2 hours per day on screens.",
+      "dung": "15–17-year-olds spent 5.2 hours per day on screens.",
+      "viSao": "Khi dùng cụm tuổi làm danh từ chủ ngữ, phải viết dạng ghép có gạch nối và \"s\" ở cuối (\"15–17-year-olds\"), hoặc viết \"children aged 15–17\"."
+    },
+    {
+      "sai": "Screen time increased in 2024 because smartphones became cheaper and online classes were popular.",
+      "dung": "Daily screen time rose substantially across all five age groups between 2014 and 2024.",
+      "viSao": "Biểu đồ không cung cấp nguyên nhân; tự đưa lý do về điện thoại hay học trực tuyến vào Task 1 là lỗi suy diễn ngoài dữ liệu."
+    }
+  ]
+}

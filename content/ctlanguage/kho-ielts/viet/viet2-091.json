@@ -1,0 +1,142 @@
+{
+  "id": "viet2-091",
+  "task": 2,
+  "dang": "problem-solution",
+  "chuDe": "health",
+  "ten": "Rising rates of childhood obesity",
+  "de": "In many parts of the world, the proportion of children who are overweight or obese has risen sharply in recent decades. What are the main causes of this trend, and what measures could be taken to address it?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Ở nhiều nơi trên thế giới, tỷ lệ trẻ em bị thừa cân hoặc béo phì đã tăng mạnh trong những thập kỷ gần đây. Những nguyên nhân chính của xu hướng này là gì, và có thể áp dụng những biện pháp nào để giải quyết?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ liên quan từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại thực trạng tỷ lệ trẻ em thừa cân và béo phì gia tăng mạnh; định hướng rõ cả hai vế của bài: nguyên nhân đến từ môi trường thực phẩm chế biến sẵn và lối sống ít vận động, đòi hỏi phối hợp giữa chính sách quản lý vĩ mô và thay đổi hằng ngày ở trường học, khu dân cư."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích hai nguyên nhân cốt lõi có tính cộng hưởng: (1) đồ ăn vặt siêu chế biến, đồ uống có đường giá rẻ và quảng cáo nhắm vào trẻ em kết hợp với việc phụ huynh làm việc ca dài phải dựa vào bữa ăn đóng gói; (2) thời gian màn hình lấn át vui chơi ngoài trời cùng đường phố đông xe, thiếu sân chơi khiến trẻ ít đi bộ hoặc đạp xe."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Đề xuất giải pháp cụ thể (rõ ai làm gì) và đánh giá hiệu quả: nhà nước siết quảng cáo đồ ăn vặt giờ trẻ em xem, đánh thuế đồ uống có đường và bắt buộc dán nhãn dinh dưỡng mặt trước bao bì; trường học cải tổ thực đơn căng-tin, giữ giờ thể dục hằng ngày và chính quyền địa phương mở rộng lối đi bộ an toàn; so sánh tốc độ tác động giữa hai nhóm giải pháp."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định béo phì trẻ em là hệ quả của môi trường thương mại và đô thị chứ không chỉ do thiếu ý chí cá nhân; kết hợp kiểm soát thị trường thực phẩm với môi trường học đường năng động là hướng đi thực tế nhất."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "sedentary childhood routines",
+      "vi": "thói quen sinh hoạt ít vận động ở trẻ em"
+    },
+    {
+      "en": "ultra-processed snacks",
+      "vi": "đồ ăn vặt siêu chế biến"
+    },
+    {
+      "en": "sugar-sweetened beverages",
+      "vi": "đồ uống có thêm đường"
+    },
+    {
+      "en": "juggling long shifts",
+      "vi": "xoay xở với những ca làm việc kéo dài"
+    },
+    {
+      "en": "dwindling neighbourhood play areas",
+      "vi": "không gian vui chơi trong khu dân cư ngày càng thu hẹp"
+    },
+    {
+      "en": "structural drivers",
+      "vi": "những động lực/nguyên nhân mang tính hệ thống"
+    },
+    {
+      "en": "levy modest taxes on",
+      "vi": "áp mức thuế vừa phải lên"
+    },
+    {
+      "en": "front-of-pack nutrition warnings",
+      "vi": "cảnh báo dinh dưỡng in ở mặt trước bao bì"
+    },
+    {
+      "en": "overhaul canteen menus",
+      "vi": "cải tổ toàn diện thực đơn căng-tin"
+    },
+    {
+      "en": "cultivate lasting habits",
+      "vi": "nuôi dưỡng những thói quen bền vững"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "In recent decades, childhood obesity has become a major health concern in many countries around the world. This worrying trend is mainly caused by unhealthy eating habits and inactive lifestyles, and solving it requires combined action from governments, schools, and families.\n\nThere are two main causes of this problem. Firstly, the rapid growth of fast-food chains and sugary drinks have changed children's diets dramatically. Because fast food contains a lot of bad fats and sugars, regular consumption easily leads to weight gain, especially when busy parents rely on ready-made meals instead of cooking fresh food. Secondly, modern children do less physical exercises than previous generations. Nowadays, many youngsters spend too much time on watching television and playing video games indoors, while heavy traffic and limited parks make parents afraid to let them walk or cycle outside.\n\nTo solve this issue, several practical measures should be taken. First of all, governments should restrict advertisements of unhealthy snacks targeting to young viewers and introduce clear nutrition labels so that parents can choose healthier products easily. Moreover, schools should provide balanced lunches in their canteens, remove sweet snacks from vending machines, and make physical education a regular part of every school week. Finally, parents also need to set a good example at home by preparing nutritious home-cooked meals and encouraging their children to join local sports clubs or outdoor activities on weekends rather than staying on screens all day.\n\nIn conclusion, rising childhood obesity is largely the result of poor diets and sedentary habits. By combining stricter government rules on unhealthy food with healthier routines at school and at home, societies can gradually reverse this harmful trend.",
+      "nhanXet": [
+        "**TR** Bài trả lời đủ cả hai câu hỏi (nguyên nhân và giải pháp) với dung lượng cân đối. Tuy nhiên, phần giải pháp ở thân 2 mang tính liệt kê ba chủ thể (chính phủ, trường học, phụ huynh) chứ chưa đi sâu phân tích cơ chế thực thi hoặc đánh giá xem biện pháp nào mang lại hiệu quả nhanh hay rộng hơn.",
+        "**CC** Cấu trúc 4 đoạn rõ ràng, dễ nắm ý chính. Dù vậy, bài mở câu bằng hàng loạt khung chuyển ý quen thuộc (\"There are two main causes…\", \"Firstly\", \"Secondly\", \"To solve this issue…\", \"First of all\", \"Moreover\", \"Finally\", \"In conclusion\"), thiếu sự liên kết mềm bằng tham chiếu giữa các câu.",
+        "**LR** Từ vựng chủ đề khá ổn (\"ready-made meals\", \"nutrition labels\", \"balanced lunches\", \"sedentary habits\"), nhưng có 2 chỗ dùng từ kém học thuật hoặc sai quy tắc đếm được: \"bad fats and sugars\" (hơi văn nói, nên dùng \"unhealthy/saturated fats and excess sugar\") và \"do less physical exercises\" (\"exercise\" nghĩa vận động thể chất là danh từ không đếm được và đi với \"get/take\", sửa thành \"get less physical exercise\").",
+        "**GRA** Dùng tốt câu phức với \"because\", \"while\", \"so that\", \"rather than\", nhưng mắc 3 lỗi ngữ pháp người Việt rất hay gặp: (1) hoà hợp chủ–vị \"the rapid **growth** of fast-food chains and sugary drinks **have** changed\" → \"**has** changed\"; (2) thừa giới từ \"spend too much time **on watching**\" → \"spend too much time **watching**\"; (3) sai mẫu động từ \"**targeting to** young viewers\" → \"**targeting** young viewers\" hoặc \"**aimed at** young viewers\".",
+        "**Muốn lên band 8.0** Sửa 3 lỗi ngữ pháp và 2 cụm từ trên; ở thân 2 bớt dàn trải sang ba chủ thể mà tập trung phát triển sâu 2 nhóm biện pháp (quy định thị trường thực phẩm + cải tổ trường học) kèm một câu đánh giá tốc độ và phạm vi tác động của từng biện pháp."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Over the past few decades, rates of excess weight and obesity among children have climbed sharply across much of the world. This shift stems primarily from an altered food environment and increasingly sedentary childhood routines, and reversing it requires coordinated public regulation alongside practical changes in schools and neighbourhoods.\n\nTwo reinforcing factors explain why children now gain weight so readily. First, affordable ultra-processed snacks and sugar-sweetened drinks have become a daily fixture around schools and supermarkets, backed by persuasive marketing aimed directly at young consumers. For working parents juggling long shifts, inexpensive packaged meals often replace home cooking out of sheer necessity rather than neglect. Second, everyday physical movement has steadily shrunk. Screen-based entertainment competes fiercely for children's leisure hours, while congested roads and dwindling neighbourhood play areas deter families from allowing youngsters to walk or cycle to school. High-calorie convenience paired with passive routines creates conditions in which weight gain occurs almost effortlessly.\n\nAddressing such structural drivers calls for more than lecturing families about willpower. At the national level, governments can curb junk-food advertising during children's viewing hours, levy modest taxes on sugary beverages, and require clear front-of-pack nutrition warnings so that healthier staples become the easier, cheaper default. Locally, schools should overhaul canteen menus and protect daily physical activity rather than squeezing sport out whenever exam pressures rise, while municipal planners invest in safe pavements and parks. Although school reforms cultivate lasting habits among pupils, industry regulation is likely to deliver faster, wider progress because it reshapes what sits on every supermarket shelf.\n\nIn conclusion, rising childhood obesity reflects a commercial food landscape and car-dominated routines rather than individual weakness alone. Pairing firmer government limits on unhealthy food marketing with active, well-fed school environments offers the most realistic path towards healthier generations.",
+      "nhanXet": [
+        "**TR** Đáp ứng trọn vẹn cả hai vế với chiều sâu phân tích rất rõ: nguyên nhân không đổ lỗi chung chung cho phụ huynh mà chỉ ra áp lực thực tế (\"out of sheer necessity rather than neglect\") và sự cộng hưởng giữa thực phẩm tiện lợi với không gian đô thị. Phần giải pháp nêu rõ ai làm gì, khớp trực tiếp với nguyên nhân hệ thống, đồng thời có câu đánh giá so sánh rất đắt (\"Although school reforms cultivate lasting habits…, industry regulation is likely to deliver faster, wider progress…\").",
+        "**CC** Mạch văn đi từ phân tích nguyên nhân cộng hưởng sang giải pháp theo hai tầng (\"At the national level\" → \"Locally\") rồi đánh giá so sánh. Liên kết bằng từ quy chiếu và khái quát ý (\"This shift\", \"Two reinforcing factors\", \"such structural drivers\") nên đọc tự nhiên, không mang cảm giác liệt kê.",
+        "**LR** Vốn từ chính xác, hiện đại và phù hợp văn phong y tế công cộng: \"an altered food environment\", \"ultra-processed snacks\", \"a daily fixture\", \"juggling long shifts\", \"dwindling neighbourhood play areas\", \"levy modest taxes\", \"front-of-pack nutrition warnings\", \"overhaul canteen menus\", \"a commercial food landscape\", \"car-dominated routines\".",
+        "**GRA** Sử dụng linh hoạt và chuẩn xác nhiều cấu trúc nâng cao: cụm phân từ quá khứ và hiện tại (\"backed by persuasive marketing…\", \"juggling long shifts\", \"paired with passive routines\"), mệnh đề quan hệ với giới từ (\"conditions in which weight gain occurs…\"), câu tương phản nhượng bộ \"Although…\", cấu trúc chủ ngữ V-ing \"Addressing…\" và \"Pairing…\". Không có lỗi ngữ pháp.",
+        "**Muốn lên band 9.0** Có thể thêm một câu ngắn ghi nhận rào cản triển khai — chẳng hạn thuế đường thường vấp phải phản đối từ các tập đoàn thực phẩm — rồi chỉ ra cách dùng chính nguồn thu thuế đó tài trợ bữa trưa học đường miễn phí."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ nguyên nhân và giải pháp nhưng thân 2 mới dừng ở liệt kê lời khuyên cho ba nhóm (chính phủ, trường học, phụ huynh), chưa đánh giá giải pháp nào tác động nhanh hay mạnh hơn.",
+      "band8": "Đào sâu nguyên nhân hệ thống (\"out of sheer necessity rather than neglect\") và đánh giá trực tiếp hai nhóm giải pháp theo tốc độ và độ bền (\"cultivate lasting habits\" so với \"deliver faster, wider progress\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc nhiều vào khung chuyển ý cố định (\"There are two main causes\", \"Firstly\", \"Secondly\", \"To solve this issue\", \"First of all\", \"Moreover\", \"Finally\").",
+      "band8": "Chuyển mạch theo tầng phân tích và tham chiếu khái quát (\"Two reinforcing factors\", \"such structural drivers\", \"At the national level\" → \"Locally\"), tự nhiên và chặt chẽ."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Còn cụm hơi văn nói như \"bad fats and sugars\" và sai kết hợp từ đếm được ở \"do less physical exercises\".",
+      "band8": "Dùng thuật ngữ và collocation học thuật chuẩn xác như \"ultra-processed snacks\", \"front-of-pack nutrition warnings\", \"overhaul canteen menus\" và \"car-dominated routines\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp điển hình: chia sai động từ theo danh từ gần (\"growth … have changed\"), thừa giới từ (\"spend too much time on watching\") và sai ngoại động từ (\"targeting to\").",
+      "band8": "Phối hợp mượt các cụm phân từ (\"backed by…\", \"paired with…\"), mệnh đề \"in which\" và cấu trúc nhượng bộ mà hoàn toàn không có lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The rapid growth of fast-food chains and sugary drinks have changed diets.",
+      "dung": "The rapid growth of fast-food chains and sugary drinks has changed diets.",
+      "viSao": "Chủ ngữ chính là \"growth\" (số ít) chứ không phải \"chains and sugary drinks\" phía sau giới từ \"of\", nên động từ phải chia là \"has\"."
+    },
+    {
+      "sai": "Many children spend too much time on watching television.",
+      "dung": "Many children spend too much time watching television.",
+      "viSao": "Cấu trúc \"spend time + V-ing\" không dùng giới từ \"on\"; chỉ dùng \"on\" khi theo sau là danh từ (\"spend time on screens\")."
+    },
+    {
+      "sai": "Modern children do less physical exercises than before.",
+      "dung": "Modern children get less physical exercise than before.",
+      "viSao": "\"Exercise\" mang nghĩa vận động thể chất là danh từ không đếm được (không thêm \"-s\") và thường đi với \"get / take / do exercise\"."
+    },
+    {
+      "sai": "Advertisements of unhealthy snacks targeting to young viewers should be banned.",
+      "dung": "Advertisements for unhealthy snacks targeting young viewers should be banned.",
+      "viSao": "\"Target\" là ngoại động từ đi thẳng với tân ngữ (không có \"to\"), còn \"advertisement\" đi với giới từ \"for\" sản phẩm được quảng cáo."
+    },
+    {
+      "sai": "Fast food contains a lot of bad fats and sugars.",
+      "dung": "Fast food is high in saturated fats and added sugar.",
+      "viSao": "\"Bad fats\" nghe quá thông tục trong IELTS Writing Academic; dùng \"saturated/unhealthy fats\" và \"added/excess sugar\" sẽ chính xác hơn."
+    }
+  ]
+}

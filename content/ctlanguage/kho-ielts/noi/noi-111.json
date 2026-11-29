@@ -1,0 +1,219 @@
+{
+  "id": "noi-111",
+  "nhom": "hoat-dong",
+  "ten": "An outdoor activity you would like to try",
+  "tenVi": "Một hoạt động ngoài trời bạn muốn thử trong tương lai",
+  "moTa": "Part 1: spending time outdoors and trying new activities · Part 2: an outdoor activity you would like to try in the future · Part 3: outdoor recreation, urban lifestyles and nature tourism",
+  "part1": [
+    {
+      "chuDe": "Spending time outdoors",
+      "cau": [
+        "How much time do you usually spend outdoors during a normal week?",
+        "What outdoor activities are popular among young people where you live?",
+        "Does the weather affect how often you go outside?"
+      ]
+    },
+    {
+      "chuDe": "Trying new activities",
+      "cau": [
+        "Do you enjoy trying physical activities you have never done before?",
+        "Is there an outdoor skill you wish you had learnt when you were younger?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe an outdoor activity you would like to try in the future.\n\nYou should say:\n• what the activity is\n• where and when you would like to do it\n• what preparation or equipment it would involve\n\nand explain why this activity appeals to you.",
+    "goiY": [
+      "Chọn MỘT hoạt động ngoài trời đủ cụ thể để có chuyện kể về địa điểm, mùa đi và đồ chuẩn bị (trekking nhiều ngày Tà Năng – Phan Dũng, chèo kayak vịnh Lan Hạ, lặn ngắm san hô Phú Quốc, đạp xe đường trường…) thay vì nói chung chung 'camping' hay 'hiking'.",
+      "Ghi 4 từ khoá theo thứ tự thẻ: WHAT · WHERE/WHEN · PREP/GEAR · WHY. Riêng ý WHERE/WHEN nên gắn lý do thời tiết/mùa ('late November, just as the rainy season wraps up') để câu trả lời có chiều sâu thực tế.",
+      "Đề hỏi hoạt động MUỐN THỬ trong tương lai ⇒ kiểm soát chắc nhóm cấu trúc giả định: 'I'd love to…', 'I'd ideally go in…', 'I'd have to take the preparation seriously', 'Even if I ended up…'. Tránh trượt sang kể như việc đã xảy ra ở quá khứ.",
+      "Ý 'preparation or equipment' tách làm HAI vế gọn: thể lực (chạy bộ, leo cầu thang đeo ba lô nặng) và đồ dùng (đi thử giày cho mềm trước chuyến đi — 'breaking in hiking boots', áo giữ nhiệt, đèn pin đội đầu, thuê hướng dẫn viên địa phương).",
+      "Ý cuối 'why this activity appeals to you' nên đối chiếu với nhịp sống hiện tại (ngồi 9 tiếng trước màn hình, thông báo liên tục ↔ 48 tiếng không sóng điện thoại, tự đi bộ lên đón bình minh) để bài mang giọng cá nhân chân thật."
+    ],
+    "cauChot": [
+      "Do you think you would prefer to try it alone or with friends?",
+      "Have you ever done anything similar before?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Outdoor recreation and city life",
+      "cau": [
+        "How do the outdoor activities people choose today differ from those popular thirty years ago?",
+        "Why do many city dwellers feel a stronger pull towards nature once they start working full time?",
+        "To what extent should local governments invest in public outdoor spaces rather than indoor sports centres?"
+      ]
+    },
+    {
+      "chuDe": "Adventure tourism and the environment",
+      "cau": [
+        "What would happen if remote natural areas became easily accessible to mass tourism?",
+        "Do you think virtual reality could ever replace real outdoor experiences in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe an outdoor activity you would like to try in the future.",
+      "band": "Band 7.0",
+      "s": "An outdoor activity I'd really like to try is multi-day mountain trekking and overnight camping. I've done a few short day hikes before, but I've never actually slept in a tent on a mountain ridge.\n\nSpecifically, I'd love to do the Ta Nang – Phan Dung trail in the Central Highlands of Vietnam. It's a two-day route through pine forests and rolling grassy hills, and the best time to go would be late November. By then the rainy season is mostly finished, so the paths aren't too slippery, and then the weather is still cool enough for walking all day.\n\nTo do it safely, I'd definitely need quite a lot of preparation, because right now I sit at a desk writing code for nine hours a day. I'd spend two months jogging around West Lake and climbing stairs with a heavy backpack to build a good stamina. As for equipments, I'd need to buy a good pair of waterproof hiking shoes — sorry, hiking boots — and wear them beforehand so I don't get blisters on the trail. I'd also pack a warm jacket for the cold night, a headlamp and trekking poles, and then book a licensed local guide instead of going by myself.\n\nThe main reason this appeals to me is that it's the complete opposite of my normal routine. Honestly, I spend so much time staring at screens, so spending two days in the nature without phone signal sounds really refreshing. I mean, I like the idea of waking up early to see a sunrise that I actually worked hard to reach, rather than just stepping off a tour bus. It would probably leave my legs sore for a week, but I think it'd be worth it.",
+      "phanTich": [
+        "**FC**: Trả lời đủ 4 ý theo đúng trình tự thẻ, triển khai mạch lạc và tự nhiên. Tuy nhiên còn lặp từ nối 'and then' (2 lần), 'so' lặp khá dày ở đoạn 2–4, lặp 'really' (2 lần), và có hai chỗ tự sửa/đệm tìm từ khá rõ ('hiking shoes — sorry, hiking boots —', 'I mean, I like the idea…') — rất điển hình của band 7.",
+        "**LR**: Vốn từ chủ đề ngoài trời khá tốt ('mountain ridge', 'pine forests', 'rolling grassy hills', 'blisters', 'headlamp', 'trekking poles', 'stepping off a tour bus'), nhưng còn một số cách diễn đạt hơi thô ('the rainy season is mostly finished' tự nhiên hơn là 'has mostly wrapped up'; 'wear them beforehand' có thể nâng lên 'break them in').",
+        "**GRA**: Kiểm soát tốt câu giả định với 'would' ('I'd love to…', 'I'd spend two months…', 'It would probably leave…'), nhưng mắc 3 lỗi danh từ không đếm được / mạo từ kinh điển của người Việt: 'build a good stamina' (bỏ 'a' → 'build up my stamina'), 'As for equipments' ('equipment' không đếm được, không thêm -s), và 'in the nature' (bỏ 'the' → 'in nature').",
+        "**P**: Chú ý trọng âm và âm cuối của từ chuyên chủ đề: 'stamina' /ˈstæmɪnə/ nhấn âm đầu, 'equipment' /ɪˈkwɪpmənt/ âm hai (không đọc đuôi /s/), 'slippery' /ˈslɪpəri/ âm đầu, 'licensed' /ˈlaɪsnst/ bật cụm phụ âm cuối /st/. Chú ý nối âm 'staring‿at', 'stepping‿off'.",
+        "**Muốn lên band 8.0**: Xoá triệt để 3 lỗi danh từ không đếm được ('equipment', 'stamina', 'nature'), thay 'and then' bằng quan hệ thời gian/nhượng bộ mượt hơn ('just as… when… yet…'), và nâng động từ/collocation ('winds through', 'breaking in hiking boots', 'unplug properly')."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe an outdoor activity you would like to try in the future.",
+      "band": "Band 8.0",
+      "s": "An outdoor activity I've been meaning to try for ages is multi-day mountain trekking with overnight camping. I've done a handful of day hikes near Hanoi, but I've never carried my own pack along a remote trail and slept out under the stars.\n\nThe route at the top of my list is Ta Nang – Phan Dung in the Central Highlands. It's a two-day trek that winds through pine forests before opening out onto rolling grassy ridges. I'd ideally go in late November, just as the rainy season wraps up, when the hills are still green yet the trails aren't dangerously slick.\n\nAs a software engineer hunched over two monitors all day, I'd have to take the preparation seriously. I'd give myself at least two months to build up my stamina, jogging round West Lake and tackling flights of stairs with a weighted pack on weekends. Kit-wise, the main thing would be breaking in a proper pair of waterproof hiking boots well in advance — the last thing you want is blisters five kilometres in. Beyond that, I'd pack lightweight thermal layers for the chilly highland nights, trekking poles and a headlamp, and I'd definitely book a licensed local guide rather than risking losing my bearings.\n\nWhat draws me to it is the sheer contrast with city life. Having no mobile signal for forty-eight hours would force me to unplug properly instead of reflexively reaching for my phone every five minutes. More than that, there's something genuinely grounding about earning a sunrise view with your own legs, rather than simply stepping off a tour bus. Even if I ended up limping around the office all Monday, I reckon it'd stay with me for years.",
+      "phanTich": [
+        "**FC**: Dẫn dắt rất cuốn hút, không lệ thuộc từ nối máy móc mà chuyển ý bằng cấu trúc ngôn ngữ tự nhiên ('The route at the top of my list is…', 'Kit-wise, the main thing would be…', 'Beyond that,…', 'What draws me to it is…', 'More than that,…'). Mạch ý rõ, có độ tương phản cá nhân mạnh và câu kết hóm hỉnh, rất thật.",
+        "**LR**: Vốn từ rộng, sắc nét và hoàn toàn tự nhiên theo văn nói: 'been meaning to try for ages', 'winds through', 'opening out onto rolling grassy ridges', 'dangerously slick', 'hunched over two monitors', 'weighted pack', 'breaking in a proper pair of waterproof hiking boots', 'thermal layers', 'losing my bearings', 'sheer contrast', 'unplug properly', 'reflexively reaching for', 'genuinely grounding'.",
+        "**GRA**: Phối hợp nhuần nhuyễn hiện tại hoàn thành tiếp diễn ('I've been meaning to try'), chuỗi mệnh đề thời gian ('just as… when… yet…'), cụm phân từ bổ nghĩa ('hunched over…', 'jogging… and tackling…'), cấu trúc 'rather than risking losing…', câu chẻ ('What draws me to it is…'), danh động từ làm chủ ngữ ('Having no mobile signal…'), và nhượng bộ giả định ('Even if I ended up limping… I reckon it'd stay…').",
+        "**P**: Trọng âm chuẩn Anh–Anh: 'ideally' /aɪˈdɪəli/ âm hai, 'kilometres' /kɪˈlɒmɪtəz/ (hoặc /ˈkɪləmiːtəz/), 'thermal' /ˈθɜːml/ (âm /θ/ rõ), 'reflexively' /rɪˈfleksɪvli/ âm hai, 'genuinely' /ˈdʒenjuɪnli/ âm đầu. Nhấn tương phản 'your OWN legs' ↔ 'a TOUR bus', hạ giọng hóm hỉnh ở 'limping around the office all Monday'."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "How much time do you usually spend outdoors during a normal week?",
+      "band": "Band 8.0",
+      "s": "Honestly, far less than I should. On weekdays, my time outdoors pretty much boils down to commuting to the office on my motorbike and grabbing a quick iced coffee downstairs after lunch. I try to make up for it at the weekend by going for an early run around the lake before the heat kicks in, so I'd say it adds up to maybe four or five hours a week at most.",
+      "phanTich": [
+        "**FC**: Mở đầu bằng câu đánh giá rút gọn rất tự nhiên ('Honestly, far less than I should'), tách rõ ngày thường ↔ cuối tuần rồi chốt bằng ước lượng cụ thể (~30 giây). Nhịp nói nhẹ nhàng, đúng chất trò chuyện Part 1.",
+        "**LR**: Chuỗi cụm động từ đời thường cực kỳ ăn điểm: 'boils down to', 'commuting to the office', 'grabbing a quick iced coffee', 'make up for it', 'before the heat kicks in', 'adds up to', 'at most'.",
+        "**GRA**: So sánh rút gọn mở câu ('far less than I should'), danh động từ song song sau 'boils down to' ('commuting… and grabbing…'), mệnh đề thời gian 'before the heat kicks in', hedging tự nhiên ('pretty much', 'I'd say', 'maybe').",
+        "**P**: Trọng âm 'commuting' /kəˈmjuːtɪŋ/ âm hai, 'motorbike' /ˈməʊtəbaɪk/ âm đầu; nối âm mượt 'boils‿down', 'make‿up for‿it', 'adds‿up to', 'kicks‿in'. Lên giọng nhẹ ở 'Honestly,' rồi hạ dứt khoát ở 'far LESS than I should'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do many city dwellers feel a stronger pull towards nature once they start working full time?",
+      "band": "Band 8.0",
+      "s": "I think it's partly because full-time office work turns almost every day into the same predictable loop — screens, fluorescent lighting, deadlines and traffic. When you're a student, your schedule still has a bit of breathing room, so you don't feel quite as boxed in. Once you're glued to a desk forty or fifty hours a week, though, spending a weekend in the mountains or by the sea stops feeling like a luxury and starts feeling like maintenance for your mental health. Nature also moves at a completely different pace; there are no notifications demanding an instant reply, which gives your mind a rare chance to settle down. Even a short escape tends to put everyday office stress back into perspective.",
+      "phanTich": [
+        "**FC**: Giải thích nguyên nhân bằng đối chiếu sắc bén giữa đời sinh viên và người đi làm toàn thời gian, sau đó bổ sung lý do thứ hai về nhịp độ chậm của thiên nhiên, rồi khép bằng tác dụng tâm lý dài hơn. Lập luận liền mạch, có chiều sâu thực tế.",
+        "**LR**: 'the same predictable loop', 'fluorescent lighting', 'breathing room', 'boxed in', 'glued to a desk', 'maintenance for your mental health', 'demanding an instant reply', 'settle down', 'put everyday office stress back into perspective'.",
+        "**GRA**: Cấu trúc đối chiếu thời gian ('When you're a student… Once you're glued… though…'), danh động từ làm chủ ngữ với cặp động từ đối lập ('stops feeling like a luxury and starts feeling like…'), phân từ hiện tại rút gọn mệnh đề quan hệ ('notifications demanding an instant reply'), mệnh đề quan hệ nối cả vế ('which gives your mind…').",
+        "**P**: Trọng âm: 'predictable' /prɪˈdɪktəbl/ âm hai, 'fluorescent' /flɔːˈresnt/ âm hai, 'luxury' /ˈlʌkʃəri/ âm đầu, 'maintenance' /ˈmeɪntənəns/ âm đầu (KHÔNG đọc /meɪnˈteɪnəns/), 'perspective' /pəˈspektɪv/ âm hai. Nhấn đối lập 'a LUXury' ↔ 'MAINtenance'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if remote natural areas became easily accessible to mass tourism?",
+      "band": "Band 8.0",
+      "s": "In the short term, local communities would almost certainly benefit financially, since better roads and cable cars bring a steady stream of visitors, homestay bookings and jobs. The catch, however, is that the very qualities people travel there for — silence, clean air and untouched scenery — are usually the first casualties of mass tourism. Without strict limits on daily visitor numbers or waste management, fragile trails erode quickly and small villages often end up lined with identical concrete hotels. Ironically, once a place loses that sense of remoteness, seasoned travellers move on to the next untouched spot, leaving locals with damaged landscapes and falling revenue. So accessibility without regulation rarely pays off in the long run.",
+      "phanTich": [
+        "**FC**: Trả lời câu hỏi giả định 'What would happen if…?' theo trục thời gian ngắn hạn ↔ dài hạn rất chặt: nêu mặt lợi trước ('In the short term…') → lật sang mặt trái cốt lõi ('The catch, however, is that…') → chỉ ra nghịch lý dài hạn ('Ironically…') → chốt bằng nguyên tắc tổng quát.",
+        "**LR**: 'a steady stream of visitors', 'The catch, however, is that…', 'the first casualties of mass tourism', 'fragile trails erode quickly', 'identical concrete hotels', 'sense of remoteness', 'seasoned travellers', 'falling revenue', 'rarely pays off in the long run'.",
+        "**GRA**: Câu giả định với 'would almost certainly', cấu trúc nhấn 'the very qualities people travel there for', câu điều kiện ẩn bằng giới từ ('Without strict limits…'), 'end up + quá khứ phân từ' ('end up lined with…'), mệnh đề phân từ chỉ hệ quả ('leaving locals with damaged landscapes and falling revenue').",
+        "**P**: Trọng âm: 'financially' /faɪˈnænʃəli/ âm hai, 'casualties' /ˈkæʒuəltiz/ âm đầu, 'fragile' /ˈfrædʒaɪl/ (Anh–Anh đọc /-aɪl/), 'erode' /ɪˈrəʊd/ âm hai, 'ironically' /aɪˈrɒnɪkli/ âm hai, 'revenue' /ˈrevənjuː/ âm đầu. Ngắt nhẹ hai đầu phần chêm '— silence, clean air and untouched scenery —' để giữ mạch câu dài thật rõ."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 diễn đạt rõ nhưng lặp 'and then' (2 lần), 'so' và 'really', đồng thời có hai chỗ chững lại tự sửa hoặc đệm ý ('hiking shoes — sorry, hiking boots —', 'I mean, I like the idea…').",
+      "band8": "Bài 8 chuyển mạch rất linh hoạt bằng khung ý tự nhiên ('The route at the top of my list is…', 'Kit-wise, the main thing would be…', 'What draws me to it is…', 'More than that,…'), không hề khựng vì tìm từ và kết bài có duyên."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài cụm còn hơi thô hoặc dịch sát tiếng Việt ('the rainy season is mostly finished', 'wear them beforehand', 'a warm jacket for the cold night').",
+      "band8": "Bài 8 chọn đúng cụm tự nhiên của người bản xứ ('just as the rainy season wraps up', 'dangerously slick', 'breaking in a proper pair of waterproof hiking boots', 'thermal layers', 'losing my bearings', 'unplug properly', 'genuinely grounding')."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc 3 lỗi danh từ không đếm được và mạo từ đặc trưng: 'build a good stamina', 'As for equipments' và 'spending two days in the nature'.",
+      "band8": "Bài 8 hầu như không lỗi và dùng nhiều cấu trúc phức tự nhiên: hiện tại hoàn thành tiếp diễn ('I've been meaning to try'), chuỗi mệnh đề thời gian ('just as… when… yet…'), câu chẻ ('What draws me to it is…') và nhượng bộ giả định ('Even if I ended up limping…')."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có vài câu ghép dài nối bằng 'so / and then' làm giảm độ nhấn nhá, dễ phát âm thừa /s/ ở 'equipments' và bỏ sót cụm phụ âm cuối /st/ trong 'licensed'.",
+      "band8": "Bài 8 biết tạo nhịp nhấn tương phản đắt giá ('your OWN legs' ↔ 'a TOUR bus', 'FORty-eight hours'), ngắt nghỉ hợp lý quanh dấu gạch ngang và đổi sắc thái giọng nhẹ hóm hỉnh ở câu kết."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "break in (new boots / shoes)",
+      "vi": "đi trước vài lần cho giày mới mềm và vừa chân để khỏi phồng rộp",
+      "viDu": "You should always break in a new pair of hiking boots at least a couple of weeks before a long trek."
+    },
+    {
+      "en": "build up one's stamina",
+      "vi": "rèn luyện tăng dần sức bền thể lực",
+      "viDu": "I've started jogging three mornings a week to build up my stamina for a mountain trek this winter."
+    },
+    {
+      "en": "lose one's bearings",
+      "vi": "mất phương hướng, không xác định được vị trí",
+      "viDu": "Even experienced hikers can easily lose their bearings once thick fog rolls over the mountain ridge."
+    },
+    {
+      "en": "unplug (from work / screens)",
+      "vi": "tạm ngắt kết nối khỏi thiết bị điện tử và công việc",
+      "viDu": "Camping somewhere with no mobile reception is the easiest way to unplug completely for a weekend."
+    },
+    {
+      "en": "wrap up (a season / event)",
+      "vi": "khép lại, kết thúc",
+      "viDu": "Late November is ideal for trekking in the Central Highlands, right after the rainy season wraps up."
+    },
+    {
+      "en": "sleep out under the stars",
+      "vi": "ngủ ngoài trời / cắm trại giữa thiên nhiên",
+      "viDu": "I've stayed in plenty of mountain homestays, yet I've never actually slept out under the stars."
+    },
+    {
+      "en": "put something into perspective",
+      "vi": "nhìn nhận lại vấn đề đúng tầm mức, thấy bớt nặng nề",
+      "viDu": "Standing on a quiet mountain ridge tends to put everyday office deadlines back into perspective."
+    },
+    {
+      "en": "feel boxed in",
+      "vi": "cảm thấy tù túng, bí bách",
+      "viDu": "After five days indoors under office lights, most people naturally start to feel a bit boxed in."
+    },
+    {
+      "en": "a steady stream of visitors",
+      "vi": "dòng khách du lịch đổ về đều đặn",
+      "viDu": "Building a new highway into the valley brought a steady stream of visitors almost overnight."
+    },
+    {
+      "en": "pay off in the long run",
+      "vi": "mang lại kết quả xứng đáng về lâu dài",
+      "viDu": "Capping daily tourist numbers may hurt revenue briefly, yet protecting fragile trails pays off in the long run."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I need to prepare some camping equipments before the trip.",
+      "dung": "I need to prepare some camping equipment / gear before the trip.",
+      "viSao": "'Equipment' là danh từ không đếm được trong tiếng Anh nên KHÔNG bao giờ thêm '-s'. Muốn đếm từng món hãy nói 'pieces of equipment' hoặc dùng từ đồng nghĩa 'gear'."
+    },
+    {
+      "sai": "I love spending my weekend in the nature.",
+      "dung": "I love spending my weekend in nature / outdoors.",
+      "viSao": "Khi nói 'thiên nhiên' nói chung, tiếng Anh KHÔNG dùng mạo từ 'the' trước 'nature' (chỉ dùng 'the nature of something' khi mang nghĩa 'bản chất của việc gì')."
+    },
+    {
+      "sai": "Jogging helps me build a good stamina for trekking.",
+      "dung": "Jogging helps me build (up) good stamina for trekking.",
+      "viSao": "'Stamina' (sức bền) là danh từ không đếm được, không đi với mạo từ 'a'."
+    },
+    {
+      "sai": "I want to go to trekking in Da Lat this winter.",
+      "dung": "I want to go trekking in Da Lat this winter.",
+      "viSao": "Sau 'go' kết hợp hoạt động đuôi '-ing' (go trekking, go camping, go hiking, go kayaking) KHÔNG có giới từ 'to' ở giữa."
+    },
+    {
+      "sai": "Đọc 'maintenance' thành /meɪnˈteɪnəns/ (theo động từ 'maintain') hoặc 'fragile' thành /ˈfræɡaɪl/.",
+      "dung": "'maintenance' /ˈmeɪntənəns/ (nhấn âm 1, âm hai đọc /tə/); 'fragile' /ˈfrædʒaɪl/ (g đọc /dʒ/).",
+      "viSao": "Đây là hai lỗi phát âm rất hay gặp ở người Việt luyện band 7–8 khi bàn về sức khoẻ tinh thần và bảo tồn thiên nhiên."
+    }
+  ]
+}

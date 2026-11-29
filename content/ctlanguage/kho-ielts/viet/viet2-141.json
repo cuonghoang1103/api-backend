@@ -1,0 +1,112 @@
+{
+  "id": "viet2-141",
+  "task": 2,
+  "dang": "positive-negative",
+  "chuDe": "work",
+  "ten": "Working beyond the traditional retirement age",
+  "de": "In many countries, an increasing number of people are choosing or needing to remain in paid employment well past the traditional retirement age.\n\nIs this a positive or negative development?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Ở nhiều quốc gia, ngày càng có nhiều người lựa chọn hoặc buộc phải tiếp tục làm việc có lương vượt qua độ tuổi nghỉ hưu truyền thống. Đây là một xu hướng tích cực hay tiêu cực? Hãy đưa ra lý do cho câu trả lời và kèm các ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bạn. Viết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Dẫn vào bối cảnh tuổi thọ tăng và chi phí sống cao khiến việc nghỉ hưu ở tuổi đầu 60 không còn là mặc định. Nêu lập trường rõ nhưng có điều kiện: nhìn chung đây là xu hướng tích cực, miễn là xuất phát từ sự tự nguyện và điều kiện làm việc phù hợp."
+    },
+    {
+      "phan": "Body 1 (Lợi ích cá nhân và kinh tế — vì sao tích cực)",
+      "y": "Tầng cá nhân: tiếp tục làm việc giúp duy trì nếp sinh hoạt, sự minh mẫn và kết nối xã hội (ví dụ cụ thể: kỹ sư hay giáo viên về hưu làm bán thời gian 3 ngày/tuần để kèm cặp nhân viên trẻ). Tầng xã hội – kinh tế: giảm áp lực lên quỹ lương hưu công khi dân số già hoá và giữ lại kinh nghiệm nghề nghiệp khó thay thế."
+    },
+    {
+      "phan": "Body 2 (Mặt trái khi bị ép buộc & phản biện lo ngại về việc làm của người trẻ)",
+      "y": "Xu hướng trở nên tiêu cực nếu người già buộc phải làm vì lương hưu quá thấp, đặc biệt ở nghề nặng nhọc (xây dựng, kho bãi, điều dưỡng) dễ dẫn tới chấn thương mãn tính. Đồng thời đáp trả lo ngại \"chiếm chỗ người trẻ\": cơ chế nghỉ hưu từng phần và vai trò cố vấn giúp bổ trợ thay vì cạnh tranh trực tiếp với lao động trẻ."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại lập trường nhất quán: đây là sự thích nghi tích cực với tuổi thọ cao hơn, nhưng giá trị thực sự phụ thuộc vào lưới an sinh lương hưu và hình thức làm việc linh hoạt."
+    }
+  ],
+  "tuVung": [
+    { "en": "conventional retirement age", "vi": "độ tuổi nghỉ hưu truyền thống" },
+    { "en": "abrupt retirement", "vi": "việc nghỉ hưu đột ngột" },
+    { "en": "cognitive decline", "vi": "sự suy giảm nhận thức" },
+    { "en": "strained public pension budgets", "vi": "ngân sách lương hưu công đang chịu nhiều áp lực" },
+    { "en": "acute skill shortages", "vi": "tình trạng thiếu hụt kỹ năng nghiêm trọng" },
+    { "en": "physically punishing trades", "vi": "các nghề lao động thể chất nặng nhọc" },
+    { "en": "chronic joint pain", "vi": "đau khớp mãn tính" },
+    { "en": "phased retirement", "vi": "nghỉ hưu từng phần (giảm dần giờ làm)" },
+    { "en": "pension safety nets", "vi": "lưới an sinh lương hưu" },
+    { "en": "retain experienced employees", "vi": "giữ chân nhân sự giàu kinh nghiệm" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "In recent years, more people around the world have stayed in their jobs after reaching the traditional retirement age. Although this trend can create difficulties for some workers, I believe it is mostly a positive development for both individuals and society.\n\nOn the one hand, continuing to work past sixty or sixty-five brings several clear benefits. Firstly, remaining employed helps older people stay mentally active and socially connected. Many retirees feel lonely when they suddenly stop working, whereas having a job gives them a daily routine and a sense of purpose. Moreover, working longer allows them to earn extra income to cover rising living costs and healthcare expenses. In addition, companies benefit because senior staff possess a useful knowledge and practical skills that take younger employees many years to develop, which helps businesses maintain high productivity.\n\nOn the other hand, this trend also has noticeable drawbacks. The biggest concern is health, especially for those who do physical jobs such as building or factory work. If they have to continue work in their late sixties just to gain money for their living, they may suffer from serious exhaustion or workplace injuries. Furthermore, some people argue that keeping the older people in senior positions reduces promotion opportunities for young graduates entering the labour market. However, this problem can be eased if employers offer flexible or part-time roles instead of full-time positions.\n\nIn conclusion, working beyond the traditional retirement age is largely a positive change because it supports active ageing, financial security, and economic stability. Nevertheless, governments should still ensure fair pensions so that people in demanding jobs are not forced to keep working.",
+      "nhanXet": [
+        "**TR**: Đưa ra lập trường rõ ràng ngay mở bài và giữ nhất quán tới kết bài (\"mostly a positive development\"), xét cả mặt lợi lẫn mặt bất lợi. Tuy nhiên, cấu trúc \"On the one hand… On the other hand…\" làm bài hơi nghiêng về kiểu liệt kê ưu – nhược chung chung, và ý về năng suất doanh nghiệp (\"maintain high productivity\") mới dừng ở mức khái quát, thiếu ví dụ cụ thể.",
+        "**CC**: Chia 4 đoạn cân đối, logic rõ. Điểm đặc trưng của band 7 là dùng nhiều từ nối khung mẫu ở đầu câu (\"On the one hand\", \"Firstly\", \"Moreover\", \"In addition\", \"On the other hand\", \"Furthermore\", \"In conclusion\").",
+        "**LR**: Từ vựng chủ đề khá ổn (\"a sense of purpose\", \"healthcare expenses\", \"labour market\", \"active ageing\"), nhưng có hai chỗ dùng từ kém tự nhiên: \"physical jobs\" (nên dùng \"physically demanding jobs\" hoặc \"manual labour\") và \"gain money for their living\" (nên dùng \"earn a living\" hoặc \"make ends meet\").",
+        "**GRA**: Có câu phức với \"Although\", \"whereas\", câu điều kiện loại 1 và mệnh đề quan hệ. Còn 3 lỗi ngữ pháp nhỏ phổ biến ở người Việt: (1) \"possess a useful knowledge\" → \"knowledge\" không đếm được, bỏ \"a\" thành \"possess useful knowledge\"; (2) \"continue work\" → sai mẫu động từ, sửa thành \"continue working\" hoặc \"continue to work\"; (3) \"keeping the older people\" → nói khái quát không dùng \"the\", sửa thành \"keeping older people\".",
+        "**Muốn lên band 8.0**: Phân biệt sắc nét giữa làm việc vì TỰ NGUYỆN và làm việc vì BỊ ÉP BUỘC (chi tiết có sẵn trong đề: \"choosing or needing\"); thay ví dụ chung chung bằng một kịch bản cụ thể và bỏ các lỗi mạo từ, danh từ không đếm được."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Longer lifespans and rising living costs mean that leaving the workforce in one's early sixties is no longer automatic. While extended working lives can be harsh for those with no financial alternative, I consider this trend broadly positive, provided it reflects genuine choice and suitable working conditions.\n\nFor both individuals and ageing societies, keeping older adults economically active offers substantial rewards. Abrupt retirement often strips away daily structure, social contact, and a sense of usefulness, contributing to isolation and cognitive decline. A retired civil engineer or schoolteacher who shifts to three days a week mentoring junior colleagues stays intellectually engaged while passing on decades of judgement that cannot be learned from manuals alone. At the macroeconomic level, longer careers directly relieve pressure on strained public pension budgets and healthcare systems. As birth rates fall in many industrialised nations, retaining experienced employees helps essential services—from clinics to local workshops—avoid acute skill shortages.\n\nEven so, the trend becomes deeply troubling whenever necessity rather than preference keeps older people at work. A pension that fails to cover basic bills leaves workers in physically punishing trades—such as construction, warehousing, or hospital care—facing chronic joint pain and burnout if they cannot afford to step down. Critics also warn that older employees block younger entrants from advancing, yet this assumes a fixed number of jobs. In practice, phased retirement and advisory contracts let veteran staff complement rather than displace younger recruits, while differentiated pension rules can allow earlier exit for strenuous occupations.\n\nOverall, working past the conventional retirement age is a welcome adaptation to longer, healthier lives, benefiting personal wellbeing and national finances alike. Its value, however, rests on strong pension safety nets and flexible roles so that older workers remain employed because they want to, not because they must.",
+      "nhanXet": [
+        "**TR**: Bám cực sát sắc thái của đề bài (\"choosing or needing\") để xây dựng lập trường có điều kiện chặt chẽ từ mở bài đến kết bài (\"broadly positive, provided it reflects genuine choice\"). Thân 1 phát triển sâu hai tầng cá nhân và vĩ mô với ví dụ sống động (kỹ sư/giáo viên làm 3 ngày/tuần kèm nhân viên trẻ). Thân 2 xử lý thẳng mặt trái ở nghề lao động nặng và phản biện lập luận \"chiếm việc của người trẻ\" bằng khái niệm \"phased retirement\" và \"differentiated pension rules\".",
+        "**CC**: Chuyển mạch tự nhiên nhờ câu chủ đề rõ vai trò và các liên kết ý kín đáo (\"For both individuals and ageing societies…\", \"At the macroeconomic level…\", \"Even so…\", \"In practice…\"). Không hề có chuỗi từ nối máy móc.",
+        "**LR**: Diễn đạt sắc sảo, giàu collocation chuẩn xác: \"strips away daily structure\", \"cognitive decline\", \"passing on decades of judgement\", \"strained public pension budgets\", \"physically punishing trades\", \"complement rather than displace\", \"pension safety nets\".",
+        "**GRA**: Kiểm soát tốt nhiều cấu trúc phức tạp mà câu vẫn gọn: liên từ điều kiện \"provided\", cụm phân từ chỉ kết quả (\"contributing to…\", \"benefiting…\"), dấu gạch ngang chêm giải thích (\"—from clinics to local workshops—\"), cấu trúc song song đắt giá ở câu kết (\"because they want to, not because they must\"). Không mắc lỗi ngữ pháp.",
+        "**Muốn lên band 8.5–9.0**: Có thể bổ sung một mệnh đề ngắn về vai trò đào tạo lại kỹ năng số của doanh nghiệp để người lao động lớn tuổi thực sự trụ vững trong vai trò bán thời gian."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu được cả mặt tốt và mặt xấu nhưng chủ yếu trình bày theo kiểu hai vế ưu – nhược chung chung (\"maintain high productivity\"), chưa khai thác sâu sự đối lập giữa \"chọn\" và \"bị ép\" trong đề.",
+      "band8": "Đặt ranh giới rõ giữa tự nguyện và bắt buộc ngay từ mở bài (\"provided it reflects genuine choice\"), đưa ví dụ cụ thể (kỹ sư/giáo viên làm 3 ngày/tuần) và phản biện trực diện nỗi lo cạnh tranh với lao động trẻ."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc vào bộ từ nối khung mẫu \"On the one hand\", \"Firstly\", \"Moreover\", \"On the other hand\", \"Furthermore\".",
+      "band8": "Điều hướng mạch văn bằng trật tự từ cá nhân đến vĩ mô (\"At the macroeconomic level\") và nhượng bộ tự nhiên (\"Even so\", \"In practice\"), không lộ từ nối liệt kê."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng một số cụm chưa chuẩn tự nhiên như \"physical jobs\" và \"gain money for their living\".",
+      "band8": "Sử dụng collocation tinh tế, chính xác theo văn phong học thuật như \"abrupt retirement\", \"physically punishing trades\", \"phased retirement\" và \"complement rather than displace\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp dai dẳng: \"a useful knowledge\" (mạo từ trước danh từ không đếm được), \"continue work\" (mẫu động từ) và \"the older people\" (dư mạo từ).",
+      "band8": "Phối hợp linh hoạt mệnh đề điều kiện \"provided\", cụm phân từ, thành phần chêm bằng gạch ngang và cấu trúc song song nhấn mạnh (\"because they want to, not because they must\") hoàn toàn sạch lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Older workers have a valuable knowledge and many experiences.",
+      "dung": "Older workers have valuable knowledge and extensive experience.",
+      "viSao": "\"Knowledge\" không đếm được nên không dùng \"a\"; \"experience\" mang nghĩa kinh nghiệm nghề nghiệp cũng không đếm được (chỉ dùng số nhiều \"experiences\" khi nói về các sự việc/trải nghiệm cụ thể)."
+    },
+    {
+      "sai": "Many retirees want to continue work after 65.",
+      "dung": "Many retirees want to continue working / to work after 65.",
+      "viSao": "Sau động từ \"continue\" phải là V-ing hoặc to-V, không dùng động từ nguyên mẫu không \"to\"."
+    },
+    {
+      "sai": "The older people often face health problems.",
+      "dung": "Older people / The elderly often face health problems.",
+      "viSao": "Khi nói chung về một nhóm người bằng danh từ số nhiều (\"older people\"), không thêm \"the\"; chỉ dùng \"the\" trước tính từ hoá danh từ như \"the elderly\"."
+    },
+    {
+      "sai": "They have to work to gain money for their living.",
+      "dung": "They have to work to earn a living / to make ends meet.",
+      "viSao": "Tiếng Anh không nói \"gain money for one's living\"; cụm tự nhiên là \"earn a living\" (kiếm sống) hoặc \"make ends meet\" (trang trải cuộc sống)."
+    },
+    {
+      "sai": "Kết bài viết \"In conclusion, this trend has both positive and negative effects\" mà không chốt thiên về hướng nào.",
+      "dung": "Chốt rõ xu hướng chung là tích cực hay tiêu cực (kèm điều kiện cụ thể nếu có), ví dụ \"broadly positive, provided that…\".",
+      "viSao": "Đề hỏi \"Is this a positive or negative development?\" yêu cầu lập trường dứt khoát; né tránh chọn phe khiến Task Response bị kẹt ở band 6.0–6.5."
+    }
+  ]
+}

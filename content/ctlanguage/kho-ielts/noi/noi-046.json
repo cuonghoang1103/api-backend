@@ -1,0 +1,218 @@
+{
+  "id": "noi-046",
+  "nhom": "do-vat",
+  "ten": "A piece of technology you could not live without",
+  "tenVi": "Một thiết bị công nghệ bạn không thể sống thiếu",
+  "moTa": "Part 1: everyday technology & screen habits · Part 2: a piece of technology you rely on heavily · Part 3: dependence on personal devices and resilience",
+  "part1": [
+    {
+      "chuDe": "Everyday technology",
+      "cau": [
+        "Which electronic device do you reach for first in the morning?",
+        "Have you bought any new gadgets over the past year?",
+        "What annoys you most when a piece of technology stops working properly?"
+      ]
+    },
+    {
+      "chuDe": "Screen habits",
+      "cau": [
+        "Do you ever try to take a break from screens at the weekend?",
+        "Do you think you rely on technology more than your parents do?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a piece of technology that you rely on heavily and would find hard to live without.\n\nYou should say:\n• what this piece of technology is\n• how long you have been using it\n• what you mainly use it for\n\nand explain why it would be difficult for you to manage without it.",
+    "goiY": [
+      "Chọn một thiết bị bạn thật sự gắn bó hằng ngày trong học tập hoặc công việc (laptop cá nhân, điện thoại thông minh, tai nghe chống ồn, máy đọc sách) — tránh kể chung chung kiểu \"it is very useful and convenient\" mà hãy mô tả cụ thể đời máy/hoàn cảnh mua và thói quen dùng thật của bạn.",
+      "Đi đúng 4 ý thẻ và dồn trọng tâm cho ý cuối: giới thiệu thiết bị + cách bạn có nó → thời gian sử dụng → 2 nhóm công dụng chính (công việc/học tập và việc cá nhân) → chứng minh vì sao khó sống thiếu bằng MỘT tình huống sự cố cụ thể (hỏng sạc, mất máy tạm thời ngay sát hạn chót).",
+      "Phối hợp tự nhiên các thì và cấu trúc giả định: hiện tại hoàn thành tiếp diễn (\"I've been using it almost nonstop for nearly three years\"), câu chẻ để làm rõ lý do sâu hơn phần cứng (\"What makes it genuinely hard to replace isn't…, but…\"), quá khứ đơn kể sự cố, và đảo ngữ điều kiện loại 2 ở câu kết (\"Were my laptop to break tomorrow, I'd feel…\").",
+      "Dùng cụm động từ và collocation tự nhiên đúng chủ đề công nghệ: \"pick up second-hand\", \"double as\", \"run local servers\", \"hop on video calls\", \"give out\" (hỏng), \"grind to a halt\" (đình trệ), \"ate up half a day\".",
+      "Khép bài bằng phép so sánh ngắn với một thiết bị khác (như điện thoại thông minh không thể thay thế bàn phím đầy đủ và khả năng đa nhiệm của laptop) để câu trả lời có chiều sâu phân tích thay vì chỉ lặp lại \"it is very important to me\"."
+    ],
+    "cauChot": [
+      "Do you think you would ever switch to a simpler alternative?",
+      "Have you ever had to go without it for a few days?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Dependence on personal devices",
+      "cau": [
+        "How has everyday reliance on digital devices changed the way people work and study compared with twenty years ago?",
+        "Why do many people feel anxious when they are separated from their phones or laptops even for a few hours?",
+        "To what extent does convenience from smart devices make people less capable of solving problems on their own?"
+      ]
+    },
+    {
+      "chuDe": "Resilience and future technology",
+      "cau": [
+        "What would happen if a major city lost internet access and mobile networks for an entire week?",
+        "Do you think future technology will become less visible in our lives or even more intrusive than it is today?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a piece of technology that you rely on heavily and would find hard to live without.",
+      "band": "Band 7.0",
+      "s": "Well, the piece of technology I couldn't really live without is my laptop — I mean, a second-hand ultrabook that I bought in my second year of university. It's not the newest model, actually, just a light silver fourteen-inch laptop that fits easily into my backpack.\n\nI've had it since almost three years now. I saved up from a part-time tutoring job, and then my parents helped cover the rest so I wouldn't have to borrow computers at the campus lab anymore. Even though it's getting a bit old, it still run smoothly for most of my daily tasks.\n\nBecause I recently graduated in software engineering and started working as a junior developer, I basically use it for almost everything. During the day, I write code, test web applications, and do online meetings with my teammates. And then in the evening, I use it to read technical articles, watch lectures, and practise for IELTS. Actually, it's also where I store all my study notes and personal documents, so it basically acts like my whole desk.\n\nTo be honest, managing without it would be a huge problem. Last year, the charging port broke for two days — sorry, three days — right before a group project deadline. Trying to finish heavy works on a phone screen was impossible, and borrowing a friend's laptop meant setting up all my coding tools from zero. That short break made me realise how much of my work, learning, and communication depends on that single machine, so losing it would completely disrupt my routine.",
+      "phanTich": [
+        "**FC**: Bài trả lời đủ 4 ý theo đúng thứ tự thẻ, có ví dụ sự cố hỏng cổng sạc giúp chứng minh ý cuối khá thuyết phục. Tuy nhiên còn lặp từ đệm và từ nối (\"actually\" 2 lần, \"basically\" 2 lần, \"and then\" 2 lần) và có 2 chỗ tự sửa nhẹ (\"— I mean, a second-hand ultrabook…\", \"for two days — sorry, three days —\"). Nhịp phát triển ý tốt nhưng đoạn 3 còn mang dáng dấp liệt kê chức năng.",
+        "**LR**: Vốn từ chủ đề công nghệ đủ rõ (\"second-hand ultrabook\", \"campus lab\", \"test web applications\", \"charging port\", \"disrupt my routine\"). Có 2 chỗ dùng chưa chuẩn collocation giữ bài ở band 7: \"do online meetings\" (nên dùng \"join / attend online meetings\" hoặc \"hop on video calls\") và \"heavy works\" (\"work\" không đếm được ở nghĩa công việc — nên đổi thành \"demanding tasks\" hoặc \"heavy workloads\"); ngoài ra \"from zero\" dịch hơi sát tiếng Việt, tự nhiên hơn là \"from scratch\".",
+        "**GRA**: Có câu phức khá tốt (\"Even though…\", \"so I wouldn't have to…\", \"Trying to finish… was impossible\", \"how much of… depends on…\"). Nhưng mắc 3 lỗi ngữ pháp nhỏ điển hình: nhầm \"since\" với \"for\" trong \"I've had it since almost three years\" (phải là \"for almost three years\"), quên chia ngôi thứ ba số ít ở \"it still run smoothly\" (\"it still runs smoothly\"), và dùng sai danh từ không đếm được ở \"heavy works\".",
+        "**P**: Chú ý trọng âm từ nhiều âm tiết: \"technology\" /tekˈnɒlədʒi/ âm hai, \"applications\" /ˌæplɪˈkeɪʃnz/ âm ba, \"technical\" /ˈteknɪkl/ âm đầu, \"documents\" /ˈdɒkjumənts/ âm đầu, \"communication\" /kəˌmjuːnɪˈkeɪʃn/ âm bốn. Bật rõ âm cuối /z/ ở \"runs\", \"depends\", \"tools\" và đuôi -ed /ɪd/ ở \"graduated\", \"started\"."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a piece of technology that you rely on heavily and would find hard to live without.",
+      "band": "Band 8.0",
+      "s": "The piece of technology I'd genuinely struggle to live without is my laptop, a slim fourteen-inch machine I picked up second-hand during my second year at university. I've been using it almost nonstop for nearly three years, after scraping together savings from a part-time coding gig and getting a small contribution from my parents.\n\nFor a junior software developer like me, it's far more than an entertainment device — it's essentially my entire workspace folded into a backpack. Most weekdays, I rely on it to write and debug code, run local servers, and hop on video calls with teammates across town. Outside work hours, it doubles as my study desk: it's where I organise technical notes, take timed IELTS practice tests, and handle routine chores like banking or updating my CV.\n\nWhat makes it genuinely hard to replace isn't just the hardware itself, but the custom setup I've built on it over time. Every shortcut, code editor, and synced folder is tuned to the way I think and work. I got a sharp reminder of how dependent I am last semester when the charging port gave out three days before a major project deadline. Almost overnight, my productivity ground to a halt. Borrowing a classmate's spare laptop got me through the emergency, but reinstalling tools and chasing down missing files ate up half a day.\n\nOf course, a smartphone can cover quick messages or maps, but it can't replicate a full keyboard and proper multitasking. Were my laptop to break tomorrow, I'd feel far more cut off from my livelihood than if I lost my phone.",
+      "phanTich": [
+        "**FC**: Bố cục chặt, phát triển sâu thay vì chỉ liệt kê công dụng: giới thiệu máy và câu chuyện mua máy → phân đôi hai vai trò công việc và học tập → đào sâu vào lý do cốt lõi (môi trường làm việc cá nhân hoá chứ không chỉ phần cứng) kèm kỷ niệm hỏng cổng sạc → chốt bằng so sánh sắc bén với điện thoại. Chuyển ý tự nhiên, hoàn toàn không dùng từ nối lặp hay tự sửa vì thiếu từ.",
+        "**LR**: Từ vựng công nghệ và đời sống rất chính xác, tự nhiên đúng văn nói: \"picked up second-hand\", \"scraping together savings\", \"coding gig\", \"doubles as my study desk\", \"custom setup\", \"tuned to the way I think\", \"gave out\" (hỏng bất ngờ), \"chasing down missing files\", \"ate up half a day\", \"livelihood\". Thành ngữ \"ground to a halt\" (đình trệ hoàn toàn) dùng đúng một lần, tạo lực nhấn rõ rệt.",
+        "**GRA**: Cấu trúc phức phong phú, dùng tự nhiên như người bản ngữ: mệnh đề quan hệ rút gọn (\"a slim fourteen-inch machine I picked up…\"), hiện tại hoàn thành tiếp diễn (\"I've been using it…\"), câu chẻ đối lập (\"What makes it genuinely hard to replace isn't…, but…\"), cụm danh động từ làm chủ ngữ (\"reinstalling tools and chasing down missing files ate up…\"), và đảo ngữ điều kiện loại 2 ở câu kết (\"Were my laptop to break tomorrow, I'd feel…\").",
+        "**P**: Trọng âm chuẩn Anh–Anh: \"genuinely\" /ˈdʒenjuɪnli/ âm đầu, \"contribution\" /ˌkɒntrɪˈbjuːʃn/ âm ba, \"essentially\" /ɪˈsenʃəli/ âm hai, \"productivity\" /ˌprɒdʌkˈtɪvəti/ âm ba, \"emergency\" /ɪˈmɜːdʒənsi/ âm hai, \"livelihood\" /ˈlaɪvlihʊd/ âm đầu. Nhấn tương phản \"isn't just the HARDware itself, / but the CUStom setup\" và hạ giọng dứt khoát ở \"ground to a HALT\"; nối âm mượt \"picked‿up\", \"gave‿out\", \"ate‿up half‿a day\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "What annoys you most when a piece of technology stops working properly?",
+      "band": "Band 8.0",
+      "s": "Honestly, it's the unpredictable timing more than the breakdown itself. A laptop never seems to freeze on a quiet Sunday afternoon — it always picks the exact moment you're ten minutes away from a deadline or mid-way through an important call. What makes it even more frustrating is when there's no clear error message, so you end up wasting twenty minutes restarting the device and guessing what went wrong.",
+      "phanTich": [
+        "**FC**: Vào thẳng trọng tâm bằng một góc nhìn tinh tế (\"the unpredictable timing more than the breakdown itself\"), minh hoạ ngay bằng tình huống ai cũng từng gặp rồi bồi thêm lớp khó chịu thứ hai (không có thông báo lỗi rõ ràng). Độ dài gọn khoảng 70 từ, tự nhiên như hội thoại thật.",
+        "**LR**: Diễn đạt sống động, chuẩn sắc thái bực mình nhẹ kiểu văn nói: \"unpredictable timing\", \"the breakdown itself\", \"freeze\", \"mid-way through\", \"end up wasting\", \"guessing what went wrong\".",
+        "**GRA**: Câu chẻ \"it's the unpredictable timing…\", nhân hoá hóm hỉnh \"it always picks the exact moment…\", cấu trúc nâng cấp ý \"What makes it even more frustrating is when…\", và cụm song song \"restarting the device and guessing what went wrong\".",
+        "**P**: Trọng âm: \"unpredictable\" /ˌʌnprɪˈdɪktəbl/ âm ba, \"frustrating\" /frʌˈstreɪtɪŋ/ âm hai, \"deadline\" /ˈdedlaɪn/ âm đầu. Nhấn mạnh tương phản \"on a QUIet Sunday afternoon\" với \"the exACT moment\", tạo ngữ điệu tự nhiên có cảm xúc."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent does convenience from smart devices make people less capable of solving problems on their own?",
+      "band": "Band 8.0",
+      "s": "I think it definitely dulls certain everyday skills, though I wouldn't go as far as saying it makes us helpless overall. Navigation is the obvious example: most people my age, myself included, rely so heavily on map apps that we struggle to read a neighbourhood layout once our phone battery dies. The same applies to mental arithmetic or remembering phone numbers. At the same time, it's worth asking whether offloading routine tasks is necessarily a bad thing. If a device handles the small, repetitive stuff, it frees up mental space for more complex problem-solving — like debugging code or planning a project. So I'd say smart technology doesn't destroy our problem-solving ability so much as shift it towards different kinds of challenges, provided we still keep a few basic backup habits.",
+      "phanTich": [
+        "**FC**: Trả lời câu hỏi mức độ theo khung cân bằng chuẩn band 8: thừa nhận tác động làm cùn một số kỹ năng đời thường (minh hoạ trực tiếp bằng bản đồ, tính nhẩm) → lật góc nhìn bằng câu hỏi phản biện (\"whether offloading routine tasks is necessarily a bad thing\") → chỉ ra mặt được (giải phóng bộ nhớ cho bài toán phức tạp hơn) → đúc kết có điều kiện rõ ràng (\"provided we still keep a few basic backup habits\").",
+        "**LR**: Cụm từ phân tích chính xác, sắc gọn: \"dulls certain everyday skills\", \"I wouldn't go as far as saying\", \"neighbourhood layout\", \"mental arithmetic\", \"offloading routine tasks\", \"frees up mental space\", \"backup habits\". Hoàn toàn không sáo rỗng.",
+        "**GRA**: Cấu trúc nhượng bộ \"though\", chêm tự nhận \"myself included\", cấu trúc kết quả \"so heavily… that…\", mệnh đề danh ngữ \"whether offloading… is…\", mẫu tương phản tinh tế \"doesn't destroy X so much as shift it towards Y\", và mệnh đề điều kiện với \"provided\".",
+        "**P**: Trọng âm: \"navigation\" /ˌnævɪˈɡeɪʃn/ âm ba, \"arithmetic\" /əˈrɪθmətɪk/ âm hai (danh từ), \"necessarily\" /ˌnesəˈserəli/ âm ba, \"repetitive\" /rɪˈpetətɪv/ âm hai. Nhấn tương phản \"doesn't deSTROY our problem-solving ability / so much as SHIFT it\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if a major city lost internet access and mobile networks for an entire week?",
+      "band": "Band 8.0",
+      "s": "The first forty-eight hours would probably be chaotic, because so much basic urban infrastructure now assumes constant connectivity. In a city like Ho Chi Minh City, cashless QR payments have become the default at everything from supermarkets to street stalls, so without networks even buying groceries or paying for a ride would suddenly stall. Hospitals and banks usually have backup lines, of course, but remote workers, delivery drivers, and small shops would take an immediate hit. Interestingly, though, if the outage stretched past day three, I suspect people would adapt faster than we expect — falling back on cash, paper notices, and face-to-face coordination. So the biggest consequence wouldn't just be the economic disruption; it would be a wake-up call about how fragile a hyper-connected city really is.",
+      "phanTich": [
+        "**FC**: Câu hỏi giả định lớn ⇒ chia diễn biến theo hai mốc thời gian rất thuyết phục (48 giờ đầu hỗn loạn vì thanh toán QR và giao vận phụ thuộc mạng → sau ngày thứ ba con người bắt đầu xoay xở quay lại tiền mặt và giao tiếp trực tiếp), rồi khép lại bằng hệ quả sâu xa nhất (lời cảnh tỉnh về sự mong manh của đô thị siêu kết nối).",
+        "**LR**: Từ vựng sắc bén, gần thực tế Việt Nam hiện đại: \"urban infrastructure\", \"constant connectivity\", \"cashless QR payments\", \"the default\", \"backup lines\", \"take an immediate hit\", \"the outage\", \"falling back on\", \"wake-up call\", \"hyper-connected city\".",
+        "**GRA**: Điều kiện loại 2 xuyên suốt tự nhiên (\"would probably be…\", \"would suddenly stall\", \"if the outage stretched…, I suspect people would adapt…\"), cụm phân từ bổ sung sau dấu gạch ngang (\"falling back on…\"), và cấu trúc nhấn tương phản \"wouldn't just be…; it would be…\".",
+        "**P**: Trọng âm: \"chaotic\" /keɪˈɒtɪk/ âm hai (ch = /k/), \"infrastructure\" /ˈɪnfrəstrʌktʃə/ âm đầu, \"connectivity\" /ˌkɒnekˈtɪvəti/ âm ba, \"coordination\" /kəʊˌɔːdɪˈneɪʃn/ âm bốn, \"fragile\" /ˈfrædʒaɪl/ âm đầu (Anh–Anh đọc /-aɪl/, khác Anh–Mỹ /-əl/). Ngắt rõ tại dấu chấm phẩy câu cuối và nhấn \"a WAKE-up call\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 có đủ 4 ý và ví dụ hỏng cổng sạc tốt, nhưng lặp các từ đệm/nối (\"actually\", \"basically\", \"and then\" mỗi từ 2 lần), ngập ngừng tự sửa 2 chỗ (\"— I mean, a second-hand ultrabook…\", \"for two days — sorry, three days —\") và đoạn 3 còn kể kiểu liệt kê hoạt động.",
+      "band8": "Bài 8 triển khai theo chiều sâu từ phần cứng sang hệ sinh thái làm việc cá nhân hoá (\"What makes it genuinely hard to replace isn't just the hardware itself, but the custom setup…\"), nối ý liền mạch không từ đệm lặp và kết bằng phép đối chiếu sắc gọn với điện thoại."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 diễn đạt rõ ý nhưng mắc lỗi kết hợp từ và dịch sát nghĩa: \"do online meetings\" (thay vì \"join/attend meetings\" hoặc \"hop on video calls\"), \"heavy works\" (thay vì \"demanding tasks / heavy workloads\") và \"from zero\" (thay vì \"from scratch\").",
+      "band8": "Bài 8 dùng cụm từ chuẩn bản ngữ và gợi hình cao (\"picked up second-hand\", \"scraping together savings\", \"doubles as my study desk\", \"gave out\", \"chasing down missing files\", \"ate up half a day\", \"livelihood\") kèm một thành ngữ đặt đúng điểm rơi (\"ground to a halt\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 có câu phức nhưng sót 3 lỗi ngữ pháp cơ bản: nhầm \"since\" với \"for\" cho khoảng thời gian (\"since almost three years\"), quên chia động từ ngôi 3 số ít (\"it still run smoothly\") và chia số nhiều danh từ không đếm được (\"heavy works\").",
+      "band8": "Bài 8 kiểm soát ngữ pháp sạch lỗi và đa dạng cấu trúc khó một cách tự nhiên: hiện tại hoàn thành tiếp diễn (\"I've been using it…\"), mệnh đề quan hệ rút gọn, câu chẻ phủ định – đối lập (\"What makes it… isn't…, but…\") và đảo ngữ điều kiện loại 2 (\"Were my laptop to break tomorrow, I'd feel…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có các điểm dễ nuốt âm cuối /s/ /z/ đúng vào vị trí sai chia động từ (\"runs\", \"depends\") và hai chỗ tự sửa (\"I mean…\", \"sorry…\") làm nhịp điệu hơi đứt quãng.",
+      "band8": "Bài 8 tạo được điểm nhấn ngữ điệu tự nhiên nhờ các cặp tương phản (\"isn't just the HARDware itself, but the CUStom setup\") và nhịp dứt khoát ở câu ngắn tạo cao trào (\"Almost overnight, my productivity ground to a HALT\")."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "double as something",
+      "vi": "kiêm luôn vai trò của thứ gì khác",
+      "viDu": "Because my studio apartment is tiny, my dining table doubles as my home office during the week."
+    },
+    {
+      "en": "give out",
+      "vi": "bất ngờ hỏng, ngừng hoạt động (máy móc, pin, bộ phận)",
+      "viDu": "My laptop battery finally gave out right in the middle of an online technical interview."
+    },
+    {
+      "en": "grind to a halt",
+      "vi": "chậm dần rồi đình trệ hoàn toàn",
+      "viDu": "Whenever the office Wi-Fi drops, half of our team's workflow grinds to a halt."
+    },
+    {
+      "en": "eat up time",
+      "vi": "ngốn mất rất nhiều thời gian",
+      "viDu": "Reinstalling all my development tools on a borrowed computer ate up an entire afternoon."
+    },
+    {
+      "en": "custom setup",
+      "vi": "cấu hình / môi trường thiết lập riêng theo thói quen cá nhân",
+      "viDu": "It isn't the laptop itself I'd miss most, but the custom setup I've spent years refining."
+    },
+    {
+      "en": "offload routine tasks",
+      "vi": "giao bớt các việc lặp đi lặp lại (cho thiết bị/phần mềm)",
+      "viDu": "Using calendar alerts lets us offload routine tasks so we can focus on deeper work."
+    },
+    {
+      "en": "free up mental space",
+      "vi": "giải phóng dung lượng trí óc / giảm tải đầu óc",
+      "viDu": "Keeping notes synced across devices frees up mental space when you're juggling several deadlines."
+    },
+    {
+      "en": "constant connectivity",
+      "vi": "trạng thái kết nối mạng liên tục không gián đoạn",
+      "viDu": "Modern delivery apps and QR payment systems rely heavily on constant connectivity."
+    },
+    {
+      "en": "fall back on something",
+      "vi": "quay về dùng phương án dự phòng khi cái chính hỏng",
+      "viDu": "When the banking app went down, shoppers had to fall back on physical cash."
+    },
+    {
+      "en": "a wake-up call",
+      "vi": "một hồi chuông cảnh tỉnh",
+      "viDu": "Losing internet access for two days was a wake-up call about how few offline backups we keep."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I've had this laptop since three years.",
+      "dung": "I've had this laptop for three years.",
+      "viSao": "Dùng \"for\" với khoảng thời gian (\"for three years\") và chỉ dùng \"since\" với mốc thời gian cụ thể (\"since 2023\", \"since my second year\")."
+    },
+    {
+      "sai": "I use my laptop to do heavy works and do online meetings.",
+      "dung": "I use my laptop for demanding tasks and to join online meetings.",
+      "viSao": "\"Work\" mang nghĩa công việc là danh từ không đếm được (không thêm \"s\"), và tiếng Anh không dùng \"do a meeting\" mà dùng \"join / attend / hold a meeting\"."
+    },
+    {
+      "sai": "My laptop still run very smoothly.",
+      "dung": "My laptop still runs very smoothly.",
+      "viSao": "Chủ ngữ số ít \"My laptop\" ở hiện tại đơn bắt buộc chia \"runs\" và bật âm cuối /z/; người Việt rất hay rơi âm này khi nói nhanh."
+    },
+    {
+      "sai": "I had to set up all my apps from zero.",
+      "dung": "I had to set up all my apps from scratch.",
+      "viSao": "\"From zero\" là dịch word-by-word từ \"từ con số không\"; cách nói tự nhiên trong tiếng Anh là \"from scratch\"."
+    },
+    {
+      "sai": "Đọc \"technology\" nhấn âm đầu /ˈteknɒlədʒi/ hoặc \"chaotic\" thành /ˈtʃeɪɒtɪk/.",
+      "dung": "\"technology\" đọc /tekˈnɒlədʒi/ (nhấn âm hai); \"chaotic\" đọc /keɪˈɒtɪk/ (ch đọc là /k/, nhấn âm hai).",
+      "viSao": "Nhầm trọng âm \"technical\" (âm đầu) sang \"technology\" (âm hai) và đọc \"ch\" thành /tʃ/ trong từ gốc Hy Lạp (\"chaotic\", \"character\", \"architecture\") là lỗi phát âm rất phổ biến."
+    }
+  ]
+}

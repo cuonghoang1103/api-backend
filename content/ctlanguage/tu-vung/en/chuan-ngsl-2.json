@@ -1,0 +1,2051 @@
+{
+ "ma": "chuan-ngsl-2",
+ "nn": "en",
+ "ten": "Bù NGSL · từ thông dụng còn thiếu · 2",
+ "moTa": "Từ trong 2.800 từ thông dụng nhất tiếng Anh (NGSL) mà kho chưa có — nền cho Reading/Listening IELTS: supplier, assistance, proof, wealth…",
+ "nhom": "ielts",
+ "cap": "B2",
+ "tu": [
+  {
+   "chu": "aside",
+   "doc": "/əˈsaɪd/",
+   "loai": "adv",
+   "nghia": "sang một bên, ra riêng; gác lại",
+   "cap": "B2",
+   "viDu": "She tries to set aside thirty minutes every evening to read before going to bed.",
+   "viDuNghia": "Cô ấy cố gắng dành riêng ra ba mươi phút mỗi tối để đọc sách trước khi đi ngủ.",
+   "cumTu": [
+    "set aside",
+    "put aside",
+    "step aside",
+    "aside from"
+   ],
+   "hoTu": [
+    "side (n)",
+    "beside (prep)"
+   ],
+   "ghiChu": "Nhấn âm hai /əˈsaɪd/ với âm cuối /d/. Tránh nhầm \"aside from\" (ngoài ... ra) với \"beside\" (ở ngay bên cạnh về vị trí); \"set aside time/money\" là cụm rất hay dùng trong cả văn nói lẫn văn viết."
+  },
+  {
+   "chu": "secondly",
+   "doc": "/ˈsekəndli/",
+   "loai": "adv",
+   "nghia": "thứ hai là (liệt kê ý)",
+   "cap": "B1",
+   "viDu": "Secondly, public transport reduces daily traffic jams and saves students a lot of money.",
+   "viDuNghia": "Thứ hai là, giao thông công cộng giúp giảm ùn tắc hằng ngày và tiết kiệm cho sinh viên rất nhiều tiền.",
+   "cumTu": [
+    "firstly ... secondly",
+    "firstly, secondly, thirdly",
+    "secondly, we should consider"
+   ],
+   "hoTu": [
+    "second (num)",
+    "secondary (adj)"
+   ],
+   "ghiChu": "Luôn có dấu phẩy ngay sau \"Secondly,\" khi đứng đầu câu trong bài luận IELTS Writing Task 2. Nên dùng đồng bộ cặp \"Firstly... Secondly...\" hoặc \"First... Second...\", tránh trộn lẫn hai kiểu."
+  },
+  {
+   "chu": "criticism",
+   "doc": "/ˈkrɪtɪsɪzəm/",
+   "loai": "n",
+   "nghia": "sự chỉ trích, lời phê bình; sự đánh giá",
+   "cap": "B2",
+   "viDu": "A good designer learns to accept constructive criticism without taking it personally.",
+   "viDuNghia": "Một nhà thiết kế giỏi biết cách đón nhận lời góp ý mang tính xây dựng mà không tự ái.",
+   "cumTu": [
+    "constructive criticism",
+    "face criticism",
+    "draw criticism",
+    "open to criticism"
+   ],
+   "hoTu": [
+    "criticize (v)",
+    "critic (n)",
+    "critical (adj)"
+   ],
+   "ghiChu": "Lưu ý cách đọc đuôi \"-ism\" là /ɪzəm/ (hai âm tiết nhẹ, có âm /z/), nhấn âm đầu /ˈkrɪ-/. Thường dùng như danh từ không đếm được (\"a lot of criticism\"), đừng nhầm với \"critic\" (nhà phê bình)."
+  },
+  {
+   "chu": "examination",
+   "doc": "/ɪɡˌzæmɪˈneɪʃn/",
+   "loai": "n",
+   "nghia": "kỳ thi, bài kiểm tra; sự xem xét, khám bệnh",
+   "cap": "B1",
+   "viDu": "All first-year students must pass a written examination at the end of the semester.",
+   "viDuNghia": "Tất cả sinh viên năm nhất phải vượt qua bài thi viết vào cuối học kỳ.",
+   "cumTu": [
+    "medical examination",
+    "entrance examination",
+    "final examination",
+    "under examination"
+   ],
+   "hoTu": [
+    "examine (v)",
+    "examiner (n)",
+    "exam (n)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm bốn /-ˈneɪ-/, âm đầu đọc là /ɪɡz-/ (không đọc /eks-/). Sắc thái trang trọng hơn \"exam\", thường dùng trong văn bản nhà trường, y tế (\"medical examination\") và văn viết học thuật."
+  },
+  {
+   "chu": "silence",
+   "doc": "/ˈsaɪləns/",
+   "loai": "n",
+   "nghia": "sự im lặng, sự yên tĩnh",
+   "cap": "B1",
+   "viDu": "The library room fell into complete silence as soon as the test timer started.",
+   "viDuNghia": "Phòng thư viện chìm vào im lặng hoàn toàn ngay khi đồng hồ làm bài bắt đầu chạy.",
+   "cumTu": [
+    "complete silence",
+    "break the silence",
+    "in silence",
+    "awkward silence"
+   ],
+   "hoTu": [
+    "silent (adj)",
+    "silently (adv)",
+    "silencer (n)"
+   ],
+   "ghiChu": "Người Việt hay nhầm \"silence\" (danh từ - sự im lặng) với \"silent\" (tính từ - im lặng), nên nói \"stay silent\" hoặc \"in silence\" thay vì dùng sai \"be silence\". Nhấn âm đầu /ˈsaɪ-/ và bật âm cuối /s/."
+  },
+  {
+   "chu": "differ",
+   "doc": "/ˈdɪfə/",
+   "loai": "v",
+   "nghia": "khác nhau, khác biệt; bất đồng ý kiến",
+   "cap": "B2",
+   "viDu": "Rental prices in the city center differ greatly from those in the suburbs.",
+   "viDuNghia": "Giá thuê nhà ở trung tâm thành phố chênh lệch rất lớn so với khu vực ngoại ô.",
+   "cumTu": [
+    "differ from",
+    "differ greatly",
+    "differ in",
+    "agree to differ"
+   ],
+   "hoTu": [
+    "different (adj)",
+    "difference (n)",
+    "differently (adv)"
+   ],
+   "ghiChu": "Đi với giới từ \"from\" khi so sánh hai đối tượng (\"A differs from B\") và \"in\" khi nêu khía cạnh khác biệt (\"differ in size\"). Là động từ nên không đi sau \"be\" (KHÔNG viết \"A is differ from B\")."
+  },
+  {
+   "chu": "intellectual",
+   "doc": "/ˌɪntəˈlektʃuəl/",
+   "loai": "adj",
+   "nghia": "thuộc trí tuệ, thiên về tư duy",
+   "cap": "B2",
+   "viDu": "Reading history books gives him the intellectual challenge he misses at his daily job.",
+   "viDuNghia": "Đọc sách lịch sử mang lại cho anh ấy thử thách trí tuệ mà công việc hằng ngày không có.",
+   "cumTu": [
+    "intellectual property",
+    "intellectual ability",
+    "intellectual challenge",
+    "intellectual development"
+   ],
+   "hoTu": [
+    "intellect (n)",
+    "intellectually (adv)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm ba /-ˈlek-/, phần \"-tu-\" đọc là /tʃu/. Phân biệt với \"intelligent\" (thông minh): \"intellectual\" nhấn mạnh hoạt động trí óc, học thuật và tư duy sâu."
+  },
+  {
+   "chu": "origin",
+   "doc": "/ˈɒrɪdʒɪn/",
+   "loai": "n",
+   "nghia": "nguồn gốc, xuất xứ",
+   "cap": "B2",
+   "viDu": "Always check the country of origin on the label before buying imported fruit.",
+   "viDuNghia": "Hãy luôn kiểm tra nước xuất xứ trên nhãn mác trước khi mua trái cây nhập khẩu.",
+   "cumTu": [
+    "country of origin",
+    "point of origin",
+    "trace the origin",
+    "social origin"
+   ],
+   "hoTu": [
+    "original (adj)",
+    "originally (adv)",
+    "originate (v)"
+   ],
+   "ghiChu": "Nhấn âm đầu /ˈɒr-/, trong khi tính từ \"original\" nhấn âm hai /əˈrɪdʒ-/ — lỗi đổi sai trọng âm này rất phổ biến ở người Việt. Hay dùng trong cụm \"country of origin\" hoặc \"the origin of\" trong IELTS Writing."
+  },
+  {
+   "chu": "supplier",
+   "doc": "/səˈplaɪə/",
+   "loai": "n",
+   "nghia": "nhà cung cấp, đơn vị cung ứng",
+   "cap": "B2",
+   "viDu": "Our cafe switched to a local coffee supplier to get fresher beans at lower cost.",
+   "viDuNghia": "Quán cà phê của chúng tôi đã chuyển sang một nhà cung cấp địa phương để có hạt tươi hơn với giá rẻ hơn.",
+   "cumTu": [
+    "main supplier",
+    "reliable supplier",
+    "raw material supplier",
+    "switch suppliers"
+   ],
+   "hoTu": [
+    "supply (v)",
+    "supply (n)"
+   ],
+   "ghiChu": "Nhấn âm hai /səˈplaɪə/, tránh đọc âm đầu thành /sʌp-/ giống \"supper\". Phân biệt với \"manufacturer\" (hãng trực tiếp chế tạo): \"supplier\" là bên cung ứng hàng hóa hoặc dịch vụ cho bạn."
+  },
+  {
+   "chu": "acquisition",
+   "doc": "/ˌækwɪˈzɪʃn/",
+   "loai": "n",
+   "nghia": "sự tiếp thu, sự đạt được; thương vụ thâu tóm",
+   "cap": "C1",
+   "viDu": "Daily reading plays a central role in second language acquisition for adult learners.",
+   "viDuNghia": "Việc đọc sách hằng ngày đóng vai trò cốt lõi trong quá trình tiếp thu ngoại ngữ ở người trưởng thành.",
+   "cumTu": [
+    "language acquisition",
+    "skill acquisition",
+    "mergers and acquisitions",
+    "recent acquisition"
+   ],
+   "hoTu": [
+    "acquire (v)",
+    "acquisitive (adj)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm ba /-ˈzɪ-/, âm \"qu\" đọc /kw/ và \"s\" đọc /z/. Từ mang sắc thái trang trọng, rất hay dùng trong văn viết kinh tế (\"mergers and acquisitions\") và giáo dục (\"language acquisition\")."
+  },
+  {
+   "chu": "deeply",
+   "doc": "/ˈdiːpli/",
+   "loai": "adv",
+   "nghia": "sâu sắc, hết sức; một cách sâu (hít thở)",
+   "cap": "B2",
+   "viDu": "She was deeply touched when her students wrote handmade thank-you cards for her.",
+   "viDuNghia": "Cô ấy đã vô cùng xúc động khi học trò tự tay viết thiệp cảm ơn tặng mình.",
+   "cumTu": [
+    "deeply concerned",
+    "deeply moved",
+    "breathe deeply",
+    "deeply rooted"
+   ],
+   "hoTu": [
+    "deep (adj)",
+    "depth (n)",
+    "deepen (v)"
+   ],
+   "ghiChu": "Đọc nguyên âm dài /iː/ để không nhầm với \"dip\". Khác với \"deep\" (cũng làm trạng từ chỉ khoảng cách vật lý như \"dig deep\"), \"deeply\" chủ yếu đi với cảm xúc hoặc mức độ trừu tượng (\"deeply sorry\", \"deeply affected\")."
+  },
+  {
+   "chu": "assistance",
+   "doc": "/əˈsɪstəns/",
+   "loai": "n",
+   "nghia": "sự giúp đỡ, sự hỗ trợ",
+   "cap": "B2",
+   "viDu": "Please contact the front desk if you need any assistance with your hotel booking.",
+   "viDuNghia": "Quý khách vui lòng liên hệ quầy lễ tân nếu cần hỗ trợ gì về việc đặt phòng khách sạn.",
+   "cumTu": [
+    "financial assistance",
+    "technical assistance",
+    "offer assistance",
+    "need assistance"
+   ],
+   "hoTu": [
+    "assist (v)",
+    "assistant (n)"
+   ],
+   "ghiChu": "Đừng nhầm \"assistance\" (sự hỗ trợ, đuôi \"-ce\") với \"assistant\" (trợ lý, người hỗ trợ, đuôi \"-t\"). Trang trọng hơn \"help\", là danh từ không đếm được, rất chuẩn khi viết email công việc hoặc báo cáo."
+  },
+  {
+   "chu": "variation",
+   "doc": "/ˌveəriˈeɪʃn/",
+   "loai": "n",
+   "nghia": "sự biến đổi, độ chênh lệch; biến thể",
+   "cap": "B2",
+   "viDu": "There is a wide variation in apartment rents depending on how close they are to metro stations.",
+   "viDuNghia": "Giá thuê căn hộ chênh lệch rất lớn tùy thuộc vào khoảng cách tới các ga tàu điện.",
+   "cumTu": [
+    "regional variation",
+    "seasonal variation",
+    "wide variation",
+    "variation in"
+   ],
+   "hoTu": [
+    "vary (v)",
+    "various (adj)",
+    "variety (n)",
+    "variable (adj)"
+   ],
+   "ghiChu": "Nhấn âm ba /-ˈeɪ-/, thường đi với giới từ \"in\" (\"variation in price\"). Phân biệt với \"variety\" (sự đa dạng về chủng loại): \"variation\" nhấn mạnh sự thay đổi hoặc mức chênh lệch của cùng một yếu tố."
+  },
+  {
+   "chu": "proof",
+   "doc": "/pruːf/",
+   "loai": "n",
+   "nghia": "bằng chứng, chứng cứ; giấy tờ chứng minh",
+   "cap": "B2",
+   "viDu": "The bank asked me to bring a utility bill as proof of my current address.",
+   "viDuNghia": "Ngân hàng yêu cầu tôi mang hóa đơn điện nước để làm giấy tờ chứng minh địa chỉ hiện tại.",
+   "cumTu": [
+    "proof of identity",
+    "proof of address",
+    "living proof",
+    "clear proof"
+   ],
+   "hoTu": [
+    "prove (v)",
+    "proven (adj)",
+    "waterproof (adj)"
+   ],
+   "ghiChu": "Phân biệt âm cuối với động từ: danh từ \"proof\" kết thúc bằng âm vô thanh /f/, còn động từ \"prove\" kết thúc bằng âm hữu thanh /v/. Thường dùng không đếm được (\"proof of...\"), mang tính khẳng định chắc chắn hơn \"evidence\"."
+  },
+  {
+   "chu": "representation",
+   "doc": "/ˌreprɪzenˈteɪʃn/",
+   "loai": "n",
+   "nghia": "sự đại diện; sự thể hiện, mô tả",
+   "cap": "C1",
+   "viDu": "Young employees called for better representation on the company's annual planning committee.",
+   "viDuNghia": "Các nhân viên trẻ kêu gọi tăng cường sự đại diện của họ trong ủy ban lập kế hoạch thường niên của công ty.",
+   "cumTu": [
+    "legal representation",
+    "visual representation",
+    "equal representation",
+    "fair representation"
+   ],
+   "hoTu": [
+    "represent (v)",
+    "representative (n)",
+    "representative (adj)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm bốn /-ˈteɪ-/, âm giữa là /z/ chứ không phải /s/. Đừng nhầm với \"representative\" (người đại diện) hay \"presentation\" (bài thuyết trình)."
+  },
+  {
+   "chu": "preparation",
+   "doc": "/ˌprepəˈreɪʃn/",
+   "loai": "n",
+   "nghia": "sự chuẩn bị; công tác sửa soạn",
+   "cap": "B1",
+   "viDu": "Good preparation helped me stay confident throughout the entire job interview.",
+   "viDuNghia": "Sự chuẩn bị kỹ lưỡng đã giúp tôi giữ được sự tự tin suốt cả buổi phỏng vấn xin việc.",
+   "cumTu": [
+    "in preparation for",
+    "make preparations",
+    "exam preparation",
+    "careful preparation"
+   ],
+   "hoTu": [
+    "prepare (v)",
+    "prepared (adj)",
+    "preparatory (adj)"
+   ],
+   "ghiChu": "Chú ý nguyên âm âm tiết đầu là /e/ (/ˌprep-/), khác với động từ \"prepare\" (/prɪˈpeə/). Động từ đi kèm chuẩn là \"make preparations for\" (số nhiều) hoặc cụm \"in preparation for\", không nói \"do preparation\"."
+  },
+  {
+   "chu": "edition",
+   "doc": "/ɪˈdɪʃn/",
+   "loai": "n",
+   "nghia": "ấn bản, phiên bản xuất bản (sách, báo)",
+   "cap": "B2",
+   "viDu": "The university bookstore just received the latest edition of our introductory economics textbook.",
+   "viDuNghia": "Hiệu sách của trường vừa nhập về ấn bản mới nhất của cuốn giáo trình kinh tế học nhập môn.",
+   "cumTu": [
+    "latest edition",
+    "limited edition",
+    "special edition",
+    "revised edition"
+   ],
+   "hoTu": [
+    "edit (v)",
+    "editor (n)",
+    "editorial (adj)"
+   ],
+   "ghiChu": "Rất dễ nghe nhầm với \"addition\" (/əˈdɪʃn/ - sự thêm vào) vì phát âm gần giống nhau. \"Edition\" dùng cho ấn phẩm xuất bản hoặc phiên bản sản phẩm đặc biệt (\"limited edition\"), khác với \"version\" (phiên bản phần mềm, bản kể)."
+  },
+  {
+   "chu": "retail",
+   "doc": "/ˈriːteɪl/",
+   "loai": "n",
+   "nghia": "ngành bán lẻ; việc bán lẻ",
+   "cap": "B2",
+   "viDu": "After graduating, Minh worked in retail for two years before moving into marketing.",
+   "viDuNghia": "Sau khi tốt nghiệp, Minh làm trong ngành bán lẻ hai năm trước khi chuyển sang marketing.",
+   "cumTu": [
+    "retail price",
+    "retail store",
+    "work in retail",
+    "retail sector"
+   ],
+   "hoTu": [
+    "retailer (n)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm tiết đầu /ˈriː-/, tránh đọc thành /rɪˈteɪl/. Phân biệt với wholesale (bán sỉ); ở nghĩa ngành bán lẻ, retail là danh từ không đếm được."
+  },
+  {
+   "chu": "wire",
+   "doc": "/ˈwaɪə/",
+   "loai": "n",
+   "nghia": "dây kim loại; dây điện",
+   "cap": "B1",
+   "viDu": "Be careful not to trip over the loose wire behind the television.",
+   "viDuNghia": "Cẩn thận kẻo vấp phải sợi dây điện bị lỏng sau tivi.",
+   "cumTu": [
+    "copper wire",
+    "electric wire",
+    "barbed wire",
+    "wire fence"
+   ],
+   "hoTu": [
+    "wireless (adj)",
+    "wiring (n)"
+   ],
+   "ghiChu": "Phát âm có âm trượt /aɪə/, không đọc ngắn thành /waɪ/. Dây kim loại mảnh hay dây điện nhỏ dùng wire, còn dây cáp lớn hoặc cáp mạng thường dùng cable."
+  },
+  {
+   "chu": "gay",
+   "doc": "/ɡeɪ/",
+   "loai": "adj",
+   "nghia": "đồng tính nam; đồng tính",
+   "cap": "B1",
+   "viDu": "The university club creates a welcoming space for gay students on campus.",
+   "viDuNghia": "Câu lạc bộ của trường tạo ra một không gian cởi mở cho sinh viên đồng tính trong khuôn viên.",
+   "cumTu": [
+    "gay rights",
+    "gay couple",
+    "gay community"
+   ],
+   "ghiChu": "Đây là từ trung tính, lịch sự và thông dụng trong giao tiếp hiện đại. Tránh dùng gay với nghĩa miệt thị hay chê bai trong tiếng Anh."
+  },
+  {
+   "chu": "inch",
+   "doc": "/ɪntʃ/",
+   "loai": "n",
+   "nghia": "inch (đơn vị đo chiều dài khoảng 2,54 cm)",
+   "cap": "B1",
+   "viDu": "The shelf was two inches too wide to fit beside my desk.",
+   "viDuNghia": "Chiếc kệ rộng hơn hai inch nên không đặt vừa cạnh bàn làm việc của tôi.",
+   "cumTu": [
+    "square inch",
+    "inch by inch",
+    "within inches of"
+   ],
+   "ghiChu": "Chú ý âm cuối /tʃ/, nhiều người Việt hay đọc thiếu thành /ɪn/; số nhiều là inches (/ˈɪntʃɪz/). Đơn vị này rất phổ biến ở Mỹ và Anh khi nói về kích thước màn hình hoặc chiều cao."
+  },
+  {
+   "chu": "governor",
+   "doc": "/ˈɡʌvənə/",
+   "loai": "n",
+   "nghia": "thống đốc; người đứng đầu bang hoặc cơ quan",
+   "cap": "B2",
+   "viDu": "The state governor announced a new fund to repair damaged rural roads.",
+   "viDuNghia": "Thống đốc bang đã công bố một quỹ mới để sửa chữa các tuyến đường nông thôn bị hư hại.",
+   "cumTu": [
+    "state governor",
+    "bank governor",
+    "prison governor"
+   ],
+   "hoTu": [
+    "govern (v)",
+    "government (n)",
+    "governance (n)"
+   ],
+   "ghiChu": "Âm tiết đầu đọc là /ˈɡʌv-/, không đọc theo mặt chữ thành /ˈɡɒv-/. Ở Mỹ, governor chỉ thống đốc bang; ở Anh, từ này còn dùng cho thống đốc ngân hàng trung ương hoặc giám đốc trại giam."
+  },
+  {
+   "chu": "ease",
+   "doc": "/iːz/",
+   "loai": "v",
+   "nghia": "làm dịu bớt, giảm nhẹ; nới lỏng",
+   "cap": "B2",
+   "viDu": "A warm cup of ginger tea helped ease her sore throat before bed.",
+   "viDuNghia": "Một tách trà gừng ấm giúp làm dịu cơn đau họng của cô ấy trước khi ngủ.",
+   "cumTu": [
+    "ease pain",
+    "ease tension",
+    "ease restrictions",
+    "ease traffic"
+   ],
+   "hoTu": [
+    "easy (adj)",
+    "easily (adv)",
+    "uneasy (adj)"
+   ],
+   "ghiChu": "Phát âm có nguyên âm dài /iː/ và âm cuối hữu thanh /z/, tránh đọc thành /ɪs/. Ngoài nghĩa động từ, ease còn là danh từ rất hay gặp trong cụm with ease (dễ dàng) và at ease (thoải mái)."
+  },
+  {
+   "chu": "specialist",
+   "doc": "/ˈspeʃəlɪst/",
+   "loai": "n",
+   "nghia": "chuyên gia; bác sĩ chuyên khoa",
+   "cap": "B1",
+   "viDu": "Our family doctor referred my father to a heart specialist at the city hospital.",
+   "viDuNghia": "Bác sĩ gia đình đã giới thiệu bố tôi đến khám bác sĩ chuyên khoa tim mạch ở bệnh viện thành phố.",
+   "cumTu": [
+    "medical specialist",
+    "marketing specialist",
+    "see a specialist",
+    "specialist in"
+   ],
+   "hoTu": [
+    "special (adj)",
+    "specialise (v)",
+    "speciality (n)"
+   ],
+   "ghiChu": "Đi với giới từ in (a specialist in finance), không dùng about. Chú ý phụ âm cuối /st/ và đọc gọn /ˈspeʃəlɪst/ thay vì tách nặng từng âm tiết."
+  },
+  {
+   "chu": "crack",
+   "doc": "/kræk/",
+   "loai": "n",
+   "nghia": "vết nứt, khe nứt; tiếng rắc",
+   "cap": "B2",
+   "viDu": "I dropped my phone on the tiles and noticed a thin crack across the screen.",
+   "viDuNghia": "Tôi làm rơi điện thoại xuống nền gạch và thấy một vết nứt mảnh chạy ngang màn hình.",
+   "cumTu": [
+    "a tiny crack",
+    "a crack in the wall",
+    "crack of dawn"
+   ],
+   "hoTu": [
+    "cracked (adj)",
+    "cracker (n)"
+   ],
+   "ghiChu": "Đừng quên phụ âm cuối /k/ để tránh nghe nhầm thành từ khác. Crack cũng rất hay dùng làm động từ với nghĩa làm nứt hoặc giải mã (crack a code)."
+  },
+  {
+   "chu": "grand",
+   "doc": "/ɡrænd/",
+   "loai": "adj",
+   "nghia": "hoành tráng, bề thế; lớn lao",
+   "cap": "B2",
+   "viDu": "The historic hotel has a grand staircase made of white marble in the lobby.",
+   "viDuNghia": "Khách sạn cổ kính ấy có một cầu thang bề thế bằng đá cẩm thạch trắng ngay sảnh chính.",
+   "cumTu": [
+    "grand opening",
+    "grand total",
+    "grand plan",
+    "grand hotel"
+   ],
+   "hoTu": [
+    "grandly (adv)",
+    "grandeur (n)"
+   ],
+   "ghiChu": "Mang sắc thái sang trọng, ấn tượng hoặc quy mô lớn, khác với big chỉ đơn thuần là to. Trong văn nói thân mật, a grand còn dùng làm danh từ chỉ 1.000 đô la hoặc 1.000 bảng Anh."
+  },
+  {
+   "chu": "crew",
+   "doc": "/kruː/",
+   "loai": "n",
+   "nghia": "phi hành đoàn, thủy thủ đoàn; ê-kíp làm việc",
+   "cap": "B1",
+   "viDu": "The cabin crew welcomed passengers warmly and helped everyone find their seats.",
+   "viDuNghia": "Tiếp viên trên khoang nồng nhiệt chào đón hành khách và giúp mọi người tìm đúng chỗ ngồi.",
+   "cumTu": [
+    "cabin crew",
+    "film crew",
+    "crew member",
+    "ground crew"
+   ],
+   "ghiChu": "Phát âm là /kruː/ với nguyên âm dài /uː/, tránh đọc thành /krjuː/. Trong Anh-Anh, danh từ tập hợp crew có thể chia động từ số ít hoặc số nhiều tùy nhấn mạnh tập thể hay từng cá nhân."
+  },
+  {
+   "chu": "pupil",
+   "doc": "/ˈpjuːpl/",
+   "loai": "n",
+   "nghia": "học sinh (tiểu học, trung học); đồng tử mắt",
+   "cap": "B1",
+   "viDu": "Every pupil in the class received a free library card at the start of term.",
+   "viDuNghia": "Mỗi học sinh trong lớp đều được phát thẻ thư viện miễn phí vào đầu học kỳ.",
+   "cumTu": [
+    "primary school pupil",
+    "former pupil",
+    "dilated pupil"
+   ],
+   "ghiChu": "Người Anh dùng pupil cho học sinh tiểu học và trung học, còn student dùng cho sinh viên đại học (người Mỹ dùng student cho mọi cấp). Chú ý âm /juː/ ở âm tiết đầu, tránh đọc thành /ˈpuːpɪl/."
+  },
+  {
+   "chu": "anymore",
+   "doc": "/ˌeniˈmɔː/",
+   "loai": "adv",
+   "nghia": "nữa, không còn nữa",
+   "cap": "B1",
+   "viDu": "I used to drink coffee late at night, but I do not anymore.",
+   "viDuNghia": "Trước đây tôi hay uống cà phê khuya, nhưng giờ thì không uống nữa.",
+   "cumTu": [
+    "not anymore",
+    "don't live here anymore"
+   ],
+   "ghiChu": "Thường đặt ở cuối câu phủ định hoặc câu hỏi, tránh dùng phủ định kép trong văn viết chuẩn. Anh-Anh truyền thống hay viết tách hai từ là any more."
+  },
+  {
+   "chu": "supporter",
+   "doc": "/səˈpɔːtə/",
+   "loai": "n",
+   "nghia": "người ủng hộ; cổ động viên",
+   "cap": "B1",
+   "viDu": "Thousands of enthusiastic supporters cheered for the national team despite the heavy rain.",
+   "viDuNghia": "Hàng nghìn cổ động viên cuồng nhiệt vẫn reo hò cổ vũ đội tuyển quốc gia bất chấp cơn mưa lớn.",
+   "cumTu": [
+    "football supporter",
+    "strong supporter",
+    "supporter of"
+   ],
+   "hoTu": [
+    "support (v)",
+    "supportive (adj)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm tiết thứ hai /-ˈpɔː-/, âm đầu giảm nhẹ thành /sə-/. Khi nói người ủng hộ ai hay quan điểm nào, đi với giới từ of (a supporter of green energy)."
+  },
+  {
+   "chu": "pace",
+   "doc": "/peɪs/",
+   "loai": "n",
+   "nghia": "tốc độ, nhịp độ; bước đi",
+   "cap": "B2",
+   "viDu": "Moving from a quiet town to Ho Chi Minh City, he loved the fast pace of life.",
+   "viDuNghia": "Chuyển từ thị trấn yên bình lên TP. Hồ Chí Minh, anh ấy rất thích nhịp sống hối hả nơi đây.",
+   "cumTu": [
+    "pace of life",
+    "keep pace with",
+    "at your own pace",
+    "set the pace"
+   ],
+   "hoTu": [
+    "pacing (n)"
+   ],
+   "ghiChu": "Rất hay dùng trong IELTS Speaking và Writing với cụm pace of life (nhịp sống) hoặc keep pace with (bắt kịp). Đừng nhầm mặt chữ hay cách đọc với peace (/piːs/, hòa bình)."
+  },
+  {
+   "chu": "heavily",
+   "doc": "/ˈhevɪli/",
+   "loai": "adv",
+   "nghia": "rất nhiều, dữ dội; nặng nề",
+   "cap": "B1",
+   "viDu": "Many small businesses still rely heavily on social media to reach young customers.",
+   "viDuNghia": "Nhiều doanh nghiệp nhỏ vẫn phụ thuộc rất nhiều vào mạng xã hội để tiếp cận khách hàng trẻ.",
+   "cumTu": [
+    "rain heavily",
+    "rely heavily on",
+    "heavily influenced",
+    "breathe heavily"
+   ],
+   "hoTu": [
+    "heavy (adj)",
+    "heaviness (n)"
+   ],
+   "ghiChu": "Không dùng strongly để nói mưa to hay phụ thuộc nhiều; tiếng Anh tự nhiên phải dùng rain heavily và rely heavily on. Đọc nguyên âm ngắn /e/ ở âm đầu, không đọc thành /iː/."
+  },
+  {
+   "chu": "terrorist",
+   "doc": "/ˈterərɪst/",
+   "loai": "n",
+   "nghia": "kẻ khủng bố",
+   "cap": "B2",
+   "viDu": "International agencies share intelligence to stop terrorists before they can strike.",
+   "viDuNghia": "Các cơ quan quốc tế chia sẻ thông tin tình báo để ngăn chặn những kẻ khủng bố trước khi chúng ra tay.",
+   "cumTu": [
+    "terrorist attack",
+    "terrorist group",
+    "suspected terrorist"
+   ],
+   "hoTu": [
+    "terror (n)",
+    "terrorism (n)",
+    "terrorise (v)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm tiết đầu /ˈte-/, nhớ bật âm cuối /st/. Từ này vừa là danh từ vừa hay đứng trước danh từ khác làm định ngữ như terrorist attack, tránh nhầm với terrorism (chủ nghĩa khủng bố)."
+  },
+  {
+   "chu": "mom",
+   "doc": "/mɒm/",
+   "loai": "n",
+   "nghia": "mẹ, má",
+   "cap": "B1",
+   "viDu": "I call my mom every Sunday evening to catch up on family news.",
+   "viDuNghia": "Tối Chủ nhật nào tôi cũng gọi điện cho mẹ để hỏi thăm chuyện gia đình.",
+   "cumTu": [
+    "working mom",
+    "single mom",
+    "stay-at-home mom"
+   ],
+   "hoTu": [
+    "mommy (n)"
+   ],
+   "ghiChu": "Là cách gọi thân mật kiểu Anh-Mỹ; trong Anh-Anh chuẩn thường viết và đọc là mum (/mʌm/). Khi viết bài luận học thuật hoặc IELTS Writing Task 2, nên dùng mother thay vì mom."
+  },
+  {
+   "chu": "satisfaction",
+   "doc": "/ˌsætɪsˈfækʃn/",
+   "loai": "n",
+   "nghia": "sự hài lòng, sự mãn nguyện",
+   "cap": "B2",
+   "viDu": "Finishing a difficult project on time always gives me a deep sense of satisfaction.",
+   "viDuNghia": "Hoàn thành đúng hạn một dự án khó luôn mang lại cho tôi cảm giác hài lòng sâu sắc.",
+   "cumTu": [
+    "job satisfaction",
+    "customer satisfaction",
+    "sense of satisfaction",
+    "with satisfaction"
+   ],
+   "hoTu": [
+    "satisfy (v)",
+    "satisfied (adj)",
+    "satisfactory (adj)",
+    "dissatisfaction (n)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm tiết thứ ba /-ˈfæk-/, khác với động từ satisfy (/ˈsætɪsfaɪ/). Là danh từ không đếm được nên không thêm -s; rất hữu ích trong IELTS với cụm job satisfaction."
+  },
+  {
+   "chu": "territory",
+   "doc": "/ˈterətəri/",
+   "loai": "n",
+   "nghia": "lãnh thổ; địa bàn, khu vực",
+   "cap": "B2",
+   "viDu": "Each sales manager is responsible for building client relationships across a specific territory.",
+   "viDuNghia": "Mỗi quản lý kinh doanh phụ trách xây dựng quan hệ khách hàng trong một địa bàn nhất định.",
+   "cumTu": [
+    "uncharted territory",
+    "national territory",
+    "sales territory",
+    "defend territory"
+   ],
+   "hoTu": [
+    "territorial (adj)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm tiết đầu /ˈte-/, trong Anh-Anh đọc gọn thành /ˈterətəri/ hoặc /ˈterətri/, không nhấn vào âm -to-. Nghĩa bóng uncharted territory (lĩnh vực chưa từng khám phá) rất hay gặp trong báo chí."
+  },
+  {
+   "chu": "badly",
+   "doc": "/ˈbædli/",
+   "loai": "adv",
+   "nghia": "tệ, kém; nghiêm trọng; rất nhiều",
+   "cap": "B1",
+   "viDu": "Several coastal villages were badly damaged after the tropical storm hit overnight.",
+   "viDuNghia": "Nhiều ngôi làng ven biển bị hư hại nặng nề sau khi cơn bão nhiệt đới đổ bộ trong đêm.",
+   "cumTu": [
+    "badly damaged",
+    "badly injured",
+    "need something badly",
+    "do badly"
+   ],
+   "hoTu": [
+    "bad (adj)",
+    "badness (n)"
+   ],
+   "ghiChu": "So sánh hơn và nhất là bất quy tắc: worse và worst, không dùng more badly. Sau động từ cảm giác như feel hay smell dùng tính từ bad (feel bad), còn badly dùng để bổ nghĩa cho hành động hoặc mức độ hư hại."
+  },
+  {
+   "chu": "disorder",
+   "doc": "/dɪsˈɔːdə/",
+   "loai": "n",
+   "nghia": "chứng rối loạn (y học); tình trạng mất trật tự",
+   "cap": "B2",
+   "viDu": "Chronic stress at work can gradually lead to a serious sleep disorder.",
+   "viDuNghia": "Căng thẳng kéo dài trong công việc có thể dần dẫn đến chứng rối loạn giấc ngủ nghiêm trọng.",
+   "cumTu": [
+    "sleep disorder",
+    "eating disorder",
+    "mental disorder",
+    "public disorder"
+   ],
+   "hoTu": [
+    "order (n)",
+    "disorderly (adj)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm tiết thứ hai /-ˈɔː-/. Khi mang nghĩa rối loạn y khoa (sleep disorder), từ này đếm được; khi chỉ tình trạng hỗn loạn xã hội, thường dùng như danh từ không đếm được."
+  },
+  {
+   "chu": "demonstration",
+   "doc": "/ˌdemənˈstreɪʃn/",
+   "loai": "n",
+   "nghia": "cuộc biểu tình; sự trình diễn, minh họa",
+   "cap": "B2",
+   "viDu": "The chef gave a live cooking demonstration to show students how to make fresh noodles.",
+   "viDuNghia": "Đầu bếp đã trình diễn nấu ăn trực tiếp để hướng dẫn sinh viên cách làm mì tươi.",
+   "cumTu": [
+    "peaceful demonstration",
+    "cooking demonstration",
+    "live demonstration",
+    "hold a demonstration"
+   ],
+   "hoTu": [
+    "demonstrate (v)",
+    "demonstrator (n)",
+    "demonstrative (adj)"
+   ],
+   "ghiChu": "Trọng âm chính rơi vào âm tiết thứ ba /-ˈstreɪ-/, khác với động từ demonstrate (/ˈdemənstreɪt/). Trong môi trường công nghệ hay kinh doanh, từ này thường được gọi tắt thân mật là demo."
+  },
+  {
+   "chu": "analyst",
+   "doc": "/ˈænəlɪst/",
+   "loai": "n",
+   "nghia": "nhà phân tích, chuyên viên phân tích",
+   "cap": "B2",
+   "viDu": "She works as a data analyst for a banking group in Hanoi.",
+   "viDuNghia": "Cô ấy làm chuyên viên phân tích dữ liệu cho một tập đoàn ngân hàng ở Hà Nội.",
+   "cumTu": [
+    "data analyst",
+    "financial analyst",
+    "business analyst",
+    "security analyst"
+   ],
+   "hoTu": [
+    "analyse (v)",
+    "analysis (n)",
+    "analytical (adj)"
+   ],
+   "ghiChu": "Người Việt rất hay nhầm chính tả và cách đọc giữa analyst (người phân tích, trọng âm 1 /ˈænəlɪst/) với analysis (sự phân tích, trọng âm 2 /əˈnæləsɪs/). Chú ý phát âm rõ âm cuối /st/."
+  },
+  {
+   "chu": "steel",
+   "doc": "/stiːl/",
+   "loai": "n",
+   "nghia": "thép",
+   "cap": "B1",
+   "viDu": "I bought a stainless steel water bottle to avoid using single-use plastic cups.",
+   "viDuNghia": "Tôi mua một bình nước bằng thép không gỉ để tránh dùng cốc nhựa một lần.",
+   "cumTu": [
+    "stainless steel",
+    "steel bridge",
+    "steel industry",
+    "nerves of steel"
+   ],
+   "ghiChu": "Đồng âm hoàn toàn với động từ steal (ăn cắp), đều đọc là /stiːl/ với nguyên âm dài /iː/, đừng đọc ngắn giống still (/stɪl/). Là danh từ chất liệu không đếm được."
+  },
+  {
+   "chu": "trail",
+   "doc": "/treɪl/",
+   "loai": "n",
+   "nghia": "đường mòn; dấu vết, vệt dài",
+   "cap": "B2",
+   "viDu": "We followed a narrow forest trail for two hours until we reached the waterfall.",
+   "viDuNghia": "Chúng tôi đi theo một con đường mòn nhỏ trong rừng suốt hai tiếng mới tới được thác nước.",
+   "cumTu": [
+    "hiking trail",
+    "mountain trail",
+    "paper trail",
+    "leave a trail"
+   ],
+   "hoTu": [
+    "trailer (n)"
+   ],
+   "ghiChu": "Phân biệt với trial (/ˈtraɪəl/, phiên tòa hoặc thử nghiệm) vì mặt chữ rất dễ nhìn nhầm. Chú ý nguyên âm đôi /eɪ/ và âm cuối /l/."
+  },
+  {
+   "chu": "wealth",
+   "doc": "/welθ/",
+   "loai": "n",
+   "nghia": "sự giàu có, của cải; nguồn dồi dào",
+   "cap": "B2",
+   "viDu": "Reading widely gives students a wealth of ideas for their university essays.",
+   "viDuNghia": "Đọc sách rộng giúp sinh viên có nguồn ý tưởng dồi dào cho các bài luận đại học.",
+   "cumTu": [
+    "a wealth of",
+    "personal wealth",
+    "wealth distribution",
+    "create wealth"
+   ],
+   "hoTu": [
+    "wealthy (adj)"
+   ],
+   "ghiChu": "Là danh từ không đếm được (không nói a wealth hay wealths), ngoại trừ cấu trúc a wealth of + N (rất nhiều...). Đọc nguyên âm ngắn /e/ và âm cuối /θ/, tránh đọc nhầm thành /wiːlθ/ hay /welt/."
+  },
+  {
+   "chu": "extraordinary",
+   "doc": "/ɪkˈstrɔːdɪnəri/",
+   "loai": "adj",
+   "nghia": "phi thường, xuất chúng; lạ thường",
+   "cap": "B2",
+   "viDu": "Her grandmother showed extraordinary patience while teaching everyone how to cook traditional dishes.",
+   "viDuNghia": "Bà của cô ấy thể hiện sự kiên nhẫn phi thường khi dạy mọi người nấu các món ăn truyền thống.",
+   "cumTu": [
+    "extraordinary talent",
+    "extraordinary achievement",
+    "nothing extraordinary"
+   ],
+   "hoTu": [
+    "extraordinarily (adv)",
+    "ordinary (adj)"
+   ],
+   "ghiChu": "Tuy viết là extra + ordinary nhưng không đọc tách thành /ˌekstrəˈɔːdɪnəri/; cách đọc chuẩn Anh-Anh ghép gọn thành /ɪkˈstrɔːdɪnəri/ với trọng âm rơi vào /-ˈstrɔː-/. Vì mang nghĩa cực độ nên tránh dùng với very."
+  },
+  {
+   "chu": "adviser",
+   "doc": "/ədˈvaɪzə/",
+   "loai": "n",
+   "nghia": "cố vấn, người tư vấn",
+   "cap": "B2",
+   "viDu": "Before choosing my final-year courses, I booked a meeting with my academic adviser.",
+   "viDuNghia": "Trước khi đăng ký môn năm cuối, tôi đã đặt lịch hẹn gặp cố vấn học tập của mình.",
+   "cumTu": [
+    "academic adviser",
+    "financial adviser",
+    "legal adviser",
+    "special adviser"
+   ],
+   "hoTu": [
+    "advise (v)",
+    "advice (n)",
+    "advisory (adj)"
+   ],
+   "ghiChu": "Cả hai cách viết adviser (phổ biến hơn ở Anh) và advisor (phổ biến hơn ở Mỹ) đều đúng và đọc giống nhau là /ədˈvaɪzə/. Chú ý âm /z/ hữu thanh, khác với danh từ advice (/ədˈvaɪs/)."
+  },
+  {
+   "chu": "depth",
+   "doc": "/depθ/",
+   "loai": "n",
+   "nghia": "độ sâu, chiều sâu; mức độ sâu sắc",
+   "cap": "B2",
+   "viDu": "The swimming pool gradually increases in depth from one metre to over two metres.",
+   "viDuNghia": "Hồ bơi sâu dần từ một mét lên đến hơn hai mét.",
+   "cumTu": [
+    "in depth",
+    "out of your depth",
+    "at a depth of",
+    "depth of knowledge"
+   ],
+   "hoTu": [
+    "deep (adj)",
+    "deeply (adv)",
+    "deepen (v)"
+   ],
+   "ghiChu": "Nguyên âm biến đổi thành /e/ ngắn, không đọc dài là /diːpθ/ theo tính từ deep. Cụm in depth (chuyên sâu, kỹ lưỡng) rất hay dùng trong bài viết và thuyết trình học thuật."
+  },
+  {
+   "chu": "log",
+   "doc": "/lɒɡ/",
+   "loai": "n",
+   "nghia": "khúc gỗ; sổ nhật ký ghi chép",
+   "cap": "B2",
+   "viDu": "We sat on a fallen wooden log to rest and share snacks during the hike.",
+   "viDuNghia": "Chúng tôi ngồi lên một khúc gỗ đổ để nghỉ chân và ăn nhẹ giữa chuyến leo núi.",
+   "cumTu": [
+    "wooden log",
+    "keep a log",
+    "call log",
+    "sleep like a log"
+   ],
+   "hoTu": [
+    "logging (n)",
+    "logger (n)"
+   ],
+   "ghiChu": "Phân biệt rõ âm cuối /ɡ/ với lock (/lɒk/) và lot (/lɒt/). Ngoài nghĩa danh từ, log còn rất quen thuộc trong cụm động từ log in / log out (đăng nhập / đăng xuất)."
+  },
+  {
+   "chu": "inner",
+   "doc": "/ˈɪnə/",
+   "loai": "adj",
+   "nghia": "bên trong; thuộc nội tâm",
+   "cap": "B2",
+   "viDu": "Morning meditation helps her find inner calm before a busy day at the office.",
+   "viDuNghia": "Thiền buổi sáng giúp cô ấy tìm thấy sự bình yên trong tâm trí trước một ngày làm việc bận rộn.",
+   "cumTu": [
+    "inner peace",
+    "inner city",
+    "inner circle",
+    "inner feelings"
+   ],
+   "hoTu": [
+    "innermost (adj)"
+   ],
+   "ghiChu": "Chỉ đứng trước danh từ (inner pocket, inner peace), không đứng một mình sau động từ to be (không nói the pocket is inner). Trái nghĩa trực tiếp là outer."
+  },
+  {
+   "chu": "strip",
+   "doc": "/strɪp/",
+   "loai": "n",
+   "nghia": "dải, mảnh dài hẹp",
+   "cap": "B2",
+   "viDu": "Cut the colourful paper into thin strips before folding them into tiny stars.",
+   "viDuNghia": "Hãy cắt tờ giấy màu thành những dải mỏng trước khi gấp thành các ngôi sao nhỏ.",
+   "cumTu": [
+    "a strip of paper",
+    "comic strip",
+    "strip of land",
+    "power strip"
+   ],
+   "hoTu": [
+    "stripe (n)",
+    "striped (adj)"
+   ],
+   "ghiChu": "Đọc nguyên âm ngắn /ɪ/ (/strɪp/), rất dễ nhầm với stripe (/straɪp/, đường sọc). Khi là động từ, strip mang nghĩa lột bỏ hoặc tước đi (strip away)."
+  },
+  {
+   "chu": "impress",
+   "doc": "/ɪmˈpres/",
+   "loai": "v",
+   "nghia": "gây ấn tượng, làm ai khâm phục",
+   "cap": "B1",
+   "viDu": "Her clear answers and calm attitude really impressed the interview panel.",
+   "viDuNghia": "Những câu trả lời mạch lạc và thái độ bình tĩnh của cô ấy thực sự gây ấn tượng với hội đồng phỏng vấn.",
+   "cumTu": [
+    "impress someone with",
+    "be impressed by",
+    "dress to impress"
+   ],
+   "hoTu": [
+    "impression (n)",
+    "impressive (adj)",
+    "impressed (adj)"
+   ],
+   "ghiChu": "Người Việt hay dùng nhầm giới từ on thay vì with/by (be impressed with/by something). Nhớ phân biệt tính từ impressive (gây ấn tượng) và impressed (cảm thấy ấn tượng)."
+  },
+  {
+   "chu": "vice",
+   "doc": "/vaɪs/",
+   "loai": "n",
+   "nghia": "thói xấu, tệ nạn",
+   "cap": "C1",
+   "viDu": "He joked that buying overpriced iced coffee every afternoon was his only vice.",
+   "viDuNghia": "Anh ấy đùa rằng mua cà phê đá đắt tiền mỗi chiều là thói xấu duy nhất của mình.",
+   "cumTu": [
+    "minor vice",
+    "vice squad",
+    "virtue and vice"
+   ],
+   "ghiChu": "Tránh nhầm với tiền tố vice- mang nghĩa 'phó' trong chức danh (vice president, vice principal) hoặc cụm vice versa (ngược lại). Chú ý âm cuối /s/ vô thanh, không đọc thành /z/."
+  },
+  {
+   "chu": "membership",
+   "doc": "/ˈmembəʃɪp/",
+   "loai": "n",
+   "nghia": "tư cách hội viên, thẻ thành viên; số hội viên",
+   "cap": "B1",
+   "viDu": "I renewed my gym membership for another year because the morning classes keep me active.",
+   "viDuNghia": "Tôi vừa gia hạn thẻ tập gym thêm một năm vì các lớp buổi sáng giúp tôi luôn năng động.",
+   "cumTu": [
+    "gym membership",
+    "membership fee",
+    "renew a membership",
+    "membership card"
+   ],
+   "hoTu": [
+    "member (n)"
+   ],
+   "ghiChu": "Trọng âm giữ ở âm tiết đầu /ˈmem-/. Khi nói tư cách thành viên của một tổ chức, dùng giới từ of (membership of a club) hoặc in (phổ biến trong Anh-Mỹ)."
+  },
+  {
+   "chu": "pure",
+   "doc": "/pjʊə/",
+   "loai": "adj",
+   "nghia": "tinh khiết, nguyên chất; thuần túy",
+   "cap": "B2",
+   "viDu": "We stopped at a small café serving pure honey lemon tea made with local ingredients.",
+   "viDuNghia": "Chúng tôi ghé một quán nhỏ phục vụ trà chanh mật ong nguyên chất pha từ nguyên liệu địa phương.",
+   "cumTu": [
+    "pure water",
+    "pure luck",
+    "pure gold",
+    "pure coincidence"
+   ],
+   "hoTu": [
+    "purely (adv)",
+    "purity (n)",
+    "purify (v)",
+    "impure (adj)"
+   ],
+   "ghiChu": "Đừng bỏ sót âm bán nguyên âm /j/ sau âm /p/ (/pjʊə/), tránh đọc thành /pʊə/ giống poor. Ở nghĩa 'thuần túy' (pure luck, pure chance), pure chỉ đứng trước danh từ."
+  },
+  {
+   "chu": "bloody",
+   "doc": "/ˈblʌdi/",
+   "loai": "adj",
+   "nghia": "đẫm máu; chết tiệt (thông tục, Anh-Anh)",
+   "cap": "B2",
+   "viDu": "The history documentary covered one of the bloodiest battles of the twentieth century.",
+   "viDuNghia": "Bộ phim tài liệu lịch sử đề cập đến một trong những trận đánh đẫm máu nhất thế kỷ hai mươi.",
+   "cumTu": [
+    "bloody nose",
+    "bloody battle",
+    "bloody conflict"
+   ],
+   "hoTu": [
+    "blood (n)",
+    "bleed (v)",
+    "bloodless (adj)"
+   ],
+   "ghiChu": "Âm tiết đầu đọc là /blʌ-/, không đọc là /bluː-/ theo mặt chữ oo. Trong văn nói Anh-Anh, bloody còn dùng để nhấn mạnh kiểu chửi thề nhẹ (bloody hell), nên tuyệt đối tránh dùng nghĩa này trong môi trường trang trọng."
+  },
+  {
+   "chu": "ally",
+   "doc": "/ˈælaɪ/",
+   "loai": "n",
+   "nghia": "đồng minh; người ủng hộ, đồng hành",
+   "cap": "C1",
+   "viDu": "The two neighbouring countries have remained close economic allies for several decades.",
+   "viDuNghia": "Hai quốc gia láng giềng đã duy trì quan hệ đồng minh kinh tế chặt chẽ suốt nhiều thập kỷ.",
+   "cumTu": [
+    "close ally",
+    "key ally",
+    "political ally",
+    "natural ally"
+   ],
+   "hoTu": [
+    "alliance (n)",
+    "allied (adj)"
+   ],
+   "ghiChu": "Danh từ nhấn âm đầu /ˈælaɪ/ (số nhiều allies /ˈælaɪz/), còn khi dùng làm động từ (liên minh) lại nhấn âm hai /əˈlaɪ/. Đừng nhầm mặt chữ và cách đọc với alley (/ˈæli/, con hẻm)."
+  },
+  {
+   "chu": "briefly",
+   "doc": "/ˈbriːfli/",
+   "loai": "adv",
+   "nghia": "ngắn gọn, vắn tắt; trong chốc lát",
+   "cap": "B1",
+   "viDu": "The manager paused briefly to check her notes before answering the client's question.",
+   "viDuNghia": "Chị quản lý dừng lại một chút để xem lại ghi chú trước khi trả lời câu hỏi của khách hàng.",
+   "cumTu": [
+    "speak briefly",
+    "pause briefly",
+    "explain briefly",
+    "briefly mention"
+   ],
+   "hoTu": [
+    "brief (adj)",
+    "briefing (n)"
+   ],
+   "ghiChu": "Nguyên âm dài /iː/ rõ ràng, tránh đọc ngắn thành /brɪfli/. Rất hữu ích trong thuyết trình và IELTS Speaking (như To put it briefly... hoặc Let me briefly explain...) để mở đầu gọn gàng."
+  },
+  {
+   "chu": "newly",
+   "doc": "/ˈnjuːli/",
+   "loai": "adv",
+   "nghia": "mới đây, vừa mới",
+   "cap": "B2",
+   "viDu": "The newly opened library near our campus already attracts hundreds of students every day.",
+   "viDuNghia": "Thư viện mới khai trương gần trường chúng tôi đã thu hút hàng trăm sinh viên mỗi ngày.",
+   "cumTu": [
+    "newly married",
+    "newly opened",
+    "newly built",
+    "newly appointed"
+   ],
+   "hoTu": [
+    "new (adj)",
+    "renew (v)",
+    "newcomer (n)"
+   ],
+   "ghiChu": "Trong Anh-Anh đọc có âm /j/ là /ˈnjuːli/ (Anh-Mỹ thường đọc /ˈnuːli/). Hầu như luôn đứng ngay trước phân từ quá khứ làm tính từ ghép (newly built, newly arrived), không dùng thay cho recently đứng cuối câu."
+  },
+  {
+   "chu": "dealer",
+   "doc": "/ˈdiːlə/",
+   "loai": "n",
+   "nghia": "người buôn bán, đại lý; người chia bài",
+   "cap": "B2",
+   "viDu": "We bought our used scooter from a local dealer who offered a one-year warranty.",
+   "viDuNghia": "Chúng tôi mua chiếc xe máy cũ từ một đại lý địa phương có bảo hành một năm.",
+   "cumTu": [
+    "car dealer",
+    "art dealer",
+    "drug dealer",
+    "authorized dealer"
+   ],
+   "hoTu": [
+    "deal (v)",
+    "deal (n)",
+    "dealing (n)"
+   ],
+   "ghiChu": "Dùng để chỉ người hoặc cửa hàng kinh doanh một mặt hàng cụ thể (như ô tô, tranh), không dùng chung cho mọi người bán lẻ như 'seller'. Chú ý kéo dài nguyên âm /iː/ ở âm tiết đầu."
+  },
+  {
+   "chu": "mate",
+   "doc": "/meɪt/",
+   "loai": "n",
+   "nghia": "bạn thân, bạn cùng phòng/lớp (thân mật); bạn đời (động vật)",
+   "cap": "B1",
+   "viDu": "I am meeting a few mates from university for coffee after work tonight.",
+   "viDuNghia": "Tối nay tan làm tôi sẽ đi uống cà phê với mấy đứa bạn thời đại học.",
+   "cumTu": [
+    "best mate",
+    "flatmate",
+    "classmate",
+    "workmate"
+   ],
+   "hoTu": [
+    "mate (v)",
+    "mating (n)"
+   ],
+   "ghiChu": "Rất phổ biến trong văn nói thân mật ở Anh và Úc (tương đương 'buddy' ở Mỹ), tránh dùng trong bài viết IELTS Academic hoặc email trang trọng. Đừng quên bật âm cuối /t/."
+  },
+  {
+   "chu": "frequency",
+   "doc": "/ˈfriːkwənsi/",
+   "loai": "n",
+   "nghia": "tần suất, mức độ thường xuyên; tần số (sóng, âm thanh)",
+   "cap": "B2",
+   "viDu": "The city increased the frequency of buses on this route during morning rush hour.",
+   "viDuNghia": "Thành phố đã tăng tần suất xe buýt trên tuyến này vào giờ cao điểm buổi sáng.",
+   "cumTu": [
+    "high frequency",
+    "radio frequency",
+    "increase the frequency",
+    "with increasing frequency"
+   ],
+   "hoTu": [
+    "frequent (adj)",
+    "frequently (adv)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm tiết đầu /ˈfriː/, nhiều người Việt hay nhấn nhầm sang âm hai và nuốt âm /w/. Rất hữu ích trong IELTS Writing Task 1 khi mô tả số liệu lặp lại theo thời gian."
+  },
+  {
+   "chu": "involvement",
+   "doc": "/ɪnˈvɒlvmənt/",
+   "loai": "n",
+   "nghia": "sự tham gia, sự dính líu",
+   "cap": "B2",
+   "viDu": "Her active involvement in student clubs helped her build strong teamwork skills.",
+   "viDuNghia": "Việc tích cực tham gia các câu lạc bộ sinh viên đã giúp cô ấy rèn luyện kỹ năng làm việc nhóm tốt.",
+   "cumTu": [
+    "direct involvement",
+    "community involvement",
+    "involvement in",
+    "personal involvement"
+   ],
+   "hoTu": [
+    "involve (v)",
+    "involved (adj)"
+   ],
+   "ghiChu": "Thường đi với giới từ 'in' khi nói tham gia hoạt động (involvement in a project), còn 'with' hay dùng khi chỉ quan hệ tình cảm hoặc dính líu tới ai. Chú ý phát âm rõ âm /v/ trước /m/."
+  },
+  {
+   "chu": "formation",
+   "doc": "/fɔːˈmeɪʃn/",
+   "loai": "n",
+   "nghia": "sự hình thành, sự thành lập; đội hình, cấu tạo địa chất",
+   "cap": "B2",
+   "viDu": "Daily habits play a major role in the formation of a person's character.",
+   "viDuNghia": "Thói quen hằng ngày đóng vai trò lớn trong việc hình thành tính cách của một người.",
+   "cumTu": [
+    "rock formation",
+    "habit formation",
+    "in formation",
+    "the formation of"
+   ],
+   "hoTu": [
+    "form (v)",
+    "form (n)",
+    "formative (adj)"
+   ],
+   "ghiChu": "Người Việt hay nhầm 'formation' (sự hình thành/cấu trúc) với 'information' (thông tin) khi nghe nhanh. Dùng tự nhiên trong văn viết trang trọng và bài IELTS về giáo dục hoặc tự nhiên."
+  },
+  {
+   "chu": "establishment",
+   "doc": "/ɪˈstæblɪʃmənt/",
+   "loai": "n",
+   "nghia": "sự thành lập, thiết lập; cơ sở kinh doanh, tổ chức",
+   "cap": "C1",
+   "viDu": "The establishment of the new coworking space attracted many young freelancers to the area.",
+   "viDuNghia": "Việc thành lập không gian làm việc chung mới đã thu hút nhiều người làm tự do trẻ đến khu vực này.",
+   "cumTu": [
+    "educational establishment",
+    "the establishment of",
+    "business establishment",
+    "medical establishment"
+   ],
+   "hoTu": [
+    "establish (v)",
+    "established (adj)"
+   ],
+   "ghiChu": "Mang sắc thái trang trọng, rất hợp cho IELTS Writing Task 2 khi danh từ hóa động từ 'establish'. Chú ý nhấn âm hai /ˈstæb/, tránh đọc âm đầu thành /e/."
+  },
+  {
+   "chu": "characterize",
+   "doc": "/ˈkærəktəraɪz/",
+   "loai": "v",
+   "nghia": "miêu tả đặc điểm; là nét đặc trưng của",
+   "cap": "B2",
+   "viDu": "Narrow alleys and street food stalls characterize the old quarter of this lively city.",
+   "viDuNghia": "Những con hẻm nhỏ và quán ăn vỉa hè là nét đặc trưng của khu phố cổ ở thành phố sôi động này.",
+   "cumTu": [
+    "be characterized by",
+    "characterize something as",
+    "typically characterize"
+   ],
+   "hoTu": [
+    "character (n)",
+    "characteristic (n)",
+    "characteristic (adj)"
+   ],
+   "ghiChu": "Cấu trúc bị động 'be characterized by + N' rất hay dùng trong IELTS Writing để mô tả đặc điểm nổi bật. Chú ý nhấn âm tiết đầu /ˈkær/, và tiếng Anh-Anh thường viết là 'characterise'."
+  },
+  {
+   "chu": "spin",
+   "doc": "/spɪn/",
+   "loai": "v",
+   "nghia": "quay tròn, xoay tít; kéo sợi",
+   "cap": "B2",
+   "viDu": "The washing machine started to spin loudly during the final ten minutes of the cycle.",
+   "viDuNghia": "Máy giặt bắt đầu vắt quay ầm ĩ trong mười phút cuối của chu trình.",
+   "cumTu": [
+    "spin around",
+    "spin out of control",
+    "make someone's head spin",
+    "spin a web"
+   ],
+   "hoTu": [
+    "spin (n)",
+    "spinner (n)"
+   ],
+   "ghiChu": "Động từ bất quy tắc: spin – spun – spun (không thêm -ed). Khác với 'turn' (rẽ hoặc xoay một góc), 'spin' nhấn mạnh chuyển động quay tròn nhanh quanh trục."
+  },
+  {
+   "chu": "infant",
+   "doc": "/ˈɪnfənt/",
+   "loai": "n",
+   "nghia": "trẻ sơ sinh, trẻ nhỏ (dưới 1 tuổi)",
+   "cap": "B2",
+   "viDu": "Parents should never leave an infant alone on a high bed even for a second.",
+   "viDuNghia": "Cha mẹ không bao giờ nên để trẻ sơ sinh một mình trên giường cao dù chỉ một giây.",
+   "cumTu": [
+    "newborn infant",
+    "infant mortality",
+    "infant formula",
+    "infant care"
+   ],
+   "hoTu": [
+    "infancy (n)",
+    "infantile (adj)"
+   ],
+   "ghiChu": "Trang trọng và mang tính y khoa, báo chí hơn từ 'baby', rất hay gặp trong bài đọc IELTS về y tế và dân số. Chú ý bật rõ cụm âm cuối /nt/ thay vì nuốt âm cuối."
+  },
+  {
+   "chu": "mount",
+   "doc": "/maʊnt/",
+   "loai": "v",
+   "nghia": "gắn lên, lắp đặt; tăng dần (áp lực, chi phí); trèo lên",
+   "cap": "C1",
+   "viDu": "We decided to mount the television on the living room wall to save floor space.",
+   "viDuNghia": "Chúng tôi quyết định treo tivi lên tường phòng khách để tiết kiệm diện tích sàn.",
+   "cumTu": [
+    "mount on the wall",
+    "mount a campaign",
+    "mounting pressure",
+    "mount a horse"
+   ],
+   "hoTu": [
+    "mounted (adj)",
+    "mounting (adj)"
+   ],
+   "ghiChu": "Ngoài nghĩa gắn vật lên bề mặt hay leo lên ngựa, động từ này rất hay xuất hiện ở dạng phân từ 'mounting' (mounting debt/pressure) để chỉ thứ gì đó đang tăng dần. Đừng nhầm với 'mountain' (ngọn núi)."
+  },
+  {
+   "chu": "precisely",
+   "doc": "/prɪˈsaɪsli/",
+   "loai": "adv",
+   "nghia": "chính xác, đúng như vậy",
+   "cap": "B2",
+   "viDu": "The train departed at precisely eight o'clock, leaving several late passengers behind.",
+   "viDuNghia": "Đoàn tàu khởi hành đúng tám giờ chẵn, bỏ lại vài hành khách đến muộn.",
+   "cumTu": [
+    "precisely because",
+    "more precisely",
+    "not precisely",
+    "precisely at"
+   ],
+   "hoTu": [
+    "precise (adj)",
+    "precision (n)",
+    "imprecise (adj)"
+   ],
+   "ghiChu": "Trang trọng và chặt chẽ hơn 'exactly', hay dùng trong văn viết học thuật và trong hội thoại khi đồng tình mạnh mẽ ('Precisely!'). Chú ý nhấn âm hai /ˈsaɪs/ và phát âm rõ âm /s/ ở giữa."
+  },
+  {
+   "chu": "historian",
+   "doc": "/hɪˈstɔːriən/",
+   "loai": "n",
+   "nghia": "nhà sử học",
+   "cap": "B2",
+   "viDu": "A local historian guided our group through the ancient temple and explained its origins.",
+   "viDuNghia": "Một nhà sử học địa phương đã dẫn nhóm chúng tôi tham quan ngôi đền cổ và giải thích nguồn gốc của nó.",
+   "cumTu": [
+    "art historian",
+    "military historian",
+    "leading historian",
+    "local historian"
+   ],
+   "hoTu": [
+    "history (n)",
+    "historic (adj)",
+    "historical (adj)"
+   ],
+   "ghiChu": "Trọng âm chuyển sang âm tiết thứ hai /ˈstɔː/, khác với 'history' (/ˈhɪstri/) nhấn âm đầu. Người Việt rất hay đọc sai trọng âm từ này theo quán tính của từ gốc."
+  },
+  {
+   "chu": "clinical",
+   "doc": "/ˈklɪnɪkl/",
+   "loai": "adj",
+   "nghia": "thuộc lâm sàng, y khoa; lạnh lùng, thiếu cảm xúc",
+   "cap": "C1",
+   "viDu": "The new vaccine must pass three stages of clinical trials before hospitals can use it.",
+   "viDuNghia": "Loại vắc-xin mới phải vượt qua ba giai đoạn thử nghiệm lâm sàng trước khi bệnh viện được phép sử dụng.",
+   "cumTu": [
+    "clinical trial",
+    "clinical psychology",
+    "clinical research",
+    "clinical diagnosis"
+   ],
+   "hoTu": [
+    "clinic (n)",
+    "clinician (n)",
+    "clinically (adv)"
+   ],
+   "ghiChu": "Trong y học chỉ việc khám chữa trực tiếp trên bệnh nhân ('clinical trial'), nhưng khi tả tính cách hay không gian lại mang nghĩa lạnh lùng, thiếu hơi ấm. Nhấn trọng âm ở âm tiết đầu /ˈklɪn/."
+  },
+  {
+   "chu": "charm",
+   "doc": "/tʃɑːm/",
+   "loai": "n",
+   "nghia": "sự quyến rũ, nét duyên dáng; bùa hộ mệnh",
+   "cap": "B2",
+   "viDu": "Despite modern buildings nearby, the quiet riverside neighbourhood has not lost its charm.",
+   "viDuNghia": "Dù có nhiều tòa nhà hiện đại gần đó, khu phố ven sông yên tĩnh này vẫn giữ nguyên nét duyên dáng.",
+   "cumTu": [
+    "lucky charm",
+    "full of charm",
+    "lose its charm",
+    "personal charm"
+   ],
+   "hoTu": [
+    "charm (v)",
+    "charming (adj)",
+    "charmed (adj)"
+   ],
+   "ghiChu": "Khi mang nghĩa 'nét duyên, sức hút' thì là danh từ không đếm được, không dùng 'a charm' (chỉ đếm được khi nghĩa là bùa hay mặt dây trang trí). Tiếng Anh-Anh không đọc âm /r/, đọc là /tʃɑːm/."
+  },
+  {
+   "chu": "margin",
+   "doc": "/ˈmɑːdʒɪn/",
+   "loai": "n",
+   "nghia": "lề trang giấy; biên độ, mức chênh lệch (lợi nhuận, tỉ số)",
+   "cap": "B2",
+   "viDu": "I always jot down short notes in the margin while reading textbook chapters.",
+   "viDuNghia": "Tôi luôn ghi vội vài chú thích ngắn ở lề trang khi đọc các chương sách giáo khoa.",
+   "cumTu": [
+    "profit margin",
+    "margin of error",
+    "narrow margin",
+    "in the margin"
+   ],
+   "hoTu": [
+    "marginal (adj)",
+    "marginally (adv)",
+    "marginalize (v)"
+   ],
+   "ghiChu": "Chữ 'g' đọc là /dʒ/ chứ không phải /ɡ/ như nhiều người Việt hay đọc nhầm. Trong kinh doanh và IELTS Writing Task 1, cụm 'by a narrow/wide margin' rất tự nhiên để tả mức chênh lệch."
+  },
+  {
+   "chu": "beneath",
+   "doc": "/bɪˈniːθ/",
+   "loai": "prep",
+   "nghia": "ở bên dưới, phía dưới; không xứng với (phẩm giá)",
+   "cap": "B2",
+   "viDu": "We sat in the cool shade beneath a huge banyan tree after our long walk.",
+   "viDuNghia": "Chúng tôi ngồi nghỉ dưới bóng mát của một cây đa lớn sau chuyến đi bộ dài.",
+   "cumTu": [
+    "beneath the surface",
+    "beneath the trees",
+    "beneath notice",
+    "beneath someone's dignity"
+   ],
+   "ghiChu": "Đồng nghĩa với 'under' nhưng mang sắc thái trang trọng hoặc văn chương hơn, ít dùng trong hội thoại hằng ngày. Lưu ý âm cuối /θ/ vô thanh (đặt đầu lưỡi giữa hai hàm răng), tránh đọc thành /t/ hoặc /s/."
+  },
+  {
+   "chu": "resist",
+   "doc": "/rɪˈzɪst/",
+   "loai": "v",
+   "nghia": "kháng cự, chống lại; cưỡng lại (cám dỗ)",
+   "cap": "B2",
+   "viDu": "I tried to eat healthy, but I could not resist buying a warm croissant.",
+   "viDuNghia": "Tôi đã cố ăn uống lành mạnh, nhưng không thể cưỡng lại việc mua một chiếc bánh sừng bò nóng hổi.",
+   "cumTu": [
+    "resist temptation",
+    "resist change",
+    "cannot resist doing",
+    "resist the urge"
+   ],
+   "hoTu": [
+    "resistance (n)",
+    "resistant (adj)",
+    "irresistible (adj)"
+   ],
+   "ghiChu": "Sau 'resist' dùng V-ing chứ không dùng 'to V' (đúng: 'resist buying', sai: 'resist to buy'), và không thêm 'against' (sai: 'resist against change'). Hai chữ 's' đọc khác nhau: /rɪˈzɪst/."
+  },
+  {
+   "chu": "capability",
+   "doc": "/ˌkeɪpəˈbɪləti/",
+   "loai": "n",
+   "nghia": "khả năng, năng lực, công suất thực hiện",
+   "cap": "C1",
+   "viDu": "The software upgrade greatly improved the laptop's capability to handle large video files.",
+   "viDuNghia": "Bản nâng cấp phần mềm đã cải thiện đáng kể khả năng xử lý các tệp video lớn của chiếc máy tính xách tay.",
+   "cumTu": [
+    "technical capability",
+    "beyond someone's capability",
+    "have the capability to",
+    "production capability"
+   ],
+   "hoTu": [
+    "capable (adj)",
+    "incapable (adj)",
+    "capably (adv)"
+   ],
+   "ghiChu": "Khác với 'ability' (kỹ năng sẵn có của cá nhân), 'capability' thường dùng cho tiềm năng, năng lực tổ chức hoặc tính năng của máy móc, hệ thống. Nhấn trọng âm chính vào âm tiết thứ ba /ˈbɪl/."
+  },
+  {
+   "chu": "absolute",
+   "doc": "/ˈæbsəluːt/",
+   "loai": "adj",
+   "nghia": "tuyệt đối, hoàn toàn; chắc chắn",
+   "cap": "B2",
+   "viDu": "Having a quiet workspace is an absolute necessity when I prepare for final exams.",
+   "viDuNghia": "Có một không gian làm việc yên tĩnh là điều hoàn toàn cần thiết khi tôi ôn thi cuối kỳ.",
+   "cumTu": [
+    "absolute beginner",
+    "absolute silence",
+    "absolute majority",
+    "absolute necessity"
+   ],
+   "hoTu": [
+    "absolutely (adv)",
+    "absolutism (n)"
+   ],
+   "ghiChu": "Đây là tính từ cực hạn nên không dùng với 'very' hay dạng so sánh hơn (sai: 'very absolute', 'more absolute'). Chú ý trọng âm rơi vào âm đầu /ˈæb/, không nhấn vào cuối."
+  },
+  {
+   "chu": "stroke",
+   "doc": "/strəʊk/",
+   "loai": "n",
+   "nghia": "cơn đột quỵ; nét vẽ/chữ; cú đánh, nhịp bơi",
+   "cap": "B2",
+   "viDu": "Regular exercise and a balanced diet can significantly lower the risk of a stroke.",
+   "viDuNghia": "Tập thể dục đều đặn và ăn uống cân bằng có thể giảm đáng kể nguy cơ đột quỵ.",
+   "cumTu": [
+    "have a stroke",
+    "brush stroke",
+    "a stroke of luck",
+    "heat stroke"
+   ],
+   "hoTu": [
+    "stroke (v)"
+   ],
+   "ghiChu": "Từ nhiều nghĩa: trong y tế là 'đột quỵ' (đi với động từ 'have/suffer a stroke'), còn khi là động từ lại mang nghĩa 'vuốt ve'. Chú ý đọc đầy đủ cụm ba phụ âm đầu /str/ và nguyên âm đôi /əʊ/."
+  },
+  {
+   "chu": "dare",
+   "doc": "/deə/",
+   "loai": "v",
+   "nghia": "dám, cả gan; thách thức",
+   "cap": "B2",
+   "viDu": "Nobody in the office dared to ask the strict manager for an extra day off.",
+   "viDuNghia": "Không ai trong văn phòng dám xin vị quản lý nghiêm khắc nghỉ thêm một ngày.",
+   "cumTu": [
+    "dare to do",
+    "how dare you",
+    "don't you dare",
+    "I dare say"
+   ],
+   "hoTu": [
+    "dare (n)",
+    "daring (adj)"
+   ],
+   "ghiChu": "Có thể dùng như động từ thường ('didn't dare to ask') hoặc động từ khuyết thiếu trong câu phủ định, nghi vấn ('daren't ask', 'How dare you!'). Giọng Anh-Anh đọc là /deə/, không cong lưỡi âm /r/."
+  },
+  {
+   "chu": "rid",
+   "doc": "/rɪd/",
+   "loai": "v",
+   "nghia": "loại bỏ, tống khứ, làm sạch khỏi",
+   "cap": "B2",
+   "viDu": "We cleaned out the storage room to get rid of old boxes we never use.",
+   "viDuNghia": "Chúng tôi dọn dẹp kho để bỏ đi những thùng giấy cũ chẳng bao giờ dùng tới.",
+   "cumTu": [
+    "get rid of",
+    "rid something of",
+    "be rid of"
+   ],
+   "hoTu": [
+    "riddance (n)"
+   ],
+   "ghiChu": "Trong giao tiếp hằng ngày gần như luôn dùng cụm 'get rid of + N', còn cấu trúc 'rid something of something' chủ yếu gặp trong văn viết trang trọng. Ba dạng bất quy tắc đều là 'rid – rid – rid'."
+  },
+  {
+   "chu": "counsel",
+   "doc": "/ˈkaʊnsl/",
+   "loai": "n",
+   "nghia": "lời khuyên, sự cố vấn; luật sư bào chữa",
+   "cap": "C1",
+   "viDu": "Whenever I face a difficult career decision, I seek the counsel of my older sister.",
+   "viDuNghia": "Mỗi khi đứng trước quyết định sự nghiệp khó khăn, tôi đều tìm lời khuyên từ chị gái.",
+   "cumTu": [
+    "seek counsel",
+    "wise counsel",
+    "legal counsel",
+    "keep one's own counsel"
+   ],
+   "hoTu": [
+    "counsel (v)",
+    "counsellor (n)",
+    "counselling (n)"
+   ],
+   "ghiChu": "Đồng âm hoàn toàn (/ˈkaʊnsl/) với 'council' (hội đồng) nên cực kỳ dễ viết nhầm chính tả; mẹo nhớ là 'counsel' có chữ 's' giống 'advise'. Là danh từ không đếm được khi mang nghĩa lời khuyên."
+  },
+  {
+   "chu": "motor",
+   "doc": "/ˈməʊtə/",
+   "loai": "n",
+   "nghia": "động cơ, mô-tơ (điện, xăng)",
+   "cap": "B1",
+   "viDu": "The electric fan stopped working because its small motor overheated during the summer.",
+   "viDuNghia": "Chiếc quạt điện ngừng chạy vì mô-tơ nhỏ bên trong bị quá nhiệt suốt mùa hè.",
+   "cumTu": [
+    "electric motor",
+    "motor vehicle",
+    "motor skills",
+    "motor oil"
+   ],
+   "hoTu": [
+    "motorist (n)",
+    "motorized (adj)",
+    "motorway (n)"
+   ],
+   "ghiChu": "Người Việt hay gọi tắt xe máy là 'motor', nhưng trong tiếng Anh phải nói 'motorbike' hoặc 'motorcycle' — nói 'motor' một mình nghĩa là cái động cơ (hoặc 'ô tô' theo lối nói cũ ở Anh)."
+  },
+  {
+   "chu": "survival",
+   "doc": "/səˈvaɪvl/",
+   "loai": "n",
+   "nghia": "sự sống sót, sự tồn tại",
+   "cap": "B2",
+   "viDu": "Clean drinking water is essential for human survival after a severe natural disaster.",
+   "viDuNghia": "Nước uống sạch là yếu tố thiết yếu để con người sống sót sau một thảm họa thiên nhiên nghiêm trọng.",
+   "cumTu": [
+    "survival skills",
+    "survival rate",
+    "fight for survival",
+    "chance of survival"
+   ],
+   "hoTu": [
+    "survive (v)",
+    "survivor (n)"
+   ],
+   "ghiChu": "Nhấn âm hai /ˈvaɪ/, âm đầu đọc nhẹ là /sə/ chứ không đọc nặng thành /sɜː/. Rất thông dụng trong IELTS chủ đề môi trường và động vật hoang dã ('threaten the survival of endangered species')."
+  },
+  {
+   "chu": "greatly",
+   "doc": "/ˈɡreɪtli/",
+   "loai": "adv",
+   "nghia": "rất nhiều, đáng kể, hết sức",
+   "cap": "B2",
+   "viDu": "Your detailed feedback on my application has greatly improved my chances of getting an interview.",
+   "viDuNghia": "Những góp ý chi tiết của bạn cho hồ sơ ứng tuyển đã giúp tăng đáng kể cơ hội được gọi phỏng vấn của tôi.",
+   "cumTu": [
+    "greatly appreciate",
+    "greatly improve",
+    "greatly reduce",
+    "vary greatly"
+   ],
+   "hoTu": [
+    "great (adj)",
+    "greatness (n)"
+   ],
+   "ghiChu": "Dùng để bổ nghĩa cho động từ và quá khứ phân từ ('greatly admired', 'greatly appreciated'), không dùng trước tính từ thường thay cho 'very' (sai: 'greatly happy'). Rất lịch sự trong email công việc."
+  },
+  {
+   "chu": "evolution",
+   "doc": "/ˌiːvəˈluːʃn/",
+   "loai": "n",
+   "nghia": "sự tiến hóa; quá trình phát triển dần dần",
+   "cap": "B2",
+   "viDu": "The documentary traces the rapid evolution of smartphones over the past twenty years.",
+   "viDuNghia": "Bộ phim tài liệu lần theo quá trình phát triển nhanh chóng của điện thoại thông minh trong hai mươi năm qua.",
+   "cumTu": [
+    "human evolution",
+    "theory of evolution",
+    "rapid evolution",
+    "cultural evolution"
+   ],
+   "hoTu": [
+    "evolve (v)",
+    "evolutionary (adj)"
+   ],
+   "ghiChu": "Không chỉ dùng trong sinh học mà còn dùng cho công nghệ, ngôn ngữ hay xã hội khi chỉ sự phát triển từng bước (đối lập với 'revolution' là thay đổi đột ngột). Giọng Anh-Anh thường đọc âm đầu là /iː/."
+  },
+  {
+   "chu": "slave",
+   "doc": "/sleɪv/",
+   "loai": "n",
+   "nghia": "nô lệ; người bị lệ thuộc hoàn toàn",
+   "cap": "B1",
+   "viDu": "In ancient Rome, thousands of slaves were forced to build roads and public buildings.",
+   "viDuNghia": "Ở La Mã cổ đại, hàng nghìn nô lệ bị ép buộc xây dựng đường sá và các công trình công cộng.",
+   "cumTu": [
+    "slave trade",
+    "slave labour",
+    "a slave to fashion",
+    "modern-day slave"
+   ],
+   "hoTu": [
+    "slavery (n)",
+    "enslave (v)",
+    "slave (v)"
+   ],
+   "ghiChu": "Ngoài nghĩa lịch sử, cụm 'a slave to something' còn dùng ẩn dụ trong giao tiếp (vd: 'a slave to my phone' = nô lệ của điện thoại). Chú ý đọc rõ nguyên âm đôi /eɪ/ và âm cuối /v/."
+  },
+  {
+   "chu": "acceptable",
+   "doc": "/əkˈseptəbl/",
+   "loai": "adj",
+   "nghia": "có thể chấp nhận được, đạt yêu cầu",
+   "cap": "B1",
+   "viDu": "Wearing smart casual clothes is completely acceptable for Friday meetings at our company.",
+   "viDuNghia": "Mặc trang phục lịch sự nhưng thoải mái là hoàn toàn chấp nhận được trong các buổi họp thứ Sáu ở công ty tôi.",
+   "cumTu": [
+    "socially acceptable",
+    "mutually acceptable",
+    "acceptable level",
+    "acceptable to someone"
+   ],
+   "hoTu": [
+    "accept (v)",
+    "acceptance (n)",
+    "unacceptable (adj)"
+   ],
+   "ghiChu": "Thường đi với giới từ 'to' (acceptable to both sides), không dùng 'with'. Lưu ý phát âm cụm 'cc' thành /ks/ và nhấn âm tiết thứ hai /ˈsep/, tránh nuốt âm /k/."
+  },
+  {
+   "chu": "measurement",
+   "doc": "/ˈmeʒəmənt/",
+   "loai": "n",
+   "nghia": "sự đo lường; số đo, kích thước",
+   "cap": "B2",
+   "viDu": "Make sure you take accurate measurements of the doorway before ordering a new fridge.",
+   "viDuNghia": "Hãy chắc chắn bạn đo chính xác kích thước khung cửa trước khi đặt mua tủ lạnh mới.",
+   "cumTu": [
+    "take measurements",
+    "unit of measurement",
+    "accurate measurement",
+    "body measurements"
+   ],
+   "hoTu": [
+    "measure (v)",
+    "measure (n)",
+    "measurable (adj)"
+   ],
+   "ghiChu": "Chữ 's' ở giữa đọc là âm /ʒ/ (giống trong 'television'), không đọc là /z/ hay /ʃ/. Khi nói 'lấy số đo', dùng động từ 'take measurements' chứ không dùng 'do measurements'."
+  },
+  {
+   "chu": "successfully",
+   "doc": "/səkˈsesfəli/",
+   "loai": "adv",
+   "nghia": "một cách thành công, trót lọt",
+   "cap": "B1",
+   "viDu": "After months of practice, Minh successfully passed his driving test on the first try.",
+   "viDuNghia": "Sau nhiều tháng tập luyện, Minh đã thi đỗ bằng lái xe ngay từ lần đầu tiên.",
+   "cumTu": [
+    "successfully complete",
+    "successfully launch",
+    "successfully manage",
+    "compete successfully"
+   ],
+   "hoTu": [
+    "succeed (v)",
+    "success (n)",
+    "successful (adj)",
+    "unsuccessfully (adv)"
+   ],
+   "ghiChu": "Lỗi chính tả rất hay gặp là viết thiếu một chữ 'c', 's' hoặc 'l' (đúng phải có hai 'c', hai 's' và hai 'l'). Nhấn âm hai /ˈses/ và đọc rõ âm /k/ ở âm tiết đầu /sək/."
+  },
+  {
+   "chu": "illustration",
+   "doc": "/ˌɪləˈstreɪʃn/",
+   "loai": "n",
+   "nghia": "hình minh họa; ví dụ minh họa",
+   "cap": "B2",
+   "viDu": "The children's book caught my eye because of its bright, hand-drawn watercolour illustrations.",
+   "viDuNghia": "Cuốn sách thiếu nhi thu hút ánh nhìn của tôi nhờ những hình minh họa màu nước vẽ tay rực rỡ.",
+   "cumTu": [
+    "book illustration",
+    "by way of illustration",
+    "clear illustration",
+    "digital illustration"
+   ],
+   "hoTu": [
+    "illustrate (v)",
+    "illustrator (n)",
+    "illustrative (adj)"
+   ],
+   "ghiChu": "Trong văn viết học thuật (như IELTS Writing), 'illustration' thường mang nghĩa 'ví dụ cụ thể' chứ không chỉ là tranh vẽ (vd: 'a clear illustration of this trend'). Nhấn trọng âm chính vào âm ba /ˈstreɪ/."
+  },
+  {
+   "chu": "buyer",
+   "doc": "/ˈbaɪə/",
+   "loai": "n",
+   "nghia": "người mua, bên mua hàng",
+   "cap": "B1",
+   "viDu": "They lowered the apartment price slightly to attract a serious buyer before moving abroad.",
+   "viDuNghia": "Họ giảm nhẹ giá căn hộ để thu hút người mua thiện chí trước khi chuyển ra nước ngoài.",
+   "cumTu": [
+    "first-time buyer",
+    "potential buyer",
+    "buyer's remorse",
+    "home buyer"
+   ],
+   "hoTu": [
+    "buy (v)",
+    "buy (n)"
+   ],
+   "ghiChu": "Khác với 'customer' (khách hàng của cửa hàng, dịch vụ), 'buyer' hay dùng trong giao dịch tài sản lớn (nhà đất, xe cộ) hoặc chỉ nhân viên thu mua của doanh nghiệp. Anh-Anh đọc là /ˈbaɪə/, không cong lưỡi cuối."
+  },
+  {
+   "chu": "rail",
+   "doc": "/reɪl/",
+   "loai": "n",
+   "nghia": "đường ray, ngành đường sắt; thanh vịn, lan can",
+   "cap": "B1",
+   "viDu": "Many commuters prefer travelling by rail because it avoids heavy traffic on the highway.",
+   "viDuNghia": "Nhiều người đi làm thích di chuyển bằng tàu hỏa vì tránh được cảnh kẹt xe trên đường cao tốc.",
+   "cumTu": [
+    "by rail",
+    "rail network",
+    "handrail",
+    "rail station"
+   ],
+   "hoTu": [
+    "railway (n)",
+    "railing (n)"
+   ],
+   "ghiChu": "Khi nói đi lại bằng đường sắt dùng 'by rail' (không có mạo từ 'a/the'), còn chỉ thanh vịn cầu thang hay giá treo áo dùng dạng đếm được ('hold onto the rail'). Chú ý phát âm rõ âm cuối /l/."
+  },
+  {
+   "chu": "evaluation",
+   "doc": "/ɪˌvæljuˈeɪʃn/",
+   "loai": "n",
+   "nghia": "sự đánh giá, thẩm định",
+   "cap": "B2",
+   "viDu": "At the end of the internship, every student receives a written performance evaluation.",
+   "viDuNghia": "Cuối kỳ thực tập, mỗi sinh viên đều nhận được một bản đánh giá năng lực bằng văn bản.",
+   "cumTu": [
+    "performance evaluation",
+    "careful evaluation",
+    "project evaluation",
+    "evaluation criteria"
+   ],
+   "hoTu": [
+    "evaluate (v)",
+    "evaluative (adj)"
+   ],
+   "ghiChu": "Trang trọng và mang tính hệ thống hơn 'opinion' hay 'review', rất phổ biến trong môi trường công sở và học thuật. Chú ý phát âm rõ âm /j/ ở giữa (/ɪˌvæljuˈeɪʃn/), tránh bỏ sót."
+  },
+  {
+   "chu": "accomplish",
+   "doc": "/əˈkʌmplɪʃ/",
+   "loai": "v",
+   "nghia": "hoàn thành, đạt được (mục tiêu khó)",
+   "cap": "B2",
+   "viDu": "With careful planning, our small team managed to accomplish every goal before the deadline.",
+   "viDuNghia": "Nhờ lên kế hoạch cẩn thận, nhóm nhỏ của chúng tôi đã kịp hoàn thành mọi mục tiêu trước hạn chót.",
+   "cumTu": [
+    "accomplish a goal",
+    "accomplish a task",
+    "mission accomplished",
+    "hard to accomplish"
+   ],
+   "hoTu": [
+    "accomplishment (n)",
+    "accomplished (adj)"
+   ],
+   "ghiChu": "Chữ 'o' đọc là /ʌ/ (như trong 'cup'), người Việt rất hay đọc nhầm thành /ɒ/ hay /ɔː/. Mang sắc thái trang trọng hơn 'finish', nhấn mạnh việc hoàn thành điều đòi hỏi nhiều nỗ lực."
+  },
+  {
+   "chu": "glance",
+   "doc": "/ɡlɑːns/",
+   "loai": "v",
+   "nghia": "liếc nhìn, nhìn thoáng qua",
+   "cap": "B2",
+   "viDu": "She glanced quickly at her watch to check whether she would miss the last bus.",
+   "viDuNghia": "Cô ấy liếc nhanh đồng hồ xem mình có bị lỡ chuyến xe buýt cuối cùng không.",
+   "cumTu": [
+    "glance at",
+    "glance over",
+    "glance back",
+    "at a glance"
+   ],
+   "hoTu": [
+    "glance (n)"
+   ],
+   "ghiChu": "Luôn đi kèm giới từ khi có tân ngữ ('glance at the screen', không nói 'glance the screen'). Khác với 'stare' (nhìn chằm chằm), 'glance' chỉ cái nhìn rất nhanh; giọng Anh-Anh đọc nguyên âm dài /ɑː/."
+  },
+  {
+   "chu": "opera",
+   "doc": "/ˈɒprə/",
+   "loai": "n",
+   "nghia": "nhạc kịch opera; nhà hát opera",
+   "cap": "B1",
+   "viDu": "My parents dressed up nicely to attend a live opera at the city theatre.",
+   "viDuNghia": "Bố mẹ tôi ăn mặc rất chỉn chu để đi xem một buổi diễn nhạc kịch opera tại nhà hát thành phố.",
+   "cumTu": [
+    "opera house",
+    "opera singer",
+    "soap opera",
+    "go to the opera"
+   ],
+   "hoTu": [
+    "operatic (adj)"
+   ],
+   "ghiChu": "Trong giọng Anh-Anh thường rút gọn còn hai âm tiết /ˈɒprə/, nhấn âm đầu chứ không nhấn âm cuối như cách đọc tiếng Việt. Cụm 'soap opera' nghĩa là phim truyền hình nhiều tập về đời sống gia đình, không phải nhạc kịch."
+  },
+  {
+   "chu": "contest",
+   "doc": "/ˈkɒntest/",
+   "loai": "n",
+   "nghia": "cuộc thi, cuộc tranh tài",
+   "cap": "B2",
+   "viDu": "Our design club entered a national photography contest and won second prize last month.",
+   "viDuNghia": "Câu lạc bộ thiết kế của chúng tôi đã tham gia một cuộc thi nhiếp ảnh toàn quốc và giành giải nhì tháng trước.",
+   "cumTu": [
+    "enter a contest",
+    "win a contest",
+    "beauty contest",
+    "singing contest"
+   ],
+   "hoTu": [
+    "contest (v)",
+    "contestant (n)",
+    "contested (adj)"
+   ],
+   "ghiChu": "Chú ý đổi trọng âm theo loại từ: danh từ nhấn âm đầu /ˈkɒntest/ (cuộc thi), nhưng động từ nhấn âm hai /kənˈtest/ (tranh cãi, phản đối kết quả). Động từ đi kèm tự nhiên là 'enter a contest'."
+  },
+  {
+   "chu": "literary",
+   "doc": "/ˈlɪtərəri/",
+   "loai": "adj",
+   "nghia": "thuộc về văn học, có tính văn chương",
+   "cap": "C1",
+   "viDu": "The festival brings together young writers and famous literary critics from across the country.",
+   "viDuNghia": "Lễ hội quy tụ các cây bút trẻ cùng nhiều nhà phê bình văn học nổi tiếng trên khắp cả nước.",
+   "cumTu": [
+    "literary work",
+    "literary critic",
+    "literary festival",
+    "literary style"
+   ],
+   "hoTu": [
+    "literature (n)",
+    "literate (adj)",
+    "literacy (n)"
+   ],
+   "ghiChu": "Rất dễ nhầm với 'literal' (nghĩa đen) và 'literate' (biết đọc biết viết). Trong giọng Anh-Anh đọc nhấn âm tiết đầu /ˈlɪtərəri/, khác với kiểu nhấn thêm trọng âm phụ ở âm ba của Anh-Mỹ."
+  },
+  {
+   "chu": "pump",
+   "doc": "/pʌmp/",
+   "loai": "n",
+   "nghia": "máy bơm; đồ bơm hơi",
+   "cap": "B1",
+   "viDu": "Do you have a bicycle pump so I can put some air in my flat tyre?",
+   "viDuNghia": "Bạn có đồ bơm xe đạp không để tôi bơm chút hơi vào chiếc lốp bị xẹp này?",
+   "cumTu": [
+    "bicycle pump",
+    "water pump",
+    "petrol pump",
+    "heat pump"
+   ],
+   "hoTu": [
+    "pump (v)",
+    "pumping (n)"
+   ],
+   "ghiChu": "Đừng bỏ quên cụm phụ âm cuối /mp/ khi đọc. Từ này cũng rất hay dùng làm động từ (pump water, pump up a tyre), và trong Anh-Mỹ \"gas pump\" là trụ bơm xăng."
+  },
+  {
+   "chu": "publisher",
+   "doc": "/ˈpʌblɪʃə/",
+   "loai": "n",
+   "nghia": "nhà xuất bản; người xuất bản",
+   "cap": "B1",
+   "viDu": "She sent her first novel to five different publishers before one finally agreed to print it.",
+   "viDuNghia": "Cô ấy đã gửi cuốn tiểu thuyết đầu tay tới năm nhà xuất bản khác nhau trước khi một nơi đồng ý in.",
+   "cumTu": [
+    "book publisher",
+    "major publisher",
+    "independent publisher",
+    "academic publisher"
+   ],
+   "hoTu": [
+    "publish (v)",
+    "publication (n)",
+    "publishing (n)"
+   ],
+   "ghiChu": "Trọng âm rơi vào âm tiết đầu /ˈpʌb-/, không đọc nặng thành \"púp-li-sơ\". Chỉ công ty hoặc cá nhân phát hành sách báo, khác với \"publication\" là bản thân ấn phẩm."
+  },
+  {
+   "chu": "versus",
+   "doc": "/ˈvɜːsəs/",
+   "loai": "prep",
+   "nghia": "đấu với; so với, đối lập với",
+   "cap": "B2",
+   "viDu": "Our team had a long debate about working from home versus coming into the office every day.",
+   "viDuNghia": "Nhóm chúng tôi đã tranh luận khá lâu giữa việc làm ở nhà và việc lên văn phòng mỗi ngày.",
+   "cumTu": [
+    "online versus offline",
+    "quality versus quantity",
+    "cost versus benefit"
+   ],
+   "ghiChu": "Thường viết tắt là \"vs\" (Anh-Anh) hoặc \"vs.\" (Anh-Mỹ), nhưng khi nói vẫn đọc đủ /ˈvɜːsəs/, không đọc \"vơ-sút\". Rất tiện dùng khi đặt hai lựa chọn đối lập trong IELTS Writing."
+  },
+  {
+   "chu": "flash",
+   "doc": "/flæʃ/",
+   "loai": "n",
+   "nghia": "ánh lóe sáng, tia chớp; đèn flash máy ảnh",
+   "cap": "B1",
+   "viDu": "Please turn off your camera flash because bright lights are not allowed inside the museum.",
+   "viDuNghia": "Vui lòng tắt đèn flash máy ảnh vì bên trong bảo tàng không cho phép ánh sáng mạnh.",
+   "cumTu": [
+    "camera flash",
+    "a flash of lightning",
+    "in a flash",
+    "news flash"
+   ],
+   "hoTu": [
+    "flash (v)",
+    "flashy (adj)"
+   ],
+   "ghiChu": "Chú ý phát âm rõ âm đầu /fl/ và âm cuối /ʃ/, tránh nhầm với \"flat\" (phẳng) hay \"flesh\" (thịt). Thành ngữ \"in a flash\" nghĩa là \"trong chớp mắt\", rất tự nhiên trong văn nói."
+  },
+  {
+   "chu": "literally",
+   "doc": "/ˈlɪtərəli/",
+   "loai": "adv",
+   "nghia": "theo nghĩa đen; thật sự, đúng nghĩa là",
+   "cap": "B2",
+   "viDu": "The cafe is literally two minutes away from my flat, so I go there every morning.",
+   "viDuNghia": "Quán cà phê cách căn hộ của tôi đúng nghĩa chỉ hai phút đi bộ nên sáng nào tôi cũng ghé.",
+   "cumTu": [
+    "translate literally",
+    "take something literally",
+    "literally impossible",
+    "literally nothing"
+   ],
+   "hoTu": [
+    "literal (adj)"
+   ],
+   "ghiChu": "Trong văn nói thân mật, người bản xứ hay dùng từ này để nhấn mạnh quá mức, nhưng trong IELTS Writing học thuật chỉ nên dùng đúng nghĩa gốc \"theo nghĩa đen\". Tránh nhầm với \"literary\" (thuộc văn học)."
+  },
+  {
+   "chu": "gesture",
+   "doc": "/ˈdʒestʃə/",
+   "loai": "n",
+   "nghia": "cử chỉ, điệu bộ; hành động bày tỏ thiện chí",
+   "cap": "B2",
+   "viDu": "He made a polite hand gesture to invite the older guest to sit down first.",
+   "viDuNghia": "Anh ấy ra cử chỉ tay lịch sự mời vị khách lớn tuổi ngồi xuống trước.",
+   "cumTu": [
+    "hand gesture",
+    "friendly gesture",
+    "a gesture of goodwill",
+    "make a gesture"
+   ],
+   "hoTu": [
+    "gesture (v)",
+    "gestural (adj)"
+   ],
+   "ghiChu": "Âm đầu là /dʒ/ (giống chữ \"j\" trong \"job\"), nhiều người Việt hay đọc nhầm sang /ɡ/. Động từ đi kèm chuẩn là \"make a gesture\", không nói \"do a gesture\"."
+  }
+ ]
+}

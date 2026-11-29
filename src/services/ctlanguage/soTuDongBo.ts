@@ -16,6 +16,9 @@ import {
   GIOI_HAN_SO_TU, KEO_TOI_DA, LOAI_SO_TU, LO_TOI_DA, TONG_DONG_TOI_DA, apTran, chuanLo,
   type BanGhiCo, type LoaiSoTu,
 } from './soTuDongBoThuan.js';
+// Sổ nhớ trò chơi (`soNho.ts`, 29/11/2026) nằm CHUNG bảng với loai 'nho' — mọi câu của sổ tay lọc bỏ nó (app cũ không biết
+// loại này; trần dòng của sổ tay không tính nó).
+const LOAI_SO_NHO = 'nho';
 
 /** Khoá tư vấn theo người (không đụng khoá khác của hệ thống: không gian riêng 0x5c7). */
 const KHONG_GIAN_KHOA = 0x5c7;
@@ -28,7 +31,7 @@ export async function day(userId: number, muc: unknown, bayGio: Date = new Date(
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(${KHONG_GIAN_KHOA}::int, ${userId}::int)`;
     const dem = await tx.$queryRaw<{ loai: string; song: bigint; tong: bigint }[]>`
       SELECT loai, COUNT(*) FILTER (WHERE NOT xoa) AS song, COUNT(*) AS tong
-      FROM ctl_so_tu_muc WHERE user_id = ${userId} GROUP BY loai`;
+      FROM ctl_so_tu_muc WHERE user_id = ${userId} AND loai <> ${LOAI_SO_NHO} GROUP BY loai`;
     const dangSong = Object.fromEntries(LOAI_SO_TU.map((l) => [l, 0])) as Record<LoaiSoTu, number>;
     let tongDong = 0;
     for (const d of dem) {
@@ -38,7 +41,7 @@ export async function day(userId: number, muc: unknown, bayGio: Date = new Date(
     if (tongDong >= TONG_DONG_TOI_DA * 0.9) {
       // Sắp chạm trần tổng ⇒ dọn bia mộ cũ (máy nào offline > 90 ngày có thể thấy lại mục đã xoá — chấp nhận).
       const don = await tx.$executeRaw`
-        DELETE FROM ctl_so_tu_muc WHERE user_id = ${userId} AND xoa AND cap_nhat < ${new Date(bayGio.getTime() - 90 * 86_400_000)}`;
+        DELETE FROM ctl_so_tu_muc WHERE user_id = ${userId} AND loai <> ${LOAI_SO_NHO} AND xoa AND cap_nhat < ${new Date(bayGio.getTime() - 90 * 86_400_000)}`;
       tongDong -= don;
     }
     const co = new Map<string, BanGhiCo>();
@@ -64,7 +67,7 @@ export async function day(userId: number, muc: unknown, bayGio: Date = new Date(
               phien_ban = nextval('ctl_so_tu_muc_phien_ban_seq')
           WHERE EXCLUDED.cap_nhat > ctl_so_tu_muc.cap_nhat`;
     }
-    const [m] = await tx.$queryRaw<{ moc: bigint | null }[]>`SELECT MAX(phien_ban) AS moc FROM ctl_so_tu_muc WHERE user_id = ${userId}`;
+    const [m] = await tx.$queryRaw<{ moc: bigint | null }[]>`SELECT MAX(phien_ban) AS moc FROM ctl_so_tu_muc WHERE user_id = ${userId} AND loai <> ${LOAI_SO_NHO}`;
     return { daGhi, boQua: boQua + (ghi.length - daGhi), tuChoi, moc: String(m?.moc ?? 0) };
   }, { timeout: 30_000 });
   return { ...kq, loi: [...loi, ...kq.tuChoi].slice(0, 50), soLoi: loi.length + kq.tuChoi.length };
@@ -83,7 +86,7 @@ export async function keo(userId: number, tuV: unknown, gioiHanV?: unknown) {
   const n = Math.min(KEO_TOI_DA, Math.max(1, Number(gioiHanV) || KEO_TOI_DA));
   const hang = await prisma.$queryRaw<{ loai: string; khoa: string; du_lieu: unknown; cap_nhat: Date; xoa: boolean; phien_ban: bigint }[]>`
     SELECT loai, khoa, du_lieu, cap_nhat, xoa, phien_ban FROM ctl_so_tu_muc
-    WHERE user_id = ${userId} AND phien_ban > ${tu}
+    WHERE user_id = ${userId} AND loai <> ${LOAI_SO_NHO} AND phien_ban > ${tu}
     ORDER BY phien_ban LIMIT ${n + 1}`;
   const conNua = hang.length > n;
   const ds = hang.slice(0, n);
@@ -100,7 +103,7 @@ export async function keo(userId: number, tuV: unknown, gioiHanV?: unknown) {
 export async function trangThai(userId: number) {
   const dem = await prisma.$queryRaw<{ loai: string; song: bigint; moc: bigint | null; luc: Date | null }[]>`
     SELECT loai, COUNT(*) FILTER (WHERE NOT xoa) AS song, MAX(phien_ban) AS moc, MAX(cap_nhat) AS luc
-    FROM ctl_so_tu_muc WHERE user_id = ${userId} GROUP BY loai`;
+    FROM ctl_so_tu_muc WHERE user_id = ${userId} AND loai <> ${LOAI_SO_NHO} GROUP BY loai`;
   const so = (l: string) => Number(dem.find((d) => d.loai === l)?.song ?? 0);
   const moc = dem.reduce((a, d) => (d.moc != null && d.moc > a ? d.moc : a), 0n);
   const luc = dem.reduce<Date | null>((a, d) => (d.luc && (!a || d.luc > a) ? d.luc : a), null);

@@ -1,0 +1,142 @@
+{
+  "id": "viet1-037",
+  "task": 1,
+  "dang": "mixed",
+  "chuDe": "technology",
+  "ten": "Smartphone ownership by age group (2010–2025) and main uses (2025)",
+  "de": "The line graph below shows the percentage of adults in four age groups in one country who owned a smartphone between 2010 and 2025. The bar chart illustrates the main purpose for which smartphone owners used their devices in 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ đường dưới đây thể hiện tỉ lệ phần trăm người trưởng thành thuộc bốn nhóm tuổi ở một quốc gia sở hữu điện thoại thông minh từ năm 2010 đến 2025. Biểu đồ cột minh hoạ mục đích sử dụng chính của những người sở hữu điện thoại thông minh vào năm 2025.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời đưa ra so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "line",
+    "title": "Smartphone ownership by age group, 2010–2025",
+    "unit": "% of each age group",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["2010", "2015", "2020", "2025"],
+    "series": [
+      { "name": "18–29", "values": [42, 78, 92, 96] },
+      { "name": "30–49", "values": [30, 68, 86, 93] },
+      { "name": "50–64", "values": [16, 45, 70, 82] },
+      { "name": "65 and over", "values": [6, 20, 46, 64] }
+    ]
+  },
+  "figure2": {
+    "kind": "bar",
+    "title": "Main use of smartphones among owners, 2025",
+    "unit": "% of smartphone owners",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": [
+      "Messaging and social media",
+      "Video and music",
+      "News and browsing",
+      "Banking and shopping",
+      "Navigation",
+      "Voice calls"
+    ],
+    "series": [
+      { "name": "Smartphone owners (2025)", "values": [34, 24, 16, 12, 9, 5] }
+    ]
+  },
+  "moTaSo": "MIXED charts. (1) Line graph: percentage of adults in four age groups in one country owning a smartphone in 2010, 2015, 2020 and 2025. 18–29: 42 (2010), 78 (2015), 92 (2020), 96 (2025). 30–49: 30 (2010), 68 (2015), 86 (2020), 93 (2025). 50–64: 16 (2010), 45 (2015), 70 (2020), 82 (2025). 65 and over: 6 (2010), 20 (2015), 46 (2020), 64 (2025). (2) Bar chart: primary purpose of smartphone use among smartphone owners in 2025 (% of smartphone owners, summing to 100): Messaging and social media 34%, Video and music 24%, News and browsing 16%, Banking and shopping 12%, Navigation 9%, Voice calls 5%. Main features: ownership grew sharply across all four age brackets, with younger adults always leading (reaching near-saturation at 96% and 93% by 2025) while older groups caught up strongly after 2015 (over-65s rose more than tenfold from 6% to 64%); in 2025, communication and entertainment (messaging/social media and video/music) together accounted for 58% of owners, practical tasks formed a middle tier (9%–16%), and voice calls ranked last at 5%. Note the two charts use different denominators (% of each age group vs % of smartphone owners).",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Giới thiệu cả hai biểu đồ trong một câu ghép: biểu đồ đường theo dõi tỉ lệ sở hữu smartphone theo bốn nhóm tuổi (2010–2025), còn biểu đồ cột phân tích mục đích dùng chính của người sở hữu năm 2025."
+    },
+    {
+      "phan": "Overview",
+      "y": "Overview hai vế tương ứng hai hình, không nêu số: (1) tỉ lệ sở hữu tăng mạnh ở mọi lứa tuổi, nhóm trẻ luôn dẫn đầu nhưng các nhóm lớn tuổi thu hẹp đáng kể khoảng cách; (2) năm 2025, nhắn tin/mạng xã hội và giải trí chiếm ưu thế, còn gọi thoại chiếm tỉ lệ thấp nhất."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích biểu đồ đường theo cặp nhóm tuổi: điểm xuất phát 2010 giảm dần theo tuổi (42%, 30%, 16%, 6%); hai nhóm trẻ sớm chạm ngưỡng gần bão hoà (96% và 93%, chỉ còn chênh 3 điểm phần trăm); nhóm 50–64 tăng đều lên 82%; nhóm 65+ tăng vọt sau 2015 từ 20% lên 64% (hơn gấp mười lần mức đầu)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Phân tích biểu đồ cột bằng cách gom nhóm chức năng (chú ý mẫu số là % người sở hữu smartphone, không phải % toàn bộ người lớn): hai mục đích hàng đầu (nhắn tin/mạng xã hội 34% và video/nhạc 24%) gộp lại chiếm 58%; nhóm tác vụ thực dụng ở mức trung bình (16%, 12%, 9%); gọi thoại thấp nhất chỉ 5%."
+    }
+  ],
+  "tuVung": [
+    { "en": "smartphone adoption", "vi": "mức độ phổ cập / sử dụng điện thoại thông minh" },
+    { "en": "age bracket / cohort", "vi": "nhóm tuổi" },
+    { "en": "close much of the gap", "vi": "thu hẹp phần lớn khoảng cách" },
+    { "en": "near-universal levels", "vi": "mức gần như phổ cập toàn bộ" },
+    { "en": "percentage points", "vi": "điểm phần trăm (hiệu của hai tỉ lệ %)" },
+    { "en": "break down (the primary use)", "vi": "phân tách (mục đích sử dụng chính)" },
+    { "en": "account for the smallest share", "vi": "chiếm thị phần / tỉ lệ nhỏ nhất" },
+    { "en": "surge after (2015)", "vi": "tăng vọt sau năm (2015)" },
+    { "en": "more than ten times its initial rate", "vi": "hơn gấp mười lần mức ban đầu" },
+    { "en": "practical tasks", "vi": "các tác vụ thực dụng / thiết yếu" },
+    { "en": "primarily for", "vi": "chủ yếu cho mục đích" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The line graph shows the percentage of adults in four age group who owned a smartphone in one country between 2010 and 2025, and the bar chart shows the main ways people used their phones in 2025.\n\nOverall, smartphone ownership increased in all age groups over the fifteen-year period, with young adults always having the highest rate. Also, messaging and social media was the most popular phone activity in 2025, while voice calls were the least common.\n\nFirstly, in 2010, 42% of people aged 18–29 owned a smartphone, and this figure rose quickly to 78% in 2015 and 96% in 2025. Similarly, ownership among 30–49-year-olds went up from 30% to 93%. Moreover, the 50–64 group grew steadily from 16% to 82%. In addition, people aged 65 and over started at only 6% in 2010, then rose sharply to 64% in 2025, which was big jump.\n\nRegarding the bar chart, 34% of adults used their smartphones mainly for messaging and social media, followed by video and music with 24%. News and browsing accounted for 16%, while banking and shopping stood at 12%. Finally, navigation and voice calls had the smallest figures, at 9% and 5%.",
+      "nhanXet": [
+        "**TA**: Báo cáo được cả hai biểu đồ với overview đủ hai vế và số liệu khớp hình. Tuy nhiên mắc một lỗi sai mẫu số ở thân 2 khi viết \"34% of adults\" (biểu đồ cột tính trên % người SỞ HỮU smartphone, không phải toàn bộ người lớn — cần sửa thành \"34% of smartphone owners\"), đồng thời chưa gom nhóm số liệu để nêu tổng 58% của hai mục đích dẫn đầu.",
+        "**CC**: Chia đoạn rõ ràng giữa hai biểu đồ, nhưng thân 1 đi theo lối liệt kê từng đường bằng chuỗi từ nối khá cứng (\"Firstly\", \"Similarly\", \"Moreover\", \"In addition\"), và mở overview câu 2 bằng \"Also,\" mang sắc thái hơi khẩu ngữ.",
+        "**LR**: Từ vựng rõ ràng nhưng phạm vi còn hẹp: lặp lại động từ \"shows\" hai lần ở mở bài và cụm \"rose / went up\" nhiều lần; dùng cụm thiếu trang trọng \"big jump\" (nên đổi thành \"a remarkable surge\").",
+        "**GRA**: Có câu ghép và mệnh đề quan hệ, nhưng còn ba lỗi nhỏ đặc trưng: (1) thiếu số nhiều \"four age group\" → \"four age groups\"; (2) thiếu mạo từ \"which was big jump\" → \"which was a big jump\"; (3) sai giới từ đi với tỉ lệ \"followed by video and music with 24%\" → \"at 24%\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The line graph tracks smartphone ownership across four adult age groups in one country from 2010 to 2025, while the bar chart breaks down the primary use of smartphones among owners in 2025.\n\nOverall, smartphone adoption expanded rapidly in every age bracket, and although younger adults led throughout, older groups closed much of the gap over time. In 2025, communication and entertainment dominated daily use, whereas traditional voice calls accounted for the smallest share.\n\nIn 2010, ownership declined sharply with age, standing at 42% among 18–29-year-olds and 30% among those aged 30–49, compared with just 16% of 50–64-year-olds and 6% of the over-65s. By 2025, the two youngest cohorts had reached near-universal levels of 96% and 93% respectively, narrowing their difference to three percentage points. Adoption among 50–64-year-olds climbed steadily to 82%, while the oldest group surged after 2015, from 20% to 64%—more than ten times its initial rate.\n\nTurning to main purposes in 2025, messaging and social media (34%) alongside video and music (24%) represented 58% of smartphone owners combined. Practical tasks made up smaller shares: news and browsing (16%), banking and shopping (12%) and navigation (9%). Only 5% of owners used their phones primarily for voice calls.",
+      "nhanXet": [
+        "**TA**: Xử lý trọn vẹn dạng mixed với overview hai vế không số và phân biệt chính xác mẫu số của hai hình (\"among 18–29-year-olds\" ở thân 1 và \"of smartphone owners\" / \"of owners\" ở thân 2). Biết tổng hợp số liệu thông minh: cộng gộp 58% cho hai mục đích hàng đầu, tính hiệu \"three percentage points\" và bội số \"more than ten times its initial rate\".",
+        "**CC**: Bố cục 4 đoạn mạch lạc; thân 1 mở bằng nhận xét tổng quát về quy luật tuổi tác (\"ownership declined sharply with age\") trước khi so cặp nhóm trẻ – nhóm lớn tuổi, thân 2 chuyển mạch tự nhiên bằng \"Turning to main purposes in 2025\" và gom 6 cột thành 3 nhóm chức năng.",
+        "**LR**: Diễn đạt linh hoạt, không lặp từ (\"tracks\" / \"breaks down\", \"age groups\" / \"age bracket\" / \"cohorts\", \"smartphone ownership\" / \"adoption\"); collocation chính xác và tự nhiên (\"near-universal levels\", \"closed much of the gap\", \"three percentage points\", \"dominated daily use\").",
+        "**GRA**: Kiểm soát ngữ pháp chắc chắn với nhiều cấu trúc phức tạp không lỗi: quá khứ hoàn thành nhấn mạnh kết quả trước mốc 2025 (\"had reached\"), mệnh đề phân từ (\"standing at…\", \"narrowing their difference to…\"), nhượng bộ lồng ghép (\"and although…, …\") và phép liệt kê gọn bằng dấu hai chấm."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ mốc chính nhưng liệt kê từng cột rời rạc và nhầm mẫu số khi viết \"34% of adults\" thay vì tính trên nhóm người sở hữu smartphone.",
+      "band8": "Giữ đúng mẫu số ở cả hai biểu đồ (\"58% of smartphone owners combined\") và biết gom nhóm, tính chênh lệch (\"three percentage points\", \"more than ten times its initial rate\") để làm nổi bật bản chất dữ liệu."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Phụ thuộc vào chuỗi từ nối cơ học trong thân 1 (\"Firstly\", \"Similarly\", \"Moreover\", \"In addition\") và dùng \"Also,\" khá thiếu trang trọng ở overview.",
+      "band8": "Chuyển đoạn mượt mà (\"Turning to main purposes in 2025\") và liên kết nội bộ bằng trật tự logic từ quy luật tuổi tác tới từng cặp nhóm tuổi mà không cần nhiều từ nối đầu câu."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lặp \"shows\" hai lần ngay câu mở bài, dùng từ mô tả xu hướng quen thuộc (\"rose\", \"went up\") và cụm văn nói \"big jump\".",
+      "band8": "Thay đổi từ vựng chính xác theo ngữ cảnh (\"tracks\", \"breaks down\", \"age bracket\", \"cohorts\", \"near-universal levels\", \"dominated daily use\") không hề gượng ép."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc ba lỗi nhỏ về số nhiều (\"four age group\"), mạo từ (\"which was big jump\") và giới từ (\"with 24%\"), cấu trúc câu lặp kiểu S + V + from… to…",
+      "band8": "Đa dạng hoá cấu trúc hoàn toàn chuẩn xác: dùng quá khứ hoàn thành (\"had reached\"), mệnh đề phân từ (\"standing at…\", \"narrowing…\"), và cụm mở rộng bằng gạch ngang (\"—more than ten times its initial rate\")."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "In 2025, 34% of adults used smartphones mainly for messaging.",
+      "dung": "In 2025, 34% of smartphone owners used their devices mainly for messaging.",
+      "viSao": "Bẫy kinh điển của dạng mixed: hai biểu đồ có mẫu số khác nhau (% từng nhóm tuổi vs % người sở hữu smartphone), trộn lẫn mẫu số là báo cáo sai sự thật."
+    },
+    {
+      "sai": "The gap between 96% and 93% was 3%.",
+      "dung": "The gap between 96% and 93% was three percentage points.",
+      "viSao": "Hiệu của hai con số phần trăm phải gọi là \"percentage points\" (điểm phần trăm), không viết \"3%\" vì dễ hiểu nhầm là tỉ lệ thay đổi tương đối."
+    },
+    {
+      "sai": "Messaging was the highest, followed by video with 24%.",
+      "dung": "Messaging was the highest, followed by video at 24%.",
+      "viSao": "Nêu mức tỉ lệ phần trăm đi sau \"followed by\" dùng giới từ \"at\", không dùng \"with\"."
+    },
+    {
+      "sai": "The line graph shows four age group between 2010 and 2025.",
+      "dung": "The line graph shows four age groups between 2010 and 2025.",
+      "viSao": "Sau số đếm lớn hơn 1 (four) danh từ \"group\" bắt buộc ở dạng số nhiều; người Việt rất hay quên đuôi \"-s\" khi viết nhanh."
+    },
+    {
+      "sai": "Older people owned more smartphones because phones became cheaper.",
+      "dung": "Ownership among older people rose sharply, reaching 64% in 2025.",
+      "viSao": "Biểu đồ không đề cập giá điện thoại; tự thêm lý do ngoài dữ liệu làm mất điểm Task Achievement."
+    }
+  ]
+}

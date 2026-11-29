@@ -31,6 +31,7 @@ import {
   Layers,
   Podcast,
   Briefcase,
+  Gamepad2,
 } from 'lucide-react';
 import { languageApi } from '@/lib/language-api';
 import type { LanguageOverview } from '@/types/language';
@@ -428,6 +429,14 @@ export default function LanguageHomePage() {
                 desc={code === 'en' ? 'Từ theo đề thi các môn FPT + từ theo nghề, có câu ví dụ, lưu vào sổ' : 'Từ theo nghề cho người đi làm, du học — có câu ví dụ, lưu vào sổ'}
                 from="#d97706"
                 to="#b91c1c"
+              />
+              <StartCard
+                href={`/language/${code}/tro-choi`}
+                icon={<Gamepad2 size={22} strokeWidth={1.75} />}
+                title="Trò chơi"
+                desc={code === 'ja' ? 'Câu Chữ · Tai Thính · Đối Đáp — Dekiru Bài 1–10 + chủ đề có ảnh, sổ nhớ ôn lặp' : 'Câu Chữ · Tai Thính · Đối Đáp — từ có ảnh theo chủ đề, ngữ pháp theo cấp, sổ nhớ ôn lặp'}
+                from="#ff7a45"
+                to="#1c63c9"
               />
             </div>
           </motion.section>

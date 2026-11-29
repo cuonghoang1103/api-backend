@@ -1,0 +1,113 @@
+{
+  "id": "viet2-002",
+  "task": 2,
+  "dang": "opinion",
+  "chuDe": "education",
+  "ten": "Starting foreign language learning at primary school",
+  "de": "Some educators believe that children should begin learning a foreign language at primary school rather than waiting until secondary school.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một số nhà giáo dục tin rằng trẻ em nên bắt đầu học ngoại ngữ từ bậc tiểu học thay vì đợi đến bậc trung học. Bạn đồng ý hay không đồng ý ở mức độ nào? Hãy đưa ra lý do cho câu trả lời và kèm các ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bạn. Viết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Giới thiệu tranh luận về thời điểm đưa ngoại ngữ vào nhà trường (tiểu học hay trung học). Nêu lập trường rõ: hoàn toàn đồng ý nên bắt đầu ở tiểu học, với điều kiện phương pháp dạy phải phù hợp lứa tuổi thay vì luyện thi khô cứng."
+    },
+    {
+      "phan": "Body 1 (Lợi thế cốt lõi khi học từ tiểu học)",
+      "y": "Lợi thế 1 (ngữ âm & tâm lý): trẻ 7–8 tuổi bắt chước âm lạ tự nhiên và ít ngại mắc lỗi hơn học sinh trung học dễ tự ti khi nói trước lớp (ví dụ: luyện chào hỏi, kể chuyện qua trò chơi lớp học). Lợi thế 2 (thời lượng tích luỹ): bắt đầu sớm 4–5 năm giúp dàn trải việc tích luỹ từ vựng, lên trung học đã sẵn sàng đọc hiểu và thảo luận thật thay vì học nhồi ngữ pháp cơ bản."
+    },
+    {
+      "phan": "Body 2 (Nhượng bộ phản biện & điều kiện thực thi)",
+      "y": "Thừa nhận hai lo ngại chính đáng: thời khoá biểu tiểu học đã dày với đọc – viết – toán, và giáo viên không chuyên có thể dạy sai phát âm hoặc biến giờ học thành học vẹt. Phản biện: đây là lỗi tổ chức chứ không phải lỗi của việc học sớm — chỉ cần tiết nói ngắn, đều đặn lồng vào bài hát/truyện tranh cùng giáo viên được đào tạo bài bản."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại sự đồng tình mạnh mẽ: dạy ngoại ngữ từ tiểu học tận dụng sự cởi mở tự nhiên của trẻ và tạo nền tảng lưu loát bền vững, miễn là ưu tiên thực hành nói sinh động thay vì kiểm tra cứng nhắc."
+    }
+  ],
+  "tuVung": [
+    { "en": "curricular question", "vi": "vấn đề về chương trình giảng dạy" },
+    { "en": "acute self-consciousness", "vi": "sự ngại ngùng, tự ti rõ rệt" },
+    { "en": "rhythm and intonation", "vi": "nhịp điệu và ngữ điệu" },
+    { "en": "foundational literacy and numeracy", "vi": "kỹ năng đọc viết và tính toán nền tảng" },
+    { "en": "crowded timetables", "vi": "thời khoá biểu dày đặc" },
+    { "en": "generalist teachers", "vi": "giáo viên dạy nhiều môn (không chuyên ngoại ngữ)" },
+    { "en": "inaccurate pronunciation", "vi": "phát âm chưa chuẩn xác" },
+    { "en": "tedious memorisation", "vi": "việc học thuộc lòng nhàm chán" },
+    { "en": "flaws in execution", "vi": "sai sót trong khâu triển khai" },
+    { "en": "lay the groundwork for", "vi": "đặt nền móng cho" },
+    { "en": "organisational hurdles", "vi": "những trở ngại về mặt tổ chức" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "There is an ongoing debate about the best age for children to start learning a foreign language. Some educators argue that this should begin in primary school instead of secondary school. I strongly agree with this view, although schools need to teach young learners in a suitable way.\n\nFirst of all, starting a second language in primary school takes advantage of children's natural learning ability. Young pupils usually find it easier to copy new sounds and remember basic vocabulary through songs and games. Furthermore, they are less afraid of making mistakes in front of classmates than teenagers, who often have less confident when speaking aloud. For instance, an eight-year-old who practises simple greetings every week quickly becomes comfortable using another language. As a result, by the time these children enter secondary school, they already have a solid foundation for reading and writing.\n\nHowever, some people worry that adding a foreign language to primary schools creates a heavy study schedule and takes time away from maths or reading. In addition, if primary pupils spend too much time for foreign languages without qualified teachers, they may learn wrong pronunciation or become confused with their mother tongue. While these concerns are understandable, they are mainly caused by poor planning rather than the age of the students. Short, enjoyable speaking lessons of twenty minutes a day do not overload children and can actually make them more interested with other cultures.\n\nIn conclusion, I firmly agree that foreign language education should start at primary school rather than secondary school. Early exposure builds better pronunciation and long-term confidence, provided that schools hire trained teachers and keep lessons playful rather than exam-focused.",
+      "nhanXet": [
+        "**TR**: Lập trường đồng ý mạnh mẽ kèm điều kiện rõ ngay từ mở bài và xuyên suốt đến kết bài; biết xét ý kiến phản biện ở Thân 2 rồi đáp lại. Tuy nhiên, phần chứng minh ở Thân 1 dừng ở mức hơi quen thuộc (\"natural learning ability\", \"solid foundation\") và chưa đối chiếu sâu bối cảnh học nặng môn ở bậc trung học.",
+        "**CC**: Tổ chức 4 đoạn chặt chẽ, mạch rõ ràng. Các liên kết giữa câu vẫn hơi phụ thuộc vào từ nối quen thuộc ở đầu câu (\"First of all\", \"Furthermore\", \"For instance\", \"As a result\", \"However\", \"In addition\", \"In conclusion\").",
+        "**LR**: Dùng tốt một số cụm đúng chủ đề (\"solid foundation\", \"qualified teachers\", \"early exposure\", \"exam-focused\"), nhưng có hai kết hợp từ chưa mượt: \"heavy study schedule\" (nên dùng \"crowded timetable\" hoặc \"heavy workload\") và \"wrong pronunciation\" (tự nhiên hơn là \"inaccurate pronunciation\").",
+        "**GRA**: Kiểm soát tốt mệnh đề quan hệ, câu điều kiện và liên từ \"provided that\". Có 3 lỗi ngữ pháp nhỏ điển hình ở người học Việt Nam: (1) \"have less confident\" → dùng sai từ loại (tính từ sau \"have\"), sửa thành \"have less confidence\" hoặc \"are less confident\"; (2) \"spend too much time for foreign languages\" → sai giới từ, sửa thành \"spend too much time on foreign languages\"; (3) \"interested with other cultures\" → sai giới từ, sửa thành \"interested in other cultures\".",
+        "**Muốn lên band 8.0**: Sửa dứt điểm lỗi giới từ đi với \"spend time\" và \"interested\" cũng như lỗi từ loại \"confident/confidence\"; giảm mật độ từ nối đầu câu và làm rõ hơn cách tổ chức giờ học ngắn để phản biện thuyết phục hơn."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Whether schools should introduce a foreign language during the primary years or postpone it until secondary education remains a recurring curricular question. I strongly agree that an early start is preferable, provided lessons are tailored to young learners rather than modelled on teenage exam preparation.\n\nThe most compelling advantage of beginning in primary school lies in how young children absorb spoken language. Seven- and eight-year-olds imitate unfamiliar sounds effortlessly and rarely experience the acute self-consciousness that makes many adolescents reluctant to speak aloud in class. A child who practises greetings and short stories through classroom games develops accurate rhythm and intonation without fearing embarrassment. Starting four or five years earlier also stretches exposure over a much wider span. Rather than cramming basic grammar in secondary school alongside demanding science and literature courses, pupils arrive already comfortable with core vocabulary and ready to use the language for genuine reading and discussion.\n\nCritics reasonably point out that primary timetables are already crowded with foundational literacy and numeracy, and that poorly trained generalist teachers may pass on inaccurate pronunciation or turn lessons into tedious memorisation. Yet these are flaws in execution, not proof that primary pupils are too young. Language learning at this stage need not occupy hours of formal instruction; brief, frequent sessions built around songs, picture books, and everyday classroom routines leave ample room for core subjects. Equally, investing in specialist visiting teachers or targeted training prevents early errors from taking root and sustains children's curiosity.\n\nIn conclusion, introducing a foreign language at primary level capitalises on children's openness to new sounds and lays the groundwork for real fluency later on. As long as schools prioritise skilled, engaging spoken practice over rigid testing, the benefits clearly outweigh the organisational hurdles.",
+      "nhanXet": [
+        "**TR**: Trả lời trực diện câu hỏi \"To what extent\" bằng lập trường rõ ràng và có điều kiện nhất quán từ mở bài (\"provided lessons are tailored to young learners\") đến kết bài (\"As long as schools prioritise…\"). Thân 1 đối chiếu cụ thể tiểu học với áp lực nhiều môn ở trung học; Thân 2 nhượng bộ hai lo ngại thực tế nhất (quỹ thời gian, giáo viên không chuyên) rồi phân tách rõ \"flaws in execution\" khỏi bản chất của việc học sớm.",
+        "**CC**: Mạch lập luận chặt, chuyển ý sắc gọn không cần chuỗi từ nối liệt kê: \"The most compelling advantage…\", \"Starting four or five years earlier also…\", \"Critics reasonably point out… Yet these are…\", \"Equally…\". Tham chiếu xuyên suốt giữ đoạn văn liền khối.",
+        "**LR**: Vốn từ giáo dục – ngôn ngữ học tự nhiên, chuẩn xác và không phô trương: \"recurring curricular question\", \"acute self-consciousness\", \"rhythm and intonation\", \"foundational literacy and numeracy\", \"generalist teachers\", \"tedious memorisation\", \"prevents early errors from taking root\", \"organisational hurdles\".",
+        "**GRA**: Đa dạng cấu trúc câu phức và gọn nghĩa: mệnh đề danh ngữ làm chủ ngữ (\"Whether schools should introduce… remains…\"), chủ ngữ V-ing, rút gọn so sánh (\"Rather than cramming…\"), động từ khuyết thiếu trang trọng (\"need not occupy\"), phân từ quá khứ rút gọn (\"tailored to…\", \"built around…\"). Không có lỗi ngữ pháp.",
+        "**Muốn lên band 8.5–9.0**: Có thể thêm một câu ngắn ghi nhận rằng thanh thiếu niên học ngữ pháp trừu tượng nhanh hơn trẻ nhỏ, qua đó làm nổi bật hơn nữa vì sao hai giai đoạn bổ trợ cho nhau thay vì thay thế nhau."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ lý do ủng hộ và phản biện, nhưng các ý còn hơi chung chung (\"natural learning ability\", \"solid foundation\") và giải pháp khắc phục lo ngại mới nói ngắn ở một câu cuối Thân 2.",
+      "band8": "Đào sâu cơ chế tâm lý – ngữ âm ở trẻ nhỏ, đối chiếu trực tiếp với áp lực môn học ở trung học (\"cramming basic grammar… alongside demanding science and literature courses\") và tách bạch sắc bén \"flaws in execution\" với bản chất việc học sớm."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Mở đầu hầu hết các câu bằng từ nối khuôn mẫu như \"First of all\", \"Furthermore\", \"For instance\", \"As a result\", \"In addition\".",
+      "band8": "Dẫn dắt mạch văn bằng ý nghĩa câu chủ đề và chuyển ý gọn như \"Yet these are flaws in execution…\" hay \"Equally, investing in…\", giữ độ trôi chảy tự nhiên."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Còn dùng vài cụm chưa thật tự nhiên như \"heavy study schedule\" và \"wrong pronunciation\".",
+      "band8": "Dùng thuật ngữ và collocation giáo dục chuẩn xác như \"acute self-consciousness\", \"foundational literacy and numeracy\", \"generalist teachers\" và \"lays the groundwork for\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp cơ bản về từ loại và giới từ: \"have less confident\", \"spend too much time for\" và \"interested with\".",
+      "band8": "Sử dụng nhuần nhuyễn mệnh đề danh ngữ mở đầu (\"Whether schools should…\"), \"need not occupy\" và cấu trúc \"Rather than + V-ing\" với độ chính xác hoàn toàn ổn định."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Teenagers often have less confident when speaking English.",
+      "dung": "Teenagers often have less confidence / are less confident when speaking English.",
+      "viSao": "Sau \"have + (less/more)\" cần danh từ \"confidence\"; muốn dùng tính từ \"confident\" phải đi với động từ \"be\" hoặc \"feel\"."
+    },
+    {
+      "sai": "Children spend too much time for learning a foreign language.",
+      "dung": "Children spend too much time on a foreign language / learning a foreign language.",
+      "viSao": "Cấu trúc chuẩn là \"spend time + on + N\" hoặc \"spend time + V-ing\", không dùng giới từ \"for\"."
+    },
+    {
+      "sai": "Early lessons make pupils interested with other cultures.",
+      "dung": "Early lessons make pupils interested in other cultures.",
+      "viSao": "\"Interested\" luôn đi với giới từ \"in\", không dùng \"with\"."
+    },
+    {
+      "sai": "Untrained teachers can teach children wrong pronunciation.",
+      "dung": "Untrained teachers may pass on inaccurate pronunciation.",
+      "viSao": "Trong văn viết học thuật, \"inaccurate / faulty pronunciation\" và động từ \"pass on / model\" tự nhiên và chính xác hơn \"teach wrong pronunciation\"."
+    },
+    {
+      "sai": "Viết bài \"ưu – nhược điểm của việc học ngoại ngữ nói chung\" (dễ xin việc, đi du lịch) mà không so sánh TIỂU HỌC với TRUNG HỌC.",
+      "dung": "Mọi luận điểm đều phải xoay quanh THỜI ĐIỂM bắt đầu (tuổi tiểu học khác gì tuổi trung học về phát âm, tâm lý, thời lượng và chương trình học).",
+      "viSao": "Đề không hỏi ngoại ngữ có ích hay không mà hỏi nên bắt đầu ở bậc nào; lạc trọng tâm khiến Task Response khó vượt 6.0."
+    }
+  ]
+}

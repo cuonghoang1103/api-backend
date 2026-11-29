@@ -1,0 +1,218 @@
+{
+  "id": "noi-001",
+  "nhom": "nguoi",
+  "ten": "A relative who taught you a practical life skill",
+  "tenVi": "Người thân dạy bạn một kỹ năng sống thiết thực",
+  "moTa": "Part 1: family routines & practical skills · Part 2: a relative who taught you a practical skill you still use · Part 3: passing skills across generations and self-reliance",
+  "part1": [
+    {
+      "chuDe": "Family routines",
+      "cau": [
+        "Do you spend much time with your extended family nowadays?",
+        "Who in your family are you most similar to in personality?",
+        "What kinds of things do family members usually help each other with in Vietnam?"
+      ]
+    },
+    {
+      "chuDe": "Learning practical skills",
+      "cau": [
+        "Are you someone who prefers learning hands-on skills from another person or from online videos?",
+        "Is there a practical everyday skill you wish you had learnt earlier?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a relative who taught you a practical skill that you still use in daily life.\n\nYou should say:\n• who this relative is\n• what skill they taught you\n• how they taught it to you\n\nand explain why this skill has remained important to you.",
+    "goiY": [
+      "Chọn một kỹ năng đời thường cụ thể mà bạn thật sự dùng hằng tuần (nấu ăn từ đầu, quản lý chi tiêu, sửa đồ điện cơ bản, đi chợ chọn đồ tươi) thay vì ý quá trừu tượng như \"cách sống tốt\" — càng cụ thể thì từ vựng càng tự nhiên và dễ kể thành chuyện.",
+      "Đi đúng 4 ý theo mạch thời gian: giới thiệu người thân + nghề nghiệp/tính cách ngắn gọn → bối cảnh lúc họ dạy (vd. mùa hè trước khi lên đại học ở trọ) → cách dạy cụ thể kèm MỘT kỷ niệm nhỏ (như lần làm cháy nồi thịt) → lý do kỹ năng đó vẫn còn giá trị đến hôm nay.",
+      "Phối hợp linh hoạt các thì: hiện tại đơn để mô tả người thân và thói quen hiện nay; quá khứ đơn + \"would + V\" cho thói quen dạy học trong quá khứ (\"he'd take me to the local market…\"); quá khứ hoàn thành cho việc xảy ra trước đó; câu điều kiện đảo ngữ loại hỗn hợp ở đoạn cuối (\"Had he not insisted…, I'd probably be spending…\").",
+      "Gài tự nhiên 3–4 cụm ăn điểm đúng chủ đề nấu nướng/tự lập: \"from scratch\", \"on a tight budget\", \"taste as you go\", \"throw together a balanced meal\", \"keep my finances in check\", và dùng tối đa một thành ngữ khéo như \"stand someone in good stead\".",
+      "Khép bài bằng hai tầng giá trị: lợi ích thực tế (tiết kiệm tiền, giữ sức khoẻ) rồi nâng nhẹ lên giá trị tinh thần (cách giải toả sau giờ làm việc với máy tính và cảm giác gắn kết với người thân) — tránh kết cụt kiểu \"That's why I love him\"."
+    ],
+    "cauChot": [
+      "Have you ever tried passing this skill on to someone else?",
+      "Do you think you are as good at it now as your relative is?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Passing skills across generations",
+      "cau": [
+        "How are the practical skills young people learn from their parents today different from those of previous generations?",
+        "Why do many young adults wait until they leave home before learning basic life skills like cooking or budgeting?",
+        "To what extent should schools take responsibility for teaching practical life skills rather than leaving it to families?"
+      ]
+    },
+    {
+      "chuDe": "Self-reliance and digital tutorials",
+      "cau": [
+        "What would happen if future generations relied entirely on online tutorials instead of learning directly from older family members?",
+        "Do you think practical household skills will become less necessary as automation and delivery services expand in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a relative who taught you a practical skill that you still use in daily life.",
+      "band": "Band 7.0",
+      "s": "Well, I'd like to talk about my father, who taught me how to cook everyday Vietnamese meals and manage my weekly grocery shopping. He's actually not a chef or anything; he works as a technician, so cooking is just something he's always done for our family after work.\n\nHe taught me properly about three years ago, right before I moved to Ho Chi Minh City for study IT at university. Since I was going to live in a rented room, he didn't want me to rely on instant noodle or greasy takeaway every night. So during that summer, he basically made me his kitchen assistant.\n\nInstead of giving me strict recipes, he took me to the local market early in the morning and showed me how to pick fresh vegetable and check if the fish was fresh — I mean, by looking at its eyes. And then back home, he showed me how to balance basic seasonings and prep ingredients ahead of time. Actually, I did a big mistake once when I burnt a whole pot of braised pork — sorry, braised chicken — because I was checking my phone. He didn't shout; he just said cooking takes focus.\n\nTo be honest, this skill is still really important to me. Now that I work as a junior developer, cooking helps me make a good budget, and it save me a lot of money compared with eating out. Even better, after staring at a screen all day, spending half an hour cooking actually helps me switch off and reminds me of home.",
+      "phanTich": [
+        "**FC**: Trả lời đủ 4 ý đúng trình tự thẻ và duy trì được mạch kể dài, tự nhiên trong khoảng 2 phút. Tuy nhiên còn lặp vài từ nối/chêm quen miệng (\"actually\" xuất hiện 3 lần, \"showed me how to\" lặp 2 lần, \"And then\") và có 2 nhịp tự sửa nhẹ vì tìm diễn đạt (\"— I mean, by looking at its eyes\", \"— sorry, braised chicken —\"). Cách chuyển đoạn ổn nhưng chưa thật mượt ở câu mở đoạn 4 (\"this skill is still really important to me\" lặp lại khá sát chữ đề).",
+        "**LR**: Vốn từ đủ rộng để diễn tả chi tiết sinh hoạt (\"grocery shopping\", \"greasy takeaway\", \"basic seasonings\", \"prep ingredients ahead of time\", \"switch off\"). Điểm giữ bài ở band 7 là 2 lỗi kết hợp từ (collocation): \"did a big mistake\" (phải là \"made a big mistake\") và \"make a good budget\" (tự nhiên hơn là \"stick to a sensible budget\" hoặc \"keep my food spending under control\"); ngoài ra lặp tính từ \"fresh\" trong cùng một câu (\"pick fresh vegetable and check if the fish was fresh\").",
+        "**GRA**: Có câu phức khá tốt (mệnh đề quan hệ \"who taught me…\", \"Instead of + V-ing\", \"Now that…\", \"compared with + V-ing\"), đa số câu đúng ngữ pháp. Nhưng còn 3 lỗi nhỏ điển hình của người Việt: \"for study IT\" (phải là \"to study IT\" để chỉ mục đích), thiếu số nhiều ở \"instant noodle\" và \"fresh vegetable\" (nên là \"instant noodles\", \"fresh vegetables\"), và quên chia ngôi thứ ba số ít ở \"it save me\" (phải là \"it saves me\").",
+        "**P**: Chú ý trọng âm từ nhiều âm tiết: \"technician\" /tekˈnɪʃn/ nhấn âm hai (không đọc /ˈteknɪʃən/), \"developer\" /dɪˈveləpə/ âm hai, \"ingredients\" /ɪnˈɡriːdiənts/ âm hai, \"vegetable\" /ˈvedʒtəbl/ chỉ 3 âm tiết (không đọc 4 âm \"ve-ge-ta-ble\"). Bật rõ âm cuối /s/ và /z/ ở \"meals\", \"seasonings\", \"saves\", âm cuối /t/ ở \"burnt\" /bɜːnt/ và cụm /ndz/ ở \"reminds\" /rɪˈmaɪndz/; tránh nói đều giọng ở hai đoạn tự sửa."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a relative who taught you a practical skill that you still use in daily life.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about my father, who taught me how to cook proper everyday meals from scratch and shop on a tight budget. Although he's an electrical technician by trade, he's always been the main cook at home, mainly because he enjoys unwinding in the kitchen.\n\nThe lessons started three years ago, the summer before I moved to Ho Chi Minh City to study software engineering. Knowing I'd be living alone in a cramped student room, he was determined I wouldn't spend my university years surviving on instant noodles and delivery apps.\n\nWhat I appreciated most was that he never handed me written recipes. Instead, he'd take me to the local market at six in the morning to show me how to spot crisp greens and tell whether a price was fair without getting overcharged. Back at the stove, he had me tasting as I went, adjusting fish sauce or lime by instinct rather than measuring spoons. I still remember burning a whole pan of caramelised pork because I'd wandered off to check my phone; rather than losing his temper, he simply remarked that half of good cooking is paying attention.\n\nLooking back, that skill has stood me in far better stead than I expected. Even now, as a junior developer working long hours, I find that throwing together a balanced meal in twenty minutes keeps both my health and my finances in check. Had he not insisted on those early mornings, I'd probably be spending twice as much on mediocre food. More importantly, cooking gives me a quiet way to switch off from screens and, in a small way, stay connected to him.",
+      "phanTich": [
+        "**FC**: Mạch kể giàu chiều sâu và phát triển ý rất trọn vẹn mà không cần các từ nối máy móc: mở bằng chân dung ngắn của bố → lý do bắt đầu học → cảnh đi chợ và đứng bếp có chi tiết cảm quan → sự cố nhỏ làm rõ tính cách người dạy → giá trị kép ở hiện tại. Chuyển đoạn tự nhiên bằng mốc thời gian/không gian (\"The lessons started…\", \"Back at the stove…\", \"Looking back…\"). Câu cuối khép lại tinh tế bằng ý nghĩa tinh thần.",
+        "**LR**: Dùng từ chính xác, tự nhiên đúng văn nói mà không phô trương: \"from scratch\", \"on a tight budget\", \"by trade\", \"unwinding\", \"cramped student room\", \"spot crisp greens\", \"tasting as I went\", \"by instinct\", \"wandered off\", \"throw together a balanced meal\", \"keeps both my health and my finances in check\", \"mediocre food\". Thành ngữ \"stood me in far better stead\" xuất hiện đúng một lần, hợp ngữ cảnh chiêm nghiệm.",
+        "**GRA**: Đa dạng cấu trúc phức gần như không lỗi: mệnh đề nhượng bộ \"Although…\", cụm phân từ rút gọn chủ ngữ \"Knowing I'd be living…\", \"working long hours…\", câu chẻ \"What I appreciated most was that…\", \"would\" diễn tả thói quen quá khứ \"he'd take me…\", cấu trúc sai khiến \"had me tasting\", quá khứ hoàn thành \"I'd wandered off\", và đảo ngữ điều kiện hỗn hợp \"Had he not insisted…, I'd probably be spending…\".",
+        "**P**: Trọng âm chuẩn Anh–Anh: \"electrical\" /ɪˈlektrɪkl/ âm hai, \"engineering\" /ˌendʒɪˈnɪərɪŋ/ âm ba, \"determined\" /dɪˈtɜːmɪnd/ âm hai, \"caramelised\" /ˈkærəməlaɪzd/ âm đầu, \"mediocre\" /ˌmiːdiˈəʊkə/ âm ba. Nối âm mượt ở \"shop‿on‿a tight budget\", \"tasting‿as‿I went\", \"switch‿off from screens\"; nhấn tương phản rõ ở \"by INstinct rather than MEAsuring spoons\" và \"both my HEALTH and my FInances\"; hạ giọng chậm ở câu kết."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Are you someone who prefers learning hands-on skills from another person or from online videos?",
+      "band": "Band 8.0",
+      "s": "It depends on the skill, to be honest, though for anything physical I'd much rather learn from a real person. Videos are brilliant when I need to fix a minor software issue, because I can pause and rewind as many times as I like. With something like cooking or repairing a bike, though, a video can't tell you when you're holding a knife awkwardly or using too much heat — someone standing next to you catches that straight away.",
+      "phanTich": [
+        "**FC**: Mở đầu bằng câu phân loại tự nhiên (\"It depends on the skill\") rồi đối chiếu gọn hai tình huống (lỗi phần mềm ↔ kỹ năng tay chân) với lý do cụ thể ngay lập tức. Độ dài khoảng 30 giây, nhịp trả lời gọn và trực diện đúng yêu cầu Part 1.",
+        "**LR**: Diễn đạt tự nhiên, giàu sắc thái văn nói: \"for anything physical\", \"I'd much rather\", \"a minor software issue\", \"holding a knife awkwardly\", \"catches that straight away\". Không lặp lại cụm \"hands-on skills\" của câu hỏi mà chuyển sang \"anything physical\" và ví dụ cụ thể.",
+        "**GRA**: Kết hợp mượt mệnh đề nhượng bộ đặt cuối \"though\", cấu trúc \"would rather + V\", so sánh \"as many times as I like\", và cấu trúc đối chiếu với dấu gạch ngang tạo nhịp nói sống động.",
+        "**P**: Nhấn tương phản \"a REAL person\" đối lập với \"VIDeos\"; trọng âm \"physical\" /ˈfɪzɪkl/ âm đầu, \"awkwardly\" /ˈɔːkwədli/ âm đầu (w câm trong \"awk-\"), \"repairing\" /rɪˈpeərɪŋ/ âm hai; nối âm tự nhiên \"pause‿and rewind\", \"straight‿away\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do many young adults wait until they leave home before learning basic life skills like cooking or budgeting?",
+      "band": "Band 8.0",
+      "s": "I think a big part of it comes down to how protective families tend to be, especially in places like Vietnam. While you're still at school, parents often want you to focus almost exclusively on exams, so they take care of the shopping, the meals, and the bills without expecting you to pitch in. From a teenager's point of view, there's very little incentive to learn something that's already being done for you every day. On top of that, modern city life makes delaying those skills remarkably easy — you can order a hot meal to your door in twenty minutes for roughly the cost of buying ingredients. So for a lot of young people, it isn't laziness so much as a lack of urgency; they only pick those habits up once the safety net disappears.",
+      "phanTich": [
+        "**FC**: Nêu hai nguyên nhân rõ ràng ở hai tầng khác nhau (văn hoá gia đình bao bọc vì áp lực thi cử → sự tiện lợi của đời sống đô thị), rồi đúc kết bằng một nhận định công bằng (\"it isn't laziness so much as a lack of urgency\"). Lập luận nối tiếp theo quan hệ nhân – quả mạch lạc, không dùng kiểu liệt kê cứng nhắc \"Firstly / Secondly\".",
+        "**LR**: Cụm từ chính xác, tự nhiên theo ngữ cảnh xã hội: \"comes down to\", \"focus almost exclusively on\", \"pitch in\" (phụ giúp), \"very little incentive\", \"remarkably easy\", \"a lack of urgency\", \"pick those habits up\", \"the safety net disappears\" (hình ảnh ẩn dụ vừa vặn, không phô).",
+        "**GRA**: Mệnh đề thời gian \"While you're still at school…\", bị động tiếp diễn \"that's already being done for you\", danh động từ làm tân ngữ trong cấu trúc make + O + adj (\"delaying those skills\"), cấu trúc tương phản tinh tế \"it isn't X so much as Y\", và mệnh đề thời gian với \"once\".",
+        "**P**: Trọng âm: \"protective\" /prəˈtektɪv/ âm hai, \"exclusively\" /ɪkˈskluːsɪvli/ âm hai, \"incentive\" /ɪnˈsentɪv/ âm hai, \"remarkably\" /rɪˈmɑːkəbli/ âm hai, \"urgency\" /ˈɜːdʒənsi/ âm đầu. Ngắt nhịp rõ ở dấu chấm phẩy và nhấn tương phản \"isn't LAziness so much as a lack of URgency\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should schools take responsibility for teaching practical life skills rather than leaving it to families?",
+      "band": "Band 8.0",
+      "s": "I'd say schools should share part of that responsibility, though they definitely shouldn't try to replace families altogether. The strongest argument for involving schools is fairness: not every child grows up in a household where parents have the time, money, or financial literacy to teach things like budgeting or basic nutrition. A short, practical module on managing personal finances or reading a rental contract could level the playing field quite a bit. That said, timetables are already overcrowded, and some everyday habits — like cooking a meal or resolving small disagreements at home — only really stick when you practise them daily in a real environment, not in a forty-five-minute classroom slot. So ideally, schools should cover the structured basics that many parents themselves struggle with, while families handle the day-to-day routines.",
+      "phanTich": [
+        "**FC**: Trả lời trực tiếp câu hỏi mức độ ngay câu đầu (\"share part of that responsibility, though…\"), đưa luận điểm ủng hộ cốt lõi (tính công bằng giữa các gia đình khác nhau), sau đó nhượng bộ thực tế về giới hạn của nhà trường (chương trình quá tải, kỹ năng cần lặp lại hằng ngày), và khép bằng nguyên tắc phân vai rõ ràng giữa trường học và gia đình.",
+        "**LR**: Từ vựng học thuật nhưng vẫn giữ chất văn nói tự nhiên: \"financial literacy\", \"reading a rental contract\", \"level the playing field\" (tạo sân chơi công bằng — dùng một thành ngữ đắt, đúng ngữ cảnh), \"overcrowded\", \"only really stick\", \"a forty-five-minute classroom slot\", \"the structured basics\".",
+        "**GRA**: Hedging tự nhiên (\"I'd say\", \"quite a bit\", \"ideally\"); mệnh đề quan hệ với \"where\" (\"a household where parents have…\"); đối chiếu bằng dấu gạch ngang giải thích ví dụ; mệnh đề tương phản \"while families handle…\".",
+        "**P**: Trọng âm: \"responsibility\" /rɪˌspɒnsəˈbɪləti/ âm bốn, \"literacy\" /ˈlɪtərəsi/ âm đầu, \"nutrition\" /njuːˈtrɪʃn/ âm hai, \"environment\" /ɪnˈvaɪrənmənt/ âm hai; phát âm đủ /r/ và /n/ trong -ron-, không nuốt âm. Nhấn đối lập ở câu kết: \"SCHOOLS should cover the STRUCtured basics… while FAmilies handle the day-to-day rouTINES\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ 4 ý nhưng còn lặp từ nối/đệm (\"actually\" 3 lần, \"And then\", \"showed me how to\" 2 lần), vấp tự sửa 2 chỗ (\"— I mean, by looking at its eyes\", \"— sorry, braised chicken —\") và mở đoạn cuối hơi sát chữ đề (\"this skill is still really important to me\").",
+      "band8": "Bài 8 chuyển mạch mượt bằng mốc thời gian và góc nhìn (\"The lessons started…\", \"Back at the stove…\", \"Looking back…\"), không lặp từ đệm, ngắt ý có chủ đích và khép bài tự nhiên bằng giá trị tinh thần (\"stay connected to him\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vốn từ đời thường khá ổn nhưng mắc 2 lỗi collocation rõ (\"did a big mistake\", \"make a good budget\") và lặp từ \"fresh\" trong cùng một câu (\"pick fresh vegetable and check if the fish was fresh\").",
+      "band8": "Bài 8 chọn cụm tự nhiên, giàu hình ảnh và chính xác tuyệt đối (\"from scratch\", \"on a tight budget\", \"by trade\", \"spot crisp greens\", \"tasting as I went\", \"keeps both my health and my finances in check\") cùng một thành ngữ dùng khéo (\"stood me in far better stead\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 dùng được câu phức cơ bản nhưng sót 3 lỗi ngữ pháp nhỏ: sai giới từ mục đích (\"for study IT\"), thiếu số nhiều (\"instant noodle\", \"fresh vegetable\") và quên chia động từ ngôi 3 số ít (\"it save me\").",
+      "band8": "Bài 8 kiểm soát ngữ pháp sạch lỗi và biến hoá cấu trúc phức tự nhiên trong lời nói: cụm phân từ (\"Knowing I'd be living…\"), câu chẻ (\"What I appreciated most was that…\"), \"would\" chỉ thói quen quá khứ, sai khiến (\"had me tasting\") và đảo ngữ điều kiện (\"Had he not insisted…, I'd probably be spending…\")."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có nhiều chỗ dễ mất âm cuối số nhiều/ngôi 3 (\"noodles\", \"vegetables\", \"saves\") và dễ đọc sai trọng âm \"vegetable\", \"technician\"; nhịp nói bị khựng nhẹ tại hai điểm tự sửa (\"I mean…\", \"sorry…\").",
+      "band8": "Bài 8 có nhiều cặp ý song song và tương phản tự nhiên giúp bật ngữ điệu (\"by INstinct rather than MEAsuring spoons\", \"both my HEALTH and my FInances\"), tạo nhịp ngắt theo cụm nghĩa và hạ giọng rõ ở câu đúc kết."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "cook from scratch",
+      "vi": "nấu ăn từ nguyên liệu tươi, không dùng đồ chế biến sẵn",
+      "viDu": "Once I started cooking from scratch on weeknights, my monthly food bill dropped noticeably."
+    },
+    {
+      "en": "on a tight budget",
+      "vi": "với ngân sách eo hẹp",
+      "viDu": "Living on a tight budget as a student forced me to plan my meals before heading to the market."
+    },
+    {
+      "en": "by trade",
+      "vi": "xét về nghề nghiệp chính",
+      "viDu": "My uncle is a mechanic by trade, yet he taught himself enough woodworking to build our bookshelves."
+    },
+    {
+      "en": "stand someone in good stead",
+      "vi": "rất có ích cho ai đó về lâu dài",
+      "viDu": "Learning how to manage my own expenses at eighteen has stood me in good stead ever since."
+    },
+    {
+      "en": "throw together a meal",
+      "vi": "nấu nhanh một bữa ăn gọn nhẹ từ nguyên liệu sẵn có",
+      "viDu": "Even after a late shift at the office, I can still throw together a decent stir-fry in fifteen minutes."
+    },
+    {
+      "en": "keep something in check",
+      "vi": "kiểm soát, giữ điều gì không vượt tầm kiểm soát",
+      "viDu": "Packing lunch for work is the simplest way to keep both my spending and my diet in check."
+    },
+    {
+      "en": "pitch in",
+      "vi": "xắn tay vào phụ giúp, góp sức",
+      "viDu": "Growing up, everyone in my family was expected to pitch in with the chores on Sunday mornings."
+    },
+    {
+      "en": "level the playing field",
+      "vi": "tạo sân chơi công bằng, thu hẹp chênh lệch xuất phát điểm",
+      "viDu": "Teaching basic personal finance at school could help level the playing field for students from lower-income families."
+    },
+    {
+      "en": "financial literacy",
+      "vi": "hiểu biết cơ bản về quản lý tài chính cá nhân",
+      "viDu": "Many fresh graduates earn a steady salary without having enough financial literacy to avoid bad debt."
+    },
+    {
+      "en": "switch off from something",
+      "vi": "tạm ngắt kết nối, thư giãn khỏi áp lực công việc",
+      "viDu": "Chopping vegetables and listening to music helps me switch off from coding at the end of the day."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I moved to Ho Chi Minh City for study IT.",
+      "dung": "I moved to Ho Chi Minh City to study IT.",
+      "viSao": "Chỉ mục đích đi với động từ nguyên mẫu dùng \"to + V\", không dùng \"for + V\" (\"for\" chỉ đi với danh từ hoặc V-ing để nói công dụng của vật)."
+    },
+    {
+      "sai": "I did a big mistake when I cooked.",
+      "dung": "I made a big mistake when I was cooking.",
+      "viSao": "Người Việt hay dịch chữ \"làm lỗi\" thành \"do a mistake\", nhưng collocation chuẩn trong tiếng Anh là \"make a mistake\"."
+    },
+    {
+      "sai": "He taught me how to buy fresh vegetable and avoid instant noodle.",
+      "dung": "He taught me how to buy fresh vegetables and avoid instant noodles.",
+      "viSao": "Tiếng Việt không đổi hình thái số nhiều nên người học hay bỏ /s/ ở \"vegetables\", \"noodles\", \"ingredients\" khi nói chung."
+    },
+    {
+      "sai": "Cooking save me a lot of money.",
+      "dung": "Cooking saves me a lot of money.",
+      "viSao": "Danh động từ làm chủ ngữ (\"Cooking\") luôn chia động từ số ít, và người Việt hay nuốt âm cuối /z/ của \"saves\" khi nói nhanh."
+    },
+    {
+      "sai": "Đọc \"vegetable\" thành 4 âm tiết /ve-ɡə-ˈteɪ-bəl/.",
+      "dung": "Đọc 3 âm tiết /ˈvedʒtəbl/, nhấn âm đầu.",
+      "viSao": "Âm \"e\" thứ hai bị nuốt trong phát âm chuẩn Anh–Anh và Anh–Mỹ; đọc theo mặt chữ rất dễ bị giám khảo nghe ra ảnh hưởng tiếng mẹ đẻ."
+    }
+  ]
+}

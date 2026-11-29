@@ -103,11 +103,12 @@ router.get('/tu-dien/chu-ngay', gioiHanTra, async (req: Request, res: Response<A
   } catch (e) { next(e); }
 });
 
-/** Đề trò chơi: `?n=` (4–80) từ thông dụng ngẫu nhiên có nghĩa Việt — app dựng "60 giây chọn nghĩa" + "Gõ nhanh". */
+/** Đề trò chơi: `?n=` (4–80) từ thông dụng ngẫu nhiên có nghĩa Việt — app dựng "60 giây chọn nghĩa" + "Gõ nhanh".
+ *  Mỗi mục kèm `anh`/`anhUrl` khi có ảnh (29/11/2026); `?anh=1` ⇒ chỉ bốc từ có ảnh (trò chọn ảnh). */
 router.get('/tu-dien/:nn/tro-choi', gioiHanTra, async (req: Request, res: Response<ApiResponse>, next) => {
   try {
     res.setHeader('Cache-Control', 'no-store');
-    res.json({ success: true, data: await deTroChoi(req.params.nn, Number(req.query.n ?? 40)) });
+    res.json({ success: true, data: await deTroChoi(req.params.nn, Number(req.query.n ?? 40), req.query.anh === '1') });
   } catch (e) { next(e); }
 });
 

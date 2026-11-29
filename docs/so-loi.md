@@ -5,6 +5,66 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/11/2026 — CT Language — trò chơi: ảnh vẽ sẵn chữ đáp án, sổ nhớ khoá theo nguồn, giọng đọc đọc cả câu tiếng Việt (bắt được trước khi ship)
+- **Triệu chứng:**
+  - Ở Tai Thính / Câu Chữ, 32 ảnh AI của Dekiru in sẵn chữ đáp án hoặc nghĩa (`ai-dk4-furui` in "古い", `ai-dk5-kinou` in "昨日 / Hôm qua"), lộ đáp án. Ảnh `ai-dk3-mainichi` còn lọt cả lời nhắc vẽ "ABSOLUTELY NO Letters…".
+  - Sổ nhớ nguyên mẫu khoá theo id thẻ Dekiru `t:<bài>:<chữ>`, còn iOS khoá theo `"<nn>:<chữ>"`. Cùng một từ thành hai thẻ, không gộp được lên tài khoản.
+  - Đối Đáp (zh) đọc to "Sắp xếp đúng: 我 / 学校 …" bằng giọng Trung.
+- **Nguyên nhân:**
+  - Ảnh chưa từng được soát cho trò chọn ảnh.
+  - Khoá sổ nhớ lấy theo nguồn đề thay vì theo chữ.
+  - Đề thư viện ngữ pháp trộn lời dẫn tiếng Việt, nhưng `khung.ts › taiKhoCau` coi mọi đề không có chỗ trống là câu nói.
+- **Cách sửa:**
+  - Có tệp soát tay `content/ctlanguage/tro-choi/loai-anh.json` (tesseract quét + xem bằng mắt 393 ảnh `ai-*`) và hàm `hopTroAnh` dùng chung máy chủ / web / iOS.
+  - Khoá sổ nhớ đổi sang `w:<khoá chữ>` (`khoaTuTroChoi`), web đổi khoá cũ một lần trong `docSoNho`.
+  - Chỉ đọc to đề thuần ngoại ngữ.
+- **Ảnh hưởng:** chưa lên production (trò chơi chưa gắn menu trước đợt này). Nếu lọt, trò "nghe → chọn ảnh" sẽ thành trò đọc chữ, và tiến độ ôn web ↔ iOS sẽ lệch nhau.
+- **Bài học:** dữ liệu làm đề cho trò CHỌN phải soát theo đúng cách trò dùng nó (ảnh có chữ vô hại ở thẻ học nhưng lộ đáp án ở trò chọn). Khoá đồng bộ giữa các nơi phải chốt theo thứ người học nhớ (chữ), không theo nơi dữ liệu nằm.
+
+### 29/11/2026 — CT Language — Cầu Hán Việt: dữ liệu Unihan sai âm và ghép nhầm nhóm chữ (bắt được trước khi ship)
+- **Triệu chứng:**
+  - Thẻ chữ 機 hiện âm "KỶ" kèm cảnh báo bạn giả của 机.
+  - 社会/社会 không thành từ ghép chung.
+  - 強 có âm "càng", 説 có âm "nói", 顔 có âm "mặt".
+  - 两, 别, 会 mỗi chữ tách thành một nhóm riêng, không có âm.
+- **Nguyên nhân** (`scripts/ctlanguage-han-viet.mts`):
+  - Âm soạn tay được tra theo MỌI dạng trong nhóm. Chữ giản thể 机 thuộc cả nhóm 机 lẫn 機, nên âm của 机 dán sang 機.
+  - Unihan ghi biến thể cũ của 社 là 社 U+FA4C. Đó là chữ "tương thích", chỉ là bản sao mã hoá.
+  - `kVietnamese` trộn âm Nôm, và bước "thêm âm phụ hợp thanh" kéo theo cả âm Nôm vào.
+  - Dekiru viết "NHAN (mặt)", mà phần nghĩa trong ngoặc bị đọc thành âm.
+  - `kTraditionalVariant` liệt kê cả chính chữ đó (两 → 两 兩).
+- **Cách sửa:**
+  - Âm soạn tay và cảnh báo chỉ áp theo khoá + dạng Nhật + dạng giản thể thuộc riêng nhóm đó.
+  - Bỏ chữ tương thích U+F900–FAFF.
+  - Bỏ bước tự ghép âm Unihan. Chữ nhiều âm được khai đủ trong `sua-am.json`, hiện có 1.515 chữ soạn tay.
+  - Với Dekiru, chỉ nhận phần IN HOA làm âm.
+  - Một chữ giản thể chỉ giữ chính nó làm nhóm khi tiếng Nhật dùng chữ đó làm chữ gốc (机, 干).
+- **Ảnh hưởng:** chưa lên production vì bắt được lúc soát 50 chữ mẫu và chụp màn hình. Nếu lọt thì người học sẽ thuộc sai âm Hán Việt.
+- **Bài học:** dữ liệu mở có lịch sử riêng (âm Nôm, chữ tương thích, biến thể tự trỏ về mình). Phải soát mẫu bằng mắt
+  và khoá lại bằng test dữ liệu thật (`hanViet.test.ts` có 20 âm + 12 từ mẫu). Đọc mã thì không thấy được những lỗi này.
+
+### 29/11/2026 — CT Language — kho đề IELTS Nói + Viết: máy so số Task 1 quá dễ dãi, bài mẫu Gemini "đúng khuôn mà sai"
+- **Triệu chứng:** test `soLechTask1` chấp nhận "cars reached 75 thousand" dù hình không có 75. Lô đầu qua sạch máy kiểm, nhưng Sonnet bắt 15 lỗi: bài band 8 có cụm phân từ treo ("Even now, working long hours…, throwing together a meal keeps…") mà phần phân tích lại khen là "sạch lỗi"; bài band 7 bị chấm "lỗi" ở câu đúng ("with 48%", "than other groups"); đếm sai số lần lặp từ; ghi "-ed ở burnt, reminds". Bảng tuyến desktop đỏ (đếm 245 ≠ 243).
+- **Nguyên nhân:** `khoIeltsThuan.ts › soLechTask1` bản đầu lấy hiệu/tổng/% thay đổi của MỌI cặp số trong hình ⇒ 75 = % tăng (70−40)/40 của chuỗi khác. Gemini viết bài mẫu tốt nhưng tự phân tích bài của chính nó kém chính xác (khen/chê theo khuôn). `dinhTuyenWeb.test.ts` khoá cứng tổng số tuyến.
+- **Cách sửa:** chỉ so hai số CÙNG chuỗi hoặc CÙNG nhãn (hay hai lát một bánh); % thay đổi chỉ hợp lệ khi bài viết kèm "%", tỉ số chỉ khi kèm "times". Dây chuyền `agy-ielts-lan.sh`: Sonnet soát 100% lô đầu + ~30% sau, Gemini sửa theo nhận xét, Opus đọc lại band 8 lô đầu (sửa thêm "spend university", "judge a fair price"…). Test desktop: +2 tuyến kho-de ⇒ 245.
+- **Ảnh hưởng:** chưa tới người dùng (bắt trước khi ghép).
+- **Bài học:** máy kiểm số liệu phải mô phỏng đúng phép so một người viết hợp lệ được làm, không phải "mọi phép tính có thể". Với bài mẫu AI, phần PHÂN TÍCH dễ sai hơn bài — người soát phải đối chiếu từng cụm được trích.
+
+### 29/11/2026 — CT Language — dây chuyền Gemini soạn bù từ vựng theo danh sách chuẩn: 3 lỗi lúc dựng
+- **Triệu chứng:** lô đầu, Sonnet báo "khuôn lệnh chưa điền" và đọc thấy danh sách "ja 001, zh 001…" ở cuối prompt. Tệp prompt soát của lô bị thay bằng chính lời nhận xét. Máy kiểm đánh trượt mẫu `いくら～ても`. Danh sách JLPT cộng đồng ghi `楽む`.
+- **Nguyên nhân:**
+  - macOS không phân biệt hoa/thường, nên `soat.md` (nhận xét) và `SOAT.md` (prompt) là CÙNG một tệp.
+  - `claude -p` trong vòng `while read … done < ds.txt` đọc luôn stdin, tức danh sách lô.
+  - Máy kiểm bỏ `～` rồi tìm `いくらても`, chuỗi này không bao giờ có trong câu.
+  - `楽む` là lỗi chép của nguồn (đúng phải là `楽しむ`).
+- **Cách sửa (scratchpad `agy-tv/`):**
+  - Đổi tên thành `PROMPT-SOAT.md` + `nhan-xet-soat.txt`.
+  - Cho agy/claude đọc `< /dev/null`, và vòng lặp đọc qua fd 3.
+  - Mẫu có `～` ở giữa thì đòi đủ từng phần.
+  - Thêm `SUA_CHU` để cho phép mục mang chữ đúng `楽しむ`.
+- **Ảnh hưởng:** chưa tới người dùng. Chỉ phí 1 lượt soát và suýt cắt ngang làn chạy.
+- **Bài học:** trên Mac, đừng đặt hai tệp chỉ khác hoa/thường. Lệnh CLI chạy trong `while read` phải cắt stdin. Danh sách "chuẩn" vẫn có lỗi chép, nên người soát được quyền sửa mặt chữ và máy kiểm phải có lối cho việc đó.
+
 ### 29/11/2026 — CT Language — chuỗi ngày học đứt khi đổi thiết bị (web ↔ iPad)
 - **Triệu chứng:** học đều mỗi ngày, nhưng học trên iPad thì chuỗi trên web không tăng, và ngược lại. Widget, nhắc học của app cũng không thấy ngày học sách trên web.
 - **Nguyên nhân:** có hai hệ chuỗi tách nhau. Web đếm `hoc_ngay` theo từng khoá (`ielts.service.ts › layChuoi`, `/ielts/chuoi?stage=`). App iOS đếm bản ghi `ngay` của sổ tay (`ctl_so_tu_muc`) và không bao giờ gọi `/ielts/chuoi`. Sách học và câu nền trên web thì không ghi `ngay` vào sổ tay.

@@ -119,6 +119,19 @@ t('thách đấu: bộ từ có chữ tục ⇒ 422', async () => {
   await assert.rejects(tc.taoThachDau(a, { game: 'canh-troi', nn: 'en', seed: 5, de }), /không được phép/);
 });
 
+t('trò mới 29/11 (Tai Thính · Đối Đáp): máy chủ nhận điểm, lên bảng riêng từng trò; danh mục có cả hai', async () => {
+  const r = await tc.guiDiem(b, van({ game: 'tai-thinh', cheDo: 'vuot-chang', chang: 0, dung: 12, sai: 2, diem: 12 * 25, thoiGianMs: 100_000, maVan: `${tag}-tt` }));
+  assert.equal(r.daNhan, true);
+  await tc.guiDiem(c, van({ game: 'doi-dap', nn: 'ja', dung: 15, diem: 15 * 30, maVan: `${tag}-dd` }));
+  const tt = cuaTa((await tc.xepHang('tai-thinh', { nn: 'en', cheDo: 'vuot-chang' }, null)).items);
+  assert.deepEqual(tt.map((x) => [x.nguoi.id, x.diem]), [[b, 300]]);
+  const dd = cuaTa((await tc.xepHang('doi-dap', { nn: 'ja', cheDo: '60-giay' }, null)).items);
+  assert.deepEqual(dd.map((x) => [x.nguoi.id, x.diem]), [[c, 450]]);
+  await assert.rejects(tc.guiDiem(b, van({ game: 'tai-thinh', dung: 4, diem: 4 * 25 + 1, maVan: `${tag}-tt2` })), /tối đa/);
+  const ma = tc.danhMucGame().game.map((g) => g.ma);
+  assert.ok(ma.includes('tai-thinh') && ma.includes('doi-dap'));
+});
+
 t('xoá tài khoản: điểm + thách đấu của người đó biến mất', async () => {
   assert.ok(await prisma.ctlTroChoiDiem.count({ where: { userId: a } }) > 0);
   await quyen.anonymizeAccount(a);

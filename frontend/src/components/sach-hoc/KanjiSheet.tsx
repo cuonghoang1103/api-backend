@@ -11,6 +11,7 @@
  * mỗi chữ Hán). Dữ liệu tải chậm qua `course.kanji()` — trang không nặng thêm.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, ChevronLeft, ChevronRight, Pause, PenLine, Play, RotateCcw, SkipForward, Volume2, X } from 'lucide-react';
 import type { Course } from './course';
 import { IS_KANJI, lopOf, type HanTuTu, type KanjiDict, type KanjiWord } from './kanji';
@@ -251,6 +252,10 @@ function KanjiBody({ ch, dict, onOpen }: { ch: string; dict: KanjiDict; onOpen: 
             )}
             {lop === undefined && bang && <span className={k.badge}>Gặp ở bảng chữ Hán Bài {bang.n}</span>}
             {all.length > 0 && <span className={k.badge}>{all.length} từ trong khoá</span>}
+            {/* ⭐ Cầu Hán Việt (29/11/2026): cùng chữ ở tiếng Trung + từ ghép dùng chung + cảnh báo bạn giả. */}
+            <Link href={`/language/ja/han-viet?c=${encodeURIComponent(ch)}`} className={k.badge} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              Hán Việt · {ch} trong tiếng Trung →
+            </Link>
           </div>
           {han?.nho && <div className={k.nho}><b>Cách nhớ: </b><Inline text={han.nho} /></div>}
         </div>

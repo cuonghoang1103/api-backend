@@ -1,0 +1,925 @@
+{
+ "ghiChu": "SOẠN TAY (Claude Opus soạn + soát, 29/11/2026). dc: ban-gia = cùng chữ nhưng nghĩa KHÁC hẳn; mot-phan = trùng một phần / sắc thái khác; giong = đã soát, nghĩa thường gặp giống nhau. Từ ghép không có ở đây hiện “chưa soát nghĩa” — không khẳng định giống. `chu`: cảnh báo ở cấp một chữ.",
+ "tu": [
+  {
+   "ja": "勉強",
+   "jaDoc": "べんきょう",
+   "zh": "勉强",
+   "py": "miǎnqiǎng",
+   "hv": "MIỄN CƯỠNG",
+   "dc": "ban-gia",
+   "nghiaJa": "học, học tập; (bán hàng) bớt giá",
+   "nghiaZh": "miễn cưỡng, gượng ép; tạm được",
+   "gc": "Tiếng Việt “miễn cưỡng” giữ nghĩa của tiếng Trung. Người Nhật nói 勉強 là “học”."
+  },
+  {
+   "ja": "手紙",
+   "jaDoc": "てがみ",
+   "zh": "手纸",
+   "py": "shǒuzhǐ",
+   "hv": "THỦ CHỈ",
+   "dc": "ban-gia",
+   "nghiaJa": "thư (viết tay, gửi bưu điện)",
+   "nghiaZh": "giấy vệ sinh",
+   "gc": "“Bức thư” tiếng Trung là 信 (xìn)."
+  },
+  {
+   "ja": "大丈夫",
+   "jaDoc": "だいじょうぶ",
+   "zh": "大丈夫",
+   "py": "dàzhàngfu",
+   "hv": "ĐẠI TRƯỢNG PHU",
+   "dc": "ban-gia",
+   "nghiaJa": "không sao, ổn, được",
+   "nghiaZh": "đại trượng phu, bậc nam nhi",
+   "gc": "Tiếng Việt “đại trượng phu” giữ nghĩa của tiếng Trung."
+  },
+  {
+   "ja": "汽車",
+   "jaDoc": "きしゃ",
+   "zh": "汽车",
+   "py": "qìchē",
+   "hv": "KHÍ XA",
+   "dc": "ban-gia",
+   "nghiaJa": "tàu hoả (chạy hơi nước, đường sắt)",
+   "nghiaZh": "ô tô",
+   "gc": "Ô tô tiếng Nhật là 車 / 自動車."
+  },
+  {
+   "ja": "愛人",
+   "jaDoc": "あいじん",
+   "zh": "爱人",
+   "py": "àiren",
+   "hv": "ÁI NHÂN",
+   "dc": "ban-gia",
+   "nghiaJa": "nhân tình (quan hệ ngoài hôn nhân)",
+   "nghiaZh": "vợ hoặc chồng (cách gọi ở Trung Quốc đại lục)",
+   "gc": "Ở Đài Loan, Hồng Kông 愛人 cũng dễ bị hiểu là nhân tình — đừng dùng bừa."
+  },
+  {
+   "ja": "先生",
+   "jaDoc": "せんせい",
+   "zh": "先生",
+   "py": "xiānsheng",
+   "hv": "TIÊN SINH",
+   "dc": "mot-phan",
+   "nghiaJa": "thầy/cô giáo; cách gọi bác sĩ, luật sư, nghị sĩ",
+   "nghiaZh": "ông, ngài (gọi đàn ông); chồng (của ai đó)",
+   "gc": "Thầy giáo tiếng Trung là 老师."
+  },
+  {
+   "ja": "学生",
+   "jaDoc": "がくせい",
+   "zh": "学生",
+   "py": "xuésheng",
+   "hv": "HỌC SINH",
+   "dc": "mot-phan",
+   "nghiaJa": "sinh viên (thường chỉ người học đại học; học sinh phổ thông là 生徒)",
+   "nghiaZh": "học sinh, sinh viên nói chung",
+   "gc": "Tiếng Việt “học sinh” chỉ cấp phổ thông — tiếng Nhật 学生 lại nghiêng về sinh viên."
+  },
+  {
+   "ja": "新聞",
+   "jaDoc": "しんぶん",
+   "zh": "新闻",
+   "py": "xīnwén",
+   "hv": "TÂN VĂN",
+   "dc": "ban-gia",
+   "nghiaJa": "báo, tờ báo",
+   "nghiaZh": "tin tức, thời sự",
+   "gc": "Tờ báo tiếng Trung là 报纸."
+  },
+  {
+   "ja": "高校",
+   "jaDoc": "こうこう",
+   "zh": "高校",
+   "py": "gāoxiào",
+   "hv": "CAO HIỆU",
+   "dc": "ban-gia",
+   "nghiaJa": "trường cấp ba (THPT)",
+   "nghiaZh": "trường đại học, cao đẳng",
+   "gc": "Trường cấp ba tiếng Trung là 高中."
+  },
+  {
+   "ja": "丈夫",
+   "jaDoc": "じょうぶ",
+   "zh": "丈夫",
+   "py": "zhàngfu",
+   "hv": "TRƯỢNG PHU",
+   "dc": "ban-gia",
+   "nghiaJa": "bền, chắc; khoẻ mạnh",
+   "nghiaZh": "chồng"
+  },
+  {
+   "ja": "迷惑",
+   "jaDoc": "めいわく",
+   "zh": "迷惑",
+   "py": "míhuò",
+   "hv": "MÊ HOẶC",
+   "dc": "ban-gia",
+   "nghiaJa": "phiền phức, làm phiền người khác",
+   "nghiaZh": "làm cho mê muội, hoang mang"
+  },
+  {
+   "ja": "結束",
+   "jaDoc": "けっそく",
+   "zh": "结束",
+   "py": "jiéshù",
+   "hv": "KẾT THÚC",
+   "dc": "ban-gia",
+   "nghiaJa": "đoàn kết, gắn bó; buộc thành bó",
+   "nghiaZh": "kết thúc",
+   "gc": "Tiếng Việt “kết thúc” giữ nghĩa của tiếng Trung. Kết thúc tiếng Nhật là 終わり / 終了."
+  },
+  {
+   "ja": "約束",
+   "jaDoc": "やくそく",
+   "zh": "约束",
+   "py": "yuēshù",
+   "hv": "ƯỚC THÚC",
+   "dc": "ban-gia",
+   "nghiaJa": "lời hứa, cuộc hẹn",
+   "nghiaZh": "ràng buộc, kiềm chế"
+  },
+  {
+   "ja": "人間",
+   "jaDoc": "にんげん",
+   "zh": "人间",
+   "py": "rénjiān",
+   "hv": "NHÂN GIAN",
+   "dc": "ban-gia",
+   "nghiaJa": "con người, loài người",
+   "nghiaZh": "nhân gian, cõi đời"
+  },
+  {
+   "ja": "経理",
+   "jaDoc": "けいり",
+   "zh": "经理",
+   "py": "jīnglǐ",
+   "hv": "KINH LÝ",
+   "dc": "ban-gia",
+   "nghiaJa": "kế toán (bộ phận tài chính)",
+   "nghiaZh": "giám đốc, người quản lý"
+  },
+  {
+   "ja": "用意",
+   "jaDoc": "ようい",
+   "zh": "用意",
+   "py": "yòngyì",
+   "hv": "DỤNG Ý",
+   "dc": "ban-gia",
+   "nghiaJa": "chuẩn bị, sửa soạn",
+   "nghiaZh": "dụng ý, ý định"
+  },
+  {
+   "ja": "告訴",
+   "jaDoc": "こくそ",
+   "zh": "告诉",
+   "py": "gàosu",
+   "hv": "CÁO TỐ",
+   "dc": "ban-gia",
+   "nghiaJa": "tố cáo, khởi kiện (thuật ngữ pháp lý)",
+   "nghiaZh": "nói cho biết, bảo"
+  },
+  {
+   "ja": "大家",
+   "jaDoc": "おおや",
+   "zh": "大家",
+   "py": "dàjiā",
+   "hv": "ĐẠI GIA",
+   "dc": "ban-gia",
+   "nghiaJa": "chủ nhà cho thuê (おおや); bậc thầy (たいか)",
+   "nghiaZh": "mọi người",
+   "gc": "Tiếng Việt “đại gia” (người giàu) lại là nghĩa thứ ba."
+  },
+  {
+   "ja": "野菜",
+   "jaDoc": "やさい",
+   "zh": "野菜",
+   "py": "yěcài",
+   "hv": "DÃ THÁI",
+   "dc": "mot-phan",
+   "nghiaJa": "rau (rau nói chung)",
+   "nghiaZh": "rau dại",
+   "gc": "Rau tiếng Trung là 蔬菜 / 菜."
+  },
+  {
+   "ja": "東西",
+   "jaDoc": "とうざい",
+   "zh": "东西",
+   "py": "dōngxi",
+   "hv": "ĐÔNG TÂY",
+   "dc": "mot-phan",
+   "nghiaJa": "đông và tây",
+   "nghiaZh": "đồ vật, thứ (dōngxi); đông và tây (dōngxī)"
+  },
+  {
+   "ja": "便宜",
+   "jaDoc": "べんぎ",
+   "zh": "便宜",
+   "py": "piányi",
+   "hv": "TIỆN NGHI",
+   "dc": "ban-gia",
+   "nghiaJa": "sự thuận tiện (便宜を図る = tạo điều kiện)",
+   "nghiaZh": "rẻ (piányi); thuận tiện (biànyí)"
+  },
+  {
+   "ja": "清楚",
+   "jaDoc": "せいそ",
+   "zh": "清楚",
+   "py": "qīngchu",
+   "hv": "THANH SỞ",
+   "dc": "ban-gia",
+   "nghiaJa": "thanh lịch, trong trẻo (dáng vẻ con người)",
+   "nghiaZh": "rõ ràng, rành mạch"
+  },
+  {
+   "ja": "検討",
+   "jaDoc": "けんとう",
+   "zh": "检讨",
+   "py": "jiǎntǎo",
+   "hv": "KIỂM THẢO",
+   "dc": "ban-gia",
+   "nghiaJa": "xem xét, cân nhắc",
+   "nghiaZh": "kiểm điểm, tự phê bình",
+   "gc": "Nói với đối tác Trung “我们检讨一下” nghe như đang nhận lỗi."
+  },
+  {
+   "ja": "文句",
+   "jaDoc": "もんく",
+   "zh": "文句",
+   "py": "wénjù",
+   "hv": "VĂN CÚ",
+   "dc": "ban-gia",
+   "nghiaJa": "lời phàn nàn, càu nhàu",
+   "nghiaZh": "câu chữ, câu văn"
+  },
+  {
+   "ja": "階段",
+   "jaDoc": "かいだん",
+   "zh": "阶段",
+   "py": "jiēduàn",
+   "hv": "GIAI ĐOẠN",
+   "dc": "ban-gia",
+   "nghiaJa": "cầu thang",
+   "nghiaZh": "giai đoạn",
+   "gc": "Tiếng Việt “giai đoạn” giữ nghĩa của tiếng Trung."
+  },
+  {
+   "ja": "作業",
+   "jaDoc": "さぎょう",
+   "zh": "作业",
+   "py": "zuòyè",
+   "hv": "TÁC NGHIỆP",
+   "dc": "ban-gia",
+   "nghiaJa": "công việc, thao tác",
+   "nghiaZh": "bài tập về nhà"
+  },
+  {
+   "ja": "汽水",
+   "jaDoc": "きすい",
+   "zh": "汽水",
+   "py": "qìshuǐ",
+   "hv": "KHÍ THUỶ",
+   "dc": "ban-gia",
+   "nghiaJa": "nước lợ",
+   "nghiaZh": "nước ngọt có ga"
+  },
+  {
+   "ja": "老婆",
+   "jaDoc": "ろうば",
+   "zh": "老婆",
+   "py": "lǎopo",
+   "hv": "LÃO BÀ",
+   "dc": "ban-gia",
+   "nghiaJa": "bà lão",
+   "nghiaZh": "vợ (khẩu ngữ)"
+  },
+  {
+   "ja": "合同",
+   "jaDoc": "ごうどう",
+   "zh": "合同",
+   "py": "hétong",
+   "hv": "HỢP ĐỒNG",
+   "dc": "ban-gia",
+   "nghiaJa": "hợp nhất, chung (合同練習 = tập chung)",
+   "nghiaZh": "hợp đồng",
+   "gc": "Tiếng Việt “hợp đồng” giữ nghĩa của tiếng Trung. Hợp đồng tiếng Nhật là 契約."
+  },
+  {
+   "ja": "質問",
+   "jaDoc": "しつもん",
+   "zh": "质问",
+   "py": "zhìwèn",
+   "hv": "CHẤT VẤN",
+   "dc": "ban-gia",
+   "nghiaJa": "câu hỏi; hỏi",
+   "nghiaZh": "chất vấn, hỏi vặn",
+   "gc": "Hỏi bình thường tiếng Trung là 问 / 提问."
+  },
+  {
+   "ja": "放心",
+   "jaDoc": "ほうしん",
+   "zh": "放心",
+   "py": "fàngxīn",
+   "hv": "PHÓNG TÂM",
+   "dc": "ban-gia",
+   "nghiaJa": "thẫn thờ, ngẩn người",
+   "nghiaZh": "yên tâm"
+  },
+  {
+   "ja": "得意",
+   "jaDoc": "とくい",
+   "zh": "得意",
+   "py": "déyì",
+   "hv": "ĐẮC Ý",
+   "dc": "mot-phan",
+   "nghiaJa": "giỏi, sở trường; khách quen",
+   "nghiaZh": "đắc ý, hả hê"
+  },
+  {
+   "ja": "遠慮",
+   "jaDoc": "えんりょ",
+   "zh": "远虑",
+   "py": "yuǎnlǜ",
+   "hv": "VIỄN LỰ",
+   "dc": "ban-gia",
+   "nghiaJa": "ngại, giữ ý; từ chối khéo",
+   "nghiaZh": "lo xa, tính xa"
+  },
+  {
+   "ja": "邪魔",
+   "jaDoc": "じゃま",
+   "zh": "邪魔",
+   "py": "xiémó",
+   "hv": "TÀ MA",
+   "dc": "ban-gia",
+   "nghiaJa": "cản trở, làm phiền",
+   "nghiaZh": "tà ma, ma quỷ"
+  },
+  {
+   "ja": "大方",
+   "jaDoc": "おおかた",
+   "zh": "大方",
+   "py": "dàfang",
+   "hv": "ĐẠI PHƯƠNG",
+   "dc": "ban-gia",
+   "nghiaJa": "phần lớn, đại khái",
+   "nghiaZh": "hào phóng; tự nhiên, không gò bó"
+  },
+  {
+   "ja": "試験",
+   "jaDoc": "しけん",
+   "zh": "试验",
+   "py": "shìyàn",
+   "hv": "THÍ NGHIỆM",
+   "dc": "ban-gia",
+   "nghiaJa": "kỳ thi",
+   "nghiaZh": "thử nghiệm",
+   "gc": "Kỳ thi tiếng Trung là 考试."
+  },
+  {
+   "ja": "工作",
+   "jaDoc": "こうさく",
+   "zh": "工作",
+   "py": "gōngzuò",
+   "hv": "CÔNG TÁC",
+   "dc": "ban-gia",
+   "nghiaJa": "làm đồ thủ công; vận động ngầm",
+   "nghiaZh": "công việc, làm việc",
+   "gc": "Công việc tiếng Nhật là 仕事."
+  },
+  {
+   "ja": "喧嘩",
+   "jaDoc": "けんか",
+   "zh": "喧哗",
+   "py": "xuānhuá",
+   "hv": "HUYÊN HOA",
+   "dc": "ban-gia",
+   "nghiaJa": "cãi nhau, đánh nhau",
+   "nghiaZh": "ồn ào, huyên náo"
+  },
+  {
+   "ja": "天井",
+   "jaDoc": "てんじょう",
+   "zh": "天井",
+   "py": "tiānjǐng",
+   "hv": "THIÊN TỈNH",
+   "dc": "ban-gia",
+   "nghiaJa": "trần nhà",
+   "nghiaZh": "giếng trời, sân trong"
+  },
+  {
+   "ja": "皮肉",
+   "jaDoc": "ひにく",
+   "zh": "皮肉",
+   "py": "píròu",
+   "hv": "BÌ NHỤC",
+   "dc": "ban-gia",
+   "nghiaJa": "mỉa mai, châm biếm",
+   "nghiaZh": "da thịt"
+  },
+  {
+   "ja": "是非",
+   "jaDoc": "ぜひ",
+   "zh": "是非",
+   "py": "shìfēi",
+   "hv": "THỊ PHI",
+   "dc": "ban-gia",
+   "nghiaJa": "nhất định, bằng mọi giá",
+   "nghiaZh": "phải trái, đúng sai; chuyện thị phi"
+  },
+  {
+   "ja": "深刻",
+   "jaDoc": "しんこく",
+   "zh": "深刻",
+   "py": "shēnkè",
+   "hv": "THÂM KHẮC",
+   "dc": "mot-phan",
+   "nghiaJa": "nghiêm trọng",
+   "nghiaZh": "sâu sắc"
+  },
+  {
+   "ja": "留守",
+   "jaDoc": "るす",
+   "zh": "留守",
+   "py": "liúshǒu",
+   "hv": "LƯU THỦ",
+   "dc": "ban-gia",
+   "nghiaJa": "vắng nhà",
+   "nghiaZh": "ở lại trông giữ"
+  },
+  {
+   "ja": "平和",
+   "jaDoc": "へいわ",
+   "zh": "平和",
+   "py": "pínghé",
+   "hv": "BÌNH HOÀ",
+   "dc": "mot-phan",
+   "nghiaJa": "hoà bình",
+   "nghiaZh": "ôn hoà, dịu (tính tình, thuốc)",
+   "gc": "Hoà bình tiếng Trung là 和平."
+  },
+  {
+   "ja": "招待",
+   "jaDoc": "しょうたい",
+   "zh": "招待",
+   "py": "zhāodài",
+   "hv": "CHIÊU ĐÃI",
+   "dc": "mot-phan",
+   "nghiaJa": "mời (dự tiệc, sự kiện)",
+   "nghiaZh": "tiếp đãi khách"
+  },
+  {
+   "ja": "出口",
+   "jaDoc": "でぐち",
+   "zh": "出口",
+   "py": "chūkǒu",
+   "hv": "XUẤT KHẨU",
+   "dc": "mot-phan",
+   "nghiaJa": "lối ra",
+   "nghiaZh": "lối ra; xuất khẩu",
+   "gc": "Tiếng Việt “xuất khẩu” là nghĩa thứ hai của tiếng Trung."
+  },
+  {
+   "ja": "無理",
+   "jaDoc": "むり",
+   "zh": "无理",
+   "py": "wúlǐ",
+   "hv": "VÔ LÝ",
+   "dc": "mot-phan",
+   "nghiaJa": "không thể, quá sức (無理です)",
+   "nghiaZh": "vô lý"
+  },
+  {
+   "ja": "結構",
+   "jaDoc": "けっこう",
+   "zh": "结构",
+   "py": "jiégòu",
+   "hv": "KẾT CẤU",
+   "dc": "ban-gia",
+   "nghiaJa": "khá, được rồi; không cần đâu (結構です)",
+   "nghiaZh": "kết cấu, cấu trúc"
+  },
+  {
+   "ja": "心中",
+   "jaDoc": "しんじゅう",
+   "zh": "心中",
+   "py": "xīnzhōng",
+   "hv": "TÂM TRUNG",
+   "dc": "mot-phan",
+   "nghiaJa": "cùng nhau tự tử (しんじゅう); trong lòng (しんちゅう)",
+   "nghiaZh": "trong lòng"
+  },
+  {
+   "ja": "地道",
+   "jaDoc": "じみち",
+   "zh": "地道",
+   "py": "dìdao",
+   "hv": "ĐỊA ĐẠO",
+   "dc": "ban-gia",
+   "nghiaJa": "chăm chỉ, đều đặn, chắc chắn",
+   "nghiaZh": "chính cống, đúng chất (dìdao); đường hầm (dìdào)",
+   "gc": "Tiếng Việt “địa đạo” = đường hầm (nghĩa thứ hai của tiếng Trung)."
+  },
+  {
+   "ja": "工夫",
+   "jaDoc": "くふう",
+   "zh": "工夫",
+   "py": "gōngfu",
+   "hv": "CÔNG PHU",
+   "dc": "mot-phan",
+   "nghiaJa": "tìm tòi cách làm, sáng kiến",
+   "nghiaZh": "thời gian, công sức"
+  },
+  {
+   "ja": "家族",
+   "jaDoc": "かぞく",
+   "zh": "家族",
+   "py": "jiāzú",
+   "hv": "GIA TỘC",
+   "dc": "mot-phan",
+   "nghiaJa": "gia đình (những người trong nhà)",
+   "nghiaZh": "gia tộc, dòng họ",
+   "gc": "Gia đình tiếng Trung là 家庭 / 家人."
+  },
+  {
+   "ja": "大事",
+   "jaDoc": "だいじ",
+   "zh": "大事",
+   "py": "dàshì",
+   "hv": "ĐẠI SỰ",
+   "dc": "mot-phan",
+   "nghiaJa": "quan trọng, quý giá",
+   "nghiaZh": "việc lớn, chuyện hệ trọng"
+  },
+  {
+   "ja": "意見",
+   "jaDoc": "いけん",
+   "zh": "意见",
+   "py": "yìjiàn",
+   "hv": "Ý KIẾN",
+   "dc": "mot-phan",
+   "nghiaJa": "ý kiến, quan điểm",
+   "nghiaZh": "ý kiến; hay mang nghĩa bất mãn, phản đối (对他有意见)"
+  },
+  {
+   "ja": "情報",
+   "jaDoc": "じょうほう",
+   "zh": "情报",
+   "py": "qíngbào",
+   "hv": "TÌNH BÁO",
+   "dc": "ban-gia",
+   "nghiaJa": "thông tin",
+   "nghiaZh": "tin tình báo",
+   "gc": "Thông tin tiếng Trung là 信息."
+  },
+  {
+   "ja": "輸入",
+   "jaDoc": "ゆにゅう",
+   "zh": "输入",
+   "py": "shūrù",
+   "hv": "THÂU NHẬP",
+   "dc": "mot-phan",
+   "nghiaJa": "nhập khẩu",
+   "nghiaZh": "nhập (dữ liệu), đưa vào; nhập khẩu"
+  },
+  {
+   "ja": "電車",
+   "jaDoc": "でんしゃ",
+   "zh": "电车",
+   "py": "diànchē",
+   "hv": "ĐIỆN XA",
+   "dc": "mot-phan",
+   "nghiaJa": "tàu điện (đường sắt)",
+   "nghiaZh": "xe điện (tàu điện mặt đường, xe buýt điện)"
+  },
+  {
+   "ja": "料理",
+   "jaDoc": "りょうり",
+   "zh": "料理",
+   "py": "liàolǐ",
+   "hv": "LIỆU LÝ",
+   "dc": "mot-phan",
+   "nghiaJa": "món ăn; nấu ăn",
+   "nghiaZh": "lo liệu, thu xếp; món ăn (chủ yếu 日本料理)"
+  },
+  {
+   "ja": "写真",
+   "jaDoc": "しゃしん",
+   "zh": "写真",
+   "py": "xiězhēn",
+   "hv": "TẢ CHÂN",
+   "dc": "mot-phan",
+   "nghiaJa": "ảnh chụp",
+   "nghiaZh": "ảnh chân dung, ảnh nghệ thuật (写真集)",
+   "gc": "Ảnh chụp tiếng Trung là 照片."
+  },
+  {
+   "ja": "手段",
+   "jaDoc": "しゅだん",
+   "zh": "手段",
+   "py": "shǒuduàn",
+   "hv": "THỦ ĐOẠN",
+   "dc": "mot-phan",
+   "nghiaJa": "phương tiện, cách thức (trung tính)",
+   "nghiaZh": "cách thức; thủ đoạn (hay mang nghĩa xấu)",
+   "gc": "Tiếng Việt “thủ đoạn” luôn mang nghĩa xấu."
+  },
+  {
+   "ja": "医院",
+   "jaDoc": "いいん",
+   "zh": "医院",
+   "py": "yīyuàn",
+   "hv": "Y VIỆN",
+   "dc": "mot-phan",
+   "nghiaJa": "phòng khám tư (thường mang tên bác sĩ, nhỏ hơn 病院)",
+   "nghiaZh": "bệnh viện",
+   "gc": "Bệnh viện lớn tiếng Nhật là 病院."
+  },
+  {
+   "ja": "主人",
+   "jaDoc": "しゅじん",
+   "zh": "主人",
+   "py": "zhǔrén",
+   "hv": "CHỦ NHÂN",
+   "dc": "mot-phan",
+   "nghiaJa": "chồng (tôi); chủ (cửa hàng, nhà)",
+   "nghiaZh": "chủ nhân, chủ nhà (tiếp khách)",
+   "gc": "Người Nhật nói 主人 khi kể về chồng mình."
+  },
+  {
+   "ja": "分数",
+   "jaDoc": "ぶんすう",
+   "zh": "分数",
+   "py": "fēnshù",
+   "hv": "PHÂN SỐ",
+   "dc": "mot-phan",
+   "nghiaJa": "phân số (toán)",
+   "nghiaZh": "điểm số (bài thi); phân số",
+   "gc": "Hỏi “考了多少分数” là hỏi điểm thi, không phải toán."
+  },
+  {
+   "ja": "会社",
+   "jaDoc": "かいしゃ",
+   "zh": "会社",
+   "py": "huìshè",
+   "hv": "HỘI XÃ",
+   "dc": "ban-gia",
+   "nghiaJa": "công ty",
+   "nghiaZh": "hội, đoàn thể (cách nói cũ)",
+   "gc": "Công ty tiếng Trung là 公司."
+  },
+  {
+   "ja": "経済",
+   "jaDoc": "けいざい",
+   "zh": "经济",
+   "py": "jīngjì",
+   "hv": "KINH TẾ",
+   "dc": "giong",
+   "nghiaJa": "kinh tế",
+   "nghiaZh": "kinh tế"
+  },
+  {
+   "ja": "文化",
+   "jaDoc": "ぶんか",
+   "zh": "文化",
+   "py": "wénhuà",
+   "hv": "VĂN HOÁ",
+   "dc": "giong",
+   "nghiaJa": "văn hoá",
+   "nghiaZh": "văn hoá"
+  },
+  {
+   "ja": "自由",
+   "jaDoc": "じゆう",
+   "zh": "自由",
+   "py": "zìyóu",
+   "hv": "TỰ DO",
+   "dc": "giong",
+   "nghiaJa": "tự do",
+   "nghiaZh": "tự do"
+  },
+  {
+   "ja": "歴史",
+   "jaDoc": "れきし",
+   "zh": "历史",
+   "py": "lìshǐ",
+   "hv": "LỊCH SỬ",
+   "dc": "giong",
+   "nghiaJa": "lịch sử",
+   "nghiaZh": "lịch sử"
+  },
+  {
+   "ja": "電話",
+   "jaDoc": "でんわ",
+   "zh": "电话",
+   "py": "diànhuà",
+   "hv": "ĐIỆN THOẠI",
+   "dc": "giong",
+   "nghiaJa": "điện thoại",
+   "nghiaZh": "điện thoại"
+  },
+  {
+   "ja": "図書館",
+   "jaDoc": "としょかん",
+   "zh": "图书馆",
+   "py": "túshūguǎn",
+   "hv": "ĐỒ THƯ QUÁN",
+   "dc": "giong",
+   "nghiaJa": "thư viện",
+   "nghiaZh": "thư viện"
+  },
+  {
+   "ja": "大学",
+   "jaDoc": "だいがく",
+   "zh": "大学",
+   "py": "dàxué",
+   "hv": "ĐẠI HỌC",
+   "dc": "giong",
+   "nghiaJa": "đại học",
+   "nghiaZh": "đại học"
+  },
+  {
+   "ja": "銀行",
+   "jaDoc": "ぎんこう",
+   "zh": "银行",
+   "py": "yínháng",
+   "hv": "NGÂN HÀNG",
+   "dc": "giong",
+   "nghiaJa": "ngân hàng",
+   "nghiaZh": "ngân hàng"
+  },
+  {
+   "ja": "音楽",
+   "jaDoc": "おんがく",
+   "zh": "音乐",
+   "py": "yīnyuè",
+   "hv": "ÂM NHẠC",
+   "dc": "giong",
+   "nghiaJa": "âm nhạc",
+   "nghiaZh": "âm nhạc"
+  },
+  {
+   "ja": "安全",
+   "jaDoc": "あんぜん",
+   "zh": "安全",
+   "py": "ānquán",
+   "hv": "AN TOÀN",
+   "dc": "giong",
+   "nghiaJa": "an toàn",
+   "nghiaZh": "an toàn"
+  },
+  {
+   "ja": "問題",
+   "jaDoc": "もんだい",
+   "zh": "问题",
+   "py": "wèntí",
+   "hv": "VẤN ĐỀ",
+   "dc": "giong",
+   "nghiaJa": "vấn đề; câu hỏi (bài thi)",
+   "nghiaZh": "vấn đề; câu hỏi"
+  },
+  {
+   "ja": "政治",
+   "jaDoc": "せいじ",
+   "zh": "政治",
+   "py": "zhèngzhì",
+   "hv": "CHÍNH TRỊ",
+   "dc": "giong",
+   "nghiaJa": "chính trị",
+   "nghiaZh": "chính trị"
+  },
+  {
+   "ja": "科学",
+   "jaDoc": "かがく",
+   "zh": "科学",
+   "py": "kēxué",
+   "hv": "KHOA HỌC",
+   "dc": "giong",
+   "nghiaJa": "khoa học",
+   "nghiaZh": "khoa học"
+  },
+  {
+   "ja": "世界",
+   "jaDoc": "せかい",
+   "zh": "世界",
+   "py": "shìjiè",
+   "hv": "THẾ GIỚI",
+   "dc": "giong",
+   "nghiaJa": "thế giới",
+   "nghiaZh": "thế giới"
+  },
+  {
+   "ja": "研究",
+   "jaDoc": "けんきゅう",
+   "zh": "研究",
+   "py": "yánjiū",
+   "hv": "NGHIÊN CỨU",
+   "dc": "giong",
+   "nghiaJa": "nghiên cứu",
+   "nghiaZh": "nghiên cứu"
+  },
+  {
+   "ja": "注意",
+   "jaDoc": "ちゅうい",
+   "zh": "注意",
+   "py": "zhùyì",
+   "hv": "CHÚ Ý",
+   "dc": "giong",
+   "nghiaJa": "chú ý; nhắc nhở",
+   "nghiaZh": "chú ý"
+  },
+  {
+   "ja": "発展",
+   "jaDoc": "はってん",
+   "zh": "发展",
+   "py": "fāzhǎn",
+   "hv": "PHÁT TRIỂN",
+   "dc": "giong",
+   "nghiaJa": "phát triển",
+   "nghiaZh": "phát triển"
+  },
+  {
+   "ja": "運動",
+   "jaDoc": "うんどう",
+   "zh": "运动",
+   "py": "yùndòng",
+   "hv": "VẬN ĐỘNG",
+   "dc": "giong",
+   "nghiaJa": "vận động; thể thao, tập thể dục",
+   "nghiaZh": "vận động; thể thao; phong trào"
+  },
+  {
+   "ja": "人気",
+   "jaDoc": "にんき",
+   "zh": "人气",
+   "py": "rénqì",
+   "hv": "NHÂN KHÍ",
+   "dc": "giong",
+   "nghiaJa": "được yêu thích, nổi tiếng",
+   "nghiaZh": "độ nổi tiếng, được yêu thích"
+  },
+  {
+   "ja": "熱心",
+   "jaDoc": "ねっしん",
+   "zh": "热心",
+   "py": "rèxīn",
+   "hv": "NHIỆT TÂM",
+   "dc": "giong",
+   "nghiaJa": "nhiệt tình, hăng hái",
+   "nghiaZh": "nhiệt tình, sốt sắng"
+  }
+ ],
+ "chu": [
+  {
+   "c": "机",
+   "loai": "ban-gia",
+   "ja": "cái bàn (机 つくえ)",
+   "zh": "máy (机 là giản thể của 機)",
+   "vi": "“kỷ” = cái bàn nhỏ (kỷ trà)"
+  },
+  {
+   "c": "走",
+   "loai": "ban-gia",
+   "ja": "chạy (走る はしる)",
+   "zh": "đi, đi bộ (走 zǒu)",
+   "vi": "“tẩu” = chạy (tẩu thoát) — giống tiếng Nhật"
+  },
+  {
+   "c": "娘",
+   "loai": "ban-gia",
+   "ja": "con gái (娘 むすめ)",
+   "zh": "mẹ (khẩu ngữ, phương ngữ); cô gái (姑娘)",
+   "vi": "“nương” = nàng, cô gái"
+  },
+  {
+   "c": "湯",
+   "loai": "ban-gia",
+   "ja": "nước nóng; nhà tắm công cộng (お湯)",
+   "zh": "canh, súp (汤 tāng)",
+   "vi": "“thang” = nước thuốc sắc (thuốc thang)"
+  },
+  {
+   "c": "床",
+   "loai": "ban-gia",
+   "ja": "sàn nhà (床 ゆか)",
+   "zh": "cái giường (床 chuáng)",
+   "vi": "“sàng” = giường (long sàng)"
+  },
+  {
+   "c": "手",
+   "loai": "mot-phan",
+   "ja": "tay; người làm (運転手 = tài xế)",
+   "zh": "tay; người giỏi một nghề (高手, 歌手)",
+   "vi": "“thủ” trong thủ công, cao thủ"
+  },
+  {
+   "c": "勉",
+   "loai": "mot-phan",
+   "ja": "cố gắng, chăm (勉強 = học)",
+   "zh": "gắng gượng (勉强 = miễn cưỡng)",
+   "vi": "“miễn” trong miễn cưỡng, khuyến miễn"
+  }
+ ]
+}

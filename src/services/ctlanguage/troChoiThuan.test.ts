@@ -131,3 +131,19 @@ test('game Chạy Ghép Câu: 30 điểm/mảnh, trần 2 mảnh/giây, đề th
   const t = kiemThachDau({ game: 'chay-ghep-cau', nn: 'en', cachHien: 'nghia', seed: 5, de: cau.map((c, i) => ({ id: -i - 1, chu: c, nghia: `câu thử ${i}` })) });
   assert.deepEqual(t.de.map((m) => m.chu), cau);
 });
+
+test('game Tai Thính + Đối Đáp (29/11/2026): có luật, trần điểm, "Ôn 12 từ" = vuot-chang không chặng, trần tốc độ', () => {
+  const tt = GAME_CTL['tai-thinh'], dd = GAME_CTL['doi-dap'];
+  assert.ok(tt && dd);
+  assert.equal(tt.diemMoiCau, 25);
+  assert.equal(dd.diemMoiCau, 30);
+  // Ôn 12 từ: vượt chặng, 0 chặng, 12 đúng trong ~2 phút.
+  kiemDiem(van({ game: 'tai-thinh', cheDo: 'vuot-chang', chang: 0, dung: 12, sai: 3, diem: 12 * 25, thoiGianMs: 110_000 }));
+  loi(() => kiemDiem(van({ game: 'tai-thinh', cheDo: 'vuot-chang', chang: 0, dung: 12, diem: 12 * 25 + 1, thoiGianMs: 110_000 })), 'CTL_TC_DIEM');
+  // 60 s: Tai Thính ≤ 93 câu, Đối Đáp ≤ 63 câu.
+  kiemDiem(van({ game: 'tai-thinh', dung: 93, diem: 0, thoiGianMs: 60_000 }));
+  loi(() => kiemDiem(van({ game: 'tai-thinh', dung: 94, diem: 0, thoiGianMs: 60_000 })), 'CTL_TC_NHANH');
+  kiemDiem(van({ game: 'doi-dap', dung: 20, diem: 600, thoiGianMs: 60_000 }));
+  loi(() => kiemDiem(van({ game: 'doi-dap', dung: 64, diem: 0, thoiGianMs: 60_000 })), 'CTL_TC_NHANH');
+  loi(() => kiemDiem(van({ game: 'doi-dap', dung: 20, diem: 601, thoiGianMs: 60_000 })), 'CTL_TC_DIEM');
+});

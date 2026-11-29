@@ -1,0 +1,113 @@
+{
+  "id": "viet2-116",
+  "task": 2,
+  "dang": "two-part",
+  "chuDe": "health",
+  "ten": "Why people keep smoking despite health warnings",
+  "de": "Despite decades of medical warnings and graphic labels on cigarette packets, millions of people around the world still choose to smoke.\n\nWhy do so many people continue this habit even when they know the health risks? What measures could be most effective in reducing smoking rates?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Bất chấp nhiều thập kỷ cảnh báo y tế và hình ảnh minh hoạ tác hại trên bao thuốc lá, hàng triệu người trên khắp thế giới vẫn chọn hút thuốc. Vì sao nhiều người vẫn tiếp tục thói quen này ngay cả khi biết rõ rủi ro sức khoẻ? Những biện pháp nào có thể hiệu quả nhất để giảm tỷ lệ hút thuốc? Hãy đưa ra lý do cho câu trả lời và kèm các ví dụ phù hợp từ kiến thức hoặc trải nghiệm của bạn. Viết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Nêu nghịch lý: cảnh báo tác hại thuốc lá đã phổ biến toàn cầu nhưng hàng triệu người vẫn hút. Trả lời khái quát cả hai vế: nguyên nhân đến từ nghiện nicotine kết hợp thói quen giải toả tâm lý, còn giải pháp hiệu quả cần kết hợp rào cản tài chính với hỗ trợ y tế bỏ thuốc."
+    },
+    {
+      "phan": "Body 1 (Nguyên nhân tiếp tục hút)",
+      "y": "Lý do 1 (sinh học): nicotine gây nghiện mạnh, tạo cảm giác bứt rứt và thèm thuốc ngay lập tức khi cai, khiến nhận thức lý trí về ung thư khó thắng được cơn thèm. Lý do 2 (tâm lý & xã hội): thuốc lá là khoảng nghỉ ngắn trước áp lực công việc/học tập và cách giao tiếp với đồng nghiệp; hậu quả nghiêm trọng thường xảy ra nhiều thập kỷ sau nên dễ bị xem nhẹ."
+    },
+    {
+      "phan": "Body 2 (Biện pháp hiệu quả nhất)",
+      "y": "Biện pháp 1: đánh thuế tiêu thụ đặc biệt cao, liên tục kết hợp lệnh cấm hút ở nơi công cộng để chặn người trẻ bắt đầu và tăng sự bất tiện. Biện pháp 2: thừa nhận chỉ tăng thuế sẽ làm người nghiện thu nhập thấp tốn thêm tiền mà chưa bỏ được ⇒ trích một phần tiền thuế tài trợ miếng dán nicotine và tư vấn miễn phí tại trạm y tế. Đánh giá: giá cao chặn người mới nhanh nhất, hỗ trợ y tế giúp người nghiện lâu năm bỏ hẳn."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Chốt lại cả hai vế: thuốc lá tồn tại dai dẳng do lệ thuộc hoá học và thói quen xả stress; cách giảm hiệu quả nhất là kết hợp giá cao, không gian không khói thuốc và chương trình hỗ trợ cai thuốc miễn phí."
+    }
+  ],
+  "tuVung": [
+    { "en": "chemical dependency", "vi": "sự lệ thuộc vào chất gây nghiện" },
+    { "en": "withdrawal symptoms", "vi": "triệu chứng cai nghiện" },
+    { "en": "acute cravings", "vi": "cơn thèm thuốc dữ dội" },
+    { "en": "coping ritual", "vi": "thói quen/nghi thức giải toả căng thẳng" },
+    { "en": "financial deterrent", "vi": "biện pháp răn đe bằng tài chính (như tăng thuế)" },
+    { "en": "steep taxation", "vi": "mức thuế cao" },
+    { "en": "smoke-free environments", "vi": "môi trường không khói thuốc" },
+    { "en": "ring-fence revenue", "vi": "dành riêng một khoản ngân sách/thuế cho mục đích cụ thể" },
+    { "en": "nicotine-replacement therapy", "vi": "liệu pháp thay thế nicotine (miếng dán, kẹo ngậm)" },
+    { "en": "entrenched smokers", "vi": "những người hút thuốc lâu năm, khó bỏ" },
+    { "en": "discourage uptake", "vi": "ngăn chặn/giảm số người mới bắt đầu hút" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Although health warnings and frightening images have been printed on cigarette packets for many years, a large number of people still continue to smoke. There are several clear reasons behind this behaviour, and governments need to combine higher taxes with better support services to reduce smoking rates.\n\nFirstly, the main reason people keep smoking is nicotine addiction. Cigarette contains nicotine, which is a strong chemical that makes smokers feel relaxed for a short time, so they quickly become addicted with cigarettes. When they try to stop, they experience headaches and bad moods, which pushes them back to the habit. Secondly, smoking is closely linked to stress and social life. For example, many office workers smoke during breaks to deal with heavy pressure from their job or to chat with colleagues, even though they know it makes harm to their body in the long run.\n\nTo solve this problem, governments can take two practical steps. First, raising taxes on tobacco is an effective way for reducing consumption. When a pack of cigarettes becomes very expensive, young people are less likely to start smoking and current smokers may buy fewer packs. Moreover, authorities should expand smoke-free areas in restaurants, parks, and workplaces so that smoking becomes inconvenient. In addition, the government should provide free medical advice and nicotine patches at local clinics, because many addicted smokers want to quit but do not know how to manage the withdrawal symptoms alone.\n\nIn conclusion, people keep smoking mainly because of chemical addiction, work stress, and social habits. Combining higher cigarette prices, stricter public bans, and free quitting programmes is the most effective approach to lower smoking rates in society.",
+      "nhanXet": [
+        "**TR**: Trả lời đủ hai câu hỏi với tỷ trọng cân đối (Thân 1 = nguyên nhân, Thân 2 = biện pháp) và có định hướng rõ từ mở bài. Tuy nhiên, ý ở Thân 2 hơi thiên về liệt kê ba giải pháp nối tiếp nhau mà chưa phân tích giới hạn của tăng thuế hay đánh giá giải pháp nào tác động tới nhóm đối tượng nào sâu hơn; ví dụ \"many office workers smoke during breaks\" còn hơi chung.",
+        "**CC**: Bố cục 4 đoạn rõ ràng, mạch dễ theo dõi. Điểm trừ của band 7 là lạm dụng từ nối liệt kê đầu câu mang tính máy móc (\"Firstly\", \"Secondly\", \"First\", \"Moreover\", \"In addition\", \"In conclusion\") thay vì nối bằng tham chiếu và quan hệ nhân quả tự nhiên.",
+        "**LR**: Vốn từ chủ đề tốt (\"nicotine addiction\", \"smoke-free areas\", \"nicotine patches\", \"withdrawal symptoms\"), nhưng còn một lỗi collocation: \"makes harm to their body\" (phải là \"causes harm to their health\" hoặc \"harms their body\").",
+        "**GRA**: Có câu phức với mệnh đề nhượng bộ (\"Although…\"), mệnh đề quan hệ không xác định (\", which pushes them back…\") và câu điều kiện/thời gian. Còn 3 lỗi ngữ pháp nhỏ quen thuộc của người Việt: (1) \"Cigarette contains nicotine\" → thiếu số nhiều/mạo từ, sửa thành \"Cigarettes contain nicotine\"; (2) \"addicted with cigarettes\" → sai giới từ, sửa thành \"addicted to cigarettes\"; (3) \"an effective way for reducing\" → sai mẫu, sửa thành \"an effective way of reducing\" hoặc \"an effective way to reduce\".",
+        "**Muốn lên band 8.0**: Thay chuỗi từ nối liệt kê bằng liên kết ý; sửa 3 lỗi ngữ pháp và lỗi collocation nêu trên; thêm một câu nhượng bộ – đánh giá ở Thân 2 (ví dụ: chỉ tăng thuế có thể gây gánh nặng cho người nghiện thu nhập thấp nếu không đi kèm hỗ trợ cai thuốc)."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Few public health messages have been repeated as widely as the dangers of tobacco, yet millions of people still light up every day. This persistence reflects the combined grip of chemical dependency and everyday coping rituals, and meaningful reductions require pairing financial deterrents with accessible medical support.\n\nAwareness rarely defeats smoking because the habit is anchored in both biology and routine. Nicotine rapidly alters the brain's reward pathways, so regular smokers who attempt to quit face acute cravings, restlessness, and poor concentration; knowing that tobacco causes cancer offers little defence against that immediate discomfort. Equally important is the psychological role cigarettes play in daily life. For a stressed shift worker or a university student facing exams, stepping outside for a cigarette provides a brief, predictable pause and an easy way to bond with peers. Because the gravest illnesses typically develop decades later, the immediate relief consistently outweighs a distant threat.\n\nCurbing smoking effectively therefore calls for measures that reshape both incentives and capability. The single strongest deterrent, particularly for teenagers, is sustained, steep taxation coupled with strict bans on smoking in workplaces, cafes, and public squares. Raising both the financial cost and the social inconvenience of tobacco prevents many young people from starting and prompts occasional smokers to cut back. Taxation alone, however, can simply leave poorer, heavily addicted smokers paying more without quitting. Governments should therefore ring-fence part of tobacco tax revenue to fund free nicotine-replacement therapy and brief counselling through community clinics. While higher prices deter new users fastest, funded cessation care is what helps entrenched smokers break free.\n\nIn short, smoking endures because physical addiction and habitual stress relief override abstract warnings about future disease. The most effective response combines high prices and smoke-free environments to discourage uptake with publicly funded medical help for those already dependent.",
+      "nhanXet": [
+        "**TR**: Giải quyết sâu sắc cả hai vế của đề two-part. Thân 1 lý giải sắc nét vì sao biết hại vẫn hút bằng cơ chế sinh học lẫn tâm lý (\"immediate relief consistently outweighs a distant threat\"), minh hoạ cụ thể (\"a stressed shift worker or a university student facing exams\"). Thân 2 không chỉ nêu giải pháp mà còn chỉ ra hạn chế của tăng thuế đơn lẻ rồi đề xuất trích nguồn thu tài trợ cai thuốc, khép lại bằng câu phân vai rất đắt (\"While higher prices deter new users fastest, funded cessation care is what helps entrenched smokers break free\").",
+        "**CC**: Liên kết mượt mà, không lộ dấu từ nối máy móc. Chuyển ý trong đoạn dựa vào đảo ngữ/chủ ngữ hàm ý và tham chiếu (\"This persistence\", \"that immediate discomfort\", \"Equally important is…\", \"Taxation alone, however,…\"). Mỗi đoạn giữ trọn một nhiệm vụ rõ ràng.",
+        "**LR**: Từ vựng phong phú, chính xác và hoàn toàn tự nhiên, không phô trương: \"anchored in both biology and routine\", \"reward pathways\", \"acute cravings\", \"coupled with\", \"ring-fence part of tobacco tax revenue\", \"entrenched smokers\", \"discourage uptake\". Không có lỗi collocation.",
+        "**GRA**: Cấu trúc đa dạng và chuẩn xác xuyên suốt: so sánh mở bài (\"Few public health messages have been repeated as widely as…\"), chủ ngữ V-ing (\"knowing that…\", \"Raising both…\"), đảo ngữ tính từ nhấn mạnh (\"Equally important is…\"), câu chẻ (\"is what helps…\"), dấu chấm phẩy nối hai vế đối lập. Hầu như không có lỗi ngữ pháp.",
+        "**Muốn lên band 8.5–9.0**: Có thể lồng thêm một chi tiết ngắn về việc kiểm soát quảng cáo ngầm hoặc thuốc lá điện tử nhắm vào thanh thiếu niên để bức tranh chính sách bao quát hơn nữa."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Đủ cả hai vế nguyên nhân và giải pháp nhưng liệt kê ba biện pháp ngang hàng (\"First… Moreover… In addition…\") mà chưa đánh giá giới hạn của từng cách.",
+      "band8": "Giải thích rõ xung đột giữa cơn thèm trước mắt và bệnh tật xa xôi (\"immediate relief consistently outweighs a distant threat\"), đồng thời chỉ ra nhược điểm của tăng thuế đơn lẻ rồi xếp vai trò từng giải pháp (\"deter new users fastest\" vs \"helps entrenched smokers break free\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa nhiều vào chuỗi từ nối đầu câu quen thuộc như \"Firstly\", \"Secondly\", \"Moreover\", \"In addition\", khiến mạch văn hơi khuôn mẫu.",
+      "band8": "Liên kết liền mạch nhờ tham chiếu và cấu trúc ngữ nghĩa như \"This persistence\", \"that immediate discomfort\", \"Equally important is…\" và \"Taxation alone, however,…\", hầu như không cần từ nối liệt kê."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng đúng từ vựng cơ bản như \"withdrawal symptoms\" nhưng mắc lỗi kết hợp từ như \"makes harm to their body\".",
+      "band8": "Chọn collocation sắc và chính xác hoàn toàn tự nhiên như \"chemical dependency\", \"acute cravings\", \"ring-fence part of tobacco tax revenue\" và \"discourage uptake\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Có câu phức nhưng còn 3 lỗi ngữ pháp nhỏ làm mất điểm chính xác: \"Cigarette contains\", \"addicted with\" và \"way for reducing\".",
+      "band8": "Vận dụng linh hoạt nhiều cấu trúc khó (chủ ngữ V-ing, đảo ngữ \"Equally important is…\", câu chẻ \"is what helps…\") mà vẫn duy trì độ chính xác gần như tuyệt đối."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Many smokers are addicted with cigarettes.",
+      "dung": "Many smokers are addicted to cigarettes.",
+      "viSao": "Tính từ \"addicted\" luôn đi với giới từ \"to\" (nghiện thứ gì), không dùng \"with\" theo lối dịch \"với\" trong tiếng Việt."
+    },
+    {
+      "sai": "Smoking makes serious harm to people's health.",
+      "dung": "Smoking causes serious harm to people's health. / Smoking seriously harms people's health.",
+      "viSao": "Tiếng Việt nói \"làm hại\" nên dễ dịch thành \"make harm\", nhưng tiếng Anh dùng collocation \"cause harm to\" hoặc động từ \"harm\"."
+    },
+    {
+      "sai": "Raising tax is a good way for reducing smoking.",
+      "dung": "Raising taxes is an effective way of reducing / to reduce smoking.",
+      "viSao": "Danh từ \"way\" đi với \"to + V\" hoặc \"of + V-ing\", không đi với \"for + V-ing\"."
+    },
+    {
+      "sai": "Cigarette is very dangerous for lung.",
+      "dung": "Cigarettes are very dangerous for the lungs. / Smoking is extremely harmful to the lungs.",
+      "viSao": "Danh từ đếm được số ít (\"cigarette\", \"lung\") không đứng trơ không có mạo từ; khi nói khái quát phải dùng số nhiều hoặc chuyển sang danh động từ \"smoking\"."
+    },
+    {
+      "sai": "Chỉ viết dài về tác hại của thuốc lá (gây ung thư, tim mạch, ô nhiễm không khí) thay vì trả lời câu hỏi \"Why do people continue?\".",
+      "dung": "Chỉ nhắc ngắn gọn rằng ai cũng biết rủi ro, rồi tập trung 100% Thân 1 vào LÝ DO vẫn hút (nghiện nicotine, xả stress, môi trường bạn bè).",
+      "viSao": "Đề two-part đã thừa nhận sẵn tác hại; sa đà kể tác hại làm lạc vế 1 và kéo điểm Task Response xuống 6.0."
+    }
+  ]
+}

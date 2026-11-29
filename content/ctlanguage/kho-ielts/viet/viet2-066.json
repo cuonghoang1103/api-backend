@@ -1,0 +1,142 @@
+{
+  "id": "viet2-066",
+  "task": 2,
+  "dang": "adv-disadv",
+  "chuDe": "housing",
+  "ten": "Living in high-rise apartment buildings",
+  "de": "In many growing cities, an increasing number of people are living in high-rise apartment buildings rather than individual houses. Do the advantages of this type of housing outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Tại nhiều thành phố đang phát triển, ngày càng có nhiều người sinh sống trong các toà chung cư cao tầng thay vì nhà ở riêng lẻ. Những lợi ích của loại hình nhà ở này có vượt trội hơn những bất lợi của nó không?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ liên quan từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Nêu xu hướng đô thị phát triển theo chiều dọc với chung cư cao tầng thay thế dần nhà thấp tầng; đưa ra phán đoán cân nhắc rõ ràng ngay từ đầu: dù có hạn chế về riêng tư và không gian ngoài trời, lợi ích thực tế và môi trường vẫn nhỉnh hơn ở các đô thị đông dân."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Phân tích thẳng thắn các bất lợi ở cấp hộ gia đình: tiếng ồn qua tường chung, thang máy đông giờ cao điểm, thiếu sân vườn khiến gia đình có trẻ nhỏ và người lớn tuổi dễ cô lập; thêm rủi ro phí quản lý cao và an toàn cháy nổ nếu toà nhà vận hành kém."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Chứng minh vì sao lợi ích vượt trội hơn trong bối cảnh đô thị: xây cao tầng hạn chế đô thị hoá dàn trải, bảo vệ đất nông nghiệp, rút ngắn thời gian đi làm (ví dụ cặp vợ chồng trẻ chọn căn hộ trung tâm thay vì nhà ngoại ô), giảm tiêu thụ năng lượng trên đầu người và giúp giao thông công cộng hoạt động hiệu quả."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Chốt lại phép cân nhắc: chung cư không thay thế được sự yên tĩnh của nhà có sân vườn, nhưng với điều kiện thiết kế và quản lý tốt, lợi thế về chi phí, kết nối và tính bền vững vẫn chiếm ưu thế rõ rệt."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "vertical apartment towers",
+      "vi": "các toà tháp căn hộ cao tầng"
+    },
+    {
+      "en": "compact footprint",
+      "vi": "diện tích chiếm đất gọn"
+    },
+    {
+      "en": "curb urban sprawl",
+      "vi": "hạn chế tình trạng đô thị mở rộng dàn trải"
+    },
+    {
+      "en": "casual doorstep contact",
+      "vi": "sự giao tiếp thân tình hằng ngày trước cửa nhà"
+    },
+    {
+      "en": "recurring management charges",
+      "vi": "phí quản lý phải đóng định kỳ"
+    },
+    {
+      "en": "reclaim hours of commuting",
+      "vi": "lấy lại nhiều giờ di chuyển đi làm"
+    },
+    {
+      "en": "per-capita energy use",
+      "vi": "mức tiêu thụ năng lượng tính theo đầu người"
+    },
+    {
+      "en": "financially viable",
+      "vi": "khả thi về mặt tài chính"
+    },
+    {
+      "en": "shared green courtyards",
+      "vi": "sân vườn xanh dùng chung"
+    },
+    {
+      "en": "firmly tip the balance",
+      "vi": "nghiêng hẳn cán cân về một phía"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "As urban populations grow rapidly, more and more city residents are choosing to live in high-rise apartment buildings instead of traditional houses. While this housing style clearly has some drawbacks, I believe that its advantages outweigh its disadvantages in modern cities.\n\nOn the one hand, living in high-rise apartments creates several challenges for daily life. Firstly, the narrow space of apartments can feel uncomfortable, especially for larger families who need separate rooms and storage. In addition, families with small children may find difficult to let them play safely without a private garden. Secondly, the high density of people in one tower often leads to noise from neighbours, crowded elevators during peak hours, and less privacy. Moreover, residents have to pay monthly fee for security and elevators, which adds to their regular living expenses.\n\nOn the other hand, living in tall buildings bring several clear benefits that are very important in crowded urban areas. First of all, high-rise blocks allow cities to house thousands of people on a small area of land, which helps keep housing more affordable than detached houses in central districts. Furthermore, apartment complexes are usually built close to offices, supermarkets, and public transport stations, so residents spend much less time commuting every day. For example, many young workers prefer renting an apartment near the city centre so they can walk or take a short bus ride to work.\n\nIn conclusion, although high-rise living can limit private space and create noise problems, it solves land shortages and improves access to city facilities. Therefore, the practical advantages of high-rise apartments clearly outweigh their disadvantages for most urban residents.",
+      "nhanXet": [
+        "**TR** Bài trình bày rõ cả ưu và nhược điểm cùng kết luận nhất quán rằng lợi ích lớn hơn. Tuy nhiên, bài chủ yếu đặt hai danh sách cạnh nhau chứ chưa thực sự *cân đo* vì sao ưu điểm nặng ký hơn nhược điểm; ví dụ ở thân 2 (\"many young workers prefer renting an apartment\") còn chung chung và thiếu chiều sâu về mặt môi trường hoặc hạ tầng đô thị.",
+        "**CC** Phân đoạn hợp lý và mạch ý dễ theo dõi. Dù vậy, bài phụ thuộc nhiều vào các cụm chuyển đoạn quen thuộc (\"On the one hand\", \"Firstly\", \"In addition\", \"Secondly\", \"Moreover\", \"On the other hand\", \"First of all\", \"Furthermore\", \"In conclusion\"), làm nhịp văn hơi đều và công thức.",
+        "**LR** Từ vựng sát chủ đề nhà ở đô thị (\"detached houses\", \"peak hours\", \"commuting\", \"land shortages\"), nhưng có 2 chỗ dùng từ chưa thật tự nhiên: \"the narrow space of apartments\" (căn hộ nói về diện tích hẹp nên dùng \"limited living space\" hoặc \"cramped layouts\", không dùng \"narrow space\") và \"the high density of people\" (nên dùng cụm cố định \"high population density\").",
+        "**GRA** Viết được câu phức với mệnh đề quan hệ không xác định (\"which adds to…\", \"which helps keep…\"), nhưng mắc 3 lỗi ngữ pháp đặc trưng: (1) thiếu tân ngữ giả \"may **find difficult** to\" → \"may **find it difficult** to\"; (2) thiếu mạo từ \"pay **monthly fee**\" → \"pay **a monthly fee**\" hoặc \"pay **monthly fees**\"; (3) sai hoà hợp chủ–vị với chủ ngữ V-ing \"**living** in tall buildings **bring**\" → \"**brings**\".",
+        "**Muốn lên band 8.0** Sửa 3 lỗi ngữ pháp và 2 cụm từ trên; thay vì chỉ liệt kê ưu điểm ở thân 2, hãy chủ động so sánh và giải thích vì sao các bất lợi ở thân 1 có thể quản lý được (nhờ thiết kế sân chung, quy chuẩn an toàn) trong khi lợi ích đất đai và giao thông của nhà cao tầng là không thể thay thế."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Across rapidly expanding cities, vertical apartment towers are steadily replacing low-rise houses as the default form of urban housing. Although life dozens of storeys above the street entails real compromises in privacy and outdoor space, I believe the practical and environmental advantages of high-rise housing clearly outweigh its drawbacks in densely populated areas.\n\nThe disadvantages of high-rise living are most keenly felt at the household level. Packing hundreds of families into a single structure inevitably generates noise through shared walls, congestion at lifts during the morning rush, and limited room for storage. Without a private garden or casual doorstep contact, parents of young children and elderly residents living alone can easily experience a sense of isolation. In poorly regulated developments, recurring management charges and fire-safety concerns further diminish residents' quality of life, reminding planners that vertical density requires rigorous upkeep to remain liveable.\n\nYet these shortcomings are outweighed by what high-rise housing enables a crowded city to achieve. By accommodating large numbers of residents on a compact footprint, apartment towers curb urban sprawl, protecting surrounding farmland and placing homes within walking distance of transit lines, clinics, and workplaces. A young couple choosing a centrally located flat over a distant suburban house, for instance, can reclaim hours of commuting each week while sharing land, security, and heating costs across an entire block. This concentrated layout also lowers per-capita energy use and makes public transport financially viable. When towers incorporate shared green courtyards and strict safety codes, their everyday compromises become far easier to manage.\n\nIn conclusion, while high-rise apartments cannot replicate the quiet or private yards of detached houses, they offer a more affordable, accessible, and sustainable way to house growing urban populations. Provided they are well designed and properly maintained, their benefits firmly tip the balance.",
+      "nhanXet": [
+        "**TR** Trả lời trúng trọng tâm của dạng \"outweigh\": không chỉ liệt kê hai mặt mà đối chiếu rõ quy mô tác động — bất lợi chủ yếu ở cấp sinh hoạt hộ gia đình (và có thể giảm nhẹ bằng thiết kế, quy chuẩn), trong khi lợi ích mang tầm hạ tầng và bền vững cho cả đô thị. Có ví dụ cụ thể (\"A young couple choosing a centrally located flat…\") và điều kiện chốt hợp lý ở kết bài (\"Provided they are well designed and properly maintained\").",
+        "**CC** Chuyển đoạn liền mạch bằng logic tương phản (\"Yet these shortcomings are outweighed by…\") thay vì \"On the one hand / On the other hand\". Trong từng đoạn, ý nối nhau chặt bằng tham chiếu và trường nghĩa (\"vertical apartment towers\", \"a single structure\", \"vertical density\", \"This concentrated layout\", \"their everyday compromises\").",
+        "**LR** Từ vựng đô thị học chính xác, tự nhiên và giàu sức gợi: \"the default form of urban housing\", \"entails real compromises\", \"casual doorstep contact\", \"recurring management charges\", \"compact footprint\", \"curb urban sprawl\", \"reclaim hours of commuting\", \"per-capita energy use\", \"financially viable\", \"firmly tip the balance\".",
+        "**GRA** Kiểm soát xuất sắc nhiều cấu trúc đa dạng: cụm phân từ mở rộng ở đầu và cuối câu (\"Packing hundreds of families…\", \"reminding planners that…\", \"protecting surrounding farmland and placing…\"), mệnh đề danh ngữ \"what high-rise housing enables a crowded city to achieve\", liên từ điều kiện trang trọng \"Provided they are well designed…\". Sạch lỗi ngữ pháp.",
+        "**Muốn lên band 9.0** Có thể mở rộng thêm một câu phân biệt giữa các siêu đô thị thiếu đất với các thành phố hạng trung còn dư quỹ đất, làm phán đoán \"outweigh\" càng sắc bén và có chiều sâu quy hoạch hơn."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Nêu đủ ưu và nhược điểm nhưng mới dừng ở liệt kê hai phía rồi khẳng định chung \"clearly outweigh\", chưa chỉ ra cách giảm thiểu bất lợi hay mở rộng sang lợi ích môi trường–quy hoạch.",
+      "band8": "Chủ động đặt hai phía lên bàn cân theo hai cấp độ (hộ gia đình so với cả đô thị), minh hoạ cụ thể bằng cặp vợ chồng trẻ chọn căn hộ trung tâm và chỉ ra điều kiện để chung cư đáng sống (\"shared green courtyards and strict safety codes\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Mở đầu gần như mọi câu bằng liên từ quen thuộc (\"On the one hand\", \"Firstly\", \"In addition\", \"Secondly\", \"Moreover\", \"First of all\", \"Furthermore\").",
+      "band8": "Liên kết tự nhiên bằng tham chiếu và chuyển ý trực diện (\"Yet these shortcomings are outweighed by…\", \"This concentrated layout also…\"), không lạm dụng từ nối liệt kê."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dùng hai cụm chưa tự nhiên là \"the narrow space of apartments\" và \"the high density of people\".",
+      "band8": "Sử dụng collocation học thuật chuẩn xác và tinh tế như \"compact footprint\", \"curb urban sprawl\", \"casual doorstep contact\" và \"reclaim hours of commuting\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Lọt 3 lỗi ngữ pháp rõ: thiếu \"it\" trong \"find difficult to\", thiếu mạo từ ở \"pay monthly fee\" và chia sai động từ với chủ ngữ V-ing (\"living … bring\").",
+      "band8": "Vận dụng trôi chảy cụm phân từ, mệnh đề danh ngữ \"what… enables…\" và điều kiện \"Provided they are…\" với độ chính xác tuyệt đối."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Families with young children may find difficult to let them play safely.",
+      "dung": "Families with young children may find it difficult to let them play safely.",
+      "viSao": "Cấu trúc chuẩn là \"find it + adj + to V\"; người Việt hay bỏ sót tân ngữ giả \"it\" khi dịch từ \"thấy khó để…\"."
+    },
+    {
+      "sai": "Living in tall buildings bring many benefits.",
+      "dung": "Living in tall buildings brings many benefits.",
+      "viSao": "Chủ ngữ là cụm danh động từ (\"Living…\") luôn được tính là số ít, nên động từ phải thêm \"-s\", bất kể danh từ \"buildings\" đứng ngay trước nó là số nhiều."
+    },
+    {
+      "sai": "The narrow space of apartments is a big drawback.",
+      "dung": "The limited living space in apartments is a major drawback.",
+      "viSao": "\"Narrow\" chỉ độ rộng hẹp (như con hẻm, lối đi); khi nói nhà ở chật chội, ít diện tích nên dùng \"limited living space\" hoặc \"cramped quarters\"."
+    },
+    {
+      "sai": "Residents have to pay monthly fee for building services.",
+      "dung": "Residents have to pay a monthly fee / monthly fees for building services.",
+      "viSao": "\"Fee\" là danh từ đếm được nên không thể đứng trơ ở dạng số ít mà thiếu mạo từ \"a\" hoặc dạng số nhiều \"fees\"."
+    },
+    {
+      "sai": "High-rise buildings have a high density of people.",
+      "dung": "High-rise neighbourhoods have high population density.",
+      "viSao": "\"High population density\" là cụm cố định tự nhiên trong tiếng Anh học thuật, gọn và chuẩn hơn \"high density of people\"."
+    }
+  ]
+}

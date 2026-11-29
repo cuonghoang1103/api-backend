@@ -235,10 +235,19 @@ export async function chuCuaNgay(ngay: string) {
 // CHỈ kho từ soạn tay có nghĩa Việt (Anh ~13k · Nhật ~7,7k · Trung ~5,3k từ, đo 13/11) — nghĩa tiếng Anh của CEDICT/JMdict
 // ra toàn từ lạ (人心果 "sapodilla"). Bỏ tên riêng (pinyin viết hoa), bỏ mục không có cách đọc.
 
-export interface MucTroChoi { id: number; chu: string; doc: string | null; docLatin: string | null; hanViet: string | null; nghia: string; nghiaViet: boolean }
+export interface MucTroChoi {
+  id: number; chu: string; doc: string | null; docLatin: string | null; hanViet: string | null; nghia: string; nghiaViet: boolean;
+  /** Ảnh (29/11/2026): tên ảnh R2 + URL khi kho chủ đề / bộ bổ sung có ảnh cho chữ này (đã qua `loai-anh.json`), không ⇒ null. */
+  anh: string | null; anhUrl: string | null;
+}
 
-export async function deTroChoi(nnGoc: string, soCau = 40): Promise<MucTroChoi[]> {
+/** `coAnh` ⇒ chỉ bốc từ CÓ ẢNH (trò chọn ảnh của app — Tai Thính, Câu Chữ kiểu ảnh + nghĩa). */
+export async function deTroChoi(nnGoc: string, soCau = 40, coAnh = false): Promise<MucTroChoi[]> {
   const nn = kiemNn(nnGoc);
+  const { anhTheoChu } = await import('./troChoiDe.js');
+  const { urlAnh } = await import('./chuDeTuThuan.js');
+  let anh: Map<string, string> = new Map();
+  try { anh = anhTheoChu(nn); } catch { /* nội dung hỏng ⇒ không ảnh, đề vẫn chạy */ }
   const n = Math.max(4, Math.min(80, Math.floor(soCau) || 40));
   const dieuKien = nn === 'en'
     ? `t.nghia_vi IS NOT NULL AND t.chu ~ '^[a-z]{3,14}$'`
@@ -250,11 +259,11 @@ export async function deTroChoi(nnGoc: string, soCau = 40): Promise<MucTroChoi[]
       WHERE t.nn = $1 AND t.nguon = 'kho' AND t.nghia_vi IS NOT NULL AND ${dieuKien}`;
   // Ưu tiên từ của kho CHỦ ĐỀ tới cấp trung cao (tuDeChoi) — thiếu mới bù bằng cả kho (16/11/2026: hết "rhumbline").
   const { tuDeChoi } = await import('./chuDeTu.js');
-  const chon = tuDeChoi(nn as 'en' | 'ja' | 'zh');
+  const chon = coAnh && anh.size >= n ? [...anh.keys()] : tuDeChoi(nn as 'en' | 'ja' | 'zh');
   let ds: Dong[] = chon.length
     ? await prisma.$queryRawUnsafe<Dong[]>(`${COT_CHOI} AND ${nn === 'en' ? 'lower(t.chu)' : 't.chu'} = ANY($3::text[]) ORDER BY random() LIMIT $2`, nn, n * 2, chon)
     : [];
-  if (ds.length < n) {
+  if (ds.length < n && !(coAnh && ds.length >= 4)) {
     const bu = await prisma.$queryRawUnsafe<Dong[]>(`${COT_CHOI} ORDER BY random() LIMIT $2`, nn, n * 2);
     const co = new Set(ds.map((d) => d.id));
     ds = [...ds, ...bu.filter((d) => !co.has(d.id))];
@@ -272,7 +281,8 @@ export async function deTroChoi(nnGoc: string, soCau = 40): Promise<MucTroChoi[]
     daCo.add(k); daCo.add(r.chu);
     // Kho soạn tay đôi khi ghi kana vào ô romaji ⇒ đổi sang romaji (trò gõ nhanh so với chữ Latin).
     const docLatin = nn === 'ja' ? (r.doc_latin && !coKana(r.doc_latin) ? r.doc_latin : r.doc ? romaji(r.doc) : null) : r.doc_latin;
-    ra.push({ id: r.id, chu: r.chu, doc: r.doc, docLatin, hanViet: r.han_viet, nghia, nghiaViet: !!nghiaVi });
+    const a = anh.get(nn === 'en' ? r.chu.toLowerCase() : r.chu) ?? null;
+    ra.push({ id: r.id, chu: r.chu, doc: r.doc, docLatin, hanViet: r.han_viet, nghia, nghiaViet: !!nghiaVi, anh: a, anhUrl: urlAnh(a) });
     if (ra.length >= n) break;
   }
   return ra;

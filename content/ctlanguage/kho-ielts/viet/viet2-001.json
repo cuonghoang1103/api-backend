@@ -1,0 +1,142 @@
+{
+  "id": "viet2-001",
+  "task": 2,
+  "dang": "opinion",
+  "chuDe": "transport",
+  "ten": "Free public transport for all citizens",
+  "de": "Some people believe that governments should make public transport free of charge for all residents. To what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một số người tin rằng chính phủ nên miễn phí hoàn toàn phương tiện giao thông công cộng cho tất cả cư dân. Bạn đồng ý hay không đồng ý ở mức độ nào?\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ liên quan từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Dẫn vào bối cảnh ùn tắc đô thị và chi phí sinh hoạt tăng cao; diễn đạt lại đề (miễn phí vé giao thông công cộng cho toàn dân) và nêu rõ lập trường có chừng mực: phần lớn không đồng ý với miễn phí đại trà, mà ưu tiên đầu tư chất lượng mạng lưới kèm chính sách miễn giảm đúng đối tượng."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Nhượng bộ lợi ích ngắn hạn về chi phí đi lại, nhưng phân tích vì sao miễn phí toàn dân không giải quyết được gốc rễ: người đi xe cá nhân quan tâm độ đúng giờ, tần suất và độ phủ tuyến hơn là giá vé; mất nguồn thu từ vé dễ khiến hệ thống thiếu kinh phí bảo trì, chất lượng đi xuống và càng khó hút khách."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Phân tích tính công bằng ngân sách và giải pháp thay thế tốt hơn: miễn phí cho cả người thu nhập cao là lãng phí tiền thuế vốn có thể chi cho y tế, giáo dục hoặc tuyến xe vùng ven; giữ mức vé vừa phải đi kèm thẻ miễn phí theo nhóm đối tượng (học sinh, người cao tuổi, lao động thu nhập thấp) với ví dụ cụ thể."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Khẳng định lại lập trường nhất quán với mở bài: miễn phí đại trà có ý tốt nhưng tốn kém và kém hiệu quả; đầu tư mạng lưới đáng tin cậy kết hợp trợ giá có chọn lọc mới phục vụ tốt cả người dân lẫn môi trường."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "abolish fares altogether",
+      "vi": "bãi bỏ hoàn toàn tiền vé"
+    },
+    {
+      "en": "targeted concessions",
+      "vi": "chính sách miễn giảm có chọn lọc đúng đối tượng"
+    },
+    {
+      "en": "means-tested travel card",
+      "vi": "thẻ đi lại miễn/giảm dựa trên mức thu nhập"
+    },
+    {
+      "en": "urban roads increasingly gridlocked",
+      "vi": "đường phố đô thị ngày càng tắc nghẽn cứng"
+    },
+    {
+      "en": "shift away from private cars",
+      "vi": "chuyển dịch khỏi xe cá nhân"
+    },
+    {
+      "en": "fare revenue",
+      "vi": "nguồn thu từ bán vé"
+    },
+    {
+      "en": "transit authorities",
+      "vi": "cơ quan quản lý vận tải công cộng"
+    },
+    {
+      "en": "fleet maintenance",
+      "vi": "bảo trì đội xe / phương tiện"
+    },
+    {
+      "en": "subsidise affluent commuters",
+      "vi": "trợ giá cho người đi làm có thu nhập cao"
+    },
+    {
+      "en": "underserved towns",
+      "vi": "các khu vực/thị trấn ít được đầu tư dịch vụ"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Traffic congestion and air pollution have become serious issues in many cities around the world, leading some people to suggest that public transport should be completely free for all residents. Although this policy could bring certain benefits, I largely disagree with making travel free for everyone, as targeted discounts would be far more practical.\n\nFirstly, abolishing fares altogether would create serious financial difficulties for governments. The cost of running modern trains and buses are very high, and ticket sales provide an important part of that funding. If fares were removed, the state would have to spend a big amount of money from taxes to keep networks operating. Moreover, when operators lack reliable income, quality of public transport may decline, resulting in older vehicles and longer waiting times. Secondly, free travel does not automatically attract car owners to change to buses, because many drivers care more about comfort and convenience than ticket prices.\n\nOn the other hand, there is a strong case for offering free transport to specific groups rather than the entire population. Giving free tickets to wealthy professionals who can easily afford daily fares is an inefficient use of public funds. In addition, the money raised by charging affluent commuters could be used to improve rural routes. Subsidies should be focused to students, pensioners, and low-income workers who truly struggle with commuting expenses. For example, a factory worker or university student would save meaningful money every month if their bus pass were free, while higher earners would continue paying modest fares that help maintain and expand the system.\n\nIn conclusion, while free public transport for all sounds attractive, it would put unnecessary strain on public budgets without guaranteeing fewer cars on the road. Therefore, governments should keep reasonable fares for most passengers and invest in reliable services alongside free travel for disadvantaged groups.",
+      "nhanXet": [
+        "**TR** Bài trả lời đủ đề và nêu lập trường rõ xuyên suốt (không đồng ý miễn phí cho tất cả, ủng hộ giảm giá đúng đối tượng). Tuy nhiên, luận điểm về người lái xe cá nhân (\"care more about comfort and convenience\") còn khá ngắn, chưa nối thành chuỗi hệ quả với việc thiếu vốn vận hành; ví dụ \"a factory worker or university student\" còn mang tính liệt kê chung, chưa khắc hoạ rõ cơ chế tác động.",
+        "**CC** Bố cục 4 đoạn rõ ràng, mỗi đoạn có ý chính riêng. Tuy nhiên, bài dùng nhiều từ nối đầu câu theo lối máy móc (\"Firstly\", \"Moreover\", \"Secondly\", \"On the other hand\", \"In addition\", \"In conclusion\"); cụm \"On the other hand\" mở thân 2 hơi khập khiễng vì thân 2 thực chất tiếp tục bảo vệ cùng một lập trường chứ không đối lập với thân 1.",
+        "**LR** Từ vựng chủ đề khá tốt (\"abolishing fares\", \"commuting expenses\", \"affluent commuters\", \"disadvantaged groups\"), nhưng còn 2 chỗ kết hợp từ chưa chuẩn học thuật: \"a big amount of money\" (nên đổi thành \"a substantial sum of public funding\") và \"attract car owners to change to buses\" (nên dùng \"persuade car owners to switch to buses\").",
+        "**GRA** Kiểm soát tốt câu phức và điều kiện loại 2 (\"If fares were removed, the state would…\", \"if their bus pass were free\"), nhưng mắc 3 lỗi ngữ pháp nhỏ điển hình: (1) hoà hợp chủ–vị \"The cost of running modern trains and buses **are** very high\" → \"**is** very high\"; (2) thiếu mạo từ \"**quality** of public transport may decline\" → \"**the quality** of public transport\"; (3) sai giới từ \"subsidies should be **focused to** students\" → \"**focused on**\" hoặc \"**directed towards**\".",
+        "**Muốn lên band 8.0** Sửa 3 lỗi ngữ pháp và 2 cụm từ trên; thay \"On the other hand\" bằng một câu chuyển ý theo logic (\"Universal free transport is also poorly targeted…\"); đồng thời mở sâu lý do vì sao dịch vụ kém tin cậy lại đẩy người dân quay về xe cá nhân."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "With urban roads increasingly gridlocked and living costs rising, some argue that governments should abolish public transport fares altogether. While universal free travel has obvious social appeal, I largely disagree with this proposal. In most cities, public funds would achieve far more if invested in reliable services alongside targeted concessions for those who genuinely need them.\n\nThe case for zero fares rests mainly on affordability and environmental hopes, yet universal abolition rarely delivers the shift away from private cars that its supporters expect. Most motorists stick to driving not because a bus ticket is unaffordable, but because local routes are infrequent, overcrowded, or poorly connected to their workplaces. Stripping away fare revenue risks making those very weaknesses worse. Without steady ticket income, transit authorities become wholly dependent on annual government budgets, leaving expansion and fleet maintenance vulnerable whenever tax receipts fall. A free service that arrives late or skips outlying neighbourhoods will persuade few drivers to leave their keys at home.\n\nUniversal free transport is also a blunt and uneven way to spend public money. Subsidising affluent commuters who can comfortably pay for a rail pass diverts revenue that could otherwise fund hospitals, schools, or better bus links in underserved towns. A fairer and more effective model is to keep fares modest while granting free passes to pensioners, full-time students, and low-income workers. A night-shift hospital cleaner, for instance, gains immediate relief from a means-tested travel card, whereas the fares paid by higher earners help finance frequent, punctual trains that actually compete with the car.\n\nIn conclusion, although making buses and trains free for everyone is a well-intentioned idea, it threatens service quality and subsidises people who need no assistance. Investing in dependable networks while reserving free travel for vulnerable groups serves both commuters and the environment far better.",
+      "nhanXet": [
+        "**TR** Trả lời trọn vẹn câu hỏi \"To what extent\" bằng lập trường sắc nét ngay mở bài và giữ nhất quán tới kết bài. Thân 1 nhượng bộ đúng trọng tâm (\"affordability and environmental hopes\") rồi phản biện theo chuỗi nhân–quả chặt chẽ: giá vé không phải rào cản chính của tài xế → bỏ vé làm mất nguồn thu bảo trì → chất lượng giảm càng không hút được người đi xe hơi. Thân 2 mở rộng sang góc độ công bằng ngân sách với ví dụ cụ thể (\"A night-shift hospital cleaner\").",
+        "**CC** Mạch văn trôi chảy, gần như không cần từ nối kiểu liệt kê. Câu chủ đề thân 2 (\"Universal free transport is also a blunt and uneven way…\") chuyển trục tự nhiên từ hiệu quả vận hành sang công bằng tài chính. Liên kết chủ yếu bằng tham chiếu và lặp ý có chủ đích: \"this proposal\", \"those very weaknesses\", \"A fairer and more effective model\", \"whereas\".",
+        "**LR** Vốn từ rộng, tự nhiên, chính xác theo sắc thái chính sách đô thị: \"urban roads increasingly gridlocked\", \"targeted concessions\", \"stripping away fare revenue\", \"tax receipts\", \"outlying neighbourhoods\", \"a blunt and uneven way\", \"means-tested travel card\", \"well-intentioned\". Không phô từ khó hay dùng thành ngữ sáo.",
+        "**GRA** Cấu trúc linh hoạt và chính xác xuyên suốt: cấu trúc \"With + N + adj/V-ing\" mở bài, tương phản \"not because… but because…\", mệnh đề phân từ chỉ hệ quả (\"leaving expansion and fleet maintenance vulnerable whenever…\"), danh động từ làm chủ ngữ (\"Stripping away…\", \"Subsidising affluent commuters…\"), mệnh đề quan hệ xác định gọn và rõ. Không có lỗi ngữ pháp.",
+        "**Muốn lên band 9.0** Có thể lường trước thêm một phản biện mạnh của phe ủng hộ — chi phí thu vé và kiểm soát vé cũng tốn kém, nên ở các thị trấn nhỏ bỏ vé có thể tiết kiệm chi phí vận hành — rồi khoanh vùng rằng điều đó hiếm khi đúng với các đô thị lớn."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Đủ lập trường và ý chính, nhưng luận điểm về người lái xe cá nhân chỉ dừng ở câu khẳng định ngắn (\"care more about comfort and convenience\") và ví dụ \"a factory worker or university student\" còn hơi chung.",
+      "band8": "Mỗi ý đi hết chuỗi nhân–quả: nối trực tiếp việc mất nguồn thu vé với rủi ro bảo trì khi thu ngân sách giảm (\"leaving expansion and fleet maintenance vulnerable\"), đồng thời dùng ví dụ có ngữ cảnh cụ thể (\"A night-shift hospital cleaner\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa nhiều vào từ nối cơ học đầu câu (\"Firstly\", \"Moreover\", \"Secondly\", \"In addition\") và dùng \"On the other hand\" mở thân 2 dù hai thân bài cùng ủng hộ một phía.",
+      "band8": "Liên kết mượt bằng tham chiếu và chuyển ý theo nghĩa (\"those very weaknesses\", \"Universal free transport is also a blunt and uneven way…\"), gần như không lộ khung từ nối."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Từ vựng rõ nghĩa nhưng còn cụm thông tục hoặc sai kết hợp từ như \"a big amount of money\" và \"attract car owners to change to buses\".",
+      "band8": "Collocation chính xác, giàu sắc thái chính sách công như \"targeted concessions\", \"stripping away fare revenue\", \"means-tested travel card\" và \"leave their keys at home\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Câu phức tốt nhưng vẫn lọt 3 lỗi nhỏ về hoà hợp chủ–vị (\"The cost … are\"), mạo từ (\"quality of public transport\") và giới từ (\"focused to\").",
+      "band8": "Kết hợp tự nhiên nhiều cấu trúc nâng cao (\"not because… but because…\", cụm phân từ \"leaving… vulnerable\", chủ ngữ V-ing dài) và sạch lỗi ngữ pháp."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The cost of running modern trains and buses are very high.",
+      "dung": "The cost of running modern trains and buses is very high.",
+      "viSao": "Danh từ chính của chủ ngữ là \"cost\" (số ít), không phải \"trains and buses\" đứng ngay trước động từ; người Việt rất hay chia theo danh từ gần nhất."
+    },
+    {
+      "sai": "It will help reduce the traffic jam in big cities.",
+      "dung": "It will help ease traffic congestion in major cities.",
+      "viSao": "Khi nói chung về tình trạng kẹt xe, tiếng Anh dùng danh từ không đếm được \"traffic congestion\" hoặc số nhiều \"traffic jams\", không dùng \"the traffic jam\" như một sự kiện cụ thể."
+    },
+    {
+      "sai": "Free tickets can attract car drivers to change to buses.",
+      "dung": "Free tickets rarely persuade motorists to switch to buses.",
+      "viSao": "Không dùng cấu trúc \"attract sb to do sth\" trong tiếng Anh chuẩn; muốn diễn đạt thuyết phục ai chuyển sang phương tiện khác hãy dùng \"persuade/encourage sb to switch to\"."
+    },
+    {
+      "sai": "Government should spend a big amount of money on public transport.",
+      "dung": "Governments should allocate substantial funding to public transport.",
+      "viSao": "\"Government\" số ít đếm được phải có mạo từ (\"The government\") hoặc dùng số nhiều (\"Governments\"), còn \"a big amount of money\" mang sắc thái văn nói."
+    },
+    {
+      "sai": "Subsidies should be focused to low-income residents.",
+      "dung": "Subsidies should be focused on / directed towards low-income residents.",
+      "viSao": "Động từ \"focus\" đi với giới từ \"on\", không đi với \"to\"; người Việt hay dịch thẳng từ \"hướng tới\" sang \"focused to\"."
+    }
+  ]
+}

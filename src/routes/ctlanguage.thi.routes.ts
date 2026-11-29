@@ -15,6 +15,11 @@
  *   POST /noi/de/:id/bat-dau      — mở lượt (free: 1 đề nói/cấp/tuần ⇒ 403 CTL_THI_HET_LUOT)
  *   POST /noi/luot/:id/cham       — {banGhi:[{buoc,text,giay}]} ⇒ {ketQua} (HSKK) hoặc {viecId} (IELTS, chấm nền)
  *   GET  /noi/cham/:viecId        — hỏi lại việc chấm IELTS ⇒ {xong, ketQua}
+ * KHO ĐỀ IELTS NÓI + VIẾT (29/11/2026 — `services/ctlanguage/khoIelts.ts`, nội dung tĩnh, khách được):
+ *   GET  /kho-ielts/noi?nhom=nguoi  — thẻ Part 2 gom theo nhóm (+ `deNoiId` để thi với giám khảo AI qua /noi/de/:id)
+ *   GET  /kho-ielts/noi/:id         — thẻ đầy đủ: Part 1–2–3, bài mẫu band 7 & 8, so sánh 7↔8, từ nâng band, lỗi người Việt
+ *   GET  /kho-ielts/viet?task=1     — đề Task 1 / Task 2 gom theo dạng
+ *   GET  /kho-ielts/viet/:id        — đề đầy đủ: hình (số liệu để vẽ SVG), dàn ý, từ vựng, bài mẫu band 7 & 8 + nhận xét 4 tiêu chí
  * Dịch vụ: `src/services/ctlanguage/thi.ts` · luật thuần + khuôn đề: `thiThuan.ts` · đề: `content/ctlanguage/de-thi/`.
  */
 import { Router, type Request, type Response } from 'express';
@@ -23,6 +28,7 @@ import { authenticate, optionalAuth } from '../middleware/auth.js';
 import type { ApiResponse } from '../types/index.js';
 import { batDau, danhMuc, deCho, lichSu, nop, vinhDanh } from '../services/ctlanguage/thi.js';
 import { batDauNoi, chamThiNoi, danhMucNoi, deNoiCho, ketQuaChamThiNoi } from '../services/ctlanguage/thiNoi.js';
+import { danhMucKhoNoi, danhMucKhoViet, deVietCho, theNoiCho } from '../services/ctlanguage/khoIelts.js';
 
 const router = Router();
 
@@ -53,6 +59,13 @@ router.post('/luot/:id/nop', authenticate, async (req: Request, res: Response<Ap
 router.get('/lich-su', authenticate, async (req: Request, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await lichSu(req.userId!, req.query.nn) }); } catch (e) { next(e); }
 });
+
+// ─── Kho đề IELTS Nói + Viết (tĩnh, công khai) ───
+const tinh = (res: Response, data: unknown) => res.set('Cache-Control', 'public, max-age=300').json({ success: true, data });
+router.get('/kho-ielts/noi', (req: Request, res: Response<ApiResponse>, next) => { try { tinh(res, danhMucKhoNoi(req.query.nhom)); } catch (e) { next(e); } });
+router.get('/kho-ielts/noi/:id', (req: Request, res: Response<ApiResponse>, next) => { try { tinh(res, theNoiCho(req.params.id)); } catch (e) { next(e); } });
+router.get('/kho-ielts/viet', (req: Request, res: Response<ApiResponse>, next) => { try { tinh(res, danhMucKhoViet(req.query.task)); } catch (e) { next(e); } });
+router.get('/kho-ielts/viet/:id', (req: Request, res: Response<ApiResponse>, next) => { try { tinh(res, deVietCho(req.params.id)); } catch (e) { next(e); } });
 
 // ─── Thi nói với giám khảo AI ───
 router.get('/noi/danh-muc', optionalAuth, async (req: Request, res: Response<ApiResponse>, next) => {

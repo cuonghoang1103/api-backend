@@ -1,0 +1,128 @@
+{
+  "id": "viet1-045",
+  "task": 1,
+  "dang": "process",
+  "chuDe": "environment",
+  "ten": "How recycled glass bottles are processed and reused",
+  "de": "The diagram below illustrates the process by which used glass bottles are recycled and turned into new bottles for reuse.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Sơ đồ dưới đây minh hoạ quy trình tái chế các chai thuỷ tinh đã qua sử dụng và biến chúng thành chai mới để tái sử dụng.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời đưa ra so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "process",
+    "title": "Glass bottle recycling and reuse process",
+    "note": "Quy trình minh hoạ — Số liệu tự đặt cho bài luyện, không gắn với nhà máy cụ thể.",
+    "steps": [
+      { "label": "Collection at recycling banks", "note": "Used bottles dropped off by households" },
+      { "label": "Transport to treatment plant", "note": "Trucks carry bottles to central facility" },
+      { "label": "High-pressure washing", "note": "Removes dirt, labels and residue" },
+      { "label": "Sorting by colour", "note": "Separated into clear, green and brown glass" },
+      { "label": "Crushing into cullet", "note": "Broken into small uniform pieces" },
+      { "label": "Melting in furnace", "note": "Heated to around 1,500°C into molten glass" },
+      { "label": "Moulding new bottles", "note": "Liquid glass shaped in bottle moulds" },
+      { "label": "Filling and labelling", "note": "New bottles filled with drinks and sealed" },
+      { "label": "Retail sale and cycle repeats", "note": "Sold in shops; used bottles return to collection" }
+    ]
+  },
+  "moTaSo": "Process diagram showing the closed-loop recycling and reuse of glass bottles in nine stages: (1) Collection at recycling banks — households drop off used bottles; (2) Transport to treatment plant — trucks carry bottles to a central facility; (3) High-pressure washing — dirt, labels and residue are removed; (4) Sorting by colour — glass is separated into clear, green and brown streams; (5) Crushing into cullet — bottles are broken into small uniform pieces; (6) Melting in furnace — cullet is heated to around 1,500°C to produce molten glass; (7) Moulding new bottles — liquid glass is shaped in bottle moulds; (8) Filling and labelling — new bottles are filled with drinks and sealed; (9) Retail sale and cycle repeats — finished bottles are sold in shops, and once used, they return to collection banks. Key features: nine-stage circular (closed-loop) process splitting naturally into preparation of waste glass (stages 1–5) and thermal remoulding plus retail redistribution (stages 6–9).",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề trong một câu: sơ đồ mô tả quy trình khép kín thu gom, tái chế chai thuỷ tinh đã qua sử dụng và đưa chai mới trở lại thị trường."
+    },
+    {
+      "phan": "Overview",
+      "y": "Nêu tổng số bước (chín bước), tính chất vòng tuần hoàn khép kín (closed-loop) và chia thành hai giai đoạn lớn: (1) thu gom, làm sạch và xử lý sơ bộ thuỷ tinh thải; (2) nung chảy ở nhiệt độ cao, đúc chai mới và phân phối bán lẻ."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Mô tả năm bước đầu (giai đoạn chuẩn bị): hộ gia đình bỏ chai ở điểm thu gom → xe tải chở về nhà máy xử lý → rửa áp lực cao loại bỏ bụi bẩn, nhãn và cặn → phân loại theo ba màu (trong suốt, xanh lục, nâu) → nghiền thành mảnh vụn đồng đều gọi là cullet."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Mô tả bốn bước sau (tái tạo và quay vòng): đưa cullet vào lò nung ở khoảng 1,500°C thành thuỷ tinh nóng chảy → đổ khuôn tạo chai mới → chiết rót đồ uống, đóng nắp và dán nhãn → phân phối tới cửa hàng bán lẻ, và sau khi dùng xong chai quay lại điểm thu gom để lặp lại chu trình."
+    }
+  ],
+  "tuVung": [
+    { "en": "a closed-loop system", "vi": "hệ thống tuần hoàn khép kín" },
+    { "en": "discarded glass bottles", "vi": "chai thuỷ tinh đã bỏ đi / qua sử dụng" },
+    { "en": "undergo high-pressure washing", "vi": "trải qua quá trình rửa áp lực cao" },
+    { "en": "strip away dirt and residue", "vi": "loại bỏ bụi bẩn và cặn thừa" },
+    { "en": "sort by colour", "vi": "phân loại theo màu sắc" },
+    { "en": "uniform fragments known as cullet", "vi": "những mảnh vụn đồng đều gọi là thuỷ tinh vụn (cullet)" },
+    { "en": "be fed into a furnace", "vi": "được đưa vào lò nung" },
+    { "en": "molten glass", "vi": "thuỷ tinh nóng chảy" },
+    { "en": "be shaped inside moulds", "vi": "được tạo hình trong khuôn" },
+    { "en": "be dispatched to retail shops", "vi": "được vận chuyển tới cửa hàng bán lẻ" },
+    { "en": "re-enter the collection stage", "vi": "quay trở lại khâu thu gom" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The diagram illustrates how used glass bottles are recycled and made into new bottles for reuse.\n\nOverall, the process consists of nine main stages, starting with the collection of used bottles from households and ending with new bottles being sold in shops before the cycle repeats.\n\nFirst, households drop off their empty glass bottles at recycling banks. Next, big trucks carry them to treatment plant for processing. At the plant, the bottles are washed under high pressure so that dirt, labels and residue are removed. After that, the clean bottles are sorted by colour into three groups: clear, green and brown glass. After crushed into small pieces called cullet, the glass is ready for melting.\n\nIn the next stage, the cullet is put into a furnace and melted under around 1,500°C to become molten glass. Then, the liquid glass is shaped into new bottles using bottle moulds. Following this, the new bottles are filled with drinks, sealed and labelled. Finally, they are delivered to retail shops for sale, and once used again, they return to collection banks so the cycle repeats.",
+      "nhanXet": [
+        "**TA**: Trình bày đầy đủ, đúng trình tự cả chín bước của sơ đồ và có overview nêu đúng số bước, điểm đầu – cuối cùng tính lặp lại của chu trình. Tuy nhiên overview mới dừng ở mức nêu đầu – cuối chứ chưa khái quát thành hai pha lớn (xử lý sơ bộ và tái đúc – phân phối).",
+        "**CC**: Chia đoạn hợp lý giữa bước 5 và bước 6, mạch dễ theo dõi, nhưng chuỗi từ nối trình tự ở đầu câu còn lặp khuôn mẫu (\"First\", \"Next\", \"After that\", \"In the next stage\", \"Then\", \"Following this\", \"Finally\").",
+        "**LR**: Dùng đúng các thuật ngữ chính trên sơ đồ (\"recycling banks\", \"residue\", \"cullet\", \"molten glass\"), nhưng một vài động từ và tính từ còn khá đơn giản hoặc khẩu ngữ như \"big trucks\", \"made into\", \"put into a furnace\".",
+        "**GRA**: Biết dùng bị động hiện tại đơn cho quy trình (\"are washed\", \"are sorted\", \"is shaped\"), nhưng còn ba lỗi ngữ pháp nhỏ: (1) thiếu mạo từ \"carry them to treatment plant\" → \"to a treatment plant\"; (2) thiếu \"being\" sau giới từ \"After crushed\" → \"After being crushed\"; (3) sai giới từ chỉ nhiệt độ \"melted under around 1,500°C\" → \"melted at around 1,500°C\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The diagram outlines the circular process through which discarded glass bottles are collected, reprocessed and returned to consumers as new bottles.\n\nOverall, this closed-loop system comprises nine stages that fall into two broad phases: the collection, cleaning and preparation of waste glass, followed by high-temperature remoulding and redistribution for retail sale.\n\nThe cycle begins when households deposit used bottles at local recycling banks, from which trucks transport them to a central treatment plant. Upon arrival, the bottles undergo high-pressure washing to strip away dirt, labels and residue. Next, the clean glass is sorted by colour into clear, green and brown streams. Once separated, the bottles are crushed into uniform fragments known as cullet, completing the preparation phase.\n\nIn the second half of the cycle, this cullet is fed into a furnace and melted at around 1,500°C to form molten glass. The liquid glass is then shaped into new bottles inside moulds. Once formed, the new containers are filled with drinks, sealed and labelled before being dispatched to shops. After consumers purchase and empty them, the bottles re-enter collection banks and the cycle repeats.",
+      "nhanXet": [
+        "**TA**: Bao quát chính xác toàn bộ chín bước mà không thêm chi tiết suy đoán ngoài hình; overview đạt chuẩn band 8 khi vừa nêu tính tuần hoàn khép kín vừa gom chín bước thành hai pha chức năng rõ rệt (chuẩn bị nguyên liệu và nung đúc – phân phối).",
+        "**CC**: Mạch chuyển bước mượt mà, hầu như không phụ thuộc từ nối kiểu liệt kê: kết nối bước trước với bước sau bằng trạng ngữ thời gian và mệnh đề rút gọn (\"from which\", \"Upon arrival\", \"Once separated\", \"Once formed\", \"before being dispatched\"), kèm tham chiếu chặt chẽ (\"this cullet\", \"The liquid glass\", \"the new containers\").",
+        "**LR**: Vốn từ mô tả quy trình công nghiệp phong phú và chính xác (\"closed-loop system\", \"deposit\", \"undergo high-pressure washing\", \"strip away\", \"uniform fragments\", \"is fed into a furnace\", \"dispatched to shops\", \"re-enter\"), tránh lặp \"bottles\" bằng các từ thay thế tự nhiên (\"the clean glass\", \"the new containers\").",
+        "**GRA**: Kết hợp nhuần nhuyễn bị động và chủ động đúng chủ thể (\"households deposit\", \"trucks transport\" vs \"is sorted\", \"are crushed\", \"is fed\"), dùng chính xác mệnh đề quan hệ với giới từ (\"through which\", \"from which\"), phân từ rút gọn (\"Once separated\", \"known as cullet\", \"completing the preparation phase\") và bị động sau giới từ (\"before being dispatched\"), không mắc lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ chín bước và nhắc chu trình lặp lại, nhưng overview chỉ dừng ở việc liệt kê bước đầu và bước cuối (\"starting with… and ending with…\").",
+      "band8": "Tổng hợp chín bước thành hai pha lớn ngay ở overview (\"fall into two broad phases: the collection, cleaning and preparation… followed by high-temperature remoulding and redistribution\") và bám sát mọi chi tiết trên sơ đồ."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Nối gần như mọi câu bằng trạng từ trình tự đứng đầu câu (\"First\", \"Next\", \"After that\", \"Then\", \"Following this\", \"Finally\"), tạo nhịp điệu hơi đều và máy móc.",
+      "band8": "Gắn kết các bước bằng mệnh đề quan hệ và cụm thời gian rút gọn (\"from which trucks transport them\", \"Upon arrival\", \"Once separated\", \"Once formed\") khiến quá trình chảy liền mạch."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Dựa nhiều vào động từ phổ thông và cụm chưa thật học thuật (\"big trucks\", \"made into\", \"put into a furnace\") và lặp từ \"bottles\" khá nhiều lần.",
+      "band8": "Sử dụng động từ quy trình sắc nét (\"deposit\", \"strip away\", \"is fed into a furnace\", \"dispatched\") cùng danh từ thay thế đa dạng (\"discarded glass bottles\", \"uniform fragments\", \"the new containers\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Có dùng thể bị động nhưng mắc ba lỗi nhỏ về mạo từ (\"to treatment plant\"), rút gọn mệnh đề bị động (\"After crushed\") và giới từ nhiệt độ (\"melted under around 1,500°C\").",
+      "band8": "Câu phức chuẩn xác hoàn toàn, vận dụng linh hoạt bị động sau giới từ (\"before being dispatched\"), phân từ rút gọn đầu câu (\"Once separated\", \"Once formed\") và mệnh đề quan hệ với giới từ (\"through which\", \"from which\")."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "After crushed into cullet, the glass is melted.",
+      "dung": "After being crushed into cullet, the glass is melted.",
+      "viSao": "Sau giới từ \"after / before\" phải là danh động từ V-ing (bị động là \"being + V3\"); nếu muốn rút gọn chỉ dùng V3 thì dùng liên từ \"Once crushed\"."
+    },
+    {
+      "sai": "The cullet is melted under 1,500°C in a furnace.",
+      "dung": "The cullet is melted at around 1,500°C in a furnace.",
+      "viSao": "Dịch thẳng \"dưới nhiệt độ\" từ tiếng Việt sang \"under\" là sai; nhiệt độ cố định trong tiếng Anh dùng giới từ \"at\"."
+    },
+    {
+      "sai": "Trucks carry used bottles to treatment plant.",
+      "dung": "Trucks carry used bottles to a central treatment plant.",
+      "viSao": "\"treatment plant\" là danh từ đếm được số ít nên cần mạo từ \"a\" (hoặc \"the\" khi nhắc lại lần sau)."
+    },
+    {
+      "sai": "The glass bottles were washed and sorted by colour.",
+      "dung": "The glass bottles are washed and sorted by colour.",
+      "viSao": "Quy trình sản xuất/tái chế không gắn năm quá khứ phải mô tả bằng thì hiện tại đơn (chủ yếu bị động hiện tại đơn), không dùng quá khứ đơn."
+    },
+    {
+      "sai": "Finally, the bottles are sold in shops and the process finishes.",
+      "dung": "Finally, the bottles are sold in shops, after which used bottles return to collection banks and the cycle repeats.",
+      "viSao": "Sơ đồ tái chế chai thuỷ tinh là chu trình khép kín; kết thúc bài bằng \"the process finishes\" bỏ sót đặc điểm quan trọng nhất của dạng cyclic process."
+    }
+  ]
+}

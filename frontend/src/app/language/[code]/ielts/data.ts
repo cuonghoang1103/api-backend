@@ -947,6 +947,7 @@ export const IELTS = defineCourse({
     { href: '/language/en/nhan-xet-tuan', label: '📊 Nhận xét tuần của CuongMini — số liệu, điểm yếu, kế hoạch tuần sau' },
     { href: '/language/en/ielts/phong-thi', label: '🎯 Phòng thi thử (đề đủ 3 phần)' },
     { href: '/language/en/ielts/luyen-them', label: '📚 Luyện thêm theo chặng (0 → 7.5)' },
+    { href: '/language/en/ielts/kho-de', label: '🗂️ Kho đề Speaking + Writing — bài mẫu band 7 & 8' },
   ],
   videos: VIDEO_BAI,
   days: DAYS,

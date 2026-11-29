@@ -1,0 +1,126 @@
+{
+  "id": "viet1-029",
+  "task": 1,
+  "dang": "table",
+  "chuDe": "housing",
+  "ten": "Average house prices in five cities, 2005–2025",
+  "de": "The table below shows the average house prices in five cities in one country in 2005, 2015 and 2025, measured in thousands of dollars.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Bảng dưới đây thể hiện giá nhà trung bình tại năm thành phố ở một quốc gia vào các năm 2005, 2015 và 2025, tính theo đơn vị nghìn đô la.\n\nHãy tóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời đưa ra so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "table",
+    "title": "Average house prices in five cities, 2005–2025",
+    "unit": "thousands of dollars",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["2005", "2015", "2025"],
+    "series": [
+      { "name": "City A", "values": [240, 360, 540] },
+      { "name": "City B", "values": [180, 270, 450] },
+      { "name": "City C", "values": [210, 260, 310] },
+      { "name": "City D", "values": [150, 190, 175] },
+      { "name": "City E", "values": [120, 145, 215] }
+    ]
+  },
+  "moTaSo": "Table of average house prices in five cities in one country in 2005, 2015 and 2025, measured in thousands of dollars. City A: 240 (2005), 360 (2015), 540 (2025). City B: 180 (2005), 270 (2015), 450 (2025). City C: 210 (2005), 260 (2015), 310 (2025). City D: 150 (2005), 190 (2015), 175 (2025). City E: 120 (2005), 145 (2015), 215 (2025). Key features: all five cities recorded higher prices in 2025 than in 2005; City A was the most expensive throughout and more than doubled (+300 thousand, +125%); City B had the steepest proportional rise (+150%, from 180 to 450), overtaking City C by 2015; City C rose evenly by 50 thousand per decade; City D was the only city to fall in the second decade (190 down to 175), becoming the cheapest in 2025; City E started cheapest at 120 and accelerated after 2015 to 215, overtaking City D; the gap between the priciest and cheapest city widened from 120 thousand in 2005 to 365 thousand in 2025.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Viết lại đề trong một câu: bảng so sánh giá nhà trung bình (đơn vị nghìn đô la) ở năm thành phố của một quốc gia qua ba mốc 2005, 2015 và 2025."
+    },
+    {
+      "phan": "Overview",
+      "y": "Nêu hai nét lớn không kèm số liệu: (1) giá nhà năm 2025 cao hơn 2005 ở cả năm thành phố nhưng tốc độ tăng rất khác nhau; (2) City A đắt nhất xuyên suốt, còn City D là nơi duy nhất giảm giá sau 2015 và trở thành rẻ nhất vào cuối giai đoạn."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Gom ba thành phố giá cao (City A, B, C): City A tăng mạnh nhất về giá trị tuyệt đối ($240 nghìn lên $540 nghìn, tăng hơn gấp đôi); City B tăng mạnh nhất theo tỉ lệ (150%, từ $180 nghìn lên $450 nghìn) và vượt City C từ năm 2015; đối chiếu với City C tăng đều đặn $50 nghìn mỗi thập kỷ ($210 nghìn lên $310 nghìn)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Gom hai thành phố giá thấp (City D và City E) có diễn biến trái ngược sau 2015: City D tăng lên $190 nghìn rồi tụt xuống $175 nghìn; City E khởi điểm thấp nhất ($120 nghìn), tăng nhẹ lên $145 nghìn rồi bứt lên $215 nghìn vượt City D. Chốt bằng khoảng cách đắt nhất – rẻ nhất nới rộng hơn gấp ba ($120 nghìn lên $365 nghìn)."
+    }
+  ],
+  "tuVung": [
+    { "en": "property values", "vi": "giá trị bất động sản / giá nhà" },
+    { "en": "the priciest market", "vi": "thị trường đắt đỏ nhất" },
+    { "en": "the most affordable", "vi": "phải chăng / rẻ nhất" },
+    { "en": "more than double", "vi": "tăng hơn gấp đôi" },
+    { "en": "post a steep surge", "vi": "ghi nhận mức tăng vọt mạnh" },
+    { "en": "overtake (another city)", "vi": "vượt qua (thành phố khác)" },
+    { "en": "expand evenly by … each decade", "vi": "tăng đều … mỗi thập kỷ" },
+    { "en": "follow opposite paths", "vi": "đi theo hai hướng trái ngược" },
+    { "en": "slip to", "vi": "giảm nhẹ xuống mức" },
+    { "en": "edge up to", "vi": "nhích nhẹ lên mức" },
+    { "en": "the price gap widens", "vi": "khoảng cách giá nới rộng" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The table shows average house price in five cities of one country in 2005, 2015 and 2025, measured in thousands of dollars.\n\nOverall, house prices increased in all five cities over the twenty-year period. City A was the most expensive city in all three years, while City D was the only place where prices dropped between 2015 and 2025.\n\nFirstly, City A had the highest price level throughout, rising from $240 thousand in 2005 to $360 thousand in 2015 and reaching $540 thousand in 2025. Moreover, City B also got a big increase, going up from $180 thousand to $270 thousand in 2015 and then to $450 thousand in 2025. In addition, City C grew steadily from $210 thousand to $260 thousand and finally to $310 thousand.\n\nOn the other hand, the remaining two cities had much lower figures. City D rose from $150 thousand in 2005 and peaked in $190 thousand in 2015, before falling slightly to $175 thousand in 2025. Meanwhile, City E was the cheapest city in 2005 at $120 thousand, increased to $145 thousand in 2015, and then rose to $215 thousand in 2025, which was higher than City D.",
+      "nhanXet": [
+        "**TA**: Nêu đủ số liệu của cả năm thành phố và có overview rõ hai điểm chính (mọi nơi đều tăng, City A đắt nhất và City D là nơi duy nhất giảm sau 2015). Tuy nhiên phần thân vẫn liệt kê lần lượt từng hàng bảng nên bỏ sót các phép so sánh sắc như việc City B vượt City C, tỉ lệ tăng 150% của City B hay khoảng cách giá nới rộng từ $120 nghìn lên $365 nghìn.",
+        "**CC**: Chia 4 đoạn hợp lý (3 thành phố giá cao và 2 thành phố giá thấp), nhưng các từ nối đầu câu trong thân 1 còn máy móc kiểu liệt kê (\"Firstly\", \"Moreover\", \"In addition\"). Chưa liên kết trực tiếp giữa các thành phố bằng đối lập xu hướng.",
+        "**LR**: Từ vựng đủ dùng và chính xác ở mức cơ bản (\"grew steadily\", \"falling slightly\"), nhưng còn lặp cấu trúc \"rose / increased\" và có hai cụm thiếu tự nhiên trong văn học thuật: \"got a big increase\" (nên dùng \"recorded a sharp rise\") và \"price level\" lặp ý với \"prices\".",
+        "**GRA**: Có sử dụng mệnh đề phân từ (\"rising from…\", \"before falling slightly\") và mệnh đề quan hệ (\", which was higher than City D\"). Còn hai lỗi ngữ pháp nhỏ đặc trưng: (1) thiếu số nhiều \"average house price\" → sửa thành \"average house prices\"; (2) sai giới từ với đỉnh số liệu \"peaked in $190 thousand\" → sửa thành \"peaked at $190 thousand\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The table compares average house prices, in thousands of dollars, across five cities in one country in 2005, 2015 and 2025.\n\nOverall, property values were higher in all five cities by 2025 than two decades earlier, yet growth rates varied widely. City A remained the priciest market throughout, while City D was the only one to record a decline after 2015, ending as the most affordable.\n\nThe sharpest increases occurred in the two costliest markets. Homes in City A climbed from $240 thousand in 2005 to $360 thousand in 2015 and $540 thousand in 2025, more than doubling. City B posted an even steeper 150% surge, rising from $180 thousand to $450 thousand and overtaking City C by 2015. By contrast, City C expanded evenly by $50 thousand each decade, reaching $310 thousand from $210 thousand.\n\nThe two cheaper cities followed opposite paths after 2015. City D rose from $150 thousand to $190 thousand before slipping to $175 thousand. Conversely, City E began lowest at $120 thousand, edged up to $145 thousand, and accelerated to $215 thousand. Consequently, the price gap between the highest and lowest cities more than tripled, from $120 thousand to $365 thousand.",
+      "nhanXet": [
+        "**TA**: Chọn lọc và tổng hợp xuất sắc: ngoài các mốc số liệu then chốt, bài chỉ ra hai bước đổi thứ hạng quan trọng (City B vượt City C; City D thành rẻ nhất) và chốt bằng phép tính khoảng cách tăng hơn gấp ba ($120 nghìn lên $365 nghìn). Không suy đoán nguyên nhân ngoài bảng.",
+        "**CC**: Tổ chức thân bài theo nhóm xu hướng rõ rệt (nhóm đắt tăng mạnh vs nhóm rẻ rẽ hai hướng), mở mỗi thân bằng câu chủ đề bao quát (\"The sharpest increases occurred…\", \"The two cheaper cities followed opposite paths…\"). Liên kết tự nhiên bằng đối chiếu (\"By contrast\", \"Conversely\", \"Consequently\") và phép thế (\"the only one\", \"the two costliest markets\").",
+        "**LR**: Từ vựng đa dạng, chính xác sắc thái biến động (\"climbed\", \"posted an even steeper 150% surge\", \"expanded evenly\", \"slipping to\", \"edged up to\", \"accelerated to\") và linh hoạt đổi cách gọi đối tượng (\"property values\", \"the priciest market\", \"Homes in City A\").",
+        "**GRA**: Cấu trúc câu phong phú và chính xác hoàn toàn: cụm phân từ kết quả (\"ending as the most affordable\", \"more than doubling\", \"overtaking City C by 2015\"), mệnh đề nhượng bộ (\"yet\", \"while\"), cụm đồng vị đơn vị (\", in thousands of dollars,\") và thì quá khứ đơn nhất quán xuyên suốt."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Báo cáo đúng từng hàng dữ liệu nhưng chủ yếu kể tuần tự từng thành phố, chưa làm nổi bật mức tăng 150% của City B hay việc khoảng cách giá giữa thành phố đắt nhất và rẻ nhất nới rộng từ $120 nghìn lên $365 nghìn.",
+      "band8": "Tổng hợp thành các phát hiện có chiều sâu: chỉ rõ \"an even steeper 150% surge\", \"overtaking City C by 2015\" và phép so sánh bao quát \"the price gap between the highest and lowest cities more than tripled, from $120 thousand to $365 thousand\"."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng chuỗi từ nối liệt kê quen thuộc ở đầu câu (\"Firstly\", \"Moreover\", \"In addition\") khiến đoạn thân 1 rời rạc như ba gạch đầu dòng nối liền.",
+      "band8": "Dẫn dắt đoạn bằng câu chủ đề định khung (\"The sharpest increases occurred in the two costliest markets\") và nối ý bằng quan hệ đối lập – hệ quả gọn gàng (\"By contrast\", \"Conversely\", \"Consequently\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lặp lại động từ cơ bản (\"rose\", \"increased\", \"going up\") và dùng cụm văn nói thiếu chuẩn xác như \"got a big increase\".",
+      "band8": "Phân biệt rõ tốc độ biến động bằng động từ đúng sắc thái (\"edged up\" cho tăng nhẹ 120→145, \"accelerated\" cho bứt tốc 145→215, \"slipping to\" cho giảm nhẹ 190→175) cùng collocation học thuật tự nhiên (\"property values\", \"posted an even steeper 150% surge\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Câu đúng cấu trúc cơ bản nhưng còn hai lỗi nhỏ về số nhiều (\"average house price\") và giới từ (\"peaked in $190 thousand\"), đồng thời cấu trúc câu giữa các thành phố khá đơn điệu.",
+      "band8": "Kiểm soát tốt mọi câu không lỗi, kết hợp tự nhiên mệnh đề phân từ chỉ kết quả (\"ending as the most affordable\", \"more than doubling\") và cấu trúc rút gọn trước giới từ (\"before slipping to $175 thousand\")."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "peaked in $190 thousand / stood in $120 thousand",
+      "dung": "peaked at $190 thousand / stood at $120 thousand",
+      "viSao": "Khi nêu mức giá trị đạt được với peak, stand, begin, end, tiếng Anh dùng giới từ \"at\", không dùng \"in\"."
+    },
+    {
+      "sai": "The table shows average house price in five cities.",
+      "dung": "The table shows average house prices in five cities.",
+      "viSao": "Đang nói về giá của nhiều thành phố ở nhiều mốc năm nên \"price\" phải ở dạng số nhiều \"prices\"."
+    },
+    {
+      "sai": "City A had a price of $540,000 thousand.",
+      "dung": "City A had an average price of $540 thousand (hoặc $540,000).",
+      "viSao": "Rất nhiều thí sinh quên đơn vị \"thousands of dollars\" trên bảng hoặc viết lặp cả ba số 0 lẫn chữ \"thousand\"."
+    },
+    {
+      "sai": "City B got a big increase in house prices.",
+      "dung": "City B recorded a sharp increase in house prices.",
+      "viSao": "\"get a big increase\" mang văn phong khẩu ngữ; trong Academic Task 1 nên dùng \"record / post / experience a sharp rise (surge)\"."
+    },
+    {
+      "sai": "Prices in City A increased quickly because more people moved there.",
+      "dung": "Prices in City A rose steeply, more than doubling over the period.",
+      "viSao": "Bảng số liệu không hề cho biết nguyên nhân; suy đoán lý do ngoài hình sẽ làm giảm điểm Task Achievement."
+    }
+  ]
+}

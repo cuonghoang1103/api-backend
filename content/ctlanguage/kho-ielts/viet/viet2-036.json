@@ -1,0 +1,142 @@
+{
+  "id": "viet2-036",
+  "task": 2,
+  "dang": "discussion",
+  "chuDe": "education",
+  "ten": "Home schooling versus formal school education",
+  "de": "Some people think that children are better off being educated at home by their parents, while others argue that attending a formal school is essential for their development. Discuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+  "deVi": "Một số người cho rằng trẻ em sẽ tốt hơn nếu được cha mẹ giáo dục tại nhà, trong khi những người khác lập luận rằng việc đến trường học chính quy là thiết yếu đối với sự phát triển của các em. Hãy thảo luận cả hai quan điểm này và đưa ra ý kiến của riêng bạn.\n\nHãy đưa ra lý do cho câu trả lời của bạn và kèm theo các ví dụ liên quan từ kiến thức hoặc trải nghiệm của bản thân.\n\nViết ít nhất 250 từ.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn đạt lại cuộc tranh luận giữa dạy học tại nhà và đi học ở trường chính quy; nêu rõ quan điểm cá nhân ngay từ đầu: giáo dục tại nhà có thể hữu ích trong vài hoàn cảnh đặc biệt, nhưng trường học vẫn không thể thay thế với đại đa số trẻ em."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Thảo luận công bằng quan điểm ủng hộ học tại nhà: học một kèm một giúp điều chỉnh tốc độ theo năng lực từng trẻ, bảo vệ những em gặp bệnh mãn tính hoặc bị bắt nạt; đồng thời chỉ rõ giới hạn thực tế là rất ít phụ huynh đủ chuyên môn mọi môn bậc trung học khi vẫn phải đi làm."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Thảo luận quan điểm ủng hộ trường chính quy (đồng thời làm rõ lập trường người viết): giáo viên chuyên môn, phòng thí nghiệm và đánh giá bài bản đi kèm môi trường xã hội đa dạng giúp trẻ học hợp tác, xử lý bất đồng và trưởng thành độc lập — minh hoạ bằng làm việc nhóm và thể thao."
+    },
+    {
+      "phan": "Conclusion",
+      "y": "Tóm lược hai vế và khẳng định lại lập trường: học tại nhà có giá trị trong trường hợp ngoại lệ, song trường chính quy mang lại nền tảng học thuật và xã hội mà ít gia đình tự thay thế được."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "tailored teaching",
+      "vi": "giảng dạy cá nhân hoá theo nhu cầu từng em"
+    },
+    {
+      "en": "one-to-one setting",
+      "vi": "môi trường học một kèm một"
+    },
+    {
+      "en": "subject expertise",
+      "vi": "chuyên môn sâu theo từng môn học"
+    },
+    {
+      "en": "specialist instruction",
+      "vi": "sự hướng dẫn từ giáo viên chuyên ngành"
+    },
+    {
+      "en": "structured assessment",
+      "vi": "hệ thống kiểm tra, đánh giá bài bản"
+    },
+    {
+      "en": "navigate a diverse peer group",
+      "vi": "hoà nhập và ứng xử trong tập thể bạn bè đa dạng"
+    },
+    {
+      "en": "build resilience and empathy",
+      "vi": "rèn luyện bản lĩnh và sự thấu cảm"
+    },
+    {
+      "en": "answer to adults outside their family",
+      "vi": "chịu trách nhiệm trước người lớn ngoài gia đình"
+    },
+    {
+      "en": "exceptional cases",
+      "vi": "những trường hợp ngoại lệ"
+    },
+    {
+      "en": "formal schooling",
+      "vi": "giáo dục chính quy tại trường học"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "Education plays an important role in shaping a child's future, and people hold different views about where learning should take place. Some believe that parents should teach their children at home, whereas others think attending a formal school is necessary. Although home schooling has certain advantages, I believe formal schools are better for most children.\n\nOn the one hand, educating children at home can provide a personalised learning environment. Firstly, children who study at home can receive personal attention from their parents, which help them learn faster and focus on weak areas. Secondly, parents can design a flexible schedule that suits their child's interests and pace of learning. Moreover, home schooling allows families to protect young learners from negative influences such as bullying or peer pressure. For example, a shy child may feel more comfortable asking questions at home than in a noisy classroom with many students.\n\nOn the other hand, formal schools offer academic and social benefits that are difficult to replace at home. In formal school, students learn from trained teachers who specialise in different subjects such as science, history, and foreign languages. Most parents do not have enough time or qualification to teach advanced subjects effectively, so children taught at home may struggle to get good knowledge for university. Furthermore, school environments help children make communication skills by interacting with classmates from diverse backgrounds every day. Through group assignments and sports, students learn teamwork, discipline, and how to handle disagreements independently.\n\nIn conclusion, while home education can offer flexibility and safety for some families, it cannot easily match the expertise and social experience provided by schools. Therefore, I believe that attending a formal school remains the best choice for children's overall academic and personal development.",
+      "nhanXet": [
+        "**TR** Bài thảo luận đầy đủ cả hai quan điểm và nêu ý kiến cá nhân nhất quán từ mở đến kết. Tuy vậy, thân 1 mới liệt kê lợi ích của học tại nhà theo bề ngang (chú ý cá nhân, lịch linh hoạt, tránh bắt nạt) mà chưa đào sâu giới hạn của mô hình này; mở bài còn hơi khuôn mẫu với cụm \"Education plays an important role\".",
+        "**CC** Cấu trúc 4 đoạn cân đối, mỗi đoạn bám sát một vế của đề bài. Điểm trừ là mật độ từ nối cơ học còn cao (\"On the one hand\", \"Firstly\", \"Secondly\", \"Moreover\", \"On the other hand\", \"Furthermore\", \"In conclusion\"), khiến mạch đọc hơi giống bài mẫu theo khung.",
+        "**LR** Dùng được nhiều từ đúng chủ đề (\"personalised learning environment\", \"pace of learning\", \"peer pressure\", \"diverse backgrounds\"), nhưng còn 2 cụm kết hợp từ chưa tự nhiên: \"get good knowledge\" (nên đổi thành \"acquire solid knowledge\" hoặc \"gain a strong academic foundation\") và \"make communication skills\" (phải dùng \"develop communication skills\").",
+        "**GRA** Đa dạng câu phức, mệnh đề quan hệ và cấu trúc phân từ (\"children taught at home\"), nhưng vẫn có 3 lỗi ngữ pháp nhỏ: (1) \"which **help** them learn faster\" → \"which **helps**\" (mệnh đề quan hệ thay cho cả mệnh đề trước luôn chia động từ số ít); (2) \"In **formal school**\" → \"In **a formal school**\" hoặc \"In **formal schools**\" (thiếu mạo từ cho danh từ đếm được số ít); (3) \"enough time or **qualification**\" → \"**qualifications**\" (dùng số nhiều khi nói về bằng cấp nói chung).",
+        "**Muốn lên band 8.0** Bỏ câu mở bài chung chung, giảm từ nối kiểu liệt kê, thay thế 2 cụm từ bị dịch theo tiếng Việt và sửa 3 lỗi ngữ pháp trên; ở thân 2 nên nêu một tình huống cụ thể (như bất đồng trong dự án nhóm) để làm rõ cách trường học rèn kỹ năng xã hội."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "Whether children thrive best under their parents' instruction at home or within a formal school remains a lively debate. While home education offers genuine flexibility that can benefit pupils in particular circumstances, I believe that attending school is indispensable for the academic and social development of the vast majority of young people.\n\nSupporters of home schooling rightly point to the advantages of tailored teaching. In a one-to-one setting, a child need not wait for thirty classmates before moving ahead in a strong subject, nor rush past a difficult concept in mathematics or reading before mastering it. For a pupil coping with chronic illness or severe bullying, a calm domestic routine can restore confidence that a conventional classroom might undermine. Yet this model carries an obvious practical limit: very few parents possess the subject expertise to teach secondary-level sciences, literature, and languages while simultaneously holding down full-time work.\n\nFormal schools, by contrast, combine specialist instruction with a social education that no household can easily replicate. Trained teachers, equipped laboratories, and structured assessment expose students to rigorous standards across disciplines that few families could provide alone. Equally important is the daily experience of navigating a diverse peer group. Collaborating on a science project with classmates who hold clashing opinions, or learning to accept a referee's decision on a sports pitch, builds resilience, empathy, and independence. Because children must answer to adults outside their family and negotiate with peers from varied backgrounds, school prepares them for adult civic and working life in ways home tutoring rarely can.\n\nIn conclusion, although parental teaching at home can be a valuable option in exceptional cases, most families cannot match the breadth of expertise and social preparation that schools deliver. For this reason, formal schooling should remain the primary route for educating children.",
+      "nhanXet": [
+        "**TR** Thảo luận công bằng cả hai phía mà không bóp méo phe yếu hơn (nêu rõ lợi thế học theo nhịp độ riêng và hỗ trợ trẻ bị bệnh mãn tính/bắt nạt) rồi mới chỉ ra giới hạn thực tiễn của phụ huynh. Quan điểm cá nhân rõ ngay câu thứ hai của mở bài, được bảo vệ thuyết phục ở thân 2 bằng các tình huống cụ thể (dự án khoa học có ý kiến trái chiều, quyết định của trọng tài trên sân) và khép gọn ở kết bài.",
+        "**CC** Mạch văn gắn kết tự nhiên, hầu như không phụ thuộc từ nối liệt kê. Các điểm chuyển ý tinh tế: \"Supporters of home schooling rightly point to…\", \"Yet this model carries…\", \"Formal schools, by contrast,…\", \"Equally important is…\". Mọi câu trong mỗi đoạn đều bồi đắp cho cùng một luận điểm trung tâm.",
+        "**LR** Từ vựng sắc nét, chính xác và tự nhiên ở văn phong học thuật: \"thrive best\", \"tailored teaching\", \"a calm domestic routine\", \"holding down full-time work\", \"rigorous standards across disciplines\", \"clashing opinions\", \"adult civic and working life\". Không lặp từ máy móc, thay đổi linh hoạt giữa \"home schooling\", \"home education\", \"parental teaching at home\" và \"home tutoring\".",
+        "**GRA** Sử dụng nhuần nhuyễn nhiều cấu trúc phức tạp mà vẫn mạch lạc: mệnh đề danh ngữ \"Whether… remains…\", động từ khiếm khuyết bán trang trọng \"need not wait… nor rush…\", đảo ngữ nhẹ đầu câu \"Equally important is…\", chủ ngữ V-ing song song (\"Collaborating… or learning…, builds…\"), mệnh đề quan hệ đa dạng. Toàn bài không có lỗi ngữ pháp.",
+        "**Muốn lên band 9.0** Có thể nhấn thêm một câu ngắn về việc các gia đình học tại nhà vẫn có thể cho con tham gia câu lạc bộ thể thao hay hội nhóm địa phương, nhưng điều đó vẫn khó thay thế áp lực và kỷ luật thường nhật của lớp học chính quy."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TR",
+      "band7": "Đủ hai vế nhưng thân 1 mới liệt kê ưu điểm của học tại nhà mà chưa đánh giá ranh giới thực tế; ví dụ \"a shy child\" còn khá mỏng.",
+      "band8": "Đặt học tại nhà vào đúng hoàn cảnh phát huy tác dụng (\"chronic illness or severe bullying\") rồi chỉ ra giới hạn chuyên môn của phụ huynh, đồng thời minh hoạ mặt xã hội của trường học bằng hai cảnh sống động (\"science project\", \"referee's decision\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng trọn bộ liên từ quen thuộc (\"On the one hand\", \"Firstly\", \"Secondly\", \"Moreover\", \"On the other hand\", \"Furthermore\") nên bố cục hơi cứng.",
+      "band8": "Liên kết bằng cấu trúc ý và đảo trọng tâm (\"Yet this model carries…\", \"Formal schools, by contrast,…\", \"Equally important is…\"), đọc mượt và tự nhiên."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Lọt hai kết hợp từ dịch sát tiếng Việt là \"get good knowledge\" và \"make communication skills\", kèm câu mở bài khá sáo (\"Education plays an important role\").",
+      "band8": "Dùng collocation tự nhiên và đa dạng hoá cách gọi chủ thể (\"tailored teaching\", \"holding down full-time work\", \"navigating a diverse peer group\", \"rigorous standards across disciplines\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc 3 lỗi ngữ pháp nhỏ về chia động từ sau \"which\" (\"which help\"), thiếu mạo từ (\"In formal school\") và số nhiều của \"qualification\".",
+      "band8": "Kiểm soát hoàn hảo các cấu trúc khó hơn như \"Whether… remains…\", \"need not… nor…\", \"Equally important is…\" mà không có lỗi."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Children can receive personal attention, which help them learn faster.",
+      "dung": "Children can receive personal attention, which helps them learn faster.",
+      "viSao": "Khi \"which\" thay cho cả mệnh đề phía trước (việc được quan tâm riêng), động từ theo sau luôn phải chia ở ngôi thứ ba số ít."
+    },
+    {
+      "sai": "Schools help children make communication skills.",
+      "dung": "Schools help children develop communication skills.",
+      "viSao": "\"Skills\" không đi với động từ \"make\"; cụm chuẩn trong tiếng Anh là \"develop / build / acquire communication skills\"."
+    },
+    {
+      "sai": "Students taught at home may not get good knowledge.",
+      "dung": "Students taught at home may not acquire a solid grounding in all subjects.",
+      "viSao": "\"Get good knowledge\" là lối dịch từng từ từ tiếng Việt (\"có kiến thức tốt\"); hãy dùng \"acquire/gain sound knowledge\" hoặc \"a solid grounding\"."
+    },
+    {
+      "sai": "In formal school, students learn from trained teachers.",
+      "dung": "In a formal school / In formal schools, students learn from trained teachers.",
+      "viSao": "\"School\" khi có tính từ bổ nghĩa như \"formal school\" thường cần mạo từ số ít \"a\" hoặc chuyển sang số nhiều \"formal schools\"."
+    },
+    {
+      "sai": "Parents lack enough qualification to teach high-school physics.",
+      "dung": "Parents often lack the qualifications needed to teach high-school physics.",
+      "viSao": "Khi nói chung về bằng cấp hay trình độ chuyên môn, tiếng Anh dùng dạng số nhiều \"qualifications\"."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "viet1-001",
+  "task": 1,
+  "dang": "line",
+  "chuDe": "energy",
+  "ten": "Household electricity by source, 2000–2025",
+  "de": "The line graph below shows the percentage of household electricity generated from four sources (coal, gas, wind and solar) in one country between 2000 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Biểu đồ đường dưới đây cho thấy tỉ lệ phần trăm điện sinh hoạt hộ gia đình được sản xuất từ bốn nguồn (than đá, khí đốt, gió và năng lượng mặt trời) tại một quốc gia trong giai đoạn từ năm 2000 đến năm 2025.\n\nTóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "line",
+    "title": "Household electricity generated from four sources, 2000–2025",
+    "unit": "% of household electricity",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "categories": ["2000", "2005", "2010", "2015", "2020", "2025"],
+    "series": [
+      { "name": "Coal", "values": [48, 43, 36, 26, 17, 11] },
+      { "name": "Gas", "values": [34, 38, 42, 40, 35, 29] },
+      { "name": "Wind", "values": [5, 8, 12, 19, 27, 34] },
+      { "name": "Solar", "values": [1, 2, 4, 9, 16, 22] }
+    ]
+  },
+  "moTaSo": "Line graph showing the percentage of household electricity generated from four sources in one country every five years from 2000 to 2025. Coal: 48% (2000), 43% (2005), 36% (2010), 26% (2015), 17% (2020), 11% (2025). Gas: 34% (2000), 38% (2005), 42% (2010), 40% (2015), 35% (2020), 29% (2025). Wind: 5% (2000), 8% (2005), 12% (2010), 19% (2015), 27% (2020), 34% (2025). Solar: 1% (2000), 2% (2005), 4% (2010), 9% (2015), 16% (2020), 22% (2025). Main features: strong shift from fossil fuels to renewables; coal fell steadily from first place (48%) to last (11%); gas rose to a peak of 42% in 2010 (overtaking coal) before declining to 29%; wind climbed continuously from 5% to 34% to become the leading source in 2025; solar grew slowly until 2010 (1% to 4%) then accelerated to 22%, double coal's final share.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn giải lại đề trong 1 câu: đổi 'shows the percentage of household electricity generated from' thành 'compares the proportions of household electricity produced from', giữ đủ 4 nguồn và mốc thời gian 2000–2025."
+    },
+    {
+      "phan": "Overview",
+      "y": "Nêu xu hướng lớn trong 2 câu (không ghi số liệu): sự dịch chuyển rõ rệt từ nhiên liệu hoá thạch sang năng lượng tái tạo; than giảm liên tục, khí đốt đạt đỉnh giữa kỳ rồi hạ, trong khi gió và mặt trời tăng mạnh, đưa gió lên vị trí dẫn đầu vào năm 2025."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Gom nhóm nhiên liệu hoá thạch (Coal & Gas): mở đầu bằng ưu thế năm 2000 (48% và 34%); mô tả đà giảm đều của than xuống 26% (2015) và chạm đáy 11% (2025); nêu quỹ đạo hai nhịp của khí đốt (tăng lên đỉnh 42% năm 2010, vượt than, rồi giảm dần còn 29%)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Gom nhóm năng lượng tái tạo (Wind & Solar): nhấn mạnh điểm xuất phát rất thấp năm 2000 (5% và 1%); tả đà tăng đều của gió lên 19% (2015) và 34% (2025) để vượt cả than lẫn khí đốt; tả mặt trời tăng chậm đến 2010 (4%) rồi bứt tốc lên 16% (2020) và 22% (2025), gấp đôi mức cuối của than."
+    }
+  ],
+  "tuVung": [
+    { "en": "shift markedly away from A towards B", "vi": "dịch chuyển rõ rệt từ A sang B" },
+    { "en": "domestic electricity supply", "vi": "nguồn cung điện sinh hoạt hộ gia đình" },
+    { "en": "account for + %", "vi": "chiếm tỉ lệ phần trăm là" },
+    { "en": "a mid-period peak", "vi": "mức đỉnh ở giữa giai đoạn" },
+    { "en": "every five-year interval", "vi": "qua từng mốc năm năm" },
+    { "en": "follow a less uniform path", "vi": "đi theo một quỹ đạo kém đồng đều hơn" },
+    { "en": "surpass / overtake A as the primary source", "vi": "vượt qua A để trở thành nguồn chính" },
+    { "en": "start from a minimal base", "vi": "khởi đầu từ một nền rất thấp" },
+    { "en": "take the lead", "vi": "vươn lên dẫn đầu" },
+    { "en": "accelerate to + %", "vi": "tăng tốc lên mức" }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The line graph gives information about the percentage of household electricity that came from coal, gas, wind and solar in one country from 2000 to 2025.\n\nOverall, coal and gas decreased over the period, while wind and solar increased significantly. By 2025, wind became the most popular source of household electricity, whereas coal fell to the bottom.\n\nFirstly, in 2000, coal was the highest source with 48% of household electricity, and gas was second at 34%. After that, coal went down continuously to 36% in 2010, 26% in 2015, and finally 11% in 2025. On the other hand, gas rose to the highest point of 42% in 2010 and became higher than coal. However, from 2010 onwards, it decreased steadily and finished at 29% in 2025.\n\nSecondly, renewable energy started at very low level in 2000, when wind was only 5% and solar was 1%. In addition, wind grew steadily during the whole period and reached to 34% in 2025, overtaking gas. Solar stayed low until 2010 at 4%, but then it witnessed a big increase and arrived at 22% in 2025.",
+      "nhanXet": [
+        "**TA** Đủ mở bài, overview và hai thân bài chia nhóm hợp lý (nhiên liệu hoá thạch / năng lượng tái tạo), dẫn chính xác 12 mốc số liệu và không suy đoán nguyên nhân. Tuy nhiên overview viết \"coal and gas decreased over the period\" hơi khái quát quá vì bỏ qua việc khí đốt tăng lên đỉnh năm 2010 trước khi giảm; phần thân bài thiếu phép so sánh chéo sắc nét (ví dụ mặt trời năm 2025 gấp đôi than).",
+        "**CC** Mạch văn rõ ràng, chia đoạn hợp lý, nhưng từ nối đầu câu bị dày và mang tính liệt kê máy móc: \"Firstly\", \"After that\", \"On the other hand\", \"However\", \"Secondly\", \"In addition\". Cụm \"In addition\" ở thân 2 dùng chưa thật khớp logic vì câu trước mới nêu điểm xuất phát năm 2000.",
+        "**LR** Từ vựng đủ diễn đạt xu hướng nhưng còn vài kết hợp từ thiếu tự nhiên trong văn phong học thuật: \"the most popular source\" (nguồn điện nên dùng \"the leading/primary source\" thay vì \"popular\"), \"the highest source\" (nên dùng \"the largest/main source\"), \"witnessed a big increase\" (hơi khẩu ngữ) và \"arrived at 22%\" (số liệu dùng \"reached 22%\", không dùng \"arrived at\").",
+        "**GRA** Dùng được mệnh đề quan hệ, mệnh đề trạng ngữ và phân từ rút gọn (\"overtaking gas\"), đa số câu đúng ngữ pháp. Tuy nhiên còn 2 lỗi nhỏ đặc trưng của người Việt: thiếu mạo từ trong \"at very low level\" (đúng: \"at a very low level\") và thừa giới từ trong \"reached to 34%\" (đúng: \"reached 34%\").",
+        "**Muốn lên band 8.0** Sửa hai lỗi ngữ pháp nhỏ trên, bỏ bớt từ nối đầu câu kiểu \"Firstly/Secondly/In addition\" và thay bằng tham chiếu + phân từ rút gọn; nêu rõ quỹ đạo đạt đỉnh rồi giảm của khí đốt ngay trong overview; bổ sung một phép so sánh giá trị như \"double coal's final share\"."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The line graph compares the proportions of household electricity produced from coal, gas, wind and solar power in one country from 2000 to 2025.\n\nOverall, the country shifted markedly away from fossil fuels towards renewable energy. Coal declined steeply throughout the period and gas fell after reaching a mid-period peak, whereas wind and solar expanded rapidly, with wind overtaking all other sources by 2025.\n\nIn 2000, fossil fuels dominated domestic supply, with coal accounting for 48% and gas for 34%. Coal's share dropped steadily across every five-year interval, falling to 26% in 2015 and ending at just 11% in 2025, the lowest figure of the four. Gas followed a less uniform path: it climbed to a peak of 42% in 2010, surpassing coal as the primary source, before declining gradually to 29% in the final year.\n\nBy contrast, renewable sources began from a minimal base — 5% for wind and 1% for solar in 2000 — before growing substantially. Wind rose consistently to 19% in 2015 and 34% in 2025, overtaking both coal and gas to take the lead. Solar grew slowly at first, reaching only 4% by 2010, after which it accelerated to 16% in 2020 and 22% in 2025, double coal's final share.",
+      "nhanXet": [
+        "**TA** Đáp ứng trọn vẹn mọi yêu cầu: mở bài diễn giải tự nhiên; overview hai câu không số liệu nhưng nắm trúng bức tranh lớn — dịch chuyển từ hoá thạch sang tái tạo, quỹ đạo đạt đỉnh rồi giảm của khí đốt và sự đảo ngược vị trí dẫn đầu. Thân bài chọn lọc 13 con số then chốt (điểm đầu, điểm cuối, đỉnh 2010, điểm bứt tốc của mặt trời) kèm phép so sánh sắc \"double coal's final share\", tuyệt đối không suy đoán nguyên nhân.",
+        "**CC** Bố cục 4 đoạn cân đối, gom hai thân bài theo hai nhóm nguồn năng lượng đối lập. Liên kết mượt mà nhờ tham chiếu và cấu trúc ngữ pháp (\"the period\", \"the four\", \"the final year\", \"after which\") nên chỉ cần rất ít từ nối (\"Overall\", \"By contrast\") mà mạch ý vẫn chặt chẽ.",
+        "**LR** Từ vựng phong phú, chính xác và hoàn toàn tự nhiên: \"shifted markedly away from\", \"dominated domestic supply\", \"every five-year interval\", \"a less uniform path\", \"surpassing coal as the primary source\", \"a minimal base\", \"accelerated to\". Không có lỗi kết hợp từ hay từ phô trương.",
+        "**GRA** Kiểm soát tốt nhiều cấu trúc phức tạp: cụm \"with + N + V-ing\" (\"with coal accounting for 48%\", \"with wind overtaking all other sources\"), phân từ chỉ kết quả (\"falling to… and ending at…\", \"reaching only 4%\"), mệnh đề quan hệ nối tiếp \"after which\", đồng vị ngữ rút gọn (\"the lowest figure of the four\", \"double coal's final share\"). Toàn bài không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Overview nói chung chung \"coal and gas decreased\", bỏ sót việc khí đốt tăng lên đỉnh năm 2010 trước khi giảm; phần thân bài liệt kê đều các mốc của than nhưng thiếu so sánh kết nối giữa hai nhóm.",
+      "band8": "Overview nêu chính xác cả xu hướng lớn lẫn đặc điểm riêng của khí đốt (\"fell after reaching a mid-period peak\"), đồng thời tạo so sánh chéo giàu thông tin ở cuối thân 2 (\"double coal's final share\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dựa nhiều vào từ nối đầu câu theo kiểu danh sách như \"Firstly\", \"After that\", \"On the other hand\", \"Secondly\", \"In addition\", trong đó \"In addition\" nối ý chưa mượt.",
+      "band8": "Chỉ dùng hai dấu nối ngắn gọn (\"Overall\", \"By contrast\") và liên kết chủ yếu bằng tham chiếu (\"the four\", \"the final year\") cùng mệnh đề nối \"after which\", tạo nhịp đọc tự nhiên."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Một số cụm kém tự nhiên với ngữ cảnh số liệu năng lượng như \"the most popular source\", \"the highest source\", \"witnessed a big increase\" và \"arrived at 22%\".",
+      "band8": "Dùng đúng collocation học thuật của biểu đồ xu hướng như \"dominated domestic supply\", \"a less uniform path\", \"began from a minimal base\" và \"accelerated to 16%\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Cấu trúc câu tương đối đơn giản và còn 2 lỗi nhỏ điển hình: \"at very low level\" (thiếu \"a\") và \"reached to 34%\" (thừa \"to\").",
+      "band8": "Kết hợp linh hoạt cụm \"with + N + V-ing\", chuỗi phân từ rút gọn (\"falling to… and ending at…\"), dấu hai chấm giải thích và đồng vị ngữ rút gọn mà không mắc lỗi nào."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Wind reached to 34% in 2025.",
+      "dung": "Wind reached 34% in 2025.",
+      "viSao": "Động từ \"reach\" là ngoại động từ đi thẳng với tân ngữ; người Việt hay dịch \"đạt tới\" nên thêm nhầm giới từ \"to\"."
+    },
+    {
+      "sai": "Coal decreased to 37% in 2025 (khi muốn nói mức giảm từ 48% xuống 11%).",
+      "dung": "Coal decreased to 11% in 2025 (hoặc: Coal decreased by 37 percentage points between 2000 and 2025).",
+      "viSao": "\"Decrease to\" dùng cho mốc giá trị đích (xuống còn 11%), còn \"decrease by\" dùng cho độ lớn phần giảm đi (giảm 37 điểm phần trăm); nhầm hai giới từ này làm sai hẳn số liệu biểu đồ."
+    },
+    {
+      "sai": "Solar power arrived at 22% in 2025.",
+      "dung": "Solar power reached / rose to 22% in 2025.",
+      "viSao": "\"Arrive at\" dùng cho địa điểm hoặc kết luận/thỏa thuận, không dùng cho con số trên biểu đồ."
+    },
+    {
+      "sai": "Coal fell by 37% between 2000 and 2025 (khi đi từ 48% xuống 11%).",
+      "dung": "Coal fell by 37 percentage points between 2000 and 2025.",
+      "viSao": "Hiệu số giữa hai tỉ lệ phần trăm (48% trừ 11%) là 37 \"percentage points\" (điểm phần trăm); viết \"fell by 37%\" sẽ bị hiểu là giảm 37% của 48%."
+    },
+    {
+      "sai": "Solar increased quickly because the government supported green energy.",
+      "dung": "Solar expanded rapidly after 2010, reaching 22% in 2025.",
+      "viSao": "IELTS Writing Task 1 chỉ báo cáo và so sánh dữ liệu có trên biểu đồ; tự suy đoán nguyên nhân ngoài hình sẽ làm giảm điểm Task Achievement."
+    }
+  ]
+}

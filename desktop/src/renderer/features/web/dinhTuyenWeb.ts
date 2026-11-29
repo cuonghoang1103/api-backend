@@ -83,15 +83,19 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/language/:code/so-chuyen-nganh/:ma', nap: () => import('@/app/language/[code]/so-chuyen-nganh/[ma]/page') },
   // Nhận xét học tập tuần của CuongMini (24/11/2026) — số liệu thật + 3 điểm yếu + kế hoạch tuần sau (tiếng Anh).
   { mau: '/language/:code/nhan-xet-tuan', nap: () => import('@/app/language/[code]/nhan-xet-tuan/page') },
+  // ⭐ Cầu Hán Việt (29/11/2026) — chữ Hán JA/ZH + âm Hán Việt + từ ghép chung; thẻ chữ Hán Dekiru dẫn vào `?c=`.
+  { mau: '/language/:code/han-viet', nap: () => import('@/app/language/[code]/han-viet/page') },
   // Trò chơi học ngoại ngữ (29/11/2026, nguyên mẫu): Gấu Câu Chữ · Gấu Tai Thính.
   { mau: '/language/:code/tro-choi', nap: () => import('@/app/language/[code]/tro-choi/page') },
   { mau: '/language/:code/tro-choi/cau-chu', nap: () => import('@/app/language/[code]/tro-choi/cau-chu/page') },
   { mau: '/language/:code/tro-choi/tai-thinh', nap: () => import('@/app/language/[code]/tro-choi/tai-thinh/page') },
+  { mau: '/language/:code/tro-choi/doi-dap', nap: () => import('@/app/language/[code]/tro-choi/doi-dap/page') },
   // Khoá học kiểu sách (28/09/2026): IELTS 4 kỹ năng và tiếng Nhật できる日本語 —
   // cùng bộ khung components/sach-hoc, tải nội dung từng buổi theo import().
   { mau: '/language/:code/ielts', nap: () => import('@/app/language/[code]/ielts/page') },
   { mau: '/language/:code/ielts/phong-thi', nap: () => import('@/app/language/[code]/ielts/phong-thi/page') },
   { mau: '/language/:code/ielts/luyen-them', nap: () => import('@/app/language/[code]/ielts/luyen-them/page') },
+  { mau: '/language/:code/ielts/kho-de', nap: () => import('@/app/language/[code]/ielts/kho-de/page') },
   { mau: '/language/:code/ielts/thi-may', nap: () => import('@/app/language/[code]/ielts/thi-may/page') },
   // Phòng thi Speaking với giám khảo AI (29/11/2026 — web dẫn vào đây ở 9 chỗ, thiếu tuyến ⇒ "Không tìm thấy").
   { mau: '/language/:code/ielts/thi-may/noi', nap: () => import('@/app/language/[code]/ielts/thi-may/noi/page') },
@@ -109,6 +113,7 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/ielts', nap: () => import('@/app/language/[code]/ielts/page'), thamSoCo: { code: 'en' } },
   { mau: '/ielts/phong-thi', nap: () => import('@/app/language/[code]/ielts/phong-thi/page'), thamSoCo: { code: 'en' } },
   { mau: '/ielts/luyen-them', nap: () => import('@/app/language/[code]/ielts/luyen-them/page'), thamSoCo: { code: 'en' } },
+  { mau: '/ielts/kho-de', nap: () => import('@/app/language/[code]/ielts/kho-de/page'), thamSoCo: { code: 'en' } },
   // Đợt 1 nâng cấp IELTS (07/10/2026): phòng thi máy tính, flashcard SRS, sổ lỗi.
   { mau: '/ielts/thi-may', nap: () => import('@/app/language/[code]/ielts/thi-may/page'), thamSoCo: { code: 'en' } },
   { mau: '/ielts/thi-may/noi', nap: () => import('@/app/language/[code]/ielts/thi-may/noi/page'), thamSoCo: { code: 'en' } },

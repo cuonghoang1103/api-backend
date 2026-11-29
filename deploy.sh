@@ -1049,6 +1049,7 @@ for route in \
     ctlanguage/tro-choi/danh-muc \
     ctlanguage/vong-quay \
     ctlanguage/nhan-xet-tuan \
+    ctlanguage/han-viet \
     xuong-3d/bo-phan \
     gifs \
     toc-do-mang/ping \

@@ -55,6 +55,12 @@ for (const nn of ['en', 'ja', 'zh'] as const) {
     // Theo chủ đề = lộ trình chung + nhóm CHỈ-CHỦ-ĐỀ: chuyên ngành (`cn-…`) và Tiếng Anh IT (`bs-it-…`, 29/11) — không lặp từ chung.
     const chung = { ...k.theoChuDe, nhom: k.theoChuDe.nhom.filter((n) => !n.ma.startsWith('cn-') && !n.ma.startsWith('bs-it-')) };
     assert.equal(dem(k.theoCap), dem(chung));
+    // Bộ bù theo DANH SÁCH CHUẨN (`bs-chuan-…`, 29/11: JLPT N5–N4 · NGSL/NAWL · HSK1–2) đi lộ trình CHUNG (cấp, ngày),
+    // không phải nhóm chỉ-chủ-đề như `bs-it-…` — đó là lỗ GỐC của từng cấp.
+    const chuan = k.theoChuDe.nhom.filter((n) => n.ma.startsWith('bs-chuan-'));
+    assert.ok(chuan.length > 0, `${nn}: thiếu bộ bù theo danh sách chuẩn`);
+    const trongCap = new Set(k.theoCap.nhom.flatMap((n) => n.bai.flatMap((b) => b.tu.map((t) => t.k))));
+    for (const n of chuan) for (const b of n.bai) for (const t of b.tu) assert.ok(trongCap.has(t.k), `${n.ma}: "${t.chu}" không có ở lộ trình cấp`);
     if (nn === 'en') {
       assert.ok(k.theoChuDe.nhom.some((n) => n.ma.startsWith('cn-')), 'en: thiếu nhóm chuyên ngành');
       // Theo ngày: đúng tập từ của theo cấp, id en-ngay-1…N liên tục, mỗi ngày 10–29 từ, chặng theo thứ tự cấp.

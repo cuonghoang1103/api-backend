@@ -39,6 +39,14 @@ export const GAME_CTL: Record<string, LuatGame> = {
   // 10 + combo×2 (trần +10) + 5 khi cả câu ghép xong + 5 nếu câu đó không trượt mảnh nào ⇒ tối đa 30/mảnh.
   // Mảnh tới theo đợt (≥ 0,6 s/đợt lúc nhanh nhất, chưa kể lúc qua cổng) ⇒ trần 2 mảnh/giây là lỏng tay.
   'chay-ghep-cau': { ten: 'Gấu Chạy Ghép Câu', diemMoiCau: 30, thuongChang: 20, cauMoiGiay: 2, cheDo: CHE_DO },
+  // Gấu Tai Thính (web 29/11/2026, iOS dựng theo docs/ctl-parity.md): nghe một từ → chạm đúng 1 trong 4 ẢNH (bậc cao: nhìn ảnh
+  // chọn chữ). 10 + combo×2 (trần +10) + 5 nếu đáp trong 3 giây ⇒ 25. "Ôn 12 từ" gửi chế độ `vuot-chang` với chang = 0.
+  // Mỗi câu có đọc to + tự sang câu sau ≥ 0,85 s ⇒ trần 1,5 câu/giây là lỏng tay.
+  'tai-thinh': { ten: 'Gấu Tai Thính', diemMoiCau: 25, thuongChang: 0, cauMoiGiay: 1.5, cheDo: CHE_DO },
+  // Gấu Đối Đáp (web 29/11/2026): bạn hỏi (giọng đọc) → chọn câu đáp / dạng ngữ pháp đúng trước khi hết giờ.
+  // 10 + combo×2 (trần +10) + 5 đáp trong nửa giờ đầu + 5 NÓI câu đáp (iOS/web bậc mic — chưa dựng, trần chừa sẵn) ⇒ 30.
+  // Phải đọc 3–4 câu dài ⇒ trần 1 câu/giây.
+  'doi-dap': { ten: 'Gấu Đối Đáp', diemMoiCau: 30, thuongChang: 0, cauMoiGiay: 1, cheDo: CHE_DO },
 };
 
 /** Khung tên (vật phẩm tủ đồ) hiện được trên bảng xếp hạng — mã lạ ⇒ bỏ (không lưu chuỗi tuỳ ý của app). */

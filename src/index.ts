@@ -225,6 +225,8 @@ const ctLanguageTroChoiRoutes = (await import(path.join(__dirname, 'routes', 'ct
 const ctLanguageVongQuayRoutes = (await import(path.join(__dirname, 'routes', 'ctlanguage.vongQuay.routes.js'))).default;
 // CT Language — Nhận xét học tập hằng tuần của CuongMini (tiếng Anh, 24/11/2026) — cũng gắn TRƯỚC /ctlanguage
 const ctLanguageNhanXetTuanRoutes = (await import(path.join(__dirname, 'routes', 'ctlanguage.nhanXetTuan.routes.js'))).default;
+// CT Language — ⭐ Cầu Hán Việt: chữ Hán JA/ZH + âm Hán Việt + từ ghép chung (29/11/2026, nội dung tĩnh, công khai) — cũng gắn TRƯỚC /ctlanguage
+const ctLanguageHanVietRoutes = (await import(path.join(__dirname, 'routes', 'ctlanguage.hanViet.routes.js'))).default;
 const booksRoutes = (await import(path.join(__dirname, 'routes', 'books.routes.js'))).default;
 const doiKhangRoutes = (await import(path.join(__dirname, 'routes', 'doiKhang.routes.js'))).default;
 const flyingPencilRoutes = (await import(path.join(__dirname, 'routes', 'flyingPencil.routes.js'))).default;
@@ -771,6 +773,7 @@ app.use('/api/v1/ctlanguage/phat-am', ctLanguagePhatAmRoutes);
 app.use('/api/v1/ctlanguage/tro-choi', ctLanguageTroChoiRoutes);
 app.use('/api/v1/ctlanguage/vong-quay', ctLanguageVongQuayRoutes);
 app.use('/api/v1/ctlanguage/nhan-xet-tuan', ctLanguageNhanXetTuanRoutes);
+app.use('/api/v1/ctlanguage/han-viet', ctLanguageHanVietRoutes);
 // PHẢI đứng TRƯỚC router chung: router chung có `router.use(authenticate)` chặn mọi đường không khớp của khách.
 app.use('/api/v1/ctlanguage/tu-dien-sau', ctLanguageTuDienSauRoutes);
 app.use('/api/v1/ctlanguage', ctLanguageRoutes);

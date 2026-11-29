@@ -11,9 +11,10 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import Gau, { type TamTrangGau } from '../Gau';
 import { ChuNhat, noi, imTieng, tieng } from '../Chung';
 import {
-  SinhSo, anhTu, chonMoi, coKanji, docSoNho, ghiTraLoi, maVanMoi, xepTheoSoNho,
-  type KetQuaVan, type LuaChon, type MucTroChoi,
+  SinhSo, TEN_CHU, anhTu, chonMoi, coKanji, docSoNho, ghiTraLoi, maVanMoi, xepTheoSoNho,
+  type MucTroChoi, type NnGame,
 } from '../khung';
+import type { ManProps } from '../TrangGame';
 import s from './cauchu.module.css';
 
 type TrangThaiCa = 'boi' | 'cuon' | 'giay' | 'tron' | 'sang';
@@ -77,26 +78,27 @@ function CaTrangTri({ x, y, chu, mau, trai }: { x: string; y: string; chu: strin
   return (
     <div className={`${s.ca} ${s.caTinh}`} data-mau={mau} data-dir={trai ? 'l' : 'r'} style={{ left: x, top: y }}>
       <div className={s.caThan}><i className={s.caDuoi} /><i className={s.caVay} /><i className={s.caMat} /></div>
-      <div className={s.caChu} lang="ja"><b>{chu}</b></div>
+      <div className={s.caChu}><b>{chu}</b></div>
     </div>
   );
 }
 
 /** Ảnh xem thử ở sảnh. */
-export function CanhHoXemThu() {
+const CA_XEM_THU: Record<NnGame, [string, string, string]> = { ja: ['さかな', '学生', 'ねこ'], zh: ['鱼', '学生', '猫'], en: ['fish', 'student', 'cat'] };
+export function CanhHoXemThu({ nn = 'ja' }: { nn?: NnGame }) {
+  const [a, b, c] = CA_XEM_THU[nn];
   return (
     <CanhHo className={s.canhSanh}>
       <div className={s.gauSanh}><Gau phuKien="non" tamTrang="vui" size={104} /></div>
-      <CaTrangTri x="46%" y="52%" chu="さかな" mau={1} />
-      <CaTrangTri x="70%" y="72%" chu="学生" mau={3} trai />
-      <CaTrangTri x="24%" y="78%" chu="ねこ" mau={5} />
+      <CaTrangTri x="46%" y="52%" chu={a} mau={1} />
+      <CaTrangTri x="70%" y="72%" chu={b} mau={3} trai />
+      <CaTrangTri x="24%" y="78%" chu={c} mau={5} />
     </CanhHo>
   );
 }
 
-export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
-  luaChon: LuaChon; de: MucTroChoi[]; onXong: (kq: KetQuaVan) => void; onThoat: () => void;
-}) {
+export default function ManCauChu({ nn, luaChon, de: deGoc, onXong, onThoat }: ManProps) {
+  const de = deGoc as MucTroChoi[];
   const tinhGio = luaChon.cheDo !== 'vuot-chang';
   const cach = luaChon.cachHien;
   const canhRef = useRef<HTMLDivElement>(null);
@@ -119,7 +121,7 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
     const rng = new SinhSo(seed);
     return {
       rng, w: 800, h: 600, t: 0, pha: 'dem' as Hud['pha'], dem: 3, tgChoi: 0, chang: 1, cauTrongChang: 0, tim: 3, diem: 0, combo: 0, comboMax: 0,
-      dung: 0, sai: 0, changQua: 0, de: xepTheoSoNho(de, docSoNho('ja'), rng), kho: de, viTri: 0, ca: [] as Ca[], day: { k: 'nghi' } as Day,
+      dung: 0, sai: 0, changQua: 0, de: xepTheoSoNho(de, docSoNho(nn), rng), kho: de, viTri: 0, ca: [] as Ca[], day: { k: 'nghi' } as Day,
       mocX: 0, mocY: 0, conGio: 1, tongGio: 10, choCauMoi: 0, cau: null as Cau | null, hetLuc: 0, tuSai: [] as MucTroChoi[], tuDung: [] as MucTroChoi[],
       idKe: 1, soCau: 0, giuGau: 0, giuBao: 0, gau: 'cho' as TamTrangGau, bao: null as string | null, lo: false, tamDung: false, daXong: false, ly: '',
       giayHien: 60, maVan: maVanMoi(), hieuUngId: 1,
@@ -164,23 +166,25 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
     const soCa = () => (tinhGio ? 3 + Math.min(3, Math.floor(e.tgChoi / 15)) : Math.min(6, 3 + Math.floor(e.chang / 2)));
     const tocDo = () => (tinhGio ? 34 + Math.min(1, e.tgChoi / 60) * 34 : Math.min(84, 30 + 7 * (e.chang - 1))) * (0.7 + 0.3 * tiLe());
     const gioMotCau = () => (tinhGio ? 10 - 3.5 * Math.min(1, e.tgChoi / 60) : Math.max(5.5, 11.5 - 0.75 * (e.chang - 1)));
-    const kho = (m: MucTroChoi) => m.doc.length >= 5 || m.chu.length >= 4;
+    // Từ khó ⇒ cá vàng: Nhật kana ≥ 5 hoặc chữ ≥ 4 · Trung ≥ 3 chữ · Anh ≥ 9 chữ cái.
+    const kho = (m: MucTroChoi) => (nn === 'ja' ? m.doc.length >= 5 || m.chu.length >= 4 : nn === 'zh' ? m.chu.length >= 3 : m.chu.length >= 9);
 
     const bao = (c: string, giu: number) => { e.bao = c; e.giuBao = giu; };
     const datGau = (g: TamTrangGau, giu: number) => { e.gau = g; e.giuGau = giu; };
     const capDs = () => setDsCa(e.ca.slice());
 
     const ke = (): MucTroChoi => {
-      if (e.viTri >= e.de.length) { e.de = xepTheoSoNho(e.kho, docSoNho('ja'), e.rng); e.viTri = 0; }
+      if (e.viTri >= e.de.length) { e.de = xepTheoSoNho(e.kho, docSoNho(nn), e.rng); e.viTri = 0; }
       return e.de[e.viTri++]!;
     };
 
     const nhan = (m: MucTroChoi): { chinh: string; phu?: string; nhat: boolean } =>
-      (cach === 'nghia' ? { chinh: m.chu, phu: luaChon.kana && coKanji(m.chu) ? m.doc : undefined, nhat: true } : { chinh: m.nghia, nhat: false });
+      (cach === 'nghia' ? { chinh: m.chu, phu: luaChon.kana && nn !== 'en' && coKanji(m.chu) ? m.doc : undefined, nhat: true } : { chinh: m.nghia, nhat: false });
 
     const doRong = (n: ReturnType<typeof nhan>) => {
       const co = n.nhat ? (lon() ? 25 : 20) : (lon() ? 17 : 15);
-      const chinh = n.nhat ? n.chinh.length * co : n.chinh.length * co * 0.56;
+      // Chữ La-tinh (tiếng Anh) hẹp hơn chữ Nhật/Hán.
+      const chinh = n.nhat && nn !== 'en' ? n.chinh.length * co : n.chinh.length * (n.nhat ? co * 0.62 : co * 0.56);
       const phu = n.phu ? n.phu.length * 12 : 0;
       return Math.min(Math.max(chinh, phu) + (lon() ? 72 : 58), Math.min(e.w * 0.66, n.nhat ? 420 : 300));
     };
@@ -224,14 +228,14 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
       e.combo += 1; e.comboMax = Math.max(e.comboMax, e.combo);
       e.diem += diem; e.dung += 1; e.cauTrongChang += 1;
       e.tuDung.push(cau.muc);
-      const hop = ghiTraLoi('ja', cau.muc.k, true);
+      const hop = ghiTraLoi(nn, cau.muc.k, true);
       c.tt = 'cuon'; c.tg = 0; c.tuX = c.x; c.tuY = c.y;
       e.day = { k: 'cuon', id: c.id };
       e.lo = true;
       tieng.dung(e.combo);
       datGau(e.combo >= 5 ? 'wow' : 'vui', 1);
       them({ loai: 'chu', x: c.x, y: c.y - 30, chu: `+${diem}${e.combo >= 3 ? ` · ×${e.combo}` : ''}`, mau: c.vang ? 'vang' : 'tot' });
-      bao(`${cau.muc.chu}${coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : ''} = ${cau.muc.nghia}${hop >= 3 ? ' · 📈 nhớ khá' : ''}`, 1.2);
+      bao(`${cau.muc.chu}${nn !== 'en' && coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : ''} = ${cau.muc.nghia}${hop >= 3 ? ' · 📈 nhớ khá' : ''}`, 1.2);
       if (cach === 'chu') noi(cau.muc);
       setGio((g) => [...g.slice(-11), cau.muc]);
       e.choCauMoi = 0.95;
@@ -242,7 +246,7 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
       const cau = e.cau; if (!cau) return;
       e.sai += 1; e.combo = 0;
       e.tuSai.push(cau.muc);
-      ghiTraLoi('ja', cau.muc.k, false);
+      ghiTraLoi(nn, cau.muc.k, false);
       // Gặp lại ngay trong ván: chèn sau 3 từ nữa.
       e.de.splice(Math.min(e.de.length, e.viTri + 3), 0, cau.muc);
       if (!tinhGio) e.tim -= 1;
@@ -253,7 +257,7 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
       e.lo = true;
       tieng.sai();
       datGau('buon', 1.6);
-      bao(`${ly} Đáp án: ${cau.muc.chu}${coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : ''} = ${cau.muc.nghia}`, 2.2);
+      bao(`${ly} Đáp án: ${cau.muc.chu}${nn !== 'en' && coKanji(cau.muc.chu) ? `（${cau.muc.doc}）` : ''} = ${cau.muc.nghia}`, 2.2);
       noi(cau.muc);
       e.choCauMoi = tinhGio ? 1.7 : 2.1;
       dongBo();
@@ -271,7 +275,7 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
       e.daXong = true;
       imTieng();
       xongRef.current({
-        game: 'cau-chu', nn: 'ja', cheDo: luaChon.cheDo, diem: e.diem, dung: e.dung, sai: e.sai, chang: e.changQua,
+        game: 'cau-chu', nn, cheDo: luaChon.cheDo, diem: e.diem, dung: e.dung, sai: e.sai, chang: e.changQua,
         thoiGianMs: tinhGio ? Math.min(60_000, e.tgChoi * 1000) : e.tgChoi * 1000, comboMax: e.comboMax, tuSai: e.tuSai, tuDung: e.tuDung, maVan: e.maVan, ly: e.ly,
       });
     }
@@ -451,7 +455,7 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
         <div className={s.gauChoi}><Gau phuKien="non" tamTrang={hud.gau} size={104} /></div>
         <div className={s.gio} title="Giỏ cá của ván này">
           <span>🧺</span><b>{hud.gio}</b>
-          <div className={s.gioCa}>{gio.slice(-5).map((m, i) => <i key={`${m.k}-${i}`} lang="ja">{m.chu.slice(0, 3)}</i>)}</div>
+          <div className={s.gioCa}>{gio.slice(-5).map((m, i) => <i key={`${m.k}-${i}`} lang={nn}>{m.chu.slice(0, nn === 'en' ? 5 : 3)}</i>)}</div>
         </div>
         <div ref={mocEl} className={s.moc}><i /></div>
 
@@ -470,7 +474,7 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
             onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') chamCa(c.id); }}
           >
             <div className={s.caThan}><i className={s.caDuoi} /><i className={s.caVay} /><i className={s.caMat} /></div>
-            <div className={`${s.caChu} ${c.nhat ? '' : s.caChuViet}`} lang={c.nhat ? 'ja' : 'vi'}>
+            <div className={`${s.caChu} ${c.nhat ? '' : s.caChuViet}`} lang={c.nhat ? nn : 'vi'}>
               {c.phu && <small>{c.phu}</small>}
               <b>{c.chinh}</b>
             </div>
@@ -505,10 +509,11 @@ export default function ManCauChu({ luaChon, de, onXong, onThoat }: {
           <div className={`${s.de} ${cau.vang ? s.deVang : ''}`} key={cau.so}>
             {cach === 'nghia' && (
               <>
+                {/* Ảnh vẽ sẵn chữ đáp án (loai-anh.json) ⇒ chỉ hiện nghĩa. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={s.deAnh} src={anhTu(cau.muc.anh)} alt="" draggable={false} />
+                {cau.muc.hienAnh && <img className={s.deAnh} src={anhTu(cau.muc.anh)} alt="" draggable={false} />}
                 <div className={s.deChu}>
-                  <small>Câu con cá mang chữ Nhật của</small>
+                  <small>Câu con cá mang {TEN_CHU[nn]} của</small>
                   <b>{cau.muc.nghia}</b>
                 </div>
               </>

@@ -1,10 +1,13 @@
 'use client';
 
+import { useParams } from 'next/navigation';
 import TrangGame from '../TrangGame';
 import { GAME_CAU_CHU } from '../danhMuc';
+import { laNnGame } from '../khung';
 import ManCauChu, { CanhHoXemThu } from './ManCauChu';
 
-/** 🎣 Gấu Câu Chữ — nguyên mẫu web (29/11/2026), chưa gắn vào menu. */
+/** 🎣 Gấu Câu Chữ — ja · zh · en (29/11/2026). */
 export default function CauChuPage() {
-  return <TrangGame game={GAME_CAU_CHU} canh={<CanhHoXemThu />} Man={ManCauChu} />;
+  const code = String(useParams().code);
+  return <TrangGame game={GAME_CAU_CHU} canh={<CanhHoXemThu nn={laNnGame(code) ? code : 'ja'} />} Man={ManCauChu} />;
 }

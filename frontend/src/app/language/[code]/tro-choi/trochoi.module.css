@@ -24,6 +24,10 @@
 
 .jp { font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif; }
 .jp rt { font-size: 0.42em; font-weight: 600; opacity: 0.8; user-select: none; }
+.zh { font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; }
+.zh rt { font-size: 0.4em; font-weight: 600; opacity: 0.85; user-select: none; font-family: var(--font-inter), Inter, system-ui, sans-serif; }
+.lienKet { color: var(--c2); font-weight: 700; }
+.canhBao { font-size: 13px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, #ffb400 16%, var(--lh-surface)); color: var(--lh-ink-2); margin: 0 0 10px; }
 
 .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
 .h1 { font-family: var(--font-fraunces), Georgia, serif; font-size: clamp(28px, 4.6vw, 44px); line-height: 1.1; font-weight: 700; margin: 6px 0 8px; letter-spacing: -0.01em; }
@@ -94,6 +98,10 @@
 @media (max-width: 800px) { .sanhLuoi { grid-template-columns: 1fr; } }
 
 .dayBai { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.nhomBo + .nhomBo { margin-top: 12px; }
+.nhomBoTen { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--lh-ink-3); margin: 2px 2px 8px; }
+.dayBo { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); max-height: 268px; overflow-y: auto; padding: 2px; overscroll-behavior: contain; }
+.chipBai:disabled { opacity: 0.45; cursor: not-allowed; }
 .chipBai { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 14px; border: 1.5px solid var(--lh-line); background: var(--lh-surface); color: var(--lh-ink-2); cursor: pointer; text-align: left; transition: border-color 0.15s, background 0.15s; }
 .chipBat { border-color: var(--c1); background: color-mix(in srgb, var(--c1) 11%, var(--lh-surface)); color: var(--lh-ink); }
 .chipVong { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--lh-good) var(--pt), var(--lh-surface-2) 0); }
@@ -154,6 +162,13 @@
 .theTu small { font-size: 11.5px; color: var(--lh-ink-3); font-weight: 500; line-height: 1.2; }
 .theTu em { font-style: normal; font-size: 13px; color: var(--lh-ink-2); font-weight: 500; line-height: 1.3; }
 .theTu i { font-style: normal; opacity: 0.6; }
+.theTu .theTuKhongAnh { flex: none; width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; background: var(--lh-surface-2); }
+.onSaiCau { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.theCau { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--lh-line); background: var(--lh-surface); color: var(--lh-ink); cursor: pointer; text-align: left; }
+.theCau:hover { border-color: var(--c1); }
+.theCauDe { font-size: 15px; color: var(--lh-ink-2); line-height: 1.7; }
+.theCau b { font-size: 17px; line-height: 1.7; }
+.theCau small { font-size: 12.5px; color: var(--lh-ink-3); line-height: 1.45; }
 
 /* ── Gấu ── */
 .gau { overflow: visible; }

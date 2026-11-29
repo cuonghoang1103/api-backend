@@ -22,6 +22,8 @@ import { chamNoi as chamNoiIelts, ketQuaChamNoi as ketQuaChamNoiIelts, type BanG
 import { goiChamNoi } from '../ielts/troChuyen/troChuyenLuong.service.js';
 import { dauTuanVn, duocThi, type NnThi } from './thiThuan.js';
 import { docNn, napDe, theoThuTu } from './thi.js';
+import { deNoiTuKho } from './khoIelts.js';
+import { CAP_NOI_KHO } from './khoIeltsThuan.js';
 import {
   deNoiHskk, diemNhacLai, docChamHskk, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
   type BanGhiNoi, type DeNoi, type KetQuaThiNoi,
@@ -52,6 +54,12 @@ export function napDeNoi(thuMuc = THU_MUC_DE_NOI): Map<string, DeNoi> {
     if (n && !kiemDeNoi(n).length) ra.set(n.id, n);
     else if (n) logger.error('[ctl-thi-noi] đề HSKK không dựng được kịch bản', { de: d.id, loi: kiemDeNoi(n).slice(0, 5) });
   }
+  // Kho đề Nói (29/11/2026): mỗi thẻ kho = một kịch bản giám khảo, cấp riêng IELTS-NOI-KHO (lượt free tính riêng).
+  // Chỉ khi nạp thư mục mặc định — test truyền thư mục riêng thì không lẫn kho.
+  if (thuMuc === THU_MUC_DE_NOI) for (const n of deNoiTuKho()) {
+    if (!kiemDeNoi(n).length) ra.set(n.id, n);
+    else logger.error('[ctl-thi-noi] thẻ kho không dựng được kịch bản', { de: n.id, loi: kiemDeNoi(n).slice(0, 5) });
+  }
   return ra;
 }
 
@@ -75,7 +83,8 @@ function trongTuan(bayGio: Date) {
 /** Danh mục đề nói của một ngôn ngữ (+ điểm cao nhất, được thi không nếu đã đăng nhập). */
 export async function danhMucNoi(nnRaw: unknown, userId: number | null, bayGio = new Date()) {
   const nn = docNn(nnRaw);
-  const de = [...kho().values()].filter((d) => d.nn === nn).sort((a, b) => a.cap.localeCompare(b.cap) || theoThuTu(a, b));
+  // Kịch bản của kho đề Nói không vào danh mục (mở từ thẻ kho — `/thi/kho-ielts/noi`).
+  const de = [...kho().values()].filter((d) => d.nn === nn && d.cap !== CAP_NOI_KHO).sort((a, b) => a.cap.localeCompare(b.cap) || theoThuTu(a, b));
   const laPro = userId ? await isProEffective(userId) : false;
   const cua = userId && de.length
     ? await prisma.ctlLuotThi.findMany({ where: { userId, nn, deId: { in: de.map((d) => d.id) } }, select: { deId: true, cap: true, diem: true, nopLuc: true, batDauLuc: true }, orderBy: { id: 'desc' }, take: 300 })

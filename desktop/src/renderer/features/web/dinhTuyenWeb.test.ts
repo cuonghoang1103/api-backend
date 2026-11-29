@@ -354,7 +354,10 @@ describe('khopTuyenWeb', () => {
     // 28/11/2026: +1 1000 câu nền (/language/:code/cau-nen) — quên cập nhật số ở đây (bộ kiểm đỏ từ hôm đó).
     // 29/11/2026: +13 CT Language — /language/:code/ielts/thi-may/noi + /ielts/thi-may/noi, 3 trang trò chơi
     // (/language/:code/tro-choi, …/cau-chu, …/tai-thinh), 8 trang chủ app /language/app/** (mở trên trình duyệt).
-    expect(thay.size).toBe(243);
+    // 29/11/2026: +2 Kho đề IELTS Nói + Viết (/language/:code/ielts/kho-de + /ielts/kho-de).
+    // 29/11/2026: +1 trò chơi thứ ba Gấu Đối Đáp (/language/:code/tro-choi/doi-dap).
+    // 29/11/2026: +1 ⭐ Cầu Hán Việt (/language/:code/han-viet).
+    expect(thay.size).toBe(247);
   });
 });
 

@@ -1,0 +1,399 @@
+{
+ "phienBan": "2026-11-29",
+ "moTa": "Ảnh / từ KHÔNG dùng được cho trò chơi chọn ảnh của CT Language (web · desktop · iOS). Soát tay: sửa tệp này rồi deploy — máy chủ phục vụ ở GET /api/v1/ctlanguage/tro-choi/loai-anh và tự lọc GET /tro-choi/bo-anh/:nn. anh[] = ảnh KHÔNG HIỆN ở mọi trò (vẽ sẵn chữ đáp án/nghĩa, lệch nghĩa) ⇒ từ đó cũng không vào trò chọn ảnh. tu.<nn>[] + loaiTu.<nn>[] (so tiền tố loại từ, chữ thường) = từ trừu tượng: ảnh vẫn hiện ở trò khác, chỉ không làm đề/mồi nhử của trò chọn ảnh. ly: co-chu | lech-nghia | truu-tuong | khac. Đợt soát 29/11/2026: xem bằng mắt toàn bộ 393 ảnh ai-* + ảnh tesseract thấy chữ (Dekiru Bài 1–10 + chủ đề en/zh/ja); ảnh Fluent Emoji còn lại chưa soát từng tấm (OCR không thấy chữ).",
+ "anh": [
+  {
+   "anh": "ai-dk1-ano",
+   "ly": "co-chu",
+   "ghiChu": "bong bóng thoại ghi \"Anō…\""
+  },
+  {
+   "anh": "ai-dk1-so-desu-ka",
+   "ly": "co-chu",
+   "ghiChu": "in \"Thế à! Vậy à\" + \"I see / Oh, really?\""
+  },
+  {
+   "anh": "ai-dk1-nichi-ka",
+   "ly": "co-chu",
+   "ghiChu": "in \"~日\" + \"~nichi/~ka\""
+  },
+  {
+   "anh": "ai-dk1-onaji-desu-ne",
+   "ly": "co-chu",
+   "ghiChu": "in \"Giống nhau nhỉ!\""
+  },
+  {
+   "anh": "ai-dk2-kai-gai",
+   "ly": "co-chu",
+   "ghiChu": "in \"~階\""
+  },
+  {
+   "anh": "ai-dk2-chuumon-o-onegai-shimasu",
+   "ly": "co-chu",
+   "ghiChu": "in cả câu 注文をお願いします + nghĩa Việt"
+  },
+  {
+   "anh": "ai-dk3-mainichi",
+   "ly": "khac",
+   "ghiChu": "lọt dòng chữ lời nhắc vẽ \"ABSOLUTELY NO Letters…\" ở chân ảnh"
+  },
+  {
+   "anh": "ai-dk4-furui",
+   "ly": "co-chu",
+   "ghiChu": "in \"古い\""
+  },
+  {
+   "anh": "ai-dk4-ga-sukunai",
+   "ly": "co-chu",
+   "ghiChu": "in \"(〜が) 少ない\""
+  },
+  {
+   "anh": "ai-dk4-donna",
+   "ly": "co-chu",
+   "ghiChu": "in \"どのような…?\""
+  },
+  {
+   "anh": "ai-dk4-soshite",
+   "ly": "co-chu",
+   "ghiChu": "in \"そして\" + \"And, thêm nữa\""
+  },
+  {
+   "anh": "ai-dk4-ichinenjuu",
+   "ly": "co-chu",
+   "ghiChu": "in \"一年中\""
+  },
+  {
+   "anh": "ai-dk5-ashita",
+   "ly": "co-chu",
+   "ghiChu": "lịch ghi \"NEXT DAY\" (lộ nghĩa)"
+  },
+  {
+   "anh": "ai-dk5-kinou",
+   "ly": "co-chu",
+   "ghiChu": "in \"昨日 / Hôm qua\""
+  },
+  {
+   "anh": "ai-dk5-ototoi",
+   "ly": "co-chu",
+   "ghiChu": "in \"おととい\""
+  },
+  {
+   "anh": "ai-dk5-senshuu",
+   "ly": "co-chu",
+   "ghiChu": "in \"先週 · Tuần trước\""
+  },
+  {
+   "anh": "ai-dk5-kondo",
+   "ly": "co-chu",
+   "ghiChu": "in \"next time\" (lộ nghĩa)"
+  },
+  {
+   "anh": "ai-dk5-karimasu-kariru",
+   "ly": "co-chu",
+   "ghiChu": "in \"karimasu/kariru · Vay, mượn\""
+  },
+  {
+   "anh": "ai-dk5-isogashii",
+   "ly": "co-chu",
+   "ghiChu": "in \"忙しい · Bận rộn\""
+  },
+  {
+   "anh": "ai-dk6-sou-desu-nee",
+   "ly": "co-chu",
+   "ghiChu": "in \"そうですねえ\""
+  },
+  {
+   "anh": "ai-dk6-kaiwa",
+   "ly": "co-chu",
+   "ghiChu": "in \"conversation · 会話 · hội thoại\""
+  },
+  {
+   "anh": "ai-dk7-mukae-ni-ikimasu-mukae-ni-iku",
+   "ly": "co-chu",
+   "ghiChu": "in \"mukae ni ikimasu · đi đón\""
+  },
+  {
+   "anh": "ai-dk7-tetsudaimasu-tetsudau",
+   "ly": "co-chu",
+   "ghiChu": "in \"手伝います[手伝う] · giúp, giúp đỡ\""
+  },
+  {
+   "anh": "ai-dk7-shimemasu-shimeru",
+   "ly": "co-chu",
+   "ghiChu": "in \"đóng (cửa) · 閉めます\""
+  },
+  {
+   "anh": "ai-dk8-okosan",
+   "ly": "co-chu",
+   "ghiChu": "in \"お子さん\""
+  },
+  {
+   "anh": "ai-dk8-keizai",
+   "ly": "co-chu",
+   "ghiChu": "in \"kinh tế\""
+  },
+  {
+   "anh": "ai-dk9-zenzen",
+   "ly": "co-chu",
+   "ghiChu": "in \"全然\""
+  },
+  {
+   "anh": "ai-dk9-dake",
+   "ly": "co-chu",
+   "ghiChu": "in \"dake · chỉ\""
+  },
+  {
+   "anh": "ai-dk9-kurabu",
+   "ly": "co-chu",
+   "ghiChu": "in \"~クラブ\""
+  },
+  {
+   "anh": "ai-dk10-kado",
+   "ly": "co-chu",
+   "ghiChu": "in \"góc (phố), góc đường\""
+  },
+  {
+   "anh": "ai-dk10-chotto",
+   "ly": "co-chu",
+   "ghiChu": "in \"ちょっと\""
+  },
+  {
+   "anh": "ai-dk10-o-kyaku-san",
+   "ly": "co-chu",
+   "ghiChu": "in \"(o)kyaku(san)\""
+  }
+ ],
+ "tu": {
+  "ja": [
+   {
+    "chu": "これ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "それ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "あれ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "どれ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "ここ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "そこ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "あそこ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "どこ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "こちら",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "そちら",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "あちら",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "どちら",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "あります",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "います",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "ところ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "何か",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "他",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "じゃ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "いいですよ",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "なります",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "そうですね",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "そうですか",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "はい",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "いいえ",
+    "ly": "truu-tuong"
+   }
+  ],
+  "en": [
+   {
+    "chu": "someone",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "somebody",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "anyone",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "who",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "what",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "which",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "I see",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "You too",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "Are you okay?",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "Are you busy?",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "by",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "the",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "a",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "an",
+    "ly": "truu-tuong"
+   }
+  ],
+  "zh": [
+   {
+    "chu": "吃了吗",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "这",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "那",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "哪",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "什么",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "谁",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "这儿",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "那儿",
+    "ly": "truu-tuong"
+   },
+   {
+    "chu": "哪儿",
+    "ly": "truu-tuong"
+   }
+  ]
+ },
+ "loaiTu": {
+  "ja": [
+   "hậu tố",
+   "từ để hỏi",
+   "thán từ",
+   "câu",
+   "từ trả lời",
+   "từ nối",
+   "trợ từ",
+   "liên từ",
+   "đại từ chỉ",
+   "từ chỉ định",
+   "từ chỉ nơi",
+   "phó từ",
+   "trạng từ",
+   "pron",
+   "prep",
+   "conj",
+   "part",
+   "intj"
+  ],
+  "en": [
+   "pron",
+   "prep",
+   "conj",
+   "part",
+   "intj"
+  ],
+  "zh": [
+   "pron",
+   "prep",
+   "conj",
+   "part",
+   "intj",
+   "mw"
+  ]
+ }
+}

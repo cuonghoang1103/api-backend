@@ -42,18 +42,22 @@ const MUC = [
   { ma: 'hoc-tu-vung', ten: 'Học từ vựng' },
   { ma: 'podcast', ten: 'Podcast' },
   { ma: 'so-chuyen-nganh', ten: 'Sổ chuyên ngành' },
+  // Trò chơi (29/11/2026) — trang riêng /language/<nn>/tro-choi, chung sổ nhớ + bảng điểm với app iOS.
+  { ma: 'tro-choi', ten: 'Trò chơi' },
 ] as const;
 
 export function KhungCTL({ code, dangO, quayVe, tieuDe, children, hep }: {
-  code: string; dangO: (typeof MUC)[number]['ma']; quayVe?: string; tieuDe: string; children: ReactNode; hep?: boolean;
+  code: string; dangO: (typeof MUC)[number]['ma'] | 'han-viet'; quayVe?: string; tieuDe: string; children: ReactNode; hep?: boolean;
 }) {
+  // ⭐ Cầu Hán Việt (29/11/2026) — chỉ tiếng Nhật / tiếng Trung.
+  const muc = code === 'ja' || code === 'zh' ? [...MUC, { ma: 'han-viet', ten: 'Cầu Hán Việt' } as const] : MUC;
   return (
     <div className={s.root} data-ctl-root>
       <div className={s.bar}>
         <div className={s.barInner}>
           <Link href={quayVe ?? `/language/${code}?hub=1`} className={s.back} aria-label="Quay lại"><ArrowLeft size={18} /></Link>
           <span className={s.barTitle}>{tieuDe}</span>
-          {MUC.map((m) => (
+          {muc.map((m) => (
             <Link key={m.ma} href={`/language/${code}/${m.ma}`} className={`${s.barLink} ${m.ma !== dangO ? s.anHep : ''}`} data-on={m.ma === dangO || undefined}>
               {m.ten}
             </Link>

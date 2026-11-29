@@ -1,0 +1,218 @@
+{
+  "id": "noi-026",
+  "nhom": "noi-chon",
+  "ten": "A historic building or old neighbourhood you visited",
+  "tenVi": "Một công trình lịch sử hoặc khu phố cổ bạn từng ghé thăm",
+  "moTa": "Part 1: local history & neighbourhood change · Part 2: a historic building or old neighbourhood you visited · Part 3: preserving urban heritage and tourism",
+  "part1": [
+    {
+      "chuDe": "Local history and old places",
+      "cau": [
+        "Are there many historic buildings in the city or province where you live?",
+        "Did you enjoy learning about history when you were at school?",
+        "When you travel to a new place, do you usually visit museums or old quarters?"
+      ]
+    },
+    {
+      "chuDe": "Changes in neighbourhoods",
+      "cau": [
+        "Has the neighbourhood you grew up in changed much over the last ten years?",
+        "Do you prefer living in a modern apartment area or an older part of a city?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a historic building or old neighbourhood that you visited and found memorable.\n\nYou should say:\n• where this place is located\n• when and why you went there\n• what it looked like and what you saw there\n\nand explain why this place left a lasting impression on you.",
+    "goiY": [
+      "Chọn một địa danh có chi tiết kiến trúc và không gian rõ rệt (như Đại Nội Huế, phố cổ Hội An lúc sáng sớm, khu nhà cổ Chợ Lớn, Hoàng thành Thăng Long) và gắn với một thời điểm cụ thể (sau kỳ thi, sáng mưa phùn ít khách) để bài nói có cảm giác \"đã đến thật\" chứ không như đọc tờ rơi du lịch.",
+      "Đi đúng 4 ý thẻ theo trình tự không gian – cảm xúc: định vị địa điểm + vài chữ về lịch sử → hoàn cảnh chuyến đi → miêu tả cảnh vật từ rộng đến hẹp (cổng, tường gạch rêu, mái ngói, sân vắng) → phân tích vì sao nơi đó đọng lại lâu trong trí nhớ.",
+      "Kết hợp linh hoạt thì và cấu trúc miêu tả: quá khứ phân từ mở câu (\"Built in the early nineteenth century…\"), quá khứ hoàn thành cho bối cảnh trước chuyến đi (\"right after we'd submitted…\"), hiện tại đơn cho đặc điểm kiến trúc còn tồn tại, và câu chẻ nhấn mạnh điều gây ấn tượng nhất (\"What struck me most wasn't…, but…\").",
+      "Dùng các tính từ và cụm từ gợi giác quan thay cho \"old / beautiful / nice\": \"weathered brick walls\", \"streaked with dark moss\", \"sweeping tiled roofs\", \"sheer scale and stillness\", \"feel suddenly tangible\", \"act as a kind of anchor\".",
+      "Khép bài bằng phép đối chiếu giữa nơi cổ kính đó với nhịp sống hiện đại xung quanh bạn (tòa nhà kính mọc lên nhanh chóng, sự cần thiết của tính tiếp nối) — giúp tự nhiên nối thẳng sang mạch câu hỏi bảo tồn di sản ở Part 3."
+    ],
+    "cauChot": [
+      "Would you recommend this place to a friend visiting Vietnam for the first time?",
+      "Do you think it will still look the same in twenty years?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Preserving urban heritage",
+      "cau": [
+        "What are the main challenges cities face when trying to preserve historic districts alongside modern development?",
+        "Why do people often feel a strong emotional attachment to old buildings even if they have never lived in them?",
+        "To what extent should governments spend public money restoring historic sites when there are pressing needs like healthcare and housing?"
+      ]
+    },
+    {
+      "chuDe": "Tourism and the future of old towns",
+      "cau": [
+        "What would happen if historic neighbourhoods were turned purely into tourist attractions with no local residents left?",
+        "Do you think digital archives and virtual tours will reduce the need to physically preserve old buildings in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a historic building or old neighbourhood that you visited and found memorable.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about the Imperial Citadel — I mean, the royal complex in central Vietnam. It is locate in Hue, right beside the Perfume River, and it used to be the capital during the Nguyen dynasty more than a hundred years ago.\n\nI went there last November with two university friends right after we finished our final software project. We had been staring at laptops for weeks, so we wanted a short trip somewhere quieter than Ho Chi Minh City. To be honest, I wasn't expecting much at first because I'm not usually into history museums.\n\nWhen we walked through the front door — sorry, the main gate — I was surprised by how huge the whole place was. There are thick brick walls covered in dark green moss, wide stone courtyards, and many wooden building with curved tiled roofs and red pillars. And then we walked further inside to the quieter back gardens, where some older walls were still partly damaged from the war. It was drizzling lightly that morning, so there weren't many tourists around, and then we could hear birds and rain hitting the lotus ponds. That really helped keep the old atmosphere.\n\nThis visit took a really strong impression on me for two reasons. First, seeing the faded carvings and bullet marks up close felt completely different from reading dry dates in a textbook. Second, it make me realise how fast modern Vietnamese cities are changing, and how lucky we are to still have places where time seems to slow down. I'd definitely go back there again.",
+      "phanTich": [
+        "**FC**: Bài kể đủ 4 ý theo mạch hợp lý, có bối cảnh rõ và duy trì được tốc độ nói ổn định. Tuy vậy vẫn lặp từ nối \"And then\" (2 lần) và trạng từ \"really\" (2 lần), có 2 nhịp tự sửa vì tìm từ chính xác (\"— I mean, the royal complex…\", \"through the front door — sorry, the main gate —\"), và đoạn cuối liệt kê hơi cứng kiểu văn viết (\"for two reasons. First,… Second,…\").",
+        "**LR**: Dùng được nhiều từ miêu tả kiến trúc và không gian khá tốt (\"dark green moss\", \"curved tiled roofs\", \"drizzling lightly\", \"faded carvings\", \"dry dates in a textbook\"). Tuy nhiên có 2 lỗi collocation khiến bài dừng ở band 7: \"keep the old atmosphere\" (nên dùng \"preserve its historic atmosphere\" hoặc \"retain its old-world charm\") và \"took a really strong impression on me\" (sai động từ — phải là \"made a strong impression on me\" hoặc \"left a lasting impression on me\").",
+        "**GRA**: Có sử dụng quá khứ hoàn thành tiếp diễn (\"had been staring\"), mệnh đề quan hệ với \"where\" và câu so sánh. Nhưng còn 3 lỗi ngữ pháp nhỏ quen thuộc ở thí sinh Việt: thiếu dạng phân từ bị động ở \"It is locate in Hue\" (phải là \"It is located in Hue\"), thiếu số nhiều ở \"many wooden building\" (\"many wooden buildings\"), và sai thì quá khứ ở \"it make me realise\" (\"it made me realise\").",
+        "**P**: Chú ý trọng âm từ: \"imperial\" /ɪmˈpɪəriəl/ âm hai, \"citadel\" /ˈsɪtədəl/ âm đầu, \"dynasty\" /ˈdɪnəsti/ âm đầu (Anh–Anh đọc /ɪ/, khác Anh–Mỹ /ˈdaɪnəsti/), \"atmosphere\" /ˈætməsfɪə/ âm đầu. Phát âm rõ đuôi -ed và số nhiều ở \"located\" /ɪd/, \"covered\" /d/, \"damaged\" /dʒd/, \"carvings\" /z/, \"buildings\" /z/; nối âm nhẹ \"walked‿through\", \"up‿close\"."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a historic building or old neighbourhood that you visited and found memorable.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about the Imperial Citadel in Hue, the former royal capital in central Vietnam, which sits just across the Perfume River from the newer part of the city. Built in the early nineteenth century, it's a vast walled complex of courtyards, pavilions, and gardens that once housed the Nguyen emperors.\n\nI visited last November with two classmates from my computer science course, right after we'd submitted our graduation project. Having spent months glued to our screens in Ho Chi Minh City, we were desperate for somewhere slower. I'll admit I went mostly for the food, since historic sites can sometimes feel a bit staged.\n\nWhat caught me off guard, though, was the sheer scale and stillness of the place. Once you pass through the imposing main gate, the traffic noise drops away almost completely. Everywhere you look, there are weathered brick walls streaked with dark moss, sweeping tiled roofs, and rows of lacquered red pillars. What struck me most wasn't the grand restored halls, but the quieter outer sections where half-ruined arches still sit beside overgrown lotus ponds. Because we arrived early on a drizzly weekday morning, we practically had those corridors to ourselves.\n\nThat morning left a lasting impression on me precisely because it didn't feel like a museum behind glass. Seeing the faded timber alongside scars from past wars made textbook history feel suddenly tangible. Living in a rapidly expanding city where glass towers go up overnight, I came away feeling that places like the Citadel act as a kind of anchor — a reminder of continuity that no newly built district can replicate.",
+      "phanTich": [
+        "**FC**: Dòng kể tự nhiên, giàu hình ảnh và chuyển mạch tinh tế qua cảm nhận thay vì liệt kê \"First / Second\": giới thiệu địa điểm gọn → tâm thế trước khi đi (kể thật là đi vì đồ ăn) → bước ngoặt cảm xúc (\"What caught me off guard, though…\") → tương phản giữa các đại sảnh/chính điện được trùng tu và khu ngoại vi hoang sơ → chiêm nghiệm khái quát về đô thị hiện đại.",
+        "**LR**: Từ vựng miêu tả kiến trúc và cảm giác cực kỳ chính xác, gợi hình mà không lên gân: \"a vast walled complex\", \"feel a bit staged\" (cảm giác dàn dựng), \"sheer scale and stillness\", \"imposing main gate\", \"weathered brick walls streaked with dark moss\", \"sweeping tiled roofs\", \"lacquered red pillars\", \"overgrown lotus ponds\", \"feel suddenly tangible\", \"act as a kind of anchor\", \"replicate\". Thành ngữ \"caught me off guard\" dùng một lần, hợp ngữ cảnh bất ngờ.",
+        "**GRA**: Chuỗi cấu trúc phức linh hoạt và sạch lỗi: phân từ quá khứ và phân từ hoàn thành mở đầu câu (\"Built in the early nineteenth century…\", \"Having spent months glued to our screens…\"), hai câu chẻ nối nhịp (\"What caught me off guard…\", \"What struck me most wasn't…, but…\"), mệnh đề quan hệ xác định và không xác định, danh động từ chủ ngữ (\"Seeing the faded timber…\"), và cụm đồng vị khép câu sau dấu gạch ngang.",
+        "**P**: Trọng âm chuẩn Anh–Anh: \"pavilion\" /pəˈvɪljən/ âm hai, \"emperors\" /ˈempərəz/ âm đầu, \"imposing\" /ɪmˈpəʊzɪŋ/ âm hai, \"corridors\" /ˈkɒrɪdɔːz/ âm đầu, \"tangible\" /ˈtændʒəbl/ âm đầu, \"continuity\" /ˌkɒntɪˈnjuːəti/ âm ba, \"replicate\" /ˈreplɪkeɪt/ âm đầu. Nhấn tương phản ở \"wasn't the GRAND reSTORED halls, / but the QUIeter OUter sections\"; nối âm mượt \"caught me‿off guard\", \"drops‿away\", \"act‿as‿an‿anchor\"."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer living in a modern apartment area or an older part of a city?",
+      "band": "Band 8.0",
+      "s": "For day-to-day living, I'd probably lean towards a modern apartment block, mostly for practical reasons like reliable parking, decent soundproofing, and lift access. That said, I do love spending my weekends in older districts. They have a kind of street life — tiny coffee shops, tree-lined alleys, neighbours chatting outside — that high-rise complexes almost never manage to recreate. So ideally, I'd live in a new building within a short ride of an old quarter.",
+      "phanTich": [
+        "**FC**: Chọn lập trường rõ ngay câu đầu (\"lean towards a modern apartment block\") với lý do thực tế, rồi nhượng bộ ngắn về sức hút của khu phố cũ và chốt bằng phương án dung hoà thông minh. Độ dài vừa vặn cho Part 1 (~75 từ).",
+        "**LR**: Cụm từ rất đời và đúng ngữ cảnh đô thị: \"lean towards\", \"decent soundproofing\", \"street life\", \"tree-lined alleys\", \"high-rise complexes\", \"within a short ride of\". Không lặp lại từ \"modern apartment area\" của câu hỏi mà đổi sang \"apartment block\", \"high-rise complexes\".",
+        "**GRA**: Hedging tự nhiên (\"I'd probably\", \"mostly for…\", \"ideally\"); trợ động từ nhấn mạnh \"I do love…\"; cấu trúc chêm liệt kê giữa hai dấu gạch ngang nối với mệnh đề quan hệ \"that high-rise complexes almost never manage to recreate\".",
+        "**P**: Nhấn mạnh trợ động từ \"I DO love\" để tạo sắc thái tương phản với ý trước; trọng âm \"reliable\" /rɪˈlaɪəbl/ âm hai, \"complexes\" /ˈkɒmpleksɪz/ âm đầu (danh từ), \"recreate\" /ˌriːkriˈeɪt/ âm ba; nối âm \"day-to-day\", \"within‿a short ride‿of‿an‿old quarter\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should governments spend public money restoring historic sites when there are pressing needs like healthcare and housing?",
+      "band": "Band 8.0",
+      "s": "It clearly shouldn't come ahead of hospitals or affordable housing, yet treating heritage preservation as an optional luxury is a bit short-sighted in my view. For one thing, well-maintained historic sites often pay for themselves over time by sustaining local tourism, hospitality jobs, and small craft businesses. Beyond the economics, once an irreplaceable building is demolished or left to crumble, no future budget can bring it back — whereas funding for other public services can be adjusted from year to year. That doesn't mean the state has to foot the entire bill on its own, though. Governments can keep public spending modest by partnering with private donors, charging fair entry fees to international visitors, and focusing grants on sites that genuinely carry national significance.",
+      "phanTich": [
+        "**FC**: Mở đầu bằng câu cân bằng trực tiếp câu hỏi mức độ (khẳng định y tế và nhà ở vẫn ưu tiên hơn, nhưng bác bỏ quan điểm coi bảo tồn là xa xỉ). Phát triển hai tầng lập luận (kinh tế tự nuôi mình qua du lịch + tính bất khả hồi của di sản khi bị phá bỏ), rồi đưa giải pháp thực tế về chia sẻ nguồn vốn (xã hội hoá, thu phí hợp lý, chọn lọc công trình trọng điểm).",
+        "**LR**: Diễn đạt sắc bén, vừa học thuật vừa tự nhiên: \"affordable housing\", \"an optional luxury\", \"short-sighted\", \"pay for themselves\", \"irreplaceable\", \"left to crumble\", \"foot the entire bill\" (gánh toàn bộ chi phí — một thành ngữ văn nói vừa vặn), \"carry national significance\".",
+        "**GRA**: Danh động từ chủ ngữ (\"treating heritage preservation as…\"), mệnh đề thời gian kết hợp bị động (\"once an irreplaceable building is demolished or left to crumble\"), đối chiếu bằng \"whereas\", và cấu trúc song song ba hành động sau \"by\" (\"partnering…, charging…, and focusing…\").",
+        "**P**: Trọng âm: \"preservation\" /ˌprezəˈveɪʃn/ âm ba, \"optional\" /ˈɒpʃənl/ âm đầu, \"hospitality\" /ˌhɒspɪˈtæləti/ âm ba, \"irreplaceable\" /ˌɪrɪˈpleɪsəbl/ âm ba, \"demolished\" /dɪˈmɒlɪʃt/ âm hai (đuôi -ed là /t/), \"significance\" /sɪɡˈnɪfɪkəns/ âm hai. Ngắt rõ trước dấu gạch ngang và nhấn tương phản \"NO future budget can bring it BACK\"."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "What would happen if historic neighbourhoods were turned purely into tourist attractions with no local residents left?",
+      "band": "Band 8.0",
+      "s": "Ironically, I think they'd lose the very quality that attracted visitors in the first place. When long-term residents get priced out by rising rents and every old shophouse becomes a souvenir stall or a boutique café, the district stops being a living neighbourhood and starts feeling like an open-air theme park. You'd still have the historic facades, of course, but the everyday details — families eating dinner by the doorway, small tailors, morning street markets — would vanish overnight. Over time, that usually backfires economically as well, because more discerning travellers tend to move on once a place feels overly commercialised. In the long run, keeping ordinary residents able to afford living there is probably the only way to keep the heritage genuine.",
+      "phanTich": [
+        "**FC**: Câu hỏi giả định \"What would happen if…?\" ⇒ mở bằng một nghịch lý sắc sảo (\"Ironically, they'd lose the very quality that attracted visitors…\"), phân tích cơ chế hai bước (cư dân bị đẩy ra vì giá thuê → phố cổ thành công viên chủ đề mất hồn → phản tác dụng ngược lại chính kinh tế du lịch), rồi khép bằng điều kiện cốt lõi để giữ sự chân thật.",
+        "**LR**: Từ vựng đô thị học và du lịch rất đắt: \"get priced out\", \"a living neighbourhood\", \"an open-air theme park\", \"historic facades\", \"backfires economically\", \"discerning travellers\" (du khách tinh ý/kỹ tính), \"overly commercialised\", \"keep the heritage genuine\".",
+        "**GRA**: Điều kiện loại 2 xuyên suốt tự nhiên (\"they'd lose…\", \"You'd still have…\", \"would vanish\"), cấu trúc nhấn \"the very quality that…\", bị động văn nói với \"get\" (\"get priced out\"), đối chiếu \"stops being… and starts feeling like…\", và danh động từ chủ ngữ dài ở câu kết (\"keeping ordinary residents able to afford living there\").",
+        "**P**: Trọng âm: \"ironically\" /aɪˈrɒnɪkli/ âm hai, \"souvenir\" /ˌsuːvəˈnɪə/ âm ba, \"boutique\" /buːˈtiːk/ âm hai, \"facades\" /fəˈsɑːdz/ âm hai (c đọc là /s/), \"discerning\" /dɪˈsɜːnɪŋ/ âm hai, \"commercialised\" /kəˈmɜːʃəlaɪzd/ âm hai. Nhấn đối lập \"a LIVing neighbourhood\" với \"an open-air THEME park\"."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ ý và khá tự nhiên nhưng lặp từ nối \"And then\" (2 lần), \"really\" (2 lần), ngập ngừng tự sửa 2 chỗ (\"— I mean, the royal complex…\", \"through the front door — sorry, the main gate —\") và liệt kê lý do hơi máy móc (\"for two reasons. First,… Second,…\").",
+      "band8": "Bài 8 dẫn dắt bằng chuyển biến tâm lý (\"I went mostly for the food… What caught me off guard, though…\"), nối các ý bằng đối lập không gian thay vì đánh số, và khép bài bằng một hình ảnh đúc kết (\"act as a kind of anchor — a reminder of continuity\")."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 có vài cụm tả cảnh ổn nhưng mắc 2 lỗi collocation rõ: \"keep the old atmosphere\" và \"took a really strong impression on me\" (ghép nhầm động từ với \"impression\"), đồng thời dùng nhiều từ chung chung như \"huge\", \"quieter\", \"different\".",
+      "band8": "Bài 8 chọn từ gợi hình chính xác cao (\"weathered brick walls streaked with dark moss\", \"sweeping tiled roofs\", \"lacquered red pillars\", \"feel a bit staged\", \"feel suddenly tangible\", \"replicate\") và dùng một thành ngữ gọn, đúng chỗ (\"caught me off guard\")."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 mắc 3 lỗi ngữ pháp cơ bản dù cấu trúc câu chưa quá phức tạp: thiếu đuôi bị động (\"It is locate in Hue\"), quên số nhiều (\"many wooden building\") và quên chia quá khứ đơn (\"it make me realise\").",
+      "band8": "Bài 8 sạch lỗi và dùng đa dạng cấu trúc phức một cách tự nhiên: phân từ mở đầu câu (\"Built in the early nineteenth century…\", \"Having spent months glued to our screens…\"), câu chẻ kép (\"What caught me off guard…\", \"What struck me most wasn't…, but…\") và cụm đồng vị cuối bài."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 dễ để lộ lỗi mất âm cuối (-ed, -s, /d/) đúng ở các chỗ sai ngữ pháp (\"located\", \"buildings\", \"made\") và nhịp nói bị đứt nhẹ ở hai đoạn tự sửa (\"I mean…\", \"sorry…\").",
+      "band8": "Bài 8 có cấu trúc tương phản rõ (\"wasn't the GRAND reSTORED halls, but the QUIeter OUter sections\") giúp kiểm soát trọng âm câu và ngắt cụm ý tự nhiên; từ khó như \"pavilion\", \"tangible\", \"continuity\" phân bổ đều chứ không dồn gây vấp."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "weathered brick walls",
+      "vi": "những bức tường gạch nhuốm màu thời gian / phong hoá",
+      "viDu": "The weathered brick walls of the old temple gave the alley a quiet charm you rarely see in newer districts."
+    },
+    {
+      "en": "catch someone off guard",
+      "vi": "khiến ai đó bất ngờ (không ngờ tới)",
+      "viDu": "The sheer stillness inside the courtyard caught me off guard, considering how busy the road outside was."
+    },
+    {
+      "en": "leave a lasting impression on someone",
+      "vi": "để lại ấn tượng sâu đậm lâu dài với ai đó",
+      "viDu": "Walking through the old quarter at dawn left a lasting impression on me because it felt genuinely lived-in."
+    },
+    {
+      "en": "feel staged",
+      "vi": "có cảm giác bị dàn dựng, giả tạo cho khách du lịch",
+      "viDu": "Some restored heritage streets feel staged once every local shop is replaced by identical souvenir stalls."
+    },
+    {
+      "en": "get priced out",
+      "vi": "bị đẩy ra ngoài vì giá thuê/giá nhà tăng quá khả năng chi trả",
+      "viDu": "Long-standing families often get priced out of historic centres as commercial rents climb."
+    },
+    {
+      "en": "a living neighbourhood",
+      "vi": "một khu phố có đời sống cư dân thật sự (không chỉ để trưng bày)",
+      "viDu": "Preservation works best when an old town remains a living neighbourhood rather than turning into an empty museum."
+    },
+    {
+      "en": "historic facades",
+      "vi": "mặt tiền kiến trúc cổ",
+      "viDu": "The city requires developers to preserve the historic facades even when they renovate the interiors."
+    },
+    {
+      "en": "foot the bill",
+      "vi": "đứng ra trả chi phí (thường là khoản lớn)",
+      "viDu": "Taxpayers shouldn't have to foot the entire bill for restoring heritage buildings when private sponsorships are available."
+    },
+    {
+      "en": "left to crumble",
+      "vi": "bị bỏ mặc xuống cấp, đổ nát theo thời gian",
+      "viDu": "Without steady maintenance, timber structures in humid climates are quickly left to crumble."
+    },
+    {
+      "en": "act as an anchor",
+      "vi": "đóng vai trò điểm neo tinh thần / giữ gốc rễ bản sắc",
+      "viDu": "In cities that change every few years, familiar historic landmarks act as an anchor for local identity."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "The citadel is locate in Hue.",
+      "dung": "The citadel is located in Hue.",
+      "viSao": "Cụm \"nằm ở đâu\" trong tiếng Anh luôn ở dạng bị động/tính từ \"be located in\" — người Việt hay quên bật âm /ɪd/ của \"located\" khiến giám khảo nghe như sai ngữ pháp."
+    },
+    {
+      "sai": "This old building took a strong impression on me.",
+      "dung": "This old building made / left a strong impression on me.",
+      "viSao": "Không dùng \"take\" với \"impression on someone\"; hãy dùng \"make a strong impression on\" hoặc \"leave a lasting impression on\"."
+    },
+    {
+      "sai": "There are many old wooden building in the area.",
+      "dung": "There are many old wooden buildings in the area.",
+      "viSao": "Sau \"many\" danh từ bắt buộc ở dạng số nhiều; bỏ âm cuối /z/ ở \"buildings\", \"courtyards\", \"pillars\" là lỗi rất hay kéo tụt cả GRA lẫn Pronunciation."
+    },
+    {
+      "sai": "I like the ancient atmosphere of the city (dùng \"ancient\" cho nhà xây cách đây 80–100 năm).",
+      "dung": "I like the historic atmosphere of the city.",
+      "viSao": "\"Ancient\" chỉ thời cổ đại (hàng nghìn năm như La Mã, Ai Cập), còn công trình 100–200 năm nên dùng \"historic\" hoặc \"heritage\"."
+    },
+    {
+      "sai": "Đọc \"facade\" là /fəˈkeɪd/ hoặc \"historic\" nhấn âm đầu /ˈhɪstərɪk/.",
+      "dung": "\"facade\" đọc /fəˈsɑːd/ (âm /s/ và /ɑː/); \"historic\" đọc /hɪˈstɒrɪk/ (nhấn âm hai).",
+      "viSao": "Người học hay nhầm trọng âm \"history\" /ˈhɪstri/ (âm đầu) với tính từ \"historic\" /hɪˈstɒrɪk/ (âm hai), và đọc \"facade\" theo cách phát âm chữ \"c\" cứng."
+    }
+  ]
+}

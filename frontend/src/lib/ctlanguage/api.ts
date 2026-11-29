@@ -144,3 +144,39 @@ export function loiMang(e: unknown): string {
   if (r?.status === 429) return r.data?.message ?? 'Thao tác hơi nhanh, chờ một chút nhé.';
   return r?.data?.message ?? 'Chưa tải được — kiểm tra mạng rồi thử lại.';
 }
+
+// ─── ⭐ Cầu Hán Việt (công khai — `src/routes/ctlanguage.hanViet.routes.ts`, 29/11/2026) ─────────────────────────────
+// Khuôn = `src/services/ctlanguage/hanVietThuan.ts` (NhomChuHV · TuGhepHV). Hợp đồng iOS: docs/ctl-parity.md › Cầu Hán Việt.
+
+export type DoiChieuHV = 'ban-gia' | 'mot-phan' | 'giong';
+/** Một nhóm chữ: dạng Nhật + giản thể + phồn thể (`k`) cùng một âm Hán Việt. */
+export interface NhomChuHV {
+  k: string; ja?: string[]; zh?: string[]; hv: string[]; hvNguon: 'sua' | 'dekiru' | 'unihan' | 'quoc-tu';
+  nghia?: string; en?: string; py?: string[]; on?: string[]; kun?: string[]; jlpt?: string; hsk?: string; net?: number;
+  quocTu?: boolean; canSoat?: boolean; bg?: { loai: 'ban-gia' | 'mot-phan'; ja: string; zh: string; vi?: string };
+}
+/** Một từ ghép chung JA ↔ ZH. `dc` vắng = CHƯA soát nghĩa (không được hiện là "giống nhau"). */
+export interface TuGhepHV {
+  ja: string; jaDoc?: string; jlpt?: string; zh: string; py?: string; hsk?: string; hv: string;
+  nghiaJa?: string; nghiaZh?: string; dc?: DoiChieuHV; gc?: string; tay?: boolean; hvChuaSoat?: boolean;
+}
+export interface TongQuanHV {
+  phienBan: string; soChu: number; soChuCaHai: number; soTuGhep: number;
+  banGia: TuGhepHV[]; motPhan: TuGhepHV[]; mau: TuGhepHV[]; chuBanGia: NhomChuHV[];
+}
+export interface KetQuaTraHV { tim: string; kieu: 'chu' | 'kana' | 'hv' | 'latin' | 'trong'; chu: NhomChuHV[]; tuGhep: TuGhepHV[]; tongTuGhep: number }
+export interface TheChuHV { chu: NhomChuHV[]; tuGhep: TuGhepHV[]; tongTuGhep: number }
+
+const DEM_HV = new Map<string, Promise<unknown>>();
+const nhoHV = <T,>(k: string, f: () => Promise<T>): Promise<T> => {
+  const co = DEM_HV.get(k) as Promise<T> | undefined;
+  if (co) return co;
+  const p = f().catch((e) => { DEM_HV.delete(k); throw e; });
+  DEM_HV.set(k, p);
+  return p;
+};
+export const apiHanViet = {
+  tongQuan: () => nhoHV('#', () => lay<{ tongQuan: TongQuanHV }>('/ctlanguage/han-viet').then((d) => d.tongQuan)),
+  tra: (tim: string) => nhoHV(`t:${tim}`, () => lay<KetQuaTraHV>('/ctlanguage/han-viet', { tim })),
+  the: (chu: string) => nhoHV(`c:${chu}`, () => lay<TheChuHV>(`/ctlanguage/han-viet/${encodeURIComponent(chu)}`)),
+};

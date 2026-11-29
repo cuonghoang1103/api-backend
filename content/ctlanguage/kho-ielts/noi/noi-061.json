@@ -1,0 +1,219 @@
+{
+  "id": "noi-061",
+  "nhom": "su-kien",
+  "ten": "A wedding or family celebration you remember well",
+  "tenVi": "Một đám cưới hoặc buổi tiệc gia đình đáng nhớ",
+  "moTa": "Part 1: family gatherings and special occasions · Part 2: a wedding or family celebration you attended that you remember well · Part 3: wedding traditions, social expectations and modern family ties",
+  "part1": [
+    {
+      "chuDe": "Family gatherings",
+      "cau": [
+        "How often do you get together with your extended family?",
+        "What do people in your family usually do when you meet up?",
+        "Do you prefer small family dinners or large celebrations?"
+      ]
+    },
+    {
+      "chuDe": "Special occasions",
+      "cau": [
+        "Which family celebration is the most important to you?",
+        "Do you think young people celebrate family occasions differently from older generations?"
+      ]
+    }
+  ],
+  "part2": {
+    "cueCard": "Describe a wedding or family celebration you attended that you remember well.\n\nYou should say:\n• what the occasion was and where it took place\n• who was there\n• what happened during the event\n\nand explain why it was so memorable for you.",
+    "goiY": [
+      "Chọn MỘT dịp cụ thể có chi tiết đáng nhớ (đám cưới ở quê, lễ mừng thọ ông bà, tiệc đầy tháng cháu…) thay vì kể chung chung lễ Tết nào cũng giống nhau. Ghi nhanh 4 từ khoá trong 1 phút chuẩn bị: OCCASION · WHO · HAPPENED · WHY.",
+      "Đừng liệt kê đồ ăn hay lịch trình theo kiểu 'first… then… after that…'. Hãy chọn 1–2 khoảnh khắc sống động nhất làm 'cảnh' của bài — ví dụ cơn mưa rào bất chợt làm cả nhà chui vào rạp hay bài phát biểu vụng về nhưng dễ thương của chú rể.",
+      "Chia thì rõ ràng: quá khứ đơn cho diễn biến buổi tiệc, quá khứ tiếp diễn cho bối cảnh ('lunch was being served', 'rain was drumming'), quá khứ hoàn thành cho thông tin nền ('who'd watched my cousin grow up').",
+      "Ý cuối 'why it was so memorable' nên đối chiếu với trải nghiệm thông thường (ví dụ tiệc cưới nhà hàng ở thành phố ăn nhanh rồi về ↔ đám cưới quê ở lại đến chiều tối) để bài có chiều sâu chứ không chỉ nói 'because it was fun'.",
+      "Dùng vừa phải 1–2 cụm tự nhiên đúng văn nói như 'pitched in', 'brought the house down', 'stick in my mind' và khép bằng một suy nghĩ đọng lại về gia đình khi đã đi làm bận rộn."
+    ],
+    "cauChot": [
+      "Do you usually enjoy going to weddings?",
+      "Would you like to have a similar celebration yourself one day?"
+    ]
+  },
+  "part3": [
+    {
+      "chuDe": "Weddings and family traditions",
+      "cau": [
+        "How have weddings in your country changed over the past few decades?",
+        "Why do many families still spend a huge amount of money on a single celebration?",
+        "To what extent should couples follow their parents' wishes when planning a wedding?"
+      ]
+    },
+    {
+      "chuDe": "Celebrations and modern relationships",
+      "cau": [
+        "What would happen if traditional family gatherings slowly disappeared in big cities?",
+        "Do you think weddings will become much smaller and more informal in the future?"
+      ]
+    }
+  ],
+  "mau": [
+    {
+      "part": 2,
+      "cau": "Describe a wedding or family celebration you attended that you remember well.",
+      "band": "Band 7.0",
+      "s": "I'd like to talk about my older cousin's wedding, which I attended six months ago in Ben Tre, my mother's hometown. Instead of a big hotel like most city weddings, they held it right in the yard behind my grandparents' house.\n\nThere were maybe around a hundred people there, mostly relatives from both sides, and then quite a few neighbours who have known my cousin since she was a little girl. A few of her university friend also came down from Ho Chi Minh City, so the garden felt really lively early on.\n\nActually, the day started very early with the traditional ceremony for the ancestors, and then all my aunts were busy in the back kitchen cooking huge pots of braised pork and hotpot. Everything was going smoothly, and then right before lunch it suddenly poured heavily. I mean, the rain was so loud on the plastic tent that nobody could hear the music, so everyone had to squeeze together on small plastic chairs. My uncle even ran around with a towel trying to protect the karaoke speaker — sorry, the speakers — from getting wet. Later on, the groom, who is from Hanoi, did a short speech and tried to use a few southern words, which made everyone laugh and clap a lot.\n\nHonestly, I still remember it so clearly because it felt really warm and personal. Usually at city weddings, people just eat quickly and leave after an hour, so you barely talk to anyone. At my cousin's wedding, everyone helped to set up tables and stayed until the evening. It made me realise how important it is to make a time for family, now that I work full time and barely see my relatives.",
+      "phanTich": [
+        "**FC**: Nói đủ 4 ý theo đúng thứ tự thẻ, mạch kể rõ ràng và duy trì được độ dài tự nhiên. Tuy nhiên còn lặp từ nối 'and then' (3 lần), dùng 'Actually' đầu đoạn 3 hơi thói quen, và có một chỗ tự sửa nhẹ ('the karaoke speaker — sorry, the speakers —') cùng chỗ tìm cách diễn đạt ('I mean, the rain was so loud…') — đúng đặc trưng band 7.",
+        "**LR**: Vốn từ đủ rộng để kể chi tiết ('braised pork and hotpot', 'squeeze together', 'warm and personal', 'barely talk to anyone'), nhưng còn lặp từ phổ thông ('really' 2 lần, 'a lot', 'plastic' 2 lần trong cùng một câu) và dính lỗi kết hợp từ 'did a short speech' (đúng collocation là 'gave / made a short speech').",
+        "**GRA**: Có mệnh đề quan hệ không xác định ('which I attended…', 'which made everyone laugh…'), quá khứ tiếp diễn kết hợp quá khứ đơn ('Everything was going smoothly…'). Nhưng còn 2 lỗi nhỏ điển hình: thiếu số nhiều 'A few of her university friend' (đúng: 'friends') và thừa mạo từ 'make a time' (đúng: 'make time').",
+        "**P**: Chú ý phát âm rõ âm cuối /s/ và /z/ ở danh từ số nhiều ('relatives' /ˈrelətɪvz/, 'neighbours' /ˈneɪbəz/, 'speakers' /ˈspiːkəz/) để tránh nghe như thiếu số nhiều. Trọng âm: 'ceremony' /ˈserəməni/ nhấn âm đầu (không nhấn âm hai), 'ancestors' /ˈænsestəz/ âm đầu, 'traditional' /trəˈdɪʃənl/ âm hai; nối âm tự nhiên 'set‿up', 'ran‿around'.",
+        "**Muốn lên band 8.0**: Thay các mốc 'and then' bằng chuyển cảnh theo thời gian ('Just as lunch was being served…', 'Once the storm eased…'), nâng động từ miêu tả cảm quan ('drumming on the tarpaulin', 'huddle together') và dứt lỗi mạo từ / số nhiều."
+      ]
+    },
+    {
+      "part": 2,
+      "cau": "Describe a wedding or family celebration you attended that you remember well.",
+      "band": "Band 8.0",
+      "s": "I'd like to talk about my older cousin's wedding, which took place last autumn in Ben Tre, my mother's hometown in the Mekong Delta. Rather than booking a hotel ballroom, her parents decided to hold the whole thing in the garden behind my grandparents' house, which immediately gave it a very different feel.\n\nThere must have been roughly a hundred guests — extended family from both sides, neighbours who'd watched my cousin grow up, and a handful of her university friends who'd made the trip down from Ho Chi Minh City. Because so many people already knew one another, the yard was buzzing well before seven in the morning.\n\nThe morning began with the ancestor-honouring ceremony indoors, while several of my aunts were already out back tending enormous pots of braised pork and broth. Just as lunch was being served, though, a sudden tropical downpour hit. Within minutes, the rain was drumming so hard on the tarpaulin canopy that we had to huddle closer together on plastic stools just to hear each other speak, while one of my uncles darted around trying to shield the karaoke speakers with a spare sheet. Later on, once the storm eased, the groom — who grew up in Hanoi — stood up and worked a few southern expressions into his thank-you speech, which brought the house down.\n\nWhat made the day stick in my mind was how unhurried and genuine it felt. City weddings can sometimes feel like a production line: you shake hands, eat a quick meal and head home ninety minutes later. There, everyone pitched in and lingered until dusk. Coming home to my desk job the next morning, I couldn't help thinking how rarely we slow down enough to enjoy that kind of closeness.",
+      "phanTich": [
+        "**FC**: Kể mạch lạc, có nhịp điệu và chiều sâu cảm xúc từ đầu đến cuối mà không hề dùng 'firstly / and then'. Chuyển ý bằng mốc cảnh tự nhiên ('The morning began with…', 'Just as lunch was being served, though…', 'Later on, once the storm eased…', 'What made the day stick in my mind was…'). Câu cuối nối ngược về nhịp sống văn phòng hiện tại để khép bài rất gọn.",
+        "**LR**: Dùng từ chính xác, giàu hình ảnh đời thường mà không phô trương: 'tending enormous pots', 'a sudden tropical downpour', 'drumming so hard on the tarpaulin canopy', 'huddle closer together', 'shield the karaoke speakers', 'worked a few southern expressions into', 'unhurried and genuine', 'like a production line', 'pitched in and lingered until dusk'. Dùng đúng MỘT thành ngữ 'brought the house down' rất hợp ngữ cảnh.",
+        "**GRA**: Cấu trúc đa dạng và hầu như không lỗi: cấu trúc tương phản 'Rather than booking…', dự đoán quá khứ 'There must have been…', quá khứ hoàn thành đặt nền ('who'd watched', 'who'd made'), bị động quá khứ tiếp diễn ('was being served'), câu chẻ nhấn mạnh ('What made the day stick in my mind was how…'), mệnh đề phân từ mở câu ('Coming home to my desk job…'), 'couldn't help thinking'.",
+        "**P**: Nhấn tương phản rõ cặp 'CITY weddings' và 'THERE, everyone pitched in'; tạo nhịp kể hấp dẫn bằng cách ngắt nhẹ sau 'Within minutes,' và chậm lại ở 'brought the house down'. Trọng âm chuẩn Anh–Anh: 'autumn' /ˈɔːtəm/ (n câm), 'tarpaulin' /tɑːˈpɔːlɪn/ âm hai, 'canopy' /ˈkænəpi/ âm đầu, 'genuine' /ˈdʒenjuɪn/ âm đầu; bật đuôi -ed: 'watched' /t/, 'eased' /d/, 'darted' /ɪd/."
+      ]
+    },
+    {
+      "part": 1,
+      "cau": "Do you prefer small family dinners or large celebrations?",
+      "band": "Band 8.0",
+      "s": "Definitely small family dinners, to be honest. With a big celebration, half the evening disappears into greeting distant relatives you haven't seen in years, and you barely get beyond polite small talk. At a smaller meal, though, everyone can actually sit around one table, share the same dishes and have a proper conversation without shouting over background music. It just feels far less staged and much more relaxing.",
+      "phanTich": [
+        "**FC**: Trả lời trực diện ngay câu đầu ('Definitely small family dinners'), rồi đối chiếu ngắn gọn hai tình huống (tiệc lớn ↔ bữa cơm nhỏ) bằng ví dụ cụ thể trước khi chốt cảm nhận. Độ dài vừa đẹp (~30 giây), trôi chảy và không lan man.",
+        "**LR**: Cụm tự nhiên, giàu sắc thái nói: 'half the evening disappears into…', 'distant relatives', 'barely get beyond polite small talk', 'have a proper conversation', 'shouting over background music', 'far less staged'.",
+        "**GRA**: Mệnh đề quan hệ rút gọn ('distant relatives you haven't seen in years'), chuỗi động từ song song sau 'can' ('sit… share… and have…'), giới từ + V-ing ('without shouting over…'), so sánh kép gọn ('far less staged and much more relaxing').",
+        "**P**: Nhấn đối lập 'BIG celebration' ↔ 'SMALLer meal', 'polite SMALL talk' ↔ 'PROper conversation'. Trọng âm 'definitely' /ˈdefɪnətli/ (3–4 âm tiết, nhấn âm đầu), 'relatives' /ˈrelətɪvz/, 'relaxing' /rɪˈlæksɪŋ/; nối âm 'sit‿around', 'shouting‿over'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "Why do many families still spend a huge amount of money on a single celebration?",
+      "band": "Band 8.0",
+      "s": "I think a big part of it comes down to social expectations rather than what the couple actually wants. In many communities, especially in Vietnam, a wedding isn't just about two individuals — it's a public statement of how well a family is doing and how much they respect their guests. So if parents cut corners on the venue or the food, they worry people will quietly judge them or assume they're being stingy. There's also a practical habit of reciprocation: having attended dozens of lavish banquets over the years, families feel obliged to host something on a similar scale. Even young couples who'd personally prefer a quiet ceremony often go along with it simply to keep the peace at home.",
+      "phanTich": [
+        "**FC**: Giải thích nguyên nhân ở HAI tầng rõ rệt (áp lực thể diện xã hội → thói quen đáp lễ thực tế), mỗi ý có cơ chế nhân quả chặt chẽ, kết bằng câu nhượng bộ mở rộng về góc nhìn của các cặp đôi trẻ. Liên kết tự nhiên bằng 'So if…', 'There's also…', 'Even young couples…'.",
+        "**LR**: Từ vựng chính xác, đúng sắc thái xã hội: 'comes down to social expectations', 'a public statement', 'cut corners on', 'being stingy', 'reciprocation', 'lavish banquets', 'feel obliged to', 'on a similar scale', 'go along with it', 'keep the peace at home'.",
+        "**GRA**: Mệnh đề danh ngữ kép ('of how well a family is doing and how much they respect…'), câu điều kiện chỉ thói quen/quy luật chung kết hợp tường thuật ('if parents cut corners… they worry people will…'), mệnh đề phân từ hoàn thành ('having attended dozens of lavish banquets…'), mệnh đề quan hệ với điều kiện giả định ('who'd personally prefer…').",
+        "**P**: Trọng âm: 'expectations' /ˌekspekˈteɪʃnz/ âm ba, 'individuals' /ˌɪndɪˈvɪdʒuəlz/ âm ba, 'reciprocation' /rɪˌsɪprəˈkeɪʃn/ âm tư, 'banquets' /ˈbæŋkwɪts/ âm đầu, 'obliged' /əˈblaɪdʒd/ âm hai. Ngắt nhịp quanh dấu gạch ngang và nhấn tương phản 'TWO individuals' ↔ 'a PUBlic statement'."
+      ]
+    },
+    {
+      "part": 3,
+      "cau": "To what extent should couples follow their parents' wishes when planning a wedding?",
+      "band": "Band 8.0",
+      "s": "It's a tricky balance, really, and I'd say it depends partly on who's paying for the event. If parents are covering most of the bill and inviting half the guest list, it's only fair that they have a real say in things like the venue or traditional rituals, since those details often matter deeply to older relatives. That said, I don't think couples should feel pressured into turning their own wedding into a performance that leaves them exhausted or in debt. What tends to work best is dividing the day up — keeping the morning ceremony traditional to honour the family, while letting the couple design the evening reception in a way that actually reflects who they are.",
+      "phanTich": [
+        "**FC**: Với câu hỏi mức độ 'To what extent…?', bài nêu lập trường cân bằng có điều kiện ngay từ câu đầu ('depends partly on who's paying'), tách rõ khi nào nên nghe theo và giới hạn ở đâu ('That said…'), rồi khép bằng một giải pháp dung hoà cụ thể rất thuyết phục.",
+        "**LR**: 'a tricky balance', 'covering most of the bill', 'have a real say in', 'traditional rituals', 'feel pressured into', 'leaves them exhausted or in debt', 'dividing the day up', 'honour the family', 'evening reception', 'reflects who they are'.",
+        "**GRA**: Câu điều kiện với thì tiếp diễn ('If parents are covering… it's only fair that…'), cụm 'pressured into + V-ing', mệnh đề quan hệ xác định ('a performance that leaves them…'), câu chẻ 'What tends to work best is dividing…', cấu trúc song song hai cụm phân từ ('keeping… while letting…').",
+        "**P**: Trọng âm: 'rituals' /ˈrɪtʃuəlz/ âm đầu, 'exhausted' /ɪɡˈzɔːstɪd/ (h câm, âm hai), 'debt' /det/ (b câm!), 'honour' /ˈɒnə/ (h câm), 'reception' /rɪˈsepʃn/ âm hai. Hạ giọng nhẹ ở 'That said,' rồi nhấn rõ 'their OWN wedding' và 'WHO they are'."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "FC",
+      "band7": "Bài 7 kể đủ ý nhưng lặp mốc 'and then' 3 lần, mở đoạn bằng 'Actually' hơi máy móc và có chỗ tự sửa ('the karaoke speaker — sorry, the speakers —') khi đang nói.",
+      "band8": "Bài 8 chuyển cảnh liền mạch theo diễn biến thời gian ('The morning began with…', 'Just as lunch was being served, though…', 'Later on, once the storm eased…'), không ngập ngừng tìm từ và khép bằng một suy nghĩ đọng lại."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Bài 7 dùng nhiều từ chung chung lặp lại ('really' 2 lần, 'a lot', 'plastic' lặp trong cùng câu) và mắc lỗi kết hợp từ như 'did a short speech' (đúng là 'gave / made a short speech').",
+      "band8": "Bài 8 chọn động từ và hình ảnh rất trúng đích ('tending enormous pots', 'drumming so hard on the tarpaulin canopy', 'like a production line', 'pitched in and lingered until dusk') cùng một thành ngữ dùng khéo ('brought the house down')."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Bài 7 dùng được mệnh đề quan hệ nhưng còn 2 lỗi ngữ pháp nhỏ: thiếu số nhiều ('university friend') và thừa mạo từ ('make a time').",
+      "band8": "Bài 8 kiểm soát chặt thì quá khứ hoàn thành ('who'd watched', 'who'd made') và phối hợp tự nhiên nhiều cấu trúc phức như bị động tiếp diễn ('was being served'), câu chẻ ('What made the day stick in my mind was…') và mệnh đề phân từ ('Coming home to my desk job…')."
+    },
+    {
+      "tieuChi": "P",
+      "band7": "Bài 7 có các đoạn câu ngắn nối tiếp bằng 'and then / so' khiến nhịp nói dễ đều đều, đồng thời dễ nuốt âm cuối /s/ /z/ ở những từ như 'friends', 'speakers', 'relatives'.",
+      "band8": "Bài 8 tạo điểm nhấn tương phản tự nhiên ('CITY weddings' ↔ 'THERE, everyone pitched in'), ngắt nhịp giàu kịch tính quanh các cụm mở câu ('Within minutes,', 'Later on,') và hạ giọng ấm ở câu đúc kết cuối."
+    }
+  ],
+  "tuNangBand": [
+    {
+      "en": "extended family",
+      "vi": "đại gia đình (ông bà, cô dì chú bác, anh chị em họ)",
+      "viDu": "Tet is pretty much the only time of year when my whole extended family manages to get under one roof."
+    },
+    {
+      "en": "pitch in",
+      "vi": "xắn tay vào phụ giúp cùng mọi người",
+      "viDu": "Instead of hiring catering staff, all the aunts and cousins pitched in to prepare the wedding feast."
+    },
+    {
+      "en": "bring the house down",
+      "vi": "khiến cả khán phòng / bữa tiệc vỗ tay cười ồ thích thú",
+      "viDu": "The groom's attempt to tell a joke in his wife's local dialect completely brought the house down."
+    },
+    {
+      "en": "stick in one's mind",
+      "vi": "in sâu vào tâm trí, nhớ mãi",
+      "viDu": "What really stuck in my mind wasn't the food, but the way everyone stayed up chatting until midnight."
+    },
+    {
+      "en": "cut corners (on something)",
+      "vi": "cắt xén, làm qua loa để tiết kiệm chi phí",
+      "viDu": "Many parents worry that guests will think they are being stingy if they cut corners on the wedding banquet."
+    },
+    {
+      "en": "have a say in something",
+      "vi": "có tiếng nói / quyền góp ý trong việc gì",
+      "viDu": "When parents pay for most of the reception, they naturally expect to have a say in the guest list."
+    },
+    {
+      "en": "keep the peace",
+      "vi": "giữ hoà khí, tránh tranh cãi",
+      "viDu": "A lot of young couples agree to a larger ceremony than they want simply to keep the peace with older relatives."
+    },
+    {
+      "en": "go along with something",
+      "vi": "đồng ý làm theo (dù chưa hẳn thích)",
+      "viDu": "Although he preferred a quiet dinner, he went along with his family's plan for a traditional banquet."
+    },
+    {
+      "en": "polite small talk",
+      "vi": "chuyện xã giao lịch sự",
+      "viDu": "At huge hotel weddings, you rarely get past polite small talk with the people sitting at your table."
+    },
+    {
+      "en": "feel obliged to do something",
+      "vi": "cảm thấy có nghĩa vụ / buộc phải làm gì",
+      "viDu": "After attending so many colleagues' weddings, people often feel obliged to invite everyone back."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "I joined my cousin's wedding last month.",
+      "dung": "I attended / went to my cousin's wedding last month.",
+      "viSao": "Người Việt hay dịch 'tham dự' thành 'join', nhưng 'join' dùng cho nhóm/câu lạc bộ/hoạt động tham gia làm thành viên; với sự kiện như đám cưới hay lễ kỷ niệm phải dùng 'attend' hoặc 'go to'."
+    },
+    {
+      "sai": "We made a big party at my grandparents' house.",
+      "dung": "We threw / hosted / held a big party at my grandparents' house.",
+      "viSao": "Dịch từng chữ từ 'làm tiệc' sang 'make a party' là sai collocation; tiếng Anh tự nhiên dùng 'throw a party' (thân mật), 'host a reception' hoặc 'hold a celebration'."
+    },
+    {
+      "sai": "It made me realise I should make a time for my family.",
+      "dung": "It made me realise I should make time for my family.",
+      "viSao": "'Time' mang nghĩa thời gian nói chung là danh từ không đếm được nên không đi với 'a' trong cụm cố định 'make time for someone'."
+    },
+    {
+      "sai": "There were many relative and friend at the wedding.",
+      "dung": "There were many relatives and friends at the wedding.",
+      "viSao": "Người Việt thường quên phát âm âm cuối /s/ /z/ của danh từ số nhiều sau 'many', 'a few', 'a lot of', khiến giám khảo nghe thành lỗi ngữ pháp lẫn phát âm."
+    },
+    {
+      "sai": "Đọc 'ceremony' thành /seˈreməni/ (nhấn âm 2) hoặc 'debt' thành /debt/ (đọc chữ b).",
+      "dung": "'ceremony' /ˈserəməni/ (nhấn âm 1); 'debt' /det/ (âm b câm hoàn toàn).",
+      "viSao": "Hai từ rất hay xuất hiện ở chủ đề cưới hỏi và chi tiêu cho tiệc cưới; đọc sai trọng âm hoặc bật âm câm làm giảm độ tự nhiên ở tiêu chí Pronunciation."
+    }
+  ]
+}

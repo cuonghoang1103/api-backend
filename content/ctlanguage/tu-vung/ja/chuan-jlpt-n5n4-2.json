@@ -1,0 +1,1366 @@
+{
+ "ma": "chuan-jlpt-n5n4-2",
+ "nn": "ja",
+ "ten": "Bù N4 · từ chuẩn JLPT còn thiếu · 1",
+ "moTa": "Từ N4 có trong danh sách JLPT mà các chủ đề chưa dạy (場合, 利用, 迎える, 通る, つもり…) — kèm câu ví dụ, cách đọc cả câu và lỗi người Việt hay mắc.",
+ "nhom": "jlpt",
+ "cap": "N4",
+ "tu": [
+  {
+   "chu": "～区",
+   "doc": "～く",
+   "romaji": "ku",
+   "loai": "part",
+   "nghia": "tiếp tố: quận (đơn vị hành chính)",
+   "cap": "N4",
+   "viDu": "私は東京の北区に住んでいます。",
+   "viDuDoc": "わたしはとうきょうのきたくにすんでいます。",
+   "viDuNghia": "Tôi đang sống ở quận Kita, Tokyo.",
+   "cumTu": [
+    "港区",
+    "中央区",
+    "北区"
+   ],
+   "ghiChu": "Gắn sau tên địa danh để chỉ quận thuộc các thành phố lớn ở Nhật như Tokyo hay Osaka. Khác với tiếng Việt, không dùng 区 đứng một mình như một danh từ độc lập."
+  },
+  {
+   "chu": "すっと",
+   "doc": "すっと",
+   "romaji": "sutto",
+   "loai": "adv",
+   "nghia": "nhanh gọn, nhẹ nhàng; nhẹ nhõm hẳn",
+   "cap": "N4",
+   "viDu": "まどを開けると風がすっと入りました。",
+   "viDuDoc": "まどをあけるとかぜがすっとはいりました。",
+   "viDuNghia": "Mở cửa sổ ra là gió ùa nhẹ vào ngay.",
+   "cumTu": [
+    "すっと入る",
+    "すっと立つ",
+    "気持ちがすっとする"
+   ],
+   "ghiChu": "Rất dễ nhìn nhầm với ずっと (suốt, mãi, hơn hẳn). すっと miêu tả chuyển động nhẹ nhàng, trơn tru tức thì hoặc cảm giác nhẹ nhõm trong lòng (気持ちがすっとする)."
+  },
+  {
+   "chu": "ガソリン",
+   "doc": "ガソリン",
+   "romaji": "gasorin",
+   "loai": "n",
+   "nghia": "xăng",
+   "cap": "N4",
+   "viDu": "出かける前にガソリンを入れます。",
+   "viDuDoc": "でかけるまえにガソリンをいれます。",
+   "viDuNghia": "Tôi đổ xăng trước khi đi ra ngoài.",
+   "cumTu": [
+    "ガソリンを入れる",
+    "ガソリンスタンド",
+    "ガソリン代"
+   ],
+   "ghiChu": "Động từ đi kèm cho nghĩa 'đổ xăng' là 入れる (ガソリンを入れる), không dịch theo tiếng Việt thành 注ぐ. Cây xăng gọi là ガソリンスタンド."
+  },
+  {
+   "chu": "沸く",
+   "doc": "わく",
+   "romaji": "waku",
+   "loai": "v",
+   "nghia": "sôi (nước); nóng lên (nước tắm)",
+   "cap": "N4",
+   "viDu": "もうすぐお湯が沸きますよ。",
+   "viDuDoc": "もうすぐおゆがわきますよ。",
+   "viDuNghia": "Nước sắp sôi rồi đấy.",
+   "cumTu": [
+    "お湯が沸く",
+    "お風呂が沸く"
+   ],
+   "ghiChu": "Là tự động từ đi với trợ từ が (お湯が沸く). Khi muốn nói ai đó đun sôi nước, phải dùng tha động từ 沸かす đi với を (お湯を沸かす)."
+  },
+  {
+   "chu": "ステレオ",
+   "doc": "ステレオ",
+   "romaji": "sutereo",
+   "loai": "n",
+   "nghia": "dàn âm thanh nổi (stereo)",
+   "cap": "N4",
+   "viDu": "新しいステレオで音楽を聞きます。",
+   "viDuDoc": "あたらしいステレオでおんがくをききます。",
+   "viDuNghia": "Tôi nghe nhạc bằng dàn âm thanh nổi mới.",
+   "cumTu": [
+    "ステレオで聞く",
+    "ステレオを買う",
+    "ステレオの音"
+   ],
+   "ghiChu": "Ngày nay giới trẻ Nhật thường nói スピーカー (loa) hoặc オーディオ nhiều hơn; ステレオ mang sắc thái hơi cũ nhưng vẫn là từ quen thuộc trong giáo trình N4."
+  },
+  {
+   "chu": "医学",
+   "doc": "いがく",
+   "romaji": "igaku",
+   "loai": "n",
+   "nghia": "y học, ngành y",
+   "cap": "N4",
+   "viDu": "姉は大学で医学を勉強しています。",
+   "viDuDoc": "あねはだいがくでいがくをべんきょうしています。",
+   "viDuNghia": "Chị gái tôi đang học ngành y ở đại học.",
+   "cumTu": [
+    "医学を学ぶ",
+    "医学部",
+    "医学の本"
+   ],
+   "ghiChu": "Chỉ bộ môn khoa học và ngành học về y (khoa y gọi là 医学部). Tránh nhầm với 医者 (bác sĩ) hoặc 医療 (dịch vụ y tế, khám chữa bệnh)."
+  },
+  {
+   "chu": "うかがう",
+   "doc": "うかがう",
+   "romaji": "ukagau",
+   "loai": "v",
+   "nghia": "hỏi, nghe (khiêm nhường); đến thăm (khiêm nhường)",
+   "cap": "N4",
+   "viDu": "明日、会社にうかがいます。",
+   "viDuDoc": "あした、かいしゃにうかがいます。",
+   "viDuNghia": "Ngày mai tôi xin phép ghé qua công ty anh/chị.",
+   "cumTu": [
+    "お宅にうかがう",
+    "お話をうかがう",
+    "ご意見をうかがう"
+   ],
+   "ghiChu": "Là khiêm nhường ngữ của 行く, 聞く và 訪ねる (thường viết bằng hiragana thay vì 伺う). Chỉ dùng cho hành động của bản thân trước cấp trên hay khách hàng, không dùng cho đối phương."
+  },
+  {
+   "chu": "僕",
+   "doc": "ぼく",
+   "romaji": "boku",
+   "loai": "pron",
+   "nghia": "tôi, tớ, mình (nam giới dùng)",
+   "cap": "N4",
+   "viDu": "僕もサッカーが好きです。",
+   "viDuDoc": "ぼくもサッカーがすきです。",
+   "viDuNghia": "Tớ cũng thích bóng đá.",
+   "cumTu": [
+    "僕たち",
+    "僕の家",
+    "僕も行く"
+   ],
+   "ghiChu": "Đại từ xưng hô do nam giới dùng với bạn bè, người thân hoặc trong giao tiếp không quá trang trọng. Khi phỏng vấn hay gặp khách hàng, nam giới vẫn nên dùng 私."
+  },
+  {
+   "chu": "床屋",
+   "doc": "とこや",
+   "romaji": "tokoya",
+   "loai": "n",
+   "nghia": "tiệm cắt tóc (thường cho nam)",
+   "cap": "N4",
+   "viDu": "今日、床屋でかみを切りました。",
+   "viDuDoc": "きょう、とこやでかみをきりました。",
+   "viDuNghia": "Hôm nay tôi đã đi cắt tóc ở tiệm cắt tóc.",
+   "cumTu": [
+    "床屋へ行く",
+    "床屋で切る",
+    "近くの床屋"
+   ],
+   "ghiChu": "Thường chỉ tiệm cắt tóc truyền thống cho nam (có cạo râu), sắc thái đời thường; chữ 床 ở đây không mang nghĩa 'giường'. Salon làm tóc cho cả nam nữ gọi là 美容院."
+  },
+  {
+   "chu": "オートバイ",
+   "doc": "オートバイ",
+   "romaji": "ootobai",
+   "loai": "n",
+   "nghia": "xe máy, xe mô tô",
+   "cap": "N4",
+   "viDu": "毎日オートバイで会社へ通います。",
+   "viDuDoc": "まいにちオートバイでかいしゃへかよいます。",
+   "viDuNghia": "Hằng ngày tôi đi làm ở công ty bằng xe máy.",
+   "cumTu": [
+    "オートバイに乗る",
+    "オートバイで行く",
+    "オートバイの免許"
+   ],
+   "ghiChu": "Trong giao tiếp hằng ngày ở Nhật, người bản xứ thường gọi ngắn gọn là バイク hơn là オートバイ. Tránh nhầm バイク với xe đạp (自転車)."
+  },
+  {
+   "chu": "別",
+   "doc": "べつ",
+   "romaji": "betsu",
+   "loai": "n",
+   "nghia": "khác, riêng biệt",
+   "cap": "N4",
+   "viDu": "別の日にまた会いましょう。",
+   "viDuDoc": "べつのひにまたあいましょう。",
+   "viDuNghia": "Chúng ta hẹn gặp lại vào ngày khác nhé.",
+   "cumTu": [
+    "別の日",
+    "別の方法",
+    "別にする"
+   ],
+   "ghiChu": "Khi bổ nghĩa cho danh từ, dùng trợ từ の (別の人, 別の日) chứ không dùng な. Tránh nhầm với 特別 (đặc biệt) hoặc động từ 別れる (chia tay)."
+  },
+  {
+   "chu": "～ございます",
+   "doc": "～ございます",
+   "romaji": "gozaimasu",
+   "loai": "part",
+   "nghia": "tiếp tố: dạng rất lịch sự của です, ある",
+   "cap": "N4",
+   "viDu": "おつりは百円でございます。",
+   "viDuDoc": "おつりはひゃくえんでございます。",
+   "viDuNghia": "Tiền thối lại của quý khách là 100 yên ạ.",
+   "cumTu": [
+    "～でございます",
+    "ありがとうございます",
+    "おはようございます"
+   ],
+   "ghiChu": "Dạng lịch sự cao (丁寧語) dùng trong tiếp khách, cửa hàng hoặc phát biểu trang trọng (đi với で thành でございます thay cho です). Không dùng khi trò chuyện thân mật với bạn bè."
+  },
+  {
+   "chu": "つもり",
+   "doc": "つもり",
+   "romaji": "tsumori",
+   "loai": "n",
+   "nghia": "dự định, ý định",
+   "cap": "N4",
+   "viDu": "来月、京都へ旅行するつもりです。",
+   "viDuDoc": "らいげつ、きょうとへりょこうするつもりです。",
+   "viDuNghia": "Tháng sau tôi dự định đi du lịch Kyoto.",
+   "cumTu": [
+    "行くつもり",
+    "買わないつもり",
+    "そのつもり"
+   ],
+   "ghiChu": "Đứng sau động từ thể từ điển hoặc thể ない (Vる／Vないつもりです) để nêu dự định cá nhân. Không dùng để hỏi trực tiếp kế hoạch của cấp trên vì dễ nghe thiếu lịch sự."
+  },
+  {
+   "chu": "だめ",
+   "doc": "だめ",
+   "romaji": "dame",
+   "loai": "adj",
+   "nghia": "không được, cấm; hỏng, vô ích",
+   "cap": "N4",
+   "viDu": "スマホを見ながら歩いてはだめです。",
+   "viDuDoc": "スマホをみながらあるいてはだめです。",
+   "viDuNghia": "Không được vừa đi bộ vừa xem điện thoại đâu.",
+   "cumTu": [
+    "だめになる",
+    "～てはだめ",
+    "もうだめだ"
+   ],
+   "ghiChu": "Là tính từ đuôi な (だめな～), chủ yếu dùng trong văn nói thân mật. Trong tình huống trang trọng hoặc biển thông báo, nên dùng ～てはいけません thay vì ～てはだめです."
+  },
+  {
+   "chu": "失礼",
+   "doc": "しつれい",
+   "romaji": "shitsurei",
+   "loai": "adj",
+   "nghia": "thất lễ, bất lịch sự; xin phép (khi vào phòng, ra về)",
+   "cap": "N4",
+   "viDu": "失礼なことを言ってすみません。",
+   "viDuDoc": "しつれいなことをいってすみません。",
+   "viDuNghia": "Xin lỗi vì tôi đã nói điều thất lễ.",
+   "cumTu": [
+    "失礼します",
+    "お先に失礼します",
+    "失礼ですが"
+   ],
+   "ghiChu": "Ngoài nghĩa tính từ 'bất lịch sự' (失礼な～), 失礼します còn là câu cửa miệng rất lịch sự khi gõ cửa vào phòng, ngắt lời hoặc xin phép về trước (お先に失礼します)."
+  },
+  {
+   "chu": "大事",
+   "doc": "だいじ",
+   "romaji": "daiji",
+   "loai": "adj",
+   "nghia": "quan trọng, quý giá",
+   "cap": "N4",
+   "viDu": "今日は大事な仕事があります。",
+   "viDuDoc": "きょうはだいじなしごとがあります。",
+   "viDuNghia": "Hôm nay tôi có công việc quan trọng.",
+   "cumTu": [
+    "大事な仕事",
+    "大事にする",
+    "お大事に"
+   ],
+   "ghiChu": "Gần nghĩa với 大切 (quan trọng, quý giá); câu お大事に dùng để chúc người ốm mau khỏe. Chú ý đọc là だいじ, khác với おおごと (chuyện lớn, rắc rối nghiêm trọng)."
+  },
+  {
+   "chu": "～製",
+   "doc": "～せい",
+   "romaji": "sei",
+   "loai": "part",
+   "nghia": "tiếp tố: sản xuất tại ~; làm bằng ~",
+   "cap": "N4",
+   "viDu": "このかばんは日本製です。",
+   "viDuDoc": "このかばんはにほんせいです。",
+   "viDuNghia": "Chiếc cặp này được sản xuất tại Nhật Bản.",
+   "cumTu": [
+    "日本製",
+    "ベトナム製",
+    "木製"
+   ],
+   "ghiChu": "Gắn sau tên quốc gia để chỉ xuất xứ (日本製, ベトナム製) hoặc sau vật liệu để chỉ chất liệu chế tạo (木製: bằng gỗ, ガラス製: bằng thủy tinh)."
+  },
+  {
+   "chu": "～軒",
+   "doc": "～けん",
+   "romaji": "ken",
+   "loai": "mw",
+   "nghia": "tiếp tố: đơn vị đếm nhà cửa, cửa hàng",
+   "cap": "N4",
+   "viDu": "駅の前に本屋が二軒あります。",
+   "viDuDoc": "えきのまえにほんやがにけんあります。",
+   "viDuNghia": "Trước nhà ga có hai hiệu sách.",
+   "cumTu": [
+    "一軒",
+    "二軒",
+    "三軒",
+    "何軒"
+   ],
+   "ghiChu": "Lượng từ đếm nhà ở, cửa hàng, quán ăn (không mang nghĩa 'hiên nhà' như nghĩa Hán Việt). Nhớ các trường hợp biến âm: 一軒 (いっけん), 三軒 (さんげん), 何軒 (なんげん)."
+  },
+  {
+   "chu": "通る",
+   "doc": "とおる",
+   "romaji": "tooru",
+   "loai": "v",
+   "nghia": "đi qua, đi ngang qua; thông qua, đỗ",
+   "cap": "N4",
+   "viDu": "毎朝、公園の前を通ります。",
+   "viDuDoc": "まいあさ、こうえんのまえをとおります。",
+   "viDuNghia": "Mỗi sáng tôi đều đi ngang qua trước công viên.",
+   "cumTu": [
+    "道を通る",
+    "前を通る",
+    "試験に通る"
+   ],
+   "ghiChu": "Dùng trợ từ を chỉ địa điểm đi ngang qua (道を通る), không dùng で hay に. Cùng chữ 通 nhưng đọc và nghĩa khác với 通う (かよう: đi lại thường xuyên đến trường/công ty)."
+  },
+  {
+   "chu": "過ぎる",
+   "doc": "すぎる",
+   "romaji": "sugiru",
+   "loai": "v",
+   "nghia": "đi qua, trôi qua; vượt quá (mức)",
+   "cap": "N4",
+   "viDu": "もう十二時を過ぎました。",
+   "viDuDoc": "もうじゅうにじをすぎました。",
+   "viDuNghia": "Đã quá 12 giờ rồi.",
+   "cumTu": [
+    "時間を過ぎる",
+    "食べ過ぎる",
+    "高過ぎる"
+   ],
+   "ghiChu": "Ngoài nghĩa thời gian trôi qua (時を過ぎる), từ này rất hay ghép sau động từ hoặc tính từ (thường viết kana すぎる) để diễn tả mức độ quá đà như 食べすぎる (ăn quá nhiều)."
+  },
+  {
+   "chu": "すると",
+   "doc": "すると",
+   "romaji": "suruto",
+   "loai": "conj",
+   "nghia": "thế là, ngay sau đó thì",
+   "cap": "N4",
+   "viDu": "店に入りました。すると先生がいました。",
+   "viDuDoc": "みせにはいりました。するとせんせいがいました。",
+   "viDuNghia": "Tôi bước vào quán. Thế là bắt gặp thầy giáo ở đó.",
+   "cumTu": [
+    "するとすぐに",
+    "すると突然"
+   ],
+   "ghiChu": "Nối hai sự việc xảy ra liên tiếp, khi hành động trước vừa diễn ra thì liền xuất hiện kết quả bất ngờ. Không dùng để nêu ý định hay lý do cá nhân như だから."
+  },
+  {
+   "chu": "絹",
+   "doc": "きぬ",
+   "romaji": "kinu",
+   "loai": "n",
+   "nghia": "lụa, tơ tằm",
+   "cap": "N4",
+   "viDu": "このシャツは絹でできています。",
+   "viDuDoc": "このシャツはきぬでできています。",
+   "viDuNghia": "Chiếc áo sơ mi này được làm bằng lụa.",
+   "cumTu": [
+    "絹の着物",
+    "絹のシャツ",
+    "絹でできている"
+   ],
+   "ghiChu": "Chỉ chất liệu lụa tự nhiên (cách nói ngoại lai là シルク). Khi nói quần áo làm bằng lụa, dùng trợ từ で (絹でできている) thay vì から vì vẫn thấy rõ chất liệu gốc."
+  },
+  {
+   "chu": "ガス",
+   "doc": "ガス",
+   "romaji": "gasu",
+   "loai": "n",
+   "nghia": "khí ga; hơi đốt",
+   "cap": "N4",
+   "viDu": "出かける前にガスをけしました。",
+   "viDuDoc": "でかけるまえにガスをけしました。",
+   "viDuNghia": "Tôi đã tắt bếp ga trước khi ra khỏi nhà.",
+   "cumTu": [
+    "ガスをつける",
+    "ガスを消す",
+    "ガス代"
+   ],
+   "ghiChu": "Chỉ khí ga đun nấu, sưởi ấm (tiền ga là ガス代). Khác với tiếng Anh Mỹ ('gas' là xăng), ở Nhật muốn nói xăng phải dùng ガソリン, không dùng ガス."
+  },
+  {
+   "chu": "それに",
+   "doc": "それに",
+   "romaji": "soreni",
+   "loai": "conj",
+   "nghia": "hơn nữa, thêm vào đó",
+   "cap": "N4",
+   "viDu": "この部屋は広いです。それに明るいです。",
+   "viDuDoc": "このへやはひろいです。それにあかるいです。",
+   "viDuNghia": "Căn phòng này rộng rãi. Hơn nữa lại sáng sủa.",
+   "cumTu": [
+    "それに安いです",
+    "それに便利です"
+   ],
+   "ghiChu": "Dùng để bổ sung thêm ý cùng chiều (tốt thêm tốt, xấu thêm xấu) so với câu trước. Không dùng khi hai vế trái ngược nhau (phải đổi sang でも hoặc しかし)."
+  },
+  {
+   "chu": "西洋",
+   "doc": "せいよう",
+   "romaji": "seiyou",
+   "loai": "n",
+   "nghia": "phương Tây (châu Âu và châu Mỹ)",
+   "cap": "N4",
+   "viDu": "西洋の音楽を聞くのが好きです。",
+   "viDuDoc": "せいようのおんがくをきくのがすきです。",
+   "viDuNghia": "Tôi thích nghe nhạc phương Tây.",
+   "cumTu": [
+    "西洋料理",
+    "西洋の文化",
+    "西洋画"
+   ],
+   "ghiChu": "Trái nghĩa với 東洋 (phương Đông). Trong sinh hoạt hằng ngày, đồ ăn hay phòng kiểu Tây hay gọi gọn với tiếp tố 洋 (洋食, 洋室), còn 西洋 mang sắc thái khái quát, trang trọng hơn."
+  },
+  {
+   "chu": "申し上げる",
+   "doc": "もうしあげる",
+   "romaji": "moushiageru",
+   "loai": "v",
+   "nghia": "xin nói, xin thưa (rất khiêm nhường của 言う)",
+   "cap": "N4",
+   "viDu": "心からおれいを申し上げます。",
+   "viDuDoc": "こころからおれいをもうしあげます。",
+   "viDuNghia": "Tôi xin chân thành gửi lời cảm ơn.",
+   "cumTu": [
+    "お礼を申し上げる",
+    "おわびを申し上げる",
+    "ご案内申し上げる"
+   ],
+   "ghiChu": "Khiêm nhường ngữ trang trọng hơn cả 申す, dùng trong thư từ, bài phát biểu hoặc khi nói với khách hàng, cấp trên. Chỉ dùng cho lời nói của bản thân hướng tới người trên."
+  },
+  {
+   "chu": "迎える",
+   "doc": "むかえる",
+   "romaji": "mukaeru",
+   "loai": "v",
+   "nghia": "đón (ai đó); chào đón (năm mới, mùa mới)",
+   "cap": "N4",
+   "viDu": "駅へ姉を迎えに行きました。",
+   "viDuDoc": "えきへあねをむかえにいきました。",
+   "viDuNghia": "Tôi đã ra ga đón chị gái.",
+   "cumTu": [
+    "迎えに行く",
+    "新年を迎える",
+    "客を迎える"
+   ],
+   "ghiChu": "Khi nói 'đi đón ai', người Nhật rất hay dùng mẫu ～を迎えに行く hoặc danh từ hóa thành お迎え. Tránh nhầm với từ trái nghĩa 送る (tiễn, đưa đi)."
+  },
+  {
+   "chu": "建て",
+   "doc": "だて",
+   "romaji": "date",
+   "loai": "part",
+   "nghia": "tiếp tố: nhà mấy tầng; kiểu kiến trúc xây dựng",
+   "cap": "N4",
+   "viDu": "私の家は二階建てです。",
+   "viDuDoc": "わたしのいえはにかいだてです。",
+   "viDuNghia": "Nhà tôi là nhà hai tầng.",
+   "cumTu": [
+    "二階建て",
+    "三階建て",
+    "一戸建て"
+   ],
+   "ghiChu": "Gắn sau số tầng hoặc kiểu nhà (二階建て: nhà hai tầng, 一戸建て: nhà riêng), đọc biến âm thành だて chứ không đọc たて. Không dùng đứng một mình như danh từ."
+  },
+  {
+   "chu": "だから",
+   "doc": "だから",
+   "romaji": "dakara",
+   "loai": "conj",
+   "nghia": "vì vậy, cho nên",
+   "cap": "N4",
+   "viDu": "今日は雨です。だから家にいます。",
+   "viDuDoc": "きょうはあめです。だからいえにいます。",
+   "viDuNghia": "Hôm nay trời mưa. Vì vậy tôi ở nhà.",
+   "cumTu": [
+    "だから言ったのに",
+    "だから行かない"
+   ],
+   "ghiChu": "Liên từ đặt ở đầu câu sau để nêu kết quả, mang sắc thái hơi thân mật. Khi viết báo cáo hoặc nói với cấp trên, nên thay bằng ですから hoặc そのため."
+  },
+  {
+   "chu": "サンドイッチ",
+   "doc": "サンドイッチ",
+   "romaji": "sandoitchi",
+   "loai": "n",
+   "nghia": "bánh mì kẹp (sandwich)",
+   "cap": "N4",
+   "viDu": "昼ごはんにサンドイッチを食べました。",
+   "viDuDoc": "ひるごはんにサンドイッチをたべました。",
+   "viDuNghia": "Tôi đã ăn bánh mì kẹp vào bữa trưa.",
+   "cumTu": [
+    "サンドイッチを作る",
+    "たまごサンドイッチ",
+    "野菜サンドイッチ"
+   ],
+   "ghiChu": "Cách đọc chuẩn có âm イ ở giữa (サンドイッチ), khác với cách đọc 'sandwich' tiếng Anh. Ở cửa hàng tiện lợi Nhật, từ này thường rút gọn thành サンド (vd: たまごサンド)."
+  },
+  {
+   "chu": "人形",
+   "doc": "にんぎょう",
+   "romaji": "ningyou",
+   "loai": "n",
+   "nghia": "búp bê, hình nộm",
+   "cap": "N4",
+   "viDu": "妹にかわいい人形をあげました。",
+   "viDuDoc": "いもうとにかわいいにんぎょうをあげました。",
+   "viDuNghia": "Tôi đã tặng cho em gái một con búp bê dễ thương.",
+   "cumTu": [
+    "日本人形",
+    "人形を作る",
+    "人形を飾る"
+   ],
+   "ghiChu": "Chú ý âm biến đổi đọc là にんぎょう, không đọc theo âm Hán Việt là にんけい. Từ này chỉ búp bê nói chung, còn thú nhồi bông gọi riêng là ぬいぐるみ."
+  },
+  {
+   "chu": "利用",
+   "doc": "りよう",
+   "romaji": "riyou",
+   "loai": "n",
+   "nghia": "sử dụng, tận dụng; lợi dụng",
+   "cap": "N4",
+   "viDu": "毎日、図書館を利用しています。",
+   "viDuDoc": "まいにち、としょかんをりようしています。",
+   "viDuNghia": "Mỗi ngày tôi đều sử dụng thư viện.",
+   "cumTu": [
+    "図書館を利用する",
+    "電車を利用する",
+    "時間を利用する"
+   ],
+   "ghiChu": "Khác với tiếng Việt ('lợi dụng' thường mang nghĩa tiêu cực), 利用 trong tiếng Nhật chủ yếu mang nghĩa trung tính, lịch sự là 'sử dụng dịch vụ, phương tiện hay cơ sở vật chất'."
+  },
+  {
+   "chu": "いくら～ても",
+   "doc": "いくら～ても",
+   "romaji": "ikuratemo",
+   "loai": "phr",
+   "nghia": "cho dù ~ bao nhiêu đi nữa cũng...",
+   "cap": "N4",
+   "viDu": "いくら勉強しても分かりません。",
+   "viDuDoc": "いくらべんきょうしてもわかりません。",
+   "viDuNghia": "Cho dù học bao nhiêu đi nữa tôi vẫn không hiểu.",
+   "cumTu": [
+    "いくら食べても",
+    "いくら考えても",
+    "いくら待っても"
+   ],
+   "ghiChu": "Tránh nhầm với いくら hỏi giá tiền ('bao nhiêu tiền'). Trong mẫu câu này, vế sau thường nêu kết quả không đổi hoặc trái mong đợi; chú ý chia đúng thể ～ても／～でも."
+  },
+  {
+   "chu": "場合",
+   "doc": "ばあい",
+   "romaji": "baai",
+   "loai": "n",
+   "nghia": "trường hợp, tình huống",
+   "cap": "N4",
+   "viDu": "雨の場合は試合を中止します。",
+   "viDuDoc": "あめのばあいはしあいをちゅうしします。",
+   "viDuNghia": "Trong trường hợp trời mưa, trận đấu sẽ bị hủy.",
+   "cumTu": [
+    "雨の場合",
+    "遅れる場合",
+    "その場合"
+   ],
+   "ghiChu": "Nối với danh từ bằng の (雨の場合) và động từ thể thông thường (遅れる場合), rất hay dùng trong thông báo, nội quy. Chú ý cách đọc ばあい, không đọc nhầm thành ばごう."
+  },
+  {
+   "chu": "再来月",
+   "doc": "さらいげつ",
+   "romaji": "saraigetsu",
+   "loai": "n",
+   "nghia": "tháng sau nữa (hai tháng tới)",
+   "cap": "N4",
+   "viDu": "再来月、新しい会社に入ります。",
+   "viDuDoc": "さらいげつ、あたらしいかいしゃにはいります。",
+   "viDuNghia": "Tháng sau nữa tôi sẽ vào làm ở công ty mới.",
+   "cumTu": [
+    "再来月の予定",
+    "再来月から"
+   ],
+   "ghiChu": "Phân biệt với 来月 (tháng sau) và 先々月 (tháng trước nữa). Chú ý cách đọc đặc biệt さらいげつ (không đọc さいらいげつ), tương tự 再来週 (さらいしゅう) và 再来年 (さらいねん)."
+  },
+  {
+   "chu": "線",
+   "doc": "せん",
+   "romaji": "sen",
+   "loai": "n",
+   "nghia": "đường kẻ, vạch; tuyến (tàu điện), dây (điện)",
+   "cap": "N4",
+   "viDu": "ノートにまっすぐな線を引きました。",
+   "viDuDoc": "ノートにまっすぐなせんをひきました。",
+   "viDuNghia": "Tôi đã kẻ một đường thẳng vào vở.",
+   "cumTu": [
+    "線を引く",
+    "山手線",
+    "電気の線"
+   ],
+   "ghiChu": "Khi nói 'kẻ đường/vạch', dùng động từ 引く (線を引く), không dùng 書く. Ở Nhật, 線 còn gắn sau tên tuyến tàu điện như 山手線 (tuyến Yamanote) hay 中央線."
+  },
+  {
+   "chu": "寝坊",
+   "doc": "ねぼう",
+   "romaji": "nebou",
+   "loai": "n",
+   "nghia": "ngủ quên, ngủ nướng",
+   "cap": "N4",
+   "viDu": "今朝、寝坊して電車におくれました。",
+   "viDuDoc": "けさ、ねぼうしてでんしゃにおくれました。",
+   "viDuNghia": "Sáng nay tôi ngủ quên nên bị trễ tàu.",
+   "cumTu": [
+    "寝坊する",
+    "朝寝坊",
+    "寝坊して遅刻する"
+   ],
+   "ghiChu": "Dùng với する (寝坊する) để nói việc ngủ quá giờ đã định. Tránh nhầm với 寝る (đi ngủ bình thường) hay 昼寝 (ngủ trưa)."
+  },
+  {
+   "chu": "パパ",
+   "doc": "パパ",
+   "romaji": "papa",
+   "loai": "n",
+   "nghia": "bố, ba (cách gọi thân mật)",
+   "cap": "N4",
+   "viDu": "休みの日にパパと公園へ行きます。",
+   "viDuDoc": "やすみのひにパパとこうえんへいきます。",
+   "viDuNghia": "Ngày nghỉ tôi đi công viên với bố.",
+   "cumTu": [
+    "パパとママ",
+    "うちのパパ",
+    "パパになる"
+   ],
+   "ghiChu": "Cách gọi thân mật trong gia đình, thường do trẻ nhỏ dùng; khi nói về bố mình với người ngoài trong tình huống lịch sự, hãy dùng 父 (ちち)."
+  },
+  {
+   "chu": "光る",
+   "doc": "ひかる",
+   "romaji": "hikaru",
+   "loai": "v",
+   "nghia": "tỏa sáng, phát sáng, lấp lánh",
+   "cap": "N4",
+   "viDu": "暗い部屋でスマホが光りました。",
+   "viDuDoc": "くらいへやでスマホがひかりました。",
+   "viDuNghia": "Chiếc điện thoại sáng lên trong căn phòng tối.",
+   "cumTu": [
+    "星が光る",
+    "目が光る",
+    "きらきら光る"
+   ],
+   "ghiChu": "Là tự động từ (đi với trợ từ が), chỉ bản thân vật tự phát sáng hoặc phản chiếu ánh sáng; không dùng với を để diễn tả hành động 'chiếu sáng'."
+  },
+  {
+   "chu": "飛行場",
+   "doc": "ひこうじょう",
+   "romaji": "hikoujou",
+   "loai": "n",
+   "nghia": "sân bay",
+   "cap": "N4",
+   "viDu": "友だちを飛行場まで送りました。",
+   "viDuDoc": "ともだちをひこうじょうまでおくりました。",
+   "viDuNghia": "Tôi đã tiễn bạn ra tận sân bay.",
+   "cumTu": [
+    "飛行場に着く",
+    "飛行場へ行く",
+    "大きい飛行場"
+   ],
+   "ghiChu": "Gần nghĩa với 空港 (くうこう), nhưng hiện nay người Nhật dùng 空港 phổ biến hơn cho sân bay dân dụng; 飛行場 thiên về bãi cất hạ cánh hoặc cách nói hơi cũ."
+  },
+  {
+   "chu": "終わり",
+   "doc": "おわり",
+   "romaji": "owari",
+   "loai": "n",
+   "nghia": "sự kết thúc, phần cuối",
+   "cap": "N4",
+   "viDu": "今月の終わりに旅行へ行きます。",
+   "viDuDoc": "こんげつのおわりにりょこうへいきます。",
+   "viDuNghia": "Cuối tháng này tôi sẽ đi du lịch.",
+   "cumTu": [
+    "今月の終わり",
+    "仕事の終わり",
+    "終わりに近い"
+   ],
+   "ghiChu": "Là danh từ chuyển từ động từ 終わる; khi nói 'cuối của khoảng thời gian/việc gì' cần nối bằng の (今月の終わり), tránh nhầm với động từ 終わります."
+  },
+  {
+   "chu": "一度",
+   "doc": "いちど",
+   "romaji": "ichido",
+   "loai": "adv",
+   "nghia": "một lần",
+   "cap": "N4",
+   "viDu": "一度京都へ行ってみたいです。",
+   "viDuDoc": "いちどきょうとへいってみたいです。",
+   "viDuNghia": "Tôi muốn thử đến Kyoto một lần.",
+   "cumTu": [
+    "もう一度",
+    "一度も～ない",
+    "一度に"
+   ],
+   "ghiChu": "Trong câu phủ định, 一度も～ない mang nghĩa 'chưa từng một lần nào'; khác với 一回 (いっかい) thiên về đếm số lần cụ thể, 一度 thường nhấn mạnh trải nghiệm."
+  },
+  {
+   "chu": "知らせる",
+   "doc": "しらせる",
+   "romaji": "shiraseru",
+   "loai": "v",
+   "nghia": "báo tin, thông báo, cho biết",
+   "cap": "N4",
+   "viDu": "着いたらメールで知らせてください。",
+   "viDuDoc": "ついたらメールでしらせてください。",
+   "viDuNghia": "Khi nào đến nơi thì nhắn email báo cho tôi biết nhé.",
+   "cumTu": [
+    "結果を知らせる",
+    "みんなに知らせる",
+    "電話で知らせる"
+   ],
+   "ghiChu": "Người nhận tin đi với trợ từ に, nội dung tin đi với を (友だちに時間を知らせる). Dễ nhầm với 教える (dạy, hướng dẫn), còn 知らせる là truyền đạt tin tức, thông báo."
+  },
+  {
+   "chu": "水道",
+   "doc": "すいどう",
+   "romaji": "suidou",
+   "loai": "n",
+   "nghia": "nước máy; hệ thống cấp nước",
+   "cap": "N4",
+   "viDu": "日本の水道の水は飲めます。",
+   "viDuDoc": "にほんのすいどうのみずはのめます。",
+   "viDuNghia": "Nước máy ở Nhật có thể uống được.",
+   "cumTu": [
+    "水道の水",
+    "水道を止める",
+    "水道代"
+   ],
+   "ghiChu": "Hán Việt là 'thủy đạo' nên người Việt dễ hiểu nhầm là đường thủy, nhưng nghĩa thông dụng ở N4 là nước máy sinh hoạt hoặc đường ống/vòi nước."
+  },
+  {
+   "chu": "匂い",
+   "doc": "におい",
+   "romaji": "nioi",
+   "loai": "n",
+   "nghia": "mùi, mùi hương",
+   "cap": "N4",
+   "viDu": "台所からいい匂いがします。",
+   "viDuDoc": "だいどころからいいにおいがします。",
+   "viDuNghia": "Từ nhà bếp tỏa ra mùi thơm thật dễ chịu.",
+   "cumTu": [
+    "いい匂い",
+    "匂いがする",
+    "花の匂い"
+   ],
+   "ghiChu": "Luôn dùng mẫu '匂いがする' (có mùi), tránh dịch theo tiếng Việt thành '匂いがある'. Chữ 匂い thường chỉ mùi dễ chịu hoặc trung tính, còn 臭い (cùng đọc におい) nghiêng về mùi khó chịu."
+  },
+  {
+   "chu": "ベル",
+   "doc": "ベル",
+   "romaji": "beru",
+   "loai": "n",
+   "nghia": "chuông (chuông cửa, chuông báo)",
+   "cap": "N4",
+   "viDu": "ドアのベルがなりました。",
+   "viDuDoc": "ドアのベルがなりました。",
+   "viDuNghia": "Chuông cửa đã reo lên.",
+   "cumTu": [
+    "ベルがなる",
+    "ベルをおす",
+    "自転車のベル"
+   ],
+   "ghiChu": "Thường đi với động từ なる (reo) hoặc おす (bấm); dùng cho chuông điện, chuông cửa, chuông xe đạp, khác với 鐘 (かね - chuông lớn ở chùa, nhà thờ)."
+  },
+  {
+   "chu": "赤ん坊",
+   "doc": "あかんぼう",
+   "romaji": "akanbou",
+   "loai": "n",
+   "nghia": "em bé sơ sinh, trẻ sơ sinh",
+   "cap": "N4",
+   "viDu": "赤ん坊がベッドでねています。",
+   "viDuDoc": "あかんぼうがベッドでねています。",
+   "viDuNghia": "Em bé sơ sinh đang ngủ trên giường.",
+   "cumTu": [
+    "赤ん坊が生まれる",
+    "赤ん坊をだく",
+    "かわいい赤ん坊"
+   ],
+   "ghiChu": "Trong giao tiếp hằng ngày, người Nhật hay dùng 赤ちゃん (あかちゃん) vì nghe thân mật và đáng yêu hơn; 赤ん坊 mang sắc thái hơi trang trọng hoặc hay gặp trong văn viết."
+  },
+  {
+   "chu": "おかしい",
+   "doc": "おかしい",
+   "romaji": "okashii",
+   "loai": "adj",
+   "nghia": "kỳ lạ, khác thường; buồn cười",
+   "cap": "N4",
+   "viDu": "このパソコンはちょっとおかしいです。",
+   "viDuDoc": "このパソコンはちょっとおかしいです。",
+   "viDuNghia": "Chiếc máy tính này có vẻ hơi trục trặc.",
+   "cumTu": [
+    "おかしい話",
+    "どこかおかしい",
+    "おなかがおかしい"
+   ],
+   "ghiChu": "Có hai nghĩa khác hẳn nhau dễ gây nhầm: 'buồn cười' (truyện hài) và 'kỳ lạ, bất thường' (máy hỏng, hành vi lạ). Không dùng với nghĩa 'thú vị' như 面白い."
+  },
+  {
+   "chu": "変",
+   "doc": "へん",
+   "romaji": "hen",
+   "loai": "adj",
+   "nghia": "kỳ lạ, khác thường, kỳ quặc",
+   "cap": "N4",
+   "viDu": "きのうの夜、変な音を聞きました。",
+   "viDuDoc": "きのうのよる、へんなおとをききました。",
+   "viDuNghia": "Tối qua tôi đã nghe thấy một âm thanh kỳ lạ.",
+   "cumTu": [
+    "変な人",
+    "変な音",
+    "変な気持ち"
+   ],
+   "ghiChu": "Là tính từ đuôi な (変な + N), thường mang sắc thái hơi tiêu cực hoặc bất an khi nói về người hay sự việc. Tránh nhầm nghĩa với động từ 変わる (thay đổi) do cùng chữ Hán 変."
+  },
+  {
+   "chu": "辞典",
+   "doc": "じてん",
+   "romaji": "jiten",
+   "loai": "n",
+   "nghia": "từ điển",
+   "cap": "N4",
+   "viDu": "新しい英語の辞典を買いました。",
+   "viDuDoc": "あたらしいえいごのじてんをかいました。",
+   "viDuNghia": "Tôi đã mua một cuốn từ điển tiếng Anh mới.",
+   "cumTu": [
+    "国語辞典",
+    "漢字辞典",
+    "辞典を引く"
+   ],
+   "ghiChu": "Gần nghĩa và hay nhầm với 辞書 (じしょ): 辞書 là cách gọi thông dụng hằng ngày cho mọi từ điển, còn 辞典 thường xuất hiện trong tên chính thức của các bộ từ điển (国語辞典, 漢和辞典)."
+  },
+  {
+   "chu": "残る",
+   "doc": "のこる",
+   "romaji": "nokoru",
+   "loai": "v",
+   "nghia": "còn lại, ở lại",
+   "cap": "N4",
+   "viDu": "仕事がまだ少し残っています。",
+   "viDuDoc": "しごとがまだすこしのこっています。",
+   "viDuNghia": "Công việc vẫn còn lại một chút.",
+   "cumTu": [
+    "仕事が残る",
+    "会社に残る",
+    "心に残る"
+   ],
+   "ghiChu": "Là tự động từ (đi với が), rất dễ nhầm với tha động từ 残す (để thừa lại, để lại — đi với を). Ví dụ: ごはんが残る (cơm còn lại) khác với ごはんを残す (ăn bỏ thừa cơm)."
+  },
+  {
+   "chu": "もちろん",
+   "doc": "もちろん",
+   "romaji": "mochiron",
+   "loai": "adv",
+   "nghia": "tất nhiên, dĩ nhiên",
+   "cap": "N4",
+   "viDu": "あしたのパーティーにはもちろん行きます。",
+   "viDuDoc": "あしたのパーティーにはもちろんいきます。",
+   "viDuNghia": "Tất nhiên là tôi sẽ đến bữa tiệc ngày mai rồi.",
+   "cumTu": [
+    "もちろんです",
+    "もちろん行く",
+    "～はもちろん"
+   ],
+   "ghiChu": "Dùng phổ biến trong hội thoại để khẳng định chắc chắn; khi đáp lại cấp trên hoặc người lớn tuổi cần nói もちろんです, vì nói trống 'もちろん' sẽ thiếu lịch sự."
+  },
+  {
+   "chu": "または",
+   "doc": "または",
+   "romaji": "mataha",
+   "loai": "conj",
+   "nghia": "hoặc, hay là",
+   "cap": "N4",
+   "viDu": "黒または青のペンで書いてください。",
+   "viDuDoc": "くろまたはあおのペンでかいてください。",
+   "viDuNghia": "Xin hãy viết bằng bút màu đen hoặc màu xanh.",
+   "cumTu": [
+    "AまたはB",
+    "電話またはメール",
+    "黒または青"
+   ],
+   "ghiChu": "Thiên về văn viết, thông báo, đề thi hoặc hướng dẫn trang trọng; trong hội thoại hằng ngày người Nhật hay dùng か hoặc 「AかB」 thay vì または."
+  },
+  {
+   "chu": "けがする",
+   "doc": "けがする",
+   "romaji": "kegasuru",
+   "loai": "v",
+   "nghia": "bị thương",
+   "cap": "N4",
+   "viDu": "サッカーで足をけがしました。",
+   "viDuDoc": "サッカーであしをけがしました。",
+   "viDuNghia": "Tôi bị thương ở chân khi chơi bóng đá.",
+   "cumTu": [
+    "足をけがする",
+    "ひどくけがする",
+    "けがをしている"
+   ],
+   "ghiChu": "Thường viết bằng hiragana thay vì chữ Hán 怪我. Chỉ vết thương ngoài da hoặc chấn thương do tai nạn, va chạm; không dùng để nói 'bị ốm/bệnh' (dùng 病気になる)."
+  },
+  {
+   "chu": "～ばかり",
+   "doc": "～ばかり",
+   "romaji": "bakari",
+   "loai": "part",
+   "nghia": "toàn là, chỉ toàn; vừa mới",
+   "cap": "N4",
+   "viDu": "弟は毎日ゲームばかりしています。",
+   "viDuDoc": "おとうとはまいにちゲームばかりしています。",
+   "viDuNghia": "Em trai tôi ngày nào cũng chỉ toàn chơi điện tử.",
+   "cumTu": [
+    "ゲームばかり",
+    "食べたばかり",
+    "甘いものばかり"
+   ],
+   "ghiChu": "Đi sau danh từ (Nばかり) mang nghĩa 'chỉ toàn làm/ăn mỗi thứ đó' với sắc thái phàn nàn, khác với だけ (trung tính). Đi sau Vた (Vたばかり) lại mang nghĩa 'vừa mới làm xong'."
+  },
+  {
+   "chu": "心",
+   "doc": "こころ",
+   "romaji": "kokoro",
+   "loai": "n",
+   "nghia": "trái tim, tấm lòng, tâm hồn",
+   "cap": "N4",
+   "viDu": "あの人はとても心が広いです。",
+   "viDuDoc": "あのひとはとてもこころがひろいです。",
+   "viDuNghia": "Người ấy có tấm lòng rất rộng lượng.",
+   "cumTu": [
+    "心が広い",
+    "心に残る",
+    "心をこめる"
+   ],
+   "ghiChu": "Chỉ tinh thần, cảm xúc và tấm lòng; không dùng để chỉ quả tim về mặt cơ thể học (bộ phận sinh học dùng 心臓 - しんぞう)."
+  },
+  {
+   "chu": "～だす",
+   "doc": "～だす",
+   "romaji": "dasu",
+   "loai": "part",
+   "nghia": "tiếp tố: bắt đầu (đột ngột)",
+   "cap": "N4",
+   "viDu": "さっき急に雨がふりだしました。",
+   "viDuDoc": "さっききゅうにあめがふりだしました。",
+   "viDuNghia": "Vừa nãy trời đột nhiên đổ mưa.",
+   "cumTu": [
+    "降りだす",
+    "笑いだす",
+    "走りだす"
+   ],
+   "ghiChu": "Gắn sau động từ thể ます bỏ ます để diễn tả hành động bắt đầu đột ngột, bất ngờ; khác với ～はじめる vốn dùng cho việc bắt đầu có chủ đích hoặc theo kế hoạch."
+  },
+  {
+   "chu": "ステーキ",
+   "doc": "ステーキ",
+   "romaji": "suteeki",
+   "loai": "n",
+   "nghia": "bít tết",
+   "cap": "N4",
+   "viDu": "この店のステーキはとてもおいしいです。",
+   "viDuDoc": "このみせのステーキはとてもおいしいです。",
+   "viDuNghia": "Món bít tết ở quán này rất ngon.",
+   "cumTu": [
+    "ステーキをやく",
+    "牛肉のステーキ",
+    "ステーキを食べる"
+   ],
+   "ghiChu": "Từ ngoại lai gốc tiếng Anh (steak), thường chỉ miếng thịt bò áp chảo dày; chú ý kéo dài trường âm ー để tránh phát âm nhầm thành 素敵 (すてき - tuyệt vời)."
+  },
+  {
+   "chu": "オーバー",
+   "doc": "オーバー",
+   "romaji": "oobaa",
+   "loai": "n",
+   "nghia": "áo khoác dài (áo măng tô); vượt quá, làm quá",
+   "cap": "N4",
+   "viDu": "外は寒いので、オーバーを着て行きます。",
+   "viDuDoc": "そとはさむいので、オーバーをきていきます。",
+   "viDuNghia": "Bên ngoài lạnh nên tôi mặc áo khoác đi.",
+   "cumTu": [
+    "オーバーを着る",
+    "時間オーバー",
+    "話がオーバーだ"
+   ],
+   "ghiChu": "Với nghĩa 'áo khoác dài' (từ overcoat), ngày nay người trẻ thường nói コート hơn. Ngoài ra, オーバー còn rất thông dụng với nghĩa 'vượt quá mức' (時間オーバー) hoặc 'nói quá lên'."
+  },
+  {
+   "chu": "珍しい",
+   "doc": "めずらしい",
+   "romaji": "mezurashii",
+   "loai": "adj",
+   "nghia": "hiếm có, lạ, ít gặp",
+   "cap": "N4",
+   "viDu": "珍しい切手を集めています。",
+   "viDuDoc": "めずらしいきってをあつめています。",
+   "viDuNghia": "Tôi đang sưu tầm những con tem hiếm.",
+   "cumTu": [
+    "珍しい花",
+    "珍しいこと",
+    "珍しく早い"
+   ],
+   "ghiChu": "Mang sắc thái tích cực hoặc tò mò vì hiếm gặp, độc đáo; khác với 変 (kỳ quặc, bất thường). Dạng phó từ 珍しく (hiếm khi, lạ thay) hay dùng khi có việc khác thói quen hằng ngày."
+  },
+  {
+   "chu": "用",
+   "doc": "よう",
+   "romaji": "you",
+   "loai": "n",
+   "nghia": "việc bận, công việc cần làm; mục đích sử dụng",
+   "cap": "N4",
+   "viDu": "午後はちょっと用があって、出かけます。",
+   "viDuDoc": "ごごはちょっとようがあって、でかけます。",
+   "viDuNghia": "Buổi chiều tôi có chút việc bận nên phải ra ngoài.",
+   "cumTu": [
+    "用がある",
+    "用をすませる",
+    "子ども用"
+   ],
+   "ghiChu": "Trong hội thoại thường gặp nhất ở cụm 用がある (có việc bận), gần nghĩa với 用事 (ようじ). Khi đứng sau danh từ (như 子ども用) lại đóng vai trò tiếp tố nghĩa là 'dành cho...'."
+  },
+  {
+   "chu": "お嬢さん",
+   "doc": "おじょうさん",
+   "romaji": "ojousan",
+   "loai": "n",
+   "nghia": "con gái (của người khác, cách gọi lịch sự); tiểu thư",
+   "cap": "N4",
+   "viDu": "山田さんのお嬢さんは大学生ですか。",
+   "viDuDoc": "やまださんのおじょうさんはだいがくせいですか。",
+   "viDuNghia": "Con gái của anh Yamada là sinh viên đại học phải không ạ?",
+   "cumTu": [
+    "社長のお嬢さん",
+    "お嬢さん学校",
+    "かわいいお嬢さん"
+   ],
+   "ghiChu": "Chỉ dùng để gọi con gái của người khác một cách tôn trọng; tuyệt đối không dùng cho con gái của chính mình (phải dùng 娘 - むすめ)."
+  },
+  {
+   "chu": "用意",
+   "doc": "ようい",
+   "romaji": "youi",
+   "loai": "n",
+   "nghia": "sự chuẩn bị",
+   "cap": "N4",
+   "viDu": "あしたの旅行の用意をしました。",
+   "viDuDoc": "あしたのりょこうのよういをしました。",
+   "viDuNghia": "Tôi đã chuẩn bị xong đồ đạc cho chuyến du lịch ngày mai.",
+   "cumTu": [
+    "用意する",
+    "食事の用意",
+    "用意ができる"
+   ],
+   "ghiChu": "Gần nghĩa với 準備 (じゅんび): 用意 thường nhấn mạnh việc sắm sửa, bày biện đồ dùng hoặc bữa ăn cụ thể, còn 準備 mang nghĩa rộng hơn, bao gồm cả kế hoạch và tâm lý."
+  },
+  {
+   "chu": "乗り物",
+   "doc": "のりもの",
+   "romaji": "norimono",
+   "loai": "n",
+   "nghia": "phương tiện giao thông, xe cộ; trò chơi có xe ở công viên",
+   "cap": "N4",
+   "viDu": "電車やバスなどの乗り物が好きです。",
+   "viDuDoc": "でんしゃやバスなどののりものがすきです。",
+   "viDuNghia": "Tôi thích các phương tiện giao thông như tàu điện hay xe buýt.",
+   "cumTu": [
+    "乗り物に乗る",
+    "乗り物によう",
+    "いろいろな乗り物"
+   ],
+   "ghiChu": "Gọi chung mọi phương tiện có thể ngồi lên để di chuyển (tàu, xe, máy bay, tàu thủy) và cả các trò chơi như đu quay, tàu lượn ở công viên giải trí."
+  },
+  {
+   "chu": "連れる",
+   "doc": "つれる",
+   "romaji": "tsureru",
+   "loai": "v",
+   "nghia": "dẫn theo, đưa theo (người, vật nuôi)",
+   "cap": "N4",
+   "viDu": "日曜日に犬を連れて公園を歩きました。",
+   "viDuDoc": "にちようびにいぬをつれてこうえんをあるきました。",
+   "viDuNghia": "Chủ nhật tôi đã dắt chó đi dạo ở công viên.",
+   "cumTu": [
+    "連れて行く",
+    "連れて来る",
+    "子どもを連れる"
+   ],
+   "ghiChu": "Chỉ dùng cho người hoặc động vật (đối tượng tự đi được); nếu mang theo đồ vật phải dùng 持つ (持って行く/来る). Thực tế rất hay dùng ở dạng 連れて行く (dẫn đi) và 連れて来る (dẫn đến)."
+  },
+  {
+   "chu": "小鳥",
+   "doc": "ことり",
+   "romaji": "kotori",
+   "loai": "n",
+   "nghia": "chim nhỏ",
+   "cap": "N4",
+   "viDu": "朝、木の上で小鳥がないています。",
+   "viDuDoc": "あさ、きのうえでことりがないています。",
+   "viDuNghia": "Buổi sáng, mấy chú chim nhỏ đang hót trên cây.",
+   "cumTu": [
+    "小鳥をかう",
+    "小鳥の声",
+    "かわいい小鳥"
+   ],
+   "ghiChu": "Chỉ các loài chim kích thước nhỏ như chim sẻ, chim sâu; chú ý đọc theo âm thuần Nhật là ことり."
+  },
+  {
+   "chu": "下宿",
+   "doc": "げしゅく",
+   "romaji": "geshuku",
+   "loai": "n",
+   "nghia": "nhà trọ; việc ở trọ",
+   "cap": "N4",
+   "viDu": "大学の近くで下宿しています。",
+   "viDuDoc": "だいがくのちかくでげしゅくしています。",
+   "viDuNghia": "Tôi đang ở trọ gần trường đại học.",
+   "cumTu": [
+    "下宿する",
+    "下宿をさがす",
+    "下宿代"
+   ],
+   "ghiChu": "Vốn chỉ kiểu thuê phòng trọ trong nhà dân (thường có chủ nhà nấu ăn kèm), hiện nay ít phổ biến hơn so với アパート hay マンション nhưng vẫn hay gặp trong sách N4."
+  },
+  {
+   "chu": "ジャム",
+   "doc": "ジャム",
+   "romaji": "jamu",
+   "loai": "n",
+   "nghia": "mứt (trái cây phết bánh mì)",
+   "cap": "N4",
+   "viDu": "毎朝、パンにジャムをつけて食べます。",
+   "viDuDoc": "まいあさ、パンにジャムをつけてたべます。",
+   "viDuNghia": "Sáng nào tôi cũng phết mứt lên bánh mì để ăn.",
+   "cumTu": [
+    "いちごジャム",
+    "ジャムをつける",
+    "ジャムパン"
+   ],
+   "ghiChu": "Chỉ loại mứt sệt nấu từ trái cây để phết bánh mì (mứt dâu, mứt cam), không phải mứt khô ngày Tết của Việt Nam. Khi nói 'phết mứt lên bánh' dùng パンにジャムをつける (hoặc ぬる)."
+  },
+  {
+   "chu": "はず",
+   "doc": "はず",
+   "romaji": "hazu",
+   "loai": "n",
+   "nghia": "chắc là, hẳn là (suy đoán có căn cứ); lẽ ra phải",
+   "cap": "N4",
+   "viDu": "田中さんはもう駅に着いたはずです。",
+   "viDuDoc": "たなかさんはもうえきについたはずです。",
+   "viDuNghia": "Chắc hẳn anh Tanaka đã đến nhà ga rồi.",
+   "cumTu": [
+    "～はずだ",
+    "～はずがない",
+    "～はずだった"
+   ],
+   "ghiChu": "Là danh từ hình thức (形式名詞), đi sau thể thông thường (N + のはず / Na + なはず) để suy đoán dựa trên cơ sở chắc chắn. Khác với でしょう (phỏng đoán chung chung) và べき (nên làm theo bổn phận)."
+  },
+  {
+   "chu": "楽む",
+   "doc": "たのしむ",
+   "romaji": "tanoshimu",
+   "loai": "v",
+   "nghia": "tận hưởng, vui thích, thưởng thức",
+   "cap": "N4",
+   "viDu": "みんなでパーティーを楽しみました。",
+   "viDuDoc": "みんなでパーティーをたのしみました。",
+   "viDuNghia": "Mọi người đã cùng nhau tận hưởng bữa tiệc.",
+   "cumTu": [
+    "旅行を楽しむ",
+    "音楽を楽しむ",
+    "食事を楽しむ"
+   ],
+   "ghiChu": "Cách viết đúng và thông dụng là 楽しむ (có chữ し ở giữa). Là tha động từ đi với を, khác với tính từ 楽しい (vui vẻ) mô tả cảm xúc."
+  },
+  {
+   "chu": "ごらんになる",
+   "doc": "ごらんになる",
+   "romaji": "goranninaru",
+   "loai": "v",
+   "nghia": "xem, nhìn (tôn kính ngữ của 見る)",
+   "cap": "N4",
+   "viDu": "先生はその映画をごらんになりましたか。",
+   "viDuDoc": "せんせいはそのえいがをごらんになりましたか。",
+   "viDuNghia": "Thầy đã xem bộ phim đó chưa ạ?",
+   "cumTu": [
+    "写真をごらんになる",
+    "テレビをごらんになる",
+    "ごらんください"
+   ],
+   "ghiChu": "Là tôn kính ngữ của 見る (cũng viết ご覧になる), chỉ dùng cho hành động của người trên, tuyệt đối không dùng cho bản thân. Khi mời người trên xem, dùng dạng ngắn hơn là ごらんください."
+  },
+  {
+   "chu": "チェックする",
+   "doc": "チェックする",
+   "romaji": "chekkusuru",
+   "loai": "v",
+   "nghia": "kiểm tra, rà soát; đánh dấu",
+   "cap": "N4",
+   "viDu": "毎日メールをチェックしています。",
+   "viDuDoc": "まいにちメールをチェックしています。",
+   "viDuNghia": "Ngày nào tôi cũng kiểm tra email.",
+   "cumTu": [
+    "メールをチェックする",
+    "答えをチェックする",
+    "名前をチェックする"
+   ],
+   "ghiChu": "Rất phổ biến trong đời sống và công sở cho việc kiểm tra nhanh (email, lỗi sai, danh sách). Khi cần xác nhận kỹ lưỡng hoặc nói trang trọng hơn, người Nhật hay dùng 確認する (かくにんする)."
+  },
+  {
+   "chu": "ワープロ",
+   "doc": "ワープロ",
+   "romaji": "waapuro",
+   "loai": "n",
+   "nghia": "máy đánh chữ điện tử; phần mềm xử lý văn bản",
+   "cap": "N4",
+   "viDu": "父はむかしワープロで手紙を書きました。",
+   "viDuDoc": "ちちはむかしワープロでてがみをかきました。",
+   "viDuNghia": "Ngày xưa bố tôi hay viết thư bằng máy đánh chữ điện tử.",
+   "cumTu": [
+    "ワープロをうつ",
+    "ワープロで書く",
+    "ワープロソフト"
+   ],
+   "ghiChu": "Viết tắt của ワードプロセッサー (word processor). Máy ワープロ chuyên dụng từng phổ biến ở Nhật thập niên 1980–1990 nhưng nay đã nhường chỗ cho パソコン; từ này vẫn còn gặp trong giáo trình N4 cũ."
+  },
+  {
+   "chu": "皆",
+   "doc": "みな",
+   "romaji": "mina",
+   "loai": "pron",
+   "nghia": "mọi người; tất cả",
+   "cap": "N4",
+   "viDu": "クラスの友だちは皆、親切です。",
+   "viDuDoc": "クラスのともだちはみな、しんせつです。",
+   "viDuNghia": "Các bạn trong lớp tôi ai cũng đều tốt bụng.",
+   "cumTu": [
+    "皆さん",
+    "皆で",
+    "皆元気だ"
+   ],
+   "ghiChu": "Chữ 皆 có hai cách đọc: みな mang sắc thái lịch sự hoặc văn viết (như 皆さん - mọi người ơi), còn trong hội thoại thân mật thường đọc là みんな. Ngoài nghĩa 'mọi người', từ này còn chỉ 'tất cả sự vật'."
+  },
+  {
+   "chu": "ごちそう",
+   "doc": "ごちそう",
+   "romaji": "gochisou",
+   "loai": "n",
+   "nghia": "món ăn ngon, bữa tiệc thịnh soạn; sự đãi ăn",
+   "cap": "N4",
+   "viDu": "母がたくさんごちそうを作りました。",
+   "viDuDoc": "ははがたくさんごちそうをつくりました。",
+   "viDuNghia": "Mẹ tôi đã nấu rất nhiều món ăn ngon.",
+   "cumTu": [
+    "ごちそうを作る",
+    "ごちそうする",
+    "ごちそうさまでした"
+   ],
+   "ghiChu": "Thường viết bằng hiragana thay vì chữ Hán 御馳走. Khi dùng thành động từ ごちそうする có nghĩa là 'mời/đãi ai ăn uống' (chủ ngữ là người trả tiền), và rất quen thuộc trong câu ごちそうさまでした sau bữa ăn."
+  },
+  {
+   "chu": "踊り",
+   "doc": "おどり",
+   "romaji": "odori",
+   "loai": "n",
+   "nghia": "điệu múa, vũ điệu, điệu nhảy",
+   "cap": "N4",
+   "viDu": "夏まつりで日本の踊りを見ました。",
+   "viDuDoc": "なつまつりでにほんのおどりをみました。",
+   "viDuNghia": "Tôi đã xem múa truyền thống Nhật Bản ở lễ hội mùa hè.",
+   "cumTu": [
+    "日本の踊り",
+    "踊りを見る",
+    "踊りをならう"
+   ],
+   "ghiChu": "Là danh từ từ động từ 踊る (nhảy múa). 踊り thường gợi đến điệu múa truyền thống hoặc dân gian (như 盆踊り - múa Bon), còn các điệu nhảy hiện đại phương Tây thường gọi là ダンス."
+  },
+  {
+   "chu": "彼ら",
+   "doc": "かれら",
+   "romaji": "karera",
+   "loai": "pron",
+   "nghia": "họ, bọn họ, các anh ấy",
+   "cap": "N4",
+   "viDu": "彼らは同じ大学で勉強しています。",
+   "viDuDoc": "かれらはおなじだいがくでべんきょうしています。",
+   "viDuNghia": "Họ đang học cùng một trường đại học.",
+   "cumTu": [
+    "彼らの家",
+    "彼らと話す",
+    "彼らも来る"
+   ],
+   "ghiChu": "Chỉ nhóm người gồm toàn nam hoặc cả nam lẫn nữ (nếu toàn nữ dùng 彼女たち). Hay dùng trong văn viết hoặc tường thuật; trong giao tiếp lịch sự khi nói về người lớn tuổi hơn nên dùng あの方々 (あのかたがた)."
+  },
+  {
+   "chu": "男性",
+   "doc": "だんせい",
+   "romaji": "dansei",
+   "loai": "n",
+   "nghia": "nam giới, đàn ông",
+   "cap": "N4",
+   "viDu": "あそこに立っている男性は田中さんです。",
+   "viDuDoc": "あそこにたっているだんせいはたなかさんです。",
+   "viDuNghia": "Người đàn ông đang đứng ở đằng kia là anh Tanaka.",
+   "cumTu": [
+    "若い男性",
+    "男性社員",
+    "男性用"
+   ],
+   "ghiChu": "Sắc thái trang trọng, khách quan hơn 男の人; thường dùng trong thông báo, khảo sát hoặc môi trường công sở."
+  },
+  {
+   "chu": "釣る",
+   "doc": "つる",
+   "romaji": "tsuru",
+   "loai": "v",
+   "nghia": "câu (cá)",
+   "cap": "N4",
+   "viDu": "日曜日に川で大きな魚を釣りました。",
+   "viDuDoc": "にちようびにかわでおおきなさかなをつりました。",
+   "viDuNghia": "Hôm Chủ nhật tôi đã câu được một con cá lớn ở sông.",
+   "cumTu": [
+    "魚を釣る",
+    "川で釣る",
+    "海で釣る"
+   ],
+   "ghiChu": "Động từ nhóm 1 (釣ります), đi với trợ từ を cho đối tượng bị câu (魚を釣る). Danh từ 'việc câu cá' là 釣り (つり)."
+  },
+  {
+   "chu": "～ちゃん",
+   "doc": "～ちゃん",
+   "romaji": "chan",
+   "loai": "part",
+   "nghia": "tiếp tố: gọi thân mật (trẻ em, bạn gái, thú cưng)",
+   "cap": "N4",
+   "viDu": "妹のみかちゃんは今年六さいです。",
+   "viDuDoc": "いもうとのみかちゃんはことしろくさいです。",
+   "viDuNghia": "Em gái tôi, bé Mika, năm nay sáu tuổi.",
+   "cumTu": [
+    "赤ちゃん",
+    "おばあちゃん",
+    "花子ちゃん"
+   ],
+   "ghiChu": "Gắn sau tên trẻ nhỏ, bạn thân (nhất là nữ) hoặc thú cưng để tỏ sự thân mật, dễ thương. Không dùng cho người lớn tuổi hơn hay cấp trên."
+  }
+ ]
+}

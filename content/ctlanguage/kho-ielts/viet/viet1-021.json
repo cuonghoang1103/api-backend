@@ -1,0 +1,204 @@
+{
+  "id": "viet1-021",
+  "task": 1,
+  "dang": "pie",
+  "chuDe": "finance",
+  "ten": "Monthly spending of a typical university student, 2005 and 2025",
+  "de": "The pie charts below compare how a typical university student in one country divided their monthly budget among six categories of spending in 2005 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+  "deVi": "Hai biểu đồ tròn dưới đây so sánh cách một sinh viên đại học điển hình tại một quốc gia phân bổ ngân sách hằng tháng cho sáu hạng mục chi tiêu vào năm 2005 và năm 2025.\n\nTóm tắt thông tin bằng cách chọn lọc và báo cáo các đặc điểm chính, đồng thời so sánh ở những chỗ phù hợp.\n\nViết ít nhất 150 từ.",
+  "figure": {
+    "kind": "pie",
+    "title": "Typical university student's monthly budget, 2005 (%)",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "slices": [
+      {
+        "label": "Rent and utilities",
+        "value": 34
+      },
+      {
+        "label": "Food and groceries",
+        "value": 24
+      },
+      {
+        "label": "Books and study materials",
+        "value": 13
+      },
+      {
+        "label": "Transport",
+        "value": 12
+      },
+      {
+        "label": "Leisure and socialising",
+        "value": 11
+      },
+      {
+        "label": "Phone and internet",
+        "value": 6
+      }
+    ]
+  },
+  "figure2": {
+    "kind": "pie",
+    "title": "Typical university student's monthly budget, 2025 (%)",
+    "note": "Số liệu tự đặt cho bài luyện, không phải thống kê thật.",
+    "slices": [
+      {
+        "label": "Rent and utilities",
+        "value": 45
+      },
+      {
+        "label": "Food and groceries",
+        "value": 21
+      },
+      {
+        "label": "Phone and internet",
+        "value": 12
+      },
+      {
+        "label": "Transport",
+        "value": 9
+      },
+      {
+        "label": "Leisure and socialising",
+        "value": 8
+      },
+      {
+        "label": "Books and study materials",
+        "value": 5
+      }
+    ]
+  },
+  "moTaSo": "Two pie charts comparing the percentage breakdown of a typical university student's monthly budget across six spending categories in one country in 2005 and 2025 (each chart totals 100%). In 2005: Rent and utilities 34%, Food and groceries 24%, Books and study materials 13%, Transport 12%, Leisure and socialising 11%, Phone and internet 6%. In 2025: Rent and utilities 45%, Food and groceries 21%, Phone and internet 12%, Transport 9%, Leisure and socialising 8%, Books and study materials 5%. Main features: rent and utilities was by far the largest expense in both years and expanded from 34% to 45% (nearly half the budget); phone and internet was the only other growing category, doubling from 6% (smallest in 2005) to 12% (third largest in 2025); all four other categories shrank as proportions of the budget, with books and study materials falling most sharply from 13% to 5% (becoming the smallest share); food and groceries remained second despite edging down from 24% to 21%; transport and leisure and socialising each dropped by three percentage points (12% to 9% and 11% to 8%). Note that the charts show proportions only, not total cash spent, and give no reasons for the changes.",
+  "danY": [
+    {
+      "phan": "Introduction",
+      "y": "Diễn giải lại đề trong 1 câu: đổi 'divided their monthly budget among six categories of spending' thành 'the breakdown of a typical university student's monthly expenditure across six categories', giữ đủ hai mốc 2005 và 2025."
+    },
+    {
+      "phan": "Overview",
+      "y": "Khái quát hai nhóm biến động (không nêu số liệu): tiền nhà và tiện ích vẫn là khoản chi lớn nhất và phình to thêm vào năm 2025; điện thoại và internet là hạng mục duy nhất khác tăng tỉ trọng, còn bốn hạng mục còn lại đều thu hẹp — rõ nhất là sách và tài liệu học tập."
+    },
+    {
+      "phan": "Body 1",
+      "y": "Gom hai hạng mục TĂNG tỉ trọng (Rent and utilities & Phone and internet): nêu tiền nhà tăng mạnh từ 34% lên 45% (gần một nửa ngân sách); nêu điện thoại và internet tăng gấp đôi từ 6% (nhỏ nhất năm 2005) lên 12% (vươn lên thứ ba năm 2025)."
+    },
+    {
+      "phan": "Body 2",
+      "y": "Gom bốn hạng mục GIẢM tỉ trọng: thực phẩm giữ vị trí thứ hai nhưng giảm nhẹ từ 24% xuống 21%; sách và tài liệu học tập giảm mạnh nhất từ 13% xuống còn 5% (trở thành khoản nhỏ nhất); đi lại và giải trí cùng giảm ba điểm phần trăm (12% xuống 9% và 11% xuống 8%)."
+    }
+  ],
+  "tuVung": [
+    {
+      "en": "the breakdown of monthly expenditure",
+      "vi": "cơ cấu chi tiêu hằng tháng"
+    },
+    {
+      "en": "by far the largest expense",
+      "vi": "khoản chi lớn nhất bỏ xa các mục khác"
+    },
+    {
+      "en": "absorb a greater share of the budget",
+      "vi": "ngốn một phần lớn hơn trong ngân sách"
+    },
+    {
+      "en": "account for a smaller proportion",
+      "vi": "chiếm một tỉ trọng nhỏ hơn"
+    },
+    {
+      "en": "take up + %",
+      "vi": "chiếm (bao nhiêu phần trăm)"
+    },
+    {
+      "en": "decline in relative terms",
+      "vi": "giảm xét về mặt tỉ trọng"
+    },
+    {
+      "en": "edge down from A to B",
+      "vi": "nhích giảm nhẹ từ A xuống B"
+    },
+    {
+      "en": "the smallest outlay",
+      "vi": "khoản chi nhỏ nhất"
+    },
+    {
+      "en": "contract by three percentage points",
+      "vi": "thu hẹp ba điểm phần trăm"
+    },
+    {
+      "en": "in both years",
+      "vi": "trong cả hai năm"
+    }
+  ],
+  "mau": [
+    {
+      "band": "Band 7.0",
+      "s": "The two pie charts show how a typical university student in one country spent their monthly budget on six categories in 2005 and 2025.\n\nOverall, rent and utilities occupied the biggest part of the budget in the both years, and its percentage grew significantly. In addition, phone and internet also increased, while the other four categories decreased over the period.\n\nFirstly, in 2005, students spent 34% of their monthly money on rent and utilities, and this figure went up to 45% in 2025. Moreover, spending for phone and internet became double, rising from 6% in 2005 to 12% in 2025. As a result, it moved from the smallest category to third largest category.\n\nSecondly, food and groceries was the second biggest expense in both years, although it fell slightly from 24% to 21%. Furthermore, books and study materials dropped sharply from 13% to 5%, which made it the lowest category in 2025. Finally, both transport and leisure and socialising declined slightly, with transport falling from 12% to 9% and leisure falling from 11% to 8%.",
+      "nhanXet": [
+        "**TA** Báo cáo đủ cả 6 hạng mục ở hai mốc thời gian, có overview đúng hướng (2 hạng mục tăng, 4 hạng mục giảm) và không suy diễn nguyên nhân. Tuy nhiên bài còn hơi liệt kê từng mục, chưa nhấn mạnh được các chi tiết giàu sức so sánh như tiền nhà chạm gần một nửa ngân sách (45%) hay việc đi lại và giải trí có mức giảm điểm phần trăm hoàn toàn bằng nhau.",
+        "**CC** Phân nhóm hai thân bài hợp lý (nhóm tăng / nhóm giảm), nhưng chuỗi từ nối đầu câu quá dày và dễ đoán: \"In addition\", \"Firstly\", \"Moreover\", \"As a result\", \"Secondly\", \"Furthermore\", \"Finally\".",
+        "**LR** Còn một vài cụm kém tự nhiên hoặc chưa chuẩn sắc thái học thuật: \"occupied the biggest part\" (nên dùng \"accounted for the largest share\"), \"monthly money\" (nên dùng \"monthly budget / expenditure\"), \"became double\" (nên dùng động từ \"doubled\") và \"the lowest category\" (nên dùng \"the smallest share / outlay\").",
+        "**GRA** Viết được câu phức có mệnh đề quan hệ không xác định (\", which made it…\") và cấu trúc \"with + N + V-ing\", đa số câu đúng ngữ pháp. Tuy nhiên còn 3 lỗi nhỏ phổ biến của người Việt: thừa mạo từ \"the\" trong \"in the both years\" (đúng: \"in both years\"), sai giới từ \"spending for\" (đúng: \"spending on\"), và thiếu \"the\" trước số thứ tự trong \"to third largest category\" (đúng: \"to the third-largest category\").",
+        "**Muốn lên band 8.0** Sửa 3 lỗi mạo từ và giới từ trên; thay chuỗi từ nối liệt kê bằng chuyển ý theo nghĩa (\"By contrast\") và \"respectively\" để gộp hai mục có cùng mức giảm; dùng thêm thì quá khứ hoàn thành (\"by 2025 this proportion had risen\") và cụm ước lượng tự nhiên (\"nearly half of the entire budget\")."
+      ]
+    },
+    {
+      "band": "Band 8.0",
+      "s": "The two pie charts illustrate the breakdown of a typical university student's monthly expenditure across six categories in one country in 2005 and 2025.\n\nOverall, rent and utilities remained by far the largest expense in both years and absorbed an even greater share of the budget in 2025. Phone and internet was the only other category to expand, whereas all four remaining areas — most notably books and study materials — accounted for smaller proportions twenty years later.\n\nIn 2005, rent and utilities took up 34% of monthly spending, and by 2025 this proportion had risen sharply to 45%, representing nearly half of the entire budget. The only other item to grow was phone and internet, whose share doubled from 6% — the smallest slice in 2005 — to 12% in 2025, making it the third-largest expense.\n\nBy contrast, every other category declined in relative terms. Food and groceries stayed in second place, edging down from 24% to 21%. Books and study materials experienced the steepest drop, falling from 13% to just 5% and becoming the smallest outlay. Transport and leisure and socialising each contracted by three percentage points, dropping from 12% to 9% and from 11% to 8% respectively.",
+      "nhanXet": [
+        "**TA** Đáp ứng trọn vẹn mọi khía cạnh của Task 1: mở bài diễn giải sắc gọn; overview hai câu không số liệu nhưng bao quát cả hạng mục dẫn đầu, hạng mục duy nhất khác tăng lên và mức giảm nổi bật nhất ở sách vở. Thân bài báo cáo đầy đủ 12 số liệu theo nhóm tăng/giảm, kết hợp so sánh giàu giá trị (\"nearly half of the entire budget\", đổi vị trí từ nhỏ nhất lên thứ ba, mức giảm đồng đều ba điểm phần trăm) mà không suy đoán nguyên nhân và không nhầm tỉ trọng với số tiền tuyệt đối.",
+        "**CC** Bố cục 4 đoạn mạch lạc, mỗi thân bài đảm nhận một xu hướng đối lập rõ rệt (mở thân 2 bằng \"By contrast\"). Cách gộp hai hạng mục cuối bằng \"each contracted by three percentage points… respectively\" gọn gàng, tránh lối kể từng lát bánh.",
+        "**LR** Vốn từ miêu tả chi tiêu và tỉ trọng phong phú, chuẩn xác: \"breakdown of… monthly expenditure\", \"by far the largest expense\", \"absorbed an even greater share\", \"declined in relative terms\", \"edging down\", \"the smallest outlay\", \"contracted by three percentage points\". Không lặp từ máy móc.",
+        "**GRA** Sử dụng linh hoạt và chuẩn xác nhiều cấu trúc nâng cao: thì quá khứ hoàn thành với \"by 2025\" (\"had risen sharply to 45%\"), mệnh đề quan hệ sở hữu \"whose share doubled\", cụm phân từ mở rộng (\"representing nearly half…\", \"edging down…\", \"falling from… and becoming…\"), cùng cụm chen gạch ngang làm rõ thứ hạng. Toàn bài không có lỗi ngữ pháp."
+      ]
+    }
+  ],
+  "soSanh78": [
+    {
+      "tieuChi": "TA",
+      "band7": "Nêu đủ 12 con số nhưng trình bày lần lượt từng lát bánh, chưa làm nổi bật ý nghĩa của mức 45% (gần nửa ngân sách) hay sự tương đồng mức giảm giữa đi lại và giải trí.",
+      "band8": "Chuyển số liệu thành nhận định so sánh sắc bén (\"representing nearly half of the entire budget\", \"each contracted by three percentage points\") và diễn đạt chính xác bản chất tỉ lệ (\"declined in relative terms\")."
+    },
+    {
+      "tieuChi": "CC",
+      "band7": "Dùng dày đặc từ nối đầu câu kiểu khuôn mẫu (\"In addition\", \"Firstly\", \"Moreover\", \"As a result\", \"Secondly\", \"Furthermore\", \"Finally\").",
+      "band8": "Chỉ cần \"Overall\" và \"By contrast\" để mở đoạn, nối ý bên trong bằng tham chiếu (\"this proportion\", \"The only other item\") và cấu trúc song song kèm \"respectively\"."
+    },
+    {
+      "tieuChi": "LR",
+      "band7": "Còn các cách diễn đạt thiếu tự nhiên như \"occupied the biggest part\", \"monthly money\", \"became double\" và \"the lowest category\".",
+      "band8": "Dùng bộ từ chuyên dụng cho biểu đồ chi tiêu một cách tự nhiên: \"breakdown of… expenditure\", \"largest expense\", \"smallest outlay\", \"edging down\" và \"contracted by\"."
+    },
+    {
+      "tieuChi": "GRA",
+      "band7": "Mắc ba lỗi nhỏ về mạo từ và giới từ: \"in the both years\", \"spending for phone and internet\" và \"to third largest category\".",
+      "band8": "Kết hợp chuẩn xác quá khứ hoàn thành (\"by 2025 this proportion had risen\"), mệnh đề quan hệ sở hữu (\"whose share doubled\") và các cụm phân từ mà không mắc lỗi nào."
+    }
+  ],
+  "loiNguoiViet": [
+    {
+      "sai": "Rent and utilities took the biggest part in the both years.",
+      "dung": "Rent and utilities accounted for the largest share in both years.",
+      "viSao": "Không đặt mạo từ \"the\" trước \"both\" (viết \"in both years\" hoặc \"in both of the years\"); đồng thời dùng \"account for the largest share\" tự nhiên hơn \"take the biggest part\"."
+    },
+    {
+      "sai": "Spending for phone and internet became double in 2025.",
+      "dung": "Spending on phone and internet doubled in 2025.",
+      "viSao": "\"Spend/spending\" luôn đi với giới từ \"on\" (không dùng \"for\"), và động từ \"double\" tự nó đã mang nghĩa \"tăng gấp đôi\", không viết \"become double\"."
+    },
+    {
+      "sai": "Students spent more money on rent in 2025 than in 2005.",
+      "dung": "Rent accounted for a larger proportion of the monthly budget in 2025 than in 2005.",
+      "viSao": "Biểu đồ tròn chỉ cho biết TỈ TRỌNG (%) mà không cho tổng số tiền ngân sách; nếu tổng ngân sách thay đổi, tỉ trọng tăng chưa chắc đồng nghĩa số tiền tuyệt đối tăng."
+    },
+    {
+      "sai": "Phone and internet moved to third largest category.",
+      "dung": "Phone and internet became the third-largest category.",
+      "viSao": "Trước số thứ tự kết hợp so sánh nhất (\"third-largest\", \"second-biggest\") bắt buộc phải có mạo từ \"the\"."
+    },
+    {
+      "sai": "Books fell to 5% because students now read PDF files online.",
+      "dung": "Books and study materials fell sharply from 13% to 5%, becoming the smallest outlay.",
+      "viSao": "Biểu đồ không nêu lý do; tự thêm giải thích về tài liệu PDF là suy đoán ngoài số liệu, dễ bị trừ điểm Task Achievement."
+    }
+  ]
+}

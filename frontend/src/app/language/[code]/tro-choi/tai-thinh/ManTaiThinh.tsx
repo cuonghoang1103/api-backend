@@ -16,9 +16,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Gau, { type TamTrangGau } from '../Gau';
 import { ChuNhat, noi, imTieng, tieng } from '../Chung';
 import {
-  SinhSo, anhTu, chonMoi, docSoNho, ghiTraLoi, maVanMoi, xepTheoSoNho, TEN_HOP,
-  type KetQuaVan, type LuaChon, type MucTroChoi,
+  SinhSo, TEN_CHU, anhTu, chonMoi, docSoNho, ghiTraLoi, maVanMoi, xepTheoSoNho, TEN_HOP,
+  type MucTroChoi, type NnGame,
 } from '../khung';
+import type { ManProps } from '../TrangGame';
 import s from './taithinh.module.css';
 
 type Kieu = 'nghe-chu' | 'nghe' | 'anh-chu';
@@ -26,11 +27,8 @@ type Cau = { so: number; muc: MucTroChoi; kieu: Kieu; luaChon: MucTroChoi[]; lan
 type Den = 'cho' | 'dung' | 'sua' | 'sai';
 
 const SO_TU_VAN = 12;
-const NHAN_KIEU: Record<Kieu, string> = {
-  'nghe-chu': 'Nghe + nhìn chữ → chạm đúng ảnh',
-  nghe: 'Chỉ nghe → chạm đúng ảnh',
-  'anh-chu': 'Nhìn ảnh → chạm đúng chữ Nhật',
-};
+const nhanKieu = (k: Kieu, nn: NnGame) => (k === 'nghe-chu' ? 'Nghe + nhìn chữ → chạm đúng ảnh' : k === 'nghe' ? 'Chỉ nghe → chạm đúng ảnh' : `Nhìn ảnh → chạm đúng ${TEN_CHU[nn]}`);
+const HOI_TEN: Record<NnGame, string> = { ja: 'Cái này tiếng Nhật gọi là gì?', zh: 'Cái này tiếng Trung gọi là gì?', en: 'What is this in English?' };
 
 /** Dây đèn lồng — tiến độ của ván. */
 export function DayDen({ den, hienTai }: { den: Den[]; hienTai?: number }) {
@@ -59,9 +57,8 @@ export function CanhLeHoiXemThu() {
   );
 }
 
-export default function ManTaiThinh({ luaChon, de, onXong, onThoat }: {
-  luaChon: LuaChon; de: MucTroChoi[]; onXong: (kq: KetQuaVan) => void; onThoat: () => void;
-}) {
+export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }: ManProps) {
+  const de = deGoc as MucTroChoi[];
   const tinhGio = luaChon.cheDo === '60-giay';
   const R = useRef<{
     rng: SinhSo; hang: MucTroChoi[]; goc: string[]; viTri: number; lanSai: Map<string, number>; so: number; diem: number; combo: number; comboMax: number;
@@ -82,35 +79,35 @@ export default function ManTaiThinh({ luaChon, de, onXong, onThoat }: {
     const r = R.current; if (!r || r.xong) return;
     r.xong = true; window.clearTimeout(r.hen); imTieng();
     xongRef.current({
-      game: 'tai-thinh', nn: 'ja', cheDo: luaChon.cheDo, diem: r.diem, dung: r.dung, sai: r.sai, chang: 0,
+      game: 'tai-thinh', nn, cheDo: luaChon.cheDo, diem: r.diem, dung: r.dung, sai: r.sai, chang: 0,
       thoiGianMs: Math.min(tinhGio ? 60_000 : 3 * 3600_000, performance.now() - r.batDau), comboMax: r.comboMax, tuSai: r.tuSai, tuDung: r.tuDung, maVan: r.maVan, ly,
     });
-  }, [luaChon.cheDo, tinhGio]);
+  }, [luaChon.cheDo, nn, tinhGio]);
 
   const cauKe = useCallback(() => {
     const r = R.current; if (!r || r.xong) return;
     if (r.viTri >= r.hang.length) {
       if (!tinhGio) { ket('Xong ván'); return; }
-      r.hang = r.hang.concat(xepTheoSoNho(de, docSoNho('ja'), r.rng).slice(0, SO_TU_VAN));
+      r.hang = r.hang.concat(xepTheoSoNho(de, docSoNho(nn), r.rng).slice(0, SO_TU_VAN));
     }
     const muc = r.hang[r.viTri++]!;
-    const hop = docSoNho('ja')[muc.k]?.h ?? 0;
+    const hop = docSoNho(nn)[muc.k]?.h ?? 0;
     const lanHai = (r.lanSai.get(muc.k) ?? 0) > 0;
     const kieu: Kieu = luaChon.cachHien === 'nghe' ? 'nghe' : luaChon.cachHien === 'chu' ? 'anh-chu'
       : lanHai || hop <= 1 ? 'nghe-chu' : hop === 2 ? 'nghe' : 'anh-chu';
     r.so += 1;
-    const c: Cau = { so: r.so, muc, kieu, luaChon: r.rng.xao([muc, ...chonMoi(muc, de, 3, r.rng)]), lanHai, hop };
+    const c: Cau = { so: r.so, muc, kieu, luaChon: r.rng.xao([muc, ...chonMoi(muc, de, 3, r.rng, true)]), lanHai, hop };
     setChon(null); setCau(c); setGau(kieu === 'anh-chu' ? 'cho' : 'nghe');
     r.batDauCau = performance.now();
     if (kieu !== 'anh-chu') doc(muc);
     // Tải trước ảnh của câu sau.
     const sau = r.hang[r.viTri];
     if (sau) { const i = new Image(); i.src = anhTu(sau.anh); }
-  }, [de, doc, ket, luaChon.cachHien, tinhGio]);
+  }, [de, doc, ket, luaChon.cachHien, nn, tinhGio]);
 
   useEffect(() => {
     const rng = new SinhSo(SinhSo.seedMoi());
-    const hang = xepTheoSoNho(de, docSoNho('ja'), rng).slice(0, SO_TU_VAN);
+    const hang = xepTheoSoNho(de, docSoNho(nn), rng).slice(0, SO_TU_VAN);
     R.current = { rng, hang, goc: hang.map((m) => m.k), viTri: 0, lanSai: new Map(), so: 0, diem: 0, combo: 0, comboMax: 0, dung: 0, sai: 0, tuSai: [], tuDung: [], batDau: performance.now(), batDauCau: 0, maVan: maVanMoi(), xong: false, hen: 0 };
     setDen(tinhGio ? [] : hang.map(() => 'cho'));
     const t = window.setTimeout(cauKe, 500);
@@ -138,7 +135,7 @@ export default function ManTaiThinh({ luaChon, de, onXong, onThoat }: {
       const diem = 10 + Math.min(10, r.combo * 2) + (nhanh ? 5 : 0);
       r.combo += 1; r.comboMax = Math.max(r.comboMax, r.combo); r.diem += diem; r.dung += 1; r.tuDung.push(cau.muc);
       // Câu làm lại sau khi sai KHÔNG đẩy từ lên hộp — phải đúng ngay lần đầu ở ván sau mới lên.
-      if (!cau.lanHai) ghiTraLoi('ja', cau.muc.k, true);
+      if (!cau.lanHai) ghiTraLoi(nn, cau.muc.k, true);
       tieng.dung(r.combo); setGau(r.combo >= 5 ? 'wow' : 'vui');
       setCong({ id: cau.so, chu: `+${diem}${nhanh ? ' ⚡' : ''}` });
       if (!tinhGio) setDen((d) => d.map((x, i) => (i === viTriDen ? (cau.lanHai ? 'sua' : 'dung') : x)));
@@ -146,7 +143,7 @@ export default function ManTaiThinh({ luaChon, de, onXong, onThoat }: {
       r.hen = window.setTimeout(cauKe, tinhGio ? 850 : cau.kieu === 'anh-chu' ? 1900 : 1500);
     } else {
       r.combo = 0; r.sai += 1; r.tuSai.push(cau.muc);
-      ghiTraLoi('ja', cau.muc.k, false);
+      ghiTraLoi(nn, cau.muc.k, false);
       const lan = (r.lanSai.get(cau.muc.k) ?? 0) + 1;
       r.lanSai.set(cau.muc.k, lan);
       if (lan <= 2) r.hang.splice(Math.min(r.hang.length, r.viTri + 3), 0, cau.muc);
@@ -156,7 +153,7 @@ export default function ManTaiThinh({ luaChon, de, onXong, onThoat }: {
       if (tinhGio) r.hen = window.setTimeout(cauKe, 1700);
     }
     setHud((h) => ({ ...h, diem: r.diem, combo: r.combo }));
-  }, [cau, cauKe, chon, doc, tinhGio]);
+  }, [cau, cauKe, chon, doc, nn, tinhGio]);
 
   // Bàn phím: 1–4 chọn, Space nghe lại, Enter tiếp.
   useEffect(() => {
@@ -194,7 +191,7 @@ export default function ManTaiThinh({ luaChon, de, onXong, onThoat }: {
             <div className={s.gauDe}><Gau phuKien="tai-nghe" tamTrang={gau} size={96} /></div>
             <div className={s.deGiua}>
               <div className={s.kieu}>
-                {NHAN_KIEU[cau.kieu]}
+                {nhanKieu(cau.kieu, nn)}
                 <span className={s.hopNhan} data-h={cau.hop}>{cau.lanHai ? 'Gặp lại' : TEN_HOP[cau.hop]}</span>
               </div>
               {cau.kieu === 'anh-chu' ? (
@@ -211,11 +208,11 @@ export default function ManTaiThinh({ luaChon, de, onXong, onThoat }: {
               <div className={s.deChu}>
                 {(cau.kieu === 'nghe-chu' || (daDap && cau.kieu === 'nghe')) && <ChuNhat jp={cau.muc.jp} kana={luaChon.kana} className={s.deNhat} />}
                 {cau.kieu === 'nghe' && !daDap && <span className={s.deAn}>Nghe kỹ nhé — chưa hiện chữ</span>}
-                {cau.kieu === 'anh-chu' && !daDap && <span className={s.deAn}>Cái này tiếng Nhật gọi là gì?</span>}
+                {cau.kieu === 'anh-chu' && !daDap && <span className={s.deAn}>{HOI_TEN[nn]}</span>}
                 {daDap && (
                   <span className={s.deGiai}>
                     {cau.kieu === 'anh-chu' && <ChuNhat jp={cau.muc.jp} className={s.deNhat} />}
-                    <em>{cau.muc.ro}</em> = <b>{cau.muc.nghia}</b>
+                    {cau.muc.ro && <><em>{cau.muc.ro}</em> = </>}<b>{cau.muc.nghia}</b>
                   </span>
                 )}
               </div>

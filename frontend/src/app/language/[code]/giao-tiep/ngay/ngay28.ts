@@ -501,7 +501,7 @@ export const NGAY_28: Lesson[] = [
         title: 'Người Việt hay nói sai — 9 lỗi thật khi nói về bản thân',
         items: [
           "~~I study here since 2022.~~ / ~~I am studying here since 2022.~~ → **I've been studying here since 2022.** Có since / for kéo tới nay thì dùng hiện tại hoàn thành (tiếp diễn).",
-          "~~I have been knowing him for two years.~~ → **I've known him for two years.** know, have, like, be không dùng -ing.",
+          "~~I have been knowing him for two years.~~ → **I've known him for two years.** Động từ chỉ trạng thái (know, like, own, have nghĩa là \"có\") không dùng -ing. (have nghĩa là \"ăn, trải qua\" thì vẫn được: I'm having lunch.)",
           '~~I was born in 2004 in… In 2022 I entered university…~~ → mở bằng **hiện tại**: "At the moment I\'m in my final year…". Kể theo năm là đọc CV.',
           "~~I'm a fresher.~~ → **I'm a recent graduate. / a junior developer.** Ở Việt Nam \"fresher\" là người mới vào nghề; ở Anh, fresher là **sinh viên năm nhất**.",
           '~~My hobbies are reading books, listening to music and travelling.~~ → chọn **một** sở thích có chi tiết: "**I\'ve been getting into** street photography lately." Ba sở thích chung chung không ai nhớ.',

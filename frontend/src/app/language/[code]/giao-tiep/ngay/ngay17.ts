@@ -491,7 +491,7 @@ export const NGAY_17: Lesson[] = [
         items: [
           '~~If I will be late, I will message you.~~ → **If I\'m late, I\'ll message you.** Lỗi số một của câu điều kiện: vế If **không** dùng will, dù nghĩa là tương lai. Tiếng Việt "nếu mai tôi sẽ đến muộn" nghe được, tiếng Anh thì không.',
           '~~You are mute.~~ → **You\'re on mute.** / **You\'re muted.** Tính từ "mute" đứng một mình nghĩa là **câm**. Thiếu chữ "on" là câu thành hơi kỳ.',
-          '~~Do you see my screen?~~ → **Can you see my screen?** Hỏi người kia có thấy, có nghe được không thì dùng **can**: Can you see…? Can you hear…?',
+          '~~Do you see my screen?~~ → **Can you see my screen?** Hỏi người kia có thấy, có nghe được không thì dùng **can**: Can you see…? Can you hear…? ("Do you see…?" vẫn có người nói, nhưng Can you là câu chuẩn.)',
           '~~Let me to share my screen.~~ → **Let me share my screen.** Sau let me là động từ nguyên mẫu **không có to**.',
           '~~My internet is weak.~~ → **My connection is a bit unstable.** / **My Wi-Fi is really slow today.** "weak" nghe như dịch từng chữ. Người bản xứ nói về **connection**, **Wi-Fi**, **signal**.',
           '~~Sorry, I speak first.~~ (khi hai người cùng nói) → **Sorry, go ahead.** / **You first.** Phép lịch sự khi nói chồng là **nhường lời**, không phải giành lời. Ai nhường trước là người lịch sự.',

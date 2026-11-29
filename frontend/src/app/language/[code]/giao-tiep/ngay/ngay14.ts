@@ -531,7 +531,7 @@ export const NGAY_14: Lesson[] = [
           '~~Did you ever eat bún chả?~~ (với ý "đã bao giờ chưa", trong lúc nói trang trọng) → **Have you ever tried bún chả?** Người Mỹ có nói "Did you ever…?" khi nói nhanh, nhưng bạn dùng Have you ever là luôn đúng.',
           '~~How much is your salary? · How much did you pay for that?~~ → hỏi chuyện khác: **How are you finding the new project?** Tiền là chủ đề riêng tư (xem bảng chủ đề ở trên).',
           '~~Yes, he\'s terrible!~~ (khi bị rủ nói xấu sếp) → **I\'m not sure. I\'m still new.** Đồng ý một lần là bạn thành "người cùng phe" trong câu chuyện người khác kể lại.',
-          '~~I have been to Đà Lạt 2 times.~~ → **I\'ve been to Đà Lạt twice.** Hai lần nói **twice**, một lần **once**; từ ba trở lên mới "three times".',
+          '~~I have been to Đà Lạt 2 times.~~ → **I\'ve been to Đà Lạt twice.** Hai lần người bản xứ thường nói **twice**, một lần **once**; từ ba trở lên mới "three times". ("two times" vẫn có người nói, nhất là ở Mỹ, nhưng twice tự nhiên hơn.)',
         ],
       },
 

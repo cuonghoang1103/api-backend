@@ -4,6 +4,7 @@
  * ⚠️ Khi soạn chi tiết: mọi demo tấn công chỉ chạy trên ứng dụng thử CỐ Ý có lỗ (tự dựng, cục bộ) — không nhắm vào hệ thống thật.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './web-security/_da-soan.mjs';
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -22,7 +23,7 @@ export default {
     requirements: 'Biết Node.js/Express và HTML/JavaScript cơ bản. Nên học trước khoá Authentication, Docker (để chạy app thử) và Git.',
     documentsNote: 'Tài liệu chính: owasp.org/Top10 • OWASP Cheat Sheet Series • OWASP API Security Top 10 • PortSwigger Web Security Academy • MDN Web Security.',
   },
-  sections: khung('sec', [
+  sections: daSoan(khung('sec', [
     ['Section 0 — Security as a developer skill', 'Mục 0 — Bảo mật là kỹ năng của lập trình viên', 'Tư duy bảo mật và phòng thí nghiệm an toàn để học.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What web security is, and why every developer owns it', 'Bắt đầu tại đây (1/2) — Bảo mật web là gì, và vì sao lập trình viên nào cũng phải biết', 'Bảo mật bằng hình ảnh đời thường · OWASP và Top 10 ra đời thế nào · Bảo mật trong phỏng vấn · Đạo đức: chỉ thử trên hệ thống của mình'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — Real breaches, and how to study without getting lost', 'Bắt đầu tại đây (2/2) — Những vụ lộ lọt thật, và cách học không lạc hướng', 'Vụ lộ lọt có nguồn (Equifax 2017, lộ khoá trên GitHub…) · Sai lầm của sinh viên · Lộ trình học'],
@@ -95,5 +96,5 @@ export default {
       ['test', 'Regression tests so they never return', 'Test hồi quy để lỗ không quay lại', 'Test bảo mật trong CI'],
       ['bao-cao', 'Writing the security report', 'Viết báo cáo bảo mật', 'Mức độ · Bằng chứng · Khuyến nghị · Checklist cả khoá'],
     ]],
-  ]),
+  ])),
 };

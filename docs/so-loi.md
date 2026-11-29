@@ -1583,3 +1583,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
   - iOS làm cùng đặc tả (ios-app f580677).
 - **Ảnh hưởng:** người học bị ngợp và không có thứ tự học. Mục lục web của mọi khoá có furigana đều hiện cú pháp thô.
 - **Bài học:** khoá có nhiều nguồn mục thì phải xuất kèm thứ tự học. Giao diện danh sách nào in chữ do nội dung sinh ra cũng phải đi qua bộ render chung (`<Inline>`), không in chuỗi trần.
+
+## 29/11/2026 — Bộ kiểm mốc video (kiem-moc) báo động giả với khung nhomTu
+- **Triệu chứng:** jp-b8-tv1/tv2 trượt cửa với 6/31 lỗi `✗ [C.tu] cothe2: không có câu 6`, dù cảnh cothe2 dùng đúng câu 0–5.
+- **Nguyên nhân:** `video-bai-giang/scratchpad/tst/kiem-moc.mts` cắt thân cảnh từ `useCanh('id')` tới `useCanh('` kế tiếp. Khung `nhomTu` gọi `useCanh(id)` (biến) nên không có ranh giới ⇒ C.tu của các component sau bị tính vào cảnh trước.
+- **Cách sửa:** cắt thân cảnh cả ở `\nconst [A-Z]…`, `\nfunction [A-Z]` và `useCanh(` không có nháy. Kiểm 7 tập mẫu (agl/lgz/nst/mgo/jp): trước và sau đều 0 lỗi, jp-b8-tv1/tv2 từ 6/31 ⇒ 0.
+- **Ảnh hưởng:** 2 tập video tiếng Nhật Bài 8 kẹt ở cửa kiểm; Gemini sửa 2 vòng vô ích.
+- **Bài học:** lỗi kiểm lặp lại sau khi đã sửa ⇒ nghi chính bộ kiểm trước khi bắt nội dung sửa tiếp.

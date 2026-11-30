@@ -261,6 +261,15 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/tech-trends/tieng-anh-giao-tiep', nap: () => import('@/app/tech-trends/tieng-anh-giao-tiep/page') },
   { mau: '/tech-trends/viec-lam-claude-code', nap: () => import('@/app/tech-trends/viec-lam-claude-code/page') },
   { mau: '/tech-trends/:slug', nap: () => import('@/app/tech-trends/[slug]/page') },
+  /* ⌨️ Từ điển lệnh (30/11/2026) — trang web là server component async (SSR cho SEO) nên app nạp THẲNG thành phần client
+     (tự gọi API khi không có dữ liệu SSR). Tĩnh `/nhom/:nhom` đứng TRƯỚC `/:slug`. */
+  { mau: '/tu-dien-lenh', nap: () => import('@/components/tu-dien-lenh/TrangTuDien') },
+  { mau: '/tu-dien-lenh/nhom/:nhom', nap: () => import('@/components/tu-dien-lenh/TrangTuDien') },
+  { mau: '/tu-dien-lenh/:slug', nap: () => import('@/components/tu-dien-lenh/TrangLenh') },
+  /* 🧭 Khám phá cùng CuongMini (30/11/2026) — trang web là server component async (SSR) ⇒ app nạp THẲNG thành phần
+     client; không có dữ liệu SSR thì nó tự gọi `GET /kham-pha` (đọc `?dm=`/`?q=` từ URL, `:slug` qua useParams). */
+  { mau: '/kham-pha', nap: () => import('@/components/kham-pha/KhamPhaTrangChu') },
+  { mau: '/kham-pha/:slug', nap: () => import('@/components/kham-pha/KhamPhaXem') },
 
   /* ═══ MƯỜI CÂY CÒN LẠI — 22/08/2026 ═══════════════════════════
      Đo trước khi làm: 60 tệp · 13.928 dòng · 39 chỗ dính Next.js, TOÀN BỘ là
@@ -448,6 +457,10 @@ export const GOC_WEB: readonly string[] = [
   '/maker-lab', '/creator', '/projects', '/exp-hub',
   '/finance', '/forum', '/saved', '/profile', '/ho-so',
   '/tech-trends',
+  /* Từ điển lệnh (30/11/2026). */
+  '/tu-dien-lenh',
+  /* Khám phá cùng CuongMini (30/11/2026). */
+  '/kham-pha',
   /* Phòng lab mô phỏng (01/11/2026): `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`. */
   '/cpu-lab', '/os-lab', '/net-lab',
   /* Phòng thi mô phỏng (22/11/2026) — cây con web bên trong màn native `/exam`. */

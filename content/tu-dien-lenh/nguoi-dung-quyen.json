@@ -1,0 +1,2986 @@
+{
+ "nhom": "nguoi-dung-quyen",
+ "lenh": [
+  {
+   "slug": "whoami",
+   "ten": "whoami",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In ra tên tài khoản hiệu lực (effective user) đang chạy tiến trình hiện tại.",
+   "moTa": "whoami in ra tên người dùng mà hệ điều hành đang dùng để xét quyền cho lệnh hiện tại, tương đương hoàn toàn với `id -un`. Lệnh này rất hữu ích khi bạn vừa chuyển quyền bằng `su` hoặc `sudo`, đăng nhập SSH nhiều máy chủ cùng lúc, hoặc kiểm tra bên trong shell script và container Docker để biết chính xác tiến trình đang chạy dưới tài khoản nào.",
+   "lienTuong": "Như liếc xuống bảng tên đeo trước ngực để chắc chắn mình đang đứng ở vai nhân viên thường hay quản trị viên.",
+   "cuPhap": [
+    "whoami"
+   ],
+   "tuyChon": [
+    {
+     "co": "--help",
+     "giai": "(GNU/Linux) In hướng dẫn sử dụng ngắn rồi thoát. Bản BSD trên macOS không nhận cờ này."
+    },
+    {
+     "co": "--version",
+     "giai": "(GNU/Linux) In thông tin phiên bản của lệnh thuộc GNU coreutils rồi thoát. Không có trên macOS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra tài khoản đang dùng",
+     "lenh": "whoami",
+     "giai": "In tên người dùng hiện tại của phiên terminal.",
+     "ketQua": "minh"
+    },
+    {
+     "tieuDe": "Kiểm tra tài khoản hiệu lực khi chạy qua sudo",
+     "lenh": "sudo whoami",
+     "giai": "Xác nhận lệnh được chạy dưới quyền `root` khi có tiền tố `sudo`.",
+     "ketQua": "root"
+    },
+    {
+     "tieuDe": "Kiểm tra quyền root trong một dòng lệnh điều kiện",
+     "lenh": "[ \"$(whoami)\" = \"root\" ] && echo \"Đang chạy với quyền root\" || echo \"Tài khoản thường\"",
+     "giai": "Thường dùng ở đầu script cài đặt để nhắc người dùng chạy bằng `sudo` nếu cần."
+    },
+    {
+     "tieuDe": "Tạo thư mục tạm gắn tên người dùng hiện tại",
+     "lenh": "mkdir -p \"/tmp/backup-$(whoami)\"",
+     "giai": "Dùng command substitution `$(whoami)` để tránh trùng thư mục giữa nhiều người dùng trên cùng một máy."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "whoami: cannot find name for user ID 1005",
+     "nguyenNhan": "Thường gặp trong container Docker chạy với `--user 1005` khi UID 1005 không có dòng khai báo trong `/etc/passwd`.",
+     "sua": "Dùng `id -u` thay cho `whoami` trong script, hoặc tạo user tương ứng với UID đó trong Dockerfile."
+    },
+    {
+     "loi": "whoami: illegal option -- x",
+     "nguyenNhan": "Truyền thêm cờ (vd `whoami -x`, `whoami --help`) trên macOS: bản BSD của `whoami` không nhận tuỳ chọn nào, in lỗi này kèm dòng `usage: whoami`.",
+     "sua": "Chạy đúng `whoami` không kèm cờ; nếu cần nhiều thông tin hơn, dùng lệnh `id`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Lệnh `whoami` cho kết quả giống hệt `id -un`; muốn xem thêm UID, GID và danh sách nhóm thì dùng `id`.",
+    "Phân biệt `whoami` (user hiệu lực sau khi `sudo`) với `who am i` (user đăng nhập gốc ban đầu vào phiên terminal)."
+   ],
+   "khacBiet": "Linux (GNU coreutils) có `--help` và `--version`; macOS (BSD) không nhận bất kỳ cờ nào. Windows cũng có lệnh `whoami` tích hợp sẵn nhưng in theo dạng `TENMAY\\tenuser` và có bộ cờ riêng như `/all` (xem mục `whoami (cmd)`).",
+   "lienQuan": [
+    "id",
+    "who",
+    "groups",
+    "su",
+    "sudo",
+    "cmd-whoami"
+   ],
+   "muonLam": [
+    "xem mình đang là user nào",
+    "kiểm tra tài khoản hiện tại",
+    "xem có đang chạy quyền root không",
+    "lấy tên user trong script"
+   ],
+   "tuKhoa": [
+    "whoami",
+    "current user",
+    "effective user",
+    "euid",
+    "username"
+   ]
+  },
+  {
+   "slug": "id",
+   "ten": "id",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Hiển thị UID, GID và danh sách tất cả các nhóm (groups) của bạn hoặc một tài khoản chỉ định.",
+   "moTa": "Hệ điều hành Linux và macOS xét quyền truy cập bằng con số UID (User ID) và GID (Group ID), không phải bằng tên chữ. Lệnh `id` cho bạn thấy đầy đủ UID, nhóm chính và toàn bộ các nhóm phụ của mình hoặc một user khác. Đây là lệnh kiểm tra nhanh nhất xem bạn đã thực sự nằm trong nhóm `sudo`, `docker` hay `adm` ở phiên làm việc hiện tại chưa.",
+   "lienTuong": "Như mở thẻ căn cước kèm danh sách tất cả các câu lạc bộ mà bạn đang là thành viên, có đủ cả mã số lẫn tên.",
+   "cuPhap": [
+    "id [tuỳ chọn] [tên-user]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --user",
+     "giai": "Chỉ in Effective UID (mã số người dùng). Trên macOS chỉ dùng dạng ngắn `-u`."
+    },
+    {
+     "co": "-g, --group",
+     "giai": "Chỉ in Effective GID (mã số nhóm chính). Trên macOS chỉ dùng dạng ngắn `-g`."
+    },
+    {
+     "co": "-G, --groups",
+     "giai": "In mã số GID của toàn bộ các nhóm (nhóm chính và nhóm phụ) mà user thuộc về."
+    },
+    {
+     "co": "-n, --name",
+     "giai": "Dùng kèm `-u`, `-g` hoặc `-G` để in tên chữ thay vì mã số (vd `id -un` tương đương `whoami`)."
+    },
+    {
+     "co": "-r, --real",
+     "giai": "Dùng kèm `-u`, `-g` hoặc `-G` để in Real ID thay vì Effective ID."
+    },
+    {
+     "co": "-p",
+     "giai": "(macOS/BSD) In kết quả thành nhiều dòng dễ đọc cho người dùng. Không có trên GNU/Linux."
+    },
+    {
+     "co": "-Z, --context",
+     "giai": "(GNU/Linux) In ngữ cảnh bảo mật SELinux của tiến trình hiện tại."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem toàn bộ định danh và nhóm của chính mình",
+     "lenh": "id",
+     "giai": "Hiển thị UID, GID chính và tất cả các nhóm hiện có hiệu lực trong phiên shell.",
+     "ketQua": "uid=1000(minh) gid=1000(minh) groups=1000(minh),4(adm),27(sudo),999(docker)"
+    },
+    {
+     "tieuDe": "Xem UID và nhóm của một user khác",
+     "lenh": "id www-data",
+     "giai": "Kiểm tra mã số và nhóm của tài khoản chạy web server `www-data`.",
+     "ketQua": "uid=33(www-data) gid=33(www-data) groups=33(www-data)"
+    },
+    {
+     "tieuDe": "Liệt kê tên tất cả các nhóm của mình",
+     "lenh": "id -Gn",
+     "giai": "Kết hợp `-G` (mọi nhóm) và `-n` (dạng tên) để in gọn một dòng tên nhóm.",
+     "ketQua": "minh adm sudo docker"
+    },
+    {
+     "tieuDe": "Lấy riêng mã số UID để dùng trong script",
+     "lenh": "id -u",
+     "giai": "In đúng một con số UID (ví dụ `1000`, hoặc `0` nếu là `root`)."
+    },
+    {
+     "tieuDe": "Chạy container Docker khớp UID và GID của máy host",
+     "lenh": "docker run --rm -u \"$(id -u):$(id -g)\" -v \"$PWD:/work\" alpine ls -la /work",
+     "giai": "Tránh tình trạng file do container tạo ra trong thư mục dự án bị thuộc sở hữu của `root`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "id: 'deploy': no such user",
+     "nguyenNhan": "Tài khoản `deploy` chưa tồn tại trong `/etc/passwd` hoặc bạn gõ nhầm tên.",
+     "sua": "Kiểm tra danh sách tài khoản bằng `getent passwd` hoặc tạo user trước bằng `sudo useradd`."
+    },
+    {
+     "loi": "Đã thêm mình vào nhóm docker bằng usermod nhưng chạy id vẫn không thấy nhóm docker",
+     "nguyenNhan": "Shell hiện tại chỉ nạp danh sách nhóm một lần lúc đăng nhập, không tự cập nhật sau khi chạy `usermod`.",
+     "sua": "Đăng xuất rồi đăng nhập lại, hoặc chạy `newgrp docker` để nạp nhóm mới ngay trong terminal hiện tại."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Chạy `id` (không đối số) kiểm tra nhóm đang có hiệu lực ở phiên hiện tại; chạy `id \"$USER\"` đọc trực tiếp từ cơ sở dữ liệu user nên thấy cả nhóm vừa thêm trước khi đăng nhập lại.",
+    "Trong shell script cần kiểm tra quyền `root`, so sánh `id -u` với `0` đáng tin cậy hơn so sánh tên user."
+   ],
+   "khacBiet": "Linux (GNU coreutils) hỗ trợ cờ dài (`--user`, `--group`, `--name`) và `-Z` (SELinux). macOS (BSD) chỉ hỗ trợ cờ ngắn và có thêm `-p` (dạng dễ đọc), `-F` (tên đầy đủ), `-P` (định dạng passwd). Trên Windows dùng `whoami /user /groups`.",
+   "lienQuan": [
+    "whoami",
+    "groups",
+    "usermod",
+    "newgrp",
+    "getent",
+    "chown"
+   ],
+   "muonLam": [
+    "xem uid và gid của user",
+    "kiểm tra user thuộc nhóm nào",
+    "xem mình đã vào nhóm docker chưa",
+    "lấy mã số uid để chạy docker"
+   ],
+   "tuKhoa": [
+    "id",
+    "uid",
+    "gid",
+    "groups",
+    "user identity"
+   ]
+  },
+  {
+   "slug": "who",
+   "ten": "who",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê những người dùng đang đăng nhập vào máy, kèm terminal, thời điểm vào và địa chỉ IP.",
+   "moTa": "`who` đọc bản ghi phiên đăng nhập đang hoạt động của hệ thống để cho biết hiện có những ai đang ngồi trên máy (cả màn hình cục bộ lẫn SSH từ xa). Kỹ sư vận hành thường chạy `who` trước khi bảo trì hoặc khởi động lại máy chủ dùng chung để tránh ngắt ngang việc của đồng nghiệp. Lệnh cũng xem nhanh được thời điểm máy khởi động lần gần nhất bằng cờ `-b`.",
+   "lienTuong": "Như nhìn bảng chấm công tại cổng bảo vệ để biết ngay lúc này trong tòa nhà đang có những ai và họ vào từ mấy giờ.",
+   "cuPhap": [
+    "who [tuỳ chọn] [file]",
+    "who am i"
+   ],
+   "tuyChon": [
+    {
+     "co": "-H, --heading",
+     "giai": "In thêm dòng tiêu đề cho các cột (`NAME`, `LINE`, `TIME`...). Trên macOS dùng dạng ngắn `-H`."
+    },
+    {
+     "co": "-q, --count",
+     "giai": "Chế độ nhanh: chỉ liệt kê tên các user đang đăng nhập và tổng số phiên. Trên macOS dùng `-q`."
+    },
+    {
+     "co": "-b, --boot",
+     "giai": "Hiển thị ngày giờ hệ thống khởi động lần gần nhất. Trên macOS dùng `-b`."
+    },
+    {
+     "co": "-u, --users",
+     "giai": "Hiển thị thêm thời gian rảnh (`IDLE`) và PID của từng phiên đăng nhập. Trên macOS dùng `-u`."
+    },
+    {
+     "co": "-a, --all",
+     "giai": "Hiển thị toàn bộ thông tin (thời điểm boot, người dùng, runlevel trên Linux...). Trên macOS dùng `-a`."
+    },
+    {
+     "co": "-m",
+     "giai": "Chỉ in thông tin của phiên terminal gắn với đầu vào hiện tại (tương đương `who am i`)."
+    },
+    {
+     "co": "-r, --runlevel",
+     "giai": "In runlevel hiện tại của hệ thống (dòng dạng `run-level 5`). Có trong `--help` của GNU; macOS cũng nhận `-r` (dòng usage có liệt kê) dù man không mô tả."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách người dùng đang đăng nhập",
+     "lenh": "who",
+     "giai": "Liệt kê tên tài khoản, thiết bị terminal (`pts/0`, `tty1`), giờ đăng nhập và IP nguồn.",
+     "ketQua": "minh     pts/0        2026-11-30 08:15 (203.0.113.12)\ndeploy   pts/1        2026-11-30 09:02 (192.168.1.45)"
+    },
+    {
+     "tieuDe": "Xem kèm tiêu đề cột, thời gian rảnh và PID",
+     "lenh": "who -Hu",
+     "giai": "Dấu chấm `.` ở cột IDLE nghĩa là phiên vừa có thao tác trong vòng chưa đầy 1 phút.",
+     "ketQua": "NAME     LINE         TIME             IDLE          PID COMMENT\nminh     pts/0        2026-11-30 08:15   .          4218 (203.0.113.12)\ndeploy   pts/1        2026-11-30 09:02 00:14        5102 (192.168.1.45)"
+    },
+    {
+     "tieuDe": "Đếm nhanh tổng số phiên đang đăng nhập",
+     "lenh": "who -q",
+     "giai": "Rất gọn khi chỉ cần biết có bao nhiêu phiên đang mở trên máy chủ.",
+     "ketQua": "minh deploy\n# users=2"
+    },
+    {
+     "tieuDe": "Xem thời điểm máy chủ khởi động lần cuối",
+     "lenh": "who -b",
+     "giai": "Kiểm tra xem máy chủ có vừa bị khởi động lại ngoài ý muốn hay không."
+    },
+    {
+     "tieuDe": "Xem tài khoản đăng nhập gốc của terminal hiện tại",
+     "lenh": "who am i",
+     "giai": "Kể cả khi bạn đã chuyển sang `root` bằng `su`, lệnh này vẫn hiện tên tài khoản đăng nhập ban đầu."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Chạy who không in ra dòng nào (trống trơn)",
+     "nguyenNhan": "Thường gặp trong container Docker hoặc terminal không ghi phiên vào tệp `utmp`.",
+     "sua": "Đây là hành vi bình thường trong container; dùng `whoami` hoặc `id` để xem tài khoản hiện tại, và `ps -ef` để xem tiến trình."
+    },
+    {
+     "loi": "who: illegal option -- -",
+     "nguyenNhan": "Dùng cờ dài kiểu GNU (`who --boot`, `who --heading`) trên macOS — bản BSD chỉ nhận cờ ngắn; lỗi kèm dòng `usage: who [-abdHlmpqrstTu] [am I] [file]`.",
+     "sua": "Trên macOS dùng dạng ngắn: `who -b`, `who -H`, `who -q`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trước khi chạy `sudo reboot` trên máy chủ dùng chung, luôn chạy `who` hoặc `w` để xem có đồng nghiệp nào đang thao tác không.",
+    "Muốn biết thêm người đang đăng nhập đó ĐANG CHẠY LỆNH GÌ, hãy dùng lệnh `w`."
+   ],
+   "khacBiet": "Linux (GNU coreutils) đọc `/var/run/utmp`, nhận cả cờ dài (`--heading`, `--boot`, `--runlevel`) và in giờ dạng `2026-11-30 08:15` (khi locale là C/POSIX thì in `Nov 30 08:15`). macOS (BSD) đọc `/var/run/utmpx`, chỉ nhận cờ ngắn (`-a`, `-b`, `-H`, `-m`, `-q`, `-r`, `-s`, `-T`, `-u`), in giờ dạng `Nov 30 08:15` và `who -q` in `# users = 2` (có dấu cách quanh `=`). Trên Windows Server lệnh tương đương là `query user`.",
+   "lienQuan": [
+    "w",
+    "last",
+    "whoami",
+    "uptime",
+    "loginctl",
+    "ssh"
+   ],
+   "muonLam": [
+    "xem ai đang đăng nhập vào server",
+    "kiểm tra có ai đang ssh vào máy không",
+    "xem máy khởi động lần cuối lúc nào",
+    "đếm số phiên đăng nhập hiện tại"
+   ],
+   "tuKhoa": [
+    "who",
+    "logged in users",
+    "utmp",
+    "active sessions",
+    "boot time"
+   ]
+  },
+  {
+   "slug": "w",
+   "ten": "w",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem ai đang đăng nhập, họ đang chạy lệnh gì, kèm thời gian hoạt động và tải hệ thống (load average).",
+   "moTa": "`w` gộp gọn hai thông tin quan trọng nhất khi vừa SSH vào máy chủ: dòng đầu tiên giống hệt lệnh `uptime` (giờ hiện tại, thời gian máy chạy liên tục, số phiên đăng nhập và tải trung bình 1/5/15 phút), còn bảng bên dưới liệt kê từng người dùng cùng lệnh đang chạy ở cột `WHAT`. Nhờ đó chỉ với một ký tự gõ, bạn nắm ngay tình trạng chung và hoạt động của mọi người trên máy.",
+   "lienTuong": "Như vừa nhìn bảng chấm công vừa liếc qua màn hình từng người xem họ đang gõ dở việc gì và văn phòng có đang quá tải không.",
+   "cuPhap": [
+    "w [tuỳ chọn] [tên-user]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-h, --no-header",
+     "giai": "Ẩn dòng tiêu đề (uptime và tên cột), chỉ in danh sách phiên. Trên macOS dùng dạng ngắn `-h`."
+    },
+    {
+     "co": "-i, --ip-addr",
+     "giai": "Trên Linux: in địa chỉ IP thay vì hostname ở cột FROM. Trên macOS: sắp xếp kết quả theo thời gian rảnh (idle)."
+    },
+    {
+     "co": "-s, --short",
+     "giai": "(Linux) Hiển thị dạng rút gọn: bỏ cột `LOGIN@`, `JCPU` và `PCPU`. Không còn hỗ trợ trên macOS."
+    },
+    {
+     "co": "-f, --from",
+     "giai": "(Linux) Bật hoặc tắt cột `FROM` (địa chỉ đăng nhập từ xa). Không còn hỗ trợ trên macOS."
+    },
+    {
+     "co": "-u, --no-current",
+     "giai": "(Linux) Bỏ qua tên user khi tính thời gian CPU của tiến trình hiện tại. Không có trên macOS."
+    },
+    {
+     "co": "-n",
+     "giai": "(macOS) Không phân giải DNS cho địa chỉ mạng, giúp in kết quả nhanh hơn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem tổng quan máy chủ và ai đang làm gì",
+     "lenh": "w",
+     "giai": "Hiển thị tải hệ thống cùng danh sách đầy đủ các phiên đăng nhập và lệnh tiền cảnh của họ.",
+     "ketQua": " 09:20:14 up 18 days,  4:12,  2 users,  load average: 0.35, 0.28, 0.21\nUSER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT\nminh     pts/0    203.0.113.12     08:15    1.00s  0.12s  0.01s w\ndeploy   pts/1    192.168.1.45     09:02   14:00   0.45s  0.40s tail -f /var/log/nginx/error.log"
+    },
+    {
+     "tieuDe": "Chỉ lọc các phiên của một người dùng cụ thể",
+     "lenh": "w deploy",
+     "giai": "Hữu ích trên máy chủ có hàng chục người đang đăng nhập cùng lúc.",
+     "ketQua": " 09:21:05 up 18 days,  4:13,  2 users,  load average: 0.31, 0.27, 0.21\nUSER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT\ndeploy   pts/1    192.168.1.45     09:02   15:00   0.45s  0.40s tail -f /var/log/nginx/error.log"
+    },
+    {
+     "tieuDe": "Xem dạng gọn trên màn hình nhỏ (Linux)",
+     "lenh": "w -s",
+     "giai": "Bỏ bớt các cột thời gian CPU để cột `WHAT` có thêm không gian hiển thị."
+    },
+    {
+     "tieuDe": "Bỏ dòng tiêu đề để lọc nhanh bằng awk",
+     "lenh": "w -h | awk '{print $1, $3, $NF}'",
+     "giai": "Trích xuất nhanh tên user, nguồn kết nối và phần cuối lệnh đang chạy."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "w: -s no longer supported",
+     "nguyenNhan": "Chạy `w -s` hoặc `w -f` trên macOS — bản BSD đã bỏ hai cờ này và in `w: -s no longer supported` (hoặc `-f`) kèm dòng `usage: w [-dhin] [user ...]`.",
+     "sua": "Trên macOS chỉ dùng `w`, `w -h`, `w -i` (xếp theo thời gian rảnh) hoặc `w -n`."
+    },
+    {
+     "loi": "Cột WHAT chỉ hiện -bash hoặc tmux dù người đó đang chạy nhiều tác vụ bên trong",
+     "nguyenNhan": "`w` chỉ nhận diện tiến trình tiền cảnh gắn trực tiếp với TTY đăng nhập, không đọc sâu vào tiến trình chạy nền hoặc trong phiên `tmux`/`screen`.",
+     "sua": "Dùng `ps -u tenuser -f` để xem đầy đủ tất cả tiến trình mà người dùng đó đang chạy."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Dòng đầu của `w` giống hệt `uptime` — nhiều kỹ sư SRE có thói quen gõ ngay `w` ngay giây đầu tiên khi SSH vào server.",
+    "Cột `JCPU` là tổng thời gian CPU của mọi tiến trình gắn với TTY đó; `PCPU` là thời gian CPU của riêng tiến trình đang hiện ở cột `WHAT`."
+   ],
+   "khacBiet": "Linux (procps-ng) có `-s`, `-f`, `-u`, `-o`, `-p`, và `-i` nghĩa là in địa chỉ IP. macOS (BSD) chỉ nhận `-d`, `-h`, `-i`, `-n`; ở đó `-i` nghĩa là sắp xếp theo thời gian rảnh (khác hẳn Linux!), và bảng không có cột `JCPU`/`PCPU` (chỉ `USER TTY FROM LOGIN@ IDLE WHAT`).",
+   "lienQuan": [
+    "who",
+    "uptime",
+    "ps",
+    "top",
+    "last",
+    "loginctl"
+   ],
+   "muonLam": [
+    "xem người dùng đang chạy lệnh gì",
+    "kiểm tra ai đang ssh và làm gì trên server",
+    "xem nhanh tải hệ thống và người dùng",
+    "xem thời gian rảnh của phiên đăng nhập"
+   ],
+   "tuKhoa": [
+    "w",
+    "who is doing what",
+    "active users",
+    "load average",
+    "idle time"
+   ]
+  },
+  {
+   "slug": "last",
+   "ten": "last",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem lịch sử các lần đăng nhập, đăng xuất và khởi động lại máy gần đây nhất.",
+   "moTa": "`last` đọc nhật ký phiên đăng nhập của hệ thống (`/var/log/wtmp` trên Linux, `/var/run/utmpx` trên macOS) và in ra theo thứ tự mới nhất trước: ai đã đăng nhập, từ IP nào, vào lúc nào, thoát lúc nào và ở lại bao lâu. Ngoài các phiên SSH/TTY, `last` còn ghi lại mốc `reboot`, rất cần thiết khi rà soát an ninh máy chủ hoặc kiểm tra lý do máy tự khởi động lại.",
+   "lienTuong": "Như lật ngược sổ nhật ký ra vào của tòa nhà từ trang mới nhất trở về trước để xem ai từng vào lúc mấy giờ và ở bao lâu.",
+   "cuPhap": [
+    "last [tuỳ chọn] [tên-user...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n <N>",
+     "giai": "Chỉ in N bản ghi gần nhất (chạy giống nhau trên cả Linux và macOS)."
+    },
+    {
+     "co": "-f <file>",
+     "giai": "Đọc từ một file nhật ký khác (vd `/var/log/wtmp.1` đã xoay vòng) thay vì file mặc định."
+    },
+    {
+     "co": "-F, --fulltimes",
+     "giai": "(Linux) In đầy đủ ngày giờ gồm cả năm và giây cho thời điểm đăng nhập và đăng xuất."
+    },
+    {
+     "co": "-i, --ip",
+     "giai": "(Linux) Hiển thị địa chỉ IP ở dạng số thay vì cố dịch sang tên miền (hostname)."
+    },
+    {
+     "co": "-a, --hostlast",
+     "giai": "(Linux) Đưa cột hostname/IP ra cuối dòng để không bị cắt cụt khi địa chỉ dài."
+    },
+    {
+     "co": "-x, --system",
+     "giai": "(Linux) Hiện thêm các sự kiện hệ thống như tắt máy (`shutdown`) và thay đổi runlevel."
+    },
+    {
+     "co": "-s <thời-gian>, --since <thời-gian>",
+     "giai": "(Linux) Chỉ hiện các phiên từ mốc thời gian chỉ định (vd `-s yesterday`, `-s -7days`). Lưu ý: trên macOS `-s` có nghĩa khác (in thời lượng theo giây)."
+    },
+    {
+     "co": "-t <thời-gian>, --until <thời-gian>",
+     "giai": "(Linux) Chỉ hiện các phiên trước mốc thời gian chỉ định. Lưu ý: trên macOS `-t` dùng để lọc theo TTY."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem 10 bản ghi đăng nhập gần nhất",
+     "lenh": "last -n 10",
+     "giai": "Kiểm tra nhanh ai đã đăng nhập vào máy gần đây và phiên nào vẫn đang mở (`still logged in`).",
+     "ketQua": "minh     pts/0        203.0.113.12     Mon Nov 30 08:15   still logged in\ndeploy   pts/1        192.168.1.45     Mon Nov 30 07:40 - 08:10  (00:30)\nreboot   system boot  6.8.0-49-generic Sun Nov 29 22:00   still running\nminh     pts/0        203.0.113.12     Sun Nov 29 19:05 - 21:58  (02:53)\nreboot   system boot  6.8.0-45-generic Thu Nov 12 06:15 - 21:59 (17+15:44)\n\nwtmp begins Thu Nov 12 06:15:00 2026"
+    },
+    {
+     "tieuDe": "Xem lịch sử khởi động lại và tắt máy (Linux)",
+     "lenh": "last -x -n 10 reboot shutdown",
+     "giai": "Hữu ích khi kiểm tra máy chủ có bị mất điện hoặc tự khởi động lại trong đêm không.",
+     "ketQua": "reboot   system boot  6.8.0-49-generic Sun Nov 29 22:00   still running\nshutdown system down  6.8.0-45-generic Sun Nov 29 21:59 - 22:00  (00:01)\nreboot   system boot  6.8.0-45-generic Thu Nov 12 06:15 - 21:59 (17+15:44)\n\nwtmp begins Thu Nov 12 06:15:00 2026"
+    },
+    {
+     "tieuDe": "Xem 5 lần đăng nhập gần nhất của riêng tài khoản root",
+     "lenh": "last -n 5 root",
+     "giai": "Rà soát xem tài khoản `root` có bị đăng nhập trực tiếp gần đây không."
+    },
+    {
+     "tieuDe": "In đủ ngày giờ có năm và IP không bị cắt ngắn (Linux)",
+     "lenh": "last -F -i -a -n 10",
+     "giai": "Dùng khi lập biên bản kiểm tra an ninh cần mốc thời gian và địa chỉ IP đầy đủ."
+    },
+    {
+     "tieuDe": "Lọc các lần đăng nhập trong 7 ngày qua (Linux)",
+     "lenh": "last -s -7days",
+     "giai": "Thu hẹp phạm vi tìm kiếm thay vì đọc toàn bộ file `wtmp` từ nhiều tháng trước."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "last: cannot open /var/log/wtmp: No such file or directory",
+     "nguyenNhan": "File `/var/log/wtmp` chưa tồn tại (thường gặp trong container tối giản hoặc một số bản Linux mới chuyển sang dùng `wtmpdb`).",
+     "sua": "Xem nhật ký đăng nhập SSH qua `journalctl -u ssh` hoặc dùng `wtmpdb last` nếu hệ thống đã chuyển sang `wtmpdb`."
+    },
+    {
+     "loi": "Chạy `last -s yesterday` trên macOS không báo lỗi nhưng chỉ in mỗi dòng `wtmp begins …`",
+     "nguyenNhan": "Trên macOS (BSD), `-s` không nhận tham số (nó chỉ đổi cột thời lượng sang giây), nên `yesterday` bị hiểu là TÊN USER cần lọc — không có user nào tên vậy nên danh sách trống.",
+     "sua": "Trên macOS dùng `last -n 20` để giới hạn dòng, hoặc `last -d 202611290000` để xem những ai đang đăng nhập tại mốc thời gian cụ thể."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Muốn kiểm tra các lần đăng nhập THẤT BẠI trên máy chủ của bạn (phát hiện ai đang dò mật khẩu SSH), chạy `sudo lastb` trên Linux.",
+    "Gõ nhanh `last reboot` để chỉ xem danh sách các lần khởi động lại máy."
+   ],
+   "khacBiet": "Linux (util-linux) đọc `/var/log/wtmp` với các cờ `-F`, `-i`, `-a`, `-x`, `-s` (since), `-t` (until). macOS (BSD) đọc `/var/run/utmpx` và bộ cờ khác hẳn: `-n`, `-f`, `-h <host>`, `-t <tty>`, `-d <date>`, `-s` (thời lượng bằng giây). Trên Windows xem nhật ký đăng nhập bằng Event Viewer (Security Log) hoặc `Get-WinEvent`.",
+   "lienQuan": [
+    "lastb",
+    "who",
+    "w",
+    "uptime",
+    "journalctl",
+    "ssh"
+   ],
+   "muonLam": [
+    "xem lịch sử đăng nhập",
+    "kiểm tra ai từng ssh vào server",
+    "xem lịch sử máy khởi động lại",
+    "kiểm tra hoạt động đăng nhập gần đây"
+   ],
+   "tuKhoa": [
+    "last",
+    "login history",
+    "wtmp",
+    "reboot history",
+    "audit logins"
+   ]
+  },
+  {
+   "slug": "su",
+   "ten": "su",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chuyển đổi sang tài khoản người dùng khác (mặc định là root) ngay trong phiên terminal hiện tại.",
+   "moTa": "`su` (substitute user) mở một phiên shell mới chạy dưới danh nghĩa tài khoản khác; nếu không truyền tên user thì mặc định chuyển sang `root`. Khác với `sudo` hỏi mật khẩu của chính bạn, `su` yêu cầu nhập mật khẩu của tài khoản ĐÍCH. Bạn nên luôn thêm dấu gạch ngang (`su - <user>`) để nạp sạch biến môi trường và chuyển vào đúng thư mục home của tài khoản đích.",
+   "lienTuong": "Như mượn hẳn chìa khóa và bàn làm việc của người khác để ngồi làm tiếp; thêm dấu `-` là cất đồ của mình đi để dùng đúng môi trường làm việc của họ.",
+   "cuPhap": [
+    "su [tuỳ chọn] [-] [tên-user]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-, -l, --login",
+     "giai": "Mở login shell đầy đủ của user đích: đặt lại `HOME`, `USER`, `PATH` và chuyển vào thư mục home của họ. Trên macOS dùng `-` hoặc `-l`."
+    },
+    {
+     "co": "-c <lệnh>, --command=<lệnh>",
+     "giai": "(Linux) Chạy một lệnh đơn dưới quyền user đích rồi thoát ngay, không mở shell tương tác."
+    },
+    {
+     "co": "-s <shell>, --shell=<shell>",
+     "giai": "(Linux) Chỉ định shell cụ thể (vd `/bin/bash`) khi user đích đang bị đặt `/usr/sbin/nologin`."
+    },
+    {
+     "co": "-m, -p, --preserve-environment",
+     "giai": "Không đặt lại biến môi trường: giữ `HOME`, `SHELL`, `PATH`… của bạn thay vì của user đích. Bị bỏ qua nếu dùng kèm `-`/`-l`. Trên macOS dùng `-m`."
+    },
+    {
+     "co": "-g <nhóm>, --group=<nhóm>",
+     "giai": "(Linux, chỉ root) Chỉ định nhóm chính cho phiên shell mới."
+    },
+    {
+     "co": "-w <biến>, --whitelist-environment=<biến>",
+     "giai": "(Linux) Dùng kèm `-l`: giữ lại các biến môi trường cụ thể (phân cách bằng dấu phẩy) không bị xóa."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chuyển sang tài khoản deploy với đầy đủ môi trường đăng nhập",
+     "lenh": "su - deploy",
+     "giai": "Nhập mật khẩu của `deploy`; shell sẽ chuyển về `/home/deploy` với đúng `PATH` và cấu hình của `deploy`.",
+     "ketQua": "Password:\ndeploy@web01:~$"
+    },
+    {
+     "tieuDe": "Chuyển sang tài khoản postgres khi bạn có quyền sudo",
+     "lenh": "sudo su - postgres",
+     "giai": "Dùng `sudo` bọc ngoài để không cần biết mật khẩu của `postgres` (chỉ cần nhập mật khẩu của chính bạn)."
+    },
+    {
+     "tieuDe": "Chạy một lệnh dưới quyền user dịch vụ nologin (Linux)",
+     "lenh": "sudo su -s /bin/bash -c \"whoami\" www-data",
+     "giai": "Ghi đè shell bằng `-s /bin/bash` (tài khoản `www-data` có shell `/usr/sbin/nologin`) để chạy một lệnh kiểm tra dưới đúng quyền của web server; thay `whoami` bằng lệnh bạn cần.",
+     "ketQua": "www-data"
+    },
+    {
+     "tieuDe": "Chuyển sang tài khoản root trên máy có đặt mật khẩu root",
+     "lenh": "su -",
+     "giai": "Không truyền tên user nghĩa là chuyển sang `root` cùng đầy đủ môi trường của `root`."
+    },
+    {
+     "tieuDe": "Chuyển sang user khác nhưng giữ nguyên biến môi trường hiện tại",
+     "lenh": "su -m an",
+     "giai": "Đứng nguyên ở thư mục làm việc hiện tại và giữ lại các biến môi trường đang có."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "su: Authentication failure",
+     "nguyenNhan": "Gõ sai mật khẩu của tài khoản đích, hoặc chạy `su -` trên Ubuntu nơi tài khoản `root` mặc định bị khoá mật khẩu. Trên macOS (root cũng bị tắt) lỗi tương ứng là `su: Sorry`.",
+     "sua": "Trên Ubuntu và macOS, dùng `sudo -i` thay cho `su -`; nếu chuyển sang user khác mà bạn có quyền sudo thì dùng `sudo -u tenuser -i`."
+    },
+    {
+     "loi": "This account is currently not available.",
+     "nguyenNhan": "Tài khoản đích là tài khoản hệ thống (như `www-data`) có shell là `/usr/sbin/nologin` — chính chương trình `nologin` in câu này rồi thoát. (Nếu shell là `/bin/false` thì `su` thoát im lặng, không in gì.)",
+     "sua": "Chỉ định shell tạm bằng `sudo su -s /bin/bash www-data`, hoặc `sudo -u www-data bash`."
+    },
+    {
+     "loi": "Chạy su deploy (quên dấu -) nên gặp lỗi thiếu lệnh hoặc sai thư mục cấu hình",
+     "nguyenNhan": "Thiếu `-` khiến biến `HOME`, `PATH` và thư mục hiện tại vẫn là của user cũ.",
+     "sua": "Luôn dùng `su - deploy` (có dấu gạch ngang) khi chuyển phiên làm việc."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Khi chuyển sang shell `root`, mọi lệnh bạn gõ sau đó đều có toàn quyền thay đổi hoặc xóa hỏng hệ thống mà không hỏi lại. Hãy gõ `exit` ngay khi làm xong và ưu tiên dùng `sudo` cho từng lệnh riêng lẻ."
+    }
+   ],
+   "meo": [
+    "Trên Ubuntu và macOS, `sudo -i` (hoặc `sudo -u tenuser -i`) gọn và chuẩn hơn `sudo su -` vì không cần chạy thêm lớp `su` trung gian.",
+    "Nhớ gõ `exit` hoặc nhấn `Ctrl+D` để thoát khỏi tài khoản đích và quay về tài khoản ban đầu."
+   ],
+   "khacBiet": "Linux (util-linux) có đủ `-c`, `-s`, `-g`, `-w` và cờ dài. macOS (BSD) chỉ có `-`, `-l`, `-m`, `-f` (lệnh chạy kèm thì ghi sau tên user, vd `su -m operator -c poweroff`); theo PAM mặc định chỉ user thuộc nhóm `admin`/`wheel` mới `su` lên `root` được, và vì tài khoản `root` mặc định bị tắt nên `su -` thường báo `su: Sorry` — dùng `sudo -i`. Trên Windows lệnh gần tương đương là `runas /user:tenuser cmd`.",
+   "lienQuan": [
+    "sudo",
+    "whoami",
+    "id",
+    "passwd",
+    "exit",
+    "visudo"
+   ],
+   "muonLam": [
+    "chuyển sang tài khoản user khác",
+    "chuyển sang quyền root",
+    "chạy lệnh dưới quyền user khác",
+    "đăng nhập vào tài khoản dịch vụ nologin"
+   ],
+   "tuKhoa": [
+    "su",
+    "switch user",
+    "substitute user",
+    "root shell",
+    "login shell"
+   ]
+  },
+  {
+   "slug": "sudo",
+   "ten": "sudo",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy một lệnh với quyền quản trị (root) hoặc quyền user khác mà không cần biết mật khẩu root.",
+   "moTa": "`sudo` (superuser do) cho phép tài khoản được cấp phép trong `/etc/sudoers` tạm thời nâng quyền để chạy đúng một lệnh dưới quyền `root` hoặc tài khoản khác. Khác với `su`, `sudo` hỏi mật khẩu của CHÍNH BẠN, nhớ phiên xác thực trong vài phút và ghi nhật ký toàn bộ lệnh đã chạy để kiểm toán. Đây là cách quản trị chuẩn mực giúp hạn chế rủi ro so với đăng nhập trực tiếp bằng `root`.",
+   "lienTuong": "Như dùng thẻ nhân viên được cấp phép đặc biệt để mở két sắt làm đúng một việc, có camera ghi lại ai đã làm gì, xong là khoá lại ngay.",
+   "cuPhap": [
+    "sudo [tuỳ chọn] <lệnh> [tham-số...]",
+    "sudo -i | sudo -s"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u <user>, --user=<user>",
+     "giai": "Chạy lệnh dưới quyền của user chỉ định thay vì `root` (vd `-u postgres`)."
+    },
+    {
+     "co": "-i, --login",
+     "giai": "Mở login shell đầy đủ với quyền `root` (hoặc user ở `-u`), nạp sạch biến môi trường và vào thư mục home của họ."
+    },
+    {
+     "co": "-s, --shell",
+     "giai": "Mở shell với quyền `root` nhưng giữ nguyên thư mục làm việc hiện tại."
+    },
+    {
+     "co": "-l, --list",
+     "giai": "Liệt kê tất cả các quyền và lệnh mà tài khoản hiện tại được phép chạy qua `sudo`."
+    },
+    {
+     "co": "-e, --edit",
+     "giai": "Sửa file cần quyền `root` một cách an toàn (tương đương `sudoedit`): mở bản sao tạm bằng editor dưới quyền user thường rồi mới ghi đè lại."
+    },
+    {
+     "co": "-E, --preserve-env",
+     "giai": "Giữ lại biến môi trường của user hiện tại (nếu cấu hình sudoers cho phép); có thể chỉ định riêng từng biến như `--preserve-env=HTTP_PROXY`."
+    },
+    {
+     "co": "-k, --reset-timestamp",
+     "giai": "Xóa ngay bộ nhớ đệm mật khẩu `sudo`, buộc lần gọi tiếp theo phải nhập lại mật khẩu."
+    },
+    {
+     "co": "-v, --validate",
+     "giai": "Gia hạn thời gian nhớ mật khẩu `sudo` mà không chạy lệnh nào (hay dùng ở đầu script)."
+    },
+    {
+     "co": "-n, --non-interactive",
+     "giai": "Không chờ nhập mật khẩu; nếu lệnh yêu cầu mật khẩu thì thoát báo lỗi ngay (dùng trong script tự động/CI)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cập nhật danh sách gói phần mềm trên Ubuntu",
+     "lenh": "sudo apt update",
+     "giai": "Thao tác cài đặt và cập nhật hệ thống yêu cầu quyền quản trị."
+    },
+    {
+     "tieuDe": "Kiểm tra tài khoản mình được cấp những quyền sudo nào",
+     "lenh": "sudo -l",
+     "giai": "In các quy tắc áp dụng cho tài khoản hiện tại trong `/etc/sudoers`.",
+     "ketQua": "Matching Defaults entries for minh on web01:\n    env_reset, mail_badpass, secure_path=/usr/local/sbin\\:/usr/local/bin\\:/usr/sbin\\:/usr/bin\\:/sbin\\:/bin\\:/snap/bin, use_pty\n\nUser minh may run the following commands on web01:\n    (ALL : ALL) ALL"
+    },
+    {
+     "tieuDe": "Chạy psql dưới quyền tài khoản postgres",
+     "lenh": "sudo -u postgres psql -c \"\\l\"",
+     "giai": "Kết nối nhanh vào PostgreSQL cục bộ bằng xác thực peer của user `postgres`."
+    },
+    {
+     "tieuDe": "Sửa file hệ thống an toàn bằng sudoedit",
+     "lenh": "sudo -e /etc/hosts",
+     "giai": "Mở `/etc/hosts` bằng trình soạn thảo cá nhân mà không phải chạy cả trình soạn thảo dưới quyền `root`."
+    },
+    {
+     "tieuDe": "Mở phiên shell root sạch cho nhiều lệnh bảo trì liên tiếp",
+     "lenh": "sudo -i",
+     "giai": "Dấu nhắc đổi sang `#` báo hiệu bạn đang ở shell `root`; gõ `exit` khi hoàn tất.",
+     "ketQua": "root@web01:~#"
+    },
+    {
+     "tieuDe": "Ghi thêm dòng vào file cần quyền root bằng tee",
+     "lenh": "echo \"127.0.0.1 api.local\" | sudo tee -a /etc/hosts",
+     "giai": "Dùng `sudo tee -a` thay cho `sudo echo ... >> /etc/hosts` để tránh lỗi `Permission denied` ở phép chuyển hướng `>>`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "minh is not in the sudoers file.",
+     "nguyenNhan": "Tài khoản `minh` chưa thuộc nhóm `sudo` (Ubuntu/Debian), `wheel` (RHEL/Fedora), `admin` (macOS) hoặc chưa được khai báo trong `/etc/sudoers`. sudo 1.9.15 trên Ubuntu 24.04 in thêm dòng `This incident has been reported to the administrator.` (bản sudo cũ in `This incident will be reported.`).",
+     "sua": "Đăng nhập bằng tài khoản có quyền quản trị và chạy `sudo usermod -aG sudo minh` (hoặc `wheel`), sau đó đăng xuất và đăng nhập lại."
+    },
+    {
+     "loi": "sudo echo \"127.0.0.1 app.local\" >> /etc/hosts vẫn báo Permission denied",
+     "nguyenNhan": "Phép chuyển hướng `>>` do shell hiện tại (không có quyền `root`) mở file, còn `sudo` chỉ áp dụng cho lệnh `echo`.",
+     "sua": "Đổi sang dùng `echo \"127.0.0.1 app.local\" | sudo tee -a /etc/hosts`."
+    },
+    {
+     "loi": "sudo: npm: command not found (dù chạy npm bình thường vẫn được)",
+     "nguyenNhan": "`sudo` đặt lại `PATH` về `secure_path` mặc định nên không thấy các công cụ cài trong thư mục home (như `nvm`).",
+     "sua": "Kiểm tra xem có thật sự cần `sudo` không (thường không nên chạy `npm` bằng `sudo`); nếu bắt buộc, truyền đường dẫn tuyệt đối `sudo \"$(which npm)\" ...`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Mọi lệnh chạy qua `sudo` đều có toàn quyền ghi đè hoặc xóa sạch dữ liệu hệ thống. Luôn đọc kỹ đường dẫn và cờ (nhất là với `rm`, `dd`, `chmod`, `chown`) trước khi nhấn Enter."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Không chạy lệnh tải từ mạng trực tiếp dạng `curl ... | sudo sh` khi chưa đọc kỹ nội dung script; tránh dùng `sudo` khi cài gói `npm`/`pip` cho dự án cá nhân vì sẽ làm lệch quyền sở hữu file."
+    }
+   ],
+   "meo": [
+    "Gõ `sudo !!` trong bash/zsh để chạy lại ngay lệnh vừa bị báo `Permission denied` kèm `sudo` ở đầu.",
+    "Khi đứng dậy khỏi máy dùng chung, gõ `sudo -k` để hủy ngay bộ nhớ đệm mật khẩu `sudo`.",
+    "Ưu tiên `sudo -e /duong/dan/file` thay cho `sudo vim` để vừa giữ được cấu hình editor cá nhân vừa an toàn hơn."
+   ],
+   "khacBiet": "Linux và macOS đều dùng cùng bộ công cụ `sudo` (Ubuntu mặc định nhớ mật khẩu 15 phút, macOS mặc định 5 phút và hỗ trợ bật xác thực Touch ID qua PAM). Windows dùng chế độ 'Run as Administrator' (và Windows 11 có tuỳ chọn `sudo` riêng của Microsoft với cơ chế và cờ khác Unix).",
+   "lienQuan": [
+    "visudo",
+    "su",
+    "usermod",
+    "passwd",
+    "chown",
+    "chmod"
+   ],
+   "muonLam": [
+    "chạy lệnh với quyền root",
+    "chạy lệnh với quyền quản trị",
+    "kiểm tra mình có quyền sudo không",
+    "chạy lệnh bằng user khác",
+    "sửa file hệ thống cần quyền root"
+   ],
+   "tuKhoa": [
+    "sudo",
+    "superuser",
+    "root",
+    "privilege escalation",
+    "sudoedit"
+   ]
+  },
+  {
+   "slug": "visudo",
+   "ten": "visudo",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Chỉnh sửa file cấu hình quyền sudo (`/etc/sudoers`) an toàn, tự kiểm tra lỗi cú pháp trước khi lưu.",
+   "moTa": "Bạn TUYỆT ĐỐI không được sửa `/etc/sudoers` trực tiếp bằng `vim` hay `nano`, vì chỉ cần gõ sai một ký tự là toàn bộ lệnh `sudo` trên máy bị tê liệt. `visudo` khóa file tránh hai người sửa cùng lúc, lưu bản chỉnh sửa vào file tạm, kiểm tra chặt chẽ cú pháp rồi mới ghi đè bản chính. Với quy tắc tùy chỉnh cho từng user hay ứng dụng, nên dùng `visudo -f /etc/sudoers.d/<tên-file>` để tách gọn gàng.",
+   "lienTuong": "Như có chuyên viên kiểm định ngồi ngay cạnh lúc bạn sửa nội quy mở két sắt: gõ sai một dấu phẩy là họ chặn lại ngay, tránh cảnh cả công ty bị khóa ngoài.",
+   "cuPhap": [
+    "sudo visudo [tuỳ chọn]",
+    "sudo visudo -f /etc/sudoers.d/<tên-file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f <file>, --file=<file>",
+     "giai": "Chỉnh sửa một file sudoers chỉ định (như `/etc/sudoers.d/deploy`) thay vì sửa trực tiếp `/etc/sudoers`."
+    },
+    {
+     "co": "-c, --check",
+     "giai": "Chỉ kiểm tra cú pháp (và quyền/chủ sở hữu nếu không truyền `-f`) mà không mở trình soạn thảo."
+    },
+    {
+     "co": "-q, --quiet",
+     "giai": "Dùng kèm `-c`: không in chi tiết lỗi cú pháp, chỉ còn mã thoát (`0` là hợp lệ, `1` là có lỗi) — tiện cho script/CI."
+    },
+    {
+     "co": "-s, --strict",
+     "giai": "Bật chế độ kiểm tra nghiêm ngặt: báo lỗi nếu alias chưa định nghĩa hoặc bị vòng lặp."
+    },
+    {
+     "co": "-O, --owner",
+     "giai": "Kiểm tra (khi dùng với `-c`) hoặc tự đặt lại đúng chủ sở hữu mặc định cho file sudoers."
+    },
+    {
+     "co": "-P, --perms",
+     "giai": "Kiểm tra (khi dùng với `-c`) hoặc tự đặt lại đúng quyền truy cập mặc định (`0440`) cho file sudoers."
+    },
+    {
+     "co": "-I, --no-includes",
+     "giai": "Không tự động mở các file được nạp qua `@include` trừ khi chúng đang có sẵn lỗi cú pháp."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra cú pháp toàn bộ cấu hình sudoers hiện tại",
+     "lenh": "sudo visudo -c",
+     "giai": "Kiểm tra `/etc/sudoers` và mọi file hợp lệ trong `/etc/sudoers.d/` mà không chỉnh sửa gì.",
+     "ketQua": "/etc/sudoers: parsed OK\n/etc/sudoers.d/README: parsed OK\n/etc/sudoers.d/deploy: parsed OK"
+    },
+    {
+     "tieuDe": "Tạo file phân quyền riêng cho tài khoản deploy",
+     "lenh": "sudo visudo -f /etc/sudoers.d/deploy",
+     "giai": "Cách chuẩn nhất để cấp quyền chọn lọc (vd chỉ cho phép `deploy` chạy `/usr/bin/systemctl reload nginx`) mà không động vào `/etc/sudoers` gốc."
+    },
+    {
+     "tieuDe": "Mở visudo bằng trình soạn thảo nano thay cho vi",
+     "lenh": "sudo EDITOR=nano visudo",
+     "giai": "Rất tiện cho người mới chưa quen các phím chế độ của `vi`/`vim`."
+    },
+    {
+     "tieuDe": "Kiểm tra cú pháp riêng một file trước khi áp dụng tự động",
+     "lenh": "sudo visudo -c -f /etc/sudoers.d/deploy",
+     "giai": "Thường dùng trong quy trình Ansible hoặc script triển khai để đảm bảo cấu hình hợp lệ.",
+     "ketQua": "/etc/sudoers.d/deploy: parsed OK"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Sau khi lưu, visudo in `syntax error` (dạng `<file>:<dòng>:<cột>: syntax error`, kèm dòng lỗi và dấu ^ chỉ vị trí) rồi hỏi `What now?`",
+     "nguyenNhan": "Dòng vừa thêm sai cú pháp (thiếu dấu `:` sau `NOPASSWD`, thiếu dấu phẩy, sai từ khoá, lệnh không phải đường dẫn tuyệt đối…). sudo 1.9 báo dạng `<file>:<dòng>:<cột>: syntax error`; bản cũ báo `>>> /etc/sudoers: syntax error near line 52 <<<`.",
+     "sua": "Nhấn `e` để quay lại sửa ngay tại dòng lỗi, hoặc nhấn `x` để hủy thay đổi và thoát; KHÔNG BAO GIỜ nhấn `Q` (lưu bất chấp lỗi)."
+    },
+    {
+     "loi": "visudo: /etc/sudoers busy, try again later",
+     "nguyenNhan": "Một phiên `visudo` khác đang mở khóa file (của đồng nghiệp hoặc một tab terminal khác của chính bạn).",
+     "sua": "Đợi phiên kia đóng lại hoặc kiểm tra xem bạn có đang mở dở `visudo` ở cửa sổ khác không."
+    },
+    {
+     "loi": "sudo: /etc/sudoers.d/deploy is world writable",
+     "nguyenNhan": "File trong `/etc/sudoers.d/` được tạo/chép thủ công bên ngoài `visudo` nên ai cũng ghi được, hoặc sai chủ sở hữu (khi đó lỗi là `... is owned by uid 1000, should be 0`).",
+     "sua": "Đặt lại đúng chuẩn bằng `sudo chown root:root /etc/sudoers.d/deploy && sudo chmod 0440 /etc/sudoers.d/deploy` rồi kiểm tra với `sudo visudo -c`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Không bao giờ nhấn `Q` để ép lưu khi `visudo` báo lỗi cú pháp, và không mở `/etc/sudoers` trực tiếp bằng `vim`/`nano`. Làm hỏng file này có thể khiến bạn mất hoàn toàn quyền `sudo` trên máy chủ từ xa."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Hạn chế cấp `NOPASSWD: ALL` cho tài khoản thường; chỉ cấp `NOPASSWD` cho đúng đường dẫn lệnh tuyệt đối cần tự động hóa (ví dụ `/usr/bin/systemctl reload nginx`)."
+    }
+   ],
+   "meo": [
+    "Khi sửa `/etc/sudoers` trên server từ xa, luôn mở sẵn một cửa sổ terminal thứ hai đang giữ phiên `sudo -i` để có đường cứu hộ nếu cấu hình nhầm.",
+    "File đặt trong `/etc/sudoers.d/` KHÔNG được chứa dấu chấm `.` hoặc kết thúc bằng `~`, nếu không `sudo` sẽ lặng lẽ bỏ qua file đó."
+   ],
+   "khacBiet": "Linux và macOS đều dùng chung `visudo` của dự án sudo. Trên Ubuntu/Debian trình soạn thảo mặc định là `/usr/bin/editor` (thường trỏ tới `nano`, đổi bằng `sudo update-alternatives --config editor`); trên RHEL/Fedora và macOS mặc định là `vi`. Trên macOS `/etc` là liên kết tới `/private/etc`, nên file thật nằm ở `/private/etc/sudoers`.",
+   "lienQuan": [
+    "sudo",
+    "su",
+    "usermod",
+    "chmod",
+    "chown",
+    "vim"
+   ],
+   "muonLam": [
+    "sửa file sudoers an toàn",
+    "cấp quyền sudo không cần mật khẩu cho một lệnh",
+    "kiểm tra lỗi cú pháp file sudoers",
+    "phân quyền chi tiết cho user deploy"
+   ],
+   "tuKhoa": [
+    "visudo",
+    "sudoers",
+    "sudoers.d",
+    "NOPASSWD",
+    "sudo config"
+   ]
+  },
+  {
+   "slug": "useradd",
+   "ten": "useradd",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Lệnh cấp thấp trên Linux để tạo tài khoản người dùng mới, phù hợp cho script và tự động hóa.",
+   "moTa": "`useradd` tạo tài khoản người dùng mới trực tiếp vào các tệp hệ thống (`/etc/passwd`, `/etc/shadow`, `/etc/group`) mà không hỏi-đáp tương tác. Trên Ubuntu/Debian, mặc định `useradd` KHÔNG tự tạo thư mục home, đặt shell là `/bin/sh` và để mật khẩu ở trạng thái khóa cho đến khi bạn chỉ định rõ cờ `-m`, `-s` và đặt mật khẩu bằng `passwd`. Chính sự rõ ràng, không tương tác này làm `useradd` trở thành lựa chọn số một trong Dockerfile và script triển khai.",
+   "lienTuong": "Như tự tay điền từng ô trong hồ sơ nhân sự mới: muốn cấp phòng làm việc (`-m`), chọn bộ công cụ (`-s`), xếp vào phòng ban (`-G`) thì phải đánh dấu rõ từng mục.",
+   "cuPhap": [
+    "sudo useradd [tuỳ chọn] <tên-user>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-m, --create-home",
+     "giai": "Tạo thư mục home (`/home/<tên-user>`) và chép các tệp khởi tạo mẫu từ `/etc/skel`."
+    },
+    {
+     "co": "-s <shell>, --shell <shell>",
+     "giai": "Chỉ định login shell cho tài khoản (vd `/bin/bash`, hoặc `/usr/sbin/nologin` cho tài khoản dịch vụ)."
+    },
+    {
+     "co": "-G <nhóm1,nhóm2>, --groups <nhóm...>",
+     "giai": "Thêm tài khoản vào các nhóm phụ (phân cách bằng dấu phẩy, không có khoảng trắng)."
+    },
+    {
+     "co": "-g <nhóm>, --gid <nhóm>",
+     "giai": "Chỉ định nhóm chính (tên nhóm hoặc mã GID đã tồn tại)."
+    },
+    {
+     "co": "-r, --system",
+     "giai": "Tạo tài khoản hệ thống (UID thấp, không tạo thư mục home mặc định) chuyên dùng chạy dịch vụ nền."
+    },
+    {
+     "co": "-c <mô-tả>, --comment <mô-tả>",
+     "giai": "Ghi chú hoặc họ tên đầy đủ của người dùng (trường GECOS trong `/etc/passwd`)."
+    },
+    {
+     "co": "-d <đường-dẫn>, --home-dir <đường-dẫn>",
+     "giai": "Đặt đường dẫn thư mục home tùy chọn thay vì `/home/<tên-user>`."
+    },
+    {
+     "co": "-u <UID>, --uid <UID>",
+     "giai": "Gán cố định mã số UID (rất quan trọng trong Dockerfile hoặc thư mục NFS dùng chung)."
+    },
+    {
+     "co": "-M, --no-create-home",
+     "giai": "Không tạo thư mục home ngay cả khi cấu hình mặc định của máy đang bật tự tạo home."
+    },
+    {
+     "co": "-D, --defaults",
+     "giai": "Xem hoặc thay đổi các giá trị mặc định của `useradd` (lưu ở `/etc/default/useradd`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo người dùng thường có thư mục home, bash và đặt mật khẩu",
+     "lenh": "sudo useradd -m -s /bin/bash minh && sudo passwd minh",
+     "giai": "Bộ cờ tối thiểu nên dùng khi tạo tài khoản người dùng thật bằng `useradd` trên Ubuntu/Debian."
+    },
+    {
+     "tieuDe": "Tạo tài khoản deploy thuộc sẵn nhóm sudo và docker rồi kiểm tra",
+     "lenh": "sudo useradd -m -s /bin/bash -c \"Tai khoan trien khai\" -G sudo,docker deploy && id deploy",
+     "giai": "Tạo tài khoản đủ ghi chú, nhóm quyền và kiểm tra ngay bằng `id`. Nhóm `docker` chỉ có sau khi cài Docker; nếu chưa có, `useradd` báo lỗi và KHÔNG tạo user.",
+     "ketQua": "uid=1001(deploy) gid=1001(deploy) groups=1001(deploy),27(sudo),999(docker)"
+    },
+    {
+     "tieuDe": "Tạo tài khoản hệ thống chạy dịch vụ, không cho đăng nhập shell",
+     "lenh": "sudo useradd -r -s /usr/sbin/nologin -d /var/lib/myapp -M myapp",
+     "giai": "Tạo user dịch vụ theo nguyên tắc tối thiểu quyền để chạy ứng dụng backend an toàn."
+    },
+    {
+     "tieuDe": "Tạo user với UID cố định (hay dùng trong Dockerfile)",
+     "lenh": "sudo useradd -m -u 1001 -s /bin/bash appuser",
+     "giai": "Đảm bảo UID nhất quán giữa các môi trường build và triển khai."
+    },
+    {
+     "tieuDe": "Xem các thiết lập mặc định của useradd trên máy hiện tại",
+     "lenh": "useradd -D",
+     "giai": "Kiểm tra shell mặc định, thư mục home gốc và thư mục mẫu `/etc/skel`.",
+     "ketQua": "GROUP=100\nHOME=/home\nINACTIVE=-1\nEXPIRE=\nSHELL=/bin/sh\nSKEL=/etc/skel\nCREATE_MAIL_SPOOL=no\nLOG_INIT=yes"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Tạo user xong nhưng không có thư mục /home/minh và shell chỉ hiện dấu $",
+     "nguyenNhan": "Quên cờ `-m` (tạo home) và `-s /bin/bash` (đặt shell) trên Ubuntu/Debian.",
+     "sua": "Tạo thư mục home bằng `sudo mkhomedir_helper minh` và đổi shell bằng `sudo usermod -s /bin/bash minh`."
+    },
+    {
+     "loi": "useradd: user 'deploy' already exists",
+     "nguyenNhan": "Tên tài khoản `deploy` đã có sẵn trong `/etc/passwd`.",
+     "sua": "Kiểm tra tài khoản bằng `id deploy`; nếu muốn sửa đổi tài khoản có sẵn thì dùng `usermod`."
+    },
+    {
+     "loi": "useradd: group 'docker' does not exist",
+     "nguyenNhan": "Nhóm truyền vào `-G` hoặc `-g` chưa được tạo trên hệ thống.",
+     "sua": "Kiểm tra nhóm bằng `getent group docker`, hoặc tạo nhóm trước bằng `sudo groupadd docker`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Tài khoản tạo bằng `useradd` chưa có mật khẩu cho đến khi bạn chạy `sudo passwd <user>` hoặc thiết lập SSH key. Không dùng cờ `-p` để truyền mật khẩu dạng văn bản thô vì nó bị lộ trong `history` và danh sách tiến trình `ps`."
+    }
+   ],
+   "meo": [
+    "Khi tạo user thủ công trên Ubuntu/Debian, dùng `adduser` sẽ nhanh và ít quên cờ hơn; khi viết script hay Dockerfile, luôn dùng `useradd` để chạy ổn định trên mọi bản Linux.",
+    "Với mọi tài khoản chỉ dùng chạy dịch vụ web/API, hãy luôn gắn `-r -s /usr/sbin/nologin`."
+   ],
+   "khacBiet": "Chỉ có trên Linux (trên RHEL/Fedora mặc định tự tạo thư mục home và đặt shell `/bin/bash`; trên Debian/Ubuntu mặc định không tạo home và shell là `/bin/sh`). macOS không có `useradd` — dùng `sudo sysadminctl -addUser` hoặc `dscl`. Windows dùng `New-LocalUser` trong PowerShell.",
+   "lienQuan": [
+    "adduser",
+    "usermod",
+    "userdel",
+    "passwd",
+    "groupadd",
+    "id"
+   ],
+   "muonLam": [
+    "tạo tài khoản user mới trên linux",
+    "tạo user trong script hoặc dockerfile",
+    "tạo tài khoản hệ thống chạy dịch vụ",
+    "tạo user kèm thư mục home và bash"
+   ],
+   "tuKhoa": [
+    "useradd",
+    "create user",
+    "linux user",
+    "system user",
+    "shadow-utils"
+   ]
+  },
+  {
+   "slug": "adduser",
+   "ten": "adduser",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo tài khoản người dùng mới thân thiện kiểu hỏi-đáp (Debian/Ubuntu), tự tạo home và đặt mật khẩu.",
+   "moTa": "Trên Debian và Ubuntu, `adduser` là công cụ cấp cao bọc ngoài `useradd`: chỉ cần gõ `sudo adduser <tên>`, lệnh sẽ tự tạo thư mục `/home/<tên>`, sao chép cấu hình mẫu từ `/etc/skel`, đặt shell `/bin/bash`, và hỏi bạn nhập mật khẩu cùng thông tin người dùng. Ngoài ra, truyền 2 tham số `sudo adduser <user> <nhóm>` còn giúp thêm user vào nhóm rất gọn. Lưu ý rằng trên RHEL/Fedora, `adduser` chỉ là liên kết trỏ thẳng tới `useradd` nên không hỏi-đáp.",
+   "lienTuong": "Như có nhân viên hành chính ngồi hỏi từng câu rồi tự làm trọn gói hồ sơ, bàn làm việc và chìa khóa cho nhân viên mới thay vì bạn phải tự điền tay.",
+   "cuPhap": [
+    "sudo adduser [tuỳ chọn] <tên-user>",
+    "sudo adduser <tên-user> <tên-nhóm>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--system",
+     "giai": "Tạo tài khoản hệ thống (UID thấp, shell `/usr/sbin/nologin`, không hỏi mật khẩu) dùng cho dịch vụ."
+    },
+    {
+     "co": "--disabled-password",
+     "giai": "Bỏ qua bước đặt mật khẩu (tài khoản vẫn đăng nhập được bằng SSH key — chuẩn bảo mật cho máy chủ)."
+    },
+    {
+     "co": "--disabled-login",
+     "giai": "Tạo tài khoản ở trạng thái khóa mật khẩu cho đến khi được đặt mật khẩu sau này."
+    },
+    {
+     "co": "--home <đường-dẫn>",
+     "giai": "Chỉ định thư mục home tùy chọn thay vì `/home/<tên-user>`."
+    },
+    {
+     "co": "--no-create-home",
+     "giai": "Không tạo thư mục home cho tài khoản mới."
+    },
+    {
+     "co": "--shell <shell>",
+     "giai": "Chỉ định login shell cho user mới (vd `/bin/zsh` hoặc `/usr/sbin/nologin`)."
+    },
+    {
+     "co": "--ingroup <nhóm>",
+     "giai": "Đặt nhóm chính của user là nhóm đã tồn tại thay vì tạo nhóm riêng trùng tên user."
+    },
+    {
+     "co": "--uid <UID>",
+     "giai": "Gán cố định mã số UID cho tài khoản mới."
+    },
+    {
+     "co": "--comment <chuỗi>",
+     "giai": "Điền sẵn thông tin họ tên/ghi chú để bỏ qua các câu hỏi thông tin phụ (trước đây dùng `--gecos`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo người dùng mới theo chế độ hỏi-đáp trên Ubuntu/Debian",
+     "lenh": "sudo adduser minh",
+     "giai": "Tự động tạo nhóm `minh`, thư mục `/home/minh`, chép file mẫu và nhắc nhập mật khẩu (output dưới đây là phần đầu; sau đó còn hỏi Full Name, Room Number… — nhấn Enter để bỏ qua).",
+     "ketQua": "info: Adding user `minh' ...\ninfo: Selecting UID/GID from range 1000 to 59999 ...\ninfo: Adding new group `minh' (1001) ...\ninfo: Adding new user `minh' (1001) with group `minh (1001)' ...\ninfo: Creating home directory `/home/minh' ...\ninfo: Copying files from `/etc/skel' ...\nNew password: \nRetype new password: \npasswd: password updated successfully"
+    },
+    {
+     "tieuDe": "Thêm một user đã tồn tại vào nhóm sudo (Debian/Ubuntu)",
+     "lenh": "sudo adduser minh sudo",
+     "giai": "Cú pháp 2 tham số gọn gàng và an toàn vì không sợ quên cờ `-a` như khi dùng `usermod`.",
+     "ketQua": "info: Adding user `minh' to group `sudo' ..."
+    },
+    {
+     "tieuDe": "Tạo tài khoản deploy chỉ đăng nhập bằng SSH key (không mật khẩu)",
+     "lenh": "sudo adduser --disabled-password --comment \"Deploy Bot\" deploy",
+     "giai": "Không hỏi mật khẩu đăng nhập; sau đó bạn chỉ cần chép public key vào `/home/deploy/.ssh/authorized_keys`."
+    },
+    {
+     "tieuDe": "Tạo tài khoản hệ thống không có thư mục home để chạy ứng dụng",
+     "lenh": "sudo adduser --system --no-create-home --group myapp",
+     "giai": "Tạo đồng thời user hệ thống `myapp` (shell `/usr/sbin/nologin`) và nhóm hệ thống `myapp`. Với `--system`, home mặc định đã là `/nonexistent` (không tạo), `--no-create-home` chỉ để ghi rõ ý định."
+    },
+    {
+     "tieuDe": "Tạo user với shell zsh và thư mục home tùy chỉnh",
+     "lenh": "sudo adduser --shell /bin/zsh --home /srv/an an",
+     "giai": "Chỉ định sẵn shell ưa thích và vị trí lưu thư mục cá nhân ngay lúc tạo."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "err: Please enter a username matching the regular expression configured via the NAME_REGEX configuration variable.",
+     "nguyenNhan": "Tên tài khoản chứa chữ HOA, dấu chấm hoặc bắt đầu bằng số (vd `MinhNguyen`, `1minh`): mặc định `NAME_REGEX` chỉ cho chữ thường, số, `_` và `-`, bắt đầu bằng chữ cái.",
+     "sua": "Đặt tên bằng chữ thường (vd `minh` hoặc `minh-nguyen`). Chỉ khi thật cần mới thêm `--allow-bad-names`."
+    },
+    {
+     "loi": "Chạy sudo adduser minh trên Rocky Linux/Fedora nhưng không thấy hỏi mật khẩu hay hỏi-đáp",
+     "nguyenNhan": "Trên các bản Linux họ RHEL/Fedora, `adduser` chỉ là liên kết tượng trưng (symlink) trỏ thẳng tới `useradd`.",
+     "sua": "Đặt mật khẩu tiếp bằng `sudo passwd minh`, hoặc dùng thẳng `useradd` kèm đầy đủ cờ trên hệ thống RHEL/Fedora."
+    },
+    {
+     "loi": "fatal: The user `minh' already exists.",
+     "nguyenNhan": "Tài khoản `minh` đã có sẵn trên máy.",
+     "sua": "Nếu mục đích là thêm `minh` vào một nhóm, hãy truyền đủ 2 đối số `sudo adduser minh docker` (hoặc dùng `sudo usermod -aG docker minh`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trên Ubuntu/Debian, `sudo adduser tenuser tennhom` là cách thêm user vào nhóm rất dễ nhớ và tránh hoàn toàn lỗi quên `-a` của `usermod`.",
+    "Khi viết Dockerfile hoặc script dùng chung cho nhiều bản Linux (Ubuntu, RHEL, Alpine), hãy dùng `useradd` thay vì `adduser`."
+   ],
+   "khacBiet": "Trên Debian/Ubuntu, `adduser` là công cụ hỏi-đáp viết bằng Perl (cấu hình ở `/etc/adduser.conf`). Trên RHEL/Fedora/Rocky Linux, `adduser` chỉ là symlink trỏ tới `useradd` (không có `--disabled-password`). Trên Alpine Linux dùng bản `adduser` của BusyBox với cờ riêng (`-D`, `-S`). Không có trên macOS và Windows.",
+   "lienQuan": [
+    "useradd",
+    "usermod",
+    "userdel",
+    "passwd",
+    "groupadd",
+    "id"
+   ],
+   "muonLam": [
+    "tạo user mới trên ubuntu",
+    "tạo tài khoản mới có hỏi mật khẩu",
+    "thêm user vào nhóm sudo trên ubuntu",
+    "tạo user chỉ đăng nhập bằng ssh key"
+   ],
+   "tuKhoa": [
+    "adduser",
+    "create user ubuntu",
+    "debian user",
+    "interactive user",
+    "add user to group"
+   ]
+  },
+  {
+   "slug": "usermod",
+   "ten": "usermod",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chỉnh sửa tài khoản người dùng đã tồn tại: thêm vào nhóm, đổi shell, đổi home, khóa hoặc mở khóa.",
+   "moTa": "`usermod` cho phép thay đổi thuộc tính của tài khoản người dùng Linux đã tạo sẵn mà không cần xóa đi làm lại. Tác vụ phổ biến nhất hằng ngày là thêm tài khoản vào các nhóm quyền như `sudo`, `docker`, `adm` bằng tổ hợp cờ `-aG`. Quy tắc sống còn cần nhớ thuộc lòng là LUÔN điền chữ `-a` (append) khi dùng `-G`, nếu không `usermod` sẽ xóa sạch mọi nhóm phụ cũ của user đó.",
+   "lienTuong": "Như cập nhật lại hồ sơ nhân sự cho nhân viên đang làm việc: cấp thêm thẻ ra vào phòng mới, đổi chức danh hoặc tạm khóa thẻ khi họ nghỉ phép.",
+   "cuPhap": [
+    "sudo usermod [tuỳ chọn] <tên-user>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a, --append",
+     "giai": "Dùng KÈM `-G`: thêm user vào các nhóm phụ mới mà KHÔNG gỡ khỏi các nhóm phụ hiện có."
+    },
+    {
+     "co": "-G <nhóm1,nhóm2>, --groups <nhóm...>",
+     "giai": "Đặt danh sách nhóm phụ của user. Thiếu `-a` sẽ ghi đè và xóa user khỏi mọi nhóm phụ cũ không được liệt kê!"
+    },
+    {
+     "co": "-g <nhóm>, --gid <nhóm>",
+     "giai": "Đổi nhóm chính (primary group) của tài khoản."
+    },
+    {
+     "co": "-s <shell>, --shell <shell>",
+     "giai": "Đổi login shell mặc định của tài khoản (vd `/bin/zsh` hoặc `/usr/sbin/nologin`)."
+    },
+    {
+     "co": "-d <đường-dẫn>, --home <đường-dẫn>",
+     "giai": "Đổi đường dẫn thư mục home của tài khoản (thường dùng kèm `-m` để dời luôn dữ liệu)."
+    },
+    {
+     "co": "-m, --move-home",
+     "giai": "Dùng kèm `-d`: di chuyển toàn bộ dữ liệu từ thư mục home cũ sang thư mục home mới."
+    },
+    {
+     "co": "-L, --lock",
+     "giai": "Khóa đăng nhập bằng mật khẩu (thêm `!` trước chuỗi băm mật khẩu trong `/etc/shadow`). Không tự chặn SSH key."
+    },
+    {
+     "co": "-U, --unlock",
+     "giai": "Mở khóa mật khẩu đã bị khóa bởi `-L`."
+    },
+    {
+     "co": "-l <tên-mới>, --login <tên-mới>",
+     "giai": "Đổi tên đăng nhập (username) của tài khoản."
+    },
+    {
+     "co": "-e <YYYY-MM-DD>, --expiredate <ngày>",
+     "giai": "Đặt ngày hết hạn cho tài khoản (tiện cho tài khoản tạm thời; truyền chuỗi rỗng `\"\"` để bỏ ngày hết hạn)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Thêm tài khoản hiện tại vào nhóm docker (giữ nguyên các nhóm cũ)",
+     "lenh": "sudo usermod -aG docker \"$USER\"",
+     "giai": "Cờ `-aG` đảm bảo bạn được thêm vào `docker` mà không bị gỡ khỏi `sudo` hay các nhóm khác."
+    },
+    {
+     "tieuDe": "Thêm user vào nhiều nhóm cùng lúc rồi kiểm tra kết quả",
+     "lenh": "sudo usermod -aG sudo,adm minh && id minh",
+     "giai": "Phân cách nhiều nhóm bằng dấu phẩy, không có khoảng trắng giữa tên các nhóm.",
+     "ketQua": "uid=1001(minh) gid=1001(minh) groups=1001(minh),4(adm),27(sudo)"
+    },
+    {
+     "tieuDe": "Đổi login shell mặc định của user sang zsh",
+     "lenh": "sudo usermod -s /usr/bin/zsh minh && getent passwd minh",
+     "giai": "Cập nhật shell mặc định và xác nhận ngay trong cơ sở dữ liệu tài khoản.",
+     "ketQua": "minh:x:1001:1001::/home/minh:/usr/bin/zsh"
+    },
+    {
+     "tieuDe": "Vô hiệu hóa hoàn toàn một tài khoản tạm ngưng (chặn cả mật khẩu lẫn SSH)",
+     "lenh": "sudo usermod -L -e 1 -s /usr/sbin/nologin minh",
+     "giai": "Kết hợp khóa mật khẩu (`-L`), đặt hết hạn ngay (`-e 1`) và chặn shell đăng nhập (`-s /usr/sbin/nologin`)."
+    },
+    {
+     "tieuDe": "Đổi thư mục home của deploy sang /srv/deploy và chuyển toàn bộ dữ liệu",
+     "lenh": "sudo usermod -d /srv/deploy -m deploy",
+     "giai": "Cờ `-m` chuyển các file cấu hình và `.ssh` trong home cũ sang chỗ mới. User `deploy` phải đăng xuất hết (không còn tiến trình), nếu không sẽ gặp lỗi `user deploy is currently used by process …`."
+    },
+    {
+     "tieuDe": "Đặt ngày hết hạn cho tài khoản thực tập sinh",
+     "lenh": "sudo usermod -e 2026-12-31 intern01",
+     "giai": "Sau ngày 2026-12-31, tài khoản `intern01` sẽ tự động bị khóa đăng nhập."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Chạy sudo usermod -G docker minh (quên chữ -a) khiến minh mất luôn quyền sudo",
+     "nguyenNhan": "Thiếu `-a` làm `usermod` thay thế toàn bộ danh sách nhóm phụ bằng mỗi `docker`, đá user ra khỏi nhóm `sudo`.",
+     "sua": "Luôn dùng `usermod -aG`. Nếu đã lỡ mất quyền `sudo`: dùng một tài khoản quản trị khác, hoặc vào chế độ recovery / console của nhà cung cấp VPS (Ubuntu khoá mật khẩu `root` nên thường không `su -` được) để chạy lại `usermod -aG sudo minh`."
+    },
+    {
+     "loi": "usermod: user minh is currently used by process 2841",
+     "nguyenNhan": "Không thể đổi tên đăng nhập (`-l`) hoặc đổi UID (`-u`) khi tài khoản đó vẫn đang có tiến trình chạy.",
+     "sua": "Yêu cầu người dùng đăng xuất, kiểm tra tiến trình bằng `ps -u minh`, dừng chúng rồi mới chạy lại `usermod`."
+    },
+    {
+     "loi": "Đã chạy sudo usermod -L minh nhưng người đó vẫn đăng nhập SSH được",
+     "nguyenNhan": "Cờ `-L` chỉ khóa đăng nhập bằng mật khẩu, không vô hiệu hóa khóa công khai trong `~/.ssh/authorized_keys`.",
+     "sua": "Chạy `sudo usermod -L -e 1 -s /usr/sbin/nologin minh` để vô hiệu hóa tài khoản trên toàn hệ thống (và gỡ khóa trong `authorized_keys`)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Khi thêm user vào nhóm bằng `-G`, BẮT BUỘC kèm theo `-a` (`usermod -aG`). Quên `-a` sẽ xóa user khỏi toàn bộ nhóm phụ cũ (kể cả `sudo`), rất dễ tự khóa mình khỏi quyền quản trị trên máy chủ từ xa."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "`usermod -L` chỉ khóa mật khẩu chứ KHÔNG chặn đăng nhập bằng SSH key. Khi thu hồi quyền truy cập nhân sự, hãy kết hợp thêm `-e 1` và `-s /usr/sbin/nologin`."
+    }
+   ],
+   "meo": [
+    "Sau khi thêm chính mình vào nhóm mới bằng `usermod -aG`, cần đăng xuất và đăng nhập lại (hoặc chạy `newgrp tennhom`) thì phiên terminal mới nhận nhóm đó.",
+    "Kiểm tra danh sách shell hợp lệ trong `/etc/shells` trước khi đổi bằng `-s` để tránh gõ sai đường dẫn khiến user không đăng nhập được."
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói `shadow-utils`/`passwd`). Trên macOS dùng `dscl` hoặc `sudo dseditgroup -o edit -a minh -t user admin` để thêm user vào nhóm. Trên Windows dùng `Set-LocalUser` và `Add-LocalGroupMember` trong PowerShell.",
+   "lienQuan": [
+    "useradd",
+    "adduser",
+    "userdel",
+    "id",
+    "groups",
+    "newgrp"
+   ],
+   "muonLam": [
+    "thêm user vào nhóm sudo hoặc docker",
+    "đổi shell mặc định cho user",
+    "khóa tạm thời tài khoản người dùng",
+    "đổi thư mục home của user",
+    "đặt ngày hết hạn cho tài khoản"
+   ],
+   "tuKhoa": [
+    "usermod",
+    "modify user",
+    "add user to group",
+    "lock user",
+    "change shell"
+   ]
+  },
+  {
+   "slug": "userdel",
+   "ten": "userdel",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xóa một tài khoản người dùng khỏi hệ thống Linux, tuỳ chọn xóa luôn thư mục home và hộp thư.",
+   "moTa": "`userdel` gỡ bỏ tài khoản người dùng khỏi `/etc/passwd`, `/etc/shadow` và `/etc/group`. Mặc định (không có cờ `-r`), lệnh chỉ xóa tài khoản và giữ nguyên thư mục `/home/<user>` để tránh mất dữ liệu ngoài ý muốn; thêm `-r` sẽ xóa vĩnh viễn cả thư mục home lẫn hộp thư nội bộ. Những file do tài khoản này tạo ở các thư mục khác trên ổ đĩa sẽ không tự mất mà chuyển sang hiển thị bằng mã số UID cũ.",
+   "lienTuong": "Như thu hồi thẻ nhân viên và xóa tên khỏi danh sách công ty: không thêm `-r` thì đồ đạc trong phòng làm việc cũ vẫn còn nguyên, còn thêm `-r` là dọn sạch vĩnh viễn.",
+   "cuPhap": [
+    "sudo userdel [tuỳ chọn] <tên-user>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r, --remove",
+     "giai": "Xóa vĩnh viễn thư mục home (`/home/<user>`) và file mail spool của tài khoản."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Ép xóa tài khoản kể cả khi user đang đăng nhập hoặc còn tiến trình chạy; kết hợp `-r` sẽ ép xóa thư mục home kể cả khi chủ sở hữu không khớp."
+    },
+    {
+     "co": "-R <thư-mục>, --root <thư-mục>",
+     "giai": "Thực hiện xóa tài khoản trong thư mục chroot chỉ định thay vì hệ thống hiện tại."
+    },
+    {
+     "co": "-Z, --selinux-user",
+     "giai": "Xóa luôn ánh xạ SELinux user gắn với tài khoản này (trên hệ thống có bật SELinux)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xóa tài khoản nhưng giữ lại thư mục home để lưu trữ",
+     "lenh": "sudo userdel intern01",
+     "giai": "Tài khoản `intern01` không thể đăng nhập nữa, nhưng dữ liệu trong `/home/intern01` vẫn còn nguyên."
+    },
+    {
+     "tieuDe": "Sao lưu thư mục home trước rồi mới xóa sạch tài khoản và home",
+     "lenh": "sudo tar -czf /var/backups/intern01-home.tar.gz /home/intern01 && sudo userdel -r intern01",
+     "giai": "Quy trình an toàn chuẩn mực: chỉ xóa `-r` sau khi lệnh nén sao lưu `tar` thành công (`&&`).",
+     "ketQua": "tar: Removing leading `/' from member names"
+    },
+    {
+     "tieuDe": "Xoá tài khoản kèm home (SAU KHI đã sao lưu như ví dụ trên) và xác nhận",
+     "lenh": "sudo userdel -r intern01; id intern01",
+     "giai": "Thông báo thiếu mail spool là bình thường nếu user chưa từng nhận thư nội bộ; `id` báo `no such user` xác nhận tài khoản đã bị xóa.",
+     "ketQua": "userdel: intern01 mail spool (/var/mail/intern01) not found\nid: 'intern01': no such user"
+    },
+    {
+     "tieuDe": "Dừng mọi tiến trình đang chạy của user trước khi xóa tài khoản",
+     "lenh": "sudo pkill -u intern01; sleep 2; sudo userdel intern01",
+     "giai": "Dừng các tiến trình của user (gửi SIGTERM), chờ chúng thoát rồi mới xoá tài khoản — tránh lỗi `user intern01 is currently used by process …` mà không cần cờ ép `-f`. Chỉ thêm `-r` khi đã sao lưu thư mục home."
+    },
+    {
+     "tieuDe": "Sau khi xoá tài khoản, tìm các file mồ côi còn sót ngoài thư mục home",
+     "lenh": "sudo find / -xdev -nouser -ls",
+     "giai": "Tìm các file từng thuộc user đã xoá (hiện số UID thay vì tên) trên phân vùng gốc (`-xdev` không lan sang ổ khác) để `chown` lại hoặc dọn dẹp.",
+     "ketQua": "  1048592      4 -rw-r--r--   1 1003     1003          412 Nov 28 14:22 /srv/shared/report.txt"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "userdel: user intern01 is currently used by process 4192",
+     "nguyenNhan": "Tài khoản vẫn đang đăng nhập hoặc còn tiến trình chạy nền (cron, tmux, dịch vụ).",
+     "sua": "Kiểm tra tiến trình bằng `ps -u intern01`, dừng gọn bằng `sudo pkill -u intern01` rồi chạy lại `sudo userdel`."
+    },
+    {
+     "loi": "userdel: intern01 mail spool (/var/mail/intern01) not found",
+     "nguyenNhan": "Cảnh báo thông thường khi chạy `userdel -r` cho tài khoản chưa từng có tệp hộp thư cục bộ (tài khoản và thư mục home vẫn đã được xóa).",
+     "sua": "Không phải lỗi nghiêm trọng; chỉ cần xác nhận lại bằng `id intern01` (sẽ báo `no such user`)."
+    },
+    {
+     "loi": "userdel: group intern01 not removed because it has other members.",
+     "nguyenNhan": "Nhóm trùng tên với tài khoản vẫn đang có người dùng khác tham gia nên `userdel` không tự động xóa nhóm đó.",
+     "sua": "Kiểm tra các thành viên còn lại bằng `getent group intern01` trước khi quyết định xóa nhóm bằng `groupdel`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`userdel -r` xóa VĨNH VIỄN toàn bộ thư mục `/home/<user>` mà không có thùng rác. Luôn sao lưu trước khi xóa, hoặc khóa tài khoản bằng `usermod -L -e 1` một thời gian trước khi xóa hẳn."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Tránh dùng `userdel -f` trừ khi thực sự bất khả kháng: ép xóa user đang có tiến trình chạy có thể để lại trạng thái lỗi, và `userdel -rf` có thể xóa nhầm thư mục home nếu có tài khoản khác trỏ chung vào đó."
+    }
+   ],
+   "meo": [
+    "Trong quy trình vận hành thực tế khi nhân sự nghỉ việc, nên khóa tài khoản (`usermod -L -e 1`) và xóa SSH key trước, giữ dữ liệu một thời gian rồi mới chạy `userdel -r`.",
+    "Trên Ubuntu/Debian còn có lệnh `deluser` (đi cặp với `adduser`) hỗ trợ cờ `--backup` tự động nén thư mục home trước khi xóa."
+   ],
+   "khacBiet": "Chỉ có trên Linux (trên Debian/Ubuntu có thêm lệnh `deluser` thân thiện hơn). macOS không có `userdel` — dùng `sudo sysadminctl -deleteUser <user>` hoặc `dscl`. Windows dùng `Remove-LocalUser` trong PowerShell.",
+   "lienQuan": [
+    "useradd",
+    "usermod",
+    "adduser",
+    "find",
+    "pkill",
+    "chown"
+   ],
+   "muonLam": [
+    "xóa tài khoản user trên linux",
+    "xóa user kèm thư mục home",
+    "tìm file còn sót lại của user đã xóa",
+    "thu hồi tài khoản nhân viên nghỉ việc"
+   ],
+   "tuKhoa": [
+    "userdel",
+    "delete user",
+    "remove user",
+    "linux user",
+    "cleanup user"
+   ]
+  },
+  {
+   "slug": "passwd",
+   "ten": "passwd",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đổi mật khẩu tài khoản hiện tại hoặc người dùng khác, đồng thời khoá/mở khoá và quản lý hạn mật khẩu trên Linux.",
+   "moTa": "passwd dùng để thay đổi mật khẩu đăng nhập của chính bạn hoặc (khi có quyền sudo) của bất kỳ tài khoản nào trên máy. Khi chạy, mật khẩu gõ vào sẽ không hiện ký tự hay dấu sao để tránh bị nhìn trộm. Trên Linux, quản trị viên còn dùng passwd để khoá tạm tài khoản, kiểm tra trạng thái mật khẩu hoặc ép người dùng đổi mật khẩu ở lần đăng nhập kế tiếp.",
+   "lienTuong": "Như thay ổ khoá cửa phòng của chính mình, còn quản trị viên có chìa vạn năng để thay khoá hoặc niêm phong tạm phòng của bất kỳ ai trong toà nhà.",
+   "cuPhap": [
+    "passwd [tuỳ chọn] [tên-user]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l, --lock",
+     "giai": "(Linux) Khoá đăng nhập bằng mật khẩu của tài khoản (thêm dấu `!` vào đầu chuỗi mã hoá trong `/etc/shadow`, cần `sudo`). Không có trên macOS."
+    },
+    {
+     "co": "-u, --unlock",
+     "giai": "(Linux) Mở khoá tài khoản đã bị khoá bằng `-l` (cần `sudo`). Trên macOS, `-u` có nghĩa khác (chỉ định tài khoản xác thực)."
+    },
+    {
+     "co": "-S, --status",
+     "giai": "(Linux) In trạng thái mật khẩu của tài khoản: `P` (có mật khẩu), `L` (đang bị khoá), `NP` (không có mật khẩu). Không có trên macOS."
+    },
+    {
+     "co": "-e, --expire",
+     "giai": "(Linux) Đánh dấu mật khẩu hết hạn ngay lập tức, buộc người dùng phải đặt mật khẩu mới ở lần đăng nhập tới. Không có trên macOS."
+    },
+    {
+     "co": "-d, --delete",
+     "giai": "(Linux) Xoá mật khẩu của tài khoản khiến tài khoản không còn mật khẩu (chỉ root, cần rất cẩn thận). Không có trên macOS."
+    },
+    {
+     "co": "-x <ngày>, --maxdays <ngày>",
+     "giai": "(Linux) Đặt số ngày tối đa mật khẩu còn hiệu lực trước khi hệ thống yêu cầu đổi. Không có trên macOS."
+    },
+    {
+     "co": "-i <ngày>, --inactive <ngày>",
+     "giai": "(Linux) Tự động vô hiệu hoá tài khoản sau N ngày kể từ khi mật khẩu hết hạn mà chưa đổi. Không có trên macOS."
+    },
+    {
+     "co": "-a, --all",
+     "giai": "(Linux) Dùng kèm `-S` để xem trạng thái mật khẩu của toàn bộ tài khoản trên máy (cần `sudo`). Không có trên macOS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đổi mật khẩu của chính mình",
+     "lenh": "passwd",
+     "giai": "Hệ thống hỏi mật khẩu hiện tại trước, sau đó yêu cầu nhập mật khẩu mới hai lần để xác nhận.",
+     "ketQua": "Changing password for minh.\nCurrent password: \nNew password: \nRetype new password: \npasswd: password updated successfully"
+    },
+    {
+     "tieuDe": "Quản trị viên đặt lại mật khẩu cho người dùng khác",
+     "lenh": "sudo passwd an",
+     "giai": "Với quyền `sudo`, hệ thống không hỏi mật khẩu cũ của `an` và cho phép đặt thẳng mật khẩu mới."
+    },
+    {
+     "tieuDe": "Kiểm tra trạng thái mật khẩu tài khoản (Linux)",
+     "lenh": "sudo passwd -S an",
+     "giai": "Cột thứ 2 là trạng thái (`P` = đã đặt mật khẩu), tiếp theo là ngày đổi gần nhất và các mốc ngày hết hạn.",
+     "ketQua": "an P 2026-11-30 0 99999 7 -1"
+    },
+    {
+     "tieuDe": "Khoá tạm tài khoản khi nhân viên tạm nghỉ (Linux)",
+     "lenh": "sudo passwd -l an",
+     "giai": "Chặn đăng nhập bằng mật khẩu mà không xoá tài khoản hay dữ liệu của `an`; khi cần mở lại dùng `sudo passwd -u an`.",
+     "ketQua": "passwd: password changed."
+    },
+    {
+     "tieuDe": "Bắt buộc đổi mật khẩu tạm ngay lần đăng nhập đầu tiên (Linux)",
+     "lenh": "sudo passwd -e an",
+     "giai": "Rất hay dùng sau khi quản trị viên tạo tài khoản và cấp một mật khẩu tạm ban đầu."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "passwd: You may not view or modify password information for an.",
+     "nguyenNhan": "Người dùng thường không có quyền xem trạng thái hoặc đổi mật khẩu của tài khoản khác.",
+     "sua": "Chạy lệnh với `sudo`, ví dụ `sudo passwd an` hoặc `sudo passwd -S an`."
+    },
+    {
+     "loi": "BAD PASSWORD: The password is shorter than 8 characters",
+     "nguyenNhan": "Mô-đun kiểm tra độ mạnh mật khẩu `pam_pwquality` (gói `libpam-pwquality`) từ chối mật khẩu quá ngắn/quá đơn giản khi người dùng tự đổi. Máy chỉ dùng `pam_unix` (Ubuntu Server tối giản) thì báo `You must choose a longer password.`",
+     "sua": "Chọn mật khẩu dài hơn (tối thiểu 8–12 ký tự), kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt."
+    },
+    {
+     "loi": "passwd: user 'anh' does not exist",
+     "nguyenNhan": "Gõ sai tên đăng nhập hoặc tài khoản chưa được tạo trên hệ thống.",
+     "sua": "Kiểm tra tên tài khoản chính xác bằng `getent passwd`."
+    },
+    {
+     "loi": "passwd: unlocking the password would result in a passwordless account.",
+     "nguyenNhan": "Chạy `sudo passwd -u` cho tài khoản chưa từng đặt mật khẩu (vd vừa tạo bằng `useradd`): mở khoá sẽ biến nó thành tài khoản KHÔNG mật khẩu nên `passwd` từ chối (kèm dòng gợi ý dùng `usermod -p`).",
+     "sua": "Đặt mật khẩu thật bằng `sudo passwd <user>` thay vì mở khoá; đừng dùng `usermod -p` với mật khẩu dạng chữ thường."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Cờ `-d` xoá mật khẩu tài khoản, có thể mở lỗ hổng nghiêm trọng nếu dịch vụ cho phép đăng nhập không mật khẩu. Ngoài ra, `-l` chỉ khoá đăng nhập bằng mật khẩu chứ KHÔNG chặn SSH key — muốn khoá hẳn tài khoản trên server, cần kiểm tra cả `~/.ssh/authorized_keys` và đặt hạn tài khoản bằng `usermod -e 1`."
+    }
+   ],
+   "meo": [
+    "Khi gõ mật khẩu trên terminal, màn hình cố ý không hiện gì (kể cả dấu `*`) — bạn cứ gõ đủ rồi nhấn Enter.",
+    "Muốn kiểm tra nhanh tài khoản nào đang có mật khẩu trên máy Linux, chạy `sudo passwd -Sa | grep ' P '`."
+   ],
+   "khacBiet": "Bản `passwd` trên macOS làm việc với Open Directory (có `-i infosystem`, `-l location`, `-u authname`) và KHÔNG có các cờ quản trị `-l` (lock), `-S`, `-e`, `-d` của Linux. Trên Windows, đổi mật khẩu bằng `net user <tên-user> *` (CMD) hoặc `Set-LocalUser` (PowerShell).",
+   "lienQuan": [
+    "usermod",
+    "useradd",
+    "su",
+    "sudo",
+    "getent",
+    "id"
+   ],
+   "muonLam": [
+    "đổi mật khẩu tài khoản",
+    "đặt lại mật khẩu user linux",
+    "khoá tài khoản tạm thời",
+    "kiểm tra trạng thái mật khẩu",
+    "bắt buộc user đổi mật khẩu lần đầu"
+   ],
+   "tuKhoa": [
+    "passwd",
+    "password",
+    "lock user",
+    "unlock",
+    "expire",
+    "shadow"
+   ]
+  },
+  {
+   "slug": "groups",
+   "ten": "groups",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê tất cả các nhóm (group) mà tài khoản hiện tại hoặc một người dùng cụ thể đang là thành viên.",
+   "moTa": "Trên Linux và macOS, quyền truy cập file và dịch vụ (như chạy `sudo` hay `docker`) thường được cấp thông qua nhóm. Lệnh `groups` in nhanh danh sách tên các nhóm mà bạn hoặc một người dùng bất kỳ đang tham gia, trong đó nhóm đứng đầu là nhóm chính (primary group) và các nhóm sau là nhóm phụ.",
+   "lienTuong": "Như nhìn vào bảng thẻ thành viên của một người để biết họ được phép vào những câu lạc bộ và phòng ban nào trong công ty.",
+   "cuPhap": [
+    "groups [tên-user...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "[tên-user...]",
+     "giai": "Tên tài khoản muốn kiểm tra nhóm. Bỏ trống để xem các nhóm của phiên đăng nhập hiện tại (trên Linux truyền được nhiều user, trên macOS chỉ một user)."
+    },
+    {
+     "co": "--help",
+     "giai": "(GNU) Hiển thị hướng dẫn sử dụng ngắn rồi thoát. Không có trên macOS."
+    },
+    {
+     "co": "--version",
+     "giai": "(GNU) In thông tin phiên bản công cụ thuộc GNU coreutils rồi thoát. Không có trên macOS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem các nhóm của chính mình trong phiên hiện tại",
+     "lenh": "groups",
+     "giai": "In một dòng gồm tất cả nhóm mà tiến trình shell hiện tại đang mang.",
+     "ketQua": "minh adm cdrom sudo dip plugdev docker"
+    },
+    {
+     "tieuDe": "Xem danh sách nhóm của một người dùng khác",
+     "lenh": "groups www-data",
+     "giai": "Kiểm tra nhanh tài khoản dịch vụ web đang thuộc những nhóm nào.",
+     "ketQua": "www-data : www-data"
+    },
+    {
+     "tieuDe": "So sánh nhóm của nhiều người dùng cùng lúc (Linux)",
+     "lenh": "groups minh deploy postgres",
+     "giai": "Truyền nhiều tên user để đối chiếu quyền nhóm trên cùng một màn hình.",
+     "ketQua": "minh : minh sudo docker\ndeploy : deploy www-data\npostgres : postgres ssl-cert"
+    },
+    {
+     "tieuDe": "Kiểm tra nhanh mình đã thuộc nhóm docker chưa",
+     "lenh": "groups | grep -qw docker && echo \"Đã có quyền docker\" || echo \"Chưa có trong nhóm docker\"",
+     "giai": "Dùng `-qw` của `grep` để khớp chính xác cả từ `docker` và in thông báo gọn gàng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Vừa thêm user vào nhóm docker bằng usermod -aG nhưng chạy groups vẫn không thấy",
+     "nguyenNhan": "Tiến trình shell hiện tại chỉ nạp danh sách nhóm một lần lúc đăng nhập, nên chưa nhận nhóm mới.",
+     "sua": "Đăng xuất rồi đăng nhập lại (hoặc chạy `newgrp docker` để kích hoạt tạm nhóm mới trong phiên shell hiện tại)."
+    },
+    {
+     "loi": "groups: 'nguyenvan': no such user",
+     "nguyenNhan": "Tài khoản gõ vào không tồn tại trên hệ thống.",
+     "sua": "Kiểm tra lại tên đăng nhập bằng `getent passwd`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`groups` thực chất tương đương `id -Gn`; khi cần xem thêm mã số UID và GID của từng nhóm, hãy dùng lệnh `id`.",
+    "Chạy `groups` (không đối số) đọc nhóm của phiên hiện tại, còn `groups $USER` đọc trực tiếp từ cơ sở dữ liệu hệ thống — nên sau khi vừa thêm nhóm, hai lệnh có thể tạm cho kết quả khác nhau cho tới khi bạn đăng nhập lại."
+   ],
+   "khacBiet": "Trên Linux (GNU), `groups` nhận được nhiều tên user cùng lúc và in dạng `user : group1 group2`. Trên macOS (BSD), `groups` chỉ nhận tối đa một tên user và chỉ in danh sách tên nhóm. Trên Windows, xem danh sách nhóm bằng `whoami /groups`.",
+   "lienQuan": [
+    "id",
+    "whoami",
+    "groupadd",
+    "usermod",
+    "newgrp",
+    "getent"
+   ],
+   "muonLam": [
+    "xem mình thuộc nhóm nào",
+    "kiểm tra user có trong nhóm sudo không",
+    "kiểm tra user có thuộc nhóm docker không",
+    "liệt kê nhóm của người dùng"
+   ],
+   "tuKhoa": [
+    "groups",
+    "group",
+    "membership",
+    "id",
+    "permissions"
+   ]
+  },
+  {
+   "slug": "groupadd",
+   "ten": "groupadd",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tạo một nhóm (group) người dùng mới trên Linux để gom nhiều tài khoản chia sẻ chung quyền truy cập file.",
+   "moTa": "groupadd ghi thêm một nhóm mới vào tệp `/etc/group` (và `/etc/gshadow`), kèm theo một mã số định danh nhóm (GID) duy nhất. Thay vì cấp quyền rời rạc cho từng cá nhân, kỹ sư hệ thống tạo nhóm theo vai trò (như `developers`, `deploy`, `webteam`), gán thư mục cho nhóm đó rồi thêm thành viên vào nhóm bằng `usermod -aG`. Lệnh này yêu cầu quyền quản trị (`sudo`).",
+   "lienTuong": "Như lập một phòng ban mới trong danh bạ công ty để sau đó phát thẻ ra vào chung cho mọi nhân viên thuộc phòng đó.",
+   "cuPhap": [
+    "sudo groupadd [tuỳ chọn] <tên-nhóm>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-g, --gid <GID>",
+     "giai": "Chỉ định mã số nhóm (GID) cụ thể thay vì để hệ thống tự cấp số tiếp theo."
+    },
+    {
+     "co": "-r, --system",
+     "giai": "Tạo nhóm hệ thống (system group) với GID ở dải thấp (thường dưới 1000), dùng cho dịch vụ chạy nền."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Thoát thành công (mã 0, không báo lỗi) nếu nhóm đã tồn tại — rất hữu ích trong script cài đặt chạy lặp lại."
+    },
+    {
+     "co": "-o, --non-unique",
+     "giai": "Dùng kèm `-g` để cho phép tạo nhóm có GID trùng với nhóm đã có (chỉ dùng trong trường hợp đặc biệt)."
+    },
+    {
+     "co": "-K, --key <KHÓA=GIÁ_TRỊ>",
+     "giai": "Ghi đè tham số cấu hình mặc định trong `/etc/login.defs` (ví dụ `-K GID_MIN=2000`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo nhóm mới cho đội backend và kiểm tra ngay",
+     "lenh": "sudo groupadd backend && getent group backend",
+     "giai": "Tạo nhóm `backend` với GID tự động rồi dùng `getent` xác nhận nhóm đã có trong hệ thống.",
+     "ketQua": "backend:x:1005:"
+    },
+    {
+     "tieuDe": "Tạo nhóm với GID cố định để đồng bộ giữa nhiều máy chủ",
+     "lenh": "sudo groupadd -g 2050 deploy",
+     "giai": "Khi dùng chung ổ đĩa NFS hoặc Docker volume trên nhiều máy, cố định GID giúp tránh sai lệch quyền."
+    },
+    {
+     "tieuDe": "Tạo nhóm hệ thống cho dịch vụ nội bộ",
+     "lenh": "sudo groupadd -r appservice",
+     "giai": "Cờ `-r` cấp GID trong vùng dành riêng cho dịch vụ hệ thống, tách biệt với nhóm của người dùng thật."
+    },
+    {
+     "tieuDe": "Tạo nhóm an toàn trong script tự động hoá",
+     "lenh": "sudo groupadd -f developers",
+     "giai": "Nếu nhóm `developers` đã tồn tại, lệnh không làm dừng script (trả về exit code 0)."
+    },
+    {
+     "tieuDe": "Tạo nhóm, thêm thành viên và kiểm tra lại",
+     "lenh": "sudo groupadd webteam && sudo usermod -aG webteam minh && getent group webteam",
+     "giai": "Quy trình thực tế khi lập nhóm dự án mới và đưa lập trình viên `minh` vào nhóm.",
+     "ketQua": "webteam:x:1006:minh"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "groupadd: Permission denied. (dòng sau: groupadd: cannot lock /etc/group; try again later.)",
+     "nguyenNhan": "Chạy lệnh bằng tài khoản thường không có quyền ghi vào `/etc/group`.",
+     "sua": "Thêm `sudo` phía trước: `sudo groupadd <tên-nhóm>`."
+    },
+    {
+     "loi": "groupadd: group 'developers' already exists",
+     "nguyenNhan": "Tên nhóm này đã có sẵn trên hệ thống.",
+     "sua": "Kiểm tra nhóm hiện có bằng `getent group developers`, hoặc thêm cờ `-f` nếu đang chạy trong script cài đặt."
+    },
+    {
+     "loi": "groupadd: GID '1000' already exists",
+     "nguyenNhan": "Mã GID truyền vào `-g` đã được gán cho một nhóm khác.",
+     "sua": "Chọn một GID khác chưa sử dụng (xem các GID đang có bằng `getent group`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trên Ubuntu/Debian còn có lệnh `addgroup` (thân thiện hơn cho thao tác tay), nhưng trong tài liệu và script dùng chung cho mọi bản Linux nên dùng `groupadd`.",
+    "Muốn xoá một nhóm không còn dùng nữa, chạy `sudo groupdel <tên-nhóm>` (nhóm không được là nhóm chính của user nào đang tồn tại)."
+   ],
+   "khacBiet": "Lệnh chỉ có trên Linux. Trên macOS, tạo nhóm bằng `sudo dseditgroup -o create <tên-nhóm>`. Trên Windows PowerShell, lệnh tương đương là `New-LocalGroup -Name \"<tên-nhóm>\"`.",
+   "lienQuan": [
+    "groups",
+    "usermod",
+    "useradd",
+    "chgrp",
+    "getent",
+    "newgrp"
+   ],
+   "muonLam": [
+    "tạo nhóm người dùng mới trên linux",
+    "tạo group với gid cố định",
+    "tạo nhóm chia sẻ thư mục",
+    "tạo nhóm hệ thống cho dịch vụ"
+   ],
+   "tuKhoa": [
+    "groupadd",
+    "add group",
+    "gid",
+    "linux group",
+    "etc group"
+   ]
+  },
+  {
+   "slug": "chmod",
+   "ten": "chmod",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Thay đổi quyền đọc (r), ghi (w), thực thi (x) và các bit đặc biệt (SUID/SGID/Sticky) của file hoặc thư mục.",
+   "moTa": "chmod (change mode) kiểm soát ai được đọc (`r` = 4), ghi (`w` = 2) và thực thi (`x` = 1) trên từng file hoặc thư mục, chia thành 3 đối tượng: chủ sở hữu (`u`), nhóm (`g`) và người khác (`o`). Bạn có thể viết quyền theo dạng ký hiệu dễ nhớ (như `+x`, `g+w`) hoặc dạng số bát phân 3–4 chữ số (như `600`, `644`, `755`). Với thư mục, quyền `x` không phải để chạy chương trình mà là quyền đi vào (`cd`) và truy cập các file bên trong.",
+   "lienTuong": "Như vặn ba công tắc riêng cho chủ nhà, người cùng nhóm và khách ngoài để quyết định ai được nhìn vào, ai được sửa đồ và ai được mở cửa bước vào phòng.",
+   "cuPhap": [
+    "chmod [tuỳ chọn] <chế-độ> <file...>",
+    "chmod [tuỳ chọn] --reference=<file-mẫu> <file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-R, --recursive",
+     "giai": "Đổi quyền đệ quy cho thư mục và toàn bộ file, thư mục con bên trong (trên macOS chỉ dùng `-R`)."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In thông báo cho từng file được xử lý (trên macOS chỉ dùng `-v`)."
+    },
+    {
+     "co": "-c, --changes",
+     "giai": "(GNU) Giống `-v` nhưng chỉ in những file thực sự có thay đổi quyền. Không có trên macOS."
+    },
+    {
+     "co": "-f, --silent, --quiet",
+     "giai": "Ẩn phần lớn thông báo lỗi nếu không đổi được quyền file (trên macOS chỉ dùng `-f`)."
+    },
+    {
+     "co": "--reference=<file-mẫu>",
+     "giai": "(GNU) Sao chép y nguyên bộ quyền từ file mẫu áp sang file đích. Không có trên macOS."
+    },
+    {
+     "co": "--preserve-root",
+     "giai": "(GNU) Từ chối chạy đệ quy (`-R`) lên thư mục gốc `/`. Khác `rm`, GNU `chmod` mặc định KHÔNG bật cờ này (`--no-preserve-root` là mặc định), nên muốn được bảo vệ phải ghi rõ. Không có trên macOS."
+    },
+    {
+     "co": "-h",
+     "giai": "(macOS/BSD) Đổi quyền của chính symbolic link thay vì file đích mà nó trỏ tới. GNU `chmod` trên Ubuntu 24.04 không có cờ này (trên Linux quyền của symlink luôn là `rwxrwxrwx` và không có ý nghĩa)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cấp quyền chạy cho file script vừa viết",
+     "lenh": "chmod +x deploy.sh && ls -l deploy.sh",
+     "giai": "Thêm bit `x` để chạy trực tiếp bằng `./deploy.sh` thay vì phải gọi `bash deploy.sh`.",
+     "ketQua": "-rwxr-xr-x 1 minh minh 412 Nov 30 09:00 deploy.sh"
+    },
+    {
+     "tieuDe": "Khoá chặt khoá bí mật SSH (bắt buộc để SSH chấp nhận)",
+     "lenh": "chmod 600 ~/.ssh/id_ed25519",
+     "giai": "`600` nghĩa là chỉ chủ sở hữu được đọc và ghi; nhóm và người khác hoàn toàn không có quyền."
+    },
+    {
+     "tieuDe": "Đặt quyền tiêu chuẩn cho thư mục web",
+     "lenh": "chmod 755 /var/www/example.com",
+     "giai": "Chủ có toàn quyền (`7`), nhóm và người khác được vào thư mục và đọc (`5`) nhưng không được sửa hay xoá."
+    },
+    {
+     "tieuDe": "Chỉ thêm quyền ghi cho nhóm mà giữ nguyên các quyền khác",
+     "lenh": "chmod g+w config.yaml",
+     "giai": "Dạng ký hiệu giúp điều chỉnh đúng một quyền mà không sợ vô tình ghi đè các quyền còn lại."
+    },
+    {
+     "tieuDe": "Đổi quyền đệ quy an toàn cho thư mục dự án bằng chữ X viết hoa",
+     "lenh": "chmod -R u=rwX,g=rX,o= /srv/project",
+     "giai": "Chữ `X` hoa chỉ cấp quyền `x` cho thư mục hoặc file vốn đã có quyền `x`, không biến file văn bản thành file chạy."
+    },
+    {
+     "tieuDe": "Chỉ hiện những file thực sự đổi quyền (Linux)",
+     "lenh": "chmod -c 644 index.html style.css",
+     "giai": "Dùng `-c` để biết chính xác file nào trước đó bị sai quyền.",
+     "ketQua": "mode of 'index.html' changed from 0600 (rw-------) to 0644 (rw-r--r--)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "chmod: changing permissions of '/etc/hosts': Operation not permitted",
+     "nguyenNhan": "Chỉ chủ sở hữu file hoặc `root` mới được phép đổi quyền của file đó.",
+     "sua": "Kiểm tra chủ file bằng `ls -l`, dùng `sudo chmod ...` nếu thực sự cần chỉnh file hệ thống."
+    },
+    {
+     "loi": "Permissions 0644 for '/home/minh/.ssh/id_ed25519' are too open.",
+     "nguyenNhan": "SSH từ chối dùng private key nếu nhóm hoặc người khác có quyền đọc file.",
+     "sua": "Đặt lại quyền chặt cho file khoá: `chmod 600 ~/.ssh/id_ed25519` và thư mục `.ssh`: `chmod 700 ~/.ssh`."
+    },
+    {
+     "loi": "bash: cd: mydir: Permission denied (zsh in: cd: permission denied: mydir)",
+     "nguyenNhan": "Thư mục bị thiếu bit thực thi (`x`) nên hệ điều hành cấm mở hoặc đi vào bên trong.",
+     "sua": "Cấp lại quyền `x` cho thư mục bằng `chmod 755 mydir` (hoặc `chmod u+x mydir`)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "TUYỆT ĐỐI tránh `chmod -R 777` để sửa lỗi quyền: mọi tài khoản trên máy đều có thể đọc, sửa hoặc chèn mã độc vào file của bạn (và SSH cùng nhiều dịch vụ sẽ từ chối chạy). Hãy cấp đúng quyền tối thiểu (thường `755`/`750` cho thư mục, `644`/`640`/`600` cho file)."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Tránh chạy `chmod -R 644` lên thư mục (làm mất bit `x` khiến không vào được thư mục con) hoặc `chmod -R 755` (biến mọi file dữ liệu thành file thực thi). Hãy dùng chữ `X` hoa hoặc tách riêng thư mục và file bằng `find`."
+    }
+   ],
+   "meo": [
+    "Nhớ nhanh công thức bát phân: `r = 4`, `w = 2`, `x = 1`. Cộng ba số cho từng nhóm Chủ-Nhóm-Khác, ví dụ `750` = Chủ (`4+2+1`), Nhóm (`4+1`), Khác (`0`).",
+    "Chuẩn mực khi đặt lại quyền cho cả cây thư mục web: `find /var/www/app -type d -exec chmod 755 {} + && find /var/www/app -type f -exec chmod 644 {} +`.",
+    "Đặt bit SGID trên thư mục chung (`chmod g+s /srv/team`) để mọi file tạo mới bên trong tự động kế thừa nhóm của thư mục thay vì nhóm cá nhân."
+   ],
+   "khacBiet": "GNU `chmod` (Linux) hỗ trợ cờ dài (`--recursive`, `--changes`, `--reference`, `--preserve-root`). Bản BSD trên macOS chỉ dùng cờ ngắn (`-R`, `-v`, `-f`, `-h`, cùng `-H`/`-L`/`-P` đi kèm `-R`) và tích hợp quản lý ACL qua `+a`, `-a`, `-N`. Trên Windows, lệnh tương đương là `icacls`.",
+   "lienQuan": [
+    "chown",
+    "chgrp",
+    "umask",
+    "setfacl",
+    "ls",
+    "stat"
+   ],
+   "muonLam": [
+    "cấp quyền thực thi cho file sh",
+    "sửa lỗi permission denied",
+    "đổi quyền đọc ghi file thư mục",
+    "sửa lỗi ssh key too open",
+    "đặt quyền 600 644 755"
+   ],
+   "tuKhoa": [
+    "chmod",
+    "permissions",
+    "rwx",
+    "755",
+    "644",
+    "600",
+    "suid",
+    "executable"
+   ]
+  },
+  {
+   "slug": "chown",
+   "ten": "chown",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đổi chủ sở hữu (user) và/hoặc nhóm sở hữu (group) của file hoặc thư mục.",
+   "moTa": "chown (change owner) chuyển quyền sở hữu một hoặc nhiều file, thư mục sang người dùng và nhóm mới. Đây là lệnh quen thuộc sau khi triển khai mã nguồn web (gán cho `www-data`), khôi phục bản sao lưu hoặc lỡ chạy `sudo` khiến file trong thư mục dự án thuộc về `root`. Vì lý do bảo mật, việc đổi chủ sở hữu file trên Linux và macOS luôn yêu cầu quyền `sudo`.",
+   "lienTuong": "Như làm thủ tục sang tên sổ đỏ một căn nhà hoặc cả khu đất cho chủ mới để họ có toàn quyền quản lý và phân chia phòng.",
+   "cuPhap": [
+    "sudo chown [tuỳ chọn] <chủ>[:<nhóm>] <file...>",
+    "sudo chown [tuỳ chọn] :<nhóm> <file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-R, --recursive",
+     "giai": "Đổi chủ sở hữu đệ quy cho thư mục và toàn bộ file, thư mục con bên trong (trên macOS chỉ dùng `-R`)."
+    },
+    {
+     "co": "-h, --no-dereference",
+     "giai": "Đổi chủ của chính symbolic link thay vì file đích mà nó trỏ tới (trên macOS chỉ dùng `-h`)."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In thông báo cho mọi file được xử lý (trên macOS chỉ dùng `-v`)."
+    },
+    {
+     "co": "-c, --changes",
+     "giai": "(GNU) Giống `-v` nhưng chỉ in ra những file thực sự có thay đổi chủ/nhóm. Không có trên macOS."
+    },
+    {
+     "co": "--from=<chủ_cũ:nhóm_cũ>",
+     "giai": "(GNU) Chỉ đổi những file hiện đang thuộc đúng chủ và/hoặc nhóm chỉ định — rất an toàn khi sửa hàng loạt. Không có trên macOS."
+    },
+    {
+     "co": "--reference=<file-mẫu>",
+     "giai": "(GNU) Sao chép chủ và nhóm sở hữu từ file mẫu áp sang file đích. Không có trên macOS."
+    },
+    {
+     "co": "--preserve-root",
+     "giai": "(GNU) Từ chối chạy `chown -R` lên thư mục gốc `/`. Mặc định KHÔNG bật (`--no-preserve-root` là mặc định), muốn được bảo vệ phải ghi rõ cờ. Không có trên macOS."
+    },
+    {
+     "co": "-L / -P / -H",
+     "giai": "Dùng kèm `-R` để quyết định có đi theo symlink hay không (mặc định `-P` không đi theo symlink bên trong cây thư mục)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đổi chủ sở hữu một file sang user minh",
+     "lenh": "sudo chown minh report.csv",
+     "giai": "Chỉ thay đổi người sở hữu (owner), giữ nguyên nhóm hiện tại của file."
+    },
+    {
+     "tieuDe": "Gán toàn bộ thư mục mã nguồn web cho dịch vụ nginx/apache",
+     "lenh": "sudo chown -R www-data:www-data /var/www/example.com",
+     "giai": "Đổi cả chủ lẫn nhóm thành `www-data` cho thư mục và toàn bộ file bên trong."
+    },
+    {
+     "tieuDe": "Đổi chủ và tự động gán nhóm chính của user đó",
+     "lenh": "sudo chown -R deploy: /srv/api",
+     "giai": "Để dấu hai chấm `:` nhưng bỏ trống tên nhóm sẽ tự lấy nhóm chính (primary group) của `deploy`."
+    },
+    {
+     "tieuDe": "Chỉ đổi những file đang bị dính chủ root trong thư mục dự án (Linux)",
+     "lenh": "sudo chown -Rc --from=root:root minh:minh /home/minh/project",
+     "giai": "Cờ `--from` tránh chạm vào các file đã đúng chủ, còn `-c` liệt kê những file thực sự được sửa.",
+     "ketQua": "changed ownership of '/home/minh/project/build.log' from root:root to minh:minh"
+    },
+    {
+     "tieuDe": "Đổi chủ của chính symlink mà không đụng vào thư mục đích",
+     "lenh": "sudo chown -h deploy:deploy /var/www/current && ls -ld /var/www/current",
+     "giai": "Không có `-h`, `chown` sẽ đi theo liên kết và đổi chủ của thư mục đích `/srv/releases/20261130`.",
+     "ketQua": "lrwxrwxrwx 1 deploy deploy 22 Nov 30 09:15 /var/www/current -> /srv/releases/20261130"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "chown: changing ownership of 'app.log': Operation not permitted",
+     "nguyenNhan": "Người dùng thường không được phép chuyển quyền sở hữu file sang tài khoản khác.",
+     "sua": "Chạy lại lệnh với `sudo chown ...`."
+    },
+    {
+     "loi": "chown: invalid user: 'nginx:nginx'",
+     "nguyenNhan": "Tài khoản hoặc nhóm chỉ định chưa tồn tại (ví dụ trên Ubuntu, Nginx thường chạy dưới `www-data` chứ không phải `nginx`).",
+     "sua": "Kiểm tra tài khoản/nhóm thật trên máy bằng `getent passwd` và `getent group`."
+    },
+    {
+     "loi": "Chạy sudo chown -R minh:minh /home/minh/.* làm đổi chủ cả thư mục /home",
+     "nguyenNhan": "Ở `sh`/dash và bash cũ (≤ 5.1, vd Ubuntu 22.04, `/bin/bash` 3.2 của macOS), mẫu `.*` khớp cả `..` (thư mục cha `/home`). bash 5.2 (Ubuntu 24.04) và zsh đã bỏ `.`/`..` khỏi kết quả, nhưng script chạy bằng `sh` vẫn dính.",
+     "sua": "Không dùng `.*` kèm `-R`; trỏ thẳng vào thư mục: `sudo chown -R minh:minh /home/minh`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Chạy `sudo chown -R` nhầm lên `/`, `/etc`, `/usr` hoặc `/var` sẽ phá hỏng `sudo`, SSH và các dịch vụ hệ thống vì nhiều tệp bắt buộc phải thuộc sở hữu `root`. Luôn kiểm tra kỹ đường dẫn trước khi nhấn Enter và không dùng wildcard `.*` với `-R`."
+    }
+   ],
+   "meo": [
+    "Luôn dùng dấu hai chấm `user:group` thay vì cú pháp cũ `user.group`, vì tên tài khoản hiện đại có thể chứa dấu chấm.",
+    "Nếu lỡ chạy `sudo npm install` làm nhiều file trong dự án thuộc về `root`, lấy lại quyền sở hữu nhanh bằng `sudo chown -R \"$USER\":\"$USER\" .` trên Linux (hoặc `sudo chown -R \"$USER\":staff .` trên macOS)."
+   ],
+   "khacBiet": "GNU `chown` (Linux) hỗ trợ cờ dài (`--from`, `--reference`, `--changes`, `--preserve-root`). Bản BSD trên macOS chỉ dùng cờ ngắn (`-R`, `-h`, `-v`, `-f`, `-n`, `-x`, cùng `-H`/`-L`/`-P`) và nhóm chính của người dùng thường là `staff` thay vì nhóm trùng tên user. Trên Windows, tương đương là `takeown` kết hợp `icacls`.",
+   "lienQuan": [
+    "chgrp",
+    "chmod",
+    "ls",
+    "stat",
+    "sudo",
+    "id"
+   ],
+   "muonLam": [
+    "đổi chủ sở hữu file thư mục",
+    "sửa lỗi file thuộc về root",
+    "gán thư mục cho www-data",
+    "đổi cả user và group của thư mục"
+   ],
+   "tuKhoa": [
+    "chown",
+    "owner",
+    "ownership",
+    "www-data",
+    "recursive"
+   ]
+  },
+  {
+   "slug": "chgrp",
+   "ten": "chgrp",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chỉ đổi nhóm sở hữu (group) của file hoặc thư mục mà không thay đổi người dùng sở hữu (owner).",
+   "moTa": "chgrp (change group) giúp chuyển nhóm sở hữu của file hoặc thư mục sang một nhóm khác, giữ nguyên chủ sở hữu hiện tại. Khác với `chown` thường phải dùng `sudo`, một người dùng bình thường vẫn có thể tự chạy `chgrp` trên file do chính mình sở hữu, miễn là bản thân họ là thành viên của nhóm đích. Lệnh này rất tiện khi bạn muốn chia sẻ file hay thư mục làm việc chung cho cả nhóm dự án.",
+   "lienTuong": "Như giữ nguyên tên mình làm chủ quyển sổ, nhưng đổi nhãn nhóm được phép cùng xem sổ từ phòng cá nhân sang phòng dự án.",
+   "cuPhap": [
+    "chgrp [tuỳ chọn] <nhóm> <file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-R, --recursive",
+     "giai": "Đổi nhóm sở hữu đệ quy cho thư mục và toàn bộ file, thư mục con bên trong (trên macOS chỉ dùng `-R`)."
+    },
+    {
+     "co": "-h, --no-dereference",
+     "giai": "Đổi nhóm của chính symbolic link thay vì file đích mà nó trỏ tới (trên macOS chỉ dùng `-h`)."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In thông báo cho từng file được xử lý (trên macOS chỉ dùng `-v`)."
+    },
+    {
+     "co": "-c, --changes",
+     "giai": "(GNU) Chỉ in những file thực sự có thay đổi nhóm. Không có trên macOS."
+    },
+    {
+     "co": "-f, --silent, --quiet",
+     "giai": "Ẩn đa số thông báo lỗi khi không đổi được nhóm (trên macOS chỉ dùng `-f`)."
+    },
+    {
+     "co": "--reference=<file-mẫu>",
+     "giai": "(GNU) Sao chép nhóm sở hữu từ file mẫu áp sang file đích. Không có trên macOS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chia sẻ một file của mình cho nhóm backend (không cần sudo)",
+     "lenh": "chgrp backend api-spec.yaml && ls -l api-spec.yaml",
+     "giai": "Vì `minh` vừa là chủ file vừa là thành viên của `backend`, lệnh chạy thành công mà không cần quyền `sudo`.",
+     "ketQua": "-rw-r--r-- 1 minh backend 2048 Nov 30 09:20 api-spec.yaml"
+    },
+    {
+     "tieuDe": "Gán cả thư mục làm việc chung cho nhóm developers",
+     "lenh": "sudo chgrp -R developers /srv/shared-docs",
+     "giai": "Chuyển nhóm cho toàn bộ thư mục và các file con bên trong."
+    },
+    {
+     "tieuDe": "Đổi nhóm và chỉ in những file thực sự thay đổi (Linux)",
+     "lenh": "sudo chgrp -Rc www-data /var/www/example.com/uploads",
+     "giai": "Dùng `-c` để nhanh chóng phát hiện các file mới tải lên đang bị sai nhóm.",
+     "ketQua": "changed group of '/var/www/example.com/uploads/avatar.png' from minh to www-data"
+    },
+    {
+     "tieuDe": "Sao chép nhóm sở hữu từ một file mẫu (Linux)",
+     "lenh": "sudo chgrp --reference=/var/www/example.com/index.html /var/www/example.com/about.html",
+     "giai": "Đảm bảo file mới mang đúng nhóm của file chuẩn mà không cần tra tên nhóm trước."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "chgrp: changing group of 'report.txt': Operation not permitted",
+     "nguyenNhan": "Bạn không phải chủ sở hữu của file, hoặc bạn chưa phải là thành viên của nhóm đích.",
+     "sua": "Kiểm tra bằng `ls -l report.txt` và `groups`; nếu là quản trị viên, chạy lại với `sudo chgrp ...`."
+    },
+    {
+     "loi": "chgrp: invalid group: 'devteam'",
+     "nguyenNhan": "Nhóm `devteam` chưa tồn tại hoặc gõ sai tên nhóm.",
+     "sua": "Kiểm tra bằng `getent group devteam` hoặc tạo nhóm trước với `sudo groupadd devteam`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Bạn không cần `sudo` khi chạy `chgrp` nếu bạn là chủ file và đồng thời đang thuộc nhóm đích.",
+    "Kết hợp `sudo chgrp -R developers /srv/team` với `sudo chmod g+s /srv/team` để mọi file tạo mới trong thư mục tự động mang nhóm `developers`."
+   ],
+   "khacBiet": "`chgrp <nhóm> <file>` cho kết quả tương đương `chown :<nhóm> <file>`. Bản GNU trên Linux có thêm các cờ dài như `--changes`, `--reference`; bản BSD trên macOS chỉ dùng cờ ngắn (`-R`, `-h`, `-v`, `-f`, `-n`).",
+   "lienQuan": [
+    "chown",
+    "chmod",
+    "groupadd",
+    "groups",
+    "ls",
+    "stat"
+   ],
+   "muonLam": [
+    "đổi nhóm sở hữu file",
+    "chia sẻ thư mục cho cả nhóm",
+    "đổi group mà giữ nguyên chủ file"
+   ],
+   "tuKhoa": [
+    "chgrp",
+    "change group",
+    "group ownership",
+    "sgid"
+   ]
+  },
+  {
+   "slug": "umask",
+   "ten": "umask",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem hoặc đặt mặt nạ quyền mặc định — quy định những quyền nào bị BỎ ĐI khi bạn tạo file hoặc thư mục mới.",
+   "moTa": "umask (user file-creation mode mask) là lệnh nội bộ của shell dùng để quyết định bộ quyền ban đầu của mọi file và thư mục mới tạo trong phiên làm việc. Khi tạo mới, thư mục xuất phát từ quyền gốc `777` còn file thường xuất phát từ `666` (hệ thống không bao giờ tự cấp quyền thực thi `x` cho file mới), rồi bỏ đi các bit được bật trong `umask`. Ví dụ với `umask 022` phổ biến, thư mục mới có quyền `755` còn file mới có quyền `644`.",
+   "lienTuong": "Như tấm khuôn che khi phun sơn: chỗ nào tấm khuôn che đi (số trong umask) thì sơn quyền hạn sẽ không bám vào file mới tạo.",
+   "cuPhap": [
+    "umask [-S] [-p] [mặt-nạ]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-S",
+     "giai": "In mặt nạ dưới dạng ký hiệu chữ (ví dụ `u=rwx,g=rx,o=rx`), thể hiện quyền ĐƯỢC GIỮ LẠI nên dễ hiểu hơn dạng số."
+    },
+    {
+     "co": "-p",
+     "giai": "(Bash) In giá trị hiện tại kèm từ `umask` ở đầu (ví dụ `umask 0022`) để dễ lưu vào script. Không có trên zsh mặc định của macOS."
+    },
+    {
+     "co": "<số-bát-phân>",
+     "giai": "Đặt mặt nạ mới bằng số (như `022`, `027`, `077`) — các bit bằng 1 là quyền sẽ bị loại bỏ."
+    },
+    {
+     "co": "<dạng-ký-hiệu>",
+     "giai": "Đặt mặt nạ bằng ký hiệu giống `chmod` (ví dụ `u=rwx,g=rx,o=`) — thể hiện các quyền ĐƯỢC PHÉP."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem giá trị umask hiện tại dạng số bát phân",
+     "lenh": "umask",
+     "giai": "`0022` nghĩa là bỏ quyền ghi (`2`) của nhóm và người khác; file mới tạo sẽ là `644`, thư mục mới là `755`.",
+     "ketQua": "0022"
+    },
+    {
+     "tieuDe": "Xem giá trị umask dạng ký hiệu dễ đọc",
+     "lenh": "umask -S",
+     "giai": "Thể hiện trực tiếp quyền tối đa được giữ lại khi tạo thư mục mới (file thường vẫn tự bỏ bit `x`).",
+     "ketQua": "u=rwx,g=rx,o=rx"
+    },
+    {
+     "tieuDe": "Bật chế độ riêng tư tuyệt đối cho file nhạy cảm tạo mới",
+     "lenh": "umask 077 && touch secret.env && ls -l secret.env",
+     "giai": "`077` tước sạch quyền của nhóm và người khác: file mới tạo tự động mang quyền `600`, thư mục mới là `700`.",
+     "ketQua": "-rw------- 1 minh minh 0 Nov 30 09:25 secret.env"
+    },
+    {
+     "tieuDe": "Đặt chế độ thân thiện cho nhóm làm việc chung",
+     "lenh": "umask 002",
+     "giai": "File mới tạo sẽ có quyền `664` và thư mục mới là `775`, giúp các thành viên cùng nhóm sửa được file của nhau."
+    },
+    {
+     "tieuDe": "Tạo bản sao lưu nhạy cảm với umask chặt trong subshell",
+     "lenh": "(umask 077 && tar -czf backup-nginx.tar.gz /etc/nginx)",
+     "giai": "Cặp ngoặc tròn `(...)` chỉ áp dụng `umask 077` cho riêng lệnh nén sao lưu, không làm đổi `umask` của shell chính."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đặt umask 022 nhưng file mới tạo ra chỉ là 644 chứ không phải 755",
+     "nguyenNhan": "Vì lý do an toàn, file thường luôn xuất phát từ quyền gốc `666` (không có `x`), chỉ thư mục mới xuất phát từ `777`.",
+     "sua": "Đây là hành vi bình thường; muốn chạy file script phải cấp quyền thực thi riêng bằng `chmod +x`."
+    },
+    {
+     "loi": "Chạy umask 077 nhưng mở cửa sổ terminal mới lại quay về 0022",
+     "nguyenNhan": "`umask` là lệnh nội bộ của shell nên chỉ có hiệu lực trong phiên hiện tại và các tiến trình con của nó.",
+     "sua": "Muốn áp dụng vĩnh viễn, thêm dòng `umask 027` vào cuối file cấu hình shell (`~/.bashrc` hoặc `~/.zshrc`)."
+    },
+    {
+     "loi": "umask: bad option: -p (trên macOS)",
+     "nguyenNhan": "Shell mặc định trên macOS là `zsh`, không hỗ trợ cờ `-p` vốn là phần mở rộng của `bash`.",
+     "sua": "Chỉ dùng `umask` hoặc `umask -S` để tương thích cả `bash` lẫn `zsh`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Tránh đặt `umask 000` vì mọi file mới tạo ra sẽ mở quyền ghi cho toàn bộ người dùng trên máy (`666`/`777`). Trên máy chủ nhiều người dùng, nên giữ `022`, `027` hoặc `077`."
+    }
+   ],
+   "meo": [
+    "Mẹo tính nhanh với số chẵn (`0`, `2`, `6`): file mới = `666 - umask`, thư mục mới = `777 - umask`. Chính xác theo bit là `quyền_gốc & (~umask)`.",
+    "Trong script tạo file chứa mật khẩu hay khoá bí mật, đặt `umask 077` ngay đầu script để file không bao giờ bị lộ quyền đọc dù chỉ trong một phần nghìn giây trước khi gọi `chmod`."
+   ],
+   "khacBiet": "`umask` là lệnh tích hợp sẵn (builtin) chuẩn POSIX có trên cả Linux và macOS, nhưng cờ `-p` chỉ có trong `bash` (zsh — shell mặc định của macOS — báo `bad option: -p`). Trên Ubuntu, `/etc/login.defs` ghi `UMASK 022` nhưng vì `USERGROUPS_ENAB yes` + `pam_umask`, user thường có nhóm riêng trùng tên khi đăng nhập hay nhận `0002`; `root` và macOS mặc định `0022`. Windows không dùng `umask` mà kế thừa ACL từ thư mục cha.",
+   "lienQuan": [
+    "chmod",
+    "chown",
+    "mkdir",
+    "touch",
+    "stat",
+    "setfacl"
+   ],
+   "muonLam": [
+    "xem quyền mặc định khi tạo file mới",
+    "đặt quyền mặc định cho file tạo ra",
+    "tạo file mới chỉ mình đọc được",
+    "hiểu vì sao file mới tạo là 644"
+   ],
+   "tuKhoa": [
+    "umask",
+    "default permissions",
+    "mask",
+    "644",
+    "755",
+    "022",
+    "077"
+   ]
+  },
+  {
+   "slug": "getfacl",
+   "ten": "getfacl",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem bảng quyền mở rộng POSIX ACL của file hoặc thư mục trên Linux — chi tiết tới từng user và nhóm riêng lẻ.",
+   "moTa": "Mô hình quyền truyền thống (`chmod`) chỉ cho phép đặt quyền cho một chủ, một nhóm và phần còn lại. Khi hệ thống cần phân quyền chi tiết cho nhiều người dùng hay nhiều nhóm khác nhau trên cùng một thư mục, quản trị viên dùng POSIX ACL — và `getfacl` là công cụ để đọc toàn bộ bảng quyền đó. Ngoài ra, `getfacl` còn xuất được ACL ra tệp văn bản để sao lưu và khôi phục lại bằng `setfacl`.",
+   "lienTuong": "Nếu `ls -l` chỉ cho biết tên trưởng nhóm giữ chìa khoá phòng, thì `getfacl` là cuốn sổ danh sách chi tiết từng người ngoài nhóm được cấp thẻ riêng ra vào phòng đó.",
+   "cuPhap": [
+    "getfacl [tuỳ chọn] <file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-R, --recursive",
+     "giai": "Liệt kê ACL đệ quy cho thư mục và toàn bộ file, thư mục con bên trong."
+    },
+    {
+     "co": "-c, --omit-header",
+     "giai": "Ẩn 3 dòng tiêu đề chú thích (`# file`, `# owner`, `# group`) ở đầu để tiện xử lý trong script."
+    },
+    {
+     "co": "-n, --numeric",
+     "giai": "Hiển thị mã số UID và GID thay vì tên người dùng và tên nhóm."
+    },
+    {
+     "co": "-d, --default",
+     "giai": "Chỉ in Default ACL (quyền mặc định mà file/thư mục con tạo mới trong thư mục sẽ kế thừa)."
+    },
+    {
+     "co": "-a, --access",
+     "giai": "Chỉ in Access ACL hiện tại của file/thư mục, bỏ qua Default ACL."
+    },
+    {
+     "co": "-p, --absolute-names",
+     "giai": "Giữ nguyên dấu `/` đầu đường dẫn tuyệt đối thay vì tự động cắt bỏ."
+    },
+    {
+     "co": "-t, --tabular",
+     "giai": "Trình bày ACL dưới dạng bảng căn cột gọn gàng, đặt Access và Default ACL cạnh nhau."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem toàn bộ bảng ACL của một thư mục dùng chung",
+     "lenh": "getfacl /srv/project",
+     "giai": "Hiển thị chủ, nhóm, quyền của từng user/nhóm bổ sung và giá trị `mask` giới hạn quyền tối đa.",
+     "ketQua": "# file: srv/project\n# owner: root\n# group: developers\nuser::rwx\nuser:an:rwx\ngroup::r-x\nmask::rwx\nother::---"
+    },
+    {
+     "tieuDe": "Xem ACL dưới dạng bảng căn cột dễ đọc",
+     "lenh": "getfacl -t /srv/project",
+     "giai": "Chủ sở hữu và nhóm sở hữu in HOA (`USER`, `GROUP`), các mục ACL thêm in thường (`user`, `group`); cột cuối để trống khi thư mục không có Default ACL.",
+     "ketQua": "# file: srv/project\nUSER   root        rwx     \nuser   an          rwx     \nGROUP  developers  r-x     \nmask               rwx     \nother              ---"
+    },
+    {
+     "tieuDe": "Sao lưu toàn bộ ACL của cây thư mục ra file văn bản",
+     "lenh": "getfacl -Rp /srv/project > acl-backup.txt",
+     "giai": "File `acl-backup.txt` giữ nguyên đường dẫn tuyệt đối để sau này khôi phục lại bằng `setfacl --restore=acl-backup.txt`."
+    },
+    {
+     "tieuDe": "Xem gọn ACL không có dòng tiêu đề chú thích",
+     "lenh": "getfacl -c /var/log/app/error.log",
+     "giai": "Bỏ phần `# file / # owner / # group`, thuận tiện khi đẩy kết quả qua `grep`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "getfacl: command not found",
+     "nguyenNhan": "Gói `acl` chưa được cài sẵn trên bản Linux tối giản (hoặc trong container).",
+     "sua": "Cài gói bằng `sudo apt update && sudo apt install acl` (Ubuntu/Debian) hoặc `sudo dnf install acl` (RHEL/Fedora)."
+    },
+    {
+     "loi": "getfacl: Removing leading '/' from absolute path names",
+     "nguyenNhan": "Đây chỉ là lời nhắc an toàn (không phải lỗi): `getfacl` cắt dấu `/` đầu để tránh vô tình ghi đè từ thư mục gốc khi khôi phục.",
+     "sua": "Thêm cờ `-p` nếu bạn muốn giữ nguyên đường dẫn tuyệt đối và tắt thông báo này."
+    },
+    {
+     "loi": "Xuất hiện chú thích #effective:r-- bên cạnh user:an:rwx",
+     "nguyenNhan": "Giá trị `mask` của file đang nhỏ hơn quyền cấp cho `an`, nên quyền thực tế bị `mask` chặn lại chỉ còn `r--`.",
+     "sua": "Nâng `mask` lên bằng `sudo setfacl -m m::rwx <file>` hoặc cấp lại mục ACL bằng `setfacl`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Khi chạy `ls -l` mà thấy dấu cộng `+` ở cuối cột quyền (như `drwxrwx---+`), đó là dấu hiệu file đang có ACL — hãy chạy `getfacl` để kiểm tra.",
+    "File xuất từ `getfacl -Rp` có thể khôi phục nguyên trạng bằng `sudo setfacl --restore=acl-backup.txt`."
+   ],
+   "khacBiet": "Lệnh chỉ có trên Linux (thuộc gói `acl`). Trên macOS, xem ACL bằng `ls -le <file>`. Trên Windows, xem ACL bằng `icacls <file>` (CMD) hoặc `Get-Acl` (PowerShell).",
+   "lienQuan": [
+    "setfacl",
+    "chmod",
+    "chown",
+    "ls",
+    "stat",
+    "umask"
+   ],
+   "muonLam": [
+    "xem quyền acl của file thư mục",
+    "kiểm tra dấu cộng ở ls -l",
+    "sao lưu quyền acl linux",
+    "xem quyền chi tiết từng user"
+   ],
+   "tuKhoa": [
+    "getfacl",
+    "acl",
+    "posix acl",
+    "permissions",
+    "mask",
+    "effective"
+   ]
+  },
+  {
+   "slug": "setfacl",
+   "ten": "setfacl",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Gán, sửa hoặc xoá quyền mở rộng POSIX ACL cho từng user/nhóm cụ thể trên Linux mà không cần tạo thêm nhóm phụ.",
+   "moTa": "setfacl cho phép bạn cấp quyền đọc, ghi, thực thi linh hoạt cho bao nhiêu người dùng hoặc nhóm tuỳ thích trên cùng một file hay thư mục — điều mà `chmod` không làm được. Bạn còn có thể đặt Default ACL (`-d`) trên thư mục để mọi file và thư mục con tạo mới sau đó tự động thừa hưởng đúng bộ quyền mong muốn. Đây là công cụ tiêu chuẩn khi cần cho cả lập trình viên lẫn dịch vụ web (`www-data`) cùng ghi vào một thư mục mà không phải mở `777`.",
+   "lienTuong": "Như phát thẻ từ cá nhân cho từng cộng tác viên vào đúng căn phòng họ cần làm việc, thay vì phải kết nạp họ vào phòng ban chính thức hay mở toang cửa cho tất cả mọi người.",
+   "cuPhap": [
+    "setfacl [tuỳ chọn] -m <luật-acl> <file...>",
+    "setfacl [tuỳ chọn] -x <đối-tượng> <file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-m, --modify=<acl>",
+     "giai": "Thêm mới hoặc cập nhật một hay nhiều mục ACL (phân tách bằng dấu phẩy, ví dụ `u:an:rw,g:qa:r`)."
+    },
+    {
+     "co": "-x, --remove=<acl>",
+     "giai": "Xoá mục ACL cụ thể — chỉ ghi đối tượng, không ghi phần quyền (ví dụ `-x u:an`)."
+    },
+    {
+     "co": "-b, --remove-all",
+     "giai": "Xoá sạch toàn bộ các mục ACL mở rộng, đưa file về lại quyền truyền thống `rwx`."
+    },
+    {
+     "co": "-d, --default",
+     "giai": "Áp dụng luật cho Default ACL của thư mục để file/thư mục con tạo mới tự động kế thừa."
+    },
+    {
+     "co": "-k, --remove-default",
+     "giai": "Chỉ xoá Default ACL của thư mục, giữ nguyên Access ACL đang áp dụng."
+    },
+    {
+     "co": "-R, --recursive",
+     "giai": "Áp dụng thay đổi ACL đệ quy cho toàn bộ file và thư mục con."
+    },
+    {
+     "co": "--restore=<file>",
+     "giai": "Khôi phục hàng loạt ACL từ file sao lưu đã xuất bằng `getfacl`."
+    },
+    {
+     "co": "-n, --no-mask",
+     "giai": "Không tự động tính lại `mask` khi sửa ACL (mặc định `setfacl` tự nâng `mask` theo quyền mới)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cấp riêng cho user an quyền đọc và ghi một file log",
+     "lenh": "sudo setfacl -m u:an:rw /var/log/app/debug.log && getfacl -c /var/log/app/debug.log",
+     "giai": "Cho phép `an` đọc/ghi mà không cần đổi chủ file hay thêm `an` vào nhóm quản trị.",
+     "ketQua": "user::rw-\nuser:an:rw-\ngroup::r--\nmask::rw-\nother::---"
+    },
+    {
+     "tieuDe": "Cấp quyền đọc/ghi đệ quy cho dịch vụ web trên thư mục tải lên",
+     "lenh": "sudo setfacl -R -m u:www-data:rwX /srv/app/uploads",
+     "giai": "Chữ `X` hoa đảm bảo chỉ thư mục (và file vốn đã có `x`) nhận bit `x`, tránh biến ảnh/tài liệu thành file chạy."
+    },
+    {
+     "tieuDe": "Đặt quyền kế thừa mặc định cho file tạo mới trong thư mục",
+     "lenh": "sudo setfacl -d -m u:www-data:rwX /srv/app/uploads",
+     "giai": "Mọi file và thư mục con sinh ra sau này trong `/srv/app/uploads` sẽ tự động có quyền `rwX` cho `www-data`."
+    },
+    {
+     "tieuDe": "Thu hồi quyền ACL của riêng một người dùng",
+     "lenh": "sudo setfacl -x u:an /var/log/app/debug.log",
+     "giai": "Chỉ xoá mục của `an`, giữ nguyên mọi quyền khác."
+    },
+    {
+     "tieuDe": "Gỡ bỏ toàn bộ ACL mở rộng trên một thư mục",
+     "lenh": "sudo setfacl -Rb /srv/app/uploads && ls -ld /srv/app/uploads",
+     "giai": "Sau khi chạy `-b`, dấu `+` ở cuối cột quyền của `ls -l` sẽ biến mất.",
+     "ketQua": "drwxr-xr-x 2 root developers 4096 Nov 30 09:30 /srv/app/uploads"
+    },
+    {
+     "tieuDe": "Khôi phục ACL hàng loạt từ bản sao lưu getfacl",
+     "lenh": "sudo setfacl --restore=acl-backup.txt",
+     "giai": "Áp lại toàn bộ ACL đã lưu trước đó cho hàng nghìn file chỉ trong một lệnh."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "setfacl: /mnt/usb/data: Operation not supported",
+     "nguyenNhan": "Hệ thống file (như FAT32/exFAT) không hỗ trợ POSIX ACL, hoặc phân vùng chưa bật tuỳ chọn mount `acl`.",
+     "sua": "Chỉ dùng ACL trên các hệ thống file hỗ trợ như `ext4`, `xfs`, `btrfs`."
+    },
+    {
+     "loi": "setfacl: Option -x: Invalid argument near character 6",
+     "nguyenNhan": "Viết thừa phần quyền khi dùng cờ xoá `-x` (vd `-x u:an:rw`): ký tự thứ 6 là chữ `r` không được phép ở đó.",
+     "sua": "Với `-x`, chỉ truyền đối tượng, bỏ phần quyền: `setfacl -x u:an <file>`."
+    },
+    {
+     "loi": "Chạy chmod g-w lên file có ACL khiến user được cấp ACL bị mất quyền ghi",
+     "nguyenNhan": "Trên file có ACL, `chmod` tác động vào nhóm (`g`) thực chất lại chỉnh `mask`, làm giới hạn quyền hiệu lực của các mục ACL.",
+     "sua": "Kiểm tra dòng `#effective` bằng `getfacl` rồi đặt lại quyền/mask bằng `setfacl -m`."
+    },
+    {
+     "loi": "setfacl: Option -m: Invalid argument near character 3",
+     "nguyenNhan": "Tên user/nhóm trong luật (vd `u:an:rw`) không tồn tại trên máy — ký tự thứ 3 là chỗ bắt đầu tên.",
+     "sua": "Kiểm tra tên bằng `getent passwd an` / `getent group <nhóm>`, tạo tài khoản trước hoặc sửa chính tả."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Khi dùng `setfacl -R -m u:user:rwx` trên thư mục, mọi file thường sẽ bị cấp quyền thực thi (`x`). Hãy dùng chữ `X` viết hoa (`u:user:rwX`) để chỉ cấp `x` cho thư mục và file vốn đã có `x`."
+    }
+   ],
+   "meo": [
+    "Bạn có thể đặt cả quyền hiện tại lẫn quyền mặc định trong cùng một lệnh bằng cách gộp: `sudo setfacl -R -m u:www-data:rwX,d:u:www-data:rwX /srv/app/uploads`.",
+    "Nhiều lệnh sao lưu cũ không tự giữ ACL (như `tar` mặc định cần thêm `--acls`), nên hãy sao lưu riêng bảng ACL bằng `getfacl -Rp`."
+   ],
+   "khacBiet": "Lệnh chỉ có trên Linux (thuộc gói `acl`). Trên macOS, chỉnh ACL trực tiếp bằng `chmod +a`, `chmod -a`, `chmod -N`. Trên Windows, lệnh tương đương là `icacls` hoặc `Set-Acl` (PowerShell).",
+   "lienQuan": [
+    "getfacl",
+    "chmod",
+    "chown",
+    "chgrp",
+    "umask",
+    "ls"
+   ],
+   "muonLam": [
+    "cấp quyền cho một user cụ thể mà không tạo nhóm",
+    "đặt quyền kế thừa mặc định cho thư mục",
+    "xoá quyền acl của file",
+    "khôi phục acl từ file sao lưu"
+   ],
+   "tuKhoa": [
+    "setfacl",
+    "acl",
+    "posix acl",
+    "default acl",
+    "permissions"
+   ]
+  },
+  {
+   "slug": "chattr",
+   "ten": "chattr",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Bật/tắt thuộc tính filesystem trên Linux — ví dụ khoá cứng (+i) để ngay cả root cũng không thể sửa hay xoá file.",
+   "moTa": "chattr (change attribute) thay đổi các thuộc tính đặc biệt nằm sâu ở tầng hệ thống file Linux (như `ext4`, `xfs`, `btrfs`), mạnh hơn cả quyền `chmod`. Nổi bật nhất là thuộc tính bất biến `+i` (cấm tuyệt đối việc sửa, đổi tên, xoá file kể cả với `root`) và `+a` (chỉ cho phép ghi nối thêm vào cuối file, cực kỳ hữu ích cho file log bảo mật). Muốn chỉnh sửa lại file đã khoá, quản trị viên bắt buộc phải gỡ thuộc tính trước bằng `-i` hoặc `-a`.",
+   "lienTuong": "Như niêm phong két sắt bằng khoá kẹp chì của toà nhà: dù có chìa khoá chủ (root), muốn mở ra sửa đồ vẫn phải tự tay cắt kẹp chì trước.",
+   "cuPhap": [
+    "sudo chattr [tuỳ chọn] [+-=]<thuộc-tính> <file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "+i / -i",
+     "giai": "Bật (`+`) hoặc tắt (`-`) thuộc tính immutable (bất biến): cấm sửa, đổi tên, tạo hard link và xoá — kể cả với `root`."
+    },
+    {
+     "co": "+a / -a",
+     "giai": "Bật/tắt thuộc tính append-only: chỉ cho phép ghi nối thêm dữ liệu vào cuối file, cấm xoá hoặc sửa nội dung cũ."
+    },
+    {
+     "co": "-R",
+     "giai": "Áp dụng thay đổi thuộc tính đệ quy cho thư mục và toàn bộ nội dung bên trong."
+    },
+    {
+     "co": "-V",
+     "giai": "In thông tin chi tiết (verbose) quá trình đặt thuộc tính cho từng file."
+    },
+    {
+     "co": "-f",
+     "giai": "Ẩn phần lớn thông báo lỗi (ví dụ khi quét đệ quy gặp file không hỗ trợ thuộc tính)."
+    },
+    {
+     "co": "+C",
+     "giai": "(Btrfs) Tắt cơ chế Copy-on-Write (No_COW) cho file/thư mục rỗng, giúp tăng hiệu năng cho ảnh máy ảo và cơ sở dữ liệu."
+    },
+    {
+     "co": "=<thuộc-tính>",
+     "giai": "Đặt chính xác tập thuộc tính chỉ định (xoá các thuộc tính khác đang bật trên file)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khoá cứng một file cấu hình quan trọng tránh bị sửa/xoá nhầm",
+     "lenh": "sudo chattr +i /srv/app/config.yaml && lsattr /srv/app/config.yaml",
+     "giai": "Bật cờ bất biến `i` rồi dùng `lsattr` xác nhận cờ đã gắn (file nằm trên ext4).",
+     "ketQua": "----i---------e------- /srv/app/config.yaml"
+    },
+    {
+     "tieuDe": "Mở khoá bất biến khi cần chỉnh sửa lại file",
+     "lenh": "sudo chattr -i /srv/app/config.yaml",
+     "giai": "Gỡ cờ `i` để hệ thống hoặc quản trị viên có thể sửa lại nội dung bình thường."
+    },
+    {
+     "tieuDe": "Chuyển file log sang chế độ chỉ được ghi nối thêm",
+     "lenh": "sudo chattr +a /var/log/security-notes.log && lsattr /var/log/security-notes.log",
+     "giai": "Cho phép lệnh `>>` ghi thêm dòng mới nhưng chặn `>` (ghi đè), sửa dòng cũ và `rm`.",
+     "ketQua": "-----a--------e------- /var/log/security-notes.log"
+    },
+    {
+     "tieuDe": "Khoá cứng đệ quy cả thư mục chứa cấu hình tĩnh",
+     "lenh": "sudo chattr -R +i /etc/app/readonly-config",
+     "giai": "Bảo vệ toàn bộ file cấu hình bên trong khỏi thao tác xoá hay chỉnh sửa ngoài ý muốn."
+    },
+    {
+     "tieuDe": "Tắt Copy-on-Write cho thư mục cơ sở dữ liệu trên Btrfs",
+     "lenh": "sudo chattr +C /var/lib/postgresql/data",
+     "giai": "Chỉ có tác dụng với các file mới tạo ra bên trong thư mục rỗng trên hệ thống file Btrfs."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "chattr: Operation not permitted while setting flags on /srv/app/config.yaml",
+     "nguyenNhan": "Bật hoặc tắt thuộc tính `i` và `a` cần đặc quyền `CAP_LINUX_IMMUTABLE` (thường là `root`), kể cả khi bạn là chủ file. Trong container Docker, ngay cả root cũng gặp lỗi này vì container mặc định không có quyền đó.",
+     "sua": "Chạy lại lệnh với `sudo chattr ...`."
+    },
+    {
+     "loi": "rm: cannot remove 'config.yaml': Operation not permitted (kể cả khi dùng sudo)",
+     "nguyenNhan": "File đang bị bật thuộc tính `i` (immutable) hoặc `a` (append-only) nên nhân hệ điều hành chặn xoá.",
+     "sua": "Kiểm tra bằng `lsattr config.yaml` rồi gỡ khoá bằng `sudo chattr -i config.yaml` (hoặc `-a`) trước khi xoá."
+    },
+    {
+     "loi": "chattr: Operation not supported while reading flags on /etc/resolv.conf",
+     "nguyenNhan": "Đối tượng là symbolic link (trên Ubuntu, `/etc/resolv.conf` trỏ tới `../run/systemd/resolve/stub-resolv.conf`), file đặc biệt trong `/proc`/`/sys`, hoặc hệ thống file không hỗ trợ thuộc tính (vd `vfat`).",
+     "sua": "Xem file thật bằng `ls -l` / `readlink -f`, và chỉ dùng `chattr` trên file thường nằm trong phân vùng hỗ trợ (`ext4`, `xfs`, `btrfs`)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Gắn `+i` lên file/thư mục hệ thống (`/etc/passwd`, `/etc/shadow`, `/etc/sudoers`, `/boot`, thư mục của gói phần mềm) sẽ làm `useradd`, `passwd`, `apt upgrade` hoặc dịch vụ hỏng với lỗi `Operation not permitted` khó đoán — kể cả với root. Chỉ khoá file của ứng dụng mình hiểu rõ và ghi chú lại để gỡ bằng `chattr -i` khi cần."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "`+a` trên file log khiến `logrotate` không xoay vòng được (không đổi tên/xoá được file) và log có thể đầy đĩa; `chattr -R +i` trên thư mục chặn cả việc tạo file mới bên trong."
+    }
+   ],
+   "meo": [
+    "Gặp ca lạ: quyền file là `777` và chạy bằng `sudo` mà vẫn báo `Operation not permitted` khi sửa/xoá, phản xạ đầu tiên hãy chạy `lsattr <file>`.",
+    "Gắn `+a` lên một thư mục sẽ cho phép tạo file mới bên trong nhưng chặn xoá hoặc đổi tên các file đã có — rất tiện cho thư mục lưu trữ log."
+   ],
+   "khacBiet": "Lệnh chỉ có trên Linux (thuộc gói `e2fsprogs`). Trên macOS, lệnh tương đương là `chflags` (ví dụ `sudo chflags schg <file>` để khoá bất biến và `sudo chflags noschg <file>` để mở). Trên Windows, lệnh gần nhất là `attrib +R` (chỉ đọc, không khoá chặt bằng immutable).",
+   "lienQuan": [
+    "lsattr",
+    "chmod",
+    "chown",
+    "stat",
+    "sudo",
+    "xattr"
+   ],
+   "muonLam": [
+    "khoá file không cho sửa xoá kể cả root",
+    "chống ghi đè file cấu hình linux",
+    "chỉ cho ghi nối thêm vào file log",
+    "sửa lỗi sudo rm vẫn báo operation not permitted"
+   ],
+   "tuKhoa": [
+    "chattr",
+    "immutable",
+    "append-only",
+    "lsattr",
+    "ext4",
+    "attributes"
+   ]
+  },
+  {
+   "slug": "lsattr",
+   "ten": "lsattr",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Liệt kê các thuộc tính cấp filesystem (như immutable i, append-only a) của file và thư mục trên Linux.",
+   "moTa": "lsattr (list attributes) là cặp bài trùng của `chattr`, dùng để kiểm tra các cờ thuộc tính đặc biệt lưu ở tầng hệ thống file mà lệnh `ls -l` không hề hiển thị. Khi gặp tình huống ngay cả `root` cũng không xoá hoặc sửa được file, `lsattr` giúp bạn phát hiện ngay xem file có đang bị khoá bất biến (`i`) hay chỉ cho ghi nối thêm (`a`) hay không.",
+   "lienTuong": "Như máy soi kiểm tra xem phong bì hay két sắt có đang dán tem niêm phong kẹp chì ẩn nào hay không mà mắt thường (`ls -l`) không thấy.",
+   "cuPhap": [
+    "lsattr [tuỳ chọn] [file...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a",
+     "giai": "Hiển thị cả các file ẩn (tên bắt đầu bằng dấu chấm `.`), tương tự `ls -a`."
+    },
+    {
+     "co": "-d",
+     "giai": "Xem thuộc tính của chính thư mục đó thay vì liệt kê các file bên trong nó."
+    },
+    {
+     "co": "-R",
+     "giai": "Liệt kê đệ quy thuộc tính của mọi thư mục con và file bên trong."
+    },
+    {
+     "co": "-l",
+     "giai": "In tên thuộc tính đầy đủ bằng tiếng Anh (như `Immutable`, `Extents`) thay vì chuỗi ký tự viết tắt."
+    },
+    {
+     "co": "-v",
+     "giai": "Hiển thị thêm số phiên bản/thế hệ (version number) của từng file."
+    },
+    {
+     "co": "-p",
+     "giai": "Hiển thị thêm mã dự án (project number) dùng trong cơ chế quota theo dự án trên ext4/XFS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem thuộc tính của mọi file trong thư mục hiện tại",
+     "lenh": "lsattr",
+     "giai": "Mỗi vị trí gạch ngang là một cờ đang tắt; chữ cái hiện lên là cờ đang bật (`i` = bất biến, `a` = chỉ nối thêm, `e` = extents).",
+     "ketQua": "--------------e------- ./app.conf\n----i---------e------- ./resolv.conf\n-----a--------e------- ./audit.log"
+    },
+    {
+     "tieuDe": "Xem thuộc tính bằng tên đầy đủ dễ đọc",
+     "lenh": "lsattr -l /srv/app/config.yaml",
+     "giai": "Rất tiện cho người mới vì không cần nhớ vị trí từng ký hiệu chữ cái.",
+     "ketQua": "/srv/app/config.yaml         Immutable, Extents"
+    },
+    {
+     "tieuDe": "Kiểm tra thuộc tính của chính một thư mục",
+     "lenh": "lsattr -d /var/log/app",
+     "giai": "Thêm `-d` để kiểm tra bản thân thư mục `/var/log/app` có bị khoá `i` hay `a` không."
+    },
+    {
+     "tieuDe": "Rà soát các file đang bị khoá bất biến trong /etc",
+     "lenh": "sudo lsattr -R /etc 2>/dev/null | grep -E '^.{4}i'",
+     "giai": "Lọc ra những file có chữ `i` ở vị trí thứ 5 (vị trí cờ bất biến); `2>/dev/null` ẩn các dòng lỗi của symlink."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "lsattr: Operation not supported While reading flags on /etc/resolv.conf",
+     "nguyenNhan": "Đối tượng là symbolic link (vd `/etc/resolv.conf` trên Ubuntu), file đặc biệt trong `/proc`/`/sys`, hoặc hệ thống file không hỗ trợ thuộc tính (vd `vfat`). Lưu ý: khi quét đệ quy, `lsattr -R` in lỗi này cho mọi symlink gặp phải.",
+     "sua": "Xem file thật mà symlink trỏ tới bằng `readlink -f` rồi chạy `lsattr` trên đường dẫn đó; với `-R` có thể thêm `2>/dev/null` để ẩn các dòng này."
+    },
+    {
+     "loi": "lsattr: Permission denied While reading flags on /etc/shadow",
+     "nguyenNhan": "Người dùng thường không có quyền đọc thuộc tính của tệp hệ thống bị hạn chế truy cập.",
+     "sua": "Chạy lại với `sudo lsattr ...`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Chữ `e` trong kết quả (`--------------e-------`) là `Extents` — cơ chế lưu trữ mặc định hoàn toàn bình thường trên `ext4`, không phải khoá bảo vệ.",
+    "Thói quen tốt cho người mới là luôn thêm `-l` (`lsattr -l <file>`) để đọc thẳng tên thuộc tính thay vì phải đoán ký tự."
+   ],
+   "khacBiet": "Lệnh chỉ có trên Linux (thuộc gói `e2fsprogs`). Trên macOS, xem cờ file tương đương bằng `ls -lO` (hiển thị `uchg` hoặc `schg` khi bị khoá). Trên Windows, xem thuộc tính bằng `attrib`.",
+   "lienQuan": [
+    "chattr",
+    "ls",
+    "stat",
+    "getfacl",
+    "chmod",
+    "xattr"
+   ],
+   "muonLam": [
+    "xem thuộc tính immutable của file",
+    "kiểm tra file có bị khoá chattr không",
+    "tìm nguyên nhân root không xoá được file",
+    "liệt kê thuộc tính ext4"
+   ],
+   "tuKhoa": [
+    "lsattr",
+    "chattr",
+    "immutable",
+    "file attributes",
+    "ext4"
+   ]
+  },
+  {
+   "slug": "getent",
+   "ten": "getent",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tra cứu mục dữ liệu từ các cơ sở dữ liệu hệ thống (passwd, group, hosts, services…) đúng theo cấu hình NSS.",
+   "moTa": "getent (get entries) truy vấn thông tin tài khoản, nhóm, tên miền, cổng dịch vụ thông qua thư viện Name Service Switch (NSS) được cấu hình trong `/etc/nsswitch.conf`. Điểm vượt trội so với việc đọc thẳng file `/etc/passwd` hay `/etc/group` là `getent` lấy được cả tài khoản lưu tập trung trên LDAP, Active Directory hoặc SSSD. Khi gỡ lỗi mạng, `getent hosts` còn cho bạn thấy chính xác địa chỉ IP mà hệ điều hành chọn (kết hợp cả `/etc/hosts` lẫn DNS).",
+   "lienTuong": "Thay vì tự lục từng cuốn sổ giấy trên bàn (`/etc/passwd`, `/etc/hosts`), `getent` hỏi thẳng quầy lễ tân hệ thống để họ tra cả sổ nội bộ lẫn hệ thống tổng đài công ty.",
+   "cuPhap": [
+    "getent [tuỳ chọn] <cơ-sở-dữ-liệu> [khoá...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "passwd [user]",
+     "giai": "Tra cứu thông tin tài khoản người dùng (UID, GID, thư mục home, shell) từ cả `/etc/passwd` lẫn LDAP/SSSD."
+    },
+    {
+     "co": "group [nhóm]",
+     "giai": "Tra cứu thông tin nhóm và danh sách thành viên từ cả `/etc/group` lẫn nguồn danh bạ tập trung."
+    },
+    {
+     "co": "hosts [tên-miền|IP]",
+     "giai": "Phân giải tên miền hoặc IP theo đúng thứ tự cấu hình trong `/etc/nsswitch.conf` (tính cả `/etc/hosts` và DNS)."
+    },
+    {
+     "co": "ahosts [tên-miền]",
+     "giai": "Tương tự `hosts` nhưng dùng `getaddrinfo`, trả về đầy đủ cả địa chỉ IPv4 lẫn IPv6."
+    },
+    {
+     "co": "services [tên|cổng]",
+     "giai": "Tra cứu ánh xạ giữa tên dịch vụ và số cổng chuẩn (ví dụ `ssh`, `https`, `443/tcp`) từ `/etc/services`."
+    },
+    {
+     "co": "-s, --service=<dịch-vụ>",
+     "giai": "Ghi đè cấu hình mặc định trong `/etc/nsswitch.conf` để chỉ hỏi một nguồn cụ thể (ví dụ `-s files` hoặc `-s dns`)."
+    },
+    {
+     "co": "-i, --no-idn",
+     "giai": "Tắt mã hoá tên miền quốc tế hoá (IDN) khi tra cứu cơ sở dữ liệu mạng như `hosts`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tra cứu thông tin tài khoản minh",
+     "lenh": "getent passwd minh",
+     "giai": "Trả về đúng định dạng 7 trường ngăn cách bằng dấu `:`, hoạt động kể cả với tài khoản LDAP.",
+     "ketQua": "minh:x:1000:1000:Minh Nguyen:/home/minh:/bin/bash"
+    },
+    {
+     "tieuDe": "Xem danh sách thành viên của nhóm sudo",
+     "lenh": "getent group sudo",
+     "giai": "Trường cuối cùng liệt kê tất cả tài khoản đang nằm trong nhóm `sudo`.",
+     "ketQua": "sudo:x:27:minh,deploy"
+    },
+    {
+     "tieuDe": "Kiểm tra hệ điều hành phân giải tên miền ra IP nào",
+     "lenh": "getent ahosts example.com",
+     "giai": "Cho thấy kết quả phân giải thực tế mà ứng dụng trên máy nhận được (tính cả `/etc/hosts` lẫn DNS). IP dưới đây chỉ là minh hoạ; mỗi địa chỉ hiện 3 dòng (STREAM/DGRAM/RAW), có IPv6 thì in thêm.",
+     "ketQua": "203.0.113.10    STREAM example.com\n203.0.113.10    DGRAM  \n203.0.113.10    RAW"
+    },
+    {
+     "tieuDe": "Tra số cổng chuẩn của dịch vụ SSH",
+     "lenh": "getent services ssh",
+     "giai": "Tra nhanh cổng mạng tiêu chuẩn mà không cần mở file `/etc/services`.",
+     "ketQua": "ssh                   22/tcp"
+    },
+    {
+     "tieuDe": "Kiểm tra nhanh tài khoản tồn tại trong script",
+     "lenh": "getent passwd deploy >/dev/null && echo \"Đã tồn tại\" || echo \"Chưa có\"",
+     "giai": "`getent` trả về mã thoát `0` nếu tìm thấy và `2` nếu không tìm thấy — cực kỳ gọn cho điều kiện `if`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "getent passwd minh không in gì và trả về mã thoát 2",
+     "nguyenNhan": "Không tìm thấy khoá trong bất kỳ nguồn NSS nào, hoặc dịch vụ danh bạ tập trung (SSSD/LDAP) đang bị lỗi kết nối.",
+     "sua": "Kiểm tra lại chính tả tên user, xem cấu hình nguồn trong `/etc/nsswitch.conf` và trạng thái dịch vụ SSSD nếu dùng tài khoản công ty."
+    },
+    {
+     "loi": "getent hosts example.com trả về IP khác với dig example.com",
+     "nguyenNhan": "`dig` hỏi thẳng máy chủ DNS và bỏ qua `/etc/hosts`, còn `getent hosts` tuân theo thứ tự `/etc/hosts` trước DNS của hệ điều hành.",
+     "sua": "Kiểm tra xem `/etc/hosts` có dòng ghi đè cũ nào cho `example.com` không; dùng `getent ahosts` để xem đủ cả IPv4 và IPv6."
+    },
+    {
+     "loi": "getent shadow minh không ra kết quả dù tài khoản có tồn tại",
+     "nguyenNhan": "Cơ sở dữ liệu `shadow` chứa băm mật khẩu nên bị chặn đọc đối với người dùng thường.",
+     "sua": "Chạy với quyền quản trị: `sudo getent shadow minh`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong shell script chuyên nghiệp trên Linux, luôn dùng `getent passwd <user>` thay vì `grep /etc/passwd` để không bỏ sót tài khoản doanh nghiệp (LDAP/Active Directory).",
+    "Khi gỡ lỗi mạng thấy ứng dụng kết nối nhầm IP dù `dig` đã đúng, hãy chạy `getent hosts <domain>` để kiểm tra lại tầng phân giải của hệ điều hành."
+   ],
+   "khacBiet": "Lệnh có sẵn trên Linux (thuộc thư viện glibc). Trên macOS không có `getent`; dùng `dscacheutil -q user -a name <user>` hoặc `dscl . -read /Users/<user>` cho tài khoản, và `dscacheutil -q host -a name <domain>` cho tên miền.",
+   "lienQuan": [
+    "id",
+    "groups",
+    "useradd",
+    "groupadd",
+    "dig",
+    "dscacheutil"
+   ],
+   "muonLam": [
+    "kiểm tra user có tồn tại trên linux không",
+    "xem thành viên của một nhóm",
+    "kiểm tra máy phân giải tên miền ra ip nào",
+    "tra cứu tài khoản ldap và local"
+   ],
+   "tuKhoa": [
+    "getent",
+    "nss",
+    "nsswitch",
+    "passwd",
+    "group",
+    "hosts",
+    "ldap"
+   ]
+  },
+  {
+   "slug": "newgrp",
+   "ten": "newgrp",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đổi nhóm chính (primary group) của phiên shell hiện tại để áp dụng nhóm mới ngay mà không cần đăng xuất.",
+   "moTa": "newgrp mở một shell con mới và đặt nhóm bạn chỉ định làm nhóm chính (primary group) hiện tại, giúp quyền truy cập và nhóm sở hữu của file mới tạo được tính theo nhóm đó. Lệnh này rất hay dùng ngay sau khi thêm tài khoản vào nhóm mới (như docker hay www-data) để kích hoạt quyền tức thì trong cửa sổ terminal hiện tại mà không phải đăng xuất rồi đăng nhập lại. Lưu ý thay đổi chỉ có hiệu lực trong shell con vừa mở; gõ exit sẽ quay về shell cũ.",
+   "lienTuong": "Như đeo thêm thẻ ra vào của phòng ban khác ngay tại bàn làm việc để vào kho tài liệu chung, khỏi phải ra cổng làm thủ tục chấm công lại từ đầu.",
+   "cuPhap": [
+    "newgrp [-] [nhóm]",
+    "newgrp [-l] [nhóm]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-",
+     "giai": "(Linux) Mở shell mới như khi vừa đăng nhập (login shell: đặt lại biến môi trường, nạp lại file cấu hình đăng nhập như `.profile`). Đây là dạng `newgrp --help` của Ubuntu ghi."
+    },
+    {
+     "co": "-l",
+     "giai": "Giả lập phiên đăng nhập đầy đủ (đặt lại biến môi trường và `umask` như lúc mới đăng nhập). Là cờ chính thức trên macOS; `newgrp` của Ubuntu cũng nhận `-l` với cùng ý nghĩa như `-` (đã chạy thử trên Ubuntu 24.04)."
+    },
+    {
+     "co": "<nhóm>",
+     "giai": "Tên nhóm muốn chuyển sang làm nhóm chính trong shell con mới. Nếu tài khoản đã là thành viên của nhóm trong `/etc/group` thì chuyển ngay; nếu chưa thì lệnh yêu cầu mật khẩu nhóm."
+    },
+    {
+     "co": "(không đối số)",
+     "giai": "Không truyền tên nhóm sẽ quay lại nhóm chính mặc định của tài khoản trong `/etc/passwd` và khôi phục danh sách nhóm phụ về trạng thái đăng nhập mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đổi nhóm chính sang nhóm dự án",
+     "lenh": "newgrp devteam",
+     "giai": "Mở shell con mới với nhóm chính là devteam; mọi file mới tạo trong phiên này sẽ thuộc nhóm devteam. Gõ `exit` khi xong để trở về shell cũ."
+    },
+    {
+     "tieuDe": "Kích hoạt ngay nhóm docker sau khi thêm user",
+     "lenh": "sudo usermod -aG docker $USER && newgrp docker",
+     "giai": "Thêm tài khoản hiện tại vào nhóm docker rồi kích hoạt ngay trong cửa sổ terminal này, chạy được `docker ps` luôn mà không cần đăng xuất."
+    },
+    {
+     "tieuDe": "Kiểm tra nhóm hiệu lực bằng lệnh không tương tác",
+     "lenh": "echo 'id' | newgrp docker",
+     "giai": "Truyền lệnh qua ống dẫn để chạy một lệnh đơn dưới nhóm docker rồi thoát ngay; thấy `gid` và nhóm đầu tiên trong `groups` đã đổi sang docker.",
+     "ketQua": "uid=1000(minh) gid=999(docker) groups=999(docker),27(sudo),1000(minh)"
+    },
+    {
+     "tieuDe": "Tạo file chia sẻ mang sẵn nhóm dự án",
+     "lenh": "echo 'touch /srv/shared/notes.md && ls -l /srv/shared/notes.md' | newgrp devteam",
+     "giai": "Tạo file dưới nhóm devteam để cột nhóm sở hữu tự động là devteam thay vì nhóm cá nhân minh.",
+     "ketQua": "-rw-rw-r-- 1 minh devteam 0 Nov 30 09:15 /srv/shared/notes.md"
+    },
+    {
+     "tieuDe": "Chuyển nhóm và nạp lại môi trường đăng nhập (Linux)",
+     "lenh": "newgrp - devteam",
+     "giai": "Dùng cờ `-` để khởi tạo lại biến môi trường và cấu hình shell như khi mới đăng nhập. Trên macOS dùng `newgrp -l devteam` (Ubuntu cũng nhận `-l`)."
+    },
+    {
+     "tieuDe": "Quay lại nhóm chính mặc định của tài khoản",
+     "lenh": "newgrp",
+     "giai": "Khôi phục nhóm chính về nhóm mặc định trong `/etc/passwd`. Lưu ý lệnh này vẫn mở thêm một shell con; nếu chỉ muốn thoát phiên `newgrp` trước đó thì nên gõ `exit`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "newgrp: group 'docker' does not exist",
+     "nguyenNhan": "Nhóm docker chưa tồn tại trong `/etc/group` (gõ sai tên nhóm hoặc chưa cài dịch vụ tạo ra nhóm đó).",
+     "sua": "Kiểm tra nhóm có tồn tại không bằng `getent group docker`; nếu cần tự tạo nhóm thì chạy `sudo groupadd docker`."
+    },
+    {
+     "loi": "Password: (bị hỏi mật khẩu nhóm rồi báo Invalid password.)",
+     "nguyenNhan": "Tài khoản chưa là thành viên của nhóm đó trong `/etc/group` nên `newgrp` đòi mật khẩu nhóm — mà trên hệ thống hiện đại nhóm hầu như không đặt mật khẩu, nên gõ gì cũng sai. Cũng có thể bạn vừa `usermod -aG` nhưng gõ sai tên nhóm.",
+     "sua": "Thêm tài khoản vào nhóm trước bằng `sudo usermod -aG docker $USER`, rồi chạy lại `newgrp docker`."
+    },
+    {
+     "loi": "Chạy newgrp docker trong shell script thì script bị đứng yên không chạy các dòng sau",
+     "nguyenNhan": "`newgrp` mở một shell con tương tác mới và chờ người dùng gõ `exit`, nên các lệnh phía sau trong script bị treo chờ shell con kết thúc.",
+     "sua": "Trên Linux dùng `sg docker -c \"docker ps\"` để chạy một lệnh đơn dưới nhóm khác; hoặc đưa lệnh vào qua ống dẫn như `echo \"docker ps\" | newgrp docker`."
+    },
+    {
+     "loi": "Đã chạy newgrp docker nhưng mở tab terminal khác chạy docker ps vẫn báo permission denied",
+     "nguyenNhan": "`newgrp` chỉ đổi nhóm cho duy nhất shell con hiện tại, không ảnh hưởng tới các tab/cửa sổ terminal khác hay phiên đăng nhập gốc.",
+     "sua": "Đăng xuất hẳn rồi đăng nhập lại (hoặc mở phiên SSH mới) để toàn bộ phiên làm việc nhận nhóm mới."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Chạy `newgrp` nhiều lần liên tiếp sẽ tạo nhiều tầng shell lồng nhau (kiểm tra bằng `echo $SHLVL`); hãy gõ `exit` để thoát phiên cũ thay vì gọi `newgrp` lặp đi lặp lại.",
+    "Muốn mọi file tạo mới trong thư mục dùng chung tự động kế thừa nhóm của thư mục mà không phải chạy `newgrp`, hãy bật bit setgid: `chmod g+s /srv/shared`.",
+    "Khi chỉ cần chạy đúng một lệnh dưới nhóm khác trên Linux (nhất là trong script), dùng `sg <nhóm> -c \"<lệnh>\"` gọn hơn `newgrp` vì không mở shell tương tác."
+   ],
+   "khacBiet": "Ubuntu/Debian dùng `newgrp` của gói `login` (mã nguồn shadow): help ghi `newgrp [-] [group]` nhưng cũng nhận `-l`; muốn chạy một lệnh đơn dưới nhóm khác thì dùng lệnh `sg <nhóm> -c \"<lệnh>\"`. macOS (BSD/POSIX) ghi cờ `-l`, và nhóm trên macOS quản lý qua Directory Services (`dscl`, `dseditgroup`) chứ không sửa bằng `usermod`. Windows không có lệnh này vì phân quyền dùng ACL và token đăng nhập (thêm nhóm thường phải đăng xuất rồi đăng nhập lại).",
+   "lienQuan": [
+    "groups",
+    "id",
+    "usermod",
+    "groupadd",
+    "chgrp",
+    "su"
+   ],
+   "muonLam": [
+    "áp dụng nhóm mới không cần đăng xuất",
+    "đổi nhóm chính hiện tại",
+    "kích hoạt nhóm docker ngay lập tức",
+    "tạo file thuộc nhóm dự án"
+   ],
+   "tuKhoa": [
+    "newgrp",
+    "group",
+    "primary group",
+    "gid",
+    "docker group",
+    "usermod"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3370 @@
+{
+ "nhom": "deploy-ci",
+ "lenh": [
+  {
+   "slug": "gh-auth-login",
+   "ten": "gh auth login",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đăng nhập GitHub CLI bằng trình duyệt hoặc token, đồng thời cấu hình git dùng luôn thông tin đăng nhập đó.",
+   "moTa": "`gh auth login` hỏi vài câu (GitHub.com hay máy chủ doanh nghiệp, giao thức HTTPS hay SSH) rồi đưa bạn một mã dùng một lần để xác nhận trên trình duyệt. Token được lưu vào kho mật khẩu của hệ điều hành (keychain). Chọn HTTPS thì gh còn tự làm \"credential helper\" cho git, nên `git push` không hỏi mật khẩu nữa. Kiểm tra lại bằng `gh auth status`.",
+   "lienTuong": "Như đăng ký thẻ ra vào toà nhà một lần: từ đó quẹt thẻ là qua cổng, khỏi khai tên mỗi lần vào.",
+   "cuPhap": [
+    "gh auth login [tuỳ chọn]",
+    "gh auth status",
+    "gh auth logout"
+   ],
+   "tuyChon": [
+    {
+     "co": "-w, --web",
+     "giai": "Đăng nhập bằng trình duyệt, bỏ qua các câu hỏi chọn cách xác thực."
+    },
+    {
+     "co": "-p, --git-protocol <https|ssh>",
+     "giai": "Giao thức git dùng với máy này."
+    },
+    {
+     "co": "-h, --hostname <máy>",
+     "giai": "Máy chủ GitHub Enterprise thay cho github.com."
+    },
+    {
+     "co": "--with-token",
+     "giai": "Đọc token từ stdin (dùng trong script, CI)."
+    },
+    {
+     "co": "-s, --scopes <quyền>",
+     "giai": "Xin thêm quyền cho token, vd `-s read:project,delete_repo`."
+    },
+    {
+     "co": "-c, --clipboard",
+     "giai": "Tự chép mã dùng một lần vào clipboard."
+    },
+    {
+     "co": "--skip-ssh-key",
+     "giai": "Không hỏi tạo/tải khoá SSH khi chọn giao thức ssh."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập lần đầu",
+     "lenh": "gh auth login",
+     "giai": "Trả lời câu hỏi bằng phím mũi tên, rồi dán mã vào trang github.com/login/device.",
+     "ketQua": "? Where do you use GitHub? GitHub.com\n? What is your preferred protocol for Git operations on this host? HTTPS\n? Authenticate Git with your GitHub credentials? Yes\n? How would you like to authenticate GitHub CLI? Login with a web browser\n\n! First copy your one-time code: 1A2B-3C4D\nPress Enter to open https://github.com/login/device in your browser...\n✓ Authentication complete.\n✓ Logged in as cuong-dev"
+    },
+    {
+     "tieuDe": "Kiểm tra đã đăng nhập chưa",
+     "lenh": "gh auth status",
+     "giai": "Thấy tài khoản, nơi lưu token và các quyền (scope).",
+     "ketQua": "github.com\n  ✓ Logged in to github.com account cuong-dev (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: gho_************************************\n  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'"
+    },
+    {
+     "tieuDe": "Đăng nhập bằng token trong script",
+     "lenh": "gh auth login --with-token < ~/.config/gh-token.txt",
+     "giai": "File chỉ chứa token, đặt quyền `chmod 600`."
+    },
+    {
+     "tieuDe": "Đăng nhập nhanh qua trình duyệt, dùng SSH",
+     "lenh": "gh auth login -w -p ssh",
+     "giai": "gh có thể đề nghị tạo và tải khoá SSH lên GitHub."
+    },
+    {
+     "tieuDe": "Thêm quyền cho token hiện có",
+     "lenh": "gh auth refresh -s read:project",
+     "giai": "Khi lệnh khác báo thiếu quyền (scope)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error validating token: HTTP 401: Bad credentials (https://api.github.com/)",
+     "nguyenNhan": "Token sai, đã hết hạn hoặc bị thu hồi.",
+     "sua": "Tạo token mới hoặc chạy lại `gh auth login`."
+    },
+    {
+     "loi": "The value of the GITHUB_TOKEN environment variable is being used for authentication.",
+     "nguyenNhan": "Biến môi trường `GITHUB_TOKEN`/`GH_TOKEN` đang được ưu tiên hơn đăng nhập đã lưu.",
+     "sua": "Muốn dùng tài khoản đã lưu thì `unset GITHUB_TOKEN GH_TOKEN`."
+    },
+    {
+     "loi": "`git push` vẫn hỏi mật khẩu sau khi đăng nhập",
+     "nguyenNhan": "Chưa nối gh làm credential helper cho git, hoặc remote dùng SSH.",
+     "sua": "Chạy `gh auth setup-git`; nếu remote là `git@github.com:` thì cần khoá SSH."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Token gh có quyền như chính bạn (đọc/ghi repo, chạy workflow). Đừng dán token vào chat, commit hay ảnh chụp màn hình; trên máy dùng chung nhớ `gh auth logout`. Tránh `--insecure-storage` (lưu token dạng chữ thường)."
+    }
+   ],
+   "meo": [
+    "Trên GitHub Actions không cần `gh auth login`: chỉ đặt biến `GH_TOKEN`."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`). Token lưu trong Keychain (macOS), Credential Manager (Windows), Secret Service (Linux có desktop) hoặc file cấu hình nếu không có kho.",
+   "lienQuan": [
+    "gh-repo-clone",
+    "gh-api",
+    "ssh-keygen",
+    "git-push",
+    "git-config"
+   ],
+   "muonLam": [
+    "đăng nhập github trên terminal",
+    "git push không hỏi mật khẩu",
+    "kiểm tra đã đăng nhập gh chưa"
+   ],
+   "tuKhoa": [
+    "gh auth login",
+    "github cli",
+    "token",
+    "gh auth status",
+    "oauth"
+   ]
+  },
+  {
+   "slug": "gh-repo-clone",
+   "ten": "gh repo clone",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Clone repo GitHub bằng tên ngắn `chủ/repo`, tự dùng giao thức đã chọn; clone fork thì tự thêm remote upstream.",
+   "moTa": "`gh repo clone owner/repo` tương đương `git clone` nhưng không cần chép URL: gh tự ghép URL theo giao thức bạn chọn lúc đăng nhập (HTTPS hay SSH) và dùng được với repo riêng tư mà bạn có quyền. Nếu repo là fork, gh tự thêm remote `upstream` trỏ về repo gốc. Mọi tuỳ chọn của `git clone` đặt sau dấu `--`.",
+   "lienTuong": "Như gọi taxi bằng tên địa điểm thay vì đọc toạ độ: nói \"chợ Bến Thành\" là tài xế tự biết đường.",
+   "cuPhap": [
+    "gh repo clone <chủ/repo> [thư-mục] [-- <cờ git clone>...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "<chủ/repo>",
+     "giai": "Tên ngắn; chỉ ghi `repo` thì hiểu là repo của chính bạn."
+    },
+    {
+     "co": "[thư-mục]",
+     "giai": "Tên thư mục đích (mặc định trùng tên repo)."
+    },
+    {
+     "co": "-u, --upstream-remote-name <tên>",
+     "giai": "Tên remote trỏ về repo gốc khi clone fork (mặc định `upstream`)."
+    },
+    {
+     "co": "--no-upstream",
+     "giai": "Không thêm remote upstream khi clone fork."
+    },
+    {
+     "co": "-- --depth=1",
+     "giai": "Ví dụ cờ của `git clone` đặt sau `--`: chỉ lấy commit mới nhất."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Clone repo của người khác",
+     "lenh": "gh repo clone cli/cli",
+     "giai": "Output là output của git clone.",
+     "ketQua": "Cloning into 'cli'...\nremote: Enumerating objects: 82014, done.\nremote: Counting objects: 100% (812/812), done.\nReceiving objects: 100% (82014/82014), 46.12 MiB | 9.80 MiB/s, done.\nResolving deltas: 100% (55213/55213), done."
+    },
+    {
+     "tieuDe": "Clone repo riêng tư của mình",
+     "lenh": "gh repo clone my-app",
+     "giai": "Không cần ghi tên chủ khi là repo của bạn."
+    },
+    {
+     "tieuDe": "Clone nhanh chỉ commit mới nhất",
+     "lenh": "gh repo clone cuong-dev/big-repo -- --depth=1",
+     "giai": "Phần sau `--` chuyển thẳng cho git."
+    },
+    {
+     "tieuDe": "Clone fork và kiểm tra remote",
+     "lenh": "gh repo clone cuong-dev/cli && git -C cli remote -v",
+     "giai": "Có cả origin (fork của bạn) và upstream (repo gốc).",
+     "ketQua": "origin\thttps://github.com/cuong-dev/cli.git (fetch)\norigin\thttps://github.com/cuong-dev/cli.git (push)\nupstream\thttps://github.com/cli/cli.git (fetch)\nupstream\thttps://github.com/cli/cli.git (push)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "GraphQL: Could not resolve to a Repository with the name 'cuong-dev/my-ap'. (repository)",
+     "nguyenNhan": "Sai tên repo, hoặc repo riêng tư mà tài khoản không có quyền.",
+     "sua": "Kiểm tra bằng `gh repo list cuong-dev`, hoặc đăng nhập đúng tài khoản."
+    },
+    {
+     "loi": "fatal: destination path 'my-app' already exists and is not an empty directory.",
+     "nguyenNhan": "Đã có thư mục cùng tên.",
+     "sua": "Chọn tên thư mục khác: `gh repo clone my-app my-app-2`."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`gh repo fork cli/cli --clone` vừa fork vừa clone trong một lệnh."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "git-clone",
+    "gh-auth-login",
+    "gh-pr-checkout",
+    "git-remote"
+   ],
+   "muonLam": [
+    "clone repo github nhanh",
+    "clone repo riêng tư",
+    "clone fork có upstream"
+   ],
+   "tuKhoa": [
+    "gh repo clone",
+    "git clone",
+    "fork",
+    "upstream",
+    "github cli"
+   ]
+  },
+  {
+   "slug": "gh-pr-create",
+   "ten": "gh pr create",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở Pull Request từ nhánh hiện tại ngay trong terminal: tiêu đề, mô tả, người review, nhãn, bản nháp.",
+   "moTa": "Đứng ở nhánh tính năng (vd `feat/login`) rồi chạy `gh pr create`: gh hỏi tiêu đề, nội dung, đẩy nhánh lên nếu chưa đẩy, rồi in URL của PR. Dùng `--fill` để lấy tiêu đề/nội dung từ commit, `--draft` để mở dạng nháp, `-r` để mời người review. Mặc định PR nhắm vào nhánh mặc định của repo (thường là `main`).",
+   "lienTuong": "Như nộp bài tập lên cô giáo kèm lời nhắn \"em đã sửa phần 2, cô xem giúp em\" — cô duyệt mới được ghép vào vở chính.",
+   "cuPhap": [
+    "gh pr create [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --title <tiêu-đề>",
+     "giai": "Tiêu đề PR."
+    },
+    {
+     "co": "-b, --body <nội-dung>",
+     "giai": "Mô tả PR (hoặc `-F file.md` để đọc từ file)."
+    },
+    {
+     "co": "-f, --fill",
+     "giai": "Lấy tiêu đề và nội dung từ commit, không hỏi."
+    },
+    {
+     "co": "-B, --base <nhánh>",
+     "giai": "Nhánh đích muốn gộp vào (mặc định nhánh mặc định của repo)."
+    },
+    {
+     "co": "-d, --draft",
+     "giai": "Mở dạng bản nháp, chưa sẵn sàng review."
+    },
+    {
+     "co": "-r, --reviewer <người>",
+     "giai": "Mời người (hoặc nhóm `org/team`) review."
+    },
+    {
+     "co": "-l, --label <nhãn>",
+     "giai": "Gắn nhãn."
+    },
+    {
+     "co": "-a, --assignee <người>",
+     "giai": "Giao PR, `@me` để tự nhận."
+    },
+    {
+     "co": "-w, --web",
+     "giai": "Mở trang tạo PR trên trình duyệt."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo PR, lấy nội dung từ commit",
+     "lenh": "gh pr create --fill",
+     "giai": "Nhanh nhất khi nhánh chỉ có một commit rõ ràng.",
+     "ketQua": "Creating pull request for feat/login into main in cuong-dev/my-app\n\nhttps://github.com/cuong-dev/my-app/pull/42"
+    },
+    {
+     "tieuDe": "Tạo PR đầy đủ, mời review",
+     "lenh": "gh pr create -t \"Thêm trang đăng nhập\" -b \"Đóng #12\" -r lan-nguyen -l feature",
+     "giai": "Viết `Đóng #12`/`Closes #12` để issue tự đóng khi PR được gộp."
+    },
+    {
+     "tieuDe": "Mở PR nháp vào nhánh develop",
+     "lenh": "gh pr create --draft -B develop --fill",
+     "giai": "CI vẫn chạy nhưng chưa ai bị nhắc review."
+    },
+    {
+     "tieuDe": "Viết mô tả dài trong file",
+     "lenh": "gh pr create -t \"Refactor auth\" -F pr-body.md",
+     "giai": "Hợp khi mô tả có checklist, ảnh chụp."
+    },
+    {
+     "tieuDe": "Xem PR vừa tạo trên trình duyệt",
+     "lenh": "gh pr view --web",
+     "giai": "Mở PR của nhánh hiện tại.",
+     "ketQua": "Opening https://github.com/cuong-dev/my-app/pull/42 in your browser."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "a pull request for branch \"feat/login\" into branch \"main\" already exists:\nhttps://github.com/cuong-dev/my-app/pull/42",
+     "nguyenNhan": "Nhánh này đã có PR đang mở.",
+     "sua": "Chỉ cần `git push` thêm commit, PR cũ tự cập nhật."
+    },
+    {
+     "loi": "pull request create failed: GraphQL: No commits between main and feat/login (createPullRequest)",
+     "nguyenNhan": "Nhánh không có commit nào khác `main` (quên commit, hoặc đang đứng nhầm nhánh).",
+     "sua": "Kiểm tra `git log main..HEAD`; commit rồi tạo lại."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt file `.github/pull_request_template.md` để mọi PR có sẵn khung mô tả."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "gh-pr-list",
+    "gh-pr-checkout",
+    "git-push",
+    "git-switch",
+    "gh-run-list"
+   ],
+   "muonLam": [
+    "tạo pull request từ terminal",
+    "mở pr nháp",
+    "mời người review pr"
+   ],
+   "tuKhoa": [
+    "gh pr create",
+    "pull request",
+    "PR",
+    "draft",
+    "reviewer"
+   ]
+  },
+  {
+   "slug": "gh-pr-list",
+   "ten": "gh pr list",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê Pull Request của repo: lọc theo trạng thái, tác giả, nhãn, nhánh; xuất JSON để dùng trong script.",
+   "moTa": "`gh pr list` mặc định in tối đa 30 PR đang mở của repo hiện tại (đọc từ remote git). Lọc bằng `--author @me`, `--label`, `--state merged`, hoặc tìm kiếm theo cú pháp của GitHub với `-S`. Dùng `--json` kèm danh sách trường và `--jq` để lấy đúng dữ liệu cần cho script.",
+   "lienTuong": "Như danh sách bài nộp chờ chấm trên bàn giáo viên: lọc theo lớp, theo bạn nộp, bài nào đã chấm.",
+   "cuPhap": [
+    "gh pr list [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-s, --state <open|closed|merged|all>",
+     "giai": "Lọc theo trạng thái (mặc định open)."
+    },
+    {
+     "co": "-A, --author <người>",
+     "giai": "Lọc theo tác giả, `@me` là chính bạn."
+    },
+    {
+     "co": "-l, --label <nhãn>",
+     "giai": "Lọc theo nhãn."
+    },
+    {
+     "co": "-B, --base <nhánh>",
+     "giai": "Lọc PR nhắm vào nhánh đích này."
+    },
+    {
+     "co": "-S, --search <truy-vấn>",
+     "giai": "Tìm theo cú pháp tìm kiếm GitHub, vd `\"review-requested:@me\"`."
+    },
+    {
+     "co": "-L, --limit <số>",
+     "giai": "Số PR tối đa (mặc định 30)."
+    },
+    {
+     "co": "--json <trường>",
+     "giai": "Xuất JSON với các trường chọn, vd `number,title,author`."
+    },
+    {
+     "co": "-q, --jq <biểu-thức>",
+     "giai": "Lọc JSON bằng cú pháp jq."
+    },
+    {
+     "co": "-R, --repo <chủ/repo>",
+     "giai": "Xem repo khác mà không cần đứng trong thư mục của nó."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "PR đang mở của repo",
+     "lenh": "gh pr list",
+     "giai": "Đứng trong thư mục repo.",
+     "ketQua": "\nShowing 2 of 2 open pull requests in cuong-dev/my-app\n\nID   TITLE                 BRANCH      CREATED AT\n#42  Thêm trang đăng nhập  feat/login  about 2 hours ago\n#41  Sửa lỗi phân trang    fix/paging  about 1 day ago"
+    },
+    {
+     "tieuDe": "PR đang chờ mình review",
+     "lenh": "gh pr list -S \"review-requested:@me\"",
+     "giai": "Việc cần làm buổi sáng."
+    },
+    {
+     "tieuDe": "PR đã gộp gần đây",
+     "lenh": "gh pr list -s merged -L 5",
+     "giai": "5 PR gộp gần nhất."
+    },
+    {
+     "tieuDe": "Lấy số và tiêu đề cho script",
+     "lenh": "gh pr list --json number,title --jq '.[] | \"#\\(.number) \\(.title)\"'",
+     "giai": "Mỗi PR một dòng.",
+     "ketQua": "#42 Thêm trang đăng nhập\n#41 Sửa lỗi phân trang"
+    },
+    {
+     "tieuDe": "Xem repo khác",
+     "lenh": "gh pr list -R cli/cli -l bug -L 3",
+     "giai": "Không cần clone repo."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "no pull requests matched your search",
+     "nguyenNhan": "Không có PR nào khớp truy vấn `-S`/bộ lọc (không phải lỗi).",
+     "sua": "Thêm `-s all` hoặc bỏ bớt điều kiện lọc."
+    },
+    {
+     "loi": "none of the git remotes configured for this repository point to a known GitHub host.",
+     "nguyenNhan": "Thư mục không phải repo GitHub (remote trỏ nơi khác) hoặc không có remote.",
+     "sua": "Dùng `-R chủ/repo`, hoặc kiểm tra `git remote -v`."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`gh pr status` cho bức tranh gọn: PR của nhánh hiện tại, PR của bạn và PR cần bạn review."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "gh-pr-create",
+    "gh-pr-checkout",
+    "gh-api",
+    "jq"
+   ],
+   "muonLam": [
+    "xem danh sách pull request",
+    "xem pr cần mình review",
+    "liệt kê pr đã merge"
+   ],
+   "tuKhoa": [
+    "gh pr list",
+    "pull requests",
+    "review",
+    "json",
+    "jq"
+   ]
+  },
+  {
+   "slug": "gh-pr-checkout",
+   "ten": "gh pr checkout",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Kéo code của một Pull Request về máy và chuyển sang nhánh đó để chạy thử/review — kể cả PR từ fork.",
+   "moTa": "`gh pr checkout 42` tìm nhánh của PR #42, tải về (kể cả khi nhánh nằm trên fork của người khác) và tạo/chuyển sang nhánh cục bộ cùng tên. Rất tiện khi review: chạy test, mở ứng dụng thử trước khi bấm Approve. Lệnh tắt: `gh co 42`.",
+   "lienTuong": "Như mượn vở của bạn về nhà chép lại để tự làm thử, thay vì chỉ nhìn qua vai.",
+   "cuPhap": [
+    "gh pr checkout <số|URL|nhánh> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "<số|URL|nhánh>",
+     "giai": "Chỉ định PR bằng số, đường link hoặc tên nhánh."
+    },
+    {
+     "co": "-b, --branch <tên>",
+     "giai": "Đặt tên nhánh cục bộ khác tên nhánh của PR."
+    },
+    {
+     "co": "--detach",
+     "giai": "Checkout ở trạng thái HEAD rời, không tạo nhánh."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Đặt lại nhánh cục bộ đã có về đúng trạng thái mới nhất của PR (bỏ thay đổi riêng trên nhánh đó)."
+    },
+    {
+     "co": "--recurse-submodules",
+     "giai": "Cập nhật cả submodule sau khi checkout."
+    },
+    {
+     "co": "-R, --repo <chủ/repo>",
+     "giai": "PR của repo khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kéo PR #42 về để thử",
+     "lenh": "gh pr checkout 42",
+     "giai": "Sau đó chạy `npm ci && npm test`.",
+     "ketQua": "From github.com:cuong-dev/my-app\n * [new ref]         refs/pull/42/head -> feat/login\nSwitched to branch 'feat/login'"
+    },
+    {
+     "tieuDe": "Chọn PR từ danh sách tương tác",
+     "lenh": "gh pr checkout",
+     "giai": "Không ghi số thì gh hiện danh sách PR để chọn."
+    },
+    {
+     "tieuDe": "Đặt tên nhánh riêng",
+     "lenh": "gh pr checkout 42 -b review/pr-42",
+     "giai": "Tránh trùng với nhánh cùng tên bạn đã có."
+    },
+    {
+     "tieuDe": "Cập nhật lại sau khi tác giả đẩy thêm",
+     "lenh": "git pull",
+     "giai": "Nhánh đã gắn với PR nên chỉ cần pull; nếu tác giả force-push thì dùng `gh pr checkout 42 --force`."
+    },
+    {
+     "tieuDe": "Quay về nhánh chính khi xong",
+     "lenh": "git switch main",
+     "giai": "Rồi xoá nhánh review nếu không cần: `git branch -D feat/login`.",
+     "ketQua": "Switched to branch 'main'\nYour branch is up to date with 'origin/main'."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error: Your local changes to the following files would be overwritten by checkout:",
+     "nguyenNhan": "Bạn còn thay đổi chưa commit ở nhánh hiện tại.",
+     "sua": "`git stash` trước, xong việc thì `git stash pop`."
+    },
+    {
+     "loi": "no pull requests found for branch \"feat/x\"",
+     "nguyenNhan": "Không có PR nào cho nhánh/tham số đó.",
+     "sua": "Xem số PR bằng `gh pr list`."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Code trong PR (nhất là từ fork lạ) là mã của người khác: `npm install`/`npm test` có thể chạy script tuỳ ý trên máy bạn. Đọc diff (`gh pr diff 42`) trước khi chạy, nhất là thay đổi ở package.json và script build."
+    }
+   ],
+   "meo": [
+    "`gh pr diff 42` để đọc thay đổi ngay trong terminal trước khi checkout."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "gh-pr-list",
+    "gh-pr-create",
+    "git-switch",
+    "git-stash",
+    "git-fetch"
+   ],
+   "muonLam": [
+    "kéo code pull request về máy",
+    "review pr ở máy",
+    "checkout pr từ fork"
+   ],
+   "tuKhoa": [
+    "gh pr checkout",
+    "gh co",
+    "review",
+    "pull request",
+    "fork"
+   ]
+  },
+  {
+   "slug": "gh-run-list",
+   "ten": "gh run list",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem các lượt chạy GitHub Actions gần đây: xanh/đỏ, workflow nào, nhánh nào, sự kiện gì kích hoạt.",
+   "moTa": "`gh run list` in các lượt chạy workflow mới nhất của repo: trạng thái (✓ thành công, X thất bại, * đang chạy), tiêu đề commit, tên workflow, nhánh, sự kiện (push, pull_request, workflow_dispatch…), ID và thời gian. Lấy ID ở đây để xem chi tiết bằng `gh run view`. Lọc bằng `-w` (workflow), `-b` (nhánh), `-s` (trạng thái).",
+   "lienTuong": "Như bảng điểm danh các chuyến xe đã xuất bến: chuyến nào tới nơi, chuyến nào hỏng giữa đường.",
+   "cuPhap": [
+    "gh run list [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-w, --workflow <tên|file>",
+     "giai": "Chỉ lượt chạy của một workflow, vd `-w ci.yml`."
+    },
+    {
+     "co": "-b, --branch <nhánh>",
+     "giai": "Lọc theo nhánh."
+    },
+    {
+     "co": "-s, --status <trạng-thái>",
+     "giai": "Lọc: `failure`, `success`, `in_progress`, `queued`…"
+    },
+    {
+     "co": "-e, --event <sự-kiện>",
+     "giai": "Lọc theo sự kiện: `push`, `pull_request`, `workflow_dispatch`…"
+    },
+    {
+     "co": "-u, --user <người>",
+     "giai": "Lượt chạy do người này kích hoạt."
+    },
+    {
+     "co": "-c, --commit <SHA>",
+     "giai": "Lượt chạy của một commit."
+    },
+    {
+     "co": "-L, --limit <số>",
+     "giai": "Số lượt tối đa (mặc định 20)."
+    },
+    {
+     "co": "--json <trường>",
+     "giai": "Xuất JSON, vd `databaseId,status,conclusion`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Các lượt chạy gần nhất",
+     "lenh": "gh run list -L 5",
+     "giai": "Cột ID dùng cho `gh run view`.",
+     "ketQua": "STATUS  TITLE                 WORKFLOW  BRANCH      EVENT         ID          ELAPSED  AGE\n✓       Thêm trang đăng nhập  CI        feat/login  pull_request  1234567890  1m12s    about 5 minutes ago\nX       Sửa lỗi phân trang    CI        main        push          1234567801  58s      about 1 hour ago\n*       Deploy                Deploy    main        push          1234567802  2m3s     about 1 hour ago"
+    },
+    {
+     "tieuDe": "Chỉ các lượt lỗi trên main",
+     "lenh": "gh run list -b main -s failure",
+     "giai": "Tìm commit làm đỏ CI."
+    },
+    {
+     "tieuDe": "Lượt chạy của một workflow",
+     "lenh": "gh run list -w deploy.yml -L 3",
+     "giai": "Xem lịch sử deploy."
+    },
+    {
+     "tieuDe": "Lấy ID lượt mới nhất cho script",
+     "lenh": "gh run list -L 1 --json databaseId --jq '.[0].databaseId'",
+     "giai": "In đúng một con số.",
+     "ketQua": "1234567890"
+    },
+    {
+     "tieuDe": "Đứng chờ lượt đang chạy xong",
+     "lenh": "gh run watch",
+     "giai": "Chọn lượt đang chạy, gh cập nhật tiến độ từng bước tới khi xong."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "no runs found",
+     "nguyenNhan": "Repo chưa có workflow nào chạy, hoặc bộ lọc không khớp.",
+     "sua": "Kiểm tra thư mục `.github/workflows/`, bỏ bớt bộ lọc."
+    },
+    {
+     "loi": "could not find any workflows named ci",
+     "nguyenNhan": "Sai tên workflow ở `-w`.",
+     "sua": "Xem tên đúng bằng `gh workflow list`, hoặc dùng tên file `ci.yml`."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Khi CI đỏ, xem ngay bước lỗi: `gh run view <ID> --log-failed`."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "gh-run-view",
+    "gh-workflow-run",
+    "gh-pr-create",
+    "act"
+   ],
+   "muonLam": [
+    "xem ci github actions có xanh không",
+    "tìm lượt chạy workflow bị lỗi",
+    "xem lịch sử deploy trên github"
+   ],
+   "tuKhoa": [
+    "gh run list",
+    "github actions",
+    "CI",
+    "workflow runs",
+    "status"
+   ]
+  },
+  {
+   "slug": "gh-run-view",
+   "ten": "gh run view",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem chi tiết một lượt chạy GitHub Actions: job, bước nào lỗi, và đọc log — `--log-failed` chỉ lấy phần hỏng.",
+   "moTa": "`gh run view <ID>` in tóm tắt lượt chạy: các job, thời gian, chú thích lỗi (annotations). `--log-failed` in log của riêng những bước thất bại — cách nhanh nhất tìm nguyên nhân CI đỏ mà không phải mở trình duyệt. `--log` in toàn bộ log, `-j <ID>` chọn một job, `--exit-status` cho lệnh trả mã lỗi nếu lượt chạy thất bại (dùng trong script).",
+   "lienTuong": "Như đọc biên bản kiểm tra xe: không cần đọc cả quyển, lật thẳng tới trang ghi \"hỏng\".",
+   "cuPhap": [
+    "gh run view [<ID>] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--log-failed",
+     "giai": "In log của các bước bị lỗi."
+    },
+    {
+     "co": "--log",
+     "giai": "In toàn bộ log của lượt chạy (hoặc của job chọn bằng `-j`)."
+    },
+    {
+     "co": "-j, --job <ID>",
+     "giai": "Chỉ xem một job."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "Hiện từng bước (step) của các job."
+    },
+    {
+     "co": "--exit-status",
+     "giai": "Thoát mã khác 0 nếu lượt chạy thất bại."
+    },
+    {
+     "co": "-a, --attempt <số>",
+     "giai": "Xem lần chạy lại (re-run) thứ mấy."
+    },
+    {
+     "co": "-w, --web",
+     "giai": "Mở lượt chạy trên trình duyệt."
+    },
+    {
+     "co": "--json <trường>",
+     "giai": "Xuất JSON, vd `jobs,conclusion`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tóm tắt một lượt chạy lỗi",
+     "lenh": "gh run view 1234567801",
+     "giai": "Thấy job nào hỏng và dòng chú thích lỗi.",
+     "ketQua": "X main CI · 1234567801\nTriggered via push about 1 hour ago\n\nJOBS\nX build in 58s (ID 3456789012)\n\nANNOTATIONS\nX Process completed with exit code 2.\nbuild: .github#14\n\nTo see what failed, try: gh run view 1234567801 --log-failed\nView this run on GitHub: https://github.com/cuong-dev/my-app/actions/runs/1234567801"
+    },
+    {
+     "tieuDe": "Chỉ đọc log phần lỗi",
+     "lenh": "gh run view 1234567801 --log-failed",
+     "giai": "Mỗi dòng có tên job và bước ở đầu.",
+     "ketQua": "build\tType check\t2026-11-30T03:02:11.1234567Z src/index.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\nbuild\tType check\t2026-11-30T03:02:11.2345678Z ##[error]Process completed with exit code 2."
+    },
+    {
+     "tieuDe": "Xem từng bước của các job",
+     "lenh": "gh run view 1234567890 -v",
+     "giai": "Biết bước nào chạy lâu."
+    },
+    {
+     "tieuDe": "Tìm chữ trong toàn bộ log",
+     "lenh": "gh run view 1234567890 --log | grep -i \"warn\"",
+     "giai": "Log dài nên lọc bằng grep."
+    },
+    {
+     "tieuDe": "Chờ lượt chạy xong rồi báo kết quả",
+     "lenh": "gh run watch 1234567890 --exit-status",
+     "giai": "Dùng trong script deploy: CI đỏ thì dừng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "failed to get run: HTTP 404: Not Found",
+     "nguyenNhan": "Sai ID, hoặc ID của repo khác.",
+     "sua": "Lấy ID từ `gh run list`; repo khác thì thêm `-R chủ/repo`."
+    },
+    {
+     "loi": "log not found",
+     "nguyenNhan": "Log đã hết hạn lưu trữ, hoặc lượt chạy vẫn đang chạy.",
+     "sua": "Chờ chạy xong; log cũ quá hạn lưu (retention) thì không lấy lại được."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Chạy lại riêng các job lỗi: `gh run rerun <ID> --failed`."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "gh-run-list",
+    "gh-workflow-run",
+    "act",
+    "grep"
+   ],
+   "muonLam": [
+    "xem log github actions bị lỗi",
+    "tìm bước ci thất bại",
+    "đọc log ci trong terminal"
+   ],
+   "tuKhoa": [
+    "gh run view",
+    "log-failed",
+    "github actions",
+    "CI log",
+    "annotations"
+   ]
+  },
+  {
+   "slug": "gh-workflow-run",
+   "ten": "gh workflow run",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Bấm \"Run workflow\" từ terminal: chạy tay một workflow có `workflow_dispatch`, truyền input, chọn nhánh.",
+   "moTa": "Workflow chỉ chạy tay được khi file YAML có `on: workflow_dispatch:`. `gh workflow run deploy.yml` gửi sự kiện đó lên GitHub, có thể kèm input (`-f env=staging`) và chọn nhánh/tag (`--ref`). Lệnh trả về ngay sau khi gửi; theo dõi tiến độ bằng `gh run list -w deploy.yml` hoặc `gh run watch`.",
+   "lienTuong": "Như bấm nút gọi thang máy: nút có thì mới bấm được, bấm xong phải chờ thang tới.",
+   "cuPhap": [
+    "gh workflow run <tên|file|ID> [tuỳ chọn]",
+    "gh workflow list"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f, --raw-field <khoá=giá-trị>",
+     "giai": "Truyền một input dạng chuỗi."
+    },
+    {
+     "co": "-F, --field <khoá=giá-trị>",
+     "giai": "Truyền input, hỗ trợ `@file` để đọc từ file."
+    },
+    {
+     "co": "-r, --ref <nhánh|tag>",
+     "giai": "Chạy phiên bản workflow ở nhánh/tag này (mặc định nhánh mặc định)."
+    },
+    {
+     "co": "--json",
+     "giai": "Đọc toàn bộ input dạng JSON từ stdin."
+    },
+    {
+     "co": "-R, --repo <chủ/repo>",
+     "giai": "Chạy workflow ở repo khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem workflow nào đang có",
+     "lenh": "gh workflow list",
+     "giai": "Tên, trạng thái và ID của từng workflow.",
+     "ketQua": "NAME    STATE   ID\nCI      active  81234567\nDeploy  active  81234568"
+    },
+    {
+     "tieuDe": "Chạy deploy với input",
+     "lenh": "gh workflow run deploy.yml -f environment=staging",
+     "giai": "Input phải khai báo trong `workflow_dispatch.inputs`.",
+     "ketQua": "✓ Created workflow_dispatch event for deploy.yml at main"
+    },
+    {
+     "tieuDe": "Chạy trên một nhánh khác",
+     "lenh": "gh workflow run ci.yml --ref feat/login",
+     "giai": "Dùng bản YAML ở nhánh đó."
+    },
+    {
+     "tieuDe": "Truyền nhiều input bằng JSON",
+     "lenh": "echo '{\"environment\":\"prod\",\"version\":\"1.4.2\"}' | gh workflow run deploy.yml --json",
+     "giai": "Gọn khi có nhiều input."
+    },
+    {
+     "tieuDe": "Theo dõi lượt vừa chạy",
+     "lenh": "gh run watch",
+     "giai": "Chọn lượt đang chạy để xem tiến độ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "could not create workflow dispatch event: HTTP 422: Workflow does not have 'workflow_dispatch' trigger",
+     "nguyenNhan": "File workflow (ở nhánh được chọn) thiếu `on: workflow_dispatch:`.",
+     "sua": "Thêm trigger đó vào YAML, đẩy lên nhánh mặc định (hoặc nhánh dùng ở `--ref`)."
+    },
+    {
+     "loi": "could not create workflow dispatch event: HTTP 422: Unexpected inputs provided: [\"env\"]",
+     "nguyenNhan": "Tên input không khớp khai báo trong YAML.",
+     "sua": "Mở file YAML xem đúng tên trong `inputs:`."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Workflow deploy chạy thật lên môi trường thật ngay khi gửi lệnh, không có bước xác nhận. Kiểm tra kỹ `--ref` và input `environment` (staging hay prod) trước khi nhấn Enter."
+    }
+   ],
+   "meo": [
+    "Bật/tắt một workflow mà không xoá file: `gh workflow disable deploy.yml` / `gh workflow enable deploy.yml`."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "gh-run-list",
+    "gh-run-view",
+    "act",
+    "gh-api"
+   ],
+   "muonLam": [
+    "chạy tay github actions",
+    "kích hoạt workflow deploy",
+    "truyền input cho workflow_dispatch"
+   ],
+   "tuKhoa": [
+    "gh workflow run",
+    "workflow_dispatch",
+    "github actions",
+    "manual trigger",
+    "inputs"
+   ]
+  },
+  {
+   "slug": "gh-release-create",
+   "ten": "gh release create",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tạo bản phát hành (Release) trên GitHub từ một tag: ghi chú tự sinh, đính kèm file cài đặt, đánh dấu nháp/thử nghiệm.",
+   "moTa": "`gh release create v1.2.0` tạo tag (nếu chưa có, từ nhánh mặc định hoặc `--target`) và một trang Release. `--generate-notes` để GitHub tự viết ghi chú từ các PR đã gộp. Liệt kê file phía sau để đính kèm (vd file zip, bản cài). `--draft` lưu nháp chưa công bố, `--prerelease` đánh dấu bản thử nghiệm.",
+   "lienTuong": "Như ra mắt một phiên bản sách mới: in số tái bản lên bìa (tag), kèm tờ \"có gì mới\" và gửi file sách cho người cần tải.",
+   "cuPhap": [
+    "gh release create <tag> [file...] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --title <tiêu-đề>",
+     "giai": "Tiêu đề bản phát hành."
+    },
+    {
+     "co": "-n, --notes <ghi-chú>",
+     "giai": "Ghi chú viết tay (hoặc `-F file.md`)."
+    },
+    {
+     "co": "--generate-notes",
+     "giai": "GitHub tự tạo ghi chú từ các PR/commit kể từ bản trước."
+    },
+    {
+     "co": "-d, --draft",
+     "giai": "Lưu nháp, chưa công bố."
+    },
+    {
+     "co": "-p, --prerelease",
+     "giai": "Đánh dấu bản thử nghiệm (beta, rc)."
+    },
+    {
+     "co": "--target <nhánh|SHA>",
+     "giai": "Commit để tạo tag khi tag chưa tồn tại."
+    },
+    {
+     "co": "--verify-tag",
+     "giai": "Dừng nếu tag chưa có trên remote (tránh tạo nhầm tag mới)."
+    },
+    {
+     "co": "--latest=false",
+     "giai": "Không đánh dấu là bản \"Latest\"."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Phát hành bản mới, ghi chú tự sinh",
+     "lenh": "gh release create v1.2.0 --generate-notes",
+     "giai": "In ra URL trang release.",
+     "ketQua": "https://github.com/cuong-dev/my-app/releases/tag/v1.2.0"
+    },
+    {
+     "tieuDe": "Đính kèm file build",
+     "lenh": "gh release create v1.2.0 dist/my-app-linux.zip dist/my-app-mac.zip -t \"v1.2.0\" --generate-notes",
+     "giai": "File hiện ở mục Assets để người dùng tải."
+    },
+    {
+     "tieuDe": "Bản beta dạng nháp",
+     "lenh": "gh release create v2.0.0-beta.1 --draft --prerelease -n \"Bản thử nghiệm giao diện mới\"",
+     "giai": "Kiểm tra lại trên web rồi mới bấm Publish."
+    },
+    {
+     "tieuDe": "Dùng tag đã đẩy từ npm version",
+     "lenh": "gh release create v1.2.1 --verify-tag --generate-notes",
+     "giai": "Chắc chắn tag đã có trên GitHub."
+    },
+    {
+     "tieuDe": "Xem các bản đã phát hành",
+     "lenh": "gh release list -L 3",
+     "giai": "Bản mới nhất có nhãn Latest.",
+     "ketQua": "TITLE   TYPE    TAG NAME  PUBLISHED\nv1.2.0  Latest  v1.2.0    about 1 minute ago\nv1.1.0          v1.1.0    about 1 month ago"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "a release with the same tag name already exists: v1.2.0",
+     "nguyenNhan": "Đã có release với tag này.",
+     "sua": "Dùng tag mới, hoặc sửa release cũ bằng `gh release edit v1.2.0` / thêm file bằng `gh release upload`."
+    },
+    {
+     "loi": "tag v1.2.1 doesn't exist in the repo cuong-dev/my-app, aborting due to --verify-tag flag",
+     "nguyenNhan": "Chưa đẩy tag lên remote.",
+     "sua": "Chạy `git push origin v1.2.1` (hoặc `git push --follow-tags`)."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Release của repo công khai hiện ngay cho mọi người và có thể kích hoạt workflow chạy theo sự kiện `release` (vd tự publish lên npm, deploy). Kiểm tra file đính kèm không chứa bí mật; khi chưa chắc thì dùng `--draft`."
+    }
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`).",
+   "lienQuan": [
+    "git-tag",
+    "npm-version",
+    "gh-workflow-run",
+    "gh-api"
+   ],
+   "muonLam": [
+    "tạo release trên github",
+    "đính kèm file vào release",
+    "tự sinh ghi chú phát hành"
+   ],
+   "tuKhoa": [
+    "gh release create",
+    "release",
+    "tag",
+    "release notes",
+    "assets"
+   ]
+  },
+  {
+   "slug": "gh-api",
+   "ten": "gh api",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Gọi thẳng GitHub REST/GraphQL API với token đã đăng nhập — làm được mọi thứ mà các lệnh gh khác chưa có.",
+   "moTa": "`gh api <đường-dẫn>` gửi request tới api.github.com kèm token của bạn, in JSON trả về. Các chỗ `{owner}`, `{repo}` tự thay bằng repo hiện tại. Thêm tham số bằng `-f`/`-F` (khi có tham số mặc định chuyển sang POST), đổi phương thức bằng `-X`, lọc kết quả bằng `--jq`, lấy hết các trang bằng `--paginate`. Đường dẫn `graphql` để gửi truy vấn GraphQL.",
+   "lienTuong": "Như có chìa khoá vạn năng của toà nhà: cửa nào không có nút bấm sẵn (lệnh gh) thì mở thẳng bằng chìa.",
+   "cuPhap": [
+    "gh api <đường-dẫn> [tuỳ chọn]",
+    "gh api graphql -f query='…'"
+   ],
+   "tuyChon": [
+    {
+     "co": "-X, --method <GET|POST|PATCH|PUT|DELETE>",
+     "giai": "Phương thức HTTP (mặc định GET, hoặc POST nếu có tham số)."
+    },
+    {
+     "co": "-f, --raw-field <khoá=giá-trị>",
+     "giai": "Thêm tham số dạng chuỗi."
+    },
+    {
+     "co": "-F, --field <khoá=giá-trị>",
+     "giai": "Thêm tham số có kiểu (số, true/false, `@file`)."
+    },
+    {
+     "co": "-q, --jq <biểu-thức>",
+     "giai": "Lọc JSON trả về bằng cú pháp jq."
+    },
+    {
+     "co": "--paginate",
+     "giai": "Tự gọi tiếp các trang để lấy đủ kết quả."
+    },
+    {
+     "co": "-H, --header <khoá:giá-trị>",
+     "giai": "Thêm header HTTP."
+    },
+    {
+     "co": "-i, --include",
+     "giai": "In cả dòng trạng thái và header phản hồi."
+    },
+    {
+     "co": "--input <file>",
+     "giai": "Dùng nội dung file làm body request (`-` = stdin)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tài khoản đang đăng nhập là ai",
+     "lenh": "gh api user --jq .login",
+     "giai": "Kiểm tra nhanh token thuộc về ai.",
+     "ketQua": "cuong-dev"
+    },
+    {
+     "tieuDe": "Liệt kê tên tất cả repo của mình",
+     "lenh": "gh api user/repos --paginate --jq '.[].full_name'",
+     "giai": "`--paginate` lấy hết, không chỉ 30 repo đầu.",
+     "ketQua": "cuong-dev/my-app\ncuong-dev/dotfiles\ncuong-dev/cli"
+    },
+    {
+     "tieuDe": "Xem giới hạn gọi API còn bao nhiêu",
+     "lenh": "gh api rate_limit --jq '.resources.core'",
+     "giai": "Tránh bị chặn khi chạy script nhiều.",
+     "ketQua": "{\"limit\":5000,\"remaining\":4987,\"reset\":1795990000,\"used\":13,\"resource\":\"core\"}"
+    },
+    {
+     "tieuDe": "Thêm nhãn cho issue #12 của repo hiện tại",
+     "lenh": "gh api repos/{owner}/{repo}/issues/12/labels -f \"labels[]=bug\"",
+     "giai": "Có tham số nên gh tự dùng POST."
+    },
+    {
+     "tieuDe": "Truy vấn GraphQL",
+     "lenh": "gh api graphql -f query='query { viewer { login createdAt } }'",
+     "giai": "Lấy đúng trường cần trong một lần gọi."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gh: Not Found (HTTP 404)",
+     "nguyenNhan": "Sai đường dẫn, hoặc repo riêng tư mà token không có quyền (GitHub trả 404 thay vì 403 để không lộ repo).",
+     "sua": "Đối chiếu đường dẫn với tài liệu REST API; kiểm tra quyền bằng `gh auth status`."
+    },
+    {
+     "loi": "gh: Resource not accessible by integration (HTTP 403)",
+     "nguyenNhan": "Token (thường là GITHUB_TOKEN trong Actions) thiếu quyền cho thao tác này.",
+     "sua": "Khai báo `permissions:` phù hợp trong workflow, hoặc dùng token khác có đủ quyền."
+    },
+    {
+     "loi": "To get started with GitHub CLI, please run:  gh auth login\nAlternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.",
+     "nguyenNhan": "Chưa đăng nhập gh trên máy này (hoặc trên CI chưa đặt GH_TOKEN).",
+     "sua": "Chạy `gh auth login`; trên GitHub Actions đặt `env: GH_TOKEN: ${{ github.token }}`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "gh api chạy với ĐẦY ĐỦ quyền của token: `-X DELETE` hay `-X PATCH` thay đổi thật (xoá repo, xoá release, đổi cài đặt) không hỏi lại. Thử bằng GET trước, đọc kỹ đường dẫn trước khi gửi lệnh ghi/xoá."
+    }
+   ],
+   "meo": [
+    "`gh api --cache 1h …` lưu đệm kết quả GET, đỡ tốn lượt gọi khi chạy script nhiều lần."
+   ],
+   "khacBiet": "gh chạy giống nhau trên Linux, macOS và Windows (cài bằng apt/dnf, `brew install gh`, `winget install GitHub.cli`). Trong PowerShell, đặt `{owner}/{repo}` và biểu thức jq trong nháy đơn để không bị hiểu nhầm.",
+   "lienQuan": [
+    "gh-auth-login",
+    "curl",
+    "jq",
+    "gh-pr-list"
+   ],
+   "muonLam": [
+    "gọi github api từ terminal",
+    "lấy danh sách repo bằng api",
+    "xem giới hạn github api",
+    "chạy truy vấn graphql github"
+   ],
+   "tuKhoa": [
+    "gh api",
+    "github api",
+    "rest",
+    "graphql",
+    "jq",
+    "paginate"
+   ]
+  },
+  {
+   "slug": "terraform-init",
+   "ten": "terraform init",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chuẩn bị thư mục Terraform: tải provider, module và kết nối backend lưu state — luôn chạy đầu tiên.",
+   "moTa": "`terraform init` đọc các file `.tf`, tải các provider (AWS, Cloudflare…) và module về thư mục `.terraform/`, ghi phiên bản đã chọn vào `.terraform.lock.hcl`, và khởi tạo backend (nơi lưu file state: máy cục bộ, S3, Terraform Cloud…). Chạy lại an toàn nhiều lần; cần chạy lại mỗi khi thêm provider/module hoặc đổi backend.",
+   "lienTuong": "Như dọn đồ nghề trước khi xây nhà: mua đúng loại dụng cụ ghi trong bản vẽ và chọn chỗ cất sổ sách công trình.",
+   "cuPhap": [
+    "terraform init [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-upgrade",
+     "giai": "Nâng provider/module lên bản mới nhất trong khoảng phiên bản cho phép."
+    },
+    {
+     "co": "-backend-config=<file|khoá=giá-trị>",
+     "giai": "Truyền cấu hình backend (bucket, khoá…) thay vì viết cứng trong mã."
+    },
+    {
+     "co": "-reconfigure",
+     "giai": "Cấu hình lại backend, bỏ qua cấu hình cũ đã lưu."
+    },
+    {
+     "co": "-migrate-state",
+     "giai": "Đổi backend và chuyển state từ chỗ cũ sang chỗ mới."
+    },
+    {
+     "co": "-backend=false",
+     "giai": "Không khởi tạo backend (vd chỉ để chạy `validate` trên CI)."
+    },
+    {
+     "co": "-input=false",
+     "giai": "Không hỏi gì — dùng trên CI."
+    },
+    {
+     "co": "-lockfile=readonly",
+     "giai": "Không cho sửa `.terraform.lock.hcl`; lệch là báo lỗi."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khởi tạo dự án mới clone về",
+     "lenh": "terraform init",
+     "giai": "Tải provider rồi báo thành công.",
+     "ketQua": "Initializing the backend...\n\nInitializing provider plugins...\n- Finding hashicorp/aws versions matching \"~> 5.0\"...\n- Installing hashicorp/aws v5.80.0...\n- Installed hashicorp/aws v5.80.0 (signed by HashiCorp)\n\nTerraform has been successfully initialized!"
+    },
+    {
+     "tieuDe": "Nâng provider",
+     "lenh": "terraform init -upgrade",
+     "giai": "Sau đó commit file `.terraform.lock.hcl` mới."
+    },
+    {
+     "tieuDe": "Backend S3 cấu hình theo môi trường",
+     "lenh": "terraform init -backend-config=backend-staging.hcl",
+     "giai": "Cùng mã nhưng state staging/prod tách riêng."
+    },
+    {
+     "tieuDe": "Trên CI chỉ để kiểm tra cú pháp",
+     "lenh": "terraform init -backend=false -input=false && terraform validate",
+     "giai": "Không cần quyền truy cập state.",
+     "ketQua": "Success! The configuration is valid."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Failed to query available provider packages",
+     "nguyenNhan": "Không tải được provider: mất mạng, sai tên `source`, hoặc ràng buộc phiên bản không có bản nào khớp.",
+     "sua": "Kiểm tra khối `required_providers`, kết nối mạng/proxy."
+    },
+    {
+     "loi": "Error: Backend configuration changed",
+     "nguyenNhan": "Cấu hình backend khác lần init trước.",
+     "sua": "`terraform init -reconfigure` (dùng cấu hình mới) hoặc `-migrate-state` (chuyển state sang backend mới)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Commit `.terraform.lock.hcl` vào git; KHÔNG commit thư mục `.terraform/` và file `*.tfstate`."
+   ],
+   "khacBiet": "Terraform là một file chạy duy nhất, lệnh giống nhau trên Linux, macOS, Windows. OpenTofu (`tofu`) là bản nhánh mã nguồn mở với lệnh tương tự.",
+   "lienQuan": [
+    "terraform-plan",
+    "terraform-apply",
+    "terraform-fmt",
+    "pulumi"
+   ],
+   "muonLam": [
+    "khởi tạo dự án terraform",
+    "tải provider terraform",
+    "đổi backend lưu state"
+   ],
+   "tuKhoa": [
+    "terraform init",
+    "provider",
+    "backend",
+    "lock file",
+    "IaC"
+   ]
+  },
+  {
+   "slug": "terraform-plan",
+   "ten": "terraform plan",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem trước Terraform sẽ tạo/sửa/xoá gì trên hạ tầng thật — không thay đổi gì cả. Đọc kỹ trước mỗi lần apply.",
+   "moTa": "`terraform plan` so mã `.tf` với state và hạ tầng thật, rồi in kế hoạch: `+` tạo mới, `~` sửa tại chỗ, `-` xoá, `-/+` xoá rồi tạo lại. Dòng tổng kết \"Plan: X to add, Y to change, Z to destroy\" là chỗ phải nhìn đầu tiên. Lưu kế hoạch bằng `-out=tfplan` để `apply` đúng những gì đã duyệt.",
+   "lienTuong": "Như bản dự toán trước khi sửa nhà: liệt kê bức tường nào xây thêm, cái nào đập đi, để chủ nhà duyệt trước khi thợ vào làm.",
+   "cuPhap": [
+    "terraform plan [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-out=<file>",
+     "giai": "Lưu kế hoạch ra file để `terraform apply <file>` làm đúng y như vậy."
+    },
+    {
+     "co": "-var 'tên=giá-trị'",
+     "giai": "Đặt giá trị một biến."
+    },
+    {
+     "co": "-var-file=<file>",
+     "giai": "Nạp biến từ file `.tfvars`."
+    },
+    {
+     "co": "-target=<tài-nguyên>",
+     "giai": "Chỉ lập kế hoạch cho một tài nguyên (dùng khi khẩn cấp, không nên lạm dụng)."
+    },
+    {
+     "co": "-destroy",
+     "giai": "Xem trước kế hoạch xoá toàn bộ."
+    },
+    {
+     "co": "-refresh-only",
+     "giai": "Chỉ đồng bộ state với thực tế, không đổi hạ tầng."
+    },
+    {
+     "co": "-detailed-exitcode",
+     "giai": "Mã thoát 0 = không đổi, 2 = có thay đổi, 1 = lỗi — dùng để phát hiện lệch (drift) trên CI."
+    },
+    {
+     "co": "-replace=<tài-nguyên>",
+     "giai": "Ép tạo lại một tài nguyên."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trước thay đổi",
+     "lenh": "terraform plan",
+     "giai": "Đọc dòng \"Plan:\" trước tiên.",
+     "ketQua": "Terraform will perform the following actions:\n\n  # terraform_data.web will be updated in-place\n  ~ resource \"terraform_data\" \"web\" {\n        id     = \"dee00ce6-9977-b15f-bfa0-466f64f9dca5\"\n      ~ input  = \"web-staging\" -> \"web-prod\"\n      ~ output = \"web-staging\" -> (known after apply)\n    }\n\nPlan: 0 to add, 1 to change, 0 to destroy."
+    },
+    {
+     "tieuDe": "Lưu kế hoạch để apply đúng cái đã duyệt",
+     "lenh": "terraform plan -out=tfplan",
+     "giai": "Hay dùng trên CI: một bước plan, người duyệt, bước sau apply file này."
+    },
+    {
+     "tieuDe": "Plan cho môi trường prod",
+     "lenh": "terraform plan -var-file=prod.tfvars",
+     "giai": "Biến khác nhau theo môi trường."
+    },
+    {
+     "tieuDe": "Phát hiện ai sửa tay trên console",
+     "lenh": "terraform plan -detailed-exitcode -refresh-only",
+     "giai": "Mã thoát 2 nghĩa là hạ tầng thật đã lệch so với state."
+    },
+    {
+     "tieuDe": "Khi mọi thứ đã khớp",
+     "lenh": "terraform plan",
+     "giai": "Không có gì để làm.",
+     "ketQua": "No changes. Your infrastructure matches the configuration."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Inconsistent dependency lock file",
+     "nguyenNhan": "Chưa chạy `terraform init`, hoặc vừa thêm provider/module mới.",
+     "sua": "Chạy `terraform init` (thêm `-upgrade` nếu đổi phiên bản provider)."
+    },
+    {
+     "loi": "Error: No value for required variable",
+     "nguyenNhan": "Biến bắt buộc chưa có giá trị (không có default, chưa truyền).",
+     "sua": "Truyền bằng `-var`, `-var-file`, hoặc biến môi trường `TF_VAR_<tên>`."
+    },
+    {
+     "loi": "Error: Error acquiring the state lock",
+     "nguyenNhan": "Một người/lượt CI khác đang chạy plan/apply trên cùng state, hoặc lượt trước chết giữa chừng để lại khoá.",
+     "sua": "Chờ lượt kia xong. Chỉ khi CHẮC CHẮN không ai chạy mới dùng `terraform force-unlock <LOCK_ID>`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "plan không đổi hạ tầng nhưng output có thể chứa giá trị nhạy cảm, và file `-out` chứa cả bí mật dạng thô. Không dán output plan có mật khẩu lên kênh công khai; không commit file tfplan."
+    }
+   ],
+   "meo": [
+    "Thấy `-/+` (must be replaced) ở tài nguyên chứa dữ liệu như database: DỪNG lại, tìm thuộc tính gây tạo lại trước khi apply."
+   ],
+   "khacBiet": "Terraform là một file chạy duy nhất, lệnh giống nhau trên Linux, macOS, Windows. OpenTofu (`tofu`) là bản nhánh mã nguồn mở với lệnh tương tự.",
+   "lienQuan": [
+    "terraform-apply",
+    "terraform-init",
+    "terraform-destroy",
+    "terraform-fmt"
+   ],
+   "muonLam": [
+    "xem trước thay đổi hạ tầng",
+    "kiểm tra terraform sẽ xoá gì",
+    "lưu plan để apply sau",
+    "phát hiện drift hạ tầng"
+   ],
+   "tuKhoa": [
+    "terraform plan",
+    "execution plan",
+    "drift",
+    "tfvars",
+    "IaC"
+   ]
+  },
+  {
+   "slug": "terraform-apply",
+   "ten": "terraform apply",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Thực hiện thay đổi lên hạ tầng thật (tạo/sửa/xoá máy, DNS, bucket…) theo mã Terraform — tốn tiền và có thể mất dữ liệu.",
+   "moTa": "`terraform apply` lập kế hoạch như `plan`, in ra rồi hỏi \"Do you want to perform these actions?\" — chỉ gõ đúng chữ `yes` mới thực hiện. Truyền file kế hoạch đã lưu (`terraform apply tfplan`) thì nó làm đúng y kế hoạch đó, không hỏi lại. Xong, state được cập nhật và các `output` được in ra.",
+   "lienTuong": "Như ký lệnh khởi công: bản vẽ đã duyệt, ký xong là thợ bắt đầu đập, xây, và hoá đơn bắt đầu chạy.",
+   "cuPhap": [
+    "terraform apply [tuỳ chọn] [file-kế-hoạch]"
+   ],
+   "tuyChon": [
+    {
+     "co": "<file-kế-hoạch>",
+     "giai": "Áp dụng đúng kế hoạch đã lưu bằng `plan -out` (không hỏi lại)."
+    },
+    {
+     "co": "-auto-approve",
+     "giai": "Bỏ bước hỏi `yes` — chỉ dùng trong pipeline đã có bước duyệt plan."
+    },
+    {
+     "co": "-var 'tên=giá-trị'",
+     "giai": "Đặt giá trị biến."
+    },
+    {
+     "co": "-var-file=<file>",
+     "giai": "Nạp biến từ file .tfvars."
+    },
+    {
+     "co": "-target=<tài-nguyên>",
+     "giai": "Chỉ áp dụng cho một tài nguyên."
+    },
+    {
+     "co": "-replace=<tài-nguyên>",
+     "giai": "Ép xoá rồi tạo lại một tài nguyên."
+    },
+    {
+     "co": "-parallelism=<n>",
+     "giai": "Số thao tác chạy song song (mặc định 10)."
+    },
+    {
+     "co": "-lock-timeout=<thời-gian>",
+     "giai": "Chờ khoá state tối đa bao lâu, vd `5m`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Áp dụng có xác nhận",
+     "lenh": "terraform apply",
+     "giai": "Đọc kế hoạch, gõ `yes` nếu đúng ý.",
+     "ketQua": "Do you want to perform these actions?\n  Terraform will perform the actions described above.\n  Only 'yes' will be accepted to approve.\n\n  Enter a value: yes\n\nterraform_data.web: Creating...\nterraform_data.web: Creation complete after 0s [id=dee00ce6-9977-b15f-bfa0-466f64f9dca5]\n\nApply complete! Resources: 1 added, 0 changed, 0 destroyed."
+    },
+    {
+     "tieuDe": "Áp dụng đúng kế hoạch đã duyệt",
+     "lenh": "terraform apply tfplan",
+     "giai": "Nếu hạ tầng đã đổi kể từ lúc plan, Terraform từ chối vì kế hoạch đã cũ."
+    },
+    {
+     "tieuDe": "Xem output sau khi apply",
+     "lenh": "terraform output",
+     "giai": "In các giá trị khai báo trong khối `output`.",
+     "ketQua": "ten = \"web-staging\""
+    },
+    {
+     "tieuDe": "Tạo lại một máy bị hỏng",
+     "lenh": "terraform apply -replace=aws_instance.web",
+     "giai": "Chỉ máy đó bị thay mới; đọc kỹ kế hoạch trước khi gõ yes."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Error acquiring the state lock",
+     "nguyenNhan": "Một người/lượt CI khác đang chạy plan/apply trên cùng state, hoặc lượt trước chết giữa chừng để lại khoá.",
+     "sua": "Chờ lượt kia xong. Chỉ khi CHẮC CHẮN không ai chạy mới dùng `terraform force-unlock <LOCK_ID>`."
+    },
+    {
+     "loi": "Error: Saved plan is stale",
+     "nguyenNhan": "State đã thay đổi sau khi tạo file kế hoạch.",
+     "sua": "Chạy lại `terraform plan -out=tfplan` rồi apply file mới."
+    },
+    {
+     "loi": "Apply cancelled.",
+     "nguyenNhan": "Gõ gì khác chữ `yes` (kể cả `y`).",
+     "sua": "Chạy lại và gõ đúng `yes`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "apply thay đổi hạ tầng THẬT: có thể xoá/tạo lại database, máy chủ, bản ghi DNS và phát sinh hoá đơn cloud. Luôn đọc dòng \"Plan: … to destroy\" trước khi gõ yes; không dùng `-auto-approve` khi chạy tay. Bật `prevent_destroy` cho tài nguyên chứa dữ liệu."
+    }
+   ],
+   "meo": [
+    "Trên CI: bước `plan -out=tfplan` → người duyệt → bước `apply tfplan`, để không ai apply thứ chưa đọc."
+   ],
+   "khacBiet": "Terraform là một file chạy duy nhất, lệnh giống nhau trên Linux, macOS, Windows. OpenTofu (`tofu`) là bản nhánh mã nguồn mở với lệnh tương tự.",
+   "lienQuan": [
+    "terraform-plan",
+    "terraform-destroy",
+    "terraform-init",
+    "pulumi"
+   ],
+   "muonLam": [
+    "áp dụng thay đổi terraform",
+    "tạo hạ tầng bằng terraform",
+    "tạo lại một tài nguyên terraform"
+   ],
+   "tuKhoa": [
+    "terraform apply",
+    "auto-approve",
+    "IaC",
+    "infrastructure",
+    "state"
+   ]
+  },
+  {
+   "slug": "terraform-destroy",
+   "ten": "terraform destroy",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Xoá TOÀN BỘ hạ tầng mà cấu hình Terraform này quản lý — dùng cho môi trường thử nghiệm, cực kỳ cẩn thận.",
+   "moTa": "`terraform destroy` là bí danh của `terraform apply -destroy`: lập kế hoạch xoá mọi tài nguyên có trong state, in danh sách và hỏi xác nhận (gõ đúng `yes`). Hợp để dọn môi trường demo/thử nghiệm cho khỏi tốn tiền. Tài nguyên bị xoá như database, ổ đĩa, bucket thì dữ liệu bên trong mất theo.",
+   "lienTuong": "Như thuê đội phá dỡ: họ dỡ sạch mọi thứ có tên trong hợp đồng, kể cả đồ đạc còn trong nhà.",
+   "cuPhap": [
+    "terraform destroy [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-target=<tài-nguyên>",
+     "giai": "Chỉ xoá một tài nguyên (và những thứ phụ thuộc vào nó)."
+    },
+    {
+     "co": "-var-file=<file>",
+     "giai": "Nạp biến như khi plan/apply."
+    },
+    {
+     "co": "-auto-approve",
+     "giai": "Không hỏi xác nhận — chỉ dùng trong script dọn môi trường tạm."
+    },
+    {
+     "co": "-lock-timeout=<thời-gian>",
+     "giai": "Chờ khoá state tối đa bao lâu."
+    },
+    {
+     "co": "-parallelism=<n>",
+     "giai": "Số thao tác xoá chạy song song."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trước sẽ xoá gì (không xoá thật)",
+     "lenh": "terraform plan -destroy",
+     "giai": "Luôn chạy bước này trước.",
+     "ketQua": "  # terraform_data.web will be destroyed\n  - resource \"terraform_data\" \"web\" {\n      - id     = \"dee00ce6-9977-b15f-bfa0-466f64f9dca5\" -> null\n      - input  = \"web-staging\" -> null\n      - output = \"web-staging\" -> null\n    }\n\nPlan: 0 to add, 0 to change, 1 to destroy."
+    },
+    {
+     "tieuDe": "Dọn môi trường thử nghiệm",
+     "lenh": "terraform destroy -var-file=demo.tfvars",
+     "giai": "Đọc danh sách, gõ `yes` để xác nhận.",
+     "ketQua": "Do you really want to destroy all resources?\n  Terraform will destroy all your managed infrastructure, as shown above.\n  There is no undo. Only 'yes' will be accepted to confirm.\n\n  Enter a value: yes\n\nterraform_data.web: Destroying... [id=dee00ce6-9977-b15f-bfa0-466f64f9dca5]\nterraform_data.web: Destruction complete after 0s\n\nDestroy complete! Resources: 1 destroyed."
+    },
+    {
+     "tieuDe": "Chỉ xoá một máy chủ",
+     "lenh": "terraform destroy -target=aws_instance.demo",
+     "giai": "Terraform sẽ cảnh báo vì `-target` có thể để state không trọn vẹn."
+    },
+    {
+     "tieuDe": "Kiểm tra mình đang ở đúng thư mục/state",
+     "lenh": "terraform state list",
+     "giai": "Liệt kê tài nguyên sẽ bị ảnh hưởng — chắc chắn đây là môi trường demo chứ không phải prod."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Instance cannot be destroyed",
+     "nguyenNhan": "Tài nguyên có `lifecycle { prevent_destroy = true }`.",
+     "sua": "Đây là lớp bảo vệ có chủ ý. Chỉ gỡ dòng đó nếu thật sự muốn xoá tài nguyên."
+    },
+    {
+     "loi": "Xoá bucket báo \"BucketNotEmpty\"",
+     "nguyenNhan": "Bucket còn object bên trong.",
+     "sua": "Sao lưu dữ liệu cần giữ; nếu chắc muốn xoá, đặt `force_destroy = true` có cân nhắc, hoặc dọn bucket trước."
+    },
+    {
+     "loi": "Error: Error acquiring the state lock",
+     "nguyenNhan": "Một người/lượt CI khác đang chạy plan/apply trên cùng state, hoặc lượt trước chết giữa chừng để lại khoá.",
+     "sua": "Chờ lượt kia xong. Chỉ khi CHẮC CHẮN không ai chạy mới dùng `terraform force-unlock <LOCK_ID>`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "XOÁ VĨNH VIỄN mọi tài nguyên trong state — database, ổ đĩa, bucket và dữ liệu bên trong, không có thùng rác. Kiểm tra workspace/thư mục/biến (`terraform workspace show`, `terraform state list`) để chắc không phải production; không bao giờ dùng `-auto-approve` khi chạy tay."
+    }
+   ],
+   "meo": [
+    "Đặt `prevent_destroy = true` cho database và bucket quan trọng ngay từ đầu."
+   ],
+   "khacBiet": "Terraform là một file chạy duy nhất, lệnh giống nhau trên Linux, macOS, Windows. OpenTofu (`tofu`) là bản nhánh mã nguồn mở với lệnh tương tự.",
+   "lienQuan": [
+    "terraform-plan",
+    "terraform-apply",
+    "pulumi",
+    "terraform-init"
+   ],
+   "muonLam": [
+    "xoá hạ tầng terraform",
+    "dọn môi trường thử nghiệm cloud",
+    "xem trước terraform sẽ xoá gì"
+   ],
+   "tuKhoa": [
+    "terraform destroy",
+    "tear down",
+    "prevent_destroy",
+    "cleanup",
+    "IaC"
+   ]
+  },
+  {
+   "slug": "terraform-fmt",
+   "ten": "terraform fmt",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tự định dạng file .tf theo chuẩn Terraform (thụt lề, căn dấu =); `-check` để CI báo lỗi khi chưa định dạng.",
+   "moTa": "`terraform fmt` viết lại các file `.tf`/`.tfvars` trong thư mục hiện tại theo kiểu chuẩn và in tên những file đã sửa. `-recursive` để xử lý cả thư mục con (module). `-check` không sửa gì, chỉ trả mã lỗi khi còn file chưa đúng định dạng — bước kiểm tra phổ biến trên CI, đi cùng `terraform validate`.",
+   "lienTuong": "Như máy chỉnh lề văn bản: nội dung giữ nguyên, chỉ dóng hàng cho thẳng, đọc dễ hơn.",
+   "cuPhap": [
+    "terraform fmt [tuỳ chọn] [thư-mục|file]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-recursive",
+     "giai": "Xử lý cả thư mục con."
+    },
+    {
+     "co": "-check",
+     "giai": "Chỉ kiểm tra, mã thoát khác 0 nếu có file cần định dạng."
+    },
+    {
+     "co": "-diff",
+     "giai": "In phần khác biệt sẽ sửa."
+    },
+    {
+     "co": "-write=false",
+     "giai": "Không ghi vào file."
+    },
+    {
+     "co": "-list=false",
+     "giai": "Không in danh sách file đã sửa."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Định dạng thư mục hiện tại",
+     "lenh": "terraform fmt",
+     "giai": "In tên file đã được sửa.",
+     "ketQua": "main.tf"
+    },
+    {
+     "tieuDe": "Kiểm tra trên CI kèm diff",
+     "lenh": "terraform fmt -check -diff -recursive",
+     "giai": "Thất bại (mã 3) nếu còn file chưa định dạng.",
+     "ketQua": "main.tf\n--- old/main.tf\n+++ new/main.tf\n@@ -1,3 +1,3 @@\n variable \"x\" {\n-default=\"a\"\n+  default = \"a\"\n }"
+    },
+    {
+     "tieuDe": "Định dạng mọi module",
+     "lenh": "terraform fmt -recursive",
+     "giai": "Chạy ở thư mục gốc của repo hạ tầng."
+    },
+    {
+     "tieuDe": "Kiểm tra cú pháp sau khi định dạng",
+     "lenh": "terraform validate",
+     "giai": "Cần `terraform init` trước (có thể `-backend=false`).",
+     "ketQua": "Success! The configuration is valid."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Invalid character",
+     "nguyenNhan": "File có lỗi cú pháp nên fmt không phân tích được.",
+     "sua": "Sửa đúng dòng được báo rồi chạy lại."
+    },
+    {
+     "loi": "CI báo fmt thất bại dù máy mình đã chạy fmt",
+     "nguyenNhan": "Quên `-recursive` nên file trong module con chưa được định dạng, hoặc khác phiên bản Terraform.",
+     "sua": "Chạy `terraform fmt -recursive` và dùng cùng phiên bản Terraform với CI."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Cài extension HashiCorp Terraform cho VS Code và bật format on save."
+   ],
+   "khacBiet": "Terraform là một file chạy duy nhất, lệnh giống nhau trên Linux, macOS, Windows. OpenTofu (`tofu`) là bản nhánh mã nguồn mở với lệnh tương tự.",
+   "lienQuan": [
+    "terraform-plan",
+    "terraform-init",
+    "prettier",
+    "packer"
+   ],
+   "muonLam": [
+    "định dạng file terraform",
+    "kiểm tra format terraform trên ci",
+    "kiểm tra cú pháp terraform"
+   ],
+   "tuKhoa": [
+    "terraform fmt",
+    "format",
+    "terraform validate",
+    "HCL",
+    "lint"
+   ]
+  },
+  {
+   "slug": "ansible",
+   "ten": "ansible",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy một lệnh/module nhanh (ad-hoc) trên nhiều máy chủ cùng lúc qua SSH — không cần cài agent trên máy đích.",
+   "moTa": "`ansible <nhóm-máy> -m <module> -a \"<tham-số>\"` chạy một việc lẻ trên tất cả máy trong inventory: kiểm tra kết nối (`ping`), xem dung lượng đĩa, khởi động lại dịch vụ… Ansible chỉ cần SSH và Python trên máy đích. Danh sách máy nằm trong file inventory (`-i hosts.ini`). Việc lặp lại nhiều bước thì viết thành playbook và chạy bằng `ansible-playbook`.",
+   "lienTuong": "Như lớp trưởng dùng loa phát thanh: nói một câu, cả trường cùng nghe và làm theo.",
+   "cuPhap": [
+    "ansible <mẫu-máy> -i <inventory> -m <module> -a \"<tham-số>\" [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i, --inventory <file|danh-sách>",
+     "giai": "File inventory, hoặc danh sách máy viết liền có dấu phẩy cuối (`203.0.113.10,`)."
+    },
+    {
+     "co": "-m, --module-name <module>",
+     "giai": "Module cần chạy (mặc định `command`)."
+    },
+    {
+     "co": "-a, --args \"<tham-số>\"",
+     "giai": "Tham số cho module."
+    },
+    {
+     "co": "-u, --user <user>",
+     "giai": "User SSH."
+    },
+    {
+     "co": "-b, --become",
+     "giai": "Chạy với quyền root (sudo)."
+    },
+    {
+     "co": "-K, --ask-become-pass",
+     "giai": "Hỏi mật khẩu sudo."
+    },
+    {
+     "co": "-l, --limit <mẫu>",
+     "giai": "Giới hạn thêm số máy, vd `-l web1`."
+    },
+    {
+     "co": "-C, --check",
+     "giai": "Chạy thử: dự đoán thay đổi mà không làm thật (module phải hỗ trợ)."
+    },
+    {
+     "co": "-f, --forks <số>",
+     "giai": "Số máy xử lý song song (mặc định 5)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra kết nối tới mọi máy",
+     "lenh": "ansible all -i hosts.ini -m ping",
+     "giai": "`ping` ở đây kiểm tra SSH + Python, không phải ICMP.",
+     "ketQua": "web1 | SUCCESS => {\n    \"changed\": false,\n    \"ping\": \"pong\"\n}"
+    },
+    {
+     "tieuDe": "Xem dung lượng đĩa nhóm web",
+     "lenh": "ansible web -i hosts.ini -a \"df -h /\"",
+     "giai": "Module mặc định `command` chạy lệnh đơn giản.",
+     "ketQua": "web1 | CHANGED | rc=0 >>\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   18G   21G  47% /"
+    },
+    {
+     "tieuDe": "Khởi động lại nginx trên nhóm web",
+     "lenh": "ansible web -i hosts.ini -b -m ansible.builtin.service -a \"name=nginx state=restarted\"",
+     "giai": "`-b` để có quyền root."
+    },
+    {
+     "tieuDe": "Thử trên đúng một máy trước",
+     "lenh": "ansible web -i hosts.ini -l web1 -b -m ansible.builtin.apt -a \"name=htop state=present\" --check",
+     "giai": "`--check` báo sẽ cài hay không mà chưa cài thật."
+    },
+    {
+     "tieuDe": "Dùng nhanh không cần file inventory",
+     "lenh": "ansible all -i 203.0.113.10, -u deploy -m ping",
+     "giai": "Dấu phẩy cuối để Ansible hiểu đây là danh sách máy."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "web1 | UNREACHABLE! => {\n    \"changed\": false,\n    \"msg\": \"Failed to connect to the host via ssh: ssh: connect to host 203.0.113.10 port 22: Connection timed out\",",
+     "nguyenNhan": "Không SSH được: sai IP/cổng, tường lửa chặn, hoặc sai user/khoá.",
+     "sua": "Thử `ssh deploy@203.0.113.10` bằng tay trước; khai báo `ansible_user`, `ansible_port` trong inventory."
+    },
+    {
+     "loi": "[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'",
+     "nguyenNhan": "Không tìm thấy inventory (thiếu `-i` hoặc sai đường dẫn).",
+     "sua": "Chỉ rõ `-i hosts.ini`, kiểm tra bằng `ansible-inventory -i hosts.ini --graph`."
+    },
+    {
+     "loi": "\"msg\": \"Missing sudo password\"",
+     "nguyenNhan": "Dùng `-b` nhưng user cần mật khẩu sudo.",
+     "sua": "Thêm `-K` để nhập mật khẩu, hoặc cấu hình sudo không mật khẩu cho user deploy."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Một lệnh ad-hoc chạy trên MỌI máy khớp mẫu cùng lúc — gõ nhầm `all` thay vì `staging` là ảnh hưởng cả production. Thử với `-l <một-máy>` và `--check` trước; cẩn thận với module `shell`/`command` có lệnh xoá."
+    }
+   ],
+   "meo": [
+    "Đặt `inventory = hosts.ini` trong file `ansible.cfg` của dự án để khỏi gõ `-i` mỗi lần."
+   ],
+   "khacBiet": "Máy điều khiển (nơi gõ lệnh) phải là Linux/macOS (Windows dùng qua WSL). Máy đích có thể là Linux qua SSH, hoặc Windows qua WinRM/SSH với module `ansible.windows.*`.",
+   "lienQuan": [
+    "ansible-playbook",
+    "ssh",
+    "ssh-copy-id",
+    "terraform-apply"
+   ],
+   "muonLam": [
+    "chạy lệnh trên nhiều máy chủ",
+    "kiểm tra kết nối ssh hàng loạt",
+    "khởi động lại dịch vụ trên nhiều server"
+   ],
+   "tuKhoa": [
+    "ansible",
+    "ad-hoc",
+    "inventory",
+    "ssh",
+    "configuration management"
+   ]
+  },
+  {
+   "slug": "ansible-playbook",
+   "ten": "ansible-playbook",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy playbook YAML để cấu hình máy chủ theo từng bước lặp lại được: cài gói, chép file, bật dịch vụ, deploy.",
+   "moTa": "Playbook là file YAML mô tả \"máy nào, làm những gì\" theo thứ tự. `ansible-playbook site.yml -i hosts.ini` chạy lần lượt từng task trên các máy, in `ok` (đã đúng sẵn), `changed` (vừa đổi) hay `failed`. Phần lớn module có tính idempotent: chạy lại nhiều lần kết quả vẫn vậy, nên dùng playbook để dựng lại máy y hệt. Cuối cùng là bảng PLAY RECAP tổng kết theo máy.",
+   "lienTuong": "Như công thức nấu ăn chi tiết: ai làm theo cũng ra cùng một món, nấu lại lần hai không bị mặn gấp đôi.",
+   "cuPhap": [
+    "ansible-playbook [tuỳ chọn] <playbook.yml>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i, --inventory <file>",
+     "giai": "File inventory."
+    },
+    {
+     "co": "-l, --limit <mẫu>",
+     "giai": "Chỉ chạy trên một số máy."
+    },
+    {
+     "co": "-C, --check",
+     "giai": "Chạy thử, không thay đổi thật."
+    },
+    {
+     "co": "-D, --diff",
+     "giai": "Hiện phần khác biệt của file/template bị sửa (hay dùng cùng `--check`)."
+    },
+    {
+     "co": "-t, --tags <tag>",
+     "giai": "Chỉ chạy task có tag này."
+    },
+    {
+     "co": "--skip-tags <tag>",
+     "giai": "Bỏ qua task có tag này."
+    },
+    {
+     "co": "-e, --extra-vars <khoá=giá-trị>",
+     "giai": "Truyền biến, vd `-e version=1.4.2`."
+    },
+    {
+     "co": "--syntax-check",
+     "giai": "Chỉ kiểm tra cú pháp playbook."
+    },
+    {
+     "co": "--list-hosts",
+     "giai": "Liệt kê máy sẽ bị tác động, không chạy gì."
+    },
+    {
+     "co": "-K, --ask-become-pass",
+     "giai": "Hỏi mật khẩu sudo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy playbook",
+     "lenh": "ansible-playbook -i hosts.ini site.yml",
+     "giai": "Xem bảng PLAY RECAP cuối cùng.",
+     "ketQua": "PLAY [Chuan bi may chu web] ****************************************************\n\nTASK [Tao thu muc ung dung] ****************************************************\nchanged: [web1]\n\nTASK [In loi chao] *************************************************************\nok: [web1] => {\n    \"msg\": \"Xin chao tu Ansible\"\n}\n\nPLAY RECAP *********************************************************************\nweb1                       : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0"
+    },
+    {
+     "tieuDe": "Chạy thử và xem sẽ đổi gì",
+     "lenh": "ansible-playbook -i hosts.ini site.yml --check --diff",
+     "giai": "Thói quen tốt trước khi chạy lên production."
+    },
+    {
+     "tieuDe": "Kiểm tra cú pháp",
+     "lenh": "ansible-playbook site.yml --syntax-check",
+     "giai": "Đúng thì chỉ in tên playbook.",
+     "ketQua": "playbook: site.yml"
+    },
+    {
+     "tieuDe": "Deploy một phiên bản lên một máy",
+     "lenh": "ansible-playbook -i hosts.ini deploy.yml -l web1 -e version=1.4.2",
+     "giai": "Biến `version` dùng trong playbook bằng `{{ version }}`."
+    },
+    {
+     "tieuDe": "Chỉ chạy phần cấu hình nginx",
+     "lenh": "ansible-playbook -i hosts.ini site.yml -t nginx",
+     "giai": "Task cần gắn `tags: [nginx]`."
+    },
+    {
+     "tieuDe": "Xem trước máy nào bị ảnh hưởng",
+     "lenh": "ansible-playbook -i hosts.ini site.yml --list-hosts",
+     "giai": "Không chạy gì, chỉ liệt kê."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR! We were unable to read either as JSON nor YAML",
+     "nguyenNhan": "Sai thụt lề YAML (trộn tab và dấu cách, lệch cột).",
+     "sua": "Chỉ dùng dấu cách; kiểm tra bằng `--syntax-check` hoặc `yamllint`."
+    },
+    {
+     "loi": "fatal: [web1]: FAILED! => {\"changed\": false, \"msg\": \"Missing sudo password\"}",
+     "nguyenNhan": "Task cần quyền root nhưng chưa có mật khẩu sudo.",
+     "sua": "Thêm `-K`, hoặc cấu hình sudo không mật khẩu cho user deploy."
+    },
+    {
+     "loi": "ERROR! couldn't resolve module/action 'community.docker.docker_container'",
+     "nguyenNhan": "Thiếu collection chứa module đó.",
+     "sua": "`ansible-galaxy collection install community.docker`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Playbook thay đổi cấu hình thật trên nhiều máy cùng lúc (ghi đè file, restart dịch vụ). Chạy `--check --diff` và `-l` một máy trước; đừng để mật khẩu trong playbook dạng chữ thường — dùng `ansible-vault`."
+    }
+   ],
+   "meo": [
+    "Mã hoá file biến chứa bí mật: `ansible-vault encrypt group_vars/prod/secrets.yml`, chạy playbook kèm `-J` (`--ask-vault-pass`)."
+   ],
+   "khacBiet": "Máy điều khiển là Linux/macOS (Windows qua WSL). So với Terraform: Ansible cấu hình bên TRONG máy (gói, file, dịch vụ), Terraform tạo ra chính các máy/hạ tầng.",
+   "lienQuan": [
+    "ansible",
+    "terraform-apply",
+    "ssh",
+    "packer"
+   ],
+   "muonLam": [
+    "tự động cấu hình máy chủ",
+    "chạy playbook ansible",
+    "deploy ứng dụng bằng ansible",
+    "chạy thử playbook không thay đổi"
+   ],
+   "tuKhoa": [
+    "ansible-playbook",
+    "playbook",
+    "yaml",
+    "idempotent",
+    "check mode",
+    "vault"
+   ]
+  },
+  {
+   "slug": "nginx-t",
+   "ten": "nginx -t",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Kiểm tra cấu hình nginx có hợp lệ không trước khi reload — chặn được lỗi làm sập web.",
+   "moTa": "`sudo nginx -t` đọc toàn bộ cấu hình (nginx.conf và mọi file `include`), báo đúng file và số dòng lỗi nếu có, mà không đụng tới nginx đang chạy. Luôn chạy nó sau khi sửa cấu hình và trước khi `reload`. `nginx -T` làm như vậy và in ra toàn bộ cấu hình đã gộp — tiện để tìm một chỉ thị nằm ở file nào.",
+   "lienTuong": "Như soát chính tả bản hợp đồng trước khi đem đi ký: sai chữ nào sửa chữ đó, chưa ai bị ảnh hưởng.",
+   "cuPhap": [
+    "sudo nginx -t [-c <file>]",
+    "sudo nginx -T"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t",
+     "giai": "Kiểm tra cấu hình rồi thoát."
+    },
+    {
+     "co": "-T",
+     "giai": "Kiểm tra và in toàn bộ cấu hình đã gộp mọi file include."
+    },
+    {
+     "co": "-q",
+     "giai": "Chỉ in thông báo lỗi khi kiểm tra."
+    },
+    {
+     "co": "-c <file>",
+     "giai": "Kiểm tra một file cấu hình khác thay vì /etc/nginx/nginx.conf."
+    },
+    {
+     "co": "-v / -V",
+     "giai": "In phiên bản (`-V` kèm các tuỳ chọn biên dịch và module)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra sau khi sửa cấu hình",
+     "lenh": "sudo nginx -t",
+     "giai": "Hai dòng \"ok\" và \"successful\" là an toàn để reload.",
+     "ketQua": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+    },
+    {
+     "tieuDe": "Khi có lỗi",
+     "lenh": "sudo nginx -t",
+     "giai": "Báo rõ file và số dòng.",
+     "ketQua": "nginx: [emerg] directive \"server_name\" is not terminated by \";\" in /etc/nginx/sites-enabled/example.com:6\nnginx: configuration file /etc/nginx/nginx.conf test failed"
+    },
+    {
+     "tieuDe": "Kiểm tra xong mới reload",
+     "lenh": "sudo nginx -t && sudo systemctl reload nginx",
+     "giai": "`&&` đảm bảo lỗi thì không reload."
+    },
+    {
+     "tieuDe": "Tìm một chỉ thị nằm ở file nào",
+     "lenh": "sudo nginx -T | grep -n \"client_max_body_size\"",
+     "giai": "Output của `-T` có các dòng `# configuration file …:` đánh dấu từng file."
+    },
+    {
+     "tieuDe": "Xem phiên bản và module",
+     "lenh": "nginx -V",
+     "giai": "Kiểm tra có module cần dùng (vd http_v2, ssl) chưa."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "nginx: [emerg] directive \"server_name\" is not terminated by \";\" in /etc/nginx/sites-enabled/example.com:6",
+     "nguyenNhan": "Quên dấu `;` ở cuối dòng trước đó.",
+     "sua": "Mở đúng file, đúng số dòng được báo, thêm `;`."
+    },
+    {
+     "loi": "nginx: [emerg] unexpected end of file, expecting \"}\" in /etc/nginx/sites-enabled/example.com:7",
+     "nguyenNhan": "Thiếu dấu `}` đóng khối `server`/`location`.",
+     "sua": "Đếm lại các cặp ngoặc nhọn trong file."
+    },
+    {
+     "loi": "nginx: [alert] could not open error log file: open() \"/var/log/nginx/error.log\" failed (13: Permission denied)",
+     "nguyenNhan": "Chạy `nginx -t` không có sudo.",
+     "sua": "Chạy `sudo nginx -t`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trên Ubuntu: site đặt ở `sites-available/`, bật bằng symlink sang `sites-enabled/` (`sudo ln -s ../sites-available/example.com /etc/nginx/sites-enabled/`)."
+   ],
+   "khacBiet": "Có trên Linux và macOS (Homebrew, cấu hình ở `/opt/homebrew/etc/nginx/`). Trong container: `docker exec <tên> nginx -t`.",
+   "lienQuan": [
+    "nginx-reload",
+    "systemctl-start-stop",
+    "certbot",
+    "caddy",
+    "journalctl-u-f"
+   ],
+   "muonLam": [
+    "kiểm tra cấu hình nginx",
+    "tìm lỗi cú pháp nginx",
+    "xem toàn bộ cấu hình nginx"
+   ],
+   "tuKhoa": [
+    "nginx -t",
+    "nginx config test",
+    "syntax check",
+    "nginx -T"
+   ]
+  },
+  {
+   "slug": "nginx-reload",
+   "ten": "nginx -s reload",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Nạp lại cấu hình nginx mà không ngắt kết nối đang có — áp dụng thay đổi không làm web gián đoạn.",
+   "moTa": "`sudo nginx -s reload` gửi tín hiệu cho tiến trình master của nginx: nó kiểm tra cấu hình mới, mở các worker mới với cấu hình đó và cho worker cũ phục vụ nốt các yêu cầu đang dở rồi mới thoát. Nếu cấu hình mới lỗi, master giữ nguyên cấu hình cũ. Trên máy dùng systemd, `sudo systemctl reload nginx` làm cùng việc và nên ưu tiên dùng.",
+   "lienTuong": "Như thay ca nhân viên quầy: người mới vào ca, người cũ phục vụ nốt khách đang đứng trước quầy rồi mới về.",
+   "cuPhap": [
+    "sudo nginx -s <reload|reopen|quit|stop>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-s reload",
+     "giai": "Nạp lại cấu hình, không ngắt kết nối."
+    },
+    {
+     "co": "-s reopen",
+     "giai": "Mở lại file log (dùng sau khi xoay vòng log)."
+    },
+    {
+     "co": "-s quit",
+     "giai": "Dừng êm: phục vụ xong yêu cầu đang dở rồi mới tắt."
+    },
+    {
+     "co": "-s stop",
+     "giai": "Dừng ngay lập tức."
+    },
+    {
+     "co": "-c <file>",
+     "giai": "Chỉ định file cấu hình (phải khớp với file nginx đang dùng)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cách an toàn: kiểm tra rồi reload",
+     "lenh": "sudo nginx -t && sudo nginx -s reload",
+     "giai": "Thành công thì không in gì ở bước reload.",
+     "ketQua": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+    },
+    {
+     "tieuDe": "Cách nên dùng trên systemd",
+     "lenh": "sudo systemctl reload nginx",
+     "giai": "systemd biết trạng thái dịch vụ và ghi log reload."
+    },
+    {
+     "tieuDe": "Reload nginx trong container",
+     "lenh": "docker exec web nginx -s reload",
+     "giai": "Thay `web` bằng tên container."
+    },
+    {
+     "tieuDe": "Kiểm tra reload có lỗi không",
+     "lenh": "sudo tail -n 5 /var/log/nginx/error.log",
+     "giai": "Reload lỗi sẽ để lại dòng `[emerg]` ở đây, nginx vẫn chạy cấu hình cũ."
+    },
+    {
+     "tieuDe": "Gọi reload khi nginx không chạy",
+     "lenh": "sudo nginx -s reload",
+     "giai": "Không có tiến trình master để nhận tín hiệu.",
+     "ketQua": "nginx: [error] invalid PID number \"\" in \"/run/nginx.pid\""
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "nginx: [error] open() \"/run/nginx.pid\" failed (2: No such file or directory)",
+     "nguyenNhan": "nginx chưa chạy nên không có file PID.",
+     "sua": "Khởi động trước: `sudo systemctl start nginx`."
+    },
+    {
+     "loi": "Đã reload mà web vẫn như cũ",
+     "nguyenNhan": "Cấu hình mới bị lỗi nên nginx giữ cấu hình cũ, hoặc sửa nhầm file không được include.",
+     "sua": "Chạy `sudo nginx -t` và `sudo nginx -T | grep <chỉ-thị>` để chắc file đó đang được dùng."
+    },
+    {
+     "loi": "nginx: [emerg] directive \"server_name\" is not terminated by \";\" in /etc/nginx/sites-enabled/example.com:6",
+     "nguyenNhan": "Quên dấu `;` ở cuối dòng trước đó.",
+     "sua": "Mở đúng file, đúng số dòng được báo, thêm `;`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đổi nội dung file được bind-mount vào container bằng cách ghi đè tại chỗ, không `mv` file mới — container có thể vẫn đọc file cũ."
+   ],
+   "khacBiet": "Linux và macOS (Homebrew: `brew services restart nginx` hoặc `nginx -s reload`). Trên Windows bản nginx/Windows cũng có `nginx -s reload` nhưng ít dùng cho production.",
+   "lienQuan": [
+    "nginx-t",
+    "systemctl-start-stop",
+    "certbot",
+    "logrotate"
+   ],
+   "muonLam": [
+    "áp dụng cấu hình nginx không ngắt kết nối",
+    "reload nginx",
+    "nạp lại nginx trong docker"
+   ],
+   "tuKhoa": [
+    "nginx -s reload",
+    "graceful reload",
+    "nginx signal",
+    "reopen logs"
+   ]
+  },
+  {
+   "slug": "certbot",
+   "ten": "certbot",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Lấy chứng chỉ HTTPS miễn phí của Let's Encrypt, tự cấu hình nginx và tự gia hạn trước khi hết hạn.",
+   "moTa": "Certbot là công cụ chính thức để lấy chứng chỉ từ Let's Encrypt. Với plugin nginx, `sudo certbot --nginx -d example.com` chứng minh bạn sở hữu tên miền (qua HTTP, cổng 80), lấy chứng chỉ, sửa cấu hình nginx để bật HTTPS. Chứng chỉ có hạn ngắn (khoảng 90 ngày) và certbot cài sẵn tác vụ tự gia hạn; kiểm tra bằng `certbot renew --dry-run`.",
+   "lienTuong": "Như làm căn cước công dân cho trang web: cơ quan kiểm tra bạn đúng là chủ nhà rồi cấp thẻ, hết hạn thì tự đi gia hạn.",
+   "cuPhap": [
+    "sudo certbot --nginx -d <tên-miền> [-d <tên-miền-2>]",
+    "sudo certbot certonly --webroot -w <thư-mục> -d <tên-miền>",
+    "sudo certbot renew"
+   ],
+   "tuyChon": [
+    {
+     "co": "--nginx",
+     "giai": "Lấy và cài chứng chỉ vào nginx (cần plugin python3-certbot-nginx)."
+    },
+    {
+     "co": "-d, --domains <tên-miền>",
+     "giai": "Tên miền cần chứng chỉ; lặp lại cho nhiều tên."
+    },
+    {
+     "co": "certonly",
+     "giai": "Chỉ lấy chứng chỉ, không sửa cấu hình web server."
+    },
+    {
+     "co": "--webroot -w <thư-mục>",
+     "giai": "Chứng minh qua file đặt vào thư mục gốc của web đang chạy."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chạy thử với máy chủ staging, không lưu chứng chỉ."
+    },
+    {
+     "co": "-m, --email <email>",
+     "giai": "Email nhận thông báo quan trọng."
+    },
+    {
+     "co": "--agree-tos",
+     "giai": "Đồng ý điều khoản (dùng khi chạy không tương tác)."
+    },
+    {
+     "co": "-n, --non-interactive",
+     "giai": "Không hỏi gì — dùng trong script."
+    },
+    {
+     "co": "--cert-name <tên>",
+     "giai": "Chọn chứng chỉ theo tên khi quản lý/xoá/gia hạn."
+    },
+    {
+     "co": "--deploy-hook <lệnh>",
+     "giai": "Lệnh chạy sau mỗi lần gia hạn thành công, vd reload dịch vụ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bật HTTPS cho nginx",
+     "lenh": "sudo certbot --nginx -d example.com -d www.example.com",
+     "giai": "DNS của hai tên phải trỏ về máy này và cổng 80 mở.",
+     "ketQua": "Successfully received certificate.\nCertificate is saved at: /etc/letsencrypt/live/example.com/fullchain.pem\nKey is saved at:         /etc/letsencrypt/live/example.com/privkey.pem\nThis certificate expires on 2027-02-28.\nThese files will be updated when the certificate renews.\nCertbot has set up a scheduled task to automatically renew this certificate in the background.\n\nDeploying certificate\nSuccessfully deployed certificate for example.com to /etc/nginx/sites-enabled/example.com\nCongratulations! You have successfully enabled HTTPS on https://example.com"
+    },
+    {
+     "tieuDe": "Thử gia hạn",
+     "lenh": "sudo certbot renew --dry-run",
+     "giai": "Nên chạy sau khi cài, để chắc việc tự gia hạn hoạt động.",
+     "ketQua": "Congratulations, all simulated renewals succeeded: \n  /etc/letsencrypt/live/example.com/fullchain.pem (success)"
+    },
+    {
+     "tieuDe": "Xem chứng chỉ đang có và hạn dùng",
+     "lenh": "sudo certbot certificates",
+     "giai": "Thấy tên miền, ngày hết hạn và đường dẫn file.",
+     "ketQua": "Found the following certs:\n  Certificate Name: example.com\n    Serial Number: 4b1c9e0a7d3f2e8b6c5a4d3e2f1a0b9c8d7\n    Key Type: ECDSA\n    Domains: example.com www.example.com\n    Expiry Date: 2027-02-28 02:11:45+00:00 (VALID: 89 days)\n    Certificate Path: /etc/letsencrypt/live/example.com/fullchain.pem\n    Private Key Path: /etc/letsencrypt/live/example.com/privkey.pem"
+    },
+    {
+     "tieuDe": "Chỉ lấy chứng chỉ, không sửa nginx",
+     "lenh": "sudo certbot certonly --webroot -w /var/www/html -d api.example.com",
+     "giai": "Tự viết cấu hình ssl trong nginx sau đó."
+    },
+    {
+     "tieuDe": "Gia hạn xong tự reload nginx",
+     "lenh": "sudo certbot renew --deploy-hook \"systemctl reload nginx\"",
+     "giai": "Hook chỉ chạy khi thực sự có chứng chỉ được gia hạn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Certbot failed to authenticate some domains (authenticator: nginx). The Certificate Authority reported these problems:",
+     "nguyenNhan": "Let's Encrypt không vào được http://<tên-miền>/.well-known/acme-challenge/ — DNS chưa trỏ đúng IP, hoặc tường lửa/nhà cung cấp chặn cổng 80.",
+     "sua": "Kiểm tra `dig +short example.com` ra đúng IP máy; mở cổng 80 (`sudo ufw allow 80/tcp`) và trong security group của cloud."
+    },
+    {
+     "loi": "The requested nginx plugin does not appear to be installed",
+     "nguyenNhan": "Chưa cài plugin nginx.",
+     "sua": "Ubuntu: `sudo apt install python3-certbot-nginx` (hoặc cài certbot bằng snap, có sẵn plugin)."
+    },
+    {
+     "loi": "too many certificates (5) already issued for this exact set of identifiers in the last 168h0m0s",
+     "nguyenNhan": "Chạm giới hạn cấp chứng chỉ của Let's Encrypt do thử đi thử lại.",
+     "sua": "Chờ hết thời gian giới hạn; lần sau thử bằng `--dry-run` hoặc `--test-cert` trước."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Thử nghiệm bằng `--dry-run`/`--test-cert` để không chạm giới hạn cấp chứng chỉ của Let's Encrypt (bị khoá theo tuần). Giữ kín file `privkey.pem`; `certbot delete` xoá chứng chỉ khỏi máy, nginx còn trỏ tới sẽ không khởi động lại được."
+    }
+   ],
+   "meo": [
+    "Chứng chỉ được gia hạn bởi `certbot.timer` (systemd) hoặc cron; xem bằng `systemctl list-timers | grep certbot`."
+   ],
+   "khacBiet": "Linux (khuyên cài qua snap hoặc apt) và macOS (Homebrew). Certbot không còn hỗ trợ Windows; trên Windows dùng win-acme. Caddy tự lấy chứng chỉ, không cần certbot.",
+   "lienQuan": [
+    "nginx-t",
+    "nginx-reload",
+    "caddy",
+    "openssl-s-client",
+    "ufw"
+   ],
+   "muonLam": [
+    "cài https miễn phí cho website",
+    "lấy chứng chỉ ssl let's encrypt",
+    "gia hạn chứng chỉ ssl",
+    "xem ngày hết hạn chứng chỉ"
+   ],
+   "tuKhoa": [
+    "certbot",
+    "letsencrypt",
+    "https",
+    "ssl",
+    "tls",
+    "acme"
+   ]
+  },
+  {
+   "slug": "pm2",
+   "ten": "pm2",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Giữ ứng dụng Node.js chạy nền trên máy chủ: tự khởi động lại khi chết, chạy nhiều tiến trình, gom log, bật cùng máy.",
+   "moTa": "PM2 là trình quản lý tiến trình cho Node.js (cài bằng `npm install -g pm2`). `pm2 start server.js --name api` chạy ứng dụng ở nền và tự khởi động lại khi nó crash. `-i max` chạy nhiều bản theo số nhân CPU (cluster mode). `pm2 logs` xem log, `pm2 reload` khởi động lại lần lượt để không gián đoạn. `pm2 startup` + `pm2 save` để danh sách ứng dụng tự chạy lại khi máy khởi động.",
+   "lienTuong": "Như người quản lý ca trực: nhân viên nào ngất là gọi người khác vào thay ngay, sáng ra mở cửa là xếp đủ người vào vị trí.",
+   "cuPhap": [
+    "pm2 start <file|ecosystem.config.js> [tuỳ chọn]",
+    "pm2 <list|logs|restart|reload|stop|delete> [tên|id|all]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --name <tên>",
+     "giai": "Đặt tên tiến trình để gọi lại cho dễ."
+    },
+    {
+     "co": "-i, --instances <số|max>",
+     "giai": "Chạy nhiều bản (cluster mode), `max` = số nhân CPU."
+    },
+    {
+     "co": "--watch",
+     "giai": "Tự khởi động lại khi file đổi (chỉ nên dùng lúc phát triển)."
+    },
+    {
+     "co": "--max-memory-restart <dung-lượng>",
+     "giai": "Khởi động lại khi tiến trình vượt mức RAM, vd `500M`."
+    },
+    {
+     "co": "--env <tên>",
+     "giai": "Chọn bộ biến môi trường `env_<tên>` trong file ecosystem."
+    },
+    {
+     "co": "--time",
+     "giai": "Thêm dấu thời gian vào log."
+    },
+    {
+     "co": "-c, --cron <biểu-thức>",
+     "giai": "Khởi động lại theo lịch cron."
+    },
+    {
+     "co": "--no-daemon",
+     "giai": "Chạy PM2 ở tiền cảnh (dùng trong container)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy ứng dụng ở nền",
+     "lenh": "pm2 start server.js --name api",
+     "giai": "Bảng trạng thái hiện ngay sau khi chạy.",
+     "ketQua": "[PM2] Starting /srv/myapp/server.js in fork_mode (1 instance)\n[PM2] Done.\n┌────┬────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐\n│ id │ name   │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │\n├────┼────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤\n│ 0  │ api    │ default     │ 1.0.0   │ fork    │ 78027    │ 0s     │ 0    │ online    │ 0%       │ 32.0mb   │ deploy   │ disabled │\n└────┴────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘"
+    },
+    {
+     "tieuDe": "Chạy theo số nhân CPU",
+     "lenh": "pm2 start server.js --name api -i max",
+     "giai": "Cổng được chia đều cho các bản (cluster mode)."
+    },
+    {
+     "tieuDe": "Xem log",
+     "lenh": "pm2 logs api --lines 50",
+     "giai": "Ctrl+C để thoát; file log nằm trong `~/.pm2/logs/`."
+    },
+    {
+     "tieuDe": "Deploy bản mới không gián đoạn",
+     "lenh": "pm2 reload api",
+     "giai": "Khởi động lại từng bản một (hiệu quả nhất ở cluster mode)."
+    },
+    {
+     "tieuDe": "Tự chạy lại khi máy khởi động",
+     "lenh": "pm2 startup",
+     "giai": "PM2 in ra một lệnh sudo để bạn chép và chạy; sau đó `pm2 save`.",
+     "ketQua": "[PM2] Init System found: systemd\n[PM2] To setup the Startup Script, copy/paste the following command:\nsudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u deploy --hp /home/deploy"
+    },
+    {
+     "tieuDe": "Lưu danh sách hiện tại",
+     "lenh": "pm2 save",
+     "giai": "Danh sách được hồi phục lúc khởi động.",
+     "ketQua": "[PM2] Saving current process list...\n[PM2] Successfully saved in /home/deploy/.pm2/dump.pm2"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cột ↺ (số lần restart) tăng liên tục, status nhảy errored",
+     "nguyenNhan": "Ứng dụng crash ngay khi chạy (thiếu biến môi trường, cổng bị chiếm…), PM2 cứ khởi động lại.",
+     "sua": "Xem lỗi: `pm2 logs api --err --lines 50`."
+    },
+    {
+     "loi": "Máy khởi động lại xong ứng dụng không chạy",
+     "nguyenNhan": "Chưa chạy lệnh do `pm2 startup` in ra, hoặc quên `pm2 save`.",
+     "sua": "Chạy `pm2 startup`, chép lệnh sudo nó in ra, chạy, rồi `pm2 save`."
+    },
+    {
+     "loi": "[PM2][ERROR] Process or Namespace apix not found",
+     "nguyenNhan": "Sai tên hoặc id tiến trình.",
+     "sua": "Xem tên đúng bằng `pm2 ls`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`pm2 delete all` / `pm2 stop all` dừng MỌI ứng dụng trên máy, không hỏi lại. Gọi theo tên; và sau khi xoá nhớ `pm2 save` để danh sách khởi động không mang ứng dụng cũ quay lại."
+    }
+   ],
+   "meo": [
+    "Dùng file `ecosystem.config.js` (`pm2 init simple`) để ghi cấu hình (tên, số bản, biến môi trường) vào git thay vì nhớ cờ."
+   ],
+   "khacBiet": "Chạy được trên Linux, macOS, Windows (cần Node.js). Trên Windows `pm2 startup` không hỗ trợ — dùng gói phụ như pm2-installer hoặc dịch vụ Windows. Trên Linux có thể thay PM2 bằng một unit systemd.",
+   "lienQuan": [
+    "node",
+    "systemctl-enable",
+    "journalctl-u-f",
+    "npm-install",
+    "nginx-reload"
+   ],
+   "muonLam": [
+    "chạy node.js nền trên vps",
+    "tự khởi động lại app node khi crash",
+    "xem log app chạy bằng pm2",
+    "cho app node chạy khi khởi động máy"
+   ],
+   "tuKhoa": [
+    "pm2",
+    "process manager",
+    "node",
+    "cluster",
+    "ecosystem",
+    "daemon"
+   ]
+  },
+  {
+   "slug": "make",
+   "ten": "make",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy các \"target\" khai báo trong Makefile (build, test, deploy…), chỉ làm lại phần đã thay đổi.",
+   "moTa": "`make <target>` đọc file `Makefile` ở thư mục hiện tại, chạy các lệnh của target đó sau khi đã làm các target nó phụ thuộc. Với target là file, make so thời gian sửa: file đích mới hơn file nguồn thì bỏ qua (\"is up to date\"). Nhiều dự án dùng Makefile như bảng lệnh tắt chung cho cả nhóm (`make test`, `make deploy`). Dòng lệnh trong Makefile BẮT BUỘC bắt đầu bằng phím Tab.",
+   "lienTuong": "Như danh sách việc nấu cỗ có thứ tự: muốn bày mâm (deploy) thì phải nấu xong (build) và nếm thử (test) trước; món nào đã nấu rồi thì khỏi nấu lại.",
+   "cuPhap": [
+    "make [tuỳ chọn] [target...] [BIẾN=giá-trị]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --dry-run",
+     "giai": "In các lệnh sẽ chạy mà không chạy thật."
+    },
+    {
+     "co": "-j [N], --jobs[=N]",
+     "giai": "Chạy song song N việc, vd `-j4` hoặc `-j$(nproc)`."
+    },
+    {
+     "co": "-C <thư-mục>, --directory=<thư-mục>",
+     "giai": "Chạy make như đang đứng ở thư mục khác."
+    },
+    {
+     "co": "-f <file>, --file=<file>",
+     "giai": "Dùng file khác tên Makefile."
+    },
+    {
+     "co": "-B, --always-make",
+     "giai": "Làm lại mọi target, bỏ qua việc so thời gian."
+    },
+    {
+     "co": "-k, --keep-going",
+     "giai": "Gặp lỗi vẫn làm tiếp các target không liên quan."
+    },
+    {
+     "co": "-s, --silent",
+     "giai": "Không in lại dòng lệnh trước khi chạy."
+    },
+    {
+     "co": "-q, --question",
+     "giai": "Không chạy gì; mã thoát cho biết target đã cập nhật chưa."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy target mặc định",
+     "lenh": "make",
+     "giai": "Target đầu tiên trong Makefile được chạy."
+    },
+    {
+     "tieuDe": "Xem trước deploy sẽ làm gì",
+     "lenh": "make -n deploy VERSION=1.4.2",
+     "giai": "In lệnh của deploy và các target phụ thuộc (build, test).",
+     "ketQua": "npm run build\nnpm test\necho \"Deploy ban 1.4.2\""
+    },
+    {
+     "tieuDe": "Target file đã mới nhất",
+     "lenh": "make out.txt",
+     "giai": "Không có gì thay đổi từ lần trước nên make bỏ qua.",
+     "ketQua": "make: 'out.txt' is up to date."
+    },
+    {
+     "tieuDe": "Build nhanh bằng nhiều nhân",
+     "lenh": "make -j$(nproc)",
+     "giai": "Hay dùng khi biên dịch mã C/C++ (trên macOS dùng `sysctl -n hw.ncpu` thay `nproc`)."
+    },
+    {
+     "tieuDe": "Chạy Makefile ở thư mục con",
+     "lenh": "make -C frontend build",
+     "giai": "make in dòng Entering/Leaving directory."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Makefile:2: *** missing separator.  Stop.",
+     "nguyenNhan": "Dòng lệnh thụt lề bằng dấu cách thay vì Tab (GNU make bản mới còn gợi ý \"did you mean TAB instead of 8 spaces?\").",
+     "sua": "Thay dấu cách đầu dòng bằng một ký tự Tab; đặt editor không tự đổi Tab thành dấu cách cho Makefile."
+    },
+    {
+     "loi": "make: *** No rule to make target 'buid'.  Stop.",
+     "nguyenNhan": "Gõ sai tên target, hoặc không có Makefile ở thư mục hiện tại.",
+     "sua": "Xem danh sách target trong Makefile; kiểm tra đang đứng đúng thư mục."
+    },
+    {
+     "loi": "make: 'build' is up to date.",
+     "nguyenNhan": "Có file/thư mục tên `build` nên make tưởng target đã xong.",
+     "sua": "Khai báo `.PHONY: build test deploy` cho các target không phải file."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "make chạy NGUYÊN VĂN các lệnh shell trong Makefile — kể cả `rm -rf`, `ssh`, `docker push`. Với repo lạ, đọc Makefile hoặc chạy `make -n <target>` trước khi chạy thật."
+    }
+   ],
+   "meo": [
+    "Thêm target `help` in danh sách lệnh của dự án để người mới gõ `make help` là biết làm gì."
+   ],
+   "khacBiet": "Linux có GNU make 4.x; macOS kèm GNU make 3.81 rất cũ (cài bản mới: `brew install make`, gọi là `gmake`). Windows không có sẵn — dùng WSL, hoặc cài qua Chocolatey/MSYS2.",
+   "lienQuan": [
+    "npm-run",
+    "act",
+    "docker-build",
+    "nproc"
+   ],
+   "muonLam": [
+    "chạy lệnh trong makefile",
+    "xem makefile sẽ chạy gì",
+    "build song song nhiều nhân",
+    "sửa lỗi missing separator"
+   ],
+   "tuKhoa": [
+    "make",
+    "Makefile",
+    "target",
+    "PHONY",
+    "build automation"
+   ]
+  },
+  {
+   "slug": "act",
+   "ten": "act",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Chạy GitHub Actions ngay trên máy mình bằng Docker — thử workflow mà khỏi push lên GitHub chờ đợi.",
+   "moTa": "`act` đọc các file trong `.github/workflows/`, dựng container Docker giống runner của GitHub và chạy các job theo sự kiện (mặc định `push`). Rất tiện để sửa lỗi YAML, thử bước build/test nhanh. Cần Docker đang chạy. Image mặc định nhỏ hơn runner thật nên vài công cụ có thể thiếu; một số tính năng (cache, OIDC, dịch vụ của GitHub) không giống hệt.",
+   "lienTuong": "Như tập dượt văn nghệ ở nhà trước khi lên sân khấu thật: sai chỗ nào sửa ngay, khỏi đợi tới buổi diễn.",
+   "cuPhap": [
+    "act [sự-kiện] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l, --list",
+     "giai": "Liệt kê workflow và job sẽ chạy."
+    },
+    {
+     "co": "-j, --job <id>",
+     "giai": "Chỉ chạy một job."
+    },
+    {
+     "co": "-W, --workflows <đường-dẫn>",
+     "giai": "Chạy một file workflow cụ thể."
+    },
+    {
+     "co": "-n, --dryrun",
+     "giai": "Chỉ kiểm tra workflow, không tạo container."
+    },
+    {
+     "co": "-s, --secret <TÊN=giá-trị>",
+     "giai": "Cung cấp secret (bỏ giá trị để act hỏi, không lộ trong history)."
+    },
+    {
+     "co": "--secret-file <file>",
+     "giai": "Đọc secret từ file (mặc định `.secrets`)."
+    },
+    {
+     "co": "--var <TÊN=giá-trị>",
+     "giai": "Cung cấp biến `vars.*`."
+    },
+    {
+     "co": "-P, --platform <nhãn=image>",
+     "giai": "Chọn image Docker cho nhãn runner, vd `ubuntu-latest=catthehacker/ubuntu:act-latest`."
+    },
+    {
+     "co": "-e, --eventpath <file>",
+     "giai": "File JSON mô tả sự kiện (vd payload pull_request)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem act sẽ chạy những job nào",
+     "lenh": "act -l",
+     "giai": "Không chạy gì, chỉ liệt kê.",
+     "ketQua": "Stage  Job ID  Job name  Workflow name  Workflow file  Events\n0      build   build     CI             ci.yml         push,pull_request"
+    },
+    {
+     "tieuDe": "Chạy workflow cho sự kiện push",
+     "lenh": "act push",
+     "giai": "Lần đầu act hỏi chọn cỡ image mặc định (Micro/Medium/Large)."
+    },
+    {
+     "tieuDe": "Chỉ chạy job build",
+     "lenh": "act -j build",
+     "giai": "Mỗi dòng log có tiền tố `[Tên workflow/job]`.",
+     "ketQua": "[CI/build] 🚀  Start image=catthehacker/ubuntu:act-latest\n[CI/build] ⭐ Run Main actions/checkout@v4\n[CI/build]   ✅  Success - Main actions/checkout@v4\n[CI/build] ⭐ Run Main npm ci\n[CI/build]   ✅  Success - Main npm ci\n[CI/build] 🏁  Job succeeded"
+    },
+    {
+     "tieuDe": "Chạy cho pull_request, kèm secret",
+     "lenh": "act pull_request -s GITHUB_TOKEN=\"$(gh auth token)\"",
+     "giai": "Một số action cần GITHUB_TOKEN để gọi API."
+    },
+    {
+     "tieuDe": "Chỉ kiểm tra cú pháp workflow",
+     "lenh": "act -n",
+     "giai": "Bắt lỗi YAML mà không cần kéo image."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?",
+     "nguyenNhan": "Docker chưa chạy.",
+     "sua": "Mở Docker Desktop (macOS/Windows) hoặc `sudo systemctl start docker` (Linux)."
+    },
+    {
+     "loi": "Bước chạy được trên GitHub nhưng act báo \"command not found\"",
+     "nguyenNhan": "Image mặc định của act thiếu công cụ mà runner thật có sẵn.",
+     "sua": "Dùng image lớn hơn: `-P ubuntu-latest=catthehacker/ubuntu:full-latest` (rất nặng) hoặc thêm bước cài công cụ."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "act chạy workflow THẬT trên máy bạn: bước deploy, `docker push`, gọi API bằng secret thật vẫn diễn ra như trên CI. Chạy riêng job build/test (`-j`) và đừng đưa secret production vào khi chỉ muốn thử."
+    }
+   ],
+   "meo": [
+    "Thêm `.secrets` vào `.gitignore` nếu dùng `--secret-file`."
+   ],
+   "khacBiet": "Chạy trên Linux, macOS, Windows (cần Docker). Trên Mac chip Apple, thêm `--container-architecture linux/amd64` nếu action chỉ có bản x86.",
+   "lienQuan": [
+    "gh-run-list",
+    "gh-run-view",
+    "docker-run",
+    "make"
+   ],
+   "muonLam": [
+    "chạy github actions ở máy",
+    "thử workflow không cần push",
+    "debug ci ở local"
+   ],
+   "tuKhoa": [
+    "act",
+    "github actions",
+    "local CI",
+    "workflow",
+    "docker"
+   ]
+  },
+  {
+   "slug": "wrangler",
+   "ten": "wrangler",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "CLI của Cloudflare Workers: chạy thử Worker ở máy, deploy, đặt secret, xem log trực tiếp, quản lý R2/KV/D1.",
+   "moTa": "Wrangler (gói npm `wrangler`) là công cụ để làm việc với nền tảng Cloudflare Workers. Cấu hình đặt trong `wrangler.jsonc` (hoặc `wrangler.toml`): tên Worker, file chính, ngày tương thích, các binding (R2, KV, D1…). `wrangler dev` chạy thử ở máy, `wrangler deploy` đưa lên mạng của Cloudflare, `wrangler tail` xem log thời gian thực, `wrangler secret put` lưu khoá bí mật.",
+   "lienTuong": "Như bảng điều khiển của một chuỗi cửa hàng nhượng quyền: soạn món ở bếp thử nhà mình, bấm một nút là mọi chi nhánh khắp nơi cùng bán món mới.",
+   "cuPhap": [
+    "wrangler <lệnh> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "dev",
+     "giai": "Chạy Worker ở máy để thử (mặc định cổng 8787)."
+    },
+    {
+     "co": "deploy",
+     "giai": "Đưa Worker lên Cloudflare."
+    },
+    {
+     "co": "tail [tên]",
+     "giai": "Xem log của Worker đang chạy thật theo thời gian thực."
+    },
+    {
+     "co": "secret put <TÊN>",
+     "giai": "Lưu một secret (nhập giá trị khi được hỏi, không lộ trong history)."
+    },
+    {
+     "co": "login / whoami",
+     "giai": "Đăng nhập / xem tài khoản đang dùng."
+    },
+    {
+     "co": "-e, --env <tên>",
+     "giai": "Chọn môi trường khai báo trong cấu hình (vd staging, production)."
+    },
+    {
+     "co": "-c, --config <file>",
+     "giai": "Dùng file cấu hình khác."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Với `deploy`: đóng gói và kiểm tra mà không tải lên."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy thử ở máy",
+     "lenh": "npx wrangler dev",
+     "giai": "Mở http://localhost:8787 để thử."
+    },
+    {
+     "tieuDe": "Kiểm tra trước khi deploy",
+     "lenh": "npx wrangler deploy --dry-run",
+     "giai": "Không cần đăng nhập, không tải gì lên.",
+     "ketQua": " ⛅️ wrangler 4.169.1\n────────────────────\nTotal Upload: 0.16 KiB / gzip: 0.14 KiB\nNo bindings found.\n--dry-run: exiting now."
+    },
+    {
+     "tieuDe": "Deploy lên môi trường staging",
+     "lenh": "npx wrangler deploy -e staging",
+     "giai": "Dùng cấu hình trong khối `env.staging`."
+    },
+    {
+     "tieuDe": "Lưu khoá API dạng secret",
+     "lenh": "npx wrangler secret put API_KEY",
+     "giai": "Wrangler hỏi giá trị; Worker đọc qua `env.API_KEY`."
+    },
+    {
+     "tieuDe": "Xem log lỗi của Worker đang chạy",
+     "lenh": "npx wrangler tail my-worker --status error --format pretty",
+     "giai": "Ctrl+C để dừng."
+    },
+    {
+     "tieuDe": "Chưa đăng nhập",
+     "lenh": "npx wrangler whoami",
+     "giai": "Đăng nhập bằng `npx wrangler login` (mở trình duyệt) hoặc đặt biến `CLOUDFLARE_API_TOKEN` trên CI.",
+     "ketQua": "Getting User settings...\nYou are not authenticated. Please run `wrangler login`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "You are not authenticated. Please run `wrangler login`.",
+     "nguyenNhan": "Chưa đăng nhập, hoặc trên CI chưa có `CLOUDFLARE_API_TOKEN`.",
+     "sua": "Máy cá nhân: `wrangler login`; CI: tạo API token và đặt biến môi trường."
+    },
+    {
+     "loi": "Missing entry-point to Worker script or to assets directory",
+     "nguyenNhan": "Cấu hình thiếu `main` (file chính) hoặc chạy ở sai thư mục.",
+     "sua": "Thêm `\"main\": \"src/index.js\"` vào wrangler.jsonc, hoặc `cd` vào đúng thư mục dự án."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`wrangler deploy` đưa mã lên production ngay lập tức; `wrangler delete` xoá Worker; lệnh `r2`/`kv`/`d1` có thể xoá dữ liệu thật trên Cloudflare. Chọn đúng `-e`, dùng `--dry-run` trước, và giữ API token trong secret của CI, không commit vào repo."
+    }
+   ],
+   "meo": [
+    "Cài wrangler vào devDependencies (`npm i -D wrangler`) để cả nhóm dùng cùng phiên bản, gọi bằng `npx wrangler`."
+   ],
+   "khacBiet": "Chạy được trên Linux, macOS, Windows (cần Node.js). Biến môi trường trong PowerShell: `$env:CLOUDFLARE_API_TOKEN=\"...\"`.",
+   "lienQuan": [
+    "vercel",
+    "npx",
+    "npm-install",
+    "gh-workflow-run"
+   ],
+   "muonLam": [
+    "deploy cloudflare worker",
+    "xem log worker thời gian thực",
+    "lưu secret cho worker",
+    "chạy thử worker ở máy"
+   ],
+   "tuKhoa": [
+    "wrangler",
+    "cloudflare workers",
+    "edge",
+    "deploy",
+    "R2",
+    "KV"
+   ]
+  },
+  {
+   "slug": "vercel",
+   "ten": "vercel",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Deploy web (Next.js, React, site tĩnh…) lên Vercel từ terminal: bản xem trước mỗi lần, `--prod` để lên production.",
+   "moTa": "Vercel CLI (gói npm `vercel`) nối thư mục dự án với một project trên Vercel (`vercel link`) rồi deploy. Gõ `vercel` để tạo bản Preview với URL riêng — gửi link cho người khác xem thử; `vercel --prod` để lên production. Quản lý biến môi trường bằng `vercel env`, kéo về file `.env.local` bằng `vercel env pull`, xem log bằng `vercel logs`.",
+   "lienTuong": "Như in bản bông (bản in thử) của tờ báo cho ban biên tập duyệt, duyệt xong mới cho in đại trà.",
+   "cuPhap": [
+    "vercel [thư-mục] [tuỳ chọn]",
+    "vercel <lệnh> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--prod",
+     "giai": "Deploy lên production (tên miền chính)."
+    },
+    {
+     "co": "-y, --yes",
+     "giai": "Dùng lựa chọn mặc định, bỏ qua mọi câu hỏi."
+    },
+    {
+     "co": "link",
+     "giai": "Nối thư mục hiện tại với một project Vercel."
+    },
+    {
+     "co": "env pull [file]",
+     "giai": "Kéo biến môi trường về file (mặc định `.env.local`)."
+    },
+    {
+     "co": "env add <TÊN>",
+     "giai": "Thêm biến môi trường cho project."
+    },
+    {
+     "co": "logs <url>",
+     "giai": "Xem log của một bản deploy."
+    },
+    {
+     "co": "-t, --token <token>",
+     "giai": "Dùng token (cho CI) thay vì đăng nhập."
+    },
+    {
+     "co": "--prebuilt",
+     "giai": "Deploy kết quả đã build sẵn bằng `vercel build`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Deploy bản xem trước",
+     "lenh": "npx vercel",
+     "giai": "Lần đầu sẽ hỏi để nối project; xong in URL bản Preview."
+    },
+    {
+     "tieuDe": "Lên production",
+     "lenh": "npx vercel --prod",
+     "giai": "Chỉ chạy khi bản preview đã được kiểm tra."
+    },
+    {
+     "tieuDe": "Kéo biến môi trường về máy",
+     "lenh": "npx vercel env pull .env.local",
+     "giai": "Chạy `next dev` với cùng biến như trên Vercel. Không commit file này."
+    },
+    {
+     "tieuDe": "Deploy trên CI không cần hỏi",
+     "lenh": "npx vercel deploy --prod --yes --token \"$VERCEL_TOKEN\"",
+     "giai": "Token lấy từ secret của CI."
+    },
+    {
+     "tieuDe": "Xem phiên bản CLI",
+     "lenh": "npx vercel --version",
+     "giai": "Kiểm tra CLI đã cài.",
+     "ketQua": "Vercel CLI 68.0.0"
+    },
+    {
+     "tieuDe": "Xem lệnh con và tuỳ chọn",
+     "lenh": "npx vercel deploy --help",
+     "giai": "Danh sách đầy đủ cờ của lệnh deploy.",
+     "ketQua": "Vercel CLI 68.0.0\n▲ vercel deploy [project-path] [options]"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Vercel CLI 68.0.0\n> Logged out.",
+     "nguyenNhan": "`vercel whoami` cho thấy chưa đăng nhập (máy mới hoặc CI) nên deploy sẽ hỏi đăng nhập hoặc thất bại.",
+     "sua": "Máy cá nhân: `vercel login`; CI: tạo token trên Vercel và truyền `--token`/biến `VERCEL_TOKEN`."
+    },
+    {
+     "loi": "Build chạy ở máy được nhưng lỗi trên Vercel",
+     "nguyenNhan": "Thiếu biến môi trường trên Vercel, hoặc khác phiên bản Node.",
+     "sua": "Kiểm tra `vercel env ls`; đặt `engines.node` trong package.json; thử `vercel build` ở máy."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`vercel --prod` thay bản đang chạy cho người dùng thật ngay lập tức. `vercel remove` xoá bản deploy. Không dán token vào lệnh trong lịch sử shell máy dùng chung; không commit `.env.local` kéo về bằng `env pull`."
+    }
+   ],
+   "meo": [
+    "Nối repo GitHub với project Vercel thì mỗi PR tự có bản Preview, không cần chạy CLI."
+   ],
+   "khacBiet": "Chạy được trên Linux, macOS, Windows (cài qua npm). Viết tắt `vc` dùng thay `vercel`.",
+   "lienQuan": [
+    "wrangler",
+    "npx",
+    "npm-run",
+    "gh-pr-create"
+   ],
+   "muonLam": [
+    "deploy next.js lên vercel",
+    "tạo bản preview website",
+    "kéo biến môi trường vercel về máy"
+   ],
+   "tuKhoa": [
+    "vercel",
+    "deploy",
+    "preview",
+    "nextjs",
+    "serverless"
+   ]
+  },
+  {
+   "slug": "caddy",
+   "ten": "caddy",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Web server/reverse proxy tự động lấy và gia hạn chứng chỉ HTTPS — cấu hình Caddyfile chỉ vài dòng.",
+   "moTa": "Caddy là web server viết bằng Go. Chỉ cần ghi tên miền trong `Caddyfile` (vd `example.com { reverse_proxy localhost:3000 }`) là Caddy tự xin chứng chỉ Let's Encrypt/ZeroSSL, tự chuyển HTTP sang HTTPS và tự gia hạn. Có thể chạy nhanh không cần file: `caddy reverse-proxy`, `caddy file-server`. Khi cài bằng gói hệ thống, Caddy chạy như dịch vụ systemd đọc `/etc/caddy/Caddyfile`.",
+   "lienTuong": "Như thuê bảo vệ trọn gói: tự làm thẻ, tự gia hạn thẻ, tự dẫn khách vào đúng phòng — chủ nhà chỉ cần nói phòng nào cho ai.",
+   "cuPhap": [
+    "caddy run [--config Caddyfile]",
+    "caddy reload --config Caddyfile",
+    "caddy reverse-proxy --from <địa-chỉ> --to <đích>"
+   ],
+   "tuyChon": [
+    {
+     "co": "run",
+     "giai": "Chạy Caddy ở tiền cảnh (thường dùng trong container/systemd)."
+    },
+    {
+     "co": "reload --config <file>",
+     "giai": "Nạp cấu hình mới vào Caddy đang chạy, không ngắt kết nối."
+    },
+    {
+     "co": "validate --config <file>",
+     "giai": "Kiểm tra cấu hình hợp lệ."
+    },
+    {
+     "co": "fmt [--overwrite] [file]",
+     "giai": "Định dạng Caddyfile (`--overwrite` ghi đè file)."
+    },
+    {
+     "co": "reverse-proxy --from <a> --to <b>",
+     "giai": "Dựng nhanh reverse proxy không cần file cấu hình."
+    },
+    {
+     "co": "file-server --root <thư-mục> [--browse]",
+     "giai": "Phục vụ file tĩnh nhanh; `--browse` liệt kê thư mục."
+    },
+    {
+     "co": "--config <file>",
+     "giai": "Đường dẫn file cấu hình."
+    },
+    {
+     "co": "--adapter <tên>",
+     "giai": "Kiểu cấu hình (vd `caddyfile`) khi tên file không phải Caddyfile."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Định dạng Caddyfile",
+     "lenh": "caddy fmt Caddyfile",
+     "giai": "In bản đã định dạng (thêm `--overwrite` để ghi đè).",
+     "ketQua": "example.com {\n\treverse_proxy localhost:3000\n}"
+    },
+    {
+     "tieuDe": "Kiểm tra cấu hình",
+     "lenh": "caddy validate --config /etc/caddy/Caddyfile",
+     "giai": "Dòng cuối \"Valid configuration\" là ổn (phía trên có vài dòng log JSON).",
+     "ketQua": "Valid configuration"
+    },
+    {
+     "tieuDe": "Nạp cấu hình mới",
+     "lenh": "sudo systemctl reload caddy",
+     "giai": "Với Caddy cài bằng gói; hoặc `caddy reload --config /etc/caddy/Caddyfile`."
+    },
+    {
+     "tieuDe": "Reverse proxy nhanh có HTTPS ở máy",
+     "lenh": "caddy reverse-proxy --from localhost:8443 --to localhost:3000",
+     "giai": "Caddy dùng CA nội bộ cho localhost (trình duyệt có thể cần tin cậy CA đó)."
+    },
+    {
+     "tieuDe": "Phục vụ một thư mục tĩnh",
+     "lenh": "caddy file-server --root ./dist --listen :8080",
+     "giai": "Mở http://localhost:8080."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: adapting config using caddyfile: Caddyfile:3: unrecognized directive: encodee",
+     "nguyenNhan": "Gõ sai tên chỉ thị.",
+     "sua": "Sửa đúng tên (`encode`) rồi `caddy validate` lại."
+    },
+    {
+     "loi": "listen tcp :443: bind: permission denied",
+     "nguyenNhan": "Chạy Caddy bằng user thường, không được mở cổng dưới 1024.",
+     "sua": "Chạy qua dịch vụ systemd của gói (đã có quyền), hoặc `sudo setcap cap_net_bind_service=+ep $(which caddy)`."
+    },
+    {
+     "loi": "Không lấy được chứng chỉ, log báo lỗi ACME challenge",
+     "nguyenNhan": "DNS chưa trỏ đúng IP, hoặc cổng 80/443 bị chặn.",
+     "sua": "Kiểm tra `dig +short example.com`, mở cổng 80 và 443 trên tường lửa và cloud."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Caddy mở cổng 80/443 ra internet và phục vụ đúng những gì bạn trỏ tới — `file-server --browse` ở thư mục sai có thể để lộ file `.env`, bản sao lưu. Chỉ trỏ tới đúng thư mục build, và kiểm tra lại bằng trình duyệt ẩn danh."
+    }
+   ],
+   "meo": [
+    "So với nginx + certbot: Caddy gọn hơn cho dự án nhỏ vì HTTPS tự động; nginx phổ biến hơn và nhiều tài liệu hơn."
+   ],
+   "khacBiet": "Một file chạy duy nhất cho Linux, macOS, Windows. Bản trong kho Ubuntu 24.04 khá cũ; muốn bản mới dùng kho chính thức của Caddy.",
+   "lienQuan": [
+    "nginx-t",
+    "nginx-reload",
+    "certbot",
+    "systemctl-start-stop"
+   ],
+   "muonLam": [
+    "dựng reverse proxy có https tự động",
+    "phục vụ web tĩnh nhanh",
+    "thay nginx certbot bằng caddy",
+    "kiểm tra caddyfile"
+   ],
+   "tuKhoa": [
+    "caddy",
+    "Caddyfile",
+    "reverse proxy",
+    "automatic https",
+    "web server"
+   ]
+  },
+  {
+   "slug": "pulumi",
+   "ten": "pulumi",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Hạ tầng dưới dạng mã viết bằng TypeScript/Python/Go…: `pulumi preview` xem trước, `pulumi up` tạo/sửa hạ tầng thật.",
+   "moTa": "Pulumi làm cùng việc với Terraform nhưng bạn mô tả hạ tầng bằng ngôn ngữ lập trình quen thuộc (vòng lặp, hàm, kiểu dữ liệu). Mỗi môi trường là một \"stack\" (dev, staging, prod) có cấu hình và state riêng. `pulumi preview` cho thấy thay đổi, `pulumi up` hỏi xác nhận rồi thực hiện, `pulumi destroy` xoá hết. State mặc định lưu ở Pulumi Cloud, hoặc tự quản (`pulumi login --local`, S3…).",
+   "lienTuong": "Như vẽ bản thiết kế nhà bằng phần mềm có công thức: đổi một con số là mọi phòng tự tính lại, rồi thợ làm theo bản mới.",
+   "cuPhap": [
+    "pulumi <lệnh> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "new <mẫu>",
+     "giai": "Tạo dự án mới từ mẫu, vd `aws-typescript`."
+    },
+    {
+     "co": "preview",
+     "giai": "Xem trước thay đổi, không làm gì."
+    },
+    {
+     "co": "up",
+     "giai": "Thực hiện thay đổi (hỏi xác nhận)."
+    },
+    {
+     "co": "destroy",
+     "giai": "Xoá mọi tài nguyên của stack."
+    },
+    {
+     "co": "stack select <tên>",
+     "giai": "Chọn stack (môi trường) đang làm việc."
+    },
+    {
+     "co": "config set <khoá> <giá-trị> [--secret]",
+     "giai": "Đặt cấu hình cho stack; `--secret` để mã hoá."
+    },
+    {
+     "co": "-s, --stack <tên>",
+     "giai": "Chạy lệnh trên stack chỉ định."
+    },
+    {
+     "co": "-y, --yes",
+     "giai": "Không hỏi xác nhận (chỉ trong pipeline đã có bước duyệt)."
+    },
+    {
+     "co": "--diff",
+     "giai": "Hiện chi tiết thay đổi từng thuộc tính."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo dự án mới",
+     "lenh": "pulumi new aws-typescript",
+     "giai": "Hỏi tên dự án, stack, vùng AWS rồi sinh mã mẫu."
+    },
+    {
+     "tieuDe": "Xem trước thay đổi",
+     "lenh": "pulumi preview --diff",
+     "giai": "Đọc kỹ dòng tổng kết \"Resources\".",
+     "ketQua": "Previewing update (dev)\n\n     Type                 Name          Plan\n +   pulumi:pulumi:Stack  my-infra-dev  create\n +   └─ aws:s3:Bucket     site          create\n\nResources:\n    + 2 to create"
+    },
+    {
+     "tieuDe": "Thực hiện thay đổi trên stack dev",
+     "lenh": "pulumi up -s dev",
+     "giai": "Chọn \"yes\" khi được hỏi để thực hiện."
+    },
+    {
+     "tieuDe": "Lưu mật khẩu DB dạng mã hoá",
+     "lenh": "pulumi config set --secret dbPassword",
+     "giai": "Bỏ giá trị để Pulumi hỏi, không lộ trong lịch sử shell."
+    },
+    {
+     "tieuDe": "Xem các stack",
+     "lenh": "pulumi stack ls",
+     "giai": "Dấu `*` là stack đang chọn.",
+     "ketQua": "NAME   LAST UPDATE   RESOURCE COUNT\ndev*   2 hours ago   5\nprod   3 days ago    12"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error: no stack selected; please use `pulumi stack select` to choose one",
+     "nguyenNhan": "Chưa chọn stack.",
+     "sua": "`pulumi stack select dev` (hoặc `pulumi stack init dev` nếu chưa có)."
+    },
+    {
+     "loi": "error: the stack is currently locked by 1 lock(s).",
+     "nguyenNhan": "Lượt `up` khác đang chạy hoặc lượt trước chết giữa chừng.",
+     "sua": "Chờ lượt kia xong; nếu chắc không ai chạy, `pulumi cancel`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`pulumi up` và `pulumi destroy` thay đổi/xoá hạ tầng THẬT và phát sinh chi phí cloud; destroy làm mất dữ liệu trong database/bucket. Luôn `preview` trước, kiểm tra đang ở đúng stack (`pulumi stack`), không dùng `--yes` khi chạy tay; bật `protect: true` cho tài nguyên chứa dữ liệu."
+    }
+   ],
+   "khacBiet": "Chạy trên Linux, macOS, Windows. Khác Terraform: viết bằng ngôn ngữ lập trình thay vì HCL; khái niệm stack ≈ workspace của Terraform.",
+   "lienQuan": [
+    "terraform-plan",
+    "terraform-apply",
+    "terraform-destroy",
+    "packer"
+   ],
+   "muonLam": [
+    "viết hạ tầng bằng typescript",
+    "xem trước thay đổi pulumi",
+    "quản lý nhiều môi trường hạ tầng"
+   ],
+   "tuKhoa": [
+    "pulumi",
+    "IaC",
+    "stack",
+    "pulumi up",
+    "preview"
+   ]
+  },
+  {
+   "slug": "packer",
+   "ten": "packer",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Đóng gói sẵn ảnh máy (AMI, image VM, Docker) từ mã HCL — mọi máy chủ khởi động từ cùng một ảnh đã cài đủ phần mềm.",
+   "moTa": "Packer (HashiCorp) đọc file `*.pkr.hcl` mô tả nguồn (source: AWS, GCP, Docker…) và các bước cài đặt (provisioner: shell, Ansible…), rồi dựng một máy tạm, chạy các bước, chụp lại thành ảnh và dọn máy tạm. `packer init` tải plugin, `packer validate` kiểm tra, `packer build` dựng ảnh. Ảnh này sau đó được Terraform dùng để tạo máy.",
+   "lienTuong": "Như đúc khuôn bánh: làm khuôn một lần thật chuẩn, sau đó đổ ra bao nhiêu chiếc cũng giống hệt nhau.",
+   "cuPhap": [
+    "packer <init|validate|fmt|build> [tuỳ chọn] <thư-mục|file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "init",
+     "giai": "Tải các plugin khai báo trong `required_plugins`."
+    },
+    {
+     "co": "validate",
+     "giai": "Kiểm tra cấu hình hợp lệ."
+    },
+    {
+     "co": "fmt",
+     "giai": "Định dạng file HCL (`-check` để chỉ kiểm tra)."
+    },
+    {
+     "co": "build",
+     "giai": "Dựng ảnh."
+    },
+    {
+     "co": "-var 'khoá=giá-trị'",
+     "giai": "Đặt giá trị biến."
+    },
+    {
+     "co": "-var-file=<file>",
+     "giai": "Nạp biến từ file."
+    },
+    {
+     "co": "-only=<tên>",
+     "giai": "Chỉ dựng một số build/source."
+    },
+    {
+     "co": "-on-error=<cleanup|abort|ask>",
+     "giai": "Khi lỗi: dọn máy tạm (mặc định), giữ nguyên để điều tra, hay hỏi."
+    },
+    {
+     "co": "-force",
+     "giai": "Ghi đè ảnh/artifact cùng tên đã tồn tại."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tải plugin",
+     "lenh": "packer init .",
+     "giai": "Chạy một lần sau khi clone hoặc khi đổi plugin."
+    },
+    {
+     "tieuDe": "Kiểm tra cấu hình",
+     "lenh": "packer validate .",
+     "giai": "Bước nên có trên CI.",
+     "ketQua": "The configuration is valid."
+    },
+    {
+     "tieuDe": "Dựng ảnh",
+     "lenh": "packer build .",
+     "giai": "Ví dụ dưới dùng builder `null` (không tạo máy thật) để thử provisioner.",
+     "ketQua": "==> null.demo: Running local shell script: /tmp/packer-shell3649105344\n==> null.demo: xin chao tu packer\nBuild 'null.demo' finished after 3 milliseconds 772 microseconds.\n\n==> Wait completed after 3 milliseconds 813 microseconds\n\n==> Builds finished. The artifacts of successful builds are:\n--> null.demo: Did not export anything. This is the null builder"
+    },
+    {
+     "tieuDe": "Dựng với biến cho môi trường",
+     "lenh": "packer build -var-file=prod.pkrvars.hcl .",
+     "giai": "Tách biến theo môi trường."
+    },
+    {
+     "tieuDe": "Giữ máy tạm khi lỗi để điều tra",
+     "lenh": "packer build -on-error=ask .",
+     "giai": "Packer hỏi dọn hay giữ máy tạm khi một bước lỗi — nhớ dọn sau đó để khỏi tốn tiền."
+    },
+    {
+     "tieuDe": "Kiểm tra định dạng",
+     "lenh": "packer fmt -check .",
+     "giai": "In tên file chưa đúng định dạng, mã thoát 3.",
+     "ketQua": "b.pkr.hcl"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Missing plugins",
+     "nguyenNhan": "Chưa chạy `packer init`.",
+     "sua": "Chạy `packer init .` trong thư mục cấu hình."
+    },
+    {
+     "loi": "Build 'amazon-ebs.ubuntu' errored after 2 minutes: Error launching source instance: UnauthorizedOperation",
+     "nguyenNhan": "Thông tin xác thực cloud thiếu quyền tạo máy.",
+     "sua": "Kiểm tra profile/biến môi trường AWS và quyền IAM cần cho Packer."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`packer build` với builder cloud tạo MÁY THẬT tính tiền trong lúc dựng và để lại ảnh/snapshot tốn phí lưu trữ. Dọn ảnh cũ định kỳ; dùng `-on-error=abort/ask` thì nhớ tự xoá máy tạm. Không ghi khoá truy cập cloud trong file .pkr.hcl."
+    }
+   ],
+   "meo": [
+    "Kết hợp: Packer dựng ảnh → Terraform tạo máy từ ảnh đó → Ansible chỉ còn cấu hình phần thay đổi theo môi trường."
+   ],
+   "khacBiet": "Một file chạy duy nhất cho Linux, macOS, Windows. Từ Packer 1.10 hầu hết builder là plugin tách riêng, cần `required_plugins` + `packer init`.",
+   "lienQuan": [
+    "terraform-apply",
+    "ansible-playbook",
+    "docker-build",
+    "pulumi"
+   ],
+   "muonLam": [
+    "đóng gói ảnh máy chủ",
+    "tạo ami tự động",
+    "dựng image vm bằng mã"
+   ],
+   "tuKhoa": [
+    "packer",
+    "machine image",
+    "AMI",
+    "golden image",
+    "HCL"
+   ]
+  }
+ ]
+}

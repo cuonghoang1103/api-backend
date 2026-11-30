@@ -30,7 +30,7 @@ export default {
     description: 'Khoá Object Storage cho backend Node.js dùng Cloudflare R2 và AWS SDK v3. 11 mục đi từ concept (bucket, key, object) tới S3 API, R2 specifics, presigned URL security, CORS, lifecycle, cost math, migration. Mọi số đo lấy từ src/config/r2.ts (433 dòng) + upload.service.ts (291 dòng) của kho này — kèm một security bug thật (SigV4 signableHeaders XSS) mà kho đã bắt và vá.',
     whatYouLearn: 'Hiểu object storage khác file system ở chỗ nào; đọc và sinh presigned URL đúng cách (kể cả bug SigV4 signableHeaders); cấu hình CORS cho browser upload; quản lý cost (R2 zero egress vs S3 $0.09/GB); tune Cache-Control per content type; migrate từ S3 sang R2 mà không mất tin nhắn.',
     requirements: 'Biết TypeScript/JavaScript, đã dùng REST API. Biết HTTP methods + headers. Ưu tiên đã dùng AWS SDK hoặc S3-compatible client trước, nhưng không bắt buộc — Mục 0 dựng từ đầu.',
-    documentsNote: 'Tài liệu tham chiếu chính: developers.cloudflare.com/r2 (R2 docs) • docs.aws.amazon.com/AmazonS3/latest/API (S3 API reference) • docs.aws.amazon.com/general/latest/gr/sigv4_signing.html (SigV4 protocol chi tiết).',
+    documentsNote: 'Tài liệu tham chiếu chính: developers.cloudflare.com/r2 (R2 docs) • docs.aws.amazon.com/AmazonS3/latest/API (S3 API reference) • docs.aws.amazon.com/general/latest/gr/sigv4_signing.html (SigV4 protocol chi tiết). Tài nguyên tra cứu: Từ điển lệnh Cloud CLI (/tu-dien-lenh/nhom/cloud) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
   sections: [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10],
 };

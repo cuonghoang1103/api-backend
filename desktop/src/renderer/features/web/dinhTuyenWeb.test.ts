@@ -360,7 +360,9 @@ describe('khopTuyenWeb', () => {
     // 29/11/2026: +1 ⭐ Cầu Hán Việt (/language/:code/han-viet).
     // 29/11/2026: +1 trang trình diễn linh vật Gấu CT (/language/linh-vat).
     // 29/11/2026: +1 ✍️ Luyện viết chữ Hán tiếng Trung theo nét (/language/:code/viet-chu).
-    expect(thay.size).toBe(249);
+    // 30/11/2026: +3 ⌨️ Từ điển lệnh (/tu-dien-lenh, /tu-dien-lenh/nhom/:nhom, /tu-dien-lenh/:slug).
+    // 30/11/2026: +2 🧭 Khám phá cùng CuongMini (/kham-pha, /kham-pha/:slug).
+    expect(thay.size).toBe(254);
   });
 });
 
@@ -429,5 +431,20 @@ describe('tách tuyến CT Work', () => {
   });
   it('app CuongThai vẫn nhận đủ tuyến CT Work', () => {
     for (const t of TUYEN_CTWORK) expect(TUYEN_WEB).toContain(t);
+  });
+});
+
+/* 30/11/2026 — 🧭 Khám phá cùng CuongMini: trang web là server component (SSR) nên app nạp thẳng thành phần client.
+   Đối chiếu THẲNG với thư mục như Code Lab: thêm trang con dưới /kham-pha mà quên bảng là đỏ ngay. */
+describe('Khám phá cùng CuongMini', () => {
+  it('mọi page.tsx dưới frontend/src/app/kham-pha đều có tuyến, và ngược lại', () => {
+    const tuThuMuc = mauTuCayWeb('/kham-pha');
+    expect(tuThuMuc).toEqual(['/kham-pha', '/kham-pha/:slug']);
+    const trongBang = TUYEN_WEB.map((t) => t.mau).filter((m) => m === '/kham-pha' || m.startsWith('/kham-pha/')).sort();
+    expect(trongBang).toEqual(tuThuMuc);
+    expect(khopTuyenWeb('/kham-pha/internet-di-qua-day-dai-duong')?.thamSo).toEqual({ slug: 'internet-di-qua-day-dai-duong' });
+    expect(thuocCayWeb('/kham-pha')).toBe(true);
+    expect(thuocCayWeb('/kham-pha/chip-duoc-lam-tu-cat-the-nao')).toBe(true);
+    expect(thuocCayWeb('/kham-phaa')).toBe(false);
   });
 });

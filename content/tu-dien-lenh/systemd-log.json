@@ -1,0 +1,2205 @@
+{
+ "nhom": "systemd-log",
+ "lenh": [
+  {
+   "slug": "systemctl-status",
+   "ten": "systemctl status",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem một dịch vụ đang chạy hay chết, PID, RAM, lệnh khởi động và vài dòng log mới nhất — lệnh đầu tiên khi có sự cố.",
+   "moTa": "`systemctl status <dịch-vụ>` gom mọi thông tin cần biết về một unit: được nạp từ file nào, có bật khi khởi động không (`enabled`), trạng thái hiện tại (`active (running)`, `failed`…), từ lúc nào, tiến trình chính và cây tiến trình con, kèm khoảng 10 dòng log cuối từ journal. Chấm tròn đầu dòng màu xanh là đang chạy, đỏ là lỗi.",
+   "lienTuong": "Như xem bệnh án ở đầu giường bệnh nhân: còn sống không, nhập viện lúc nào, đang dùng thuốc gì, mấy dòng ghi chú mới nhất của y tá.",
+   "cuPhap": [
+    "systemctl status [tuỳ chọn] [unit...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --lines=<N>",
+     "giai": "Số dòng log hiện kèm (mặc định 10); `-n 0` để bỏ phần log."
+    },
+    {
+     "co": "-l, --full",
+     "giai": "Không cắt ngắn dòng dài (lệnh ExecStart, log) bằng dấu \"…\"."
+    },
+    {
+     "co": "--no-pager",
+     "giai": "In thẳng ra terminal, không mở trình phân trang — dùng trong script."
+    },
+    {
+     "co": "-o, --output=<kiểu>",
+     "giai": "Kiểu in phần log, vd `-o cat` chỉ in nội dung tin nhắn."
+    },
+    {
+     "co": "--user",
+     "giai": "Xem dịch vụ của riêng user (systemd --user), không phải của hệ thống."
+    },
+    {
+     "co": "-H, --host=<user@máy>",
+     "giai": "Xem dịch vụ trên máy khác qua SSH."
+    },
+    {
+     "co": "is-active <unit>",
+     "giai": "Lệnh con: chỉ in `active`/`inactive`/`failed` và trả mã thoát tương ứng — hợp cho script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trạng thái nginx",
+     "lenh": "systemctl status nginx",
+     "giai": "Không cần sudo để xem. Phần \"Loaded\" cho biết file unit và có `enabled` khi khởi động hay không.",
+     "ketQua": "● nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)\n     Active: active (running) since Sun 2026-11-29 09:12:03 +07; 2h 3min ago\n       Docs: man:nginx(8)\n   Main PID: 1025 (nginx)\n      Tasks: 3 (limit: 4613)\n     Memory: 4.1M (peak: 4.6M)\n        CPU: 38ms\n     CGroup: /system.slice/nginx.service\n             ├─1025 \"nginx: master process /usr/sbin/nginx -g daemon on; master_process on;\"\n             └─1026 \"nginx: worker process\""
+    },
+    {
+     "tieuDe": "Dịch vụ của mình bị chết",
+     "lenh": "systemctl status myapp --no-pager -l",
+     "giai": "Đọc dòng \"Active: failed\" và các dòng log cuối để biết lý do.",
+     "ketQua": "× myapp.service - My Node API\n     Loaded: loaded (/etc/systemd/system/myapp.service; enabled; preset: enabled)\n     Active: failed (Result: exit-code) since Mon 2026-11-30 10:02:11 +07; 8s ago\n    Process: 2311 ExecStart=/usr/bin/node /srv/myapp/server.js (code=exited, status=1/FAILURE)\n   Main PID: 2311 (code=exited, status=1/FAILURE)\n        CPU: 182ms\n\nNov 30 10:02:11 vps node[2311]: Error: listen EADDRINUSE: address already in use :::3000\nNov 30 10:02:11 vps systemd[1]: myapp.service: Main process exited, code=exited, status=1/FAILURE\nNov 30 10:02:11 vps systemd[1]: myapp.service: Failed with result 'exit-code'."
+    },
+    {
+     "tieuDe": "Kiểm tra nhanh trong script",
+     "lenh": "systemctl is-active --quiet nginx && echo \"nginx dang chay\"",
+     "giai": "`--quiet` không in gì, chỉ dùng mã thoát."
+    },
+    {
+     "tieuDe": "Xem nhiều dịch vụ một lúc",
+     "lenh": "systemctl status nginx postgresql --no-pager -n 3",
+     "giai": "Mỗi dịch vụ một khối, mỗi khối 3 dòng log."
+    },
+    {
+     "tieuDe": "Xem dịch vụ trên máy chủ từ xa",
+     "lenh": "systemctl -H deploy@203.0.113.10 status nginx",
+     "giai": "Chạy qua SSH, máy kia cũng phải dùng systemd."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Unit myap.service could not be found.",
+     "nguyenNhan": "Gõ sai tên, hoặc file unit chưa được nạp.",
+     "sua": "Liệt kê bằng `systemctl list-units --type=service --all | grep my`; mới tạo file thì chạy `sudo systemctl daemon-reload`."
+    },
+    {
+     "loi": "Warning: The unit file, source configuration file or drop-ins of myapp.service changed on disk. Run 'systemctl daemon-reload' to reload units.",
+     "nguyenNhan": "Đã sửa file unit nhưng systemd vẫn dùng bản cũ trong bộ nhớ.",
+     "sua": "Chạy `sudo systemctl daemon-reload` rồi restart dịch vụ."
+    },
+    {
+     "loi": "System has not been booted with systemd as init system (PID 1). Can't operate.",
+     "nguyenNhan": "Đang ở trong container Docker hoặc WSL chưa bật systemd — ở đó không có systemd chạy làm PID 1.",
+     "sua": "Trong container, chạy tiến trình trực tiếp (hoặc dùng `docker logs`/`docker restart`); trên WSL bật `systemd=true` trong `/etc/wsl.conf` rồi `wsl --shutdown`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Log bị cắt bớt? Xem đầy đủ bằng `journalctl -u myapp -e`.",
+    "Mã thoát của `systemctl status`: 0 = đang chạy, 3 = không chạy, 4 = không có unit — dùng được trong script."
+   ],
+   "khacBiet": "Chỉ có trên Linux dùng systemd (Ubuntu, Debian, Fedora, Arch…). macOS dùng `launchctl`; Windows dùng `Get-Service` / `sc query`. Ký hiệu đầu dòng: `●` xanh = chạy, `×` đỏ = failed, `○` = không chạy.",
+   "lienQuan": [
+    "systemctl-start-stop",
+    "journalctl-u-f",
+    "systemctl-failed",
+    "systemctl-list-units",
+    "journalctl"
+   ],
+   "muonLam": [
+    "xem dịch vụ có đang chạy không",
+    "kiểm tra nginx còn sống không",
+    "xem vì sao service bị lỗi",
+    "xem trạng thái service trên linux"
+   ],
+   "tuKhoa": [
+    "systemctl status",
+    "systemd",
+    "service",
+    "unit",
+    "is-active"
+   ]
+  },
+  {
+   "slug": "systemctl-start-stop",
+   "ten": "systemctl start/stop/restart",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Bật, tắt, khởi động lại hoặc nạp lại cấu hình một dịch vụ systemd ngay lúc này.",
+   "moTa": "`start` chạy dịch vụ, `stop` dừng, `restart` dừng rồi chạy lại, `reload` bảo dịch vụ đọc lại cấu hình mà không ngắt kết nối (chỉ khi dịch vụ hỗ trợ, như nginx). Các lệnh này cần quyền root (sudo) với dịch vụ hệ thống. Chúng chỉ tác động lúc này; muốn dịch vụ tự chạy khi khởi động máy thì dùng `systemctl enable`.",
+   "lienTuong": "Như công tắc đèn: bật, tắt, tắt-bật lại; còn `reload` giống chỉnh độ sáng mà không phải tắt đèn.",
+   "cuPhap": [
+    "sudo systemctl start|stop|restart|reload <unit...>",
+    "sudo systemctl reload-or-restart <unit>"
+   ],
+   "tuyChon": [
+    {
+     "co": "start / stop",
+     "giai": "Chạy / dừng dịch vụ."
+    },
+    {
+     "co": "restart",
+     "giai": "Dừng rồi chạy lại (ngắt kết nối đang có)."
+    },
+    {
+     "co": "reload",
+     "giai": "Bảo dịch vụ nạp lại cấu hình mà không dừng tiến trình (dịch vụ phải hỗ trợ)."
+    },
+    {
+     "co": "reload-or-restart",
+     "giai": "Reload nếu dịch vụ hỗ trợ, không thì restart."
+    },
+    {
+     "co": "try-restart",
+     "giai": "Chỉ restart nếu dịch vụ đang chạy; đang tắt thì để nguyên."
+    },
+    {
+     "co": "kill -s, --signal=<tín-hiệu>",
+     "giai": "Gửi tín hiệu cho tiến trình của dịch vụ, vd `systemctl kill -s HUP myapp`."
+    },
+    {
+     "co": "--no-block",
+     "giai": "Không chờ thao tác xong mới trả lời — tránh treo script khi dịch vụ khởi động chậm."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khởi động lại ứng dụng sau khi deploy",
+     "lenh": "sudo systemctl restart myapp",
+     "giai": "Không in gì nghĩa là lệnh đã gửi thành công; kiểm tra lại bằng `systemctl status myapp`."
+    },
+    {
+     "tieuDe": "Nạp cấu hình nginx không ngắt khách",
+     "lenh": "sudo nginx -t && sudo systemctl reload nginx",
+     "giai": "Kiểm tra cú pháp trước; sai thì dừng, không reload.",
+     "ketQua": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+    },
+    {
+     "tieuDe": "Dừng một dịch vụ",
+     "lenh": "sudo systemctl stop postgresql",
+     "giai": "Dừng tới lần khởi động máy kế tiếp (nếu dịch vụ đang `enabled`)."
+    },
+    {
+     "tieuDe": "Khởi động lại và xem kết quả ngay",
+     "lenh": "sudo systemctl restart myapp && systemctl status myapp --no-pager -n 5",
+     "giai": "Gộp hai bước thường làm."
+    },
+    {
+     "tieuDe": "Restart thất bại",
+     "lenh": "sudo systemctl restart myapp",
+     "giai": "systemd chỉ hướng tới nơi xem lý do.",
+     "ketQua": "Job for myapp.service failed because the control process exited with error code.\nSee \"systemctl status myapp.service\" and \"journalctl -xeu myapp.service\" for details."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "==== AUTHENTICATING FOR org.freedesktop.systemd1.manage-units ====",
+     "nguyenNhan": "Chạy không có sudo nên polkit hỏi mật khẩu (máy không có polkit thì báo `Access denied`).",
+     "sua": "Thêm `sudo` phía trước."
+    },
+    {
+     "loi": "Job for myapp.service failed because the control process exited with error code.",
+     "nguyenNhan": "Lệnh ExecStart thoát lỗi (sai đường dẫn, thiếu biến môi trường, cổng bị chiếm…).",
+     "sua": "Đọc `journalctl -xeu myapp.service` để thấy dòng lỗi thật."
+    },
+    {
+     "loi": "Failed to reload myapp.service: Job type reload is not applicable for unit myapp.service.",
+     "nguyenNhan": "Unit không khai báo `ExecReload`.",
+     "sua": "Dùng `restart`, hoặc `reload-or-restart`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`stop`/`restart` một dịch vụ production làm người dùng mất kết nối. Đừng bao giờ `stop ssh` (hoặc restart sshd với cấu hình sai) khi đang SSH từ xa — có thể tự khoá mình ngoài máy chủ. Với ssh/nginx, kiểm tra cấu hình trước (`sshd -t`, `nginx -t`)."
+    }
+   ],
+   "meo": [
+    "Viết `ExecReload=` trong unit của ứng dụng mình (vd gửi SIGHUP) để dùng được `reload` không ngắt kết nối."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Trên máy cũ dùng SysV có lệnh `service nginx restart` (vẫn chạy được trên systemd vì được chuyển tiếp). macOS: `launchctl kickstart -k`; Windows: `Restart-Service`.",
+   "lienQuan": [
+    "systemctl-status",
+    "systemctl-enable",
+    "journalctl-u-f",
+    "nginx-reload",
+    "systemctl-daemon-reload"
+   ],
+   "muonLam": [
+    "khởi động lại dịch vụ",
+    "restart nginx",
+    "dừng service linux",
+    "nạp lại cấu hình không ngắt kết nối"
+   ],
+   "tuKhoa": [
+    "systemctl restart",
+    "systemctl start",
+    "systemctl stop",
+    "reload",
+    "service"
+   ]
+  },
+  {
+   "slug": "systemctl-enable",
+   "ten": "systemctl enable",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cho dịch vụ tự chạy mỗi khi máy khởi động (disable để tắt); thêm `--now` để chạy luôn bây giờ.",
+   "moTa": "`enable` tạo symlink từ thư mục `*.wants/` tới file unit theo mục `[Install]` (thường `WantedBy=multi-user.target`), nhờ vậy dịch vụ được bật khi khởi động. Nó KHÔNG tự chạy dịch vụ ngay — trừ khi thêm `--now`. `disable` gỡ symlink. `mask` khoá hẳn, không ai start được (kể cả dịch vụ khác kéo theo) cho tới khi `unmask`.",
+   "lienTuong": "Như đặt báo thức hằng ngày: `enable` là cài báo thức cho sáng mai, `--now` là reo luôn bây giờ.",
+   "cuPhap": [
+    "sudo systemctl enable [--now] <unit>",
+    "sudo systemctl disable [--now] <unit>",
+    "systemctl is-enabled <unit>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--now",
+     "giai": "Kèm `enable`: chạy luôn; kèm `disable`: dừng luôn."
+    },
+    {
+     "co": "disable",
+     "giai": "Bỏ tự chạy khi khởi động."
+    },
+    {
+     "co": "is-enabled",
+     "giai": "In `enabled`/`disabled`/`masked`/`static`…"
+    },
+    {
+     "co": "mask / unmask",
+     "giai": "Khoá hẳn unit (trỏ tới /dev/null) / mở khoá."
+    },
+    {
+     "co": "--user",
+     "giai": "Bật dịch vụ của riêng user (cần `loginctl enable-linger` để chạy khi chưa đăng nhập)."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Ghi đè symlink đã tồn tại khi enable."
+    },
+    {
+     "co": "--runtime",
+     "giai": "Chỉ có hiệu lực tới lần khởi động lại kế tiếp."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bật và chạy luôn dịch vụ mới",
+     "lenh": "sudo systemctl enable --now myapp",
+     "giai": "Bước cuối khi cài một dịch vụ mới.",
+     "ketQua": "Created symlink /etc/systemd/system/multi-user.target.wants/myapp.service → /etc/systemd/system/myapp.service."
+    },
+    {
+     "tieuDe": "Kiểm tra có tự chạy khi khởi động không",
+     "lenh": "systemctl is-enabled nginx",
+     "giai": "Không cần sudo.",
+     "ketQua": "enabled"
+    },
+    {
+     "tieuDe": "Tắt tự chạy và dừng luôn",
+     "lenh": "sudo systemctl disable --now apache2",
+     "giai": "Hay dùng khi chuyển từ Apache sang nginx.",
+     "ketQua": "Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.\nExecuting: /usr/lib/systemd/systemd-sysv-install disable apache2\nRemoved \"/etc/systemd/system/multi-user.target.wants/apache2.service\"."
+    },
+    {
+     "tieuDe": "Khoá hẳn một dịch vụ",
+     "lenh": "sudo systemctl mask apache2",
+     "giai": "Không start được nữa cho tới khi `sudo systemctl unmask apache2`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The unit files have no installation config (WantedBy=, RequiredBy=, UpheldBy=, Also=, or Alias= settings in the [Install] section, and DefaultInstance= for template units).",
+     "nguyenNhan": "File unit thiếu mục `[Install]`.",
+     "sua": "Thêm `[Install]` với `WantedBy=multi-user.target`, chạy `daemon-reload` rồi enable lại."
+    },
+    {
+     "loi": "Failed to enable unit: Unit file myapp.service does not exist.",
+     "nguyenNhan": "File unit chưa có trong `/etc/systemd/system/` hoặc gõ sai tên.",
+     "sua": "Kiểm tra `ls /etc/systemd/system/myapp.service`, rồi `sudo systemctl daemon-reload`."
+    },
+    {
+     "loi": "Failed to start myapp.service: Unit myapp.service is masked.",
+     "nguyenNhan": "Dịch vụ đã bị `mask`.",
+     "sua": "`sudo systemctl unmask myapp` rồi start lại."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trạng thái `static` nghĩa là unit không có `[Install]` và chỉ chạy khi unit khác kéo theo — không cần (và không thể) enable."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Ubuntu/Debian có thể in thêm dòng \"Synchronizing state … SysV\" với dịch vụ còn script init cũ. macOS: `launchctl load -w`/`brew services start`; Windows: `Set-Service -StartupType Automatic`.",
+   "lienQuan": [
+    "systemctl-start-stop",
+    "systemctl-status",
+    "systemctl-daemon-reload",
+    "systemctl-list-units",
+    "loginctl"
+   ],
+   "muonLam": [
+    "cho dịch vụ tự chạy khi khởi động",
+    "tắt tự khởi động service",
+    "bật và chạy service ngay",
+    "khoá không cho service chạy"
+   ],
+   "tuKhoa": [
+    "systemctl enable",
+    "disable",
+    "mask",
+    "boot",
+    "WantedBy",
+    "autostart"
+   ]
+  },
+  {
+   "slug": "systemctl-daemon-reload",
+   "ten": "systemctl daemon-reload",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Bảo systemd đọc lại mọi file unit sau khi bạn tạo mới hoặc sửa file .service/.timer.",
+   "moTa": "systemd đọc file unit vào bộ nhớ. Khi bạn tạo hoặc sửa file trong `/etc/systemd/system/` bằng trình soạn thảo, systemd chưa biết gì cho tới khi chạy `sudo systemctl daemon-reload`. Lệnh này không khởi động lại dịch vụ nào; sau đó bạn vẫn phải `restart` dịch vụ để cấu hình mới có tác dụng. (`systemctl edit` tự làm bước reload cho bạn.)",
+   "lienTuong": "Như bảo thư ký cập nhật lại danh bạ sau khi bạn sửa số điện thoại: thư ký có sổ mới, nhưng chưa ai được gọi lại cả.",
+   "cuPhap": [
+    "sudo systemctl daemon-reload"
+   ],
+   "tuyChon": [
+    {
+     "co": "--user",
+     "giai": "Nạp lại unit của systemd user (`~/.config/systemd/user/`), không cần sudo."
+    },
+    {
+     "co": "-H, --host=<user@máy>",
+     "giai": "Thực hiện trên máy khác qua SSH."
+    },
+    {
+     "co": "--no-ask-password",
+     "giai": "Không hỏi mật khẩu (polkit), thiếu quyền thì báo lỗi luôn — dùng trong script."
+    },
+    {
+     "co": "daemon-reexec",
+     "giai": "Lệnh con khác: chạy lại chính systemd (sau khi nâng cấp gói systemd) — hiếm khi cần."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sau khi tạo file unit mới",
+     "lenh": "sudo systemctl daemon-reload",
+     "giai": "Không in gì là thành công."
+    },
+    {
+     "tieuDe": "Sửa unit rồi áp dụng",
+     "lenh": "sudo systemctl daemon-reload && sudo systemctl restart myapp",
+     "giai": "Hai bước luôn đi cùng nhau."
+    },
+    {
+     "tieuDe": "Quên reload thì status nhắc",
+     "lenh": "systemctl status myapp",
+     "giai": "Thấy cảnh báo này là biết phải reload.",
+     "ketQua": "Warning: The unit file, source configuration file or drop-ins of myapp.service changed on disk. Run 'systemctl daemon-reload' to reload units.\n● myapp.service - My Node API"
+    },
+    {
+     "tieuDe": "Dịch vụ của user",
+     "lenh": "systemctl --user daemon-reload",
+     "giai": "Cho file trong `~/.config/systemd/user/`."
+    },
+    {
+     "tieuDe": "Kiểm tra file unit trước khi reload",
+     "lenh": "systemd-analyze verify /etc/systemd/system/myapp.service",
+     "giai": "Báo lỗi chính tả khoá, đường dẫn ExecStart sai…",
+     "ketQua": "/etc/systemd/system/myapp.service:7: Unknown key name 'ExecStar' in section 'Service', ignoring.\nmyapp.service: Service has no ExecStart=, ExecStop=, or SuccessAction=. Refusing."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Sửa file unit, restart mà dịch vụ vẫn chạy theo cấu hình cũ",
+     "nguyenNhan": "Quên `daemon-reload`.",
+     "sua": "Chạy `sudo systemctl daemon-reload` rồi restart."
+    },
+    {
+     "loi": "Failed to reload daemon: Access denied",
+     "nguyenNhan": "Thiếu sudo với unit hệ thống.",
+     "sua": "Thêm `sudo`, hoặc dùng `--user` nếu là unit của user."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Dùng `sudo systemctl edit myapp` để sửa — nó tự `daemon-reload` khi bạn lưu."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Tương đương trên macOS: `launchctl unload` rồi `load` lại file plist.",
+   "lienQuan": [
+    "systemctl-edit",
+    "systemctl-start-stop",
+    "systemctl-cat",
+    "systemd-analyze",
+    "systemctl-enable"
+   ],
+   "muonLam": [
+    "áp dụng file service mới",
+    "systemd không nhận thay đổi file unit",
+    "nạp lại cấu hình systemd"
+   ],
+   "tuKhoa": [
+    "daemon-reload",
+    "systemd",
+    "unit file",
+    "reload units"
+   ]
+  },
+  {
+   "slug": "systemctl-list-units",
+   "ten": "systemctl list-units",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê các unit systemd đang nạp (dịch vụ, timer, socket…) kèm trạng thái — lọc theo loại hoặc trạng thái.",
+   "moTa": "`systemctl list-units` (hoặc gõ `systemctl` trần) in bảng các unit đang có trong bộ nhớ: cột LOAD (nạp được file chưa), ACTIVE/SUB (đang chạy, đã thoát, lỗi…), DESCRIPTION. Hay dùng kèm `--type=service` để chỉ xem dịch vụ, `--state=running` để xem cái đang chạy. Muốn xem cả unit đã cài nhưng chưa nạp, dùng `systemctl list-unit-files`.",
+   "lienTuong": "Như bảng phân công trực ở cơ quan: ai đang trực, ai nghỉ, ai báo ốm.",
+   "cuPhap": [
+    "systemctl list-units [mẫu...] [tuỳ chọn]",
+    "systemctl list-unit-files [mẫu...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --type=<loại>",
+     "giai": "Lọc theo loại: `service`, `timer`, `socket`, `mount`…"
+    },
+    {
+     "co": "--state=<trạng-thái>",
+     "giai": "Lọc theo trạng thái: `running`, `failed`, `inactive`, `exited`…"
+    },
+    {
+     "co": "-a, --all",
+     "giai": "Hiện cả unit không hoạt động."
+    },
+    {
+     "co": "--failed",
+     "giai": "Viết tắt của `--state=failed`."
+    },
+    {
+     "co": "--no-legend",
+     "giai": "(Cách viết cũ của `--legend=no`, vẫn dùng được.) Bỏ dòng tiêu đề và chú thích — dễ đưa vào `awk`."
+    },
+    {
+     "co": "--no-pager",
+     "giai": "In thẳng, không phân trang."
+    },
+    {
+     "co": "-l, --full",
+     "giai": "Không cắt ngắn tên và mô tả dài."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem các dịch vụ đang chạy",
+     "lenh": "systemctl list-units --type=service --state=running",
+     "giai": "Cột đầu là tên unit.",
+     "ketQua": "  UNIT                 LOAD   ACTIVE SUB     DESCRIPTION\n  cron.service         loaded active running Regular background program processing daemon\n  nginx.service        loaded active running A high performance web server and a reverse proxy server\n  ssh.service          loaded active running OpenBSD Secure Shell server\n\nLegend: LOAD   → Reflects whether the unit definition was properly loaded.\n        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.\n        SUB    → The low-level unit activation state, values depend on unit type.\n\n3 loaded units listed."
+    },
+    {
+     "tieuDe": "Tìm dịch vụ theo mẫu tên",
+     "lenh": "systemctl list-units 'php*' --all",
+     "giai": "Đặt mẫu trong nháy đơn để shell không tự mở rộng."
+    },
+    {
+     "tieuDe": "Xem dịch vụ nào bật khi khởi động",
+     "lenh": "systemctl list-unit-files --type=service --state=enabled",
+     "giai": "Khác list-units: liệt kê theo FILE đã cài.",
+     "ketQua": "UNIT FILE          STATE   PRESET\ncron.service       enabled enabled\nnginx.service      enabled enabled\nssh.service        enabled enabled\n\n3 unit files listed."
+    },
+    {
+     "tieuDe": "Chỉ lấy tên để dùng trong script",
+     "lenh": "systemctl list-units --type=service --state=running --no-legend --plain | awk '{print $1}'",
+     "giai": "`--plain` bỏ ký hiệu ● ở đầu dòng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "0 loaded units listed. Pass --all to see loaded but inactive units, too.",
+     "nguyenNhan": "Bộ lọc không khớp unit nào đang hoạt động.",
+     "sua": "Thêm `--all`, hoặc xem file đã cài bằng `list-unit-files`."
+    },
+    {
+     "loi": "System has not been booted with systemd as init system (PID 1). Can't operate.",
+     "nguyenNhan": "Đang ở trong container Docker hoặc WSL chưa bật systemd — ở đó không có systemd chạy làm PID 1.",
+     "sua": "Trong container, chạy tiến trình trực tiếp (hoặc dùng `docker logs`/`docker restart`); trên WSL bật `systemd=true` trong `/etc/wsl.conf` rồi `wsl --shutdown`."
+    }
+   ],
+   "canhBao": [],
+   "khacBiet": "Chỉ Linux dùng systemd. macOS: `launchctl list`; Windows: `Get-Service`.",
+   "lienQuan": [
+    "systemctl-status",
+    "systemctl-failed",
+    "systemctl-list-timers",
+    "systemctl-enable"
+   ],
+   "muonLam": [
+    "liệt kê dịch vụ đang chạy",
+    "xem service nào bật khi khởi động",
+    "tìm tên service",
+    "liệt kê unit systemd"
+   ],
+   "tuKhoa": [
+    "list-units",
+    "list-unit-files",
+    "systemd",
+    "services",
+    "units"
+   ]
+  },
+  {
+   "slug": "systemctl-edit",
+   "ten": "systemctl edit",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Ghi đè một phần cấu hình dịch vụ bằng file drop-in (override.conf) mà không đụng file gốc của gói.",
+   "moTa": "`sudo systemctl edit nginx` mở trình soạn thảo để tạo `/etc/systemd/system/nginx.service.d/override.conf`. Những dòng bạn viết sẽ đè lên file gốc, nên khi gói nginx nâng cấp thay file gốc, tuỳ chỉnh của bạn vẫn còn. Lưu xong, systemctl tự `daemon-reload`. Thêm `--full` để sửa thẳng cả file unit (chép sang /etc), `--force --full` để tạo unit mới.",
+   "lienTuong": "Như dán giấy nhớ lên trang sách thư viện: nội dung sách giữ nguyên, ai đọc cũng thấy phần ghi chú của bạn đè lên.",
+   "cuPhap": [
+    "sudo systemctl edit <unit>",
+    "sudo systemctl edit --full <unit>",
+    "sudo systemctl revert <unit>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--full",
+     "giai": "Sửa toàn bộ file unit (bản sao trong /etc/systemd/system) thay vì drop-in."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Tạo unit mới nếu chưa tồn tại (thường dùng `--force --full`)."
+    },
+    {
+     "co": "--drop-in=<tên>",
+     "giai": "Đặt tên file drop-in khác `override.conf`."
+    },
+    {
+     "co": "--runtime",
+     "giai": "Ghi vào /run — mất khi khởi động lại máy."
+    },
+    {
+     "co": "--user",
+     "giai": "Sửa unit của systemd user."
+    },
+    {
+     "co": "revert",
+     "giai": "Lệnh con: xoá mọi drop-in và bản sao trong /etc, trả unit về bản gốc của gói."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cho dịch vụ tự khởi động lại khi chết",
+     "lenh": "sudo systemctl edit myapp",
+     "giai": "Viết vào giữa hai dòng chú thích: `[Service]` và `Restart=on-failure`, lưu lại, rồi `sudo systemctl restart myapp`.",
+     "ketQua": "### Editing /etc/systemd/system/myapp.service.d/override.conf\n### Anything between here and the comment below will become the contents of the drop-in file\n\n[Service]\nRestart=on-failure\n\n### Edits below this comment will be discarded"
+    },
+    {
+     "tieuDe": "Thêm biến môi trường cho dịch vụ",
+     "lenh": "sudo systemctl edit myapp",
+     "giai": "Trong override viết `[Service]` và `Environment=NODE_ENV=production`."
+    },
+    {
+     "tieuDe": "Xem kết quả gộp",
+     "lenh": "systemctl cat myapp",
+     "giai": "Thấy file gốc và drop-in nối tiếp nhau.",
+     "ketQua": "# /etc/systemd/system/myapp.service\n[Unit]\nDescription=My Node API\n\n[Service]\nExecStart=/usr/bin/node /srv/myapp/server.js\n\n# /etc/systemd/system/myapp.service.d/override.conf\n[Service]\nRestart=on-failure"
+    },
+    {
+     "tieuDe": "Tạo dịch vụ mới từ đầu",
+     "lenh": "sudo systemctl edit --force --full myapp.service",
+     "giai": "Mở file trống tại /etc/systemd/system/myapp.service."
+    },
+    {
+     "tieuDe": "Huỷ mọi tuỳ chỉnh",
+     "lenh": "sudo systemctl revert nginx",
+     "giai": "Về lại cấu hình gốc của gói."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đã lưu mà override.conf vẫn trống",
+     "nguyenNhan": "Viết nội dung ở DƯỚI dòng \"Edits below this comment will be discarded\".",
+     "sua": "Viết vào khoảng giữa hai dòng chú thích phía trên."
+    },
+    {
+     "loi": "Đè `ExecStart=` trong override bị lỗi \"Service has more than one ExecStart= setting\"",
+     "nguyenNhan": "ExecStart là danh sách; viết thêm là cộng dồn chứ không thay.",
+     "sua": "Viết một dòng `ExecStart=` trống trước để xoá giá trị cũ, rồi dòng `ExecStart=...` mới."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đổi trình soạn thảo: `sudo SYSTEMD_EDITOR=nano systemctl edit myapp` (hoặc đặt biến `EDITOR`)."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Không có tương đương trực tiếp trên macOS/Windows.",
+   "lienQuan": [
+    "systemctl-cat",
+    "systemctl-daemon-reload",
+    "systemctl-start-stop",
+    "systemd-analyze"
+   ],
+   "muonLam": [
+    "sửa cấu hình service an toàn",
+    "thêm biến môi trường cho service",
+    "cho service tự restart khi lỗi",
+    "tạo file service mới"
+   ],
+   "tuKhoa": [
+    "systemctl edit",
+    "override.conf",
+    "drop-in",
+    "unit file",
+    "Restart=on-failure"
+   ]
+  },
+  {
+   "slug": "systemctl-cat",
+   "ten": "systemctl cat",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In nội dung file unit của một dịch vụ cùng mọi drop-in đè lên nó — biết chính xác systemd đang dùng cấu hình gì.",
+   "moTa": "`systemctl cat <unit>` tìm file unit thật (ở /usr/lib/systemd/system, /etc/systemd/system…) và in ra, mỗi file có dòng `# đường/dẫn` ở đầu, nối tiếp là các file drop-in trong thư mục `.d/`. Không cần nhớ file nằm ở đâu, và thấy ngay tuỳ chỉnh nào đang đè lên bản gốc.",
+   "lienTuong": "Như xin bản sao hợp đồng kèm mọi phụ lục: đọc một lèo là biết điều khoản nào đang có hiệu lực.",
+   "cuPhap": [
+    "systemctl cat <unit...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--user",
+     "giai": "Xem unit của systemd user."
+    },
+    {
+     "co": "-H, --host=<user@máy>",
+     "giai": "Xem trên máy khác qua SSH."
+    },
+    {
+     "co": "--no-pager",
+     "giai": "In thẳng ra, không phân trang."
+    },
+    {
+     "co": "--with-dependencies",
+     "giai": "In thêm file của các unit mà unit này phụ thuộc."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem unit của nginx",
+     "lenh": "systemctl cat nginx",
+     "giai": "Dòng đầu là đường dẫn file thật.",
+     "ketQua": "# /usr/lib/systemd/system/nginx.service\n[Unit]\nDescription=A high performance web server and a reverse proxy server\nDocumentation=man:nginx(8)\nAfter=network-online.target remote-fs.target nss-lookup.target\n\n[Service]\nType=forking\nPIDFile=/run/nginx.pid\nExecStartPre=/usr/sbin/nginx -t -q -g 'daemon on; master_process on;'\nExecStart=/usr/sbin/nginx -g 'daemon on; master_process on;'"
+    },
+    {
+     "tieuDe": "Thấy cả tuỳ chỉnh đè lên",
+     "lenh": "systemctl cat myapp",
+     "giai": "Phần `# …/myapp.service.d/override.conf` là drop-in.",
+     "ketQua": "# /etc/systemd/system/myapp.service\n[Unit]\nDescription=My Node API\n\n# /etc/systemd/system/myapp.service.d/override.conf\n[Service]\nRestart=on-failure"
+    },
+    {
+     "tieuDe": "Lấy đúng một giá trị đang hiệu lực",
+     "lenh": "systemctl show -p ExecStart --value myapp",
+     "giai": "`show` in giá trị sau khi đã gộp mọi file."
+    },
+    {
+     "tieuDe": "Xem unit của timer",
+     "lenh": "systemctl cat apt-daily.timer",
+     "giai": "Thấy lịch `OnCalendar=` của timer."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No files found for myap.service.",
+     "nguyenNhan": "Sai tên unit.",
+     "sua": "Tìm đúng tên: `systemctl list-unit-files | grep my`."
+    },
+    {
+     "loi": "Nội dung in ra khác file vừa sửa",
+     "nguyenNhan": "File đã sửa trên đĩa nhưng chưa `daemon-reload` (systemctl cat có in cảnh báo).",
+     "sua": "Chạy `sudo systemctl daemon-reload`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`systemctl show <unit>` liệt kê MỌI thuộc tính (kể cả mặc định), dùng `-p Tên` để lọc."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. macOS: `launchctl print system/<nhãn>` hoặc đọc thẳng file .plist.",
+   "lienQuan": [
+    "systemctl-edit",
+    "systemctl-status",
+    "systemctl-daemon-reload",
+    "cat"
+   ],
+   "muonLam": [
+    "xem file service nằm ở đâu",
+    "xem cấu hình unit systemd",
+    "xem override của service"
+   ],
+   "tuKhoa": [
+    "systemctl cat",
+    "unit file",
+    "drop-in",
+    "systemctl show"
+   ]
+  },
+  {
+   "slug": "systemctl-list-timers",
+   "ten": "systemctl list-timers",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê các timer systemd (thay cho cron): lần chạy tới, còn bao lâu, lần chạy trước và dịch vụ nó kích hoạt.",
+   "moTa": "Timer systemd là \"cron đời mới\": một file `.timer` hẹn giờ kích hoạt một file `.service`. `systemctl list-timers` in bảng NEXT (lần chạy tới), LEFT (còn bao lâu), LAST (lần chạy trước), PASSED, UNIT và ACTIVATES. Ưu điểm so với cron: log của mỗi lần chạy nằm trong journal, có thể bù lần chạy bị lỡ khi máy tắt (`Persistent=true`).",
+   "lienTuong": "Như bảng lịch tàu ở ga: chuyến kế tiếp mấy giờ, còn bao lâu, chuyến trước chạy lúc nào.",
+   "cuPhap": [
+    "systemctl list-timers [mẫu...] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a, --all",
+     "giai": "Hiện cả timer đang không hoạt động."
+    },
+    {
+     "co": "--user",
+     "giai": "Timer của systemd user."
+    },
+    {
+     "co": "--no-pager",
+     "giai": "In thẳng, không phân trang."
+    },
+    {
+     "co": "--no-legend",
+     "giai": "(Cách viết cũ của `--legend=no`, vẫn dùng được.) Bỏ dòng tiêu đề và dòng tổng kết."
+    },
+    {
+     "co": "-l, --full",
+     "giai": "Không cắt ngắn tên dài."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem lịch các timer",
+     "lenh": "systemctl list-timers",
+     "giai": "Sắp xếp theo lần chạy kế tiếp.",
+     "ketQua": "NEXT                        LEFT LAST                        PASSED UNIT             ACTIVATES\nMon 2026-11-30 12:00:00 +07 47min Mon 2026-11-30 06:00:12 +07 5h ago backup.timer     backup.service\nTue 2026-12-01 00:00:00 +07 12h   Mon 2026-11-30 00:00:03 +07 11h ago logrotate.timer  logrotate.service\n\n2 timers listed.\nPass --all to see loaded but inactive timers, too."
+    },
+    {
+     "tieuDe": "Xem một timer cụ thể",
+     "lenh": "systemctl list-timers backup.timer",
+     "giai": "Lọc theo tên."
+    },
+    {
+     "tieuDe": "Kiểm tra biểu thức lịch trước khi dùng",
+     "lenh": "systemd-analyze calendar \"Mon..Fri *-*-* 09:00\"",
+     "giai": "Biết chính xác lần chạy tới.",
+     "ketQua": "  Original form: Mon..Fri *-*-* 09:00\nNormalized form: Mon..Fri *-*-* 09:00:00\n    Next elapse: Mon 2026-11-30 09:00:00 +07\n       From now: 13h left"
+    },
+    {
+     "tieuDe": "Xem log lần chạy gần nhất của timer",
+     "lenh": "journalctl -u backup.service -n 20",
+     "giai": "Log nằm ở service mà timer kích hoạt, không phải ở timer."
+    },
+    {
+     "tieuDe": "Bật một timer",
+     "lenh": "sudo systemctl enable --now backup.timer",
+     "giai": "Enable file .timer, KHÔNG enable file .service."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Timer có trong danh sách nhưng cột NEXT ghi \"-\"",
+     "nguyenNhan": "Timer chưa được start/enable hoặc lịch không còn lần chạy nào.",
+     "sua": "`sudo systemctl enable --now <tên>.timer`; kiểm tra lịch bằng `systemd-analyze calendar`."
+    },
+    {
+     "loi": "Service do timer chạy báo \"failed\"",
+     "nguyenNhan": "Lệnh trong service lỗi (đường dẫn, quyền, biến môi trường khác với khi chạy tay).",
+     "sua": "Xem `journalctl -u <tên>.service`; nhớ systemd không đọc `~/.bashrc` nên PATH khác."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm `Persistent=true` trong `[Timer]` để timer bù lần chạy bị lỡ khi máy đang tắt."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Tương đương cũ là `crontab -l`. macOS dùng `launchd` với khoá StartCalendarInterval; Windows dùng Task Scheduler (`schtasks`).",
+   "lienQuan": [
+    "crontab",
+    "systemd-run",
+    "systemd-analyze",
+    "systemctl-enable",
+    "journalctl-u-f"
+   ],
+   "muonLam": [
+    "xem lịch chạy định kỳ systemd",
+    "thay cron bằng systemd timer",
+    "xem timer chạy lần cuối khi nào"
+   ],
+   "tuKhoa": [
+    "list-timers",
+    "systemd timer",
+    "OnCalendar",
+    "cron",
+    "schedule"
+   ]
+  },
+  {
+   "slug": "journalctl",
+   "ten": "journalctl",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đọc log tập trung của systemd (journal): lọc theo dịch vụ, mức độ, thời gian, lần khởi động.",
+   "moTa": "Trên Linux dùng systemd, log của kernel, các dịch vụ và chương trình đều đổ về journal (lưu nhị phân ở `/var/log/journal` hoặc `/run/log/journal`). `journalctl` đọc kho đó và lọc rất mạnh: theo unit (`-u`), mức độ (`-p err`), khoảng thời gian (`--since`/`--until`), lần khởi động (`-b`), từ khoá (`-g`). Mặc định nó mở trình phân trang `less` từ dòng cũ nhất; `-e` nhảy xuống cuối, `-r` đảo ngược mới nhất lên trước.",
+   "lienTuong": "Như camera an ninh của cả toà nhà ghi vào một ổ chung: muốn xem cửa nào, giờ nào thì tua đúng chỗ đó.",
+   "cuPhap": [
+    "journalctl [tuỳ chọn] [khớp-trường...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --unit=<unit>",
+     "giai": "Chỉ log của một dịch vụ (dùng được nhiều lần)."
+    },
+    {
+     "co": "-f, --follow",
+     "giai": "Đứng chờ và in log mới theo thời gian thực."
+    },
+    {
+     "co": "-n, --lines=<N>",
+     "giai": "Chỉ N dòng cuối."
+    },
+    {
+     "co": "-e, --pager-end",
+     "giai": "Mở trình phân trang và nhảy thẳng xuống cuối."
+    },
+    {
+     "co": "-b, --boot[=<ID>]",
+     "giai": "Log của lần khởi động hiện tại; `-b -1` là lần trước (máy phải lưu journal lâu dài)."
+    },
+    {
+     "co": "-p, --priority=<mức>",
+     "giai": "Lọc theo mức: `emerg`, `alert`, `crit`, `err`, `warning`, `notice`, `info`, `debug` (lấy mức đó và nghiêm trọng hơn)."
+    },
+    {
+     "co": "-S, --since / -U, --until",
+     "giai": "Khoảng thời gian: `\"2026-11-30 08:00\"`, `\"1 hour ago\"`, `today`, `yesterday`."
+    },
+    {
+     "co": "-g, --grep=<mẫu>",
+     "giai": "Chỉ dòng có nội dung khớp biểu thức chính quy."
+    },
+    {
+     "co": "-o, --output=<kiểu>",
+     "giai": "`short-iso`, `cat` (chỉ nội dung), `json`, `json-pretty`, `verbose`."
+    },
+    {
+     "co": "-k, --dmesg",
+     "giai": "Chỉ log kernel của lần khởi động này."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "50 dòng mới nhất của toàn hệ thống",
+     "lenh": "sudo journalctl -n 50 --no-pager",
+     "giai": "Mỗi dòng: thời gian, tên máy, tiến trình[PID], nội dung.",
+     "ketQua": "Nov 30 10:02:09 vps systemd[1]: Started myapp.service - My Node API.\nNov 30 10:02:11 vps node[2311]: Error: listen EADDRINUSE: address already in use :::3000\nNov 30 10:02:11 vps systemd[1]: myapp.service: Main process exited, code=exited, status=1/FAILURE\nNov 30 10:02:11 vps systemd[1]: myapp.service: Failed with result 'exit-code'."
+    },
+    {
+     "tieuDe": "Chỉ lỗi từ lần khởi động này",
+     "lenh": "sudo journalctl -b -p err",
+     "giai": "Cách nhanh nhất để thấy \"có gì hỏng không\"."
+    },
+    {
+     "tieuDe": "Log của một dịch vụ trong một khoảng giờ",
+     "lenh": "journalctl -u nginx --since \"2026-11-30 08:00\" --until \"2026-11-30 09:00\"",
+     "giai": "Cần quyền đọc journal (sudo hoặc nhóm systemd-journal)."
+    },
+    {
+     "tieuDe": "Tìm theo từ khoá trong 1 giờ qua",
+     "lenh": "sudo journalctl --since \"1 hour ago\" -g \"Out of memory|Killed process\"",
+     "giai": "`-g` nhận biểu thức chính quy."
+    },
+    {
+     "tieuDe": "Xem log của lần khởi động trước (máy vừa tự khởi động lại)",
+     "lenh": "sudo journalctl -b -1 -e",
+     "giai": "Đọc những dòng cuối trước khi máy tắt."
+    },
+    {
+     "tieuDe": "Xuất JSON để xử lý tiếp",
+     "lenh": "journalctl -u myapp -n 1 -o json-pretty",
+     "giai": "Thấy mọi trường như `_PID`, `PRIORITY`, `MESSAGE`."
+    },
+    {
+     "tieuDe": "Khi chưa có log nào khớp",
+     "lenh": "journalctl -u myap",
+     "giai": "Gõ sai tên unit không báo lỗi, chỉ in dòng này.",
+     "ketQua": "-- No entries --"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Hint: You are currently not seeing messages from other users and the system.\n      Users in groups 'adm', 'systemd-journal' can see all messages.",
+     "nguyenNhan": "User thường chỉ xem được log của chính mình.",
+     "sua": "Chạy với `sudo`, hoặc thêm user vào nhóm: `sudo usermod -aG systemd-journal $USER` rồi đăng nhập lại."
+    },
+    {
+     "loi": "-- No entries --",
+     "nguyenNhan": "Sai tên unit, hoặc khoảng thời gian/lọc không khớp dòng nào.",
+     "sua": "Kiểm tra tên bằng `systemctl list-units | grep <tên>`; bỏ bớt điều kiện lọc."
+    },
+    {
+     "loi": "Specifying boot ID or boot offset has no effect, no persistent journal was found.",
+     "nguyenNhan": "Journal chỉ lưu trong RAM (`/run/log/journal`), khởi động lại là mất, nên không có `-b -1`.",
+     "sua": "Tạo thư mục lưu lâu dài: `sudo mkdir -p /var/log/journal && sudo systemctl restart systemd-journald`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`journalctl -xeu <dịch-vụ>` là tổ hợp systemd hay gợi ý: nhảy cuối (-e), kèm giải thích (-x), của unit (-u).",
+    "Thêm `--no-pager` khi dùng trong script hoặc khi muốn chép output."
+   ],
+   "khacBiet": "Chỉ có trên Linux dùng systemd. Máy không dùng systemd (Alpine, container) đọc file trong `/var/log/`. macOS dùng `log show`/`log stream`; Windows dùng `Get-WinEvent` hoặc Event Viewer.",
+   "lienQuan": [
+    "journalctl-u-f",
+    "journalctl-vacuum",
+    "systemctl-status",
+    "dmesg",
+    "logger"
+   ],
+   "muonLam": [
+    "xem log hệ thống linux",
+    "xem log lỗi gần đây",
+    "lọc log theo thời gian",
+    "xem log lần khởi động trước",
+    "tìm log theo từ khoá"
+   ],
+   "tuKhoa": [
+    "journalctl",
+    "journald",
+    "systemd log",
+    "syslog",
+    "logs"
+   ]
+  },
+  {
+   "slug": "journalctl-u-f",
+   "ten": "journalctl -u -f",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Canh log của MỘT dịch vụ theo thời gian thực — kiểu `tail -f` cho dịch vụ systemd.",
+   "moTa": "`journalctl -u myapp -f` in vài dòng log gần nhất của dịch vụ rồi đứng chờ, có dòng mới là hiện ngay; thoát bằng Ctrl+C. Đây là cách xem console của ứng dụng Node/Python đang chạy dưới systemd, vì mọi thứ chương trình in ra stdout/stderr đều vào journal. Kết hợp `-n` để chọn số dòng ban đầu và `-o cat` để bỏ phần đầu dòng cho dễ đọc.",
+   "lienTuong": "Như ngồi trước màn hình camera của đúng một cửa hàng, chuyện gì xảy ra là thấy ngay.",
+   "cuPhap": [
+    "journalctl -u <unit> -f [-n N] [-o kiểu]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --unit=<unit>",
+     "giai": "Dịch vụ cần xem; lặp lại để xem nhiều dịch vụ trộn chung."
+    },
+    {
+     "co": "-f, --follow",
+     "giai": "Đứng chờ log mới."
+    },
+    {
+     "co": "-n, --lines=<N>",
+     "giai": "Số dòng cũ hiện trước khi bắt đầu canh (mặc định 10)."
+    },
+    {
+     "co": "-o cat",
+     "giai": "Chỉ in nội dung log, bỏ ngày giờ/tên máy/PID."
+    },
+    {
+     "co": "-p, --priority=<mức>",
+     "giai": "Chỉ canh dòng từ mức này trở lên, vd `-p warning`."
+    },
+    {
+     "co": "--since=<thời-điểm>",
+     "giai": "Bắt đầu từ một thời điểm, vd `--since \"10 min ago\"`."
+    },
+    {
+     "co": "--user-unit=<unit>",
+     "giai": "Canh dịch vụ của systemd user (không cần sudo)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Canh log ứng dụng",
+     "lenh": "sudo journalctl -u myapp -f",
+     "giai": "Gọi API từ trình duyệt và thấy log hiện ra. Ctrl+C để thoát.",
+     "ketQua": "Nov 30 10:05:12 vps node[2398]: Server listening on :3000\nNov 30 10:05:20 vps node[2398]: GET /api/health 200 3ms\nNov 30 10:05:21 vps node[2398]: POST /api/login 401 12ms"
+    },
+    {
+     "tieuDe": "Canh log ngay sau khi restart",
+     "lenh": "sudo systemctl restart myapp && sudo journalctl -u myapp -f -n 0",
+     "giai": "`-n 0`: chỉ hiện dòng mới từ lúc này, không lẫn log cũ."
+    },
+    {
+     "tieuDe": "Chỉ nội dung, dễ đọc",
+     "lenh": "sudo journalctl -u myapp -f -o cat",
+     "giai": "Giống hệt những gì app in ra console.",
+     "ketQua": "Server listening on :3000\nGET /api/health 200 3ms"
+    },
+    {
+     "tieuDe": "Canh nginx và ứng dụng cùng lúc",
+     "lenh": "sudo journalctl -u nginx -u myapp -f",
+     "giai": "Dòng của hai dịch vụ trộn theo thời gian."
+    },
+    {
+     "tieuDe": "Canh và lọc thêm bằng grep",
+     "lenh": "sudo journalctl -u myapp -f -o cat | grep --line-buffered -i error",
+     "giai": "`--line-buffered` để grep đẩy dòng ra ngay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Hint: You are currently not seeing messages from other users and the system.\n      Users in groups 'adm', 'systemd-journal' can see all messages.",
+     "nguyenNhan": "User thường chỉ xem được log của chính mình.",
+     "sua": "Chạy với `sudo`, hoặc thêm user vào nhóm: `sudo usermod -aG systemd-journal $USER` rồi đăng nhập lại."
+    },
+    {
+     "loi": "Ứng dụng in log mà journal không thấy, hoặc hiện chậm",
+     "nguyenNhan": "Chương trình đệm stdout (hay gặp với Python khi không có terminal).",
+     "sua": "Python: đặt `Environment=PYTHONUNBUFFERED=1` trong unit; hoặc ứng dụng tự ghi log từng dòng."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Log của ứng dụng chạy bằng PM2 hay Docker KHÔNG nằm ở đây: dùng `pm2 logs` hoặc `docker logs -f`."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Với file log thường dùng `tail -F`. macOS: `log stream --predicate 'process == \"node\"'`.",
+   "lienQuan": [
+    "journalctl",
+    "tail-f",
+    "systemctl-status",
+    "docker-logs",
+    "pm2"
+   ],
+   "muonLam": [
+    "xem log service theo thời gian thực",
+    "theo dõi log ứng dụng node trên vps",
+    "canh log sau khi restart"
+   ],
+   "tuKhoa": [
+    "journalctl -f",
+    "journalctl -u",
+    "follow",
+    "live log",
+    "tail"
+   ]
+  },
+  {
+   "slug": "journalctl-vacuum",
+   "ten": "journalctl --vacuum-size",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Dọn journal cũ cho nhẹ ổ đĩa: giữ dưới một dung lượng, một khoảng thời gian hoặc một số file.",
+   "moTa": "Journal có thể phình tới vài GB trên VPS nhỏ. `journalctl --disk-usage` cho biết đang chiếm bao nhiêu; `--vacuum-size=500M` xoá các file journal ĐÃ LƯU TRỮ (archived) cũ nhất cho tới khi tổng dưới 500 MB; `--vacuum-time=2weeks` xoá log cũ hơn 2 tuần. File journal đang ghi không bị xoá, nên thường chạy `--rotate` trước. Muốn giới hạn lâu dài thì đặt `SystemMaxUse=` trong `/etc/systemd/journald.conf`.",
+   "lienTuong": "Như dọn kho giấy tờ cũ: giữ lại những năm gần nhất, đem huỷ chồng giấy quá hạn.",
+   "cuPhap": [
+    "sudo journalctl --vacuum-size=<dung-lượng>",
+    "sudo journalctl --vacuum-time=<thời-gian>",
+    "journalctl --disk-usage"
+   ],
+   "tuyChon": [
+    {
+     "co": "--disk-usage",
+     "giai": "Xem journal đang chiếm bao nhiêu chỗ."
+    },
+    {
+     "co": "--vacuum-size=<dung-lượng>",
+     "giai": "Xoá file cũ cho tới khi tổng dưới mức, vd `500M`, `1G`."
+    },
+    {
+     "co": "--vacuum-time=<thời-gian>",
+     "giai": "Xoá log cũ hơn mốc, vd `7d`, `2weeks`, `1month`."
+    },
+    {
+     "co": "--vacuum-files=<số>",
+     "giai": "Chỉ giữ lại N file journal đã lưu trữ."
+    },
+    {
+     "co": "--rotate",
+     "giai": "Đóng file đang ghi thành file lưu trữ để vacuum dọn được luôn."
+    },
+    {
+     "co": "--flush",
+     "giai": "Chuyển log đang nằm ở /run sang /var/log/journal."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem journal chiếm bao nhiêu",
+     "lenh": "journalctl --disk-usage",
+     "giai": "Không cần sudo để xem.",
+     "ketQua": "Archived and active journals take up 1.2G in the file system."
+    },
+    {
+     "tieuDe": "Giảm xuống dưới 500 MB",
+     "lenh": "sudo journalctl --rotate && sudo journalctl --vacuum-size=500M",
+     "giai": "In từng file bị xoá và tổng dung lượng giải phóng.",
+     "ketQua": "Deleted archived journal /var/log/journal/3f2a9c1e5b7d4e0f8a6b2c4d1e3f5a7b/system@00061b2c3d4e5f6a-1a2b3c4d5e6f7a8b.journal~ (128.0M).\nVacuuming done, freed 704.0M of archived journals from /var/log/journal/3f2a9c1e5b7d4e0f8a6b2c4d1e3f5a7b."
+    },
+    {
+     "tieuDe": "Chỉ giữ log 2 tuần gần nhất",
+     "lenh": "sudo journalctl --vacuum-time=2weeks",
+     "giai": "Phù hợp VPS ít dung lượng."
+    },
+    {
+     "tieuDe": "Đặt giới hạn lâu dài",
+     "lenh": "sudo nano /etc/systemd/journald.conf",
+     "giai": "Bỏ dấu `#` và sửa dòng `SystemMaxUse=500M`, lưu lại, rồi chạy `sudo systemctl restart systemd-journald`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Vacuuming done, freed 0B of archived journals from /var/log/journal/…",
+     "nguyenNhan": "Chưa có file journal nào được lưu trữ (toàn bộ nằm trong file đang ghi).",
+     "sua": "Chạy `sudo journalctl --rotate` trước rồi vacuum lại."
+    },
+    {
+     "loi": "Ổ đĩa đầy lại sau vài ngày",
+     "nguyenNhan": "Vacuum chỉ dọn một lần.",
+     "sua": "Đặt `SystemMaxUse=` (và có thể `MaxRetentionSec=`) trong /etc/systemd/journald.conf."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Log đã vacuum là XOÁ VĨNH VIỄN — mất dấu vết điều tra sự cố/bảo mật trong khoảng đó. Nếu đang điều tra sự cố, xuất log cần giữ ra file trước (`journalctl --since ... > su-co.log`)."
+    }
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. File log văn bản trong /var/log do `logrotate` dọn, không phải journalctl.",
+   "lienQuan": [
+    "journalctl",
+    "logrotate",
+    "df",
+    "du",
+    "ncdu"
+   ],
+   "muonLam": [
+    "dọn log systemd đầy ổ đĩa",
+    "giảm dung lượng journal",
+    "xem log hệ thống chiếm bao nhiêu",
+    "giới hạn kích thước journal"
+   ],
+   "tuKhoa": [
+    "vacuum-size",
+    "vacuum-time",
+    "disk-usage",
+    "journald.conf",
+    "SystemMaxUse"
+   ]
+  },
+  {
+   "slug": "systemd-analyze",
+   "ten": "systemd-analyze",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Phân tích systemd: máy khởi động mất bao lâu, dịch vụ nào chậm, kiểm lỗi file unit, thử biểu thức lịch timer.",
+   "moTa": "`systemd-analyze` gõ trần in tổng thời gian khởi động (kernel + userspace). `blame` xếp các unit theo thời gian khởi động, `critical-chain` cho thấy chuỗi phụ thuộc làm chậm nhất. Ngoài ra nó là bộ công cụ kiểm tra: `verify` soát lỗi file unit, `calendar`/`timespan` thử biểu thức thời gian cho timer, `security` chấm điểm mức cô lập (sandbox) của dịch vụ.",
+   "lienTuong": "Như bảng bấm giờ của huấn luyện viên: vận động viên nào chạy chậm, đoạn nào kéo cả đội chậm theo.",
+   "cuPhap": [
+    "systemd-analyze [lệnh-con] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "blame",
+     "giai": "Liệt kê unit theo thời gian khởi động, chậm nhất lên đầu."
+    },
+    {
+     "co": "critical-chain [unit]",
+     "giai": "Chuỗi unit trên \"đường găng\" của quá trình khởi động."
+    },
+    {
+     "co": "verify <file>",
+     "giai": "Kiểm tra lỗi cú pháp và đường dẫn trong file unit."
+    },
+    {
+     "co": "calendar <biểu-thức>",
+     "giai": "Chuẩn hoá biểu thức `OnCalendar=` và cho biết lần chạy tới."
+    },
+    {
+     "co": "timespan <khoảng>",
+     "giai": "Đổi chuỗi khoảng thời gian (vd `1h30min`) để kiểm tra."
+    },
+    {
+     "co": "security [unit]",
+     "giai": "Chấm điểm mức phơi nhiễm (exposure) của dịch vụ, gợi ý tuỳ chọn sandbox."
+    },
+    {
+     "co": "plot",
+     "giai": "Xuất biểu đồ SVG quá trình khởi động."
+    },
+    {
+     "co": "--user",
+     "giai": "Phân tích systemd của user."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Máy khởi động mất bao lâu",
+     "lenh": "systemd-analyze",
+     "giai": "Tổng thời gian chia theo kernel và userspace.",
+     "ketQua": "Startup finished in 2.512s (kernel) + 6.103s (userspace) = 8.615s\ngraphical.target reached after 6.090s in userspace."
+    },
+    {
+     "tieuDe": "Dịch vụ nào chậm nhất",
+     "lenh": "systemd-analyze blame | head -5",
+     "giai": "Thời gian lớn chưa chắc là thủ phạm — dịch vụ có thể chạy song song.",
+     "ketQua": "3.201s cloud-init.service\n1.620s nginx.service\n 812ms snapd.service\n 455ms systemd-networkd-wait-online.service\n 301ms apt-daily.service"
+    },
+    {
+     "tieuDe": "Chuỗi làm chậm khởi động",
+     "lenh": "systemd-analyze critical-chain",
+     "giai": "`@` = thời điểm bắt đầu hoạt động, `+` = thời gian unit mất để khởi động."
+    },
+    {
+     "tieuDe": "Thử lịch timer",
+     "lenh": "systemd-analyze calendar \"*-*-* 02:00\"",
+     "giai": "Chạy lúc 2 giờ sáng mỗi ngày.",
+     "ketQua": "  Original form: *-*-* 02:00\nNormalized form: *-*-* 02:00:00\n    Next elapse: Tue 2026-12-01 02:00:00 +07\n       From now: 15h left"
+    },
+    {
+     "tieuDe": "Soát file unit trước khi dùng",
+     "lenh": "systemd-analyze verify /etc/systemd/system/myapp.service",
+     "giai": "Không in gì là không thấy lỗi."
+    },
+    {
+     "tieuDe": "Chấm điểm cô lập dịch vụ",
+     "lenh": "systemd-analyze security myapp.service",
+     "giai": "Dòng cuối có điểm tổng (0 = rất chặt, 10 = không cô lập) và gợi ý các tuỳ chọn như `ProtectSystem=`, `NoNewPrivileges=`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Bootup is not yet finished (org.freedesktop.systemd1.Manager.FinishTimestampMonotonic=0).",
+     "nguyenNhan": "Có unit vẫn đang chờ khởi động (thường là một dịch vụ treo), nên chưa tính được tổng thời gian.",
+     "sua": "Xem `systemctl list-jobs` để biết unit nào đang treo."
+    },
+    {
+     "loi": "/etc/systemd/system/myapp.service:7: Unknown key name 'ExecStar' in section 'Service', ignoring.",
+     "nguyenNhan": "Gõ sai tên khoá trong file unit.",
+     "sua": "Sửa đúng tên (`ExecStart`), `daemon-reload`, kiểm lại."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`systemd-analyze plot > boot.svg` rồi mở file SVG bằng trình duyệt để nhìn trực quan."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Các lệnh con `calendar`, `timespan`, `verify` chạy được cả khi không có quyền root.",
+   "lienQuan": [
+    "systemctl-list-timers",
+    "systemctl-daemon-reload",
+    "systemctl-edit",
+    "systemctl-failed"
+   ],
+   "muonLam": [
+    "xem máy khởi động chậm vì đâu",
+    "kiểm tra lỗi file service",
+    "thử biểu thức oncalendar",
+    "đánh giá bảo mật service"
+   ],
+   "tuKhoa": [
+    "systemd-analyze",
+    "blame",
+    "critical-chain",
+    "boot time",
+    "verify",
+    "security"
+   ]
+  },
+  {
+   "slug": "systemd-run",
+   "ten": "systemd-run",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Chạy một lệnh như dịch vụ/timer tạm thời của systemd — hẹn giờ một lần, giới hạn RAM/CPU, log vào journal.",
+   "moTa": "`systemd-run` biến một lệnh bất kỳ thành unit tạm (transient), không cần viết file .service. Lệnh chạy nền dưới systemd, output vào journal, có thể đặt giới hạn tài nguyên bằng `-p MemoryMax=…`. Thêm `--on-active=` hoặc `--on-calendar=` thì systemd tạo luôn một timer chạy lệnh một lần vào lúc hẹn — gọn hơn `at` hay cron cho việc làm một lần.",
+   "lienTuong": "Như thuê thợ làm việc vặt theo ngày: không cần ký hợp đồng dài hạn (file unit), giao việc, giờ giấc, xong là thôi.",
+   "cuPhap": [
+    "sudo systemd-run [tuỳ chọn] <lệnh> [đối số...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --unit=<tên>",
+     "giai": "Đặt tên unit để dễ tìm log và quản lý."
+    },
+    {
+     "co": "--on-active=<khoảng>",
+     "giai": "Chạy sau một khoảng, vd `30min`, `2h`."
+    },
+    {
+     "co": "--on-calendar=<lịch>",
+     "giai": "Chạy vào thời điểm/lịch, vd `\"2026-12-01 02:00\"`."
+    },
+    {
+     "co": "-p, --property=<Tên=Giá-trị>",
+     "giai": "Đặt thuộc tính unit, vd `MemoryMax=512M`, `CPUQuota=50%`."
+    },
+    {
+     "co": "--scope",
+     "giai": "Chạy lệnh ngay trong terminal hiện tại nhưng gói vào một scope (áp được giới hạn tài nguyên)."
+    },
+    {
+     "co": "--user",
+     "giai": "Chạy dưới systemd của user, không cần sudo."
+    },
+    {
+     "co": "--wait",
+     "giai": "Chờ lệnh chạy xong rồi in kết quả (mã thoát, thời gian, CPU)."
+    },
+    {
+     "co": "-E, --setenv=<TÊN=giá-trị>",
+     "giai": "Đặt biến môi trường cho lệnh."
+    },
+    {
+     "co": "--uid=<user>",
+     "giai": "Chạy dưới quyền user khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Hẹn 30 phút nữa khởi động lại dịch vụ",
+     "lenh": "sudo systemd-run --on-active=30min --unit=restart-api systemctl restart api",
+     "giai": "systemd tạo một timer và một service tạm.",
+     "ketQua": "Running timer as unit: restart-api.timer\nWill run service as unit: restart-api.service"
+    },
+    {
+     "tieuDe": "Xem kết quả khi timer đã chạy",
+     "lenh": "journalctl -u restart-api.service",
+     "giai": "Mô tả mặc định của unit tạm là chính dòng lệnh.",
+     "ketQua": "Nov 30 10:35:01 vps systemd[1]: Started restart-api.service - /usr/bin/systemctl restart api."
+    },
+    {
+     "tieuDe": "Chạy sao lưu một lần lúc 2 giờ sáng",
+     "lenh": "sudo systemd-run --on-calendar=\"2026-12-01 02:00\" --unit=backup-once /usr/local/bin/backup.sh",
+     "giai": "Thấy trong `systemctl list-timers`."
+    },
+    {
+     "tieuDe": "Build mà không để ngốn hết RAM",
+     "lenh": "systemd-run --user --scope -p MemoryMax=2G npm run build",
+     "giai": "Vượt 2 GB thì tiến trình bị kill thay vì làm treo cả máy."
+    },
+    {
+     "tieuDe": "Chạy script dài ở nền, log vào journal",
+     "lenh": "sudo systemd-run --unit=import-data -p MemoryMax=1G /usr/bin/node /srv/scripts/import.js",
+     "giai": "Đóng SSH script vẫn chạy; xem bằng `journalctl -u import-data -f`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Failed to start transient service unit: Unit restart-api.service was already loaded or has a fragment file.",
+     "nguyenNhan": "Tên unit đã được dùng (lần chạy trước vẫn còn).",
+     "sua": "Đặt tên khác, hoặc dọn bằng `sudo systemctl stop restart-api.timer` / `sudo systemctl reset-failed`."
+    },
+    {
+     "loi": "Lệnh chạy tay được nhưng qua systemd-run báo \"No such file or directory\"",
+     "nguyenNhan": "Môi trường của systemd tối giản: PATH khác, không đọc ~/.bashrc, không có nvm.",
+     "sua": "Dùng đường dẫn tuyệt đối (`/usr/bin/node`, lấy bằng `which node`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm `-G` (`--collect`) để unit tạm được dọn sạch kể cả khi chạy lỗi."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Việc hẹn giờ một lần trước đây dùng `at`; giới hạn tài nguyên trước đây dùng `ulimit`/`nice`.",
+   "lienQuan": [
+    "systemctl-list-timers",
+    "at",
+    "journalctl-u-f",
+    "nohup",
+    "systemd-analyze"
+   ],
+   "muonLam": [
+    "hẹn giờ chạy lệnh một lần",
+    "giới hạn ram cho một lệnh",
+    "chạy lệnh nền dưới systemd",
+    "chạy script không cần viết file service"
+   ],
+   "tuKhoa": [
+    "systemd-run",
+    "transient unit",
+    "on-calendar",
+    "MemoryMax",
+    "scope"
+   ]
+  },
+  {
+   "slug": "dmesg",
+   "ten": "dmesg",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc thông báo của kernel: lỗi phần cứng, ổ đĩa, USB, mạng, và tiến trình bị kernel giết vì hết RAM (OOM).",
+   "moTa": "`dmesg` in bộ đệm vòng (ring buffer) của kernel — nơi kernel ghi khi nhận thiết bị mới, gặp lỗi đọc đĩa, hay giết tiến trình vì hết bộ nhớ (OOM killer). Mặc định thời gian là số giây từ lúc khởi động; `-T` đổi sang giờ dễ đọc. Ubuntu chặn user thường đọc dmesg, nên cần `sudo`.",
+   "lienTuong": "Như sổ trực của bảo vệ toà nhà: ghi lại lúc mất điện, thang máy kẹt, ai bị mời ra ngoài vì chiếm chỗ quá nhiều.",
+   "cuPhap": [
+    "sudo dmesg [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-T, --ctime",
+     "giai": "Hiện ngày giờ dễ đọc (có thể lệch sau khi máy ngủ/thức)."
+    },
+    {
+     "co": "-H, --human",
+     "giai": "Dạng dễ đọc: thời gian tương đối, màu, phân trang."
+    },
+    {
+     "co": "-w, --follow",
+     "giai": "Đứng chờ thông báo mới (vd khi cắm USB)."
+    },
+    {
+     "co": "-l, --level <mức>",
+     "giai": "Lọc theo mức: `err`, `warn`, `info`… (phân tách bằng dấu phẩy)."
+    },
+    {
+     "co": "-k, --kernel",
+     "giai": "Chỉ thông báo của kernel."
+    },
+    {
+     "co": "-x, --decode",
+     "giai": "Hiện tên facility và mức ở đầu dòng."
+    },
+    {
+     "co": "--since <thời-điểm>",
+     "giai": "Chỉ dòng từ một thời điểm (util-linux bản mới)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Vì sao tiến trình tự chết?",
+     "lenh": "sudo dmesg -T | grep -i -E \"out of memory|killed process\"",
+     "giai": "Nếu thấy dòng này là kernel đã giết tiến trình vì máy hết RAM.",
+     "ketQua": "[Mon Nov 30 09:01:12 2026] Out of memory: Killed process 2311 (node) total-vm:2456120kB, anon-rss:1843200kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:4120kB oom_score_adj:0"
+    },
+    {
+     "tieuDe": "Chỉ xem lỗi và cảnh báo",
+     "lenh": "sudo dmesg -T -l err,warn",
+     "giai": "Lọc bỏ thông tin bình thường."
+    },
+    {
+     "tieuDe": "Canh khi cắm USB",
+     "lenh": "sudo dmesg -w",
+     "giai": "Cắm thiết bị và xem kernel nhận ra nó thế nào.",
+     "ketQua": "[ 8123.456789] usb 1-1: new high-speed USB device number 3 using xhci_hcd\n[ 8123.612345] usb-storage 1-1:1.0: USB Mass Storage device detected\n[ 8124.701234] sd 2:0:0:0: [sdb] 61440000 512-byte logical blocks: (31.5 GB/29.3 GiB)"
+    },
+    {
+     "tieuDe": "20 dòng cuối, giờ dễ đọc",
+     "lenh": "sudo dmesg -T | tail -20",
+     "giai": "Thông báo mới nhất nằm cuối."
+    },
+    {
+     "tieuDe": "Cách khác qua journal",
+     "lenh": "sudo journalctl -k -p warning",
+     "giai": "Kernel log của lần khởi động này, mức warning trở lên."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "dmesg: read kernel buffer failed: Operation not permitted",
+     "nguyenNhan": "Ubuntu đặt `kernel.dmesg_restrict=1`, user thường không được đọc.",
+     "sua": "Chạy với `sudo`."
+    },
+    {
+     "loi": "Thời gian -T lệch so với giờ thật",
+     "nguyenNhan": "Máy từng ngủ (suspend); bộ đếm của kernel không tính thời gian ngủ.",
+     "sua": "Dùng `journalctl -k` để có giờ chính xác."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu thấy \"I/O error\" hay \"EXT4-fs error\" lặp lại: sao lưu dữ liệu ngay và kiểm tra ổ đĩa (`smartctl`)."
+   ],
+   "khacBiet": "Bản trên đây là dmesg của util-linux (Linux). macOS cũng có `dmesg` nhưng cần sudo và không có các cờ `-T`, `-w`, `-l`; nên dùng `log show --predicate 'sender == \"kernel\"'`.",
+   "lienQuan": [
+    "journalctl",
+    "free",
+    "lsusb",
+    "lsblk",
+    "top"
+   ],
+   "muonLam": [
+    "xem log kernel",
+    "kiểm tra tiến trình bị kill vì hết ram",
+    "xem thông báo khi cắm usb",
+    "tìm lỗi ổ cứng"
+   ],
+   "tuKhoa": [
+    "dmesg",
+    "kernel log",
+    "OOM killer",
+    "ring buffer",
+    "hardware error"
+   ]
+  },
+  {
+   "slug": "logrotate",
+   "ten": "logrotate",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tự xoay vòng, nén và xoá file log cũ trong /var/log theo lịch, để log không ăn hết ổ đĩa.",
+   "moTa": "logrotate đọc `/etc/logrotate.conf` và các file trong `/etc/logrotate.d/`, mỗi khối mô tả một nhóm file log: xoay theo ngày/tuần hoặc theo dung lượng, giữ bao nhiêu bản (`rotate 14`), có nén không, chạy lệnh gì sau khi xoay (vd bảo nginx mở file log mới). Trên Ubuntu nó được chạy mỗi ngày bởi `logrotate.timer`. Bạn thường chỉ cần viết một file cấu hình cho ứng dụng của mình rồi thử bằng `-d`.",
+   "lienTuong": "Như thay sổ ghi chép mỗi ngày: sổ cũ đóng gáy cất kho, quá 14 cuốn thì cuốn cũ nhất đem bỏ.",
+   "cuPhap": [
+    "sudo logrotate [tuỳ chọn] <file-cấu-hình>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-d, --debug",
+     "giai": "Chạy thử: in ra sẽ làm gì nhưng KHÔNG xoay file nào."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Ép xoay ngay dù chưa tới hạn."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In chi tiết trong lúc xoay thật."
+    },
+    {
+     "co": "-s, --state=<file>",
+     "giai": "Dùng file trạng thái khác (nơi ghi lần xoay cuối của mỗi file log)."
+    },
+    {
+     "co": "-l, --log=<file>",
+     "giai": "Ghi lại hoạt động của logrotate vào file (hoặc `syslog`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem cấu hình xoay log của nginx",
+     "lenh": "cat /etc/logrotate.d/nginx",
+     "giai": "Xoay mỗi ngày, giữ 14 bản, nén từ bản thứ hai.",
+     "ketQua": "/var/log/nginx/*.log {\n\tdaily\n\tmissingok\n\trotate 14\n\tcompress\n\tdelaycompress\n\tnotifempty\n\tcreate 0640 www-data adm\n\tsharedscripts\n\tprerotate"
+    },
+    {
+     "tieuDe": "Chạy thử cấu hình (không đổi gì)",
+     "lenh": "sudo logrotate -d /etc/logrotate.d/nginx",
+     "giai": "Bước bắt buộc sau khi viết cấu hình mới.",
+     "ketQua": "warning: logrotate in debug mode does nothing except printing debug messages!  Consider using verbose mode (-v) instead if this is not what you want.\n\nreading config file /etc/logrotate.d/nginx\nReading state from file: /var/lib/logrotate/status\n\nHandling 1 logs\n\nrotating pattern: /var/log/nginx/*.log  after 1 days (14 rotations)\nempty log files are not rotated, old logs are removed\nconsidering log /var/log/nginx/access.log\n  log does not need rotating (log has already been rotated)"
+    },
+    {
+     "tieuDe": "Ép xoay ngay để kiểm tra",
+     "lenh": "sudo logrotate -f -v /etc/logrotate.d/myapp",
+     "giai": "Sau đó thấy `app.log.1` (hoặc `.gz`) cạnh file `app.log` mới."
+    },
+    {
+     "tieuDe": "Xem lần xoay cuối của mỗi log",
+     "lenh": "sudo head -5 /var/lib/logrotate/status",
+     "giai": "File trạng thái do logrotate tự ghi.",
+     "ketQua": "logrotate state -- version 2\n\"/var/log/nginx/access.log\" 2026-11-30-0:0:0\n\"/var/log/nginx/error.log\" 2026-11-30-0:0:0\n\"/var/log/apt/history.log\" 2026-11-1-0:0:0"
+    },
+    {
+     "tieuDe": "Xem lịch chạy hằng ngày",
+     "lenh": "systemctl list-timers logrotate.timer",
+     "giai": "Trên Ubuntu/Debian mới, logrotate chạy bởi timer systemd."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error: skipping \"/var/log/myapp/app.log\" because parent directory has insecure permissions (It's world writable or writable by group which is not \"root\") Set \"su\" directive in config file to tell logrotate which user/group should be used for rotation.",
+     "nguyenNhan": "Thư mục log do user khác (vd `deploy`) sở hữu hoặc nhóm khác ghi được.",
+     "sua": "Thêm dòng `su deploy deploy` vào khối cấu hình của file log đó."
+    },
+    {
+     "loi": "Ứng dụng vẫn ghi vào file app.log.1 sau khi xoay",
+     "nguyenNhan": "Ứng dụng giữ file đang mở; logrotate chỉ đổi tên file.",
+     "sua": "Dùng `copytruncate`, hoặc `postrotate` gửi tín hiệu bảo ứng dụng mở lại file log."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mỗi lần xoay, bản cũ vượt quá số `rotate` sẽ bị XOÁ. `-f` ép xoay ngay nên có thể đẩy bản log cũ nhất ra khỏi danh sách. Luôn chạy `-d` trước để xem nó sẽ làm gì."
+    }
+   ],
+   "meo": [
+    "Viết cấu hình cho ứng dụng ở `/etc/logrotate.d/myapp` thay vì sửa `/etc/logrotate.conf`."
+   ],
+   "khacBiet": "Có trên hầu hết bản Linux. Log trong journal do journald tự quản (xem `journalctl --vacuum-size`). macOS dùng `newsyslog` (/etc/newsyslog.conf).",
+   "lienQuan": [
+    "journalctl-vacuum",
+    "tail-f",
+    "systemctl-list-timers",
+    "du",
+    "crontab"
+   ],
+   "muonLam": [
+    "xoay vòng file log",
+    "nén log cũ tự động",
+    "log ứng dụng đầy ổ đĩa",
+    "cấu hình logrotate cho ứng dụng"
+   ],
+   "tuKhoa": [
+    "logrotate",
+    "log rotation",
+    "compress",
+    "rotate",
+    "copytruncate"
+   ]
+  },
+  {
+   "slug": "logger",
+   "ten": "logger",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Ghi một dòng vào log hệ thống (syslog/journal) từ shell — tiện cho script cron, deploy, backup.",
+   "moTa": "`logger \"nội dung\"` gửi một thông điệp tới syslog của máy; trên Linux có systemd nó vào journal, đọc lại bằng `journalctl`. Gắn nhãn (`-t`) và mức độ (`-p`) để lọc sau này. Đây là cách để script chạy nền (cron, timer) để lại dấu vết mà không phải tự quản file log.",
+   "lienTuong": "Như viết một dòng vào sổ giao ca chung của cơ quan: ai trực ca sau cũng đọc được, có ghi rõ người viết.",
+   "cuPhap": [
+    "logger [tuỳ chọn] \"<thông điệp>\""
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --tag <nhãn>",
+     "giai": "Gắn nhãn (tên chương trình) cho dòng log, lọc bằng `journalctl -t <nhãn>`."
+    },
+    {
+     "co": "-p, --priority <facility.mức>",
+     "giai": "Mức độ, vd `user.err`, `local0.warning` (mặc định `user.notice`)."
+    },
+    {
+     "co": "-i",
+     "giai": "Ghi kèm PID của tiến trình logger."
+    },
+    {
+     "co": "-s, --stderr",
+     "giai": "In thêm thông điệp ra stderr (thấy được trên màn hình)."
+    },
+    {
+     "co": "-f, --file <file>",
+     "giai": "Ghi nội dung một file vào log, mỗi dòng một bản ghi."
+    },
+    {
+     "co": "-n, --server <máy>",
+     "giai": "Gửi tới máy chủ syslog từ xa (thêm `-P` cổng, `-T` dùng TCP)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ghi một dòng đơn giản",
+     "lenh": "logger \"Bat dau sao luu CSDL\"",
+     "giai": "Nhãn mặc định là tên user đang chạy."
+    },
+    {
+     "tieuDe": "Ghi lỗi có nhãn trong script deploy",
+     "lenh": "logger -t deploy -p user.err \"Deploy ban 1.4.2 that bai\"",
+     "giai": "Sau đó lọc đúng các dòng của script deploy."
+    },
+    {
+     "tieuDe": "Đọc lại những gì script đã ghi",
+     "lenh": "journalctl -t deploy -n 5",
+     "giai": "Dòng mức err hiện màu đỏ trong terminal.",
+     "ketQua": "Nov 30 10:20:05 vps deploy[4318]: Bat dau deploy ban 1.4.2\nNov 30 10:20:11 vps deploy[4321]: Deploy ban 1.4.2 that bai"
+    },
+    {
+     "tieuDe": "Ghi output của cả một lệnh vào log",
+     "lenh": "pg_dump mydb 2>&1 >/backup/mydb.sql | logger -t backup",
+     "giai": "Chỉ phần stderr (thông báo lỗi) được chuyển vào log; dữ liệu dump vẫn vào file."
+    },
+    {
+     "tieuDe": "Chỉ lấy dòng lỗi của nhãn",
+     "lenh": "journalctl -t deploy -p err --since today",
+     "giai": "Ra đúng dòng \"that bai\" ở trên.",
+     "ketQua": "Nov 30 10:20:11 vps deploy[4321]: Deploy ban 1.4.2 that bai"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "logger: socket /dev/log: No such file or directory",
+     "nguyenNhan": "Không có dịch vụ syslog/journald nhận log (thường gặp trong container).",
+     "sua": "Trong container, in log ra stdout/stderr để `docker logs` thu thay vì dùng logger."
+    },
+    {
+     "loi": "Không thấy dòng log trong /var/log/syslog",
+     "nguyenNhan": "Máy không cài rsyslog, log chỉ có trong journal.",
+     "sua": "Đọc bằng `journalctl -t <nhãn>`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong cron: `0 2 * * * /usr/local/bin/backup.sh 2>&1 | logger -t backup` — mọi output của script vào log có nhãn."
+   ],
+   "khacBiet": "Linux dùng logger của util-linux (đủ cờ như trên). macOS có logger bản BSD: có `-t`, `-p`, `-i`, `-s`, `-f`, nhưng log vào hệ thống unified log, xem bằng `log show --predicate 'process == \"logger\"' --last 5m`.",
+   "lienQuan": [
+    "journalctl",
+    "crontab",
+    "journalctl-u-f",
+    "tail-f"
+   ],
+   "muonLam": [
+    "ghi log từ script bash",
+    "ghi log cho cron job",
+    "gắn nhãn log trong script"
+   ],
+   "tuKhoa": [
+    "logger",
+    "syslog",
+    "journal",
+    "shell script logging",
+    "tag"
+   ]
+  },
+  {
+   "slug": "tail-f",
+   "ten": "tail -f",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Canh một file log theo thời gian thực: dòng mới ghi vào là hiện ngay; `tail -F` bám được cả khi log bị xoay vòng.",
+   "moTa": "`tail -f file.log` in vài dòng cuối rồi không thoát mà đứng chờ, ứng dụng ghi thêm dòng nào hiện dòng đó; Ctrl+C để dừng. `-f` bám theo file đang mở (theo inode), nên khi logrotate đổi tên file, tail vẫn đọc file cũ và đứng im. `-F` (= `--follow=name --retry`) bám theo TÊN file: file bị thay mới thì tự mở lại — nên dùng `-F` cho log chạy lâu.",
+   "lienTuong": "Như ngồi cạnh người thư ký đang ghi biên bản, họ viết dòng nào bạn đọc dòng đó.",
+   "cuPhap": [
+    "tail -f [-n N] <file...>",
+    "tail -F <file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f, --follow",
+     "giai": "Đứng chờ và in dòng mới (bám theo file đang mở)."
+    },
+    {
+     "co": "-F",
+     "giai": "Như `--follow=name --retry`: bám theo tên file, tự mở lại khi file bị xoay vòng hoặc tạo lại."
+    },
+    {
+     "co": "-n <N>",
+     "giai": "Số dòng cũ in ra trước khi canh; `-n 0` chỉ hiện dòng mới."
+    },
+    {
+     "co": "--pid=<PID>",
+     "giai": "(GNU) Tự thoát khi tiến trình PID kết thúc."
+    },
+    {
+     "co": "-s, --sleep-interval=<giây>",
+     "giai": "Khoảng nghỉ giữa các lần kiểm tra file."
+    },
+    {
+     "co": "-q, --quiet",
+     "giai": "Khi canh nhiều file, không in tiêu đề `==> tên <==`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Canh log truy cập nginx",
+     "lenh": "sudo tail -f /var/log/nginx/access.log",
+     "giai": "Mở trang web, mỗi lượt tải là một dòng.",
+     "ketQua": "203.0.113.7 - - [30/Nov/2026:09:12:41 +0700] \"GET / HTTP/1.1\" 200 5123 \"-\" \"Mozilla/5.0\"\n203.0.113.7 - - [30/Nov/2026:09:12:42 +0700] \"GET /favicon.ico HTTP/1.1\" 404 153 \"-\" \"Mozilla/5.0\""
+    },
+    {
+     "tieuDe": "Chỉ dòng mới, bám cả khi log xoay vòng",
+     "lenh": "tail -F -n 0 /var/log/myapp/app.log",
+     "giai": "Hợp để chạy lâu trong tmux."
+    },
+    {
+     "tieuDe": "Canh lỗi nginx và ứng dụng cùng lúc",
+     "lenh": "sudo tail -F /var/log/nginx/error.log /var/log/myapp/app.log",
+     "giai": "tail in tiêu đề mỗi khi đổi file nguồn.",
+     "ketQua": "==> /var/log/nginx/error.log <==\n2026/11/30 09:14:02 [error] 1026#1026: *12 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.7, server: example.com, request: \"GET /api/ HTTP/1.1\", upstream: \"http://127.0.0.1:3000/api/\", host: \"example.com\"\n\n==> /var/log/myapp/app.log <==\n[INFO] server listening on :3000"
+    },
+    {
+     "tieuDe": "Chỉ giữ dòng lỗi",
+     "lenh": "tail -F app.log | grep --line-buffered -i error",
+     "giai": "`--line-buffered` để grep đẩy kết quả ra ngay."
+    },
+    {
+     "tieuDe": "Tự dừng khi chương trình kết thúc",
+     "lenh": "tail -f --pid=4321 build.log",
+     "giai": "(Linux) Hết build là tail tự thoát."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "tail -f đứng im dù ứng dụng vẫn ghi log",
+     "nguyenNhan": "logrotate đã đổi tên file; `-f` vẫn bám file cũ.",
+     "sua": "Dùng `tail -F`."
+    },
+    {
+     "loi": "tail: cannot open '/var/log/nginx/access.log' for reading: Permission denied",
+     "nguyenNhan": "File log chỉ root hoặc nhóm adm đọc được.",
+     "sua": "Dùng `sudo`, hoặc thêm user vào nhóm adm: `sudo usermod -aG adm $USER`."
+    },
+    {
+     "loi": "tail: 'app.log' has become inaccessible: No such file or directory",
+     "nguyenNhan": "File bị xoá hoặc đổi tên khi đang canh bằng -F.",
+     "sua": "Không cần làm gì: với `-F` tail sẽ tự mở lại khi file được tạo lại."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`less +F file.log` cũng canh như tail -f, nhưng bấm Ctrl+C là dừng canh để cuộn/tìm kiếm, bấm `F` để canh tiếp."
+   ],
+   "khacBiet": "macOS dùng tail bản BSD: có `-f`, `-F`, `-n` nhưng không có `--pid` và các cờ dài. Log của dịch vụ systemd thường nằm trong journal — dùng `journalctl -u <dịch-vụ> -f`. PowerShell: `Get-Content app.log -Wait -Tail 20`.",
+   "lienQuan": [
+    "tail",
+    "journalctl-u-f",
+    "less",
+    "grep",
+    "logrotate",
+    "lnav"
+   ],
+   "muonLam": [
+    "theo dõi file log theo thời gian thực",
+    "xem log nginx trực tiếp",
+    "canh log khi log bị xoay vòng"
+   ],
+   "tuKhoa": [
+    "tail -f",
+    "tail -F",
+    "follow",
+    "live log",
+    "log rotation"
+   ]
+  },
+  {
+   "slug": "lnav",
+   "ten": "lnav",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trình xem log trong terminal: tự nhận định dạng, tô màu, gộp nhiều file theo thời gian và truy vấn log bằng SQL.",
+   "moTa": "lnav (Log File Navigator) mở một hoặc nhiều file log (cả file .gz), tự nhận định dạng phổ biến (syslog, nginx/apache access log, JSON…), trộn các dòng theo thời gian và tô màu lỗi/cảnh báo. Trong giao diện: `e`/`E` nhảy tới lỗi kế/trước, `w`/`W` tới cảnh báo, `/` tìm kiếm, `:filter-in <mẫu>` lọc, `;` để chạy SQL trên log, `q` thoát. Có chế độ không giao diện (`-n`) để dùng trong script.",
+   "lienTuong": "Như phần mềm xem camera nhiều mắt: ghép các camera theo cùng một dòng thời gian, có nút nhảy thẳng tới đoạn có báo động.",
+   "cuPhap": [
+    "lnav [tuỳ chọn] [file|thư-mục ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r",
+     "giai": "Nạp đệ quy mọi file trong các thư mục con."
+    },
+    {
+     "co": "-R",
+     "giai": "Nạp cả các file log cũ đã xoay vòng (app.log.1, .gz…)."
+    },
+    {
+     "co": "-t",
+     "giai": "Gắn dấu thời gian cho dữ liệu đọc từ stdin."
+    },
+    {
+     "co": "-c <lệnh>",
+     "giai": "Chạy lệnh sau khi nạp file, vd `-c \";SELECT …\"` (SQL) hoặc `-c \":filter-in error\"`."
+    },
+    {
+     "co": "-n",
+     "giai": "Chạy không giao diện (headless), in kết quả ra stdout."
+    },
+    {
+     "co": "-q",
+     "giai": "Không in các dòng log sau khi chạy lệnh (chỉ giữ kết quả lệnh)."
+    },
+    {
+     "co": "-i <file>",
+     "giai": "Cài thêm file định dạng log tự viết."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở log nginx",
+     "lenh": "sudo lnav /var/log/nginx/",
+     "giai": "Mở cả thư mục; bấm `e` để nhảy tới dòng lỗi kế tiếp, `q` để thoát."
+    },
+    {
+     "tieuDe": "Gộp log nhiều nguồn theo thời gian",
+     "lenh": "sudo lnav /var/log/syslog /var/log/nginx/error.log",
+     "giai": "Các dòng của hai file được xếp chung theo giờ — dễ thấy sự kiện nào xảy ra trước."
+    },
+    {
+     "tieuDe": "IP nào gọi nhiều nhất (SQL, không giao diện)",
+     "lenh": "lnav -n -c \";SELECT c_ip, count(*) AS n FROM access_log GROUP BY c_ip ORDER BY n DESC\" access.log",
+     "giai": "lnav biến access log thành bảng `access_log` truy vấn được.",
+     "ketQua": "    c_ip      n\n203.0.113.7   2\n198.51.100.23 1"
+    },
+    {
+     "tieuDe": "Đếm theo mã trạng thái HTTP",
+     "lenh": "lnav -n -c \";SELECT sc_status, count(*) AS n FROM access_log GROUP BY sc_status\" access.log",
+     "giai": "Thấy ngay có bao nhiêu 404, 401, 500.",
+     "ketQua": "sc_status n\n      200 1\n      401 1\n      404 1"
+    },
+    {
+     "tieuDe": "Xem log journal của một dịch vụ",
+     "lenh": "journalctl -u myapp -o short-iso --no-pager | lnav",
+     "giai": "lnav đọc từ stdin và vẫn tô màu, tìm kiếm được."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Command 'lnav' not found",
+     "nguyenNhan": "Chưa cài.",
+     "sua": "Ubuntu/Debian: `sudo apt install lnav`; macOS: `brew install lnav`."
+    },
+    {
+     "loi": "Bảng access_log không có khi chạy SQL",
+     "nguyenNhan": "lnav không nhận ra định dạng file (log tuỳ biến).",
+     "sua": "Mở bằng giao diện để xem định dạng được nhận; với log riêng, viết file định dạng JSON rồi cài bằng `lnav -i`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong lnav gõ `:filter-out healthcheck` để ẩn những dòng gây nhiễu."
+   ],
+   "khacBiet": "Linux và macOS (Homebrew). Phiên bản trong kho Ubuntu 24.04 có thể cũ hơn bản mới nhất, một số lệnh mới có thể chưa có.",
+   "lienQuan": [
+    "tail-f",
+    "journalctl",
+    "less",
+    "grep",
+    "awk"
+   ],
+   "muonLam": [
+    "xem log đẹp trong terminal",
+    "gộp nhiều file log theo thời gian",
+    "truy vấn log nginx bằng sql",
+    "nhảy tới dòng lỗi trong log"
+   ],
+   "tuKhoa": [
+    "lnav",
+    "log viewer",
+    "log navigator",
+    "sql logs",
+    "access_log"
+   ]
+  },
+  {
+   "slug": "loginctl",
+   "ten": "loginctl",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Quản lý phiên đăng nhập của systemd-logind; hay dùng nhất: `enable-linger` để dịch vụ user chạy cả khi chưa đăng nhập.",
+   "moTa": "`loginctl` xem ai đang đăng nhập (phiên SSH, màn hình), khoá hoặc kết thúc phiên. Với dân deploy, lệnh quan trọng nhất là `loginctl enable-linger <user>`: mặc định systemd của user (`systemctl --user`) chỉ chạy khi user đang đăng nhập và bị dừng khi thoát SSH; bật linger thì dịch vụ user khởi động cùng máy và chạy mãi.",
+   "lienTuong": "Như đăng ký \"ở lại trường buổi trưa\": không có giấy này thì hết giờ học là phải về, có giấy thì ở lại làm việc tiếp được.",
+   "cuPhap": [
+    "loginctl [tuỳ chọn] <lệnh-con> [đối số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "list-sessions",
+     "giai": "Liệt kê các phiên đăng nhập."
+    },
+    {
+     "co": "session-status [ID]",
+     "giai": "Chi tiết một phiên: user, TTY, địa chỉ từ xa, tiến trình."
+    },
+    {
+     "co": "enable-linger [user]",
+     "giai": "Cho dịch vụ `--user` của user chạy cả khi không đăng nhập."
+    },
+    {
+     "co": "disable-linger [user]",
+     "giai": "Tắt linger."
+    },
+    {
+     "co": "show-user <user> -p <thuộc-tính>",
+     "giai": "Xem thuộc tính, vd `-p Linger`."
+    },
+    {
+     "co": "terminate-session <ID>",
+     "giai": "Kết thúc một phiên (đóng mọi tiến trình của phiên đó)."
+    },
+    {
+     "co": "--value",
+     "giai": "Chỉ in giá trị, không in \"Tên=\"."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem các phiên đang đăng nhập",
+     "lenh": "loginctl list-sessions",
+     "giai": "Mỗi phiên SSH là một dòng có SESSION ID."
+    },
+    {
+     "tieuDe": "Cho dịch vụ user chạy khi chưa đăng nhập",
+     "lenh": "sudo loginctl enable-linger deploy",
+     "giai": "Sau đó `systemctl --user enable --now myapp` của user deploy sẽ chạy cùng máy."
+    },
+    {
+     "tieuDe": "Kiểm tra linger đã bật chưa",
+     "lenh": "loginctl show-user deploy -p Linger",
+     "giai": "Hoặc thêm `--value` để chỉ in yes/no.",
+     "ketQua": "Linger=yes"
+    },
+    {
+     "tieuDe": "Phiên hiện tại thuộc loại gì",
+     "lenh": "loginctl show-session $XDG_SESSION_ID -p Type -p Remote",
+     "giai": "Phiên SSH có `Remote=yes`.",
+     "ketQua": "Type=tty\nRemote=yes"
+    },
+    {
+     "tieuDe": "Đá một phiên treo",
+     "lenh": "sudo loginctl terminate-session 7",
+     "giai": "Lấy số phiên từ `list-sessions`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Dịch vụ `systemctl --user` tự dừng khi thoát SSH",
+     "nguyenNhan": "Chưa bật linger cho user.",
+     "sua": "`sudo loginctl enable-linger <user>`."
+    },
+    {
+     "loi": "$DBUS_SESSION_BUS_ADDRESS and $XDG_RUNTIME_DIR not defined (consider using --machine=<user>@.host --user to connect to bus of other user)",
+     "nguyenNhan": "Gọi `systemctl --user` sau `sudo su - deploy` nên không có phiên đăng nhập thật của user đó.",
+     "sua": "SSH thẳng bằng user đó, hoặc `sudo systemctl --user --machine=deploy@.host status myapp`."
+    },
+    {
+     "loi": "System has not been booted with systemd as init system (PID 1). Can't operate.",
+     "nguyenNhan": "Trong container hoặc WSL chưa bật systemd.",
+     "sua": "Chỉ dùng trên máy thật/VPS chạy systemd."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`terminate-session`/`terminate-user` đóng NGAY mọi tiến trình trong phiên đó — kể cả việc đang chạy dở chưa lưu. Đừng tự kết thúc phiên SSH đang dùng của chính mình."
+    }
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd-logind. Lệnh `who`/`w` cho thông tin phiên đơn giản hơn, có cả trên macOS.",
+   "lienQuan": [
+    "systemctl-enable",
+    "who",
+    "w",
+    "systemctl-status"
+   ],
+   "muonLam": [
+    "cho service user chạy khi chưa đăng nhập",
+    "xem các phiên đăng nhập",
+    "kết thúc phiên ssh treo"
+   ],
+   "tuKhoa": [
+    "loginctl",
+    "logind",
+    "linger",
+    "session",
+    "systemctl --user"
+   ]
+  },
+  {
+   "slug": "systemctl-failed",
+   "ten": "systemctl --failed",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê mọi unit đang ở trạng thái lỗi (failed) — kiểm tra sức khoẻ máy trong một lệnh.",
+   "moTa": "`systemctl --failed` (viết tắt của `systemctl list-units --state=failed`) in các dịch vụ, mount, timer… đã chạy lỗi. Máy khoẻ thì ra \"0 loaded units listed.\" Sau khi sửa xong nguyên nhân, `systemctl reset-failed` xoá trạng thái failed còn đọng lại để danh sách sạch.",
+   "lienTuong": "Như bảng đèn báo lỗi trên taplo ô tô: nhìn một cái biết có đèn nào đỏ không.",
+   "cuPhap": [
+    "systemctl --failed [--type=…]",
+    "sudo systemctl reset-failed [unit]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--failed",
+     "giai": "Chỉ hiện unit ở trạng thái failed."
+    },
+    {
+     "co": "-t, --type=<loại>",
+     "giai": "Lọc theo loại, vd `--type=service`."
+    },
+    {
+     "co": "--no-legend",
+     "giai": "(Cách viết cũ của `--legend=no`, vẫn dùng được.) Bỏ tiêu đề/chú thích — dễ dùng trong script."
+    },
+    {
+     "co": "--user",
+     "giai": "Xem unit lỗi của systemd user."
+    },
+    {
+     "co": "reset-failed [unit]",
+     "giai": "Xoá trạng thái failed (của một unit hoặc tất cả)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Có dịch vụ nào lỗi không?",
+     "lenh": "systemctl --failed",
+     "giai": "Ký hiệu ● ở đầu dòng có màu đỏ trên terminal.",
+     "ketQua": "  UNIT          LOAD   ACTIVE SUB    DESCRIPTION\n● myapp.service loaded failed failed My Node API\n\nLegend: LOAD   → Reflects whether the unit definition was properly loaded.\n        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.\n        SUB    → The low-level unit activation state, values depend on unit type.\n\n1 loaded units listed."
+    },
+    {
+     "tieuDe": "Máy khoẻ",
+     "lenh": "systemctl --failed",
+     "giai": "Không có unit lỗi.",
+     "ketQua": "  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed."
+    },
+    {
+     "tieuDe": "Tìm lý do của unit lỗi",
+     "lenh": "journalctl -xeu myapp.service",
+     "giai": "Đọc các dòng cuối để thấy lỗi thật."
+    },
+    {
+     "tieuDe": "Dọn trạng thái sau khi đã sửa",
+     "lenh": "sudo systemctl reset-failed myapp.service",
+     "giai": "Unit không còn hiện trong `--failed`."
+    },
+    {
+     "tieuDe": "Dùng trong script giám sát",
+     "lenh": "systemctl --failed --no-legend --plain | wc -l",
+     "giai": "Ra 0 là ổn; lớn hơn 0 thì gửi cảnh báo."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Dịch vụ vẫn hiện failed dù đã chạy lại được",
+     "nguyenNhan": "Còn đọng trạng thái của lần lỗi trước (thường với unit tạm hoặc unit đã xoá).",
+     "sua": "`sudo systemctl reset-failed <unit>`."
+    },
+    {
+     "loi": "myapp.service: Start request repeated too quickly.",
+     "nguyenNhan": "Dịch vụ chết liên tục, chạm giới hạn khởi động lại (StartLimitBurst).",
+     "sua": "Sửa nguyên nhân gốc (xem journalctl), rồi `reset-failed` và start lại."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đưa `systemctl --failed` vào lời chào khi SSH (file `~/.bashrc`) để mỗi lần vào máy chủ là biết ngay có gì hỏng."
+   ],
+   "khacBiet": "Chỉ Linux dùng systemd. Tương đương `systemctl list-units --state=failed`.",
+   "lienQuan": [
+    "systemctl-status",
+    "systemctl-list-units",
+    "journalctl",
+    "systemctl-start-stop"
+   ],
+   "muonLam": [
+    "xem dịch vụ nào bị lỗi",
+    "kiểm tra sức khoẻ máy chủ linux",
+    "xoá trạng thái failed của service"
+   ],
+   "tuKhoa": [
+    "systemctl --failed",
+    "failed units",
+    "reset-failed",
+    "health check"
+   ]
+  }
+ ]
+}

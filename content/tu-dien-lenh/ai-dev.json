@@ -1,0 +1,3553 @@
+{
+ "nhom": "ai-dev",
+ "lenh": [
+  {
+   "slug": "ollama-run",
+   "ten": "ollama run",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy một model AI ngay trên máy mình để chat hoặc hỏi một câu — tự tải model nếu chưa có.",
+   "moTa": "`ollama run` mở một phiên chat với model ngôn ngữ chạy cục bộ (không gửi dữ liệu lên mây). Nếu model chưa có trong máy, lệnh tự tải về trước rồi mới chạy. Gõ kèm câu hỏi ở cuối thì model trả lời một lần rồi thoát — tiện để ghép vào script hoặc ống dẫn. Máy cần đủ RAM/VRAM cho cỡ model (model 3B cần khoảng 2–4 GB, 7–8B cần khoảng 5–8 GB).",
+   "lienTuong": "Như mời một \"gia sư\" về ngồi hẳn trong máy tính nhà mình: hỏi gì cũng được, không cần mạng, không ai đọc trộm câu hỏi.",
+   "cuPhap": [
+    "ollama run <model>[:tag] [câu hỏi] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--verbose",
+     "giai": "In thêm thống kê sau mỗi câu trả lời: thời gian nạp model, số token, tốc độ `eval rate` (token/giây)."
+    },
+    {
+     "co": "--keepalive <thời gian>",
+     "giai": "Giữ model trong RAM/VRAM bao lâu sau khi xong (vd `30m`, `1h`); mặc định server giữ khoảng 5 phút."
+    },
+    {
+     "co": "--format json",
+     "giai": "Ép model trả lời dạng JSON hợp lệ — tiện cho script đọc kết quả."
+    },
+    {
+     "co": "--think[=true|false|high|medium|low]",
+     "giai": "Bật/tắt chế độ \"suy nghĩ\" với model hỗ trợ (vd deepseek-r1, qwen3)."
+    },
+    {
+     "co": "--hidethinking",
+     "giai": "Ẩn phần suy nghĩ, chỉ in câu trả lời cuối."
+    },
+    {
+     "co": "--nowordwrap",
+     "giai": "Không tự xuống dòng giữa từ — giữ nguyên output để chép sang chỗ khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chat với một model nhỏ",
+     "lenh": "ollama run llama3.2",
+     "giai": "Lần đầu sẽ tải model (~2 GB). Vào dấu nhắc `>>>` gõ câu hỏi; `/bye` để thoát, `/?` xem lệnh trong phiên.",
+     "ketQua": ">>> Xin chào, bạn là ai?\nXin chào! Tôi là một trợ lý AI. Tôi có thể giúp gì cho bạn?\n\n>>> /bye"
+    },
+    {
+     "tieuDe": "Hỏi một câu rồi thoát",
+     "lenh": "ollama run llama3.2 \"Giải thích ngắn gọn REST API là gì\"",
+     "giai": "Không vào phiên chat; in câu trả lời rồi trả dấu nhắc shell — dùng được trong script."
+    },
+    {
+     "tieuDe": "Tóm tắt nội dung một file qua ống dẫn",
+     "lenh": "cat README.md | ollama run llama3.2 \"Tóm tắt nội dung trên trong 3 gạch đầu dòng\"",
+     "giai": "Nội dung từ stdin được ghép vào trước câu hỏi rồi gửi cho model."
+    },
+    {
+     "tieuDe": "Đo tốc độ model trên máy mình",
+     "lenh": "ollama run llama3.2 --verbose \"Viết một câu chào\"",
+     "giai": "Dòng `eval rate` cho biết máy sinh được bao nhiêu token mỗi giây.",
+     "ketQua": "Xin chào, chúc bạn một ngày tốt lành!\n\ntotal duration:       1.21s\nload duration:        18.4ms\nprompt eval count:    31 token(s)\nprompt eval duration: 95ms\nprompt eval rate:     326.32 tokens/s\neval count:           14 token(s)\neval duration:        402ms\neval rate:            34.83 tokens/s"
+    },
+    {
+     "tieuDe": "Dùng model chuyên viết code",
+     "lenh": "ollama run qwen2.5-coder:7b \"Viết hàm Python kiểm tra số nguyên tố\"",
+     "giai": "Phần sau dấu `:` là tag (cỡ/bản). Không ghi tag thì Ollama lấy tag `latest`."
+    },
+    {
+     "tieuDe": "Lấy kết quả JSON cho script",
+     "lenh": "ollama run llama3.2 --format json \"Trả về JSON có khoá ten và tuoi cho Nguyễn Văn A, 21 tuổi\"",
+     "giai": "Kết hợp với `jq` để đọc trường: `... | jq -r .ten`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: could not connect to ollama server, run 'ollama serve' to start it",
+     "nguyenNhan": "Dịch vụ nền của Ollama chưa chạy (app chưa mở trên macOS/Windows, hoặc service chưa bật trên Linux).",
+     "sua": "Trên macOS/Windows lệnh sẽ thử tự mở app; nếu vẫn lỗi thì mở app Ollama. Trên Linux: `sudo systemctl start ollama` (bản cài bằng script chính thức) hoặc chạy `ollama serve` ở terminal khác."
+    },
+    {
+     "loi": "Error: pull model manifest: file does not exist",
+     "nguyenNhan": "Gõ sai tên model hoặc tag không tồn tại trên thư viện Ollama.",
+     "sua": "Tra đúng tên trên trang thư viện ollama.com/library rồi chạy lại."
+    },
+    {
+     "loi": "Model trả lời rất chậm, máy nóng, quạt kêu",
+     "nguyenNhan": "Model quá lớn so với VRAM nên chạy một phần hoặc toàn bộ trên CPU.",
+     "sua": "Xem cột `PROCESSOR` trong `ollama ps`; chọn bản nhỏ hơn (vd `:3b`, `:1b`) hoặc bản lượng tử hoá thấp hơn."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong phiên chat, gõ `\"\"\"` để bắt đầu và kết thúc đoạn nhập nhiều dòng (dán code dài).",
+    "Gõ `/set parameter temperature 0.2` trong phiên để model trả lời ổn định, ít \"sáng tạo\" hơn."
+   ],
+   "khacBiet": "Lệnh giống nhau trên Linux, macOS và Windows. Trên macOS/Windows server chạy khi mở app Ollama; trên Linux thường là dịch vụ systemd `ollama`.",
+   "lienQuan": [
+    "ollama-pull",
+    "ollama-list",
+    "ollama-ps",
+    "ollama-serve",
+    "llm",
+    "nvidia-smi"
+   ],
+   "muonLam": [
+    "chạy AI trên máy mình",
+    "chat với model không cần mạng",
+    "hỏi AI từ terminal",
+    "tóm tắt file bằng AI cục bộ",
+    "đo tốc độ model"
+   ],
+   "tuKhoa": [
+    "ollama",
+    "local llm",
+    "llama",
+    "offline ai",
+    "chat",
+    "inference"
+   ]
+  },
+  {
+   "slug": "ollama-pull",
+   "ten": "ollama pull",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tải (hoặc cập nhật) một model từ thư viện Ollama về máy mà chưa chạy nó.",
+   "moTa": "`ollama pull` tải model về kho cục bộ (mặc định `~/.ollama/models`). Chạy lại trên model đã có thì chỉ tải phần thay đổi — đây là cách cập nhật model lên bản mới. Hữu ích khi muốn tải sẵn lúc mạng tốt, rồi mới dùng sau.",
+   "lienTuong": "Như tải sẵn phim về điện thoại trước chuyến xe đường dài — lên xe không có wifi vẫn xem được.",
+   "cuPhap": [
+    "ollama pull <model>[:tag]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--insecure",
+     "giai": "Cho phép kéo từ registry không có HTTPS (chỉ dùng với registry nội bộ mình tự dựng)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tải model mặc định",
+     "lenh": "ollama pull llama3.2",
+     "giai": "Tải tag `latest`. Có thanh tiến trình cho từng lớp (layer).",
+     "ketQua": "pulling manifest\npulling dde5aa3fc5ff: 100% ▕██████████████████▏ 2.0 GB\npulling 966de95ca8a6: 100% ▕██████████████████▏ 1.4 KB\npulling 56bb8bd477a5: 100% ▕██████████████████▏   96 B\nverifying sha256 digest\nwriting manifest\nsuccess"
+    },
+    {
+     "tieuDe": "Tải đúng cỡ model cần",
+     "lenh": "ollama pull qwen2.5-coder:1.5b",
+     "giai": "Ghi tag để chọn bản nhỏ cho máy yếu RAM."
+    },
+    {
+     "tieuDe": "Tải model nhúng (embedding) cho RAG",
+     "lenh": "ollama pull nomic-embed-text",
+     "giai": "Model embedding biến văn bản thành vector để tìm kiếm ngữ nghĩa."
+    },
+    {
+     "tieuDe": "Cập nhật lại mọi model đang có",
+     "lenh": "ollama list | tail -n +2 | awk '{print $1}' | xargs -n1 ollama pull",
+     "giai": "Bỏ dòng tiêu đề, lấy cột NAME, kéo lại từng model; phần không đổi sẽ không tải lại."
+    },
+    {
+     "tieuDe": "Gõ sai tên model",
+     "lenh": "ollama pull llama-3.2",
+     "giai": "Tên đúng là `llama3.2` (không có gạch ngang) — thư viện không có model này.",
+     "ketQua": "pulling manifest\nError: pull model manifest: file does not exist"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: pull model manifest: file does not exist",
+     "nguyenNhan": "Sai tên model hoặc tag.",
+     "sua": "Kiểm tra lại tên/tag trên ollama.com/library."
+    },
+    {
+     "loi": "Tải chậm hoặc dừng giữa chừng",
+     "nguyenNhan": "Mạng chập chờn; file model rất lớn.",
+     "sua": "Chạy lại đúng lệnh — Ollama tải tiếp các phần còn thiếu."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt biến `OLLAMA_MODELS` (trước khi khởi động server) để lưu model sang ổ đĩa khác còn nhiều chỗ."
+   ],
+   "lienQuan": [
+    "ollama-run",
+    "ollama-list",
+    "ollama-rm",
+    "hf-download",
+    "df"
+   ],
+   "muonLam": [
+    "tải model ai về máy",
+    "cập nhật model ollama",
+    "tải sẵn model để dùng offline"
+   ],
+   "tuKhoa": [
+    "ollama pull",
+    "download model",
+    "llm",
+    "registry"
+   ]
+  },
+  {
+   "slug": "ollama-list",
+   "ten": "ollama list",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê các model đã tải về máy kèm dung lượng và thời điểm sửa đổi.",
+   "moTa": "`ollama list` (viết tắt `ollama ls`) in bảng mọi model trong kho cục bộ: tên:tag, ID, dung lượng, lần sửa cuối. Dùng để biết model nào đang chiếm ổ đĩa trước khi dọn dẹp. Có thể ghi thêm tiền tố để lọc theo tên.",
+   "lienTuong": "Như mở tủ sách xem mình đang có những cuốn nào và cuốn nào dày nhất.",
+   "cuPhap": [
+    "ollama list [tiền-tố-tên]",
+    "ollama ls"
+   ],
+   "tuyChon": [
+    {
+     "co": "ls",
+     "giai": "Bí danh ngắn của `list`."
+    },
+    {
+     "co": "[tiền tố]",
+     "giai": "Chỉ hiện model có tên bắt đầu bằng chuỗi này (không phân biệt hoa thường)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem các model đã có",
+     "lenh": "ollama list",
+     "giai": "Cột SIZE là dung lượng trên đĩa.",
+     "ketQua": "NAME                ID              SIZE      MODIFIED\nqwen2.5-coder:7b    dae161e27b0e    4.7 GB    2 weeks ago\nllama3.2:latest     a80c4f17acd5    2.0 GB    3 days ago"
+    },
+    {
+     "tieuDe": "Lọc theo tên",
+     "lenh": "ollama ls qwen",
+     "giai": "Chỉ hiện các model bắt đầu bằng `qwen`.",
+     "ketQua": "NAME                ID              SIZE      MODIFIED\nqwen2.5-coder:7b    dae161e27b0e    4.7 GB    2 weeks ago"
+    },
+    {
+     "tieuDe": "Chỉ lấy tên model cho script",
+     "lenh": "ollama list | tail -n +2 | awk '{print $1}'",
+     "giai": "Bỏ dòng tiêu đề rồi lấy cột đầu."
+    },
+    {
+     "tieuDe": "Xem tổng dung lượng kho model",
+     "lenh": "du -sh ~/.ollama/models",
+     "giai": "Đường dẫn mặc định trên macOS/Windows (thư mục người dùng). Bản cài systemd trên Linux thường lưu ở `/usr/share/ollama/.ollama/models`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: could not connect to ollama server, run 'ollama serve' to start it",
+     "nguyenNhan": "`list` hỏi server; server chưa chạy.",
+     "sua": "Mở app Ollama hoặc chạy `ollama serve`."
+    },
+    {
+     "loi": "Danh sách trống dù đã tải model",
+     "nguyenNhan": "Server đang đọc kho khác (biến `OLLAMA_MODELS` khác, hoặc chạy bằng user khác).",
+     "sua": "Kiểm tra biến `OLLAMA_MODELS` của tiến trình server và user đang chạy nó."
+    }
+   ],
+   "canhBao": [],
+   "lienQuan": [
+    "ollama-ps",
+    "ollama-rm",
+    "ollama-pull",
+    "du"
+   ],
+   "muonLam": [
+    "xem model ai đã tải",
+    "xem model nào chiếm ổ đĩa",
+    "liệt kê model ollama"
+   ],
+   "tuKhoa": [
+    "ollama list",
+    "ollama ls",
+    "models",
+    "llm"
+   ]
+  },
+  {
+   "slug": "ollama-serve",
+   "ten": "ollama serve",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Khởi động máy chủ Ollama (API ở cổng 11434) để các lệnh và ứng dụng khác gọi model.",
+   "moTa": "`ollama serve` chạy tiến trình máy chủ nền mà mọi lệnh `ollama run/list/pull` và các ứng dụng (VS Code extension, Open WebUI, script Python…) đều gọi tới qua HTTP. Mặc định chỉ nghe ở `127.0.0.1:11434`. Trên macOS/Windows app Ollama đã tự chạy server, trên Linux bản cài chính thức tạo sẵn dịch vụ systemd — chỉ chạy tay khi muốn đổi cấu hình hoặc xem log trực tiếp. Cấu hình bằng biến môi trường như `OLLAMA_HOST`, `OLLAMA_MODELS`, `OLLAMA_KEEP_ALIVE`, `OLLAMA_CONTEXT_LENGTH`.",
+   "lienTuong": "Như mở cửa quán: bếp (server) phải bật lửa trước thì bồi bàn (lệnh `ollama run`) mới mang món ra được.",
+   "cuPhap": [
+    "ollama serve",
+    "OLLAMA_HOST=<địa chỉ:cổng> ollama serve"
+   ],
+   "tuyChon": [
+    {
+     "co": "OLLAMA_HOST",
+     "giai": "Địa chỉ:cổng server nghe (mặc định `127.0.0.1:11434`). Cũng là địa chỉ mà lệnh client sẽ gọi tới."
+    },
+    {
+     "co": "OLLAMA_MODELS",
+     "giai": "Thư mục chứa model."
+    },
+    {
+     "co": "OLLAMA_KEEP_ALIVE",
+     "giai": "Thời gian giữ model trong bộ nhớ sau lần gọi cuối (vd `10m`, `-1` = giữ mãi)."
+    },
+    {
+     "co": "OLLAMA_CONTEXT_LENGTH",
+     "giai": "Độ dài ngữ cảnh mặc định (số token) cho model."
+    },
+    {
+     "co": "OLLAMA_ORIGINS",
+     "giai": "Danh sách origin trình duyệt được phép gọi API (CORS)."
+    },
+    {
+     "co": "OLLAMA_DEBUG",
+     "giai": "Đặt `1` để in log chi tiết khi gỡ lỗi."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy server ở terminal riêng",
+     "lenh": "ollama serve",
+     "giai": "Để cửa sổ này mở; mở terminal khác để dùng `ollama run`. Dòng log quan trọng nhất cho biết địa chỉ đang nghe.",
+     "ketQua": "time=2026-11-30T09:12:01.123+07:00 level=INFO source=routes.go:2546 msg=\"Listening on 127.0.0.1:11434 (version 0.40.19)\""
+    },
+    {
+     "tieuDe": "Kiểm tra server còn sống",
+     "lenh": "curl http://localhost:11434",
+     "giai": "Server trả lời một dòng chữ.",
+     "ketQua": "Ollama is running"
+    },
+    {
+     "tieuDe": "Gọi API sinh văn bản bằng curl",
+     "lenh": "curl http://localhost:11434/api/generate -d '{\"model\":\"llama3.2\",\"prompt\":\"Xin chào\",\"stream\":false}'",
+     "giai": "Trả JSON có trường `response`. Đây là cách app của bạn nói chuyện với Ollama."
+    },
+    {
+     "tieuDe": "Xem log của dịch vụ trên Linux",
+     "lenh": "journalctl -u ollama -f",
+     "giai": "Khi Ollama chạy bằng systemd, log nằm trong journal."
+    },
+    {
+     "tieuDe": "Đổi thư mục lưu model khi chạy tay",
+     "lenh": "OLLAMA_MODELS=/data/ollama-models ollama serve",
+     "giai": "Biến chỉ có tác dụng với tiến trình server này. Với dịch vụ systemd phải đặt bằng `sudo systemctl edit ollama`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: listen tcp 127.0.0.1:11434: bind: address already in use",
+     "nguyenNhan": "Đã có một server Ollama khác đang chạy (app hoặc dịch vụ systemd).",
+     "sua": "Không cần chạy thêm — dùng luôn server đó. Muốn chạy tay thì tắt app/dịch vụ trước (`sudo systemctl stop ollama`)."
+    },
+    {
+     "loi": "Máy khác trong mạng không gọi được API",
+     "nguyenNhan": "Mặc định server chỉ nghe `127.0.0.1`.",
+     "sua": "Chỉ khi thật sự cần: đặt `OLLAMA_HOST=0.0.0.0:11434` và chặn bằng tường lửa cho riêng máy được phép."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "API của Ollama KHÔNG có đăng nhập. Đặt `OLLAMA_HOST=0.0.0.0` trên máy chủ có IP công khai là để bất kỳ ai trên internet dùng GPU của bạn và đọc/xoá model. Chỉ mở trong mạng nội bộ, sau tường lửa hoặc reverse proxy có xác thực."
+    }
+   ],
+   "meo": [
+    "Đặt biến môi trường cho dịch vụ Linux: `sudo systemctl edit ollama`, thêm `[Service]` và `Environment=\"OLLAMA_KEEP_ALIVE=30m\"`, rồi `sudo systemctl restart ollama`."
+   ],
+   "khacBiet": "macOS/Windows: server do app Ollama (biểu tượng ở thanh menu/khay hệ thống) chạy. Linux: dịch vụ systemd `ollama` do script cài đặt tạo. Trên Windows đặt biến bằng Settings → Environment Variables rồi mở lại app.",
+   "lienQuan": [
+    "ollama-run",
+    "ollama-ps",
+    "curl",
+    "journalctl",
+    "ss"
+   ],
+   "muonLam": [
+    "bật server ollama",
+    "gọi ollama qua api",
+    "đổi thư mục lưu model ollama",
+    "cho máy khác dùng ollama"
+   ],
+   "tuKhoa": [
+    "ollama serve",
+    "api",
+    "11434",
+    "OLLAMA_HOST",
+    "server",
+    "local llm"
+   ]
+  },
+  {
+   "slug": "ollama-ps",
+   "ten": "ollama ps",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem model nào đang nạp trong RAM/VRAM, chạy trên GPU hay CPU và còn giữ bao lâu.",
+   "moTa": "`ollama ps` liệt kê các model đang được nạp sẵn trong bộ nhớ. Cột PROCESSOR cho biết model chạy hoàn toàn trên GPU, CPU hay chia đôi — đây là chỗ đầu tiên cần nhìn khi model chạy chậm. Cột UNTIL cho biết khi nào model tự được gỡ khỏi bộ nhớ.",
+   "lienTuong": "Như nhìn lên bếp xem nồi nào đang bắc trên lửa to (GPU), nồi nào để lửa riu riu (CPU), bao lâu nữa thì tắt bếp.",
+   "cuPhap": [
+    "ollama ps [tiền-tố-tên]"
+   ],
+   "tuyChon": [
+    {
+     "co": "[tiền tố]",
+     "giai": "Chỉ hiện model có tên bắt đầu bằng chuỗi này."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem model đang chạy",
+     "lenh": "ollama ps",
+     "giai": "`100% GPU` là lý tưởng; `48%/52% CPU/GPU` nghĩa là model không vừa VRAM, sẽ chậm. Cột RUNNER là bộ máy suy luận đang dùng (vd `ggml`, `llamacpp`, `mlx`).",
+     "ketQua": "NAME                ID              SIZE      PROCESSOR          CONTEXT    RUNNER    UNTIL\nllama3.2:latest     a80c4f17acd5    3.4 GB    100% GPU           4096       ggml      4 minutes from now\nqwen2.5-coder:7b    dae161e27b0e    6.9 GB    48%/52% CPU/GPU    4096       ggml      29 minutes from now"
+    },
+    {
+     "tieuDe": "Không có model nào nạp",
+     "lenh": "ollama ps",
+     "giai": "Chỉ còn dòng tiêu đề — model đã hết thời gian giữ và được gỡ khỏi bộ nhớ.",
+     "ketQua": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL"
+    },
+    {
+     "tieuDe": "Gỡ model khỏi bộ nhớ ngay để trả VRAM",
+     "lenh": "ollama stop llama3.2",
+     "giai": "`ollama stop` chỉ gỡ khỏi RAM/VRAM, KHÔNG xoá file model."
+    },
+    {
+     "tieuDe": "Theo dõi liên tục",
+     "lenh": "watch -n 2 ollama ps",
+     "giai": "Cập nhật mỗi 2 giây trong lúc ứng dụng gọi model."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "PROCESSOR hiện 100% CPU dù máy có card NVIDIA",
+     "nguyenNhan": "Driver/CUDA không nhận, hoặc model quá lớn so với VRAM.",
+     "sua": "Chạy `nvidia-smi` kiểm tra driver; thử model nhỏ hơn; xem log server (`journalctl -u ollama`) để biết GPU có được phát hiện không."
+    },
+    {
+     "loi": "Error: could not connect to ollama server, run 'ollama serve' to start it",
+     "nguyenNhan": "Server chưa chạy.",
+     "sua": "Mở app Ollama hoặc chạy `ollama serve`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trên Mac Apple Silicon, \"GPU\" là GPU tích hợp dùng chung RAM — `100% GPU` vẫn có nghĩa là đang dùng RAM chung của máy."
+   ],
+   "lienQuan": [
+    "ollama-list",
+    "ollama-run",
+    "nvidia-smi",
+    "top",
+    "watch"
+   ],
+   "muonLam": [
+    "xem model ai đang chạy",
+    "kiểm tra ollama dùng gpu hay cpu",
+    "giải phóng vram"
+   ],
+   "tuKhoa": [
+    "ollama ps",
+    "running models",
+    "gpu",
+    "vram"
+   ]
+  },
+  {
+   "slug": "ollama-rm",
+   "ten": "ollama rm",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xoá model khỏi máy để lấy lại dung lượng đĩa.",
+   "moTa": "`ollama rm` xoá model (tên:tag) khỏi kho cục bộ; nếu model đang nạp thì được gỡ khỏi bộ nhớ trước. Các lớp dữ liệu dùng chung với model khác sẽ được giữ lại. Xoá rồi muốn dùng lại thì phải tải lại từ đầu.",
+   "lienTuong": "Như xoá bớt game nặng khỏi máy cho đỡ đầy ổ — chơi lại thì tải lại.",
+   "cuPhap": [
+    "ollama rm <model>[:tag] [model...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "<model...>",
+     "giai": "Một hoặc nhiều tên model cần xoá, cách nhau bởi dấu cách."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xoá một model",
+     "lenh": "ollama rm llama3.2",
+     "giai": "Không ghi tag nghĩa là tag `latest`.",
+     "ketQua": "deleted 'llama3.2'"
+    },
+    {
+     "tieuDe": "Xoá nhiều model một lúc",
+     "lenh": "ollama rm qwen2.5-coder:7b mistral",
+     "giai": "In một dòng `deleted` cho mỗi model.",
+     "ketQua": "deleted 'qwen2.5-coder:7b'\ndeleted 'mistral'"
+    },
+    {
+     "tieuDe": "Xem trước rồi mới xoá",
+     "lenh": "ollama list",
+     "giai": "Luôn xem cột NAME để gõ đúng tên:tag trước khi `rm`."
+    },
+    {
+     "tieuDe": "Chỉ muốn trả VRAM, không xoá",
+     "lenh": "ollama stop llama3.2",
+     "giai": "`stop` gỡ model khỏi bộ nhớ; file model vẫn còn để dùng lại ngay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: model 'llama3' not found",
+     "nguyenNhan": "Tên/tag không khớp với model đang có (vd có `llama3.2` chứ không phải `llama3`).",
+     "sua": "Chép đúng tên từ cột NAME của `ollama list`."
+    },
+    {
+     "loi": "Xoá model mà dung lượng ổ đĩa giảm ít",
+     "nguyenNhan": "Các lớp (layer) dùng chung với model khác vẫn được giữ lại.",
+     "sua": "Bình thường. Xem lại bằng `du -sh ~/.ollama/models` sau khi xoá hết các bản dùng chung lớp đó."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Không có thùng rác: model tự tạo bằng `ollama create` mà không còn Modelfile/file gốc thì xoá là mất. Model tải từ thư viện thì tải lại được nhưng tốn nhiều GB mạng."
+    }
+   ],
+   "lienQuan": [
+    "ollama-list",
+    "ollama-pull",
+    "ollama-ps",
+    "du",
+    "df"
+   ],
+   "muonLam": [
+    "xoá model ai",
+    "giải phóng ổ đĩa ollama",
+    "gỡ model không dùng"
+   ],
+   "tuKhoa": [
+    "ollama rm",
+    "delete model",
+    "remove",
+    "disk space"
+   ]
+  },
+  {
+   "slug": "ollama-create",
+   "ten": "ollama create",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tạo model riêng từ một Modelfile: đặt lời dặn hệ thống, tham số, hoặc nạp file GGUF/safetensors.",
+   "moTa": "`ollama create` dựng một model mới dựa trên Modelfile — file văn bản giống Dockerfile. Cách dùng phổ biến nhất là lấy model có sẵn (`FROM llama3.2`), thêm lời dặn `SYSTEM` và chỉnh `PARAMETER` để có một \"trợ lý\" chuyên việc. Cũng dùng để nạp file model tải từ Hugging Face (`FROM ./model.gguf`).",
+   "lienTuong": "Như mua bánh mì không rồi tự kẹp nhân theo khẩu vị — bánh vẫn của tiệm, nhưng ổ bánh là \"công thức riêng\" của mình.",
+   "cuPhap": [
+    "ollama create <tên-mới> [-f Modelfile]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f, --file <đường dẫn>",
+     "giai": "Chỉ định Modelfile (mặc định là file `Modelfile` trong thư mục hiện tại)."
+    },
+    {
+     "co": "-q, --quantize <mức>",
+     "giai": "Lượng tử hoá khi tạo từ model gốc safetensors (FP16/FP32) để giảm dung lượng; mức hỗ trợ tuỳ bản Ollama."
+    },
+    {
+     "co": "FROM",
+     "giai": "(Trong Modelfile) Model gốc: tên model có sẵn hoặc đường dẫn file `.gguf`/thư mục safetensors. Bắt buộc."
+    },
+    {
+     "co": "SYSTEM",
+     "giai": "(Trong Modelfile) Lời dặn hệ thống luôn gửi kèm mọi câu hỏi."
+    },
+    {
+     "co": "PARAMETER",
+     "giai": "(Trong Modelfile) Tham số sinh, vd `PARAMETER temperature 0.3`, `PARAMETER num_ctx 8192`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Viết Modelfile cho trợ lý tiếng Việt",
+     "lenh": "printf 'FROM llama3.2\\nPARAMETER temperature 0.3\\nSYSTEM \"\"\"Bạn là trợ lý dạy lập trình, luôn trả lời bằng tiếng Việt, ngắn gọn.\"\"\"\\n' > Modelfile",
+     "giai": "Tạo file `Modelfile` 3 dòng: model gốc, nhiệt độ thấp, lời dặn hệ thống."
+    },
+    {
+     "tieuDe": "Tạo model từ Modelfile",
+     "lenh": "ollama create tro-ly-code -f Modelfile",
+     "giai": "Lớp dữ liệu của model gốc được dùng lại nên rất nhanh và gần như không tốn thêm đĩa.",
+     "ketQua": "gathering model components\nusing existing layer sha256:dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff\ncreating new layer sha256:3f1b2c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b\nwriting manifest\nsuccess"
+    },
+    {
+     "tieuDe": "Chạy thử model vừa tạo",
+     "lenh": "ollama run tro-ly-code \"Vòng lặp for trong Python dùng thế nào?\"",
+     "giai": "Model mới hiện trong `ollama list` như mọi model khác."
+    },
+    {
+     "tieuDe": "Xem lại Modelfile của một model",
+     "lenh": "ollama show --modelfile tro-ly-code",
+     "giai": "In Modelfile đầy đủ — cách học nhanh cấu trúc Modelfile của các model có sẵn.",
+     "ketQua": "# Modelfile generated by \"ollama show\"\n# To build a new Modelfile based on this, replace FROM with:\n# FROM tro-ly-code:latest\n\nFROM /home/sv/.ollama/models/blobs/sha256-dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff\n...\nPARAMETER temperature 0.3\nSYSTEM \"\"\"Bạn là trợ lý dạy lập trình, luôn trả lời bằng tiếng Việt, ngắn gọn.\"\"\""
+    },
+    {
+     "tieuDe": "Nạp file GGUF tải từ Hugging Face",
+     "lenh": "printf 'FROM ./qwen2.5-1.5b-instruct-q4_k_m.gguf\\n' > Modelfile && ollama create qwen-gguf -f Modelfile",
+     "giai": "Đường dẫn tương đối tính từ thư mục chứa Modelfile."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Chạy `ollama create` báo lỗi dù đã viết Modelfile",
+     "nguyenNhan": "Đứng sai thư mục: không thấy file tên đúng `Modelfile`, Ollama coi như `FROM .` và đi tìm model safetensors ngay trong thư mục hiện tại.",
+     "sua": "Chạy ở thư mục chứa Modelfile hoặc chỉ rõ `-f /đường/dẫn/Modelfile`."
+    },
+    {
+     "loi": "Model mới trả lời không theo lời dặn SYSTEM",
+     "nguyenNhan": "Model gốc nhỏ, ít tuân lệnh; hoặc ứng dụng gọi API đã gửi system prompt riêng đè lên.",
+     "sua": "Dùng model gốc lớn hơn, viết lời dặn ngắn và rõ; kiểm tra lại bằng `ollama run` trực tiếp."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt `PARAMETER num_ctx 8192` để model nhớ được đoạn hội thoại/văn bản dài hơn (tốn thêm RAM/VRAM)."
+   ],
+   "lienQuan": [
+    "ollama-run",
+    "ollama-list",
+    "hf-download",
+    "ollama-rm"
+   ],
+   "muonLam": [
+    "tạo model ai riêng",
+    "đặt system prompt cho ollama",
+    "nạp file gguf vào ollama",
+    "tạo trợ lý ai chuyên việc"
+   ],
+   "tuKhoa": [
+    "ollama create",
+    "Modelfile",
+    "gguf",
+    "system prompt",
+    "custom model"
+   ]
+  },
+  {
+   "slug": "hf-auth-login",
+   "ten": "hf auth login",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đăng nhập Hugging Face từ terminal bằng access token để tải model riêng tư/có điều khoản.",
+   "moTa": "`hf auth login` (CLI `hf` mới của gói `huggingface_hub`, thay cho `huggingface-cli login`) lưu access token vào máy để các lệnh `hf download`, thư viện `transformers`, `datasets`… tự dùng. Model \"gated\" (phải đồng ý điều khoản trên web, vd Llama của Meta) bắt buộc phải đăng nhập. Token tạo ở huggingface.co/settings/tokens; chỉ cần quyền Read nếu chỉ tải.",
+   "lienTuong": "Như quẹt thẻ thư viện một lần ở cổng — sau đó mượn sách nào thủ thư cũng biết là bạn.",
+   "cuPhap": [
+    "hf auth login [--token <token>]",
+    "hf auth whoami",
+    "hf auth logout"
+   ],
+   "tuyChon": [
+    {
+     "co": "--token <token>",
+     "giai": "Truyền token thẳng (dùng trong CI). Không ghi thì CLI hỏi để dán vào."
+    },
+    {
+     "co": "--add-to-git-credential",
+     "giai": "Lưu token vào git credential helper — chỉ cần khi định `git clone/push` repo trên Hub."
+    },
+    {
+     "co": "--force",
+     "giai": "Đăng nhập lại dù đang đăng nhập rồi."
+    },
+    {
+     "co": "whoami",
+     "giai": "`hf auth whoami`: xem đang đăng nhập bằng tài khoản nào."
+    },
+    {
+     "co": "list",
+     "giai": "`hf auth list`: liệt kê các token đã lưu; `hf auth switch` để đổi qua lại."
+    },
+    {
+     "co": "logout",
+     "giai": "`hf auth logout`: xoá token khỏi máy."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài CLI và đăng nhập",
+     "lenh": "pip install -U huggingface_hub && hf auth login",
+     "giai": "Dán token khi được hỏi (ký tự không hiện ra màn hình là bình thường)."
+    },
+    {
+     "tieuDe": "Kiểm tra đang đăng nhập chưa",
+     "lenh": "hf auth whoami",
+     "giai": "Chưa đăng nhập thì báo lỗi như dưới.",
+     "ketQua": "Error: Not logged in. Run `hf auth login` first."
+    },
+    {
+     "tieuDe": "Xem phiên bản CLI",
+     "lenh": "hf version",
+     "giai": "Có lệnh `hf` nghĩa là `huggingface_hub` đủ mới.",
+     "ketQua": "✓ hf version\n  version: 2.5.0"
+    },
+    {
+     "tieuDe": "Đăng nhập không tương tác trong CI",
+     "lenh": "hf auth login --token \"$HF_TOKEN\"",
+     "giai": "Token lấy từ secret của CI, không ghi cứng trong file."
+    },
+    {
+     "tieuDe": "Chỉ dùng biến môi trường, không lưu token",
+     "lenh": "HF_TOKEN=hf_xxx hf download meta-llama/Llama-3.2-1B-Instruct config.json",
+     "giai": "Các lệnh `hf` và thư viện Python đọc biến `HF_TOKEN` nếu có."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Not logged in. Run `hf auth login` first.",
+     "nguyenNhan": "Chưa có token nào trên máy.",
+     "sua": "Chạy `hf auth login` hoặc đặt biến `HF_TOKEN`."
+    },
+    {
+     "loi": "hf: command not found",
+     "nguyenNhan": "Gói `huggingface_hub` quá cũ (chỉ có `huggingface-cli`) hoặc chưa cài / chưa có trong PATH.",
+     "sua": "`pip install -U huggingface_hub` (nên trong venv), rồi mở terminal mới."
+    },
+    {
+     "loi": "Tải model gated báo 401/403 dù đã đăng nhập",
+     "nguyenNhan": "Chưa bấm đồng ý điều khoản trên trang model, hoặc token thiếu quyền.",
+     "sua": "Vào trang model trên web bấm chấp nhận, chờ được duyệt; dùng token có quyền Read."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Token là mật khẩu: không commit vào git, không dán vào chat/issue. Token bị lộ thì vào huggingface.co/settings/tokens thu hồi ngay. Chỉ cấp quyền Write khi thật sự cần đẩy model lên."
+    }
+   ],
+   "meo": [
+    "Token được lưu ở thư mục cache của Hugging Face (`~/.cache/huggingface/`); đổi vị trí bằng biến `HF_HOME`."
+   ],
+   "khacBiet": "Lệnh cũ `huggingface-cli login` vẫn gặp trong nhiều hướng dẫn; CLI mới là `hf auth login`.",
+   "lienQuan": [
+    "hf-download",
+    "pip-install",
+    "python-venv",
+    "git-config"
+   ],
+   "muonLam": [
+    "đăng nhập hugging face",
+    "tải model gated",
+    "lưu token hugging face",
+    "kiểm tra tài khoản hugging face"
+   ],
+   "tuKhoa": [
+    "hf",
+    "huggingface",
+    "login",
+    "token",
+    "huggingface-cli"
+   ]
+  },
+  {
+   "slug": "hf-download",
+   "ten": "hf download",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tải model, dataset hoặc từng file từ Hugging Face Hub về máy (có cache, tải tiếp được).",
+   "moTa": "`hf download` tải cả repo hoặc chỉ vài file từ Hugging Face Hub. Mặc định file vào cache dùng chung (`~/.cache/huggingface/hub`) để thư viện Python dùng lại; thêm `--local-dir` để đặt thẳng vào thư mục của bạn. Dùng `--include`/`--exclude` để chỉ lấy đúng định dạng cần (vd một file GGUF thay vì cả chục GB).",
+   "lienTuong": "Như vào kho sách chung chỉ mượn đúng chương cần đọc chứ không vác cả bộ bách khoa về nhà.",
+   "cuPhap": [
+    "hf download <repo_id> [file...] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--local-dir <thư mục>",
+     "giai": "Đặt file vào thư mục này thay vì cache."
+    },
+    {
+     "co": "--include <mẫu>",
+     "giai": "Chỉ tải file khớp mẫu glob, vd `\"*.json\"`, `\"*Q4_K_M*.gguf\"`."
+    },
+    {
+     "co": "--exclude <mẫu>",
+     "giai": "Bỏ qua file khớp mẫu, vd `\"*.bin\"`."
+    },
+    {
+     "co": "--repo-type <model|dataset|space>",
+     "giai": "Loại repo (mặc định model). Cũng viết được `--type`."
+    },
+    {
+     "co": "--revision <nhánh|tag|commit>",
+     "giai": "Tải đúng một phiên bản cố định để kết quả lặp lại được."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ liệt kê file sẽ tải và dung lượng, chưa tải."
+    },
+    {
+     "co": "--max-workers <N>",
+     "giai": "Số luồng tải song song (mặc định 8)."
+    },
+    {
+     "co": "--token <token>",
+     "giai": "Dùng token này cho riêng lệnh (thay cho token đã lưu)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tải một file vào thư mục của mình",
+     "lenh": "hf download openai-community/gpt2 config.json --local-dir ./gpt2",
+     "giai": "In đường dẫn file đã tải.",
+     "ketQua": "✓ Downloaded\n  path: /home/sv/gpt2/config.json"
+    },
+    {
+     "tieuDe": "Xem trước sẽ tải những gì",
+     "lenh": "hf download openai-community/gpt2 --include \"*.json\" --dry-run",
+     "giai": "Biết dung lượng trước khi tốn băng thông.",
+     "ketQua": "[dry-run] Will download 11 files (out of 11) totalling 5.3M.\nFILE                         SIZE  \n---------------------------- ------\nconfig.json                  665.0 \ngeneration_config.json       124.0 \nonnx/config.json             879.0 \n..."
+    },
+    {
+     "tieuDe": "Chỉ lấy một file GGUF lượng tử hoá",
+     "lenh": "hf download Qwen/Qwen2.5-1.5B-Instruct-GGUF --include \"*q4_k_m.gguf\" --local-dir ./models",
+     "giai": "Repo GGUF chứa nhiều mức lượng tử; chỉ lấy một mức là đủ dùng với Ollama/llama.cpp."
+    },
+    {
+     "tieuDe": "Tải dataset",
+     "lenh": "hf download --repo-type dataset HuggingFaceH4/ultrachat_200k --local-dir ./data",
+     "giai": "Không có `--repo-type dataset` thì CLI tìm nhầm sang model và báo không thấy."
+    },
+    {
+     "tieuDe": "Tải model safetensors, bỏ file trùng định dạng cũ",
+     "lenh": "hf download meta-llama/Llama-3.2-1B-Instruct --include \"*.safetensors\" \"*.json\" --exclude \"*.bin\"",
+     "giai": "Model gated: cần đồng ý điều khoản trên web và `hf auth login` trước."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Model 'some-org/ten-sai' not found.",
+     "nguyenNhan": "Sai repo id, repo riêng tư mà chưa đăng nhập, hoặc quên `--repo-type dataset`.",
+     "sua": "Chép đúng `owner/name` trên trang Hub; đăng nhập nếu repo riêng; thêm `--repo-type` đúng loại."
+    },
+    {
+     "loi": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+     "nguyenNhan": "Đang tải ẩn danh — vẫn tải được repo công khai nhưng bị giới hạn tốc độ/lượt.",
+     "sua": "Đăng nhập `hf auth login` hoặc đặt `HF_TOKEN` nếu tải nhiều."
+    },
+    {
+     "loi": "Ổ đĩa đầy giữa chừng",
+     "nguyenNhan": "Tải cả repo nhiều định dạng (safetensors + bin + gguf…) vào cache.",
+     "sua": "Luôn `--dry-run` trước, dùng `--include`; dọn cache bằng `hf cache` (xem `hf cache --help`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt `HF_HOME=/data/hf` để toàn bộ cache Hugging Face sang ổ đĩa lớn.",
+    "Đọc kỹ giấy phép (license) trên trang model trước khi dùng cho dự án thương mại."
+   ],
+   "khacBiet": "Lệnh cũ là `huggingface-cli download` với cờ tương tự.",
+   "lienQuan": [
+    "hf-auth-login",
+    "ollama-create",
+    "vllm-serve",
+    "du",
+    "df"
+   ],
+   "muonLam": [
+    "tải model từ hugging face",
+    "tải một file gguf",
+    "tải dataset hugging face",
+    "tải model về thư mục riêng"
+   ],
+   "tuKhoa": [
+    "hf download",
+    "huggingface",
+    "model",
+    "dataset",
+    "gguf",
+    "safetensors"
+   ]
+  },
+  {
+   "slug": "claude",
+   "ten": "claude",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở Claude Code — trợ lý lập trình AI của Anthropic chạy trong terminal, đọc và sửa code ngay trong dự án.",
+   "moTa": "`claude` khởi động phiên tương tác của Claude Code trong thư mục hiện tại: nó đọc file, chạy lệnh, sửa code theo yêu cầu bằng lời, và hỏi xin phép trước khi làm việc có rủi ro. File `CLAUDE.md` ở gốc dự án là \"sổ tay\" ghi quy ước để lần nào nó cũng đọc. Cần tài khoản Claude (gói trả phí) hoặc API key của Anthropic.",
+   "lienTuong": "Như có một bạn lập trình viên ngồi cạnh, nhìn chung màn hình: bạn nói \"sửa giúp lỗi đăng nhập\", bạn ấy mở file, sửa, chạy thử rồi hỏi bạn có đồng ý không.",
+   "cuPhap": [
+    "claude [tuỳ chọn] [\"câu yêu cầu đầu tiên\"]",
+    "claude <lệnh-con> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-c, --continue",
+     "giai": "Tiếp tục cuộc trò chuyện gần nhất trong thư mục hiện tại."
+    },
+    {
+     "co": "-r, --resume [id|tên]",
+     "giai": "Mở lại một phiên cũ theo ID/tên, hoặc chọn từ danh sách."
+    },
+    {
+     "co": "--model <model>",
+     "giai": "Chọn model cho phiên, dùng bí danh như `sonnet`, `opus` hoặc tên đầy đủ."
+    },
+    {
+     "co": "--permission-mode <chế độ>",
+     "giai": "Chế độ xin phép: `manual`, `acceptEdits` (tự nhận sửa file), `plan` (chỉ lập kế hoạch, không sửa)…"
+    },
+    {
+     "co": "--add-dir <thư mục...>",
+     "giai": "Cho phép truy cập thêm thư mục ngoài thư mục hiện tại."
+    },
+    {
+     "co": "-n, --name <tên>",
+     "giai": "Đặt tên hiển thị cho phiên để dễ tìm lại khi `--resume`."
+    },
+    {
+     "co": "-w, --worktree [tên]",
+     "giai": "Tạo một git worktree riêng cho phiên — sửa code tách biệt khỏi thư mục đang làm."
+    },
+    {
+     "co": "-v, --version",
+     "giai": "In phiên bản Claude Code."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài bằng script chính thức (macOS/Linux)",
+     "lenh": "curl -fsSL https://claude.ai/install.sh | bash",
+     "giai": "Trên Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`. Cách khác: `npm install -g @anthropic-ai/claude-code`."
+    },
+    {
+     "tieuDe": "Mở phiên trong dự án",
+     "lenh": "cd ~/projects/shop-api && claude",
+     "giai": "Lần đầu sẽ hỏi đăng nhập. Gõ yêu cầu bằng tiếng Việt; `/help` xem các lệnh gạch chéo."
+    },
+    {
+     "tieuDe": "Bắt đầu với một yêu cầu cụ thể",
+     "lenh": "claude \"Đọc src/ và giải thích luồng đăng nhập hoạt động thế nào\"",
+     "giai": "Câu yêu cầu trở thành tin nhắn đầu tiên của phiên tương tác."
+    },
+    {
+     "tieuDe": "Xem trợ giúp đầy đủ",
+     "lenh": "claude --help",
+     "giai": "Liệt kê mọi cờ và lệnh con (`mcp`, `doctor`, `update`…).",
+     "ketQua": "Usage: claude [options] [command] [prompt]\n\nClaude Code - starts an interactive session by default, use -p/--print for\nnon-interactive output"
+    },
+    {
+     "tieuDe": "Tạo file CLAUDE.md cho dự án",
+     "lenh": "claude",
+     "giai": "Trong phiên gõ `/init`: Claude đọc dự án và soạn `CLAUDE.md` (lệnh build/test, quy ước). Nhớ đọc lại và sửa cho đúng."
+    },
+    {
+     "tieuDe": "Chỉ cho lập kế hoạch, chưa sửa gì",
+     "lenh": "claude --permission-mode plan \"Đề xuất cách thêm phân trang cho API /products\"",
+     "giai": "Hợp khi muốn duyệt hướng làm trước khi để AI động vào code."
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "claude --version",
+     "giai": "Dùng khi báo lỗi hoặc kiểm tra đã cập nhật chưa.",
+     "ketQua": "2.1.332 (Claude Code)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "claude: command not found",
+     "nguyenNhan": "Chưa cài, hoặc thư mục cài (vd `~/.local/bin`) chưa có trong PATH.",
+     "sua": "Cài lại bằng script chính thức rồi mở terminal mới; kiểm tra `echo $PATH`."
+    },
+    {
+     "loi": "Claude sửa sai file hoặc làm quá phạm vi",
+     "nguyenNhan": "Yêu cầu mơ hồ, thiếu ngữ cảnh/quy ước dự án.",
+     "sua": "Nói rõ file/hàm cần sửa, ghi quy ước vào `CLAUDE.md`, dùng `--permission-mode plan` để duyệt trước; luôn xem `git diff` trước khi commit."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`--dangerously-skip-permissions` bỏ MỌI bước xin phép: AI có thể chạy lệnh xoá, đẩy code, gọi mạng mà không hỏi. Chỉ dùng trong container/máy ảo cô lập không có dữ liệu quan trọng."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Mọi thứ AI đọc được (file, output lệnh) được gửi lên máy chủ của Anthropic. Đừng mở Claude Code trong thư mục có file `.env`, khoá bí mật hay dữ liệu cá nhân của người khác nếu không cần."
+    }
+   ],
+   "meo": [
+    "Gõ `/clear` khi chuyển sang việc khác để ngữ cảnh gọn; `/compact` để tóm tắt phiên dài.",
+    "Commit code trước khi giao việc lớn cho AI để dễ quay lại bằng git nếu kết quả không ưng."
+   ],
+   "khacBiet": "Chạy được trên macOS, Linux và Windows (native hoặc WSL). Tương tự: `gemini` (Google), `codex` (OpenAI), `aider` (mã nguồn mở, chọn được nhiều nhà cung cấp).",
+   "lienQuan": [
+    "claude-p",
+    "claude-mcp",
+    "gemini",
+    "codex",
+    "aider",
+    "git-diff"
+   ],
+   "muonLam": [
+    "dùng ai viết code trong terminal",
+    "nhờ ai sửa lỗi trong dự án",
+    "cài claude code",
+    "tiếp tục phiên claude hôm qua",
+    "tạo file claude.md"
+   ],
+   "tuKhoa": [
+    "claude",
+    "claude code",
+    "anthropic",
+    "ai coding",
+    "agent",
+    "CLAUDE.md"
+   ]
+  },
+  {
+   "slug": "claude-p",
+   "ten": "claude -p",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy Claude Code không tương tác: hỏi một lần, in kết quả ra stdout — dùng trong script, ống dẫn, CI.",
+   "moTa": "`claude -p` (viết dài `--print`) gửi một yêu cầu, chờ Claude làm xong rồi in câu trả lời và thoát — không mở giao diện chat. Nhận được dữ liệu từ ống dẫn (`cat log | claude -p \"...\"`), xuất được JSON để script đọc. Lưu ý: ở chế độ này hộp thoại \"tin tưởng thư mục\" bị bỏ qua, nên chỉ chạy trong thư mục bạn tin.",
+   "lienTuong": "Như nhắn tin cho đồng nghiệp \"xem giúp file này lỗi gì\" rồi nhận lại một tin trả lời, thay vì gọi điện nói chuyện qua lại.",
+   "cuPhap": [
+    "claude -p \"<yêu cầu>\" [tuỳ chọn]",
+    "<lệnh> | claude -p \"<yêu cầu>\""
+   ],
+   "tuyChon": [
+    {
+     "co": "-p, --print",
+     "giai": "Chế độ in kết quả rồi thoát (không tương tác)."
+    },
+    {
+     "co": "--output-format <text|json|stream-json>",
+     "giai": "`json` trả một đối tượng JSON có kết quả và thông tin phiên; `stream-json` trả từng sự kiện theo thời gian thực."
+    },
+    {
+     "co": "--max-budget-usd <số>",
+     "giai": "Trần số tiền API tối đa cho lần chạy (chỉ với `-p`) — chặn vòng lặp tốn kém."
+    },
+    {
+     "co": "--allowedTools <công cụ...>",
+     "giai": "Cho phép sẵn các công cụ không cần hỏi, vd `\"Read\" \"Bash(git log *)\"`."
+    },
+    {
+     "co": "--disallowedTools <công cụ...>",
+     "giai": "Cấm hẳn các công cụ, vd `\"Bash(rm *)\"`."
+    },
+    {
+     "co": "--permission-mode <chế độ>",
+     "giai": "Chế độ xin phép cho lần chạy (vd `plan` để chỉ đọc và đề xuất)."
+    },
+    {
+     "co": "--model <model>",
+     "giai": "Chọn model, vd `sonnet`."
+    },
+    {
+     "co": "--append-system-prompt <lời dặn>",
+     "giai": "Thêm lời dặn vào cuối system prompt mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Hỏi nhanh một câu",
+     "lenh": "claude -p \"Lệnh git nào để xem 5 commit gần nhất?\"",
+     "giai": "In câu trả lời rồi về dấu nhắc shell.",
+     "ketQua": "Dùng `git log -5 --oneline` để xem 5 commit gần nhất, mỗi commit một dòng."
+    },
+    {
+     "tieuDe": "Giải thích log lỗi qua ống dẫn",
+     "lenh": "tail -n 100 app.log | claude -p \"Tóm tắt lỗi chính trong log này và nguyên nhân có thể\"",
+     "giai": "Dữ liệu stdin được đưa vào làm ngữ cảnh."
+    },
+    {
+     "tieuDe": "Viết mô tả commit từ diff",
+     "lenh": "git diff --staged | claude -p \"Viết một commit message ngắn theo kiểu Conventional Commits\"",
+     "giai": "Đọc lại trước khi dùng — AI có thể mô tả sai ý định."
+    },
+    {
+     "tieuDe": "Lấy kết quả JSON cho script",
+     "lenh": "claude -p \"Liệt kê các file .ts trong src\" --output-format json | jq -r .result",
+     "giai": "Trường `result` chứa câu trả lời dạng chữ.",
+     "ketQua": "Trong `src` có 3 file .ts:\n- src/index.ts\n- src/app.ts\n- src/routes/users.ts"
+    },
+    {
+     "tieuDe": "Chạy trong CI với trần chi phí và quyền hẹp",
+     "lenh": "claude -p \"Rà soát các thay đổi so với main, chỉ báo lỗi nghiêm trọng\" --permission-mode plan --max-budget-usd 1",
+     "giai": "Chế độ `plan` không sửa file; trần 1 USD chặn chi phí bất ngờ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Lệnh treo lâu, không in gì",
+     "nguyenNhan": "Claude đang làm nhiều bước (đọc nhiều file, chạy lệnh) — với `text` chỉ in khi xong.",
+     "sua": "Dùng `--output-format stream-json` để thấy tiến trình, hoặc thu hẹp yêu cầu."
+    },
+    {
+     "loi": "Claude không chạy được lệnh cần thiết ở chế độ -p",
+     "nguyenNhan": "Không có ai bấm cho phép, công cụ chưa được cho sẵn nên bị từ chối.",
+     "sua": "Liệt kê đúng công cụ cần bằng `--allowedTools` (càng hẹp càng tốt)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Ở chế độ `-p` hộp thoại tin tưởng thư mục bị bỏ qua: chỉ chạy trong repo bạn tin (repo lạ có thể chứa cấu hình/hook độc). Đặt `--max-budget-usd` khi chạy tự động để không bị trừ tiền bất ngờ, và không đưa secret vào nội dung gửi đi."
+    }
+   ],
+   "meo": [
+    "Dùng `-c` cùng `-p` để nối tiếp cuộc trò chuyện gần nhất trong script nhiều bước."
+   ],
+   "khacBiet": "Tương đương ở công cụ khác: `gemini -p \"...\"`, `codex exec \"...\"`, `aider -m \"...\"`, `llm \"...\"`.",
+   "lienQuan": [
+    "claude",
+    "claude-mcp",
+    "llm",
+    "jq",
+    "git-diff"
+   ],
+   "muonLam": [
+    "dùng claude trong script",
+    "nhờ ai đọc log lỗi",
+    "viết commit message bằng ai",
+    "chạy claude trong ci"
+   ],
+   "tuKhoa": [
+    "claude -p",
+    "print",
+    "headless",
+    "non-interactive",
+    "pipe",
+    "ci"
+   ]
+  },
+  {
+   "slug": "claude-mcp",
+   "ten": "claude mcp",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Thêm, xem, xoá các máy chủ MCP — \"ổ cắm\" giúp Claude Code dùng thêm công cụ ngoài (GitHub, DB, Jira…).",
+   "moTa": "`claude mcp` quản lý máy chủ MCP (Model Context Protocol) mà Claude Code kết nối tới. Mỗi máy chủ MCP cung cấp thêm công cụ: đọc issue, truy vấn database, điều khiển trình duyệt… Máy chủ có thể là chương trình chạy ở máy (stdio) hoặc dịch vụ qua HTTP. Phạm vi `local` (chỉ bạn, dự án này), `project` (ghi vào `.mcp.json` để cả nhóm dùng) hoặc `user` (mọi dự án của bạn).",
+   "lienTuong": "Như cắm thêm phụ kiện vào máy khoan: cùng một máy, lắp mũi khoan thì khoan, lắp đầu vặn thì bắt vít.",
+   "cuPhap": [
+    "claude mcp add [tuỳ chọn] <tên> <lệnh-hoặc-URL> [tham số...]",
+    "claude mcp list | get <tên> | remove <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "add",
+     "giai": "Thêm máy chủ MCP. Với stdio, phần sau `--` là lệnh chạy máy chủ."
+    },
+    {
+     "co": "-t, --transport <stdio|sse|http>",
+     "giai": "Kiểu kết nối (mặc định stdio)."
+    },
+    {
+     "co": "-s, --scope <local|user|project>",
+     "giai": "Nơi lưu cấu hình (mặc định `local`)."
+    },
+    {
+     "co": "-e, --env <KEY=giá trị>",
+     "giai": "Đặt biến môi trường cho máy chủ stdio (vd API key)."
+    },
+    {
+     "co": "-H, --header <header>",
+     "giai": "Thêm header cho máy chủ HTTP/SSE, vd `\"Authorization: Bearer ...\"`."
+    },
+    {
+     "co": "list",
+     "giai": "Liệt kê máy chủ đã cấu hình và kiểm tra kết nối."
+    },
+    {
+     "co": "get <tên>",
+     "giai": "Xem chi tiết một máy chủ."
+    },
+    {
+     "co": "remove <tên>",
+     "giai": "Gỡ máy chủ (có thể kèm `-s` để chọn phạm vi)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Thêm máy chủ MCP qua HTTP",
+     "lenh": "claude mcp add --transport http sentry https://mcp.sentry.dev/mcp",
+     "giai": "Máy chủ cần đăng nhập OAuth thì vào phiên `claude` gõ `/mcp` để xác thực."
+    },
+    {
+     "tieuDe": "Thêm máy chủ chạy ở máy (stdio) kèm biến môi trường",
+     "lenh": "claude mcp add my-server -e API_KEY=xxx -- node ./my-server.js",
+     "giai": "Dấu `--` tách phần cờ của `claude` với lệnh chạy máy chủ."
+    },
+    {
+     "tieuDe": "Chia sẻ cấu hình MCP cho cả nhóm",
+     "lenh": "claude mcp add --scope project --transport http sentry https://mcp.sentry.dev/mcp",
+     "giai": "Ghi vào `.mcp.json` ở gốc dự án; người khác mở dự án sẽ được hỏi duyệt trước khi kết nối."
+    },
+    {
+     "tieuDe": "Xem các máy chủ và trạng thái",
+     "lenh": "claude mcp list",
+     "giai": "Máy chủ trong `.mcp.json` chưa được duyệt hiện là đang chờ (Pending approval) và chưa kết nối."
+    },
+    {
+     "tieuDe": "Gỡ một máy chủ",
+     "lenh": "claude mcp remove sentry",
+     "giai": "Không ghi `-s` thì gỡ ở phạm vi đang chứa nó."
+    },
+    {
+     "tieuDe": "Xem các lệnh con",
+     "lenh": "claude mcp --help",
+     "giai": "Trích đầu output.",
+     "ketQua": "Usage: claude mcp [options] [command]\n\nConfigure and manage MCP servers\n\nOptions:\n  -h, --help                            Display help for command\n\nCommands:\n  add [options] <name> <commandOrUrl> [args...]\n      Add an MCP server\n  ..."
+    },
+    {
+     "tieuDe": "Xem cờ của lệnh add",
+     "lenh": "claude mcp add --help",
+     "giai": "Trích phần cờ.",
+     "ketQua": "  -e, --env <env...>           Set environment variables (e.g. -e KEY=value)\n  -H, --header <header...>     Set headers for HTTP/SSE servers, repeat for more\n                               (e.g. -H \"X-Api-Key: abc123\")\n  -h, --help                   Display help for command\n  -s, --scope <scope>          Configuration scope (local, user, or project)\n                               (default: \"local\")\n  -t, --transport <transport>  Transport type (stdio, sse, http). Defaults to\n                               stdio."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Máy chủ báo không kết nối được (Failed to connect) trong `claude mcp list`",
+     "nguyenNhan": "Lệnh chạy máy chủ sai/thiếu (chưa cài `node`/`npx`), sai URL, hoặc thiếu biến môi trường/token.",
+     "sua": "Chạy thử đúng lệnh máy chủ ở terminal xem lỗi; kiểm tra `claude mcp get <tên>`; thêm `-e` hoặc `-H` còn thiếu."
+    },
+    {
+     "loi": "Thêm rồi mà trong phiên không thấy công cụ",
+     "nguyenNhan": "Phiên `claude` đã mở từ trước khi thêm máy chủ, hoặc thêm ở phạm vi của dự án khác.",
+     "sua": "Thoát và mở lại `claude` trong đúng thư mục; gõ `/mcp` trong phiên để xem trạng thái."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Máy chủ MCP là chương trình chạy với quyền của bạn và được AI gọi tự động — chỉ cài máy chủ từ nguồn tin cậy. Không ghi token thật vào `.mcp.json` rồi commit; dùng biến môi trường."
+    }
+   ],
+   "meo": [
+    "Gõ `/mcp` trong phiên `claude` để xem nhanh máy chủ nào đang kết nối và đăng nhập OAuth."
+   ],
+   "khacBiet": "Các công cụ khác cũng có lệnh tương tự: `gemini mcp`, `codex mcp`.",
+   "lienQuan": [
+    "claude",
+    "claude-p",
+    "gemini",
+    "codex",
+    "npx"
+   ],
+   "muonLam": [
+    "thêm mcp server cho claude",
+    "kết nối claude với github",
+    "xem danh sách mcp",
+    "chia sẻ cấu hình mcp cho nhóm"
+   ],
+   "tuKhoa": [
+    "claude mcp",
+    "mcp",
+    "model context protocol",
+    "tools",
+    "integration"
+   ]
+  },
+  {
+   "slug": "gemini",
+   "ten": "gemini",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Gemini CLI — trợ lý AI của Google trong terminal: đọc, sửa code, chạy lệnh; có chế độ hỏi một lần với -p.",
+   "moTa": "`gemini` mở phiên tương tác của Gemini CLI (mã nguồn mở của Google) trong thư mục hiện tại. Giống Claude Code, nó đọc file, đề xuất sửa và chạy lệnh sau khi bạn đồng ý; file `GEMINI.md` là nơi ghi quy ước dự án. Đăng nhập bằng tài khoản Google hoặc đặt API key qua biến `GEMINI_API_KEY`. Cài bằng npm (cần Node.js).",
+   "lienTuong": "Như thuê thêm một trợ giảng biết đọc cả kho tài liệu của lớp: hỏi bài nào nó lật đúng trang đó ra giải thích.",
+   "cuPhap": [
+    "gemini [tuỳ chọn] [câu hỏi]",
+    "gemini -p \"<yêu cầu>\""
+   ],
+   "tuyChon": [
+    {
+     "co": "-p, --prompt <yêu cầu>",
+     "giai": "Chế độ không tương tác (headless): làm xong in kết quả rồi thoát."
+    },
+    {
+     "co": "-i, --prompt-interactive <yêu cầu>",
+     "giai": "Chạy yêu cầu đầu tiên rồi ở lại phiên tương tác."
+    },
+    {
+     "co": "-m, --model <model>",
+     "giai": "Chọn model; trong phiên tương tác gõ `/model` để xem danh sách model."
+    },
+    {
+     "co": "--approval-mode <default|auto_edit|yolo|plan>",
+     "giai": "`plan` = chỉ đọc; `auto_edit` = tự nhận sửa file; `yolo` = tự nhận mọi thao tác."
+    },
+    {
+     "co": "-o, --output-format <text|json|stream-json>",
+     "giai": "Định dạng output, hợp với `-p` khi dùng trong script."
+    },
+    {
+     "co": "-r, --resume <latest|số>",
+     "giai": "Mở lại phiên trước (`latest` = gần nhất)."
+    },
+    {
+     "co": "--include-directories <thư mục>",
+     "giai": "Thêm thư mục khác vào phạm vi làm việc."
+    },
+    {
+     "co": "-s, --sandbox",
+     "giai": "Chạy công cụ trong sandbox để giảm rủi ro."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài Gemini CLI",
+     "lenh": "npm install -g @google/gemini-cli",
+     "giai": "Cần Node.js. Chạy `gemini` lần đầu sẽ hỏi cách đăng nhập."
+    },
+    {
+     "tieuDe": "Mở phiên trong dự án",
+     "lenh": "cd ~/projects/blog && gemini",
+     "giai": "Gõ yêu cầu; `/help` xem lệnh trong phiên, `/quit` để thoát."
+    },
+    {
+     "tieuDe": "Hỏi một lần rồi thoát",
+     "lenh": "gemini -p \"Giải thích file package.json của dự án này\"",
+     "giai": "Dùng được trong script."
+    },
+    {
+     "tieuDe": "Chỉ cho đọc, không cho sửa",
+     "lenh": "gemini --approval-mode plan -p \"Tìm các chỗ có thể bị SQL injection trong src/\"",
+     "giai": "An toàn khi chỉ muốn rà soát."
+    },
+    {
+     "tieuDe": "Chạy với một model chỉ định",
+     "lenh": "gemini -m gemini-2.5-flash -p \"Tóm tắt README.md trong 3 ý\"",
+     "giai": "`-m` chọn model cho lượt chạy. Gemini CLI không có cờ liệt kê model — trong phiên tương tác gõ `/model` để xem và đổi model."
+    },
+    {
+     "tieuDe": "Xem trợ giúp",
+     "lenh": "gemini --help",
+     "giai": "Trích đầu output.",
+     "ketQua": "Usage: gemini [options] [command]\n\nGemini CLI - Defaults to interactive mode. Use -p/--prompt for non-interactive (headless) mode."
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "gemini --version",
+     "giai": "In số phiên bản.",
+     "ketQua": "0.71.1"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gemini: command not found",
+     "nguyenNhan": "Chưa cài gói npm toàn cục hoặc thư mục bin của npm không nằm trong PATH.",
+     "sua": "Cài lại `npm install -g @google/gemini-cli`, kiểm tra `npm prefix -g` có trong PATH."
+    },
+    {
+     "loi": "Báo hết hạn mức (quota) giữa chừng",
+     "nguyenNhan": "Gói miễn phí/gói tài khoản có giới hạn số yêu cầu theo phút/ngày.",
+     "sua": "Chờ hạn mức hồi lại, dùng model nhẹ hơn, hoặc dùng API key có trả phí."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`-y`/`--yolo` (hoặc `--approval-mode yolo`) để AI tự chạy MỌI lệnh không hỏi — có thể xoá file, đẩy code. Chỉ dùng trong sandbox/container dùng một lần."
+    }
+   ],
+   "meo": [
+    "Tạo `GEMINI.md` ở gốc dự án ghi lệnh build/test và quy ước — Gemini CLI tự đọc mỗi phiên."
+   ],
+   "khacBiet": "Cùng loại với `claude` và `codex`; mỗi công cụ một file ngữ cảnh riêng: `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`.",
+   "lienQuan": [
+    "claude",
+    "codex",
+    "aider",
+    "npm-install",
+    "node"
+   ],
+   "muonLam": [
+    "dùng gemini trong terminal",
+    "cài gemini cli",
+    "nhờ ai google đọc code",
+    "hỏi gemini từ script"
+   ],
+   "tuKhoa": [
+    "gemini",
+    "gemini cli",
+    "google",
+    "ai coding",
+    "GEMINI.md"
+   ]
+  },
+  {
+   "slug": "codex",
+   "ten": "codex",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Codex CLI — trợ lý code AI của OpenAI trong terminal; `codex exec` để chạy không tương tác.",
+   "moTa": "`codex` mở giao diện tương tác của Codex CLI (mã nguồn mở của OpenAI) trong thư mục hiện tại: đọc code, đề xuất sửa, chạy lệnh trong sandbox. Lệnh con `codex exec` chạy một yêu cầu rồi thoát, hợp với script/CI. Đăng nhập bằng tài khoản ChatGPT hoặc API key (`codex login`). File `AGENTS.md` trong dự án là chỗ ghi quy ước cho agent.",
+   "lienTuong": "Như giao việc cho một thợ có \"phòng thí nghiệm kín\": làm gì cũng làm trong phòng đó trước, bạn duyệt rồi mới mang ra ngoài.",
+   "cuPhap": [
+    "codex [tuỳ chọn] [yêu cầu]",
+    "codex exec [tuỳ chọn] \"<yêu cầu>\"",
+    "codex <lệnh-con>"
+   ],
+   "tuyChon": [
+    {
+     "co": "exec",
+     "giai": "Chạy không tương tác (bí danh `e`)."
+    },
+    {
+     "co": "-m, --model <model>",
+     "giai": "Chọn model."
+    },
+    {
+     "co": "-s, --sandbox <read-only|workspace-write|danger-full-access>",
+     "giai": "Mức sandbox cho lệnh mà model sinh ra; `read-only` an toàn nhất."
+    },
+    {
+     "co": "-a, --ask-for-approval <chính sách>",
+     "giai": "Khi nào cần người duyệt, vd `on-request` hoặc `never`."
+    },
+    {
+     "co": "-C, --cd <thư mục>",
+     "giai": "Dùng thư mục này làm gốc làm việc."
+    },
+    {
+     "co": "-i, --image <file>",
+     "giai": "Đính kèm ảnh (vd ảnh chụp màn hình lỗi) vào yêu cầu đầu tiên."
+    },
+    {
+     "co": "--search",
+     "giai": "Cho model tìm kiếm web."
+    },
+    {
+     "co": "resume",
+     "giai": "`codex resume --last`: mở lại phiên gần nhất."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài Codex CLI",
+     "lenh": "npm install -g @openai/codex",
+     "giai": "Sau đó chạy `codex` và chọn đăng nhập."
+    },
+    {
+     "tieuDe": "Mở phiên trong dự án",
+     "lenh": "cd ~/projects/todo-app && codex",
+     "giai": "Gõ yêu cầu bằng lời; xem kỹ thay đổi trước khi đồng ý."
+    },
+    {
+     "tieuDe": "Chạy một việc không tương tác, chỉ đọc",
+     "lenh": "codex exec --sandbox read-only \"Tóm tắt cấu trúc thư mục src và vai trò từng phần\"",
+     "giai": "Không sửa file nào."
+    },
+    {
+     "tieuDe": "Gửi kèm ảnh chụp lỗi giao diện",
+     "lenh": "codex -i loi-giao-dien.png \"Vì sao nút Đăng ký bị lệch như ảnh?\"",
+     "giai": "Ảnh giúp model hiểu lỗi trực quan."
+    },
+    {
+     "tieuDe": "Tiếp tục phiên gần nhất",
+     "lenh": "codex resume --last",
+     "giai": "Không có `--last` thì hiện danh sách để chọn."
+    },
+    {
+     "tieuDe": "Xem trợ giúp",
+     "lenh": "codex --help",
+     "giai": "Trích đầu output; `codex exec --help` xem cờ của chế độ không tương tác.",
+     "ketQua": "Codex CLI\n\nIf no subcommand is specified, options will be forwarded to the interactive CLI.\n\nUsage: codex [OPTIONS] [PROMPT]\n       codex [OPTIONS] <COMMAND> [ARGS]"
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "codex --version",
+     "giai": "In tên và số phiên bản.",
+     "ketQua": "codex-cli 0.172.0"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "codex: command not found",
+     "nguyenNhan": "Chưa cài hoặc thư mục bin của npm không có trong PATH.",
+     "sua": "`npm install -g @openai/codex`, kiểm tra PATH; mở terminal mới."
+    },
+    {
+     "loi": "Lệnh do Codex đề xuất không chạy được (bị chặn ghi/mạng)",
+     "nguyenNhan": "Sandbox `read-only` hoặc `workspace-write` chặn ghi ngoài thư mục làm việc / truy cập mạng.",
+     "sua": "Đó là cơ chế bảo vệ. Chỉ nới quyền khi hiểu lệnh đó làm gì."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`--dangerously-bypass-approvals-and-sandbox` và `--sandbox danger-full-access` bỏ mọi rào chắn: lệnh do AI sinh chạy thẳng trên máy bạn. Chỉ dùng trong container/máy ảo cô lập."
+    }
+   ],
+   "meo": [
+    "Ghi lệnh build/test vào `AGENTS.md` để Codex tự kiểm tra code sau khi sửa."
+   ],
+   "khacBiet": "Cùng loại với `claude` và `gemini`. `codex exec` tương ứng `claude -p` / `gemini -p`.",
+   "lienQuan": [
+    "claude",
+    "gemini",
+    "aider",
+    "npm-install",
+    "git-diff"
+   ],
+   "muonLam": [
+    "dùng codex trong terminal",
+    "cài codex cli",
+    "chạy ai openai không tương tác",
+    "gửi ảnh lỗi cho ai"
+   ],
+   "tuKhoa": [
+    "codex",
+    "openai",
+    "codex exec",
+    "ai coding",
+    "AGENTS.md"
+   ]
+  },
+  {
+   "slug": "aider",
+   "ten": "aider",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trợ lý code AI mã nguồn mở trong terminal, sửa trực tiếp file trong repo git và tự commit từng thay đổi.",
+   "moTa": "`aider` là công cụ \"pair programming\" với AI: bạn chỉ định file cần sửa, nói yêu cầu, aider gửi cho model (Claude, GPT, Gemini, DeepSeek, model cục bộ qua Ollama…) rồi áp thay đổi vào file và tự tạo commit git. Nhờ commit riêng từng bước, làm hỏng thì `/undo` là quay lại. Dùng API key của nhà cung cấp mà bạn chọn.",
+   "lienTuong": "Như viết bài cùng thầy hướng dẫn mà mỗi lần thầy sửa là chụp lại một bản — sửa sai thì lật về bản trước.",
+   "cuPhap": [
+    "aider [tuỳ chọn] [file...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--model <model>",
+     "giai": "Chọn model, chấp nhận bí danh như `sonnet`, `haiku`, `deepseek` hoặc tên đầy đủ (vd `ollama_chat/<tên>`)."
+    },
+    {
+     "co": "--api-key <nhà-cung-cấp>=<khoá>",
+     "giai": "Đặt API key, vd `--api-key anthropic=sk-...` (an toàn hơn là đặt biến môi trường hoặc file `.env`)."
+    },
+    {
+     "co": "--read <file>",
+     "giai": "Thêm file chỉ-đọc làm ngữ cảnh (vd tài liệu quy ước), aider không sửa nó."
+    },
+    {
+     "co": "-m, --message <yêu cầu>",
+     "giai": "Gửi một yêu cầu, áp thay đổi rồi thoát (không tương tác)."
+    },
+    {
+     "co": "--no-auto-commits",
+     "giai": "Không tự commit sau mỗi thay đổi."
+    },
+    {
+     "co": "--architect",
+     "giai": "Chế độ \"kiến trúc sư\": một model lập kế hoạch, một model sửa code."
+    },
+    {
+     "co": "--test-cmd <lệnh>",
+     "giai": "Lệnh chạy test; kèm `--auto-test` để aider tự chạy và sửa khi test hỏng."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ cho xem thay đổi, không ghi vào file."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài aider theo hướng dẫn chính thức",
+     "lenh": "python -m pip install aider-install && aider-install",
+     "giai": "`aider-install` dựng môi trường riêng cho aider để không xung đột thư viện khác."
+    },
+    {
+     "tieuDe": "Sửa một file với Claude Sonnet",
+     "lenh": "aider --model sonnet src/utils.py",
+     "giai": "Cần biến `ANTHROPIC_API_KEY`. Trong phiên: gõ yêu cầu; `/add file` thêm file, `/drop` bỏ file, `/undo` hoàn tác commit vừa rồi."
+    },
+    {
+     "tieuDe": "Một lệnh sửa rồi thoát",
+     "lenh": "aider --model sonnet --message \"Thêm docstring tiếng Việt cho mọi hàm\" src/utils.py",
+     "giai": "Hợp để chạy hàng loạt trong script."
+    },
+    {
+     "tieuDe": "Để aider tự chạy test và sửa",
+     "lenh": "aider --model sonnet --test-cmd \"pytest -q\" --auto-test src/cart.py tests/test_cart.py",
+     "giai": "Sau mỗi lần sửa aider chạy `pytest`; hỏng thì đọc lỗi và sửa tiếp."
+    },
+    {
+     "tieuDe": "Dùng model cục bộ qua Ollama",
+     "lenh": "aider --model ollama_chat/qwen2.5-coder:7b app.py",
+     "giai": "Không tốn tiền API, nhưng model nhỏ sửa code kém hơn model lớn. Cần Ollama đang chạy."
+    },
+    {
+     "tieuDe": "Tìm đúng tên model",
+     "lenh": "aider --list-models claude-sonnet-4",
+     "giai": "Liệt kê tên model khớp chuỗi tìm (trích).",
+     "ketQua": "Models which match \"claude-sonnet-4\":\n- anthropic.claude-sonnet-4-20250514-v1:0\n- anthropic.claude-sonnet-4-5-20250929-v1:0\n- anthropic.claude-sonnet-4-6\n- anthropic/claude-sonnet-4-5"
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "aider --version",
+     "giai": "In tên và số phiên bản.",
+     "ketQua": "aider 0.86.2"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Aider báo không tìm thấy API key / lỗi xác thực khi gửi yêu cầu",
+     "nguyenNhan": "Chưa đặt biến môi trường của nhà cung cấp (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`…).",
+     "sua": "Đặt biến trong shell hoặc file `.env` ở gốc repo (nhớ thêm `.env` vào `.gitignore`), hoặc dùng `--api-key`."
+    },
+    {
+     "loi": "Thư mục không phải repo git",
+     "nguyenNhan": "Aider mặc định làm việc trong repo git để commit.",
+     "sua": "Chạy `git init` trước (aider cũng có thể đề nghị tạo), hoặc dùng `--no-git`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Aider ghi thẳng vào file và tạo commit; `--yes-always` khiến nó tự đồng ý mọi đề nghị. Commit/stash công việc dở của bạn trước khi chạy, xem `git log -p` sau khi xong."
+    }
+   ],
+   "meo": [
+    "Chỉ `/add` đúng những file liên quan — càng ít file ngữ cảnh, AI sửa càng chính xác và tốn ít token.",
+    "`/ask` để hỏi mà không sửa code; `/run pytest` chạy lệnh và cho AI xem kết quả."
+   ],
+   "khacBiet": "Khác `claude`/`gemini`/`codex` (gắn với một hãng), aider dùng được rất nhiều nhà cung cấp và model cục bộ.",
+   "lienQuan": [
+    "claude",
+    "codex",
+    "gemini",
+    "ollama-run",
+    "git-commit",
+    "pytest"
+   ],
+   "muonLam": [
+    "dùng ai sửa code mã nguồn mở",
+    "cho ai tự commit thay đổi",
+    "dùng model cục bộ để code",
+    "hoàn tác thay đổi của ai"
+   ],
+   "tuKhoa": [
+    "aider",
+    "ai pair programming",
+    "llm",
+    "git",
+    "open source"
+   ]
+  },
+  {
+   "slug": "llm",
+   "ten": "llm",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ dòng lệnh gọi nhiều model AI (OpenAI, Claude, Gemini, Ollama…) bằng plugin, tự lưu lịch sử vào SQLite.",
+   "moTa": "`llm` (của Simon Willison) cho phép gõ `llm \"câu hỏi\"` để hỏi model ngay trong terminal, ghép với ống dẫn Unix và lưu mọi lượt hỏi–đáp vào cơ sở dữ liệu SQLite để tra lại. Mặc định hỗ trợ model của OpenAI; cài thêm plugin để dùng Claude, Gemini, Ollama hay model cục bộ. Lệnh con `prompt` là mặc định nên `llm \"...\"` chính là `llm prompt \"...\"`.",
+   "lienTuong": "Như một ổ cắm đa năng cho AI: cắm phích hãng nào cũng vừa, lại có cuốn sổ tự ghi lại mọi lần dùng.",
+   "cuPhap": [
+    "llm [prompt] [tuỳ chọn] \"<câu hỏi>\"",
+    "llm <lệnh-con> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-m, --model <model>",
+     "giai": "(của `llm prompt`) Chọn model; xem danh sách bằng `llm models`."
+    },
+    {
+     "co": "-s, --system <lời dặn>",
+     "giai": "(của `llm prompt`) System prompt cho lượt hỏi."
+    },
+    {
+     "co": "-c, --continue",
+     "giai": "(của `llm prompt`) Tiếp nối cuộc trò chuyện gần nhất."
+    },
+    {
+     "co": "-a, --attachment <file|URL>",
+     "giai": "(của `llm prompt`) Đính kèm ảnh/file cho model hỗ trợ."
+    },
+    {
+     "co": "keys set <tên>",
+     "giai": "Lưu API key, vd `llm keys set openai`."
+    },
+    {
+     "co": "chat",
+     "giai": "Mở phiên trò chuyện liên tục."
+    },
+    {
+     "co": "logs",
+     "giai": "Xem lại lịch sử; `llm logs -n 3` xem 3 lượt gần nhất."
+    },
+    {
+     "co": "install <plugin>",
+     "giai": "Cài plugin vào đúng môi trường của llm, vd `llm install llm-ollama`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài và lưu API key",
+     "lenh": "pip install llm && llm keys set openai",
+     "giai": "Dán key khi được hỏi. Có thể cài bằng `uv tool install llm` hoặc `brew install llm`."
+    },
+    {
+     "tieuDe": "Hỏi một câu",
+     "lenh": "llm \"Viết lệnh tìm mọi file .log lớn hơn 100MB\"",
+     "giai": "Câu trả lời in ra ngay và được lưu vào lịch sử."
+    },
+    {
+     "tieuDe": "Giải thích code qua ống dẫn với system prompt",
+     "lenh": "cat app.py | llm -s \"Giải thích đoạn code này cho sinh viên năm nhất, bằng tiếng Việt\"",
+     "giai": "Nội dung file là đầu vào, `-s` đặt vai trò cho model."
+    },
+    {
+     "tieuDe": "Dùng model cục bộ qua Ollama",
+     "lenh": "llm install llm-ollama && llm -m llama3.2 \"Xin chào\"",
+     "giai": "Plugin `llm-ollama` đưa các model Ollama vào danh sách `llm models`."
+    },
+    {
+     "tieuDe": "Xem các model dùng được",
+     "lenh": "llm models",
+     "giai": "Trích đầu danh sách mặc định; plugin cài thêm sẽ bổ sung model.",
+     "ketQua": "OpenAI Chat: gpt-4o (aliases: 4o)\nOpenAI Chat: gpt-4o-mini (aliases: 4o-mini)\nOpenAI Chat: gpt-4.1 (aliases: 4.1)\nOpenAI Chat: gpt-4.1-mini (aliases: 4.1-mini)\n..."
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "llm --version",
+     "giai": "In số phiên bản.",
+     "ketQua": "llm, version 0.38"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: No key found - add one using 'llm keys set openai' or set the OPENAI_API_KEY environment variable",
+     "nguyenNhan": "Chưa lưu API key cho nhà cung cấp của model đang chọn.",
+     "sua": "`llm keys set openai` (hoặc tên tương ứng của plugin), hoặc đặt biến môi trường như `OPENAI_API_KEY`."
+    },
+    {
+     "loi": "Cài plugin bằng pip rồi mà llm không thấy",
+     "nguyenNhan": "Plugin cài vào môi trường Python khác với môi trường của llm.",
+     "sua": "Luôn cài plugin bằng `llm install <plugin>`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Lịch sử lưu trong SQLite: `llm logs path` cho biết đường dẫn file để mở bằng `sqlite3` hoặc Datasette."
+   ],
+   "khacBiet": "Khác `claude`/`aider`: `llm` chỉ hỏi–đáp và xử lý văn bản, không tự sửa file trong dự án.",
+   "lienQuan": [
+    "ollama-run",
+    "claude-p",
+    "pip-install",
+    "uv",
+    "sqlite3",
+    "jq"
+   ],
+   "muonLam": [
+    "hỏi ai từ terminal",
+    "dùng nhiều model ai bằng một lệnh",
+    "lưu lịch sử hỏi ai",
+    "gọi model ollama từ dòng lệnh"
+   ],
+   "tuKhoa": [
+    "llm",
+    "cli",
+    "openai",
+    "plugin",
+    "prompt",
+    "sqlite"
+   ]
+  },
+  {
+   "slug": "python-venv",
+   "ten": "python -m venv",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo môi trường ảo Python riêng cho từng dự án để thư viện của dự án này không đụng dự án khác.",
+   "moTa": "`python -m venv .venv` tạo thư mục `.venv` chứa một bản Python và `pip` riêng. Sau khi kích hoạt (activate), `pip install` chỉ cài vào môi trường đó — dự án A dùng Django 4, dự án B dùng Django 5 cũng không sao. Đây là thói quen bắt buộc khi làm Python, nhất là trên Ubuntu/macOS mới nơi `pip` bị chặn cài vào Python hệ thống.",
+   "lienTuong": "Như mỗi môn học có một cái cặp riêng: sách vở môn nào bỏ cặp môn đó, không lẫn lộn.",
+   "cuPhap": [
+    "python3 -m venv [tuỳ chọn] <thư-mục>",
+    "source <thư-mục>/bin/activate",
+    "deactivate"
+   ],
+   "tuyChon": [
+    {
+     "co": "--prompt <tên>",
+     "giai": "Tên hiện trong ngoặc ở dấu nhắc shell khi kích hoạt (mặc định là tên thư mục)."
+    },
+    {
+     "co": "--upgrade-deps",
+     "giai": "Nâng `pip` trong môi trường lên bản mới nhất ngay khi tạo."
+    },
+    {
+     "co": "--system-site-packages",
+     "giai": "Cho môi trường thấy cả thư viện đã cài ở Python hệ thống."
+    },
+    {
+     "co": "--without-pip",
+     "giai": "Tạo môi trường không kèm pip (khi dùng công cụ khác như uv để cài gói)."
+    },
+    {
+     "co": "--clear",
+     "giai": "Xoá sạch nội dung thư mục môi trường cũ rồi tạo lại."
+    },
+    {
+     "co": "--copies",
+     "giai": "Chép file Python thay vì tạo symlink (hữu ích trên một số ổ đĩa mạng)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo môi trường ảo cho dự án",
+     "lenh": "python3 -m venv .venv",
+     "giai": "Quy ước đặt tên `.venv` để editor (VS Code) tự nhận. Trên Windows gõ `python` hoặc `py` thay cho `python3`."
+    },
+    {
+     "tieuDe": "Kích hoạt trên Linux/macOS",
+     "lenh": "source .venv/bin/activate",
+     "giai": "Dấu nhắc có thêm `(.venv)`; `python` và `pip` giờ trỏ vào môi trường ảo.",
+     "ketQua": "(.venv) sv@laptop:~/projects/api$"
+    },
+    {
+     "tieuDe": "Kích hoạt trên Windows PowerShell",
+     "lenh": ".venv\\Scripts\\Activate.ps1",
+     "giai": "Ở cmd dùng `.venv\\Scripts\\activate.bat`."
+    },
+    {
+     "tieuDe": "Kiểm tra đang dùng Python nào",
+     "lenh": "which python",
+     "giai": "Phải trỏ vào thư mục `.venv` của dự án (Windows: `where python`).",
+     "ketQua": "/home/sv/projects/api/.venv/bin/python"
+    },
+    {
+     "tieuDe": "Tạo, kích hoạt và cài thư viện một mạch",
+     "lenh": "python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt",
+     "giai": "Ba bước chuẩn khi clone một dự án Python về."
+    },
+    {
+     "tieuDe": "Thoát môi trường ảo",
+     "lenh": "deactivate",
+     "giai": "Trở lại Python hệ thống; thư mục `.venv` vẫn còn nguyên."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The virtual environment was not created successfully because ensurepip is not available.",
+     "nguyenNhan": "Ubuntu/Debian tách module venv thành gói riêng.",
+     "sua": "`sudo apt install python3-venv` (hoặc đúng bản, vd `python3.12-venv`) rồi tạo lại."
+    },
+    {
+     "loi": "Activate.ps1 cannot be loaded because running scripts is disabled on this system.",
+     "nguyenNhan": "PowerShell chặn chạy script theo chính sách mặc định.",
+     "sua": "Chạy một lần `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, mở lại PowerShell."
+    },
+    {
+     "loi": "Đã activate mà `pip install` vẫn báo error: externally-managed-environment",
+     "nguyenNhan": "Thực ra chưa kích hoạt thành công (mở terminal mới, hoặc gõ `sh .venv/bin/activate` thay vì `source`).",
+     "sua": "Chạy `source .venv/bin/activate` trong chính terminal đó; kiểm tra bằng `which pip`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`--clear` xoá toàn bộ thư viện đã cài trong môi trường đó. Đừng bao giờ commit thư mục `.venv` lên git — thêm `.venv/` vào `.gitignore` và chia sẻ `requirements.txt` thay vào."
+    }
+   ],
+   "meo": [
+    "Không cần activate vẫn dùng được: gọi thẳng `.venv/bin/python app.py` hoặc `.venv/bin/pip install ...` — tiện trong script và cron."
+   ],
+   "khacBiet": "Linux/macOS: script kích hoạt ở `.venv/bin/activate`. Windows: `.venv\\Scripts\\activate.bat` (cmd) hoặc `.venv\\Scripts\\Activate.ps1` (PowerShell). `uv venv` tạo môi trường tương tự nhưng nhanh hơn.",
+   "lienQuan": [
+    "pip-install",
+    "pip-freeze",
+    "uv",
+    "conda",
+    "pyenv"
+   ],
+   "muonLam": [
+    "tạo môi trường ảo python",
+    "kích hoạt venv",
+    "tách thư viện python theo dự án",
+    "thoát môi trường ảo"
+   ],
+   "tuKhoa": [
+    "venv",
+    "virtualenv",
+    "python",
+    "activate",
+    "virtual environment"
+   ]
+  },
+  {
+   "slug": "pip-install",
+   "ten": "pip install",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cài thư viện Python từ PyPI, từ file requirements.txt hoặc từ chính thư mục dự án.",
+   "moTa": "`pip install` tải và cài gói Python (cùng các gói phụ thuộc) vào môi trường đang dùng. Nên luôn chạy trong môi trường ảo; trên Ubuntu 23.04+ và Python của Homebrew, cài thẳng vào Python hệ thống sẽ bị chặn với lỗi `externally-managed-environment`. Ghi phiên bản cụ thể (`requests==2.32.3`) để dự án chạy giống nhau trên mọi máy.",
+   "lienTuong": "Như đặt mua linh kiện: ghi rõ mã hàng và đời máy thì shop giao đúng, ghi chung chung thì nhận về đời mới nhất có khi không lắp vừa.",
+   "cuPhap": [
+    "pip install [tuỳ chọn] <gói>[==phiên bản] ...",
+    "pip install -r requirements.txt"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r, --requirement <file>",
+     "giai": "Cài mọi gói liệt kê trong file (thường là `requirements.txt`)."
+    },
+    {
+     "co": "-U, --upgrade",
+     "giai": "Nâng gói lên bản mới nhất thoả điều kiện."
+    },
+    {
+     "co": "-e, --editable <đường dẫn>",
+     "giai": "Cài dự án ở chế độ \"sửa là có hiệu lực ngay\" (`pip install -e .`) khi phát triển thư viện."
+    },
+    {
+     "co": "--user",
+     "giai": "Cài vào thư mục của riêng user (không cần sudo). Không dùng được bên trong venv."
+    },
+    {
+     "co": "-i, --index-url <url>",
+     "giai": "Dùng kho gói khác thay cho PyPI (vd kho nội bộ công ty)."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ cho biết sẽ cài gì, không cài thật."
+    },
+    {
+     "co": "--no-cache-dir",
+     "giai": "Không dùng/lưu bộ đệm — hay dùng trong Dockerfile cho ảnh nhẹ hơn."
+    },
+    {
+     "co": "--force-reinstall",
+     "giai": "Cài lại dù đã có (khi nghi gói bị hỏng)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài một thư viện",
+     "lenh": "pip install requests",
+     "giai": "Dòng cuối liệt kê gói và phiên bản đã cài, gồm cả gói phụ thuộc.",
+     "ketQua": "Collecting requests\n  Using cached requests-2.32.3-py3-none-any.whl (64 kB)\n...\nInstalling collected packages: urllib3, idna, charset_normalizer, certifi, requests\nSuccessfully installed certifi-2024.8.30 charset_normalizer-3.4.0 idna-3.10 requests-2.32.3 urllib3-2.2.3"
+    },
+    {
+     "tieuDe": "Cài đúng phiên bản",
+     "lenh": "pip install \"django>=5.0,<5.2\"",
+     "giai": "Đặt điều kiện trong ngoặc kép để shell không hiểu `<`/`>` là chuyển hướng."
+    },
+    {
+     "tieuDe": "Cài theo file requirements",
+     "lenh": "pip install -r requirements.txt",
+     "giai": "Bước đầu tiên sau khi clone một dự án Python."
+    },
+    {
+     "tieuDe": "Gõ sai tên gói",
+     "lenh": "pip install khongtontai-xyz-123",
+     "giai": "pip không tìm thấy gói nào tên như vậy trên PyPI.",
+     "ketQua": "ERROR: Could not find a version that satisfies the requirement khongtontai-xyz-123 (from versions: none)\nERROR: No matching distribution found for khongtontai-xyz-123"
+    },
+    {
+     "tieuDe": "Nâng cấp một gói",
+     "lenh": "pip install -U fastapi",
+     "giai": "Đọc changelog trước khi nâng bản lớn."
+    },
+    {
+     "tieuDe": "Cài dự án đang phát triển ở chế độ editable",
+     "lenh": "pip install -e .",
+     "giai": "Cần `pyproject.toml` (hoặc `setup.py`) trong thư mục hiện tại."
+    },
+    {
+     "tieuDe": "Gọi pip đúng của Python đang dùng",
+     "lenh": "python3 -m pip install numpy",
+     "giai": "Tránh nhầm khi máy có nhiều bản Python — `python3 -m pip` chắc chắn cài vào đúng Python đó."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error: externally-managed-environment",
+     "nguyenNhan": "Đang cài vào Python hệ thống (Ubuntu 23.04+, Debian 12+, Homebrew) — bị chặn để không phá công cụ của hệ điều hành.",
+     "sua": "Tạo và kích hoạt venv: `python3 -m venv .venv && source .venv/bin/activate`, rồi cài lại. Cần công cụ dòng lệnh dùng chung thì dùng `pipx` hoặc `uv tool install`."
+    },
+    {
+     "loi": "ERROR: Could not find a version that satisfies the requirement khongtontai-xyz (from versions: none)",
+     "nguyenNhan": "Sai tên gói, hoặc gói không có bản cho phiên bản Python/hệ điều hành của bạn.",
+     "sua": "Kiểm tra tên trên pypi.org; xem gói yêu cầu Python bản nào."
+    },
+    {
+     "loi": "pip: command not found",
+     "nguyenNhan": "Máy chỉ có `pip3`, hoặc pip chưa cài.",
+     "sua": "Dùng `pip3` hoặc `python3 -m pip`; trong venv thì có sẵn `pip`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng dùng `sudo pip install` hay `--break-system-packages` để \"chữa\" lỗi externally-managed — có thể làm hỏng công cụ của hệ điều hành. Gõ đúng tên gói: kẻ xấu từng đăng gói tên na ná (typosquatting) để cài mã độc."
+    }
+   ],
+   "meo": [
+    "`pip list --outdated` xem gói nào có bản mới; `pip show <gói>` xem phiên bản và gói phụ thuộc."
+   ],
+   "khacBiet": "Trên Windows thường gõ `py -m pip install ...`. `uv pip install` cùng cú pháp nhưng nhanh hơn nhiều; `conda install` dùng kho gói của conda.",
+   "lienQuan": [
+    "python-venv",
+    "pip-freeze",
+    "uv",
+    "conda",
+    "pyenv"
+   ],
+   "muonLam": [
+    "cài thư viện python",
+    "cài từ requirements.txt",
+    "nâng cấp gói python",
+    "sửa lỗi externally managed environment"
+   ],
+   "tuKhoa": [
+    "pip",
+    "pip install",
+    "pypi",
+    "requirements.txt",
+    "python package"
+   ]
+  },
+  {
+   "slug": "pip-freeze",
+   "ten": "pip freeze",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In danh sách gói đã cài kèm đúng phiên bản (dạng requirements) để người khác dựng lại môi trường y hệt.",
+   "moTa": "`pip freeze` liệt kê mọi gói trong môi trường hiện tại theo định dạng `tên==phiên-bản`, sắp xếp theo tên. Ghi ra `requirements.txt` để đồng đội hoặc máy chủ cài đúng các bản bạn đã chạy thử. Lưu ý nó ghi cả gói phụ thuộc gián tiếp, nên chạy trong venv sạch của dự án để danh sách không lẫn rác.",
+   "lienTuong": "Như chụp ảnh lại kệ gia vị đúng lúc món ăn ngon nhất — lần sau nấu lại theo đúng ảnh là ra vị cũ.",
+   "cuPhap": [
+    "pip freeze [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r, --requirement <file>",
+     "giai": "Giữ thứ tự và chú thích theo file requirements có sẵn, gói mới thêm xếp ở cuối."
+    },
+    {
+     "co": "-l, --local",
+     "giai": "Trong venv có quyền thấy gói hệ thống, chỉ in gói của chính venv."
+    },
+    {
+     "co": "--exclude-editable",
+     "giai": "Bỏ các gói cài ở chế độ editable (`-e`)."
+    },
+    {
+     "co": "--exclude <gói>",
+     "giai": "Bỏ một gói cụ thể khỏi danh sách."
+    },
+    {
+     "co": "--all",
+     "giai": "In cả các gói công cụ thường bị bỏ qua (như `pip`, `setuptools`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem gói đang có",
+     "lenh": "pip freeze",
+     "giai": "Mỗi dòng một gói với phiên bản chính xác.",
+     "ketQua": "certifi==2024.8.30\ncharset-normalizer==3.4.0\nidna==3.10\nrequests==2.32.3\nurllib3==2.2.3"
+    },
+    {
+     "tieuDe": "Ghi ra requirements.txt",
+     "lenh": "pip freeze > requirements.txt",
+     "giai": "Ghi đè file cũ. Commit file này cùng code."
+    },
+    {
+     "tieuDe": "Dựng lại môi trường ở máy khác",
+     "lenh": "pip install -r requirements.txt",
+     "giai": "Chạy trong venv mới tạo."
+    },
+    {
+     "tieuDe": "Tìm phiên bản một gói",
+     "lenh": "pip freeze | grep -i django",
+     "giai": "Trên Windows PowerShell: `pip freeze | Select-String django`.",
+     "ketQua": "Django==5.1.3"
+    },
+    {
+     "tieuDe": "So môi trường hai máy",
+     "lenh": "diff <(pip freeze) requirements.txt",
+     "giai": "Dòng khác nhau cho biết gói nào lệch phiên bản."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "requirements.txt dài hàng trăm dòng gói lạ",
+     "nguyenNhan": "Chạy `pip freeze` ngoài venv nên in cả gói của Python hệ thống/các dự án khác.",
+     "sua": "Kích hoạt venv của dự án rồi mới freeze; tốt nhất tạo venv sạch, cài đúng thứ cần, rồi freeze."
+    },
+    {
+     "loi": "Dòng dạng `ten-goi @ file:///...` trong requirements",
+     "nguyenNhan": "Gói cài từ file/thư mục cục bộ; máy khác không có đường dẫn đó.",
+     "sua": "Cài gói đó từ PyPI hoặc Git URL, hoặc sửa dòng bằng tay."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Muốn chỉ ghi gói bạn trực tiếp dùng (không ghi gói phụ thuộc gián tiếp) thì quản lý bằng `pyproject.toml` + `uv lock`/`pip-tools` thay vì freeze."
+   ],
+   "khacBiet": "`pip list` in dạng bảng dễ đọc; `pip freeze` in dạng requirements để cài lại. Với uv: `uv pip freeze` hoặc `uv export`.",
+   "lienQuan": [
+    "pip-install",
+    "python-venv",
+    "uv",
+    "diff",
+    "grep"
+   ],
+   "muonLam": [
+    "xuất requirements.txt",
+    "xem phiên bản thư viện python đã cài",
+    "chép môi trường python sang máy khác"
+   ],
+   "tuKhoa": [
+    "pip freeze",
+    "requirements.txt",
+    "lock",
+    "dependencies",
+    "python"
+   ]
+  },
+  {
+   "slug": "uv",
+   "ten": "uv",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trình quản lý gói và dự án Python siêu nhanh (viết bằng Rust): thay pip, venv, pyenv, pipx trong một lệnh.",
+   "moTa": "`uv` của Astral gom nhiều công cụ làm một: tạo dự án (`uv init`), thêm thư viện (`uv add`, tự ghi `pyproject.toml` và file khoá `uv.lock`), đồng bộ môi trường (`uv sync`), cài bản Python (`uv python install`) và chạy công cụ dùng một lần (`uvx`). Nhanh hơn pip nhiều lần nhờ cache toàn cục. `uv pip ...` giữ cú pháp pip quen thuộc cho người mới chuyển sang.",
+   "lienTuong": "Như con dao đa năng: thay vì mang kéo, dao, tua vít riêng, rút một cái là đủ — mà còn sắc hơn.",
+   "cuPhap": [
+    "uv <lệnh-con> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "init [tên]",
+     "giai": "Tạo dự án mới với `pyproject.toml`, `.python-version`, git."
+    },
+    {
+     "co": "add <gói>",
+     "giai": "Thêm thư viện vào dự án, cập nhật `pyproject.toml` + `uv.lock` và cài vào `.venv`. `--dev` cho thư viện chỉ dùng khi phát triển."
+    },
+    {
+     "co": "remove <gói>",
+     "giai": "Gỡ thư viện khỏi dự án."
+    },
+    {
+     "co": "sync",
+     "giai": "Làm cho `.venv` khớp đúng `uv.lock` — dùng sau khi clone dự án."
+    },
+    {
+     "co": "venv",
+     "giai": "Tạo môi trường ảo `.venv` (thay `python -m venv`)."
+    },
+    {
+     "co": "pip install <gói>",
+     "giai": "Giao diện tương thích pip, cài vào venv đang dùng."
+    },
+    {
+     "co": "python install <bản>",
+     "giai": "Tải và cài một bản Python, vd `uv python install 3.12`."
+    },
+    {
+     "co": "tool install <gói>",
+     "giai": "Cài công cụ dòng lệnh vào môi trường riêng (thay pipx); `uvx <công-cụ>` chạy thử một lần."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài uv (macOS/Linux)",
+     "lenh": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+     "giai": "Windows: `powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"`. Hoặc `brew install uv` / `pip install uv`."
+    },
+    {
+     "tieuDe": "Tạo dự án mới",
+     "lenh": "uv init demo-api",
+     "giai": "Tạo thư mục dự án với `pyproject.toml` và git.",
+     "ketQua": "Initialized project `demo-api` at `/home/sv/demo-api`"
+    },
+    {
+     "tieuDe": "Thêm thư viện vào dự án",
+     "lenh": "uv add requests",
+     "giai": "Lần đầu tự tạo `.venv`; ghi `requests>=...` vào `pyproject.toml` và khoá phiên bản trong `uv.lock`.",
+     "ketQua": "Creating virtual environment at: .venv\nResolved 6 packages in 438ms\nPrepared 6 packages in 268ms\nInstalled 6 packages in 31ms\n + certifi==2026.11.20\n + charset-normalizer==3.5.3\n + idna==3.20\n + requests==2.34.2\n + urllib3==2.8.0"
+    },
+    {
+     "tieuDe": "Clone dự án về rồi dựng môi trường",
+     "lenh": "uv sync",
+     "giai": "Đọc `uv.lock`, cài đúng từng phiên bản — mọi người trong nhóm có môi trường giống hệt."
+    },
+    {
+     "tieuDe": "Cài bản Python mới mà không đụng hệ thống",
+     "lenh": "uv python install 3.12",
+     "giai": "Thay cho pyenv; `uv python list` xem các bản có sẵn và đã cài."
+    },
+    {
+     "tieuDe": "Chạy công cụ một lần không cần cài",
+     "lenh": "uvx ruff check .",
+     "giai": "Tải `ruff` vào cache rồi chạy; lần sau chạy ngay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "uv: command not found",
+     "nguyenNhan": "Script cài đặt thêm `~/.local/bin` vào PATH nhưng terminal hiện tại chưa nạp lại.",
+     "sua": "Mở terminal mới hoặc `source $HOME/.local/bin/env` (theo hướng dẫn in ra cuối lúc cài)."
+    },
+    {
+     "loi": "error: Failed to create virtual environment\n  cause: A virtual environment already exists at: .venv",
+     "nguyenNhan": "Chạy `uv venv` khi đã có `.venv`.",
+     "sua": "Dùng luôn môi trường cũ, hoặc tạo lại bằng `uv venv --clear` (mất các gói đã cài trong đó)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lệnh cài `curl ... | sh` chạy script tải từ mạng với quyền của bạn — chỉ dùng đúng địa chỉ chính thức `astral.sh`, gõ tay hoặc chép từ trang tài liệu gốc."
+    }
+   ],
+   "meo": [
+    "Commit cả `pyproject.toml` lẫn `uv.lock`; không commit `.venv`.",
+    "Đã quen pip thì cứ thêm `uv` phía trước: `uv pip install -r requirements.txt` nhanh hơn hẳn."
+   ],
+   "khacBiet": "Thay được: `pip` (`uv pip`), `python -m venv` (`uv venv`), `pyenv` (`uv python`), `pipx` (`uv tool`/`uvx`), `pip-tools`/`poetry` (`uv lock`).",
+   "lienQuan": [
+    "uv-run",
+    "pip-install",
+    "python-venv",
+    "pyenv",
+    "conda",
+    "pytest"
+   ],
+   "muonLam": [
+    "quản lý dự án python nhanh",
+    "cài thư viện python bằng uv",
+    "cài nhiều bản python",
+    "khoá phiên bản thư viện",
+    "chạy công cụ python không cần cài"
+   ],
+   "tuKhoa": [
+    "uv",
+    "astral",
+    "uvx",
+    "pyproject",
+    "uv.lock",
+    "python package manager"
+   ]
+  },
+  {
+   "slug": "uv-run",
+   "ten": "uv run",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy lệnh hoặc script Python trong đúng môi trường của dự án, tự đồng bộ thư viện trước khi chạy — khỏi activate.",
+   "moTa": "`uv run` trước khi chạy sẽ kiểm tra `.venv` có khớp `pyproject.toml`/`uv.lock` không, thiếu thì cài, rồi mới chạy lệnh trong môi trường đó. Nhờ vậy không cần `source .venv/bin/activate`. Thêm `--with` để mượn tạm một thư viện cho riêng lần chạy, hoặc chạy script đơn lẻ có khai báo thư viện ngay trong file.",
+   "lienTuong": "Như gọi taxi công nghệ: lên xe là tài xế lo đường, bạn không cần tự lái hay nhớ lối.",
+   "cuPhap": [
+    "uv run [tuỳ chọn] <lệnh|script.py> [tham số...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-w, --with <gói>",
+     "giai": "Thêm tạm thư viện cho lần chạy này, không ghi vào dự án."
+    },
+    {
+     "co": "-p, --python <bản>",
+     "giai": "Chạy bằng bản Python chỉ định, vd `-p 3.12`."
+    },
+    {
+     "co": "--env-file <file>",
+     "giai": "Nạp biến môi trường từ file (vd `.env`) trước khi chạy."
+    },
+    {
+     "co": "--no-sync",
+     "giai": "Bỏ bước đồng bộ môi trường (chạy nhanh khi chắc chắn môi trường đã đúng)."
+    },
+    {
+     "co": "--frozen",
+     "giai": "Dùng đúng `uv.lock` hiện có, không cập nhật file khoá — hợp với CI."
+    },
+    {
+     "co": "-m, --module",
+     "giai": "Chạy như module Python (giống `python -m`)."
+    },
+    {
+     "co": "--no-project",
+     "giai": "Bỏ qua dự án ở thư mục hiện tại."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy script trong môi trường dự án",
+     "lenh": "uv run python app.py",
+     "giai": "Không cần activate; thư viện thiếu được cài tự động trước."
+    },
+    {
+     "tieuDe": "Chạy test",
+     "lenh": "uv run pytest -q",
+     "giai": "Dùng đúng phiên bản pytest đã khai báo trong dự án (thêm bằng `uv add --dev pytest`)."
+    },
+    {
+     "tieuDe": "Mượn tạm một thư viện",
+     "lenh": "uv run --with rich python -c \"import rich; print('ok')\"",
+     "giai": "Thư viện `rich` chỉ có trong lần chạy này.",
+     "ketQua": "Installed 4 packages in 25ms\nok"
+    },
+    {
+     "tieuDe": "Chạy với bản Python khác để thử tương thích",
+     "lenh": "uv run -p 3.13 python --version",
+     "giai": "Thiếu bản đó thì uv tự tải về."
+    },
+    {
+     "tieuDe": "Kiểm tra lệnh chạy trong .venv của dự án",
+     "lenh": "uv run python -c \"import sys; print(sys.prefix)\"",
+     "giai": "Đường dẫn in ra là thư mục `.venv` của dự án chứ không phải Python hệ thống.",
+     "ketQua": "/home/sv/demo-api/.venv"
+    },
+    {
+     "tieuDe": "Script đơn lẻ tự khai báo thư viện",
+     "lenh": "uv add --script fetch.py requests && uv run fetch.py",
+     "giai": "Lệnh đầu chèn khối khai báo `# /// script` vào đầu file; `uv run` đọc khối đó và dựng môi trường tạm."
+    },
+    {
+     "tieuDe": "Chạy server với biến môi trường từ file",
+     "lenh": "uv run --env-file .env uvicorn main:app --reload",
+     "giai": "`.env` không được commit; chỉ nạp ở máy dev."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error: Failed to spawn: `main.py`\n  cause: No such file or directory (os error 2)",
+     "nguyenNhan": "Tên file sai hoặc không có trong thư mục hiện tại (dự án tạo bằng `uv init` có thể dùng cấu trúc `src/`).",
+     "sua": "Kiểm tra bằng `ls`; gõ đúng đường dẫn hoặc `uv run python <đường-dẫn>`."
+    },
+    {
+     "loi": "ModuleNotFoundError khi chạy bằng `python` trần nhưng `uv run` thì được",
+     "nguyenNhan": "`python` trần là Python hệ thống, không phải `.venv` của dự án.",
+     "sua": "Luôn gọi qua `uv run`, hoặc activate `.venv` trước."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong CI dùng `uv run --frozen ...` để chắc chắn không ai vô tình nâng phiên bản thư viện."
+   ],
+   "khacBiet": "Tương tự `poetry run`, `npm run`/`npx` bên Node. `uvx` (= `uv tool run`) chạy công cụ ngoài dự án.",
+   "lienQuan": [
+    "uv",
+    "pytest",
+    "python-venv",
+    "pip-install",
+    "npx"
+   ],
+   "muonLam": [
+    "chạy script python không cần activate",
+    "chạy pytest bằng uv",
+    "chạy python bản khác",
+    "chạy script python có thư viện"
+   ],
+   "tuKhoa": [
+    "uv run",
+    "uvx",
+    "run script",
+    "python",
+    "pyproject"
+   ]
+  },
+  {
+   "slug": "conda",
+   "ten": "conda",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quản lý môi trường và gói (cả Python lẫn thư viện C/CUDA) — phổ biến trong khoa học dữ liệu và AI.",
+   "moTa": "`conda` tạo các môi trường tách biệt, mỗi môi trường có bản Python và thư viện riêng — kể cả thư viện không phải Python như CUDA, MKL, GDAL mà pip khó cài. Nên dùng bản Miniforge (mặc định kênh `conda-forge` cộng đồng) hoặc Miniconda thay cho bản Anaconda đầy đủ nặng vài GB. Lệnh hay dùng: `create`, `activate`, `install`, `env list`, `env export`.",
+   "lienTuong": "Như phòng thí nghiệm có nhiều buồng kín: mỗi thí nghiệm một buồng với hoá chất riêng, không lo phản ứng lẫn nhau.",
+   "cuPhap": [
+    "conda <lệnh-con> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "create",
+     "giai": "Tạo môi trường: `conda create -n <tên> python=3.12 <gói...>`; `-y` để khỏi hỏi xác nhận."
+    },
+    {
+     "co": "activate <tên>",
+     "giai": "Kích hoạt môi trường (cần chạy `conda init` một lần trước)."
+    },
+    {
+     "co": "deactivate",
+     "giai": "Thoát môi trường hiện tại."
+    },
+    {
+     "co": "install",
+     "giai": "Cài gói vào môi trường đang kích hoạt; `-c conda-forge` để chọn kênh."
+    },
+    {
+     "co": "env list",
+     "giai": "Liệt kê các môi trường (dấu `*` là môi trường đang dùng)."
+    },
+    {
+     "co": "env export",
+     "giai": "Xuất cấu hình môi trường; kèm `--from-history` để chỉ ghi gói bạn tự cài."
+    },
+    {
+     "co": "env create",
+     "giai": "Dựng môi trường từ file: `conda env create -f environment.yml`."
+    },
+    {
+     "co": "remove",
+     "giai": "`conda remove -n <tên> --all` xoá cả môi trường."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bật conda cho shell (một lần)",
+     "lenh": "conda init bash",
+     "giai": "Ghi đoạn khởi tạo vào `~/.bashrc`; mở terminal mới. Dùng zsh thì `conda init zsh`."
+    },
+    {
+     "tieuDe": "Tạo môi trường cho bài khoa học dữ liệu",
+     "lenh": "conda create -n ds python=3.12 numpy pandas jupyterlab -c conda-forge -y",
+     "giai": "Môi trường tên `ds` kèm sẵn thư viện."
+    },
+    {
+     "tieuDe": "Kích hoạt và kiểm tra",
+     "lenh": "conda activate ds && python --version",
+     "giai": "Dấu nhắc đổi thành `(ds)`."
+    },
+    {
+     "tieuDe": "Xem các môi trường",
+     "lenh": "conda env list",
+     "giai": "Đường dẫn bên phải là nơi môi trường nằm trên đĩa.",
+     "ketQua": "# conda environments:\n#\n# * -> active\n# + -> frozen\nbase                     /home/sv/miniforge3\nds                   *   /home/sv/miniforge3/envs/ds"
+    },
+    {
+     "tieuDe": "Xuất môi trường để chia sẻ",
+     "lenh": "conda env export --from-history > environment.yml",
+     "giai": "Chỉ ghi gói bạn chủ động cài, dễ dựng lại trên hệ điều hành khác."
+    },
+    {
+     "tieuDe": "Dựng lại môi trường từ file",
+     "lenh": "conda env create -f environment.yml",
+     "giai": "Tên môi trường lấy từ dòng `name:` trong file."
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản conda",
+     "lenh": "conda --version",
+     "giai": "Bước đầu tiên khi báo lỗi.",
+     "ketQua": "conda 26.9.4"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "CondaError: Run 'conda init' before 'conda activate'",
+     "nguyenNhan": "Shell chưa được cấu hình cho conda.",
+     "sua": "Chạy `conda init bash` (hoặc `zsh`), mở terminal mới rồi thử lại."
+    },
+    {
+     "loi": "Giải phụ thuộc (Solving environment) rất lâu hoặc xung đột",
+     "nguyenNhan": "Trộn nhiều kênh (`defaults` + `conda-forge`) hoặc môi trường quá nhiều gói.",
+     "sua": "Dùng một kênh (`conda-forge`), tạo môi trường mới gọn thay vì cài chồng vào `base`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`conda remove -n <tên> --all` xoá toàn bộ môi trường, không có thùng rác — xuất `environment.yml` trước nếu cần dựng lại. Kênh `defaults` của Anaconda có điều khoản thương mại riêng cho tổ chức lớn; dùng `conda-forge` nếu không chắc."
+    }
+   ],
+   "meo": [
+    "Đừng cài mọi thứ vào môi trường `base` — mỗi dự án một môi trường.",
+    "Trong môi trường conda vẫn dùng được `pip install` cho gói không có trên conda, nhưng cài bằng conda trước, pip sau."
+   ],
+   "khacBiet": "Khác `venv`/`uv`: conda quản lý được cả thư viện hệ thống (C/C++, CUDA) và bản Python. Trên Windows dùng \"Miniforge Prompt\" hoặc chạy `conda init powershell`.",
+   "lienQuan": [
+    "python-venv",
+    "uv",
+    "pip-install",
+    "jupyter-lab",
+    "pyenv"
+   ],
+   "muonLam": [
+    "tạo môi trường conda",
+    "cài thư viện khoa học dữ liệu",
+    "xuất environment.yml",
+    "kích hoạt môi trường conda"
+   ],
+   "tuKhoa": [
+    "conda",
+    "miniforge",
+    "miniconda",
+    "anaconda",
+    "environment.yml",
+    "conda-forge"
+   ]
+  },
+  {
+   "slug": "jupyter-lab",
+   "ten": "jupyter lab",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở JupyterLab trên trình duyệt để viết notebook: chạy code Python từng ô, xem bảng, biểu đồ ngay bên dưới.",
+   "moTa": "`jupyter lab` khởi động máy chủ Jupyter ở máy và mở giao diện web để làm việc với notebook `.ipynb`. Mỗi ô (cell) chạy riêng và giữ biến trong bộ nhớ, rất hợp để thử dữ liệu, vẽ biểu đồ, học AI/ML. Đường dẫn in ra có kèm token — đó là \"chìa khoá\" để vào; ai có link đó là vào được.",
+   "lienTuong": "Như cuốn vở nháp thông minh: viết một dòng công thức là ngay bên dưới hiện kết quả và hình vẽ.",
+   "cuPhap": [
+    "jupyter lab [tuỳ chọn] [thư-mục]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--no-browser",
+     "giai": "Không tự mở trình duyệt (khi chạy trên máy chủ hoặc trong container)."
+    },
+    {
+     "co": "--port=<cổng>",
+     "giai": "Đổi cổng (mặc định 8888; bận thì tự thử cổng kế tiếp)."
+    },
+    {
+     "co": "--ip=<địa chỉ>",
+     "giai": "Địa chỉ nghe (mặc định localhost)."
+    },
+    {
+     "co": "--notebook-dir=<thư mục>",
+     "giai": "Thư mục gốc hiển thị trong giao diện."
+    },
+    {
+     "co": "--allow-root",
+     "giai": "Cho phép chạy bằng root (thường chỉ cần trong container)."
+    },
+    {
+     "co": "jupyter server list",
+     "giai": "Lệnh kèm theo: liệt kê server đang chạy cùng link có token."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài JupyterLab trong venv",
+     "lenh": "pip install jupyterlab",
+     "giai": "Hoặc `uv add --dev jupyterlab` / `conda install -c conda-forge jupyterlab`."
+    },
+    {
+     "tieuDe": "Mở JupyterLab",
+     "lenh": "jupyter lab",
+     "giai": "Trình duyệt tự mở. Dừng bằng Ctrl+C hai lần ở terminal.",
+     "ketQua": "[I 2026-11-30 09:28:06.041 ServerApp] Jupyter Server 2.21.1 is running at:\n[I 2026-11-30 09:28:06.041 ServerApp] http://localhost:8888/lab?token=14275c2a8d4b8552...\n[I 2026-11-30 09:28:06.041 ServerApp]     http://127.0.0.1:8888/lab?token=14275c2a8d4b8552...\n[I 2026-11-30 09:28:06.041 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation)."
+    },
+    {
+     "tieuDe": "Chạy trên máy chủ, không mở trình duyệt, cổng riêng",
+     "lenh": "jupyter lab --no-browser --port=8899",
+     "giai": "Rồi từ máy mình mở đường hầm SSH: `ssh -L 8899:localhost:8899 sv@192.168.1.50`, vào http://localhost:8899."
+    },
+    {
+     "tieuDe": "Lấy lại link có token",
+     "lenh": "jupyter server list",
+     "giai": "Khi lỡ đóng cửa sổ terminal in link."
+    },
+    {
+     "tieuDe": "Đặt mật khẩu thay cho token",
+     "lenh": "jupyter server password",
+     "giai": "Lưu mật khẩu đã băm vào thư mục cấu hình Jupyter."
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản JupyterLab",
+     "lenh": "jupyter lab --version",
+     "giai": "In số phiên bản JupyterLab.",
+     "ketQua": "4.6.6"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Running as root is not recommended. Use --allow-root to bypass.",
+     "nguyenNhan": "Chạy bằng tài khoản root (thường trong Docker).",
+     "sua": "Chạy bằng user thường; trong container dùng một lần thì thêm `--allow-root`."
+    },
+    {
+     "loi": "Notebook không import được thư viện vừa cài",
+     "nguyenNhan": "Kernel của notebook dùng Python khác với nơi bạn `pip install`.",
+     "sua": "Trong ô notebook dùng `%pip install <gói>` để cài đúng vào kernel đang chạy."
+    },
+    {
+     "loi": "jupyter: command not found",
+     "nguyenNhan": "Chưa cài, hoặc chưa activate venv có cài jupyterlab.",
+     "sua": "Activate venv rồi `pip install jupyterlab`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Notebook cho phép chạy mọi lệnh trên máy: đừng chạy `--ip=0.0.0.0` trên máy chủ có IP công khai và đừng gửi link có token cho người khác. Truy cập từ xa thì dùng đường hầm SSH."
+    }
+   ],
+   "meo": [
+    "Trong notebook, `!ls` chạy lệnh shell; `%pip install` cài gói đúng vào kernel; Shift+Enter chạy ô và nhảy xuống ô dưới."
+   ],
+   "khacBiet": "VS Code mở trực tiếp được file `.ipynb` (cài extension Jupyter) mà không cần trình duyệt. Google Colab là bản Jupyter chạy trên mây.",
+   "lienQuan": [
+    "ipython",
+    "python-venv",
+    "conda",
+    "ssh-tunnel",
+    "code"
+   ],
+   "muonLam": [
+    "mở jupyter notebook",
+    "chạy jupyter trên server",
+    "lấy lại token jupyter",
+    "viết notebook python"
+   ],
+   "tuKhoa": [
+    "jupyter",
+    "jupyterlab",
+    "notebook",
+    "ipynb",
+    "data science"
+   ]
+  },
+  {
+   "slug": "nvidia-smi",
+   "ten": "nvidia-smi",
+   "hdh": [
+    "linux",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem card NVIDIA: đang dùng bao nhiêu VRAM, % GPU, nhiệt độ, tiến trình nào chiếm GPU, phiên bản driver/CUDA.",
+   "moTa": "`nvidia-smi` (System Management Interface) đi kèm driver NVIDIA. Gõ trần là ra bảng tổng quan: tên card, bản driver, bản CUDA tối đa driver hỗ trợ, VRAM đã dùng/tổng, % sử dụng, nhiệt độ và danh sách tiến trình đang dùng GPU. Đây là lệnh đầu tiên khi train/chạy model chậm hoặc báo `CUDA out of memory`.",
+   "lienTuong": "Như bảng đồng hồ trên xe: nhìn là biết máy đang chạy bao nhiêu vòng tua, nóng tới đâu, còn bao nhiêu xăng.",
+   "cuPhap": [
+    "nvidia-smi [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-L, --list-gpus",
+     "giai": "Liệt kê các GPU và UUID."
+    },
+    {
+     "co": "-l, --loop=<giây>",
+     "giai": "Lặp lại báo cáo mỗi N giây (Ctrl+C để dừng)."
+    },
+    {
+     "co": "--query-gpu=<trường,...>",
+     "giai": "Chỉ in các trường cần (vd `name,memory.used,memory.total,utilization.gpu,temperature.gpu`), dùng kèm `--format`."
+    },
+    {
+     "co": "--format=csv[,noheader][,nounits]",
+     "giai": "In dạng CSV cho script đọc."
+    },
+    {
+     "co": "--query-compute-apps=<trường,...>",
+     "giai": "Liệt kê tiến trình tính toán đang dùng GPU (pid, tên, VRAM)."
+    },
+    {
+     "co": "-i, --id=<số>",
+     "giai": "Chỉ xem GPU thứ N (máy nhiều card)."
+    },
+    {
+     "co": "-q, --query",
+     "giai": "In toàn bộ thông tin chi tiết; kèm `-d MEMORY` hoặc `-d TEMPERATURE` để lọc mục."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem tổng quan GPU",
+     "lenh": "nvidia-smi",
+     "giai": "Dòng đầu có `Driver Version` và `CUDA Version` (bản CUDA cao nhất driver hỗ trợ, không phải bản CUDA toolkit bạn cài)."
+    },
+    {
+     "tieuDe": "Liệt kê card",
+     "lenh": "nvidia-smi -L",
+     "giai": "Một dòng cho mỗi GPU.",
+     "ketQua": "GPU 0: NVIDIA GeForce RTX 4070 (UUID: GPU-5c3e1a2b-9f47-4d3e-8a61-0b2c7d9e4f10)"
+    },
+    {
+     "tieuDe": "Chỉ lấy VRAM, % dùng, nhiệt độ dạng CSV",
+     "lenh": "nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu,temperature.gpu --format=csv",
+     "giai": "Tiện ghi log hoặc vẽ biểu đồ.",
+     "ketQua": "name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu\nNVIDIA GeForce RTX 4070, 6512 MiB, 12282 MiB, 87 %, 68"
+    },
+    {
+     "tieuDe": "Xem tiến trình nào chiếm VRAM",
+     "lenh": "nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv",
+     "giai": "Tìm tiến trình Python bị treo vẫn giữ VRAM để tắt.",
+     "ketQua": "pid, process_name, used_memory [MiB]\n24817, /home/sv/.venv/bin/python, 5890 MiB"
+    },
+    {
+     "tieuDe": "Theo dõi liên tục khi train",
+     "lenh": "nvidia-smi -l 2",
+     "giai": "Hoặc `watch -n 1 nvidia-smi` để màn hình cập nhật tại chỗ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+     "nguyenNhan": "Driver chưa cài, chưa nạp sau khi cập nhật kernel, hoặc bị Secure Boot chặn module.",
+     "sua": "Cài driver (Ubuntu: `sudo ubuntu-drivers install`), khởi động lại máy; nếu bật Secure Boot thì làm bước đăng ký khoá MOK khi được hỏi."
+    },
+    {
+     "loi": "nvidia-smi: command not found",
+     "nguyenNhan": "Máy không có driver NVIDIA (hoặc không có card NVIDIA, vd Mac).",
+     "sua": "Kiểm tra card bằng `lspci | grep -i nvidia`; cài driver từ kho của distro hoặc trang NVIDIA."
+    },
+    {
+     "loi": "CUDA out of memory dù nvidia-smi cho thấy còn trống ít",
+     "nguyenNhan": "Tiến trình cũ (notebook, script bị treo) vẫn giữ VRAM.",
+     "sua": "Tìm PID bằng `--query-compute-apps` rồi dừng tiến trình đó (`kill <PID>`), hoặc khởi động lại kernel notebook."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong Docker cần NVIDIA Container Toolkit và cờ `--gpus all` thì container mới thấy GPU: `docker run --rm --gpus all ubuntu nvidia-smi`."
+   ],
+   "khacBiet": "Có trên Linux và Windows (cài kèm driver). macOS không có GPU NVIDIA nên không có lệnh này — xem GPU Apple bằng Activity Monitor. Card AMD dùng `rocm-smi`.",
+   "lienQuan": [
+    "ollama-ps",
+    "vllm-serve",
+    "lspci",
+    "watch",
+    "top",
+    "kill"
+   ],
+   "muonLam": [
+    "xem vram còn bao nhiêu",
+    "kiểm tra gpu nvidia",
+    "xem tiến trình nào dùng gpu",
+    "kiểm tra phiên bản driver cuda",
+    "theo dõi nhiệt độ gpu"
+   ],
+   "tuKhoa": [
+    "nvidia-smi",
+    "gpu",
+    "cuda",
+    "vram",
+    "driver",
+    "nvidia"
+   ]
+  },
+  {
+   "slug": "code",
+   "ten": "code",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở VS Code từ terminal: mở thư mục, nhảy đến dòng, so sánh hai file, cài extension.",
+   "moTa": "`code` là lệnh dòng lệnh của Visual Studio Code. `code .` mở thư mục hiện tại thành một dự án — thói quen hay nhất của dev. Lệnh còn dùng để so sánh file, mở đúng dòng lỗi, cài/liệt kê extension, và làm trình soạn thảo cho git. Trên macOS cần bật lệnh một lần từ trong VS Code.",
+   "lienTuong": "Như gọi thẳng tên người bạn trong lớp thay vì đi tìm từng bàn: gõ một chữ là cửa sổ dự án mở ra.",
+   "cuPhap": [
+    "code [tuỳ chọn] [đường dẫn...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --new-window",
+     "giai": "Mở cửa sổ mới."
+    },
+    {
+     "co": "-r, --reuse-window",
+     "giai": "Mở trong cửa sổ đang có."
+    },
+    {
+     "co": "-g, --goto <file:dòng[:cột]>",
+     "giai": "Mở file và nhảy tới đúng dòng/cột."
+    },
+    {
+     "co": "-d, --diff <file1> <file2>",
+     "giai": "So sánh hai file cạnh nhau."
+    },
+    {
+     "co": "-w, --wait",
+     "giai": "Chờ đến khi đóng file mới trả lại terminal (cần khi dùng làm editor cho git)."
+    },
+    {
+     "co": "--install-extension <id>",
+     "giai": "Cài extension, vd `ms-python.python`."
+    },
+    {
+     "co": "--list-extensions",
+     "giai": "Liệt kê extension đã cài (thêm `--show-versions` để kèm phiên bản)."
+    },
+    {
+     "co": "-a, --add <thư mục>",
+     "giai": "Thêm thư mục vào cửa sổ đang mở (workspace nhiều thư mục)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở dự án hiện tại",
+     "lenh": "code .",
+     "giai": "Dấu `.` là thư mục hiện tại."
+    },
+    {
+     "tieuDe": "Mở đúng dòng bị lỗi",
+     "lenh": "code -g src/server.ts:42",
+     "giai": "Chép từ thông báo lỗi `file:dòng` rồi dán vào."
+    },
+    {
+     "tieuDe": "So sánh hai file cấu hình",
+     "lenh": "code -d .env.example .env.production.example",
+     "giai": "Hiện hai cột, dòng khác nhau được tô màu."
+    },
+    {
+     "tieuDe": "Dùng VS Code làm editor cho git",
+     "lenh": "git config --global core.editor \"code --wait\"",
+     "giai": "Khi `git commit` không có `-m`, VS Code mở để soạn message; đóng tab là commit tiếp."
+    },
+    {
+     "tieuDe": "Sao lưu danh sách extension",
+     "lenh": "code --list-extensions > extensions.txt",
+     "giai": "Máy mới cài lại: `cat extensions.txt | xargs -n1 code --install-extension`.",
+     "ketQua": "dbaeumer.vscode-eslint\nesbenp.prettier-vscode\nms-python.python\nprisma.prisma"
+    },
+    {
+     "tieuDe": "Mở output lệnh trong editor",
+     "lenh": "git log --oneline -50 | code -",
+     "giai": "Dấu `-` cho VS Code đọc từ stdin."
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "code --version",
+     "giai": "Ba dòng: phiên bản, mã commit, kiến trúc CPU.",
+     "ketQua": "1.124.2\n6928394f91b684055b873eecb8bc281365131f1c\narm64"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "code: command not found",
+     "nguyenNhan": "Trên macOS lệnh chưa được thêm vào PATH; trên Linux/Windows có thể bỏ chọn \"Add to PATH\" lúc cài.",
+     "sua": "macOS: mở VS Code, Cmd+Shift+P, chọn \"Shell Command: Install 'code' command in PATH\". Windows: cài lại và tích \"Add to PATH\", rồi mở terminal mới."
+    },
+    {
+     "loi": "`git commit` mở VS Code xong commit luôn với message rỗng (Aborting commit due to empty commit message.)",
+     "nguyenNhan": "Đặt `core.editor` là `code` mà thiếu `--wait`.",
+     "sua": "Đặt lại `git config --global core.editor \"code --wait\"`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Gõ `code` trong terminal SSH tích hợp của VS Code (Remote - SSH) sẽ mở file ngay trong cửa sổ đang kết nối máy chủ."
+   ],
+   "khacBiet": "Bản Insiders dùng lệnh `code-insiders`; các bản dựng lại như VSCodium dùng `codium`.",
+   "lienQuan": [
+    "git-config",
+    "diff",
+    "jupyter-lab",
+    "vim",
+    "nano"
+   ],
+   "muonLam": [
+    "mở vs code từ terminal",
+    "mở thư mục bằng vs code",
+    "so sánh hai file",
+    "đặt vs code làm editor cho git",
+    "cài extension vs code bằng lệnh"
+   ],
+   "tuKhoa": [
+    "code",
+    "vscode",
+    "visual studio code",
+    "editor",
+    "diff",
+    "extension"
+   ]
+  },
+  {
+   "slug": "vllm-serve",
+   "ten": "vllm serve",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Dựng máy chủ suy luận LLM hiệu năng cao trên GPU, có API tương thích OpenAI (cổng 8000).",
+   "moTa": "`vllm serve <model>` tải model từ Hugging Face (hoặc thư mục cục bộ) lên GPU và mở API giống OpenAI (`/v1/chat/completions`, `/v1/models`). vLLM tối ưu bộ nhớ đệm KV (PagedAttention) và gộp nhiều yêu cầu cùng lúc, nên phục vụ nhiều người dùng nhanh hơn hẳn chạy đơn lẻ. Dùng chủ yếu trên Linux có GPU NVIDIA; cần đủ VRAM cho trọng số model cộng bộ đệm.",
+   "lienTuong": "Nếu Ollama là bếp gia đình nấu cho cả nhà, vLLM là bếp nhà hàng công nghiệp: dây chuyền nấu cùng lúc cho cả trăm khách.",
+   "cuPhap": [
+    "vllm serve <model> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--host <địa chỉ>",
+     "giai": "Địa chỉ nghe. Không đặt thì nghe trên mọi giao diện mạng — nên đặt `127.0.0.1` khi chỉ dùng trong máy."
+    },
+    {
+     "co": "--port <cổng>",
+     "giai": "Cổng API (mặc định 8000)."
+    },
+    {
+     "co": "--api-key <khoá>",
+     "giai": "Bắt client gửi header `Authorization: Bearer <khoá>`."
+    },
+    {
+     "co": "--served-model-name <tên>",
+     "giai": "Tên model hiện trong API (thay cho repo id dài)."
+    },
+    {
+     "co": "--max-model-len <số token>",
+     "giai": "Độ dài ngữ cảnh tối đa; giảm xuống khi thiếu VRAM."
+    },
+    {
+     "co": "--gpu-memory-utilization <0..1>",
+     "giai": "Tỉ lệ VRAM vLLM được chiếm (mặc định khá cao); giảm khi GPU còn chạy việc khác."
+    },
+    {
+     "co": "-tp, --tensor-parallel-size <N>",
+     "giai": "Chia model ra N GPU."
+    },
+    {
+     "co": "--dtype <auto|half|bfloat16|float16>",
+     "giai": "Kiểu số của trọng số; `half` cho card không hỗ trợ bfloat16."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài vLLM trong venv",
+     "lenh": "pip install vllm",
+     "giai": "Gói rất nặng (kèm PyTorch, CUDA). Nên dùng venv riêng hoặc ảnh Docker chính thức `vllm/vllm-openai`."
+    },
+    {
+     "tieuDe": "Phục vụ một model nhỏ, chỉ trong máy",
+     "lenh": "vllm serve Qwen/Qwen2.5-1.5B-Instruct --host 127.0.0.1 --port 8000 --max-model-len 4096",
+     "giai": "Lần đầu tải model từ Hugging Face. Khi log báo server đã sẵn sàng là gọi được."
+    },
+    {
+     "tieuDe": "Kiểm tra model đang phục vụ",
+     "lenh": "curl -s http://127.0.0.1:8000/v1/models | jq -r '.data[].id'",
+     "giai": "API trả JSON chuẩn OpenAI; `jq` lấy ra trường `id` của từng model.",
+     "ketQua": "Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    {
+     "tieuDe": "Gửi câu hỏi theo chuẩn OpenAI",
+     "lenh": "curl http://127.0.0.1:8000/v1/chat/completions -H \"Content-Type: application/json\" -d '{\"model\":\"Qwen/Qwen2.5-1.5B-Instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"Xin chào\"}]}'",
+     "giai": "Code dùng thư viện `openai` chỉ cần đổi `base_url` sang `http://127.0.0.1:8000/v1`."
+    },
+    {
+     "tieuDe": "Chỉ lấy nội dung câu trả lời",
+     "lenh": "curl -s http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"Qwen/Qwen2.5-1.5B-Instruct\",\"messages\":[{\"role\":\"user\",\"content\":\"Xin chào\"}]}' | jq -r '.choices[0].message.content'",
+     "giai": "Câu trả lời nằm ở `choices[0].message.content` như API của OpenAI.",
+     "ketQua": "Xin chào! Tôi có thể giúp gì cho bạn hôm nay?"
+    },
+    {
+     "tieuDe": "Có khoá API và tên gọn",
+     "lenh": "vllm serve Qwen/Qwen2.5-7B-Instruct --api-key \"$VLLM_KEY\" --served-model-name qwen7b --gpu-memory-utilization 0.85",
+     "giai": "Client gửi `Authorization: Bearer $VLLM_KEY` và `\"model\":\"qwen7b\"`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "CUDA out of memory khi khởi động",
+     "nguyenNhan": "Model + bộ đệm KV vượt VRAM.",
+     "sua": "Giảm `--max-model-len`, giảm `--gpu-memory-utilization` nếu GPU còn việc khác, chọn model nhỏ hơn hoặc bản lượng tử hoá."
+    },
+    {
+     "loi": "Báo độ dài ngữ cảnh lớn hơn số token bộ đệm KV chứa được",
+     "nguyenNhan": "Ngữ cảnh mặc định của model (vd 32k) quá lớn cho VRAM hiện có.",
+     "sua": "Đặt `--max-model-len` nhỏ hơn (vd 4096 hoặc 8192)."
+    },
+    {
+     "loi": "Gọi API bị 401 Unauthorized",
+     "nguyenNhan": "Server bật `--api-key` mà client không gửi header đúng.",
+     "sua": "Thêm `-H \"Authorization: Bearer <khoá>\"` hoặc đặt `api_key` trong client."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mặc định server nghe trên mọi địa chỉ mạng và không đòi khoá: máy có IP công khai là ai cũng dùng được GPU của bạn. Đặt `--host 127.0.0.1` hoặc `--api-key`, kèm tường lửa/reverse proxy. Thuê GPU đám mây thì tắt máy khi xong để không tốn tiền."
+    }
+   ],
+   "meo": [
+    "Chạy bằng Docker đỡ vật lộn với phiên bản CUDA: ảnh `vllm/vllm-openai` cùng cờ `--gpus all`."
+   ],
+   "khacBiet": "Chính thức hỗ trợ Linux + GPU (NVIDIA, cùng một số GPU/CPU khác ở mức hạn chế); Windows dùng qua WSL2/Docker. Muốn chạy đơn giản trên laptop thì dùng Ollama.",
+   "lienQuan": [
+    "ollama-serve",
+    "nvidia-smi",
+    "hf-download",
+    "curl",
+    "docker-run"
+   ],
+   "muonLam": [
+    "dựng api llm tương thích openai",
+    "phục vụ model ai cho nhiều người",
+    "chạy model hugging face trên gpu",
+    "tự host llm"
+   ],
+   "tuKhoa": [
+    "vllm",
+    "inference server",
+    "openai compatible",
+    "gpu",
+    "llm serving"
+   ]
+  },
+  {
+   "slug": "python-http-server",
+   "ten": "python -m http.server",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Biến thư mục hiện tại thành web server tĩnh trong một lệnh — xem thử trang HTML, chia file trong mạng LAN.",
+   "moTa": "`python3 -m http.server` phục vụ file trong thư mục hiện tại qua HTTP (mặc định cổng 8000), có sẵn trong Python, không cần cài gì. Hợp để xem thử web tĩnh, cho điện thoại cùng wifi tải file, hoặc thử gọi file JSON từ frontend. Đây chỉ là công cụ dev: không mã hoá, không đăng nhập, không dùng cho sản phẩm thật.",
+   "lienTuong": "Như mở cửa tủ sách cho bạn cùng phòng tự vào lấy — tiện, nhưng ai đi ngang cũng thấy.",
+   "cuPhap": [
+    "python3 -m http.server [tuỳ chọn] [cổng]"
+   ],
+   "tuyChon": [
+    {
+     "co": "[cổng]",
+     "giai": "Cổng nghe, mặc định 8000."
+    },
+    {
+     "co": "-b, --bind <địa chỉ>",
+     "giai": "Chỉ nghe ở địa chỉ này, vd `127.0.0.1` để chỉ máy mình truy cập (mặc định: mọi giao diện)."
+    },
+    {
+     "co": "-d, --directory <thư mục>",
+     "giai": "Phục vụ thư mục khác thay vì thư mục hiện tại."
+    },
+    {
+     "co": "-p, --protocol <phiên bản>",
+     "giai": "Phiên bản HTTP trả về, mặc định `HTTP/1.0`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Phục vụ thư mục hiện tại",
+     "lenh": "python3 -m http.server",
+     "giai": "Mở http://localhost:8000 để xem. Mỗi yêu cầu được in một dòng log.",
+     "ketQua": "Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...\n127.0.0.1 - - [30/Nov/2026 09:29:05] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [30/Nov/2026 09:29:05] code 404, message File not found\n127.0.0.1 - - [30/Nov/2026 09:29:05] \"GET /favicon.ico HTTP/1.1\" 404 -"
+    },
+    {
+     "tieuDe": "Chỉ cho máy mình truy cập",
+     "lenh": "python3 -m http.server 8080 --bind 127.0.0.1",
+     "giai": "Máy khác trong mạng không vào được — an toàn khi ở wifi công cộng."
+    },
+    {
+     "tieuDe": "Xem thử thư mục build của frontend",
+     "lenh": "python3 -m http.server 5000 -d dist",
+     "giai": "Kiểm tra bản build tĩnh trước khi deploy."
+    },
+    {
+     "tieuDe": "Kiểm tra server từ terminal khác",
+     "lenh": "curl -I http://localhost:8000/",
+     "giai": "Header `Server: SimpleHTTP` cho biết đúng là http.server của Python đang trả lời.",
+     "ketQua": "HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.12.3\nDate: Mon, 30 Nov 2026 02:46:24 GMT\nContent-type: text/html; charset=utf-8\nContent-Length: 3514"
+    },
+    {
+     "tieuDe": "Gửi file cho điện thoại cùng wifi",
+     "lenh": "python3 -m http.server 8000 -d ~/Videos/chia-se",
+     "giai": "Trên điện thoại mở `http://<IP máy tính>:8000` (vd `http://192.168.1.23:8000`). Xong việc nhớ Ctrl+C."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "OSError: [Errno 98] Address already in use",
+     "nguyenNhan": "Cổng đã có chương trình khác dùng (macOS báo `[Errno 48]`).",
+     "sua": "Chọn cổng khác (`python3 -m http.server 8081`) hoặc tìm tiến trình bằng `lsof -i :8000`."
+    },
+    {
+     "loi": "Điện thoại cùng wifi không vào được",
+     "nguyenNhan": "Đã `--bind 127.0.0.1`, tường lửa chặn, hoặc wifi bật cách ly thiết bị (AP isolation).",
+     "sua": "Bind mặc định, cho phép cổng trong tường lửa, kiểm tra đúng IP bằng `ip addr`/`ipconfig`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mặc định nghe trên MỌI địa chỉ mạng: ai cùng mạng (quán cà phê, ký túc xá) đều tải được mọi file trong thư mục, kể cả `.env`, `.git`. Chỉ chạy trong thư mục chứa đúng thứ muốn chia sẻ, dùng `--bind 127.0.0.1` khi chỉ xem một mình, tắt ngay khi xong."
+    }
+   ],
+   "meo": [
+    "Node.js có lệnh tương đương: `npx serve` hoặc `npx http-server`."
+   ],
+   "khacBiet": "Trên Windows gõ `py -m http.server` hoặc `python -m http.server`. Python 3.15 có thêm cờ phục vụ HTTPS (`--tls-cert`, `--tls-key`); xem `python3 -m http.server --help` của bản bạn dùng.",
+   "lienQuan": [
+    "curl",
+    "lsof",
+    "ip-addr",
+    "npx",
+    "ss"
+   ],
+   "muonLam": [
+    "mở web server tĩnh nhanh",
+    "chia sẻ file qua mạng lan",
+    "xem thử file html",
+    "gửi file sang điện thoại cùng wifi"
+   ],
+   "tuKhoa": [
+    "http.server",
+    "python",
+    "static server",
+    "simplehttpserver",
+    "localhost"
+   ]
+  },
+  {
+   "slug": "ipython",
+   "ten": "ipython",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Python tương tác \"xịn\": tô màu, gợi ý Tab, xem tài liệu bằng ?, đo thời gian bằng %timeit.",
+   "moTa": "`ipython` là trình thông dịch Python tương tác nâng cao (cũng là \"lõi\" của Jupyter). So với `python` trần, nó có tô màu, gợi ý bằng Tab, lịch sử lệnh, lệnh ma thuật như `%timeit` (đo tốc độ), `%run` (chạy file), `%debug` (gỡ lỗi sau khi crash) và gọi lệnh shell bằng `!`. Rất hợp để thử nhanh một đoạn code hay khám phá thư viện.",
+   "lienTuong": "Như máy tính Casio đời mới so với bàn tính: cùng tính được, nhưng có màn hình, nhớ lịch sử và nút giải thích.",
+   "cuPhap": [
+    "ipython [tuỳ chọn] [script.py]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i",
+     "giai": "Chạy script xong thì ở lại phiên tương tác với các biến của script."
+    },
+    {
+     "co": "-c <lệnh>",
+     "giai": "Chạy một câu lệnh/lệnh ma thuật rồi thoát."
+    },
+    {
+     "co": "--no-banner",
+     "giai": "Không in dòng chào khi mở."
+    },
+    {
+     "co": "--pdb",
+     "giai": "Tự mở trình gỡ lỗi khi có exception."
+    },
+    {
+     "co": "%timeit",
+     "giai": "(Trong phiên) Đo thời gian chạy trung bình của một biểu thức."
+    },
+    {
+     "co": "%run <file>",
+     "giai": "(Trong phiên) Chạy file Python, giữ lại biến để xem."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài và mở",
+     "lenh": "pip install ipython && ipython",
+     "giai": "Gõ `obj?` xem tài liệu, `obj??` xem mã nguồn; `exit` để thoát."
+    },
+    {
+     "tieuDe": "Đo tốc độ một đoạn code",
+     "lenh": "ipython -c \"%timeit sum(range(1000))\"",
+     "giai": "Tự chọn số lần lặp phù hợp và báo trung bình ± độ lệch.",
+     "ketQua": "10.7 μs ± 69 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)"
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "ipython --version",
+     "giai": "In số phiên bản IPython.",
+     "ketQua": "9.19.1"
+    },
+    {
+     "tieuDe": "Chạy script rồi soi biến",
+     "lenh": "ipython -i phan_tich.py",
+     "giai": "Script chạy xong vẫn ở lại phiên, gõ tên biến để xem giá trị."
+    },
+    {
+     "tieuDe": "Tự mở debugger khi script lỗi",
+     "lenh": "ipython --pdb thu_nghiem.py",
+     "giai": "Gặp exception là vào `ipdb>`: gõ `p ten_bien`, `u`/`d` lên xuống stack, `q` thoát."
+    },
+    {
+     "tieuDe": "Tự nạp lại module khi sửa code",
+     "lenh": "ipython",
+     "giai": "Trong phiên gõ `%load_ext autoreload` rồi `%autoreload 2` — sửa file `.py` là import tự cập nhật, không cần mở lại."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ipython: command not found",
+     "nguyenNhan": "Chưa cài trong môi trường đang dùng.",
+     "sua": "`pip install ipython` trong venv của dự án (hoặc `uv run --with ipython ipython`)."
+    },
+    {
+     "loi": "ModuleNotFoundError dù đã cài thư viện",
+     "nguyenNhan": "IPython đang chạy bằng Python khác (cài toàn cục) với venv của dự án.",
+     "sua": "Cài ipython ngay trong venv; trong phiên dùng `%pip install <gói>` để cài đúng chỗ."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`%history -n 1-20` xem lại 20 lệnh đầu; `%save ket_qua.py 1-20` lưu chúng ra file.",
+    "`!ls` hoặc `files = !ls *.csv` để chạy lệnh shell và lấy kết quả thành list."
+   ],
+   "khacBiet": "Python 3.13+ có REPL mặc định tốt hơn (tô màu, nhiều dòng) nhưng vẫn không có lệnh ma thuật như `%timeit`, `%run`.",
+   "lienQuan": [
+    "jupyter-lab",
+    "pytest",
+    "python-venv",
+    "pip-install"
+   ],
+   "muonLam": [
+    "chạy python tương tác",
+    "đo tốc độ code python",
+    "debug script python",
+    "thử nhanh code python"
+   ],
+   "tuKhoa": [
+    "ipython",
+    "repl",
+    "python shell",
+    "timeit",
+    "magic"
+   ]
+  },
+  {
+   "slug": "pytest",
+   "ten": "pytest",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy test Python: tự tìm file test_*.py, báo chi tiết vì sao assert sai, chạy lại đúng test hỏng.",
+   "moTa": "`pytest` là framework test phổ biến nhất của Python. Viết test chỉ cần hàm `test_...` với lệnh `assert` thường; pytest tự tìm file `test_*.py` hoặc `*_test.py`, chạy và khi sai sẽ in rõ giá trị hai vế. Hỗ trợ lọc theo tên (`-k`), dừng ở lỗi đầu (`-x`), chạy lại test vừa hỏng (`--lf`) và gắn vào CI dễ dàng.",
+   "lienTuong": "Như thầy chấm bài có đáp án sẵn: làm sai câu nào là khoanh đỏ đúng câu đó, ghi rõ bạn ra bao nhiêu còn đáp án là bao nhiêu.",
+   "cuPhap": [
+    "pytest [tuỳ chọn] [file|thư-mục|file::test]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-q, --quiet",
+     "giai": "Ít chữ hơn: mỗi test một dấu `.`/`F`."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In tên từng test và kết quả."
+    },
+    {
+     "co": "-k <biểu thức>",
+     "giai": "Chỉ chạy test có tên khớp, vd `-k \"login and not slow\"`."
+    },
+    {
+     "co": "-x, --exitfirst",
+     "giai": "Dừng ngay khi có test đầu tiên hỏng."
+    },
+    {
+     "co": "--lf, --last-failed",
+     "giai": "Chỉ chạy lại các test hỏng ở lần trước."
+    },
+    {
+     "co": "-s",
+     "giai": "Không nuốt output — thấy được `print()` trong test."
+    },
+    {
+     "co": "-m <đánh dấu>",
+     "giai": "Chạy test gắn `@pytest.mark.<tên>`, vd `-m \"not slow\"`."
+    },
+    {
+     "co": "--tb=<short|line|no|long>",
+     "giai": "Độ dài traceback khi lỗi."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy toàn bộ test",
+     "lenh": "pytest -q",
+     "giai": "Test sai in rõ hai vế của assert.",
+     "ketQua": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_________________________________ test_cong_am _________________________________\n\n    def test_cong_am():\n>       assert cong(-1, -1) == -3\nE       assert -2 == -3\nE        +  where -2 = cong(-1, -1)\n\ntest_tinh.py:8: AssertionError\nFAILED test_tinh.py::test_cong_am - assert -2 == -3\n1 failed, 1 passed in 0.01s"
+    },
+    {
+     "tieuDe": "Liệt kê test mà không chạy",
+     "lenh": "pytest --co -q",
+     "giai": "Kiểm tra pytest tìm thấy test nào (và bộ lọc `-k` có đúng không).",
+     "ketQua": "test_tinh.py::test_cong\ntest_tinh.py::test_cong_am\n\n2 tests collected in 0.00s"
+    },
+    {
+     "tieuDe": "Chạy một test cụ thể",
+     "lenh": "pytest tests/test_cart.py::test_them_san_pham -v",
+     "giai": "Dạng `file::tên_hàm`."
+    },
+    {
+     "tieuDe": "Lọc theo tên test",
+     "lenh": "pytest -k \"dang_nhap and not cham\" -v",
+     "giai": "Chạy test có chữ `dang_nhap` trong tên, bỏ test có `cham`."
+    },
+    {
+     "tieuDe": "Sửa lỗi nhanh: chỉ chạy lại test vừa hỏng, dừng ở lỗi đầu",
+     "lenh": "pytest --lf -x",
+     "giai": "Vòng lặp \"sửa → chạy\" rất nhanh khi bộ test lớn."
+    },
+    {
+     "tieuDe": "Xem print khi debug và in 5 test chậm nhất",
+     "lenh": "pytest -s --durations=5",
+     "giai": "`--durations` giúp tìm test làm CI chậm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "no tests ran in 0.01s",
+     "nguyenNhan": "Tên file/hàm không theo quy ước (`test_*.py`, hàm bắt đầu bằng `test`), hoặc đứng sai thư mục.",
+     "sua": "Đổi tên cho đúng quy ước; chạy `pytest --collect-only` để xem pytest tìm thấy gì."
+    },
+    {
+     "loi": "ModuleNotFoundError: No module named 'app'",
+     "nguyenNhan": "Thư mục chứa code không nằm trong đường dẫn import khi chạy test.",
+     "sua": "Cài dự án dạng editable (`pip install -e .`) hoặc thêm `pythonpath = .` vào mục `[tool.pytest.ini_options]` trong `pyproject.toml`."
+    },
+    {
+     "loi": "pytest chạy nhầm bản Python/thiếu thư viện",
+     "nguyenNhan": "Gọi `pytest` cài toàn cục thay vì trong venv.",
+     "sua": "Activate venv rồi chạy, hoặc `python -m pytest`, hoặc `uv run pytest`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`pytest --co -q` (collect-only) liệt kê test mà không chạy — kiểm tra nhanh bộ lọc `-k`.",
+    "Cài `pytest-cov` rồi `pytest --cov=src` để xem độ phủ test."
+   ],
+   "khacBiet": "Thư viện chuẩn `unittest` (`python -m unittest`) không cần cài thêm nhưng viết dài hơn; pytest chạy được cả test viết bằng unittest.",
+   "lienQuan": [
+    "uv-run",
+    "python-venv",
+    "pip-install",
+    "ipython",
+    "aider"
+   ],
+   "muonLam": [
+    "chạy test python",
+    "chạy một test cụ thể",
+    "chạy lại test bị lỗi",
+    "xem print trong test"
+   ],
+   "tuKhoa": [
+    "pytest",
+    "unit test",
+    "python",
+    "tdd",
+    "testing",
+    "assert"
+   ]
+  },
+  {
+   "slug": "pyenv",
+   "ten": "pyenv",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Cài và chuyển qua lại nhiều phiên bản Python trên cùng máy, chọn bản riêng cho từng thư mục dự án.",
+   "moTa": "`pyenv` tải mã nguồn và biên dịch các bản Python (3.10, 3.12, 3.13…) vào thư mục người dùng, không đụng Python của hệ điều hành. `pyenv global` chọn bản mặc định, `pyenv local` ghi file `.python-version` để thư mục dự án tự dùng đúng bản. Nó hoạt động bằng \"shim\" nên phải thêm dòng khởi tạo vào file cấu hình shell.",
+   "lienTuong": "Như tủ giày có nhiều đôi: đi học một đôi, đá bóng một đôi — bước vào sân nào tự động đổi đúng đôi.",
+   "cuPhap": [
+    "pyenv <lệnh-con> [tham số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "install <bản>",
+     "giai": "Cài một bản Python (biên dịch từ nguồn); `-l, --list` liệt kê các bản có thể cài."
+    },
+    {
+     "co": "versions",
+     "giai": "Các bản đã cài; dấu `*` là bản đang dùng và nơi đặt nó."
+    },
+    {
+     "co": "global <bản>",
+     "giai": "Đặt bản mặc định cho user."
+    },
+    {
+     "co": "local <bản>",
+     "giai": "Ghi `.python-version` trong thư mục hiện tại."
+    },
+    {
+     "co": "shell <bản>",
+     "giai": "Chỉ đổi cho phiên shell hiện tại."
+    },
+    {
+     "co": "which python",
+     "giai": "Đường dẫn thật của `python` đang được shim trỏ tới."
+    },
+    {
+     "co": "uninstall <bản>",
+     "giai": "Gỡ một bản đã cài."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài pyenv",
+     "lenh": "curl -fsSL https://pyenv.run | bash",
+     "giai": "Hoặc `brew install pyenv` trên macOS. Sau đó thêm vào `~/.bashrc`: `export PYENV_ROOT=\"$HOME/.pyenv\"`, `export PATH=\"$PYENV_ROOT/bin:$PATH\"`, `eval \"$(pyenv init - bash)\"`."
+    },
+    {
+     "tieuDe": "Cài thư viện để biên dịch Python (Ubuntu)",
+     "lenh": "sudo apt install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev",
+     "giai": "Thiếu các gói này thì Python biên dịch xong sẽ hỏng `ssl`, `sqlite3`…"
+    },
+    {
+     "tieuDe": "Cài Python 3.12 bản mới nhất",
+     "lenh": "pyenv install 3.12",
+     "giai": "Ghi `3.12` thì pyenv chọn bản vá mới nhất của dòng 3.12. Mất vài phút vì biên dịch."
+    },
+    {
+     "tieuDe": "Chọn bản cho dự án",
+     "lenh": "cd ~/projects/api && pyenv local 3.12",
+     "giai": "Tạo `.python-version`; vào thư mục này là `python` tự là 3.12."
+    },
+    {
+     "tieuDe": "Xem bản đang được chọn và vì sao",
+     "lenh": "pyenv version",
+     "giai": "Chỉ in bản đang hiệu lực kèm nguồn đặt nó.",
+     "ketQua": "3.12.8 (set by /home/sv/projects/api/.python-version)"
+    },
+    {
+     "tieuDe": "Xem các bản đang có",
+     "lenh": "pyenv versions",
+     "giai": "Dấu `*` và dòng `(set by ...)` cho biết vì sao bản đó được chọn.",
+     "ketQua": "  system\n* 3.12.8 (set by /home/sv/projects/api/.python-version)\n  3.13.1"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "pyenv: version `3.12.7' is not installed (set by /home/sv/projects/api/.python-version)",
+     "nguyenNhan": "File `.python-version` (thường clone từ git) ghi một bản chưa cài trên máy.",
+     "sua": "`pyenv install 3.12.7`, hoặc đổi sang bản đã có bằng `pyenv local <bản>`."
+    },
+    {
+     "loi": "BUILD FAILED khi `pyenv install`",
+     "nguyenNhan": "Thiếu trình biên dịch hoặc thư viện phát triển (OpenSSL, zlib, readline…).",
+     "sua": "Cài đủ gói build theo hướng dẫn của pyenv cho hệ điều hành, rồi cài lại."
+    },
+    {
+     "loi": "Đã `pyenv global 3.12` mà `python --version` vẫn ra bản cũ",
+     "nguyenNhan": "Chưa thêm `eval \"$(pyenv init - bash)\"` vào file cấu hình shell, hoặc chưa mở terminal mới.",
+     "sua": "Thêm đúng 3 dòng khởi tạo vào `~/.bashrc`/`~/.zshrc`, mở terminal mới, kiểm tra `pyenv which python`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lệnh cài `curl ... | bash` chạy script từ mạng với quyền của bạn — chỉ dùng đúng địa chỉ chính thức. Đừng gỡ hay ghi đè Python của hệ điều hành (`/usr/bin/python3`) để \"cho gọn\": nhiều công cụ hệ thống phụ thuộc vào nó."
+    }
+   ],
+   "meo": [
+    "pyenv chỉ lo bản Python; vẫn cần venv cho từng dự án: `pyenv local 3.12 && python -m venv .venv`."
+   ],
+   "khacBiet": "Windows dùng dự án riêng `pyenv-win` (lệnh tương tự) hoặc Python Launcher `py -3.12`. `uv python install` là cách mới thay pyenv, nhanh hơn vì tải bản dựng sẵn.",
+   "lienQuan": [
+    "uv",
+    "python-venv",
+    "conda",
+    "pip-install",
+    "which"
+   ],
+   "muonLam": [
+    "cài nhiều phiên bản python",
+    "đổi phiên bản python cho dự án",
+    "cài python 3.12 không đụng hệ thống",
+    "xem đang dùng python bản nào"
+   ],
+   "tuKhoa": [
+    "pyenv",
+    "python version",
+    ".python-version",
+    "shim",
+    "multiple python"
+   ]
+  }
+ ]
+}

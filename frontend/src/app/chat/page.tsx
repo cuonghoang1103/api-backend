@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { useSession } from 'next-auth/react';
 import { useAuthStore } from '@/store/authStore';
 import { useChatStore, getContextualPrompts } from '@/store/chatStore';
+import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 import { api, aiApi } from '@/lib/api';
 import type { ChatFolder, ChatMessage, ChatSession, NguonWeb } from '@/types';
 import { findStaticResponse, getFallbackResponse } from '@/lib/ai-static-responses';
@@ -102,6 +103,14 @@ export default function ChatPage() {
   const [buocWeb, datBuocWeb] = useState<Array<{ viec: string; chu: string }>>([]);
   const abortRef = useRef<AbortController | null>(null);
   const composerRef = useRef<CtcComposerHandle>(null);
+  /* "Hỏi CuongMini" từ trang khác khi nút nổi bị ẩn (điện thoại…) ⇒ trang khác chuyển sang /chat; điền câu chờ vào ô soạn. */
+  useEffect(() => {
+    const cau = useHoiCuongMiniStore.getState().layCauCho();
+    if (!cau) return;
+    let n = 0;
+    const thu = () => { if (composerRef.current) composerRef.current.setText(cau); else if (n++ < 60) requestAnimationFrame(thu); };
+    requestAnimationFrame(thu);
+  }, []);
 
   const getToken = () => {
     if (typeof document === 'undefined') return '';

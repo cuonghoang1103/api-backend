@@ -1,0 +1,3686 @@
+{
+ "nhom": "cloud",
+ "lenh": [
+  {
+   "slug": "aws-configure",
+   "ten": "aws configure",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Khai khoá truy cập, vùng (region) và định dạng output cho AWS CLI — theo từng profile; có cả đăng nhập SSO.",
+   "moTa": "`aws configure` hỏi bốn thứ: Access Key ID, Secret Access Key, region mặc định và định dạng output, rồi ghi vào `~/.aws/credentials` và `~/.aws/config`. Mỗi bộ thông tin là một profile, chọn bằng `--profile` hoặc biến `AWS_PROFILE`. Với tài khoản công ty, nên dùng `aws configure sso` (đăng nhập qua trình duyệt, khoá tạm thời) thay cho khoá dài hạn.",
+   "lienTuong": "Như cài sẵn thẻ ra vào cho từng toà nhà vào ví: đến toà nào thì rút đúng thẻ đó (profile), không phải khai lại mỗi lần.",
+   "cuPhap": [
+    "aws configure [--profile <tên>]",
+    "aws configure <list|get|set|sso|list-profiles> ..."
+   ],
+   "tuyChon": [
+    {
+     "co": "--profile <tên>",
+     "giai": "Ghi/đọc cấu hình cho profile này thay vì `default`."
+    },
+    {
+     "co": "list",
+     "giai": "Lệnh con: xem profile đang dùng lấy khoá và region từ đâu (khoá được che bớt)."
+    },
+    {
+     "co": "get <khoá>",
+     "giai": "Lệnh con: đọc một giá trị, vd `aws configure get region`."
+    },
+    {
+     "co": "set <khoá> <giá-trị>",
+     "giai": "Lệnh con: ghi một giá trị mà không qua câu hỏi, vd đặt region cho profile."
+    },
+    {
+     "co": "sso",
+     "giai": "Lệnh con: cấu hình đăng nhập IAM Identity Center (SSO); sau đó dùng `aws sso login`."
+    },
+    {
+     "co": "list-profiles",
+     "giai": "Lệnh con: liệt kê tên các profile đã khai."
+    },
+    {
+     "co": "export-credentials",
+     "giai": "Lệnh con: in khoá đang dùng ra dạng biến môi trường cho công cụ khác (cẩn thận, lộ khoá)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khai profile mặc định",
+     "lenh": "aws configure",
+     "giai": "Gõ khoá do quản trị cấp; region gần Việt Nam là `ap-southeast-1` (Singapore). Enter để giữ giá trị trong ngoặc.",
+     "ketQua": "AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE\nAWS Secret Access Key [None]: ****************************************\nDefault region name [None]: ap-southeast-1\nDefault output format [None]: json"
+    },
+    {
+     "tieuDe": "Khai một profile riêng cho dự án",
+     "lenh": "aws configure --profile shop-dev",
+     "giai": "Dùng bằng `aws s3 ls --profile shop-dev` hoặc `export AWS_PROFILE=shop-dev`."
+    },
+    {
+     "tieuDe": "Xem đang dùng khoá nào",
+     "lenh": "aws configure list",
+     "giai": "Cột Type/Location cho biết giá trị lấy từ biến môi trường, file credentials hay file config.",
+     "ketQua": "      Name                    Value             Type    Location\n      ----                    -----             ----    --------\n   profile                <not set>             None    None\naccess_key     ****************MPLE shared-credentials-file\nsecret_key     ****************EKEY shared-credentials-file\n    region           ap-southeast-1      config-file    ~/.aws/config"
+    },
+    {
+     "tieuDe": "Đổi region của một profile",
+     "lenh": "aws configure set region ap-southeast-1 --profile shop-dev",
+     "giai": "Không phải trả lời lại cả bốn câu hỏi."
+    },
+    {
+     "tieuDe": "Cấu hình đăng nhập SSO",
+     "lenh": "aws configure sso",
+     "giai": "Hỏi SSO start URL và region, mở trình duyệt để đăng nhập; lần sau chỉ cần `aws sso login --profile <tên>`."
+    },
+    {
+     "tieuDe": "Liệt kê profile",
+     "lenh": "aws configure list-profiles",
+     "giai": "In mỗi tên profile một dòng.",
+     "ketQua": "default\nshop-dev\nshop-prod"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Unable to locate credentials. You can configure credentials by running \"aws configure\".",
+     "nguyenNhan": "Chưa khai khoá, hoặc đang dùng profile khác với profile đã khai.",
+     "sua": "Chạy `aws configure` hoặc thêm `--profile`; kiểm biến `AWS_PROFILE` bằng `echo $AWS_PROFILE`."
+    },
+    {
+     "loi": "The config profile (shop-dev) could not be found",
+     "nguyenNhan": "`AWS_PROFILE`/`--profile` trỏ tới tên chưa có trong `~/.aws/config`.",
+     "sua": "Xem tên đúng bằng `aws configure list-profiles`."
+    },
+    {
+     "loi": "Lệnh chạy nhầm sang tài khoản khác",
+     "nguyenNhan": "Biến `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` trong shell được ưu tiên hơn file cấu hình.",
+     "sua": "Kiểm bằng `aws configure list` và `aws sts get-caller-identity`; `unset` các biến thừa."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Secret Access Key nằm dạng chữ thường trong `~/.aws/credentials`. Không commit file này, không dán khoá vào chat/issue. Khoá bị lộ lên GitHub thường bị quét và dùng để thuê máy đào coin trong vài phút — hoá đơn tính vào bạn. Ưu tiên SSO hoặc khoá tạm thời."
+    }
+   ],
+   "meo": [
+    "Đặt `export AWS_PROFILE=shop-dev` trong từng terminal theo dự án để không bao giờ chạy nhầm profile production."
+   ],
+   "khacBiet": "Windows lưu ở `%USERPROFILE%\\.aws\\`. Trong PowerShell đổi profile bằng `$env:AWS_PROFILE = \"shop-dev\"`.",
+   "lienQuan": [
+    "aws-sts-get-caller-identity",
+    "aws-s3-ls",
+    "aws-iam-list-users",
+    "gcloud-init",
+    "az-login"
+   ],
+   "muonLam": [
+    "cài đặt aws cli",
+    "nhập access key aws",
+    "tạo profile aws",
+    "đăng nhập aws sso",
+    "đổi region aws"
+   ],
+   "tuKhoa": [
+    "aws configure",
+    "credentials",
+    "profile",
+    "access key",
+    "sso",
+    "region"
+   ]
+  },
+  {
+   "slug": "aws-sts-get-caller-identity",
+   "ten": "aws sts get-caller-identity",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Hỏi AWS \"tôi đang là ai?\": in tài khoản, user/role và ARN của khoá đang dùng — không cần quyền gì đặc biệt.",
+   "moTa": "Lệnh trả về ID tài khoản AWS, UserId và ARN của danh tính mà CLI đang dùng. Mọi danh tính hợp lệ đều gọi được, kể cả khi bị chặn hết quyền khác, nên đây là phép thử đầu tiên khi một lệnh AWS báo lỗi quyền. Chạy nó trước mọi thao tác quan trọng để chắc mình không đứng nhầm tài khoản production.",
+   "lienTuong": "Như soi gương trước khi ra cửa: biết chắc mình đang mặc đồng phục công ty nào rồi mới vào làm việc.",
+   "cuPhap": [
+    "aws sts get-caller-identity [--profile <tên>] [--query ...] [--output ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--profile <tên>",
+     "giai": "Kiểm danh tính của profile này."
+    },
+    {
+     "co": "--query <JMESPath>",
+     "giai": "Lấy riêng một trường, vd `Account`."
+    },
+    {
+     "co": "--output json|text|table|yaml",
+     "giai": "Định dạng kết quả."
+    },
+    {
+     "co": "--region <vùng>",
+     "giai": "Vùng gọi STS (thường không cần)."
+    },
+    {
+     "co": "--debug",
+     "giai": "In chi tiết nơi CLI tìm thấy khoá — dùng khi không hiểu vì sao danh tính sai."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem mình đang là ai",
+     "lenh": "aws sts get-caller-identity",
+     "giai": "`Account` là số tài khoản 12 chữ số; `Arn` cho biết là user hay role.",
+     "ketQua": "{\n    \"UserId\": \"AIDAEXAMPLEUSERID123\",\n    \"Account\": \"123456789012\",\n    \"Arn\": \"arn:aws:iam::123456789012:user/dev-an\"\n}"
+    },
+    {
+     "tieuDe": "Chỉ lấy số tài khoản",
+     "lenh": "aws sts get-caller-identity --query Account --output text",
+     "giai": "Dùng trong script dựng tên ECR, bucket…",
+     "ketQua": "123456789012"
+    },
+    {
+     "tieuDe": "Kiểm profile production trước khi làm",
+     "lenh": "aws sts get-caller-identity --profile shop-prod",
+     "giai": "Khi dùng role qua SSO, ARN có dạng `arn:aws:sts::<tài-khoản>:assumed-role/<role>/<phiên>`."
+    },
+    {
+     "tieuDe": "Chặn script chạy nhầm tài khoản",
+     "lenh": "[ \"$(aws sts get-caller-identity --query Account --output text)\" = \"123456789012\" ] || { echo \"Sai tài khoản\"; exit 1; }",
+     "giai": "Đặt ở đầu script deploy: không đúng tài khoản dev thì dừng ngay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "An error occurred (InvalidClientTokenId) when calling the GetCallerIdentity operation: The security token included in the request is invalid.",
+     "nguyenNhan": "Access key sai, đã bị xoá hoặc bị vô hiệu hoá.",
+     "sua": "Tạo khoá mới (hoặc đăng nhập SSO lại) rồi `aws configure`."
+    },
+    {
+     "loi": "An error occurred (ExpiredToken) when calling the GetCallerIdentity operation: The security token included in the request is expired",
+     "nguyenNhan": "Khoá tạm thời (SSO, assume-role) đã hết hạn.",
+     "sua": "Chạy `aws sso login --profile <tên>` hoặc lấy khoá tạm mới."
+    },
+    {
+     "loi": "Unable to locate credentials. You can configure credentials by running \"aws configure\".",
+     "nguyenNhan": "Không có khoá nào trong môi trường hoặc file cấu hình.",
+     "sua": "Chạy `aws configure` hoặc chỉ đúng `--profile`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm dòng `aws sts get-caller-identity` vào đầu mọi runbook — mười giây kiểm tra tránh được cả buổi dọn dẹp do chạy nhầm tài khoản."
+   ],
+   "khacBiet": "GCP tương đương: `gcloud auth list` + `gcloud config get-value project`. Azure: `az account show`.",
+   "lienQuan": [
+    "aws-configure",
+    "aws-iam-list-users",
+    "gcloud-auth-login",
+    "az-account-set"
+   ],
+   "muonLam": [
+    "xem đang đăng nhập aws tài khoản nào",
+    "kiểm tra access key aws còn dùng được",
+    "lấy account id aws"
+   ],
+   "tuKhoa": [
+    "sts",
+    "get-caller-identity",
+    "whoami",
+    "account id",
+    "arn",
+    "aws"
+   ]
+  },
+  {
+   "slug": "aws-s3-ls",
+   "ten": "aws s3 ls",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê bucket S3, hoặc thư mục/đối tượng trong một bucket — kèm kích thước và tổng dung lượng.",
+   "moTa": "Không đối số, `aws s3 ls` in mọi bucket của tài khoản. Có đường dẫn `s3://bucket/tiền-tố/` thì in các \"thư mục\" (PRE) và đối tượng ngay cấp đó. Thêm `--recursive --human-readable --summarize` để xem toàn bộ cây và tổng dung lượng. Dùng được với dịch vụ tương thích S3 như Cloudflare R2, MinIO qua `--endpoint-url`.",
+   "lienTuong": "Như mở danh sách tủ đồ trong kho thuê: nhìn tên tủ, mở một tủ xem có những ngăn nào và mỗi ngăn nặng bao nhiêu.",
+   "cuPhap": [
+    "aws s3 ls [s3://bucket[/tiền-tố/]] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--recursive",
+     "giai": "Liệt kê mọi đối tượng ở mọi cấp bên dưới."
+    },
+    {
+     "co": "--human-readable",
+     "giai": "Kích thước dạng KiB/MiB/GiB."
+    },
+    {
+     "co": "--summarize",
+     "giai": "In tổng số đối tượng và tổng dung lượng ở cuối."
+    },
+    {
+     "co": "--endpoint-url <url>",
+     "giai": "Trỏ tới dịch vụ tương thích S3 (R2, MinIO…)."
+    },
+    {
+     "co": "--profile <tên> / --region <vùng>",
+     "giai": "Chọn tài khoản và vùng."
+    },
+    {
+     "co": "--request-payer requester",
+     "giai": "Chấp nhận trả phí khi đọc bucket kiểu Requester Pays."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê bucket",
+     "lenh": "aws s3 ls",
+     "giai": "Ngày giờ là lúc tạo bucket.",
+     "ketQua": "2026-10-01 09:15:22 my-app-assets\n2026-10-03 14:02:10 my-app-backups"
+    },
+    {
+     "tieuDe": "Xem bên trong một bucket",
+     "lenh": "aws s3 ls s3://my-app-assets/",
+     "giai": "`PRE` là tiền tố (thư mục ảo); số giữa là kích thước byte.",
+     "ketQua": "                           PRE images/\n2026-11-30 09:12:41       5123 index.html\n2026-11-30 09:12:42        153 favicon.ico"
+    },
+    {
+     "tieuDe": "Tính dung lượng một thư mục",
+     "lenh": "aws s3 ls s3://my-app-backups/postgres/ --recursive --human-readable --summarize",
+     "giai": "Hai dòng cuối là con số cần.",
+     "ketQua": "2026-11-29 02:00:05   48.2 MiB postgres/shop-2026-11-29.dump\n2026-11-30 02:00:04   48.6 MiB postgres/shop-2026-11-30.dump\n\nTotal Objects: 2\n   Total Size: 96.8 MiB"
+    },
+    {
+     "tieuDe": "Liệt kê bucket trên Cloudflare R2",
+     "lenh": "aws s3 ls s3://my-r2-bucket/ --endpoint-url https://ACCOUNT_ID.r2.cloudflarestorage.com --profile r2",
+     "giai": "Thay `ACCOUNT_ID` bằng mã tài khoản Cloudflare; profile `r2` chứa khoá API của R2."
+    },
+    {
+     "tieuDe": "Tìm file theo tên",
+     "lenh": "aws s3 ls s3://my-app-assets/ --recursive | grep \"\\.png$\"",
+     "giai": "S3 không có lệnh tìm kiếm — lọc kết quả bằng grep."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "An error occurred (AccessDenied) when calling the ListObjectsV2 operation: Access Denied",
+     "nguyenNhan": "Danh tính đang dùng thiếu quyền `s3:ListBucket` trên bucket đó.",
+     "sua": "Kiểm `aws sts get-caller-identity`; xin thêm quyền ListBucket cho đúng bucket."
+    },
+    {
+     "loi": "An error occurred (NoSuchBucket) when calling the ListObjectsV2 operation: The specified bucket does not exist",
+     "nguyenNhan": "Sai tên bucket, hoặc đang trỏ endpoint khác (R2/MinIO) mà quên `--endpoint-url`.",
+     "sua": "Chạy `aws s3 ls` để xem tên đúng; kiểm `--endpoint-url`."
+    },
+    {
+     "loi": "Liệt kê thư mục mà không ra gì",
+     "nguyenNhan": "Thiếu dấu `/` cuối: `s3://b/images` chỉ khớp tiền tố tên `images`, không đi vào bên trong.",
+     "sua": "Ghi `s3://my-app-assets/images/`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Bucket có hàng triệu đối tượng thì `--recursive` chạy rất lâu (mỗi trang 1000 đối tượng là một yêu cầu LIST có tính phí nhỏ) — xem dung lượng tổng qua CloudWatch hoặc S3 Storage Lens sẽ nhanh hơn."
+   ],
+   "khacBiet": "GCP tương đương `gcloud storage ls`, Azure là `az storage blob list`. `rclone ls` làm được với hầu hết dịch vụ lưu trữ.",
+   "lienQuan": [
+    "aws-s3-cp",
+    "aws-s3-sync",
+    "gcloud-storage-cp",
+    "rclone",
+    "aws-configure"
+   ],
+   "muonLam": [
+    "xem danh sách bucket s3",
+    "xem file trong bucket",
+    "tính dung lượng bucket s3",
+    "liệt kê file trên cloudflare r2"
+   ],
+   "tuKhoa": [
+    "aws s3 ls",
+    "s3",
+    "bucket",
+    "list objects",
+    "r2",
+    "summarize"
+   ]
+  },
+  {
+   "slug": "aws-s3-cp",
+   "ten": "aws s3 cp",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chép file lên, xuống hoặc giữa các bucket S3; chép cả thư mục bằng --recursive, có lọc và chạy thử.",
+   "moTa": "`aws s3 cp` chép giữa máy và S3 theo cả hai chiều, hoặc từ bucket sang bucket. File lớn được tự chia nhiều phần tải song song. Dấu `-` thay cho tên file để đọc từ stdin hoặc ghi ra stdout — tiện nối thẳng với pg_dump, tar. Đối tượng trùng tên ở đích bị GHI ĐÈ không hỏi.",
+   "lienTuong": "Như gửi hàng qua dịch vụ giao nhận: đóng gói ở nhà gửi lên kho, hoặc gọi kho chuyển về — kho đã có hộp cùng tên thì hộp cũ bị thay.",
+   "cuPhap": [
+    "aws s3 cp <nguồn> <đích> [tuỳ chọn]",
+    "aws s3 cp <thư-mục> s3://bucket/tiền-tố/ --recursive"
+   ],
+   "tuyChon": [
+    {
+     "co": "--recursive",
+     "giai": "Chép cả thư mục/tiền tố."
+    },
+    {
+     "co": "--exclude <mẫu> / --include <mẫu>",
+     "giai": "Lọc theo mẫu glob; xét theo thứ tự, điều kiện sau thắng điều kiện trước."
+    },
+    {
+     "co": "--dryrun",
+     "giai": "Chỉ in những gì sẽ chép, không chép thật."
+    },
+    {
+     "co": "--content-type <kiểu>",
+     "giai": "Đặt Content-Type (mặc định CLI tự đoán theo đuôi file)."
+    },
+    {
+     "co": "--cache-control <giá-trị>",
+     "giai": "Đặt header Cache-Control cho trình duyệt/CDN."
+    },
+    {
+     "co": "--storage-class <lớp>",
+     "giai": "Lớp lưu trữ, vd `STANDARD_IA`, `GLACIER_IR` cho bản sao lưu ít đọc."
+    },
+    {
+     "co": "--sse AES256|aws:kms",
+     "giai": "Mã hoá phía máy chủ."
+    },
+    {
+     "co": "--only-show-errors / --no-progress",
+     "giai": "Bớt chữ in ra — gọn cho log của cron/CI."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tải một file lên",
+     "lenh": "aws s3 cp ./index.html s3://my-app-assets/index.html",
+     "giai": "In một dòng xác nhận mỗi file.",
+     "ketQua": "upload: ./index.html to s3://my-app-assets/index.html"
+    },
+    {
+     "tieuDe": "Tải bản sao lưu về máy",
+     "lenh": "aws s3 cp s3://my-app-backups/postgres/shop-2026-11-30.dump ./",
+     "giai": "Tải xuống từ S3 ra internet có tính phí băng thông.",
+     "ketQua": "download: s3://my-app-backups/postgres/shop-2026-11-30.dump to ./shop-2026-11-30.dump"
+    },
+    {
+     "tieuDe": "Chạy thử chép cả thư mục",
+     "lenh": "aws s3 cp dist/ s3://my-app-assets/ --recursive --exclude \"*.map\" --dryrun",
+     "giai": "Xem trước danh sách, bỏ qua file source map.",
+     "ketQua": "(dryrun) upload: dist/index.html to s3://my-app-assets/index.html\n(dryrun) upload: dist/assets/app.js to s3://my-app-assets/assets/app.js"
+    },
+    {
+     "tieuDe": "Sao lưu Postgres thẳng lên S3",
+     "lenh": "pg_dump -Fc shop | aws s3 cp - s3://my-app-backups/postgres/shop-$(date +%F).dump --storage-class STANDARD_IA",
+     "giai": "`-` đọc từ stdin, không cần file tạm trên đĩa. Dump trên 50 GB thì thêm `--expected-size`."
+    },
+    {
+     "tieuDe": "Đặt cache dài cho file tĩnh",
+     "lenh": "aws s3 cp dist/assets/ s3://my-app-assets/assets/ --recursive --cache-control \"public, max-age=31536000, immutable\"",
+     "giai": "Dùng cho file có mã băm trong tên — trình duyệt giữ một năm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "upload failed: ./index.html to s3://my-app-assets/index.html An error occurred (AccessDenied) when calling the PutObject operation: Access Denied",
+     "nguyenNhan": "Thiếu quyền `s3:PutObject`, hoặc bucket bắt buộc mã hoá KMS mà bạn không có quyền khoá.",
+     "sua": "Kiểm danh tính và chính sách bucket; thêm `--sse aws:kms` nếu bucket yêu cầu."
+    },
+    {
+     "loi": "Chép thư mục mà chỉ có một dòng lỗi hoặc không chép gì",
+     "nguyenNhan": "Quên `--recursive` khi nguồn là thư mục/tiền tố.",
+     "sua": "Thêm `--recursive`."
+    },
+    {
+     "loi": "--exclude không có tác dụng",
+     "nguyenNhan": "Mẫu tính tương đối với thư mục nguồn, hoặc `--include` đặt sau đã kéo file trở lại.",
+     "sua": "Viết mẫu tương đối (`\"*.map\"`, `\"logs/*\"`) và để điều kiện quan trọng nhất ở CUỐI."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đối tượng cùng tên ở đích bị ghi đè không hỏi (bật Versioning cho bucket quan trọng để còn bản cũ). Tải xuống ra internet và lưu trữ đều tính tiền — chép nhầm cả bucket vài trăm GB về máy là ra hoá đơn đáng kể."
+    }
+   ],
+   "meo": [
+    "Luôn chạy `--dryrun` trước với `--recursive` có `--exclude`/`--include` — đọc danh sách rồi mới bỏ cờ."
+   ],
+   "khacBiet": "Muốn chỉ chép phần thay đổi thì dùng `aws s3 sync`. GCP: `gcloud storage cp`; Azure: `az storage blob upload`; đa nền tảng: `rclone copy`.",
+   "lienQuan": [
+    "aws-s3-sync",
+    "aws-s3-ls",
+    "gcloud-storage-cp",
+    "rclone",
+    "pg-dump"
+   ],
+   "muonLam": [
+    "tải file lên s3",
+    "tải file từ s3 về",
+    "sao lưu database lên s3",
+    "chép thư mục lên s3",
+    "upload web tĩnh lên s3"
+   ],
+   "tuKhoa": [
+    "aws s3 cp",
+    "upload",
+    "download",
+    "s3",
+    "dryrun",
+    "recursive"
+   ]
+  },
+  {
+   "slug": "aws-s3-sync",
+   "ten": "aws s3 sync",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đồng bộ thư mục với S3: chỉ chép file mới/đổi; thêm --delete thì XOÁ ở đích những gì nguồn không còn.",
+   "moTa": "`aws s3 sync` so nguồn với đích theo kích thước và thời gian sửa, chỉ chép những file khác hoặc chưa có — nhanh hơn nhiều so với chép lại tất cả. Mặc định nó không xoá gì. Với `--delete`, đích trở thành bản sao y hệt nguồn: file ở đích mà nguồn không có sẽ bị xoá. Hay dùng để deploy web tĩnh và sao lưu thư mục.",
+   "lienTuong": "Như sắp lại kệ theo danh sách mới: món thiếu thì bổ sung, món đổi thì thay — còn với --delete, món không có trong danh sách bị dọn khỏi kệ.",
+   "cuPhap": [
+    "aws s3 sync <nguồn> <đích> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--delete",
+     "giai": "XOÁ ở đích những file không còn ở nguồn."
+    },
+    {
+     "co": "--dryrun",
+     "giai": "Chỉ in thao tác sẽ làm (kể cả xoá), không làm thật."
+    },
+    {
+     "co": "--exclude <mẫu> / --include <mẫu>",
+     "giai": "Lọc file theo mẫu glob."
+    },
+    {
+     "co": "--size-only",
+     "giai": "Chỉ so kích thước, bỏ qua thời gian sửa."
+    },
+    {
+     "co": "--exact-timestamps",
+     "giai": "Khi tải từ S3 về: file cùng kích thước nhưng khác thời gian vẫn được chép."
+    },
+    {
+     "co": "--cache-control <giá-trị>",
+     "giai": "Đặt header Cache-Control cho file được tải lên."
+    },
+    {
+     "co": "--storage-class <lớp>",
+     "giai": "Lớp lưu trữ cho file tải lên."
+    },
+    {
+     "co": "--only-show-errors",
+     "giai": "Chỉ in lỗi — hợp với cron."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sao lưu thư mục ảnh (không xoá gì)",
+     "lenh": "aws s3 sync ./uploads s3://my-app-backups/uploads/",
+     "giai": "Chạy lại nhiều lần chỉ chép phần mới.",
+     "ketQua": "upload: uploads/2026/11/a1.jpg to s3://my-app-backups/uploads/2026/11/a1.jpg\nupload: uploads/2026/11/a2.jpg to s3://my-app-backups/uploads/2026/11/a2.jpg"
+    },
+    {
+     "tieuDe": "Chạy thử deploy web tĩnh có xoá",
+     "lenh": "aws s3 sync dist/ s3://my-site/ --delete --dryrun",
+     "giai": "Đọc kỹ các dòng `delete:` trước khi chạy thật.",
+     "ketQua": "(dryrun) upload: dist/assets/app.4f2a.js to s3://my-site/assets/app.4f2a.js\n(dryrun) delete: s3://my-site/assets/app.9c1b.js"
+    },
+    {
+     "tieuDe": "Deploy web tĩnh thật",
+     "lenh": "aws s3 sync dist/ s3://my-site/ --delete --exclude \"*.map\"",
+     "giai": "Bucket trở thành bản sao của `dist/` (trừ source map)."
+    },
+    {
+     "tieuDe": "Kéo dữ liệu từ S3 về máy",
+     "lenh": "aws s3 sync s3://my-app-backups/uploads/ ./khoi-phuc-uploads/",
+     "giai": "Chiều ngược lại: nguồn là S3, đích là thư mục trên máy."
+    },
+    {
+     "tieuDe": "Đồng bộ lên Cloudflare R2",
+     "lenh": "aws s3 sync dist/ s3://my-r2-bucket/ --endpoint-url https://ACCOUNT_ID.r2.cloudflarestorage.com --profile r2",
+     "giai": "Cùng lệnh, đổi endpoint."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "File đã sửa nhưng sync không chép lên",
+     "nguyenNhan": "Kích thước không đổi và thời gian sửa ở nguồn không mới hơn đích (thường gặp khi build lại sinh file cùng cỡ, hoặc khi tải từ S3 về).",
+     "sua": "Dùng `--exact-timestamps` (chiều S3 → máy) hoặc chép riêng file đó bằng `aws s3 cp`."
+    },
+    {
+     "loi": "warning: Skipping file ... File does not exist.",
+     "nguyenNhan": "Symlink trỏ tới file không tồn tại hoặc file bị xoá trong lúc sync.",
+     "sua": "Dọn symlink hỏng hoặc thêm `--no-follow-symlinks`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`--delete` xoá ở đích mọi thứ nguồn không có. Đảo nhầm nguồn/đích (`aws s3 sync s3://bucket ./thu-muc-rong --delete`) hoặc trỏ nguồn vào thư mục rỗng là xoá sạch dữ liệu ở đích. Luôn chạy `--dryrun` trước và bật Versioning cho bucket quan trọng."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Mỗi lần sync phải liệt kê cả hai phía (yêu cầu LIST có tính phí), tải xuống từ S3 tính phí băng thông."
+    }
+   ],
+   "meo": [
+    "Với web tĩnh sau CDN, sau khi sync nhớ xoá cache CDN cho `index.html`, hoặc đặt `Cache-Control: no-cache` riêng cho file này."
+   ],
+   "khacBiet": "Khác `aws s3 cp --recursive`: sync bỏ qua file không đổi và có tuỳ chọn xoá. GCP: `gcloud storage rsync` (xoá bằng `--delete-unmatched-destination-objects`); rclone: `rclone sync` (luôn xoá ở đích).",
+   "lienQuan": [
+    "aws-s3-cp",
+    "aws-s3-ls",
+    "rclone",
+    "rsync",
+    "gsutil"
+   ],
+   "muonLam": [
+    "đồng bộ thư mục lên s3",
+    "deploy web tĩnh lên s3",
+    "sao lưu thư mục lên s3",
+    "sync s3 có xoá file cũ"
+   ],
+   "tuKhoa": [
+    "aws s3 sync",
+    "sync",
+    "--delete",
+    "static site",
+    "backup",
+    "s3"
+   ]
+  },
+  {
+   "slug": "aws-ec2-describe-instances",
+   "ten": "aws ec2 describe-instances",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê máy ảo EC2 kèm trạng thái, IP, loại máy; lọc bằng --filters, rút trường bằng --query.",
+   "moTa": "Lệnh trả về JSON rất dài cho mọi máy EC2 trong MỘT region. Thực tế ai cũng kèm `--filters` để lọc phía AWS (theo trạng thái, tag…) và `--query` (JMESPath) để chỉ giữ vài trường cần, rồi `--output table` cho dễ đọc. Đây là cách nhanh nhất để biết máy nào đang chạy và đang tốn tiền.",
+   "lienTuong": "Như xem bảng phân xe của đội: bộ lọc chọn xe đang chạy, còn query chỉ chép biển số, loại xe và tài xế ra tờ giấy.",
+   "cuPhap": [
+    "aws ec2 describe-instances [--instance-ids ...] [--filters ...] [--query ...] [--output ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--instance-ids <id...>",
+     "giai": "Chỉ xem các máy có ID này."
+    },
+    {
+     "co": "--filters \"Name=<tên>,Values=<giá-trị>\"",
+     "giai": "Lọc phía AWS, vd `instance-state-name`, `tag:Name`, `instance-type`."
+    },
+    {
+     "co": "--query <JMESPath>",
+     "giai": "Rút gọn kết quả phía máy bạn, vd chỉ ID và IP."
+    },
+    {
+     "co": "--output json|text|table|yaml",
+     "giai": "Định dạng; `table` dễ đọc, `text` dễ dùng trong script."
+    },
+    {
+     "co": "--region <vùng>",
+     "giai": "Region cần xem — lệnh chỉ thấy máy trong một region."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ kiểm bạn có quyền gọi hay không."
+    },
+    {
+     "co": "--max-items <N>",
+     "giai": "Giới hạn số kết quả trả về."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bảng máy đang chạy",
+     "lenh": "aws ec2 describe-instances --filters \"Name=instance-state-name,Values=running\" --query \"Reservations[].Instances[].[InstanceId,InstanceType,PublicIpAddress,Tags[?Key=='Name']|[0].Value]\" --output table",
+     "giai": "Mỗi dòng: ID, loại máy, IP công khai, tên.",
+     "ketQua": "------------------------------------------------------------\n|                     DescribeInstances                    |\n+----------------------+-----------+----------------+--------+\n|  i-0abc123def4567890 |  t3.micro |  203.0.113.25  |  web-1 |\n|  i-0def456abc7890123 |  t3.small |  203.0.113.26  |  api-1 |\n+----------------------+-----------+----------------+--------+"
+    },
+    {
+     "tieuDe": "Lấy IP một máy theo tên",
+     "lenh": "aws ec2 describe-instances --filters \"Name=tag:Name,Values=web-1\" --query \"Reservations[].Instances[].PublicIpAddress\" --output text",
+     "giai": "Dùng tiếp: `ssh ubuntu@$(aws ec2 describe-instances ...)`.",
+     "ketQua": "203.0.113.25"
+    },
+    {
+     "tieuDe": "Xem máy ở region khác",
+     "lenh": "aws ec2 describe-instances --region us-east-1 --query \"Reservations[].Instances[].[InstanceId,State.Name]\" --output text",
+     "giai": "Máy \"biến mất\" thường chỉ là đang xem nhầm region."
+    },
+    {
+     "tieuDe": "Kiểm quyền mà không lấy dữ liệu",
+     "lenh": "aws ec2 describe-instances --dry-run",
+     "giai": "Có quyền thì AWS trả lỗi đặc biệt `DryRunOperation`.",
+     "ketQua": "An error occurred (DryRunOperation) when calling the DescribeInstances operation: Request would have succeeded, but DryRun flag is set."
+    },
+    {
+     "tieuDe": "Tìm máy đang chạy ở mọi region",
+     "lenh": "for r in $(aws ec2 describe-regions --query \"Regions[].RegionName\" --output text); do echo \"== $r\"; aws ec2 describe-instances --region \"$r\" --filters \"Name=instance-state-name,Values=running\" --query \"Reservations[].Instances[].InstanceId\" --output text; done",
+     "giai": "Săn máy quên tắt ở region lạ — nguồn hoá đơn bất ngờ phổ biến."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "An error occurred (UnauthorizedOperation) when calling the DescribeInstances operation: You are not authorized to perform this operation.",
+     "nguyenNhan": "Danh tính thiếu quyền `ec2:DescribeInstances`.",
+     "sua": "Xin quyền đọc EC2 (vd chính sách `AmazonEC2ReadOnlyAccess`)."
+    },
+    {
+     "loi": "Kết quả rỗng `[]` dù trên web thấy có máy",
+     "nguyenNhan": "Đang xem nhầm region (CLI dùng region mặc định của profile).",
+     "sua": "Thêm `--region` đúng hoặc xem `aws configure get region`."
+    },
+    {
+     "loi": "Query trả `None` ở cột IP",
+     "nguyenNhan": "Máy không có IP công khai (đặt trong subnet riêng) hoặc đang dừng.",
+     "sua": "Lấy `PrivateIpAddress`, hoặc vào máy qua `aws ssm start-session`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong `--query`, `Tags[?Key=='Name']|[0].Value` là mẫu chuẩn để lấy tên máy — chép một lần, dùng mãi."
+   ],
+   "khacBiet": "GCP: `gcloud compute instances list` (thấy mọi zone cùng lúc). Azure: `az vm list -d -o table`. DigitalOcean: `doctl compute droplet list`.",
+   "lienQuan": [
+    "aws-ssm-start-session",
+    "gcloud-compute-instances-list",
+    "az-vm-list",
+    "doctl",
+    "jq"
+   ],
+   "muonLam": [
+    "xem máy ec2 đang chạy",
+    "lấy ip máy ec2",
+    "tìm máy aws quên tắt",
+    "liệt kê instance theo tag"
+   ],
+   "tuKhoa": [
+    "ec2",
+    "describe-instances",
+    "instances",
+    "jmespath",
+    "query",
+    "filters"
+   ]
+  },
+  {
+   "slug": "aws-logs-tail",
+   "ten": "aws logs tail",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem log CloudWatch ngay trong terminal như tail -f: Lambda, ECS, API Gateway… lọc theo thời gian và mẫu.",
+   "moTa": "`aws logs tail` đọc một log group của CloudWatch Logs và in các dòng mới nhất; thêm `--follow` thì đứng chờ in dòng mới liên tục. `--since` chọn khoảng thời gian (10m, 1h, 2d), `--filter-pattern` lọc theo cú pháp mẫu của CloudWatch. Đây là cách nhanh nhất để xem lỗi Lambda mà không phải mở console.",
+   "lienTuong": "Như dán mắt vào băng ghi hình camera cửa hàng: tua về 10 phút trước rồi xem trực tiếp, chỉ dừng ở cảnh có người lạ.",
+   "cuPhap": [
+    "aws logs tail <log-group> [--follow] [--since ...] [--filter-pattern ...] [--format ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--follow",
+     "giai": "Không thoát, in dòng mới liên tục (Ctrl+C để dừng)."
+    },
+    {
+     "co": "--since <thời-gian>",
+     "giai": "Bắt đầu từ bao lâu trước: `10m`, `1h`, `2d`, `1w`, hoặc mốc thời gian cụ thể. Mặc định 10 phút."
+    },
+    {
+     "co": "--filter-pattern <mẫu>",
+     "giai": "Chỉ in dòng khớp mẫu, vd `ERROR` hoặc `\"Task timed out\"`."
+    },
+    {
+     "co": "--format detailed|short|json",
+     "giai": "`short` bỏ tên stream, dòng gọn hơn; `json` in đẹp các dòng là JSON."
+    },
+    {
+     "co": "--log-stream-names <tên...>",
+     "giai": "Chỉ đọc các stream này."
+    },
+    {
+     "co": "--log-stream-name-prefix <tiền-tố>",
+     "giai": "Chỉ đọc stream có tên bắt đầu bằng tiền tố."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Theo dõi log của một Lambda",
+     "lenh": "aws logs tail /aws/lambda/my-func --follow --format short",
+     "giai": "Gọi hàm ở tab khác sẽ thấy log hiện ra sau vài giây.",
+     "ketQua": "2026-11-30T02:12:41 START RequestId: 8f2c1d3e-1111-2222-3333-444455556666 Version: $LATEST\n2026-11-30T02:12:41 user 42 checkout ok\n2026-11-30T02:12:41 END RequestId: 8f2c1d3e-1111-2222-3333-444455556666\n2026-11-30T02:12:41 REPORT RequestId: 8f2c1d3e-1111-2222-3333-444455556666\tDuration: 12.34 ms\tBilled Duration: 13 ms\tMemory Size: 128 MB\tMax Memory Used: 64 MB"
+    },
+    {
+     "tieuDe": "Chỉ xem lỗi trong 1 giờ qua",
+     "lenh": "aws logs tail /aws/lambda/my-func --since 1h --filter-pattern ERROR",
+     "giai": "Mẫu phân biệt hoa thường."
+    },
+    {
+     "tieuDe": "Tìm lần hàm bị quá thời gian",
+     "lenh": "aws logs tail /aws/lambda/my-func --since 1d --filter-pattern \"\\\"Task timed out\\\"\"",
+     "giai": "Cụm từ nhiều chữ phải đặt trong ngoặc kép của chính mẫu.",
+     "ketQua": "2026-11-30T01:05:13.512000+00:00 2026/11/30/[$LATEST]0a1b2c3d4e5f 2026-11-30T01:05:13.512Z 8f2c1d3e-1111-2222-3333-444455556666 Task timed out after 3.01 seconds"
+    },
+    {
+     "tieuDe": "Xem log container ECS",
+     "lenh": "aws logs tail /ecs/shop-api --since 30m --log-stream-name-prefix api/",
+     "giai": "Tên log group do định nghĩa task ECS đặt."
+    },
+    {
+     "tieuDe": "Liệt kê log group để biết tên",
+     "lenh": "aws logs describe-log-groups --query \"logGroups[].logGroupName\" --output text",
+     "giai": "Không nhớ tên log group thì xem ở đây trước."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "An error occurred (ResourceNotFoundException) when calling the FilterLogEvents operation: The specified log group does not exist.",
+     "nguyenNhan": "Sai tên log group, sai region, hoặc hàm chưa từng chạy nên chưa có log group.",
+     "sua": "Liệt kê bằng `aws logs describe-log-groups`; thêm `--region` đúng."
+    },
+    {
+     "loi": "Không ra dòng nào dù hàm vừa chạy",
+     "nguyenNhan": "`--since` mặc định chỉ 10 phút, hoặc log tới CloudWatch chậm vài giây.",
+     "sua": "Tăng `--since 1h`; dùng `--follow` để chờ."
+    },
+    {
+     "loi": "aws: error: argument command: Invalid choice ... 'tail'",
+     "nguyenNhan": "Đang dùng AWS CLI bản 1 — `logs tail` chỉ có ở bản 2.",
+     "sua": "Cài AWS CLI v2 (`aws --version` phải bắt đầu bằng `aws-cli/2`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Muốn truy vấn log phức tạp (đếm, nhóm theo trường) thì dùng CloudWatch Logs Insights — nhưng Insights tính phí theo lượng dữ liệu quét."
+   ],
+   "khacBiet": "GCP: `gcloud logging read`; Azure App Service: `az webapp log tail`; Kubernetes: `kubectl logs -f`.",
+   "lienQuan": [
+    "aws-lambda-invoke",
+    "gcloud-logging-read",
+    "az-webapp-log-tail",
+    "kubectl-logs",
+    "tail-f"
+   ],
+   "muonLam": [
+    "xem log lambda",
+    "theo dõi log cloudwatch",
+    "tìm lỗi trong log aws",
+    "xem log ecs từ terminal"
+   ],
+   "tuKhoa": [
+    "aws logs tail",
+    "cloudwatch",
+    "logs",
+    "lambda",
+    "follow",
+    "filter-pattern"
+   ]
+  },
+  {
+   "slug": "aws-lambda-invoke",
+   "ten": "aws lambda invoke",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Gọi thử một hàm Lambda từ terminal với payload JSON; kết quả ghi ra file, log trả kèm khi cần.",
+   "moTa": "`aws lambda invoke` chạy hàm Lambda thật trên AWS: gửi payload JSON, nhận kết quả vào một file (tham số bắt buộc ở cuối lệnh). Ở AWS CLI v2, payload mặc định phải là base64 — muốn gửi JSON thẳng thì thêm `--cli-binary-format raw-in-base64-out`. Mã `StatusCode: 200` chỉ có nghĩa là gọi được; lỗi trong code hiện ở trường `FunctionError`.",
+   "lienTuong": "Như bấm chuông gọi đầu bếp làm thử một món theo phiếu order: phiếu là payload, món mang ra đặt vào đĩa (file kết quả).",
+   "cuPhap": [
+    "aws lambda invoke --function-name <tên> [--payload <json>] [tuỳ chọn] <file-kết-quả>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--function-name <tên|ARN>",
+     "giai": "Hàm cần gọi."
+    },
+    {
+     "co": "--payload <json|fileb://file>",
+     "giai": "Dữ liệu gửi vào hàm (đối số `event`)."
+    },
+    {
+     "co": "--cli-binary-format raw-in-base64-out",
+     "giai": "Cho phép ghi payload JSON thẳng ở CLI v2."
+    },
+    {
+     "co": "--invocation-type RequestResponse|Event|DryRun",
+     "giai": "Chờ kết quả (mặc định), gọi bất đồng bộ không chờ, hoặc chỉ kiểm quyền."
+    },
+    {
+     "co": "--log-type Tail",
+     "giai": "Trả kèm 4 KB log cuối (mã hoá base64) trong trường `LogResult`."
+    },
+    {
+     "co": "--qualifier <phiên-bản|alias>",
+     "giai": "Gọi một phiên bản hoặc alias cụ thể, vd `prod`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Gọi hàm với payload JSON",
+     "lenh": "aws lambda invoke --function-name my-func --cli-binary-format raw-in-base64-out --payload '{\"name\":\"An\"}' out.json",
+     "giai": "Kết quả hàm nằm trong `out.json`; màn hình chỉ in trạng thái gọi.",
+     "ketQua": "{\n    \"StatusCode\": 200,\n    \"ExecutedVersion\": \"$LATEST\"\n}"
+    },
+    {
+     "tieuDe": "Xem kết quả hàm trả về",
+     "lenh": "cat out.json",
+     "giai": "Đây là giá trị hàm `return`.",
+     "ketQua": "{\"message\":\"Xin chao An\"}"
+    },
+    {
+     "tieuDe": "Gửi payload từ file",
+     "lenh": "aws lambda invoke --function-name my-func --payload fileb://event.json out.json",
+     "giai": "`fileb://` gửi nguyên nội dung file, không cần cờ binary-format."
+    },
+    {
+     "tieuDe": "Gọi kèm log để gỡ lỗi",
+     "lenh": "aws lambda invoke --function-name my-func --cli-binary-format raw-in-base64-out --payload '{}' --log-type Tail --query LogResult --output text out.json | base64 --decode",
+     "giai": "In đoạn log cuối của lượt chạy (START/END/REPORT và console.log)."
+    },
+    {
+     "tieuDe": "Gọi bất đồng bộ",
+     "lenh": "aws lambda invoke --function-name my-func --invocation-type Event --cli-binary-format raw-in-base64-out --payload '{\"job\":42}' out.json",
+     "giai": "Trả `StatusCode: 202` ngay, hàm chạy nền; xem kết quả trong log."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Invalid base64: \"{\"name\":\"An\"}\"",
+     "nguyenNhan": "AWS CLI v2 coi `--payload` là base64.",
+     "sua": "Thêm `--cli-binary-format raw-in-base64-out`, hoặc dùng `--payload fileb://event.json`."
+    },
+    {
+     "loi": "\"FunctionError\": \"Unhandled\" (dù StatusCode 200)",
+     "nguyenNhan": "Code trong hàm ném lỗi; chi tiết nằm trong file kết quả.",
+     "sua": "Đọc `out.json` (có `errorMessage`, `stackTrace`) và log bằng `aws logs tail /aws/lambda/my-func`."
+    },
+    {
+     "loi": "An error occurred (ResourceNotFoundException) when calling the Invoke operation: Function not found: arn:aws:lambda:ap-southeast-1:123456789012:function:my-func",
+     "nguyenNhan": "Sai tên hàm hoặc sai region.",
+     "sua": "Xem tên bằng `aws lambda list-functions --query \"Functions[].FunctionName\"`; thêm `--region`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lệnh chạy CODE THẬT trên môi trường thật: hàm gửi email, trừ tiền, ghi CSDL thì những việc đó xảy ra thật. Mỗi lần gọi đều tính phí. Gọi alias/hàm production chỉ khi chắc chắn payload an toàn."
+    }
+   ],
+   "meo": [
+    "Đuôi `--query LogResult --output text | base64 --decode` cho xem log ngay — trên macOS bản cũ dùng `base64 -D` nếu `--decode` không nhận."
+   ],
+   "khacBiet": "GCP Cloud Functions: `gcloud functions call`; Azure Functions thường gọi qua HTTP bằng `curl`.",
+   "lienQuan": [
+    "aws-logs-tail",
+    "aws-configure",
+    "base64",
+    "jq",
+    "curl"
+   ],
+   "muonLam": [
+    "gọi thử hàm lambda",
+    "test lambda từ terminal",
+    "xem log lambda sau khi gọi",
+    "gửi json vào lambda"
+   ],
+   "tuKhoa": [
+    "aws lambda invoke",
+    "lambda",
+    "serverless",
+    "payload",
+    "cli-binary-format",
+    "invoke"
+   ]
+  },
+  {
+   "slug": "aws-ecr-get-login-password",
+   "ten": "aws ecr get-login-password",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Lấy mật khẩu tạm (12 giờ) để docker login vào kho image ECR, rồi push/pull image.",
+   "moTa": "Amazon ECR là kho image Docker riêng của AWS. Lệnh này in ra một mã đăng nhập tạm thời; nối ống sang `docker login --username AWS --password-stdin <registry>` để đăng nhập mà mật khẩu không hiện trên màn hình hay lịch sử. Mã hết hạn sau 12 giờ, nên CI phải chạy lại mỗi lần build.",
+   "lienTuong": "Như xin thẻ khách ở quầy lễ tân để vào kho: thẻ có hạn trong ngày, hết hạn phải xin lại.",
+   "cuPhap": [
+    "aws ecr get-login-password [--region <vùng>] | docker login --username AWS --password-stdin <tài-khoản>.dkr.ecr.<vùng>.amazonaws.com"
+   ],
+   "tuyChon": [
+    {
+     "co": "--region <vùng>",
+     "giai": "Vùng của kho ECR — phải khớp với vùng trong địa chỉ registry."
+    },
+    {
+     "co": "--profile <tên>",
+     "giai": "Tài khoản AWS dùng để lấy mã."
+    },
+    {
+     "co": "docker login --username AWS",
+     "giai": "Tên đăng nhập luôn là chữ `AWS` (của lệnh docker phía sau)."
+    },
+    {
+     "co": "docker login --password-stdin",
+     "giai": "Đọc mật khẩu từ ống dẫn thay vì gõ hay ghi trên dòng lệnh."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập Docker vào ECR",
+     "lenh": "aws ecr get-login-password --region ap-southeast-1 | docker login --username AWS --password-stdin 123456789012.dkr.ecr.ap-southeast-1.amazonaws.com",
+     "giai": "Thay số tài khoản và vùng của bạn.",
+     "ketQua": "Login Succeeded"
+    },
+    {
+     "tieuDe": "Gắn tag và đẩy image",
+     "lenh": "docker tag shop-api:1.4.0 123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/shop-api:1.4.0 && docker push 123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/shop-api:1.4.0",
+     "giai": "Kho `shop-api` phải được tạo trước bằng `aws ecr create-repository --repository-name shop-api`."
+    },
+    {
+     "tieuDe": "Dựng địa chỉ registry tự động",
+     "lenh": "ACC=$(aws sts get-caller-identity --query Account --output text); aws ecr get-login-password --region ap-southeast-1 | docker login --username AWS --password-stdin \"$ACC.dkr.ecr.ap-southeast-1.amazonaws.com\"",
+     "giai": "Dùng trong script CI để không ghi cứng số tài khoản."
+    },
+    {
+     "tieuDe": "Xem các image đang có trong kho",
+     "lenh": "aws ecr list-images --repository-name shop-api --region ap-southeast-1 --query \"imageIds[].imageTag\" --output text",
+     "giai": "Kiểm image vừa push đã lên chưa.",
+     "ketQua": "1.3.2\t1.4.0\tlatest"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "no basic auth credentials",
+     "nguyenNhan": "Chưa docker login vào đúng registry, hoặc mã đã quá 12 giờ.",
+     "sua": "Chạy lại lệnh đăng nhập ngay trước `docker push`/`docker pull`."
+    },
+    {
+     "loi": "denied: Your authorization token has expired. Reauthenticate and try again.",
+     "nguyenNhan": "Mã ECR hết hạn.",
+     "sua": "Lấy mã mới bằng `aws ecr get-login-password`."
+    },
+    {
+     "loi": "name unknown: The repository with name 'shop-api' does not exist in the registry with id '123456789012'",
+     "nguyenNhan": "Chưa tạo kho ECR trước khi push.",
+     "sua": "`aws ecr create-repository --repository-name shop-api --region ap-southeast-1`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "docker login lưu mã vào `~/.docker/config.json` dạng gần như chữ thường (Docker in cảnh báo `Your password will be stored unencrypted`). Không chia sẻ file này; trên máy dùng chung nên cài credential helper. Lưu image trên ECR và kéo image ra ngoài AWS đều tính phí."
+    }
+   ],
+   "meo": [
+    "Đặt lifecycle policy cho kho ECR (giữ N image mới nhất) để kho không phình to theo mỗi lần build."
+   ],
+   "khacBiet": "Lệnh cũ `aws ecr get-login` đã bị gỡ ở AWS CLI v2. GCP Artifact Registry: `gcloud auth configure-docker asia-southeast1-docker.pkg.dev`; Azure: `az acr login --name <kho>`.",
+   "lienQuan": [
+    "docker-login",
+    "docker-push",
+    "docker-tag",
+    "aws-sts-get-caller-identity"
+   ],
+   "muonLam": [
+    "đăng nhập docker vào ecr",
+    "đẩy image lên aws ecr",
+    "sửa lỗi no basic auth credentials ecr"
+   ],
+   "tuKhoa": [
+    "ecr",
+    "get-login-password",
+    "docker login",
+    "registry",
+    "push image",
+    "aws"
+   ]
+  },
+  {
+   "slug": "aws-ssm-start-session",
+   "ten": "aws ssm start-session",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Vào shell máy EC2 qua Session Manager — không cần mở cổng 22 hay giữ khoá SSH; chuyển tiếp cổng tới RDS.",
+   "moTa": "Session Manager cho bạn một phiên shell trên máy EC2 thông qua SSM Agent chạy trong máy, đi bằng API của AWS nên không cần IP công khai, không cần mở cổng SSH ra internet, và mọi phiên được ghi nhận. Máy cần có SSM Agent và IAM role cho phép SSM; máy bạn cần cài thêm Session Manager plugin. Ngoài shell, nó còn chuyển tiếp cổng, vd mở đường tới CSDL RDS nằm trong mạng riêng.",
+   "lienTuong": "Như vào toà nhà bằng lối nhân viên có bảo vệ ghi sổ, thay vì để cửa chính (cổng 22) mở cho ai cũng gõ được.",
+   "cuPhap": [
+    "aws ssm start-session --target <instance-id> [--document-name <tài-liệu>] [--parameters <json>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--target <instance-id>",
+     "giai": "ID máy cần vào, vd `i-0abc123def4567890`."
+    },
+    {
+     "co": "--document-name <tên>",
+     "giai": "Kiểu phiên: mặc định là shell; `AWS-StartPortForwardingSession` chuyển tiếp cổng của chính máy; `AWS-StartPortForwardingSessionToRemoteHost` chuyển tiếp tới máy khác (RDS…)."
+    },
+    {
+     "co": "--parameters <json>",
+     "giai": "Tham số cho tài liệu, vd `portNumber`, `localPortNumber`, `host`."
+    },
+    {
+     "co": "--reason <lý-do>",
+     "giai": "Ghi lý do mở phiên vào nhật ký."
+    },
+    {
+     "co": "--region / --profile",
+     "giai": "Vùng và tài khoản chứa máy."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở shell trên máy EC2",
+     "lenh": "aws ssm start-session --target i-0abc123def4567890",
+     "giai": "Vào bằng user `ssm-user`; gõ `exit` để thoát.",
+     "ketQua": "Starting session with SessionId: dev-an-0a1b2c3d4e5f67890\nsh-5.2$ whoami\nssm-user\nsh-5.2$ exit\n\nExiting session with sessionId: dev-an-0a1b2c3d4e5f67890."
+    },
+    {
+     "tieuDe": "Mở cổng web của máy về localhost",
+     "lenh": "aws ssm start-session --target i-0abc123def4567890 --document-name AWS-StartPortForwardingSession --parameters '{\"portNumber\":[\"80\"],\"localPortNumber\":[\"8080\"]}'",
+     "giai": "Mở `http://localhost:8080` trên trình duyệt là thấy trang của máy, dù máy không có IP công khai.",
+     "ketQua": "Starting session with SessionId: dev-an-0f9e8d7c6b5a43210\nPort 8080 opened for sessionId dev-an-0f9e8d7c6b5a43210.\nWaiting for connections..."
+    },
+    {
+     "tieuDe": "Nối tới RDS qua máy trung gian",
+     "lenh": "aws ssm start-session --target i-0abc123def4567890 --document-name AWS-StartPortForwardingSessionToRemoteHost --parameters '{\"host\":[\"shop-db.abc123xyz.ap-southeast-1.rds.amazonaws.com\"],\"portNumber\":[\"5432\"],\"localPortNumber\":[\"15432\"]}'",
+     "giai": "Tab khác: `psql -h localhost -p 15432 -U app shop`."
+    },
+    {
+     "tieuDe": "Kiểm máy nào đang nối được SSM",
+     "lenh": "aws ssm describe-instance-information --query \"InstanceInformationList[].[InstanceId,PingStatus]\" --output text",
+     "giai": "`Online` là vào được; máy không có trong danh sách là thiếu agent hoặc role.",
+     "ketQua": "i-0abc123def4567890\tOnline"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "SessionManagerPlugin is not found. Please refer to SessionManager Documentation here: http://docs.aws.amazon.com/console/systems-manager/session-manager-plugin-not-found",
+     "nguyenNhan": "Máy bạn chưa cài Session Manager plugin (cài riêng với AWS CLI).",
+     "sua": "Cài plugin theo HĐH (macOS có `brew install --cask session-manager-plugin`) rồi mở terminal mới."
+    },
+    {
+     "loi": "An error occurred (TargetNotConnected) when calling the StartSession operation: i-0abc123def4567890 is not connected.",
+     "nguyenNhan": "Máy chưa chạy SSM Agent, thiếu IAM role `AmazonSSMManagedInstanceCore`, hoặc không ra được internet/VPC endpoint của SSM.",
+     "sua": "Gắn role đúng cho máy, kiểm agent, hoặc tạo VPC endpoint cho SSM khi máy ở subnet riêng."
+    },
+    {
+     "loi": "An error occurred (AccessDeniedException) when calling the StartSession operation",
+     "nguyenNhan": "Danh tính của bạn không có quyền `ssm:StartSession` trên máy này.",
+     "sua": "Xin quyền SSM phù hợp (thường giới hạn theo tag của máy)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Phiên SSM có quyền như `ssm-user` (thường dùng được sudo) trên máy thật. Chuyển tiếp cổng tới CSDL production là đang mở đường tới dữ liệu thật — đóng phiên khi xong, đừng để chạy nền."
+    }
+   ],
+   "meo": [
+    "Bật ghi log phiên Session Manager ra S3/CloudWatch để có dấu vết ai đã gõ gì trên máy chủ."
+   ],
+   "khacBiet": "GCP tương đương: `gcloud compute ssh --tunnel-through-iap`; Azure: Azure Bastion (`az network bastion ssh`).",
+   "lienQuan": [
+    "aws-ec2-describe-instances",
+    "ssh",
+    "ssh-tunnel",
+    "gcloud-compute-ssh",
+    "psql"
+   ],
+   "muonLam": [
+    "vào máy ec2 không cần ssh",
+    "kết nối rds từ máy mình",
+    "mở cổng ec2 về localhost",
+    "truy cập ec2 không có ip công khai"
+   ],
+   "tuKhoa": [
+    "ssm",
+    "session manager",
+    "start-session",
+    "port forwarding",
+    "bastion",
+    "ec2"
+   ]
+  },
+  {
+   "slug": "aws-iam-list-users",
+   "ten": "aws iam list-users",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê user IAM của tài khoản AWS — điểm khởi đầu để rà soát ai có quyền, khoá nào đã cũ.",
+   "moTa": "Lệnh trả về danh sách user IAM cùng ngày tạo và lần cuối đăng nhập console. Kết hợp với `list-access-keys`, `list-attached-user-policies` để rà soát định kỳ: ai còn dùng, khoá truy cập nào đã quá hạn, ai có quyền quá rộng. Đây là việc phòng thủ cơ bản của mọi tài khoản AWS.",
+   "lienTuong": "Như rà sổ nhân sự giữ chìa khoá công ty: ai còn làm, ai đã nghỉ mà chưa thu chìa.",
+   "cuPhap": [
+    "aws iam list-users [--path-prefix <tiền-tố>] [--max-items <N>] [--query ...] [--output ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--query <JMESPath>",
+     "giai": "Rút trường cần, vd `Users[].[UserName,CreateDate,PasswordLastUsed]`."
+    },
+    {
+     "co": "--output table|text|json",
+     "giai": "Định dạng kết quả."
+    },
+    {
+     "co": "--path-prefix <tiền-tố>",
+     "giai": "Chỉ user có đường dẫn IAM bắt đầu bằng tiền tố, vd `/dev/`."
+    },
+    {
+     "co": "--max-items <N>",
+     "giai": "Giới hạn số user trả về."
+    },
+    {
+     "co": "--profile <tên>",
+     "giai": "Tài khoản cần rà soát."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bảng user và lần đăng nhập cuối",
+     "lenh": "aws iam list-users --query \"Users[].[UserName,CreateDate,PasswordLastUsed]\" --output table",
+     "giai": "Ô trống ở cột cuối là user chưa từng đăng nhập console (có thể chỉ dùng khoá).",
+     "ketQua": "------------------------------------------------------------------------\n|                               ListUsers                              |\n+---------+-----------------------------+------------------------------+\n|  dev-an |  2026-03-01T08:00:00+00:00  |  2026-11-29T10:22:31+00:00   |\n|  ci-bot |  2026-04-12T02:15:44+00:00  |  None                        |\n+---------+-----------------------------+------------------------------+"
+    },
+    {
+     "tieuDe": "Xem khoá truy cập của một user",
+     "lenh": "aws iam list-access-keys --user-name ci-bot --output table",
+     "giai": "Khoá `Active` tạo từ rất lâu là ứng viên cần thay."
+    },
+    {
+     "tieuDe": "Xem khoá được dùng lần cuối khi nào",
+     "lenh": "aws iam get-access-key-last-used --access-key-id AKIAIOSFODNN7EXAMPLE",
+     "giai": "Khoá lâu không dùng nên vô hiệu hoá.",
+     "ketQua": "{\n    \"UserName\": \"ci-bot\",\n    \"AccessKeyLastUsed\": {\n        \"LastUsedDate\": \"2026-11-30T01:00:00+00:00\",\n        \"ServiceName\": \"s3\",\n        \"Region\": \"ap-southeast-1\"\n    }\n}"
+    },
+    {
+     "tieuDe": "Xem chính sách gắn vào user",
+     "lenh": "aws iam list-attached-user-policies --user-name dev-an --output table",
+     "giai": "Cảnh giác với `AdministratorAccess` gắn trực tiếp cho người dùng hằng ngày."
+    },
+    {
+     "tieuDe": "Tải báo cáo toàn bộ thông tin đăng nhập",
+     "lenh": "aws iam generate-credential-report && aws iam get-credential-report --query Content --output text | base64 --decode > credential-report.csv",
+     "giai": "File CSV có MFA, tuổi mật khẩu, tuổi từng khoá của mọi user — mở bằng Excel để rà. Nếu báo `ReportInProgress` thì chờ vài giây rồi chạy lại phần `get-credential-report`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "An error occurred (AccessDenied) when calling the ListUsers operation: User: arn:aws:iam::123456789012:user/dev-an is not authorized to perform: iam:ListUsers",
+     "nguyenNhan": "Danh tính thiếu quyền đọc IAM.",
+     "sua": "Nhờ quản trị cấp `IAMReadOnlyAccess` (hoặc chạy bằng profile quản trị)."
+    },
+    {
+     "loi": "Danh sách rỗng dù tài khoản có người dùng",
+     "nguyenNhan": "Tổ chức dùng IAM Identity Center (SSO): người dùng nằm ở đó, không phải user IAM.",
+     "sua": "Xem trong IAM Identity Center; `list-users` chỉ thấy user IAM cổ điển."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Quy tắc tối thiểu: mọi user người thật bật MFA, không gắn AdministratorAccess cho tài khoản dùng hằng ngày, khoá truy cập thay định kỳ và xoá khi người nghỉ."
+   ],
+   "khacBiet": "GCP tương đương: `gcloud projects get-iam-policy <project>`; Azure: `az ad user list` và `az role assignment list`.",
+   "lienQuan": [
+    "aws-sts-get-caller-identity",
+    "aws-configure",
+    "base64",
+    "jq"
+   ],
+   "muonLam": [
+    "xem danh sách user aws",
+    "rà soát access key aws cũ",
+    "kiểm tra ai có quyền admin aws",
+    "xuất báo cáo credential aws"
+   ],
+   "tuKhoa": [
+    "iam",
+    "list-users",
+    "access key",
+    "audit",
+    "credential report",
+    "aws"
+   ]
+  },
+  {
+   "slug": "gcloud-init",
+   "ten": "gcloud init",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cài đặt ban đầu cho Google Cloud CLI: đăng nhập, chọn project, region/zone mặc định — từng bước theo câu hỏi.",
+   "moTa": "`gcloud init` là lệnh chạy đầu tiên sau khi cài Google Cloud CLI. Nó hỏi bạn tạo mới hay sửa một configuration (bộ cài đặt có tên), mở trình duyệt để đăng nhập, rồi cho chọn project và zone mặc định. Có nhiều configuration để chuyển nhanh giữa các tài khoản/dự án.",
+   "lienTuong": "Như lần đầu nhận bàn làm việc ở công ty mới: lễ tân hỏi tên, đưa thẻ, chỉ phòng ban — xong là làm việc được.",
+   "cuPhap": [
+    "gcloud init [--no-browser | --console-only] [--skip-diagnostics]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--no-browser",
+     "giai": "Không mở trình duyệt trên máy này; in lệnh để chạy trên một máy khác có trình duyệt và gcloud."
+    },
+    {
+     "co": "--console-only, --no-launch-browser",
+     "giai": "Không mở trình duyệt; in đường link để bạn tự mở ở bất kỳ đâu rồi dán mã về."
+    },
+    {
+     "co": "--skip-diagnostics",
+     "giai": "Bỏ bước kiểm tra mạng."
+    },
+    {
+     "co": "--configuration <tên>",
+     "giai": "Cờ chung của gcloud: chọn configuration để dùng cho lệnh."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài đặt lần đầu",
+     "lenh": "gcloud init",
+     "giai": "Làm theo câu hỏi: chọn `[1]` để cài lại cấu hình mặc định hoặc `[2]` để tạo cấu hình mới.",
+     "ketQua": "Welcome! This command will take you through the configuration of gcloud.\n\nPick configuration to use:\n [1] Re-initialize this configuration [default] with new settings\n [2] Create a new configuration\nPlease enter your numeric choice:"
+    },
+    {
+     "tieuDe": "Trên máy chủ không có trình duyệt",
+     "lenh": "gcloud init --console-only",
+     "giai": "Mở link được in ra trên điện thoại/laptop, đăng nhập, dán mã xác nhận về terminal."
+    },
+    {
+     "tieuDe": "Xem các configuration đã có",
+     "lenh": "gcloud config configurations list",
+     "giai": "Cột IS_ACTIVE cho biết đang dùng bộ nào.",
+     "ketQua": "NAME     IS_ACTIVE  ACCOUNT         PROJECT          COMPUTE_DEFAULT_ZONE  COMPUTE_DEFAULT_REGION\ndefault  False      an@example.com  my-project-dev\nprod     True       an@example.com  my-project-prod  asia-southeast1-b     asia-southeast1"
+    },
+    {
+     "tieuDe": "Chuyển sang configuration khác",
+     "lenh": "gcloud config configurations activate default",
+     "giai": "Từ giờ mọi lệnh gcloud dùng tài khoản và project của bộ `default`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gcloud: command not found",
+     "nguyenNhan": "Chưa cài Google Cloud CLI, hoặc chưa mở terminal mới sau khi cài nên PATH chưa cập nhật.",
+     "sua": "Cài (macOS: `brew install --cask google-cloud-sdk`), rồi mở terminal mới."
+    },
+    {
+     "loi": "WARNING: You do not appear to have access to project [my-project-dev] or it does not exist.",
+     "nguyenNhan": "Gõ sai project ID (khác tên hiển thị) hoặc tài khoản chưa được cấp quyền.",
+     "sua": "Xem ID đúng bằng `gcloud projects list`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Dùng project ID (vd `my-project-dev`), không phải tên hiển thị hay số project, trong mọi lệnh."
+   ],
+   "khacBiet": "AWS tương đương: `aws configure`; Azure: `az login` + `az account set`.",
+   "lienQuan": [
+    "gcloud-auth-login",
+    "gcloud-config-set",
+    "aws-configure",
+    "az-login"
+   ],
+   "muonLam": [
+    "cài đặt gcloud lần đầu",
+    "chọn project google cloud",
+    "tạo cấu hình gcloud mới",
+    "đổi tài khoản gcloud"
+   ],
+   "tuKhoa": [
+    "gcloud init",
+    "google cloud",
+    "gcp",
+    "configuration",
+    "setup",
+    "sdk"
+   ]
+  },
+  {
+   "slug": "gcloud-auth-login",
+   "ten": "gcloud auth login",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đăng nhập tài khoản Google cho gcloud qua trình duyệt; kèm lệnh xem/đổi tài khoản và đăng nhập cho thư viện (ADC).",
+   "moTa": "`gcloud auth login` mở trình duyệt để bạn đăng nhập Google và cấp quyền cho gcloud. Cần phân biệt: lệnh này chỉ cấp quyền cho chính các lệnh gcloud; code ứng dụng dùng thư viện Google Cloud (Node, Python…) đọc thông tin riêng gọi là Application Default Credentials, tạo bằng `gcloud auth application-default login` hoặc thêm `--update-adc`.",
+   "lienTuong": "Như trình căn cước ở cổng để nhận thẻ — thẻ cho gcloud và thẻ cho ứng dụng của bạn là hai thẻ khác nhau.",
+   "cuPhap": [
+    "gcloud auth login [tài-khoản] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--no-browser",
+     "giai": "Đăng nhập trên máy không có trình duyệt, nhờ một máy khác có gcloud + trình duyệt."
+    },
+    {
+     "co": "--no-launch-browser",
+     "giai": "Không tự mở trình duyệt, in link để bạn tự mở."
+    },
+    {
+     "co": "--update-adc",
+     "giai": "Đồng thời cập nhật Application Default Credentials cho thư viện."
+    },
+    {
+     "co": "--cred-file <file>",
+     "giai": "Đăng nhập bằng file khoá service account hoặc cấu hình workload identity."
+    },
+    {
+     "co": "--brief",
+     "giai": "Bớt thông báo in ra."
+    },
+    {
+     "co": "--force",
+     "giai": "Bắt đăng nhập lại dù tài khoản đã có thông tin."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập",
+     "lenh": "gcloud auth login",
+     "giai": "Đăng nhập trên trình duyệt rồi quay lại terminal.",
+     "ketQua": "You are now logged in as [an@example.com].\nYour current project is [my-project-dev].  You can change this setting by running:\n  $ gcloud config set project PROJECT_ID"
+    },
+    {
+     "tieuDe": "Xem các tài khoản đã đăng nhập",
+     "lenh": "gcloud auth list",
+     "giai": "Dấu `*` là tài khoản đang dùng.",
+     "ketQua": "       Credentialed Accounts\nACTIVE  ACCOUNT\n*       an@example.com\n        an.work@example.com\n\nTo set the active account, run:\n    $ gcloud config set account `ACCOUNT`"
+    },
+    {
+     "tieuDe": "Đăng nhập cho code ứng dụng chạy ở máy",
+     "lenh": "gcloud auth application-default login",
+     "giai": "Thư viện `@google-cloud/storage`, `google-cloud-python`… sẽ tự tìm thông tin này khi chạy ở máy dev."
+    },
+    {
+     "tieuDe": "Đổi tài khoản đang dùng",
+     "lenh": "gcloud config set account an.work@example.com",
+     "giai": "Tài khoản phải có trong `gcloud auth list`."
+    },
+    {
+     "tieuDe": "Thu hồi đăng nhập trên máy dùng chung",
+     "lenh": "gcloud auth revoke an@example.com",
+     "giai": "Xoá thông tin đăng nhập của tài khoản khỏi máy này."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: (gcloud.auth.login) There was a problem with web authentication.",
+     "nguyenNhan": "Trình duyệt không quay về được gcloud (máy chủ từ xa, cổng localhost bị chặn).",
+     "sua": "Dùng `gcloud auth login --no-launch-browser` và dán mã thủ công."
+    },
+    {
+     "loi": "Code ứng dụng báo `Could not load the default credentials`",
+     "nguyenNhan": "Mới chỉ `gcloud auth login`, chưa có Application Default Credentials.",
+     "sua": "Chạy `gcloud auth application-default login`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Thông tin đăng nhập lưu trong `~/.config/gcloud/` có toàn quyền như tài khoản Google của bạn trên GCP. Không chép thư mục này sang máy khác hay vào image Docker; trên máy dùng chung nhớ `gcloud auth revoke`."
+    }
+   ],
+   "meo": [
+    "Trên máy chủ/CI đừng dùng tài khoản cá nhân: dùng service account với quyền tối thiểu, hoặc Workload Identity Federation (không cần file khoá)."
+   ],
+   "khacBiet": "Windows lưu ở `%APPDATA%\\gcloud`. AWS tương đương: `aws sso login`; Azure: `az login`.",
+   "lienQuan": [
+    "gcloud-init",
+    "gcloud-config-set",
+    "aws-sts-get-caller-identity",
+    "az-login"
+   ],
+   "muonLam": [
+    "đăng nhập google cloud từ terminal",
+    "xem tài khoản gcloud đang dùng",
+    "đổi tài khoản gcloud",
+    "đăng nhập adc cho ứng dụng"
+   ],
+   "tuKhoa": [
+    "gcloud auth login",
+    "adc",
+    "application-default",
+    "google account",
+    "credentials",
+    "gcp"
+   ]
+  },
+  {
+   "slug": "gcloud-config-set",
+   "ten": "gcloud config set",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đặt giá trị mặc định cho gcloud: project, region, zone, tài khoản — khỏi phải gõ --project mỗi lệnh.",
+   "moTa": "`gcloud config set SECTION/PROPERTY VALUE` ghi một thuộc tính vào configuration đang dùng. Hay dùng nhất là `project`, `compute/region`, `compute/zone`, `run/region`. Xem toàn bộ bằng `gcloud config list`, xoá bằng `gcloud config unset`. Cờ `--project` trên từng lệnh vẫn được ưu tiên hơn giá trị mặc định.",
+   "lienTuong": "Như đặt địa chỉ giao hàng mặc định trong app mua sắm: lần sau đặt hàng không phải gõ lại, trừ khi bạn chọn địa chỉ khác cho riêng đơn đó.",
+   "cuPhap": [
+    "gcloud config set <SECTION/PROPERTY> <giá-trị> [--installation]"
+   ],
+   "tuyChon": [
+    {
+     "co": "project <id>",
+     "giai": "Project mặc định (section `core` có thể bỏ, ghi `project` là đủ)."
+    },
+    {
+     "co": "compute/region <vùng>",
+     "giai": "Region mặc định cho lệnh Compute, vd `asia-southeast1` (Singapore)."
+    },
+    {
+     "co": "compute/zone <zone>",
+     "giai": "Zone mặc định, vd `asia-southeast1-b`."
+    },
+    {
+     "co": "run/region <vùng>",
+     "giai": "Region mặc định cho Cloud Run."
+    },
+    {
+     "co": "account <email>",
+     "giai": "Tài khoản dùng cho lệnh gcloud."
+    },
+    {
+     "co": "--installation",
+     "giai": "Ghi cho mọi configuration của bản cài này thay vì chỉ configuration đang dùng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chọn project mặc định",
+     "lenh": "gcloud config set project my-project-dev",
+     "giai": "Dùng project ID, không phải tên hiển thị.",
+     "ketQua": "Updated property [core/project]."
+    },
+    {
+     "tieuDe": "Đặt region và zone gần Việt Nam",
+     "lenh": "gcloud config set compute/region asia-southeast1 && gcloud config set compute/zone asia-southeast1-b",
+     "giai": "Singapore là vùng gần nhất có đủ dịch vụ."
+    },
+    {
+     "tieuDe": "Xem cấu hình đang dùng",
+     "lenh": "gcloud config list",
+     "giai": "Dòng cuối cho biết tên configuration.",
+     "ketQua": "[compute]\nregion = asia-southeast1\nzone = asia-southeast1-b\n[core]\naccount = an@example.com\nproject = my-project-dev\n\nYour active configuration is: [default]"
+    },
+    {
+     "tieuDe": "Đọc một giá trị cho script",
+     "lenh": "gcloud config get-value project",
+     "giai": "In đúng project ID.",
+     "ketQua": "my-project-dev"
+    },
+    {
+     "tieuDe": "Bỏ giá trị mặc định",
+     "lenh": "gcloud config unset compute/zone",
+     "giai": "Lệnh Compute sau đó sẽ hỏi zone hoặc cần `--zone`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "WARNING: You do not appear to have access to project [my-project-dev] or it does not exist.",
+     "nguyenNhan": "Sai project ID hoặc tài khoản chưa có quyền.",
+     "sua": "Xem ID đúng bằng `gcloud projects list`."
+    },
+    {
+     "loi": "Lệnh chạy nhầm project dù vừa set",
+     "nguyenNhan": "Biến môi trường `CLOUDSDK_CORE_PROJECT` hoặc cờ `--project` trong script được ưu tiên hơn.",
+     "sua": "Kiểm `env | grep CLOUDSDK` và các script đang gọi."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Tạo configuration riêng cho dev và prod (`gcloud config configurations create prod`) thay vì đổi qua đổi lại `project` — giảm hẳn nguy cơ chạy nhầm."
+   ],
+   "khacBiet": "AWS tương đương: `aws configure set region ...`; Azure: `az account set` và `az config set defaults.location=...`.",
+   "lienQuan": [
+    "gcloud-init",
+    "gcloud-auth-login",
+    "gcloud-compute-instances-list",
+    "aws-configure",
+    "az-account-set"
+   ],
+   "muonLam": [
+    "đặt project mặc định gcloud",
+    "đổi region gcloud",
+    "xem cấu hình gcloud",
+    "đổi project google cloud"
+   ],
+   "tuKhoa": [
+    "gcloud config set",
+    "project",
+    "region",
+    "zone",
+    "configuration",
+    "gcp"
+   ]
+  },
+  {
+   "slug": "gcloud-compute-instances-list",
+   "ten": "gcloud compute instances list",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê máy ảo Compute Engine ở mọi zone của project: tên, zone, loại máy, IP, trạng thái.",
+   "moTa": "Lệnh in bảng các máy ảo trong project hiện tại, gom tất cả zone. `--filter` lọc theo trạng thái, nhãn, tên; `--format` đổi cách in (bảng tuỳ chọn cột, chỉ giá trị, JSON). Đây là cách nhanh để biết máy nào đang RUNNING và đang tính tiền.",
+   "lienTuong": "Như xem bảng điểm danh xe của cả công ty ở mọi bãi đỗ cùng lúc.",
+   "cuPhap": [
+    "gcloud compute instances list [--zones=...] [--filter=...] [--format=...] [--limit=N]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--filter=<biểu-thức>",
+     "giai": "Lọc, vd `status=RUNNING`, `labels.env=prod`, `name~^web`."
+    },
+    {
+     "co": "--zones=<zone,...>",
+     "giai": "Chỉ xem các zone này."
+    },
+    {
+     "co": "--format=<định-dạng>",
+     "giai": "`table(...)`, `value(...)`, `json`, `yaml`, `csv(...)`."
+    },
+    {
+     "co": "--sort-by=<trường>",
+     "giai": "Sắp xếp, thêm `~` để đảo chiều."
+    },
+    {
+     "co": "--limit=<N>",
+     "giai": "Tối đa N dòng."
+    },
+    {
+     "co": "--project=<id>",
+     "giai": "Xem project khác project mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem mọi máy",
+     "lenh": "gcloud compute instances list",
+     "giai": "EXTERNAL_IP trống là máy không có IP công khai.",
+     "ketQua": "NAME   ZONE               MACHINE_TYPE  PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP   STATUS\nweb-1  asia-southeast1-b  e2-small                   10.148.0.2   203.0.113.40  RUNNING\nworker asia-southeast1-b  e2-medium     true         10.148.0.3                TERMINATED"
+    },
+    {
+     "tieuDe": "Chỉ máy đang chạy",
+     "lenh": "gcloud compute instances list --filter=\"status=RUNNING\"",
+     "giai": "Máy TERMINATED không tính phí CPU/RAM nhưng ổ đĩa vẫn tính."
+    },
+    {
+     "tieuDe": "Lấy IP công khai của một máy",
+     "lenh": "gcloud compute instances list --filter=\"name=web-1\" --format=\"value(networkInterfaces[0].accessConfigs[0].natIP)\"",
+     "giai": "`value(...)` in giá trị trần, dùng được trong script.",
+     "ketQua": "203.0.113.40"
+    },
+    {
+     "tieuDe": "Bảng tự chọn cột",
+     "lenh": "gcloud compute instances list --format=\"table(name, zone.basename(), status, labels.env)\"",
+     "giai": "`zone.basename()` cắt đường dẫn dài thành tên zone ngắn."
+    },
+    {
+     "tieuDe": "Xuất JSON để xử lý tiếp",
+     "lenh": "gcloud compute instances list --format=json | jq -r '.[] | select(.status==\"RUNNING\") | .name'",
+     "giai": "Kết hợp jq để lọc phức tạp."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "API [compute.googleapis.com] not enabled on project [my-project-dev].",
+     "nguyenNhan": "Project chưa bật Compute Engine API; gcloud sẽ hỏi có bật không.",
+     "sua": "Trả lời `y`, hoặc `gcloud services enable compute.googleapis.com` (cần project có tài khoản thanh toán)."
+    },
+    {
+     "loi": "Listed 0 items.",
+     "nguyenNhan": "Đang ở nhầm project, hoặc bộ lọc không khớp.",
+     "sua": "Kiểm `gcloud config get-value project`; bỏ `--filter` thử lại."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`--format=\"value(...)\"` và `--filter` chạy được với hầu hết lệnh `list` của gcloud — học một lần dùng khắp nơi."
+   ],
+   "khacBiet": "AWS: `aws ec2 describe-instances` (chỉ một region mỗi lần); Azure: `az vm list -d -o table`.",
+   "lienQuan": [
+    "gcloud-compute-ssh",
+    "gcloud-config-set",
+    "aws-ec2-describe-instances",
+    "az-vm-list",
+    "jq"
+   ],
+   "muonLam": [
+    "xem máy ảo google cloud",
+    "lấy ip máy compute engine",
+    "tìm máy gcp đang chạy",
+    "liệt kê vm gcp"
+   ],
+   "tuKhoa": [
+    "gcloud compute instances list",
+    "compute engine",
+    "vm",
+    "gce",
+    "filter",
+    "format"
+   ]
+  },
+  {
+   "slug": "gcloud-compute-ssh",
+   "ten": "gcloud compute ssh",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "SSH vào máy Compute Engine: gcloud tự tạo khoá, đẩy khoá lên máy, tra IP; đi qua IAP khi máy không có IP công khai.",
+   "moTa": "`gcloud compute ssh` là lớp bọc quanh `ssh`: lần đầu nó tự tạo cặp khoá `~/.ssh/google_compute_engine`, đưa khoá công khai lên máy (hoặc qua OS Login), tra IP từ tên máy rồi gọi ssh. Với `--tunnel-through-iap`, kết nối đi qua Identity-Aware Proxy của Google nên máy không cần IP công khai hay mở cổng 22 ra internet. Mọi đối số sau `--` được chuyển thẳng cho ssh.",
+   "lienTuong": "Như nhờ lễ tân dẫn tới đúng phòng và mở cửa giúp, thay vì tự đi tìm số phòng và tự làm chìa.",
+   "cuPhap": [
+    "gcloud compute ssh [USER@]<tên-máy> [--zone=...] [tuỳ chọn] [-- <đối-số-ssh>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--zone=<zone>",
+     "giai": "Zone của máy (không ghi thì dùng `compute/zone` mặc định hoặc gcloud hỏi)."
+    },
+    {
+     "co": "--command=<lệnh>",
+     "giai": "Chạy một lệnh trên máy rồi thoát."
+    },
+    {
+     "co": "--tunnel-through-iap",
+     "giai": "Đi qua IAP — máy không cần IP công khai."
+    },
+    {
+     "co": "--internal-ip",
+     "giai": "Nối bằng IP nội bộ (khi bạn đang ở trong cùng mạng VPC/VPN)."
+    },
+    {
+     "co": "--ssh-key-file=<file>",
+     "giai": "Dùng khoá khác `~/.ssh/google_compute_engine`."
+    },
+    {
+     "co": "--ssh-flag=<cờ>",
+     "giai": "Thêm cờ cho ssh, vd `--ssh-flag=\"-L 8080:localhost:80\"`."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ in lệnh ssh sẽ chạy."
+    },
+    {
+     "co": "--troubleshoot",
+     "giai": "Chạy chẩn đoán khi không vào được."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Vào máy lần đầu",
+     "lenh": "gcloud compute ssh web-1 --zone=asia-southeast1-b",
+     "giai": "Lần đầu gcloud tạo khoá và hỏi passphrase (Enter để bỏ trống).",
+     "ketQua": "WARNING: The private SSH key file for gcloud does not exist.\nWARNING: The public SSH key file for gcloud does not exist.\nWARNING: You do not have an SSH key for gcloud.\nWARNING: SSH keygen will be executed to generate a key.\nGenerating public/private rsa key pair.\nEnter passphrase (empty for no passphrase):"
+    },
+    {
+     "tieuDe": "Chạy một lệnh rồi thoát",
+     "lenh": "gcloud compute ssh web-1 --zone=asia-southeast1-b --command=\"uptime\"",
+     "giai": "Kiểm nhanh mà không mở phiên tương tác.",
+     "ketQua": " 09:12:41 up 12 days,  3:04,  0 users,  load average: 0.08, 0.05, 0.01"
+    },
+    {
+     "tieuDe": "Vào máy không có IP công khai qua IAP",
+     "lenh": "gcloud compute ssh web-1 --zone=asia-southeast1-b --tunnel-through-iap",
+     "giai": "Tường lửa VPC phải cho phép dải IP của IAP `35.235.240.0/20` vào cổng 22."
+    },
+    {
+     "tieuDe": "Mở đường hầm tới cổng web của máy",
+     "lenh": "gcloud compute ssh web-1 --zone=asia-southeast1-b -- -N -L 8080:localhost:80",
+     "giai": "Sau `--` là cờ của ssh: mở `http://localhost:8080` là thấy trang trên máy."
+    },
+    {
+     "tieuDe": "Xem lệnh ssh thật",
+     "lenh": "gcloud compute ssh web-1 --zone=asia-southeast1-b --dry-run",
+     "giai": "Học được gcloud gọi ssh với khoá và IP nào."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ssh: connect to host 203.0.113.40 port 22: Connection timed out",
+     "nguyenNhan": "Tường lửa VPC không mở cổng 22 cho IP của bạn, hoặc máy không có IP công khai.",
+     "sua": "Dùng `--tunnel-through-iap`, hoặc thêm quy tắc tường lửa chỉ cho IP của bạn."
+    },
+    {
+     "loi": "Permission denied (publickey).",
+     "nguyenNhan": "Khoá chưa lên máy (OS Login chưa cấp quyền, metadata bị chặn), hoặc sai user.",
+     "sua": "Chạy `--troubleshoot`; với OS Login cần vai trò `roles/compute.osLogin`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng \"sửa\" lỗi kết nối bằng quy tắc tường lửa mở cổng 22 cho `0.0.0.0/0` — máy sẽ bị dò mật khẩu/khoá liên tục từ khắp internet. Ưu tiên IAP hoặc mở riêng cho IP của bạn."
+    }
+   ],
+   "meo": [
+    "`gcloud compute config-ssh` ghi sẵn các máy vào `~/.ssh/config`, sau đó dùng `ssh`/`scp`/VS Code Remote như máy bình thường."
+   ],
+   "khacBiet": "Trên Windows, gcloud có thể dùng bộ PuTTY đi kèm bản cài để kết nối. AWS tương đương: `aws ssm start-session`; Azure: `az ssh vm`.",
+   "lienQuan": [
+    "ssh",
+    "ssh-tunnel",
+    "gcloud-compute-instances-list",
+    "aws-ssm-start-session",
+    "ssh-keygen"
+   ],
+   "muonLam": [
+    "ssh vào máy google cloud",
+    "vào vm gcp không có ip công khai",
+    "chạy lệnh từ xa trên compute engine",
+    "mở đường hầm tới vm gcp"
+   ],
+   "tuKhoa": [
+    "gcloud compute ssh",
+    "ssh",
+    "iap",
+    "compute engine",
+    "tunnel",
+    "os login"
+   ]
+  },
+  {
+   "slug": "gcloud-run-deploy",
+   "ten": "gcloud run deploy",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Deploy container (hoặc mã nguồn) lên Cloud Run — có URL HTTPS ngay, tự co giãn, không cần quản lý máy chủ.",
+   "moTa": "`gcloud run deploy` tạo hoặc cập nhật một service Cloud Run từ image (`--image`) hoặc thẳng từ thư mục mã nguồn (`--source`, Google tự build). Mỗi lần deploy là một revision mới, lưu lượng chuyển sang revision mới khi nó khởi động được. Container phải lắng nghe ở cổng trong biến môi trường `PORT` (mặc định 8080).",
+   "lienTuong": "Như thuê quầy hàng tự động ở chợ: đưa sẵn hàng đóng gói (image), chợ lo điện nước, khách đông tự mở thêm quầy, vắng thì đóng bớt.",
+   "cuPhap": [
+    "gcloud run deploy <tên-service> (--image=<image> | --source=<thư-mục>) [--region=...] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--image=<image>",
+     "giai": "Image container đã có trên Artifact Registry."
+    },
+    {
+     "co": "--source=<thư-mục>",
+     "giai": "Deploy từ mã nguồn; Google tự build image (cần Dockerfile hoặc ngôn ngữ được hỗ trợ)."
+    },
+    {
+     "co": "--region=<vùng>",
+     "giai": "Vùng chạy service, vd `asia-southeast1`."
+    },
+    {
+     "co": "--allow-unauthenticated / --no-allow-unauthenticated",
+     "giai": "Cho phép ai cũng gọi được (web công khai) hoặc chỉ người có quyền IAM."
+    },
+    {
+     "co": "--set-env-vars=<K=V,...>",
+     "giai": "Đặt biến môi trường (thay toàn bộ biến cũ); `--update-env-vars` chỉ sửa biến được nêu."
+    },
+    {
+     "co": "--set-secrets=<BIẾN=secret:version>",
+     "giai": "Đưa giá trị từ Secret Manager vào biến môi trường — không ghi mật khẩu vào lệnh."
+    },
+    {
+     "co": "--port=<cổng>",
+     "giai": "Cổng container lắng nghe (mặc định 8080)."
+    },
+    {
+     "co": "--memory=<dung-lượng> / --cpu=<số>",
+     "giai": "Tài nguyên mỗi instance, vd `512Mi`, `1`."
+    },
+    {
+     "co": "--min-instances / --max-instances",
+     "giai": "Số instance tối thiểu/tối đa; min > 0 thì luôn có máy chạy và luôn tính tiền."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Deploy image công khai",
+     "lenh": "gcloud run deploy my-api --image=asia-southeast1-docker.pkg.dev/my-project-dev/apps/my-api:1.4.0 --region=asia-southeast1 --allow-unauthenticated",
+     "giai": "Dòng `Service URL` là địa chỉ HTTPS dùng ngay.",
+     "ketQua": "Deploying container to Cloud Run service [my-api] in project [my-project-dev] region [asia-southeast1]\n✓ Deploying... Done.\n  ✓ Creating Revision...\n  ✓ Routing traffic...\n  ✓ Setting IAM Policy...\nDone.\nService [my-api] revision [my-api-00003-xyz] has been deployed and is serving 100 percent of traffic.\nService URL: https://my-api-abcdefghij-as.a.run.app"
+    },
+    {
+     "tieuDe": "Deploy thẳng từ mã nguồn",
+     "lenh": "gcloud run deploy my-api --source=. --region=asia-southeast1",
+     "giai": "Lần đầu gcloud hỏi tạo kho Artifact Registry để chứa image."
+    },
+    {
+     "tieuDe": "Đặt biến môi trường và secret",
+     "lenh": "gcloud run deploy my-api --image=asia-southeast1-docker.pkg.dev/my-project-dev/apps/my-api:1.4.0 --region=asia-southeast1 --set-env-vars=NODE_ENV=production --set-secrets=DATABASE_URL=shop-db-url:latest",
+     "giai": "Service account của Cloud Run cần quyền đọc secret `shop-db-url`."
+    },
+    {
+     "tieuDe": "Giới hạn chi phí",
+     "lenh": "gcloud run deploy my-api --image=asia-southeast1-docker.pkg.dev/my-project-dev/apps/my-api:1.4.0 --region=asia-southeast1 --min-instances=0 --max-instances=3 --memory=512Mi",
+     "giai": "Không có khách thì về 0 instance; bị spam cũng không vượt 3 instance."
+    },
+    {
+     "tieuDe": "Xem các revision",
+     "lenh": "gcloud run revisions list --service=my-api --region=asia-southeast1",
+     "giai": "Quay về bản cũ bằng `gcloud run services update-traffic my-api --to-revisions=<tên>=100 --region=asia-southeast1`.",
+     "ketQua": "   REVISION          ACTIVE  SERVICE  DEPLOYED                 DEPLOYED BY\n✔  my-api-00003-xyz  yes     my-api   2026-11-30 02:12:41 UTC  an@example.com\n✔  my-api-00002-abc          my-api   2026-11-28 09:00:12 UTC  an@example.com"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: (gcloud.run.deploy) The user-provided container failed to start and listen on the port defined provided by the PORT=8080 environment variable.",
+     "nguyenNhan": "Ứng dụng lắng nghe cổng cố định khác (vd 3000), chỉ nghe `127.0.0.1`, hoặc crash lúc khởi động.",
+     "sua": "Đọc cổng từ `process.env.PORT`, nghe `0.0.0.0`; xem log bằng `gcloud logging read` để tìm lỗi khởi động."
+    },
+    {
+     "loi": "Trang trả 403 Forbidden sau khi deploy",
+     "nguyenNhan": "Service không cho gọi ẩn danh (thiếu `--allow-unauthenticated` hoặc tổ chức chặn).",
+     "sua": "Deploy lại với `--allow-unauthenticated` nếu đúng là web công khai."
+    },
+    {
+     "loi": "Image build trên Mac M1/M2 không chạy được",
+     "nguyenNhan": "Image arm64, Cloud Run cần linux/amd64.",
+     "sua": "Build bằng `docker buildx build --platform linux/amd64 ...` hoặc dùng `--source`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`--allow-unauthenticated` đưa service ra internet cho bất kỳ ai gọi — chỉ dùng cho web/API công khai có xác thực riêng. Cloud Run tính phí theo thời gian chạy và số yêu cầu; `--min-instances` > 0 tính tiền cả khi không có khách. Đặt `--max-instances` và ngân sách cảnh báo cho project."
+    }
+   ],
+   "meo": [
+    "Đặt `gcloud config set run/region asia-southeast1` để khỏi ghi `--region` mỗi lần."
+   ],
+   "khacBiet": "AWS gần tương đương: App Runner hoặc ECS Fargate; Azure: Container Apps (`az containerapp up`).",
+   "lienQuan": [
+    "gcloud-logging-read",
+    "gcloud-config-set",
+    "docker-build",
+    "docker-push",
+    "docker-buildx"
+   ],
+   "muonLam": [
+    "deploy container lên cloud run",
+    "deploy api lên google cloud",
+    "đặt biến môi trường cloud run",
+    "quay lại bản cũ cloud run"
+   ],
+   "tuKhoa": [
+    "gcloud run deploy",
+    "cloud run",
+    "serverless",
+    "container",
+    "revision",
+    "gcp"
+   ]
+  },
+  {
+   "slug": "gcloud-storage-cp",
+   "ten": "gcloud storage cp",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chép file lên/xuống Google Cloud Storage hoặc giữa các bucket — lệnh mới thay cho gsutil cp, nhanh hơn.",
+   "moTa": "`gcloud storage cp` chép giữa máy và bucket `gs://`, hoặc giữa hai bucket. Nó tự chạy song song và chia nhỏ file lớn, nên thường nhanh hơn `gsutil cp`. Đối tượng trùng tên ở đích bị ghi đè, trừ khi thêm `--no-clobber`.",
+   "lienTuong": "Như gửi hàng vào kho Google: một kiện hay cả xe hàng (`-r`), kho tự chia nhiều cửa nhận cho nhanh.",
+   "cuPhap": [
+    "gcloud storage cp <nguồn...> <đích> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r, --recursive",
+     "giai": "Chép cả thư mục."
+    },
+    {
+     "co": "-n, --no-clobber",
+     "giai": "Không ghi đè đối tượng đã có ở đích."
+    },
+    {
+     "co": "--cache-control=<giá-trị>",
+     "giai": "Đặt header Cache-Control."
+    },
+    {
+     "co": "--content-type=<kiểu>",
+     "giai": "Đặt Content-Type thay vì để gcloud đoán."
+    },
+    {
+     "co": "--storage-class=<lớp>",
+     "giai": "Lớp lưu trữ: `STANDARD`, `NEARLINE`, `COLDLINE`, `ARCHIVE`."
+    },
+    {
+     "co": "-I, --read-paths-from-stdin",
+     "giai": "Đọc danh sách file cần chép từ stdin."
+    },
+    {
+     "co": "-c, --continue-on-error",
+     "giai": "Gặp lỗi một file vẫn chép tiếp các file khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tải một file lên bucket",
+     "lenh": "gcloud storage cp ./index.html gs://my-site-assets/",
+     "giai": "Dấu `/` cuối nghĩa là giữ tên file.",
+     "ketQua": "Copying file://./index.html to gs://my-site-assets/index.html\n  Completed files 1/1 | 5.0kiB/5.0kiB"
+    },
+    {
+     "tieuDe": "Tải cả thư mục lên",
+     "lenh": "gcloud storage cp -r dist/ gs://my-site-assets/",
+     "giai": "Tạo `gs://my-site-assets/dist/...`; muốn chép NỘI DUNG thư mục thì ghi `dist/*`."
+    },
+    {
+     "tieuDe": "Tải bản sao lưu về máy",
+     "lenh": "gcloud storage cp gs://my-backups/postgres/shop-2026-11-30.dump .",
+     "giai": "Tải ra internet tính phí băng thông."
+    },
+    {
+     "tieuDe": "Sao lưu thẳng từ pg_dump",
+     "lenh": "pg_dump -Fc shop | gcloud storage cp - gs://my-backups/postgres/shop-$(date +%F).dump",
+     "giai": "`-` đọc từ stdin, không cần file tạm."
+    },
+    {
+     "tieuDe": "Không ghi đè file đã có",
+     "lenh": "gcloud storage cp -n -r uploads/ gs://my-backups/",
+     "giai": "Chạy lại nhiều lần chỉ thêm file mới, file đã có được bỏ qua."
+    },
+    {
+     "tieuDe": "Xem các đối tượng vừa tải",
+     "lenh": "gcloud storage ls -l gs://my-site-assets/",
+     "giai": "Cột đầu là kích thước byte, dòng cuối là tổng.",
+     "ketQua": "      5123  2026-11-30T02:12:41Z  gs://my-site-assets/index.html\n       153  2026-11-30T02:12:42Z  gs://my-site-assets/favicon.ico\nTOTAL: 2 objects, 5276 bytes (5.15kiB)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Báo lỗi 403 có cụm `does not have storage.objects.create access`",
+     "nguyenNhan": "Tài khoản/service account thiếu quyền ghi vào bucket.",
+     "sua": "Cấp vai trò `roles/storage.objectCreator` (hoặc `objectAdmin`) trên bucket."
+    },
+    {
+     "loi": "ERROR: (gcloud.storage.cp) ... bucket does not exist",
+     "nguyenNhan": "Sai tên bucket hoặc đang ở nhầm project.",
+     "sua": "Kiểm bằng `gcloud storage ls`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đối tượng cùng tên ở đích bị ghi đè không hỏi (bật Object Versioning cho bucket quan trọng, hoặc dùng `-n`). Lưu trữ, tải ra internet và chép giữa các vùng đều tính phí."
+    }
+   ],
+   "meo": [
+    "Đồng bộ cả thư mục (chỉ chép phần đổi) dùng `gcloud storage rsync -r dist/ gs://my-site-assets/` — thêm cờ xoá chỉ khi đã chạy `--dry-run`."
+   ],
+   "khacBiet": "Lệnh cũ tương đương `gsutil cp` (cờ ngắn gần giống). AWS: `aws s3 cp`; Azure: `az storage blob upload`.",
+   "lienQuan": [
+    "gsutil",
+    "aws-s3-cp",
+    "rclone",
+    "az-storage-blob-upload",
+    "pg-dump"
+   ],
+   "muonLam": [
+    "tải file lên google cloud storage",
+    "tải file từ gcs về",
+    "sao lưu database lên gcs",
+    "chép thư mục lên bucket gcp"
+   ],
+   "tuKhoa": [
+    "gcloud storage cp",
+    "gcs",
+    "cloud storage",
+    "upload",
+    "bucket",
+    "gs://"
+   ]
+  },
+  {
+   "slug": "gcloud-container-clusters-get-credentials",
+   "ten": "gcloud container clusters get-credentials",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Ghi thông tin kết nối cụm GKE vào ~/.kube/config để dùng kubectl với cụm đó.",
+   "moTa": "Lệnh lấy địa chỉ và chứng chỉ của cụm Google Kubernetes Engine rồi thêm một context vào kubeconfig, đồng thời chuyển kubectl sang context đó. Xác thực thực tế do plugin `gke-gcloud-auth-plugin` lo, dựa trên đăng nhập gcloud của bạn. Tên context có dạng `gke_<project>_<vùng>_<cụm>`.",
+   "lienTuong": "Như lưu số tổng đài của chi nhánh mới vào danh bạ rồi bấm gọi luôn — từ giờ \"gọi\" (kubectl) là tới chi nhánh đó.",
+   "cuPhap": [
+    "gcloud container clusters get-credentials <tên-cụm> (--location=... | --region=... | --zone=...) [--project=...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--location=<vùng|zone>",
+     "giai": "Vị trí của cụm (thay được cho `--region`/`--zone`)."
+    },
+    {
+     "co": "--region=<vùng>",
+     "giai": "Cụm theo vùng (regional)."
+    },
+    {
+     "co": "--zone=<zone>",
+     "giai": "Cụm theo zone (zonal)."
+    },
+    {
+     "co": "--project=<id>",
+     "giai": "Project chứa cụm."
+    },
+    {
+     "co": "--internal-ip",
+     "giai": "Dùng địa chỉ nội bộ của control plane (khi đứng trong VPC)."
+    },
+    {
+     "co": "--dns-endpoint",
+     "giai": "Dùng địa chỉ DNS của control plane thay cho IP."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Nối kubectl vào cụm GKE",
+     "lenh": "gcloud container clusters get-credentials shop-cluster --region=asia-southeast1 --project=my-project-dev",
+     "giai": "Sau đó `kubectl get nodes` để kiểm.",
+     "ketQua": "Fetching cluster endpoint and auth data.\nkubeconfig entry generated for shop-cluster."
+    },
+    {
+     "tieuDe": "Liệt kê cụm để biết tên và vị trí",
+     "lenh": "gcloud container clusters list",
+     "giai": "Cột LOCATION là giá trị cho `--location`.",
+     "ketQua": "NAME          LOCATION         MASTER_VERSION  MASTER_IP     MACHINE_TYPE  NODE_VERSION  NUM_NODES  STATUS\nshop-cluster  asia-southeast1  1.33.5-gke.100  203.0.113.70  e2-medium     1.33.5-gke.100  3          RUNNING"
+    },
+    {
+     "tieuDe": "Cài plugin xác thực cho kubectl",
+     "lenh": "gcloud components install gke-gcloud-auth-plugin",
+     "giai": "Bắt buộc với kubectl hiện đại; cài qua apt/brew nếu gcloud được cài bằng trình quản lý gói."
+    },
+    {
+     "tieuDe": "Kiểm context hiện tại",
+     "lenh": "kubectl config current-context",
+     "giai": "Chắc chắn đang ở cụm dev trước khi apply.",
+     "ketQua": "gke_my-project-dev_asia-southeast1_shop-cluster"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "CRITICAL: ACTION REQUIRED: gke-gcloud-auth-plugin, which is needed for continued use of kubectl, was not found or is not executable.",
+     "nguyenNhan": "Chưa cài plugin xác thực GKE.",
+     "sua": "`gcloud components install gke-gcloud-auth-plugin` rồi mở terminal mới."
+    },
+    {
+     "loi": "ERROR: (gcloud.container.clusters.get-credentials) ResponseError: code=404, message=Not found: projects/my-project-dev/locations/asia-southeast1-a/clusters/shop-cluster.",
+     "nguyenNhan": "Sai vị trí: cụm regional mà ghi zone, hoặc sai project.",
+     "sua": "Xem LOCATION đúng bằng `gcloud container clusters list`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đổi tên context dài cho dễ nhớ: `kubectl config rename-context gke_my-project-dev_asia-southeast1_shop-cluster shop-dev`."
+   ],
+   "khacBiet": "AWS EKS: `aws eks update-kubeconfig --name <cụm>` hoặc `eksctl utils write-kubeconfig`; Azure AKS: `az aks get-credentials`.",
+   "lienQuan": [
+    "kubectl-config",
+    "kubectl-get",
+    "az-aks-get-credentials",
+    "eksctl",
+    "kubectx"
+   ],
+   "muonLam": [
+    "kết nối kubectl với gke",
+    "lấy kubeconfig cụm google kubernetes",
+    "sửa lỗi gke-gcloud-auth-plugin"
+   ],
+   "tuKhoa": [
+    "gke",
+    "get-credentials",
+    "kubeconfig",
+    "kubectl",
+    "gke-gcloud-auth-plugin",
+    "kubernetes"
+   ]
+  },
+  {
+   "slug": "gcloud-logging-read",
+   "ten": "gcloud logging read",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc log Cloud Logging (Cloud Run, GCE, GKE…) bằng bộ lọc, giới hạn theo thời gian, in gọn ra terminal.",
+   "moTa": "`gcloud logging read` truy vấn Cloud Logging bằng ngôn ngữ lọc giống ô tìm kiếm trên console, ví dụ theo loại tài nguyên, tên service, mức `severity`. Mặc định chỉ lấy log trong 1 ngày gần nhất (`--freshness=1d`), mới nhất trước. Kết hợp `--format` để chỉ in thời gian và nội dung.",
+   "lienTuong": "Như hỏi phòng lưu trữ camera: \"cho tôi xem các đoạn có báo động ở cửa sau trong 1 giờ qua\" thay vì tua cả ngày.",
+   "cuPhap": [
+    "gcloud logging read '<bộ-lọc>' [--freshness=...] [--limit=...] [--format=...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--limit=<N>",
+     "giai": "Tối đa N dòng log (mặc định không giới hạn — nên luôn đặt)."
+    },
+    {
+     "co": "--freshness=<thời-gian>",
+     "giai": "Chỉ log mới hơn khoảng này, vd `1h`, `30m`, `2d`. Mặc định `1d`."
+    },
+    {
+     "co": "--order=desc|asc",
+     "giai": "Mới nhất trước (mặc định) hoặc cũ nhất trước."
+    },
+    {
+     "co": "--format=<định-dạng>",
+     "giai": "Vd `value(timestamp,textPayload)` hoặc `json`."
+    },
+    {
+     "co": "--project=<id>",
+     "giai": "Đọc log của project khác."
+    },
+    {
+     "co": "--bucket / --location / --view",
+     "giai": "Đọc từ một log bucket/view cụ thể thay vì mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Lỗi của một service Cloud Run trong 1 giờ",
+     "lenh": "gcloud logging read 'resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"my-api\" AND severity>=ERROR' --freshness=1h --limit=20 --format=\"value(timestamp,textPayload)\"",
+     "giai": "Bộ lọc đặt trong nháy đơn, giá trị trong nháy kép.",
+     "ketQua": "2026-11-30T02:12:41.123456Z\tError: connect ECONNREFUSED 10.20.0.5:5432\n2026-11-30T02:10:03.987654Z\tUnhandledPromiseRejection: timeout exceeded when trying to connect"
+    },
+    {
+     "tieuDe": "Log của một máy Compute Engine",
+     "lenh": "gcloud logging read 'resource.type=\"gce_instance\" AND resource.labels.instance_id=\"1234567890123456789\"' --freshness=30m --limit=50",
+     "giai": "Máy cần cài Ops Agent mới gửi log ứng dụng lên."
+    },
+    {
+     "tieuDe": "Tìm theo nội dung",
+     "lenh": "gcloud logging read 'textPayload:\"payment failed\"' --freshness=2d --limit=10 --format=json",
+     "giai": "`:` nghĩa là \"có chứa\"."
+    },
+    {
+     "tieuDe": "Log có cấu trúc JSON",
+     "lenh": "gcloud logging read 'jsonPayload.userId=\"42\"' --freshness=1d --limit=5 --format=\"value(timestamp,jsonPayload.message)\"",
+     "giai": "Ứng dụng in log dạng JSON thì lọc được theo từng trường.",
+     "ketQua": "2026-11-30T02:12:41.123456Z\tcheckout completed\n2026-11-30T01:58:07.654321Z\tcart updated"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Không in gì dù chắc chắn có lỗi",
+     "nguyenNhan": "Lỗi xảy ra trước khoảng `--freshness` (mặc định 1 ngày), sai project, hoặc ứng dụng in lỗi ra stdout nên severity không phải ERROR.",
+     "sua": "Tăng `--freshness`, kiểm project; bỏ điều kiện `severity` để thử; in log JSON có trường `severity`."
+    },
+    {
+     "loi": "ERROR: (gcloud.logging.read) PERMISSION_DENIED: The caller does not have permission",
+     "nguyenNhan": "Thiếu quyền xem log.",
+     "sua": "Xin vai trò `roles/logging.viewer` trên project."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Viết bộ lọc thử trên Logs Explorer của console cho đúng, rồi chép nguyên văn sang `gcloud logging read`."
+   ],
+   "khacBiet": "AWS: `aws logs tail`; Azure App Service: `az webapp log tail`. Trên Windows cmd, bộ lọc phải bọc bằng nháy kép và nháy kép bên trong phải thoát (`\\\"`).",
+   "lienQuan": [
+    "gcloud-run-deploy",
+    "aws-logs-tail",
+    "az-webapp-log-tail",
+    "jq",
+    "journalctl"
+   ],
+   "muonLam": [
+    "xem log cloud run",
+    "đọc log google cloud từ terminal",
+    "tìm lỗi trong log gcp",
+    "lọc log theo severity"
+   ],
+   "tuKhoa": [
+    "gcloud logging read",
+    "cloud logging",
+    "stackdriver",
+    "logs",
+    "severity",
+    "filter"
+   ]
+  },
+  {
+   "slug": "az-login",
+   "ten": "az login",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đăng nhập Azure CLI qua trình duyệt hoặc mã thiết bị; cũng đăng nhập được bằng service principal, managed identity.",
+   "moTa": "`az login` mở trình duyệt để bạn đăng nhập tài khoản Microsoft/Entra ID, rồi liệt kê các subscription bạn có quyền và chọn một làm mặc định. Trên máy không có trình duyệt dùng `--use-device-code`. Trong CI/CD dùng service principal hoặc managed identity thay vì tài khoản người thật.",
+   "lienTuong": "Như quẹt thẻ nhân viên ở cổng tập đoàn: vào xong mới chọn đi toà nhà nào (subscription).",
+   "cuPhap": [
+    "az login [--use-device-code] [--tenant <tenant>]",
+    "az login --service-principal -u <app-id> -p <secret> --tenant <tenant>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--use-device-code",
+     "giai": "Đăng nhập bằng mã: mở trang microsoft.com/devicelogin ở máy khác và nhập mã."
+    },
+    {
+     "co": "--tenant <id|tên>",
+     "giai": "Đăng nhập vào tenant (tổ chức) cụ thể."
+    },
+    {
+     "co": "--service-principal",
+     "giai": "Đăng nhập bằng service principal (tài khoản ứng dụng) — dùng cho CI."
+    },
+    {
+     "co": "-u, --username / -p, --password",
+     "giai": "Với service principal: app ID và secret (hoặc dùng chứng chỉ)."
+    },
+    {
+     "co": "--identity",
+     "giai": "Đăng nhập bằng managed identity của máy/dịch vụ Azure đang chạy lệnh."
+    },
+    {
+     "co": "--allow-no-subscriptions",
+     "giai": "Cho đăng nhập cả khi tài khoản chưa có subscription nào (vd chỉ quản lý Entra ID)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập bằng trình duyệt",
+     "lenh": "az login",
+     "giai": "Sau khi đăng nhập, CLI cho chọn subscription mặc định bằng số thứ tự (Enter để giữ dòng có dấu *)."
+    },
+    {
+     "tieuDe": "Đăng nhập trên máy chủ không có trình duyệt",
+     "lenh": "az login --use-device-code",
+     "giai": "Mở link trên điện thoại/laptop và nhập mã được in ra.",
+     "ketQua": "To sign in, use a web browser to open the page https://microsoft.com/devicelogin and enter the code ABCD1234 to authenticate."
+    },
+    {
+     "tieuDe": "Xem đang đăng nhập ai, subscription nào",
+     "lenh": "az account show --query \"{name:name, id:id, user:user.name}\" --output table",
+     "giai": "Luôn kiểm trước khi tạo hay xoá tài nguyên.",
+     "ketQua": "Name                Id                                    User\n------------------  ------------------------------------  --------------\nAzure for Students  00000000-0000-0000-0000-000000000000  an@example.com"
+    },
+    {
+     "tieuDe": "Đăng nhập trong CI bằng service principal",
+     "lenh": "az login --service-principal -u \"$AZURE_CLIENT_ID\" -p \"$AZURE_CLIENT_SECRET\" --tenant \"$AZURE_TENANT_ID\"",
+     "giai": "Giá trị lấy từ secret của CI, không ghi thẳng vào file."
+    },
+    {
+     "tieuDe": "Đăng xuất",
+     "lenh": "az logout",
+     "giai": "Xoá thông tin đăng nhập của tài khoản hiện tại trên máy."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "AADSTS50076: Due to a configuration change made by your administrator, or because you moved to a new location, you must use multi-factor authentication to access ...",
+     "nguyenNhan": "Tenant bắt buộc MFA mà phiên đăng nhập chưa qua MFA.",
+     "sua": "Đăng nhập lại có chỉ định tenant: `az login --tenant <id>` và hoàn tất MFA trên trình duyệt."
+    },
+    {
+     "loi": "No subscriptions found for an@example.com.",
+     "nguyenNhan": "Tài khoản chưa được gán vào subscription nào (hoặc gói sinh viên chưa kích hoạt).",
+     "sua": "Nhờ quản trị cấp quyền, hoặc dùng `--allow-no-subscriptions` nếu chỉ cần quản lý Entra ID."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Thông tin đăng nhập lưu trong `~/.azure/` cho toàn quyền như tài khoản của bạn trên mọi subscription được cấp. Không chép thư mục này vào image hay repo; ghi secret của service principal trên dòng lệnh làm nó lộ trong lịch sử shell."
+    }
+   ],
+   "meo": [
+    "Trong GitHub Actions, ưu tiên đăng nhập bằng OpenID Connect (action `azure/login` với federated credential) — không phải lưu secret nào."
+   ],
+   "khacBiet": "Windows có thể đăng nhập qua trình quản lý tài khoản của hệ điều hành (WAM). AWS tương đương: `aws configure`/`aws sso login`; GCP: `gcloud auth login`.",
+   "lienQuan": [
+    "az-account-set",
+    "az-group-create",
+    "aws-configure",
+    "gcloud-auth-login"
+   ],
+   "muonLam": [
+    "đăng nhập azure từ terminal",
+    "đăng nhập azure bằng mã thiết bị",
+    "xem tài khoản azure đang dùng",
+    "đăng nhập azure trong ci"
+   ],
+   "tuKhoa": [
+    "az login",
+    "azure cli",
+    "entra id",
+    "device code",
+    "service principal",
+    "managed identity"
+   ]
+  },
+  {
+   "slug": "az-account-set",
+   "ten": "az account set",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chọn subscription Azure mặc định cho các lệnh az tiếp theo — tránh tạo tài nguyên nhầm chỗ.",
+   "moTa": "Một tài khoản Azure có thể thuộc nhiều subscription (đơn vị tính tiền). `az account set --subscription` chọn subscription mà mọi lệnh `az` sau đó sẽ dùng. Xem danh sách bằng `az account list`, kiểm đang ở đâu bằng `az account show`.",
+   "lienTuong": "Như chọn thẻ ngân hàng sẽ quẹt trước khi đi mua sắm: mua gì cũng trừ vào thẻ đó.",
+   "cuPhap": [
+    "az account set --subscription <tên-hoặc-ID>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-s, --subscription <tên|ID>",
+     "giai": "Subscription cần chọn (tên hoặc ID dạng GUID)."
+    },
+    {
+     "co": "-n, --name <tên|ID>",
+     "giai": "Tên khác của cùng tham số."
+    },
+    {
+     "co": "az account list",
+     "giai": "Lệnh đi kèm: liệt kê subscription bạn có quyền."
+    },
+    {
+     "co": "az account show",
+     "giai": "Lệnh đi kèm: xem subscription đang chọn."
+    },
+    {
+     "co": "-o, --output table|json|tsv",
+     "giai": "Cờ chung của az: định dạng kết quả."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê subscription",
+     "lenh": "az account list --output table",
+     "giai": "Cột IsDefault cho biết cái đang dùng.",
+     "ketQua": "Name                CloudName    SubscriptionId                        TenantId                              State    IsDefault\n------------------  -----------  ------------------------------------  ------------------------------------  -------  -----------\nAzure for Students  AzureCloud   00000000-0000-0000-0000-000000000000  11111111-1111-1111-1111-111111111111  Enabled  True\nShop Production     AzureCloud   22222222-2222-2222-2222-222222222222  11111111-1111-1111-1111-111111111111  Enabled  False"
+    },
+    {
+     "tieuDe": "Chọn subscription theo tên",
+     "lenh": "az account set --subscription \"Azure for Students\"",
+     "giai": "Không in gì là thành công."
+    },
+    {
+     "tieuDe": "Chọn theo ID (an toàn hơn trong script)",
+     "lenh": "az account set --subscription 00000000-0000-0000-0000-000000000000",
+     "giai": "ID không đổi khi ai đó đổi tên subscription."
+    },
+    {
+     "tieuDe": "Kiểm lại đang ở đâu",
+     "lenh": "az account show --query name --output tsv",
+     "giai": "Đặt ở đầu script deploy.",
+     "ketQua": "Azure for Students"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The subscription of 'Azure for Student' doesn't exist in cloud 'AzureCloud'.",
+     "nguyenNhan": "Sai tên (thiếu/thừa chữ), hoặc subscription thuộc tenant khác chưa đăng nhập.",
+     "sua": "Chép đúng tên/ID từ `az account list`; với tenant khác chạy `az login --tenant <id>`."
+    },
+    {
+     "loi": "Tài nguyên được tạo ở subscription không mong muốn",
+     "nguyenNhan": "Quên `az account set` sau khi đăng nhập, CLI dùng subscription mặc định.",
+     "sua": "Luôn `az account show` trước khi tạo; trong script thêm `--subscription` vào từng lệnh quan trọng."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Lệnh nào của az cũng nhận `--subscription` riêng — dùng cho lệnh nguy hiểm để không phụ thuộc trạng thái mặc định."
+   ],
+   "khacBiet": "GCP tương đương: `gcloud config set project`; AWS: đổi `--profile`/`AWS_PROFILE`.",
+   "lienQuan": [
+    "az-login",
+    "az-group-create",
+    "gcloud-config-set",
+    "aws-sts-get-caller-identity"
+   ],
+   "muonLam": [
+    "đổi subscription azure",
+    "xem danh sách subscription azure",
+    "kiểm tra đang dùng subscription nào"
+   ],
+   "tuKhoa": [
+    "az account set",
+    "subscription",
+    "azure",
+    "az account list",
+    "tenant"
+   ]
+  },
+  {
+   "slug": "az-group-create",
+   "ten": "az group create",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo resource group — \"thư mục\" chứa mọi tài nguyên Azure của một dự án; xoá group là xoá cả bên trong.",
+   "moTa": "Mọi tài nguyên Azure (máy ảo, CSDL, storage…) đều phải nằm trong một resource group. Gom tài nguyên của một dự án/môi trường vào cùng group giúp xem chi phí theo nhóm và dọn dẹp một lần. Group chỉ là vùng chứa nên tạo không tốn tiền; tiền nằm ở tài nguyên bên trong.",
+   "lienTuong": "Như một thùng carton dán nhãn dự án: mọi đồ của dự án bỏ vào đó, dọn xong thì bê cả thùng đi.",
+   "cuPhap": [
+    "az group create --name <tên> --location <vùng> [--tags k=v ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --name <tên>",
+     "giai": "Tên resource group, vd `rg-shop-dev`."
+    },
+    {
+     "co": "-l, --location <vùng>",
+     "giai": "Vùng lưu metadata của group, vd `southeastasia` (Singapore)."
+    },
+    {
+     "co": "--tags <k=v ...>",
+     "giai": "Gắn nhãn, vd `env=dev owner=an` — để lọc và tính chi phí."
+    },
+    {
+     "co": "--subscription <tên|ID>",
+     "giai": "Tạo trong subscription này thay vì mặc định."
+    },
+    {
+     "co": "-o, --output table|json|none",
+     "giai": "Định dạng kết quả."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo group cho môi trường dev",
+     "lenh": "az group create --name rg-shop-dev --location southeastasia --tags env=dev owner=an --query \"{name:name, location:location, state:properties.provisioningState}\" --output table",
+     "giai": "Bỏ phần `--query ... --output table` thì lệnh in đầy đủ JSON mô tả group (id, tags…).",
+     "ketQua": "Name         Location       State\n-----------  -------------  ---------\nrg-shop-dev  southeastasia  Succeeded"
+    },
+    {
+     "tieuDe": "Xem tên các vùng",
+     "lenh": "az account list-locations --query \"[].name\" --output tsv",
+     "giai": "Tên dùng trong `--location` viết liền, chữ thường."
+    },
+    {
+     "tieuDe": "Liệt kê group",
+     "lenh": "az group list --output table",
+     "giai": "Thấy group nào đang tồn tại để dọn cái không dùng.",
+     "ketQua": "Name         Location       Status\n-----------  -------------  ---------\nrg-shop-dev  southeastasia  Succeeded"
+    },
+    {
+     "tieuDe": "Xem tài nguyên bên trong group",
+     "lenh": "az resource list --resource-group rg-shop-dev --output table",
+     "giai": "Kiểm trước khi xoá group."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "(LocationNotAvailableForResourceGroup) The provided location 'vietnam' is not available for resource group.",
+     "nguyenNhan": "Tên vùng sai hoặc không tồn tại.",
+     "sua": "Lấy tên đúng từ `az account list-locations`."
+    },
+    {
+     "loi": "Không thấy group vừa tạo trên portal",
+     "nguyenNhan": "Tạo nhầm subscription.",
+     "sua": "Kiểm `az account show`; chọn đúng bằng `az account set`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Tạo group không tốn tiền, nhưng xoá group (`az group delete`) xoá VĨNH VIỄN mọi tài nguyên bên trong, kể cả CSDL và ổ đĩa. Trước khi xoá luôn chạy `az resource list --resource-group <tên>` và kiểm đúng subscription."
+    }
+   ],
+   "meo": [
+    "Đặt một group riêng cho mỗi lần học/thử nghiệm; học xong xoá cả group là chắc chắn không còn gì âm thầm tính tiền."
+   ],
+   "khacBiet": "AWS không có khái niệm tương đương bắt buộc (gần nhất là tag + Resource Groups); GCP dùng project làm ranh giới.",
+   "lienQuan": [
+    "az-login",
+    "az-account-set",
+    "az-vm-list",
+    "terraform-apply"
+   ],
+   "muonLam": [
+    "tạo resource group azure",
+    "xem danh sách resource group",
+    "gom tài nguyên azure theo dự án"
+   ],
+   "tuKhoa": [
+    "az group create",
+    "resource group",
+    "azure",
+    "location",
+    "tags"
+   ]
+  },
+  {
+   "slug": "az-vm-list",
+   "ten": "az vm list",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê máy ảo Azure; thêm -d để thấy trạng thái chạy và IP công khai.",
+   "moTa": "`az vm list` trả về danh sách máy ảo trong subscription hoặc một resource group. Mặc định không có trạng thái nguồn và IP; thêm `-d/--show-details` để lấy thêm (chậm hơn vì phải gọi thêm API). Kết hợp `--output table` hoặc `--query` để đọc nhanh.",
+   "lienTuong": "Như xem danh sách xe của công ty; muốn biết xe nào đang nổ máy thì bấm \"chi tiết\".",
+   "cuPhap": [
+    "az vm list [--resource-group <group>] [--show-details] [--query ...] [--output ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-g, --resource-group <tên>",
+     "giai": "Chỉ máy trong group này."
+    },
+    {
+     "co": "-d, --show-details",
+     "giai": "Thêm trạng thái nguồn (PowerState), IP công khai/riêng, FQDN."
+    },
+    {
+     "co": "--query <JMESPath>",
+     "giai": "Rút trường cần."
+    },
+    {
+     "co": "-o, --output table|json|tsv",
+     "giai": "Định dạng kết quả."
+    },
+    {
+     "co": "--subscription <tên|ID>",
+     "giai": "Xem subscription khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bảng máy kèm trạng thái và IP",
+     "lenh": "az vm list -d --output table",
+     "giai": "`VM deallocated` là đã giải phóng (không tính tiền CPU/RAM).",
+     "ketQua": "Name    ResourceGroup    PowerState      PublicIps     Fqdns    Location       Zones\n------  ---------------  --------------  ------------  -------  -------------  -------\nvm-web  RG-SHOP-DEV      VM running      203.0.113.50           southeastasia\nvm-job  RG-SHOP-DEV      VM deallocated                         southeastasia"
+    },
+    {
+     "tieuDe": "Lấy IP công khai của một máy",
+     "lenh": "az vm list -d -g rg-shop-dev --query \"[?name=='vm-web'].publicIps\" --output tsv",
+     "giai": "Dùng tiếp với ssh.",
+     "ketQua": "203.0.113.50"
+    },
+    {
+     "tieuDe": "Chỉ máy đang chạy",
+     "lenh": "az vm list -d --query \"[?powerState=='VM running'].{name:name, rg:resourceGroup, ip:publicIps}\" --output table",
+     "giai": "Săn máy quên tắt."
+    },
+    {
+     "tieuDe": "Tắt hẳn máy để ngừng tính tiền",
+     "lenh": "az vm deallocate --resource-group rg-shop-dev --name vm-web",
+     "giai": "Khác `az vm stop`: stop chỉ tắt hệ điều hành, phần CPU/RAM vẫn bị tính tiền."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cột PowerState và PublicIps trống",
+     "nguyenNhan": "Thiếu `-d/--show-details`.",
+     "sua": "Thêm `-d`."
+    },
+    {
+     "loi": "Danh sách rỗng `[]`",
+     "nguyenNhan": "Đang ở nhầm subscription.",
+     "sua": "`az account show`, rồi `az account set --subscription ...`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Máy đã `stop` mà chưa `deallocate` vẫn bị tính tiền — trạng thái đúng để ngừng tính tiền là `VM deallocated` (ổ đĩa vẫn tính)."
+   ],
+   "khacBiet": "AWS: `aws ec2 describe-instances`; GCP: `gcloud compute instances list`.",
+   "lienQuan": [
+    "az-group-create",
+    "az-account-set",
+    "aws-ec2-describe-instances",
+    "gcloud-compute-instances-list",
+    "ssh"
+   ],
+   "muonLam": [
+    "xem máy ảo azure",
+    "lấy ip máy ảo azure",
+    "tìm máy azure đang chạy",
+    "tắt máy azure không tốn tiền"
+   ],
+   "tuKhoa": [
+    "az vm list",
+    "virtual machine",
+    "azure",
+    "show-details",
+    "deallocate",
+    "powerState"
+   ]
+  },
+  {
+   "slug": "az-aks-get-credentials",
+   "ten": "az aks get-credentials",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Gộp thông tin kết nối cụm AKS vào ~/.kube/config để dùng kubectl với cụm Azure Kubernetes.",
+   "moTa": "Lệnh tải kubeconfig của cụm Azure Kubernetes Service và gộp vào `~/.kube/config`, đặt context mới làm context hiện tại. Cụm bật xác thực Entra ID cần thêm công cụ `kubelogin`. Cờ `--admin` lấy thông tin quản trị cấp cụm — chỉ dùng khi thật cần.",
+   "lienTuong": "Như được phát chìa khoá phòng điều khiển của chi nhánh và móc vào chùm chìa có sẵn.",
+   "cuPhap": [
+    "az aks get-credentials --resource-group <group> --name <cụm> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-g, --resource-group <tên>",
+     "giai": "Resource group chứa cụm."
+    },
+    {
+     "co": "-n, --name <cụm>",
+     "giai": "Tên cụm AKS."
+    },
+    {
+     "co": "--admin",
+     "giai": "Lấy thông tin quản trị cụm (bỏ qua phân quyền người dùng thường)."
+    },
+    {
+     "co": "--overwrite-existing",
+     "giai": "Ghi đè context cùng tên đã có trong kubeconfig."
+    },
+    {
+     "co": "-f, --file <file>",
+     "giai": "Ghi vào file kubeconfig khác thay vì `~/.kube/config`."
+    },
+    {
+     "co": "--context <tên>",
+     "giai": "Đặt tên context theo ý bạn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Nối kubectl vào cụm AKS",
+     "lenh": "az aks get-credentials --resource-group rg-shop-dev --name aks-shop-dev",
+     "giai": "Sau đó `kubectl get nodes` để kiểm.",
+     "ketQua": "Merged \"aks-shop-dev\" as current context in /home/an/.kube/config"
+    },
+    {
+     "tieuDe": "Ghi ra file riêng",
+     "lenh": "az aks get-credentials -g rg-shop-dev -n aks-shop-dev -f ./kubeconfig-shop-dev",
+     "giai": "Dùng bằng `KUBECONFIG=./kubeconfig-shop-dev kubectl get pods` — không đụng file cấu hình chính."
+    },
+    {
+     "tieuDe": "Cài kubectl và kubelogin",
+     "lenh": "az aks install-cli",
+     "giai": "Cài cả hai công cụ; trên Linux/macOS có thể cần `sudo`."
+    },
+    {
+     "tieuDe": "Kiểm đã nối đúng cụm",
+     "lenh": "kubectl get nodes",
+     "giai": "Thấy các node của cụm là thành công.",
+     "ketQua": "NAME                                STATUS   ROLES    AGE   VERSION\naks-nodepool1-12345678-vmss000000   Ready    <none>   12d   v1.33.2\naks-nodepool1-12345678-vmss000001   Ready    <none>   12d   v1.33.2"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "kubelogin is not installed which is required to connect to AAD enabled cluster.",
+     "nguyenNhan": "Cụm dùng xác thực Entra ID nhưng máy chưa có kubelogin.",
+     "sua": "Chạy `az aks install-cli` hoặc cài kubelogin bằng trình quản lý gói."
+    },
+    {
+     "loi": "kubectl báo `error: You must be logged in to the server (Unauthorized)`",
+     "nguyenNhan": "Token hết hạn hoặc tài khoản chưa được gán vai trò trên cụm.",
+     "sua": "Chạy lại `az login`; nhờ quản trị gán vai trò Azure Kubernetes Service RBAC phù hợp."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`--admin` cấp quyền cao nhất trên cụm cho kubeconfig — lộ file là lộ cả cụm. `--overwrite-existing` thay context cùng tên, có thể làm bạn nhảy sang cụm khác mà không để ý; luôn kiểm `kubectl config current-context` trước khi apply."
+    }
+   ],
+   "meo": [
+    "Dùng `kubectx` để xem và chuyển nhanh giữa các cụm sau khi đã lấy credentials."
+   ],
+   "khacBiet": "GKE: `gcloud container clusters get-credentials`; EKS: `aws eks update-kubeconfig` hoặc `eksctl utils write-kubeconfig`.",
+   "lienQuan": [
+    "kubectl-config",
+    "kubectl-get",
+    "gcloud-container-clusters-get-credentials",
+    "kubectx",
+    "eksctl"
+   ],
+   "muonLam": [
+    "kết nối kubectl với aks",
+    "lấy kubeconfig azure kubernetes",
+    "sửa lỗi kubelogin aks"
+   ],
+   "tuKhoa": [
+    "az aks get-credentials",
+    "aks",
+    "kubeconfig",
+    "kubectl",
+    "kubelogin",
+    "azure kubernetes"
+   ]
+  },
+  {
+   "slug": "az-storage-blob-upload",
+   "ten": "az storage blob upload",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tải file lên Azure Blob Storage; upload-batch cho cả thư mục. Nên dùng --auth-mode login thay vì khoá tài khoản.",
+   "moTa": "`az storage blob upload` đưa một file lên một container trong storage account. Bạn cần chỉ ra account, container, tên blob và cách xác thực: `--auth-mode login` dùng quyền Entra ID của bạn (khuyên dùng), không thì CLI tìm khoá tài khoản. Muốn tải cả thư mục dùng `az storage blob upload-batch`.",
+   "lienTuong": "Như gửi đồ vào tủ khoá ở siêu thị: chọn dãy tủ (account), ô tủ (container), dán nhãn tên món (blob).",
+   "cuPhap": [
+    "az storage blob upload --account-name <account> --container-name <container> --name <blob> --file <file> [--auth-mode login]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--account-name <tên>",
+     "giai": "Tên storage account."
+    },
+    {
+     "co": "-c, --container-name <tên>",
+     "giai": "Container đích."
+    },
+    {
+     "co": "-n, --name <tên-blob>",
+     "giai": "Tên (đường dẫn) blob ở đích."
+    },
+    {
+     "co": "-f, --file <file>",
+     "giai": "File trên máy cần tải lên."
+    },
+    {
+     "co": "--auth-mode login|key",
+     "giai": "`login` dùng quyền Entra ID của bạn (cần vai trò Storage Blob Data Contributor); `key` dùng khoá tài khoản."
+    },
+    {
+     "co": "--overwrite",
+     "giai": "Cho phép ghi đè blob đã có (không có cờ này thì báo lỗi BlobAlreadyExists)."
+    },
+    {
+     "co": "--content-type <kiểu>",
+     "giai": "Đặt Content-Type cho blob."
+    },
+    {
+     "co": "--tier Hot|Cool|Cold|Archive",
+     "giai": "Lớp lưu trữ của blob."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tải một file lên",
+     "lenh": "az storage blob upload --account-name stshopdev --container-name assets --name index.html --file ./index.html --auth-mode login",
+     "giai": "Có thanh tiến độ khi đang tải.",
+     "ketQua": "Finished[#############################################################]  100.0000%"
+    },
+    {
+     "tieuDe": "Tải lên khi tên đã tồn tại",
+     "lenh": "az storage blob upload --account-name stshopdev --container-name assets --name index.html --file ./index.html --auth-mode login",
+     "giai": "Lần hai báo lỗi vì không có `--overwrite` — an toàn mặc định.",
+     "ketQua": "The specified blob already exists.\nRequestId:4f1c2d3e-0000-0000-0000-000000000000\nTime:2026-11-30T02:12:41.0000000Z\nErrorCode:BlobAlreadyExists"
+    },
+    {
+     "tieuDe": "Tải cả thư mục",
+     "lenh": "az storage blob upload-batch --account-name stshopdev --destination assets --source ./dist --auth-mode login --overwrite",
+     "giai": "Giữ nguyên cấu trúc thư mục con trong tên blob."
+    },
+    {
+     "tieuDe": "Liệt kê blob trong container",
+     "lenh": "az storage blob list --account-name stshopdev --container-name assets --auth-mode login --query \"[].name\" --output tsv",
+     "giai": "Kiểm file đã lên."
+    },
+    {
+     "tieuDe": "Tải một blob về máy",
+     "lenh": "az storage blob download --account-name stshopdev --container-name backups --name shop-2026-11-30.dump --file ./shop.dump --auth-mode login",
+     "giai": "Chiều ngược lại của upload."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "You do not have the required permissions needed to perform this operation.",
+     "nguyenNhan": "Dùng `--auth-mode login` nhưng tài khoản chưa có vai trò dữ liệu (quyền Owner/Contributor KHÔNG bao gồm đọc ghi blob).",
+     "sua": "Gán vai trò `Storage Blob Data Contributor` trên storage account/container, chờ vài phút cho quyền có hiệu lực."
+    },
+    {
+     "loi": "Cảnh báo \"There are no credentials provided in your command and environment, we will query for account key for your storage account...\"",
+     "nguyenNhan": "Không chỉ cách xác thực nên CLI tự lấy khoá tài khoản (cần quyền cao).",
+     "sua": "Thêm `--auth-mode login`."
+    },
+    {
+     "loi": "ErrorCode:BlobAlreadyExists",
+     "nguyenNhan": "Blob cùng tên đã có.",
+     "sua": "Đổi tên, hoặc thêm `--overwrite` nếu chắc chắn muốn thay."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`--overwrite` thay blob cũ không giữ bản sao (trừ khi bật versioning/soft delete). Khoá tài khoản (`--auth-mode key`, connection string) có toàn quyền trên cả storage account — đừng ghi vào script hay repo. Lưu trữ và tải ra internet đều tính phí."
+    }
+   ],
+   "meo": [
+    "Đồng bộ thư mục thường xuyên thì `azcopy sync` nhanh hơn và có tuỳ chọn xoá file thừa ở đích."
+   ],
+   "khacBiet": "AWS: `aws s3 cp`; GCP: `gcloud storage cp`; đa nền tảng: `rclone copy`.",
+   "lienQuan": [
+    "aws-s3-cp",
+    "gcloud-storage-cp",
+    "rclone",
+    "az-login"
+   ],
+   "muonLam": [
+    "tải file lên azure blob",
+    "upload thư mục lên azure storage",
+    "sửa lỗi quyền azure blob",
+    "tải file từ azure blob về"
+   ],
+   "tuKhoa": [
+    "az storage blob upload",
+    "blob storage",
+    "azure",
+    "upload-batch",
+    "auth-mode login",
+    "container"
+   ]
+  },
+  {
+   "slug": "az-webapp-log-tail",
+   "ten": "az webapp log tail",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem trực tiếp log của web app Azure App Service trong terminal (cần bật ghi log trước).",
+   "moTa": "`az webapp log tail` mở luồng log trực tiếp của một web app App Service: mọi dòng ứng dụng in ra stdout/stderr và log của máy chủ web hiện lên ngay. Trước đó phải bật ghi log bằng `az webapp log config`, không thì luồng chỉ có lời chào. Dùng khi app vừa deploy mà trả lỗi 500 hoặc không khởi động.",
+   "lienTuong": "Như mở bộ đàm nghe thẳng nhân viên quầy đang báo gì — phải bật bộ đàm của họ lên trước đã.",
+   "cuPhap": [
+    "az webapp log tail --name <app> --resource-group <group> [--slot <slot>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --name <app>",
+     "giai": "Tên web app."
+    },
+    {
+     "co": "-g, --resource-group <tên>",
+     "giai": "Resource group chứa app."
+    },
+    {
+     "co": "-s, --slot <slot>",
+     "giai": "Xem log của deployment slot, vd `staging`."
+    },
+    {
+     "co": "--provider <đường-dẫn>",
+     "giai": "Chỉ xem một nhánh log cụ thể, vd `application` hoặc `http`."
+    },
+    {
+     "co": "az webapp log config",
+     "giai": "Lệnh đi kèm: bật ghi log (`--application-logging filesystem`, `--docker-container-logging filesystem`, `--level information`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem tên và trạng thái các web app",
+     "lenh": "az webapp list --resource-group rg-shop-dev --query \"[].{name:name, state:state, host:defaultHostName}\" --output table",
+     "giai": "Lấy đúng tên app để dùng cho `--name` ở các lệnh log.",
+     "ketQua": "Name          State    Host\n------------  -------  ------------------------------\napp-shop-dev  Running  app-shop-dev.azurewebsites.net"
+    },
+    {
+     "tieuDe": "Bật ghi log cho app Linux/container",
+     "lenh": "az webapp log config --name app-shop-dev --resource-group rg-shop-dev --docker-container-logging filesystem",
+     "giai": "Làm một lần; ghi log ra hệ thống file của app."
+    },
+    {
+     "tieuDe": "Bật log ứng dụng cho app Windows",
+     "lenh": "az webapp log config --name app-shop-dev --resource-group rg-shop-dev --application-logging filesystem --level information",
+     "giai": "Log ứng dụng ghi ra hệ thống file tự tắt sau một thời gian (khoảng 12 giờ) để tránh đầy đĩa."
+    },
+    {
+     "tieuDe": "Xem log trực tiếp",
+     "lenh": "az webapp log tail --name app-shop-dev --resource-group rg-shop-dev",
+     "giai": "Ctrl+C để dừng.",
+     "ketQua": "2026-11-30T02:12:41  Welcome, you are now connected to log-streaming service. The default timeout is 2 hours. Change the timeout with the App Setting SCM_LOGSTREAM_TIMEOUT (in seconds).\n2026-11-30T02:12:45.123Z INFO  - Starting container for site\n2026-11-30T02:12:52.456Z  Server listening on port 8080"
+    },
+    {
+     "tieuDe": "Xem log của slot staging",
+     "lenh": "az webapp log tail --name app-shop-dev --resource-group rg-shop-dev --slot staging",
+     "giai": "Kiểm bản mới trước khi swap sang production."
+    },
+    {
+     "tieuDe": "Tải toàn bộ log về",
+     "lenh": "az webapp log download --name app-shop-dev --resource-group rg-shop-dev --log-file logs-2026-11-30.zip",
+     "giai": "File zip chứa log ứng dụng và máy chủ web để đọc kỹ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Chỉ thấy dòng Welcome rồi đứng yên",
+     "nguyenNhan": "Chưa bật ghi log, hoặc app chưa có yêu cầu nào để sinh log.",
+     "sua": "Chạy `az webapp log config ...`, rồi mở trang web để tạo yêu cầu."
+    },
+    {
+     "loi": "Container didn't respond to HTTP pings on port: 8080, failing site start",
+     "nguyenNhan": "App lắng nghe cổng khác với cổng App Service mong đợi.",
+     "sua": "Đọc cổng từ biến `PORT`, hoặc đặt app setting `WEBSITES_PORT` đúng cổng app dùng."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Log ghi vào hệ thống file chỉ hợp để gỡ lỗi nhanh; cần lưu lâu thì gửi sang Log Analytics / Application Insights."
+   ],
+   "khacBiet": "AWS: `aws logs tail`; GCP: `gcloud logging read`; Kubernetes: `kubectl logs -f`.",
+   "lienQuan": [
+    "aws-logs-tail",
+    "gcloud-logging-read",
+    "kubectl-logs",
+    "tail-f"
+   ],
+   "muonLam": [
+    "xem log azure web app",
+    "theo dõi log app service",
+    "bật log cho azure app service",
+    "tải log azure web app"
+   ],
+   "tuKhoa": [
+    "az webapp log tail",
+    "app service",
+    "log stream",
+    "azure",
+    "webapp"
+   ]
+  },
+  {
+   "slug": "rclone",
+   "ten": "rclone",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "\"rsync cho cloud\": chép, đồng bộ, kiểm tra, mount giữa máy và hơn 70 dịch vụ (S3, R2, Google Drive, OneDrive…).",
+   "moTa": "rclone nói chuyện được với hầu hết dịch vụ lưu trữ: S3 và các dịch vụ tương thích (R2, MinIO, Wasabi), Google Drive, OneDrive, Dropbox, SFTP… Mỗi đích được khai một lần thành một remote bằng `rclone config`, sau đó dùng chung lệnh `copy`, `sync`, `ls`, `check`, `mount`. Nó chỉ chép phần thay đổi, chạy song song và có `--dry-run` cho mọi thao tác.",
+   "lienTuong": "Như một hãng xe tải biết đường tới mọi kho của mọi công ty — chỉ cần đưa địa chỉ (remote), còn đường đi nó tự lo.",
+   "cuPhap": [
+    "rclone <lệnh-con> <nguồn> [<đích>] [cờ]",
+    "rclone copy ./thu-muc remote:bucket/duong-dan"
+   ],
+   "tuyChon": [
+    {
+     "co": "copy / sync / move",
+     "giai": "Lệnh con: chép (không xoá), đồng bộ (XOÁ ở đích cái nguồn không có), chuyển (xoá ở nguồn sau khi chép)."
+    },
+    {
+     "co": "ls / lsd / lsf",
+     "giai": "Lệnh con: liệt kê file kèm kích thước / chỉ thư mục / dạng gọn cho script."
+    },
+    {
+     "co": "-n, --dry-run",
+     "giai": "Chạy thử, chỉ in những gì sẽ làm."
+    },
+    {
+     "co": "-i, --interactive",
+     "giai": "Hỏi trước mỗi thao tác thay đổi (xoá, ghi đè)."
+    },
+    {
+     "co": "-P, --progress",
+     "giai": "Hiện tiến độ trực tiếp."
+    },
+    {
+     "co": "--transfers <N>",
+     "giai": "Số file chuyển song song (mặc định 4)."
+    },
+    {
+     "co": "--exclude <mẫu> / --include <mẫu>",
+     "giai": "Lọc file theo mẫu."
+    },
+    {
+     "co": "--backup-dir <remote:đường-dẫn>",
+     "giai": "Khi sync, file bị xoá/ghi đè được chuyển vào đây thay vì mất hẳn."
+    },
+    {
+     "co": "--bwlimit <tốc-độ>",
+     "giai": "Giới hạn băng thông, vd `10M`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khai một remote mới",
+     "lenh": "rclone config",
+     "giai": "Chọn `n` (new remote), đặt tên (vd `r2`), chọn loại lưu trữ, nhập khoá. Thông tin ghi vào file do `rclone config file` chỉ ra."
+    },
+    {
+     "tieuDe": "Liệt kê bucket/thư mục ở remote",
+     "lenh": "rclone lsd r2:",
+     "giai": "Cột cuối là tên bucket.",
+     "ketQua": "          -1 2026-10-01 09:15:22        -1 my-app-assets\n          -1 2026-10-03 14:02:10        -1 my-app-backups"
+    },
+    {
+     "tieuDe": "Chép thư mục lên, xem tiến độ",
+     "lenh": "rclone copy ./uploads r2:my-app-backups/uploads -P",
+     "giai": "Chạy lại chỉ chép file mới/đổi.",
+     "ketQua": "Transferred:   \t   12.345 MiB / 12.345 MiB, 100%, 2.468 MiB/s, ETA 0s\nTransferred:           25 / 25, 100%\nElapsed time:         5.1s"
+    },
+    {
+     "tieuDe": "Chạy thử đồng bộ trước",
+     "lenh": "rclone sync ./dist r2:my-site --dry-run",
+     "giai": "Đọc các dòng \"Skipped delete\" — đó là file sẽ bị xoá khi chạy thật.",
+     "ketQua": "2026/11/30 09:12:41 NOTICE: assets/app.9c1b.js: Skipped delete as --dry-run is set (size 120.312Ki)\n2026/11/30 09:12:41 NOTICE: assets/app.4f2a.js: Skipped copy as --dry-run is set (size 121.004Ki)"
+    },
+    {
+     "tieuDe": "Kiểm hai bên có khớp không",
+     "lenh": "rclone check ./uploads r2:my-app-backups/uploads",
+     "giai": "So kích thước và mã băm; báo file thiếu hoặc khác."
+    },
+    {
+     "tieuDe": "Đồng bộ có giữ bản bị xoá",
+     "lenh": "rclone sync ./dist r2:my-site --backup-dir r2:my-site-backup/2026-11-30 -P",
+     "giai": "File bị thay/xoá ở đích được chuyển sang bucket backup thay vì mất."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Failed to create file system for \"r2:my-site\": didn't find section in config file",
+     "nguyenNhan": "Chưa khai remote tên `r2`, hoặc gõ sai tên (phân biệt hoa thường).",
+     "sua": "Xem tên bằng `rclone listremotes`; khai bằng `rclone config`."
+    },
+    {
+     "loi": "Chép xong bị lồng thêm một cấp thư mục",
+     "nguyenNhan": "rclone chép NỘI DUNG thư mục nguồn, nên `rclone copy ./dist r2:my-site/dist` tạo `dist/`; nhầm lẫn khi so với `cp`.",
+     "sua": "Ghi rõ đường dẫn đích mong muốn; thử bằng `--dry-run` trước."
+    },
+    {
+     "loi": "AccessDenied khi ghi lên R2/S3",
+     "nguyenNhan": "Token API chỉ có quyền đọc, hoặc rclone cố kiểm/tạo bucket mà token không được phép.",
+     "sua": "Cấp quyền ghi cho token; với token chỉ trong một bucket thêm `--s3-no-check-bucket`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`rclone sync` XOÁ ở đích mọi file nguồn không có; đảo nguồn/đích hoặc trỏ nhầm thư mục rỗng là mất sạch dữ liệu ở đích. `rclone move` xoá ở nguồn. Luôn chạy `--dry-run` (hoặc `-i`) trước, cân nhắc `--backup-dir`."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "File cấu hình rclone chứa khoá truy cập (chỉ được làm mờ, không phải mã hoá thật) — đặt mật khẩu cho cấu hình bằng `rclone config` (mục set password) nếu máy dùng chung. Tải ra khỏi một số dịch vụ (S3, GCS) tính phí băng thông."
+    }
+   ],
+   "meo": [
+    "`rclone ncdu r2:my-app-backups` mở giao diện xem thư mục nào chiếm dung lượng nhất trên cloud, giống `ncdu` trên máy."
+   ],
+   "khacBiet": "Chạy giống nhau trên mọi HĐH; `rclone mount` cần FUSE (macFUSE trên macOS, WinFsp trên Windows).",
+   "lienQuan": [
+    "rsync",
+    "aws-s3-sync",
+    "aws-s3-cp",
+    "gcloud-storage-cp",
+    "gsutil"
+   ],
+   "muonLam": [
+    "đồng bộ thư mục lên cloud",
+    "sao lưu lên google drive bằng terminal",
+    "chép file lên cloudflare r2",
+    "so sánh thư mục máy với cloud"
+   ],
+   "tuKhoa": [
+    "rclone",
+    "sync",
+    "cloud storage",
+    "r2",
+    "google drive",
+    "backup"
+   ]
+  },
+  {
+   "slug": "doctl",
+   "ten": "doctl",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "CLI chính thức của DigitalOcean: đăng nhập bằng token, quản lý droplet, Kubernetes, App Platform, DNS.",
+   "moTa": "doctl điều khiển tài khoản DigitalOcean từ terminal. Đăng nhập một lần bằng API token (`doctl auth init`), sau đó dùng các nhóm lệnh như `compute droplet`, `kubernetes cluster`, `apps`, `compute domain`. Hầu hết lệnh list nhận `--format` để chọn cột và `--output json` cho script.",
+   "lienTuong": "Như điều khiển từ xa của khu nhà trọ cho thuê theo giờ: bật thêm phòng (droplet), tắt phòng, xem phòng nào đang có người.",
+   "cuPhap": [
+    "doctl <nhóm> <lệnh> [đối-số] [cờ]"
+   ],
+   "tuyChon": [
+    {
+     "co": "auth init [--context <tên>]",
+     "giai": "Đăng nhập bằng API token; `--context` để lưu nhiều tài khoản."
+    },
+    {
+     "co": "auth switch --context <tên>",
+     "giai": "Chuyển giữa các tài khoản đã lưu."
+    },
+    {
+     "co": "-o, --output text|json",
+     "giai": "Định dạng kết quả."
+    },
+    {
+     "co": "--format <cột,...>",
+     "giai": "Chọn cột khi in dạng bảng, vd `ID,Name,PublicIPv4,Status`."
+    },
+    {
+     "co": "--no-header",
+     "giai": "Bỏ dòng tiêu đề — dùng trong script."
+    },
+    {
+     "co": "-t, --access-token <token>",
+     "giai": "Dùng token này cho một lệnh (nên đặt qua biến `DIGITALOCEAN_ACCESS_TOKEN` trong CI)."
+    },
+    {
+     "co": "--wait",
+     "giai": "Với lệnh tạo: chờ tới khi tài nguyên sẵn sàng mới thoát."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập",
+     "lenh": "doctl auth init",
+     "giai": "Tạo token ở trang API của DigitalOcean rồi dán vào.",
+     "ketQua": "Please authenticate doctl for use with your DigitalOcean account. You can generate a token in the control panel at https://cloud.digitalocean.com/account/api/tokens\n\nEnter your access token: \nValidating token... OK"
+    },
+    {
+     "tieuDe": "Liệt kê droplet gọn",
+     "lenh": "doctl compute droplet list --format ID,Name,PublicIPv4,Region,Status",
+     "giai": "Chọn cột để bảng vừa màn hình.",
+     "ketQua": "ID           Name     Public IPv4     Region    Status\n412345678    web-1    203.0.113.60    sgp1      active"
+    },
+    {
+     "tieuDe": "Tạo droplet nhỏ ở Singapore",
+     "lenh": "doctl compute droplet create web-2 --region sgp1 --size s-1vcpu-1gb --image ubuntu-24-04-x64 --ssh-keys 12345678 --wait",
+     "giai": "Lấy ID khoá SSH bằng `doctl compute ssh-key list`. Droplet bắt đầu tính tiền ngay khi tạo."
+    },
+    {
+     "tieuDe": "SSH vào droplet theo tên",
+     "lenh": "doctl compute ssh web-1",
+     "giai": "doctl tự tra IP và gọi ssh (mặc định user root)."
+    },
+    {
+     "tieuDe": "Nối kubectl vào cụm DOKS",
+     "lenh": "doctl kubernetes cluster kubeconfig save shop-k8s",
+     "giai": "Thêm context vào `~/.kube/config` và chuyển sang context đó."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Unable to initialize DigitalOcean API client: access token is required. (hint: run 'doctl auth init')",
+     "nguyenNhan": "Chưa đăng nhập, hoặc context đang dùng không có token.",
+     "sua": "Chạy `doctl auth init` (hoặc `doctl auth switch --context <tên>`)."
+    },
+    {
+     "loi": "Báo lỗi `401 ... Unable to authenticate you` khi gọi API",
+     "nguyenNhan": "Token sai, hết hạn hoặc đã bị thu hồi.",
+     "sua": "Tạo token mới và chạy lại `doctl auth init`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Droplet, cụm Kubernetes, load balancer… tính tiền theo giờ từ lúc tạo — kể cả khi droplet đang tắt (power off). Chỉ xoá droplet mới ngừng tính tiền, và `doctl compute droplet delete` xoá vĩnh viễn cả ổ đĩa bên trong."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "API token có quyền ghi điều khiển được toàn bộ tài khoản — không commit, không dán vào chat; tạo token có thời hạn và đúng phạm vi cần."
+    }
+   ],
+   "meo": [
+    "`doctl compute size list` và `doctl compute image list-distribution` cho biết các slug kích thước và image hợp lệ trước khi tạo droplet."
+   ],
+   "khacBiet": "Windows: cài qua Scoop/Chocolatey hoặc tải file từ GitHub; `doctl compute ssh` dùng OpenSSH có sẵn của Windows 10/11.",
+   "lienQuan": [
+    "ssh",
+    "kubectl-config",
+    "aws-ec2-describe-instances",
+    "terraform-apply"
+   ],
+   "muonLam": [
+    "quản lý digitalocean từ terminal",
+    "tạo droplet bằng lệnh",
+    "xem danh sách droplet",
+    "kết nối kubectl với digitalocean"
+   ],
+   "tuKhoa": [
+    "doctl",
+    "digitalocean",
+    "droplet",
+    "doks",
+    "vps",
+    "api token"
+   ]
+  },
+  {
+   "slug": "eksctl",
+   "ten": "eksctl",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Dựng, mở rộng và xoá cụm Kubernetes trên AWS (EKS) bằng một lệnh hoặc một file cấu hình YAML.",
+   "moTa": "eksctl tạo cụm EKS cùng mọi thứ đi kèm (VPC, subnet, node group, IAM role) thông qua CloudFormation, rồi ghi kubeconfig cho bạn. Có thể truyền mọi thứ bằng cờ hoặc gom vào file `cluster.yaml` (`-f`) để lưu vào git. Tạo một cụm thường mất 15–20 phút.",
+   "lienTuong": "Như thuê nhà thầu trọn gói xây cả khu xưởng: một hợp đồng là có đất, đường, điện, nhà xưởng và công nhân — và tháo dỡ cũng trọn gói.",
+   "cuPhap": [
+    "eksctl create cluster [--name ...] [--region ...] [--nodes ...] | -f cluster.yaml",
+    "eksctl get cluster | eksctl delete cluster --name <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--name <tên>",
+     "giai": "Tên cụm."
+    },
+    {
+     "co": "--region <vùng>",
+     "giai": "Vùng AWS, vd `ap-southeast-1`."
+    },
+    {
+     "co": "--version <phiên-bản>",
+     "giai": "Phiên bản Kubernetes của control plane."
+    },
+    {
+     "co": "--nodes <N>",
+     "giai": "Số node của node group mặc định (kèm `--nodes-min`, `--nodes-max`)."
+    },
+    {
+     "co": "--node-type <loại>",
+     "giai": "Loại máy EC2 cho node, vd `t3.medium`."
+    },
+    {
+     "co": "-f, --config-file <file>",
+     "giai": "Đọc toàn bộ cấu hình từ file YAML."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Với `create cluster`: in cấu hình đầy đủ sẽ tạo, không tạo gì."
+    },
+    {
+     "co": "--approve",
+     "giai": "Với một số lệnh (vd `delete nodegroup`): thực hiện thật thay vì chỉ liệt kê thay đổi."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trước cấu hình sẽ tạo",
+     "lenh": "eksctl create cluster --name shop-dev --region ap-southeast-1 --nodes 2 --node-type t3.medium --dry-run",
+     "giai": "In file YAML đầy đủ — lưu lại để dùng với `-f`, không tạo tài nguyên nào."
+    },
+    {
+     "tieuDe": "Tạo cụm từ file cấu hình",
+     "lenh": "eksctl create cluster -f cluster.yaml",
+     "giai": "Mất 15–20 phút; xong sẽ tự ghi kubeconfig.",
+     "ketQua": "[ℹ]  using region ap-southeast-1\n[ℹ]  building cluster stack \"eksctl-shop-dev-cluster\"\n[ℹ]  waiting for CloudFormation stack \"eksctl-shop-dev-cluster\"\n...\n[✔]  saved kubeconfig as \"/home/an/.kube/config\"\n[✔]  EKS cluster \"shop-dev\" in \"ap-southeast-1\" region is ready"
+    },
+    {
+     "tieuDe": "Liệt kê cụm",
+     "lenh": "eksctl get cluster --region ap-southeast-1",
+     "giai": "Cột cuối cho biết cụm có do eksctl tạo không.",
+     "ketQua": "NAME\t\tREGION\t\tEKSCTL CREATED\nshop-dev\tap-southeast-1\tTrue"
+    },
+    {
+     "tieuDe": "Ghi lại kubeconfig cho cụm có sẵn",
+     "lenh": "eksctl utils write-kubeconfig --cluster shop-dev --region ap-southeast-1",
+     "giai": "Dùng trên máy mới hoặc khi kubeconfig bị mất."
+    },
+    {
+     "tieuDe": "Thay đổi số node",
+     "lenh": "eksctl scale nodegroup --cluster shop-dev --region ap-southeast-1 --name ng-default --nodes 3",
+     "giai": "Tăng/giảm số máy EC2 trong node group."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Tạo cụm thất bại giữa chừng, báo lỗi từ stack CloudFormation",
+     "nguyenNhan": "Thiếu quyền IAM, hết hạn mức (quota) EC2/VPC/Elastic IP ở vùng đó, hoặc loại máy không có ở zone đã chọn.",
+     "sua": "Mở sự kiện stack trong CloudFormation (`aws cloudformation describe-stack-events --stack-name eksctl-shop-dev-cluster`) để biết lý do; xin tăng quota nếu cần."
+    },
+    {
+     "loi": "kubectl báo `error: You must be logged in to the server (Unauthorized)`",
+     "nguyenNhan": "Danh tính AWS đang dùng không phải người tạo cụm và chưa được cấp quyền truy cập cụm.",
+     "sua": "Kiểm `aws sts get-caller-identity`; nhờ người tạo cụm thêm access entry cho bạn."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Cụm EKS tính tiền ngay khi tạo: control plane khoảng 0,10 USD/giờ cho mỗi cụm, cộng máy EC2 của node, NAT Gateway, load balancer, ổ đĩa. Quên một cụm thử vài tuần là hoá đơn đáng kể — đặt ngân sách cảnh báo trong AWS Budgets."
+    },
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`eksctl delete cluster` xoá cụm cùng các stack CloudFormation do eksctl tạo (VPC, node group): mọi workload và ổ đĩa gắn trên cụm đều mất. Kiểm đúng `--name` và `--region`, sao lưu dữ liệu trước."
+    }
+   ],
+   "meo": [
+    "Giữ `cluster.yaml` trong git và chỉ thay đổi cụm qua file — sau này dựng lại cụm giống hệt chỉ mất một lệnh."
+   ],
+   "khacBiet": "Không có eksctl thì dùng `aws eks create-cluster` (phải tự chuẩn bị VPC, IAM), hoặc Terraform. GKE: `gcloud container clusters create`; AKS: `az aks create`.",
+   "lienQuan": [
+    "kubectl-get",
+    "kubectl-config",
+    "aws-sts-get-caller-identity",
+    "aws-cloudformation-deploy",
+    "terraform-apply"
+   ],
+   "muonLam": [
+    "tạo cụm kubernetes trên aws",
+    "tạo eks bằng lệnh",
+    "xoá cụm eks",
+    "lấy kubeconfig eks",
+    "tăng số node eks"
+   ],
+   "tuKhoa": [
+    "eksctl",
+    "eks",
+    "kubernetes",
+    "aws",
+    "nodegroup",
+    "cluster.yaml"
+   ]
+  },
+  {
+   "slug": "aws-cloudformation-deploy",
+   "ten": "aws cloudformation deploy",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Tạo hoặc cập nhật một stack CloudFormation từ file template — AWS tự tính thay đổi (change set) rồi áp.",
+   "moTa": "`aws cloudformation deploy` nhận một template YAML/JSON mô tả hạ tầng (bucket, Lambda, CSDL…), tạo change set so với stack hiện có rồi thực thi nó và chờ xong. Chưa có stack thì tạo mới. Dùng `--no-execute-changeset` để chỉ tạo change set mà xem trước, giống `terraform plan`.",
+   "lienTuong": "Như đưa bản vẽ cho nhà thầu: họ so với nhà hiện tại, lập danh sách việc phải làm, rồi thi công đúng danh sách đó.",
+   "cuPhap": [
+    "aws cloudformation deploy --template-file <file> --stack-name <tên> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--template-file <file>",
+     "giai": "File template trên máy."
+    },
+    {
+     "co": "--stack-name <tên>",
+     "giai": "Tên stack cần tạo/cập nhật."
+    },
+    {
+     "co": "--parameter-overrides <K=V ...>",
+     "giai": "Giá trị cho các Parameters của template."
+    },
+    {
+     "co": "--capabilities CAPABILITY_IAM|CAPABILITY_NAMED_IAM",
+     "giai": "Xác nhận cho phép template tạo tài nguyên IAM (bắt buộc khi template có IAM)."
+    },
+    {
+     "co": "--no-execute-changeset",
+     "giai": "Chỉ tạo change set để xem trước, không áp."
+    },
+    {
+     "co": "--tags <K=V ...>",
+     "giai": "Gắn tag cho stack và tài nguyên."
+    },
+    {
+     "co": "--s3-bucket <bucket>",
+     "giai": "Bucket trung gian khi template lớn hơn giới hạn gửi trực tiếp."
+    },
+    {
+     "co": "--no-fail-on-empty-changeset",
+     "giai": "Không trả mã lỗi khi không có gì thay đổi — tiện trong CI."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo/cập nhật stack",
+     "lenh": "aws cloudformation deploy --template-file template.yaml --stack-name shop-dev --parameter-overrides Env=dev --tags env=dev",
+     "giai": "Lệnh chờ tới khi stack xong.",
+     "ketQua": "\nWaiting for changeset to be created..\nWaiting for stack create/update to complete\nSuccessfully created/updated stack - shop-dev"
+    },
+    {
+     "tieuDe": "Xem trước thay đổi",
+     "lenh": "aws cloudformation deploy --template-file template.yaml --stack-name shop-dev --no-execute-changeset",
+     "giai": "In lệnh `describe-change-set` để xem chi tiết; kiểm cột Replacement trước khi áp."
+    },
+    {
+     "tieuDe": "Template có tạo IAM role",
+     "lenh": "aws cloudformation deploy --template-file template.yaml --stack-name shop-dev --capabilities CAPABILITY_NAMED_IAM",
+     "giai": "Cờ này là lời xác nhận \"tôi biết template tạo quyền IAM\"."
+    },
+    {
+     "tieuDe": "Khi không có gì thay đổi",
+     "lenh": "aws cloudformation deploy --template-file template.yaml --stack-name shop-dev --no-fail-on-empty-changeset",
+     "giai": "CI không bị đỏ khi chạy lại.",
+     "ketQua": "\nWaiting for changeset to be created..\n\nNo changes to deploy. Stack shop-dev is up to date"
+    },
+    {
+     "tieuDe": "Xem sự kiện khi thất bại",
+     "lenh": "aws cloudformation describe-stack-events --stack-name shop-dev --query \"StackEvents[?ResourceStatus=='CREATE_FAILED'].[LogicalResourceId,ResourceStatusReason]\" --output table",
+     "giai": "Cho biết tài nguyên nào hỏng và vì sao."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "An error occurred (InsufficientCapabilitiesException) when calling the CreateChangeSet operation: Requires capabilities : [CAPABILITY_IAM]",
+     "nguyenNhan": "Template tạo tài nguyên IAM nhưng chưa xác nhận.",
+     "sua": "Thêm `--capabilities CAPABILITY_IAM` (hoặc `CAPABILITY_NAMED_IAM` nếu đặt tên cho tài nguyên IAM)."
+    },
+    {
+     "loi": "Failed to create/update the stack. Run the following command to fetch the list of events leading up to the failure",
+     "nguyenNhan": "Một tài nguyên tạo/cập nhật lỗi, stack được hoàn tác.",
+     "sua": "Chạy `aws cloudformation describe-stack-events --stack-name shop-dev` như gợi ý, đọc `ResourceStatusReason`."
+    },
+    {
+     "loi": "Stack kẹt ở trạng thái ROLLBACK_COMPLETE, deploy lại báo lỗi",
+     "nguyenNhan": "Lần tạo đầu tiên thất bại; stack ở trạng thái này không cập nhật được.",
+     "sua": "Xoá stack hỏng (chỉ khi chắc chắn nó chưa chứa dữ liệu) rồi deploy lại."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Một số thay đổi thuộc tính khiến CloudFormation THAY THẾ tài nguyên (xoá cái cũ, tạo cái mới) — với CSDL hay bucket là mất dữ liệu. Luôn xem change set (`--no-execute-changeset`) và cột Replacement trước; đặt `DeletionPolicy: Retain` cho tài nguyên chứa dữ liệu."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Stack tạo ra tài nguyên tính tiền thật (máy, CSDL, NAT Gateway…). Gắn tag và đặt ngân sách cảnh báo; xoá stack thử khi học xong."
+    }
+   ],
+   "meo": [
+    "Kiểm cú pháp template trước khi deploy: `aws cloudformation validate-template --template-body file://template.yaml`."
+   ],
+   "khacBiet": "Tương đương đa cloud: Terraform (`terraform plan` / `apply`), Pulumi. Azure: Bicep/ARM qua `az deployment group create`; GCP: Infrastructure Manager hoặc Terraform.",
+   "lienQuan": [
+    "terraform-plan",
+    "terraform-apply",
+    "eksctl",
+    "aws-sts-get-caller-identity",
+    "pulumi"
+   ],
+   "muonLam": [
+    "deploy hạ tầng aws bằng template",
+    "tạo stack cloudformation",
+    "xem trước thay đổi cloudformation",
+    "sửa lỗi capability iam"
+   ],
+   "tuKhoa": [
+    "cloudformation",
+    "deploy",
+    "infrastructure as code",
+    "change set",
+    "stack",
+    "aws"
+   ]
+  },
+  {
+   "slug": "gsutil",
+   "ten": "gsutil",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ cũ để làm việc với Google Cloud Storage (ls, cp, rsync, du…); Google khuyên chuyển sang gcloud storage.",
+   "moTa": "gsutil là CLI lâu đời cho Cloud Storage, vẫn gặp nhiều trong tài liệu và script cũ. Các lệnh con giống lệnh Unix: `ls`, `cp`, `mv`, `rm`, `du`, `rsync`, `mb`. Google hiện khuyên dùng `gcloud storage` cho việc mới (nhanh hơn, cú pháp gần giống), nhưng đọc hiểu gsutil vẫn cần.",
+   "lienTuong": "Như chiếc xe máy đời cũ trong nhà: vẫn chạy tốt, nhiều người vẫn đi, nhưng mua xe mới thì nên chọn đời mới.",
+   "cuPhap": [
+    "gsutil [-m] <lệnh-con> [cờ] <nguồn> [<đích>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-m",
+     "giai": "Cờ chung (đặt TRƯỚC lệnh con): chạy song song nhiều luồng — nhanh hơn nhiều với nhiều file."
+    },
+    {
+     "co": "-r",
+     "giai": "Với `cp`/`rsync`/`rm`: làm cả thư mục."
+    },
+    {
+     "co": "-d",
+     "giai": "Với `rsync`: XOÁ ở đích những gì nguồn không có."
+    },
+    {
+     "co": "-n",
+     "giai": "Với `rsync`: chạy thử (dry run). Với `cp`: KHÔNG ghi đè (no-clobber) — cùng chữ, khác nghĩa!"
+    },
+    {
+     "co": "-x <regex>",
+     "giai": "Với `rsync`: loại trừ đường dẫn khớp biểu thức chính quy."
+    },
+    {
+     "co": "-c",
+     "giai": "Với `rsync`: so bằng checksum thay vì thời gian sửa."
+    },
+    {
+     "co": "-s, -h",
+     "giai": "Với `du`: in tổng (`-s`) dạng dễ đọc (`-h`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê nội dung bucket",
+     "lenh": "gsutil ls gs://my-site-assets",
+     "giai": "Đường dẫn kết thúc bằng `/` là thư mục ảo.",
+     "ketQua": "gs://my-site-assets/favicon.ico\ngs://my-site-assets/index.html\ngs://my-site-assets/images/"
+    },
+    {
+     "tieuDe": "Xem dung lượng bucket",
+     "lenh": "gsutil du -sh gs://my-backups",
+     "giai": "Tổng dung lượng mọi đối tượng.",
+     "ketQua": "96.8 MiB     gs://my-backups"
+    },
+    {
+     "tieuDe": "Chép song song cả thư mục",
+     "lenh": "gsutil -m cp -r dist gs://my-site-assets/",
+     "giai": "`-m` đứng trước `cp`."
+    },
+    {
+     "tieuDe": "Chạy thử đồng bộ có xoá",
+     "lenh": "gsutil -m rsync -r -d -n dist gs://my-site-assets",
+     "giai": "`-n` ở rsync là chạy thử: đọc các dòng `Would remove` trước khi bỏ `-n`."
+    },
+    {
+     "tieuDe": "Cách viết mới tương đương",
+     "lenh": "gcloud storage cp -r dist gs://my-site-assets/",
+     "giai": "Lệnh mới Google khuyên dùng thay cho `gsutil -m cp -r`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "AccessDeniedException: 403 an@example.com does not have storage.objects.list access to the Google Cloud Storage bucket.",
+     "nguyenNhan": "Tài khoản thiếu quyền trên bucket.",
+     "sua": "Cấp vai trò `roles/storage.objectViewer` (đọc) hoặc `objectAdmin`; kiểm đúng tài khoản bằng `gcloud auth list`."
+    },
+    {
+     "loi": "Dùng `cp -n` tưởng là chạy thử nhưng file đã được chép",
+     "nguyenNhan": "Ở `cp`, `-n` là no-clobber (không ghi đè), không phải dry run.",
+     "sua": "Chỉ `rsync` mới có `-n` chạy thử; với `cp` hãy liệt kê nguồn trước bằng `ls`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`gsutil rsync -d` xoá ở đích mọi thứ nguồn không có; `gsutil rm -r gs://bucket/...` xoá cả cây đối tượng. Đảo nguồn/đích hoặc gõ nhầm đường dẫn là mất dữ liệu — chạy `rsync -n` trước và bật Object Versioning cho bucket quan trọng."
+    }
+   ],
+   "meo": [
+    "Script cũ dùng gsutil vẫn chạy được, nhưng khi sửa script hãy đổi dần sang `gcloud storage` — nhanh hơn và được cập nhật tích cực."
+   ],
+   "khacBiet": "gsutil đi kèm Google Cloud CLI trên mọi HĐH. Lệnh mới: `gcloud storage ls/cp/rsync/du`. AWS tương đương: `aws s3 ...`.",
+   "lienQuan": [
+    "gcloud-storage-cp",
+    "aws-s3-sync",
+    "rclone",
+    "gcloud-auth-login"
+   ],
+   "muonLam": [
+    "xem file trong bucket google cloud",
+    "tính dung lượng bucket gcs",
+    "đồng bộ thư mục lên gcs",
+    "chép nhiều file lên gcs nhanh"
+   ],
+   "tuKhoa": [
+    "gsutil",
+    "gcs",
+    "cloud storage",
+    "rsync",
+    "gs://",
+    "legacy"
+   ]
+  }
+ ]
+}

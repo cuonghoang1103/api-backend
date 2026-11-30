@@ -1,0 +1,152 @@
+{
+ "phienBan": "2026-11-30",
+ "nhom": [
+  {
+   "id": "file-thu-muc",
+   "ten": "File & thư mục",
+   "icon": "📁",
+   "moTa": "Đi lại, tạo, chép, xoá, tìm và nén file — những lệnh gõ nhiều nhất mỗi ngày.",
+   "thuTu": 1
+  },
+  {
+   "id": "van-ban",
+   "ten": "Văn bản & ống dẫn",
+   "icon": "🧵",
+   "moTa": "Lọc, cắt, sắp xếp, thay thế chữ và nối các lệnh nhỏ thành dây chuyền.",
+   "thuTu": 2
+  },
+  {
+   "id": "tien-trinh",
+   "ten": "Tiến trình & hiệu năng",
+   "icon": "⚙️",
+   "moTa": "Xem cái gì đang chạy, ai ngốn CPU/RAM, dừng tiến trình treo, chạy nền.",
+   "thuTu": 3
+  },
+  {
+   "id": "nguoi-dung-quyen",
+   "ten": "Người dùng & quyền",
+   "icon": "🔑",
+   "moTa": "Ai đang đăng nhập, ai được làm gì: chmod, chown, sudo và quản lý tài khoản.",
+   "thuTu": 4
+  },
+  {
+   "id": "he-thong-goi",
+   "ten": "Hệ thống, đĩa & gói",
+   "icon": "🖥️",
+   "moTa": "Thông tin máy, ổ đĩa, cài gói phần mềm, biến môi trường, hẹn giờ.",
+   "thuTu": 5
+  },
+  {
+   "id": "macos",
+   "ten": "macOS",
+   "icon": "🍎",
+   "moTa": "Lệnh riêng của Mac: Homebrew, clipboard, Spotlight, launchd, đĩa và tinh chỉnh hệ thống.",
+   "thuTu": 6
+  },
+  {
+   "id": "powershell",
+   "ten": "Windows PowerShell",
+   "icon": "🪟",
+   "moTa": "PowerShell: lệnh dạng Động-từ-Danh-từ, ống dẫn đối tượng — công cụ quản trị Windows hiện đại.",
+   "thuTu": 7
+  },
+  {
+   "id": "cmd",
+   "ten": "Windows cmd",
+   "icon": "⬛",
+   "moTa": "Command Prompt cổ điển — vẫn gặp mỗi ngày trong script .bat, máy chủ cũ và hướng dẫn trên mạng.",
+   "thuTu": 8
+  },
+  {
+   "id": "git",
+   "ten": "Git & GitHub",
+   "icon": "🌿",
+   "moTa": "Quản lý phiên bản mã nguồn — từ commit đầu tiên tới rebase, bisect và cứu commit đã mất.",
+   "thuTu": 9
+  },
+  {
+   "id": "docker",
+   "ten": "Docker & Compose",
+   "icon": "🐳",
+   "moTa": "Đóng gói ứng dụng thành container, chạy cả hệ thống bằng một file compose.",
+   "thuTu": 10
+  },
+  {
+   "id": "kubernetes",
+   "ten": "Kubernetes & Helm",
+   "icon": "☸️",
+   "moTa": "Điều khiển cụm Kubernetes bằng kubectl, cài ứng dụng bằng Helm, cụm thử ở máy bằng kind/minikube.",
+   "thuTu": 11
+  },
+  {
+   "id": "node-npm",
+   "ten": "Node.js & npm",
+   "icon": "🟩",
+   "moTa": "Chạy JavaScript ngoài trình duyệt, cài thư viện, chạy script dự án và quản lý phiên bản Node.",
+   "thuTu": 12
+  },
+  {
+   "id": "ssh-tu-xa",
+   "ten": "SSH & truyền file",
+   "icon": "🔐",
+   "moTa": "Vào máy chủ từ xa an toàn, chép file qua lại, mở đường hầm và giữ phiên làm việc không bị rớt.",
+   "thuTu": 13
+  },
+  {
+   "id": "systemd-log",
+   "ten": "systemd & log",
+   "icon": "📜",
+   "moTa": "Chạy dịch vụ dưới systemd, bật khi khởi động, đọc log bằng journalctl và các công cụ xem log.",
+   "thuTu": 14
+  },
+  {
+   "id": "mang",
+   "ten": "Mạng",
+   "icon": "🌐",
+   "moTa": "Gọi API, tra DNS, xem cổng đang mở, đo đường đi gói tin — đồ nghề chẩn đoán mạng hằng ngày.",
+   "thuTu": 15
+  },
+  {
+   "id": "deploy-ci",
+   "ten": "Deploy & CI/CD",
+   "icon": "🚀",
+   "moTa": "Đưa code lên máy chủ: GitHub CLI, Terraform, Ansible, nginx, chứng chỉ HTTPS, PM2, Makefile.",
+   "thuTu": 16
+  },
+  {
+   "id": "bao-mat",
+   "ten": "Bảo mật & phòng thủ",
+   "icon": "🛡️",
+   "moTa": "Mã hoá, chữ ký, kiểm tra chứng chỉ, tường lửa, quét lỗ hổng MÁY CỦA MÌNH — học để phòng thủ.",
+   "thuTu": 17
+  },
+  {
+   "id": "database",
+   "ten": "Database CLI",
+   "icon": "🗄️",
+   "moTa": "Vào PostgreSQL, MySQL, Redis, MongoDB, SQLite từ terminal — truy vấn, sao lưu, khôi phục.",
+   "thuTu": 18
+  },
+  {
+   "id": "cloud",
+   "ten": "Cloud CLI",
+   "icon": "☁️",
+   "moTa": "AWS, Google Cloud, Azure, Cloudflare từ terminal — đăng nhập, máy ảo, lưu trữ, log.",
+   "thuTu": 19
+  },
+  {
+   "id": "ai-dev",
+   "ten": "AI & đồ nghề dev",
+   "icon": "🤖",
+   "moTa": "Chạy model AI ở máy, tải model từ Hugging Face, trợ lý code trong terminal, môi trường Python.",
+   "thuTu": 20
+  },
+  {
+   "id": "doi-song",
+   "ten": "Đời sống hằng ngày",
+   "icon": "☕",
+   "moTa": "Những lệnh nhỏ làm đời dễ hơn: máy tính bỏ túi, đổi định dạng video/ảnh, tra thời tiết, tìm file nhanh.",
+   "thuTu": 21
+  }
+ ]
+}

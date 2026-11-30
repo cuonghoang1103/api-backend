@@ -1,0 +1,3739 @@
+{
+ "nhom": "database",
+ "lenh": [
+  {
+   "slug": "psql",
+   "ten": "psql",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Dòng lệnh chính thức của PostgreSQL: kết nối CSDL, gõ SQL, chạy file .sql và xuất kết quả ra CSV.",
+   "moTa": "psql là trình khách tương tác đi kèm PostgreSQL. Bạn kết nối tới một CSDL rồi gõ câu SQL (kết thúc bằng dấu `;`) hoặc các lệnh tắt bắt đầu bằng `\\` như `\\dt`. Ngoài chế độ tương tác, psql còn chạy được một câu lệnh bằng `-c` hay cả file bằng `-f`, nên nó là công cụ chính trong script sao lưu, migration và kiểm tra nhanh.",
+   "lienTuong": "Như gọi điện thẳng vào tổng đài kho hàng: nhấc máy (kết nối), hỏi gì (SQL) là nhân viên đọc kết quả cho nghe ngay.",
+   "cuPhap": [
+    "psql [tuỳ chọn] [tên-CSDL [tên-user]]",
+    "psql \"postgresql://user@host:5432/tên-CSDL\""
+   ],
+   "tuyChon": [
+    {
+     "co": "-h, --host=<máy>",
+     "giai": "Máy chủ CSDL (tên, IP hoặc thư mục socket). Bỏ trống thì psql nối qua Unix socket trên máy."
+    },
+    {
+     "co": "-p, --port=<cổng>",
+     "giai": "Cổng của PostgreSQL, mặc định 5432."
+    },
+    {
+     "co": "-U, --username=<user>",
+     "giai": "Tên người dùng CSDL (mặc định là tên user hệ điều hành)."
+    },
+    {
+     "co": "-d, --dbname=<CSDL>",
+     "giai": "Tên CSDL cần vào; cũng nhận cả chuỗi kết nối `postgresql://...`."
+    },
+    {
+     "co": "-c, --command=<lệnh>",
+     "giai": "Chạy đúng một câu SQL (hoặc lệnh `\\`) rồi thoát."
+    },
+    {
+     "co": "-f, --file=<file>",
+     "giai": "Chạy toàn bộ lệnh trong file .sql rồi thoát."
+    },
+    {
+     "co": "-v, --set=<TÊN>=<giá-trị>",
+     "giai": "Đặt biến psql. Hay dùng nhất: `-v ON_ERROR_STOP=1` để dừng ngay khi gặp câu lỗi thay vì chạy tiếp."
+    },
+    {
+     "co": "-1, --single-transaction",
+     "giai": "Gói cả file `-f` trong MỘT giao dịch: lỗi giữa chừng thì toàn bộ được hoàn tác."
+    },
+    {
+     "co": "-A, --no-align / -t, --tuples-only",
+     "giai": "Bỏ căn lề và bỏ tiêu đề/chân bảng — ghép `-At` để lấy giá trị trần cho script."
+    },
+    {
+     "co": "--csv",
+     "giai": "In kết quả dạng CSV (từ PostgreSQL 12)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Vào CSDL trên máy mình",
+     "lenh": "psql -h localhost -U postgres -d shop",
+     "giai": "Hỏi mật khẩu nếu máy chủ yêu cầu, rồi hiện dấu nhắc `shop=#` (`#` là superuser, `>` là user thường). Gõ `\\q` để thoát.",
+     "ketQua": "Password for user postgres:\npsql (16.15 (Ubuntu 16.15-0ubuntu0.24.04.1))\nType \"help\" for help.\n\nshop=#"
+    },
+    {
+     "tieuDe": "Chạy một câu SQL rồi thoát",
+     "lenh": "psql -d shop -c \"SELECT id, email FROM users;\"",
+     "giai": "Kết quả in dạng bảng kèm số dòng ở cuối.",
+     "ketQua": " id |       email       \n----+-------------------\n  1 | user1@example.com\n  2 | user2@example.com\n  3 | user3@example.com\n(3 rows)"
+    },
+    {
+     "tieuDe": "Lấy một con số cho script",
+     "lenh": "psql -d shop -At -c \"SELECT count(*) FROM users\"",
+     "giai": "`-At` bỏ hết khung bảng, chỉ còn giá trị — gán được vào biến shell: `N=$(psql ...)`.",
+     "ketQua": "3"
+    },
+    {
+     "tieuDe": "Kết nối máy chủ từ xa bằng chuỗi URL",
+     "lenh": "psql \"postgresql://app@203.0.113.10:5432/shop?sslmode=require\"",
+     "giai": "`sslmode=require` bắt buộc mã hoá đường truyền. Không ghi mật khẩu vào URL (lộ trong lịch sử shell) — để psql tự hỏi hoặc dùng file `~/.pgpass`."
+    },
+    {
+     "tieuDe": "Chạy file SQL an toàn",
+     "lenh": "psql -d shop -v ON_ERROR_STOP=1 -1 -f schema.sql",
+     "giai": "Gặp câu lỗi là dừng và hoàn tác cả file, CSDL không bị bỏ dở nửa chừng."
+    },
+    {
+     "tieuDe": "Xuất bảng ra file CSV",
+     "lenh": "psql -d shop --csv -c \"SELECT id, email FROM users\" > users.csv",
+     "giai": "Dòng đầu là tên cột, mở thẳng bằng Excel/Google Sheets được."
+    },
+    {
+     "tieuDe": "Vào psql trong container Docker",
+     "lenh": "docker exec -it pg psql -U postgres -d shop",
+     "giai": "`pg` là tên container. Không cần cài psql trên máy thật."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: No such file or directory",
+     "nguyenNhan": "PostgreSQL chưa chạy trên máy, hoặc CSDL nằm trong Docker/máy khác nên không có socket cục bộ.",
+     "sua": "Kiểm `pg_isready`; nếu CSDL chạy trong Docker thì thêm `-h localhost -p 5432` để đi qua TCP."
+    },
+    {
+     "loi": "psql: error: connection to server at \"127.0.0.1\", port 5432 failed: fe_sendauth: no password supplied",
+     "nguyenNhan": "Máy chủ đòi mật khẩu nhưng psql không được phép hỏi (chạy trong script, có `-w`).",
+     "sua": "Tạo `~/.pgpass` (quyền 600) dạng `host:port:db:user:password`, hoặc đặt biến `PGPASSWORD` tạm thời trong script."
+    },
+    {
+     "loi": "FATAL:  password authentication failed for user \"postgres\"",
+     "nguyenNhan": "Sai mật khẩu, hoặc user này không có quyền đăng nhập bằng mật khẩu.",
+     "sua": "Kiểm lại mật khẩu; với Docker xem biến `POSTGRES_PASSWORD` lúc tạo container (chỉ áp dụng lần đầu khởi tạo dữ liệu)."
+    },
+    {
+     "loi": "Dấu nhắc đổi thành `shop-#` và gõ gì cũng không chạy",
+     "nguyenNhan": "Câu SQL trước thiếu dấu `;` nên psql vẫn chờ bạn gõ tiếp.",
+     "sua": "Gõ `;` rồi Enter, hoặc `\\r` để xoá câu đang gõ dở."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`-c` và `-f` chạy thẳng lên CSDL, không hỏi lại. Trước khi chạy file trên production, gõ `\\conninfo` hoặc kiểm `-h`/`-d` để chắc mình đang ở đúng máy, và nên kèm `-v ON_ERROR_STOP=1 -1`."
+    }
+   ],
+   "meo": [
+    "Gõ `\\timing on` để psql in thời gian chạy sau mỗi câu — cách nhanh nhất để biết câu nào chậm.",
+    "Biến môi trường `PGHOST`, `PGPORT`, `PGUSER`, `PGDATABASE` thay được cho `-h -p -U -d`, đỡ gõ lại mỗi lần."
+   ],
+   "khacBiet": "Trên Windows psql nằm trong `C:\\Program Files\\PostgreSQL\\<phiên bản>\\bin` và phải thêm vào PATH; cửa sổ cmd có thể báo `WARNING: Console code page (437) differs from Windows code page (1252)` — chạy `chcp 1252` trước khi vào psql. Trên macOS cài bằng `brew install libpq` (chỉ trình khách) hoặc `brew install postgresql@16`.",
+   "lienQuan": [
+    "psql-meta",
+    "pg-dump",
+    "pg-isready",
+    "mysql",
+    "sqlite3",
+    "docker-exec"
+   ],
+   "muonLam": [
+    "vào database postgres",
+    "chạy câu sql từ terminal",
+    "chạy file sql vào postgres",
+    "xuất bảng postgres ra csv",
+    "kết nối postgres từ xa"
+   ],
+   "tuKhoa": [
+    "psql",
+    "postgresql",
+    "postgres",
+    "sql client",
+    "pgpass",
+    "connection string"
+   ]
+  },
+  {
+   "slug": "psql-meta",
+   "ten": "psql \\d \\dt \\l",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Các lệnh tắt có dấu \\ trong psql: liệt kê CSDL, bảng, cột, user, đổi CSDL, bật hiển thị dọc, đo thời gian.",
+   "moTa": "Ngoài SQL, psql có bộ lệnh riêng bắt đầu bằng dấu `\\` (meta-command) — do chính psql xử lý, không gửi lên máy chủ, và KHÔNG cần dấu `;` ở cuối. Chúng giúp bạn khám phá một CSDL lạ trong vài giây: có những bảng nào, bảng có cột gì, ai có quyền gì. Gõ `\\?` để xem toàn bộ danh sách.",
+   "lienTuong": "Như sơ đồ chỉ dẫn ở cửa siêu thị: chưa cần mua gì, nhìn một cái là biết quầy nào ở đâu, gian nào bán gì.",
+   "cuPhap": [
+    "\\<lệnh> [đối số]   (gõ tại dấu nhắc psql)",
+    "psql -d <CSDL> -c '\\<lệnh>'"
+   ],
+   "tuyChon": [
+    {
+     "co": "\\l",
+     "giai": "Liệt kê mọi CSDL trên máy chủ (thêm `+` thành `\\l+` để xem cả dung lượng)."
+    },
+    {
+     "co": "\\c <CSDL> [user]",
+     "giai": "Chuyển sang CSDL khác ngay trong phiên (connect)."
+    },
+    {
+     "co": "\\dt [mẫu]",
+     "giai": "Liệt kê bảng; `\\dt public.*` chỉ trong schema public, `\\dt+` kèm kích thước."
+    },
+    {
+     "co": "\\d <tên>",
+     "giai": "Mô tả bảng/view/chỉ mục: cột, kiểu, NOT NULL, mặc định, index, khoá ngoại."
+    },
+    {
+     "co": "\\dn, \\du, \\df, \\di, \\dv",
+     "giai": "Lần lượt liệt kê schema, user (role), hàm, chỉ mục, view."
+    },
+    {
+     "co": "\\x",
+     "giai": "Bật/tắt hiển thị dọc mỗi cột một dòng — dễ đọc khi bảng nhiều cột. `\\x auto` để psql tự chọn."
+    },
+    {
+     "co": "\\timing",
+     "giai": "Bật/tắt in thời gian chạy của mỗi câu."
+    },
+    {
+     "co": "\\i <file>",
+     "giai": "Chạy các lệnh trong file .sql ngay trong phiên hiện tại."
+    },
+    {
+     "co": "\\copy",
+     "giai": "Nhập/xuất CSV bằng quyền của MÁY BẠN (khác `COPY` của SQL chạy trên máy chủ)."
+    },
+    {
+     "co": "\\conninfo, \\q, \\?",
+     "giai": "Xem đang nối vào đâu, thoát psql, xem trợ giúp mọi lệnh `\\`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách bảng",
+     "lenh": "\\dt",
+     "giai": "Gõ tại dấu nhắc `shop=#`. Chỉ hiện bảng trong các schema đang nằm trong search_path (thường là public).",
+     "ketQua": "         List of relations\n Schema |  Name  | Type  |  Owner   \n--------+--------+-------+----------\n public | orders | table | postgres\n public | users  | table | postgres\n(2 rows)"
+    },
+    {
+     "tieuDe": "Xem cấu trúc một bảng",
+     "lenh": "\\d users",
+     "giai": "Thấy ngay cột nào bắt buộc, index nào có, bảng nào đang tham chiếu tới nó.",
+     "ketQua": "                                       Table \"public.users\"\n   Column   |           Type           | Collation | Nullable |              Default              \n------------+--------------------------+-----------+----------+-----------------------------------\n id         | integer                  |           | not null | nextval('users_id_seq'::regclass)\n email      | text                     |           | not null | \nIndexes:\n    \"users_pkey\" PRIMARY KEY, btree (id)\n    \"users_email_key\" UNIQUE CONSTRAINT, btree (email)"
+    },
+    {
+     "tieuDe": "Kiểm đang nối vào máy nào",
+     "lenh": "\\conninfo",
+     "giai": "Thói quen tốt trước khi chạy lệnh sửa/xoá: chắc chắn không nhầm production.",
+     "ketQua": "You are connected to database \"shop\" as user \"postgres\" via socket in \"/var/run/postgresql\" at port \"5432\"."
+    },
+    {
+     "tieuDe": "Đổi sang CSDL khác",
+     "lenh": "\\c shop_test",
+     "giai": "Dấu nhắc đổi thành `shop_test=#`. Nếu CSDL không tồn tại, psql báo lỗi và giữ nguyên kết nối cũ."
+    },
+    {
+     "tieuDe": "Đọc một dòng nhiều cột cho dễ",
+     "lenh": "\\x auto",
+     "giai": "Sau đó chạy `SELECT * FROM users WHERE id = 1;` — psql tự chuyển sang hiển thị dọc khi bảng tràn màn hình.",
+     "ketQua": "Expanded display is used automatically.\n-[ RECORD 1 ]------------\nid    | 1\nemail | user1@example.com"
+    },
+    {
+     "tieuDe": "Xuất bảng ra CSV trên máy mình",
+     "lenh": "\\copy users TO 'users.csv' CSV HEADER",
+     "giai": "File được ghi ở thư mục bạn đứng khi mở psql, không cần quyền superuser như `COPY ... TO`. psql in `COPY 3` (số dòng đã xuất)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Did not find any relations.",
+     "nguyenNhan": "CSDL rỗng, hoặc bảng nằm ở schema khác không có trong search_path, hoặc bạn đang ở nhầm CSDL.",
+     "sua": "Gõ `\\dn` xem các schema rồi `\\dt ten_schema.*`; gõ `\\conninfo` kiểm lại CSDL."
+    },
+    {
+     "loi": "Did not find any relation named \"Users\".",
+     "nguyenNhan": "Tên bảng tạo bằng chữ thường nhưng bạn gõ hoa, hoặc ngược lại (bảng tạo kèm ngoặc kép giữ nguyên hoa/thường).",
+     "sua": "Dùng đúng tên như `\\dt` in ra; bảng có chữ hoa phải gõ `\\d \"Users\"`."
+    },
+    {
+     "loi": "Previous connection kept",
+     "nguyenNhan": "`\\c` sang một CSDL không tồn tại hoặc không đủ quyền; psql in lỗi kết nối kèm dòng này.",
+     "sua": "Gõ `\\l` để xem tên đúng rồi `\\c` lại."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm `+` vào hầu hết lệnh (`\\dt+`, `\\l+`, `\\d+ users`) để xem thêm kích thước, mô tả, chi tiết lưu trữ.",
+    "Khởi động psql với `-E` (`psql -E -d shop`) để thấy câu SQL thật mà mỗi lệnh `\\` sinh ra — cách hay để học bảng hệ thống `pg_catalog`."
+   ],
+   "khacBiet": "MySQL/MariaDB không có lệnh `\\` tương đương mà dùng `SHOW DATABASES;`, `SHOW TABLES;`, `DESCRIBE users;`; SQLite dùng lệnh có dấu chấm như `.tables`, `.schema`.",
+   "lienQuan": [
+    "psql",
+    "pg-dump",
+    "mysql",
+    "sqlite3"
+   ],
+   "muonLam": [
+    "xem danh sách bảng postgres",
+    "xem cấu trúc bảng",
+    "liệt kê database",
+    "đổi database trong psql",
+    "xem user postgres"
+   ],
+   "tuKhoa": [
+    "\\dt",
+    "\\d",
+    "\\l",
+    "\\c",
+    "meta-command",
+    "describe table",
+    "show tables"
+   ]
+  },
+  {
+   "slug": "pg-dump",
+   "ten": "pg_dump",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sao lưu MỘT CSDL PostgreSQL ra file SQL hoặc file nén (custom) để khôi phục sau bằng psql/pg_restore.",
+   "moTa": "pg_dump chụp lại một CSDL tại một thời điểm nhất quán mà không chặn người khác đọc ghi. Dạng mặc định là file SQL thuần (đọc được, khôi phục bằng `psql`); dạng custom `-Fc` nén sẵn và cho `pg_restore` chọn khôi phục từng bảng, chạy song song. pg_dump chỉ sao một CSDL — user/role và cài đặt toàn cụm cần `pg_dumpall -g`.",
+   "lienTuong": "Như chụp ảnh toàn bộ kệ hàng lúc 2 giờ sáng: cửa hàng vẫn mở, nhưng tấm ảnh phản ánh đúng một khoảnh khắc, không lẫn món vừa bán dở.",
+   "cuPhap": [
+    "pg_dump [tuỳ chọn] [tên-CSDL]",
+    "pg_dump -Fc -f <file.dump> <tên-CSDL>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-F, --format=c|d|t|p",
+     "giai": "Định dạng: `p` SQL thuần (mặc định), `c` custom nén, `d` thư mục (cho phép `-j`), `t` tar."
+    },
+    {
+     "co": "-f, --file=<file>",
+     "giai": "Ghi ra file/thư mục thay vì in ra màn hình."
+    },
+    {
+     "co": "-s, --schema-only",
+     "giai": "Chỉ sao cấu trúc (CREATE TABLE, index…), không có dữ liệu."
+    },
+    {
+     "co": "-a, --data-only",
+     "giai": "Chỉ sao dữ liệu, không có cấu trúc."
+    },
+    {
+     "co": "-t, --table=<mẫu>",
+     "giai": "Chỉ sao bảng khớp mẫu; lặp lại được nhiều lần. `-T` để loại trừ."
+    },
+    {
+     "co": "-j, --jobs=<N>",
+     "giai": "Dump song song N luồng — CHỈ dùng được với `-Fd`."
+    },
+    {
+     "co": "-c, --clean",
+     "giai": "Chèn lệnh DROP trước mỗi CREATE trong file (thường kèm `--if-exists`)."
+    },
+    {
+     "co": "-O, --no-owner",
+     "giai": "Không ghi lệnh đổi chủ sở hữu — tiện khi khôi phục sang máy có user khác."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In từng bước đang làm ra stderr."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sao lưu dạng custom (khuyên dùng)",
+     "lenh": "pg_dump -h localhost -U postgres -Fc -f shop.dump shop",
+     "giai": "File nén sẵn, khôi phục bằng `pg_restore`, chọn được từng bảng."
+    },
+    {
+     "tieuDe": "Sao lưu ra SQL đọc được và nén gzip theo ngày",
+     "lenh": "pg_dump -d shop | gzip > shop-$(date +%F).sql.gz",
+     "giai": "Tạo file như `shop-2026-11-30.sql.gz`. Khôi phục: `gunzip -c shop-2026-11-30.sql.gz | psql -d shop_moi`."
+    },
+    {
+     "tieuDe": "Xem tiến trình khi dump",
+     "lenh": "pg_dump -d shop -Fc -f shop.dump -v",
+     "giai": "`-v` in từng bước ra stderr — biết lệnh còn chạy hay đã treo.",
+     "ketQua": "pg_dump: last built-in OID is 16383\npg_dump: reading extensions\npg_dump: identifying extension members\npg_dump: reading schemas\npg_dump: reading user-defined tables\npg_dump: reading user-defined functions"
+    },
+    {
+     "tieuDe": "Chỉ lấy cấu trúc một bảng",
+     "lenh": "pg_dump -d shop -s -t users",
+     "giai": "In câu CREATE TABLE và index của bảng users — tiện để so sánh schema hai môi trường.",
+     "ketQua": "SET statement_timeout = 0;\nSET client_encoding = 'UTF8';\n...\nCREATE TABLE public.users (\n    id integer NOT NULL,\n    email text NOT NULL,\n    created_at timestamp with time zone DEFAULT now()\n);"
+    },
+    {
+     "tieuDe": "Dump CSDL nằm trong container Docker",
+     "lenh": "docker exec pg pg_dump -U postgres -Fc shop > shop.dump",
+     "giai": "KHÔNG dùng `-t`/`-it` ở đây: cấp terminal giả sẽ làm hỏng dữ liệu nhị phân của file custom."
+    },
+    {
+     "tieuDe": "Dump song song CSDL lớn",
+     "lenh": "pg_dump -d shop -Fd -j 4 -f shop_dir",
+     "giai": "Định dạng thư mục, 4 luồng cùng đọc các bảng khác nhau — nhanh hơn nhiều với CSDL vài chục GB."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "pg_dump: error: aborting because of server version mismatch",
+     "nguyenNhan": "pg_dump trên máy cũ hơn máy chủ (vd pg_dump 14 dump máy chủ 16). pg_dump chỉ dump được máy chủ cùng hoặc cũ hơn nó.",
+     "sua": "Cài pg_dump cùng bản chính với máy chủ, hoặc chạy pg_dump ngay trong container của máy chủ: `docker exec pg pg_dump ...`."
+    },
+    {
+     "loi": "pg_dump: error: query failed: ERROR:  permission denied for table users",
+     "nguyenNhan": "User dùng để dump không có quyền SELECT trên mọi bảng.",
+     "sua": "Dump bằng chủ sở hữu CSDL hoặc cấp quyền đọc: `GRANT pg_read_all_data TO backup_user;` (PostgreSQL 14+)."
+    },
+    {
+     "loi": "Khôi phục file .sql bằng psql cũ báo `invalid command \\restrict`",
+     "nguyenNhan": "pg_dump bản vá mới (từ 08/2025) chèn lệnh `\\restrict` vào file SQL thuần để chống chèn lệnh độc; psql cũ không hiểu lệnh này.",
+     "sua": "Khôi phục bằng psql cùng bản vá trở lên, hoặc dùng định dạng `-Fc` + `pg_restore`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "File dump chứa TOÀN BỘ dữ liệu (email, mật khẩu đã băm, đơn hàng…). Đừng để trong thư mục web, repo git hay chia sẻ công khai; đặt quyền `chmod 600`."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "File tạo bằng `-c/--clean` chứa lệnh DROP: chạy nó vào một CSDL có sẵn sẽ xoá bảng trùng tên ở đó trước khi tạo lại."
+    }
+   ],
+   "meo": [
+    "Sao lưu mà chưa từng thử khôi phục thì coi như chưa có sao lưu — định kỳ `pg_restore` thử vào một CSDL tạm.",
+    "`pg_restore -l shop.dump` cho xem mục lục bên trong file custom mà không cần khôi phục."
+   ],
+   "khacBiet": "Lệnh giống nhau trên mọi HĐH; trên Windows dùng `pg_dump.exe` trong thư mục `bin` của PostgreSQL và nên dùng `-f shop.dump` thay vì `>` (PowerShell cũ có thể đổi mã hoá khi chuyển hướng). MySQL tương đương: `mysqldump`.",
+   "lienQuan": [
+    "pg-restore",
+    "pg-dumpall",
+    "psql",
+    "mysqldump",
+    "mongodump"
+   ],
+   "muonLam": [
+    "sao lưu database postgres",
+    "backup postgres ra file",
+    "dump một bảng postgres",
+    "xuất cấu trúc database",
+    "backup postgres trong docker"
+   ],
+   "tuKhoa": [
+    "pg_dump",
+    "backup",
+    "postgres",
+    "dump",
+    "custom format",
+    "-Fc"
+   ]
+  },
+  {
+   "slug": "pg-restore",
+   "ten": "pg_restore",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Khôi phục CSDL PostgreSQL từ file dump dạng custom/thư mục/tar của pg_dump — chọn được từng bảng, chạy song song.",
+   "moTa": "pg_restore đọc file do `pg_dump -Fc/-Fd/-Ft` tạo ra và nạp lại vào một CSDL. Khác file SQL thuần (chạy bằng psql), file custom có mục lục nên bạn chọn được khôi phục một bảng, chỉ cấu trúc, hay chạy nhiều luồng. Không có `-d` thì pg_restore không nối CSDL mà in ra SQL — tiện để xem bên trong file có gì.",
+   "lienTuong": "Như tháo thùng hàng đóng gói sẵn theo danh mục: muốn lấy đúng hộp số 7 thì lấy, không phải đổ cả thùng ra sàn.",
+   "cuPhap": [
+    "pg_restore [tuỳ chọn] -d <CSDL-đích> <file-dump>",
+    "pg_restore -l <file-dump>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-d, --dbname=<CSDL>",
+     "giai": "CSDL đích để nạp vào (phải tồn tại sẵn, trừ khi dùng `-C`)."
+    },
+    {
+     "co": "-l, --list",
+     "giai": "In mục lục (các đối tượng trong file) rồi thoát, không khôi phục gì."
+    },
+    {
+     "co": "-j, --jobs=<N>",
+     "giai": "Khôi phục song song N luồng (file custom hoặc thư mục)."
+    },
+    {
+     "co": "-O, --no-owner",
+     "giai": "Bỏ qua lệnh đổi chủ sở hữu — dùng khi máy đích không có user giống máy nguồn."
+    },
+    {
+     "co": "-x, --no-privileges",
+     "giai": "Bỏ qua lệnh GRANT/REVOKE."
+    },
+    {
+     "co": "-t, --table=<tên>",
+     "giai": "Chỉ khôi phục bảng (hoặc view…) có tên này."
+    },
+    {
+     "co": "-c, --clean",
+     "giai": "XOÁ đối tượng có sẵn trong CSDL đích trước khi tạo lại; nên kèm `--if-exists`."
+    },
+    {
+     "co": "-C, --create",
+     "giai": "Tạo CSDL (theo tên ghi trong file) rồi nạp vào; khi đó `-d` chỉ là CSDL để nối ban đầu, vd `postgres`."
+    },
+    {
+     "co": "-e, --exit-on-error",
+     "giai": "Dừng ngay ở lỗi đầu tiên (mặc định pg_restore bỏ qua lỗi và chạy tiếp)."
+    },
+    {
+     "co": "-1, --single-transaction",
+     "giai": "Khôi phục trong một giao dịch: hoặc xong hết, hoặc không gì cả."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khôi phục vào một CSDL mới",
+     "lenh": "createdb shop_copy && pg_restore -d shop_copy --no-owner shop.dump",
+     "giai": "Cách an toàn nhất: nạp vào CSDL mới, kiểm tra xong mới tính chuyện thay CSDL cũ."
+    },
+    {
+     "tieuDe": "Xem trong file dump có gì",
+     "lenh": "pg_restore -l shop.dump",
+     "giai": "Phần đầu cho biết thời điểm tạo và phiên bản; phía dưới là từng bảng, sequence, index.",
+     "ketQua": ";\n; Archive created at 2026-11-29 19:25:03 UTC\n;     dbname: shop\n;     TOC Entries: 20\n;     Compression: gzip\n;     Format: CUSTOM\n;\n218; 1259 16398 TABLE public orders postgres\n216; 1259 16386 TABLE public users postgres"
+    },
+    {
+     "tieuDe": "Khôi phục có in tiến trình",
+     "lenh": "pg_restore -d shop_copy --no-owner -v shop.dump",
+     "giai": "Thấy từng đối tượng đang được tạo.",
+     "ketQua": "pg_restore: connecting to database for restore\npg_restore: creating TABLE \"public.orders\"\npg_restore: creating SEQUENCE \"public.orders_id_seq\"\npg_restore: creating TABLE \"public.users\"\npg_restore: creating SEQUENCE \"public.users_id_seq\""
+    },
+    {
+     "tieuDe": "Chỉ lấy lại dữ liệu một bảng",
+     "lenh": "pg_restore -d shop_copy -a -t users shop.dump",
+     "giai": "`-a` chỉ dữ liệu, `-t users` chỉ bảng users — cứu một bảng lỡ xoá nhầm mà không đụng phần còn lại."
+    },
+    {
+     "tieuDe": "Khôi phục song song CSDL lớn",
+     "lenh": "pg_restore -d shop_copy -j 4 --no-owner shop.dump",
+     "giai": "4 luồng cùng nạp dữ liệu và dựng index, nhanh hơn rõ rệt."
+    },
+    {
+     "tieuDe": "Đổi file custom thành SQL đọc được",
+     "lenh": "pg_restore -f shop.sql shop.dump",
+     "giai": "Không có `-d` nên không chạm CSDL nào, chỉ ghi ra file SQL để đọc hoặc sửa tay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "pg_restore: error: input file appears to be a text format dump. Please use psql.",
+     "nguyenNhan": "File là SQL thuần (pg_dump không có `-F`), pg_restore không đọc được loại này.",
+     "sua": "Khôi phục bằng `psql -d shop_copy -f shop.sql`."
+    },
+    {
+     "loi": "pg_restore: error: could not execute query: ERROR:  role \"app\" does not exist",
+     "nguyenNhan": "File ghi chủ sở hữu là user `app` nhưng máy đích không có user này.",
+     "sua": "Thêm `--no-owner` (và `--no-privileges`), hoặc tạo user trước bằng `createuser app`."
+    },
+    {
+     "loi": "pg_restore: error: unsupported version (1.15) in file header",
+     "nguyenNhan": "pg_restore cũ hơn pg_dump đã tạo file.",
+     "sua": "Dùng pg_restore cùng bản hoặc mới hơn pg_dump đã tạo file (bản mới đọc được file của bản cũ)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`-c/--clean` XOÁ bảng, view, hàm… trùng tên trong CSDL đích rồi mới tạo lại từ file. Gõ nhầm `-d` sang CSDL production là mất dữ liệu mới nhất ở đó. Khôi phục vào CSDL mới trước, kiểm xong mới thay."
+    }
+   ],
+   "meo": [
+    "Mặc định pg_restore gặp lỗi vẫn chạy tiếp rồi báo `warning: errors ignored on restore: N` ở cuối — luôn đọc dòng này, hoặc dùng `-e` để dừng ngay.",
+    "Muốn bỏ vài đối tượng: `pg_restore -l shop.dump > toc.txt`, xoá/thêm dấu `;` đầu dòng cần bỏ, rồi `pg_restore -L toc.txt -d shop_copy shop.dump`."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH. MySQL không có công cụ riêng: file của mysqldump là SQL, khôi phục bằng `mysql < file.sql`.",
+   "lienQuan": [
+    "pg-dump",
+    "createdb",
+    "psql",
+    "pg-dumpall",
+    "mongorestore"
+   ],
+   "muonLam": [
+    "khôi phục database postgres",
+    "restore file dump postgres",
+    "lấy lại một bảng từ backup",
+    "xem nội dung file dump"
+   ],
+   "tuKhoa": [
+    "pg_restore",
+    "restore",
+    "postgres",
+    "backup",
+    "dump",
+    "-Fc"
+   ]
+  },
+  {
+   "slug": "pg-dumpall",
+   "ten": "pg_dumpall",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sao lưu cả cụm PostgreSQL: mọi CSDL cùng user/role và tablespace, ra một file SQL thuần.",
+   "moTa": "pg_dumpall gọi pg_dump cho từng CSDL và thêm phần mà pg_dump không lấy: role (user), mật khẩu đã băm, tablespace. Kết quả luôn là SQL thuần, khôi phục bằng psql. Cách dùng phổ biến nhất là `-g` (chỉ lấy phần toàn cục) kết hợp pg_dump `-Fc` cho từng CSDL.",
+   "lienTuong": "Như chuyển cả nhà sang nhà mới: không chỉ đóng thùng đồ từng phòng (từng CSDL) mà còn mang theo sổ hộ khẩu và chùm chìa khoá (user, quyền).",
+   "cuPhap": [
+    "pg_dumpall [tuỳ chọn] -f <file.sql>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-g, --globals-only",
+     "giai": "Chỉ sao role và tablespace, không sao dữ liệu CSDL nào."
+    },
+    {
+     "co": "-r, --roles-only",
+     "giai": "Chỉ sao role (user)."
+    },
+    {
+     "co": "-f, --file=<file>",
+     "giai": "Ghi ra file thay vì màn hình."
+    },
+    {
+     "co": "--no-role-passwords",
+     "giai": "Không lấy mật khẩu — dùng được khi user dump không phải superuser."
+    },
+    {
+     "co": "--exclude-database=<mẫu>",
+     "giai": "Bỏ qua CSDL khớp mẫu (từ PostgreSQL 12)."
+    },
+    {
+     "co": "-c, --clean",
+     "giai": "Chèn lệnh DROP DATABASE/ROLE trước khi tạo lại."
+    },
+    {
+     "co": "--if-exists",
+     "giai": "Dùng `DROP ... IF EXISTS` (đi kèm `-c`)."
+    },
+    {
+     "co": "-s, --schema-only",
+     "giai": "Chỉ cấu trúc của mọi CSDL, không dữ liệu."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sao lưu toàn bộ cụm",
+     "lenh": "pg_dumpall -U postgres -f cluster.sql",
+     "giai": "Cần quyền superuser. File có thể rất lớn vì là SQL thuần, không nén."
+    },
+    {
+     "tieuDe": "Chỉ sao user và quyền",
+     "lenh": "pg_dumpall -U postgres -g -f globals.sql",
+     "giai": "Kết hợp với `pg_dump -Fc` từng CSDL — đây là cách sao lưu chuẩn của nhiều đội vận hành.",
+     "ketQua": "--\n-- PostgreSQL database cluster dump\n--\n\nSET default_transaction_read_only = off;\n\n--\n-- Roles\n--\n\nCREATE ROLE postgres;\nALTER ROLE postgres WITH SUPERUSER INHERIT CREATEROLE CREATEDB LOGIN REPLICATION BYPASSRLS;"
+    },
+    {
+     "tieuDe": "Sao lưu cụm trong container rồi nén",
+     "lenh": "docker exec pg pg_dumpall -U postgres | gzip > cluster-$(date +%F).sql.gz",
+     "giai": "Không dùng `-t` khi chuyển hướng ra file."
+    },
+    {
+     "tieuDe": "Khôi phục lên cụm mới",
+     "lenh": "psql -U postgres -d postgres -f cluster.sql",
+     "giai": "Nối vào CSDL `postgres` rồi để file tự tạo các CSDL khác. Báo lỗi `role \"postgres\" already exists` ở đầu là bình thường."
+    },
+    {
+     "tieuDe": "Lấy danh sách user không kèm mật khẩu",
+     "lenh": "pg_dumpall -U postgres -r --no-role-passwords",
+     "giai": "In ra các lệnh CREATE ROLE để xem ai có quyền gì mà không làm lộ hash mật khẩu.",
+     "ketQua": "--\n-- Roles\n--\n\nCREATE ROLE app;\nALTER ROLE app WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS;\nCREATE ROLE postgres;\nALTER ROLE postgres WITH SUPERUSER INHERIT CREATEROLE CREATEDB LOGIN REPLICATION BYPASSRLS;"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR:  permission denied for table pg_authid",
+     "nguyenNhan": "Chạy bằng user không phải superuser nên không đọc được bảng chứa mật khẩu.",
+     "sua": "Chạy bằng superuser, hoặc thêm `--no-role-passwords`."
+    },
+    {
+     "loi": "Muốn khôi phục bằng pg_restore nhưng báo file là text format",
+     "nguyenNhan": "pg_dumpall chỉ xuất SQL thuần, không có `-Fc`.",
+     "sua": "Khôi phục bằng `psql -f`; muốn dùng pg_restore thì sao từng CSDL bằng `pg_dump -Fc`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "File chứa hash mật khẩu của mọi user và toàn bộ dữ liệu. Bảo vệ như bảo vệ chính máy chủ: `chmod 600`, không đưa lên git."
+    },
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "File tạo bằng `-c` chứa `DROP DATABASE`: chạy nó vào một cụm đang dùng sẽ xoá các CSDL trùng tên trước khi tạo lại."
+    }
+   ],
+   "meo": [
+    "Cùng thời điểm, pg_dumpall dump từng CSDL lần lượt — các CSDL không nhất quán với nhau về thời gian. Cần ảnh chụp toàn cụm chính xác thì dùng `pg_basebackup`."
+   ],
+   "khacBiet": "MySQL tương đương: `mysqldump --all-databases`. MongoDB: `mongodump` không chỉ định `--db`.",
+   "lienQuan": [
+    "pg-dump",
+    "pg-restore",
+    "psql",
+    "mysqldump"
+   ],
+   "muonLam": [
+    "sao lưu tất cả database postgres",
+    "backup user postgres",
+    "chuyển postgres sang máy mới",
+    "dump toàn bộ cụm postgres"
+   ],
+   "tuKhoa": [
+    "pg_dumpall",
+    "globals",
+    "roles",
+    "backup",
+    "postgres cluster"
+   ]
+  },
+  {
+   "slug": "createdb",
+   "ten": "createdb",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo CSDL PostgreSQL mới ngay từ shell — lối tắt cho câu SQL CREATE DATABASE.",
+   "moTa": "createdb nối tới máy chủ PostgreSQL và chạy `CREATE DATABASE` giúp bạn. Hay dùng trong script khởi tạo dự án, trước khi khôi phục bản sao lưu, hoặc tạo CSDL test. Muốn chọn chủ sở hữu, mã hoá hay mẫu (template) thì thêm cờ tương ứng.",
+   "lienTuong": "Như dựng thêm một kệ trống trong kho: chưa có hàng, nhưng đã có chỗ và biển tên.",
+   "cuPhap": [
+    "createdb [tuỳ chọn] <tên-CSDL> [mô-tả]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-O, --owner=<user>",
+     "giai": "User sở hữu CSDL mới."
+    },
+    {
+     "co": "-E, --encoding=<mã>",
+     "giai": "Bảng mã ký tự, vd `UTF8`."
+    },
+    {
+     "co": "-T, --template=<mẫu>",
+     "giai": "CSDL mẫu để chép; `template0` là mẫu sạch, bắt buộc khi đổi encoding/locale khác mẫu mặc định."
+    },
+    {
+     "co": "-l, --locale=<locale>",
+     "giai": "Quy tắc sắp xếp/so sánh chữ, vd `C.UTF-8`."
+    },
+    {
+     "co": "-e, --echo",
+     "giai": "In câu SQL thật mà createdb gửi lên máy chủ."
+    },
+    {
+     "co": "-h, -p, -U",
+     "giai": "Máy chủ, cổng, user để kết nối — như psql."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo CSDL trên máy mình",
+     "lenh": "createdb shop",
+     "giai": "Không in gì nghĩa là thành công. Kiểm lại bằng `psql -l`."
+    },
+    {
+     "tieuDe": "Tạo CSDL cho user ứng dụng",
+     "lenh": "createdb -O app shop_dev",
+     "giai": "User `app` toàn quyền trên CSDL này mà không cần là superuser."
+    },
+    {
+     "tieuDe": "Xem câu SQL thật được gửi",
+     "lenh": "createdb -e shop_test",
+     "giai": "Học được rằng createdb chỉ là vỏ bọc cho `CREATE DATABASE`.",
+     "ketQua": "SELECT pg_catalog.set_config('search_path', '', false);\nCREATE DATABASE shop_test;"
+    },
+    {
+     "tieuDe": "Tạo CSDL UTF8 từ mẫu sạch",
+     "lenh": "createdb -T template0 -E UTF8 -l C.UTF-8 shop_utf8",
+     "giai": "Dùng khi cần encoding/locale khác mẫu mặc định của máy chủ."
+    },
+    {
+     "tieuDe": "Tạo CSDL trong container Docker",
+     "lenh": "docker exec pg createdb -U postgres shop_test",
+     "giai": "Tạo nhanh CSDL test mà không cần mở psql."
+    },
+    {
+     "tieuDe": "Tạo lại khi đã tồn tại",
+     "lenh": "createdb shop",
+     "giai": "Gặp CSDL trùng tên thì lệnh báo lỗi và không đụng gì CSDL cũ.",
+     "ketQua": "createdb: error: database creation failed: ERROR:  database \"shop\" already exists"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "createdb: error: database creation failed: ERROR:  permission denied to create database",
+     "nguyenNhan": "User đang dùng không có quyền CREATEDB.",
+     "sua": "Nhờ superuser chạy `ALTER ROLE app CREATEDB;`, hoặc tạo bằng `-U postgres`."
+    },
+    {
+     "loi": "createdb: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: No such file or directory",
+     "nguyenNhan": "Máy chủ chưa chạy hoặc nằm trong Docker.",
+     "sua": "Thêm `-h localhost` để đi qua TCP, hoặc khởi động PostgreSQL."
+    },
+    {
+     "loi": "ERROR:  new encoding (UTF8) is incompatible with the encoding of the template database (SQL_ASCII)",
+     "nguyenNhan": "Đổi encoding nhưng vẫn chép từ `template1`.",
+     "sua": "Thêm `-T template0`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Tên CSDL nên viết thường, không dấu, dùng `_` — tránh phải đặt trong ngoặc kép ở mọi câu SQL."
+   ],
+   "khacBiet": "MySQL: `mysqladmin create shop` hoặc `CREATE DATABASE shop;`. MongoDB không cần tạo trước: CSDL tự sinh khi ghi dữ liệu đầu tiên.",
+   "lienQuan": [
+    "dropdb",
+    "psql",
+    "pg-restore",
+    "mysqladmin"
+   ],
+   "muonLam": [
+    "tạo database postgres",
+    "tạo database mới cho dự án",
+    "tạo database test"
+   ],
+   "tuKhoa": [
+    "createdb",
+    "create database",
+    "postgres",
+    "template0"
+   ]
+  },
+  {
+   "slug": "dropdb",
+   "ten": "dropdb",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xoá VĨNH VIỄN một CSDL PostgreSQL cùng mọi bảng, dữ liệu bên trong — không có thùng rác.",
+   "moTa": "dropdb là vỏ bọc của `DROP DATABASE`: nó xoá toàn bộ CSDL, kể cả bảng, dữ liệu, hàm, quyền. Không có bước hoàn tác; chỉ cứu được từ bản sao lưu. Mặc định lệnh bị từ chối khi còn phiên khác đang nối vào CSDL đó.",
+   "lienTuong": "Như đập bỏ cả kệ hàng lẫn hàng trên kệ: không có chuyện nhặt lại món nào.",
+   "cuPhap": [
+    "dropdb [tuỳ chọn] <tên-CSDL>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i, --interactive",
+     "giai": "Hỏi xác nhận trước khi xoá — nên luôn dùng khi gõ tay."
+    },
+    {
+     "co": "--if-exists",
+     "giai": "Không báo lỗi nếu CSDL không tồn tại (tiện trong script dọn CSDL test)."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Ngắt mọi phiên đang nối vào CSDL rồi xoá (PostgreSQL 13+)."
+    },
+    {
+     "co": "-e, --echo",
+     "giai": "In câu SQL được gửi."
+    },
+    {
+     "co": "-h, -p, -U",
+     "giai": "Máy chủ, cổng, user để kết nối."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xoá CSDL test có hỏi lại",
+     "lenh": "dropdb -i shop_test",
+     "giai": "Gõ `y` mới xoá. Đọc kỹ tên trong câu hỏi trước khi trả lời.",
+     "ketQua": "Database \"shop_test\" will be permanently removed.\nAre you sure? (y/n)"
+    },
+    {
+     "tieuDe": "Dọn CSDL test trong script",
+     "lenh": "dropdb --if-exists shop_test",
+     "giai": "CSDL không tồn tại thì chỉ in thông báo và trả mã 0, script chạy tiếp.",
+     "ketQua": "NOTICE:  database \"shop_test\" does not exist, skipping"
+    },
+    {
+     "tieuDe": "Xem câu SQL thật",
+     "lenh": "dropdb -e -i shop_test",
+     "giai": "In ra `DROP DATABASE shop_test;` sau khi bạn xác nhận."
+    },
+    {
+     "tieuDe": "Sao lưu trước rồi mới xoá",
+     "lenh": "pg_dump -Fc -f shop_test-truoc-khi-xoa.dump shop_test && dropdb -i shop_test",
+     "giai": "`&&` bảo đảm chỉ xoá khi sao lưu thành công."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "dropdb: error: database removal failed: ERROR:  database \"shop_test\" is being accessed by other users",
+     "nguyenNhan": "Còn ứng dụng, psql hoặc Prisma Studio đang nối vào CSDL.",
+     "sua": "Tắt ứng dụng đang nối; nếu chắc chắn được phép thì dùng `dropdb -f` (PostgreSQL 13+) để ngắt các phiên."
+    },
+    {
+     "loi": "dropdb: error: database removal failed: ERROR:  database \"shop_tset\" does not exist",
+     "nguyenNhan": "Gõ sai tên.",
+     "sua": "Xem tên đúng bằng `psql -l`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Xoá vĩnh viễn toàn bộ CSDL, không hoàn tác được. Luôn dùng `-i`, đọc kỹ tên, kiểm `-h` để chắc không nối nhầm máy production, và có bản `pg_dump` mới trước khi xoá."
+    },
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`-f/--force` ngắt kết nối của mọi người đang dùng CSDL đó — trên máy dùng chung là làm sập ứng dụng của người khác."
+    }
+   ],
+   "meo": [
+    "Đặt tên CSDL thử có hậu tố `_test`/`_tmp` để nhìn là biết xoá được, không nhầm với CSDL thật."
+   ],
+   "khacBiet": "MySQL: `mysqladmin drop shop` (có hỏi lại) hoặc `DROP DATABASE shop;`. MongoDB: `db.dropDatabase()` trong mongosh.",
+   "lienQuan": [
+    "createdb",
+    "pg-dump",
+    "psql",
+    "mysqladmin"
+   ],
+   "muonLam": [
+    "xoá database postgres",
+    "xoá database test",
+    "xoá database đang có người dùng"
+   ],
+   "tuKhoa": [
+    "dropdb",
+    "drop database",
+    "postgres",
+    "delete database"
+   ]
+  },
+  {
+   "slug": "pg-isready",
+   "ten": "pg_isready",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Hỏi nhanh máy chủ PostgreSQL đã sẵn sàng nhận kết nối chưa — dùng cho healthcheck và script chờ CSDL.",
+   "moTa": "pg_isready chỉ kiểm máy chủ có đang nhận kết nối hay không, không cần mật khẩu và không chạy SQL. Nó trả mã thoát: 0 = sẵn sàng, 1 = đang từ chối (vd đang khởi động), 2 = không phản hồi, 3 = không thử được (tham số sai). Vì vậy rất hợp cho healthcheck Docker và vòng lặp chờ CSDL trước khi chạy migration.",
+   "lienTuong": "Như gõ cửa hỏi \"có ai ở nhà không?\" — chỉ cần nghe tiếng đáp, chưa cần vào nhà nói chuyện.",
+   "cuPhap": [
+    "pg_isready [-h máy] [-p cổng] [-U user] [-d CSDL] [-t giây] [-q]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-h, --host=<máy>",
+     "giai": "Máy chủ cần kiểm."
+    },
+    {
+     "co": "-p, --port=<cổng>",
+     "giai": "Cổng, mặc định 5432."
+    },
+    {
+     "co": "-U, --username=<user>",
+     "giai": "Tên user ghi trong yêu cầu (chỉ để khỏi sinh log lỗi phía máy chủ, không kiểm mật khẩu)."
+    },
+    {
+     "co": "-d, --dbname=<CSDL>",
+     "giai": "Tên CSDL ghi trong yêu cầu."
+    },
+    {
+     "co": "-t, --timeout=<giây>",
+     "giai": "Chờ tối đa bao lâu, mặc định 3 giây; 0 là chờ mãi."
+    },
+    {
+     "co": "-q, --quiet",
+     "giai": "Không in gì, chỉ trả mã thoát — dùng trong script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm máy chủ trên máy mình",
+     "lenh": "pg_isready -h localhost -p 5432",
+     "giai": "Sẵn sàng thì mã thoát là 0.",
+     "ketQua": "localhost:5432 - accepting connections"
+    },
+    {
+     "tieuDe": "Khi máy chủ chưa chạy",
+     "lenh": "pg_isready -h localhost -p 5433; echo $?",
+     "giai": "Mã 2 nghĩa là không có gì trả lời ở cổng đó.",
+     "ketQua": "localhost:5433 - no response\n2"
+    },
+    {
+     "tieuDe": "Chờ CSDL lên rồi mới chạy migration",
+     "lenh": "until pg_isready -h localhost -p 5432 -q; do sleep 1; done; npx prisma migrate deploy",
+     "giai": "Vòng lặp gõ cửa mỗi giây, CSDL sẵn sàng mới đi tiếp — tránh lỗi khi container CSDL khởi động chậm."
+    },
+    {
+     "tieuDe": "Healthcheck trong docker-compose",
+     "lenh": "docker exec pg pg_isready -U postgres -d shop",
+     "giai": "Trong compose viết `test: [\"CMD-SHELL\", \"pg_isready -U postgres -d shop\"]` để service khác `depends_on: condition: service_healthy`."
+    },
+    {
+     "tieuDe": "Kiểm máy chủ từ xa có giới hạn thời gian",
+     "lenh": "pg_isready -h 203.0.113.10 -p 5432 -t 5",
+     "giai": "Chờ tối đa 5 giây — phân biệt được \"tường lửa chặn\" (no response) với \"sai mật khẩu\" (pg_isready vẫn báo accepting)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "/var/run/postgresql:5432 - no response",
+     "nguyenNhan": "Không có `-h` nên kiểm qua socket cục bộ, mà PostgreSQL không chạy trên máy (hoặc chạy trong Docker).",
+     "sua": "Thêm `-h localhost` hoặc IP máy chủ."
+    },
+    {
+     "loi": "localhost:5432 - rejecting connections",
+     "nguyenNhan": "Máy chủ đang khởi động, đang tắt hoặc đang khôi phục.",
+     "sua": "Chờ vài giây rồi kiểm lại; nếu kéo dài thì xem log PostgreSQL."
+    },
+    {
+     "loi": "pg_isready báo accepting nhưng ứng dụng vẫn không đăng nhập được",
+     "nguyenNhan": "pg_isready không kiểm mật khẩu hay quyền, chỉ kiểm máy chủ có nhận kết nối.",
+     "sua": "Thử thật bằng `psql -h ... -U ... -d ... -c \"SELECT 1\"`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong script, dựa vào mã thoát (`$?`) chứ đừng so chuỗi chữ in ra — chữ có thể đổi giữa các phiên bản."
+   ],
+   "khacBiet": "MySQL tương đương: `mysqladmin ping` (in `mysqld is alive`). Redis: `redis-cli ping` (in `PONG`).",
+   "lienQuan": [
+    "psql",
+    "mysqladmin",
+    "redis-cli",
+    "docker-compose-up",
+    "prisma-migrate-deploy"
+   ],
+   "muonLam": [
+    "kiểm tra postgres đã chạy chưa",
+    "chờ database sẵn sàng",
+    "healthcheck postgres docker"
+   ],
+   "tuKhoa": [
+    "pg_isready",
+    "healthcheck",
+    "postgres",
+    "wait for db",
+    "exit code"
+   ]
+  },
+  {
+   "slug": "pgbench",
+   "ten": "pgbench",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Đo tải PostgreSQL: giả lập nhiều client chạy giao dịch cùng lúc, báo số giao dịch/giây (tps) và độ trễ.",
+   "moTa": "pgbench đi kèm PostgreSQL, dùng để đo máy chủ chịu được bao nhiêu giao dịch mỗi giây. Bước 1 `-i` tạo 4 bảng mẫu `pgbench_*` với lượng dữ liệu theo hệ số `-s`; bước 2 chạy bài thử với số client, số luồng và thời gian tuỳ chọn. Bạn cũng tự viết được file kịch bản SQL để đo đúng truy vấn của ứng dụng mình.",
+   "lienTuong": "Như cho 50 người cùng xếp hàng mua vé một lúc để xem quầy bán được bao nhiêu vé mỗi phút trước ngày mở bán thật.",
+   "cuPhap": [
+    "pgbench -i [-s hệ-số] <CSDL>",
+    "pgbench [-c client] [-j luồng] [-T giây] <CSDL>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i, --initialize",
+     "giai": "Tạo (xoá rồi tạo lại) các bảng `pgbench_accounts`, `pgbench_branches`, `pgbench_tellers`, `pgbench_history`."
+    },
+    {
+     "co": "-s, --scale=<N>",
+     "giai": "Hệ số dữ liệu khi `-i`: mỗi đơn vị là 100.000 dòng trong `pgbench_accounts`."
+    },
+    {
+     "co": "-c, --client=<N>",
+     "giai": "Số client giả lập chạy đồng thời."
+    },
+    {
+     "co": "-j, --jobs=<N>",
+     "giai": "Số luồng của pgbench (thường ≤ số nhân CPU máy chạy pgbench)."
+    },
+    {
+     "co": "-T, --time=<giây>",
+     "giai": "Chạy trong bấy nhiêu giây."
+    },
+    {
+     "co": "-t, --transactions=<N>",
+     "giai": "Mỗi client chạy N giao dịch (thay cho `-T`)."
+    },
+    {
+     "co": "-S, --select-only",
+     "giai": "Chỉ đọc (SELECT) — đo tải đọc thuần."
+    },
+    {
+     "co": "-P, --progress=<giây>",
+     "giai": "In tiến độ sau mỗi bấy nhiêu giây."
+    },
+    {
+     "co": "-f, --file=<file>",
+     "giai": "Dùng kịch bản SQL tự viết thay cho bài mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo CSDL thử và dữ liệu mẫu",
+     "lenh": "createdb bench && pgbench -i -s 10 bench",
+     "giai": "Hệ số 10 ⇒ 1 triệu dòng tài khoản. Luôn làm trên CSDL riêng.",
+     "ketQua": "creating tables...\ngenerating data (client-side)...\nvacuuming...\ncreating primary keys...\ndone in 2.41 s (drop tables 0.00 s, create tables 0.01 s, client-side generate 1.62 s, vacuum 0.33 s, primary keys 0.45 s)."
+    },
+    {
+     "tieuDe": "Đo 4 client trong 60 giây",
+     "lenh": "pgbench -c 4 -j 2 -T 60 bench",
+     "giai": "Dòng quan trọng nhất là `tps` và `latency average`.",
+     "ketQua": "transaction type: <builtin: TPC-B (sort of)>\nscaling factor: 10\nquery mode: simple\nnumber of clients: 4\nnumber of threads: 2\nduration: 60 s\nnumber of transactions actually processed: 219836\nnumber of failed transactions: 0 (0.000%)\nlatency average = 1.092 ms\ntps = 3663.639984 (without initial connection time)"
+    },
+    {
+     "tieuDe": "Xem tiến độ mỗi 5 giây",
+     "lenh": "pgbench -c 8 -j 4 -T 30 -P 5 bench",
+     "giai": "Thấy tps có ổn định hay tụt dần theo thời gian.",
+     "ketQua": "progress: 5.0 s, 3888.0 tps, lat 0.512 ms stddev 0.481, 0 failed\nprogress: 10.0 s, 4127.0 tps, lat 0.483 ms stddev 0.184, 0 failed"
+    },
+    {
+     "tieuDe": "Đo tải chỉ đọc",
+     "lenh": "pgbench -c 16 -j 4 -T 30 -S bench",
+     "giai": "Giả lập trang web chủ yếu đọc dữ liệu."
+    },
+    {
+     "tieuDe": "Đo truy vấn của chính ứng dụng",
+     "lenh": "pgbench -c 8 -j 4 -T 30 -f doc-don-hang.sql bench",
+     "giai": "File chứa truy vấn thật, có thể dùng biến ngẫu nhiên, vd dòng `\\set uid random(1, 100000)` rồi `SELECT * FROM pgbench_accounts WHERE aid = :uid;`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR:  relation \"pgbench_branches\" does not exist",
+     "nguyenNhan": "Chưa chạy bước khởi tạo `-i` trên CSDL này.",
+     "sua": "Chạy `pgbench -i -s 10 bench` trước."
+    },
+    {
+     "loi": "tps rất cao nhưng không giống thực tế",
+     "nguyenNhan": "Chạy pgbench ngay trên máy chủ CSDL, dữ liệu nhỏ nằm gọn trong RAM, hoặc thời gian thử quá ngắn.",
+     "sua": "Chạy từ máy khác, chọn `-s` để dữ liệu lớn hơn RAM nếu muốn đo đĩa, chạy ít nhất vài phút."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`pgbench -i` XOÁ rồi tạo lại các bảng tên `pgbench_*`; còn bài thử tạo tải nặng làm chậm mọi người dùng chung máy chủ. Chỉ chạy trên CSDL và máy dành riêng để thử, không chạy vào production."
+    }
+   ],
+   "meo": [
+    "So sánh trước/sau khi chỉnh cấu hình (shared_buffers, chỉ mục…) bằng cùng một lệnh pgbench — một con số đơn lẻ không nói lên nhiều."
+   ],
+   "khacBiet": "MySQL có công cụ riêng `mysqlslap` hoặc `sysbench`. Trên Windows pgbench nằm sẵn trong thư mục `bin` của bộ cài PostgreSQL.",
+   "lienQuan": [
+    "psql",
+    "createdb",
+    "dropdb",
+    "pg-isready"
+   ],
+   "muonLam": [
+    "đo hiệu năng postgres",
+    "benchmark database",
+    "kiểm tra postgres chịu tải bao nhiêu",
+    "đo tps postgres"
+   ],
+   "tuKhoa": [
+    "pgbench",
+    "benchmark",
+    "tps",
+    "load test",
+    "latency",
+    "postgres"
+   ]
+  },
+  {
+   "slug": "mysql",
+   "ten": "mysql",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Trình khách dòng lệnh của MySQL/MariaDB: đăng nhập, chạy câu SQL, nạp file .sql vào CSDL.",
+   "moTa": "Lệnh mysql mở phiên làm việc với máy chủ MySQL hoặc MariaDB. Bạn gõ SQL kết thúc bằng `;` (hoặc `\\G` để xem dọc), hay chạy một câu bằng `-e`, hay nạp cả file bằng dấu `<`. Lưu ý quan trọng: `-p` phải dính liền mật khẩu (`-pMatKhau`) hoặc để trống để được hỏi.",
+   "lienTuong": "Như quầy giao dịch ngân hàng: trình thẻ (user, mật khẩu), nói yêu cầu (SQL), nhân viên trả kết quả qua ô kính.",
+   "cuPhap": [
+    "mysql [tuỳ chọn] [tên-CSDL]",
+    "mysql [tuỳ chọn] <tên-CSDL> < file.sql"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --user=<user>",
+     "giai": "Tên đăng nhập."
+    },
+    {
+     "co": "-p, --password[=<mk>]",
+     "giai": "Hỏi mật khẩu (để trống). Nếu ghi kèm thì phải DÍNH LIỀN: `-psecret`; `-p secret` sẽ hiểu `secret` là tên CSDL."
+    },
+    {
+     "co": "-h, --host=<máy>",
+     "giai": "Máy chủ. `localhost` đi qua socket, `127.0.0.1` đi qua TCP — khác nhau khi dùng Docker."
+    },
+    {
+     "co": "-P, --port=<cổng>",
+     "giai": "Cổng TCP, mặc định 3306 (P viết HOA, khác `-p` mật khẩu)."
+    },
+    {
+     "co": "-D, --database=<CSDL>",
+     "giai": "CSDL dùng ngay khi vào (giống ghi tên CSDL ở cuối lệnh)."
+    },
+    {
+     "co": "-e, --execute=<SQL>",
+     "giai": "Chạy câu SQL rồi thoát."
+    },
+    {
+     "co": "-N, --skip-column-names",
+     "giai": "Không in tên cột."
+    },
+    {
+     "co": "-B, --batch",
+     "giai": "Kết quả phân cách bằng tab, không vẽ khung — hợp cho script."
+    },
+    {
+     "co": "-E, --vertical",
+     "giai": "In mỗi cột một dòng (như kết thúc câu bằng `\\G`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập máy chủ trên máy mình",
+     "lenh": "mysql -u root -p",
+     "giai": "Gõ mật khẩu khi được hỏi (không hiện ký tự). Thoát bằng `exit` hoặc `\\q`."
+    },
+    {
+     "tieuDe": "Xem danh sách CSDL",
+     "lenh": "mysql -u root -p -e \"SHOW DATABASES;\"",
+     "giai": "Chạy xong là thoát luôn.",
+     "ketQua": "+--------------------+\n| Database           |\n+--------------------+\n| information_schema |\n| mysql              |\n| performance_schema |\n| shop               |\n| sys                |\n+--------------------+"
+    },
+    {
+     "tieuDe": "Truy vấn một CSDL cụ thể",
+     "lenh": "mysql -h 127.0.0.1 -P 3306 -u app -p shop -e \"SELECT id, email FROM users;\"",
+     "giai": "`127.0.0.1` ép đi qua TCP — cần thiết khi MySQL chạy trong Docker và map cổng 3306 ra máy.",
+     "ketQua": "+----+-------------------+\n| id | email             |\n+----+-------------------+\n|  1 | user1@example.com |\n|  2 | user2@example.com |\n|  3 | user3@example.com |\n+----+-------------------+"
+    },
+    {
+     "tieuDe": "Lấy một giá trị cho script",
+     "lenh": "mysql -u app -p -N -B -e \"SELECT COUNT(*) FROM shop.users\"",
+     "giai": "`-N -B` bỏ khung và tên cột, chỉ còn con số.",
+     "ketQua": "3"
+    },
+    {
+     "tieuDe": "Nạp file SQL vào CSDL",
+     "lenh": "mysql -u app -p shop < schema.sql",
+     "giai": "Dùng để khôi phục bản `mysqldump` hoặc chạy script tạo bảng."
+    },
+    {
+     "tieuDe": "Vào MySQL trong container Docker",
+     "lenh": "docker exec -it mysql mysql -u root -p",
+     "giai": "`mysql` đầu tiên là tên container, `mysql` thứ hai là lệnh."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR 1045 (28000): Access denied for user 'app'@'localhost' (using password: YES)",
+     "nguyenNhan": "Sai mật khẩu, hoặc user chỉ được tạo cho host khác (vd `'app'@'%'` khác `'app'@'localhost'`).",
+     "sua": "Kiểm lại mật khẩu; xem các host của user bằng `SELECT user, host FROM mysql.user;` (cần quyền admin)."
+    },
+    {
+     "loi": "ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)",
+     "nguyenNhan": "Dùng `localhost` nên client tìm socket, mà máy chủ chưa chạy hoặc đang ở trong Docker.",
+     "sua": "Dùng `-h 127.0.0.1 -P 3306` để đi qua TCP, hoặc khởi động dịch vụ MySQL."
+    },
+    {
+     "loi": "ERROR 1049 (42000): Unknown database 'shopp'",
+     "nguyenNhan": "Gõ sai tên CSDL — hoặc viết `-p shopp` có dấu cách nên `shopp` bị hiểu là tên CSDL.",
+     "sua": "Xem tên đúng bằng `SHOW DATABASES;`; nhớ `-p` không có dấu cách sau nó."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Ghi mật khẩu thẳng trên dòng lệnh (`-psecret`) làm nó lộ trong lịch sử shell và danh sách tiến trình. Dùng `-p` trống để được hỏi, hoặc file `~/.my.cnf` quyền 600."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "`mysql ... < file.sql` chạy mọi câu trong file lên CSDL, kể cả `DROP TABLE` có sẵn trong file dump. Kiểm đúng máy và đúng CSDL trước khi nạp."
+    }
+   ],
+   "meo": [
+    "Kết thúc câu bằng `\\G` thay cho `;` để xem dọc từng cột — dễ đọc khi bảng nhiều cột.",
+    "Bật chế độ an toàn cho người mới: `mysql --safe-updates ...` chặn UPDATE/DELETE không có WHERE theo khoá."
+   ],
+   "khacBiet": "MariaDB dùng chung cú pháp; bản MariaDB mới gọi lệnh là `mariadb` (`mysql` vẫn còn là tên phụ). Trên Windows lệnh nằm trong thư mục `bin` của MySQL Server/MySQL Shell; trong PowerShell không dùng được `< file.sql` — dùng `Get-Content schema.sql | mysql -u app -p shop` hoặc `cmd /c \"mysql -u app -p shop < schema.sql\"`.",
+   "lienQuan": [
+    "mysqldump",
+    "mysqladmin",
+    "psql",
+    "sqlite3",
+    "docker-exec"
+   ],
+   "muonLam": [
+    "đăng nhập mysql",
+    "chạy câu sql mysql từ terminal",
+    "nạp file sql vào mysql",
+    "xem danh sách database mysql",
+    "vào mysql trong docker"
+   ],
+   "tuKhoa": [
+    "mysql",
+    "mariadb",
+    "sql client",
+    "mysql login",
+    "-e",
+    "my.cnf"
+   ]
+  },
+  {
+   "slug": "mysqldump",
+   "ten": "mysqldump",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sao lưu CSDL MySQL/MariaDB ra file SQL — khôi phục lại bằng lệnh mysql.",
+   "moTa": "mysqldump xuất cấu trúc và dữ liệu thành các câu `CREATE TABLE` và `INSERT`. Với bảng InnoDB, thêm `--single-transaction` để có bản chụp nhất quán mà không khoá bảng. Mặc định file có sẵn `DROP TABLE IF EXISTS` trước mỗi bảng, và không kèm stored procedure/event nếu bạn không yêu cầu.",
+   "lienTuong": "Như chép tay lại cả cuốn sổ cái ra giấy mới: ai cầm bản chép cũng dựng lại được sổ y hệt.",
+   "cuPhap": [
+    "mysqldump [tuỳ chọn] <CSDL> [bảng...] > file.sql",
+    "mysqldump [tuỳ chọn] --databases <CSDL1> <CSDL2> > file.sql"
+   ],
+   "tuyChon": [
+    {
+     "co": "--single-transaction",
+     "giai": "Dump trong một giao dịch: bản chụp nhất quán, không khoá bảng InnoDB. Nên luôn dùng."
+    },
+    {
+     "co": "-R, --routines",
+     "giai": "Kèm stored procedure và function."
+    },
+    {
+     "co": "--triggers",
+     "giai": "Kèm trigger (đang bật mặc định; ghi rõ cho chắc)."
+    },
+    {
+     "co": "-E, --events",
+     "giai": "Kèm event của bộ lập lịch."
+    },
+    {
+     "co": "-B, --databases",
+     "giai": "Coi mọi tên là CSDL; file sẽ có `CREATE DATABASE` + `USE`."
+    },
+    {
+     "co": "-A, --all-databases",
+     "giai": "Dump mọi CSDL trên máy chủ."
+    },
+    {
+     "co": "-d, --no-data",
+     "giai": "Chỉ cấu trúc, không dữ liệu."
+    },
+    {
+     "co": "--ignore-table=<CSDL.bảng>",
+     "giai": "Bỏ một bảng (lặp lại được), vd bảng log khổng lồ."
+    },
+    {
+     "co": "-r, --result-file=<file>",
+     "giai": "Ghi thẳng ra file — trên Windows nên dùng thay cho `>` để tránh hỏng mã hoá."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sao lưu một CSDL đúng cách",
+     "lenh": "mysqldump -u root -p --single-transaction --routines --triggers shop > shop.sql",
+     "giai": "Bộ cờ chuẩn cho bảng InnoDB đang chạy.",
+     "ketQua": "-- MariaDB dump 10.19  Distrib 10.11.14-MariaDB, for debian-linux-gnu (aarch64)\n--\n-- Host: localhost    Database: shop\n-- ------------------------------------------------------"
+    },
+    {
+     "tieuDe": "Nén luôn khi sao lưu",
+     "lenh": "mysqldump -u root -p --single-transaction shop | gzip > shop-$(date +%F).sql.gz",
+     "giai": "File SQL nén rất tốt, thường nhỏ đi 5–10 lần."
+    },
+    {
+     "tieuDe": "Chỉ lấy cấu trúc bảng",
+     "lenh": "mysqldump -u root -p -d shop > shop-schema.sql",
+     "giai": "Dùng để so sánh schema hoặc dựng CSDL rỗng cho môi trường test."
+    },
+    {
+     "tieuDe": "Xem file dump có gì trước khi nạp",
+     "lenh": "grep -n -E \"DROP TABLE|CREATE TABLE\" shop.sql",
+     "giai": "Thấy ngay file sẽ xoá và tạo lại bảng nào.",
+     "ketQua": "23:DROP TABLE IF EXISTS `users`;\n26:CREATE TABLE `users` ("
+    },
+    {
+     "tieuDe": "Khôi phục vào CSDL mới",
+     "lenh": "mysql -u root -p -e \"CREATE DATABASE shop_copy\" && mysql -u root -p shop_copy < shop.sql",
+     "giai": "Nạp vào CSDL mới để kiểm tra, không đè lên CSDL đang chạy."
+    },
+    {
+     "tieuDe": "Dump CSDL trong container Docker",
+     "lenh": "docker exec mysql sh -c 'mysqldump -u root -p\"$MYSQL_ROOT_PASSWORD\" --single-transaction shop' > shop.sql",
+     "giai": "Biến `$MYSQL_ROOT_PASSWORD` được đọc BÊN TRONG container nhờ dấu nháy đơn; file ra nằm trên máy thật."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "mysqldump: Error: 'Access denied; you need (at least one of) the PROCESS privilege(s) for this operation' when trying to dump tablespaces",
+     "nguyenNhan": "MySQL 8.0.21+ cần quyền PROCESS để dump thông tin tablespace.",
+     "sua": "Thêm `--no-tablespaces` (MySQL), hoặc cấp quyền `GRANT PROCESS ON *.* TO 'backup'@'localhost';`."
+    },
+    {
+     "loi": "mysqldump: Got error: 1044: \"Access denied for user 'app'@'localhost' to database 'shop'\" when using LOCK TABLES",
+     "nguyenNhan": "User không có quyền LOCK TABLES (mặc định mysqldump khoá bảng khi không có `--single-transaction`).",
+     "sua": "Thêm `--single-transaction` với bảng InnoDB, hoặc cấp quyền LOCK TABLES."
+    },
+    {
+     "loi": "ERROR at line 1: Unknown command '\\-'.",
+     "nguyenNhan": "File dump từ MariaDB bản mới có dòng đầu `/*M!999999\\- enable the sandbox mode */`, client MySQL không hiểu.",
+     "sua": "Nạp bằng client MariaDB, hoặc bỏ dòng đầu: `tail -n +2 shop.sql | mysql -u root -p shop`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "File dump mặc định chứa `DROP TABLE IF EXISTS` trước mỗi bảng: nạp nhầm vào CSDL đang chạy sẽ xoá bảng trùng tên và thay bằng dữ liệu cũ trong file."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Không có `--single-transaction`, mysqldump khoá bảng trong lúc dump — trên production ứng dụng có thể bị treo ghi suốt thời gian đó."
+    }
+   ],
+   "meo": [
+    "Dump bảng lớn bằng `--quick` (đang bật mặc định) để mysqldump không nạp cả bảng vào RAM."
+   ],
+   "khacBiet": "MariaDB gọi lệnh là `mariadb-dump` (`mysqldump` vẫn dùng được). PostgreSQL tương đương: `pg_dump`. MySQL 8 còn có MySQL Shell `util.dumpInstance()` nhanh hơn cho CSDL lớn.",
+   "lienQuan": [
+    "mysql",
+    "mysqladmin",
+    "pg-dump",
+    "mongodump",
+    "gzip"
+   ],
+   "muonLam": [
+    "sao lưu database mysql",
+    "backup mysql ra file sql",
+    "dump cấu trúc bảng mysql",
+    "khôi phục file sql mysql",
+    "backup mysql trong docker"
+   ],
+   "tuKhoa": [
+    "mysqldump",
+    "mariadb-dump",
+    "backup",
+    "single-transaction",
+    "mysql",
+    "dump"
+   ]
+  },
+  {
+   "slug": "mysqladmin",
+   "ten": "mysqladmin",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ quản trị nhanh MySQL/MariaDB: ping, xem trạng thái, danh sách phiên, tạo/xoá CSDL, nạp lại quyền.",
+   "moTa": "mysqladmin chạy các thao tác quản trị bằng một lệnh con mà không cần mở phiên mysql: `ping` kiểm máy chủ sống, `status` xem nhanh tải, `processlist` xem ai đang chạy câu gì, `create`/`drop` tạo xoá CSDL. Kết hợp `-i` để lặp lại theo chu kỳ, như một bảng theo dõi đơn giản.",
+   "lienTuong": "Như bảng điều khiển ở phòng bảo vệ: liếc qua là biết máy còn chạy không, bao nhiêu người đang trong toà nhà.",
+   "cuPhap": [
+    "mysqladmin [tuỳ chọn] <lệnh-con> [đối số] [lệnh-con...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --user=<user>",
+     "giai": "Tên đăng nhập."
+    },
+    {
+     "co": "-p, --password[=<mk>]",
+     "giai": "Hỏi mật khẩu (giống lệnh mysql: nếu ghi kèm phải dính liền)."
+    },
+    {
+     "co": "-h, --host=<máy>",
+     "giai": "Máy chủ."
+    },
+    {
+     "co": "-P, --port=<cổng>",
+     "giai": "Cổng TCP."
+    },
+    {
+     "co": "-i, --sleep=<giây>",
+     "giai": "Lặp lại lệnh sau mỗi bấy nhiêu giây."
+    },
+    {
+     "co": "-r, --relative",
+     "giai": "Với `extended-status -i`, in chênh lệch so với lần trước thay vì tổng tích luỹ."
+    },
+    {
+     "co": "-c, --count=<N>",
+     "giai": "Số lần lặp khi dùng `-i`."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Không hỏi lại khi `drop` — rất nguy hiểm."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm máy chủ còn sống",
+     "lenh": "mysqladmin -u root -p ping",
+     "giai": "Dùng cho healthcheck và script chờ CSDL.",
+     "ketQua": "mysqld is alive"
+    },
+    {
+     "tieuDe": "Xem nhanh tình trạng",
+     "lenh": "mysqladmin -u root -p status",
+     "giai": "Uptime tính bằng giây; `Slow queries` tăng dần là dấu hiệu cần tối ưu.",
+     "ketQua": "Uptime: 3605  Threads: 4  Questions: 18230  Slow queries: 0  Opens: 41  Open tables: 34  Queries per second avg: 5.056"
+    },
+    {
+     "tieuDe": "Xem ai đang chạy câu gì",
+     "lenh": "mysqladmin -u root -p processlist",
+     "giai": "Tìm câu truy vấn treo lâu (cột Time lớn).",
+     "ketQua": "+----+------+-----------+----+---------+------+----------+------------------+----------+\n| Id | User | Host      | db | Command | Time | State    | Info             | Progress |\n+----+------+-----------+----+---------+------+----------+------------------+----------+\n| 12 | root | localhost |    | Query   | 0    | starting | show processlist | 0.000    |\n+----+------+-----------+----+---------+------+----------+------------------+----------+"
+    },
+    {
+     "tieuDe": "Theo dõi số câu hỏi mỗi 5 giây",
+     "lenh": "mysqladmin -u root -p -i 5 -r extended-status | grep -E \"Questions|Threads_connected\"",
+     "giai": "`-r` in mức tăng giữa hai lần đo — ra số câu truy vấn trong 5 giây. Ctrl+C để dừng."
+    },
+    {
+     "tieuDe": "Tạo CSDL mới",
+     "lenh": "mysqladmin -u root -p create shop_test",
+     "giai": "Tương đương `CREATE DATABASE shop_test;`."
+    },
+    {
+     "tieuDe": "Xoá CSDL có hỏi lại",
+     "lenh": "mysqladmin -u root -p drop shop_test",
+     "giai": "Gõ `y` mới xoá; Enter hoặc `n` là huỷ.",
+     "ketQua": "Dropping the database is potentially a very bad thing to do.\nAny data stored in the database will be destroyed.\n\nDo you really want to drop the 'shop_test' database [y/N] n\nOK, aborting database drop!"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "mysqladmin: connect to server at 'localhost' failed",
+     "nguyenNhan": "Máy chủ không chạy, sai socket hoặc sai mật khẩu — dòng tiếp theo cho biết lý do cụ thể.",
+     "sua": "Đọc dòng `error:` ngay sau; thử `-h 127.0.0.1 -P 3306` nếu MySQL chạy trong Docker."
+    },
+    {
+     "loi": "error: 'Access denied; you need (at least one of) the RELOAD privilege(s) for this operation'",
+     "nguyenNhan": "Lệnh `flush-*`/`reload` cần quyền RELOAD.",
+     "sua": "Chạy bằng user quản trị."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`drop <CSDL>` xoá vĩnh viễn cả CSDL; thêm `-f` thì không còn câu hỏi xác nhận. `shutdown` tắt máy chủ, mọi ứng dụng đang nối bị ngắt. Kiểm `-h` để chắc không đang trỏ vào production."
+    }
+   ],
+   "meo": [
+    "Đổi mật khẩu nên dùng câu SQL `ALTER USER` trong mysql thay vì `mysqladmin password` — tránh để mật khẩu mới lộ trong lịch sử shell."
+   ],
+   "khacBiet": "MariaDB gọi là `mariadb-admin` (`mysqladmin` vẫn còn). PostgreSQL không có công cụ gộp: dùng `pg_isready`, `createdb`, `dropdb` và bảng `pg_stat_activity`.",
+   "lienQuan": [
+    "mysql",
+    "mysqldump",
+    "pg-isready",
+    "createdb",
+    "dropdb"
+   ],
+   "muonLam": [
+    "kiểm tra mysql còn chạy",
+    "xem tiến trình mysql",
+    "xem trạng thái mysql",
+    "tạo database mysql nhanh",
+    "xoá database mysql"
+   ],
+   "tuKhoa": [
+    "mysqladmin",
+    "mariadb-admin",
+    "ping",
+    "processlist",
+    "status",
+    "mysql admin"
+   ]
+  },
+  {
+   "slug": "redis-cli",
+   "ten": "redis-cli",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Dòng lệnh của Redis: gửi lệnh GET/SET, xem key, TTL, theo dõi tình trạng máy chủ cache.",
+   "moTa": "redis-cli nối tới máy chủ Redis và gửi lệnh: chạy một lệnh rồi thoát (`redis-cli GET khoa`) hoặc vào chế độ tương tác với dấu nhắc `127.0.0.1:6379>`. Ngoài lệnh Redis, nó còn có các chế độ riêng như `--stat` (theo dõi liên tục), `--latency` (đo độ trễ), `--scan`, `--bigkeys`.",
+   "lienTuong": "Như hỏi thủ kho trí nhớ siêu tốt: nói tên món là có ngay, và mỗi món có thể dán hạn dùng (TTL) tự vứt khi hết hạn.",
+   "cuPhap": [
+    "redis-cli [tuỳ chọn] [lệnh [đối số...]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-h <máy>",
+     "giai": "Máy chủ, mặc định 127.0.0.1."
+    },
+    {
+     "co": "-p <cổng>",
+     "giai": "Cổng, mặc định 6379."
+    },
+    {
+     "co": "-a <mật-khẩu>",
+     "giai": "Mật khẩu (lộ trong lịch sử shell — xem cảnh báo). An toàn hơn: `--askpass` hoặc biến `REDISCLI_AUTH`."
+    },
+    {
+     "co": "--user <user>",
+     "giai": "Tên user ACL (Redis 6+), dùng kèm `-a`."
+    },
+    {
+     "co": "-n <số>",
+     "giai": "Chọn CSDL số mấy (0–15 với cấu hình mặc định)."
+    },
+    {
+     "co": "-u <uri>",
+     "giai": "Kết nối bằng URI `redis://user:pass@host:port/db`."
+    },
+    {
+     "co": "--tls",
+     "giai": "Kết nối mã hoá TLS (dịch vụ Redis trên cloud thường bắt buộc)."
+    },
+    {
+     "co": "--raw",
+     "giai": "In dữ liệu thô, không thêm dấu ngoặc kép và số thứ tự — dễ đọc chữ tiếng Việt."
+    },
+    {
+     "co": "--stat",
+     "giai": "In liên tục số key, bộ nhớ, số client, số yêu cầu mỗi giây."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm Redis còn sống",
+     "lenh": "redis-cli ping",
+     "giai": "Trả `PONG` là máy chủ đang nhận lệnh.",
+     "ketQua": "PONG"
+    },
+    {
+     "tieuDe": "Ghi một key có hạn dùng rồi đọc lại",
+     "lenh": "redis-cli SET session:42 \"user-42\" EX 3600",
+     "giai": "Key tự xoá sau 3600 giây. Đọc lại bằng `redis-cli GET session:42`, xem thời gian còn lại bằng `redis-cli TTL session:42`."
+    },
+    {
+     "tieuDe": "Vào chế độ tương tác ở máy khác",
+     "lenh": "redis-cli -h 192.168.1.20 -p 6379 --askpass",
+     "giai": "`--askpass` hỏi mật khẩu kiểu ẩn ký tự. Dấu nhắc hiện tên máy và cổng; gõ `quit` để thoát."
+    },
+    {
+     "tieuDe": "Xem bộ nhớ đang dùng",
+     "lenh": "redis-cli INFO memory",
+     "giai": "`used_memory_human` là lượng RAM dữ liệu đang chiếm.",
+     "ketQua": "# Memory\nused_memory:1294136\nused_memory_human:1.23M\nused_memory_rss:12234752"
+    },
+    {
+     "tieuDe": "Theo dõi máy chủ liên tục",
+     "lenh": "redis-cli --stat",
+     "giai": "Mỗi giây một dòng; cột requests có số tăng trong ngoặc. Ctrl+C để dừng.",
+     "ketQua": "------- data ------ --------------------- load -------------------- - child -\nkeys       mem      clients blocked requests            connections\n9          1.35M    1       0       54 (+0)             23\n9          1.34M    1       0       55 (+1)             23"
+    },
+    {
+     "tieuDe": "Dùng redis-cli trong container",
+     "lenh": "docker exec -it redis redis-cli",
+     "giai": "`redis` là tên container — không cần cài redis-cli trên máy thật."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Could not connect to Redis at 127.0.0.1:6379: Connection refused",
+     "nguyenNhan": "Redis chưa chạy, chạy ở cổng/máy khác, hoặc chỉ lắng nghe trong mạng Docker.",
+     "sua": "Kiểm `docker ps` / `systemctl status redis-server`; thêm đúng `-h` và `-p`."
+    },
+    {
+     "loi": "(error) NOAUTH Authentication required.",
+     "nguyenNhan": "Máy chủ đặt mật khẩu mà bạn chưa đăng nhập.",
+     "sua": "Dùng `--askpass`, hoặc gõ `AUTH <mật-khẩu>` trong chế độ tương tác."
+    },
+    {
+     "loi": "(error) WRONGTYPE Operation against a key holding the wrong kind of value",
+     "nguyenNhan": "Dùng lệnh của kiểu này cho key kiểu khác, vd `GET` lên một list.",
+     "sua": "Xem kiểu bằng `TYPE <key>` rồi dùng lệnh đúng (`LRANGE`, `HGETALL`, `SMEMBERS`…)."
+    },
+    {
+     "loi": "Warning: Using a password with '-a' or '-u' option on the command line interface may not be safe.",
+     "nguyenNhan": "Mật khẩu nằm trên dòng lệnh, ai xem được lịch sử/tiến trình đều thấy.",
+     "sua": "Dùng `--askpass` hoặc đặt `REDISCLI_AUTH` trong môi trường của phiên."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`FLUSHALL`/`FLUSHDB` xoá sạch mọi key ngay lập tức, không hỏi lại; `KEYS *` trên máy chủ nhiều key làm Redis đứng hình vài giây (chặn mọi client). Trên production dùng `--scan` thay cho `KEYS`, và kiểm `-h` trước khi gõ lệnh xoá."
+    }
+   ],
+   "meo": [
+    "Trong chế độ tương tác, gõ tên lệnh rồi dấu cách: redis-cli gợi ý cú pháp ngay trên dòng.",
+    "Thêm `--raw` khi đọc chuỗi tiếng Việt, không thì redis-cli in dạng mã `\\xe1\\xba...`."
+   ],
+   "khacBiet": "Redis không hỗ trợ chính thức Windows: dùng redis-cli qua Docker hoặc WSL. Valkey (bản tách nhánh của Redis) có `valkey-cli` dùng gần như cùng cờ.",
+   "lienQuan": [
+    "redis-cli-scan",
+    "redis-cli-bigkeys",
+    "docker-exec",
+    "mongosh",
+    "psql"
+   ],
+   "muonLam": [
+    "vào redis",
+    "xem key redis",
+    "kiểm tra redis còn chạy",
+    "xem bộ nhớ redis",
+    "đặt key có thời hạn"
+   ],
+   "tuKhoa": [
+    "redis-cli",
+    "redis",
+    "cache",
+    "ttl",
+    "ping",
+    "keys"
+   ]
+  },
+  {
+   "slug": "redis-cli-scan",
+   "ten": "redis-cli --scan",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê key Redis theo mẫu mà không làm đứng máy chủ — thay cho KEYS * trên production.",
+   "moTa": "`redis-cli --scan` dùng lệnh SCAN để duyệt key từng đợt nhỏ, giữa các đợt máy chủ vẫn phục vụ client khác. Ngược lại `KEYS *` duyệt hết một lèo và chặn cả Redis. Kết quả in mỗi key một dòng nên dễ nối ống sang `wc -l`, `grep` hay `xargs`.",
+   "lienTuong": "Như kiểm kho từng kệ một vào giờ thấp điểm, thay vì đóng cửa cả kho để đếm một lượt.",
+   "cuPhap": [
+    "redis-cli [kết nối] --scan [--pattern <mẫu>] [--count <N>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--scan",
+     "giai": "Bật chế độ liệt kê key bằng SCAN."
+    },
+    {
+     "co": "--pattern <mẫu>",
+     "giai": "Chỉ lấy key khớp mẫu kiểu glob: `*` nhiều ký tự, `?` một ký tự, `[ab]` một trong các ký tự."
+    },
+    {
+     "co": "--count <N>",
+     "giai": "Gợi ý số key mỗi đợt SCAN (mặc định 10). Lớn hơn thì nhanh hơn nhưng mỗi đợt nặng hơn."
+    },
+    {
+     "co": "--quoted-pattern <mẫu>",
+     "giai": "Như `--pattern` nhưng nhận chuỗi có dấu nháy/ký tự đặc biệt."
+    },
+    {
+     "co": "-i <giây>",
+     "giai": "Nghỉ giữa các đợt SCAN (vd `0.01`) để giảm tải máy chủ."
+    },
+    {
+     "co": "-n <số>",
+     "giai": "Quét trong CSDL số mấy."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê key phiên đăng nhập",
+     "lenh": "redis-cli --scan --pattern \"session:*\"",
+     "giai": "Luôn đặt mẫu trong ngoặc kép, không thì shell tự mở rộng dấu `*`. Thứ tự key không cố định.",
+     "ketQua": "session:4\nsession:2\nsession:1\nsession:5\nsession:3"
+    },
+    {
+     "tieuDe": "Đếm số key theo mẫu",
+     "lenh": "redis-cli --scan --pattern \"session:*\" | wc -l",
+     "giai": "Biết có bao nhiêu phiên đang lưu.",
+     "ketQua": "5"
+    },
+    {
+     "tieuDe": "Quét nhẹ nhàng trên máy chủ bận",
+     "lenh": "redis-cli --scan --pattern \"cache:*\" --count 100 -i 0.01 | head -20",
+     "giai": "Nghỉ 10 ms giữa các đợt; `head -20` chỉ xem thử 20 key đầu."
+    },
+    {
+     "tieuDe": "Xem TTL của vài key",
+     "lenh": "redis-cli --scan --pattern \"session:*\" | head -5 | xargs -n 1 redis-cli TTL",
+     "giai": "Mỗi key in ra số giây còn sống; `-1` là không có hạn, `-2` là key đã mất."
+    },
+    {
+     "tieuDe": "Xoá key tạm theo mẫu (đếm trước)",
+     "lenh": "redis-cli --scan --pattern \"cache:tmp:*\" | xargs -n 100 redis-cli UNLINK",
+     "giai": "Chạy lệnh đếm (`| wc -l`) trước để biết sẽ xoá bao nhiêu. `UNLINK` xoá không chặn máy chủ. Cách này hỏng với key có dấu cách/ký tự lạ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "zsh: no matches found: session:*",
+     "nguyenNhan": "Quên ngoặc kép quanh mẫu, zsh cố mở rộng `*` thành tên file.",
+     "sua": "Viết `--pattern \"session:*\"`."
+    },
+    {
+     "loi": "Không ra key nào dù biết chắc là có",
+     "nguyenNhan": "Đang quét nhầm CSDL số (key nằm ở `-n 1`), hoặc với Redis Cluster chỉ quét được nút đang nối.",
+     "sua": "Thêm `-n` đúng số; với cluster phải quét từng nút master."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Nối kết quả `--scan` sang `DEL`/`UNLINK` là xoá hàng loạt không hỏi lại. Luôn chạy bản đếm hoặc xem trước với cùng mẫu, kiểm mẫu không quá rộng (`*` trần sẽ xoá sạch), và kiểm `-h` không trỏ nhầm production."
+    }
+   ],
+   "meo": [
+    "SCAN có thể trả trùng một key hai lần khi dữ liệu đang thay đổi — muốn đếm chính xác thì nối thêm `| sort -u | wc -l`."
+   ],
+   "khacBiet": "`KEYS mẫu` cho cùng kết quả nhưng chặn máy chủ — chỉ dùng trên máy dev ít key.",
+   "lienQuan": [
+    "redis-cli",
+    "redis-cli-bigkeys",
+    "xargs",
+    "wc",
+    "grep"
+   ],
+   "muonLam": [
+    "liệt kê key redis theo mẫu",
+    "đếm số key redis",
+    "xoá key redis theo pattern",
+    "thay keys * an toàn"
+   ],
+   "tuKhoa": [
+    "redis scan",
+    "--scan",
+    "--pattern",
+    "keys",
+    "redis-cli",
+    "unlink"
+   ]
+  },
+  {
+   "slug": "redis-cli-bigkeys",
+   "ten": "redis-cli --bigkeys",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Tìm key to nhất trong Redis theo số phần tử (--bigkeys) hoặc theo bộ nhớ (--memkeys) — truy thủ phạm ngốn RAM.",
+   "moTa": "`--bigkeys` duyệt toàn bộ key bằng SCAN và báo key lớn nhất của từng kiểu (string, list, hash, set, zset, stream) cùng thống kê trung bình. `--memkeys` làm tương tự nhưng đo bằng byte bộ nhớ thật. Đây là bước đầu tiên khi Redis đột nhiên tốn RAM hoặc một lệnh bỗng chậm vì đụng key khổng lồ.",
+   "lienTuong": "Như đi một vòng kho tìm thùng hàng chiếm chỗ nhất ở mỗi khu — biết thủ phạm rồi mới tính chuyện dọn.",
+   "cuPhap": [
+    "redis-cli [kết nối] --bigkeys [-i giây]",
+    "redis-cli [kết nối] --memkeys"
+   ],
+   "tuyChon": [
+    {
+     "co": "--bigkeys",
+     "giai": "Tìm key nhiều phần tử nhất theo từng kiểu dữ liệu."
+    },
+    {
+     "co": "--memkeys",
+     "giai": "Tìm key chiếm nhiều bộ nhớ nhất (dùng MEMORY USAGE)."
+    },
+    {
+     "co": "--memkeys-samples <N>",
+     "giai": "Số phần tử lấy mẫu khi ước bộ nhớ của key lồng nhau."
+    },
+    {
+     "co": "--hotkeys",
+     "giai": "Tìm key được truy cập nhiều nhất — chỉ chạy khi máy chủ dùng chính sách maxmemory kiểu LFU."
+    },
+    {
+     "co": "-i <giây>",
+     "giai": "Nghỉ giữa mỗi 100 lệnh SCAN (vd `0.1`) để bớt tải."
+    },
+    {
+     "co": "--pattern <mẫu>",
+     "giai": "Chỉ xét key khớp mẫu."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm key lớn nhất mỗi kiểu",
+     "lenh": "redis-cli --bigkeys",
+     "giai": "Phần summary ở cuối là thứ cần đọc (định dạng in của redis-cli 7.x; bản 8.x trình bày khác đôi chút).",
+     "ketQua": "-------- summary -------\n\nSampled 9 keys in the keyspace!\nTotal key length in bytes is 77 (avg len 8.56)\n\nBiggest   list found '\"queue:email\"' has 7 items\nBiggest   hash found '\"user:1\"' has 2 fields\nBiggest string found '\"session:4\"' has 2 bytes\nBiggest    set found '\"tags\"' has 3 members"
+    },
+    {
+     "tieuDe": "Tìm key ngốn RAM nhất",
+     "lenh": "redis-cli --memkeys",
+     "giai": "Đo bằng byte — một list ít phần tử nhưng mỗi phần tử to vẫn lộ ra ở đây.",
+     "ketQua": "1 lists with 168 bytes (11.11% of keys, avg size 168.00)\n1 hashs with 96 bytes (11.11% of keys, avg size 96.00)\n6 strings with 432 bytes (66.67% of keys, avg size 72.00)\n1 sets with 232 bytes (11.11% of keys, avg size 232.00)"
+    },
+    {
+     "tieuDe": "Quét nhẹ trên production",
+     "lenh": "redis-cli -h 192.168.1.20 --askpass --bigkeys -i 0.1",
+     "giai": "Nghỉ 0,1 giây mỗi 100 lệnh SCAN — chậm hơn nhưng không làm máy chủ giật."
+    },
+    {
+     "tieuDe": "Xem kỹ một key đáng ngờ",
+     "lenh": "redis-cli MEMORY USAGE queue:email",
+     "giai": "Trả số byte key đó chiếm; kết hợp `LLEN`/`HLEN`/`SCARD` để biết số phần tử."
+    },
+    {
+     "tieuDe": "Chỉ xét nhóm key cache",
+     "lenh": "redis-cli --bigkeys --pattern \"cache:*\"",
+     "giai": "Thu hẹp phạm vi khi nghi ngờ một nhóm key cụ thể."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: ERR An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust.",
+     "nguyenNhan": "`--hotkeys` cần máy chủ đặt `maxmemory-policy` là `allkeys-lfu` hoặc `volatile-lfu`.",
+     "sua": "Dùng `--bigkeys`/`--memkeys` thay thế, hoặc đổi chính sách (cân nhắc kỹ vì ảnh hưởng cách Redis xoá key khi đầy bộ nhớ)."
+    },
+    {
+     "loi": "Lệnh chạy rất lâu trên máy chủ hàng chục triệu key",
+     "nguyenNhan": "Nó duyệt toàn bộ keyspace.",
+     "sua": "Chạy giờ thấp điểm, thêm `-i 0.1`, hoặc chạy trên bản replica."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lệnh duyệt toàn bộ key nên tạo tải đáng kể trên máy chủ lớn. Trên production nên chạy với `-i 0.1` hoặc trên replica. Đừng xoá key lớn bằng `DEL` (chặn máy chủ) — dùng `UNLINK`."
+    }
+   ],
+   "meo": [
+    "Key lớn thường do list/queue không bao giờ được cắt — thêm `LTRIM` hoặc đặt TTL cho key cache để chặn từ gốc."
+   ],
+   "khacBiet": "redis-cli 8.x có thêm `--keystats` gộp cả số phần tử lẫn bộ nhớ và `--top <n>` để in nhiều key lớn nhất thay vì một.",
+   "lienQuan": [
+    "redis-cli",
+    "redis-cli-scan",
+    "free",
+    "top"
+   ],
+   "muonLam": [
+    "tìm key redis to nhất",
+    "redis tốn ram",
+    "tìm key ngốn bộ nhớ redis",
+    "phân tích bộ nhớ redis"
+   ],
+   "tuKhoa": [
+    "bigkeys",
+    "memkeys",
+    "hotkeys",
+    "redis memory",
+    "redis-cli",
+    "big key"
+   ]
+  },
+  {
+   "slug": "mongosh",
+   "ten": "mongosh",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Shell chính thức của MongoDB: kết nối bằng chuỗi URI, truy vấn collection bằng cú pháp JavaScript.",
+   "moTa": "mongosh (MongoDB Shell) thay cho lệnh `mongo` cũ đã bị gỡ từ MongoDB 6.0. Bạn kết nối bằng chuỗi `mongodb://` hoặc `mongodb+srv://` (Atlas) rồi gõ lệnh dạng JavaScript như `db.users.find()`. Nó cũng chạy được một biểu thức bằng `--eval` hoặc cả file script, hợp cho tác vụ tự động.",
+   "lienTuong": "Như mở tủ hồ sơ mà mỗi ngăn (collection) chứa các tờ phiếu (document) ghi tự do, không cần cùng mẫu.",
+   "cuPhap": [
+    "mongosh [\"chuỗi-kết-nối\"] [tuỳ chọn] [file.js...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--host <máy>",
+     "giai": "Máy chủ (khi không dùng chuỗi URI)."
+    },
+    {
+     "co": "--port <cổng>",
+     "giai": "Cổng, mặc định 27017."
+    },
+    {
+     "co": "-u, --username <user>",
+     "giai": "Tên đăng nhập; để trống mật khẩu thì mongosh sẽ hỏi."
+    },
+    {
+     "co": "-p, --password <mk>",
+     "giai": "Mật khẩu (nên bỏ trống để được hỏi, tránh lộ trong lịch sử)."
+    },
+    {
+     "co": "--authenticationDatabase <CSDL>",
+     "giai": "CSDL chứa user, thường là `admin` (trong URI là `?authSource=admin`)."
+    },
+    {
+     "co": "--eval <biểu-thức>",
+     "giai": "Chạy đoạn JavaScript rồi thoát."
+    },
+    {
+     "co": "--quiet",
+     "giai": "Bỏ dòng chào và thông tin kết nối — kết quả gọn cho script."
+    },
+    {
+     "co": "-f, --file <file.js>",
+     "giai": "Chạy script JavaScript (cũng có thể ghi tên file ở cuối lệnh)."
+    },
+    {
+     "co": "--tls",
+     "giai": "Kết nối mã hoá TLS (chuỗi `mongodb+srv://` của Atlas tự bật)."
+    },
+    {
+     "co": "--nodb",
+     "giai": "Mở shell không kết nối CSDL nào."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kết nối MongoDB trên máy mình",
+     "lenh": "mongosh \"mongodb://localhost:27017/shop\"",
+     "giai": "Dấu nhắc `shop>` cho biết đang ở CSDL shop. Thoát bằng `exit` hoặc Ctrl+D."
+    },
+    {
+     "tieuDe": "Kết nối có xác thực",
+     "lenh": "mongosh \"mongodb://app@203.0.113.30:27017/shop?authSource=admin\"",
+     "giai": "Có user mà không có mật khẩu trong URI ⇒ mongosh hỏi mật khẩu. `authSource=admin` vì user được tạo trong CSDL admin."
+    },
+    {
+     "tieuDe": "Xem danh sách CSDL",
+     "lenh": "show dbs",
+     "giai": "Gõ tại dấu nhắc mongosh. CSDL rỗng (chưa có dữ liệu) không hiện.",
+     "ketQua": "admin   40.00 KiB\nconfig  72.00 KiB\nlocal   40.00 KiB\nshop     1.20 MiB"
+    },
+    {
+     "tieuDe": "Tìm vài document",
+     "lenh": "db.users.find({ email: /@example\\.com$/ }, { email: 1 }).limit(2)",
+     "giai": "Tham số thứ hai chọn trường cần hiện; `_id` luôn đi kèm trừ khi ghi `_id: 0`.",
+     "ketQua": "[\n  { _id: ObjectId('6566f1a2b3c4d5e6f7a8b9c0'), email: 'an@example.com' },\n  { _id: ObjectId('6566f1a2b3c4d5e6f7a8b9c1'), email: 'binh@example.com' }\n]"
+    },
+    {
+     "tieuDe": "Đếm document từ script",
+     "lenh": "mongosh \"mongodb://localhost:27017/shop\" --quiet --eval \"db.users.countDocuments()\"",
+     "giai": "Chỉ in con số, gán được vào biến shell.",
+     "ketQua": "1200"
+    },
+    {
+     "tieuDe": "Mở mongosh trong container",
+     "lenh": "docker exec -it mongo mongosh -u root -p --authenticationDatabase admin",
+     "giai": "`-p` để trống nên mongosh hỏi mật khẩu. Image `mongo` chính thức có sẵn mongosh."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "MongoNetworkError: connect ECONNREFUSED 127.0.0.1:27017",
+     "nguyenNhan": "mongod chưa chạy, chạy ở cổng khác hoặc chỉ trong mạng Docker.",
+     "sua": "Kiểm `docker ps` hoặc `systemctl status mongod`; map cổng `-p 27017:27017` khi chạy container."
+    },
+    {
+     "loi": "MongoServerError: Authentication failed.",
+     "nguyenNhan": "Sai mật khẩu, hoặc thiếu `authSource=admin` nên máy chủ tìm user trong nhầm CSDL.",
+     "sua": "Thêm `?authSource=admin` vào URI (hoặc `--authenticationDatabase admin`)."
+    },
+    {
+     "loi": "mongo: command not found",
+     "nguyenNhan": "Lệnh `mongo` cũ đã bị gỡ từ MongoDB 6.0.",
+     "sua": "Cài và dùng `mongosh`; các công cụ sao lưu nằm trong gói riêng MongoDB Database Tools."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`db.dropDatabase()`, `db.users.drop()` và `deleteMany({})` (bộ lọc rỗng = TẤT CẢ document) chạy ngay, không hỏi lại. Gõ `db.getName()` và kiểm chuỗi kết nối trước khi xoá trên máy thật."
+    }
+   ],
+   "meo": [
+    "Gõ `db.users.find().explain(\"executionStats\")` để biết truy vấn có dùng index hay đang quét cả collection.",
+    "Phím Tab gợi ý tên collection và phương thức ngay trong mongosh."
+   ],
+   "khacBiet": "mongosh chạy giống nhau trên mọi HĐH. Trong PowerShell nên dùng nháy đơn bao chuỗi `--eval` để `$` trong toán tử (`$gt`) không bị hiểu là biến.",
+   "lienQuan": [
+    "mongodump",
+    "mongorestore",
+    "mongoexport",
+    "mongoimport",
+    "redis-cli"
+   ],
+   "muonLam": [
+    "vào mongodb",
+    "kết nối mongodb atlas",
+    "xem danh sách database mongo",
+    "truy vấn collection mongodb",
+    "đếm document mongodb"
+   ],
+   "tuKhoa": [
+    "mongosh",
+    "mongodb",
+    "mongo shell",
+    "atlas",
+    "nosql",
+    "find"
+   ]
+  },
+  {
+   "slug": "mongodump",
+   "ten": "mongodump",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sao lưu MongoDB ra file BSON (thư mục hoặc một file archive) để khôi phục bằng mongorestore.",
+   "moTa": "mongodump đọc dữ liệu và xuất ra định dạng BSON gốc của MongoDB, kèm file metadata chứa định nghĩa index. Mặc định nó tạo thư mục `dump/<CSDL>/<collection>.bson`; với `--archive` và `--gzip` thì gói tất cả vào một file nén. Công cụ nằm trong gói MongoDB Database Tools, cài riêng với mongosh.",
+   "lienTuong": "Như đóng gói nguyên bản từng tập hồ sơ vào thùng niêm phong — mở ra ở đâu cũng được y như cũ, kể cả mục lục (index).",
+   "cuPhap": [
+    "mongodump --uri=\"<chuỗi-kết-nối>\" [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--uri=<chuỗi>",
+     "giai": "Chuỗi kết nối, vd `mongodb://app@host:27017/?authSource=admin`."
+    },
+    {
+     "co": "-d, --db=<CSDL>",
+     "giai": "Chỉ dump một CSDL."
+    },
+    {
+     "co": "-c, --collection=<tên>",
+     "giai": "Chỉ dump một collection (cần kèm `--db`)."
+    },
+    {
+     "co": "-o, --out=<thư-mục>",
+     "giai": "Thư mục đầu ra, mặc định `dump/`."
+    },
+    {
+     "co": "--archive[=<file>]",
+     "giai": "Gộp tất cả vào một file (bỏ trống tên thì ghi ra stdout)."
+    },
+    {
+     "co": "--gzip",
+     "giai": "Nén từng file (hoặc nén archive)."
+    },
+    {
+     "co": "-q, --query=<JSON>",
+     "giai": "Chỉ lấy document khớp bộ lọc (Extended JSON), dùng với một collection."
+    },
+    {
+     "co": "--excludeCollection=<tên>",
+     "giai": "Bỏ qua collection này (lặp lại được)."
+    },
+    {
+     "co": "-j, --numParallelCollections=<N>",
+     "giai": "Số collection dump song song (mặc định 4)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dump một CSDL ra thư mục",
+     "lenh": "mongodump --uri=\"mongodb://localhost:27017\" --db=shop --out=backup-2026-11-30",
+     "giai": "Mỗi collection thành một file `.bson` + `.metadata.json`.",
+     "ketQua": "2026-11-30T09:12:41.123+0700\twriting shop.users to backup-2026-11-30/shop/users.bson\n2026-11-30T09:12:41.150+0700\tdone dumping shop.users (1200 documents)\n2026-11-30T09:12:41.152+0700\twriting shop.orders to backup-2026-11-30/shop/orders.bson\n2026-11-30T09:12:41.201+0700\tdone dumping shop.orders (5300 documents)"
+    },
+    {
+     "tieuDe": "Gói gọn thành một file nén",
+     "lenh": "mongodump --uri=\"mongodb://localhost:27017\" --db=shop --archive=shop-2026-11-30.gz --gzip",
+     "giai": "Một file duy nhất, tiện chép lên ổ lưu trữ hoặc S3."
+    },
+    {
+     "tieuDe": "Dump có xác thực",
+     "lenh": "mongodump --uri=\"mongodb://backup@203.0.113.30:27017/?authSource=admin\" --db=shop --archive=shop.gz --gzip",
+     "giai": "Không ghi mật khẩu vào URI thì công cụ sẽ hỏi."
+    },
+    {
+     "tieuDe": "Chỉ lấy đơn hàng tháng 11",
+     "lenh": "mongodump --uri=\"mongodb://localhost:27017\" --db=shop --collection=orders --query='{\"createdAt\":{\"$gte\":{\"$date\":\"2026-11-01T00:00:00Z\"}}}' --out=orders-11",
+     "giai": "Bộ lọc viết bằng Extended JSON; nháy đơn bên ngoài giữ nguyên dấu `$` khỏi bị shell đổi.",
+     "ketQua": "2026-11-30T09:20:03.410+0700\twriting shop.orders to orders-11/shop/orders.bson\n2026-11-30T09:20:03.502+0700\tdone dumping shop.orders (812 documents)"
+    },
+    {
+     "tieuDe": "Dump từ container ra máy thật",
+     "lenh": "docker exec mongo mongodump --archive --gzip --db=shop > shop.archive.gz",
+     "giai": "`--archive` không tên ⇒ ghi ra stdout, chuyển hướng thành file trên máy. Không dùng `-t`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Failed: can't create session: ... connection refused",
+     "nguyenNhan": "Không kết nối được máy chủ (sai host/cổng hoặc mongod chưa chạy).",
+     "sua": "Thử trước bằng `mongosh \"<cùng URI>\"`."
+    },
+    {
+     "loi": "Thông báo kết thúc bằng `(AuthenticationFailed) Authentication failed.`",
+     "nguyenNhan": "Sai mật khẩu hoặc thiếu `authSource=admin`.",
+     "sua": "Thêm `?authSource=admin` vào `--uri`."
+    },
+    {
+     "loi": "mongodump: command not found",
+     "nguyenNhan": "Mới cài mongosh; công cụ sao lưu nằm trong gói khác.",
+     "sua": "Cài MongoDB Database Tools (`brew install mongodb-database-tools` trên macOS, gói `mongodb-database-tools` từ kho của MongoDB trên Linux)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Bản dump chứa toàn bộ dữ liệu người dùng — giữ ở nơi riêng tư, không đưa lên git hay thư mục web. Dump vào một `--out` có sẵn sẽ ghi đè file cùng tên trong đó."
+    }
+   ],
+   "meo": [
+    "Với replica set, thêm `--oplog` khi dump toàn bộ máy chủ để có bản chụp nhất quán tại một thời điểm (khôi phục bằng `mongorestore --oplogReplay`)."
+   ],
+   "khacBiet": "PostgreSQL tương đương `pg_dump -Fc`, MySQL là `mysqldump`. Muốn file đọc được bằng mắt (JSON/CSV) thì dùng `mongoexport` — nhưng nó không giữ trọn kiểu dữ liệu và index.",
+   "lienQuan": [
+    "mongorestore",
+    "mongoexport",
+    "mongosh",
+    "pg-dump",
+    "aws-s3-cp"
+   ],
+   "muonLam": [
+    "sao lưu mongodb",
+    "backup mongodb ra file",
+    "dump một collection mongo",
+    "backup mongodb trong docker"
+   ],
+   "tuKhoa": [
+    "mongodump",
+    "backup",
+    "bson",
+    "archive",
+    "mongodb",
+    "database tools"
+   ]
+  },
+  {
+   "slug": "mongorestore",
+   "ten": "mongorestore",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Khôi phục MongoDB từ bản mongodump (thư mục hoặc archive); đổi được tên CSDL/collection khi nạp.",
+   "moTa": "mongorestore đọc file BSON do mongodump tạo và chèn lại vào máy chủ, dựng lại cả index. Mặc định nó CHỈ chèn thêm: document trùng `_id` bị bỏ qua và báo lỗi trùng khoá. `--drop` xoá collection đích trước khi nạp, còn `--nsFrom/--nsTo` cho phép nạp sang tên mới để kiểm tra an toàn.",
+   "lienTuong": "Như mở thùng hồ sơ niêm phong và xếp lại vào tủ — có thể xếp vào tủ mới đặt tên khác để so với tủ cũ.",
+   "cuPhap": [
+    "mongorestore --uri=\"<chuỗi-kết-nối>\" [tuỳ chọn] [thư-mục-dump]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--uri=<chuỗi>",
+     "giai": "Chuỗi kết nối máy chủ đích."
+    },
+    {
+     "co": "--drop",
+     "giai": "XOÁ collection đích (những collection có trong bản dump) trước khi nạp."
+    },
+    {
+     "co": "--nsInclude=<mẫu>",
+     "giai": "Chỉ khôi phục namespace khớp mẫu, vd `shop.*` hay `shop.users`."
+    },
+    {
+     "co": "--nsFrom=<mẫu> / --nsTo=<mẫu>",
+     "giai": "Đổi tên khi nạp, vd từ `shop.*` sang `shop_kiemtra.*`."
+    },
+    {
+     "co": "--archive[=<file>]",
+     "giai": "Đọc từ file archive (bỏ trống thì đọc từ stdin)."
+    },
+    {
+     "co": "--gzip",
+     "giai": "Dữ liệu vào đang nén gzip."
+    },
+    {
+     "co": "--dryRun",
+     "giai": "Chạy thử, không ghi gì — dùng với `--verbose` để xem sẽ nạp những gì."
+    },
+    {
+     "co": "-j, --numParallelCollections=<N>",
+     "giai": "Số collection nạp song song."
+    },
+    {
+     "co": "--noIndexRestore",
+     "giai": "Không dựng lại index (dựng sau cho nhanh)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khôi phục từ thư mục dump",
+     "lenh": "mongorestore --uri=\"mongodb://localhost:27017\" backup-2026-11-30",
+     "giai": "Cuối cùng in số document nạp được và số lỗi.",
+     "ketQua": "2026-11-30T10:02:11.884+0700\tfinished restoring shop.users (1200 documents, 0 failures)\n2026-11-30T10:02:11.902+0700\tfinished restoring shop.orders (5300 documents, 0 failures)\n2026-11-30T10:02:11.903+0700\t6500 document(s) restored successfully. 0 document(s) failed to restore."
+    },
+    {
+     "tieuDe": "Khôi phục sang CSDL mới để kiểm tra",
+     "lenh": "mongorestore --uri=\"mongodb://localhost:27017\" --archive=shop-2026-11-30.gz --gzip --nsFrom=\"shop.*\" --nsTo=\"shop_kiemtra.*\"",
+     "giai": "Không đụng tới CSDL shop đang chạy — cách an toàn nhất."
+    },
+    {
+     "tieuDe": "Chạy thử xem sẽ nạp gì",
+     "lenh": "mongorestore --uri=\"mongodb://localhost:27017\" --archive=shop.gz --gzip --dryRun --verbose",
+     "giai": "Không ghi dữ liệu nào."
+    },
+    {
+     "tieuDe": "Chỉ khôi phục một collection",
+     "lenh": "mongorestore --uri=\"mongodb://localhost:27017\" --archive=shop.gz --gzip --nsInclude=\"shop.users\"",
+     "giai": "Cứu riêng collection users."
+    },
+    {
+     "tieuDe": "Nạp lỗi trùng khoá",
+     "lenh": "mongorestore --uri=\"mongodb://localhost:27017\" backup-2026-11-30",
+     "giai": "Nạp lần hai vào CSDL đã có dữ liệu: document trùng `_id` bị bỏ qua, không ghi đè.",
+     "ketQua": "2026-11-30T10:05:40.112+0700\tcontinuing through error: E11000 duplicate key error collection: shop.users index: _id_ dup key: { _id: ObjectId('6566f1a2b3c4d5e6f7a8b9c0') }\n2026-11-30T10:05:40.530+0700\t0 document(s) restored successfully. 1200 document(s) failed to restore."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "continuing through error: E11000 duplicate key error collection: ...",
+     "nguyenNhan": "Collection đích đã có document cùng `_id`; mongorestore chỉ chèn, không ghi đè.",
+     "sua": "Nạp sang tên mới bằng `--nsFrom/--nsTo`, hoặc (khi chắc chắn được phép xoá dữ liệu hiện có) dùng `--drop`."
+    },
+    {
+     "loi": "Không nạp được gì dù lệnh báo thành công với 0 documents",
+     "nguyenNhan": "Trỏ sai thư mục (thư mục cha/con lệch một cấp) hoặc `--nsInclude` không khớp tên.",
+     "sua": "Chạy `--dryRun --verbose` để xem mongorestore thấy những namespace nào."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`--drop` XOÁ collection hiện có ở máy đích rồi mới nạp từ bản dump: mọi dữ liệu ghi sau thời điểm dump sẽ mất. Kiểm `--uri` không trỏ nhầm production, ưu tiên khôi phục sang tên mới bằng `--nsFrom/--nsTo` trước."
+    }
+   ],
+   "meo": [
+    "File dump tạo bằng `--archive --gzip` thì khôi phục cũng phải ghi đủ `--archive=<file> --gzip`."
+   ],
+   "khacBiet": "PostgreSQL tương đương `pg_restore`. mongorestore không đọc được file của `mongoexport` (JSON/CSV) — loại đó dùng `mongoimport`.",
+   "lienQuan": [
+    "mongodump",
+    "mongoimport",
+    "mongosh",
+    "pg-restore"
+   ],
+   "muonLam": [
+    "khôi phục mongodb",
+    "restore backup mongodb",
+    "nạp lại một collection mongo",
+    "đổi tên database khi restore mongo"
+   ],
+   "tuKhoa": [
+    "mongorestore",
+    "restore",
+    "mongodb",
+    "nsFrom",
+    "archive",
+    "drop"
+   ]
+  },
+  {
+   "slug": "mongoexport",
+   "ten": "mongoexport",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xuất một collection MongoDB ra JSON hoặc CSV đọc được — để mở bằng Excel hay đưa cho hệ thống khác.",
+   "moTa": "mongoexport xuất một collection thành JSON (mặc định mỗi document một dòng) hoặc CSV. Khác mongodump, kết quả đọc được bằng mắt và mở được bằng công cụ khác, nhưng không giữ index và có thể mất chi tiết kiểu dữ liệu. Dùng để lấy báo cáo, chuyển dữ liệu, không dùng làm bản sao lưu chính.",
+   "lienTuong": "Như photo một ngăn hồ sơ ra giấy thường để gửi kế toán — đọc được ngay, nhưng không phải bản gốc có dấu niêm phong.",
+   "cuPhap": [
+    "mongoexport --uri=\"<chuỗi>\" --collection=<tên> [tuỳ chọn] --out=<file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--uri=<chuỗi>",
+     "giai": "Chuỗi kết nối (có thể ghi luôn tên CSDL: `mongodb://localhost:27017/shop`)."
+    },
+    {
+     "co": "-d, --db=<CSDL>",
+     "giai": "CSDL chứa collection."
+    },
+    {
+     "co": "-c, --collection=<tên>",
+     "giai": "Collection cần xuất (bắt buộc)."
+    },
+    {
+     "co": "-o, --out=<file>",
+     "giai": "File đầu ra; bỏ trống thì in ra màn hình."
+    },
+    {
+     "co": "--type=json|csv",
+     "giai": "Định dạng, mặc định json."
+    },
+    {
+     "co": "-f, --fields=<a,b,c>",
+     "giai": "Các trường cần xuất — BẮT BUỘC khi `--type=csv`."
+    },
+    {
+     "co": "-q, --query=<JSON>",
+     "giai": "Chỉ xuất document khớp bộ lọc."
+    },
+    {
+     "co": "--jsonArray",
+     "giai": "Xuất thành một mảng JSON `[...]` thay vì mỗi dòng một document."
+    },
+    {
+     "co": "--sort=<JSON> / --limit=<N>",
+     "giai": "Sắp xếp và giới hạn số document."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xuất collection ra JSON",
+     "lenh": "mongoexport --uri=\"mongodb://localhost:27017/shop\" --collection=users --out=users.json",
+     "giai": "Mỗi dòng của file là một document.",
+     "ketQua": "2026-11-30T09:30:12.004+0700\tconnected to: mongodb://localhost:27017/shop\n2026-11-30T09:30:12.087+0700\texported 1200 records"
+    },
+    {
+     "tieuDe": "Xuất CSV để mở bằng Excel",
+     "lenh": "mongoexport --uri=\"mongodb://localhost:27017/shop\" --collection=users --type=csv --fields=email,name,createdAt --out=users.csv",
+     "giai": "Dòng đầu là tên cột theo đúng thứ tự `--fields`."
+    },
+    {
+     "tieuDe": "Chỉ xuất đơn hàng đã thanh toán",
+     "lenh": "mongoexport --uri=\"mongodb://localhost:27017/shop\" --collection=orders --query='{\"status\":\"paid\"}' --out=paid.json",
+     "giai": "Bộ lọc bằng JSON trong nháy đơn."
+    },
+    {
+     "tieuDe": "Xuất thành mảng JSON đẹp",
+     "lenh": "mongoexport --uri=\"mongodb://localhost:27017/shop\" --collection=products --jsonArray --pretty --limit=50 --out=products.json",
+     "giai": "Dạng mảng có thụt lề — dễ đọc và nạp vào code JavaScript."
+    },
+    {
+     "tieuDe": "Quên --fields khi xuất CSV",
+     "lenh": "mongoexport --uri=\"mongodb://localhost:27017/shop\" --collection=users --type=csv --out=users.csv",
+     "giai": "CSV cần biết cột nào, vì mỗi document có thể có trường khác nhau.",
+     "ketQua": "2026-11-30T09:31:40.551+0700\tFailed: CSV mode requires a field list"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Failed: CSV mode requires a field list",
+     "nguyenNhan": "Xuất CSV mà không có `--fields`.",
+     "sua": "Thêm `--fields=a,b,c` hoặc `--fieldFile=cot.txt` (mỗi dòng một tên trường)."
+    },
+    {
+     "loi": "Ngày tháng trong file thành dạng `{\"$date\": ...}`",
+     "nguyenNhan": "JSON xuất theo Extended JSON để giữ kiểu dữ liệu.",
+     "sua": "Bình thường — mongoimport hiểu dạng này; muốn chuỗi thường thì xử lý thêm bằng `jq`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Kết hợp với `jq` để lọc tiếp: `mongoexport ... | jq -r '.email'` lấy danh sách email."
+   ],
+   "khacBiet": "PostgreSQL tương đương `psql --csv -c \"SELECT ...\"` hoặc `\\copy`. Cần sao lưu đầy đủ thì dùng `mongodump`.",
+   "lienQuan": [
+    "mongoimport",
+    "mongodump",
+    "mongosh",
+    "jq"
+   ],
+   "muonLam": [
+    "xuất mongodb ra csv",
+    "export collection ra json",
+    "lấy dữ liệu mongodb ra excel",
+    "xuất document theo điều kiện"
+   ],
+   "tuKhoa": [
+    "mongoexport",
+    "export",
+    "csv",
+    "json",
+    "mongodb",
+    "jsonArray"
+   ]
+  },
+  {
+   "slug": "mongoimport",
+   "ten": "mongoimport",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Nạp file JSON, CSV hoặc TSV vào một collection MongoDB — có chế độ upsert/merge theo trường khoá.",
+   "moTa": "mongoimport đọc file dữ liệu (JSON mỗi dòng một document, mảng JSON, CSV, TSV) và chèn vào collection chỉ định. Với CSV, `--headerline` lấy dòng đầu làm tên trường. Chế độ `--mode` quyết định gặp document đã có thì chèn thêm, thay thế hay gộp trường.",
+   "lienTuong": "Như nhập danh sách khách từ file Excel vào phần mềm bán hàng: cột nào thành trường nấy, khách cũ thì cập nhật, khách mới thì thêm.",
+   "cuPhap": [
+    "mongoimport --uri=\"<chuỗi>\" --collection=<tên> --file=<file> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--uri=<chuỗi>",
+     "giai": "Chuỗi kết nối kèm tên CSDL."
+    },
+    {
+     "co": "-c, --collection=<tên>",
+     "giai": "Collection đích (tạo mới nếu chưa có)."
+    },
+    {
+     "co": "--file=<file>",
+     "giai": "File nguồn; bỏ trống thì đọc từ stdin."
+    },
+    {
+     "co": "--type=json|csv|tsv",
+     "giai": "Định dạng file, mặc định json."
+    },
+    {
+     "co": "--headerline",
+     "giai": "Với CSV/TSV: dòng đầu là tên trường."
+    },
+    {
+     "co": "--jsonArray",
+     "giai": "File là một mảng JSON `[...]` thay vì mỗi dòng một document."
+    },
+    {
+     "co": "--mode=insert|upsert|merge|delete",
+     "giai": "Cách xử lý document trùng: chèn (mặc định), thay thế, gộp trường, hoặc xoá."
+    },
+    {
+     "co": "--upsertFields=<a,b>",
+     "giai": "Trường dùng để nhận ra document trùng (mặc định `_id`)."
+    },
+    {
+     "co": "--drop",
+     "giai": "XOÁ collection đích trước khi nạp."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Nạp file JSON từng dòng",
+     "lenh": "mongoimport --uri=\"mongodb://localhost:27017/shop\" --collection=users --file=users.json",
+     "giai": "Định dạng mà mongoexport xuất mặc định.",
+     "ketQua": "2026-11-30T09:40:02.118+0700\tconnected to: mongodb://localhost:27017/shop\n2026-11-30T09:40:02.341+0700\t1200 document(s) imported successfully. 0 document(s) failed to import."
+    },
+    {
+     "tieuDe": "Nạp file CSV có dòng tiêu đề",
+     "lenh": "mongoimport --uri=\"mongodb://localhost:27017/shop\" --collection=products --type=csv --headerline --file=products.csv",
+     "giai": "Mỗi cột thành một trường; số được tự nhận là số.",
+     "ketQua": "2026-11-30T09:42:18.502+0700\tconnected to: mongodb://localhost:27017/shop\n2026-11-30T09:42:18.744+0700\t350 document(s) imported successfully. 0 document(s) failed to import."
+    },
+    {
+     "tieuDe": "Nạp file là một mảng JSON",
+     "lenh": "mongoimport --uri=\"mongodb://localhost:27017/shop\" --collection=products --jsonArray --file=products.json",
+     "giai": "File bắt đầu bằng `[` cần `--jsonArray`."
+    },
+    {
+     "tieuDe": "Cập nhật giá theo mã sản phẩm",
+     "lenh": "mongoimport --uri=\"mongodb://localhost:27017/shop\" --collection=products --type=csv --headerline --mode=merge --upsertFields=sku --file=gia-moi.csv",
+     "giai": "Document có `sku` trùng được gộp trường mới (giá), sản phẩm chưa có thì thêm."
+    },
+    {
+     "tieuDe": "Nạp vào collection trong container",
+     "lenh": "docker exec -i mongo mongoimport --db=shop --collection=users < users.json",
+     "giai": "`-i` (không có `-t`) để chuyển file từ máy thật vào qua stdin."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Failed: cannot decode array into a primitive.D",
+     "nguyenNhan": "File là một mảng JSON nhưng không có `--jsonArray`.",
+     "sua": "Thêm `--jsonArray`."
+    },
+    {
+     "loi": "E11000 duplicate key error ... dup key: { _id: ... }",
+     "nguyenNhan": "Document đã có cùng `_id`, chế độ insert không ghi đè.",
+     "sua": "Dùng `--mode=upsert` hoặc `--mode=merge` (cân nhắc dữ liệu bị thay)."
+    },
+    {
+     "loi": "Số điện thoại mất số 0 ở đầu sau khi nạp CSV",
+     "nguyenNhan": "mongoimport tự đoán kiểu, `0901234567` bị hiểu là số.",
+     "sua": "Khai kiểu từng cột: `--columnsHaveTypes --fields=\"phone.string(),name.string()\"` (bỏ `--headerline`)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`--drop` xoá sạch collection đích trước khi nạp; `--mode=upsert` thay THẾ toàn bộ document trùng khoá; `--mode=delete` xoá các document khớp với file. Thử trên collection tạm trước."
+    }
+   ],
+   "meo": [
+    "Nạp vào collection tên tạm (vd `products_moi`), kiểm bằng mongosh, rồi mới đổi tên bằng `db.products_moi.renameCollection(\"products\", true)`."
+   ],
+   "khacBiet": "PostgreSQL tương đương `\\copy bang FROM 'file.csv' CSV HEADER` trong psql.",
+   "lienQuan": [
+    "mongoexport",
+    "mongorestore",
+    "mongosh",
+    "psql-meta"
+   ],
+   "muonLam": [
+    "nạp csv vào mongodb",
+    "import json vào mongo",
+    "cập nhật hàng loạt mongodb từ file",
+    "nhập dữ liệu excel vào mongodb"
+   ],
+   "tuKhoa": [
+    "mongoimport",
+    "import",
+    "csv",
+    "json",
+    "upsert",
+    "mongodb"
+   ]
+  },
+  {
+   "slug": "sqlite3",
+   "ten": "sqlite3",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở và truy vấn file CSDL SQLite (.db) — không cần máy chủ; có lệnh chấm như .tables, .schema, .import.",
+   "moTa": "SQLite là CSDL nằm gọn trong một file, được dùng trong app điện thoại, trình duyệt, dự án nhỏ và test. Lệnh sqlite3 mở file đó và cho gõ SQL, hoặc chạy một câu trực tiếp trên dòng lệnh. Ngoài SQL còn có lệnh bắt đầu bằng dấu chấm (`.tables`, `.schema`, `.mode`, `.import`, `.backup`) do chính chương trình xử lý.",
+   "lienTuong": "Như một cuốn sổ tay bỏ túi: không cần văn phòng hay thư ký (máy chủ), mở ra là ghi và đọc được ngay.",
+   "cuPhap": [
+    "sqlite3 [tuỳ chọn] <file.db> [câu-SQL]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-header",
+     "giai": "In dòng tên cột (ngược lại là `-noheader`)."
+    },
+    {
+     "co": "-column",
+     "giai": "Kết quả dạng cột căn thẳng."
+    },
+    {
+     "co": "-box",
+     "giai": "Kết quả dạng bảng có khung (SQLite 3.33+)."
+    },
+    {
+     "co": "-csv",
+     "giai": "Kết quả dạng CSV."
+    },
+    {
+     "co": "-json",
+     "giai": "Kết quả dạng mảng JSON (SQLite 3.33+)."
+    },
+    {
+     "co": "-readonly",
+     "giai": "Mở chỉ đọc — mọi lệnh ghi đều bị từ chối."
+    },
+    {
+     "co": "-cmd <lệnh>",
+     "giai": "Chạy một lệnh trước khi đọc đầu vào, vd `-cmd \".timeout 5000\"`."
+    },
+    {
+     "co": "-bail",
+     "giai": "Dừng ngay ở lỗi đầu tiên khi chạy script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem các bảng trong file",
+     "lenh": "sqlite3 app.db \".tables\"",
+     "giai": "Lệnh chấm cũng chạy được ngay trên dòng lệnh.",
+     "ketQua": "users"
+    },
+    {
+     "tieuDe": "Xem cấu trúc bảng",
+     "lenh": "sqlite3 app.db \".schema users\"",
+     "giai": "In lại đúng câu CREATE TABLE đã tạo bảng.",
+     "ketQua": "CREATE TABLE users(id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE);"
+    },
+    {
+     "tieuDe": "Truy vấn với bảng có khung",
+     "lenh": "sqlite3 -box app.db \"SELECT * FROM users\"",
+     "giai": "Dễ đọc nhất khi xem bằng mắt.",
+     "ketQua": "┌────┬───────────────┐\n│ id │     email     │\n├────┼───────────────┤\n│ 1  │ a@example.com │\n│ 2  │ b@example.com │\n└────┴───────────────┘"
+    },
+    {
+     "tieuDe": "Xuất bảng ra CSV",
+     "lenh": "sqlite3 -header -csv app.db \"SELECT * FROM users\" > users.csv",
+     "giai": "Dòng đầu là tên cột."
+    },
+    {
+     "tieuDe": "Nạp CSV vào bảng",
+     "lenh": "sqlite3 app.db \".import --csv --skip 1 users.csv users\"",
+     "giai": "`--skip 1` bỏ dòng tiêu đề khi bảng đã có sẵn; nếu bảng chưa có, bỏ `--skip` để SQLite tự tạo bảng theo dòng tiêu đề."
+    },
+    {
+     "tieuDe": "Sao lưu an toàn khi app đang chạy",
+     "lenh": "sqlite3 app.db \".backup backup-2026-11-30.db\"",
+     "giai": "Chép nhất quán ngay cả khi có tiến trình khác đang ghi — an toàn hơn `cp` file .db."
+    },
+    {
+     "tieuDe": "Kiểm file có hỏng không",
+     "lenh": "sqlite3 app.db \"PRAGMA integrity_check\"",
+     "giai": "In `ok` là file nguyên vẹn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Parse error: no such table: users",
+     "nguyenNhan": "Gõ sai tên file .db nên sqlite3 mở (và tạo) một file rỗng mới, hoặc bảng thật sự chưa có.",
+     "sua": "Kiểm đường dẫn file (`ls -l app.db`) rồi `.tables`. sqlite3 không báo lỗi khi mở file chưa tồn tại — nó tạo file mới."
+    },
+    {
+     "loi": "Báo lỗi `database is locked`",
+     "nguyenNhan": "Tiến trình khác (app, công cụ GUI) đang giữ khoá ghi.",
+     "sua": "Đóng tiến trình kia, hoặc chờ khoá: `sqlite3 -cmd \".timeout 5000\" app.db`."
+    },
+    {
+     "loi": "attempt to write a readonly database",
+     "nguyenNhan": "Mở bằng `-readonly`, hoặc không có quyền ghi file/thư mục chứa file.",
+     "sua": "Kiểm `ls -l` quyền của cả file lẫn thư mục (SQLite cần tạo file nhật ký bên cạnh)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong chế độ tương tác, gõ `.mode box` và `.headers on` một lần; ghi chúng vào `~/.sqliterc` để lần sau tự bật.",
+    "Chép file .db bằng `cp` khi app đang ghi có thể ra bản hỏng — dùng `.backup` hoặc `VACUUM INTO 'ban-sao.db'`."
+   ],
+   "khacBiet": "macOS cài sẵn sqlite3. Ubuntu: `sudo apt install sqlite3`. Windows: tải gói sqlite-tools từ trang chủ SQLite. Thông báo lỗi khác nhau giữa các bản (bản cũ in `Error: in prepare, no such table: ...`).",
+   "lienQuan": [
+    "psql",
+    "mysql",
+    "prisma-studio",
+    "prisma-db-push"
+   ],
+   "muonLam": [
+    "mở file sqlite",
+    "xem bảng trong file db",
+    "xuất sqlite ra csv",
+    "nạp csv vào sqlite",
+    "sao lưu file sqlite"
+   ],
+   "tuKhoa": [
+    "sqlite3",
+    "sqlite",
+    ".tables",
+    ".schema",
+    "embedded database",
+    "db file"
+   ]
+  },
+  {
+   "slug": "prisma-migrate-dev",
+   "ten": "prisma migrate dev",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sinh file migration SQL từ thay đổi trong schema.prisma rồi áp lên CSDL DEV — chỉ dùng ở máy phát triển.",
+   "moTa": "`prisma migrate dev` so schema.prisma với lịch sử migration, sinh một thư mục mới trong `prisma/migrations/` chứa `migration.sql`, rồi áp vào CSDL dev. Nó cần một shadow database tạm để kiểm tra lịch sử có phát lại được không. Từ Prisma 5/6 lệnh còn tự chạy `prisma generate` và seed; Prisma 7 đã bỏ hai việc tự động này.",
+   "lienTuong": "Như kiến trúc sư vẽ thêm phòng vào bản thiết kế rồi tự ghi biên bản sửa đổi có đánh số — sau này đội thi công cứ theo biên bản mà làm.",
+   "cuPhap": [
+    "npx prisma migrate dev [--name <tên>] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --name <tên>",
+     "giai": "Tên migration, gắn sau dấu thời gian, vd `add_user_phone`."
+    },
+    {
+     "co": "--create-only",
+     "giai": "Chỉ tạo file migration, KHÔNG áp — để bạn đọc/sửa SQL trước."
+    },
+    {
+     "co": "--schema <đường-dẫn>",
+     "giai": "Đường dẫn schema khác `prisma/schema.prisma`."
+    },
+    {
+     "co": "--skip-generate",
+     "giai": "Không chạy generate sau khi áp (Prisma 5/6; đã bỏ ở Prisma 7)."
+    },
+    {
+     "co": "--skip-seed",
+     "giai": "Không chạy seed (Prisma 5/6; đã bỏ ở Prisma 7)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo và áp migration sau khi sửa schema",
+     "lenh": "npx prisma migrate dev --name add_user_phone",
+     "giai": "Sinh thư mục `<thời-gian>_add_user_phone/migration.sql` rồi áp vào CSDL dev.",
+     "ketQua": "Prisma schema loaded from prisma/schema.prisma\nDatasource \"db\": PostgreSQL database \"shop\", schema \"public\" at \"localhost:5432\"\n\nApplying migration `20261130021500_add_user_phone`\n\nThe following migration(s) have been created and applied from new schema changes:\n\nmigrations/\n  └─ 20261130021500_add_user_phone/\n    └─ migration.sql\n\nYour database is now in sync with your schema."
+    },
+    {
+     "tieuDe": "Tạo file nhưng chưa áp",
+     "lenh": "npx prisma migrate dev --create-only --name rename_column",
+     "giai": "Prisma hay sinh DROP + ADD khi đổi tên cột (mất dữ liệu); sửa tay thành `ALTER TABLE ... RENAME COLUMN` rồi chạy `npx prisma migrate dev` để áp."
+    },
+    {
+     "tieuDe": "Xem trước SQL mà không đụng CSDL",
+     "lenh": "npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script",
+     "giai": "So CSDL thật với schema và in câu SQL chênh lệch; rỗng nghĩa là không lệch."
+    },
+    {
+     "tieuDe": "Kiểm trạng thái migration",
+     "lenh": "npx prisma migrate status",
+     "giai": "Cho biết migration nào chưa áp, CSDL có lệch lịch sử không.",
+     "ketQua": "1 migration found in prisma/migrations\n\nDatabase schema is up to date!"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Drift detected: Your database schema is not in sync with your migration history.",
+     "nguyenNhan": "Ai đó sửa CSDL ngoài migration (db push, sửa tay). Prisma sẽ đề nghị reset — XOÁ toàn bộ dữ liệu.",
+     "sua": "Ở máy dev mà dữ liệu không quan trọng thì đồng ý; còn không thì trả lời `N`, dùng `prisma migrate diff` để xem chênh lệch rồi viết migration bù."
+    },
+    {
+     "loi": "Error: P3006 ... failed to apply cleanly to the shadow database.",
+     "nguyenNhan": "Một migration cũ không phát lại được trên CSDL trống (SQL sai, trùng tên ràng buộc…).",
+     "sua": "Sửa migration chưa deploy; nếu nó đã lên production thì không sửa được — viết SQL migration bằng tay và áp bằng `prisma migrate deploy`."
+    },
+    {
+     "loi": "Error: P3014 Prisma Migrate could not create the shadow database.",
+     "nguyenNhan": "User CSDL không có quyền tạo database (thường gặp trên CSDL cloud).",
+     "sua": "Cấp quyền CREATEDB cho user dev, hoặc khai `shadowDatabaseUrl` trỏ tới một CSDL trống riêng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "CHỈ chạy với CSDL phát triển. Khi phát hiện lệch, lệnh đề nghị reset — trả lời `y` là xoá sạch dữ liệu. Không bao giờ trỏ `DATABASE_URL` vào production khi chạy lệnh này; production dùng `prisma migrate deploy`."
+    }
+   ],
+   "meo": [
+    "Đọc file `migration.sql` vừa sinh trước khi commit — đó là thứ sẽ chạy thật trên production."
+   ],
+   "khacBiet": "Lệnh chạy qua Node nên giống nhau trên mọi HĐH. Khác `prisma db push`: migrate dev để lại file migration có thể review và áp lên production; db push không để lại gì.",
+   "lienQuan": [
+    "prisma-migrate-deploy",
+    "prisma-migrate-reset",
+    "prisma-db-push",
+    "prisma-generate",
+    "npx"
+   ],
+   "muonLam": [
+    "tạo migration prisma",
+    "cập nhật database theo schema prisma",
+    "đổi tên cột prisma không mất dữ liệu",
+    "xem trạng thái migration"
+   ],
+   "tuKhoa": [
+    "prisma migrate dev",
+    "migration",
+    "prisma",
+    "shadow database",
+    "drift",
+    "orm"
+   ]
+  },
+  {
+   "slug": "prisma-migrate-deploy",
+   "ten": "prisma migrate deploy",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Áp các migration còn thiếu lên CSDL production/staging — không sinh migration mới, không reset, không hỏi.",
+   "moTa": "`prisma migrate deploy` đọc thư mục `prisma/migrations/`, so với bảng `_prisma_migrations` trong CSDL và chạy lần lượt những migration chưa áp. Nó không cần shadow database, không bao giờ đề nghị xoá dữ liệu, nên là lệnh dành cho CI/CD và lúc khởi động container. Một migration lỗi giữa chừng sẽ chặn mọi lần deploy sau cho tới khi được xử lý.",
+   "lienTuong": "Như đội thi công làm đúng từng biên bản sửa đổi đã ký theo thứ tự — không tự vẽ thêm, không đập nhà làm lại.",
+   "cuPhap": [
+    "npx prisma migrate deploy [--schema <đường-dẫn>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--schema <đường-dẫn>",
+     "giai": "Đường dẫn schema khác mặc định."
+    },
+    {
+     "co": "-h, --help",
+     "giai": "Xem trợ giúp. Lệnh này cố ý có rất ít tuỳ chọn."
+    },
+    {
+     "co": "DATABASE_URL=<chuỗi> (biến môi trường)",
+     "giai": "Không phải cờ: CSDL đích lấy từ biến này (hoặc từ khai báo datasource), nên kiểm biến trước khi chạy."
+    },
+    {
+     "co": "prisma migrate status (lệnh đi kèm)",
+     "giai": "Không phải cờ của deploy: lệnh riêng cho biết migration nào chưa áp, có migration nào thất bại."
+    },
+    {
+     "co": "prisma migrate resolve (lệnh đi kèm)",
+     "giai": "Không phải cờ của deploy: đánh dấu một migration là đã áp hoặc đã hoàn tác sau khi bạn tự sửa CSDL — chỉ dùng khi đã hiểu rõ chuyện gì xảy ra."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Áp migration khi deploy",
+     "lenh": "npx prisma migrate deploy",
+     "giai": "Chạy trong CI hoặc trước khi khởi động ứng dụng.",
+     "ketQua": "Prisma schema loaded from prisma/schema.prisma\nDatasource \"db\": PostgreSQL database \"shop\", schema \"public\" at \"db.example.com:5432\"\n\n2 migrations found in prisma/migrations\n\nApplying migration `20261128090000_add_orders`\nApplying migration `20261130021500_add_user_phone`\n\nAll migrations have been successfully applied."
+    },
+    {
+     "tieuDe": "Khi không có gì mới",
+     "lenh": "npx prisma migrate deploy",
+     "giai": "Chạy lại nhiều lần vẫn an toàn.",
+     "ketQua": "2 migrations found in prisma/migrations\n\nNo pending migrations to apply."
+    },
+    {
+     "tieuDe": "Kiểm trước khi áp",
+     "lenh": "npx prisma migrate status",
+     "giai": "Liệt kê migration chưa áp và báo migration thất bại nếu có."
+    },
+    {
+     "tieuDe": "Chạy trong container ứng dụng",
+     "lenh": "docker compose exec backend npx prisma migrate deploy",
+     "giai": "Dùng biến `DATABASE_URL` của container — đúng CSDL mà ứng dụng dùng."
+    },
+    {
+     "tieuDe": "Chờ CSDL lên rồi mới áp",
+     "lenh": "until pg_isready -h db -p 5432 -q; do sleep 1; done; npx prisma migrate deploy",
+     "giai": "Tránh lỗi P1001 khi container CSDL khởi động chậm hơn ứng dụng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: P3009 migrate found failed migrations in the target database, new migrations will not be applied.",
+     "nguyenNhan": "Một migration trước đó chạy lỗi giữa chừng và được ghi là failed trong `_prisma_migrations`.",
+     "sua": "DỪNG lại: kiểm câu nào đã chạy, sửa CSDL cho khớp, rồi mới đánh dấu bằng `prisma migrate resolve --rolled-back` hoặc `--applied` — không đoán mò trên production."
+    },
+    {
+     "loi": "Error: P3005 The database schema is not empty.",
+     "nguyenNhan": "CSDL đã có bảng nhưng chưa từng dùng Prisma Migrate (chưa có bảng `_prisma_migrations`).",
+     "sua": "Làm baseline: tạo migration khởi đầu và đánh dấu đã áp bằng `prisma migrate resolve --applied <tên>`."
+    },
+    {
+     "loi": "Error: P1001: Can't reach database server at `db.example.com`:`5432`",
+     "nguyenNhan": "CSDL chưa lên, sai host/cổng, hoặc tường lửa chặn.",
+     "sua": "Kiểm bằng `pg_isready -h db.example.com -p 5432`; trong compose dùng healthcheck + `depends_on`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lệnh chạy thật mọi câu SQL trong migration lên CSDL đích — kể cả DROP COLUMN nếu migration có. Sao lưu (`pg_dump`) trước khi deploy migration phá dữ liệu, và đọc lại `migration.sql` trong lúc review."
+    }
+   ],
+   "meo": [
+    "Migration đã lên production thì đừng sửa hay xoá file của nó — Prisma kiểm checksum và sẽ báo lệch; muốn đổi gì hãy viết migration mới."
+   ],
+   "khacBiet": "Khác `migrate dev`: không sinh migration, không cần shadow DB, không đề nghị reset. Khác `db push`: có lịch sử, có thể kiểm toán.",
+   "lienQuan": [
+    "prisma-migrate-dev",
+    "prisma-generate",
+    "pg-isready",
+    "pg-dump",
+    "docker-compose-exec"
+   ],
+   "muonLam": [
+    "chạy migration prisma lên production",
+    "áp migration khi deploy",
+    "sửa lỗi p3009 prisma",
+    "kiểm tra migration chưa chạy"
+   ],
+   "tuKhoa": [
+    "prisma migrate deploy",
+    "production",
+    "migration",
+    "ci/cd",
+    "P3009",
+    "prisma"
+   ]
+  },
+  {
+   "slug": "prisma-migrate-reset",
+   "ten": "prisma migrate reset",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "XOÁ SẠCH CSDL rồi áp lại toàn bộ migration từ đầu (và chạy seed) — chỉ dành cho CSDL dev/test.",
+   "moTa": "`prisma migrate reset` xoá CSDL (hoặc schema) đích, tạo lại, áp mọi migration theo thứ tự rồi chạy seed nếu có (Prisma 7 không còn tự seed). Kết quả là một CSDL sạch đúng theo lịch sử migration — tiện khi dữ liệu dev đã rối hoặc lịch sử bị lệch. Mọi dữ liệu hiện có đều mất.",
+   "lienTuong": "Như đập bỏ căn nhà mẫu rồi xây lại từ móng theo đúng bộ bản vẽ — nhà mới tinh, đồ đạc cũ không còn món nào.",
+   "cuPhap": [
+    "npx prisma migrate reset [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f, --force",
+     "giai": "Bỏ câu hỏi xác nhận — đừng dùng khi gõ tay."
+    },
+    {
+     "co": "--skip-seed",
+     "giai": "Không chạy seed sau khi reset (Prisma 5/6)."
+    },
+    {
+     "co": "--skip-generate",
+     "giai": "Không chạy generate (Prisma 5/6)."
+    },
+    {
+     "co": "--schema <đường-dẫn>",
+     "giai": "Đường dẫn schema khác mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Làm sạch CSDL dev",
+     "lenh": "npx prisma migrate reset",
+     "giai": "Đọc kỹ tên CSDL và host trong câu hỏi trước khi gõ `y`.",
+     "ketQua": "Prisma schema loaded from prisma/schema.prisma\nDatasource \"db\": PostgreSQL database \"shop_dev\", schema \"public\" at \"localhost:5432\"\n\n? Are you sure you want to reset your database? All data will be lost. › (y/N)"
+    },
+    {
+     "tieuDe": "Sau khi xác nhận",
+     "lenh": "npx prisma migrate reset",
+     "giai": "CSDL được tạo lại, migration áp từ đầu, seed chạy (nếu cấu hình).",
+     "ketQua": "Database reset successful\n\nThe following migration(s) have been applied:\n\nmigrations/\n  └─ 20261128090000_add_orders/\n    └─ migration.sql\n  └─ 20261130021500_add_user_phone/\n    └─ migration.sql"
+    },
+    {
+     "tieuDe": "Kiểm đang trỏ vào CSDL nào trước",
+     "lenh": "npx prisma migrate status",
+     "giai": "Dòng `Datasource` cho biết host và tên CSDL — chắc chắn không phải production rồi mới reset."
+    },
+    {
+     "tieuDe": "Reset CSDL test trong CI",
+     "lenh": "DATABASE_URL=\"postgresql://test:test@localhost:5432/shop_test\" npx prisma migrate reset --force --skip-seed",
+     "giai": "Chỉ chấp nhận `--force` khi URL trỏ rõ ràng vào CSDL test chạy tạm trong CI."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Reset xong mất hết dữ liệu dev đã nhập tay",
+     "nguyenNhan": "Đây đúng là việc lệnh làm.",
+     "sua": "Lần sau chạy `pg_dump -Fc` trước khi reset, và đưa dữ liệu cần thiết vào `prisma/seed.ts`."
+    },
+    {
+     "loi": "Seed không chạy sau reset",
+     "nguyenNhan": "Chưa khai lệnh seed (`prisma.seed` trong package.json ở Prisma 5/6), hoặc dùng Prisma 7 vốn không tự seed nữa.",
+     "sua": "Khai seed đúng chỗ theo phiên bản, hoặc chạy tay `npx prisma db seed`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "XOÁ TOÀN BỘ dữ liệu của CSDL mà `DATABASE_URL` đang trỏ tới, không hoàn tác được. Tuyệt đối không chạy khi file `.env` có thể đang trỏ vào production hoặc CSDL dùng chung; không bao giờ kèm `--force` khi gõ tay."
+    }
+   ],
+   "meo": [
+    "Đặt tên CSDL dev có hậu tố `_dev`/`_test` để câu hỏi xác nhận hiện rõ, nhìn là biết có nhầm hay không."
+   ],
+   "khacBiet": "Tương đương thủ công: `dropdb` + `createdb` + `prisma migrate deploy` + `prisma db seed`.",
+   "lienQuan": [
+    "prisma-migrate-dev",
+    "prisma-migrate-deploy",
+    "dropdb",
+    "pg-dump"
+   ],
+   "muonLam": [
+    "xoá sạch database dev prisma",
+    "reset database prisma",
+    "làm lại database từ migration"
+   ],
+   "tuKhoa": [
+    "prisma migrate reset",
+    "reset",
+    "drop database",
+    "seed",
+    "prisma"
+   ]
+  },
+  {
+   "slug": "prisma-db-push",
+   "ten": "prisma db push",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Ép cấu trúc CSDL theo schema.prisma ngay lập tức, KHÔNG tạo file migration — để thử nhanh lúc dựng mẫu.",
+   "moTa": "`prisma db push` đọc schema.prisma và sửa CSDL cho khớp (tạo bảng, thêm/xoá cột) mà không ghi lại lịch sử migration nào. Nhanh và tiện khi đang thử nghiệm, với MongoDB, hoặc CSDL test dùng một lần. Đổi lại, không có gì để review hay áp lại trên môi trường khác, và nếu thay đổi làm mất dữ liệu thì chỉ cần một cờ là nó làm luôn.",
+   "lienTuong": "Như sửa nhà mà không vẽ bản vẽ: nhanh, nhưng sau này không ai biết đã đập bức tường nào, và đập là mất luôn.",
+   "cuPhap": [
+    "npx prisma db push [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--accept-data-loss",
+     "giai": "Chấp nhận thay đổi gây MẤT dữ liệu (xoá cột/bảng còn dữ liệu)."
+    },
+    {
+     "co": "--force-reset",
+     "giai": "XOÁ toàn bộ CSDL trước rồi tạo lại theo schema."
+    },
+    {
+     "co": "--skip-generate",
+     "giai": "Không chạy generate sau khi đẩy (Prisma 5/6)."
+    },
+    {
+     "co": "--schema <đường-dẫn>",
+     "giai": "Đường dẫn schema khác mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đẩy schema lên CSDL dev",
+     "lenh": "npx prisma db push",
+     "giai": "Chỉ dùng khi chưa cần lịch sử migration.",
+     "ketQua": "Prisma schema loaded from prisma/schema.prisma\nDatasource \"db\": PostgreSQL database \"shop_dev\", schema \"public\" at \"localhost:5432\"\n\n🚀  Your database is now in sync with your Prisma schema. Done in 312ms"
+    },
+    {
+     "tieuDe": "Khi thay đổi làm mất dữ liệu",
+     "lenh": "npx prisma db push",
+     "giai": "Prisma dừng lại và liệt kê thứ sẽ mất; đọc kỹ trước khi tính chuyện thêm cờ.",
+     "ketQua": "⚠️  There might be data loss when applying the changes:\n\n  • You are about to drop the column `phone` on the `users` table, which still contains 12 non-null values.\n\nUse the --accept-data-loss flag to ignore the data loss warnings like prisma db push --accept-data-loss"
+    },
+    {
+     "tieuDe": "Dựng CSDL test tạm trong CI",
+     "lenh": "DATABASE_URL=\"postgresql://test:test@localhost:5432/shop_test\" npx prisma db push --force-reset",
+     "giai": "CSDL test sinh ra rồi bỏ sau mỗi lượt chạy — mất dữ liệu cũng không sao."
+    },
+    {
+     "tieuDe": "Xem trước SQL sẽ chạy",
+     "lenh": "npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script",
+     "giai": "In câu SQL chênh lệch giữa CSDL và schema mà không sửa gì."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Use the --accept-data-loss flag to ignore the data loss warnings like prisma db push --accept-data-loss",
+     "nguyenNhan": "Thay đổi sẽ xoá cột/bảng còn dữ liệu hoặc đổi kiểu không chuyển được.",
+     "sua": "Đừng vội thêm cờ: sao lưu trước, hoặc chuyển sang `prisma migrate dev --create-only` để viết migration giữ dữ liệu."
+    },
+    {
+     "loi": "Sau db push, `prisma migrate dev` báo Drift detected",
+     "nguyenNhan": "db push sửa CSDL ngoài lịch sử migration.",
+     "sua": "Ở dev: chấp nhận reset; ở môi trường có dữ liệu: viết migration bù khớp với CSDL hiện tại."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Không chạy `db push` lên production hay CSDL đang dùng migration: nó bỏ qua lịch sử migration, làm CSDL lệch khiến các lần deploy sau lỗi. `--accept-data-loss` xoá cột/bảng còn dữ liệu, `--force-reset` xoá sạch cả CSDL — không hoàn tác được."
+    }
+   ],
+   "meo": [
+    "Chọn một trong hai cho mỗi dự án: hoặc chỉ `db push` (dựng mẫu), hoặc chỉ migrate — trộn lẫn là nguồn gốc của lỗi drift."
+   ],
+   "khacBiet": "Với MongoDB, Prisma không hỗ trợ Migrate nên `db push` là cách chính để tạo index theo schema.",
+   "lienQuan": [
+    "prisma-migrate-dev",
+    "prisma-migrate-deploy",
+    "prisma-generate",
+    "prisma-migrate-reset"
+   ],
+   "muonLam": [
+    "đồng bộ schema prisma không cần migration",
+    "đẩy schema lên database thử",
+    "dựng nhanh database theo schema"
+   ],
+   "tuKhoa": [
+    "prisma db push",
+    "prototype",
+    "schema sync",
+    "accept-data-loss",
+    "prisma"
+   ]
+  },
+  {
+   "slug": "prisma-generate",
+   "ten": "prisma generate",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Sinh lại Prisma Client (mã truy vấn có kiểu TypeScript) từ schema.prisma — chạy sau mỗi lần sửa schema.",
+   "moTa": "`prisma generate` đọc schema.prisma và sinh mã Prisma Client: các hàm `prisma.user.findMany()` kèm kiểu TypeScript khớp từng model. Lệnh không đụng tới CSDL. Sửa schema mà quên generate thì code vẫn dùng kiểu cũ — TypeScript báo thiếu trường hoặc ứng dụng chạy sai.",
+   "lienTuong": "Như in lại cuốn sổ tay hướng dẫn sau khi kho đổi cách sắp xếp — kho chưa đổi gì, nhưng nhân viên có sổ mới để làm đúng.",
+   "cuPhap": [
+    "npx prisma generate [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--schema <đường-dẫn>",
+     "giai": "Đường dẫn schema khác mặc định."
+    },
+    {
+     "co": "--watch",
+     "giai": "Theo dõi schema, tự sinh lại mỗi khi lưu file."
+    },
+    {
+     "co": "--generator <tên>",
+     "giai": "Chỉ chạy generator có tên này (lặp lại được)."
+    },
+    {
+     "co": "--no-engine",
+     "giai": "Sinh client không kèm query engine (dùng với Prisma Accelerate)."
+    },
+    {
+     "co": "--no-hints",
+     "giai": "Ẩn dòng gợi ý quảng cáo, vẫn in lỗi và cảnh báo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sinh client sau khi sửa schema",
+     "lenh": "npx prisma generate",
+     "giai": "Phiên bản trong ngoặc là bản Prisma của dự án.",
+     "ketQua": "Prisma schema loaded from prisma/schema.prisma\n\n✔ Generated Prisma Client (v5.22.0) to ./node_modules/@prisma/client in 118ms"
+    },
+    {
+     "tieuDe": "Tự sinh lại khi đang sửa schema",
+     "lenh": "npx prisma generate --watch",
+     "giai": "Để chạy trong một tab terminal riêng; Ctrl+C để dừng."
+    },
+    {
+     "tieuDe": "Generate trong Dockerfile",
+     "lenh": "npx prisma generate --schema=prisma/schema.prisma",
+     "giai": "Đặt sau `npm ci` và trước bước build, để client được sinh đúng cho HĐH của image.",
+     "ketQua": "Prisma schema loaded from prisma/schema.prisma\n\n✔ Generated Prisma Client (v5.22.0) to ./node_modules/@prisma/client in 96ms"
+    },
+    {
+     "tieuDe": "Chạy tự động sau khi cài gói",
+     "lenh": "npm pkg set scripts.postinstall=\"prisma generate\"",
+     "giai": "Thêm script `postinstall` vào package.json — máy nào `npm install` xong cũng có client mới."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "@prisma/client did not initialize yet. Please run \"prisma generate\" and try to import it again.",
+     "nguyenNhan": "Cài `@prisma/client` nhưng chưa sinh client (thường trên máy mới clone hoặc trong Docker).",
+     "sua": "Chạy `npx prisma generate`, và thêm vào bước build/postinstall."
+    },
+    {
+     "loi": "Prisma Client could not locate the Query Engine for runtime \"linux-musl-openssl-3.0.x\".",
+     "nguyenNhan": "Client sinh trên máy (macOS/glibc) rồi chép vào image Alpine (musl).",
+     "sua": "Chạy generate BÊN TRONG image, hoặc khai `binaryTargets = [\"native\", \"linux-musl-openssl-3.0.x\"]` trong khối generator."
+    },
+    {
+     "loi": "TypeScript báo `Property 'phone' does not exist on type ...` dù schema đã có",
+     "nguyenNhan": "Quên generate sau khi sửa schema, hoặc VS Code giữ kiểu cũ.",
+     "sua": "Chạy `npx prisma generate`, rồi \"TypeScript: Restart TS Server\" trong VS Code."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Prisma 7 dùng generator `prisma-client` và bắt buộc khai `output` — client sinh vào thư mục trong dự án thay vì `node_modules`; đọc hướng dẫn nâng cấp trước khi đổi bản."
+   ],
+   "khacBiet": "Lệnh không phụ thuộc HĐH, nhưng engine sinh ra phụ thuộc HĐH đích — luôn generate trong đúng môi trường sẽ chạy.",
+   "lienQuan": [
+    "prisma-migrate-dev",
+    "prisma-db-push",
+    "tsc",
+    "npm-ci",
+    "npx"
+   ],
+   "muonLam": [
+    "sinh lại prisma client",
+    "sửa lỗi prisma client did not initialize",
+    "cập nhật kiểu typescript sau khi sửa schema"
+   ],
+   "tuKhoa": [
+    "prisma generate",
+    "prisma client",
+    "codegen",
+    "typescript",
+    "binaryTargets"
+   ]
+  },
+  {
+   "slug": "prisma-studio",
+   "ten": "prisma studio",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở giao diện web trên máy để xem, lọc và sửa dữ liệu CSDL theo các model trong schema.prisma.",
+   "moTa": "`prisma studio` chạy một máy chủ web nhỏ trên máy bạn (mặc định cổng 5555) và mở trình duyệt hiện từng model như một bảng tính: xem, lọc, sắp xếp, thêm, sửa, xoá bản ghi, đi theo quan hệ. Nó dùng `DATABASE_URL` hiện tại — sửa trên Studio là sửa thật vào CSDL đó.",
+   "lienTuong": "Như mở sổ sách bằng giao diện Excel thay vì đọc từng dòng chữ — tiện tay, nhưng gõ vào ô nào là đổi sổ thật ô đó.",
+   "cuPhap": [
+    "npx prisma studio [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p, --port <cổng>",
+     "giai": "Cổng chạy Studio, mặc định 5555."
+    },
+    {
+     "co": "-b, --browser <tên>",
+     "giai": "Trình duyệt để mở; `none` để không tự mở."
+    },
+    {
+     "co": "-n, --hostname <máy>",
+     "giai": "Địa chỉ lắng nghe; giữ `localhost` để chỉ máy mình truy cập được."
+    },
+    {
+     "co": "--schema <đường-dẫn>",
+     "giai": "Đường dẫn schema khác mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở Studio",
+     "lenh": "npx prisma studio",
+     "giai": "Trình duyệt tự mở trang Studio.",
+     "ketQua": "Environment variables loaded from .env\nPrisma schema loaded from prisma/schema.prisma\nPrisma Studio is up on http://localhost:5555"
+    },
+    {
+     "tieuDe": "Đổi cổng, không tự mở trình duyệt",
+     "lenh": "npx prisma studio --port 5556 --browser none",
+     "giai": "Dùng khi cổng 5555 đã bận.",
+     "ketQua": "Prisma Studio is up on http://localhost:5556"
+    },
+    {
+     "tieuDe": "Xem CSDL trên máy chủ qua đường hầm SSH",
+     "lenh": "ssh -N -L 5433:localhost:5432 deploy@203.0.113.10",
+     "giai": "Mở tab khác, đặt `DATABASE_URL` trỏ `localhost:5433` rồi chạy Studio — CSDL không phải mở cổng ra internet. Cẩn thận vì đây là dữ liệu thật."
+    },
+    {
+     "tieuDe": "Mở với schema ở thư mục khác",
+     "lenh": "npx prisma studio --schema=apps/api/prisma/schema.prisma",
+     "giai": "Dự án monorepo có nhiều schema."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: listen EADDRINUSE: address already in use :::5555",
+     "nguyenNhan": "Đã có một Studio (hoặc chương trình khác) chạy ở cổng 5555.",
+     "sua": "Đóng tab terminal Studio cũ, hoặc chạy `--port 5556`."
+    },
+    {
+     "loi": "Studio mở nhưng báo không kết nối được CSDL",
+     "nguyenNhan": "`DATABASE_URL` sai hoặc CSDL chưa chạy.",
+     "sua": "Kiểm bằng `npx prisma migrate status` hoặc `pg_isready`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mọi chỉnh sửa/xoá trong Studio ghi thẳng vào CSDL mà `DATABASE_URL` trỏ tới, không có hoàn tác. Đừng mở Studio với CSDL production nếu không thật cần, và không đặt `--hostname 0.0.0.0` (ai cùng mạng cũng sửa được dữ liệu, không cần đăng nhập)."
+    }
+   ],
+   "meo": [
+    "Studio giữ một kết nối CSDL khi đang mở — nhớ tắt nó trước khi `dropdb` hay reset, không thì lệnh báo CSDL đang có người dùng."
+   ],
+   "khacBiet": "Công cụ tương tự không phụ thuộc Prisma: pgAdmin, DBeaver, TablePlus.",
+   "lienQuan": [
+    "prisma-generate",
+    "prisma-migrate-dev",
+    "psql",
+    "ssh-tunnel",
+    "sqlite3"
+   ],
+   "muonLam": [
+    "xem dữ liệu database bằng giao diện",
+    "sửa dữ liệu prisma bằng giao diện web",
+    "mở prisma studio cổng khác"
+   ],
+   "tuKhoa": [
+    "prisma studio",
+    "gui",
+    "database browser",
+    "admin ui",
+    "prisma"
+   ]
+  },
+  {
+   "slug": "sqlcmd",
+   "ten": "sqlcmd",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Dòng lệnh của Microsoft SQL Server: đăng nhập, chạy câu T-SQL hoặc file .sql, xuất kết quả.",
+   "moTa": "sqlcmd kết nối tới SQL Server (hoặc Azure SQL) và chạy T-SQL. Trong chế độ tương tác, bạn gõ câu lệnh rồi gõ `GO` trên một dòng riêng để gửi đi. Có hai bản: sqlcmd cổ điển chạy trên ODBC (gói mssql-tools18) và sqlcmd mới viết bằng Go — cờ cơ bản dùng như nhau.",
+   "lienTuong": "Như điện thoại bàn nối thẳng vào phòng kế toán của toà nhà Microsoft: nói xong yêu cầu thì phải nói \"hết\" (`GO`) bên kia mới làm.",
+   "cuPhap": [
+    "sqlcmd -S <máy>[,cổng] -U <user> [-P <mk>] [-d <CSDL>] [-Q \"T-SQL\" | -i file.sql]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-S <máy>[,cổng]",
+     "giai": "Máy chủ; cổng ngăn bằng DẤU PHẨY, vd `localhost,1433` (không phải dấu hai chấm)."
+    },
+    {
+     "co": "-U <user> / -P <mk>",
+     "giai": "Đăng nhập kiểu SQL Server; bỏ `-P` để được hỏi mật khẩu."
+    },
+    {
+     "co": "-E",
+     "giai": "Đăng nhập bằng tài khoản Windows đang dùng (trusted connection)."
+    },
+    {
+     "co": "-d <CSDL>",
+     "giai": "CSDL dùng ngay khi vào."
+    },
+    {
+     "co": "-Q \"<T-SQL>\"",
+     "giai": "Chạy câu lệnh rồi thoát (`-q` chạy rồi ở lại chế độ tương tác)."
+    },
+    {
+     "co": "-i <file> / -o <file>",
+     "giai": "Đọc lệnh từ file / ghi kết quả ra file."
+    },
+    {
+     "co": "-C",
+     "giai": "Tin chứng chỉ máy chủ — cần với máy dev dùng chứng chỉ tự ký (mssql-tools18 mã hoá mặc định)."
+    },
+    {
+     "co": "-h -1 / -W / -s <ký-tự>",
+     "giai": "Bỏ dòng tiêu đề / bỏ dấu cách thừa cuối cột / chọn ký tự ngăn cột — để lấy kết quả gọn cho script."
+    },
+    {
+     "co": "-b",
+     "giai": "Gặp lỗi thì dừng và trả mã thoát khác 0 — dùng trong script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập SQL Server trong Docker",
+     "lenh": "sqlcmd -S localhost,1433 -U sa -C",
+     "giai": "Gõ mật khẩu khi được hỏi. Tại dấu nhắc `1>` gõ câu lệnh, rồi `GO` để chạy; `exit` để thoát.",
+     "ketQua": "Password: \n1> SELECT name FROM sys.databases;\n2> GO"
+    },
+    {
+     "tieuDe": "Lấy danh sách CSDL gọn cho script",
+     "lenh": "sqlcmd -S localhost,1433 -U sa -C -h -1 -W -Q \"SET NOCOUNT ON; SELECT name FROM sys.databases\"",
+     "giai": "`SET NOCOUNT ON` bỏ dòng `(n rows affected)`, `-h -1` bỏ tiêu đề.",
+     "ketQua": "master\ntempdb\nmodel\nmsdb\nshop"
+    },
+    {
+     "tieuDe": "Chạy file script và dừng khi lỗi",
+     "lenh": "sqlcmd -S localhost,1433 -U sa -C -d shop -b -i schema.sql",
+     "giai": "`-b` khiến script CI thất bại đúng lúc thay vì im lặng chạy tiếp."
+    },
+    {
+     "tieuDe": "Xuất kết quả ra CSV",
+     "lenh": "sqlcmd -S localhost,1433 -U sa -C -d shop -s \",\" -W -Q \"SET NOCOUNT ON; SELECT id, email FROM dbo.users\" -o users.csv",
+     "giai": "Dòng thứ hai của file là dòng gạch ngang ngăn tiêu đề — xoá đi nếu cần CSV sạch."
+    },
+    {
+     "tieuDe": "Dùng sqlcmd có sẵn trong container",
+     "lenh": "docker exec -it mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C",
+     "giai": "Image SQL Server chính thức đặt sqlcmd ở đường dẫn này (bản cũ là `/opt/mssql-tools/bin`)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "SSL Provider: [error:0A000086:SSL routines::certificate verify failed:self-signed certificate]",
+     "nguyenNhan": "Bản ODBC Driver 18 mã hoá và kiểm chứng chỉ mặc định, máy dev dùng chứng chỉ tự ký.",
+     "sua": "Thêm `-C` (chỉ với máy dev/tin cậy); production nên cài chứng chỉ hợp lệ."
+    },
+    {
+     "loi": "Login failed for user 'sa'.",
+     "nguyenNhan": "Sai mật khẩu, hoặc máy chủ chỉ bật đăng nhập Windows.",
+     "sua": "Kiểm mật khẩu `MSSQL_SA_PASSWORD` lúc tạo container; bật Mixed Mode authentication trên máy chủ Windows."
+    },
+    {
+     "loi": "Gõ câu lệnh xong Enter mà không có gì xảy ra",
+     "nguyenNhan": "sqlcmd chờ lệnh `GO` mới gửi cả lô lên máy chủ.",
+     "sua": "Gõ `GO` trên một dòng riêng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`-P <mật khẩu>` để lộ mật khẩu trong lịch sử shell và danh sách tiến trình — bỏ `-P` để được hỏi, hoặc dùng biến môi trường `SQLCMDPASSWORD`. `-C` tắt việc kiểm chứng chỉ: chỉ dùng với máy mình tin cậy."
+    }
+   ],
+   "meo": [
+    "Trong chế độ tương tác, `:r file.sql` nạp và chạy một file ngay trong phiên."
+   ],
+   "khacBiet": "Windows thường có sẵn sqlcmd khi cài SQL Server/SSMS. Linux: gói `mssql-tools18` từ kho của Microsoft. macOS: bản Go mới (`brew install sqlcmd`), có thêm lệnh con như `sqlcmd create mssql` để dựng máy chủ thử trong container.",
+   "lienQuan": [
+    "psql",
+    "mysql",
+    "docker-exec",
+    "sqlite3"
+   ],
+   "muonLam": [
+    "đăng nhập sql server từ terminal",
+    "chạy file sql trên sql server",
+    "kết nối sql server trong docker",
+    "xuất dữ liệu sql server ra csv"
+   ],
+   "tuKhoa": [
+    "sqlcmd",
+    "sql server",
+    "mssql",
+    "t-sql",
+    "azure sql",
+    "GO"
+   ]
+  },
+  {
+   "slug": "clickhouse-client",
+   "ten": "clickhouse-client",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Trình khách của ClickHouse (CSDL cột cho phân tích): chạy truy vấn, nạp/xuất CSV, JSON theo nhiều định dạng.",
+   "moTa": "ClickHouse là CSDL lưu theo cột, chuyên tổng hợp hàng tỷ dòng log/sự kiện trong vài giây. clickhouse-client nối tới máy chủ qua giao thức gốc (cổng 9000, bản mã hoá 9440) để gõ truy vấn tương tác hoặc chạy một câu bằng `--query`. Nó đổi định dạng vào/ra rất linh hoạt: CSV, TSV, JSONEachRow, Parquet…",
+   "lienTuong": "Như sổ thống kê xếp theo cột: muốn cộng tổng doanh thu thì chỉ cần lướt đúng một cột, không phải lật từng trang hoá đơn.",
+   "cuPhap": [
+    "clickhouse-client [--host máy] [--user user] [--password] [--query \"SQL\"] [--format ĐỊNH-DẠNG]",
+    "clickhouse client ...   (cùng một chương trình)"
+   ],
+   "tuyChon": [
+    {
+     "co": "-h, --host <máy>",
+     "giai": "Máy chủ, mặc định localhost."
+    },
+    {
+     "co": "--port <cổng>",
+     "giai": "Cổng giao thức gốc, mặc định 9000 (9440 khi `--secure`)."
+    },
+    {
+     "co": "-u, --user <user>",
+     "giai": "Tên user, mặc định `default`."
+    },
+    {
+     "co": "--password [<mk>]",
+     "giai": "Mật khẩu; để trống thì được hỏi."
+    },
+    {
+     "co": "-d, --database <CSDL>",
+     "giai": "CSDL mặc định cho phiên."
+    },
+    {
+     "co": "-q, --query <SQL>",
+     "giai": "Chạy câu truy vấn rồi thoát."
+    },
+    {
+     "co": "-f, --format <định-dạng>",
+     "giai": "Định dạng kết quả, vd `CSVWithNames`, `JSONEachRow`, `PrettyCompact`."
+    },
+    {
+     "co": "-n, --multiquery",
+     "giai": "Cho phép nhiều câu cách nhau bằng `;` trong một `--query`."
+    },
+    {
+     "co": "-s, --secure",
+     "giai": "Kết nối mã hoá TLS (ClickHouse Cloud bắt buộc)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Vào máy chủ trên máy mình",
+     "lenh": "clickhouse-client",
+     "giai": "Dấu nhắc hiện tên máy; gõ SQL kết thúc bằng `;`, thoát bằng `exit`."
+    },
+    {
+     "tieuDe": "Liệt kê CSDL",
+     "lenh": "clickhouse-client --query \"SHOW DATABASES\"",
+     "giai": "Khi không chạy trong terminal tương tác, kết quả mặc định ở dạng TabSeparated.",
+     "ketQua": "INFORMATION_SCHEMA\ndefault\ninformation_schema\nsystem"
+    },
+    {
+     "tieuDe": "Xuất kết quả ra CSV có tiêu đề",
+     "lenh": "clickhouse-client --query \"SELECT name, engine FROM system.databases WHERE name = 'default'\" --format CSVWithNames",
+     "giai": "Đổi định dạng chỉ bằng một cờ.",
+     "ketQua": "\"name\",\"engine\"\n\"default\",\"Atomic\""
+    },
+    {
+     "tieuDe": "Nạp file CSV vào bảng",
+     "lenh": "clickhouse-client --query \"INSERT INTO events FORMAT CSVWithNames\" < events.csv",
+     "giai": "Dữ liệu đi qua stdin; ClickHouse nạp hàng triệu dòng rất nhanh."
+    },
+    {
+     "tieuDe": "Kết nối máy chủ từ xa có mã hoá",
+     "lenh": "clickhouse-client --host ch.example.com --secure --user analyst --password",
+     "giai": "`--password` để trống nên công cụ hỏi mật khẩu."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Code: 516. DB::Exception: default: Authentication failed: password is incorrect, or there is no user with such name. (AUTHENTICATION_FAILED)",
+     "nguyenNhan": "Sai user/mật khẩu (user `default` có thể đã đặt mật khẩu).",
+     "sua": "Thêm `--user` đúng và `--password` để được hỏi."
+    },
+    {
+     "loi": "Code: 210. DB::NetException: Connection refused (localhost:9000). (NETWORK_ERROR)",
+     "nguyenNhan": "Máy chủ chưa chạy, hoặc chỉ mở cổng HTTP 8123 mà không mở cổng gốc 9000.",
+     "sua": "Kiểm dịch vụ/container; với dịch vụ chỉ có HTTP thì gọi bằng `curl` tới cổng 8123."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`DROP TABLE`, `TRUNCATE` và `ALTER TABLE ... DELETE` trên ClickHouse chạy rất nhanh trên lượng dữ liệu khổng lồ và không có thùng rác. Kiểm `--host` và CSDL trước khi chạy lệnh xoá."
+    }
+   ],
+   "meo": [
+    "Thêm `--time` để client in thời gian chạy của truy vấn ra stderr — tiện so sánh trước và sau khi tối ưu."
+   ],
+   "khacBiet": "Bản phân phối mới gộp mọi công cụ vào một file `clickhouse`, nên `clickhouse client` và `clickhouse-client` là một. Windows không có bản chạy trực tiếp — dùng Docker hoặc WSL.",
+   "lienQuan": [
+    "psql",
+    "mysql",
+    "curl",
+    "docker-exec"
+   ],
+   "muonLam": [
+    "vào clickhouse",
+    "chạy truy vấn clickhouse từ terminal",
+    "nạp csv vào clickhouse",
+    "xuất clickhouse ra csv"
+   ],
+   "tuKhoa": [
+    "clickhouse-client",
+    "clickhouse",
+    "olap",
+    "columnar",
+    "analytics",
+    "JSONEachRow"
+   ]
+  },
+  {
+   "slug": "cqlsh",
+   "ten": "cqlsh",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Shell CQL của Apache Cassandra/ScyllaDB: xem keyspace, bảng, chạy truy vấn CQL.",
+   "moTa": "cqlsh nối tới một nút Cassandra (mặc định 127.0.0.1:9042) và cho gõ CQL — ngôn ngữ trông giống SQL nhưng chạy trên CSDL phân tán. Dữ liệu được tổ chức theo keyspace (như database) và bảng; truy vấn phải bám theo khoá phân vùng. cqlsh cũng có lệnh riêng như `DESCRIBE` và `COPY` để xuất nhập CSV.",
+   "lienTuong": "Như hệ thống kho chia nhiều chi nhánh: muốn tìm món hàng thì phải nói đúng mã chi nhánh (khoá phân vùng), không lục được cả hệ thống một lúc.",
+   "cuPhap": [
+    "cqlsh [tuỳ chọn] [máy [cổng]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --username <user>",
+     "giai": "Tên đăng nhập."
+    },
+    {
+     "co": "-p, --password <mk>",
+     "giai": "Mật khẩu (bỏ trống để cqlsh hỏi khi máy chủ yêu cầu)."
+    },
+    {
+     "co": "-k, --keyspace <keyspace>",
+     "giai": "Keyspace dùng ngay khi vào."
+    },
+    {
+     "co": "-e, --execute <CQL>",
+     "giai": "Chạy câu lệnh rồi thoát."
+    },
+    {
+     "co": "-f, --file <file>",
+     "giai": "Chạy các lệnh trong file rồi thoát."
+    },
+    {
+     "co": "--ssl",
+     "giai": "Kết nối mã hoá SSL/TLS."
+    },
+    {
+     "co": "--request-timeout <giây>",
+     "giai": "Thời gian chờ mỗi truy vấn (mặc định 10 giây)."
+    },
+    {
+     "co": "--connect-timeout <giây>",
+     "giai": "Thời gian chờ kết nối (mặc định 5 giây)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Vào nút Cassandra trên máy",
+     "lenh": "cqlsh 127.0.0.1 9042",
+     "giai": "Dấu nhắc `cqlsh>`; thoát bằng `exit`."
+    },
+    {
+     "tieuDe": "Liệt kê keyspace",
+     "lenh": "cqlsh -e \"DESCRIBE KEYSPACES\"",
+     "giai": "Các keyspace `system*` là của hệ thống.",
+     "ketQua": "shop    system_auth         system_schema  system_views\nsystem  system_distributed  system_traces  system_virtual_schema"
+    },
+    {
+     "tieuDe": "Truy vấn theo khoá phân vùng",
+     "lenh": "cqlsh -k shop -e \"SELECT id, email FROM users WHERE id = 1\"",
+     "giai": "Cassandra in số dòng ở cuối theo kiểu `(1 rows)`.",
+     "ketQua": " id | email\n----+----------------\n  1 | an@example.com\n\n(1 rows)"
+    },
+    {
+     "tieuDe": "Chạy file tạo bảng",
+     "lenh": "cqlsh -u cassandra -f schema.cql 192.168.1.40",
+     "giai": "Dùng trong script khởi tạo cụm."
+    },
+    {
+     "tieuDe": "Xuất bảng ra CSV",
+     "lenh": "cqlsh -k shop -e \"COPY users (id, email) TO 'users.csv' WITH HEADER = true\"",
+     "giai": "`COPY` là lệnh của cqlsh, file ghi ở máy chạy cqlsh."
+    },
+    {
+     "tieuDe": "Dùng cqlsh trong container",
+     "lenh": "docker exec -it cassandra cqlsh",
+     "giai": "Image `cassandra` chính thức có sẵn cqlsh; nút cần khoảng một phút sau khi khởi động mới nhận kết nối."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Connection error: ('Unable to connect to any servers', {'127.0.0.1:9042': ConnectionRefusedError(111, \"Tried connecting to [('127.0.0.1', 9042)]. Last error: Connection refused\")})",
+     "nguyenNhan": "Cassandra chưa chạy hoặc chưa khởi động xong (mất cả phút), hoặc chỉ lắng nghe trên IP khác.",
+     "sua": "Chờ thêm rồi thử lại; kiểm `nodetool status` hoặc log container."
+    },
+    {
+     "loi": "InvalidRequest: ... Cannot execute this query as it might involve data filtering and thus may have unpredictable performance. If you want to execute this query despite the performance unpredictability, use ALLOW FILTERING",
+     "nguyenNhan": "Lọc theo cột không phải khoá — Cassandra phải quét nhiều nút.",
+     "sua": "Thiết kế bảng theo đúng truy vấn cần dùng (một bảng cho mỗi kiểu truy vấn); chỉ thêm `ALLOW FILTERING` với dữ liệu nhỏ."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`DROP KEYSPACE`, `DROP TABLE`, `TRUNCATE` lan ra toàn cụm và không hoàn tác được (chỉ còn snapshot nếu có bật). Kiểm đúng máy và keyspace trước khi chạy lệnh xoá."
+    }
+   ],
+   "meo": [
+    "Gõ `TRACING ON` trước một truy vấn để xem nó đi qua những nút nào và mất bao lâu ở từng bước."
+   ],
+   "khacBiet": "ScyllaDB dùng cùng cqlsh và cùng CQL. Cài riêng bằng `pip install cqlsh`; Windows không được Cassandra hỗ trợ chính thức — dùng Docker hoặc WSL.",
+   "lienQuan": [
+    "mongosh",
+    "redis-cli",
+    "psql",
+    "docker-exec"
+   ],
+   "muonLam": [
+    "vào cassandra",
+    "xem keyspace cassandra",
+    "chạy truy vấn cql",
+    "xuất bảng cassandra ra csv"
+   ],
+   "tuKhoa": [
+    "cqlsh",
+    "cassandra",
+    "scylladb",
+    "cql",
+    "keyspace",
+    "nosql"
+   ]
+  }
+ ]
+}

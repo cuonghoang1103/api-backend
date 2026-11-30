@@ -24,8 +24,10 @@ import {
   KanbanSquare, NotebookPen, Wallet, Music, Gamepad2, Wifi, Crown, ShoppingBag,
   Newspaper, BookOpen, Megaphone, Users, MessagesSquare, MessageSquareHeart, FolderOpen, Github,
   FileCode2, Bookmark, User, Store, Send, Workflow, ShieldCheck, MonitorDown,
-  LayoutDashboard, Settings, Receipt, Ticket, Shield, Smartphone,
+  LayoutDashboard, Settings, Receipt, Ticket, Shield, Smartphone, SquareTerminal,
 } from 'lucide-react';
+// Khám phá cùng CuongMini (30/11/2026) — import riêng dòng để không đụng dòng import chung đang có phiên khác sửa.
+import { Compass } from 'lucide-react';
 import type { MenuId } from './navLabels';
 import { CART_ENABLED, SHOP_ENABLED, INTERVIEW_ENABLED, CV_BUILDER_ENABLED } from '@/lib/featureFlags';
 
@@ -142,6 +144,14 @@ export const NAV_TREE: NavMenu[] = [
             title: { en: 'Library', vi: 'Thư viện sách' },
             desc: { en: 'Practical books on technology, thinking and people skills.', vi: 'Sách thực hành về công nghệ, tư duy và kỹ năng làm việc.' },
             keywords: 'sach books' },
+          { href: '/tu-dien-lenh', icon: SquareTerminal,
+            title: { en: 'Command dictionary', vi: 'Từ điển lệnh' },
+            desc: { en: '700 everyday terminal commands — Linux, macOS, Windows, git, docker, cloud — with copyable examples.', vi: '700 lệnh terminal hằng ngày — Linux, macOS, Windows, git, docker, cloud — có ví dụ bấm là chép.' },
+            keywords: 'tu dien lenh command dictionary cheat sheet linux bash git docker kubectl terminal' },
+          { href: '/kham-pha', icon: Compass,
+            title: { en: 'Explore with CuongMini', vi: 'Khám phá cùng CuongMini' },
+            desc: { en: '10–15 minute videos on how computers, the Internet, AI, space and the oceans really work.', vi: 'Video 10–15 phút: máy tính, Internet, AI, vũ trụ, đại dương thật ra hoạt động thế nào.' },
+            keywords: 'kham pha explore video kham pha cuongmini may tinh internet cap bien chip ai vu tru dai duong lich su cong nghe' },
         ],
       },
       {

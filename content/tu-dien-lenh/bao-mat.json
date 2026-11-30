@@ -1,0 +1,3821 @@
+{
+ "nhom": "bao-mat",
+ "lenh": [
+  {
+   "slug": "openssl-s-client",
+   "ten": "openssl s_client",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở kết nối TLS tới máy chủ để xem chứng chỉ, phiên bản TLS, bộ mã hoá — chẩn đoán HTTPS tận gốc.",
+   "moTa": "`openssl s_client` đóng vai một trình duyệt tối giản: bắt tay TLS với máy chủ rồi in mọi chi tiết — chuỗi chứng chỉ, kết quả xác minh, TLS 1.2 hay 1.3, bộ mã hoá. Đây là cách nhanh nhất để kiểm tra chứng chỉ của trang của mình đã gia hạn chưa, có gửi đủ chứng chỉ trung gian không. Nhớ thêm `-servername` (SNI), vì một IP thường phục vụ nhiều tên miền.",
+   "lienTuong": "Như ra quầy giao dịch, yêu cầu nhân viên đưa thẻ ngành và giấy uỷ quyền ra xem tận mắt trước khi đưa giấy tờ của mình.",
+   "cuPhap": [
+    "openssl s_client -connect <máy>:<cổng> [-servername <tên>] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-connect <máy:cổng>",
+     "giai": "Máy chủ và cổng cần nối (443 cho HTTPS)."
+    },
+    {
+     "co": "-servername <tên>",
+     "giai": "Gửi SNI để máy chủ trả đúng chứng chỉ của tên miền đó. OpenSSL 3 tự gửi theo tên trong `-connect`, nhưng ghi rõ vẫn an toàn hơn."
+    },
+    {
+     "co": "-brief",
+     "giai": "Chỉ in tóm tắt: phiên bản TLS, bộ mã hoá, chứng chỉ, kết quả xác minh."
+    },
+    {
+     "co": "-showcerts",
+     "giai": "In TOÀN BỘ chuỗi chứng chỉ máy chủ gửi (để kiểm tra thiếu chứng chỉ trung gian)."
+    },
+    {
+     "co": "-tls1_2 / -tls1_3",
+     "giai": "Chỉ cho phép đúng phiên bản TLS đó — kiểm tra máy chủ có hỗ trợ không."
+    },
+    {
+     "co": "-starttls <giao thức>",
+     "giai": "Nâng cấp lên TLS cho giao thức thường: `smtp`, `imap`, `pop3`, `ftp`, `postgres`…"
+    },
+    {
+     "co": "-alpn <danh sách>",
+     "giai": "Đề nghị giao thức tầng ứng dụng, vd `-alpn h2` để xem máy chủ có HTTP/2 không."
+    },
+    {
+     "co": "-verify_return_error",
+     "giai": "Dừng bắt tay ngay khi xác minh chứng chỉ thất bại (mặc định vẫn nối tiếp và chỉ ghi lỗi)."
+    },
+    {
+     "co": "-CAfile <file>",
+     "giai": "Dùng file CA chỉ định để xác minh (CA nội bộ của công ty, CA dev của mình)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tóm tắt kết nối TLS",
+     "lenh": "echo | openssl s_client -connect example.com:443 -servername example.com -brief",
+     "giai": "`echo |` gửi dòng trống để lệnh tự thoát thay vì chờ bạn gõ. `Verification: OK` là chứng chỉ hợp lệ.",
+     "ketQua": "CONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN = example.com\nHash used: SHA256\nSignature type: ECDSA\nVerification: OK\nServer Temp Key: X25519, 253 bits\nDONE"
+    },
+    {
+     "tieuDe": "Xem chứng chỉ hết hạn ngày nào",
+     "lenh": "echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -subject -issuer -dates",
+     "giai": "s_client in chứng chỉ dạng PEM, `openssl x509` đọc và trích ngày hiệu lực.",
+     "ketQua": "subject=CN = example.com\nissuer=C = US, O = SSL Corporation, CN = Cloudflare TLS Issuing ECC CA 3\nnotBefore=Nov 24 23:48:34 2026 GMT\nnotAfter=Feb 22 23:53:08 2027 GMT"
+    },
+    {
+     "tieuDe": "Xem đủ chuỗi chứng chỉ",
+     "lenh": "echo | openssl s_client -connect example.com:443 -servername example.com -showcerts 2>/dev/null | grep -E \"^ *[0-9] s:|i:\"",
+     "giai": "Mỗi cặp `s:` (subject) / `i:` (issuer) là một mắt xích. Chỉ có mắt 0 ⇒ máy chủ quên gửi chứng chỉ trung gian."
+    },
+    {
+     "tieuDe": "Máy chủ của mình có còn nhận TLS 1.2 không",
+     "lenh": "echo | openssl s_client -connect example.com:443 -servername example.com -tls1_2 -brief",
+     "giai": "Nối được ⇒ có hỗ trợ TLS 1.2; báo lỗi handshake ⇒ đã tắt."
+    },
+    {
+     "tieuDe": "Kiểm tra TLS của máy chủ mail",
+     "lenh": "openssl s_client -connect mail.example.com:587 -starttls smtp -brief",
+     "giai": "Cổng 587 bắt đầu bằng văn bản thường rồi mới nâng lên TLS bằng lệnh STARTTLS."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error:0A00010B:SSL routines:ssl3_get_record:wrong version number",
+     "nguyenNhan": "Cổng đó không nói TLS (vd nối TLS vào cổng HTTP thường 80/8000), hoặc cần `-starttls`.",
+     "sua": "Kiểm tra lại cổng: HTTPS là 443; với SMTP/IMAP cổng thường thì thêm `-starttls smtp`/`imap`."
+    },
+    {
+     "loi": "verify error:num=18:self-signed certificate",
+     "nguyenNhan": "Chứng chỉ tự ký, không do CA tin cậy cấp.",
+     "sua": "Máy dev: thêm `-CAfile ca-cua-toi.crt`. Máy chạy thật: dùng chứng chỉ từ CA như Let's Encrypt."
+    },
+    {
+     "loi": "verify error:num=20:unable to get local issuer certificate",
+     "nguyenNhan": "Máy chủ không gửi chứng chỉ trung gian, hoặc máy bạn thiếu kho CA.",
+     "sua": "Xem chuỗi bằng `-showcerts`; cấu hình máy chủ dùng file fullchain (vd `fullchain.pem` của certbot)."
+    },
+    {
+     "loi": "BIO_connect:Connection refused … connect:errno=111",
+     "nguyenNhan": "Không có dịch vụ nghe ở cổng đó.",
+     "sua": "Kiểm tra dịch vụ đang chạy, cổng đúng (`ss -tlnp` trên máy chủ)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Kết hợp với `openssl x509 -checkend 1209600` để cảnh báo chứng chỉ còn dưới 14 ngày trong cron."
+   ],
+   "khacBiet": "macOS: `/usr/bin/openssl` là LibreSSL, thiếu một số cờ của OpenSSL 3 (không có `-brief`); cài `brew install openssl@3` để dùng đúng như Ubuntu. Công cụ kiểm tra toàn diện hơn: `testssl.sh`. Windows: dùng OpenSSL đi kèm Git for Windows.",
+   "lienQuan": [
+    "openssl-x509",
+    "testssl",
+    "curl",
+    "step",
+    "certbot"
+   ],
+   "muonLam": [
+    "kiểm tra chứng chỉ ssl của web",
+    "xem chứng chỉ hết hạn khi nào",
+    "kiểm tra máy chủ hỗ trợ tls 1.3",
+    "xem chuỗi chứng chỉ trung gian"
+   ],
+   "tuKhoa": [
+    "openssl",
+    "s_client",
+    "tls",
+    "ssl",
+    "certificate",
+    "sni",
+    "handshake"
+   ]
+  },
+  {
+   "slug": "openssl-x509",
+   "ten": "openssl x509",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc và kiểm tra file chứng chỉ X.509: ai cấp, cấp cho ai, hết hạn khi nào, tên miền nào, dấu vân tay.",
+   "moTa": "`openssl x509` mở file chứng chỉ (thường đuôi .crt, .pem, .cer) và in các trường bên trong. Bạn kiểm tra được chứng chỉ cấp cho tên miền nào (Subject Alternative Name), do ai cấp, còn hạn tới ngày nào, và dấu vân tay để đối chiếu. `-checkend` biến việc kiểm tra hạn thành mã thoát, rất tiện cho script cảnh báo.",
+   "lienTuong": "Như lật mặt sau tấm căn cước để đọc: cấp cho ai, nơi cấp, ngày hết hạn và mã số riêng.",
+   "cuPhap": [
+    "openssl x509 -in <chứng-chỉ> -noout [tuỳ chọn in]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-in <file>",
+     "giai": "File chứng chỉ cần đọc (mặc định dạng PEM)."
+    },
+    {
+     "co": "-noout",
+     "giai": "Không in lại chứng chỉ dạng mã hoá, chỉ in các trường được yêu cầu."
+    },
+    {
+     "co": "-text",
+     "giai": "In đầy đủ mọi trường dễ đọc."
+    },
+    {
+     "co": "-subject / -issuer",
+     "giai": "Chủ thể (cấp cho ai) / bên cấp."
+    },
+    {
+     "co": "-dates",
+     "giai": "Ngày bắt đầu (notBefore) và ngày hết hạn (notAfter). `-enddate` chỉ in ngày hết hạn."
+    },
+    {
+     "co": "-checkend <giây>",
+     "giai": "Mã thoát 0 nếu còn hạn sau số giây đó, 1 nếu sẽ hết hạn."
+    },
+    {
+     "co": "-fingerprint -sha256",
+     "giai": "In dấu vân tay SHA-256 để đối chiếu chứng chỉ."
+    },
+    {
+     "co": "-ext <tên>",
+     "giai": "(OpenSSL 1.1.1+) In một phần mở rộng, vd `-ext subjectAltName`."
+    },
+    {
+     "co": "-inform DER",
+     "giai": "Đọc file dạng nhị phân DER (thường đuôi .der/.cer của Windows)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ai cấp, cho ai, hiệu lực tới bao giờ",
+     "lenh": "openssl x509 -in dev.crt -noout -subject -issuer -dates",
+     "giai": "Subject trùng Issuer ⇒ chứng chỉ tự ký.",
+     "ketQua": "subject=CN = dev.local\nissuer=CN = dev.local\nnotBefore=Nov 29 19:23:37 2026 GMT\nnotAfter=Nov 29 19:23:37 2027 GMT"
+    },
+    {
+     "tieuDe": "Chứng chỉ dùng cho những tên miền nào",
+     "lenh": "openssl x509 -in dev.crt -noout -ext subjectAltName",
+     "giai": "Trình duyệt chỉ nhìn danh sách SAN, không nhìn CN.",
+     "ketQua": "X509v3 Subject Alternative Name: \n    DNS:dev.local, DNS:localhost"
+    },
+    {
+     "tieuDe": "Còn hạn ít nhất 30 ngày không",
+     "lenh": "openssl x509 -in /etc/letsencrypt/live/example.com/cert.pem -noout -checkend 2592000",
+     "giai": "2592000 giây = 30 ngày. Dùng mã thoát trong cron để gửi cảnh báo.",
+     "ketQua": "Certificate will not expire"
+    },
+    {
+     "tieuDe": "Dấu vân tay SHA-256",
+     "lenh": "openssl x509 -in dev.crt -noout -fingerprint -sha256",
+     "giai": "Đối chiếu khi ghim chứng chỉ (pinning) hoặc xác nhận đã thay đúng chứng chỉ.",
+     "ketQua": "sha256 Fingerprint=A4:5E:92:E8:F4:A2:B8:41:45:B6:53:34:88:39:52:DC:62:11:DF:BA:92:CE:46:51:91:C7:D3:61:A6:EC:AF:76"
+    },
+    {
+     "tieuDe": "Đổi chứng chỉ DER sang PEM",
+     "lenh": "openssl x509 -inform DER -in cert.cer -out cert.pem",
+     "giai": "Chứng chỉ tải từ Windows thường là DER; nginx cần PEM."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Could not read certificate from shop.csr",
+     "nguyenNhan": "File không phải chứng chỉ mà là CSR, khoá, hoặc PEM bị hỏng (thiếu dòng BEGIN/END).",
+     "sua": "Xem dòng đầu file: `BEGIN CERTIFICATE REQUEST` thì dùng `openssl req -in`; `BEGIN PRIVATE KEY` thì dùng `openssl pkey -in`."
+    },
+    {
+     "loi": "Could not open file or uri for loading certificate from nofile.crt",
+     "nguyenNhan": "Sai đường dẫn file hoặc không có quyền đọc.",
+     "sua": "Kiểm tra đường dẫn bằng `ls -l`; file của Let's Encrypt cần `sudo` để đọc."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Gom nhanh: `openssl x509 -in cert.pem -noout -text | less` rồi gõ `/` để tìm trường."
+   ],
+   "khacBiet": "macOS: `/usr/bin/openssl` là LibreSSL, thiếu một số cờ của OpenSSL 3 (không có `-ext`, thay bằng `-text`); `brew install openssl@3` để có đủ. Windows: `certutil -dump cert.cer`. Cách đọc gọn hơn: `step certificate inspect`.",
+   "lienQuan": [
+    "openssl-s-client",
+    "openssl-req",
+    "step",
+    "certbot",
+    "certutil"
+   ],
+   "muonLam": [
+    "xem thông tin chứng chỉ ssl",
+    "kiểm tra ngày hết hạn chứng chỉ",
+    "xem chứng chỉ cho tên miền nào",
+    "đổi chứng chỉ der sang pem"
+   ],
+   "tuKhoa": [
+    "openssl x509",
+    "certificate",
+    "pem",
+    "expiry",
+    "san",
+    "fingerprint"
+   ]
+  },
+  {
+   "slug": "openssl-req",
+   "ten": "openssl req",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tạo yêu cầu cấp chứng chỉ (CSR) hoặc chứng chỉ tự ký cho môi trường dev.",
+   "moTa": "`openssl req` tạo CSR — \"đơn xin cấp chứng chỉ\" chứa khoá công khai và tên miền, để gửi cho CA. Với `-x509` nó tạo luôn chứng chỉ tự ký, đủ dùng cho máy dev hay mạng nội bộ. Từ OpenSSL 1.1.1, `-addext` thêm Subject Alternative Name ngay trên dòng lệnh — thiếu SAN thì trình duyệt hiện đại sẽ từ chối.",
+   "lienTuong": "Như điền tờ khai làm căn cước: kèm ảnh (khoá công khai), họ tên (tên miền), nộp cho cơ quan cấp (CA). Còn `-x509` là tự in thẻ cho mình — dùng trong nhà thì được.",
+   "cuPhap": [
+    "openssl req -new -newkey <thuật toán> -keyout <khoá> -out <csr> [-subj ...]",
+    "openssl req -x509 -newkey <thuật toán> -keyout <khoá> -out <crt> -days <N> ..."
+   ],
+   "tuyChon": [
+    {
+     "co": "-new",
+     "giai": "Tạo CSR mới."
+    },
+    {
+     "co": "-newkey <alg>",
+     "giai": "Đồng thời tạo khoá mới, vd `rsa:2048`, `rsa:3072`, `ec -pkeyopt ec_paramgen_curve:P-256`."
+    },
+    {
+     "co": "-key <file>",
+     "giai": "Dùng khoá riêng có sẵn thay vì tạo mới."
+    },
+    {
+     "co": "-keyout <file>",
+     "giai": "Nơi ghi khoá riêng vừa tạo."
+    },
+    {
+     "co": "-nodes",
+     "giai": "Không đặt mật khẩu cho khoá riêng (máy chủ web cần đọc khoá khi khởi động). OpenSSL 3 có tên mới `-noenc`."
+    },
+    {
+     "co": "-subj \"<tên>\"",
+     "giai": "Điền thông tin chủ thể ngay, vd `\"/C=VN/O=Shop/CN=shop.example.com\"` (bắt đầu bằng dấu `/`)."
+    },
+    {
+     "co": "-addext \"<ext>\"",
+     "giai": "Thêm phần mở rộng, vd `\"subjectAltName=DNS:dev.local,DNS:localhost\"`."
+    },
+    {
+     "co": "-x509 -days <N>",
+     "giai": "Tạo chứng chỉ tự ký thay vì CSR, hiệu lực N ngày."
+    },
+    {
+     "co": "-in <csr> -noout -text -verify",
+     "giai": "Đọc CSR, in nội dung và kiểm tra chữ ký trong CSR."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chứng chỉ tự ký cho máy dev, có SAN",
+     "lenh": "openssl req -x509 -newkey rsa:2048 -nodes -keyout dev.key -out dev.crt -days 365 -subj \"/CN=dev.local\" -addext \"subjectAltName=DNS:dev.local,DNS:localhost\"",
+     "giai": "Tạo cả khoá và chứng chỉ; dùng cho nginx/Node ở máy local. Trình duyệt vẫn cảnh báo vì không do CA tin cậy ký (dùng `mkcert` nếu muốn hết cảnh báo)."
+    },
+    {
+     "tieuDe": "Tạo khoá và CSR gửi CA",
+     "lenh": "openssl req -new -newkey rsa:2048 -nodes -keyout shop.key -out shop.csr -subj \"/C=VN/O=Shop/CN=shop.example.com\"",
+     "giai": "Gửi `shop.csr` cho CA; giữ `shop.key` trên máy chủ, không gửi đi đâu."
+    },
+    {
+     "tieuDe": "Kiểm tra CSR trước khi gửi",
+     "lenh": "openssl req -in shop.csr -noout -subject -verify",
+     "giai": "Xác nhận đúng tên miền và CSR không hỏng.",
+     "ketQua": "Certificate request self-signature verify OK\nsubject=C = VN, O = Shop, CN = shop.example.com"
+    },
+    {
+     "tieuDe": "Tạo CSR từ khoá có sẵn (gia hạn)",
+     "lenh": "openssl req -new -key shop.key -out shop-2027.csr -subj \"/CN=shop.example.com\"",
+     "giai": "Giữ nguyên khoá cũ, chỉ xin chứng chỉ mới."
+    },
+    {
+     "tieuDe": "Xem toàn bộ nội dung CSR",
+     "lenh": "openssl req -in shop.csr -noout -text | head -8",
+     "giai": "Thấy chủ thể, thuật toán và độ dài khoá; phần sau (lược) là modulus, phần mở rộng và chữ ký.",
+     "ketQua": "Certificate Request:\n    Data:\n        Version: 1 (0x0)\n        Subject: C=VN, O=Shop, CN=shop.example.com\n        Subject Public Key Info:\n            Public Key Algorithm: rsaEncryption\n                Public-Key: (2048 bit)\n                Modulus:"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "NET::ERR_CERT_COMMON_NAME_INVALID (trình duyệt)",
+     "nguyenNhan": "Chứng chỉ thiếu Subject Alternative Name — trình duyệt hiện đại bỏ qua CN.",
+     "sua": "Tạo lại với `-addext \"subjectAltName=DNS:<tên miền>\"`."
+    },
+    {
+     "loi": "req: subject name is expected to be in the format /type0=value0/type1=value1/type2=... where characters may be escaped by \\. This name is not in that format: 'CN=dev.local'",
+     "nguyenNhan": "`-subj` thiếu dấu `/` ở đầu.",
+     "sua": "Viết `-subj \"/CN=dev.local\"`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "File khoá riêng (`.key`) tạo với `-nodes` không có mật khẩu: ai đọc được file là mạo danh được máy chủ. Đặt quyền `chmod 600`, không commit lên git, không gửi qua chat. `-keyout` trùng tên sẽ ghi đè khoá cũ."
+    }
+   ],
+   "meo": [
+    "Chứng chỉ thật cho web công khai: dùng Let's Encrypt qua `certbot` (miễn phí, tự gia hạn) thay vì tự làm CSR."
+   ],
+   "khacBiet": "macOS: `/usr/bin/openssl` là LibreSSL, thiếu một số cờ của OpenSSL 3 nhưng vẫn có `-addext`, `-x509`, `-nodes` (không có `-noenc`). Windows: dùng OpenSSL của Git for Windows hoặc `certreq`.",
+   "lienQuan": [
+    "openssl-genpkey",
+    "openssl-x509",
+    "certbot",
+    "step",
+    "openssl-s-client"
+   ],
+   "muonLam": [
+    "tạo chứng chỉ ssl tự ký",
+    "tạo csr xin chứng chỉ",
+    "tạo https cho localhost",
+    "kiểm tra file csr"
+   ],
+   "tuKhoa": [
+    "openssl req",
+    "csr",
+    "self-signed",
+    "certificate",
+    "san",
+    "x509"
+   ]
+  },
+  {
+   "slug": "openssl-genpkey",
+   "ten": "openssl genpkey",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sinh khoá riêng (RSA, EC, Ed25519…) theo cách thống nhất của OpenSSL 3.",
+   "moTa": "`openssl genpkey` là lệnh chung để sinh khoá riêng cho mọi thuật toán, thay cho các lệnh cũ `genrsa`, `ecparam -genkey`. Khoá ra dạng PEM (PKCS#8), dùng được cho TLS, ký JWT, ký file. Khoá công khai tương ứng được trích bằng `openssl pkey -pubout`.",
+   "lienTuong": "Như đúc một chiếc chìa khoá riêng chỉ mình giữ; ổ khoá (khoá công khai) thì làm bao nhiêu bản phát đi cũng được.",
+   "cuPhap": [
+    "openssl genpkey -algorithm <RSA|EC|ED25519|X25519> [-pkeyopt ...] -out <file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-algorithm <alg>",
+     "giai": "`RSA`, `EC`, `ED25519`, `X25519`, `ED448`…"
+    },
+    {
+     "co": "-pkeyopt rsa_keygen_bits:<N>",
+     "giai": "Độ dài khoá RSA: 2048 tối thiểu, 3072 cho mới."
+    },
+    {
+     "co": "-pkeyopt ec_paramgen_curve:<đường cong>",
+     "giai": "Đường cong cho EC, vd `P-256`."
+    },
+    {
+     "co": "-out <file>",
+     "giai": "File ghi khoá riêng."
+    },
+    {
+     "co": "-aes-256-cbc",
+     "giai": "Mã hoá khoá riêng bằng mật khẩu (sẽ được hỏi, hoặc lấy từ `-pass`)."
+    },
+    {
+     "co": "-pass <nguồn>",
+     "giai": "Nguồn mật khẩu: `pass:...`, `env:TEN_BIEN`, `file:đường-dẫn`, `stdin`."
+    },
+    {
+     "co": "-text",
+     "giai": "In thêm các thành phần của khoá dạng dễ đọc."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khoá Ed25519 (nhỏ, nhanh, hiện đại)",
+     "lenh": "openssl genpkey -algorithm ED25519 -out ed25519.key",
+     "giai": "Dùng cho chữ ký số (vd ký JWT EdDSA)."
+    },
+    {
+     "tieuDe": "Trích khoá công khai",
+     "lenh": "openssl pkey -in ed25519.key -pubout",
+     "giai": "Khoá công khai này mới là thứ đưa cho người khác.",
+     "ketQua": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAp3cg2zCBOvoKqcgc6qMn17vgD7NLTezpI+ouGx87CRU=\n-----END PUBLIC KEY-----"
+    },
+    {
+     "tieuDe": "Khoá RSA 3072 bit",
+     "lenh": "openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out rsa.key",
+     "giai": "Dòng chấm và dấu `+` in ra trong lúc sinh số nguyên tố là bình thường.",
+     "ketQua": "...+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+...\n...+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+    },
+    {
+     "tieuDe": "Khoá EC P-256",
+     "lenh": "openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out ec.key",
+     "giai": "Phổ biến cho chứng chỉ TLS ECDSA và JWT ES256."
+    },
+    {
+     "tieuDe": "Khoá có mật khẩu bảo vệ",
+     "lenh": "openssl genpkey -algorithm ED25519 -aes-256-cbc -out ed25519-matkhau.key",
+     "giai": "Lệnh hỏi mật khẩu hai lần; mất file vẫn chưa lộ khoá nếu mật khẩu mạnh."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Algorithm ED25519 not found",
+     "nguyenNhan": "Đang dùng LibreSSL của macOS (`/usr/bin/openssl`) — bản này chưa hỗ trợ Ed25519 qua genpkey.",
+     "sua": "`brew install openssl@3` rồi gọi bản Homebrew, kiểm tra bằng `openssl version`."
+    },
+    {
+     "loi": "Khoá RSA 1024 bit bị thư viện/CA từ chối",
+     "nguyenNhan": "RSA dưới 2048 bit đã bị coi là yếu.",
+     "sua": "Dùng `rsa_keygen_bits:3072` hoặc chuyển sang EC/Ed25519."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Khoá riêng là bí mật quan trọng nhất: `chmod 600`, không commit lên git, không dán vào chat. `-out` trùng tên sẽ GHI ĐÈ khoá cũ — chứng chỉ đang dùng khoá đó sẽ không còn khớp."
+    }
+   ],
+   "meo": [
+    "Xem khoá thuộc loại gì: `openssl pkey -in rsa.key -noout -text | head -1`."
+   ],
+   "khacBiet": "macOS: `/usr/bin/openssl` là LibreSSL, thiếu một số cờ của OpenSSL 3 — không sinh được ED25519; cài `brew install openssl@3`. Lệnh cũ `openssl genrsa` vẫn chạy nhưng genpkey là cách khuyên dùng. Khoá SSH thì dùng `ssh-keygen`.",
+   "lienQuan": [
+    "openssl-req",
+    "openssl-dgst",
+    "ssh-keygen",
+    "age",
+    "gpg-gen-key"
+   ],
+   "muonLam": [
+    "tạo khoá riêng rsa",
+    "tạo khoá ed25519 bằng openssl",
+    "lấy khoá công khai từ khoá riêng",
+    "tạo khoá có mật khẩu"
+   ],
+   "tuKhoa": [
+    "openssl genpkey",
+    "private key",
+    "rsa",
+    "ed25519",
+    "ecdsa",
+    "pkcs8"
+   ]
+  },
+  {
+   "slug": "openssl-rand",
+   "ten": "openssl rand",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Sinh chuỗi ngẫu nhiên an toàn mật mã: secret JWT, khoá API, mật khẩu, salt.",
+   "moTa": "`openssl rand` lấy byte ngẫu nhiên từ bộ sinh số ngẫu nhiên an toàn của OpenSSL rồi in ra dạng hex hoặc base64. Đây là cách đúng để tạo secret cho JWT, session, khoá mã hoá — thay vì tự nghĩ ra chuỗi \"abc123\". Lưu ý tham số là SỐ BYTE, không phải số ký tự.",
+   "lienTuong": "Như bốc thăm từ một thùng phiếu được xáo trộn hoàn hảo — không ai đoán trước được lá nào sẽ ra.",
+   "cuPhap": [
+    "openssl rand [-hex | -base64] [-out <file>] <số-byte>"
+   ],
+   "tuyChon": [
+    {
+     "co": "<số byte>",
+     "giai": "Số byte ngẫu nhiên cần sinh. 32 byte = 256 bit, đủ cho hầu hết secret."
+    },
+    {
+     "co": "-hex",
+     "giai": "In dạng hex: mỗi byte thành 2 ký tự (32 byte ⇒ 64 ký tự)."
+    },
+    {
+     "co": "-base64",
+     "giai": "In dạng base64: 32 byte ⇒ 44 ký tự."
+    },
+    {
+     "co": "-out <file>",
+     "giai": "Ghi ra file (byte thô nếu không có -hex/-base64)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Secret 128 bit dạng hex",
+     "lenh": "openssl rand -hex 16",
+     "giai": "16 byte ⇒ 32 ký tự hex.",
+     "ketQua": "0672ce1ea6bb9dc94e1fc1f55a44647d"
+    },
+    {
+     "tieuDe": "Secret cho JWT/session",
+     "lenh": "openssl rand -base64 32",
+     "giai": "Dán vào `.env` (biến kiểu `JWT_SECRET`), không commit file đó.",
+     "ketQua": "frE/X67kTm/bfMGoltZc+YNWNOvis+5nDwxO/DxjLZA="
+    },
+    {
+     "tieuDe": "Ghi thẳng vào biến môi trường",
+     "lenh": "export SESSION_SECRET=\"$(openssl rand -hex 32)\"",
+     "giai": "Secret không hiện trên màn hình và không cần chép tay."
+    },
+    {
+     "tieuDe": "Tạo file khoá nhị phân 32 byte",
+     "lenh": "openssl rand -out data.key 32",
+     "giai": "Byte thô — dùng làm khoá đối xứng cho chương trình đọc file."
+    },
+    {
+     "tieuDe": "Mật khẩu ngẫu nhiên chỉ chữ và số",
+     "lenh": "openssl rand -base64 24 | tr -d \"/+=\" | cut -c1-20",
+     "giai": "Bỏ ký tự đặc biệt cho hệ thống khó tính rồi cắt 20 ký tự."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Secret ngắn hơn mong đợi (vd chỉ 16 ký tự)",
+     "nguyenNhan": "Nhầm tham số là số ký tự; thực ra là số byte.",
+     "sua": "Muốn 64 ký tự hex thì `-hex 32`."
+    },
+    {
+     "loi": "Chuỗi base64 có / + = làm hỏng URL hoặc file cấu hình",
+     "nguyenNhan": "Base64 chuẩn dùng các ký tự này.",
+     "sua": "Dùng `-hex`, hoặc lọc bằng `tr -d \"/+=\"`, hoặc bọc giá trị trong nháy."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Không dùng `$RANDOM` hay `date | md5sum` để làm secret — chúng đoán được."
+   ],
+   "khacBiet": "LibreSSL trên macOS cũng có `rand -hex/-base64/-out` như nhau. Không có openssl: `head -c 32 /dev/urandom | base64` (Linux/macOS) hoặc `python3 -c \"import secrets;print(secrets.token_hex(32))\"`.",
+   "lienQuan": [
+    "openssl-enc",
+    "openssl-dgst",
+    "pass",
+    "htpasswd",
+    "base64"
+   ],
+   "muonLam": [
+    "tạo secret jwt",
+    "tạo chuỗi ngẫu nhiên an toàn",
+    "sinh mật khẩu ngẫu nhiên",
+    "tạo khoá api"
+   ],
+   "tuKhoa": [
+    "openssl rand",
+    "random",
+    "secret",
+    "csprng",
+    "token",
+    "hex"
+   ]
+  },
+  {
+   "slug": "openssl-dgst",
+   "ten": "openssl dgst",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tính băm (SHA-256…), HMAC, và ký/kiểm chữ ký số cho file bằng khoá riêng/công khai.",
+   "moTa": "`openssl dgst` tính giá trị băm của dữ liệu, tính HMAC với một khoá bí mật, và ký số bằng khoá riêng rồi kiểm bằng khoá công khai. Băm chứng minh file không đổi; HMAC chứng minh thêm người tạo biết khoá chung (dùng kiểm webhook); chữ ký số chứng minh đúng người giữ khoá riêng đã ký.",
+   "lienTuong": "Băm như vân tay của file; HMAC như con dấu chỉ hai bên biết; chữ ký số như chữ ký tay mà ai cũng đối chiếu được với mẫu công khai.",
+   "cuPhap": [
+    "openssl dgst -sha256 [tuỳ chọn] <file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-sha256 / -sha512",
+     "giai": "Chọn thuật toán băm (OpenSSL 3 mặc định SHA-256)."
+    },
+    {
+     "co": "-r",
+     "giai": "In theo định dạng của `sha256sum` (hash rồi tên file)."
+    },
+    {
+     "co": "-hmac <khoá>",
+     "giai": "Tính HMAC với khoá bí mật (kiểm tra chữ ký webhook)."
+    },
+    {
+     "co": "-sign <khoá-riêng>",
+     "giai": "Ký dữ liệu bằng khoá riêng; kết quả nhị phân, ghi ra bằng `-out`."
+    },
+    {
+     "co": "-verify <khoá-công-khai>",
+     "giai": "Kiểm chữ ký bằng khoá công khai (kèm `-signature`)."
+    },
+    {
+     "co": "-signature <file>",
+     "giai": "File chữ ký cần kiểm."
+    },
+    {
+     "co": "-out <file>",
+     "giai": "Ghi kết quả ra file."
+    },
+    {
+     "co": "-binary",
+     "giai": "Xuất kết quả dạng nhị phân thay vì hex."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Băm SHA-256 một file",
+     "lenh": "openssl dgst -sha256 a.txt",
+     "giai": "File `a.txt` chứa đúng chữ `hello` (không xuống dòng).",
+     "ketQua": "SHA2-256(a.txt)= 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+    },
+    {
+     "tieuDe": "Định dạng giống sha256sum",
+     "lenh": "openssl dgst -sha256 -r a.txt",
+     "giai": "Dấu `*` trước tên file nghĩa là đọc ở chế độ nhị phân.",
+     "ketQua": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824 *a.txt"
+    },
+    {
+     "tieuDe": "Tính HMAC để kiểm webhook",
+     "lenh": "openssl dgst -sha256 -hmac \"khoa-bi-mat\" a.txt",
+     "giai": "So kết quả với chữ ký trong header webhook (vd của GitHub/Stripe) — khớp mới tin.",
+     "ketQua": "HMAC-SHA2-256(a.txt)= 5a0f3ae3c4182ba680531e902e9509b9e0630b3b8746df97a20bb23c39f04fb1"
+    },
+    {
+     "tieuDe": "Ký file bằng khoá riêng",
+     "lenh": "openssl dgst -sha256 -sign rsa.key -out a.sig a.txt",
+     "giai": "Gửi kèm `a.txt` + `a.sig`; người nhận dùng khoá công khai của bạn để kiểm."
+    },
+    {
+     "tieuDe": "Kiểm chữ ký bằng khoá công khai",
+     "lenh": "openssl dgst -sha256 -verify rsa.pub -signature a.sig a.txt",
+     "giai": "File bị sửa dù một byte sẽ báo `Verification failure`.",
+     "ketQua": "Verified OK"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Verification failure",
+     "nguyenNhan": "File đã bị sửa, chữ ký không khớp, dùng sai khoá công khai hoặc sai thuật toán băm.",
+     "sua": "Kiểm tra đúng cặp khoá và cùng `-sha256` ở cả bước ký lẫn bước kiểm; tải lại file gốc."
+    },
+    {
+     "loi": "HMAC tính ra khác với header webhook",
+     "nguyenNhan": "Băm sai dữ liệu: thêm/bớt ký tự xuống dòng, hoặc đã parse rồi in lại JSON.",
+     "sua": "HMAC phải tính trên thân request THÔ đúng từng byte; dùng `printf` thay `echo` khi thử."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ed25519 ký bằng `openssl pkeyutl -sign -rawin`, không dùng `dgst -sign` như RSA/EC."
+   ],
+   "khacBiet": "LibreSSL trên macOS in tên thuật toán kiểu `SHA256(a.txt)=` thay vì `SHA2-256(a.txt)=`. Chỉ cần băm file: `sha256sum` (Linux/macOS mới) hoặc PowerShell `Get-FileHash`.",
+   "lienQuan": [
+    "sha256sum",
+    "openssl-genpkey",
+    "gpg-sign",
+    "cosign",
+    "get-filehash"
+   ],
+   "muonLam": [
+    "tính hash sha256 của file",
+    "kiểm tra chữ ký webhook hmac",
+    "ký file bằng khoá riêng",
+    "xác minh chữ ký số"
+   ],
+   "tuKhoa": [
+    "openssl dgst",
+    "hash",
+    "sha256",
+    "hmac",
+    "signature",
+    "digest"
+   ]
+  },
+  {
+   "slug": "openssl-enc",
+   "ten": "openssl enc",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Mã hoá/giải mã đối xứng một file bằng mật khẩu (AES-256) — nhớ luôn kèm -pbkdf2.",
+   "moTa": "`openssl enc` mã hoá file bằng một mật khẩu dùng chung, vd AES-256-CBC. Bắt buộc thêm `-pbkdf2` và `-iter` lớn để mật khẩu được kéo giãn thành khoá; thiếu chúng OpenSSL dùng cách dẫn khoá cũ, yếu và sẽ cảnh báo. Lệnh này không hỗ trợ chế độ có xác thực như GCM, nên với dữ liệu quan trọng `age` hay `gpg` là lựa chọn an toàn hơn.",
+   "lienTuong": "Như khoá tủ bằng ổ khoá số: ai biết mã thì mở được, nhưng tủ không báo cho bạn biết có ai đã cạy và sửa đồ bên trong hay chưa.",
+   "cuPhap": [
+    "openssl enc -aes-256-cbc -pbkdf2 -iter <N> -salt -in <vào> -out <ra>",
+    "openssl enc -d -aes-256-cbc -pbkdf2 -iter <N> -in <vào> -out <ra>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-aes-256-cbc",
+     "giai": "Thuật toán AES khoá 256 bit, chế độ CBC."
+    },
+    {
+     "co": "-d",
+     "giai": "Giải mã (mặc định là mã hoá)."
+    },
+    {
+     "co": "-pbkdf2",
+     "giai": "Dẫn khoá từ mật khẩu bằng PBKDF2 — BẮT BUỘC dùng."
+    },
+    {
+     "co": "-iter <N>",
+     "giai": "Số vòng PBKDF2; càng lớn càng chống dò mật khẩu (vd 600000). Lúc giải mã phải dùng đúng số này."
+    },
+    {
+     "co": "-salt",
+     "giai": "Thêm muối ngẫu nhiên (mặc định đã bật)."
+    },
+    {
+     "co": "-in / -out <file>",
+     "giai": "File đầu vào / đầu ra."
+    },
+    {
+     "co": "-pass <nguồn>",
+     "giai": "`pass:...` (lộ trong lịch sử, tránh), `env:TEN_BIEN`, `file:đường-dẫn`; bỏ trống thì được hỏi."
+    },
+    {
+     "co": "-a, -base64",
+     "giai": "Xuất/nhận dạng base64 (dán được vào văn bản)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mã hoá file, được hỏi mật khẩu",
+     "lenh": "openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in baocao.pdf -out baocao.pdf.enc",
+     "giai": "Gõ mật khẩu hai lần. Giữ nguyên file gốc cho tới khi đã thử giải mã thành công."
+    },
+    {
+     "tieuDe": "Giải mã",
+     "lenh": "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in baocao.pdf.enc -out baocao.pdf",
+     "giai": "Thuật toán và `-iter` phải giống hệt lúc mã hoá."
+    },
+    {
+     "tieuDe": "Giải mã ra màn hình để xem",
+     "lenh": "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in s.enc -pass env:MAT_KHAU",
+     "giai": "Lấy mật khẩu từ biến môi trường `MAT_KHAU` thay vì gõ trên dòng lệnh.",
+     "ketQua": "noi dung"
+    },
+    {
+     "tieuDe": "Sai mật khẩu",
+     "lenh": "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in s.enc -pass env:MAT_KHAU_SAI",
+     "giai": "Sai mật khẩu thường báo `bad decrypt` (đôi khi giải ra rác mà không báo — vì không có xác thực).",
+     "ketQua": "bad decrypt\n2080B7A3FFFF0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:124:"
+    },
+    {
+     "tieuDe": "Mã hoá thành văn bản base64",
+     "lenh": "openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -a -in ghichu.txt -out ghichu.txt.b64",
+     "giai": "Kết quả là chữ, dán được vào email; giải mã nhớ thêm `-a -d`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "*** WARNING : deprecated key derivation used.\nUsing -iter or -pbkdf2 would be better.",
+     "nguyenNhan": "Quên `-pbkdf2`: OpenSSL dùng cách dẫn khoá cũ, dễ bị dò mật khẩu.",
+     "sua": "Luôn thêm `-pbkdf2 -iter 600000` (và dùng đúng như vậy khi giải mã)."
+    },
+    {
+     "loi": "bad decrypt",
+     "nguyenNhan": "Sai mật khẩu, hoặc khác thuật toán/`-iter`/`-pbkdf2` so với lúc mã hoá.",
+     "sua": "Dùng lại đúng tham số lúc mã hoá; ghi chú tham số cùng file mã hoá."
+    },
+    {
+     "loi": "enc: AEAD ciphers not supported",
+     "nguyenNhan": "`openssl enc` không hỗ trợ GCM/ChaCha20-Poly1305.",
+     "sua": "Cần mã hoá có xác thực thì dùng `age` hoặc `gpg --symmetric`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`-pass pass:matkhau` để lộ mật khẩu trong lịch sử shell và danh sách tiến trình. Đặt `-out` trùng `-in` sẽ phá hỏng file gốc. Mất mật khẩu là mất dữ liệu vĩnh viễn — không có cách khôi phục."
+    }
+   ],
+   "meo": [
+    "Với file quan trọng, `age -p` hoặc `gpg -c` an toàn và khó dùng sai hơn `openssl enc`."
+   ],
+   "khacBiet": "LibreSSL trên macOS có `-pbkdf2` và `-iter`, nhưng file tạo bởi hai bản nên thử giải mã chéo trước khi tin. Windows: dùng OpenSSL của Git for Windows hoặc 7-Zip (AES-256).",
+   "lienQuan": [
+    "age",
+    "gpg-encrypt",
+    "openssl-rand",
+    "openssl-dgst",
+    "pass"
+   ],
+   "muonLam": [
+    "mã hoá file bằng mật khẩu",
+    "giải mã file openssl",
+    "mã hoá aes 256",
+    "sửa lỗi bad decrypt"
+   ],
+   "tuKhoa": [
+    "openssl enc",
+    "aes-256",
+    "encrypt",
+    "decrypt",
+    "pbkdf2",
+    "symmetric"
+   ]
+  },
+  {
+   "slug": "gpg-gen-key",
+   "ten": "gpg --gen-key",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tạo cặp khoá GnuPG (OpenPGP) để mã hoá thư/file và ký commit, ký bản phát hành.",
+   "moTa": "GnuPG quản lý cặp khoá OpenPGP: khoá công khai phát cho mọi người, khoá riêng giữ cho mình. `gpg --gen-key` hỏi tên + email rồi tạo khoá với thông số mặc định; `--full-generate-key` cho chọn thuật toán và hạn dùng; `--quick-generate-key` tạo bằng một dòng lệnh. Ngay sau khi tạo nên xuất chứng nhận thu hồi và sao lưu khoá riêng ở nơi an toàn.",
+   "lienTuong": "Như làm con dấu riêng: con dấu (khoá riêng) cất két, mẫu dấu (khoá công khai) gửi đối tác để họ đối chiếu.",
+   "cuPhap": [
+    "gpg --gen-key",
+    "gpg --full-generate-key",
+    "gpg --quick-generate-key \"<Tên> <email>\" [thuật-toán] [công-dụng] [hạn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--gen-key",
+     "giai": "Tạo khoá nhanh với thông số mặc định (chỉ hỏi tên, email, mật khẩu)."
+    },
+    {
+     "co": "--full-generate-key, --full-gen-key",
+     "giai": "Hỏi đầy đủ: thuật toán, độ dài, hạn dùng."
+    },
+    {
+     "co": "--quick-generate-key, --quick-gen-key",
+     "giai": "Tạo bằng một dòng: user ID, thuật toán (`ed25519`, `default`…), công dụng, hạn (`1y`, `2y`)."
+    },
+    {
+     "co": "--quick-add-key <vân tay> <alg> <công dụng> <hạn>",
+     "giai": "Thêm khoá con, vd khoá con mã hoá `cv25519 encr`."
+    },
+    {
+     "co": "--generate-revocation, --gen-revoke <id>",
+     "giai": "Tạo chứng nhận thu hồi — dùng khi mất/lộ khoá."
+    },
+    {
+     "co": "--armor --export <id>",
+     "giai": "Xuất khoá công khai dạng văn bản để gửi người khác."
+    },
+    {
+     "co": "--export-secret-keys <id>",
+     "giai": "Xuất khoá riêng để sao lưu (giữ cực kỳ cẩn thận)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo khoá, chọn đủ thông số",
+     "lenh": "gpg --full-generate-key",
+     "giai": "Chọn mặc định (ECC: ký + mã hoá), đặt hạn 1–2 năm, dùng email thật của bạn, đặt mật khẩu mạnh."
+    },
+    {
+     "tieuDe": "Tạo khoá bằng một dòng",
+     "lenh": "gpg --quick-generate-key \"Nguyen Van An <an@example.com>\" default default 2y",
+     "giai": "`default` với GnuPG 2.4 là ed25519 (ký) + cv25519 (mã hoá). Lệnh vẫn hỏi mật khẩu; xong thì tự lưu sẵn một chứng nhận thu hồi.",
+     "ketQua": "gpg: revocation certificate stored as '/home/an/.gnupg/openpgp-revocs.d/609E849753C79C147DAE22A17B5A0BF00D5151BD.rev'"
+    },
+    {
+     "tieuDe": "Xem khoá vừa tạo",
+     "lenh": "gpg --list-keys an@example.com",
+     "giai": "`[SC]` = ký + chứng thực, `[E]` = mã hoá; `[ultimate]` vì đây là khoá của chính bạn.",
+     "ketQua": "pub   ed25519 2026-11-29 [SC] [expires: 2027-11-29]\n      609E849753C79C147DAE22A17B5A0BF00D5151BD\nuid           [ultimate] Nguyen Van An <an@example.com>\nsub   cv25519 2026-11-29 [E] [expires: 2027-11-29]"
+    },
+    {
+     "tieuDe": "Xuất khoá công khai để chia sẻ",
+     "lenh": "gpg --armor --export an@example.com > an.pub.asc",
+     "giai": "Gửi file này cho người muốn mã hoá thư gửi bạn, hoặc dán vào GitHub (Settings → SSH and GPG keys)."
+    },
+    {
+     "tieuDe": "Tạo chứng nhận thu hồi dự phòng",
+     "lenh": "gpg --output thu-hoi-an.asc --gen-revoke an@example.com",
+     "giai": "GnuPG 2.x đã tự lưu một bản trong `~/.gnupg/openpgp-revocs.d/`; lệnh này hỏi lý do thu hồi rồi ghi thêm một bản để cất ngoại tuyến."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gpg: agent_genkey failed: No pinentry",
+     "nguyenNhan": "Không có chương trình hỏi mật khẩu (pinentry) hoặc đang trong phiên SSH không có TTY.",
+     "sua": "Cài `pinentry-curses` (Linux) / `pinentry-mac` (macOS), hoặc chạy `export GPG_TTY=$(tty)` trước."
+    },
+    {
+     "loi": "Ký commit Git báo: error: gpg failed to sign the data",
+     "nguyenNhan": "Git không tìm thấy khoá đúng email, hoặc gpg không hỏi được mật khẩu.",
+     "sua": "Đặt `git config --global user.signingkey <vân tay>`, thêm `export GPG_TTY=$(tty)` vào `~/.bashrc`/`~/.zshrc`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "File xuất từ `--export-secret-keys` và chứng nhận thu hồi là dữ liệu cực nhạy: ai có khoá riêng sẽ giải được thư của bạn và ký thay bạn; ai có chứng nhận thu hồi có thể vô hiệu khoá của bạn. Cất ngoại tuyến (USB mã hoá), không để trong thư mục đồng bộ đám mây công khai."
+    }
+   ],
+   "meo": [
+    "Đặt hạn dùng (1–2 năm) và gia hạn khi cần bằng `gpg --quick-set-expire` — an toàn hơn khoá vĩnh viễn."
+   ],
+   "khacBiet": "Linux có sẵn hoặc `apt install gnupg`; macOS: `brew install gnupg` (kèm `pinentry-mac`) hoặc GPG Suite. Windows: Gpg4win (lệnh gpg giống hệt). Cần mã hoá file đơn giản, không cần mạng tin cậy: `age`.",
+   "lienQuan": [
+    "gpg-list-keys",
+    "gpg-encrypt",
+    "gpg-sign",
+    "pass",
+    "age"
+   ],
+   "muonLam": [
+    "tạo khoá gpg",
+    "tạo khoá để ký commit git",
+    "xuất khoá công khai gpg",
+    "sao lưu khoá gpg"
+   ],
+   "tuKhoa": [
+    "gpg",
+    "gnupg",
+    "openpgp",
+    "keypair",
+    "gen-key",
+    "revocation"
+   ]
+  },
+  {
+   "slug": "gpg-encrypt",
+   "ten": "gpg --encrypt/--decrypt",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mã hoá file cho một người nhận bằng khoá công khai của họ, hoặc bằng mật khẩu; giải mã bằng khoá riêng.",
+   "moTa": "Với `gpg -e -r <người nhận>`, file được mã hoá bằng khoá công khai của người nhận nên chỉ khoá riêng của họ mở được — không cần trao mật khẩu qua kênh nào. `gpg -c` thì mã hoá bằng mật khẩu dùng chung. `gpg -d` tự nhận biết loại và giải mã.",
+   "lienTuong": "Như gửi đồ vào hộp thư có khe của người nhận: ai cũng bỏ thư vào được, nhưng chỉ người có chìa mới mở hộp lấy ra.",
+   "cuPhap": [
+    "gpg -e -r <người-nhận> [-a] [-o <ra>] <file>",
+    "gpg -c [-o <ra>] <file>",
+    "gpg -d [-o <ra>] <file.gpg>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-e, --encrypt",
+     "giai": "Mã hoá bằng khoá công khai."
+    },
+    {
+     "co": "-r, --recipient <id>",
+     "giai": "Người nhận (email hoặc vân tay); lặp lại cho nhiều người. Thêm chính mình để sau này còn tự mở được."
+    },
+    {
+     "co": "-d, --decrypt",
+     "giai": "Giải mã (in ra màn hình nếu không có `-o`)."
+    },
+    {
+     "co": "-c, --symmetric",
+     "giai": "Mã hoá bằng mật khẩu thay vì khoá công khai."
+    },
+    {
+     "co": "-o, --output <file>",
+     "giai": "File đầu ra."
+    },
+    {
+     "co": "-a, --armor",
+     "giai": "Xuất dạng văn bản ASCII (đuôi .asc) thay vì nhị phân."
+    },
+    {
+     "co": "--import <file>",
+     "giai": "Nhập khoá công khai của người nhận trước khi mã hoá."
+    },
+    {
+     "co": "-s, --sign",
+     "giai": "Ký kèm khi mã hoá để người nhận biết chắc thư từ bạn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Nhập khoá công khai của đồng nghiệp",
+     "lenh": "gpg --import binh.pub.asc",
+     "giai": "Chỉ cần làm một lần; đối chiếu vân tay với Bình qua kênh khác (gặp trực tiếp, gọi điện)."
+    },
+    {
+     "tieuDe": "Mã hoá file cho Bình (và chính mình)",
+     "lenh": "gpg -e -r binh@example.com -r an@example.com -o hop-dong.pdf.gpg hop-dong.pdf",
+     "giai": "Bình và bạn đều mở được; người khác thì không."
+    },
+    {
+     "tieuDe": "Giải mã",
+     "lenh": "gpg -d note.txt.gpg",
+     "giai": "gpg cho biết thư mã hoá cho khoá nào rồi in nội dung.",
+     "ketQua": "gpg: encrypted with cv25519 key, ID 84FAFBD2640B466C, created 2026-11-29\n      \"Nguyen Van An <an@example.com>\"\nbi mat"
+    },
+    {
+     "tieuDe": "Mã hoá bằng mật khẩu",
+     "lenh": "gpg -c --armor -o ghichu.txt.asc ghichu.txt",
+     "giai": "Hỏi mật khẩu hai lần; người nhận giải bằng `gpg -d ghichu.txt.asc`."
+    },
+    {
+     "tieuDe": "Quên nhập khoá người nhận",
+     "lenh": "gpg -e -r binh@example.com hop-dong.pdf",
+     "giai": "gpg từ chối vì chưa có khoá công khai của Bình — nhập khoá (ví dụ đầu) rồi chạy lại.",
+     "ketQua": "gpg: binh@example.com: skipped: No public key\ngpg: hop-dong.pdf: encryption failed: No public key"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gpg: binh@example.com: skipped: No public key\ngpg: hop-dong.pdf: encryption failed: No public key",
+     "nguyenNhan": "Chưa nhập khoá công khai của người nhận.",
+     "sua": "`gpg --import binh.pub.asc` rồi chạy lại; kiểm tra bằng `gpg -k binh@example.com`."
+    },
+    {
+     "loi": "gpg: decryption failed: No secret key",
+     "nguyenNhan": "File được mã hoá cho khoá khác, không phải khoá riêng trên máy này.",
+     "sua": "Nhờ người gửi mã hoá lại với `-r` đúng email/vân tay của bạn."
+    },
+    {
+     "loi": "gpg: There is no assurance this key belongs to the named user",
+     "nguyenNhan": "Khoá người nhận chưa được bạn xác nhận (ký/tin cậy).",
+     "sua": "Đối chiếu vân tay với người nhận rồi ký khoá: `gpg --sign-key binh@example.com`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Sau khi mã hoá, file gốc vẫn còn nguyên — xoá cẩn thận nếu cần. Mất khoá riêng (hoặc quên mật khẩu với `-c`) thì không ai giải mã được file nữa."
+    }
+   ],
+   "meo": [
+    "Thêm `default-recipient-self` vào `~/.gnupg/gpg.conf` để luôn mã hoá kèm cho chính mình."
+   ],
+   "khacBiet": "Cú pháp giống nhau trên Linux, macOS (GnuPG qua Homebrew/GPG Suite) và Windows (Gpg4win). `age` là lựa chọn gọn hơn khi chỉ cần mã hoá file.",
+   "lienQuan": [
+    "gpg-gen-key",
+    "gpg-list-keys",
+    "gpg-sign",
+    "age",
+    "openssl-enc"
+   ],
+   "muonLam": [
+    "mã hoá file cho người khác",
+    "giải mã file gpg",
+    "mã hoá file bằng mật khẩu gpg",
+    "gửi file bí mật an toàn"
+   ],
+   "tuKhoa": [
+    "gpg encrypt",
+    "gpg decrypt",
+    "openpgp",
+    "public key encryption",
+    "recipient"
+   ]
+  },
+  {
+   "slug": "gpg-sign",
+   "ten": "gpg --sign/--verify",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Ký số file bằng khoá GPG và kiểm chữ ký — xác minh bản tải về đúng của nhà phát hành, không bị sửa.",
+   "moTa": "Ký số chứng minh hai điều: file do đúng người giữ khoá riêng tạo ra, và không bị sửa sau khi ký. Kiểu hay dùng nhất là chữ ký tách rời (`-b`, file .sig/.asc riêng) — các bản phát hành phần mềm đều kèm loại này. `gpg --verify` kiểm chữ ký với khoá công khai đã nhập.",
+   "lienTuong": "Như niêm phong có chữ ký trên miệng phong bì: mở ra là biết ngay ai niêm và có ai bóc trộm chưa.",
+   "cuPhap": [
+    "gpg --armor --detach-sign <file>",
+    "gpg --clear-sign <file>",
+    "gpg --verify <chữ-ký> [<file>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-b, --detach-sign",
+     "giai": "Tạo chữ ký tách rời (file .sig, hoặc .asc nếu có `--armor`)."
+    },
+    {
+     "co": "--clear-sign, --clearsign",
+     "giai": "Ký văn bản mà vẫn đọc được nội dung (chữ ký bọc quanh)."
+    },
+    {
+     "co": "-s, --sign",
+     "giai": "Ký và đóng gói nội dung trong một file (không đọc trực tiếp được)."
+    },
+    {
+     "co": "--verify",
+     "giai": "Kiểm chữ ký: `gpg --verify file.asc file`."
+    },
+    {
+     "co": "-a, --armor",
+     "giai": "Chữ ký dạng văn bản ASCII."
+    },
+    {
+     "co": "-u, --local-user <id>",
+     "giai": "Chọn khoá để ký khi có nhiều khoá."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ký tách rời một bản phát hành",
+     "lenh": "gpg --armor --detach-sign release.tar.gz",
+     "giai": "Tạo `release.tar.gz.asc`; đăng cả hai file."
+    },
+    {
+     "tieuDe": "Kiểm chữ ký: file nguyên vẹn",
+     "lenh": "gpg --verify release.tar.gz.asc release.tar.gz",
+     "giai": "\"Good signature\" và đúng tên/vân tay nhà phát hành mới tin.",
+     "ketQua": "gpg: Signature made Sun Nov 29 19:22:44 2026 UTC\ngpg:                using EDDSA key 609E849753C79C147DAE22A17B5A0BF00D5151BD\ngpg: Good signature from \"Nguyen Van An <an@example.com>\" [ultimate]"
+    },
+    {
+     "tieuDe": "Kiểm chữ ký: file đã bị sửa",
+     "lenh": "gpg --verify release.tar.gz.asc release.tar.gz",
+     "giai": "Chỉ cần thêm một byte, chữ ký thành BAD — xoá file và tải lại từ nguồn chính thức.",
+     "ketQua": "gpg: Signature made Sun Nov 29 19:22:44 2026 UTC\ngpg:                using EDDSA key 609E849753C79C147DAE22A17B5A0BF00D5151BD\ngpg: BAD signature from \"Nguyen Van An <an@example.com>\" [ultimate]"
+    },
+    {
+     "tieuDe": "Ký văn bản đọc được",
+     "lenh": "gpg --clear-sign thong-bao.txt",
+     "giai": "Tạo `thong-bao.txt.asc`: nội dung đọc bình thường, chữ ký ở cuối."
+    },
+    {
+     "tieuDe": "Xác minh file tải về từ nhà phát hành",
+     "lenh": "gpg --import nha-phat-hanh.asc && gpg --verify app-2.1.tar.gz.sig app-2.1.tar.gz",
+     "giai": "Lấy khoá công khai từ trang chính thức (HTTPS) và đối chiếu vân tay họ công bố."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gpg: Can't check signature: No public key",
+     "nguyenNhan": "Chưa nhập khoá công khai của người ký.",
+     "sua": "Tải khoá từ trang chính thức của nhà phát hành, `gpg --import`, đối chiếu vân tay rồi kiểm lại."
+    },
+    {
+     "loi": "gpg: WARNING: This key is not certified with a trusted signature!",
+     "nguyenNhan": "Chữ ký đúng toán học, nhưng bạn chưa xác nhận khoá này thuộc đúng người đó.",
+     "sua": "Đối chiếu dòng vân tay (Primary key fingerprint) với vân tay nhà phát hành công bố; khớp thì yên tâm."
+    },
+    {
+     "loi": "gpg: BAD signature from ...",
+     "nguyenNhan": "File hoặc chữ ký đã bị thay đổi, hoặc tải không trọn.",
+     "sua": "KHÔNG dùng file. Tải lại cả file lẫn chữ ký từ nguồn chính thức."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ký commit Git: `git config --global commit.gpgsign true` và `git config --global user.signingkey <vân tay>`."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH có GnuPG. Ảnh container và file build thời nay hay ký bằng `cosign` (Sigstore) thay cho GPG.",
+   "lienQuan": [
+    "gpg-gen-key",
+    "gpg-list-keys",
+    "sha256sum",
+    "cosign",
+    "openssl-dgst"
+   ],
+   "muonLam": [
+    "kiểm tra chữ ký file tải về",
+    "ký file bằng gpg",
+    "xác minh bản phát hành phần mềm",
+    "ký commit git"
+   ],
+   "tuKhoa": [
+    "gpg sign",
+    "gpg verify",
+    "detached signature",
+    "asc",
+    "openpgp",
+    "integrity"
+   ]
+  },
+  {
+   "slug": "gpg-list-keys",
+   "ten": "gpg --list-keys",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê khoá GPG trên máy: khoá công khai, khoá riêng, vân tay, hạn dùng, công dụng.",
+   "moTa": "`gpg --list-keys` (`-k`) in các khoá công khai trong \"chùm chìa khoá\" của bạn; `--list-secret-keys` (`-K`) in các khoá riêng bạn đang giữ. Mỗi khoá có vân tay 40 ký tự hex — đó là thứ cần đối chiếu, không phải tên hay email. Ký hiệu trong ngoặc vuông cho biết công dụng: S ký, C chứng thực, E mã hoá, A xác thực.",
+   "lienTuong": "Như mở chùm chìa khoá ra đếm: chìa nào của mình, chìa nào người khác gửi, chìa nào sắp hết hạn.",
+   "cuPhap": [
+    "gpg --list-keys [id]",
+    "gpg --list-secret-keys [--keyid-format long] [id]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-k, --list-keys",
+     "giai": "Liệt kê khoá công khai."
+    },
+    {
+     "co": "-K, --list-secret-keys",
+     "giai": "Liệt kê khoá riêng (`sec`, `ssb`)."
+    },
+    {
+     "co": "--fingerprint",
+     "giai": "In vân tay dạng chia nhóm 4 ký tự, dễ đọc khi đối chiếu bằng mắt."
+    },
+    {
+     "co": "--keyid-format long",
+     "giai": "Hiện ID khoá dài 16 ký tự cạnh thuật toán (cần cho `git config user.signingkey`)."
+    },
+    {
+     "co": "--with-subkey-fingerprint",
+     "giai": "In vân tay của cả khoá con."
+    },
+    {
+     "co": "--with-colons",
+     "giai": "Đầu ra dạng máy đọc, phân tách bằng `:` — dùng trong script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê khoá công khai",
+     "lenh": "gpg --list-keys",
+     "giai": "`pub` = khoá chính, `sub` = khoá con, dòng 40 ký tự hex là vân tay.",
+     "ketQua": "/home/an/.gnupg/pubring.kbx\n---------------------------\npub   ed25519 2026-11-29 [SC] [expires: 2027-11-29]\n      609E849753C79C147DAE22A17B5A0BF00D5151BD\nuid           [ultimate] Nguyen Van An <an@example.com>\nsub   cv25519 2026-11-29 [E] [expires: 2027-11-29]"
+    },
+    {
+     "tieuDe": "Khoá riêng kèm ID dài",
+     "lenh": "gpg -K --keyid-format long",
+     "giai": "ID sau dấu `/` (vd `7B5A0BF00D5151BD`) dùng cho Git: `git config --global user.signingkey 7B5A0BF00D5151BD`.",
+     "ketQua": "sec   ed25519/7B5A0BF00D5151BD 2026-11-29 [SC] [expires: 2027-11-29]\n      609E849753C79C147DAE22A17B5A0BF00D5151BD\nuid                 [ultimate] Nguyen Van An <an@example.com>\nssb   cv25519/84FAFBD2640B466C 2026-11-29 [E] [expires: 2027-11-29]"
+    },
+    {
+     "tieuDe": "Vân tay dễ đối chiếu",
+     "lenh": "gpg --fingerprint an@example.com",
+     "giai": "Đọc to từng nhóm khi xác nhận khoá qua điện thoại.",
+     "ketQua": "pub   ed25519 2026-11-29 [SC] [expires: 2027-11-29]\n      609E 8497 53C7 9C14 7DAE  22A1 7B5A 0BF0 0D51 51BD\nuid           [ultimate] Nguyen Van An <an@example.com>\nsub   cv25519 2026-11-29 [E] [expires: 2027-11-29]"
+    },
+    {
+     "tieuDe": "Lấy vân tay trong script",
+     "lenh": "gpg --list-keys --with-colons an@example.com | awk -F: '/^fpr/{print $10; exit}'",
+     "giai": "Dòng `fpr`, cột 10 là vân tay của khoá chính.",
+     "ketQua": "609E849753C79C147DAE22A17B5A0BF00D5151BD"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gpg: error reading key: No public key",
+     "nguyenNhan": "Không có khoá nào khớp email/ID đã gõ.",
+     "sua": "Chạy `gpg -k` không tham số để xem danh sách, hoặc `--import` khoá trước."
+    },
+    {
+     "loi": "Khoá hiện chữ [expired]",
+     "nguyenNhan": "Khoá đã quá hạn dùng.",
+     "sua": "Nếu là khoá của bạn: gia hạn bằng `gpg --quick-set-expire <vân tay> 1y` rồi xuất lại khoá công khai cho mọi người."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`sec#` nghĩa là khoá chính không có trên máy này (chỉ có khoá con) — cách cất khoá chính ngoại tuyến cho an toàn."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH có GnuPG; đường dẫn chùm chìa khoá trên Windows (Gpg4win) nằm trong `%APPDATA%\\gnupg`.",
+   "lienQuan": [
+    "gpg-gen-key",
+    "gpg-encrypt",
+    "gpg-sign",
+    "pass",
+    "git-config"
+   ],
+   "muonLam": [
+    "xem danh sách khoá gpg",
+    "lấy id khoá gpg cho git",
+    "xem vân tay khoá gpg",
+    "kiểm tra khoá gpg hết hạn"
+   ],
+   "tuKhoa": [
+    "gpg list-keys",
+    "fingerprint",
+    "keyid",
+    "keyring",
+    "gnupg"
+   ]
+  },
+  {
+   "slug": "sha256sum",
+   "ten": "sha256sum",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tính và kiểm mã băm SHA-256 của file — xác nhận file tải về nguyên vẹn, đúng như nhà phát hành công bố.",
+   "moTa": "sha256sum đọc file và in một chuỗi 64 ký tự hex; chỉ cần đổi một byte là chuỗi đổi hoàn toàn. Nhà phát hành (Ubuntu, Node.js…) công bố file SHA256SUMS; bạn chạy `sha256sum -c` để so mọi file đã tải. Lưu ý: băm chỉ chứng minh file KHỚP với danh sách — muốn chắc danh sách đó đúng của nhà phát hành thì phải kiểm thêm chữ ký (GPG).",
+   "lienTuong": "Như đối chiếu số khung số máy của chiếc xe với giấy tờ: khớp từng ký tự mới chắc là đúng xe.",
+   "cuPhap": [
+    "sha256sum [tuỳ chọn] <file>...",
+    "sha256sum -c <file-danh-sách>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-c, --check",
+     "giai": "Đọc file danh sách (dạng `hash  tên-file`) và kiểm từng file: OK hoặc FAILED."
+    },
+    {
+     "co": "--ignore-missing",
+     "giai": "Khi kiểm, bỏ qua các file có trong danh sách nhưng bạn không tải về."
+    },
+    {
+     "co": "--quiet",
+     "giai": "Khi kiểm, không in dòng OK, chỉ in file lỗi."
+    },
+    {
+     "co": "--status",
+     "giai": "Không in gì, chỉ trả mã thoát (0 = tất cả khớp) — dùng trong script."
+    },
+    {
+     "co": "--tag",
+     "giai": "In định dạng kiểu BSD: `SHA256 (file) = hash`."
+    },
+    {
+     "co": "-b, --binary",
+     "giai": "Đọc ở chế độ nhị phân (dấu `*` trước tên file); trên Linux kết quả như nhau."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Băm một file",
+     "lenh": "sha256sum app-1.0.tar.gz",
+     "giai": "Hai dấu cách giữa hash và tên file là định dạng chuẩn.",
+     "ketQua": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  app-1.0.tar.gz"
+    },
+    {
+     "tieuDe": "Tạo file danh sách cho bản phát hành của mình",
+     "lenh": "sha256sum app-1.0.* > SHA256SUMS",
+     "giai": "Đăng file này cùng bản phát hành để người dùng kiểm."
+    },
+    {
+     "tieuDe": "Kiểm cả danh sách",
+     "lenh": "sha256sum -c SHA256SUMS",
+     "giai": "Có file FAILED ⇒ file đó bị hỏng hoặc bị thay — đừng dùng.",
+     "ketQua": "app-1.0.tar.gz: OK\napp-1.0.zip: FAILED\nsha256sum: WARNING: 1 computed checksum did NOT match"
+    },
+    {
+     "tieuDe": "Kiểm ISO Ubuntu chỉ với file đã tải",
+     "lenh": "sha256sum -c SHA256SUMS --ignore-missing",
+     "giai": "File SHA256SUMS của Ubuntu liệt kê nhiều ISO; cờ này bỏ qua các ISO bạn không tải."
+    },
+    {
+     "tieuDe": "So với một hash dán từ trang web",
+     "lenh": "echo \"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03  app-1.0.tar.gz\" | sha256sum -c",
+     "giai": "Dán đúng hash nhà phát hành công bố, hai dấu cách, rồi tên file.",
+     "ketQua": "app-1.0.tar.gz: OK"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "sha256sum: WARNING: 1 computed checksum did NOT match",
+     "nguyenNhan": "Ít nhất một file khác với hash trong danh sách (tải lỗi, tải nhầm bản, hoặc bị thay).",
+     "sua": "Xoá file đó và tải lại từ nguồn chính thức; vẫn lệch thì dừng và báo cho nhà phát hành."
+    },
+    {
+     "loi": "sha256sum: SHA256SUMS: no properly formatted checksum lines found",
+     "nguyenNhan": "File danh sách sai định dạng (vd thiếu hai dấu cách, hoặc là file có chữ ký bọc quanh, hoặc định dạng `--tag`).",
+     "sua": "Mở file xem: mỗi dòng phải là `hash  tên-file`; file `.asc`/clearsign thì dùng bản không chữ ký."
+    },
+    {
+     "loi": "sha256sum: app-1.0.zip: No such file or directory",
+     "nguyenNhan": "Danh sách nhắc file mà bạn không có ở thư mục hiện tại.",
+     "sua": "Chạy lệnh trong đúng thư mục chứa file, hoặc thêm `--ignore-missing`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Kiểm đủ hai bước: `gpg --verify SHA256SUMS.gpg SHA256SUMS` (danh sách đúng của nhà phát hành) rồi `sha256sum -c SHA256SUMS` (file khớp danh sách)."
+   ],
+   "khacBiet": "macOS bản mới có `sha256sum` (bản BSD, cùng cờ chính); máy cũ dùng `shasum -a 256`. Windows: PowerShell `Get-FileHash file -Algorithm SHA256` hoặc `certutil -hashfile file SHA256`.",
+   "lienQuan": [
+    "md5sum",
+    "gpg-sign",
+    "openssl-dgst",
+    "get-filehash",
+    "certutil"
+   ],
+   "muonLam": [
+    "kiểm tra file tải về có bị lỗi không",
+    "tính hash sha256 của file",
+    "kiểm tra checksum iso",
+    "tạo file sha256sums"
+   ],
+   "tuKhoa": [
+    "sha256sum",
+    "checksum",
+    "hash",
+    "sha256",
+    "integrity",
+    "verify"
+   ]
+  },
+  {
+   "slug": "md5sum",
+   "ten": "md5sum",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tính mã băm MD5 — chỉ còn dùng để phát hiện file hỏng vô tình, KHÔNG dùng cho bảo mật.",
+   "moTa": "md5sum in chuỗi 32 ký tự hex đặc trưng cho nội dung file, cách dùng giống hệt sha256sum (`-c` để kiểm danh sách). MD5 đã bị phá: người ta tạo được hai file khác nhau có cùng MD5, nên nó không chứng minh được file không bị cố ý thay. Nó vẫn hữu ích để so nhanh hai bản sao hay phát hiện lỗi khi chép/tải.",
+   "lienTuong": "Như đếm số trang của cuốn sách để biết có rơi mất trang không — phát hiện sơ suất được, nhưng kẻ cố tình đánh tráo nội dung vẫn giữ nguyên số trang.",
+   "cuPhap": [
+    "md5sum [tuỳ chọn] <file>...",
+    "md5sum -c <file-danh-sách>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-c, --check",
+     "giai": "Kiểm các file theo danh sách `hash  tên-file`."
+    },
+    {
+     "co": "--quiet",
+     "giai": "Chỉ in file lỗi khi kiểm."
+    },
+    {
+     "co": "--status",
+     "giai": "Không in gì, chỉ trả mã thoát."
+    },
+    {
+     "co": "--ignore-missing",
+     "giai": "Bỏ qua file vắng mặt khi kiểm."
+    },
+    {
+     "co": "--tag",
+     "giai": "Định dạng kiểu BSD: `MD5 (file) = hash`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Băm một file",
+     "lenh": "md5sum app-1.0.tar.gz",
+     "giai": "Chuỗi 32 ký tự hex.",
+     "ketQua": "b1946ac92492d2347c6235b4d2611184  app-1.0.tar.gz"
+    },
+    {
+     "tieuDe": "Định dạng của lệnh md5 trên macOS",
+     "lenh": "md5 app-1.0.tar.gz",
+     "giai": "(macOS) Lệnh `md5` có sẵn từ lâu, in kiểu BSD.",
+     "ketQua": "MD5 (app-1.0.tar.gz) = b1946ac92492d2347c6235b4d2611184"
+    },
+    {
+     "tieuDe": "So hai bản sao có giống nhau không",
+     "lenh": "md5sum backup/anh.jpg /mnt/usb/anh.jpg",
+     "giai": "Hai hash giống nhau ⇒ chép không lỗi."
+    },
+    {
+     "tieuDe": "Tìm file trùng nội dung trong thư mục",
+     "lenh": "find . -type f -exec md5sum {} + | sort | uniq -w32 -D",
+     "giai": "(GNU/Linux) `uniq -w32 -D` so 32 ký tự đầu (hash) và in các dòng trùng; `uniq` của macOS không có `-w`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "md5sum: WARNING: 1 computed checksum did NOT match",
+     "nguyenNhan": "File khác với hash trong danh sách.",
+     "sua": "Tải/chép lại file."
+    },
+    {
+     "loi": "Dùng MD5 để kiểm tính toàn vẹn chống giả mạo",
+     "nguyenNhan": "MD5 đã có tấn công va chạm thực tế.",
+     "sua": "Dùng `sha256sum` và chữ ký GPG/cosign khi cần chống giả mạo."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Không dùng MD5 để băm mật khẩu hay xác minh file chống giả mạo. Mật khẩu dùng bcrypt/argon2; file dùng SHA-256 kèm chữ ký."
+    }
+   ],
+   "khacBiet": "macOS có cả `md5` (định dạng BSD) và `md5sum` (bản mới). Windows: `Get-FileHash file -Algorithm MD5` hoặc `certutil -hashfile file MD5`.",
+   "lienQuan": [
+    "sha256sum",
+    "openssl-dgst",
+    "get-filehash",
+    "find",
+    "cmp"
+   ],
+   "muonLam": [
+    "tính md5 của file",
+    "so hai file có giống nhau không",
+    "tìm file trùng",
+    "kiểm tra file chép có lỗi không"
+   ],
+   "tuKhoa": [
+    "md5sum",
+    "md5",
+    "checksum",
+    "hash",
+    "duplicate"
+   ]
+  },
+  {
+   "slug": "nmap-sv",
+   "ten": "nmap -sV",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Dò tên và PHIÊN BẢN dịch vụ trên các cổng mở của máy mình — biết phần mềm nào cần vá trước.",
+   "moTa": "Cờ `-sV` khiến nmap gửi thêm gói thăm dò tới từng cổng mở để nhận diện phần mềm và phiên bản (vd OpenSSH 9.6, nginx 1.24). Kết quả là bản kiểm kê dịch vụ thực sự đang lộ ra, để đối chiếu với danh sách lỗ hổng và lên kế hoạch cập nhật. Chỉ chạy với máy/mạng của chính bạn hoặc được phép bằng văn bản.",
+   "lienTuong": "Như đi kiểm tra từng ổ khoá trong nhà mình để ghi lại hãng và đời, xem cái nào là loại cũ đã bị báo dễ phá.",
+   "cuPhap": [
+    "nmap -sV [tuỳ chọn] <máy-của-mình>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-sV",
+     "giai": "Bật nhận diện dịch vụ và phiên bản."
+    },
+    {
+     "co": "--version-intensity <0-9>",
+     "giai": "Độ kỹ khi dò (mặc định 7): cao hơn chính xác hơn nhưng chậm hơn."
+    },
+    {
+     "co": "--version-light",
+     "giai": "Dò nhanh, nhẹ (tương đương intensity 2)."
+    },
+    {
+     "co": "-p <cổng>",
+     "giai": "Chỉ dò các cổng chỉ định."
+    },
+    {
+     "co": "-Pn",
+     "giai": "Coi như máy đang bật (khi máy chặn ping)."
+    },
+    {
+     "co": "--open",
+     "giai": "Chỉ in cổng mở."
+    },
+    {
+     "co": "-oN / -oX <file>",
+     "giai": "Lưu kết quả dạng văn bản / XML để so sánh hoặc nhập vào công cụ khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm kê dịch vụ trên máy mình",
+     "lenh": "nmap -sV localhost",
+     "giai": "Phát hiện dịch vụ nghe mà bạn không biết là đang chạy."
+    },
+    {
+     "tieuDe": "Dò phiên bản các cổng cụ thể",
+     "lenh": "nmap -sV -p 8000,5201 127.0.0.1",
+     "giai": "Cột VERSION cho biết phần mềm và phiên bản — đối chiếu với thông báo bảo mật của hãng.",
+     "ketQua": "Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-29 19:21 UTC\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.000067s latency).\n\nPORT     STATE SERVICE VERSION\n5201/tcp open  iperf3\n8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.12.3)\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 6.23 seconds"
+    },
+    {
+     "tieuDe": "Kiểm VPS của mình từ bên ngoài",
+     "lenh": "nmap -sV -Pn --open -p 22,80,443,3306,5432,6379 203.0.113.10",
+     "giai": "Thay bằng IP VPS CỦA BẠN. Kết quả mẫu dưới là một VPS Ubuntu 24.04 chạy nginx; thấy 3306/5432/6379 mở ra internet là phải đóng ngay.",
+     "ketQua": "PORT    STATE SERVICE  VERSION\n22/tcp  open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.5 (Ubuntu Linux; protocol 2.0)\n80/tcp  open  http     nginx 1.24.0 (Ubuntu)\n443/tcp open  ssl/http nginx 1.24.0 (Ubuntu)"
+    },
+    {
+     "tieuDe": "Dò nhanh cả mạng nhà",
+     "lenh": "sudo nmap -sV --version-light --open 192.168.1.0/24",
+     "giai": "Tìm thiết bị (camera, NAS, router) đang chạy dịch vụ cũ trong mạng nhà bạn."
+    },
+    {
+     "tieuDe": "Lưu bản kiểm kê theo ngày",
+     "lenh": "nmap -sV -oN kiem-ke-$(date +%F).txt 192.168.1.10",
+     "giai": "So các lần quét bằng `diff` để thấy dịch vụ/phiên bản thay đổi."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cột VERSION trống, SERVICE ghi kèm dấu ?",
+     "nguyenNhan": "Dịch vụ không tự giới thiệu hoặc chưa có mẫu nhận diện.",
+     "sua": "Thử `--version-intensity 9`; hoặc kiểm tra trực tiếp trên máy (`ss -tlnp` cho biết tiến trình)."
+    },
+    {
+     "loi": "Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn",
+     "nguyenNhan": "Máy chặn gói thăm dò ban đầu.",
+     "sua": "Thêm `-Pn`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "CHỈ quét máy/mạng của bạn hoặc khi có giấy phép bằng văn bản. `-sV` gửi nhiều gói thăm dò hơn quét cổng thường, dễ bị hệ thống phát hiện xâm nhập ghi nhận và chặn; quét hệ thống của người khác có thể vi phạm pháp luật."
+    }
+   ],
+   "meo": [
+    "Phiên bản nmap báo chỉ là phỏng đoán từ banner — bản đã vá ngược (backport) của Ubuntu có thể vẫn hiện số cũ; xác nhận bằng `apt list --installed` trên máy."
+   ],
+   "khacBiet": "Cài: Ubuntu `sudo apt install nmap`, macOS `brew install nmap`, Windows có bộ cài chính thức. Cờ giống nhau mọi nơi.",
+   "lienQuan": [
+    "nmap",
+    "ss-tulpn",
+    "lynis",
+    "testssl",
+    "ufw"
+   ],
+   "muonLam": [
+    "xem dịch vụ nào đang chạy trên máy chủ",
+    "kiểm tra phiên bản phần mềm đang lộ ra",
+    "kiểm kê dịch vụ mạng nhà",
+    "kiểm tra vps mở cổng database"
+   ],
+   "tuKhoa": [
+    "nmap -sV",
+    "service detection",
+    "version scan",
+    "banner",
+    "inventory"
+   ]
+  },
+  {
+   "slug": "ufw",
+   "ten": "ufw",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tường lửa đơn giản của Ubuntu: mở/chặn cổng bằng câu lệnh gần như tiếng Anh thường.",
+   "moTa": "ufw (Uncomplicated Firewall) là lớp vỏ dễ dùng bên trên iptables/nftables, có sẵn trên Ubuntu. Cấu hình chuẩn cho VPS: chặn mọi kết nối đến, chỉ mở SSH và web. Quy tắc được lưu và tự áp dụng lại sau khi khởi động.",
+   "lienTuong": "Như dặn bảo vệ: \"Ai tới cũng không cho vào, trừ người giao hàng cổng 80/443 và chủ nhà qua cổng 22\".",
+   "cuPhap": [
+    "sudo ufw <lệnh> [tham số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "status verbose",
+     "giai": "Trạng thái, chính sách mặc định và danh sách quy tắc."
+    },
+    {
+     "co": "status numbered",
+     "giai": "Danh sách quy tắc có số thứ tự (để xoá theo số)."
+    },
+    {
+     "co": "allow <cổng>[/proto] | <dịch vụ>",
+     "giai": "Mở cổng, vd `allow 443/tcp`, `allow OpenSSH`."
+    },
+    {
+     "co": "allow from <IP/mạng> to any port <cổng>",
+     "giai": "Chỉ cho một IP/mạng vào cổng đó."
+    },
+    {
+     "co": "limit <cổng>/tcp",
+     "giai": "Mở nhưng chặn IP mở quá 6 kết nối trong 30 giây — chống dò mật khẩu SSH."
+    },
+    {
+     "co": "deny <cổng>",
+     "giai": "Chặn cổng."
+    },
+    {
+     "co": "delete <số|quy tắc>",
+     "giai": "Xoá quy tắc theo số (xem `status numbered`) hoặc theo nội dung."
+    },
+    {
+     "co": "default deny incoming",
+     "giai": "Chính sách mặc định: chặn mọi kết nối đến."
+    },
+    {
+     "co": "enable / disable",
+     "giai": "Bật / tắt tường lửa (bật sẽ áp dụng ngay và khi khởi động)."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ in thay đổi sẽ làm, không áp dụng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Thiết lập cơ bản cho VPS (theo đúng thứ tự)",
+     "lenh": "sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw allow OpenSSH && sudo ufw enable",
+     "giai": "Mở SSH TRƯỚC rồi mới enable. ufw sẽ hỏi xác nhận vì có thể làm rớt SSH."
+    },
+    {
+     "tieuDe": "Mở web",
+     "lenh": "sudo ufw allow 80/tcp && sudo ufw allow 443/tcp",
+     "giai": "Có nginx thì dùng hồ sơ ứng dụng: `sudo ufw allow \"Nginx Full\"`."
+    },
+    {
+     "tieuDe": "Xem trạng thái",
+     "lenh": "sudo ufw status verbose",
+     "giai": "Mỗi quy tắc thường có hai dòng: IPv4 và IPv6 (v6).",
+     "ketQua": "Status: active\nLogging: on (low)\nDefault: deny (incoming), allow (outgoing), disabled (routed)\nNew profiles: skip\n\nTo                         Action      From\n--                         ------      ----\n22/tcp                     ALLOW IN    Anywhere\n443/tcp                    ALLOW IN    Anywhere\n22/tcp (v6)                ALLOW IN    Anywhere (v6)\n443/tcp (v6)               ALLOW IN    Anywhere (v6)"
+    },
+    {
+     "tieuDe": "Chỉ cho mạng nhà vào PostgreSQL",
+     "lenh": "sudo ufw allow from 192.168.1.0/24 to any port 5432 proto tcp",
+     "giai": "Database không bao giờ nên mở cho cả internet."
+    },
+    {
+     "tieuDe": "Xoá quy tắc theo số",
+     "lenh": "sudo ufw status numbered",
+     "giai": "Xem số rồi `sudo ufw delete 2`. Số thứ tự dịch lên sau mỗi lần xoá.",
+     "ketQua": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    Anywhere\n[ 2] 443/tcp                    ALLOW IN    Anywhere"
+    },
+    {
+     "tieuDe": "Chống dò mật khẩu SSH",
+     "lenh": "sudo ufw limit 22/tcp",
+     "giai": "Kết hợp với fail2ban và tắt đăng nhập bằng mật khẩu SSH để an toàn hơn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: You need to be root to run this script",
+     "nguyenNhan": "Chạy ufw không có sudo.",
+     "sua": "Thêm `sudo`."
+    },
+    {
+     "loi": "Command may disrupt existing ssh connections. Proceed with operation (y|n)?",
+     "nguyenNhan": "Cảnh báo khi `ufw enable`: nếu chưa mở SSH bạn sẽ bị khoá ở ngoài.",
+     "sua": "Trả lời `n`, chạy `sudo ufw allow OpenSSH` trước, rồi mới enable."
+    },
+    {
+     "loi": "Đã ufw deny mà cổng container Docker vẫn truy cập được từ internet",
+     "nguyenNhan": "Docker tự thêm quy tắc iptables cho cổng publish, đi trước quy tắc của ufw.",
+     "sua": "Publish chỉ vào localhost: `-p 127.0.0.1:5432:5432`, hoặc không publish cổng database ra ngoài."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`ufw enable` khi chưa `allow` SSH (22 hoặc cổng SSH riêng) sẽ khoá bạn khỏi VPS ngay lập tức. Luôn mở SSH trước, giữ phiên SSH đang mở và thử mở phiên thứ hai trước khi đóng phiên cũ."
+    }
+   ],
+   "meo": [
+    "SSH chạy cổng khác 22? `sudo ufw allow 2222/tcp` trước khi đổi cổng trong sshd."
+   ],
+   "khacBiet": "Có sẵn trên Ubuntu; Debian `sudo apt install ufw`. Fedora/RHEL dùng `firewalld` (`firewall-cmd`). macOS: tường lửa ứng dụng trong System Settings hoặc `pfctl`. Windows: `New-NetFirewallRule`.",
+   "lienQuan": [
+    "iptables",
+    "nft",
+    "fail2ban-client",
+    "ss-tulpn",
+    "nmap-sv",
+    "new-netfirewallrule"
+   ],
+   "muonLam": [
+    "mở cổng trên ubuntu",
+    "bật tường lửa vps",
+    "chặn ip trên ubuntu",
+    "chỉ cho ip của mình vào ssh",
+    "xem tường lửa đang mở cổng nào"
+   ],
+   "tuKhoa": [
+    "ufw",
+    "firewall",
+    "ubuntu",
+    "allow",
+    "deny",
+    "port"
+   ]
+  },
+  {
+   "slug": "fail2ban-client",
+   "ten": "fail2ban-client",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Điều khiển fail2ban: xem IP đang bị cấm vì dò mật khẩu, cấm/bỏ cấm thủ công, nạp lại cấu hình.",
+   "moTa": "fail2ban theo dõi log (SSH, nginx…), thấy một IP đăng nhập sai nhiều lần thì tự thêm quy tắc tường lửa cấm IP đó trong một thời gian. Mỗi nhóm quy tắc là một \"jail\" (vd `sshd`). `fail2ban-client` là cách xem jail nào đang chạy, IP nào bị cấm, và gỡ cấm khi chính bạn lỡ tự khoá mình.",
+   "lienTuong": "Như bảo vệ ghi sổ: ai bấm sai mật mã cửa 5 lần thì cấm lại gần cổng trong một giờ.",
+   "cuPhap": [
+    "sudo fail2ban-client <lệnh> [tham số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "status",
+     "giai": "Liệt kê các jail đang bật."
+    },
+    {
+     "co": "status <jail>",
+     "giai": "Số lần sai, số IP đang bị cấm và danh sách IP của jail."
+    },
+    {
+     "co": "set <jail> banip <IP>",
+     "giai": "Cấm thủ công một IP."
+    },
+    {
+     "co": "set <jail> unbanip <IP>",
+     "giai": "Gỡ cấm một IP (vd IP của chính bạn)."
+    },
+    {
+     "co": "unban --all",
+     "giai": "Gỡ cấm mọi IP ở mọi jail."
+    },
+    {
+     "co": "reload [jail]",
+     "giai": "Nạp lại cấu hình sau khi sửa `jail.local`."
+    },
+    {
+     "co": "ping",
+     "giai": "Kiểm tra dịch vụ fail2ban còn sống (trả lời \"pong\")."
+    },
+    {
+     "co": "-t, --test",
+     "giai": "Kiểm tra file cấu hình có lỗi không."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Các jail đang chạy",
+     "lenh": "sudo fail2ban-client status",
+     "giai": "Trên Ubuntu cài xong thường chỉ có jail `sshd`.",
+     "ketQua": "Status\n|- Number of jail:\t1\n`- Jail list:\tsshd"
+    },
+    {
+     "tieuDe": "Ai đang bị cấm ở SSH",
+     "lenh": "sudo fail2ban-client status sshd",
+     "giai": "Total failed lớn là bình thường với VPS mở cổng 22 ra internet — bot dò mật khẩu chạy suốt ngày đêm.",
+     "ketQua": "Status for the jail: sshd\n|- Filter\n|  |- Currently failed:\t2\n|  |- Total failed:\t57\n|  `- File list:\t/var/log/auth.log\n`- Actions\n   |- Currently banned:\t1\n   |- Total banned:\t9\n   `- Banned IP list:\t203.0.113.45"
+    },
+    {
+     "tieuDe": "Gỡ cấm IP của chính mình",
+     "lenh": "sudo fail2ban-client set sshd unbanip 198.51.100.7",
+     "giai": "Vào qua console web của nhà cung cấp nếu SSH đã bị cấm."
+    },
+    {
+     "tieuDe": "Nạp lại sau khi sửa cấu hình",
+     "lenh": "sudo fail2ban-client -t && sudo fail2ban-client reload",
+     "giai": "Kiểm tra cấu hình trước, chỉ nạp khi không lỗi."
+    },
+    {
+     "tieuDe": "Kiểm tra dịch vụ còn sống",
+     "lenh": "sudo fail2ban-client ping",
+     "giai": "Dùng trong script giám sát.",
+     "ketQua": "Server replied: pong"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR   Failed to access socket path: /var/run/fail2ban/fail2ban.sock. Is fail2ban running?",
+     "nguyenNhan": "Dịch vụ fail2ban chưa chạy, hoặc chạy lệnh không có sudo.",
+     "sua": "`sudo systemctl enable --now fail2ban` rồi thử lại với `sudo`; lỗi khởi động xem bằng `journalctl -u fail2ban`."
+    },
+    {
+     "loi": "Jail sshd không bao giờ cấm ai",
+     "nguyenNhan": "Đường dẫn log hoặc backend không khớp (vd máy chỉ ghi log vào systemd journal, không có /var/log/auth.log).",
+     "sua": "Trong `/etc/fail2ban/jail.local` đặt `backend = systemd` cho jail sshd, rồi `reload`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng sửa `jail.conf` (bị ghi đè khi cập nhật) — viết vào `jail.local`. Thêm IP của mình vào `ignoreip` để không tự khoá; `banip` sai IP có thể cắt người dùng thật."
+    }
+   ],
+   "meo": [
+    "fail2ban chỉ là lớp phụ: tắt đăng nhập SSH bằng mật khẩu (chỉ dùng khoá) mới là biện pháp chính."
+   ],
+   "khacBiet": "Chỉ có trên Linux (`sudo apt install fail2ban`). Phiên bản mới có thể hiện \"Journal matches\" thay cho \"File list\" khi đọc log từ systemd journal.",
+   "lienQuan": [
+    "ufw",
+    "lastb",
+    "journalctl",
+    "iptables",
+    "systemctl-status"
+   ],
+   "muonLam": [
+    "chặn ip dò mật khẩu ssh",
+    "xem ip bị fail2ban cấm",
+    "gỡ cấm ip fail2ban",
+    "bảo vệ ssh vps"
+   ],
+   "tuKhoa": [
+    "fail2ban",
+    "brute force",
+    "ssh",
+    "ban ip",
+    "jail",
+    "intrusion prevention"
+   ]
+  },
+  {
+   "slug": "lynis",
+   "ten": "lynis",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Kiểm toán bảo mật máy của mình: chấm điểm \"độ cứng\", liệt kê cảnh báo và gợi ý cấu hình cần sửa.",
+   "moTa": "lynis chạy hàng trăm phép kiểm trên chính máy đang dùng: SSH, quyền file, cập nhật, tường lửa, kernel, dịch vụ… rồi in điểm Hardening index cùng danh sách Warning và Suggestion có mã (vd SSH-7408). Nó chỉ đọc cấu hình, không tự sửa gì. Chạy định kỳ để thấy điểm tăng dần khi bạn gia cố máy.",
+   "lienTuong": "Như mời thợ khoá đến kiểm tra cả nhà: đi từng phòng, ghi lại chỗ nào yếu và gợi ý cách gia cố, nhưng không tự đục khoét gì.",
+   "cuPhap": [
+    "sudo lynis audit system [tuỳ chọn]",
+    "lynis show <mục>"
+   ],
+   "tuyChon": [
+    {
+     "co": "audit system",
+     "giai": "Kiểm toán toàn bộ máy đang chạy lệnh."
+    },
+    {
+     "co": "-Q, --quick",
+     "giai": "Chạy liền một mạch, không dừng chờ Enter sau mỗi phần."
+    },
+    {
+     "co": "--no-colors",
+     "giai": "Tắt màu (khi ghi ra file)."
+    },
+    {
+     "co": "--cronjob",
+     "giai": "Chế độ chạy định kỳ: không màu, không hỏi, không dừng."
+    },
+    {
+     "co": "show details <MÃ>",
+     "giai": "Xem chi tiết một phép kiểm sau khi quét, vd `show details SSH-7408`."
+    },
+    {
+     "co": "update info",
+     "giai": "Kiểm tra lynis có bản mới không."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm toán nhanh máy của mình",
+     "lenh": "sudo lynis audit system --quick",
+     "giai": "Chạy vài phút. Có sudo thì kiểm được nhiều mục hơn.",
+     "ketQua": "  Lynis security scan details:\n\n  Hardening index : 62 [############        ]\n  Tests performed : 250\n  Plugins enabled : 1\n\n  Components:\n  - Firewall               [V]\n  - Malware scanner        [V]"
+    },
+    {
+     "tieuDe": "Lọc riêng cảnh báo và gợi ý",
+     "lenh": "sudo grep -E \"^(warning|suggestion)\\[\\]\" /var/log/lynis-report.dat | head",
+     "giai": "Báo cáo máy đọc nằm ở `/var/log/lynis-report.dat`; log chi tiết ở `/var/log/lynis.log`.",
+     "ketQua": "suggestion[]=LYNIS|This release is more than 4 months old. Check the website or GitHub to see if there is an update available.|-|-|\nsuggestion[]=DEB-0280|Install libpam-tmpdir to set $TMP and $TMPDIR for PAM sessions|-|-|\nsuggestion[]=DEB-0810|Install apt-listbugs to display a list of critical bugs prior to each APT installation.|-|-|"
+    },
+    {
+     "tieuDe": "Xem chi tiết một mã gợi ý",
+     "lenh": "sudo lynis show details SSH-7408",
+     "giai": "In đoạn log liên quan tới phép kiểm đó để biết vì sao bị đánh dấu."
+    },
+    {
+     "tieuDe": "Chạy định kỳ ghi ra file",
+     "lenh": "sudo lynis audit system --cronjob > /var/log/lynis-$(date +%F).txt",
+     "giai": "Đặt trong cron hằng tuần để theo dõi điểm theo thời gian."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: This command needs a test ID (e.g. CORE-1000) to search for.",
+     "nguyenNhan": "Gõ `lynis show details` mà thiếu mã phép kiểm.",
+     "sua": "Lấy mã trong báo cáo (vd `SSH-7408`) rồi `lynis show details SSH-7408`."
+    },
+    {
+     "loi": "Suggestion: \"This release is more than 4 months old\"",
+     "nguyenNhan": "Bản lynis trong kho apt cũ hơn bản mới nhất.",
+     "sua": "Không ảnh hưởng tới kết quả chính; muốn bản mới thì dùng kho chính thức của CISOfy."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đừng chạy theo điểm 100: đọc từng gợi ý, chỉ áp dụng cái hợp với máy của bạn (vd máy dev khác máy chủ chạy thật)."
+   ],
+   "khacBiet": "Linux: `sudo apt install lynis`. macOS: `brew install lynis` (ít phép kiểm hơn). Không có trên Windows.",
+   "lienQuan": [
+    "rkhunter",
+    "ss-tulpn",
+    "ufw",
+    "fail2ban-client",
+    "clamscan"
+   ],
+   "muonLam": [
+    "kiểm tra bảo mật máy chủ linux",
+    "chấm điểm hardening",
+    "tìm cấu hình bảo mật yếu",
+    "audit vps của mình"
+   ],
+   "tuKhoa": [
+    "lynis",
+    "security audit",
+    "hardening",
+    "compliance",
+    "linux security"
+   ]
+  },
+  {
+   "slug": "rkhunter",
+   "ten": "rkhunter",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét rootkit và thay đổi đáng ngờ ở file hệ thống trên máy Linux của mình.",
+   "moTa": "rkhunter (Rootkit Hunter) so file hệ thống quan trọng với bản ghi thuộc tính đã lưu, tìm dấu hiệu của các rootkit đã biết, cổng và tiến trình đáng ngờ. Nó hay báo động giả sau khi cập nhật gói, nên phải đọc log và cập nhật cơ sở thuộc tính (`--propupd`) khi chắc chắn máy sạch.",
+   "lienTuong": "Như chụp ảnh từng ổ khoá khi nhà còn an toàn, rồi định kỳ so lại xem có cái nào bị tráo.",
+   "cuPhap": [
+    "sudo rkhunter --check [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-c, --check",
+     "giai": "Chạy toàn bộ phép kiểm."
+    },
+    {
+     "co": "--sk, --skip-keypress",
+     "giai": "Không dừng chờ Enter giữa các phần."
+    },
+    {
+     "co": "--rwo, --report-warnings-only",
+     "giai": "Chỉ in các cảnh báo."
+    },
+    {
+     "co": "--propupd",
+     "giai": "Cập nhật cơ sở thuộc tính file theo trạng thái HIỆN TẠI của máy."
+    },
+    {
+     "co": "--update",
+     "giai": "Cập nhật file dữ liệu (cần cấu hình nguồn tải; trên Ubuntu mặc định tắt)."
+    },
+    {
+     "co": "--versioncheck",
+     "giai": "Kiểm tra có phiên bản mới không."
+    },
+    {
+     "co": "--list",
+     "giai": "Liệt kê phép kiểm, rootkit và ngôn ngữ hỗ trợ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ghi thuộc tính file lúc máy mới cài, còn sạch",
+     "lenh": "sudo rkhunter --propupd",
+     "giai": "Làm ngay sau khi cài hệ điều hành/cập nhật xong và tin chắc máy chưa bị xâm nhập."
+    },
+    {
+     "tieuDe": "Quét, chỉ hiện cảnh báo",
+     "lenh": "sudo rkhunter --check --sk --rwo",
+     "giai": "Không in gì nghĩa là không có cảnh báo."
+    },
+    {
+     "tieuDe": "Xem lý do của một cảnh báo",
+     "lenh": "sudo grep -i warning /var/log/rkhunter.log",
+     "giai": "Log ghi chi tiết file nào, thuộc tính nào thay đổi."
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "rkhunter --version | head -1",
+     "giai": "Kiểm tra đã cài.",
+     "ketQua": "Rootkit Hunter 1.4.6"
+    },
+    {
+     "tieuDe": "Tóm tắt cuối một lượt quét",
+     "lenh": "sudo rkhunter --check --sk",
+     "giai": "Phần System checks summary ở cuối là thứ cần đọc (số liệu dưới là mẫu, tuỳ máy).",
+     "ketQua": "System checks summary\n=====================\n\nFile properties checks...\n    Files checked: 142\n    Suspect files: 0\n\nRootkit checks...\n    Rootkits checked : 498\n    Possible rootkits: 0"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Warning: The file properties have changed (sau khi apt upgrade)",
+     "nguyenNhan": "Gói vừa cập nhật đổi file nhị phân hợp lệ — báo động giả hay gặp nhất.",
+     "sua": "Xác nhận thay đổi do bạn vừa cập nhật (`/var/log/apt/history.log`), rồi chạy `sudo rkhunter --propupd`."
+    },
+    {
+     "loi": "Invalid WEB_CMD configuration option: Relative pathname: \"/bin/false\"",
+     "nguyenNhan": "Cấu hình mặc định trên Debian/Ubuntu tắt tải dữ liệu nên `--update` báo lỗi.",
+     "sua": "Bình thường nếu không dùng `--update`; muốn bật thì sửa `UPDATE_MIRRORS`, `MIRRORS_MODE`, `WEB_CMD` trong `/etc/rkhunter.conf`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Chỉ chạy `--propupd` khi chắc máy sạch: nếu máy đã bị cài cắm, lệnh này \"chấp nhận\" luôn file độc hại làm chuẩn. Không xoá file chỉ vì rkhunter báo — kiểm tra kỹ trước."
+    }
+   ],
+   "khacBiet": "Chỉ có trên Linux/Unix (`sudo apt install rkhunter`). Công cụ cùng mục đích: `chkrootkit`. Một máy đã nghi bị chiếm quyền thì không nên tin kết quả quét trên chính nó — cài lại từ bản sạch.",
+   "lienQuan": [
+    "lynis",
+    "clamscan",
+    "ausearch",
+    "sha256sum",
+    "ss-tulpn"
+   ],
+   "muonLam": [
+    "quét rootkit trên linux",
+    "kiểm tra file hệ thống bị thay đổi",
+    "kiểm tra máy chủ có bị cài cắm không"
+   ],
+   "tuKhoa": [
+    "rkhunter",
+    "rootkit",
+    "malware",
+    "file integrity",
+    "linux security"
+   ]
+  },
+  {
+   "slug": "trivy",
+   "ten": "trivy",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét lỗ hổng (CVE) trong image Docker, thư mục mã, file IaC và lộ secret — chặn trước khi deploy.",
+   "moTa": "Trivy của Aqua Security quét image container, thư mục dự án, repo, file Terraform/Kubernetes để tìm gói có CVE đã biết, cấu hình sai và secret bị lộ. Kết quả xếp theo mức nghiêm trọng (CRITICAL, HIGH…) kèm phiên bản đã vá. Hay dùng trong CI với `--exit-code 1` để chặn image có lỗ hổng nặng.",
+   "lienTuong": "Như máy soi hành lý ở sân bay: kiểm từng món trong vali (image) xem có món nào nằm trong danh sách cấm.",
+   "cuPhap": [
+    "trivy image [cờ] <image>",
+    "trivy fs [cờ] <thư-mục>",
+    "trivy config [cờ] <thư-mục>"
+   ],
+   "tuyChon": [
+    {
+     "co": "image <tên>",
+     "giai": "Quét một image container (tải về nếu chưa có)."
+    },
+    {
+     "co": "fs <thư mục>",
+     "giai": "Quét thư mục dự án: file khoá phụ thuộc (package-lock.json, go.sum…), secret."
+    },
+    {
+     "co": "config <thư mục>",
+     "giai": "Quét cấu hình sai trong Dockerfile, Kubernetes YAML, Terraform."
+    },
+    {
+     "co": "--severity <mức>",
+     "giai": "Chỉ báo các mức chỉ định, vd `HIGH,CRITICAL`."
+    },
+    {
+     "co": "--ignore-unfixed",
+     "giai": "Bỏ qua lỗ hổng chưa có bản vá (chưa làm gì được)."
+    },
+    {
+     "co": "--exit-code <n>",
+     "giai": "Trả mã thoát n khi có phát hiện — dùng để làm hỏng bước CI."
+    },
+    {
+     "co": "--scanners <loại>",
+     "giai": "Chọn loại quét: `vuln`, `secret`, `misconfig`, `license`."
+    },
+    {
+     "co": "-f, --format <dạng>",
+     "giai": "`table` (mặc định), `json`, `sarif`, `cyclonedx`…"
+    },
+    {
+     "co": "-o, --output <file>",
+     "giai": "Ghi kết quả ra file."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Quét image trước khi deploy",
+     "lenh": "trivy image --severity HIGH,CRITICAL nginx:1.25",
+     "giai": "Bảng liệt kê thư viện, mã CVE, mức độ, phiên bản đang cài và phiên bản đã vá."
+    },
+    {
+     "tieuDe": "Chỉ xem dòng tổng",
+     "lenh": "trivy image --severity HIGH,CRITICAL --ignore-unfixed my-app:1.0 | grep Total",
+     "giai": "Ví dụ dòng tổng; con số thực tế tuỳ image và thời điểm quét.",
+     "ketQua": "Total: 3 (HIGH: 2, CRITICAL: 1)"
+    },
+    {
+     "tieuDe": "Quét dự án Node.js",
+     "lenh": "trivy fs --scanners vuln,secret .",
+     "giai": "Đọc `package-lock.json` và tìm secret lỡ để trong mã."
+    },
+    {
+     "tieuDe": "Chặn CI khi có lỗ hổng nghiêm trọng",
+     "lenh": "trivy image --exit-code 1 --severity CRITICAL --ignore-unfixed my-app:1.0",
+     "giai": "Mã thoát 1 làm bước CI thất bại; sửa xong mới deploy."
+    },
+    {
+     "tieuDe": "Kiểm cấu hình Dockerfile/Kubernetes",
+     "lenh": "trivy config ./deploy",
+     "giai": "Bắt lỗi như container chạy bằng root, thiếu giới hạn tài nguyên."
+    },
+    {
+     "tieuDe": "Xuất JSON cho công cụ khác",
+     "lenh": "trivy image -f json my-app:1.0 | jq '[.Results[].Vulnerabilities[]?] | length'",
+     "giai": "JSON có mảng `Results`, mỗi phần tử có `Vulnerabilities`; đếm tổng số lỗ hổng để đưa lên dashboard. Con số tuỳ image.",
+     "ketQua": "3"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Lần chạy đầu rất lâu, đứng ở bước tải vulnerability DB",
+     "nguyenNhan": "Trivy tải cơ sở dữ liệu lỗ hổng về bộ đệm lần đầu.",
+     "sua": "Chờ một lần; trong CI nên giữ bộ đệm (thư mục cache của trivy) giữa các lần chạy."
+    },
+    {
+     "loi": "Báo hàng trăm CVE với image gốc lớn",
+     "nguyenNhan": "Image nền đầy đủ (vd `node:22`) chứa rất nhiều gói hệ thống.",
+     "sua": "Dùng image gọn (`-slim`, `-alpine`, distroless), cập nhật image nền thường xuyên, lọc `--severity` và `--ignore-unfixed`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Chạy bằng Docker không cần cài: `docker run --rm aquasec/trivy image nginx:1.25`."
+   ],
+   "khacBiet": "Không có trong kho apt mặc định của Ubuntu: dùng kho apt chính thức của Aqua, `brew install trivy` (macOS), bản nhị phân cho Windows, hoặc image Docker `aquasec/trivy`. Cùng nhóm: `osv-scanner`, `grype`.",
+   "lienQuan": [
+    "osv-scanner",
+    "docker-build",
+    "cosign",
+    "gitleaks",
+    "semgrep"
+   ],
+   "muonLam": [
+    "quét lỗ hổng image docker",
+    "kiểm tra cve trước khi deploy",
+    "quét secret trong dự án",
+    "chặn ci khi có lỗ hổng"
+   ],
+   "tuKhoa": [
+    "trivy",
+    "cve",
+    "vulnerability scan",
+    "container security",
+    "sbom",
+    "misconfiguration"
+   ]
+  },
+  {
+   "slug": "gitleaks",
+   "ten": "gitleaks",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét kho git và thư mục tìm secret bị lộ (token, khoá API, mật khẩu) — cả trong lịch sử commit.",
+   "moTa": "gitleaks dùng hàng trăm mẫu (regex + độ ngẫu nhiên) để tìm token GitHub, khoá AWS, khoá riêng… trong mã nguồn. Lệnh `gitleaks git` quét toàn bộ lịch sử commit — secret đã xoá ở commit sau vẫn bị tìm thấy vì nó còn trong lịch sử. Gắn vào pre-commit hook (`--staged`) để chặn ngay trước khi commit.",
+   "lienTuong": "Như kiểm tra lại cả xấp thư đã gửi xem có lỡ kẹp chìa khoá nhà vào phong bì nào không.",
+   "cuPhap": [
+    "gitleaks git [cờ] [repo]",
+    "gitleaks dir [cờ] [đường dẫn]",
+    "gitleaks stdin [cờ]"
+   ],
+   "tuyChon": [
+    {
+     "co": "git [repo]",
+     "giai": "Quét lịch sử commit của kho git (mặc định thư mục hiện tại)."
+    },
+    {
+     "co": "dir [đường dẫn]",
+     "giai": "Quét file trên đĩa, không cần git."
+    },
+    {
+     "co": "--staged",
+     "giai": "(với `git`) Chỉ quét phần đã `git add` — dùng trong pre-commit hook."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In chi tiết từng phát hiện (file, dòng, commit, tác giả)."
+    },
+    {
+     "co": "--redact",
+     "giai": "Che secret trong đầu ra (in REDACTED) — nên dùng khi log CI công khai."
+    },
+    {
+     "co": "-r, --report-path <file>",
+     "giai": "Ghi báo cáo ra file."
+    },
+    {
+     "co": "-f, --report-format <dạng>",
+     "giai": "`json`, `csv`, `junit`, `sarif`, `template`."
+    },
+    {
+     "co": "-c, --config <file>",
+     "giai": "File cấu hình quy tắc riêng (mặc định đọc `.gitleaks.toml` nếu có)."
+    },
+    {
+     "co": "-b, --baseline-path <file>",
+     "giai": "Bỏ qua các phát hiện cũ đã ghi nhận, chỉ báo cái mới."
+    },
+    {
+     "co": "--log-opts <tuỳ chọn git log>",
+     "giai": "(với `git`) Giới hạn phạm vi commit, vd `--log-opts=\"--since=2026-11-01\"`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Quét lịch sử kho hiện tại, che secret",
+     "lenh": "gitleaks git -v --redact .",
+     "giai": "Mỗi phát hiện cho biết quy tắc (RuleID), file, dòng và commit chứa nó.",
+     "ketQua": "Finding:     REDACTED\nSecret:      REDACTED\nRuleID:      github-pat\nEntropy:     5.021928\nFile:        config.js\nLine:        1\nCommit:      6ed80544ea15f70aa0a40398e12378ecc77614ae\nAuthor:      An\nEmail:       an@example.com\nDate:        2026-11-29T19:44:53Z\nFingerprint: 6ed80544ea15f70aa0a40398e12378ecc77614ae:config.js:github-pat:1"
+    },
+    {
+     "tieuDe": "Dùng trong script: mã thoát",
+     "lenh": "gitleaks git --no-banner . ; echo \"exit=$?\"",
+     "giai": "Mã thoát 1 khi có secret (đổi bằng `--exit-code`), 0 khi sạch.",
+     "ketQua": "2:45AM INF 1 commits scanned.\n2:45AM INF scanned ~58 bytes (58 bytes) in 38.5ms\n2:45AM WRN leaks found: 1\nexit=1"
+    },
+    {
+     "tieuDe": "Chặn trước khi commit",
+     "lenh": "gitleaks git --staged --redact .",
+     "giai": "Đặt lệnh này trong `.git/hooks/pre-commit` (hoặc qua framework pre-commit)."
+    },
+    {
+     "tieuDe": "Quét thư mục không phải git",
+     "lenh": "gitleaks dir --redact ./config",
+     "giai": "Ví dụ kiểm tra thư mục cấu hình trước khi nén gửi đi."
+    },
+    {
+     "tieuDe": "Xuất báo cáo SARIF cho GitHub",
+     "lenh": "gitleaks git --redact -f sarif -r gitleaks.sarif .",
+     "giai": "Tải lên tab Security của GitHub để xem trực quan."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "leaks found: 1 — nhưng secret đã bị xoá ở commit sau",
+     "nguyenNhan": "Secret vẫn nằm trong lịch sử git; ai clone repo cũng lấy được.",
+     "sua": "Coi secret đã lộ: THU HỒI/ĐỔI ngay ở nhà cung cấp. Sau đó mới dọn lịch sử (git filter-repo) nếu cần."
+    },
+    {
+     "loi": "Báo nhầm chuỗi mẫu/test là secret",
+     "nguyenNhan": "Chuỗi giống định dạng token thật.",
+     "sua": "Thêm comment `gitleaks:allow` cuối dòng, hoặc ghi Fingerprint vào `.gitleaksignore`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Không có `--redact`, gitleaks in nguyên văn secret ra màn hình/log CI. Tìm thấy secret thật thì phải đổi (rotate) ngay — xoá khỏi mã KHÔNG làm nó hết hiệu lực."
+    }
+   ],
+   "meo": [
+    "Lệnh cũ `gitleaks detect` / `gitleaks protect` vẫn thấy trong hướng dẫn cũ; bản 8.19 trở lên thay bằng `gitleaks git` / `gitleaks git --staged`."
+   ],
+   "khacBiet": "Bản nhị phân chạy trên cả Linux, macOS (`brew install gitleaks`), Windows. Có GitHub Action chính thức để chạy trong CI.",
+   "lienQuan": [
+    "trivy",
+    "semgrep",
+    "git-log",
+    "git-commit",
+    "pass"
+   ],
+   "muonLam": [
+    "tìm secret bị lộ trong git",
+    "quét token trong repo",
+    "chặn commit có mật khẩu",
+    "kiểm tra khoá api bị push lên github"
+   ],
+   "tuKhoa": [
+    "gitleaks",
+    "secret scanning",
+    "api key",
+    "token leak",
+    "pre-commit",
+    "credentials"
+   ]
+  },
+  {
+   "slug": "age",
+   "ten": "age",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mã hoá file hiện đại, gọn: khoá ngắn một dòng, không cấu hình, dùng được cả khoá SSH làm người nhận.",
+   "moTa": "age (đọc \"a-ghê\") mã hoá file bằng khoá công khai X25519 (bắt đầu bằng `age1…`) hoặc bằng mật khẩu, với thuật toán hiện đại có xác thực. So với GPG, nó không có chùm chìa khoá hay mức tin cậy — chỉ có file khoá và người nhận, nên khó dùng sai. Nhận được cả khoá công khai SSH (`ssh-ed25519`) làm người nhận.",
+   "lienTuong": "Như ổ khoá hiện đại một nút bấm: không cần sổ tay hướng dẫn dày như két sắt đời cũ (GPG) mà vẫn chắc chắn.",
+   "cuPhap": [
+    "age -r <người-nhận> [-a] -o <ra> <vào>",
+    "age -d -i <file-khoá> -o <ra> <vào>",
+    "age-keygen -o <file-khoá>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r, --recipient <khoá>",
+     "giai": "Người nhận: khoá `age1…` hoặc khoá công khai SSH. Lặp lại cho nhiều người."
+    },
+    {
+     "co": "-R, --recipients-file <file>",
+     "giai": "Đọc danh sách người nhận từ file (vd `~/.ssh/id_ed25519.pub`)."
+    },
+    {
+     "co": "-d, --decrypt",
+     "giai": "Giải mã."
+    },
+    {
+     "co": "-i, --identity <file>",
+     "giai": "File khoá riêng để giải mã (khoá age hoặc khoá riêng SSH)."
+    },
+    {
+     "co": "-p, --passphrase",
+     "giai": "Mã hoá bằng mật khẩu (được hỏi trên terminal)."
+    },
+    {
+     "co": "-a, --armor",
+     "giai": "Xuất dạng văn bản PEM thay vì nhị phân."
+    },
+    {
+     "co": "-o, --output <file>",
+     "giai": "File đầu ra."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo cặp khoá",
+     "lenh": "age-keygen -o key.txt",
+     "giai": "File `key.txt` chứa khoá riêng (giữ kín); dòng in ra là khoá công khai để chia sẻ.",
+     "ketQua": "Public key: age1<khoá-công-khai-dài-62-ký-tự>"
+    },
+    {
+     "tieuDe": "Mã hoá file cho một khoá công khai",
+     "lenh": "age -r age1<khoá-công-khai-dài-62-ký-tự> -o backup.tar.gz.age backup.tar.gz",
+     "giai": "Chỉ người giữ khoá riêng tương ứng mới mở được."
+    },
+    {
+     "tieuDe": "Giải mã",
+     "lenh": "age -d -i key.txt -o backup.tar.gz backup.tar.gz.age",
+     "giai": "Thiếu đúng khoá riêng thì không ai giải được."
+    },
+    {
+     "tieuDe": "Mã hoá dạng văn bản",
+     "lenh": "echo \"bi mat\" | age -r age1<khoá-công-khai-dài-62-ký-tự> -a | head -2",
+     "giai": "Dạng PEM dán được vào email/ghi chú; ở đây chỉ in 2 dòng đầu, bản đầy đủ kết thúc bằng `-----END AGE ENCRYPTED FILE-----`.",
+     "ketQua": "-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMenpZUzFza1Y1ejhOOFlR"
+    },
+    {
+     "tieuDe": "Mã hoá cho người có khoá SSH",
+     "lenh": "age -R ~/.ssh/id_ed25519.pub -o ghichu.txt.age ghichu.txt",
+     "giai": "Giải mã bằng khoá riêng SSH: `age -d -i ~/.ssh/id_ed25519 ghichu.txt.age`."
+    },
+    {
+     "tieuDe": "Mã hoá bằng mật khẩu",
+     "lenh": "age -p -o so-tay.md.age so-tay.md",
+     "giai": "Bỏ trống mật khẩu thì age tự sinh một mật khẩu mạnh và in ra."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "age: error: no identity matched any of the recipients",
+     "nguyenNhan": "File được mã hoá cho khoá khác, không khớp khoá riêng đưa vào `-i`.",
+     "sua": "Dùng đúng file khoá riêng; nhờ người gửi mã hoá lại cho khoá công khai của bạn (`age-keygen -y key.txt` để xem)."
+    },
+    {
+     "loi": "age: error: could not read passphrase: standard input is not a terminal …",
+     "nguyenNhan": "Dùng `-p` trong script/pipe, không có terminal để hỏi mật khẩu.",
+     "sua": "Dùng cặp khoá (`-r`/`-i`) cho việc tự động; `-p` chỉ cho người gõ tay."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mất file khoá riêng (`key.txt`) hoặc quên mật khẩu thì dữ liệu mất vĩnh viễn. Sao lưu khoá riêng ở nơi an toàn, `chmod 600`, không commit lên git."
+    }
+   ],
+   "meo": [
+    "Lấy lại khoá công khai từ file khoá riêng: `age-keygen -y key.txt`."
+   ],
+   "khacBiet": "Ubuntu 22.04+: `sudo apt install age`; macOS: `brew install age`; Windows có bản nhị phân chính thức. Cần chữ ký số hay web of trust thì dùng GPG.",
+   "lienQuan": [
+    "gpg-encrypt",
+    "openssl-enc",
+    "ssh-keygen",
+    "pass",
+    "sha256sum"
+   ],
+   "muonLam": [
+    "mã hoá file đơn giản",
+    "mã hoá file bằng khoá ssh",
+    "mã hoá backup",
+    "thay thế gpg cho đơn giản"
+   ],
+   "tuKhoa": [
+    "age",
+    "encryption",
+    "x25519",
+    "file encryption",
+    "age-keygen"
+   ]
+  },
+  {
+   "slug": "pass",
+   "ten": "pass",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trình quản lý mật khẩu dòng lệnh: mỗi mật khẩu là một file mã hoá GPG, đồng bộ bằng git.",
+   "moTa": "pass (\"the standard unix password manager\") lưu mỗi mật khẩu thành một file `.gpg` trong `~/.password-store`, mã hoá bằng khoá GPG của bạn. Bạn thêm, sinh, xem, chép vào clipboard bằng vài lệnh ngắn; thư mục đó là kho git nên sao lưu/đồng bộ giữa các máy rất dễ. Cần có khoá GPG trước khi dùng.",
+   "lienTuong": "Như một tủ hồ sơ nhiều ngăn có nhãn, ngăn nào cũng khoá bằng cùng một chìa chỉ bạn có.",
+   "cuPhap": [
+    "pass <lệnh> [tham số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "init <gpg-id>",
+     "giai": "Khởi tạo kho, chọn khoá GPG để mã hoá."
+    },
+    {
+     "co": "insert <tên>",
+     "giai": "Thêm mật khẩu (gõ tay); `-m` cho nhiều dòng."
+    },
+    {
+     "co": "generate <tên> [độ dài]",
+     "giai": "Sinh mật khẩu ngẫu nhiên; `-n` không dùng ký tự đặc biệt."
+    },
+    {
+     "co": "show <tên>",
+     "giai": "Giải mã và in mật khẩu."
+    },
+    {
+     "co": "show -c <tên>",
+     "giai": "Chép dòng đầu vào clipboard, tự xoá sau 45 giây."
+    },
+    {
+     "co": "edit <tên>",
+     "giai": "Sửa mục bằng trình soạn thảo."
+    },
+    {
+     "co": "rm <tên>",
+     "giai": "Xoá một mục."
+    },
+    {
+     "co": "git <lệnh git>",
+     "giai": "Chạy git trong kho mật khẩu, vd `pass git push`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khởi tạo kho với khoá GPG của mình",
+     "lenh": "pass init an@example.com",
+     "giai": "Dùng email hoặc vân tay khoá GPG đã tạo.",
+     "ketQua": "Password store initialized for an@example.com"
+    },
+    {
+     "tieuDe": "Sinh mật khẩu 20 ký tự",
+     "lenh": "pass generate email/gmail 20",
+     "giai": "Mật khẩu được lưu vào kho và in ra một lần.",
+     "ketQua": "The generated password for email/gmail is:\n*ZApSir'9X7xsU&%!)FO"
+    },
+    {
+     "tieuDe": "Xem cây mật khẩu",
+     "lenh": "pass ls",
+     "giai": "Thư mục giúp phân nhóm.",
+     "ketQua": "Password Store\n|-- email\n|   `-- gmail\n`-- web\n    `-- shop"
+    },
+    {
+     "tieuDe": "Chép mật khẩu vào clipboard",
+     "lenh": "pass show -c web/shop",
+     "giai": "Không hiện ra màn hình; 45 giây sau clipboard tự xoá."
+    },
+    {
+     "tieuDe": "Đồng bộ qua git",
+     "lenh": "pass git init && pass git remote add origin git@github.com:an/pass-store.git && pass git push -u origin main",
+     "giai": "File trong kho đã mã hoá, nhưng TÊN file (vd `email/gmail`) vẫn đọc được — dùng repo riêng tư."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: nope is not in the password store.",
+     "nguyenNhan": "Gõ sai tên mục.",
+     "sua": "Xem tên đúng bằng `pass ls` hoặc tìm bằng `pass find <từ khoá>`."
+    },
+    {
+     "loi": "Error: You must run:\n    pass init your-gpg-id\nbefore you may use the password store.",
+     "nguyenNhan": "Chưa khởi tạo kho.",
+     "sua": "Tạo khoá GPG (`gpg --full-generate-key`) rồi `pass init <email>`."
+    },
+    {
+     "loi": "gpg: decryption failed: No secret key",
+     "nguyenNhan": "Máy này không có khoá riêng GPG đã dùng để mã hoá kho.",
+     "sua": "Nhập khoá riêng từ bản sao lưu (`gpg --import`) trên máy mới."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`pass rm` xoá mục ngay (vẫn khôi phục được qua git nếu đã commit). Mất khoá riêng GPG là mất toàn bộ kho mật khẩu — sao lưu khoá. Một số phần mềm quản lý clipboard lưu lịch sử, khiến mật khẩu chép bằng `-c` vẫn còn lại."
+    }
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install pass`; macOS: `brew install pass`. Windows không có bản chính thức (có các ứng dụng tương thích kho pass). Muốn giao diện đồ hoạ/đồng bộ dễ: Bitwarden, KeePassXC.",
+   "lienQuan": [
+    "gpg-gen-key",
+    "gpg-encrypt",
+    "age",
+    "openssl-rand",
+    "git-push"
+   ],
+   "muonLam": [
+    "quản lý mật khẩu bằng terminal",
+    "sinh mật khẩu mạnh",
+    "lưu mật khẩu mã hoá",
+    "đồng bộ mật khẩu qua git"
+   ],
+   "tuKhoa": [
+    "pass",
+    "password manager",
+    "password-store",
+    "gpg",
+    "secrets"
+   ]
+  },
+  {
+   "slug": "htpasswd",
+   "ten": "htpasswd",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo và quản lý file mật khẩu cho HTTP Basic Auth (nginx, Apache, Traefik) bằng băm bcrypt.",
+   "moTa": "htpasswd (trong bộ apache2-utils) thêm, sửa, xoá người dùng trong file kiểu `.htpasswd`, mỗi dòng là `tên:mật-khẩu-đã-băm`. Luôn dùng `-B` để băm bằng bcrypt thay vì MD5 kiểu Apache cũ. Hay dùng để che nhanh trang quản trị, staging hay dashboard nội bộ sau nginx.",
+   "lienTuong": "Như sổ danh sách khách mời ở cửa: mỗi dòng một tên, kèm mật mã đã được \"băm nát\" để ai lấy được sổ cũng không đọc ra mật mã.",
+   "cuPhap": [
+    "htpasswd [-c] -B [-C <cost>] <file> <tên>",
+    "htpasswd -nB <tên>",
+    "htpasswd -D <file> <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-c",
+     "giai": "Tạo file MỚI — nếu file đã có thì GHI ĐÈ, mất hết người dùng cũ. Chỉ dùng lần đầu."
+    },
+    {
+     "co": "-B",
+     "giai": "Băm bằng bcrypt (nên dùng)."
+    },
+    {
+     "co": "-C <cost>",
+     "giai": "Độ tốn công của bcrypt (4–17, mặc định 5); cao hơn chậm hơn cho kẻ dò."
+    },
+    {
+     "co": "-n",
+     "giai": "Không ghi file, in dòng kết quả ra màn hình."
+    },
+    {
+     "co": "-b",
+     "giai": "Lấy mật khẩu từ dòng lệnh (lộ trong lịch sử shell — chỉ dùng khi bắt buộc)."
+    },
+    {
+     "co": "-i",
+     "giai": "Đọc mật khẩu từ stdin (an toàn hơn `-b` trong script)."
+    },
+    {
+     "co": "-D",
+     "giai": "Xoá một người dùng khỏi file."
+    },
+    {
+     "co": "-v",
+     "giai": "Kiểm tra mật khẩu của người dùng có đúng không."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo file và người dùng đầu tiên",
+     "lenh": "sudo htpasswd -c -B /etc/nginx/.htpasswd an",
+     "giai": "Hỏi mật khẩu hai lần. Chỉ dùng `-c` LẦN ĐẦU."
+    },
+    {
+     "tieuDe": "Thêm người dùng thứ hai",
+     "lenh": "sudo htpasswd -B /etc/nginx/.htpasswd binh",
+     "giai": "Không có `-c` nên giữ nguyên người dùng cũ.",
+     "ketQua": "New password: \nRe-type new password: \nAdding password for user binh"
+    },
+    {
+     "tieuDe": "In dòng băm ra màn hình (không ghi file)",
+     "lenh": "htpasswd -nB admin",
+     "giai": "Dán vào biến môi trường của Traefik/Docker Compose (nhớ gấp đôi dấu `$` thành `$$` trong compose).",
+     "ketQua": "New password: \nRe-type new password: \nadmin:$2y$05$Au5ySxWdUHrR0LmzFJEzzuSHTIG5re4B7WrqTptDW42TlrGcY41ba"
+    },
+    {
+     "tieuDe": "Kiểm tra mật khẩu một người dùng",
+     "lenh": "htpasswd -v /etc/nginx/.htpasswd an",
+     "giai": "Dùng khi người dùng báo không đăng nhập được.",
+     "ketQua": "Enter password: \nPassword for user an correct."
+    },
+    {
+     "tieuDe": "Xoá người dùng đã nghỉ",
+     "lenh": "sudo htpasswd -D /etc/nginx/.htpasswd binh",
+     "giai": "Có hiệu lực ngay ở lần yêu cầu kế tiếp, không cần reload nginx.",
+     "ketQua": "Deleting password for user binh"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "htpasswd: cannot modify file /etc/nginx/.htpasswd; use '-c' to create it",
+     "nguyenNhan": "File chưa tồn tại.",
+     "sua": "Lần đầu thêm `-c`. Từ lần sau bỏ `-c`."
+    },
+    {
+     "loi": "Mất hết người dùng cũ sau khi thêm người mới",
+     "nguyenNhan": "Đã dùng `-c` trên file có sẵn — file bị tạo lại từ đầu.",
+     "sua": "Khôi phục từ bản sao lưu; từ nay chỉ dùng `-c` khi tạo file lần đầu."
+    },
+    {
+     "loi": "password verification failed",
+     "nguyenNhan": "(`-v`) Mật khẩu nhập vào không khớp.",
+     "sua": "Đặt lại mật khẩu: `sudo htpasswd -B <file> <tên>`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`-c` GHI ĐÈ file đang có, xoá sạch mọi người dùng khác. `-b` để mật khẩu nằm trong lịch sử shell. Basic Auth chỉ an toàn khi chạy qua HTTPS."
+    }
+   ],
+   "meo": [
+    "File `.htpasswd` nên để ngoài thư mục web gốc và `chmod 640` với nhóm của nginx (`www-data`)."
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install apache2-utils`; macOS có sẵn `/usr/sbin/htpasswd`. Không có htpasswd: `openssl passwd -apr1` (MD5 kiểu Apache, kém hơn bcrypt).",
+   "lienQuan": [
+    "nginx-t",
+    "nginx-reload",
+    "openssl-rand",
+    "pass",
+    "caddy"
+   ],
+   "muonLam": [
+    "đặt mật khẩu cho trang web nginx",
+    "tạo file htpasswd",
+    "thêm user basic auth",
+    "tạo mật khẩu bcrypt cho traefik"
+   ],
+   "tuKhoa": [
+    "htpasswd",
+    "basic auth",
+    "bcrypt",
+    "nginx",
+    "apache2-utils"
+   ]
+  },
+  {
+   "slug": "lastb",
+   "ten": "lastb",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem danh sách các lần ĐĂNG NHẬP THẤT BẠI trên máy (đọc /var/log/btmp) — ai đang dò mật khẩu.",
+   "moTa": "lastb là anh em của `last`: thay vì đăng nhập thành công (wtmp), nó in các lần đăng nhập sai từ `/var/log/btmp`, kèm tên người dùng đã thử, nguồn (IP) và thời gian. Trên VPS mở SSH ra internet, danh sách này thường dài hàng nghìn dòng từ bot dò mật khẩu. Cần quyền root để đọc.",
+   "lienTuong": "Như sổ ghi những lần có người bấm sai mật mã cổng nhà: biết họ thử tên gì, lúc nào, từ đâu tới.",
+   "cuPhap": [
+    "sudo lastb [tuỳ chọn] [tên-người-dùng]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n <số>",
+     "giai": "Chỉ in N dòng mới nhất."
+    },
+    {
+     "co": "-i, --ip",
+     "giai": "In IP dạng số thay vì tên máy."
+    },
+    {
+     "co": "-a, --hostlast",
+     "giai": "Đưa cột nguồn ra cuối dòng (dễ đọc khi tên dài)."
+    },
+    {
+     "co": "-F, --fulltimes",
+     "giai": "In đầy đủ ngày giờ."
+    },
+    {
+     "co": "-s, --since <thời điểm>",
+     "giai": "Chỉ từ thời điểm này, vd `-s today`, `-s \"2026-11-29 00:00\"`."
+    },
+    {
+     "co": "-t, --until <thời điểm>",
+     "giai": "Chỉ tới thời điểm này."
+    },
+    {
+     "co": "-w, --fullnames",
+     "giai": "Không cắt ngắn tên người dùng và tên máy."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "10 lần đăng nhập sai gần nhất",
+     "lenh": "sudo lastb -n 10 -i",
+     "giai": "Tên `root`, `admin`, `test` thử liên tục từ cùng IP ⇒ bot dò mật khẩu.",
+     "ketQua": "root     ssh:notty    203.0.113.45     Sun Nov 29 19:20 - 19:20  (00:00)\nadmin    ssh:notty    203.0.113.45     Sun Nov 29 19:19 - 19:19  (00:00)\n\nbtmp begins Thu Nov 12 03:53:15 2026"
+    },
+    {
+     "tieuDe": "IP nào dò nhiều nhất",
+     "lenh": "sudo lastb -i | awk '{print $3}' | sort | uniq -c | sort -rn | head",
+     "giai": "Đếm theo cột IP để quyết định chặn (ufw/fail2ban)."
+    },
+    {
+     "tieuDe": "Những tên người dùng bị thử nhiều nhất",
+     "lenh": "sudo lastb | awk '{print $1}' | sort | uniq -c | sort -rn | head",
+     "giai": "Thấy tên tài khoản thật của bạn trong danh sách ⇒ càng cần tắt đăng nhập bằng mật khẩu."
+    },
+    {
+     "tieuDe": "Chỉ trong hôm nay",
+     "lenh": "sudo lastb -s today -i",
+     "giai": "Theo dõi số lần dò sau khi bật fail2ban."
+    },
+    {
+     "tieuDe": "Máy chưa có lần đăng nhập sai nào",
+     "lenh": "sudo lastb",
+     "giai": "Chỉ còn dòng cho biết file btmp bắt đầu ghi từ khi nào.",
+     "ketQua": "\nbtmp begins Thu Nov 12 03:53:15 2026"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "lastb: cannot open /var/log/btmp: Permission denied",
+     "nguyenNhan": "File btmp chỉ root đọc được.",
+     "sua": "Chạy `sudo lastb`."
+    },
+    {
+     "loi": "Danh sách quá dài, lệnh in mãi",
+     "nguyenNhan": "VPS mở SSH ra internet nhận hàng nghìn lượt dò mỗi ngày.",
+     "sua": "Dùng `-n` hoặc đếm bằng awk; giảm hẳn bằng cách chỉ cho phép đăng nhập bằng khoá SSH và bật fail2ban."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đăng nhập THÀNH CÔNG xem bằng `last -i`; một dòng thành công từ IP lạ đáng lo hơn nhiều nghìn dòng thất bại."
+   ],
+   "khacBiet": "Linux (util-linux). Không có trên macOS (xem `log show --predicate 'process == \"sshd\"'`). Windows: Event Viewer, sự kiện 4625 (`Get-WinEvent`).",
+   "lienQuan": [
+    "last",
+    "fail2ban-client",
+    "journalctl",
+    "ausearch",
+    "ufw"
+   ],
+   "muonLam": [
+    "xem ai đang dò mật khẩu ssh",
+    "xem đăng nhập thất bại",
+    "đếm ip tấn công ssh",
+    "kiểm tra brute force"
+   ],
+   "tuKhoa": [
+    "lastb",
+    "btmp",
+    "failed login",
+    "brute force",
+    "ssh"
+   ]
+  },
+  {
+   "slug": "ausearch",
+   "ten": "ausearch",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Tìm kiếm trong log của auditd (Linux Audit): ai sửa file nhạy cảm, ai chạy lệnh gì, đăng nhập lúc nào.",
+   "moTa": "auditd ghi lại các sự kiện mà bạn đặt quy tắc theo dõi (vd mọi lần ghi vào `/etc/passwd`) cùng sự kiện đăng nhập, sudo. ausearch lọc log đó theo khoá (key), loại sự kiện, thời gian, người dùng, file. Thêm `-i` để đổi mã số (uid, syscall) sang tên dễ đọc.",
+   "lienTuong": "Như camera an ninh có đánh dấu sự kiện: tua lại đúng đoạn \"ai đã mở tủ hồ sơ lúc 9 giờ\" thay vì xem cả ngày.",
+   "cuPhap": [
+    "sudo ausearch [tiêu chí...] [-i]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-k, --key <khoá>",
+     "giai": "Sự kiện có khoá đặt trong quy tắc auditctl (`-k ten_khoa`)."
+    },
+    {
+     "co": "-m, --message <loại>",
+     "giai": "Loại sự kiện: `USER_LOGIN`, `USER_AUTH`, `EXECVE`, `USER_CMD`…"
+    },
+    {
+     "co": "-ts, --start <thời điểm>",
+     "giai": "Từ thời điểm: `recent` (10 phút), `today`, `yesterday`, `this-week`, `boot` hoặc ngày giờ cụ thể."
+    },
+    {
+     "co": "-te, --end <thời điểm>",
+     "giai": "Tới thời điểm."
+    },
+    {
+     "co": "-i, --interpret",
+     "giai": "Đổi số thành tên (uid ⇒ tên người dùng, mã syscall ⇒ tên)."
+    },
+    {
+     "co": "-ua <uid|tên>",
+     "giai": "Theo người dùng (uid, euid hoặc auid)."
+    },
+    {
+     "co": "-f, --file <đường dẫn>",
+     "giai": "Sự kiện liên quan tới một file."
+    },
+    {
+     "co": "--success <yes|no>",
+     "giai": "Chỉ sự kiện thành công / thất bại."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đặt quy tắc theo dõi file nhạy cảm (một lần)",
+     "lenh": "sudo auditctl -w /etc/passwd -p wa -k passwd_changes",
+     "giai": "`-p wa` = ghi hoặc đổi thuộc tính. Muốn giữ sau khởi động lại thì thêm dòng vào `/etc/audit/rules.d/*.rules`."
+    },
+    {
+     "tieuDe": "Kiểm tra quy tắc đang chạy",
+     "lenh": "sudo auditctl -l",
+     "giai": "Liệt kê quy tắc audit hiện tại.",
+     "ketQua": "-w /etc/passwd -p wa -k passwd_changes"
+    },
+    {
+     "tieuDe": "Ai đã sửa /etc/passwd hôm nay",
+     "lenh": "sudo ausearch -k passwd_changes -ts today -i",
+     "giai": "Trường `auid` là tài khoản ĐĂNG NHẬP gốc — vẫn đúng người dù họ đã `sudo`."
+    },
+    {
+     "tieuDe": "Đăng nhập thất bại hôm nay",
+     "lenh": "sudo ausearch -m USER_LOGIN --success no -ts today -i",
+     "giai": "Không có kết quả thì in `<no matches>`.",
+     "ketQua": "<no matches>"
+    },
+    {
+     "tieuDe": "Báo cáo tổng hợp xác thực",
+     "lenh": "sudo aureport --auth --summary",
+     "giai": "`aureport` (cùng gói) tóm tắt thay vì in từng sự kiện."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error opening /var/log/audit/audit.log (No such file or directory)",
+     "nguyenNhan": "auditd chưa được cài hoặc chưa chạy.",
+     "sua": "`sudo apt install auditd` rồi `sudo systemctl enable --now auditd`."
+    },
+    {
+     "loi": "<no matches>",
+     "nguyenNhan": "Không có sự kiện khớp: chưa đặt quy tắc, sai khoá, hoặc khoảng thời gian không đúng.",
+     "sua": "Kiểm tra quy tắc bằng `sudo auditctl -l`; nới `-ts` (vd `this-week`)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Quy tắc theo dõi quá rộng (vd mọi syscall của mọi tiến trình) làm phình log và chậm máy. Theo dõi đúng file/thư mục nhạy cảm và đặt `-k` để dễ tìm."
+    }
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói `auditd`). macOS dùng Endpoint Security / `log show`; Windows dùng Event Log và chính sách Audit (`auditpol`).",
+   "lienQuan": [
+    "lastb",
+    "journalctl",
+    "rkhunter",
+    "lynis",
+    "fail2ban-client"
+   ],
+   "muonLam": [
+    "xem ai đã sửa file passwd",
+    "theo dõi thay đổi file nhạy cảm",
+    "tra log audit linux",
+    "xem đăng nhập thất bại trong audit log"
+   ],
+   "tuKhoa": [
+    "ausearch",
+    "auditd",
+    "audit log",
+    "auditctl",
+    "forensics",
+    "compliance"
+   ]
+  },
+  {
+   "slug": "clamscan",
+   "ten": "clamscan",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét virus/mã độc bằng ClamAV: kiểm file người dùng tải lên, thư mục chia sẻ, file đính kèm.",
+   "moTa": "clamscan là trình quét theo yêu cầu của ClamAV, so file với cơ sở chữ ký mã độc. Phải chạy `freshclam` để tải/cập nhật cơ sở chữ ký trước khi quét. Trên máy chủ Linux, nó thường dùng để quét file người dùng tải lên — vì file đó có thể gây hại cho máy Windows của người tải xuống sau này.",
+   "lienTuong": "Như nhân viên kiểm hàng cầm danh sách \"hàng cấm\" đối chiếu từng kiện trước khi cho vào kho.",
+   "cuPhap": [
+    "clamscan [tuỳ chọn] <file|thư mục>..."
+   ],
+   "tuyChon": [
+    {
+     "co": "-r, --recursive",
+     "giai": "Quét đệ quy cả thư mục con."
+    },
+    {
+     "co": "-i, --infected",
+     "giai": "Chỉ in file nhiễm."
+    },
+    {
+     "co": "-o, --suppress-ok-results",
+     "giai": "Bỏ dòng OK (vẫn in lỗi)."
+    },
+    {
+     "co": "-l, --log=<file>",
+     "giai": "Ghi báo cáo ra file."
+    },
+    {
+     "co": "--move=<thư mục>",
+     "giai": "Chuyển file nhiễm vào thư mục cách ly (an toàn hơn xoá)."
+    },
+    {
+     "co": "--exclude-dir=<regex>",
+     "giai": "Bỏ qua thư mục khớp mẫu (vd `^/proc`)."
+    },
+    {
+     "co": "--max-filesize=<cỡ>",
+     "giai": "Bỏ qua file lớn hơn mức này, vd `100M`."
+    },
+    {
+     "co": "-d, --database=<file|thư mục>",
+     "giai": "Dùng cơ sở chữ ký chỉ định thay cho mặc định."
+    },
+    {
+     "co": "--remove",
+     "giai": "XOÁ file nhiễm ngay — dễ xoá nhầm, nên dùng `--move`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cập nhật cơ sở chữ ký trước khi quét",
+     "lenh": "sudo freshclam",
+     "giai": "Nếu dịch vụ `clamav-freshclam` đang chạy, nó tự cập nhật định kỳ và lệnh này sẽ báo bị khoá — bình thường."
+    },
+    {
+     "tieuDe": "Quét thư mục upload, chỉ in file nhiễm",
+     "lenh": "clamscan -r -i /srv/app/uploads",
+     "giai": "Cuối lệnh luôn có bảng tóm tắt; `Infected files: 0` là sạch. Số liệu dưới là mẫu.",
+     "ketQua": "\n----------- SCAN SUMMARY -----------\nKnown viruses: 8712345\nEngine version: 1.5.4\nScanned directories: 3\nScanned files: 41\nInfected files: 0\nData scanned: 12.35 MiB\nData read: 6.10 MiB (ratio 2.02:1)\nTime: 21.384 sec (0 m 21 s)\nStart Date: 2026:11:30 09:00:01\nEnd Date:   2026:11:30 09:00:22"
+    },
+    {
+     "tieuDe": "Thử bằng file kiểm tra chuẩn (EICAR) với chữ ký tự tạo",
+     "lenh": "clamscan -d test.hdb eicar.com",
+     "giai": "File EICAR vô hại, dùng để thử máy quét có hoạt động. Ở đây dùng chữ ký tự tạo bằng `sigtool --md5 eicar.com > test.hdb` thay vì cơ sở chính thức, nên tên phát hiện có đuôi `.UNOFFICIAL`.",
+     "ketQua": "eicar.com: eicar.com.UNOFFICIAL FOUND"
+    },
+    {
+     "tieuDe": "Cách ly thay vì xoá",
+     "lenh": "clamscan -r -i --move=/var/quarantine /srv/app/uploads",
+     "giai": "Thư mục cách ly phải tạo trước; xem xét rồi mới xoá hẳn."
+    },
+    {
+     "tieuDe": "Quét và ghi log",
+     "lenh": "clamscan -r -i -l /var/log/clamscan-$(date +%F).log /home",
+     "giai": "Đặt trong cron hằng đêm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "LibClamAV Error: cli_loaddbdir(): No supported database files found in /var/lib/clamav",
+     "nguyenNhan": "Chưa có cơ sở chữ ký (chưa chạy freshclam lần nào).",
+     "sua": "Chạy `sudo freshclam` (hoặc bật dịch vụ `clamav-freshclam`) rồi quét lại."
+    },
+    {
+     "loi": "ERROR: Problem with internal logger (UpdateLogFile = /var/log/clamav/freshclam.log).",
+     "nguyenNhan": "Dịch vụ `clamav-freshclam` đang chạy và giữ file log khi bạn chạy `freshclam` bằng tay.",
+     "sua": "Không cần chạy tay; hoặc `sudo systemctl stop clamav-freshclam`, chạy `sudo freshclam`, rồi bật lại."
+    },
+    {
+     "loi": "Quét rất chậm và tốn RAM",
+     "nguyenNhan": "clamscan nạp toàn bộ cơ sở chữ ký (hơn 1 GB RAM) mỗi lần chạy.",
+     "sua": "Quét thường xuyên thì chạy daemon `clamd` và dùng `clamdscan`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`--remove` xoá ngay file bị coi là nhiễm, kể cả báo nhầm — không có thùng rác. Dùng `--move` vào thư mục cách ly. Đừng quét đệ quy từ `/` (gồm `/proc`, `/sys`) mà không `--exclude-dir`."
+    }
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install clamav` (thêm `clamav-daemon` để có clamd); macOS: `brew install clamav` (phải tự tạo file cấu hình freshclam). Windows: có bản ClamAV cho Windows, nhưng Microsoft Defender là lựa chọn mặc định.",
+   "lienQuan": [
+    "rkhunter",
+    "lynis",
+    "sha256sum",
+    "find",
+    "crontab"
+   ],
+   "muonLam": [
+    "quét virus trên linux",
+    "quét file người dùng tải lên",
+    "kiểm tra mã độc trong thư mục",
+    "cập nhật chữ ký virus"
+   ],
+   "tuKhoa": [
+    "clamscan",
+    "clamav",
+    "antivirus",
+    "malware",
+    "freshclam",
+    "eicar"
+   ]
+  },
+  {
+   "slug": "semgrep",
+   "ten": "semgrep",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét mã nguồn tìm lỗi bảo mật (SQL injection, XSS, eval…) bằng quy tắc theo mẫu cú pháp (SAST).",
+   "moTa": "Semgrep đọc mã nguồn (JS/TS, Python, Java, Go…) và tìm các đoạn khớp quy tắc — viết gần giống chính mã cần tìm. Bạn dùng bộ quy tắc có sẵn từ Semgrep Registry (vd `p/owasp-top-ten`) hoặc tự viết file YAML. Chạy được trên máy và trong CI để chặn mã nguy hiểm trước khi merge.",
+   "lienTuong": "Như thầy giáo chấm bài có sẵn danh sách \"lỗi hay mắc\", lướt qua là khoanh đúng chỗ sai.",
+   "cuPhap": [
+    "semgrep scan --config <quy-tắc> [cờ] [đường dẫn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--config <nguồn>",
+     "giai": "Bộ quy tắc: file/thư mục YAML của bạn, bộ trên registry (`p/owasp-top-ten`, `p/javascript`…) hoặc `auto`."
+    },
+    {
+     "co": "--error",
+     "giai": "Trả mã thoát 1 khi có phát hiện — dùng để làm hỏng CI."
+    },
+    {
+     "co": "--json",
+     "giai": "Xuất JSON."
+    },
+    {
+     "co": "--sarif",
+     "giai": "Xuất SARIF (tải lên GitHub Code Scanning)."
+    },
+    {
+     "co": "-o, --output <file>",
+     "giai": "Ghi kết quả ra file."
+    },
+    {
+     "co": "--exclude <mẫu>",
+     "giai": "Bỏ qua đường dẫn khớp mẫu, vd `--exclude \"tests/\"`."
+    },
+    {
+     "co": "--severity <mức>",
+     "giai": "Chỉ báo mức chỉ định: `INFO`, `WARNING`, `ERROR`."
+    },
+    {
+     "co": "--metrics <on|off>",
+     "giai": "Bật/tắt gửi số liệu sử dụng ẩn danh (`--config auto` yêu cầu bật)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Quét theo bộ OWASP Top 10",
+     "lenh": "semgrep scan --config p/owasp-top-ten .",
+     "giai": "Lần đầu tải bộ quy tắc từ registry (cần mạng). Mã nguồn được phân tích tại máy."
+    },
+    {
+     "tieuDe": "Viết quy tắc riêng: cấm eval",
+     "lenh": "printf \"rules:\\n- id: no-eval\\n  pattern: eval(...)\\n  message: Khong dung eval\\n  languages: [javascript]\\n  severity: ERROR\\n\" > rules.yml",
+     "giai": "`eval(...)` khớp mọi lời gọi eval với bất kỳ tham số nào."
+    },
+    {
+     "tieuDe": "Quét bằng quy tắc riêng, đếm phát hiện",
+     "lenh": "semgrep scan --config rules.yml --json --metrics off src/ | jq '.results | length'",
+     "giai": "Mỗi phần tử trong `results` là một phát hiện.",
+     "ketQua": "1"
+    },
+    {
+     "tieuDe": "In vị trí từng phát hiện",
+     "lenh": "semgrep scan --config rules.yml --json --metrics off src/ | jq -r '.results[] | \"\\(.path):\\(.start.line)\"'",
+     "giai": "Dạng `file:dòng`, mở thẳng trong editor.",
+     "ketQua": "src/app.js:4"
+    },
+    {
+     "tieuDe": "Chặn CI khi có lỗi mức ERROR",
+     "lenh": "semgrep scan --config p/owasp-top-ten --severity ERROR --error .",
+     "giai": "Mã thoát khác 0 làm job CI thất bại."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Báo nhầm (false positive) ở mã đã kiểm tra an toàn",
+     "nguyenNhan": "Quy tắc theo mẫu không hiểu hết ngữ cảnh.",
+     "sua": "Thêm comment `// nosemgrep: <id-quy-tắc>` ngay dòng đó, kèm lý do."
+    },
+    {
+     "loi": "Quét chậm hoặc quét cả node_modules/dist",
+     "nguyenNhan": "Không có file loại trừ.",
+     "sua": "Tạo `.semgrepignore` (cú pháp như .gitignore) liệt kê `node_modules/`, `dist/`, hoặc dùng `--exclude`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`--config auto` chọn quy tắc theo ngôn ngữ dự án nhưng bắt buộc bật metrics; muốn không gửi gì thì chọn bộ cụ thể và `--metrics off`."
+   ],
+   "khacBiet": "Cài: `pipx install semgrep` hoặc `brew install semgrep`; chạy qua Docker `semgrep/semgrep`. Windows: chạy trong WSL hoặc Docker. Cùng nhóm: CodeQL (GitHub), ESLint plugin security cho JS.",
+   "lienQuan": [
+    "gitleaks",
+    "trivy",
+    "osv-scanner",
+    "eslint",
+    "jq"
+   ],
+   "muonLam": [
+    "quét lỗi bảo mật trong code",
+    "tìm sql injection trong mã nguồn",
+    "chạy sast trong ci",
+    "viết quy tắc quét code riêng"
+   ],
+   "tuKhoa": [
+    "semgrep",
+    "sast",
+    "static analysis",
+    "code scanning",
+    "owasp"
+   ]
+  },
+  {
+   "slug": "ss-tulpn",
+   "ten": "ss -tulpn",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Câu lệnh kiểm tra bảo mật số một: liệt kê MỌI cổng đang mở chờ kết nối và chương trình nào mở nó.",
+   "moTa": "`ss -tulpn` gộp năm cờ: `-t` TCP, `-u` UDP, `-l` chỉ cổng đang nghe, `-p` tiến trình, `-n` để số. Mỗi dòng là một cánh cửa đang mở trên máy; cột Local Address cho biết cửa mở cho ai: `127.0.0.1`/`[::1]` chỉ trong máy, `0.0.0.0`/`*`/`[::]` là MỌI nơi. Kiểm tra định kỳ để chắc không có dịch vụ nào lộ ra ngoài ngoài ý muốn.",
+   "lienTuong": "Như đi một vòng đếm mọi cửa đang mở của ngôi nhà, và ghi xem ai là người đã mở từng cửa.",
+   "cuPhap": [
+    "sudo ss -tulpn [bộ-lọc]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --tcp",
+     "giai": "Socket TCP."
+    },
+    {
+     "co": "-u, --udp",
+     "giai": "Socket UDP."
+    },
+    {
+     "co": "-l, --listening",
+     "giai": "Chỉ socket đang nghe."
+    },
+    {
+     "co": "-p, --processes",
+     "giai": "Tên tiến trình và PID (cần sudo để thấy hết)."
+    },
+    {
+     "co": "-n, --numeric",
+     "giai": "Cổng dạng số."
+    },
+    {
+     "co": "-H, --no-header",
+     "giai": "Bỏ dòng tiêu đề — dễ xử lý bằng awk."
+    },
+    {
+     "co": "-4 / -6",
+     "giai": "Chỉ IPv4 / IPv6."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê cổng đang nghe",
+     "lenh": "sudo ss -tulpn",
+     "giai": "`127.0.0.1:8000` an toàn (chỉ trong máy); `*:5201` mở cho mọi nơi — cần tường lửa che nếu không muốn lộ.",
+     "ketQua": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\ntcp   LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*    users:((\"python3\",pid=20933,fd=3))\ntcp   LISTEN 0      4096               *:5201            *:*    users:((\"iperf3\",pid=20935,fd=3))"
+    },
+    {
+     "tieuDe": "Chỉ cổng mở ra ngoài (không phải loopback)",
+     "lenh": "sudo ss -tulpnH | grep -vE \"127\\.0\\.0\\.|\\[::1\\]\"",
+     "giai": "Danh sách này nên ngắn: thường chỉ 22, 80, 443 trên máy chủ web.",
+     "ketQua": "tcp   LISTEN 0      4096               *:5201            *:*    users:((\"iperf3\",pid=20935,fd=3))"
+    },
+    {
+     "tieuDe": "Database có lộ ra ngoài không",
+     "lenh": "sudo ss -tlpn '( sport = :5432 or sport = :3306 or sport = :6379 )'",
+     "giai": "Thấy `0.0.0.0:5432` ⇒ sửa `listen_addresses` của PostgreSQL hoặc chặn bằng ufw."
+    },
+    {
+     "tieuDe": "Lưu danh sách chuẩn để so sánh",
+     "lenh": "sudo ss -tulpnH | awk '{print $1, $5}' | sort > cong-chuan.txt",
+     "giai": "Lần sau chạy lại và `diff` với file này để phát hiện cổng mới mở bất thường."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cột Process trống",
+     "nguyenNhan": "Không có sudo.",
+     "sua": "Chạy `sudo ss -tulpn`."
+    },
+    {
+     "loi": "Thấy cổng lạ mở mà không biết của ai",
+     "nguyenNhan": "Dịch vụ cài kèm (cups, avahi, rpcbind…) hoặc chương trình lạ.",
+     "sua": "Xem PID trong cột Process, tra `ps -fp <PID>` và `systemctl status <PID>`; không cần thì tắt dịch vụ (`systemctl disable --now`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Cổng do Docker publish hiện tiến trình `docker-proxy` — và có thể vượt qua ufw; kiểm tra bằng nmap từ máy ngoài."
+   ],
+   "khacBiet": "Chỉ Linux. macOS: `sudo lsof -iTCP -sTCP:LISTEN -n -P` (TCP) và `sudo lsof -iUDP -n -P`. Windows: `netstat -ano | findstr LISTENING` hoặc `Get-NetTCPConnection -State Listen`.",
+   "lienQuan": [
+    "ss",
+    "netstat-linux",
+    "lsof",
+    "nmap-sv",
+    "ufw",
+    "get-nettcpconnection"
+   ],
+   "muonLam": [
+    "xem cổng nào đang mở",
+    "kiểm tra dịch vụ lộ ra internet",
+    "tìm chương trình đang nghe cổng",
+    "kiểm tra database có mở ra ngoài không"
+   ],
+   "tuKhoa": [
+    "ss -tulpn",
+    "listening ports",
+    "open ports",
+    "socket",
+    "audit"
+   ]
+  },
+  {
+   "slug": "testssl",
+   "ten": "testssl.sh",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Kiểm toàn diện cấu hình TLS của máy chủ CỦA MÌNH: giao thức, bộ mã hoá, chứng chỉ, lỗ hổng đã biết.",
+   "moTa": "testssl.sh là script bash kiểm cấu hình HTTPS (và SMTP/IMAP qua STARTTLS): máy chủ còn bật SSLv3/TLS 1.0 không, dùng bộ mã hoá yếu không, chuỗi chứng chỉ, HSTS, và các lỗ hổng nổi tiếng (Heartbleed, POODLE, ROBOT…). Nó chạy hoàn toàn ở máy bạn, không gửi kết quả đi đâu. Chỉ kiểm máy chủ của mình hoặc được phép.",
+   "lienTuong": "Như mang xe đi đăng kiểm: kiểm từng hạng mục phanh, đèn, khí thải rồi in phiếu đạt/không đạt.",
+   "cuPhap": [
+    "testssl.sh [tuỳ chọn] <máy>[:cổng]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p, --protocols",
+     "giai": "Chỉ kiểm giao thức hỗ trợ (SSLv2 … TLS 1.3)."
+    },
+    {
+     "co": "-s, --std",
+     "giai": "Kiểm các nhóm bộ mã hoá tiêu chuẩn (NULL, yếu, mạnh…)."
+    },
+    {
+     "co": "-S, --server-defaults",
+     "giai": "Chứng chỉ, chuỗi, OCSP, session ticket…"
+    },
+    {
+     "co": "-P, --server-preference",
+     "giai": "Máy chủ có tự chọn bộ mã hoá ưu tiên không."
+    },
+    {
+     "co": "-h, --header",
+     "giai": "Header HTTP liên quan bảo mật: HSTS, cookie…"
+    },
+    {
+     "co": "-U, --vulnerable",
+     "giai": "Kiểm các lỗ hổng TLS đã biết."
+    },
+    {
+     "co": "-t, --starttls <giao thức>",
+     "giai": "Kiểm qua STARTTLS: `smtp`, `imap`, `pop3`, `postgres`…"
+    },
+    {
+     "co": "--jsonfile <file>",
+     "giai": "Ghi kết quả JSON (còn có `--htmlfile`, `--csvfile`)."
+    },
+    {
+     "co": "--quiet",
+     "giai": "Bỏ đoạn giới thiệu/banner đầu."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm toàn bộ máy chủ của mình",
+     "lenh": "testssl.sh shop.example.com",
+     "giai": "Chạy vài phút; dòng màu đỏ là cần sửa, xanh là tốt."
+    },
+    {
+     "tieuDe": "Chỉ xem giao thức",
+     "lenh": "testssl.sh -p shop.example.com",
+     "giai": "Kỳ vọng: SSLv2/SSLv3/TLS 1.0/TLS 1.1 \"not offered\", TLS 1.2 và 1.3 \"offered\". Kết quả mẫu của một máy chủ cấu hình tốt:",
+     "ketQua": " Testing protocols via sockets except NPN+ALPN \n\n SSLv2      not offered (OK)\n SSLv3      not offered (OK)\n TLS 1      not offered\n TLS 1.1    not offered\n TLS 1.2    offered (OK)\n TLS 1.3    offered (OK): final"
+    },
+    {
+     "tieuDe": "Ubuntu cài lệnh với tên khác",
+     "lenh": "command -v testssl",
+     "giai": "Gói `testssl.sh` của Ubuntu đặt lệnh là `testssl`; các ví dụ khác thay `testssl.sh` bằng `testssl`.",
+     "ketQua": "/usr/bin/testssl"
+    },
+    {
+     "tieuDe": "Kiểm máy chủ dev trong máy",
+     "lenh": "testssl.sh -p localhost:8443",
+     "giai": "Thử trên dịch vụ HTTPS dev của chính bạn trước khi lên máy thật."
+    },
+    {
+     "tieuDe": "Kiểm lỗ hổng đã biết, xuất JSON",
+     "lenh": "testssl.sh -U --jsonfile ket-qua-tls.json shop.example.com",
+     "giai": "Lưu làm bằng chứng sau mỗi lần đổi cấu hình nginx."
+    },
+    {
+     "tieuDe": "Kiểm máy chủ mail qua STARTTLS",
+     "lenh": "testssl.sh -t smtp mail.example.com:587",
+     "giai": "Máy chủ mail cũng cần TLS cấu hình tốt."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "testssl.sh: command not found",
+     "nguyenNhan": "Gói Ubuntu cài lệnh với tên `testssl` (không có đuôi .sh).",
+     "sua": "Trên Ubuntu gõ `testssl ...`; hoặc tải script từ kho chính thức và chạy `./testssl.sh`."
+    },
+    {
+     "loi": "Báo không nối được tới máy chủ (connection refused / timeout)",
+     "nguyenNhan": "Sai cổng, dịch vụ chưa chạy, hoặc tường lửa chặn.",
+     "sua": "Thử `openssl s_client -connect <máy>:<cổng>` trước để chắc kết nối được."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "testssl.sh mở rất nhiều kết nối thử. Chỉ chạy với máy chủ của bạn hoặc khi được phép; với hệ thống của người khác có thể bị coi là tấn công dò quét."
+    }
+   ],
+   "meo": [
+    "Sau khi sửa, kiểm lại cấu hình nginx với Mozilla SSL Configuration Generator (mức Intermediate) làm chuẩn."
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install testssl.sh` (lệnh là `testssl`); macOS: `brew install testssl` (lệnh `testssl`); hoặc clone kho chính thức. Kiểm nhanh một điểm: `openssl s_client`.",
+   "lienQuan": [
+    "openssl-s-client",
+    "nmap-sv",
+    "certbot",
+    "curl",
+    "openssl-x509"
+   ],
+   "muonLam": [
+    "kiểm tra cấu hình ssl của máy chủ",
+    "xem máy chủ còn bật tls 1.0 không",
+    "kiểm tra lỗ hổng tls",
+    "audit https"
+   ],
+   "tuKhoa": [
+    "testssl.sh",
+    "tls audit",
+    "ssl scan",
+    "cipher",
+    "heartbleed",
+    "hsts"
+   ]
+  },
+  {
+   "slug": "step",
+   "ten": "step",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Bộ công cụ PKI của Smallstep: đọc chứng chỉ dễ hiểu, tạo CA/chứng chỉ dev, giải mã JWT, làm việc với step-ca.",
+   "moTa": "`step` gói các thao tác PKI thường gặp thành lệnh dễ đọc hơn openssl: `step certificate inspect` in chứng chỉ gọn gàng (cả từ URL), `step certificate create` tạo CA và chứng chỉ, `step crypto jwt inspect` xem nội dung JWT. Nó còn là client của step-ca để cấp chứng chỉ nội bộ tự động. Các thao tác có rủi ro bị khoá sau cờ `--insecure`/`--subtle` để tránh dùng nhầm.",
+   "lienTuong": "Như bản dịch dễ hiểu của cuốn luật PKI: cùng nội dung với openssl nhưng viết bằng lời thường.",
+   "cuPhap": [
+    "step <nhóm> <lệnh> [tham số] [cờ]"
+   ],
+   "tuyChon": [
+    {
+     "co": "certificate inspect <file|URL>",
+     "giai": "Đọc chứng chỉ từ file hoặc lấy thẳng từ `https://…`."
+    },
+    {
+     "co": "--short",
+     "giai": "(với inspect) In bản tóm tắt vài dòng."
+    },
+    {
+     "co": "--format <text|json|pem>",
+     "giai": "Định dạng đầu ra."
+    },
+    {
+     "co": "certificate create <tên> <crt> <key>",
+     "giai": "Tạo chứng chỉ; kèm `--profile root-ca`, `intermediate-ca`, `leaf` hoặc `self-signed`."
+    },
+    {
+     "co": "--no-password --insecure",
+     "giai": "Không mã hoá khoá riêng (chỉ cho dev); step bắt ghi cả hai cờ để bạn ý thức rủi ro."
+    },
+    {
+     "co": "certificate fingerprint <file>",
+     "giai": "In dấu vân tay SHA-256 của chứng chỉ."
+    },
+    {
+     "co": "crypto jwt inspect --insecure",
+     "giai": "Giải mã header/payload của JWT mà KHÔNG kiểm chữ ký (chỉ để xem)."
+    },
+    {
+     "co": "certificate verify <crt> --roots <ca>",
+     "giai": "Xác minh chứng chỉ theo CA gốc chỉ định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh chứng chỉ của trang",
+     "lenh": "step certificate inspect https://example.com --short",
+     "giai": "Lấy chứng chỉ qua mạng và in tóm tắt: chủ thể, bên cấp, thời hạn."
+    },
+    {
+     "tieuDe": "Tạo CA gốc cho môi trường dev",
+     "lenh": "step certificate create \"Dev Root CA\" root_ca.crt root_ca.key --profile root-ca --no-password --insecure",
+     "giai": "CA riêng để ký chứng chỉ cho các dịch vụ nội bộ trong máy dev."
+    },
+    {
+     "tieuDe": "Ký chứng chỉ cho localhost bằng CA đó",
+     "lenh": "step certificate create localhost localhost.crt localhost.key --profile leaf --ca root_ca.crt --ca-key root_ca.key --san localhost --san 127.0.0.1 --no-password --insecure",
+     "giai": "Thêm `root_ca.crt` vào kho tin cậy của máy dev để trình duyệt không cảnh báo."
+    },
+    {
+     "tieuDe": "Xem nội dung một JWT",
+     "lenh": "echo \"$TOKEN\" | step crypto jwt inspect --insecure",
+     "giai": "Đọc payload để gỡ lỗi; `--insecure` nhắc rằng chữ ký KHÔNG được kiểm.",
+     "ketQua": "{\n  \"header\": {\n    \"alg\": \"HS256\",\n    \"typ\": \"JWT\"\n  },\n  \"payload\": {\n    \"sub\": \"42\",\n    \"exp\": 1795000000\n  },\n  \"signature\": \"maJll9X2AhOvzaHbZb9RaYA6fANHjYjOK4Sh2Pcw9BA\"\n}"
+    },
+    {
+     "tieuDe": "Dấu vân tay chứng chỉ",
+     "lenh": "step certificate fingerprint dev.crt",
+     "giai": "Chuỗi hex SHA-256 viết liền, cùng giá trị với `openssl x509 -noout -fingerprint -sha256` (bản openssl có dấu `:` và chữ hoa).",
+     "ketQua": "a45e92e8f4a2b84145b65334883952dc6211dfba92ce465191c7d361a6ecaf76"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "flag '--no-password' requires the '--insecure' flag",
+     "nguyenNhan": "step bắt xác nhận rõ khi tạo khoá không mật khẩu.",
+     "sua": "Thêm `--insecure` (chỉ cho dev), hoặc bỏ `--no-password` để đặt mật khẩu."
+    },
+    {
+     "loi": "Trình duyệt vẫn báo chứng chỉ không tin cậy",
+     "nguyenNhan": "CA gốc tự tạo chưa có trong kho tin cậy của máy.",
+     "sua": "`step certificate install root_ca.crt` (cần quyền quản trị) — chỉ trên máy dev của bạn."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Khoá riêng của CA (`root_ca.key`) ký được chứng chỉ cho BẤT KỲ tên miền nào mà máy bạn tin. Không dùng CA dev cho môi trường thật, không chia sẻ khoá, gỡ CA khỏi kho tin cậy khi thôi dùng."
+    }
+   ],
+   "meo": [
+    "JWT chỉ được mã hoá base64, không phải mã hoá bí mật: đừng nhét mật khẩu hay dữ liệu nhạy cảm vào payload."
+   ],
+   "khacBiet": "Cài: `brew install step` (macOS), gói .deb/.rpm từ Smallstep cho Linux, `winget install Smallstep.step` cho Windows. Không có trong kho apt mặc định của Ubuntu. Tương đương openssl: `openssl x509`, `openssl req`.",
+   "lienQuan": [
+    "openssl-x509",
+    "openssl-req",
+    "openssl-s-client",
+    "certbot",
+    "cosign"
+   ],
+   "muonLam": [
+    "đọc chứng chỉ dễ hiểu",
+    "tạo ca nội bộ cho dev",
+    "giải mã jwt xem payload",
+    "tạo chứng chỉ localhost tin cậy"
+   ],
+   "tuKhoa": [
+    "step",
+    "smallstep",
+    "pki",
+    "certificate",
+    "jwt",
+    "step-ca"
+   ]
+  },
+  {
+   "slug": "osv-scanner",
+   "ten": "osv-scanner",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét file khoá phụ thuộc (package-lock, go.sum, requirements…) đối chiếu cơ sở lỗ hổng mở OSV.dev.",
+   "moTa": "osv-scanner của Google đọc các file khoá phụ thuộc trong dự án, gửi danh sách gói + phiên bản tới cơ sở dữ liệu OSV.dev và báo gói nào dính lỗ hổng đã công bố. Nó hỗ trợ npm, pnpm, yarn, PyPI, Go, Maven, Cargo, Composer… và cả image container. Chỉ tên gói và phiên bản được gửi đi, không gửi mã nguồn.",
+   "lienTuong": "Như đối chiếu danh sách nguyên liệu trong bếp với danh sách thu hồi sản phẩm của cơ quan an toàn thực phẩm.",
+   "cuPhap": [
+    "osv-scanner scan source [cờ] <thư-mục>",
+    "osv-scanner scan source --lockfile <file>",
+    "osv-scanner scan image <image>"
+   ],
+   "tuyChon": [
+    {
+     "co": "scan source",
+     "giai": "(Bản 2.x) Quét thư mục mã nguồn."
+    },
+    {
+     "co": "-r, --recursive",
+     "giai": "Quét đệ quy mọi thư mục con."
+    },
+    {
+     "co": "-L, --lockfile <file>",
+     "giai": "Chỉ quét một file khoá cụ thể."
+    },
+    {
+     "co": "scan image <image>",
+     "giai": "(Bản 2.x) Quét image container."
+    },
+    {
+     "co": "--format <dạng>",
+     "giai": "`table` (mặc định), `json`, `markdown`, `sarif`…"
+    },
+    {
+     "co": "--output <file>",
+     "giai": "Ghi kết quả ra file."
+    },
+    {
+     "co": "--config <file>",
+     "giai": "File `osv-scanner.toml` để bỏ qua lỗ hổng đã đánh giá (kèm lý do)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Quét cả dự án",
+     "lenh": "osv-scanner scan source -r .",
+     "giai": "Tự tìm `package-lock.json`, `go.mod`, `requirements.txt`… trong mọi thư mục con."
+    },
+    {
+     "tieuDe": "Chỉ quét một file khoá",
+     "lenh": "osv-scanner scan source --lockfile package-lock.json",
+     "giai": "Nhanh khi chỉ quan tâm phần frontend/backend Node."
+    },
+    {
+     "tieuDe": "Dùng mã thoát trong CI",
+     "lenh": "osv-scanner scan source -r . ; echo \"exit=$?\"",
+     "giai": "Mã thoát 1 khi tìm thấy lỗ hổng, 0 khi sạch — dùng để chặn merge.",
+     "ketQua": "exit=1"
+    },
+    {
+     "tieuDe": "Đếm số nguồn có lỗ hổng bằng JSON",
+     "lenh": "osv-scanner scan source -r --format json . | jq '.results | length'",
+     "giai": "Mỗi phần tử `results` ứng với một file khoá có lỗ hổng.",
+     "ketQua": "2"
+    },
+    {
+     "tieuDe": "Quét image container",
+     "lenh": "osv-scanner scan image my-app:1.0",
+     "giai": "Kiểm cả gói hệ điều hành lẫn thư viện trong image."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No package sources found",
+     "nguyenNhan": "Thư mục không có file khoá phụ thuộc mà công cụ nhận ra (vd chỉ có package.json mà chưa có package-lock.json).",
+     "sua": "Chạy `npm install` để sinh file khoá, hoặc trỏ đúng thư mục bằng `-r`."
+    },
+    {
+     "loi": "Lệnh trong hướng dẫn cũ `osv-scanner -r .` chạy khác bản mới",
+     "nguyenNhan": "Bản 2.x chuyển sang dạng lệnh con `scan source` / `scan image`.",
+     "sua": "Kiểm bản bằng `osv-scanner --version` và dùng cú pháp `scan source` cho bản 2.x."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Chỉ bỏ qua lỗ hổng trong `osv-scanner.toml` khi đã đánh giá thật sự không ảnh hưởng — luôn ghi lý do và ngày xem lại."
+   ],
+   "khacBiet": "Cài: `brew install osv-scanner`, `go install`, hoặc bản nhị phân cho Linux/Windows. Với Node riêng có `npm audit`; quét image còn có `trivy`.",
+   "lienQuan": [
+    "trivy",
+    "npm-audit",
+    "semgrep",
+    "gitleaks",
+    "jq"
+   ],
+   "muonLam": [
+    "quét lỗ hổng thư viện trong dự án",
+    "kiểm tra package-lock có cve không",
+    "quét dependency trong ci",
+    "kiểm tra lỗ hổng go python node"
+   ],
+   "tuKhoa": [
+    "osv-scanner",
+    "osv",
+    "dependency scan",
+    "sca",
+    "cve",
+    "lockfile"
+   ]
+  },
+  {
+   "slug": "cosign",
+   "ten": "cosign",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Ký và xác minh image container, file build bằng Sigstore — chứng minh image do đúng bạn/CI của bạn tạo ra.",
+   "moTa": "cosign (dự án Sigstore) gắn chữ ký số vào image trong registry và kiểm chữ ký trước khi chạy. Có hai cách: dùng cặp khoá riêng (`generate-key-pair`), hoặc \"keyless\" — ký bằng danh tính OIDC (tài khoản GitHub Actions, Google…) và ghi vào nhật ký minh bạch Rekor. Ký theo DIGEST (`@sha256:…`) chứ không theo tag, vì tag có thể bị trỏ sang image khác.",
+   "lienTuong": "Như dán tem chống hàng giả có mã kiểm tra lên từng hộp hàng: người nhận quét tem là biết hàng thật từ đúng nhà máy.",
+   "cuPhap": [
+    "cosign generate-key-pair",
+    "cosign sign --key cosign.key <image>@<digest>",
+    "cosign verify --key cosign.pub <image>"
+   ],
+   "tuyChon": [
+    {
+     "co": "generate-key-pair",
+     "giai": "Tạo `cosign.key` (khoá riêng, có mật khẩu) và `cosign.pub`."
+    },
+    {
+     "co": "sign",
+     "giai": "Ký image trong registry (đẩy chữ ký lên cùng registry)."
+    },
+    {
+     "co": "verify",
+     "giai": "Kiểm chữ ký của image; mã thoát khác 0 nếu không hợp lệ."
+    },
+    {
+     "co": "--key <file|KMS>",
+     "giai": "Khoá dùng để ký (riêng) hoặc kiểm (công khai)."
+    },
+    {
+     "co": "--certificate-identity <danh tính>",
+     "giai": "(Keyless) Danh tính phải khớp, vd đường dẫn workflow GitHub Actions."
+    },
+    {
+     "co": "--certificate-oidc-issuer <URL>",
+     "giai": "(Keyless) Bên cấp danh tính, vd `https://token.actions.githubusercontent.com`."
+    },
+    {
+     "co": "sign-blob / verify-blob",
+     "giai": "Ký / kiểm một file bất kỳ (bản build, SBOM)."
+    },
+    {
+     "co": "tree <image>",
+     "giai": "Xem các chữ ký, chứng thực, SBOM gắn với image."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo cặp khoá",
+     "lenh": "cosign generate-key-pair",
+     "giai": "Đặt mật khẩu cho khoá riêng; chỉ `cosign.pub` được chia sẻ.",
+     "ketQua": "Enter password for private key: \nEnter password for private key again: \nPrivate key written to cosign.key\nPublic key written to cosign.pub"
+    },
+    {
+     "tieuDe": "Ký image theo digest",
+     "lenh": "cosign sign --key cosign.key ghcr.io/an/app@sha256:4b1c7e0d2f3a9c8e6b5d4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d",
+     "giai": "Lấy digest từ kết quả `docker push` hoặc `docker buildx imagetools inspect`."
+    },
+    {
+     "tieuDe": "Kiểm chữ ký trước khi deploy",
+     "lenh": "cosign verify --key cosign.pub ghcr.io/an/app:1.0",
+     "giai": "Kết quả liệt kê các phép kiểm đã qua, kèm JSON của chữ ký.",
+     "ketQua": "Verification for ghcr.io/an/app:1.0 --\nThe following checks were performed on each of these signatures:\n  - The cosign claims were validated\n  - Existence of the claims in the transparency log was verified offline\n  - The signatures were verified against the specified public key"
+    },
+    {
+     "tieuDe": "Kiểm image ký keyless từ GitHub Actions",
+     "lenh": "cosign verify ghcr.io/an/app:1.0 --certificate-identity-regexp \"^https://github.com/an/app/\" --certificate-oidc-issuer https://token.actions.githubusercontent.com",
+     "giai": "Chỉ chấp nhận chữ ký do workflow trong repo `an/app` tạo."
+    },
+    {
+     "tieuDe": "Ký một file build",
+     "lenh": "cosign sign-blob --key cosign.key --bundle app.tar.gz.bundle app.tar.gz",
+     "giai": "Người dùng kiểm bằng `cosign verify-blob --key cosign.pub --bundle app.tar.gz.bundle app.tar.gz`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: no matching signatures",
+     "nguyenNhan": "Image chưa được ký, hoặc ký bằng khoá/danh tính khác với cái bạn đưa vào khi kiểm.",
+     "sua": "Kiểm đúng `cosign.pub`/danh tính; xem `cosign tree <image>` để biết image có chữ ký nào."
+    },
+    {
+     "loi": "Cảnh báo khi ký theo tag thay vì digest",
+     "nguyenNhan": "Tag (vd `:1.0`) có thể bị đẩy đè bằng image khác.",
+     "sua": "Ký theo `@sha256:<digest>` của đúng image vừa build."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lộ `cosign.key` (kèm mật khẩu) là kẻ khác ký được image mạo danh bạn — lưu trong secret của CI hoặc KMS, không commit lên git. Ký keyless ghi danh tính (email/repo) vào nhật ký minh bạch CÔNG KHAI."
+    }
+   ],
+   "meo": [
+    "Trong GitHub Actions, ký keyless (không cần quản lý khoá) bằng quyền `id-token: write` là cách được khuyên dùng."
+   ],
+   "khacBiet": "Cài: `brew install cosign`, bản nhị phân/gói .deb cho Linux, bản Windows chính thức. Ký file kiểu truyền thống: `gpg --detach-sign`.",
+   "lienQuan": [
+    "gpg-sign",
+    "trivy",
+    "docker-push",
+    "docker-buildx",
+    "sha256sum"
+   ],
+   "muonLam": [
+    "ký image docker",
+    "kiểm tra chữ ký image trước khi deploy",
+    "ký file build trong ci",
+    "chống image giả mạo"
+   ],
+   "tuKhoa": [
+    "cosign",
+    "sigstore",
+    "image signing",
+    "supply chain",
+    "rekor",
+    "keyless"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3811 @@
+{
+ "nhom": "doi-song",
+ "lenh": [
+  {
+   "slug": "cal",
+   "ten": "cal",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In lịch tháng hoặc cả năm ngay trong terminal, đánh dấu ngày hôm nay.",
+   "moTa": "`cal` in tờ lịch của tháng hiện tại, hoặc tháng/năm bạn chỉ định. Dùng nhanh để xem một ngày rơi vào thứ mấy, tháng sau có bao nhiêu ngày, hoặc lên lịch hẹn mà không phải mở ứng dụng. Trên Ubuntu và macOS, `cal` là bản BSD (gói `ncal` trên Ubuntu); `ncal` cùng gói in lịch xoay dọc.",
+   "lienTuong": "Như tờ lịch treo tường trong bếp, nhưng gọi ra được tháng nào cũng có, kể cả năm 1990.",
+   "cuPhap": [
+    "cal [tuỳ chọn] [[tháng] năm]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-3",
+     "giai": "In ba tháng: tháng trước, tháng này, tháng sau."
+    },
+    {
+     "co": "-y",
+     "giai": "In lịch cả năm (năm hiện tại hoặc năm ghi kèm)."
+    },
+    {
+     "co": "-m <tháng>",
+     "giai": "In tháng chỉ định của năm hiện tại, vd `cal -m 2`."
+    },
+    {
+     "co": "-A <số>",
+     "giai": "In thêm N tháng sau tháng hiện tại."
+    },
+    {
+     "co": "-B <số>",
+     "giai": "In thêm N tháng trước tháng hiện tại."
+    },
+    {
+     "co": "-j",
+     "giai": "Đánh số ngày theo thứ tự trong năm (1–365) — tiện tính \"ngày thứ bao nhiêu\"."
+    },
+    {
+     "co": "-h",
+     "giai": "Tắt tô sáng ngày hôm nay (khi chép output vào file)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem lịch tháng này",
+     "lenh": "cal",
+     "giai": "Ngày hôm nay được tô ngược màu."
+    },
+    {
+     "tieuDe": "Xem một tháng cụ thể",
+     "lenh": "cal 12 2026",
+     "giai": "Tháng trước, năm sau.",
+     "ketQua": "   December 2026      \nSu Mo Tu We Th Fr Sa  \n       1  2  3  4  5  \n 6  7  8  9 10 11 12  \n13 14 15 16 17 18 19  \n20 21 22 23 24 25 26  \n27 28 29 30 31"
+    },
+    {
+     "tieuDe": "Xem ba tháng quanh hiện tại",
+     "lenh": "cal -3",
+     "giai": "Hợp để hẹn lịch trong vài tuần tới."
+    },
+    {
+     "tieuDe": "Xem cả năm",
+     "lenh": "cal -y 2027",
+     "giai": "In 12 tháng thành lưới 3 cột."
+    },
+    {
+     "tieuDe": "Tuần bắt đầu từ thứ Hai (Linux)",
+     "lenh": "ncal -bM 12 2026",
+     "giai": "`-b` cho bố cục giống `cal`, `-M` đưa thứ Hai lên đầu. Bản `cal` của macOS không có hai cờ này.",
+     "ketQua": "   December 2026      \nMo Tu We Th Fr Sa Su  \n    1  2  3  4  5  6  \n 7  8  9 10 11 12 13  \n14 15 16 17 18 19 20  \n21 22 23 24 25 26 27  \n28 29 30 31"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "cal: command not found",
+     "nguyenNhan": "Bản Ubuntu/Debian tối giản (container) chưa cài gói chứa `cal`.",
+     "sua": "`sudo apt install ncal`."
+    },
+    {
+     "loi": "`cal 2026` in cả năm thay vì tháng",
+     "nguyenNhan": "Một số duy nhất được hiểu là NĂM.",
+     "sua": "Muốn một tháng thì ghi cả tháng lẫn năm: `cal 2 2026`, hoặc `cal -m 2`."
+    },
+    {
+     "loi": "cal: illegal option -- M",
+     "nguyenNhan": "macOS dùng `cal` bản BSD không có cờ đặt thứ Hai đầu tuần.",
+     "sua": "Chấp nhận lịch bắt đầu từ Chủ nhật, hoặc cài `gcal`/dùng `ncal` trên Linux."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Hỏi thứ của một ngày: `date -d 2026-12-24 +%A` (Linux) hoặc `date -j -f %Y-%m-%d 2026-12-24 +%A` (macOS)."
+   ],
+   "khacBiet": "Fedora/Arch dùng `cal` của util-linux: có `-m` nghĩa là \"thứ Hai đầu tuần\" (khác BSD, nơi `-m` là chọn tháng). Windows không có lệnh tương đương sẵn.",
+   "lienQuan": [
+    "date",
+    "timedatectl",
+    "bc",
+    "units"
+   ],
+   "muonLam": [
+    "xem lịch tháng",
+    "xem ngày rơi vào thứ mấy",
+    "xem lịch cả năm",
+    "in lịch trong terminal"
+   ],
+   "tuKhoa": [
+    "cal",
+    "ncal",
+    "calendar",
+    "lịch",
+    "date"
+   ]
+  },
+  {
+   "slug": "bc",
+   "ten": "bc",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Máy tính bỏ túi trong terminal: số thập phân tuỳ độ chính xác, luỹ thừa, đổi hệ cơ số.",
+   "moTa": "`bc` là máy tính có ngôn ngữ riêng: gõ biểu thức, nhận kết quả. Mặc định nó chia lấy phần nguyên (`10/3` ra `3`) — phải đặt `scale=` (số chữ số sau dấu phẩy) hoặc chạy `bc -l`. Tính được số rất lớn không bị tràn và đổi qua lại nhị phân/thập lục phân bằng `ibase`/`obase`. Hay dùng trong script shell vì `$(( ))` của bash chỉ tính số nguyên.",
+   "lienTuong": "Như chiếc Casio fx-570 nằm sẵn trong máy tính, bấm phím nào cũng ra, lại không sợ hết pin.",
+   "cuPhap": [
+    "bc [tuỳ chọn] [file...]",
+    "echo \"<biểu thức>\" | bc [-l]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l, --mathlib",
+     "giai": "Nạp thư viện toán: mặc định `scale=20` và có hàm `s()` sin, `c()` cos, `a()` arctan, `l()` ln, `e()` mũ, `sqrt()`."
+    },
+    {
+     "co": "-q, --quiet",
+     "giai": "Không in dòng chào khi vào chế độ tương tác."
+    },
+    {
+     "co": "scale=<n>",
+     "giai": "(Trong biểu thức) Số chữ số sau dấu phẩy cho phép chia."
+    },
+    {
+     "co": "obase=<n>",
+     "giai": "(Trong biểu thức) Hệ cơ số của KẾT QUẢ (2, 8, 16…)."
+    },
+    {
+     "co": "ibase=<n>",
+     "giai": "(Trong biểu thức) Hệ cơ số của số NHẬP. Đặt `obase` trước `ibase` để khỏi nhầm."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chia lấy 4 chữ số thập phân",
+     "lenh": "echo \"scale=4; 10/3\" | bc",
+     "giai": "Không có `scale` thì ra `3`.",
+     "ketQua": "3.3333"
+    },
+    {
+     "tieuDe": "Dùng thư viện toán",
+     "lenh": "echo \"10/3\" | bc -l",
+     "giai": "`-l` đặt sẵn `scale=20`.",
+     "ketQua": "3.33333333333333333333"
+    },
+    {
+     "tieuDe": "Số rất lớn không tràn",
+     "lenh": "echo \"2^64\" | bc",
+     "giai": "Bash `$((2**64))` sẽ tràn về 0, còn bc tính đúng.",
+     "ketQua": "18446744073709551616"
+    },
+    {
+     "tieuDe": "Đổi thập phân sang nhị phân",
+     "lenh": "echo \"obase=2; 255\" | bc",
+     "giai": "Đổi `obase=16` để ra thập lục phân.",
+     "ketQua": "11111111"
+    },
+    {
+     "tieuDe": "Đổi thập lục phân sang thập phân",
+     "lenh": "echo \"ibase=16; FF\" | bc",
+     "giai": "Chữ số hex phải viết HOA.",
+     "ketQua": "255"
+    },
+    {
+     "tieuDe": "Tính trong script: phần trăm ổ đĩa",
+     "lenh": "echo \"scale=1; 37*100/256\" | bc",
+     "giai": "Gán vào biến: `pct=$(echo \"scale=1; 37*100/256\" | bc)`.",
+     "ketQua": "14.4"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "`echo \"7/2\" | bc` ra `3` chứ không phải `3.5`",
+     "nguyenNhan": "Mặc định `scale=0` — chia lấy phần nguyên.",
+     "sua": "Thêm `scale=2;` vào đầu biểu thức hoặc dùng `bc -l`."
+    },
+    {
+     "loi": "(standard_in) 1: syntax error",
+     "nguyenNhan": "Biểu thức sai cú pháp bc, vd dùng `**` thay cho `^`, dấu phẩy thập phân `,` thay cho `.`, hoặc chữ hex thường `ff`.",
+     "sua": "Luỹ thừa dùng `^`, số thập phân dùng dấu chấm, hex viết HOA."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Gõ `bc -lq` để vào chế độ tương tác (máy tính liên tục); thoát bằng `quit` hoặc Ctrl+D."
+   ],
+   "khacBiet": "macOS mới dùng bản bc tương thích GNU (cùng `-l`, `-q`). Windows: dùng PowerShell trực tiếp, vd `[math]::Round(10/3, 4)`.",
+   "lienQuan": [
+    "units",
+    "echo",
+    "printf",
+    "seq",
+    "cal"
+   ],
+   "muonLam": [
+    "tính toán trong terminal",
+    "chia số thập phân trong bash",
+    "đổi số sang nhị phân",
+    "đổi hex sang thập phân",
+    "tính số rất lớn"
+   ],
+   "tuKhoa": [
+    "bc",
+    "calculator",
+    "math",
+    "máy tính",
+    "binary",
+    "hex"
+   ]
+  },
+  {
+   "slug": "ffmpeg",
+   "ten": "ffmpeg",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Dao mổ đa năng cho video/âm thanh: đổi định dạng, cắt, nén, tách tiếng, đổi kích thước.",
+   "moTa": "`ffmpeg` đọc gần như mọi định dạng video/âm thanh và ghi ra định dạng khác. Cú pháp gốc: `ffmpeg -i <vào> [tuỳ chọn] <ra>` — các tuỳ chọn đặt TRƯỚC `-i` áp cho file vào, đặt SAU áp cho file ra. Hai kiểu làm việc chính: `-c copy` (chép nguyên luồng, cực nhanh, không giảm chất lượng) và mã hoá lại (`-c:v libx264 -crf 23`, chậm hơn nhưng đổi được kích thước/dung lượng).",
+   "lienTuong": "Như tiệm sửa đồ điện tử mở 24/7: mang băng đĩa định dạng gì tới cũng chuyển được sang loại khác, cắt nối theo ý.",
+   "cuPhap": [
+    "ffmpeg [tuỳ chọn vào] -i <file vào> [tuỳ chọn ra] <file ra>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i <file>",
+     "giai": "File đầu vào (có thể nhiều `-i`)."
+    },
+    {
+     "co": "-c copy",
+     "giai": "Chép nguyên luồng không mã hoá lại; dạng riêng `-c:v` (video), `-c:a` (âm thanh)."
+    },
+    {
+     "co": "-ss <thời điểm>",
+     "giai": "Bắt đầu từ thời điểm (vd `00:01:30`). Đặt trước `-i` thì tua nhanh."
+    },
+    {
+     "co": "-t <thời lượng>",
+     "giai": "Chỉ lấy N giây/khoảng thời gian."
+    },
+    {
+     "co": "-to <thời điểm>",
+     "giai": "Dừng tại thời điểm này."
+    },
+    {
+     "co": "-vf <bộ lọc>",
+     "giai": "Bộ lọc video, vd `scale=1280:-2` (đổi kích thước, giữ tỉ lệ)."
+    },
+    {
+     "co": "-crf <số>",
+     "giai": "Chất lượng khi mã hoá libx264/libx265: nhỏ = đẹp hơn, file to hơn (18–28 là khoảng hay dùng, 23 mặc định)."
+    },
+    {
+     "co": "-preset <tốc độ>",
+     "giai": "Đánh đổi tốc độ/kích thước của libx264: `ultrafast` … `medium` (mặc định) … `veryslow`."
+    },
+    {
+     "co": "-vn / -an",
+     "giai": "`-vn` bỏ hình (chỉ giữ tiếng), `-an` bỏ tiếng."
+    },
+    {
+     "co": "-y",
+     "giai": "Ghi đè file ra nếu đã có mà không hỏi."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem thông tin file",
+     "lenh": "ffmpeg -hide_banner -i video.mp4",
+     "giai": "Không có file ra nên ffmpeg báo lỗi ở cuối, nhưng phần đầu đã in thông tin luồng.",
+     "ketQua": "  Duration: 00:00:05.00, start: 0.000000, bitrate: 175 kb/s\n  Stream #0:0[0x1](und): Video: h264 (High 4:4:4 Predictive) (avc1 / 0x31637661), yuv444p(progressive), 1280x720 [SAR 1:1 DAR 16:9], 94 kb/s, 30 fps, 30 tbr, 15360 tbn (default)\n  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 69 kb/s (default)"
+    },
+    {
+     "tieuDe": "Đổi đuôi MKV sang MP4 không mã hoá lại",
+     "lenh": "ffmpeg -i bai-giang.mkv -c copy bai-giang.mp4",
+     "giai": "Gần như tức thì, chất lượng giữ nguyên (chỉ cần codec bên trong MP4 hỗ trợ, vd H.264 + AAC)."
+    },
+    {
+     "tieuDe": "Cắt đoạn từ giây 1 tới giây 3",
+     "lenh": "ffmpeg -ss 00:00:01 -to 00:00:03 -i video.mp4 -c copy doan-cat.mp4",
+     "giai": "Với `-c copy` điểm cắt rơi vào khung hình chính gần nhất nên có thể lệch vài trăm ms; cần chính xác thì bỏ `-c copy` để mã hoá lại.",
+     "ketQua": "size=      69kB time=00:00:01.99 bitrate= 282.3kbits/s speed= 336x"
+    },
+    {
+     "tieuDe": "Tách âm thanh ra MP3",
+     "lenh": "ffmpeg -i video.mp4 -vn -c:a libmp3lame -q:a 2 am-thanh.mp3",
+     "giai": "`-q:a 2` là chất lượng VBR cao (~190 kbps)."
+    },
+    {
+     "tieuDe": "Nén video và thu nhỏ về chiều ngang 1280",
+     "lenh": "ffmpeg -i quay-man-hinh.mp4 -vf scale=1280:-2 -c:v libx264 -crf 26 -preset medium -c:a aac -b:a 128k nho-gon.mp4",
+     "giai": "`-2` giữ tỉ lệ và làm chiều cao chia hết cho 2 (H.264 bắt buộc)."
+    },
+    {
+     "tieuDe": "Ghép ảnh thành video trình chiếu",
+     "lenh": "ffmpeg -framerate 1 -i anh-%03d.jpg -c:v libx264 -r 30 -pix_fmt yuv420p trinh-chieu.mp4",
+     "giai": "Mỗi ảnh 1 giây; `-pix_fmt yuv420p` để mọi trình phát (cả điện thoại) mở được."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "File 'video.mp4' already exists. Overwrite? [y/N]",
+     "nguyenNhan": "File ra đã có.",
+     "sua": "Gõ `y`, đổi tên file ra, hoặc thêm `-y` (cẩn thận: ghi đè luôn không hỏi)."
+    },
+    {
+     "loi": "Error opening input file khongco.mp4.",
+     "nguyenNhan": "Sai tên/đường dẫn file vào (dòng trên in rõ `No such file or directory`).",
+     "sua": "Kiểm tra bằng `ls`; tên có dấu cách thì đặt trong ngoặc kép."
+    },
+    {
+     "loi": "Video ghi ra chỉ phát được trên máy tính, điện thoại báo lỗi định dạng",
+     "nguyenNhan": "Video mã hoá với pixel format `yuv444p` hoặc codec điện thoại không hỗ trợ.",
+     "sua": "Thêm `-pix_fmt yuv420p` và dùng `-c:v libx264 -c:a aac`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đặt file ra trùng file vào (`ffmpeg -i a.mp4 ... a.mp4`) hoặc dùng `-y` bừa có thể ghi đè mất video gốc. Luôn ghi ra tên mới, kiểm tra xong mới xoá bản gốc."
+    }
+   ],
+   "meo": [
+    "Thêm `-hide_banner` để bỏ phần giới thiệu dài; `-loglevel error` chỉ in lỗi.",
+    "Muốn biết encoder có những tuỳ chọn gì: `ffmpeg -h encoder=libx264`."
+   ],
+   "khacBiet": "Cài: `sudo apt install ffmpeg`, `brew install ffmpeg`, `winget install Gyan.FFmpeg` (Windows). Cú pháp giống nhau trên mọi HĐH; trên Windows dùng `\\` trong đường dẫn hoặc ngoặc kép.",
+   "lienQuan": [
+    "ffprobe",
+    "yt-dlp",
+    "magick",
+    "exiftool",
+    "asciinema"
+   ],
+   "muonLam": [
+    "đổi định dạng video",
+    "cắt video",
+    "nén video",
+    "tách âm thanh khỏi video",
+    "đổi mkv sang mp4",
+    "thu nhỏ kích thước video"
+   ],
+   "tuKhoa": [
+    "ffmpeg",
+    "video",
+    "audio",
+    "convert",
+    "transcode",
+    "mp4",
+    "codec"
+   ]
+  },
+  {
+   "slug": "ffprobe",
+   "ten": "ffprobe",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc thông tin file media (thời lượng, độ phân giải, codec, bitrate) dạng dễ đọc hoặc JSON cho script.",
+   "moTa": "`ffprobe` đi kèm ffmpeg, chỉ ĐỌC file mà không chuyển đổi. Kết hợp `-v error` (bớt chữ thừa) với `-show_entries` để lấy đúng trường cần và `-of` để chọn định dạng (`default`, `csv`, `json`). Đây là cách chuẩn để script biết video dài bao lâu, ngang hay dọc, có tiếng hay không trước khi xử lý.",
+   "lienTuong": "Như đọc tem nhãn dưới đáy hộp sữa: không cần mở nắp vẫn biết hạn dùng, dung tích, thành phần.",
+   "cuPhap": [
+    "ffprobe [tuỳ chọn] <file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-v error",
+     "giai": "Chỉ in lỗi, bỏ banner và thông tin thừa (`-v` = `-loglevel`)."
+    },
+    {
+     "co": "-show_entries <danh sách>",
+     "giai": "Chọn trường, vd `format=duration,size` hoặc `stream=codec_name,width,height`."
+    },
+    {
+     "co": "-select_streams <v|a|v:0>",
+     "giai": "Chỉ xem luồng video (`v`), âm thanh (`a`) hoặc luồng thứ N."
+    },
+    {
+     "co": "-of <định dạng>",
+     "giai": "Định dạng output: `default`, `csv`, `json`, `flat`… (`-of` = `-output_format`)."
+    },
+    {
+     "co": "-show_format",
+     "giai": "In thông tin vỏ file (thời lượng, bitrate, metadata)."
+    },
+    {
+     "co": "-show_streams",
+     "giai": "In thông tin từng luồng."
+    },
+    {
+     "co": "-hide_banner",
+     "giai": "Bỏ phần giới thiệu phiên bản/cấu hình biên dịch."
+    },
+    {
+     "co": "-count_frames",
+     "giai": "Đếm số khung hình thật (chậm vì phải đọc hết file)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Lấy thời lượng (giây) cho script",
+     "lenh": "ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 video.mp4",
+     "giai": "Chỉ in một con số — gán vào biến bash được ngay.",
+     "ketQua": "5.000000"
+    },
+    {
+     "tieuDe": "Codec, độ phân giải, fps dạng CSV",
+     "lenh": "ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of csv=p=0 video.mp4",
+     "giai": "`r_frame_rate` dạng phân số: `30/1` = 30 fps.",
+     "ketQua": "h264,1280,720,30/1"
+    },
+    {
+     "tieuDe": "Thời lượng, dung lượng, bitrate",
+     "lenh": "ffprobe -v error -show_entries format=duration,size,bit_rate -of default=noprint_wrappers=1 video.mp4",
+     "giai": "Đơn vị: giây, byte, bit/giây.",
+     "ketQua": "duration=5.000000\nsize=109455\nbit_rate=175128"
+    },
+    {
+     "tieuDe": "Toàn bộ thông tin luồng âm thanh dạng JSON",
+     "lenh": "ffprobe -v error -select_streams a -show_streams -of json video.mp4",
+     "giai": "Đọc bằng `jq`, vd `... | jq -r \".streams[0].sample_rate\"`."
+    },
+    {
+     "tieuDe": "Liệt kê thời lượng mọi video trong thư mục",
+     "lenh": "for f in *.mp4; do printf \"%s\\t%s\\n\" \"$f\" \"$(ffprobe -v error -show_entries format=duration -of csv=p=0 \"$f\")\"; done",
+     "giai": "Mỗi dòng: tên file và số giây."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "khongco.mp4: No such file or directory",
+     "nguyenNhan": "Sai đường dẫn/tên file.",
+     "sua": "Kiểm tra bằng `ls`; tên có dấu cách đặt trong ngoặc kép."
+    },
+    {
+     "loi": "Output dài cả trang dù chỉ cần một con số",
+     "nguyenNhan": "Quên `-v error` và `-show_entries`; ffprobe in cả banner lẫn mọi trường.",
+     "sua": "Luôn dùng bộ ba `-v error -show_entries ... -of ...`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`-of json` + `jq` là cách chắc chắn nhất khi viết script, vì tên trường không đổi giữa các phiên bản."
+   ],
+   "khacBiet": "Cài cùng ffmpeg trên mọi HĐH. Thay thế có giao diện thân thiện: `mediainfo`.",
+   "lienQuan": [
+    "ffmpeg",
+    "exiftool",
+    "jq",
+    "file",
+    "yt-dlp"
+   ],
+   "muonLam": [
+    "xem thời lượng video",
+    "xem độ phân giải video",
+    "xem codec của file",
+    "lấy thông tin video dạng json"
+   ],
+   "tuKhoa": [
+    "ffprobe",
+    "media info",
+    "duration",
+    "codec",
+    "resolution",
+    "metadata"
+   ]
+  },
+  {
+   "slug": "yt-dlp",
+   "ten": "yt-dlp",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tải video/âm thanh/phụ đề từ YouTube và hàng nghìn trang khác — chỉ với nội dung bạn có quyền tải.",
+   "moTa": "`yt-dlp` (nhánh phát triển tiếp của youtube-dl) tải video, danh sách phát, phụ đề và ảnh bìa, chọn được độ phân giải và định dạng; cần `ffmpeg` để ghép hình + tiếng chất lượng cao. Dùng hợp lệ: tải video bạn tự đăng, bài giảng/khoá học có cấp phép tải, nội dung Creative Commons, hoặc lưu trữ cá nhân khi điều khoản nền tảng cho phép. Trang web đổi cách hoạt động thường xuyên nên phải cập nhật yt-dlp đều đặn.",
+   "lienTuong": "Như đầu thu băng video ngày xưa: thu được chương trình, nhưng thu rồi đem bán là phạm luật.",
+   "cuPhap": [
+    "yt-dlp [tuỳ chọn] <URL...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-F, --list-formats",
+     "giai": "Liệt kê các định dạng/độ phân giải có sẵn (kèm mã format)."
+    },
+    {
+     "co": "-f, --format <mã|biểu thức>",
+     "giai": "Chọn định dạng, vd `-f \"bv*[height<=1080]+ba/b\"` (video ≤1080p + tiếng tốt nhất)."
+    },
+    {
+     "co": "-x, --extract-audio",
+     "giai": "Chỉ lấy âm thanh (cần ffmpeg); kèm `--audio-format mp3|m4a|opus`."
+    },
+    {
+     "co": "-o, --output <mẫu tên>",
+     "giai": "Mẫu tên file, vd `\"%(title)s [%(id)s].%(ext)s\"`."
+    },
+    {
+     "co": "--write-subs / --write-auto-subs",
+     "giai": "Tải phụ đề do người đăng làm / phụ đề tự động."
+    },
+    {
+     "co": "--sub-langs <ngôn ngữ>",
+     "giai": "Chọn ngôn ngữ phụ đề, vd `vi,en`."
+    },
+    {
+     "co": "--no-playlist",
+     "giai": "URL nằm trong playlist thì chỉ tải đúng video đó."
+    },
+    {
+     "co": "--download-archive <file>",
+     "giai": "Ghi lại ID đã tải; lần sau bỏ qua — tiện để đồng bộ kênh của chính mình."
+    },
+    {
+     "co": "-r, --limit-rate <tốc độ>",
+     "giai": "Giới hạn băng thông, vd `2M`."
+    },
+    {
+     "co": "-U, --update",
+     "giai": "Tự cập nhật (bản cài từ file nhị phân); cài bằng pip/brew thì cập nhật qua đó."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem các định dạng có sẵn của video",
+     "lenh": "yt-dlp -F \"https://www.youtube.com/watch?v=VIDEO_ID\"",
+     "giai": "Thay `VIDEO_ID` bằng video của chính bạn hoặc video được phép tải. Cột ID dùng cho `-f`."
+    },
+    {
+     "tieuDe": "Tải video bài giảng của kênh mình, tối đa 1080p",
+     "lenh": "yt-dlp -f \"bv*[height<=1080]+ba/b\" --merge-output-format mp4 -o \"%(title)s.%(ext)s\" \"https://www.youtube.com/watch?v=VIDEO_ID\"",
+     "giai": "Ghép hình + tiếng thành một file MP4 (cần ffmpeg)."
+    },
+    {
+     "tieuDe": "Chỉ lấy âm thanh MP3 (podcast/bài nói được phép tải)",
+     "lenh": "yt-dlp -x --audio-format mp3 \"https://www.youtube.com/watch?v=VIDEO_ID\"",
+     "giai": "`-x` tách tiếng sau khi tải."
+    },
+    {
+     "tieuDe": "Tải phụ đề tiếng Việt và tiếng Anh, không tải video",
+     "lenh": "yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs \"vi,en\" \"https://www.youtube.com/watch?v=VIDEO_ID\"",
+     "giai": "Hữu ích để học ngoại ngữ hoặc làm bản ghi bài giảng."
+    },
+    {
+     "tieuDe": "In tiêu đề và thời lượng mà không tải",
+     "lenh": "yt-dlp --print \"%(title)s | %(duration_string)s\" \"https://www.youtube.com/watch?v=VIDEO_ID\"",
+     "giai": "`--print` mặc định không tải video.",
+     "ketQua": "Bài 1 - Giới thiệu Git | 12:34"
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản",
+     "lenh": "yt-dlp --version",
+     "giai": "Phiên bản đặt theo ngày phát hành; quá cũ thì thường lỗi.",
+     "ketQua": "2026.10.26"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: [youtube] VIDEO_ID: Sign in to confirm you’re not a bot",
+     "nguyenNhan": "Nền tảng nghi lưu lượng tự động từ IP của bạn.",
+     "sua": "Cập nhật yt-dlp; giảm tần suất tải. Không tìm cách vượt chặn nếu điều khoản không cho phép."
+    },
+    {
+     "loi": "Tải về hai file video và audio rời nhau",
+     "nguyenNhan": "Máy chưa có `ffmpeg` nên không ghép được.",
+     "sua": "Cài ffmpeg (`brew install ffmpeg` / `sudo apt install ffmpeg`) rồi tải lại."
+    },
+    {
+     "loi": "ERROR: Unsupported URL",
+     "nguyenNhan": "Trang chưa được hỗ trợ hoặc URL là trang tổng chứ không phải trang video.",
+     "sua": "Mở đúng trang video; xem danh sách trang hỗ trợ bằng `yt-dlp --list-extractors`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Tôn trọng bản quyền và điều khoản dịch vụ: chỉ tải nội dung của chính bạn, nội dung có giấy phép cho phép tải (vd Creative Commons), hoặc được chủ sở hữu cho phép. Không đăng lại, bán hay chia sẻ video tải về khi không có quyền. Không dùng `--cookies-from-browser` hay cách khác để tải nội dung trả phí/riêng tư mà bạn không có quyền."
+    }
+   ],
+   "meo": [
+    "Cập nhật thường xuyên: `pip install -U yt-dlp` hoặc `brew upgrade yt-dlp` — lỗi tải đột ngột phần lớn được sửa ở bản mới."
+   ],
+   "khacBiet": "Cài: `brew install yt-dlp`, `pip install yt-dlp`, `winget install yt-dlp.yt-dlp`. `youtube-dl` cũ gần như không còn được cập nhật — dùng yt-dlp.",
+   "lienQuan": [
+    "ffmpeg",
+    "ffprobe",
+    "curl",
+    "wget"
+   ],
+   "muonLam": [
+    "tải video bài giảng được phép",
+    "tải phụ đề video",
+    "tách âm thanh từ video của mình",
+    "xem các độ phân giải có sẵn"
+   ],
+   "tuKhoa": [
+    "yt-dlp",
+    "youtube-dl",
+    "download video",
+    "subtitles",
+    "audio"
+   ]
+  },
+  {
+   "slug": "magick",
+   "ten": "magick",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "ImageMagick 7: đổi định dạng ảnh, thu nhỏ, nén, xoay, cắt, xử lý hàng loạt bằng một dòng lệnh.",
+   "moTa": "`magick` là lệnh chính của ImageMagick 7 — chuyển ảnh giữa hàng trăm định dạng và chỉnh sửa: đổi kích thước, nén chất lượng, xoá metadata, xoay theo EXIF, cắt, ghép. `magick mogrify` sửa hàng loạt và GHI ĐÈ file gốc; `magick identify` xem thông tin ảnh. Ubuntu 24.04 cài từ apt vẫn là ImageMagick 6 với lệnh cũ `convert`/`mogrify`/`identify` (cùng tuỳ chọn).",
+   "lienTuong": "Như tiệm rửa ảnh có máy cắt, máy ép, máy in đủ khổ: đưa ảnh vào, dặn một câu, lấy ra đúng kiểu mình cần.",
+   "cuPhap": [
+    "magick <ảnh vào> [thao tác...] <ảnh ra>",
+    "magick mogrify [thao tác...] <ảnh...>",
+    "magick identify <ảnh>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-resize <hình học>",
+     "giai": "Đổi kích thước: `50%`, `1280x`, `\"1920x1920>\"` (chỉ thu nhỏ khi ảnh lớn hơn)."
+    },
+    {
+     "co": "-quality <1-100>",
+     "giai": "Chất lượng nén JPEG/WebP (80–85 là cân bằng tốt)."
+    },
+    {
+     "co": "-strip",
+     "giai": "Bỏ metadata (EXIF, GPS, profile) — ảnh nhẹ hơn và không lộ vị trí."
+    },
+    {
+     "co": "-auto-orient",
+     "giai": "Xoay ảnh đúng chiều theo thẻ EXIF Orientation (ảnh chụp điện thoại)."
+    },
+    {
+     "co": "-thumbnail <hình học>",
+     "giai": "Như `-resize` nhưng tối ưu cho ảnh nhỏ (tự bỏ metadata)."
+    },
+    {
+     "co": "-crop <WxH+X+Y>",
+     "giai": "Cắt vùng chữ nhật; thường đi với `-gravity center`."
+    },
+    {
+     "co": "-rotate <độ>",
+     "giai": "Xoay ảnh theo độ."
+    },
+    {
+     "co": "-format <đuôi>",
+     "giai": "(với `mogrify`) Ghi ra định dạng mới thay vì ghi đè, vd `-format webp`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đổi PNG sang JPG",
+     "lenh": "magick anh.png anh.jpg",
+     "giai": "Định dạng được đoán theo đuôi file ra."
+    },
+    {
+     "tieuDe": "Thu nhỏ ảnh còn một nửa",
+     "lenh": "magick big.jpg -resize 50% half.jpg",
+     "giai": "Xem kết quả bằng `magick identify`."
+    },
+    {
+     "tieuDe": "Xem kích thước và dung lượng ảnh",
+     "lenh": "magick identify half.jpg",
+     "giai": "Cột thứ ba là độ phân giải (ảnh mẫu toàn màu trắng nên báo Grayscale).",
+     "ketQua": "half.jpg JPEG 2000x1500 2000x1500+0+0 8-bit Grayscale Gray 256c 11911B 0.000u 0:00.000"
+    },
+    {
+     "tieuDe": "Chuẩn bị ảnh đăng web: xoay đúng chiều, tối đa 1920px, nén 85, bỏ GPS",
+     "lenh": "magick IMG_0123.jpg -auto-orient -resize \"1920x1920>\" -quality 85 -strip web.jpg",
+     "giai": "Ngoặc kép bắt buộc vì `>` là ký tự chuyển hướng của shell."
+    },
+    {
+     "tieuDe": "Chỉ in kích thước theo mẫu",
+     "lenh": "magick identify -format \"%wx%h %b\\n\" web.jpg",
+     "giai": "`%w` rộng, `%h` cao, `%b` dung lượng.",
+     "ketQua": "1920x1440 10961B"
+    },
+    {
+     "tieuDe": "Đổi cả thư mục sang WebP mà không đụng file gốc",
+     "lenh": "magick mogrify -format webp -quality 80 *.jpg",
+     "giai": "Có `-format` nên tạo file `.webp` mới bên cạnh; KHÔNG có `-format` thì mogrify ghi đè chính file jpg."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "magick: command not found",
+     "nguyenNhan": "Máy cài ImageMagick 6 (Ubuntu/Debian apt) chỉ có `convert`, hoặc chưa cài.",
+     "sua": "Dùng `convert in.png out.jpg` với cùng tuỳ chọn, hoặc cài ImageMagick 7 (`brew install imagemagick` trên macOS)."
+    },
+    {
+     "loi": "unable to open image `khongco.heic': No such file or directory",
+     "nguyenNhan": "Sai tên/đường dẫn ảnh vào.",
+     "sua": "Kiểm tra bằng `ls`; tên có dấu cách đặt trong ngoặc kép."
+    },
+    {
+     "loi": "no decode delegate for this image format",
+     "nguyenNhan": "Bản ImageMagick không được biên dịch kèm thư viện đọc định dạng đó (vd HEIC, AVIF).",
+     "sua": "Cài bản có hỗ trợ (Homebrew thường đủ), hoặc đổi định dạng bằng công cụ khác như `sips` (macOS) / `heif-convert`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`magick mogrify` (và `mogrify` của IM6) GHI ĐÈ file gốc, không hỏi. Chép thư mục ảnh ra bản sao hoặc thử trên vài file trước khi chạy với `*.jpg`."
+    }
+   ],
+   "meo": [
+    "`magick -list format | grep -i heic` kiểm tra bản của bạn đọc/ghi được định dạng nào."
+   ],
+   "khacBiet": "ImageMagick 7 (`magick`) có trên macOS (Homebrew), Windows (bộ cài chính thức) và nhiều distro; Ubuntu 24.04 apt chỉ có IM6 với lệnh `convert`. macOS còn có sẵn `sips` cho thao tác đơn giản.",
+   "lienQuan": [
+    "exiftool",
+    "ffmpeg",
+    "sips",
+    "qrencode",
+    "file"
+   ],
+   "muonLam": [
+    "đổi định dạng ảnh",
+    "thu nhỏ ảnh hàng loạt",
+    "nén ảnh trước khi đăng web",
+    "xoá thông tin gps trong ảnh",
+    "đổi ảnh sang webp"
+   ],
+   "tuKhoa": [
+    "imagemagick",
+    "magick",
+    "convert",
+    "mogrify",
+    "resize",
+    "image"
+   ]
+  },
+  {
+   "slug": "qrencode",
+   "ten": "qrencode",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo mã QR từ chữ, link hay thông tin Wi-Fi: in thẳng ra terminal hoặc lưu PNG/SVG.",
+   "moTa": "`qrencode` biến một chuỗi bất kỳ thành mã QR. Mặc định ghi ảnh PNG (cần `-o`); với `-t UTF8` hoặc `ANSIUTF8` nó vẽ mã ngay trong terminal để điện thoại quét. Chuỗi theo chuẩn `WIFI:T:WPA;S:<tên>;P:<mật khẩu>;;` tạo mã quét là vào mạng — tiện cho khách đến nhà.",
+   "lienTuong": "Như in sẵn tờ giấy \"mời quét mã\" dán ở quầy: khách đưa điện thoại lên là xong, khỏi đọc to mật khẩu.",
+   "cuPhap": [
+    "qrencode [tuỳ chọn] [chuỗi]",
+    "echo \"<chuỗi>\" | qrencode [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-o, --output=<file>",
+     "giai": "Tên file ảnh ra; `-o -` ghi ra stdout."
+    },
+    {
+     "co": "-t, --type=<kiểu>",
+     "giai": "Kiểu output: `PNG` (mặc định), `SVG`, `UTF8`, `ANSIUTF8`, `ASCII`…"
+    },
+    {
+     "co": "-s, --size=<số>",
+     "giai": "Kích thước một ô vuông (pixel) trong ảnh PNG, mặc định 3."
+    },
+    {
+     "co": "-m, --margin=<số>",
+     "giai": "Độ rộng viền trắng quanh mã (tính theo ô)."
+    },
+    {
+     "co": "-l, --level=<L|M|Q|H>",
+     "giai": "Mức sửa lỗi: H chịu được hỏng nhiều nhất (in lên sticker, có logo giữa) nhưng mã dày hơn."
+    },
+    {
+     "co": "--foreground=<RRGGBB>",
+     "giai": "Màu ô (PNG/SVG); `--background` cho màu nền."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Vẽ mã QR ngay trong terminal",
+     "lenh": "qrencode -t UTF8 -m 1 \"hi\"",
+     "giai": "Đưa điện thoại quét thẳng màn hình. Terminal nền tối thì thử `-t ANSIUTF8`.",
+     "ketQua": "█ ▄▄▄▄▄ ███▄█ █ ▄▄▄▄▄ █\n█ █   █ █▄█▄█▀█ █   █ █\n█ █▄▄▄█ ██ ▀ ▄█ █▄▄▄█ █\n█▄▄▄▄▄▄▄█ █ █▄█▄▄▄▄▄▄▄█\n█▄  █▄▄▄ ▄█ ▀▄ ▄▀█▀ ▀▀█\n██▄  ▄▄▄▄▄▄█ ▀ ▄ ▀ ▄ ▄█\n█▄██▄█▄▄█ █ ▄█▄ ▄██ ▀▀█\n█ ▄▄▄▄▄ █   █▄█▀█▄█▀  █\n█ █   █ █▄ █▀▄▀▄▀▄▀▄▀▄█\n█ █▄▄▄█ █  ▄ ▀ ▄ ▀ ▄▀▄█\n█▄▄▄▄▄▄▄█▄██▄█▄▄▄█▄▄▄▄█"
+    },
+    {
+     "tieuDe": "Tạo ảnh QR cho link",
+     "lenh": "qrencode -s 8 -o link.png \"https://example.com/dang-ky\"",
+     "giai": "`-s 8` cho ảnh đủ to để in."
+    },
+    {
+     "tieuDe": "Mã QR Wi-Fi cho khách",
+     "lenh": "qrencode -o wifi.png \"WIFI:T:WPA;S:NhaToi;P:matkhau123;;\"",
+     "giai": "Camera điện thoại nhận ra và hỏi \"Kết nối mạng NhaToi?\"."
+    },
+    {
+     "tieuDe": "Kiểm tra ảnh vừa tạo",
+     "lenh": "file wifi.png",
+     "giai": "Ảnh PNG đen trắng 1-bit.",
+     "ketQua": "wifi.png: PNG image data, 99 x 99, 1-bit colormap, non-interlaced"
+    },
+    {
+     "tieuDe": "Xuất SVG để in khổ lớn không vỡ",
+     "lenh": "qrencode -t SVG -l H -o poster.svg \"https://example.com\"",
+     "giai": "SVG là ảnh vector; mức `H` chịu được bẩn/xước."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Điện thoại không quét được mã trên terminal",
+     "nguyenNhan": "Font/khoảng cách dòng làm méo ô vuông, hoặc màu terminal đảo ngược.",
+     "sua": "Thử `-t ANSIUTF8`, tăng `-m 2`, phóng to chữ terminal; hoặc tạo PNG rồi mở ảnh."
+    },
+    {
+     "loi": "Ảnh PNG in ra mờ, quét chập chờn",
+     "nguyenNhan": "Ô quá nhỏ (mặc định 3 px) rồi bị phóng to khi in.",
+     "sua": "Tăng `-s 10` hoặc xuất `-t SVG`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mã QR Wi-Fi chứa mật khẩu dạng chữ thường: ai chụp được ảnh là đọc được. Chỉ dán ở nơi bạn kiểm soát, dùng mạng khách (guest) riêng nếu có. Ngược lại, đừng quét mã QR lạ dán ở nơi công cộng — có thể dẫn tới trang lừa đảo."
+    }
+   ],
+   "meo": [
+    "Đọc lại mã QR từ ảnh trên Linux: cài `zbar-tools` rồi `zbarimg wifi.png`."
+   ],
+   "khacBiet": "Cài: `sudo apt install qrencode`, `brew install qrencode`. Windows không có sẵn; dùng qua WSL hoặc thư viện Python `qrcode`.",
+   "lienQuan": [
+    "magick",
+    "file",
+    "curl",
+    "echo"
+   ],
+   "muonLam": [
+    "tạo mã qr",
+    "tạo mã qr wifi",
+    "in mã qr ra terminal",
+    "tạo qr cho link"
+   ],
+   "tuKhoa": [
+    "qrencode",
+    "qr code",
+    "mã qr",
+    "wifi qr",
+    "png",
+    "svg"
+   ]
+  },
+  {
+   "slug": "curl-wttr",
+   "ten": "curl wttr.in",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem thời tiết ngay trong terminal bằng một lệnh curl tới dịch vụ wttr.in — có tiếng Việt.",
+   "moTa": "wttr.in là dịch vụ thời tiết trả kết quả dạng chữ cho terminal: `curl wttr.in/Hanoi` ra dự báo 3 ngày có hình vẽ ASCII. Tuỳ chọn ghi sau dấu `?` ngay trong URL: `0` chỉ thời tiết hiện tại, `lang=vi` tiếng Việt, `format=3` một dòng gọn, `T` tắt màu. Tên thành phố có dấu cách thay bằng `+`.",
+   "lienTuong": "Như ngó qua cửa sổ xem trời, nhưng cửa sổ này nhìn được cả Đà Lạt lẫn Tokyo.",
+   "cuPhap": [
+    "curl wttr.in[/địa điểm][?tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/<địa điểm>",
+     "giai": "Thành phố (`/Hanoi`, `/Ho+Chi+Minh`), mã sân bay 3 chữ (`/sgn`), toạ độ (`/21.03,105.85`). Bỏ trống = đoán theo IP."
+    },
+    {
+     "co": "?0 / ?1 / ?2",
+     "giai": "Chỉ hiện tại / hiện tại + hôm nay / + ngày mai."
+    },
+    {
+     "co": "?lang=vi",
+     "giai": "Ngôn ngữ hiển thị (tiếng Việt)."
+    },
+    {
+     "co": "?format=1..4",
+     "giai": "Một dòng gọn theo mẫu dựng sẵn; `format=3` = \"Thành phố: biểu tượng nhiệt độ\"."
+    },
+    {
+     "co": "?format=%l:+%c+%t+%h+%w",
+     "giai": "Tự chọn trường: `%l` địa điểm, `%c` tình trạng, `%t` nhiệt độ, `%h` độ ẩm, `%w` gió."
+    },
+    {
+     "co": "?T",
+     "giai": "Tắt mã màu (khi ghi vào file)."
+    },
+    {
+     "co": "?m / ?u",
+     "giai": "Đơn vị mét (°C, km/h) / đơn vị Mỹ (°F, mph)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Thời tiết Hà Nội một dòng",
+     "lenh": "curl \"wttr.in/Hanoi?format=3\"",
+     "giai": "Đặt URL trong ngoặc kép vì `?` và `&` là ký tự đặc biệt của shell (zsh báo lỗi nếu thiếu).",
+     "ketQua": "Hanoi: ✨  +19°C"
+    },
+    {
+     "tieuDe": "Tự chọn trường hiển thị",
+     "lenh": "curl \"wttr.in/Ho+Chi+Minh?format=%l:+%c+%t+%h+%w\"",
+     "giai": "Dấu `+` trong mẫu là khoảng trắng.",
+     "ketQua": "Ho Chi Minh: 🌫️  +25°C 94% ↘4km/h"
+    },
+    {
+     "tieuDe": "Thời tiết hiện tại bằng tiếng Việt, không màu",
+     "lenh": "curl \"wttr.in/Hanoi?0&T&lang=vi\"",
+     "giai": "Có hình vẽ ASCII, nhiệt độ, gió, tầm nhìn, lượng mưa.",
+     "ketQua": "Báo cáo thời tiết: Hanoi\n\n      .-.       Smoky haze\n       __)      +19(21) °C\n      (         ← 4 km/h\n       `-’      9 km\n        •       0.0 mm"
+    },
+    {
+     "tieuDe": "Dự báo đầy đủ 3 ngày",
+     "lenh": "curl wttr.in/Da+Lat",
+     "giai": "Bảng sáng/trưa/chiều/tối cho 3 ngày."
+    },
+    {
+     "tieuDe": "Xem hướng dẫn mọi tuỳ chọn",
+     "lenh": "curl wttr.in/:help",
+     "giai": "Trang trợ giúp chính thức của dịch vụ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "zsh: no matches found: wttr.in/Hanoi?format=3",
+     "nguyenNhan": "zsh (mặc định trên macOS) hiểu `?` là ký tự đại diện tên file.",
+     "sua": "Bọc URL trong ngoặc kép: `curl \"wttr.in/Hanoi?format=3\"`."
+    },
+    {
+     "loi": "Ra thời tiết sai thành phố",
+     "nguyenNhan": "Không ghi địa điểm nên dịch vụ đoán theo IP (VPN, mạng di động có thể định vị sai).",
+     "sua": "Ghi rõ địa điểm hoặc toạ độ."
+    },
+    {
+     "loi": "Lệnh treo hoặc báo lỗi kết nối",
+     "nguyenNhan": "Dịch vụ miễn phí đôi lúc quá tải hoặc mạng chặn.",
+     "sua": "Thử lại sau, hoặc dùng tên miền dự phòng chính thức `wttr.is`; thêm `--max-time 10` để không chờ mãi."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm vào `~/.bashrc`: `alias thoitiet='curl \"wttr.in/Hanoi?0&lang=vi\"'` — sáng nào mở terminal gõ `thoitiet`."
+   ],
+   "khacBiet": "Chạy được trên Windows 10/11 vì có sẵn `curl.exe`; trong PowerShell bản cũ `curl` là bí danh của `Invoke-WebRequest`, hãy gõ `curl.exe`.",
+   "lienQuan": [
+    "curl",
+    "curl-ip",
+    "wget",
+    "alias"
+   ],
+   "muonLam": [
+    "xem thời tiết trong terminal",
+    "xem thời tiết hà nội",
+    "dự báo thời tiết 3 ngày",
+    "xem thời tiết bằng tiếng việt"
+   ],
+   "tuKhoa": [
+    "wttr.in",
+    "weather",
+    "thời tiết",
+    "curl",
+    "forecast"
+   ]
+  },
+  {
+   "slug": "curl-ip",
+   "ten": "curl ifconfig.me",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem địa chỉ IP công khai (IP mà internet nhìn thấy) của máy mình bằng một lệnh curl.",
+   "moTa": "Máy trong mạng nhà/trường thường chỉ có IP nội bộ (192.168.x.x, 10.x.x.x); thế giới bên ngoài nhìn thấy IP công khai của router hoặc nhà mạng. `curl ifconfig.me` hỏi một dịch vụ bên ngoài \"bạn thấy tôi là ai\" và in đúng IP đó. Dùng khi cấu hình tường lửa cho phép IP của mình, kiểm tra VPN có hoạt động, hoặc báo IP cho người quản trị.",
+   "lienTuong": "Như gọi điện nhờ bạn đọc lại số hiện trên màn hình của họ — biết người ngoài thấy số máy mình là gì.",
+   "cuPhap": [
+    "curl [-4|-6] ifconfig.me[/đường-dẫn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-4, --ipv4",
+     "giai": "Ép dùng IPv4 — in IP v4 dù mạng có IPv6."
+    },
+    {
+     "co": "-6, --ipv6",
+     "giai": "Ép dùng IPv6."
+    },
+    {
+     "co": "-s, --silent",
+     "giai": "Không in thanh tiến trình/lỗi (hợp khi gán vào biến)."
+    },
+    {
+     "co": "--max-time <giây>",
+     "giai": "Bỏ cuộc sau N giây nếu dịch vụ không trả lời."
+    },
+    {
+     "co": "/ip",
+     "giai": "Chỉ trả IP (giống trang gốc)."
+    },
+    {
+     "co": "/all.json",
+     "giai": "Trả JSON gồm IP, user agent, cổng nguồn…"
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem IP công khai",
+     "lenh": "curl ifconfig.me",
+     "giai": "Kết quả không có xuống dòng nên dính vào dấu nhắc; thêm `; echo` cho gọn.",
+     "ketQua": "203.0.113.45"
+    },
+    {
+     "tieuDe": "Ép IPv4, im lặng, gán vào biến",
+     "lenh": "MY_IP=$(curl -4 -s --max-time 5 ifconfig.me) && echo \"IP của tôi: $MY_IP\"",
+     "giai": "Dùng trong script cập nhật tường lửa/DNS.",
+     "ketQua": "IP của tôi: 203.0.113.45"
+    },
+    {
+     "tieuDe": "Xem đầy đủ dạng JSON",
+     "lenh": "curl -s ifconfig.me/all.json",
+     "giai": "Đọc trường bằng `jq -r .ip_addr`.",
+     "ketQua": "{\"ip_addr\":\"203.0.113.45\",\"user_agent\":\"curl/8.5.0\",\"port\":\"59202\",\"method\":\"GET\",\"mime\":\"*/*\",\"via\":\"1.1 google\",\"forwarded\":\"203.0.113.45,34.160.111.145\"}"
+    },
+    {
+     "tieuDe": "Dịch vụ dự phòng",
+     "lenh": "curl -s https://api.ipify.org",
+     "giai": "Dùng khi ifconfig.me chậm; kết quả phải trùng nhau."
+    },
+    {
+     "tieuDe": "So với IP nội bộ của máy",
+     "lenh": "ip -4 addr show",
+     "giai": "IP nội bộ (vd `192.168.1.23`) khác IP công khai — đó là NAT của router. macOS: `ipconfig getifaddr en0`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Kết quả là một địa chỉ IPv6 dài (vd 2001:db8::1)",
+     "nguyenNhan": "Mạng có IPv6 và curl ưu tiên IPv6.",
+     "sua": "Thêm `-4` nếu cần IPv4."
+    },
+    {
+     "loi": "Ra một trang HTML dài thay vì IP",
+     "nguyenNhan": "Gọi bằng trình duyệt hoặc công cụ gửi User-Agent của trình duyệt (vd `Invoke-WebRequest` cũ).",
+     "sua": "Dùng `curl` thật (`curl.exe` trên Windows) hoặc gọi `ifconfig.me/ip`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Không có curl: `dig +short myip.opendns.com @resolver1.opendns.com` cũng trả IP công khai qua DNS."
+   ],
+   "khacBiet": "Windows 10/11 có `curl.exe`; trong PowerShell: `(Invoke-RestMethod ifconfig.me/ip)`.",
+   "lienQuan": [
+    "curl",
+    "ip-addr",
+    "dig",
+    "curl-wttr",
+    "ifconfig"
+   ],
+   "muonLam": [
+    "xem ip công khai",
+    "xem ip ngoài của máy",
+    "kiểm tra vpn có hoạt động",
+    "lấy ip để mở tường lửa"
+   ],
+   "tuKhoa": [
+    "ifconfig.me",
+    "public ip",
+    "ip công khai",
+    "curl",
+    "nat",
+    "whatismyip"
+   ]
+  },
+  {
+   "slug": "pdftotext",
+   "ten": "pdftotext",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Rút chữ từ file PDF ra văn bản thuần — để tìm kiếm, đếm từ, chép nội dung hay đưa vào script.",
+   "moTa": "`pdftotext` (thuộc bộ poppler-utils) đọc lớp chữ trong PDF và ghi ra file `.txt` cùng tên, hoặc ra màn hình nếu tên file ra là `-`. Thêm `-layout` để giữ bố cục cột/bảng gần giống bản gốc. Lưu ý: PDF là ảnh scan thì không có lớp chữ — kết quả rỗng, cần OCR (vd `tesseract`/`ocrmypdf`).",
+   "lienTuong": "Như chép tay nội dung một tờ báo sang vở trắng: mất hình ảnh và kiểu chữ, nhưng chữ thì đủ để đọc và tìm.",
+   "cuPhap": [
+    "pdftotext [tuỳ chọn] <file.pdf> [file.txt | -]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f <số>",
+     "giai": "Trang bắt đầu."
+    },
+    {
+     "co": "-l <số>",
+     "giai": "Trang kết thúc."
+    },
+    {
+     "co": "-layout",
+     "giai": "Giữ bố cục vật lý (cột, bảng) theo vị trí chữ."
+    },
+    {
+     "co": "-raw",
+     "giai": "Giữ đúng thứ tự chữ trong luồng nội dung PDF."
+    },
+    {
+     "co": "-nopgbrk",
+     "giai": "Không chèn ký tự ngắt trang giữa các trang."
+    },
+    {
+     "co": "-enc <bảng mã>",
+     "giai": "Bảng mã output (mặc định UTF-8)."
+    },
+    {
+     "co": "-upw <mật khẩu>",
+     "giai": "Mật khẩu mở file (user password) với PDF có khoá."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "In toàn bộ chữ ra màn hình",
+     "lenh": "pdftotext baocao.pdf -",
+     "giai": "Dấu `-` là ghi ra stdout; giữa các trang có ký tự ngắt trang.",
+     "ketQua": "Trang 1: Gioi thieu\n\nTrang 2: Ket qua\n\nTrang 3: Ket luan"
+    },
+    {
+     "tieuDe": "Chỉ lấy trang 2",
+     "lenh": "pdftotext -f 2 -l 2 baocao.pdf -",
+     "giai": "Đặt cả `-f` lẫn `-l` để lấy đúng một trang.",
+     "ketQua": "Trang 2: Ket qua"
+    },
+    {
+     "tieuDe": "Ghi ra file giữ bố cục bảng",
+     "lenh": "pdftotext -layout bang-diem.pdf",
+     "giai": "Tạo `bang-diem.txt` cạnh file PDF."
+    },
+    {
+     "tieuDe": "Tìm một từ trong cả thư mục PDF",
+     "lenh": "for f in *.pdf; do pdftotext \"$f\" - | grep -qi \"hợp đồng\" && echo \"$f\"; done",
+     "giai": "In tên các file có chứa cụm từ."
+    },
+    {
+     "tieuDe": "Đếm số từ của luận văn",
+     "lenh": "pdftotext luan-van.pdf - | wc -w",
+     "giai": "Con số gần đúng (tính cả số trang, chú thích)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "I/O Error: Couldn't open file 'khongco.pdf': No such file or directory.",
+     "nguyenNhan": "Sai tên/đường dẫn.",
+     "sua": "Kiểm tra bằng `ls`; tên có dấu cách đặt trong ngoặc kép."
+    },
+    {
+     "loi": "Command Line Error: Incorrect password",
+     "nguyenNhan": "PDF có mật khẩu mở.",
+     "sua": "Thêm `-upw <mật khẩu>` (chỉ với file bạn có quyền mở)."
+    },
+    {
+     "loi": "File .txt rỗng hoặc toàn ký tự lạ",
+     "nguyenNhan": "PDF là ảnh scan (không có lớp chữ) hoặc dùng font nhúng không có bảng mã Unicode.",
+     "sua": "Dùng OCR: `ocrmypdf in.pdf out.pdf` rồi chạy lại pdftotext."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Cùng bộ poppler-utils: `pdfinfo` xem số trang/kích thước, `pdfimages -list` liệt kê ảnh, `pdfunite` ghép file."
+   ],
+   "khacBiet": "Cài: `sudo apt install poppler-utils`, `brew install poppler`. Windows có bản dựng poppler riêng hoặc dùng qua WSL.",
+   "lienQuan": [
+    "qpdf",
+    "pandoc",
+    "grep",
+    "wc",
+    "exiftool"
+   ],
+   "muonLam": [
+    "lấy chữ từ file pdf",
+    "chuyển pdf sang txt",
+    "tìm từ trong nhiều file pdf",
+    "đếm số từ trong pdf"
+   ],
+   "tuKhoa": [
+    "pdftotext",
+    "poppler",
+    "pdf to text",
+    "extract text",
+    "pdf"
+   ]
+  },
+  {
+   "slug": "qpdf",
+   "ten": "qpdf",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Cắt, ghép, xoay trang, đặt/gỡ mật khẩu PDF mà không làm giảm chất lượng — tất cả bằng dòng lệnh.",
+   "moTa": "`qpdf` biến đổi cấu trúc PDF ở mức trang: trích một số trang, ghép nhiều file, tách từng trang, xoay trang, mã hoá/giải mã, kiểm tra file hỏng. Nó không vẽ lại nội dung nên chữ và ảnh giữ nguyên chất lượng. Cú pháp gốc: `qpdf <file vào> [tuỳ chọn] <file ra>`; `--pages ... --` để chọn trang.",
+   "lienTuong": "Như đóng lại một cuốn sổ còng: tháo vài trang, chèn trang từ sổ khác, xoay trang ngược — giấy vẫn là giấy cũ, không in lại.",
+   "cuPhap": [
+    "qpdf <vào.pdf> [tuỳ chọn] <ra.pdf>",
+    "qpdf --empty --pages <file> [trang] [...] -- <ra.pdf>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--pages <file> [dải trang] ... --",
+     "giai": "Chọn trang từ một hoặc nhiều file; `.` là file vào; dải dạng `1-3,5`, `z` = trang cuối."
+    },
+    {
+     "co": "--empty",
+     "giai": "Dùng thay file vào khi ghép từ đầu nhiều file."
+    },
+    {
+     "co": "--split-pages",
+     "giai": "Tách mỗi trang thành một file (`%d` trong tên file ra là số trang)."
+    },
+    {
+     "co": "--rotate=[+|-]<góc>[:dải trang]",
+     "giai": "Xoay trang 90/180/270 độ, vd `--rotate=+90:1`."
+    },
+    {
+     "co": "--encrypt ... --",
+     "giai": "Đặt mật khẩu: `--encrypt --user-password=<mở> --owner-password=<chủ> --bits=256 --`."
+    },
+    {
+     "co": "--decrypt",
+     "giai": "Gỡ mã hoá (cần `--password=` nếu có mật khẩu mở)."
+    },
+    {
+     "co": "--show-npages",
+     "giai": "In số trang."
+    },
+    {
+     "co": "--check",
+     "giai": "Kiểm tra cấu trúc file có lỗi không."
+    },
+    {
+     "co": "--linearize",
+     "giai": "Tối ưu cho xem trên web (tải trang đầu trước)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đếm số trang",
+     "lenh": "qpdf --show-npages baocao.pdf",
+     "giai": "In một con số.",
+     "ketQua": "3"
+    },
+    {
+     "tieuDe": "Lấy trang 1–2 ra file mới",
+     "lenh": "qpdf baocao.pdf --pages . 1-2 -- dau.pdf",
+     "giai": "Dấu `.` nghĩa là \"file vào ở trên\"."
+    },
+    {
+     "tieuDe": "Ghép nhiều file PDF",
+     "lenh": "qpdf --empty --pages bia.pdf noi-dung.pdf phu-luc.pdf -- nop-bai.pdf",
+     "giai": "Theo đúng thứ tự liệt kê."
+    },
+    {
+     "tieuDe": "Tách mỗi trang thành một file",
+     "lenh": "qpdf --split-pages baocao.pdf trang-%d.pdf",
+     "giai": "Tạo `trang-1.pdf`, `trang-2.pdf`, `trang-3.pdf`."
+    },
+    {
+     "tieuDe": "Xoay trang 1 sang phải 90 độ",
+     "lenh": "qpdf baocao.pdf --rotate=+90:1 xoay.pdf",
+     "giai": "Bỏ `:1` để xoay mọi trang."
+    },
+    {
+     "tieuDe": "Đặt mật khẩu AES-256 cho file nộp",
+     "lenh": "qpdf --encrypt --user-password=1234 --owner-password=chu123 --bits=256 -- baocao.pdf khoa.pdf",
+     "giai": "Người mở cần `1234`. Kiểm tra bằng `qpdf --show-encryption --password=1234 khoa.pdf`."
+    },
+    {
+     "tieuDe": "Kiểm tra file có hỏng không",
+     "lenh": "qpdf --check baocao.pdf",
+     "giai": "Dòng cuối cho biết có lỗi cú pháp/luồng hay không.",
+     "ketQua": "checking baocao.pdf\nPDF Version: 1.4\nFile is not encrypted\nFile is not linearized\nNo syntax or stream encoding errors found; the file may still contain\nerrors that qpdf cannot detect"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "qpdf: khoa.pdf: invalid password",
+     "nguyenNhan": "File có mật khẩu mở mà chưa đưa (hoặc đưa sai) `--password=`.",
+     "sua": "Thêm `--password=<mật khẩu>` — chỉ với file bạn có quyền mở."
+    },
+    {
+     "loi": "qpdf: open khongco.pdf: No such file or directory",
+     "nguyenNhan": "Sai tên/đường dẫn file vào.",
+     "sua": "Kiểm tra bằng `ls`."
+    },
+    {
+     "loi": "Ghép xong file thiếu trang/sai thứ tự",
+     "nguyenNhan": "Quên dấu `--` kết thúc `--pages`, hoặc đặt dải trang sai file.",
+     "sua": "Mỗi file theo sau là dải trang của chính nó; luôn kết thúc bằng `--` trước tên file ra."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`--replace-input` ghi đè lên file gốc. Luôn ghi ra tên file mới và kiểm tra kết quả trước khi xoá bản cũ. Mật khẩu gõ trên dòng lệnh nằm lại trong lịch sử shell — xoá bằng `history -d` hoặc gõ lệnh có dấu cách đầu dòng (bash với `HISTCONTROL=ignorespace`)."
+    }
+   ],
+   "meo": [
+    "Xem hướng dẫn chi tiết một tuỳ chọn ngay trong terminal: `qpdf --help=--rotate`."
+   ],
+   "khacBiet": "Cài: `sudo apt install qpdf`, `brew install qpdf`, `winget install qpdf.qpdf` (Windows). Cú pháp như nhau.",
+   "lienQuan": [
+    "pdftotext",
+    "pandoc",
+    "exiftool",
+    "history"
+   ],
+   "muonLam": [
+    "ghép nhiều file pdf",
+    "tách trang pdf",
+    "xoay trang pdf",
+    "đặt mật khẩu cho pdf",
+    "đếm số trang pdf",
+    "gỡ mật khẩu pdf của mình"
+   ],
+   "tuKhoa": [
+    "qpdf",
+    "pdf",
+    "merge pdf",
+    "split pdf",
+    "encrypt pdf",
+    "rotate"
+   ]
+  },
+  {
+   "slug": "exiftool",
+   "ten": "exiftool",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc, sửa, xoá metadata của ảnh/video/PDF: máy chụp, ngày giờ, toạ độ GPS — và đổi tên ảnh theo ngày chụp.",
+   "moTa": "`exiftool` đọc và ghi metadata (EXIF, IPTC, XMP, GPS…) của gần như mọi loại file media. Ảnh chụp bằng điện thoại thường mang toạ độ GPS nơi chụp — trước khi đăng mạng nên kiểm tra và xoá. Khi ghi, mặc định exiftool giữ bản gốc với đuôi `_original`; thêm `-overwrite_original` để không tạo bản sao.",
+   "lienTuong": "Như mặt sau tấm ảnh ngày xưa ghi \"Đà Lạt, 20/11\" — exiftool đọc được dòng ghi đó, sửa được, và tẩy được.",
+   "cuPhap": [
+    "exiftool [tuỳ chọn] [-THẺ...] <file|thư mục...>",
+    "exiftool -THẺ=<giá trị> <file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-<Thẻ>",
+     "giai": "Chỉ đọc thẻ đó, vd `-Model`, `-DateTimeOriginal`, `-GPSPosition`; `-gps:all` mọi thẻ GPS."
+    },
+    {
+     "co": "-all=",
+     "giai": "Xoá TOÀN BỘ metadata có thể xoá."
+    },
+    {
+     "co": "-overwrite_original",
+     "giai": "Ghi thẳng vào file, không giữ bản sao `_original`."
+    },
+    {
+     "co": "-s",
+     "giai": "In tên thẻ ngắn (tên dùng được trong lệnh) thay cho mô tả."
+    },
+    {
+     "co": "-G[nhóm]",
+     "giai": "In nhóm của thẻ, vd `-G1` cho biết thẻ nằm ở `[IFD0]`, `[ExifIFD]`…"
+    },
+    {
+     "co": "-c <định dạng>",
+     "giai": "Định dạng toạ độ, vd `-c \"%.6f\"` cho số thập phân."
+    },
+    {
+     "co": "-r",
+     "giai": "Đệ quy vào thư mục con."
+    },
+    {
+     "co": "-d <định dạng>",
+     "giai": "Định dạng ngày giờ khi in/đổi tên, vd `%Y-%m-%d_%H%M%S`."
+    },
+    {
+     "co": "-csv",
+     "giai": "Xuất bảng CSV cho nhiều file."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem máy chụp, giờ chụp, vị trí",
+     "lenh": "exiftool -Make -Model -DateTimeOriginal -GPSPosition anh.jpg",
+     "giai": "Có dòng GPS Position nghĩa là ảnh lộ nơi chụp.",
+     "ketQua": "Make                            : Google\nCamera Model Name               : Pixel 8\nDate/Time Original              : 2026:11:20 08:15:00\nGPS Position                    : 21 deg 1' 42.60\" N, 105 deg 51' 15.12\" E"
+    },
+    {
+     "tieuDe": "Toạ độ dạng số thập phân để dán vào bản đồ",
+     "lenh": "exiftool -c \"%.6f\" -GPSPosition anh.jpg",
+     "giai": "Dán `21.028500, 105.854200` vào Google Maps.",
+     "ketQua": "GPS Position                    : 21.028500 N, 105.854200 E"
+    },
+    {
+     "tieuDe": "Xem tên thẻ thật và nhóm",
+     "lenh": "exiftool -s -G1 -Model -DateTimeOriginal anh.jpg",
+     "giai": "Tên ở cột 2 là tên dùng trong lệnh sửa.",
+     "ketQua": "[IFD0]          Model                           : Pixel 8\n[ExifIFD]       DateTimeOriginal                : 2026:11:20 08:15:00"
+    },
+    {
+     "tieuDe": "Xoá sạch metadata trước khi đăng mạng",
+     "lenh": "exiftool -all= anh.jpg",
+     "giai": "Giữ lại `anh.jpg_original` để phòng khi cần.",
+     "ketQua": "    1 image files updated"
+    },
+    {
+     "tieuDe": "Chỉ xoá GPS, giữ thông tin khác",
+     "lenh": "exiftool -gps:all= -overwrite_original *.jpg",
+     "giai": "Áp cho mọi ảnh JPG trong thư mục, không tạo bản sao."
+    },
+    {
+     "tieuDe": "Đổi tên ảnh theo ngày giờ chụp",
+     "lenh": "exiftool \"-FileName<DateTimeOriginal\" -d \"%Y-%m-%d_%H%M%S%%-c.%%e\" .",
+     "giai": "`%%-c` thêm hậu tố khi trùng giờ, `%%e` giữ đuôi gốc. Thử trước với `-testname` thay cho `-FileName`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Thư mục đầy file `*_original`",
+     "nguyenNhan": "Mặc định exiftool giữ bản gốc mỗi lần ghi.",
+     "sua": "Kiểm tra kết quả ổn rồi xoá bản sao bằng `exiftool -delete_original .` (hỏi xác nhận), hoặc lần sau thêm `-overwrite_original`."
+    },
+    {
+     "loi": "Error: File not found - anh.JPG",
+     "nguyenNhan": "Sai tên (Linux phân biệt hoa thường `.jpg` ≠ `.JPG`).",
+     "sua": "Kiểm tra bằng `ls`; dùng `-ext jpg` để exiftool tự lọc đuôi không phân biệt hoa thường khi chạy trên thư mục."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`-all=` kèm `-overwrite_original` xoá metadata VĨNH VIỄN (ngày chụp mất thì app thư viện ảnh sắp xếp sai). Thử trên bản sao trước. Chỉ đọc/sửa metadata ảnh của bạn hoặc được phép — không dùng để tìm vị trí người khác từ ảnh của họ."
+    }
+   ],
+   "meo": [
+    "Ảnh gửi qua Zalo/Messenger thường đã bị nén và mất EXIF; ảnh gửi dạng \"file\" hoặc qua email thì còn nguyên — kiểm tra bằng exiftool trước khi gửi."
+   ],
+   "khacBiet": "Cài: `sudo apt install libimage-exiftool-perl`, `brew install exiftool`; Windows có bản `exiftool.exe` chính thức. Cú pháp như nhau.",
+   "lienQuan": [
+    "magick",
+    "ffprobe",
+    "qpdf",
+    "file",
+    "find"
+   ],
+   "muonLam": [
+    "xem thông tin ảnh chụp",
+    "xoá vị trí gps khỏi ảnh",
+    "đổi tên ảnh theo ngày chụp",
+    "xem ảnh chụp bằng máy gì",
+    "xoá metadata trước khi đăng ảnh"
+   ],
+   "tuKhoa": [
+    "exiftool",
+    "exif",
+    "metadata",
+    "gps",
+    "photo",
+    "privacy"
+   ]
+  },
+  {
+   "slug": "ncdu",
+   "ten": "ncdu",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Quét thư mục rồi hiện danh sách tương tác thư mục/file nào chiếm nhiều dung lượng nhất — tìm \"kẻ ăn ổ đĩa\".",
+   "moTa": "`ncdu` (NCurses Disk Usage) là phiên bản tương tác của `du`: quét một lần rồi cho bạn đi lên xuống bằng phím mũi tên, sắp xếp theo dung lượng, và xoá ngay trong giao diện bằng phím `d` (có hỏi lại). Rất hợp khi ổ đĩa đầy mà không biết thủ phạm (node_modules, log, cache Docker…).",
+   "lienTuong": "Như dọn tủ quần áo có người cầm đèn soi: ngăn nào nhồi nhiều nhất được chỉ ra trước để mình dọn đúng chỗ.",
+   "cuPhap": [
+    "ncdu [tuỳ chọn] [thư mục]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-x",
+     "giai": "Chỉ quét trong cùng hệ thống file (không lan sang ổ khác/ổ mạng đang mount)."
+    },
+    {
+     "co": "--exclude <mẫu>",
+     "giai": "Bỏ qua file/thư mục khớp mẫu, vd `--exclude node_modules`."
+    },
+    {
+     "co": "-r",
+     "giai": "Chế độ chỉ đọc: tắt chức năng xoá trong giao diện (an toàn khi xem máy chủ)."
+    },
+    {
+     "co": "-o <file>",
+     "giai": "Xuất kết quả quét ra file (JSON) để xem sau hoặc ở máy khác."
+    },
+    {
+     "co": "-f <file>",
+     "giai": "Mở kết quả đã xuất bằng `-o`, không quét lại."
+    },
+    {
+     "co": "--si",
+     "giai": "Dùng đơn vị thập phân (kB = 1000) thay cho KiB."
+    },
+    {
+     "co": "-e",
+     "giai": "Thu thêm thông tin mở rộng (thời gian sửa, quyền…) — bản ncdu 1.x."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem thư mục nhà ai chiếm nhiều nhất",
+     "lenh": "ncdu ~",
+     "giai": "Phím: ↑↓ di chuyển, Enter vào thư mục, `n` sắp theo tên, `s` theo dung lượng, `?` trợ giúp, `q` thoát."
+    },
+    {
+     "tieuDe": "Quét toàn ổ hệ thống, không lan sang ổ khác",
+     "lenh": "sudo ncdu -x /",
+     "giai": "Cần sudo để đọc hết thư mục hệ thống."
+    },
+    {
+     "tieuDe": "Bỏ qua node_modules và .git",
+     "lenh": "ncdu --exclude node_modules --exclude .git ~/projects",
+     "giai": "Thấy dung lượng thực của mã nguồn."
+    },
+    {
+     "tieuDe": "Xem máy chủ an toàn, không cho xoá",
+     "lenh": "sudo ncdu -rx /var",
+     "giai": "Phím `d` bị vô hiệu."
+    },
+    {
+     "tieuDe": "Quét một lần, xem lại sau",
+     "lenh": "ncdu -o - /dev/shm/ds | head -c 300",
+     "giai": "Kết quả là JSON; lưu bằng `-o quet.json`, mở lại bằng `ncdu -f quet.json`.",
+     "ketQua": "[1,2,{\"progname\":\"ncdu\",\"progver\":\"1.19\",\"timestamp\":1795981974},\n[{\"name\":\"/dev/shm/ds\",\"asize\":460,\"dev\":76},\n{\"name\":\"wifi.png\",\"asize\":348,\"dsize\":4096},\n{\"name\":\"b.jpg_original\",\"asize\":675,\"dsize\":4096},"
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản",
+     "lenh": "ncdu --version",
+     "giai": "Ubuntu 24.04 có bản 1.x; Homebrew cài bản 2.x (cùng phím tắt cơ bản).",
+     "ketQua": "ncdu 1.19"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Nhiều thư mục hiện dấu `!` hoặc báo lỗi đọc",
+     "nguyenNhan": "Không có quyền đọc (thư mục của root/người khác).",
+     "sua": "Chạy với `sudo` nếu được phép quản trị máy đó."
+    },
+    {
+     "loi": "Quét rất lâu, dung lượng cộng dồn vô lý",
+     "nguyenNhan": "Lan sang ổ mạng/ổ ngoài hoặc `/proc` khi quét `/`.",
+     "sua": "Thêm `-x` (và `--exclude-kernfs` với ncdu 1.x trên Linux)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Phím `d` trong ncdu XOÁ VĨNH VIỄN file/thư mục đang chọn (có hỏi lại một lần, không vào thùng rác). Trên máy chủ nên dùng `-r`; chỉ xoá khi chắc chắn thứ đó tạo lại được (cache, build, log cũ)."
+    }
+   ],
+   "meo": [
+    "Dọn Docker an toàn hơn là xoá tay trong `/var/lib/docker`: xem `docker system df` rồi dùng các lệnh prune."
+   ],
+   "khacBiet": "Cài: `sudo apt install ncdu`, `brew install ncdu`. Không tương tác thì dùng `du -sh * | sort -h`. Windows: công cụ đồ hoạ như WinDirStat/WizTree.",
+   "lienQuan": [
+    "du",
+    "df",
+    "docker-system-df",
+    "find",
+    "rm",
+    "trash-put"
+   ],
+   "muonLam": [
+    "tìm thư mục chiếm nhiều dung lượng",
+    "dọn ổ đĩa đầy",
+    "xem dung lượng thư mục tương tác",
+    "tìm file lớn"
+   ],
+   "tuKhoa": [
+    "ncdu",
+    "disk usage",
+    "du",
+    "ổ đĩa đầy",
+    "cleanup"
+   ]
+  },
+  {
+   "slug": "fzf",
+   "ten": "fzf",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Bộ lọc tìm kiếm mờ tương tác: gõ vài chữ là chọn được file, lệnh cũ, nhánh git… từ danh sách dài.",
+   "moTa": "`fzf` nhận một danh sách dòng từ stdin (hoặc tự liệt kê file), hiện ô tìm kiếm, bạn gõ vài ký tự \"na ná\" là lọc ra, Enter để chọn và in dòng đã chọn ra stdout. Vì thế nó ghép được với mọi lệnh: chọn file để mở, chọn nhánh để `git switch`, chọn tiến trình để `kill`. Bật phím tắt shell thì có Ctrl+R tìm lịch sử lệnh, Ctrl+T chèn đường dẫn file.",
+   "lienTuong": "Như ô tìm kiếm danh bạ điện thoại: gõ \"ngh\" là hiện ngay \"Nguyễn Hữu\" lẫn \"Nghĩa\", khỏi cuộn cả nghìn tên.",
+   "cuPhap": [
+    "<lệnh liệt kê> | fzf [tuỳ chọn]",
+    "fzf [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-m, --multi",
+     "giai": "Chọn nhiều dòng bằng Tab / Shift+Tab."
+    },
+    {
+     "co": "-q, --query=<chuỗi>",
+     "giai": "Điền sẵn chuỗi tìm."
+    },
+    {
+     "co": "-e, --exact",
+     "giai": "Khớp chính xác thay vì khớp mờ."
+    },
+    {
+     "co": "--preview=<lệnh>",
+     "giai": "Ô xem trước; `{}` là dòng đang chọn, vd `--preview \"cat {}\"`."
+    },
+    {
+     "co": "--height=<chiều cao>",
+     "giai": "Hiện ngay dưới con trỏ với chiều cao cố định (vd `40%`) thay vì toàn màn hình."
+    },
+    {
+     "co": "--layout=reverse",
+     "giai": "Ô tìm kiếm ở trên, danh sách bên dưới."
+    },
+    {
+     "co": "-f, --filter=<chuỗi>",
+     "giai": "Không tương tác: lọc rồi in kết quả (dùng trong script)."
+    },
+    {
+     "co": "-1, --select-1",
+     "giai": "Chỉ còn một kết quả thì chọn luôn."
+    },
+    {
+     "co": "-0, --exit-0",
+     "giai": "Không có kết quả nào thì thoát ngay."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chọn file rồi mở bằng editor",
+     "lenh": "vim \"$(fzf)\"",
+     "giai": "fzf liệt kê file trong thư mục hiện tại; Enter là mở."
+    },
+    {
+     "tieuDe": "Xem trước nội dung khi chọn",
+     "lenh": "fzf --preview \"head -50 {}\" --height 60% --layout=reverse",
+     "giai": "Có `bat` thì thay `head -50 {}` bằng `bat --color=always {}` cho có màu."
+    },
+    {
+     "tieuDe": "Chuyển nhánh git bằng cách chọn",
+     "lenh": "git branch --format=\"%(refname:short)\" | fzf | xargs git switch",
+     "giai": "Gõ vài chữ của tên nhánh, Enter."
+    },
+    {
+     "tieuDe": "Lọc không tương tác trong script",
+     "lenh": "printf \"app.log\\nnginx.conf\\nmain.py\\n\" | fzf -f \"ma\"",
+     "giai": "`-f` in các dòng khớp, xếp theo độ khớp.",
+     "ketQua": "main.py"
+    },
+    {
+     "tieuDe": "Chọn nhiều file để xoá vào thùng rác",
+     "lenh": "fzf -m | xargs -r -d \"\\n\" trash-put",
+     "giai": "Tab để đánh dấu nhiều file. `-d \"\\n\"` (GNU xargs) giữ đúng tên có dấu cách."
+    },
+    {
+     "tieuDe": "Bật Ctrl+R / Ctrl+T cho bash (fzf ≥ 0.48)",
+     "lenh": "eval \"$(fzf --bash)\"",
+     "giai": "Thêm dòng này vào `~/.bashrc` (zsh: `source <(fzf --zsh)`). fzf cũ hơn (vd 0.44 trên Ubuntu 24.04) thì nạp `/usr/share/doc/fzf/examples/key-bindings.bash`."
+    },
+    {
+     "tieuDe": "Xem phiên bản để biết có `--bash` chưa",
+     "lenh": "fzf --version",
+     "giai": "Bản trong kho Ubuntu 24.04 là 0.44 (chưa có `--bash`).",
+     "ketQua": "0.44.1 (debian)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Ctrl+R vẫn là tìm lịch sử kiểu cũ",
+     "nguyenNhan": "Chưa nạp phím tắt của fzf vào shell.",
+     "sua": "Thêm dòng khởi tạo vào `~/.bashrc`/`~/.zshrc` như ví dụ rồi mở terminal mới."
+    },
+    {
+     "loi": "unknown option: --bash",
+     "nguyenNhan": "Bản fzf cũ (trước 0.48) chưa có cờ này.",
+     "sua": "Nạp file `key-bindings.bash` đi kèm gói, hoặc cài bản mới hơn (Homebrew, bản phát hành GitHub)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Ghép fzf với lệnh phá huỷ (`rm`, `kill -9`, `git branch -D`) thì một lần Enter nhầm là mất. Nên dùng `trash-put` thay `rm`, và xem lại lựa chọn (Tab đánh dấu hiện rõ) trước khi Enter."
+    }
+   ],
+   "meo": [
+    "Cú pháp tìm: `^abc` bắt đầu bằng, `abc$` kết thúc bằng, `'abc` khớp chính xác, `!abc` loại trừ, dấu cách = VÀ, `|` = HOẶC."
+   ],
+   "khacBiet": "Cài: `sudo apt install fzf`, `brew install fzf`, `winget install fzf` (chạy được trong PowerShell). Phím tắt shell khác nhau theo bản và theo shell.",
+   "lienQuan": [
+    "zoxide",
+    "fd",
+    "rg",
+    "bat",
+    "history",
+    "xargs"
+   ],
+   "muonLam": [
+    "tìm file nhanh bằng gõ vài chữ",
+    "tìm lại lệnh đã gõ",
+    "chọn nhánh git nhanh",
+    "lọc danh sách tương tác"
+   ],
+   "tuKhoa": [
+    "fzf",
+    "fuzzy finder",
+    "tìm kiếm mờ",
+    "ctrl-r",
+    "interactive"
+   ]
+  },
+  {
+   "slug": "bat",
+   "ten": "bat",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "`cat` có cánh: tô màu cú pháp, đánh số dòng, hiện thay đổi git, tự cuộn trang — để đọc code trong terminal.",
+   "moTa": "`bat` in nội dung file như `cat` nhưng có tô màu theo ngôn ngữ, số dòng, khung tên file và dấu `+`/`~` ở các dòng đã sửa so với git. File dài tự mở trong trình cuộn (less). Khi bị ống dẫn hoặc chuyển hướng, nó tự tắt trang trí và hoạt động như `cat` nên dùng trong script vẫn an toàn. Trên Ubuntu/Debian lệnh tên là `batcat`.",
+   "lienTuong": "Như đọc sách giáo khoa có tô màu phần quan trọng và đánh số trang, thay vì bản photo trắng đen.",
+   "cuPhap": [
+    "bat [tuỳ chọn] [file...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p, --plain",
+     "giai": "Bỏ khung và số dòng (vẫn tô màu); `-pp` tắt luôn trình cuộn."
+    },
+    {
+     "co": "-n, --number",
+     "giai": "Chỉ hiện số dòng, không khung."
+    },
+    {
+     "co": "-l, --language <ngôn ngữ>",
+     "giai": "Ép ngôn ngữ tô màu, vd `-l json` khi đọc từ stdin."
+    },
+    {
+     "co": "-r, --line-range <N:M>",
+     "giai": "Chỉ in dòng N đến M, vd `-r 40:60`."
+    },
+    {
+     "co": "-H, --highlight-line <N>",
+     "giai": "Tô nổi dòng N (vd dòng báo lỗi)."
+    },
+    {
+     "co": "-A, --show-all",
+     "giai": "Hiện ký tự ẩn: tab, khoảng trắng cuối dòng, xuống dòng Windows."
+    },
+    {
+     "co": "-d, --diff",
+     "giai": "Chỉ in các dòng đã sửa so với git (kèm vài dòng ngữ cảnh)."
+    },
+    {
+     "co": "--paging <auto|never|always>",
+     "giai": "Bật/tắt trình cuộn."
+    },
+    {
+     "co": "--theme <tên>",
+     "giai": "Đổi màu; xem danh sách bằng `--list-themes`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đọc file code có màu và số dòng",
+     "lenh": "bat a.py",
+     "giai": "Ubuntu gõ `batcat a.py` (hoặc tạo alias `bat`).",
+     "ketQua": "───────┬────────────────────────────────────\n       │ File: a.py\n───────┼────────────────────────────────────\n   1   │ def chao():\n   2   │     print(\"xin chao\")\n───────┴────────────────────────────────────"
+    },
+    {
+     "tieuDe": "Xem đúng đoạn quanh dòng lỗi",
+     "lenh": "bat -r 35:50 -H 42 src/server.ts",
+     "giai": "In dòng 35–50 và tô nổi dòng 42."
+    },
+    {
+     "tieuDe": "Tô màu JSON từ API",
+     "lenh": "curl -s https://api.github.com/repos/cli/cli | bat -l json",
+     "giai": "Đọc từ stdin nên phải nói rõ ngôn ngữ bằng `-l`."
+    },
+    {
+     "tieuDe": "Tìm khoảng trắng thừa và tab lẫn lộn",
+     "lenh": "bat -A config.yaml",
+     "giai": "YAML lỗi vì tab là bắt được ngay."
+    },
+    {
+     "tieuDe": "In gọn không khung (khi chép)",
+     "lenh": "bat -pp a.py",
+     "giai": "Giữ màu nhưng không khung, không cuộn.",
+     "ketQua": "def chao():\n    print(\"xin chao\")"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bat: command not found (dù đã apt install bat)",
+     "nguyenNhan": "Ubuntu/Debian đặt tên lệnh là `batcat` để tránh trùng gói khác.",
+     "sua": "Dùng `batcat` hoặc thêm `alias bat=batcat` vào `~/.bashrc`."
+    },
+    {
+     "loi": "Output đầy mã màu lạ khi ghép với lệnh khác",
+     "nguyenNhan": "Đã ép `--color=always` rồi đưa sang lệnh không hiểu mã màu.",
+     "sua": "Chỉ dùng `--color=always` khi lệnh nhận hiểu màu (vd preview của fzf); còn lại để mặc định."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Dùng làm trình xem cho man: `export MANPAGER=\"sh -c 'col -bx | bat -l man -p'\"` — trang man có màu."
+   ],
+   "khacBiet": "Cài: `brew install bat`, `sudo apt install bat` (lệnh `batcat`), `winget install sharkdp.bat`. Thay cho `cat`/`less` khi đọc; trong script cứ dùng `cat`.",
+   "lienQuan": [
+    "cat",
+    "less",
+    "fzf",
+    "eza",
+    "git-diff"
+   ],
+   "muonLam": [
+    "xem file code có tô màu",
+    "đọc file có số dòng",
+    "xem đoạn code quanh dòng lỗi",
+    "tìm tab và khoảng trắng thừa"
+   ],
+   "tuKhoa": [
+    "bat",
+    "batcat",
+    "cat",
+    "syntax highlight",
+    "tô màu"
+   ]
+  },
+  {
+   "slug": "eza",
+   "ten": "eza",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "`ls` hiện đại: màu theo loại file, cây thư mục, trạng thái git, icon — đọc danh sách file dễ hơn hẳn.",
+   "moTa": "`eza` (nhánh tiếp nối của `exa` đã ngừng phát triển) liệt kê file như `ls` nhưng tô màu quyền/dung lượng, có chế độ cây (`--tree`), cột trạng thái git (`--git`) và icon (cần font Nerd Font). Kích thước mặc định đã dễ đọc (k, M, G). Chú ý một số cờ KHÁC `ls`: `-h` là in dòng tiêu đề chứ không phải \"human readable\".",
+   "lienTuong": "Như kệ sách có dán nhãn màu theo môn: liếc qua là biết ngăn nào sách Toán, ngăn nào sách Văn.",
+   "cuPhap": [
+    "eza [tuỳ chọn] [đường dẫn...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l, --long",
+     "giai": "Dạng bảng chi tiết: quyền, dung lượng, chủ, ngày sửa."
+    },
+    {
+     "co": "-a, --all",
+     "giai": "Hiện cả file ẩn (bắt đầu bằng `.`)."
+    },
+    {
+     "co": "-T, --tree",
+     "giai": "Hiện dạng cây thư mục."
+    },
+    {
+     "co": "-L, --level <độ sâu>",
+     "giai": "Giới hạn độ sâu khi dùng `--tree`."
+    },
+    {
+     "co": "--git",
+     "giai": "Thêm cột trạng thái git của từng file (trong repo)."
+    },
+    {
+     "co": "-s, --sort <trường>",
+     "giai": "Sắp xếp theo `name`, `size`, `modified`, `extension`…"
+    },
+    {
+     "co": "-r, --reverse",
+     "giai": "Đảo thứ tự sắp xếp."
+    },
+    {
+     "co": "-h, --header",
+     "giai": "Thêm dòng tiêu đề cột (KHÔNG phải human-readable như `ls -h`)."
+    },
+    {
+     "co": "--group-directories-first",
+     "giai": "Đưa thư mục lên trước file."
+    },
+    {
+     "co": "-D, --only-dirs",
+     "giai": "Chỉ liệt kê thư mục."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê chi tiết có tiêu đề cột",
+     "lenh": "eza -l --header",
+     "giai": "Dung lượng đã ở dạng dễ đọc.",
+     "ketQua": "Permissions Size User Date Modified Name\n.rw-r--r--   675 root 29 Nov 19:48  2026-11-20_081500.jpg\n.rw-r--r--    34 root 29 Nov 19:49  a.py"
+    },
+    {
+     "tieuDe": "Cây thư mục 2 cấp, bỏ qua file trong .gitignore",
+     "lenh": "eza --tree --level=2 --git-ignore",
+     "giai": "Thay cho lệnh `tree`; không lạc vào node_modules."
+    },
+    {
+     "tieuDe": "Xem trạng thái git từng file",
+     "lenh": "eza -l --git",
+     "giai": "Cột git: `M` đã sửa, `N` mới, `-` không đổi (chỉ hiện trong repo git)."
+    },
+    {
+     "tieuDe": "File lớn nhất lên đầu",
+     "lenh": "eza -l --sort=size -r",
+     "giai": "Mặc định sắp tăng dần; `-r` đảo lại.",
+     "ketQua": ".rw-r--r-- 109k root 29 Nov 19:48 video.mp4\n.rw-r--r--  84k root 29 Nov 19:48 nho.mp4\n.rw-r--r--  70k root 29 Nov 19:48 cat.mp4"
+    },
+    {
+     "tieuDe": "Thư mục trước, kèm file ẩn",
+     "lenh": "eza -la --group-directories-first",
+     "giai": "Hợp làm alias `ll`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "`eza -lh` không ra dung lượng kiểu 1.2M như `ls -lh`",
+     "nguyenNhan": "Ở eza `-h` là `--header`; dung lượng vốn đã dễ đọc sẵn.",
+     "sua": "Bỏ thói quen `-h`; dùng `eza -l` (thêm `-B`/`--bytes` nếu muốn số byte)."
+    },
+    {
+     "loi": "Icon hiện thành ô vuông/dấu hỏi",
+     "nguyenNhan": "Font của terminal không có ký tự icon.",
+     "sua": "Cài một Nerd Font và chọn trong terminal, hoặc bỏ `--icons`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm alias vào `~/.bashrc`: `alias ll=\"eza -la --git --group-directories-first\"` — nhưng trong script vẫn dùng `ls` để chạy được trên mọi máy."
+   ],
+   "khacBiet": "Cài: `brew install eza`, `sudo apt install eza` (Ubuntu 24.04+), `winget install eza-community.eza`. Thay cho `ls`/`tree`; công cụ cũ `exa` đã ngừng bảo trì.",
+   "lienQuan": [
+    "ls",
+    "tree",
+    "bat",
+    "du",
+    "git-status"
+   ],
+   "muonLam": [
+    "liệt kê file có màu",
+    "xem cây thư mục",
+    "xem trạng thái git từng file",
+    "sắp xếp file theo dung lượng"
+   ],
+   "tuKhoa": [
+    "eza",
+    "exa",
+    "ls",
+    "tree",
+    "git status",
+    "icons"
+   ]
+  },
+  {
+   "slug": "tldr",
+   "ten": "tldr",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Trang hướng dẫn rút gọn do cộng đồng viết: mỗi lệnh vài ví dụ hay dùng nhất, đọc trong 30 giây.",
+   "moTa": "`tldr <lệnh>` in một trang ngắn gồm mô tả một dòng và 5–8 ví dụ thực tế — bổ sung cho `man` vốn đầy đủ nhưng dài. Nội dung từ dự án tldr-pages, được tải về máy và cập nhật định kỳ. Có nhiều chương trình client (Python, Node, Rust `tealdeer`, Haskell…), cách gọi cơ bản giống nhau nhưng cờ phụ có thể khác.",
+   "lienTuong": "Nếu `man` là cuốn giáo trình 300 trang thì `tldr` là tờ phao thi một mặt giấy — đủ dùng ngay.",
+   "cuPhap": [
+    "tldr [tuỳ chọn] <lệnh>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --update",
+     "giai": "Tải/cập nhật bộ trang về máy."
+    },
+    {
+     "co": "-p, --platform <hđh>",
+     "giai": "Ưu tiên trang của một hệ điều hành: `linux`, `osx`, `windows`…"
+    },
+    {
+     "co": "-L, --language <mã>",
+     "giai": "Ngôn ngữ ưu tiên (tuỳ client và tuỳ trang đã được dịch)."
+    },
+    {
+     "co": "-v, --version",
+     "giai": "In phiên bản client."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh cách dùng tar",
+     "lenh": "tldr tar",
+     "giai": "Mỗi ví dụ có một dòng mô tả và một dòng lệnh mẫu."
+    },
+    {
+     "tieuDe": "Tải bộ trang lần đầu / cập nhật",
+     "lenh": "tldr --update",
+     "giai": "Cần mạng; nên chạy định kỳ."
+    },
+    {
+     "tieuDe": "Xem bản trang dành cho macOS",
+     "lenh": "tldr -p osx date",
+     "giai": "Lệnh `date` của macOS khác Linux nên có trang riêng."
+    },
+    {
+     "tieuDe": "Lệnh không có trang",
+     "lenh": "tldr khongcoxyz",
+     "giai": "Chưa có trang cho lệnh đó (hoặc chưa tải bộ trang).",
+     "ketQua": "No tldr entry for khongcoxyz"
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản client",
+     "lenh": "tldr --version",
+     "giai": "Gói `tldr` của Ubuntu 24.04 là client viết bằng Haskell.",
+     "ketQua": "0.9.2"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No tldr entry for <lệnh>",
+     "nguyenNhan": "Chưa tải bộ trang, bộ trang cũ, hoặc lệnh chưa có trang.",
+     "sua": "Chạy `tldr --update`; vẫn không có thì dùng `man <lệnh>` hoặc `<lệnh> --help`."
+    },
+    {
+     "loi": "Cờ trong hướng dẫn trên mạng không chạy",
+     "nguyenNhan": "Mỗi client tldr có bộ cờ riêng ngoài phần cơ bản.",
+     "sua": "Xem `tldr --help` của client bạn đang cài."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Không muốn cài gì: mở trang web tldr.inc (giao diện web của tldr-pages) hoặc dùng `curl cheat.sh/tar`."
+   ],
+   "khacBiet": "Cài: `sudo apt install tldr`, `brew install tlrc` hoặc `brew install tealdeer`, `pip install tldr`, `npm install -g tldr`. Tên lệnh đều là `tldr`.",
+   "lienQuan": [
+    "man",
+    "apropos",
+    "curl"
+   ],
+   "muonLam": [
+    "xem ví dụ nhanh của một lệnh",
+    "tra cách dùng lệnh ngắn gọn",
+    "quên cú pháp tar"
+   ],
+   "tuKhoa": [
+    "tldr",
+    "cheatsheet",
+    "man",
+    "examples",
+    "tealdeer"
+   ]
+  },
+  {
+   "slug": "man",
+   "ten": "man",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở trang hướng dẫn chính thức (manual) của lệnh, file cấu hình hay hàm hệ thống — tài liệu gốc luôn có sẵn.",
+   "moTa": "`man <lệnh>` mở trang hướng dẫn đầy đủ trong trình cuộn (less): mô tả, mọi tuỳ chọn, ví dụ, file liên quan. Trang chia theo mục (section): 1 lệnh người dùng, 5 định dạng file cấu hình, 8 lệnh quản trị… nên `man 5 crontab` khác `man crontab`. Trong trang: `/từ` để tìm, `n` tìm tiếp, `q` thoát.",
+   "lienTuong": "Như sách hướng dẫn sử dụng đi kèm hộp thiết bị: dày và khô, nhưng là thứ chính hãng, đúng nhất.",
+   "cuPhap": [
+    "man [mục] <tên>",
+    "man -k <từ khoá>"
+   ],
+   "tuyChon": [
+    {
+     "co": "<số mục>",
+     "giai": "Chọn mục: `1` lệnh, `5` file cấu hình, `7` khái niệm, `8` lệnh quản trị."
+    },
+    {
+     "co": "-k <từ khoá>",
+     "giai": "Tìm trang có từ khoá trong tên/mô tả (giống `apropos`)."
+    },
+    {
+     "co": "-f <tên>",
+     "giai": "In mô tả một dòng của trang (giống `whatis`)."
+    },
+    {
+     "co": "-a",
+     "giai": "Mở lần lượt mọi trang trùng tên ở các mục."
+    },
+    {
+     "co": "-w",
+     "giai": "Chỉ in đường dẫn file trang man."
+    },
+    {
+     "co": "-P <trình cuộn>",
+     "giai": "Dùng trình cuộn khác, vd `-P cat` để in thẳng ra (ghép với grep)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đọc hướng dẫn của ls",
+     "lenh": "man ls",
+     "giai": "Phím: Space trang sau, `b` trang trước, `/sort` tìm chữ \"sort\", `n` tìm tiếp, `q` thoát."
+    },
+    {
+     "tieuDe": "Xem định dạng file crontab (mục 5)",
+     "lenh": "man 5 crontab",
+     "giai": "`man crontab` mặc định mở mục 1 (lệnh `crontab`), không phải cú pháp file."
+    },
+    {
+     "tieuDe": "Mô tả một dòng",
+     "lenh": "man -f ls",
+     "giai": "Nhanh khi chỉ muốn biết lệnh làm gì.",
+     "ketQua": "ls (1)               - list directory contents"
+    },
+    {
+     "tieuDe": "Tìm lệnh theo việc cần làm",
+     "lenh": "man -k \"copy files\"",
+     "giai": "Không nhớ tên lệnh thì tìm theo mô tả.",
+     "ketQua": "cp (1)               - copy files and directories\ncpio (1)             - copy files to and from archives"
+    },
+    {
+     "tieuDe": "Tra nhanh một cờ mà không mở trình cuộn",
+     "lenh": "man -P cat tar | grep -A2 -- \"--exclude\"",
+     "giai": "In cả trang rồi lọc; `--` để grep không hiểu `--exclude` là cờ của nó."
+    },
+    {
+     "tieuDe": "Biết trang man nằm ở đâu",
+     "lenh": "man -w ls",
+     "giai": "Đường dẫn khác nhau theo HĐH.",
+     "ketQua": "/usr/share/man/man1/ls.1.gz"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No manual entry for <lệnh>",
+     "nguyenNhan": "Lệnh không có trang man, gói tài liệu chưa cài, hoặc container/Ubuntu bản tối giản (minimized) đã bỏ man.",
+     "sua": "Thử `<lệnh> --help` hoặc `tldr <lệnh>`; trên Ubuntu tối giản chạy `unminimize` (nếu phù hợp) hoặc cài gói `man-db`."
+    },
+    {
+     "loi": "man cd báo không có trang",
+     "nguyenNhan": "`cd`, `export`, `alias` là lệnh có sẵn (builtin) của shell.",
+     "sua": "Dùng `help cd` (bash) hoặc `man bash` rồi tìm `/cd`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trang man ghi `ls(1)` nghĩa là lệnh `ls` ở mục 1 — gặp `crontab(5)` hãy gõ `man 5 crontab`."
+   ],
+   "khacBiet": "macOS có `man` (trang BSD — cờ của lệnh khác GNU, nên luôn tra man ngay trên máy mình). Windows không có man; PowerShell dùng `Get-Help <lệnh>`, cmd dùng `<lệnh> /?`.",
+   "lienQuan": [
+    "apropos",
+    "tldr",
+    "less",
+    "get-help",
+    "type"
+   ],
+   "muonLam": [
+    "đọc hướng dẫn lệnh",
+    "tra cờ của một lệnh",
+    "tìm lệnh theo mô tả",
+    "xem cú pháp file cấu hình"
+   ],
+   "tuKhoa": [
+    "man",
+    "manual",
+    "man page",
+    "documentation",
+    "help"
+   ]
+  },
+  {
+   "slug": "apropos",
+   "ten": "apropos",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tìm lệnh theo từ khoá trong mô tả trang man — khi biết việc cần làm nhưng quên tên lệnh.",
+   "moTa": "`apropos <từ khoá>` (tương đương `man -k`) tìm trong tên và mô tả một dòng của mọi trang man, in danh sách \"tên (mục) - mô tả\". Hữu ích kiểu \"lệnh nào nén file nhỉ?\". Kết quả dựa trên cơ sở dữ liệu chỉ mục của man; máy mới cài có thể cần dựng lại chỉ mục.",
+   "lienTuong": "Như hỏi cô thủ thư \"có sách nào nói về nén file không?\" — cô tra mục lục và đưa danh sách tên sách.",
+   "cuPhap": [
+    "apropos [tuỳ chọn] <từ khoá...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-s <mục>",
+     "giai": "(man-db, Linux) Chỉ tìm trong mục nhất định, vd `-s 1` chỉ lệnh người dùng, `-s 8` lệnh quản trị."
+    },
+    {
+     "co": "-e, --exact",
+     "giai": "(man-db, Linux) Khớp đúng nguyên từ."
+    },
+    {
+     "co": "-a, --and",
+     "giai": "(man-db, Linux) Chỉ hiện trang khớp TẤT CẢ từ khoá."
+    },
+    {
+     "co": "-l, --long",
+     "giai": "(man-db, Linux) Không cắt ngắn dòng mô tả theo bề rộng màn hình."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm lệnh liên quan đến nén",
+     "lenh": "apropos compress",
+     "giai": "Ra danh sách lệnh như `gzip`, `xz`, `zstd`…"
+    },
+    {
+     "tieuDe": "Tìm lệnh sao chép file",
+     "lenh": "apropos \"copy files\"",
+     "giai": "Cụm có dấu cách đặt trong ngoặc kép.",
+     "ketQua": "cp (1)               - copy files and directories\ncpio (1)             - copy files to and from archives"
+    },
+    {
+     "tieuDe": "Chỉ lấy lệnh người dùng (mục 1)",
+     "lenh": "apropos -s 1 network",
+     "giai": "Bỏ bớt hàm thư viện (mục 3) làm rối kết quả."
+    },
+    {
+     "tieuDe": "Phải khớp cả hai từ",
+     "lenh": "apropos -a list directory",
+     "giai": "Thu hẹp kết quả.",
+     "ketQua": "dir (1)              - list directory contents\nls (1)               - list directory contents\nvdir (1)             - list directory contents"
+    },
+    {
+     "tieuDe": "Dựng lại chỉ mục khi kết quả trống (Linux)",
+     "lenh": "sudo mandb",
+     "giai": "macOS dùng `sudo /usr/libexec/makewhatis` (bản macOS mới có thể đã tự làm)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "khongcoxyz: nothing appropriate.",
+     "nguyenNhan": "(man-db trên Linux) Không trang nào khớp, hoặc chỉ mục man chưa được dựng.",
+     "sua": "Thử từ khoá tiếng Anh khác; dựng lại chỉ mục bằng `sudo mandb`."
+    },
+    {
+     "loi": "Kết quả hàng trăm dòng hàm C/OpenSSL",
+     "nguyenNhan": "Tìm trong mọi mục, kể cả thư viện lập trình (mục 3).",
+     "sua": "Thêm `-s 1` (Linux) hoặc lọc bằng `grep \"(1)\"`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Mô tả trang man viết bằng tiếng Anh — tìm bằng từ tiếng Anh như \"disk\", \"user\", \"network\", \"compress\"."
+   ],
+   "khacBiet": "macOS: `apropos` chính là `man -k`, kết quả gộp nhiều tên trên một dòng và không có các cờ `-s/-e/-a/-l` kiểu man-db. PowerShell: `Get-Help *từ-khoá*` hoặc `Get-Command *từ-khoá*`.",
+   "lienQuan": [
+    "man",
+    "tldr",
+    "which",
+    "type",
+    "get-command"
+   ],
+   "muonLam": [
+    "tìm lệnh theo chức năng",
+    "quên tên lệnh",
+    "tìm lệnh nén file",
+    "tra lệnh theo từ khoá"
+   ],
+   "tuKhoa": [
+    "apropos",
+    "man -k",
+    "whatis",
+    "search commands",
+    "manual"
+   ]
+  },
+  {
+   "slug": "clear",
+   "ten": "clear",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xoá sạch màn hình terminal để làm việc cho gọn (phím tắt Ctrl+L).",
+   "moTa": "`clear` xoá chữ trên màn hình và đưa dấu nhắc lên dòng đầu. Bản ncurses mới trên Linux mặc định xoá cả phần cuộn ngược (scrollback); thêm `-x` để giữ lại lịch sử cuộn. Lệnh chỉ dọn màn hình — không xoá lịch sử lệnh và không ảnh hưởng chương trình đang chạy. Terminal bị rối ký tự (lỡ `cat` file nhị phân) thì dùng `reset`.",
+   "lienTuong": "Như lau bảng trước khi giảng phần mới — chữ cũ mất khỏi bảng, nhưng vở ghi (lịch sử) vẫn còn.",
+   "cuPhap": [
+    "clear [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-x",
+     "giai": "(ncurses ≥ 6.1, Linux) Không xoá phần cuộn ngược — vẫn cuộn lên xem được."
+    },
+    {
+     "co": "-T <loại terminal>",
+     "giai": "Chỉ định loại terminal thay cho biến `$TERM`."
+    },
+    {
+     "co": "-V",
+     "giai": "(Linux) In phiên bản ncurses."
+    },
+    {
+     "co": "Ctrl+L",
+     "giai": "Phím tắt của shell — dọn màn hình mà không cần gõ lệnh (giữ dòng đang gõ dở)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dọn màn hình",
+     "lenh": "clear",
+     "giai": "Hoặc nhấn Ctrl+L."
+    },
+    {
+     "tieuDe": "Dọn nhưng vẫn cuộn lên xem lại được (Linux)",
+     "lenh": "clear -x",
+     "giai": "Hợp khi muốn màn hình gọn mà không mất output cũ."
+    },
+    {
+     "tieuDe": "Kiểm tra loại terminal mà clear dựa vào",
+     "lenh": "echo $TERM",
+     "giai": "`clear` tra mã điều khiển theo biến này.",
+     "ketQua": "xterm-256color"
+    },
+    {
+     "tieuDe": "Xem phiên bản ncurses (Linux)",
+     "lenh": "clear -V",
+     "giai": "Cờ `-x` cần ncurses 6.1 trở lên.",
+     "ketQua": "ncurses 6.4.20240113"
+    },
+    {
+     "tieuDe": "Terminal bị rối chữ sau khi lỡ cat file nhị phân",
+     "lenh": "reset",
+     "giai": "Khởi tạo lại terminal; `clear` không sửa được trường hợp này."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "TERM environment variable not set.",
+     "nguyenNhan": "Chạy trong môi trường không có biến `TERM` (cron, `docker exec` không `-t`, script CI).",
+     "sua": "Chạy với `-T xterm` hoặc đặt `export TERM=xterm-256color`; trong script thường không cần `clear`."
+    },
+    {
+     "loi": "clear xong vẫn cuộn lên thấy chữ cũ (macOS)",
+     "nguyenNhan": "Bản `clear` cũ của macOS/terminal không xoá scrollback.",
+     "sua": "Terminal.app/iTerm2: nhấn Cmd+K để xoá cả phần cuộn ngược."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong `tmux`, `clear` chỉ dọn ô hiện tại; xoá lịch sử cuộn của ô thì dùng lệnh `tmux clear-history`."
+   ],
+   "khacBiet": "Windows: cmd dùng `cls`; PowerShell có `Clear-Host` (bí danh `cls`, `clear`). macOS: Cmd+K trong Terminal xoá sạch hơn `clear`.",
+   "lienQuan": [
+    "cls",
+    "exit",
+    "history",
+    "tmux"
+   ],
+   "muonLam": [
+    "xoá màn hình terminal",
+    "dọn terminal",
+    "sửa terminal bị rối chữ"
+   ],
+   "tuKhoa": [
+    "clear",
+    "cls",
+    "ctrl+l",
+    "reset",
+    "terminal"
+   ]
+  },
+  {
+   "slug": "exit",
+   "ten": "exit",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Thoát shell hiện tại (đóng terminal, rời phiên SSH, ra khỏi container) và trả về mã thoát cho script.",
+   "moTa": "`exit` là lệnh có sẵn của shell: kết thúc shell đang chạy. Ở terminal thường thì cửa sổ đóng; trong phiên `ssh` thì quay về máy mình; trong `sudo -i`, `su` hay `docker exec -it ... bash` thì về shell trước đó. Trong script, `exit <n>` dừng script và báo mã thoát: `0` là thành công, khác `0` là lỗi — CI và các lệnh `&&` dựa vào con số này.",
+   "lienTuong": "Như bước ra khỏi phòng và đóng cửa; nếu bạn đang ở \"phòng trong\" (ssh, sudo) thì chỉ ra tới phòng ngoài thôi.",
+   "cuPhap": [
+    "exit [mã]"
+   ],
+   "tuyChon": [
+    {
+     "co": "[mã]",
+     "giai": "Mã thoát 0–255. Không ghi thì lấy mã của lệnh vừa chạy."
+    },
+    {
+     "co": "Ctrl+D",
+     "giai": "Gửi \"hết dữ liệu\" cho shell — tác dụng như `exit` khi dòng lệnh đang trống."
+    },
+    {
+     "co": "logout",
+     "giai": "Thoát shell đăng nhập (login shell), vd phiên SSH."
+    },
+    {
+     "co": "$?",
+     "giai": "Biến chứa mã thoát của lệnh vừa chạy — để kiểm tra sau `exit` của script con."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Rời phiên SSH về máy mình",
+     "lenh": "exit",
+     "giai": "Shell từ xa đóng, kết nối kết thúc.",
+     "ketQua": "logout\nConnection to 192.168.1.50 closed."
+    },
+    {
+     "tieuDe": "Thoát khỏi root sau sudo -i",
+     "lenh": "exit",
+     "giai": "Dấu nhắc từ `#` trở về `$` của user thường — đừng ở lâu trong root."
+    },
+    {
+     "tieuDe": "Thử mã thoát",
+     "lenh": "bash -c 'exit 3'; echo $?",
+     "giai": "Shell con thoát với mã 3, `$?` in ra 3.",
+     "ketQua": "3"
+    },
+    {
+     "tieuDe": "Script dừng khi thiếu tham số",
+     "lenh": "if [ -z \"$1\" ]; then echo \"Cách dùng: $0 <file>\" >&2; exit 1; fi",
+     "giai": "In hướng dẫn ra stderr và báo lỗi (mã 1) cho lệnh gọi."
+    },
+    {
+     "tieuDe": "Ra khỏi container đang vào bằng docker exec",
+     "lenh": "exit",
+     "giai": "Chỉ thoát shell trong container; container vẫn chạy (khác với thoát shell chính của `docker run -it`)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "There are stopped jobs.",
+     "nguyenNhan": "Còn tiến trình đang tạm dừng (Ctrl+Z) trong shell.",
+     "sua": "Xem bằng `jobs`, đưa về `fg` để kết thúc đàng hoàng; gõ `exit` lần nữa sẽ thoát và các job đó bị dừng."
+    },
+    {
+     "loi": "Gõ `exit` trong script được `source` làm đóng luôn terminal",
+     "nguyenNhan": "`source file.sh` chạy trong chính shell hiện tại, nên `exit` thoát shell của bạn.",
+     "sua": "Trong script dùng để `source`, dùng `return` thay cho `exit`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Phiên SSH bị treo không gõ được: nhấn Enter, rồi `~` rồi `.` để ngắt kết nối từ phía máy mình."
+   ],
+   "khacBiet": "cmd: `exit` (`exit /b 1` để thoát riêng file .bat với mã 1). PowerShell: `exit` / `exit 1`, mã thoát xem bằng `$LASTEXITCODE`.",
+   "lienQuan": [
+    "ssh",
+    "jobs",
+    "clear",
+    "su",
+    "sudo",
+    "history"
+   ],
+   "muonLam": [
+    "thoát terminal",
+    "thoát khỏi ssh",
+    "thoát root",
+    "trả mã lỗi trong script"
+   ],
+   "tuKhoa": [
+    "exit",
+    "logout",
+    "exit code",
+    "ctrl+d",
+    "mã thoát"
+   ]
+  },
+  {
+   "slug": "zoxide",
+   "ten": "zoxide",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "`cd` thông minh: nhớ các thư mục bạn hay vào, gõ `z shop` là nhảy thẳng tới ~/projects/shop-api.",
+   "moTa": "`zoxide` ghi nhớ mỗi thư mục bạn `cd` vào và chấm điểm theo tần suất + độ gần đây (frecency). Sau khi bật trong shell, lệnh `z <vài chữ>` nhảy tới thư mục khớp điểm cao nhất, `zi` mở danh sách chọn bằng fzf. Thư mục mới phải được vào ít nhất một lần thì zoxide mới biết.",
+   "lienTuong": "Như bác xe ôm quen khách: chỉ cần nói \"về nhà\" là bác chở đúng ngõ, không cần đọc địa chỉ đầy đủ.",
+   "cuPhap": [
+    "z <từ khoá...>",
+    "zi [từ khoá]",
+    "zoxide <lệnh-con>"
+   ],
+   "tuyChon": [
+    {
+     "co": "init <shell>",
+     "giai": "In đoạn khởi tạo cho shell (`bash`, `zsh`, `fish`…); `--cmd cd` để thay luôn lệnh `cd`."
+    },
+    {
+     "co": "z <từ khoá>",
+     "giai": "Nhảy tới thư mục khớp nhất; nhiều từ khoá thì khớp theo thứ tự."
+    },
+    {
+     "co": "zi <từ khoá>",
+     "giai": "Chọn tương tác (cần fzf)."
+    },
+    {
+     "co": "query -l, --list",
+     "giai": "Liệt kê các thư mục khớp; `-s, --score` kèm điểm."
+    },
+    {
+     "co": "add <thư mục>",
+     "giai": "Thêm thư mục vào cơ sở dữ liệu mà không cần cd."
+    },
+    {
+     "co": "remove <thư mục>",
+     "giai": "Gỡ thư mục khỏi cơ sở dữ liệu."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bật zoxide cho bash",
+     "lenh": "echo 'eval \"$(zoxide init bash)\"' >> ~/.bashrc && source ~/.bashrc",
+     "giai": "zsh: `eval \"$(zoxide init zsh)\"` trong `~/.zshrc`."
+    },
+    {
+     "tieuDe": "Nhảy tới thư mục hay vào",
+     "lenh": "z shop",
+     "giai": "Tới `~/projects/shop-api` nếu đã từng vào."
+    },
+    {
+     "tieuDe": "Xem điểm các thư mục",
+     "lenh": "zoxide query -ls",
+     "giai": "Điểm càng cao càng được ưu tiên.",
+     "ketQua": "   8.0 /home/sv/projects/shop-api\n   4.0 /home/sv/projects/blog"
+    },
+    {
+     "tieuDe": "Từ khoá không khớp thư mục nào",
+     "lenh": "zoxide query khongco",
+     "giai": "Chưa từng vào thư mục nào có tên như vậy.",
+     "ketQua": "zoxide: no match found"
+    },
+    {
+     "tieuDe": "Chọn trong danh sách",
+     "lenh": "zi proj",
+     "giai": "Mở fzf liệt kê thư mục có chữ \"proj\"."
+    },
+    {
+     "tieuDe": "Thay hẳn lệnh cd",
+     "lenh": "eval \"$(zoxide init bash --cmd cd)\"",
+     "giai": "`cd shop` vừa hoạt động như cd thường, vừa nhảy thông minh."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "z: command not found",
+     "nguyenNhan": "Đã cài nhưng chưa thêm dòng `zoxide init` vào file cấu hình shell.",
+     "sua": "Thêm `eval \"$(zoxide init bash)\"` (hoặc zsh) rồi mở terminal mới."
+    },
+    {
+     "loi": "zoxide: no match found",
+     "nguyenNhan": "Thư mục chưa từng được vào kể từ khi bật zoxide.",
+     "sua": "`cd` vào một lần bằng đường dẫn đầy đủ, hoặc `zoxide add <thư mục>`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`z -` quay lại thư mục trước; `z ..` vẫn chạy như `cd ..`."
+   ],
+   "khacBiet": "Cài: `sudo apt install zoxide`, `brew install zoxide`, `winget install ajeetdsouza.zoxide` (PowerShell: thêm `Invoke-Expression (& { (zoxide init powershell | Out-String) })` vào `$PROFILE`). Thay thế cho `autojump`, `z.sh`.",
+   "lienQuan": [
+    "cd",
+    "fzf",
+    "pwd",
+    "alias",
+    "eza"
+   ],
+   "muonLam": [
+    "chuyển thư mục nhanh",
+    "nhảy tới thư mục hay dùng",
+    "cd thông minh",
+    "khỏi gõ đường dẫn dài"
+   ],
+   "tuKhoa": [
+    "zoxide",
+    "z",
+    "cd",
+    "jump",
+    "autojump",
+    "frecency"
+   ]
+  },
+  {
+   "slug": "trash-put",
+   "ten": "trash-put",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xoá file vào Thùng rác thay vì xoá vĩnh viễn như rm — lỡ tay còn khôi phục được.",
+   "moTa": "`trash-put` (bộ trash-cli) chuyển file/thư mục vào Thùng rác chuẩn FreeDesktop (`~/.local/share/Trash`), cùng thùng rác mà trình quản lý file GNOME/KDE dùng. Đi kèm có `trash-list` (xem), `trash-restore` (khôi phục), `trash-empty` (đổ rác), `trash-rm` (xoá hẳn một mục trong thùng). Thói quen tốt: dùng `trash-put` cho việc dọn dẹp hằng ngày, chỉ dùng `rm` khi thật chắc.",
+   "lienTuong": "Như bỏ giấy vào sọt rác dưới gầm bàn: chưa đổ sọt thì vẫn nhặt lại được, khác với cho vào máy huỷ.",
+   "cuPhap": [
+    "trash-put [tuỳ chọn] <file...>",
+    "trash-list",
+    "trash-restore [đường dẫn]",
+    "trash-empty [số ngày]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-v, --verbose",
+     "giai": "In từng file đã chuyển vào thùng rác."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Im lặng bỏ qua file không tồn tại."
+    },
+    {
+     "co": "-i, --interactive",
+     "giai": "Hỏi trước mỗi file."
+    },
+    {
+     "co": "--trash-dir <thư mục>",
+     "giai": "Dùng thùng rác ở thư mục chỉ định."
+    },
+    {
+     "co": "trash-list",
+     "giai": "Liệt kê file trong thùng kèm ngày xoá và đường dẫn gốc."
+    },
+    {
+     "co": "trash-restore",
+     "giai": "Chọn số thứ tự để khôi phục về đúng chỗ cũ."
+    },
+    {
+     "co": "trash-empty [N]",
+     "giai": "Đổ rác; có `N` thì chỉ xoá mục cũ hơn N ngày. `--dry-run` để xem trước."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xoá vào thùng rác có thông báo",
+     "lenh": "trash-put -v bao-cao-cu.docx",
+     "giai": "File chưa mất, chỉ chuyển chỗ.",
+     "ketQua": "trash-put: 'bao-cao-cu.docx' trashed in ~/.local/share/Trash"
+    },
+    {
+     "tieuDe": "Xem trong thùng rác có gì",
+     "lenh": "trash-list",
+     "giai": "Ngày giờ xoá và đường dẫn gốc.",
+     "ketQua": "2026-11-29 19:50:12 /home/sv/docs/bao-cao-cu.docx"
+    },
+    {
+     "tieuDe": "Khôi phục file",
+     "lenh": "trash-restore",
+     "giai": "Gõ số thứ tự rồi Enter; file về đúng thư mục cũ.",
+     "ketQua": "   0 2026-11-29 19:50:12 /home/sv/docs/bao-cao-cu.docx\nWhat file to restore [0..0]: 0"
+    },
+    {
+     "tieuDe": "Đổ rác cũ hơn 30 ngày",
+     "lenh": "trash-empty 30",
+     "giai": "Thêm `--dry-run` trước để xem sẽ xoá gì."
+    },
+    {
+     "tieuDe": "Thay rm bằng trash-put cho thói quen an toàn",
+     "lenh": "echo \"alias del='trash-put -v'\" >> ~/.bashrc",
+     "giai": "Gõ `del file` thay `rm file`. Không nên alias đè `rm` vì script khác vẫn cần `rm` thật."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "trash-put: cannot trash non existent 'khongco.txt'",
+     "nguyenNhan": "Sai tên/đường dẫn.",
+     "sua": "Kiểm tra bằng `ls`; dùng `-f` nếu muốn bỏ qua im lặng."
+    },
+    {
+     "loi": "Ổ đĩa không trống ra sau khi xoá",
+     "nguyenNhan": "File vẫn nằm trong thùng rác (ổ USB/ổ khác có thùng `.Trash-<uid>` riêng).",
+     "sua": "Đổ rác bằng `trash-empty` khi đã chắc."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`trash-empty` (không kèm số ngày) xoá VĨNH VIỄN mọi thứ trong thùng rác. Chạy `trash-list` hoặc `trash-empty --dry-run` trước."
+    }
+   ],
+   "meo": [
+    "Trên máy chủ không có giao diện, thùng rác vẫn chiếm ổ đĩa — hẹn `trash-empty 30` bằng cron để tự dọn."
+   ],
+   "khacBiet": "Cài: `sudo apt install trash-cli`, `brew install trash-cli`. macOS 14 trở lên có sẵn lệnh `trash` đưa vào Thùng rác của Finder. PowerShell không có sẵn; `Remove-Item` xoá thẳng.",
+   "lienQuan": [
+    "rm",
+    "ncdu",
+    "find",
+    "crontab",
+    "shred"
+   ],
+   "muonLam": [
+    "xoá file vào thùng rác",
+    "khôi phục file đã xoá",
+    "xoá an toàn không mất hẳn",
+    "dọn thùng rác bằng lệnh"
+   ],
+   "tuKhoa": [
+    "trash-put",
+    "trash-cli",
+    "trash",
+    "thùng rác",
+    "restore",
+    "undelete"
+   ]
+  },
+  {
+   "slug": "units",
+   "ten": "units",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đổi đơn vị đủ loại: dặm sang km, inch sang cm, GiB sang MB, km/h sang m/s, °F sang °C.",
+   "moTa": "`units` biết hàng nghìn đơn vị và tự kiểm tra thứ nguyên (không cho đổi mét sang giây). Gõ `units \"<giá trị đơn vị>\" <đơn vị đích>` là ra kết quả: dòng `*` là kết quả nhân, dòng `/` là hệ số ngược. Đổi nhiệt độ phải dùng hàm `tempF(…)`, `tempC(…)` vì đó không phải phép nhân đơn thuần. Linux dùng GNU units; macOS có sẵn bản BSD đơn giản hơn.",
+   "lienTuong": "Như bảng quy đổi in cuối sách Vật lý, nhưng tra được cả \"bao nhiêu MB trong 1 GiB\" lẫn \"60 km/h là bao nhiêu m/s\".",
+   "cuPhap": [
+    "units [tuỳ chọn] [\"<có>\" [\"<muốn>\"]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --terse",
+     "giai": "Chỉ in con số kết quả (gọn cho script)."
+    },
+    {
+     "co": "-1, --one-line",
+     "giai": "(GNU) Chỉ in dòng kết quả, bỏ dòng hệ số ngược."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "(GNU) In dạng câu đầy đủ \"5 miles = 8.04672 km\"."
+    },
+    {
+     "co": "-o, --output-format <định dạng>",
+     "giai": "Định dạng số kiểu printf, vd `-o %.2f`."
+    },
+    {
+     "co": "tempF(<n>) / tempC(<n>)",
+     "giai": "(GNU) Hàm đổi nhiệt độ có gốc khác 0."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dặm sang km",
+     "lenh": "units \"5 miles\" km",
+     "giai": "Dòng `*` là đáp án: 5 dặm = 8.04672 km.",
+     "ketQua": "\t* 8.04672\n\t/ 0.12427424"
+    },
+    {
+     "tieuDe": "Chỉ lấy con số",
+     "lenh": "units -t \"60 km/hour\" \"m/s\"",
+     "giai": "Gọn để gán biến trong script.",
+     "ketQua": "16.666667"
+    },
+    {
+     "tieuDe": "Đổi °F sang °C (GNU units)",
+     "lenh": "units -t \"tempF(100)\" tempC",
+     "giai": "Viết `\"100 degF\"` sẽ bị hiểu là CHÊNH LỆCH nhiệt độ, ra kết quả sai.",
+     "ketQua": "37.777778"
+    },
+    {
+     "tieuDe": "GiB sang MB (ổ cứng ghi theo 1000)",
+     "lenh": "units -t \"1 GiB\" MB",
+     "giai": "Giải thích vì sao ổ \"500 GB\" chỉ hiện ~465 GiB.",
+     "ketQua": "1073.7418"
+    },
+    {
+     "tieuDe": "Chế độ tương tác",
+     "lenh": "units",
+     "giai": "Hỏi lần lượt `You have:` và `You want:`; Ctrl+D để thoát."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "conformability error",
+     "nguyenNhan": "Hai đơn vị khác thứ nguyên (vd đổi `kg` sang `m`).",
+     "sua": "Kiểm tra lại đơn vị đích; dòng báo lỗi in thứ nguyên của từng bên để so."
+    },
+    {
+     "loi": "unknown unit 'tempF(100)'",
+     "nguyenNhan": "Đang dùng `units` bản BSD của macOS, không có hàm nhiệt độ.",
+     "sua": "Cài GNU units: `brew install gnu-units`, rồi gọi `gunits -t \"tempF(100)\" tempC`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Tiền tệ trong GNU units chỉ là số liệu cũ đi kèm gói (cập nhật bằng `units_cur` nếu có) — đừng dùng để đổi tiền thật."
+   ],
+   "khacBiet": "Linux: GNU units (`sudo apt install units`). macOS: `/usr/bin/units` bản BSD (có `-t`, thiếu hàm nhiệt độ); GNU units qua Homebrew tên `gunits`. Windows không có sẵn.",
+   "lienQuan": [
+    "bc",
+    "cal",
+    "date",
+    "df"
+   ],
+   "muonLam": [
+    "đổi đơn vị đo",
+    "đổi dặm sang km",
+    "đổi độ f sang độ c",
+    "đổi gib sang mb",
+    "đổi km/h sang m/s"
+   ],
+   "tuKhoa": [
+    "units",
+    "unit conversion",
+    "đổi đơn vị",
+    "converter",
+    "gnu units"
+   ]
+  },
+  {
+   "slug": "speedtest-cli",
+   "ten": "speedtest-cli",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đo tốc độ mạng (ping, tải xuống, tải lên) qua máy chủ Speedtest.net ngay trong terminal.",
+   "moTa": "`speedtest-cli` là công cụ mã nguồn mở (Python) đo tốc độ tới máy chủ Speedtest.net gần nhất: ping, tốc độ download và upload. Hợp để kiểm tra máy chủ/VPS không có trình duyệt, hoặc ghi log tốc độ mạng theo giờ. Kết quả là ước lượng, có thể thấp hơn ứng dụng chính thức `speedtest` của Ookla.",
+   "lienTuong": "Như bấm đồng hồ cho xe chạy một quãng đường thử: biết được đường hôm nay thông hay tắc.",
+   "cuPhap": [
+    "speedtest-cli [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--simple",
+     "giai": "Chỉ in 3 dòng: Ping, Download, Upload."
+    },
+    {
+     "co": "--list",
+     "giai": "Liệt kê máy chủ theo khoảng cách (kèm ID)."
+    },
+    {
+     "co": "--server <ID>",
+     "giai": "Đo với máy chủ chỉ định (lấy ID từ `--list`)."
+    },
+    {
+     "co": "--bytes",
+     "giai": "Hiện theo byte (MB/s) thay vì bit (Mbit/s)."
+    },
+    {
+     "co": "--json / --csv",
+     "giai": "Xuất kết quả cho script/ghi log."
+    },
+    {
+     "co": "--no-upload / --no-download",
+     "giai": "Bỏ một chiều đo cho nhanh."
+    },
+    {
+     "co": "--secure",
+     "giai": "Dùng HTTPS khi liên lạc với máy chủ Speedtest."
+    },
+    {
+     "co": "--share",
+     "giai": "Tạo ảnh kết quả trên speedtest.net và in link chia sẻ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đo nhanh, kết quả gọn",
+     "lenh": "speedtest-cli --simple",
+     "giai": "Mất khoảng 20–40 giây.",
+     "ketQua": "Ping: 26.972 ms\nDownload: 148.78 Mbit/s\nUpload: 92.50 Mbit/s"
+    },
+    {
+     "tieuDe": "Đổi sang MB/s cho dễ hình dung tốc độ tải file",
+     "lenh": "speedtest-cli --simple --bytes",
+     "giai": "1 MB/s ≈ 8 Mbit/s."
+    },
+    {
+     "tieuDe": "Chọn máy chủ cụ thể",
+     "lenh": "speedtest-cli --list | head -5",
+     "giai": "Lấy ID ở đầu dòng rồi `speedtest-cli --server <ID>`."
+    },
+    {
+     "tieuDe": "Ghi log tốc độ dạng CSV",
+     "lenh": "speedtest-cli --csv >> ~/toc-do-mang.csv",
+     "giai": "Đặt cron chạy mỗi giờ để có bằng chứng khi báo nhà mạng; `--csv-header` in dòng tiêu đề một lần."
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản",
+     "lenh": "speedtest-cli --version",
+     "giai": "Dòng đầu là phiên bản công cụ, dòng hai là Python.",
+     "ketQua": "speedtest-cli 2.1.3\nPython 3.12.3"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: HTTP Error 403: Forbidden",
+     "nguyenNhan": "Máy chủ cấu hình Speedtest.net từ chối client cũ/không chính thức, hoặc mạng chặn.",
+     "sua": "Thử `--secure`, cập nhật lên bản mới, hoặc dùng ứng dụng chính thức `speedtest` của Ookla."
+    },
+    {
+     "loi": "Kết quả thấp hơn hẳn gói cước",
+     "nguyenNhan": "Đo qua Wi-Fi yếu, máy chủ quá xa, hoặc máy đang tải việc khác.",
+     "sua": "Đo bằng dây LAN, chọn máy chủ trong nước bằng `--server`, đo vài lần lấy trung bình."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mỗi lần đo tải và đẩy hàng chục–hàng trăm MB. Trên 4G/gói dữ liệu giới hạn hoặc VPS tính tiền băng thông, đừng đặt cron đo quá dày."
+    }
+   ],
+   "meo": [
+    "Đo tốc độ trong mạng LAN giữa hai máy của mình (không qua internet) thì dùng `iperf3`."
+   ],
+   "khacBiet": "Cài: `sudo apt install speedtest-cli`, `brew install speedtest-cli`, `pip install speedtest-cli` (chạy được cả Windows). Ứng dụng chính thức của Ookla tên là `speedtest` (cờ khác).",
+   "lienQuan": [
+    "iperf3",
+    "ping",
+    "curl",
+    "mtr",
+    "crontab"
+   ],
+   "muonLam": [
+    "đo tốc độ mạng",
+    "kiểm tra tốc độ internet trên server",
+    "đo ping và download",
+    "ghi log tốc độ mạng"
+   ],
+   "tuKhoa": [
+    "speedtest-cli",
+    "speedtest",
+    "bandwidth",
+    "tốc độ mạng",
+    "ping",
+    "download speed"
+   ]
+  },
+  {
+   "slug": "figlet",
+   "ten": "figlet",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Biến chữ thường thành chữ khổng lồ vẽ bằng ký tự ASCII — làm banner cho script, MOTD máy chủ, README.",
+   "moTa": "`figlet` vẽ chuỗi chữ thành \"chữ to\" ghép từ ký tự ASCII theo nhiều kiểu font (`standard`, `slant`, `big`, `banner`…). Hay dùng làm lời chào khi SSH vào máy chủ (MOTD), banner đầu script, hoặc trang trí README. Font chỉ hỗ trợ chữ Latin không dấu.",
+   "lienTuong": "Như kẻ khẩu hiệu bằng phấn trên bảng lớp: vẫn là chữ cái, chỉ to và \"nghệ\" hơn.",
+   "cuPhap": [
+    "figlet [tuỳ chọn] [chuỗi]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f <font>",
+     "giai": "Chọn font, vd `slant`, `small`, `big`, `banner`, `shadow`."
+    },
+    {
+     "co": "-w <cột>",
+     "giai": "Bề rộng tối đa của output (mặc định 80)."
+    },
+    {
+     "co": "-t",
+     "giai": "Dùng bề rộng của terminal hiện tại."
+    },
+    {
+     "co": "-c",
+     "giai": "Căn giữa."
+    },
+    {
+     "co": "-r",
+     "giai": "Căn phải."
+    },
+    {
+     "co": "-k",
+     "giai": "Giãn chữ (kerning) thay vì ép dính."
+    },
+    {
+     "co": "-I2",
+     "giai": "In thư mục chứa font."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chữ to kiểu mặc định",
+     "lenh": "figlet Hello",
+     "giai": "Font `standard`.",
+     "ketQua": " _   _      _ _       \n| | | | ___| | | ___  \n| |_| |/ _ \\ | |/ _ \\ \n|  _  |  __/ | | (_) |\n|_| |_|\\___|_|_|\\___/"
+    },
+    {
+     "tieuDe": "Font nhỏ gọn",
+     "lenh": "figlet -f small Ok",
+     "giai": "Hợp làm banner ngắn trong log.",
+     "ketQua": "  ___  _   \n / _ \\| |__\n| (_) | / /\n \\___/|_\\_\\"
+    },
+    {
+     "tieuDe": "Liệt kê font có sẵn",
+     "lenh": "ls \"$(figlet -I2)\"",
+     "giai": "Mỗi file `.flf` là một font; dùng tên không đuôi cho `-f`."
+    },
+    {
+     "tieuDe": "Lời chào khi SSH vào máy chủ",
+     "lenh": "figlet -f slant \"web-01\" | sudo tee /etc/motd",
+     "giai": "Ghi đè `/etc/motd` — xem nội dung cũ bằng `cat /etc/motd` trước (Ubuntu còn ghép thêm thông điệp từ `/etc/update-motd.d/`)."
+    },
+    {
+     "tieuDe": "Căn giữa theo bề rộng terminal",
+     "lenh": "figlet -t -c \"DEPLOY OK\"",
+     "giai": "In cuối script deploy cho dễ thấy."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "figlet: slantt: Unable to open font file",
+     "nguyenNhan": "Sai tên font.",
+     "sua": "Xem danh sách bằng `ls \"$(figlet -I2)\"` (hoặc `showfigfonts` để xem mẫu từng font)."
+    },
+    {
+     "loi": "Chữ tiếng Việt có dấu bị vỡ/mất dấu",
+     "nguyenNhan": "Font FIGlet chỉ có ký tự ASCII.",
+     "sua": "Viết không dấu cho banner."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm màu cầu vồng: `figlet Hello | lolcat` (cài gói `lolcat`).",
+    "`toilet` là công cụ tương tự, có thêm hiệu ứng màu và đọc được font FIGlet."
+   ],
+   "khacBiet": "Cài: `sudo apt install figlet`, `brew install figlet`. Windows: không có sẵn, dùng qua WSL hoặc thư viện Python `pyfiglet`.",
+   "lienQuan": [
+    "echo",
+    "tee",
+    "neofetch",
+    "cat"
+   ],
+   "muonLam": [
+    "tạo chữ ascii to",
+    "làm banner cho terminal",
+    "tạo lời chào ssh",
+    "trang trí readme bằng chữ ascii"
+   ],
+   "tuKhoa": [
+    "figlet",
+    "ascii art",
+    "banner",
+    "motd",
+    "text art"
+   ]
+  },
+  {
+   "slug": "asciinema",
+   "ten": "asciinema",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Ghi lại phiên terminal thành file văn bản nhỏ (.cast) để phát lại, chia sẻ hoặc nhúng vào trang web.",
+   "moTa": "`asciinema rec` ghi mọi thứ hiện trên terminal kèm thời gian thành file `.cast` (JSON, chỉ vài KB) — nhẹ hơn video rất nhiều và người xem còn chép được chữ. `asciinema play` phát lại ngay trong terminal; `upload` đưa lên asciinema.org để lấy link. Hợp để ghi lại thao tác cài đặt, demo CLI, nộp bài thực hành.",
+   "lienTuong": "Như ghi âm buổi học thay vì quay phim: nhẹ hơn hẳn, nghe lại đủ ý, lại chép được chữ.",
+   "cuPhap": [
+    "asciinema rec [tuỳ chọn] [file.cast]",
+    "asciinema play [tuỳ chọn] <file.cast>"
+   ],
+   "tuyChon": [
+    {
+     "co": "rec [file]",
+     "giai": "Bắt đầu ghi; kết thúc bằng `exit` hoặc Ctrl+D."
+    },
+    {
+     "co": "-i, --idle-time-limit <giây>",
+     "giai": "Rút ngắn những đoạn ngồi im dài hơn N giây (khi ghi hoặc khi phát)."
+    },
+    {
+     "co": "-t, --title <tiêu đề>",
+     "giai": "Đặt tiêu đề cho bản ghi."
+    },
+    {
+     "co": "-c, --command <lệnh>",
+     "giai": "Ghi một lệnh cụ thể thay vì cả shell."
+    },
+    {
+     "co": "--overwrite / --append",
+     "giai": "Ghi đè / ghi nối vào file `.cast` đã có."
+    },
+    {
+     "co": "play <file>",
+     "giai": "Phát lại; `-s, --speed <hệ số>` tua nhanh, Space tạm dừng."
+    },
+    {
+     "co": "cat <file>",
+     "giai": "In toàn bộ output của bản ghi ra terminal."
+    },
+    {
+     "co": "upload <file>",
+     "giai": "Tải lên asciinema.org và in link."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ghi lại phiên làm bài",
+     "lenh": "asciinema rec -i 2 -t \"Lab 3 - Docker\" lab3.cast",
+     "giai": "Làm việc như bình thường, xong gõ `exit`.",
+     "ketQua": "asciinema: recording asciicast to lab3.cast\nasciinema: press <ctrl-d> or type \"exit\" when you're done"
+    },
+    {
+     "tieuDe": "Phát lại nhanh gấp đôi",
+     "lenh": "asciinema play -s 2 lab3.cast",
+     "giai": "Space tạm dừng, Ctrl+C thoát."
+    },
+    {
+     "tieuDe": "Chỉ ghi một lệnh",
+     "lenh": "asciinema rec -c \"npm test\" test-run.cast",
+     "giai": "Bản ghi dừng khi lệnh chạy xong."
+    },
+    {
+     "tieuDe": "Xem lại toàn bộ chữ đã in",
+     "lenh": "asciinema cat lab3.cast | less -R",
+     "giai": "`-R` để less hiểu mã màu."
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản",
+     "lenh": "asciinema --version",
+     "giai": "Ubuntu 24.04 có bản 2.x (Python); Homebrew cài bản 3.x (viết lại bằng Rust) — một số cờ khác.",
+     "ketQua": "asciinema 2.4.0"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Bản ghi có những đoạn dài ngồi im",
+     "nguyenNhan": "Lúc ghi dừng lại suy nghĩ/đọc tài liệu.",
+     "sua": "Ghi với `-i 2`, hoặc phát với `asciinema play -i 2`."
+    },
+    {
+     "loi": "Lệnh `upload` hỏi đăng nhập/liên kết tài khoản",
+     "nguyenNhan": "Bản ghi tải lên gắn với mã cài đặt trên máy, cần liên kết tài khoản để quản lý.",
+     "sua": "Chạy `asciinema auth` và mở link in ra để gắn vào tài khoản (hoặc chỉ giữ file cục bộ)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Bản ghi lưu NGUYÊN VĂN mọi thứ hiện trên màn hình: mật khẩu gõ hiện ra, token trong `cat .env`, IP máy chủ… `asciinema upload` đưa lên mạng công khai theo mặc định. Xem lại bằng `asciinema cat` trước khi chia sẻ; đừng mở file bí mật trong lúc ghi."
+    }
+   ],
+   "meo": [
+    "Muốn ra GIF để dán vào README: dùng công cụ `agg` (asciinema gif generator) chuyển file `.cast`."
+   ],
+   "khacBiet": "Cài: `sudo apt install asciinema` (2.x), `brew install asciinema` (3.x), `pipx install asciinema`. Windows không hỗ trợ trực tiếp (dùng WSL).",
+   "lienQuan": [
+    "tmux",
+    "screen",
+    "ffmpeg",
+    "history",
+    "less"
+   ],
+   "muonLam": [
+    "ghi lại thao tác terminal",
+    "quay màn hình terminal nhẹ",
+    "chia sẻ demo dòng lệnh",
+    "phát lại phiên terminal"
+   ],
+   "tuKhoa": [
+    "asciinema",
+    "terminal recording",
+    "cast",
+    "demo",
+    "screencast"
+   ]
+  },
+  {
+   "slug": "pandoc",
+   "ten": "pandoc",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chuyển đổi tài liệu giữa Markdown, Word (.docx), HTML, PDF, LaTeX, EPUB… chỉ bằng một lệnh.",
+   "moTa": "`pandoc` đọc tài liệu ở một định dạng, hiểu cấu trúc (tiêu đề, danh sách, bảng, chú thích) và ghi ra định dạng khác. Hay dùng: viết báo cáo bằng Markdown rồi xuất Word theo mẫu của trường (`--reference-doc`), xuất HTML, hoặc PDF (cần cài LaTeX hay một PDF engine khác). Định dạng thường được đoán theo đuôi file; chỉ rõ bằng `-f`/`-t`.",
+   "lienTuong": "Như phiên dịch viên đa ngôn ngữ cho giấy tờ: đưa bản Markdown, nhận lại bản Word đúng mẫu, nội dung không đổi.",
+   "cuPhap": [
+    "pandoc [tuỳ chọn] <file vào...> -o <file ra>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-o, --output=<file>",
+     "giai": "File ra; đuôi file quyết định định dạng (`.docx`, `.html`, `.pdf`…)."
+    },
+    {
+     "co": "-f, --from=<định dạng>",
+     "giai": "Định dạng vào, vd `markdown`, `docx`, `html`."
+    },
+    {
+     "co": "-t, --to=<định dạng>",
+     "giai": "Định dạng ra khi không có đuôi để đoán (vd ghi ra stdout)."
+    },
+    {
+     "co": "-s, --standalone",
+     "giai": "Tạo tài liệu hoàn chỉnh (HTML có `<head>`…), không chỉ đoạn nội dung."
+    },
+    {
+     "co": "--toc",
+     "giai": "Tự tạo mục lục."
+    },
+    {
+     "co": "-N, --number-sections",
+     "giai": "Đánh số chương mục 1, 1.1, 1.2…"
+    },
+    {
+     "co": "--reference-doc=<file.docx>",
+     "giai": "Dùng kiểu chữ/lề của file Word mẫu."
+    },
+    {
+     "co": "--pdf-engine=<engine>",
+     "giai": "Chọn bộ dựng PDF: `xelatex` (hỗ trợ tiếng Việt tốt), `pdflatex`, `wkhtmltopdf`, `typst`…"
+    },
+    {
+     "co": "-M, --metadata=<khoá:giá trị>",
+     "giai": "Đặt metadata, vd `-M title=\"Báo cáo\"`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Markdown sang Word",
+     "lenh": "pandoc bao-cao.md -o bao-cao.docx",
+     "giai": "Tiêu đề `#` thành Heading 1, bảng Markdown thành bảng Word."
+    },
+    {
+     "tieuDe": "Xuất Word theo mẫu của khoa, có mục lục và đánh số",
+     "lenh": "pandoc bao-cao.md --reference-doc=mau-khoa.docx --toc -N -o bao-cao.docx",
+     "giai": "Font, cỡ chữ, lề lấy theo `mau-khoa.docx`."
+    },
+    {
+     "tieuDe": "Xem nhanh HTML sinh ra",
+     "lenh": "echo \"# Xin chào\" | pandoc -t html",
+     "giai": "Đọc từ stdin, ghi HTML ra màn hình.",
+     "ketQua": "<h1 id=\"xin-chào\">Xin chào</h1>"
+    },
+    {
+     "tieuDe": "Định dạng chữ đậm, nghiêng",
+     "lenh": "echo \"**đậm** và *nghiêng*\" | pandoc -f markdown -t html",
+     "giai": "Thấy rõ Markdown được dịch thành thẻ nào.",
+     "ketQua": "<p><strong>đậm</strong> và <em>nghiêng</em></p>"
+    },
+    {
+     "tieuDe": "Word sang Markdown (lấy cả ảnh)",
+     "lenh": "pandoc tai-lieu.docx --extract-media=./anh -o tai-lieu.md",
+     "giai": "Ảnh trong Word được tách ra thư mục `anh/`."
+    },
+    {
+     "tieuDe": "Xuất PDF có tiếng Việt",
+     "lenh": "pandoc bao-cao.md --pdf-engine=xelatex -V mainfont=\"Times New Roman\" -o bao-cao.pdf",
+     "giai": "Cần cài TeX Live/MiKTeX và font đó; `-V` đặt biến cho mẫu LaTeX."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "pdflatex not found. Please select a different --pdf-engine or install pdflatex",
+     "nguyenNhan": "Xuất PDF cần LaTeX (hoặc engine khác) mà máy chưa cài.",
+     "sua": "Cài TeX Live (`sudo apt install texlive-xetex`) / MacTeX, rồi dùng `--pdf-engine=xelatex`; hoặc xuất `.docx`/`.html` rồi in PDF."
+    },
+    {
+     "loi": "PDF mất dấu tiếng Việt hoặc lỗi ký tự Unicode",
+     "nguyenNhan": "`pdflatex` không hỗ trợ Unicode tốt.",
+     "sua": "Dùng `--pdf-engine=xelatex` (hoặc `lualatex`) kèm `-V mainfont=...` có đủ dấu."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ghi tuỳ chọn vào một file YAML rồi chạy `pandoc -d cau-hinh.yaml` để lần nào xuất cũng giống nhau."
+   ],
+   "khacBiet": "Cài: `sudo apt install pandoc`, `brew install pandoc`, `winget install JohnMacFarlane.Pandoc`. Bản trong apt của Ubuntu thường cũ hơn bản mới nhất.",
+   "lienQuan": [
+    "pdftotext",
+    "qpdf",
+    "magick",
+    "cat"
+   ],
+   "muonLam": [
+    "chuyển markdown sang word",
+    "chuyển word sang markdown",
+    "xuất báo cáo pdf từ markdown",
+    "tạo mục lục tự động",
+    "xuất word theo mẫu"
+   ],
+   "tuKhoa": [
+    "pandoc",
+    "markdown",
+    "docx",
+    "convert document",
+    "latex",
+    "pdf"
+   ]
+  },
+  {
+   "slug": "xdg-open",
+   "ten": "open/xdg-open",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở file, thư mục hoặc link bằng ứng dụng mặc định từ terminal: `open` trên macOS, `xdg-open` trên Linux.",
+   "moTa": "Gõ `open bao-cao.pdf` (macOS) hay `xdg-open bao-cao.pdf` (Linux có giao diện) là file mở bằng đúng app bạn hay dùng khi bấm đúp, URL mở bằng trình duyệt mặc định, thư mục mở bằng Finder/trình quản lý file. `open` của macOS có thêm nhiều cờ (chọn app, hiện trong Finder); `xdg-open` chỉ nhận đúng một đối số.",
+   "lienTuong": "Như bấm đúp vào biểu tượng, nhưng làm từ bàn phím khi tay đang ở terminal.",
+   "cuPhap": [
+    "open [tuỳ chọn] <file|thư mục|URL>   (macOS)",
+    "xdg-open <file|thư mục|URL>   (Linux)"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a <ứng dụng>",
+     "giai": "(macOS) Mở bằng app chỉ định, vd `-a \"Visual Studio Code\"`."
+    },
+    {
+     "co": "-R",
+     "giai": "(macOS) Hiện file trong Finder thay vì mở."
+    },
+    {
+     "co": "-e",
+     "giai": "(macOS) Mở bằng TextEdit."
+    },
+    {
+     "co": "-t",
+     "giai": "(macOS) Mở bằng trình soạn văn bản mặc định."
+    },
+    {
+     "co": "-n",
+     "giai": "(macOS) Mở thêm một bản (instance) mới của app."
+    },
+    {
+     "co": "-W",
+     "giai": "(macOS) Chờ app đóng mới trả lại terminal."
+    },
+    {
+     "co": "-g",
+     "giai": "(macOS) Mở nhưng không đưa app lên trước."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở thư mục hiện tại trong trình quản lý file",
+     "lenh": "open .",
+     "giai": "Linux: `xdg-open .`."
+    },
+    {
+     "tieuDe": "Mở trang web bằng trình duyệt mặc định",
+     "lenh": "xdg-open https://example.com",
+     "giai": "macOS: `open https://example.com`."
+    },
+    {
+     "tieuDe": "Mở file PDF",
+     "lenh": "open bao-cao.pdf",
+     "giai": "Mở bằng Preview hoặc app PDF mặc định."
+    },
+    {
+     "tieuDe": "Mở bằng app cụ thể (macOS)",
+     "lenh": "open -a \"Visual Studio Code\" .",
+     "giai": "Tên app đúng như trong thư mục Applications."
+    },
+    {
+     "tieuDe": "Hiện file trong Finder (macOS)",
+     "lenh": "open -R ~/Downloads/bai-tap.zip",
+     "giai": "Finder mở thư mục chứa và chọn sẵn file."
+    },
+    {
+     "tieuDe": "File không tồn tại (macOS)",
+     "lenh": "open /khongco.pdf",
+     "giai": "Kiểm tra lại đường dẫn.",
+     "ketQua": "The file /khongco.pdf does not exist."
+    },
+    {
+     "tieuDe": "File không tồn tại (Linux)",
+     "lenh": "xdg-open /khongco.pdf",
+     "giai": "Thông báo của xdg-open.",
+     "ketQua": "xdg-open: file '/khongco.pdf' does not exist"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "xdg-open: no method available for opening 'https://example.com'",
+     "nguyenNhan": "Máy không có giao diện (máy chủ, container, WSL chưa cấu hình) nên không có app nào để mở.",
+     "sua": "Mở trên máy có giao diện; trên WSL dùng `wslview` (gói wslu) hoặc `explorer.exe .`."
+    },
+    {
+     "loi": "Mở nhầm app (vd PDF mở bằng GIMP)",
+     "nguyenNhan": "Liên kết loại file mặc định chưa đúng.",
+     "sua": "Linux: `xdg-mime default org.gnome.Evince.desktop application/pdf`; macOS: Get Info → Open with → Change All."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt alias trên Linux cho giống Mac: `alias open=xdg-open`."
+   ],
+   "khacBiet": "macOS: `open` (nhiều cờ). Linux: `xdg-open` (gói xdg-utils, chỉ một đối số). Windows: `start <file>` trong cmd, `Invoke-Item`/`ii` trong PowerShell, `explorer.exe .` mở thư mục.",
+   "lienQuan": [
+    "open",
+    "code",
+    "pbcopy",
+    "xclip"
+   ],
+   "muonLam": [
+    "mở file bằng app mặc định",
+    "mở thư mục hiện tại",
+    "mở link từ terminal",
+    "hiện file trong finder"
+   ],
+   "tuKhoa": [
+    "open",
+    "xdg-open",
+    "default app",
+    "finder",
+    "start"
+   ]
+  },
+  {
+   "slug": "neofetch",
+   "ten": "neofetch",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Hiện tóm tắt thông tin máy (HĐH, kernel, CPU, RAM, shell…) kèm logo ASCII của hệ điều hành.",
+   "moTa": "`neofetch` in một khung tóm tắt cấu hình máy bên cạnh logo ASCII của distro — cách nhanh để biết máy đang chạy gì, hay chụp màn hình khoe \"setup\". Dự án neofetch đã ngừng phát triển (lưu trữ năm 2024); thay thế đang được duy trì và nhanh hơn là `fastfetch` với cách dùng tương tự.",
+   "lienTuong": "Như tờ \"lý lịch\" dán trên vỏ máy ở cửa hàng: liếc qua là biết chip gì, RAM bao nhiêu, chạy hệ gì.",
+   "cuPhap": [
+    "neofetch [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--off",
+     "giai": "Tắt logo, chỉ in thông tin."
+    },
+    {
+     "co": "--stdout",
+     "giai": "Tắt màu và logo — hợp để dán vào báo cáo lỗi/ghi file."
+    },
+    {
+     "co": "--ascii_distro <tên>",
+     "giai": "Đổi logo sang distro khác (vd `arch`, `ubuntu`)."
+    },
+    {
+     "co": "--disable <mục...>",
+     "giai": "Ẩn một số dòng thông tin, vd `--disable packages`."
+    },
+    {
+     "co": "--config none",
+     "giai": "Chạy không dùng file cấu hình (khi cấu hình lỗi)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem thông tin máy",
+     "lenh": "neofetch",
+     "giai": "Logo distro bên trái, thông tin bên phải."
+    },
+    {
+     "tieuDe": "In dạng chữ thuần để dán vào báo cáo lỗi",
+     "lenh": "neofetch --stdout",
+     "giai": "Không màu, không logo.",
+     "ketQua": "sv@laptop\n---------\nOS: Ubuntu 24.04.5 LTS x86_64\nKernel: 6.8.0-49-generic\nUptime: 1 day, 10 hours, 26 mins\nPackages: 1159 (dpkg)\nShell: bash 5.2.21\nCPU: (10)\nMemory: 2704MiB / 7934MiB"
+    },
+    {
+     "tieuDe": "Ẩn dòng số gói",
+     "lenh": "neofetch --off --disable packages",
+     "giai": "Gọn khi chụp màn hình."
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản",
+     "lenh": "neofetch --version",
+     "giai": "7.1.0 là bản cuối cùng.",
+     "ketQua": "Neofetch 7.1.0"
+    },
+    {
+     "tieuDe": "Thay bằng fastfetch",
+     "lenh": "fastfetch",
+     "giai": "Cài `brew install fastfetch` hoặc từ kho của distro (Ubuntu 24.04 chưa có sẵn trong kho chính)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Thiếu dòng GPU/CPU hoặc hiện sai",
+     "nguyenNhan": "neofetch không còn được cập nhật, không nhận ra phần cứng mới.",
+     "sua": "Dùng `fastfetch`; hoặc tra trực tiếp bằng `lscpu`, `lspci`, `free -h`."
+    },
+    {
+     "loi": "neofetch: command not found",
+     "nguyenNhan": "Chưa cài (một số distro mới đã bỏ gói).",
+     "sua": "`sudo apt install neofetch` (Ubuntu 24.04 còn có) hoặc chuyển sang `fastfetch`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ảnh chụp neofetch có tên user và tên máy — che đi nếu không muốn lộ khi đăng mạng."
+   ],
+   "khacBiet": "macOS cài bằng `brew install neofetch` (hoặc `fastfetch`). Windows: `fastfetch` có bản Windows (`winget install fastfetch`).",
+   "lienQuan": [
+    "uname",
+    "lscpu",
+    "free",
+    "sw-vers",
+    "hostnamectl",
+    "figlet"
+   ],
+   "muonLam": [
+    "xem thông tin máy nhanh",
+    "xem cấu hình máy tính",
+    "khoe setup terminal",
+    "xem phiên bản hệ điều hành"
+   ],
+   "tuKhoa": [
+    "neofetch",
+    "fastfetch",
+    "system info",
+    "ascii logo",
+    "specs"
+   ]
+  },
+  {
+   "slug": "xclip",
+   "ten": "xclip",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chép output lệnh vào clipboard (và dán ra) trên Linux có X11 — như pbcopy/pbpaste của Mac.",
+   "moTa": "`xclip` đọc stdin và đưa vào vùng chọn của X11, hoặc in nội dung vùng chọn ra stdout. Linux có nhiều vùng chọn: `clipboard` là cái dùng với Ctrl+C/Ctrl+V, còn `primary` (mặc định của xclip!) là chữ vừa bôi đen, dán bằng chuột giữa. Vì thế gần như luôn phải ghi `-selection clipboard`. Trên phiên Wayland (Ubuntu mới mặc định) dùng `wl-copy`/`wl-paste`.",
+   "lienTuong": "Như kẹp giấy ghi nhớ lên bảng chung: lệnh nào cũng ghim được, ứng dụng nào cũng gỡ xuống đọc được.",
+   "cuPhap": [
+    "<lệnh> | xclip -selection clipboard",
+    "xclip -selection clipboard -o"
+   ],
+   "tuyChon": [
+    {
+     "co": "-selection <clipboard|primary>",
+     "giai": "Chọn vùng; viết tắt `-sel c`. Mặc định là `primary`."
+    },
+    {
+     "co": "-i, -in",
+     "giai": "Đọc vào clipboard (mặc định)."
+    },
+    {
+     "co": "-o, -out",
+     "giai": "In nội dung clipboard ra stdout."
+    },
+    {
+     "co": "-t, -target <kiểu>",
+     "giai": "Kiểu dữ liệu, vd `-t image/png` để chép ảnh."
+    },
+    {
+     "co": "-rmlastnl",
+     "giai": "Bỏ ký tự xuống dòng cuối (khi chép một dòng lệnh/token)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chép khoá công khai SSH để dán lên GitHub",
+     "lenh": "xclip -selection clipboard < ~/.ssh/id_ed25519.pub",
+     "giai": "Sau đó Ctrl+V vào ô \"SSH keys\" trên web. CHỈ chép file `.pub`."
+    },
+    {
+     "tieuDe": "Chép output một lệnh",
+     "lenh": "git log --oneline -5 | xclip -sel c",
+     "giai": "Dán vào chat/issue để hỏi."
+    },
+    {
+     "tieuDe": "Dán clipboard ra file",
+     "lenh": "xclip -sel c -o > ghi-chu.txt",
+     "giai": "`-o` in nội dung clipboard."
+    },
+    {
+     "tieuDe": "Chép ảnh chụp màn hình",
+     "lenh": "xclip -sel c -t image/png -i anh.png",
+     "giai": "Dán thẳng vào app chat như ảnh."
+    },
+    {
+     "tieuDe": "Chạy trong SSH/terminal không có màn hình",
+     "lenh": "echo hi | xclip -selection clipboard",
+     "giai": "Không có X11 (biến `DISPLAY` rỗng) nên báo lỗi.",
+     "ketQua": "Error: Can't open display:"
+    },
+    {
+     "tieuDe": "Kiểm tra phiên bản",
+     "lenh": "xclip -version",
+     "giai": "In phiên bản (kèm thông tin bản quyền).",
+     "ketQua": "xclip version 0.13"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Can't open display:",
+     "nguyenNhan": "Không có phiên X11: đang SSH vào máy chủ, trong container, hoặc biến `DISPLAY` chưa đặt.",
+     "sua": "Chạy trên máy có giao diện; qua SSH thì dùng `ssh -X`, hoặc chép kiểu khác (vd `cat` rồi bôi đen)."
+    },
+    {
+     "loi": "Đã xclip mà Ctrl+V dán ra chữ cũ",
+     "nguyenNhan": "Quên `-selection clipboard` nên dữ liệu vào vùng `primary`.",
+     "sua": "Thêm `-sel c`, hoặc dán bằng chuột giữa."
+    },
+    {
+     "loi": "Không chép được trên Ubuntu mới (Wayland)",
+     "nguyenNhan": "Ứng dụng Wayland gốc không dùng clipboard X11.",
+     "sua": "Cài `wl-clipboard` rồi dùng `wl-copy` / `wl-paste`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Clipboard là chỗ mọi ứng dụng đều đọc được (kể cả trình quản lý clipboard lưu lịch sử). Chép mật khẩu/token/khoá riêng xong hãy xoá lại bằng `echo -n | xclip -sel c`; tuyệt đối không chép khoá riêng `id_ed25519` (không có `.pub`)."
+    }
+   ],
+   "meo": [
+    "Đặt alias cho giống Mac: `alias pbcopy=\"xclip -sel c\"` và `alias pbpaste=\"xclip -sel c -o\"`."
+   ],
+   "khacBiet": "macOS: `pbcopy`/`pbpaste`. Windows: `clip` (chép), PowerShell `Get-Clipboard`/`Set-Clipboard`. Linux Wayland: `wl-copy`/`wl-paste`. Thay thế X11 khác: `xsel`.",
+   "lienQuan": [
+    "pbcopy",
+    "pbpaste",
+    "set-clipboard",
+    "get-clipboard",
+    "ssh-keygen"
+   ],
+   "muonLam": [
+    "chép output lệnh vào clipboard linux",
+    "dán clipboard ra file",
+    "chép khoá ssh để dán lên github",
+    "chép ảnh vào clipboard"
+   ],
+   "tuKhoa": [
+    "xclip",
+    "clipboard",
+    "copy paste",
+    "x11",
+    "wl-copy",
+    "pbcopy"
+   ]
+  },
+  {
+   "slug": "croc",
+   "ten": "croc",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Gửi file/thư mục giữa hai máy bất kỳ bằng một mã ngắn, mã hoá đầu-cuối, không cần cùng mạng hay cài server.",
+   "moTa": "`croc send <file>` in ra một mã; người nhận chạy `croc` với mã đó là file chuyển qua máy chủ trung chuyển (relay) công cộng, được mã hoá đầu-cuối bằng mật khẩu sinh từ mã (PAKE). Chạy được giữa Linux, macOS, Windows, tải tiếp khi rớt mạng. Từ bản 10, trên Linux/macOS người nhận nhập mã qua biến môi trường `CROC_SECRET` để mã không lộ trong danh sách tiến trình.",
+   "lienTuong": "Như gửi hàng qua tủ khoá ở siêu thị: bạn bỏ đồ vào, đọc mã tủ cho bạn mình, bạn ấy đến mở đúng tủ là lấy được — người khác không biết mã thì chịu.",
+   "cuPhap": [
+    "croc send [tuỳ chọn] <file|thư mục...>",
+    "CROC_SECRET=<mã> croc   (nhận, Linux/macOS)",
+    "croc <mã>   (nhận, Windows)"
+   ],
+   "tuyChon": [
+    {
+     "co": "send",
+     "giai": "Gửi file/thư mục; in mã cho người nhận."
+    },
+    {
+     "co": "--text, -t <chữ>",
+     "giai": "(với `send`) Gửi một đoạn chữ thay vì file."
+    },
+    {
+     "co": "--code, -c <mã>",
+     "giai": "(với `send`) Tự đặt mã (ít nhất 6 ký tự); trên Linux/macOS nên đặt qua `CROC_SECRET` thay vì cờ này."
+    },
+    {
+     "co": "--zip",
+     "giai": "(với `send`) Nén thư mục trước khi gửi."
+    },
+    {
+     "co": "--out <thư mục>",
+     "giai": "Thư mục lưu file khi nhận."
+    },
+    {
+     "co": "--yes",
+     "giai": "Tự đồng ý mọi câu hỏi (khi nhận)."
+    },
+    {
+     "co": "--overwrite",
+     "giai": "Không hỏi khi ghi đè/tải tiếp file đã có."
+    },
+    {
+     "co": "--relay <địa chỉ>",
+     "giai": "Dùng relay riêng (tự dựng bằng `croc relay`) thay cho relay công cộng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Gửi một file",
+     "lenh": "croc send baocao.pdf",
+     "giai": "Đọc mã in ra cho người nhận (qua chat/điện thoại). Giữ terminal mở tới khi gửi xong."
+    },
+    {
+     "tieuDe": "Nhận file trên Linux/macOS",
+     "lenh": "CROC_SECRET=\"mã-người-gửi-đọc\" croc",
+     "giai": "Thay bằng đúng mã nhận được. Windows: `croc <mã>`.",
+     "ketQua": "Accept 'baocao.pdf' (1.2 MB)? (Y/n)"
+    },
+    {
+     "tieuDe": "Nhận vào thư mục chỉ định, không hỏi",
+     "lenh": "CROC_SECRET=\"mã-người-gửi-đọc\" croc --yes --out ~/Downloads",
+     "giai": "Hợp khi nhận nhiều file liên tục."
+    },
+    {
+     "tieuDe": "Gửi cả thư mục dự án (nén trước)",
+     "lenh": "croc send --zip ./do-an-cuoi-ky",
+     "giai": "Người nhận nhận một file zip."
+    },
+    {
+     "tieuDe": "Gửi nhanh một đoạn chữ",
+     "lenh": "croc send --text \"Link họp: https://example.com/meet\"",
+     "giai": "Người nhận thấy đoạn chữ thay vì file."
+    },
+    {
+     "tieuDe": "Tự đặt mã trên Linux/macOS mà không có biến môi trường",
+     "lenh": "croc send --code ma-rieng-123 baocao.pdf",
+     "giai": "Bản mới từ chối và hướng dẫn cách đúng.",
+     "ketQua": "On UNIX systems, to send with a custom code phrase,\nyou need to set the environmental variable CROC_SECRET:\n\n  CROC_SECRET=**** croc send file.txt\n\nOr you can have the code phrase automatically generated:\n\n  croc send file.txt"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Người nhận gõ `croc <mã>` trên Linux/macOS mà không nhận được",
+     "nguyenNhan": "Từ bản 10, Linux/macOS yêu cầu đưa mã qua biến `CROC_SECRET` (chế độ an toàn).",
+     "sua": "Dùng `CROC_SECRET=\"<mã>\" croc`. Chế độ cũ chỉ bật bằng `croc --classic` (kém an toàn hơn)."
+    },
+    {
+     "loi": "Treo ở bước kết nối",
+     "nguyenNhan": "Mạng (trường, công ty) chặn các cổng relay (mặc định 9009–9013) hoặc hai bên lệch phiên bản lớn.",
+     "sua": "Cập nhật cả hai bên lên cùng bản mới; thử mạng khác hoặc tự dựng relay ở cổng được phép."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Ai có mã là nhận được file: chỉ gửi mã qua kênh riêng cho đúng người, đừng đăng mã nơi công khai. Dữ liệu được mã hoá nhưng vẫn đi qua relay công cộng của bên thứ ba — với dữ liệu nhạy cảm của cơ quan, hãy dùng kênh được phép hoặc tự dựng relay."
+    }
+   ],
+   "meo": [
+    "Gửi giữa hai máy cùng mạng LAN, croc tự ưu tiên kết nối trực tiếp trong mạng nên rất nhanh."
+   ],
+   "khacBiet": "Cài: `brew install croc`, `winget install schollz.croc`, `scoop install croc`; Linux tải bản phát hành từ GitHub hoặc kho của distro. Cùng mạng/có SSH thì `scp`/`rsync` là lựa chọn quen thuộc hơn.",
+   "lienQuan": [
+    "scp",
+    "rsync",
+    "python-http-server",
+    "qrencode",
+    "sha256sum"
+   ],
+   "muonLam": [
+    "gửi file sang máy khác nhanh",
+    "chuyển file giữa windows và mac",
+    "gửi file không cần usb",
+    "gửi file mã hoá"
+   ],
+   "tuKhoa": [
+    "croc",
+    "file transfer",
+    "gửi file",
+    "p2p",
+    "end-to-end encryption",
+    "magic wormhole"
+   ]
+  }
+ ]
+}

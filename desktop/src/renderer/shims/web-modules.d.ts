@@ -375,6 +375,31 @@ declare module '@/app/*/page' {
   export default Trang;
 }
 
+/* ⌨️ Từ điển lệnh (30/11/2026): trang web là server component async (SSR) ⇒ app nạp thẳng thành phần client; không có
+   props thì nó tự gọi API theo useParams (dinhTuyenWeb). */
+declare module '@/components/tu-dien-lenh/TrangTuDien' {
+  import type { ComponentType } from 'react';
+  const TrangTuDien: ComponentType;
+  export default TrangTuDien;
+}
+declare module '@/components/tu-dien-lenh/TrangLenh' {
+  import type { ComponentType } from 'react';
+  const TrangLenh: ComponentType;
+  export default TrangLenh;
+}
+
+/* 🧭 Khám phá cùng CuongMini (30/11/2026) — như Từ điển lệnh: app nạp thẳng thành phần client, tự gọi API khi không có SSR. */
+declare module '@/components/kham-pha/KhamPhaTrangChu' {
+  import type { ComponentType } from 'react';
+  const KhamPhaTrangChu: ComponentType;
+  export default KhamPhaTrangChu;
+}
+declare module '@/components/kham-pha/KhamPhaXem' {
+  import type { ComponentType } from 'react';
+  const KhamPhaXem: ComponentType;
+  export default KhamPhaXem;
+}
+
 /* Bố cục chung của cây CT Work (`app/work/layout.tsx`) — `CtWorkPage` dựng nó
    quanh mọi trang `/work/**` vì router của app không biết layout của Next. */
 declare module '@/app/work/layout' {

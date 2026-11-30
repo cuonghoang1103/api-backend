@@ -19,7 +19,7 @@ export default {
     description: 'Khoá Kubernetes cho người đã biết Docker. Mọi bài chạy trên cụm kind/k3d ngay trên laptop. Đi từ vì sao cần orchestration, kiến trúc cụm, kubectl, pod, deployment và rollout, service và DNS, ConfigMap/Secret, volume và StatefulSet, ingress và TLS, probe và tài nguyên, co giãn tự động, Helm, GitOps với Argo CD, bảo mật (RBAC, NetworkPolicy, Pod Security), quan sát và gỡ lỗi, tới đưa app đặt lịch lên cụm và câu hỏi phỏng vấn.',
     whatYouLearn: 'Đọc và viết manifest YAML; triển khai, cập nhật và quay lui ứng dụng; nối các dịch vụ qua Service/Ingress; quản lý cấu hình và bí mật; chạy Postgres có dữ liệu bền; đặt probe và giới hạn tài nguyên đúng; đóng gói bằng Helm; triển khai theo GitOps; gỡ lỗi pod CrashLoopBackOff; và biết khi nào KHÔNG cần Kubernetes.',
     requirements: 'Vững Docker và Docker Compose (khoá Docker trên trang này), Linux cơ bản, YAML.',
-    documentsNote: 'Tài liệu chính: kubernetes.io/docs • kind.sigs.k8s.io • k3d.io • helm.sh/docs • argo-cd.readthedocs.io • "Kubernetes Up & Running".',
+    documentsNote: 'Tài liệu chính: kubernetes.io/docs • kind.sigs.k8s.io • k3d.io • helm.sh/docs • argo-cd.readthedocs.io • "Kubernetes Up & Running". Tài nguyên tra cứu: Từ điển lệnh Kubernetes (/tu-dien-lenh/nhom/kubernetes) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
   sections: khung('k8s', [
     ['Section 0 — Why Kubernetes', 'Mục 0 — Vì sao Kubernetes', 'Orchestration giải quyết gì, và khi nào không cần nó.', [

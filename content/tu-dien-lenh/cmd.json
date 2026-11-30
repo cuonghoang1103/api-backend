@@ -1,0 +1,4069 @@
+{
+ "nhom": "cmd",
+ "lenh": [
+  {
+   "slug": "dir",
+   "ten": "dir",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê các file và thư mục trong thư mục hiện tại hoặc một đường dẫn chỉ định trên Windows CMD.",
+   "moTa": "`dir` là lệnh cơ bản nhất trên Command Prompt để nhìn xem trong thư mục hiện tại đang chứa những gì. Mặc định nó in ra ngày giờ chỉnh sửa cuối, dung lượng file (tính theo byte), đánh dấu `<DIR>` cho thư mục con và dòng tổng kết dung lượng trống của ổ đĩa. Bạn có thể kết hợp thêm các cờ như `/a` để hiện file ẩn, `/s` để tìm sâu trong thư mục con hoặc `/b` để chỉ lấy tên file sạch gọn cho script `.bat`.",
+   "lienTuong": "Như mở ngăn kéo bàn làm việc ra rồi đọc nhanh danh sách xem bên trong đang cất những tập hồ sơ và tệp giấy nào.",
+   "cuPhap": [
+    "dir [ổ_đĩa:][đường_dẫn][tên_file] [tuỳ_chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/a[:thuộc_tính]",
+     "giai": "Lọc theo thuộc tính: `h` (file ẩn), `d` (chỉ thư mục), `-d` (chỉ file), `s` (hệ thống), `r` (chỉ đọc). Gõ riêng `/a` sẽ hiện tất cả kể cả file ẩn."
+    },
+    {
+     "co": "/b",
+     "giai": "Hiển thị tối giản (bare format): chỉ in tên file/thư mục, bỏ tiêu đề và tổng kết. Rất tiện đưa vào file `.bat` hoặc chuyển hướng ra file."
+    },
+    {
+     "co": "/s",
+     "giai": "Liệt kê đệ quy toàn bộ file khớp mẫu trong thư mục hiện tại và mọi thư mục con bên trong."
+    },
+    {
+     "co": "/o[:thứ_tự]",
+     "giai": "Sắp xếp kết quả: `n` (tên), `s` (kích thước), `d` (ngày giờ), `e` (đuôi file), `g` (thư mục lên trước). Thêm `-` để đảo ngược, vd `/o-d` là mới nhất lên đầu."
+    },
+    {
+     "co": "/p",
+     "giai": "Tạm dừng sau mỗi trang màn hình (pause), bấm phím bất kỳ để xem trang tiếp theo."
+    },
+    {
+     "co": "/w",
+     "giai": "Hiển thị gọn theo nhiều cột ngang (wide), bỏ ngày giờ và dung lượng để nhìn được nhiều tên file cùng lúc."
+    },
+    {
+     "co": "/t:<trường>",
+     "giai": "Chọn mốc thời gian hiển thị và sắp xếp: `c` (ngày tạo), `a` (lần truy cập cuối), `w` (lần sửa cuối, mặc định)."
+    },
+    {
+     "co": "/q",
+     "giai": "Hiển thị thêm tên chủ sở hữu (owner) của từng file và thư mục."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách file trong thư mục hiện tại",
+     "lenh": "dir",
+     "giai": "In toàn bộ file và thư mục thông thường (chưa gồm file ẩn) kèm ngày sửa và kích thước.",
+     "ketQua": " Volume in drive C is Windows\n Volume Serial Number is 1A2B-3C4D\n\n Directory of C:\\Users\\minh\\du-an\n\n11/30/2026  09:15 AM    <DIR>          .\n11/30/2026  09:15 AM    <DIR>          ..\n11/29/2026  04:22 PM             1,248 package.json\n11/30/2026  09:14 AM               412 README.md\n11/30/2026  09:10 AM    <DIR>          src\n               2 File(s)          1,660 bytes\n               3 Dir(s)  120,450,121,728 bytes free"
+    },
+    {
+     "tieuDe": "Hiện cả file ẩn và sắp xếp mới nhất lên đầu",
+     "lenh": "dir /a /o-d",
+     "giai": "Thấy cả file cấu hình bị ẩn như `.env` hoặc `.git`, với file vừa sửa gần nhất nằm ngay đầu danh sách."
+    },
+    {
+     "tieuDe": "Chỉ in tên các file (bỏ thư mục và dòng tiêu đề)",
+     "lenh": "dir /b /a-d",
+     "giai": "`/a-d` chỉ lấy mục KHÔNG phải thư mục (lọc theo thuộc tính nên file ẩn như `.env` cũng hiện), `/b` bỏ tiêu đề và tổng kết — rất hay dùng để tạo danh sách file sạch.",
+     "ketQua": ".env\npackage.json\nREADME.md"
+    },
+    {
+     "tieuDe": "Tìm tất cả file log trong mọi thư mục con",
+     "lenh": "dir /s /b *.log",
+     "giai": "Quét toàn bộ cây thư mục con và in ra đường dẫn đầy đủ của mọi file có đuôi `.log`."
+    },
+    {
+     "tieuDe": "Tìm file nặng nhất trong thư mục",
+     "lenh": "dir /a-d /o-s",
+     "giai": "Liệt kê chỉ các file và sắp xếp giảm dần theo kích thước để nhanh chóng thấy file chiếm nhiều dung lượng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "File Not Found",
+     "nguyenNhan": "Không có file nào khớp mẫu tìm kiếm, hoặc bạn gõ cờ kiểu Linux như `dir -la` khiến CMD hiểu `-la` là tên file cần tìm.",
+     "sua": "Dùng dấu gạch chéo `/` cho cờ trong CMD, ví dụ `dir /a` thay vì `dir -la`."
+    },
+    {
+     "loi": "The system cannot find the path specified.",
+     "nguyenNhan": "Một thư mục trung gian trong đường dẫn không tồn tại hoặc gõ sai chính tả (nếu chỉ thư mục cuối không có thì `dir` báo `File Not Found`).",
+     "sua": "Kiểm tra lại từng cấp đường dẫn bằng `dir` ở thư mục cha; đường dẫn có khoảng trắng thì bọc ngoặc kép, ví dụ `dir \"C:\\Program Files\"`."
+    },
+    {
+     "loi": "Invalid switch - \"z\".",
+     "nguyenNhan": "Bạn đã truyền một cờ sau dấu `/` mà lệnh `dir` không hỗ trợ.",
+     "sua": "Chạy `dir /?` để xem danh sách chính xác các cờ được hỗ trợ."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong CMD có thể gõ `dir /b /s > danhsach.txt` để lưu danh sách toàn bộ đường dẫn file vào file văn bản.",
+    "Có thể đặt sẵn tuỳ chọn mặc định cho `dir` qua biến môi trường `DIRCMD`, ví dụ `set DIRCMD=/o:gn` để luôn xếp thư mục lên trước."
+   ],
+   "khacBiet": "Linux và macOS dùng lệnh `ls` (cờ dùng dấu `-` như `ls -la`). Trên PowerShell, `dir` là tên viết tắt (alias) trỏ tới `Get-ChildItem`, nên các cờ kiểu `/b` hay `/s` của CMD sẽ không dùng trực tiếp được trong PowerShell.",
+   "lienQuan": [
+    "ls",
+    "get-childitem",
+    "cmd-cd",
+    "tree",
+    "findstr",
+    "attrib"
+   ],
+   "muonLam": [
+    "xem danh sách file trong thư mục",
+    "hiện file ẩn trên windows",
+    "tìm file theo đuôi trong thư mục con",
+    "sắp xếp file theo dung lượng"
+   ],
+   "tuKhoa": [
+    "dir",
+    "list files",
+    "directory",
+    "cmd",
+    "hidden files"
+   ]
+  },
+  {
+   "slug": "cmd-cd",
+   "ten": "cd",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chuyển sang thư mục làm việc khác hoặc in ra đường dẫn thư mục hiện tại trên Windows CMD.",
+   "moTa": "`cd` (Change Directory) dùng để di chuyển giữa các thư mục trong Command Prompt, đồng thời khi gõ một mình không kèm tham số sẽ in ra đường dẫn hiện tại (khác với Linux phải dùng `pwd`). Điểm quan trọng nhất người mới trên Windows rất hay vấp là khi chuyển sang ổ đĩa khác (từ `C:` sang `D:`): bạn phải thêm cờ `/d`, nếu không CMD vẫn đứng nguyên ở ổ cũ. Lệnh `chdir` có chức năng hoàn toàn tương đương `cd`.",
+   "lienTuong": "Như bước từ phòng này sang phòng khác trong toà nhà, còn `/d` là bấm thang máy chuyển hẳn sang toà nhà kế bên.",
+   "cuPhap": [
+    "cd [/d] [ổ_đĩa:][đường_dẫn]",
+    "cd ..",
+    "cd"
+   ],
+   "tuyChon": [
+    {
+     "co": "/d",
+     "giai": "Đổi đồng thời cả ổ đĩa (drive) lẫn thư mục hiện tại. Thiếu `/d`, `cd D:\\data` chỉ cập nhật thư mục ghi nhớ của ổ D chứ không chuyển sang ổ D."
+    },
+    {
+     "co": "..",
+     "giai": "Lùi lên thư mục cha ngay phía trên. Có thể nối nhiều cấp như `cd ..\\..` để lùi hai cấp."
+    },
+    {
+     "co": "\\",
+     "giai": "Nhảy thẳng về thư mục gốc của ổ đĩa hiện tại (ví dụ từ `C:\\Users\\minh\\du-an` về `C:\\`)."
+    },
+    {
+     "co": "(không tham số)",
+     "giai": "Gõ `cd` một mình để in ra đường dẫn đầy đủ của thư mục làm việc hiện tại."
+    },
+    {
+     "co": "chdir",
+     "giai": "Tên đầy đủ tương đương hoàn toàn với `cd`, hỗ trợ y hệt tham số `/d`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem đang đứng ở thư mục nào",
+     "lenh": "cd",
+     "giai": "In đường dẫn tuyệt đối của thư mục làm việc hiện tại (tương đương `pwd` trên Linux).",
+     "ketQua": "C:\\Users\\minh\\du-an"
+    },
+    {
+     "tieuDe": "Chuyển sang thư mục trên ổ đĩa khác",
+     "lenh": "cd /d D:\\backup\\logs && cd",
+     "giai": "Cờ `/d` giúp nhảy thẳng từ ổ `C:` sang thư mục `D:\\backup\\logs` chỉ bằng một lệnh.",
+     "ketQua": "D:\\backup\\logs"
+    },
+    {
+     "tieuDe": "Đi vào thư mục có chứa khoảng trắng",
+     "lenh": "cd \"C:\\Program Files\\Git\"",
+     "giai": "Luôn bọc đường dẫn trong dấu ngoặc kép để an toàn khi tên thư mục có dấu cách hoặc ký tự đặc biệt như `&`."
+    },
+    {
+     "tieuDe": "Lùi lên hai cấp thư mục cha",
+     "lenh": "cd ..\\..",
+     "giai": "Nhảy ngược lên hai tầng thư mục so với vị trí hiện tại."
+    },
+    {
+     "tieuDe": "Quay về thư mục gốc của ổ đĩa hiện tại",
+     "lenh": "cd \\",
+     "giai": "Đưa dấu nhắc lệnh về thẳng gốc ổ đĩa hiện tại, ví dụ `C:\\`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Gõ `cd D:\\du-an` nhưng dấu nhắc vẫn ở `C:\\Users\\minh>`",
+     "nguyenNhan": "Mặc định `cd` không tự chuyển ổ đĩa hiện tại trên Windows CMD.",
+     "sua": "Thêm cờ `/d`: `cd /d D:\\du-an`, hoặc gõ `D:` trước rồi mới chạy `cd \\du-an`."
+    },
+    {
+     "loi": "The system cannot find the path specified.",
+     "nguyenNhan": "Thư mục không tồn tại hoặc gõ sai chính tả đường dẫn.",
+     "sua": "Dùng `dir /ad` để xem đúng tên thư mục con rồi bấm phím `Tab` cho CMD tự hoàn thành tên."
+    },
+    {
+     "loi": "The directory name is invalid.",
+     "nguyenNhan": "Bạn truyền đường dẫn của một file thay vì thư mục, ví dụ `cd package.json`.",
+     "sua": "Chỉ dùng `cd` với thư mục; để xem nội dung file hãy dùng `type`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Gõ một vài ký tự đầu tên thư mục rồi bấm phím `Tab` để CMD tự điền phần còn lại và tự thêm dấu ngoặc kép nếu có khoảng trắng.",
+    "Muốn chuyển tạm sang một thư mục rồi lát quay lại đúng chỗ cũ, dùng `pushd <đường_dẫn>` và `popd` (đặc biệt `pushd` tự đổi ổ đĩa mà không cần `/d`)."
+   ],
+   "khacBiet": "Trên Linux/macOS, `cd` không tham số sẽ nhảy về thư mục cá nhân (`$HOME`) và `cd -` quay lại thư mục trước; trên Windows CMD, `cd` không tham số chỉ in đường dẫn hiện tại và không có `cd -`. PowerShell dùng `Set-Location` (có alias `cd`) và tự đổi ổ đĩa không cần `/d`.",
+   "lienQuan": [
+    "cd",
+    "set-location",
+    "get-location",
+    "dir",
+    "cmd-mkdir",
+    "pwd"
+   ],
+   "muonLam": [
+    "chuyển thư mục trên cmd",
+    "đổi ổ đĩa trong command prompt",
+    "xem đường dẫn thư mục hiện tại",
+    "lùi về thư mục cha"
+   ],
+   "tuKhoa": [
+    "cd",
+    "chdir",
+    "change directory",
+    "switch drive",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "copy",
+   "ten": "copy",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Sao chép một hoặc nhiều file sang vị trí khác, hoặc ghép nối nhiều file thành một file mới trong CMD.",
+   "moTa": "`copy` là lệnh nội bộ của Command Prompt dùng để nhân bản file nhanh gọn trong cùng ổ đĩa hoặc sang ổ đĩa khác. Điểm đặc biệt là `copy` còn ghép nối nhiều file thành một file duy nhất bằng dấu `+` (như nối các phần log hoặc file nhị phân với `/b`). Tuy nhiên `copy` chỉ xử lý file lẻ trong một thư mục, không sao chép được cây thư mục con — khi cần copy cả thư mục, hãy chuyển sang `xcopy` hoặc `robocopy`.",
+   "lienTuong": "Như bỏ vài tờ tài liệu vào máy photocopy để in thêm một bản đem cất sang ngăn kéo khác, hoặc bấm ghim nhiều tờ thành một tập.",
+   "cuPhap": [
+    "copy [tuỳ_chọn] <nguồn> [đích]",
+    "copy /b <file1>+<file2> <file_gộp>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/y",
+     "giai": "Tự động ghi đè file đích nếu trùng tên mà không hỏi xác nhận (mặc định bật khi chạy trong file `.bat`)."
+    },
+    {
+     "co": "/-y",
+     "giai": "Bắt buộc hỏi xác nhận trước khi ghi đè file đích — nên dùng trong script `.bat` để tránh ghi đè nhầm."
+    },
+    {
+     "co": "/b",
+     "giai": "Sao chép theo chế độ nhị phân (binary). Bắt buộc dùng khi ghép nối file không phải text bằng dấu `+` để dữ liệu không bị cắt giữa chừng."
+    },
+    {
+     "co": "/a",
+     "giai": "Sao chép theo chế độ văn bản ASCII (dừng khi gặp ký tự kết thúc file `Ctrl+Z`)."
+    },
+    {
+     "co": "/v",
+     "giai": "Kiểm tra lại xem file đích mới ghi có đọc lại chính xác hay không (verify)."
+    },
+    {
+     "co": "/z",
+     "giai": "Sao chép file qua mạng ở chế độ có thể tiếp tục lại nếu rớt kết nối giữa chừng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sao chép file mẫu thành file cấu hình mới",
+     "lenh": "copy .env.example .env",
+     "giai": "Tạo bản sao `.env` từ `.env.example` ngay trong thư mục hiện tại.",
+     "ketQua": "        1 file(s) copied."
+    },
+    {
+     "tieuDe": "Sao chép toàn bộ file ảnh PNG sang thư mục khác và tự ghi đè",
+     "lenh": "copy /y *.png D:\\backup\\images\\",
+     "giai": "Dùng ký tự đại diện `*` để sao chép hàng loạt file `.png` và `/y` để không phải bấm xác nhận từng file."
+    },
+    {
+     "tieuDe": "Gộp hai file log thành một file duy nhất",
+     "lenh": "copy /b app-01.log+app-02.log full.log",
+     "giai": "Dùng `/b` và dấu `+` để nối nguyên vẹn nội dung hai file vào `full.log` mà không làm hỏng dữ liệu hoặc chèn ký tự thừa.",
+     "ketQua": "app-01.log\napp-02.log\n        1 file(s) copied."
+    },
+    {
+     "tieuDe": "Sao chép file có đường dẫn chứa khoảng trắng",
+     "lenh": "copy \"C:\\Users\\minh\\My Docs\\bao-cao.pdf\" \"D:\\Backup\\bao-cao.pdf\"",
+     "giai": "Bọc cả đường dẫn nguồn và đích bằng dấu ngoặc kép để CMD không cắt nhầm tham số."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The syntax of the command is incorrect.",
+     "nguyenNhan": "Đường dẫn nguồn hoặc đích chứa khoảng trắng nhưng không bọc dấu ngoặc kép, hoặc sai vị trí cờ.",
+     "sua": "Bọc mọi đường dẫn có dấu cách trong `\"...\"`, ví dụ `copy \"C:\\My Docs\\a.txt\" D:\\`."
+    },
+    {
+     "loi": "The system cannot find the file specified.",
+     "nguyenNhan": "File nguồn không tồn tại, gõ nhầm tên file hoặc đứng sai thư mục hiện tại.",
+     "sua": "Chạy `dir` để kiểm tra chính xác tên file và vị trí hiện tại."
+    },
+    {
+     "loi": "Access is denied.",
+     "nguyenNhan": "Không có quyền ghi vào thư mục đích (như `C:\\Windows`), hoặc file đích đang có thuộc tính chỉ đọc / bị chương trình khác khoá.",
+     "sua": "Chạy CMD bằng Run as administrator nếu cần ghi vào thư mục hệ thống, hoặc đóng ứng dụng đang mở file đích."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Khi dùng `/y` hoặc chạy `copy` trong file `.bat`, file đích trùng tên sẽ bị ghi đè ngay lập tức và KHÔNG đưa vào Recycle Bin."
+    }
+   ],
+   "meo": [
+    "Không dùng `copy` cho thư mục có thư mục con vì nó chỉ copy các file ở tầng đầu tiên; hãy dùng `robocopy` hoặc `xcopy`.",
+    "Khi gộp file văn bản bằng `copy a.txt+b.txt c.txt`, thêm `/b` ở đầu (`copy /b a.txt+b.txt c.txt`) để tránh Windows tự thêm ký tự `Ctrl+Z` (byte `0x1A`) vào cuối file kết quả."
+   ],
+   "khacBiet": "Linux và macOS dùng `cp` (cờ `-r` để copy cả thư mục). PowerShell dùng `Copy-Item` (có alias `copy`, nhưng tham số là `-Force`, `-Recurse` thay vì `/y`).",
+   "lienQuan": [
+    "xcopy",
+    "robocopy",
+    "cp",
+    "copy-item",
+    "del",
+    "dir"
+   ],
+   "muonLam": [
+    "sao chép file trong cmd",
+    "gộp nhiều file thành một file",
+    "copy file hàng loạt theo đuôi",
+    "ghi đè file không hỏi lại"
+   ],
+   "tuKhoa": [
+    "copy",
+    "duplicate file",
+    "merge files",
+    "concat",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "xcopy",
+   "ten": "xcopy",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sao chép toàn bộ cây thư mục và file kèm bộ lọc ngày giờ, thuộc tính ẩn và chế độ chạy thử.",
+   "moTa": "`xcopy` (Extended Copy) là bản nâng cấp của `copy`, cho phép sao chép nguyên cả cây thư mục gồm nhiều tầng thư mục con, file ẩn và chỉ lấy các file mới hơn. Lệnh này xuất hiện dày đặc trong các script `.bat` lâu năm ở doanh nghiệp và hướng dẫn Windows trên mạng. Với nhu cầu sao lưu lớn hoặc chạy qua mạng cần độ bền cao, Microsoft khuyến nghị dùng `robocopy`, nhưng hiểu `xcopy` vẫn rất cần thiết để đọc và bảo trì script cũ.",
+   "lienTuong": "Như dịch vụ chuyển nhà bưng nguyên cả tủ đồ cùng mọi ngăn kéo sang nhà mới thay vì nhặt từng món lẻ như `copy`.",
+   "cuPhap": [
+    "xcopy <nguồn> [đích] [tuỳ_chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/e",
+     "giai": "Sao chép toàn bộ thư mục con, bao gồm cả những thư mục rỗng."
+    },
+    {
+     "co": "/s",
+     "giai": "Chỉ sao chép các thư mục và thư mục con khác rỗng."
+    },
+    {
+     "co": "/i",
+     "giai": "Nếu thư mục đích chưa tồn tại và đang copy nhiều file, tự coi đích là thư mục để không dừng lại hỏi `F` hay `D`."
+    },
+    {
+     "co": "/y",
+     "giai": "Ghi đè file đích trùng tên mà không hỏi xác nhận."
+    },
+    {
+     "co": "/h",
+     "giai": "Sao chép cả file ẩn (hidden) và file hệ thống (system), vốn bị bỏ qua mặc định."
+    },
+    {
+     "co": "/d[:m-d-y]",
+     "giai": "Chỉ sao chép những file có ngày sửa mới hơn ở đích (hoặc từ ngày `m-d-y` trở đi nếu có truyền ngày)."
+    },
+    {
+     "co": "/l",
+     "giai": "Chạy thử (list only): chỉ in danh sách file SẼ được sao chép mà không ghi dữ liệu thật."
+    },
+    {
+     "co": "/c",
+     "giai": "Tiếp tục sao chép các file còn lại ngay cả khi có một số file bị lỗi."
+    },
+    {
+     "co": "/q",
+     "giai": "Chế độ im lặng (quiet): không in tên từng file lên màn hình khi đang sao chép."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sao chép trọn vẹn một thư mục mã nguồn sang ổ sao lưu",
+     "lenh": "xcopy C:\\du-an\\src D:\\backup\\src /e /i /y",
+     "giai": "Bộ ba cờ `/e /i /y` là tổ hợp quen thuộc nhất: copy cả thư mục rỗng, tự tạo thư mục đích không hỏi và tự ghi đè.",
+     "ketQua": "C:\\du-an\\src\\index.js\nC:\\du-an\\src\\utils\\format.js\n2 File(s) copied"
+    },
+    {
+     "tieuDe": "Chạy thử để xem file nào mới hơn cần sao lưu",
+     "lenh": "xcopy C:\\du-an\\src D:\\backup\\src /e /i /d /l",
+     "giai": "`/d` chỉ chọn file mới thay đổi và `/l` chỉ liệt kê danh sách dự kiến mà chưa copy thật.",
+     "ketQua": "C:\\du-an\\src\\index.js\n1 File(s)"
+    },
+    {
+     "tieuDe": "Sao chép bao gồm cả file ẩn và bỏ qua lỗi lẻ",
+     "lenh": "xcopy C:\\du-an D:\\backup\\du-an /e /i /h /c /y",
+     "giai": "Giữ lại các file ẩn như `.env`, `.gitignore` nhờ `/h`, đồng thời không dừng giữa chừng nếu gặp file đang bị khoá nhờ `/c`."
+    },
+    {
+     "tieuDe": "Sao chép nhanh chế độ im lặng trong script",
+     "lenh": "xcopy \"C:\\Users\\minh\\Tai lieu\" \"D:\\Backup\\Tai lieu\" /e /i /d /y /q",
+     "giai": "Chỉ cập nhật file mới thay đổi và tắt log từng file bằng `/q` để script chạy nhanh và gọn màn hình."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Does D:\\backup\\src specify a file name or directory name on the target (F = file, D = directory)?",
+     "nguyenNhan": "Thư mục đích chưa tồn tại và bạn quên truyền cờ `/i`, khiến script tự động bị treo chờ người bấm phím.",
+     "sua": "Luôn thêm cờ `/i` khi đích là thư mục, hoặc thêm dấu `\\` ở cuối đường dẫn đích."
+    },
+    {
+     "loi": "Cannot perform a cyclic copy",
+     "nguyenNhan": "Thư mục đích nằm ngay bên trong thư mục nguồn (ví dụ `xcopy C:\\du-an C:\\du-an\\backup /e`), gây vòng lặp vô hạn.",
+     "sua": "Đặt thư mục đích nằm ngoài thư mục nguồn, ví dụ sang `D:\\backup\\du-an`."
+    },
+    {
+     "loi": "Invalid number of parameters",
+     "nguyenNhan": "Đường dẫn có khoảng trắng nhưng không bọc trong dấu ngoặc kép `\"\"`.",
+     "sua": "Bọc đường dẫn chứa dấu cách bằng ngoặc kép, ví dụ `\"C:\\My Docs\"`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Cờ `/y` sẽ âm thầm ghi đè mọi file trùng tên ở đích mà không đưa bản cũ vào Recycle Bin. Hãy chạy thử kèm `/l` trước khi sao chép dữ liệu quan trọng."
+    }
+   ],
+   "meo": [
+    "Với tác vụ mới, sao chép hàng chục nghìn file hoặc sao lưu qua mạng, hãy ưu tiên `robocopy` vì nhanh hơn (đa luồng) và tự thử lại khi rớt mạng."
+   ],
+   "khacBiet": "Trên Linux/macOS dùng `cp -r` hoặc `rsync -av`. Trên Windows mới, `robocopy` đã thay thế phần lớn vai trò của `xcopy`, còn PowerShell dùng `Copy-Item -Recurse`.",
+   "lienQuan": [
+    "robocopy",
+    "copy",
+    "cp",
+    "copy-item",
+    "rsync",
+    "cmd-mkdir"
+   ],
+   "muonLam": [
+    "copy cả thư mục và thư mục con trên cmd",
+    "sao chép chỉ những file mới sửa",
+    "sao chép cả file ẩn trên windows",
+    "chạy thử danh sách file sẽ copy"
+   ],
+   "tuKhoa": [
+    "xcopy",
+    "copy folder",
+    "recursive copy",
+    "backup",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "robocopy",
+   "ten": "robocopy",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ sao chép và đồng bộ thư mục siêu bền của Windows: hỗ trợ đa luồng, tự thử lại và loại trừ thư mục.",
+   "moTa": "`robocopy` (Robust File Copy) là vũ khí chuẩn của kỹ sư Windows/DevOps khi cần sao lưu dữ liệu lớn, triển khai ứng dụng hoặc đồng bộ thư mục qua mạng. Nó vượt xa `copy` và `xcopy` nhờ khả năng chạy đa luồng (`/mt`), bỏ qua thư mục nặng như `node_modules` (`/xd`), tự tiếp tục khi rớt mạng (`/z`) và chỉ copy phần thay đổi. Lưu ý rằng `robocopy` nhận cặp tham số là hai thư mục nguồn và đích (không truyền thẳng đường dẫn file lẻ như `copy`), và mã thoát từ `0` đến `7` đều mang nghĩa thành công.",
+   "lienTuong": "Như đội vận chuyển chuyên nghiệp có nhiều xe chạy song song, biết ghi sổ cái nào đã chuyển rồi, rớt mạng biết nối lại và có danh sách đồ nào không cần chở.",
+   "cuPhap": [
+    "robocopy <thư_mục_nguồn> <thư_mục_đích> [mẫu_file...] [tuỳ_chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/e",
+     "giai": "Sao chép toàn bộ thư mục con, bao gồm cả thư mục rỗng."
+    },
+    {
+     "co": "/mir",
+     "giai": "Đồng bộ gương (mirror = `/e` + `/purge`): làm đích giống hệt nguồn, XOÁ vĩnh viễn mọi file/thư mục dư ở đích không có ở nguồn."
+    },
+    {
+     "co": "/mt[:n]",
+     "giai": "Sao chép đa luồng (mặc định 8 luồng, tối đa 128), tăng tốc mạnh khi copy nhiều file nhỏ."
+    },
+    {
+     "co": "/r:<n>",
+     "giai": "Số lần thử lại khi gặp file lỗi/bị khoá. Mặc định là 1.000.000 lần — nên luôn hạ thấp như `/r:2` để tránh treo script."
+    },
+    {
+     "co": "/w:<n>",
+     "giai": "Số giây chờ giữa hai lần thử lại (mặc định 30 giây). Nên đặt `/w:5` kết hợp với `/r:2`."
+    },
+    {
+     "co": "/xd <thư_mục...>",
+     "giai": "Loại trừ các thư mục không muốn copy, ví dụ `/xd node_modules .git dist`."
+    },
+    {
+     "co": "/xf <mẫu_file...>",
+     "giai": "Loại trừ các file khớp mẫu, ví dụ `/xf *.log *.tmp`."
+    },
+    {
+     "co": "/l",
+     "giai": "Chạy thử (list only): chỉ báo cáo những gì SẼ copy hoặc xoá, không chạm vào dữ liệu thật. Luôn chạy trước `/mir`."
+    },
+    {
+     "co": "/z",
+     "giai": "Sao chép ở chế độ có thể nối tiếp lại nếu đứt kết nối mạng giữa chừng (restartable mode)."
+    },
+    {
+     "co": "/log:<file>",
+     "giai": "Ghi toàn bộ báo cáo kết quả ra file log (thêm `/tee` nếu muốn vừa hiện màn hình vừa ghi file)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Sao lưu thư mục dự án, bỏ qua node_modules và .git",
+     "lenh": "robocopy C:\\du-an\\web D:\\backup\\web /e /xd node_modules .git /r:2 /w:5",
+     "giai": "Copy toàn bộ mã nguồn sang ổ `D:` nhưng không mang theo các thư mục phụ thuộc nặng, và không bị treo lâu nếu gặp file bị khoá. Kết quả mẫu là bảng tổng kết ở cuối báo cáo (phần đầu in Source/Dest/Options và danh sách file đã lược bớt); cột `Skipped` là file đã giống hệt ở đích nên bỏ qua.",
+     "ketQua": "               Total    Copied   Skipped  Mismatch    FAILED    Extras\n    Dirs :        12         4         8         0         0         0\n   Files :        48         5        43         0         0         0\n   Bytes :    2.41 m   184.2 k    2.23 m         0         0         0"
+    },
+    {
+     "tieuDe": "Chạy thử đồng bộ gương trước khi xoá thật ở đích",
+     "lenh": "robocopy C:\\du-an\\dist D:\\deploy\\web /mir /l /r:2 /w:5",
+     "giai": "Cờ `/l` chỉ liệt kê: dòng đánh dấu `*EXTRA File` là file ở đích sẽ bị XOÁ, `New File` là file sẽ được chép sang. Đọc kỹ danh sách rồi mới bỏ `/l` để chạy thật."
+    },
+    {
+     "tieuDe": "Sao chép nhanh hàng nghìn file nhỏ bằng 16 luồng",
+     "lenh": "robocopy C:\\assets D:\\backup\\assets /e /mt:16 /r:2 /w:5",
+     "giai": "Dùng 16 luồng song song giúp giảm đáng kể thời gian sao chép thư mục chứa nhiều ảnh hoặc tài nguyên nhỏ."
+    },
+    {
+     "tieuDe": "Chỉ copy file cấu hình và ghi log ra file kèm xem trực tiếp",
+     "lenh": "robocopy C:\\du-an D:\\backup\\configs *.json *.yml /s /xf package-lock.json /log:backup.log /tee",
+     "giai": "Lọc chỉ lấy các file `.json` và `.yml` trong cây thư mục, bỏ qua `package-lock.json`, vừa xem trên CMD vừa lưu báo cáo vào `backup.log`."
+    },
+    {
+     "tieuDe": "Sao chép qua thư mục chia sẻ mạng có chống rớt kết nối",
+     "lenh": "robocopy C:\\backup \\\\192.168.1.50\\share\\backup /e /z /r:3 /w:10",
+     "giai": "Chế độ `/z` giúp tiếp tục từ đoạn dở nếu đường truyền tới máy chủ nội bộ `192.168.1.50` bị gián đoạn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Báo `ERROR : Invalid Parameter #...` hoặc chép sai thư mục khi đường dẫn trong ngoặc kép kết thúc bằng `\\` (ví dụ `\"C:\\my app\\\"`)",
+     "nguyenNhan": "Chuỗi `\\\"` ở cuối bị hiểu là dấu ngoặc kép thường chứ không phải dấu đóng, nên đường dẫn nguồn dính liền với tham số phía sau.",
+     "sua": "Bỏ dấu `\\` ở cuối khi bọc ngoặc kép (`\"C:\\my app\"`), hoặc gõ hai dấu gạch ngược (`\"C:\\my app\\\\\"`)."
+    },
+    {
+     "loi": "ERROR 32 (0x00000020) ... The process cannot access the file because it is being used by another process.",
+     "nguyenNhan": "File đang bị chương trình khác khoá, và nếu không đặt `/r` và `/w` thì `robocopy` sẽ thử lại 1 triệu lần (chờ hàng trăm ngày).",
+     "sua": "Luôn thêm `/r:2 /w:5` vào lệnh, đồng thời đóng ứng dụng đang giữ file đó."
+    },
+    {
+     "loi": "Pipeline CI/CD báo bước chạy thất bại dù robocopy đã copy xong bình thường",
+     "nguyenNhan": "`robocopy` trả mã thoát `1` khi copy thành công file mới (mã `0`–`7` là thành công, từ `8` trở lên mới là lỗi), còn nhiều công cụ CI coi khác `0` là thất bại.",
+     "sua": "Trong `.bat`, kiểm tra lỗi bằng `if errorlevel 8 exit /b 1` thay vì kiểm tra khác `0`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Cờ `/mir` (và `/purge`) sẽ XOÁ VĨNH VIỄN mọi file và thư mục ở đích không có trong nguồn (không vào Recycle Bin). Nếu gõ nhầm thứ tự nguồn và đích, dữ liệu gốc sẽ bị xoá sạch — luôn chạy thử với `/l` trước!"
+    }
+   ],
+   "meo": [
+    "Luôn tạo thói quen gắn cặp `/r:2 /w:5` vào mọi lệnh `robocopy` để tránh lệnh bị kẹt mãi trên một file đang mở.",
+    "Muốn đồng bộ mà không bị chậm màn hình vì in quá nhiều dòng, thêm `/nfl /ndl` (tắt in tên file và tên thư mục, chỉ giữ bảng tổng kết)."
+   ],
+   "khacBiet": "`robocopy` tương đương với `rsync` trên Linux/macOS (trong đó `/mir` giống `rsync -a --delete` và `/l` giống `--dry-run`). Dùng được như nhau trong cả CMD lẫn PowerShell trên Windows.",
+   "lienQuan": [
+    "xcopy",
+    "copy",
+    "rsync",
+    "copy-item",
+    "dir",
+    "schtasks"
+   ],
+   "muonLam": [
+    "đồng bộ hai thư mục trên windows",
+    "sao lưu dự án bỏ qua node_modules",
+    "copy nhanh nhiều file nhỏ đa luồng",
+    "chạy thử trước khi đồng bộ thư mục"
+   ],
+   "tuKhoa": [
+    "robocopy",
+    "sync",
+    "mirror",
+    "backup",
+    "multithread",
+    "windows"
+   ]
+  },
+  {
+   "slug": "del",
+   "ten": "del",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xoá vĩnh viễn một hoặc nhiều file trên Windows CMD (bỏ qua Recycle Bin).",
+   "moTa": "`del` (hoặc tên tương đương `erase`) dùng để xoá file trực tiếp từ Command Prompt, hỗ trợ ký tự đại diện `*` và `?` để dọn hàng loạt file tạm hay file log. Điều cực kỳ quan trọng cần nhớ là `del` xoá thẳng khỏi ổ đĩa mà KHÔNG đưa vào thùng rác (Recycle Bin), nên gần như không thể khôi phục dễ dàng. Ngoài ra `del` chỉ xoá file, không xoá được chính thư mục — muốn xoá thư mục hãy dùng `rmdir`.",
+   "lienTuong": "Như bỏ thẳng giấy vào máy huỷ tài liệu chứ không bỏ vào sọt rác dưới gầm bàn để lát nhặt lại.",
+   "cuPhap": [
+    "del [tuỳ_chọn] <tên_file...>",
+    "erase [tuỳ_chọn] <tên_file...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/p",
+     "giai": "Hỏi xác nhận `Y/N` trước khi xoá từng file (prompt) — rất an toàn khi xoá bằng ký tự đại diện."
+    },
+    {
+     "co": "/f",
+     "giai": "Ép xoá cả những file đang có thuộc tính chỉ đọc (read-only)."
+    },
+    {
+     "co": "/s",
+     "giai": "Xoá các file khớp mẫu trong thư mục hiện tại và toàn bộ các thư mục con bên trong."
+    },
+    {
+     "co": "/q",
+     "giai": "Chế độ im lặng (quiet): không hỏi xác nhận khi dùng ký tự đại diện toàn bộ như `*`."
+    },
+    {
+     "co": "/a[:thuộc_tính]",
+     "giai": "Chỉ xoá file có thuộc tính tương ứng: `r` (chỉ đọc), `h` (ẩn), `s` (hệ thống), `a` (lưu trữ). Thêm `-` để loại trừ, vd `/a:-r`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xoá một file cụ thể",
+     "lenh": "del temp.txt",
+     "giai": "Xoá vĩnh viễn file `temp.txt` trong thư mục hiện tại; thành công thì lệnh không in gì ra màn hình."
+    },
+    {
+     "tieuDe": "Xoá các file log nhưng hỏi xác nhận từng file",
+     "lenh": "del /p *.log",
+     "giai": "CMD liệt kê từng file `.log` và chờ bạn gõ `y` hoặc `n` để tránh xoá nhầm file quan trọng.",
+     "ketQua": "C:\\du-an\\app.log, Delete (Y/N)? y\nC:\\du-an\\error.log, Delete (Y/N)? n"
+    },
+    {
+     "tieuDe": "Dọn sạch toàn bộ file tạm .tmp trong cả thư mục con",
+     "lenh": "del /s *.tmp",
+     "giai": "Quét mọi thư mục con và in ra đường dẫn từng file `.tmp` vừa bị xoá.",
+     "ketQua": "Deleted file - C:\\du-an\\cache\\a.tmp\nDeleted file - C:\\du-an\\logs\\old.tmp"
+    },
+    {
+     "tieuDe": "Ép xoá file có thuộc tính chỉ đọc",
+     "lenh": "del /f old-config.ini",
+     "giai": "Cờ `/f` bỏ qua bảo vệ read-only để xoá file thay vì báo `Access is denied`."
+    },
+    {
+     "tieuDe": "Xoá file ẩn tạm thời trong thư mục hiện tại",
+     "lenh": "del /a:h *.tmp",
+     "giai": "Mặc định `del` bỏ qua file ẩn; thêm `/a:h` để xoá các file `.tmp` đang bị đánh dấu ẩn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Could Not Find C:\\du-an\\old.log",
+     "nguyenNhan": "File không tồn tại, gõ sai tên hoặc file đang có thuộc tính ẩn (hidden).",
+     "sua": "Kiểm tra lại bằng `dir /a`; nếu là file ẩn thì thêm cờ `/a:h` khi xoá."
+    },
+    {
+     "loi": "Access is denied.",
+     "nguyenNhan": "File đang đặt thuộc tính chỉ đọc (read-only) hoặc nằm ở khu vực cần quyền Administrator.",
+     "sua": "Thử thêm cờ `/f`; nếu vẫn bị từ chối, mở Command Prompt bằng Run as administrator."
+    },
+    {
+     "loi": "The process cannot access the file because it is being used by another process.",
+     "nguyenNhan": "Có ứng dụng khác (như trình soạn thảo, dịch vụ nền, trình duyệt) đang mở khoá file này.",
+     "sua": "Đóng chương trình đang mở file rồi chạy lại lệnh `del`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`del` xoá file VĨNH VIỄN và KHÔNG đưa vào Recycle Bin. Đặc biệt cẩn trọng với `del /s /q *` vì nó quét xoá sạch mọi file trong toàn bộ cây thư mục con mà không hỏi lại — luôn chạy `dir /s <mẫu>` kiểm tra trước."
+    }
+   ],
+   "meo": [
+    "Trước khi chạy `del /s *.log`, hãy thay chữ `del` bằng `dir` (`dir /s *.log`) để xem trước chính xác những file nào sắp bị xoá."
+   ],
+   "khacBiet": "Linux và macOS dùng `rm` (xoá cả file lẫn thư mục nếu có `-r`). PowerShell dùng `Remove-Item` (có alias `del`, nhưng dùng `-Force`, `-Recurse` thay vì `/f`, `/s`).",
+   "lienQuan": [
+    "cmd-rmdir",
+    "rm",
+    "remove-item",
+    "dir",
+    "attrib",
+    "trash-put"
+   ],
+   "muonLam": [
+    "xoá file trong cmd",
+    "xoá hàng loạt file theo đuôi",
+    "xoá file chỉ đọc trên windows",
+    "dọn file tạm trong thư mục con"
+   ],
+   "tuKhoa": [
+    "del",
+    "erase",
+    "delete file",
+    "remove",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "cmd-rmdir",
+   "ten": "rmdir",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xoá thư mục rỗng, hoặc xoá vĩnh viễn toàn bộ cây thư mục cùng mọi file bên trong khi thêm /s.",
+   "moTa": "`rmdir` (viết tắt tương đương là `rd`) dùng để xoá thư mục trong Command Prompt. Mặc định lệnh chỉ cho phép xoá thư mục hoàn toàn rỗng để bảo vệ bạn khỏi lỡ tay mất dữ liệu. Khi cần dọn sạch một thư mục lớn như `node_modules` hay `dist` gồm cả thư mục con và file bên trong, bạn thêm `/s` (và `/q` nếu không muốn hỏi xác nhận) — khi đó mọi thứ bị xoá vĩnh viễn không qua Recycle Bin.",
+   "lienTuong": "Như tháo dỡ một căn nhà kho trống không, còn thêm `/s /q` là gọi máy ủi san phẳng luôn cả nhà lẫn toàn bộ đồ đạc bên trong mà không hỏi lại.",
+   "cuPhap": [
+    "rmdir [/s] [/q] [ổ_đĩa:]<đường_dẫn>",
+    "rd [/s] [/q] [ổ_đĩa:]<đường_dẫn>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/s",
+     "giai": "Xoá toàn bộ cây thư mục, gồm tất cả thư mục con và file bên trong (không có `/s` chỉ xoá được thư mục rỗng)."
+    },
+    {
+     "co": "/q",
+     "giai": "Chế độ im lặng (quiet): không hỏi xác nhận `Are you sure (Y/N)?` khi dùng kèm `/s`."
+    },
+    {
+     "co": "rd",
+     "giai": "Tên viết tắt hoàn toàn tương đương `rmdir`, hỗ trợ đầy đủ `/s` và `/q`."
+    },
+    {
+     "co": "/?",
+     "giai": "Hiển thị hướng dẫn ngắn các tham số của lệnh `rmdir`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xoá một thư mục rỗng",
+     "lenh": "rmdir temp-empty",
+     "giai": "Xoá thư mục `temp-empty` nếu bên trong không còn file hay thư mục con nào (thành công sẽ không in thông báo)."
+    },
+    {
+     "tieuDe": "Xoá thư mục build có hỏi xác nhận",
+     "lenh": "rmdir /s dist",
+     "giai": "Xoá `dist` cùng toàn bộ nội dung bên trong sau khi bạn bấm `y` xác nhận.",
+     "ketQua": "dist, Are you sure (Y/N)? y"
+    },
+    {
+     "tieuDe": "Xoá nhanh thư mục node_modules không hỏi lại",
+     "lenh": "rmdir /s /q node_modules && echo Da xoa xong",
+     "giai": "Cách nhanh nhất trên Windows CMD để dọn thư mục `node_modules` hàng chục nghìn file (nhanh hơn nhiều so với xoá bằng File Explorer).",
+     "ketQua": "Da xoa xong"
+    },
+    {
+     "tieuDe": "Xoá thư mục có tên chứa khoảng trắng bằng dạng tắt rd",
+     "lenh": "rd /s /q \"C:\\du-an\\Old Build\"",
+     "giai": "Dùng `rd` kèm ngoặc kép để xoá trọn thư mục `Old Build`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The directory is not empty.",
+     "nguyenNhan": "Thư mục vẫn còn file (có thể là file ẩn) hoặc thư mục con bên trong mà bạn chưa dùng cờ `/s`.",
+     "sua": "Kiểm tra bên trong bằng `dir /a <thư_mục>`; nếu chắc chắn muốn xoá hết thì dùng `rmdir /s <thư_mục>`."
+    },
+    {
+     "loi": "The process cannot access the file because it is being used by another process.",
+     "nguyenNhan": "Chính cửa sổ CMD hiện tại đang đứng bên trong thư mục đó, hoặc một ứng dụng khác (IDE, terminal, tiến trình nền) đang mở file bên trong.",
+     "sua": "Chạy `cd ..` để đi ra ngoài thư mục cần xoá và đóng các ứng dụng đang giữ file."
+    },
+    {
+     "loi": "Access is denied.",
+     "nguyenNhan": "Bên trong có file mang thuộc tính chỉ đọc/hệ thống, hoặc thư mục nằm ở vùng yêu cầu quyền quản trị.",
+     "sua": "Gỡ thuộc tính bằng `attrib -r -s -h /s /d <thư_mục>\\*` hoặc chạy CMD với quyền Administrator."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`rmdir /s /q` xoá VĨNH VIỄN toàn bộ thư mục cùng mọi file bên trong, KHÔNG qua Recycle Bin và KHÔNG hỏi lại. Kiểm tra thật kỹ đường dẫn (nhất là khi dùng biến môi trường) trước khi bấm Enter."
+    }
+   ],
+   "meo": [
+    "Khi `node_modules` trên Windows quá nặng và File Explorer xoá mất hàng phút, chạy `rmdir /s /q node_modules` trong CMD thường xong trong vài giây."
+   ],
+   "khacBiet": "Trên Linux/macOS, `rmdir` chỉ xoá được thư mục rỗng và không có cờ `/s` (muốn xoá cả cây phải dùng `rm -rf`). Trên PowerShell, `rmdir` là alias của `Remove-Item`, cần dùng `-Recurse -Force` thay cho `/s /q`.",
+   "lienQuan": [
+    "del",
+    "cmd-mkdir",
+    "rmdir",
+    "rm",
+    "remove-item",
+    "dir"
+   ],
+   "muonLam": [
+    "xoá thư mục không rỗng trên cmd",
+    "xoá nhanh node_modules trên windows",
+    "xoá thư mục không hỏi xác nhận",
+    "xoá thư mục rỗng"
+   ],
+   "tuKhoa": [
+    "rmdir",
+    "rd",
+    "remove directory",
+    "delete folder",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "cmd-mkdir",
+   "ten": "mkdir",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo một hoặc nhiều thư mục mới, tự động tạo luôn các thư mục cha trung gian trên Windows CMD.",
+   "moTa": "`mkdir` (viết tắt tương đương là `md`) tạo thư mục mới trong Command Prompt. Khác với Linux cần thêm cờ `-p`, trên Windows CMD (với Command Extensions mặc định bật) lệnh `mkdir a\\b\\c` tự động tạo luôn cả các thư mục cha trung gian nếu chúng chưa tồn tại. Bạn cũng có thể tạo cùng lúc nhiều thư mục trong một dòng bằng cách liệt kê chúng cách nhau bởi dấu cách.",
+   "lienTuong": "Như gấp và dán nhãn những chiếc hộp mới để phân loại đồ đạc, thậm chí có thể đặt luôn hộp nhỏ lồng trong hộp lớn chỉ bằng một câu lệnh.",
+   "cuPhap": [
+    "mkdir [ổ_đĩa:]<đường_dẫn>...",
+    "md [ổ_đĩa:]<đường_dẫn>..."
+   ],
+   "tuyChon": [
+    {
+     "co": "<đường_dẫn_lồng_nhau>",
+     "giai": "Tự động tạo toàn bộ các thư mục cha trung gian (vd `mkdir a\\b\\c`, tương đương `mkdir -p` trên Linux khi Command Extensions bật — mặc định bật)."
+    },
+    {
+     "co": "<tm1> <tm2> ...",
+     "giai": "Tạo nhiều thư mục cùng lúc bằng cách liệt kê các tên cách nhau bởi dấu cách."
+    },
+    {
+     "co": "\"<tên có dấu cách>\"",
+     "giai": "Bọc ngoặc kép khi tên thư mục có khoảng trắng; nếu quên, CMD sẽ tạo ra nhiều thư mục riêng lẻ theo từng từ."
+    },
+    {
+     "co": "md",
+     "giai": "Tên viết tắt hoàn toàn tương đương `mkdir`, rất hay gặp trong script `.bat`."
+    },
+    {
+     "co": "/?",
+     "giai": "Hiển thị hướng dẫn ngắn cách dùng lệnh `mkdir`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo một thư mục mới",
+     "lenh": "mkdir logs",
+     "giai": "Tạo thư mục `logs` ngay trong thư mục hiện tại (thành công thì không in thông báo)."
+    },
+    {
+     "tieuDe": "Tạo nhiều thư mục con lồng nhau trong một lệnh",
+     "lenh": "mkdir src\\components src\\utils && dir /b src",
+     "giai": "CMD tự tạo thư mục cha `src` rồi tạo hai thư mục con `components` và `utils` bên trong.",
+     "ketQua": "components\nutils"
+    },
+    {
+     "tieuDe": "Tạo thư mục có khoảng trắng trong tên",
+     "lenh": "mkdir \"Bao cao 2026\"",
+     "giai": "Nhờ ngoặc kép, CMD tạo đúng một thư mục tên `Bao cao 2026` thay vì ba thư mục `Bao`, `cao`, `2026`."
+    },
+    {
+     "tieuDe": "Chỉ tạo thư mục nếu chưa tồn tại trong script .bat",
+     "lenh": "if not exist build mkdir build",
+     "giai": "Chỉ tạo `build` khi chưa có, nên script chạy lặp lại nhiều lần không báo lỗi `already exists`. Lưu ý: nếu nối thêm `&& lệnh_khác` vào cuối dòng `if` thì lệnh đó cũng thuộc về `if` (chỉ chạy khi thư mục chưa có)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "A subdirectory or file logs already exists.",
+     "nguyenNhan": "Đã có sẵn thư mục hoặc file trùng tên `logs` tại vị trí đó.",
+     "sua": "Đổi tên khác, hoặc trong script `.bat` bọc bằng `if not exist logs mkdir logs`."
+    },
+    {
+     "loi": "Gõ `mkdir -p a\\b` làm xuất hiện thêm thư mục tên `-p`",
+     "nguyenNhan": "CMD `mkdir` không có cờ `-p` như Linux — nó coi `-p` là tên một thư mục cần tạo.",
+     "sua": "Chỉ cần gõ `mkdir a\\b`, Windows CMD đã tự tạo sẵn thư mục cha."
+    },
+    {
+     "loi": "The filename, directory name, or volume label syntax is incorrect.",
+     "nguyenNhan": "Tên thư mục chứa ký tự Windows cấm trong tên như `:`, `*`, `?`, `\"` (còn `<`, `>`, `|` bị cmd hiểu là chuyển hướng/ống dẫn nên báo lỗi khác).",
+     "sua": "Loại bỏ các ký tự cấm khỏi tên thư mục (chỉ dùng dấu `:` ngay sau ký tự ổ đĩa như `D:\\data`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu hay quên kiểm tra thư mục tồn tại trong script `.bat`, dùng mẫu `if not exist \"dist\" md \"dist\"` để script luôn chạy sạch không báo lỗi."
+   ],
+   "khacBiet": "Linux/macOS dùng `mkdir -p a/b/c` (thiếu `-p` sẽ báo lỗi nếu cha chưa tồn tại). PowerShell dùng `New-Item -ItemType Directory -Path a\\b\\c` (có hàm hỗ trợ `mkdir` và `md` cũng tự tạo thư mục cha).",
+   "lienQuan": [
+    "cmd-rmdir",
+    "cmd-cd",
+    "dir",
+    "mkdir",
+    "new-item",
+    "del"
+   ],
+   "muonLam": [
+    "tạo thư mục mới trên cmd",
+    "tạo nhiều thư mục cùng lúc",
+    "tạo thư mục lồng nhau trên windows",
+    "kiểm tra thư mục tồn tại trước khi tạo"
+   ],
+   "tuKhoa": [
+    "mkdir",
+    "md",
+    "make directory",
+    "create folder",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "cmd-type",
+   "ten": "type",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In toàn bộ nội dung của một hoặc nhiều file văn bản ra màn hình Command Prompt.",
+   "moTa": "`type` là lệnh tương đương với `cat` trên Linux/macOS, dùng để đọc nhanh nội dung các file cấu hình, script hay log ngay trong cửa sổ CMD mà không cần mở Notepad. Khi truyền nhiều file hoặc ký tự đại diện, `type` in nối tiếp từng file kèm dòng tên file phía trên. Đừng nhầm với lệnh `type` của bash trên Linux (vốn dùng để kiểm tra đường dẫn/loại lệnh — trên Windows việc đó dùng lệnh `where`).",
+   "lienTuong": "Như rút tờ giấy trong bìa hồ sơ ra trải thẳng lên bàn để đọc nhanh từ đầu đến cuối.",
+   "cuPhap": [
+    "type [ổ_đĩa:][đường_dẫn]<tên_file>..."
+   ],
+   "tuyChon": [
+    {
+     "co": "<tên_file>",
+     "giai": "Đường dẫn tới file văn bản cần in nội dung ra màn hình."
+    },
+    {
+     "co": "<file1> <file2>",
+     "giai": "In nối tiếp nội dung nhiều file (hoặc dùng ký tự đại diện `*.txt`); CMD tự in tên từng file trước phần nội dung tương ứng."
+    },
+    {
+     "co": "| more",
+     "giai": "Đẩy đầu ra qua ống dẫn sang `more` để xem từng trang khi file quá dài."
+    },
+    {
+     "co": "| findstr <từ_khoá>",
+     "giai": "Đẩy đầu ra sang `findstr` để lọc nhanh những dòng khớp chuỗi cần tìm."
+    },
+    {
+     "co": "/?",
+     "giai": "Hiển thị hướng dẫn ngắn cách sử dụng lệnh `type`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh file cấu hình môi trường",
+     "lenh": "type .env",
+     "giai": "In toàn bộ các biến cấu hình trong file `.env` ra màn hình CMD.",
+     "ketQua": "PORT=3000\nNODE_ENV=development\nDB_HOST=127.0.0.1"
+    },
+    {
+     "tieuDe": "Lọc các dòng báo lỗi trong file log",
+     "lenh": "type app.log | findstr /i \"ERROR\"",
+     "giai": "Đọc `app.log` và chỉ giữ lại các dòng chứa chữ `ERROR` (không phân biệt hoa thường nhờ `/i`).",
+     "ketQua": "2026-11-30 09:12:04 ERROR Database connection timeout\n2026-11-30 09:14:19 ERROR Failed to bind port 8080"
+    },
+    {
+     "tieuDe": "Đọc file dài từng trang một",
+     "lenh": "type README.md | more",
+     "giai": "Dừng lại mỗi khi đầy màn hình; bấm phím `Space` để sang trang sau hoặc `q` để thoát."
+    },
+    {
+     "tieuDe": "Đọc file tiếng Việt UTF-8 không bị lỗi font",
+     "lenh": "chcp 65001 > nul && type ghi-chu.txt",
+     "giai": "Chuyển trang mã (code page) của CMD sang UTF-8 (`65001`) rồi mới in nội dung file để giữ nguyên dấu tiếng Việt."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The system cannot find the file specified.",
+     "nguyenNhan": "File không tồn tại hoặc gõ sai đường dẫn.",
+     "sua": "Chạy `dir` kiểm tra đúng tên file; nếu đường dẫn có dấu cách hãy bọc ngoặc kép `type \"ghi chu.txt\"`."
+    },
+    {
+     "loi": "Access is denied.",
+     "nguyenNhan": "Bạn truyền tên một thư mục thay vì file (ví dụ `type src`), hoặc tài khoản hiện tại không có quyền đọc file.",
+     "sua": "Kiểm tra xem đối tượng là file hay thư mục bằng `dir`; với file hệ thống hãy mở CMD bằng Run as administrator."
+    },
+    {
+     "loi": "Chữ tiếng Việt trong file UTF-8 bị hiện thành ký tự loằng ngoằng",
+     "nguyenNhan": "Trang mã mặc định của Command Prompt không phải UTF-8.",
+     "sua": "Chạy `chcp 65001` trước khi chạy `type`, và dùng Windows Terminal hoặc font hỗ trợ Unicode như Cascadia Mono / Consolas."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Không chạy `type` lên file nhị phân (`.exe`, `.zip`, `.png`) vì màn hình sẽ in đầy ký tự rác và có thể kêu bíp liên tục.",
+    "Có thể kiểm tra nhanh file `hosts` của Windows bằng `type C:\\Windows\\System32\\drivers\\etc\\hosts`."
+   ],
+   "khacBiet": "Linux và macOS dùng `cat` để in file (còn lệnh `type` trên bash lại dùng để tra nguồn gốc lệnh). PowerShell dùng `Get-Content` (có alias `type` và `cat`, hỗ trợ thêm `-Tail 20 -Wait`).",
+   "lienQuan": [
+    "cat",
+    "get-content",
+    "findstr",
+    "more",
+    "copy",
+    "where"
+   ],
+   "muonLam": [
+    "xem nội dung file text trong cmd",
+    "đọc nhanh file cấu hình trên windows",
+    "xem file dài từng trang trên cmd",
+    "lọc dòng lỗi trong file log"
+   ],
+   "tuKhoa": [
+    "type",
+    "cat",
+    "read file",
+    "view text",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "ipconfig",
+   "ten": "ipconfig",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem địa chỉ IP, cấu hình card mạng, xin cấp lại IP từ DHCP và xoá bộ nhớ đệm DNS trên Windows.",
+   "moTa": "`ipconfig` là lệnh mạng đầu tiên bạn nên chạy mỗi khi máy Windows bị mất mạng, cần biết địa chỉ IP nội bộ để chia sẻ server dev, hoặc vừa sửa file `hosts`/DNS mà trình duyệt chưa nhận. Ở chế độ mặc định nó in gọn IPv4, Subnet Mask và Default Gateway của từng card mạng; thêm `/all` sẽ thấy đủ địa chỉ MAC và DNS Server, còn `/flushdns` dọn sạch cache tên miền ngay lập tức.",
+   "lienTuong": "Như xem giấy căn cước và địa chỉ nhà của máy tính trong mạng nội bộ, còn `/flushdns` là xoá cuốn sổ danh bạ cũ để tra lại số điện thoại mới.",
+   "cuPhap": [
+    "ipconfig [tuỳ_chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/all",
+     "giai": "Hiển thị chi tiết toàn bộ cấu hình của mọi card mạng: địa chỉ MAC (Physical Address), DHCP Server, DNS Server và thời hạn thuê IP."
+    },
+    {
+     "co": "/flushdns",
+     "giai": "Xoá sạch bộ nhớ đệm DNS cục bộ (DNS Resolver Cache) — rất hay dùng sau khi đổi DNS hoặc sửa file `hosts`."
+    },
+    {
+     "co": "/displaydns",
+     "giai": "Liệt kê các bản ghi tên miền hiện đang được lưu trong bộ đệm DNS của Windows."
+    },
+    {
+     "co": "/release",
+     "giai": "Trả lại (huỷ) địa chỉ IPv4 hiện tại đang thuê từ DHCP server (có thể chỉ định tên card mạng phía sau)."
+    },
+    {
+     "co": "/renew",
+     "giai": "Gửi yêu cầu xin cấp lại địa chỉ IPv4 mới từ DHCP server, thường chạy ngay sau `/release`."
+    },
+    {
+     "co": "/registerdns",
+     "giai": "Làm mới hợp đồng DHCP và đăng ký lại tên máy với máy chủ DNS (yêu cầu chạy CMD với quyền Administrator)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh địa chỉ IPv4 và Gateway của máy",
+     "lenh": "ipconfig",
+     "giai": "Lấy nhanh địa chỉ IP trong mạng LAN (như `192.168.1.42`) để đồng nghiệp truy cập web dev đang chạy trên máy bạn.",
+     "ketQua": "Windows IP Configuration\n\n\nWireless LAN adapter Wi-Fi:\n\n   Connection-specific DNS Suffix  . : home.local\n   Link-local IPv6 Address . . . . . : fe80::1c2d:3e4f:5a6b:7c8d%12\n   IPv4 Address. . . . . . . . . . . : 192.168.1.42\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 192.168.1.1"
+    },
+    {
+     "tieuDe": "Xoá cache DNS sau khi cập nhật tên miền hoặc file hosts",
+     "lenh": "ipconfig /flushdns",
+     "giai": "Buộc Windows hỏi lại DNS server thay vì dùng IP cũ còn kẹt trong bộ nhớ đệm.",
+     "ketQua": "Windows IP Configuration\n\nSuccessfully flushed the DNS Resolver Cache."
+    },
+    {
+     "tieuDe": "Xem địa chỉ MAC và DNS Server đang dùng",
+     "lenh": "ipconfig /all | findstr /i \"Description Physical DNS IPv4\"",
+     "giai": "Lọc ra đúng các dòng quan trọng (tên card, địa chỉ MAC, DNS và IPv4) từ đầu ra dài của `/all`."
+    },
+    {
+     "tieuDe": "Xin cấp lại IP mới từ router trong một dòng",
+     "lenh": "ipconfig /release && ipconfig /renew",
+     "giai": "Trả IP cũ rồi xin lại IP mới từ DHCP khi máy bị xung đột IP hoặc đổi mạng LAN."
+    },
+    {
+     "tieuDe": "Kiểm tra một tên miền có đang nằm trong cache DNS không",
+     "lenh": "ipconfig /displaydns | findstr /i \"example.com\"",
+     "giai": "Xem nhanh Windows đang lưu bản ghi nào của `example.com` trong bộ nhớ đệm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The requested operation requires elevation.",
+     "nguyenNhan": "Chạy `ipconfig /registerdns` trong cửa sổ CMD thường không có quyền quản trị.",
+     "sua": "Nhấp chuột phải vào Command Prompt, chọn Run as administrator rồi chạy lại lệnh."
+    },
+    {
+     "loi": "No operation can be performed on Wi-Fi while it has its media disconnected.",
+     "nguyenNhan": "Card mạng chưa kết nối Wi-Fi hoặc chưa cắm dây LAN khi bạn chạy `/release` hay `/renew`.",
+     "sua": "Kiểm tra lại kết nối Wi-Fi/cáp mạng, hoặc chỉ định đúng tên card đang hoạt động như `ipconfig /renew \"Ethernet\"`."
+    },
+    {
+     "loi": "Autoconfiguration IPv4 Address hiện `169.254.x.x`",
+     "nguyenNhan": "Máy không liên lạc được với DHCP server để xin IP nên Windows tự cấp tạm địa chỉ APIPA (`169.254.0.0/16`).",
+     "sua": "Kiểm tra dây mạng/router Wi-Fi rồi chạy `ipconfig /release && ipconfig /renew`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Chạy riêng `ipconfig /release` trên máy chủ đang điều khiển từ xa (RDP/SSH) sẽ làm rớt mạng ngay và mất kết nối. Nếu cần cấp lại IP từ xa, luôn ghép một dòng: `ipconfig /release && ipconfig /renew`."
+    }
+   ],
+   "meo": [
+    "Chỉ cần lấy IPv4 gọn gàng? Gõ `ipconfig | findstr IPv4`."
+   ],
+   "khacBiet": "Linux dùng `ip addr` (và `resolvectl flush-caches` để xoá DNS cache), macOS dùng `ifconfig` (và `dscacheutil -flushcache`). PowerShell có lệnh chuyên biệt `Get-NetIPAddress` và `Clear-DnsClientCache`.",
+   "lienQuan": [
+    "get-netipaddress",
+    "ip-addr",
+    "ifconfig",
+    "ping",
+    "nslookup",
+    "netsh"
+   ],
+   "muonLam": [
+    "xem địa chỉ ip máy tính windows",
+    "xoá cache dns trên windows",
+    "xem địa chỉ mac card mạng",
+    "xin cấp lại địa chỉ ip mới"
+   ],
+   "tuKhoa": [
+    "ipconfig",
+    "ip address",
+    "flushdns",
+    "dhcp",
+    "mac address",
+    "network"
+   ]
+  },
+  {
+   "slug": "tracert",
+   "ten": "tracert",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Dò từng chặng router mà gói tin đi qua từ máy bạn tới đích để tìm điểm nghẽn hoặc rớt mạng.",
+   "moTa": "`tracert` (Trace Route) cho thấy con đường thực tế mà gói tin mạng đi qua từng bộ định tuyến (hop) từ máy Windows của bạn tới một máy chủ hoặc tên miền đích, kèm độ trễ (tính bằng mili-giây) của 3 lần đo ở mỗi chặng. Nhờ đó bạn phân biệt được mạng chậm là do Wi-Fi nhà mình (chặng 1), do nhà mạng (các chặng giữa) hay do máy chủ đích. Lưu ý tên lệnh trên Windows bị rút gọn thành `tracert`, khác với `traceroute` trên Linux/macOS.",
+   "lienTuong": "Như xem lịch sử quét mã vận đơn của một gói hàng để biết nó đang dừng ở bưu cục nào và bị kẹt lâu nhất ở khâu nào.",
+   "cuPhap": [
+    "tracert [tuỳ_chọn] <tên_miền_hoặc_IP>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-d",
+     "giai": "Không tra ngược tên miền (reverse DNS) cho từng chặng router — giúp lệnh chạy nhanh hơn rất nhiều."
+    },
+    {
+     "co": "-h <số_chặng>",
+     "giai": "Giới hạn số chặng tối đa (maximum hops) cần dò, mặc định là 30."
+    },
+    {
+     "co": "-w <ms>",
+     "giai": "Đặt thời gian chờ tối đa (timeout) cho mỗi phản hồi theo mili-giây, mặc định là 4000 ms."
+    },
+    {
+     "co": "-4",
+     "giai": "Ép dò tuyến qua giao thức IPv4."
+    },
+    {
+     "co": "-6",
+     "giai": "Ép dò tuyến qua giao thức IPv6."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dò nhanh tuyến đường tới máy chủ mà không tra ngược DNS",
+     "lenh": "tracert -d -h 10 example.com",
+     "giai": "Dùng `-d` để hiện thẳng IP từng chặng cho nhanh và `-h 10` để giới hạn tối đa 10 chặng.",
+     "ketQua": "Tracing route to example.com [203.0.113.25]\nover a maximum of 10 hops:\n\n  1     2 ms     1 ms     1 ms  192.168.1.1\n  2     6 ms     5 ms     6 ms  10.20.0.1\n  3    18 ms    17 ms    19 ms  203.0.113.1\n  4     *        *        *     Request timed out.\n  5    42 ms    41 ms    43 ms  203.0.113.25\n\nTrace complete."
+    },
+    {
+     "tieuDe": "Dò tuyến tới máy chủ nội bộ với timeout ngắn hơn",
+     "lenh": "tracert -d -w 1000 192.168.1.50",
+     "giai": "Giảm thời gian chờ mỗi chặng không phản hồi xuống 1 giây (`1000` ms) để đỡ đợi lâu khi kiểm tra máy chủ nội bộ.",
+     "ketQua": "Tracing route to 192.168.1.50 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  192.168.1.50\n\nTrace complete."
+    },
+    {
+     "tieuDe": "Ép kiểm tra đường đi qua IPv4",
+     "lenh": "tracert -4 -d example.com",
+     "giai": "Hữu ích khi mạng có cả IPv4 lẫn IPv6 và bạn muốn cô lập kiểm tra riêng tuyến IPv4."
+    },
+    {
+     "tieuDe": "Lưu kết quả dò tuyến vào file để gửi bộ phận mạng",
+     "lenh": "tracert -d example.com > trace-result.txt",
+     "giai": "Ghi trọn vẹn kết quả các chặng vào `trace-result.txt` để đính kèm vào ticket báo lỗi mạng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Unable to resolve target system name example.invalid.",
+     "nguyenNhan": "Không phân giải được tên miền do gõ sai chính tả hoặc máy chủ DNS đang gặp sự cố.",
+     "sua": "Kiểm tra lại tên miền, hoặc thử dò trực tiếp bằng địa chỉ IP để loại trừ lỗi DNS."
+    },
+    {
+     "loi": "*        *        *     Request timed out.",
+     "nguyenNhan": "Router ở chặng đó được cấu hình bỏ qua gói tin ICMP (vì lý do bảo mật/ưu tiên tải) hoặc tường lửa chặn phản hồi.",
+     "sua": "Nếu các chặng phía sau vẫn hiện độ trễ bình thường tới đích thì không phải lỗi mạng; chỉ đáng lo khi từ một chặng trở đi tất cả đều `* * *` và không tới được đích."
+    },
+    {
+     "loi": "Destination host unreachable.",
+     "nguyenNhan": "Không tìm thấy tuyến đường tới mạng đích hoặc thiết bị đích không phản hồi trong mạng nội bộ.",
+     "sua": "Kiểm tra lại Default Gateway bằng `ipconfig` và bảng định tuyến bằng `netstat -r`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Luôn thêm cờ `-d` khi chạy `tracert` nếu bạn chỉ cần xem IP và độ trễ — bỏ bước tra DNS ngược giúp lệnh nhanh hơn gấp nhiều lần.",
+    "Windows còn có lệnh `pathping` kết hợp giữa `tracert` và `ping` để đo tỷ lệ mất gói (packet loss) trên từng chặng."
+   ],
+   "khacBiet": "Linux và macOS dùng lệnh `traceroute` (cờ `-n` tương đương `-d`, mặc định gửi gói UDP thay vì ICMP như `tracert` trên Windows). PowerShell có `Test-NetConnection example.com -TraceRoute`.",
+   "lienQuan": [
+    "traceroute",
+    "ping",
+    "mtr",
+    "nslookup",
+    "ipconfig",
+    "test-netconnection"
+   ],
+   "muonLam": [
+    "kiểm tra đường đi gói tin trên windows",
+    "tìm chặng mạng bị chậm",
+    "dò route tới tên miền",
+    "kiểm tra điểm rớt mạng"
+   ],
+   "tuKhoa": [
+    "tracert",
+    "traceroute",
+    "hops",
+    "latency",
+    "network diagnostic"
+   ]
+  },
+  {
+   "slug": "netstat",
+   "ten": "netstat",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem các kết nối mạng đang mở, cổng đang lắng nghe và PID của tiến trình đang chiếm cổng trên Windows.",
+   "moTa": "`netstat` (Network Statistics) là công cụ chẩn đoán mạng quen thuộc nhất trên Windows khi bạn gặp lỗi trùng cổng (như `EADDRINUSE` trên cổng `3000` hay `8080`) và muốn biết tiến trình nào đang giữ cổng đó. Tổ hợp `netstat -ano` liệt kê mọi kết nối cùng địa chỉ IP/cổng dạng số và mã PID để bạn tra tên ứng dụng bằng `tasklist` hoặc tắt bằng `taskkill`. Lệnh cũng xem được bảng định tuyến (`-r`) và thống kê lưu lượng card mạng (`-e`).",
+   "lienTuong": "Như đứng ở quầy lễ tân toà nhà xem bảng tổng đài: cửa cổng số mấy đang mở đón khách, ai đang nói chuyện với bên ngoài và nhân viên mã số bao nhiêu đang trực.",
+   "cuPhap": [
+    "netstat [tuỳ_chọn] [khoảng_giây]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a",
+     "giai": "Hiển thị tất cả kết nối đang hoạt động và toàn bộ cổng TCP/UDP đang lắng nghe (LISTENING)."
+    },
+    {
+     "co": "-n",
+     "giai": "Hiển thị địa chỉ IP và số cổng dạng số thay vì phân giải tên miền/tên dịch vụ — chạy nhanh hơn rõ rệt."
+    },
+    {
+     "co": "-o",
+     "giai": "Hiển thị thêm mã tiến trình (PID) sở hữu từng kết nối hoặc cổng đang mở."
+    },
+    {
+     "co": "-b",
+     "giai": "Hiển thị tên file thực thi (`.exe`) tạo ra kết nối/cổng (bắt buộc chạy CMD bằng quyền Administrator)."
+    },
+    {
+     "co": "-p <giao_thức>",
+     "giai": "Chỉ lọc theo một giao thức cụ thể: `TCP`, `UDP`, `TCPv6` hoặc `UDPv6`."
+    },
+    {
+     "co": "-r",
+     "giai": "Hiển thị bảng định tuyến (routing table) của Windows, tương đương lệnh `route print`."
+    },
+    {
+     "co": "-e",
+     "giai": "Hiển thị thống kê số byte, gói tin đã gửi/nhận và số lỗi ở card mạng Ethernet."
+    },
+    {
+     "co": "-s",
+     "giai": "Hiển thị thống kê chi tiết theo từng giao thức mạng (IP, ICMP, TCP, UDP)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm tiến trình đang chiếm cổng 3000",
+     "lenh": "netstat -ano | findstr :3000",
+     "giai": "Cột cuối cùng là PID. Dòng `LISTENING` có `:3000` ở cột Local Address là tiến trình đang giữ cổng (`14820`); dòng có `:3000` ở cột Foreign Address là phía đang kết nối tới (ví dụ trình duyệt, PID khác). Tra tên chương trình bằng `tasklist /fi \"PID eq 14820\"`.",
+     "ketQua": "  TCP    0.0.0.0:3000           0.0.0.0:0              LISTENING       14820\n  TCP    127.0.0.1:3000         127.0.0.1:54312        ESTABLISHED     14820\n  TCP    127.0.0.1:54312        127.0.0.1:3000         ESTABLISHED     9876"
+    },
+    {
+     "tieuDe": "Liệt kê tất cả kết nối và cổng TCP dạng số",
+     "lenh": "netstat -an -p tcp",
+     "giai": "Hiển thị gọn các cổng TCP đang lắng nghe và kết nối đang thiết lập (`ESTABLISHED`) mà không bị chậm vì tra DNS.",
+     "ketQua": "Active Connections\n\n  Proto  Local Address          Foreign Address        State\n  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING\n  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING\n  TCP    192.168.1.42:51204     203.0.113.10:443       ESTABLISHED"
+    },
+    {
+     "tieuDe": "Xem trực tiếp tên file .exe đang mở cổng (cần Administrator)",
+     "lenh": "netstat -abn",
+     "giai": "In tên file thực thi như `[node.exe]` ngay dưới mỗi cổng/kết nối để nhận diện nhanh dịch vụ."
+    },
+    {
+     "tieuDe": "Xem bảng định tuyến mạng của máy Windows",
+     "lenh": "netstat -r",
+     "giai": "Kiểm tra tuyến mặc định (`0.0.0.0`) và các tuyến VPN/mạng nội bộ đang có hiệu lực."
+    },
+    {
+     "tieuDe": "Theo dõi kết nối mới lặp lại mỗi 5 giây",
+     "lenh": "netstat -an -p tcp 5",
+     "giai": "Tự động in lại trạng thái các kết nối TCP sau mỗi 5 giây; bấm `Ctrl+C` để dừng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The requested operation requires elevation.",
+     "nguyenNhan": "Bạn dùng cờ `-b` trong cửa sổ CMD không có quyền quản trị.",
+     "sua": "Mở Command Prompt bằng Run as administrator, hoặc chạy `netstat -ano` (không cần quyền quản trị) rồi tra PID qua `tasklist`."
+    },
+    {
+     "loi": "Chạy `netstat -a` rất chậm, đứng hồi lâu mới in từng dòng",
+     "nguyenNhan": "Thiếu cờ `-n` khiến Windows phải tra cứu ngược tên miền (reverse DNS) cho từng địa chỉ IP từ xa.",
+     "sua": "Luôn thêm `-n`, ví dụ `netstat -ano` để hiển thị gần như tức thì."
+    },
+    {
+     "loi": "`netstat -ano | findstr :8080` không ra dòng nào dù ứng dụng báo lỗi trùng cổng",
+     "nguyenNhan": "Cổng có thể nằm trong dải cổng bị hệ điều hành đặt trước (excluded port range bởi Hyper-V/WSL), không phải do một tiến trình thường chiếm.",
+     "sua": "Kiểm tra dải cổng bị giữ bằng `netsh interface ipv4 show excludedportrange protocol=tcp`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Kết hợp nhanh để tìm và diệt app giữ cổng `3000`: chạy `netstat -ano | findstr :3000` lấy PID, rồi chạy `taskkill /pid <PID> /f`.",
+    "Cổng lắng nghe trên `127.0.0.1:3000` chỉ truy cập được từ chính máy bạn, còn `0.0.0.0:3000` lắng nghe trên mọi card mạng."
+   ],
+   "khacBiet": "Trên Linux hiện đại, `ss -tulpn` thay thế cho `netstat` (bản cũ là `netstat -tulpn`, cờ khác Windows). Trên PowerShell, dùng `Get-NetTCPConnection -LocalPort 3000` để lấy dữ liệu dạng đối tượng dễ lọc và xuất bảng.",
+   "lienQuan": [
+    "netstat-linux",
+    "get-nettcpconnection",
+    "ss",
+    "tasklist",
+    "taskkill",
+    "findstr"
+   ],
+   "muonLam": [
+    "kiểm tra cổng đang mở trên windows",
+    "tìm ứng dụng đang chiếm cổng 3000",
+    "xem danh sách kết nối mạng đang chạy",
+    "xem bảng định tuyến mạng windows"
+   ],
+   "tuKhoa": [
+    "netstat",
+    "port",
+    "listening",
+    "pid",
+    "tcp",
+    "network connections"
+   ]
+  },
+  {
+   "slug": "tasklist",
+   "ten": "tasklist",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê các tiến trình đang chạy trên Windows kèm PID, mức dùng RAM và dịch vụ liên quan.",
+   "moTa": "`tasklist` là phiên bản dòng lệnh của tab Details trong Task Manager, giúp bạn xem nhanh mọi chương trình đang chạy trên máy. Mỗi dòng cho biết tên file chạy (Image Name), mã định danh tiến trình (PID) và lượng bộ nhớ đang chiếm. Lệnh đặc biệt hữu ích khi bạn cần tìm đúng PID để tắt ứng dụng bị treo bằng `taskkill` hoặc tra tiến trình nào đang giữ một cổng mạng.",
+   "lienTuong": "Như bảng điểm danh nhân viên đang có mặt trong công ty: ai đang làm việc, mang mã số thẻ nào và đang chiếm bao nhiêu bàn ghế.",
+   "cuPhap": [
+    "tasklist [tuỳ chọn]",
+    "tasklist /FI \"<bộ lọc>\" [/FO TABLE|LIST|CSV]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/FI \"<bộ lọc>\"",
+     "giai": "Lọc danh sách theo điều kiện như `IMAGENAME eq node.exe`, `PID eq 14820`, `MEMUSAGE gt 100000` hoặc `STATUS eq NOT RESPONDING`."
+    },
+    {
+     "co": "/FO <định dạng>",
+     "giai": "Chọn định dạng xuất: `TABLE` (bảng, mặc định), `LIST` (từng cặp nhãn-giá trị) hoặc `CSV` (tiện đưa vào Excel/script)."
+    },
+    {
+     "co": "/NH",
+     "giai": "Bỏ dòng tiêu đề cột (chỉ dùng được với định dạng `TABLE` hoặc `CSV`)."
+    },
+    {
+     "co": "/SVC",
+     "giai": "Hiển thị danh sách Windows Services đang chạy bên trong mỗi tiến trình (rất hữu ích khi soi `svchost.exe`)."
+    },
+    {
+     "co": "/V",
+     "giai": "Hiện thông tin chi tiết hơn: trạng thái, tên user sở hữu, thời gian CPU và tiêu đề cửa sổ."
+    },
+    {
+     "co": "/M [tên_dll]",
+     "giai": "Liệt kê các tiến trình đang nạp một thư viện DLL cụ thể (bỏ trống tên để xem toàn bộ module)."
+    },
+    {
+     "co": "/S <máy>",
+     "giai": "Truy vấn danh sách tiến trình trên máy Windows từ xa trong mạng nội bộ (có thể kèm `/U` và `/P`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm tất cả tiến trình Node.js đang chạy",
+     "lenh": "tasklist /FI \"IMAGENAME eq node.exe\"",
+     "giai": "Lọc ra các tiến trình có tên file chạy đúng bằng `node.exe` để lấy PID trước khi tắt hoặc kiểm tra RAM.",
+     "ketQua": "Image Name                     PID Session Name        Session#    Mem Usage\n========================= ======== ================ =========== ============\nnode.exe                     14820 Console                    1    128,452 K\nnode.exe                     19304 Console                    1     45,216 K"
+    },
+    {
+     "tieuDe": "Xem tiến trình nào đang giữ một PID cụ thể",
+     "lenh": "tasklist /FI \"PID eq 14820\"",
+     "giai": "Thường dùng ngay sau `netstat -ano` khi bạn đã biết PID đang chiếm cổng và muốn xem đó là ứng dụng gì."
+    },
+    {
+     "tieuDe": "Xem các dịch vụ Windows chạy trong svchost.exe",
+     "lenh": "tasklist /SVC /FI \"IMAGENAME eq svchost.exe\"",
+     "giai": "Tách rõ mỗi tiến trình `svchost.exe` đang gánh những dịch vụ nào thay vì thấy hàng chục dòng trùng tên.",
+     "ketQua": "Image Name                     PID Services\n========================= ======== ============================================\nsvchost.exe                   1000 BrokerInfrastructure, DcomLaunch, PlugPlay,\n                                   Power, SystemEventsBroker\nsvchost.exe                   1156 RpcEptMapper, RpcSs\nsvchost.exe                   1532 Dhcp"
+    },
+    {
+     "tieuDe": "Tìm ứng dụng đang bị treo (Not Responding)",
+     "lenh": "tasklist /V /FI \"STATUS eq NOT RESPONDING\"",
+     "giai": "Lọc riêng các tiến trình có cửa sổ không phản hồi để xem tên, PID và tiêu đề cửa sổ."
+    },
+    {
+     "tieuDe": "Xuất danh sách tiến trình chiếm hơn 200 MB RAM ra file CSV",
+     "lenh": "tasklist /FI \"MEMUSAGE gt 204800\" /FO CSV > heavy-apps.csv",
+     "giai": "`MEMUSAGE` tính theo KB nên 204800 KB tương đương 200 MB; kết quả được ghi sang file `heavy-apps.csv`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "INFO: No tasks are running which match the specified criteria.",
+     "nguyenNhan": "Không có tiến trình nào khớp bộ lọc — lỗi phổ biến nhất là quên đuôi `.exe` (gõ `node` thay vì `node.exe`).",
+     "sua": "Ghi đầy đủ đuôi `.exe` trong `/FI \"IMAGENAME eq node.exe\"`, hoặc dùng ký tự đại diện `node*`."
+    },
+    {
+     "loi": "Báo `ERROR: Invalid syntax.` khi ghép `/SVC` với `/V` hoặc `/M`",
+     "nguyenNhan": "`tasklist` không cho phép kết hợp `/SVC` cùng lúc với `/V` hoặc `/M`.",
+     "sua": "Tách thành hai lệnh riêng: dùng `/SVC` để xem dịch vụ, dùng `/V` để xem user và tiêu đề cửa sổ."
+    },
+    {
+     "loi": "ERROR: The search filter cannot be recognized.",
+     "nguyenNhan": "Sai tên trường lọc hoặc sai toán tử so sánh trong `/FI` (ví dụ dùng `=` thay vì `eq`, `>` thay vì `gt`).",
+     "sua": "Dùng đúng toán tử chữ của `tasklist`: `eq`, `ne`, `gt`, `lt`, `ge`, `le`, đặt cả biểu thức trong dấu ngoặc kép."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Kết hợp `tasklist | findstr /I chrome` là cách lọc nhanh không cần nhớ cú pháp `/FI`.",
+    "Giá trị `MEMUSAGE` luôn tính bằng KB (Kilobyte), nên 100 MB là `102400`."
+   ],
+   "khacBiet": "Chỉ có trên Windows. Trên PowerShell dùng `Get-Process` (viết tắt `ps` hoặc `gps`). Trên Linux/macOS dùng `ps aux` hoặc `top`.",
+   "lienQuan": [
+    "taskkill",
+    "get-process",
+    "netstat",
+    "findstr",
+    "ps"
+   ],
+   "muonLam": [
+    "xem ứng dụng đang chạy trên windows",
+    "tìm pid của tiến trình",
+    "kiểm tra tiến trình tốn ram",
+    "xem dịch vụ trong svchost"
+   ],
+   "tuKhoa": [
+    "tasklist",
+    "process",
+    "pid",
+    "task manager",
+    "memory",
+    "windows"
+   ]
+  },
+  {
+   "slug": "taskkill",
+   "ten": "taskkill",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đóng hoặc ép buộc kết thúc một hay nhiều tiến trình đang chạy trên Windows theo PID hoặc tên.",
+   "moTa": "`taskkill` dùng để dừng ứng dụng từ dòng lệnh khi chương trình bị treo, chạy ngầm không có nút X, hoặc đang chiếm cổng mạng khiến server dev không khởi động được. Bạn có thể đóng theo mã PID cụ thể hoặc theo tên file chạy như `node.exe`, và thêm `/F` khi cần ép tắt ngay lập tức.",
+   "lienTuong": "Như bấm nút tắt bình thường để xin phép đóng cửa hàng, còn thêm `/F` là ngắt cầu dao điện lập tức không chờ dọn dẹp.",
+   "cuPhap": [
+    "taskkill [/F] [/T] /PID <pid>",
+    "taskkill [/F] [/T] /IM <tên_tiến_trình>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/PID <pid>",
+     "giai": "Chỉ định mã số tiến trình cần tắt (có thể lặp `/PID` nhiều lần trong cùng một lệnh)."
+    },
+    {
+     "co": "/IM <tên_file>",
+     "giai": "Chỉ định tên file chạy (Image Name) cần tắt, ví dụ `node.exe` — phải ghi cả đuôi `.exe`."
+    },
+    {
+     "co": "/F",
+     "giai": "Ép buộc kết thúc tiến trình ngay lập tức thay vì gửi tín hiệu đóng mềm."
+    },
+    {
+     "co": "/T",
+     "giai": "Tắt luôn cả cây tiến trình con được sinh ra từ tiến trình mục tiêu."
+    },
+    {
+     "co": "/FI \"<bộ lọc>\"",
+     "giai": "Chỉ tắt các tiến trình thoả điều kiện lọc, ví dụ `STATUS eq NOT RESPONDING`."
+    },
+    {
+     "co": "/S <máy>",
+     "giai": "Tắt tiến trình trên máy Windows từ xa (dùng kèm `/U` và `/P` nếu cần xác thực)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ép tắt một tiến trình theo PID",
+     "lenh": "taskkill /F /PID 14820",
+     "giai": "Dừng ngay tiến trình có PID 14820 — hay dùng để giải phóng cổng 3000 đang bị server cũ giữ.",
+     "ketQua": "SUCCESS: The process with PID 14820 has been terminated."
+    },
+    {
+     "tieuDe": "Tắt toàn bộ tiến trình Node.js và tiến trình con",
+     "lenh": "taskkill /F /T /IM node.exe",
+     "giai": "Đóng MỌI tiến trình `node.exe` trên máy (kể cả của dự án khác hay công cụ chạy bằng Node) kèm các tiến trình con do chúng tạo ra. Chỉ muốn tắt một server thì dùng `/PID`.",
+     "ketQua": "SUCCESS: The process with PID 19304 (child process of PID 14820) has been terminated.\nSUCCESS: The process with PID 14820 (child process of PID 8120) has been terminated."
+    },
+    {
+     "tieuDe": "Đóng mềm Notepad để chương trình kịp hỏi lưu file",
+     "lenh": "taskkill /IM notepad.exe",
+     "giai": "Không dùng `/F` để gửi tín hiệu đóng thông thường; nếu file chưa lưu, Notepad sẽ hiện hộp thoại hỏi người dùng."
+    },
+    {
+     "tieuDe": "Ép tắt tất cả ứng dụng đang bị treo",
+     "lenh": "taskkill /F /FI \"STATUS eq NOT RESPONDING\"",
+     "giai": "Dọn nhanh các chương trình đang đứng hình mà không cần dò từng PID."
+    },
+    {
+     "tieuDe": "Tắt nhiều PID trong một lệnh duy nhất",
+     "lenh": "taskkill /F /PID 14820 /PID 19304",
+     "giai": "Lặp lại tham số `/PID` để dừng cùng lúc nhiều tiến trình cụ thể."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: The process \"node\" not found.",
+     "nguyenNhan": "Thiếu phần mở rộng `.exe` khi dùng tham số `/IM`.",
+     "sua": "Đổi thành `taskkill /F /IM node.exe`."
+    },
+    {
+     "loi": "ERROR: The process \"app.exe\" with PID 14820 could not be terminated.\nReason: Access is denied.",
+     "nguyenNhan": "Tiến trình chạy với quyền Administrator hoặc thuộc tài khoản SYSTEM, trong khi cửa sổ CMD hiện tại chỉ có quyền user thường.",
+     "sua": "Mở Command Prompt bằng Run as administrator rồi chạy lại lệnh."
+    },
+    {
+     "loi": "ERROR: The process \"notepad.exe\" with PID 5412 could not be terminated.\nReason: This process can only be terminated forcefully (with /F option).",
+     "nguyenNhan": "Tiến trình không có cửa sổ nhận tín hiệu đóng mềm hoặc đang bị treo/chờ lưu dữ liệu.",
+     "sua": "Thêm cờ `/F` nếu bạn chắc chắn không cần lưu lại dữ liệu đang dở trong ứng dụng đó."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Dùng `/F` sẽ cắt ngang tiến trình ngay lập tức nên dữ liệu chưa kịp lưu sẽ mất. Tránh ép tắt các tiến trình hệ thống cốt lõi như `csrss.exe`, `lsass.exe` hay `wininit.exe` vì có thể làm Windows màn hình xanh hoặc khởi động lại đột ngột."
+    }
+   ],
+   "meo": [
+    "Luôn kiểm tra PID bằng `tasklist /FI \"PID eq <số>\"` trước khi chạy `taskkill /F` để tránh tắt nhầm ứng dụng khác.",
+    "Trong Git Bash trên Windows, dấu `/` dễ bị hiểu nhầm là đường dẫn nên phải viết `taskkill //F //PID 14820`."
+   ],
+   "khacBiet": "Chỉ có trên Windows. PowerShell tương đương là `Stop-Process -Id 14820 -Force` hoặc `Stop-Process -Name node -Force`. Linux/macOS dùng `kill -9 <PID>` hoặc `pkill`.",
+   "lienQuan": [
+    "tasklist",
+    "stop-process",
+    "kill",
+    "pkill",
+    "netstat"
+   ],
+   "muonLam": [
+    "tắt ứng dụng bị treo bằng cmd",
+    "kill process theo pid trên windows",
+    "dừng server đang chiếm cổng",
+    "ép đóng chương trình chạy ngầm"
+   ],
+   "tuKhoa": [
+    "taskkill",
+    "kill process",
+    "terminate",
+    "pid",
+    "force close",
+    "windows"
+   ]
+  },
+  {
+   "slug": "systeminfo",
+   "ten": "systeminfo",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Hiển thị tổng quan cấu hình máy Windows: phiên bản OS, RAM, thời điểm khởi động, card mạng và các bản vá đã cài.",
+   "moTa": "`systeminfo` thu thập và in ra một bản hồ sơ đầy đủ về máy Windows mà không cần mở nhiều cửa sổ Settings. Bạn xem được tên máy, bản Windows đang chạy, thời gian khởi động gần nhất (System Boot Time), tổng RAM và RAM còn trống, danh sách bản cập nhật Hotfix cũng như địa chỉ IP của các card mạng. Kỹ sư IT rất hay lọc kết quả của lệnh này bằng `findstr` để kiểm tra nhanh khi hỗ trợ kỹ thuật.",
+   "lienTuong": "Như tờ giấy khám sức khỏe tổng quát của chiếc máy tính: ghi rõ tuổi máy, cân nặng RAM, lần thức dậy gần nhất và các mũi tiêm cập nhật đã chích.",
+   "cuPhap": [
+    "systeminfo [/FO TABLE|LIST|CSV] [/NH]",
+    "systeminfo /S <máy> [/U [domain\\]<user> [/P [mật_khẩu]]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/FO <định dạng>",
+     "giai": "Định dạng đầu ra: `LIST` (mặc định, mỗi thuộc tính một dòng), `TABLE` (dạng bảng) hoặc `CSV` (xuất báo cáo)."
+    },
+    {
+     "co": "/NH",
+     "giai": "Ẩn dòng tiêu đề cột — chỉ hợp lệ khi đi kèm `/FO TABLE` hoặc `/FO CSV`."
+    },
+    {
+     "co": "/S <máy>",
+     "giai": "Lấy thông tin hệ thống từ một máy Windows khác trong mạng LAN (tên máy hoặc IP như `192.168.1.20`)."
+    },
+    {
+     "co": "/U [domain\\]<user>",
+     "giai": "Chỉ định tài khoản dùng để đăng nhập vào máy từ xa (dùng chung với `/S`)."
+    },
+    {
+     "co": "/P [mật_khẩu]",
+     "giai": "Nhập mật khẩu cho tài khoản `/U`; nếu để trống sau `/P`, lệnh sẽ hỏi nhập ẩn để an toàn hơn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh hệ điều hành, thời gian khởi động và RAM",
+     "lenh": "systeminfo | findstr /B /C:\"Host Name\" /C:\"OS Name\" /C:\"System Boot Time\" /C:\"Total Physical Memory\" /C:\"Available Physical Memory\"",
+     "giai": "Lọc ra 5 dòng quan trọng nhất thay vì đọc cả trang dài thông tin.",
+     "ketQua": "Host Name:                 DEV-LAPTOP\nOS Name:                   Microsoft Windows 11 Pro\nSystem Boot Time:          11/30/2026, 8:15:22 AM\nTotal Physical Memory:     16,248 MB\nAvailable Physical Memory: 7,412 MB"
+    },
+    {
+     "tieuDe": "Kiểm tra xem máy đã bật ảo hóa (Hyper-V) hay chưa",
+     "lenh": "systeminfo | findstr /I \"Hyper-V Virtualization\"",
+     "giai": "Xem các dòng `Hyper-V Requirements` (ví dụ `Virtualization Enabled In Firmware: Yes`) khi cài Docker Desktop hoặc WSL 2 bị báo chưa bật ảo hoá trong BIOS/UEFI. Nếu máy đã chạy hypervisor (đã bật WSL 2/Hyper-V), dòng này chỉ báo `A hypervisor has been detected...` và không liệt kê chi tiết."
+    },
+    {
+     "tieuDe": "Lưu toàn bộ hồ sơ máy ra file để gửi đội IT hỗ trợ",
+     "lenh": "systeminfo > machine-report.txt",
+     "giai": "Chuyển toàn bộ kết quả (gồm cả danh sách Hotfix và card mạng) vào file văn bản `machine-report.txt`."
+    },
+    {
+     "tieuDe": "Xuất thông tin cấu hình sang định dạng CSV",
+     "lenh": "systeminfo /FO CSV > inventory.csv",
+     "giai": "Tạo file CSV có thể mở trực tiếp bằng Excel để kiểm kê nhiều máy tính."
+    },
+    {
+     "tieuDe": "Xem danh sách các bản vá Windows (Hotfix) đã cài",
+     "lenh": "systeminfo | findstr /I \"KB\"",
+     "giai": "Lọc các mã bản cập nhật dạng `KB...` đang có trên máy."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Báo `ERROR: Invalid syntax.` khi dùng `/NH` mà không kèm `/FO TABLE` hoặc `/FO CSV`",
+     "nguyenNhan": "Dùng `/NH` mà không đổi định dạng xuất sang `TABLE` hoặc `CSV` (mặc định là `LIST`).",
+     "sua": "Thêm `/FO CSV` hoặc `/FO TABLE`, ví dụ `systeminfo /FO CSV /NH`."
+    },
+    {
+     "loi": "ERROR: Access is denied.",
+     "nguyenNhan": "Truy vấn máy từ xa bằng `/S` bằng tài khoản không có quyền quản trị trên máy đích.",
+     "sua": "Truyền tài khoản có quyền Administrator qua `/U` và `/P` (chỉ áp dụng với máy bạn sở hữu hoặc được cấp quyền)."
+    },
+    {
+     "loi": "ERROR: The RPC server is unavailable.",
+     "nguyenNhan": "Máy từ xa đã tắt, sai IP hoặc tường lửa Windows Defender Firewall đang chặn kết nối RPC.",
+     "sua": "Kiểm tra kết nối mạng tới máy đích và cấu hình quy tắc tường lửa cho quản trị từ xa."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu Windows bật Fast Startup, mục `System Boot Time` có thể hiện ngày cũ dù bạn vừa tắt máy mở lại — chỉ khi bấm Restart thời gian này mới reset.",
+    "Lệnh mất vài giây để thu thập thông tin (in các dòng `Loading ...`); hãy chờ chạy xong thay vì bấm `Ctrl+C` sớm."
+   ],
+   "khacBiet": "Chỉ có trên Windows. PowerShell có `Get-ComputerInfo` trả về đối tượng để lọc sâu hơn. Trên Linux thường kết hợp `uname -a`, `hostnamectl`, `free -h`, `lscpu`; trên macOS dùng `sw_vers` và `system_profiler`.",
+   "lienQuan": [
+    "get-computerinfo",
+    "findstr",
+    "uname",
+    "hostnamectl",
+    "system-profiler"
+   ],
+   "muonLam": [
+    "xem cấu hình máy tính windows",
+    "kiểm tra thời gian máy khởi động",
+    "xem ram bằng cmd",
+    "kiểm tra bật ảo hóa hyper-v"
+   ],
+   "tuKhoa": [
+    "systeminfo",
+    "hardware",
+    "os version",
+    "uptime",
+    "ram",
+    "hotfix",
+    "windows"
+   ]
+  },
+  {
+   "slug": "sfc",
+   "ten": "sfc",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét và tự động khôi phục các file hệ thống Windows bị hỏng hoặc thiếu từ kho lưu trữ gốc.",
+   "moTa": "`sfc` (System File Checker) là công cụ bảo trì tích hợp sẵn giúp kiểm tra tính toàn vẹn của toàn bộ file hệ thống được Windows bảo vệ. Khi phát hiện file bị hỏng do cúp điện đột ngột, cập nhật lỗi hoặc xung đột phần mềm, lệnh tự chép bản sạch từ thư mục dự phòng `WinSxS` để thay thế. Lệnh không xóa file cá nhân của bạn và luôn cần chạy bằng quyền Administrator.",
+   "lienTuong": "Như kiểm định viên đối chiếu từng linh kiện quan trọng của xe với phụ tùng chuẩn trong kho, cái nào nứt hỏng thì tự thay mới ngay.",
+   "cuPhap": [
+    "sfc /SCANNOW",
+    "sfc /VERIFYONLY",
+    "sfc /SCANFILE=<đường_dẫn_file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/SCANNOW",
+     "giai": "Quét toàn bộ file hệ thống được bảo vệ và tự động sửa ngay những file bị hỏng nếu có thể."
+    },
+    {
+     "co": "/VERIFYONLY",
+     "giai": "Chỉ quét kiểm tra và báo cáo lỗi, không thay đổi hay sửa bất kỳ file nào."
+    },
+    {
+     "co": "/SCANFILE=<đường_dẫn>",
+     "giai": "Quét và sửa riêng một file hệ thống cụ thể thay vì chờ quét cả máy."
+    },
+    {
+     "co": "/VERIFYFILE=<đường_dẫn>",
+     "giai": "Chỉ kiểm tra tính toàn vẹn của một file cụ thể, không sửa."
+    },
+    {
+     "co": "/OFFBOOTDIR=<thư_mục>",
+     "giai": "Chỉ định ổ đĩa khởi động khi sửa Windows ngoại tuyến từ môi trường WinRE (ví dụ `C:\\`)."
+    },
+    {
+     "co": "/OFFWINDIR=<thư_mục>",
+     "giai": "Chỉ định thư mục Windows khi sửa ngoại tuyến (ví dụ `C:\\Windows`), dùng chung với `/OFFBOOTDIR`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Quét và tự động sửa lỗi toàn bộ file hệ thống",
+     "lenh": "sfc /scannow",
+     "giai": "Lệnh chuẩn đầu tiên cần chạy (với CMD quyền Admin) khi Windows bị lỗi Start Menu, ứng dụng mặc định hay màn hình xanh.",
+     "ketQua": "Beginning system scan.  This process will take some time.\n\nBeginning verification phase of system scan.\nVerification 100% complete.\n\nWindows Resource Protection did not find any integrity violations."
+    },
+    {
+     "tieuDe": "Chỉ kiểm tra xem hệ thống có file hỏng không mà chưa sửa",
+     "lenh": "sfc /verifyonly",
+     "giai": "Hữu ích khi muốn chẩn đoán nhanh xem lỗi có xuất phát từ file hệ thống hay không."
+    },
+    {
+     "tieuDe": "Quét và sửa riêng một file hệ thống bị báo lỗi",
+     "lenh": "sfc /scanfile=C:\\Windows\\System32\\kernel32.dll",
+     "giai": "Nhanh hơn nhiều so với `/scannow` khi thông báo lỗi đã chỉ rõ tên một file DLL cụ thể.",
+     "ketQua": "Windows Resource Protection did not find any integrity violations."
+    },
+    {
+     "tieuDe": "Trích xuất chi tiết lỗi SFC từ nhật ký CBS.log",
+     "lenh": "findstr /C:\"[SR]\" %windir%\\Logs\\CBS\\CBS.log > \"%userprofile%\\Desktop\\sfcdetails.txt\"",
+     "giai": "Lọc riêng các dòng của System File Checker (`[SR]`) ra file trên Desktop để xem chính xác file nào bị hỏng hoặc đã sửa."
+    },
+    {
+     "tieuDe": "Sửa file hệ thống từ môi trường cứu hộ WinRE khi không vào được Windows",
+     "lenh": "sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows",
+     "giai": "Chạy trong Command Prompt của Windows Recovery Environment để khôi phục bản Windows trên ổ đĩa. Trong WinRE ký tự ổ thường bị đổi (Windows có thể nằm ở `D:`), nên kiểm tra trước bằng `dir C:\\Windows` hoặc `bcdedit` rồi mới thay đúng ký tự ổ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "You must be an administrator running a console session in order to use the sfc utility.",
+     "nguyenNhan": "Bạn mở Command Prompt ở quyền người dùng thường.",
+     "sua": "Tìm `cmd` trong Start Menu, bấm chuột phải chọn Run as administrator rồi chạy lại."
+    },
+    {
+     "loi": "Windows Resource Protection found corrupt files but was unable to fix some of them.",
+     "nguyenNhan": "Kho bản sao dự phòng (Component Store) mà `sfc` dùng để lấy file sạch cũng đang bị hỏng.",
+     "sua": "Chạy `DISM /Online /Cleanup-Image /RestoreHealth` trước để sửa kho dự phòng, sau đó chạy lại `sfc /scannow`."
+    },
+    {
+     "loi": "Windows Resource Protection could not perform the requested operation.",
+     "nguyenNhan": "Ổ đĩa có lỗi hệ thống tập tin, hoặc dịch vụ Windows Modules Installer đang bị chặn/lỗi.",
+     "sua": "Chạy `chkdsk C: /f` rồi khởi động lại máy, hoặc vào Safe Mode rồi chạy lại `sfc /scannow`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu `sfc /scannow` báo đã sửa được file, hãy khởi động lại máy để Windows nạp các file mới khôi phục.",
+    "Bộ đôi kinh điển sửa lỗi Windows là chạy `DISM /Online /Cleanup-Image /RestoreHealth` trước rồi tới `sfc /scannow`."
+   ],
+   "khacBiet": "Chỉ có trên Windows. Trên Linux (Debian/Ubuntu) kiểm tra tính toàn vẹn gói bằng `dpkg --verify` hoặc `debsums`; trên macOS phân vùng hệ thống được niêm phong chỉ đọc (Signed System Volume).",
+   "lienQuan": [
+    "dism",
+    "chkdsk",
+    "findstr",
+    "systeminfo",
+    "cmd-shutdown"
+   ],
+   "muonLam": [
+    "sửa lỗi file hệ thống windows",
+    "quét sửa windows bị lỗi bằng cmd",
+    "kiểm tra file hệ thống bị hỏng",
+    "khắc phục màn hình xanh windows"
+   ],
+   "tuKhoa": [
+    "sfc",
+    "scannow",
+    "system file checker",
+    "repair windows",
+    "cbs log",
+    "integrity"
+   ]
+  },
+  {
+   "slug": "dism",
+   "ten": "DISM",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Sửa chữa kho thành phần hệ thống (Windows Image), quản lý tính năng Windows và dọn dẹp gói cập nhật cũ.",
+   "moTa": "`DISM` (Deployment Image Servicing and Management) là công cụ quản trị cấp sâu cho ảnh hệ điều hành Windows. Với người học và kỹ sư hỗ trợ kỹ thuật, công dụng phổ biến nhất của DISM là sửa kho thành phần `WinSxS` (nguồn cấp file sạch cho `sfc`), bật/tắt các tính năng tích hợp như WSL hay Hyper-V, và dọn rác sau khi cập nhật Windows. Lệnh yêu cầu mở CMD bằng quyền Administrator.",
+   "lienTuong": "Nếu `sfc` là thợ lấy phụ tùng từ kho ra thay cho xe, thì `DISM` là người sửa lại chính cái kho phụ tùng đó và nhập hàng mới từ nhà máy về khi kho bị hư.",
+   "cuPhap": [
+    "DISM /Online /Cleanup-Image /CheckHealth|/ScanHealth|/RestoreHealth",
+    "DISM /Online /Get-Features",
+    "DISM /Online /Enable-Feature /FeatureName:<tên> [/All]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/Online",
+     "giai": "Áp dụng thao tác lên chính bản Windows đang chạy hiện tại."
+    },
+    {
+     "co": "/Image:<thư_mục>",
+     "giai": "Áp dụng lên một bản Windows ngoại tuyến đã được gắn (mount) vào thư mục chỉ định."
+    },
+    {
+     "co": "/Cleanup-Image",
+     "giai": "Nhóm lệnh kiểm tra, sửa chữa và dọn dẹp kho thành phần của ảnh Windows."
+    },
+    {
+     "co": "/CheckHealth",
+     "giai": "Kiểm tra nhanh trong vài giây xem Windows có gắn cờ báo hỏng ảnh hệ thống hay không (không sửa)."
+    },
+    {
+     "co": "/ScanHealth",
+     "giai": "Quét sâu toàn bộ kho thành phần để tìm lỗi thực sự (mất vài phút, không sửa)."
+    },
+    {
+     "co": "/RestoreHealth",
+     "giai": "Quét và tự động tải file sạch từ Windows Update (hoặc nguồn chỉ định) về sửa kho thành phần."
+    },
+    {
+     "co": "/Source:<nguồn>",
+     "giai": "Chỉ định file ảnh sạch cục bộ như `WIM:D:\\sources\\install.wim:1` khi máy không tải được từ Windows Update."
+    },
+    {
+     "co": "/LimitAccess",
+     "giai": "Ngăn DISM kết nối tới Windows Update, bắt buộc chỉ lấy file từ `/Source`."
+    },
+    {
+     "co": "/StartComponentCleanup",
+     "giai": "Dọn các phiên bản thành phần hệ thống cũ đã bị thay thế trong `WinSxS` để giải phóng dung lượng ổ `C:`."
+    },
+    {
+     "co": "/Enable-Feature",
+     "giai": "Bật một tính năng tùy chọn của Windows, đi kèm `/FeatureName:<tên>` và thường thêm `/All` để bật cả phụ thuộc."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra nhanh tình trạng kho thành phần Windows",
+     "lenh": "DISM /Online /Cleanup-Image /CheckHealth",
+     "giai": "Chạy rất nhanh để xem Windows đã ghi nhận dấu hiệu hỏng ảnh hệ thống hay chưa."
+    },
+    {
+     "tieuDe": "Tự động sửa kho thành phần Windows qua mạng",
+     "lenh": "DISM /Online /Cleanup-Image /RestoreHealth",
+     "giai": "Lệnh chuẩn khi `sfc /scannow` báo không sửa hết lỗi hoặc Windows Update gặp trục trặc (cần có Internet)."
+    },
+    {
+     "tieuDe": "Sửa kho thành phần bằng file ISO Windows gắn tại ổ D:",
+     "lenh": "DISM /Online /Cleanup-Image /RestoreHealth /Source:WIM:D:\\sources\\install.wim:1 /LimitAccess",
+     "giai": "Dùng khi máy ngoại tuyến hoặc Windows Update báo lỗi `0x800f081f`. Số `:1` là chỉ mục phiên bản trong `install.wim` — phải khớp bản đang cài (Home/Pro…), xem danh sách chỉ mục bằng `DISM /Get-WimInfo /WimFile:D:\\sources\\install.wim`."
+    },
+    {
+     "tieuDe": "Dọn dẹp các gói cập nhật cũ để giải phóng dung lượng ổ C:",
+     "lenh": "DISM /Online /Cleanup-Image /StartComponentCleanup",
+     "giai": "Xóa an toàn các phiên bản thành phần lỗi thời nằm trong `C:\\Windows\\WinSxS`."
+    },
+    {
+     "tieuDe": "Bật tính năng Windows Subsystem for Linux (WSL)",
+     "lenh": "DISM /Online /Enable-Feature /FeatureName:Microsoft-Windows-Subsystem-Linux /All /NoRestart",
+     "giai": "Kích hoạt tính năng WSL từ dòng lệnh mà chưa khởi động lại máy ngay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: 740\nElevated permissions are required to run DISM.",
+     "nguyenNhan": "Cửa sổ CMD không được mở với quyền Administrator.",
+     "sua": "Đóng CMD thường, mở lại bằng Run as administrator rồi chạy lại lệnh."
+    },
+    {
+     "loi": "Error: 0x800f081f\nThe source files could not be found.",
+     "nguyenNhan": "DISM không tải được file sửa chữa từ Windows Update, hoặc đường dẫn `/Source` sai định dạng/sai phiên bản Windows.",
+     "sua": "Kiểm tra kết nối mạng, hoặc tải đúng file ISO Windows đang dùng, mount ra ổ đĩa rồi truyền `/Source:WIM:...` (hoặc `ESD:...` nếu file là `install.esd`)."
+    },
+    {
+     "loi": "Error: 87\nThe cleanup-image option is unknown.",
+     "nguyenNhan": "Viết sai chính tả cờ hoặc quên đặt `/Online` (hay `/Image:...`) trước `/Cleanup-Image`.",
+     "sua": "Đảm bảo đúng thứ tự `DISM /Online /Cleanup-Image /RestoreHealth` và có dấu cách giữa các cờ."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Nếu thêm `/ResetBase` vào `/StartComponentCleanup`, Windows sẽ xóa hoàn toàn dữ liệu hoàn tác các bản cập nhật cũ — bạn sẽ không thể gỡ cài đặt (uninstall) các bản Windows Update trước đó nữa."
+    }
+   ],
+   "meo": [
+    "Trong quá trình chạy `/RestoreHealth`, thanh tiến trình có thể đứng yên khá lâu ở một mốc (hay gặp quanh 62.3%) — đó là bình thường, đừng tắt ngang cửa sổ.",
+    "Nhật ký chi tiết của DISM nằm tại `C:\\Windows\\Logs\\DISM\\dism.log` để tra nguyên nhân khi gặp mã lỗi."
+   ],
+   "khacBiet": "Chỉ có trên Windows. Trong PowerShell có thể gọi trực tiếp `DISM` hoặc dùng bộ cmdlet tương ứng như `Repair-WindowsImage -Online -RestoreHealth` và `Enable-WindowsOptionalFeature`.",
+   "lienQuan": [
+    "sfc",
+    "chkdsk",
+    "wsl",
+    "systeminfo",
+    "cmd-shutdown"
+   ],
+   "muonLam": [
+    "sửa lỗi windows image",
+    "khắc phục lỗi sfc không sửa được",
+    "dọn rác thư mục winsxs",
+    "bật tính năng windows bằng cmd"
+   ],
+   "tuKhoa": [
+    "dism",
+    "restorehealth",
+    "cleanup-image",
+    "winsxs",
+    "repair windows",
+    "windows feature"
+   ]
+  },
+  {
+   "slug": "chkdsk",
+   "ten": "chkdsk",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Kiểm tra cấu trúc hệ thống tập tin (NTFS, FAT32, exFAT), phát hiện bad sector và sửa lỗi ổ đĩa.",
+   "moTa": "`chkdsk` (Check Disk) quét một phân vùng ổ đĩa hoặc USB để tìm lỗi cấu trúc thư mục, bảng cấp phát file bị lệch và các sector hỏng trên bề mặt đĩa. Nếu chạy không kèm cờ sửa, lệnh chỉ kiểm tra ở chế độ chỉ đọc nên hoàn toàn an toàn. Khi thêm `/f` hoặc `/r`, lệnh sẽ sửa lỗi (với ổ `C:` đang chạy Windows, nó sẽ hẹn quét ngay lần khởi động lại tiếp theo).",
+   "lienTuong": "Như kiểm kê lại mục lục và từng trang sách trong thư viện: phát hiện trang nào bị rách hoặc đánh số sai thì đánh dấu lại và chuyển nội dung sang trang lành.",
+   "cuPhap": [
+    "chkdsk [ổ_đĩa:] [/f] [/r] [/x] [/v]",
+    "chkdsk [ổ_đĩa:] [/scan] [/spotfix]"
+   ],
+   "tuyChon": [
+    {
+     "co": "<ổ_đĩa:>",
+     "giai": "Phân vùng cần kiểm tra như `C:`, `D:` hay `E:`. Nếu bỏ trống sẽ kiểm tra ổ hiện tại."
+    },
+    {
+     "co": "/f",
+     "giai": "Sửa các lỗi logic của hệ thống tập tin (yêu cầu khóa ổ đĩa; với ổ `C:` sẽ hỏi hẹn chạy khi khởi động lại)."
+    },
+    {
+     "co": "/r",
+     "giai": "Tìm bad sector trên ổ đĩa và cố gắng khôi phục dữ liệu còn đọc được (đã bao gồm `/f`, chạy khá lâu)."
+    },
+    {
+     "co": "/x",
+     "giai": "Ép ngắt gắn kết (dismount) phân vùng trước khi quét để đóng mọi file đang mở (đã bao gồm `/f`, dùng cho ổ dữ liệu/USB)."
+    },
+    {
+     "co": "/scan",
+     "giai": "(Chỉ NTFS) Quét trực tuyến trong lúc vẫn đang dùng máy bình thường mà không cần khóa ổ đĩa."
+    },
+    {
+     "co": "/spotfix",
+     "giai": "(Chỉ NTFS) Chỉ sửa nhanh đúng những lỗi đã được `/scan` ghi nhận trước đó để rút ngắn thời gian downtime."
+    },
+    {
+     "co": "/v",
+     "giai": "Hiển thị đường dẫn đầy đủ từng file trên FAT/FAT32, hoặc thông báo dọn dẹp chi tiết trên NTFS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra ổ D: ở chế độ chỉ đọc (an toàn, không thay đổi đĩa)",
+     "lenh": "chkdsk D:",
+     "giai": "Quét để xem ổ đĩa có lỗi hệ thống tập tin nào không mà chưa can thiệp sửa (cần CMD quyền Administrator). Kết quả mẫu là phần đầu; sau 3 giai đoạn (Stage 1–3), nếu ổn sẽ có dòng `Windows has scanned the file system and found no problems.`",
+     "ketQua": "The type of the file system is NTFS.\nVolume label is Data.\n\nWARNING!  /F parameter not specified.\nRunning CHKDSK in read-only mode.\n\nStage 1: Examining basic file system structure ..."
+    },
+    {
+     "tieuDe": "Hẹn kiểm tra và sửa lỗi ổ hệ thống C: khi khởi động lại",
+     "lenh": "chkdsk C: /f",
+     "giai": "Do ổ `C:` đang được Windows sử dụng, lệnh sẽ hỏi `(Y/N)`; gõ `Y` rồi khởi động lại máy để Windows sửa trước khi vào màn hình đăng nhập.",
+     "ketQua": "The type of the file system is NTFS.\nCannot lock current drive.\n\nChkdsk cannot run because the volume is in use by another\nprocess.  Would you like to schedule this volume to be\nchecked the next time the system restarts? (Y/N)"
+    },
+    {
+     "tieuDe": "Ngắt kết nối và sửa lỗi nhanh một USB gắn ở ổ E:",
+     "lenh": "chkdsk E: /f /x",
+     "giai": "Ép đóng các tay cầm file đang giữ USB rồi sửa lỗi cấu trúc sau khi rút nóng USB."
+    },
+    {
+     "tieuDe": "Quét trực tuyến ổ C: mà không cần khởi động lại máy",
+     "lenh": "chkdsk C: /scan",
+     "giai": "Kiểm tra ổ NTFS ngay khi Windows đang hoạt động; nếu có lỗi mới cần chạy tiếp `/spotfix`."
+    },
+    {
+     "tieuDe": "Quét sâu tìm bad sector và phục hồi dữ liệu trên ổ D:",
+     "lenh": "chkdsk D: /r",
+     "giai": "Đọc kiểm tra toàn bộ bề mặt phân vùng `D:` — phù hợp khi nghi ngờ ổ HDD xuất hiện vùng lỗi vật lý."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Access Denied as you do not have sufficient privileges or the disk may be locked by another process.",
+     "nguyenNhan": "Chưa chạy Command Prompt bằng quyền Administrator.",
+     "sua": "Mở CMD bằng Run as administrator rồi chạy lại lệnh."
+    },
+    {
+     "loi": "Chkdsk cannot run because the volume is in use by another process.",
+     "nguyenNhan": "Có chương trình đang mở file trên ổ đĩa đó, hoặc đó là ổ cài Windows `C:`.",
+     "sua": "Với ổ `C:`, chọn `Y` để hẹn quét lúc khởi động lại. Với ổ dữ liệu/USB, đóng các cửa sổ đang mở ổ đó hoặc thêm cờ `/x`."
+    },
+    {
+     "loi": "Cannot open volume for direct access.",
+     "nguyenNhan": "Phần mềm diệt virus/sao lưu đang khóa độc quyền ổ đĩa, hoặc USB/ổ cứng bị lỗi kết nối nghiêm trọng.",
+     "sua": "Kiểm tra lại cáp cắm, tạm tắt phần mềm giám sát đĩa, hoặc kiểm tra tình trạng ổ trong Disk Management."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`/f` và `/r` GHI trực tiếp lên ổ: file có cấu trúc hỏng có thể bị cắt bớt hoặc chuyển thành mảnh vào thư mục `found.000` (mất tên gốc). Nếu ổ HDD/SSD có dấu hiệu hư phần cứng (kêu lạch cạch, lúc nhận lúc mất), `chkdsk /r` còn tạo áp lực đọc lớn làm ổ hỏng nhanh hơn. Hãy sao lưu dữ liệu quan trọng ra nơi khác trước khi chạy sửa lỗi."
+    }
+   ],
+   "meo": [
+    "Với ổ SSD hiện đại, thường chỉ cần `chkdsk C: /f` hoặc `/scan` để sửa lỗi hệ thống tập tin; ít khi cần `/r` vì SSD tự quản lý khối nhớ lỗi ở tầng firmware.",
+    "Đừng rút điện hay tắt ngang khi `chkdsk /f` hoặc `/r` đang chạy vì dễ làm hỏng thêm hệ thống tập tin."
+   ],
+   "khacBiet": "Chỉ có trên Windows. PowerShell có `Repair-Volume -DriveLetter D -Scan`. Trên Linux dùng `fsck`; trên macOS dùng `diskutil verifyVolume` / `diskutil repairVolume`.",
+   "lienQuan": [
+    "sfc",
+    "dism",
+    "diskpart",
+    "fsck",
+    "diskutil"
+   ],
+   "muonLam": [
+    "kiểm tra lỗi ổ cứng windows",
+    "sửa lỗi usb bị hỏng",
+    "quét bad sector bằng cmd",
+    "sửa lỗi ổ đĩa c khi khởi động"
+   ],
+   "tuKhoa": [
+    "chkdsk",
+    "check disk",
+    "bad sector",
+    "ntfs",
+    "repair disk",
+    "filesystem"
+   ]
+  },
+  {
+   "slug": "diskpart",
+   "ten": "diskpart",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Công cụ dòng lệnh quản lý ổ đĩa và phân vùng Windows: liệt kê, tạo, định dạng, gán ký tự ổ và xóa sạch phân vùng.",
+   "moTa": "`diskpart` mở một phiên tương tác riêng (dấu nhắc `DISKPART>`) cho phép thao tác sâu hơn hẳn Disk Management, ví dụ xóa sạch phân vùng ẩn trên USB cài Windows, chuyển đổi kiểu bảng phân vùng MBR/GPT hay chạy tự động từ file kịch bản. Lệnh hoạt động theo cơ chế chọn đối tượng trước (`select disk` hoặc `select volume`) rồi mới ra lệnh tác động lên đối tượng đang chọn. Luôn cần chạy bằng quyền Administrator.",
+   "lienTuong": "Như máy cưa và thước đo của thợ chia lô đất: rất mạnh để phân lại ranh giới từng thửa đất ổ cứng, nhưng chỉ tay nhầm lô là san phẳng sai chỗ ngay.",
+   "cuPhap": [
+    "diskpart",
+    "diskpart /s <đường_dẫn_script>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/s <tệp_script>",
+     "giai": "Chạy tự động danh sách lệnh DiskPart chứa trong một file văn bản thay vì gõ tay từng dòng."
+    },
+    {
+     "co": "list disk | list volume",
+     "giai": "(Lệnh trong DiskPart) Liệt kê toàn bộ ổ cứng vật lý hoặc các phân vùng/ổ logic kèm dung lượng và ký tự ổ."
+    },
+    {
+     "co": "select disk <N>",
+     "giai": "(Lệnh trong DiskPart) Chọn ổ đĩa số N làm mục tiêu cho các thao tác tiếp theo."
+    },
+    {
+     "co": "detail disk",
+     "giai": "(Lệnh trong DiskPart) Xem tên hãng, kiểu kết nối (USB/NVMe/SATA) và các phân vùng trên ổ đang chọn để tránh nhầm ổ."
+    },
+    {
+     "co": "list partition",
+     "giai": "(Lệnh trong DiskPart) Liệt kê tất cả phân vùng (kể cả phân vùng ẩn Recovery/EFI) trên ổ đang chọn."
+    },
+    {
+     "co": "clean",
+     "giai": "(Lệnh trong DiskPart) Xóa sạch toàn bộ thông tin phân vùng trên ổ đĩa đang chọn (KHÔNG hỏi xác nhận)."
+    },
+    {
+     "co": "create partition primary",
+     "giai": "(Lệnh trong DiskPart) Tạo một phân vùng chính mới chiếm phần dung lượng trống trên ổ đang chọn."
+    },
+    {
+     "co": "format fs=<hệ> quick",
+     "giai": "(Lệnh trong DiskPart) Định dạng nhanh phân vùng đang chọn sang `ntfs`, `fat32` hoặc `exfat` (có thể kèm `label=\"TenO\"`)."
+    },
+    {
+     "co": "assign letter=<X>",
+     "giai": "(Lệnh trong DiskPart) Gán ký tự ổ đĩa (ví dụ `E`) cho phân vùng đang chọn để hiện trong File Explorer."
+    },
+    {
+     "co": "extend | shrink",
+     "giai": "(Lệnh trong DiskPart) Mở rộng phân vùng vào khoảng trống liền kề hoặc thu nhỏ phân vùng để tách ổ mới."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách ổ đĩa vật lý gắn trên máy",
+     "lenh": "echo list disk | diskpart",
+     "giai": "Gửi lệnh `list disk` vào `diskpart` rồi thoát ngay, không thay đổi gì trên ổ đĩa. Phải chạy trong CMD quyền Administrator (CMD thường sẽ bật hộp thoại UAC và mở `diskpart` ở cửa sổ khác nên ống dẫn không có tác dụng). Kết quả mẫu là bảng chính; phần đầu in phiên bản DiskPart, tên máy và dấu nhắc `DISKPART>` đã lược.",
+     "ketQua": "  Disk ###  Status         Size     Free     Dyn  Gpt\n  --------  -------------  -------  -------  ---  ---\n  Disk 0    Online          476 GB  1024 KB        *\n  Disk 1    Online           29 GB      0 B"
+    },
+    {
+     "tieuDe": "Xem danh sách mọi phân vùng kèm ký tự ổ và hệ thống tập tin",
+     "lenh": "echo list volume | diskpart",
+     "giai": "Kiểm tra nhanh ổ nào là `C:`, phân vùng `SYSTEM` (EFI) ở đâu và USB đang mang ký tự gì (chạy trong CMD quyền Administrator; phần đầu/cuối của output đã lược).",
+     "ketQua": "  Volume ###  Ltr  Label        Fs     Type        Size     Status     Info\n  ----------  ---  -----------  -----  ----------  -------  ---------  --------\n  Volume 0     C   Windows      NTFS   Partition    475 GB  Healthy    Boot\n  Volume 1         SYSTEM       FAT32  Partition    260 MB  Healthy    System\n  Volume 2     E   USB_DATA     exFAT  Removable     29 GB  Healthy"
+    },
+    {
+     "tieuDe": "Soi chi tiết ổ Disk 1 để chắc chắn đó là chiếc USB",
+     "lenh": "(echo select disk 1 & echo detail disk) | diskpart",
+     "giai": "Kiểm tra tên thiết bị và loại kết nối (`Type : USB`) trước khi thực hiện bất kỳ thao tác định dạng hay xóa phân vùng nào."
+    },
+    {
+     "tieuDe": "Liệt kê các phân vùng trên ổ chính Disk 0",
+     "lenh": "(echo select disk 0 & echo list partition) | diskpart",
+     "giai": "Xem đầy đủ các phân vùng trên Disk 0 kể cả phân vùng System (EFI) và Recovery bị ẩn trong File Explorer."
+    },
+    {
+     "tieuDe": "Chạy kịch bản chuẩn bị USB từ file văn bản",
+     "lenh": "diskpart /s C:\\scripts\\setup-usb.txt",
+     "giai": "Thực thi lần lượt các lệnh đã viết sẵn và kiểm tra kỹ trong file `setup-usb.txt` (như `select disk 1`, `clean`, `create partition primary`, `format fs=exfat quick`, `assign`)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Virtual Disk Service error: Clean is not allowed on the disk containing the current boot, system, pagefile, crashdump or hibernation volume.",
+     "nguyenNhan": "Bạn chọn nhầm ổ hệ thống (thường là Disk 0) khi chạy `clean` — may mắn là Windows đã chặn lại.",
+     "sua": "Chạy `list disk` và `detail disk` để kiểm tra lại đúng số thứ tự của USB hoặc ổ phụ trước khi `select disk`."
+    },
+    {
+     "loi": "There is no disk selected.",
+     "nguyenNhan": "Chạy lệnh như `list partition`, `detail disk` hay `clean` khi chưa chọn ổ đĩa nào.",
+     "sua": "Chạy `list disk` rồi `select disk <số>` trước khi thực hiện lệnh tiếp theo."
+    },
+    {
+     "loi": "DiskPart has encountered an error: Access is denied.",
+     "nguyenNhan": "USB đang bật chế độ chống ghi (read-only), bị chương trình khác khóa, hoặc chip nhớ USB đã hỏng sang trạng thái chỉ đọc.",
+     "sua": "Đóng các cửa sổ đang mở ổ đó, thử `attributes disk clear readonly`; nếu vẫn báo lỗi có thể USB đã hỏng phần cứng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Lệnh `clean` và `delete partition override` trong `diskpart` xóa sạch dữ liệu phân vùng NGAY LẬP TỨC mà KHÔNG hỏi xác nhận. Luôn chạy `list disk` và `detail disk` để đối chiếu đúng dung lượng và tên ổ trước khi thao tác — chọn nhầm ổ chứa dữ liệu sẽ mất sạch."
+    }
+   ],
+   "meo": [
+    "Khi USB cài Linux hoặc Windows chỉ hiện còn vài chục MB, dùng `select disk <USB>` rồi `clean` → `create partition primary` → `format fs=exfat quick` → `assign` để khôi phục lại toàn bộ dung lượng.",
+    "Gõ `exit` để thoát khỏi dấu nhắc `DISKPART>` về lại CMD."
+   ],
+   "khacBiet": "Chỉ có trên Windows. Trên PowerShell có các lệnh hướng đối tượng như `Get-Disk`, `Clear-Disk`, `New-Partition`, `Format-Volume`. Trên Linux dùng `lsblk`, `fdisk`, `parted`, `mkfs`; trên macOS dùng `diskutil`.",
+   "lienQuan": [
+    "chkdsk",
+    "lsblk",
+    "fdisk",
+    "parted",
+    "diskutil"
+   ],
+   "muonLam": [
+    "xem danh sách ổ đĩa trên windows",
+    "khôi phục dung lượng usb bị chia phân vùng",
+    "định dạng ổ đĩa bằng cmd",
+    "gán ký tự ổ đĩa bị ẩn"
+   ],
+   "tuKhoa": [
+    "diskpart",
+    "partition",
+    "format",
+    "usb",
+    "volume",
+    "clean disk",
+    "windows"
+   ]
+  },
+  {
+   "slug": "cmd-shutdown",
+   "ten": "shutdown",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tắt máy, khởi động lại, hẹn giờ tắt, hủy lịch tắt hoặc vào thẳng BIOS/UEFI từ dòng lệnh Windows.",
+   "moTa": "Lệnh `shutdown` trong Windows CMD giúp bạn điều khiển nguồn máy tính chính xác đến từng giây. Ngoài tắt máy (`/s`) và khởi động lại (`/r`), lệnh rất tiện để hẹn giờ tắt máy sau khi tải xong file lớn, hủy lệnh hẹn giờ vừa đặt (`/a`), hoặc khởi động lại vào thẳng màn hình cài đặt UEFI/BIOS (`/r /fw`) mà không cần canh bấm phím F2 hay Del.",
+   "lienTuong": "Như chiếc công tắc hẹn giờ thông minh cho máy tính: bạn đặt đồng hồ tắt sau 1 tiếng, đổi ý thì bấm hủy, hoặc hẹn mở thẳng cửa phòng kỹ thuật BIOS.",
+   "cuPhap": [
+    "shutdown /s|/r [/f] [/t <giây>] [/c \"<ghi_chú>\"]",
+    "shutdown /a",
+    "shutdown /r /fw /t 0"
+   ],
+   "tuyChon": [
+    {
+     "co": "/s",
+     "giai": "Tắt hoàn toàn máy tính (shutdown)."
+    },
+    {
+     "co": "/r",
+     "giai": "Tắt hoàn toàn rồi khởi động lại máy tính (restart)."
+    },
+    {
+     "co": "/t <giây>",
+     "giai": "Đặt thời gian đếm ngược tính bằng giây trước khi tắt/khởi động lại (từ `0` tới `315360000`; mặc định 30 giây nếu bỏ trống)."
+    },
+    {
+     "co": "/a",
+     "giai": "Hủy bỏ lệnh tắt/khởi động lại đang trong thời gian đếm ngược."
+    },
+    {
+     "co": "/f",
+     "giai": "Ép đóng mọi ứng dụng đang mở mà không cảnh báo người dùng (tự động kích hoạt khi `/t` lớn hơn 0)."
+    },
+    {
+     "co": "/fw",
+     "giai": "Dùng kèm `/r` để khởi động lại vào thẳng giao diện cài đặt UEFI/BIOS (cần quyền Administrator)."
+    },
+    {
+     "co": "/h",
+     "giai": "Đưa máy tính vào trạng thái ngủ đông (Hibernate, không dùng kèm `/t`)."
+    },
+    {
+     "co": "/l",
+     "giai": "Đăng xuất tài khoản hiện tại (Log off, không dùng kèm `/t` hay `/m`)."
+    },
+    {
+     "co": "/c \"<ghi_chú>\"",
+     "giai": "Hiển thị thông điệp giải thích lý do tắt máy cho người dùng (tối đa 512 ký tự)."
+    },
+    {
+     "co": "/m \\\\<tên_máy>",
+     "giai": "Thực hiện tắt hoặc khởi động lại một máy Windows từ xa trong mạng (cần quyền quản trị)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Hẹn giờ tắt máy sau 1 tiếng (3600 giây)",
+     "lenh": "shutdown /s /t 3600 && echo Da dat lich tat may sau 60 phut",
+     "giai": "Lệnh `shutdown` chạy thành công sẽ không in chữ ra CMD mà hiện thông báo góc màn hình; nối `&& echo` giúp xác nhận ngay trên terminal.",
+     "ketQua": "Da dat lich tat may sau 60 phut"
+    },
+    {
+     "tieuDe": "Hủy lịch hẹn tắt máy đang đếm ngược",
+     "lenh": "shutdown /a && echo Da huy lich tat may",
+     "giai": "Dừng ngay bộ đếm giờ tắt máy khi bạn đổi ý muốn làm việc tiếp.",
+     "ketQua": "Da huy lich tat may"
+    },
+    {
+     "tieuDe": "Khởi động lại máy ngay lập tức",
+     "lenh": "shutdown /r /t 0",
+     "giai": "Đặt thời gian chờ bằng 0 giây để máy khởi động lại ngay (hữu ích khi làm việc qua Remote Desktop hoặc sau khi cài cập nhật)."
+    },
+    {
+     "tieuDe": "Khởi động lại vào thẳng cài đặt BIOS/UEFI",
+     "lenh": "shutdown /r /fw /t 0",
+     "giai": "Chạy bằng CMD quyền Administrator để máy tự vào thẳng UEFI mà không cần bấm liên tục F2/Del lúc khởi động."
+    },
+    {
+     "tieuDe": "Hẹn khởi động lại sau 5 phút kèm thông báo nhắc lưu việc",
+     "lenh": "shutdown /r /t 300 /c \"May se khoi dong lai sau 5 phut de cap nhat, hay luu tai lieu\"",
+     "giai": "Hiện hộp thoại cảnh báo có nội dung rõ ràng để người ngồi trước máy kịp lưu công việc."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "A system shutdown has already been scheduled.(1190)",
+     "nguyenNhan": "Trước đó bạn đã đặt một lịch hẹn tắt máy và nó vẫn đang đếm ngược.",
+     "sua": "Chạy `shutdown /a` để hủy lịch cũ rồi mới đặt lịch mới."
+    },
+    {
+     "loi": "Unable to abort the system shutdown because no shutdown was in progress.(1116)",
+     "nguyenNhan": "Bạn chạy `shutdown /a` khi không có lịch hẹn tắt máy nào đang chạy.",
+     "sua": "Không cần thao tác gì thêm vì máy không có hẹn giờ tắt nào đang hoạt động."
+    },
+    {
+     "loi": "Access is denied.(5)",
+     "nguyenNhan": "Chạy `shutdown /r /fw /t 0` mà thiếu quyền Administrator, hoặc dùng `/m` tới máy từ xa không có quyền quản trị.",
+     "sua": "Mở CMD bằng Run as administrator trước khi chạy lệnh có `/fw`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Dùng `/f` hoặc đặt `/t` lớn hơn 0 sẽ tự động ép đóng mọi phần mềm đang mở khi hết giờ mà không lưu tài liệu. Hãy lưu toàn bộ code và văn bản trước khi hẹn giờ hoặc khởi động lại."
+    }
+   ],
+   "meo": [
+    "Ghi nhớ quy đổi nhanh: 30 phút = `1800`, 1 giờ = `3600`, 2 giờ = `7200` giây.",
+    "Chạy `shutdown /s /t 0` tắt máy hoàn toàn (bỏ qua Fast Startup của Windows), rất hữu ích khi cần khởi động lại sạch hoàn toàn."
+   ],
+   "khacBiet": "Cú pháp cờ khác hoàn toàn Linux/macOS! Linux: `sudo shutdown -h +60` (hẹn tắt), `sudo shutdown -c` (hủy), `sudo reboot`. macOS: `sudo shutdown -h +60`, nhưng không có `-c` — muốn hủy phải dừng tiến trình `shutdown` đang chờ (`sudo killall shutdown`). Trên PowerShell có `Stop-Computer` và `Restart-Computer`.",
+   "lienQuan": [
+    "shutdown",
+    "reboot",
+    "schtasks",
+    "tasklist",
+    "sfc"
+   ],
+   "muonLam": [
+    "hẹn giờ tắt máy tính windows",
+    "hủy hẹn giờ tắt máy",
+    "khởi động lại vào bios bằng cmd",
+    "tắt máy bằng dòng lệnh"
+   ],
+   "tuKhoa": [
+    "shutdown",
+    "restart",
+    "reboot",
+    "uefi",
+    "bios",
+    "timer",
+    "windows"
+   ]
+  },
+  {
+   "slug": "where",
+   "ten": "where",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tìm đường dẫn đầy đủ của lệnh hoặc file thực thi trong thư mục hiện tại và biến môi trường PATH.",
+   "moTa": "`where` là bản Windows của lệnh `which` trên Linux/macOS. Khi bạn cài nhiều phiên bản Python, Node.js hay Java cùng lúc và không biết gõ `python` sẽ chạy đúng bản nào, `where` sẽ in ra toàn bộ các file khớp theo đúng thứ tự ưu tiên mà Windows tìm thấy. Ngoài ra lệnh còn hỗ trợ tìm đệ quy theo mẫu tên file trong bất kỳ thư mục nào.",
+   "lienTuong": "Như hỏi bảo vệ xem người tên \"Python\" đang ngồi ở những phòng nào và ai sẽ là người đầu tiên bước ra khi bạn gọi tên.",
+   "cuPhap": [
+    "where [tuỳ chọn] <mẫu_tên_file...>",
+    "where /R <thư_mục> <mẫu_tên_file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/R <thư_mục>",
+     "giai": "Tìm đệ quy trong thư mục chỉ định và toàn bộ thư mục con thay vì chỉ tìm trong `PATH`."
+    },
+    {
+     "co": "/T",
+     "giai": "Hiển thị thêm kích thước file, ngày và giờ sửa đổi gần nhất của từng kết quả."
+    },
+    {
+     "co": "/F",
+     "giai": "Bọc mỗi đường dẫn kết quả trong cặp dấu ngoặc kép `\"...\"` (rất tiện khi đưa vào script có dấu cách)."
+    },
+    {
+     "co": "/Q",
+     "giai": "Chế độ im lặng: không in đường dẫn ra màn hình, chỉ trả về mã thoát `0` (tìm thấy) hoặc `1` (không thấy) cho script `.bat`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra Windows đang chạy bản Python nào trước",
+     "lenh": "where python",
+     "giai": "Dòng đầu tiên trong kết quả chính là file sẽ được thực thi khi bạn gõ `python` trong CMD.",
+     "ketQua": "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\nC:\\Users\\admin\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
+    },
+    {
+     "tieuDe": "Xem đường dẫn, kích thước và ngày sửa của file git.exe",
+     "lenh": "where /T git",
+     "giai": "Xác nhận vị trí cài đặt Git kèm thông tin thời gian tệp."
+    },
+    {
+     "tieuDe": "Tìm tất cả file cấu hình .env trong thư mục dự án",
+     "lenh": "where /R C:\\projects *.env",
+     "giai": "Quét đệ quy toàn bộ cây thư mục `C:\\projects` để tìm các file kết thúc bằng `.env`."
+    },
+    {
+     "tieuDe": "Kiểm tra nhanh nhiều công cụ dev cùng lúc",
+     "lenh": "where node npm git",
+     "giai": "Truyền nhiều tên lệnh cách nhau bằng dấu cách để kiểm tra vị trí cài đặt cả ba công cụ trong một lượt."
+    },
+    {
+     "tieuDe": "Kiểm tra trong script xem máy đã cài docker chưa",
+     "lenh": "where /Q docker && echo Da cai Docker || echo Chua cai Docker",
+     "giai": "Dùng `/Q` để ẩn output và rẽ nhánh dựa trên mã thoát bằng `&&` và `||`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "INFO: Could not find files for the given pattern(s).",
+     "nguyenNhan": "Chương trình chưa được cài hoặc thư mục chứa file `.exe` của nó chưa được thêm vào biến môi trường `PATH`.",
+     "sua": "Kiểm tra lại thư mục cài đặt phần mềm rồi bổ sung vào `PATH`, sau đó mở cửa sổ CMD mới và thử lại."
+    },
+    {
+     "loi": "Gõ `where python` trong PowerShell nhưng không in ra gì",
+     "nguyenNhan": "Trong PowerShell, `where` là tên viết tắt (alias) của lệnh lọc `Where-Object` (không có dữ liệu đầu vào nên im lặng), KHÔNG phải `where.exe`.",
+     "sua": "Trong PowerShell hãy gõ đầy đủ `where.exe python` hoặc dùng lệnh chuẩn `Get-Command python`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`where` tự động tìm theo danh sách đuôi thực thi trong biến `PATHEXT` (`.EXE`, `.BAT`, `.CMD`...), nên chỉ cần gõ `where node` là đủ.",
+    "Nếu thấy hai dòng kết quả cho cùng một lệnh (như hai bản `python.exe`), bản nằm ở dòng trên đang đứng trước trong `PATH` và sẽ thắng."
+   ],
+   "khacBiet": "Chỉ có sẵn trên Windows. Trong PowerShell phải gõ `where.exe` (vì `where` là alias của `Where-Object`) hoặc dùng `Get-Command`. Trên Linux/macOS dùng `which -a` hoặc `type -a`.",
+   "lienQuan": [
+    "which",
+    "whereis",
+    "get-command",
+    "set",
+    "setx"
+   ],
+   "muonLam": [
+    "tìm đường dẫn file chạy của lệnh",
+    "kiểm tra lệnh đang dùng bản nào",
+    "tìm file theo tên trong thư mục windows",
+    "xem chương trình nằm ở đâu trong path"
+   ],
+   "tuKhoa": [
+    "where",
+    "which",
+    "path",
+    "executable",
+    "locate",
+    "windows"
+   ]
+  },
+  {
+   "slug": "set",
+   "ten": "set",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem, tạo, sửa hoặc xóa biến môi trường ngay trong phiên CMD hiện tại — có hỗ trợ tính toán và nhập liệu.",
+   "moTa": "`set` là lệnh nội bộ của Command Prompt dùng để quản lý các biến môi trường và biến tạm trong script `.bat`. Mọi biến tạo bằng `set` chỉ tồn tại trong cửa sổ CMD hiện tại và các chương trình con chạy từ cửa sổ đó; hễ đóng cửa sổ là biến biến mất. Đây là cách an toàn để thử nghiệm cấu hình như `NODE_ENV=production` hay `PORT=8080` mà không làm bẩn cấu hình chung của máy.",
+   "lienTuong": "Như viết ghi chú lên bảng trắng trong phòng họp: mọi người trong buổi họp hôm đó đều đọc được, nhưng họp xong xóa bảng là sạch sẽ.",
+   "cuPhap": [
+    "set [tiền_tố_tên_biến]",
+    "set <tên>=<giá_trị>",
+    "set /A <tên>=<biểu_thức_số>",
+    "set /P <tên>=[lời_nhắc]"
+   ],
+   "tuyChon": [
+    {
+     "co": "(không tham số)",
+     "giai": "In toàn bộ các biến môi trường đang có trong phiên CMD hiện tại."
+    },
+    {
+     "co": "<tiền_tố>",
+     "giai": "Lọc và in tất cả biến có tên bắt đầu bằng chuỗi tiền tố đó (không phân biệt hoa/thường), ví dụ `set USER`."
+    },
+    {
+     "co": "<tên>=<giá_trị>",
+     "giai": "Gán giá trị cho biến trong phiên hiện tại (KHÔNG để dấu cách quanh dấu `=`)."
+    },
+    {
+     "co": "<tên>=",
+     "giai": "Xóa biến khỏi phiên CMD hiện tại bằng cách để trống phần sau dấu `=`."
+    },
+    {
+     "co": "/A",
+     "giai": "Đánh giá biểu thức số học nguyên (cộng, trừ, nhân, chia, chia dư) rồi gán kết quả cho biến."
+    },
+    {
+     "co": "/P",
+     "giai": "Hiển thị lời nhắc và chờ người dùng gõ một dòng từ bàn phím để lưu vào biến (rất hay dùng trong file `.bat`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh các biến môi trường bắt đầu bằng USER",
+     "lenh": "set USER",
+     "giai": "Lọc ra các biến liên quan đến tài khoản đang đăng nhập mà không cần cuộn cả danh sách dài.",
+     "ketQua": "USERDOMAIN=DEV-LAPTOP\nUSERDOMAIN_ROAMINGPROFILE=DEV-LAPTOP\nUSERNAME=admin\nUSERPROFILE=C:\\Users\\admin"
+    },
+    {
+     "tieuDe": "Đặt biến môi trường tạm rồi chạy ứng dụng Node.js",
+     "lenh": "set \"NODE_ENV=production\" && set NODE_ENV",
+     "giai": "Gán `NODE_ENV` cho phiên hiện tại rồi kiểm tra lại. Bắt buộc bọc ngoặc kép `set \"TEN=gia_tri\"` khi nối `&&`: viết `set NODE_ENV=production && ...` thì dấu cách trước `&&` dính vào giá trị (`production `), khiến code so sánh `=== 'production'` sai.",
+     "ketQua": "NODE_ENV=production"
+    },
+    {
+     "tieuDe": "Tính toán nhanh biểu thức số nguyên bằng /A",
+     "lenh": "set /A port=3000+80",
+     "giai": "Trong phiên tương tác CMD, `set /A` vừa lưu kết quả vào biến `port` vừa in thẳng giá trị ra màn hình.",
+     "ketQua": "3080"
+    },
+    {
+     "tieuDe": "Xóa một biến tạm vừa đặt trong phiên hiện tại",
+     "lenh": "set NODE_ENV=",
+     "giai": "Để trống sau dấu `=` sẽ hủy biến `NODE_ENV` khỏi cửa sổ CMD hiện tại."
+    },
+    {
+     "tieuDe": "Tạm thời thêm thư mục công cụ vào PATH cho riêng cửa sổ hiện tại",
+     "lenh": "set PATH=C:\\tools\\bin;%PATH%",
+     "giai": "Đưa `C:\\tools\\bin` lên đầu `PATH` để thử nghiệm an toàn; đóng CMD sẽ quay về `PATH` gốc."
+    },
+    {
+     "tieuDe": "Đọc dữ liệu người dùng nhập trong script .bat",
+     "lenh": "set /P env_name=Nhap moi truong (dev/staging):",
+     "giai": "Dừng chờ người dùng nhập chuỗi và bấm Enter, rồi lưu chuỗi đó vào biến `%env_name%`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đặt `set API_KEY = abc123` nhưng khi dùng `%API_KEY%` lại ra rỗng",
+     "nguyenNhan": "CMD tính luôn dấu cách quanh dấu `=` vào tên biến (`API_KEY `) và giá trị (` abc123`).",
+     "sua": "Viết sát nhau không có khoảng trắng quanh dấu `=`: `set API_KEY=abc123` (hoặc bọc cả cặp `set \"API_KEY=abc123\"`)."
+    },
+    {
+     "loi": "Chạy `set X=hello && echo %X%` nhưng không in ra `hello`",
+     "nguyenNhan": "CMD thay thế `%X%` ngay lúc phân tích cả dòng lệnh TRƯỚC KHI `set X=hello` kịp chạy (ngoài ra giá trị còn dính dấu cách trước `&&`).",
+     "sua": "Tách thành hai dòng lệnh riêng (`set \"X=hello\"` rồi `echo %X%`), hoặc trong file `.bat` bật `setlocal EnableDelayedExpansion` và dùng `!X!`."
+    },
+    {
+     "loi": "Environment variable MY_APP not defined",
+     "nguyenNhan": "Bạn gõ `set MY_APP` để tra biến nhưng không có biến nào bắt đầu bằng `MY_APP` trong phiên hiện tại.",
+     "sua": "Kiểm tra lại chính tả tên biến hoặc tạo biến trước bằng `set MY_APP=gia_tri`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Khi giá trị có dấu cách hoặc ký tự đặc biệt như `&`, bọc cả phép gán trong ngoặc kép: `set \"APP_NAME=Web & API\"` để tránh ngoặc kép dính vào giá trị.",
+    "Muốn biến lưu vĩnh viễn qua các lần mở máy, dùng `setx` thay vì `set`."
+   ],
+   "khacBiet": "Chỉ thuộc Command Prompt (`cmd.exe`). Trong PowerShell, `set` là alias của `Set-Variable` (biến cục bộ PowerShell, không phải biến môi trường); muốn đặt biến môi trường trong PowerShell phải dùng `$env:NODE_ENV = \"production\"`. Trên Linux/macOS dùng `env` và `export`.",
+   "lienQuan": [
+    "setx",
+    "powershell-env",
+    "env",
+    "export",
+    "where"
+   ],
+   "muonLam": [
+    "xem biến môi trường trong cmd",
+    "đặt biến môi trường tạm thời trên windows",
+    "xem giá trị path trong cmd",
+    "tính toán đơn giản trong script bat"
+   ],
+   "tuKhoa": [
+    "set",
+    "environment variable",
+    "env",
+    "path",
+    "batch",
+    "cmd"
+   ]
+  },
+  {
+   "slug": "setx",
+   "ten": "setx",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Lưu vĩnh viễn biến môi trường vào Windows Registry cho user hiện tại hoặc toàn bộ hệ thống.",
+   "moTa": "Khác với `set` chỉ sống trong một cửa sổ CMD, `setx` ghi thẳng biến môi trường xuống Windows Registry để mọi cửa sổ terminal và ứng dụng mở sau này đều tự động có. Mặc định lệnh lưu ở phạm vi người dùng hiện tại (User); thêm `/M` (cần quyền Administrator) sẽ lưu cho toàn bộ máy (System). Lưu ý rằng cửa sổ CMD đang chạy `setx` sẽ KHÔNG thấy giá trị mới cho đến khi bạn mở cửa sổ khác.",
+   "lienTuong": "Nếu `set` là viết lên bảng trắng tạm thời, thì `setx` là khắc bảng tên gắn cố định trước cửa phòng — nhưng chỉ những người mới bước vào sau đó mới nhìn thấy bảng mới.",
+   "cuPhap": [
+    "setx <tên_biến> \"<giá_trị>\"",
+    "setx /M <tên_biến> \"<giá_trị>\""
+   ],
+   "tuyChon": [
+    {
+     "co": "<tên> \"<giá_trị>\"",
+     "giai": "Tạo hoặc ghi đè biến môi trường vĩnh viễn cho tài khoản người dùng hiện tại (`HKCU\\Environment`). Chú ý KHÔNG dùng dấu `=`."
+    },
+    {
+     "co": "/M",
+     "giai": "Ghi biến vào phạm vi toàn hệ thống (System / `HKLM`) thay vì chỉ user hiện tại — yêu cầu CMD quyền Administrator."
+    },
+    {
+     "co": "/K <đường_dẫn_reg>",
+     "giai": "Đọc giá trị từ một khóa Registry cụ thể để gán cho biến môi trường."
+    },
+    {
+     "co": "/F <tệp>",
+     "giai": "Đọc dữ liệu từ một file văn bản để trích xuất giá trị gán cho biến (dùng kèm `/A` hoặc `/R`)."
+    },
+    {
+     "co": "/S <máy>",
+     "giai": "Đặt biến môi trường vĩnh viễn trên máy Windows từ xa (có thể kèm `/U` và `/P`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Lưu vĩnh viễn địa chỉ API cho tài khoản hiện tại",
+     "lenh": "setx API_URL \"https://api.example.com\"",
+     "giai": "Ghi biến `API_URL` vào Registry của user hiện tại; mở cửa sổ CMD mới và chạy `echo %API_URL%` để kiểm tra.",
+     "ketQua": "SUCCESS: Specified value was saved."
+    },
+    {
+     "tieuDe": "Đặt biến hệ thống dùng chung cho mọi tài khoản (cần Admin)",
+     "lenh": "setx /M JAVA_HOME \"C:\\Tools\\jdk\"",
+     "giai": "Ghi biến `JAVA_HOME` ở cấp hệ thống nhờ cờ `/M` để mọi dịch vụ và người dùng trên máy đều dùng được.",
+     "ketQua": "SUCCESS: Specified value was saved."
+    },
+    {
+     "tieuDe": "Đặt biến có hiệu lực ngay lập tức lẫn lâu dài",
+     "lenh": "setx APP_ENV \"staging\" && set APP_ENV=staging",
+     "giai": "Kết hợp `setx` để lưu lâu dài cho các cửa sổ sau và `set` để cửa sổ hiện tại dùng được ngay không cần mở lại."
+    },
+    {
+     "tieuDe": "Gán giá trị rỗng cho một biến đã tạo",
+     "lenh": "setx API_URL \"\"",
+     "giai": "Xóa giá trị của biến `API_URL` trong Registry (để xóa hẳn tên biến khỏi Registry, dùng `reg delete HKCU\\Environment /V API_URL /F`)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: Access to the registry path is denied.",
+     "nguyenNhan": "Dùng cờ `/M` nhưng Command Prompt không được mở bằng quyền Administrator.",
+     "sua": "Mở lại CMD bằng Run as administrator rồi chạy lại lệnh, hoặc bỏ `/M` nếu chỉ cần lưu cho tài khoản của bạn."
+    },
+    {
+     "loi": "ERROR: Invalid syntax. Default option is not allowed more than '2' time(s).",
+     "nguyenNhan": "Có quá 2 tham số trơn: quên bọc ngoặc kép giá trị có dấu cách (ví dụ `setx APP_DIR C:\\My Folder`), hoặc viết kiểu `set` có dấu cách quanh `=` như `setx APP_DIR = C:\\app`.",
+     "sua": "Dùng dấu cách ngăn tên biến với giá trị (không dùng `=`) và bọc giá trị trong ngoặc kép: `setx APP_DIR \"C:\\My Folder\"`."
+    },
+    {
+     "loi": "WARNING: The data being saved is truncated to 1024 characters.",
+     "nguyenNhan": "`setx` có giới hạn cứng 1024 ký tự; chuỗi dài hơn bị cắt cụt và vẫn được lưu, chỉ kèm một dòng cảnh báo rất dễ bỏ sót.",
+     "sua": "Tuyệt đối không dùng `setx` cho các biến dài như `PATH`; hãy chỉnh bằng giao diện Environment Variables hoặc PowerShell `[Environment]::SetEnvironmentVariable`."
+    },
+    {
+     "loi": "Chạy `echo %API_URL%` ngay sau `setx` vẫn không thấy giá trị mới",
+     "nguyenNhan": "`setx` không cập nhật bảng biến của cửa sổ CMD đang chạy nó.",
+     "sua": "Đóng và mở một cửa sổ Command Prompt mới (hoặc chạy thêm `set API_URL=...` cho phiên hiện tại)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "KHÔNG dùng `setx PATH \"%PATH%;C:\\tools\"` để thêm vào `PATH`: `%PATH%` là bản GỘP System PATH + User PATH, nên lệnh chép đè cả System PATH vào User PATH, và giá trị dài quá 1024 ký tự bị cắt cụt — `PATH` hỏng khiến Windows không tìm thấy các lệnh cơ bản. Nếu lỡ chạy, khôi phục từ bản sao lưu (trước khi sửa PATH hãy lưu lại bằng `echo %PATH% > path-backup.txt`)."
+    }
+   ],
+   "meo": [
+    "Nếu cần xóa hẳn một biến User khỏi Registry thay vì chỉ để rỗng, dùng `reg delete HKCU\\Environment /V TEN_BIEN /F` rồi mở cửa sổ CMD mới.",
+    "Nhớ quy tắc dễ thuộc: `set` có dấu `=`, còn `setx` KHÔNG có dấu `=`."
+   ],
+   "khacBiet": "Chỉ có trên Windows (chạy được trong cả CMD và PowerShell). Trong PowerShell, cách an toàn không bị giới hạn 1024 ký tự là `[Environment]::SetEnvironmentVariable(\"Ten\", \"GiaTri\", \"User\")`. Trên Linux/macOS phải ghi `export TEN=giatri` vào `~/.bashrc` hoặc `~/.zshrc`.",
+   "lienQuan": [
+    "set",
+    "powershell-env",
+    "where",
+    "export",
+    "env"
+   ],
+   "muonLam": [
+    "lưu biến môi trường vĩnh viễn trên windows",
+    "đặt java_home bằng cmd",
+    "tạo biến môi trường cho toàn hệ thống",
+    "sửa biến môi trường không cần mở settings"
+   ],
+   "tuKhoa": [
+    "setx",
+    "environment variable",
+    "permanent",
+    "registry",
+    "windows",
+    "env"
+   ]
+  },
+  {
+   "slug": "findstr",
+   "ten": "findstr",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tìm kiếm chuỗi văn bản hoặc biểu thức chính quy đơn giản trong file hay kết quả đầu ra của lệnh khác.",
+   "moTa": "`findstr` (Find String) là công cụ tương đương `grep` tích hợp sẵn trong Windows CMD. Bạn dùng nó hằng ngày để lọc dòng lỗi trong file log, tìm đoạn code nằm rải rác trong thư mục dự án, hoặc kết hợp qua dấu ống dẫn `|` để lọc output của `netstat`, `tasklist` và `systeminfo`. Lệnh hỗ trợ tìm không phân biệt hoa thường, tìm đệ quy nhiều thư mục và regex cơ bản.",
+   "lienTuong": "Như chiếc kính lúp có bộ lọc màu đặt lên chồng tài liệu: hàng nghìn dòng chữ lướt qua nhưng chỉ những dòng chứa từ khóa bạn cần mới sáng lên.",
+   "cuPhap": [
+    "findstr [tuỳ chọn] \"<chuỗi_tìm>\" <tệp...>",
+    "<lệnh_khác> | findstr [tuỳ chọn] \"<chuỗi_tìm>\""
+   ],
+   "tuyChon": [
+    {
+     "co": "/I",
+     "giai": "Tìm không phân biệt chữ HOA và chữ thường (case-insensitive)."
+    },
+    {
+     "co": "/N",
+     "giai": "In kèm số thứ tự dòng trước mỗi dòng tìm thấy."
+    },
+    {
+     "co": "/S",
+     "giai": "Tìm đệ quy trong thư mục hiện tại và toàn bộ các thư mục con."
+    },
+    {
+     "co": "/C:\"<chuỗi>\"",
+     "giai": "Tìm chính xác cả cụm từ có dấu cách (mặc định `findstr` tách dấu cách thành tìm HOẶC từng từ riêng lẻ)."
+    },
+    {
+     "co": "/V",
+     "giai": "Đảo ngược kết quả: chỉ in những dòng KHÔNG chứa chuỗi tìm kiếm."
+    },
+    {
+     "co": "/M",
+     "giai": "Chỉ in tên các file có chứa kết quả khớp, không in nội dung từng dòng."
+    },
+    {
+     "co": "/L",
+     "giai": "Coi chuỗi tìm kiếm là văn bản thuần (tắt chế độ regex, hữu ích khi tìm dấu chấm `.` hay ngoặc vuông `[`)."
+    },
+    {
+     "co": "/R",
+     "giai": "Diễn giải chuỗi tìm kiếm theo biểu thức chính quy (regex cơ bản của Windows)."
+    },
+    {
+     "co": "/B | /E",
+     "giai": "Chỉ khớp khi chuỗi nằm ở đúng đầu dòng (`/B`) hoặc đúng cuối dòng (`/E`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm tất cả dòng lỗi trong file log kèm số dòng",
+     "lenh": "findstr /I /N \"error\" app.log",
+     "giai": "Khớp cả `ERROR`, `Error`, `error` và in số dòng ở đầu để bạn mở đúng chỗ cần sửa.",
+     "ketQua": "14:[ERROR] Failed to connect to 192.168.1.50:5432\n42:[Error] Request timeout for https://example.com/api"
+    },
+    {
+     "tieuDe": "Lọc xem tiến trình nào đang lắng nghe cổng 8080",
+     "lenh": "netstat -ano | findstr \":8080\"",
+     "giai": "Ống dẫn kết quả `netstat -ano` qua `findstr` để tìm đúng dòng chứa cổng `8080` và cột PID ở cuối.",
+     "ketQua": "  TCP    0.0.0.0:8080           0.0.0.0:0              LISTENING       14820\n  TCP    [::]:8080              [::]:0                 LISTENING       14820"
+    },
+    {
+     "tieuDe": "Tìm đúng cụm từ có khoảng trắng trong file log",
+     "lenh": "findstr /I /N /C:\"connection refused\" app.log",
+     "giai": "Bắt buộc dùng `/C:` để tìm nguyên cụm `connection refused` thay vì tìm mọi dòng chứa `connection` HOẶC `refused`."
+    },
+    {
+     "tieuDe": "Tìm tên mọi file JavaScript có chứa ghi chú TODO trong dự án",
+     "lenh": "findstr /S /I /M \"TODO\" *.js",
+     "giai": "Quét đệ quy mọi thư mục con và chỉ liệt kê danh sách đường dẫn file có chứa `TODO`.",
+     "ketQua": "src\\index.js\nsrc\\utils\\auth.js"
+    },
+    {
+     "tieuDe": "Đọc file cấu hình và bỏ qua các dòng chú thích bắt đầu bằng #",
+     "lenh": "findstr /V /B \"#\" config.ini",
+     "giai": "Kết hợp `/V` (đảo ngược) và `/B` (đầu dòng) để ẩn các dòng comment, chỉ hiện cấu hình đang áp dụng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Tìm `findstr \"connection refused\" app.log` lại ra cả những dòng không chứa cụm đó",
+     "nguyenNhan": "Mặc định `findstr` xem dấu cách là phép HOẶC (tìm dòng có `connection` hoặc có `refused`).",
+     "sua": "Dùng cờ `/C:\"connection refused\"` khi chuỗi tìm kiếm có dấu cách."
+    },
+    {
+     "loi": "FINDSTR: Cannot open app.log",
+     "nguyenNhan": "File không tồn tại trong thư mục hiện tại, sai tên file, hoặc file đang bị ứng dụng khác khóa độc quyền.",
+     "sua": "Kiểm tra lại đường dẫn bằng `dir` và đảm bảo đứng đúng thư mục chứa file."
+    },
+    {
+     "loi": "FINDSTR: Line 1 is too long.",
+     "nguyenNhan": "File bị nén một dòng (như bundle `.min.js`, JSON một dòng) hoặc file nhị phân có dòng dài vượt quá giới hạn bộ đệm của `findstr`.",
+     "sua": "Thu hẹp mẫu file cần quét (ví dụ `*.log` thay vì `*.*`) hoặc dùng `Select-String` / `rg` (ripgrep) cho file lớn."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Khi muốn tìm ký tự đặc biệt như dấu chấm `.` trong địa chỉ IP `192.168.1.1`, thêm `/L` để `findstr` không hiểu dấu `.` là ký tự đại diện regex.",
+    "Có thể dùng nhiều cờ `/C:\"chuoi 1\" /C:\"chuoi 2\"` trong cùng một lệnh để lọc nhiều cụm từ một lúc."
+   ],
+   "khacBiet": "Chỉ có trên Windows. PowerShell tương đương là `Select-String` (alias `sls`). Trên Linux/macOS dùng `grep` hoặc `rg` (ripgrep) — mạnh hơn `findstr` về hỗ trợ regex chuẩn và UTF-8/UTF-16.",
+   "lienQuan": [
+    "grep",
+    "select-string",
+    "rg",
+    "netstat",
+    "tasklist"
+   ],
+   "muonLam": [
+    "tìm chuỗi trong file bằng cmd",
+    "lọc kết quả lệnh trên windows",
+    "tìm lỗi trong file log windows",
+    "tìm cổng đang mở bằng netstat và findstr"
+   ],
+   "tuKhoa": [
+    "findstr",
+    "grep",
+    "search text",
+    "filter",
+    "log",
+    "regex",
+    "windows"
+   ]
+  },
+  {
+   "slug": "attrib",
+   "ten": "attrib",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem hoặc bật/tắt thuộc tính của file và thư mục Windows như ẩn (H), chỉ đọc (R), hệ thống (S).",
+   "moTa": "`attrib` hiển thị hoặc thay đổi các thuộc tính siêu dữ liệu của file và thư mục trên Windows, chẳng hạn chỉ đọc (`R`), ẩn (`H`), hệ thống (`S`) và lưu trữ (`A`). Lệnh này rất quen thuộc khi bạn cần hiện lại dữ liệu bị phần mềm độc hại trên USB ẩn đi, hoặc đặt file cấu hình sang chế độ chỉ đọc để tránh vô tình sửa nhầm.",
+   "lienTuong": "Như dán hoặc bóc mấy miếng nhãn phân loại trên bìa hồ sơ: nhãn 'chỉ xem không sửa', nhãn 'cất kỹ khỏi tầm mắt' hay nhãn 'hồ sơ hệ thống'.",
+   "cuPhap": [
+    "attrib [đường_dẫn]",
+    "attrib [+R|-R] [+A|-A] [+S|-S] [+H|-H] [đường_dẫn] [/S [/D]] [/L]"
+   ],
+   "tuyChon": [
+    {
+     "co": "+R / -R",
+     "giai": "Bật (`+`) hoặc tắt (`-`) thuộc tính Read-only (chỉ đọc), giúp ngăn việc vô tình ghi đè hoặc xoá nhầm file."
+    },
+    {
+     "co": "+H / -H",
+     "giai": "Bật hoặc tắt thuộc tính Hidden (ẩn file/thư mục khỏi File Explorer ở chế độ hiển thị mặc định)."
+    },
+    {
+     "co": "+S / -S",
+     "giai": "Bật hoặc tắt thuộc tính System (file hệ thống). File mang cả `S` và `H` thường phải chỉ định rõ cả hai cùng lúc khi đổi thuộc tính."
+    },
+    {
+     "co": "+A / -A",
+     "giai": "Bật hoặc tắt thuộc tính Archive (đánh dấu file có thay đổi để các phần mềm sao lưu nhận biết)."
+    },
+    {
+     "co": "/S",
+     "giai": "Áp dụng đệ quy cho tất cả file khớp mẫu trong thư mục hiện tại và mọi thư mục con bên trong."
+    },
+    {
+     "co": "/D",
+     "giai": "Áp dụng luôn cho cả thư mục (chỉ dùng được khi đi kèm với `/S`)."
+    },
+    {
+     "co": "/L",
+     "giai": "Thay đổi thuộc tính của chính liên kết tượng trưng (symbolic link) thay vì file hoặc thư mục mà nó trỏ tới."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem thuộc tính mọi file trong thư mục hiện tại",
+     "lenh": "attrib",
+     "giai": "Chạy không kèm tham số để in toàn bộ file và các cờ thuộc tính đang bật ở cột bên trái.",
+     "ketQua": "A                    C:\\Projects\\app\\README.md\nA    R               C:\\Projects\\app\\config.ini\nA   H                C:\\Projects\\app\\.env"
+    },
+    {
+     "tieuDe": "Đặt file cấu hình sang chế độ chỉ đọc",
+     "lenh": "attrib +r config.ini",
+     "giai": "Gắn cờ Read-only để trình soạn thảo cảnh báo khi có ai định lưu đè lên `config.ini`."
+    },
+    {
+     "tieuDe": "Hiện lại toàn bộ file và thư mục bị ẩn trên USB ổ E",
+     "lenh": "attrib -h -s -r E:\\*.* /s /d",
+     "giai": "Gỡ đồng loạt cờ ẩn, hệ thống và chỉ đọc cho toàn bộ file và thư mục con trên ổ E."
+    },
+    {
+     "tieuDe": "Ẩn một thư mục tạm khỏi File Explorer mặc định",
+     "lenh": "attrib +h temp_logs",
+     "giai": "Gắn thuộc tính Hidden cho thư mục `temp_logs` để giao diện thư mục gọn gàng hơn."
+    },
+    {
+     "tieuDe": "Kiểm tra thuộc tính của một file cụ thể",
+     "lenh": "attrib C:\\Windows\\System32\\drivers\\etc\\hosts",
+     "giai": "Xem file `hosts` có đang bị gắn cờ chỉ đọc hoặc ẩn hay không trước khi chỉnh sửa.",
+     "ketQua": "A                    C:\\Windows\\System32\\drivers\\etc\\hosts"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Not resetting hidden file - C:\\Projects\\app\\.env",
+     "nguyenNhan": "File đang mang thuộc tính `H` (hoặc `S`); `attrib` không cho đổi các thuộc tính khác nếu không nêu rõ cả cờ `+h`/`-h` (hoặc `+s`/`-s`) trong cùng câu lệnh.",
+     "sua": "Chỉ định rõ giữ nguyên (`+h`) hay gỡ bỏ (`-h`) thuộc tính ẩn trong cùng lệnh, ví dụ giữ ẩn và đặt chỉ đọc: `attrib +h +r C:\\Projects\\app\\.env` (thêm `+s` hoặc `-s` nếu là file hệ thống)."
+    },
+    {
+     "loi": "Access denied - C:\\Windows\\System32\\drivers\\etc\\hosts",
+     "nguyenNhan": "Tài khoản hiện tại không có quyền quản trị hoặc file đang bị hệ thống khoá.",
+     "sua": "Mở Command Prompt bằng quyền Administrator (Run as administrator) rồi chạy lại lệnh."
+    },
+    {
+     "loi": "File not found - *.env",
+     "nguyenNhan": "Không có file nào khớp đường dẫn hoặc bạn đang đứng sai thư mục.",
+     "sua": "Kiểm tra lại thư mục hiện tại bằng `dir /a` (vì `dir` thường không hiện file ẩn)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Không gỡ tuỳ tiện thuộc tính `S` hoặc `H` (bằng `-s`, `-h`) trên các thư mục hệ thống như `C:\\Windows` hay file khởi động (`bootmgr`, `pagefile.sys`), vì dễ vô tình xoá nhầm làm lỗi Windows."
+    }
+   ],
+   "meo": [
+    "Dùng `dir /a` để liệt kê đủ cả file ẩn và file hệ thống trước khi xử lý bằng `attrib`.",
+    "Thuộc tính `+H` chỉ giấu file khỏi chế độ xem mặc định chứ KHÔNG mã hoá hay bảo mật nội dung file."
+   ],
+   "khacBiet": "Trên Linux, file ẩn quy ước bằng dấu chấm `.` ở đầu tên và các thuộc tính đặc biệt quản lý bằng `chattr`/`lsattr`. Trên macOS, ngoài dấu chấm `.` đầu tên còn có `chflags hidden`/`nohidden` để ẩn/hiện trong Finder. Trong PowerShell, có thể đọc và sửa qua `(Get-Item -Force <file>).Attributes`.",
+   "lienQuan": [
+    "dir",
+    "icacls",
+    "chattr",
+    "lsattr",
+    "xattr"
+   ],
+   "muonLam": [
+    "hiện file bị ẩn trên usb",
+    "đặt file chỉ đọc trên windows",
+    "ẩn file bằng cmd",
+    "xem thuộc tính file windows"
+   ],
+   "tuKhoa": [
+    "attrib",
+    "attributes",
+    "hidden",
+    "readonly",
+    "system",
+    "windows"
+   ]
+  },
+  {
+   "slug": "icacls",
+   "ten": "icacls",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem, cấp, thu hồi, sao lưu và khôi phục quyền truy cập (ACL) của file và thư mục trên NTFS.",
+   "moTa": "`icacls` (Integrity Control Access Control Lists) là công cụ quản lý phân quyền chi tiết cho file và thư mục trên hệ thống tệp NTFS của Windows, thay thế lệnh `cacls` cũ. Lệnh cho phép kiểm tra ai có quyền đọc, ghi hay toàn quyền, sửa quyền file khoá riêng SSH trên Windows, và sao lưu cấu hình quyền trước khi thay đổi lớn.",
+   "lienTuong": "Như cuốn sổ phân quyền của bảo vệ toà nhà ghi rõ từng nhân viên chỉ được vào tham quan, được mang đồ ra vào hay bị cấm cửa hoàn toàn.",
+   "cuPhap": [
+    "icacls <đường_dẫn>",
+    "icacls <đường_dẫn> /grant[:r] <user>:<quyền> [/t] [/c]",
+    "icacls <đường_dẫn> /inheritance:{e|d|r} [/t]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/grant[:r] <user>:<quyền>",
+     "giai": "Cấp quyền cho user hoặc nhóm (`F` toàn quyền, `M` sửa đổi, `RX` đọc và chạy, `R` chỉ đọc, `W` ghi). Thêm `:r` để thay thế quyền cấp trực tiếp trước đó thay vì cộng dồn."
+    },
+    {
+     "co": "/deny <user>:<quyền>",
+     "giai": "Chặn rõ ràng quyền của user hoặc nhóm. Trong NTFS, quyền Deny luôn có độ ưu tiên cao hơn quyền Allow."
+    },
+    {
+     "co": "/remove[:g|:d] <user>",
+     "giai": "Xoá toàn bộ mục phân quyền của user/nhóm khỏi danh sách ACL (`:g` chỉ xoá quyền cấp, `:d` chỉ xoá quyền chặn)."
+    },
+    {
+     "co": "/inheritance:e|d|r",
+     "giai": "Chỉnh kế thừa quyền từ thư mục cha: `e` bật kế thừa, `d` tắt kế thừa nhưng giữ bản sao quyền cũ, `r` tắt kế thừa và xoá sạch mọi quyền kế thừa."
+    },
+    {
+     "co": "/t",
+     "giai": "Áp dụng đệ quy cho tất cả file và thư mục con khớp đường dẫn."
+    },
+    {
+     "co": "/c",
+     "giai": "Tiếp tục xử lý các file còn lại dù gặp lỗi ở một số file (lỗi vẫn được in ra màn hình)."
+    },
+    {
+     "co": "/reset",
+     "giai": "Đặt lại quyền truy cập về mặc định kế thừa từ thư mục cha."
+    },
+    {
+     "co": "/save <file_acl> / /restore <thư_mục_cha>",
+     "giai": "Sao lưu ACL ra file văn bản (lưu đường dẫn tương đối) và khôi phục lại từ file đó vào thư mục cha tương ứng."
+    },
+    {
+     "co": "/setowner <user>",
+     "giai": "Đổi chủ sở hữu (Owner) của file hoặc thư mục sang user chỉ định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách phân quyền hiện tại của một thư mục",
+     "lenh": "icacls C:\\Projects\\app",
+     "giai": "Hiển thị các tài khoản/nhóm đang có quyền trên thư mục; `(OI)` là kế thừa cho file con, `(CI)` cho thư mục con.",
+     "ketQua": "C:\\Projects\\app NT AUTHORITY\\SYSTEM:(OI)(CI)(F)\n                BUILTIN\\Administrators:(OI)(CI)(F)\n                DESKTOP-DEV\\minh:(OI)(CI)(M)\n\nSuccessfully processed 1 files; Failed processing 0 files"
+    },
+    {
+     "tieuDe": "Khoá chặt quyền file private key SSH trên Windows",
+     "lenh": "icacls C:\\Users\\minh\\.ssh\\id_ed25519 /inheritance:r /grant:r minh:R",
+     "giai": "Xoá hết quyền kế thừa và chỉ cho phép đúng user `minh` đọc file khoá, khắc phục lỗi OpenSSH từ chối key quá mở.",
+     "ketQua": "processed file: C:\\Users\\minh\\.ssh\\id_ed25519\nSuccessfully processed 1 files; Failed processing 0 files"
+    },
+    {
+     "tieuDe": "Cấp quyền sửa đổi đệ quy cho một nhóm trên thư mục dự án",
+     "lenh": "icacls C:\\Projects\\app /grant \"Developers:(OI)(CI)M\" /t /c",
+     "giai": "Cấp quyền Modify (`M`) cho nhóm `Developers` áp dụng xuống toàn bộ file và thư mục con."
+    },
+    {
+     "tieuDe": "Sao lưu toàn bộ phân quyền trước khi chỉnh sửa",
+     "lenh": "icacls C:\\Projects\\app /save C:\\Backup\\app_acl.txt /t /c",
+     "giai": "Lưu trạng thái ACL của `app` và các mục con ra file văn bản (khi khôi phục sẽ chạy `icacls C:\\Projects /restore C:\\Backup\\app_acl.txt` ở thư mục cha)."
+    },
+    {
+     "tieuDe": "Đặt lại quyền mặc định kế thừa từ thư mục cha",
+     "lenh": "icacls C:\\Projects\\app /reset /t /c",
+     "giai": "Gỡ bỏ các quyền chỉnh tay lộn xộn và trả thư mục về quyền kế thừa chuẩn của cha nó."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "C:\\Projects\\secret: Access is denied.",
+     "nguyenNhan": "Tài khoản đang chạy không có quyền đọc/sửa ACL hoặc không phải chủ sở hữu của thư mục.",
+     "sua": "Mở Command Prompt bằng quyền Administrator; nếu vẫn bị từ chối, lấy quyền sở hữu trước bằng `takeown /f C:\\Projects\\secret /r /d y`."
+    },
+    {
+     "loi": "No mapping between account names and security IDs was done.",
+     "nguyenNhan": "Gõ sai tên tài khoản/nhóm hoặc tên nhóm mặc định bị khác theo ngôn ngữ hệ điều hành.",
+     "sua": "Kiểm tra lại tên tài khoản bằng `whoami`, hoặc dùng SID chuẩn như `*S-1-5-32-544` (Administrators)."
+    },
+    {
+     "loi": "OI: The term 'OI' is not recognized as a name of a cmdlet, function, script file, or executable program.",
+     "nguyenNhan": "Khi gõ `icacls` trong PowerShell mà không bọc dấu nháy, cặp ngoặc đơn `(OI)(CI)` bị PowerShell hiểu là biểu thức lệnh con thay vì chuỗi tham số.",
+     "sua": "Bọc phần quyền trong dấu nháy kép, ví dụ: `icacls C:\\Projects\\app /grant \"minh:(OI)(CI)M\"`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Chạy nhầm `/deny` hoặc `/inheritance:r` kèm `/t` trên thư mục gốc như `C:\\` hay `C:\\Windows` có thể làm hỏng hệ điều hành hoặc tự khoá quyền truy cập của chính bạn. Luôn sao lưu ACL bằng `/save` trước khi sửa hàng loạt."
+    }
+   ],
+   "meo": [
+    "Trước khi chỉnh quyền trên thư mục lớn, luôn chạy `icacls C:\\Projects\\app /save acl_backup.txt /t` để dự phòng (khi khôi phục truyền thư mục cha `C:\\Projects` cho `/restore`).",
+    "Trong script triển khai đa ngôn ngữ, nên dùng mã SID chuẩn như `*S-1-1-0` (Everyone) hay `*S-1-5-32-545` (Users) thay vì tên chữ."
+   ],
+   "khacBiet": "Chỉ có trên Windows (hệ thống tệp NTFS/ReFS). Linux và macOS dùng `chmod`, `chown`, và ACL mở rộng dùng `getfacl`/`setfacl` (Linux). PowerShell có `Get-Acl` và `Set-Acl` nhưng `icacls` vẫn thường gọn và dễ thao tác hơn.",
+   "lienQuan": [
+    "attrib",
+    "chmod",
+    "chown",
+    "getfacl",
+    "setfacl",
+    "cmd-whoami"
+   ],
+   "muonLam": [
+    "xem quyền truy cập file windows",
+    "sửa lỗi quyền ssh key trên windows",
+    "cấp quyền thư mục bằng cmd",
+    "đặt lại quyền mặc định thư mục windows"
+   ],
+   "tuKhoa": [
+    "icacls",
+    "acl",
+    "permissions",
+    "ntfs",
+    "chmod",
+    "windows"
+   ]
+  },
+  {
+   "slug": "schtasks",
+   "ten": "schtasks",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tạo, liệt kê, chạy thử, tạm tắt và xoá tác vụ chạy theo lịch (Task Scheduler) từ dòng lệnh.",
+   "moTa": "`schtasks` là công cụ dòng lệnh điều khiển Windows Task Scheduler, cho phép bạn hẹn giờ chạy script sao lưu, dọn log hoặc kiểm tra dịch vụ định kỳ mà không cần mở giao diện đồ hoạ. Lệnh này rất hữu ích khi viết file `.bat` tự động hoá triển khai hoặc quản trị Windows Server từ xa.",
+   "lienTuong": "Như cuốn lịch nhắc việc tự động ở văn phòng: bạn ghi sẵn giờ hẹn và đầu việc, tới đúng giờ là máy tự chạy không cần ai bấm tay.",
+   "cuPhap": [
+    "schtasks /query [/tn <tên>] [/fo {TABLE|LIST|CSV}] [/v]",
+    "schtasks /create /tn <tên> /tr <lệnh> /sc <tần_suất> [tuỳ_chọn]",
+    "schtasks /run | /end | /change | /delete /tn <tên> [tuỳ_chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/query",
+     "giai": "Liệt kê các tác vụ đã lập lịch. Hay kết hợp với `/fo TABLE|LIST|CSV` và `/v` (xem thông tin chi tiết)."
+    },
+    {
+     "co": "/create",
+     "giai": "Tạo một tác vụ hẹn giờ mới."
+    },
+    {
+     "co": "/delete",
+     "giai": "Xoá một tác vụ đã có; thêm `/f` để xoá luôn không hỏi xác nhận."
+    },
+    {
+     "co": "/run",
+     "giai": "Kích hoạt chạy ngay tác vụ theo yêu cầu để kiểm thử mà không cần đợi đến lịch."
+    },
+    {
+     "co": "/end",
+     "giai": "Dừng ngay một tác vụ đang trong quá trình thực thi."
+    },
+    {
+     "co": "/change",
+     "giai": "Thay đổi thuộc tính của tác vụ có sẵn, thường dùng kèm `/disable` (tạm tắt) hoặc `/enable` (bật lại)."
+    },
+    {
+     "co": "/tn <tên>",
+     "giai": "Tên định danh của tác vụ (Task Name), có thể đặt trong thư mục ảo như `\\MyApp\\Backup`."
+    },
+    {
+     "co": "/tr <lệnh>",
+     "giai": "Đường dẫn chương trình hoặc script sẽ thực thi (Task Run)."
+    },
+    {
+     "co": "/sc <lịch>",
+     "giai": "Chu kỳ chạy (Schedule): `MINUTE`, `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `ONCE`, `ONSTART`, `ONLOGON`."
+    },
+    {
+     "co": "/mo <hệ_số>",
+     "giai": "Hệ số bước lặp đi kèm `/sc` (ví dụ `/sc MINUTE /mo 15` để chạy lặp lại mỗi 15 phút)."
+    },
+    {
+     "co": "/st <HH:MM>",
+     "giai": "Giờ bắt đầu chạy theo định dạng 24 giờ (ví dụ `02:00`)."
+    },
+    {
+     "co": "/rl <mức>",
+     "giai": "Mức đặc quyền khi chạy: `LIMITED` (mặc định) hoặc `HIGHEST` (chạy với quyền quản trị cao nhất)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách các tác vụ đang lập lịch dạng bảng",
+     "lenh": "schtasks /query /fo TABLE",
+     "giai": "Liệt kê tên tác vụ, thời điểm chạy kế tiếp và trạng thái hiện tại.",
+     "ketQua": "Folder: \\\nTaskName                                 Next Run Time          Status\n======================================== ====================== ===============\nBackupDB                                 12/1/2026 2:00:00 AM   Ready\nHealthCheck                              11/30/2026 2:15:00 AM  Ready"
+    },
+    {
+     "tieuDe": "Tạo tác vụ sao lưu chạy lúc 02:00 hằng ngày",
+     "lenh": "schtasks /create /tn \"BackupDB\" /tr \"C:\\scripts\\backup.bat\" /sc DAILY /st 02:00",
+     "giai": "Đăng ký script `backup.bat` chạy tự động mỗi ngày lúc 2 giờ sáng.",
+     "ketQua": "SUCCESS: The scheduled task \"BackupDB\" has successfully been created."
+    },
+    {
+     "tieuDe": "Tạo tác vụ kiểm tra hệ thống mỗi 15 phút với quyền cao nhất",
+     "lenh": "schtasks /create /tn \"HealthCheck\" /tr \"C:\\scripts\\check.bat\" /sc MINUTE /mo 15 /rl HIGHEST",
+     "giai": "`/mo 15` đặt bước lặp 15 phút một lần, `/rl HIGHEST` cấp quyền quản trị khi chạy (cần mở cmd Admin)."
+    },
+    {
+     "tieuDe": "Chạy thử tác vụ ngay lập tức để kiểm tra",
+     "lenh": "schtasks /run /tn \"BackupDB\"",
+     "giai": "Kích hoạt tác vụ ngay để xác nhận script chạy trơn tru thay vì phải đợi tới 2 giờ sáng."
+    },
+    {
+     "tieuDe": "Tạm tắt một tác vụ đang chạy định kỳ",
+     "lenh": "schtasks /change /tn \"BackupDB\" /disable",
+     "giai": "Giữ nguyên cấu hình lịch nhưng tạm ngừng không cho máy tự chạy khi đang bảo trì."
+    },
+    {
+     "tieuDe": "Xoá hẳn tác vụ không còn sử dụng",
+     "lenh": "schtasks /delete /tn \"BackupDB\" /f",
+     "giai": "Xoá bỏ tác vụ `BackupDB` ngay lập tức mà không hiện câu hỏi xác nhận."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: Access is denied.",
+     "nguyenNhan": "Tạo tác vụ với `/rl HIGHEST`, `/sc ONSTART`, hoặc sửa/xoá tác vụ hệ thống cần quyền quản trị.",
+     "sua": "Mở Command Prompt bằng `Run as administrator` rồi chạy lại câu lệnh."
+    },
+    {
+     "loi": "ERROR: The system cannot find the file specified.",
+     "nguyenNhan": "Tên tác vụ gõ sai hoặc tác vụ nằm trong thư mục con của Task Scheduler.",
+     "sua": "Tìm chính xác tên đầy đủ bằng `schtasks /query /fo LIST | findstr /i TaskName` rồi truyền đúng tên kèm thư mục ảo."
+    },
+    {
+     "loi": "Tác vụ báo đã chạy nhưng script không tạo ra kết quả như mong đợi",
+     "nguyenNhan": "Đường dẫn trong `/tr` có dấu cách nhưng chưa thoát nháy kép, hoặc script dùng đường dẫn tương đối.",
+     "sua": "Dùng đường dẫn tuyệt đối bên trong file `.bat` và kiểm tra mã thoát `Last Result` bằng `schtasks /query /tn \"BackupDB\" /v /fo LIST`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Không xoá hoặc tắt tuỳ tiện các tác vụ mặc định trong thư mục `\\Microsoft\\Windows\\...` vì chúng chịu trách nhiệm cập nhật, bảo trì ổ đĩa và bảo mật hệ thống."
+    }
+   ],
+   "meo": [
+    "Chạy `schtasks /query /tn \"BackupDB\" /v /fo LIST` để xem `Last Run Time` và `Last Result` (`0` nghĩa là lần chạy gần nhất thành công).",
+    "Nếu lệnh chạy có nhiều tham số phức tạp, hãy viết vào một file `.bat` rồi trỏ `/tr` tới file đó để tránh rắc rối với dấu nháy kép."
+   ],
+   "khacBiet": "Tương đương `crontab` và systemd timer (`systemctl list-timers`) trên Linux, hoặc `launchctl` trên macOS. PowerShell hiện đại có nhóm cmdlet `Register-ScheduledTask`, `Get-ScheduledTask` làm việc theo đối tượng linh hoạt hơn.",
+   "lienQuan": [
+    "crontab",
+    "at",
+    "systemctl-list-timers",
+    "launchctl",
+    "tasklist"
+   ],
+   "muonLam": [
+    "hẹn giờ chạy script trên windows",
+    "xem tác vụ chạy định kỳ windows",
+    "tạo task scheduler bằng cmd",
+    "xoá lịch chạy tự động windows"
+   ],
+   "tuKhoa": [
+    "schtasks",
+    "task scheduler",
+    "cron",
+    "schedule",
+    "automation",
+    "windows"
+   ]
+  },
+  {
+   "slug": "netsh",
+   "ten": "netsh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ dòng lệnh đa năng để xem và cấu hình mạng, Wi-Fi, tường lửa, portproxy và đặt lại mạng Windows.",
+   "moTa": "`netsh` (Network Shell) gom hầu hết thao tác cấu hình mạng của Windows vào một lệnh duy nhất, chia theo ngữ cảnh như `interface`, `wlan`, `advfirewall` và `winsock`. Kỹ sư thường dùng `netsh` để xem thông số Wi-Fi, kiểm tra tường lửa, cấu hình chuyển tiếp cổng (`portproxy` cho WSL/dịch vụ nội bộ) hoặc sửa lỗi mất mạng sau khi dùng VPN bằng `winsock reset`.",
+   "lienTuong": "Như tủ điều khiển tổng của phòng mạng: từ cùng một bảng công tắc bạn kiểm tra được cả dây mạng, sóng Wi-Fi lẫn cổng tường lửa.",
+   "cuPhap": [
+    "netsh <ngữ_cảnh> <lệnh_con> [tham_số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "interface ip show config",
+     "giai": "Hiển thị cấu hình địa chỉ IP, subnet prefix, default gateway và DNS của tất cả card mạng."
+    },
+    {
+     "co": "interface ip set address",
+     "giai": "Đặt địa chỉ IP tĩnh hoặc chuyển về cấp phát tự động (DHCP) cho một card mạng."
+    },
+    {
+     "co": "interface portproxy",
+     "giai": "Tạo, xem hoặc xoá quy tắc chuyển tiếp cổng TCP (thường dùng để mở cổng từ Windows vào WSL2 hoặc dịch vụ nội bộ)."
+    },
+    {
+     "co": "wlan show interfaces",
+     "giai": "Xem chi tiết kết nối Wi-Fi hiện tại: tên mạng (SSID), cường độ tín hiệu, chuẩn Wi-Fi và tốc độ."
+    },
+    {
+     "co": "wlan show profiles",
+     "giai": "Liệt kê tất cả các hồ sơ mạng Wi-Fi đã lưu trên máy."
+    },
+    {
+     "co": "advfirewall show allprofiles [state]",
+     "giai": "Kiểm tra cấu hình hoặc trạng thái bật/tắt (`state`) của Windows Defender Firewall trên ba hồ sơ Domain, Private và Public."
+    },
+    {
+     "co": "winsock reset",
+     "giai": "Đặt lại danh mục Winsock về mặc định khi gặp lỗi mạng bất thường sau khi cài hoặc gỡ phần mềm VPN/proxy (cần khởi động lại máy)."
+    },
+    {
+     "co": "interface ip reset",
+     "giai": "Đặt lại cấu hình ngăn xếp TCP/IP về mặc định để khắc phục lỗi không vào được mạng (có thể viết tắt `int ip reset`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem chi tiết kết nối Wi-Fi hiện tại",
+     "lenh": "netsh wlan show interfaces",
+     "giai": "Kiểm tra nhanh sóng Wi-Fi mạnh hay yếu, đang nối vào SSID nào và băng tần/chuẩn nào."
+    },
+    {
+     "tieuDe": "Liệt kê các mạng Wi-Fi đã lưu trên máy",
+     "lenh": "netsh wlan show profiles",
+     "giai": "Xem danh sách các mạng Wi-Fi mà Windows đang ghi nhớ cấu hình.",
+     "ketQua": "Profiles on interface Wi-Fi:\n\nGroup policy profiles (read only)\n---------------------------------\n    <None>\n\nUser profiles\n-------------\n    All User Profile     : Lab_5G\n    All User Profile     : Home_WiFi"
+    },
+    {
+     "tieuDe": "Kiểm tra trạng thái tường lửa Windows",
+     "lenh": "netsh advfirewall show allprofiles state",
+     "giai": "Xác nhận nhanh Windows Defender Firewall đang bật hay tắt ở từng loại mạng.",
+     "ketQua": "Domain Profile Settings:\n----------------------------------------------------------------------\nState                                 ON\n\nPrivate Profile Settings:\n----------------------------------------------------------------------\nState                                 ON\n\nPublic Profile Settings:\n----------------------------------------------------------------------\nState                                 ON\nOk."
+    },
+    {
+     "tieuDe": "Xem cấu hình IP và DNS của tất cả card mạng",
+     "lenh": "netsh interface ip show config",
+     "giai": "In địa chỉ IP, subnet prefix, default gateway và máy chủ DNS của từng card mạng trên máy."
+    },
+    {
+     "tieuDe": "Chuyển tiếp cổng 8080 sang máy nội bộ 192.168.1.50",
+     "lenh": "netsh interface portproxy add v4tov4 listenaddress=0.0.0.0 listenport=8080 connectaddress=192.168.1.50 connectport=8080",
+     "giai": "Chuyển toàn bộ kết nối TCP tới cổng 8080 trên máy Windows sang dịch vụ ở `192.168.1.50:8080` (cần quyền Administrator)."
+    },
+    {
+     "tieuDe": "Đặt lại ngăn xếp mạng Winsock khi mạng bị lỗi",
+     "lenh": "netsh winsock reset",
+     "giai": "Khôi phục cấu hình Winsock về mặc định; sau khi chạy cần khởi động lại máy để áp dụng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The requested operation requires elevation (Run as administrator).",
+     "nguyenNhan": "Mọi lệnh thay đổi cấu hình mạng (`set address`, `portproxy`, `advfirewall set`, `winsock reset`) đều đòi quyền quản trị.",
+     "sua": "Mở Command Prompt bằng `Run as administrator` rồi chạy lại."
+    },
+    {
+     "loi": "The Wireless AutoConfig Service (wlansvc) is not running.",
+     "nguyenNhan": "Máy bàn không có card Wi-Fi hoặc dịch vụ quản lý Wi-Fi đang bị dừng.",
+     "sua": "Kiểm tra card Wi-Fi trên máy hoặc mở `services.msc` để khởi động dịch vụ `WLAN AutoConfig`."
+    },
+    {
+     "loi": "Element not found.",
+     "nguyenNhan": "Tên card mạng (ví dụ `Ethernet` hay `Wi-Fi`) không khớp chính xác hoặc thiếu dấu nháy kép khi có khoảng trắng.",
+     "sua": "Chạy `netsh interface show interface` để xem đúng tên card mạng rồi bọc tên trong dấu nháy kép."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Đổi IP tĩnh sai, chạy `interface ip reset` trên máy chủ đang điều khiển từ xa (RDP) hoặc tắt tường lửa có thể làm mất kết nối ngay lập tức và gây rủi ro bảo mật nghiêm trọng. Chỉ cấu hình trên máy và mạng bạn sở hữu hoặc được phép quản trị."
+    }
+   ],
+   "meo": [
+    "Dùng `netsh interface portproxy show all` để xem các quy tắc chuyển tiếp cổng đang bật và xoá quy tắc cũ bằng `delete v4tov4` khi không dùng nữa.",
+    "Trên Windows hiện đại, PowerShell cung cấp các lệnh thay thế sạch hơn như `Get-NetIPAddress` và `New-NetFirewallRule`, nhưng `netsh` vẫn có sẵn và cực tiện trong file `.bat`."
+   ],
+   "khacBiet": "Chỉ có trên Windows. Trên Linux, các chức năng tương đương tách thành `ip addr`/`ip route`, `nmcli`, `iptables`/`nft`/`ufw`; trên macOS là `networksetup` và `ifconfig`.",
+   "lienQuan": [
+    "ipconfig",
+    "netstat",
+    "new-netfirewallrule",
+    "get-netipaddress",
+    "nmcli",
+    "networksetup"
+   ],
+   "muonLam": [
+    "xem thông tin wifi bằng cmd",
+    "kiểm tra tường lửa windows",
+    "reset mạng winsock windows",
+    "chuyển tiếp cổng portproxy windows"
+   ],
+   "tuKhoa": [
+    "netsh",
+    "network",
+    "wifi",
+    "wlan",
+    "firewall",
+    "winsock",
+    "portproxy"
+   ]
+  },
+  {
+   "slug": "cls",
+   "ten": "cls",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xoá sạch nội dung đang hiển thị trên cửa sổ Command Prompt để màn hình gọn gàng dễ nhìn.",
+   "moTa": "`cls` (Clear Screen) là lệnh nội bộ của `cmd.exe` dùng để làm trống toàn bộ khung hiển thị và đưa dấu nhắc lệnh về góc trên cùng bên trái. Lệnh này chỉ dọn dẹp phần chữ trên màn hình, hoàn toàn không xoá file, không dừng tiến trình hay làm mất biến môi trường bạn đã thiết lập.",
+   "lienTuong": "Như cầm giẻ lau sạch tấm bảng trắng đã viết kín chữ để bắt đầu viết bài mới cho thoáng mắt.",
+   "cuPhap": [
+    "cls"
+   ],
+   "tuyChon": [
+    {
+     "co": "/?",
+     "giai": "Hiển thị hướng dẫn ngắn gọn của lệnh. `cls` không có cờ cấu hình nào khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xoá sạch màn hình Command Prompt hiện tại",
+     "lenh": "cls",
+     "giai": "Làm trống toàn bộ màn hình và đặt con trỏ cùng dấu nhắc lệnh về dòng đầu tiên."
+    },
+    {
+     "tieuDe": "Dọn màn hình rồi liệt kê nhanh file trong thư mục",
+     "lenh": "cls && dir /b",
+     "giai": "Trong `cmd.exe`, kết hợp với `dir /b` để nhìn danh sách file mới trên nền màn hình trống.",
+     "ketQua": "app.js\npackage.json\nREADME.md"
+    },
+    {
+     "tieuDe": "Xoá màn hình rồi kiểm tra nhanh trạng thái Git",
+     "lenh": "cls && git status -s",
+     "giai": "Giúp đầu ra của `git status` không bị trộn lẫn với các dòng log dài ở phía trên."
+    },
+    {
+     "tieuDe": "Dọn màn hình trước khi in tiêu đề thông báo",
+     "lenh": "cls && echo === Cong cu sao luu ===",
+     "giai": "Xoá sạch màn hình rồi in dòng tiêu đề gọn gàng (trong file `.bat` thường đặt thêm `@echo off` ở dòng đầu file).",
+     "ketQua": "=== Cong cu sao luu ==="
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bash: cls: command not found",
+     "nguyenNhan": "Bạn đang mở Git Bash, WSL hoặc terminal Linux/macOS — những shell này dùng `clear` chứ không có `cls`.",
+     "sua": "Gõ `clear` hoặc nhấn phím tắt `Ctrl+L`."
+    },
+    {
+     "loi": "Cuộn chuột lên vẫn thấy một phần log cũ trong Windows Terminal",
+     "nguyenNhan": "Một số trình giả lập terminal đẩy nội dung cũ lên vùng cuộn (scrollback) thay vì xoá sạch hoàn toàn bộ đệm.",
+     "sua": "Dùng phím tắt xoá bộ đệm cuộn của Windows Terminal hoặc mở tab mới nếu cần màn hình trống tuyệt đối."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong PowerShell, cả `cls` lẫn `clear` đều là alias trỏ tới `Clear-Host` nên gõ lệnh nào cũng hoạt động.",
+    "Sau khi `cls`, lịch sử các câu lệnh đã gõ vẫn còn nguyên — nhấn mũi tên Lên (`↑`) hoặc `F7` trong cmd để gọi lại."
+   ],
+   "khacBiet": "Là lệnh nội bộ của Windows cmd (và alias trong PowerShell). Trên Linux và macOS dùng `clear` hoặc phím tắt `Ctrl+L`.",
+   "lienQuan": [
+    "clear",
+    "dir",
+    "exit",
+    "cmd-cd"
+   ],
+   "muonLam": [
+    "xoá màn hình cmd",
+    "làm sạch cửa sổ terminal windows",
+    "dọn log cũ trên command prompt"
+   ],
+   "tuKhoa": [
+    "cls",
+    "clear",
+    "screen",
+    "cmd",
+    "terminal"
+   ]
+  },
+  {
+   "slug": "gpupdate",
+   "ten": "gpupdate",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Cập nhật ngay các chính sách nhóm (Group Policy) của Windows mà không phải đợi chu kỳ tự làm mới.",
+   "moTa": "`gpupdate` buộc Windows tải và áp dụng lại Group Policy (chính sách máy tính và người dùng do Active Directory hoặc Local Group Policy quy định). Mặc định Windows tự làm mới chính sách khoảng 90 phút một lần, nên khi quản trị viên vừa đổi quy định bảo mật, ổ đĩa mạng hay cấu hình máy, bạn chạy `gpupdate /force` để chính sách có hiệu lực ngay.",
+   "lienTuong": "Như bấm nút 'Cập nhật nội quy mới' ngay lập tức thay vì chờ đến cuối buổi công ty mới phát thông báo xuống.",
+   "cuPhap": [
+    "gpupdate [/target:{computer | user}] [/force] [/wait:<giây>] [/logoff] [/boot] [/sync]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/force",
+     "giai": "Áp dụng lại toàn bộ mọi chính sách hiện hành, không bỏ qua các chính sách không đổi."
+    },
+    {
+     "co": "/target:computer",
+     "giai": "Chỉ cập nhật chính sách dành cho máy tính (Computer Configuration), bỏ qua phần người dùng."
+    },
+    {
+     "co": "/target:user",
+     "giai": "Chỉ cập nhật chính sách dành cho tài khoản đang đăng nhập (User Configuration)."
+    },
+    {
+     "co": "/wait:<giây>",
+     "giai": "Số giây tối đa chờ xử lý chính sách trước khi trả lại dấu nhắc lệnh (mặc định 600; `0` là không chờ; `-1` là chờ đến khi xong)."
+    },
+    {
+     "co": "/logoff",
+     "giai": "Tự động đăng xuất sau khi cập nhật xong nếu có chính sách yêu cầu đăng nhập lại mới áp dụng."
+    },
+    {
+     "co": "/boot",
+     "giai": "Tự động khởi động lại máy nếu có chính sách máy tính đòi hỏi reboot."
+    },
+    {
+     "co": "/sync",
+     "giai": "Yêu cầu lần áp dụng chính sách kế tiếp (khi khởi động hoặc đăng nhập lại) chạy đồng bộ thay vì chạy nền."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cập nhật các chính sách vừa thay đổi",
+     "lenh": "gpupdate",
+     "giai": "Làm mới cả chính sách máy tính lẫn chính sách người dùng cho các mục mới chỉnh sửa.",
+     "ketQua": "Updating policy...\n\nComputer Policy update has completed successfully.\nUser Policy update has completed successfully."
+    },
+    {
+     "tieuDe": "Ép áp dụng lại toàn bộ mọi chính sách ngay lập tức",
+     "lenh": "gpupdate /force",
+     "giai": "Cách dùng phổ biến nhất sau khi vừa chỉnh sửa chính sách trong `gpedit.msc` hoặc trên Domain Controller.",
+     "ketQua": "Updating policy...\n\nComputer Policy update has completed successfully.\nUser Policy update has completed successfully."
+    },
+    {
+     "tieuDe": "Chỉ làm mới chính sách người dùng đang đăng nhập",
+     "lenh": "gpupdate /target:user /force",
+     "giai": "Cập nhật nhanh phần User Policy mà không cần chạy lại phần Computer Policy."
+    },
+    {
+     "tieuDe": "Cập nhật chính sách máy tính với giới hạn chờ 60 giây",
+     "lenh": "gpupdate /target:computer /force /wait:60",
+     "giai": "Chỉ cập nhật chính sách máy và không để lệnh treo quá 1 phút nếu mạng chậm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Computer Policy could not be updated successfully. The following errors were encountered:",
+     "nguyenNhan": "Máy thuộc Active Directory Domain nhưng hiện không kết nối tới Domain Controller (mất mạng công ty hoặc chưa bật VPN).",
+     "sua": "Kết nối lại mạng nội bộ hoặc VPN, kiểm tra DNS tới Domain Controller rồi chạy lại `gpupdate /force`."
+    },
+    {
+     "loi": "Certain User policies are enabled that can only run during logon. OK to logoff? (Y/N)",
+     "nguyenNhan": "Một số chính sách như ánh xạ ổ mạng hoặc cài đặt phần mềm chỉ áp dụng được lúc đăng nhập.",
+     "sua": "Lưu toàn bộ tài liệu đang mở rồi bấm `Y` để đăng xuất và đăng nhập lại."
+    },
+    {
+     "loi": "Chỉnh chính sách nhưng không thấy công cụ gpedit.msc trên máy cá nhân",
+     "nguyenNhan": "Bản Windows Home vẫn có sẵn lệnh `gpupdate` nhưng không kèm trình soạn thảo `gpedit.msc` và không hỗ trợ gia nhập Domain.",
+     "sua": "Quản trị Group Policy đầy đủ yêu cầu các phiên bản Windows Pro, Enterprise, Education hoặc Windows Server."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Cẩn thận khi dùng kèm `/boot` hoặc `/logoff` trên máy có dữ liệu chưa lưu hoặc máy chủ đang chạy dịch vụ, vì hệ thống sẽ tự khởi động lại hoặc đăng xuất ngay nếu chính sách yêu cầu."
+    }
+   ],
+   "meo": [
+    "Chạy `gpresult /r` sau `gpupdate /force` để kiểm tra danh sách chính sách thực tế đã được áp dụng lên máy và tài khoản.",
+    "Trong doanh nghiệp có hàng nghìn máy, chỉ dùng `/force` khi thực sự cần vì nó khiến máy tải lại toàn bộ chính sách từ Domain Controller."
+   ],
+   "khacBiet": "Chỉ có trên Windows (đặc biệt bản Pro/Enterprise/Server dùng Active Directory hoặc Local Group Policy). Trên Linux và macOS không có Group Policy tích hợp sẵn; quản trị tập trung thường dùng Ansible hoặc MDM.",
+   "lienQuan": [
+    "systeminfo",
+    "cmd-whoami",
+    "netsh",
+    "cmd-shutdown"
+   ],
+   "muonLam": [
+    "cập nhật group policy ngay lập tức",
+    "làm mới chính sách máy tính windows",
+    "ép áp dụng gpo trên windows"
+   ],
+   "tuKhoa": [
+    "gpupdate",
+    "gpo",
+    "group policy",
+    "active directory",
+    "domain",
+    "windows"
+   ]
+  },
+  {
+   "slug": "cmd-whoami",
+   "ten": "whoami",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In tên tài khoản đang đăng nhập kèm tên máy/domain, mã SID, các nhóm tham gia và đặc quyền Windows.",
+   "moTa": "`whoami` trên Windows không chỉ in tên người dùng hiện tại mà còn cho biết tài khoản đó thuộc những nhóm nào (có quyền Administrators không), mã định danh bảo mật SID là gì và phiên terminal hiện tại đang được bật những đặc quyền (privileges) nào. Lệnh này rất hữu ích mỗi khi bạn gỡ lỗi `Access denied` hoặc làm việc trong môi trường Active Directory.",
+   "lienTuong": "Như nhìn vào thẻ nhân viên đeo trước ngực: ngoài họ tên còn có mã nhân viên, danh sách phòng ban và những cửa nào thẻ của bạn được phép mở.",
+   "cuPhap": [
+    "whoami [/upn | /fqdn | /logonid]",
+    "whoami [/user] [/groups] [/priv] [/fo {TABLE | LIST | CSV}] [/nh]",
+    "whoami /all [/fo {TABLE | LIST | CSV}] [/nh]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/user",
+     "giai": "Hiển thị tên tài khoản hiện tại cùng mã định danh bảo mật SID (Security Identifier)."
+    },
+    {
+     "co": "/groups",
+     "giai": "Liệt kê toàn bộ nhóm bảo mật mà tài khoản đang tham gia (như `BUILTIN\\Administrators`) và mức độ toàn vẹn (Integrity Level)."
+    },
+    {
+     "co": "/priv",
+     "giai": "Liệt kê các đặc quyền hệ thống (như `SeShutdownPrivilege`, `SeCreateSymbolicLinkPrivilege`) đang bật hay tắt trong phiên này."
+    },
+    {
+     "co": "/all",
+     "giai": "In gộp toàn bộ thông tin: user, SID, nhóm, claims và đặc quyền trong một lần chạy (không dùng kèm `/user`, `/groups`, `/priv`)."
+    },
+    {
+     "co": "/upn",
+     "giai": "In tên người dùng theo định dạng UPN (`user@domain.com`) trong môi trường Active Directory."
+    },
+    {
+     "co": "/fqdn",
+     "giai": "In tên phân biệt đầy đủ (FQDN dạng LDAP) của tài khoản trong Active Directory."
+    },
+    {
+     "co": "/logonid",
+     "giai": "In mã định danh phiên đăng nhập (Logon ID) của phiên hiện tại."
+    },
+    {
+     "co": "/fo <định_dạng>",
+     "giai": "Chọn định dạng xuất kết quả: `TABLE` (mặc định), `LIST` hoặc `CSV` (không dùng kèm `/upn`, `/fqdn`, `/logonid`)."
+    },
+    {
+     "co": "/nh",
+     "giai": "Ẩn dòng tiêu đề cột khi xuất theo định dạng `TABLE` hoặc `CSV`, tiện cho script phân tích dữ liệu."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh tên máy và tài khoản hiện tại",
+     "lenh": "whoami",
+     "giai": "In ra dạng `tên_máy\\tên_user` hoặc `tên_domain\\tên_user`.",
+     "ketQua": "desktop-dev\\minh"
+    },
+    {
+     "tieuDe": "Xem tên tài khoản kèm mã bảo mật SID",
+     "lenh": "whoami /user",
+     "giai": "Lấy mã SID duy nhất của tài khoản hiện tại để dùng khi tra cứu Registry hoặc cấu hình phân quyền.",
+     "ketQua": "USER INFORMATION\n----------------\n\nUser Name        SID\n================ ============================================\ndesktop-dev\\minh S-1-5-21-3623811015-3361044348-30300820-1001"
+    },
+    {
+     "tieuDe": "Xem các đặc quyền đang có trong cửa sổ cmd hiện tại",
+     "lenh": "whoami /priv",
+     "giai": "Cửa sổ mở bình thường chỉ có vài đặc quyền cơ bản; cửa sổ mở bằng quyền Administrator sẽ có danh sách dài hơn nhiều.",
+     "ketQua": "PRIVILEGES INFORMATION\n----------------------\n\nPrivilege Name                Description                          State\n============================= ==================================== ========\nSeShutdownPrivilege           Shut down the system                 Disabled\nSeChangeNotifyPrivilege       Bypass traverse checking             Enabled\nSeUndockPrivilege             Remove computer from docking station Disabled\nSeIncreaseWorkingSetPrivilege Increase a process working set       Disabled\nSeTimeZonePrivilege           Change the time zone                 Disabled"
+    },
+    {
+     "tieuDe": "Xem danh sách nhóm và kiểm tra mức độ quyền UAC",
+     "lenh": "whoami /groups /fo TABLE",
+     "giai": "Kiểm tra xem phiên làm việc đang chạy ở mức `Medium Mandatory Level` (thường) hay `High Mandatory Level` (Administrator)."
+    },
+    {
+     "tieuDe": "In toàn bộ thông tin danh tính và phân quyền",
+     "lenh": "whoami /all",
+     "giai": "Rất tiện khi cần chụp lại toàn bộ bối cảnh quyền hạn để gỡ lỗi trong môi trường doanh nghiệp."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: Unable to get User Principal Name (UPN) as the current logged-on user is not a domain user.",
+     "nguyenNhan": "Bạn chạy `whoami /upn` hoặc `whoami /fqdn` trên máy cá nhân dùng tài khoản cục bộ (không tham gia Active Directory Domain).",
+     "sua": "Dùng `whoami` hoặc `whoami /user` để xem thông tin tài khoản cục bộ."
+    },
+    {
+     "loi": "Tài khoản có trong BUILTIN\\Administrators nhưng lệnh quản trị vẫn bị Access denied",
+     "nguyenNhan": "Do cơ chế UAC của Windows, cửa sổ cmd mở bình thường chỉ chạy ở mức `Medium Mandatory Level` và tạm ẩn quyền quản trị.",
+     "sua": "Mở lại Command Prompt bằng `Run as administrator`; khi đó `whoami /groups` sẽ hiện `High Mandatory Level`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Kiểm tra nhanh cửa sổ cmd có đang chạy quyền Administrator hay không bằng `whoami /groups | findstr /i \"S-1-16-12288\"` (SID của High Mandatory Level).",
+    "Nếu cần lấy SID để truyền vào script, dùng `whoami /user /fo CSV /nh` để có chuỗi sạch không có dòng tiêu đề."
+   ],
+   "khacBiet": "Lệnh `whoami` trên Linux và macOS chỉ in duy nhất tên username (muốn xem UID và nhóm phải dùng thêm `id` hoặc `groups`). Bản `whoami` trên Windows tích hợp sẵn `/user`, `/groups`, `/priv`, `/all` nên đầy đủ thông tin hơn hẳn.",
+   "lienQuan": [
+    "whoami",
+    "id",
+    "groups",
+    "icacls",
+    "systeminfo",
+    "gpupdate"
+   ],
+   "muonLam": [
+    "xem tên tài khoản đang đăng nhập windows",
+    "kiểm tra quyền administrator bằng cmd",
+    "xem mã sid của user windows",
+    "xem user thuộc nhóm nào trên windows"
+   ],
+   "tuKhoa": [
+    "whoami",
+    "user",
+    "sid",
+    "groups",
+    "privileges",
+    "windows"
+   ]
+  },
+  {
+   "slug": "certutil",
+   "ten": "certutil",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quản lý chứng chỉ số trên Windows — và đặc biệt hay dùng để tính mã băm (SHA256/MD5) hay mã hoá Base64.",
+   "moTa": "`certutil` là tiện ích dòng lệnh có sẵn trên Windows để kiểm tra, cài đặt và quản lý chứng chỉ số (Certificate Services). Trong thực tế hằng ngày, lập trình viên còn cực kỳ hay dùng `certutil -hashfile` để kiểm tra mã băm SHA256 của file tải về, hoặc dùng `-encode`/`-decode` để chuyển đổi Base64 mà không cần cài thêm công cụ ngoài.",
+   "lienTuong": "Như con dao đa năng của nhân viên kiểm định: việc chính là kiểm tra giấy chứng nhận (certificate), nhưng ai cũng hay mượn để đối chiếu dấu vân tay file (hash) cho tiện.",
+   "cuPhap": [
+    "certutil -hashfile <file> [thuật_toán]",
+    "certutil [-f] -encode | -decode <file_vào> <file_ra>",
+    "certutil -dump <file_chứng_chỉ>",
+    "certutil [-user] -store <tên_kho>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-hashfile <file> [thuật_toán]",
+     "giai": "Tính mã băm của file. Hỗ trợ `MD5`, `SHA1`, `SHA256`, `SHA384`, `SHA512` (mặc định là `SHA1` nếu không chỉ định)."
+    },
+    {
+     "co": "-dump <file>",
+     "giai": "Đọc và in chi tiết nội dung file chứng chỉ (`.cer`, `.crt`, `.pfx`) hoặc yêu cầu ký chứng chỉ (`.csr`)."
+    },
+    {
+     "co": "[-user] -store <kho>",
+     "giai": "Liệt kê các chứng chỉ đang có trong kho Windows (ví dụ `My`, `Root`, `CA`). Mặc định xem kho máy tính; thêm `-user` để xem kho người dùng."
+    },
+    {
+     "co": "[-user] -addstore <kho> <file>",
+     "giai": "Cài thêm một file chứng chỉ vào kho chỉ định (thường dùng khi cài Root CA nội bộ cho môi trường dev)."
+    },
+    {
+     "co": "[-user] -delstore <kho> <id>",
+     "giai": "Xoá một chứng chỉ khỏi kho theo số serial, thumbprint hoặc tên chủ thể."
+    },
+    {
+     "co": "-encode <vào> <ra>",
+     "giai": "Mã hoá file nguồn sang định dạng Base64 (kèm dòng tiêu đề PEM)."
+    },
+    {
+     "co": "-decode <vào> <ra>",
+     "giai": "Giải mã file Base64 trở lại dữ liệu gốc."
+    },
+    {
+     "co": "-f",
+     "giai": "Cho phép ghi đè file đầu ra đã tồn tại sẵn khi dùng với `-encode`, `-decode` hoặc các thao tác xuất file."
+    },
+    {
+     "co": "-verify <file_cert>",
+     "giai": "Kiểm tra chuỗi tin cậy và trạng thái thu hồi của chứng chỉ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tính mã băm SHA256 để kiểm tra toàn vẹn file tải về",
+     "lenh": "certutil -hashfile installer.exe SHA256",
+     "giai": "So sánh chuỗi 64 ký tự hex in ra với mã SHA256 công bố trên trang chủ phần mềm.",
+     "ketQua": "SHA256 hash of installer.exe:\n9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\nCertUtil: -hashfile command completed successfully."
+    },
+    {
+     "tieuDe": "Xem chi tiết một file chứng chỉ TLS",
+     "lenh": "certutil -dump example.com.crt",
+     "giai": "Kiểm tra tên miền, đơn vị cấp phát (Issuer), thời hạn hiệu lực và mã vân tay của chứng chỉ."
+    },
+    {
+     "tieuDe": "Liệt kê chứng chỉ cá nhân của người dùng hiện tại",
+     "lenh": "certutil -user -store My",
+     "giai": "Xem tất cả chứng chỉ đang cài trong kho `My` (Personal) của tài khoản hiện tại."
+    },
+    {
+     "tieuDe": "Mã hoá một file văn bản sang Base64",
+     "lenh": "certutil -encode config.txt config.b64",
+     "giai": "Chuyển nội dung `config.txt` sang dạng chữ ASCII Base64 lưu vào `config.b64`.",
+     "ketQua": "Input Length = 18\nOutput Length = 82\nCertUtil: -encode command completed successfully."
+    },
+    {
+     "tieuDe": "Giải mã file Base64 về dữ liệu ban đầu",
+     "lenh": "certutil -decode config.b64 restored.txt",
+     "giai": "Khôi phục file gốc từ file Base64 đã mã hoá trước đó."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "CertUtil: -hashfile command FAILED: 0x80070002 (WIN32: 2 ERROR_FILE_NOT_FOUND)",
+     "nguyenNhan": "File không tồn tại ở đường dẫn hiện tại hoặc tên file chứa dấu cách mà không bọc nháy kép.",
+     "sua": "Kiểm tra lại tên file và bọc trong dấu nháy kép, ví dụ: `certutil -hashfile \"My App.exe\" SHA256`."
+    },
+    {
+     "loi": "CertUtil: -addstore command FAILED: 0x80070005 (WIN32: 5 ERROR_ACCESS_DENIED)",
+     "nguyenNhan": "Cài chứng chỉ vào kho cấp máy tính (`Machine`) cần quyền quản trị.",
+     "sua": "Mở cmd bằng `Run as administrator`, hoặc thêm `-user` (`certutil -user -addstore ...`) nếu chỉ cần cài cho tài khoản hiện tại."
+    },
+    {
+     "loi": "CertUtil: -encode command FAILED: 0x80070050 (WIN32: 80 ERROR_FILE_EXISTS)",
+     "nguyenNhan": "File đầu ra đã tồn tại sẵn và `certutil` mặc định không tự ghi đè.",
+     "sua": "Xoá file đích cũ hoặc thêm cờ `-f` để cho phép ghi đè: `certutil -f -encode config.txt config.b64`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Chỉ cài chứng chỉ vào kho tin cậy gốc (`-addstore Root`) khi bạn tin tưởng tuyệt đối nguồn cấp (như CA nội bộ của công ty hoặc môi trường dev của riêng bạn); cài nhầm Root CA lạ sẽ khiến máy tin tưởng trang HTTPS giả mạo."
+    }
+   ],
+   "meo": [
+    "Luôn ghi rõ `SHA256` khi dùng `-hashfile`, vì nếu bỏ trống thì `certutil` mặc định tính `SHA1` vốn đã lỗi thời.",
+    "Trong PowerShell, `Get-FileHash installer.exe -Algorithm SHA256` dễ đọc và tiện so sánh bằng script hơn."
+   ],
+   "khacBiet": "Tiện ích `certutil` này là của riêng Windows (không nhầm với công cụ `certutil` của bộ thư viện NSS trên Linux có cú pháp khác hẳn). Tính mã băm trên Linux dùng `sha256sum`/`md5sum`, macOS dùng `shasum -a 256`, PowerShell dùng `Get-FileHash`. Xem chứng chỉ trên Linux/macOS dùng `openssl x509` và mã hoá Base64 dùng `base64`.",
+   "lienQuan": [
+    "get-filehash",
+    "sha256sum",
+    "shasum",
+    "openssl-x509",
+    "base64",
+    "md5sum"
+   ],
+   "muonLam": [
+    "kiểm tra sha256 trên windows",
+    "tính mã băm file bằng cmd",
+    "xem thông tin chứng chỉ ssl windows",
+    "mã hoá giải mã base64 bằng cmd"
+   ],
+   "tuKhoa": [
+    "certutil",
+    "hashfile",
+    "sha256",
+    "checksum",
+    "certificate",
+    "base64",
+    "windows"
+   ]
+  },
+  {
+   "slug": "mklink",
+   "ten": "mklink",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tạo liên kết tượng trưng (symbolic link), liên kết cứng (hard link) hoặc junction cho file và thư mục.",
+   "moTa": "`mklink` là lệnh nội bộ của `cmd.exe` giúp tạo đường dẫn liên kết trỏ tới một file hoặc thư mục ở vị trí khác mà không cần nhân bản dữ liệu. Kỹ sư hay dùng `mklink` để chuyển các thư mục nặng sang ổ D nhưng vẫn để phần mềm truy cập ở đường dẫn cũ trên ổ C như bình thường, hoặc dùng chung một file cấu hình giữa nhiều dự án.",
+   "lienTuong": "Như mở một cánh cửa phụ ngay phòng khách dẫn thẳng sang nhà kho ở tầng dưới — đi qua cửa là lấy đồ thật mà không cần bê đồ đi đâu cả.",
+   "cuPhap": [
+    "mklink [[/D] | [/H] | [/J]] <đường_dẫn_link> <đích_thật>"
+   ],
+   "tuyChon": [
+    {
+     "co": "(mặc định, không cờ)",
+     "giai": "Tạo liên kết tượng trưng (file symbolic link) trỏ tới một file đơn lẻ."
+    },
+    {
+     "co": "/D",
+     "giai": "Tạo liên kết tượng trưng cho thư mục (directory symbolic link), có thể trỏ sang ổ đĩa khác hoặc đường dẫn mạng."
+    },
+    {
+     "co": "/H",
+     "giai": "Tạo liên kết cứng (hard link) cho file trong cùng phân vùng NTFS; dữ liệu thật chỉ biến mất khi mọi hard link đều bị xoá."
+    },
+    {
+     "co": "/J",
+     "giai": "Tạo điểm nối thư mục (directory junction) cho thư mục cục bộ — tương tự `/D` nhưng thường không cần quyền Administrator."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo symbolic link cho một file cấu hình",
+     "lenh": "mklink C:\\Projects\\app\\.env D:\\Configs\\app.env",
+     "giai": "Mọi thay đổi trên `C:\\Projects\\app\\.env` sẽ ghi thẳng vào file thật `D:\\Configs\\app.env`.",
+     "ketQua": "symbolic link created for C:\\Projects\\app\\.env <<===>> D:\\Configs\\app.env"
+    },
+    {
+     "tieuDe": "Chuyển thư mục dữ liệu nặng sang ổ D bằng symlink thư mục",
+     "lenh": "mklink /D C:\\Data\\Videos D:\\Media\\Videos",
+     "giai": "Ứng dụng vẫn mở `C:\\Data\\Videos` bình thường nhưng toàn bộ dữ liệu thực sự nằm trên ổ D.",
+     "ketQua": "symbolic link created for C:\\Data\\Videos <<===>> D:\\Media\\Videos"
+    },
+    {
+     "tieuDe": "Tạo Directory Junction mà không cần quyền Administrator",
+     "lenh": "mklink /J C:\\Users\\minh\\Cache D:\\TempCache",
+     "giai": "Dùng `/J` rất tiện khi tạo liên kết thư mục giữa các ổ đĩa cục bộ dưới quyền người dùng thường.",
+     "ketQua": "Junction created for C:\\Users\\minh\\Cache <<===>> D:\\TempCache"
+    },
+    {
+     "tieuDe": "Tạo hard link cho một file trong cùng phân vùng ổ C",
+     "lenh": "mklink /H C:\\Backup\\report.pdf C:\\Docs\\report.pdf",
+     "giai": "Hai đường dẫn cùng trỏ vào một bản dữ liệu duy nhất trên ổ C, không tốn thêm dung lượng đĩa."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "You do not have sufficient privilege to perform this operation.",
+     "nguyenNhan": "Tạo symbolic link (mặc định hoặc `/D`) trên Windows yêu cầu quyền Administrator hoặc phải bật chế độ Developer Mode.",
+     "sua": "Mở cmd bằng `Run as administrator`, bật Developer Mode trong Windows Settings, hoặc dùng `/J` nếu liên kết thư mục cục bộ."
+    },
+    {
+     "loi": "Cannot create a file when that file already exists.",
+     "nguyenNhan": "Tại vị trí `<đường_dẫn_link>` đã có sẵn một file hoặc thư mục trùng tên.",
+     "sua": "Di chuyển hoặc xoá file/thư mục cũ ở vị trí đặt link rồi chạy lại `mklink`."
+    },
+    {
+     "loi": "mklink : The term 'mklink' is not recognized as the name of a cmdlet, function, script file, or operable program.",
+     "nguyenNhan": "Bạn đang chạy lệnh trong PowerShell, trong khi `mklink` là lệnh nội bộ của riêng `cmd.exe`.",
+     "sua": "Gọi qua `cmd /c mklink ...` hoặc dùng lệnh PowerShell gốc: `New-Item -ItemType SymbolicLink -Path <link> -Target <đích>`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Chú ý thứ tự tham số: `mklink <link_mới> <đích_đã_có>` — NGƯỢC với `ln -s <đích_đã_có> <link_mới>` trên Linux/macOS. Khi muốn gỡ link thư mục (`/D`, `/J`), hãy dùng `rmdir <tên_link>` (chỉ xoá liên kết), KHÔNG chạy `del <tên_link>` vì `del` trên thư mục sẽ xoá sạch các file thật bên trong đích (còn link file đơn lẻ thì xoá bằng `del` bình thường)."
+    }
+   ],
+   "meo": [
+    "Chạy `dir` để phân biệt link với thư mục thường: Windows sẽ gắn nhãn `<SYMLINK>`, `<SYMLINKD>` hoặc `<JUNCTION>` kèm đường dẫn đích trong dấu `[...]`.",
+    "Bật Developer Mode trong Windows Settings để tạo symbolic link bằng tài khoản thường mà không cần chạy Administrator mỗi lần."
+   ],
+   "khacBiet": "Chỉ có trong Windows cmd (lệnh nội bộ). Linux và macOS dùng `ln -s <đích> <link>` (thứ tự tham số ngược lại). PowerShell dùng `New-Item -ItemType SymbolicLink` (hoặc `Junction`, `HardLink`).",
+   "lienQuan": [
+    "ln",
+    "new-item",
+    "cmd-rmdir",
+    "dir",
+    "attrib"
+   ],
+   "muonLam": [
+    "tạo symlink trên windows",
+    "chuyển thư mục sang ổ d không làm hỏng đường dẫn",
+    "tạo junction folder bằng cmd",
+    "tạo hard link windows"
+   ],
+   "tuKhoa": [
+    "mklink",
+    "symlink",
+    "junction",
+    "hardlink",
+    "link",
+    "windows"
+   ]
+  },
+  {
+   "slug": "choco",
+   "ten": "choco",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Trình quản lý gói Chocolatey giúp cài đặt, nâng cấp và gỡ phần mềm trên Windows chỉ bằng một dòng lệnh.",
+   "moTa": "`choco` là lệnh của Chocolatey — trình quản lý gói (package manager) bên thứ ba rất phổ biến trên Windows, tương tự `apt` trên Ubuntu hay `brew` trên macOS. Thay vì mở trình duyệt tìm bộ cài `.exe` rồi bấm Next nhiều lần, lập trình viên dùng `choco` để cài hàng loạt công cụ như Git, Node.js, 7-Zip nhanh gọn và dễ tự động hoá khi dựng máy mới.",
+   "lienTuong": "Như dịch vụ giao hàng kèm lắp đặt tận nhà: bạn chỉ cần đọc tên phần mềm muốn có, mọi khâu tải về và bấm Next đều được làm tự động.",
+   "cuPhap": [
+    "choco <lệnh_con> [tên_gói...] [tuỳ_chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "install <gói...>",
+     "giai": "Cài đặt một hoặc nhiều gói phần mềm từ kho Chocolatey (ví dụ `choco install git 7zip -y`)."
+    },
+    {
+     "co": "upgrade <gói | all>",
+     "giai": "Nâng cấp một gói cụ thể hoặc toàn bộ phần mềm đã cài qua Chocolatey (`choco upgrade all -y`)."
+    },
+    {
+     "co": "uninstall <gói>",
+     "giai": "Gỡ cài đặt phần mềm đã cài bằng Chocolatey."
+    },
+    {
+     "co": "search <từ_khoá>",
+     "giai": "Tìm kiếm tên gói trên kho cộng đồng Chocolatey."
+    },
+    {
+     "co": "list",
+     "giai": "Liệt kê các gói phần mềm hiện đang cài trên máy cục bộ (từ Chocolatey v2.0 trở đi chỉ liệt kê gói cục bộ)."
+    },
+    {
+     "co": "outdated",
+     "giai": "Kiểm tra những gói đã cài nào hiện có phiên bản mới hơn."
+    },
+    {
+     "co": "info <gói>",
+     "giai": "Xem mô tả chi tiết, phiên bản và nguồn của gói trước khi quyết định cài."
+    },
+    {
+     "co": "-y, --yes",
+     "giai": "Tự động đồng ý mọi lời nhắc xác nhận, rất cần khi chạy trong script tự động."
+    },
+    {
+     "co": "--version=<phiên_bản>",
+     "giai": "Cài đúng phiên bản chỉ định của gói thay vì lấy bản mới nhất."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm kiếm tên gói chính xác trước khi cài",
+     "lenh": "choco search 7zip",
+     "giai": "Tra cứu tên gói và trạng thái kiểm duyệt `[Approved]` trên kho cộng đồng Chocolatey."
+    },
+    {
+     "tieuDe": "Cài nhiều công cụ lập trình cùng lúc không cần bấm xác nhận",
+     "lenh": "choco install git nodejs-lts vscode -y",
+     "giai": "Tải và cài đặt liên tiếp Git, Node.js LTS và VS Code trong một dòng lệnh (cần quyền Administrator)."
+    },
+    {
+     "tieuDe": "Xem danh sách các gói đã cài trên máy",
+     "lenh": "choco list",
+     "giai": "Liệt kê tên gói và phiên bản hiện có do Chocolatey quản lý.",
+     "ketQua": "Chocolatey v2.4.3\n7zip 24.09\nchocolatey 2.4.3\ngit 2.47.1\nnodejs-lts 22.12.0\n4 packages installed."
+    },
+    {
+     "tieuDe": "Kiểm tra các phần mềm đã có bản cập nhật mới",
+     "lenh": "choco outdated",
+     "giai": "Xem trước gói nào cũ hơn bản mới nhất trước khi quyết định nâng cấp.",
+     "ketQua": "Chocolatey v2.4.3\nOutdated Packages\n Output is package name | current version | available version | pinned?\n\ngit|2.46.0|2.47.1|false\n\nChocolatey has determined 1 package(s) are outdated."
+    },
+    {
+     "tieuDe": "Nâng cấp toàn bộ phần mềm đã cài qua Chocolatey",
+     "lenh": "choco upgrade all -y",
+     "giai": "Cập nhật đồng loạt mọi gói có bản mới trong một lần chạy."
+    },
+    {
+     "tieuDe": "Gỡ bỏ một phần mềm không dùng nữa",
+     "lenh": "choco uninstall 7zip -y",
+     "giai": "Gỡ cài đặt gọn gàng gói `7zip` khỏi hệ thống."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "'choco' is not recognized as an internal or external command, operable program or batch file.",
+     "nguyenNhan": "Chocolatey không được cài sẵn theo Windows, hoặc bạn vừa cài xong nhưng chưa mở cửa sổ terminal mới.",
+     "sua": "Cài đặt Chocolatey theo hướng dẫn trên trang chủ chính thức bằng PowerShell (Admin), sau đó đóng và mở lại cửa sổ cmd."
+    },
+    {
+     "loi": "Chocolatey detected you are not running from an elevated command shell (cmd/powershell).",
+     "nguyenNhan": "Hầu hết phần mềm cần ghi vào `C:\\Program Files` và Registry hệ thống nên đòi quyền quản trị.",
+     "sua": "Mở lại Command Prompt bằng `Run as administrator` rồi chạy lại lệnh `choco`."
+    },
+    {
+     "loi": "Cài xong gói (vd git, node) nhưng gõ lệnh ngay trong cùng cửa sổ vẫn báo không tìm thấy",
+     "nguyenNhan": "Phiên cmd hiện tại vẫn đang giữ biến môi trường `PATH` cũ trước khi cài.",
+     "sua": "Chạy lệnh `refreshenv` (đi kèm theo Chocolatey) hoặc mở một cửa sổ cmd mới."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Các gói trên kho công cộng do cộng đồng đóng góp (có quy trình kiểm duyệt), nên hãy ưu tiên gói có nhãn `[Approved]` và xem trước bằng `choco info <gói>` trước khi cài trên máy làm việc."
+    }
+   ],
+   "meo": [
+    "Sau khi cài công cụ mới bằng `choco`, chạy `refreshenv` để nạp lại biến môi trường `PATH` ngay trong cửa sổ hiện tại.",
+    "Muốn giữ nguyên phiên bản một gói không cho `choco upgrade all` đụng tới, hãy khoá lại bằng `choco pin add -n=<tên_gói>`."
+   ],
+   "khacBiet": "Chỉ dành cho Windows và phải cài thêm (không có sẵn như `winget` trên Windows 11). Tương đương `winget` (của Microsoft), `apt`/`dnf` trên Linux và `brew` (Homebrew) trên macOS.",
+   "lienQuan": [
+    "winget",
+    "apt",
+    "brew-install",
+    "dnf",
+    "setx"
+   ],
+   "muonLam": [
+    "cài phần mềm bằng dòng lệnh windows",
+    "nâng cấp tất cả phần mềm trên windows",
+    "tìm và cài công cụ dev bằng chocolatey",
+    "gỡ phần mềm bằng choco"
+   ],
+   "tuKhoa": [
+    "choco",
+    "chocolatey",
+    "package manager",
+    "install",
+    "upgrade",
+    "windows"
+   ]
+  }
+ ]
+}

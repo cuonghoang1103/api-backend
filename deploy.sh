@@ -1054,6 +1054,8 @@ for route in \
     xuong-3d/bo-phan \
     gifs \
     toc-do-mang/ping \
+    tu-dien-lenh \
+    kham-pha \
     voice-mini/voices \
     messages/threads \
     messages/unread-count \

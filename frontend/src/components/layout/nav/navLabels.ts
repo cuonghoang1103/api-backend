@@ -132,7 +132,7 @@ export const OPEN_PALETTE_EVENT = 'ct:open-palette';
  * checks every tree href resolves to its own menu here).
  */
 export const MENU_PREFIXES: Record<MenuId, string[]> = {
-  learn: ['/academy', '/courses', '/roadmap', '/hoc-tap', '/exam', '/books', '/my-courses', '/certificates'],
+  learn: ['/academy', '/courses', '/roadmap', '/hoc-tap', '/exam', '/books', '/tu-dien-lenh', '/kham-pha', '/my-courses', '/certificates'],
   // `/exam/mo-phong` (Phòng thi mô phỏng) nằm ở menu Luyện tập dù là trang con của `/exam` (Học) —
   // menuForPath chọn tiền tố DÀI NHẤT nên nó thắng `/exam`.
   practice: ['/code-lab', '/exam/mo-phong', '/algorithms', '/simulation', '/maker-lab', '/interview', '/cv', '/language'],

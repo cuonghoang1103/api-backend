@@ -1,0 +1,3591 @@
+{
+ "nhom": "tien-trinh",
+ "lenh": [
+  {
+   "slug": "ps",
+   "ten": "ps",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chụp ảnh danh sách các tiến trình đang chạy tại thời điểm gõ lệnh — kèm PID, CPU, RAM và lệnh khởi chạy.",
+   "moTa": "`ps` (process status) in ra bảng thống kê các tiến trình (process) đang hoạt động trên máy. Khác với `top` tự làm mới liên tục, `ps` chỉ chụp một lần rồi thoát ngay, nên cực kỳ tiện để nối ống dẫn sang `grep`, `awk` hay `sort`. Mặc định gõ `ps` không tham số chỉ hiện tiến trình trong terminal hiện tại; kỹ sư thường dùng `ps aux` hoặc `ps -ef` để xem toàn bộ hệ thống.",
+   "lienTuong": "Như bấm máy ảnh chụp lại danh sách toàn bộ nhân viên đang làm việc trong công ty đúng vào giây phút đó.",
+   "cuPhap": [
+    "ps [tuỳ chọn]",
+    "ps aux",
+    "ps -ef"
+   ],
+   "tuyChon": [
+    {
+     "co": "aux",
+     "giai": "(Kiểu BSD, không có dấu `-`) Hiện mọi tiến trình của mọi user (`a` + `x`), kèm cột USER, %CPU, %MEM, RSS và lệnh (`u`). Chạy giống nhau trên cả Linux và macOS."
+    },
+    {
+     "co": "-e",
+     "giai": "(Kiểu UNIX) Hiện tất cả tiến trình trên hệ thống, tương đương `-A`."
+    },
+    {
+     "co": "-f",
+     "giai": "(Kiểu UNIX) Định dạng đầy đủ gồm UID, PID, PPID (tiến trình cha), thời điểm chạy và lệnh. Thường ghép thành `ps -ef`."
+    },
+    {
+     "co": "-p <PID,...>",
+     "giai": "Chỉ hiển thị các tiến trình có PID được chỉ định, nhiều PID cách nhau bằng dấu phẩy."
+    },
+    {
+     "co": "-u <user>",
+     "giai": "Chỉ liệt kê tiến trình thuộc người dùng `<user>` (vd `ps -u www-data`). Lưu ý: `u` KHÔNG có dấu `-` (như trong `ps aux`) là kiểu BSD, nghĩa là định dạng hướng người dùng, khác hẳn `-u <user>`."
+    },
+    {
+     "co": "-o <cột,...>",
+     "giai": "Tự chọn các cột cần in, ví dụ `-o pid,ppid,%cpu,%mem,comm` để bỏ bớt thông tin thừa."
+    },
+    {
+     "co": "--sort=<cột>",
+     "giai": "(Linux/procps) Sắp xếp kết quả theo cột, thêm dấu `-` để xếp giảm dần (vd `--sort=-%mem`). Không có trên macOS."
+    },
+    {
+     "co": "--forest",
+     "giai": "(Linux/procps) Vẽ sơ đồ cây cha-con để thấy tiến trình nào sinh ra tiến trình nào. Không có trên macOS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách tiến trình toàn hệ thống (dạng BSD)",
+     "lenh": "ps aux | head -n 5",
+     "giai": "Liệt kê mọi tiến trình kèm %CPU, %MEM và lệnh gốc; dùng `head -n 5` để xem thử 5 dòng đầu.",
+     "ketQua": "USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\nroot           1  0.0  0.1 169244 13208 ?        Ss   08:00   0:02 /sbin/init\nwww-data    1042  0.2  0.5  56280 21400 ?        S    08:01   0:14 nginx: worker process\nubuntu      2315  1.8  2.4 912340 98520 pts/0    Sl+  09:10   0:05 node server.js\npostgres    1180  0.1  0.8 214520 34100 ?        Ss   08:01   0:03 /usr/lib/postgresql/bin/postgres"
+    },
+    {
+     "tieuDe": "Tìm tiến trình Node.js đang chạy",
+     "lenh": "ps -ef | grep '[n]ode'",
+     "giai": "Mẹo bọc chữ đầu trong `[n]` giúp loại bỏ luôn chính dòng lệnh `grep` khỏi kết quả tìm kiếm."
+    },
+    {
+     "tieuDe": "Tìm top 5 tiến trình ngốn RAM nhất (Linux)",
+     "lenh": "ps aux --sort=-%mem | head -n 6",
+     "giai": "Xếp giảm dần theo phần trăm RAM (`-%mem`) rồi lấy dòng tiêu đề cộng 5 tiến trình đứng đầu."
+    },
+    {
+     "tieuDe": "Kiểm tra nhanh vài cột của một PID cụ thể",
+     "lenh": "ps -p 2315 -o pid,ppid,%cpu,%mem,etime,comm",
+     "giai": "Xem PID, tiến trình cha (PPID), %CPU, %RAM, thời gian đã chạy (`etime`) và tên lệnh của PID 2315. Trên macOS cột cuối có tiêu đề `COMM` và thường in cả đường dẫn chương trình.",
+     "ketQua": "    PID    PPID %CPU %MEM     ELAPSED COMMAND\n   2315    2104  1.8  2.4       15:42 node"
+    },
+    {
+     "tieuDe": "Xem cây quan hệ cha-con của nginx (Linux)",
+     "lenh": "ps -ef --forest | grep -E 'PID|nginx'",
+     "giai": "Thấy rõ tiến trình master của `nginx` đang quản lý các worker nào bên dưới."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ps: illegal option -- -",
+     "nguyenNhan": "Chạy cờ kiểu GNU dài như `--sort=-%mem` hoặc `--forest` trên macOS (dùng bản `ps` của BSD).",
+     "sua": "Trên macOS dùng `ps aux -m` để xếp theo RAM, `ps aux -r` để xếp theo CPU."
+    },
+    {
+     "loi": "Kết quả `ps aux | grep node` luôn hiện thêm một dòng `grep --color=auto node`",
+     "nguyenNhan": "Bản thân lệnh `grep node` cũng là một tiến trình có chứa chữ `node` nên tự khớp chính nó.",
+     "sua": "Dùng `ps aux | grep '[n]ode'` hoặc chuyển sang dùng `pgrep -a node` (Linux) / `pgrep -lf node` (macOS)."
+    },
+    {
+     "loi": "Cột COMMAND bị cắt ngắn không thấy hết tham số",
+     "nguyenNhan": "`ps` tự cắt bề rộng dòng theo kích thước cửa sổ terminal khi xuất ra màn hình.",
+     "sua": "Thêm `ww` (không giới hạn bề rộng), ví dụ `ps auxww`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Cột `STAT` có chữ `Z` là tiến trình zombie (đã chết nhưng cha chưa dọn); muốn dọn phải xử lý tiến trình cha (`PPID`), không thể `kill -9` chính zombie.",
+    "Muốn chỉ lấy PID để đưa vào script, hãy dùng `pgrep` thay vì cắt chuỗi bằng `ps | grep | awk`."
+   ],
+   "khacBiet": "Linux dùng `ps` của procps (hỗ trợ `--sort`, `--forest`, `-C <tên>`). macOS dùng `ps` bản BSD: không có `--sort` hay `--forest`, nhưng có `-m` (xếp theo RAM) và `-r` (xếp theo CPU). Windows tương đương: `Get-Process` (PowerShell) hoặc `tasklist` (CMD).",
+   "lienQuan": [
+    "top",
+    "htop",
+    "pgrep",
+    "kill",
+    "lsof",
+    "get-process"
+   ],
+   "muonLam": [
+    "xem tiến trình đang chạy",
+    "tìm PID của chương trình",
+    "xem ai đang ngốn RAM",
+    "kiểm tra tiến trình cha con"
+   ],
+   "tuKhoa": [
+    "ps",
+    "process",
+    "pid",
+    "ps aux",
+    "ps -ef"
+   ]
+  },
+  {
+   "slug": "top",
+   "ten": "top",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Theo dõi CPU, RAM, load average và danh sách tiến trình theo thời gian thực ngay trong terminal.",
+   "moTa": "`top` là bảng điều khiển hiệu năng có sẵn trên hầu hết mọi máy chủ Linux và macOS. Phần trên cùng hiển thị thời gian chạy máy (uptime), load average, tỷ lệ CPU đang bận/chờ ổ đĩa và lượng RAM còn trống; phần dưới liệt kê các tiến trình tự cập nhật sau mỗi vài giây. Khi mở lên, bạn có thể bấm phím tắt trực tiếp (như `q` để thoát) mà không cần tắt terminal.",
+   "lienTuong": "Như bảng điện tử trực tiếp ở phòng điều hành nhà máy, nhảy số liên tục để bạn biết ngay máy nào đang quá tải.",
+   "cuPhap": [
+    "top [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-d <giây>",
+     "giai": "(Linux) Đặt chu kỳ làm mới màn hình theo giây, ví dụ `-d 1` là 1 giây/lần. Trên macOS `-d` lại là chế độ delta, hãy dùng `-s <giây>`."
+    },
+    {
+     "co": "-b",
+     "giai": "(Linux) Chế độ batch (không tương tác), xuất văn bản thuần để ghi ra file hoặc nối pipe. macOS dùng `-l <N>`."
+    },
+    {
+     "co": "-n <N>",
+     "giai": "(Linux) Số lần cập nhật rồi tự thoát (hay ghép `top -b -n 1`). Chú ý: trên macOS `-n <N>` là số lượng tiến trình tối đa cần hiện."
+    },
+    {
+     "co": "-p <PID,...>",
+     "giai": "(Linux) Chỉ theo dõi các PID chỉ định. Trên macOS dùng `-pid <PID>`."
+    },
+    {
+     "co": "-u <user>",
+     "giai": "(Linux) Chỉ hiển thị tiến trình của người dùng `<user>`. Trên macOS dùng `-user <user>` hoặc `-U <user>`."
+    },
+    {
+     "co": "-o <cột>",
+     "giai": "Sắp xếp theo cột ngay khi mở: Linux dùng `-o %MEM` hoặc `-o %CPU`; macOS dùng `-o mem` hoặc `-o cpu`."
+    },
+    {
+     "co": "-H",
+     "giai": "(Linux) Hiện từng luồng (thread) thay vì gom theo tiến trình. Không có trên macOS."
+    },
+    {
+     "co": "-c",
+     "giai": "(Linux) Đảo trạng thái hiển thị cột COMMAND: giữa tên chương trình và đầy đủ đường dẫn + tham số (giống bấm phím `c` trong `top`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở bảng theo dõi hiệu năng tương tác",
+     "lenh": "top",
+     "giai": "Vào giao diện thời gian thực. Trong `top` trên Linux: bấm `P` xếp theo CPU, `M` xếp theo RAM, `1` hiện từng nhân CPU, `q` để thoát."
+    },
+    {
+     "tieuDe": "Chụp nhanh 1 nhịp thống kê ra terminal (Linux)",
+     "lenh": "top -b -n 1 | head -n 10",
+     "giai": "Lấy đúng 1 lần đo dạng văn bản thuần để kiểm tra nhanh hoặc lưu vào log sự cố.",
+     "ketQua": "top - 09:15:02 up 2 days,  4:12,  1 user,  load average: 0.42, 0.35, 0.28\nTasks: 142 total,   1 running, 141 sleeping,   0 stopped,   0 zombie\n%Cpu(s):  6.2 us,  1.5 sy,  0.0 ni, 92.0 id,  0.3 wa,  0.0 hi,  0.0 si,  0.0 st\nMiB Mem :   7942.4 total,   2810.6 free,   2950.2 used,   2181.6 buff/cache\nMiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   4680.1 avail Mem\n\n    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND\n   2315 ubuntu    20   0  912340  98520  41200 S  12.5   1.2   0:18.42 node\n   1042 www-data  20   0   56280  21400  12300 S   1.2   0.3   0:14.08 nginx"
+    },
+    {
+     "tieuDe": "Chỉ theo dõi một tiến trình cụ thể mỗi 1 giây (Linux)",
+     "lenh": "top -d 1 -p 2315",
+     "giai": "Tập trung quan sát mức ăn CPU/RAM của PID 2315 cập nhật mỗi giây, tránh bị nhiễu bởi hàng trăm tiến trình khác."
+    },
+    {
+     "tieuDe": "Xem tiến trình của user www-data xếp theo RAM (Linux)",
+     "lenh": "top -u www-data -o %MEM",
+     "giai": "Lọc riêng các tiến trình web của user `www-data` và đưa tiến trình ngốn RAM nhất lên đầu."
+    },
+    {
+     "tieuDe": "Chụp 5 tiến trình tốn CPU nhất trên macOS",
+     "lenh": "top -l 2 -n 5 -o cpu -stats pid,command,cpu,mem | tail -n 6",
+     "giai": "Trên macOS, `-l 2` lấy 2 mẫu không tương tác (mẫu đầu tiên luôn có %CPU = 0 vì chưa có gì để so, nên phải đọc mẫu thứ hai), `-n 5` chỉ in 5 tiến trình, `-o cpu` xếp theo CPU và `-stats` chỉ giữ 4 cột cần xem. `tail -n 6` lấy tiêu đề + 5 dòng của mẫu cuối.",
+     "ketQua": "PID    COMMAND          %CPU MEM  \n2315   node             14.2 96M  \n1042   nginx            1.1  21M  \n395    WindowServer     0.9  184M \n0      kernel_task      0.8  63M  \n501    zsh              0.0  4200K"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "invalid option or syntax: -b",
+     "nguyenNhan": "Chạy lệnh `top -b -n 1` của Linux trên macOS — `top` bản macOS không có `-b` và in thông báo này kèm bảng `top usage`.",
+     "sua": "Trên macOS dùng chế độ ghi log `-l`: `top -l 2 -n 10` (lấy mẫu thứ hai, vì mẫu đầu tiên có %CPU bằng 0)."
+    },
+    {
+     "loi": "Thấy cột `%CPU` vượt quá 100% (ví dụ 250%) tưởng công cụ bị lỗi",
+     "nguyenNhan": "Mặc định `top` tính 100% cho MỖI nhân CPU (Irix mode). Máy 4 nhân có thể lên tới 400%.",
+     "sua": "Trên Linux, bấm phím `I` (chữ i hoa) trong `top` để chuyển sang Solaris mode (chia đều theo tổng số nhân, tối đa 100%)."
+    },
+    {
+     "loi": "Thấy `free` RAM rất thấp nên tưởng sắp hết bộ nhớ",
+     "nguyenNhan": "Linux tận dụng RAM nhàn rỗi làm bộ nhớ đệm đĩa (`buff/cache`) và sẽ tự trả lại ngay khi ứng dụng cần.",
+     "sua": "Hãy nhìn cột `avail Mem` (RAM khả dụng thực tế) thay vì `free`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong `top` trên Linux: bấm `1` để xem từng lõi CPU, `c` để hiện đủ câu lệnh, `k` rồi nhập PID để gửi tín hiệu dừng ngay trong giao diện.",
+    "Chỉ số `%wa` (iowait) cao cho biết CPU đang phải đứng chờ ổ cứng đọc/ghi chậm, không hẳn do code nặng tính toán."
+   ],
+   "khacBiet": "Cờ dòng lệnh giữa `top` Linux (procps) và `top` macOS (BSD) KHÁC NHAU RẤT NHIỀU: `-n` trên Linux là số vòng lặp còn trên macOS là số tiến trình; `-d` trên Linux là chu kỳ làm mới còn trên macOS là `-s`. Windows dùng Task Manager hoặc Resource Monitor (không có lệnh CLI tương đương trực tiếp ngoài `Get-Process` kết hợp vòng lặp).",
+   "lienQuan": [
+    "htop",
+    "btop",
+    "ps",
+    "uptime",
+    "free",
+    "vmstat"
+   ],
+   "muonLam": [
+    "xem ai đang ngốn CPU",
+    "theo dõi RAM theo thời gian thực",
+    "kiểm tra tải hệ thống",
+    "xem tiến trình nặng nhất"
+   ],
+   "tuKhoa": [
+    "top",
+    "cpu",
+    "memory",
+    "monitor",
+    "load average"
+   ]
+  },
+  {
+   "slug": "htop",
+   "ten": "htop",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Phiên bản nâng cấp có màu sắc, thanh đo trực quan và bấm chuột được của `top`.",
+   "moTa": "`htop` là công cụ giám sát tiến trình tương tác thân thiện hơn nhiều so với `top` truyền thống. Nó vẽ thanh phần trăm riêng cho từng nhân CPU, RAM, Swap bằng màu sắc rõ ràng, cho phép cuộn danh sách lên xuống/trái phải, tìm kiếm, lọc tên tiến trình, xem dạng cây và gửi tín hiệu dừng chỉ bằng phím chức năng hoặc chuột. `htop` không cài sẵn trên mọi máy nên thường cần cài bằng `apt` hoặc `brew`.",
+   "lienTuong": "Nếu `top` là chiếc đồng hồ điện tử đen trắng thì `htop` là bảng táp-lô xe hơi hiện đại có màu sắc và nút bấm trực quan.",
+   "cuPhap": [
+    "htop [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-d, --delay=<1/10 giây>",
+     "giai": "Đặt chu kỳ cập nhật tính theo phần mười giây (vd `-d 10` là 1 giây, `-d 5` là 0.5 giây)."
+    },
+    {
+     "co": "-u, --user=<USER>",
+     "giai": "Chỉ hiển thị các tiến trình của người dùng `<USER>`; ghi `-u` không kèm tên thì lấy user hiện tại (`$USER`)."
+    },
+    {
+     "co": "-p, --pid=<PID,...>",
+     "giai": "Chỉ theo dõi danh sách các PID được chỉ định, cách nhau bởi dấu phẩy."
+    },
+    {
+     "co": "-s, --sort-key=<CỘT>",
+     "giai": "Sắp xếp theo cột ngay khi mở, ví dụ `PERCENT_CPU`, `PERCENT_MEM`, `PID`. Chạy `htop --sort-key=help` để xem đủ tên cột."
+    },
+    {
+     "co": "-t, --tree",
+     "giai": "Mở sẵn ở chế độ hiển thị cây quan hệ tiến trình cha-con (tương đương bấm `F5`)."
+    },
+    {
+     "co": "-F, --filter=<chuỗi>",
+     "giai": "Lọc trước danh sách chỉ giữ những tiến trình có tên/lệnh khớp `<chuỗi>`."
+    },
+    {
+     "co": "-C, --no-color",
+     "giai": "Tắt màu sắc (chế độ đơn sắc) khi terminal không hỗ trợ màu tốt."
+    },
+    {
+     "co": "--readonly",
+     "giai": "Tắt mọi thao tác thay đổi hệ thống (kill, đổi nice…) — an toàn khi chỉ muốn xem trên máy chủ thật."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở giao diện theo dõi toàn hệ thống",
+     "lenh": "htop",
+     "giai": "Hiển thị thanh đo từng lõi CPU, RAM, Swap và bảng tiến trình. Bấm `F3` tìm, `F4` lọc, `F5` xem cây, `F9` gửi tín hiệu kill, `q` thoát.",
+     "ketQua": "    0[|||||          18.2%]   Tasks: 94, 210 thr, 0 kthr; 2 running\n    1[|||            11.0%]   Load average: 0.48 0.39 0.31\n  Mem[|||||||||   2.91G/7.76G]   Uptime: 2 days, 04:20:11\n  Swp[               0K/2.00G]\n\n    PID USER       PRI  NI  VIRT   RES   SHR S  CPU%-MEM%   TIME+  Command\n   2315 ubuntu      20   0  912M 98.5M 41.2M S  14.1  1.2  0:24.15 node server.js\n   1042 www-data    20   0 56.2M 21.4M 12.3M S   1.0  0.3  0:14.22 nginx: worker process\nF1Help  F2Setup F3SearchF4FilterF5Tree  F6SortByF7Nice -F8Nice +F9Kill  F10Quit"
+    },
+    {
+     "tieuDe": "Mở htop ở chế độ cây và lọc riêng tiến trình node",
+     "lenh": "htop -t -F node",
+     "giai": "Xem ngay tiến trình `node` cùng các tiến trình con do nó tạo ra mà không bị rối mắt."
+    },
+    {
+     "tieuDe": "Xếp theo RAM và cập nhật nhanh mỗi 0.5 giây",
+     "lenh": "htop -s PERCENT_MEM -d 5",
+     "giai": "Dùng khi debug rò rỉ bộ nhớ (memory leak), nhìn rõ ứng dụng nào đang phình RAM từng nửa giây."
+    },
+    {
+     "tieuDe": "Xem danh sách các tên cột sắp xếp hợp lệ",
+     "lenh": "htop --sort-key=help | head -n 8",
+     "giai": "Tra nhanh chính xác tên cột để truyền vào `-s` mà không phải đoán.",
+     "ketQua": "                PID Process/thread ID\n            Command Command line\n              STATE Process state (S sleeping, R running, D disk, Z zombie, T traced, W paging, I idle)\n               PPID Parent process ID\n               PGRP Process group ID\n            SESSION Process's session ID\n                TTY Controlling terminal\n              TPGID Process ID of the fg process group of the controlling terminal"
+    },
+    {
+     "tieuDe": "Chỉ theo dõi tiến trình của một user",
+     "lenh": "htop -u postgres",
+     "giai": "Tập trung giám sát các tiến trình PostgreSQL đang chạy dưới tài khoản `postgres`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "htop: command not found",
+     "nguyenNhan": "`htop` là công cụ bên thứ ba, chưa được cài sẵn trên hệ thống.",
+     "sua": "Cài đặt trên Ubuntu/Debian bằng `sudo apt update && sudo apt install htop`; trên macOS bằng `brew install htop`."
+    },
+    {
+     "loi": "Trên macOS nhiều tiến trình hiện 0% CPU hoặc thiếu thông tin bộ nhớ",
+     "nguyenNhan": "Cơ chế bảo mật của macOS chặn user thường đọc số liệu chi tiết của tiến trình thuộc root hoặc user khác.",
+     "sua": "Chạy với quyền quản trị: `sudo htop`."
+    },
+    {
+     "loi": "Bấm phím F9 hoặc F10 trên laptop macOS bị trùng phím hệ thống",
+     "nguyenNhan": "Hàng phím F trên macOS mặc định gắn chức năng âm lượng/Mission Control.",
+     "sua": "Dùng phím chữ thay thế ngay trong `htop`: `k` thay `F9` (kill), `q` thay `F10` (thoát), `/` thay `F3` (tìm), `\\` thay `F4` (lọc), `t` thay `F5` (cây)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Màu trên thanh CPU có ý nghĩa rõ: xanh lá là tiến trình người dùng (user), đỏ là nhân hệ điều hành (kernel), xanh dương là tiến trình ưu tiên thấp (`nice`).",
+    "Trong `htop`, bấm `Space` để đánh dấu nhiều tiến trình rồi bấm `k` (`F9`) để gửi tín hiệu dừng cho tất cả cùng lúc.",
+    "Bấm `M` để xếp theo RAM, `P` để xếp theo CPU, `T` để xếp theo thời gian chạy."
+   ],
+   "khacBiet": "Cần cài thêm qua `apt`/`dnf` (Linux) hoặc `brew install htop` (macOS). Trên macOS thường cần `sudo htop` để thấy đầy đủ thông tin tiến trình hệ thống. Không có bản chính thức cho Windows native (Windows dùng Task Manager hoặc cài `btop4win`).",
+   "lienQuan": [
+    "top",
+    "btop",
+    "ps",
+    "kill",
+    "free",
+    "lsof"
+   ],
+   "muonLam": [
+    "xem hiệu năng máy trực quan",
+    "xem từng nhân CPU đang chạy gì",
+    "tìm và tắt tiến trình bằng giao diện terminal",
+    "xem cây tiến trình"
+   ],
+   "tuKhoa": [
+    "htop",
+    "process viewer",
+    "cpu",
+    "ram",
+    "monitor"
+   ]
+  },
+  {
+   "slug": "btop",
+   "ten": "btop",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Trình giám sát tài nguyên hiện đại hiển thị biểu đồ CPU, RAM, ổ đĩa, mạng và tiến trình trên cùng một màn hình.",
+   "moTa": "`btop` (còn gọi là `btop++`) là công cụ theo dõi hiệu năng thế hệ mới viết bằng C++, nhẹ nhưng giao diện cực đẹp với biểu đồ đường thời gian thực cho CPU, nhiệt độ, RAM, tốc độ đọc/ghi đĩa, lưu lượng mạng và bảng tiến trình. Toàn bộ giao diện hỗ trợ bấm chuột, cuộn trang, lọc tiến trình và gửi tín hiệu dừng mà không cần rời terminal. Rất hợp để mở sẵn trên một màn hình phụ khi kiểm thử tải hoặc theo dõi server.",
+   "lienTuong": "Như phòng giám sát trung tâm có đủ biểu đồ điện, nước, mạng và danh sách nhân sự đặt cạnh nhau trên một màn hình lớn.",
+   "cuPhap": [
+    "btop [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p, --preset <0..9>",
+     "giai": "Khởi chạy thẳng với bố cục (preset) số 0–9. Preset 0 luôn là bố cục mặc định hiện đủ mọi khung; các preset khác khai trong mục `presets` của `btop.conf`."
+    },
+    {
+     "co": "-lc, --low-color",
+     "giai": "Tắt màu 24-bit (truecolor), chuyển về 256 màu cho các terminal cũ hoặc kết nối SSH bị sai màu."
+    },
+    {
+     "co": "-t, --tty_on",
+     "giai": "Ép bật chế độ TTY: tối đa 16 màu và ký hiệu biểu đồ thân thiện với terminal đơn giản, tránh vỡ khung khi font thiếu ký tự Braille."
+    },
+    {
+     "co": "+t, --tty_off",
+     "giai": "Tắt chế độ TTY để dùng lại đồ họa độ phân giải cao."
+    },
+    {
+     "co": "-u, --update <ms>",
+     "giai": "Đặt chu kỳ cập nhật tính bằng mili-giây, vd `-u 1000` là 1 giây/lần."
+    },
+    {
+     "co": "--utf-force",
+     "giai": "Ép `btop` khởi chạy ngay cả khi biến môi trường locale không báo hỗ trợ UTF-8."
+    },
+    {
+     "co": "-v, --version",
+     "giai": "In thông tin phiên bản `btop` rồi thoát."
+    },
+    {
+     "co": "-h, --help",
+     "giai": "Hiển thị hướng dẫn ngắn các tuỳ chọn dòng lệnh."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở giao diện giám sát đầy đủ mặc định",
+     "lenh": "btop",
+     "giai": "Mở toàn bộ khung CPU, RAM, Disk, Network và Process. Bấm `p` để xoay qua các bố cục, `f` để lọc tiến trình, `Esc` mở menu cài đặt, `q` thoát."
+    },
+    {
+     "tieuDe": "Mở nhanh bố cục tối giản bằng preset",
+     "lenh": "btop -p 1",
+     "giai": "Vào thẳng bố cục số 1; với cấu hình mặc định, preset 1 chỉ gồm khung CPU và danh sách tiến trình (đổi được trong `btop.conf`)."
+    },
+    {
+     "tieuDe": "Chạy an toàn trên terminal cũ hoặc kết nối SSH bị lỗi font",
+     "lenh": "btop -t",
+     "giai": "Dùng chế độ TTY 16 màu và ký tự cơ bản để biểu đồ không biến thành ô vuông hoặc ký tự lạ."
+    },
+    {
+     "tieuDe": "Giảm xuống 256 màu khi terminal không hỗ trợ truecolor",
+     "lenh": "btop --low-color",
+     "giai": "Khắc phục hiện tượng nền đen chữ chìm hoặc màu loang lổ trên một số terminal mặc định."
+    },
+    {
+     "tieuDe": "Xem nhanh các tuỳ chọn dòng lệnh hỗ trợ",
+     "lenh": "btop -h",
+     "giai": "Kiểm tra các cờ dòng lệnh có sẵn trên bản `btop` đang cài trên máy.",
+     "ketQua": "usage: btop [-h] [-v] [-/+t] [-p <id>] [-u <ms>] [--utf-force] [--debug]\n\noptional arguments:\n  -h, --help            show this help message and exit\n  -v, --version         show version info and exit\n  -lc, --low-color      disable truecolor, converts 24-bit colors to 256-color\n  -t, --tty_on          force (ON) tty mode, max 16 colors and tty friendly graph symbols\n  +t, --tty_off         force (OFF) tty mode\n  -p, --preset <id>     start with preset, integer value between 0-9\n  -u, --update <ms>     set the program update rate in milliseconds\n  --utf-force           force start even if no UTF-8 locale was detected"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: No UTF-8 locale detected!\nUse --utf-force argument to force start if you're sure your terminal can handle it.",
+     "nguyenNhan": "Biến môi trường `LANG` hoặc `LC_ALL` trên server chưa đặt sang UTF-8 (hay gặp trong container hoặc SSH tối giản).",
+     "sua": "Chạy `LANG=C.UTF-8 btop` hoặc truyền cờ `btop --utf-force`."
+    },
+    {
+     "loi": "Khung viền và biểu đồ hiện toàn dấu hỏi hoặc ô vuông",
+     "nguyenNhan": "Font của terminal không có ký tự đồ họa Braille/Box Drawing.",
+     "sua": "Chạy `btop -t` để dùng chế độ TTY, hoặc đổi font terminal sang Nerd Font / JetBrains Mono / Cascadia Code."
+    },
+    {
+     "loi": "btop: command not found",
+     "nguyenNhan": "`btop` không cài sẵn theo hệ điều hành.",
+     "sua": "Cài bằng `sudo apt install btop` trên Ubuntu/Debian hoặc `brew install btop` trên macOS."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong `btop`, bấm `1`, `2`, `3`, `4` để bật/tắt nhanh từng khối CPU, Memory, Network, Processes theo đúng thứ bạn cần nhìn.",
+    "Bấm `Enter` vào một tiến trình đang chọn để mở bảng chi tiết riêng (biểu đồ CPU, RAM, luồng và đường dẫn đầy đủ) ngay phía trên danh sách.",
+    "File cấu hình được lưu tại `~/.config/btop/btop.conf`, có thể chỉnh trực tiếp hoặc đổi theme ngay trong menu `Esc` -> `Options`."
+   ],
+   "khacBiet": "Cài đặt qua `sudo apt install btop` (Ubuntu/Debian), `sudo dnf install btop` (Fedora) hoặc `brew install btop` (macOS). Trên macOS, một số cảm biến nhiệt độ có thể không hiện nếu không có quyền hoặc tuỳ chip Apple Silicon. Trên Windows có dự án nhánh riêng là `btop4win`, không phải cùng binary Linux/macOS.",
+   "lienQuan": [
+    "htop",
+    "top",
+    "ps",
+    "iostat",
+    "vmstat",
+    "free"
+   ],
+   "muonLam": [
+    "theo dõi CPU RAM đĩa mạng cùng lúc",
+    "xem biểu đồ hiệu năng trong terminal",
+    "giám sát server trực quan",
+    "kiểm tra lưu lượng mạng và tiến trình"
+   ],
+   "tuKhoa": [
+    "btop",
+    "btop++",
+    "resource monitor",
+    "dashboard",
+    "cpu",
+    "network"
+   ]
+  },
+  {
+   "slug": "kill",
+   "ten": "kill",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Gửi tín hiệu (signal) tới một hoặc nhiều tiến trình theo PID — thường dùng để dừng tiến trình đang chạy hoặc bị treo.",
+   "moTa": "Tuy tên là `kill`, bản chất lệnh này là gửi một tín hiệu (signal) tới tiến trình thông qua số PID (hoặc job ID như `%1`). Mặc định `kill <PID>` gửi `SIGTERM` (15) — yêu cầu chương trình tự lưu dữ liệu, đóng kết nối rồi thoát gọn gàng. Chỉ khi tiến trình treo cứng không phản hồi mới dùng `SIGKILL` (`-9`) để hệ điều hành ép dừng ngay lập tức.",
+   "lienTuong": "`kill -15` giống như vỗ vai nhắc đồng nghiệp lưu file rồi tắt máy ra về, còn `kill -9` là rút thẳng phích cắm điện.",
+   "cuPhap": [
+    "kill [-s <TÍN_HIỆU> | -<TÍN_HIỆU>] <PID>...",
+    "kill -l [số_tín_hiệu]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-15, -TERM",
+     "giai": "Gửi `SIGTERM` (mặc định nếu không ghi cờ): yêu cầu tiến trình tự dọn dẹp và thoát an toàn."
+    },
+    {
+     "co": "-9, -KILL",
+     "giai": "Gửi `SIGKILL`: kernel ép dừng ngay lập tức, tiến trình không thể chặn hay dọn dẹp tài nguyên. Chỉ dùng làm phương án cuối."
+    },
+    {
+     "co": "-1, -HUP",
+     "giai": "Gửi `SIGHUP` (hangup): nhiều dịch vụ như `nginx`, `sshd` hiểu tín hiệu này là tải lại file cấu hình mà không ngắt kết nối."
+    },
+    {
+     "co": "-2, -INT",
+     "giai": "Gửi `SIGINT` (interrupt): tương đương bấm `Ctrl+C` từ bàn phím."
+    },
+    {
+     "co": "-0",
+     "giai": "Không dừng tiến trình; chỉ kiểm tra xem PID đó có đang tồn tại và bạn có quyền gửi tín hiệu hay không (exit code 0 nếu có)."
+    },
+    {
+     "co": "-s <TÊN>",
+     "giai": "Chỉ định tín hiệu theo tên dạng POSIX chuẩn, ví dụ `kill -s HUP 1042`."
+    },
+    {
+     "co": "-l",
+     "giai": "Liệt kê tất cả tên và mã số tín hiệu mà hệ thống hỗ trợ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dừng tiến trình một cách an toàn (SIGTERM)",
+     "lenh": "kill 2315",
+     "giai": "Gửi tín hiệu mặc định `SIGTERM` (15) tới PID 2315 để ứng dụng tự đóng file và thoát êm."
+    },
+    {
+     "tieuDe": "Ép dừng tiến trình bị treo cứng (SIGKILL)",
+     "lenh": "kill -9 2315",
+     "giai": "Dùng khi đã thử `kill 2315` mà tiến trình vẫn không thoát. Có thể truyền nhiều PID cùng lúc: `kill -9 2315 2340`."
+    },
+    {
+     "tieuDe": "Xem danh sách các tín hiệu hệ thống hỗ trợ",
+     "lenh": "kill -l | head -n 3",
+     "giai": "Tra cứu mã số tương ứng với từng tên tín hiệu (như 1 = SIGHUP, 2 = SIGINT, 9 = SIGKILL, 15 = SIGTERM). Đây là định dạng của bash; zsh in tên tín hiệu trên một dòng, không kèm số.",
+     "ketQua": " 1) SIGHUP\t 2) SIGINT\t 3) SIGQUIT\t 4) SIGILL\t 5) SIGTRAP\n 6) SIGABRT\t 7) SIGBUS\t 8) SIGFPE\t 9) SIGKILL\t10) SIGUSR1\n11) SIGSEGV\t12) SIGUSR2\t13) SIGPIPE\t14) SIGALRM\t15) SIGTERM"
+    },
+    {
+     "tieuDe": "Kiểm tra nhanh một PID còn sống hay không",
+     "lenh": "kill -0 2315 2>/dev/null && echo \"Đang chạy\" || echo \"Đã dừng\"",
+     "giai": "Dùng trong script kiểm tra sức khỏe tiến trình mà không hề làm ảnh hưởng tới tiến trình đó.",
+     "ketQua": "Đang chạy"
+    },
+    {
+     "tieuDe": "Tải lại cấu hình nginx bằng SIGHUP",
+     "lenh": "sudo kill -HUP $(cat /run/nginx.pid)",
+     "giai": "Đọc PID tiến trình master của `nginx` và gửi `SIGHUP` để nạp lại cấu hình không gián đoạn."
+    },
+    {
+     "tieuDe": "Dừng một job đang chạy nền trong shell hiện tại",
+     "lenh": "kill %1",
+     "giai": "Dùng số hiệu job `%1` (xem từ lệnh `jobs`) thay vì phải nhớ PID."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bash: kill: (1042) - Operation not permitted",
+     "nguyenNhan": "Tiến trình PID 1042 thuộc quyền sở hữu của người dùng khác (thường là `root` hoặc `www-data`).",
+     "sua": "Kiểm tra lại chủ sở hữu bằng `ps -p 1042 -o user,comm`; nếu đúng là dịch vụ cần tắt thì dùng `sudo kill 1042` (hoặc `sudo systemctl stop ...` nếu do systemd quản lý)."
+    },
+    {
+     "loi": "bash: kill: (2315) - No such process",
+     "nguyenNhan": "Tiến trình PID 2315 đã kết thúc trước đó hoặc bạn gõ nhầm PID.",
+     "sua": "Kiểm tra lại danh sách tiến trình hiện có bằng `ps` hoặc `pgrep`. (Trên zsh — mặc định của macOS — thông báo có dạng `kill: kill 2315 failed: no such process`.)"
+    },
+    {
+     "loi": "Chạy `kill -9 <PID>` nhưng tiến trình vẫn còn trong `ps` với trạng thái `Z` hoặc `D`",
+     "nguyenNhan": "Trạng thái `Z` (zombie) là tiến trình đã chết sẵn rồi; trạng thái `D` (uninterruptible sleep) là đang kẹt trong lời gọi I/O của kernel (ổ đĩa/NFS lỗi).",
+     "sua": "Với `Z`, cần dọn tiến trình cha (`PPID`). Với `D`, chờ I/O hết timeout hoặc xử lý lỗi thiết bị/mount NFS."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Luôn thử `kill <PID>` (SIGTERM) trước khi dùng `kill -9`. `kill -9` có thể làm hỏng dữ liệu đang ghi dở, sót file lock hoặc làm bẩn database."
+    },
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Tránh gõ nhầm PID `-1` (vd `sudo kill -9 -1`): trên Linux/macOS, `-1` gửi tín hiệu tới TẤT CẢ tiến trình mà bạn có quyền, làm văng phiên đăng nhập hoặc sập hệ thống."
+    }
+   ],
+   "meo": [
+    "Nếu một dịch vụ được systemd quản lý (như `nginx`, `postgresql`), hãy dùng `sudo systemctl stop <dịch_vụ>` thay vì `kill`, vì systemd có thể tự khởi động lại ngay sau khi bạn kill.",
+    "Trong bash/zsh, `kill` mặc định là lệnh tích hợp sẵn (builtin) hỗ trợ `%1`; bản thực thi riêng nằm ở `/bin/kill`."
+   ],
+   "khacBiet": "Cú pháp chuẩn `kill -s TERM <PID>`, `kill -9 <PID>`, `kill -l` hoạt động giống nhau trên cả Linux và macOS (khác biệt nhỏ nằm ở định dạng bảng `kill -l` giữa bash và zsh). Windows tương đương: `Stop-Process -Id <PID>` (PowerShell) hoặc `taskkill /PID <PID> /F` (CMD).",
+   "lienQuan": [
+    "killall",
+    "pkill",
+    "pgrep",
+    "ps",
+    "jobs",
+    "stop-process"
+   ],
+   "muonLam": [
+    "tắt tiến trình bị treo",
+    "dừng chương trình theo PID",
+    "gửi tín hiệu kill -9",
+    "kiểm tra PID còn chạy không"
+   ],
+   "tuKhoa": [
+    "kill",
+    "signal",
+    "sigterm",
+    "sigkill",
+    "pid",
+    "terminate"
+   ]
+  },
+  {
+   "slug": "killall",
+   "ten": "killall",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Dừng tất cả tiến trình khớp CHÍNH XÁC tên chương trình mà không cần đi tra từng PID.",
+   "moTa": "`killall` gửi tín hiệu (mặc định là `SIGTERM`) tới mọi tiến trình có tên khớp với tên bạn truyền vào. Khác với `kill` cần biết từng số PID, `killall` giúp tắt nhanh cả chục tiến trình con của cùng một ứng dụng (như nhiều worker `node` hay `chrome`) chỉ trong một lệnh. Lưu ý rằng `killall` trên Linux (`psmisc`) và macOS (BSD) có vài cờ trùng chữ cái nhưng KHÁC hoàn toàn ý nghĩa, nên cần xem kỹ trước khi dùng cờ.",
+   "lienTuong": "Thay vì gọi từng số thẻ nhân viên ra về như `kill`, `killall` cầm loa gọi thẳng tên cả phòng ban nghỉ việc ngay.",
+   "cuPhap": [
+    "killall [tuỳ chọn] <tên_tiến_trình>..."
+   ],
+   "tuyChon": [
+    {
+     "co": "-9, -KILL",
+     "giai": "Gửi `SIGKILL` để ép dừng ngay lập tức thay vì `SIGTERM` mặc định (dùng được trên cả Linux và macOS)."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In thông báo cho mỗi tiến trình đã được gửi tín hiệu. Có trên cả Linux và macOS; dạng dài `--verbose` chỉ có trên Linux."
+    },
+    {
+     "co": "-u <user>",
+     "giai": "Chỉ tác động tới tiến trình thuộc người dùng `<user>` (cần `sudo` nếu không phải chính bạn)."
+    },
+    {
+     "co": "-i",
+     "giai": "(Linux) Hỏi xác nhận `y/N` trước khi dừng từng tiến trình. Trên macOS cờ hỏi xác nhận là `-I` (chữ i HOA)."
+    },
+    {
+     "co": "-I",
+     "giai": "Chú ý khác biệt lớn: trên Linux `-I` là bỏ qua hoa/thường (ignore case); trên macOS `-I` là hỏi xác nhận trước khi tắt."
+    },
+    {
+     "co": "-s <TÍN_HIỆU>",
+     "giai": "(Linux) Chọn tín hiệu gửi đi, vd `-s HUP`. CẢNH BÁO: trên macOS `-s` là chế độ chạy thử (simulate, không tắt thật) — trên macOS hãy ghi thẳng `-HUP` hoặc `-9`."
+    },
+    {
+     "co": "-w, --wait",
+     "giai": "(Linux) Chờ cho tới khi toàn bộ tiến trình bị gọi thực sự kết thúc rồi mới thoát lệnh. Không có trên macOS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tắt toàn bộ tiến trình node và in chi tiết",
+     "lenh": "killall -v node",
+     "giai": "Gửi `SIGTERM` tới mọi tiến trình mang tên `node` thuộc user hiện tại và báo rõ từng PID đã nhận tín hiệu.",
+     "ketQua": "Killed node(2315) with signal 15\nKilled node(2340) with signal 15"
+    },
+    {
+     "tieuDe": "Hỏi xác nhận trước khi tắt từng tiến trình python3 (Linux)",
+     "lenh": "killall -i python3",
+     "giai": "An toàn khi trên máy có nhiều script Python chạy song song và bạn chỉ muốn tắt một vài cái.",
+     "ketQua": "Kill python3(4120) ? (y/N) y\nKill python3(4188) ? (y/N) n"
+    },
+    {
+     "tieuDe": "Ép dừng tiến trình bị treo hoàn toàn",
+     "lenh": "killall -9 firefox",
+     "giai": "Dùng `SIGKILL` khi trình duyệt đứng hình và không phản hồi với `killall firefox`."
+    },
+    {
+     "tieuDe": "Chạy thử trên macOS xem những tiến trình nào sẽ bị tắt",
+     "lenh": "killall -s Finder",
+     "giai": "Trên macOS, `-s` chỉ in lệnh `kill` dự kiến mà KHÔNG thực sự gửi tín hiệu (khác với Linux)."
+    },
+    {
+     "tieuDe": "Chỉ tắt tiến trình của một user cụ thể",
+     "lenh": "sudo killall -u deploy node",
+     "giai": "Chỉ dừng các tiến trình `node` thuộc tài khoản `deploy`, không đụng tới `node` của user khác."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "node: no process found",
+     "nguyenNhan": "Linux: không có tiến trình nào tên đúng là `node` (tên thật có thể là `nodejs`, `python3` chứ không phải `python`…). macOS in thông báo khác: `No matching processes belonging to you were found` (mặc định chỉ xét tiến trình của chính bạn).",
+     "sua": "Kiểm tra tên tiến trình chính xác trong cột `COMM` bằng `ps -e -o pid,comm | grep -i py` hoặc chuyển sang `pkill -f`."
+    },
+    {
+     "loi": "killall: command not found",
+     "nguyenNhan": "Một số bản Linux tối giản hoặc container chưa cài gói `psmisc`.",
+     "sua": "Cài đặt bằng `sudo apt install psmisc` (Ubuntu/Debian), hoặc dùng lệnh có sẵn thay thế là `pkill`."
+    },
+    {
+     "loi": "Muốn tắt một script `node server.js` nhưng `killall node` tắt luôn cả các ứng dụng Node khác",
+     "nguyenNhan": "`killall` chỉ so khớp theo tên chương trình thực thi (`node`), không phân biệt tham số dòng lệnh phía sau.",
+     "sua": "Dùng `pkill -f \"node server.js\"` để khớp theo cả câu lệnh đầy đủ."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`killall -9 <tên>` với `sudo` ép dừng NGAY mọi tiến trình cùng tên của MỌI user, không cho dọn dẹp — có thể làm hỏng dữ liệu đang ghi. Luôn kiểm danh sách trước bằng `pgrep -l <tên>` và thử `killall <tên>` (SIGTERM) trước."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "`killall` tắt TẤT CẢ tiến trình cùng tên. Đừng chạy `sudo killall python3` hay `sudo killall node` trên máy chủ sản xuất khi chưa biết còn dịch vụ nào khác đang chạy bằng runtime đó."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Trên một số UNIX cũ (như Solaris), `killall` không nhận tên mà gửi tín hiệu tới TOÀN BỘ tiến trình (dùng khi tắt máy). Khi làm việc trên máy lạ ngoài Linux/macOS, ưu tiên `pkill`."
+    }
+   ],
+   "meo": [
+    "Để viết lệnh chạy đồng nhất cả Linux và macOS, hãy truyền tín hiệu dạng `-9` hoặc `-HUP` đứng trước tên tiến trình và tránh cờ `-s` hay `-I`.",
+    "Trên macOS, `killall Finder` hoặc `killall Dock` là mẹo quen thuộc để khởi động lại thanh Dock hoặc Finder khi bị đơ (hệ thống sẽ tự mở lại ngay)."
+   ],
+   "khacBiet": "Linux (`psmisc`) và macOS (BSD) khác nhau ở nhiều cờ: hỏi xác nhận là `-i` (Linux) vs `-I` (macOS); bỏ qua hoa/thường là `-I` (Linux) vs không có cờ tương ứng (macOS dùng `-m` với regex); `-s` là chọn tín hiệu (Linux) vs chạy thử simulate (macOS). Windows tương đương: `Stop-Process -Name node` (PowerShell) hoặc `taskkill /IM node.exe /F` (CMD).",
+   "lienQuan": [
+    "kill",
+    "pkill",
+    "pgrep",
+    "ps",
+    "stop-process",
+    "taskkill"
+   ],
+   "muonLam": [
+    "tắt tất cả tiến trình theo tên",
+    "dừng nhanh ứng dụng bị đơ",
+    "khởi động lại Finder hoặc Dock trên macOS",
+    "kill nhiều tiến trình cùng lúc"
+   ],
+   "tuKhoa": [
+    "killall",
+    "kill by name",
+    "terminate",
+    "psmisc",
+    "signal"
+   ]
+  },
+  {
+   "slug": "pkill",
+   "ten": "pkill",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tìm tiến trình theo mẫu tên hoặc toàn bộ dòng lệnh (regex) rồi gửi tín hiệu dừng ngay lập tức.",
+   "moTa": "`pkill` là anh em song sinh của `pgrep`: cùng dùng bộ lọc linh hoạt (khớp chuỗi con, biểu thức chính quy, user, tiến trình cha, hoặc cả dòng lệnh đầy đủ `-f`), nhưng thay vì in PID thì `pkill` gửi thẳng tín hiệu (mặc định `SIGTERM`) tới mọi tiến trình khớp. Nó mạnh hơn `killall` ở chỗ có thể diệt đúng `python3 worker.py` mà không làm chết `python3 api.py` đang chạy song song.",
+   "lienTuong": "Như `pgrep` là ống nhòm soi mục tiêu, còn `pkill` là bóp cò ngay trên đúng các mục tiêu mà ống nhòm vừa khóa.",
+   "cuPhap": [
+    "pkill [-<TÍN_HIỆU>] [tuỳ chọn] <mẫu>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f",
+     "giai": "So khớp mẫu với TOÀN BỘ dòng lệnh (cả đường dẫn và tham số), thay vì chỉ tên tiến trình ngắn."
+    },
+    {
+     "co": "-x",
+     "giai": "Bắt buộc khớp CHÍNH XÁC toàn bộ tên tiến trình (hoặc toàn bộ dòng lệnh nếu kèm `-f`), tránh tắt nhầm chuỗi con."
+    },
+    {
+     "co": "-i",
+     "giai": "So khớp không phân biệt chữ hoa chữ thường."
+    },
+    {
+     "co": "-u <user>",
+     "giai": "Chỉ gửi tín hiệu tới tiến trình có effective UID là `<user>` (nhiều user cách nhau bằng dấu phẩy)."
+    },
+    {
+     "co": "-n",
+     "giai": "Chỉ tác động tới tiến trình MỚI NHẤT trong các tiến trình khớp."
+    },
+    {
+     "co": "-o",
+     "giai": "Chỉ tác động tới tiến trình CŨ NHẤT trong các tiến trình khớp."
+    },
+    {
+     "co": "-e",
+     "giai": "(Linux/procps) In ra tên và PID của từng tiến trình vừa bị gửi tín hiệu. Trên macOS cờ tương đương là `-l`."
+    },
+    {
+     "co": "-I",
+     "giai": "(macOS/BSD) Hỏi xác nhận trước khi gửi tín hiệu cho từng tiến trình. Không có trên Linux."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dừng đúng một script Python cụ thể mà không ảnh hưởng script khác",
+     "lenh": "pkill -f \"python3 worker.py\"",
+     "giai": "Nhờ cờ `-f`, `pkill` khớp cả tham số `worker.py` nên các tiến trình `python3 api.py` khác vẫn chạy bình thường."
+    },
+    {
+     "tieuDe": "Dừng và in rõ PID nào vừa bị tắt (Linux)",
+     "lenh": "pkill -e -f \"python3 worker.py\"",
+     "giai": "Thêm `-e` trên Linux để thấy danh sách tiến trình đã nhận `SIGTERM`, tránh cảm giác lệnh im lặng không biết có trúng không.",
+     "ketQua": "python3 killed (pid 4120)\npython3 killed (pid 4188)"
+    },
+    {
+     "tieuDe": "Ép dừng chính xác tên tiến trình (tránh khớp nhầm chuỗi con)",
+     "lenh": "pkill -9 -x sleep",
+     "giai": "Cờ `-x` đảm bảo chỉ dừng đúng tiến trình tên `sleep`, không chạm vào tiến trình nào có chữ `sleep` ở giữa tên."
+    },
+    {
+     "tieuDe": "Gửi SIGHUP để tải lại cấu hình nginx",
+     "lenh": "sudo pkill -HUP -x nginx && echo \"Đã gửi SIGHUP tới nginx\"",
+     "giai": "Gửi tín hiệu `HUP` tới các tiến trình tên chính xác là `nginx`.",
+     "ketQua": "Đã gửi SIGHUP tới nginx"
+    },
+    {
+     "tieuDe": "Tắt mọi tiến trình của một user đang chạy trên phiên terminal cụ thể",
+     "lenh": "sudo pkill -u deploy -t pts/2",
+     "giai": "Chỉ dừng các tiến trình thuộc user `deploy` gắn với terminal `pts/2`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Lệnh `pkill -f` tự tắt luôn cả shell hoặc script đang gọi nó",
+     "nguyenNhan": "Nếu tên file script của bạn (vd `restart_worker.sh`) cũng chứa chuỗi `worker`, `pkill -f worker` sẽ khớp luôn chính script đó.",
+     "sua": "Ghi mẫu cụ thể hơn (như `pkill -f \"python3 /app/worker.py\"`) hoặc test trước bằng `pgrep -af` (Linux) / `pgrep -lf` (macOS)."
+    },
+    {
+     "loi": "pkill: illegal option -- e",
+     "nguyenNhan": "Chạy cờ `-e` (in tiến trình bị tắt của Linux) trên macOS.",
+     "sua": "Trên macOS thay `-e` bằng `-l`, ví dụ `pkill -l -f \"node server.js\"`."
+    },
+    {
+     "loi": "Gõ `pkill node` xong không thấy in gì, tưởng bị lỗi",
+     "nguyenNhan": "Mặc định `pkill` chạy im lặng; kiểm tra mã thoát `$?`: `0` là có tiến trình khớp, `1` là không tìm thấy tiến trình nào.",
+     "sua": "Dùng thêm `-e` (Linux) hoặc `-l` (macOS), hoặc kiểm tra lại bằng `pgrep`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`sudo pkill -9 -f <mẫu>` với mẫu ngắn (vd `-f python`, `-f java`) có thể ép chết dịch vụ của người khác hoặc cả tiến trình hệ thống. Không bao giờ chạy `pkill` với mẫu mơ hồ trên máy chủ thật."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Mặc định `pkill` khớp CHUỖI CON (substring) bằng regex! Ví dụ `pkill sh` có thể khớp luôn `sshd`, `bash`, `zsh`. Hãy luôn chạy thử bằng `pgrep` với ĐÚNG bộ cờ đó trước khi thay `pgrep` thành `pkill`."
+    }
+   ],
+   "meo": [
+    "Quy tắc vàng của SRE: luôn chạy `pgrep -af <mẫu>` (Linux) hoặc `pgrep -lf <mẫu>` (macOS) để nhìn tận mắt danh sách mục tiêu trước khi chạy `pkill -f <mẫu>`.",
+    "Tín hiệu như `-9` hay `-HUP` nên đặt ngay sau `pkill` (vị trí tham số đầu tiên) để tương thích cả Linux lẫn macOS."
+   ],
+   "khacBiet": "Cả Linux (procps) và macOS (BSD) đều có sẵn `pkill` với các cờ cốt lõi giống nhau (`-f`, `-x`, `-i`, `-u`, `-n`, `-o`, `-P`, `-t`). Khác biệt: in tiến trình đã tắt là `-e` trên Linux nhưng là `-l` trên macOS; Linux có `-c` (đếm số lượng) còn macOS có `-I` (hỏi xác nhận). Windows tương đương: `Get-Process | Where-Object ... | Stop-Process` (PowerShell).",
+   "lienQuan": [
+    "pgrep",
+    "kill",
+    "killall",
+    "ps",
+    "stop-process",
+    "taskkill"
+   ],
+   "muonLam": [
+    "tắt tiến trình theo mẫu tên",
+    "dừng đúng một script Python hoặc Node đang chạy",
+    "kill tiến trình theo user",
+    "gửi tín hiệu theo regex"
+   ],
+   "tuKhoa": [
+    "pkill",
+    "kill pattern",
+    "regex",
+    "signal",
+    "process"
+   ]
+  },
+  {
+   "slug": "pgrep",
+   "ten": "pgrep",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tìm nhanh PID của các tiến trình khớp tên hoặc dòng lệnh — sạch gọn hơn nhiều so với `ps | grep`.",
+   "moTa": "`pgrep` tra bảng tiến trình và chỉ in ra danh sách PID khớp với điều kiện tìm kiếm, đồng thời tự động loại trừ chính tiến trình `pgrep` khỏi kết quả. Bạn không còn phải ghép cồng kềnh `ps aux | grep ... | grep -v grep | awk '{print $2}'` nữa. `pgrep` vừa là công cụ kiểm tra an toàn trước khi dùng `pkill`, vừa cực kỳ tiện để dùng trong điều kiện `if` của bash script (trả về mã thoát 0 nếu tìm thấy, 1 nếu không).",
+   "lienTuong": "Như bấm Ctrl+F trên danh bạ tiến trình và chỉ lấy về đúng cột số báo danh (PID), không dính rác thừa.",
+   "cuPhap": [
+    "pgrep [tuỳ chọn] <mẫu>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l",
+     "giai": "In thêm tên tiến trình bên cạnh PID. Trên macOS ghép `-lf` sẽ in PID kèm đầy đủ dòng lệnh (trên Linux dùng `-a`)."
+    },
+    {
+     "co": "-a",
+     "giai": "(Linux/procps) In PID kèm TOÀN BỘ dòng lệnh đầy đủ. Chú ý: trên macOS `-a` lại có nghĩa là bao gồm cả tiến trình tổ tiên, hãy dùng `-lf` trên macOS."
+    },
+    {
+     "co": "-f",
+     "giai": "So khớp mẫu trên toàn bộ dòng lệnh (gồm cả tham số), thay vì chỉ tên tiến trình ngắn."
+    },
+    {
+     "co": "-x",
+     "giai": "Khớp chính xác hoàn toàn tên tiến trình (hoặc toàn bộ dòng lệnh nếu có `-f`)."
+    },
+    {
+     "co": "-u <user>",
+     "giai": "Chỉ tìm tiến trình thuộc người dùng `<user>`."
+    },
+    {
+     "co": "-d <ký_tự>",
+     "giai": "Đổi dấu phân cách giữa các PID (mặc định là xuống dòng), ví dụ `-d,` để truyền thẳng vào `ps -p`."
+    },
+    {
+     "co": "-c",
+     "giai": "(Linux/procps) Chỉ in tổng số tiến trình khớp thay vì danh sách PID. Không có trên macOS."
+    },
+    {
+     "co": "-P <PPID>",
+     "giai": "Chỉ tìm các tiến trình con trực tiếp của tiến trình cha `<PPID>`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm tất cả PID và tên của tiến trình nginx",
+     "lenh": "pgrep -l nginx",
+     "giai": "In PID kèm tên tiến trình khớp `nginx`, hoạt động giống nhau trên cả Linux và macOS.",
+     "ketQua": "1041 nginx\n1042 nginx\n1043 nginx"
+    },
+    {
+     "tieuDe": "Tìm theo toàn bộ câu lệnh để phân biệt các ứng dụng Node (Linux)",
+     "lenh": "pgrep -af \"node server.js\"",
+     "giai": "Cờ `-f` khớp cả tham số `server.js`, còn `-a` (Linux) hiển thị nguyên dòng lệnh để kiểm chứng.",
+     "ketQua": "2315 node server.js --port 3000"
+    },
+    {
+     "tieuDe": "Xuất PID cách nhau bằng dấu phẩy để đưa sang ps",
+     "lenh": "pgrep -d, nginx",
+     "giai": "Kết quả dạng `1041,1042,1043`, rất tiện để chạy tiếp `ps -fp $(pgrep -d, nginx)` hoặc `top -p $(pgrep -d, nginx)`.",
+     "ketQua": "1041,1042,1043"
+    },
+    {
+     "tieuDe": "Kiểm tra trong script xem dịch vụ có đang chạy không",
+     "lenh": "pgrep -x redis-server >/dev/null && echo \"Redis đang chạy\" || echo \"Redis đã tắt\"",
+     "giai": "Dựa vào exit code của `pgrep` (0 = có, 1 = không) để rẽ nhánh logic rất gọn.",
+     "ketQua": "Redis đang chạy"
+    },
+    {
+     "tieuDe": "Tìm tiến trình mới khởi chạy nhất của một ứng dụng",
+     "lenh": "pgrep -n -l python3",
+     "giai": "Cờ `-n` (newest) chỉ lấy đúng 1 tiến trình `python3` được mở gần đây nhất."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Không tìm thấy gì dù tiến trình rõ ràng đang chạy (exit code 1)",
+     "nguyenNhan": "Mặc định `pgrep` chỉ so khớp trên tên tiến trình ngắn (trên Linux bị giới hạn 15 ký tự đầu) chứ không tìm trong tên file script.",
+     "sua": "Thêm cờ `-f` để tìm trên toàn bộ dòng lệnh, ví dụ `pgrep -f worker.py`."
+    },
+    {
+     "loi": "Chạy `pgrep -a node` trên macOS nhưng không hiện dòng lệnh đầy đủ",
+     "nguyenNhan": "Trên macOS (BSD), `-a` KHÔNG phải in full command mà là hiện thêm tiến trình tổ tiên.",
+     "sua": "Trên macOS hãy dùng `pgrep -lf node` để in PID kèm toàn bộ câu lệnh."
+    },
+    {
+     "loi": "usage: pgrep [-Lfilnoqvx] [-d delim] [-F pidfile] [-G gid]",
+     "nguyenNhan": "Chạy `pgrep -c nginx` (đếm của Linux) trên macOS: bản BSD hiểu `-c` là cờ khác cần tham số nên nuốt mất `nginx`, thiếu mẫu tìm và in bảng hướng dẫn sử dụng.",
+     "sua": "Trên macOS đếm bằng `pgrep nginx | wc -l`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Kết hợp `ps -fp $(pgrep -d, python3)` để xem đầy đủ thông tin (user, PPID, thời gian, lệnh) của mọi tiến trình Python.",
+    "Vì `pgrep` và `pkill` dùng chung bộ cờ lọc, hãy luôn kiểm tra danh sách bằng `pgrep` trước khi chạy `pkill`."
+   ],
+   "khacBiet": "Linux dùng bản procps (`-a` in full command, có `-c` đếm số lượng); macOS dùng bản BSD (`-lf` in full command, `-a` có nghĩa khác là tính cả tiến trình tổ tiên, không có `-c` đếm, có `-q` im lặng). Windows tương đương: `(Get-Process nginx).Id` (PowerShell).",
+   "lienQuan": [
+    "pkill",
+    "ps",
+    "kill",
+    "killall",
+    "lsof",
+    "get-process"
+   ],
+   "muonLam": [
+    "tìm PID của tiến trình",
+    "kiểm tra ứng dụng có đang chạy không",
+    "lấy danh sách PID cho bash script",
+    "tìm tiến trình theo tham số dòng lệnh"
+   ],
+   "tuKhoa": [
+    "pgrep",
+    "pid",
+    "find process",
+    "grep process",
+    "ps"
+   ]
+  },
+  {
+   "slug": "nice",
+   "ten": "nice",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Khởi chạy một lệnh với độ ưu tiên CPU (niceness) thấp hơn hoặc cao hơn mặc định để tránh làm đơ máy.",
+   "moTa": "`nice` đặt giá trị độ \"nhường nhịn\" (niceness) cho một tiến trình ngay từ lúc khởi chạy. Giá trị `nice` càng LỚN (tối đa `19` trên Linux, `20` trên macOS) thì tiến trình càng nhường CPU cho việc khác; giá trị càng NHỎ (tối thiểu `-20`) thì độ ưu tiên càng cao. Mặc định tiến trình chạy ở mức `0`; người dùng thường chỉ được tăng số `nice` (nhường CPU), còn muốn giảm xuống số âm (ưu tiên cao hơn) phải dùng `sudo`.",
+   "lienTuong": "Càng \"nice\" (tốt bụng) tức số càng dương thì tiến trình càng chịu đứng cuối hàng chờ CPU, nhường người khác làm trước.",
+   "cuPhap": [
+    "nice [-n <số_tăng>] <lệnh> [tham_số...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n <N>",
+     "giai": "Cộng thêm `<N>` vào mức niceness hiện tại (mặc định nếu bỏ qua `-n` là `+10`). Số dương = ưu tiên thấp hơn; số âm = ưu tiên cao hơn (cần `sudo`)."
+    },
+    {
+     "co": "--adjustment=<N>",
+     "giai": "(GNU/Linux) Dạng viết dài của `-n <N>`. Không có trên macOS."
+    },
+    {
+     "co": "--help",
+     "giai": "(GNU/Linux) Hiện hướng dẫn sử dụng. Không có trên macOS."
+    },
+    {
+     "co": "--version",
+     "giai": "(GNU/Linux) Hiện phiên bản lệnh `nice`. Không có trên macOS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy nén backup ở mức ưu tiên thấp mặc định (+10)",
+     "lenh": "nice tar -czf backup.tar.gz /var/www/html",
+     "giai": "Không ghi `-n` thì `nice` tự đặt độ ưu tiên `+10`, giúp quá trình nén không làm chậm website đang phục vụ khách."
+    },
+    {
+     "tieuDe": "Chạy tác vụ nặng ở mức nhường CPU tối đa (+19)",
+     "lenh": "nice -n 19 ffmpeg -i video.mp4 -c:v libx264 out.mp4",
+     "giai": "Render video nền mà vẫn giữ máy mượt để lướt web hoặc chạy dịch vụ chính."
+    },
+    {
+     "tieuDe": "Kiểm chứng mức niceness thực tế của tiến trình vừa chạy",
+     "lenh": "nice -n 15 sh -c 'ps -o pid,ni,comm -p $$'",
+     "giai": "Chạy một shell con với `nice -n 15` rồi in ngay cột `NI` (niceness) của chính nó. Đây là output Linux; trên macOS cột cuối có tiêu đề `COMM`.",
+     "ketQua": "    PID  NI COMMAND\n   6124  15 sh"
+    },
+    {
+     "tieuDe": "Chạy lệnh ở mức ưu tiên cao hơn mặc định (cần root)",
+     "lenh": "sudo nice -n -5 ./sync-critical.sh",
+     "giai": "Giảm niceness xuống `-5` để bộ lập lịch (scheduler) ưu tiên cấp CPU cho script đồng bộ quan trọng."
+    },
+    {
+     "tieuDe": "Xem mức niceness mặc định hiện tại của shell (Linux)",
+     "lenh": "nice",
+     "giai": "Trên Linux (GNU), gõ `nice` không tham số sẽ in ra mức niceness hiện tại của shell (thường là `0`).",
+     "ketQua": "0"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "nice: cannot set niceness: Permission denied",
+     "nguyenNhan": "Bạn truyền số âm (ví dụ `nice -n -5 ...`) bằng tài khoản thường. Đây chỉ là CẢNH BÁO: GNU `nice` vẫn chạy lệnh, nhưng ở mức ưu tiên bình thường. (macOS in `nice: setpriority: Permission denied` và cũng vẫn chạy lệnh.)",
+     "sua": "Chạy kèm `sudo nice -n -5 ...`, hoặc chỉ dùng số dương (từ `1` đến `19`) nếu muốn hạ ưu tiên. Kiểm tra mức thật bằng `ps -o pid,ni,comm -p <PID>`."
+    },
+    {
+     "loi": "usage: nice [-n increment] utility [argument ...]",
+     "nguyenNhan": "Gõ `nice` không kèm lệnh nào trên macOS (hoặc dùng cú pháp `--adjustment` của GNU trên macOS).",
+     "sua": "Trên macOS luôn truyền tên lệnh cần chạy phía sau, và dùng `-n <số>` thay cho `--adjustment`."
+    },
+    {
+     "loi": "Đặt `nice -n 19` nhưng tác vụ vẫn làm chậm máy khi đọc/ghi ổ cứng nặng",
+     "nguyenNhan": "`nice` chỉ điều chỉnh ưu tiên CPU, không giới hạn tốc độ đọc/ghi ổ đĩa (I/O).",
+     "sua": "Trên Linux, kết hợp thêm `ionice -c 3 nice -n 19 <lệnh>` để hạ cả ưu tiên đọc/ghi đĩa xuống mức rảnh (idle)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Tránh đặt `-20` cho tiến trình nặng tính toán hoặc có thể lặp vô hạn: nó giành CPU trước mọi tiến trình khác, khiến SSH và thao tác trên máy phản hồi rất chậm.",
+    "`nice` chỉ có tác dụng khi máy đang cạnh tranh CPU; nếu máy đang rảnh, tiến trình `nice -n 19` vẫn được dùng tối đa 100% CPU."
+   ],
+   "khacBiet": "Linux (GNU coreutils) dùng dải niceness `-20` tới `19`, hỗ trợ `--adjustment=` và gõ `nice` không tham số sẽ in `0`. macOS (BSD) dùng dải `-20` tới `20`, chỉ nhận `-n` và bắt buộc phải có tên lệnh theo sau. Windows tương đương: `start /low <lệnh>` (CMD) hoặc chỉnh `PriorityClass` trong PowerShell.",
+   "lienQuan": [
+    "renice",
+    "top",
+    "htop",
+    "ps",
+    "nohup",
+    "time"
+   ],
+   "muonLam": [
+    "chạy lệnh nặng mà không làm đơ máy",
+    "hạ độ ưu tiên CPU khi nén hoặc backup",
+    "tăng ưu tiên cho tiến trình quan trọng",
+    "hiểu chỉ số NI trong top"
+   ],
+   "tuKhoa": [
+    "nice",
+    "niceness",
+    "priority",
+    "cpu scheduling",
+    "low priority"
+   ]
+  },
+  {
+   "slug": "renice",
+   "ten": "renice",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Thay đổi độ ưu tiên CPU (niceness) của một tiến trình ĐANG chạy mà không cần tắt đi mở lại.",
+   "moTa": "Nếu `nice` đặt độ ưu tiên ngay lúc khởi chạy thì `renice` dùng để chỉnh lại độ ưu tiên cho tiến trình đã chạy sẵn từ trước. Khi thấy một tiến trình backup hay biên dịch đang ăn sạch CPU làm server giật lag, bạn chỉ cần `renice` nâng số niceness của nó lên (ví dụ `15` hoặc `19`) để nó nhường CPU ngay lập tức. Người dùng thường chỉ được tăng niceness (hạ ưu tiên) cho tiến trình của chính mình; muốn giảm số (tăng ưu tiên) hoặc chỉnh tiến trình của user khác phải dùng `sudo`.",
+   "lienTuong": "Như đang đứng giữa hàng chờ, quản lý bước tới điều người đang chen ngang xuống cuối hàng mà không cần đuổi họ ra ngoài.",
+   "cuPhap": [
+    "renice <mức_ưu_tiên> [-p] <PID>...",
+    "renice <mức_ưu_tiên> -u <user>...",
+    "renice <mức_ưu_tiên> -g <PGID>..."
+   ],
+   "tuyChon": [
+    {
+     "co": "-p <PID>",
+     "giai": "Chỉ định đối tượng theo Process ID (mặc định nếu không ghi cờ `-p`, `-u` hay `-g`)."
+    },
+    {
+     "co": "-u <user>",
+     "giai": "Đổi độ ưu tiên cho TẤT CẢ tiến trình đang chạy của người dùng `<user>`."
+    },
+    {
+     "co": "-g <PGID>",
+     "giai": "Đổi độ ưu tiên cho toàn bộ nhóm tiến trình (process group ID)."
+    },
+    {
+     "co": "-n <số>",
+     "giai": "Cẩn thận khác biệt HĐH: trên Linux (`util-linux`) `-n 10` đặt mức TUYỆT ĐỐI là 10 (trừ khi đặt biến `POSIXLY_CORRECT`; muốn cộng dồn dùng `--relative 10`); trên macOS (BSD) `-n 10` CỘNG DỒN thêm +10 vào mức hiện tại. Muốn đặt mức tuyệt đối giống nhau ở cả hai máy, hãy bỏ `-n` và viết `renice 10 -p <PID>`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Hạ ưu tiên một tiến trình đang ngốn CPU xuống mức 15",
+     "lenh": "renice 15 -p 2315",
+     "giai": "Đặt trực tiếp niceness của PID 2315 thành `15`. Cú pháp chạy được trên cả Linux và macOS; dòng thông báo bên dưới là của Linux — macOS thành công thì im lặng.",
+     "ketQua": "2315 (process ID) old priority 0, new priority 15"
+    },
+    {
+     "tieuDe": "Hạ ưu tiên nhiều tiến trình cùng lúc",
+     "lenh": "renice 19 -p 2315 2340",
+     "giai": "Đưa cả hai PID 2315 và 2340 về mức nhường CPU tối đa (`19`). (Linux in thông báo; macOS im lặng.)",
+     "ketQua": "2315 (process ID) old priority 15, new priority 19\n2340 (process ID) old priority 0, new priority 19"
+    },
+    {
+     "tieuDe": "Tăng ưu tiên CPU cho một tiến trình quan trọng (cần root)",
+     "lenh": "sudo renice -5 -p 1180",
+     "giai": "Giảm niceness của PID 1180 xuống `-5` để nó được cấp CPU ưu tiên hơn các tiến trình mặc định (`0`)."
+    },
+    {
+     "tieuDe": "Hạ ưu tiên toàn bộ tiến trình của một tài khoản chạy batch",
+     "lenh": "sudo renice 10 -u backupuser",
+     "giai": "Tất cả tiến trình đang chạy dưới user `backupuser` đều được chỉnh sang mức niceness `10`."
+    },
+    {
+     "tieuDe": "Tìm PID bằng pgrep rồi hạ ưu tiên ngay",
+     "lenh": "renice 15 -p $(pgrep -x gzip)",
+     "giai": "Hạ ưu tiên cho mọi tiến trình `gzip` đang nén mà không cần tra PID thủ công."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "renice: failed to set priority for 2315 (process ID): Permission denied",
+     "nguyenNhan": "Bạn đang cố giảm số niceness (tăng ưu tiên) mà không có quyền root. Nếu chỉnh tiến trình của user khác, thông báo kết thúc bằng `Operation not permitted`. macOS in dạng `renice: 2315: setpriority: Permission denied`.",
+     "sua": "Thêm `sudo` phía trước: `sudo renice -5 -p 2315`. Lưu ý: user thường một khi đã tăng niceness lên 15 thì tự mình cũng không giảm lại về 0 được, phải dùng `sudo`."
+    },
+    {
+     "loi": "renice: failed to get priority for 2315 (process ID): No such process",
+     "nguyenNhan": "Tiến trình PID 2315 đã kết thúc trước khi bạn chạy lệnh.",
+     "sua": "Kiểm tra lại PID hiện tại bằng `ps` hoặc `pgrep`. (macOS in `renice: 2315: getpriority: No such process`.)"
+    },
+    {
+     "loi": "Chạy `renice -n 5 -p 2315` trên macOS thấy ưu tiên nhảy thành 15 thay vì 5",
+     "nguyenNhan": "Trên macOS (BSD), `-n` là cộng dồn (increment) vào mức cũ (vd cũ là 10 + 5 = 15), khác với Linux mặc định đặt tuyệt đối.",
+     "sua": "Bỏ cờ `-n`, viết `renice 5 -p 2315` để đặt mức tuyệt đối đồng nhất trên cả Linux và macOS."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong `htop`, bạn có thể chỉnh niceness trực quan ngay lập tức bằng phím `F7` (tăng ưu tiên, giảm số NI) và `F8` (giảm ưu tiên, tăng số NI).",
+    "Kiểm tra lại niceness sau khi đổi trên cả Linux và macOS bằng `ps -p <PID> -o pid,ni,comm`."
+   ],
+   "khacBiet": "Linux (`util-linux`) in ra dòng thông báo `old priority ..., new priority ...` và mặc định hiểu `-n` là mức tuyệt đối; macOS (BSD) chạy im lặng khi thành công và hiểu `-n` là giá trị cộng dồn (increment). Bỏ `-n` (`renice 10 -p <PID>`) thì đặt mức tuyệt đối trên cả hai hệ điều hành. Windows tương đương: `(Get-Process -Id <PID>).PriorityClass = 'BelowNormal'` (PowerShell).",
+   "lienQuan": [
+    "nice",
+    "top",
+    "htop",
+    "ps",
+    "pgrep"
+   ],
+   "muonLam": [
+    "giảm mức ăn CPU của tiến trình đang chạy",
+    "tăng ưu tiên tiến trình không cần tắt",
+    "chỉnh niceness của PID đang chạy",
+    "cứu server bị lag do tác vụ nặng"
+   ],
+   "tuKhoa": [
+    "renice",
+    "priority",
+    "niceness",
+    "cpu",
+    "pid"
+   ]
+  },
+  {
+   "slug": "nohup",
+   "ten": "nohup",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy lệnh miễn nhiễm với tín hiệu ngắt kết nối (SIGHUP) để tiến trình vẫn sống sau khi đóng terminal hoặc rớt SSH.",
+   "moTa": "Khi bạn đóng cửa sổ terminal hoặc phiên SSH bị rớt mạng, hệ điều hành gửi tín hiệu `SIGHUP` (hangup) khiến mọi lệnh đang chạy trong phiên đó bị dừng theo. `nohup` (no hangup) bọc quanh lệnh để bỏ qua `SIGHUP` và tự chuyển đầu ra chuẩn (stdout/stderr) vào file `nohup.out` nếu bạn chưa chỉ định file log riêng. Thường ghép kèm dấu `&` ở cuối để đẩy lệnh chạy nền và lấy lại dấu nhắc terminal ngay.",
+   "lienTuong": "Như bấm nút khởi động máy giặt rồi khoá cửa đi ra ngoài — bạn không cần đứng canh và cửa đóng cũng không làm máy tắt.",
+   "cuPhap": [
+    "nohup <lệnh> [tham_số...] &",
+    "nohup <lệnh> [tham_số...] > app.log 2>&1 < /dev/null &"
+   ],
+   "tuyChon": [
+    {
+     "co": "--",
+     "giai": "Đánh dấu kết thúc tuỳ chọn của `nohup`, tránh nhầm lẫn nếu tên lệnh hoặc tham số phía sau bắt đầu bằng dấu `-`."
+    },
+    {
+     "co": "> <file> 2>&1",
+     "giai": "(Chuyển hướng shell) Ghi cả stdout và stderr vào `<file>` thay vì để `nohup` tự tạo file `nohup.out`."
+    },
+    {
+     "co": "< /dev/null",
+     "giai": "(Chuyển hướng shell) Ngắt đầu vào chuẩn khỏi terminal, giúp phiên SSH thoát sạch ngay mà không bị treo chờ đóng kết nối."
+    },
+    {
+     "co": "&",
+     "giai": "(Toán tử shell) Đẩy lệnh chạy nền ngay lập tức để trả lại dấu nhắc lệnh; nếu quên `&`, terminal vẫn bị chiếm chỗ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy script huấn luyện AI bền bỉ qua SSH",
+     "lenh": "nohup python3 train.py &",
+     "giai": "Khởi chạy nền và bỏ qua `SIGHUP`; toàn bộ log tự động ghi nối tiếp vào file `nohup.out` trong thư mục hiện tại.",
+     "ketQua": "[1] 5421\nnohup: ignoring input and appending output to 'nohup.out'"
+    },
+    {
+     "tieuDe": "Chạy nền và ghi log vào file riêng, thoát SSH không bị treo",
+     "lenh": "nohup node server.js > app.log 2>&1 < /dev/null &",
+     "giai": "Gom cả log thường lẫn lỗi vào `app.log`, đóng stdin bằng `/dev/null` để gõ `exit` thoát SSH tức thì.",
+     "ketQua": "[1] 5489"
+    },
+    {
+     "tieuDe": "Chạy nền và bỏ toàn bộ output nếu không cần lưu log",
+     "lenh": "nohup ./sync-cache.sh > /dev/null 2>&1 &",
+     "giai": "Tránh sinh file `nohup.out` phình to đầy ổ cứng khi chạy các tác vụ in quá nhiều dòng không cần thiết."
+    },
+    {
+     "tieuDe": "Lưu lại PID của tiến trình vừa chạy để tiện tắt sau này",
+     "lenh": "nohup python3 worker.py > worker.log 2>&1 & echo $! > worker.pid",
+     "giai": "Biến `$!` chứa PID của lệnh chạy nền gần nhất; lưu ra `worker.pid` giúp sau này chỉ cần `kill $(cat worker.pid)`."
+    },
+    {
+     "tieuDe": "Theo dõi log của tiến trình đang chạy bằng nohup",
+     "lenh": "tail -f nohup.out",
+     "giai": "Dùng `tail -f` xem tiến độ trực tiếp; bấm `Ctrl+C` chỉ thoát `tail` chứ không làm dừng tiến trình `nohup`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Gõ `exit` để thoát SSH nhưng cửa sổ SSH bị treo đơ không đóng được",
+     "nguyenNhan": "Tiến trình chạy nền vẫn đang giữ mở stdin, stdout hoặc stderr gắn với phiên SSH.",
+     "sua": "Chuyển hướng đủ cả 3 luồng: `nohup <lệnh> > app.log 2>&1 < /dev/null &`."
+    },
+    {
+     "loi": "nohup: failed to run command 'my_alias': No such file or directory",
+     "nguyenNhan": "`nohup` là chương trình ngoài, chỉ chạy được file thực thi (binary/script), không nhận shell alias hay shell function.",
+     "sua": "Gọi trực tiếp lệnh thật hoặc bọc qua subshell: `nohup bash -c 'ten_ham' > out.log 2>&1 &`."
+    },
+    {
+     "loi": "File `nohup.out` phình tới hàng chục GB làm đầy ổ đĩa",
+     "nguyenNhan": "Ứng dụng in log liên tục nhưng `nohup` mặc định ghi nối tiếp mãi không xoay vòng log.",
+     "sua": "Chuyển hướng log có kiểm soát (hoặc `/dev/null` nếu không cần), và với dịch vụ chạy lâu dài hãy dùng `systemd` hoặc `pm2`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`nohup` hợp với tác vụ chạy một lần dài vài tiếng (train model, backup, tải dữ liệu). Nếu bạn muốn quay lại tương tác với màn hình lệnh đó sau khi SSH lại, hãy dùng `tmux` hoặc `screen`.",
+    "Với dịch vụ chạy 24/7 trên production (tự khởi động lại khi crash hoặc reboot), hãy dùng `systemd` thay vì `nohup`.",
+    "Nếu lỡ chạy một lệnh mà quên `nohup`: bấm `Ctrl+Z`, gõ `bg`, rồi `disown -h %1` (bash) hoặc `disown %1` (zsh). Output của lệnh vẫn trỏ về terminal cũ, nên lần sau hãy dùng `nohup … > file.log 2>&1 &` ngay từ đầu."
+   ],
+   "khacBiet": "Cả Linux (GNU coreutils) và macOS (BSD) đều có sẵn `nohup` hoạt động giống hệt nhau; chỉ khác câu thông báo in ra terminal (Linux in `nohup: ignoring input and appending output to 'nohup.out'`, macOS in `appending output to nohup.out`). Windows PowerShell tương đương: `Start-Process` hoặc `Start-Job`.",
+   "lienQuan": [
+    "chay-nen",
+    "disown",
+    "jobs",
+    "tmux",
+    "screen",
+    "tail"
+   ],
+   "muonLam": [
+    "chạy lệnh nền không tắt khi đóng SSH",
+    "chạy script lâu không sợ rớt mạng",
+    "giữ chương trình chạy sau khi tắt terminal",
+    "chạy nền có ghi log"
+   ],
+   "tuKhoa": [
+    "nohup",
+    "sighup",
+    "background",
+    "ssh",
+    "daemon",
+    "nohup.out"
+   ]
+  },
+  {
+   "slug": "jobs",
+   "ten": "jobs",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê các tác vụ (job) đang chạy nền hoặc tạm dừng (`Ctrl+Z`) bên trong phiên shell hiện tại.",
+   "moTa": "`jobs` là lệnh tích hợp sẵn của shell (bash, zsh) dùng để quản lý các công việc do CHÍNH cửa sổ terminal hiện tại sinh ra. Mỗi job có số hiệu trong ngoặc vuông như `[1]`, `[2]`, kèm trạng thái `Running` (đang chạy nền do thêm `&`) hoặc `Stopped` (đang tạm dừng do bấm `Ctrl+Z`). Từ danh sách `jobs`, bạn có thể kéo việc lên tiền cảnh bằng `fg %1`, cho chạy tiếp ở nền bằng `bg %1`, hoặc dừng bằng `kill %1`.",
+   "lienTuong": "Như danh sách các tab đang mở thu nhỏ trên thanh tác vụ của riêng cửa sổ terminal đó — đóng cửa sổ nào thì chỉ thấy việc của cửa sổ đó.",
+   "cuPhap": [
+    "jobs [tuỳ chọn] [số_job...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l",
+     "giai": "Hiển thị thêm số PID của tiến trình bên cạnh số hiệu job và trạng thái."
+    },
+    {
+     "co": "-p",
+     "giai": "(bash) Chỉ in PID của từng job (mỗi dòng một số), tiện truyền sang lệnh khác như `kill`. Trên zsh (mặc định của macOS) `-p` lại in cả dòng job kèm mã nhóm tiến trình, không phải PID trơn."
+    },
+    {
+     "co": "-r",
+     "giai": "Chỉ liệt kê các job đang ở trạng thái chạy (`Running`)."
+    },
+    {
+     "co": "-s",
+     "giai": "Chỉ liệt kê các job đang ở trạng thái tạm dừng (`Stopped`)."
+    },
+    {
+     "co": "-n",
+     "giai": "(Bash) Chỉ hiện các job vừa đổi trạng thái kể từ lần thông báo gần nhất. Không có trên zsh."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem danh sách job cùng PID trong terminal hiện tại",
+     "lenh": "jobs -l",
+     "giai": "Dấu `+` chỉ job mặc định (gần nhất — `fg`/`bg` không tham số sẽ tác động vào job này), dấu `-` là job ngay trước đó.",
+     "ketQua": "[1]-  5421 Running                 python3 worker.py &\n[2]+  5489 Stopped                 vim config.yaml"
+    },
+    {
+     "tieuDe": "Chỉ lọc các job đang bị tạm dừng bởi Ctrl+Z",
+     "lenh": "jobs -s",
+     "giai": "Hữu ích khi bạn bấm `Ctrl+Z` tạm ẩn `vim` hay `less` để chạy lệnh khác rồi quên mất mình đang dừng những gì.",
+     "ketQua": "[2]+  Stopped                 vim config.yaml"
+    },
+    {
+     "tieuDe": "Chỉ lấy danh sách PID của các job hiện tại (bash)",
+     "lenh": "jobs -p",
+     "giai": "Trong bash, in thuần các con số PID để đưa vào câu lệnh khác. Trên zsh lệnh này in cả dòng job như `jobs -l`.",
+     "ketQua": "5421\n5489"
+    },
+    {
+     "tieuDe": "Kiểm tra rồi đưa một job đang tạm dừng trở lại tiền cảnh",
+     "lenh": "jobs -l && fg %2",
+     "giai": "Xem lại danh sách job rồi kéo job số 2 (`vim config.yaml`) trở lại màn hình để tiếp tục sửa file."
+    },
+    {
+     "tieuDe": "Dừng tất cả các job nền trong phiên shell hiện tại (bash)",
+     "lenh": "kill $(jobs -p)",
+     "giai": "Trong bash, lấy toàn bộ PID từ `jobs -p` và gửi `SIGTERM` để dọn sạch trước khi thoát terminal. Trên zsh (macOS) hãy ghi số job: `kill %1 %2`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Gõ `jobs` không thấy gì dù biết chắc tiến trình nền vẫn đang chạy",
+     "nguyenNhan": "`jobs` CHỈ thấy tiến trình của đúng phiên shell/tab terminal hiện tại. Tiến trình chạy ở tab khác, phiên SSH cũ hoặc đã `disown` sẽ không hiện.",
+     "sua": "Dùng `ps aux` hoặc `pgrep -l <tên>` để tìm tiến trình trên toàn hệ thống."
+    },
+    {
+     "loi": "There are stopped jobs. (hoặc zsh: you have suspended jobs.)",
+     "nguyenNhan": "Bạn gõ `exit` nhưng vẫn còn chương trình (như `vim`) đang bị tạm dừng bởi `Ctrl+Z` chưa lưu hoặc chưa thoát.",
+     "sua": "Chạy `jobs` để xem đó là việc gì, kéo lên bằng `fg` để lưu và thoát hẳn (hoặc gõ `exit` lần hai nếu chắc chắn muốn huỷ)."
+    },
+    {
+     "loi": "bash: fg: %1: no such job",
+     "nguyenNhan": "Job số 1 đã chạy xong từ trước hoặc số hiệu job bị sai.",
+     "sua": "Chạy lại `jobs` để xem chính xác số hiệu trong ngoặc vuông `[N]` hiện còn."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Luồng thao tác hay dùng nhất: đang sửa file trong `vim` cần ra ngoài chạy test -> bấm `Ctrl+Z` -> chạy test -> gõ `jobs` kiểm tra -> gõ `fg` để quay lại đúng chỗ đang gõ trong `vim`.",
+    "Muốn job nền tiếp tục sống kể cả khi đóng terminal, hãy tách nó khỏi bảng `jobs` bằng lệnh `disown %1`."
+   ],
+   "khacBiet": "`jobs` là lệnh tích hợp sẵn của shell (bash trên Linux, zsh mặc định trên macOS). Cờ `-l`, `-r`, `-s` hoạt động giống nhau trên bash và zsh; `-p` thì khác: bash in PID trơn, zsh in cả dòng job. `-n` chỉ có ở bash, zsh có thêm `-d` (hiện thư mục làm việc của job). PowerShell trên Windows có lệnh tương đương cho tác vụ nền là `Get-Job` (chỉ quản lý các job tạo bởi `Start-Job`).",
+   "lienQuan": [
+    "fg",
+    "bg",
+    "disown",
+    "chay-nen",
+    "nohup",
+    "kill"
+   ],
+   "muonLam": [
+    "xem các lệnh đang chạy nền trong terminal",
+    "kiểm tra chương trình vừa bấm Ctrl+Z",
+    "lấy lại cửa sổ vim vừa ẩn",
+    "xem PID của lệnh chạy bằng dấu &"
+   ],
+   "tuKhoa": [
+    "jobs",
+    "background",
+    "stopped",
+    "job control",
+    "fg",
+    "bg"
+   ]
+  },
+  {
+   "slug": "bg",
+   "ten": "bg",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cho một tác vụ đang bị tạm dừng (bằng Ctrl+Z) tiếp tục chạy ở chế độ nền để bạn dùng lại terminal.",
+   "moTa": "Khi bạn lỡ chạy một lệnh tốn thời gian mà quên thêm dấu `&` ở cuối, bạn có thể nhấn `Ctrl+Z` để tạm dừng (suspend) nó rồi gõ `bg` để nó chạy tiếp dưới nền (background). Terminal sẽ được trả lại ngay để bạn gõ lệnh khác trong khi tác vụ kia vẫn tiếp tục xử lý. `bg` là lệnh tích hợp sẵn của shell (shell builtin) thuộc bộ quản lý tác vụ (job control) cùng với `jobs` và `fg`.",
+   "lienTuong": "Như đang đứng chờ nồi nước sôi thì bấm tạm dừng rồi chuyển nó sang bếp sau tự đun tiếp, còn mình rảnh tay quay lại chặt rau ở bếp trước.",
+   "cuPhap": [
+    "bg [job_spec...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "%N",
+     "giai": "Đưa tác vụ có số thứ tự N (xem bằng lệnh `jobs`, vd `%1`, `%2`) chạy tiếp ở nền."
+    },
+    {
+     "co": "%+ hoặc %%",
+     "giai": "Chỉ định tác vụ hiện tại — tác vụ mới nhất vừa bị dừng bằng `Ctrl+Z`. Đây là mặc định nếu chỉ gõ `bg`."
+    },
+    {
+     "co": "%-",
+     "giai": "Chỉ định tác vụ ngay trước tác vụ hiện tại (được đánh dấu `-` trong đầu ra của `jobs`)."
+    },
+    {
+     "co": "%chuỗi",
+     "giai": "Chọn tác vụ có tên lệnh bắt đầu bằng `chuỗi` (vd `bg %tar`, `bg %python`)."
+    },
+    {
+     "co": "%?chuỗi",
+     "giai": "Chọn tác vụ có dòng lệnh chứa `chuỗi` ở bất kỳ vị trí nào (vd `bg %?backup.sql`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cho tác vụ vừa nhấn Ctrl+Z chạy tiếp dưới nền",
+     "lenh": "bg",
+     "giai": "Sau khi nhấn `Ctrl+Z` để dừng tạm lệnh nén file `tar`, gõ `bg` để nó chạy tiếp ở nền.",
+     "ketQua": "[1]+ tar -czf backup.tar.gz /var/www/html &"
+    },
+    {
+     "tieuDe": "Đẩy đúng tác vụ số 2 xuống chạy nền",
+     "lenh": "bg %2",
+     "giai": "Khi có nhiều tác vụ đang tạm dừng, chỉ rõ số hiệu lấy từ lệnh `jobs` để kích hoạt đúng cái cần chạy.",
+     "ketQua": "[2]+ rsync -av /data/ backups@192.168.1.50:/srv/backups/ &"
+    },
+    {
+     "tieuDe": "Kích hoạt nhiều tác vụ cùng lúc",
+     "lenh": "bg %1 %2",
+     "giai": "Cho cả tác vụ số 1 và số 2 tiếp tục chạy nền đồng thời."
+    },
+    {
+     "tieuDe": "Đẩy tác vụ xuống nền theo tên lệnh",
+     "lenh": "bg %python3",
+     "giai": "Tiện khi nhớ tên chương trình đang tạm dừng mà không cần tra số hiệu bằng `jobs`."
+    },
+    {
+     "tieuDe": "Chuyển đổi nhanh tác vụ trước đó sang chạy nền",
+     "lenh": "bg %-",
+     "giai": "Đưa tác vụ đứng ngay trước tác vụ hiện tại trong danh sách `jobs` sang trạng thái chạy nền."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bash: bg: current: no such job",
+     "nguyenNhan": "Phiên terminal hiện tại không có tác vụ nào trong danh sách `jobs` để đưa xuống nền.",
+     "sua": "Chạy `jobs` để kiểm tra lại. Nếu tiến trình được mở ở cửa sổ terminal khác, `bg` không quản lý được nó."
+    },
+    {
+     "loi": "bash: bg: job 1 already in background",
+     "nguyenNhan": "Tác vụ số 1 vốn đã đang chạy dưới nền rồi, không ở trạng thái tạm dừng.",
+     "sua": "Không cần chạy `bg` nữa; dùng `jobs` để xem trạng thái hoặc `fg %1` nếu muốn kéo nó lên màn hình chính."
+    },
+    {
+     "loi": "[1]+  Stopped                 vim notes.txt",
+     "nguyenNhan": "Chương trình tương tác cần đọc bàn phím (như `vim`, `nano`, `sudo` hỏi mật khẩu) không chạy nền được: vừa đòi đọc terminal là bị kernel tạm dừng ngay (tín hiệu `SIGTTIN`), nên `bg` xong nó lại quay về trạng thái `Stopped`.",
+     "sua": "Dùng `fg %1` để đưa chương trình trở lại tiền cảnh rồi thao tác bình thường."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Tác vụ chạy bằng `bg` vẫn gắn với terminal hiện tại: nếu bạn đóng SSH hoặc cửa sổ terminal, nó vẫn có thể bị dừng trừ khi chạy thêm `disown`.",
+    "Nếu tác vụ nền liên tục in chữ làm rối màn hình đang gõ, hãy dùng `fg` để kéo lại hoặc lần sau chuyển hướng đầu ra bằng `> app.log 2>&1 &` ngay từ đầu."
+   ],
+   "khacBiet": "Có sẵn giống nhau trên cả Bash (Linux) và Zsh (macOS). Windows PowerShell không dùng `Ctrl+Z` + `bg`, mà tạo tác vụ nền bằng `Start-Job { ... }` hoặc thêm `&` cuối dòng (PowerShell 7).",
+   "lienQuan": [
+    "fg",
+    "jobs",
+    "chay-nen",
+    "disown",
+    "nohup",
+    "tmux"
+   ],
+   "muonLam": [
+    "chuyển lệnh đang chạy xuống nền",
+    "chạy tiếp lệnh sau khi bấm Ctrl+Z",
+    "đẩy tiến trình đang tạm dừng chạy ngầm",
+    "lấy lại dòng lệnh khi quên dấu &"
+   ],
+   "tuKhoa": [
+    "bg",
+    "background",
+    "job control",
+    "suspend",
+    "Ctrl+Z"
+   ]
+  },
+  {
+   "slug": "fg",
+   "ten": "fg",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đưa một tác vụ đang chạy nền hoặc đang tạm dừng quay lại tiền cảnh (foreground) để tương tác trực tiếp.",
+   "moTa": "`fg` (foreground) là lệnh đối ngược với `bg`: nó kéo một tác vụ đang nằm dưới nền hoặc đang tạm dừng bằng `Ctrl+Z` trở lại màn hình chính và trả lại quyền nhận bàn phím cho tác vụ đó. Bạn thường dùng `fg` để quay lại trình soạn thảo `vim` vừa tạm ẩn, nhập mật khẩu cho một tiến trình đang chờ, hoặc bấm `Ctrl+C` để dừng hẳn một tác vụ nền. Đây là lệnh tích hợp sẵn (builtin) của shell.",
+   "lienTuong": "Như gọi món đang để hầm ở bếp sau bưng lại ra bàn chính để nêm nếm trực tiếp hoặc tắt bếp.",
+   "cuPhap": [
+    "fg [job_spec]"
+   ],
+   "tuyChon": [
+    {
+     "co": "%N",
+     "giai": "Kéo tác vụ có số thứ tự N (tra bằng `jobs`, vd `%1`, `%3`) lên tiền cảnh."
+    },
+    {
+     "co": "%+ hoặc %%",
+     "giai": "Kéo tác vụ hiện tại (mới nhất vừa tạm dừng hoặc vừa đẩy xuống nền). Đây là mặc định nếu chỉ gõ `fg`."
+    },
+    {
+     "co": "%-",
+     "giai": "Kéo tác vụ trước tác vụ hiện tại — rất tiện khi muốn luân phiên qua lại giữa 2 tác vụ."
+    },
+    {
+     "co": "%chuỗi",
+     "giai": "Kéo tác vụ có tên lệnh bắt đầu bằng `chuỗi` (vd `fg %vim`, `fg %npm`)."
+    },
+    {
+     "co": "%?chuỗi",
+     "giai": "Kéo tác vụ có dòng lệnh chứa `chuỗi` bất kỳ đâu (vd `fg %?server.js`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Quay lại trình soạn thảo vừa tạm ẩn bằng Ctrl+Z",
+     "lenh": "fg",
+     "giai": "Khi đang sửa file bằng `vim` rồi bấm `Ctrl+Z` ra chạy test, gõ `fg` sẽ mở lại đúng màn hình `vim` lúc nãy.",
+     "ketQua": "vim /etc/nginx/sites-available/example.com"
+    },
+    {
+     "tieuDe": "Kéo đúng tác vụ số 2 lên để xem log hoặc dừng bằng Ctrl+C",
+     "lenh": "fg %2",
+     "giai": "Đưa tác vụ số 2 trong danh sách `jobs` lên tiền cảnh để nhận tín hiệu bàn phím.",
+     "ketQua": "npm run dev"
+    },
+    {
+     "tieuDe": "Đưa server Node.js lên tiền cảnh theo tên lệnh",
+     "lenh": "fg %node",
+     "giai": "Tìm tác vụ bắt đầu bằng `node` và kéo lên màn hình chính mà không cần gõ `jobs` xem số."
+    },
+    {
+     "tieuDe": "Đổi qua lại giữa hai tác vụ",
+     "lenh": "fg %-",
+     "giai": "Nếu bạn mở 2 tác vụ (ví dụ `vim` và `python3`), `fg %-` luôn kéo cái còn lại lên."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bash: fg: current: no such job",
+     "nguyenNhan": "Không có tác vụ nào còn trong danh sách `jobs` của shell hiện tại (có thể tác vụ đã chạy xong, bị tắt, hoặc đã chạy `disown`).",
+     "sua": "Chạy `jobs` để xem còn tác vụ nào không. Nếu tiến trình đã tách khỏi shell (như sau `disown` hoặc chạy trong `tmux`), không thể kéo bằng `fg`."
+    },
+    {
+     "loi": "bash: fg: %2: no such job",
+     "nguyenNhan": "Nhập sai số thứ tự tác vụ hoặc nhầm số thứ tự job với PID của tiến trình.",
+     "sua": "Dùng `jobs` để xem số trong ngoặc vuông `[1]`, `[2]` rồi truyền `%1`, `%2` (không truyền PID)."
+    },
+    {
+     "loi": "./script.sh: line 3: fg: no job control",
+     "nguyenNhan": "Gọi `fg` (hoặc `bg`) bên trong shell script không tương tác — ở đó tính năng job control mặc định bị tắt. Tiền tố của thông báo là tên script và số dòng.",
+     "sua": "Chỉ dùng `fg` trong terminal tương tác; trong script hãy dùng `wait` để chờ tiến trình nền hoàn tất."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Quy trình cực nhanh khi code trên terminal: mở `vim`, nhấn `Ctrl+Z` để ra chạy `pytest` hoặc `git status`, rồi gõ `fg` để nhảy ngay lại vào `vim`.",
+    "Trong Bash và Zsh, bạn thậm chí có thể gõ thẳng `%1` rồi nhấn Enter như cách viết tắt của `fg %1`."
+   ],
+   "khacBiet": "Hoạt động giống nhau trên Bash (Linux) và Zsh (macOS). Khi kéo tác vụ lên, Zsh in dạng `[1]  + continued  vim notes.txt`, còn Bash chỉ in lại dòng lệnh. Trên PowerShell, tác vụ nền (`Start-Job` hoặc `&` cuối dòng ở PowerShell 7) không kéo lên tiền cảnh được; xem kết quả bằng `Receive-Job -Wait`.",
+   "lienQuan": [
+    "bg",
+    "jobs",
+    "chay-nen",
+    "disown",
+    "kill",
+    "tmux"
+   ],
+   "muonLam": [
+    "đưa tiến trình chạy nền lên màn hình chính",
+    "quay lại vim sau khi bấm Ctrl+Z",
+    "kéo tác vụ đang tạm dừng lên tương tác",
+    "mở lại chương trình vừa ẩn xuống nền"
+   ],
+   "tuKhoa": [
+    "fg",
+    "foreground",
+    "job control",
+    "resume",
+    "Ctrl+Z"
+   ]
+  },
+  {
+   "slug": "disown",
+   "ten": "disown",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tách một tác vụ nền khỏi shell hiện tại để nó tiếp tục sống ngay cả khi bạn đóng terminal hoặc ngắt SSH.",
+   "moTa": "Thông thường khi bạn đóng cửa sổ terminal hoặc đăng xuất SSH, shell sẽ gửi tín hiệu `SIGHUP` (hangup) để tắt toàn bộ tác vụ con đang gắn với nó. `disown` gỡ tác vụ khỏi bảng quản lý `jobs` của shell (hoặc đánh dấu miễn nhận `SIGHUP`), giúp tiến trình chạy tiếp độc lập kể cả sau khi bạn thoát phiên làm việc. Đây là cách cứu cánh khi bạn đã lỡ chạy một tác vụ dài mà quên bọc bằng `nohup` hay `tmux` từ đầu.",
+   "lienTuong": "Như cho đứa con đã lớn dọn ra ở riêng: bố mẹ tắt đèn đi ngủ (đóng terminal) thì con vẫn sinh hoạt bình thường bên nhà riêng.",
+   "cuPhap": [
+    "disown [-h] [-ar] [job_spec ... | pid ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-h",
+     "giai": "(Bash) Không xóa tác vụ khỏi danh sách `jobs`, chỉ đánh dấu để shell không gửi `SIGHUP` khi thoát. Không có trong Zsh."
+    },
+    {
+     "co": "-a",
+     "giai": "(Bash) Áp dụng cho TẤT CẢ các tác vụ nếu không chỉ định cụ thể job nào. Không có trong Zsh."
+    },
+    {
+     "co": "-r",
+     "giai": "(Bash) Chỉ áp dụng cho các tác vụ đang chạy (`running`), bỏ qua tác vụ đang tạm dừng (`stopped`). Không có trong Zsh."
+    },
+    {
+     "co": "%N",
+     "giai": "Tách tác vụ số thứ tự N trong `jobs` (vd `disown %1`). Dùng được trên cả Bash và Zsh."
+    },
+    {
+     "co": "<PID>",
+     "giai": "(Bash) Tách tác vụ theo mã PID trực tiếp thay vì dùng ký hiệu `%N`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy script nền và tách ngay khỏi shell",
+     "lenh": "python3 sync_data.py > sync.log 2>&1 < /dev/null & disown",
+     "giai": "Đẩy script chạy nền, chuyển hướng đủ stdin/stdout/stderr rồi dùng `disown` tách luôn khỏi shell để yên tâm đóng SSH.",
+     "ketQua": "[1] 18422"
+    },
+    {
+     "tieuDe": "Cứu một tác vụ đã lỡ chạy mà quên nohup",
+     "lenh": "bg %1 && disown -h %1",
+     "giai": "Sau khi bấm `Ctrl+Z` tạm dừng lệnh, dùng `bg %1` cho chạy nền lại rồi `disown -h %1` (trên Bash) để nó không chết khi đóng terminal.",
+     "ketQua": "[1]+ ./build_release.sh &"
+    },
+    {
+     "tieuDe": "Tách toàn bộ tác vụ đang chạy nền trên Bash",
+     "lenh": "disown -ar",
+     "giai": "Gỡ mọi tác vụ đang ở trạng thái chạy khỏi bảng `jobs` mà không đụng tới tác vụ đang tạm dừng."
+    },
+    {
+     "tieuDe": "Tách tác vụ cụ thể số 2 khỏi shell",
+     "lenh": "disown %2",
+     "giai": "Chỉ tách tác vụ số 2; sau lệnh này gõ `jobs` sẽ không còn thấy `%2`, nhưng `ps` vẫn thấy nó chạy bình thường."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bash: warning: deleting stopped job 1 with process group 18422",
+     "nguyenNhan": "Bạn gọi `disown` trên một tác vụ vẫn đang ở trạng thái tạm dừng (`Stopped`) sau khi bấm `Ctrl+Z` mà chưa gọi `bg`.",
+     "sua": "Luôn chạy `bg %1` trước để tác vụ tiếp tục chạy, sau đó mới chạy `disown %1`. Nếu đã lỡ tách khi đang dừng, gửi `kill -CONT <PID>` để đánh thức nó."
+    },
+    {
+     "loi": "Tiến trình vẫn chết sau khi đóng SSH dù đã chạy disown",
+     "nguyenNhan": "Tiến trình vẫn ghi ra `stdout`/`stderr` hoặc đọc `stdin` gắn với terminal cũ; khi terminal đóng, các thao tác đó trả lỗi `EIO` và nhiều chương trình coi đây là lỗi nặng rồi tự thoát.",
+     "sua": "Chuyển hướng đầu ra vào file ngay từ lúc chạy (`> app.log 2>&1 < /dev/null & disown`), hoặc tốt hơn hết là chạy bên trong `tmux` / `screen`."
+    },
+    {
+     "loi": "disown: job not found: -h",
+     "nguyenNhan": "Đang dùng Zsh (shell mặc định trên macOS) — Zsh không có các cờ `-h`, `-a`, `-r` của Bash nên hiểu `-h` là tên một tác vụ và báo không tìm thấy.",
+     "sua": "Trên Zsh chỉ cần gõ `disown %1` hoặc dùng toán tử `&!` cuối lệnh (vd `python3 app.py > app.log 2>&1 &!`) để vừa chạy nền vừa tách luôn."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Sau khi `disown` (không có `-h`), bạn không thể kéo tác vụ lại bằng `fg` nữa — muốn kiểm tra hay dừng nó thì tìm bằng `ps` / `pgrep` rồi dùng `kill`.",
+    "Trong Zsh (macOS), viết `&!` hoặc `&|` cuối lệnh là cách viết tắt cực gọn của `& disown`.",
+    "Với công việc quan trọng chạy hàng giờ trên server (migrate DB, train model), hãy ưu tiên dùng `tmux` hoặc `screen` thay vì `disown` để có thể kết nối lại xem màn hình bất cứ lúc nào."
+   ],
+   "khacBiet": "`disown` là builtin của Bash và Zsh, KHÔNG tồn tại trong POSIX `sh` (`/bin/sh` / `dash` trên Ubuntu). Bash hỗ trợ cờ `-h`, `-a`, `-r` và nhận PID; Zsh (mặc định trên macOS) không có các cờ đó nhưng có cú pháp nhanh `&!`. Windows không có `disown`.",
+   "lienQuan": [
+    "nohup",
+    "bg",
+    "jobs",
+    "chay-nen",
+    "tmux",
+    "screen"
+   ],
+   "muonLam": [
+    "giữ tiến trình chạy khi đóng terminal",
+    "không bị tắt lệnh khi rớt mạng ssh",
+    "tách tiến trình nền khỏi shell",
+    "chạy ngầm sau khi quên nohup"
+   ],
+   "tuKhoa": [
+    "disown",
+    "SIGHUP",
+    "detach",
+    "background",
+    "ssh",
+    "job control"
+   ]
+  },
+  {
+   "slug": "chay-nen",
+   "ten": "&",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đặt ở cuối lệnh để khởi chạy ngay tác vụ đó ở chế độ nền (background), trả lại dấu nhắc terminal lập tức.",
+   "moTa": "Ký tự `&` đặt cuối dòng lệnh báo cho shell chạy tiến trình đó một cách bất đồng bộ dưới nền thay vì đứng chờ nó kết thúc. Shell in ra số thứ tự tác vụ `[1]` cùng mã tiến trình (PID) rồi trả lại ngay dấu nhắc để bạn làm việc khác hoặc chạy song song nhiều lệnh cùng lúc. Đây là toán tử điều khiển cốt lõi của mọi shell Unix/Linux (Bash, Zsh, POSIX sh).",
+   "lienTuong": "Như đặt đơn giao hàng xong rồi quay sang làm việc khác ngay, không cần đứng ngoài cổng chờ shipper mang tới mới làm tiếp.",
+   "cuPhap": [
+    "lệnh [tham số] &",
+    "lệnh > output.log 2>&1 < /dev/null &"
+   ],
+   "tuyChon": [
+    {
+     "co": "> file 2>&1 &",
+     "giai": "Ghi cả đầu ra chuẩn (stdout) và thông báo lỗi (stderr) vào file để chữ của tiến trình nền không nhảy lung tung lên màn hình đang gõ."
+    },
+    {
+     "co": "< /dev/null &",
+     "giai": "Đóng đầu vào bàn phím (stdin) để tiến trình nền không bị dừng đột ngột (`Stopped (tty input)`) nếu nó thử đọc input."
+    },
+    {
+     "co": "$!",
+     "giai": "Biến đặc biệt của shell lưu PID của tiến trình nền vừa được khởi chạy bằng `&` gần nhất."
+    },
+    {
+     "co": "wait",
+     "giai": "Lệnh builtin chờ tất cả tiến trình nền (hoặc đúng một PID như `wait $!`) chạy xong rồi mới đi tiếp — rất hay dùng trong script."
+    },
+    {
+     "co": "(lệnh1 && lệnh2) &",
+     "giai": "Bọc nhiều lệnh trong ngoặc đơn để cả chuỗi lệnh chạy nối tiếp nhau dưới nền."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy server web cục bộ dưới nền và ghi log ra file",
+     "lenh": "python3 -m http.server 8000 > server.log 2>&1 &",
+     "giai": "Khởi động web server ở cổng 8000 mà không chiếm mất terminal hiện tại, log được lưu gọn vào `server.log`.",
+     "ketQua": "[1] 24105"
+    },
+    {
+     "tieuDe": "Chạy nền và lưu lại PID để lát nữa dừng đúng tiến trình",
+     "lenh": "node api.js > api.log 2>&1 & echo $! > api.pid",
+     "giai": "Biến `$!` nắm giữ PID của `node api.js` vừa chạy; lưu vào file `api.pid` để sau này dừng bằng `kill $(cat api.pid)`."
+    },
+    {
+     "tieuDe": "Chạy song song hai lệnh tải dữ liệu rồi đợi cả hai xong",
+     "lenh": "curl -sO https://example.com/a.tar.gz & curl -sO https://example.com/b.tar.gz & wait && echo \"Da tai xong ca hai\"",
+     "giai": "Hai lệnh `curl` tải đồng thời ở nền; `wait` đứng chờ tới khi cả hai xong mới in thông báo. Các dòng `[1] 24180` và `Done` chỉ hiện khi gõ trong terminal tương tác, chạy trong script thì không có.",
+     "ketQua": "[1] 24180\n[2] 24181\n[1]-  Done                    curl -sO https://example.com/a.tar.gz\n[2]+  Done                    curl -sO https://example.com/b.tar.gz\nDa tai xong ca hai"
+    },
+    {
+     "tieuDe": "Chạy cả một chuỗi lệnh nén và sao chép dưới nền",
+     "lenh": "(tar -czf site.tar.gz /var/www/html && cp site.tar.gz /mnt/backup/) > backup.log 2>&1 &",
+     "giai": "Dùng ngoặc đơn tạo subshell để lệnh `cp` chỉ chạy sau khi `tar` xong, còn toàn bộ khối này chạy dưới nền."
+    },
+    {
+     "tieuDe": "Nhớ bọc dấu nháy kép với URL có chứa dấu &",
+     "lenh": "curl \"https://example.com/api?page=1&limit=20\"",
+     "giai": "Nếu không bọc URL trong dấu ngoặc kép, shell sẽ hiểu nhầm dấu `&` trong query string là lệnh chạy nền và cắt ngang URL."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "URL có chứa ?a=1&b=2 bị cắt cụt và shell báo [1] 12345",
+     "nguyenNhan": "Quên đặt URL trong dấu nháy đơn hoặc nháy kép, nên shell hiểu ký tự `&` là toán tử đẩy lệnh phía trước xuống nền.",
+     "sua": "Luôn bọc URL hoặc chuỗi có chứa `&` trong dấu nháy: `curl 'https://example.com/search?q=linux&lang=vi'`."
+    },
+    {
+     "loi": "Tiến trình nền in chữ đè lên dòng lệnh bạn đang gõ",
+     "nguyenNhan": "Tiến trình chạy bằng `&` vẫn kế thừa stdout và stderr gắn với màn hình terminal hiện tại.",
+     "sua": "Chuyển hướng đầu ra vào file (`> app.log 2>&1 &`) hoặc bỏ qua nếu không cần (`> /dev/null 2>&1 &`)."
+    },
+    {
+     "loi": "Đóng cửa sổ terminal là tiến trình chạy bằng & cũng bị tắt theo",
+     "nguyenNhan": "Dấu `&` chỉ đẩy xuống nền trong cùng phiên shell, không bảo vệ tiến trình khỏi tín hiệu `SIGHUP`: khi cửa sổ terminal hoặc kết nối SSH bị đóng, shell chuyển `SIGHUP` tới mọi tác vụ của nó.",
+     "sua": "Dùng kèm `nohup ... &`, hoặc `disown`, hoặc chạy trong `tmux` / `screen`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đừng nhầm `&` (một dấu: chạy nền) với `&&` (hai dấu: chỉ chạy lệnh sau khi lệnh trước thành công với mã thoát 0).",
+    "Nếu lỡ để tiến trình nền in đầy màn hình, câu lệnh bạn đang gõ thực ra vẫn bình thường — cứ gõ tiếp hoặc nhấn `Ctrl+C` để xóa dòng đang gõ rồi gõ `fg` hoặc `kill %1`."
+   ],
+   "khacBiet": "Giống nhau trên Bash, Zsh và mọi POSIX shell (Linux, macOS). Trên Windows PowerShell 7 cũng có toán tử `&` ở cuối dòng để chạy background job (nhưng `&` ở ĐẦU dòng trong PowerShell lại là call operator dùng để gọi lệnh từ chuỗi).",
+   "lienQuan": [
+    "jobs",
+    "bg",
+    "fg",
+    "nohup",
+    "disown",
+    "chuyen-huong"
+   ],
+   "muonLam": [
+    "chạy lệnh dưới nền ngay từ đầu",
+    "chạy song song nhiều lệnh trong bash",
+    "chạy ngầm không chiếm terminal",
+    "lấy pid của tiến trình vừa chạy nền"
+   ],
+   "tuKhoa": [
+    "&",
+    "ampersand",
+    "background",
+    "async",
+    "chay nen",
+    "job"
+   ]
+  },
+  {
+   "slug": "timeout",
+   "ten": "timeout",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy một lệnh với giới hạn thời gian tối đa; quá giờ mà chưa xong thì tự động gửi tín hiệu dừng lại.",
+   "moTa": "`timeout` dùng để bọc quanh một lệnh bất kỳ và đặt đồng hồ đếm ngược cho nó. Nếu lệnh hoàn thành sớm, `timeout` thoát ngay với mã thoát của lệnh đó; nếu hết giờ mà lệnh vẫn treo hoặc chạy quá lâu, `timeout` tự động gửi tín hiệu `SIGTERM` (hoặc tín hiệu bạn chỉ định) để chấm dứt nó. Đây là công cụ cực kỳ hữu ích trong cron job, CI/CD và các script tự động hóa nhằm tránh tiến trình treo vĩnh viễn.",
+   "lienTuong": "Như đồng hồ hẹn giờ ở phòng thi: làm xong trước thì nộp bài về luôn, hết giờ là giám thị tự động thu bài không cho viết thêm.",
+   "cuPhap": [
+    "timeout [tuỳ chọn] <thời_gian> <lệnh> [tham_số...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-k <thời_gian>, --kill-after=<thời_gian>",
+     "giai": "Nếu sau tín hiệu đầu tiên (`SIGTERM`) mà tiến trình vẫn lì không chịu tắt sau khoảng thời gian này, tự động bồi thêm `SIGKILL` (kill -9) để diệt cứng."
+    },
+    {
+     "co": "-s <tín_hiệu>, --signal=<tín_hiệu>",
+     "giai": "Chỉ định tín hiệu gửi khi hết giờ thay vì mặc định `SIGTERM` (vd `-s INT`, `-s KILL`, `-s 9`)."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In thông báo ra `stderr` khi hết giờ, cho biết tín hiệu nào vừa được gửi (vd `timeout: sending signal TERM to command 'tail'`)."
+    },
+    {
+     "co": "--preserve-status",
+     "giai": "Trả về đúng mã thoát của lệnh con ngay cả khi bị hết giờ (mặc định hết giờ sẽ trả về mã `124`)."
+    },
+    {
+     "co": "--foreground",
+     "giai": "Dùng khi gọi `timeout` từ trong script (không trực tiếp ở dấu nhắc): cho lệnh đọc được bàn phím/terminal và nhận tín hiệu từ terminal. Đổi lại, ở chế độ này các tiến trình con do lệnh sinh ra sẽ KHÔNG bị dừng khi hết giờ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Giới hạn lệnh ping chạy tối đa 5 giây",
+     "lenh": "timeout 5 ping 192.168.1.1",
+     "giai": "Chạy `ping` trong đúng 5 giây rồi tự dừng thay vì chạy vô tận.",
+     "ketQua": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\n64 bytes from 192.168.1.1: icmp_seq=1 ttl=64 time=1.12 ms\n64 bytes from 192.168.1.1: icmp_seq=2 ttl=64 time=1.08 ms\n64 bytes from 192.168.1.1: icmp_seq=3 ttl=64 time=1.15 ms\n64 bytes from 192.168.1.1: icmp_seq=4 ttl=64 time=1.09 ms\n64 bytes from 192.168.1.1: icmp_seq=5 ttl=64 time=1.10 ms"
+    },
+    {
+     "tieuDe": "Bồi thêm SIGKILL nếu tiến trình treo không chịu tắt",
+     "lenh": "timeout -k 10s 2m ./backup_db.sh",
+     "giai": "Cho script tối đa 2 phút (`2m`); hết giờ gửi `SIGTERM`, nếu sau 10 giây (`10s`) vẫn chưa thoát thì ép tắt bằng `SIGKILL`."
+    },
+    {
+     "tieuDe": "Theo dõi log trong 30 giây kèm thông báo khi hết giờ",
+     "lenh": "timeout -v 30s tail -f /var/log/syslog",
+     "giai": "Xem log trực tiếp trong 30 giây rồi tự thoát, cờ `-v` in rõ thông báo đã gửi tín hiệu dừng.",
+     "ketQua": "2026-11-30T01:45:10+07:00 web01 systemd[1]: Started Backup Job.\ntimeout: sending signal TERM to command 'tail'"
+    },
+    {
+     "tieuDe": "Kiểm tra trong script xem lệnh có bị quá giờ hay không",
+     "lenh": "timeout 10 curl -fsS https://example.com/health; echo \"Exit code: $?\"",
+     "giai": "Nếu `curl` chạy quá 10 giây, `timeout` trả về mã thoát đặc biệt `124`, giúp script phân biệt lỗi quá giờ với lỗi khác của `curl`. (Nếu dùng thêm `-k` hoặc `-s KILL` và tiến trình bị diệt cứng thì shell thường báo `137`.)"
+    },
+    {
+     "tieuDe": "Gửi Ctrl+C (SIGINT) thay vì SIGTERM khi hết giờ",
+     "lenh": "sudo timeout -s INT 15s tcpdump -i eth0 port 80 -w capture.pcap",
+     "giai": "`tcpdump` cần quyền root nên đặt `sudo` ở đầu. Gửi `SIGINT` (như bấm `Ctrl+C`) để `tcpdump` đóng file ghi gọn gàng và in thống kê gói tin trước khi thoát. Tên card mạng `eth0` có thể khác trên máy bạn (xem bằng `ip link`)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "timeout: failed to run command 'my_func': No such file or directory",
+     "nguyenNhan": "`timeout` là file thực thi độc lập nên chỉ chạy được chương trình bên ngoài, không gọi trực tiếp được hàm (function) hay `alias` của shell.",
+     "sua": "Bọc hàm hoặc câu lệnh phức tạp trong một shell con: `timeout 10 bash -c 'sleep 20 && echo done'`."
+    },
+    {
+     "loi": "zsh: command not found: timeout",
+     "nguyenNhan": "Đang dùng bản macOS cũ chưa có sẵn `/usr/bin/timeout` (các bản macOS gần đây đã có; máy kiểm macOS 27 có sẵn lệnh này).",
+     "sua": "Cài bộ GNU coreutils bằng `brew install coreutils` rồi dùng lệnh `gtimeout` (hoặc nâng cấp macOS)."
+    },
+    {
+     "loi": "Hết giờ rồi nhưng tiến trình vẫn chạy mãi không dừng",
+     "nguyenNhan": "Chương trình bắt và phớt lờ tín hiệu `SIGTERM` mặc định (hoặc đang kẹt ở trạng thái D-state chờ I/O).",
+     "sua": "Thêm `-k 5s` để tự động gửi `SIGKILL` sau 5 giây nếu `SIGTERM` không ăn thua."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Hỗ trợ đơn vị thời gian: `s` (giây, mặc định), `m` (phút), `h` (giờ), `d` (ngày) và số thập phân như `0.5s`. Đặt thời gian bằng `0` nghĩa là vô hiệu hóa giới hạn.",
+    "Mã thoát `124` là dấu hiệu chuẩn của `timeout` khi lệnh bị hết giờ — rất hữu ích để viết câu điều kiện `if [ $? -eq 124 ]; then ...` trong script CI/CD."
+   ],
+   "khacBiet": "Có sẵn trên Linux (GNU coreutils) và trên các bản macOS gần đây (`/usr/bin/timeout`, bản BSD). Trên macOS cũ chưa có thì cài `brew install coreutils` rồi gọi `gtimeout`. Bản macOS có thêm dạng ngắn `-f` và `-p`, GNU thì không; hãy dùng dạng dài `--foreground` và `--preserve-status` để chạy được trên cả hai. Trên Windows không có lệnh tương đương: lệnh `timeout` của CMD chỉ là lệnh chờ (giống `sleep`), KHÔNG giới hạn thời gian chạy lệnh khác.",
+   "lienQuan": [
+    "sleep",
+    "kill",
+    "time",
+    "watch",
+    "crontab"
+   ],
+   "muonLam": [
+    "giới hạn thời gian chạy của một lệnh",
+    "tự động dừng lệnh nếu chạy quá lâu",
+    "tránh cron job bị treo vĩnh viễn",
+    "chạy lệnh trong bao nhiêu giây rồi tắt"
+   ],
+   "tuKhoa": [
+    "timeout",
+    "time limit",
+    "SIGTERM",
+    "SIGKILL",
+    "cron",
+    "hang"
+   ]
+  },
+  {
+   "slug": "time",
+   "ten": "time",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đo xem một lệnh chạy mất bao lâu (thời gian thực tế, thời gian CPU người dùng và thời gian nhân hệ điều hành).",
+   "moTa": "`time` chạy lệnh bạn truyền vào và sau khi lệnh kết thúc sẽ in ra 3 con số cốt lõi: `real` (tổng thời gian đồng hồ treo tường từ lúc bắt đầu đến lúc xong), `user` (thời gian CPU chạy mã của chương trình), và `sys` (thời gian CPU chạy trong nhân hệ điều hành để đọc đĩa, mạng). Cần phân biệt `time` có sẵn của shell (ngắn gọn) và `/usr/bin/time` (bản đầy đủ đo được cả RAM tối đa). Rất hay dùng để so sánh tốc độ hai thuật toán, câu truy vấn hoặc bản build.",
+   "lienTuong": "Như bấm đồng hồ bấm giờ khi chạy bộ: `real` là tổng thời gian từ vạch xuất phát tới đích, còn `user` và `sys` cho biết bạn thực sự chạy bao lâu hay dừng chờ đèn đỏ bao lâu.",
+   "cuPhap": [
+    "time <lệnh> [tham_số...]",
+    "/usr/bin/time [tuỳ chọn] <lệnh> [tham_số...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p",
+     "giai": "In 3 dòng `real`, `user`, `sys` theo định dạng chuẩn POSIX (đơn vị giây) để script dễ tách dữ liệu. Dùng được với từ khoá `time` của Bash và với `/usr/bin/time` (GNU lẫn macOS); từ khoá `time` của Zsh KHÔNG nhận `-p`."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "(GNU `/usr/bin/time` trên Linux, cần gói `time`) In báo cáo chi tiết gồm cả lượng RAM đỉnh (`Maximum resident set size`), page faults, context switches. Không dùng được với từ khoá `time` của shell."
+    },
+    {
+     "co": "-l",
+     "giai": "(macOS `/usr/bin/time`) Tương đương `-v` của GNU: in thêm thông tin tài nguyên hệ thống như RAM tối đa đã dùng."
+    },
+    {
+     "co": "-f <định_dạng>, --format=<định_dạng>",
+     "giai": "(GNU `/usr/bin/time` trên Linux) Tùy chỉnh chuỗi xuất, vd `%e` (giây thực), `%M` (RAM đỉnh theo KB), `%P` (% CPU)."
+    },
+    {
+     "co": "-o <file>, --output=<file>",
+     "giai": "(`/usr/bin/time` trên Linux và macOS) Ghi kết quả đo vào file thay vì in ra `stderr`. Dạng dài `--output` chỉ có ở bản GNU."
+    },
+    {
+     "co": "-a, --append",
+     "giai": "(`/usr/bin/time` trên Linux và macOS) Dùng kèm `-o`: ghi nối tiếp vào cuối file thay vì ghi đè. Dạng dài `--append` chỉ có ở bản GNU."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đo thời gian chạy một lệnh đơn giản",
+     "lenh": "time npm run build",
+     "giai": "Dùng `time` mặc định của shell để xem quá trình build mất bao nhiêu giây.",
+     "ketQua": "real\t0m8.412s\nuser\t0m14.230s\nsys\t0m1.105s"
+    },
+    {
+     "tieuDe": "Đo cả thời gian lẫn lượng RAM đỉnh trên Linux",
+     "lenh": "/usr/bin/time -v python3 process_csv.py data.csv",
+     "giai": "Gọi thẳng `/usr/bin/time -v` (không phải từ khoá của shell) để xem `Maximum resident set size (kbytes)`. Kết quả dưới đây đã rút gọn: bản thật in khoảng 20 dòng (thêm page faults, context switches…) ra `stderr`.",
+     "ketQua": "\tCommand being timed: \"python3 process_csv.py data.csv\"\n\tUser time (seconds): 2.14\n\tSystem time (seconds): 0.18\n\tPercent of CPU this job got: 98%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:02.35\n\tMaximum resident set size (kbytes): 148224\n\tExit status: 0"
+    },
+    {
+     "tieuDe": "Đo RAM đỉnh và thời gian trên macOS",
+     "lenh": "/usr/bin/time -l python3 process_csv.py data.csv",
+     "giai": "Trên macOS dùng cờ `-l` với `/usr/bin/time` để xem `maximum resident set size` (lưu ý macOS tính theo byte, Linux tính theo kilobyte)."
+    },
+    {
+     "tieuDe": "Xuất định dạng gọn để so sánh benchmark trên Linux",
+     "lenh": "/usr/bin/time -f \"Real: %es | CPU: %P | MaxRAM: %M KB\" gzip -k bigfile.log",
+     "giai": "Chỉ lấy đúng 3 chỉ số quan trọng nhất trên một dòng duy nhất.",
+     "ketQua": "Real: 1.84s | CPU: 99% | MaxRAM: 2156 KB"
+    },
+    {
+     "tieuDe": "Đo toàn bộ một đường ống (pipeline)",
+     "lenh": "time grep -i \"error\" app.log | wc -l",
+     "giai": "Từ khóa `time` của Bash/Zsh đo được thời gian của cả chuỗi pipeline, trong khi `/usr/bin/time` chỉ đo lệnh đầu tiên."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bash: -v: command not found",
+     "nguyenNhan": "Gõ `time -v ...` thì shell gọi từ khóa `time` tích hợp sẵn (không hỗ trợ `-v`) thay vì file `/usr/bin/time`.",
+     "sua": "Gọi đầy đủ đường dẫn `/usr/bin/time -v ...` hoặc đặt dấu gạch chéo ngược `\\time -v ...` (trên Linux cần cài gói `time` nếu chưa có: `sudo apt install time`)."
+    },
+    {
+     "loi": "Tại sao user lớn hơn real (vd real 8s mà user 14s)?",
+     "nguyenNhan": "Không phải lỗi! Chương trình chạy đa luồng trên nhiều nhân CPU cùng lúc nên tổng thời gian cộng gộp của các nhân (`user`) vượt quá thời gian đồng hồ (`real`).",
+     "sua": "Hiểu đúng ý nghĩa: `user > real` chứng tỏ chương trình tận dụng tốt đa nhân; ngược lại nếu `real` lớn hơn nhiều so với `user + sys` thì chương trình đang phải chờ đĩa, mạng hoặc `sleep`."
+    },
+    {
+     "loi": "Chuyển hướng time cmd > out.txt nhưng kết quả đo vẫn hiện ra màn hình",
+     "nguyenNhan": "`time` của shell in thống kê ra `stderr` của cả cụm lệnh, không nằm trong `>` của lệnh con.",
+     "sua": "Bọc trong ngoặc nhọn: `{ time ls -la; } 2> timing.txt`, hoặc dùng `/usr/bin/time -o timing.txt ls -la`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Lần chạy đầu tiên thường chậm hơn lần thứ hai do dữ liệu chưa được đưa vào cache bộ nhớ của hệ điều hành — khi đo tốc độ, hãy chạy vài lần để so sánh công bằng.",
+    "Muốn benchmark chính xác hơn nhiều lần chạy có thống kê trung bình/độ lệch chuẩn, kỹ sư hay dùng thêm công cụ `hyperfine`."
+   ],
+   "khacBiet": "Bash và Zsh đều có từ khóa `time` riêng nhưng định dạng in khác nhau (Zsh in trên 1 dòng). Với bản độc lập `/usr/bin/time`: Linux (GNU, cần gói `time` trên Ubuntu tối giản) dùng `-v` và `-f` (RAM tính bằng KB); macOS (BSD) dùng `-l` và `-h` (RAM tính bằng byte). Trên Windows PowerShell dùng `Measure-Command { ... }`.",
+   "lienQuan": [
+    "timeout",
+    "perf",
+    "top",
+    "pidstat",
+    "curl-timing"
+   ],
+   "muonLam": [
+    "đo thời gian chạy của lệnh",
+    "kiểm tra lệnh tốn bao nhiêu giây",
+    "đo lượng ram tối đa chương trình dùng",
+    "so sánh tốc độ hai lệnh"
+   ],
+   "tuKhoa": [
+    "time",
+    "benchmark",
+    "elapsed",
+    "real user sys",
+    "memory",
+    "profiling"
+   ]
+  },
+  {
+   "slug": "sleep",
+   "ten": "sleep",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạm dừng thực thi trong một khoảng thời gian xác định rồi mới chạy tiếp lệnh phía sau.",
+   "moTa": "`sleep` đơn giản là không làm gì cả trong đúng khoảng thời gian bạn chỉ định rồi thoát với mã `0`. Dù cực kỳ tối giản, nó xuất hiện khắp nơi trong shell script: chờ database khởi động xong trước khi chạy migration, giãn cách giữa các lần gọi API để tránh bị giới hạn tốc độ (rate limit), hoặc tạo vòng lặp kiểm tra định kỳ. Cả Linux lẫn macOS hiện đại đều hỗ trợ số thập phân và hậu tố đơn vị `s`, `m`, `h`, `d`.",
+   "lienTuong": "Như đặt đồng hồ đếm ngược 5 giây giữa hai hiệp tập, hết chuông thì tự động sang động tác tiếp theo.",
+   "cuPhap": [
+    "sleep <số>[s|m|h|d]..."
+   ],
+   "tuyChon": [
+    {
+     "co": "<N> hoặc <N>s",
+     "giai": "Ngủ N giây (mặc định là giây, hỗ trợ số thập phân như `0.5` hoặc `1.25`)."
+    },
+    {
+     "co": "<N>m",
+     "giai": "Ngủ N phút (vd `sleep 5m` là 5 phút)."
+    },
+    {
+     "co": "<N>h",
+     "giai": "Ngủ N giờ (vd `sleep 1.5h` là 1 tiếng rưỡi)."
+    },
+    {
+     "co": "<N>d",
+     "giai": "Ngủ N ngày (vd `sleep 2d` là 48 giờ)."
+    },
+    {
+     "co": "infinity",
+     "giai": "(Chỉ có ở GNU `sleep` trên Linux) Ngủ vô hạn cho tới khi nhận tín hiệu dừng — rất phổ biến để giữ container Docker/Kubernetes sống khi cần vào debug. macOS báo lỗi cú pháp."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chờ 3 giây rồi gửi yêu cầu kiểm tra dịch vụ",
+     "lenh": "sleep 3 && curl -fsS http://127.0.0.1:8080/health",
+     "giai": "Đợi ứng dụng khởi động xong trong 3 giây rồi mới gọi endpoint kiểm tra sức khỏe.",
+     "ketQua": "{\"status\":\"ok\"}"
+    },
+    {
+     "tieuDe": "Nghỉ nửa giây giữa các lần gọi API để tránh bị chặn",
+     "lenh": "for i in 1 2 3; do curl -s \"https://example.com/items/$i\" > /dev/null; echo \"Done $i\"; sleep 0.5; done",
+     "giai": "Dùng số thập phân `0.5` (500ms) để giãn nhịp các yêu cầu liên tiếp.",
+     "ketQua": "Done 1\nDone 2\nDone 3"
+    },
+    {
+     "tieuDe": "Cộng gộp nhiều đơn vị thời gian",
+     "lenh": "sleep 1m 30s && echo \"Het 90 giay\"",
+     "giai": "Cả GNU `sleep` và macOS `sleep` hiện đại đều cộng tổng nhiều tham số thời gian truyền liên tiếp."
+    },
+    {
+     "tieuDe": "Giữ container debug sống vô hạn trên Linux",
+     "lenh": "sleep infinity",
+     "giai": "Thường đặt làm lệnh khởi động tạm trong Kubernetes Pod/Docker container Linux để bạn `exec` vào kiểm tra mạng và file."
+    },
+    {
+     "tieuDe": "Tự làm vòng lặp kiểm tra trạng thái mỗi 5 giây",
+     "lenh": "while ! curl -fsS http://127.0.0.1:3000/ready > /dev/null 2>&1; do echo \"Dang cho server...\"; sleep 5; done",
+     "giai": "Liên tục kiểm tra mỗi 5 giây cho đến khi dịch vụ sẵn sàng thì thoát vòng lặp."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "usage: sleep number[unit] [...]",
+     "nguyenNhan": "Gọi `sleep infinity` trên macOS: bản BSD không nhận từ khoá `infinity` nên chỉ in hướng dẫn cú pháp (kèm dòng `Unit can be 's' (seconds, the default), m (minutes), h (hours), or d (days).`) rồi thoát với mã 1.",
+     "sua": "Trên macOS muốn chờ rất lâu thì dùng `sleep 86400` (1 ngày) trong vòng lặp hoặc `tail -f /dev/null`."
+    },
+    {
+     "loi": "sleep: invalid time interval '5ms'",
+     "nguyenNhan": "`sleep` không có hậu tố `ms` (mili giây); các đơn vị chỉ có `s`, `m`, `h`, `d` và phải viết LIỀN với số. Viết tách như `sleep 5 m` cũng ra lỗi tương tự (`invalid time interval 'm'`). Trên macOS thông báo có dạng `sleep: invalid time interval: 5ms`.",
+     "sua": "Đổi sang số thập phân theo giây: `sleep 0.005` cho 5 mili giây, hoặc `sleep 0.2` cho 200 mili giây."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu cần chạy một lệnh lặp lại đều đặn để quan sát màn hình, dùng `watch -n 2 <lệnh>` sẽ gọn và dễ nhìn hơn tự viết `while true; do ...; sleep 2; done`.",
+    "Trong script chờ dịch vụ khởi động, nên kết hợp `sleep` với giới hạn số lần thử (retry limit) hoặc bọc bằng `timeout` để tránh vòng lặp vô hạn khi dịch vụ lỗi thật."
+   ],
+   "khacBiet": "GNU `sleep` (Linux) và `sleep` của các bản macOS gần đây đều nhận số thập phân, hậu tố `s/m/h/d` và cộng dồn nhiều đối số; macOS đời cũ chỉ nhận số giây. `sleep infinity` chỉ có ở GNU (macOS báo lỗi cú pháp); BusyBox trên một số image Alpine cũ có thể chỉ nhận số giây thuần. Windows PowerShell dùng `Start-Sleep -Seconds 5` (hoặc `-Milliseconds 500`); CMD dùng `timeout /t 5 /nobreak`.",
+   "lienQuan": [
+    "timeout",
+    "watch",
+    "at",
+    "crontab",
+    "time"
+   ],
+   "muonLam": [
+    "tạm dừng script vài giây",
+    "chờ trước khi chạy lệnh tiếp theo",
+    "giãn cách giữa các lần gọi api",
+    "giữ container docker không bị tắt"
+   ],
+   "tuKhoa": [
+    "sleep",
+    "wait",
+    "delay",
+    "pause",
+    "interval",
+    "infinity"
+   ]
+  },
+  {
+   "slug": "lsof",
+   "ten": "lsof",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê các file và cổng mạng đang được tiến trình mở — công cụ hàng đầu để tìm ai đang chiếm cổng hoặc giữ file.",
+   "moTa": "Trên Unix/Linux, hầu hết mọi thứ đều được coi là file: file văn bản, thư mục, thư viện chia sẻ, đường ống (pipe) và cả socket mạng. `lsof` (List Open Files) cho bạn nhìn thấy chính xác tiến trình nào đang mở file nào hoặc đang chiếm cổng TCP/UDP nào. Đây là lệnh cực kỳ quen thuộc mỗi khi bạn gặp lỗi `Address already in use` (trùng cổng) hoặc không thể `umount` ổ đĩa vì có tiến trình đang giữ file bên trong.",
+   "lienTuong": "Như sổ trực phòng ký túc xá ghi rõ từng chiếc chìa khóa (file và cổng mạng) hiện đang nằm trong tay ai.",
+   "cuPhap": [
+    "lsof [tuỳ chọn] [đường_dẫn...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i [giao_thức][:cổng]",
+     "giai": "Liệt kê các kết nối mạng hoặc cổng đang mở (vd `-i :3000`, `-i tcp:8080`, `-i udp:53`)."
+    },
+    {
+     "co": "-n",
+     "giai": "Không phân giải địa chỉ IP thành tên miền (DNS) — giúp lệnh chạy nhanh hơn rất nhiều."
+    },
+    {
+     "co": "-P",
+     "giai": "Giữ nguyên số cổng thay vì đổi sang tên dịch vụ (hiện `:80` thay vì `:http`). Thường gộp cùng `-n` thành `-nP`."
+    },
+    {
+     "co": "-sTCP:LISTEN",
+     "giai": "Dùng kèm `-iTCP` để chỉ lọc những tiến trình đang lắng nghe cổng (server), bỏ qua kết nối khách ra ngoài."
+    },
+    {
+     "co": "-p <PID>",
+     "giai": "Xem tất cả file và kết nối mạng mà tiến trình có mã PID đó đang mở."
+    },
+    {
+     "co": "-u <user>",
+     "giai": "Liệt kê mọi file/socket đang được mở bởi người dùng cụ thể (thêm `^user` để loại trừ)."
+    },
+    {
+     "co": "-c <tên>",
+     "giai": "Lọc theo tên lệnh bắt đầu bằng `<tên>` (vd `-c nginx`, `-c node`)."
+    },
+    {
+     "co": "-t",
+     "giai": "Chế độ gọn (terse): chỉ in danh sách PID, bỏ tiêu đề — cực tiện để truyền thẳng vào `kill`."
+    },
+    {
+     "co": "+D <thư_mục>",
+     "giai": "Tìm đệ quy tất cả tiến trình đang mở bất kỳ file nào nằm bên trong `<thư_mục>`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm ai đang chiếm cổng 3000",
+     "lenh": "lsof -nP -iTCP:3000 -sTCP:LISTEN",
+     "giai": "Hiển thị nhanh tiến trình đang lắng nghe cổng 3000 mà không mất công tra DNS hay đổi tên cổng.",
+     "ketQua": "COMMAND   PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    14820 admin   21u  IPv6 0x9b4f21a3c0123456      0t0  TCP *:3000 (LISTEN)"
+    },
+    {
+     "tieuDe": "Xem toàn bộ các cổng TCP đang mở trên máy",
+     "lenh": "sudo lsof -nP -iTCP -sTCP:LISTEN",
+     "giai": "Dùng `sudo` để thấy được cả các dịch vụ hệ thống chạy bằng quyền `root` hoặc user khác (như `nginx`, `postgres`).",
+     "ketQua": "COMMAND    PID     USER   FD   TYPE DEVICE SIZE/OFF NODE NAME\nsshd       912     root    3u  IPv4  18421      0t0  TCP *:22 (LISTEN)\nnginx     1104 www-data    6u  IPv4  22910      0t0  TCP *:80 (LISTEN)\npostgres  1255 postgres    5u  IPv4  24015      0t0  TCP 127.0.0.1:5432 (LISTEN)"
+    },
+    {
+     "tieuDe": "Xem tiến trình nào đang giữ file trong thư mục trước khi tháo ổ đĩa",
+     "lenh": "sudo lsof +D /mnt/usb",
+     "giai": "Liệt kê mọi tiến trình đang mở file hoặc đang đứng `cd` bên trong `/mnt/usb` gây lỗi `target is busy`."
+    },
+    {
+     "tieuDe": "Tìm file đã bị xóa nhưng vẫn bị tiến trình giữ (gây đầy ổ đĩa)",
+     "lenh": "sudo lsof +L1",
+     "giai": "Liệt kê các file có số liên kết nhỏ hơn 1 (thường hiện chữ `(deleted)` trên Linux) — nguyên nhân kinh điển khiến `df` báo đầy dù `du` thấy trống."
+    },
+    {
+     "tieuDe": "Lấy nhanh PID đang chiếm cổng 8080 để dừng",
+     "lenh": "lsof -tiTCP:8080 -sTCP:LISTEN",
+     "giai": "Cờ `-t` chỉ trả về mỗi con số PID (vd `14820`), bạn có thể xem trước rồi chạy `kill 14820`."
+    },
+    {
+     "tieuDe": "Kiểm tra một tiến trình đang mở những file cấu hình và log nào",
+     "lenh": "lsof -p 14820",
+     "giai": "Giúp biết ứng dụng đang thực sự đọc file `.env` hay ghi log vào đường dẫn nào."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "lsof -i :80 không in ra gì dù web server vẫn đang chạy",
+     "nguyenNhan": "Chạy `lsof` bằng tài khoản thường nên không có quyền nhìn thấy socket của tiến trình thuộc `root` hay `www-data`.",
+     "sua": "Chạy lại kèm quyền quản trị: `sudo lsof -nP -i :80`."
+    },
+    {
+     "loi": "lsof chạy rất chậm, đứng yên hàng chục giây",
+     "nguyenNhan": "Mặc định `lsof` cố gắng phân giải tên miền DNS cho mọi IP và tra tên dịch vụ cho mọi cổng, hoặc đang quét thư mục lớn bằng `+D`.",
+     "sua": "Luôn thêm `-nP` khi truy vấn mạng (`lsof -nP -i ...`), và tránh dùng `+D` trên thư mục khổng lồ như `/`."
+    },
+    {
+     "loi": "lsof: command not found",
+     "nguyenNhan": "Một số bản Linux tối giản hoặc Docker container không cài sẵn `lsof`.",
+     "sua": "Cài đặt bằng `sudo apt update && sudo apt install -y lsof` (Ubuntu/Debian), hoặc dùng `ss -tulpn` để xem cổng trên Linux."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Mặc định truyền nhiều bộ lọc (như `-u admin -i :3000`) sẽ được `lsof` ghép theo logic HOẶC (`OR`); hãy thêm cờ `-a` để đổi thành logic VÀ (`AND`), ví dụ `lsof -a -u admin -i :3000`.",
+    "Trên Linux khi chỉ cần xem cổng mạng đang lắng nghe, `ss -tulpn` chạy nhanh hơn `lsof` rất nhiều; nhưng trên macOS không có `ss`, nên `lsof -nP -iTCP -sTCP:LISTEN` là lựa chọn số một."
+   ],
+   "khacBiet": "Có sẵn trên macOS và phổ biến trên Linux (cài thêm nếu bản tối giản chưa có). Lưu ý cờ `+L1` tìm file `(deleted)` hoạt động rõ nét trên Linux; trên Windows PowerShell dùng `Get-NetTCPConnection -LocalPort 3000` hoặc `netstat -ano` để tìm PID chiếm cổng.",
+   "lienQuan": [
+    "ss-tulpn",
+    "fuser",
+    "netstat-linux",
+    "ps",
+    "kill",
+    "umount"
+   ],
+   "muonLam": [
+    "tìm tiến trình nào đang chiếm cổng",
+    "xem cổng 3000 8080 ai đang dùng",
+    "tìm ai đang mở file gây lỗi umount",
+    "tìm file đã xóa nhưng vẫn chiếm dung lượng"
+   ],
+   "tuKhoa": [
+    "lsof",
+    "port",
+    "open files",
+    "socket",
+    "Address already in use",
+    "deleted"
+   ]
+  },
+  {
+   "slug": "strace",
+   "ten": "strace",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Ghi lại toàn bộ lời gọi hệ thống (system calls) và tín hiệu của một tiến trình Linux để tìm tận gốc nguyên nhân lỗi hoặc treo.",
+   "moTa": "Mỗi khi chương trình muốn mở file, đọc cấu hình, kết nối mạng hay xin thêm RAM, nó đều phải nhờ nhân Linux thông qua lời gọi hệ thống (syscall như `openat`, `read`, `connect`, `futex`). `strace` đứng giữa theo dõi và in ra từng lời gọi đó cùng tham số và mã lỗi trả về (như `ENOENT`, `EACCES`, `ETIMEDOUT`). Khi một ứng dụng chết lặng không in log hoặc bị treo không rõ lý do, `strace` giúp bạn thấy ngay nó đang tìm file gì hay đang bị kẹt ở đâu mà không cần mã nguồn.",
+   "lienTuong": "Như máy chụp X-quang theo thời gian thực cho phần mềm: thay vì đoán bệnh qua vỏ ngoài, bạn nhìn thẳng vào từng yêu cầu chương trình gửi xuống nhân hệ điều hành.",
+   "cuPhap": [
+    "strace [tuỳ chọn] <lệnh> [tham_số...]",
+    "strace [tuỳ chọn] -p <PID>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p <PID>",
+     "giai": "Gắn vào một tiến trình đang chạy sẵn theo mã PID để theo dõi trực tiếp (nhấn `Ctrl+C` để tách ra mà không tắt tiến trình)."
+    },
+    {
+     "co": "-f",
+     "giai": "Theo dõi luôn cả các tiến trình con (`fork`/`clone`) và các luồng (thread) do tiến trình gốc sinh ra."
+    },
+    {
+     "co": "-e trace=<nhóm_hoặc_tên>",
+     "giai": "Lọc chỉ hiện các syscall quan tâm để đỡ bị trôi màn hình, vd `-e trace=openat`, `-e trace=file`, `-e trace=network`, `-e trace=process`."
+    },
+    {
+     "co": "-c",
+     "giai": "Thống kê tổng hợp số lần gọi, phần trăm thời gian và số lỗi của từng syscall khi kết thúc thay vì in từng dòng."
+    },
+    {
+     "co": "-o <file>",
+     "giai": "Ghi toàn bộ kết quả trace ra file để dễ tìm kiếm và không bị trộn lẫn với đầu ra của chương trình."
+    },
+    {
+     "co": "-s <N>",
+     "giai": "Số ký tự tối đa hiển thị cho mỗi chuỗi (mặc định chỉ 32 ký tự); thường đặt `-s 200` để đọc trọn đường dẫn hoặc nội dung gói tin."
+    },
+    {
+     "co": "-T",
+     "giai": "In thêm thời gian thực thi (tính bằng giây, trong ngoặc `<...>`) của mỗi syscall ở cuối dòng để tìm chỗ chạy chậm."
+    },
+    {
+     "co": "-tt",
+     "giai": "Gắn mốc thời gian chính xác tới micro giây ở đầu mỗi dòng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm xem chương trình đang tìm file cấu hình ở những đường dẫn nào",
+     "lenh": "sudo strace -e trace=openat,statx nginx -t",
+     "giai": "Lọc các lời gọi mở/kiểm tra file để thấy ngay file nào thiếu (`ENOENT`) hoặc không đủ quyền (`EACCES`). `nginx -t` cần quyền root nên chạy kèm `sudo`. Kết quả là vài dòng trích (bản thật có thêm các dòng mở thư viện).",
+     "ketQua": "openat(AT_FDCWD, \"/etc/nginx/nginx.conf\", O_RDONLY) = 3\nopenat(AT_FDCWD, \"/etc/nginx/mime.types\", O_RDONLY) = 4\nopenat(AT_FDCWD, \"/etc/nginx/conf.d/app.conf\", O_RDONLY) = -1 EACCES (Permission denied)"
+    },
+    {
+     "tieuDe": "Thống kê tiến trình tốn thời gian nhiều nhất ở loại lời gọi nào",
+     "lenh": "strace -c ls -la /usr/bin > /dev/null",
+     "giai": "In bảng tóm tắt số lần gọi, số lỗi và thời gian từng syscall (ra `stderr`, nên vẫn thấy dù đã chuyển đầu ra của `ls` vào `/dev/null`). Kết quả dưới đây lấy từ máy Ubuntu 24.04 thật, đã cắt bớt các dòng giữa.",
+     "ketQua": "% time     seconds  usecs/call     calls    errors syscall\n------ ----------- ----------- --------- --------- ----------------\n 43.19    0.019986          17      1172           statx\n 25.75    0.011916          10      1172      1172 lgetxattr\n 16.48    0.007628           8       877           listxattr\n  6.52    0.003019          10       295           readlinkat\n...\n------ ----------- ----------- --------- --------- ----------------\n100.00    0.046279          12      3686      1182 total"
+    },
+    {
+     "tieuDe": "Gắn vào một tiến trình đang bị treo để xem nó đang chờ gì",
+     "lenh": "sudo strace -f -T -p 14820",
+     "giai": "Gắn vào PID `14820` kèm các luồng con (`-f`) và đo thời gian (`-T`); nhấn `Ctrl+C` để gỡ ra an toàn."
+    },
+    {
+     "tieuDe": "Theo dõi mọi kết nối mạng của một script",
+     "lenh": "strace -f -e trace=network -s 200 -o net.trace curl -s https://example.com > /dev/null",
+     "giai": "Ghi toàn bộ lời gọi mạng (`socket`, `connect`, `sendto`, `recvfrom`) vào file `net.trace` với độ dài chuỗi 200 ký tự."
+    },
+    {
+     "tieuDe": "Chỉ xem những lời gọi mở file bị thất bại",
+     "lenh": "strace -e trace=file -Z ./my_app",
+     "giai": "Cờ `-Z` (failed only) lọc bỏ các lời gọi thành công, chỉ giữ lại đúng các thao tác file bị lỗi."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "strace: attach: ptrace(PTRACE_SEIZE, 14820): Operation not permitted",
+     "nguyenNhan": "Cơ chế bảo mật Yama của Linux (`kernel.yama.ptrace_scope = 1`) cấm tiến trình thường gắn `ptrace` vào tiến trình khác không phải con trực tiếp của nó, hoặc container Docker thiếu quyền `CAP_SYS_PTRACE`.",
+     "sua": "Chạy kèm `sudo strace -p 14820` trên máy chủ; nếu trong Docker thì chỉ bật `--cap-add=SYS_PTRACE` ở môi trường debug."
+    },
+    {
+     "loi": "strace: command not found",
+     "nguyenNhan": "`strace` thường không được cài sẵn trên máy chủ Ubuntu tối giản hoặc container.",
+     "sua": "Cài bằng `sudo apt update && sudo apt install -y strace` (Ubuntu/Debian) hoặc `sudo dnf install -y strace` (RHEL/Fedora)."
+    },
+    {
+     "loi": "Chuỗi nội dung đọc/ghi bị cắt cụt có dấu '...' ở cuối",
+     "nguyenNhan": "Mặc định `strace` chỉ in tối đa 32 ký tự cho mỗi chuỗi tham số.",
+     "sua": "Tăng giới hạn bằng `-s 256` hoặc `-s 1024` (vd `strace -s 256 ...`)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Gắn `strace -p` vào tiến trình đang chạy trên máy chủ production sẽ làm chậm nó đáng kể (có thể hàng chục lần do chặn mọi lời gọi hệ thống) và dễ gây quá tải hoặc timeout cho người dùng. Chỉ nên chạy trong thời gian rất ngắn hoặc tái hiện lỗi trên môi trường thử nghiệm."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Kết quả `strace` (nhất là khi dùng `-s` lớn hoặc ghi ra file bằng `-o`) có thể chứa nguyên văn mật khẩu, token, nội dung request mà chương trình đọc/ghi. Không gửi file trace lên mạng hay dán vào chat công khai khi chưa xoá thông tin nhạy cảm; và chỉ gắn `strace -p` vào tiến trình của chính bạn hoặc được phép theo dõi."
+    }
+   ],
+   "meo": [
+    "Khi gắn `strace -p <PID>`, nhấn `Ctrl+C` chỉ gỡ `strace` ra khỏi tiến trình chứ KHÔNG tắt tiến trình đó.",
+    "Nhớ kiểm tra các dòng có `-1 ENOENT` (không thấy file), `-1 EACCES` (thiếu quyền) hoặc tiến trình đứng im ở `connect(...)` / `futex(...)` — 80% lỗi khó hiểu lộ diện ngay tại đó."
+   ],
+   "khacBiet": "Chỉ có trên Linux (dựa trên lời gọi `ptrace`). Trên macOS không có `strace`; công cụ gần tương đương là `dtruss` (bị SIP hạn chế mặc định), `fs_usage` (xem thao tác file) hoặc Xcode Instruments. Trên Windows có công cụ đồ họa Process Monitor (Sysinternals Procmon).",
+   "lienQuan": [
+    "lsof",
+    "perf",
+    "ps",
+    "pidstat",
+    "dmesg"
+   ],
+   "muonLam": [
+    "debug tiến trình bị treo không in log",
+    "xem chương trình đang mở file nào",
+    "theo dõi lời gọi hệ thống linux",
+    "tìm nguyên nhân lỗi permission denied ngầm"
+   ],
+   "tuKhoa": [
+    "strace",
+    "syscall",
+    "ptrace",
+    "debug",
+    "trace",
+    "hang"
+   ]
+  },
+  {
+   "slug": "fuser",
+   "ten": "fuser",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tìm (và trên Linux có thể dừng ngay) các tiến trình đang sử dụng một file, thư mục, phân vùng mount hoặc cổng mạng.",
+   "moTa": "`fuser` (File User) chỉ ra PID của những tiến trình đang truy cập một file, thư mục, ổ đĩa đã gắn (mount point) hoặc cổng TCP/UDP cụ thể. Điểm mạnh nhất của `fuser` trên Linux là có thể kiểm tra nhanh và thêm cờ `-k` để gửi tín hiệu kết thúc toàn bộ các tiến trình đang cản trở việc `umount` ổ đĩa hay chiếm cổng. Trên macOS, `fuser` chỉ hỗ trợ kiểm tra file/mount cơ bản theo chuẩn POSIX, không có tính năng dừng tiến trình hay lọc cổng mạng.",
+   "lienTuong": "Như người gõ cửa từng phòng để hỏi ai đang giữ chìa khóa hội trường; trên Linux còn kiêm luôn quyền mời tất cả ra ngoài để khóa cửa.",
+   "cuPhap": [
+    "fuser [tuỳ chọn] <file|thư_mục|cổng/giao_thức>..."
+   ],
+   "tuyChon": [
+    {
+     "co": "-v, --verbose",
+     "giai": "(Linux) Hiển thị dạng bảng gồm `USER`, `PID`, `ACCESS` (kiểu truy cập) và `COMMAND` thay vì chỉ in số PID. Bảng in ra `stderr`, còn PID in ra `stdout`."
+    },
+    {
+     "co": "-k, --kill",
+     "giai": "(Linux) Gửi tín hiệu `SIGKILL` (mặc định) tới mọi tiến trình đang dùng đối tượng được chỉ định. Có thể đổi tín hiệu bằng `-SIGNAL` (vd `-TERM`)."
+    },
+    {
+     "co": "-i, --interactive",
+     "giai": "(Linux) Dùng kèm `-k`: hỏi xác nhận `y/N` trước khi dừng từng tiến trình để tránh tắt nhầm."
+    },
+    {
+     "co": "-m, --mount",
+     "giai": "(Linux) Kiểm tra toàn bộ hệ thống file (mount point) chứa file/thư mục đó — rất cần khi gặp lỗi `umount: target is busy`. Trên macOS dùng cờ `-c`."
+    },
+    {
+     "co": "-u, --user",
+     "giai": "Hiển thị thêm tên người dùng sở hữu bên cạnh mỗi PID (dùng được trên cả Linux và macOS)."
+    },
+    {
+     "co": "-n <không_gian>, --namespace <không_gian>",
+     "giai": "(Linux) Chọn không gian tìm kiếm `file`, `udp` hoặc `tcp` (vd `fuser -n tcp 8080`, viết gọn là `fuser 8080/tcp`)."
+    },
+    {
+     "co": "-s, --silent",
+     "giai": "(Linux) Không in gì ra màn hình, chỉ trả về mã thoát `0` nếu có tiến trình đang dùng — tiện cho `if` trong script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem chi tiết tiến trình nào đang giữ cổng 8080 trên Linux",
+     "lenh": "sudo fuser -v 8080/tcp",
+     "giai": "Hiển thị tên user, PID và tên lệnh đang lắng nghe trên cổng TCP 8080.",
+     "ketQua": "                     USER        PID ACCESS COMMAND\n8080/tcp:            root      15204 F.... java"
+    },
+    {
+     "tieuDe": "Tìm ai đang làm kẹt phân vùng trước khi tháo ổ đĩa (umount)",
+     "lenh": "sudo fuser -vm /mnt/usb",
+     "giai": "Cờ `-m` quét cả hệ thống file gắn tại `/mnt/usb`; cột `ACCESS` cho biết tiến trình đang đứng thư mục hiện tại (`c`) hay mở file (`f`).",
+     "ketQua": "                     USER        PID ACCESS COMMAND\n/mnt/usb:            root     kernel mount /mnt/usb\n                     admin     16310 ..c.. bash\n                     admin     16388 f.... tail"
+    },
+    {
+     "tieuDe": "Dừng có hỏi xác nhận các tiến trình đang giữ cổng 3000 trên Linux",
+     "lenh": "sudo fuser -ki -TERM 3000/tcp",
+     "giai": "Gửi tín hiệu tắt êm `SIGTERM` (thay vì `SIGKILL` mặc định) và hỏi `y/N` trước mỗi PID nhờ cờ `-i`."
+    },
+    {
+     "tieuDe": "Xem PID và user đang mở một file log cụ thể (Linux và macOS)",
+     "lenh": "fuser -u /var/log/app.log",
+     "giai": "Liệt kê PID kèm tên user đang mở file `/var/log/app.log`, chạy được trên cả Linux lẫn macOS."
+    },
+    {
+     "tieuDe": "Kiểm tra trong script xem file khóa có đang bị tiến trình nào dùng không",
+     "lenh": "fuser -s /var/run/backup.lock && echo \"Backup dang chay\" || echo \"San sang chay\"",
+     "giai": "Cờ `-s` (Linux) ẩn toàn bộ chữ in ra, chỉ dùng mã thoát để rẽ nhánh."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "fuser -v 8080/tcp không trả về gì trên Linux dù cổng đang mở",
+     "nguyenNhan": "Tiến trình chiếm cổng thuộc về `root` hoặc tài khoản khác, tài khoản thường không có quyền đọc `/proc/<PID>/fd`.",
+     "sua": "Thêm `sudo`: `sudo fuser -v 8080/tcp`."
+    },
+    {
+     "loi": "Unknown option: k (kèm dòng fuser: [-cfu] file ...) trên macOS",
+     "nguyenNhan": "`fuser` trên macOS là một script Perl tối giản (gọi `lsof` bên dưới) theo chuẩn POSIX, chỉ có 3 cờ `-c`, `-f`, `-u`; không hỗ trợ `-k`, `-v`, `-m` hay dạng `8080/tcp`.",
+     "sua": "Trên macOS hãy dùng `lsof -nP -iTCP:8080 -sTCP:LISTEN` để kiểm tra cổng và `kill <PID>` để dừng."
+    },
+    {
+     "loi": "fuser: command not found",
+     "nguyenNhan": "Gói `psmisc` chứa `fuser` không được cài sẵn trên một số máy chủ tối giản hoặc container Linux.",
+     "sua": "Cài bằng `sudo apt install -y psmisc` (Ubuntu/Debian) hoặc `sudo dnf install -y psmisc` (RHEL/Fedora)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Cờ `-k` trên Linux mặc định gửi `SIGKILL` (ép chết ngay, không kịp dọn dẹp) tới MỌI tiến trình đang dùng đối tượng — dễ hỏng dữ liệu nếu đó là database hoặc tiến trình đang ghi file. Kết hợp với `-m` trên một mount point lớn (nhất là `/`) có thể giết gần hết tiến trình hệ thống, kể cả phiên SSH của bạn. Luôn chạy `fuser -v` (hoặc `-vm`) xem trước, rồi mới dùng `-ki -TERM` để hỏi xác nhận và tắt êm."
+    }
+   ],
+   "meo": [
+    "Trong cột `ACCESS` của `fuser -v`: `c` là thư mục hiện tại (`cd` vào đó), `f` là file đang mở đọc, `F` là file đang mở ghi, `m` là file ánh xạ bộ nhớ (mmap) hoặc thư viện chia sẻ."
+   ],
+   "khacBiet": "Linux dùng `fuser` thuộc gói `psmisc` với đầy đủ `-v`, `-k`, `-i`, `-m`, `-n`, `<port>/tcp`. macOS chỉ có bản POSIX rất hạn chế (`fuser [-cfu] file ...`), không có `-k`, `-v` và không kiểm tra được cổng mạng (nên dùng `lsof` trên macOS). Windows không có `fuser`; có thể dùng `handle.exe` (Sysinternals) hoặc `Get-NetTCPConnection`.",
+   "lienQuan": [
+    "lsof",
+    "umount",
+    "kill",
+    "ss-tulpn",
+    "ps"
+   ],
+   "muonLam": [
+    "tìm tiến trình đang giữ file không xóa được",
+    "xử lý lỗi umount target is busy",
+    "dừng nhanh tiến trình chiếm cổng trên linux",
+    "kiểm tra ai đang dùng thư mục mount"
+   ],
+   "tuKhoa": [
+    "fuser",
+    "umount",
+    "target is busy",
+    "port",
+    "kill",
+    "psmisc"
+   ]
+  },
+  {
+   "slug": "uptime",
+   "ten": "uptime",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cho biết máy đã chạy liên tục bao lâu, có bao nhiêu phiên đăng nhập và mức tải trung bình (load average) 1, 5, 15 phút.",
+   "moTa": "`uptime` là lệnh kiểm tra sức khỏe nhanh nhất chỉ trong một dòng khi bạn vừa SSH vào một máy chủ. Nó in ra giờ hiện tại, thời gian máy đã hoạt động kể từ lần khởi động gần nhất (giúp phát hiện máy có vừa bị khởi động lại bất ngờ không), số phiên người dùng đang mở và 3 con số `load average` trong 1 phút, 5 phút và 15 phút gần nhất. So sánh `load average` với số nhân CPU (`nproc`) cho biết ngay máy đang rảnh hay đang quá tải.",
+   "lienTuong": "Như liếc nhìn đồng hồ công-tơ-mét và đèn báo nhiệt độ động cơ ngay khi vừa ngồi lên xe: biết ngay xe chạy bao lâu rồi và máy có đang gồng quá sức không.",
+   "cuPhap": [
+    "uptime [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p, --pretty",
+     "giai": "(Linux) Chỉ in thời gian máy đã chạy theo dạng tiếng Anh dễ đọc (vd `up 2 weeks, 3 days, 4 hours`). Không có trên macOS."
+    },
+    {
+     "co": "-s, --since",
+     "giai": "(Linux) In chính xác mốc ngày giờ máy được khởi động (`yyyy-mm-dd HH:MM:SS`). Không có trên macOS."
+    },
+    {
+     "co": "-h, --help",
+     "giai": "(Linux) Hiển thị hướng dẫn ngắn các tuỳ chọn của `uptime`."
+    },
+    {
+     "co": "-V, --version",
+     "giai": "(Linux) Hiển thị phiên bản gói `procps-ng` chứa lệnh `uptime`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh thời gian chạy và mức tải hệ thống",
+     "lenh": "uptime",
+     "giai": "Kiểm tra nhanh tình trạng máy chủ: 3 số cuối lần lượt là tải trung bình trong 1 phút, 5 phút và 15 phút.",
+     "ketQua": " 09:42:15 up 14 days,  3:27,  2 users,  load average: 0.45, 0.62, 0.58"
+    },
+    {
+     "tieuDe": "Xem thời gian chạy dạng dễ đọc trên Linux",
+     "lenh": "uptime -p",
+     "giai": "Gọn gàng để nhúng vào báo cáo hoặc bảng thông tin trạng thái server.",
+     "ketQua": "up 2 weeks, 3 hours, 27 minutes"
+    },
+    {
+     "tieuDe": "Xem chính xác thời điểm máy khởi động lần gần nhất trên Linux",
+     "lenh": "uptime -s",
+     "giai": "Hữu ích khi nghi ngờ máy chủ vừa bị mất điện hoặc kernel panic rồi tự reboot lúc nửa đêm.",
+     "ketQua": "2026-11-16 06:15:02"
+    },
+    {
+     "tieuDe": "Đặt load average cạnh số nhân CPU để đánh giá nhanh",
+     "lenh": "uptime && nproc",
+     "giai": "Nếu máy có 4 nhân CPU (`nproc` = 4) thì `load average` dưới 4.0 thường là ổn, vượt xa 4.0 kéo dài là dấu hiệu đang xếp hàng chờ CPU hoặc I/O đĩa."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "uptime: illegal option -- p (kèm dòng usage: uptime) trên macOS",
+     "nguyenNhan": "Lệnh `uptime` bản BSD trên macOS không nhận bất kỳ cờ nào.",
+     "sua": "Trên macOS chỉ chạy `uptime` không tham số; muốn xem giờ khởi động máy thì dùng `sysctl -n kern.boottime`."
+    },
+    {
+     "loi": "Hiểu nhầm load average = 2.0 nghĩa là máy đang quá tải 200%",
+     "nguyenNhan": "`load average` là số tiến trình trung bình đang chạy hoặc đang chờ CPU/đĩa, KHÔNG phải phần trăm; nó phụ thuộc vào số nhân CPU của máy.",
+     "sua": "Luôn đối chiếu với số nhân (`nproc` trên Linux hoặc `sysctl -n hw.ncpu` trên macOS): `load 2.0` trên máy 8 nhân là rất nhẹ, chỉ khoảng 25% công suất."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nhìn xu hướng 3 con số `load average` (1p, 5p, 15p): nếu số 1 phút > số 15 phút thì tải đang tăng lên; nếu số 1 phút < số 15 phút thì sự cố đang dịu xuống.",
+    "Dòng đầu tiên của lệnh `top` và lệnh `w` thực chất chính là thông tin của `uptime`."
+   ],
+   "khacBiet": "Linux (`procps-ng`) có thêm các cờ `-p`, `-s`; macOS (BSD) chỉ chạy `uptime` không cờ và in `load averages:` (số nhiều) với ba số cách nhau bằng dấu cách, vd ` 3:23  up 5 days,  8:07, 9 users, load averages: 8.14 6.82 6.73`. Windows PowerShell 7 dùng `Get-Uptime`, hoặc `(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime`; CMD dùng `systeminfo | find \"System Boot Time\"`.",
+   "lienQuan": [
+    "w",
+    "top",
+    "htop",
+    "nproc",
+    "vmstat",
+    "free"
+   ],
+   "muonLam": [
+    "xem máy chủ đã chạy được bao lâu",
+    "kiểm tra load average của server",
+    "xem máy khởi động lại lúc mấy giờ",
+    "kiểm tra nhanh server có đang quá tải không"
+   ],
+   "tuKhoa": [
+    "uptime",
+    "load average",
+    "boot time",
+    "server health",
+    "system load"
+   ]
+  },
+  {
+   "slug": "free",
+   "ten": "free",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Hiển thị dung lượng RAM vật lý và bộ nhớ hoán đổi (Swap) đã dùng, bộ đệm cache và lượng thực sự còn khả dụng trên Linux.",
+   "moTa": "`free` đọc thông tin từ `/proc/meminfo` và tóm tắt tình trạng bộ nhớ RAM cùng Swap của máy chủ Linux thành một bảng ngắn gọn. Điều quan trọng nhất người mới cần nhớ là nhìn vào cột `available` (RAM thực sự còn dùng được cho ứng dụng mới) chứ không phải cột `free`, vì Linux chủ động tận dụng RAM trống làm bộ đệm đĩa (`buff/cache`) để tăng tốc và sẽ tự giải phóng ngay khi ứng dụng cần. Lệnh này thuộc gói `procps-ng`, có sẵn trên hầu hết mọi bản phân phối Linux.",
+   "lienTuong": "Như xem ví tiền: cột `free` chỉ là tiền mặt nằm không trong ngăn ngoài, còn `available` là tổng số tiền bạn thật sự rút ra tiêu ngay được (tính cả tiền gửi tiết kiệm rút được liền là `buff/cache`).",
+   "cuPhap": [
+    "free [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-h, --human",
+     "giai": "Hiển thị dung lượng theo đơn vị dễ đọc tự động (`Ki`, `Mi`, `Gi`) — cờ nên dùng thường xuyên nhất."
+    },
+    {
+     "co": "-m, --mebi",
+     "giai": "Hiển thị toàn bộ con số theo đơn vị MiB (mebibyte, bội số 1024)."
+    },
+    {
+     "co": "-g, --gibi",
+     "giai": "Hiển thị theo đơn vị GiB (gibibyte), số bị cắt bỏ phần lẻ (máy 7,7 GiB sẽ hiện `7`) nên ít dùng."
+    },
+    {
+     "co": "-t, --total",
+     "giai": "Thêm dòng `Total:` ở cuối cộng tổng dung lượng RAM và Swap."
+    },
+    {
+     "co": "-s <giây>, --seconds <giây>",
+     "giai": "Tự động cập nhật lại bảng sau mỗi N giây để theo dõi RAM tăng giảm theo thời gian (thoát bằng `Ctrl+C`)."
+    },
+    {
+     "co": "-c <N>, --count <N>",
+     "giai": "Dùng kèm `-s`: chỉ in ra N lần rồi tự thoát."
+    },
+    {
+     "co": "-w, --wide",
+     "giai": "Tách riêng hai cột `buffers` và `cache` thay vì gộp chung thành `buff/cache`."
+    },
+    {
+     "co": "--si",
+     "giai": "Tính theo hệ thập phân 1000 (`MB`, `GB`) thay vì hệ nhị phân 1024 (`MiB`, `GiB`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem dung lượng RAM và Swap ở dạng dễ đọc",
+     "lenh": "free -h",
+     "giai": "Lệnh tiêu chuẩn nhất để kiểm tra RAM trên Linux — nhớ ưu tiên đọc cột `available`.",
+     "ketQua": "               total        used        free      shared  buff/cache   available\nMem:            15Gi       4.2Gi       2.1Gi       312Mi       9.5Gi        10Gi\nSwap:          4.0Gi       128Mi       3.9Gi"
+    },
+    {
+     "tieuDe": "Theo dõi biến động RAM mỗi 2 giây trong 5 lần",
+     "lenh": "free -h -s 2 -c 5",
+     "giai": "Hữu ích khi chạy thử một tác vụ nặng để quan sát xem ứng dụng có bị rò rỉ bộ nhớ (memory leak) hay ăn vào Swap không."
+    },
+    {
+     "tieuDe": "Tách riêng cột buffers và cache kèm dòng tổng",
+     "lenh": "free -h -w -t",
+     "giai": "Giúp phân biệt bộ đệm metadata đĩa (`buffers`) với bộ nhớ đệm nội dung file (`cache`) và xem tổng RAM + Swap.",
+     "ketQua": "               total        used        free      shared     buffers       cache   available\nMem:            15Gi       4.2Gi       2.1Gi       312Mi       420Mi       9.1Gi        10Gi\nSwap:          4.0Gi       128Mi       3.9Gi\nTotal:          19Gi       4.3Gi       6.0Gi"
+    },
+    {
+     "tieuDe": "Lấy số MiB RAM khả dụng để dùng trong script giám sát",
+     "lenh": "free -m | awk '/^Mem:/ {print $7 \" MiB available\"}'",
+     "giai": "Cố định đơn vị bằng `-m` (MiB) để script dễ so sánh bằng số học mà không vướng hậu tố `Gi`/`Mi`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Hoảng hốt vì thấy cột free chỉ còn vài trăm MiB dù máy mới chạy vài app nhỏ",
+     "nguyenNhan": "Linux dùng phần RAM nhàn rỗi làm disk cache (`buff/cache`) để tăng tốc đọc file, nên cột `free` luôn nhỏ — điều này hoàn toàn bình thường và tốt.",
+     "sua": "Hãy nhìn cột `available` ngoài cùng bên phải. Chỉ khi `available` xuống quá thấp (dưới 10%) và `Swap used` tăng liên tục mới là thiếu RAM thật."
+    },
+    {
+     "loi": "zsh: command not found: free",
+     "nguyenNhan": "`free` chỉ tồn tại trên Linux, không có trên macOS.",
+     "sua": "Trên macOS hãy dùng `vm_stat`, `memory_pressure` hoặc `top -l 1 | head -n 10` để xem RAM."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu chạy `free -h` mà thấy `Swap: 0B`, nghĩa là máy chủ chưa cấu hình phân vùng/file swap — khi hết RAM, Linux OOM Killer sẽ lập tức giết tiến trình ngốn RAM nhất (kiểm tra bằng `dmesg | grep -i oom`).",
+    "Trong container Docker, `free` đọc `/proc/meminfo` nên thường hiện RAM của cả máy chủ (host), không phải giới hạn RAM của container; xem giới hạn thật bằng `docker stats` hoặc đọc `/sys/fs/cgroup/memory.max` (cgroup v2)."
+   ],
+   "khacBiet": "Chỉ có trên Linux (thuộc gói `procps-ng`). Trên macOS không có `free`, dùng `vm_stat`, `memory_pressure` hoặc `top -l 1 | head -n 10`. Trên Windows PowerShell có thể xem qua `Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize,FreePhysicalMemory`.",
+   "lienQuan": [
+    "vmstat",
+    "top",
+    "htop",
+    "swapon",
+    "uptime",
+    "dmesg"
+   ],
+   "muonLam": [
+    "xem dung lượng ram còn trống trên linux",
+    "kiểm tra máy chủ có bị thiếu ram không",
+    "xem dung lượng swap đang dùng",
+    "theo dõi ram tăng giảm theo thời gian"
+   ],
+   "tuKhoa": [
+    "free",
+    "memory",
+    "RAM",
+    "swap",
+    "available",
+    "buff/cache"
+   ]
+  },
+  {
+   "slug": "vmstat",
+   "ten": "vmstat",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem nhanh toàn cảnh RAM, swap, I/O và CPU trên Linux — cập nhật từng giây để phát hiện máy nghẽn ở đâu.",
+   "moTa": "vmstat (virtual memory statistics) in một bảng gọn gồm trạng thái tiến trình đang chờ CPU, lượng RAM trống và cache, tốc độ đẩy dữ liệu ra/vào swap, lưu lượng đọc/ghi đĩa và tỷ lệ dùng CPU. Điểm hay của vmstat là gom đủ mọi chỉ số cốt lõi trên cùng một dòng, giúp bạn nhìn qua là khoanh vùng được máy chậm do hết CPU, thiếu RAM phải swap hay nghẽn ổ đĩa. Lưu ý dòng đầu tiên luôn là giá trị trung bình từ lúc máy khởi động, nên thực tế luôn chạy kèm khoảng thời gian như `vmstat 1`.",
+   "lienTuong": "Như bảng đồng hồ taplo ô tô gom đủ tốc độ, vòng tua máy, nhiệt độ nước và mức xăng ngay trước mặt để liếc một cái biết ngay bộ phận nào bất thường.",
+   "cuPhap": [
+    "vmstat [tuỳ chọn] [khoảng_giây [số_lần]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a, --active",
+     "giai": "Hiện bộ nhớ active và inactive thay cho hai cột buff và cache."
+    },
+    {
+     "co": "-s, --stats",
+     "giai": "In bảng thống kê tổng hợp dạng dọc gồm các bộ đếm sự kiện và chi tiết bộ nhớ (chạy một lần rồi thoát)."
+    },
+    {
+     "co": "-d, --disk",
+     "giai": "Hiện bảng thống kê đọc/ghi của từng thiết bị ổ đĩa."
+    },
+    {
+     "co": "-t, --timestamp",
+     "giai": "Gắn thêm mốc thời gian (ngày giờ) vào cuối mỗi dòng, rất tiện khi lưu log theo dõi."
+    },
+    {
+     "co": "-S, --unit <đơn_vị>",
+     "giai": "Đổi đơn vị bộ nhớ: `k` (1000 byte), `K` (1024 byte, mặc định), `m` (1000000 byte), `M` (MiB — 1048576 byte)."
+    },
+    {
+     "co": "-w, --wide",
+     "giai": "Mở rộng độ rộng cột để các con số lớn (máy nhiều RAM) không bị xô lệch hàng."
+    },
+    {
+     "co": "-n, --one-header",
+     "giai": "Chỉ in dòng tiêu đề cột một lần duy nhất ở đầu thay vì lặp lại định kỳ."
+    },
+    {
+     "co": "-y, --no-first",
+     "giai": "Bỏ dòng số liệu đầu tiên (trung bình từ lúc khởi động), chỉ in các lần đo thật."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Theo dõi toàn cảnh hệ thống mỗi 1 giây, lặp 5 lần",
+     "lenh": "vmstat 1 5",
+     "giai": "Bỏ qua dòng số liệu đầu tiên (trung bình từ lúc boot), nhìn từ dòng thứ 2: cột `r` lớn hơn số nhân CPU nghĩa là thiếu CPU, `si`/`so` > 0 liên tục nghĩa là đang swap mạnh, `wa` cao nghĩa là CPU đang chờ ổ đĩa.",
+     "ketQua": "procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu\n 1  0      0 1842312 198420 2410984    0    0     4    12  145  298  3  1 95  0  0  0\n 2  0      0 1839104 198428 2413200    0    0     0   128  612 1204 18  4 76  2  0  0\n 4  1      0 1812040 198432 2438912    0    0   256   512  980 2140 42  8 35 15  0  0\n 1  0      0 1825408 198432 2425600    0    0     0    64  410  890 12  3 84  1  0  0\n 0  0      0 1838920 198432 2412480    0    0     0    16  280  540  4  1 95  0  0  0"
+    },
+    {
+     "tieuDe": "Xem bộ nhớ theo đơn vị MiB kèm mốc thời gian và cột rộng",
+     "lenh": "vmstat -S M -w -t 2 3",
+     "giai": "Hiển thị RAM theo MiB dễ đọc hơn kiB, căn thẳng cột và gắn thời điểm đo vào cuối mỗi dòng. Ô cuối dòng tiêu đề là múi giờ của máy (vd `UTC`, `+07`).",
+     "ketQua": "--procs-- -----------------------memory---------------------- ---swap-- -----io---- -system-- ----------cpu---------- -----timestamp-----\n   r    b         swpd         free         buff        cache   si   so    bi    bo   in   cs  us  sy  id  wa  st  gu                 +07\n   1    0            0         1799          193         2354    0    0     4    12  145  298   3   1  95   0   0   0 2026-11-30 09:10:01\n   2    0            0         1794          193         2359    0    0     0    96  520 1050  15   3  81   1   0   0 2026-11-30 09:10:03\n   1    0            0         1796          193         2357    0    0     0    32  390  812   9   2  89   0   0   0 2026-11-30 09:10:05"
+    },
+    {
+     "tieuDe": "Xem bảng tổng hợp sự kiện và bộ nhớ dạng danh sách",
+     "lenh": "vmstat -s | head -n 10",
+     "giai": "In các thông số tổng bộ nhớ, đang dùng, active/inactive theo từng dòng rõ nhãn.",
+     "ketQua": "      8124516 K total memory\n      1859356 K used memory\n      1560312 K active memory\n      4186444 K inactive memory\n       736800 K free memory\n       539704 K buffer memory\n      5357288 K swap cache\n      1048572 K total swap\n        42720 K used swap\n      1005852 K free swap"
+    },
+    {
+     "tieuDe": "Xem thống kê đọc/ghi theo từng ổ đĩa",
+     "lenh": "vmstat -d",
+     "giai": "Liệt kê tổng số lần đọc, ghi và thời gian I/O tích luỹ của các thiết bị khối như `nvme0n1`, `sda`."
+    },
+    {
+     "tieuDe": "Ghi log hiệu năng mỗi 5 giây để phân tích sự cố sau",
+     "lenh": "vmstat -n -t -S M 5 > /tmp/vmstat.log",
+     "giai": "`-n` giúp tiêu đề không bị chèn lặp giữa file log; dừng ghi bằng Ctrl+C."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đọc dòng kết quả đầu tiên của `vmstat` và tưởng máy không có tải (hoặc tải sai thực tế)",
+     "nguyenNhan": "Dòng đầu tiên của `vmstat` luôn là trung bình cộng kể từ lúc máy khởi động, không phản ánh trạng thái ngay lúc này.",
+     "sua": "Luôn truyền khoảng thời gian như `vmstat 1 5` và chỉ đọc từ dòng thứ 2 trở đi, hoặc thêm `-y` để bỏ hẳn dòng đầu."
+    },
+    {
+     "loi": "Thấy cột `free` rất thấp và nghĩ máy chủ sắp hết RAM",
+     "nguyenNhan": "Linux chủ động tận dụng RAM trống làm bộ đệm `buff` và `cache` để tăng tốc đọc đĩa; khi ứng dụng cần, nhân sẽ trả lại ngay.",
+     "sua": "Kiểm tra `free -h` (cột `available`) và theo dõi cột `si`/`so` của `vmstat` — chỉ đáng lo khi `si`/`so` tăng liên tục."
+    },
+    {
+     "loi": "vmstat: command not found",
+     "nguyenNhan": "Container hoặc bản Linux tối giản chưa cài gói `procps`.",
+     "sua": "Cài đặt gói `procps`: `sudo apt update && sudo apt install procps` (Ubuntu/Debian) hoặc `sudo dnf install procps-ng` (RHEL/Fedora)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong danh sách \"phân tích hiệu năng Linux trong 60 giây\" nổi tiếng của Brendan Gregg, `vmstat 1` là một trong những lệnh chạy đầu tiên vì cho thấy ngay CPU (`r`, `us`, `sy`, `st`), RAM/swap (`si`, `so`) và I/O (`b`, `wa`).",
+    "Cột `cs` (context switches) tăng vọt bất thường thường báo hiệu quá nhiều luồng tranh chấp CPU hoặc lock."
+   ],
+   "khacBiet": "Chỉ có trên Linux (thuộc gói `procps`). macOS không có `vmstat` mà có `vm_stat` (có dấu gạch dưới, đếm theo page bộ nhớ và định dạng khác hẳn). Trên Windows dùng Resource Monitor hoặc PowerShell `Get-Counter`.",
+   "lienQuan": [
+    "free",
+    "top",
+    "iostat",
+    "mpstat",
+    "sar",
+    "pidstat"
+   ],
+   "muonLam": [
+    "xem tổng quan hiệu năng máy chủ linux",
+    "kiểm tra máy có đang dùng swap không",
+    "theo dõi cpu ram io theo từng giây",
+    "kiểm tra cpu chờ ổ đĩa iowait"
+   ],
+   "tuKhoa": [
+    "vmstat",
+    "virtual memory",
+    "swap",
+    "iowait",
+    "context switch",
+    "performance"
+   ]
+  },
+  {
+   "slug": "iostat",
+   "ten": "iostat",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đo tốc độ đọc/ghi, độ trễ và mức bận của ổ đĩa kèm CPU — lệnh chủ lực để tìm nghẽn I/O đĩa.",
+   "moTa": "iostat báo cáo mức sử dụng CPU (đặc biệt là `%iowait`) và hiệu năng đọc/ghi của từng thiết bị lưu trữ như SSD, NVMe hay HDD. Khi cơ sở dữ liệu chậm hoặc ứng dụng ghi log nhiều, iostat giúp bạn thấy ngay ổ nào đang gánh tải, tốc độ bao nhiêu MB/s, độ trễ mỗi yêu cầu bao nhiêu mili-giây và hàng đợi I/O có đang ùn tắc không. Trên Linux lệnh nằm trong gói `sysstat`; trên macOS có sẵn bản BSD với bộ cờ khác.",
+   "lienTuong": "Như máy đếm lưu lượng ở cổng kho hàng: cho biết mỗi giây có bao nhiêu xe chở hàng vào/ra, mỗi xe phải xếp hàng chờ bao lâu và cổng kho đã kín tải chưa.",
+   "cuPhap": [
+    "iostat [tuỳ chọn] [khoảng_giây [số_lần]]",
+    "iostat -w <giây> [-c <số_lần>] (macOS)"
+   ],
+   "tuyChon": [
+    {
+     "co": "-x",
+     "giai": "(Linux) Hiện thống kê mở rộng (extended): `r_await`, `w_await` (độ trễ ms), `aqu-sz` (độ dài hàng đợi) và `%util` — cờ quan trọng nhất để chẩn đoán nghẽn đĩa."
+    },
+    {
+     "co": "-z",
+     "giai": "(Linux) Bỏ qua các thiết bị không có hoạt động I/O trong khoảng đo, giúp bảng kết quả gọn gàng."
+    },
+    {
+     "co": "-d",
+     "giai": "Chỉ hiện thống kê ổ đĩa/thiết bị, ẩn phần CPU (trên macOS ẩn cả CPU lẫn load average). Có trên cả Linux và macOS."
+    },
+    {
+     "co": "-c",
+     "giai": "(Linux) Chỉ hiện thống kê CPU. Lưu ý: trên macOS `-c <N>` lại là số lần lặp báo cáo."
+    },
+    {
+     "co": "-m",
+     "giai": "(Linux) Hiển thị tốc độ đọc/ghi theo đơn vị MB/s thay vì kB/s mặc định."
+    },
+    {
+     "co": "-t",
+     "giai": "(Linux) In kèm mốc thời gian cho mỗi lần cập nhật."
+    },
+    {
+     "co": "-h",
+     "giai": "(Linux) Định dạng số liệu dễ đọc cho người (human-readable) và căn chỉnh cột gọn hơn."
+    },
+    {
+     "co": "-p [thiết_bị]",
+     "giai": "(Linux) Hiện chi tiết từng phân vùng (vd `nvme0n1p1`, `nvme0n1p2`) bên cạnh cả ổ đĩa."
+    },
+    {
+     "co": "-w <giây>",
+     "giai": "(macOS) Khoảng thời gian chờ giữa các lần đo tính bằng giây."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem thống kê ổ đĩa mở rộng mỗi 1 giây trên Linux (bỏ ổ rỗi)",
+     "lenh": "iostat -xz 1 2",
+     "giai": "Bỏ qua lần in đầu tiên (trung bình từ lúc boot), nhìn lần in thứ 2: chú ý `r_await`/`w_await` (độ trễ đọc/ghi tính bằng ms) và `aqu-sz` (số yêu cầu đang chờ trung bình). Mỗi dòng ổ đĩa rất rộng (hơn 20 cột: `r/s`, `rkB/s`, `r_await`, `w/s`, `wkB/s`, `w_await`, … `aqu-sz`, `%util`) nên nên mở terminal toàn màn hình."
+    },
+    {
+     "tieuDe": "Xem tốc độ đọc/ghi ổ đĩa theo MB/s mỗi 1 giây",
+     "lenh": "iostat -dm 1 2",
+     "giai": "Hiển thị gọn chỉ phần ổ đĩa với đơn vị MB/s (`MB_read/s`, `MB_wrtn/s`) và số thao tác mỗi giây (`tps`). Định dạng ngày và giờ ở dòng đầu phụ thuộc locale của máy.",
+     "ketQua": "Linux 6.8.0-45-generic (web-01) \t11/30/2026 \t_x86_64_\t(4 CPU)\n\nDevice             tps    MB_read/s    MB_wrtn/s    MB_dscd/s    MB_read    MB_wrtn    MB_dscd\nnvme0n1          24.50         0.42         1.18         0.00        420       1180          0\n\nDevice             tps    MB_read/s    MB_wrtn/s    MB_dscd/s    MB_read    MB_wrtn    MB_dscd\nnvme0n1         185.00         1.20        18.45         0.00          1         18          0"
+    },
+    {
+     "tieuDe": "Chỉ theo dõi tỷ lệ CPU và iowait mỗi 1 giây",
+     "lenh": "iostat -c 1 2",
+     "giai": "Dùng nhanh trên Linux để kiểm tra `%iowait` có đang tăng cao bất thường hay không.",
+     "ketQua": "Linux 6.8.0-45-generic (web-01) \t11/30/2026 \t_x86_64_\t(4 CPU)\n\navg-cpu:  %user   %nice %system %iowait  %steal   %idle\n           4.12    0.00    1.25    8.40    0.00   86.23\n\navg-cpu:  %user   %nice %system %iowait  %steal   %idle\n           6.50    0.00    1.75   12.00    0.00   79.75"
+    },
+    {
+     "tieuDe": "Theo dõi chi tiết một ổ đĩa cụ thể và các phân vùng của nó",
+     "lenh": "iostat -xmt -p nvme0n1 2 5",
+     "giai": "Chỉ đo ổ `nvme0n1` cùng các phân vùng con theo đơn vị MB/s, có mốc thời gian, cập nhật 2 giây/lần trong 5 lần."
+    },
+    {
+     "tieuDe": "Theo dõi I/O ổ đĩa mỗi 1 giây trong 3 lần trên macOS",
+     "lenh": "iostat -d -w 1 -c 3",
+     "giai": "Cú pháp bản BSD trên macOS: `-d` chỉ hiện ổ đĩa, `-w 1` là 1 giây/lần, `-c 3` là lặp 3 lần. Mỗi ổ có 3 cột: `KB/t` (kích thước trung bình mỗi lần truyền), `tps`, `MB/s`.",
+     "ketQua": "              disk0               disk4 \n    KB/t  tps  MB/s     KB/t  tps  MB/s \n   14.43  951 13.39    12.78    6  0.08 \n   15.66  620  9.48     0.00    0  0.00 \n   17.44 2235 38.06     0.00    0  0.00"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "iostat: command not found",
+     "nguyenNhan": "Trên Linux, `iostat` không cài sẵn mà thuộc gói `sysstat`.",
+     "sua": "Cài đặt bằng `sudo apt update && sudo apt install sysstat` (Ubuntu/Debian) hoặc `sudo dnf install sysstat` (RHEL/Fedora)."
+    },
+    {
+     "loi": "iostat: illegal option -- x\nusage: iostat [-CUdIKoT?] [-c count] [-n devs]",
+     "nguyenNhan": "Bạn đang chạy cú pháp của Linux `sysstat` trên macOS (bản BSD không có `-x`, `-z`, `-m` và không nhận `<giây> <số_lần>` ở cuối).",
+     "sua": "Trên macOS dùng `iostat -w 1 -c 5` hoặc `iostat -d -w 1`."
+    },
+    {
+     "loi": "Đọc lần in đầu tiên thấy `%util` hoặc `w_await` không khớp với tải hiện tại",
+     "nguyenNhan": "Khối báo cáo đầu tiên của `iostat` luôn là số liệu trung bình từ lúc máy khởi động.",
+     "sua": "Luôn truyền khoảng thời gian đo (vd `iostat -xz 1 5`) và đọc từ khối thứ 2 trở đi."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Với ổ SSD/NVMe xử lý song song nhiều yêu cầu, `%util` chạm 100% chưa chắc đã quá tải — hãy xem `r_await`, `w_await` (độ trễ ms) và `aqu-sz` mới chính xác.",
+    "Muốn biết tiến trình NÀO đang gây I/O đĩa lớn mà `iostat` vừa phát hiện, chuyển sang chạy `sudo pidstat -d 1`."
+   ],
+   "khacBiet": "Linux dùng `iostat` của gói `sysstat` (hỗ trợ `-x`, `-z`, `-m`, `-p`, `-t`, `-h`, và tham số vị trí `<giây> <số_lần>`). macOS có sẵn bản BSD `/usr/sbin/iostat` nhưng bộ cờ khác hẳn (`-w` cho khoảng giây, `-c` cho số lần lặp, không có `-x`/`-z`). Trên Windows dùng Resource Monitor (tab Disk) hoặc PowerShell `Get-Counter`.",
+   "lienQuan": [
+    "vmstat",
+    "mpstat",
+    "pidstat",
+    "sar",
+    "lsblk",
+    "df"
+   ],
+   "muonLam": [
+    "kiểm tra tốc độ đọc ghi ổ đĩa",
+    "tìm lỗi nghẽn ổ đĩa iowait cao",
+    "xem độ trễ ổ cứng ssd nvme",
+    "theo dõi hiệu năng disk io"
+   ],
+   "tuKhoa": [
+    "iostat",
+    "disk io",
+    "iowait",
+    "await",
+    "iops",
+    "sysstat"
+   ]
+  },
+  {
+   "slug": "mpstat",
+   "ten": "mpstat",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem mức tải CPU chi tiết TỪNG NHÂN riêng lẻ — bắt ngay lỗi ứng dụng đơn luồng làm nghẽn 1 nhân.",
+   "moTa": "mpstat (multiprocessor statistics) hiển thị tỷ lệ sử dụng CPU tách biệt theo từng nhân (CPU 0, 1, 2...) cũng như mức trung bình toàn bộ (`all`). Rất nhiều ứng dụng như Node.js, Redis hay một số dịch vụ Python chạy đơn luồng: tổng CPU của máy 4 nhân chỉ báo 25% trông như rất rảnh, nhưng thực chất 1 nhân đã kịch 100% và mọi yêu cầu đều bị nghẽn — `mpstat -P ALL 1` phơi bày tình trạng này ngay lập tức. Lệnh còn cho thấy `%irq`, `%soft` (ngắt mạng/phần cứng) và `%steal` trên máy ảo.",
+   "lienTuong": "Như thay vì chỉ nhìn doanh số trung bình cả cửa hàng, bạn xem riêng từng quầy thu ngân để thấy 1 quầy đang kẹt cứng khách còn 3 quầy kia ngồi chơi.",
+   "cuPhap": [
+    "mpstat [tuỳ chọn] [khoảng_giây [số_lần]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-P <ALL|danh_sách>",
+     "giai": "Chọn nhân CPU cần hiển thị. `-P ALL` hiện toàn bộ từng nhân và dòng `all`; `-P 0,1` chỉ hiện nhân 0 và 1."
+    },
+    {
+     "co": "-u",
+     "giai": "Báo cáo tỷ lệ sử dụng CPU (`%usr`, `%sys`, `%iowait`, `%irq`, `%soft`, `%steal`, `%idle`) — đây là chế độ mặc định."
+    },
+    {
+     "co": "-I <SUM|CPU|SCPU|ALL>",
+     "giai": "Thống kê số ngắt (interrupts) mỗi giây theo nhân: `SUM` tổng ngắt, `CPU` ngắt phần cứng, `SCPU` ngắt mềm (softirq)."
+    },
+    {
+     "co": "-A",
+     "giai": "Bật mọi báo cáo: tương đương `-n -u -I ALL`, đồng thời ngầm hiểu `-N ALL -P ALL` (mọi nhân và mọi NUMA node). Output rất dài."
+    },
+    {
+     "co": "-N <ALL|số_node>",
+     "giai": "Hiển thị tải CPU gộp theo từng NUMA node (hữu ích trên máy chủ đa socket)."
+    },
+    {
+     "co": "-o JSON",
+     "giai": "Xuất kết quả theo định dạng JSON để script hoặc hệ thống giám sát phân tích tự động."
+    },
+    {
+     "co": "--dec=<0|1|2>",
+     "giai": "Chọn số chữ số sau dấu phẩy (0, 1 hoặc 2)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem tải của từng nhân CPU mỗi 1 giây (phát hiện nghẽn đơn luồng)",
+     "lenh": "mpstat -P ALL 1 1",
+     "giai": "Dòng `all` chỉ dùng khoảng 52%, nhưng nhìn riêng nhân 0 đã chạm 100% (`%idle` = 0.00) trong khi nhân 1 gần như rảnh. Định dạng giờ (`09:15:01 AM` hay `21:15:01`) và ngày phụ thuộc locale của máy.",
+     "ketQua": "Linux 6.8.0-45-generic (app-01) \t11/30/2026 \t_x86_64_\t(2 CPU)\n\n09:15:01 AM  CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle\n09:15:02 AM  all   50.50    0.00    2.00    0.50    0.00    0.00    0.00    0.00    0.00   47.00\n09:15:02 AM    0   98.00    0.00    2.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00\n09:15:02 AM    1    3.00    0.00    2.00    1.00    0.00    0.00    0.00    0.00    0.00   94.00\n\nAverage:     CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle\nAverage:     all   50.50    0.00    2.00    0.50    0.00    0.00    0.00    0.00    0.00   47.00\nAverage:       0   98.00    0.00    2.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00\nAverage:       1    3.00    0.00    2.00    1.00    0.00    0.00    0.00    0.00    0.00   94.00"
+    },
+    {
+     "tieuDe": "Theo dõi mức CPU trung bình toàn hệ thống trong 3 giây",
+     "lenh": "mpstat 1 3",
+     "giai": "Bỏ `-P ALL` để chỉ xem dòng tổng `all` và dòng `Average` ở cuối.",
+     "ketQua": "Linux 6.8.0-45-generic (app-01) \t11/30/2026 \t_x86_64_\t(4 CPU)\n\n09:16:01 AM  CPU    %usr   %nice    %sys %iowait    %irq   %soft  %steal  %guest  %gnice   %idle\n09:16:02 AM  all   18.25    0.00    2.50    0.50    0.00    0.25    0.00    0.00    0.00   78.50\n09:16:03 AM  all   21.00    0.00    3.00    0.75    0.00    0.25    0.00    0.00    0.00   75.00\n09:16:04 AM  all   19.50    0.00    2.25    0.50    0.00    0.25    0.00    0.00    0.00   77.50\nAverage:     all   19.58    0.00    2.58    0.58    0.00    0.25    0.00    0.00    0.00   77.00"
+    },
+    {
+     "tieuDe": "Chỉ theo dõi nhân CPU 0 và nhân 1 mỗi 2 giây",
+     "lenh": "mpstat -P 0,1 2 5",
+     "giai": "Hữu ích trên máy chủ 32–64 nhân khi bạn chỉ muốn giám sát các nhân đang chạy dịch vụ được ghim CPU (CPU affinity)."
+    },
+    {
+     "tieuDe": "Kiểm tra phân bố ngắt mềm (softirq) trên từng nhân",
+     "lenh": "mpstat -I SCPU -P ALL 1 3",
+     "giai": "Giúp phát hiện khi lưu lượng mạng lớn bị dồn hết gói tin vào xử lý `NET_RX` trên duy nhất một nhân CPU."
+    },
+    {
+     "tieuDe": "Xuất dữ liệu tải từng nhân ra JSON để xử lý bằng jq",
+     "lenh": "mpstat -P ALL -o JSON 1 1 | jq '.sysstat.hosts[0].statistics[0].\"cpu-load\"'",
+     "giai": "Chuyển output sang JSON chuẩn, tiện tích hợp vào script cảnh báo hoặc bài kiểm thử tự động."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "mpstat: command not found",
+     "nguyenNhan": "`mpstat` thuộc gói `sysstat`, thường không được cài sẵn trên Ubuntu/Debian mới cài.",
+     "sua": "Cài đặt bằng `sudo apt update && sudo apt install sysstat` (Ubuntu/Debian) hoặc `sudo dnf install sysstat` (RHEL/Fedora)."
+    },
+    {
+     "loi": "Chạy `mpstat` chỉ thấy đúng một dòng `all` mà không thấy từng nhân CPU",
+     "nguyenNhan": "Mặc định `mpstat` chỉ in trung bình gộp của tất cả các nhân kể từ lúc khởi động.",
+     "sua": "Thêm `-P ALL` và khoảng thời gian: `mpstat -P ALL 1`."
+    },
+    {
+     "loi": "Cột `%steal` tăng cao trên VPS/Cloud dù ứng dụng không xử lý nặng",
+     "nguyenNhan": "Máy ảo của bạn đang phải chờ CPU vật lý vì máy chủ nền (hypervisor) bị chia sẻ quá tải.",
+     "sua": "Kiểm tra lại gói máy ảo, cân nhắc chuyển sang dòng instance có CPU chuyên biệt hoặc báo nhà cung cấp cloud."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu thấy `%soft` tăng cao bất thường trên 1 nhân, khả năng cao máy chủ đang nhận rất nhiều lưu lượng mạng (gói tin nhỏ) mà chưa cân bằng hàng đợi RSS/RPS đều ra các nhân.",
+    "Trong `top`, nhấn phím `1` cũng hiện từng nhân CPU tương tự, nhưng `mpstat -P ALL 1` giúp giữ lịch sử từng giây trên terminal và dễ lưu vào file."
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói `sysstat`). Trên macOS không có `mpstat` — có thể dùng `htop` hoặc Activity Monitor (mở cửa sổ CPU Usage); trên Windows dùng Task Manager (chọn hiển thị Logical processors) hoặc Resource Monitor.",
+   "lienQuan": [
+    "top",
+    "htop",
+    "vmstat",
+    "pidstat",
+    "sar",
+    "lscpu"
+   ],
+   "muonLam": [
+    "xem tải từng nhân cpu riêng lẻ",
+    "kiểm tra lỗi 1 nhân cpu chạm 100%",
+    "xem chỉ số cpu steal trên vps",
+    "kiểm tra ngắt softirq trên từng nhân cpu"
+   ],
+   "tuKhoa": [
+    "mpstat",
+    "cpu core",
+    "per-cpu",
+    "steal",
+    "softirq",
+    "sysstat"
+   ]
+  },
+  {
+   "slug": "sar",
+   "ten": "sar",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Hộp đen hiệu năng Linux: xem CPU, RAM, ổ đĩa, mạng theo thời gian thực hoặc tua lại lịch sử ngày trước.",
+   "moTa": "sar (System Activity Reporter) là công cụ đa năng nhất trong bộ `sysstat`, thu thập và báo cáo gần như mọi chỉ số của hệ thống: CPU, RAM, swap, I/O ổ đĩa, lưu lượng mạng và hàng đợi tiến trình. Điểm khác biệt lớn nhất của sar so với `top` hay `vmstat` là khả năng đọc lại lịch sử: khi dịch vụ `sysstat` được bật, hệ thống tự động lưu ảnh chụp mỗi 10 phút vào `/var/log/sysstat/` (Ubuntu/Debian) hoặc `/var/log/sa/` (RHEL), giúp bạn tua lại xem chuyện gì xảy ra lúc 2 giờ sáng hôm qua.",
+   "lienTuong": "Như hộp đen máy bay: vừa xem trực tiếp tình trạng hiện tại, vừa tua lại toàn bộ thông số lúc sự cố xảy ra đêm qua dù lúc đó không ai ngồi canh máy.",
+   "cuPhap": [
+    "sar [tuỳ chọn] [khoảng_giây [số_lần]]",
+    "sar [tuỳ chọn] -f <file_saDD> [-s HH:MM:SS] [-e HH:MM:SS]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u",
+     "giai": "Báo cáo mức sử dụng CPU (`%user`, `%system`, `%iowait`, `%steal`, `%idle`) — mặc định nếu không truyền cờ tài nguyên."
+    },
+    {
+     "co": "-r",
+     "giai": "Báo cáo bộ nhớ RAM (`kbmemfree`, `kbavail`, `kbmemused`, `%memused`, `kbbuffers`, `kbcached`, `kbcommit`…)."
+    },
+    {
+     "co": "-S",
+     "giai": "Báo cáo mức sử dụng Swap (`kbswpfree`, `kbswpused`, `%swpused`, `kbswpcad`, `%swpcad`)."
+    },
+    {
+     "co": "-d",
+     "giai": "Báo cáo hoạt động đọc/ghi của từng thiết bị ổ đĩa."
+    },
+    {
+     "co": "-n <từ_khoá>",
+     "giai": "Báo cáo mạng. Phổ biến nhất: `-n DEV` (lưu lượng từng card mạng), `-n EDEV` (lỗi gói tin), `-n TCP,ETCP` (kết nối TCP và lỗi truyền lại)."
+    },
+    {
+     "co": "-q",
+     "giai": "Báo cáo độ dài hàng đợi chạy (`runq-sz`), tổng tiến trình và load average (`ldavg-1`, `ldavg-5`, `ldavg-15`)."
+    },
+    {
+     "co": "-f <file>",
+     "giai": "Đọc dữ liệu lịch sử từ file nhị phân `saDD` (vd `/var/log/sysstat/sa29` cho ngày 29 trong tháng)."
+    },
+    {
+     "co": "-s <HH:MM:SS>",
+     "giai": "Chỉ hiển thị dữ liệu lịch sử TỪ mốc giờ này trở đi."
+    },
+    {
+     "co": "-e <HH:MM:SS>",
+     "giai": "Chỉ hiển thị dữ liệu lịch sử ĐẾN mốc giờ này."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem tải CPU trực tiếp mỗi 1 giây, lặp 3 lần",
+     "lenh": "sar -u 1 3",
+     "giai": "Đo nhanh CPU theo thời gian thực và tính dòng trung bình `Average` ở cuối.",
+     "ketQua": "Linux 6.8.0-45-generic (prod-01) \t11/30/2026 \t_x86_64_\t(4 CPU)\n\n09:20:01 AM     CPU     %user     %nice   %system   %iowait    %steal     %idle\n09:20:02 AM     all     12.25      0.00      2.50      0.75      0.00     84.50\n09:20:03 AM     all     15.00      0.00      3.00      1.00      0.00     81.00\n09:20:04 AM     all     11.75      0.00      2.25      0.50      0.00     85.50\nAverage:        all     13.00      0.00      2.58      0.75      0.00     83.67"
+    },
+    {
+     "tieuDe": "Tua lại lịch sử load average từ 02:00 đến 03:00 ngày hôm qua",
+     "lenh": "sar -q -f /var/log/sysstat/sa29 -s 02:00:00 -e 03:00:00",
+     "giai": "Đọc file lịch sử ngày 29 (giả sử hôm nay là ngày 30) và chỉ lấy khung 02:00–03:00: thấy ngay `runq-sz` và `ldavg-1` tăng vọt lúc 02:20 (thường do cron job backup hoặc truy vấn nặng).",
+     "ketQua": "Linux 6.8.0-45-generic (prod-01) \t11/29/2026 \t_x86_64_\t(4 CPU)\n\n02:00:01 AM   runq-sz  plist-sz   ldavg-1   ldavg-5  ldavg-15   blocked\n02:10:01 AM         1       218      0.35      0.40      0.38         0\n02:20:01 AM         8       245      4.82      2.15      1.10         3\n02:30:01 AM         2       220      0.60      1.45      1.05         0\nAverage:            4       228      1.92      1.33      0.84         1"
+    },
+    {
+     "tieuDe": "Theo dõi lưu lượng mạng từng card mỗi 1 giây",
+     "lenh": "sar -n DEV 1 3",
+     "giai": "Hiển thị `rxkB/s`, `txkB/s` (lưu lượng nhận/gửi) và số gói tin mỗi giây (`rxpck/s`, `txpck/s`) của từng giao diện như `eth0`, `ens3`."
+    },
+    {
+     "tieuDe": "Kiểm tra lịch sử dùng RAM hôm nay",
+     "lenh": "sar -r",
+     "giai": "Không truyền khoảng thời gian thì `sar` đọc file lịch sử `saDD` của hôm nay (chỉ có khi đã bật thu thập dữ liệu), giúp phát hiện ứng dụng rò rỉ RAM (memory leak) tăng dần theo giờ."
+    },
+    {
+     "tieuDe": "Theo dõi hoạt động từng ổ đĩa mỗi 1 giây",
+     "lenh": "sar -d 1 3",
+     "giai": "Hiện `tps`, tốc độ đọc/ghi (`rkB/s`, `wkB/s`), độ trễ `await` (ms) và mức bận `%util` của từng ổ như `sda`, `nvme0n1`."
+    },
+    {
+     "tieuDe": "Kiểm tra lỗi truyền lại TCP khi nghi mạng chập chờn",
+     "lenh": "sar -n TCP,ETCP 1 5",
+     "giai": "Chú ý cột `retrans/s` (số gói TCP phải gửi lại mỗi giây) — tăng cao báo hiệu nghẽn hoặc rớt gói mạng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cannot open /var/log/sysstat/sa30: No such file or directory\nPlease check if data collecting is enabled",
+     "nguyenNhan": "Việc thu thập dữ liệu định kỳ của `sysstat` chưa được bật (Ubuntu cài xong để `ENABLED=\"false\"` trong `/etc/default/sysstat`), nên chưa có file lịch sử của hôm nay.",
+     "sua": "Mở `/etc/default/sysstat` đặt `ENABLED=\"true\"`, chạy `sudo systemctl enable --now sysstat` và chờ chu kỳ thu thập (mỗi 10 phút) ghi file đầu tiên."
+    },
+    {
+     "loi": "sar: command not found",
+     "nguyenNhan": "Chưa cài gói `sysstat`.",
+     "sua": "Cài đặt bằng `sudo apt update && sudo apt install sysstat` (Ubuntu/Debian) hoặc `sudo dnf install sysstat` (RHEL/Fedora)."
+    },
+    {
+     "loi": "Invalid system activity file: /var/log/sysstat/sa28",
+     "nguyenNhan": "File `sa28` được ghi bởi phiên bản `sysstat` cũ trước khi nâng cấp nên định dạng nhị phân không khớp.",
+     "sua": "Chuyển đổi file cũ bằng `sadf -c /var/log/sysstat/sa28 > /tmp/sa28_new` hoặc xoá các file `sa*` cũ nếu không còn cần thiết."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Muốn giờ dạng 24h thay vì AM/PM cho dễ đối chiếu với `-s`/`-e`, đặt `LC_TIME=C` trước lệnh, vd `LC_TIME=C sar -q`.",
+    "Đường dẫn file lịch sử khác nhau tuỳ bản phân phối: Ubuntu/Debian lưu ở `/var/log/sysstat/saDD`, còn RHEL/Rocky/CentOS lưu ở `/var/log/sa/saDD`.",
+    "Xem lịch sử của N ngày trước mà không cần nhớ tên file: `sar -q -1` (hôm qua), `sar -r -2` (hôm kia)."
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói `sysstat`; các bản macOS hiện đại không còn đi kèm `sar`). Trên macOS hoặc Windows muốn lưu lịch sử tài nguyên thường dùng công cụ giám sát như Prometheus/Node Exporter hoặc Performance Monitor (PerfMon trên Windows).",
+   "lienQuan": [
+    "vmstat",
+    "iostat",
+    "mpstat",
+    "pidstat",
+    "uptime",
+    "free"
+   ],
+   "muonLam": [
+    "xem lại lịch sử cpu ram hôm qua",
+    "điều tra máy chủ chậm lúc nửa đêm",
+    "theo dõi lưu lượng mạng theo từng giây",
+    "xem lịch sử load average linux"
+   ],
+   "tuKhoa": [
+    "sar",
+    "sysstat",
+    "historical metrics",
+    "network traffic",
+    "load average",
+    "retrans"
+   ]
+  },
+  {
+   "slug": "perf",
+   "ten": "perf",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Công cụ phân tích hiệu năng cấp nhân Linux: đếm chỉ số CPU và tìm chính xác hàm nào đang ngốn tài nguyên.",
+   "moTa": "perf là bộ công cụ profiling chính thức đi kèm nhân Linux (`perf_events`), cho phép đo cả sự kiện phần cứng CPU (chu kỳ xung nhịp, số lệnh thực thi, cache miss, đoán sai nhánh) lẫn sự kiện phần mềm và hàm trong nhân. Khi `top` chỉ cho biết tiến trình `node` hay `postgres` đang ăn 100% CPU, `perf` đi sâu hơn một tầng để chỉ đích danh HÀM nào và chuỗi gọi hàm (call stack) nào chiếm phần trăm CPU lớn nhất. Đây là công cụ tiêu chuẩn để tối ưu mã nguồn và tạo biểu đồ FlameGraph.",
+   "lienTuong": "Nếu `top` chỉ cho bạn biết phân xưởng nào đang tốn điện nhất, thì `perf` là đồng hồ đo gắn vào từng chiếc máy bên trong để chỉ đích danh chiếc máy nào ngốn điện.",
+   "cuPhap": [
+    "perf <lệnh_con> [tuỳ chọn] [-- lệnh]",
+    "perf stat [tuỳ chọn] <lệnh>",
+    "perf record [tuỳ chọn] -p <PID>",
+    "perf report [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "stat",
+     "giai": "Lệnh con: chạy một lệnh (hoặc gắn vào PID) và in bảng tổng hợp bộ đếm CPU như cycles, instructions, IPC, cache-misses."
+    },
+    {
+     "co": "record",
+     "giai": "Lệnh con: lấy mẫu hoạt động CPU trong một khoảng thời gian và ghi kết quả vào file `perf.data`."
+    },
+    {
+     "co": "report",
+     "giai": "Lệnh con: đọc file `perf.data` và liệt kê các hàm tốn CPU nhất theo thứ tự giảm dần."
+    },
+    {
+     "co": "top",
+     "giai": "Lệnh con: hiển thị trực tiếp các hàm (user-space và kernel) đang ngốn CPU nhất theo thời gian thực."
+    },
+    {
+     "co": "-p <PID>",
+     "giai": "(`stat`, `record`, `top`) Gắn vào một tiến trình đang chạy theo PID thay vì khởi chạy lệnh mới."
+    },
+    {
+     "co": "-a, --all-cpus",
+     "giai": "(`stat`, `record`) Thu thập dữ liệu trên toàn bộ các nhân CPU của cả hệ thống (cần `sudo`)."
+    },
+    {
+     "co": "-g",
+     "giai": "(`record`, `top`) Ghi kèm chuỗi gọi hàm (call-graph / stack trace) để biết hàm nặng được gọi từ đâu."
+    },
+    {
+     "co": "-F, --freq <tần_số>",
+     "giai": "(`record`, `top`) Đặt tần số lấy mẫu (số mẫu/giây), hay dùng `-F 99` (99 Hz) để tránh trùng nhịp định kỳ với hệ thống."
+    },
+    {
+     "co": "-e, --event <sự_kiện>",
+     "giai": "Chỉ định sự kiện cần đo (vd `cycles`, `cache-misses`, `syscalls:sys_enter_openat`). Xem hết bằng `perf list`."
+    },
+    {
+     "co": "--stdio",
+     "giai": "Dùng với `perf report`: in báo cáo dạng văn bản thuần ra terminal thay vì giao diện TUI, tiện pipe hoặc lưu file."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đo số chu kỳ CPU, lệnh thực thi và tỷ lệ đoán sai nhánh của một lệnh",
+     "lenh": "sudo perf stat gzip -c app.log > /dev/null",
+     "giai": "Nén thử `app.log` ra `/dev/null` (không tạo file) và in bảng bộ đếm ra stderr. `insn per cycle` (IPC) càng cao nghĩa là CPU chạy càng hiệu quả; `branch-misses` cao báo hiệu nhánh `if` khó đoán. Cần `sudo` vì Ubuntu mặc định chặn người dùng thường đọc bộ đếm hiệu năng.",
+     "ketQua": " Performance counter stats for 'gzip -c app.log':\n\n          1,245.32 msec task-clock                       #    0.998 CPUs utilized\n                14      context-switches                 #   11.242 /sec\n                 1      cpu-migrations                   #    0.803 /sec\n               312      page-faults                      #  250.538 /sec\n     4,120,845,210      cycles                           #    3.309 GHz\n     6,845,112,004      instructions                     #    1.66  insn per cycle\n     1,102,450,310      branches                         #  885.275 M/sec\n        28,410,122      branch-misses                    #    2.58% of all branches\n\n       1.247812340 seconds time elapsed"
+    },
+    {
+     "tieuDe": "Xem trực tiếp các hàm đang ngốn CPU nhất trên toàn máy",
+     "lenh": "sudo perf top",
+     "giai": "Mở giao diện trực tiếp kiểu `top`, nhưng thay vì tên tiến trình sẽ hiện tên hàm trong chương trình (`[.]`) và trong nhân Linux (`[k]`). Nhấn `q` để thoát."
+    },
+    {
+     "tieuDe": "Ghi mẫu hồ sơ CPU kèm call-graph cho một tiến trình trong 30 giây",
+     "lenh": "sudo perf record -F 99 -p 2418 -g -- sleep 30",
+     "giai": "Lấy mẫu 99 lần/giây trên PID `2418` suốt 30 giây (`sleep 30` là thời gian đo) và lưu vào `perf.data` trong thư mục hiện tại."
+    },
+    {
+     "tieuDe": "Xem top các hàm tốn CPU nhất từ file perf.data vừa ghi",
+     "lenh": "sudo perf report --stdio --no-children | head -n 10",
+     "giai": "In dạng văn bản thuần, `--no-children` chỉ tính thời gian chạy trực tiếp bên trong bản thân từng hàm.",
+     "ketQua": "# Samples: 985  of event 'cycles:P'\n# Event count (approx.): 2845120912\n#\n# Overhead  Command  Shared Object       Symbol\n# ........  .......  ..................  ......................................\n#\n    42.18%  node     node                [.] v8::internal::JsonParser::ParseJson\n    18.64%  node     libc.so.6           [.] __memcpy_avx_unaligned_erms\n     9.12%  node     [kernel.kallsyms]   [k] copy_user_generic_string\n     5.40%  node     node                [.] v8::internal::Scavenger::ScavengeObject"
+    },
+    {
+     "tieuDe": "Đo tỷ lệ cache miss của một tiến trình đang chạy trong 10 giây",
+     "lenh": "sudo perf stat -e cycles,instructions,cache-references,cache-misses -p 2418 -- sleep 10",
+     "giai": "Kiểm tra ứng dụng có bị chậm do truy cập bộ nhớ kém thân thiện với CPU cache hay không."
+    },
+    {
+     "tieuDe": "Tìm tên các sự kiện liên quan đến cache mà máy hỗ trợ",
+     "lenh": "perf list | grep -i cache",
+     "giai": "Liệt kê các sự kiện phần cứng và tracepoint có sẵn để truyền vào cờ `-e`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "WARNING: perf not found for kernel 6.8.0-45",
+     "nguyenNhan": "Trên Ubuntu/Debian, gói `linux-tools` phải khớp đúng phiên bản kernel hiện tại đang chạy.",
+     "sua": "Chạy `sudo apt update && sudo apt install linux-tools-common linux-tools-$(uname -r)` (thông báo lỗi cũng in sẵn tên gói cần cài)."
+    },
+    {
+     "loi": "Error:\nAccess to performance monitoring and observability operations is limited.",
+     "nguyenNhan": "Tham số bảo mật nhân `kernel.perf_event_paranoid` đang chặn người dùng thường đọc bộ đếm hiệu năng.",
+     "sua": "Chạy lệnh với `sudo perf ...` (khuyến nghị). Trên máy học/lab có thể tạm hạ mức bằng `sudo sysctl -w kernel.perf_event_paranoid=1` (mất hiệu lực khi khởi động lại; đừng làm trên máy chủ dùng chung)."
+    },
+    {
+     "loi": "`perf report` chỉ hiện địa chỉ hex như `[.] 0x00007f8a1234` thay vì tên hàm",
+     "nguyenNhan": "Chương trình đã bị xoá symbol debug hoặc biên dịch bỏ frame pointer; với runtime JIT (Node.js/Java) cần bật bản đồ symbol.",
+     "sua": "Biên dịch mã C/C++/Rust với `-g -fno-omit-frame-pointer` (hoặc dùng `perf record --call-graph dwarf`); với Node.js chạy kèm `--perf-basic-prof`."
+    },
+    {
+     "loi": "`perf stat` in `<not supported>` ở các dòng `cycles`, `instructions`, `branches`",
+     "nguyenNhan": "Bạn đang chạy trong máy ảo/VPS mà hypervisor không cho máy ảo truy cập bộ đếm phần cứng của CPU (PMU).",
+     "sua": "Chỉ dùng được sự kiện phần mềm (`task-clock`, `context-switches`, `page-faults`) hoặc lấy mẫu bằng `perf record -e cpu-clock`; muốn đủ bộ đếm phần cứng phải chạy trên máy thật hoặc loại VM có bật PMU."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`perf` thường phải chạy bằng `sudo` và đọc được dữ liệu của mọi tiến trình (kể cả địa chỉ trong nhân). Chỉ dùng trên máy của mình hoặc máy được phép; không hạ `kernel.perf_event_paranoid` trên máy chủ dùng chung."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Khi dùng `perf record` trên máy chủ đang chạy thật (production), luôn giới hạn thời gian bằng `-- sleep <giây>` và giữ tần số vừa phải (như `-F 99`). Ghi mẫu quá nhanh hoặc quên dừng có thể tạo file `perf.data` hàng chục GB làm đầy ổ đĩa và tăng tải CPU."
+    }
+   ],
+   "meo": [
+    "Luôn chọn tần số lẻ như `-F 99` thay vì `-F 100` để tránh lấy mẫu trùng pha với các bộ định thời 100 Hz/1000 Hz của hệ thống.",
+    "Từ file `perf.data`, bạn có thể chạy `sudo perf script > out.perf` rồi đưa vào bộ công cụ FlameGraph để vẽ biểu đồ ngọn lửa trực quan."
+   ],
+   "khacBiet": "Chỉ có trên Linux vì gắn trực tiếp với hệ thống `perf_events` của nhân Linux. Trên macOS dùng lệnh `sample`, `xctrace` hoặc ứng dụng Instruments trong Xcode; trên Windows dùng Windows Performance Recorder (`wpr`) và Windows Performance Analyzer.",
+   "lienQuan": [
+    "top",
+    "pidstat",
+    "strace",
+    "time",
+    "mpstat",
+    "sysctl"
+   ],
+   "muonLam": [
+    "tìm hàm nào đang ngốn cpu nhất",
+    "profile hiệu năng ứng dụng trên linux",
+    "đo cache miss và số chu kỳ cpu",
+    "lấy dữ liệu vẽ flamegraph"
+   ],
+   "tuKhoa": [
+    "perf",
+    "profiler",
+    "flamegraph",
+    "call-graph",
+    "cache-misses",
+    "cpu profiling"
+   ]
+  },
+  {
+   "slug": "pidstat",
+   "ten": "pidstat",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Theo dõi CPU, RAM, đọc/ghi ổ đĩa và chuyển ngữ cảnh của từng tiến trình hoặc từng luồng theo thời gian.",
+   "moTa": "pidstat thuộc bộ công cụ `sysstat`, chuyên theo dõi tài nguyên chi tiết theo từng tiến trình (PID) hoặc từng luồng (thread) rồi in nối tiếp theo từng chu kỳ thời gian. Khác với `top` liên tục xoá màn hình khiến bạn khó đối chiếu diễn biến trước-sau, pidstat in thành từng khối rõ mốc giờ để bạn dễ đọc, lọc theo tên ứng dụng hay lưu log. Đây là công cụ số một khi bạn thấy ổ đĩa bận (`iostat`) hay CPU tăng vọt và cần tìm ngay TIẾN TRÌNH nào đang gây ra.",
+   "lienTuong": "Như bảng chấm công theo dõi riêng từng nhân viên mỗi giờ xem ai đang chạy hết tốc lực, ai chiếm nhiều bàn làm việc (RAM) và ai ra vào kho hàng (ổ đĩa) liên tục.",
+   "cuPhap": [
+    "pidstat [tuỳ chọn] [khoảng_giây [số_lần]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u",
+     "giai": "Thống kê mức dùng CPU theo tiến trình (`%usr`, `%system`, `%wait`, `%CPU`, nhân `CPU`) — mặc định."
+    },
+    {
+     "co": "-r",
+     "giai": "Thống kê bộ nhớ và lỗi trang (page fault: `minflt/s`, `majflt/s`, `VSZ`, `RSS`, `%MEM`)."
+    },
+    {
+     "co": "-d",
+     "giai": "Thống kê đọc/ghi ổ đĩa theo tiến trình (`kB_rd/s`, `kB_wr/s`, `iodelay`) — cần `sudo` để thấy tiến trình của user khác."
+    },
+    {
+     "co": "-w",
+     "giai": "Thống kê số lần chuyển ngữ cảnh tự nguyện (`cswch/s`) và bị cưỡng ép (`nvcswch/s`)."
+    },
+    {
+     "co": "-p <PID|ALL>",
+     "giai": "Chỉ theo dõi một hoặc nhiều PID (vd `-p 1102,2418`), hoặc `-p ALL` cho mọi tiến trình."
+    },
+    {
+     "co": "-t",
+     "giai": "Hiển thị chi tiết từng luồng (thread: cột `TGID` và `TID`) bên trong tiến trình."
+    },
+    {
+     "co": "-C <tên>",
+     "giai": "Chỉ hiện tiến trình có tên lệnh CHỨA chuỗi này (được dùng biểu thức chính quy, vd `-C postgres` hoặc `-C \"nginx|node\"`)."
+    },
+    {
+     "co": "-l",
+     "giai": "Hiển thị đầy đủ dòng lệnh và tham số (command line) thay vì chỉ tên rút gọn."
+    },
+    {
+     "co": "-h",
+     "giai": "In mọi mục thống kê trên cùng một dòng ngang (dòng tiêu đề bắt đầu bằng `# Time`), bỏ khối `Average` ở cuối — tiện khi kết hợp `-urd` hoặc xử lý bằng `awk`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem tiến trình nào đang dùng CPU mỗi 1 giây",
+     "lenh": "pidstat 1 1",
+     "giai": "Liệt kê các tiến trình có dùng CPU trong 1 giây đo cùng phần trăm user-space (`%usr`), kernel (`%system`), thời gian chờ được cấp CPU (`%wait`) và nhân đang chạy (`CPU`). Khối `Average` ghi `-` ở cột `CPU`.",
+     "ketQua": "Linux 6.8.0-45-generic (app-01) \t11/30/2026 \t_x86_64_\t(4 CPU)\n\n09:30:01 AM   UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command\n09:30:02 AM  1000      2418   45.00    3.00    0.00    0.00   48.00     1  node\n09:30:02 AM   114      1102    6.00    2.00    0.00    1.00    8.00     3  postgres\n\nAverage:      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command\nAverage:     1000      2418   45.00    3.00    0.00    0.00   48.00     -  node\nAverage:      114      1102    6.00    2.00    0.00    1.00    8.00     -  postgres"
+    },
+    {
+     "tieuDe": "Tìm tiến trình nào đang đọc/ghi ổ đĩa nhiều nhất",
+     "lenh": "sudo pidstat -d 1 1",
+     "giai": "Dùng `sudo` để đọc `/proc/<PID>/io` của mọi tiến trình; nhìn ngay `kB_wr/s` thấy `postgres` đang ghi hơn 8 MB/s.",
+     "ketQua": "Linux 6.8.0-45-generic (app-01) \t11/30/2026 \t_x86_64_\t(4 CPU)\n\n09:32:01 AM   UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command\n09:32:02 AM   114      1102    128.00   8420.00      0.00       2  postgres\n09:32:02 AM     0       412      0.00    312.00      0.00       0  jbd2/nvme0n1p2\n\nAverage:      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command\nAverage:      114      1102    128.00   8420.00      0.00       2  postgres\nAverage:        0       412      0.00    312.00      0.00       0  jbd2/nvme0n1p2"
+    },
+    {
+     "tieuDe": "Theo dõi đồng thời CPU, RAM và I/O đĩa của các tiến trình postgres",
+     "lenh": "sudo pidstat -urd -h -C postgres 2 5",
+     "giai": "`-urd` bật đủ CPU + RAM + Disk, `-h` gom lên một dòng ngang cho dễ nhìn, `-C postgres` chỉ lọc tiến trình PostgreSQL."
+    },
+    {
+     "tieuDe": "Soi chi tiết từng luồng (thread) bên trong một tiến trình Java hoặc Node",
+     "lenh": "pidstat -t -p 2418 1 5",
+     "giai": "Tách riêng từng `TID` để biết chính xác luồng worker hay Garbage Collector nào đang chiếm CPU."
+    },
+    {
+     "tieuDe": "Kiểm tra số lần chuyển ngữ cảnh và hiện đầy đủ dòng lệnh",
+     "lenh": "pidstat -w -l 1 3",
+     "giai": "`nvcswch/s` (chuyển ngữ cảnh cưỡng ép) cao kéo dài báo hiệu tiến trình liên tục bị hết lát thời gian CPU do tranh chấp tài nguyên."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "pidstat: command not found",
+     "nguyenNhan": "`pidstat` nằm trong gói `sysstat`, chưa được cài sẵn trên nhiều bản phân phối Linux.",
+     "sua": "Cài đặt bằng `sudo apt update && sudo apt install sysstat` (Ubuntu/Debian) hoặc `sudo dnf install sysstat` (RHEL/Fedora)."
+    },
+    {
+     "loi": "Chạy `pidstat -d 1` nhưng không hiện các dịch vụ như `postgres`, `mysql` hay `nginx`",
+     "nguyenNhan": "Người dùng thường không có quyền đọc file `/proc/<PID>/io` của tiến trình thuộc user khác.",
+     "sua": "Chạy lại với quyền quản trị: `sudo pidstat -d 1`."
+    },
+    {
+     "loi": "Chạy `pidstat -p 2418` không thấy cập nhật hoặc ra 0",
+     "nguyenNhan": "Không truyền khoảng thời gian thì chỉ in trung bình từ lúc tiến trình khởi chạy; hoặc PID đã thoát / đang ngủ không tiêu tốn tài nguyên.",
+     "sua": "Kiểm tra PID còn sống bằng `ps -p 2418` và luôn truyền khoảng đo như `pidstat -p 2418 1 5`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Khi `iostat` báo ổ đĩa nghẽn mà chưa rõ thủ phạm, chạy ngay `sudo pidstat -d 1` để điểm mặt tiến trình đang đọc/ghi mạnh nhất.",
+    "Cột `majflt/s` trong `pidstat -r` (major page fault) tăng cao là dấu hiệu tiến trình đang phải đọc dữ liệu từ ổ đĩa/swap vào RAM rất nhiều."
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói `sysstat`). Trên macOS không có `pidstat` — có thể dùng `top -stats pid,command,cpu,mem` hoặc `sudo fs_usage` cho I/O tệp; trên Windows dùng Resource Monitor hoặc PowerShell `Get-Process`.",
+   "lienQuan": [
+    "top",
+    "ps",
+    "iostat",
+    "mpstat",
+    "vmstat",
+    "sar"
+   ],
+   "muonLam": [
+    "tìm tiến trình nào đang ghi ổ đĩa nhiều",
+    "theo dõi cpu ram của một pid cụ thể",
+    "xem tải từng luồng thread trong tiến trình",
+    "kiểm tra context switch theo tiến trình"
+   ],
+   "tuKhoa": [
+    "pidstat",
+    "process io",
+    "per-process",
+    "thread",
+    "page fault",
+    "sysstat"
+   ]
+  }
+ ]
+}

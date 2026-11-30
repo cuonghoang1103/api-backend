@@ -1,0 +1,82 @@
+import type { Metadata } from 'next';
+import { cache } from 'react';
+import { getServerApiBaseUrl } from '@/lib/server-api';
+import { OG_SITE } from '@/lib/og/pickImage';
+import type { ChiTietKP } from '@/lib/khamPha';
+import KhamPhaXem from '@/components/kham-pha/KhamPhaXem';
+
+/**
+ * /kham-pha/<slug> — trang xem một video "Khám phá cùng CuongMini" (SSR tiêu đề, mô tả, chương, JSON-LD).
+ *
+ * Không có video ⇒ KHÔNG `notFound()` (Next 14 + force-dynamic + root `loading.tsx` đã stream ⇒ vẫn ra 200, xem
+ * `tech-trends/[slug]/page.tsx`) — trang tự hiện "Không tìm thấy" và metadata gắn noindex.
+ * `cache()` gộp hai lần gọi (metadata + trang) thành một lời gọi backend mỗi request.
+ */
+export const dynamic = 'force-dynamic';
+
+const SITE_URL = 'https://cuongthai.com';
+
+const layChiTiet = cache(async (slug: string): Promise<ChiTietKP | null> => {
+  if (!/^[a-z0-9-]{1,120}$/.test(slug)) return null;
+  try {
+    const res = await fetch(`${getServerApiBaseUrl()}/api/v1/kham-pha/${encodeURIComponent(slug)}`, {
+      headers: { accept: 'application/json' },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return (json?.data as ChiTietKP) ?? null;
+  } catch {
+    return null;
+  }
+});
+
+/** "PT13M30S" cho JSON-LD. */
+const isoThoiLuong = (g: number) => `PT${Math.floor(g / 60)}M${g % 60}S`;
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const ct = await layChiTiet(params.slug);
+  if (!ct) return { title: 'Không tìm thấy video | Khám phá', robots: { index: false, follow: false } };
+  const v = ct.video;
+  const url = `${SITE_URL}/kham-pha/${v.slug}`;
+  const anh = v.anhBia && /\.(png|jpe?g)(\?|$)/i.test(v.anhBia) ? [v.anhBia] : ['/opengraph-image'];
+  return {
+    title: `${v.tieuDe} | Khám phá`,
+    description: v.moTa.slice(0, 200),
+    keywords: v.the,
+    alternates: { canonical: url },
+    openGraph: { title: v.tieuDe, description: v.moTa.slice(0, 200), url, type: v.trangThai === 'co-video' ? 'video.other' : 'website', images: anh, ...OG_SITE },
+    twitter: { card: 'summary_large_image', title: v.tieuDe, description: v.moTa.slice(0, 200), images: anh },
+  };
+}
+
+export default async function KhamPhaXemPage({ params }: { params: { slug: string } }) {
+  const ct = await layChiTiet(params.slug);
+  const v = ct?.video;
+  /* JSON-LD VideoObject CHỈ khi video đã có thật — khai một video chưa tồn tại cho máy tìm kiếm là sai sự thật. */
+  const jsonLd = v && v.trangThai === 'co-video' && v.videoUrl ? {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: v.tieuDe,
+    description: v.moTa,
+    contentUrl: v.videoUrl,
+    ...(v.anhBia ? { thumbnailUrl: [v.anhBia] } : {}),
+    ...(v.ngayRa ? { uploadDate: v.ngayRa } : {}),
+    duration: isoThoiLuong(v.thoiLuong),
+    inLanguage: 'vi',
+    publisher: { '@type': 'Organization', name: 'CuongThai', url: SITE_URL },
+    hasPart: v.chuong.map((c, i) => ({
+      '@type': 'Clip', name: c.ten, startOffset: c.t, endOffset: v.chuong[i + 1]?.t ?? v.thoiLuong, url: `${SITE_URL}/kham-pha/${v.slug}?t=${c.t}`,
+    })),
+  } : null;
+  return (
+    <>
+      {jsonLd && (
+        // eslint-disable-next-line react/no-danger -- JSON.stringify của dữ liệu tĩnh trong repo; `<` đã thoát.
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      )}
+      <KhamPhaXem duLieuDau={ct} slug={params.slug} />
+    </>
+  );
+}

@@ -89,6 +89,7 @@ const TEN_NOI_BO: Array<[RegExp, string, string]> = [
 const TEN_TUYEN: Record<string, string> = {
   '/os-lab': 'OS Lab — phòng lab hệ điều hành trực quan', '/cpu-lab': 'CPU Lab', '/net-lab': 'Net Lab', '/algorithms': 'Algorithm Visualizer',
   '/feed': 'Feed CuongThai', '/exam': 'Phòng thi', '/exp-hub': 'Exp Hub', '/code-lab': 'Code Lab',
+  '/tu-dien-lenh': 'Từ điển lệnh',
 };
 const tenMienCua = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
 const chuanUrl = (raw: string) => {

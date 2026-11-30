@@ -15,6 +15,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { getLandingCopy } from '@/components/home/landing/landingCopy';
 import ChatModal from './ChatModal';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
+import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 
 type RobotState = 'idle' | 'thinking' | 'typing';
 
@@ -194,6 +195,15 @@ export default function FloatingAIAssistant() {
     daThayYeuCau.current = moYeuCau;
     if (sanSang) { setIsOpen(true); setShowTooltip(false); }
   }, [moYeuCau, sanSang]);
+
+  /* "Hỏi CuongMini" từ trang khác (Từ điển lệnh…) ⇒ mở khung; ChatModal tự điền câu hỏi vào ô nhập. */
+  const lanHoiNgoai = useHoiCuongMiniStore((s) => s.yeuCau);
+  const daThayHoiNgoai = useRef(lanHoiNgoai);
+  useEffect(() => {
+    if (lanHoiNgoai === daThayHoiNgoai.current) return;
+    daThayHoiNgoai.current = lanHoiNgoai;
+    if (sanSang) { setIsOpen(true); setShowTooltip(false); }
+  }, [lanHoiNgoai, sanSang]);
 
   // Note: the messaging widget sits above the AI robot (bottom-24 vs
   // bottom-6), so they don't overlap and the AI robot stays put.

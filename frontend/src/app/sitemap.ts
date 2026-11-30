@@ -213,7 +213,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // gian là 3s + 8s = 11s, và Search Console bỏ cuộc trước khi sitemap kịp trả
   // — đúng thứ mà chú thích `dynamic = 'force-dynamic'` ở đầu file dặn tránh.
   // Chạy song song thì tổng chỉ bằng lời gọi chậm nhất.
-  const [[courses, posts, products, projects, techTrends, games], codeLab] = await Promise.all([
+  // ⌨️ Từ điển lệnh (30/11/2026): `/tu-dien-lenh/slugs` trả { lenh: string[], nhom: string[] } — dữ liệu tĩnh, nhẹ.
+  async function fetchTuDienLenh(): Promise<{ lenh: string[]; nhom: string[] }> {
+    try {
+      const res = await fetch(`${getServerApiBaseUrl()}/api/v1/tu-dien-lenh/slugs`, {
+        headers: { 'User-Agent': 'cuongthai-sitemap/1.0' },
+        next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(3000),
+      })
+      if (!res.ok) return { lenh: [], nhom: [] }
+      const d = (await res.json())?.data
+      return { lenh: Array.isArray(d?.lenh) ? d.lenh : [], nhom: Array.isArray(d?.nhom) ? d.nhom : [] }
+    } catch (err) {
+      console.warn('[sitemap] tu-dien-lenh fetch failed:', (err as Error).message)
+      return { lenh: [], nhom: [] }
+    }
+  }
+
+  const [[courses, posts, products, projects, techTrends, games], codeLab, tuDienLenh] = await Promise.all([
     Promise.all([
       safeFetch<CourseItem>('/courses?limit=100'),
       // `size`, not `limit` — the blog list endpoint ignores `limit` and falls
@@ -226,7 +243,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       safeFetch<GameItem>('/games'),
     ]),
     fetchCodeLab(),
+    fetchTuDienLenh(),
   ])
+  const tuDienLenhUrls: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/tu-dien-lenh`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    ...tuDienLenh.nhom.map((id) => ({ url: `${SITE_URL}/tu-dien-lenh/nhom/${id}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...tuDienLenh.lenh.map((slug) => ({ url: `${SITE_URL}/tu-dien-lenh/${slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.5 })),
+  ]
 
   const courseUrls: MetadataRoute.Sitemap = courses
     .filter((c) => c.slug)
@@ -383,6 +406,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...gameUrls,
     ...voiceUrls,
     ...codeTrackUrls,
+    ...tuDienLenhUrls,
   ]
 
   // Trần cứng của giao thức sitemap: 50.000 URL cho MỘT file. Hiện ~12.700 nên

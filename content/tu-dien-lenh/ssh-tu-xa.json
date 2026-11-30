@@ -1,0 +1,2002 @@
+{
+ "nhom": "ssh-tu-xa",
+ "lenh": [
+  {
+   "slug": "ssh",
+   "ten": "ssh",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đăng nhập và chạy lệnh trên máy chủ từ xa qua đường truyền mã hoá an toàn.",
+   "moTa": "ssh (Secure Shell) mở một phiên dòng lệnh được mã hoá đầu-cuối tới máy chủ từ xa, giúp bạn quản trị VPS, xem log hay chạy lệnh mà không lo bị nghe lén mật khẩu trên mạng. Bạn có thể đăng nhập bằng mật khẩu hoặc cặp khóa SSH (public/private key) an toàn hơn. Ngoài mở shell tương tác, ssh còn chạy được một lệnh đơn lẻ rồi tự thoát để dùng trong script tự động hoá.",
+   "lienTuong": "Như dùng chìa khoá riêng để ngồi điều khiển trực tiếp máy tính đặt ở văn phòng bên kia thành phố qua một ống kính chống nhìn trộm.",
+   "cuPhap": [
+    "ssh [tuỳ chọn] [user@]host [lệnh]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p <cổng>",
+     "giai": "Kết nối tới cổng SSH khác mặc định (22). Chữ `p` viết thường, khác với `scp` và `sftp` dùng `-P` viết hoa."
+    },
+    {
+     "co": "-i <file_khóa>",
+     "giai": "Chỉ định file private key dùng để xác thực, ví dụ `~/.ssh/id_ed25519`."
+    },
+    {
+     "co": "-J <jump_host>",
+     "giai": "Đi qua máy chủ trung gian (bastion/JumpHost) bằng ProxyJump trước khi tới máy đích trong mạng nội bộ."
+    },
+    {
+     "co": "-o <tuỳ_chọn>",
+     "giai": "Truyền trực tiếp một cấu hình của `~/.ssh/config` trên dòng lệnh, ví dụ `-o ServerAliveInterval=60`."
+    },
+    {
+     "co": "-v, -vv, -vvv",
+     "giai": "Bật chế độ gỡ lỗi (verbose) theo 3 mức chi tiết để soi chính xác lý do bị từ chối đăng nhập."
+    },
+    {
+     "co": "-A",
+     "giai": "Chuyển tiếp `ssh-agent` sang máy chủ xa (agent forwarding) để dùng khóa ở máy mình khi nhảy tiếp sang máy khác. Chỉ bật với máy chủ tin cậy."
+    },
+    {
+     "co": "-t",
+     "giai": "Ép cấp phát thiết bị đầu cuối giả (pseudo-terminal/TTY) khi chạy lệnh cần tương tác từ xa như `sudo`, `htop` hoặc `vim`."
+    },
+    {
+     "co": "-F <file_config>",
+     "giai": "Dùng một file cấu hình SSH riêng thay vì `~/.ssh/config` mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đăng nhập vào máy chủ Linux bằng tên user và IP",
+     "lenh": "ssh ubuntu@203.0.113.10",
+     "giai": "Mở phiên shell tương tác trên máy chủ `203.0.113.10` với tài khoản `ubuntu` (mặc định cổng 22).",
+     "ketQua": "Last login: Mon Nov 30 01:15:22 2026 from 198.51.100.14\nubuntu@app-server:~$"
+    },
+    {
+     "tieuDe": "Kết nối qua cổng riêng và chỉ định file private key",
+     "lenh": "ssh -p 2222 -i ~/.ssh/prod_ed25519 deploy@203.0.113.10",
+     "giai": "Rất hay dùng trên máy chủ đã đổi cổng SSH khỏi 22 và dùng khóa riêng cho từng dự án."
+    },
+    {
+     "tieuDe": "Chạy nhanh một lệnh trên server rồi tự thoát",
+     "lenh": "ssh ubuntu@203.0.113.10 \"uptime && df -h /\"",
+     "giai": "Kiểm tra tải CPU và dung lượng ổ cứng gốc từ xa mà không cần mở phiên tương tác.",
+     "ketQua": " 01:28:14 up 21 days,  4:12,  1 user,  load average: 0.12, 0.09, 0.05\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        40G   14G   25G  36% /"
+    },
+    {
+     "tieuDe": "Nhảy qua máy chủ trung gian (bastion) vào máy nội bộ",
+     "lenh": "ssh -J bastion@203.0.113.5 app@192.168.1.25",
+     "giai": "Máy `192.168.1.25` không mở ra Internet; `-J` tự đi qua `bastion` an toàn mà không cần chép private key lên bastion."
+    },
+    {
+     "tieuDe": "Bật log chi tiết để tìm nguyên nhân đăng nhập lỗi",
+     "lenh": "ssh -vv ubuntu@203.0.113.10",
+     "giai": "In toàn bộ quá trình thử từng file khóa và phản hồi từ máy chủ để dễ chẩn đoán lỗi `Permission denied`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Permission denied (publickey).",
+     "nguyenNhan": "Sai tên user, truyền nhầm file private key, hoặc public key chưa có trong `~/.ssh/authorized_keys` trên máy chủ.",
+     "sua": "Chạy `ssh -vv user@host` để xem `ssh` đang thử file khóa nào, kiểm tra đúng user (`ubuntu`, `root`, `ec2-user`...) và truyền rõ `-i ~/.ssh/ten_khoa`."
+    },
+    {
+     "loi": "WARNING: UNPROTECTED PRIVATE KEY FILE! … Permissions 0644 for '/home/an/.ssh/id_ed25519' are too open.",
+     "nguyenNhan": "File private key đang cho phép nhóm hoặc người dùng khác đọc nên OpenSSH từ chối sử dụng để bảo vệ bạn.",
+     "sua": "Siết lại quyền chỉ chủ sở hữu được đọc/ghi: `chmod 600 ~/.ssh/id_ed25519` và `chmod 700 ~/.ssh`."
+    },
+    {
+     "loi": "WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!",
+     "nguyenNhan": "Khóa nhận diện (host key) của máy chủ thay đổi so với bản ghi đã lưu trong `~/.ssh/known_hosts` — thường do bạn vừa cài lại VPS, hoặc có nguy cơ bị giả mạo trên mạng.",
+     "sua": "Xác nhận chắc chắn máy chủ vừa được cài lại/đổi IP, sau đó xoá bản ghi cũ bằng `ssh-keygen -R 203.0.113.10` rồi kết nối lại."
+    },
+    {
+     "loi": "ssh: connect to host 203.0.113.10 port 22: Connection timed out",
+     "nguyenNhan": "Sai địa chỉ IP, máy chủ đang tắt, hoặc tường lửa/Security Group chưa mở cổng SSH cho IP của bạn.",
+     "sua": "Kiểm tra lại IP, cổng SSH (`-p`), và quy tắc tường lửa (UFW hoặc firewall của nhà cung cấp cloud)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Khi thấy cảnh báo `REMOTE HOST IDENTIFICATION HAS CHANGED!`, đừng vội xoá dòng trong `~/.ssh/known_hosts` trước khi xác nhận máy chủ thật sự vừa được cài lại, để tránh kết nối nhầm vào máy giả mạo (MITM). Cũng hạn chế bật `-A` trên máy chủ dùng chung."
+    }
+   ],
+   "meo": [
+    "Khai báo bí danh trong `~/.ssh/config` (`Host prod`, `HostName 203.0.113.10`, `User deploy`, `IdentityFile ~/.ssh/prod_ed25519`) để lần sau chỉ cần gõ `ssh prod`.",
+    "Thêm `ServerAliveInterval 60` vào `~/.ssh/config` để giữ phiên không bị tường lửa tự ngắt khi bạn tạm dừng gõ.",
+    "Nếu phiên SSH bị treo cứng do rớt mạng, bấm `Enter` rồi gõ tuần tự hai phím `~.` để ngắt ngay mà không phải đợi hết timeout."
+   ],
+   "khacBiet": "Linux, macOS và Windows 10/11 đều tích hợp sẵn OpenSSH client (`ssh`). Trên Windows, thư mục khóa là `C:\\Users\\<ten>\\.ssh\\` và chỉnh quyền private key bằng `icacls` hoặc Properties → Security thay vì `chmod 600`.",
+   "lienQuan": [
+    "ssh-keygen",
+    "ssh-copy-id",
+    "ssh-tunnel",
+    "scp",
+    "sftp",
+    "mosh"
+   ],
+   "muonLam": [
+    "đăng nhập máy chủ từ xa",
+    "kết nối vps linux",
+    "chạy lệnh trên server từ xa",
+    "ssh qua máy chủ trung gian"
+   ],
+   "tuKhoa": [
+    "ssh",
+    "openssh",
+    "remote",
+    "vps",
+    "server",
+    "proxyjump"
+   ]
+  },
+  {
+   "slug": "ssh-tunnel",
+   "ten": "ssh -L/-R/-D",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở đường hầm mã hoá qua SSH để chuyển tiếp cổng nội bộ (-L), phơi cổng máy mình (-R) hoặc tạo proxy SOCKS5 (-D).",
+   "moTa": "Đường hầm SSH (SSH tunneling / port forwarding) tận dụng kết nối SSH đã mã hoá để luồn lưu lượng mạng của ứng dụng khác (như PostgreSQL, Redis, web nội bộ) đi qua một cách an toàn. Cờ `-L` kéo dịch vụ từ mạng xa về một cổng trên máy bạn, `-R` đưa dịch vụ ở máy bạn lên một cổng trên máy chủ xa, còn `-D` dựng một proxy SOCKS5 cục bộ. Nhờ vậy bạn không cần mở cổng database ra ngoài Internet công cộng.",
+   "lienTuong": "Như đào một đường hầm bí mật nối thẳng từ bàn làm việc nhà bạn vào phòng dữ liệu công ty: người ngoài không thấy cửa, chỉ mình bạn đi qua được.",
+   "cuPhap": [
+    "ssh -L [bind_addr:]cổng_máy:đích:cổng_đích [user@]ssh_host",
+    "ssh -R [bind_addr:]cổng_xa:máy_nội:cổng_nội [user@]ssh_host",
+    "ssh -D [bind_addr:]cổng_máy [user@]ssh_host"
+   ],
+   "tuyChon": [
+    {
+     "co": "-L <[bind:]cổng_máy:đích:cổng_đích>",
+     "giai": "Local Port Forwarding — lắng nghe ở máy mình rồi chuyển lưu lượng qua máy chủ SSH tới `đích:cổng_đích` (ví dụ truy cập database nội bộ của server)."
+    },
+    {
+     "co": "-R <[bind:]cổng_xa:máy_nội:cổng_nội>",
+     "giai": "Remote Port Forwarding — lắng nghe trên máy chủ xa rồi đẩy kết nối ngược về dịch vụ đang chạy ở máy mình."
+    },
+    {
+     "co": "-D <[bind:]cổng_máy>",
+     "giai": "Dynamic Port Forwarding — mở một máy chủ proxy SOCKS5 tại máy mình để chuyển hướng toàn bộ kết nối của ứng dụng đi qua máy chủ SSH."
+    },
+    {
+     "co": "-N",
+     "giai": "Không chạy lệnh từ xa và không mở shell, chỉ giữ đường hầm hoạt động."
+    },
+    {
+     "co": "-f",
+     "giai": "Đẩy `ssh` xuống chạy nền ngay sau khi đăng nhập thành công (thường kết hợp `-f -N`)."
+    },
+    {
+     "co": "-o ExitOnForwardFailure=yes",
+     "giai": "Thoát ngay kèm mã lỗi nếu cổng bị chiếm không mở được đường hầm, tránh tình trạng phiên chạy im lặng nhưng hầm không hoạt động."
+    },
+    {
+     "co": "-o ServerAliveInterval=60",
+     "giai": "Gửi gói giữ kết nối định kỳ mỗi 60 giây để đường hầm không bị tường lửa cắt khi ít lưu lượng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kéo cổng PostgreSQL từ server về máy mình (-L)",
+     "lenh": "ssh -N -L 15432:127.0.0.1:5432 deploy@203.0.113.10",
+     "giai": "Sau khi chạy, mở một terminal khác hoặc công cụ SQL kết nối tới `127.0.0.1:15432` — lưu lượng sẽ đi an toàn vào cổng `5432` của server."
+    },
+    {
+     "tieuDe": "Mở đường hầm chạy nền tới web nội bộ và kiểm tra cổng đã lắng nghe",
+     "lenh": "ssh -f -N -o ExitOnForwardFailure=yes -L 8080:192.168.1.20:80 deploy@203.0.113.10 && ss -tln | grep 8080",
+     "giai": "Chuyển tiếp cổng `8080` trên máy mình qua máy chủ SSH tới trang quản trị nội bộ `192.168.1.20:80`, rồi xác nhận cổng đã mở. `ss` chỉ có trên Linux; trên macOS dùng `lsof -iTCP:8080 -sTCP:LISTEN -nP`.",
+     "ketQua": "LISTEN 0      128        127.0.0.1:8080       0.0.0.0:*          \nLISTEN 0      128            [::1]:8080          [::]:*"
+    },
+    {
+     "tieuDe": "Đưa ứng dụng web đang chạy ở máy mình lên cổng máy chủ xa (-R)",
+     "lenh": "ssh -N -R 8080:127.0.0.1:3000 deploy@203.0.113.10",
+     "giai": "Mọi kết nối tới `127.0.0.1:8080` trên máy chủ `203.0.113.10` sẽ được chuyển ngược về `127.0.0.1:3000` đang chạy ở máy bạn."
+    },
+    {
+     "tieuDe": "Tạo proxy SOCKS5 cục bộ (-D) để đi qua mạng máy chủ",
+     "lenh": "ssh -N -D 1080 deploy@203.0.113.10",
+     "giai": "Mở proxy SOCKS5 tại `127.0.0.1:1080` để cấu hình cho trình duyệt hoặc `curl` truy cập dịch vụ nội bộ phía sau máy chủ."
+    },
+    {
+     "tieuDe": "Kiểm tra kết nối HTTP đi qua đường hầm SOCKS5 bằng curl",
+     "lenh": "curl --socks5-hostname 127.0.0.1:1080 http://192.168.1.20/health",
+     "giai": "`--socks5-hostname` gửi cả việc phân giải tên miền sang phía proxy (máy chủ SSH) — cần khi dùng tên nội bộ mà máy mình không phân giải được; với địa chỉ IP như ví dụ thì `--socks5` cũng chạy.",
+     "ketQua": "{\"status\":\"ok\"}"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bind [127.0.0.1]:5432: Address already in use",
+     "nguyenNhan": "Cổng cục bộ `5432` đã có dịch vụ khác (ví dụ PostgreSQL cài sẵn trên máy bạn) chiếm mất.",
+     "sua": "Đổi sang cổng cục bộ khác chưa dùng, chẳng hạn `-L 15432:127.0.0.1:5432`, và luôn thêm `-o ExitOnForwardFailure=yes`."
+    },
+    {
+     "loi": "channel 2: open failed: administratively prohibited: open failed",
+     "nguyenNhan": "Máy chủ SSH đã tắt tính năng chuyển tiếp cổng (`AllowTcpForwarding no` trong `/etc/ssh/sshd_config`).",
+     "sua": "Nếu bạn quản trị máy chủ đó, bật `AllowTcpForwarding yes` (hoặc `local`) trong `/etc/ssh/sshd_config`, kiểm tra bằng `sshd -T` rồi reload `sshd`."
+    },
+    {
+     "loi": "Dùng ssh -R nhưng từ máy ngoài không truy cập được cổng trên server",
+     "nguyenNhan": "Mặc định `sshd` đặt `GatewayPorts no` nên cổng mở bằng `-R` chỉ lắng nghe trên `127.0.0.1` của server, không nhận kết nối từ bên ngoài.",
+     "sua": "Truy cập qua reverse proxy (như Nginx trên server đẩy vào `127.0.0.1:8080`), hoặc chỉ mở `GatewayPorts clientspecified` khi có tường lửa bảo vệ chặt."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Chỉ mở đường hầm vào máy chủ và mạng bạn có quyền quản trị hoặc được phép. Tránh gắn địa chỉ `0.0.0.0` (như `-L 0.0.0.0:...` hoặc bật `GatewayPorts yes` cho `-R`) nếu chưa có tường lửa chặn, vì bất kỳ ai trên mạng đều có thể kết nối vào cổng đó."
+    }
+   ],
+   "meo": [
+    "Nếu cần đường hầm chạy bền bỉ nhiều ngày và tự nối lại khi rớt mạng, hãy dùng `autossh` kết hợp cờ `-M 0` và `ServerAliveInterval`.",
+    "Khi đã đẩy đường hầm chạy nền bằng `-f`, tìm lại PID bằng `pgrep -f \"ssh -f -N\"` (Linux thêm `-a` để thấy cả dòng lệnh) rồi dùng `kill <PID>` để tắt."
+   ],
+   "khacBiet": "Cú pháp `-L`, `-R`, `-D`, `-N` giống hệt nhau trên Linux, macOS và Windows 10/11 (OpenSSH). Trên Windows, cờ `-f` chạy nền theo kiểu fork POSIX không hoạt động ổn định như Linux/macOS — hãy chạy không kèm `-f` trong một tab terminal riêng.",
+   "lienQuan": [
+    "ssh",
+    "autossh",
+    "sshd-t",
+    "ss-tulpn",
+    "kubectl-port-forward",
+    "curl"
+   ],
+   "muonLam": [
+    "tạo đường hầm ssh",
+    "chuyển tiếp cổng từ server về máy",
+    "truy cập database trên vps an toàn",
+    "tạo proxy socks5 bằng ssh"
+   ],
+   "tuKhoa": [
+    "ssh tunnel",
+    "port forwarding",
+    "socks5",
+    "local forward",
+    "remote forward",
+    "bastion"
+   ]
+  },
+  {
+   "slug": "ssh-keygen",
+   "ten": "ssh-keygen",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo cặp khóa SSH (public/private key), đổi mật khẩu bảo vệ khóa và xem dấu vân tay (fingerprint) của khóa.",
+   "moTa": "ssh-keygen là công cụ sinh cặp khóa bất đối xứng dùng cho đăng nhập SSH và xác thực Git (GitHub, GitLab) mà không cần gửi mật khẩu qua mạng. Cặp khóa gồm file private key (giữ bí mật tuyệt đối trên máy bạn) và file public key có đuôi `.pub` (đưa lên máy chủ hoặc GitHub). Ngoài tạo khóa, ssh-keygen còn đổi passphrase, kiểm tra vân tay khóa và xoá bản ghi host cũ trong `known_hosts`.",
+   "lienTuong": "Như thợ làm ổ khoá đánh cho bạn một bộ: ổ khoá (.pub) đem gắn ở cửa máy chủ, còn chìa khoá (private key) luôn cất kỹ trong túi mình.",
+   "cuPhap": [
+    "ssh-keygen -t <loại> [tuỳ chọn]",
+    "ssh-keygen -l -f <file_khóa>",
+    "ssh-keygen -R <host>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t <loại>",
+     "giai": "Chọn thuật toán tạo khóa. Khuyên dùng `ed25519` (ngắn, nhanh, an toàn); chỉ dùng `rsa` khi máy chủ quá cũ không hỗ trợ Ed25519."
+    },
+    {
+     "co": "-b <số_bit>",
+     "giai": "Độ dài khóa tính bằng bit — dùng cho `rsa` (nên đặt `4096`); khóa `ed25519` có độ dài cố định nên bỏ qua cờ này."
+    },
+    {
+     "co": "-C <ghi_chú>",
+     "giai": "Gắn nhãn ghi chú vào cuối file `.pub` để dễ nhận biết khóa của ai/máy nào, ví dụ `\"an@laptop\"`."
+    },
+    {
+     "co": "-f <đường_dẫn>",
+     "giai": "Đường dẫn lưu file private key (file public sẽ tự động được tạo cùng tên thêm đuôi `.pub`)."
+    },
+    {
+     "co": "-p",
+     "giai": "Đổi passphrase (mật khẩu bảo vệ khóa) của một private key đã có mà không phải tạo lại cặp khóa mới."
+    },
+    {
+     "co": "-l",
+     "giai": "Hiển thị dấu vân tay (fingerprint) của khóa, thường đi cùng `-f <file_khóa>`."
+    },
+    {
+     "co": "-R <host>",
+     "giai": "Xoá khóa máy chủ cũ của `<host>` khỏi `~/.ssh/known_hosts` (dùng khi máy chủ hợp lệ vừa được cài lại)."
+    },
+    {
+     "co": "-y",
+     "giai": "Trích xuất lại nội dung public key từ một private key nếu lỡ xoá nhầm file `.pub`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo cặp khóa Ed25519 chuẩn hiện đại",
+     "lenh": "ssh-keygen -t ed25519 -C \"an@example.com\"",
+     "giai": "Nhấn Enter để lưu vào đường dẫn mặc định `~/.ssh/id_ed25519`, sau đó đặt passphrase để bảo vệ private key.",
+     "ketQua": "Generating public/private ed25519 key pair.\nEnter file in which to save the key (/home/an/.ssh/id_ed25519): \nEnter passphrase (empty for no passphrase): \nEnter same passphrase again: \nYour identification has been saved in /home/an/.ssh/id_ed25519\nYour public key has been saved in /home/an/.ssh/id_ed25519.pub\nThe key fingerprint is:\nSHA256:9xK2pL7vQ4mR8wT1zB5cN3fH6jD0sY2aE4uG8iO1kP0 an@example.com"
+    },
+    {
+     "tieuDe": "Tạo cặp khóa riêng cho dự án công ty",
+     "lenh": "ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_work -C \"an-work\"",
+     "giai": "Lưu tách thành `id_ed25519_work` và `id_ed25519_work.pub` để không ghi đè khóa cá nhân."
+    },
+    {
+     "tieuDe": "Xem dấu vân tay (fingerprint) của một file khóa",
+     "lenh": "ssh-keygen -l -f ~/.ssh/id_ed25519.pub",
+     "giai": "Dùng để đối chiếu xem khóa trên máy mình có khớp với khóa đã đăng ký trên GitHub hoặc máy chủ hay không.",
+     "ketQua": "256 SHA256:9xK2pL7vQ4mR8wT1zB5cN3fH6jD0sY2aE4uG8iO1kP0 an@example.com (ED25519)"
+    },
+    {
+     "tieuDe": "Đổi passphrase bảo vệ khóa hiện có",
+     "lenh": "ssh-keygen -p -f ~/.ssh/id_ed25519",
+     "giai": "Đổi mật khẩu mã hoá file private key cục bộ mà không cần cập nhật lại public key trên các máy chủ."
+    },
+    {
+     "tieuDe": "Xoá host key cũ trong known_hosts khi cài lại VPS",
+     "lenh": "ssh-keygen -R 203.0.113.10",
+     "giai": "Gỡ sạch bản ghi cũ của `203.0.113.10` (kể cả khi tên host đã bị băm) và tự tạo bản sao lưu `known_hosts.old`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Saving key \"/home/an/.ssh/id_ed25519\" failed: No such file or directory",
+     "nguyenNhan": "Thư mục cha trong đường dẫn `-f` chưa tồn tại.",
+     "sua": "Tạo sẵn thư mục với quyền đúng: `mkdir -p ~/.ssh && chmod 700 ~/.ssh` rồi chạy lại `ssh-keygen`."
+    },
+    {
+     "loi": "Load key \"/home/an/.ssh/id_ed25519\": incorrect passphrase supplied to decrypt private key",
+     "nguyenNhan": "Gõ sai passphrase khi `ssh` nạp khoá (thông báo như trên) hoặc khi `ssh-keygen -p` (báo `Failed to load key …: incorrect passphrase supplied to decrypt private key`). `ssh-add` thì báo `Bad passphrase, try again for …` và hỏi lại.",
+     "sua": "Kiểm tra lại Caps Lock/bộ gõ tiếng Việt. Passphrase không thể khôi phục; nếu quên hẳn, bạn phải tạo cặp khóa mới và cài lại lên server/GitHub."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "TUYỆT ĐỐI không gửi qua chat, không tải lên máy chủ và không commit lên Git file private key (file KHÔNG có đuôi `.pub`, ví dụ `id_ed25519`). Chỉ chia sẻ file public key có đuôi `.pub`."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Nếu file khoá đã tồn tại, `ssh-keygen` hỏi `Overwrite (y/n)?` — trả lời `y` là khoá cũ mất vĩnh viễn và mọi máy chủ/GitHub đang tin khoá đó sẽ không vào được nữa. Muốn có khoá mới, đặt tên khác bằng `-f ~/.ssh/id_ed25519_moi`."
+    }
+   ],
+   "meo": [
+    "Luôn đặt passphrase cho private key, sau đó dùng `ssh-agent` và `ssh-add` để chỉ phải gõ một lần mỗi phiên làm việc.",
+    "Nếu lỡ xoá mất file `.pub`, tái tạo lại từ private key bằng `ssh-keygen -y -f ~/.ssh/id_ed25519 > ~/.ssh/id_ed25519.pub`."
+   ],
+   "khacBiet": "Hoạt động giống hệt nhau trên Linux, macOS và Windows 10/11 (PowerShell/CMD). Mặc định khóa lưu tại `~/.ssh/` trên Linux/macOS và `C:\\Users\\<ten>\\.ssh\\` trên Windows.",
+   "lienQuan": [
+    "ssh",
+    "ssh-copy-id",
+    "ssh-agent",
+    "ssh-add",
+    "ssh-keyscan",
+    "chmod"
+   ],
+   "muonLam": [
+    "tạo khóa ssh",
+    "tạo ssh key cho github",
+    "đổi mật khẩu khóa ssh",
+    "xoá host cũ trong known_hosts"
+   ],
+   "tuKhoa": [
+    "ssh-keygen",
+    "ed25519",
+    "rsa",
+    "public key",
+    "private key",
+    "fingerprint",
+    "known_hosts"
+   ]
+  },
+  {
+   "slug": "ssh-copy-id",
+   "ten": "ssh-copy-id",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chép public key lên máy chủ từ xa và tự đặt đúng quyền thư mục để từ sau đăng nhập SSH không cần mật khẩu.",
+   "moTa": "ssh-copy-id tự động nối dòng public key của bạn vào file `~/.ssh/authorized_keys` trên máy chủ từ xa. Điểm hay nhất là nó tự tạo thư mục `~/.ssh`, kiểm tra tránh ghi trùng khóa và thiết lập chuẩn quyền truy cập (`700` và `600`), giúp tránh gần hết các lỗi quyền hay gặp khi tự copy-paste bằng tay. Sau khi chạy thành công một lần, mọi lần `ssh`, `scp`, `rsync` sau đó sẽ xác thực thẳng bằng khóa.",
+   "lienTuong": "Như gọi thợ đem ổ khoá mới của bạn tới lắp chuẩn chỉnh lên cửa văn phòng, đỡ lo tự lắp ngược khiến khoá không mở được.",
+   "cuPhap": [
+    "ssh-copy-id [tuỳ chọn] [user@]host"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i <file_pub_key>",
+     "giai": "Chỉ định chính xác file public key muốn chép lên server, ví dụ `-i ~/.ssh/id_ed25519.pub`. Nếu bỏ qua, lệnh lấy khóa từ `ssh-agent` hoặc khóa mặc định."
+    },
+    {
+     "co": "-p <cổng>",
+     "giai": "Kết nối tới cổng SSH khác 22 trên máy chủ từ xa."
+    },
+    {
+     "co": "-f",
+     "giai": "Chế độ ép buộc (force) — chép thẳng public key lên mà không kiểm tra trước xem khóa đã đăng nhập được hay chưa."
+    },
+    {
+     "co": "-n",
+     "giai": "Chạy thử (dry-run) — chỉ in ra danh sách khóa sẽ được cài mà không sửa gì trên máy chủ."
+    },
+    {
+     "co": "-o <tuỳ_chọn_ssh>",
+     "giai": "Truyền thêm tuỳ chọn cho lệnh `ssh` bên dưới, ví dụ `-o ProxyJump=bastion@203.0.113.5`."
+    },
+    {
+     "co": "-s",
+     "giai": "Dùng giao thức SFTP để cập nhật `authorized_keys` thay vì chạy lệnh shell từ xa (hữu ích khi tài khoản bị giới hạn shell)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài khóa Ed25519 lên VPS mới để bỏ gõ mật khẩu",
+     "lenh": "ssh-copy-id -i ~/.ssh/id_ed25519.pub ubuntu@203.0.113.10",
+     "giai": "Nhập mật khẩu tài khoản `ubuntu` một lần duy nhất; từ lần sau `ssh ubuntu@203.0.113.10` sẽ dùng khóa.",
+     "ketQua": "/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: \"/home/an/.ssh/id_ed25519.pub\"\n/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed\n/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys\nubuntu@203.0.113.10's password: \n\nNumber of key(s) added: 1\n\nNow try logging into the machine, with:   \"ssh 'ubuntu@203.0.113.10'\"\nand check to make sure that only the key(s) you wanted were added."
+    },
+    {
+     "tieuDe": "Cài khóa khi máy chủ dùng cổng SSH khác 22",
+     "lenh": "ssh-copy-id -p 2222 -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10",
+     "giai": "Truyền `-p 2222` (chữ thường, giống `ssh`) để kết nối đúng cổng SSH đang mở trên máy chủ."
+    },
+    {
+     "tieuDe": "Chạy thử xem khóa nào sẽ được chép (-n)",
+     "lenh": "ssh-copy-id -n -i ~/.ssh/id_ed25519.pub ubuntu@203.0.113.10",
+     "giai": "Kiểm tra trước danh sách khóa mà không ghi gì lên máy chủ (vẫn đăng nhập thử để lọc khoá đã có, nên có thể bị hỏi mật khẩu).",
+     "ketQua": "/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: \"/home/an/.ssh/id_ed25519.pub\"\n/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed\n/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys\n=-=-=-=-=-=-=-=\nWould have added the following key(s):\n\nssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... an@example.com\n=-=-=-=-=-=-=-="
+    },
+    {
+     "tieuDe": "Chép khóa lên máy nội bộ đi qua bastion",
+     "lenh": "ssh-copy-id -i ~/.ssh/id_ed25519.pub -o ProxyJump=bastion@203.0.113.5 app@192.168.1.25",
+     "giai": "Dùng `-o ProxyJump=...` để cài khóa vào máy không có IP công khai."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "/usr/bin/ssh-copy-id: ERROR: No identities found",
+     "nguyenNhan": "Bạn chưa tạo cặp khóa SSH hoặc khóa được lưu với tên không phải mặc định.",
+     "sua": "Tạo khóa mới bằng `ssh-keygen -t ed25519` hoặc chỉ rõ đường dẫn bằng `-i ~/.ssh/ten_khoa.pub`."
+    },
+    {
+     "loi": "Permission denied (publickey).",
+     "nguyenNhan": "Máy chủ đã tắt đăng nhập bằng mật khẩu (`PasswordAuthentication no`), nên `ssh-copy-id` không thể hỏi mật khẩu để tự chép khóa mới vào.",
+     "sua": "Nếu còn một khoá cũ đăng nhập được, `ssh-copy-id` sẽ tự dùng nó (khoá mặc định hoặc khoá trong `ssh-agent`), hoặc chỉ rõ bằng `-o IdentityFile=~/.ssh/khoa_cu`; nếu là VPS cloud mới tạo, dán public key qua giao diện web console của nhà cung cấp."
+    },
+    {
+     "loi": "/usr/bin/ssh-copy-id: WARNING: All keys were skipped because they already exist on the remote system.",
+     "nguyenNhan": "Public key bạn chọn đã nằm sẵn trong `~/.ssh/authorized_keys` của máy chủ rồi.",
+     "sua": "Không cần chép lại, bạn có thể thử đăng nhập ngay bằng `ssh -i ~/.ssh/id_ed25519 user@host`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu bạn lỡ truyền file private key vào `-i` (thiếu đuôi `.pub`), `ssh-copy-id` thông minh sẽ tự thêm `.pub` để chỉ gửi public key — nhưng vẫn nên tập thói quen gõ rõ đuôi `.pub`.",
+    "Sau khi thử đăng nhập bằng khóa thành công ở một cửa sổ terminal mới, bạn có thể tắt đăng nhập mật khẩu trong `/etc/ssh/sshd_config` để chống dò mật khẩu."
+   ],
+   "khacBiet": "Có sẵn trên Linux và macOS (OpenSSH). Windows KHÔNG có sẵn lệnh `ssh-copy-id`; trong PowerShell hãy dùng lệnh thay thế: `Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh ubuntu@203.0.113.10 \"mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys\"`.",
+   "lienQuan": [
+    "ssh-keygen",
+    "ssh",
+    "ssh-add",
+    "chmod",
+    "sshd-t"
+   ],
+   "muonLam": [
+    "đăng nhập ssh không cần mật khẩu",
+    "chép public key lên server",
+    "thêm khóa vào authorized_keys",
+    "cài ssh key lên vps"
+   ],
+   "tuKhoa": [
+    "ssh-copy-id",
+    "authorized_keys",
+    "public key",
+    "passwordless",
+    "ssh"
+   ]
+  },
+  {
+   "slug": "ssh-agent",
+   "ten": "ssh-agent",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tiến trình chạy nền giữ private key đã giải mã trong RAM để dùng SSH nhiều lần mà không phải gõ lại passphrase.",
+   "moTa": "ssh-agent là tiến trình quản lý xác thực chạy nền của OpenSSH. Khi bạn đặt passphrase cho private key (điều rất nên làm để bảo vệ khóa nếu máy bị đánh cắp), việc phải gõ lại passphrase mỗi lần `ssh` hay `git push` sẽ khá bất tiện. ssh-agent giữ khóa đã giải mã an toàn trong bộ nhớ RAM và cung cấp biến môi trường `SSH_AUTH_SOCK` để `ssh`, `scp`, `git` tự động hỏi ký xác thực thay bạn.",
+   "lienTuong": "Như người quản gia giữ chùm chìa khoá trong giờ làm việc: sáng sớm bạn mở két giao chìa một lần, cả ngày cần mở cửa phòng nào quản gia mở hộ, hết giờ thì trả lại.",
+   "cuPhap": [
+    "eval \"$(ssh-agent -s)\"",
+    "ssh-agent [tuỳ chọn] [lệnh [tham_số...]]",
+    "eval \"$(ssh-agent -k)\""
+   ],
+   "tuyChon": [
+    {
+     "co": "-s",
+     "giai": "Xuất lệnh gán biến môi trường theo cú pháp Bourne shell (`sh`, `bash`, `zsh`) để truyền vào `eval`."
+    },
+    {
+     "co": "-c",
+     "giai": "Xuất lệnh gán biến môi trường theo cú pháp C-shell (`csh`, `tcsh`)."
+    },
+    {
+     "co": "-k",
+     "giai": "Tắt tiến trình `ssh-agent` hiện tại (dựa theo `SSH_AGENT_PID`) và xuất lệnh `unset` để dọn biến môi trường."
+    },
+    {
+     "co": "-t <thời_gian>",
+     "giai": "Đặt thời hạn mặc định lưu khóa trong RAM (ví dụ `-t 1h` hoặc `-t 3600` giây); hết giờ khóa tự bị xoá khỏi bộ nhớ."
+    },
+    {
+     "co": "-a <đường_dẫn_socket>",
+     "giai": "Gắn `ssh-agent` vào một đường dẫn Unix socket cố định thay vì tạo đường dẫn ngẫu nhiên."
+    },
+    {
+     "co": "-D",
+     "giai": "Chạy ở tiền cảnh (foreground), không tách nền — phù hợp khi quản lý bởi systemd user service."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khởi chạy ssh-agent trong phiên bash/zsh hiện tại",
+     "lenh": "eval \"$(ssh-agent -s)\"",
+     "giai": "Khởi chạy tiến trình nền và nạp ngay `SSH_AUTH_SOCK`, `SSH_AGENT_PID` vào shell hiện tại để sẵn sàng gọi `ssh-add`.",
+     "ketQua": "Agent pid 14829"
+    },
+    {
+     "tieuDe": "Xem các câu lệnh biến môi trường mà ssh-agent sinh ra",
+     "lenh": "ssh-agent -s",
+     "giai": "Minh hoạ lý do cần bọc `eval`: chạy trực tiếp `ssh-agent -s` chỉ in lệnh ra màn hình chứ chưa áp dụng vào shell.",
+     "ketQua": "SSH_AUTH_SOCK=/tmp/ssh-k9TqW2xLbN7e/agent.14835; export SSH_AUTH_SOCK;\nSSH_AGENT_PID=14836; export SSH_AGENT_PID;\necho Agent pid 14836;"
+    },
+    {
+     "tieuDe": "Khởi chạy agent tự quên khóa sau 4 giờ",
+     "lenh": "eval \"$(ssh-agent -s -t 4h)\"",
+     "giai": "Tăng an toàn trên máy dùng chung: mọi khóa nạp vào sẽ tự bị gỡ khỏi RAM sau 4 tiếng."
+    },
+    {
+     "tieuDe": "Chạy một lệnh trong agent tạm rồi tự tắt sạch",
+     "lenh": "ssh-agent bash -c \"ssh-add ~/.ssh/id_ed25519 && git pull\"",
+     "giai": "Rất gọn cho script triển khai hoặc CI/CD vì `ssh-agent` tự kết thúc ngay khi `git pull` xong, không để lại tiến trình thừa."
+    },
+    {
+     "tieuDe": "Tắt ssh-agent của phiên hiện tại",
+     "lenh": "eval \"$(ssh-agent -k)\"",
+     "giai": "Chấm dứt tiến trình `ssh-agent` và dọn sạch biến `SSH_AUTH_SOCK`, `SSH_AGENT_PID`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Could not open a connection to your authentication agent.",
+     "nguyenNhan": "Bạn gọi `ssh-add` khi chưa khởi chạy agent, hoặc chỉ gõ `ssh-agent -s` mà quên bọc trong `eval \"$(...)\"` nên shell chưa có biến `SSH_AUTH_SOCK`.",
+     "sua": "Chạy `eval \"$(ssh-agent -s)\"` rồi gọi lại `ssh-add ~/.ssh/id_ed25519`."
+    },
+    {
+     "loi": "SSH_AGENT_PID not set, cannot kill agent",
+     "nguyenNhan": "Chạy `ssh-agent -k` ở cửa sổ terminal khác không kế thừa `SSH_AGENT_PID`, hoặc `ssh-agent` đang do hệ điều hành (macOS launchd / Linux desktop) quản lý.",
+     "sua": "Nếu chỉ muốn xoá khóa khỏi bộ nhớ mà không cần tắt agent hệ thống, dùng `ssh-add -D`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Nếu bạn mở nhiều tab terminal trên Linux và mỗi tab lại chạy `eval \"$(ssh-agent -s)\"`, máy sẽ đẻ ra nhiều tiến trình `ssh-agent` trùng lặp — hãy kiểm tra `echo $SSH_AUTH_SOCK` trước khi khởi chạy thêm.",
+    "Trong script tự động hoá, cú pháp `ssh-agent sh -c '...'` là cách sạch nhất để agent tự tắt khi xong việc."
+   ],
+   "khacBiet": "macOS đã tự khởi chạy sẵn một `ssh-agent` hệ thống cho mỗi phiên đăng nhập (biến `SSH_AUTH_SOCK` có sẵn). Trên Windows 10/11, OpenSSH không dùng `eval \"$(ssh-agent -s)\"` mà chạy `ssh-agent` dưới dạng Windows Service: bật trong PowerShell quyền Administrator bằng `Set-Service -Name ssh-agent -StartupType Automatic; Start-Service ssh-agent`.",
+   "lienQuan": [
+    "ssh-add",
+    "ssh-keygen",
+    "ssh",
+    "export",
+    "env"
+   ],
+   "muonLam": [
+    "khởi chạy ssh-agent",
+    "không phải nhập lại passphrase ssh",
+    "giữ khóa ssh trong bộ nhớ",
+    "tắt ssh-agent"
+   ],
+   "tuKhoa": [
+    "ssh-agent",
+    "SSH_AUTH_SOCK",
+    "passphrase",
+    "agent",
+    "ssh"
+   ]
+  },
+  {
+   "slug": "ssh-add",
+   "ten": "ssh-add",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Nạp, liệt kê hoặc gỡ bỏ private key trong bộ nhớ của ssh-agent để dùng SSH/Git mà không phải nhập lại passphrase.",
+   "moTa": "ssh-add là công cụ điều khiển `ssh-agent`. Bạn dùng nó để giải mã private key một lần rồi giao vào bộ nhớ của agent, xem danh sách khóa nào đang được nạp, hoặc xoá sạch khóa khỏi bộ nhớ khi rời khỏi máy. Trên macOS, ssh-add còn tích hợp trực tiếp với Apple Keychain để tự nhớ passphrase sau khi khởi động lại máy.",
+   "lienTuong": "Như thao tác đưa từng chiếc chìa khoá cho người quản gia (`ssh-agent`) giữ hộ, hỏi xem quản gia đang cầm những chìa nào, hoặc thu hồi lại hết.",
+   "cuPhap": [
+    "ssh-add [tuỳ chọn] [file_khóa...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l",
+     "giai": "Liệt kê dấu vân tay (fingerprint) của tất cả các khóa đang được nạp trong `ssh-agent`."
+    },
+    {
+     "co": "-L",
+     "giai": "In toàn bộ nội dung public key của các khóa đang nạp (tiện để copy dán nhanh)."
+    },
+    {
+     "co": "-d <file_khóa>",
+     "giai": "Gỡ một khóa cụ thể ra khỏi bộ nhớ `ssh-agent` (không xoá file trên ổ đĩa)."
+    },
+    {
+     "co": "-D",
+     "giai": "Gỡ toàn bộ các khóa đang có trong `ssh-agent`."
+    },
+    {
+     "co": "-t <thời_gian>",
+     "giai": "Đặt thời hạn sống cho khóa vừa nạp (ví dụ `-t 2h`, `-t 30m`); hết giờ agent tự quên khóa đó."
+    },
+    {
+     "co": "-c",
+     "giai": "Bắt buộc hỏi xác nhận mỗi khi có kết nối muốn dùng khóa này — rất nên dùng nếu bật agent forwarding (`ssh -A`)."
+    },
+    {
+     "co": "--apple-use-keychain",
+     "giai": "(chỉ macOS) Lưu passphrase vào Apple Keychain khi nạp khóa để lần khởi động lại sau không cần gõ lại."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Nạp private key Ed25519 vào ssh-agent",
+     "lenh": "ssh-add ~/.ssh/id_ed25519",
+     "giai": "Hỏi passphrase một lần rồi nạp khóa vào RAM để mọi lệnh `ssh` và `git` tiếp theo dùng tự động.",
+     "ketQua": "Enter passphrase for /home/an/.ssh/id_ed25519: \nIdentity added: /home/an/.ssh/id_ed25519 (an@example.com)"
+    },
+    {
+     "tieuDe": "Kiểm tra các khóa đang được nạp trong agent",
+     "lenh": "ssh-add -l",
+     "giai": "Rất hữu ích khi debug xem `ssh` hoặc `git` có đang nhìn thấy đúng khóa mình muốn hay không.",
+     "ketQua": "256 SHA256:9xK2pL7vQ4mR8wT1zB5cN3fH6jD0sY2aE4uG8iO1kP0 an@example.com (ED25519)"
+    },
+    {
+     "tieuDe": "Nạp khóa production với thời hạn tự xoá sau 2 giờ",
+     "lenh": "ssh-add -t 2h ~/.ssh/prod_ed25519",
+     "giai": "Sau 2 tiếng agent tự gỡ khóa production khỏi RAM để giảm rủi ro nếu quên khoá màn hình."
+    },
+    {
+     "tieuDe": "Xoá sạch toàn bộ khóa khỏi bộ nhớ agent",
+     "lenh": "ssh-add -D",
+     "giai": "Thu hồi mọi khóa đã giải mã khỏi RAM ngay lập tức (các file khóa trong `~/.ssh/` vẫn giữ nguyên)."
+    },
+    {
+     "tieuDe": "Nạp khóa và lưu passphrase vào Keychain (macOS)",
+     "lenh": "ssh-add --apple-use-keychain ~/.ssh/id_ed25519",
+     "giai": "Dành riêng cho macOS: lưu passphrase vào Keychain để dùng kèm `UseKeychain yes` trong `~/.ssh/config`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Could not open a connection to your authentication agent.",
+     "nguyenNhan": "Tiến trình `ssh-agent` chưa chạy hoặc biến `SSH_AUTH_SOCK` chưa được thiết lập.",
+     "sua": "Trên Linux chạy `eval \"$(ssh-agent -s)\"`; trên Windows bật dịch vụ trong PowerShell quyền Administrator bằng `Start-Service ssh-agent`."
+    },
+    {
+     "loi": "The agent has no identities.",
+     "nguyenNhan": "`ssh-agent` đang chạy bình thường nhưng bạn chưa nạp bất kỳ khóa nào vào.",
+     "sua": "Chạy `ssh-add ~/.ssh/id_ed25519` để nạp khóa cần dùng."
+    },
+    {
+     "loi": "Permissions 0644 for '/home/an/.ssh/id_ed25519' are too open.",
+     "nguyenNhan": "Quyền file private key quá rộng khiến `ssh-add` từ chối đọc để bảo vệ bí mật khóa.",
+     "sua": "Đặt lại quyền chỉ chủ sở hữu được đọc/ghi: `chmod 600 ~/.ssh/id_ed25519`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm dòng `AddKeysToAgent yes` vào `~/.ssh/config` để `ssh` tự động nạp khóa vào agent ngay lần đầu bạn dùng mà không phải nhớ gõ `ssh-add`.",
+    "Nếu nạp nhiều khóa vào agent, `ssh` thử lần lượt từng khoá và server (mặc định `MaxAuthTries 6`) có thể cắt với `Too many authentication failures`; hãy dọn bằng `ssh-add -D` hoặc đặt `IdentitiesOnly yes` kèm `IdentityFile` cho từng Host trong `~/.ssh/config`."
+   ],
+   "khacBiet": "Chạy trực tiếp trên Linux, macOS và Windows 10/11 (khi dịch vụ `ssh-agent` đang chạy). Riêng macOS có thêm cờ `--apple-use-keychain` và `--apple-load-keychain` để đồng bộ passphrase với Keychain.",
+   "lienQuan": [
+    "ssh-agent",
+    "ssh-keygen",
+    "ssh",
+    "ssh-copy-id",
+    "chmod"
+   ],
+   "muonLam": [
+    "nạp ssh key vào agent",
+    "xem các khóa ssh đang dùng",
+    "xoá khóa khỏi ssh-agent",
+    "lưu passphrase ssh trên macos"
+   ],
+   "tuKhoa": [
+    "ssh-add",
+    "ssh-agent",
+    "keychain",
+    "identity",
+    "passphrase"
+   ]
+  },
+  {
+   "slug": "ssh-keyscan",
+   "ten": "ssh-keyscan",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Thu thập public host key của máy chủ SSH mà không cần đăng nhập, dùng để kiểm tra vân tay hoặc chuẩn bị known_hosts.",
+   "moTa": "ssh-keyscan kết nối tới cổng SSH của một hoặc nhiều máy chủ để lấy public host key (khóa nhận diện của chính máy chủ đó) mà không cần tài khoản đăng nhập. Kết quả xuất ra đúng chuẩn file `~/.ssh/known_hosts`, thường dùng khi kiểm tra dấu vân tay máy chủ trước khi tin cậy hoặc chuẩn bị danh sách `known_hosts` cho hệ thống tự động hoá/CI. Lưu ý lệnh chỉ lấy khóa mà không tự chứng thực máy chủ có thật hay bị giả mạo.",
+   "lienTuong": "Như đứng ngoài cổng chép lại biển số nhà của một dãy văn phòng — tiện để ghi sổ nhanh, nhưng bạn vẫn cần đối chiếu với giấy tờ chính chủ để chắc chắn không ai treo biển giả.",
+   "cuPhap": [
+    "ssh-keyscan [tuỳ chọn] <host...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t <loại>",
+     "giai": "Chỉ lấy loại khóa chỉ định (`ed25519`, `ecdsa`, `rsa`; nối nhiều loại bằng dấu phẩy như `-t ed25519,rsa`)."
+    },
+    {
+     "co": "-p <cổng>",
+     "giai": "Quét cổng SSH khác 22 trên máy chủ mục tiêu."
+    },
+    {
+     "co": "-H",
+     "giai": "Băm (hash) tên host/IP trong kết quả xuất ra để tránh lộ danh sách máy chủ nếu file `known_hosts` bị người khác đọc."
+    },
+    {
+     "co": "-T <giây>",
+     "giai": "Đặt thời gian chờ tối đa (timeout) khi kết nối tới máy chủ (mặc định 5 giây)."
+    },
+    {
+     "co": "-f <file>",
+     "giai": "Đọc danh sách nhiều máy chủ từ một file văn bản (mỗi dòng một host/IP) để thu thập song song."
+    },
+    {
+     "co": "-4, -6",
+     "giai": "Ép chỉ kết nối qua IPv4 (`-4`) hoặc IPv6 (`-6`)."
+    },
+    {
+     "co": "-D",
+     "giai": "In host key dưới dạng bản ghi DNS `SSHFP` thay vì định dạng `known_hosts`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Lấy host key Ed25519 của một máy chủ",
+     "lenh": "ssh-keyscan -t ed25519 203.0.113.10 2>/dev/null",
+     "giai": "Thu thập khóa công khai nhận diện máy chủ và ẩn dòng chú thích trên `stderr` để lấy gọn dòng `known_hosts`.",
+     "ketQua": "203.0.113.10 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHq7bW2kX9pLm4RvT1sYc8NfJ3dQe6ZaU0oG5hVy2iKx"
+    },
+    {
+     "tieuDe": "Xem dấu vân tay (fingerprint) của máy chủ để đối chiếu an toàn",
+     "lenh": "ssh-keyscan -t ed25519 github.com 2>/dev/null | ssh-keygen -lf -",
+     "giai": "Nối sang `ssh-keygen -lf -` để in dấu vân tay SHA256 rồi đối chiếu với tài liệu chính thức của dịch vụ trước khi tin cậy.",
+     "ketQua": "256 SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU github.com (ED25519)"
+    },
+    {
+     "tieuDe": "Quét cổng SSH riêng 2222 và băm tên host",
+     "lenh": "ssh-keyscan -H -p 2222 -t ed25519 203.0.113.10 >> ~/.ssh/known_hosts",
+     "giai": "Dùng trong mạng tin cậy của bạn khi máy chủ chạy cổng 2222; `-H` giúp ẩn IP thật trong file `known_hosts`."
+    },
+    {
+     "tieuDe": "Thu thập host key của nhiều máy chủ mình quản lý từ file danh sách",
+     "lenh": "ssh-keyscan -t ed25519 -T 3 -f servers.txt > known_hosts_staging",
+     "giai": "Đọc danh sách host từ `servers.txt`, quét song song với timeout 3 giây và lưu vào file tạm để kiểm duyệt."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "getaddrinfo badhost.example.com: Name or service not known",
+     "nguyenNhan": "Tên miền gõ sai chính tả hoặc DNS không phân giải được (trên macOS phần sau là `nodename nor servname provided, or not known`).",
+     "sua": "Kiểm tra lại tên miền bằng `dig` hoặc truyền trực tiếp địa chỉ IP."
+    },
+    {
+     "loi": "Lệnh chạy xong nhưng không in ra dòng khóa nào",
+     "nguyenNhan": "Cổng SSH bị tường lửa chặn, hết timeout 5 giây, hoặc máy chủ không cấu hình loại khóa bạn lọc bằng `-t`.",
+     "sua": "Kiểm tra lại cổng bằng `-p`, tăng `-T 10`, hoặc bỏ `-t` để xem máy chủ đang cung cấp những loại khóa nào."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`ssh-keyscan` KHÔNG tự xác minh danh tính máy chủ — nếu ghi mù kết quả vào `~/.ssh/known_hosts` trên mạng không tin cậy, kẻ tấn công trung gian (MITM) có thể tráo khóa giả. Hãy luôn đối chiếu fingerprint qua kênh độc lập (console nhà cung cấp hoặc tài liệu chính thức) và chỉ quét các máy chủ bạn sở hữu hoặc được phép."
+    }
+   ],
+   "meo": [
+    "Trong pipeline CI/CD (GitHub Actions, GitLab CI), cách an toàn nhất là ghim sẵn nội dung `known_hosts` đã kiểm tra vào biến cấu hình thay vì chạy `ssh-keyscan` trực tiếp mỗi lần deploy.",
+    "Dòng chú thích bắt đầu bằng `#` được in ra `stderr`, nên chuyển hướng `2>/dev/null` nếu cần lọc sạch đầu ra."
+   ],
+   "khacBiet": "Có sẵn trong bộ OpenSSH trên Linux, macOS và Windows 10/11 với cú pháp hoàn toàn giống nhau.",
+   "lienQuan": [
+    "ssh-keygen",
+    "ssh",
+    "sshd-t",
+    "dig",
+    "nc"
+   ],
+   "muonLam": [
+    "lấy host key của server",
+    "thêm server vào known_hosts tự động",
+    "kiểm tra fingerprint ssh của máy chủ",
+    "chuẩn bị known_hosts cho ci cd"
+   ],
+   "tuKhoa": [
+    "ssh-keyscan",
+    "known_hosts",
+    "host key",
+    "fingerprint",
+    "sshfp",
+    "ci"
+   ]
+  },
+  {
+   "slug": "scp",
+   "ten": "scp",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Sao chép file hoặc thư mục giữa máy mình và máy chủ từ xa qua đường truyền SSH mã hoá.",
+   "moTa": "scp (Secure Copy) hoạt động giống lệnh `cp` nhưng đường dẫn nguồn hoặc đích có thể nằm trên máy chủ từ xa theo dạng `user@host:/duong/dan`. Toàn bộ dữ liệu và thông tin xác thực đều đi qua kết nối SSH được mã hoá nên an toàn trên mạng công cộng. Lệnh rất tiện để đẩy nhanh một file cấu hình, bản sao lưu hoặc tải file log từ VPS về máy.",
+   "lienTuong": "Như gửi bưu kiện niêm phong bảo mật giữa bàn làm việc ở nhà và văn phòng từ xa — chỉ cần ghi rõ địa chỉ gửi và địa chỉ nhận.",
+   "cuPhap": [
+    "scp [tuỳ chọn] <file_máy> [user@]host:<đường_dẫn_xa>",
+    "scp [tuỳ chọn] [user@]host:<đường_dẫn_xa> <đường_dẫn_máy>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r",
+     "giai": "Sao chép đệ quy (recursive) toàn bộ thư mục và mọi file/thư mục con bên trong."
+    },
+    {
+     "co": "-P <cổng>",
+     "giai": "Chỉ định cổng SSH khác 22. Chú ý chữ `P` VIẾT HOA (khác `ssh` dùng `-p` thường)."
+    },
+    {
+     "co": "-i <file_khóa>",
+     "giai": "Chỉ định file private key dùng để xác thực."
+    },
+    {
+     "co": "-p",
+     "giai": "Giữ nguyên thời gian chỉnh sửa (mtime), thời gian truy cập và quyền truy cập của file gốc (chữ `p` viết thường)."
+    },
+    {
+     "co": "-C",
+     "giai": "Bật nén dữ liệu trên đường truyền — giúp tăng tốc rõ rệt với file văn bản, log, SQL dump."
+    },
+    {
+     "co": "-J <jump_host>",
+     "giai": "Chép file xuyên qua máy chủ trung gian (ProxyJump)."
+    },
+    {
+     "co": "-l <kbps>",
+     "giai": "Giới hạn băng thông truyền tải tối đa (tính bằng Kbit/giây) để tránh làm nghẽn mạng máy chủ."
+    },
+    {
+     "co": "-O",
+     "giai": "Dùng giao thức SCP cổ điển thay cho SFTP — chỉ cần khi chép với thiết bị mạng hoặc server cũ không bật SFTP."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đẩy một file sao lưu từ máy mình lên máy chủ",
+     "lenh": "scp ./backup.sql.gz deploy@203.0.113.10:/var/backups/",
+     "giai": "Chép file `backup.sql.gz` vào thư mục `/var/backups/` trên máy chủ `203.0.113.10`.",
+     "ketQua": "backup.sql.gz                                 100%   14MB  11.2MB/s   00:01"
+    },
+    {
+     "tieuDe": "Tải một file log từ máy chủ về thư mục hiện tại",
+     "lenh": "scp deploy@203.0.113.10:/var/log/app/error.log ./",
+     "giai": "Đảo vị trí nguồn là đường dẫn trên server, đích là `./` (thư mục hiện tại trên máy bạn)."
+    },
+    {
+     "tieuDe": "Chép cả thư mục qua cổng 2222 kèm nén và khóa riêng",
+     "lenh": "scp -r -C -P 2222 -i ~/.ssh/prod_ed25519 ./dist deploy@203.0.113.10:/var/www/app/",
+     "giai": "Kết hợp `-r` cho thư mục, `-C` để nén, `-P` viết hoa cho cổng và `-i` chỉ định khóa."
+    },
+    {
+     "tieuDe": "Tải nhiều file log theo ký tự đại diện từ server",
+     "lenh": "scp \"deploy@203.0.113.10:/var/log/nginx/*.log\" ./logs/",
+     "giai": "Bọc dấu ngoặc kép quanh đường dẫn xa để shell máy mình không mở rộng nhầm ký tự `*`.",
+     "ketQua": "access.log                                    100%  420KB   4.1MB/s   00:00\nerror.log                                     100%   12KB 610.0KB/s   00:00"
+    },
+    {
+     "tieuDe": "Chép file vào máy nội bộ qua bastion và giới hạn băng thông 5 Mbit/s",
+     "lenh": "scp -J bastion@203.0.113.5 -l 5000 ./release.tar.gz app@192.168.1.25:/tmp/",
+     "giai": "`-l 5000` giới hạn ở mức 5000 Kbit/giây (~625 KB/s) để không ảnh hưởng lưu lượng người dùng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "scp: ./dist: not a regular file",
+     "nguyenNhan": "Bạn đang cố chép một thư mục nhưng quên thêm cờ `-r`.",
+     "sua": "Thêm `-r` vào lệnh: `scp -r ./dist deploy@203.0.113.10:/var/www/app/`."
+    },
+    {
+     "loi": "scp: dest open \"/etc/nginx/site.conf\": Permission denied",
+     "nguyenNhan": "Tài khoản SSH đang dùng không có quyền ghi trực tiếp vào thư mục hệ thống như `/etc` hay `/var/www`.",
+     "sua": "Chép lên `/tmp/` trước, sau đó `ssh` vào máy chủ và di chuyển bằng `sudo mv /tmp/site.conf /etc/nginx/`."
+    },
+    {
+     "loi": "scp: stat local \"2222\": No such file or directory (khi gõ nhầm scp -p 2222 ...)",
+     "nguyenNhan": "Nhầm giữa `-p` thường (giữ thời gian/quyền file) và `-P` hoa (chọn cổng SSH) nên `scp` tưởng `2222` là tên file nguồn trên máy mình. Với `scp -O` (giao thức cũ) thông báo là `2222: No such file or directory`.",
+     "sua": "Đổi sang chữ `P` viết hoa: `scp -P 2222 ...`."
+    },
+    {
+     "loi": "subsystem request failed on channel 0",
+     "nguyenNhan": "OpenSSH hiện đại chạy `scp` qua giao thức SFTP ở tầng dưới, nhưng máy chủ/router cũ không bật SFTP subsystem.",
+     "sua": "Thêm cờ `-O` để dùng lại giao thức SCP cổ điển: `scp -O file.txt user@host:/tmp/`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`scp` ghi đè thẳng lên file trùng tên ở đích mà KHÔNG hỏi xác nhận. Luôn kiểm tra kỹ dấu hai chấm `:` sau tên máy chủ — nếu quên `:`, `scp` sẽ chép thành một file cục bộ có tên `user@host` ngay trên máy bạn."
+    }
+   ],
+   "meo": [
+    "Khi cần đồng bộ thư mục lớn nhiều lần (chỉ truyền phần thay đổi, loại trừ `node_modules`, tiếp tục nếu đứt mạng), hãy chuyển sang dùng `rsync`.",
+    "Nếu đã khai báo `Host prod` trong `~/.ssh/config`, bạn chỉ cần gõ `scp app.env prod:/tmp/` mà không cần lặp lại `-P` hay `-i`."
+   ],
+   "khacBiet": "Có sẵn trên Linux, macOS và Windows 10/11 (OpenSSH). Trên các bản OpenSSH mới, `scp` mặc định dùng giao thức SFTP ở tầng dưới cho an toàn hơn; nếu gặp thiết bị cũ không hỗ trợ SFTP, thêm cờ `-O`.",
+   "lienQuan": [
+    "rsync",
+    "sftp",
+    "ssh",
+    "cp",
+    "sshfs"
+   ],
+   "muonLam": [
+    "chép file lên server",
+    "tải file từ vps về máy",
+    "copy thư mục qua ssh",
+    "gửi file qua ssh cổng khác 22"
+   ],
+   "tuKhoa": [
+    "scp",
+    "secure copy",
+    "upload",
+    "download",
+    "ssh",
+    "file transfer"
+   ]
+  },
+  {
+   "slug": "sftp",
+   "ten": "sftp",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Phiên truyền file tương tác an toàn qua SSH — cho phép duyệt thư mục, tải lên/xuống và tải tiếp file dở dang.",
+   "moTa": "sftp (SSH File Transfer Protocol) mở một phiên làm việc tương tác tương tự FTP truyền thống nhưng mọi thao tác và dữ liệu đều chạy trong đường ống SSH đã mã hoá. Khi chưa nhớ chính xác đường dẫn file trên máy chủ, sftp tiện hơn `scp` vì bạn có thể `ls`, `cd` để tìm file rồi mới `get` (tải về) hoặc `put` (tải lên). Nó cũng hỗ trợ tiếp tục tải dở (`reget`/`reput`) và chạy tự động theo file kịch bản (`-b`).",
+   "lienTuong": "Như mở tủ hồ sơ trên máy chủ qua cửa kính an toàn: bạn lật tìm đúng tập tài liệu cần lấy rồi mới rút ra hoặc cất thêm vào.",
+   "cuPhap": [
+    "sftp [tuỳ chọn] [user@]host[:đường_dẫn]",
+    "sftp -b <file_lệnh> [user@]host"
+   ],
+   "tuyChon": [
+    {
+     "co": "-P <cổng>",
+     "giai": "Kết nối tới cổng SSH khác 22 (chữ `P` viết hoa, giống `scp`)."
+    },
+    {
+     "co": "-i <file_khóa>",
+     "giai": "Chỉ định file private key dùng để xác thực."
+    },
+    {
+     "co": "-b <file_lệnh>",
+     "giai": "Chế độ batch — tự động thực thi lần lượt các lệnh SFTP viết trong file (yêu cầu đăng nhập bằng SSH key không tương tác)."
+    },
+    {
+     "co": "-r",
+     "giai": "Tải đệ quy cả thư mục khi truyền file không tương tác (bên trong phiên dùng `get -r` hoặc `put -r`)."
+    },
+    {
+     "co": "-C",
+     "giai": "Bật nén dữ liệu trong lúc truyền."
+    },
+    {
+     "co": "-J <jump_host>",
+     "giai": "Kết nối SFTP qua máy chủ trung gian (ProxyJump)."
+    },
+    {
+     "co": "-l <kbps>",
+     "giai": "Giới hạn băng thông truyền tải tối đa tính bằng Kbit/giây."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở phiên SFTP tương tác, duyệt thư mục và tải file về",
+     "lenh": "sftp deploy@203.0.113.10",
+     "giai": "Sau khi thấy dấu nhắc `sftp>`, dùng `ls`/`cd` để tìm file trên server, `get` để tải về, `put` để tải lên và `bye` để thoát.",
+     "ketQua": "Connected to 203.0.113.10.\nsftp> ls\nbackups  releases  shared\nsftp> get backups/db.sql.gz\nFetching /home/deploy/backups/db.sql.gz to db.sql.gz\ndb.sql.gz                                     100%   14MB  10.5MB/s   00:01\nsftp> bye"
+    },
+    {
+     "tieuDe": "Kết nối qua cổng 2222 và vào thẳng thư mục đích",
+     "lenh": "sftp -P 2222 -i ~/.ssh/prod_ed25519 deploy@203.0.113.10:/var/www/html",
+     "giai": "Mở phiên tương tác và đứng sẵn ở `/var/www/html` trên máy chủ."
+    },
+    {
+     "tieuDe": "Tải nhanh một file mà không cần vào phiên tương tác",
+     "lenh": "sftp deploy@203.0.113.10:/var/backups/daily.tar.gz ./",
+     "giai": "Khi truyền đường dẫn trỏ thẳng tới một file, `sftp` tự tải về rồi thoát ngay.",
+     "ketQua": "Connected to 203.0.113.10.\nFetching /var/backups/daily.tar.gz to ./daily.tar.gz\ndaily.tar.gz                                  100%   48MB  14.2MB/s   00:03"
+    },
+    {
+     "tieuDe": "Chạy loạt lệnh đẩy/tải tự động từ file batch",
+     "lenh": "sftp -b deploy.sftp deploy@203.0.113.10",
+     "giai": "File `deploy.sftp` chứa các dòng như `cd /var/www/app` và `put -r ./dist`, chạy không cần người gõ tay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Received message too long 1416128883",
+     "nguyenNhan": "File `~/.bashrc` hoặc `~/.profile` trên máy chủ có lệnh `echo`/in thông điệp ra `stdout` khi phiên không tương tác khởi chạy, làm hỏng gói tin nhị phân của SFTP.",
+     "sua": "Chỉnh `~/.bashrc` trên máy chủ để chỉ in chữ khi là shell tương tác (kiểm tra `[[ $- == *i* ]]`) hoặc xoá dòng `echo` thừa."
+    },
+    {
+     "loi": "subsystem request failed on channel 0",
+     "nguyenNhan": "Máy chủ SSH chưa bật subsystem SFTP trong `/etc/ssh/sshd_config`.",
+     "sua": "Thêm dòng `Subsystem sftp internal-sftp` vào `/etc/ssh/sshd_config`, kiểm tra bằng `sshd -T` rồi reload dịch vụ `sshd`."
+    },
+    {
+     "loi": "Gõ cd/ls trong sftp> bị đổi thư mục server thay vì thư mục trên máy mình",
+     "nguyenNhan": "Trong phiên `sftp>`, lệnh không có tiền tố chạy trên SERVER, còn lệnh có chữ `l` (local) ở đầu mới chạy trên MÁY MÌNH.",
+     "sua": "Dùng `lpwd`, `lcd <thư_mục>`, `lls` để xem và đổi thư mục cục bộ trên máy bạn."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`put` ghi đè file trùng tên trên máy chủ và `get` ghi đè file trên máy mình mà không hỏi; `rm`/`rmdir` trong phiên `sftp>` xoá thật trên server (không có thùng rác). Kiểm tra `pwd`/`lpwd` trước khi chép hoặc xoá."
+    }
+   ],
+   "meo": [
+    "Khi file lớn bị đứt mạng giữa chừng, vào lại `sftp>` và dùng `reget <file>` (tải về tiếp) hoặc `reput <file>` (đẩy lên tiếp) để không phải truyền lại từ đầu.",
+    "Gõ `?` hoặc `help` ngay tại dấu nhắc `sftp>` để xem danh sách đầy đủ các lệnh con như `get`, `put`, `mkdir`, `rm`, `rename`, `chmod`."
+   ],
+   "khacBiet": "Có sẵn trong OpenSSH trên Linux, macOS và Windows 10/11 với bộ lệnh con bên trong phiên `sftp>` hoàn toàn giống nhau.",
+   "lienQuan": [
+    "scp",
+    "rsync",
+    "ssh",
+    "sshfs",
+    "sshd-t"
+   ],
+   "muonLam": [
+    "duyệt và tải file trên server qua ssh",
+    "tải tiếp file bị đứt mạng qua ssh",
+    "truyền file tự động bằng sftp batch",
+    "thay thế ftp không an toàn"
+   ],
+   "tuKhoa": [
+    "sftp",
+    "ftp",
+    "file transfer",
+    "ssh",
+    "reget",
+    "batch"
+   ]
+  },
+  {
+   "slug": "rsync",
+   "ten": "rsync",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đồng bộ file và thư mục cực nhanh (cục bộ hoặc qua SSH) bằng cách chỉ truyền phần dữ liệu thay đổi.",
+   "moTa": "rsync là công cụ sao lưu và đồng bộ tiêu chuẩn của kỹ sư hệ thống. Thay vì chép lại toàn bộ thư mục như `cp` hay `scp`, rsync so sánh kích thước, thời gian sửa đổi và thuật toán delta-transfer để chỉ gửi đúng những file hoặc khối dữ liệu mới thay đổi. Nó chạy mượt trên cùng một máy lẫn xuyên qua kết nối SSH, hỗ trợ lọc bỏ thư mục thừa và tiếp tục truyền khi rớt mạng.",
+   "lienTuong": "Như cập nhật cuốn sách in bằng cách chỉ gửi đúng mấy trang vừa sửa lỗi chính tả, thay vì photo lại toàn bộ cả nghìn trang.",
+   "cuPhap": [
+    "rsync [tuỳ chọn] <nguồn...> <đích>",
+    "rsync [tuỳ chọn] <nguồn> [user@]host:<đích>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a, --archive",
+     "giai": "Chế độ lưu trữ (gộp `-rlptgoD`) — sao chép đệ quy và giữ nguyên symlink, quyền, thời gian sửa đổi, chủ sở hữu."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In tên từng file đang được truyền và bảng tổng kết ở cuối."
+    },
+    {
+     "co": "-z, --compress",
+     "giai": "Nén dữ liệu khi truyền qua mạng (tiết kiệm băng thông cho mã nguồn/log; nên bỏ khi chép cục bộ hoặc file đã nén sẵn như `.zip`/`.mp4`)."
+    },
+    {
+     "co": "-h, --human-readable",
+     "giai": "Hiển thị dung lượng dễ đọc (`K`, `M`, `G`) thay vì số byte thô."
+    },
+    {
+     "co": "-n, --dry-run",
+     "giai": "Chạy thử mô phỏng — chỉ in ra những gì SẼ chép hoặc xoá mà không chạm vào dữ liệu thật. Luôn dùng trước khi chạy `--delete`."
+    },
+    {
+     "co": "--delete",
+     "giai": "Xoá các file ở thư mục đích nếu chúng không còn ở nguồn để hai bên giống hệt nhau (gương 1-1)."
+    },
+    {
+     "co": "-P",
+     "giai": "Gộp `--partial` (giữ lại file tải dở để lần sau nối tiếp) và `--progress` (hiện tiến độ từng file)."
+    },
+    {
+     "co": "--exclude=<mẫu>",
+     "giai": "Bỏ qua file/thư mục khớp mẫu, có thể lặp lại nhiều lần (ví dụ `--exclude='node_modules' --exclude='.git'`)."
+    },
+    {
+     "co": "-e <lệnh_shell>",
+     "giai": "Tuỳ biến lệnh kết nối từ xa, ví dụ `-e \"ssh -p 2222 -i ~/.ssh/prod_ed25519\"`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đồng bộ thư mục dự án sang ổ sao lưu cục bộ",
+     "lenh": "rsync -avh ./du-an/ /mnt/backup/du-an/",
+     "giai": "Dấu `/` cuối `./du-an/` nghĩa là chép toàn bộ NỘI DUNG bên trong `./du-an` vào `/mnt/backup/du-an/`.",
+     "ketQua": "sending incremental file list\nindex.ts\npackage.json\n\nsent 2.41K bytes  received 54 bytes  4.93K bytes/sec\ntotal size is 4.82K  speedup is 1.96"
+    },
+    {
+     "tieuDe": "Đẩy mã nguồn lên server qua SSH, loại trừ node_modules và .git",
+     "lenh": "rsync -avzP --exclude='node_modules' --exclude='.git' ./app/ deploy@203.0.113.10:/var/www/app/",
+     "giai": "Chỉ gửi các file mới sửa, bật nén `-z` và hiện tiến độ kèm hỗ trợ tải tiếp `-P`."
+    },
+    {
+     "tieuDe": "Chạy thử trước khi đồng bộ gương kèm --delete",
+     "lenh": "rsync -avhn --delete ./public/ deploy@203.0.113.10:/var/www/public/",
+     "giai": "Kiểm tra kỹ các dòng `deleting ...` xem có xoá nhầm gì không; thấy đúng hết mới bỏ cờ `-n` để chạy thật.",
+     "ketQua": "sending incremental file list\ndeleting old-banner.png\nassets/app.css\n\nsent 1.12K bytes  received 28 bytes  2.30K bytes/sec\ntotal size is 312.40K  speedup is 272.13 (DRY RUN)"
+    },
+    {
+     "tieuDe": "Đồng bộ qua cổng SSH riêng và file khóa riêng",
+     "lenh": "rsync -avz -e \"ssh -p 2222 -i ~/.ssh/prod_ed25519\" ./dist/ deploy@203.0.113.10:/var/www/site/",
+     "giai": "Truyền cấu hình cổng và private key cho SSH thông qua cờ `-e`."
+    },
+    {
+     "tieuDe": "Tải file sao lưu lớn về máy, giới hạn băng thông 5000 KB/s",
+     "lenh": "rsync -avP --bwlimit=5000 deploy@203.0.113.10:/var/backups/db.dump ./",
+     "giai": "`--bwlimit=5000` giữ tốc độ dưới 5000 KB/s để không chiếm hết đường truyền server, và `-P` giúp tải tiếp nếu rớt mạng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Thư mục đích bị lồng thừa một tầng (/var/www/app/app/...)",
+     "nguyenNhan": "Khác biệt dấu `/` ở cuối đường dẫn NGUỒN: `rsync -a app/ dst/` chép nội dung bên trong `app`, còn `rsync -a app dst/` (thiếu `/`) bê cả vỏ thư mục `app` đặt vào trong `dst`.",
+     "sua": "Luôn thêm dấu `/` sau đường dẫn nguồn nếu bạn muốn đồng bộ ruột thư mục đó vào đích."
+    },
+    {
+     "loi": "bash: line 1: rsync: command not found / rsync: connection unexpectedly closed",
+     "nguyenNhan": "Gói `rsync` cần được cài đặt ở CẢ máy gửi lẫn máy chủ đích.",
+     "sua": "Đăng nhập vào máy chủ cài thêm: `sudo apt install rsync` (Ubuntu/Debian) hoặc `sudo dnf install rsync` (RHEL/Fedora)."
+    },
+    {
+     "loi": "rsync: unrecognized option `--info=progress2' (trên macOS)",
+     "nguyenNhan": "Từ macOS 15.4, `/usr/bin/rsync` là `openrsync` (tương thích rsync 2.6.9, giao thức 29) nên không có `--info=progress2`, `--mkpath`… của rsync 3.x trên Linux.",
+     "sua": "Dùng `-P` thay cho `--info=progress2`, hoặc cài bản rsync mới đầy đủ qua `brew install rsync`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Cờ `--delete` sẽ XOÁ VĨNH VIỄN mọi file ở thư mục đích không có ở nguồn. Chỉ cần gõ nhầm đích (ví dụ `/var/www/` thay vì `/var/www/app/`) là có thể xoá sạch các thư mục khác trên server. LUÔN chạy thử với `-n` (`--dry-run`) trước khi bỏ `-n`."
+    }
+   ],
+   "meo": [
+    "Mẹo nhớ dấu `/` ở đường dẫn nguồn: có `/` là \"chép ruột bên trong\", không `/` là \"bê cả vỏ lẫn ruột\".",
+    "Trên Linux, cờ `--info=progress2` in một thanh tiến độ tổng duy nhất cho toàn bộ phiên đồng bộ thay vì in dài cho từng file nhỏ."
+   ],
+   "khacBiet": "Linux dùng bản rsync chuẩn đầy đủ cờ hiện đại (`--info=progress2`, `--mkpath`). macOS đi kèm bản `openrsync` thiếu một số cờ mới — nên cài thêm bằng `brew install rsync` nếu dùng thường xuyên. Windows không có sẵn `rsync`; công cụ gốc tương đương trên Windows là `robocopy`.",
+   "lienQuan": [
+    "scp",
+    "sftp",
+    "cp",
+    "robocopy",
+    "ssh",
+    "tar"
+   ],
+   "muonLam": [
+    "đồng bộ thư mục lên server",
+    "sao lưu chỉ chép file thay đổi",
+    "deploy file qua ssh bỏ qua node_modules",
+    "tiếp tục tải file lớn bị gián đoạn"
+   ],
+   "tuKhoa": [
+    "rsync",
+    "sync",
+    "backup",
+    "mirror",
+    "deploy",
+    "delta"
+   ]
+  },
+  {
+   "slug": "sshfs",
+   "ten": "sshfs",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Gắn (mount) một thư mục trên máy chủ từ xa thành thư mục cục bộ trên máy bạn qua SSH/SFTP nhờ FUSE.",
+   "moTa": "sshfs (SSH Filesystem) dùng tầng FUSE để biến một thư mục nằm trên máy chủ từ xa thành một thư mục trông hệt như nằm ngay trên ổ cứng máy bạn. Nhờ vậy bạn có thể mở, đọc log hoặc xem ảnh trên server trực tiếp bằng trình quản lý file hay công cụ cục bộ mà không phải tải đi tải lại từng file. Mọi truy cập đều đi qua giao thức SFTP mã hoá của SSH và không cần cài gì thêm ở phía máy chủ.",
+   "lienTuong": "Như cắm một chiếc USB vô hình nối thẳng tới thư mục trên máy chủ — mở ra xem như ổ đĩa nhà mình, làm xong thì nhớ rút ra an toàn.",
+   "cuPhap": [
+    "sshfs [tuỳ chọn] [user@]host:[thư_mục_xa] <điểm_gắn_cục_bộ>",
+    "fusermount3 -u <điểm_gắn_cục_bộ>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p <cổng>",
+     "giai": "Kết nối tới cổng SSH khác 22 trên máy chủ xa."
+    },
+    {
+     "co": "-o IdentityFile=<file_khóa>",
+     "giai": "Chỉ định đường dẫn tuyệt đối tới file private key (dùng `$HOME/.ssh/...` thay cho `~`)."
+    },
+    {
+     "co": "-o reconnect",
+     "giai": "Tự động nối lại với máy chủ nếu đường mạng bị ngắt tạm thời rồi khôi phục."
+    },
+    {
+     "co": "-o ServerAliveInterval=<giây>",
+     "giai": "Gửi gói kiểm tra giữ kết nối định kỳ (ví dụ `15`) để phát hiện sớm rớt mạng, tránh làm treo trình quản lý file."
+    },
+    {
+     "co": "-o ro",
+     "giai": "Gắn ở chế độ chỉ đọc (read-only) — rất an toàn khi chỉ cần xem log hoặc kiểm tra dữ liệu production."
+    },
+    {
+     "co": "-o allow_other",
+     "giai": "Cho phép các tài khoản khác trên máy cục bộ đọc thư mục đã gắn (cần bật `user_allow_other` trong `/etc/fuse.conf`)."
+    },
+    {
+     "co": "-C",
+     "giai": "Bật nén dữ liệu trên kết nối SSH."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo thư mục điểm gắn và mount thư mục trên máy chủ",
+     "lenh": "mkdir -p ~/mnt-server && sshfs deploy@203.0.113.10:/var/www/app ~/mnt-server",
+     "giai": "Gắn `/var/www/app` trên server vào `~/mnt-server` ở máy bạn để duyệt trực tiếp."
+    },
+    {
+     "tieuDe": "Kiểm tra dung lượng và liệt kê file trong thư mục đã gắn",
+     "lenh": "df -h ~/mnt-server && ls ~/mnt-server",
+     "giai": "Xác nhận hệ thống đã nhận điểm gắn `sshfs` và đọc được danh sách file trên server.",
+     "ketQua": "Filesystem                         Size  Used Avail Use% Mounted on\ndeploy@203.0.113.10:/var/www/app    40G   12G   26G  32% /home/an/mnt-server\nindex.html  package.json  src"
+    },
+    {
+     "tieuDe": "Gắn thư mục log production ở chế độ chỉ đọc và tự kết nối lại",
+     "lenh": "mkdir -p ~/mnt-logs && sshfs -o ro,reconnect,ServerAliveInterval=15,ServerAliveCountMax=3 deploy@203.0.113.10:/var/log/nginx ~/mnt-logs && mount | grep fuse.sshfs",
+     "giai": "Chế độ `ro` ngăn sửa/xoá nhầm log thật; các tuỳ chọn `reconnect` và `ServerAlive` giúp chịu lỗi mạng tốt hơn.",
+     "ketQua": "deploy@203.0.113.10:/var/log/nginx on /home/an/mnt-logs type fuse.sshfs (ro,nosuid,nodev,relatime,user_id=1000,group_id=1000)"
+    },
+    {
+     "tieuDe": "Gắn qua cổng 2222 với file khóa chỉ định",
+     "lenh": "sshfs -p 2222 -o IdentityFile=$HOME/.ssh/prod_ed25519 deploy@203.0.113.10:/srv/data ~/mnt-data",
+     "giai": "Dùng `$HOME` thay vì `~` trong giá trị `-o IdentityFile=...` để shell mở rộng đúng đường dẫn."
+    },
+    {
+     "tieuDe": "Tháo gỡ (unmount) thư mục an toàn trên Linux khi làm xong",
+     "lenh": "fusermount3 -u ~/mnt-server",
+     "giai": "Ngắt kết nối sạch sẽ; trên macOS thay bằng `umount ~/mnt-server`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "fuse: bad mount point `/home/an/mnt-server': No such file or directory",
+     "nguyenNhan": "Thư mục dùng làm điểm gắn trên máy bạn chưa tồn tại. (Thông báo cũ `fuse: mountpoint is not empty` chỉ còn gặp ở FUSE 2; FUSE 3 trên Ubuntu 24.04 cho gắn đè lên thư mục có sẵn file và che khuất chúng.)",
+     "sua": "Tạo trước một thư mục TRỐNG làm điểm gắn: `mkdir -p ~/mnt-server`, rồi chạy lại `sshfs`."
+    },
+    {
+     "loi": "fusermount3: failed to unmount /home/an/mnt-server: Device or resource busy",
+     "nguyenNhan": "Vẫn còn terminal đang `cd` đứng trong `~/mnt-server` hoặc trình soạn thảo đang mở file bên trong.",
+     "sua": "Chuyển terminal ra ngoài (`cd ~`), đóng các file đang mở rồi chạy lại `fusermount3 -u ~/mnt-server`; nếu cần ép tháo khi mất mạng dùng `fusermount3 -uz ~/mnt-server`."
+    },
+    {
+     "loi": "Trình quản lý file hoặc terminal bị treo cứng khi đổi Wi-Fi / mất mạng",
+     "nguyenNhan": "Chưa đặt timeout phát hiện đứt mạng nên lệnh đọc file cứ chờ vô hạn.",
+     "sua": "Luôn gắn kèm `-o reconnect,ServerAliveInterval=15,ServerAliveCountMax=3`; nếu lỡ treo, tháo ép bằng `fusermount3 -uz` (Linux) hoặc `umount -f` (macOS)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mọi thao tác sửa hoặc xoá file trong thư mục đã gắn `sshfs` đều tác động TRỰC TIẾP lên máy chủ từ xa (không vào thùng rác). Nếu chỉ cần xem file hoặc log, hãy luôn gắn kèm `-o ro` (chỉ đọc)."
+    }
+   ],
+   "meo": [
+    "Luôn tháo gỡ (`fusermount3 -u` hoặc `umount`) trước khi gập laptop hoặc đổi mạng để tránh cửa sổ Finder/Files bị đơ.",
+    "Cần cài sẵn trước khi dùng: Ubuntu/Debian cài bằng `sudo apt install sshfs`; macOS cần cài trình điều khiển FUSE (như macFUSE hoặc FUSE-T) rồi cài `sshfs`."
+   ],
+   "khacBiet": "Trên Ubuntu 24.04 (FUSE3) tháo gỡ bằng `fusermount3 -u <thư_mục>` (Linux cũ dùng `fusermount -u`). Trên macOS cần cài macFUSE hoặc FUSE-T và tháo gỡ bằng `umount <thư_mục>` hoặc `diskutil unmount <thư_mục>`. Windows không có lệnh `sshfs` gốc mà dùng WinFsp kèm SSHFS-Win qua File Explorer hoặc `net use`.",
+   "lienQuan": [
+    "mount",
+    "umount",
+    "sftp",
+    "ssh",
+    "rsync",
+    "scp"
+   ],
+   "muonLam": [
+    "gắn thư mục server thành ổ đĩa cục bộ",
+    "mở file trên vps bằng trình soạn thảo máy mình",
+    "mount thư mục qua ssh",
+    "tháo thư mục sshfs"
+   ],
+   "tuKhoa": [
+    "sshfs",
+    "fuse",
+    "mount",
+    "sftp",
+    "remote filesystem",
+    "umount"
+   ]
+  },
+  {
+   "slug": "mosh",
+   "ten": "mosh",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Thay thế SSH cho phiên terminal tương tác — chạy trên UDP, không rớt kết nối khi đổi Wi-Fi hay mạng chập chờn.",
+   "moTa": "mosh (Mobile Shell) dùng SSH để đăng nhập ở bước bắt tay ban đầu, sau đó chuyển toàn bộ phiên làm việc sang giao thức UDP riêng (mặc định cổng 60000–61000) có mã hoá. Khác với SSH bị đứng hình hay đứt phiên khi bạn chuyển từ Wi-Fi sang 4G hoặc gập laptop ngủ rồi mở lại, mosh tự nối lại trơn tru và hiển thị phím bạn gõ tức thì ngay cả khi mạng có độ trễ cao. Lưu ý cần cài `mosh` ở cả máy khách lẫn máy chủ.",
+   "lienTuong": "Nếu SSH như cuộc gọi điện thoại bàn (đứt dây là tắt máy), thì Mosh như nhắn bộ đàm thông minh: đi vào thang máy mất sóng một lúc, ra khỏi thang máy là nói tiếp liền mạch.",
+   "cuPhap": [
+    "mosh [tuỳ chọn] [user@]host [-- lệnh]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--ssh=<lệnh_ssh>",
+     "giai": "Tuỳ biến lệnh `ssh` dùng ở bước đăng nhập ban đầu, ví dụ `--ssh=\"ssh -p 2222 -i ~/.ssh/prod_ed25519\"`."
+    },
+    {
+     "co": "-p <cổng[:cổng_cuối]>",
+     "giai": "Chỉ định một cổng UDP cố định hoặc dải cổng UDP (mặc định `60000:61000`) cho phiên làm việc."
+    },
+    {
+     "co": "--predict=<chế_độ>",
+     "giai": "Điều khiển chế độ dự đoán phím gõ cục bộ: `adaptive` (mặc định, tự bật khi mạng lag), `always`, `never`, hoặc `experimental`."
+    },
+    {
+     "co": "--server=<đường_dẫn>",
+     "giai": "Chỉ định đường dẫn đầy đủ tới `mosh-server` trên máy chủ nếu nó không nằm trong `PATH` mặc định."
+    },
+    {
+     "co": "-4, -6",
+     "giai": "Ép kết nối qua IPv4 (`-4`) hoặc IPv6 (`-6`)."
+    },
+    {
+     "co": "--no-init",
+     "giai": "Không gửi chuỗi chuyển sang màn hình phụ của terminal, giúp giữ lại đầu ra trên màn hình sau khi thoát."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kết nối tới máy chủ bằng Mosh",
+     "lenh": "mosh ubuntu@203.0.113.10",
+     "giai": "Đăng nhập qua SSH rồi tự chuyển sang phiên UDP chống rớt mạng; khi thoát sẽ thấy thông báo của Mosh.",
+     "ketQua": "ubuntu@web-01:~$ uptime\n 01:35:10 up 14 days,  3:22,  1 user,  load average: 0.08, 0.05, 0.01\nubuntu@web-01:~$ exit\n[mosh is exiting.]"
+    },
+    {
+     "tieuDe": "Kết nối khi máy chủ dùng cổng SSH 2222 và khóa riêng",
+     "lenh": "mosh --ssh=\"ssh -p 2222 -i ~/.ssh/prod_ed25519\" deploy@203.0.113.10",
+     "giai": "Dùng `--ssh` để truyền cổng SSH và private key cho bước bắt tay ban đầu (khác `-p` dùng cho cổng UDP)."
+    },
+    {
+     "tieuDe": "Ép Mosh chỉ dùng một cổng UDP cố định",
+     "lenh": "mosh -p 60001 ubuntu@203.0.113.10",
+     "giai": "Hữu ích khi tường lửa máy chủ chỉ mở đúng một cổng UDP `60001` thay vì cả dải `60000:61000`."
+    },
+    {
+     "tieuDe": "Mở Mosh và gắn thẳng vào phiên tmux trên server",
+     "lenh": "mosh ubuntu@203.0.113.10 -- tmux new-session -A -s dev",
+     "giai": "Cặp đôi lý tưởng: Mosh chống rớt mạng, còn `tmux` cho phép cuộn lịch sử terminal và giữ tiến trình sống lâu dài."
+    },
+    {
+     "tieuDe": "Chạy nhanh một lệnh và giữ kết quả trên màn hình (--no-init)",
+     "lenh": "mosh --no-init deploy@203.0.113.10 -- hostname -f",
+     "giai": "`--no-init` tránh xoá màn hình khi thoát để bạn vẫn đọc được tên máy chủ in ra.",
+     "ketQua": "web-01.example.com\n[mosh is exiting.]"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bash: line 1: mosh-server: command not found",
+     "nguyenNhan": "Máy chủ đích chưa cài gói `mosh` (Mosh yêu cầu cài ở cả hai đầu).",
+     "sua": "SSH vào máy chủ và cài: `sudo apt install mosh` (Ubuntu/Debian) hoặc `sudo dnf install mosh` (RHEL/Fedora)."
+    },
+    {
+     "loi": "mosh: Nothing received from server on UDP port 60001. [To quit: Ctrl-^ .]",
+     "nguyenNhan": "Tường lửa trên VPS hoặc Security Group của nhà cung cấp cloud đang chặn lưu lượng UDP cổng `60000:61000`.",
+     "sua": "Mở tường lửa cho dải UDP cần dùng (ví dụ `sudo ufw allow 60000:61000/udp`), hoặc chỉ mở 1 cổng UDP rồi chạy `mosh -p 60001 ...`."
+    },
+    {
+     "loi": "mosh-server needs a UTF-8 native locale to run.",
+     "nguyenNhan": "Môi trường trên máy chủ chưa thiết lập bảng mã UTF-8.",
+     "sua": "Kiểm tra bằng `locale` trên máy chủ và bật/đặt `LC_ALL=C.UTF-8` hoặc sinh locale `en_US.UTF-8`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Dùng mosh phải mở cổng UDP (mặc định cả dải 60000:61000) trên tường lửa máy chủ ra Internet. Chỉ mở đúng dải/cổng cần (`mosh -p 60001` + `sudo ufw allow 60001/udp`) trên máy chủ của mình, và đóng lại khi thôi dùng."
+    }
+   ],
+   "meo": [
+    "Mosh chỉ đồng bộ trạng thái màn hình hiện tại chứ không giữ bộ đệm cuộn ngược (scrollback) dài của terminal — hãy chạy `tmux` bên trong Mosh để cuộn log thoải mái.",
+    "Mosh không hỗ trợ chuyển tiếp cổng (`-L`/`-R`/`-D`), chuyển tiếp `ssh-agent` hay truyền file; khi cần các việc đó vẫn dùng `ssh` và `rsync`."
+   ],
+   "khacBiet": "Cài dễ dàng trên Linux (`apt`/`dnf`) và macOS (`brew install mosh`). Không có bản chạy gốc cho Windows PowerShell/CMD (người dùng Windows dùng qua WSL). Nhớ rằng phải cài `mosh` ở cả máy bạn lẫn máy chủ từ xa.",
+   "lienQuan": [
+    "ssh",
+    "tmux",
+    "screen",
+    "autossh",
+    "ufw"
+   ],
+   "muonLam": [
+    "ssh không bị rớt khi đổi wifi",
+    "kết nối server khi mạng yếu lag",
+    "giữ phiên ssh sau khi gập laptop",
+    "mở cổng udp cho mosh"
+   ],
+   "tuKhoa": [
+    "mosh",
+    "mobile shell",
+    "udp",
+    "roaming",
+    "ssh",
+    "latency"
+   ]
+  },
+  {
+   "slug": "tmux",
+   "ten": "tmux",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Bộ chia cửa sổ terminal: giữ phiên SSH chạy nền khi rớt mạng và tách nhiều khung trên một màn hình.",
+   "moTa": "tmux (terminal multiplexer) tạo ra các phiên làm việc (session) chạy độc lập trên máy chủ. Khi bạn đóng terminal hay rớt mạng giữa chừng, tiến trình bên trong tmux vẫn tiếp tục chạy; lúc kết nối lại chỉ cần gắn (attach) vào đúng phiên cũ để làm tiếp. Ngoài ra, tmux còn cho phép mở nhiều cửa sổ (window) và chia nhỏ màn hình thành nhiều khung (pane) để vừa chạy ứng dụng vừa xem log cùng lúc.",
+   "lienTuong": "Như gửi đồ ở tủ giữ đồ siêu thị rồi cầm chìa khoá đi chỗ khác — quay lại mở tủ thì mọi thứ vẫn y nguyên chỗ cũ, dù bạn vừa đi đâu hay mất kết nối giữa đường.",
+   "cuPhap": [
+    "tmux [tuỳ chọn] [lệnh-con [tham số]]",
+    "tmux new -s <tên>",
+    "tmux attach -t <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "new -s <tên>",
+     "giai": "Viết tắt của `new-session -s`: tạo phiên mới và đặt tên dễ nhớ thay vì đánh số 0, 1, 2."
+    },
+    {
+     "co": "new -d -s <tên> [lệnh]",
+     "giai": "Tạo phiên mới ở chế độ tách rời (detached), chạy ngay trong nền mà không chiếm màn hình hiện tại."
+    },
+    {
+     "co": "new -A -s <tên>",
+     "giai": "Nếu phiên `<tên>` đã tồn tại thì gắn vào luôn, chưa có thì tạo mới — rất tiện dùng kèm SSH."
+    },
+    {
+     "co": "ls",
+     "giai": "Viết tắt của `list-sessions`: liệt kê tất cả các phiên tmux đang chạy cùng số cửa sổ và trạng thái gắn."
+    },
+    {
+     "co": "attach -t <tên>",
+     "giai": "Viết tắt `a -t <tên>`: gắn lại vào phiên đang chạy có tên hoặc số thứ tự chỉ định."
+    },
+    {
+     "co": "kill-session -t <tên>",
+     "giai": "Tắt hẳn một phiên và chấm dứt toàn bộ tiến trình đang chạy bên trong nó."
+    },
+    {
+     "co": "kill-server",
+     "giai": "Tắt máy chủ tmux cùng toàn bộ mọi phiên đang chạy."
+    },
+    {
+     "co": "-f <file>",
+     "giai": "Dùng file cấu hình riêng thay cho `~/.tmux.conf` mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo một phiên làm việc mới có tên",
+     "lenh": "tmux new -s deploy",
+     "giai": "Mở phiên tên `deploy` để chạy lệnh triển khai; sau đó bấm `Ctrl+b` rồi `d` để tách ra mà tiến trình vẫn chạy ngầm."
+    },
+    {
+     "tieuDe": "Xem danh sách các phiên đang chạy",
+     "lenh": "tmux ls",
+     "giai": "Kiểm tra xem còn phiên nào đang sống trên máy chủ và phiên nào đang được gắn (`attached`).",
+     "ketQua": "deploy: 2 windows (created Mon Nov 30 09:10:15 2026) (attached)\nlogs: 1 windows (created Mon Nov 30 08:45:02 2026)"
+    },
+    {
+     "tieuDe": "Gắn lại vào phiên cũ sau khi rớt mạng SSH",
+     "lenh": "tmux attach -t deploy",
+     "giai": "Quay lại đúng màn hình và các lệnh đang chạy dở trong phiên `deploy`."
+    },
+    {
+     "tieuDe": "SSH vào máy chủ và tự gắn hoặc tạo phiên trong một lệnh",
+     "lenh": "ssh -t deploy@203.0.113.10 \"tmux new -A -s work\"",
+     "giai": "Cờ `-t` của `ssh` cấp terminal tương tác; `tmux new -A` tự gắn vào `work` nếu đã có hoặc tạo mới nếu chưa."
+    },
+    {
+     "tieuDe": "Chạy tác vụ sao lưu trong nền không cần mở giao diện",
+     "lenh": "tmux new -d -s backup \"rsync -az /var/www/ /backups/www/\"",
+     "giai": "Khởi chạy lệnh `rsync` trong phiên nền `backup`; khi lệnh chạy xong, phiên cũng tự đóng lại."
+    },
+    {
+     "tieuDe": "Tắt một phiên đã xong việc và kiểm tra lại danh sách",
+     "lenh": "tmux kill-session -t deploy && tmux ls",
+     "giai": "Đóng sạch phiên `deploy` rồi in các phiên còn lại để xác nhận.",
+     "ketQua": "logs: 1 windows (created Mon Nov 30 08:45:02 2026)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "no server running on /tmp/tmux-1000/default",
+     "nguyenNhan": "Hiện chưa có phiên tmux nào đang chạy cho tài khoản này (hoặc máy chủ vừa khởi động lại nên toàn bộ phiên trước đó đã mất). Nếu tmux chưa từng chạy, thông báo có thể là `error connecting to /tmp/tmux-1000/default (No such file or directory)` — cùng một nghĩa.",
+     "sua": "Tạo phiên mới bằng `tmux new -s work`."
+    },
+    {
+     "loi": "sessions should be nested with care, unset $TMUX to force",
+     "nguyenNhan": "Bạn đang ở sẵn bên trong một phiên tmux rồi lại chạy lệnh mở thêm phiên tmux khác lồng vào trong.",
+     "sua": "Không cần mở lồng; bấm `Ctrl+b c` để tạo cửa sổ mới hoặc `Ctrl+b s` để chuyển giữa các phiên đang có."
+    },
+    {
+     "loi": "can't find session: deploy",
+     "nguyenNhan": "Gõ sai tên phiên hoặc phiên `deploy` đã kết thúc/bị tắt.",
+     "sua": "Chạy `tmux ls` để xem chính xác tên các phiên đang tồn tại rồi gắn lại."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`tmux kill-session` và `tmux kill-server` dừng ngay MỌI tiến trình đang chạy trong phiên (deploy, migrate, sao lưu dở dang…) mà không hỏi lại. Gắn vào phiên kiểm tra trước khi tắt; `kill-server` tắt tất cả phiên của tài khoản."
+    }
+   ],
+   "meo": [
+    "Mọi phím tắt trong tmux đều bắt đầu bằng phím tiền tố `Ctrl+b` rồi thả tay ra mới bấm phím tiếp: `Ctrl+b d` để tách phiên (detach), `Ctrl+b c` mở cửa sổ mới, `Ctrl+b %` chia đôi khung thành trái/phải, `Ctrl+b \"` chia đôi khung thành trên/dưới.",
+    "Muốn cuộn lên xem lại output cũ trong tmux, bấm `Ctrl+b [` để vào chế độ cuộn, dùng phím mũi tên hoặc PageUp/PageDown rồi bấm `q` để thoát.",
+    "Thêm dòng `set -g mouse on` vào `~/.tmux.conf` để có thể cuộn chuột, bấm chọn khung và kéo chỉnh kích thước khung trực tiếp."
+   ],
+   "khacBiet": "Linux cài bằng `sudo apt install tmux` hoặc `sudo dnf install tmux`; macOS không có sẵn, cài qua `brew install tmux`. Windows không hỗ trợ bản gốc (chỉ chạy trong WSL); người dùng Windows thường SSH vào máy chủ Linux rồi mới chạy `tmux` trên máy chủ đó.",
+   "lienQuan": [
+    "screen",
+    "ssh",
+    "mosh",
+    "autossh",
+    "nohup"
+   ],
+   "muonLam": [
+    "giữ lệnh chạy khi tắt ssh",
+    "chia nhiều khung màn hình terminal",
+    "gắn lại phiên làm việc sau khi rớt mạng",
+    "chạy tác vụ nền trên máy chủ"
+   ],
+   "tuKhoa": [
+    "tmux",
+    "terminal multiplexer",
+    "session",
+    "detach",
+    "attach",
+    "split pane"
+   ]
+  },
+  {
+   "slug": "screen",
+   "ten": "screen",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trình quản lý phiên terminal cổ điển: giữ lệnh chạy nền khi đóng SSH và kết nối lại bất cứ lúc nào.",
+   "moTa": "GNU Screen là trình quản lý phiên terminal (terminal multiplexer) lâu đời, thường có sẵn trên nhiều máy chủ Linux và macOS. Giống như tmux, screen cho phép mở phiên làm việc độc lập, tách ra (detach) để tiến trình chạy ngầm khi đóng cửa sổ SSH, rồi gắn lại (reattach) sau đó. Screen còn hay được dùng để mở kết nối cổng nối tiếp (serial console) tới thiết bị mạng hoặc bo mạch nhúng.",
+   "lienTuong": "Như để máy tính bàn chạy tiếp công việc ở văn phòng, bạn chỉ tắt màn hình đi về rồi hôm sau bật màn hình lên làm tiếp đúng chỗ đang dang dở.",
+   "cuPhap": [
+    "screen [tuỳ chọn] [lệnh [tham số]]",
+    "screen -S <tên>",
+    "screen -r [tên]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-S <tên>",
+     "giai": "Tạo phiên mới và đặt tên dễ nhớ (hiển thị dạng `<pid>.<tên>` trong danh sách)."
+    },
+    {
+     "co": "-ls, -list",
+     "giai": "Liệt kê toàn bộ các phiên screen hiện có cùng trạng thái `Attached` hoặc `Detached`."
+    },
+    {
+     "co": "-r [tên]",
+     "giai": "Gắn lại (reattach) vào một phiên đang ở trạng thái `Detached`."
+    },
+    {
+     "co": "-d -r [tên]",
+     "giai": "Tự động tách phiên đang bị giữ ở terminal khác (ví dụ phiên SSH cũ bị treo) rồi gắn lại vào màn hình hiện tại."
+    },
+    {
+     "co": "-dmS <tên>",
+     "giai": "Gộp `-d -m -S`: khởi chạy phiên mới tên `<tên>` ở chế độ nền (detached) ngay lập tức."
+    },
+    {
+     "co": "-x [tên]",
+     "giai": "Gắn đồng thời vào một phiên đang mở mà không đá người kia ra (chế độ cùng xem và gõ)."
+    },
+    {
+     "co": "-X <lệnh>",
+     "giai": "Gửi lệnh điều khiển screen (như `quit`) vào một phiên đang chạy từ bên ngoài, dùng kèm `-S <tên>`."
+    },
+    {
+     "co": "-L",
+     "giai": "Bật ghi nhật ký toàn bộ output trên màn hình ra file log (mặc định `screenlog.0`)."
+    },
+    {
+     "co": "-wipe",
+     "giai": "Dọn sạch các phiên đã chết (`Dead`) còn sót lại trong danh sách `-ls`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo phiên screen mới có đặt tên",
+     "lenh": "screen -S migrate",
+     "giai": "Mở phiên tên `migrate`; khi cần tách ra để lệnh chạy ngầm thì bấm `Ctrl+a` rồi `d`."
+    },
+    {
+     "tieuDe": "Xem danh sách các phiên screen hiện có",
+     "lenh": "screen -ls",
+     "giai": "Kiểm tra PID, tên và trạng thái `Detached`/`Attached` của từng phiên.",
+     "ketQua": "There are screens on:\n\t14820.migrate\t(11/30/26 09:10:15)\t(Detached)\n\t15204.logs\t(11/30/26 08:45:02)\t(Attached)\n2 Sockets in /run/screen/S-ubuntu."
+    },
+    {
+     "tieuDe": "Kéo phiên bị treo từ kết nối SSH cũ về máy hiện tại",
+     "lenh": "screen -d -r migrate",
+     "giai": "Tách phiên `migrate` khỏi kết nối SSH cũ đã đứt mạng rồi gắn ngay vào terminal hiện tại."
+    },
+    {
+     "tieuDe": "Chạy script dài trong nền ngay khi khởi tạo phiên",
+     "lenh": "screen -dmS backup bash /usr/local/bin/backup.sh",
+     "giai": "Tạo phiên nền `backup` chạy script sao lưu mà không chiếm cửa sổ terminal hiện tại."
+    },
+    {
+     "tieuDe": "Tắt một phiên từ bên ngoài không cần gắn vào",
+     "lenh": "screen -S migrate -X quit",
+     "giai": "Gửi lệnh `quit` thẳng vào phiên `migrate` để đóng phiên và dừng tiến trình bên trong."
+    },
+    {
+     "tieuDe": "Dọn các phiên chết còn sót sau khi máy tắt đột ngột",
+     "lenh": "screen -wipe",
+     "giai": "Xoá các socket chết (`Dead`) để danh sách `screen -ls` gọn gàng trở lại.",
+     "ketQua": "There is a screen on:\n\t11042.old-job\t(11/30/26 08:12:40)\t(Removed)\n1 socket wiped out.\nNo Sockets found in /run/screen/S-ubuntu."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "There is no screen to be resumed matching migrate.",
+     "nguyenNhan": "Phiên `migrate` vẫn đang ở trạng thái `Attached` (do cửa sổ SSH trước bị rớt mạng chưa kịp detach) hoặc sai tên phiên.",
+     "sua": "Chạy `screen -ls` kiểm tra; nếu phiên đang `Attached`, dùng `screen -d -r migrate` để cưỡng bức tách rồi gắn lại."
+    },
+    {
+     "loi": "Cannot open your terminal '/dev/pts/0' - please check.",
+     "nguyenNhan": "Bạn vừa chuyển user bằng `su` hoặc `sudo -u`, nên user mới không có quyền mở thiết bị terminal thuộc user đăng nhập ban đầu.",
+     "sua": "Chạy `script /dev/null` để cấp pseudo-terminal mới cho user hiện tại rồi gọi `screen`, hoặc SSH trực tiếp bằng đúng user đó."
+    },
+    {
+     "loi": "There are several suitable screens on:",
+     "nguyenNhan": "Có nhiều phiên cùng khớp tiền tố tên hoặc bạn chạy `screen -r` không kèm tên khi đang có từ 2 phiên trở lên.",
+     "sua": "Chạy `screen -ls` rồi truyền đầy đủ `<pid>.<tên>`, ví dụ `screen -r 14820.migrate`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`screen -S <tên> -X quit` đóng phiên và dừng ngay mọi tiến trình bên trong (script sao lưu, migrate đang chạy dở…) mà không hỏi lại. Kiểm tra bằng `screen -ls` và đúng tên phiên trước khi gửi `quit`."
+    }
+   ],
+   "meo": [
+    "Phím tắt mặc định trong screen bắt đầu bằng `Ctrl+a`: bấm `Ctrl+a` rồi `d` để detach, `Ctrl+a` rồi `c` để mở cửa sổ mới, `Ctrl+a` rồi `n` hoặc `p` để chuyển qua lại giữa các cửa sổ.",
+    "Muốn cuộn lên xem lịch sử output trong screen, bấm `Ctrl+a` rồi `[` để vào chế độ cuộn, dùng phím mũi tên/PageUp rồi bấm `Esc` để thoát.",
+    "Trên máy chủ mới nên ưu tiên `tmux` vì chia khung dễ và cấu hình hiện đại hơn; dùng `screen` khi làm việc trên máy chủ cũ chỉ cài sẵn `screen`."
+   ],
+   "khacBiet": "macOS có sẵn `/usr/bin/screen` nhưng là bản 4.00.03 rất cũ (2006), nên `screen -ls` không in ngày giờ và thiếu vài tính năng mới; cần bản mới thì `brew install screen`. Ubuntu/Debian cài bằng `sudo apt install screen`. Windows không có sẵn lệnh này.",
+   "lienQuan": [
+    "tmux",
+    "ssh",
+    "nohup",
+    "mosh",
+    "autossh"
+   ],
+   "muonLam": [
+    "giữ tiến trình chạy khi tắt ssh",
+    "mở phiên làm việc chạy nền",
+    "gắn lại phiên bị treo do rớt mạng",
+    "dọn phiên screen bị chết"
+   ],
+   "tuKhoa": [
+    "screen",
+    "gnu screen",
+    "detach",
+    "reattach",
+    "terminal multiplexer",
+    "session"
+   ]
+  },
+  {
+   "slug": "autossh",
+   "ten": "autossh",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tự động theo dõi và kết nối lại phiên SSH hoặc đường hầm SSH mỗi khi mạng chập chờn hay bị ngắt.",
+   "moTa": "autossh là lớp bọc (wrapper) quanh lệnh `ssh` giúp giám sát liên tục đường truyền và tự khởi động lại kết nối ngay khi SSH bị rớt hoặc treo. Công cụ này đặc biệt hữu ích để duy trì các đường hầm chuyển tiếp cổng (SSH tunnel `-L`/`-R`) chạy 24/7 giữa máy nội bộ và máy chủ từ xa. Mọi tuỳ chọn quen thuộc của `ssh` đều được truyền thẳng vào phía sau các cờ riêng của `autossh`.",
+   "lienTuong": "Như anh trực tổng đài: thấy đường dây điện thoại SSH vừa đứt tín hiệu là tự bấm số gọi nối lại ngay, không cần bạn ngồi canh.",
+   "cuPhap": [
+    "autossh -M <cổng-giám-sát> [tuỳ chọn autossh] [tuỳ chọn ssh] [user@]<máy-chủ>",
+    "autossh -M 0 -o \"ServerAliveInterval 30\" -o \"ServerAliveCountMax 3\" [tuỳ chọn ssh] [user@]<máy-chủ>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-M <cổng[:cổng-echo]>",
+     "giai": "Cờ bắt buộc (trừ khi đặt biến `AUTOSSH_PORT`): chỉ định cổng giám sát đường truyền. Đặt `-M 0` để tắt cổng phụ và dùng `ServerAliveInterval` của SSH (khuyên dùng)."
+    },
+    {
+     "co": "-f",
+     "giai": "Đưa `autossh` chạy trong nền trước khi gọi ssh (cờ này không truyền xuống ssh). Ở nền không thể gõ mật khẩu nên phải dùng SSH key; khi có `-f`, `AUTOSSH_GATETIME` tự được đặt về 0."
+    },
+    {
+     "co": "-V",
+     "giai": "In phiên bản `autossh` hiện tại và thoát."
+    },
+    {
+     "co": "-N",
+     "giai": "(Cờ truyền cho `ssh`) Không mở shell từ xa — dùng khi chỉ tạo đường hầm chuyển tiếp cổng."
+    },
+    {
+     "co": "-L <[địa-chỉ:]cổng-cục-bộ:đích:cổng-đích>",
+     "giai": "(Cờ truyền cho `ssh`) Mở đường hầm chuyển tiếp cổng cục bộ tự động kết nối lại."
+    },
+    {
+     "co": "-R <[địa-chỉ:]cổng-xa:đích:cổng-đích>",
+     "giai": "(Cờ truyền cho `ssh`) Mở đường hầm ngược từ máy chủ từ xa về dịch vụ trên máy cục bộ."
+    },
+    {
+     "co": "-o <tuỳ-chọn>",
+     "giai": "(Cờ truyền cho `ssh`) Truyền thiết lập SSH như `ServerAliveInterval 30`, `ServerAliveCountMax 3`, `ExitOnForwardFailure yes`."
+    },
+    {
+     "co": "-i <file-key>",
+     "giai": "(Cờ truyền cho `ssh`) Chỉ định private key để tự động xác thực mỗi lần nối lại."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Giữ đường hầm tới PostgreSQL từ xa luôn sống",
+     "lenh": "autossh -M 0 -N -o \"ServerAliveInterval 30\" -o \"ServerAliveCountMax 3\" -o \"ExitOnForwardFailure yes\" -L 5432:127.0.0.1:5432 deploy@203.0.113.10",
+     "giai": "Chuyển tiếp cổng 5432 về máy cục bộ; nếu mạng đứt quá 90 giây (30s x 3), SSH tự ngắt để `autossh` nối lại ngay."
+    },
+    {
+     "tieuDe": "Chạy đường hầm trong nền và kiểm tra cổng đang lắng nghe",
+     "lenh": "autossh -M 0 -f -N -o \"ServerAliveInterval 30\" -o \"ServerAliveCountMax 3\" -L 127.0.0.1:8080:127.0.0.1:3000 deploy@203.0.113.10 && sleep 1 && lsof -iTCP:8080 -sTCP:LISTEN -nP",
+     "giai": "Đưa tunnel vào nền với `-f` rồi dùng `lsof` xác nhận tiến trình `ssh` đã mở cổng cục bộ 8080.",
+     "ketQua": "COMMAND   PID   USER   FD   TYPE DEVICE SIZE/OFF NODE NAME\nssh     24115 ubuntu    4u  IPv4 182940      0t0  TCP 127.0.0.1:8080 (LISTEN)"
+    },
+    {
+     "tieuDe": "Mở đường hầm ngược tự nối lại bằng SSH key chỉ định",
+     "lenh": "autossh -M 0 -N -o \"ServerAliveInterval 30\" -o \"ServerAliveCountMax 3\" -o \"ExitOnForwardFailure yes\" -R 9000:127.0.0.1:8000 -i ~/.ssh/id_ed25519 deploy@203.0.113.10",
+     "giai": "Đưa dịch vụ chạy ở cổng 8000 trên máy nội bộ lên cổng 9000 của máy chủ `203.0.113.10` và tự hồi phục khi đổi mạng."
+    },
+    {
+     "tieuDe": "Thử lại vô hạn ngay cả khi lỗi từ lần đầu và ghi log ra file",
+     "lenh": "AUTOSSH_GATETIME=0 AUTOSSH_LOGFILE=/tmp/autossh.log AUTOSSH_PIDFILE=/tmp/tunnel-redis.pid autossh -M 0 -f -N -o \"ServerAliveInterval 30\" -o \"ServerAliveCountMax 3\" -L 6379:127.0.0.1:6379 deploy@203.0.113.10",
+     "giai": "Ghi log ra `/tmp/autossh.log` và lưu PID vào `/tmp/tunnel-redis.pid` để dễ dừng sau này (`kill $(cat /tmp/tunnel-redis.pid)`). `AUTOSSH_GATETIME=0` bảo `autossh` không bỏ cuộc dù lần kết nối đầu thất bại — với `-f` thì giá trị này vốn đã là 0, ghi ra cho rõ ý."
+    },
+    {
+     "tieuDe": "Xem tiến trình autossh đang chạy nền",
+     "lenh": "ps aux | grep \"[a]utossh\"",
+     "giai": "Tìm PID của các tiến trình `autossh` đang chạy ngầm (mẹo `[a]` giúp `grep` không tự lọc ra chính nó).",
+     "ketQua": "ubuntu     24114  0.0  0.0   2780  1420 ?        Ss   09:15   0:00 /usr/bin/autossh -M 0 -f -N -o ServerAliveInterval 30 -o ServerAliveCountMax 3 -L 127.0.0.1:8080:127.0.0.1:3000 deploy@203.0.113.10"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "usage: autossh [-V] [-M monitor_port[:echo_port]] [-f] [SSH_OPTIONS]",
+     "nguyenNhan": "Quên truyền cờ `-M` và cũng chưa đặt biến môi trường `AUTOSSH_PORT`.",
+     "sua": "Luôn thêm `-M 0` (kèm `-o \"ServerAliveInterval 30\" -o \"ServerAliveCountMax 3\"`) ngay sau chữ `autossh`."
+    },
+    {
+     "loi": "autossh thoát luôn ở chế độ foreground khi mạng đang mất thay vì chờ nối lại",
+     "nguyenNhan": "Mặc định `AUTOSSH_GATETIME` là 30 giây: nếu lần kết nối đầu tiên chết trước 30 giây, `autossh` coi là lỗi cấu hình và thoát hẳn.",
+     "sua": "Thêm `AUTOSSH_GATETIME=0` trước lệnh (rất cần khi chạy `autossh` không có `-f`, ví dụ dưới `systemd` lúc máy vừa khởi động xong chưa có mạng)."
+    },
+    {
+     "loi": "Permission denied (publickey,password). hoặc treo không mở được cổng khi dùng -f",
+     "nguyenNhan": "Chạy `-f` trong nền nên không thể gõ mật khẩu, hoặc SSH key chưa được chép lên máy chủ / chưa nạp vào `ssh-agent`.",
+     "sua": "Thiết lập đăng nhập không mật khẩu bằng `ssh-keygen` và `ssh-copy-id`, chỉ định `-i ~/.ssh/id_ed25519` và thêm `-o \"BatchMode yes\"`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đường hầm ngược `-R` đưa dịch vụ trong máy/mạng nội bộ lên máy chủ từ xa và tự nối lại 24/7. Chỉ mở cho dịch vụ của mình, giữ cổng xa lắng nghe ở `127.0.0.1` (mặc định khi `GatewayPorts no`) và tắt tunnel khi không còn dùng."
+    }
+   ],
+   "meo": [
+    "Luôn ưu tiên `-M 0` kết hợp `ServerAliveInterval` và `ServerAliveCountMax` thay vì mở cổng giám sát riêng, để tránh tường lửa chặn cổng phụ hoặc trùng cổng.",
+    "Thêm `-o \"ExitOnForwardFailure yes\"` để SSH thoát và báo cho `autossh` khởi động lại ngay nếu cổng chuyển tiếp không gắn được, tránh trường hợp SSH vẫn sống nhưng đường hầm đã chết.",
+    "Trên Linux dùng `systemd`, hãy chạy `autossh` như một dịch vụ (không dùng `-f`, đặt `Environment=AUTOSSH_GATETIME=0`) để tự bật lại sau mỗi lần khởi động lại máy."
+   ],
+   "khacBiet": "Linux cài qua `sudo apt install autossh` hoặc `sudo dnf install autossh`; macOS cài qua `brew install autossh`. Windows không có bản gốc; trên Windows có thể viết vòng lặp PowerShell gọi `ssh` kèm `ServerAliveInterval` hoặc chạy trong WSL.",
+   "lienQuan": [
+    "ssh",
+    "ssh-tunnel",
+    "mosh",
+    "tmux",
+    "ssh-copy-id",
+    "systemctl-enable"
+   ],
+   "muonLam": [
+    "tự động kết nối lại ssh khi rớt mạng",
+    "giữ ssh tunnel chạy liên tục",
+    "tạo đường hầm ssh tự hồi phục",
+    "chuyển tiếp cổng bền vững qua ssh"
+   ],
+   "tuKhoa": [
+    "autossh",
+    "ssh tunnel",
+    "reconnect",
+    "keepalive",
+    "port forwarding",
+    "reverse tunnel"
+   ]
+  },
+  {
+   "slug": "sshd-t",
+   "ten": "sshd -T",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Kiểm tra lỗi cấu hình sshd_config và in toàn bộ cấu hình OpenSSH Server thực tế đang có hiệu lực.",
+   "moTa": "`sshd -T` (chế độ kiểm tra mở rộng của OpenSSH daemon) đọc `/etc/ssh/sshd_config` cùng toàn bộ file được `Include` trong `sshd_config.d/`, kiểm tra tính hợp lệ của cú pháp và host key, rồi in ra tất cả các chỉ thị đang thực sự áp dụng (bao gồm cả giá trị mặc định). Khi nhiều file cấu hình chồng lên nhau hoặc có khối `Match`, đọc trực tiếp file gốc rất dễ nhầm — `sshd -T` cho thấy đúng cấu hình cuối cùng mà máy chủ sẽ thi hành. Luôn chạy lệnh kiểm tra này trước khi reload dịch vụ SSH để tránh tự khoá mình khỏi máy chủ từ xa.",
+   "lienTuong": "Như in ra bản tổng hợp cuối cùng của bộ nội quy sau khi đã gộp mọi phụ lục sửa đổi, để kiểm tra xem quy định nào thật sự có hiệu lực trước khi áp dụng.",
+   "cuPhap": [
+    "sudo sshd -T",
+    "sudo sshd -T -C user=<tên>,host=<tên-miền>,addr=<IP>",
+    "sudo sshd -t [-f <file-cấu-hình>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-T",
+     "giai": "Chế độ kiểm tra mở rộng: xác thực cú pháp cấu hình và host key, rồi in toàn bộ cấu hình hiệu lực ra `stdout`."
+    },
+    {
+     "co": "-t",
+     "giai": "Chế độ kiểm tra nhanh: chỉ kiểm tra cú pháp cấu hình và host key mà không in cấu hình; không in gì và trả về mã thoát `0` nếu hợp lệ."
+    },
+    {
+     "co": "-C <thông-số>",
+     "giai": "Giả lập thông số kết nối (`user=...`, `host=...`, `addr=...`, `laddr=...`, `lport=...`) để đánh giá các khối `Match` khi dùng kèm `-T`."
+    },
+    {
+     "co": "-f <file>",
+     "giai": "Kiểm tra một file cấu hình chỉ định thay cho `/etc/ssh/sshd_config` mặc định."
+    },
+    {
+     "co": "-o <tuỳ-chọn>",
+     "giai": "Ghi đè tạm thời một chỉ thị cấu hình ngay trên dòng lệnh để xem kết quả thay đổi ra sao."
+    },
+    {
+     "co": "-G",
+     "giai": "Phân tích và in cấu hình hiệu lực giống `-T` nhưng KHÔNG kiểm tra host key, nên user thường cũng chạy được. Có từ OpenSSH 9.x (có trên Ubuntu 24.04 — OpenSSH 9.6 — và macOS bản mới); bản OpenSSH cũ hơn không có cờ này."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra cấu hình hợp lệ rồi mới reload dịch vụ SSH",
+     "lenh": "sudo sshd -t && sudo systemctl reload ssh",
+     "giai": "Nếu `sshd -t` phát hiện lỗi cú pháp sẽ dừng ngay, không chạy `reload`, tránh làm gián đoạn hoặc khoá mất quyền vào máy chủ."
+    },
+    {
+     "tieuDe": "Kiểm tra các thiết lập bảo mật quan trọng đang có hiệu lực",
+     "lenh": "sudo sshd -T | grep -iE \"^(port|permitrootlogin|passwordauthentication|pubkeyauthentication|maxauthtries) \"",
+     "giai": "Lọc nhanh các dòng quyết định cổng SSH, quyền đăng nhập root và cho phép mật khẩu hay chỉ dùng SSH key.",
+     "ketQua": "port 22\npermitrootlogin prohibit-password\npasswordauthentication no\npubkeyauthentication yes\nmaxauthtries 6"
+    },
+    {
+     "tieuDe": "Kiểm tra cấu hình áp dụng riêng cho một user và IP cụ thể",
+     "lenh": "sudo sshd -T -C user=deploy,host=bastion.example.com,addr=203.0.113.25 | grep -iE \"^(permitrootlogin|passwordauthentication|allowtcpforwarding) \"",
+     "giai": "Giả lập kết nối từ user `deploy` tại IP `203.0.113.25` để xem các khối `Match` trong `sshd_config` đang khớp và ghi đè những gì.",
+     "ketQua": "permitrootlogin no\npasswordauthentication no\nallowtcpforwarding yes"
+    },
+    {
+     "tieuDe": "Kiểm tra một file cấu hình nháp trước khi thay thế file chính",
+     "lenh": "sudo sshd -T -f /tmp/sshd_config.new | grep -iE \"^(port|listenaddress) \"",
+     "giai": "Đọc thử file cấu hình mới trong `/tmp` để kiểm tra cú pháp và xác nhận cổng lắng nghe trước khi chép vào `/etc/ssh/sshd_config`."
+    },
+    {
+     "tieuDe": "Kiểm tra danh sách thuật toán mã hoá và trao đổi khoá máy chủ đang bật",
+     "lenh": "sudo sshd -T | grep -iE \"^(ciphers|macs|kexalgorithms) \"",
+     "giai": "Rà soát nhanh bộ thuật toán mật mã hiệu lực khi đánh giá an toàn (hardening) máy chủ SSH của mình."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "sshd: no hostkeys available -- exiting.",
+     "nguyenNhan": "Chạy `sshd -T` bằng user thường không có quyền đọc private host key trong `/etc/ssh/`, hoặc máy chủ chưa sinh bộ host key.",
+     "sua": "Chạy với quyền quản trị `sudo sshd -T` (trên macOS dùng `sudo /usr/sbin/sshd -T`), hoặc dùng `sshd -G` nếu chỉ cần xem cấu hình. Nếu máy thật sự thiếu host key trên Linux, chạy `sudo ssh-keygen -A`."
+    },
+    {
+     "loi": "Missing privilege separation directory: /run/sshd",
+     "nguyenNhan": "Thư mục tách đặc quyền `/run/sshd` chưa tồn tại (hay gặp trên Ubuntu/Debian trong container hoặc khi dịch vụ `ssh` chưa từng chạy).",
+     "sua": "Tạo thư mục với đúng quyền: `sudo mkdir -p /run/sshd && sudo chmod 0755 /run/sshd` rồi chạy lại `sudo sshd -T`."
+    },
+    {
+     "loi": "/etc/ssh/sshd_config: line 62: Bad configuration option: PasswordAuth",
+     "nguyenNhan": "Gõ sai tên chỉ thị cấu hình (ví dụ thiếu chữ, đúng phải là `PasswordAuthentication`) hoặc dùng tuỳ chọn không còn được hỗ trợ.",
+     "sua": "Mở `/etc/ssh/sshd_config` tại đúng dòng báo lỗi để sửa tên chỉ thị, rồi chạy lại `sudo sshd -t` kiểm tra."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Mỗi khi sửa `/etc/ssh/sshd_config` trên máy chủ từ xa, luôn giữ nguyên một phiên SSH đang mở sẵn, chạy `sudo sshd -t`, reload dịch vụ rồi mở MỘT cửa sổ SSH mới để thử đăng nhập lại trước khi đóng phiên cũ.",
+    "Trong OpenSSH, chỉ thị nào xuất hiện ĐẦU TIÊN sẽ thắng (first match wins); nếu sửa `/etc/ssh/sshd_config` mà `sshd -T` không đổi, hãy kiểm tra các file trong `/etc/ssh/sshd_config.d/` (như file cloud-init) đứng trước nó.",
+    "Tên chỉ thị trong output của `sshd -T` luôn viết thường (`port 22`, `passwordauthentication no`), nên khi lọc bằng `grep` hãy gõ chữ thường hoặc thêm `-i` cho chắc."
+   ],
+   "khacBiet": "Trên Ubuntu/Debian dịch vụ tên là `ssh` (`systemctl reload ssh`), còn trên RHEL/Fedora là `sshd` (`systemctl reload sshd`). Trên macOS đường dẫn đầy đủ thường là `sudo /usr/sbin/sshd -T` (vì `/usr/sbin` đôi khi không nằm trong PATH của user thường). Trên Windows 11 có cài tính năng OpenSSH Server, chạy `sshd -T` trong PowerShell với quyền Administrator để kiểm tra `C:\\ProgramData\\ssh\\sshd_config`.",
+   "lienQuan": [
+    "ssh",
+    "systemctl-status",
+    "systemctl-start-stop",
+    "nginx-t",
+    "ss-tulpn",
+    "ufw"
+   ],
+   "muonLam": [
+    "kiểm tra lỗi file sshd_config",
+    "xem cấu hình ssh server đang áp dụng",
+    "kiểm tra khối match trong sshd_config",
+    "kiểm tra cấu hình ssh trước khi restart"
+   ],
+   "tuKhoa": [
+    "sshd",
+    "sshd -T",
+    "sshd -t",
+    "sshd_config",
+    "openssh",
+    "config test"
+   ]
+  }
+ ]
+}

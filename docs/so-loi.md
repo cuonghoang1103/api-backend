@@ -1590,3 +1590,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** cắt thân cảnh cả ở `\nconst [A-Z]…`, `\nfunction [A-Z]` và `useCanh(` không có nháy. Kiểm 7 tập mẫu (agl/lgz/nst/mgo/jp): trước và sau đều 0 lỗi, jp-b8-tv1/tv2 từ 6/31 ⇒ 0.
 - **Ảnh hưởng:** 2 tập video tiếng Nhật Bài 8 kẹt ở cửa kiểm; Gemini sửa 2 vòng vô ích.
 - **Bài học:** lỗi kiểm lặp lại sau khi đã sửa ⇒ nghi chính bộ kiểm trước khi bắt nội dung sửa tiếp.
+
+## 30/11/2026 — Mac kernel panic xoá sạch scratchpad phiên điều phối (làn Antigravity, bản nháp)
+- **Triệu chứng:** 09:51 Mac panic (`Spinlock timeout`, trước đó Jetsam 03:57 giết 10 tác vụ nền). Khởi động lại thì thư mục scratchpad `/private/tmp/claude-501/…/scratchpad` rỗng: mất mọi làn agy-*, bản nháp chưa ghép, log, tệp trạng thái.
+- **Nguyên nhân:** scratchpad của Claude Code nằm trong `/private/tmp`, mà macOS dọn `/private/tmp` mỗi lần khởi động. Hạ tầng chạy nhiều ngày (làn soạn, vòng giữ máy, cầu nối Colab) lại được dựng hết trong đó.
+- **Cách sửa:** dựng lại khoảng 1.225 tệp từ transcript (Write/Edit/heredoc theo thứ tự thời gian, script `~/Documents/khoi-phuc-scratch/dung-lai.py`). Chuyển scratchpad sang `~/Documents/claude-scratch-ae6`, đường cũ để symlink. Làn tạo bằng `cp -r` được dựng lại từ khuôn agy-a-web-security.
+- **Ảnh hưởng:** mất bản nháp Gemini chưa ghép (phải soạn lại). Bài đã ghép vào repo, máy nhà, GCP và Colab không ảnh hưởng.
+- **Bài học:** việc chạy quá một phiên/một đêm phải nằm ở thư mục bền (`~/Documents/...`), không ở scratchpad. Sau reboot chỉ cần tạo lại symlink.
+
+## 29/11/2026 — don-tam.sh chết câm ⇒ đĩa Mac đầy 100% ⇒ Docker VM chỉ đọc
+- **Triệu chứng:** 30/11 rạng sáng ổ Mac còn 0 byte; `docker commit` của agent Từ điển lệnh hỏng vì VM Docker chuyển read-only.
+- **Nguyên nhân:** vòng dọn bundle Remotion/webpack cache `~/Documents/video-bai-giang/scratchpad/don-tam.sh` chết lúc 13:27 29/11 mà không ai biết. Render chạy tiếp và lấp đầy đĩa.
+- **Cách sửa:** user duyệt xoá `~/.rtq-nxj/lab` và `.rtq-*` không đổi 3 ngày (đĩa trống lại 13 GB). Bật lại don-tam bằng nohup.
+- **Ảnh hưởng:** Docker Desktop hỏng tới khi user khởi động lại; build bị chặn.
+- **Bài học:** vòng dọn đĩa là hạ tầng sống còn, nên lượt kiểm giờ nào cũng phải `ps` xem nó còn chạy (cùng với cầu nối và vòng giữ máy).

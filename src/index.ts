@@ -155,6 +155,8 @@ const { router: messagesRoutes, adminRouter: adminMessagesRoutes } = (await impo
 const gifsRoutes = (await import(path.join(__dirname, 'routes', 'gifs.routes.js'))).default;
 const giongRoutes = (await import(path.join(__dirname, 'routes', 'giong.routes.js'))).default;
 const tocDoMangRoutes = (await import(path.join(__dirname, 'routes', 'tocDoMang.routes.js'))).default;
+// ⌨️ Từ điển lệnh (30/11/2026) — dữ liệu tĩnh content/tu-dien-lenh/, công khai, chỉ đọc.
+const tuDienLenhRoutes = (await import(path.join(__dirname, 'routes', 'tuDienLenh.routes.js'))).default;
 const voiceMiniRoutes = (await import(path.join(__dirname, 'routes', 'voiceMini.routes.js'))).default;
 // Công cụ tài liệu: ảnh trang bài giảng/đề bài → chữ + công thức → file Word
 const docToolsRoutes = (await import(path.join(__dirname, 'routes', 'docTools.routes.js'))).default;
@@ -235,6 +237,8 @@ const flyingPencilRoutes = (await import(path.join(__dirname, 'routes', 'flyingP
 const sachRiengRoutes = (await import(path.join(__dirname, 'routes', 'sachRieng.routes.js'))).default;
 const videoRoutes = (await import(path.join(__dirname, 'routes', 'video.routes.js'))).default;
 const xuong3dRoutes = (await import(path.join(__dirname, 'routes', 'xuong3d.routes.js'))).default;
+// Khám phá cùng CuongMini — video khám phá 10–15 phút (30/11/2026, nội dung tĩnh content/kham-pha, công khai)
+const khamPhaRoutes = (await import(path.join(__dirname, 'routes', 'khamPha.routes.js'))).default;
 // MoneyFlow — private per-user personal finance module
 const financeRoutes = (await import(path.join(__dirname, 'routes', 'finance.routes.js'))).default;
 // Interview Simulator — STATIC mock-interview engine (user + admin)
@@ -787,6 +791,7 @@ app.use('/api/v1/flying-pencil', flyingPencilRoutes);
 app.use('/api/v1/sach-rieng', sachRiengRoutes);
 app.use('/api/v1/video-hoc', videoRoutes);
 app.use('/api/v1/xuong-3d', xuong3dRoutes);
+app.use('/api/v1/kham-pha', khamPhaRoutes);
 app.use('/api/v1/maker-lab', makerLabRoutes);
 app.use('/api/v1/admin/maker-lab', makerLabAdminRoutes);
 app.use('/api/v1/messages', messagesRoutes);
@@ -794,6 +799,7 @@ app.use('/api/v1/gifs', gifsRoutes);
 // Giọng ElevenLabs cho web + thống kê admin (15/11/2026) — services/giong/elevenlabs.ts
 app.use('/api/v1/giong', giongRoutes);
 app.use('/api/v1/toc-do-mang', tocDoMangRoutes);
+app.use('/api/v1/tu-dien-lenh', tuDienLenhRoutes);
 // Voice CuongMini. KHÔNG phải '/api/v1/voice' — chỗ đó là Voice Hub.
 app.use('/api/v1/voice-mini', voiceMiniRoutes);
 app.use('/api/v1/doc-tools', docToolsRoutes);

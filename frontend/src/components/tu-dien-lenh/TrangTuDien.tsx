@@ -1,0 +1,272 @@
+'use client';
+
+/**
+ * ⌨️ Từ điển lệnh — trang chính (/tu-dien-lenh) và trang nhóm (/tu-dien-lenh/nhom/<id>).
+ * Tải chỉ mục gọn MỘT lần (SSR truyền `chiMuc`; app desktop tự gọi API) rồi tìm/lọc ngay ở trình duyệt.
+ * `?q=` điền sẵn ô tìm (link chia sẻ được). "Đã lưu / đã học / xem gần đây" nằm ở localStorage (`soTay`).
+ */
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useParams, useRouter } from 'next/navigation';
+import { Bookmark, BookmarkCheck, Search, X } from 'lucide-react';
+import {
+  apiTuDien, soTay, TEN_HDH, TEN_MUC, timLenh, type ChiMucTuDien, type HeDieuHanh, type MucChiMuc, type MucDo,
+} from '@/lib/tuDienLenh';
+import s from './tuDienLenh.module.css';
+
+const GOI_Y = ['xem log mới nhất', 'tìm file lớn', 'huỷ commit vừa rồi', 'cổng nào đang mở', 'giải nén file', 'chép file lên server', 'tiến trình ngốn RAM', 'đổi quyền file'];
+const BUOC = 80;
+const nhacCua = (nhom: string) => (nhom === 'powershell' ? 'PS>' : nhom === 'cmd' ? '>' : '$');
+
+function useSoTayDs() {
+  const [st, datSt] = useState<{ luu: string[]; hoc: string[]; gan: string[] }>({ luu: [], hoc: [], gan: [] });
+  useEffect(() => {
+    const doc = () => datSt({ luu: soTay.daLuu(), hoc: soTay.daHoc(), gan: soTay.ganDay() });
+    doc();
+    window.addEventListener(soTay.SU_KIEN, doc);
+    window.addEventListener('storage', doc);
+    return () => { window.removeEventListener(soTay.SU_KIEN, doc); window.removeEventListener('storage', doc); };
+  }, []);
+  return st;
+}
+
+function Hang({ m, luu, hoc }: { m: MucChiMuc; luu: boolean; hoc: boolean }) {
+  return (
+    <li className={s.hang}>
+      <Link href={`/tu-dien-lenh/${m.slug}`}>
+        <span className={`${s.tenLenh} ${s.mono}`}>{m.ten}</span>
+        <span className={s.tomTat}>{m.tomTat}</span>
+        <span className={s.nhanHang}>
+          <span className={s.huy} data-muc={m.muc}>{TEN_MUC[m.muc]}</span>
+          {m.nguyHiem ? <span className={s.huy} data-nguy="">Nguy hiểm</span> : null}
+          {hoc ? <span className={s.huy} data-da-hoc="">Đã học</span> : null}
+        </span>
+        <span className={`${s.viDuDong} ${s.mono}`}>{nhacCua(m.nhom)} {m.viDu}</span>
+      </Link>
+      <button
+        type="button"
+        className={s.sao}
+        aria-pressed={luu}
+        aria-label={luu ? `Bỏ lưu ${m.ten}` : `Lưu ${m.ten}`}
+        title={luu ? 'Bỏ lưu' : 'Lưu lệnh'}
+        onClick={() => soTay.doiLuu(m.slug)}
+      >
+        {luu ? <BookmarkCheck size={17} aria-hidden /> : <Bookmark size={17} aria-hidden />}
+      </button>
+    </li>
+  );
+}
+
+export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien | null; nhomDau?: string }) {
+  const params = useParams<{ nhom?: string }>();
+  const nhom = nhomDau ?? params?.nhom ?? '';
+  const [d, datD] = useState<ChiMucTuDien | null>(chiMuc ?? null);
+  const [loi, datLoi] = useState('');
+  useEffect(() => {
+    if (chiMuc) return;
+    apiTuDien.chiMuc().then(datD).catch(() => datLoi('Không tải được từ điển — kiểm tra mạng rồi tải lại trang.'));
+  }, [chiMuc]);
+
+  const [q, datQ] = useState('');
+  const [hdh, datHdh] = useState<'' | HeDieuHanh>('');
+  const [muc, datMuc] = useState<'' | MucDo>('');
+  const [chiLuu, datChiLuu] = useState(false);
+  const [soHien, datSoHien] = useState(BUOC);
+  const oTim = useRef<HTMLInputElement>(null);
+  const sotay = useSoTayDs();
+
+  // ?q= khi vào trang (đọc trực tiếp location — tránh useSearchParams bắt cả trang phải bọc Suspense).
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const v = p.get('q'); if (v) datQ(v.slice(0, 120));
+    const h = p.get('hdh'); if (h === 'linux' || h === 'macos' || h === 'windows') datHdh(h);
+  }, []);
+  // Ghi ngược ?q= (không thêm lịch sử).
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      const u = new URL(window.location.href);
+      if (q.trim()) u.searchParams.set('q', q.trim()); else u.searchParams.delete('q');
+      if (hdh) u.searchParams.set('hdh', hdh); else u.searchParams.delete('hdh');
+      const moi = `${u.pathname}${u.search}${u.hash}`;
+      if (moi !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, '', moi);
+    }, 300);
+    return () => window.clearTimeout(t);
+  }, [q, hdh]);
+  useEffect(() => { datSoHien(BUOC); }, [q, hdh, muc, chiLuu, nhom]);
+
+  // Phím "/" ⇒ ô tìm (trừ khi đang gõ ở ô khác).
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable))) {
+        e.preventDefault(); oTim.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, []);
+
+  const tapLuu = useMemo(() => new Set(sotay.luu), [sotay.luu]);
+  const tapHoc = useMemo(() => new Set(sotay.hoc), [sotay.hoc]);
+  const nhomHien = d?.nhom.find((g) => g.id === nhom) ?? null;
+  const ketQua = useMemo(
+    () => (d ? timLenh(d.lenh, q, { nhom: nhom || undefined, hdh: hdh || undefined, muc: muc || undefined, chiLuu: chiLuu ? tapLuu : null }) : []),
+    [d, q, nhom, hdh, muc, chiLuu, tapLuu],
+  );
+  const theoSlug = useMemo(() => new Map((d?.lenh ?? []).map((m) => [m.slug, m])), [d]);
+  const ngay = d?.lenhCuaNgay ? theoSlug.get(d.lenhCuaNgay) ?? null : null;
+  const dangLoc = !!(q.trim() || hdh || muc || chiLuu || nhom);
+  const router = useRouter();
+  const diToi = useCallback((slug: string) => { router.push(`/tu-dien-lenh/${slug}`); }, [router]);
+
+  const tongHoc = d ? d.lenh.filter((m) => tapHoc.has(m.slug)).length : 0;
+  const tieuDe = nhomHien ? `${nhomHien.icon} ${nhomHien.ten}` : 'Từ điển lệnh';
+
+  return (
+    <main className={s.trang}>
+      <header className={s.dau}>
+        <div>
+          {nhomHien ? <nav className={s.vet} aria-label="Đường dẫn"><Link href="/tu-dien-lenh">Từ điển lệnh</Link><span aria-hidden>/</span><span>{nhomHien.ten}</span></nav> : null}
+          <h1 className={s.tieuDe}>{tieuDe}</h1>
+          <p className={s.phuDe}>
+            {nhomHien ? nhomHien.moTa : 'Lệnh terminal kỹ sư dùng mỗi ngày — Linux, macOS, Windows, git, docker, kubectl, cloud, database, bảo mật. Mỗi lệnh có ví dụ bấm là chép, output mẫu, lỗi hay gặp và bài học liên quan.'}
+          </p>
+        </div>
+        {d ? (
+          <p className={s.soLieu}>
+            <b>{nhomHien ? nhomHien.so : d.lenh.length}</b> lệnh{nhomHien ? '' : <> trong <b>{d.nhom.length}</b> nhóm</>}
+            {tongHoc ? <> · bạn đã học <b>{tongHoc}</b></> : null}
+          </p>
+        ) : null}
+      </header>
+
+      <form
+        role="search"
+        onSubmit={(e) => { e.preventDefault(); if (ketQua[0] && q.trim()) diToi(ketQua[0].slug); }}
+      >
+        <label className={s.oTim}>
+          <span className={`${s.nhac} ${s.mono}`} aria-hidden><span>~/tu-dien-lenh</span> $</span>
+          <input
+            ref={oTim}
+            className={s.mono}
+            type="search"
+            value={q}
+            onChange={(e) => datQ(e.target.value)}
+            placeholder={nhomHien ? `tìm trong ${nhomHien.ten}…` : 'gõ tên lệnh hoặc "tôi muốn…" (vd: xem log)'}
+            aria-label="Tìm lệnh theo tên, mô tả hoặc việc bạn muốn làm"
+            autoComplete="off"
+            spellCheck={false}
+            enterKeyHint="go"
+          />
+          {q ? (
+            <button type="button" className={s.xoaTim} onClick={() => { datQ(''); oTim.current?.focus(); }} aria-label="Xoá ô tìm"><X size={18} /></button>
+          ) : <kbd className={`${s.phimTat} ${s.mono}`} aria-hidden>/</kbd>}
+        </label>
+      </form>
+      {!q && !nhom ? (
+        <div className={s.goiY} aria-label="Gợi ý tìm">
+          {GOI_Y.map((g) => <button key={g} type="button" onClick={() => datQ(g)}><Search size={12} aria-hidden /> {g}</button>)}
+        </div>
+      ) : null}
+
+      <div className={s.hangLoc}>
+        <div className={s.phan} role="group" aria-label="Hệ điều hành">
+          <button type="button" aria-pressed={!hdh} onClick={() => datHdh('')}>Mọi HĐH</button>
+          {(Object.keys(TEN_HDH) as HeDieuHanh[]).map((h) => (
+            <button key={h} type="button" aria-pressed={hdh === h} onClick={() => datHdh(hdh === h ? '' : h)}>{TEN_HDH[h]}</button>
+          ))}
+        </div>
+        <div className={s.phan} role="group" aria-label="Mức độ">
+          <button type="button" aria-pressed={!muc} onClick={() => datMuc('')}>Mọi mức</button>
+          {(Object.keys(TEN_MUC) as MucDo[]).map((m) => (
+            <button key={m} type="button" aria-pressed={muc === m} onClick={() => datMuc(muc === m ? '' : m)}>{TEN_MUC[m]}</button>
+          ))}
+        </div>
+        <button type="button" className={s.nutNho} aria-pressed={chiLuu} onClick={() => datChiLuu((v) => !v)}>
+          <Bookmark size={15} aria-hidden /> Đã lưu{sotay.luu.length ? ` (${sotay.luu.length})` : ''}
+        </button>
+      </div>
+
+      {d ? (
+        <nav className={s.chipNhom} aria-label="Nhóm lệnh">
+          <Link href="/tu-dien-lenh" aria-current={!nhom ? 'page' : undefined}>Tất cả</Link>
+          {d.nhom.map((g) => <Link key={g.id} href={`/tu-dien-lenh/nhom/${g.id}`} aria-current={g.id === nhom ? 'page' : undefined}>{g.icon} {g.ten}</Link>)}
+        </nav>
+      ) : null}
+
+      {!d ? <p className={s.taiLoi}>{loi || 'Đang tải từ điển…'}</p> : (
+        <div className={s.luoi}>
+          <aside className={s.cotTrai} aria-label="Nhóm lệnh">
+            <ul className={s.dsNhom}>
+              <li><Link href="/tu-dien-lenh" aria-current={!nhom ? 'page' : undefined}><span className={s.icon} aria-hidden>⌘</span>Tất cả<span className={s.dem}>{d.lenh.length}</span></Link></li>
+              {d.nhom.map((g) => (
+                <li key={g.id}>
+                  <Link href={`/tu-dien-lenh/nhom/${g.id}`} aria-current={g.id === nhom ? 'page' : undefined}>
+                    <span className={s.icon} aria-hidden>{g.icon}</span>{g.ten}<span className={s.dem}>{g.so}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          <section aria-live="polite" aria-label="Kết quả">
+            {dangLoc ? (
+              ketQua.length ? (
+                <div className={s.khoiNhom}>
+                  {q.trim() || hdh || muc || chiLuu ? <p>{ketQua.length} lệnh khớp{q.trim() ? <> với “{q.trim()}”</> : null}</p> : null}
+                  <ul className={s.dsLenh}>
+                    {ketQua.slice(0, soHien).map((m) => <Hang key={m.slug} m={m} luu={tapLuu.has(m.slug)} hoc={tapHoc.has(m.slug)} />)}
+                  </ul>
+                  {ketQua.length > soHien ? <button type="button" className={s.xemThem} onClick={() => datSoHien((n) => n + BUOC)}>Xem thêm {Math.min(BUOC, ketQua.length - soHien)} lệnh</button> : null}
+                </div>
+              ) : (
+                <div className={s.rong}>
+                  {chiLuu && !sotay.luu.length
+                    ? <p>Bạn chưa lưu lệnh nào. Bấm biểu tượng dấu trang ở cuối mỗi dòng để lưu lệnh hay dùng vào đây.</p>
+                    : <p>Không có lệnh nào khớp <b>{q.trim() ? `“${q.trim()}”` : 'bộ lọc này'}</b>. Thử từ khác (vd. tên lệnh tiếng Anh như <b>copy</b>, <b>port</b>, <b>log</b>) hoặc bỏ bớt bộ lọc.</p>}
+                </div>
+              )
+            ) : (
+              d.nhom.map((g) => {
+                const ds = d.lenh.filter((m) => m.nhom === g.id);
+                return (
+                  <div key={g.id} className={s.khoiNhom}>
+                    <h2><Link href={`/tu-dien-lenh/nhom/${g.id}`}><span aria-hidden>{g.icon}</span> {g.ten}</Link></h2>
+                    <p>{g.moTa}</p>
+                    <ul className={s.dsLenh}>
+                      {ds.slice(0, 6).map((m) => <Hang key={m.slug} m={m} luu={tapLuu.has(m.slug)} hoc={tapHoc.has(m.slug)} />)}
+                    </ul>
+                    {ds.length > 6 ? <Link className={s.xemThem} href={`/tu-dien-lenh/nhom/${g.id}`}>Xem cả {ds.length} lệnh {g.ten}</Link> : null}
+                  </div>
+                );
+              })
+            )}
+          </section>
+
+          <aside className={s.cotPhai} aria-label="Lệnh của ngày và sổ tay">
+            {ngay ? (
+              <div className={`${s.hop} ${s.ngay}`}>
+                <h3>Lệnh của ngày</h3>
+                <Link className={`${s.tenNgay} ${s.mono}`} href={`/tu-dien-lenh/${ngay.slug}`}>{ngay.ten}</Link>
+                <p>{ngay.tomTat}</p>
+                <div className={s.term}><pre className={`${s.termThan} ${s.mono}`}><span className={s.p} aria-hidden>{nhacCua(ngay.nhom)}</span>{ngay.viDu}</pre></div>
+              </div>
+            ) : null}
+            <div className={s.hop}>
+              <h3>Đã lưu</h3>
+              {sotay.luu.length ? (
+                <ul>{sotay.luu.slice(0, 8).map((sl) => theoSlug.get(sl)).filter(Boolean).map((m) => <li key={m!.slug}><Link className={s.mono} href={`/tu-dien-lenh/${m!.slug}`}>{m!.ten}</Link></li>)}</ul>
+              ) : <p className={s.ghiNho}>Lệnh bạn lưu sẽ nằm ở đây (lưu trên trình duyệt này).</p>}
+            </div>
+            {sotay.gan.length ? (
+              <div className={s.hop}>
+                <h3>Xem gần đây</h3>
+                <ul>{sotay.gan.slice(0, 6).map((sl) => theoSlug.get(sl)).filter(Boolean).map((m) => <li key={m!.slug}><Link className={s.mono} href={`/tu-dien-lenh/${m!.slug}`}>{m!.ten}</Link></li>)}</ul>
+              </div>
+            ) : null}
+          </aside>
+        </div>
+      )}
+    </main>
+  );
+}

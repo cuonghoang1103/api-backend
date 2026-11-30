@@ -1,0 +1,3592 @@
+{
+ "nhom": "node-npm",
+ "lenh": [
+  {
+   "slug": "node",
+   "ten": "node",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy file JavaScript (và TypeScript đơn giản) bên ngoài trình duyệt; gõ `node` trống để mở REPL thử mã.",
+   "moTa": "`node` là trình chạy JavaScript dựa trên engine V8 của Chrome, dùng để chạy server, script tự động hoá và công cụ dòng lệnh. Gõ `node app.js` để chạy một file; gõ `node` không kèm gì thì vào REPL (gõ mã, Enter là thấy kết quả, thoát bằng `.exit` hoặc Ctrl+D). Bản mới có sẵn chế độ tự chạy lại khi sửa file (`--watch`), đọc file `.env` (`--env-file`) và bộ chạy test (`--test`) mà không cần cài thêm gói.",
+   "lienTuong": "Như cái bếp gas: công thức (file .js) chỉ là giấy, phải đặt lên bếp `node` thì món ăn mới thành.",
+   "cuPhap": [
+    "node [tuỳ chọn] <file.js> [đối số...]",
+    "node -e \"<mã>\"",
+    "node"
+   ],
+   "tuyChon": [
+    {
+     "co": "-e, --eval \"<mã>\"",
+     "giai": "Chạy ngay một đoạn mã viết trên dòng lệnh, không cần file."
+    },
+    {
+     "co": "-p, --print \"<mã>\"",
+     "giai": "Như `-e` nhưng in luôn giá trị của biểu thức cuối cùng."
+    },
+    {
+     "co": "--watch",
+     "giai": "Tự khởi động lại tiến trình mỗi khi file được sửa — thay cho nodemon trong lúc phát triển."
+    },
+    {
+     "co": "--env-file=<file>",
+     "giai": "Nạp biến môi trường từ file (vd `.env`) trước khi chạy; biến đã có sẵn trong môi trường không bị ghi đè."
+    },
+    {
+     "co": "--test",
+     "giai": "Chạy bộ test có sẵn của Node (`node:test`), tự tìm các file kiểu `*.test.js`."
+    },
+    {
+     "co": "-c, --check",
+     "giai": "Chỉ kiểm tra cú pháp file, không chạy."
+    },
+    {
+     "co": "-r, --require <module>",
+     "giai": "Nạp trước một module CommonJS (vd `dotenv/config`) trước khi chạy file chính. Với ES module dùng `--import`."
+    },
+    {
+     "co": "--max-old-space-size=<MB>",
+     "giai": "Tuỳ chọn của V8: nâng trần bộ nhớ heap (tính bằng MB) khi script lớn báo hết bộ nhớ."
+    },
+    {
+     "co": "-v, --version",
+     "giai": "In phiên bản Node đang dùng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem phiên bản Node",
+     "lenh": "node --version",
+     "giai": "Kiểm tra máy đang dùng Node bản nào trước khi cài dự án (nhiều dự án ghi yêu cầu trong mục `engines` của package.json).",
+     "ketQua": "v22.12.0"
+    },
+    {
+     "tieuDe": "Chạy một file",
+     "lenh": "node server.js",
+     "giai": "Chạy file server.js trong thư mục hiện tại. Dừng bằng Ctrl+C."
+    },
+    {
+     "tieuDe": "Tính nhanh một biểu thức",
+     "lenh": "node -p \"new Date().toISOString()\"",
+     "giai": "In ngay kết quả, tiện khi cần thử một hàm JavaScript.",
+     "ketQua": "2026-11-30T02:15:07.481Z"
+    },
+    {
+     "tieuDe": "Chạy lại tự động khi sửa mã, kèm file .env",
+     "lenh": "node --watch --env-file=.env server.js",
+     "giai": "Mỗi lần lưu file, Node tự khởi động lại server; biến trong `.env` có trong `process.env`."
+    },
+    {
+     "tieuDe": "Chạy test bằng bộ test có sẵn",
+     "lenh": "node --test",
+     "giai": "Tự tìm file test (vd `math.test.js`) và in kết quả từng bài test.",
+     "ketQua": "✔ cộng hai số (0.439084ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 36.349917"
+    },
+    {
+     "tieuDe": "Chạy script build nặng cần nhiều RAM",
+     "lenh": "node --max-old-space-size=4096 build.js",
+     "giai": "Cho phép heap dùng tới khoảng 4 GB, tránh lỗi \"JavaScript heap out of memory\"."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Cannot find module '/home/sv/app/index.js'",
+     "nguyenNhan": "Gõ sai tên file hoặc đang đứng sai thư mục.",
+     "sua": "Kiểm tra bằng `pwd` và `ls`, rồi chạy lại với đúng đường dẫn."
+    },
+    {
+     "loi": "SyntaxError: Cannot use import statement outside a module",
+     "nguyenNhan": "File dùng cú pháp `import` (ES module) nhưng Node đang hiểu là CommonJS.",
+     "sua": "Thêm `\"type\": \"module\"` vào package.json, hoặc đổi đuôi file thành `.mjs`."
+    },
+    {
+     "loi": "Error: listen EADDRINUSE: address already in use :::3000",
+     "nguyenNhan": "Đã có tiến trình khác (thường là chính server cũ) chiếm cổng 3000.",
+     "sua": "Tìm tiến trình bằng `lsof -i :3000` rồi dừng nó, hoặc chạy server ở cổng khác."
+    },
+    {
+     "loi": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+     "nguyenNhan": "Script dùng vượt trần bộ nhớ heap mặc định của V8.",
+     "sua": "Tìm chỗ giữ dữ liệu quá lớn trong bộ nhớ; tạm thời nâng trần bằng `--max-old-space-size=4096`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`node --run <tên-script>` chạy script trong package.json nhanh hơn `npm run` (không qua npm), có từ Node 22.",
+    "Node bản mới chạy thẳng được file `.ts` chỉ dùng cú pháp kiểu (type) đơn giản bằng cách lược bỏ kiểu; cần đầy đủ tính năng TypeScript thì dùng `tsx` hoặc biên dịch bằng `tsc`."
+   ],
+   "khacBiet": "Lệnh giống nhau trên Linux, macOS và Windows. Trên Windows, đường dẫn trong lệnh dùng `\\` hoặc `/` đều được, nhưng biến môi trường đặt kiểu `PORT=3000 node app.js` chỉ chạy trên bash/zsh — PowerShell phải viết `$env:PORT=3000; node app.js`.",
+   "lienQuan": [
+    "npm-run",
+    "npx",
+    "nvm",
+    "node-inspect",
+    "tsx",
+    "bun"
+   ],
+   "muonLam": [
+    "chạy file javascript",
+    "xem phiên bản node",
+    "tự chạy lại server khi sửa code",
+    "đọc file .env khi chạy node",
+    "chạy test không cần cài jest"
+   ],
+   "tuKhoa": [
+    "node",
+    "nodejs",
+    "javascript",
+    "runtime",
+    "repl",
+    "watch"
+   ]
+  },
+  {
+   "slug": "npm-init",
+   "ten": "npm init",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tạo file package.json cho dự án mới, hoặc dựng khung dự án từ một bộ khởi tạo như `npm init vite@latest`.",
+   "moTa": "`npm init` hỏi vài câu (tên, phiên bản, mô tả…) rồi ghi ra `package.json` — \"giấy khai sinh\" của mọi dự án Node. Thêm `-y` để nhận hết giá trị mặc định, không hỏi gì. Khi kèm tên một bộ khởi tạo (`npm init vite@latest`), npm tải gói `create-vite` về chạy, dựng sẵn cả bộ khung dự án.",
+   "lienTuong": "Như làm giấy khai sinh cho đứa trẻ mới sinh: chưa có tờ này thì chưa đăng ký được gì (chưa cài được thư viện nào vào sổ).",
+   "cuPhap": [
+    "npm init [-y]",
+    "npm init <bộ-khởi-tạo> [-- tuỳ-chọn-của-bộ-đó]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-y, --yes",
+     "giai": "Không hỏi, dùng giá trị mặc định cho mọi trường."
+    },
+    {
+     "co": "--scope <@phạm-vi>",
+     "giai": "Đặt tên gói có phạm vi, vd `@cuong/my-lib`."
+    },
+    {
+     "co": "--init-type <module|commonjs>",
+     "giai": "Giá trị mặc định cho trường `type` trong package.json."
+    },
+    {
+     "co": "--init-license <giấy-phép>",
+     "giai": "Giấy phép mặc định ghi vào package.json (mặc định ISC)."
+    },
+    {
+     "co": "--init-author-name <tên>",
+     "giai": "Tên tác giả mặc định ghi vào trường `author`."
+    },
+    {
+     "co": "-w, --workspace <đường-dẫn>",
+     "giai": "Tạo một gói con mới trong dự án monorepo dùng workspaces và tự khai báo nó ở package.json gốc."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo package.json nhanh không hỏi",
+     "lenh": "npm init -y",
+     "giai": "Ghi package.json với giá trị mặc định; tên gói lấy theo tên thư mục.",
+     "ketQua": "Wrote to /home/sv/my-app/package.json:\n\n{\n  \"name\": \"my-app\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\","
+    },
+    {
+     "tieuDe": "Tạo dự án và chọn kiểu ES module",
+     "lenh": "npm init -y --init-type=module",
+     "giai": "package.json có `\"type\": \"module\"` để dùng được `import`/`export`."
+    },
+    {
+     "tieuDe": "Kiểm tra lại một trường trong package.json",
+     "lenh": "npm pkg get type",
+     "giai": "In giá trị dạng JSON.",
+     "ketQua": "\"module\""
+    },
+    {
+     "tieuDe": "Dựng dự án React + TypeScript bằng Vite",
+     "lenh": "npm init vite@latest my-app -- --template react-ts",
+     "giai": "Tương đương `npx create-vite@latest my-app --template react-ts`. Phần sau `--` là tuỳ chọn của bộ khởi tạo, không phải của npm."
+    },
+    {
+     "tieuDe": "Thêm gói con trong monorepo",
+     "lenh": "npm init -w packages/api -y",
+     "giai": "Tạo `packages/api/package.json` và thêm `packages/api` vào mảng `workspaces` của package.json gốc."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Need to install the following packages:\ncreate-vite@…\nOk to proceed? (y)",
+     "nguyenNhan": "Không phải lỗi: `npm init vite@latest` cần tải gói `create-vite` về chạy tạm và hỏi xin phép.",
+     "sua": "Đọc kỹ tên gói rồi gõ `y`; trong script thêm `--yes`."
+    },
+    {
+     "loi": "Chạy `npm init` ở nhầm thư mục cha, package.json nằm sai chỗ",
+     "nguyenNhan": "Quên `cd` vào thư mục dự án.",
+     "sua": "Kiểm tra `pwd` trước khi chạy; nếu nhầm thì xoá file package.json vừa tạo ở thư mục đó."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đổi giá trị trong package.json bằng lệnh thay vì sửa tay: `npm pkg set type=module` hoặc `npm pkg set scripts.dev=\"node --watch app.js\"`."
+   ],
+   "khacBiet": "`npm create <tên>` là bí danh của `npm init <tên>`. Bên pnpm/yarn/bun tương ứng là `pnpm init` / `yarn init` / `bun init`.",
+   "lienQuan": [
+    "npm-install",
+    "npm-run",
+    "npx",
+    "pnpm",
+    "yarn"
+   ],
+   "muonLam": [
+    "tạo package.json",
+    "bắt đầu dự án node mới",
+    "tạo dự án vite react",
+    "khởi tạo dự án javascript"
+   ],
+   "tuKhoa": [
+    "npm init",
+    "npm create",
+    "package.json",
+    "scaffold",
+    "create-vite"
+   ]
+  },
+  {
+   "slug": "npm-install",
+   "ten": "npm install",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cài thư viện vào node_modules và ghi vào package.json; gõ trống thì cài đủ mọi thứ dự án khai báo.",
+   "moTa": "`npm install` (viết tắt `npm i`) tải gói từ registry npm về thư mục `node_modules`. Gõ không kèm tên gói: cài toàn bộ phụ thuộc trong package.json (và cập nhật package-lock.json nếu cần). Kèm tên gói: cài gói đó và tự ghi vào `dependencies` (thêm `-D` thì ghi vào `devDependencies` — thư viện chỉ cần lúc phát triển như eslint, typescript).",
+   "lienTuong": "Như đi chợ theo danh sách: package.json là tờ danh sách, node_modules là cái tủ lạnh, còn package-lock.json là hoá đơn ghi rõ mua đúng loại nào, giá nào.",
+   "cuPhap": [
+    "npm install",
+    "npm install <gói>[@phiên-bản] [...]",
+    "npm install -D <gói>",
+    "npm install -g <gói>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-D, --save-dev",
+     "giai": "Ghi gói vào `devDependencies` (công cụ dev: typescript, eslint, jest…)."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Cài toàn máy để dùng như một lệnh (vd `npm i -g pm2`), không gắn vào dự án."
+    },
+    {
+     "co": "-E, --save-exact",
+     "giai": "Ghi đúng phiên bản cố định (`4.18.2`) thay vì khoảng `^4.18.2`."
+    },
+    {
+     "co": "--no-save",
+     "giai": "Cài nhưng không ghi vào package.json."
+    },
+    {
+     "co": "--omit <dev|optional|peer>",
+     "giai": "Bỏ qua loại phụ thuộc đó khi cài, vd `--omit=dev` trên máy chủ production."
+    },
+    {
+     "co": "--legacy-peer-deps",
+     "giai": "Bỏ qua kiểm tra peer dependency như npm 6 — cách chữa cháy khi gặp lỗi ERESOLVE, nên tìm nguyên nhân thật sau đó."
+    },
+    {
+     "co": "--ignore-scripts",
+     "giai": "Không chạy script `preinstall`/`postinstall` của các gói — an toàn hơn khi cài gói lạ."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ in ra những gì sẽ làm, không cài thật."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài đủ thư viện sau khi clone dự án",
+     "lenh": "npm install",
+     "giai": "Đọc package.json + package-lock.json rồi cài tất cả vào node_modules."
+    },
+    {
+     "tieuDe": "Cài một thư viện cho dự án",
+     "lenh": "npm install express",
+     "giai": "Tải express và các gói nó cần, ghi `\"express\": \"^…\"` vào dependencies.",
+     "ketQua": "added 68 packages, and audited 69 packages in 2s\n\n13 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    {
+     "tieuDe": "Cài công cụ chỉ dùng lúc phát triển",
+     "lenh": "npm install -D typescript @types/node",
+     "giai": "Hai gói được ghi vào devDependencies; máy chủ production cài bằng `--omit=dev` sẽ bỏ qua chúng.",
+     "ketQua": "added 3 packages, and audited 72 packages in 1s\n\nfound 0 vulnerabilities"
+    },
+    {
+     "tieuDe": "Cài đúng một phiên bản",
+     "lenh": "npm install express@4.18.2 --save-exact",
+     "giai": "Ghi đúng `\"express\": \"4.18.2\"`, không có dấu `^`."
+    },
+    {
+     "tieuDe": "Cài một công cụ dòng lệnh toàn máy",
+     "lenh": "npm install -g npm-check-updates",
+     "giai": "Sau đó gõ được lệnh `ncu` ở bất kỳ đâu. Trên Linux, nếu báo EACCES thì nên dùng nvm thay vì thêm sudo."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree",
+     "nguyenNhan": "Hai gói đòi hai phiên bản peer dependency không khớp nhau (hay gặp với React, ESLint plugin).",
+     "sua": "Đọc kỹ dòng \"Found:\" và \"Could not resolve dependency:\" để biết gói nào xung đột, rồi nâng/hạ phiên bản cho khớp; tạm thời có thể dùng `--legacy-peer-deps`."
+    },
+    {
+     "loi": "npm error code EACCES",
+     "nguyenNhan": "Cài `-g` vào thư mục hệ thống (vd /usr/lib/node_modules) mà user không có quyền ghi.",
+     "sua": "Cài Node qua nvm để thư mục global nằm trong home; tránh `sudo npm install -g`."
+    },
+    {
+     "loi": "npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/expresss - Not found",
+     "nguyenNhan": "Gõ sai tên gói (ở đây thừa một chữ s).",
+     "sua": "Kiểm tra tên bằng `npm view <tên>` hoặc tìm trên npmjs.com trước khi cài."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Gói npm có thể chạy script tuỳ ý lúc cài (`postinstall`). Kiểm tra kỹ tên gói trước khi cài — kẻ xấu hay đăng gói tên na ná gói nổi tiếng (typosquatting). Với gói lạ, cân nhắc `--ignore-scripts`."
+    }
+   ],
+   "meo": [
+    "Luôn commit `package-lock.json` để cả nhóm và máy chủ cài ra đúng cùng phiên bản.",
+    "Trên CI/máy chủ dùng `npm ci` thay cho `npm install`."
+   ],
+   "khacBiet": "pnpm: `pnpm add <gói>` / `pnpm install`; yarn: `yarn add <gói>` / `yarn`; bun: `bun add <gói>` / `bun install`. Cờ dev giống nhau: `-D`.",
+   "lienQuan": [
+    "npm-ci",
+    "npm-uninstall",
+    "npm-update",
+    "npm-audit",
+    "npm-ls",
+    "pnpm"
+   ],
+   "muonLam": [
+    "cài thư viện cho dự án",
+    "cài package npm",
+    "cài devdependencies",
+    "cài lệnh npm toàn máy",
+    "sửa lỗi eresolve"
+   ],
+   "tuKhoa": [
+    "npm install",
+    "npm i",
+    "node_modules",
+    "dependencies",
+    "devDependencies",
+    "package-lock"
+   ]
+  },
+  {
+   "slug": "npm-ci",
+   "ten": "npm ci",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Cài \"sạch\" đúng y package-lock.json: xoá node_modules cũ rồi cài lại — chuẩn cho CI và máy chủ.",
+   "moTa": "`npm ci` (clean install) chỉ cài theo package-lock.json, không bao giờ sửa lock hay package.json. Nó xoá `node_modules` hiện có rồi cài lại từ đầu, và báo lỗi ngay nếu lock không khớp package.json. Nhờ vậy mọi lần build trên CI, Docker hay máy chủ đều ra đúng cùng một bộ phiên bản.",
+   "lienTuong": "Như nấu đúng theo công thức đã chốt của nhà hàng: không được tự ý thay nguyên liệu, công thức lệch là dừng bếp hỏi lại.",
+   "cuPhap": [
+    "npm ci [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--omit <dev|optional|peer>",
+     "giai": "Bỏ loại phụ thuộc đó, vd `--omit=dev` khi build ảnh Docker production."
+    },
+    {
+     "co": "--include <prod|dev|optional|peer>",
+     "giai": "Ép cài thêm loại phụ thuộc, vd khi `NODE_ENV=production` mà vẫn cần devDependencies để build."
+    },
+    {
+     "co": "--ignore-scripts",
+     "giai": "Không chạy script cài đặt của các gói."
+    },
+    {
+     "co": "--no-audit",
+     "giai": "Bỏ bước kiểm tra lỗ hổng sau khi cài, cho nhanh hơn trên CI."
+    },
+    {
+     "co": "--no-fund",
+     "giai": "Tắt dòng nhắc \"packages are looking for funding\"."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Chỉ cài cho một gói con trong monorepo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài trên CI",
+     "lenh": "npm ci",
+     "giai": "Bước chuẩn trong GitHub Actions sau `actions/setup-node`.",
+     "ketQua": "added 312 packages, and audited 313 packages in 9s\n\nfound 0 vulnerabilities"
+    },
+    {
+     "tieuDe": "Cài cho production, bỏ devDependencies",
+     "lenh": "npm ci --omit=dev",
+     "giai": "Ảnh Docker nhẹ hơn vì không mang theo typescript, eslint…"
+    },
+    {
+     "tieuDe": "Cài nhanh, bớt tiếng ồn trên CI",
+     "lenh": "npm ci --no-audit --no-fund",
+     "giai": "Bỏ hai bước phụ không cần thiết cho bản build."
+    },
+    {
+     "tieuDe": "Chạy khi dự án chưa có package-lock.json",
+     "lenh": "npm ci",
+     "giai": "npm ci từ chối chạy — phải có lock trước.",
+     "ketQua": "npm error code EUSAGE\nnpm error\nnpm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1. Run an install with npm@5 or\nnpm error later to generate a package-lock.json file, then try again."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error The `npm ci` command can only install with an existing package-lock.json or\nnpm error npm-shrinkwrap.json with lockfileVersion >= 1.",
+     "nguyenNhan": "Dự án chưa có package-lock.json (chưa từng `npm install`, hoặc lock bị cho vào .gitignore).",
+     "sua": "Chạy `npm install` một lần ở máy dev để sinh lock, rồi commit file đó."
+    },
+    {
+     "loi": "npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync.",
+     "nguyenNhan": "Đã sửa package.json (thêm/đổi phiên bản) mà không cập nhật lock.",
+     "sua": "Chạy `npm install` ở máy dev, commit cả package.json lẫn package-lock.json."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đừng chạy `npm ci` để \"thử cài một gói\" — nó không nhận tên gói; muốn thêm gói thì dùng `npm install <gói>`."
+   ],
+   "khacBiet": "pnpm: `pnpm install --frozen-lockfile`; yarn 1: `yarn install --frozen-lockfile`; yarn 2+: `yarn install --immutable`; bun: `bun install --frozen-lockfile`.",
+   "lienQuan": [
+    "npm-install",
+    "gh-run-list",
+    "docker-build",
+    "pnpm",
+    "npm-audit"
+   ],
+   "muonLam": [
+    "cài thư viện trên ci",
+    "cài đúng theo package-lock",
+    "cài sạch node_modules",
+    "cài npm trong dockerfile"
+   ],
+   "tuKhoa": [
+    "npm ci",
+    "clean install",
+    "package-lock",
+    "CI",
+    "reproducible"
+   ]
+  },
+  {
+   "slug": "npm-run",
+   "ten": "npm run",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy một script khai báo trong mục \"scripts\" của package.json, vd `npm run dev`, `npm run build`.",
+   "moTa": "Mục `scripts` trong package.json là nơi đặt tên ngắn cho các lệnh dài. `npm run <tên>` chạy lệnh đó với `node_modules/.bin` được thêm vào PATH, nên gọi thẳng được `tsc`, `vite`, `eslint` cài trong dự án. Gõ `npm run` không kèm tên để xem danh sách script. Riêng `start`, `test`, `stop`, `restart` có thể bỏ chữ `run`.",
+   "lienTuong": "Như phím tắt quay số nhanh trên điện thoại: bấm số 1 là gọi mẹ, khỏi nhớ cả dãy số dài.",
+   "cuPhap": [
+    "npm run <script> [-- <đối số>]",
+    "npm run"
+   ],
+   "tuyChon": [
+    {
+     "co": "-- <đối số>",
+     "giai": "Mọi thứ sau `--` được chuyển nguyên cho script, vd `npm run test -- --watch`."
+    },
+    {
+     "co": "--if-present",
+     "giai": "Không báo lỗi nếu script không tồn tại — tiện trong CI dùng chung cho nhiều dự án."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Chạy script trong một gói con của monorepo."
+    },
+    {
+     "co": "--workspaces",
+     "giai": "Chạy script ở TẤT CẢ gói con."
+    },
+    {
+     "co": "--ignore-scripts",
+     "giai": "Không chạy các script `pre<tên>`/`post<tên>` đi kèm."
+    },
+    {
+     "co": "--script-shell <shell>",
+     "giai": "Chọn shell để chạy script (mặc định `sh` trên Linux/macOS, `cmd.exe` trên Windows)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem dự án có những script nào",
+     "lenh": "npm run",
+     "giai": "Liệt kê tên và lệnh tương ứng.",
+     "ketQua": "Scripts available in my-app@1.0.0 via `npm run`:\n  dev\n    node --watch server.js\n  build\n    tsc -p tsconfig.json"
+    },
+    {
+     "tieuDe": "Chạy server phát triển",
+     "lenh": "npm run dev",
+     "giai": "Chạy lệnh ghi ở `scripts.dev`."
+    },
+    {
+     "tieuDe": "Truyền thêm đối số cho script",
+     "lenh": "npm run lint -- --fix",
+     "giai": "Nếu `lint` là `eslint .` thì lệnh thật sẽ là `eslint . --fix`; npm in ra dòng lệnh thật trước khi chạy.",
+     "ketQua": "\n> my-app@1.0.0 lint\n> eslint . --fix"
+    },
+    {
+     "tieuDe": "Build mọi gói con trong monorepo",
+     "lenh": "npm run build --workspaces --if-present",
+     "giai": "Gói nào không có script build thì bỏ qua thay vì làm hỏng cả lượt."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error Missing script: \"buildx\"",
+     "nguyenNhan": "Gõ sai tên script hoặc đang đứng ở thư mục không có script đó.",
+     "sua": "Gõ `npm run` để xem danh sách đúng tên."
+    },
+    {
+     "loi": "sh: 1: vite: not found",
+     "nguyenNhan": "Chưa cài thư viện (thiếu node_modules) nên lệnh trong script không tồn tại.",
+     "sua": "Chạy `npm install` trước."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thêm `-s` (`--silent`) để ẩn mấy dòng npm in thêm ở đầu, chỉ giữ output của script — tiện khi lấy kết quả đưa vào lệnh khác.",
+    "`node --run <tên>` chạy script nhanh hơn nhưng không chạy `pre`/`post` script."
+   ],
+   "khacBiet": "Trên Windows, script chạy bằng `cmd.exe` nên các lệnh như `rm -rf`, `export` trong script có thể hỏng — dùng gói đa nền tảng (`rimraf`, `cross-env`) hoặc đặt `script-shell`. pnpm/yarn/bun: `pnpm dev`, `yarn dev`, `bun run dev`.",
+   "lienQuan": [
+    "npm-test",
+    "npm-init",
+    "npx",
+    "node",
+    "pnpm"
+   ],
+   "muonLam": [
+    "chạy script trong package.json",
+    "chạy npm run dev",
+    "xem danh sách script npm",
+    "truyền tham số cho script npm"
+   ],
+   "tuKhoa": [
+    "npm run",
+    "scripts",
+    "run-script",
+    "package.json",
+    "dev",
+    "build"
+   ]
+  },
+  {
+   "slug": "npm-test",
+   "ten": "npm test",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy script \"test\" trong package.json — lối tắt của `npm run test`, viết gọn được thành `npm t`.",
+   "moTa": "`npm test` chạy lệnh ghi ở `scripts.test` (vd `jest`, `vitest run`, `node --test`). Mã thoát của lệnh test được trả lại nguyên vẹn, nên CI biết test hỏng để dừng pipeline. package.json do `npm init` tạo ra có sẵn script test giả, luôn in lỗi \"no test specified\" và thoát mã 1.",
+   "lienTuong": "Như nút \"kiểm tra bài\" trên phần mềm luyện thi: bấm một nút, máy tự chấm hết cả đề.",
+   "cuPhap": [
+    "npm test [-- <đối số>]",
+    "npm t"
+   ],
+   "tuyChon": [
+    {
+     "co": "-- <đối số>",
+     "giai": "Chuyển đối số cho trình chạy test, vd `npm test -- --watch`."
+    },
+    {
+     "co": "npm t, npm tst",
+     "giai": "Hai bí danh ngắn của `npm test`."
+    },
+    {
+     "co": "--ignore-scripts",
+     "giai": "Không chạy `pretest`/`posttest`."
+    },
+    {
+     "co": "--script-shell <shell>",
+     "giai": "Chọn shell chạy script test."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy toàn bộ test",
+     "lenh": "npm test",
+     "giai": "Chạy lệnh trong `scripts.test`."
+    },
+    {
+     "tieuDe": "Chỉ chạy một file test",
+     "lenh": "npm test -- src/math.test.js",
+     "giai": "Đường dẫn được chuyển cho trình chạy test; ở đây `scripts.test` là `node --test`.",
+     "ketQua": "\n> my-app@1.0.0 test\n> node --test src/math.test.js\n\n✔ cộng hai số (0.439084ms)\nℹ tests 1\nℹ pass 1\nℹ fail 0"
+    },
+    {
+     "tieuDe": "Gặp script test mặc định của npm init",
+     "lenh": "npm test",
+     "giai": "Dự án chưa viết test thật sẽ ra thế này và thoát mã 1.",
+     "ketQua": "> my-app@1.0.0 test\n> echo \"Error: no test specified\" && exit 1\n\nError: no test specified"
+    },
+    {
+     "tieuDe": "Chạy test ở chế độ CI",
+     "lenh": "CI=true npm test",
+     "giai": "Nhiều trình chạy test (vd Jest) tắt chế độ watch khi thấy biến `CI` — dùng trên bash/zsh."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: no test specified",
+     "nguyenNhan": "Script `test` vẫn là dòng giả do `npm init` sinh ra.",
+     "sua": "Sửa `scripts.test` thành lệnh test thật, vd `npm pkg set scripts.test=\"node --test\"`."
+    },
+    {
+     "loi": "npm test chạy mãi không dừng trên CI",
+     "nguyenNhan": "Trình chạy test đang ở chế độ watch.",
+     "sua": "Dùng lệnh chạy một lần (vd `vitest run`, `jest --ci`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt `\"test\": \"node --test\"` là có ngay bộ test không cần cài thêm gói nào."
+   ],
+   "khacBiet": "pnpm/yarn/bun đều có `test`: `pnpm test`, `yarn test`; riêng `bun test` chạy bộ test tích hợp của Bun, KHÔNG chạy script test trong package.json (muốn vậy dùng `bun run test`).",
+   "lienQuan": [
+    "npm-run",
+    "node",
+    "gh-run-list",
+    "bun"
+   ],
+   "muonLam": [
+    "chạy test dự án node",
+    "chạy một file test",
+    "sửa lỗi no test specified"
+   ],
+   "tuKhoa": [
+    "npm test",
+    "npm t",
+    "unit test",
+    "jest",
+    "vitest"
+   ]
+  },
+  {
+   "slug": "npm-uninstall",
+   "ten": "npm uninstall",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Gỡ một thư viện khỏi node_modules và xoá dòng của nó trong package.json + package-lock.json.",
+   "moTa": "`npm uninstall <gói>` (bí danh `npm rm`, `npm remove`, `npm un`) gỡ gói và các phụ thuộc chỉ nó dùng, đồng thời xoá khai báo trong package.json. Thêm `-g` để gỡ một công cụ đã cài toàn máy. Xoá tay thư mục trong node_modules là cách sai: package.json vẫn còn ghi và lần cài sau gói lại quay về.",
+   "lienTuong": "Như trả lại món đồ đã mua: phải gạch cả tên trong danh sách đi chợ, không thì tuần sau lại mua về.",
+   "cuPhap": [
+    "npm uninstall <gói> [...]",
+    "npm uninstall -g <gói>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-g, --global",
+     "giai": "Gỡ gói đã cài toàn máy."
+    },
+    {
+     "co": "--no-save",
+     "giai": "Gỡ khỏi node_modules nhưng giữ nguyên package.json."
+    },
+    {
+     "co": "-D, --save-dev",
+     "giai": "Chỉ định gói đang nằm ở devDependencies (thường không bắt buộc — npm tự tìm)."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Gỡ khỏi một gói con trong monorepo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Gỡ một thư viện",
+     "lenh": "npm uninstall express",
+     "giai": "Gỡ express và các gói phụ thuộc không còn ai dùng.",
+     "ketQua": "\nremoved 68 packages, and audited 1 package in 190ms\n\nfound 0 vulnerabilities"
+    },
+    {
+     "tieuDe": "Gỡ nhiều gói cùng lúc",
+     "lenh": "npm uninstall moment lodash",
+     "giai": "Liệt kê cách nhau bằng dấu cách."
+    },
+    {
+     "tieuDe": "Gỡ công cụ cài toàn máy",
+     "lenh": "npm uninstall -g pm2",
+     "giai": "Lệnh `pm2` sẽ không còn trên máy."
+    },
+    {
+     "tieuDe": "Xem gói toàn máy trước khi gỡ",
+     "lenh": "npm ls -g --depth=0",
+     "giai": "Liệt kê công cụ đã cài `-g` để biết đúng tên.",
+     "ketQua": "/usr/local/lib\n├── corepack@0.36.0\n├── npm@11.20.0\n└── pm2@7.1.2"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "up to date, audited 69 packages in 1s",
+     "nguyenNhan": "Gõ sai tên gói nên npm không gỡ gì cả (không báo lỗi).",
+     "sua": "Kiểm tra tên đúng trong package.json hoặc `npm ls`."
+    },
+    {
+     "loi": "Error: Cannot find module 'express'",
+     "nguyenNhan": "Mã nguồn vẫn còn `require`/`import` gói vừa gỡ.",
+     "sua": "Tìm và xoá chỗ dùng: `grep -rn \"express\" src/`."
+    }
+   ],
+   "canhBao": [],
+   "khacBiet": "pnpm: `pnpm remove <gói>`; yarn: `yarn remove <gói>`; bun: `bun remove <gói>`.",
+   "lienQuan": [
+    "npm-install",
+    "npm-ls",
+    "npm-update",
+    "pnpm"
+   ],
+   "muonLam": [
+    "gỡ thư viện npm",
+    "xoá package khỏi dự án",
+    "gỡ gói cài toàn máy"
+   ],
+   "tuKhoa": [
+    "npm uninstall",
+    "npm rm",
+    "remove package",
+    "node_modules"
+   ]
+  },
+  {
+   "slug": "npm-update",
+   "ten": "npm update",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Nâng các gói lên bản mới nhất CÒN NẰM TRONG khoảng phiên bản cho phép (vd ^4.18.2 ⇒ 4.x mới nhất).",
+   "moTa": "`npm update` đọc khoảng phiên bản trong package.json (dấu `^` = cùng số chính, `~` = cùng số phụ) rồi nâng từng gói lên bản mới nhất trong khoảng đó, cập nhật package-lock.json. Nó KHÔNG nhảy qua phiên bản chính (4 ⇒ 5) vì đó là chỗ hay có thay đổi phá vỡ. Mặc định nó cũng không sửa con số trong package.json; muốn ghi lại thì thêm `--save`.",
+   "lienTuong": "Như cập nhật ứng dụng điện thoại trong cùng một đời máy: lên bản vá mới nhất thì được, còn đổi hẳn sang đời máy mới (major) thì phải tự quyết.",
+   "cuPhap": [
+    "npm update [<gói>...]",
+    "npm update -g"
+   ],
+   "tuyChon": [
+    {
+     "co": "--save",
+     "giai": "Ghi luôn phiên bản mới vào package.json (vd `^4.18.2` ⇒ `^4.22.3`)."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Cập nhật các gói cài toàn máy."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Xem trước sẽ nâng gì, không đổi thật."
+    },
+    {
+     "co": "--omit <dev|optional|peer>",
+     "giai": "Bỏ qua loại phụ thuộc đó."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Chỉ cập nhật một gói con trong monorepo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem gói nào cũ trước",
+     "lenh": "npm outdated",
+     "giai": "Cột Wanted là bản `npm update` sẽ nâng tới.",
+     "ketQua": "Package  Current  Wanted  Latest  Location              Depended by\nexpress   4.18.2  4.22.3   5.3.0  node_modules/express  my-app"
+    },
+    {
+     "tieuDe": "Cập nhật mọi gói trong khoảng cho phép",
+     "lenh": "npm update",
+     "giai": "package-lock.json được cập nhật; package.json giữ nguyên.",
+     "ketQua": "changed 15 packages, and audited 69 packages in 626ms\n\n18 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities"
+    },
+    {
+     "tieuDe": "Cập nhật một gói và ghi vào package.json",
+     "lenh": "npm update express --save",
+     "giai": "Khoảng phiên bản trong package.json được nâng theo."
+    },
+    {
+     "tieuDe": "Nâng lên phiên bản chính mới",
+     "lenh": "npm install express@latest",
+     "giai": "`npm update` không nhảy major; muốn lên 5.x phải cài rõ rồi đọc ghi chú nâng cấp và chạy lại test."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Chạy `npm update` xong mà `npm outdated` vẫn còn gói ở cột Latest",
+     "nguyenNhan": "Bản Latest khác số chính, nằm ngoài khoảng `^`.",
+     "sua": "Đó là hành vi đúng. Nâng major bằng `npm install <gói>@latest` hoặc `ncu`, có kiểm tra kỹ."
+    },
+    {
+     "loi": "package.json không đổi sau khi update",
+     "nguyenNhan": "Mặc định `npm update` chỉ sửa lock.",
+     "sua": "Thêm `--save` nếu muốn ghi phiên bản mới vào package.json."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Cập nhật xong luôn chạy `npm test` và build trước khi commit lock mới."
+   ],
+   "khacBiet": "pnpm: `pnpm update` (thêm `--latest` để vượt khoảng); yarn 1: `yarn upgrade`; yarn 2+: `yarn up`; bun: `bun update`.",
+   "lienQuan": [
+    "npm-outdated",
+    "ncu",
+    "npm-install",
+    "npm-audit"
+   ],
+   "muonLam": [
+    "cập nhật thư viện npm",
+    "nâng phiên bản package",
+    "update node_modules"
+   ],
+   "tuKhoa": [
+    "npm update",
+    "semver",
+    "caret",
+    "upgrade",
+    "package-lock"
+   ]
+  },
+  {
+   "slug": "npm-outdated",
+   "ten": "npm outdated",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê thư viện đã cũ: bản đang cài (Current), bản được phép nâng (Wanted) và bản mới nhất (Latest).",
+   "moTa": "`npm outdated` so bản đang cài với registry. Current là bản trong node_modules, Wanted là bản mới nhất khớp khoảng trong package.json (thứ `npm update` sẽ cài), Latest là bản gắn nhãn latest trên registry. Không có dòng nào nghĩa là mọi gói đã mới nhất. Lệnh thoát mã 1 khi có gói cũ, nên dùng được làm bước kiểm trong CI.",
+   "lienTuong": "Như xem hạn sử dụng đồ trong tủ lạnh: món nào sắp hết hạn thì hiện tên kèm ngày mua và ngày nên thay.",
+   "cuPhap": [
+    "npm outdated [<gói>...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a, --all",
+     "giai": "Hiện cả các gói phụ thuộc gián tiếp, không chỉ gói khai báo trực tiếp."
+    },
+    {
+     "co": "-l, --long",
+     "giai": "Thêm cột loại phụ thuộc (dependencies/devDependencies) và trang chủ gói."
+    },
+    {
+     "co": "--json",
+     "giai": "Xuất dạng JSON để script xử lý tiếp."
+    },
+    {
+     "co": "-p, --parseable",
+     "giai": "Xuất dạng dòng, phân tách bằng dấu hai chấm."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Kiểm tra các gói cài toàn máy."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Chỉ kiểm tra một gói con trong monorepo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem gói nào đã cũ",
+     "lenh": "npm outdated",
+     "giai": "Chữ đỏ: nên nâng ngay (Wanted mới hơn Current); chữ vàng: có bản major mới vượt khoảng cho phép.",
+     "ketQua": "Package  Current  Wanted  Latest  Location              Depended by\nexpress   4.18.2  4.22.3   5.3.0  node_modules/express  my-app"
+    },
+    {
+     "tieuDe": "Kiểm tra công cụ cài toàn máy",
+     "lenh": "npm outdated -g",
+     "giai": "Biết pm2, npm-check-updates… có bản mới chưa."
+    },
+    {
+     "tieuDe": "Lấy danh sách dạng JSON",
+     "lenh": "npm outdated --json",
+     "giai": "Mỗi gói có trường current, wanted, latest — dễ đưa vào jq hay script báo cáo.",
+     "ketQua": "{\n  \"express\": {\n    \"current\": \"4.18.2\",\n    \"wanted\": \"4.22.3\",\n    \"latest\": \"5.3.0\",\n    \"dependent\": \"my-app\",\n    \"location\": \"/home/sv/my-app/node_modules/express\"\n  }\n}"
+    },
+    {
+     "tieuDe": "Chỉ xem một gói",
+     "lenh": "npm outdated react",
+     "giai": "Gọn hơn khi dự án có hàng trăm gói."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cột Current ghi MISSING",
+     "nguyenNhan": "Gói có trong package.json nhưng chưa cài vào node_modules.",
+     "sua": "Chạy `npm install`."
+    },
+    {
+     "loi": "Script CI báo thất bại chỉ vì npm outdated",
+     "nguyenNhan": "Lệnh trả mã thoát 1 khi có gói cũ.",
+     "sua": "Nếu chỉ muốn xem, viết `npm outdated || true`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`ncu` (npm-check-updates) cho bảng gọn hơn và nâng được cả bản major khi bạn chủ động chọn."
+   ],
+   "khacBiet": "pnpm: `pnpm outdated`; yarn 1: `yarn outdated`; yarn 2+: `yarn upgrade-interactive`; bun: `bun outdated`.",
+   "lienQuan": [
+    "npm-update",
+    "ncu",
+    "npm-audit",
+    "npm-view"
+   ],
+   "muonLam": [
+    "xem thư viện nào cũ",
+    "kiểm tra package có bản mới",
+    "liệt kê dependency lỗi thời"
+   ],
+   "tuKhoa": [
+    "npm outdated",
+    "outdated",
+    "wanted",
+    "latest",
+    "dependencies"
+   ]
+  },
+  {
+   "slug": "npm-audit",
+   "ten": "npm audit",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quét thư viện trong dự án để tìm lỗ hổng bảo mật đã công bố, và `npm audit fix` để vá tự động.",
+   "moTa": "`npm audit` gửi cây phụ thuộc (từ package-lock.json) lên registry để đối chiếu với cơ sở dữ liệu lỗ hổng, rồi in từng lỗ hổng: gói nào, mức độ (low/moderate/high/critical), đường dẫn phụ thuộc và cách sửa. `npm audit fix` tự nâng gói lên bản vá nếu không phải đổi major. `npm audit fix --force` cho phép đổi cả major — có thể làm hỏng dự án.",
+   "lienTuong": "Như đi khám sức khoẻ định kỳ: bác sĩ đọc kết quả và chỉ ra bệnh nào nhẹ, bệnh nào cần chữa ngay.",
+   "cuPhap": [
+    "npm audit [--audit-level=<mức>]",
+    "npm audit fix [--force]",
+    "npm audit signatures"
+   ],
+   "tuyChon": [
+    {
+     "co": "fix",
+     "giai": "Tự nâng các gói có lỗ hổng lên bản an toàn trong phạm vi không đổi major."
+    },
+    {
+     "co": "-f, --force",
+     "giai": "Dùng với `fix`: chấp nhận nâng cả major — kiểm tra lại toàn bộ sau đó."
+    },
+    {
+     "co": "--audit-level <mức>",
+     "giai": "Chỉ trả mã lỗi khi có lỗ hổng từ mức này trở lên (`low`, `moderate`, `high`, `critical`) — dùng trên CI."
+    },
+    {
+     "co": "--omit <dev>",
+     "giai": "`--omit=dev`: bỏ qua devDependencies, chỉ xét mã thật sự chạy ở production."
+    },
+    {
+     "co": "--json",
+     "giai": "Xuất báo cáo dạng JSON."
+    },
+    {
+     "co": "--dry-run",
+     "giai": "Dùng với `fix`: xem sẽ sửa gì mà không đổi thật."
+    },
+    {
+     "co": "--package-lock-only",
+     "giai": "Chỉ đọc/sửa package-lock.json, không đụng node_modules."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem báo cáo lỗ hổng",
+     "lenh": "npm audit",
+     "giai": "Cuối báo cáo có dòng tổng kết số lỗ hổng theo mức độ.",
+     "ketQua": "# npm audit report\n\ncookie  <0.7.0\ncookie accepts cookie name, path, and domain with out of bounds characters - https://github.com/advisories/GHSA-pxg6-pf52-xh8x\nfix available via `npm audit fix`\nnode_modules/cookie\n\n7 vulnerabilities (3 low, 1 moderate, 3 high)"
+    },
+    {
+     "tieuDe": "Vá tự động phần an toàn",
+     "lenh": "npm audit fix",
+     "giai": "Chỉ nâng trong khoảng không phá vỡ; chạy lại test sau khi vá.",
+     "ketQua": "\nchanged 15 packages, and audited 69 packages in 2s\n\nfound 0 vulnerabilities"
+    },
+    {
+     "tieuDe": "Chặn CI khi có lỗ hổng nghiêm trọng",
+     "lenh": "npm audit --audit-level=high --omit=dev",
+     "giai": "Thoát mã khác 0 nếu có lỗ hổng high/critical trong phụ thuộc production."
+    },
+    {
+     "tieuDe": "Xem trước nếu dùng --force",
+     "lenh": "npm audit fix --force --dry-run",
+     "giai": "Biết trước gói nào sẽ bị nhảy major trước khi quyết định."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error code ENOLOCK\nnpm error audit This command requires an existing lockfile.",
+     "nguyenNhan": "Dự án chưa có package-lock.json.",
+     "sua": "Chạy `npm install` (hoặc `npm i --package-lock-only`) để sinh lock rồi audit lại."
+    },
+    {
+     "loi": "Sau `npm audit fix` vẫn còn lỗ hổng \"No fix available\"",
+     "nguyenNhan": "Gói gốc chưa có bản vá, hoặc bản vá đòi đổi major.",
+     "sua": "Kiểm tra lỗ hổng có ảnh hưởng thật tới cách bạn dùng không; theo dõi bản mới, hoặc thay gói khác."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`npm audit fix --force` có thể nâng (thậm chí hạ) gói qua phiên bản chính, làm hỏng build hoặc đổi hành vi ứng dụng. Commit trước, chạy với `--dry-run` để xem, và chạy lại test sau khi vá."
+    }
+   ],
+   "meo": [
+    "Bật Dependabot hoặc Renovate trên GitHub để được tự mở PR vá lỗ hổng thay vì nhớ chạy audit."
+   ],
+   "khacBiet": "pnpm: `pnpm audit [--fix]`; yarn 1: `yarn audit`; yarn 2+: `yarn npm audit`; bun: `bun audit`.",
+   "lienQuan": [
+    "npm-install",
+    "npm-update",
+    "npm-ls",
+    "npm-outdated",
+    "trivy",
+    "osv-scanner"
+   ],
+   "muonLam": [
+    "kiểm tra lỗ hổng thư viện npm",
+    "vá lỗ hổng npm",
+    "chặn ci khi có lỗ hổng"
+   ],
+   "tuKhoa": [
+    "npm audit",
+    "vulnerability",
+    "CVE",
+    "security",
+    "audit fix"
+   ]
+  },
+  {
+   "slug": "npm-ls",
+   "ten": "npm ls",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Vẽ cây thư viện đã cài — biết gói nào đang ở phiên bản mấy và ai kéo nó vào dự án.",
+   "moTa": "`npm ls` (bí danh `npm list`) in cây phụ thuộc thật trong node_modules. Mặc định chỉ hiện gói khai báo trực tiếp; thêm tên gói để tìm mọi nơi gói đó xuất hiện, hoặc `--all` để xem toàn cây. Lệnh còn đánh dấu lỗi như gói thiếu (`missing`), thừa (`extraneous`) hay sai phiên bản (`invalid`).",
+   "lienTuong": "Như sơ đồ gia phả: nhìn vào biết ai là con ai, cháu nào thuộc nhánh nào.",
+   "cuPhap": [
+    "npm ls [<gói>...] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--depth <số>",
+     "giai": "Giới hạn độ sâu cây, vd `--depth=0` chỉ gói trực tiếp, `--depth=1` thêm một tầng."
+    },
+    {
+     "co": "-a, --all",
+     "giai": "Hiện toàn bộ cây, mọi tầng."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Liệt kê gói cài toàn máy."
+    },
+    {
+     "co": "--json",
+     "giai": "Xuất dạng JSON."
+    },
+    {
+     "co": "-p, --parseable",
+     "giai": "In đường dẫn thư mục thay vì cây."
+    },
+    {
+     "co": "--omit <dev>",
+     "giai": "`--omit=dev`: chỉ xem phụ thuộc production."
+    },
+    {
+     "co": "-l, --long",
+     "giai": "Thêm mô tả và trang chủ của mỗi gói."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem gói trực tiếp của dự án",
+     "lenh": "npm ls",
+     "giai": "Dòng đầu là tên@phiên bản dự án và đường dẫn.",
+     "ketQua": "my-app@1.0.0 /home/sv/my-app\n└── express@4.22.3"
+    },
+    {
+     "tieuDe": "Tìm mọi bản của một gói trong cây",
+     "lenh": "npm ls qs",
+     "giai": "Hữu ích khi audit báo lỗ hổng ở gói gián tiếp: biết gói cha nào kéo nó vào.",
+     "ketQua": "my-app@1.0.0 /home/sv/my-app\n└─┬ express@4.22.3\n  ├─┬ body-parser@1.20.9\n  │ └── qs@6.16.2 deduped\n  └── qs@6.16.2"
+    },
+    {
+     "tieuDe": "Liệt kê công cụ cài toàn máy",
+     "lenh": "npm ls -g --depth=0",
+     "giai": "Gọn, chỉ tên công cụ và phiên bản."
+    },
+    {
+     "tieuDe": "Thêm một tầng con",
+     "lenh": "npm ls --depth=1",
+     "giai": "Thấy các gói express trực tiếp dùng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error code ELSPROBLEMS",
+     "nguyenNhan": "Cây có vấn đề: gói thiếu (missing), sai phiên bản (invalid) hoặc thừa (extraneous).",
+     "sua": "Đọc các dòng đánh dấu trong cây; thường chạy `npm install` là hết; gói thừa thì `npm prune`."
+    },
+    {
+     "loi": "(empty) dưới tên dự án",
+     "nguyenNhan": "Chưa cài gì, hoặc gói đang tìm không có trong cây.",
+     "sua": "Kiểm tra lại tên gói, chạy `npm install`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`npm explain <gói>` (bí danh `npm why`) trả lời thẳng câu \"vì sao gói này có trong dự án\", dễ đọc hơn cây."
+   ],
+   "khacBiet": "pnpm: `pnpm ls` / `pnpm why`; yarn 1: `yarn list` / `yarn why`; bun: `bun pm ls` / `bun why`.",
+   "lienQuan": [
+    "npm-install",
+    "npm-audit",
+    "npm-outdated",
+    "npm-view",
+    "npm-uninstall"
+   ],
+   "muonLam": [
+    "xem cây thư viện npm",
+    "tìm ai kéo gói vào dự án",
+    "xem phiên bản gói đã cài",
+    "liệt kê gói npm toàn máy"
+   ],
+   "tuKhoa": [
+    "npm ls",
+    "npm list",
+    "dependency tree",
+    "npm why",
+    "deduped"
+   ]
+  },
+  {
+   "slug": "npm-publish",
+   "ten": "npm publish",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đăng gói của bạn lên registry npm để người khác `npm install` được — mỗi phiên bản chỉ đăng một lần.",
+   "moTa": "`npm publish` đóng gói thư mục hiện tại (giống `npm pack`) rồi đẩy lên registry dưới tên và phiên bản ghi trong package.json. Cần đăng nhập trước bằng `npm login`. Một phiên bản đã đăng thì không đăng đè được nữa, nên luôn tăng số bằng `npm version` trước. Gói có phạm vi (`@ten/goi`) mặc định là riêng tư, muốn công khai phải thêm `--access public`.",
+   "lienTuong": "Như xuất bản một cuốn sách: in ra rồi là có trong mọi thư viện, muốn sửa thì phải ra \"tái bản lần 2\" chứ không thu hồi bản cũ được.",
+   "cuPhap": [
+    "npm publish [<thư-mục>|<file.tgz>] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--dry-run",
+     "giai": "Chạy thử: in danh sách file sẽ đăng mà không đẩy lên thật. Nên chạy trước mỗi lần publish."
+    },
+    {
+     "co": "--access <public|restricted>",
+     "giai": "`public` bắt buộc cho gói có phạm vi muốn công khai."
+    },
+    {
+     "co": "--tag <nhãn>",
+     "giai": "Gắn nhãn khác `latest`, vd `next`/`beta` — người dùng `npm install` thường sẽ không nhận bản này."
+    },
+    {
+     "co": "--otp <mã>",
+     "giai": "Mã 6 số từ ứng dụng xác thực hai lớp (2FA) nếu tài khoản bật 2FA."
+    },
+    {
+     "co": "--provenance",
+     "giai": "Đính kèm chứng nhận nguồn gốc bản build (khi publish từ CI như GitHub Actions)."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Đăng một gói con trong monorepo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trước những file sẽ được đăng",
+     "lenh": "npm publish --dry-run",
+     "giai": "Kiểm tra không lọt file bí mật (.env) hay thư mục rác; cuối output có chữ `(dry-run)` là chưa đăng thật.",
+     "ketQua": "npm notice\nnpm notice package: my-lib@1.0.1\nnpm notice Tarball Contents\nnpm notice 1.2kB dist/index.js\nnpm notice 412B package.json\nnpm notice Tarball Details\nnpm notice name: my-lib\nnpm notice version: 1.0.1\nnpm notice total files: 2\nnpm notice Publishing to https://registry.npmjs.org/ with tag latest and default access (dry-run)\n+ my-lib@1.0.1"
+    },
+    {
+     "tieuDe": "Đăng gói có phạm vi ở chế độ công khai",
+     "lenh": "npm publish --access public",
+     "giai": "Dùng cho gói tên dạng `@cuong/utils`.",
+     "ketQua": "npm notice Publishing to https://registry.npmjs.org/ with tag latest and access public\n+ @cuong/utils@1.0.1"
+    },
+    {
+     "tieuDe": "Đăng bản thử nghiệm không làm phiền người dùng",
+     "lenh": "npm publish --tag beta",
+     "giai": "Người muốn thử phải cài rõ `npm install @cuong/utils@beta`."
+    },
+    {
+     "tieuDe": "Quy trình phát hành thường dùng",
+     "lenh": "npm version patch && npm publish",
+     "giai": "Tăng số phiên bản (tạo commit + tag git) rồi mới đăng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error code ENEEDAUTH",
+     "nguyenNhan": "Chưa đăng nhập registry.",
+     "sua": "Chạy `npm login`, kiểm tra bằng `npm whoami`."
+    },
+    {
+     "loi": "npm error 403 403 Forbidden - PUT https://registry.npmjs.org/my-lib - You cannot publish over the previously published versions: 1.0.0.",
+     "nguyenNhan": "Phiên bản này đã từng được đăng.",
+     "sua": "Tăng phiên bản bằng `npm version patch` rồi publish lại."
+    },
+    {
+     "loi": "npm error 402 Payment Required - PUT https://registry.npmjs.org/@cuong%2futils - You must sign up for private packages",
+     "nguyenNhan": "Gói có phạm vi mặc định là riêng tư (cần trả phí).",
+     "sua": "Thêm `--access public`, hoặc đặt `\"publishConfig\": { \"access\": \"public\" }` trong package.json."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Gói đã publish là CÔNG KHAI cho cả thế giới và gần như không gỡ được (chỉ `npm unpublish` trong điều kiện hạn chế, vd trong 72 giờ đầu khi chưa ai phụ thuộc). Luôn chạy `--dry-run` để chắc chắn không lọt `.env`, khoá API hay mã nội bộ; dùng trường `files` trong package.json để chỉ định rõ file được đăng."
+    }
+   ],
+   "meo": [
+    "Dùng trường `\"files\": [\"dist\"]` trong package.json: an toàn hơn liệt kê file cần bỏ trong `.npmignore`."
+   ],
+   "khacBiet": "pnpm: `pnpm publish` (mặc định chặn nếu cây git còn thay đổi chưa commit); yarn 2+: `yarn npm publish`; bun: `bun publish`.",
+   "lienQuan": [
+    "npm-version",
+    "npm-pack",
+    "npm-view",
+    "gh-release-create"
+   ],
+   "muonLam": [
+    "đăng gói lên npm",
+    "publish thư viện npm",
+    "đăng gói scoped công khai",
+    "xem trước file sẽ publish"
+   ],
+   "tuKhoa": [
+    "npm publish",
+    "registry",
+    "release",
+    "scoped package",
+    "2FA",
+    "provenance"
+   ]
+  },
+  {
+   "slug": "npm-version",
+   "ten": "npm version",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tăng số phiên bản trong package.json theo semver (patch/minor/major), tự tạo commit và tag git.",
+   "moTa": "`npm version patch` biến 1.0.0 thành 1.0.1, `minor` thành 1.1.0, `major` thành 2.0.0. Nếu đang ở trong kho git, lệnh còn tự tạo một commit có tên là số phiên bản và một tag `v1.0.1`. Vì thế cây làm việc phải sạch (đã commit hết) thì lệnh mới chạy. Gõ trống `npm version` để xem phiên bản hiện tại của gói, npm, node.",
+   "lienTuong": "Như đánh số \"tái bản lần 1, lần 2\" cho sách: sửa lỗi chính tả là bản vá, thêm chương là bản phụ, viết lại hẳn là bản chính.",
+   "cuPhap": [
+    "npm version <major|minor|patch|premajor|preminor|prepatch|prerelease|<số-cụ-thể>> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "patch | minor | major",
+     "giai": "Tăng số vá / số phụ / số chính theo semver."
+    },
+    {
+     "co": "prerelease --preid <nhãn>",
+     "giai": "Tạo bản thử nghiệm, vd `--preid=beta` ⇒ `1.1.1-beta.0`."
+    },
+    {
+     "co": "--no-git-tag-version",
+     "giai": "Chỉ sửa package.json + lock, không tạo commit và tag git."
+    },
+    {
+     "co": "--allow-same-version",
+     "giai": "Cho phép đặt lại đúng phiên bản đang có mà không báo lỗi."
+    },
+    {
+     "co": "--no-commit-hooks",
+     "giai": "Bỏ qua git hook (vd husky) khi tạo commit phiên bản."
+    },
+    {
+     "co": "--sign-git-tag",
+     "giai": "Ký tag bằng GPG."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Tăng phiên bản một gói con trong monorepo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tăng bản vá",
+     "lenh": "npm version patch",
+     "giai": "In ra phiên bản mới; trong kho git đã có thêm commit \"1.0.1\" và tag v1.0.1.",
+     "ketQua": "v1.0.1"
+    },
+    {
+     "tieuDe": "Tăng bản phụ kèm lời commit riêng",
+     "lenh": "npm version minor -m \"release: v%s\"",
+     "giai": "`%s` được thay bằng số phiên bản mới."
+    },
+    {
+     "tieuDe": "Tạo bản beta",
+     "lenh": "npm version prerelease --preid=beta",
+     "giai": "Từ 1.1.0 thành 1.1.1-beta.0; chạy lại lần nữa thành 1.1.1-beta.1.",
+     "ketQua": "v1.1.1-beta.0"
+    },
+    {
+     "tieuDe": "Chỉ sửa số, không đụng git",
+     "lenh": "npm version 2.0.0 --no-git-tag-version",
+     "giai": "Hay dùng trong pipeline CI tự đặt số phiên bản."
+    },
+    {
+     "tieuDe": "Đẩy commit và tag lên GitHub",
+     "lenh": "git push --follow-tags",
+     "giai": "Sau `npm version`, đẩy luôn tag để GitHub Actions hay `gh release` dùng được."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error Git working directory not clean.",
+     "nguyenNhan": "Còn file sửa chưa commit.",
+     "sua": "Commit hoặc `git stash` trước, rồi chạy lại."
+    },
+    {
+     "loi": "npm error Version not changed",
+     "nguyenNhan": "Đặt đúng phiên bản đang có.",
+     "sua": "Chọn số khác, hoặc thêm `--allow-same-version` nếu cố ý."
+    },
+    {
+     "loi": "npm error An unknown git error occurred",
+     "nguyenNhan": "Git không tạo được commit, thường do chưa đặt `user.name`/`user.email` hoặc git hook trả lỗi.",
+     "sua": "Đặt `git config user.name` / `user.email`, xem hook đang chặn; lưu ý package.json có thể đã bị sửa số — kiểm `git status`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt script `\"version\"` trong package.json để tự chạy việc cần làm (vd cập nhật CHANGELOG) trước khi commit phiên bản."
+   ],
+   "khacBiet": "yarn 1: `yarn version --patch`; pnpm: `pnpm version patch`. Trên Windows cmd, dấu `%s` trong `-m` có thể cần viết `%%s` khi đặt trong file .bat.",
+   "lienQuan": [
+    "npm-publish",
+    "git-tag",
+    "git-push",
+    "gh-release-create"
+   ],
+   "muonLam": [
+    "tăng phiên bản package",
+    "đánh số version npm",
+    "tạo bản beta npm",
+    "tạo tag phiên bản"
+   ],
+   "tuKhoa": [
+    "npm version",
+    "semver",
+    "patch",
+    "minor",
+    "major",
+    "bump"
+   ]
+  },
+  {
+   "slug": "npm-link",
+   "ten": "npm link",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Nối thư viện đang viết ở máy vào dự án khác bằng symlink, sửa thư viện là dự án thấy ngay, khỏi publish.",
+   "moTa": "`npm link` chạy trong thư mục thư viện sẽ tạo một symlink toàn máy tới thư mục đó (và cài các lệnh `bin` của nó). Sau đó chạy `npm link <tên-gói>` trong dự án dùng thư viện: node_modules/<tên-gói> trở thành symlink trỏ về mã nguồn thư viện. Rất tiện khi vừa sửa thư viện vừa thử trong ứng dụng thật.",
+   "lienTuong": "Như cắm thẳng ống nước từ bể nhà mình sang nhà hàng xóm, khỏi phải đóng chai mang sang (publish).",
+   "cuPhap": [
+    "npm link                 (trong thư mục thư viện)",
+    "npm link <tên-gói>       (trong dự án dùng thư viện)",
+    "npm unlink <tên-gói>"
+   ],
+   "tuyChon": [
+    {
+     "co": "npm link (không đối số)",
+     "giai": "Đăng ký thư viện hiện tại vào thư mục global bằng symlink."
+    },
+    {
+     "co": "npm link <tên>",
+     "giai": "Trỏ node_modules/<tên> của dự án tới bản đã đăng ký."
+    },
+    {
+     "co": "npm link <../đường-dẫn>",
+     "giai": "Làm cả hai bước một lúc bằng đường dẫn tới thư mục thư viện."
+    },
+    {
+     "co": "--save",
+     "giai": "Ghi thư viện vào package.json (mặc định `npm link` không ghi)."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Thao tác với thư mục global."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bước 1: đăng ký thư viện",
+     "lenh": "cd ~/code/my-utils && npm link",
+     "giai": "Tạo symlink toàn máy cho gói `my-utils`.",
+     "ketQua": "\nadded 1 package in 128ms"
+    },
+    {
+     "tieuDe": "Bước 2: dùng trong ứng dụng",
+     "lenh": "cd ~/code/web-app && npm link my-utils",
+     "giai": "node_modules/my-utils giờ trỏ về ~/code/my-utils."
+    },
+    {
+     "tieuDe": "Kiểm tra liên kết trong ứng dụng",
+     "lenh": "npm ls",
+     "giai": "Mũi tên `->` cho thấy gói là symlink. Chữ `extraneous` xuất hiện vì `npm link` không ghi gói vào package.json.",
+     "ketQua": "web-app@1.0.0 /home/sv/code/web-app\n└── my-utils@0.3.0 extraneous -> ./../my-utils"
+    },
+    {
+     "tieuDe": "Xem các gói đã đăng ký link toàn máy",
+     "lenh": "npm ls -g --depth=0 --link",
+     "giai": "Chỉ liệt kê gói global là symlink."
+    },
+    {
+     "tieuDe": "Gỡ liên kết khi xong việc",
+     "lenh": "npm unlink my-utils && npm install",
+     "giai": "Trong dự án: bỏ symlink rồi cài lại bản thật từ registry."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Invalid hook call. Hooks can only be called inside of the body of a function component.",
+     "nguyenNhan": "Thư viện React được link mang theo bản `react` riêng trong node_modules của nó ⇒ ứng dụng có HAI bản React.",
+     "sua": "Cho thư viện dùng React của ứng dụng (khai báo peerDependencies, xoá react trong node_modules của thư viện), hoặc dùng công cụ như `yalc`."
+    },
+    {
+     "loi": "Sửa thư viện TypeScript mà ứng dụng không thấy đổi",
+     "nguyenNhan": "Ứng dụng đọc thư mục `dist/` đã build, không đọc `src/`.",
+     "sua": "Chạy build ở chế độ watch trong thư viện (vd `tsc -w`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`npm install ../my-utils` (đường dẫn tương đối) cũng tạo symlink và ghi vào package.json dạng `file:../my-utils` — dễ hiểu hơn cho người mới."
+   ],
+   "khacBiet": "Trên Windows npm tạo junction thay cho symlink, hoạt động tương tự. pnpm: `pnpm link`; yarn: `yarn link`; bun: `bun link`.",
+   "lienQuan": [
+    "npm-install",
+    "npm-pack",
+    "npm-ls",
+    "ln"
+   ],
+   "muonLam": [
+    "dùng thư viện local trong dự án khác",
+    "thử package chưa publish",
+    "link package npm"
+   ],
+   "tuKhoa": [
+    "npm link",
+    "symlink",
+    "local package",
+    "monorepo",
+    "unlink"
+   ]
+  },
+  {
+   "slug": "npm-pack",
+   "ten": "npm pack",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đóng gói dự án thành file .tgz đúng như thứ sẽ được publish — để kiểm tra hoặc cài thử ở chỗ khác.",
+   "moTa": "`npm pack` tạo file `<tên>-<phiên-bản>.tgz` chứa đúng những file mà `npm publish` sẽ đẩy lên (theo trường `files`, `.npmignore` hoặc `.gitignore`). Bạn có thể cài file đó vào dự án khác bằng `npm install ./ten-1.0.0.tgz` để thử như người dùng thật. Với `--dry-run`, lệnh chỉ in danh sách file mà không tạo tgz.",
+   "lienTuong": "Như đóng thùng hàng thử trước khi gửi bưu điện: mở ra xem có thiếu món nào hay lỡ bỏ nhầm đồ riêng tư vào không.",
+   "cuPhap": [
+    "npm pack [<thư-mục>|<tên-gói>] [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--dry-run",
+     "giai": "Chỉ liệt kê file và dung lượng, không tạo file .tgz."
+    },
+    {
+     "co": "--json",
+     "giai": "In thông tin gói dạng JSON."
+    },
+    {
+     "co": "--pack-destination <thư-mục>",
+     "giai": "Thư mục đặt file .tgz (mặc định thư mục hiện tại)."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Đóng gói một gói con trong monorepo."
+    },
+    {
+     "co": "--ignore-scripts",
+     "giai": "Không chạy script `prepack`/`prepare`/`postpack`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trước nội dung gói",
+     "lenh": "npm pack --dry-run",
+     "giai": "Soát danh sách file và dung lượng trước khi publish.",
+     "ketQua": "npm notice\nnpm notice package: my-app@1.0.1\nnpm notice Tarball Contents\nnpm notice 292B package.json\nnpm notice 140B t.test.js\nnpm notice Tarball Details\nnpm notice name: my-app\nnpm notice version: 1.0.1\nnpm notice filename: my-app-1.0.1.tgz\nnpm notice total files: 2"
+    },
+    {
+     "tieuDe": "Tạo file .tgz",
+     "lenh": "npm pack",
+     "giai": "Dòng cuối của output là tên file vừa tạo.",
+     "ketQua": "npm notice total files: 2\nnpm notice\nmy-app-1.0.1.tgz"
+    },
+    {
+     "tieuDe": "Cài thử gói vào dự án khác",
+     "lenh": "npm install ../my-lib/my-lib-1.0.1.tgz",
+     "giai": "Giống hệt người dùng cài từ registry — bắt được lỗi thiếu file `dist/`."
+    },
+    {
+     "tieuDe": "Tải về tgz của một gói trên registry",
+     "lenh": "npm pack express@5.0.0",
+     "giai": "Tải tarball gốc để xem bên trong mà không cài."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm warn gitignore-fallback No .npmignore file found, using .gitignore for file exclusion.",
+     "nguyenNhan": "Dự án không có `.npmignore` và không khai báo `files`.",
+     "sua": "Thêm `\"files\": [\"dist\"]` vào package.json để kiểm soát rõ file được đóng gói."
+    },
+    {
+     "loi": "Gói cài vào báo \"Cannot find module\" dù build ở máy chạy được",
+     "nguyenNhan": "Thư mục `dist/` bị `.gitignore` loại khỏi tgz.",
+     "sua": "Khai báo `files` hoặc thêm script `prepack` chạy build."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Mở file .tgz ra xem: `tar -tzf my-app-1.0.1.tgz`."
+   ],
+   "khacBiet": "pnpm: `pnpm pack`; yarn 2+: `yarn pack`; bun: `bun pm pack`.",
+   "lienQuan": [
+    "npm-publish",
+    "npm-install",
+    "tar",
+    "npm-link"
+   ],
+   "muonLam": [
+    "xem file sẽ publish lên npm",
+    "đóng gói package thành tgz",
+    "cài thử package trước khi publish"
+   ],
+   "tuKhoa": [
+    "npm pack",
+    "tarball",
+    "tgz",
+    "files",
+    "npmignore"
+   ]
+  },
+  {
+   "slug": "npm-view",
+   "ten": "npm view",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tra thông tin một gói trên registry: phiên bản mới nhất, mọi phiên bản, phụ thuộc, giấy phép… không cần cài.",
+   "moTa": "`npm view <gói>` (bí danh `npm info`, `npm show`) đọc metadata của gói từ registry. Thêm tên trường để lấy đúng thứ cần: `version`, `versions`, `dependencies`, `dist-tags`, `engines`, `repository.url`… Rất hợp để kiểm tra một gói trước khi cài hay để script lấy số phiên bản.",
+   "lienTuong": "Như đọc bao bì sản phẩm trên kệ siêu thị: xem hạn dùng, thành phần, nơi sản xuất mà chưa cần bỏ vào giỏ.",
+   "cuPhap": [
+    "npm view <gói>[@phiên-bản] [<trường>[.con]...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "<trường>",
+     "giai": "Chỉ in một trường: `version`, `versions`, `dependencies`, `engines`, `license`, `time`…"
+    },
+    {
+     "co": "<gói>@<khoảng>",
+     "giai": "Xem theo một phiên bản/khoảng, vd `express@4 version` liệt kê các bản 4.x."
+    },
+    {
+     "co": "--json",
+     "giai": "Xuất dạng JSON."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Xem thông tin gói con trong monorepo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Phiên bản mới nhất của gói",
+     "lenh": "npm view express version",
+     "giai": "Chỉ in đúng số phiên bản gắn nhãn latest.",
+     "ketQua": "5.3.0"
+    },
+    {
+     "tieuDe": "Xem các nhãn phát hành",
+     "lenh": "npm view express dist-tags",
+     "giai": "Biết nhãn nào trỏ tới bản nào.",
+     "ketQua": "{ 'latest-4': '4.22.3', latest: '5.3.0' }"
+    },
+    {
+     "tieuDe": "Toàn bộ phiên bản đã đăng dạng JSON",
+     "lenh": "npm view react versions --json",
+     "giai": "Dùng kèm `jq` để lọc."
+    },
+    {
+     "tieuDe": "Gói yêu cầu Node bản nào",
+     "lenh": "npm view vite engines",
+     "giai": "Kiểm tra trước khi cài trên máy Node cũ."
+    },
+    {
+     "tieuDe": "Thông tin tổng quát",
+     "lenh": "npm view lodash",
+     "giai": "In mô tả, giấy phép, phụ thuộc, người bảo trì, ngày đăng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error code E404",
+     "nguyenNhan": "Không có gói tên đó trên registry (gõ sai hoặc gói riêng tư mà bạn chưa đăng nhập).",
+     "sua": "Kiểm tra chính tả; gói riêng tư thì `npm login` hoặc cấu hình registry đúng."
+    },
+    {
+     "loi": "Không in gì cả",
+     "nguyenNhan": "Trường yêu cầu không tồn tại trong metadata (vd gói không khai báo `engines`).",
+     "sua": "Chạy `npm view <gói>` không kèm trường để xem các trường có thật."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trước khi cài gói lạ, xem `npm view <gói> repository.url maintainers time.modified` để biết gói còn được bảo trì không."
+   ],
+   "khacBiet": "pnpm: `pnpm view`; yarn 1: `yarn info`; yarn 2+: `yarn npm info`; bun: `bun info`.",
+   "lienQuan": [
+    "npm-install",
+    "npm-outdated",
+    "npm-ls",
+    "npm-publish"
+   ],
+   "muonLam": [
+    "xem phiên bản mới nhất của gói npm",
+    "tra thông tin package",
+    "liệt kê các phiên bản package"
+   ],
+   "tuKhoa": [
+    "npm view",
+    "npm info",
+    "npm show",
+    "registry",
+    "versions",
+    "dist-tags"
+   ]
+  },
+  {
+   "slug": "npm-cache",
+   "ten": "npm cache",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quản lý bộ nhớ đệm gói của npm (~/.npm/_cacache): kiểm tra, dọn dẹp để lấy lại dung lượng ổ đĩa.",
+   "moTa": "npm giữ bản sao mọi gói đã tải trong thư mục cache (mặc định `~/.npm` trên Linux/macOS, `%LocalAppData%\\npm-cache` trên Windows) để lần cài sau nhanh hơn. Cache tự kiểm tra tính toàn vẹn nên hiếm khi cần xoá; `npm cache verify` dọn phần rác và kiểm lỗi. Chỉ khi cần lấy lại dung lượng mới dùng `npm cache clean --force`.",
+   "lienTuong": "Như kho chứa đồ trong nhà: lần sau cần món cũ thì lấy ra dùng luôn, khỏi ra chợ mua lại.",
+   "cuPhap": [
+    "npm cache verify",
+    "npm cache clean --force",
+    "npm cache ls [<gói>@<phiên-bản>]",
+    "npm cache npx ls"
+   ],
+   "tuyChon": [
+    {
+     "co": "verify",
+     "giai": "Kiểm tra toàn vẹn và dọn phần dữ liệu không còn cần trong cache."
+    },
+    {
+     "co": "clean --force",
+     "giai": "Xoá toàn bộ cache. npm bắt buộc kèm `--force` vì cache vốn tự sửa lỗi."
+    },
+    {
+     "co": "ls [<gói>]",
+     "giai": "Liệt kê mục trong cache."
+    },
+    {
+     "co": "npx ls",
+     "giai": "Liệt kê các gói npx đã tải tạm."
+    },
+    {
+     "co": "npx rm [<khoá>]",
+     "giai": "Xoá các mục trong cache của npx."
+    },
+    {
+     "co": "--cache <thư-mục>",
+     "giai": "Dùng thư mục cache khác (vd trên CI để lưu cache giữa các lần chạy)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra và dọn cache",
+     "lenh": "npm cache verify",
+     "giai": "An toàn, không làm mất gì cần thiết.",
+     "ketQua": "Cache verified and compressed (~/.npm/_cacache)\nContent verified: 1058 (689730016 bytes)\nContent garbage-collected: 83 (18862646 bytes)\nIndex entries: 1058\nFinished in 1.372s"
+    },
+    {
+     "tieuDe": "Xem cache đang ở đâu",
+     "lenh": "npm config get cache",
+     "giai": "In đường dẫn thư mục cache.",
+     "ketQua": "/home/sv/.npm"
+    },
+    {
+     "tieuDe": "Xem dung lượng cache",
+     "lenh": "du -sh ~/.npm/_cacache",
+     "giai": "Trên Linux/macOS."
+    },
+    {
+     "tieuDe": "Xoá toàn bộ cache để lấy lại ổ đĩa",
+     "lenh": "npm cache clean --force",
+     "giai": "Lần cài sau sẽ tải lại từ mạng nên chậm hơn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error As of npm@5, the npm cache self-heals from corruption issues",
+     "nguyenNhan": "Chạy `npm cache clean` mà thiếu `--force`.",
+     "sua": "Thường không cần xoá; nếu thật sự muốn thì thêm `--force`."
+    },
+    {
+     "loi": "npm error code EINTEGRITY",
+     "nguyenNhan": "Mã băm trong package-lock.json không khớp với gói tải về (lock cũ/hỏng, hoặc registry khác).",
+     "sua": "Chạy `npm cache verify`; nếu vẫn lỗi, kiểm tra registry đang dùng và tạo lại lock bằng `npm install`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trên GitHub Actions, `actions/setup-node` với `cache: npm` lưu sẵn thư mục cache này giữa các lần chạy."
+   ],
+   "khacBiet": "pnpm dùng kho chung: `pnpm store prune`; yarn 1: `yarn cache clean`; bun: `bun pm cache rm`.",
+   "lienQuan": [
+    "npm-config",
+    "npm-install",
+    "npx",
+    "du"
+   ],
+   "muonLam": [
+    "xoá cache npm",
+    "giải phóng dung lượng npm",
+    "sửa lỗi eintegrity"
+   ],
+   "tuKhoa": [
+    "npm cache",
+    "cacache",
+    "clean",
+    "verify",
+    "disk space"
+   ]
+  },
+  {
+   "slug": "npm-config",
+   "ten": "npm config",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem và đặt cấu hình npm (registry, thư mục global, proxy…) — lưu trong file .npmrc.",
+   "moTa": "Cấu hình npm nằm ở nhiều tầng: `.npmrc` trong dự án, `~/.npmrc` của user, file global, cộng với biến môi trường `npm_config_*` và cờ dòng lệnh. `npm config list` cho biết giá trị đang có hiệu lực, `get`/`set`/`delete` để đọc, đặt, xoá từng khoá. Hay dùng để đổi registry nội bộ, đặt thư mục cài global hoặc khai báo token cho registry riêng.",
+   "lienTuong": "Như phần \"Cài đặt\" của điện thoại: chỉnh một lần, mọi ứng dụng (lệnh npm) đều theo.",
+   "cuPhap": [
+    "npm config list",
+    "npm config get <khoá>",
+    "npm config set <khoá>=<giá-trị>",
+    "npm config delete <khoá>"
+   ],
+   "tuyChon": [
+    {
+     "co": "list",
+     "giai": "Liệt kê cấu hình đang có hiệu lực (thêm `-l` để xem cả mặc định)."
+    },
+    {
+     "co": "get <khoá>",
+     "giai": "In giá trị một khoá."
+    },
+    {
+     "co": "set <khoá>=<giá-trị>",
+     "giai": "Đặt giá trị (mặc định ghi vào `~/.npmrc`)."
+    },
+    {
+     "co": "delete <khoá>",
+     "giai": "Xoá một khoá."
+    },
+    {
+     "co": "edit",
+     "giai": "Mở file cấu hình bằng trình soạn thảo."
+    },
+    {
+     "co": "-L, --location <global|user|project>",
+     "giai": "Chọn file .npmrc để đọc/ghi; `project` là `.npmrc` trong dự án."
+    },
+    {
+     "co": "-l, --long",
+     "giai": "Kèm `list`: hiện toàn bộ khoá, cả giá trị mặc định."
+    },
+    {
+     "co": "--json",
+     "giai": "Xuất dạng JSON."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem registry đang dùng",
+     "lenh": "npm config get registry",
+     "giai": "Mặc định là registry công khai.",
+     "ketQua": "https://registry.npmjs.org/"
+    },
+    {
+     "tieuDe": "Xem cấu hình đang hiệu lực",
+     "lenh": "npm config list",
+     "giai": "Có cả đường dẫn node, npm và thư mục dự án.",
+     "ketQua": "; node bin location = /usr/local/bin/node\n; node version = v26.13.1\n; npm local prefix = /home/sv/my-app\n; npm version = 11.20.0\n; cwd = /home/sv/my-app\n; HOME = /home/sv\n; Run `npm config ls -l` to show all defaults."
+    },
+    {
+     "tieuDe": "Đặt registry riêng cho một phạm vi trong dự án",
+     "lenh": "npm config set @congty:registry=https://npm.example.com/ --location=project",
+     "giai": "Gói `@congty/...` lấy từ registry nội bộ, các gói khác vẫn từ npmjs."
+    },
+    {
+     "tieuDe": "Cài global vào thư mục trong home (tránh sudo)",
+     "lenh": "npm config set prefix ~/.npm-global",
+     "giai": "Nhớ thêm `~/.npm-global/bin` vào PATH."
+    },
+    {
+     "tieuDe": "Xoá một cấu hình",
+     "lenh": "npm config delete proxy",
+     "giai": "Bỏ proxy đã đặt từ trước."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error code E401",
+     "nguyenNhan": "Token trong .npmrc cho registry riêng đã hết hạn hoặc sai.",
+     "sua": "Đăng nhập lại `npm login --registry=<url>` hoặc cập nhật token."
+    },
+    {
+     "loi": "Cấu hình đặt rồi mà không ăn",
+     "nguyenNhan": "`.npmrc` của dự án hoặc biến `npm_config_*` đang ghi đè.",
+     "sua": "Chạy `npm config list` để xem giá trị thật và nguồn của nó."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "File `.npmrc` có thể chứa token (`//registry.npmjs.org/:_authToken=...`). Đừng commit `.npmrc` có token lên git; trong dự án nên viết `${NPM_TOKEN}` để đọc từ biến môi trường."
+    }
+   ],
+   "meo": [
+    "Mọi khoá cấu hình đều đặt được bằng biến môi trường: `npm_config_registry=https://npm.example.com/ npm install`."
+   ],
+   "khacBiet": "Trên Windows file người dùng là `%USERPROFILE%\\.npmrc`. pnpm cũng đọc `.npmrc`; yarn 2+ dùng `.yarnrc.yml` và lệnh `yarn config`.",
+   "lienQuan": [
+    "npm-cache",
+    "npm-install",
+    "npm-publish",
+    "env"
+   ],
+   "muonLam": [
+    "đổi registry npm",
+    "xem cấu hình npm",
+    "cài npm global không cần sudo",
+    "cấu hình registry riêng"
+   ],
+   "tuKhoa": [
+    "npm config",
+    "npmrc",
+    "registry",
+    "prefix",
+    "proxy",
+    "token"
+   ]
+  },
+  {
+   "slug": "npm-exec",
+   "ten": "npm exec",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chạy lệnh của một gói npm (cài trong dự án hoặc tải tạm) — bản \"đầy đủ\" của npx.",
+   "moTa": "`npm exec` tìm lệnh trong `node_modules/.bin` của dự án; không có thì tải gói về cache tạm và chạy. `npx` chính là lối tắt của `npm exec`. Điểm khác nhỏ: với `npm exec`, các cờ của lệnh được chạy phải đặt sau `--`, nếu không npm sẽ tưởng là cờ của npm.",
+   "lienTuong": "Như mượn dụng cụ của hàng xóm: có sẵn trong nhà thì dùng, không có thì mượn tạm, dùng xong trả.",
+   "cuPhap": [
+    "npm exec -- <gói>[@phiên-bản] [đối số...]",
+    "npm exec --package=<gói> -- <lệnh> [đối số...]",
+    "npm exec -c \"<lệnh>\""
+   ],
+   "tuyChon": [
+    {
+     "co": "--package <gói>",
+     "giai": "Chỉ rõ gói cần cài tạm khi tên lệnh khác tên gói. Lặp lại được để cài nhiều gói."
+    },
+    {
+     "co": "-c, --call \"<lệnh>\"",
+     "giai": "Chạy một dòng lệnh shell với các gói đã chỉ định có trong PATH."
+    },
+    {
+     "co": "-w, --workspace <tên>",
+     "giai": "Chạy trong ngữ cảnh một gói con của monorepo."
+    },
+    {
+     "co": "--workspaces",
+     "giai": "Chạy lần lượt trong mọi gói con."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy công cụ đã cài trong dự án",
+     "lenh": "npm exec -- eslint --version",
+     "giai": "Dùng bản eslint trong node_modules của dự án.",
+     "ketQua": "v10.16.0"
+    },
+    {
+     "tieuDe": "Chạy lệnh có tên khác tên gói",
+     "lenh": "npm exec --package=typescript -- tsc --version",
+     "giai": "Gói `typescript` cung cấp lệnh `tsc`."
+    },
+    {
+     "tieuDe": "Chạy một dòng lệnh với gói tạm",
+     "lenh": "npm exec --package=cowsay -c \"cowsay xin chao\"",
+     "giai": "Gói cowsay được tải tạm rồi chạy.",
+     "ketQua": " __________\n< xin chao >\n ----------\n        \\   ^__^\n         \\  (oo)\\_______\n            (__)\\       )\\/\\\n                ||----w |\n                ||     ||"
+    },
+    {
+     "tieuDe": "Chạy lệnh trong mọi gói con",
+     "lenh": "npm exec --workspaces -- tsc --noEmit",
+     "giai": "Kiểm tra kiểu cho từng gói trong monorepo."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error could not determine executable to run",
+     "nguyenNhan": "Gói không có lệnh (bin) nào trùng tên, hoặc có nhiều lệnh mà không biết chọn cái nào.",
+     "sua": "Dùng `--package=<gói> -- <tên-lệnh>` để chỉ rõ."
+    },
+    {
+     "loi": "Cờ của công cụ bị npm \"ăn mất\"",
+     "nguyenNhan": "Quên dấu `--` trước tên lệnh.",
+     "sua": "Viết `npm exec -- <lệnh> --cờ` hoặc dùng `npx`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Nếu gói chưa có trong dự án, `npm exec` TẢI VÀ CHẠY mã từ mạng. Gõ sai một chữ có thể chạy gói độc hại tên na ná. Chỉ chạy gói bạn đã kiểm tra."
+    }
+   ],
+   "meo": [
+    "Ghim phiên bản khi chạy gói tạm (`--package=cowsay@1.6.0`) để lần nào chạy cũng ra kết quả giống nhau."
+   ],
+   "khacBiet": "pnpm: `pnpm exec` (chỉ gói đã cài) và `pnpm dlx` (tải tạm); yarn 2+: `yarn dlx`; bun: `bunx`.",
+   "lienQuan": [
+    "npx",
+    "npm-run",
+    "pnpm",
+    "bun"
+   ],
+   "muonLam": [
+    "chạy lệnh của package npm",
+    "chạy công cụ không cần cài",
+    "chạy lệnh trong mọi workspace"
+   ],
+   "tuKhoa": [
+    "npm exec",
+    "npx",
+    "bin",
+    "node_modules/.bin",
+    "dlx"
+   ]
+  },
+  {
+   "slug": "npx",
+   "ten": "npx",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy lệnh của một gói npm mà không cần cài toàn máy, vd `npx prisma migrate dev`, `npx create-next-app`.",
+   "moTa": "`npx` đi kèm npm. Nó chạy lệnh có trong `node_modules/.bin` của dự án (vd `npx tsc`), còn nếu dự án không có thì hỏi để tải gói về cache tạm rồi chạy. Nhờ vậy không cần `npm install -g` cho những công cụ chỉ dùng thỉnh thoảng như bộ khởi tạo dự án.",
+   "lienTuong": "Như gọi xe công nghệ: cần thì gọi, đi xong thôi, khỏi phải mua xe để trong nhà.",
+   "cuPhap": [
+    "npx [tuỳ chọn] <lệnh>[@phiên-bản] [đối số...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-y, --yes",
+     "giai": "Tự đồng ý tải gói chưa có, không hỏi \"Ok to proceed?\" — dùng trong script/CI."
+    },
+    {
+     "co": "--no",
+     "giai": "Từ chối tải: chỉ chạy nếu lệnh đã có sẵn, không thì báo lỗi."
+    },
+    {
+     "co": "-p, --package <gói>",
+     "giai": "Chỉ rõ gói cần dùng khi tên lệnh khác tên gói."
+    },
+    {
+     "co": "-c \"<lệnh>\"",
+     "giai": "Chạy một dòng lệnh shell với gói đã chỉ định trong PATH."
+    },
+    {
+     "co": "<gói>@<phiên-bản>",
+     "giai": "Chạy đúng một phiên bản, vd `npx prisma@6 --version`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem bản công cụ trong dự án",
+     "lenh": "npx tsc --version",
+     "giai": "Dùng bản TypeScript của dự án (node_modules/.bin) thay vì bản global.",
+     "ketQua": "Version 7.0.2"
+    },
+    {
+     "tieuDe": "Tạo dự án Next.js mới",
+     "lenh": "npx create-next-app@latest my-web",
+     "giai": "Tải bộ khởi tạo bản mới nhất rồi hỏi các lựa chọn."
+    },
+    {
+     "tieuDe": "Lần đầu chạy gói chưa có",
+     "lenh": "npx cowsay hello",
+     "giai": "npx hỏi trước khi tải; gõ y để đồng ý.",
+     "ketQua": "Need to install the following packages:\ncowsay@1.6.0\nOk to proceed? (y)"
+    },
+    {
+     "tieuDe": "Chạy trong script không hỏi",
+     "lenh": "npx --yes serve -l 8080 dist",
+     "giai": "Phục vụ thư mục dist ở cổng 8080 mà không dừng lại hỏi."
+    },
+    {
+     "tieuDe": "Chạy Prisma của dự án",
+     "lenh": "npx prisma migrate status",
+     "giai": "Đúng bản Prisma ghi trong package.json."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "npm error could not determine executable to run",
+     "nguyenNhan": "Gói không có lệnh trùng tên với gói.",
+     "sua": "Dùng `npx -p <gói> <tên-lệnh>`."
+    },
+    {
+     "loi": "npx chạy bản cũ của bộ khởi tạo",
+     "nguyenNhan": "npx dùng lại gói đã nằm trong cache.",
+     "sua": "Ghi rõ `@latest`, vd `npx create-vite@latest`."
+    },
+    {
+     "loi": "Script CI đứng im mãi",
+     "nguyenNhan": "npx đang chờ câu trả lời \"Ok to proceed? (y)\".",
+     "sua": "Thêm `--yes` hoặc cài gói vào devDependencies."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`npx <tên>` có thể tải và chạy mã từ registry. Gõ sai tên gói (typosquatting) là chạy mã của người lạ trên máy bạn. Đọc kỹ tên trong câu hỏi \"Need to install the following packages\" trước khi gõ y."
+    }
+   ],
+   "meo": [
+    "Công cụ dùng thường xuyên trong dự án nên cài vào devDependencies (`npm i -D`) và gọi qua script — mọi người dùng cùng một phiên bản."
+   ],
+   "khacBiet": "pnpm: `pnpm dlx`; yarn 2+: `yarn dlx`; bun: `bunx`; deno: `deno x` hoặc `deno run npm:<gói>`.",
+   "lienQuan": [
+    "npm-exec",
+    "npm-run",
+    "npm-init",
+    "prisma-migrate-dev",
+    "tsc"
+   ],
+   "muonLam": [
+    "chạy package không cần cài",
+    "tạo dự án next.js",
+    "chạy lệnh trong node_modules bin"
+   ],
+   "tuKhoa": [
+    "npx",
+    "npm exec",
+    "dlx",
+    "bunx",
+    "create-app"
+   ]
+  },
+  {
+   "slug": "pnpm",
+   "ten": "pnpm",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trình quản lý gói nhanh, tiết kiệm ổ đĩa: mỗi phiên bản gói chỉ lưu một lần cho cả máy, mạnh về monorepo.",
+   "moTa": "pnpm làm việc giống npm (`pnpm install`, `pnpm add`, `pnpm run`) nhưng lưu gói trong một kho chung và nối vào dự án bằng hard link, nên mười dự án dùng cùng React chỉ tốn chỗ một lần. node_modules của pnpm chặt chẽ hơn: mã chỉ `import` được gói đã khai báo, bắt sớm lỗi \"dùng ké\" phụ thuộc. Hỗ trợ workspace rất tốt với `-r` và `--filter`. File khoá là `pnpm-lock.yaml`.",
+   "lienTuong": "Như thư viện trường: cả lớp mượn chung một cuốn sách gốc thay vì mỗi người tự mua một cuốn.",
+   "cuPhap": [
+    "pnpm install",
+    "pnpm add [-D] <gói>",
+    "pnpm <script>",
+    "pnpm -r <lệnh>",
+    "pnpm --filter <mẫu> <lệnh>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-D, --save-dev",
+     "giai": "Dùng với `pnpm add`: ghi vào devDependencies."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Dùng với `pnpm add`: cài toàn máy."
+    },
+    {
+     "co": "--frozen-lockfile",
+     "giai": "Dùng với `pnpm install`: không sửa pnpm-lock.yaml, lệch là báo lỗi (mặc định bật trên CI)."
+    },
+    {
+     "co": "-P, --prod",
+     "giai": "Dùng với `pnpm install`: chỉ cài dependencies, bỏ devDependencies."
+    },
+    {
+     "co": "-r, --recursive",
+     "giai": "Chạy lệnh cho mọi gói trong workspace."
+    },
+    {
+     "co": "-F, --filter <mẫu>",
+     "giai": "Chỉ chạy cho gói khớp mẫu, vd `--filter web` hoặc `--filter \"./apps/*\"`."
+    },
+    {
+     "co": "-C, --dir <thư-mục>",
+     "giai": "Chạy như thể đang đứng ở thư mục khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài phụ thuộc của dự án",
+     "lenh": "pnpm install",
+     "giai": "Đọc package.json + pnpm-lock.yaml."
+    },
+    {
+     "tieuDe": "Thêm một thư viện",
+     "lenh": "pnpm add express",
+     "giai": "Ghi vào dependencies và cập nhật lock.",
+     "ketQua": "Packages: +65\n+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 65, reused 0, downloaded 65, added 65, done\n\ndependencies:\n+ express 5.3.0\n\nDone in 2.3s"
+    },
+    {
+     "tieuDe": "Chạy script (không cần chữ run)",
+     "lenh": "pnpm dev",
+     "giai": "Tương đương `pnpm run dev` khi tên script không trùng lệnh có sẵn của pnpm."
+    },
+    {
+     "tieuDe": "Build mọi gói trong monorepo",
+     "lenh": "pnpm -r build",
+     "giai": "Chạy script build ở từng gói, theo thứ tự phụ thuộc."
+    },
+    {
+     "tieuDe": "Chỉ chạy cho một ứng dụng",
+     "lenh": "pnpm --filter web dev",
+     "giai": "Chạy `dev` trong gói có tên `web`."
+    },
+    {
+     "tieuDe": "Chạy công cụ tạm thời",
+     "lenh": "pnpm dlx create-vite my-app",
+     "giai": "Giống npx: tải tạm rồi chạy."
+    },
+    {
+     "tieuDe": "Xem kho gói chung nằm ở đâu",
+     "lenh": "pnpm store path",
+     "giai": "Mọi dự án trên máy dùng chung thư mục này.",
+     "ketQua": "/home/sv/.local/share/pnpm/store/v11"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Cannot find module 'lodash'",
+     "nguyenNhan": "Mã dùng một gói không khai báo trong package.json (trước đây chạy được nhờ npm \"kéo phẳng\" node_modules).",
+     "sua": "Khai báo đúng: `pnpm add lodash`."
+    },
+    {
+     "loi": "ERR_PNPM_OUTDATED_LOCKFILE",
+     "nguyenNhan": "Trên CI, pnpm-lock.yaml không khớp package.json.",
+     "sua": "Chạy `pnpm install` ở máy dev rồi commit lock."
+    },
+    {
+     "loi": "command not found: pnpm",
+     "nguyenNhan": "Chưa cài pnpm.",
+     "sua": "Cài bằng `npm install -g pnpm` hoặc qua Corepack (`corepack enable pnpm`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ghi `\"packageManager\": \"pnpm@<phiên-bản>\"` vào package.json để Corepack tự dùng đúng bản cho cả nhóm.",
+    "`pnpm store prune` dọn các gói không dự án nào còn dùng trong kho chung."
+   ],
+   "khacBiet": "Lệnh giống nhau trên mọi HĐH. So với npm: `npm install <gói>` ⇔ `pnpm add <gói>`, `npm ci` ⇔ `pnpm install --frozen-lockfile`, `npx` ⇔ `pnpm dlx`.",
+   "lienQuan": [
+    "npm-install",
+    "yarn",
+    "bun",
+    "corepack",
+    "npx"
+   ],
+   "muonLam": [
+    "dùng pnpm thay npm",
+    "cài thư viện bằng pnpm",
+    "chạy lệnh cho mọi gói trong monorepo",
+    "tiết kiệm dung lượng node_modules"
+   ],
+   "tuKhoa": [
+    "pnpm",
+    "package manager",
+    "monorepo",
+    "workspace",
+    "pnpm-lock.yaml"
+   ]
+  },
+  {
+   "slug": "yarn",
+   "ten": "yarn",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trình quản lý gói thay npm; có hai dòng khác nhau: Yarn 1 (Classic) và Yarn 2+ (Berry) — xem kỹ dự án dùng bản nào.",
+   "moTa": "Yarn có lệnh gọn: `yarn` = cài hết, `yarn add` = thêm gói, `yarn <script>` = chạy script. Yarn 1 (Classic) chỉ còn bảo trì; Yarn 2 trở lên (Berry) viết lại gần như toàn bộ, mặc định có thể dùng Plug'n'Play (không có node_modules) và cấu hình bằng `.yarnrc.yml`. Dự án chọn bản nào thường ghi ở trường `packageManager` trong package.json, Corepack đọc trường đó để dùng đúng bản. File khoá là `yarn.lock`.",
+   "lienTuong": "Như hai đời của cùng một hãng xe: tên giống nhau, nhưng đời mới đổi cả động cơ, đừng mang phụ tùng đời cũ lắp vào.",
+   "cuPhap": [
+    "yarn [install]",
+    "yarn add [-D] <gói>",
+    "yarn remove <gói>",
+    "yarn <script>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-D, --dev",
+     "giai": "Dùng với `yarn add`: ghi vào devDependencies (cả Yarn 1 và 2+)."
+    },
+    {
+     "co": "--frozen-lockfile",
+     "giai": "(Yarn 1) Không sửa yarn.lock, lệch là lỗi — dùng trên CI."
+    },
+    {
+     "co": "--immutable",
+     "giai": "(Yarn 2+) Tương đương `--frozen-lockfile`; mặc định bật khi chạy trên CI."
+    },
+    {
+     "co": "--ignore-scripts",
+     "giai": "(Yarn 1) Không chạy script cài đặt của các gói."
+    },
+    {
+     "co": "--cwd <thư-mục>",
+     "giai": "(Yarn 1) Chạy như đang đứng ở thư mục khác."
+    },
+    {
+     "co": "dlx <gói>",
+     "giai": "(Yarn 2+) Chạy gói tạm thời, giống npx."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài phụ thuộc",
+     "lenh": "yarn",
+     "giai": "Gõ trống tương đương `yarn install`."
+    },
+    {
+     "tieuDe": "Thêm thư viện (Yarn 1)",
+     "lenh": "yarn add express",
+     "giai": "Output của Yarn Classic đi qua 4 bước.",
+     "ketQua": "yarn add v1.22.22\ninfo No lockfile found.\n[1/4] Resolving packages...\n[2/4] Fetching packages...\n[3/4] Linking dependencies...\n[4/4] Building fresh packages...\nsuccess Saved lockfile.\nsuccess Saved 66 new dependencies."
+    },
+    {
+     "tieuDe": "Thêm công cụ dev",
+     "lenh": "yarn add -D typescript",
+     "giai": "Ghi vào devDependencies."
+    },
+    {
+     "tieuDe": "Xem đang dùng bản Yarn nào",
+     "lenh": "yarn --version",
+     "giai": "Bắt đầu bằng 1. là Classic; 2, 3, 4… là Berry.",
+     "ketQua": "1.22.22"
+    },
+    {
+     "tieuDe": "Cài trên CI với Yarn 2+",
+     "lenh": "yarn install --immutable",
+     "giai": "Thất bại nếu yarn.lock cần thay đổi."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Usage Error: This project is configured to use pnpm because /home/sv/app/package.json has a \"packageManager\" field",
+     "nguyenNhan": "Corepack đang bật và dự án khai báo dùng pnpm, không phải yarn.",
+     "sua": "Dùng đúng trình quản lý dự án yêu cầu (ở đây `pnpm install`)."
+    },
+    {
+     "loi": "Có cả package-lock.json và yarn.lock trong dự án",
+     "nguyenNhan": "Thành viên dùng lẫn npm và yarn.",
+     "sua": "Thống nhất một trình quản lý, xoá file khoá của cái còn lại, khai báo `packageManager`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Bật Yarn qua Corepack thay vì cài global: `corepack enable yarn` — mỗi dự án tự dùng đúng bản ghi trong package.json."
+   ],
+   "khacBiet": "Yarn 1 và Yarn 2+ khác cờ: `--frozen-lockfile` ⇔ `--immutable`, `yarn global add` (chỉ Yarn 1) ⇔ không còn ở 2+, `yarn upgrade` (1) ⇔ `yarn up` (2+).",
+   "lienQuan": [
+    "npm-install",
+    "pnpm",
+    "corepack",
+    "bun"
+   ],
+   "muonLam": [
+    "cài thư viện bằng yarn",
+    "xem phiên bản yarn",
+    "chạy script bằng yarn",
+    "cài yarn trên ci"
+   ],
+   "tuKhoa": [
+    "yarn",
+    "yarn berry",
+    "yarn classic",
+    "yarn.lock",
+    "pnp"
+   ]
+  },
+  {
+   "slug": "nvm",
+   "ten": "nvm",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cài và chuyển qua lại nhiều phiên bản Node.js trên cùng máy, không cần sudo.",
+   "moTa": "nvm (Node Version Manager) là một script shell, cài Node vào `~/.nvm` theo từng phiên bản. `nvm install 22` cài bản 22 mới nhất, `nvm use 20` đổi sang bản 20 cho phiên terminal hiện tại, `nvm alias default 22` chọn bản mặc định cho terminal mới. Vì Node nằm trong home, `npm install -g` không cần sudo. Dự án có file `.nvmrc` thì chỉ cần `nvm use` là đúng bản.",
+   "lienTuong": "Như tủ giày với nhiều đôi: đi đám cưới thì xỏ đôi này, đá bóng thì đổi đôi kia, không phải vứt đôi nào.",
+   "cuPhap": [
+    "nvm install <phiên-bản>",
+    "nvm use <phiên-bản>",
+    "nvm ls",
+    "nvm alias default <phiên-bản>"
+   ],
+   "tuyChon": [
+    {
+     "co": "install <bản> | --lts",
+     "giai": "Cài phiên bản chỉ định; `nvm install --lts` cài bản LTS mới nhất."
+    },
+    {
+     "co": "use <bản>",
+     "giai": "Đổi Node cho phiên terminal hiện tại; bỏ trống thì đọc `.nvmrc`."
+    },
+    {
+     "co": "ls",
+     "giai": "Liệt kê các bản đã cài, mũi tên `->` là bản đang dùng."
+    },
+    {
+     "co": "ls-remote --lts",
+     "giai": "Liệt kê các bản LTS có thể cài."
+    },
+    {
+     "co": "alias default <bản>",
+     "giai": "Đặt bản mặc định cho mọi terminal mới."
+    },
+    {
+     "co": "current",
+     "giai": "In bản Node đang dùng."
+    },
+    {
+     "co": "--reinstall-packages-from=<bản>",
+     "giai": "Dùng với `install`: cài lại các gói global từ bản cũ sang bản mới."
+    },
+    {
+     "co": "--default",
+     "giai": "Dùng với `install`: cài xong đặt luôn làm mặc định."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài Node LTS mới nhất",
+     "lenh": "nvm install --lts",
+     "giai": "Tải, kiểm tra checksum rồi chuyển sang dùng luôn."
+    },
+    {
+     "tieuDe": "Cài một dòng phiên bản",
+     "lenh": "nvm install 22",
+     "giai": "Cài bản 22.x mới nhất.",
+     "ketQua": "Computing checksum with sha256sum\nChecksums matched!\nNow using node v22.23.5 (npm v10.9.9)\nCreating default alias: default -> 22 (-> v22.23.5 *)"
+    },
+    {
+     "tieuDe": "Xem các bản đã cài",
+     "lenh": "nvm ls",
+     "giai": "Dòng có `->` là bản đang dùng.",
+     "ketQua": "->     v22.23.5 *\n         system * (-> v26.13.1)\ndefault -> 22 (-> v22.23.5 *)"
+    },
+    {
+     "tieuDe": "Dùng đúng bản dự án yêu cầu",
+     "lenh": "echo 22 > .nvmrc && nvm use",
+     "giai": "Ghi phiên bản vào `.nvmrc` (commit file này), từ đó trong thư mục dự án chỉ cần `nvm use`."
+    },
+    {
+     "tieuDe": "Lên bản mới, mang theo công cụ global",
+     "lenh": "nvm install 24 --reinstall-packages-from=22",
+     "giai": "pm2, ncu… đã cài `-g` ở bản 22 được cài lại cho bản 24."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "nvm: command not found",
+     "nguyenNhan": "Script nvm chưa được nạp vào shell (thiếu dòng trong ~/.bashrc hoặc ~/.zshrc), hoặc chưa mở terminal mới sau khi cài.",
+     "sua": "Mở terminal mới; nếu vẫn lỗi, thêm `export NVM_DIR=\"$HOME/.nvm\"` và `. \"$NVM_DIR/nvm.sh\"` vào file rc của shell."
+    },
+    {
+     "loi": "Mở terminal mới lại về bản Node cũ",
+     "nguyenNhan": "`nvm use` chỉ có hiệu lực trong phiên hiện tại.",
+     "sua": "Đặt mặc định: `nvm alias default 22`."
+    },
+    {
+     "loi": "N/A: version \"v23\" is not yet installed.",
+     "nguyenNhan": "Gọi `nvm use` với bản chưa cài.",
+     "sua": "Chạy `nvm install 23` trước."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Cron, systemd hay sudo KHÔNG nạp nvm; trong các chỗ đó gọi bằng đường dẫn đầy đủ, lấy bằng `nvm which 22`."
+   ],
+   "khacBiet": "nvm chỉ chạy trên Linux/macOS (và WSL). Windows có dự án riêng tên nvm-windows với lệnh tương tự nhưng KHÔNG giống hệt. Các lựa chọn khác: fnm, Volta, mise.",
+   "lienQuan": [
+    "node",
+    "corepack",
+    "npm-config",
+    "which"
+   ],
+   "muonLam": [
+    "cài nhiều phiên bản node",
+    "đổi phiên bản node",
+    "cài node không cần sudo",
+    "dùng phiên bản node theo dự án"
+   ],
+   "tuKhoa": [
+    "nvm",
+    "node version manager",
+    "nvmrc",
+    "lts",
+    "fnm"
+   ]
+  },
+  {
+   "slug": "corepack",
+   "ten": "corepack",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tự tải và dùng đúng phiên bản pnpm/yarn mà dự án khai báo trong trường \"packageManager\" của package.json.",
+   "moTa": "Corepack đặt các lệnh `pnpm`, `yarn` dạng \"shim\": khi gọi, nó đọc `packageManager` (vd `\"pnpm@10.0.0\"`) trong package.json rồi tải đúng bản đó về dùng. Cả nhóm vì thế dùng cùng một phiên bản trình quản lý gói. Node từ 16.9 tới 24 có kèm sẵn Corepack (bật bằng `corepack enable`); từ Node 25 Corepack không còn đi kèm, phải cài riêng bằng `npm install -g corepack`.",
+   "lienTuong": "Như quầy phát đồng phục: nhìn thẻ lớp ghi \"size M\" thì đưa đúng áo size M, ai cũng mặc giống nhau.",
+   "cuPhap": [
+    "corepack enable [pnpm|yarn]",
+    "corepack use <pnpm|yarn>@<phiên-bản>",
+    "corepack install",
+    "corepack disable"
+   ],
+   "tuyChon": [
+    {
+     "co": "enable [tên]",
+     "giai": "Tạo shim cho pnpm/yarn (cho tất cả nếu bỏ trống tên)."
+    },
+    {
+     "co": "disable [tên]",
+     "giai": "Gỡ các shim đã tạo."
+    },
+    {
+     "co": "use <tên>@<phiên-bản>",
+     "giai": "Ghi trường `packageManager` vào package.json của dự án và cài bản đó."
+    },
+    {
+     "co": "install",
+     "giai": "Tải trước trình quản lý gói mà dự án khai báo."
+    },
+    {
+     "co": "install -g <tên>@<phiên-bản>",
+     "giai": "Cài một bản làm mặc định cho các thư mục không khai báo gì."
+    },
+    {
+     "co": "up",
+     "giai": "Nâng bản trình quản lý gói của dự án lên bản mới nhất cùng số chính."
+    },
+    {
+     "co": "cache clean",
+     "giai": "Xoá các bản trình quản lý gói đã tải."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bật Corepack",
+     "lenh": "corepack enable",
+     "giai": "Sau đó gõ `pnpm`, `yarn` là Corepack lo phiên bản. Với Node 25 trở lên, cài trước: `npm install -g corepack`."
+    },
+    {
+     "tieuDe": "Ghim pnpm cho dự án",
+     "lenh": "corepack use pnpm@latest",
+     "giai": "package.json có thêm dòng `\"packageManager\": \"pnpm@x.y.z+sha512....\"` — commit dòng này."
+    },
+    {
+     "tieuDe": "Lần đầu gọi pnpm trong dự án",
+     "lenh": "pnpm install",
+     "giai": "Corepack báo sẽ tải đúng bản và hỏi xác nhận.",
+     "ketQua": "! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-10.0.0.tgz\n? Do you want to continue? [Y/n]"
+    },
+    {
+     "tieuDe": "Không hỏi khi chạy trên CI",
+     "lenh": "COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --frozen-lockfile",
+     "giai": "Biến môi trường tắt câu hỏi xác nhận tải về (bash/zsh)."
+    },
+    {
+     "tieuDe": "Xem phiên bản Corepack",
+     "lenh": "corepack --version",
+     "giai": "Kiểm tra Corepack đã có trên máy chưa.",
+     "ketQua": "0.36.0"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Usage Error: This project is configured to use pnpm because /home/sv/app/package.json has a \"packageManager\" field",
+     "nguyenNhan": "Gọi `yarn` trong dự án đã khai báo dùng pnpm.",
+     "sua": "Dùng đúng `pnpm`; hoặc nếu dự án đổi trình quản lý thì sửa trường `packageManager`."
+    },
+    {
+     "loi": "corepack: command not found",
+     "nguyenNhan": "Node từ bản 25 không còn kèm Corepack.",
+     "sua": "Cài bằng `npm install -g corepack` rồi `corepack enable`."
+    },
+    {
+     "loi": "`corepack enable` báo lỗi EACCES (permission denied)",
+     "nguyenNhan": "`corepack enable` cần ghi shim vào thư mục chứa node (vd /usr/bin) mà user không có quyền.",
+     "sua": "Dùng Node cài qua nvm (thư mục trong home), hoặc chỉ định `--install-directory ~/bin`."
+    }
+   ],
+   "canhBao": [],
+   "khacBiet": "Trên Windows `corepack enable` cũng tạo shim `.cmd`; có thể cần mở terminal với quyền admin nếu Node cài trong Program Files.",
+   "lienQuan": [
+    "pnpm",
+    "yarn",
+    "nvm",
+    "node"
+   ],
+   "muonLam": [
+    "dùng đúng phiên bản pnpm cho dự án",
+    "bật corepack",
+    "ghim phiên bản yarn",
+    "sửa lỗi packageManager field"
+   ],
+   "tuKhoa": [
+    "corepack",
+    "packageManager",
+    "pnpm",
+    "yarn",
+    "shim"
+   ]
+  },
+  {
+   "slug": "node-inspect",
+   "ten": "node --inspect",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Bật trình gỡ lỗi của Node: đặt breakpoint, xem biến bằng Chrome DevTools hoặc VS Code thay cho console.log.",
+   "moTa": "`node --inspect app.js` mở một cổng gỡ lỗi (mặc định 127.0.0.1:9229). Mở `chrome://inspect` trong Chrome hoặc dùng cấu hình \"Attach\" của VS Code để nối vào, rồi đặt breakpoint, chạy từng dòng, xem biến và call stack. `--inspect-brk` dừng ngay dòng đầu tiên — cần khi lỗi xảy ra lúc khởi động. `--inspect-wait` chờ trình gỡ lỗi nối vào rồi mới chạy.",
+   "lienTuong": "Như camera quay chậm trong bóng đá: dừng hình đúng lúc, tua từng khung để xem ai phạm lỗi.",
+   "cuPhap": [
+    "node --inspect[=[host:]cổng] <file.js>",
+    "node --inspect-brk <file.js>",
+    "node inspect <file.js>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--inspect[=[host:]port]",
+     "giai": "Bật cổng gỡ lỗi, chương trình chạy bình thường. Mặc định 127.0.0.1:9229."
+    },
+    {
+     "co": "--inspect-brk[=[host:]port]",
+     "giai": "Bật cổng gỡ lỗi và DỪNG ở dòng đầu tiên, chờ bạn bấm chạy tiếp."
+    },
+    {
+     "co": "--inspect-wait[=[host:]port]",
+     "giai": "Chờ trình gỡ lỗi nối vào rồi mới bắt đầu chạy (không dừng ở dòng đầu)."
+    },
+    {
+     "co": "--enable-source-maps",
+     "giai": "Báo lỗi theo dòng của mã TypeScript gốc thay vì file JavaScript đã biên dịch."
+    },
+    {
+     "co": "node inspect",
+     "giai": "Trình gỡ lỗi dạng dòng lệnh có sẵn (lệnh `n` = dòng tiếp, `c` = chạy tiếp, `repl` = xem biến)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bật gỡ lỗi cho server",
+     "lenh": "node --inspect server.js",
+     "giai": "Mở chrome://inspect trong Chrome, mục \"Remote Target\" sẽ hiện tiến trình.",
+     "ketQua": "Debugger listening on ws://127.0.0.1:9229/dacf16e9-373e-4270-8783-db46c0102961\nFor help, see: https://nodejs.org/learn/getting-started/debugging"
+    },
+    {
+     "tieuDe": "Dừng ngay từ dòng đầu",
+     "lenh": "node --inspect-brk app.js",
+     "giai": "Dùng khi chương trình lỗi ngay lúc khởi động, chưa kịp nối debugger."
+    },
+    {
+     "tieuDe": "Gỡ lỗi test",
+     "lenh": "node --inspect-brk --test math.test.js",
+     "giai": "Đặt breakpoint trong file test rồi chạy từng bước."
+    },
+    {
+     "tieuDe": "Đổi cổng khi 9229 đã bận",
+     "lenh": "node --inspect=127.0.0.1:9230 worker.js",
+     "giai": "Chạy được hai tiến trình gỡ lỗi song song."
+    },
+    {
+     "tieuDe": "Gỡ lỗi ngay trong terminal",
+     "lenh": "node inspect app.js",
+     "giai": "Không cần trình duyệt; gõ `help` trong phiên debug để xem lệnh.",
+     "ketQua": "< Debugger listening on ws://127.0.0.1:9229/52f0e7bc-1998-427e-94fc-a47853e90997\n< For help, see: https://nodejs.org/learn/getting-started/debugging\n<\nconnecting to 127.0.0.1:9229 ... ok\n< Debugger attached.\n<\nBreak on start in app.js:1\n> 1 const x = 1;\n  2 console.log(x);\n  3\ndebug>"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Starting inspector on 127.0.0.1:9229 failed: address already in use",
+     "nguyenNhan": "Một tiến trình Node khác đang giữ cổng 9229.",
+     "sua": "Dừng tiến trình cũ, hoặc dùng cổng khác `--inspect=9230`."
+    },
+    {
+     "loi": "chrome://inspect không thấy tiến trình",
+     "nguyenNhan": "Node chạy trong Docker/máy khác nên cổng 127.0.0.1:9229 không tới được.",
+     "sua": "Dùng đường hầm SSH `ssh -L 9229:127.0.0.1:9229 user@may-chu` rồi nối vào localhost:9229; tránh mở cổng ra mạng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Ai nối được vào cổng gỡ lỗi là chạy được MÃ BẤT KỲ trong tiến trình Node của bạn. Không bao giờ dùng `--inspect=0.0.0.0` trên máy chủ có địa chỉ công khai hay trong production; chỉ để 127.0.0.1 và đi qua đường hầm SSH khi cần."
+    }
+   ],
+   "meo": [
+    "Trong VS Code, mở \"JavaScript Debug Terminal\" thì mọi lệnh node/npm chạy ở đó tự gắn debugger, khỏi gõ `--inspect`."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH. Với TypeScript qua tsx: `tsx --inspect-brk app.ts` (tsx chuyển cờ cho Node).",
+   "lienQuan": [
+    "node",
+    "ssh-tunnel",
+    "npm-test",
+    "tsx"
+   ],
+   "muonLam": [
+    "debug node.js",
+    "đặt breakpoint trong node",
+    "gỡ lỗi bằng chrome devtools",
+    "debug server node trong docker"
+   ],
+   "tuKhoa": [
+    "node --inspect",
+    "debugger",
+    "inspect-brk",
+    "breakpoint",
+    "devtools",
+    "9229"
+   ]
+  },
+  {
+   "slug": "tsc",
+   "ten": "tsc",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Trình biên dịch TypeScript: kiểm lỗi kiểu và dịch .ts sang .js theo tsconfig.json.",
+   "moTa": "`tsc` đến từ gói `typescript`. Chạy trống, nó đọc `tsconfig.json` của thư mục hiện tại, kiểm tra kiểu toàn dự án và xuất file JavaScript vào thư mục `outDir`. `tsc --noEmit` chỉ kiểm lỗi mà không ghi file — bước kiểm tra phổ biến nhất trên CI. Lỗi được in kèm mã (vd TS2322) để tra cứu.",
+   "lienTuong": "Như giáo viên chấm bài trước khi nộp: chỉ ra đúng dòng nào ghi sai kiểu dữ liệu rồi mới cho chép sang bản sạch.",
+   "cuPhap": [
+    "tsc [-p tsconfig.json] [tuỳ chọn]",
+    "tsc --init",
+    "tsc <file.ts> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--noEmit",
+     "giai": "Chỉ kiểm lỗi kiểu, không ghi file .js."
+    },
+    {
+     "co": "-p, --project <file|thư-mục>",
+     "giai": "Dùng một tsconfig cụ thể, vd `-p tsconfig.build.json`."
+    },
+    {
+     "co": "-w, --watch",
+     "giai": "Theo dõi và biên dịch lại mỗi khi file đổi."
+    },
+    {
+     "co": "--init",
+     "giai": "Tạo file tsconfig.json mẫu."
+    },
+    {
+     "co": "-b, --build",
+     "giai": "Biên dịch dự án có tham chiếu (project references), chỉ build lại phần thay đổi."
+    },
+    {
+     "co": "--outDir <thư-mục>",
+     "giai": "Thư mục xuất file .js."
+    },
+    {
+     "co": "--showConfig",
+     "giai": "In cấu hình cuối cùng sau khi gộp `extends` — để biết tuỳ chọn thật đang áp dụng."
+    },
+    {
+     "co": "--pretty",
+     "giai": "In lỗi có màu và đoạn mã minh hoạ (mặc định bật khi in ra terminal)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo tsconfig.json",
+     "lenh": "npx tsc --init",
+     "giai": "Sinh file cấu hình mẫu có chú thích.",
+     "ketQua": "Created a new tsconfig.json\n\nYou can learn more at https://aka.ms/tsconfig"
+    },
+    {
+     "tieuDe": "Kiểm lỗi kiểu toàn dự án",
+     "lenh": "npx tsc --noEmit",
+     "giai": "Thoát mã khác 0 nếu có lỗi — đặt làm bước CI.",
+     "ketQua": "src/index.ts:1:7 - error TS2322: Type 'string' is not assignable to type 'number'.\n\n1 const port: number = \"3000\";\n        ~~~~\n\n\nFound 1 error in src/index.ts:1"
+    },
+    {
+     "tieuDe": "Build theo cấu hình riêng",
+     "lenh": "npx tsc -p tsconfig.build.json",
+     "giai": "Thường loại thư mục test khỏi bản build."
+    },
+    {
+     "tieuDe": "Biên dịch liên tục khi đang code",
+     "lenh": "npx tsc -w",
+     "giai": "Giữ terminal mở, lưu file là biên dịch lại."
+    },
+    {
+     "tieuDe": "Xem cấu hình đang thực sự áp dụng",
+     "lenh": "npx tsc --showConfig",
+     "giai": "Hữu ích khi tsconfig kế thừa từ gói khác (`extends`)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error TS2307: Cannot find module 'express' or its corresponding type declarations.",
+     "nguyenNhan": "Chưa cài gói, hoặc gói không kèm kiểu.",
+     "sua": "Cài gói và kiểu: `npm i express` + `npm i -D @types/express`."
+    },
+    {
+     "loi": "error TS18003: No inputs were found in config file",
+     "nguyenNhan": "`include` trong tsconfig không khớp file .ts nào (sai thư mục).",
+     "sua": "Sửa `include` (vd `[\"src\"]`) hoặc chạy tsc ở đúng thư mục."
+    },
+    {
+     "loi": "error TS5058: The specified path does not exist: '/home/sv/app/nope.json'.",
+     "nguyenNhan": "Đường dẫn ở `-p` sai.",
+     "sua": "Kiểm tra lại tên file tsconfig."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Gọi bằng `npx tsc` hoặc qua script để dùng đúng bản TypeScript của dự án; gõ `tsc` trần có thể gọi nhầm bản global khác phiên bản.",
+    "`tsc file.ts` (truyền tên file) sẽ BỎ QUA tsconfig.json — người mới hay bị bất ngờ vì cấu hình không ăn."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH. Muốn chạy thẳng file .ts không cần biên dịch: dùng `tsx`, `bun` hoặc `deno`; các công cụ đó KHÔNG kiểm lỗi kiểu, vẫn cần `tsc --noEmit`.",
+   "lienQuan": [
+    "tsx",
+    "npx",
+    "npm-run",
+    "eslint",
+    "node"
+   ],
+   "muonLam": [
+    "kiểm tra lỗi typescript",
+    "biên dịch typescript sang javascript",
+    "tạo tsconfig.json",
+    "chạy tsc noemit trên ci"
+   ],
+   "tuKhoa": [
+    "tsc",
+    "typescript",
+    "tsconfig",
+    "noEmit",
+    "type check",
+    "TS2322"
+   ]
+  },
+  {
+   "slug": "tsx",
+   "ten": "tsx",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chạy thẳng file TypeScript bằng Node, không cần biên dịch trước — kèm chế độ watch tự chạy lại.",
+   "moTa": "`tsx` (TypeScript Execute) dùng esbuild dịch nhanh từng file .ts/.tsx rồi đưa cho Node chạy, hỗ trợ cả ES module lẫn CommonJS. Nó chỉ lược bỏ kiểu chứ KHÔNG kiểm lỗi kiểu, nên rất nhanh; kiểm kiểu vẫn phải dùng `tsc --noEmit`. `tsx watch` tự chạy lại khi file đổi, hợp cho server khi phát triển. Các cờ của Node (`--env-file`, `--inspect`…) truyền thẳng qua tsx được.",
+   "lienTuong": "Như phiên dịch cabin: nói tới đâu dịch tới đó cho Node nghe, không cần ngồi viết lại bản dịch hoàn chỉnh trước.",
+   "cuPhap": [
+    "tsx <file.ts> [đối số]",
+    "tsx watch <file.ts>"
+   ],
+   "tuyChon": [
+    {
+     "co": "watch",
+     "giai": "Chạy và tự khởi động lại khi file liên quan thay đổi."
+    },
+    {
+     "co": "--tsconfig <file>",
+     "giai": "Dùng tsconfig khác thay cho tsconfig.json mặc định (để đọc `paths`, `jsx`…)."
+    },
+    {
+     "co": "--no-cache",
+     "giai": "Tắt bộ nhớ đệm biên dịch (khi nghi cache gây lỗi lạ)."
+    },
+    {
+     "co": "--env-file=<file>",
+     "giai": "Cờ của Node, tsx chuyển qua: nạp biến từ `.env`."
+    },
+    {
+     "co": "-v, --version",
+     "giai": "In phiên bản tsx (và Node)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chạy một file TypeScript",
+     "lenh": "npx tsx scripts/seed.ts",
+     "giai": "Không cần cấu hình gì thêm.",
+     "ketQua": "x = 1"
+    },
+    {
+     "tieuDe": "Chạy server và tự chạy lại khi sửa",
+     "lenh": "npx tsx watch src/index.ts",
+     "giai": "Thay cho bộ đôi nodemon + ts-node."
+    },
+    {
+     "tieuDe": "Kèm file .env",
+     "lenh": "npx tsx --env-file=.env src/index.ts",
+     "giai": "Biến trong .env có trong `process.env`."
+    },
+    {
+     "tieuDe": "Script trong package.json",
+     "lenh": "npm pkg set scripts.dev=\"tsx watch src/index.ts\"",
+     "giai": "Sau đó `npm run dev`."
+    },
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "npx tsx --version",
+     "giai": "In cả phiên bản Node bên dưới.",
+     "ketQua": "tsx v4.23.15\nnode v22.23.5"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Code chạy được bằng tsx nhưng `tsc` báo đầy lỗi",
+     "nguyenNhan": "tsx không kiểm lỗi kiểu.",
+     "sua": "Thêm bước `tsc --noEmit` vào CI hoặc script `typecheck`."
+    },
+    {
+     "loi": "Error: Cannot find module '@/utils'",
+     "nguyenNhan": "Đường dẫn bí danh `paths` khai báo trong tsconfig khác mà tsx không đọc.",
+     "sua": "Chỉ định `--tsconfig <file>` đúng, hoặc kiểm tra `baseUrl`/`paths`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Với script nhỏ chỉ dùng chú thích kiểu, Node bản mới chạy thẳng `node file.ts` được; cần enum, `paths`, JSX… thì dùng tsx."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH. So với ts-node: tsx nhanh hơn và hỗ trợ ES module dễ hơn, nhưng ts-node có thể kiểm kiểu.",
+   "lienQuan": [
+    "tsc",
+    "node",
+    "npx",
+    "bun",
+    "deno"
+   ],
+   "muonLam": [
+    "chạy file typescript trực tiếp",
+    "chạy ts không cần biên dịch",
+    "thay ts-node",
+    "tự chạy lại server typescript khi sửa"
+   ],
+   "tuKhoa": [
+    "tsx",
+    "typescript",
+    "esbuild",
+    "ts-node",
+    "watch"
+   ]
+  },
+  {
+   "slug": "bun",
+   "ten": "bun",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Bộ \"tất cả trong một\": chạy JS/TS, cài gói, chạy test và đóng gói — nhanh, dùng thay được node + npm.",
+   "moTa": "Bun là runtime JavaScript viết bằng Zig, tương thích phần lớn API của Node. Một lệnh làm nhiều việc: `bun run` chạy file .ts/.js hoặc script trong package.json, `bun install`/`bun add` quản lý gói (đọc được package.json sẵn có), `bun test` chạy bộ test giống Jest, `bun build` đóng gói. Không phải thư viện Node nào cũng chạy trơn tru trên Bun, nên kiểm tra trước khi dùng cho production.",
+   "lienTuong": "Như con dao đa năng Thuỵ Sĩ: một món trong túi mà có dao, kéo, tua vít — tiện, nhưng việc nặng chuyên sâu đôi khi vẫn cần đồ chuyên dụng.",
+   "cuPhap": [
+    "bun run <file|script>",
+    "bun install",
+    "bun add [-d] <gói>",
+    "bun test",
+    "bunx <gói>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-d, --dev",
+     "giai": "Dùng với `bun add`: ghi vào devDependencies."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Dùng với `bun add`: cài toàn máy."
+    },
+    {
+     "co": "-E, --exact",
+     "giai": "Dùng với `bun add`: ghi phiên bản chính xác, không có `^`."
+    },
+    {
+     "co": "--frozen-lockfile",
+     "giai": "Dùng với `bun install`: không cho đổi file khoá (CI)."
+    },
+    {
+     "co": "-p, --production",
+     "giai": "Dùng với `bun install`: bỏ devDependencies."
+    },
+    {
+     "co": "--watch",
+     "giai": "Dùng với `bun run`: tự khởi động lại khi file đổi."
+    },
+    {
+     "co": "--hot",
+     "giai": "Nạp lại mã nóng mà không khởi động lại toàn bộ tiến trình."
+    },
+    {
+     "co": "-t, --test-name-pattern <regex>",
+     "giai": "Dùng với `bun test`: chỉ chạy test có tên khớp mẫu."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "bun --version",
+     "giai": "Kiểm tra Bun đã cài.",
+     "ketQua": "1.4.5"
+    },
+    {
+     "tieuDe": "Chạy thẳng file TypeScript",
+     "lenh": "bun run src/index.ts",
+     "giai": "Không cần tsc hay tsx."
+    },
+    {
+     "tieuDe": "Cài phụ thuộc của dự án Node sẵn có",
+     "lenh": "bun install",
+     "giai": "Đọc package.json, tạo file khoá `bun.lock`.",
+     "ketQua": "bun install v1.4.5 (a7733435)\n\n+ express@5.3.0\n\n65 packages installed [1.20s]"
+    },
+    {
+     "tieuDe": "Thêm thư viện dev",
+     "lenh": "bun add -d typescript",
+     "giai": "Lưu ý Bun dùng `-d` cho devDependencies."
+    },
+    {
+     "tieuDe": "Chạy test và đo độ phủ",
+     "lenh": "bun test --coverage",
+     "giai": "Tìm file `*.test.ts`, `*.spec.ts`… và in bảng độ phủ mã."
+    },
+    {
+     "tieuDe": "Chạy server và tự nạp lại",
+     "lenh": "bun --watch run src/server.ts",
+     "giai": "Cờ của Bun đặt ngay sau chữ `bun`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "bun: command not found",
+     "nguyenNhan": "Chưa cài, hoặc thư mục `~/.bun/bin` chưa có trong PATH.",
+     "sua": "Cài theo hướng dẫn ở bun.sh rồi mở terminal mới."
+    },
+    {
+     "loi": "`bun test` không chạy script test trong package.json",
+     "nguyenNhan": "`bun test` là bộ test tích hợp của Bun.",
+     "sua": "Muốn chạy script `test` (vd vitest) thì gõ `bun run test`."
+    },
+    {
+     "loi": "Thư viện chạy trên Node mà lỗi trên Bun",
+     "nguyenNhan": "Một số API Node hoặc addon C++ chưa tương thích hoàn toàn.",
+     "sua": "Thử lại bằng Node; báo lỗi cho Bun hoặc chọn thư viện khác."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`bunx <gói>` thay cho `npx <gói>`, thường nhanh hơn."
+   ],
+   "khacBiet": "Bun chạy trên Linux, macOS và Windows (bản Windows có sau, vài tính năng có thể khác). File khoá `bun.lock` khác `package-lock.json` — nhóm nên thống nhất một trình quản lý gói.",
+   "lienQuan": [
+    "node",
+    "deno",
+    "npm-install",
+    "tsx",
+    "pnpm"
+   ],
+   "muonLam": [
+    "chạy typescript bằng bun",
+    "cài thư viện nhanh hơn npm",
+    "chạy test bằng bun",
+    "thay node bằng bun"
+   ],
+   "tuKhoa": [
+    "bun",
+    "bunx",
+    "runtime",
+    "bun install",
+    "bun test"
+   ]
+  },
+  {
+   "slug": "deno",
+   "ten": "deno",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Runtime JS/TS an toàn mặc định: script không được đọc file, gọi mạng hay xem biến môi trường nếu bạn không cho phép.",
+   "moTa": "Deno chạy thẳng TypeScript và có sẵn bộ định dạng (`deno fmt`), lint (`deno lint`), test (`deno test`). Điểm khác lớn nhất là hệ thống quyền: mặc định script bị chặn truy cập file, mạng, biến môi trường; bạn mở từng quyền bằng cờ như `--allow-net`, `--allow-read`. Deno 2 đọc được package.json và dùng gói npm qua tiền tố `npm:`.",
+   "lienTuong": "Như khách vào toà nhà có bảo vệ: phải cấp thẻ cho tầng nào thì mới lên được tầng đó.",
+   "cuPhap": [
+    "deno run [quyền] <file.ts>",
+    "deno task <tên>",
+    "deno test",
+    "deno fmt",
+    "deno lint"
+   ],
+   "tuyChon": [
+    {
+     "co": "-N, --allow-net[=<host>]",
+     "giai": "Cho phép truy cập mạng, có thể giới hạn host: `--allow-net=api.example.com`."
+    },
+    {
+     "co": "-R, --allow-read[=<đường-dẫn>]",
+     "giai": "Cho phép đọc file (giới hạn được theo thư mục)."
+    },
+    {
+     "co": "-W, --allow-write[=<đường-dẫn>]",
+     "giai": "Cho phép ghi file."
+    },
+    {
+     "co": "-E, --allow-env[=<biến>]",
+     "giai": "Cho phép đọc biến môi trường."
+    },
+    {
+     "co": "-A, --allow-all",
+     "giai": "Mở mọi quyền — tiện nhưng mất lớp bảo vệ, chỉ dùng với mã bạn tin."
+    },
+    {
+     "co": "--watch",
+     "giai": "Tự chạy lại khi file đổi."
+    },
+    {
+     "co": "--env-file[=<file>]",
+     "giai": "Nạp biến môi trường từ file (mặc định `.env`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "deno --version",
+     "giai": "In phiên bản Deno, V8 và TypeScript đi kèm.",
+     "ketQua": "deno 2.9.8 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3"
+    },
+    {
+     "tieuDe": "Chạy script khi chưa cấp quyền mạng",
+     "lenh": "deno run --no-prompt fetch.ts",
+     "giai": "`--no-prompt` tắt câu hỏi xin quyền, thiếu quyền là báo lỗi ngay.",
+     "ketQua": "error: Uncaught (in promise) NotCapable: Requires net access to \"api.example.com:443\", run again with the --allow-net flag\nconst r = await fetch(\"https://api.example.com/\");\n                ^"
+    },
+    {
+     "tieuDe": "Chạy script chỉ được gọi một API",
+     "lenh": "deno run --allow-net=api.example.com fetch.ts",
+     "giai": "Script gọi host khác sẽ bị chặn."
+    },
+    {
+     "tieuDe": "Server phát triển có watch",
+     "lenh": "deno run --watch -N --env-file main.ts",
+     "giai": "Mở quyền mạng, đọc .env, tự chạy lại khi sửa."
+    },
+    {
+     "tieuDe": "Định dạng và lint mã",
+     "lenh": "deno fmt && deno lint",
+     "giai": "Công cụ có sẵn, không cần cài prettier/eslint."
+    },
+    {
+     "tieuDe": "Chạy test",
+     "lenh": "deno test -A",
+     "giai": "Tìm các file `*_test.ts`, `*.test.ts`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error: Uncaught (in promise) NotCapable: Requires net access to \"api.example.com:443\", run again with the --allow-net flag",
+     "nguyenNhan": "Script gọi mạng mà chưa được cấp quyền.",
+     "sua": "Thêm `--allow-net=api.example.com` (hạn chế đúng host cần)."
+    },
+    {
+     "loi": "Deno hỏi \"Allow?\" giữa chừng khi chạy",
+     "nguyenNhan": "Thiếu quyền và đang chạy trong terminal tương tác, Deno hỏi trực tiếp.",
+     "sua": "Trả lời y/n, hoặc khai báo đủ cờ quyền để chạy không hỏi trong script/CI."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ghi sẵn lệnh vào mục `tasks` của `deno.json` rồi chạy `deno task dev` để khỏi gõ lại một loạt cờ quyền."
+   ],
+   "khacBiet": "Deno chạy trên Linux, macOS, Windows như nhau. Khác Node/Bun: mặc định không có quyền gì; dùng gói npm qua `npm:` (vd `import express from \"npm:express\"`).",
+   "lienQuan": [
+    "node",
+    "bun",
+    "tsx",
+    "prettier",
+    "eslint"
+   ],
+   "muonLam": [
+    "chạy typescript an toàn",
+    "giới hạn quyền mạng của script",
+    "dùng deno thay node"
+   ],
+   "tuKhoa": [
+    "deno",
+    "permissions",
+    "allow-net",
+    "runtime",
+    "typescript"
+   ]
+  },
+  {
+   "slug": "eslint",
+   "ten": "eslint",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Soát lỗi và mùi mã JavaScript/TypeScript theo luật (biến thừa, so sánh lỏng, quên await…), sửa tự động được một phần.",
+   "moTa": "ESLint đọc mã và báo vi phạm theo bộ luật khai báo trong `eslint.config.js` (kiểu cấu hình \"flat config\" mặc định từ ESLint 9). Mỗi lỗi có vị trí dòng:cột, mức `error`/`warning` và tên luật. `--fix` tự sửa các lỗi sửa được an toàn (dấu chấm phẩy, `let` thành `const`…). Thường chạy trong script `lint` và trên CI.",
+   "lienTuong": "Như cô giáo chữa bài văn gạch đỏ từng câu sai ngữ pháp, chỗ nào sửa dễ thì cô sửa giúp luôn.",
+   "cuPhap": [
+    "eslint [tuỳ chọn] [file|thư-mục|glob ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--fix",
+     "giai": "Tự sửa những lỗi sửa được và ghi lại file."
+    },
+    {
+     "co": "--fix-dry-run",
+     "giai": "Tính các bản sửa nhưng không ghi file."
+    },
+    {
+     "co": "-c, --config <file>",
+     "giai": "Dùng file cấu hình khác thay cho eslint.config.* tự tìm."
+    },
+    {
+     "co": "--max-warnings <số>",
+     "giai": "Coi là thất bại nếu số cảnh báo vượt ngưỡng (vd `--max-warnings 0` trên CI)."
+    },
+    {
+     "co": "-f, --format <tên>",
+     "giai": "Đổi kiểu in kết quả (mặc định `stylish`; có `json`…)."
+    },
+    {
+     "co": "--cache",
+     "giai": "Chỉ soát file đã đổi kể từ lần trước — nhanh hơn nhiều với dự án lớn."
+    },
+    {
+     "co": "--quiet",
+     "giai": "Chỉ báo lỗi (error), ẩn cảnh báo."
+    },
+    {
+     "co": "--print-config <file>",
+     "giai": "In cấu hình cuối cùng áp cho một file — để gỡ rối luật."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo cấu hình ESLint cho dự án",
+     "lenh": "npm init @eslint/config@latest",
+     "giai": "Hỏi vài câu (JS hay TS, React hay không…) rồi tạo eslint.config.js và cài gói cần thiết."
+    },
+    {
+     "tieuDe": "Soát cả thư mục src",
+     "lenh": "npx eslint src",
+     "giai": "In từng lỗi kèm dòng:cột và tên luật.",
+     "ketQua": "/home/sv/app/src/app.js\n  1:5  warning  'a' is never reassigned. Use 'const' instead  prefer-const\n  2:7  error    'b' is assigned a value but never used        no-unused-vars\n\n✖ 2 problems (1 error, 1 warning)\n  0 errors and 1 warning potentially fixable with the `--fix` option."
+    },
+    {
+     "tieuDe": "Tự sửa những gì sửa được",
+     "lenh": "npx eslint src --fix",
+     "giai": "Lỗi còn lại phải sửa tay."
+    },
+    {
+     "tieuDe": "Chặt chẽ trên CI",
+     "lenh": "npx eslint . --max-warnings 0",
+     "giai": "Có dù chỉ một cảnh báo là thoát mã lỗi.",
+     "ketQua": "✖ 1 problem (0 errors, 1 warning)\n\nESLint found too many warnings (maximum: 0)."
+    },
+    {
+     "tieuDe": "Xem luật nào đang áp cho một file",
+     "lenh": "npx eslint --print-config src/app.ts",
+     "giai": "In JSON cấu hình thật."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ESLint couldn't find an eslint.config.* file.",
+     "nguyenNhan": "Dự án chưa có cấu hình flat config (hoặc chỉ có .eslintrc kiểu cũ).",
+     "sua": "Chạy `npm init @eslint/config@latest`, hoặc chuyển cấu hình cũ sang eslint.config.js."
+    },
+    {
+     "loi": "Parsing error: Unexpected token",
+     "nguyenNhan": "ESLint đang đọc file TypeScript/JSX bằng bộ phân tích JavaScript thường.",
+     "sua": "Cấu hình `typescript-eslint` (hoặc plugin React) cho các file đó."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Bật extension ESLint trong VS Code để thấy gạch đỏ ngay khi gõ, và đặt \"fix on save\".",
+    "Để Prettier lo định dạng, ESLint lo lỗi logic — tắt các luật định dạng của ESLint để hai công cụ không giành nhau."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH. Từ ESLint 9 file `.eslintrc.*` không còn là mặc định; cấu hình mới là `eslint.config.js` (mảng các object).",
+   "lienQuan": [
+    "prettier",
+    "tsc",
+    "npm-run",
+    "npx"
+   ],
+   "muonLam": [
+    "kiểm tra lỗi code javascript",
+    "tự sửa lỗi lint",
+    "cấu hình eslint cho dự án",
+    "chặn ci khi còn cảnh báo lint"
+   ],
+   "tuKhoa": [
+    "eslint",
+    "lint",
+    "flat config",
+    "eslint --fix",
+    "code quality"
+   ]
+  },
+  {
+   "slug": "prettier",
+   "ten": "prettier",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tự định dạng mã (JS, TS, CSS, JSON, Markdown, HTML…) theo một kiểu thống nhất — hết tranh cãi dấu nháy, thụt lề.",
+   "moTa": "Prettier đọc mã rồi in lại theo quy tắc của nó, chỉ có ít tuỳ chọn (độ rộng dòng, nháy đơn/kép, dấu chấm phẩy…). `--check` chỉ kiểm tra file nào chưa đúng định dạng (dùng trên CI), `--write` ghi đè file bằng bản đã định dạng. Cấu hình đặt ở `.prettierrc`, file bỏ qua ở `.prettierignore`.",
+   "lienTuong": "Như máy là quần áo: đưa vào nhăn nhúm kiểu gì, ra cũng phẳng phiu một kiểu.",
+   "cuPhap": [
+    "prettier [tuỳ chọn] [file|thư-mục|glob ...]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-w, --write",
+     "giai": "Ghi đè file bằng bản đã định dạng."
+    },
+    {
+     "co": "-c, --check",
+     "giai": "Kiểm tra, báo file chưa đúng định dạng, thoát mã 1 nếu có — không sửa gì."
+    },
+    {
+     "co": "-l, --list-different",
+     "giai": "Chỉ in tên các file khác với định dạng của Prettier."
+    },
+    {
+     "co": "--config <file>",
+     "giai": "Dùng file cấu hình chỉ định."
+    },
+    {
+     "co": "--ignore-path <file>",
+     "giai": "File chứa mẫu đường dẫn bỏ qua (mặc định `.gitignore` và `.prettierignore`)."
+    },
+    {
+     "co": "--cache",
+     "giai": "Chỉ xử lý file đã đổi."
+    },
+    {
+     "co": "--log-level <silent|error|warn|log|debug>",
+     "giai": "Mức chi tiết của thông báo."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra định dạng (CI)",
+     "lenh": "npx prettier --check .",
+     "giai": "Liệt kê file chưa đẹp và thoát mã 1.",
+     "ketQua": "Checking formatting...\n[warn] src/app.js\n[warn] Code style issues found in the above file. Run Prettier with --write to fix."
+    },
+    {
+     "tieuDe": "Định dạng cả dự án",
+     "lenh": "npx prettier --write .",
+     "giai": "In tên từng file và thời gian xử lý.",
+     "ketQua": "src/app.js 15ms"
+    },
+    {
+     "tieuDe": "Chỉ định dạng một loại file",
+     "lenh": "npx prettier --write \"src/**/*.{ts,tsx}\"",
+     "giai": "Đặt glob trong ngoặc kép để Prettier tự mở rộng, không để shell làm."
+    },
+    {
+     "tieuDe": "Xem file nào sẽ bị đổi",
+     "lenh": "npx prettier -l \"src/**/*.css\"",
+     "giai": "Chỉ in tên file, không sửa."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "[error] No files matching the pattern were found: \"src/**/*.vue\".",
+     "nguyenNhan": "Glob không khớp file nào (sai đường dẫn hoặc phần mở rộng).",
+     "sua": "Kiểm tra lại đường dẫn; đặt glob trong ngoặc kép."
+    },
+    {
+     "loi": "ESLint và Prettier sửa qua sửa lại cùng một dòng",
+     "nguyenNhan": "Luật định dạng của ESLint xung đột với Prettier.",
+     "sua": "Dùng `eslint-config-prettier` để tắt các luật định dạng trong ESLint."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`--write` ghi đè file ngay, không có bản sao lưu. Commit trước khi chạy trên cả dự án để còn xem `git diff` và quay lại nếu cần."
+    }
+   ],
+   "meo": [
+    "Dùng `lint-staged` + husky để chỉ định dạng các file sắp commit."
+   ],
+   "khacBiet": "Giống nhau trên mọi HĐH. Trên Windows nên đặt `\"endOfLine\": \"lf\"` (mặc định của Prettier) và `git config core.autocrlf false` để không bị đổi qua lại CRLF/LF.",
+   "lienQuan": [
+    "eslint",
+    "npx",
+    "npm-run",
+    "deno"
+   ],
+   "muonLam": [
+    "định dạng code tự động",
+    "kiểm tra format trên ci",
+    "format toàn bộ dự án"
+   ],
+   "tuKhoa": [
+    "prettier",
+    "format",
+    "formatter",
+    "code style",
+    "prettierrc"
+   ]
+  },
+  {
+   "slug": "ncu",
+   "ten": "npm-check-updates",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê và nâng phiên bản trong package.json lên bản mới nhất, kể cả bản major — lệnh tắt là `ncu`.",
+   "moTa": "`npm-check-updates` (lệnh `ncu`) đọc package.json và so với registry, chỉ ra gói nào có bản mới, phân nhóm Patch/Minor/Major. Khác `npm update`, nó dám nâng cả số chính khi bạn yêu cầu. Mặc định chỉ xem; thêm `-u` mới ghi vào package.json, rồi bạn phải tự chạy `npm install` để cài thật.",
+   "lienTuong": "Như danh sách \"ứng dụng có bản cập nhật\" trên điện thoại: xem trước từng món, tích chọn món nào thì mới cập nhật món đó.",
+   "cuPhap": [
+    "ncu [tuỳ chọn] [lọc...]",
+    "npx npm-check-updates [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-u, --upgrade",
+     "giai": "Ghi phiên bản mới vào package.json (chưa cài — nhớ chạy `npm install`)."
+    },
+    {
+     "co": "-i, --interactive",
+     "giai": "Hỏi từng gói, chọn bằng phím cách."
+    },
+    {
+     "co": "-t, --target <latest|minor|patch|…>",
+     "giai": "Giới hạn mức nâng, vd `--target minor` để không nhảy major."
+    },
+    {
+     "co": "-f, --filter <mẫu>",
+     "giai": "Chỉ xét gói khớp mẫu, vd `--filter \"/^@types\\//\"`."
+    },
+    {
+     "co": "-x, --reject <mẫu>",
+     "giai": "Loại trừ gói khớp mẫu."
+    },
+    {
+     "co": "-g, --global",
+     "giai": "Kiểm tra gói cài toàn máy."
+    },
+    {
+     "co": "-w, --workspaces",
+     "giai": "Chạy trên mọi gói con của monorepo."
+    },
+    {
+     "co": "-d, --doctor",
+     "giai": "Nâng từng gói một, chạy test sau mỗi lần để tìm gói làm hỏng dự án."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem gói nào có bản mới",
+     "lenh": "npx npm-check-updates",
+     "giai": "Chỉ xem, không sửa gì.",
+     "ketQua": "Major   Potentially breaking API changes\n express  ^4.18.2  →  ^5.3.0\n\nRun ncu -u to upgrade package.json"
+    },
+    {
+     "tieuDe": "Ghi bản mới vào package.json",
+     "lenh": "ncu -u",
+     "giai": "Chỉ sửa package.json; chạy `npm install` để cài thật.",
+     "ketQua": "Upgrading /home/sv/my-app/package.json\n\nMajor   Potentially breaking API changes\n express  ^4.18.2  →  ^5.3.0\n\nRun npm install to install new versions."
+    },
+    {
+     "tieuDe": "Chọn từng gói muốn nâng",
+     "lenh": "ncu -i",
+     "giai": "Bỏ chọn những gói major chưa muốn đụng."
+    },
+    {
+     "tieuDe": "Chỉ nâng bản minor/patch rồi cài",
+     "lenh": "ncu -u --target minor && npm install",
+     "giai": "An toàn hơn, tránh thay đổi phá vỡ của major."
+    },
+    {
+     "tieuDe": "Bỏ qua vài gói nhạy cảm",
+     "lenh": "ncu -u -x react,react-dom",
+     "giai": "Giữ nguyên phiên bản React."
+    },
+    {
+     "tieuDe": "Tìm gói làm hỏng test",
+     "lenh": "ncu --doctor -u",
+     "giai": "Nâng lần lượt từng gói, chạy `npm test` sau mỗi gói."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đã chạy `ncu -u` mà ứng dụng vẫn dùng bản cũ",
+     "nguyenNhan": "`-u` chỉ sửa package.json, chưa cài.",
+     "sua": "Chạy `npm install` sau đó."
+    },
+    {
+     "loi": "Nâng xong build hỏng hàng loạt",
+     "nguyenNhan": "Nâng cùng lúc nhiều bản major có thay đổi phá vỡ.",
+     "sua": "Hoàn tác bằng git, nâng major từng gói một và đọc hướng dẫn nâng cấp của gói đó."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`ncu -u` ghi đè phiên bản trong package.json, kể cả nhảy major có thay đổi phá vỡ. Commit trước, ưu tiên `-i` hoặc `--target minor`, và chạy test sau khi cài."
+    }
+   ],
+   "khacBiet": "Chạy giống nhau trên mọi HĐH. `npm outdated` chỉ xem; `npm update` không vượt major; `ncu -u` sửa thẳng package.json kể cả major. pnpm có sẵn `pnpm update --latest`.",
+   "lienQuan": [
+    "npm-outdated",
+    "npm-update",
+    "npm-install",
+    "npx"
+   ],
+   "muonLam": [
+    "nâng tất cả thư viện lên bản mới nhất",
+    "cập nhật package.json lên major",
+    "chọn gói để nâng cấp"
+   ],
+   "tuKhoa": [
+    "npm-check-updates",
+    "ncu",
+    "upgrade",
+    "major",
+    "outdated"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3775 @@
+{
+ "nhom": "mang",
+ "lenh": [
+  {
+   "slug": "curl",
+   "ten": "curl",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Gửi yêu cầu HTTP(S) từ terminal: gọi API, tải file, xem header — con dao đa năng của dân backend.",
+   "moTa": "curl gửi một yêu cầu tới URL rồi in phần thân (body) phản hồi ra màn hình. Bạn chọn được phương thức (GET, POST, PUT…), thêm header, gửi JSON, đi theo chuyển hướng và lưu kết quả ra file. Vì có sẵn trên hầu hết máy Linux, macOS và cả Windows 10/11, curl là cách nhanh nhất để thử một API trước khi viết code.",
+   "lienTuong": "Như gọi điện thẳng cho tổng đài của một cửa hàng: hỏi một câu, nghe trả lời, không cần mở cửa hàng ra (trình duyệt).",
+   "cuPhap": [
+    "curl [tuỳ chọn] <URL>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-I, --head",
+     "giai": "Chỉ gửi yêu cầu HEAD và in header phản hồi (mã trạng thái, Content-Type, cache…), không tải phần thân."
+    },
+    {
+     "co": "-L, --location",
+     "giai": "Tự đi theo chuyển hướng 301/302 tới địa chỉ mới. Không có cờ này curl chỉ in phản hồi chuyển hướng."
+    },
+    {
+     "co": "-o, --output <file>",
+     "giai": "Ghi phần thân ra file thay vì in ra màn hình. `-O` (hoa) lấy luôn tên file trong URL."
+    },
+    {
+     "co": "-s, --silent",
+     "giai": "Tắt thanh tiến trình và thông báo lỗi. Hay ghép `-sS` để vẫn thấy lỗi khi có."
+    },
+    {
+     "co": "-f, --fail",
+     "giai": "Gặp mã HTTP ≥ 400 thì không in trang lỗi mà thoát với mã 22 — dùng trong script để biết yêu cầu hỏng."
+    },
+    {
+     "co": "-X, --request <PHƯƠNG THỨC>",
+     "giai": "Chọn phương thức HTTP: POST, PUT, PATCH, DELETE… (mặc định GET; có `-d` thì tự thành POST)."
+    },
+    {
+     "co": "-H, --header <\"Tên: giá trị\">",
+     "giai": "Thêm header, vd `-H \"Authorization: Bearer $TOKEN\"`. Lặp lại được nhiều lần."
+    },
+    {
+     "co": "-d, --data <dữ liệu>",
+     "giai": "Gửi dữ liệu trong thân yêu cầu (mặc định kiểu form). Gửi JSON thì kèm `-H \"Content-Type: application/json\"` hoặc dùng `--json`."
+    },
+    {
+     "co": "--json <dữ liệu>",
+     "giai": "(curl 7.82 trở lên) Gửi JSON: tự đặt Content-Type và Accept là application/json, phương thức thành POST."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In chi tiết: phân giải DNS, bắt tay TLS, header gửi đi (dòng `>`) và header nhận về (dòng `<`). Dùng khi gỡ lỗi."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem header của một trang",
+     "lenh": "curl -I https://example.com",
+     "giai": "Biết nhanh trang có sống không (200), chạy HTTP/2 hay không, có cache ở CDN không.",
+     "ketQua": "HTTP/2 200 \ndate: Sun, 29 Nov 2026 19:21:57 GMT\ncontent-type: text/html; charset=utf-8\nserver: cloudflare\nallow: GET, HEAD\naccept-ranges: bytes\ncf-cache-status: HIT"
+    },
+    {
+     "tieuDe": "Tải file về, giữ tên gốc, đi theo chuyển hướng",
+     "lenh": "curl -LO https://example.com/files/report.pdf",
+     "giai": "`-L` đi theo chuyển hướng, `-O` lưu thành `report.pdf` ở thư mục hiện tại."
+    },
+    {
+     "tieuDe": "Gọi API kèm token",
+     "lenh": "curl -s -H \"Authorization: Bearer $TOKEN\" https://api.example.com/me",
+     "giai": "Token đặt trong biến môi trường `TOKEN` thay vì gõ thẳng, để không lưu vào lịch sử shell."
+    },
+    {
+     "tieuDe": "Gửi JSON bằng POST",
+     "lenh": "curl -X POST https://api.example.com/users -H \"Content-Type: application/json\" -d '{\"name\":\"An\",\"age\":20}'",
+     "giai": "Dấu nháy đơn bọc JSON để shell không đụng tới dấu nháy kép bên trong. Ngắn hơn: `curl --json '{\"name\":\"An\"}' https://api.example.com/users`."
+    },
+    {
+     "tieuDe": "Kiểm tra sức khoẻ dịch vụ trong script",
+     "lenh": "curl -fsS http://localhost:3000/health || echo \"API dang loi\"",
+     "giai": "`-f` biến mã HTTP 4xx/5xx thành lỗi, `-sS` im lặng nhưng vẫn in lỗi. Lệnh sau `||` chỉ chạy khi curl thất bại.",
+     "ketQua": "curl: (7) Failed to connect to localhost port 3000 after 0 ms: Couldn't connect to server\nAPI dang loi"
+    },
+    {
+     "tieuDe": "Chỉ lấy mã trạng thái HTTP",
+     "lenh": "curl -s -o /dev/null -w \"%{http_code}\\n\" https://example.com",
+     "giai": "`-o /dev/null` bỏ phần thân, `-w` in biến `http_code`. Xem thêm mục `curl -w` để đo thời gian.",
+     "ketQua": "200"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "curl: (6) Could not resolve host: api.example.com",
+     "nguyenNhan": "Gõ sai tên miền, máy mất mạng hoặc DNS không phân giải được.",
+     "sua": "Kiểm tra chính tả, thử `dig api.example.com` hoặc `ping 1.1.1.1` để tách lỗi DNS khỏi lỗi mạng."
+    },
+    {
+     "loi": "curl: (7) Failed to connect to localhost port 3000 after 0 ms: Couldn't connect to server",
+     "nguyenNhan": "Không có chương trình nào nghe ở cổng đó (server chưa chạy, chạy cổng khác, hoặc chỉ nghe trong container).",
+     "sua": "Xem cổng đang mở bằng `ss -tlnp` (Linux) hoặc `lsof -iTCP -sTCP:LISTEN` (macOS), rồi khởi động lại server."
+    },
+    {
+     "loi": "curl: (60) SSL certificate problem: self-signed certificate",
+     "nguyenNhan": "Máy chủ dùng chứng chỉ tự ký hoặc thiếu chứng chỉ trung gian nên curl không xác minh được.",
+     "sua": "Với máy dev của mình: chỉ định CA bằng `--cacert ca.crt`. Chỉ dùng `-k` để thử tạm, không bao giờ đưa `-k` vào code chạy thật."
+    },
+    {
+     "loi": "Gọi API trả 404/500 nhưng script vẫn coi là thành công",
+     "nguyenNhan": "Mặc định curl thoát mã 0 với mọi phản hồi HTTP, kể cả lỗi.",
+     "sua": "Thêm `-f` (hoặc `--fail-with-body` từ curl 7.76 để vẫn thấy thân lỗi)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mẫu `curl https://... | sh` chạy ngay mã tải từ mạng với quyền của bạn. Chỉ làm với nguồn chính thức, tốt nhất tải về đọc trước rồi mới chạy."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "`-k`/`--insecure` tắt kiểm tra chứng chỉ, kẻ đứng giữa có thể đọc và sửa dữ liệu. Không dùng khi gửi mật khẩu, token."
+    }
+   ],
+   "meo": [
+    "Thêm `| jq .` sau curl để in JSON đẹp và dễ đọc.",
+    "Trong cmd/PowerShell của Windows gọi đúng `curl.exe`; trên PowerShell 5.1, `curl` là bí danh của `Invoke-WebRequest`."
+   ],
+   "khacBiet": "Linux và macOS đều có curl sẵn, cờ giống nhau (khác nhau chủ yếu ở phiên bản). Windows 10/11 có `curl.exe` nhưng cách đặt dấu nháy trong cmd khác shell Unix. Lệnh tương đương: `wget` (thiên về tải file), `http` (HTTPie), PowerShell `Invoke-RestMethod`.",
+   "lienQuan": [
+    "wget",
+    "httpie",
+    "curl-timing",
+    "jq",
+    "openssl-s-client",
+    "invoke-restmethod"
+   ],
+   "muonLam": [
+    "gọi api từ terminal",
+    "gửi request post json",
+    "tải file từ url",
+    "xem header http của trang web",
+    "kiểm tra web có sống không"
+   ],
+   "tuKhoa": [
+    "curl",
+    "http",
+    "api",
+    "rest",
+    "download",
+    "request"
+   ]
+  },
+  {
+   "slug": "wget",
+   "ten": "wget",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tải file từ web về máy, tự tải tiếp khi rớt mạng, tải nhiều file hoặc cả một nhánh trang.",
+   "moTa": "wget chuyên một việc: tải về. Mặc định nó lưu file theo tên trong URL, hiện tiến độ, và có thể tải tiếp phần còn dở với `-c`. wget cũng tải đệ quy theo liên kết để sao một nhánh tài liệu về đọc offline, điều curl không làm.",
+   "lienTuong": "Như nhờ shipper đi lấy hàng: đưa địa chỉ là họ mang về tận nơi, đứt giữa đường thì đi tiếp đoạn còn lại chứ không lấy lại từ đầu.",
+   "cuPhap": [
+    "wget [tuỳ chọn] <URL>..."
+   ],
+   "tuyChon": [
+    {
+     "co": "-O <file>",
+     "giai": "Lưu với tên tuỳ chọn. `-O -` in ra màn hình (stdout). Chú ý: file trùng tên sẽ bị ghi đè."
+    },
+    {
+     "co": "-c, --continue",
+     "giai": "Tải tiếp file đang dở thay vì tải lại từ đầu (máy chủ phải hỗ trợ tải theo đoạn)."
+    },
+    {
+     "co": "-q, --quiet",
+     "giai": "Không in gì cả, hợp cho script."
+    },
+    {
+     "co": "-i, --input-file=<file>",
+     "giai": "Đọc danh sách URL (mỗi dòng một URL) từ file rồi tải lần lượt."
+    },
+    {
+     "co": "--limit-rate=<tốc độ>",
+     "giai": "Giới hạn tốc độ tải, vd `--limit-rate=2m` (2 MB/s), để không chiếm hết đường mạng."
+    },
+    {
+     "co": "--spider",
+     "giai": "Chỉ kiểm tra URL có tồn tại không, không tải về."
+    },
+    {
+     "co": "-S, --server-response",
+     "giai": "In header phản hồi của máy chủ."
+    },
+    {
+     "co": "-r, --recursive",
+     "giai": "Tải đệ quy theo liên kết trong trang. Thường ghép `-np` (không đi lên thư mục cha) và `-l` (độ sâu)."
+    },
+    {
+     "co": "-np, --no-parent",
+     "giai": "Khi tải đệ quy, không đi ngược lên thư mục cha của URL ban đầu."
+    },
+    {
+     "co": "-b, --background",
+     "giai": "Chạy nền; tiến độ ghi vào file `wget-log`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tải một file",
+     "lenh": "wget https://example.com/",
+     "giai": "Không có tên file trong URL nên wget lưu thành `index.html`.",
+     "ketQua": "--2026-11-29 19:28:27--  https://example.com/\nResolving example.com (example.com)... 172.66.147.243, 104.20.23.154\nConnecting to example.com (example.com)|172.66.147.243|:443... connected.\nHTTP request sent, awaiting response... 200 OK\nLength: unspecified [text/html]\nSaving to: 'index.html'\n\n2026-11-29 19:28:27 (339 MB/s) - 'index.html' saved [577]"
+    },
+    {
+     "tieuDe": "Tải tiếp file lớn bị đứt",
+     "lenh": "wget -c https://example.com/iso/ubuntu.iso",
+     "giai": "Chạy lại đúng lệnh có `-c` sau khi rớt mạng: wget tải tiếp từ byte cuối đã có."
+    },
+    {
+     "tieuDe": "Lưu với tên khác vào thư mục tạm",
+     "lenh": "wget -O /tmp/trang-chu.html https://example.com/",
+     "giai": "`-O` đặt đường dẫn đích; file cũ cùng tên bị ghi đè không hỏi."
+    },
+    {
+     "tieuDe": "Kiểm tra link còn sống trong script",
+     "lenh": "wget -q --spider https://example.com/ && echo \"trang song\"",
+     "giai": "`--spider` không tải, `-q` im lặng; mã thoát 0 nghĩa là URL trả 2xx.",
+     "ketQua": "trang song"
+    },
+    {
+     "tieuDe": "Tải hàng loạt theo danh sách, giới hạn tốc độ",
+     "lenh": "wget -c -i urls.txt --limit-rate=2m",
+     "giai": "Mỗi dòng của `urls.txt` là một URL; giới hạn 2 MB/s để người khác trong nhà vẫn lướt web được."
+    },
+    {
+     "tieuDe": "Sao một nhánh tài liệu về đọc offline",
+     "lenh": "wget -r -np -l 2 -k https://example.com/docs/",
+     "giai": "`-r` đệ quy, `-np` không leo lên thư mục cha, `-l 2` sâu 2 tầng, `-k` sửa liên kết để mở được trên máy."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR 404: File not found.",
+     "nguyenNhan": "URL sai hoặc file đã bị gỡ khỏi máy chủ.",
+     "sua": "Mở URL bằng trình duyệt hoặc `curl -I <URL>` để kiểm tra lại đường dẫn."
+    },
+    {
+     "loi": "wget: command not found",
+     "nguyenNhan": "macOS không cài sẵn wget; một số bản Linux tối giản (image Docker) cũng không có.",
+     "sua": "macOS: `brew install wget`; Ubuntu/Debian: `sudo apt install wget`; hoặc dùng `curl -LO <URL>`."
+    },
+    {
+     "loi": "Tải xong được file tên index.html.1, index.html.2…",
+     "nguyenNhan": "File cùng tên đã có; wget không ghi đè mà thêm hậu tố số.",
+     "sua": "Dùng `-O ten-file` để chọn tên, `-nc` để bỏ qua file đã có, hoặc xoá bản cũ trước."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`-O` ghi đè file đích mà không hỏi. Tải đệ quy (`-r`) trang của người khác có thể tạo rất nhiều yêu cầu — đặt `-l`, `--wait` và tôn trọng điều khoản của trang."
+    }
+   ],
+   "meo": [
+    "`wget -qO- <URL>` in nội dung ra màn hình giống `curl -s <URL>`."
+   ],
+   "khacBiet": "Có sẵn trên Ubuntu/Debian; macOS phải `brew install wget`. curl gọi API linh hoạt hơn, wget mạnh ở tải tiếp và tải đệ quy. PowerShell tương đương: `Invoke-WebRequest -Uri <URL> -OutFile <file>`.",
+   "lienQuan": [
+    "curl",
+    "httpie",
+    "tar",
+    "sha256sum",
+    "invoke-webrequest"
+   ],
+   "muonLam": [
+    "tải file từ link",
+    "tải tiếp file bị đứt",
+    "tải nhiều file từ danh sách",
+    "kiểm tra link còn sống",
+    "tải trang web về đọc offline"
+   ],
+   "tuKhoa": [
+    "wget",
+    "download",
+    "resume",
+    "mirror",
+    "recursive"
+   ]
+  },
+  {
+   "slug": "ping",
+   "ten": "ping",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Gửi gói ICMP tới một máy để xem nó có trả lời không và mất bao nhiêu mili-giây.",
+   "moTa": "ping gửi gói \"echo request\" và chờ \"echo reply\". Nó cho biết máy đích có liên lạc được không, độ trễ khứ hồi (time=… ms) và tỉ lệ mất gói. Trên Linux và macOS ping chạy mãi tới khi bấm Ctrl+C, trừ khi bạn đặt số lần bằng `-c`.",
+   "lienTuong": "Như gọi \"Ê, có nhà không?\" qua hàng rào rồi đếm mấy giây hàng xóm mới \"Có!\" vọng lại.",
+   "cuPhap": [
+    "ping [tuỳ chọn] <máy đích>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-c <số>",
+     "giai": "Gửi đúng số gói rồi dừng và in thống kê. Linux và macOS giống nhau."
+    },
+    {
+     "co": "-i <giây>",
+     "giai": "Khoảng cách giữa hai gói (mặc định 1 giây)."
+    },
+    {
+     "co": "-s <byte>",
+     "giai": "Kích thước phần dữ liệu mỗi gói (mặc định 56 byte, cộng header thành 84 byte IPv4)."
+    },
+    {
+     "co": "-q",
+     "giai": "Chỉ in dòng tóm tắt cuối, không in từng gói."
+    },
+    {
+     "co": "-W <thời gian>",
+     "giai": "Thời gian chờ mỗi phản hồi. Linux: tính bằng GIÂY; macOS: tính bằng MILI-GIÂY."
+    },
+    {
+     "co": "-w <giây>",
+     "giai": "(Linux) Thời hạn tổng: sau số giây này ping dừng hẳn. macOS dùng `-t <giây>` cho việc này."
+    },
+    {
+     "co": "-n",
+     "giai": "Chỉ in địa chỉ số, không tra tên ngược (nhanh hơn khi DNS chậm)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ping 3 lần rồi dừng",
+     "lenh": "ping -c 3 example.com",
+     "giai": "Dòng cuối cho min/avg/max: avg ~25 ms là đường truyền tốt; mất gói > 0% là có vấn đề.",
+     "ketQua": "PING example.com (172.66.147.243) 56(84) bytes of data.\n64 bytes from 172.66.147.243: icmp_seq=1 ttl=63 time=26.3 ms\n64 bytes from 172.66.147.243: icmp_seq=2 ttl=63 time=24.6 ms\n64 bytes from 172.66.147.243: icmp_seq=3 ttl=63 time=23.2 ms\n\n--- example.com ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2001ms\nrtt min/avg/max/mdev = 23.246/24.709/26.326/1.262 ms"
+    },
+    {
+     "tieuDe": "Kiểm tra router nhà",
+     "lenh": "ping -c 4 192.168.1.1",
+     "giai": "Ping được router mà không ping được internet ⇒ lỗi nằm ở phía nhà mạng chứ không phải Wi-Fi của bạn."
+    },
+    {
+     "tieuDe": "Tách lỗi DNS khỏi lỗi mạng",
+     "lenh": "ping -c 2 1.1.1.1",
+     "giai": "Ping IP được mà ping tên miền báo không phân giải được ⇒ mạng vẫn thông, DNS hỏng."
+    },
+    {
+     "tieuDe": "Chỉ xem tóm tắt",
+     "lenh": "ping -q -c 20 example.com",
+     "giai": "Gửi 20 gói, chỉ in thống kê cuối để so sánh nhanh chất lượng đường truyền.",
+     "ketQua": "PING example.com (172.66.147.243) 56(84) bytes of data.\n\n--- example.com ping statistics ---\n20 packets transmitted, 20 received, 0% packet loss, time 19030ms\nrtt min/avg/max/mdev = 22.871/24.402/27.115/1.093 ms"
+    },
+    {
+     "tieuDe": "Dùng trong script chờ máy chủ lên",
+     "lenh": "until ping -c 1 -W 1 192.168.1.50 >/dev/null; do sleep 2; done; echo \"may da len\"",
+     "giai": "Lặp tới khi máy 192.168.1.50 trả lời (ví dụ chờ máy khởi động lại xong). Trên macOS `-W` tính bằng mili-giây, nên đổi thành `-W 1000`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ping: khongtontai.example.invalid: Name or service not known",
+     "nguyenNhan": "(Linux) Không phân giải được tên miền. macOS báo `ping: cannot resolve ...: Unknown host`.",
+     "sua": "Kiểm tra chính tả, thử ping một IP như `1.1.1.1`; nếu IP ping được thì xem lại DNS (`resolvectl status`, `dig`)."
+    },
+    {
+     "loi": "Request timeout for icmp_seq 0",
+     "nguyenNhan": "(macOS) Không nhận được phản hồi; trên Linux thì không in gì, cuối cùng báo 100% packet loss. Có thể máy tắt, sai IP, hoặc tường lửa chặn ICMP.",
+     "sua": "Nhiều máy chủ/cloud chặn ping nhưng web vẫn chạy — thử thêm `curl -I` hoặc `nc -zv <máy> 443` trước khi kết luận máy chết."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ping không được KHÔNG có nghĩa là máy chết: Windows Firewall và nhiều security group trên cloud chặn ICMP mặc định."
+   ],
+   "khacBiet": "Windows `ping` chỉ gửi 4 gói rồi dừng, đếm bằng `-n` (không phải `-c`), chạy mãi bằng `-t`. macOS: `-t` là thời hạn tổng, `-m` đặt TTL, `-W` tính mili-giây; Linux: `-t` đặt TTL, `-w` là thời hạn tổng. PowerShell: `Test-Connection`.",
+   "lienQuan": [
+    "traceroute",
+    "mtr",
+    "dig",
+    "nc",
+    "test-netconnection"
+   ],
+   "muonLam": [
+    "kiểm tra mạng có thông không",
+    "xem máy chủ có sống không",
+    "đo độ trễ mạng",
+    "kiểm tra mất gói"
+   ],
+   "tuKhoa": [
+    "ping",
+    "icmp",
+    "latency",
+    "packet loss",
+    "rtt"
+   ]
+  },
+  {
+   "slug": "traceroute",
+   "ten": "traceroute",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê từng router (chặng) mà gói tin đi qua trên đường tới đích, kèm thời gian mỗi chặng.",
+   "moTa": "traceroute gửi gói với TTL tăng dần 1, 2, 3…; mỗi router làm TTL về 0 sẽ báo lại, nhờ vậy lộ ra từng chặng trên đường đi. Bạn thấy được mạng chậm hoặc đứt ở đoạn nào: trong nhà, ở nhà mạng hay ở nước ngoài. Dấu `*` nghĩa là chặng đó không trả lời trong thời gian chờ — thường do router chặn chứ chưa chắc là lỗi.",
+   "lienTuong": "Như gửi bưu phẩm có yêu cầu mỗi bưu cục trung chuyển đóng dấu báo về, để biết hàng kẹt ở bưu cục nào.",
+   "cuPhap": [
+    "traceroute [tuỳ chọn] <máy đích>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n",
+     "giai": "Không tra tên ngược của từng router, chỉ in IP — nhanh hơn nhiều."
+    },
+    {
+     "co": "-I",
+     "giai": "Dùng gói ICMP ECHO (như ping) thay cho UDP; hữu ích khi UDP bị chặn. Linux thường cần sudo."
+    },
+    {
+     "co": "-T",
+     "giai": "(Linux) Dùng gói TCP SYN, mặc định cổng 80; đi lọt tường lửa chỉ mở web. Cần sudo. macOS không có `-T`."
+    },
+    {
+     "co": "-p <cổng>",
+     "giai": "Chọn cổng đích (với `-T` là cổng TCP, vd 443)."
+    },
+    {
+     "co": "-m <số>",
+     "giai": "Số chặng tối đa (mặc định 30 trên Linux, 64 trên macOS)."
+    },
+    {
+     "co": "-q <số>",
+     "giai": "Số lần thử mỗi chặng (mặc định 3)."
+    },
+    {
+     "co": "-w <giây>",
+     "giai": "Thời gian chờ mỗi lần thử."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dò đường tới một trang",
+     "lenh": "traceroute -n example.com",
+     "giai": "Mỗi dòng là một chặng; ba con số là thời gian của ba lần thử."
+    },
+    {
+     "tieuDe": "Dò đường trong mạng nội bộ",
+     "lenh": "traceroute -n 172.17.0.1",
+     "giai": "Đích ở ngay cạnh nên chỉ có một chặng.",
+     "ketQua": "traceroute to 172.17.0.1 (172.17.0.1), 30 hops max, 60 byte packets\n 1  172.17.0.1  0.478 ms  0.388 ms  0.366 ms"
+    },
+    {
+     "tieuDe": "Dò bằng TCP cổng 443 khi UDP/ICMP bị chặn",
+     "lenh": "sudo traceroute -T -p 443 -n example.com",
+     "giai": "(Linux) Gói giống kết nối HTTPS thật nên ít bị tường lửa chặn hơn."
+    },
+    {
+     "tieuDe": "Dò bằng ICMP, ít chặng, mỗi chặng 1 lần",
+     "lenh": "sudo traceroute -I -n -q 1 -m 15 example.com",
+     "giai": "Nhanh gọn khi chỉ cần biết đường đi đại khái."
+    },
+    {
+     "tieuDe": "Đọc kết quả có dấu sao",
+     "lenh": "traceroute -n 203.0.113.10",
+     "giai": "Chặng giữa hiện `* * *` nhưng các chặng sau vẫn có số ⇒ router đó chỉ không trả lời, đường vẫn thông.",
+     "ketQua": "traceroute to 203.0.113.10 (203.0.113.10), 30 hops max, 60 byte packets\n 1  192.168.1.1  1.204 ms  1.118 ms  1.090 ms\n 2  * * *\n 3  203.0.113.1  9.871 ms  9.702 ms  9.655 ms\n 4  203.0.113.10  10.412 ms  10.388 ms  10.301 ms"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Command 'traceroute' not found",
+     "nguyenNhan": "Ubuntu bản tối giản không cài sẵn traceroute.",
+     "sua": "`sudo apt install traceroute` (hoặc dùng `tracepath` có sẵn, hay `mtr`)."
+    },
+    {
+     "loi": "Toàn bộ các dòng sau một chặng đều là * * *",
+     "nguyenNhan": "Tường lửa ở chặng đó trở đi chặn gói UDP/ICMP của traceroute, hoặc đích không trả lời.",
+     "sua": "Thử `sudo traceroute -T -p 443 <đích>` (Linux) hoặc `mtr`; kiểm tra dịch vụ trực tiếp bằng `curl`/`nc -zv`."
+    },
+    {
+     "loi": "You do not have enough privileges to use this traceroute method.",
+     "nguyenNhan": "(Linux) Kiểu `-T` (và `-I` trên một số máy) cần quyền root để mở raw socket.",
+     "sua": "Chạy lại với `sudo`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Chặng 1 chậm (vài chục ms trở lên) thường là do Wi-Fi trong nhà; chặng xa chậm là chuyện của nhà mạng hoặc đường quốc tế."
+   ],
+   "khacBiet": "Windows dùng `tracert` (mặc định ICMP). macOS có traceroute bản BSD: có `-I`, `-P <proto>`, KHÔNG có `-T`. `mtr` gộp traceroute + ping và chạy liên tục.",
+   "lienQuan": [
+    "mtr",
+    "ping",
+    "tracert",
+    "ip-route",
+    "tcpdump"
+   ],
+   "muonLam": [
+    "xem gói tin đi qua những đâu",
+    "tìm chỗ mạng bị chậm",
+    "kiểm tra đường đi tới máy chủ",
+    "dò route tới website"
+   ],
+   "tuKhoa": [
+    "traceroute",
+    "hop",
+    "ttl",
+    "route",
+    "path"
+   ]
+  },
+  {
+   "slug": "mtr",
+   "ten": "mtr",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Gộp traceroute và ping: đo liên tục từng chặng, hiện % mất gói và độ trễ để bắt lỗi chập chờn.",
+   "moTa": "mtr dò đường như traceroute rồi ping lặp lại từng chặng, cập nhật bảng thống kê theo thời gian thực. Nhờ đo nhiều lần, nó bắt được lỗi chập chờn mà một lần traceroute dễ bỏ sót. Chế độ báo cáo `-r` chạy một số vòng rồi in bảng — rất tiện để gửi cho nhà mạng hay đội hỗ trợ.",
+   "lienTuong": "Như đặt camera ở mọi trạm thu phí trên tuyến đường, quan sát cả buổi xem trạm nào hay kẹt xe chứ không chỉ chụp một tấm.",
+   "cuPhap": [
+    "mtr [tuỳ chọn] <máy đích>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r, --report",
+     "giai": "Chế độ báo cáo: chạy số vòng định trước rồi in bảng, không mở giao diện tương tác."
+    },
+    {
+     "co": "-c, --report-cycles <số>",
+     "giai": "Số vòng đo (mặc định 10)."
+    },
+    {
+     "co": "-w, --report-wide",
+     "giai": "Báo cáo dạng rộng, không cắt ngắn tên máy."
+    },
+    {
+     "co": "-n, --no-dns",
+     "giai": "Không tra tên ngược, chỉ hiện IP."
+    },
+    {
+     "co": "-b, --show-ips",
+     "giai": "Hiện cả tên lẫn IP của từng chặng."
+    },
+    {
+     "co": "-T, --tcp",
+     "giai": "Dùng gói TCP SYN thay cho ICMP; kèm `-P` để chọn cổng."
+    },
+    {
+     "co": "-P, --port <cổng>",
+     "giai": "Cổng đích cho chế độ TCP/UDP."
+    },
+    {
+     "co": "-z, --aslookup",
+     "giai": "Hiện số AS (mạng của nhà cung cấp nào) cho mỗi chặng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Theo dõi tương tác",
+     "lenh": "mtr example.com",
+     "giai": "Bảng tự cập nhật mỗi giây; bấm `q` để thoát. Trên macOS cài bằng Homebrew và thường phải chạy với `sudo`."
+    },
+    {
+     "tieuDe": "Báo cáo 2 vòng, không tra tên",
+     "lenh": "mtr -r -c 2 -n 127.0.0.1",
+     "giai": "Cột Loss% là tỉ lệ mất gói, Avg là độ trễ trung bình, StDev cao ⇒ trễ dao động.",
+     "ketQua": "Start: 2026-11-29T19:26:25+0000\nHOST: 7c7ef2ba6dee                Loss%   Snt   Last   Avg  Best  Wrst StDev\n  1.|-- 127.0.0.1                  0.0%     2    0.1   0.3   0.1   0.6   0.3"
+    },
+    {
+     "tieuDe": "Báo cáo 100 vòng để gửi nhà mạng",
+     "lenh": "mtr -rw -c 100 example.com > mtr-example.txt",
+     "giai": "Chạy khoảng 100 giây; file kết quả đính kèm khi báo lỗi mạng chập chờn."
+    },
+    {
+     "tieuDe": "Đo bằng TCP cổng 443",
+     "lenh": "sudo mtr -T -P 443 -r -c 20 example.com",
+     "giai": "Dùng khi đường đi chặn ICMP nhưng mở HTTPS."
+    },
+    {
+     "tieuDe": "Đọc bảng có mất gói giả",
+     "lenh": "mtr -r -c 50 -n 203.0.113.10",
+     "giai": "Chặng 2 mất 60% nhưng chặng cuối 0% ⇒ router đó chỉ giới hạn trả lời ICMP, không phải lỗi thật. Chỉ lo khi mất gói kéo dài tới tận chặng cuối.",
+     "ketQua": "Start: 2026-11-30T09:00:00+0700\nHOST: may-cua-toi                 Loss%   Snt   Last   Avg  Best  Wrst StDev\n  1.|-- 192.168.1.1                0.0%    50    1.1   1.3   0.9   3.2   0.4\n  2.|-- 203.0.113.1               60.0%    50    8.9   9.4   8.1  15.2   1.6\n  3.|-- 203.0.113.10               0.0%    50   10.2  10.6   9.8  14.1   0.7"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "mtr-packet: Failure to open IPv4 sockets: Permission denied",
+     "nguyenNhan": "mtr cần quyền mở raw socket (hay gặp trên macOS khi cài bằng Homebrew).",
+     "sua": "Chạy với `sudo mtr ...`."
+    },
+    {
+     "loi": "Một chặng giữa báo mất gói cao nhưng web vẫn chạy bình thường",
+     "nguyenNhan": "Router ưu tiên chuyển tiếp gói hơn trả lời ICMP gửi tới chính nó.",
+     "sua": "Chỉ coi là lỗi khi mất gói lan xuống tất cả các chặng sau, nhất là chặng cuối."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Báo lỗi mạng cho nhà mạng: gửi kèm `mtr -rw -c 100` chạy lúc đang bị chậm, họ xử lý nhanh hơn nhiều so với câu \"mạng lag\"."
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install mtr-tiny` (bản không giao diện đồ hoạ) hoặc `mtr`; macOS: `brew install mtr`. Windows có `pathping` (cùng ý tưởng) hoặc WinMTR.",
+   "lienQuan": [
+    "traceroute",
+    "ping",
+    "tracert",
+    "iperf3",
+    "dig"
+   ],
+   "muonLam": [
+    "tìm chỗ mạng chập chờn",
+    "đo mất gói từng chặng",
+    "gửi báo cáo lỗi mạng cho nhà mạng",
+    "theo dõi đường truyền liên tục"
+   ],
+   "tuKhoa": [
+    "mtr",
+    "traceroute",
+    "packet loss",
+    "latency",
+    "hop"
+   ]
+  },
+  {
+   "slug": "dig",
+   "ten": "dig",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Tra bản ghi DNS (A, MX, TXT, NS, CNAME…) chi tiết — công cụ chuẩn khi trỏ tên miền.",
+   "moTa": "dig hỏi máy chủ DNS và in nguyên câu trả lời: bản ghi, TTL còn lại, máy chủ đã trả lời và thời gian truy vấn. Bạn hỏi được đúng loại bản ghi, hỏi thẳng một máy chủ DNS cụ thể bằng `@`, hoặc lần từ gốc xuống bằng `+trace`. Dùng mỗi khi trỏ tên miền về VPS, cấu hình email (MX, SPF) hay xác minh TXT.",
+   "lienTuong": "Như gọi tổng đài 1080 hỏi số điện thoại, và tổng đài đọc luôn số đó được cập nhật cách đây bao lâu, ai cung cấp.",
+   "cuPhap": [
+    "dig [@máy-chủ-DNS] <tên> [loại] [+tuỳ-chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "@<máy chủ>",
+     "giai": "Hỏi thẳng một máy chủ DNS, vd `@1.1.1.1` hay `@8.8.8.8`, thay vì DNS mặc định của máy."
+    },
+    {
+     "co": "<loại>",
+     "giai": "Loại bản ghi: A, AAAA, MX, TXT, NS, CNAME, SOA, CAA… (mặc định A). Viết `-t MX` cũng được."
+    },
+    {
+     "co": "+short",
+     "giai": "Chỉ in giá trị, bỏ hết phần chú thích — hợp cho script."
+    },
+    {
+     "co": "+noall +answer",
+     "giai": "Chỉ in phần ANSWER (có tên, TTL, loại, giá trị)."
+    },
+    {
+     "co": "-x <IP>",
+     "giai": "Tra ngược: từ IP ra tên (bản ghi PTR)."
+    },
+    {
+     "co": "+trace",
+     "giai": "Lần từ máy chủ gốc (.) xuống TLD rồi tới máy chủ của tên miền — thấy rõ khâu nào trả sai."
+    },
+    {
+     "co": "+tcp",
+     "giai": "Hỏi qua TCP thay vì UDP (thử khi nghi UDP 53 bị chặn)."
+    },
+    {
+     "co": "-p <cổng>",
+     "giai": "Hỏi máy chủ DNS ở cổng khác 53."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Lấy IP của tên miền, gọn",
+     "lenh": "dig +short example.com",
+     "giai": "Có thể ra nhiều IP — tên miền đứng sau CDN hoặc cân bằng tải.",
+     "ketQua": "172.66.147.243\n104.20.23.154"
+    },
+    {
+     "tieuDe": "Xem bản ghi kèm TTL",
+     "lenh": "dig example.com +noall +answer",
+     "giai": "Cột thứ hai là TTL (giây) còn lại trong bộ đệm: đổi bản ghi xong phải chờ hết TTL cũ.",
+     "ketQua": "example.com.\t\t355\tIN\tA\t172.66.147.243\nexample.com.\t\t355\tIN\tA\t104.20.23.154"
+    },
+    {
+     "tieuDe": "Kiểm tra máy chủ DNS của tên miền",
+     "lenh": "dig +short example.com NS",
+     "giai": "Tên miền đang dùng DNS của nhà cung cấp nào (ở đây là Cloudflare).",
+     "ketQua": "elliott.ns.cloudflare.com.\nhera.ns.cloudflare.com."
+    },
+    {
+     "tieuDe": "Xem SPF/TXT khi cấu hình email",
+     "lenh": "dig +short example.com TXT",
+     "giai": "Bản ghi `v=spf1 -all` nghĩa là tên miền này không gửi email từ máy nào cả.",
+     "ketQua": "\"_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9\"\n\"v=spf1 -all\""
+    },
+    {
+     "tieuDe": "So DNS công cộng với DNS của nhà mạng",
+     "lenh": "dig @1.1.1.1 example.com +short",
+     "giai": "Vừa đổi bản ghi mà máy bạn chưa thấy? Hỏi thẳng 1.1.1.1 để biết bản ghi mới đã lan tới đó chưa."
+    },
+    {
+     "tieuDe": "Tra ngược IP ra tên",
+     "lenh": "dig -x 1.1.1.1 +short",
+     "giai": "Dùng để xem IP thuộc dịch vụ nào, hay kiểm tra PTR của máy chủ gửi mail.",
+     "ketQua": "one.one.one.one."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": ";; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN",
+     "nguyenNhan": "Tên miền (hoặc tên miền con) không tồn tại ở máy chủ DNS đó.",
+     "sua": "Kiểm tra chính tả; với tên miền mới mua, xem bản ghi đã tạo đúng ở trang quản lý DNS chưa và NS đã trỏ đúng chưa (`dig NS`)."
+    },
+    {
+     "loi": ";; communications error to 192.168.1.1#53: timed out",
+     "nguyenNhan": "Máy chủ DNS không trả lời (sai IP, bị chặn cổng 53 hoặc đang hỏng).",
+     "sua": "Thử `dig @1.1.1.1 <tên>`; nếu chạy được thì lỗi ở DNS cũ — đổi DNS trong cấu hình mạng."
+    },
+    {
+     "loi": "Đổi bản ghi rồi mà dig vẫn ra IP cũ",
+     "nguyenNhan": "Máy chủ DNS trung gian còn giữ bản cũ tới khi hết TTL.",
+     "sua": "Hỏi thẳng máy chủ NS của tên miền (`dig @<ns> <tên>`) để xác nhận bản mới; lần sau hạ TTL trước khi đổi."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trên Ubuntu, dòng `SERVER: 127.0.0.53` là trình phân giải cục bộ systemd-resolved — DNS thật xem bằng `resolvectl status`."
+   ],
+   "khacBiet": "Ubuntu cài trong gói `dnsutils` (bind9-dnsutils); macOS có sẵn. Windows không có dig: dùng `nslookup` hoặc PowerShell `Resolve-DnsName`.",
+   "lienQuan": [
+    "nslookup",
+    "host",
+    "resolvectl",
+    "whois",
+    "resolve-dnsname"
+   ],
+   "muonLam": [
+    "kiểm tra tên miền trỏ về ip nào",
+    "xem bản ghi mx của tên miền",
+    "kiểm tra dns đã cập nhật chưa",
+    "tra ngược ip ra tên miền",
+    "xem bản ghi txt spf"
+   ],
+   "tuKhoa": [
+    "dig",
+    "dns",
+    "a record",
+    "mx",
+    "txt",
+    "nameserver",
+    "ttl"
+   ]
+  },
+  {
+   "slug": "nslookup",
+   "ten": "nslookup",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tra DNS đơn giản, có trên cả Windows, macOS và Linux: tên miền ra IP và ngược lại.",
+   "moTa": "nslookup hỏi máy chủ DNS và in kết quả ngắn gọn: máy chủ nào trả lời và các địa chỉ tìm được. Ưu điểm lớn nhất là có sẵn trên Windows, nên hay xuất hiện trong hướng dẫn. Gõ `nslookup` không kèm tham số sẽ vào chế độ tương tác để hỏi nhiều lần liên tiếp.",
+   "lienTuong": "Như hỏi bác bảo vệ \"phòng anh An số mấy?\" — trả lời gọn, không kèm nhiều chi tiết như sổ đăng ký (dig).",
+   "cuPhap": [
+    "nslookup [-tuỳ-chọn] <tên hoặc IP> [máy-chủ-DNS]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-type=<loại>",
+     "giai": "Loại bản ghi cần hỏi: A, AAAA, MX, TXT, NS, CNAME… Viết `-query=` cũng được."
+    },
+    {
+     "co": "-debug",
+     "giai": "In chi tiết gói hỏi và gói trả lời, kèm TTL."
+    },
+    {
+     "co": "-port=<cổng>",
+     "giai": "Hỏi máy chủ DNS ở cổng khác 53."
+    },
+    {
+     "co": "-timeout=<giây>",
+     "giai": "Thời gian chờ trả lời."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tên miền ra IP",
+     "lenh": "nslookup example.com",
+     "giai": "\"Non-authoritative answer\" nghĩa là câu trả lời đến từ bộ đệm của DNS trung gian, không phải máy chủ gốc của tên miền.",
+     "ketQua": "Server:\t\t192.168.65.7\nAddress:\t192.168.65.7#53\n\nNon-authoritative answer:\nName:\texample.com\nAddress: 172.66.147.243\nName:\texample.com\nAddress: 104.20.23.154"
+    },
+    {
+     "tieuDe": "Hỏi bằng DNS của Cloudflare",
+     "lenh": "nslookup example.com 1.1.1.1",
+     "giai": "Tham số thứ hai là máy chủ DNS muốn hỏi."
+    },
+    {
+     "tieuDe": "Xem bản ghi MX",
+     "lenh": "nslookup -type=MX example.com",
+     "giai": "Cho biết thư gửi tới tên miền được chuyển tới máy chủ mail nào."
+    },
+    {
+     "tieuDe": "Tên miền không tồn tại",
+     "lenh": "nslookup khongtontai.example.invalid",
+     "giai": "NXDOMAIN = tên không tồn tại.",
+     "ketQua": "** server can't find khongtontai.example.invalid: NXDOMAIN"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "** server can't find khongtontai.example.invalid: NXDOMAIN",
+     "nguyenNhan": "Tên miền không có bản ghi ở máy chủ DNS được hỏi.",
+     "sua": "Kiểm tra chính tả và bản ghi trên trang quản lý DNS."
+    },
+    {
+     "loi": ";; connection timed out; no servers could be reached",
+     "nguyenNhan": "Không liên lạc được máy chủ DNS (mất mạng hoặc DNS sai).",
+     "sua": "Thử `nslookup example.com 1.1.1.1`; nếu được thì đổi DNS của máy."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Cần chi tiết hơn (TTL, +trace) thì chuyển sang `dig` trên Linux/macOS hoặc `Resolve-DnsName` trên PowerShell."
+   ],
+   "khacBiet": "Trên Windows nslookup in thêm tên máy chủ DNS và dòng \"Non-authoritative answer\"; cú pháp `-type=MX` dùng chung được. Ubuntu cài trong gói `dnsutils`.",
+   "lienQuan": [
+    "dig",
+    "host",
+    "resolve-dnsname",
+    "resolvectl",
+    "ipconfig"
+   ],
+   "muonLam": [
+    "tra ip của tên miền",
+    "kiểm tra dns trên windows",
+    "xem bản ghi mx",
+    "kiểm tra tên miền có tồn tại không"
+   ],
+   "tuKhoa": [
+    "nslookup",
+    "dns",
+    "lookup",
+    "mx",
+    "resolve"
+   ]
+  },
+  {
+   "slug": "host",
+   "ten": "host",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tra DNS gọn nhất: một dòng cho mỗi bản ghi, dễ đọc bằng mắt.",
+   "moTa": "host là anh em của dig trong cùng bộ công cụ BIND, nhưng in kết quả thành câu ngắn kiểu \"example.com has address …\". Nó tự nhận ra bạn đưa vào tên hay IP để tra xuôi hoặc tra ngược. Hợp để kiểm tra nhanh khi không cần chi tiết.",
+   "lienTuong": "Như tra danh bạ điện thoại: tên ra số, số ra tên, mỗi người đúng một dòng.",
+   "cuPhap": [
+    "host [tuỳ chọn] <tên hoặc IP> [máy-chủ-DNS]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t <loại>",
+     "giai": "Loại bản ghi: A, AAAA, MX, TXT, NS, CNAME, SOA…"
+    },
+    {
+     "co": "-a",
+     "giai": "Hỏi tất cả loại (ANY) và in chi tiết như dig; nhiều máy chủ hiện đại trả lời rất ít cho ANY."
+    },
+    {
+     "co": "-v",
+     "giai": "In chi tiết (tương tự đầu ra của dig)."
+    },
+    {
+     "co": "-W <giây>",
+     "giai": "Thời gian chờ trả lời."
+    },
+    {
+     "co": "-4 / -6",
+     "giai": "Chỉ dùng IPv4 / IPv6 để kết nối tới máy chủ DNS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tra nhanh một tên miền",
+     "lenh": "host example.com",
+     "giai": "Mặc định host in cả A, AAAA và MX.",
+     "ketQua": "example.com has address 172.66.147.243\nexample.com has address 104.20.23.154\nexample.com mail is handled by 0 ."
+    },
+    {
+     "tieuDe": "Tra ngược một IP",
+     "lenh": "host 1.1.1.1",
+     "giai": "IP tự được đổi thành dạng in-addr.arpa để hỏi bản ghi PTR.",
+     "ketQua": "1.1.1.1.in-addr.arpa domain name pointer one.one.one.one."
+    },
+    {
+     "tieuDe": "Xem máy chủ mail",
+     "lenh": "host -t MX example.com",
+     "giai": "MX `0 .` (null MX) nghĩa là tên miền tuyên bố không nhận email."
+    },
+    {
+     "tieuDe": "Hỏi bằng một DNS cụ thể",
+     "lenh": "host example.com 8.8.8.8",
+     "giai": "Tham số cuối là máy chủ DNS muốn hỏi."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Host khongtontai.example.invalid not found: 3(NXDOMAIN)",
+     "nguyenNhan": "Tên miền không tồn tại.",
+     "sua": "Kiểm tra chính tả, kiểm tra bản ghi trên trang quản lý DNS."
+    },
+    {
+     "loi": ";; connection timed out; no servers could be reached",
+     "nguyenNhan": "Không tới được máy chủ DNS.",
+     "sua": "Kiểm tra mạng, thử `host <tên> 1.1.1.1`."
+    }
+   ],
+   "canhBao": [],
+   "khacBiet": "Có trong gói `bind9-host` (Ubuntu thường có sẵn qua `dnsutils`); macOS có sẵn. Windows: dùng `nslookup` hoặc `Resolve-DnsName`.",
+   "lienQuan": [
+    "dig",
+    "nslookup",
+    "whois",
+    "resolvectl"
+   ],
+   "muonLam": [
+    "tra nhanh ip của tên miền",
+    "tra ngược ip ra tên",
+    "xem mail server của tên miền"
+   ],
+   "tuKhoa": [
+    "host",
+    "dns",
+    "ptr",
+    "reverse dns",
+    "lookup"
+   ]
+  },
+  {
+   "slug": "whois",
+   "ten": "whois",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tra thông tin đăng ký của tên miền hoặc dải IP: nhà đăng ký, ngày hết hạn, máy chủ DNS, tổ chức sở hữu.",
+   "moTa": "whois hỏi cơ sở dữ liệu đăng ký công khai. Với tên miền, bạn thấy nhà đăng ký (registrar), ngày tạo, ngày HẾT HẠN và máy chủ NS. Với IP, bạn biết dải đó thuộc nhà mạng/tổ chức nào và địa chỉ báo cáo lạm dụng (abuse). Nhiều tên miền ẩn thông tin chủ sở hữu vì quy định bảo vệ dữ liệu cá nhân.",
+   "lienTuong": "Như ra phòng đăng ký xe tra biển số: biết xe đăng ký ở đâu, khi nào hết hạn, nhưng thông tin cá nhân chủ xe có thể bị che.",
+   "cuPhap": [
+    "whois [tuỳ chọn] <tên miền hoặc IP>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-h <máy chủ>",
+     "giai": "Hỏi thẳng một máy chủ whois cụ thể, vd `-h whois.verisign-grs.com`."
+    },
+    {
+     "co": "-p <cổng>",
+     "giai": "Cổng của máy chủ whois (mặc định 43)."
+    },
+    {
+     "co": "-I",
+     "giai": "Hỏi máy chủ của IANA trước rồi đi theo chỉ dẫn tới máy chủ đúng."
+    },
+    {
+     "co": "-H",
+     "giai": "(Linux) Ẩn đoạn điều khoản pháp lý dài dòng ở đầu/cuối kết quả."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem ngày hết hạn tên miền của mình",
+     "lenh": "whois tenmiencuaban.com | grep -iE \"registrar:|expiry date\"",
+     "giai": "Lọc ra nhà đăng ký và ngày hết hạn — đặt lịch gia hạn trước ngày này. Kết quả mẫu theo định dạng máy chủ whois của tên miền .com; tên trường có thể khác với đuôi khác.",
+     "ketQua": "   Registry Expiry Date: 2027-03-15T04:00:00Z\n   Registrar: Example Registrar, Inc."
+    },
+    {
+     "tieuDe": "Kiểm tra tên miền còn trống không",
+     "lenh": "whois khongtontai-abcxyz.com | head -1",
+     "giai": "Máy chủ whois của .com trả câu này khi chưa ai đăng ký tên đó.",
+     "ketQua": "No match for \"KHONGTONTAI-ABCXYZ.COM\"."
+    },
+    {
+     "tieuDe": "Xem máy chủ DNS đã khai báo",
+     "lenh": "whois example.com | grep -i \"name server\"",
+     "giai": "So với `dig NS` để chắc NS đã đổi ở nhà đăng ký."
+    },
+    {
+     "tieuDe": "Xem IP thuộc tổ chức nào",
+     "lenh": "whois 1.1.1.1 | grep -iE \"^(netname|orgname|org-name|country):\"",
+     "giai": "Tên trường khác nhau theo cơ quan quản lý vùng (APNIC, ARIN…), nên lọc nhiều tên trường."
+    },
+    {
+     "tieuDe": "Tìm email báo cáo lạm dụng của một IP",
+     "lenh": "whois 203.0.113.50 | grep -i abuse",
+     "giai": "Máy chủ của bạn bị một IP dò mật khẩu liên tục ⇒ gửi log cho địa chỉ abuse của nhà mạng sở hữu IP đó. (203.0.113.0/24 là dải dành cho tài liệu, thay bằng IP thật trong log của bạn.)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No match for \"KHONGTONTAI-ABCXYZ.COM\".",
+     "nguyenNhan": "Tên miền chưa ai đăng ký (hoặc gõ sai).",
+     "sua": "Kiểm tra chính tả; nếu đúng thì tên miền đang trống, có thể đăng ký."
+    },
+    {
+     "loi": "Kết quả ghi \"REDACTED FOR PRIVACY\" thay cho tên chủ sở hữu",
+     "nguyenNhan": "Nhà đăng ký ẩn thông tin cá nhân theo quy định bảo vệ dữ liệu.",
+     "sua": "Bình thường, không phải lỗi. Liên hệ qua email/biểu mẫu nhà đăng ký cung cấp trong kết quả."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Tên miền `.vn` tra tại trang của VNNIC; whois dòng lệnh có thể trả ít thông tin."
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install whois`. macOS có sẵn bản BSD với nhiều cờ chọn cơ sở dữ liệu (`-a` ARIN, `-A` APNIC, `-r` RIPE). Windows không có sẵn (Sysinternals có `whois.exe`).",
+   "lienQuan": [
+    "dig",
+    "host",
+    "nslookup",
+    "curl"
+   ],
+   "muonLam": [
+    "xem ngày hết hạn tên miền",
+    "tra chủ sở hữu tên miền",
+    "xem ip thuộc nhà mạng nào",
+    "tìm email abuse của ip"
+   ],
+   "tuKhoa": [
+    "whois",
+    "domain",
+    "registrar",
+    "expiry",
+    "abuse",
+    "rdap"
+   ]
+  },
+  {
+   "slug": "ss",
+   "ten": "ss",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem socket: cổng nào đang nghe, kết nối nào đang mở, của tiến trình nào — bản thay thế nhanh cho netstat.",
+   "moTa": "ss (socket statistics) đọc trực tiếp từ nhân Linux nên nhanh cả khi máy có hàng chục nghìn kết nối. Câu thần chú `ss -tulpn` cho biết mọi cổng TCP/UDP đang nghe và tiến trình nào giữ chúng. ss còn lọc được theo trạng thái (established, time-wait…) và theo cổng, địa chỉ.",
+   "lienTuong": "Như bảng trực ban toà nhà: phòng nào đang mở cửa đón khách, đang có ai ngồi tiếp khách, và ai là người giữ chìa khoá.",
+   "cuPhap": [
+    "ss [tuỳ chọn] [state TRẠNG-THÁI] [BỘ-LỌC]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --tcp",
+     "giai": "Chỉ socket TCP."
+    },
+    {
+     "co": "-u, --udp",
+     "giai": "Chỉ socket UDP."
+    },
+    {
+     "co": "-l, --listening",
+     "giai": "Chỉ socket đang nghe (chờ kết nối đến)."
+    },
+    {
+     "co": "-n, --numeric",
+     "giai": "In số cổng, không đổi thành tên dịch vụ (`:443` thay vì `:https`)."
+    },
+    {
+     "co": "-p, --processes",
+     "giai": "Hiện tiến trình giữ socket. Cần `sudo` để thấy tiến trình của người dùng khác/root."
+    },
+    {
+     "co": "-a, --all",
+     "giai": "Cả socket đang nghe lẫn đang kết nối."
+    },
+    {
+     "co": "-s, --summary",
+     "giai": "Thống kê tổng số socket theo loại và trạng thái."
+    },
+    {
+     "co": "-o, --options",
+     "giai": "Hiện thông tin bộ đếm giờ (keepalive, retransmit)."
+    },
+    {
+     "co": "-4 / -6",
+     "giai": "Chỉ IPv4 / IPv6."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cổng nào đang nghe và của ai",
+     "lenh": "sudo ss -tulpn",
+     "giai": "`127.0.0.1:8000` chỉ nhận kết nối trong máy; `*:5201` hoặc `0.0.0.0:...` nhận từ mọi nơi.",
+     "ketQua": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\ntcp   LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*    users:((\"python3\",pid=20933,fd=3))\ntcp   LISTEN 0      4096               *:5201            *:*    users:((\"iperf3\",pid=20935,fd=3))"
+    },
+    {
+     "tieuDe": "Ai đang giữ cổng 3000",
+     "lenh": "sudo ss -tlnp 'sport = :3000'",
+     "giai": "Dùng khi server báo \"address already in use\" để tìm tiến trình chiếm cổng."
+    },
+    {
+     "tieuDe": "Kết nối đang mở",
+     "lenh": "ss -tn state established",
+     "giai": "Liệt kê kết nối TCP đang hoạt động.",
+     "ketQua": "Recv-Q Send-Q Local Address:Port   Peer Address:PortProcess\n0      0         172.17.0.4:33266 91.189.91.102:80"
+    },
+    {
+     "tieuDe": "Đếm kết nối tới PostgreSQL",
+     "lenh": "ss -tn state established '( sport = :5432 )' | tail -n +2 | wc -l",
+     "giai": "Theo dõi pool kết nối có bị rò (số tăng mãi) không."
+    },
+    {
+     "tieuDe": "Thống kê tổng",
+     "lenh": "ss -s",
+     "giai": "timewait quá lớn thường là ứng dụng mở/đóng kết nối liên tục, nên dùng keep-alive.",
+     "ketQua": "Total: 7\nTCP:   86 (estab 1, closed 83, orphaned 0, timewait 3)\n\nTransport Total     IP        IPv6\nRAW\t  0         0         0        \nUDP\t  0         0         0        \nTCP\t  3         2         1"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cột Process trống dù cổng đang nghe",
+     "nguyenNhan": "Chạy không có sudo nên không xem được tiến trình của root/người dùng khác.",
+     "sua": "Chạy `sudo ss -tulpn`."
+    },
+    {
+     "loi": "zsh: command not found: ss",
+     "nguyenNhan": "Đang ở macOS — ss chỉ có trên Linux.",
+     "sua": "Trên macOS dùng `lsof -iTCP -sTCP:LISTEN -n -P` hoặc `netstat -anv -p tcp`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ứng dụng trong Docker nghe `127.0.0.1` thì bên ngoài container không gọi được — phải nghe `0.0.0.0`."
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói iproute2). macOS: `lsof -iTCP -sTCP:LISTEN -n -P` hoặc `netstat -an`. Windows: `netstat -ano` hoặc `Get-NetTCPConnection`.",
+   "lienQuan": [
+    "ss-tulpn",
+    "netstat-linux",
+    "lsof",
+    "ip-addr",
+    "get-nettcpconnection"
+   ],
+   "muonLam": [
+    "xem cổng nào đang mở",
+    "tìm tiến trình chiếm cổng",
+    "xem kết nối đang hoạt động",
+    "đếm số kết nối tới database"
+   ],
+   "tuKhoa": [
+    "ss",
+    "socket",
+    "port",
+    "listen",
+    "established",
+    "netstat"
+   ]
+  },
+  {
+   "slug": "netstat-linux",
+   "ten": "netstat",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ mạng cổ điển: xem cổng đang nghe, kết nối, bảng định tuyến và thống kê giao diện.",
+   "moTa": "netstat thuộc bộ net-tools cũ; trên Linux hiện đại nó bị thay bởi `ss` và `ip`, nhưng vẫn gặp đầy trong tài liệu và máy chủ cũ. `netstat -tulpn` cho danh sách cổng đang nghe, `-rn` cho bảng định tuyến, `-i` cho thống kê giao diện. Ubuntu mới không cài sẵn, phải cài gói `net-tools`.",
+   "lienTuong": "Như cuốn sổ trực ban đời cũ: vẫn ghi đủ thông tin, chỉ là toà nhà mới đã chuyển sang bảng điện tử (ss).",
+   "cuPhap": [
+    "netstat [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-t, --tcp",
+     "giai": "(Linux) Chỉ TCP. macOS dùng `-p tcp`."
+    },
+    {
+     "co": "-u, --udp",
+     "giai": "(Linux) Chỉ UDP."
+    },
+    {
+     "co": "-l, --listening",
+     "giai": "(Linux) Chỉ socket đang nghe."
+    },
+    {
+     "co": "-n, --numeric",
+     "giai": "In số thay vì tên (IP, cổng)."
+    },
+    {
+     "co": "-p, --program",
+     "giai": "(Linux) Hiện PID/tên chương trình; cần sudo. Trên macOS `-p` lại là chọn giao thức."
+    },
+    {
+     "co": "-a, --all",
+     "giai": "Mọi socket, cả đang nghe lẫn đang kết nối."
+    },
+    {
+     "co": "-r, --route",
+     "giai": "In bảng định tuyến (giống `ip route`)."
+    },
+    {
+     "co": "-i, --interfaces",
+     "giai": "Thống kê gói vào/ra, lỗi, rớt của từng giao diện mạng."
+    },
+    {
+     "co": "-s, --statistics",
+     "giai": "Thống kê theo giao thức (TCP retransmit, UDP lỗi…)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cổng đang nghe (Linux)",
+     "lenh": "sudo netstat -tulpn",
+     "giai": "Tương đương `sudo ss -tulpn`.",
+     "ketQua": "Active Internet connections (only servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    \ntcp        0      0 127.0.0.1:8000          0.0.0.0:*               LISTEN      20933/python3       \ntcp6       0      0 :::5201                 :::*                    LISTEN      20935/iperf3"
+    },
+    {
+     "tieuDe": "Bảng định tuyến",
+     "lenh": "netstat -rn",
+     "giai": "Dòng Destination `0.0.0.0` là tuyến mặc định (gateway ra internet).",
+     "ketQua": "Kernel IP routing table\nDestination     Gateway         Genmask         Flags   MSS Window  irtt Iface\n0.0.0.0         172.17.0.1      0.0.0.0         UG        0 0          0 eth0\n172.17.0.0      0.0.0.0         255.255.0.0     U         0 0          0 eth0"
+    },
+    {
+     "tieuDe": "Tìm kết nối tới cổng 443",
+     "lenh": "netstat -an | grep \":443\"",
+     "giai": "Chạy được cả Linux lẫn macOS (macOS in `.443` thay cho `:443`, khi đó grep `\\.443`)."
+    },
+    {
+     "tieuDe": "Cổng đang nghe trên macOS",
+     "lenh": "netstat -anv -p tcp | grep LISTEN",
+     "giai": "(macOS) `-p tcp` chọn giao thức; `-v` thêm cột PID ở bản macOS mới."
+    },
+    {
+     "tieuDe": "Thống kê giao diện",
+     "lenh": "netstat -i",
+     "giai": "Cột RX-ERR/TX-ERR tăng dần ⇒ nghi cáp hoặc card mạng lỗi."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Command 'netstat' not found, but can be installed with: sudo apt install net-tools",
+     "nguyenNhan": "Ubuntu/Debian mới không cài net-tools sẵn.",
+     "sua": "Cài `sudo apt install net-tools`, hoặc tốt hơn là chuyển sang `ss -tulpn`."
+    },
+    {
+     "loi": "(Not all processes could be identified, non-owned process info will not be shown, you would have to be root to see it all.)",
+     "nguyenNhan": "Dùng `-p` mà không có quyền root.",
+     "sua": "Chạy lại với `sudo`."
+    }
+   ],
+   "canhBao": [],
+   "khacBiet": "Cờ trên macOS (BSD) khác Linux: không có `-t/-u/-l/--program`; dùng `-p tcp`, `-an`, `-rn`. Windows: `netstat -ano` (cột PID) rồi tra bằng `tasklist`. Trên Linux nên dùng `ss` và `ip`.",
+   "lienQuan": [
+    "ss",
+    "ss-tulpn",
+    "ip-route",
+    "lsof",
+    "netstat"
+   ],
+   "muonLam": [
+    "xem cổng đang mở trên máy chủ cũ",
+    "xem bảng định tuyến",
+    "xem lỗi card mạng",
+    "xem kết nối mạng đang mở"
+   ],
+   "tuKhoa": [
+    "netstat",
+    "net-tools",
+    "port",
+    "route",
+    "socket"
+   ]
+  },
+  {
+   "slug": "ip-addr",
+   "ten": "ip addr",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem và đặt địa chỉ IP của các giao diện mạng trên Linux (thay cho ifconfig).",
+   "moTa": "`ip addr` (viết đầy đủ `ip address`) liệt kê mọi giao diện mạng cùng địa chỉ IPv4/IPv6, trạng thái UP/DOWN và MAC. Nó cũng thêm hoặc gỡ IP tạm thời. Thay đổi bằng `ip addr add/del` mất khi khởi động lại; muốn giữ lâu phải sửa cấu hình mạng (netplan trên Ubuntu, NetworkManager…).",
+   "lienTuong": "Như xem bảng số nhà gắn trên từng cửa ra vào của toà nhà: cửa nào đang mở, mang số nhà gì.",
+   "cuPhap": [
+    "ip [-4|-6] [-br] addr [show [dev <giao-diện>]]",
+    "sudo ip addr add|del <IP>/<prefix> dev <giao-diện>"
+   ],
+   "tuyChon": [
+    {
+     "co": "show [dev <IF>]",
+     "giai": "Liệt kê địa chỉ (mặc định khi gõ `ip addr`), có thể chỉ một giao diện."
+    },
+    {
+     "co": "add <IP/prefix> dev <IF>",
+     "giai": "Gắn thêm một IP vào giao diện (cần sudo, mất khi reboot)."
+    },
+    {
+     "co": "del <IP/prefix> dev <IF>",
+     "giai": "Gỡ một IP khỏi giao diện."
+    },
+    {
+     "co": "-br, -brief",
+     "giai": "Dạng gọn: mỗi giao diện một dòng (tên, trạng thái, IP)."
+    },
+    {
+     "co": "-4 / -6",
+     "giai": "Chỉ hiện IPv4 / IPv6."
+    },
+    {
+     "co": "-c, -color",
+     "giai": "Tô màu đầu ra cho dễ đọc."
+    },
+    {
+     "co": "-j, -json",
+     "giai": "Xuất JSON, dễ xử lý bằng `jq` trong script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh IP mọi giao diện",
+     "lenh": "ip -br addr",
+     "giai": "Mỗi giao diện một dòng: tên, trạng thái, địa chỉ.",
+     "ketQua": "lo               UNKNOWN        127.0.0.1/8 ::1/128 \neth0@if537       UP             172.17.0.4/16"
+    },
+    {
+     "tieuDe": "Chi tiết một giao diện",
+     "lenh": "ip addr show dev eth0",
+     "giai": "`inet` là IPv4, `/16` là độ dài mạng con, `link/ether` là địa chỉ MAC.",
+     "ketQua": "11: eth0@if537: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65535 qdisc noqueue state UP group default \n    link/ether 12:ee:0c:88:42:2a brd ff:ff:ff:ff:ff:ff link-netnsid 0\n    inet 172.17.0.4/16 brd 172.17.255.255 scope global eth0\n       valid_lft forever preferred_lft forever"
+    },
+    {
+     "tieuDe": "Chỉ lấy IPv4",
+     "lenh": "ip -4 addr show dev eth0",
+     "giai": "Bỏ bớt dòng IPv6 khi chỉ cần IPv4."
+    },
+    {
+     "tieuDe": "Gắn thêm một IP tạm thời",
+     "lenh": "sudo ip addr add 192.168.1.50/24 dev eth0",
+     "giai": "Máy có thêm IP 192.168.1.50 cho tới khi khởi động lại."
+    },
+    {
+     "tieuDe": "Lấy IP bằng jq trong script",
+     "lenh": "ip -j -4 addr show dev eth0 | jq -r '.[0].addr_info[0].local'",
+     "giai": "Đầu ra JSON tránh phải cắt chuỗi bằng awk dễ vỡ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "RTNETLINK answers: Operation not permitted",
+     "nguyenNhan": "Thêm/gỡ địa chỉ cần quyền root.",
+     "sua": "Chạy lại với `sudo`."
+    },
+    {
+     "loi": "Device \"eth0\" does not exist.",
+     "nguyenNhan": "Tên giao diện trên máy bạn khác (Ubuntu hay đặt `enp3s0`, `ens33`, `wlp2s0`…).",
+     "sua": "Xem tên thật bằng `ip -br link` rồi dùng đúng tên."
+    },
+    {
+     "loi": "RTNETLINK answers: File exists",
+     "nguyenNhan": "IP đó đã được gắn vào giao diện rồi.",
+     "sua": "Kiểm tra bằng `ip addr show dev <IF>`; không cần thêm lần nữa."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Gỡ IP (`ip addr del`) hay `ip addr flush` trên máy chủ bạn đang SSH vào có thể cắt ngay kết nối và không vào lại được — chỉ làm khi có đường vào dự phòng (console của nhà cung cấp)."
+    }
+   ],
+   "meo": [
+    "Gõ tắt được: `ip a` = `ip addr`, `ip -br a` cho bản gọn."
+   ],
+   "khacBiet": "Chỉ có trên Linux (iproute2). macOS: `ifconfig` hoặc `ipconfig getifaddr en0`. Windows: `ipconfig` hoặc PowerShell `Get-NetIPAddress`.",
+   "lienQuan": [
+    "ip-link",
+    "ip-route",
+    "ifconfig",
+    "nmcli",
+    "get-netipaddress",
+    "ipconfig"
+   ],
+   "muonLam": [
+    "xem ip của máy linux",
+    "xem địa chỉ mac",
+    "thêm ip cho card mạng",
+    "xem card mạng nào đang bật"
+   ],
+   "tuKhoa": [
+    "ip addr",
+    "iproute2",
+    "ip address",
+    "ipv4",
+    "interface"
+   ]
+  },
+  {
+   "slug": "ip-route",
+   "ten": "ip route",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem và sửa bảng định tuyến: gói tin đi ra cổng nào, qua gateway nào.",
+   "moTa": "`ip route` in bảng định tuyến của nhân Linux; dòng `default via …` là cổng ra internet. `ip route get <IP>` cho biết chính xác một gói tới IP đó sẽ đi qua giao diện và gateway nào. Thêm/xoá tuyến bằng `ip route add/del` chỉ có hiệu lực tới lần khởi động lại.",
+   "lienTuong": "Như bảng chỉ đường ở ngã tư: đi Hà Nội rẽ trái, đi Hải Phòng rẽ phải, còn lại cứ đi thẳng ra quốc lộ (default).",
+   "cuPhap": [
+    "ip route [show]",
+    "ip route get <IP>",
+    "sudo ip route add|del|replace <mạng> via <gateway> [dev <IF>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "show",
+     "giai": "Liệt kê bảng định tuyến chính (mặc định khi gõ `ip route`)."
+    },
+    {
+     "co": "get <IP>",
+     "giai": "Hỏi nhân: gói tới IP này đi đường nào, IP nguồn là gì."
+    },
+    {
+     "co": "add <mạng> via <gw>",
+     "giai": "Thêm tuyến. `default` nghĩa là mọi đích không khớp tuyến nào khác."
+    },
+    {
+     "co": "del <mạng>",
+     "giai": "Xoá một tuyến."
+    },
+    {
+     "co": "replace <mạng> via <gw>",
+     "giai": "Thêm mới hoặc thay tuyến cũ cùng đích — an toàn hơn del rồi add."
+    },
+    {
+     "co": "-6",
+     "giai": "Làm việc với bảng định tuyến IPv6."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem bảng định tuyến",
+     "lenh": "ip route",
+     "giai": "`default via 172.17.0.1` là gateway; dòng thứ hai là mạng nối trực tiếp.",
+     "ketQua": "default via 172.17.0.1 dev eth0 \n172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.4"
+    },
+    {
+     "tieuDe": "Gói đi tới 1.1.1.1 qua đường nào",
+     "lenh": "ip route get 1.1.1.1",
+     "giai": "Rất hữu ích khi máy có VPN hoặc nhiều card mạng.",
+     "ketQua": "1.1.1.1 via 172.17.0.1 dev eth0 src 172.17.0.4 uid 0 \n    cache"
+    },
+    {
+     "tieuDe": "Cho mạng công ty đi qua router riêng",
+     "lenh": "sudo ip route add 10.10.0.0/16 via 192.168.1.254 dev eth0",
+     "giai": "Gói tới 10.10.x.x đi qua 192.168.1.254; còn lại vẫn theo default."
+    },
+    {
+     "tieuDe": "Đổi gateway mặc định",
+     "lenh": "sudo ip route replace default via 192.168.1.1 dev eth0",
+     "giai": "`replace` đổi tại chỗ, không có khoảnh khắc mất tuyến như del rồi add."
+    },
+    {
+     "tieuDe": "Xem tuyến IPv6",
+     "lenh": "ip -6 route",
+     "giai": "Kiểm tra máy có tuyến IPv6 mặc định hay không."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "RTNETLINK answers: File exists",
+     "nguyenNhan": "Đã có tuyến cho đích đó (thường là `default`).",
+     "sua": "Dùng `ip route replace ...` thay cho `add`."
+    },
+    {
+     "loi": "Error: Nexthop has invalid gateway.",
+     "nguyenNhan": "Gateway không nằm trong mạng nào máy đang nối trực tiếp.",
+     "sua": "Kiểm tra IP của máy bằng `ip addr`; gateway phải cùng mạng con."
+    },
+    {
+     "loi": "Tuyến vừa thêm biến mất sau khi reboot",
+     "nguyenNhan": "Lệnh ip chỉ đổi cấu hình trong bộ nhớ.",
+     "sua": "Khai báo trong netplan (`routes:` trong `/etc/netplan/*.yaml`) rồi `sudo netplan apply`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Xoá hoặc đổi sai tuyến `default` trên máy chủ từ xa sẽ làm rớt SSH ngay lập tức. Chuẩn bị đường vào dự phòng (console web của nhà cung cấp) trước khi làm."
+    }
+   ],
+   "meo": [
+    "Gõ tắt: `ip r` = `ip route`."
+   ],
+   "khacBiet": "macOS: `netstat -rn` để xem, `route get <IP>` để hỏi đường. Windows: `route print` hoặc `Get-NetRoute`.",
+   "lienQuan": [
+    "ip-addr",
+    "ip-link",
+    "traceroute",
+    "netstat-linux",
+    "nmcli"
+   ],
+   "muonLam": [
+    "xem gateway mặc định",
+    "xem gói tin đi qua card mạng nào",
+    "thêm route tĩnh",
+    "đổi default gateway"
+   ],
+   "tuKhoa": [
+    "ip route",
+    "routing table",
+    "gateway",
+    "default route",
+    "iproute2"
+   ]
+  },
+  {
+   "slug": "ip-link",
+   "ten": "ip link",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Quản lý giao diện mạng ở tầng liên kết: bật/tắt card, đổi MTU, xem thống kê gói, tạo giao diện ảo.",
+   "moTa": "`ip link` làm việc với bản thân giao diện mạng (chưa nói tới IP): trạng thái UP/DOWN, MAC, MTU và bộ đếm gói. Nó còn tạo giao diện ảo như cặp veth, bridge, VLAN — chính là thứ Docker và Kubernetes dùng bên dưới. Thay đổi chỉ có hiệu lực tới khi khởi động lại.",
+   "lienTuong": "Như công tắc và đồng hồ đếm của từng ổ cắm mạng: bật, tắt, xem đã chạy qua bao nhiêu dữ liệu.",
+   "cuPhap": [
+    "ip [-s] [-br] link [show [dev <IF>]]",
+    "sudo ip link set dev <IF> up|down|mtu <N>"
+   ],
+   "tuyChon": [
+    {
+     "co": "show [dev <IF>]",
+     "giai": "Liệt kê giao diện (mặc định)."
+    },
+    {
+     "co": "set dev <IF> up|down",
+     "giai": "Bật/tắt giao diện (cần sudo)."
+    },
+    {
+     "co": "set dev <IF> mtu <N>",
+     "giai": "Đổi MTU (kích thước gói tối đa), vd 1400 khi chạy qua VPN."
+    },
+    {
+     "co": "add <tên> type <kiểu>",
+     "giai": "Tạo giao diện ảo: `veth`, `bridge`, `vlan`, `dummy`…"
+    },
+    {
+     "co": "-s, -statistics",
+     "giai": "In thêm bộ đếm byte/gói/lỗi/rớt. `-s -s` chi tiết hơn."
+    },
+    {
+     "co": "-br, -brief",
+     "giai": "Mỗi giao diện một dòng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê giao diện dạng gọn",
+     "lenh": "ip -br link",
+     "giai": "Xem tên thật của card mạng (enp3s0, wlp2s0, eth0…) và MAC.",
+     "ketQua": "lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> \neth0@if537       UP             12:ee:0c:88:42:2a <BROADCAST,MULTICAST,UP,LOWER_UP>"
+    },
+    {
+     "tieuDe": "Xem bộ đếm gói và lỗi",
+     "lenh": "ip -s link show lo",
+     "giai": "errors/dropped tăng dần trên card thật ⇒ nghi cáp, driver hoặc quá tải.",
+     "ketQua": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    RX:  bytes packets errors dropped  missed   mcast           \n             0       0      0       0       0       0 \n    TX:  bytes packets errors dropped carrier collsns           \n             0       0      0       0       0       0"
+    },
+    {
+     "tieuDe": "Tắt rồi bật lại một card",
+     "lenh": "sudo ip link set dev enp3s0 down && sudo ip link set dev enp3s0 up",
+     "giai": "Gộp trong một dòng để card bật lại ngay cả khi phiên SSH qua card đó bị cắt."
+    },
+    {
+     "tieuDe": "Hạ MTU khi đi qua VPN",
+     "lenh": "sudo ip link set dev wg0 mtu 1380",
+     "giai": "Trang web treo khi tải ảnh lớn qua VPN thường do MTU quá to."
+    },
+    {
+     "tieuDe": "Tạo cặp veth để thử nghiệm",
+     "lenh": "sudo ip link add veth0 type veth peer name veth1",
+     "giai": "Hai đầu của một \"sợi cáp ảo\" — cách Docker nối container với máy chủ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "RTNETLINK answers: Operation not permitted",
+     "nguyenNhan": "Thiếu quyền root.",
+     "sua": "Thêm `sudo`."
+    },
+    {
+     "loi": "Cannot find device \"eth0\"",
+     "nguyenNhan": "Tên giao diện không đúng trên máy này.",
+     "sua": "Xem tên bằng `ip -br link`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`ip link set <IF> down` trên chính card bạn đang SSH vào sẽ cắt kết nối ngay, máy không tự bật lại. Chỉ làm khi có console dự phòng, hoặc gộp `down && up` trong một lệnh."
+    }
+   ],
+   "meo": [
+    "Trạng thái `NO-CARRIER` nghĩa là card bật nhưng không có tín hiệu — thường là rút cáp hoặc switch tắt cổng."
+   ],
+   "khacBiet": "Chỉ có trên Linux. macOS: `ifconfig en0 down/up`, `networksetup`. Windows: `Get-NetAdapter`, `Disable-NetAdapter`.",
+   "lienQuan": [
+    "ip-addr",
+    "ip-route",
+    "ethtool",
+    "nmcli",
+    "ifconfig"
+   ],
+   "muonLam": [
+    "bật tắt card mạng",
+    "đổi mtu",
+    "xem card mạng có lỗi không",
+    "xem tên card mạng"
+   ],
+   "tuKhoa": [
+    "ip link",
+    "interface",
+    "mtu",
+    "veth",
+    "up down",
+    "nic"
+   ]
+  },
+  {
+   "slug": "ip-neigh",
+   "ten": "ip neigh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem bảng hàng xóm (ARP/NDP): IP nào trong mạng LAN ứng với địa chỉ MAC nào.",
+   "moTa": "`ip neigh` (viết đầy đủ `ip neighbour`) in bảng ánh xạ IP ⇄ MAC mà máy học được trong mạng nội bộ, kèm trạng thái REACHABLE, STALE, FAILED. Đây là bản thay cho `arp` trên Linux hiện đại và dùng cho cả IPv6. Hay dùng khi hai máy trùng IP hoặc nghi gateway bị giả mạo.",
+   "lienTuong": "Như sổ ghi \"số nhà nào là nhà ông bà nào\" của tổ dân phố: biết số nhà, tra ra đúng người.",
+   "cuPhap": [
+    "ip neigh [show [dev <IF>]]",
+    "sudo ip neigh add|del|flush ..."
+   ],
+   "tuyChon": [
+    {
+     "co": "show [dev <IF>]",
+     "giai": "Liệt kê bảng (mặc định)."
+    },
+    {
+     "co": "flush dev <IF>",
+     "giai": "Xoá các mục đã học trên một giao diện để máy hỏi lại từ đầu."
+    },
+    {
+     "co": "add <IP> lladdr <MAC> dev <IF> nud permanent",
+     "giai": "Ghi tĩnh một cặp IP–MAC (chống giả mạo gateway trong mạng nhỏ)."
+    },
+    {
+     "co": "del <IP> dev <IF>",
+     "giai": "Xoá một mục."
+    },
+    {
+     "co": "-4 / -6",
+     "giai": "Chỉ ARP (IPv4) hoặc chỉ NDP (IPv6)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem bảng hàng xóm",
+     "lenh": "ip neigh",
+     "giai": "REACHABLE = vừa xác nhận; STALE = lâu chưa nói chuyện; FAILED = hỏi mà không ai trả lời.",
+     "ketQua": "172.17.0.1 dev eth0 lladdr 2a:f9:d8:bd:08:a7 REACHABLE"
+    },
+    {
+     "tieuDe": "Chỉ xem trên một giao diện",
+     "lenh": "ip neigh show dev eth0",
+     "giai": "Lọc khi máy có nhiều card mạng.",
+     "ketQua": "172.17.0.1 lladdr 2a:f9:d8:bd:08:a7 REACHABLE"
+    },
+    {
+     "tieuDe": "Tìm MAC của router nhà",
+     "lenh": "ping -c 1 192.168.1.1 >/dev/null; ip neigh show 192.168.1.1",
+     "giai": "Ping trước để máy chắc chắn đã học MAC của router."
+    },
+    {
+     "tieuDe": "Xoá bảng để học lại",
+     "lenh": "sudo ip neigh flush dev eth0",
+     "giai": "Dùng sau khi đổi router/thay card mà máy vẫn nhớ MAC cũ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Thấy hai IP khác nhau có cùng một MAC",
+     "nguyenNhan": "Có thể là router có nhiều IP, máy ảo dùng chung card — hoặc dấu hiệu giả mạo ARP trong mạng.",
+     "sua": "Đối chiếu MAC với nhãn trên router/thiết bị; nếu MAC gateway đổi bất thường, báo người quản trị mạng."
+    },
+    {
+     "loi": "Mục ở trạng thái FAILED",
+     "nguyenNhan": "Máy hỏi MAC của IP đó nhưng không ai trả lời (máy tắt, sai IP, khác mạng con).",
+     "sua": "Kiểm tra máy đích còn bật và cùng mạng con (`ip addr`)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Gõ tắt: `ip n`."
+   ],
+   "khacBiet": "macOS và Windows dùng `arp -a`. Trên Linux `arp` (net-tools) vẫn chạy nhưng không còn cài sẵn.",
+   "lienQuan": [
+    "arp",
+    "ip-addr",
+    "ip-link",
+    "ping",
+    "tcpdump"
+   ],
+   "muonLam": [
+    "xem địa chỉ mac của máy trong mạng lan",
+    "xem bảng arp trên linux",
+    "xoá cache arp",
+    "tìm mac của router"
+   ],
+   "tuKhoa": [
+    "ip neigh",
+    "arp",
+    "ndp",
+    "mac address",
+    "neighbour"
+   ]
+  },
+  {
+   "slug": "ifconfig",
+   "ten": "ifconfig",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem cấu hình card mạng (IP, MAC, trạng thái). Lệnh chính trên macOS, đã cũ trên Linux.",
+   "moTa": "ifconfig liệt kê các giao diện mạng cùng địa chỉ IP, mặt nạ mạng, MAC và bộ đếm gói. Trên macOS đây vẫn là lệnh chuẩn; trên Linux nó thuộc gói net-tools đã lỗi thời, được thay bằng `ip addr` / `ip link`. Hai bản có định dạng đầu ra khác nhau.",
+   "lienTuong": "Như tấm \"lý lịch\" dán sau lưng từng ổ cắm mạng: số nhà, mã thiết bị, đã chạy qua bao nhiêu hàng.",
+   "cuPhap": [
+    "ifconfig [giao-diện]",
+    "sudo ifconfig <giao-diện> up|down"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a",
+     "giai": "Hiện cả giao diện đang tắt."
+    },
+    {
+     "co": "-l",
+     "giai": "(macOS) Chỉ in danh sách tên giao diện trên một dòng."
+    },
+    {
+     "co": "-s",
+     "giai": "(Linux) Bảng thống kê gọn như `netstat -i`."
+    },
+    {
+     "co": "up / down",
+     "giai": "Bật / tắt giao diện (cần sudo)."
+    },
+    {
+     "co": "mtu <N>",
+     "giai": "Đổi MTU của giao diện."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem một giao diện trên Linux",
+     "lenh": "ifconfig eth0",
+     "giai": "Định dạng của net-tools trên Linux.",
+     "ketQua": "eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 65535\n        inet 172.17.0.4  netmask 255.255.0.0  broadcast 172.17.255.255\n        ether 12:ee:0c:88:42:2a  txqueuelen 0  (Ethernet)\n        RX packets 30801  bytes 361042473 (361.0 MB)\n        RX errors 0  dropped 0  overruns 0  frame 0\n        TX packets 20001  bytes 1639104 (1.6 MB)\n        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0"
+    },
+    {
+     "tieuDe": "Liệt kê tên giao diện trên Mac",
+     "lenh": "ifconfig -l",
+     "giai": "(macOS) `en0` thường là Wi-Fi hoặc cổng mạng chính, `lo0` là loopback."
+    },
+    {
+     "tieuDe": "Lấy IPv4 của Wi-Fi trên Mac",
+     "lenh": "ifconfig en0 | grep \"inet \"",
+     "giai": "Có dấu cách sau `inet` để bỏ dòng `inet6`. Cách khác: `ipconfig getifaddr en0`.",
+     "ketQua": "\tinet 192.168.1.23 netmask 0xffffff00 broadcast 192.168.1.255"
+    },
+    {
+     "tieuDe": "Xem mọi giao diện, kể cả đang tắt",
+     "lenh": "ifconfig -a",
+     "giai": "Hữu ích khi card mạng không hiện vì đang DOWN."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Command 'ifconfig' not found, but can be installed with: sudo apt install net-tools",
+     "nguyenNhan": "Ubuntu mới không cài net-tools.",
+     "sua": "Dùng `ip addr` (có sẵn) hoặc `sudo apt install net-tools`."
+    },
+    {
+     "loi": "SIOCSIFFLAGS: Operation not permitted",
+     "nguyenNhan": "(Linux) Bật/tắt/đổi giao diện cần quyền root.",
+     "sua": "Chạy với `sudo`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`sudo ifconfig <IF> down` trên card bạn đang dùng để SSH vào sẽ cắt kết nối ngay."
+    }
+   ],
+   "meo": [
+    "macOS in netmask dạng hex: `0xffffff00` = 255.255.255.0 = /24."
+   ],
+   "khacBiet": "Linux: thay bằng `ip addr`, `ip link`. macOS: vẫn là lệnh chính, kèm `ipconfig getifaddr en0`, `networksetup`. Windows: `ipconfig /all`.",
+   "lienQuan": [
+    "ip-addr",
+    "ip-link",
+    "ipconfig",
+    "networksetup",
+    "netstat-linux"
+   ],
+   "muonLam": [
+    "xem ip trên mac",
+    "xem địa chỉ mac",
+    "xem card mạng",
+    "bật tắt card mạng"
+   ],
+   "tuKhoa": [
+    "ifconfig",
+    "net-tools",
+    "interface",
+    "ip address",
+    "en0"
+   ]
+  },
+  {
+   "slug": "nmcli",
+   "ten": "nmcli",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Điều khiển NetworkManager từ terminal: xem kết nối, bắt Wi-Fi, đặt IP tĩnh, bật/tắt mạng.",
+   "moTa": "nmcli là giao diện dòng lệnh của NetworkManager — dịch vụ quản lý mạng mặc định trên Ubuntu Desktop, Fedora, RHEL. Khác với `ip`, thay đổi qua nmcli được lưu thành hồ sơ kết nối (connection) và vẫn còn sau khi khởi động lại. Lệnh chia theo đối tượng: `general`, `device`, `connection`, `radio`.",
+   "lienTuong": "Như trang Cài đặt → Wi-Fi của điện thoại, nhưng gõ bằng lệnh.",
+   "cuPhap": [
+    "nmcli [tuỳ chọn] general|device|connection|radio <lệnh> [tham số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "device status",
+     "giai": "Liệt kê card mạng và trạng thái (connected, disconnected, unavailable)."
+    },
+    {
+     "co": "device wifi list",
+     "giai": "Quét và liệt kê các mạng Wi-Fi xung quanh, kèm cường độ sóng."
+    },
+    {
+     "co": "connection show",
+     "giai": "Liệt kê các hồ sơ kết nối đã lưu (`--active` để chỉ xem đang dùng)."
+    },
+    {
+     "co": "connection up|down <tên>",
+     "giai": "Kích hoạt / ngắt một hồ sơ kết nối."
+    },
+    {
+     "co": "connection modify <tên> <thuộc tính> <giá trị>",
+     "giai": "Sửa hồ sơ, vd đặt IP tĩnh, DNS."
+    },
+    {
+     "co": "-t, --terse",
+     "giai": "Đầu ra gọn, phân tách bằng dấu `:` — dễ dùng trong script."
+    },
+    {
+     "co": "-f, --fields <cột>",
+     "giai": "Chỉ in các cột chỉ định."
+    },
+    {
+     "co": "-a, --ask",
+     "giai": "Hỏi mật khẩu (Wi-Fi…) tương tác thay vì gõ thẳng trên dòng lệnh."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem các card mạng",
+     "lenh": "nmcli device status",
+     "giai": "Cột CONNECTION là hồ sơ đang dùng trên card đó.",
+     "ketQua": "DEVICE  TYPE      STATE         CONNECTION \nwlp2s0  wifi      connected     Nha-Tang-2 \nenp3s0  ethernet  unavailable   --"
+    },
+    {
+     "tieuDe": "Quét Wi-Fi xung quanh",
+     "lenh": "nmcli device wifi list",
+     "giai": "Cột SIGNAL càng cao càng mạnh; dấu `*` là mạng đang nối."
+    },
+    {
+     "tieuDe": "Bắt Wi-Fi, hỏi mật khẩu khi chạy",
+     "lenh": "nmcli --ask device wifi connect \"Nha-Tang-2\"",
+     "giai": "`--ask` để mật khẩu không nằm lại trong lịch sử lệnh."
+    },
+    {
+     "tieuDe": "Đặt IP tĩnh cho một hồ sơ",
+     "lenh": "sudo nmcli connection modify \"Wired connection 1\" ipv4.method manual ipv4.addresses 192.168.1.50/24 ipv4.gateway 192.168.1.1 ipv4.dns \"1.1.1.1 8.8.8.8\"",
+     "giai": "Lưu vào hồ sơ; áp dụng bằng `sudo nmcli connection up \"Wired connection 1\"`."
+    },
+    {
+     "tieuDe": "Liệt kê kết nối đang dùng, dạng script",
+     "lenh": "nmcli -t -f NAME,DEVICE connection show --active",
+     "giai": "Mỗi dòng `TÊN:THIẾT-BỊ`, dễ cắt bằng `cut -d: -f1`.",
+     "ketQua": "Nha-Tang-2:wlp2s0"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: NetworkManager is not running.",
+     "nguyenNhan": "Máy không dùng NetworkManager (Ubuntu Server dùng systemd-networkd + netplan) hoặc dịch vụ đang tắt.",
+     "sua": "Kiểm tra `systemctl status NetworkManager`; trên Ubuntu Server cấu hình mạng bằng netplan thay vì nmcli."
+    },
+    {
+     "loi": "Error: Connection activation failed: Secrets were required, but not provided.",
+     "nguyenNhan": "Sai hoặc thiếu mật khẩu Wi-Fi.",
+     "sua": "Chạy lại với `--ask` để nhập mật khẩu đúng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`nmcli connection down` hoặc sửa IP của kết nối đang dùng để SSH vào sẽ làm rớt phiên ngay. Làm qua console hoặc có đường vào dự phòng."
+    }
+   ],
+   "meo": [
+    "Gõ tắt được: `nmcli d` = device, `nmcli c` = connection.",
+    "Giao diện chữ dễ hơn: `nmtui`."
+   ],
+   "khacBiet": "Chỉ có trên Linux dùng NetworkManager. macOS: `networksetup`. Windows: `netsh wlan` hoặc PowerShell `Get-NetAdapter`.",
+   "lienQuan": [
+    "ip-addr",
+    "ip-route",
+    "resolvectl",
+    "networksetup",
+    "netsh"
+   ],
+   "muonLam": [
+    "kết nối wifi bằng lệnh",
+    "đặt ip tĩnh trên linux",
+    "xem danh sách wifi",
+    "xem trạng thái card mạng"
+   ],
+   "tuKhoa": [
+    "nmcli",
+    "networkmanager",
+    "wifi",
+    "static ip",
+    "connection"
+   ]
+  },
+  {
+   "slug": "nc",
+   "ten": "nc",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Netcat: mở kết nối TCP/UDP thô — kiểm tra cổng có mở không, nghe một cổng, chuyển dữ liệu qua mạng.",
+   "moTa": "nc (netcat) đọc và ghi dữ liệu thẳng qua kết nối TCP hoặc UDP. Việc hay dùng nhất là `nc -zv <máy> <cổng>` để biết cổng có mở không mà không cần telnet. Nó cũng nghe một cổng (`-l`) để thử tường lửa hoặc chép file nhanh giữa hai máy trong mạng nội bộ.",
+   "lienTuong": "Như sợi dây lon sữa bò nối hai đầu: nói gì ở đầu này thì đầu kia nghe y nguyên, không ai dịch hộ.",
+   "cuPhap": [
+    "nc [tuỳ chọn] <máy> <cổng>",
+    "nc -l [tuỳ chọn] <cổng>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-z",
+     "giai": "Chỉ dò xem cổng có nghe không, không gửi dữ liệu."
+    },
+    {
+     "co": "-v",
+     "giai": "In thông báo chi tiết (kết nối thành công/thất bại)."
+    },
+    {
+     "co": "-w <giây>",
+     "giai": "Thời gian chờ kết nối; tránh treo lâu khi tường lửa \"nuốt\" gói."
+    },
+    {
+     "co": "-l",
+     "giai": "Chế độ nghe: chờ kết nối đến ở cổng chỉ định."
+    },
+    {
+     "co": "-u",
+     "giai": "Dùng UDP thay cho TCP."
+    },
+    {
+     "co": "-k",
+     "giai": "Với `-l`: nghe tiếp sau khi một kết nối kết thúc."
+    },
+    {
+     "co": "-n",
+     "giai": "Không phân giải tên miền, chỉ dùng IP."
+    },
+    {
+     "co": "-N",
+     "giai": "(Bản OpenBSD trên Ubuntu) Đóng kết nối khi hết dữ liệu đầu vào. macOS không có cờ này."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cổng SSH của máy chủ có mở không",
+     "lenh": "nc -zv 192.168.1.10 22",
+     "giai": "Thành công là cổng mở; \"Connection refused\" là máy sống nhưng không có dịch vụ ở cổng đó.",
+     "ketQua": "Connection to 192.168.1.10 22 port [tcp/ssh] succeeded!"
+    },
+    {
+     "tieuDe": "Kiểm tra nhiều cổng, có hạn chờ",
+     "lenh": "nc -zv -w 2 127.0.0.1 7999-8001",
+     "giai": "Dò một dải cổng trên chính máy của mình.",
+     "ketQua": "nc: connect to 127.0.0.1 port 7999 (tcp) failed: Connection refused\nConnection to 127.0.0.1 8000 port [tcp/*] succeeded!\nnc: connect to 127.0.0.1 port 8001 (tcp) failed: Connection refused"
+    },
+    {
+     "tieuDe": "Gửi yêu cầu HTTP bằng tay",
+     "lenh": "printf \"GET / HTTP/1.0\\r\\nHost: example.com\\r\\n\\r\\n\" | nc example.com 80",
+     "giai": "Thấy rõ HTTP chỉ là văn bản gửi qua TCP."
+    },
+    {
+     "tieuDe": "Mở cổng nghe để thử tường lửa",
+     "lenh": "nc -lv 9000",
+     "giai": "Chạy trên máy A, rồi `nc -zv <IP máy A> 9000` từ máy B: nối được nghĩa là tường lửa đã mở cổng 9000. Bấm Ctrl+C để tắt."
+    },
+    {
+     "tieuDe": "Chép file nhanh trong mạng nhà (máy nhận)",
+     "lenh": "nc -l 9000 > backup.tar.gz",
+     "giai": "Máy gửi chạy `nc -N 192.168.1.20 9000 < backup.tar.gz` (Ubuntu). Dữ liệu KHÔNG mã hoá — chỉ dùng trong mạng tin cậy; ngoài ra dùng `scp`/`rsync`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "nc: connect to 127.0.0.1 port 8001 (tcp) failed: Connection refused",
+     "nguyenNhan": "Máy đích trả lời nhưng không có chương trình nghe ở cổng đó.",
+     "sua": "Khởi động dịch vụ, hoặc kiểm tra nó nghe đúng cổng/đúng địa chỉ bằng `ss -tlnp` trên máy đích."
+    },
+    {
+     "loi": "Lệnh treo rất lâu rồi mới báo timed out",
+     "nguyenNhan": "Tường lửa bỏ (DROP) gói nên không có phản hồi nào.",
+     "sua": "Thêm `-w 3`. Treo = bị chặn ở tường lửa; refused = qua được tường lửa nhưng không có dịch vụ."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`nc -l` mở một cổng không xác thực, không mã hoá. Chỉ mở tạm trong mạng của mình và tắt ngay sau khi thử; chỉ dò cổng máy của mình hoặc máy được phép."
+    }
+   ],
+   "meo": [
+    "Ubuntu có nhiều bản netcat; `nc -h` dòng đầu cho biết đang dùng bản nào (OpenBSD hay traditional)."
+   ],
+   "khacBiet": "Ubuntu mặc định là netcat-openbsd; macOS có bản BSD riêng (không có `-N`, có `-G` hạn chờ kết nối). Windows không có sẵn: dùng PowerShell `Test-NetConnection <máy> -Port <cổng>` để kiểm tra cổng.",
+   "lienQuan": [
+    "telnet",
+    "socat",
+    "ss",
+    "nmap",
+    "test-netconnection",
+    "curl"
+   ],
+   "muonLam": [
+    "kiểm tra cổng có mở không",
+    "mở cổng để thử tường lửa",
+    "gửi dữ liệu qua tcp",
+    "chép file qua mạng lan nhanh"
+   ],
+   "tuKhoa": [
+    "nc",
+    "netcat",
+    "port check",
+    "tcp",
+    "udp",
+    "listen"
+   ]
+  },
+  {
+   "slug": "telnet",
+   "ten": "telnet",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở kết nối TCP tương tác tới một cổng — ngày nay chủ yếu để thử xem cổng có mở không.",
+   "moTa": "telnet ban đầu là giao thức đăng nhập từ xa, nhưng gửi mọi thứ (kể cả mật khẩu) dạng chữ thô nên đã bị SSH thay thế. Ngày nay telnet chủ yếu dùng để mở kết nối tới một cổng rồi gõ lệnh văn bản (SMTP, Redis, HTTP) hoặc chỉ để biết cổng có mở. Thoát bằng tổ hợp Ctrl+] rồi gõ `quit`.",
+   "lienTuong": "Như gõ cửa một phòng rồi nói chuyện trực tiếp qua khe cửa, không có phong bì kín nào cả.",
+   "cuPhap": [
+    "telnet <máy> [cổng]"
+   ],
+   "tuyChon": [
+    {
+     "co": "<máy> <cổng>",
+     "giai": "Nối tới cổng chỉ định (mặc định 23 nếu bỏ trống)."
+    },
+    {
+     "co": "-4",
+     "giai": "Chỉ dùng IPv4."
+    },
+    {
+     "co": "-6",
+     "giai": "Chỉ dùng IPv6."
+    },
+    {
+     "co": "Ctrl+] rồi quit",
+     "giai": "Thoát phiên telnet đang mở (ký tự thoát được in khi kết nối: \"Escape character is '^]'\")."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Thử cổng web trong máy",
+     "lenh": "telnet 127.0.0.1 8000",
+     "giai": "Thấy \"Connected\" là cổng mở; gõ `GET / HTTP/1.0` rồi Enter hai lần để nhận trang.",
+     "ketQua": "Trying 127.0.0.1...\nConnected to 127.0.0.1.\nEscape character is '^]'."
+    },
+    {
+     "tieuDe": "Cổng không có dịch vụ",
+     "lenh": "telnet 127.0.0.1 8001",
+     "giai": "Máy sống nhưng không có gì nghe ở cổng 8001.",
+     "ketQua": "Trying 127.0.0.1...\ntelnet: Unable to connect to remote host: Connection refused"
+    },
+    {
+     "tieuDe": "Kiểm tra máy chủ mail",
+     "lenh": "telnet mail.example.com 25",
+     "giai": "Máy chủ SMTP sẽ chào bằng dòng bắt đầu `220`. Nhiều nhà mạng/cloud chặn cổng 25 đi ra."
+    },
+    {
+     "tieuDe": "Thử Redis trong mạng nội bộ",
+     "lenh": "telnet 192.168.1.30 6379",
+     "giai": "Gõ `PING`, Redis trả `+PONG`. Nếu không cần đăng nhập mà vẫn vào được là Redis đang mở quá rộng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "telnet: Unable to connect to remote host: Connection refused",
+     "nguyenNhan": "Không có dịch vụ nghe ở cổng đó.",
+     "sua": "Kiểm tra dịch vụ chạy chưa, nghe đúng cổng/địa chỉ chưa (`ss -tlnp` trên máy đích)."
+    },
+    {
+     "loi": "zsh: command not found: telnet",
+     "nguyenNhan": "macOS (từ High Sierra) và nhiều bản Linux tối giản đã bỏ telnet.",
+     "sua": "macOS: `brew install telnet`; Ubuntu: `sudo apt install telnet`; hoặc dùng `nc -zv <máy> <cổng>`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Không dùng telnet để đăng nhập máy chủ: mật khẩu đi dạng chữ thô, ai nghe lén mạng cũng đọc được. Đăng nhập từ xa luôn dùng SSH."
+    }
+   ],
+   "khacBiet": "Windows có telnet client nhưng phải bật trong \"Turn Windows features on or off\"; kiểm tra cổng nhanh hơn bằng `Test-NetConnection <máy> -Port <cổng>`.",
+   "lienQuan": [
+    "nc",
+    "ssh",
+    "socat",
+    "curl",
+    "test-netconnection"
+   ],
+   "muonLam": [
+    "kiểm tra cổng có mở không",
+    "thử kết nối smtp",
+    "gõ lệnh trực tiếp vào cổng tcp"
+   ],
+   "tuKhoa": [
+    "telnet",
+    "port",
+    "tcp",
+    "smtp",
+    "plaintext"
+   ]
+  },
+  {
+   "slug": "tcpdump",
+   "ten": "tcpdump",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Bắt và xem gói tin đi qua card mạng theo bộ lọc — soi tận nơi xem dữ liệu có thật sự tới máy không.",
+   "moTa": "tcpdump bắt gói tin trên một giao diện mạng và in tóm tắt từng gói: thời gian, nguồn, đích, cờ TCP, độ dài. Bộ lọc BPF (`host`, `port`, `tcp`, `and`, `not`…) giúp chỉ giữ đúng luồng cần xem. Kết quả lưu được ra file `.pcap` để mở bằng Wireshark/tshark.",
+   "lienTuong": "Như camera ở cổng bưu cục: ghi lại từng kiện hàng ra vào, ghi ai gửi, gửi đi đâu, nặng bao nhiêu.",
+   "cuPhap": [
+    "sudo tcpdump [tuỳ chọn] [biểu-thức-lọc]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-i <giao diện>",
+     "giai": "Chọn card mạng (`eth0`, `en0`, `lo`; `any` = mọi card trên Linux)."
+    },
+    {
+     "co": "-n / -nn",
+     "giai": "`-n` không tra tên IP; `-nn` không tra cả tên cổng. Nên luôn dùng để đọc rõ và nhanh hơn."
+    },
+    {
+     "co": "-c <số>",
+     "giai": "Bắt đủ số gói rồi dừng."
+    },
+    {
+     "co": "-w <file.pcap>",
+     "giai": "Ghi gói ra file thay vì in ra màn hình."
+    },
+    {
+     "co": "-r <file.pcap>",
+     "giai": "Đọc lại file đã ghi (không cần sudo)."
+    },
+    {
+     "co": "-A",
+     "giai": "In nội dung gói dạng ASCII — xem được HTTP không mã hoá."
+    },
+    {
+     "co": "-X",
+     "giai": "In nội dung gói dạng hex + ASCII."
+    },
+    {
+     "co": "-D",
+     "giai": "Liệt kê các giao diện bắt được."
+    },
+    {
+     "co": "-v",
+     "giai": "Chi tiết hơn (TTL, độ dài IP…); `-vv`, `-vvv` chi tiết nữa."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê card bắt được",
+     "lenh": "sudo tcpdump -D",
+     "giai": "Biết tên card trước khi bắt.",
+     "ketQua": "1.eth0 [Up, Running, Connected]\n2.any (Pseudo-device that captures on all interfaces) [Up, Running]\n3.lo [Up, Running, Loopback]"
+    },
+    {
+     "tieuDe": "Xem bắt tay TCP tới ứng dụng của mình",
+     "lenh": "sudo tcpdump -i lo -nn -c 4 \"tcp port 8000\"",
+     "giai": "`[S]` = SYN, `[S.]` = SYN-ACK, `[.]` = ACK, `[P.]` = có dữ liệu. Thấy SYN mà không có SYN-ACK ⇒ ứng dụng không nghe hoặc tường lửa chặn.",
+     "ketQua": "listening on lo, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n19:26:53.102315 IP 127.0.0.1.48212 > 127.0.0.1.8000: Flags [S], seq 2086234910, win 65495, options [mss 65495,sackOK,TS val 2631006869 ecr 0,nop,wscale 10], length 0\n19:26:53.102328 IP 127.0.0.1.8000 > 127.0.0.1.48212: Flags [S.], seq 1683476324, ack 2086234911, win 65483, options [mss 65495,sackOK,TS val 2457906185 ecr 2631006869,nop,wscale 10], length 0\n19:26:53.102336 IP 127.0.0.1.48212 > 127.0.0.1.8000: Flags [.], ack 1, win 64, options [nop,nop,TS val 2631006869 ecr 2457906185], length 0\n19:26:53.102378 IP 127.0.0.1.48212 > 127.0.0.1.8000: Flags [P.], seq 1:78, ack 1, win 64, options [nop,nop,TS val 2631006869 ecr 2457906185], length 77\n4 packets captured"
+    },
+    {
+     "tieuDe": "Xem truy vấn DNS máy đang gửi",
+     "lenh": "sudo tcpdump -i any -nn port 53",
+     "giai": "Biết ứng dụng đang hỏi tên miền nào, hỏi máy chủ DNS nào."
+    },
+    {
+     "tieuDe": "Bắt lưu lượng với một máy, bỏ qua SSH của chính mình",
+     "lenh": "sudo tcpdump -i eth0 -nn host 203.0.113.10 and not port 22",
+     "giai": "Khi đang SSH vào máy chủ, luôn loại cổng 22 để màn hình không ngập gói của chính phiên SSH."
+    },
+    {
+     "tieuDe": "Ghi ra file để mở bằng Wireshark",
+     "lenh": "sudo tcpdump -i eth0 -nn -c 2000 -w /tmp/cap.pcap port 443",
+     "giai": "Đọc lại: `tcpdump -nn -r /tmp/cap.pcap` hoặc mở bằng Wireshark/tshark."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "tcpdump: eth0: You don't have permission to perform this capture on that device",
+     "nguyenNhan": "Bắt gói cần quyền root (hoặc capability CAP_NET_RAW).",
+     "sua": "Chạy với `sudo`."
+    },
+    {
+     "loi": "tcpdump: eth1: No such device exists",
+     "nguyenNhan": "Tên card mạng không đúng.",
+     "sua": "Xem danh sách bằng `sudo tcpdump -D` hoặc `ip -br link`."
+    },
+    {
+     "loi": "Bắt được gói nhưng không đọc được nội dung",
+     "nguyenNhan": "Lưu lượng HTTPS/TLS đã mã hoá — đó là điều tốt.",
+     "sua": "Chỉ xem được đầu gói (IP, cổng, SNI). Gỡ lỗi nội dung thì bật log ở ứng dụng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Chỉ bắt gói trên máy và mạng của mình hoặc được phép bằng văn bản; nghe lén mạng người khác là vi phạm pháp luật. File .pcap có thể chứa cookie, token, mật khẩu không mã hoá — không gửi lung tung, xoá khi xong việc."
+    }
+   ],
+   "meo": [
+    "Bộ lọc nên bọc trong nháy kép để shell không hiểu nhầm dấu ngoặc: `\"tcp port 80 and (host 192.168.1.5 or host 192.168.1.6)\"`."
+   ],
+   "khacBiet": "macOS có sẵn tcpdump; card thường là `en0`, không có `-i any` như Linux (bản mới có `pktap`). Windows: dùng Wireshark, `pktmon`, hoặc tcpdump trong WSL.",
+   "lienQuan": [
+    "tshark",
+    "ss",
+    "nc",
+    "nmap",
+    "ip-link"
+   ],
+   "muonLam": [
+    "bắt gói tin mạng",
+    "xem request có tới máy chủ không",
+    "xem truy vấn dns",
+    "lưu file pcap mở bằng wireshark"
+   ],
+   "tuKhoa": [
+    "tcpdump",
+    "packet capture",
+    "pcap",
+    "bpf",
+    "sniffer",
+    "wireshark"
+   ]
+  },
+  {
+   "slug": "nmap",
+   "ten": "nmap",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Quét cổng và dịch vụ để kiểm tra máy/mạng CỦA MÌNH đang lộ ra những gì — chỉ quét khi được phép.",
+   "moTa": "nmap gửi gói thăm dò tới các cổng của một máy hay cả dải mạng và cho biết cổng nào open, closed hay filtered (bị tường lửa chặn). Quản trị viên dùng nó để kiểm kê dịch vụ, xác nhận tường lửa đúng ý, và tìm thiết bị lạ trong mạng nhà. Quét máy của người khác khi chưa được phép có thể vi phạm pháp luật và điều khoản của nhà mạng/cloud.",
+   "lienTuong": "Như đi một vòng quanh nhà mình kiểm tra cửa nào đang mở, cửa sổ nào chưa chốt — chứ không phải đi thử cửa nhà hàng xóm.",
+   "cuPhap": [
+    "nmap [kiểu quét] [tuỳ chọn] <đích>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-p <cổng>",
+     "giai": "Chọn cổng: `-p 22,80,443`, `-p 1-1024`, `-p-` (cả 65535 cổng)."
+    },
+    {
+     "co": "-F",
+     "giai": "Quét nhanh 100 cổng phổ biến nhất (mặc định là 1000)."
+    },
+    {
+     "co": "-sV",
+     "giai": "Hỏi thêm để đoán tên và phiên bản dịch vụ trên cổng mở (xem mục `nmap -sV`)."
+    },
+    {
+     "co": "-sn",
+     "giai": "Chỉ dò máy nào đang bật trong dải mạng, không quét cổng."
+    },
+    {
+     "co": "-sT",
+     "giai": "Quét bằng kết nối TCP đầy đủ — kiểu mặc định khi không có quyền root."
+    },
+    {
+     "co": "-Pn",
+     "giai": "Bỏ bước kiểm tra máy có sống không, quét luôn (khi máy chặn ping)."
+    },
+    {
+     "co": "--open",
+     "giai": "Chỉ in các cổng đang mở."
+    },
+    {
+     "co": "-n",
+     "giai": "Không tra DNS ngược, chạy nhanh hơn."
+    },
+    {
+     "co": "-oN <file>",
+     "giai": "Lưu kết quả ra file văn bản (`-oX` cho XML)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Quét chính máy mình",
+     "lenh": "nmap localhost",
+     "giai": "Xem máy đang mở những cổng nào — nhiều khi lộ ra dịch vụ quên tắt."
+    },
+    {
+     "tieuDe": "Quét vài cổng của máy chủ của mình, kèm phiên bản",
+     "lenh": "nmap -sV -p 8000,5201 127.0.0.1",
+     "giai": "STATE `open` là có dịch vụ nghe và không bị chặn.",
+     "ketQua": "Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-11-29 19:21 UTC\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.000067s latency).\n\nPORT     STATE SERVICE VERSION\n5201/tcp open  iperf3\n8000/tcp open  http    SimpleHTTPServer 0.6 (Python 3.12.3)\n\nService detection performed. Please report any incorrect results at https://nmap.org/submit/ .\nNmap done: 1 IP address (1 host up) scanned in 6.23 seconds"
+    },
+    {
+     "tieuDe": "Tìm thiết bị lạ trong mạng nhà",
+     "lenh": "sudo nmap -sn 192.168.1.0/24",
+     "giai": "Liệt kê máy đang bật trong mạng nhà bạn; có root thì thấy cả MAC và hãng sản xuất.",
+     "ketQua": "Nmap scan report for 192.168.1.1\nHost is up (0.0021s latency).\nMAC Address: A4:2B:B0:12:34:56 (TP-Link Technologies)\nNmap scan report for 192.168.1.23\nHost is up.\nNmap done: 256 IP addresses (2 hosts up) scanned in 2.41 seconds"
+    },
+    {
+     "tieuDe": "Kiểm tra tường lửa VPS của mình chỉ mở đúng cổng",
+     "lenh": "nmap -Pn --open -p 1-1024 203.0.113.10",
+     "giai": "Chạy từ máy bên ngoài tới VPS CỦA BẠN (thay IP thật). Kỳ vọng chỉ thấy 22, 80, 443."
+    },
+    {
+     "tieuDe": "Lưu kết quả để so sánh lần sau",
+     "lenh": "nmap -F -oN quet-$(date +%F).txt 192.168.1.10",
+     "giai": "So hai file bằng `diff` để phát hiện cổng mới mở bất thường."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn",
+     "nguyenNhan": "Máy chặn gói thăm dò ban đầu nên nmap tưởng máy tắt.",
+     "sua": "Thêm `-Pn` để bỏ bước dò máy sống."
+    },
+    {
+     "loi": "You requested a scan type which requires root privileges.",
+     "nguyenNhan": "Các kiểu như `-sS`, `-O`, `-sU` cần quyền root.",
+     "sua": "Chạy với `sudo`, hoặc dùng `-sT` không cần root."
+    },
+    {
+     "loi": "Mọi cổng đều \"filtered\"",
+     "nguyenNhan": "Tường lửa bỏ gói không trả lời.",
+     "sua": "Đó là kết quả mong muốn cho cổng không dùng; kiểm tra cổng cần mở có đúng quy tắc tường lửa không."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "CHỈ quét máy và mạng của chính bạn, hoặc khi có giấy phép bằng văn bản của chủ hệ thống. Quét máy người khác có thể vi phạm pháp luật, điều khoản của nhà mạng/cloud và khiến IP của bạn bị chặn."
+    }
+   ],
+   "meo": [
+    "Muốn tập quét hợp pháp: dựng máy ảo/container của chính mình, hoặc dùng `scanme.nmap.org` — máy mà dự án Nmap cho phép quét ở mức nhẹ."
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install nmap`; macOS: `brew install nmap`; Windows có bộ cài chính thức kèm giao diện Zenmap. Trên macOS/Linux, không có sudo thì nmap tự lùi về `-sT`.",
+   "lienQuan": [
+    "nmap-sv",
+    "nc",
+    "ss-tulpn",
+    "ufw",
+    "tcpdump"
+   ],
+   "muonLam": [
+    "kiểm tra máy chủ mở những cổng nào",
+    "tìm thiết bị lạ trong mạng nhà",
+    "kiểm tra tường lửa vps",
+    "quét cổng máy của mình"
+   ],
+   "tuKhoa": [
+    "nmap",
+    "port scan",
+    "network audit",
+    "open ports",
+    "host discovery"
+   ]
+  },
+  {
+   "slug": "iperf3",
+   "ten": "iperf3",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đo băng thông thật giữa hai máy (TCP/UDP): mạng LAN, Wi-Fi hay đường nối hai máy chủ nhanh tới đâu.",
+   "moTa": "iperf3 chạy theo cặp: một máy làm server (`-s`), máy kia làm client (`-c`) và đẩy dữ liệu trong một khoảng thời gian rồi báo tốc độ. Khác trang speedtest, nó đo đúng đường nối giữa HAI máy của bạn. Đổi chiều bằng `-R`, chạy nhiều luồng song song bằng `-P`, đo UDP (mất gói, jitter) bằng `-u`.",
+   "lienTuong": "Như cho xe tải chạy thử trên con đường giữa hai kho của mình để biết đường chở được bao nhiêu hàng mỗi giây.",
+   "cuPhap": [
+    "iperf3 -s [tuỳ chọn]",
+    "iperf3 -c <server> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-s, --server",
+     "giai": "Chạy chế độ server, nghe cổng 5201 mặc định."
+    },
+    {
+     "co": "-c, --client <máy>",
+     "giai": "Chạy chế độ client, nối tới server."
+    },
+    {
+     "co": "-t, --time <giây>",
+     "giai": "Thời gian đo (mặc định 10 giây)."
+    },
+    {
+     "co": "-P, --parallel <n>",
+     "giai": "Số luồng song song — đường nhanh thường cần nhiều luồng mới đầy."
+    },
+    {
+     "co": "-R, --reverse",
+     "giai": "Đảo chiều: server gửi, client nhận (đo chiều tải xuống)."
+    },
+    {
+     "co": "-u, --udp",
+     "giai": "Đo bằng UDP; kèm `-b` đặt tốc độ gửi, báo thêm jitter và % mất gói."
+    },
+    {
+     "co": "-b, --bitrate <tốc độ>",
+     "giai": "Tốc độ mục tiêu, vd `-b 100M`."
+    },
+    {
+     "co": "-p, --port <cổng>",
+     "giai": "Đổi cổng (cả server lẫn client)."
+    },
+    {
+     "co": "-1, --one-off",
+     "giai": "(Server) Phục vụ một lần đo rồi tự thoát — đỡ quên tắt."
+    },
+    {
+     "co": "-J, --json",
+     "giai": "Xuất kết quả JSON."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bật server trên máy A (một lần)",
+     "lenh": "iperf3 -s -1",
+     "giai": "Máy A chờ một lượt đo rồi tự thoát.",
+     "ketQua": "-----------------------------------------------------------\nServer listening on 5201 (test #1)\n-----------------------------------------------------------"
+    },
+    {
+     "tieuDe": "Đo từ máy B tới máy A",
+     "lenh": "iperf3 -c 192.168.1.10",
+     "giai": "Dòng `sender`/`receiver` cuối là kết quả trung bình. Wi-Fi tốt vài trăm Mbit/s; dây LAN gigabit khoảng 940 Mbits/sec."
+    },
+    {
+     "tieuDe": "Ví dụ kết quả (đo trong cùng máy)",
+     "lenh": "iperf3 -c 127.0.0.1 -t 2",
+     "giai": "Qua loopback rất nhanh vì không đi qua card thật. Cột Retr là số gói TCP phải gửi lại.",
+     "ketQua": "[ ID] Interval           Transfer     Bitrate         Retr\n[  5]   0.00-2.00   sec  18.4 GBytes  79.2 Gbits/sec    0             sender\n[  5]   0.00-2.00   sec  18.4 GBytes  79.2 Gbits/sec                  receiver\n\niperf Done."
+    },
+    {
+     "tieuDe": "Đo chiều ngược lại, 4 luồng",
+     "lenh": "iperf3 -c 192.168.1.10 -R -P 4",
+     "giai": "So hai chiều để biết lỗi nằm ở chiều gửi hay chiều nhận."
+    },
+    {
+     "tieuDe": "Đo UDP cho gọi video/VoIP",
+     "lenh": "iperf3 -c 192.168.1.10 -u -b 50M -t 20",
+     "giai": "Xem cột Jitter và Lost/Total: mất gói > 1% là cuộc gọi sẽ giật."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused",
+     "nguyenNhan": "Server chưa chạy, chạy cổng khác, hoặc tường lửa chặn 5201.",
+     "sua": "Chạy `iperf3 -s` trên máy kia; mở tạm cổng 5201 trong mạng nội bộ (vd `sudo ufw allow from 192.168.1.0/24 to any port 5201 proto tcp`)."
+    },
+    {
+     "loi": "iperf3: error - the server is busy running a test. try again later",
+     "nguyenNhan": "Server iperf3 chỉ phục vụ một lượt đo tại một thời điểm.",
+     "sua": "Chờ lượt kia xong, hoặc chạy thêm server ở cổng khác (`-p`)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`iperf3 -s` mở cổng 5201 cho mọi máy gọi tới. Chỉ chạy trong mạng của mình, tắt khi đo xong (hoặc dùng `-1`). Đo lâu trên đường 4G/cloud tính tiền theo GB sẽ tốn dung lượng."
+    }
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install iperf3`; macOS: `brew install iperf3`. iperf3 không tương thích với iperf2 (lệnh `iperf`) — hai đầu phải cùng bản.",
+   "lienQuan": [
+    "ping",
+    "mtr",
+    "ethtool",
+    "nc",
+    "ufw"
+   ],
+   "muonLam": [
+    "đo tốc độ mạng lan",
+    "đo băng thông giữa hai máy chủ",
+    "kiểm tra wifi nhanh bao nhiêu",
+    "đo mất gói udp"
+   ],
+   "tuKhoa": [
+    "iperf3",
+    "bandwidth",
+    "throughput",
+    "speed test",
+    "lan"
+   ]
+  },
+  {
+   "slug": "ethtool",
+   "ten": "ethtool",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Xem và chỉnh thông số phần cứng của card mạng: tốc độ, duplex, driver, bộ đếm lỗi, offload.",
+   "moTa": "ethtool nói chuyện thẳng với driver card mạng trên Linux. Nó cho biết card đang chạy 100 Mb/s hay 1000 Mb/s, full hay half duplex, có tín hiệu không, driver và firmware nào. Khi mạng chậm bất thường, ethtool thường là nơi lộ ra cáp hỏng (tụt xuống 100Mb/s) hoặc lỗi CRC tăng dần.",
+   "lienTuong": "Như mở nắp ca-pô xem đồng hồ động cơ: đang chạy số mấy, vòng tua bao nhiêu, đèn báo lỗi nào đang sáng.",
+   "cuPhap": [
+    "ethtool [tuỳ chọn] <giao-diện>"
+   ],
+   "tuyChon": [
+    {
+     "co": "(không cờ)",
+     "giai": "`ethtool <IF>`: tốc độ, duplex, tự thương lượng (auto-negotiation), có tín hiệu (Link detected)."
+    },
+    {
+     "co": "-i, --driver",
+     "giai": "Tên driver, phiên bản, firmware, địa chỉ bus PCI."
+    },
+    {
+     "co": "-S, --statistics",
+     "giai": "Bộ đếm chi tiết của driver (lỗi CRC, rớt gói…). Tên bộ đếm tuỳ driver."
+    },
+    {
+     "co": "-k, --show-features",
+     "giai": "Xem các tính năng offload (TSO, GRO, checksum…) đang bật/tắt."
+    },
+    {
+     "co": "-K, --features",
+     "giai": "Bật/tắt tính năng offload, vd `-K eth0 gro off` (cần sudo)."
+    },
+    {
+     "co": "-s, --change",
+     "giai": "Đổi tốc độ/duplex/autoneg (cần sudo)."
+    },
+    {
+     "co": "-p, --identify",
+     "giai": "Nháy đèn cổng mạng vài giây để tìm đúng cổng trên máy chủ nhiều cổng."
+    },
+    {
+     "co": "-P, --show-permaddr",
+     "giai": "In địa chỉ MAC gốc của phần cứng (kể cả khi MAC đã bị đổi)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Card đang chạy tốc độ bao nhiêu",
+     "lenh": "ethtool enp3s0 | grep -E \"Speed|Duplex|Link detected\"",
+     "giai": "Card gigabit mà thấy `Speed: 100Mb/s` ⇒ nghi cáp (thiếu lõi), đầu cắm hoặc cổng switch.",
+     "ketQua": "\tSpeed: 1000Mb/s\n\tDuplex: Full\n\tLink detected: yes"
+    },
+    {
+     "tieuDe": "Xem driver của card",
+     "lenh": "ethtool -i eth0",
+     "giai": "Cần khi tra lỗi driver hoặc cập nhật firmware. Ví dụ dưới là card ảo `veth` trong container.",
+     "ketQua": "driver: veth\nversion: 1.0\nfirmware-version: \nexpansion-rom-version: \nbus-info: \nsupports-statistics: yes\nsupports-test: no\nsupports-eeprom-access: no\nsupports-register-dump: no\nsupports-priv-flags: no"
+    },
+    {
+     "tieuDe": "Lọc bộ đếm lỗi",
+     "lenh": "ethtool -S enp3s0 | grep -iE \"err|drop|crc\"",
+     "giai": "Chạy hai lần cách nhau vài phút: số tăng ⇒ lỗi đang xảy ra."
+    },
+    {
+     "tieuDe": "Nháy đèn để tìm cổng",
+     "lenh": "sudo ethtool -p enp3s0 10",
+     "giai": "Đèn cổng enp3s0 nháy 10 giây — tìm đúng cổng trong tủ máy (nếu card hỗ trợ)."
+    },
+    {
+     "tieuDe": "Xem offload",
+     "lenh": "ethtool -k eth0 | grep -E \"segmentation|receive-offload\"",
+     "giai": "Đôi khi phải tắt GRO/TSO khi bắt gói bằng tcpdump để thấy gói đúng kích thước thật."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "netlink error: Operation not permitted",
+     "nguyenNhan": "Lệnh đọc/ghi cần quyền root, hoặc đang chạy trong container không có quyền quản trị mạng.",
+     "sua": "Chạy với `sudo` trên máy thật."
+    },
+    {
+     "loi": "Speed: Unknown! / Duplex: Unknown! (255)",
+     "nguyenNhan": "Card không có tín hiệu (rút cáp) hoặc là card ảo không báo tốc độ.",
+     "sua": "Kiểm tra cáp, đèn cổng; với máy ảo thì đây là bình thường."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`ethtool -s` (đổi tốc độ/duplex) và `-K` (offload) có thể làm card mất kết nối hoặc giảm hiệu năng. Trên máy chủ từ xa chỉ làm khi có console dự phòng."
+    }
+   ],
+   "khacBiet": "Chỉ có trên Linux (`sudo apt install ethtool` nếu thiếu). macOS: `ifconfig en0` (dòng media) hoặc `networksetup -getMedia \"Ethernet\"`. Windows: `Get-NetAdapter | Format-List Name,LinkSpeed`.",
+   "lienQuan": [
+    "ip-link",
+    "iperf3",
+    "tcpdump",
+    "lspci",
+    "dmesg"
+   ],
+   "muonLam": [
+    "xem tốc độ card mạng",
+    "kiểm tra card mạng có lỗi không",
+    "xem driver card mạng",
+    "tìm cổng mạng trên máy chủ"
+   ],
+   "tuKhoa": [
+    "ethtool",
+    "nic",
+    "link speed",
+    "duplex",
+    "driver",
+    "offload"
+   ]
+  },
+  {
+   "slug": "resolvectl",
+   "ten": "resolvectl",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem và điều khiển systemd-resolved: máy đang dùng DNS nào, xoá bộ đệm DNS, tra tên qua trình phân giải.",
+   "moTa": "Trên Ubuntu và nhiều bản Linux dùng systemd, mọi truy vấn DNS đi qua dịch vụ systemd-resolved (địa chỉ 127.0.0.53). resolvectl cho biết DNS thật mà từng card đang dùng, tra tên giống hệt cách ứng dụng tra, và xoá bộ đệm khi vừa đổi bản ghi. File `/etc/resolv.conf` khi đó chỉ trỏ về 127.0.0.53 nên đọc nó không thấy DNS thật.",
+   "lienTuong": "Như lễ tân toà nhà nhận mọi cuộc gọi hỏi đường rồi chuyển tiếp: muốn biết thật sự đang hỏi tổng đài nào thì phải hỏi lễ tân.",
+   "cuPhap": [
+    "resolvectl [tuỳ chọn] <lệnh> [tham số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "status [giao diện]",
+     "giai": "DNS hiện tại toàn cục và theo từng card, kèm chế độ DNSSEC, DNS-over-TLS."
+    },
+    {
+     "co": "query <tên|IP>",
+     "giai": "Tra tên/IP qua systemd-resolved (đúng đường ứng dụng dùng)."
+    },
+    {
+     "co": "flush-caches",
+     "giai": "Xoá bộ đệm DNS cục bộ."
+    },
+    {
+     "co": "statistics",
+     "giai": "Số truy vấn, tỉ lệ trúng bộ đệm."
+    },
+    {
+     "co": "dns [giao diện] [máy chủ...]",
+     "giai": "Xem hoặc đặt DNS cho một card — chỉ tạm thời, mất khi khởi động lại hoặc mạng kết nối lại."
+    },
+    {
+     "co": "-t, --type=<loại>",
+     "giai": "Loại bản ghi khi dùng `query`, vd `-t MX`."
+    },
+    {
+     "co": "-i, --interface=<IF>",
+     "giai": "Chỉ tra qua một card."
+    },
+    {
+     "co": "--cache=no",
+     "giai": "Bỏ qua bộ đệm, hỏi thẳng máy chủ DNS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Máy đang dùng DNS nào",
+     "lenh": "resolvectl status",
+     "giai": "Dòng Current DNS Server của từng Link là DNS thật đang dùng.",
+     "ketQua": "Global\n         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n  resolv.conf mode: stub\n\nLink 2 (enp3s0)\n    Current Scopes: DNS\n         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\nCurrent DNS Server: 192.168.1.1\n       DNS Servers: 192.168.1.1"
+    },
+    {
+     "tieuDe": "Tra tên qua trình phân giải hệ thống",
+     "lenh": "resolvectl query example.com",
+     "giai": "Kết quả cho biết tra qua card nào, mất bao lâu, có lấy từ bộ đệm không.",
+     "ketQua": "example.com: 172.66.147.243                     -- link: enp3s0\n             104.20.23.154                      -- link: enp3s0\n\n-- Information acquired via protocol DNS in 23.4ms.\n-- Data is authenticated: no; Data was acquired via local or encrypted transport: no\n-- Data from: network"
+    },
+    {
+     "tieuDe": "Xoá bộ đệm DNS sau khi đổi bản ghi",
+     "lenh": "sudo resolvectl flush-caches",
+     "giai": "Máy sẽ hỏi lại từ đầu thay vì dùng câu trả lời cũ đang lưu."
+    },
+    {
+     "tieuDe": "Tra bản ghi MX",
+     "lenh": "resolvectl query -t MX example.com",
+     "giai": "Giống `dig MX` nhưng đi qua systemd-resolved."
+    },
+    {
+     "tieuDe": "Đặt tạm DNS cho một card",
+     "lenh": "sudo resolvectl dns enp3s0 1.1.1.1 8.8.8.8",
+     "giai": "Muốn giữ lâu: khai `nameservers` trong netplan hoặc `DNS=` trong `/etc/systemd/resolved.conf`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Sửa /etc/resolv.conf xong một lúc sau bị ghi đè",
+     "nguyenNhan": "File đó là liên kết do systemd-resolved quản lý.",
+     "sua": "Đặt DNS trong netplan (`nameservers:`) hoặc `/etc/systemd/resolved.conf` rồi `sudo systemctl restart systemd-resolved`."
+    },
+    {
+     "loi": "`dig` báo SERVER: 127.0.0.53 thay vì DNS của router",
+     "nguyenNhan": "Bình thường: 127.0.0.53 là trình phân giải cục bộ, nó chuyển tiếp lên DNS thật.",
+     "sua": "Xem DNS thật bằng `resolvectl status`; muốn hỏi thẳng thì `dig @1.1.1.1 <tên>`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trình duyệt và Docker có bộ đệm DNS riêng; xoá bộ đệm hệ thống không xoá được bộ đệm của chúng."
+   ],
+   "khacBiet": "Chỉ có trên Linux dùng systemd-resolved (Ubuntu, Fedora…). macOS xoá bộ đệm: `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`. Windows: `ipconfig /flushdns`, `Get-DnsClientServerAddress`.",
+   "lienQuan": [
+    "dig",
+    "nslookup",
+    "nmcli",
+    "dscacheutil",
+    "ipconfig"
+   ],
+   "muonLam": [
+    "xem máy đang dùng dns nào",
+    "xoá cache dns trên ubuntu",
+    "đổi dns trên linux",
+    "tra tên miền qua systemd"
+   ],
+   "tuKhoa": [
+    "resolvectl",
+    "systemd-resolved",
+    "dns cache",
+    "flush dns",
+    "127.0.0.53"
+   ]
+  },
+  {
+   "slug": "socat",
+   "ten": "socat",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Nối hai \"đầu\" bất kỳ (TCP, UDP, Unix socket, file, TLS, bàn phím) thành một đường ống hai chiều.",
+   "moTa": "socat là netcat nâng cấp: nó nhận hai địa chỉ và chuyển dữ liệu qua lại giữa chúng. Một địa chỉ có thể là cổng TCP, Unix socket (như `/var/run/docker.sock`), kết nối TLS, file hay STDIO. Việc hay làm: chuyển tiếp cổng tạm thời, nói chuyện với Unix socket, và xem nội dung truyền qua bằng `-v`.",
+   "lienTuong": "Như ống nối đa năng của thợ nước: đầu này ren to, đầu kia ren nhỏ, vẫn nối khít cho nước chảy hai chiều.",
+   "cuPhap": [
+    "socat [tuỳ chọn] <địa-chỉ-1> <địa-chỉ-2>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-d",
+     "giai": "In thông báo chẩn đoán; lặp `-d -d` để chi tiết hơn."
+    },
+    {
+     "co": "-v",
+     "giai": "In dữ liệu truyền qua ra stderr (dạng chữ) — soi được giao thức."
+    },
+    {
+     "co": "-x",
+     "giai": "In dữ liệu truyền qua dạng hex."
+    },
+    {
+     "co": "-u",
+     "giai": "Một chiều: chỉ chuyển từ địa chỉ 1 sang địa chỉ 2."
+    },
+    {
+     "co": "-T <giây>",
+     "giai": "Tự đóng khi không có dữ liệu trong khoảng thời gian này."
+    },
+    {
+     "co": "TCP-LISTEN:<cổng>,fork,reuseaddr",
+     "giai": "Nghe cổng, `fork` để phục vụ nhiều kết nối, `reuseaddr` để chạy lại ngay được. Thêm `bind=127.0.0.1` để chỉ nhận trong máy."
+    },
+    {
+     "co": "TCP:<máy>:<cổng>",
+     "giai": "Kết nối TCP tới máy đích."
+    },
+    {
+     "co": "UNIX-CONNECT:<đường dẫn>",
+     "giai": "Kết nối tới Unix socket."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem phiên bản",
+     "lenh": "socat -V | head -2",
+     "giai": "Kiểm tra đã cài và bản nào.",
+     "ketQua": "socat by Gerhard Rieger and contributors - see www.dest-unreach.org\nsocat version 1.8.0.0 on 03 Jul 2026 12:45:49"
+    },
+    {
+     "tieuDe": "Chuyển tiếp cổng 9000 về ứng dụng ở cổng 8000",
+     "lenh": "socat TCP-LISTEN:9000,bind=127.0.0.1,reuseaddr,fork TCP:127.0.0.1:8000",
+     "giai": "Ở cửa sổ khác chạy `curl -sI http://127.0.0.1:9000/` sẽ nhận phản hồi của ứng dụng cổng 8000.",
+     "ketQua": "HTTP/1.0 200 OK"
+    },
+    {
+     "tieuDe": "Soi nội dung HTTP đi qua",
+     "lenh": "socat -v TCP-LISTEN:8081,bind=127.0.0.1,reuseaddr,fork TCP:127.0.0.1:8000",
+     "giai": "Trỏ ứng dụng vào cổng 8081: mọi byte gửi/nhận in ra màn hình, `>` là chiều đi, `<` là chiều về."
+    },
+    {
+     "tieuDe": "Gọi API Docker qua Unix socket",
+     "lenh": "printf \"GET /version HTTP/1.0\\r\\n\\r\\n\" | sudo socat - UNIX-CONNECT:/var/run/docker.sock",
+     "giai": "Thấy Docker CLI thực chất chỉ gửi HTTP vào socket này. Chỉ đọc; đừng mở socket Docker ra mạng."
+    },
+    {
+     "tieuDe": "Mở kết nối TLS tương tác",
+     "lenh": "socat - OPENSSL:example.com:443",
+     "giai": "Gõ yêu cầu HTTP bằng tay qua kết nối đã mã hoá (socat mặc định có kiểm tra chứng chỉ)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "E bind(5, {AF=2 0.0.0.0:9000}, 16): Address already in use",
+     "nguyenNhan": "Cổng đã có chương trình khác (hoặc lần chạy socat trước) giữ.",
+     "sua": "Tìm bằng `ss -tlnp 'sport = :9000'`; thêm `reuseaddr` để chạy lại ngay sau khi tắt."
+    },
+    {
+     "loi": "E connect(5, AF=2 127.0.0.1:8000, 16): Connection refused",
+     "nguyenNhan": "Đích không có dịch vụ nghe.",
+     "sua": "Khởi động ứng dụng đích hoặc sửa lại cổng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`TCP-LISTEN` mặc định nghe trên MỌI địa chỉ (0.0.0.0). Thêm `bind=127.0.0.1` khi chỉ dùng trong máy. Tuyệt đối không chuyển tiếp `/var/run/docker.sock` ra cổng mạng — ai nối vào cũng có quyền root trên máy."
+    }
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install socat`; macOS: `brew install socat`. Việc đơn giản (dò cổng, nghe cổng) dùng `nc` cho gọn.",
+   "lienQuan": [
+    "nc",
+    "ssh-tunnel",
+    "curl",
+    "tcpdump",
+    "openssl-s-client"
+   ],
+   "muonLam": [
+    "chuyển tiếp cổng tạm thời",
+    "kết nối unix socket",
+    "xem dữ liệu đi qua cổng tcp",
+    "nối hai cổng mạng với nhau"
+   ],
+   "tuKhoa": [
+    "socat",
+    "port forward",
+    "relay",
+    "unix socket",
+    "proxy"
+   ]
+  },
+  {
+   "slug": "tshark",
+   "ten": "tshark",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Wireshark bản dòng lệnh: bắt và PHÂN TÍCH gói theo từng giao thức, lọc bằng bộ lọc hiển thị, trích trường.",
+   "moTa": "tshark dùng cùng bộ giải mã với Wireshark nên hiểu hàng nghìn giao thức (HTTP, DNS, TLS, gRPC…). Có hai loại bộ lọc: `-f` lọc lúc bắt (cú pháp BPF như tcpdump) và `-Y` lọc lúc hiển thị (cú pháp Wireshark như `http.request`). Với `-T fields -e …` bạn trích đúng trường cần thành bảng, rất hợp để phân tích file pcap trên máy chủ không có giao diện.",
+   "lienTuong": "Nếu tcpdump là camera ghi hình, thì tshark là người xem lại băng và đọc được chữ trên từng kiện hàng.",
+   "cuPhap": [
+    "tshark [-i <IF>] [-f \"<BPF>\"] [-Y \"<bộ lọc hiển thị>\"] [tuỳ chọn]",
+    "tshark -r <file.pcap> [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-D",
+     "giai": "Liệt kê giao diện bắt được."
+    },
+    {
+     "co": "-i <IF>",
+     "giai": "Bắt trên giao diện chỉ định."
+    },
+    {
+     "co": "-f \"<BPF>\"",
+     "giai": "Bộ lọc lúc bắt (cú pháp tcpdump), vd `-f \"port 53\"`."
+    },
+    {
+     "co": "-Y \"<bộ lọc>\"",
+     "giai": "Bộ lọc hiển thị cú pháp Wireshark, vd `-Y \"http.request\"`, `-Y \"dns.flags.rcode != 0\"`."
+    },
+    {
+     "co": "-r <file>",
+     "giai": "Đọc file pcap/pcapng."
+    },
+    {
+     "co": "-w <file>",
+     "giai": "Ghi gói bắt được ra file."
+    },
+    {
+     "co": "-c <số>",
+     "giai": "Dừng sau số gói chỉ định."
+    },
+    {
+     "co": "-T fields -e <trường>",
+     "giai": "In các trường chọn lọc, phân tách bằng tab (lặp `-e` cho nhiều trường)."
+    },
+    {
+     "co": "-q -z <thống kê>",
+     "giai": "Chỉ in thống kê, vd `-z conv,tcp` (các cuộc hội thoại), `-z io,phs` (phân bố giao thức)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê giao diện",
+     "lenh": "tshark -D",
+     "giai": "Tên (hoặc số thứ tự) giao diện dùng cho `-i`. Danh sách thật dài hơn, gồm cả các nguồn bắt đặc biệt.",
+     "ketQua": "1. eth0\n2. any\n3. lo (Loopback)"
+    },
+    {
+     "tieuDe": "Liệt kê các request HTTP trong file pcap",
+     "lenh": "tshark -r cap.pcap -Y http.request -T fields -e ip.src -e http.request.method -e http.request.uri",
+     "giai": "Mỗi dòng một request: IP nguồn, phương thức, đường dẫn (cách nhau bằng tab).",
+     "ketQua": "127.0.0.1\tGET\t/\n127.0.0.1\tGET\t/x"
+    },
+    {
+     "tieuDe": "Tìm truy vấn DNS bị lỗi",
+     "lenh": "tshark -r cap.pcap -Y \"dns.flags.rcode != 0\" -T fields -e dns.qry.name -e dns.flags.rcode",
+     "giai": "rcode 3 = NXDOMAIN (tên không tồn tại)."
+    },
+    {
+     "tieuDe": "Xem các tên miền HTTPS được truy cập (SNI)",
+     "lenh": "tshark -r cap.pcap -Y tls.handshake.extensions_server_name -T fields -e tls.handshake.extensions_server_name",
+     "giai": "Dù nội dung TLS đã mã hoá, tên miền trong bắt tay vẫn đọc được."
+    },
+    {
+     "tieuDe": "Thống kê cuộc hội thoại TCP",
+     "lenh": "tshark -r cap.pcap -q -z conv,tcp",
+     "giai": "Ai nói chuyện với ai, bao nhiêu byte — tìm luồng chiếm băng thông."
+    },
+    {
+     "tieuDe": "Bắt 100 gói DNS trên máy mình",
+     "lenh": "sudo tshark -i eth0 -f \"udp port 53\" -c 100",
+     "giai": "Có quyền bắt gói thì chạy không cần sudo (Ubuntu hỏi khi cài: cho nhóm `wireshark` bắt gói)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "tshark: Couldn't run /usr/bin/dumpcap in child process: Permission denied",
+     "nguyenNhan": "Tài khoản không có quyền bắt gói (chưa thuộc nhóm `wireshark`).",
+     "sua": "`sudo usermod -aG wireshark $USER` rồi đăng nhập lại, hoặc chạy với sudo. Đọc file `-r` thì không cần quyền."
+    },
+    {
+     "loi": "tshark: \"http.requests\" is neither a field nor a protocol name.",
+     "nguyenNhan": "Gõ sai tên trường trong bộ lọc hiển thị `-Y`.",
+     "sua": "Tra tên trường đúng: `tshark -G fields | grep -i \"http.request\"`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Chỉ bắt gói trên máy/mạng của mình hoặc được phép. File pcap có thể chứa dữ liệu nhạy cảm (cookie, token) — bảo quản và xoá như dữ liệu mật."
+    }
+   ],
+   "meo": [
+    "Bắt bằng tcpdump trên máy chủ (`-w cap.pcap`), chép về máy rồi phân tích bằng tshark/Wireshark: nhẹ cho máy chủ hơn."
+   ],
+   "khacBiet": "Ubuntu: `sudo apt install tshark`; macOS: `brew install wireshark` (có tshark). Windows: đi kèm bộ cài Wireshark. `-f` (BPF) và `-Y` (Wireshark) là hai cú pháp khác nhau — đừng trộn.",
+   "lienQuan": [
+    "tcpdump",
+    "nmap",
+    "ss",
+    "dig",
+    "curl"
+   ],
+   "muonLam": [
+    "phân tích file pcap",
+    "xem request http trong gói tin",
+    "tìm truy vấn dns lỗi",
+    "thống kê luồng mạng"
+   ],
+   "tuKhoa": [
+    "tshark",
+    "wireshark",
+    "pcap",
+    "packet analysis",
+    "display filter",
+    "dissector"
+   ]
+  },
+  {
+   "slug": "httpie",
+   "ten": "http",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "HTTPie: gọi API với cú pháp thân thiện (`ten=gia-tri`), tự gửi JSON và tô màu phản hồi.",
+   "moTa": "HTTPie cung cấp lệnh `http` (và `https`) để gọi API dễ đọc hơn curl. Viết `name=An` là gửi chuỗi JSON, `age:=20` là gửi số/JSON thô, `Header:giá-trị` là header, `q==tu-khoa` là tham số query. Phản hồi được định dạng và tô màu sẵn, hợp để thử API bằng tay.",
+   "lienTuong": "Như điền đơn có sẵn ô \"Tên: ___, Tuổi: ___\" thay vì tự viết cả lá thư theo đúng thể thức (curl).",
+   "cuPhap": [
+    "http [tuỳ chọn] [PHƯƠNG THỨC] <URL> [Header:giá-trị] [tên=giá-trị] [tên:=json] [tên==query]"
+   ],
+   "tuyChon": [
+    {
+     "co": "tên=giá-trị",
+     "giai": "Trường JSON kiểu chuỗi (mặc định thân là JSON)."
+    },
+    {
+     "co": "tên:=giá-trị",
+     "giai": "Trường JSON thô: số, true/false, mảng, object — vd `age:=20`, `tags:='[\"a\",\"b\"]'`."
+    },
+    {
+     "co": "tên==giá-trị",
+     "giai": "Thêm tham số vào query string (`?tên=giá-trị`)."
+    },
+    {
+     "co": "-f, --form",
+     "giai": "Gửi dạng form (application/x-www-form-urlencoded) thay vì JSON; kèm `file@đường-dẫn` để tải file lên."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "In cả request gửi đi lẫn response."
+    },
+    {
+     "co": "-h, --headers",
+     "giai": "Chỉ in header phản hồi. (Trợ giúp là `--help`, không phải `-h`.)"
+    },
+    {
+     "co": "-b, --body",
+     "giai": "Chỉ in thân phản hồi — hợp để nối `| jq`."
+    },
+    {
+     "co": "-a, --auth <user:pass>",
+     "giai": "Xác thực Basic (bỏ `:pass` để được hỏi mật khẩu). `-A bearer -a <token>` cho token."
+    },
+    {
+     "co": "--offline",
+     "giai": "Chỉ dựng và in request, KHÔNG gửi — xem trước request sẽ trông thế nào."
+    },
+    {
+     "co": "--ignore-stdin",
+     "giai": "Không đọc stdin; cần khi chạy trong script/cron để HTTPie không biến GET thành POST."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chỉ xem header",
+     "lenh": "http -h GET 127.0.0.1:8000",
+     "giai": "Bỏ `http://` cũng được; HTTPie tự thêm.",
+     "ketQua": "HTTP/1.0 200 OK\nServer: SimpleHTTP/0.6 Python/3.12.3\nDate: Sun, 29 Nov 2026 19:26:42 GMT\nContent-type: text/html; charset=utf-8\nContent-Length: 2739"
+    },
+    {
+     "tieuDe": "Xem trước request JSON mà không gửi",
+     "lenh": "http --offline POST api.example.com/users name=An age:=20",
+     "giai": "`name=` thành chuỗi, `age:=` thành số; HTTPie tự đặt Content-Type JSON.",
+     "ketQua": "POST /users HTTP/1.1\nAccept-Encoding: gzip, deflate, br, zstd\nConnection: keep-alive\nContent-Length: 25\nUser-Agent: HTTPie/3.2.4\nAccept: application/json, */*;q=0.5\nContent-Type: application/json\nHost: api.example.com\n\n{\"name\": \"An\", \"age\": 20}"
+    },
+    {
+     "tieuDe": "Gọi API có token và tham số tìm kiếm",
+     "lenh": "http GET https://api.example.com/products q==ao-thun page==2 \"Authorization:Bearer $TOKEN\"",
+     "giai": "Thành `GET /products?q=ao-thun&page=2` kèm header Authorization."
+    },
+    {
+     "tieuDe": "Tải file lên bằng form",
+     "lenh": "http -f POST https://api.example.com/upload title=\"Bao cao\" file@./report.pdf",
+     "giai": "`-f` + `file@` gửi multipart/form-data như form trên web."
+    },
+    {
+     "tieuDe": "Lấy thân JSON để xử lý tiếp",
+     "lenh": "http -b --ignore-stdin GET https://api.example.com/users/1 | jq .name",
+     "giai": "Trong script luôn thêm `--ignore-stdin`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "http: error: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8001): Max retries exceeded with url: / (Caused by NewConnectionError(...Connection refused))",
+     "nguyenNhan": "Không có server nghe ở cổng đó.",
+     "sua": "Khởi động server, kiểm tra cổng bằng `ss -tlnp`."
+    },
+    {
+     "loi": "Chạy trong cron/script thì request thành POST và treo hoặc gửi sai",
+     "nguyenNhan": "Khi stdin không phải bàn phím, HTTPie đọc stdin làm thân request.",
+     "sua": "Thêm `--ignore-stdin`."
+    },
+    {
+     "loi": "http: command not found",
+     "nguyenNhan": "HTTPie chưa được cài.",
+     "sua": "Ubuntu: `sudo apt install httpie`; macOS: `brew install httpie`; hoặc `pipx install httpie`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`https example.com` là viết tắt của `http https://example.com`."
+   ],
+   "khacBiet": "Cú pháp giống nhau trên mọi HĐH (viết bằng Python). So với curl: dễ đọc hơn khi gõ tay, nhưng curl có sẵn ở mọi máy và hợp với script hơn.",
+   "lienQuan": [
+    "curl",
+    "jq",
+    "wget",
+    "grpcurl",
+    "invoke-restmethod"
+   ],
+   "muonLam": [
+    "gọi api dễ đọc",
+    "gửi json bằng lệnh ngắn",
+    "xem request trước khi gửi",
+    "upload file lên api"
+   ],
+   "tuKhoa": [
+    "httpie",
+    "http",
+    "api",
+    "json",
+    "rest client"
+   ]
+  },
+  {
+   "slug": "curl-timing",
+   "ten": "curl -w",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Dùng `curl -w` đo từng giai đoạn của một request: DNS, kết nối TCP, bắt tay TLS, chờ byte đầu, tổng.",
+   "moTa": "Cờ `-w` (write-out) của curl in các biến đo được sau khi request xong. Các mốc là thời gian CỘNG DỒN tính từ lúc bắt đầu: `time_namelookup` (xong DNS), `time_connect` (xong TCP), `time_appconnect` (xong TLS), `time_starttransfer` (nhận byte đầu — TTFB), `time_total`. Lấy hiệu giữa các mốc là biết chậm ở khâu nào.",
+   "lienTuong": "Như bấm đồng hồ ở từng trạm của một chuyến giao hàng: tìm địa chỉ, tới cổng, qua bảo vệ, chờ người ra nhận — biết ngay chậm ở đâu.",
+   "cuPhap": [
+    "curl -s -o /dev/null -w \"<định dạng với %{biến}>\" <URL>",
+    "curl -s -o /dev/null -w \"@file-dinh-dang.txt\" <URL>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-w, --write-out <định dạng>",
+     "giai": "In chuỗi định dạng sau khi xong; `%{ten_bien}` được thay bằng giá trị, `\\n` xuống dòng. `@file` đọc định dạng từ file."
+    },
+    {
+     "co": "-o /dev/null",
+     "giai": "Bỏ phần thân phản hồi để chỉ còn số đo."
+    },
+    {
+     "co": "-s, --silent",
+     "giai": "Tắt thanh tiến trình cho kết quả sạch."
+    },
+    {
+     "co": "-L, --location",
+     "giai": "Đi theo chuyển hướng; khi đó `time_redirect` cho biết thời gian các lần chuyển hướng."
+    },
+    {
+     "co": "--connect-timeout <giây>",
+     "giai": "Giới hạn thời gian thiết lập kết nối."
+    },
+    {
+     "co": "-m, --max-time <giây>",
+     "giai": "Giới hạn tổng thời gian request."
+    },
+    {
+     "co": "--resolve <host:cổng:IP>",
+     "giai": "Ép tên miền về một IP cụ thể để đo từng máy chủ sau cân bằng tải, không cần sửa DNS."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đo nhanh các mốc chính",
+     "lenh": "curl -s -o /dev/null -w \"dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total} code=%{http_code}\\n\" https://example.com",
+     "giai": "Đơn vị giây, cộng dồn. Ở đây TLS xong lúc 0,07 s, máy chủ trả byte đầu lúc 0,12 s.",
+     "ketQua": "dns=0.004215 tcp=0.028731 tls=0.071402 ttfb=0.118930 total=0.119154 code=200"
+    },
+    {
+     "tieuDe": "Đo API chạy trong máy",
+     "lenh": "curl -s -o /dev/null -w \"connect=%{time_connect} ttfb=%{time_starttransfer} total=%{time_total} code=%{http_code}\\n\" http://127.0.0.1:8000/",
+     "giai": "Gọi vào chính máy nên DNS và TCP gần như bằng 0; TTFB phản ánh thời gian xử lý của ứng dụng.",
+     "ketQua": "connect=0.000059 ttfb=0.000527 total=0.000547 code=200"
+    },
+    {
+     "tieuDe": "Đo 10 lần liên tiếp",
+     "lenh": "for i in $(seq 10); do curl -s -o /dev/null -w \"%{time_total}\\n\" https://example.com; done",
+     "giai": "Một lần đo dễ nhiễu; lặp nhiều lần mới thấy độ trễ thật và độ dao động."
+    },
+    {
+     "tieuDe": "Đo một máy chủ cụ thể sau cân bằng tải",
+     "lenh": "curl -s -o /dev/null --resolve example.com:443:104.20.23.154 -w \"%{remote_ip} %{time_total}\\n\" https://example.com",
+     "giai": "`%{remote_ip}` xác nhận đã gọi đúng IP mong muốn."
+    },
+    {
+     "tieuDe": "Xuất mọi số đo dạng JSON",
+     "lenh": "curl -s -o /dev/null -w \"%{json}\" https://example.com | jq '{time_total, http_code, remote_ip}'",
+     "giai": "`%{json}` (curl 7.70 trở lên) in toàn bộ biến dạng JSON."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "time_appconnect luôn bằng 0",
+     "nguyenNhan": "URL là `http://` (không có TLS) nên không có bắt tay TLS.",
+     "sua": "Bình thường với HTTP thường; chỉ HTTPS mới có mốc này."
+    },
+    {
+     "loi": "Biến in ra nguyên văn kiểu %{time_total} hoặc kết quả dính liền nhau",
+     "nguyenNhan": "Gõ sai tên biến, hoặc thiếu `\\n` cuối chuỗi định dạng.",
+     "sua": "Kiểm tra tên biến (`man curl` mục `--write-out`), bọc định dạng trong nháy kép và thêm `\\n`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thời gian máy chủ xử lý ≈ `time_starttransfer − time_appconnect` (HTTPS) hoặc `− time_connect` (HTTP)."
+   ],
+   "khacBiet": "Giống nhau trên Linux, macOS và `curl.exe` của Windows (trong cmd, `%` phải viết thành `%%` khi đặt trong file .bat). PowerShell có `Measure-Command { Invoke-WebRequest <URL> }` nhưng chỉ cho tổng thời gian.",
+   "lienQuan": [
+    "curl",
+    "ping",
+    "mtr",
+    "dig",
+    "openssl-s-client"
+   ],
+   "muonLam": [
+    "đo thời gian phản hồi api",
+    "xem web chậm ở khâu nào",
+    "đo ttfb",
+    "đo thời gian bắt tay tls"
+   ],
+   "tuKhoa": [
+    "curl -w",
+    "write-out",
+    "ttfb",
+    "latency",
+    "timing",
+    "time_total"
+   ]
+  },
+  {
+   "slug": "arp",
+   "ten": "arp",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem bảng ARP: IP nào trong mạng LAN ứng với địa chỉ MAC nào (lệnh cổ điển, có cả trên macOS/Windows).",
+   "moTa": "Trong mạng nội bộ, máy tìm MAC của một IP bằng giao thức ARP rồi ghi nhớ vào bảng ARP. Lệnh `arp` in bảng này và cho phép xoá hay ghi tĩnh một mục. Trên Linux hiện đại nó được thay bằng `ip neigh`, nhưng trên macOS và Windows `arp -a` vẫn là cách chính.",
+   "lienTuong": "Như sổ \"số nhà ↔ tên chủ hộ\" của tổ trưởng dân phố: hỏi một lần rồi ghi lại để lần sau khỏi đi hỏi.",
+   "cuPhap": [
+    "arp -a [-n]",
+    "arp -n (Linux)",
+    "sudo arp -d <IP>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a",
+     "giai": "Liệt kê toàn bộ bảng ARP (kiểu BSD: `? (IP) at MAC on IF`)."
+    },
+    {
+     "co": "-n",
+     "giai": "Không tra tên, chỉ in IP. Trên Linux `arp -n` in dạng bảng có cột."
+    },
+    {
+     "co": "-d <IP>",
+     "giai": "Xoá mục ARP của IP đó (cần sudo); máy sẽ học lại khi cần."
+    },
+    {
+     "co": "-s <IP> <MAC>",
+     "giai": "Ghi tĩnh một cặp IP–MAC (cần sudo)."
+    },
+    {
+     "co": "-i <giao diện>",
+     "giai": "Chỉ làm việc với một giao diện."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bảng ARP dạng cột (Linux)",
+     "lenh": "arp -n",
+     "giai": "Cột Flags `C` = mục đã hoàn tất (complete), `M` = tĩnh (permanent).",
+     "ketQua": "Address                  HWtype  HWaddress           Flags Mask            Iface\n172.17.0.1               ether   2a:f9:d8:bd:08:a7   C                     eth0"
+    },
+    {
+     "tieuDe": "Bảng ARP kiểu BSD (macOS, cả Linux)",
+     "lenh": "arp -an",
+     "giai": "Định dạng chung một dòng mỗi mục.",
+     "ketQua": "? (192.168.1.1) at a4:2b:b0:12:34:56 on en0 ifscope [ethernet]\n? (192.168.1.23) at 3c:22:fb:ab:cd:ef on en0 ifscope permanent [ethernet]"
+    },
+    {
+     "tieuDe": "Xoá một mục để máy học lại",
+     "lenh": "sudo arp -d 192.168.1.1",
+     "giai": "Dùng khi vừa thay router mà máy vẫn nhớ MAC cũ."
+    },
+    {
+     "tieuDe": "Tìm MAC của một máy trong mạng",
+     "lenh": "ping -c 1 192.168.1.40 >/dev/null; arp -n 192.168.1.40",
+     "giai": "Ping trước để chắc máy đã học MAC."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Command 'arp' not found, but can be installed with: sudo apt install net-tools",
+     "nguyenNhan": "Ubuntu mới không cài net-tools.",
+     "sua": "Dùng `ip neigh` (có sẵn) hoặc cài net-tools."
+    },
+    {
+     "loi": "SIOCDARP(dontpub): Operation not permitted",
+     "nguyenNhan": "(Linux) Xoá mục ARP cần quyền root.",
+     "sua": "Chạy với `sudo`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "MAC của gateway bỗng đổi trong khi bạn không thay router là dấu hiệu nên kiểm tra mạng (có thể bị giả mạo ARP)."
+   ],
+   "khacBiet": "Linux: thay bằng `ip neigh`. macOS: `arp -a` có sẵn, thêm từ `ifscope`. Windows: `arp -a` (in theo từng Interface, cột \"Physical Address\" dùng dấu gạch).",
+   "lienQuan": [
+    "ip-neigh",
+    "ping",
+    "ip-addr",
+    "nmap",
+    "tcpdump"
+   ],
+   "muonLam": [
+    "xem bảng arp",
+    "tìm địa chỉ mac của thiết bị trong mạng",
+    "xoá cache arp",
+    "kiểm tra giả mạo arp"
+   ],
+   "tuKhoa": [
+    "arp",
+    "mac address",
+    "arp table",
+    "lan",
+    "net-tools"
+   ]
+  },
+  {
+   "slug": "iptables",
+   "ten": "iptables",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Tường lửa kinh điển của Linux: xem, thêm, xoá quy tắc lọc gói (INPUT, OUTPUT, FORWARD) và NAT.",
+   "moTa": "iptables quản lý các bảng quy tắc mà nhân Linux dùng để quyết định gói nào được qua. Gói đi lần lượt qua từng quy tắc trong chuỗi (chain); quy tắc khớp đầu tiên quyết định ACCEPT, DROP hay REJECT. Trên Ubuntu 24.04, lệnh `iptables` thực chất là bản `iptables-nft` chạy trên nền nftables; ufw và Docker cũng ghi quy tắc vào đây.",
+   "lienTuong": "Như danh sách quy định của bảo vệ cổng: đọc từ trên xuống, gặp dòng nào khớp với khách là làm theo dòng đó ngay.",
+   "cuPhap": [
+    "sudo iptables [-t bảng] -L|-S [chuỗi] [-n] [-v]",
+    "sudo iptables [-t bảng] -A|-I|-D <chuỗi> <điều-kiện> -j <hành-động>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-L, --list [chuỗi]",
+     "giai": "Liệt kê quy tắc dạng bảng."
+    },
+    {
+     "co": "-S, --list-rules [chuỗi]",
+     "giai": "In quy tắc dưới dạng lệnh (dễ chép, dễ so sánh)."
+    },
+    {
+     "co": "-n, --numeric",
+     "giai": "In IP/cổng dạng số, không tra DNS (nhanh hơn nhiều)."
+    },
+    {
+     "co": "-v, --verbose",
+     "giai": "Thêm bộ đếm gói/byte và giao diện vào/ra."
+    },
+    {
+     "co": "--line-numbers",
+     "giai": "Đánh số quy tắc — để xoá/chèn theo số thứ tự."
+    },
+    {
+     "co": "-A, --append <chuỗi>",
+     "giai": "Thêm quy tắc vào CUỐI chuỗi."
+    },
+    {
+     "co": "-I, --insert <chuỗi> [số]",
+     "giai": "Chèn quy tắc vào ĐẦU chuỗi (hoặc vị trí số)."
+    },
+    {
+     "co": "-D, --delete <chuỗi> <số|quy tắc>",
+     "giai": "Xoá quy tắc theo số thứ tự hoặc theo nội dung."
+    },
+    {
+     "co": "-P, --policy <chuỗi> <ACCEPT|DROP>",
+     "giai": "Đặt chính sách mặc định của chuỗi."
+    },
+    {
+     "co": "-t, --table <bảng>",
+     "giai": "Chọn bảng: `filter` (mặc định), `nat`, `mangle`, `raw`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem quy tắc kèm số thứ tự và bộ đếm",
+     "lenh": "sudo iptables -L INPUT -n -v --line-numbers",
+     "giai": "Cột pkts tăng nghĩa là quy tắc đang khớp gói thật."
+    },
+    {
+     "tieuDe": "In quy tắc dạng lệnh",
+     "lenh": "sudo iptables -S INPUT",
+     "giai": "Dạng này dễ so sánh và chép sang máy khác.",
+     "ketQua": "-P INPUT ACCEPT\n-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A INPUT -i lo -j ACCEPT\n-A INPUT -p tcp -m tcp --dport 22 -j ACCEPT"
+    },
+    {
+     "tieuDe": "Cho phép kết nối đang có đi tiếp",
+     "lenh": "sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT",
+     "giai": "Quy tắc nền tảng: phản hồi của các kết nối máy đã mở được vào lại."
+    },
+    {
+     "tieuDe": "Chỉ cho mạng nhà vào cổng PostgreSQL",
+     "lenh": "sudo iptables -A INPUT -p tcp -s 192.168.1.0/24 --dport 5432 -j ACCEPT",
+     "giai": "Thêm một quy tắc DROP cổng 5432 sau dòng này để chặn phần còn lại."
+    },
+    {
+     "tieuDe": "Xoá quy tắc số 3 của INPUT",
+     "lenh": "sudo iptables -D INPUT 3",
+     "giai": "Xem số bằng `--line-numbers` trước; số thứ tự dịch lên sau mỗi lần xoá."
+    },
+    {
+     "tieuDe": "Xem phiên bản và nền đang dùng",
+     "lenh": "iptables --version",
+     "giai": "`(nf_tables)` nghĩa là iptables đang chạy trên nền nftables.",
+     "ketQua": "iptables v1.8.10 (nf_tables)"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "iptables v1.8.10 (nf_tables): Could not fetch rule set generation id: Permission denied (you must be root)",
+     "nguyenNhan": "Chạy không có quyền root.",
+     "sua": "Thêm `sudo`."
+    },
+    {
+     "loi": "iptables: Bad rule (does a matching rule exist in that chain?).",
+     "nguyenNhan": "Xoá theo nội dung nhưng không có quy tắc nào khớp y hệt.",
+     "sua": "Xem `sudo iptables -S <chuỗi>` để chép đúng quy tắc, hoặc xoá theo số thứ tự."
+    },
+    {
+     "loi": "Quy tắc biến mất sau khi khởi động lại",
+     "nguyenNhan": "iptables chỉ sửa cấu hình trong bộ nhớ.",
+     "sua": "Cài `iptables-persistent` rồi lưu bằng `sudo netfilter-persistent save`, hoặc dùng ufw để quản lý."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`-P INPUT DROP`, `-F` (xoá hết quy tắc) hoặc chặn cổng 22 trên máy chủ từ xa có thể khoá bạn ở ngoài ngay lập tức. Luôn thêm quy tắc cho SSH và ESTABLISHED trước, và có console dự phòng."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Docker tự chèn quy tắc NAT cho cổng publish (`-p 5432:5432`), nên cổng đó có thể mở ra internet dù ufw/INPUT đã chặn. Publish vào `127.0.0.1:5432:5432` nếu chỉ dùng trong máy."
+    }
+   ],
+   "meo": [
+    "Trên máy chủ Ubuntu, quản lý bằng `ufw` cho đơn giản; dùng iptables để xem ufw/Docker thực sự đã sinh ra quy tắc gì."
+   ],
+   "khacBiet": "Chỉ có trên Linux. Bản kế nhiệm là `nft` (nftables). macOS dùng `pfctl`; Windows dùng Windows Defender Firewall (`New-NetFirewallRule`, `netsh advfirewall`).",
+   "lienQuan": [
+    "nft",
+    "ufw",
+    "ss-tulpn",
+    "fail2ban-client",
+    "new-netfirewallrule"
+   ],
+   "muonLam": [
+    "xem quy tắc tường lửa linux",
+    "mở cổng trên linux",
+    "chặn ip",
+    "xoá rule iptables"
+   ],
+   "tuKhoa": [
+    "iptables",
+    "firewall",
+    "netfilter",
+    "nat",
+    "chain",
+    "drop"
+   ]
+  },
+  {
+   "slug": "nft",
+   "ten": "nft",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Công cụ của nftables — tường lửa thế hệ mới của Linux, thay iptables bằng một cú pháp thống nhất.",
+   "moTa": "nftables gộp iptables, ip6tables, arptables và ebtables vào một hệ thống: bảng (table) chứa chuỗi (chain), chuỗi chứa quy tắc (rule). Họ `inet` xử lý cả IPv4 lẫn IPv6 trong cùng một bảng. Cấu hình thường viết trong file `/etc/nftables.conf` rồi nạp cả khối, an toàn hơn gõ từng lệnh.",
+   "lienTuong": "Như đổi từ năm cuốn sổ quy định rời rạc sang một bộ nội quy duy nhất, chia chương mục rõ ràng.",
+   "cuPhap": [
+    "sudo nft [tuỳ chọn] list ruleset",
+    "sudo nft add|insert|delete rule <họ> <bảng> <chuỗi> <quy-tắc>",
+    "sudo nft -f <file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "list ruleset",
+     "giai": "In toàn bộ cấu hình đang chạy."
+    },
+    {
+     "co": "-a, --handle",
+     "giai": "In thêm `# handle N` cho mỗi quy tắc — dùng để xoá đúng quy tắc."
+    },
+    {
+     "co": "-f, --file <file>",
+     "giai": "Nạp cấu hình từ file (áp dụng cả khối một lần)."
+    },
+    {
+     "co": "-c, --check",
+     "giai": "Chỉ kiểm tra cú pháp, không áp dụng — dùng kèm `-f`."
+    },
+    {
+     "co": "-n, --numeric",
+     "giai": "In địa chỉ và cổng dạng số."
+    },
+    {
+     "co": "-j, --json",
+     "giai": "Xuất JSON."
+    },
+    {
+     "co": "add rule <họ> <bảng> <chuỗi> ...",
+     "giai": "Thêm quy tắc vào cuối chuỗi (`insert rule` để chèn lên đầu)."
+    },
+    {
+     "co": "delete rule <họ> <bảng> <chuỗi> handle <N>",
+     "giai": "Xoá quy tắc theo handle."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem toàn bộ tường lửa",
+     "lenh": "sudo nft list ruleset",
+     "giai": "Trên Ubuntu có ufw/Docker, bạn sẽ thấy cả các bảng do chúng tạo.",
+     "ketQua": "table inet filter {\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tct state established,related accept\n\t\tiif \"lo\" accept\n\t\ttcp dport 22 accept\n\t}\n}"
+    },
+    {
+     "tieuDe": "Xem kèm handle để xoá",
+     "lenh": "sudo nft -a list chain inet filter input",
+     "giai": "Mỗi quy tắc có `# handle N`; xoá bằng `sudo nft delete rule inet filter input handle 4`.",
+     "ketQua": "table inet filter {\n\tchain input { # handle 1\n\t\ttype filter hook input priority filter; policy accept;\n\t\tct state established,related accept # handle 2\n\t\tiif \"lo\" accept # handle 3\n\t\ttcp dport 22 accept # handle 4\n\t}\n}"
+    },
+    {
+     "tieuDe": "Tạo bảng và chuỗi input",
+     "lenh": "sudo nft add table inet filter && sudo nft add chain inet filter input '{ type filter hook input priority 0; policy accept; }'",
+     "giai": "Để policy accept khi đang dựng; chỉ đổi sang drop khi đã có quy tắc cho SSH."
+    },
+    {
+     "tieuDe": "Mở cổng 80 và 443",
+     "lenh": "sudo nft add rule inet filter input tcp dport { 80, 443 } accept",
+     "giai": "Tập hợp `{ }` gộp nhiều cổng trong một quy tắc."
+    },
+    {
+     "tieuDe": "Kiểm tra file cấu hình trước khi nạp",
+     "lenh": "sudo nft -c -f /etc/nftables.conf && sudo nft -f /etc/nftables.conf",
+     "giai": "Chỉ nạp khi bước kiểm tra cú pháp qua."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Could not process rule: No such file or directory",
+     "nguyenNhan": "Bảng hoặc chuỗi được nhắc tới chưa tồn tại.",
+     "sua": "Tạo trước bằng `nft add table ...` và `nft add chain ...`, hoặc kiểm tra lại tên họ/bảng/chuỗi."
+    },
+    {
+     "loi": "Error: syntax error, unexpected ...",
+     "nguyenNhan": "Shell nuốt mất dấu `{ }` hoặc `;` trong quy tắc.",
+     "sua": "Bọc phần định nghĩa chuỗi trong nháy đơn, vd `'{ type filter hook input priority 0; }'`."
+    },
+    {
+     "loi": "netlink: Error: cache initialization failed: Operation not permitted",
+     "nguyenNhan": "Chạy không có quyền root (hoặc trong container không có quyền quản trị mạng).",
+     "sua": "Chạy với `sudo` trên máy thật."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`policy drop` trên chuỗi input hoặc `nft flush ruleset` trên máy chủ từ xa có thể khoá SSH ngay lập tức — và `flush ruleset` xoá cả quy tắc của ufw/Docker. Luôn có quy tắc cho SSH + established trước, và console dự phòng."
+    }
+   ],
+   "meo": [
+    "Bật cấu hình khi khởi động: `sudo systemctl enable nftables` (đọc `/etc/nftables.conf`)."
+   ],
+   "khacBiet": "Chỉ có trên Linux. Không nên vừa viết quy tắc nft bằng tay vừa dùng ufw/iptables trên cùng máy — dễ chồng chéo khó lần. macOS: `pfctl`; Windows: Windows Defender Firewall.",
+   "lienQuan": [
+    "iptables",
+    "ufw",
+    "ss-tulpn",
+    "systemctl-status",
+    "fail2ban-client"
+   ],
+   "muonLam": [
+    "xem cấu hình nftables",
+    "mở cổng bằng nft",
+    "viết tường lửa linux mới",
+    "kiểm tra file nftables.conf"
+   ],
+   "tuKhoa": [
+    "nft",
+    "nftables",
+    "firewall",
+    "netfilter",
+    "ruleset"
+   ]
+  },
+  {
+   "slug": "grpcurl",
+   "ten": "grpcurl",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "curl dành cho gRPC: liệt kê dịch vụ, xem định nghĩa và gọi phương thức gRPC bằng JSON từ terminal.",
+   "moTa": "gRPC gửi dữ liệu nhị phân protobuf qua HTTP/2 nên curl thường không gọi được. grpcurl nhận JSON bạn gõ, đổi sang protobuf, gọi máy chủ và đổi kết quả về JSON. Nếu máy chủ bật server reflection, grpcurl tự biết danh sách dịch vụ; nếu không thì phải đưa file `.proto` bằng `-proto` và `-import-path`.",
+   "lienTuong": "Như phiên dịch viên đứng giữa: bạn nói tiếng Việt (JSON), máy chủ nghe tiếng mật mã (protobuf), anh ấy dịch hai chiều.",
+   "cuPhap": [
+    "grpcurl [cờ] <máy:cổng> list|describe [tên]",
+    "grpcurl [cờ] -d '<json>' <máy:cổng> <dịch.vụ>/<Phương thức>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-plaintext",
+     "giai": "Kết nối không TLS (máy chủ dev thường chạy kiểu này). Thiếu cờ này grpcurl sẽ thử TLS."
+    },
+    {
+     "co": "-insecure",
+     "giai": "Dùng TLS nhưng bỏ kiểm tra chứng chỉ — chỉ cho máy thử nghiệm của mình."
+    },
+    {
+     "co": "-d <json>",
+     "giai": "Dữ liệu request dạng JSON; `-d @` đọc từ stdin."
+    },
+    {
+     "co": "-H <\"tên: giá trị\">",
+     "giai": "Thêm metadata (header), vd token xác thực."
+    },
+    {
+     "co": "-proto <file.proto>",
+     "giai": "Dùng file proto thay cho server reflection."
+    },
+    {
+     "co": "-import-path <thư mục>",
+     "giai": "Thư mục để tìm các file proto được import."
+    },
+    {
+     "co": "-max-time <giây>",
+     "giai": "Giới hạn tổng thời gian của lời gọi."
+    },
+    {
+     "co": "-v",
+     "giai": "In chi tiết: metadata gửi/nhận, trạng thái trả về."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê dịch vụ (cần server reflection)",
+     "lenh": "grpcurl -plaintext localhost:50051 list",
+     "giai": "Mỗi dòng là một dịch vụ máy chủ cung cấp.",
+     "ketQua": "grpc.reflection.v1alpha.ServerReflection\nhelloworld.Greeter"
+    },
+    {
+     "tieuDe": "Xem định nghĩa một dịch vụ",
+     "lenh": "grpcurl -plaintext localhost:50051 describe helloworld.Greeter",
+     "giai": "In các phương thức cùng kiểu request/response."
+    },
+    {
+     "tieuDe": "Gọi một phương thức",
+     "lenh": "grpcurl -plaintext -d '{\"name\":\"An\"}' localhost:50051 helloworld.Greeter/SayHello",
+     "giai": "JSON vào, JSON ra.",
+     "ketQua": "{\n  \"message\": \"Hello An\"\n}"
+    },
+    {
+     "tieuDe": "Gọi khi máy chủ không bật reflection",
+     "lenh": "grpcurl -plaintext -import-path ./proto -proto helloworld.proto -d '{\"name\":\"An\"}' localhost:50051 helloworld.Greeter/SayHello",
+     "giai": "grpcurl đọc định nghĩa từ file proto của dự án."
+    },
+    {
+     "tieuDe": "Kiểm tra sức khoẻ dịch vụ",
+     "lenh": "grpcurl -plaintext localhost:50051 grpc.health.v1.Health/Check",
+     "giai": "Chỉ chạy được khi máy chủ cài dịch vụ health chuẩn; trả `\"status\": \"SERVING\"` là ổn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Failed to list services: server does not support the reflection API",
+     "nguyenNhan": "Máy chủ không bật server reflection.",
+     "sua": "Đưa file proto bằng `-proto` + `-import-path`, hoặc bật reflection ở môi trường dev."
+    },
+    {
+     "loi": "Failed to dial target host \"localhost:50051\": tls: first record does not look like a TLS handshake",
+     "nguyenNhan": "Máy chủ chạy không TLS mà grpcurl đang thử TLS.",
+     "sua": "Thêm `-plaintext`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt JSON trong nháy đơn để shell không đụng tới dấu nháy kép bên trong."
+   ],
+   "khacBiet": "Không có trong kho apt mặc định: macOS `brew install grpcurl`; Linux tải bản nhị phân chính thức hoặc `go install`. Cờ viết một gạch (`-plaintext`) theo kiểu Go.",
+   "lienQuan": [
+    "curl",
+    "httpie",
+    "openssl-s-client",
+    "nc",
+    "tshark"
+   ],
+   "muonLam": [
+    "gọi api grpc từ terminal",
+    "liệt kê dịch vụ grpc",
+    "test grpc server",
+    "kiểm tra health grpc"
+   ],
+   "tuKhoa": [
+    "grpcurl",
+    "grpc",
+    "protobuf",
+    "reflection",
+    "http2"
+   ]
+  }
+ ]
+}

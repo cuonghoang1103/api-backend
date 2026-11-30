@@ -19,6 +19,7 @@ import ModelPicker from './ModelPicker';
 import ChatMarkdown from './ChatMarkdown';
 import GiaSuTrongRobot from './GiaSuTrongRobot';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
+import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 import { toast } from 'sonner';
 import type { ChatMessage, ChatSession } from '@/types';
 
@@ -254,6 +255,20 @@ export default function ChatModal({ onClose }: ChatModalProps) {
   // Stop-generation: abort the in-flight stream, keep the partial reply.
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  /* "Hỏi CuongMini" từ trang khác (Từ điển lệnh…, 30/11/2026): câu hỏi ĐIỀN SẴN vào ô nhập ở chế độ trợ lý chung —
+     người dùng tự bấm gửi. Chạy lúc khung vừa mở (kho có câu chờ) và mỗi lần hỏi thêm khi khung đang mở. */
+  const lanHoiNgoai = useHoiCuongMiniStore((st) => st.yeuCau);
+  useEffect(() => {
+    const cau = useHoiCuongMiniStore.getState().layCauCho();
+    if (!cau) return;
+    datMuonChung(true);
+    setShowPrompts(false);
+    setInput(cau);
+    requestAnimationFrame(() => {
+      const el = inputRef.current;
+      if (el) { el.focus(); el.setSelectionRange(cau.length, cau.length); }
+    });
+  }, [lanHoiNgoai]);
 
   const modalMessages = messages['__modal__'] || [];
 

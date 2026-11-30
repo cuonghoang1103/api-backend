@@ -1623,3 +1623,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** restart hai làn và gỡ khoá `render-khoa/<id>`. Vá `render.sh` (bản lưu .bak-3011c): mỗi vòng chờ `test -f /tmp/r-$id.log`; mất log thì làm lại tập (tối đa 2 lần) thay vì chờ. Thay tệp bằng `mv`, nên các làn đang chạy không vỡ.
 - **Ảnh hưởng:** 2/15 làn render rảnh ~5 giờ, mất khoảng 15–20 video.
 - **Bài học:** máy thuê có thể khởi động lại bất cứ lúc nào. Mọi vòng chờ kết quả từ xa phải phân biệt "đang chạy" với "đã mất", và lượt kiểm giờ phải soi làn nào có ▶ quá 1 giờ.
+
+## 30/11/2026 — render hàng loạt tập SWT lồng lại giọng báo LOI vì thiếu slide
+- **Triệu chứng:** từ ~22:00 nhiều tập SWT (swt-pe-*, swt-8-*, swt-lab2-*…) ra `LOI`; log có `Error loading image with src: …/public/bai/<id>/slides/*.webp` (404).
+- **Nguyên nhân:** khi lồng lại giọng, `public/bai/<id>` ở máy nhà được dựng lại chỉ với `giong.wav` + `thoigian.json`. Slide gốc đã chuyển sang `/mnt/kioxia/mac-public-bai/<id>/slides` nên không còn đi kèm.
+- **Cách sửa:** chạy `scratchpad/bu-slide-kioxia.sh` (máy nhà): chép các thư mục con còn thiếu từ kioxia vào (51 thư mục), xoá dòng LOI của tập đã đủ slide khỏi `hang-render-swt-xong.txt` (bản lưu .bak-3011e) để làn nhặt lại (66 tập).
+- **Ảnh hưởng:** ~66 tập phí một lượt render (~1 giờ máy). Còn 39 LOI do nguyên nhân khác: hết đĩa máy thuê, kioxia cũng thiếu ảnh, trình duyệt sập.
+- **Bài học:** bước dựng lại thư mục tập để lồng giọng phải mang theo slide và hình. Lượt sau (00:10) vẫn thêm 33 LOI từ tập mới về ⇒ đã vá gốc ở `render.sh` (bản lưu .bak-3011f): ngay khi nhận tập, bù thư mục con từ kioxia; vòng tạm `bu-slide-vong` (systemd --user, 5 phút/lần) đỡ cho làn chưa restart.
+
+## 30/11/2026 — deploy 27 bị chó gác cắt vì VPS kéo ảnh GHCR quá chậm
+- **Triệu chứng:** `deploy-nha.sh` treo ở "Tráo container trên VPS" từ 21:42; 23:13 `[chó gác] ssh treo quá 5400s`, DEPLOY-EXIT=1, prod giữ bản cũ.
+- **Nguyên nhân:** VPS kéo từ ghcr.io chỉ 70–540 KB/s (ảnh backend 3,76 GB mất ~75 phút), trong khi mạng VPS vẫn tốt (84 MB/s tới Cloudflare). Nghẽn ở đường GHCR↔VPS, không phải lỗi script.
+- **Cách sửa:** để `docker pull` ảnh frontend chạy nền trên VPS tới khi xong (23:25), rồi chạy lại đúng SHA 2a2323e62. Lần này kéo ảnh là tức thì.
+- **Ảnh hưởng:** prod không gián đoạn (container cũ healthy suốt), chỉ lên muộn ~2 giờ.
+- **Bài học:** thấy bước tráo > 15 phút thì đo ngay tốc độ `docker pull` trên VPS. Nếu chậm thì kéo trước ảnh lên VPS (pull nền) rồi mới deploy, thay vì để chó gác 90 phút cắt.

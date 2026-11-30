@@ -108,6 +108,9 @@ const KHOA = [
   ['ide-va-do-nghe-dev', 'terminal-window', '10B981', 'IDE & Dev Toolbox', 'VS Code · IntelliJ · Terminal · Regex'],
   // 26/11/2026 — khoá "Đồ án một mình đóng 5 vai"; logo tự vẽ (scripts/icons/five-roles.svg: năm người), không dùng logo hãng.
   ['du-an-mot-minh-5-vai', 'five-roles', '7C3AED', 'Solo Project, 5 Roles', 'PM · BA · Backend · Frontend · QA'],
+  // 30/11/2026 — khoá Java Core chuyên sâu + Điện tử, nhúng & IoT chuyên sâu; logo tự vẽ (scripts/icons/coffee-cup.svg, chip-iot.svg), không dùng logo hãng.
+  ['java-core-chuyen-sau', 'coffee-cup', 'F89820', 'Java Core In Depth', 'JVM · Collections · Concurrency · Interviews'],
+  ['nhung-iot-chuyen-sau', 'chip-iot', '22D3EE', 'Embedded & IoT In Depth', 'Electronics · ESP32/STM32 · Embedded C · IoT'],
 ];
 
 const esc = (s) => String(s)

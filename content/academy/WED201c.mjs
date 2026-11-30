@@ -6,6 +6,8 @@
  * Grading: MOOC completion + FE=(TE+PE)/2 + Bonus; pass TE≥4 & PE≥4 & FR≥5.
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/WED201c.mjs --apply
  */
+import { daSoan } from './wed201c/_da-soan.mjs';
+
 export default {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
   course: {
@@ -21,7 +23,7 @@ export default {
     requirements: 'Tiên quyết: không có. Cần một trình duyệt hiện đại (Chrome/Firefox/Edge), một trình soạn thảo (VS Code khuyên dùng), Internet, và tài khoản Coursera để học các MOOC bắt buộc.',
     documentsNote: 'Học liệu chính: bộ Coursera "Web Design for Everybody" (Univ. of Michigan): Introduction to HTML5, Introduction to CSS3, Interactivity with JavaScript, Advanced Styling with Responsive Design, Web Design for Everybody Capstone. Công cụ: trình duyệt + VS Code. Luyện tập: track Code Lab JavaScript. Kèm file syllabus gốc WED201c.pdf.',
   },
-  sections: [
+  sections: daSoan([
     /* ══════════════════ MỤC 0 ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -1967,5 +1969,5 @@ body { color: var(--text); background: var(--bg); }</code></pre>
         }
       ]
     },
-  ],
+  ]),
 };

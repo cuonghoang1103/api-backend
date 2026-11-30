@@ -351,6 +351,8 @@ const taiLieu = doc('swe202c-0-0-tai-lieu', '📚 Course materials & references|
 </ol>`,
   ]]);
 
+import { daSoan } from './swe202c/_da-soan.mjs';
+
 export default {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
   course: {
@@ -367,11 +369,11 @@ export default {
     whatYouLearn: 'SDLC & mô hình quy trình (waterfall, iterative, Agile/Scrum); GenAI trong SDLC (code/test/debug/docs, đạo đức/bảo mật/IP); UML (use case, class + multiplicity, sequence, state machine); chuẩn code & clean code; các mức test (unit→acceptance), TDD, V&V, debug hệ thống; nguyên tắc thiết kế (cohesion/coupling, SOLID, DRY) & design pattern; quản lý dự án (triple constraint, ước lượng, theo dõi, làm nhóm).',
     requirements: 'Nên biết lập trình cơ bản (một ngôn ngữ bất kỳ). Không cần nền kỹ thuật phần mềm trước.',
   },
-  sections: [
+  sections: daSoan([
     { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
     { title: 'Giới thiệu môn học|||Course introduction', description: 'Vì sao "kỹ thuật", 4 CLO, lộ trình 3 module.', lessons: [intro] },
     { title: 'Module 1 — SDLC & GenAI|||Module 1 — SDLC & GenAI', description: 'Vòng đời, waterfall/Scrum, GenAI xuyên SDLC.', lessons: [m1, m1b, m1q] },
     { title: 'Module 2 — Mô hình hoá UML|||Module 2 — UML modeling', description: 'Use case, class, sequence, state machine.', lessons: [m2, m2b, m2e, m2q] },
     { title: 'Module 3 — Chất lượng, thiết kế & PM|||Module 3 — Quality, design & PM', description: 'Test/debug, design principles, quản lý dự án.', lessons: [m3, m3b, m3q] },
-  ],
+  ]),
 };

@@ -8,6 +8,7 @@
  */
 import { MO_RONG } from './roadmap.seed.mo-rong.js';
 import { ROADMAP_MOI, themChangHoc } from './roadmap.seed.khoa-web.js';
+import { PHONG_VAN_JAVA } from './roadmap.seed.phong-van-java.js';
 
 export type SeedLink = { type: 'code-lab' | 'roadmap' | 'external' | 'course'; ref: string };
 export type SeedResource = { type: 'article' | 'video' | 'course' | 'official' | 'feed'; title: string; url: string; premium?: boolean };
@@ -3643,4 +3644,5 @@ function gopMoRong(goc: SeedRoadmap[], them: Record<string, SeedStage[]>): SeedR
 }
 
 // Lộ trình 6 nghề (01/10/2026): thêm data-engineer, cloud-architect và chặng "📚 Học trên cuongthai.com" — roadmap.seed.khoa-web.ts
-export const ROADMAP_SEED: SeedRoadmap[] = themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI], MO_RONG));
+// Lộ trình "Phỏng vấn Java Backend" (30/11/2026) — roadmap.seed.phong-van-java.ts + content/roadmap/phong-van-java-backend.json
+export const ROADMAP_SEED: SeedRoadmap[] = themChangHoc(gopMoRong([...BAN_VIET_TAY, ...ROADMAP_MOI, PHONG_VAN_JAVA], MO_RONG));

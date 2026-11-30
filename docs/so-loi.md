@@ -5,6 +5,18 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 30/11/2026 — Dây chuyền giọng cuong8 — nghẽn ở máy nhà: thợ ngoài chỉ đọc lượt đầu, mọi vòng đọc lại dồn về RTX 3060
+- **Triệu chứng:** đội thợ ngoài (5 Colab + 5 VM L4) trả ~44 tập/giờ lượt đầu, nhưng 4 luồng `vbg-giong@g*` mỗi tập ghép mất ~12–17 phút (lgz-5-4: 69 câu đọc lại qua 5 vòng), tức ~14 tập/giờ. Kết quả là ~170 tập nằm ở `colab/xong/` chờ ghép. Thêm lỗi phụ: `cau-noi.sh` đẩy lại việc CŨ sau khi kết quả về (10 lần trong 4 giờ; lgz-4-2 bị đọc trùng mất 40 phút GPU), và lúc đó nhánh "thiếu (n/0)" của xuat-nhan còn nhả khoá `giong-khoa/<id>` oan.
+- **Nguyên nhân:** `giong/lam-giong.mts:247` (bản cũ) thoát ngay sau lượt đầu khi `GIONG_CHI_XUAT`, nên các vòng seed 7/1234/99/2024/31337 chỉ chạy được ở nhà. `~/agent-nha/colab/xuat-nhan.sh:22` gọi `rmdir $K/$id` cả khi việc không còn. Cầu nối Mac `colab-giong/cau-noi.sh:12` xoá `.gui` lúc kéo kết quả về, trước khi xuat-nhan kịp nhận.
+- **Cách sửa (không commit):**
+  - `lam-giong.mts`: thêm `GIONG_CHI_XUAT_VONG=1`, chạy đúng logic chọn bản trên cache rồi xuất lô của vòng đầu còn thiếu, kèm `vong`. Đủ cache thì thoát, không ghép. Bản Mac và bản linux giống nhau.
+  - `xuat-nhan.sh`: nhận lượt đầu ⇒ xuất `viec/<id>.v<N>.json` ⇒ … ⇒ đủ vòng thì trả hàng (`xong/` + `du/`). Trong lúc đó giữ khoá, việc gốc nằm ở `vong/`. Cũng lấy lại tập lượt-đầu đang chờ nhà khi hàng chờ > 8, trần 40 tập đang đi vòng. Kết quả thừa thì chỉ bỏ tệp, nhận kết quả trong vòng 5 s.
+  - `tho.sh` trên GCS: ưu tiên lấy việc `.v<N>`.
+  - Bản sửa cầu nối Mac để sẵn ở `cau-noi.sh.moi`, CHƯA thay.
+  - Sao lưu: `*.bak-3011b`. Tắt vòng ngoài: `COLAB_VONG_SAU=0`.
+- **Ảnh hưởng:** thử dbg-12-2 (111 câu): 5 vòng ngoài (43/31/5/5/5 câu) mất 45,6 phút độ trễ, ghép ở nhà còn ~1 phút, 0 câu đọc ở nhà. 4 câu dưới ngưỡng, trong khi nền khoá dbg ở nhà là 2,3/tập (câu khó vì từ Anh node/mili/cors). Mỗi vòng ~3–16 phút, phần lớn là chờ hàng GCS ngẫu nhiên.
+- **Bài học:** muốn đẩy việc ra ngoài mà chất lượng y hệt thì đừng chép lại logic chấm điểm sang chỗ khác. Hãy cho chính chương trình gốc chạy ở chế độ "chỉ xuất việc kế tiếp" trên cache: nó tất định, nên lần ghép thật tra đúng khoá cache. Dấu "đã đẩy" phải sống tới khi bên nhận đã nhận xong; xoá sớm là có đọc trùng.
+
 ### 29/11/2026 — CT Language — kho từ gắn sai cấp hàng loạt (ZH/JA), câu ví dụ JA không có cách đọc
 - **Triệu chứng:** `scripts/ctlanguage-do-phu.mts` đo lệch cấp ≥ 2 bậc so với danh sách chuẩn: ZH 1.007 mục (vd 虾 HSK2 trong khi chuẩn là 7–9, 菜单 HSK1 trong khi chuẩn HSK2), JA kho chủ đề 695 mục, cộng 886 mục N5 "ảo" nằm ngoài danh sách (柳, 蜘蛛, 授業料 đều gắn N5). Cả 4.135 câu ví dụ JA của kho chủ đề đều thiếu `viDuDoc`.
 - **Nguyên nhân:** cấp do LLM ước lúc sinh kho chủ đề (`scripts/ctlanguage/sinh-chu-de-tu.mts`), không đối chiếu danh sách chuẩn nào (trước 29/11 repo chưa có danh sách chuẩn). Với ZH, `capUoc` chỉ đúng 49,8%. Khuôn JA cho phép bỏ trống `viDuDoc` nên không có gì chặn.
@@ -1604,3 +1616,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** user duyệt xoá `~/.rtq-nxj/lab` và `.rtq-*` không đổi 3 ngày (đĩa trống lại 13 GB). Bật lại don-tam bằng nohup.
 - **Ảnh hưởng:** Docker Desktop hỏng tới khi user khởi động lại; build bị chặn.
 - **Bài học:** vòng dọn đĩa là hạ tầng sống còn, nên lượt kiểm giờ nào cũng phải `ps` xem nó còn chạy (cùng với cầu nối và vòng giữ máy).
+
+## 30/11/2026 — làn render t1/t2 treo 5 giờ sau khi máy GCP Spot khởi động lại
+- **Triệu chứng:** `vbg-render@t1` (▶ dbg-11-2 từ 13:18) và `@t2` (▶ dbg-10-4 từ 12:45) không ra tập nào tới 17:40, trong khi ct-render-1 RUNNING, tải 0.
+- **Nguyên nhân:** ct-render-1 tự tắt hoặc bị thu, rồi render-danh bật lại lúc 16:51. `/tmp/r-<id>.log` và tiến trình render mất theo, nhưng `render_thue` trong `dieu-phoi-linux/render.sh` (máy nhà) vẫn hỏi log mỗi phút, tới trần 7 giờ.
+- **Cách sửa:** restart hai làn và gỡ khoá `render-khoa/<id>`. Vá `render.sh` (bản lưu .bak-3011c): mỗi vòng chờ `test -f /tmp/r-$id.log`; mất log thì làm lại tập (tối đa 2 lần) thay vì chờ. Thay tệp bằng `mv`, nên các làn đang chạy không vỡ.
+- **Ảnh hưởng:** 2/15 làn render rảnh ~5 giờ, mất khoảng 15–20 video.
+- **Bài học:** máy thuê có thể khởi động lại bất cứ lúc nào. Mọi vòng chờ kết quả từ xa phải phân biệt "đang chạy" với "đã mất", và lượt kiểm giờ phải soi làn nào có ▶ quá 1 giờ.

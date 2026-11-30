@@ -6,6 +6,8 @@
  * Luyện thuật toán/đồ thị → CodeLab + /algorithms; công cụ → Exp Hub.
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/MAD101.mjs --apply
  */
+import { daSoan } from './mad101/_da-soan.mjs';
+
 export default {
   semester: { code: 'KY2', name: 'Kỳ 2', ordinal: 2 },
   course: {
@@ -21,7 +23,7 @@ export default {
     requirements: 'Không có môn tiên quyết. Cần nền toán phổ thông và tư duy logic tốt. Có một Programming Assignment nên biết lập trình cơ bản là lợi thế.',
     documentsNote: 'Giáo trình: Discrete Mathematics and Its Applications — Kenneth H. Rosen. Công cụ: bộ tạo bảng chân trị, WolframAlpha, Python (networkx cho đồ thị). Kèm file syllabus gốc MAD101.pdf.',
   },
-  sections: [
+  sections: daSoan([
     /* ══════════════════ MỤC 0 — GIỚI THIỆU & HƯỚNG DẪN HỌC ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -1273,5 +1275,5 @@ k² + (2k+1) = (k+1)²  ✓ — đúng là P(k+1). Xong.</div>
         }
       ]
     },
-  ],
+  ]),
 };

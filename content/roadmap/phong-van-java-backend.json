@@ -1,0 +1,1556 @@
+{
+ "1 · Java Core › JVM, bộ nhớ và thu gom rác": {
+  "body": "**Vì sao phỏng vấn hỏi:** Ở mức 3–4 năm, người phỏng vấn không hỏi \"GC là gì\" mà hỏi \"dịch vụ của bạn bị OutOfMemoryError / GC dừng lâu thì bạn làm gì\". Họ muốn thấy bạn hiểu bộ nhớ JVM đủ để đọc log GC, chỉnh heap trong container và tìm rò rỉ.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **JDK, JRE và JVM khác nhau thế nào?**  \n   JVM chạy bytecode; JRE = JVM + thư viện chuẩn để chạy chương trình; JDK = JRE + công cụ phát triển (`javac`, `javap`, `jcmd`, `jstack`, `jfr`…). Từ JDK 11 Oracle không còn phát hành JRE riêng; muốn runtime gọn thì dùng `jlink`.  \n   *Hỏi đào sâu:* Bytecode chạy trên mọi hệ điều hành nhờ đâu? (mỗi nền tảng có JVM riêng; bytecode là chung).\n2. **Stack và heap chứa gì? Metaspace là gì?**  \n   Mỗi luồng có một stack riêng gồm các frame (biến cục bộ, tham số, tham chiếu). Đối tượng và mảng nằm trên heap dùng chung mọi luồng. Thông tin lớp (metadata) nằm ở Metaspace — bộ nhớ native, thay PermGen từ Java 8.  \n   *Hỏi đào sâu:* Khi nào gặp StackOverflowError và khi nào OutOfMemoryError? (đệ quy quá sâu làm tràn stack của một luồng; heap/Metaspace/bộ nhớ native cạn thì OOM).\n3. **GC biết đối tượng nào là rác bằng cách nào?**  \n   Bằng khả năng với tới (reachability) từ các GC root — biến cục bộ trên stack của các luồng, trường static, tham chiếu JNI… Đối tượng không với tới được là rác. JVM không đếm tham chiếu, nên hai đối tượng trỏ vòng vào nhau vẫn được thu gom.  \n   *Hỏi đào sâu:* Vậy rò rỉ bộ nhớ trong Java là gì nếu đã có GC? (đối tượng không còn dùng nhưng VẪN với tới được — ví dụ nằm mãi trong một Map static).\n4. **Vì sao GC chia thế hệ (young/old)?**  \n   Vì giả thuyết thế hệ: phần lớn đối tượng chết rất sớm. Thu gom vùng trẻ thường xuyên thì rẻ (chỉ chép số ít đối tượng còn sống); đối tượng sống lâu được chuyển lên vùng già và ít bị quét hơn.  \n   *Hỏi đào sâu:* Một đối tượng \"lên già\" khi nào? (sống sót qua đủ số lần thu gom vùng trẻ, hoặc quá lớn).\n5. **G1 và ZGC khác nhau thế nào, chọn cái nào?**  \n   G1 là GC mặc định từ JDK 9: chia heap thành nhiều region, cố giữ thời gian dừng quanh mục tiêu (`-XX:MaxGCPauseMillis`, mặc định 200 ms). ZGC làm gần như toàn bộ việc song song với ứng dụng nên thời gian dừng rất ngắn kể cả heap lớn; có thế hệ từ JDK 21 (JEP 439). Mặc định thì dùng G1; dịch vụ nhạy độ trễ, heap lớn thì thử ZGC — và đo.  \n   *Hỏi đào sâu:* Đánh đổi thông lượng (throughput) với độ trễ (latency) là gì?\n6. **Chạy Spring Boot trong container 1 GB, heap nên đặt bao nhiêu?**  \n   JVM đọc giới hạn của container; nếu không đặt gì, heap tối đa mặc định = 25 % RAM (`MaxRAMPercentage = 25`). Đặt `-XX:MaxRAMPercentage` (hoặc `-Xmx`) và chừa chỗ cho bộ nhớ ngoài heap: Metaspace, stack của từng luồng, direct buffer, code cache. Vượt giới hạn container thì kernel giết tiến trình — mã thoát 137.  \n   *Hỏi đào sâu:* Vì sao \"heap còn trống\" mà container vẫn bị OOM-kill?\n7. **Dịch vụ bị OutOfMemoryError, bạn làm gì?**  \n   Bật `-XX:+HeapDumpOnOutOfMemoryError` (hoặc chụp bằng `jcmd <pid> GC.heap_dump`), xem `jcmd <pid> GC.class_histogram` để biết lớp nào chiếm nhiều, mở heap dump bằng Eclipse MAT xem cây dominator / retained size để tìm ai đang giữ đối tượng; đọc đúng loại OOM (Java heap space, Metaspace, Direct buffer memory, unable to create native thread) vì mỗi loại một nguyên nhân.  \n   *Hỏi đào sâu:* Shallow size khác retained size thế nào?\n8. **JIT là gì, vì sao ứng dụng Java \"chậm lúc mới chạy\"?**  \n   Bytecode ban đầu được thông dịch; phương thức chạy nhiều (\"nóng\") được JIT biên dịch ra mã máy (tầng C1 nhanh, rồi C2 tối ưu sâu với inlining, escape analysis). Vì vậy cần thời gian \"làm nóng\" — đo hiệu năng phải bỏ phần đầu (dùng JMH, không dùng vòng for đo tay).  \n   *Hỏi đào sâu:* Deoptimization là gì?\n\n### Mẹo trả lời\n\n- Nói bằng số và công cụ: \"em xem `jcmd GC.class_histogram`, thấy…\" thuyết phục hơn định nghĩa.\n- Đừng nói \"Java không có rò rỉ bộ nhớ vì có GC\".\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-6-jvm-gc",
+    "ten": "2.6 — Bộ nhớ JVM và thu gom rác",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-7-4-allocator",
+    "ten": "7.4 — Bộ cấp phát và bộ gom rác: malloc, arena, phân mảnh, V8, JVM — và tìm rò rỉ bộ nhớ",
+    "nguon": "Operating Systems for Developers · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-8-5-gioi-han",
+    "ten": "8.5 — Giới hạn bộ nhớ cho Node, JVM, container và Kubernetes",
+    "nguon": "Operating Systems for Developers · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs5-on",
+    "ten": "⭐ CS.5 — 🧪 Bài tập · bytecode, thứ tự khởi tạo, rò rỉ HashSet, lỗi bộ nhớ, đếm JIT, heap container",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-4-bo-nho",
+    "ten": "8.4 — Rò rỉ bộ nhớ ở mức nhận biết: heap tăng mãi, heap snapshot, OOMKilled",
+    "nguon": "Debugging Methodically · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-1-3-vung-nho-doi-tuong",
+    "ten": "1.3 — Vùng nhớ lúc chạy và bố cục đối tượng: frame, heap, Metaspace, header, compressed oops (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 1 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-1-4-gc-chuyen-sau",
+    "ten": "1.4 — Thu gom rác chuyên sâu: G1, ZGC, Shenandoah, log GC và các loại tham chiếu (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 1 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-1-5-jit",
+    "ten": "1.5 — Trình biên dịch JIT: thông dịch, tầng C1/C2, inlining, deoptimization và khởi động nóng (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 1 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-12-4-heap-dump-ro-ri",
+    "ten": "12.4 — Rò rỉ bộ nhớ và OutOfMemoryError: histogram heap, heap dump, cây dominator và các rò rỉ kinh điển (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 12 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "1 · Java Core › Kiểu dữ liệu, String và equals/hashCode": {
+  "body": "**Vì sao phỏng vấn hỏi:** Câu hỏi khởi động gần như vòng nào cũng có. Trả lời sai ở đây (nhất là equals/hashCode, String) làm người phỏng vấn nghi ngờ cả nền tảng. Ở mức cao hơn họ đào: \"vì sao\", và lỗi thật xảy ra khi phá hợp đồng.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **`==` khác `equals()` thế nào?**  \n   Với kiểu nguyên thuỷ, `==` so giá trị. Với đối tượng, `==` so hai tham chiếu có trỏ CÙNG một đối tượng không; `equals()` so \"bằng nhau về nghĩa\" theo cách lớp đó cài đặt (mặc định của Object chính là `==`).  \n   *Hỏi đào sâu:* Vì sao hai chuỗi giống hệt nhau đôi khi `==` ra true? (literal được dùng chung trong string pool).\n2. **`Integer a = 127, b = 127; a == b` và với 128 thì ra gì?**  \n   127 ⇒ true, 128 ⇒ false (đã chạy thật trên JDK 21). Autoboxing gọi `Integer.valueOf`, hàm này trả đối tượng có sẵn trong cache cho −128..127 (cận trên chỉnh được bằng `-XX:AutoBoxCacheMax`); ngoài khoảng đó mỗi lần tạo đối tượng mới. Kết luận: so lớp bao bằng `equals`.  \n   *Hỏi đào sâu:* Unboxing một `Integer` null thì sao? (NullPointerException).\n3. **Vì sao String bất biến (immutable)?**  \n   Để dùng chung an toàn trong string pool, cache được hashCode (khoá HashMap nhanh và ổn định), an toàn khi chia sẻ giữa các luồng mà không cần khoá, và an toàn bảo mật (đường dẫn, URL, tên lớp đã kiểm thì không bị đổi sau đó).  \n   *Hỏi đào sâu:* Vậy nối chuỗi trong vòng lặp có vấn đề gì? (mỗi lần tạo chuỗi mới — dùng StringBuilder).\n4. **String, StringBuilder, StringBuffer khác nhau?**  \n   String bất biến. StringBuilder sửa được, không đồng bộ — dùng trong một luồng (gần như mọi trường hợp). StringBuffer giống StringBuilder nhưng các phương thức `synchronized` — chậm hơn, hiếm khi cần.  \n   *Hỏi đào sâu:* Từ Java 9 `a + b + c` biên dịch thành gì? (một lời gọi `invokedynamic` tới StringConcatFactory — JEP 280).\n5. **Hợp đồng equals/hashCode là gì? Chỉ ghi đè equals thì hỏng gì?**  \n   Hai đối tượng `equals` thì PHẢI cùng `hashCode` (ngược lại không bắt buộc). Chỉ ghi đè equals ⇒ hai đối tượng \"bằng nhau\" rơi vào hai bucket khác nhau của HashMap/HashSet ⇒ set chứa \"bản trùng\", `map.get` không tìm thấy.  \n   *Hỏi đào sâu:* Nếu trường dùng trong hashCode bị đổi SAU khi đối tượng đã ở trong HashSet? (không tìm lại được, `remove` thất bại — khoá phải bất biến).\n6. **Tính tiền dùng double được không?**  \n   Không: `0.1 + 0.2` ra `0.30000000000000004` vì số nhị phân dấu phẩy động không biểu diễn đúng 0.1. Dùng `BigDecimal` tạo từ chuỗi (hoặc `BigDecimal.valueOf`), hoặc lưu số nguyên theo đơn vị nhỏ nhất (đồng). Lưu ý `new BigDecimal(\"2.0\").equals(new BigDecimal(\"2.00\"))` là false (khác scale) còn `compareTo` = 0.  \n   *Hỏi đào sâu:* Vì sao `BigDecimal` trong `HashSet` và `TreeSet` cho kết quả khác nhau?\n7. **Java truyền tham trị hay tham chiếu?**  \n   Luôn truyền tham trị. Với đối tượng, \"giá trị\" được chép là tham chiếu, nên hàm sửa được trạng thái đối tượng đó, nhưng gán tham số sang đối tượng khác thì bên gọi không thấy.  \n   *Hỏi đào sâu:* Vậy viết hàm `swap(a, b)` hoán đổi hai đối tượng được không?\n8. **`final` có làm đối tượng bất biến không?**  \n   Không. `final` chỉ cấm GÁN LẠI biến/trường; đối tượng bên trong vẫn sửa được (`final List` vẫn `add`). Lớp bất biến cần: mọi trường `private final`, không setter, sao chép phòng thủ dữ liệu sửa được khi nhận vào và trả ra.  \n   *Hỏi đào sâu:* Record có bất biến sâu không? (không — chỉ nông; thành phần là List vẫn sửa được nếu không chép).\n\n### Mẹo trả lời\n\n- Kèm ví dụ lỗi thật bạn từng gặp (LAB211, đồ án) — người phỏng vấn nhớ câu chuyện hơn định nghĩa.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-5-collections",
+    "ten": "1.5 — Collections: chọn đúng List, Set, Map — và equals/hashCode",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-1-record-var",
+    "ten": "1.1 — Record, var và tính bất biến",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs4-on",
+    "ten": "⭐ CS.4 — 🧪 Bài tập · săn lỗi equals, hoá đơn bất biến, view, làm tròn VAT, builder, khoá entity",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-ham-bam",
+    "ten": "7.2 — Hàm băm & giao ước hashCode/equals",
+    "nguon": "Data Structures and Algorithms · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-5-java-oop",
+    "ten": "4.5 — Câu hỏi Java, OOP và Spring Boot cho công ty dùng Java",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-2-1-primitive-wrapper",
+    "ten": "2.1 — Kiểu nguyên thuỷ và lớp bao: Integer cache, autoboxing, tràn số, số thực và BigDecimal (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 2 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-2-2-string-ben-trong",
+    "ten": "2.2 — String từ bên trong: bất biến, string pool, compact strings và nối chuỗi (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 2 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-2-3-hop-dong-doi-tuong",
+    "ten": "2.3 — Hợp đồng đối tượng nâng cao: equals, hashCode, compareTo, khoá thay đổi được và lớp bất biến an toàn (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 2 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "1 · Java Core › Collections bên trong: ArrayList, HashMap, ConcurrentHashMap": {
+  "body": "**Vì sao phỏng vấn hỏi:** \"HashMap hoạt động thế nào\" là câu hỏi Java nổi tiếng nhất. Fresher trả lời được bucket + hashCode/equals; 1–2 năm phải nói được resize, treeify; 3–4 năm phải giải thích ConcurrentHashMap và vì sao HashMap hỏng khi nhiều luồng.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **ArrayList hay LinkedList?**  \n   Gần như luôn ArrayList: truy cập theo chỉ số O(1), các phần tử nằm liền nhau nên tận dụng bộ nhớ đệm CPU; thêm cuối O(1) khấu hao (mảng tăng ~1,5 lần khi đầy). LinkedList truy cập O(n), mỗi nút tốn thêm bộ nhớ; cần hàng đợi/ngăn xếp thì dùng ArrayDeque.  \n   *Hỏi đào sâu:* Xoá phần tử giữa ArrayList tốn gì? (dời phần còn lại bằng System.arraycopy — O(n)).\n2. **HashMap.put chạy thế nào?**  \n   Tính `hash = h ^ (h >>> 16)` (trộn 16 bit cao xuống), chỉ số bucket = `(n − 1) & hash` với n là sức chứa (luỹ thừa của 2, mặc định 16). Bucket trống thì đặt nút; có rồi thì so `hash` và `equals` để thay giá trị hoặc nối vào cuối danh sách. Khi số phần tử vượt `capacity × 0,75` thì resize gấp đôi.  \n   *Hỏi đào sâu:* Vì sao sức chứa luôn là luỹ thừa của 2?\n3. **Treeify là gì?**  \n   Từ Java 8, một bucket có từ 8 nút trở lên (TREEIFY_THRESHOLD) VÀ bảng đã có ít nhất 64 bucket (MIN_TREEIFY_CAPACITY) thì danh sách đổi thành cây đỏ-đen ⇒ tra cứu trong bucket đó O(log n) thay vì O(n); bảng nhỏ hơn 64 thì resize thay vì treeify; khi resize tách bin mà còn từ 6 nút trở xuống (UNTREEIFY_THRESHOLD) thì về lại danh sách. Đây là lưới an toàn khi hashCode tệ hoặc bị tấn công va chạm.  \n   *Hỏi đào sâu:* Khoá không Comparable thì cây sắp thứ tự thế nào?\n4. **HashMap có an toàn đa luồng không?**  \n   Không: hai luồng put cùng lúc có thể mất cập nhật, `size` sai, đọc thấy trạng thái dở dang; Java 7 còn từng có vòng lặp vô tận khi resize đồng thời. Dùng ConcurrentHashMap (hoặc khoá ngoài).  \n   *Hỏi đào sâu:* Collections.synchronizedMap khác ConcurrentHashMap thế nào?\n5. **ConcurrentHashMap Java 8 làm việc thế nào?**  \n   Không khoá cả map: ghi vào bucket trống bằng CAS, bucket đã có nút thì `synchronized` trên nút đầu của bucket đó; đọc không khoá; resize có nhiều luồng cùng giúp chuyển; đếm size bằng các ô đếm phân tán. Không cho key/value null. `compute`/`merge`/`computeIfAbsent` là nguyên tử theo khoá.  \n   *Hỏi đào sâu:* Vì sao \"check rồi put\" (`if (!map.containsKey(k)) map.put(k, v)`) trên ConcurrentHashMap vẫn sai? (hai bước không nguyên tử — dùng `putIfAbsent`/`computeIfAbsent`).\n6. **Vì sao ConcurrentHashMap cấm null?**  \n   Vì khi nhiều luồng cùng chạy, `get` trả null không phân biệt được \"không có khoá\" với \"khoá ánh xạ tới null\", mà cũng không thể `containsKey` rồi `get` một cách nguyên tử để phân biệt.\n7. **TreeMap, LinkedHashMap dùng khi nào? Viết LRU cache thế nào?**  \n   TreeMap (cây đỏ-đen) giữ khoá theo thứ tự, O(log n), có `floorKey`/`ceilingKey`/`subMap`. LinkedHashMap giữ thứ tự chèn hoặc thứ tự truy cập; LRU = `new LinkedHashMap<>(cap, 0.75f, true)` + ghi đè `removeEldestEntry` trả `size() > max`. Nhớ: nó không an toàn đa luồng.  \n   *Hỏi đào sâu:* Muốn LRU an toàn đa luồng thì sao?\n8. **Vì sao xoá phần tử trong for-each ném ConcurrentModificationException?**  \n   Iterator \"fail-fast\": mỗi lần sửa cấu trúc list tăng `modCount`; iterator thấy modCount đổi ngoài nó thì ném lỗi. Xoá bằng `iterator.remove()` hoặc `list.removeIf(...)`.  \n   *Hỏi đào sâu:* Fail-fast có bảo đảm phát hiện mọi lần sửa đồng thời không? (không — chỉ \"cố gắng\").\n\n### Mẹo trả lời\n\n- Vẽ bảng bucket ra giấy/bảng trắng khi trả lời — người phỏng vấn đánh giá cao.\n- Phân biệt rõ \"Java 7\" và \"Java 8+\" khi nói về HashMap/ConcurrentHashMap.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-5-collections",
+    "ten": "1.5 — Collections: chọn đúng List, Set, Map — và equals/hashCode",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-load-factor",
+    "ten": "7.4 — Hệ số tải, rehash & HashMap trong Java",
+    "nguon": "Data Structures and Algorithms · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-java-list-api",
+    "ten": "1.4 — Java thực chiến: ArrayList vs LinkedList",
+    "nguon": "Data Structures and Algorithms · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cay-can-bang",
+    "ten": "A.1 — Red-Black, B-tree & danh sách nhảy",
+    "nguon": "Data Structures and Algorithms · Nâng cao",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "CSD201"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-4-race-condition",
+    "ten": "2.4 — Tranh chấp dữ liệu, khoá và kiểu atomic",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-3-1-arraylist-iterator",
+    "ten": "3.1 — ArrayList, ArrayDeque và iterator: tăng sức chứa, System.arraycopy, fail-fast và modCount (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 3 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-3-2-hashmap-ben-trong",
+    "ten": "3.2 — HashMap từ mã nguồn: trộn băm, bucket, resize, treeify và vòng lặp vô tận của Java 7 (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 3 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-3-3-linkedhashmap-treemap",
+    "ten": "3.3 — LinkedHashMap, TreeMap và các collection chuyên dụng: LRU, NavigableMap, EnumMap, WeakHashMap, PriorityQueue (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 3 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-3-4-concurrenthashmap",
+    "ten": "3.4 — ConcurrentHashMap từ mã nguồn: CAS, khoá theo bin, đếm size và bẫy compute (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 3 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "1 · Java Core › Generics, exception và I/O": {
+  "body": "**Vì sao phỏng vấn hỏi:** Generics và exception xuất hiện trong mọi API bạn viết; người phỏng vấn kiểm bạn có hiểu giới hạn của erasure và có xử lý lỗi có trách nhiệm (không nuốt exception, không làm mất nguyên nhân) hay không.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Type erasure là gì, gây hạn chế gì?**  \n   Trình biên dịch kiểm kiểu generic rồi XOÁ tham số kiểu khỏi bytecode (thay bằng cận, thường là Object). Vì thế lúc chạy không biết T: không `new T()`, không `instanceof List<String>`, không tạo mảng `T[]` trực tiếp; muốn giữ kiểu thì truyền `Class<T>` hoặc dùng super type token (như `TypeReference` của Jackson).  \n   *Hỏi đào sâu:* Bridge method là gì?\n2. **PECS là gì?**  \n   \"Producer Extends, Consumer Super\": nguồn chỉ ĐỌC ra dùng `? extends T`, đích chỉ GHI vào dùng `? super T`. Ví dụ `Collections.copy(List<? super T> dest, List<? extends T> src)`.  \n   *Hỏi đào sâu:* Vì sao `List<Integer>` không phải là `List<Number>`?\n3. **Checked và unchecked exception khác nhau? Spring chọn loại nào?**  \n   Checked (con của Exception, không phải RuntimeException) bắt buộc khai báo hoặc bắt — ví dụ IOException. Unchecked (RuntimeException) thì không. Spring ưa unchecked (bọc lỗi JDBC thành DataAccessException); `@Transactional` mặc định chỉ rollback khi gặp RuntimeException hoặc Error.  \n   *Hỏi đào sâu:* Muốn rollback cả với checked exception? (`rollbackFor`).\n4. **try-with-resources làm gì? Suppressed exception là gì?**  \n   Tự gọi `close()` cho mọi tài nguyên AutoCloseable theo thứ tự ngược khi khối kết thúc. Nếu thân khối ném lỗi và `close()` cũng ném, lỗi của close được gắn vào lỗi chính qua `getSuppressed()` thay vì che mất lỗi chính.\n5. **`finally` có luôn chạy không? `return` trong finally thì sao?**  \n   Có, kể cả khi try/catch `return` — trừ khi JVM dừng (`System.exit`, tiến trình bị giết). `return` (hoặc ném lỗi) trong finally sẽ GHI ĐÈ giá trị trả về/ngoại lệ của try — một cái bẫy, đừng làm.\n6. **Error khác Exception?**  \n   Error (OutOfMemoryError, StackOverflowError…) báo JVM gặp vấn đề nghiêm trọng; ứng dụng thường không bắt để chạy tiếp. Exception là lỗi ứng dụng có thể xử lý.\n7. **Java I/O cổ điển và NIO khác nhau?**  \n   I/O cổ điển (java.io) là luồng byte/ký tự, CHẶN: một luồng chờ một kết nối. NIO (java.nio) có Buffer, Channel và Selector: một luồng theo dõi được nhiều kết nối không chặn — nền của Netty và các máy chủ hiệu năng cao. NIO.2 (Java 7) thêm `Path`/`Files`.  \n   *Hỏi đào sâu:* Có virtual thread rồi còn cần NIO không?\n8. **Vì sao Java serialization bị coi là nguy hiểm?**  \n   Giải tuần tự (deserialize) dữ liệu không tin cậy có thể kích hoạt chuỗi \"gadget\" trong thư viện trên classpath và thực thi mã (công bố năm 2015 với Apache Commons Collections). Dùng JSON + kiểm schema; nếu bắt buộc dùng thì đặt bộ lọc deserialization (JEP 290, JEP 415).\n\n### Mẹo trả lời\n\n- Đừng bao giờ nói \"em catch Exception rồi bỏ qua cho chương trình khỏi chết\".\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-3-generics-lambda",
+    "ten": "1.3 — Generics, interface hàm và lambda",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-4-exception-java",
+    "ten": "1.4 — Exception: checked vs unchecked",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs1-on",
+    "ten": "⭐ CS.1 — 🧪 Bài tập · max generic, hàm PECS, săn heap pollution, lambda, sắp nhiều khoá, kho generic",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-2-java",
+    "ten": "2.2 — Java: NullPointerException, chuỗi \"Caused by\" và bức tường chữ của Spring",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-9-1-file-io",
+    "ten": "9.1 — Đọc & ghi tệp",
+    "nguon": "Object-Oriented Programming · Chương 9",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-10-2-blocking",
+    "ten": "10.2 — Năm cách chờ dữ liệu: các mô hình I/O của Stevens bằng code thật",
+    "nguon": "Operating Systems for Developers · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-4-1-generics-chuyen-sau",
+    "ten": "4.1 — Generics vượt qua PECS: bridge method, kiểu reifiable, heap pollution và type token (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 4 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-5-1-exception-chuyen-sau",
+    "ten": "5.1 — Exception chuyên sâu: chi phí, suppressed, bẫy finally, Error và exception bị nuốt trong luồng (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 5 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-5-2-io-serialization",
+    "ten": "5.2 — I/O cổ điển làm cho đúng: decorator, đệm, bảng mã, Files API và hiểm hoạ serialization (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 5 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-5-3-nio-selector",
+    "ten": "5.3 — NIO: ByteBuffer, FileChannel, tệp ánh xạ bộ nhớ, zero-copy và máy chủ Selector (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 5 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "1 · Java Core › Lambda, Stream và Optional": {
+  "body": "**Vì sao phỏng vấn hỏi:** Mã Java hiện đại ở công ty dùng stream khắp nơi; người phỏng vấn thường đưa một đoạn stream và hỏi \"in ra gì\" hoặc \"sai ở đâu\".\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Functional interface là gì?**  \n   Interface có đúng MỘT phương thức trừu tượng (có thể thêm default/static); lambda và method reference là cách viết gọn một cài đặt của nó. Ví dụ Runnable, Supplier, Consumer, Function, Predicate.  \n   *Hỏi đào sâu:* Vì sao biến dùng trong lambda phải \"effectively final\"? (lambda bắt GIÁ TRỊ của biến cục bộ, không bắt biến — cho phép đổi sẽ gây hiểu nhầm và race).\n2. **\"Stream lười\" nghĩa là gì?**  \n   Các thao tác trung gian (filter, map…) chỉ dựng pipeline; không gì chạy cho tới khi có thao tác kết thúc (collect, forEach, count…). Khi chạy, từng phần tử đi qua cả pipeline rồi mới tới phần tử sau; thao tác ngắt sớm (findFirst, limit, anyMatch) dừng ngay khi đủ.  \n   *Hỏi đào sâu:* Dùng lại một stream hai lần thì sao? (IllegalStateException).\n3. **map khác flatMap?**  \n   `map` biến mỗi phần tử thành MỘT phần tử; `flatMap` biến mỗi phần tử thành một stream rồi trải phẳng các stream đó thành một.\n4. **Collectors.toMap gặp khoá trùng thì sao?**  \n   Ném IllegalStateException. Truyền hàm gộp làm tham số thứ ba, ví dụ `(a, b) -> a`, hoặc dùng `groupingBy`.\n5. **parallelStream có nên dùng trong web service?**  \n   Thận trọng: nó chạy trên ForkJoinPool.commonPool dùng chung cả JVM (độ song song mặc định = số lõi − 1). Lời gọi chặn (DB, HTTP) bên trong sẽ làm đói pool chung. Chỉ đáng khi việc tính toán thuần CPU, dữ liệu lớn, không trạng thái chung — và phải đo.\n6. **Dùng Optional thế nào cho đúng?**  \n   Làm kiểu TRẢ VỀ cho \"có thể không có\". Không dùng làm field, tham số hay phần tử collection. `orElse(x)` luôn đánh giá x; `orElseGet(supplier)` chỉ gọi khi rỗng; `get()` khi rỗng ném NoSuchElementException — dùng `orElseThrow`.\n7. **`Stream.toList()` khác `collect(Collectors.toList())`?**  \n   `toList()` (Java 16) trả list KHÔNG sửa được; `Collectors.toList()` không cam kết kiểu cụ thể (thực tế là ArrayList sửa được). Đổi qua lại có thể làm code đang `add` vào kết quả bị UnsupportedOperationException.\n\n### Mẹo trả lời\n\n- Khi được đưa đoạn stream, đọc to từng bước: nguồn → trung gian → kết thúc.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-1-stream-api",
+    "ten": "2.1 — Stream API",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-2-optional",
+    "ten": "2.2 — Optional và an toàn null",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs2-on",
+    "ten": "⭐ CS.2 — 🧪 Bài tập · đoán pipeline, bảng điểm, toMap trùng khoá, Optional, f3 kiểu PE, lỗi song song",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-6-1-lambda-ben-trong",
+    "ten": "6.1 — Lambda từ bên trong: invokedynamic, LambdaMetafactory, bắt biến và method reference (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 6 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-6-2-stream-ben-trong",
+    "ten": "6.2 — Stream từ bên trong: các tầng pipeline, Spliterator, Collector tự viết, parallel stream và Gatherer (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 6 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "1 · Java Core › Java 8 → 21/25: tính năng và nâng cấp": {
+  "body": "**Vì sao phỏng vấn hỏi:** Công ty Việt Nam còn nhiều hệ thống Java 8/11 cần nâng cấp; người phỏng vấn hỏi để biết bạn theo kịp ngôn ngữ và có từng nâng cấp thật không.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Các bản LTS của Java?**  \n   8 (3/2014), 11 (9/2018), 17 (9/2021), 21 (9/2023), 25 (9/2025). Từ Java 10 cứ 6 tháng ra một bản; bản mới nhất hiện là 27 (9/2026, không LTS).  \n   *Hỏi đào sâu:* Bạn chọn bản nào cho dự án mới, vì sao?\n2. **Java 8 mang lại gì?**  \n   Lambda, Stream API, Optional, java.time (thay Date/Calendar), default method trong interface, CompletableFuture.\n3. **Java 11 và 17 có gì đáng kể?**  \n   11: HttpClient chuẩn, `var` cho tham số lambda, chạy thẳng tệp `java File.java`, gỡ các module Java EE/CORBA khỏi JDK. 14–17: switch expression (14), text block (15), record và pattern matching cho instanceof (16), sealed class (17), JDK đóng gói mạnh API nội bộ (16–17).\n4. **Java 21 có gì?**  \n   Virtual threads (JEP 444), pattern matching cho switch (441), record patterns (440), sequenced collections (431), generational ZGC (439). Structured concurrency và scoped values lúc đó còn preview.  \n   *Hỏi đào sâu:* Virtual thread khác platform thread thế nào?\n5. **Java 25 có gì mới so với 21?**  \n   Scoped values thành chính thức (JEP 506), compact source files và instance main (512), module import declarations (511), flexible constructor bodies (513), compact object headers thành tính năng sản phẩm (519); trước đó JDK 24 bỏ ghim virtual thread khi chặn trong `synchronized` (491) và chính thức hoá Stream Gatherers (485).\n6. **Record là gì? Dùng làm entity JPA được không?**  \n   Lớp dữ liệu bất biến (nông): trường private final, constructor, accessor, equals/hashCode/toString tự sinh theo thành phần; không kế thừa lớp khác. Không hợp làm entity JPA (JPA cần constructor rỗng, trường sửa được, proxy lazy) — hợp làm DTO.\n7. **Nâng dự án từ Java 8 lên 17 gặp gì?**  \n   API Java EE (JAXB, JAX-WS…) không còn trong JDK — thêm phụ thuộc riêng; thư viện dùng API nội bộ JDK bị chặn (cần bản mới hoặc tạm `--add-opens`); lên Spring Boot 3 thì đổi `javax.*` sang `jakarta.*`. Dùng `jdeps`, `jdeprscan`, OpenRewrite; nâng từng bước và chạy test đầy đủ ở mỗi bước.\n\n### Mẹo trả lời\n\n- Nói rõ \"chính thức\" hay \"preview\" — nhầm hai thứ này là lỗi hay gặp.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-1-record-var",
+    "ten": "1.1 — Record, var và tính bất biến",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-2-pattern-matching",
+    "ten": "1.2 — Sealed, pattern matching và switch expression",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs3-on",
+    "ten": "⭐ CS.3 — 🧪 Bài tập · record, enum, thanh toán sealed, text block, luồng ảo, viết lại cho JDK 8",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-7-1-java-8-17",
+    "ten": "7.1 — Java 8 → 17/21: API bị gỡ, module, truy cập phản chiếu, tính năng ngôn ngữ mới",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-7-2-spring-boot-3",
+    "ten": "7.2 — Spring Boot 2 → 3: javax → jakarta, Spring Security 6, properties migrator",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-7-1-tung-phien-ban",
+    "ten": "7.1 — Java 8 → 27 từng phiên bản: LTS, preview và những tính năng phỏng vấn hay hỏi (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 7 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-7-2-jpms-module",
+    "ten": "7.2 — Hệ thống module: module-info, đóng gói mạnh, --add-opens, jdeps và jlink (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 7 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-7-3-nang-cap-java",
+    "ten": "7.3 — Nâng cấp dự án thật từ Java 8 lên 17, 21 và 25: cái gì vỡ và lập kế hoạch thế nào (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 7 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "2 · Đa luồng Java › Thread, synchronized, volatile và JMM": {
+  "body": "**Vì sao phỏng vấn hỏi:** Đa luồng là chỗ phân biệt rõ nhất giữa 1 năm và 3–4 năm kinh nghiệm. Lỗi đa luồng không hiện khi test, nổ ở production — người phỏng vấn muốn biết bạn có tư duy \"luồng nào thấy gì, khi nào\".\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **`start()` khác `run()`?**  \n   `start()` tạo luồng mới rồi luồng đó gọi `run()`; gọi `run()` trực tiếp chỉ là gọi hàm bình thường trên luồng hiện tại.\n2. **Một luồng có những trạng thái nào?**  \n   NEW, RUNNABLE, BLOCKED (chờ vào khối synchronized), WAITING (wait/join/park không hạn), TIMED_WAITING (sleep, wait có hạn), TERMINATED — đúng các giá trị của `Thread.State`, thấy được trong `jstack`.\n3. **synchronized đảm bảo những gì?**  \n   Loại trừ lẫn nhau (một luồng trong khối tại một lúc trên cùng một monitor) VÀ tính nhìn thấy: mọi thứ luồng A ghi trước khi nhả khoá đều được luồng B thấy sau khi lấy cùng khoá đó (quy tắc happens-before của monitor). Khoá tái nhập được.  \n   *Hỏi đào sâu:* synchronized trên phương thức static khoá vào đâu? (đối tượng Class).\n4. **volatile đảm bảo gì và KHÔNG đảm bảo gì?**  \n   Đảm bảo tính nhìn thấy và thứ tự: lần ghi volatile happens-before các lần đọc sau đó của biến ấy, và trình biên dịch/CPU không được đảo lệnh vượt qua nó. KHÔNG đảm bảo nguyên tử cho thao tác ghép như `count++` (đọc–cộng–ghi). Dùng cho cờ dừng, công bố một tham chiếu.\n5. **Happens-before là gì?**  \n   Quan hệ do Java Memory Model định nghĩa: nếu A happens-before B thì kết quả ghi của A được B nhìn thấy. Các quy tắc chính: thứ tự trong một luồng, nhả/lấy cùng monitor, ghi/đọc cùng biến volatile, `Thread.start()` với luồng mới, mọi việc của luồng với `join()` trả về, và tính bắc cầu.\n6. **Double-checked locking cho singleton viết thế nào cho đúng?**  \n   Trường instance phải `volatile`; nếu không, luồng khác có thể thấy tham chiếu khác null trỏ tới đối tượng CHƯA khởi tạo xong (vì lệnh có thể bị sắp xếp lại). Cách gọn hơn: lớp holder lồng static (JVM khởi tạo lớp lười và an toàn luồng) hoặc enum singleton.\n7. **wait/notify dùng thế nào? sleep khác wait?**  \n   Gọi trong khối synchronized trên CÙNG đối tượng, và đặt `wait()` trong vòng `while (!điềuKiện)` vì có thể thức dậy giả (spurious wakeup). `wait` nhả monitor trong lúc chờ; `sleep` không nhả khoá nào.\n8. **Bắt InterruptedException rồi làm gì?**  \n   Interrupt là cơ chế HỢP TÁC: luồng được yêu cầu dừng. Bắt được thì hoặc ném tiếp, hoặc khôi phục cờ bằng `Thread.currentThread().interrupt()` rồi thoát gọn. Nuốt im lặng làm executor không tắt được.\n\n### Mẹo trả lời\n\n- Câu trả lời mạnh luôn nhắc tới cả HAI mặt: nguyên tử và nhìn thấy.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-3-thread-executor",
+    "ten": "2.3 — Thread, ExecutorService và CompletableFuture",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-4-race-condition",
+    "ten": "2.4 — Tranh chấp dữ liệu, khoá và kiểu atomic",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-1-luong",
+    "ten": "3.1 — Luồng: chia sẻ gì và không chia sẻ gì",
+    "nguon": "Operating Systems for Developers · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore",
+    "ten": "5.3 — Semaphore, khoá đọc-ghi, nguyên tử/CAS và tầm nhìn bộ nhớ",
+    "nguon": "Operating Systems for Developers · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
+    "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-1-thread-vong-doi",
+    "ten": "8.1 — Vòng đời Thread: sáu trạng thái nhìn bằng jstack, interrupt, luồng daemon, join (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 8 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-2-jmm-happens-before",
+    "ten": "8.2 — Mô hình bộ nhớ Java: happens-before, volatile, trường final, công bố an toàn và double-checked locking (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 8 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-3-synchronized-ben-trong",
+    "ten": "8.3 — synchronized từ bên trong: monitor, trạng thái khoá, wait/notify và thứ ghim virtual thread (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 8 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "2 · Đa luồng Java › Lock, atomic và CAS": {
+  "body": "**Vì sao phỏng vấn hỏi:** Câu tiếp theo sau synchronized: \"còn cách nào khác, khi nào dùng\". Người phỏng vấn muốn nghe đánh đổi, không phải danh sách API.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **ReentrantLock hơn synchronized ở đâu?**  \n   Có `tryLock()` (thử, có hạn chờ), `lockInterruptibly()`, tuỳ chọn khoá công bằng, nhiều Condition trên một khoá. Đổi lại phải tự `unlock()` trong `finally` — quên là treo. Không cần các tính năng đó thì synchronized gọn và an toàn hơn.\n2. **ReadWriteLock dùng khi nào? Có bẫy gì?**  \n   Khi đọc nhiều hơn ghi rất nhiều: nhiều luồng đọc cùng lúc, ghi thì độc quyền. Bẫy: ReentrantReadWriteLock không cho NÂNG khoá đọc lên khoá ghi (giữ đọc rồi xin ghi sẽ tự chờ mình mãi). StampedLock có chế độ đọc lạc quan nhưng không tái nhập.\n3. **CAS là gì?**  \n   Compare-And-Swap: \"nếu giá trị hiện tại bằng giá trị tôi đã đọc thì đổi sang giá trị mới\" — một lệnh nguyên tử của CPU. Các lớp Atomic* dùng vòng lặp CAS (đọc, tính, CAS, thất bại thì thử lại) để cập nhật không cần khoá.\n4. **Vấn đề ABA là gì?**  \n   Giá trị đổi A → B → A giữa lúc đọc và lúc CAS, nên CAS tưởng \"chưa ai đổi\". Quan trọng với cấu trúc không khoá dùng tham chiếu; sửa bằng kèm số phiên bản (`AtomicStampedReference`).\n5. **AtomicLong hay LongAdder?**  \n   LongAdder chia bộ đếm thành nhiều ô khi tranh chấp cao, mỗi luồng cộng vào ô của mình ⇒ cộng nhanh hơn nhiều luồng; `sum()` cộng các ô lại nên không phải ảnh chụp nguyên tử. Bộ đếm thống kê ⇒ LongAdder; cần CAS/giá trị chính xác tức thời ⇒ AtomicLong.\n6. **AQS là gì?**  \n   AbstractQueuedSynchronizer — nền chung của ReentrantLock, Semaphore, CountDownLatch, ReentrantReadWriteLock: một biến `state` nguyên được đổi bằng CAS và một hàng đợi các luồng đang chờ (bị `park`).\n\n### Mẹo trả lời\n\n- Khi được hỏi \"nhanh hơn không\", trả lời \"tuỳ mức tranh chấp — em sẽ đo\".\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-4-race-condition",
+    "ten": "2.4 — Tranh chấp dữ liệu, khoá và kiểu atomic",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-2-mutex",
+    "ten": "5.2 — Mutex, spinlock và biến điều kiện, đo thật",
+    "nguon": "Operating Systems for Developers · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-3-semaphore",
+    "ten": "5.3 — Semaphore, khoá đọc-ghi, nguyên tử/CAS và tầm nhìn bộ nhớ",
+    "nguon": "Operating Systems for Developers · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-4-lock-aqs",
+    "ten": "8.4 — Khoá ngoài synchronized: ReentrantLock, Condition, ReadWriteLock, StampedLock và AQS (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 8 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-5-atomic-cas",
+    "ten": "8.5 — Atomic và CAS: vòng lặp compare-and-swap, ABA, LongAdder, VarHandle và ngăn xếp không khoá (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 8 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "2 · Đa luồng Java › ExecutorService, ThreadPoolExecutor và CompletableFuture": {
+  "body": "**Vì sao phỏng vấn hỏi:** Câu kinh điển 3–4 năm: \"giải thích các tham số của ThreadPoolExecutor và pool của bạn ở production cấu hình thế nào\". Cấu hình sai pool là nguyên nhân phổ biến của sập dịch vụ dây chuyền.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Các tham số của ThreadPoolExecutor?**  \n   `corePoolSize`, `maximumPoolSize`, `keepAliveTime` + đơn vị, `workQueue`, `threadFactory`, `RejectedExecutionHandler`.\n2. **Một việc mới vào pool đi đường nào?**  \n   Số luồng < core ⇒ tạo luồng mới chạy việc; đủ core ⇒ đưa vào hàng đợi; hàng đợi đầy và số luồng < max ⇒ tạo thêm luồng; tới max và hàng đợi đầy ⇒ gọi chính sách từ chối. Hệ quả: với hàng đợi KHÔNG giới hạn, pool không bao giờ vượt core.\n3. **Vì sao nhiều nhóm cấm dùng `Executors.newFixedThreadPool` / `newCachedThreadPool`?**  \n   FixedThreadPool dùng LinkedBlockingQueue không giới hạn ⇒ việc dồn vô hạn khi tải cao ⇒ hết bộ nhớ. CachedThreadPool cho tối đa Integer.MAX_VALUE luồng ⇒ bùng luồng. Ở production tự tạo ThreadPoolExecutor với hàng đợi có giới hạn, đặt tên luồng và chọn chính sách từ chối.\n4. **Các chính sách từ chối?**  \n   AbortPolicy (mặc định — ném RejectedExecutionException), CallerRunsPolicy (luồng gửi việc tự chạy ⇒ làm chậm bên gửi, tạo áp lực ngược), DiscardPolicy (bỏ im lặng), DiscardOldestPolicy (bỏ việc cũ nhất trong hàng đợi).\n5. **Pool nên bao nhiêu luồng?**  \n   Việc thuần CPU: khoảng số lõi. Việc chờ I/O: nhiều hơn, ước theo tỉ lệ chờ/tính (luồng ≈ số lõi × (1 + thời gian chờ ÷ thời gian tính)), rồi đo và chỉnh. Với Java 21+, việc I/O chặn nhiều có thể dùng virtual thread thay vì pool lớn.\n6. **`submit` khác `execute`? Vì sao exception \"biến mất\"?**  \n   `execute(Runnable)` ném lỗi ra UncaughtExceptionHandler của luồng. `submit` gói lỗi vào Future — nếu không ai gọi `get()` thì lỗi im lặng. Luôn xử lý kết quả hoặc log trong task.\n7. **thenApply, thenCompose, thenCombine khác nhau? Callback chạy trên luồng nào?**  \n   thenApply biến đổi kết quả; thenCompose nối với một bước trả về CompletableFuture khác (giống flatMap); thenCombine ghép kết quả của hai CF độc lập. Biến thể không-Async có thể chạy trên luồng hoàn thành CF trước hoặc luồng gọi; biến thể `...Async` không truyền executor thì chạy trên ForkJoinPool.commonPool — việc I/O nên truyền executor riêng.\n8. **Xử lý lỗi và hạn chờ trong CompletableFuture?**  \n   `exceptionally` (đổi lỗi thành giá trị), `handle` (nhận cả kết quả lẫn lỗi), `whenComplete` (quan sát, không đổi kết quả); `orTimeout` / `completeOnTimeout` (Java 9). `cancel(true)` KHÔNG ngắt luồng đang chạy việc.\n\n### Mẹo trả lời\n\n- Chuẩn bị sẵn một cấu hình pool thật từng dùng (số luồng, hàng đợi, lý do) — đây là câu hỏi gần như chắc chắn gặp.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-3-thread-executor",
+    "ten": "2.3 — Thread, ExecutorService và CompletableFuture",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-1-async",
+    "ten": "14.1 — @Async và executor",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-2-java",
+    "ten": "4.2 — Java: Thread, ExecutorService, CompletableFuture, parallelStream, virtual thread",
+    "nguon": "Operating Systems for Developers · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
+    "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-1-threadpoolexecutor",
+    "ten": "9.1 — ThreadPoolExecutor từ mã nguồn: bảy tham số, đường đi của một việc, từ chối và định cỡ (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 9 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-2-forkjoin-scheduled",
+    "ten": "9.2 — ForkJoinPool và executor hẹn giờ: work stealing, common pool, fixed rate và fixed delay (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 9 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-3-completablefuture",
+    "ten": "9.3 — CompletableFuture chuyên sâu: ghép việc, luồng nào chạy gì, lỗi, hạn chờ và chết đói (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 9 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-4-dong-bo-hoa",
+    "ten": "9.4 — Công cụ đồng bộ và hàng đợi chặn: CountDownLatch, CyclicBarrier, Semaphore, Phaser và họ BlockingQueue (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 9 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "2 · Đa luồng Java › Deadlock, ThreadLocal và virtual thread": {
+  "body": "**Vì sao phỏng vấn hỏi:** Kể được một lần tìm ra deadlock hay rò rỉ ThreadLocal là điểm cộng lớn; virtual thread là câu \"bạn có theo kịp Java 21 không\".\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Điều kiện xảy ra deadlock và cách phòng?**  \n   Bốn điều kiện Coffman cùng lúc: loại trừ lẫn nhau, giữ-và-chờ, không tước đoạt, chờ vòng. Phòng phổ biến nhất: mọi nơi lấy khoá theo CÙNG một thứ tự (ví dụ theo id tài khoản); hoặc `tryLock` có hạn rồi nhả và thử lại.\n2. **Tìm deadlock trên production thế nào?**  \n   Chụp thread dump (`jstack <pid>` hoặc `jcmd <pid> Thread.print`): JVM in sẵn khối \"Found one Java-level deadlock\" chỉ ra luồng nào giữ/chờ khoá nào. Trong mã có `ThreadMXBean.findDeadlockedThreads()`.\n3. **Livelock và starvation là gì?**  \n   Livelock: các luồng vẫn chạy nhưng liên tục nhường/lùi theo nhau nên không ai tiến. Starvation (chết đói): một luồng mãi không được tài nguyên vì luồng khác luôn được ưu tiên — ví dụ khoá không công bằng, hoặc mọi luồng của pool cùng chờ việc con đang nằm trong hàng đợi của chính pool đó.\n4. **ThreadLocal rò rỉ thế nào?**  \n   Giá trị gắn với LUỒNG; trong thread pool luồng sống rất lâu nên giá trị còn mãi (và có thể lộ sang request sau). Luôn `remove()` trong `finally`. Dùng hợp lý cho ngữ cảnh request, MDC của log.  \n   *Hỏi đào sâu:* Java 25 có gì thay ThreadLocal? (ScopedValue — JEP 506).\n5. **Virtual thread là gì, khi nào dùng?**  \n   Luồng nhẹ do JVM lập lịch trên một ít luồng hệ điều hành (carrier); khi chặn I/O nó được tháo khỏi carrier, nên chạy hàng chục nghìn luồng chờ I/O được. Hợp việc I/O chặn nhiều (mỗi request một luồng); không làm việc CPU nhanh hơn. Không đưa vào pool — tạo mới mỗi việc, giới hạn đồng thời bằng Semaphore.\n6. **Pinning là gì?**  \n   Virtual thread bị \"ghim\" vào carrier, không tháo ra được khi chặn ⇒ mất lợi ích. Trên JDK 21 chặn bên trong `synchronized` gây ghim; JDK 24 (JEP 491) đã sửa cho synchronized. Gọi qua native frame vẫn ghim.\n7. **Race condition hay gặp nhất trong backend?**  \n   \"Kiểm rồi làm\" (check-then-act): kiểm còn chỗ ⇒ đặt chỗ, hai request cùng qua bước kiểm. Sửa ở tầng dữ liệu: ràng buộc UNIQUE, `UPDATE … WHERE còn_chỗ > 0`, khoá dòng `SELECT … FOR UPDATE` hoặc khoá lạc quan `@Version`, idempotency key.\n\n### Mẹo trả lời\n\n- Mô tả theo trình tự sự cố: triệu chứng → công cụ → bằng chứng → sửa → phòng lại.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-1-deadlock",
+    "ten": "6.1 — Deadlock: bốn điều kiện Coffman, tìm ra bằng gdb và jstack",
+    "nguon": "Operating Systems for Developers · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-6-2-livelock",
+    "ten": "6.2 — Livelock, đói và đảo ngược ưu tiên: Mars Pathfinder, đo thật",
+    "nguon": "Operating Systems for Developers · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-5-virtual-threads",
+    "ten": "2.5 — Virtual thread (Java 21)",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-16-2-virtual-threads-tomcat",
+    "ten": "16.2 — Virtual thread trong server Spring Boot",
+    "nguon": "Spring Boot · Chương 16",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-1-race",
+    "ten": "8.1 — Race condition: đặt trùng, mất cập nhật, kiểm-rồi-làm",
+    "nguon": "Debugging Methodically · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-5-threadlocal-scopedvalue",
+    "ten": "9.5 — ThreadLocal và ScopedValue: trạng thái theo luồng, rò rỉ trong pool, ngữ cảnh request và MDC (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 9 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-10-1-deadlock-livelock",
+    "ten": "10.1 — Deadlock, livelock và chết đói trong Java: phát hiện bằng mã và bằng thread dump (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 10 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-10-2-virtual-thread-ben-trong",
+    "ten": "10.2 — Virtual thread từ bên trong: continuation, luồng mang, ghim, giới hạn và structured concurrency (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 10 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-12-3-thread-dump-cpu",
+    "ten": "12.3 — Thread dump thực chiến: CPU 100 %, dịch vụ treo và tranh chấp khoá (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 12 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "3 · Spring Boot › IoC, DI, bean và proxy": {
+  "body": "**Vì sao phỏng vấn hỏi:** Công ty dùng Java gần như đều dùng Spring. Người phỏng vấn muốn biết bạn hiểu \"phép màu\" bên dưới đủ để gỡ lỗi khi nó không chạy.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **IoC và DI là gì?**  \n   Inversion of Control: framework tạo và nối các đối tượng thay vì bạn tự `new`. Dependency Injection là cách làm: phụ thuộc được truyền vào (qua constructor, setter, field). Lợi ích: lỏng ghép, dễ thay bằng mock khi test.\n2. **Vì sao ưu tiên constructor injection?**  \n   Trường có thể `final` (bất biến), phụ thuộc bắt buộc thấy rõ, test được không cần Spring, phát hiện phụ thuộc vòng ngay lúc khởi động. Từ Spring Boot 2.6 phụ thuộc vòng bị cấm mặc định.\n3. **Bean scope? Singleton bean có trạng thái thì sao?**  \n   singleton (mặc định — một đối tượng cho cả container), prototype, request, session… Singleton dùng chung cho MỌI request (nhiều luồng) ⇒ trường thay đổi được trong bean singleton là trạng thái dùng chung, dễ race.\n4. **Vì sao `@Transactional` không có tác dụng khi gọi từ phương thức khác trong cùng lớp?**  \n   Spring thêm giao dịch bằng PROXY bọc bean; lời gọi `this.method()` bên trong lớp đi thẳng vào đối tượng thật, không qua proxy ⇒ không mở giao dịch. Tương tự với `@Async`, `@Cacheable`. Sửa: tách sang bean khác, hoặc thiết kế lại ranh giới.\n5. **Auto-configuration hoạt động thế nào?**  \n   `@SpringBootApplication` gồm `@SpringBootConfiguration` + `@EnableAutoConfiguration` + `@ComponentScan`. Các lớp cấu hình tự động chỉ được áp khi điều kiện đúng (`@ConditionalOnClass`, `@ConditionalOnMissingBean`, thuộc tính…) — vì vậy bean bạn tự khai thường thắng bean mặc định.\n6. **Vòng đời một bean?**  \n   Tạo đối tượng → tiêm phụ thuộc → các callback khởi tạo (`@PostConstruct`, InitializingBean) → BeanPostProcessor (chỗ proxy được tạo) → dùng → `@PreDestroy` khi đóng context.\n\n### Mẹo trả lời\n\n- Liên hệ Java Core: proxy = dynamic proxy/CGLIB (reflection), singleton bean = trạng thái dùng chung đa luồng.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-3-1-ioc-container",
+    "ten": "3.1 — IoC container và bean",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-3-2-dependency-injection",
+    "ten": "3.2 — Dependency injection: qua constructor hay qua field",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-3-4-bean-lifecycle",
+    "ten": "3.4 — Vòng đời bean và scope",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-3-5-proxy-aop",
+    "ten": "3.5 — Proxy và AOP: @Transactional thật sự chạy thế nào",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-3-6-auto-configuration",
+    "ten": "3.6 — Auto-configuration từ bên trong",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-5-java-oop",
+    "ten": "4.5 — Câu hỏi Java, OOP và Spring Boot cho công ty dùng Java",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-4-3-annotation-proxy",
+    "ten": "4.3 — Annotation và dynamic proxy: tự viết mini DI container và mini @Transactional (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 4 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "3 · Spring Boot › REST API, validation và xử lý lỗi": {
+  "body": "**Vì sao phỏng vấn hỏi:** Việc hằng ngày của backend Java là viết API. Người phỏng vấn kiểm bạn thiết kế API có kỷ luật (mã trạng thái, lỗi thống nhất, không lộ entity) chứ không chỉ \"chạy được\".\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Một request đi qua Spring MVC thế nào?**  \n   Filter của servlet container (kể cả Spring Security) → DispatcherServlet → HandlerMapping tìm controller → interceptor → controller → HttpMessageConverter (Jackson) chuyển đối tượng thành JSON → response.\n2. **Vì sao không trả thẳng entity?**  \n   Lộ trường nội bộ (mật khẩu băm…), vòng tham chiếu/lazy loading khi tuần tự hoá, và đổi schema DB làm vỡ hợp đồng API. Dùng DTO (record rất hợp).\n3. **Method nào idempotent? Chống tạo trùng khi client gửi lại POST?**  \n   GET, PUT, DELETE là idempotent theo chuẩn HTTP; POST thì không. Chống trùng bằng idempotency key: client gửi khoá duy nhất, server lưu kết quả theo khoá và trả lại kết quả cũ nếu gặp lại.\n4. **401 khác 403? 400, 404, 409 dùng khi nào?**  \n   401: chưa xác thực/không hợp lệ; 403: đã biết là ai nhưng không có quyền. 400: dữ liệu sai; 404: không tồn tại (hoặc giấu sự tồn tại); 409: xung đột trạng thái (trùng, phiên bản cũ).\n5. **Xử lý lỗi tập trung thế nào?**  \n   `@RestControllerAdvice` + `@ExceptionHandler` chuyển exception thành một định dạng lỗi thống nhất — Spring 6 có sẵn `ProblemDetail` theo chuẩn Problem Details (RFC 9457). Không trả stack trace cho client.\n6. **Phân trang offset hay keyset?**  \n   Offset (`LIMIT/OFFSET`) đơn giản nhưng trang càng sâu càng chậm và lệch khi dữ liệu thay đổi; keyset (`WHERE id > lastId`) ổn định, nhanh với index nhưng không nhảy trang tuỳ ý.\n\n### Mẹo trả lời\n\n- Có sẵn một API của đồ án để vẽ: endpoint, mã trạng thái, định dạng lỗi.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-4-4-dispatcher-servlet",
+    "ten": "4.4 — Đường đi của request: DispatcherServlet, filter và interceptor",
+    "nguon": "Spring Boot · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-4-2-dto",
+    "ten": "4.2 — DTO: vì sao không trả thẳng entity",
+    "nguon": "Spring Boot · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-4-5-thiet-ke-rest",
+    "ten": "4.5 — Thiết kế REST: mã trạng thái, phân trang, idempotency",
+    "nguon": "Spring Boot · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-5-1-bean-validation",
+    "ten": "5.1 — Jakarta Bean Validation",
+    "nguon": "Spring Boot · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-5-2-exception-handler-spring",
+    "ten": "5.2 — Xử lý lỗi tập trung với ProblemDetail",
+    "nguon": "Spring Boot · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-3-api",
+    "ten": "4.3 — Câu hỏi thiết kế API và bảo mật: REST, mã trạng thái, xác thực, BOLA, CORS",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
+    "ten": "5.1 — Idempotency key cho POST: mất response, đo rồi sửa",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "3 · Spring Boot › JPA/Hibernate và giao dịch": {
+  "body": "**Vì sao phỏng vấn hỏi:** Lỗi hiệu năng hay gặp nhất của dịch vụ Spring nằm ở tầng JPA (N+1, giao dịch dài). Câu hỏi về propagation/isolation lọc người chỉ biết dùng `save()`.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **N+1 là gì, phát hiện và sửa thế nào?**  \n   Một truy vấn lấy N bản ghi, rồi truy cập quan hệ lazy của từng bản ghi sinh thêm N truy vấn. Phát hiện: bật log SQL/đếm số truy vấn trong test. Sửa: `JOIN FETCH`, `@EntityGraph`, batch fetch, hoặc truy vấn DTO projection.\n2. **LazyInitializationException là gì? Open-in-view?**  \n   Truy cập quan hệ lazy khi persistence context (session) đã đóng. Spring Boot bật `spring.jpa.open-in-view` mặc định (có cảnh báo khi khởi động) — giữ session tới hết request, che lỗi nhưng giữ kết nối DB lâu; nhiều nhóm tắt nó và nạp dữ liệu cần thiết trong service.\n3. **Dirty checking là gì?**  \n   Entity ở trạng thái managed trong persistence context: Hibernate so với ảnh chụp ban đầu và tự sinh UPDATE khi flush/commit — không cần gọi `save()`.\n4. **Propagation REQUIRED khác REQUIRES_NEW?**  \n   REQUIRED (mặc định): tham gia giao dịch đang có, chưa có thì mở mới. REQUIRES_NEW: tạm dừng giao dịch ngoài, mở giao dịch độc lập (commit/rollback riêng) — dùng cho ghi log kiểm toán phải còn dù nghiệp vụ rollback.\n5. **Mức cô lập mặc định của PostgreSQL? Lost update xử lý thế nào?**  \n   READ COMMITTED. Chống mất cập nhật: khoá lạc quan (`@Version` — xung đột thì báo lỗi để thử lại), khoá bi quan (`SELECT … FOR UPDATE`, `@Lock(PESSIMISTIC_WRITE)`), hoặc cập nhật nguyên tử bằng một câu `UPDATE … SET x = x - 1 WHERE x > 0`.\n6. **Pool kết nối nên lớn không?**  \n   Không: pool lớn hơn khả năng song song thật của DB chỉ làm tăng tranh chấp. HikariCP khuyên bắt đầu nhỏ (wiki của họ đưa công thức khởi điểm theo số lõi của máy DB) rồi đo; giao dịch ngắn quan trọng hơn pool to.\n\n### Mẹo trả lời\n\n- Kể một lần bạn thấy N+1 trong log SQL của đồ án — rất thuyết phục.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-6-2-persistence-context",
+    "ten": "6.2 — Persistence context: trạng thái entity và dirty checking",
+    "nguon": "Spring Boot · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-1-n-cong-1",
+    "ten": "7.1 — Vấn đề N+1: phát hiện và sửa",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-2-lazy-eager",
+    "ten": "7.2 — Lazy vs eager, LazyInitializationException và open-in-view",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-3-propagation",
+    "ten": "7.3 — Lan truyền giao dịch (propagation)",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-4-isolation",
+    "ten": "7.4 — Mức cô lập trong PostgreSQL",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-5-khoa-lac-quan",
+    "ten": "7.5 — Khoá lạc quan và bi quan",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-16-1-hikari-pool",
+    "ten": "16.1 — Kích thước pool kết nối với HikariCP",
+    "nguon": "Spring Boot · Chương 16",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "3 · Spring Boot › Spring Security, JWT và bảo mật API": {
+  "body": "**Vì sao phỏng vấn hỏi:** Mọi API thật đều có đăng nhập và phân quyền; lỗi phân quyền theo đối tượng (IDOR/BOLA) là lỗi bảo mật API phổ biến nhất trong danh sách OWASP.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Spring Security chặn request ở đâu?**  \n   Bằng một chuỗi filter (SecurityFilterChain) chạy TRƯỚC DispatcherServlet: xác thực, gắn Authentication vào SecurityContext, kiểm quyền, xử lý lỗi 401/403.\n2. **Lưu mật khẩu thế nào?**  \n   Băm một chiều bằng thuật toán chậm có salt (BCrypt qua `PasswordEncoder`), không mã hoá hai chiều, không băm nhanh kiểu SHA-256 trần.\n3. **JWT gồm gì? Có bí mật không?**  \n   header.payload.signature (mã base64url). Được KÝ chứ không mã hoá — ai cũng đọc được payload, nên không để dữ liệu nhạy cảm. Hết hạn ngắn + refresh token; thu hồi trước hạn khó (cần danh sách chặn hoặc phiên bản token).\n4. **Session hay JWT?**  \n   Session lưu trạng thái ở server (thu hồi dễ, cần kho phiên chung khi nhiều máy); JWT không trạng thái (mở rộng dễ, thu hồi khó). Chọn theo nhu cầu, không có cái \"luôn tốt hơn\".\n5. **CORS và CSRF khác nhau?**  \n   CORS là luật trình duyệt cho phép trang khác nguồn ĐỌC response; CSRF là tấn công lợi dụng cookie tự gửi kèm để thực hiện hành động. API dùng bearer token trong header (không cookie) thường không bị CSRF; dùng cookie thì cần chống CSRF (SameSite, token).\n6. **IDOR/BOLA là gì?**  \n   Đổi id trong URL để xem/sửa dữ liệu của người khác vì server chỉ kiểm \"đã đăng nhập\" mà không kiểm \"đối tượng này có thuộc về bạn không\". Sửa: kiểm quyền theo đối tượng ở mọi truy vấn.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-9-1-security-filter-chain",
+    "ten": "9.1 — Chuỗi filter của Spring Security",
+    "nguon": "Spring Boot · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-9-2-password-encoder",
+    "ten": "9.2 — Băm mật khẩu với PasswordEncoder",
+    "nguon": "Spring Boot · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-9-3-dang-nhap-jwt",
+    "ten": "9.3 — Đăng nhập và phát JWT",
+    "nguon": "Spring Boot · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-9-4-jwt-filter",
+    "ten": "9.4 — Kiểm JWT trên mọi request",
+    "nguon": "Spring Boot · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-10-2-idor",
+    "ten": "10.2 — IDOR và phân quyền cấp đối tượng",
+    "nguon": "Spring Boot · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-10-4-cors-csrf",
+    "ten": "10.4 — CORS và CSRF cho API dùng JWT",
+    "nguon": "Spring Boot · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-3-api",
+    "ten": "4.3 — Câu hỏi thiết kế API và bảo mật: REST, mã trạng thái, xác thực, BOLA, CORS",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "3 · Spring Boot › Test, cache, việc nền và quan sát": {
+  "body": "**Vì sao phỏng vấn hỏi:** Ở mức 3–4 năm bạn được kỳ vọng tự đưa tính năng lên production: có test, có cache đúng, có số đo và log để biết nó đang chạy ra sao.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Unit test khác integration test? @SpringBootTest khác slice test?**  \n   Unit test một lớp, phụ thuộc thay bằng mock, chạy mili giây. Integration test chạy với thành phần thật (DB qua Testcontainers). `@SpringBootTest` nạp cả context (chậm); slice test như `@WebMvcTest`, `@DataJpaTest` chỉ nạp một tầng.\n2. **Mock khác spy?**  \n   Mock là đối tượng giả hoàn toàn (mặc định trả giá trị rỗng); spy bọc đối tượng thật, chỉ thay vài phương thức.\n3. **@Cacheable có bẫy gì?**  \n   Chạy qua proxy nên gọi trong cùng lớp không có cache; phải đặt TTL và chiến lược vô hiệu hoá khi dữ liệu đổi; cache trượt đồng loạt có thể dồn tải vào DB (stampede).\n4. **@Async cần lưu ý gì?**  \n   Cũng qua proxy; cấu hình executor riêng có giới hạn và tên luồng; exception của phương thức void phải được xử lý (AsyncUncaughtExceptionHandler); việc phải còn khi app khởi động lại thì dùng hàng đợi/outbox, không dùng @Async.\n5. **Transactional outbox giải quyết gì?**  \n   Bài toán ghi kép: lưu DB thành công nhưng gửi message thất bại (hoặc ngược lại). Ghi bản ghi sự kiện vào bảng outbox TRONG cùng giao dịch, rồi một tiến trình khác đọc và gửi đi (thử lại được) ⇒ ít nhất một lần, consumer phải idempotent.\n6. **Quan sát một dịch vụ Spring Boot thế nào?**  \n   Actuator (health, metrics — chỉ mở endpoint cần thiết), Micrometer xuất số đo cho Prometheus, log có cấu trúc kèm traceId để nối log của một request qua nhiều dịch vụ.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-11-1-junit5",
+    "ten": "11.1 — JUnit 5 và AssertJ",
+    "nguon": "Spring Boot · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-13-2-redis-cache",
+    "ten": "13.2 — Redis làm cache: TTL và tuần tự hoá",
+    "nguon": "Spring Boot · Chương 13",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation",
+    "ten": "13.3 — Vô hiệu hoá cache, bùng tải và nhất quán",
+    "nguon": "Spring Boot · Chương 13",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-1-async",
+    "ten": "14.1 — @Async và executor",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-4-outbox",
+    "ten": "14.4 — Mẫu transactional outbox",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-15-1-actuator",
+    "ten": "15.1 — Spring Boot Actuator, an toàn",
+    "nguon": "Spring Boot · Chương 15",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid",
+    "ten": "15.3 — Log có cấu trúc và tracing",
+    "nguon": "Spring Boot · Chương 15",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "4 · SQL & PostgreSQL › Index và EXPLAIN": {
+  "body": "**Vì sao phỏng vấn hỏi:** \"Truy vấn chậm, bạn làm gì\" là câu hỏi backend gần như chắc chắn gặp. Người phỏng vấn muốn nghe quy trình: đo → EXPLAIN → index/viết lại → đo lại.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Index giúp nhanh hơn thế nào, giá phải trả là gì?**  \n   Index B-tree giữ khoá đã sắp xếp nên tìm theo khoá/khoảng chỉ cần đi vài tầng cây thay vì quét cả bảng. Giá: mỗi INSERT/UPDATE/DELETE phải cập nhật thêm index, tốn đĩa và bộ nhớ đệm; index thừa làm ghi chậm.\n2. **Index tổ hợp (a, b) dùng được cho truy vấn nào?**  \n   Hiệu quả nhất khi điều kiện có cột đầu `a` (= a, hoặc a và b); chỉ lọc theo `b` thì thường không dùng hiệu quả. Quy tắc hay dùng: cột so sánh bằng đặt trước, cột khoảng/sắp xếp đặt sau.\n3. **Vì sao có index mà truy vấn vẫn quét cả bảng?**  \n   Hàm bọc cột (`lower(email) = …` — cần expression index), `LIKE '%abc'`, ép kiểu, điều kiện chọn ra phần lớn bảng (độ chọn lọc thấp — quét tuần tự rẻ hơn), bảng nhỏ, hoặc thống kê cũ khiến bộ lập kế hoạch ước lượng sai.\n4. **Covering index / index-only scan là gì?**  \n   Index chứa đủ mọi cột truy vấn cần (PostgreSQL có `INCLUDE`) nên không phải đọc bảng; còn phụ thuộc visibility map (VACUUM).\n5. **EXPLAIN khác EXPLAIN ANALYZE?**  \n   EXPLAIN chỉ in kế hoạch và chi phí ƯỚC LƯỢNG; EXPLAIN ANALYZE CHẠY THẬT và in thời gian, số dòng thật — so số dòng ước lượng với thật để thấy thống kê sai. Với UPDATE/DELETE thì bọc trong `BEGIN … ROLLBACK`.\n6. **Partial index dùng khi nào?**  \n   Chỉ index một phần dòng thường được truy vấn, ví dụ `WHERE status = 'PENDING'` — nhỏ và nhanh hơn index cả bảng.\n\n### Mẹo trả lời\n\n- Mang theo một EXPLAIN ANALYZE trước/sau của chính bạn.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-1-chi-muc-la-gi",
+    "ten": "9.1 — Chỉ mục là gì: B-tree, Seq Scan vs Index Scan",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-2-to-hop-covering",
+    "ten": "9.2 — Cột nào, chỉ mục tổ hợp & covering",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-3-khong-dung-selectivity-partial",
+    "ten": "9.3 — Khi chỉ mục KHÔNG được dùng, độ chọn lọc & partial index",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-10-1-doc-explain",
+    "ten": "10.1 — Đọc một plan: EXPLAIN vs EXPLAIN ANALYZE",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-10-4-buffers-tinh-chinh",
+    "ten": "10.4 — BUFFERS và quy trình tinh chỉnh",
+    "nguon": "PostgreSQL · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-2-sql",
+    "ten": "4.2 — Câu hỏi cơ sở dữ liệu và SQL: chỉ mục, join, giao dịch, đồng thời, migration",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "4 · SQL & PostgreSQL › Giao dịch, mức cô lập và khoá": {
+  "body": "**Vì sao phỏng vấn hỏi:** Dữ liệu tiền, tồn kho, đặt chỗ sai vì đồng thời là lỗi đắt nhất; người phỏng vấn kiểm bạn có biết DB đảm bảo gì và không đảm bảo gì.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **ACID là gì?**  \n   Atomicity (tất cả hoặc không gì), Consistency (giữ ràng buộc), Isolation (giao dịch đồng thời không giẫm nhau theo mức đã chọn), Durability (đã commit thì còn sau sự cố — nhờ WAL).\n2. **Các hiện tượng và mức cô lập?**  \n   Dirty read, non-repeatable read, phantom read, cộng thêm lost update và write skew. Mức chuẩn: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE. PostgreSQL không bao giờ cho dirty read; REPEATABLE READ của nó là snapshot isolation; SERIALIZABLE dùng SSI và có thể bắt bạn thử lại giao dịch.\n3. **MVCC là gì?**  \n   Mỗi lần cập nhật tạo phiên bản dòng mới; mỗi giao dịch đọc theo ảnh chụp ⇒ người đọc không chặn người ghi và ngược lại. Phiên bản cũ được VACUUM dọn.\n4. **Chống bán quá số lượng tồn kho?**  \n   Một câu nguyên tử `UPDATE stock SET qty = qty - 1 WHERE id = ? AND qty > 0` rồi kiểm số dòng bị ảnh hưởng; hoặc `SELECT … FOR UPDATE` trong giao dịch; hoặc khoá lạc quan bằng cột version; thêm ràng buộc CHECK (qty >= 0) làm lưới cuối.\n5. **DB deadlock xử lý thế nào?**  \n   PostgreSQL phát hiện vòng chờ và huỷ một giao dịch (lỗi deadlock detected) — ứng dụng phải bắt và THỬ LẠI. Phòng: khoá các dòng theo cùng một thứ tự, giữ giao dịch ngắn.\n6. **Vì sao giao dịch dài nguy hiểm?**  \n   Giữ khoá lâu (chặn người khác), giữ kết nối pool, cản VACUUM dọn phiên bản cũ ⇒ bảng phình (bloat). Đừng gọi HTTP bên ngoài trong giao dịch.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-1-giao-dich",
+    "ten": "11.1 — Giao dịch: được tất cả, hoặc không gì cả",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-2-mvcc",
+    "ten": "11.2 — MVCC: vì sao người đọc không bao giờ chặn người ghi",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-3-muc-co-lap",
+    "ten": "11.3 — Các mức cô lập và những bất thường mỗi mức chặn được",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-4-khoa-deadlock",
+    "ten": "11.4 — Khoá dòng, lost update và deadlock",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-3-vacuum-bloat",
+    "ten": "14.3 — VACUUM, autovacuum và bloat",
+    "nguon": "PostgreSQL · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-4-isolation",
+    "ten": "7.4 — Mức cô lập trong PostgreSQL",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "4 · SQL & PostgreSQL › Partition, nhân bản, pool kết nối và migration": {
+  "body": "**Vì sao phỏng vấn hỏi:** Câu hỏi \"bảng 500 triệu dòng thì sao\" và \"deploy đổi schema mà không dừng dịch vụ\" xuất hiện từ mức 2 năm trở lên.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Partitioning khác sharding?**  \n   Partitioning chia MỘT bảng thành nhiều bảng con trong CÙNG một máy DB (theo khoảng, danh sách hoặc băm); sharding chia dữ liệu ra NHIỀU máy. Partition giúp truy vấn chỉ quét phần cần (partition pruning) và xoá dữ liệu cũ bằng gỡ/xoá cả partition.\n2. **Khi nào nên partition?**  \n   Bảng rất lớn, truy vấn luôn lọc theo khoá partition (thường là thời gian), cần xoá theo khoảng thời gian. Truy vấn không lọc theo khoá partition sẽ phải quét mọi partition.\n3. **Đọc từ replica có vấn đề gì?**  \n   Nhân bản thường bất đồng bộ ⇒ replica trễ: người dùng vừa ghi xong đọc từ replica có thể chưa thấy (read-after-write). Đọc ngay sau ghi thì đọc từ primary.\n4. **Vì sao cần PgBouncer?**  \n   Mỗi kết nối PostgreSQL là một tiến trình riêng, tốn bộ nhớ; nhiều instance ứng dụng × pool mỗi cái dễ vượt `max_connections`. PgBouncer gom nhiều kết nối client vào ít kết nối DB.\n5. **pg_dump khác PITR?**  \n   pg_dump là bản sao logic tại một thời điểm; PITR dùng bản sao vật lý + WAL để khôi phục tới một thời điểm bất kỳ. Backup chưa từng thử khôi phục thì chưa phải backup.\n6. **Đổi schema không downtime thế nào?**  \n   Chia nhiều lần deploy tương thích ngược (expand → migrate → contract): thêm cột cho phép null, ghi cả cũ lẫn mới, backfill theo lô, rồi mới thêm ràng buộc/bỏ cột cũ. Tạo index bằng `CREATE INDEX CONCURRENTLY`. Quản lý bằng Flyway/Liquibase.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-4-phan-manh",
+    "ten": "15.4 — Phân mảnh: một bảng, nhiều mảnh",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
+    "ten": "15.3 — Nhân bản streaming, dựng thật",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-2-pool-pgbouncer",
+    "ten": "14.2 — Pool: trong app, và đứng trước app",
+    "nguon": "PostgreSQL · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-2-wal-pitr",
+    "ten": "15.2 — WAL và khôi phục theo thời điểm",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-8-4-flyway-ci",
+    "ten": "8.4 — Flyway trong CI và đổi schema không downtime",
+    "nguon": "Spring Boot · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
+    "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
+    "nguon": "API & System Design · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "5 · NoSQL, Redis & sharding › Redis làm cache cho đúng": {
+  "body": "**Vì sao phỏng vấn hỏi:** Hệ thống Java nào cũng có Redis. Câu hỏi không dừng ở \"Redis là gì\" mà ở \"cache sai thì sập thế nào\".\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Vì sao Redis nhanh dù xử lý lệnh trên một luồng?**  \n   Dữ liệu nằm trong RAM; các lệnh được thực thi tuần tự trên một luồng chính nên không tốn khoá; dùng I/O multiplexing để phục vụ nhiều kết nối. Hệ quả: một lệnh chậm (KEYS *, xoá khoá rất lớn) chặn mọi người.\n2. **Chọn cấu trúc dữ liệu nào?**  \n   String (giá trị, bộ đếm), Hash (đối tượng), List (hàng đợi đơn giản), Set (tập không trùng), Sorted Set (bảng xếp hạng, hàng đợi theo thời gian), Stream (nhật ký sự kiện), HyperLogLog (đếm xấp xỉ số phần tử khác nhau).\n3. **Cache-aside hoạt động thế nào? Khi cập nhật thì sao?**  \n   Đọc: thử cache, trượt thì đọc DB rồi ghi cache kèm TTL. Ghi: cập nhật DB rồi XOÁ khoá cache (để lần đọc sau nạp lại) — vẫn có cửa sổ nhỏ dữ liệu cũ, nên luôn đặt TTL.\n4. **Stampede, penetration, avalanche là gì?**  \n   Stampede (giẫm đạp): một khoá nóng hết hạn, hàng nghìn request cùng đập vào DB — dùng khoá \"chỉ một người nạp lại\" hoặc làm mới sớm. Penetration: truy vấn khoá không tồn tại mãi trượt cache — cache cả kết quả rỗng hoặc dùng Bloom filter. Avalanche: nhiều khoá cùng hết hạn một lúc — TTL ngẫu nhiên hoá.\n5. **Hết bộ nhớ thì Redis làm gì?**  \n   Theo `maxmemory-policy`: `noeviction` (từ chối ghi), các biến thể LRU/LFU/random/TTL trên mọi khoá (`allkeys-*`) hoặc chỉ khoá có TTL (`volatile-*`). Làm cache thường dùng `allkeys-lru` hoặc `allkeys-lfu`.\n6. **MULTI/EXEC có phải giao dịch như DB?**  \n   Không có rollback: các lệnh được xếp hàng và chạy liền nhau, lệnh lỗi lúc chạy không hoàn tác lệnh khác. Muốn \"đọc–kiểm–ghi\" nguyên tử thì dùng Lua script (hoặc WATCH).\n7. **Khoá phân tán bằng Redis?**  \n   `SET key token NX PX ttl` để lấy; nhả bằng Lua: chỉ xoá nếu giá trị còn đúng token của mình. Có TTL để không treo khi tiến trình chết; nhưng việc chạy quá TTL thì khoá có thể bị người khác lấy — với dữ liệu quan trọng cần fencing token hoặc ràng buộc ở DB.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-1-1-mot-luong",
+    "ten": "1.1 — Một luồng, và vì sao thế là nhanh",
+    "nguon": "Redis · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-6-1-bon-khuon",
+    "ten": "6.1 — Bốn khuôn làm bộ đệm, và bạn đang dùng khuôn nào",
+    "nguon": "Redis · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-6-3-giam-dap",
+    "ten": "6.3 — Giẫm đạp: khi một lần trượt bộ đệm hạ gục cơ sở dữ liệu",
+    "nguon": "Redis · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-6-4-nhat-quan",
+    "ten": "6.4 — Nhất quán: khi bộ đệm và cơ sở dữ liệu nói khác nhau",
+    "nguon": "Redis · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-7-1-multi",
+    "ten": "7.1 — MULTI/EXEC: một hàng đợi, không phải một giao dịch",
+    "nguon": "Redis · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-9-2-day-khoa",
+    "ten": "9.2 — maxmemory và tám chính sách đẩy khoá",
+    "nguon": "Redis · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-13-3-cache-invalidation",
+    "ten": "13.3 — Vô hiệu hoá cache, bùng tải và nhất quán",
+    "nguon": "Spring Boot · Chương 13",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
+    "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
+    "nguon": "API & System Design · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "5 · NoSQL, Redis & sharding › Redis bền vững, nhân bản và Cluster": {
+  "body": "**Vì sao phỏng vấn hỏi:** Câu đào sâu sau \"dùng Redis làm gì\": \"Redis chết thì mất gì\" và \"một máy không đủ thì sao\".\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **RDB khác AOF?**  \n   RDB chụp ảnh toàn bộ dữ liệu theo chu kỳ (fork tiến trình con, nhẹ khi khôi phục, có thể mất dữ liệu từ lần chụp cuối). AOF ghi nhật ký từng lệnh ghi (mất ít hơn tuỳ cấu hình fsync, tệp lớn hơn, cần viết lại định kỳ). Có thể bật cả hai.\n2. **Nhân bản Redis có mất dữ liệu không?**  \n   Có thể: nhân bản bất đồng bộ, primary chết trước khi bản sao nhận lệnh ghi cuối thì lệnh đó mất khi chuyển dự phòng.\n3. **Sentinel khác Cluster?**  \n   Sentinel giám sát một primary + các replica và tự chuyển dự phòng (dữ liệu không chia nhỏ). Cluster chia dữ liệu thành 16384 hash slot trải trên nhiều primary, mỗi primary có replica.\n4. **Lệnh nhiều khoá trong Cluster gặp vấn đề gì?**  \n   Các khoá phải cùng slot, nếu không lệnh bị từ chối (CROSSSLOT); dùng hash tag `{user:42}:a`, `{user:42}:b` để ép cùng slot.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-9-3-rdb",
+    "ten": "9.3 — RDB: ảnh chụp, fork và sao-chép-khi-ghi",
+    "nguon": "Redis · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-9-4-aof",
+    "ten": "9.4 — AOF: cuốn nhật ký mọi lượt ghi",
+    "nguon": "Redis · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-11-1-nhan-ban",
+    "ten": "11.1 — Nhân bản: bản sao đuổi kịp và bám theo ra sao",
+    "nguon": "Redis · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-11-3-sentinel",
+    "ten": "11.3 — Sentinel: tự động chuyển đổi",
+    "nguon": "Redis · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-11-4-cluster",
+    "ten": "11.4 — Cluster: 16384 ô và cái giá của chúng",
+    "nguon": "Redis · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-11-5-chon-kien-truc",
+    "ten": "11.5 — Chọn kiến trúc, một cách thành thật",
+    "nguon": "Redis · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "5 · NoSQL, Redis & sharding › MongoDB và sharding": {
+  "body": "**Vì sao phỏng vấn hỏi:** \"SQL hay NoSQL\" và \"chia dữ liệu ra nhiều máy thế nào\" là câu đánh giá tư duy thiết kế; trả lời theo mẫu truy vấn, không theo phong trào.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Khi nào chọn MongoDB thay PostgreSQL?**  \n   Dữ liệu dạng tài liệu đọc/ghi theo cả khối, schema thay đổi nhanh, cần mở rộng ngang bằng sharding sẵn có. Cần nhiều join, ràng buộc chặt, giao dịch phức tạp ⇒ PostgreSQL thường hợp hơn (và PostgreSQL có JSONB).\n2. **Nhúng hay tham chiếu?**  \n   Thiết kế theo cách ứng dụng ĐỌC: dữ liệu luôn đọc cùng nhau và giới hạn kích thước ⇒ nhúng; quan hệ một–vô số, dữ liệu dùng chung, tài liệu có thể phình quá giới hạn 16 MB ⇒ tham chiếu.\n3. **Index phức hợp theo luật ESR?**  \n   Thứ tự trường: Equality (lọc bằng) → Sort (sắp xếp) → Range (khoảng).\n4. **MongoDB có transaction không?**  \n   Có: thao tác trên một tài liệu luôn nguyên tử; transaction nhiều tài liệu có từ 4.0 trên replica set và 4.2 trên cụm sharded — dùng được nhưng tốn hơn, nên thiết kế để ít cần.\n5. **Chọn shard key thế nào?**  \n   Nhiều giá trị khác nhau, phân bố đều, khớp mẫu truy vấn chính (truy vấn có shard key được định tuyến tới một shard). Tránh khoá tăng dần đơn điệu (mọi lần ghi dồn vào một chunk) — dùng hashed sharding hoặc khoá ghép.\n6. **Sharding nói chung có cái giá gì?**  \n   Truy vấn không có khoá shard phải hỏi mọi shard; join và giao dịch xuyên shard đắt; chia lại dữ liệu (rebalance) phức tạp; định danh phải sinh không đụng nhau. Băm nhất quán (consistent hashing) giảm lượng dữ liệu phải di chuyển khi thêm/bớt nút.\n\n> 🛠 **Sắp có trên web:** khoá liên quan đang được soạn — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-0-1-mongo-hay-postgres",
+    "ten": "0.1 — MongoDB hay PostgreSQL? Khi nào chọn MongoDB, và khi nào KHÔNG",
+    "nguon": "MongoDB · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-3-1-nhung-hay-tham-chieu",
+    "ten": "3.1 — Nhúng hay tham chiếu? Thiết kế theo cách ứng dụng đọc",
+    "nguon": "MongoDB · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-4-3-compound-esr",
+    "ten": "4.3 — Index phức hợp và luật ESR",
+    "nguon": "MongoDB · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-6-2-transaction",
+    "ten": "6.2 — Transaction nhiều tài liệu: session, thử lại và giới hạn",
+    "nguon": "MongoDB · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-7-4-sharding",
+    "ten": "7.4 — Sharding: mongos, config server, chunk và balancer",
+    "nguon": "MongoDB · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-7-5-shard-key",
+    "ten": "7.5 — Chọn shard key: số giá trị, tần suất, khoá tăng dần",
+    "nguon": "MongoDB · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/mongodb/learn?lessonSlug=mgo-11-3-phong-van",
+    "ten": "11.3 — Ngân hàng câu hỏi phỏng vấn MongoDB",
+    "nguon": "MongoDB · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-9-3-sharding",
+    "ten": "9.4 — Định danh, phân trang và bộ lọc sống sót qua sharding",
+    "nguon": "API & System Design · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/distributed-systems/learn?lessonSlug=dist-4-2-consistent-hashing",
+    "ten": "4.2 — Băm nhất quán và nút ảo (sắp có)",
+    "nguon": "Distributed Systems · Chương 4 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "6 · Kafka & messaging › Kafka: topic, partition, consumer group, giao nhận": {
+  "body": "**Vì sao phỏng vấn hỏi:** Kafka có trong hầu hết hệ thống microservice ở công ty lớn; câu hỏi tập trung vào đảm bảo giao nhận và thứ tự — chỗ dễ mất/lặp dữ liệu nhất.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Topic, partition, offset là gì? Kafka đảm bảo thứ tự ở đâu?**  \n   Topic chia thành nhiều partition; mỗi partition là một nhật ký chỉ-ghi-thêm, mỗi bản ghi có offset tăng dần. Thứ tự chỉ đảm bảo TRONG một partition; bản ghi cùng key vào cùng partition (với bộ chia mặc định) nên giữ thứ tự theo key.\n2. **Consumer group hoạt động thế nào?**  \n   Mỗi partition được giao cho đúng một consumer trong group; group khác đọc độc lập với offset riêng. Số consumer nhiều hơn số partition thì có consumer ngồi không — song song tối đa = số partition.\n3. **Làm sao để không mất message phía producer?**  \n   `acks=all` (chờ mọi replica trong ISR ghi), `min.insync.replicas` ≥ 2 với replication factor 3, bật producer idempotent để thử lại không sinh bản trùng.\n4. **At-most-once, at-least-once, exactly-once?**  \n   At-most-once: commit offset trước khi xử lý — lỗi thì mất. At-least-once (phổ biến nhất): xử lý xong mới commit — lỗi thì xử lý lại ⇒ có thể lặp, nên consumer phải idempotent. Exactly-once của Kafka (producer idempotent + transaction) chỉ bao trong phạm vi đọc–ghi Kafka; ghi ra DB ngoài vẫn cần idempotency.\n5. **Rebalance là gì, có hại gì?**  \n   Khi consumer vào/ra group hoặc không gửi tín hiệu kịp, partition được chia lại; trong lúc đó việc tiêu thụ bị gián đoạn và có thể xử lý lặp những gì chưa commit. Xử lý một lô quá lâu (vượt `max.poll.interval.ms`) cũng gây rebalance.\n6. **Kafka khác RabbitMQ?**  \n   Kafka là nhật ký bền, đọc lại được theo offset, thông lượng rất cao, consumer tự kéo; hợp luồng sự kiện, nhiều bên đọc. RabbitMQ là broker hàng đợi: định tuyến linh hoạt (exchange), đẩy tới consumer, message bị xoá khi ack; hợp hàng đợi công việc.\n7. **Message lỗi mãi thì xử lý sao?**  \n   Thử lại có giới hạn (lùi dần), quá số lần thì chuyển sang dead-letter topic để xem xét, không chặn cả partition.\n\n### Mẹo trả lời\n\n- Khoá Kafka của web đang soạn — các bài dưới dạy cùng ý ở hàng đợi/sự kiện nói chung.\n\n> 🛠 **Sắp có trên web:** khoá liên quan đang được soạn — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-5-rabbitmq",
+    "ten": "14.5 — Hàng đợi tin nhắn với RabbitMQ",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-4-outbox",
+    "ten": "14.4 — Mẫu transactional outbox",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-9-1-sqs",
+    "ten": "9.1 — Hàng đợi SQS: standard, FIFO và dead-letter",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
+    "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
+    "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-1-1-topic-partition",
+    "ten": "1.1 — Topic, partition và offset (sắp có)",
+    "nguon": "Apache Kafka · Chương 1 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-3-2-consumer-group",
+    "ten": "3.2 — Consumer group và phân chia partition (sắp có)",
+    "nguon": "Apache Kafka · Chương 3 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-4-1-ba-muc",
+    "ten": "4.1 — Ba mức ngữ nghĩa giao nhận (sắp có)",
+    "nguon": "Apache Kafka · Chương 4 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-10-4-phong-van",
+    "ten": "10.4 — Câu hỏi phỏng vấn về Kafka (sắp có)",
+    "nguon": "Apache Kafka · Chương 10 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "7 · Microservice & system design › Microservice: ranh giới, giao tiếp và nhất quán": {
+  "body": "**Vì sao phỏng vấn hỏi:** Bài báo hỏi \"kinh nghiệm microservice\": người phỏng vấn muốn nghe bạn biết CÁI GIÁ của microservice và cách giữ dữ liệu nhất quán khi không có giao dịch chung.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Khi nào nên tách microservice?**  \n   Khi có ranh giới nghiệp vụ rõ, các nhóm cần triển khai độc lập, phần cần mở rộng riêng. Cái giá: gọi mạng (chậm, có thể hỏng), không có giao dịch chung, vận hành/giám sát phức tạp. Nhóm nhỏ thường bắt đầu bằng modular monolith.\n2. **Giao tiếp đồng bộ hay bất đồng bộ?**  \n   Đồng bộ (REST/gRPC) đơn giản, cần câu trả lời ngay, nhưng ghép thời gian chạy (dịch vụ kia chết thì mình lỗi). Bất đồng bộ (message) tách rời, chịu tải đột biến, nhưng nhất quán cuối cùng và khó lần dấu hơn.\n3. **Đặt hàng trừ kho ở hai dịch vụ — giữ nhất quán thế nào?**  \n   Saga: chuỗi giao dịch cục bộ, mỗi bước có hành động bù trừ khi bước sau thất bại; điều phối kiểu choreography (theo sự kiện) hoặc orchestration (một bộ điều phối). Gửi sự kiện tin cậy bằng outbox; consumer idempotent.\n4. **Một dịch vụ phụ thuộc chậm làm sập cả hệ thống — phòng thế nào?**  \n   Timeout cho mọi lời gọi, retry có giới hạn + lùi dần + jitter (chỉ cho thao tác idempotent), circuit breaker để ngừng gọi dịch vụ đang hỏng, bulkhead (pool/semaphore riêng cho từng phụ thuộc), phương án suy giảm.\n5. **Theo dõi một request qua nhiều dịch vụ?**  \n   Distributed tracing: truyền traceId/spanId qua header (chuẩn W3C Trace Context), log kèm traceId, công cụ như OpenTelemetry để xem cả hành trình.\n6. **Mỗi dịch vụ một DB — lấy dữ liệu tổng hợp thế nào?**  \n   Gọi API tổng hợp (API composition) hoặc dựng mô hình đọc riêng cập nhật bằng sự kiện (CQRS). Không dùng chung một DB giữa các dịch vụ (thành distributed monolith).\n\n### Mẹo trả lời\n\n- Nếu chưa làm microservice thật, nói thật và thể hiện bạn hiểu đánh đổi — tốt hơn bịa kinh nghiệm.\n\n> 🛠 **Sắp có trên web:** khoá liên quan đang được soạn — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
+    "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
+    "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-10-1-hang-doi",
+    "ten": "10.1 — API bất đồng bộ: 202 Accepted, tài nguyên công việc và hỏi lại",
+    "nguon": "API & System Design · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-4-outbox",
+    "ten": "14.4 — Mẫu transactional outbox",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-15-3-logging-traceid",
+    "ten": "15.3 — Log có cấu trúc và tracing",
+    "nguon": "Spring Boot · Chương 15",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-2-microservices",
+    "ten": "4.2 — Microservices: dịch vụ có ranh giới, triển khai độc lập, và cái giá thật (sắp có)",
+    "nguon": "Software Architecture · Chương 4 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-9-2-saga-thiet-ke",
+    "ten": "9.2 — Thiết kế saga: bù trừ là hành động nghiệp vụ, khoá ngữ nghĩa và biện pháp chống bất thường (sắp có)",
+    "nguon": "Software Architecture · Chương 9 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/distributed-systems/learn?lessonSlug=dist-8-1-dual-write",
+    "ten": "8.1 — Bài toán ghi kép (sắp có)",
+    "nguon": "Distributed Systems · Chương 8 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "7 · Microservice & system design › System design trong phỏng vấn": {
+  "body": "**Vì sao phỏng vấn hỏi:** Mức 3–4 năm gần như luôn có một câu thiết kế; người phỏng vấn chấm cách bạn hỏi yêu cầu, ước lượng và nói đánh đổi — không chấm sơ đồ \"đúng\".\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Trả lời một câu system design theo khung nào?**  \n   (1) Làm rõ yêu cầu chức năng + phi chức năng (số người dùng, đọc/ghi, độ trễ, nhất quán); (2) ước lượng thô (QPS, dung lượng); (3) thiết kế tổng thể + API + dữ liệu; (4) đi sâu điểm nghẽn và nói đánh đổi, cách hỏng và cách phục hồi.\n2. **Ước lượng QPS thế nào?**  \n   Số người dùng hoạt động/ngày × số thao tác/người ÷ 86.400 giây ⇒ QPS trung bình; nhân hệ số cho giờ cao điểm. Làm tròn mạnh tay, nói rõ giả định.\n3. **Thiết kế dịch vụ rút gọn link?**  \n   Sinh mã ngắn (đếm tăng dần mã hoá base62 hoặc băm có kiểm trùng), lưu ánh xạ mã → URL, đọc nhiều hơn ghi rất nhiều ⇒ cache mạnh; 301 (trình duyệt nhớ, giảm tải nhưng mất số liệu) hay 302 (đếm được lượt bấm); chống lạm dụng.\n4. **Rate limiter?**  \n   Thuật toán token bucket (cho phép dồn ngắn), sliding window; nhiều máy thì đếm ở Redis với thao tác nguyên tử (Lua); trả 429 kèm thời gian thử lại; đặt ở gateway hoặc trong ứng dụng tuỳ mục đích.\n5. **CAP nói gì?**  \n   Khi mạng bị chia cắt (partition), hệ phân tán phải chọn giữa nhất quán (từ chối phục vụ phía không chắc) và sẵn sàng (phục vụ nhưng có thể dữ liệu cũ). Khi mạng bình thường vẫn có đánh đổi độ trễ–nhất quán (PACELC).\n6. **Sinh ID cho hệ thống nhiều máy?**  \n   UUIDv7 (có thành phần thời gian, sắp xếp được — tốt cho index B-tree hơn UUIDv4 ngẫu nhiên), Snowflake (thời gian + máy + đếm), hoặc sequence của DB khi chỉ một DB.\n\n### Mẹo trả lời\n\n- Luyện bằng chính dự án của bạn: \"nếu đồ án có 1 triệu người dùng thì vỡ ở đâu trước?\".\n\n> 🛠 **Sắp có trên web:** khoá liên quan đang được soạn — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-3-system-design",
+    "ten": "7.3 — System design cho junior: kỳ vọng thật, khung bốn bước, dịch vụ rút gọn link, và vẽ lại chính dự án của bạn",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
+    "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-11-2-rut-gon-link",
+    "ten": "11.2 — Phỏng vấn: rút gọn link (1) — yêu cầu, hợp đồng và mã ngắn",
+    "nguon": "API & System Design · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-5-3-rate-limit",
+    "ten": "5.3 — Giới hạn tần suất và hạn mức: xô token, header RateLimit, bẫy proxy",
+    "nguon": "API & System Design · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
+    "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
+    "nguon": "API & System Design · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-1-uoc-luong",
+    "ten": "1.1 — Ước lượng nhanh bằng số đo thật (sắp có)",
+    "nguon": "System Design in Practice · Chương 1 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-3-5-dinh-danh",
+    "ten": "3.5 — Sinh định danh: UUIDv7, Snowflake, ULID, sequence (sắp có)",
+    "nguon": "System Design in Practice · Chương 3 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/distributed-systems/learn?lessonSlug=dist-5-1-cap",
+    "ten": "5.1 — CAP, phát biểu cho đúng (sắp có)",
+    "nguon": "Distributed Systems · Chương 5 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "8 · Cloud & DevOps › Docker cho ứng dụng Java": {
+  "body": "**Vì sao phỏng vấn hỏi:** Dịch vụ Java ngày nay đều chạy trong container; câu hỏi kiểm bạn có đóng gói gọn, an toàn và cấu hình JVM khớp giới hạn container.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Dockerfile cho Spring Boot nên viết thế nào?**  \n   Multi-stage: tầng build có JDK + Maven/Gradle, tầng chạy chỉ có JRE (hoặc runtime dựng bằng jlink); chép phụ thuộc trước mã nguồn để tận dụng cache layer (Spring Boot hỗ trợ layered jar); chạy bằng user không phải root.\n2. **Container bị kill với mã 137 nghĩa là gì?**  \n   Tiến trình nhận SIGKILL (128 + 9) — thường do vượt giới hạn bộ nhớ của container (OOM-kill của kernel). Với JVM: heap + bộ nhớ ngoài heap vượt giới hạn; chỉnh `MaxRAMPercentage`, giảm số luồng, kiểm direct buffer.\n3. **Tắt êm (graceful shutdown) thế nào?**  \n   Docker gửi SIGTERM rồi chờ (mặc định 10 giây) mới SIGKILL. Spring Boot bật `server.shutdown=graceful` để ngừng nhận request mới và chờ request đang chạy; đặt thời gian chờ phù hợp với nền tảng.\n4. **Health check, readiness, liveness?**  \n   Liveness: tiến trình còn sống không (hỏng thì khởi động lại); readiness: sẵn sàng nhận tải chưa (chưa thì không gửi request). Actuator có sẵn nhóm health cho hai loại.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-17-1-dockerfile-spring",
+    "ten": "17.1 — Dockerfile cho ứng dụng Spring Boot",
+    "nguon": "Spring Boot · Chương 17",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-17-2-application-properties-docker",
+    "ten": "17.2 — Cấu hình cho môi trường container",
+    "nguon": "Spring Boot · Chương 17",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-1-dockerfile-dau-tien",
+    "ten": "4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng",
+    "nguon": "Docker · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-11-2-han-muc-137",
+    "ten": "11.2 — Hạn mức, và mã thoát 137",
+    "nguon": "Docker · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-8-5-gioi-han",
+    "ten": "8.5 — Giới hạn bộ nhớ cho Node, JVM, container và Kubernetes",
+    "nguon": "Operating Systems for Developers · Chương 8",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "8 · Cloud & DevOps › AWS cơ bản cho backend Java": {
+  "body": "**Vì sao phỏng vấn hỏi:** Bài báo xếp cloud vào kỹ năng \"nên có\"; người phỏng vấn hỏi mức dùng được: chọn dịch vụ chạy app, phân quyền, hàng đợi, độ sẵn sàng.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Phân quyền trên AWS thế nào cho an toàn?**  \n   IAM theo quyền tối thiểu; dùng role với thông tin xác thực tạm (STS) thay vì access key dài hạn; bật MFA cho root và không dùng root hằng ngày.\n2. **Region và Availability Zone?**  \n   Region là một khu vực địa lý gồm nhiều AZ; mỗi AZ là một hoặc nhiều trung tâm dữ liệu tách biệt. Chạy trên nhiều AZ để chịu được mất một AZ.\n3. **Chạy dịch vụ Spring Boot trên AWS bằng gì?**  \n   ECS Fargate (container, không quản máy), EC2 (tự quản máy, linh hoạt), EKS (Kubernetes), Lambda (hàm theo sự kiện). Dịch vụ chạy lâu, tải đều ⇒ container; việc theo sự kiện, tải thưa ⇒ Lambda.\n4. **Lambda viết bằng Java có vấn đề gì?**  \n   Khởi động lạnh (cold start) lâu do khởi tạo JVM và framework; SnapStart chụp trạng thái sau khởi tạo để khôi phục nhanh hơn.\n5. **SQS standard khác FIFO? DLQ?**  \n   Standard: thông lượng cao, ít nhất một lần, có thể lệch thứ tự; FIFO: giữ thứ tự trong nhóm message và khử trùng, thông lượng thấp hơn. Dead-letter queue nhận message thất bại quá số lần.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-3-toi-thieu",
+    "ten": "1.3 — Quyền tối thiểu trong thực tế",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-3-ha-tang-toan-cau",
+    "ten": "0.3 — Hạ tầng toàn cầu: region, Availability Zone, edge location",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-7-4-so-sanh",
+    "ten": "7.4 — Chọn: EC2 vs ECS vs EKS vs App Runner",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-8-3-lambda-java",
+    "ten": "8.3 — Lambda bằng Java/Spring và SnapStart",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-9-1-sqs",
+    "ten": "9.1 — Hàng đợi SQS: standard, FIFO và dead-letter",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 9",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "8 · Cloud & DevOps › CI/CD và đưa lên production": {
+  "body": "**Vì sao phỏng vấn hỏi:** Người phỏng vấn muốn biết bạn từng tự đưa code lên môi trường thật và xử lý khi deploy hỏng.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Một pipeline CI/CD tối thiểu gồm gì?**  \n   Build + test tự động mỗi lần push/PR, đóng gói image có nhãn theo commit, deploy có kiểm (smoke test), cách quay lui nhanh về bản trước.\n2. **Bí mật (mật khẩu DB, khoá API) để ở đâu?**  \n   Kho bí mật của CI / biến môi trường lúc chạy / dịch vụ quản lý bí mật; không commit vào repo, không in ra log, không nhúng vào image.\n3. **Deploy lỗi thì làm gì?**  \n   Quay lui bản trước ngay (image cũ), rồi mới điều tra; nếu bản lỗi có migration DB thì cân nhắc kỹ vì quay code không quay dữ liệu — đó là lý do migration phải tương thích ngược.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-17-3-github-actions-spring",
+    "ten": "17.3 — CI với GitHub Actions",
+    "nguon": "Spring Boot · Chương 17",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-5-3-cicd",
+    "ten": "5.3 — Câu hỏi CI/CD: pipeline, bí mật, push là deploy, quay lui, smoke test",
+    "nguon": "IT Interview Prep · Chương 5",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-11-4-cap-nhat-quay-lui",
+    "ten": "11.4 — Cập nhật, CI/CD, và quay lui",
+    "nguon": "Docker · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "9 · DSA & coding › Vòng coding: mẫu bài và cách thể hiện": {
+  "body": "**Vì sao phỏng vấn hỏi:** Nhiều công ty vẫn có một vòng coding; với ứng viên junior đây thường là cửa lọc đầu tiên.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Quy trình giải một bài coding trước mặt người phỏng vấn?**  \n   Nhắc lại đề + hỏi ràng buộc → ví dụ và trường hợp biên → nói cách vét cạn và độ phức tạp → tối ưu → viết code sạch → tự chạy tay với ví dụ → nêu độ phức tạp thời gian/bộ nhớ.\n2. **Các mẫu bài hay gặp?**  \n   Hash map (đếm, tìm cặp), hai con trỏ, cửa sổ trượt, tìm kiếm nhị phân (cả trên đáp án), BFS/DFS, heap cho top-k, quy hoạch động, quay lui.\n3. **Dùng Java khi code phỏng vấn cần nhớ gì?**  \n   HashMap/HashSet, ArrayDeque làm stack/queue (không dùng Stack cũ), PriorityQueue (heap nhỏ mặc định, truyền Comparator cho heap lớn), `Arrays.sort` với mảng nguyên thuỷ vs `Collections.sort`, tràn số int.\n\n### Mẹo trả lời\n\n- Nói thành tiếng trong lúc nghĩ — im lặng 5 phút là điểm trừ lớn.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Vòng coding kiểm tra gì, và vì sao công ty vẫn dùng",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-2-khung",
+    "ten": "0.2 — Khung giải mọi đề",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-10-1-noi",
+    "ten": "10.1 — Nói lời giải: 30 câu theo pha, gỡ khi bí, xin gợi ý đúng cách",
+    "nguon": "Coding Interview Prep · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-11-1-lo-trinh",
+    "ten": "11.1 — Lộ trình 6 tuần từng ngày (và bản 4 tuần): ôn cách quãng, sổ lỗi, mốc kiểm",
+    "nguon": "Coding Interview Prep · Chương 11",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-1-coding",
+    "ten": "7.1 — Vòng coding trong một bài: khung giải, Big-O, và tám mẫu bài có lời giải bằng JavaScript và Java",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
+    "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
+    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "CSD201"
+   }
+  ]
+ },
+ "9 · DSA & coding › Bài code đặc trưng Java": {
+  "body": "**Vì sao phỏng vấn hỏi:** Công ty Java hay cho bài code kiểm cả cấu trúc dữ liệu lẫn đa luồng — thứ vòng thuật toán thuần không kiểm.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **Viết LRU cache.**  \n   Nhanh: LinkedHashMap thứ tự truy cập + `removeEldestEntry`. Tự cài: HashMap trỏ tới nút của danh sách liên kết đôi; get/put O(1), đưa nút vừa dùng lên đầu, xoá đuôi khi đầy. Đa luồng: khoá quanh cả thao tác.\n2. **Viết bộ đệm giới hạn (producer–consumer).**  \n   Dùng sẵn ArrayBlockingQueue; tự cài bằng `ReentrantLock` + hai `Condition` (notFull, notEmpty) và `await` trong vòng `while`.\n3. **Hai luồng in số chẵn/lẻ xen kẽ.**  \n   Một khoá chung + biến lượt; mỗi luồng `while (không phải lượt mình) wait()`, in, đổi lượt, `notifyAll()` — hoặc dùng hai Semaphore truyền lượt cho nhau.\n4. **Singleton an toàn đa luồng.**  \n   enum singleton, hoặc lớp holder lồng static; double-checked locking chỉ đúng khi trường là volatile.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
+    "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
+    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PRO192"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-13-4-coding-dac-trung-java",
+    "ten": "13.4 — Bài code trực tiếp đặc trưng Java: LRU cache, hàng đợi chặn có giới hạn, in chẵn lẻ hai luồng, token bucket, mini HashMap (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 13 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-11-1-pattern-khoi-tao",
+    "ten": "11.1 — Mẫu khởi tạo trong JDK: singleton, static factory, builder, flyweight — và singleton an toàn đa luồng (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 11 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "10 · Kể dự án › Dự án trong CV và câu chuyện STAR": {
+  "body": "**Vì sao phỏng vấn hỏi:** Người phỏng vấn dành nhiều thời gian đào vào dự án trong CV: để kiểm bạn thật sự làm, và hiểu tới đâu.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **\"Kể về dự án bạn tự hào nhất.\"**  \n   Bối cảnh 1–2 câu → vai trò CỦA BẠN → một vấn đề kỹ thuật khó → bạn đã cân nhắc những phương án nào và vì sao chọn cái đó → kết quả có số (thời gian phản hồi, số lỗi, số người dùng) → nếu làm lại sẽ đổi gì.\n2. **\"Kiến trúc dự án thế nào?\"**  \n   Vẽ được trong 1 phút: client, API, DB, cache, hàng đợi; luồng một request chính; chỗ dễ hỏng nhất và cách bạn phòng.\n\n### Mẹo trả lời\n\n- Mỗi dòng dự án trong CV phải chịu được 3 tầng \"vì sao\".\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-2-du-an-cv",
+    "ten": "1.2 — Viết dự án trong CV: vai trò, quyết định, sự cố, kết quả",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-2-star",
+    "ten": "2.2 — Câu chuyện STAR từ dự án của bạn: cấu trúc, \"em\" chứ không phải \"nhóm\", và con số",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-2-du-an",
+    "ten": "8.2 — Giải thích dự án bằng tiếng Anh: kiến trúc, vai trò của bạn, một vấn đề, kết quả",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-14-3-ctcache-bao-ve",
+    "ten": "14.3 — Bảo vệ CTCache: báo cáo, bằng chứng số đo, đánh đổi và biến nó thành câu chuyện phỏng vấn (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 14 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "10 · Kể dự án › Đánh đổi, sự cố và nâng cấp hệ thống": {
+  "body": "**Vì sao phỏng vấn hỏi:** Bài báo nhấn mạnh: ở mức 3–4 năm, người phỏng vấn hỏi về \"trade-off\", \"migrate\", \"sự cố\" — họ đánh giá sự trưởng thành kỹ thuật qua cách bạn kể.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **\"Kể một quyết định kỹ thuật có đánh đổi.\"**  \n   Nêu ít nhất hai phương án, tiêu chí so sánh (độ phức tạp, chi phí, hiệu năng, thời gian), lý do chọn, cái giá chấp nhận, và kết quả thực tế sau đó.\n2. **\"Kể một sự cố production bạn xử lý.\"**  \n   Dòng thời gian: phát hiện thế nào → giảm thiệt hại trước (quay lui, tắt tính năng) → tìm nguyên nhân bằng bằng chứng (log, số đo, thread dump) → sửa → phòng tái diễn (test, cảnh báo) — không đổ lỗi.\n3. **\"Bạn từng nâng cấp/di chuyển hệ thống chưa?\"**  \n   Phạm vi, rủi ro, kế hoạch từng bước có thể quay lui, cách kiểm (test, chạy song song, so kết quả), cái đã vỡ và cách xử lý.\n\n### Mẹo trả lời\n\n- Chưa có sự cố production thật thì kể sự cố ở đồ án/LAB211 với cùng cấu trúc — trung thực.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-3-su-co",
+    "ten": "2.3 — Kể về thất bại và sự cố: nhận trách nhiệm, sửa, phòng lại, không đổ lỗi",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-7-5-lab",
+    "ten": "7.5 — Lab: Nâng ứng dụng cũ lên Java 17 và Tomcat 10 (jakarta), test vẫn xanh",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-10-4-tu-canh-bao",
+    "ten": "10.4 — Từ cảnh báo tới nguyên nhân trên một hệ thống thật — học tiếp ở đâu",
+    "nguon": "Debugging Methodically · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-12-3-thread-dump-cpu",
+    "ten": "12.3 — Thread dump thực chiến: CPU 100 %, dịch vụ treo và tranh chấp khoá (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 12 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-7-3-nang-cap-java",
+    "ten": "7.3 — Nâng cấp dự án thật từ Java 8 lên 17, 21 và 25: cái gì vỡ và lập kế hoạch thế nào (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 7 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "11 · Dùng AI khi code › AI coding: dùng giỏi và kiểm chứng được": {
+  "body": "**Vì sao phỏng vấn hỏi:** Nhà tuyển dụng ngày nay hỏi thẳng về AI: họ muốn người dùng AI để nhanh hơn nhưng vẫn chịu trách nhiệm về từng dòng code.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **\"Bạn dùng AI khi lập trình thế nào?\"**  \n   Nói cụ thể việc nào giao AI (khung mã, test, đọc mã lạ, giải thích lỗi) và việc nào không; luôn đọc hiểu, chạy test, review như code của người khác; hiểu tới mức tự giải thích được.\n2. **Kiểm chứng code AI viết ra sao?**  \n   Test (kể cả trường hợp biên), review logic và bảo mật, kiểm thư viện/API nó gợi ý có thật không (gói bịa có thể bị kẻ xấu đăng ký trước), đo hiệu năng nếu liên quan.\n3. **Rủi ro khi dùng AI ở công ty?**  \n   Lộ mã nguồn/dữ liệu khách hàng ra công cụ ngoài, vi phạm chính sách công ty, vấn đề giấy phép của mã sinh ra, prompt injection nhắm vào agent đọc repo/issue.\n\n### Mẹo trả lời\n\n- Đừng giấu việc dùng AI, cũng đừng nói \"AI viết hết\".\n\n> 🛠 **Sắp có trên web:** khoá liên quan đang được soạn — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/ai-coding/learn?lessonSlug=ai-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — LLM và agent viết code là gì, và khoá này giúp bạn làm chủ nó ra sao",
+    "nguon": "Coding with AI · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/ai-coding/learn?lessonSlug=ai-0-9-bat-dau-khi-khong-co",
+    "ten": "Bắt đầu tại đây (2/2) — Khi AI làm sai: sự cố thật, ba cái bẫy, và học mà không giao não cho máy",
+    "nguon": "Coding with AI · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-3-hoc",
+    "ten": "3.3 — Học hỏi và phát triển: em học công nghệ mới thế nào, và dùng AI một cách trung thực",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/ai-coding/learn?lessonSlug=ai-2-1-review",
+    "ten": "2.1 — Review code AI như một senior (sắp có)",
+    "nguon": "Coding with AI · Chương 2 · sắp có",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/ai-coding/learn?lessonSlug=ai-2-3-ao-giac",
+    "ten": "2.3 — API, gói và dữ kiện bịa (slopsquatting) (sắp có)",
+    "nguon": "Coding with AI · Chương 2 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Tiếng Anh trong phỏng vấn kỹ thuật": {
+  "body": "**Vì sao phỏng vấn hỏi:** Công ty outsourcing và công ty nước ngoài thường có phần phỏng vấn bằng tiếng Anh; người phỏng vấn đánh giá bạn có làm việc được với khách hàng không.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **\"Introduce yourself.\"**  \n   Hiện tại (đang học/làm gì) → quá khứ (dự án nổi bật, công nghệ) → tương lai (vì sao vị trí này) — khoảng 60 giây, có chuẩn bị sẵn.\n2. **Không nghe rõ câu hỏi?**  \n   Xin nhắc lại hoặc diễn đạt lại để xác nhận: \"Could you rephrase that, please?\", \"Do you mean …?\" — tốt hơn đoán rồi trả lời sai.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-1-gioi-thieu",
+    "ten": "8.1 — Giới thiệu bản thân bằng tiếng Anh: hiện tại, quá khứ, tương lai trong 60 giây",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-3-ky-thuat",
+    "ten": "8.3 — Từ vựng kỹ thuật hay vấp: 50 từ, đọc thế nào, dùng ra sao",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-4-khi-khong-hieu",
+    "ten": "8.4 — Khi không hiểu câu hỏi: xin nhắc lại, diễn đạt lại để xác nhận, mua thời gian, nói \"em chưa biết, nhưng…\"",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-8-5-phong-van-ojt",
+    "ten": "8.5 — Phỏng vấn tiếng Anh xin OJT ở FPT Software: trả lời câu kỹ thuật, một buổi phỏng vấn thử trọn vẹn, câu nên hỏi lại",
+    "nguon": "Technical English at Work · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-7-2-phat-am",
+    "ten": "7.2 — Thuật ngữ người Việt hay phát âm sai",
+    "nguon": "Technical English at Work · Chương 7",
+    "kieu": "bai-doc"
+   }
+  ]
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Phỏng vấn hành vi và phỏng vấn thử": {
+  "body": "**Vì sao phỏng vấn hỏi:** Kỹ thuật tốt vẫn trượt nếu vòng hành vi kém; và cách chắc nhất để bình tĩnh trong buổi thật là đã phỏng vấn thử nhiều lần.\n\n### Câu hay hỏi (kèm ý trả lời mẫu)\n\n1. **\"Kể một lần bất đồng với đồng đội.\"**  \n   STAR: bối cảnh, bất đồng về điều gì, bạn lắng nghe và đưa dữ liệu thế nào, kết quả, bài học — không chê người khác.\n2. **\"Bạn học một công nghệ mới thế nào?\"**  \n   Nguồn chính thống (tài liệu gốc), làm dự án nhỏ, đọc mã nguồn, ghi chép; ví dụ cụ thể (Java Core chuyên sâu, Spring Boot trên web này).\n3. **Chuẩn bị phỏng vấn thử thế nào?**  \n   Ghi hình một buổi theo kịch bản, tự chấm theo phiếu, sửa điểm yếu nhất, lặp lại; trộn câu Java Core, Spring, SQL, system design và hành vi.\n\n> 🛠 **Sắp có trên web:** khoá **Java Core chuyên sâu** (`/courses/java-core-chuyen-sau`) đang được soạn để dạy phần này sâu tới mức 3–4 năm kinh nghiệm — các bài đánh dấu \"(sắp có)\" ở mục Học ngay sẽ mở được đầy đủ khi soạn xong.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-1-nhom",
+    "ten": "3.1 — Câu hỏi về làm nhóm và xung đột: bất đồng đúng cách, cam kết, và giữ quan hệ",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-4-ngan-hang",
+    "ten": "3.4 — Ngân hàng 30 câu hỏi hành vi, mỗi câu có khung trả lời và câu chuyện nên dùng",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-6-lab-mock-backend",
+    "ten": "4.6 — Lab: phỏng vấn thử backend 45 phút có kịch bản và phiếu chấm",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-1-phong-van-thu",
+    "ten": "9.1 — Phỏng vấn thử: kịch bản backend/DevOps 45 phút, phiếu chấm, và cách tự quay",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-13-5-phong-van-thu",
+    "ten": "13.5 — Phỏng vấn thử: vòng Java Core 60 phút có kịch bản, phiếu chấm và tự ghi hình (sắp có)",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 13 · sắp có",
+    "kieu": "bai-doc"
+   }
+  ]
+ }
+}

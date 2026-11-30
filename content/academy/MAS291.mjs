@@ -5,6 +5,8 @@
  * + cách dùng + nhiều ví dụ giải từng bước + ★ ngoài giáo trình. Công thức Unicode.
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/MAS291.mjs --apply
  */
+import { daSoan } from './mas291/_da-soan.mjs';
+
 export default {
   semester: { code: 'FPTU_Hola4', name: 'Kỳ 4', ordinal: 6 },
   course: {
@@ -20,7 +22,7 @@ export default {
     requirements: 'Tiên quyết: đạt MAE101 hoặc MAC101 (vững giải tích: đạo hàm, tích phân, tổng Σ). Cần Microsoft Excel (khuyên có add-on DDXL) hoặc Python (numpy/scipy/pandas).',
     documentsNote: 'Giáo trình chính: Montgomery D.C. & Runger G.C. — Applied Statistics and Probability for Engineers (Wiley). Kèm: Triola — Elementary Statistics Using Excel; slide FU. Công cụ: Excel + DDXL add-on, hoặc Python. Luyện tính toán: track Code Lab Python. Kèm file syllabus gốc MAS291.pdf.',
   },
-  sections: [
+  sections: daSoan([
     /* ══════════════════ MỤC 0 ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -3170,5 +3172,5 @@ r = S<sub>xy</sub>/√(S<sub>xx</sub>S<sub>yy</sub>) = 6/√60 = 6/7,746 = <b>0,
         }
       ]
     },
-  ],
+  ]),
 };

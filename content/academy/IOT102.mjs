@@ -3289,6 +3289,10 @@ A 2000 mAh battery / 0.18 mA ≈ 11,000 hours ≈ <b>15 months</b>. The same har
   <span class="lc-body"><span class="lc-title">Prototype your project in Tinkercad</span><span class="lc-sub">Build &amp; simulate before touching hardware.</span></span>
   <span class="lc-cta">EXP HUB →</span>
 </a>
+<a class="link-card" href="/courses/nhung-iot-chuyen-sau" target="_blank" rel="noopener">
+  <span class="lc-ico">🔬</span>
+  <span class="lc-body"><span class="lc-title">Go deeper: Electronics, Embedded Programming &amp; IoT — In Depth</span><span class="lc-sub">How chips are made, electronics → semiconductors, ESP32/STM32, embedded C, buses, IoT cloud, and projects up to a self-driving mini car.</span></span>
+</a>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Nâng cao · Bài A.1</span>
@@ -3325,6 +3329,10 @@ Pin 2000 mAh / 0,18 mA ≈ 11.000 giờ ≈ <b>15 tháng</b>. Vẫn phần cứn
   <span class="lc-ico">🔌</span>
   <span class="lc-body"><span class="lc-title">Prototype project trong Tinkercad</span><span class="lc-sub">Dựng &amp; mô phỏng trước khi chạm phần cứng.</span></span>
   <span class="lc-cta">EXP HUB →</span>
+</a>
+<a class="link-card" href="/courses/nhung-iot-chuyen-sau" target="_blank" rel="noopener">
+  <span class="lc-ico">🔬</span>
+  <span class="lc-body"><span class="lc-title">Học sâu hơn: Điện tử, Lập trình nhúng &amp; IoT chuyên sâu</span><span class="lc-sub">Chip được làm thế nào, điện tử → bán dẫn, ESP32/STM32, C nhúng, bus truyền thông, IoT cloud, và dự án tới ô tô tự lái mini.</span></span>
 </a>
 </div>
 `,

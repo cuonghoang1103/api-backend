@@ -1,26 +1,45 @@
 'use client';
 
 /**
- * Dấu "DONE" trên thẻ khoá — khoá đã đủ cả bộ (slide · bài giảng · video · Code Lab · quiz chương · đề), học được
- * trọn vẹn. Cùng kiểu với dấu "Verified by CuongThai" của Code Lab (viền xanh, BadgeCheck, chữ hoa) theo mẫu chủ
- * trang chọn 09/11; nền tối mờ để nổi trên ảnh bìa. Nguồn: `lib/khoaDu100.ts`.
+ * Dấu "DONE" trên thẻ khoá, hai màu (30/11/2026):
+ * - xanh: khoá xong 100% (slide · bài giảng · video giọng mới · Code Lab · quiz chương · đề) — kiểu "Verified by CuongThai".
+ * - đỏ: mọi bài đã có video giọng mới + slide, còn bổ sung bài tập / đề thi.
+ * Nền tối mờ để nổi trên ảnh bìa. Nguồn: `lib/khoaDu100.ts`.
  */
 import { BadgeCheck } from 'lucide-react';
 import { khoaDu100 } from '@/lib/khoaDu100';
 
+const MAU = {
+  xanh: {
+    color: '#34d399',
+    background: 'rgba(6, 24, 18, 0.72)',
+    border: '1px solid rgba(52, 211, 153, 0.6)',
+    tip: 'Khoá đã hoàn thiện 100%: đủ slide, bài giảng, video giọng mới, Code Lab, quiz từng chương và đề thi',
+    aria: 'Khoá đã hoàn thiện 100%',
+  },
+  do: {
+    color: '#f87171',
+    background: 'rgba(28, 8, 8, 0.72)',
+    border: '1px solid rgba(248, 113, 113, 0.6)',
+    tip: 'Đủ video bài giảng (giọng mới) và slide cho mọi bài — bài tập / đề thi đang bổ sung',
+    aria: 'Khoá đã đủ video bài giảng',
+  },
+} as const;
+
 export default function HuyHieuDu100({ slug, className = '' }: { slug: string | null | undefined; className?: string }) {
   const k = khoaDu100(slug);
   if (!k) return null;
-  const tip = `Đủ slide, bài giảng, video, Code Lab, quiz từng chương và đề thi — kiểm ngày ${k.ngay}${k.ghiChu ? ` · ${k.ghiChu}` : ''}`;
+  const m = MAU[k.mau];
+  const tip = `${m.tip} — kiểm ngày ${k.ngay}${k.ghiChu ? ` · ${k.ghiChu}` : ''}`;
   return (
     <span
       title={tip}
-      aria-label="Khoá đã hoàn thiện"
+      aria-label={m.aria}
       className={`inline-flex items-center gap-1 rounded-full font-semibold uppercase backdrop-blur-sm ${className}`}
       style={{
-        color: '#34d399',
-        background: 'rgba(6, 24, 18, 0.72)',
-        border: '1px solid rgba(52, 211, 153, 0.6)',
+        color: m.color,
+        background: m.background,
+        border: m.border,
         fontSize: 10.5,
         letterSpacing: 0.5,
         padding: '3px 9px',

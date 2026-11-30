@@ -8,7 +8,7 @@ export default {
   lessons: {
     "iot102-gioi-thieu": { yt: "6mBO2vqLv38", credit: "Simplilearn — IoT | Internet of Things | What is IoT ? | How IoT Works? | IoT Explained in 6 Minutes | Simplilearn", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-iot102-bd244395.mp4' }, defaultVideoTrack: 'VI'},
     "iot102-khai-niem": { yt: "pS_w1KG2cPw", credit: "edureka! — Internet of Things Architecture Explained | IoT Architecture Tutorial | Edureka | IoT Live - 1", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/01-iot-la-gi/01-01-khai-niem-kien-truc-iot-1bed4a5a.mp4' }, defaultVideoTrack: 'VI'},
-    "iot102-arduino-uno": { yt: "fJWR7dBuc18", credit: "Paul McWhorter — Arduino Tutorial 1: Setting Up and Programming the Arduino for Absolute Beginners" },
+    "iot102-arduino-uno": { yt: "fJWR7dBuc18", credit: "Paul McWhorter — Arduino Tutorial 1: Setting Up and Programming the Arduino for Absolute Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-01-arduino-uno-chan-sketch-c107596e.mp4' }, defaultVideoTrack: 'VI'},
     "iot102-mach-dien": { yt: "BR0t3oPiWfA", credit: "Paul McWhorter — Arduino Tutorial 9: Understanding Ohm's Law and Simple Circuit Design" },
     "iot102-digital-io": { yt: "CIrN2CaO6bo", credit: "Programming Electronics Academy — Tutorial 07: digitalRead() and the Serial Port: Arduino Course for Absolute Beginners (ReM)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-01-dieu-khien-doc-chan-so-f3cd0acd.mp4' }, defaultVideoTrack: 'VI'},
     "iot102-led-array": { yt: "OdHzRbR0xHQ", credit: "Paul McWhorter — Arduino Tutorial 15: Understanding Arduino For Loops", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/04-vao-ra-so/04-02-dieu-khien-nhieu-led-41aa713b.mp4' }, defaultVideoTrack: 'VI'},
@@ -46,6 +46,7 @@ export default {
     'iot102-smoothing': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/05-vao-ra-tuong-tu-pwm/05-04-lam-muot-650cfc18.mp4' }, defaultVideoTrack: 'VI'},
     'iot102-cam-bien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-01-cam-nhan-tac-dong-710011e3.mp4' }, defaultVideoTrack: 'VI'},
     'iot102-lm35': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/06-cam-bien-co-cau-chap-hanh/06-04-lm35-ec9173b0.mp4' }, defaultVideoTrack: 'VI'},
-    'iot102-do-an-lap-ke-hoach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-01-do-an-lap-ke-hoach-b2c48413.mp4' }, defaultVideoTrack: 'VI' },
+    'iot102-do-an-lap-ke-hoach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-01-do-an-lap-ke-hoach-b2c48413.mp4' }, defaultVideoTrack: 'VI'},
+    'iot102-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-03-bo-cong-cu-ide-tinkercad-fritzing-c0508dd6.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

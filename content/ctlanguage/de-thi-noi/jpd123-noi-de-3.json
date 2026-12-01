@@ -1,0 +1,111 @@
+{
+ "id": "jpd123-noi-de-3",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD123-NOI",
+ "ten": "JPD123 Nói · Đề 3 — Tranh đi lại — hỏi phương tiện và thời gian",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 5,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 10,
+ "thuTu": 3,
+ "nguon": "jpd123-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu ① · Có tranh",
+   "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu ②③ · Không tranh",
+   "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "the",
+   "loi": "まず、この絵を見てください。東京から京都まで行きます。",
+   "hien": "まず、この 絵（え）を 見て ください。東京から 京都（きょうと）まで 行きます。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "東京 → 京都（きょうと）",
+     "新幹線（しんかんせん）：2時間15分"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-3",
+   "moTaAnh": "Tranh mô tả hành trình từ Tokyo (bên trái, biểu tượng tháp đỏ trắng giống Tokyo Tower) đến Kyoto (bên phải, biểu tượng chùa năm tầng bằng gỗ và hoa anh đào). Ở giữa có tàu cao tốc Shinkansen màu trắng xanh chạy từ trái sang phải cùng mũi tên chỉ hướng. Thẻ thông tin ghi: 東京 → 京都（きょうと）, 新幹線（しんかんせん）：2時間15分.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "東京から 京都まで どのくらいですか。",
+   "hoi": "東京から 京都まで どのくらいですか。",
+   "hien": "東京から 京都（きょうと）まで どのくらいですか。\nNghĩa: Từ Tokyo đến Kyoto mất khoảng bao lâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "東京 → 京都（きょうと）",
+     "新幹線（しんかんせん）：2時間15分"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-3",
+   "moTaAnh": "Tranh mô tả hành trình từ Tokyo (bên trái, biểu tượng tháp đỏ trắng giống Tokyo Tower) đến Kyoto (bên phải, biểu tượng chùa năm tầng bằng gỗ và hoa anh đào). Ở giữa có tàu cao tốc Shinkansen màu trắng xanh chạy từ trái sang phải cùng mũi tên chỉ hướng. Thẻ thông tin ghi: 東京 → 京都（きょうと）, 新幹線（しんかんせん）：2時間15分.",
+   "mau": "新幹線（しんかんせん）で 二時間十五分（にじかん じゅうごふん）です。",
+   "dapAn": "Nêu đúng phương tiện + で (新幹線で) và đúng thời gian 2時間15分 (có thể thêm ぐらい và です/かかります).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "うちから 学校まで どのくらいですか。",
+   "hoi": "うちから 学校まで どのくらいですか。",
+   "hien": "うちから 学校まで どのくらいですか。\nNghĩa: Từ nhà bạn đến trường mất khoảng bao lâu?",
+   "mau": "バイクで 二十分（にじゅっぷん）ぐらいです。うちは 学校から あまり とおくないです。",
+   "dapAn": "Nói được (phương tiện + で) + khoảng thời gian + ぐらいです",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "夏休みに どこへ 行きたいですか。",
+   "hoi": "夏休みに どこへ 行きたいですか。",
+   "hien": "夏（なつ）休みに どこへ 行きたいですか。\nNghĩa: Vào kỳ nghỉ hè bạn muốn đi đâu?",
+   "mau": "ダナンへ 行きたいです。うみが とても きれいですから。",
+   "dapAn": "Nêu được một địa điểm + へ 行きたいです (khuyến khích thêm lý do ngắn).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

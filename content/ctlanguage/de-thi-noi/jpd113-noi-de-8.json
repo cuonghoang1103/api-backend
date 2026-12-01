@@ -1,0 +1,128 @@
+{
+ "id": "jpd113-noi-de-8",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD113-NOI",
+ "ten": "JPD113 Nói · Đề 8 — Ngày nghỉ ở công viên",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 8,
+ "nguon": "jpd113-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "休みの日、何を しますか。",
+   "hoi": "休みの日、何を しますか。",
+   "hien": "やすみの 日（ひ）、何（なに）を しますか。\nNghĩa: Ngày nghỉ bạn làm gì?",
+   "mau": "私（わたし）は やすみの 日（ひ）、＿＿。（たとえば：テニスを します。／ おんがくを ききます。）",
+   "dapAn": "hoạt động ngày nghỉ của người học dùng thể ます (hoặc 何（なに）も しません)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この えを みて ください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": []
+   },
+   "anh": "ai-dtn-jpd113-noi-de-8",
+   "moTaAnh": "Tranh công viên (こうえん) có cây xanh, lối đi, ghế đá, hồ nước và sân tennis ngoài trời. 1 cô gái mặc đồ thể thao trắng đang cầm vợt đánh quả bóng tennis vàng (テニス). Bên cạnh có 1 đồng hồ cột mặt tròn không số chỉ đúng 4 giờ (kim giờ chỉ đúng vạch 4 giờ, kim phút chỉ thẳng lên 12 giờ).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ここは どこですか。",
+   "hoi": "ここは どこですか。",
+   "hien": "ここは どこですか。\nNghĩa: Nào, đây là đâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": []
+   },
+   "anh": "ai-dtn-jpd113-noi-de-8",
+   "moTaAnh": "Tranh công viên (こうえん) có cây xanh, lối đi, ghế đá, hồ nước và sân tennis ngoài trời. 1 cô gái mặc đồ thể thao trắng đang cầm vợt đánh quả bóng tennis vàng (テニス). Bên cạnh có 1 đồng hồ cột mặt tròn không số chỉ đúng 4 giờ (kim giờ chỉ đúng vạch 4 giờ, kim phút chỉ thẳng lên 12 giờ).",
+   "mau": "ここは こうえんです。",
+   "dapAn": "こうえん (công viên)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、この人は 何を しますか。",
+   "hoi": "つぎに、この人は 何を しますか。",
+   "hien": "つぎに、この 人（ひと）は 何（なに）を しますか。\nNghĩa: Tiếp theo, người này làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": []
+   },
+   "anh": "ai-dtn-jpd113-noi-de-8",
+   "moTaAnh": "Tranh công viên (こうえん) có cây xanh, lối đi, ghế đá, hồ nước và sân tennis ngoài trời. 1 cô gái mặc đồ thể thao trắng đang cầm vợt đánh quả bóng tennis vàng (テニス). Bên cạnh có 1 đồng hồ cột mặt tròn không số chỉ đúng 4 giờ (kim giờ chỉ đúng vạch 4 giờ, kim phút chỉ thẳng lên 12 giờ).",
+   "mau": "この 人（ひと）は テニスを します。",
+   "dapAn": "テニスを します (chơi tennis, đúng trợ từ を)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、いま 何時ですか。",
+   "hoi": "つぎに、いま 何時ですか。",
+   "hien": "つぎに、いま 何時（なんじ）ですか。\nNghĩa: Tiếp theo, bây giờ là mấy giờ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": []
+   },
+   "anh": "ai-dtn-jpd113-noi-de-8",
+   "moTaAnh": "Tranh công viên (こうえん) có cây xanh, lối đi, ghế đá, hồ nước và sân tennis ngoài trời. 1 cô gái mặc đồ thể thao trắng đang cầm vợt đánh quả bóng tennis vàng (テニス). Bên cạnh có 1 đồng hồ cột mặt tròn không số chỉ đúng 4 giờ (kim giờ chỉ đúng vạch 4 giờ, kim phút chỉ thẳng lên 12 giờ).",
+   "mau": "いま よじです。",
+   "dapAn": "よじ (4 giờ, đúng biến âm よじ)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

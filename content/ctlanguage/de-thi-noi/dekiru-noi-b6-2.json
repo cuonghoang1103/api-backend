@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b6-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 6 · Nói 2 — Sự kiện hoà nhạc và vé — nơi diễn ra sự kiện, đếm vé và nhận lời rủ (N1でN2があります・～枚あります・もうVましたか・Vましょう)",
+ "moTa": "Luyện nói theo Bài 6 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 6, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 62,
+ "bai": 6,
+ "nguon": "dekiru-noi-b6",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたはもう日本の映画を見ましたか。",
+   "hoi": "あなたはもう日本の映画を見ましたか。",
+   "hien": "あなたはもう日本の映画（えいが）を見ましたか。\nNghĩa: Bạn đã xem phim Nhật Bản chưa?",
+   "mau": "はい、もう見ました。とてもおもしろかったです。",
+   "dapAn": "bắt đầu bằng はい／いいえ và trả lời đúng mẫu はい、見ました hoặc いいえ、まだです (trọn câu lịch sự)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "来週の日曜日：ジャズの コンサート",
+     "ばしょ：さくら公園（こうえん）",
+     "男の人の チケット：2枚（まい）",
+     "来週の日曜日（あなた）：休み"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-2",
+   "moTaAnh": "Trước lối vào một công viên xanh mát có sân khấu ngoài trời (có kèn saxophone và đàn phím), hai người bạn đang nói chuyện vui vẻ. Bên trái là một chàng trai mặc áo khoác xanh lá nhạt đang cầm rõ 2 chiếc vé màu sắc trên tay phải; bên phải là một cô gái mặc áo trắng váy be đang mỉm cười thích thú. Thẻ thông tin ghi: Chủ nhật tuần sau có buổi hoà nhạc nhạc jazz tại công viên Sakura, chàng trai có 2 chiếc vé (2枚), và Chủ nhật tuần sau của bạn là ngày nghỉ (休み).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "来週の日曜日、さくら公園で何がありますか。",
+   "hoi": "来週の日曜日、さくら公園で何がありますか。",
+   "hien": "来週の日曜日、さくら公園（こうえん）で何がありますか。\nNghĩa: Chủ nhật tuần sau, ở công viên Sakura có sự kiện gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "来週の日曜日：ジャズの コンサート",
+     "ばしょ：さくら公園（こうえん）",
+     "男の人の チケット：2枚（まい）",
+     "来週の日曜日（あなた）：休み"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-2",
+   "moTaAnh": "Trước lối vào một công viên xanh mát có sân khấu ngoài trời (có kèn saxophone và đàn phím), hai người bạn đang nói chuyện vui vẻ. Bên trái là một chàng trai mặc áo khoác xanh lá nhạt đang cầm rõ 2 chiếc vé màu sắc trên tay phải; bên phải là một cô gái mặc áo trắng váy be đang mỉm cười thích thú. Thẻ thông tin ghi: Chủ nhật tuần sau có buổi hoà nhạc nhạc jazz tại công viên Sakura, chàng trai có 2 chiếc vé (2枚), và Chủ nhật tuần sau của bạn là ngày nghỉ (休み).",
+   "mau": "来週の日曜日、さくら公園でジャズのコンサートがあります。",
+   "dapAn": "さくら公園でジャズのコンサートがあります (dùng đúng trợ từ で chỉ nơi diễn ra sự kiện và が あります)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、男の人はチケットが何枚ありますか。",
+   "hoi": "つぎに、男の人はチケットが何枚ありますか。",
+   "hien": "つぎに、男の人はチケットが何枚（なんまい）ありますか。\nNghĩa: Tiếp theo, người đàn ông có mấy chiếc vé?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "来週の日曜日：ジャズの コンサート",
+     "ばしょ：さくら公園（こうえん）",
+     "男の人の チケット：2枚（まい）",
+     "来週の日曜日（あなた）：休み"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-2",
+   "moTaAnh": "Trước lối vào một công viên xanh mát có sân khấu ngoài trời (có kèn saxophone và đàn phím), hai người bạn đang nói chuyện vui vẻ. Bên trái là một chàng trai mặc áo khoác xanh lá nhạt đang cầm rõ 2 chiếc vé màu sắc trên tay phải; bên phải là một cô gái mặc áo trắng váy be đang mỉm cười thích thú. Thẻ thông tin ghi: Chủ nhật tuần sau có buổi hoà nhạc nhạc jazz tại công viên Sakura, chàng trai có 2 chiếc vé (2枚), và Chủ nhật tuần sau của bạn là ngày nghỉ (休み).",
+   "mau": "男の人はチケットが2枚あります。",
+   "dapAn": "チケットが2枚（にまい）あります (đọc đúng にまい, trợ từ が あります)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、来週の日曜日、一緒にジャズのコンサートへ行きませんか。",
+   "hoi": "つぎに、来週の日曜日、一緒にジャズのコンサートへ行きませんか。",
+   "hien": "つぎに、来週の日曜日、一緒（いっしょ）にジャズのコンサートへ行きませんか。\nNghĩa: Tiếp theo, Chủ nhật tuần sau cùng đi xem hoà nhạc jazz nhé?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "来週の日曜日：ジャズの コンサート",
+     "ばしょ：さくら公園（こうえん）",
+     "男の人の チケット：2枚（まい）",
+     "来週の日曜日（あなた）：休み"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-2",
+   "moTaAnh": "Trước lối vào một công viên xanh mát có sân khấu ngoài trời (có kèn saxophone và đàn phím), hai người bạn đang nói chuyện vui vẻ. Bên trái là một chàng trai mặc áo khoác xanh lá nhạt đang cầm rõ 2 chiếc vé màu sắc trên tay phải; bên phải là một cô gái mặc áo trắng váy be đang mỉm cười thích thú. Thẻ thông tin ghi: Chủ nhật tuần sau có buổi hoà nhạc nhạc jazz tại công viên Sakura, chàng trai có 2 chiếc vé (2枚), và Chủ nhật tuần sau của bạn là ngày nghỉ (休み).",
+   "mau": "はい、いいですね。ぜひ行きましょう。",
+   "dapAn": "nhận lời mời (vì thẻ ghi Chủ nhật tuần sau là ngày nghỉ) dùng はい、いいですね và 行きましょう",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b6-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 6 · Nói 1 — Quán ăn Nhật — so sánh món ăn và từ chối khéo lời rủ (いちばん・どちらが・～のほうが・Vませんか・約束があります)",
+ "moTa": "Luyện nói theo Bài 6 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 6, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 61,
+ "bai": 6,
+ "nguon": "dekiru-noi-b6",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "ベトナムの食べ物で、何がいちばん好きですか。",
+   "hoi": "ベトナムの食べ物で、何がいちばん好きですか。",
+   "hien": "ベトナムの食べ物で、何がいちばん好（す）きですか。\nNghĩa: Trong các món ăn Việt Nam, bạn thích món nào nhất?",
+   "mau": "ベトナムの食べ物で、フォーがいちばん好きです。とてもおいしいですから。",
+   "dapAn": "dùng mẫu N1で N2がいちばん好きです + nêu tên một món ăn Việt Nam, trả lời trọn câu です",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ラーメン：800円",
+     "お好（この）み焼（や）き：1,000円",
+     "焼（や）き肉（にく）：2,500円",
+     "今週の土曜日（あなた）：約束（やくそく）あり"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-1",
+   "moTaAnh": "Trong một quán ăn Nhật sáng sủa, một chàng trai mặc áo phông xanh dương (bên trái) và một cô gái mặc áo len vàng (bên phải) ngồi đối diện nhau ở bàn gỗ. Trên bàn có ba món ăn Nhật tách biệt rõ ràng: bát mì ramen màu đỏ bên trái, bánh xèo Nhật okonomiyaki ở giữa, và đĩa thịt nướng yakiniku bên phải. Thẻ thông tin ghi giá từng món: ramen 800 yên, okonomiyaki 1.000 yên, thịt nướng yakiniku 2.500 yên; lịch tối thứ Bảy tuần này của người học có cuộc hẹn (約束).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "この三つの食べ物で、何がいちばん高いですか。",
+   "hoi": "この三つの食べ物で、何がいちばん高いですか。",
+   "hien": "この三つの食べ物で、何がいちばん高（たか）いですか。\nNghĩa: Trong ba món ăn này, món nào đắt nhất?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ラーメン：800円",
+     "お好（この）み焼（や）き：1,000円",
+     "焼（や）き肉（にく）：2,500円",
+     "今週の土曜日（あなた）：約束（やくそく）あり"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-1",
+   "moTaAnh": "Trong một quán ăn Nhật sáng sủa, một chàng trai mặc áo phông xanh dương (bên trái) và một cô gái mặc áo len vàng (bên phải) ngồi đối diện nhau ở bàn gỗ. Trên bàn có ba món ăn Nhật tách biệt rõ ràng: bát mì ramen màu đỏ bên trái, bánh xèo Nhật okonomiyaki ở giữa, và đĩa thịt nướng yakiniku bên phải. Thẻ thông tin ghi giá từng món: ramen 800 yên, okonomiyaki 1.000 yên, thịt nướng yakiniku 2.500 yên; lịch tối thứ Bảy tuần này của người học có cuộc hẹn (約束).",
+   "mau": "この三つの食べ物で、焼き肉がいちばん高いです。",
+   "dapAn": "焼き肉がいちばん高いです (yakiniku đắt nhất, 2.500 yên, dùng đúng trợ từ が và いちばん高いです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、ラーメンとお好み焼きと、どちらが安いですか。",
+   "hoi": "つぎに、ラーメンとお好み焼きと、どちらが安いですか。",
+   "hien": "つぎに、ラーメンとお好（この）み焼（や）きと、どちらが安（やす）いですか。\nNghĩa: Tiếp theo, giữa ramen và bánh xèo Nhật, món nào rẻ hơn?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ラーメン：800円",
+     "お好（この）み焼（や）き：1,000円",
+     "焼（や）き肉（にく）：2,500円",
+     "今週の土曜日（あなた）：約束（やくそく）あり"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-1",
+   "moTaAnh": "Trong một quán ăn Nhật sáng sủa, một chàng trai mặc áo phông xanh dương (bên trái) và một cô gái mặc áo len vàng (bên phải) ngồi đối diện nhau ở bàn gỗ. Trên bàn có ba món ăn Nhật tách biệt rõ ràng: bát mì ramen màu đỏ bên trái, bánh xèo Nhật okonomiyaki ở giữa, và đĩa thịt nướng yakiniku bên phải. Thẻ thông tin ghi giá từng món: ramen 800 yên, okonomiyaki 1.000 yên, thịt nướng yakiniku 2.500 yên; lịch tối thứ Bảy tuần này của người học có cuộc hẹn (約束).",
+   "mau": "ラーメンのほうが安いです。",
+   "dapAn": "ラーメンのほうが安いです (ramen 800 yên rẻ hơn okonomiyaki 1.000 yên, dùng đúng mẫu Nのほうが安いです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、今週の土曜日、一緒に焼き肉を食べませんか。",
+   "hoi": "つぎに、今週の土曜日、一緒に焼き肉を食べませんか。",
+   "hien": "つぎに、今週の土曜日、一緒（いっしょ）に焼（や）き肉（にく）を食べませんか。\nNghĩa: Tiếp theo, thứ Bảy tuần này cùng đi ăn thịt nướng nhé?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ラーメン：800円",
+     "お好（この）み焼（や）き：1,000円",
+     "焼（や）き肉（にく）：2,500円",
+     "今週の土曜日（あなた）：約束（やくそく）あり"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b6-1",
+   "moTaAnh": "Trong một quán ăn Nhật sáng sủa, một chàng trai mặc áo phông xanh dương (bên trái) và một cô gái mặc áo len vàng (bên phải) ngồi đối diện nhau ở bàn gỗ. Trên bàn có ba món ăn Nhật tách biệt rõ ràng: bát mì ramen màu đỏ bên trái, bánh xèo Nhật okonomiyaki ở giữa, và đĩa thịt nướng yakiniku bên phải. Thẻ thông tin ghi giá từng món: ramen 800 yên, okonomiyaki 1.000 yên, thịt nướng yakiniku 2.500 yên; lịch tối thứ Bảy tuần này của người học có cuộc hẹn (約束).",
+   "mau": "すみません、今週の土曜日は約束があります。また今度、一緒に行きましょう。",
+   "dapAn": "từ chối khéo bằng すみません + lý do 今週の土曜日は約束があります (có thể thêm 残念です hoặc また今度)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "dekiru-noi-b1-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 1 · Nói 2 — Sinh nhật, tuổi tác & sở thích của bạn bè (ポイント 3, 4, 5, 6)",
+ "moTa": "Luyện nói theo Bài 1 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 1, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 12,
+ "bai": 1,
+ "nguon": "dekiru-noi-b1",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたの趣味は何ですか。",
+   "hoi": "あなたの趣味は何ですか。",
+   "hien": "あなたの趣味（しゅみ）は何（なん）ですか。\nNghĩa: Sở thích của bạn là gì?",
+   "mau": "私の趣味は音楽と旅行です。",
+   "dapAn": "dùng 私の趣味は N1 と N2 です (hoặc N です) nêu sở thích bằng từ vựng Bài 1",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見（み）てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（あおいシャツ）：ミンさん（20才・5月8日）",
+     "まんなか（ピンク）：ユリさん（19才・10月1日）",
+     "みぎ（あかいエプロン）：トムさん（20才・3月20日）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-2",
+   "moTaAnh": "Ba người bạn đứng trong công viên xanh mát: bên trái là anh Minh (áo phông xanh dương, ôm bóng đá và cầm vợt tennis — 20 tuổi, sinh nhật 5/8); ở giữa là chị Yuri (áo len hồng, cầm quyển sách đang mở — 19 tuổi, sinh nhật 10/1); bên phải là anh Tom (đeo tạp dề đỏ, cầm chảo và thìa gỗ nấu ăn — 20 tuổi, sinh nhật 3/20).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ユリさんの誕生日はいつですか。",
+   "hoi": "ユリさんの誕生日はいつですか。",
+   "hien": "ユリさんの誕生日（たんじょうび）はいつですか。\nNghĩa: Sinh nhật của chị Yuri là khi nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（あおいシャツ）：ミンさん（20才・5月8日）",
+     "まんなか（ピンク）：ユリさん（19才・10月1日）",
+     "みぎ（あかいエプロン）：トムさん（20才・3月20日）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-2",
+   "moTaAnh": "Ba người bạn đứng trong công viên xanh mát: bên trái là anh Minh (áo phông xanh dương, ôm bóng đá và cầm vợt tennis — 20 tuổi, sinh nhật 5/8); ở giữa là chị Yuri (áo len hồng, cầm quyển sách đang mở — 19 tuổi, sinh nhật 10/1); bên phải là anh Tom (đeo tạp dề đỏ, cầm chảo và thìa gỗ nấu ăn — 20 tuổi, sinh nhật 3/20).",
+   "mau": "ユリさんの誕生日は十月一日です。",
+   "dapAn": "10月1日 đọc đúng biến âm じゅうがつついたち, trọn câu です",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、ミンさんの趣味は何ですか。",
+   "hoi": "つぎに、ミンさんの趣味は何ですか。",
+   "hien": "つぎに、ミンさんの趣味（しゅみ）は何（なん）ですか。\nNghĩa: Tiếp theo, sở thích của anh Minh là gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（あおいシャツ）：ミンさん（20才・5月8日）",
+     "まんなか（ピンク）：ユリさん（19才・10月1日）",
+     "みぎ（あかいエプロン）：トムさん（20才・3月20日）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-2",
+   "moTaAnh": "Ba người bạn đứng trong công viên xanh mát: bên trái là anh Minh (áo phông xanh dương, ôm bóng đá và cầm vợt tennis — 20 tuổi, sinh nhật 5/8); ở giữa là chị Yuri (áo len hồng, cầm quyển sách đang mở — 19 tuổi, sinh nhật 10/1); bên phải là anh Tom (đeo tạp dề đỏ, cầm chảo và thìa gỗ nấu ăn — 20 tuổi, sinh nhật 3/20).",
+   "mau": "ミンさんの趣味はサッカーとテニスです。",
+   "dapAn": "bóng đá và tennis, dùng trợ từ と (サッカーとテニスです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、ミンさんは何歳ですか。トムさんは？",
+   "hoi": "つぎに、ミンさんは何歳ですか。トムさんは？",
+   "hien": "つぎに、ミンさんは何歳（なんさい）ですか。トムさんは？\nNghĩa: Tiếp theo, anh Minh bao nhiêu tuổi? Còn anh Tom thì sao?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（あおいシャツ）：ミンさん（20才・5月8日）",
+     "まんなか（ピンク）：ユリさん（19才・10月1日）",
+     "みぎ（あかいエプロン）：トムさん（20才・3月20日）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-2",
+   "moTaAnh": "Ba người bạn đứng trong công viên xanh mát: bên trái là anh Minh (áo phông xanh dương, ôm bóng đá và cầm vợt tennis — 20 tuổi, sinh nhật 5/8); ở giữa là chị Yuri (áo len hồng, cầm quyển sách đang mở — 19 tuổi, sinh nhật 10/1); bên phải là anh Tom (đeo tạp dề đỏ, cầm chảo và thìa gỗ nấu ăn — 20 tuổi, sinh nhật 3/20).",
+   "mau": "ミンさんは二十歳です。トムさんも二十歳です。",
+   "dapAn": "20 tuổi đọc đúng đặc biệt はたち cho cả hai, dùng trợ từ も cho anh Tom (トムさんも二十歳です)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

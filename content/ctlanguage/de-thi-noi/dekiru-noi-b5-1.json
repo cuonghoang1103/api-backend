@@ -1,0 +1,153 @@
+{
+ "id": "dekiru-noi-b5-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 5 · Nói 1 — Kể về chuyến đi cuối tuần trước: với ai, để làm gì & cảm nhận (ポイント 37, 38, 42, 43, 45, 46)",
+ "moTa": "Luyện nói theo Bài 5 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 5, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 51,
+ "bai": 5,
+ "nguon": "dekiru-noi-b5",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "先週の週末、どこかへ行きましたか。どうでしたか。",
+   "hoi": "先週の週末、どこかへ行きましたか。どうでしたか。",
+   "hien": "先週の週末（しゅうまつ）、どこかへ行きましたか。どうでしたか。\nNghĩa: Cuối tuần trước bạn có đi đâu không? Chuyến đi (hoặc ngày đó) thế nào?",
+   "mau": "はい、友達とデパートへ買い物に行きました。とても楽しかったです。",
+   "dapAn": "trả lời はい／いいえ + dùng quá khứ Vました (có thể kèm Nと và NへVに行きます) + cảm nhận quá khứ (〜かったです／〜でした)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ナムさんの 先週の日曜日",
+     "だれと：ともだち",
+     "① 美術館（びじゅつかん）：えを みます",
+     "② 山（やま）：しゃしんを とります",
+     "けしき：とても きれい ／ 日曜日：とても たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-1",
+   "moTaAnh": "Khung cảnh đài ngắm cảnh trên núi nắng đẹp nhìn ra đồi xanh và hồ trong xanh: anh Nam (áo khoác đỏ) cùng một người bạn nam (áo khoác xanh) đang chụp ảnh phong cảnh núi. Phía sau bên trái có tòa nhà bảo tàng mỹ thuật bằng kính thấy rõ các bức tranh bên trong. Thẻ ghi lịch Chủ nhật tuần trước của anh Nam: đi cùng bạn bè, đầu tiên tới bảo tàng xem tranh, sau đó lên núi chụp ảnh, phong cảnh rất đẹp và rất vui.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ナムさんは先週の日曜日、誰と美術館へ行きましたか。何をしに行きましたか。",
+   "hoi": "ナムさんは先週の日曜日、誰と美術館へ行きましたか。何をしに行きましたか。",
+   "hien": "ナムさんは先週の日曜日、誰（だれ）と美術館（びじゅつかん）へ行きましたか。何をしに行きましたか。\nNghĩa: Chủ nhật tuần trước anh Nam đã đi bảo tàng mỹ thuật với ai? Anh ấy đi để làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ナムさんの 先週の日曜日",
+     "だれと：ともだち",
+     "① 美術館（びじゅつかん）：えを みます",
+     "② 山（やま）：しゃしんを とります",
+     "けしき：とても きれい ／ 日曜日：とても たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-1",
+   "moTaAnh": "Khung cảnh đài ngắm cảnh trên núi nắng đẹp nhìn ra đồi xanh và hồ trong xanh: anh Nam (áo khoác đỏ) cùng một người bạn nam (áo khoác xanh) đang chụp ảnh phong cảnh núi. Phía sau bên trái có tòa nhà bảo tàng mỹ thuật bằng kính thấy rõ các bức tranh bên trong. Thẻ ghi lịch Chủ nhật tuần trước của anh Nam: đi cùng bạn bè, đầu tiên tới bảo tàng xem tranh, sau đó lên núi chụp ảnh, phong cảnh rất đẹp và rất vui.",
+   "mau": "ナムさんは先週の日曜日、友達と美術館へ行きました。絵を見に行きました。",
+   "dapAn": "dùng 友達と (trợ từ と) + mục đích 絵を見に行きました (mẫu Nへ V(ます)に行きます ở quá khứ)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "それから、ナムさんは山で何をしましたか。",
+   "hoi": "それから、ナムさんは山で何をしましたか。",
+   "hien": "それから、ナムさんは山（やま）で何をしましたか。\nNghĩa: Sau đó, anh Nam đã làm gì ở trên núi?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ナムさんの 先週の日曜日",
+     "だれと：ともだち",
+     "① 美術館（びじゅつかん）：えを みます",
+     "② 山（やま）：しゃしんを とります",
+     "けしき：とても きれい ／ 日曜日：とても たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-1",
+   "moTaAnh": "Khung cảnh đài ngắm cảnh trên núi nắng đẹp nhìn ra đồi xanh và hồ trong xanh: anh Nam (áo khoác đỏ) cùng một người bạn nam (áo khoác xanh) đang chụp ảnh phong cảnh núi. Phía sau bên trái có tòa nhà bảo tàng mỹ thuật bằng kính thấy rõ các bức tranh bên trong. Thẻ ghi lịch Chủ nhật tuần trước của anh Nam: đi cùng bạn bè, đầu tiên tới bảo tàng xem tranh, sau đó lên núi chụp ảnh, phong cảnh rất đẹp và rất vui.",
+   "mau": "それから、ナムさんは山で写真を撮りました。",
+   "dapAn": "chụp ảnh, chia đúng quá khứ 写真を撮りました (dùng trợ từ で và を)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、山の景色はどうでしたか。先週の日曜日は楽しかったですか。",
+   "hoi": "つぎに、山の景色はどうでしたか。先週の日曜日は楽しかったですか。",
+   "hien": "つぎに、山（やま）の景色（けしき）はどうでしたか。先週の日曜日は楽（たの）しかったですか。\nNghĩa: Tiếp theo, phong cảnh trên núi đã như thế nào? Chủ nhật tuần trước có vui không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ナムさんの 先週の日曜日",
+     "だれと：ともだち",
+     "① 美術館（びじゅつかん）：えを みます",
+     "② 山（やま）：しゃしんを とります",
+     "けしき：とても きれい ／ 日曜日：とても たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-1",
+   "moTaAnh": "Khung cảnh đài ngắm cảnh trên núi nắng đẹp nhìn ra đồi xanh và hồ trong xanh: anh Nam (áo khoác đỏ) cùng một người bạn nam (áo khoác xanh) đang chụp ảnh phong cảnh núi. Phía sau bên trái có tòa nhà bảo tàng mỹ thuật bằng kính thấy rõ các bức tranh bên trong. Thẻ ghi lịch Chủ nhật tuần trước của anh Nam: đi cùng bạn bè, đầu tiên tới bảo tàng xem tranh, sau đó lên núi chụp ảnh, phong cảnh rất đẹp và rất vui.",
+   "mau": "山の景色はとてもきれいでした。はい、とても楽しかったです。",
+   "dapAn": "chia đúng quá khứ tính từ な (とてもきれいでした) và はい + quá khứ tính từ い (とても楽しかったです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

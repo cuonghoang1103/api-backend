@@ -1,0 +1,153 @@
+{
+ "id": "dekiru-noi-b12-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 12 · Nói 2 — Hiệu thuốc & hướng dẫn bôi thuốc — ～日前に · ～んです · Vてから · V辞書形前に · Vないほうがいい",
+ "moTa": "Luyện nói theo Bài 12 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 12, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 122,
+ "bai": 12,
+ "nguon": "dekiru-noi-b12",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは学校からうちへ帰ってから、いつも何をしますか。",
+   "hoi": "あなたは学校からうちへ帰ってから、いつも何をしますか。",
+   "hien": "あなたは学校からうちへ帰ってから、いつも何をしますか。\nNghĩa: Sau khi từ trường về nhà, bạn thường làm gì?",
+   "mau": "学校からうちへ帰ってから、いつもシャワーを浴びて、晩ご飯を食べます。",
+   "dapAn": "dùng うちへ帰ってから、〜 nêu hoạt động sau khi về nhà (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：やくざいし / みぎ：アンさん",
+     "やけど：2日（ふつか）まえ",
+     "くすり①：シャワーをあびる → くすりをぬる",
+     "くすり②：ねるまえにもういちどぬる",
+     "×：おふろにはいる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-2",
+   "moTaAnh": "Bên trong hiệu thuốc sáng sủa. Bên trái sau quầy là nữ dược sĩ mặc áo blouse trắng đang mỉm cười đưa tuýp thuốc bôi màu xanh và tờ hướng dẫn cho khách. Bên phải trước quầy là bạn nữ tên An (tóc đen dài, áo phông xanh lá nhạt, có băng trắng quấn ở cẳng tay phải do bị bỏng). Thẻ thông tin: bên trái dược sĩ, bên phải An; bị bỏng 2 ngày trước; cách bôi thuốc: tắm vòi sen rồi bôi thuốc, và bôi thêm một lần nữa trước khi ngủ; không nên (×): tắm bồn (おふろにはいる).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "アンさんは薬局へ来ました。どうしたんですか。",
+   "hoi": "アンさんは薬局へ来ました。どうしたんですか。",
+   "hien": "アンさんは薬局（やっきょく）へ来ました。どうしたんですか。\nNghĩa: An đã đến hiệu thuốc. Bạn ấy bị làm sao vậy?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：やくざいし / みぎ：アンさん",
+     "やけど：2日（ふつか）まえ",
+     "くすり①：シャワーをあびる → くすりをぬる",
+     "くすり②：ねるまえにもういちどぬる",
+     "×：おふろにはいる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-2",
+   "moTaAnh": "Bên trong hiệu thuốc sáng sủa. Bên trái sau quầy là nữ dược sĩ mặc áo blouse trắng đang mỉm cười đưa tuýp thuốc bôi màu xanh và tờ hướng dẫn cho khách. Bên phải trước quầy là bạn nữ tên An (tóc đen dài, áo phông xanh lá nhạt, có băng trắng quấn ở cẳng tay phải do bị bỏng). Thẻ thông tin: bên trái dược sĩ, bên phải An; bị bỏng 2 ngày trước; cách bôi thuốc: tắm vòi sen rồi bôi thuốc, và bôi thêm một lần nữa trước khi ngủ; không nên (×): tắm bồn (おふろにはいる).",
+   "mau": "2日前にやけどをしたんです。",
+   "dapAn": "2日前にやけどをしたんです (dùng 2日前に + ～んです, đọc đúng ふつかまえ)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、アンさんはいつ薬を塗りますか。",
+   "hoi": "つぎに、アンさんはいつ薬を塗りますか。",
+   "hien": "つぎに、アンさんはいつ薬（くすり）を塗（ぬ）りますか。\nNghĩa: Tiếp theo, khi nào thì An bôi thuốc?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：やくざいし / みぎ：アンさん",
+     "やけど：2日（ふつか）まえ",
+     "くすり①：シャワーをあびる → くすりをぬる",
+     "くすり②：ねるまえにもういちどぬる",
+     "×：おふろにはいる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-2",
+   "moTaAnh": "Bên trong hiệu thuốc sáng sủa. Bên trái sau quầy là nữ dược sĩ mặc áo blouse trắng đang mỉm cười đưa tuýp thuốc bôi màu xanh và tờ hướng dẫn cho khách. Bên phải trước quầy là bạn nữ tên An (tóc đen dài, áo phông xanh lá nhạt, có băng trắng quấn ở cẳng tay phải do bị bỏng). Thẻ thông tin: bên trái dược sĩ, bên phải An; bị bỏng 2 ngày trước; cách bôi thuốc: tắm vòi sen rồi bôi thuốc, và bôi thêm một lần nữa trước khi ngủ; không nên (×): tắm bồn (おふろにはいる).",
+   "mau": "シャワーを浴びてから、薬を塗ります。それから、寝る前にもう一度塗ります。",
+   "dapAn": "シャワーを浴びてから塗ります và 寝る前に塗ります (dùng cả Vてから và V辞書形前に)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、アンさんは今日、お風呂に入ってもいいですか。",
+   "hoi": "つぎに、アンさんは今日、お風呂に入ってもいいですか。",
+   "hien": "つぎに、アンさんは今日（きょう）、お風呂（ふろ）に入（はい）ってもいいですか。\nNghĩa: Tiếp theo, hôm nay An có thể tắm bồn không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：やくざいし / みぎ：アンさん",
+     "やけど：2日（ふつか）まえ",
+     "くすり①：シャワーをあびる → くすりをぬる",
+     "くすり②：ねるまえにもういちどぬる",
+     "×：おふろにはいる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-2",
+   "moTaAnh": "Bên trong hiệu thuốc sáng sủa. Bên trái sau quầy là nữ dược sĩ mặc áo blouse trắng đang mỉm cười đưa tuýp thuốc bôi màu xanh và tờ hướng dẫn cho khách. Bên phải trước quầy là bạn nữ tên An (tóc đen dài, áo phông xanh lá nhạt, có băng trắng quấn ở cẳng tay phải do bị bỏng). Thẻ thông tin: bên trái dược sĩ, bên phải An; bị bỏng 2 ngày trước; cách bôi thuốc: tắm vòi sen rồi bôi thuốc, và bôi thêm một lần nữa trước khi ngủ; không nên (×): tắm bồn (おふろにはいる).",
+   "mau": "いいえ、お風呂に入らないほうがいいです。",
+   "dapAn": "いいえ + お風呂に入らないほうがいいです (dùng Vないほうがいいです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

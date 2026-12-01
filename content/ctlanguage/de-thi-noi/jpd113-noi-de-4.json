@@ -1,0 +1,140 @@
+{
+ "id": "jpd113-noi-de-4",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD113-NOI",
+ "ten": "JPD113 Nói · Đề 4 — Toà nhà công cộng: giờ mở cửa và ngày nghỉ",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 4,
+ "nguon": "jpd113-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "しゅみは 何ですか。",
+   "hoi": "しゅみは 何ですか。",
+   "hien": "しゅみは 何（なん）ですか。\nNghĩa: Sở thích của bạn là gì?",
+   "mau": "私（わたし）の しゅみは ＿＿です。（たとえば：おんがくと えいがです。）",
+   "dapAn": "sở thích của người học (ví dụ おんがく, どくしょ, スポーツ, りょこう, えいが, trọn câu 〜です)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この えを みて ください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ごぜん 9:00〜ごご 7:00",
+     "やすみ：月曜日（げつようび）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-4",
+   "moTaAnh": "Tranh vẽ rõ bối cảnh thư viện công cộng (としょかん) với các giá sách cao đầy sách, bàn đọc sách có đèn bàn, 2 người đang ngồi đọc sách và quầy mượn sách. Thẻ thông tin kèm tranh: giờ mở cửa ごぜん 9:00〜ごご 7:00 (9 giờ sáng đến 7 giờ tối), ngày nghỉ やすみ：月曜日 (thứ Hai).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ここは どこですか。",
+   "hoi": "ここは どこですか。",
+   "hien": "ここは どこですか。\nNghĩa: Nào, đây là đâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ごぜん 9:00〜ごご 7:00",
+     "やすみ：月曜日（げつようび）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-4",
+   "moTaAnh": "Tranh vẽ rõ bối cảnh thư viện công cộng (としょかん) với các giá sách cao đầy sách, bàn đọc sách có đèn bàn, 2 người đang ngồi đọc sách và quầy mượn sách. Thẻ thông tin kèm tranh: giờ mở cửa ごぜん 9:00〜ごご 7:00 (9 giờ sáng đến 7 giờ tối), ngày nghỉ やすみ：月曜日 (thứ Hai).",
+   "mau": "ここは としょかんです。",
+   "dapAn": "としょかん (thư viện)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、としょかんは 何時から 何時までですか。",
+   "hoi": "つぎに、としょかんは 何時から 何時までですか。",
+   "hien": "つぎに、としょかんは 何時（なんじ）から 何時（なんじ）までですか。\nNghĩa: Tiếp theo, thư viện mở cửa từ mấy giờ đến mấy giờ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ごぜん 9:00〜ごご 7:00",
+     "やすみ：月曜日（げつようび）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-4",
+   "moTaAnh": "Tranh vẽ rõ bối cảnh thư viện công cộng (としょかん) với các giá sách cao đầy sách, bàn đọc sách có đèn bàn, 2 người đang ngồi đọc sách và quầy mượn sách. Thẻ thông tin kèm tranh: giờ mở cửa ごぜん 9:00〜ごご 7:00 (9 giờ sáng đến 7 giờ tối), ngày nghỉ やすみ：月曜日 (thứ Hai).",
+   "mau": "としょかんは ごぜん くじから ごご しちじまでです。",
+   "dapAn": "ごぜん くじから ごご しちじまで (9:00 sáng đến 7:00 tối, đúng cách đọc くじ và しちじ)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、やすみは 何曜日ですか。",
+   "hoi": "つぎに、やすみは 何曜日ですか。",
+   "hien": "つぎに、やすみは 何曜日（なんようび）ですか。\nNghĩa: Tiếp theo, ngày nghỉ là thứ mấy?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ごぜん 9:00〜ごご 7:00",
+     "やすみ：月曜日（げつようび）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-4",
+   "moTaAnh": "Tranh vẽ rõ bối cảnh thư viện công cộng (としょかん) với các giá sách cao đầy sách, bàn đọc sách có đèn bàn, 2 người đang ngồi đọc sách và quầy mượn sách. Thẻ thông tin kèm tranh: giờ mở cửa ごぜん 9:00〜ごご 7:00 (9 giờ sáng đến 7 giờ tối), ngày nghỉ やすみ：月曜日 (thứ Hai).",
+   "mau": "やすみは 月曜日（げつようび）です。",
+   "dapAn": "月曜日（げつようび） (thứ Hai)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

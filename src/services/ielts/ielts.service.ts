@@ -38,9 +38,10 @@ export const SACH = 'sach1';
  * 1000 câu nền — dịch 2 chiều (caunen1, 28/11/2026, `/language/en/cau-nen`): bai cnN / cnN-<bước>, baitap cnN-kiem, kehoach the-N (thẻ ôn lặp nén).
  * Luyện câu Dekiru Bài 1–10 (dekirucau1, 29/11/2026 — app iOS đồng bộ tiến độ câu nền tiếng Nhật; CÙNG khuôn caunen1 với
  * N = số bài: bai cnN / cnN-<bước>, baitap cnN-kiem, kehoach the-N). Hợp đồng: docs/ctl-parity.md.
+ * Tiếng Anh từ số 0 — Nền tảng A0 (nentang1, 01/12/2026, `/language/en/nen-tang`): bai/baitap `a0dN-…` như các khoá sách khác.
  * Cột `stage` là VARCHAR(12) ⇒ thêm khoá mới chỉ cần thêm chuỗi ở đây, không migration.
  */
-export const CAC_SACH = [SACH, 'sach2', 'sach3', 'sach4', 'sach5', 'giaotiep1', 'caunen1', 'dekirucau1', 'dekiru1', 'jp1', 'ch1'] as const;
+export const CAC_SACH = [SACH, 'sach2', 'sach3', 'sach4', 'sach5', 'giaotiep1', 'nentang1', 'caunen1', 'dekirucau1', 'dekiru1', 'jp1', 'ch1'] as const;
 /** Khoá câu nền (thẻ ôn lặp nén trong `kehoach the-N`). */
 const CAU_NEN_STAGES = new Set<string>(['caunen1', 'dekirucau1']);
 const laMaSach = (v: string): boolean => (CAC_SACH as readonly string[]).includes(v);

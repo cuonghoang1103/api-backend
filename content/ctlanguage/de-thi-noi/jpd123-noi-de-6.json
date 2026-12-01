@@ -1,0 +1,111 @@
+{
+ "id": "jpd123-noi-de-6",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD123-NOI",
+ "ten": "JPD123 Nói · Đề 6 — Tranh so sánh — hỏi so sánh kích thước",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 5,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 10,
+ "thuTu": 6,
+ "nguon": "jpd123-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu ① · Có tranh",
+   "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu ②③ · Không tranh",
+   "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "the",
+   "loi": "まず、この絵を見てください。ポチとハチがいます。",
+   "hien": "まず、この 絵（え）を 見て ください。ポチと ハチが います。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "ひだり（しろい いぬ）：ポチ",
+     "みぎ（ちゃいろい いぬ）：ハチ"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-6",
+   "moTaAnh": "Tranh hai con chó ngồi cạnh nhau trên bãi cỏ xanh: bên trái là con chó nhỏ xíu màu trắng tên Pochi; bên phải là con chó màu nâu lông xù khổng lồ tên Hachi, cao to gấp 3 lần con chó trắng. Thẻ thông tin ghi rõ tên theo vị trí và màu sắc: ひだり（しろい いぬ）：ポチ và みぎ（ちゃいろい いぬ）：ハチ.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "ポチと ハチと どちらが 大きいですか。",
+   "hoi": "ポチと ハチと どちらが 大きいですか。",
+   "hien": "ポチと ハチと どちらが 大きいですか。\nNghĩa: Giữa Pochi và Hachi, con nào to hơn?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "ひだり（しろい いぬ）：ポチ",
+     "みぎ（ちゃいろい いぬ）：ハチ"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-6",
+   "moTaAnh": "Tranh hai con chó ngồi cạnh nhau trên bãi cỏ xanh: bên trái là con chó nhỏ xíu màu trắng tên Pochi; bên phải là con chó màu nâu lông xù khổng lồ tên Hachi, cao to gấp 3 lần con chó trắng. Thẻ thông tin ghi rõ tên theo vị trí và màu sắc: ひだり（しろい いぬ）：ポチ và みぎ（ちゃいろい いぬ）：ハチ.",
+   "mau": "ハチの ほうが 大きいです。",
+   "dapAn": "Chọn đúng Hachi to hơn với cấu trúc so sánh ハチの ほうが 大きいです.",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "どうして 日本語を 勉強しますか。",
+   "hoi": "どうして 日本語を 勉強しますか。",
+   "hien": "どうして 日本語を 勉強（べんきょう）しますか。\nNghĩa: Tại sao bạn học tiếng Nhật?",
+   "mau": "日本の アニメが 好きですから。そして、日本へ 行きたいです。",
+   "dapAn": "Nêu được lý do học tiếng Nhật dùng cấu trúc 〜から (lịch sự + から).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "日曜日、いっしょに 映画を 見に 行きませんか。",
+   "hoi": "日曜日、いっしょに 映画を 見に 行きませんか。",
+   "hien": "日曜日、いっしょに 映画（えいが）を 見に 行きませんか。\nNghĩa: Chủ nhật cùng đi xem phim nhé?",
+   "mau": "いいですね、行きましょう。何時が いいですか。",
+   "dapAn": "Đồng ý lời rủ (いいですね、行きましょう) hoặc từ chối lịch sự (すみません、日曜日は ちょっと…) đúng mẫu câu Bài 6.",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

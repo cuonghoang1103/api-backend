@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b13-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 13 · Nói 2 — Quán ăn nổi tiếng & giới thiệu tên quán — N1というN2 · 普通形＋N · 知っています／知りません",
+ "moTa": "Luyện nói theo Bài 13 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 13, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 132,
+ "bai": 13,
+ "nguon": "dekiru-noi-b13",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたがよく行くお店はどこですか。何というお店ですか。",
+   "hoi": "あなたがよく行くお店はどこですか。何というお店ですか。",
+   "hien": "あなたがよく行くお店（みせ）はどこですか。何というお店（みせ）ですか。\nNghĩa: Quán mà bạn hay đi ở đâu? Đó là quán tên là gì?",
+   "mau": "私がよく行くお店は、ハノイの「ハイランズ」というカフェです。コーヒーがおいしいです。",
+   "dapAn": "dùng 普通形＋N (私がよく行くお店) và 「〜」というN (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせのなまえ：「もみじ」",
+     "おみせ：しんせんなさかなをうっている・にんきがある",
+     "みぎのおとこのひと：たなかさん（このおみせ：なんかいもきた）",
+     "みぎのおんなのひと：マイさん（このおみせ：× はじめて）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-2",
+   "moTaAnh": "Mặt tiền một quán ăn Nhật ấm cúng có cây lá đỏ bên trái cửa vào. Qua tủ kính bày cá tươi và rau củ. Nhân viên nữ mặc áo đỏ tạp dề trắng đang chào khách. Bên phải trước quán có đôi bạn trẻ: anh Tanaka mặc sơ mi trắng đeo cà vạt xanh dương; cạnh đó là chị Mai mặc áo khoác be đội mũ nâu. Thẻ thông tin: tên quán là 'もみじ'; đặc điểm quán: bán cá tươi, được yêu thích; anh Tanaka đã đến quán này nhiều lần; chị Mai lần đầu biết đến quán này (×).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "これは何というお店ですか。どんなお店ですか。",
+   "hoi": "これは何というお店ですか。どんなお店ですか。",
+   "hien": "これは何というお店（みせ）ですか。どんなお店（みせ）ですか。\nNghĩa: Đây là quán tên là gì? Là quán như thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせのなまえ：「もみじ」",
+     "おみせ：しんせんなさかなをうっている・にんきがある",
+     "みぎのおとこのひと：たなかさん（このおみせ：なんかいもきた）",
+     "みぎのおんなのひと：マイさん（このおみせ：× はじめて）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-2",
+   "moTaAnh": "Mặt tiền một quán ăn Nhật ấm cúng có cây lá đỏ bên trái cửa vào. Qua tủ kính bày cá tươi và rau củ. Nhân viên nữ mặc áo đỏ tạp dề trắng đang chào khách. Bên phải trước quán có đôi bạn trẻ: anh Tanaka mặc sơ mi trắng đeo cà vạt xanh dương; cạnh đó là chị Mai mặc áo khoác be đội mũ nâu. Thẻ thông tin: tên quán là 'もみじ'; đặc điểm quán: bán cá tươi, được yêu thích; anh Tanaka đã đến quán này nhiều lần; chị Mai lần đầu biết đến quán này (×).",
+   "mau": "これは「もみじ」というお店です。新鮮な魚を売っている人気のお店です。",
+   "dapAn": "「もみじ」というお店 (dùng N1というN2) + 新鮮な魚を売っている／人気がある (dùng 普通形＋N)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、マイさんはこのお店を知っていますか。",
+   "hoi": "つぎに、マイさんはこのお店を知っていますか。",
+   "hien": "つぎに、マイさんはこのお店（みせ）を知（し）っていますか。\nNghĩa: Tiếp theo, Mai có biết quán này không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせのなまえ：「もみじ」",
+     "おみせ：しんせんなさかなをうっている・にんきがある",
+     "みぎのおとこのひと：たなかさん（このおみせ：なんかいもきた）",
+     "みぎのおんなのひと：マイさん（このおみせ：× はじめて）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-2",
+   "moTaAnh": "Mặt tiền một quán ăn Nhật ấm cúng có cây lá đỏ bên trái cửa vào. Qua tủ kính bày cá tươi và rau củ. Nhân viên nữ mặc áo đỏ tạp dề trắng đang chào khách. Bên phải trước quán có đôi bạn trẻ: anh Tanaka mặc sơ mi trắng đeo cà vạt xanh dương; cạnh đó là chị Mai mặc áo khoác be đội mũ nâu. Thẻ thông tin: tên quán là 'もみじ'; đặc điểm quán: bán cá tươi, được yêu thích; anh Tanaka đã đến quán này nhiều lần; chị Mai lần đầu biết đến quán này (×).",
+   "mau": "いいえ、マイさんはこのお店を知りません。",
+   "dapAn": "いいえ、知りません (dùng đúng phủ định 知りません, không dùng 知っていません)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、青いネクタイをしている男の人は、このお店へ来たことがありますか。",
+   "hoi": "つぎに、青いネクタイをしている男の人は、このお店へ来たことがありますか。",
+   "hien": "つぎに、青（あお）いネクタイをしている男の人は、このお店（みせ）へ来たことがありますか。\nNghĩa: Tiếp theo, người đàn ông đang đeo cà vạt xanh đã từng đến quán này chưa?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせのなまえ：「もみじ」",
+     "おみせ：しんせんなさかなをうっている・にんきがある",
+     "みぎのおとこのひと：たなかさん（このおみせ：なんかいもきた）",
+     "みぎのおんなのひと：マイさん（このおみせ：× はじめて）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-2",
+   "moTaAnh": "Mặt tiền một quán ăn Nhật ấm cúng có cây lá đỏ bên trái cửa vào. Qua tủ kính bày cá tươi và rau củ. Nhân viên nữ mặc áo đỏ tạp dề trắng đang chào khách. Bên phải trước quán có đôi bạn trẻ: anh Tanaka mặc sơ mi trắng đeo cà vạt xanh dương; cạnh đó là chị Mai mặc áo khoác be đội mũ nâu. Thẻ thông tin: tên quán là 'もみじ'; đặc điểm quán: bán cá tươi, được yêu thích; anh Tanaka đã đến quán này nhiều lần; chị Mai lần đầu biết đến quán này (×).",
+   "mau": "はい、たなかさんは何回もこのお店へ来たことがあります。",
+   "dapAn": "はい + 何回も来たことがあります (nhận diện đúng たなかさん từ ネクタイをしている + dùng Vたことがあります)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

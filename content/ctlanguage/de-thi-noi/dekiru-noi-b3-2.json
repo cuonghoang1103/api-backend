@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b3-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 3 · Nói 2 — Lịch tuần & ngày nghỉ: làm thêm, đi biển, phủ định (ポイント 16, 17, 18, 20, 21, 23)",
+ "moTa": "Luyện nói theo Bài 3 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 3, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 32,
+ "bai": 3,
+ "nguon": "dekiru-noi-b3",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは日曜日、どこへ行きますか。何をしますか。",
+   "hoi": "あなたは日曜日、どこへ行きますか。何をしますか。",
+   "hien": "あなたは日曜日、どこへ行（い）きますか。何をしますか。\nNghĩa: Chủ nhật bạn đi đâu? Bạn làm gì?",
+   "mau": "私は日曜日、公園へ行きます。公園でスポーツをします。",
+   "dapAn": "dùng Nへ 行きます (hoặc どこへも行きません) và Nで Nを Vます (hoặc 何もしません)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見（み）てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マイさんの スケジュール",
+     "アルバイト（スーパー）：火曜日・木曜日 午後4:00 〜 7:00",
+     "土曜日：うみ",
+     "日曜日：うち"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-2",
+   "moTaAnh": "Bãi biển nắng đẹp bên bờ biển xanh, chị Mai (áo phông vàng, quần soóc jean) đang đứng nướng thịt và rau củ trên bếp nướng BBQ ngoài trời cạnh tấm thảm dã ngoại. Thẻ ghi lịch tuần của chị Mai: làm thêm ở siêu thị thứ Ba và thứ Năm từ 4:00 đến 7:00 chiều; thứ Bảy ra biển; Chủ nhật nghỉ ở nhà (không có lịch ra ngoài). (Thẻ: 日曜日：うち — Chủ nhật ở nhà, không đi đâu.)",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "マイさんはどこで働きますか。何時から何時までですか。",
+   "hoi": "マイさんはどこで働きますか。何時から何時までですか。",
+   "hien": "マイさんはどこで働（はたら）きますか。何時から何時までですか。\nNghĩa: Chị Mai làm việc ở đâu? Từ mấy giờ đến mấy giờ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マイさんの スケジュール",
+     "アルバイト（スーパー）：火曜日・木曜日 午後4:00 〜 7:00",
+     "土曜日：うみ",
+     "日曜日：うち"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-2",
+   "moTaAnh": "Bãi biển nắng đẹp bên bờ biển xanh, chị Mai (áo phông vàng, quần soóc jean) đang đứng nướng thịt và rau củ trên bếp nướng BBQ ngoài trời cạnh tấm thảm dã ngoại. Thẻ ghi lịch tuần của chị Mai: làm thêm ở siêu thị thứ Ba và thứ Năm từ 4:00 đến 7:00 chiều; thứ Bảy ra biển; Chủ nhật nghỉ ở nhà (không có lịch ra ngoài). (Thẻ: 日曜日：うち — Chủ nhật ở nhà, không đi đâu.)",
+   "mau": "マイさんはスーパーで働きます。午後4時から7時までです。",
+   "dapAn": "スーパーで働きます (trợ từ で) và 午後4時から7時まで (đọc đúng よじ và しちじ, dùng から〜まで)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、マイさんは土曜日、どこへ行きますか。海で何をしますか。",
+   "hoi": "つぎに、マイさんは土曜日、どこへ行きますか。海で何をしますか。",
+   "hien": "つぎに、マイさんは土曜日、どこへ行（い）きますか。海（うみ）で何をしますか。\nNghĩa: Tiếp theo, thứ Bảy chị Mai đi đâu? Ở biển chị ấy làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マイさんの スケジュール",
+     "アルバイト（スーパー）：火曜日・木曜日 午後4:00 〜 7:00",
+     "土曜日：うみ",
+     "日曜日：うち"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-2",
+   "moTaAnh": "Bãi biển nắng đẹp bên bờ biển xanh, chị Mai (áo phông vàng, quần soóc jean) đang đứng nướng thịt và rau củ trên bếp nướng BBQ ngoài trời cạnh tấm thảm dã ngoại. Thẻ ghi lịch tuần của chị Mai: làm thêm ở siêu thị thứ Ba và thứ Năm từ 4:00 đến 7:00 chiều; thứ Bảy ra biển; Chủ nhật nghỉ ở nhà (không có lịch ra ngoài). (Thẻ: 日曜日：うち — Chủ nhật ở nhà, không đi đâu.)",
+   "mau": "マイさんは土曜日、海へ行きます。海でバーベキューをします。",
+   "dapAn": "海へ行きます (trợ từ へ) và 海でバーベキューをします (trợ từ で và を)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、マイさんは日曜日、どこへ行きますか。",
+   "hoi": "つぎに、マイさんは日曜日、どこへ行きますか。",
+   "hien": "つぎに、マイさんは日曜日、どこへ行（い）きますか。\nNghĩa: Tiếp theo, Chủ nhật chị Mai đi đâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マイさんの スケジュール",
+     "アルバイト（スーパー）：火曜日・木曜日 午後4:00 〜 7:00",
+     "土曜日：うみ",
+     "日曜日：うち"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-2",
+   "moTaAnh": "Bãi biển nắng đẹp bên bờ biển xanh, chị Mai (áo phông vàng, quần soóc jean) đang đứng nướng thịt và rau củ trên bếp nướng BBQ ngoài trời cạnh tấm thảm dã ngoại. Thẻ ghi lịch tuần của chị Mai: làm thêm ở siêu thị thứ Ba và thứ Năm từ 4:00 đến 7:00 chiều; thứ Bảy ra biển; Chủ nhật nghỉ ở nhà (không có lịch ra ngoài). (Thẻ: 日曜日：うち — Chủ nhật ở nhà, không đi đâu.)",
+   "mau": "マイさんは日曜日、どこへも行きません。",
+   "dapAn": "không đi đâu cả: どこへも行きません (chấp nhận thêm うちにいます／うちで休みます); nói một nơi cụ thể là sai",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

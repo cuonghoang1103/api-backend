@@ -101,6 +101,8 @@ const SPECS: Spec[] = [
   { khoa: 'ielts-tap4', data: join(LANG, 'ielts/tap-4/data.ts'), ten: 'IELTS_T4' },
   { khoa: 'ielts-tap5', data: join(LANG, 'ielts/tap-5/data.ts'), ten: 'IELTS_T5' },
   { khoa: 'en-giao-tiep', data: join(LANG, 'giao-tiep/data.ts'), ten: 'GIAO_TIEP' },
+  // Tiếng Anh từ số 0 — Nền tảng A0 (01/12/2026, stage `nentang1`, id `a0dN-…`). App iOS: thêm khoá vào HocCTL.KHOA để hiện.
+  { khoa: 'en-nen-tang', data: join(LANG, 'nen-tang/data.ts'), ten: 'NEN_TANG' },
   { khoa: 'jp', data: join(LANG, 'jp/data.ts'), ten: 'JP' },
   { khoa: 'ch', data: join(LANG, 'ch/data.ts'), ten: 'CH' },
 ];

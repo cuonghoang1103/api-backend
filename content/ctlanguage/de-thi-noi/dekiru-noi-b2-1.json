@@ -1,0 +1,145 @@
+{
+ "id": "dekiru-noi-b2-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 2 · Nói 1 — Mua sắm ở trung tâm thương mại: tầng, giá tiền, xuất xứ & sở hữu (ポイント 8, 9, 11, 13, 14)",
+ "moTa": "Luyện nói theo Bài 2 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 2, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 21,
+ "bai": 2,
+ "nguon": "dekiru-noi-b2",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたの携帯電話はどこの携帯電話ですか。",
+   "hoi": "あなたの携帯電話はどこの携帯電話ですか。",
+   "hien": "あなたの携帯電話（けいたいでんわ）はどこの携帯電話（けいたいでんわ）ですか。\nNghĩa: Điện thoại di động của bạn là điện thoại của nước nào?",
+   "mau": "私の携帯電話は韓国の携帯電話です。",
+   "dapAn": "dùng N1 の N2 để nói xuất xứ điện thoại (ví dụ: 韓国の携帯電話です / アメリカの携帯電話です)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見（み）てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "レストラン：3階",
+     "カメラ：日本・38,000円",
+     "かばん（うしろ）：やまださん"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-1",
+   "moTaAnh": "Bên trong gian hàng trung tâm thương mại: phía trước có nữ nhân viên sau quầy màu trắng, trên quầy đặt một chiếc máy ảnh màu đen và khách nam đang chỉ vào đó (thẻ: máy ảnh Nhật Bản, 38.000 yên). Ở phía xa bên phải trên ghế dài cạnh thang cuốn có một chiếc cặp da màu nâu (thẻ: cặp của anh Yamada). Thẻ cũng ghi vị trí nhà hàng ở tầng 3.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "レストランはどこですか。",
+   "hoi": "レストランはどこですか。",
+   "hien": "レストランはどこですか。\nNghĩa: Nhà hàng ở đâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "レストラン：3階",
+     "カメラ：日本・38,000円",
+     "かばん（うしろ）：やまださん"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-1",
+   "moTaAnh": "Bên trong gian hàng trung tâm thương mại: phía trước có nữ nhân viên sau quầy màu trắng, trên quầy đặt một chiếc máy ảnh màu đen và khách nam đang chỉ vào đó (thẻ: máy ảnh Nhật Bản, 38.000 yên). Ở phía xa bên phải trên ghế dài cạnh thang cuốn có một chiếc cặp da màu nâu (thẻ: cặp của anh Yamada). Thẻ cũng ghi vị trí nhà hàng ở tầng 3.",
+   "mau": "レストランは3階です。",
+   "dapAn": "tầng 3, đọc đúng biến âm さんがい (レストランは3階です)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、このカメラはどこのカメラですか。いくらですか。",
+   "hoi": "つぎに、このカメラはどこのカメラですか。いくらですか。",
+   "hien": "つぎに、このカメラはどこのカメラですか。いくらですか。\nNghĩa: Tiếp theo, chiếc máy ảnh này là máy ảnh của nước nào? Giá bao nhiêu tiền?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "レストラン：3階",
+     "カメラ：日本・38,000円",
+     "かばん（うしろ）：やまださん"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-1",
+   "moTaAnh": "Bên trong gian hàng trung tâm thương mại: phía trước có nữ nhân viên sau quầy màu trắng, trên quầy đặt một chiếc máy ảnh màu đen và khách nam đang chỉ vào đó (thẻ: máy ảnh Nhật Bản, 38.000 yên). Ở phía xa bên phải trên ghế dài cạnh thang cuốn có một chiếc cặp da màu nâu (thẻ: cặp của anh Yamada). Thẻ cũng ghi vị trí nhà hàng ở tầng 3.",
+   "mau": "このカメラは日本のカメラです。38,000円です。",
+   "dapAn": "日本のカメラ và giá 38,000円 đọc đúng biến âm さんまんはっせんえん",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、あのかばんは誰のかばんですか。",
+   "hoi": "つぎに、あのかばんは誰のかばんですか。",
+   "hien": "つぎに、あのかばんは誰（だれ）のかばんですか。\nNghĩa: Tiếp theo, chiếc cặp đằng kia là cặp của ai?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "レストラン：3階",
+     "カメラ：日本・38,000円",
+     "かばん（うしろ）：やまださん"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-1",
+   "moTaAnh": "Bên trong gian hàng trung tâm thương mại: phía trước có nữ nhân viên sau quầy màu trắng, trên quầy đặt một chiếc máy ảnh màu đen và khách nam đang chỉ vào đó (thẻ: máy ảnh Nhật Bản, 38.000 yên). Ở phía xa bên phải trên ghế dài cạnh thang cuốn có một chiếc cặp da màu nâu (thẻ: cặp của anh Yamada). Thẻ cũng ghi vị trí nhà hàng ở tầng 3.",
+   "mau": "あのかばんはやまださんのかばんです。",
+   "dapAn": "của anh Yamada, dùng trợ từ の (やまださんのかばんです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 01/12/2026 — IELTS Tập 1 — người học từ số 0 không theo được: bài tập Ngày 1–3 đòi ngữ pháp chưa dạy
+- **Triệu chứng:** soát lộ trình tiếng Anh cho người học "gần như bằng 0": Tập 1 Ngày 1 vào thẳng câu S-V-O/C/A + Writing Task 2, không có bài số đếm, không dạy to be/phiên âm trước khi dùng; bài tập Ngày 1–3 bắt dịch/chọn câu ở quá khứ đơn ("Họ gọi cho tôi tối qua", "posted up", "checked in" — dạy ở Ngày 9), so sánh hơn (Ngày 7), câu hỏi quá khứ, will. Cụm "post up" không tự nhiên.
+- **Nguyên nhân:** `ielts/data.ts:550,864,866` + `ielts/ngay/ngay3.ts:161,206,246,411,601,1034` — câu mẫu/bài tập viết theo sách mà không đối chiếu "đã dạy tới đâu"; khoá không có chặng nền nào trước Tập 1 (Giao tiếp 30 ngày cũng bắt đầu ở A2).
+- **Cách sửa:** 10 câu đổi sang kiến thức đã dạy, giữ số câu + id (post up → take down, kèm ghi chú vì sao không dạy "post up"); dựng khoá mới **Tiếng Anh từ số 0 — Nền tảng A0** (`/language/en/nen-tang`, stage `nentang1`, id `a0dN-`, 28 ngày, kế hoạch `docs/en-nen-tang-a0.md`), lối vào ở `/language/en`, IELTS Tập 1 và Giao tiếp; khối `speak` có `muc: 'a0'` ⇒ AI nhận xét không ra band IELTS.
+- **Ảnh hưởng:** người mất gốc làm bài tập Tập 1 bị chấm sai ở câu đòi thì chưa học — tưởng mình kém, dễ bỏ; người A0 không có cửa vào nào.
+- **Bài học:** soát một khoá cho người mới phải kiểm "từ/ngữ pháp CHƯA DẠY" từng câu bài tập, không chỉ kiểm đáp án đúng/sai. Đưa danh sách "đã học tới ngày N" vào brief soạn VÀ brief soát (Gemini Carbon bắt được ~10 lỗi/ngày loại này ở chặng A0).
+
 ### 30/11/2026 — Dây chuyền giọng cuong8 — nghẽn ở máy nhà: thợ ngoài chỉ đọc lượt đầu, mọi vòng đọc lại dồn về RTX 3060
 - **Triệu chứng:** đội thợ ngoài (5 Colab + 5 VM L4) trả ~44 tập/giờ lượt đầu, nhưng 4 luồng `vbg-giong@g*` mỗi tập ghép mất ~12–17 phút (lgz-5-4: 69 câu đọc lại qua 5 vòng), tức ~14 tập/giờ. Kết quả là ~170 tập nằm ở `colab/xong/` chờ ghép. Thêm lỗi phụ: `cau-noi.sh` đẩy lại việc CŨ sau khi kết quả về (10 lần trong 4 giờ; lgz-4-2 bị đọc trùng mất 40 phút GPU), và lúc đó nhánh "thiếu (n/0)" của xuat-nhan còn nhả khoá `giong-khoa/<id>` oan.
 - **Nguyên nhân:** `giong/lam-giong.mts:247` (bản cũ) thoát ngay sau lượt đầu khi `GIONG_CHI_XUAT`, nên các vòng seed 7/1234/99/2024/31337 chỉ chạy được ở nhà. `~/agent-nha/colab/xuat-nhan.sh:22` gọi `rmdir $K/$id` cả khi việc không còn. Cầu nối Mac `colab-giong/cau-noi.sh:12` xoá `.gui` lúc kéo kết quả về, trước khi xuat-nhan kịp nhận.

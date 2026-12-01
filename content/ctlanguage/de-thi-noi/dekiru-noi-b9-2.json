@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b9-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 9 · Nói 2 — Đăng ký lớp học thư pháp — chỉ cách đi xe buýt, làm nhiều việc lần lượt và tần suất (どうやって・Vて、Vて、V・全然～ません)",
+ "moTa": "Luyện nói theo Bài 9 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 9, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 92,
+ "bai": 9,
+ "nguon": "dekiru-noi-b9",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは休みの日、いつも何をしますか。",
+   "hoi": "あなたは休みの日、いつも何をしますか。",
+   "hien": "あなたは休みの日、いつも何をしますか。\nNghĩa: Vào ngày nghỉ, bạn luôn làm gì?",
+   "mau": "私は休みの日、朝ごはんを食べて、漫画を読んで、友達と遊びます。",
+   "dapAn": "kể ít nhất 2–3 việc theo thứ tự bằng cấu trúc Vて、Vて、Vます",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：書道（しょどう）教室（きょうしつ）の 受付（うけつけ）",
+     "行（い）き方（かた）：駅（えき）（3番（ばん）のバス・乗（の）ります）→ さくらバス停（てい）（降（お）ります）",
+     "申（もう）し込（こ）み：①カード（見せます）→ ②2,000円（払（はら）います）→ ③名前（書きます）",
+     "たなかさん：釣（つ）り（0回（かい））"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-2",
+   "moTaAnh": "Bên trong sảnh một trung tâm cộng đồng Nhật Bản tại quầy lễ tân gỗ. Sau quầy là nhân viên lễ tân nữ mặc áo sơ mi trắng đang xem chiếc thẻ; trước quầy là anh Tanaka mặc áo khoác xanh lá đang cầm bút cạnh tờ giấy đăng ký và chiếc ví. Trên tường treo bức tranh mực tàu trang trí. Thẻ thông tin ghi: địa điểm là quầy lễ tân lớp học thư pháp; cách đi từ nhà ga lên xe buýt số 3 rồi xuống ở trạm xe buýt Sakura; quy trình đăng ký gồm 3 bước (1. đưa thẻ xem, 2. trả 2.000 yên, 3. viết tên); anh Tanaka câu cá 0 lần (không bao giờ câu cá).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "どうやって書道教室へ行きますか。",
+   "hoi": "どうやって書道教室へ行きますか。",
+   "hien": "どうやって書道（しょどう）教室（きょうしつ）へ行きますか。\nNghĩa: Đi đến lớp học thư pháp bằng cách nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：書道（しょどう）教室（きょうしつ）の 受付（うけつけ）",
+     "行（い）き方（かた）：駅（えき）（3番（ばん）のバス・乗（の）ります）→ さくらバス停（てい）（降（お）ります）",
+     "申（もう）し込（こ）み：①カード（見せます）→ ②2,000円（払（はら）います）→ ③名前（書きます）",
+     "たなかさん：釣（つ）り（0回（かい））"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-2",
+   "moTaAnh": "Bên trong sảnh một trung tâm cộng đồng Nhật Bản tại quầy lễ tân gỗ. Sau quầy là nhân viên lễ tân nữ mặc áo sơ mi trắng đang xem chiếc thẻ; trước quầy là anh Tanaka mặc áo khoác xanh lá đang cầm bút cạnh tờ giấy đăng ký và chiếc ví. Trên tường treo bức tranh mực tàu trang trí. Thẻ thông tin ghi: địa điểm là quầy lễ tân lớp học thư pháp; cách đi từ nhà ga lên xe buýt số 3 rồi xuống ở trạm xe buýt Sakura; quy trình đăng ký gồm 3 bước (1. đưa thẻ xem, 2. trả 2.000 yên, 3. viết tên); anh Tanaka câu cá 0 lần (không bao giờ câu cá).",
+   "mau": "駅で3番のバスに乗って、さくらバス停でバスを降ります。",
+   "dapAn": "3番のバスに乗って、さくらバス停で（バスを）降ります (đúng trợ từ に của 乗ります, を của 降ります và nối bằng thể て 乗って)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、書道教室にどうやって申し込みますか。",
+   "hoi": "つぎに、書道教室にどうやって申し込みますか。",
+   "hien": "つぎに、書道（しょどう）教室（きょうしつ）にどうやって申（もう）し込（こ）みますか。\nNghĩa: Tiếp theo, đăng ký vào lớp học thư pháp bằng cách nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：書道（しょどう）教室（きょうしつ）の 受付（うけつけ）",
+     "行（い）き方（かた）：駅（えき）（3番（ばん）のバス・乗（の）ります）→ さくらバス停（てい）（降（お）ります）",
+     "申（もう）し込（こ）み：①カード（見せます）→ ②2,000円（払（はら）います）→ ③名前（書きます）",
+     "たなかさん：釣（つ）り（0回（かい））"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-2",
+   "moTaAnh": "Bên trong sảnh một trung tâm cộng đồng Nhật Bản tại quầy lễ tân gỗ. Sau quầy là nhân viên lễ tân nữ mặc áo sơ mi trắng đang xem chiếc thẻ; trước quầy là anh Tanaka mặc áo khoác xanh lá đang cầm bút cạnh tờ giấy đăng ký và chiếc ví. Trên tường treo bức tranh mực tàu trang trí. Thẻ thông tin ghi: địa điểm là quầy lễ tân lớp học thư pháp; cách đi từ nhà ga lên xe buýt số 3 rồi xuống ở trạm xe buýt Sakura; quy trình đăng ký gồm 3 bước (1. đưa thẻ xem, 2. trả 2.000 yên, 3. viết tên); anh Tanaka câu cá 0 lần (không bao giờ câu cá).",
+   "mau": "受付でカードを見せて、2,000円を払って、名前を書きます。",
+   "dapAn": "カードを見せて、2,000円を払って、名前を書きます (chia đúng cả hai thể て 見せて và 払って)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、たなかさんはよく釣りをしますか。",
+   "hoi": "つぎに、たなかさんはよく釣りをしますか。",
+   "hien": "つぎに、たなかさんはよく釣（つ）りをしますか。\nNghĩa: Tiếp theo, anh Tanaka có hay đi câu cá không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：書道（しょどう）教室（きょうしつ）の 受付（うけつけ）",
+     "行（い）き方（かた）：駅（えき）（3番（ばん）のバス・乗（の）ります）→ さくらバス停（てい）（降（お）ります）",
+     "申（もう）し込（こ）み：①カード（見せます）→ ②2,000円（払（はら）います）→ ③名前（書きます）",
+     "たなかさん：釣（つ）り（0回（かい））"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-2",
+   "moTaAnh": "Bên trong sảnh một trung tâm cộng đồng Nhật Bản tại quầy lễ tân gỗ. Sau quầy là nhân viên lễ tân nữ mặc áo sơ mi trắng đang xem chiếc thẻ; trước quầy là anh Tanaka mặc áo khoác xanh lá đang cầm bút cạnh tờ giấy đăng ký và chiếc ví. Trên tường treo bức tranh mực tàu trang trí. Thẻ thông tin ghi: địa điểm là quầy lễ tân lớp học thư pháp; cách đi từ nhà ga lên xe buýt số 3 rồi xuống ở trạm xe buýt Sakura; quy trình đăng ký gồm 3 bước (1. đưa thẻ xem, 2. trả 2.000 yên, 3. viết tên); anh Tanaka câu cá 0 lần (không bao giờ câu cá).",
+   "mau": "いいえ、たなかさんは全然釣りをしません。",
+   "dapAn": "いいえ、全然釣りをしません (bắt đầu bằng いいえ và dùng đúng phó từ 全然 đi với phủ định しません)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

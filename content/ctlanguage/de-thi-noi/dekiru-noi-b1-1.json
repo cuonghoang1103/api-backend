@@ -1,0 +1,145 @@
+{
+ "id": "dekiru-noi-b1-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 1 · Nói 1 — Nghề nghiệp, quốc tịch & trường học (ポイント 1, 2, 3, 4, 6)",
+ "moTa": "Luyện nói theo Bài 1 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 1, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 11,
+ "bai": 1,
+ "nguon": "dekiru-noi-b1",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "お仕事は 何ですか。",
+   "hoi": "お仕事は 何ですか。",
+   "hien": "お仕事（しごと）は 何（なん）ですか。\nNghĩa: Công việc của bạn là gì?",
+   "mau": "私はFPT大学の学生です。",
+   "dapAn": "dùng N1はN2です và N1のN2 để nói nghề nghiệp (ví dụ: 私はFPT大学の学生です)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見（み）てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（スーツ・めがね）：たなかさん（日本・会社員）",
+     "まんなか（きいろ）：キムさん（韓国・FPT大学・学生）",
+     "みぎ（みどり）：アンさん（ベトナム・FPT大学・学生）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-1",
+   "moTaAnh": "Ba người đứng cạnh nhau trong sảnh sáng sủa: bên trái là anh Tanaka (đeo kính, mặc vest xanh đậm, cầm cặp công sở — người Nhật, nhân viên công ty); ở giữa là chị Kim (tóc dài nâu đậm, mặc áo khoác vàng, đeo ba lô và ôm sách — người Hàn Quốc, sinh viên ĐH FPT); bên phải là anh An (mặc áo polo xanh lá, đeo ba lô — người Việt Nam, sinh viên ĐH FPT). Thẻ ghi quốc tịch, nơi học/làm và nghề nghiệp từng người.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "たなかさんのお国はどちらですか。",
+   "hoi": "たなかさんのお国はどちらですか。",
+   "hien": "たなかさんのお国（くに）はどちらですか。\nNghĩa: Đất nước của anh Tanaka là nước nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（スーツ・めがね）：たなかさん（日本・会社員）",
+     "まんなか（きいろ）：キムさん（韓国・FPT大学・学生）",
+     "みぎ（みどり）：アンさん（ベトナム・FPT大学・学生）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-1",
+   "moTaAnh": "Ba người đứng cạnh nhau trong sảnh sáng sủa: bên trái là anh Tanaka (đeo kính, mặc vest xanh đậm, cầm cặp công sở — người Nhật, nhân viên công ty); ở giữa là chị Kim (tóc dài nâu đậm, mặc áo khoác vàng, đeo ba lô và ôm sách — người Hàn Quốc, sinh viên ĐH FPT); bên phải là anh An (mặc áo polo xanh lá, đeo ba lô — người Việt Nam, sinh viên ĐH FPT). Thẻ ghi quốc tịch, nơi học/làm và nghề nghiệp từng người.",
+   "mau": "たなかさんの国は日本です。",
+   "dapAn": "Nhật Bản (日本です / 日本人です), dùng trọn câu です",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、キムさんは会社員ですか。",
+   "hoi": "つぎに、キムさんは会社員ですか。",
+   "hien": "つぎに、キムさんは会社員（かいしゃいん）ですか。\nNghĩa: Tiếp theo, chị Kim có phải là nhân viên công ty không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（スーツ・めがね）：たなかさん（日本・会社員）",
+     "まんなか（きいろ）：キムさん（韓国・FPT大学・学生）",
+     "みぎ（みどり）：アンさん（ベトナム・FPT大学・学生）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-1",
+   "moTaAnh": "Ba người đứng cạnh nhau trong sảnh sáng sủa: bên trái là anh Tanaka (đeo kính, mặc vest xanh đậm, cầm cặp công sở — người Nhật, nhân viên công ty); ở giữa là chị Kim (tóc dài nâu đậm, mặc áo khoác vàng, đeo ba lô và ôm sách — người Hàn Quốc, sinh viên ĐH FPT); bên phải là anh An (mặc áo polo xanh lá, đeo ba lô — người Việt Nam, sinh viên ĐH FPT). Thẻ ghi quốc tịch, nơi học/làm và nghề nghiệp từng người.",
+   "mau": "いいえ、キムさんは会社員じゃありません。FPT大学の学生です。",
+   "dapAn": "bắt đầu bằng いいえ + phủ định 会社員じゃありません + thông tin đúng FPT大学の学生です",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、アンさんもエフピーティー大学の学生ですか。",
+   "hoi": "つぎに、アンさんもエフピーティー大学の学生ですか。",
+   "hien": "つぎに、アンさんもFPT大学（だいがく）の学生ですか。\nNghĩa: Tiếp theo, anh An cũng là sinh viên Đại học FPT phải không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（スーツ・めがね）：たなかさん（日本・会社員）",
+     "まんなか（きいろ）：キムさん（韓国・FPT大学・学生）",
+     "みぎ（みどり）：アンさん（ベトナム・FPT大学・学生）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b1-1",
+   "moTaAnh": "Ba người đứng cạnh nhau trong sảnh sáng sủa: bên trái là anh Tanaka (đeo kính, mặc vest xanh đậm, cầm cặp công sở — người Nhật, nhân viên công ty); ở giữa là chị Kim (tóc dài nâu đậm, mặc áo khoác vàng, đeo ba lô và ôm sách — người Hàn Quốc, sinh viên ĐH FPT); bên phải là anh An (mặc áo polo xanh lá, đeo ba lô — người Việt Nam, sinh viên ĐH FPT). Thẻ ghi quốc tịch, nơi học/làm và nghề nghiệp từng người.",
+   "mau": "はい、アンさんもFPT大学の学生です。",
+   "dapAn": "bắt đầu bằng はい + dùng trợ từ も (アンさんもFPT大学の学生です)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

@@ -394,7 +394,7 @@ function Chart({ b }: { b: Extract<Block, { t: 'chart' }> }) {
 
 /* ── Luyện nói: ghi âm + AI chấm ─────────────────────────────────────── */
 
-function SpeakQ({ q, part }: { q: string; part: string }) {
+function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
   // Máy chấm nói hiện chỉ hiểu tiếng Anh (Whisper 'en' + tiêu chí IELTS) — khoá
   // tiếng Nhật/Trung chỉ ghi âm & nghe lại, không gửi đi chấm sai ngôn ngữ.
   const nn = useNgoaiNgu();
@@ -420,6 +420,7 @@ function SpeakQ({ q, part }: { q: string; part: string }) {
       fd.append('audio', blob, `noi.${ext}`);
       fd.append('cauHoi', q);
       fd.append('part', part);
+      if (muc) fd.append('muc', muc);
       const r = await api.post('/ielts/ai/cham-noi', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       if (my !== luot.current) return;
       const d = r.data?.data as { chu: string | null; ketQua: string | null; lyDo?: string };
@@ -473,9 +474,9 @@ function Speak({ b }: { b: Extract<Block, { t: 'speak' }> }) {
   const [k, setK] = useState(0);
   return (
     <div className={s.quiz} key={k}>
-      <div className={s.quizTitle}>🎤 Luyện nói{ja ? '' : ` — Speaking Part ${b.part}`}</div>
-      <div className={s.quizSub}>{ja ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời → nghe lại và so với câu mẫu.' : 'Bấm câu hỏi để nghe giám khảo hỏi → bấm ghi âm và trả lời → nghe lại → nhờ AI chấm.'}</div>
-      {b.questions.map((q) => <SpeakQ key={q} q={q} part={b.part} />)}
+      <div className={s.quizTitle}>🎤 Luyện nói{ja || b.muc ? '' : ` — Speaking Part ${b.part}`}</div>
+      <div className={s.quizSub}>{ja ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời → nghe lại và so với câu mẫu.' : b.muc ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời (nói chậm, câu ngắn là đủ) → nghe lại → nhờ AI nhận xét.' : 'Bấm câu hỏi để nghe giám khảo hỏi → bấm ghi âm và trả lời → nghe lại → nhờ AI chấm.'}</div>
+      {b.questions.map((q) => <SpeakQ key={q} q={q} part={b.part} muc={b.muc} />)}
       <div className={s.quizFoot}>
         <span />
         <button type="button" className={s.btnGhost} onClick={() => setK(k + 1)}><RotateCcw size={14} /> Làm lại cả bài</button>

@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b13-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 13 · Nói 1 — Công viên giải trí & miêu tả người — 普通形＋N · Vています(mặc/đeo/đội) · Vたことがあります",
+ "moTa": "Luyện nói theo Bài 13 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 13, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 131,
+ "bai": 13,
+ "nguon": "dekiru-noi-b13",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは外国へ行ったことがありますか。",
+   "hoi": "あなたは外国へ行ったことがありますか。",
+   "hien": "あなたは外国（がいこく）へ行ったことがありますか。\nNghĩa: Bạn đã từng đi nước ngoài chưa?",
+   "mau": "いいえ、1回も外国へ行ったことがありません。でも、日本へ行きたいです。",
+   "dapAn": "bắt đầu はい／いいえ + dùng Vたことがあります／ありません (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：ゆうえんち",
+     "ひだり：すずきさん",
+     "まんなか：リンさん",
+     "みぎ：ナムさん（ジェットコースター：3かい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-1",
+   "moTaAnh": "Quảng trường trước công viên giải trí có tàu lượn siêu tốc ở phía sau. Phía trước có 3 người: bên trái là anh Suzuki đội mũ đỏ, mặc áo sơ mi xanh dương, đang chụp ảnh; ở giữa là chị Linh đeo kính râm đen, mặc áo trắng, váy màu vàng, đang cầm cốc nước cam; bên phải là anh Nam đeo kính mắt, áo sơ mi trắng thắt cà vạt xanh đậm, cầm bản đồ. Thẻ thông tin: địa điểm công viên giải trí; bên trái Suzuki, giữa Linh, bên phải Nam (tàu lượn siêu tốc: 3 lần).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "写真を撮っている男の人は誰ですか。",
+   "hoi": "写真を撮っている男の人は誰ですか。",
+   "hien": "写真（しゃしん）を撮（と）っている男の人は誰（だれ）ですか。\nNghĩa: Người đàn ông đang chụp ảnh là ai?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：ゆうえんち",
+     "ひだり：すずきさん",
+     "まんなか：リンさん",
+     "みぎ：ナムさん（ジェットコースター：3かい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-1",
+   "moTaAnh": "Quảng trường trước công viên giải trí có tàu lượn siêu tốc ở phía sau. Phía trước có 3 người: bên trái là anh Suzuki đội mũ đỏ, mặc áo sơ mi xanh dương, đang chụp ảnh; ở giữa là chị Linh đeo kính râm đen, mặc áo trắng, váy màu vàng, đang cầm cốc nước cam; bên phải là anh Nam đeo kính mắt, áo sơ mi trắng thắt cà vạt xanh đậm, cầm bản đồ. Thẻ thông tin: địa điểm công viên giải trí; bên trái Suzuki, giữa Linh, bên phải Nam (tàu lượn siêu tốc: 3 lần).",
+   "mau": "写真を撮っている男の人は、すずきさんです。",
+   "dapAn": "すずきさんです (nhận diện đúng người trong cụm 普通形＋N, trả lời trọn câu)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、リンさんは何をかけていますか。それから、どんなスカートをはいていますか。",
+   "hoi": "つぎに、リンさんは何をかけていますか。それから、どんなスカートをはいていますか。",
+   "hien": "つぎに、リンさんは何をかけていますか。それから、どんなスカートをはいていますか。\nNghĩa: Tiếp theo, Linh đang đeo kính gì? Và đang mặc chiếc váy như thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：ゆうえんち",
+     "ひだり：すずきさん",
+     "まんなか：リンさん",
+     "みぎ：ナムさん（ジェットコースター：3かい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-1",
+   "moTaAnh": "Quảng trường trước công viên giải trí có tàu lượn siêu tốc ở phía sau. Phía trước có 3 người: bên trái là anh Suzuki đội mũ đỏ, mặc áo sơ mi xanh dương, đang chụp ảnh; ở giữa là chị Linh đeo kính râm đen, mặc áo trắng, váy màu vàng, đang cầm cốc nước cam; bên phải là anh Nam đeo kính mắt, áo sơ mi trắng thắt cà vạt xanh đậm, cầm bản đồ. Thẻ thông tin: địa điểm công viên giải trí; bên trái Suzuki, giữa Linh, bên phải Nam (tàu lượn siêu tốc: 3 lần).",
+   "mau": "リンさんはサングラスをかけています。それから、黄色いスカートをはいています。",
+   "dapAn": "サングラスをかけています và 黄色いスカートをはいています (dùng đúng động từ かけます và はきます ở thể ています)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、ナムさんはジェットコースターに乗ったことがありますか。何回乗りましたか。",
+   "hoi": "つぎに、ナムさんはジェットコースターに乗ったことがありますか。何回乗りましたか。",
+   "hien": "つぎに、ナムさんはジェットコースターに乗（の）ったことがありますか。何回（なんかい）乗（の）りましたか。\nNghĩa: Tiếp theo, Nam đã từng đi tàu lượn siêu tốc chưa? Đã đi mấy lần rồi?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：ゆうえんち",
+     "ひだり：すずきさん",
+     "まんなか：リンさん",
+     "みぎ：ナムさん（ジェットコースター：3かい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b13-1",
+   "moTaAnh": "Quảng trường trước công viên giải trí có tàu lượn siêu tốc ở phía sau. Phía trước có 3 người: bên trái là anh Suzuki đội mũ đỏ, mặc áo sơ mi xanh dương, đang chụp ảnh; ở giữa là chị Linh đeo kính râm đen, mặc áo trắng, váy màu vàng, đang cầm cốc nước cam; bên phải là anh Nam đeo kính mắt, áo sơ mi trắng thắt cà vạt xanh đậm, cầm bản đồ. Thẻ thông tin: địa điểm công viên giải trí; bên trái Suzuki, giữa Linh, bên phải Nam (tàu lượn siêu tốc: 3 lần).",
+   "mau": "はい、ナムさんはジェットコースターに乗ったことがあります。3回乗りました。",
+   "dapAn": "はい + ジェットコースターに乗ったことがあります + 3回 (dùng Vたことがあります, đọc đúng さんかい)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

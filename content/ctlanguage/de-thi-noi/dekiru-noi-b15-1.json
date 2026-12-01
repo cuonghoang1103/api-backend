@@ -1,0 +1,141 @@
+{
+ "id": "dekiru-noi-b15-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 15 · Nói 1 — Cảnh ngoài phố sau bão & tin thời tiết — NがVています(trạng thái) · Nで(nguyên nhân) · 普通形＋そうです",
+ "moTa": "Luyện nói theo Bài 15 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 15, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 151,
+ "bai": 15,
+ "nguon": "dekiru-noi-b15",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "もし、休みの日に雨が降ったら、何をしますか。",
+   "hoi": "もし、休みの日に雨が降ったら、何をしますか。",
+   "hien": "もし、休みの日に雨（あめ）が降（ふ）ったら、何をしますか。\nNghĩa: Nếu vào ngày nghỉ trời mưa, bạn sẽ làm gì?",
+   "mau": "もし雨が降ったら、うちでゆっくり休んだり、映画を見たりします。",
+   "dapAn": "dùng 雨が降ったら、〜 nêu dự định nếu trời mưa (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "げんいん：たいふう",
+     "テレビのニュース：あしたははれる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-1",
+   "moTaAnh": "Cảnh phố ngay trước ga tàu nhỏ sau cơn bão lớn. Phía sau trên đường ray, tàu điện đang dừng lại không chạy. Bên trái vỉa hè ướt, một cái cây to bị đổ nằm ngang trên đường. Bên phải, cửa kính lớn của một cửa hàng bị vỡ nứt với mảnh kính rơi dưới đất. Trời nhiều mây xám, đường có vũng nước. Thẻ thông tin: nguyên nhân là bão (たいふう); bản tin TV báo ngày mai trời nắng (はれる).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "駅の前は今、どうなっていますか。二つ言ってください。",
+   "hoi": "駅の前は今、どうなっていますか。二つ言ってください。",
+   "hien": "駅（えき）の前は今、どうなっていますか。二つ（ふたつ）言ってください。\nNghĩa: Trước nhà ga bây giờ đang trong tình trạng thế nào? Hãy nói hai điều.",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "げんいん：たいふう",
+     "テレビのニュース：あしたははれる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-1",
+   "moTaAnh": "Cảnh phố ngay trước ga tàu nhỏ sau cơn bão lớn. Phía sau trên đường ray, tàu điện đang dừng lại không chạy. Bên trái vỉa hè ướt, một cái cây to bị đổ nằm ngang trên đường. Bên phải, cửa kính lớn của một cửa hàng bị vỡ nứt với mảnh kính rơi dưới đất. Trời nhiều mây xám, đường có vũng nước. Thẻ thông tin: nguyên nhân là bão (たいふう); bản tin TV báo ngày mai trời nắng (はれる).",
+   "mau": "電車が止まっています。それから、木が倒れています。",
+   "dapAn": "nêu đúng ít nhất 2 trạng thái bằng NがV(tự động từ)ています: 電車が止まっています / 木が倒れています / 窓ガラスが割れています",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、どうして電車が止まっていますか。",
+   "hoi": "つぎに、どうして電車が止まっていますか。",
+   "hien": "つぎに、どうして電車（でんしゃ）が止（と）まっていますか。\nNghĩa: Tiếp theo, tại sao tàu điện lại đang dừng?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "げんいん：たいふう",
+     "テレビのニュース：あしたははれる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-1",
+   "moTaAnh": "Cảnh phố ngay trước ga tàu nhỏ sau cơn bão lớn. Phía sau trên đường ray, tàu điện đang dừng lại không chạy. Bên trái vỉa hè ướt, một cái cây to bị đổ nằm ngang trên đường. Bên phải, cửa kính lớn của một cửa hàng bị vỡ nứt với mảnh kính rơi dưới đất. Trời nhiều mây xám, đường có vũng nước. Thẻ thông tin: nguyên nhân là bão (たいふう); bản tin TV báo ngày mai trời nắng (はれる).",
+   "mau": "台風で電車が止まっています。",
+   "dapAn": "台風で電車が止まっています (dùng Nで chỉ nguyên nhân)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、テレビのニュースでは、明日の天気はどうですか。「そうです」を使って言ってください。",
+   "hoi": "つぎに、テレビのニュースでは、明日の天気はどうですか。「そうです」を使って言ってください。",
+   "hien": "つぎに、テレビのニュースでは、明日（あした）の天気（てんき）はどうですか。「そうです」を使（つか）って言ってください。\nNghĩa: Tiếp theo, theo tin tức trên TV thì thời tiết ngày mai thế nào? Hãy dùng 「そうです」 để nói.",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "げんいん：たいふう",
+     "テレビのニュース：あしたははれる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-1",
+   "moTaAnh": "Cảnh phố ngay trước ga tàu nhỏ sau cơn bão lớn. Phía sau trên đường ray, tàu điện đang dừng lại không chạy. Bên trái vỉa hè ướt, một cái cây to bị đổ nằm ngang trên đường. Bên phải, cửa kính lớn của một cửa hàng bị vỡ nứt với mảnh kính rơi dưới đất. Trời nhiều mây xám, đường có vũng nước. Thẻ thông tin: nguyên nhân là bão (たいふう); bản tin TV báo ngày mai trời nắng (はれる).",
+   "mau": "明日は晴れるそうです。",
+   "dapAn": "明日は晴れるそうです (dùng 普通形＋そうです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

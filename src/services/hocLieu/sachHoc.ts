@@ -23,6 +23,7 @@ export const SACH: Record<string, { ten: string; trang: string; theoBai?: boolea
   'ielts-tap4': { ten: 'IELTS · Tập 4', trang: '/language/en/ielts/tap-4' },
   'ielts-tap5': { ten: 'IELTS · Tập 5', trang: '/language/en/ielts/tap-5' },
   'en-giao-tiep': { ten: 'Tiếng Anh giao tiếp 30 ngày', trang: '/language/en/giao-tiep' },
+  'en-nen-tang': { ten: 'Tiếng Anh từ số 0 · Nền tảng A0 (28 ngày)', trang: '/language/en/nen-tang' },
 };
 
 // ── Nhóm mục lục Dekiru — CHÉP từ frontend/src/app/language/[code]/dekiru/nhom.ts (đổi ở đó thì đổi ở đây). ──

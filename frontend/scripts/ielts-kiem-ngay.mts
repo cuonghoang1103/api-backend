@@ -1,6 +1,8 @@
 // Kiểm nhanh tệp ngày của khoá IELTS Tập 3–5 (không cần tsc toàn bộ). Chạy từ thư mục frontend:
 //   node --experimental-strip-types --no-warnings scripts/ielts-kiem-ngay.mts <tập> [N…]     (vd: … 5 1 2)
 //   Khoá Tiếng Anh giao tiếp: <tập> = gt  (khuôn: listening · speaking · reading lẻ / writing chẵn · homework (+ review); id `gtdN-`).
+//   Khoá Nền tảng A0: <tập> = a0  (khuôn: vocab · conversation · speaking · homework; ngày 7/14/21/28: vocab · conversation · speaking ·
+//   review, 2 khối phatam; homework ≥ 25 câu; id `a0dN-` — docs/en-nen-tang-a0.md).
 // Kiểm: export NGAY_N là mảng; thứ tự kind theo khuôn (lẻ grammar·reading, chẵn vocab·writing; bài 3 nghe khi N mod 4 ∈ {0,1},
 // nói khi ∈ {2,3}; + homework; + review ở ngày 6/12/18/24/30); mọi id tiền tố `t<tập>dN-`, không trùng giữa các ngày; đúng 1
 // khối phatam; homework ≥ 30 câu; bài có recap đầu (trừ review), goal, minutes; không *nghiêng* một sao; voice hợp lệ; mcq có
@@ -11,15 +13,18 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const [tapS, ...ngayS] = process.argv.slice(2);
 const GT = tapS === 'gt';
-const tap = GT ? 0 : Number(tapS);
-if (!GT && ![3, 4, 5].includes(tap)) { console.error('Dùng: ielts-kiem-ngay.mts <3|4|5|gt> [N…]'); process.exit(2); }
+const A0 = tapS === 'a0';
+const tap = GT || A0 ? 0 : Number(tapS);
+if (!GT && !A0 && ![3, 4, 5].includes(tap)) { console.error('Dùng: ielts-kiem-ngay.mts <3|4|5|gt|a0> [N…]'); process.exit(2); }
 const GOC = join(dirname(fileURLToPath(import.meta.url)), '..', 'src/app/language/[code]');
-const DIR = GT ? join(GOC, 'giao-tiep', 'ngay') : join(GOC, 'ielts', `tap-${tap}`, 'ngay');
-const tienTo = (n: number) => (GT ? `gtd${n}-` : `t${tap}d${n}-`);
-const CHANG = new Set([6, 12, 18, 24, 30]);
+const DIR = GT ? join(GOC, 'giao-tiep', 'ngay') : A0 ? join(GOC, 'nen-tang', 'ngay') : join(GOC, 'ielts', `tap-${tap}`, 'ngay');
+const tienTo = (n: number) => (GT ? `gtd${n}-` : A0 ? `a0d${n}-` : `t${tap}d${n}-`);
+const CHANG = new Set(A0 ? [7, 14, 21, 28] : [6, 12, 18, 24, 30]);
 const VOICES = new Set(['uk-nu', 'uk-nam', 'us-nu', 'us-nam', 'au-nu', 'au-nam', 'ca-nu', 'ca-nam', 'nz-nu', 'nz-nam', 'ie-nu', 'ie-nam', 'dan']);
 const bai3 = (n: number) => ([0, 1].includes(n % 4) ? 'listening' : 'speaking');
-const khuon = (n: number) => GT
+const khuon = (n: number) => A0
+  ? ['vocab', 'conversation', 'speaking', CHANG.has(n) ? 'review' : 'homework']
+  : GT
   ? ['listening', 'speaking', n % 2 ? 'reading' : 'writing', 'homework', ...(CHANG.has(n) ? ['review'] : [])]
   : [n % 2 ? 'grammar' : 'vocab', n % 2 ? 'reading' : 'writing', bai3(n), 'homework', ...(CHANG.has(n) ? ['review'] : [])];
 const dsNgay = ngayS.map(Number).filter(Boolean);
@@ -57,15 +62,18 @@ for (const n of tatCa) {
     }
     for (const v of Object.values(o)) if (typeof v === 'string' && /(^|[^*\w])\*[^*\s][^*]*[^*\s]\*(?!\*)/.test(v)) sao++;
   });
-  if (phatam !== 1) bao(n, `có ${phatam} khối phatam (cần đúng 1)`);
+  const canPhatam = A0 && CHANG.has(n) ? 2 : 1;
+  if (phatam !== canPhatam) bao(n, `có ${phatam} khối phatam (cần đúng ${canPhatam})`);
   if (sao) bao(n, `${sao} chuỗi dùng *nghiêng* một sao (dùng **đậm**)`);
   for (const l of ls) {
     if (!l.goal || !l.minutes) bao(n, `${l.id}: thiếu goal/minutes`);
     if (l.kind !== 'review' && l.blocks?.[0]?.t !== 'recap') bao(n, `${l.id}: khối đầu không phải recap`);
   }
   let cau = 0;
-  duyet(ls.find((l) => l.kind === 'homework'), (o) => { if (['quiz', 'mcq', 'dictation', 'build'].includes(o.t as string) && Array.isArray(o.items)) cau += (o.items as unknown[]).length; });
-  if (cau < 30) bao(n, `homework mới ${cau} câu (cần ≥ 30)`);
+  const baiTap = ls.find((l) => l.kind === 'homework') ?? (A0 ? ls.find((l) => l.kind === 'review') : undefined);
+  duyet(baiTap, (o) => { if (['quiz', 'mcq', 'dictation', 'build'].includes(o.t as string) && Array.isArray(o.items)) cau += (o.items as unknown[]).length; });
+  const canCau = A0 ? 25 : 30;
+  if (cau < canCau) bao(n, `homework mới ${cau} câu (cần ≥ ${canCau})`);
   console.log(`${loi ? '…' : '✓'} N${n}: ${ls.length} bài · ${ids.length} id · homework ${cau} câu · ~${Math.round(JSON.stringify(ls).length / 1024)} KB`);
 }
 process.exit(loi ? 1 : 0);

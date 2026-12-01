@@ -1,0 +1,145 @@
+{
+ "id": "dekiru-noi-b9-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 9 · Nói 1 — Sở thích và hoạt động cuối tuần — sở thích, khả năng, tần suất và でも (V辞書形こと・ができます・～に～回・でも)",
+ "moTa": "Luyện nói theo Bài 9 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 9, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 91,
+ "bai": 9,
+ "nguon": "dekiru-noi-b9",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたの趣味は何ですか。1週間に何回ぐらいしますか。",
+   "hoi": "あなたの趣味は何ですか。1週間に何回ぐらいしますか。",
+   "hien": "あなたの趣味（しゅみ）は何ですか。1週間に何回（なんかい）ぐらいしますか。\nNghĩa: Sở thích của bạn là gì? Một tuần bạn làm khoảng mấy lần?",
+   "mau": "私の趣味は映画を見ることです。1週間に2回ぐらい見ます。",
+   "dapAn": "dùng đúng V辞書形ことです để nói sở thích + nêu tần suất bằng 1週間に～回",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（プール）：すずきさん — プール：1週間に3回（かい）",
+     "すずきさん：ピアノ（○）・ギター（×）",
+     "みぎ（ピンクの シャツ）：アンさん — しゅみ：え"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-1",
+   "moTaAnh": "Khu vực bể bơi ngoài trời nắng đẹp. Bên trái là anh Suzuki (đeo kính bơi và mũ bơi xanh) đang bơi trong bể bơi. Bên phải là chị An (mặc áo phông hồng) ngồi ở bàn dưới ô che nắng đang vẽ tranh hoa vào sổ vẽ, cạnh đó có chồng truyện tranh manga. Thẻ thông tin ghi: anh Suzuki (bên trái) đi bơi 3 lần mỗi tuần, biết chơi piano (○) nhưng không biết chơi ghi-ta (×); chị An (bên phải) có sở thích vẽ tranh.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "アンさんの趣味は何ですか。",
+   "hoi": "アンさんの趣味は何ですか。",
+   "hien": "アンさんの趣味（しゅみ）は何ですか。\nNghĩa: Sở thích của chị An là gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（プール）：すずきさん — プール：1週間に3回（かい）",
+     "すずきさん：ピアノ（○）・ギター（×）",
+     "みぎ（ピンクの シャツ）：アンさん — しゅみ：え"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-1",
+   "moTaAnh": "Khu vực bể bơi ngoài trời nắng đẹp. Bên trái là anh Suzuki (đeo kính bơi và mũ bơi xanh) đang bơi trong bể bơi. Bên phải là chị An (mặc áo phông hồng) ngồi ở bàn dưới ô che nắng đang vẽ tranh hoa vào sổ vẽ, cạnh đó có chồng truyện tranh manga. Thẻ thông tin ghi: anh Suzuki (bên trái) đi bơi 3 lần mỗi tuần, biết chơi piano (○) nhưng không biết chơi ghi-ta (×); chị An (bên phải) có sở thích vẽ tranh.",
+   "mau": "アンさんの趣味は絵を描くことです。",
+   "dapAn": "絵を描くことです (đổi đúng sang thể từ điển 描く + ことです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、すずきさんはピアノができますか。ギターはできますか。",
+   "hoi": "つぎに、すずきさんはピアノができますか。ギターはできますか。",
+   "hien": "つぎに、すずきさんはピアノができますか。ギターはできますか。\nNghĩa: Tiếp theo, anh Suzuki có chơi được đàn piano không? Còn đàn ghi-ta thì sao?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（プール）：すずきさん — プール：1週間に3回（かい）",
+     "すずきさん：ピアノ（○）・ギター（×）",
+     "みぎ（ピンクの シャツ）：アンさん — しゅみ：え"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-1",
+   "moTaAnh": "Khu vực bể bơi ngoài trời nắng đẹp. Bên trái là anh Suzuki (đeo kính bơi và mũ bơi xanh) đang bơi trong bể bơi. Bên phải là chị An (mặc áo phông hồng) ngồi ở bàn dưới ô che nắng đang vẽ tranh hoa vào sổ vẽ, cạnh đó có chồng truyện tranh manga. Thẻ thông tin ghi: anh Suzuki (bên trái) đi bơi 3 lần mỗi tuần, biết chơi piano (○) nhưng không biết chơi ghi-ta (×); chị An (bên phải) có sở thích vẽ tranh.",
+   "mau": "はい、すずきさんはピアノができます。でも、ギターはできません。",
+   "dapAn": "ピアノができます (hoặc ピアノを弾くことができます) + でも + ギターはできません (đúng trợ từ が／は và liên từ でも)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、すずきさんは1週間に何回プールで泳ぎますか。",
+   "hoi": "つぎに、すずきさんは1週間に何回プールで泳ぎますか。",
+   "hien": "つぎに、すずきさんは1週間に何回（なんかい）プールで泳（およ）ぎますか。\nNghĩa: Tiếp theo, anh Suzuki bơi ở bể bơi mấy lần một tuần?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり（プール）：すずきさん — プール：1週間に3回（かい）",
+     "すずきさん：ピアノ（○）・ギター（×）",
+     "みぎ（ピンクの シャツ）：アンさん — しゅみ：え"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b9-1",
+   "moTaAnh": "Khu vực bể bơi ngoài trời nắng đẹp. Bên trái là anh Suzuki (đeo kính bơi và mũ bơi xanh) đang bơi trong bể bơi. Bên phải là chị An (mặc áo phông hồng) ngồi ở bàn dưới ô che nắng đang vẽ tranh hoa vào sổ vẽ, cạnh đó có chồng truyện tranh manga. Thẻ thông tin ghi: anh Suzuki (bên trái) đi bơi 3 lần mỗi tuần, biết chơi piano (○) nhưng không biết chơi ghi-ta (×); chị An (bên phải) có sở thích vẽ tranh.",
+   "mau": "すずきさんは1週間に3回プールで泳ぎます。",
+   "dapAn": "1週間に3回（さんかい）泳ぎます (đúng trợ từ に trong 1週間に3回 và đọc đúng さんかい)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

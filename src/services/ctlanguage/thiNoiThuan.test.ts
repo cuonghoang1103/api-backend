@@ -8,9 +8,11 @@ import { napDe } from './thi.js';
 import { napDeNoi } from './thiNoi.js';
 import path from 'node:path';
 import { kiemDe, soDeIeltsApp, tatCaCau } from './thiThuan.js';
+import fs from 'node:fs';
 import {
-  chuHanDau, deNoiHskk, deNoiIelts, diemNhacLai, doKhopNhacLai, docChamHskk, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
-  type NguonNoiIelts,
+  chuHanDau, deBaiChamJpd, deNoiHskk, deNoiIelts, deNoiJpd, diemNhacLai, doKhopNhacLai, docChamHskk, docChamJpd, kiemDeNoi,
+  sachBanGhiNoi, tomTatDeNoi, tongHskk,
+  type CauJpd, type NguonNoiIelts, type NguonNoiJpd,
 } from './thiNoiThuan.js';
 
 const NGUON: NguonNoiIelts = {
@@ -121,4 +123,101 @@ test('MỌI đề trong repo hợp lệ: đề viết (kiemDe) + đề nói (kie
   assert.deepEqual([{ id: 'bo-01', so: 1 }, { id: 'bo-00', so: 0 }, { id: 'bo-06', so: 6 }, { id: 'bo-04', so: 4 }, { id: 'bo-07', so: 7 }].map(soDeIeltsApp), [1, 4, 5, 6, 8]);
   assert.ok([...noi.values()].some((d) => d.kyThi === 'HSKK'));
   for (const id of ['hsk4-de-1', 'hsk4-de-2', 'jlpt-n3-de-1', 'jlpt-n3-de-2']) assert.ok(de.get(id), id);
+});
+
+// ─── JPD (thi nói tiếng Nhật FPT có tranh, 01/12/2026) ───
+
+const cauJ = (loi: string, mau: string): CauJpd => ({ loi, hien: loi, vi: 'nghĩa', mau, dapAn: mau });
+const NGUON_JPD: NguonNoiJpd = {
+  cap: 'JPD113-NOI', so: 3, chuDe: 'Bảng tầng',
+  khongTranh: [cauJ('しゅみは 何ですか。', 'わたしの しゅみは おんがくです。')],
+  tranh: {
+    anh: 'ai-dtn-jpd113-noi-de-3', moTa: 'Mặt cắt một toà nhà 5 tầng, mỗi tầng một cửa hàng nhận ra bằng hình.', the: ['3かい：ほんや', '1かい：ケーキや'],
+    gioiThieu: 'では、この えを みて ください。', gioiThieuHien: 'では、この えを みて ください。',
+    cau: [cauJ('ほんやは 何階ですか。', 'ほんやは さんがいです。'), cauJ('ケーキやは 何階ですか。', 'ケーキやは いっかいです。'), cauJ('ここは デパートですか。', 'はい、デパートです。')],
+  },
+};
+
+test('JPD113: kịch bản chào → câu không tranh → giới thiệu tranh → 3 câu tranh (có ảnh + thẻ) → cảm ơn → kết', () => {
+  const de = deNoiJpd(NGUON_JPD);
+  assert.deepEqual(kiemDeNoi(de), []);
+  assert.equal(de.id, 'jpd113-noi-de-3');
+  assert.deepEqual([de.nn, de.kyThi, de.cap, de.diemTacPhong], ['ja', 'JPD', 'JPD113-NOI', 5]);
+  assert.deepEqual(de.buoc.map((b) => `${b.phan}:${b.kieu}${b.khongCham ? '-' : ''}${b.anh ? '+anh' : ''}`),
+    ['p1:hoi-', 'p1:hoi', 'p2:the+anh', 'p2:hoi+anh', 'p2:hoi+anh', 'p2:hoi+anh', 'p2:hoi-', 'p2:ket']);
+  assert.deepEqual(de.buoc.map((b) => b.diem ?? 0), [0, 10, 0, 15, 15, 15, 0, 0]);
+  assert.deepEqual(de.buoc[3]!.the!.goiY, ['3かい：ほんや', '1かい：ケーキや']);
+  assert.equal(tomTatDeNoi(de).soCau, 4);
+  const d123 = deNoiJpd({ ...NGUON_JPD, cap: 'JPD123-NOI', khongTranh: [NGUON_JPD.khongTranh[0]!, NGUON_JPD.khongTranh[0]!], tranh: { ...NGUON_JPD.tranh, cau: [NGUON_JPD.tranh.cau[0]!] } });
+  assert.deepEqual(kiemDeNoi(d123), []);
+  // JPD123 đúng khuôn trường: câu ① có tranh TRƯỚC, rồi hai câu không tranh; tác phong 10.
+  assert.deepEqual(d123.buoc.map((b) => `${b.phan}:${b.kieu}${b.anh ? '+anh' : ''}`), ['p1:hoi', 'p1:the+anh', 'p1:hoi+anh', 'p2:hoi', 'p2:hoi', 'p2:hoi', 'p2:ket']);
+  assert.equal(d123.diemTacPhong, 10);
+  // DEKIRU-NOI: luyện theo bài — khuôn + điểm như JPD113, id/thứ tự theo bài, `bai` vào danh mục.
+  const dk = deNoiJpd({ ...NGUON_JPD, cap: 'DEKIRU-NOI', bai: 7, so: 2 });
+  assert.deepEqual(kiemDeNoi(dk), []);
+  assert.deepEqual([dk.id, dk.bai, dk.thuTu, dk.diemTacPhong], ['dekiru-noi-b7-2', 7, 72, 5]);
+  assert.deepEqual(dk.buoc.map((b) => b.diem ?? 0), [0, 10, 0, 15, 15, 15, 0, 0]);
+  assert.equal(tomTatDeNoi(dk).bai, 7);
+  assert.ok(kiemDeNoi({ ...dk, bai: undefined }).some((l) => l.includes('bai')));
+  assert.throws(() => deNoiJpd({ ...NGUON_JPD, cap: 'DEKIRU-NOI' }), /bai/);
+});
+
+test('kiemDeNoi JPD bắt: sai nn/cap, câu thiếu mẫu/điểm, slug ảnh hỏng, ảnh thiếu chữ thay thế, đề không ảnh', () => {
+  const de = deNoiJpd(NGUON_JPD);
+  assert.ok(kiemDeNoi({ ...de, nn: 'en' }).some((l) => l.includes('nn ja')));
+  assert.ok(kiemDeNoi({ ...de, cap: 'N5' }).some((l) => l.includes('cap')));
+  assert.ok(kiemDeNoi({ ...de, kyThi: 'TOEIC' }).some((l) => l.includes('kyThi')));
+  assert.ok(kiemDeNoi({ ...de, buoc: de.buoc.map((b, i) => (i === 3 ? { ...b, mau: '' } : b)) }).some((l) => l.includes('mau')));
+  assert.ok(kiemDeNoi({ ...de, buoc: de.buoc.map((b, i) => (i === 1 ? { ...b, diem: 0 } : b)) }).some((l) => l.includes('diem')));
+  assert.ok(kiemDeNoi({ ...de, buoc: de.buoc.map((b, i) => (i === 4 ? { ...b, anh: 'https://x/y.png' } : b)) }).some((l) => l.includes('slug')));
+  assert.ok(kiemDeNoi({ ...de, buoc: de.buoc.map((b, i) => (i === 4 ? { ...b, moTaAnh: '' } : b)) }).some((l) => l.includes('moTaAnh')));
+  assert.ok(kiemDeNoi({ ...de, buoc: de.buoc.map((b) => ({ ...b, anh: undefined })) }).some((l) => l.includes('ít nhất một bước có ảnh')));
+  // IELTS không cần trường JPD.
+  assert.deepEqual(kiemDeNoi(deNoiIelts(9, 'band 5', NGUON, 'noi-x')), []);
+});
+
+test('chấm JPD: đề bài cho máy chấm có tranh + thẻ + chào; điểm kẹp theo câu, câu bỏ = 0, tổng quy thang 100', () => {
+  const de = deNoiJpd(NGUON_JPD);
+  const banGhi = sachBanGhiNoi(de, [
+    { buoc: 0, text: 'こんにちは。クオンです。よろしくおねがいします。', giay: 4 },
+    { buoc: 1, text: 'しゅみはおんがくです', giay: 5 },
+    { buoc: 3, text: 'さんがいです', giay: 3 },
+    { buoc: 4, text: 'いっかいです', giay: 3 },
+    { buoc: 6, text: 'ありがとうございました', giay: 2 },
+  ]);
+  const { system, user, cau } = deBaiChamJpd(de, banGhi);
+  assert.match(system, /phiếu chấm/);
+  assert.match(user, /\[TRANH\] Mặt cắt/);
+  assert.match(user, /3かい：ほんや/);
+  assert.match(user, /クオンです/);
+  assert.match(user, /ありがとうございました/);
+  assert.equal(user.match(/\[TRANH\]/g)!.length, 1, 'tranh in một lần');
+  assert.deepEqual(cau, [{ buoc: 1, toiDa: 10, coTraLoi: true }, { buoc: 3, toiDa: 15, coTraLoi: true }, { buoc: 4, toiDa: 15, coTraLoi: true }, { buoc: 5, toiDa: 15, coTraLoi: false }]);
+  const k = docChamJpd('```json\n{"cau":[{"buoc":1,"diem":10,"nhanXet":"ok"},{"buoc":3,"diem":99},{"buoc":4,"diem":"12.3"},{"buoc":5,"diem":15}],"tacPhong":{"diem":5},"nhanXet":"x","goiY":["a",""],"loi":[]}\n```', de, cau)!;
+  assert.deepEqual(k.tieuChi.map((t) => [t.ma, t.diem, t.toiDa]), [['cau_1', 10, 10], ['cau_2', 15, 15], ['cau_3', 12.5, 15], ['cau_4', 0, 15], ['tac_phong', 5, 5]]);
+  assert.equal(k.tong, Math.round((42.5 / 60) * 100));
+  assert.equal(k.dat, true);
+  assert.deepEqual(k.goiY, ['a']);
+  // Câu đã trả lời mà model bỏ sót ⇒ hỏng (không đoán điểm); JSON hỏng ⇒ null.
+  assert.equal(docChamJpd('{"cau":[{"buoc":1,"diem":10}],"tacPhong":{"diem":5}}', de, cau), null);
+  assert.equal(docChamJpd('xin lỗi', de, cau), null);
+});
+
+test('đề JPD trong repo: 10 đề JPD113 + 6 đề JPD123 + 30 đề luyện theo bài Dekiru 1–15, mỗi ảnh đã khai prompt ở scripts/hinh/ai/de-thi-noi.json', () => {
+  const noi = [...napDeNoi().values()].filter((d) => d.kyThi === 'JPD');
+  assert.equal(noi.filter((d) => d.cap === 'JPD113-NOI').length, 10);
+  assert.equal(noi.filter((d) => d.cap === 'JPD123-NOI').length, 6);
+  // Luyện theo bài: MỖI bài Dekiru 1–15 đúng 2 đề.
+  const dk = noi.filter((d) => d.cap === 'DEKIRU-NOI');
+  for (let n = 1; n <= 15; n++) assert.deepEqual(dk.filter((d) => d.bai === n).map((d) => d.id).sort(), [`dekiru-noi-b${n}-1`, `dekiru-noi-b${n}-2`], `Bài ${n}`);
+  assert.equal(dk.length, 30);
+  const prompt = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts/hinh/ai/de-thi-noi.json'), 'utf8')) as Record<string, string>;
+  for (const d of noi) {
+    assert.deepEqual(kiemDeNoi(d), [], d.id);
+    const anh = new Set(d.buoc.map((b) => b.anh).filter(Boolean) as string[]);
+    assert.deepEqual([...anh], [`ai-dtn-${d.id}`], d.id);
+    for (const a of anh) assert.ok(prompt[a] && /no text/i.test(prompt[a]!), `${a}: thiếu prompt / thiếu "no text"`);
+    for (const b of d.buoc) assert.ok(!/[A-Za-zÀ-ỹ]/.test(b.loi), `${d.id}: lời giám khảo chỉ tiếng Nhật: ${b.loi}`);
+  }
 });

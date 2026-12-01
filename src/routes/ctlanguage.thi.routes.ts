@@ -11,9 +11,10 @@
  *   GET  /lich-su?nn=zh           — các lượt đã nộp (biểu đồ tiến bộ)
  * THI NÓI với giám khảo AI (15/11/2026 — `services/ctlanguage/thiNoi.ts`; lượt lời đi qua /ctlanguage/ai/goi/luong):
  *   GET  /noi/danh-muc?nn=en      — đề nói (IELTS Speaking Part 1–2–3 · HSKK) · khách được
+ *                                  (nn=ja: JPD113-NOI / JPD123-NOI — đề nói có tranh, bước có `anh` = slug ảnh R2 hoc/hinh/<slug>.webp)
  *   GET  /noi/de/:id              — kịch bản giám khảo (các bước, thẻ đề, thời gian) · khách được
  *   POST /noi/de/:id/bat-dau      — mở lượt (free: 1 đề nói/cấp/tuần ⇒ 403 CTL_THI_HET_LUOT)
- *   POST /noi/luot/:id/cham       — {banGhi:[{buoc,text,giay}]} ⇒ {ketQua} (HSKK) hoặc {viecId} (IELTS, chấm nền)
+ *   POST /noi/luot/:id/cham       — {banGhi:[{buoc,text,giay}]} ⇒ {ketQua} (HSKK · JPD) hoặc {viecId} (IELTS, chấm nền)
  *   GET  /noi/cham/:viecId        — hỏi lại việc chấm IELTS ⇒ {xong, ketQua}
  * KHO ĐỀ IELTS NÓI + VIẾT (29/11/2026 — `services/ctlanguage/khoIelts.ts`, nội dung tĩnh, khách được):
  *   GET  /kho-ielts/noi?nhom=nguoi  — thẻ Part 2 gom theo nhóm (+ `deNoiId` để thi với giám khảo AI qua /noi/de/:id)

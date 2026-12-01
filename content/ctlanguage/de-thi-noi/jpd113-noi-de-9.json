@@ -1,0 +1,136 @@
+{
+ "id": "jpd113-noi-de-9",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD113-NOI",
+ "ten": "JPD113 Nói · Đề 9 — Lớp học có giáo viên và sinh viên",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 9,
+ "nguon": "jpd113-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "日曜日、どこへ いきますか。",
+   "hoi": "日曜日、どこへ いきますか。",
+   "hien": "日曜日（にちようび）、どこへ いきますか。\nNghĩa: Chủ nhật bạn đi đâu?",
+   "mau": "私（わたし）は 日曜日（にちようび）、＿＿へ いきます。（たとえば：スーパーへ いきます。／ どこへも いきません。）",
+   "dapAn": "địa điểm + へ いきます (hoặc どこへも いきません)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この えを みて ください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "べんきょう：日本語（にほんご）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-9",
+   "moTaAnh": "Tranh lớp học ở trường (学校) có bảng xanh, bàn ghế gỗ, cửa sổ nhìn ra sân trường. Có 2 người hoàn toàn khác nhau: 1 người đàn ông khoảng 45 tuổi đeo kính mặc vest be đang đứng trước bảng cầm phấn và sách giáo khoa giảng bài (giáo viên), và 1 cô gái trẻ khoảng 20 tuổi mặc áo len vàng ngồi ở bàn học có vở, bút và ba lô đỏ (sinh viên). Thẻ thông tin kèm tranh: môn học 日本語 (tiếng Nhật).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ここは どこですか。",
+   "hoi": "ここは どこですか。",
+   "hien": "ここは どこですか。\nNghĩa: Nào, đây là đâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "べんきょう：日本語（にほんご）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-9",
+   "moTaAnh": "Tranh lớp học ở trường (学校) có bảng xanh, bàn ghế gỗ, cửa sổ nhìn ra sân trường. Có 2 người hoàn toàn khác nhau: 1 người đàn ông khoảng 45 tuổi đeo kính mặc vest be đang đứng trước bảng cầm phấn và sách giáo khoa giảng bài (giáo viên), và 1 cô gái trẻ khoảng 20 tuổi mặc áo len vàng ngồi ở bàn học có vở, bút và ba lô đỏ (sinh viên). Thẻ thông tin kèm tranh: môn học 日本語 (tiếng Nhật).",
+   "mau": "ここは 学校（がっこう）です。",
+   "dapAn": "学校（がっこう） hoặc きょうしつ (trường học / lớp học — cả hai đều đúng)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、男の人は 先生ですか。",
+   "hoi": "つぎに、男の人は 先生ですか。",
+   "hien": "つぎに、おとこの 人（ひと）は 先生（せんせい）ですか。\nNghĩa: Tiếp theo, người đàn ông là giáo viên phải không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "べんきょう：日本語（にほんご）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-9",
+   "moTaAnh": "Tranh lớp học ở trường (学校) có bảng xanh, bàn ghế gỗ, cửa sổ nhìn ra sân trường. Có 2 người hoàn toàn khác nhau: 1 người đàn ông khoảng 45 tuổi đeo kính mặc vest be đang đứng trước bảng cầm phấn và sách giáo khoa giảng bài (giáo viên), và 1 cô gái trẻ khoảng 20 tuổi mặc áo len vàng ngồi ở bàn học có vở, bút và ba lô đỏ (sinh viên). Thẻ thông tin kèm tranh: môn học 日本語 (tiếng Nhật).",
+   "mau": "はい、おとこの 人（ひと）は 先生（せんせい）です。",
+   "dapAn": "はい + おとこの人は 先生（せんせい）です",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、女の人は 何を べんきょうしますか。",
+   "hoi": "つぎに、女の人は 何を べんきょうしますか。",
+   "hien": "つぎに、おんなの 人（ひと）は 何（なに）を べんきょうしますか。\nNghĩa: Tiếp theo, người phụ nữ học môn gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "べんきょう：日本語（にほんご）"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-9",
+   "moTaAnh": "Tranh lớp học ở trường (学校) có bảng xanh, bàn ghế gỗ, cửa sổ nhìn ra sân trường. Có 2 người hoàn toàn khác nhau: 1 người đàn ông khoảng 45 tuổi đeo kính mặc vest be đang đứng trước bảng cầm phấn và sách giáo khoa giảng bài (giáo viên), và 1 cô gái trẻ khoảng 20 tuổi mặc áo len vàng ngồi ở bàn học có vở, bút và ba lô đỏ (sinh viên). Thẻ thông tin kèm tranh: môn học 日本語 (tiếng Nhật).",
+   "mau": "おんなの 人（ひと）は 日本語（にほんご）を べんきょうします。",
+   "dapAn": "日本語（にほんご）を べんきょうします (học tiếng Nhật, đúng trợ từ を)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

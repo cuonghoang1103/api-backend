@@ -244,6 +244,7 @@ router.post('/ai/cham-noi', audioNoi.single('audio'), async (req, res: Response<
       mimetype: f.mimetype || 'audio/m4a',
       cauHoi: req.body?.cauHoi ? String(req.body.cauHoi) : undefined,
       part: req.body?.part ? String(req.body.part) : undefined,
+      muc: req.body?.muc === 'a0' ? 'a0' : undefined,
     }));
   } catch (e) { next(e); }
 });

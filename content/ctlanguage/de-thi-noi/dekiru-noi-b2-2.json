@@ -1,0 +1,141 @@
+{
+ "id": "dekiru-noi-b2-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 2 · Nói 2 — Gọi món ở nhà hàng & hỏi tên món, xuất xứ, ngôn ngữ (ポイント 7, 10, 11, 12, 15)",
+ "moTa": "Luyện nói theo Bài 2 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 2, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 22,
+ "bai": 2,
+ "nguon": "dekiru-noi-b2",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "「本」はベトナム語で何ですか。",
+   "hoi": "「本」はベトナム語で何ですか。",
+   "hien": "「本」はベトナム語で何（なん）ですか。\nNghĩa: 「本」trong tiếng Việt là gì?",
+   "mau": "「本」はベトナム語で「sách」です。",
+   "dapAn": "dùng 〜はベトナム語で〜です nêu đúng nghĩa tiếng Việt là sách",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見（み）てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "カレー：インド・1,300円",
+     "あなたの ちゅうもん：コーヒー × 2、ケーキ × 3"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-2",
+   "moTaAnh": "Bàn ăn trong nhà hàng sáng sủa, nhân viên phục vụ cầm sổ đứng bên cạnh. Trên bàn phía trước bên trái có đĩa món cá nướng nguyên con; ở giữa là đĩa cà ri Ấn Độ (thẻ: 1.300 yên); bên phải có 2 tách cà phê và 3 miếng bánh ngọt dâu tây. Thẻ ghi thông tin món cà ri và đơn gọi món của bạn là 2 cà phê, 3 bánh ngọt.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ひだりの 料理は 何の 料理ですか。",
+   "hoi": "ひだりの 料理は 何の 料理ですか。",
+   "hien": "ひだりの 料理（りょうり）は 何（なん）の 料理（りょうり）ですか。\nNghĩa: Món ăn bên trái là món gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "カレー：インド・1,300円",
+     "あなたの ちゅうもん：コーヒー × 2、ケーキ × 3"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-2",
+   "moTaAnh": "Bàn ăn trong nhà hàng sáng sủa, nhân viên phục vụ cầm sổ đứng bên cạnh. Trên bàn phía trước bên trái có đĩa món cá nướng nguyên con; ở giữa là đĩa cà ri Ấn Độ (thẻ: 1.300 yên); bên phải có 2 tách cà phê và 3 miếng bánh ngọt dâu tây. Thẻ ghi thông tin món cà ri và đơn gọi món của bạn là 2 cà phê, 3 bánh ngọt.",
+   "mau": "これは魚の料理です。",
+   "dapAn": "món cá, dùng N1 の N2 (魚の料理です)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、このカレーはどこの料理ですか。いくらですか。",
+   "hoi": "つぎに、このカレーはどこの料理ですか。いくらですか。",
+   "hien": "つぎに、このカレーはどこの料理（りょうり）ですか。いくらですか。\nNghĩa: Tiếp theo, món cà ri này là món ăn của nước nào? Giá bao nhiêu tiền?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "カレー：インド・1,300円",
+     "あなたの ちゅうもん：コーヒー × 2、ケーキ × 3"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-2",
+   "moTaAnh": "Bàn ăn trong nhà hàng sáng sủa, nhân viên phục vụ cầm sổ đứng bên cạnh. Trên bàn phía trước bên trái có đĩa món cá nướng nguyên con; ở giữa là đĩa cà ri Ấn Độ (thẻ: 1.300 yên); bên phải có 2 tách cà phê và 3 miếng bánh ngọt dâu tây. Thẻ ghi thông tin món cà ri và đơn gọi món của bạn là 2 cà phê, 3 bánh ngọt.",
+   "mau": "このカレーはインドの料理です。1,300円です。",
+   "dapAn": "インドの料理 và giá 1,300円 đọc đúng biến âm せんさんびゃくえん",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、ご注文は 何ですか。",
+   "hoi": "つぎに、ご注文は 何ですか。",
+   "hien": "つぎに、ご注文（ちゅうもん）は 何（なん）ですか。\nNghĩa: Tiếp theo, quý khách gọi món gì ạ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "カレー：インド・1,300円",
+     "あなたの ちゅうもん：コーヒー × 2、ケーキ × 3"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b2-2",
+   "moTaAnh": "Bàn ăn trong nhà hàng sáng sủa, nhân viên phục vụ cầm sổ đứng bên cạnh. Trên bàn phía trước bên trái có đĩa món cá nướng nguyên con; ở giữa là đĩa cà ri Ấn Độ (thẻ: 1.300 yên); bên phải có 2 tách cà phê và 3 miếng bánh ngọt dâu tây. Thẻ ghi thông tin món cà ri và đơn gọi món của bạn là 2 cà phê, 3 bánh ngọt.",
+   "mau": "コーヒーを2つとケーキを3つください。",
+   "dapAn": "dùng Nを〜つください với đúng số đếm ふたつ (2 cà phê) và みっつ (3 bánh ngọt)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

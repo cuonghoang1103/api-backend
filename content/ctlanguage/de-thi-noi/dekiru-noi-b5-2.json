@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b5-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 5 · Nói 2 — Sở thích, mong muốn, dự định & lý do (ポイント 37, 38, 39, 40, 41, 44, 47)",
+ "moTa": "Luyện nói theo Bài 5 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 5, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 52,
+ "bai": 5,
+ "nguon": "dekiru-noi-b5",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは今、何がほしいですか。どうしてですか。",
+   "hoi": "あなたは今、何がほしいですか。どうしてですか。",
+   "hien": "あなたは今（いま）、何がほしいですか。どうしてですか。\nNghĩa: Bây giờ bạn muốn có cái gì? Tại sao?",
+   "mau": "私は新しいカメラがほしいです。旅行が好きですから。",
+   "dapAn": "dùng Nがほしいです + nêu lý do kết thúc bằng 〜から (trợ từ が trước ほしい)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "リンさん（きのう・デパート）",
+     "すき：りょこう・アニメ ／ きらい：スポーツ",
+     "ふく：35,000円（とても たかい・かいもの ×）",
+     "来年（らいねん）：日本（おんせんに はいります）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-2",
+   "moTaAnh": "Trước cửa kính trưng bày của một trung tâm thương mại hiện đại: bên trong tủ kính có chiếc áo khoác xanh đậm sang trọng. Chị Linh (áo len vàng, tay không cầm túi mua sắm) đứng nhìn chiếc áo với vẻ phân vân, không mua. Thẻ ghi thông tin của chị Linh: thích du lịch và anime, ghét thể thao; hôm qua đi trung tâm thương mại nhưng chiếc áo 35.000 yên rất đắt nên không mua; sang năm dự định đi Nhật Bản tắm suối nước nóng.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "リンさんは何が好きですか。何が嫌いですか。",
+   "hoi": "リンさんは何が好きですか。何が嫌いですか。",
+   "hien": "リンさんは何が好（す）きですか。何が嫌（きら）いですか。\nNghĩa: Chị Linh thích gì? Chị ấy ghét gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "リンさん（きのう・デパート）",
+     "すき：りょこう・アニメ ／ きらい：スポーツ",
+     "ふく：35,000円（とても たかい・かいもの ×）",
+     "来年（らいねん）：日本（おんせんに はいります）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-2",
+   "moTaAnh": "Trước cửa kính trưng bày của một trung tâm thương mại hiện đại: bên trong tủ kính có chiếc áo khoác xanh đậm sang trọng. Chị Linh (áo len vàng, tay không cầm túi mua sắm) đứng nhìn chiếc áo với vẻ phân vân, không mua. Thẻ ghi thông tin của chị Linh: thích du lịch và anime, ghét thể thao; hôm qua đi trung tâm thương mại nhưng chiếc áo 35.000 yên rất đắt nên không mua; sang năm dự định đi Nhật Bản tắm suối nước nóng.",
+   "mau": "リンさんは旅行とアニメが好きです。スポーツが嫌いです。",
+   "dapAn": "dùng trợ từ が với 好き／嫌い: 旅行とアニメが好きです và スポーツが嫌いです",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、リンさんは昨日、デパートで服を買いましたか。どうしてですか。",
+   "hoi": "つぎに、リンさんは昨日、デパートで服を買いましたか。どうしてですか。",
+   "hien": "つぎに、リンさんは昨日（きのう）、デパートで服（ふく）を買いましたか。どうしてですか。\nNghĩa: Tiếp theo, hôm qua chị Linh có mua quần áo ở trung tâm thương mại không? Tại sao?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "リンさん（きのう・デパート）",
+     "すき：りょこう・アニメ ／ きらい：スポーツ",
+     "ふく：35,000円（とても たかい・かいもの ×）",
+     "来年（らいねん）：日本（おんせんに はいります）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-2",
+   "moTaAnh": "Trước cửa kính trưng bày của một trung tâm thương mại hiện đại: bên trong tủ kính có chiếc áo khoác xanh đậm sang trọng. Chị Linh (áo len vàng, tay không cầm túi mua sắm) đứng nhìn chiếc áo với vẻ phân vân, không mua. Thẻ ghi thông tin của chị Linh: thích du lịch và anime, ghét thể thao; hôm qua đi trung tâm thương mại nhưng chiếc áo 35.000 yên rất đắt nên không mua; sang năm dự định đi Nhật Bản tắm suối nước nóng.",
+   "mau": "いいえ、買いませんでした。とても高かったですから。",
+   "dapAn": "bắt đầu bằng いいえ + phủ định quá khứ 買いませんでした + lý do quá khứ とても高かったですから",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、リンさんは来年、どこへ行きたいですか。日本で何をしたいですか。",
+   "hoi": "つぎに、リンさんは来年、どこへ行きたいですか。日本で何をしたいですか。",
+   "hien": "つぎに、リンさんは来年（らいねん）、どこへ行きたいですか。日本で何をしたいですか。\nNghĩa: Tiếp theo, sang năm chị Linh muốn đi đâu? Chị ấy muốn làm gì ở Nhật Bản?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "リンさん（きのう・デパート）",
+     "すき：りょこう・アニメ ／ きらい：スポーツ",
+     "ふく：35,000円（とても たかい・かいもの ×）",
+     "来年（らいねん）：日本（おんせんに はいります）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b5-2",
+   "moTaAnh": "Trước cửa kính trưng bày của một trung tâm thương mại hiện đại: bên trong tủ kính có chiếc áo khoác xanh đậm sang trọng. Chị Linh (áo len vàng, tay không cầm túi mua sắm) đứng nhìn chiếc áo với vẻ phân vân, không mua. Thẻ ghi thông tin của chị Linh: thích du lịch và anime, ghét thể thao; hôm qua đi trung tâm thương mại nhưng chiếc áo 35.000 yên rất đắt nên không mua; sang năm dự định đi Nhật Bản tắm suối nước nóng.",
+   "mau": "リンさんは来年、日本へ行きたいです。日本で温泉に入りたいです。",
+   "dapAn": "dùng mẫu V(ます)たいです: 日本へ行きたいです và 温泉に入りたいです (đúng trợ từ に trước 入りたい)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

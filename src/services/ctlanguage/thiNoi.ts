@@ -2,7 +2,9 @@
  * CT Language — THI NÓI VỚI GIÁM KHẢO AI (15/11/2026): kho đề nói + lượt thi + chấm. Luật thuần ở `thiNoiThuan.ts`.
  *
  * - Đề: IELTS Speaking `content/ctlanguage/de-thi-noi/*.json` (sinh từ đề web bằng `scripts/ctlanguage-ielts-tu-web.mts`)
- *   + HSKK dựng lúc nạp từ đề HSKK của phòng thi (`thi.ts`) — không soạn hai lần.
+ *   + HSKK dựng lúc nạp từ đề HSKK của phòng thi (`thi.ts`) — không soạn hai lần
+ *   + JPD113/JPD123 nói có TRANH (01/12/2026, `jpd113-noi-de-*.json` / `jpd123-noi-de-*.json`, dựng bằng `deNoiJpd`;
+ *     ảnh `ai-dtn-*` khai ở `scripts/hinh/ai/de-thi-noi.json`) — chấm theo phiếu của trường (`chamJpd`).
  * - Mở lượt: dòng `ctl_luot_thi` (cùng bảng thi viết ⇒ lịch sử chung, free 1 đề nói/cấp/tuần, Pro không giới hạn).
  * - Mỗi lượt lời: app gọi `/ctlanguage/ai/goi/luong` kèm `luotThi` + `buoc` ⇒ `loiGiamKhao` trả câu của kịch bản
  *   (máy nghe người học + đọc câu kế; KHÔNG gọi model).
@@ -25,7 +27,7 @@ import { docNn, napDe, theoThuTu } from './thi.js';
 import { deNoiTuKho } from './khoIelts.js';
 import { CAP_NOI_KHO } from './khoIeltsThuan.js';
 import {
-  deNoiHskk, diemNhacLai, docChamHskk, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
+  deBaiChamJpd, deNoiHskk, diemNhacLai, docChamHskk, docChamJpd, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
   type BanGhiNoi, type DeNoi, type KetQuaThiNoi,
 } from './thiNoiThuan.js';
 
@@ -196,6 +198,17 @@ async function chamHskk(userId: number, de: DeNoi, banGhi: BanGhiNoi[]): Promise
 }
 
 /**
+ * JPD (thi nói tiếng Nhật FPT, 01/12/2026): MỘT lời gọi model chấm từng câu theo phiếu của trường (điểm thô / câu) +
+ * tác phong (từ lời chào đầu buổi + lời cảm ơn cuối buổi — nên nhận bản ghi ĐẦY ĐỦ, kể cả bước `khongCham`).
+ */
+async function chamJpd(userId: number, de: DeNoi, banGhiDayDu: BanGhiNoi[]): Promise<KetQuaThiNoi | { lyDo: string }> {
+  const { system, user, cau } = deBaiChamJpd(de, banGhiDayDu);
+  // Không câu nào có chữ ⇒ không gọi model (docChamJpd tự cho 0 mọi câu chưa trả lời).
+  const raw = cau.some((c) => c.coTraLoi) ? await goiChamNoi(userId, system, user) : '{"cau":[],"tacPhong":{"diem":0,"nhanXet":""},"nhanXet":"Bài thi gần như chưa có câu trả lời.","goiY":[],"loi":[]}';
+  return docChamJpd(raw, de, cau) ?? { lyDo: 'loi_ai' };
+}
+
+/**
  * Chấm cả buổi. `banGhi` = [{buoc, text, giay}] (chữ máy nghe ra ở từng bước — app gom từ sự kiện `nghe`; câu hỏi lấy từ
  * kịch bản của máy chủ, không tin câu hỏi app gửi). IELTS ⇒ `{viecId}` (chấm nền, hỏi lại `ketQuaChamThiNoi`);
  * HSKK ⇒ `{ketQua}` ngay.
@@ -206,7 +219,8 @@ export async function chamThiNoi(userId: number, luotIdRaw: unknown, b: { banGhi
     const kq = (luot.chiTiet as { noi?: KetQuaThiNoi } | null)?.noi;
     return kq ? { ketQua: kq } : { ketQua: null, lyDo: 'da_cham' };
   }
-  const banGhi = sachBanGhiNoi(de, b?.banGhi).filter((x) => !de.buoc[x.buoc]!.khongCham);
+  const banGhiDayDu = sachBanGhiNoi(de, b?.banGhi);
+  const banGhi = banGhiDayDu.filter((x) => !de.buoc[x.buoc]!.khongCham);
   if (!banGhi.some((x) => x.text)) return { ketQua: null, lyDo: 'it_luot' };
   if (de.kyThi === 'IELTS') {
     const vao: BanGhiVao[] = banGhi.map((x) => ({ part: PHAN_SO[de.buoc[x.buoc]!.phan] ?? 1, cau: (de.buoc[x.buoc]!.hoi ?? de.buoc[x.buoc]!.loi).slice(0, 400), transcript: x.text, giay: x.giay }));
@@ -216,7 +230,7 @@ export async function chamThiNoi(userId: number, luotIdRaw: unknown, b: { banGhi
     VIEC.set(r.viecId, { userId, luotId: luot.id, luc: Date.now() });
     return { viecId: r.viecId };
   }
-  const kq = await chamHskk(userId, de, banGhi);
+  const kq = de.kyThi === 'JPD' ? await chamJpd(userId, de, banGhiDayDu) : await chamHskk(userId, de, banGhi);
   if ('lyDo' in kq) return { ketQua: null, lyDo: kq.lyDo };
   await luuKetQua(luot.id, de, kq, luot.batDauLuc, bayGio);
   return { ketQua: kq };

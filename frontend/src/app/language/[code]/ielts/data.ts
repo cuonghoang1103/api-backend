@@ -547,7 +547,7 @@ const D1_VOCAB: Lesson = {
         { w: 'turn on', pos: 'phr v', ipa: '/ˌtɜːn ˈɒn/', vi: 'bật', ex: 'Turn on captions if the audio is unclear.', exVi: 'Bật phụ đề nếu âm thanh không rõ.', more: 'Với đại từ phải tách: **turn it on** (~~turn on it~~) · tương tự turn off → **turn it off**', anh: 'light-bulb' },
         { w: 'turn off', pos: 'phr v', ipa: '/ˌtɜːn ˈɒf/', vi: 'tắt', ex: 'She turns off her phone at dinner.', exVi: 'Cô ấy tắt điện thoại trong bữa tối.' },
         { w: 'check in', pos: 'phr v', ipa: '/ˌtʃek ˈɪn/', vi: 'check-in, đánh dấu vị trí; làm thủ tục đến', ex: 'We checked in at the new café and tagged our friends.', exVi: 'Chúng tôi check-in ở quán cà phê mới và gắn thẻ bạn bè.', more: 'Danh từ có gạch nối: **a check-in** · nghĩa gốc: **check in at** a hotel / the airport (làm thủ tục) · ngược lại: **check out**', anh: 'round-pushpin' },
-        { w: 'post up', pos: 'phr v', ipa: '/ˌpəʊst ˈʌp/', vi: 'đăng lên', ex: 'I will post up the photos from the party tonight.', exVi: 'Tối nay tôi sẽ đăng ảnh buổi tiệc lên.', more: 'Sách có cụm này, nhưng người bản xứ thường chỉ nói **post** (post the photos). Trong bài viết IELTS dùng **post** hoặc **upload** cho an toàn.' },
+        { w: 'take down', pos: 'phr v', ipa: '/ˌteɪk ˈdaʊn/', vi: 'gỡ (bài đăng, ảnh) xuống', ex: 'Please take down that photo of me.', exVi: 'Làm ơn gỡ tấm ảnh đó của tôi xuống.', more: 'Tách được: take **it** down (~~take down it~~) · ngược nghĩa: **post** (đăng). Sách có cụm "post up" (đăng lên) — người bản xứ hầu như chỉ nói **post** (~~post up the photos~~ → **post the photos**), nên khoá dạy cụm hay dùng hơn.' },
         { w: 'follow up', pos: 'phr v', ipa: '/ˌfɒləʊ ˈʌp/', vi: 'theo dõi tiếp, hỏi lại sau', ex: 'The shop followed up on my complaint the next day.', exVi: 'Cửa hàng đã liên hệ lại về khiếu nại của tôi vào hôm sau.', more: 'follow up **on** sth · danh từ có gạch nối: **a follow-up** (email / call)' },
         { w: 'keep up with', pos: 'phr v', ipa: '/ˌkiːp ˈʌp wɪð/', vi: 'theo kịp, cập nhật', ex: 'I follow news pages to keep up with world events.', exVi: 'Tôi theo dõi các trang tin để cập nhật sự kiện thế giới.' },
       ],
@@ -861,9 +861,9 @@ const D1_HOMEWORK: Lesson = {
         { q: 'My phone keeps buzzing. I need to ___ notifications.', options: ['turn off', 'follow up', 'log in'], correct: 0, why: 'Điện thoại rung liên tục thì **tắt** thông báo.' },
         { q: 'She ___ her feed while waiting for the bus.', options: ['sets up', 'scrolls through', 'signs up'], correct: 1, why: '**Lướt** bảng tin lúc chờ xe.' },
         { q: 'It took an hour to ___ the new laptop.', options: ['set up', 'log out', 'check in'], correct: 0, why: 'Máy mới phải **cài đặt**.' },
-        { q: 'When we arrived at the hotel, we ___ at the front desk.', options: ['posted up', 'checked in', 'turned on'], correct: 1, why: 'Đến khách sạn thì **làm thủ tục nhận phòng** (check in).' },
+        { q: 'When we arrive at a hotel, we ___ at the front desk.', options: ['take down', 'check in', 'turn on'], correct: 1, why: 'Đến khách sạn thì **làm thủ tục nhận phòng** (check in).' },
         { q: 'The customer service team will ___ on your question tomorrow.', options: ['follow up', 'log out', 'scroll through'], correct: 0, why: '**Liên hệ lại, theo dõi tiếp** câu hỏi của bạn.' },
-        { q: 'After the trip, she ___ all her photos on Instagram.', options: ['signed up', 'posted up', 'turned off'], correct: 1, why: 'Sau chuyến đi cô ấy **đăng** ảnh lên.' },
+        { q: 'Your post shows my phone number. Please ___ the post.', options: ['sign up', 'take down', 'turn off'], correct: 1, why: 'Bài đăng lộ số điện thoại thì **gỡ** bài xuống (take down).' },
         { q: 'The room is dark. Can you ___ the light?', options: ['turn on', 'sign up', 'check in'], correct: 0, why: 'Phòng tối thì **bật** đèn.' },
       ],
     },
@@ -936,6 +936,8 @@ export const IELTS = defineCourse({
   // Hai mục tra cứu cả khoá (công thức · từ vựng) — hiện dưới "Mở đầu" ở mục lục.
   extras: [TRA_CONG_THUC, TRA_TU_VUNG],
   links: [
+    // 01/12/2026: người chưa biết gì học Nền tảng A0 trước (bảng chữ cái, IPA, to be, số đếm…) — Tập 1 Ngày 1 giả định đã có nền đó.
+    { href: '/language/en/nen-tang', label: '🌱 Chưa biết gì? Học Tiếng Anh từ số 0 (Nền tảng A0, 28 ngày) trước' },
     // Tập 2 là khoá RIÊNG (tap-2/data.ts: stage 'sach2', storageKey 'ielts-t2', id `t2dN-…`) — tiến độ Tập 1 không đổi.
     { href: '/language/en/ielts/tap-2', label: '📗 Tập 2 (band 4.0 → 5.0, 24 ngày) →' },
     { href: '/language/en/ielts/tap-3', label: '📘 Tập 3 (band 5.0 → 6.0, 30 ngày) →' },

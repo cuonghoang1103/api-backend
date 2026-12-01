@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b14-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 14 · Nói 2 — Quy định vào bảo tàng mỹ thuật — Vなければなりません · Vなくてもいいです · Vてはいけません",
+ "moTa": "Luyện nói theo Bài 14 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 14, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 142,
+ "bai": 14,
+ "nguon": "dekiru-noi-b14",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたの大学では、毎日制服を着なければなりませんか。",
+   "hoi": "あなたの大学では、毎日制服を着なければなりませんか。",
+   "hien": "あなたの大学では、毎日制服（せいふく）を着（き）なければなりませんか。\nNghĩa: Ở trường đại học của bạn, hằng ngày có phải mặc đồng phục không?",
+   "mau": "いいえ、制服を着なくてもいいです。好きな服を着て大学へ行きます。",
+   "dapAn": "bắt đầu はい／いいえ + dùng Vなくてもいいです hoặc Vなければなりません (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：びじゅつかん",
+     "はいるとき（かならず）：みぶんしょうをみせる",
+     "だいがくせいのにゅうじょうりょう：0えん",
+     "×：いりぐちのまえにバイクをとめる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-2",
+   "moTaAnh": "Trước lối vào bằng kính của một bảo tàng mỹ thuật hiện đại. Bên trái lối vào có biển cấm đỗ xe máy (hình xe máy gạch chéo đỏ, không chữ). Ở giữa ngay cửa vào, một nam sinh viên mặc áo khoác vàng đeo ba lô đang xuất trình thẻ căn cước/giấy tờ tuỳ thân cho nữ nhân viên tiếp tân mặc áo vest xanh đậm. Thẻ thông tin: bảo tàng mỹ thuật; khi vào bắt buộc xuất trình giấy tờ tuỳ thân (みぶんしょう); phí vào cổng cho sinh viên đại học là 0 yên; cấm (×) đỗ xe máy trước cửa vào.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "この美術館へ入るとき、何を見せなければなりませんか。",
+   "hoi": "この美術館へ入るとき、何を見せなければなりませんか。",
+   "hien": "この美術館（びじゅつかん）へ入（はい）るとき、何を見せなければなりませんか。\nNghĩa: Khi vào bảo tàng mỹ thuật này, phải xuất trình cái gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：びじゅつかん",
+     "はいるとき（かならず）：みぶんしょうをみせる",
+     "だいがくせいのにゅうじょうりょう：0えん",
+     "×：いりぐちのまえにバイクをとめる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-2",
+   "moTaAnh": "Trước lối vào bằng kính của một bảo tàng mỹ thuật hiện đại. Bên trái lối vào có biển cấm đỗ xe máy (hình xe máy gạch chéo đỏ, không chữ). Ở giữa ngay cửa vào, một nam sinh viên mặc áo khoác vàng đeo ba lô đang xuất trình thẻ căn cước/giấy tờ tuỳ thân cho nữ nhân viên tiếp tân mặc áo vest xanh đậm. Thẻ thông tin: bảo tàng mỹ thuật; khi vào bắt buộc xuất trình giấy tờ tuỳ thân (みぶんしょう); phí vào cổng cho sinh viên đại học là 0 yên; cấm (×) đỗ xe máy trước cửa vào.",
+   "mau": "身分証を見せなければなりません。",
+   "dapAn": "身分証を見せなければなりません (dùng Vなければなりません)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、大学生は入場料を払わなければなりませんか。",
+   "hoi": "つぎに、大学生は入場料を払わなければなりませんか。",
+   "hien": "つぎに、大学生は入場料（にゅうじょうりょう）を払（はら）わなければなりませんか。\nNghĩa: Tiếp theo, sinh viên đại học có phải trả phí vào cửa không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：びじゅつかん",
+     "はいるとき（かならず）：みぶんしょうをみせる",
+     "だいがくせいのにゅうじょうりょう：0えん",
+     "×：いりぐちのまえにバイクをとめる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-2",
+   "moTaAnh": "Trước lối vào bằng kính của một bảo tàng mỹ thuật hiện đại. Bên trái lối vào có biển cấm đỗ xe máy (hình xe máy gạch chéo đỏ, không chữ). Ở giữa ngay cửa vào, một nam sinh viên mặc áo khoác vàng đeo ba lô đang xuất trình thẻ căn cước/giấy tờ tuỳ thân cho nữ nhân viên tiếp tân mặc áo vest xanh đậm. Thẻ thông tin: bảo tàng mỹ thuật; khi vào bắt buộc xuất trình giấy tờ tuỳ thân (みぶんしょう); phí vào cổng cho sinh viên đại học là 0 yên; cấm (×) đỗ xe máy trước cửa vào.",
+   "mau": "いいえ、大学生は入場料を払わなくてもいいです。",
+   "dapAn": "いいえ + 入場料を払わなくてもいいです (dùng Vなくてもいいです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、入り口の前にバイクを止めてもいいですか。",
+   "hoi": "つぎに、入り口の前にバイクを止めてもいいですか。",
+   "hien": "つぎに、入り口（いりぐち）の前にバイクを止（と）めてもいいですか。\nNghĩa: Tiếp theo, có được đỗ xe máy trước lối vào không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：びじゅつかん",
+     "はいるとき（かならず）：みぶんしょうをみせる",
+     "だいがくせいのにゅうじょうりょう：0えん",
+     "×：いりぐちのまえにバイクをとめる"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-2",
+   "moTaAnh": "Trước lối vào bằng kính của một bảo tàng mỹ thuật hiện đại. Bên trái lối vào có biển cấm đỗ xe máy (hình xe máy gạch chéo đỏ, không chữ). Ở giữa ngay cửa vào, một nam sinh viên mặc áo khoác vàng đeo ba lô đang xuất trình thẻ căn cước/giấy tờ tuỳ thân cho nữ nhân viên tiếp tân mặc áo vest xanh đậm. Thẻ thông tin: bảo tàng mỹ thuật; khi vào bắt buộc xuất trình giấy tờ tuỳ thân (みぶんしょう); phí vào cổng cho sinh viên đại học là 0 yên; cấm (×) đỗ xe máy trước cửa vào.",
+   "mau": "いいえ、入り口の前にバイクを止めてはいけません。",
+   "dapAn": "いいえ + 入り口の前にバイクを止めてはいけません (dùng Vてはいけません)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

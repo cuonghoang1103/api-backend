@@ -1,0 +1,109 @@
+{
+ "id": "jpd123-noi-de-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD123-NOI",
+ "ten": "JPD123 Nói · Đề 1 — Tranh phố — hỏi vị trí",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 5,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 10,
+ "thuTu": 1,
+ "nguon": "jpd123-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu ① · Có tranh",
+   "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu ②③ · Không tranh",
+   "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "the",
+   "loi": "まず、この町の絵を見てください。",
+   "hien": "まず、この 町（まち）の 絵（え）を 見て ください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "ひだりから みぎへ：花屋（はなや）・パン屋（パンや）・カフェ・本屋（ほんや）・病院（びょういん）"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-1",
+   "moTaAnh": "Tranh phố gồm đúng 5 cửa hàng/tòa nhà xếp một hàng ngang từ trái sang phải theo góc nhìn người xem: (1) Tiệm hoa có chậu hoa và bó hoa bên ngoài, mái hiên xanh lá có hình bông hoa; (2) Tiệm bánh mì có bánh sừng bò và bánh mì trong tủ kính, mái hiên cam có hình bánh sừng bò; (3) Quán cà phê có mái hiên nâu và biển tròn hình tách cà phê nóng; (4) Hiệu sách có kệ sách nhiều màu qua cửa kính, mái hiên xanh dương có hình quyển sách mở; (5) Bệnh viện màu trắng có biểu tượng chữ thập đỏ. Quán cà phê nằm chính giữa tiệm bánh mì (trái) và hiệu sách (phải). Thẻ thông tin ghi tên theo thứ tự từ trái sang phải: 花屋・パン屋・カフェ・本屋・病院.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "すみません。カフェは どこに ありますか。",
+   "hoi": "すみません。カフェは どこに ありますか。",
+   "hien": "すみません。カフェは どこに ありますか。\nNghĩa: Xin lỗi, quán cà phê ở đâu ạ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "ひだりから みぎへ：花屋（はなや）・パン屋（パンや）・カフェ・本屋（ほんや）・病院（びょういん）"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-1",
+   "moTaAnh": "Tranh phố gồm đúng 5 cửa hàng/tòa nhà xếp một hàng ngang từ trái sang phải theo góc nhìn người xem: (1) Tiệm hoa có chậu hoa và bó hoa bên ngoài, mái hiên xanh lá có hình bông hoa; (2) Tiệm bánh mì có bánh sừng bò và bánh mì trong tủ kính, mái hiên cam có hình bánh sừng bò; (3) Quán cà phê có mái hiên nâu và biển tròn hình tách cà phê nóng; (4) Hiệu sách có kệ sách nhiều màu qua cửa kính, mái hiên xanh dương có hình quyển sách mở; (5) Bệnh viện màu trắng có biểu tượng chữ thập đỏ. Quán cà phê nằm chính giữa tiệm bánh mì (trái) và hiệu sách (phải). Thẻ thông tin ghi tên theo thứ tự từ trái sang phải: 花屋・パン屋・カフェ・本屋・病院.",
+   "mau": "カフェは パン屋と 本屋の 間に あります。",
+   "dapAn": "Nói đúng vị trí quán cà phê ở giữa tiệm bánh mì và hiệu sách (パン屋と 本屋の 間に あります) hoặc bên cạnh tiệm bánh mì / hiệu sách (パン屋の となり / 本屋の となりに あります), dùng đúng あります.",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "今、何が ほしいですか。",
+   "hoi": "今、何が ほしいですか。",
+   "hien": "今、何が ほしいですか。\nNghĩa: Bây giờ bạn muốn có cái gì?",
+   "mau": "あたらしい パソコンが ほしいです。今の パソコンは ふるいですから。",
+   "dapAn": "Nói được một đồ vật muốn có + が ほしいです (khuyến khích thêm lý do với 〜から).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "春と 夏と どちらが 好きですか。",
+   "hoi": "春と 夏と どちらが 好きですか。",
+   "hien": "春（はる）と 夏（なつ）と どちらが 好（す）きですか。\nNghĩa: Giữa mùa xuân và mùa hạ, bạn thích mùa nào hơn?",
+   "mau": "春の ほうが 好きです。あたたかいですから。",
+   "dapAn": "Chọn một mùa với cấu trúc 〜の ほうが 好きです (khuyến khích nêu thêm lý do ngắn).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

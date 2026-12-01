@@ -1,0 +1,109 @@
+{
+ "id": "jpd123-noi-de-4",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD123-NOI",
+ "ten": "JPD123 Nói · Đề 4 — Tranh thời tiết và mùa ở Nhật Bản",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 5,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 10,
+ "thuTu": 4,
+ "nguon": "jpd123-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu ① · Có tranh",
+   "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu ②③ · Không tranh",
+   "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "the",
+   "loi": "まず、この絵を見てください。一月の札幌です。",
+   "hien": "まず、この 絵（え）を 見て ください。一月の 札幌（さっぽろ）です。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "札幌（さっぽろ）・一月"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-4",
+   "moTaAnh": "Tranh cảnh mùa đông ở Sapporo vào tháng 1: tuyết trắng rơi dày, phủ kín mặt đất, mái nhà, ghế công viên và cây thông; bên trái có người tuyết quàng khăn đỏ; bên phải có hai người mặc áo khoác dày, đội mũ len, quàng khăn, đeo găng tay đi trong trời lạnh có hơi thở trắng. Thẻ thông tin ghi: 札幌（さっぽろ）・一月.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "札幌は 今 どんな 天気ですか。",
+   "hoi": "札幌は 今 どんな 天気ですか。",
+   "hien": "札幌（さっぽろ）は 今 どんな 天気（てんき）ですか。\nNghĩa: Thời tiết ở Sapporo bây giờ như thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "札幌（さっぽろ）・一月"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-4",
+   "moTaAnh": "Tranh cảnh mùa đông ở Sapporo vào tháng 1: tuyết trắng rơi dày, phủ kín mặt đất, mái nhà, ghế công viên và cây thông; bên trái có người tuyết quàng khăn đỏ; bên phải có hai người mặc áo khoác dày, đội mũ len, quàng khăn, đeo găng tay đi trong trời lạnh có hơi thở trắng. Thẻ thông tin ghi: 札幌（さっぽろ）・一月.",
+   "mau": "今、ゆきです。とても さむいです。",
+   "dapAn": "Nói đúng trời có tuyết (ゆきです) và lạnh (さむいです) — thiếu một trong hai ý trừ điểm, nói nắng/nóng là sai.",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "あなたの 町は どんな 町ですか。",
+   "hoi": "あなたの 町は どんな 町ですか。",
+   "hien": "あなたの 町（まち）は どんな 町（まち）ですか。\nNghĩa: Thành phố/quê hương của bạn là nơi như thế nào?",
+   "mau": "わたしの 町は ハノイです。とても にぎやかです。そして、おいしい 食べ物が たくさん あります。",
+   "dapAn": "Mô tả được quê hương/thành phố bằng ít nhất 1–2 tính từ đúng cấu trúc Bài 4 (にぎやかです, しずかです, きれいです...).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ベトナムで どこが いちばん きれいですか。",
+   "hoi": "ベトナムで どこが いちばん きれいですか。",
+   "hien": "ベトナムで どこが いちばん きれいですか。\nNghĩa: Ở Việt Nam, nơi nào đẹp nhất?",
+   "mau": "ハロンわんが いちばん きれいです。うみと やまが とても きれいですから。",
+   "dapAn": "Nêu được một địa danh ở Việt Nam + が いちばん きれいです.",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "dekiru-noi-b12-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 12 · Nói 1 — Khám bệnh & lời khuyên của bác sĩ — ～んです · Vた／Vないほうがいいです · Vてから",
+ "moTa": "Luyện nói theo Bài 12 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 12, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 121,
+ "bai": 12,
+ "nguon": "dekiru-noi-b12",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは毎日、寝る前に何をしますか。",
+   "hoi": "あなたは毎日、寝る前に何をしますか。",
+   "hien": "あなたは毎日、寝（ね）る前に何をしますか。\nNghĩa: Hằng ngày trước khi đi ngủ bạn làm gì?",
+   "mau": "私は毎日、寝る前に歯を磨いて、シャワーを浴びます。",
+   "dapAn": "dùng 寝る前に、〜 nêu việc làm trước khi ngủ (đúng trợ từ に, trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：いしゃ / みぎ：タンさん",
+     "タンさん：ねつ（38ど）、のどがいたい",
+     "〇：ゆっくりやすむ",
+     "×：つめたいものをのむ",
+     "くすり：ごはんをたべる → くすりをのむ"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-1",
+   "moTaAnh": "Phòng khám sạch sẽ sáng sủa. Bên trái là bác sĩ đeo kính, mặc áo blouse trắng và đeo ống nghe ngồi sau bàn khám đang giải thích. Bên phải là nam sinh viên tên Tân mặc áo hoodie xám, má ửng đỏ (sốt), tay ôm cổ họng vẻ mệt mỏi. Trên bàn giữa hai người có gói thuốc trắng, cốc nước và nhiệt kế không có số. Thẻ thông tin: bên trái bác sĩ, bên phải Tân; Tân bị sốt 38 độ và đau họng; lời khuyên nên làm (〇): nghỉ ngơi thong thả; lời khuyên không nên làm (×): uống đồ lạnh; cách uống thuốc: ăn cơm rồi uống thuốc.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "タンさんは病院へ来ました。どうしたんですか。",
+   "hoi": "タンさんは病院へ来ました。どうしたんですか。",
+   "hien": "タンさんは病院（びょういん）へ来ました。どうしたんですか。\nNghĩa: Tân đã đến bệnh viện. Bạn ấy bị làm sao vậy?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：いしゃ / みぎ：タンさん",
+     "タンさん：ねつ（38ど）、のどがいたい",
+     "〇：ゆっくりやすむ",
+     "×：つめたいものをのむ",
+     "くすり：ごはんをたべる → くすりをのむ"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-1",
+   "moTaAnh": "Phòng khám sạch sẽ sáng sủa. Bên trái là bác sĩ đeo kính, mặc áo blouse trắng và đeo ống nghe ngồi sau bàn khám đang giải thích. Bên phải là nam sinh viên tên Tân mặc áo hoodie xám, má ửng đỏ (sốt), tay ôm cổ họng vẻ mệt mỏi. Trên bàn giữa hai người có gói thuốc trắng, cốc nước và nhiệt kế không có số. Thẻ thông tin: bên trái bác sĩ, bên phải Tân; Tân bị sốt 38 độ và đau họng; lời khuyên nên làm (〇): nghỉ ngơi thong thả; lời khuyên không nên làm (×): uống đồ lạnh; cách uống thuốc: ăn cơm rồi uống thuốc.",
+   "mau": "タンさんは 熱が あるんです。38度です。それから、のどが 痛いんです。",
+   "dapAn": "熱がある (38度) và のどが痛い + dùng ～んです giải thích tình trạng",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、タンさんはどうしたほうがいいですか。何をしないほうがいいですか。",
+   "hoi": "つぎに、タンさんはどうしたほうがいいですか。何をしないほうがいいですか。",
+   "hien": "つぎに、タンさんはどうしたほうがいいですか。何をしないほうがいいですか。\nNghĩa: Tiếp theo, Tân nên làm thế nào? Và không nên làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：いしゃ / みぎ：タンさん",
+     "タンさん：ねつ（38ど）、のどがいたい",
+     "〇：ゆっくりやすむ",
+     "×：つめたいものをのむ",
+     "くすり：ごはんをたべる → くすりをのむ"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-1",
+   "moTaAnh": "Phòng khám sạch sẽ sáng sủa. Bên trái là bác sĩ đeo kính, mặc áo blouse trắng và đeo ống nghe ngồi sau bàn khám đang giải thích. Bên phải là nam sinh viên tên Tân mặc áo hoodie xám, má ửng đỏ (sốt), tay ôm cổ họng vẻ mệt mỏi. Trên bàn giữa hai người có gói thuốc trắng, cốc nước và nhiệt kế không có số. Thẻ thông tin: bên trái bác sĩ, bên phải Tân; Tân bị sốt 38 độ và đau họng; lời khuyên nên làm (〇): nghỉ ngơi thong thả; lời khuyên không nên làm (×): uống đồ lạnh; cách uống thuốc: ăn cơm rồi uống thuốc.",
+   "mau": "ゆっくり休んだほうがいいです。それから、冷たいものを飲まないほうがいいです。",
+   "dapAn": "ゆっくり休んだほうがいいです và 冷たいものを飲まないほうがいいです (đủ cả Vたほうがいい và Vないほうがいい)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、タンさんはいつ薬を飲みますか。",
+   "hoi": "つぎに、タンさんはいつ薬を飲みますか。",
+   "hien": "つぎに、タンさんはいつ薬（くすり）を飲みますか。\nNghĩa: Tiếp theo, khi nào thì Tân uống thuốc?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ひだり：いしゃ / みぎ：タンさん",
+     "タンさん：ねつ（38ど）、のどがいたい",
+     "〇：ゆっくりやすむ",
+     "×：つめたいものをのむ",
+     "くすり：ごはんをたべる → くすりをのむ"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b12-1",
+   "moTaAnh": "Phòng khám sạch sẽ sáng sủa. Bên trái là bác sĩ đeo kính, mặc áo blouse trắng và đeo ống nghe ngồi sau bàn khám đang giải thích. Bên phải là nam sinh viên tên Tân mặc áo hoodie xám, má ửng đỏ (sốt), tay ôm cổ họng vẻ mệt mỏi. Trên bàn giữa hai người có gói thuốc trắng, cốc nước và nhiệt kế không có số. Thẻ thông tin: bên trái bác sĩ, bên phải Tân; Tân bị sốt 38 độ và đau họng; lời khuyên nên làm (〇): nghỉ ngơi thong thả; lời khuyên không nên làm (×): uống đồ lạnh; cách uống thuốc: ăn cơm rồi uống thuốc.",
+   "mau": "ご飯を食べてから、薬を飲みます。",
+   "dapAn": "ご飯を食べてから、薬を飲みます (dùng Vてから)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

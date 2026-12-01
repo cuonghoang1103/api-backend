@@ -1,0 +1,115 @@
+{
+ "id": "jpd123-noi-de-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD123-NOI",
+ "ten": "JPD123 Nói · Đề 2 — Tranh bữa tiệc trong nhà — hỏi đang làm gì",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 5,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 10,
+ "thuTu": 2,
+ "nguon": "jpd123-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu ① · Có tranh",
+   "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu ②③ · Không tranh",
+   "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "the",
+   "loi": "まず、パーティーの絵を見てください。みんな部屋にいます。",
+   "hien": "まず、パーティーの 絵（え）を 見て ください。みんな 部屋（へや）に います。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "ひだり（あかい エプロン）：キムさん",
+     "ソファ（めがね）：パクさん",
+     "まどの ちかく（きいろい ふく）：マリアさん",
+     "みぎ（いす）：トムさん"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-2",
+   "moTaAnh": "Tranh bữa tiệc trong nhà có đúng 4 người xếp rõ từ trái sang phải: (1) Ngoài cùng bên trái là Kim (nữ, tóc đen ngắn, đeo tạp dề đỏ) đang nấu ăn/thái rau ở quầy bếp; (2) Thứ hai từ trái sang là Pak (nam, đeo kính, áo thun xanh lá, ngồi trên ghế sofa xanh dương) đang uống nước ép cam bằng ống hút; (3) Thứ hai từ phải sang là Maria (nữ, tóc nâu dài, váy vàng, đứng gần cửa sổ) đang nghe/nói điện thoại; (4) Ngoài cùng bên phải là Tom (nam, tóc xoăn, áo len xanh dương, ngồi ghế bành) đang đọc sách. Thẻ thông tin ghi rõ tên từng người kèm vị trí và đặc điểm nhận diện.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "パクさんは 今 何を して いますか。",
+   "hoi": "パクさんは 今 何を して いますか。",
+   "hien": "パクさんは 今 何を して いますか。\nNghĩa: Anh Pak bây giờ đang làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+    "goiY": [
+     "ひだり（あかい エプロン）：キムさん",
+     "ソファ（めがね）：パクさん",
+     "まどの ちかく（きいろい ふく）：マリアさん",
+     "みぎ（いす）：トムさん"
+    ]
+   },
+   "anh": "ai-dtn-jpd123-noi-de-2",
+   "moTaAnh": "Tranh bữa tiệc trong nhà có đúng 4 người xếp rõ từ trái sang phải: (1) Ngoài cùng bên trái là Kim (nữ, tóc đen ngắn, đeo tạp dề đỏ) đang nấu ăn/thái rau ở quầy bếp; (2) Thứ hai từ trái sang là Pak (nam, đeo kính, áo thun xanh lá, ngồi trên ghế sofa xanh dương) đang uống nước ép cam bằng ống hút; (3) Thứ hai từ phải sang là Maria (nữ, tóc nâu dài, váy vàng, đứng gần cửa sổ) đang nghe/nói điện thoại; (4) Ngoài cùng bên phải là Tom (nam, tóc xoăn, áo len xanh dương, ngồi ghế bành) đang đọc sách. Thẻ thông tin ghi rõ tên từng người kèm vị trí và đặc điểm nhận diện.",
+   "mau": "パクさんは ジュースを 飲んで います。",
+   "dapAn": "Nói đúng anh Pak đang uống nước ép/nước uống với thể て います (ジュースを 飲んで います).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "先週の 週末、何を しましたか。",
+   "hoi": "先週の 週末、何を しましたか。",
+   "hien": "先週の 週末（しゅうまつ）、何を しましたか。\nNghĩa: Cuối tuần trước bạn đã làm gì?",
+   "mau": "友達（ともだち）と カフェへ 行きました。そして、コーヒーを 飲みました。",
+   "dapAn": "Nói được ít nhất một hoạt động đã làm cuối tuần trước, chia đúng thì quá khứ Vました.",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "日本の 食べ物の 中で 何が いちばん 好きですか。",
+   "hoi": "日本の 食べ物の 中で 何が いちばん 好きですか。",
+   "hien": "日本の 食べ物の 中（なか）で 何が いちばん 好（す）きですか。\nNghĩa: Trong các món ăn Nhật Bản, bạn thích món nào nhất?",
+   "mau": "すしが いちばん 好きです。とても おいしいですから。",
+   "dapAn": "Nêu được tên một món ăn Nhật + が いちばん 好きです (khuyến khích thêm lý do ngắn).",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

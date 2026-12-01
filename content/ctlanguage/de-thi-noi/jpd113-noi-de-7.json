@@ -1,0 +1,148 @@
+{
+ "id": "jpd113-noi-de-7",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "JPD113-NOI",
+ "ten": "JPD113 Nói · Đề 7 — Lịch làm việc trong tuần của nhân viên công ty",
+ "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 7,
+ "nguon": "jpd113-noi",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "まいあさ 何を たべますか。",
+   "hoi": "まいあさ 何を たべますか。",
+   "hien": "まいあさ 何（なに）を たべますか。\nNghĩa: Mỗi sáng bạn ăn gì?",
+   "mau": "私（わたし）は まいあさ ＿＿を たべます。（たとえば：パンを たべます。）",
+   "dapAn": "món ăn sáng của người học + を たべます (hoặc 何も たべません)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この えを みて ください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "しごと：かいしゃいん",
+     "ばしょ：かいしゃ",
+     "月曜日（げつようび）〜金曜日（きんようび）",
+     "ごぜん 9:00〜ごご 6:00"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-7",
+   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "この人は 何曜日から 何曜日まで はたらきますか。",
+   "hoi": "この人は 何曜日から 何曜日まで はたらきますか。",
+   "hien": "この 人（ひと）は 何曜日（なんようび）から 何曜日（なんようび）まで はたらきますか。\nNghĩa: Nào, người này làm việc từ thứ mấy đến thứ mấy?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "しごと：かいしゃいん",
+     "ばしょ：かいしゃ",
+     "月曜日（げつようび）〜金曜日（きんようび）",
+     "ごぜん 9:00〜ごご 6:00"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-7",
+   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+   "mau": "この 人（ひと）は 月曜日（げつようび）から 金曜日（きんようび）まで はたらきます。",
+   "dapAn": "月曜日（げつようび）から 金曜日（きんようび）まで (từ thứ Hai đến thứ Sáu)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、何時から 何時まで はたらきますか。",
+   "hoi": "つぎに、何時から 何時まで はたらきますか。",
+   "hien": "つぎに、何時（なんじ）から 何時（なんじ）まで はたらきますか。\nNghĩa: Tiếp theo, người này làm việc từ mấy giờ đến mấy giờ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "しごと：かいしゃいん",
+     "ばしょ：かいしゃ",
+     "月曜日（げつようび）〜金曜日（きんようび）",
+     "ごぜん 9:00〜ごご 6:00"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-7",
+   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+   "mau": "ごぜん くじから ごご ろくじまで はたらきます。",
+   "dapAn": "ごぜん くじから ごご ろくじまで (từ 9 giờ sáng đến 6 giờ chiều, đúng cách đọc くじ)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、どこで はたらきますか。",
+   "hoi": "つぎに、どこで はたらきますか。",
+   "hien": "つぎに、どこで はたらきますか。\nNghĩa: Tiếp theo, người này làm việc ở đâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "しごと：かいしゃいん",
+     "ばしょ：かいしゃ",
+     "月曜日（げつようび）〜金曜日（きんようび）",
+     "ごぜん 9:00〜ごご 6:00"
+    ]
+   },
+   "anh": "ai-dtn-jpd113-noi-de-7",
+   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+   "mau": "かいしゃで はたらきます。",
+   "dapAn": "かいしゃで はたらきます (ở công ty, đúng trợ từ で)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "dekiru-noi-b14-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 14 · Nói 1 — Máy bán phiếu ăn & phép lịch sự tại quán udon — V辞書形と · Vてはいけません · 「〜」と言います",
+ "moTa": "Luyện nói theo Bài 14 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 14, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 141,
+ "bai": 14,
+ "nguon": "dekiru-noi-b14",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたはハノイの生活について、どう思いますか。",
+   "hoi": "あなたはハノイの生活について、どう思いますか。",
+   "hien": "あなたはハノイの生活（せいかつ）について、どう思（おも）いますか。\nNghĩa: Bạn nghĩ thế nào về cuộc sống ở Hà Nội?",
+   "mau": "ハノイの生活はとても便利だと思います。でも、交通は少し複雑だと思います。",
+   "dapAn": "dùng 普通形＋と思います nêu ý kiến về cuộc sống ở Hà Nội (chú ý ナA/N + だと思います)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせ：うどんや",
+     "あかいボタン：しょっけんがでる",
+     "あおいボタン：おつりがでる",
+     "×：しゃしんをとる",
+     "たべるまえのことば（にほんご）：「いただきます」"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-1",
+   "moTaAnh": "Bên trong quán udon sáng sủa. Bên trái có máy bán phiếu ăn có 1 nút tròn to màu đỏ ở trên và 1 nút tròn to màu xanh dương ở dưới, khe bỏ xu và khe lấy phiếu/tiền. Trên tường cạnh máy có biển cấm chụp ảnh (hình máy ảnh gạch chéo đỏ, không chữ). Ở giữa bàn gỗ có chàng trai áo xanh lá nhạt đang chắp tay trước ngực chuẩn bị ăn bát mì udon nóng hổi, cạnh đó có lọ gia vị ớt. Thẻ thông tin: quán udon; nút đỏ ra phiếu ăn (しょっけん); nút xanh ra tiền thừa (おつり); cấm (×) chụp ảnh; lời nói tiếng Nhật trước khi ăn: 'いただきます'.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "赤いボタンを押すと、何が出ますか。青いボタンを押すと、何が出ますか。",
+   "hoi": "赤いボタンを押すと、何が出ますか。青いボタンを押すと、何が出ますか。",
+   "hien": "赤（あか）いボタンを押（お）すと、何が出（で）ますか。青（あお）いボタンを押（お）すと、何が出（で）ますか。\nNghĩa: Hễ ấn nút đỏ thì cái gì ra? Hễ ấn nút xanh thì cái gì ra?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせ：うどんや",
+     "あかいボタン：しょっけんがでる",
+     "あおいボタン：おつりがでる",
+     "×：しゃしんをとる",
+     "たべるまえのことば（にほんご）：「いただきます」"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-1",
+   "moTaAnh": "Bên trong quán udon sáng sủa. Bên trái có máy bán phiếu ăn có 1 nút tròn to màu đỏ ở trên và 1 nút tròn to màu xanh dương ở dưới, khe bỏ xu và khe lấy phiếu/tiền. Trên tường cạnh máy có biển cấm chụp ảnh (hình máy ảnh gạch chéo đỏ, không chữ). Ở giữa bàn gỗ có chàng trai áo xanh lá nhạt đang chắp tay trước ngực chuẩn bị ăn bát mì udon nóng hổi, cạnh đó có lọ gia vị ớt. Thẻ thông tin: quán udon; nút đỏ ra phiếu ăn (しょっけん); nút xanh ra tiền thừa (おつり); cấm (×) chụp ảnh; lời nói tiếng Nhật trước khi ăn: 'いただきます'.",
+   "mau": "赤いボタンを押すと、食券が出ます。青いボタンを押すと、お釣りが出ます。",
+   "dapAn": "赤いボタンを押すと食券が出ます và 青いボタンを押すとお釣りが出ます (dùng V辞書形と)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、このお店の中で写真を撮ってもいいですか。",
+   "hoi": "つぎに、このお店の中で写真を撮ってもいいですか。",
+   "hien": "つぎに、このお店（みせ）の中（なか）で写真（しゃしん）を撮（と）ってもいいですか。\nNghĩa: Tiếp theo, có được chụp ảnh trong quán này không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせ：うどんや",
+     "あかいボタン：しょっけんがでる",
+     "あおいボタン：おつりがでる",
+     "×：しゃしんをとる",
+     "たべるまえのことば（にほんご）：「いただきます」"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-1",
+   "moTaAnh": "Bên trong quán udon sáng sủa. Bên trái có máy bán phiếu ăn có 1 nút tròn to màu đỏ ở trên và 1 nút tròn to màu xanh dương ở dưới, khe bỏ xu và khe lấy phiếu/tiền. Trên tường cạnh máy có biển cấm chụp ảnh (hình máy ảnh gạch chéo đỏ, không chữ). Ở giữa bàn gỗ có chàng trai áo xanh lá nhạt đang chắp tay trước ngực chuẩn bị ăn bát mì udon nóng hổi, cạnh đó có lọ gia vị ớt. Thẻ thông tin: quán udon; nút đỏ ra phiếu ăn (しょっけん); nút xanh ra tiền thừa (おつり); cấm (×) chụp ảnh; lời nói tiếng Nhật trước khi ăn: 'いただきます'.",
+   "mau": "いいえ、このお店の中で写真を撮ってはいけません。",
+   "dapAn": "いいえ + 写真を撮ってはいけません (dùng Vてはいけません)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、男の人はこれからうどんを食べます。食べる前に日本語で何と言いますか。",
+   "hoi": "つぎに、男の人はこれからうどんを食べます。食べる前に日本語で何と言いますか。",
+   "hien": "つぎに、男の人はこれからうどんを食べます。食べる前に日本語で何と言いますか。\nNghĩa: Tiếp theo, người đàn ông sắp ăn mì udon. Trước khi ăn, bằng tiếng Nhật thì nói là gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "おみせ：うどんや",
+     "あかいボタン：しょっけんがでる",
+     "あおいボタン：おつりがでる",
+     "×：しゃしんをとる",
+     "たべるまえのことば（にほんご）：「いただきます」"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b14-1",
+   "moTaAnh": "Bên trong quán udon sáng sủa. Bên trái có máy bán phiếu ăn có 1 nút tròn to màu đỏ ở trên và 1 nút tròn to màu xanh dương ở dưới, khe bỏ xu và khe lấy phiếu/tiền. Trên tường cạnh máy có biển cấm chụp ảnh (hình máy ảnh gạch chéo đỏ, không chữ). Ở giữa bàn gỗ có chàng trai áo xanh lá nhạt đang chắp tay trước ngực chuẩn bị ăn bát mì udon nóng hổi, cạnh đó có lọ gia vị ớt. Thẻ thông tin: quán udon; nút đỏ ra phiếu ăn (しょっけん); nút xanh ra tiền thừa (おつり); cấm (×) chụp ảnh; lời nói tiếng Nhật trước khi ăn: 'いただきます'.",
+   "mau": "食べる前に日本語で「いただきます」と言います。",
+   "dapAn": "「いただきます」と言います (dùng 「〜」と言います)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

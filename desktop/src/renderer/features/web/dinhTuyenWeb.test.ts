@@ -362,7 +362,8 @@ describe('khopTuyenWeb', () => {
     // 29/11/2026: +1 ✍️ Luyện viết chữ Hán tiếng Trung theo nét (/language/:code/viet-chu).
     // 30/11/2026: +3 ⌨️ Từ điển lệnh (/tu-dien-lenh, /tu-dien-lenh/nhom/:nhom, /tu-dien-lenh/:slug).
     // 30/11/2026: +2 🧭 Khám phá cùng CuongMini (/kham-pha, /kham-pha/:slug).
-    expect(thay.size).toBe(254);
+    // 01/12/2026: +1 Tiếng Anh từ số 0 — Nền tảng A0 (/language/:code/nen-tang).
+    expect(thay.size).toBe(255);
   });
 });
 

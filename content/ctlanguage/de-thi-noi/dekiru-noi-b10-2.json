@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b10-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 10 · Nói 2 — Chỉ đường đến công viên và giờ tập hợp — chỉ đường, chưa đến và quy định giữ vệ sinh (NをVます・まだVていません・Vないでください・Nは)",
+ "moTa": "Luyện nói theo Bài 10 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 10, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 102,
+ "bai": 10,
+ "nguon": "dekiru-noi-b10",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたの大学で、どんなことができますか。",
+   "hoi": "あなたの大学で、どんなことができますか。",
+   "hien": "あなたの大学で、どんなことができますか。\nNghĩa: Ở trường đại học của bạn, có thể làm những việc gì?",
+   "mau": "私の大学で、日本語を勉強することができます。スポーツもできます。",
+   "dapAn": "dùng đúng mẫu Nで V辞書形ことができます (hoặc Nができます) để nói việc làm được ở trường đại học",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "スタート（下（した））：駅（えき）",
+     "ゴール（右（みぎ））：さくら公園（こうえん）",
+     "集合（しゅうごう） 9:00（今 9:05）：やまださん（○）・たなかさん（○）・さとうさん（×）",
+     "公園（こうえん）の ルール：ごみを 捨（す）てる（×）・家（いえ）へ 持（も）って帰（かえ）る（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-2",
+   "moTaAnh": "Bản đồ đường phố đơn giản nhìn từ trên xuống. Ở phía dưới chính giữa là nhà ga (có hai sinh viên đứng chờ). Từ nhà ga có con đường đi thẳng lên trên tới một ngã tư có đèn giao thông. Rẽ phải ở ngã tư đèn giao thông đó, con đường băng qua một cây cầu vòm màu đỏ bắc qua dòng sông xanh. Ngay sau khi qua cầu ở phía bên phải bản đồ là công viên xanh mát (công viên Sakura) có cây và hồ nước. Thẻ thông tin ghi: điểm xuất phát phía dưới là nhà ga, đích đến bên phải là công viên Sakura; giờ tập hợp là 9:00 (hiện tại 9:05), anh Yamada (○) và anh Tanaka (○) đã có mặt, anh Sato (×) chưa đến; nội quy công viên: vứt rác (×), mang rác về nhà (○).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "駅からさくら公園まで、どうやって行きますか。",
+   "hoi": "駅からさくら公園まで、どうやって行きますか。",
+   "hien": "駅（えき）からさくら公園（こうえん）まで、どうやって行きますか。\nNghĩa: Từ nhà ga đến công viên Sakura đi như thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "スタート（下（した））：駅（えき）",
+     "ゴール（右（みぎ））：さくら公園（こうえん）",
+     "集合（しゅうごう） 9:00（今 9:05）：やまださん（○）・たなかさん（○）・さとうさん（×）",
+     "公園（こうえん）の ルール：ごみを 捨（す）てる（×）・家（いえ）へ 持（も）って帰（かえ）る（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-2",
+   "moTaAnh": "Bản đồ đường phố đơn giản nhìn từ trên xuống. Ở phía dưới chính giữa là nhà ga (có hai sinh viên đứng chờ). Từ nhà ga có con đường đi thẳng lên trên tới một ngã tư có đèn giao thông. Rẽ phải ở ngã tư đèn giao thông đó, con đường băng qua một cây cầu vòm màu đỏ bắc qua dòng sông xanh. Ngay sau khi qua cầu ở phía bên phải bản đồ là công viên xanh mát (công viên Sakura) có cây và hồ nước. Thẻ thông tin ghi: điểm xuất phát phía dưới là nhà ga, đích đến bên phải là công viên Sakura; giờ tập hợp là 9:00 (hiện tại 9:05), anh Yamada (○) và anh Tanaka (○) đã có mặt, anh Sato (×) chưa đến; nội quy công viên: vứt rác (×), mang rác về nhà (○).",
+   "mau": "まっすぐ行って、信号の角を右に曲がります。そして、橋を渡ります。",
+   "dapAn": "nêu đủ 3 bước chỉ đường: まっすぐ行きます → 信号／交差点／角を右に曲がります → 橋を渡ります (dùng đúng trợ từ を cho chỗ rẽ và 橋)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、集合は9時です。今、9時5分です。さとうさんはもう来ましたか。",
+   "hoi": "つぎに、集合は9時です。今、9時5分です。さとうさんはもう来ましたか。",
+   "hien": "つぎに、集合（しゅうごう）は9時です。今、9時5分です。さとうさんはもう来ましたか。\nNghĩa: Tiếp theo, giờ tập hợp là 9 giờ. Bây giờ là 9 giờ 5 phút. Anh Sato đã đến chưa?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "スタート（下（した））：駅（えき）",
+     "ゴール（右（みぎ））：さくら公園（こうえん）",
+     "集合（しゅうごう） 9:00（今 9:05）：やまださん（○）・たなかさん（○）・さとうさん（×）",
+     "公園（こうえん）の ルール：ごみを 捨（す）てる（×）・家（いえ）へ 持（も）って帰（かえ）る（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-2",
+   "moTaAnh": "Bản đồ đường phố đơn giản nhìn từ trên xuống. Ở phía dưới chính giữa là nhà ga (có hai sinh viên đứng chờ). Từ nhà ga có con đường đi thẳng lên trên tới một ngã tư có đèn giao thông. Rẽ phải ở ngã tư đèn giao thông đó, con đường băng qua một cây cầu vòm màu đỏ bắc qua dòng sông xanh. Ngay sau khi qua cầu ở phía bên phải bản đồ là công viên xanh mát (công viên Sakura) có cây và hồ nước. Thẻ thông tin ghi: điểm xuất phát phía dưới là nhà ga, đích đến bên phải là công viên Sakura; giờ tập hợp là 9:00 (hiện tại 9:05), anh Yamada (○) và anh Tanaka (○) đã có mặt, anh Sato (×) chưa đến; nội quy công viên: vứt rác (×), mang rác về nhà (○).",
+   "mau": "いいえ、さとうさんはまだ来ていません。",
+   "dapAn": "いいえ、まだ来ていません (dùng đúng cấu trúc まだ + Vていません)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、公園でごみを捨ててもいいですか。",
+   "hoi": "つぎに、公園でごみを捨ててもいいですか。",
+   "hien": "つぎに、公園（こうえん）でごみを捨（す）ててもいいですか。\nNghĩa: Tiếp theo, ở công viên tôi vứt rác có được không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "スタート（下（した））：駅（えき）",
+     "ゴール（右（みぎ））：さくら公園（こうえん）",
+     "集合（しゅうごう） 9:00（今 9:05）：やまださん（○）・たなかさん（○）・さとうさん（×）",
+     "公園（こうえん）の ルール：ごみを 捨（す）てる（×）・家（いえ）へ 持（も）って帰（かえ）る（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-2",
+   "moTaAnh": "Bản đồ đường phố đơn giản nhìn từ trên xuống. Ở phía dưới chính giữa là nhà ga (có hai sinh viên đứng chờ). Từ nhà ga có con đường đi thẳng lên trên tới một ngã tư có đèn giao thông. Rẽ phải ở ngã tư đèn giao thông đó, con đường băng qua một cây cầu vòm màu đỏ bắc qua dòng sông xanh. Ngay sau khi qua cầu ở phía bên phải bản đồ là công viên xanh mát (công viên Sakura) có cây và hồ nước. Thẻ thông tin ghi: điểm xuất phát phía dưới là nhà ga, đích đến bên phải là công viên Sakura; giờ tập hợp là 9:00 (hiện tại 9:05), anh Yamada (○) và anh Tanaka (○) đã có mặt, anh Sato (×) chưa đến; nội quy công viên: vứt rác (×), mang rác về nhà (○).",
+   "mau": "いいえ、公園でごみを捨てないでください。ごみは持って帰ってください。",
+   "dapAn": "いいえ、ごみを捨てないでください + ごみは（家へ）持って帰ってください (dùng đúng Vないでください và đưa tân ngữ lên làm chủ đề ごみは)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

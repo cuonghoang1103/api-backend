@@ -68,8 +68,12 @@ export type Block =
   | { t: 'essay'; id: string; task: 'Task 1' | 'Task 2'; prompt: string; minWords: number; tips?: string[] }
   /** Biểu đồ cho Writing Task 1 (vẽ SVG, không dùng ảnh). */
   | { t: 'chart'; kind: 'line' | 'bar'; title: string; unit?: string; labels: string[]; series: { name: string; values: number[] }[] }
-  /** Luyện nói: nghe câu hỏi → ghi âm → nghe lại → AI chấm (POST /ielts/ai/cham-noi). */
-  | { t: 'speak'; id: string; part: '1' | '2' | '3'; questions: string[] }
+  /**
+   * Luyện nói: nghe câu hỏi → ghi âm → nghe lại → AI chấm (POST /ielts/ai/cham-noi).
+   * `muc: 'a0'` (01/12/2026, khoá Nền tảng A0): AI nhận xét theo mức người mới bắt đầu — KHÔNG ra band IELTS, khen chỗ làm
+   * được + sửa tối đa 2 lỗi + đưa câu mẫu ngắn. Thiếu `muc` ⇒ chấm 4 tiêu chí IELTS như cũ.
+   */
+  | { t: 'speak'; id: string; part: '1' | '2' | '3'; questions: string[]; muc?: 'a0' }
   /** Luyện phát âm: đọc câu cho sẵn, Azure chấm từng từ/từng âm. `ipa` mỗi từ một cụm, cách nhau dấu cách. */
   | { t: 'phatam'; id: string; title?: string; note?: string; items: { text: string; ipa: string; vi?: string }[] }
   /**

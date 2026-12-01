@@ -1,0 +1,145 @@
+{
+ "id": "dekiru-noi-b3-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 3 · Nói 1 — Lịch sinh hoạt hằng ngày: giờ giấc, bữa sáng & giờ học (ポイント 16, 18, 19, 21, 22)",
+ "moTa": "Luyện nói theo Bài 3 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 3, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 31,
+ "bai": 3,
+ "nguon": "dekiru-noi-b3",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは毎朝何時に起きますか。朝ご飯を食べますか。",
+   "hoi": "あなたは毎朝何時に起きますか。朝ご飯を食べますか。",
+   "hien": "あなたは毎朝（まいあさ）何時に起（お）きますか。朝（あさ）ご飯（はん）を食（た）べますか。\nNghĩa: Mỗi sáng bạn thức dậy lúc mấy giờ? Bạn có ăn sáng không?",
+   "mau": "私は毎朝6時半に起きます。はい、家でパンと卵を食べます。",
+   "dapAn": "dùng 時間＋に起きます (đúng giờ) và trả lời はい／いいえ + 食べます／食べません (dùng trợ từ を nếu có món)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見（み）てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ケンさんの まいにち",
+     "おきる：午前6:30",
+     "じゅぎょう（だいがく）：午前9:00 〜 12:15"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-1",
+   "moTaAnh": "Phòng ăn sáng sủa vào buổi sáng, anh Ken (áo polo xanh nhạt) ngồi bên bàn ăn. Trên bàn có đĩa bánh mì lát, bát salad rau xanh và đĩa hoa quả (táo đỏ, chuối). Không có đồng hồ trong tranh. Thẻ ghi lịch hằng ngày của Ken: dậy lúc 6:30 sáng, tiết học ở đại học từ 9:00 đến 12:15.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "ケンさんは毎朝何時に起きますか。",
+   "hoi": "ケンさんは毎朝何時に起きますか。",
+   "hien": "ケンさんは毎朝（まいあさ）何時に起（お）きますか。\nNghĩa: Mỗi sáng anh Ken thức dậy lúc mấy giờ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ケンさんの まいにち",
+     "おきる：午前6:30",
+     "じゅぎょう（だいがく）：午前9:00 〜 12:15"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-1",
+   "moTaAnh": "Phòng ăn sáng sủa vào buổi sáng, anh Ken (áo polo xanh nhạt) ngồi bên bàn ăn. Trên bàn có đĩa bánh mì lát, bát salad rau xanh và đĩa hoa quả (táo đỏ, chuối). Không có đồng hồ trong tranh. Thẻ ghi lịch hằng ngày của Ken: dậy lúc 6:30 sáng, tiết học ở đại học từ 9:00 đến 12:15.",
+   "mau": "ケンさんは毎朝午前6時半に起きます。",
+   "dapAn": "6:30 sáng (ごぜんろくじはんに起きます), dùng đúng trợ từ に",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、ケンさんは毎朝何を食べますか。",
+   "hoi": "つぎに、ケンさんは毎朝何を食べますか。",
+   "hien": "つぎに、ケンさんは毎朝（まいあさ）何を食（た）べますか。\nNghĩa: Tiếp theo, mỗi sáng anh Ken ăn gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ケンさんの まいにち",
+     "おきる：午前6:30",
+     "じゅぎょう（だいがく）：午前9:00 〜 12:15"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-1",
+   "moTaAnh": "Phòng ăn sáng sủa vào buổi sáng, anh Ken (áo polo xanh nhạt) ngồi bên bàn ăn. Trên bàn có đĩa bánh mì lát, bát salad rau xanh và đĩa hoa quả (táo đỏ, chuối). Không có đồng hồ trong tranh. Thẻ ghi lịch hằng ngày của Ken: dậy lúc 6:30 sáng, tiết học ở đại học từ 9:00 đến 12:15.",
+   "mau": "ケンさんは毎朝パンやサラダや果物などを食べます。",
+   "dapAn": "bánh mì, salad, hoa quả (パン・サラダ・果物), dùng trợ từ を và khuyến khích や〜など",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、大学の授業は何時から何時までですか。",
+   "hoi": "つぎに、大学の授業は何時から何時までですか。",
+   "hien": "つぎに、大学（だいがく）の授業（じゅぎょう）は何時から何時までですか。\nNghĩa: Tiếp theo, tiết học ở trường đại học từ mấy giờ đến mấy giờ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ケンさんの まいにち",
+     "おきる：午前6:30",
+     "じゅぎょう（だいがく）：午前9:00 〜 12:15"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b3-1",
+   "moTaAnh": "Phòng ăn sáng sủa vào buổi sáng, anh Ken (áo polo xanh nhạt) ngồi bên bàn ăn. Trên bàn có đĩa bánh mì lát, bát salad rau xanh và đĩa hoa quả (táo đỏ, chuối). Không có đồng hồ trong tranh. Thẻ ghi lịch hằng ngày của Ken: dậy lúc 6:30 sáng, tiết học ở đại học từ 9:00 đến 12:15.",
+   "mau": "大学の授業は午前9時から12時15分までです。",
+   "dapAn": "từ 9 giờ đến 12 giờ 15 phút, đọc đúng くじ và じゅうごふん, dùng から〜まで",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

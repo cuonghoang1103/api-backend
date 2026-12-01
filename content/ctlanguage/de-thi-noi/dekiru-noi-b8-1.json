@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b8-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 8 · Nói 1 — Gia đình anh Yamada — số người, nơi ở, ngoại hình/tính cách và chuyên ngành (Vています・～人・N1はN2がA・～くて)",
+ "moTa": "Luyện nói theo Bài 8 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 8, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 81,
+ "bai": 8,
+ "nguon": "dekiru-noi-b8",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは今、どこに住んでいますか。何人で住んでいますか。",
+   "hoi": "あなたは今、どこに住んでいますか。何人で住んでいますか。",
+   "hien": "あなたは今、どこに住（す）んでいますか。何人（なんにん）で住（す）んでいますか。\nNghĩa: Bây giờ bạn đang sống ở đâu? Bạn sống mấy người?",
+   "mau": "私は今、ハノイに住んでいます。友達と2人で住んでいます。",
+   "dapAn": "dùng đúng Nに住んでいます và số người + 人で住んでいます (đọc đúng biến âm ひとり／ふたり／よにん...)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "やまださんの 家族（かぞく）：お父（とう）さん・お母（かあ）さん・やまださん・妹（いもうと）さん",
+     "家（いえ）：大阪（おおさか）",
+     "お母（かあ）さん：優（やさ）しい・親切（しんせつ）",
+     "やまださん：大学生・経済（けいざい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b8-1",
+   "moTaAnh": "Ảnh chụp gia đình 4 người đứng cạnh nhau trong phòng khách sáng sủa, có một con mèo trắng ngồi phía trước. Từ trái sang phải: bố (cao, đeo kính, áo xanh đậm), mẹ (tóc đen rất dài, áo hồng), anh Yamada (thanh niên mặc áo phông xanh nhạt), em gái (tóc ngắn, áo len vàng). Thẻ thông tin ghi: gia đình anh Yamada gồm bố, mẹ, anh Yamada, em gái; nhà ở Osaka; mẹ là người hiền dịu và tử tế; anh Yamada là sinh viên đại học học chuyên ngành kinh tế.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "やまださんの家族は何人ですか。どこに住んでいますか。",
+   "hoi": "やまださんの家族は何人ですか。どこに住んでいますか。",
+   "hien": "やまださんの家族（かぞく）は何人（なんにん）ですか。どこに住（す）んでいますか。\nNghĩa: Gia đình anh Yamada có mấy người? Họ đang sống ở đâu?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "やまださんの 家族（かぞく）：お父（とう）さん・お母（かあ）さん・やまださん・妹（いもうと）さん",
+     "家（いえ）：大阪（おおさか）",
+     "お母（かあ）さん：優（やさ）しい・親切（しんせつ）",
+     "やまださん：大学生・経済（けいざい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b8-1",
+   "moTaAnh": "Ảnh chụp gia đình 4 người đứng cạnh nhau trong phòng khách sáng sủa, có một con mèo trắng ngồi phía trước. Từ trái sang phải: bố (cao, đeo kính, áo xanh đậm), mẹ (tóc đen rất dài, áo hồng), anh Yamada (thanh niên mặc áo phông xanh nhạt), em gái (tóc ngắn, áo len vàng). Thẻ thông tin ghi: gia đình anh Yamada gồm bố, mẹ, anh Yamada, em gái; nhà ở Osaka; mẹ là người hiền dịu và tử tế; anh Yamada là sinh viên đại học học chuyên ngành kinh tế.",
+   "mau": "やまださんの家族は4人です。大阪に住んでいます。",
+   "dapAn": "4人（よにん）です (đọc đúng biến âm よにん) và 大阪に住んでいます (dùng đúng trợ từ に + 住んでいます)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、やまださんのお母さんはどんな人ですか。",
+   "hoi": "つぎに、やまださんのお母さんはどんな人ですか。",
+   "hien": "つぎに、やまださんのお母（かあ）さんはどんな人ですか。\nNghĩa: Tiếp theo, mẹ của anh Yamada là người thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "やまださんの 家族（かぞく）：お父（とう）さん・お母（かあ）さん・やまださん・妹（いもうと）さん",
+     "家（いえ）：大阪（おおさか）",
+     "お母（かあ）さん：優（やさ）しい・親切（しんせつ）",
+     "やまださん：大学生・経済（けいざい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b8-1",
+   "moTaAnh": "Ảnh chụp gia đình 4 người đứng cạnh nhau trong phòng khách sáng sủa, có một con mèo trắng ngồi phía trước. Từ trái sang phải: bố (cao, đeo kính, áo xanh đậm), mẹ (tóc đen rất dài, áo hồng), anh Yamada (thanh niên mặc áo phông xanh nhạt), em gái (tóc ngắn, áo len vàng). Thẻ thông tin ghi: gia đình anh Yamada gồm bố, mẹ, anh Yamada, em gái; nhà ở Osaka; mẹ là người hiền dịu và tử tế; anh Yamada là sinh viên đại học học chuyên ngành kinh tế.",
+   "mau": "お母さんは髪が長くて、優しくて親切です。",
+   "dapAn": "nêu đúng đặc điểm từ tranh/thẻ (髪が長い, 優しい, 親切) và nối hai tính từ đúng dạng ～くて (như 優しくて親切です hoặc 髪が長くて優しいです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、やまださんは大学で何を勉強していますか。",
+   "hoi": "つぎに、やまださんは大学で何を勉強していますか。",
+   "hien": "つぎに、やまださんは大学で何を勉強（べんきょう）していますか。\nNghĩa: Tiếp theo, anh Yamada đang học gì ở trường đại học?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "やまださんの 家族（かぞく）：お父（とう）さん・お母（かあ）さん・やまださん・妹（いもうと）さん",
+     "家（いえ）：大阪（おおさか）",
+     "お母（かあ）さん：優（やさ）しい・親切（しんせつ）",
+     "やまださん：大学生・経済（けいざい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b8-1",
+   "moTaAnh": "Ảnh chụp gia đình 4 người đứng cạnh nhau trong phòng khách sáng sủa, có một con mèo trắng ngồi phía trước. Từ trái sang phải: bố (cao, đeo kính, áo xanh đậm), mẹ (tóc đen rất dài, áo hồng), anh Yamada (thanh niên mặc áo phông xanh nhạt), em gái (tóc ngắn, áo len vàng). Thẻ thông tin ghi: gia đình anh Yamada gồm bố, mẹ, anh Yamada, em gái; nhà ở Osaka; mẹ là người hiền dịu và tử tế; anh Yamada là sinh viên đại học học chuyên ngành kinh tế.",
+   "mau": "やまださんは大学で経済を勉強しています。",
+   "dapAn": "大学で経済を勉強しています (đúng từ vựng 経済 và thể 勉強しています)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

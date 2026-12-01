@@ -325,6 +325,17 @@ export default function LanguageHomePage() {
             </div>
           )}
           <div className={s.startGrid}>
+            {/* 01/12/2026: cửa vào cho người chưa biết gì — đứng ĐẦU, trước mọi khoá tiếng Anh khác. */}
+            {code === 'en' && (
+              <StartCard
+                href="/language/en/nen-tang"
+                icon={<GraduationCap size={22} strokeWidth={1.75} />}
+                title="Bắt đầu từ số 0 · Nền tảng A0"
+                desc="Chưa biết gì cũng học được: bảng chữ cái, phiên âm, âm người Việt hay sai, nói ngay câu đầu tiên — 28 ngày tới tự giới thiệu và phỏng vấn thực tập IT"
+                from="#16a34a"
+                to="#0ea5e9"
+              />
+            )}
             <StartCard
               href={`/language/${code}/roadmap`}
               icon={<Route size={22} strokeWidth={1.75} />}

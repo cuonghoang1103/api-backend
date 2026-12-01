@@ -1,0 +1,137 @@
+{
+ "id": "dekiru-noi-b7-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 7 · Nói 2 — Trong nhà bếp chuẩn bị tiệc pizza — đồ vật trên bàn, dụng cụ và còn/hết (N1にN2があります・NでVています・まだ/もう・V方)",
+ "moTa": "Luyện nói theo Bài 7 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 7, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 72,
+ "bai": 7,
+ "nguon": "dekiru-noi-b7",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは漢字の書き方がわかりますか。",
+   "hoi": "あなたは漢字の書き方がわかりますか。",
+   "hien": "あなたは漢字（かんじ）の書き方（かた）がわかりますか。\nNghĩa: Bạn có biết cách viết chữ Hán không?",
+   "mau": "はい、少しわかりますが、まだ難しいです。",
+   "dapAn": "bắt đầu bằng はい／いいえ và dùng đúng động từ わかります／わかりません (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "冷蔵庫（れいぞうこ）の中（なか）：ジュース（○）・ビール（×）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b7-2",
+   "moTaAnh": "Trong một nhà bếp sáng sủa. Ở giữa là bàn ăn gỗ, trên bàn có bánh pizza đặt trên đĩa lớn, hai chiếc đĩa nhỏ và ba chiếc cốc nhiều màu. Chàng trai mặc áo phông xanh dương đang đứng cạnh bàn dùng dao cắt bánh pizza. Bên trái có tủ lạnh trắng đang mở cửa, bên trong có 3 chai nước cam (không có bia), trên nóc tủ lạnh có lò vi sóng. Bên phải có cô gái đeo tạp dề xanh lá đứng cạnh bồn rửa. Thẻ thông tin ghi bên trong tủ lạnh: nước hoa quả (○), bia (×).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "テーブルの上に何がありますか。",
+   "hoi": "テーブルの上に何がありますか。",
+   "hien": "テーブルの上（うえ）に何がありますか。\nNghĩa: Trên bàn có những gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "冷蔵庫（れいぞうこ）の中（なか）：ジュース（○）・ビール（×）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b7-2",
+   "moTaAnh": "Trong một nhà bếp sáng sủa. Ở giữa là bàn ăn gỗ, trên bàn có bánh pizza đặt trên đĩa lớn, hai chiếc đĩa nhỏ và ba chiếc cốc nhiều màu. Chàng trai mặc áo phông xanh dương đang đứng cạnh bàn dùng dao cắt bánh pizza. Bên trái có tủ lạnh trắng đang mở cửa, bên trong có 3 chai nước cam (không có bia), trên nóc tủ lạnh có lò vi sóng. Bên phải có cô gái đeo tạp dề xanh lá đứng cạnh bồn rửa. Thẻ thông tin ghi bên trong tủ lạnh: nước hoa quả (○), bia (×).",
+   "mau": "テーブルの上にピザやお皿やコップなどがあります。",
+   "dapAn": "nêu đúng ít nhất 2 đồ vật trên bàn (ピザ, お皿, コップ, ナイフ) với cấu trúc テーブルの上に...があります",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、男の人は何でピザを切っていますか。",
+   "hoi": "つぎに、男の人は何でピザを切っていますか。",
+   "hien": "つぎに、男の人は何でピザを切（き）っていますか。\nNghĩa: Tiếp theo, người đàn ông đang cắt pizza bằng cái gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "冷蔵庫（れいぞうこ）の中（なか）：ジュース（○）・ビール（×）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b7-2",
+   "moTaAnh": "Trong một nhà bếp sáng sủa. Ở giữa là bàn ăn gỗ, trên bàn có bánh pizza đặt trên đĩa lớn, hai chiếc đĩa nhỏ và ba chiếc cốc nhiều màu. Chàng trai mặc áo phông xanh dương đang đứng cạnh bàn dùng dao cắt bánh pizza. Bên trái có tủ lạnh trắng đang mở cửa, bên trong có 3 chai nước cam (không có bia), trên nóc tủ lạnh có lò vi sóng. Bên phải có cô gái đeo tạp dề xanh lá đứng cạnh bồn rửa. Thẻ thông tin ghi bên trong tủ lạnh: nước hoa quả (○), bia (×).",
+   "mau": "男の人はナイフでピザを切っています。",
+   "dapAn": "ナイフでピザを切っています (đúng trợ từ で chỉ dụng cụ và chia đúng thể て 切っています)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、冷蔵庫の中にまだビールがありますか。",
+   "hoi": "つぎに、冷蔵庫の中にまだビールがありますか。",
+   "hien": "つぎに、冷蔵庫（れいぞうこ）の中（なか）にまだビールがありますか。\nNghĩa: Tiếp theo, trong tủ lạnh vẫn còn bia không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "冷蔵庫（れいぞうこ）の中（なか）：ジュース（○）・ビール（×）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b7-2",
+   "moTaAnh": "Trong một nhà bếp sáng sủa. Ở giữa là bàn ăn gỗ, trên bàn có bánh pizza đặt trên đĩa lớn, hai chiếc đĩa nhỏ và ba chiếc cốc nhiều màu. Chàng trai mặc áo phông xanh dương đang đứng cạnh bàn dùng dao cắt bánh pizza. Bên trái có tủ lạnh trắng đang mở cửa, bên trong có 3 chai nước cam (không có bia), trên nóc tủ lạnh có lò vi sóng. Bên phải có cô gái đeo tạp dề xanh lá đứng cạnh bồn rửa. Thẻ thông tin ghi bên trong tủ lạnh: nước hoa quả (○), bia (×).",
+   "mau": "いいえ、もうありません。",
+   "dapAn": "いいえ、もうありません (hoặc いいえ、冷蔵庫の中にビールはもうありません — đúng mẫu phủ định もうありません)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

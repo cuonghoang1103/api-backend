@@ -32,6 +32,19 @@ export interface BuocNoi {
   giayNoi: number;
   /** Câu làm quen (hỏi tên…) — không đưa vào chấm. */
   khongCham?: boolean;
+  /**
+   * 01/12/2026 — ẢNH hiện trên màn ở bước này (bước hỏi về tranh của đề JPD). Slug `ai-*` ⇒ R2 `hoc/hinh/<slug>.webp`
+   * (vẽ bằng `scripts/hinh/ai/de-thi-noi.json` + `ve-ai.mts`). Thẻ thông tin in kèm tranh (tên, giá, giờ…) nằm ở `the.goiY`.
+   */
+  anh?: string;
+  /** Mô tả chữ đầy đủ của tranh (chữ thay thế khi ảnh chưa tải / VoiceOver; máy chấm dùng để đối chiếu đáp án). */
+  moTaAnh?: string;
+  /** Câu trả lời mẫu điểm tối đa (đề JPD) — máy chấm đối chiếu; app chỉ hiện SAU khi chấm. */
+  mau?: string;
+  /** Thông tin cốt lõi bắt buộc có trong câu trả lời (đề JPD) — máy chấm đối chiếu; app hiện sau khi chấm. */
+  dapAn?: string;
+  /** Điểm tối đa của câu (đề JPD, theo phiếu chấm của trường: JPD113 tranh 15 · không tranh 10; JPD123 mỗi câu 15). */
+  diem?: number;
 }
 
 export interface PhanNoi { id: string; ten: string; moTa: string; /** Trần giây cả phần; 0 = không giới hạn. */ giayToiDa: number }
@@ -53,9 +66,26 @@ export interface DeNoi {
   thuTu?: number;
   /** id đề gốc (đề IELTS Speaking của web / đề HSKK của phòng thi) — ghi vào sổ chấm. */
   nguon?: string;
+  /** Đề JPD: điểm tác phong / chào hỏi (Presenting) — chấm từ lời chào đầu buổi + lời cảm ơn cuối buổi. */
+  diemTacPhong?: number;
+  /** Đề DEKIRU-NOI: số bài Dekiru (1–15) — câu hỏi chỉ dùng ngữ pháp/từ vựng tới hết bài này (app lọc theo bài). */
+  bai?: number;
   phan: PhanNoi[];
   buoc: BuocNoi[];
 }
+
+/**
+ * THI NÓI TIẾNG NHẬT JPD (01/12/2026) — phần hỏi–đáp của bài thi cuối kỳ "Nói" (30% điểm môn) ở ĐH FPT.
+ *   JPD113-NOI (Dekiru 第1–3課): 1 câu không tranh (10đ) + MỘT tranh, 3 câu hỏi (15đ × 3) + tác phong 5đ
+ *     — phiếu chấm "Hướng dẫn ôn tập thi nói môn JPD113" 09/06/2025 (xem frontend …/dekiru/bai/thiThu113.ts).
+ *   JPD123-NOI (Dekiru 第4–7課): câu ① có tranh + câu ②③ không tranh (15đ × 3) + tác phong 10đ
+ *     — "JPD123 HD thi nói (Dành cho SV)" (xem …/dekiru/bai/thiCuoiKy123.ts).
+ * Phần READING (đọc to đoạn văn) của đề thật CHƯA có ở đây ⇒ tổng quy về thang 100 trên phần hỏi–đáp + tác phong.
+ */
+export const KY_THI_NOI = ['IELTS', 'HSKK', 'JPD'] as const;
+/** + DEKIRU-NOI (01/12/2026): luyện nói THEO TỪNG BÀI Dekiru 1–15, mỗi bài 2 đề, khuôn + phiếu chấm như JPD113; `bai` = số bài. */
+export const CAP_JPD_NOI = ['JPD113-NOI', 'JPD123-NOI', 'DEKIRU-NOI'] as const;
+const LA_ANH = /^ai-[a-z0-9-]{3,80}$/;
 
 const coChu = (v: unknown, n = 1): v is string => typeof v === 'string' && v.trim().length >= n;
 
@@ -64,7 +94,11 @@ export function kiemDeNoi(de: DeNoi): string[] {
   const o = de?.id ?? '(không id)';
   if (!/^[a-z0-9-]{3,40}$/.test(String(de?.id ?? ''))) loi.push(`${o}: id phải khớp ^[a-z0-9-]{3,40}$`);
   if (!['en', 'ja', 'zh'].includes(de.nn)) loi.push(`${o}: nn phải là en|ja|zh`);
-  if (!['IELTS', 'HSKK'].includes(de.kyThi)) loi.push(`${o}: kyThi phải là IELTS|HSKK`);
+  if (!(KY_THI_NOI as readonly string[]).includes(de.kyThi)) loi.push(`${o}: kyThi phải là ${KY_THI_NOI.join('|')}`);
+  const laJpd = de.kyThi === 'JPD';
+  if (laJpd && (de.nn !== 'ja' || !(CAP_JPD_NOI as readonly string[]).includes(de.cap))) loi.push(`${o}: đề JPD phải nn ja + cap ${CAP_JPD_NOI.join('|')}`);
+  if (laJpd && !(Number(de.diemTacPhong) >= 0)) loi.push(`${o}: đề JPD phải có diemTacPhong`);
+  if (de.cap === 'DEKIRU-NOI' && !(Number.isInteger(de.bai) && de.bai! >= 1 && de.bai! <= 55)) loi.push(`${o}: đề DEKIRU-NOI phải có bai 1–55`);
   if (!coChu(de.cap) || !coChu(de.ten) || !coChu(de.moTa)) loi.push(`${o}: thiếu cap/ten/moTa`);
   if (!(de.phut > 0 && de.phut <= 40)) loi.push(`${o}: phut 1–40`);
   if (!(de.diemToiDa > 0) || !(de.diemDat >= 0 && de.diemDat <= de.diemToiDa)) loi.push(`${o}: diemDat/diemToiDa không hợp lệ`);
@@ -90,7 +124,20 @@ export function kiemDeNoi(de: DeNoi): string[] {
       if (b.giayNoi !== 0) loi.push(`${ob}: lời kết không chờ trả lời`);
     } else if (!(b.giayNoi >= 5 && b.giayNoi <= 150)) loi.push(`${ob}: giayNoi 5–150`);
     if (b.kieu === 'nhacLai' && !coChu(b.hoi)) loi.push(`${ob}: bước nhắc lại phải có hoi (câu gốc)`);
+    if (b.anh !== undefined && !LA_ANH.test(String(b.anh))) loi.push(`${ob}: anh phải là slug ai-… (a-z0-9-)`);
+    if (b.anh !== undefined && !coChu(b.moTaAnh, 20)) loi.push(`${ob}: bước có ảnh phải có moTaAnh (chữ thay thế)`);
+    if (laJpd && b.kieu === 'hoi' && !b.khongCham) {
+      if (!coChu(b.hoi) || !coChu(b.mau) || !coChu(b.dapAn)) loi.push(`${ob}: câu JPD phải có hoi + mau + dapAn`);
+      if (!(Number(b.diem) > 0 && Number(b.diem) <= 20)) loi.push(`${ob}: câu JPD phải có diem 1–20`);
+    }
   });
+  if (laJpd) {
+    const cham = de.buoc.filter((b) => b.giayNoi > 0 && !b.khongCham);
+    const tong = cham.reduce((a, b) => a + (Number(b.diem) || 0), 0);
+    if (cham.some((b) => b.kieu !== 'hoi')) loi.push(`${o}: đề JPD chỉ có bước hoi được chấm`);
+    if (!de.buoc.some((b) => b.anh)) loi.push(`${o}: đề JPD phải có ít nhất một bước có ảnh`);
+    if (!(tong > 0)) loi.push(`${o}: đề JPD tổng điểm câu = 0`);
+  }
   if (de.buoc[de.buoc.length - 1]!.kieu !== 'ket') loi.push(`${o}: bước cuối phải là lời kết`);
   if (de.buoc.filter((b) => b.kieu === 'ket').length !== 1) loi.push(`${o}: chỉ một lời kết`);
   return loi;
@@ -100,6 +147,7 @@ export function kiemDeNoi(de: DeNoi): string[] {
 export function tomTatDeNoi(de: DeNoi) {
   return {
     id: de.id, nn: de.nn, kyThi: de.kyThi, cap: de.cap, ten: de.ten, moTa: de.moTa, phut: de.phut, diemDat: de.diemDat, diemToiDa: de.diemToiDa,
+    ...(de.bai !== undefined ? { bai: de.bai } : {}),
     soCau: de.buoc.filter((b) => b.giayNoi > 0 && !b.khongCham).length,
     phan: de.phan.map((p) => ({ id: p.id, ten: p.ten, moTa: p.moTa, soCau: de.buoc.filter((b) => b.phan === p.id && b.giayNoi > 0 && !b.khongCham).length })),
   };
@@ -251,7 +299,7 @@ export function tongHskk(nhacLai: number, traLoiNgan: number, traLoiDai: number)
   return Math.round(k(nhacLai) * 0.3 + k(traLoiNgan) * 0.3 + k(traLoiDai) * 0.4);
 }
 
-export interface TieuChiNoi { ma: string; ten: string; diem: number; nhanXet: string }
+export interface TieuChiNoi { ma: string; ten: string; diem: number; nhanXet: string; /** Điểm tối đa của tiêu chí (đề JPD chấm theo điểm thô từng câu); không có = thang 0–100 / band. */ toiDa?: number }
 /** Kết quả chấm gửi app — cùng dáng `KetQuaCham` của cuộc gọi CuongMini (+ lỗi cần sửa). */
 export interface KetQuaThiNoi {
   thang: 'band' | 'diem';
@@ -284,5 +332,151 @@ export function docChamHskk(raw: string): { p2: { diem: number; nhanXet: string 
     p2, p3, nhanXet: s(j.nhanXet, 600),
     goiY: (Array.isArray(j.goiY) ? j.goiY : []).map((x) => s(x, 200)).filter(Boolean).slice(0, 4),
     loi: (Array.isArray(j.loi) ? j.loi : []).map((x) => x as Record<string, unknown>).map((x) => ({ goc: s(x?.goc, 200), sua: s(x?.sua, 200), vi: s(x?.vi, 200) })).filter((x) => x.goc && x.sua).slice(0, 8),
+  };
+}
+
+// ─── JPD (thi nói tiếng Nhật FPT): dựng kịch bản + chấm ─────────
+
+/** Một câu hỏi của đề JPD (nguồn soạn — `content/ctlanguage/de-thi-noi/jpd*.json` dựng bằng `deNoiJpd`). */
+export interface CauJpd { loi: string; hien: string; vi: string; mau: string; dapAn: string }
+export interface NguonNoiJpd {
+  cap: (typeof CAP_JPD_NOI)[number];
+  /** JPD113/123: số đề. DEKIRU-NOI: số thứ tự đề trong bài (1, 2…). */
+  so: number;
+  /** DEKIRU-NOI: số bài Dekiru. */
+  bai?: number;
+  chuDe: string;
+  khongTranh: CauJpd[];
+  tranh: { anh: string; moTa: string; the: string[]; gioiThieu: string; gioiThieuHien: string; cau: CauJpd[] };
+}
+
+const CAU_HINH_JPD = {
+  'JPD113-NOI': { mon: 'JPD113', bai: 'Dekiru 第1–3課', diemKhongTranh: 10, diemTranh: 15, tacPhong: 5, phut: 6, tranhTruoc: false },
+  'JPD123-NOI': { mon: 'JPD123', bai: 'Dekiru 第4–7課', diemKhongTranh: 15, diemTranh: 15, tacPhong: 10, phut: 5, tranhTruoc: true },
+  'DEKIRU-NOI': { mon: 'Dekiru', bai: 'Dekiru', diemKhongTranh: 10, diemTranh: 15, tacPhong: 5, phut: 6, tranhTruoc: false },
+} as const;
+
+const hienCau = (c: CauJpd) => `${c.hien.trim()}\nNghĩa: ${c.vi.trim()}`;
+
+/**
+ * Đề JPD ⇒ kịch bản giám khảo: chào (không chấm) → [JPD113: câu không tranh → giới thiệu tranh → 3 câu tranh]
+ * [JPD123: giới thiệu tranh → câu ① tranh → câu ②③ không tranh] → giám khảo báo hết giờ (người thi cảm ơn — chấm tác phong)
+ * → lời kết. Mỗi bước về tranh mang `anh` + thẻ thông tin (`the.goiY`).
+ */
+export function deNoiJpd(n: NguonNoiJpd): DeNoi {
+  const ch = CAU_HINH_JPD[n.cap];
+  const the = { de: `Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi ${n.tranh.cau.length === 1 ? 'một câu' : `${n.tranh.cau.length} câu`} về tranh này.`, goiY: n.tranh.the };
+  const anh = { anh: n.tranh.anh, moTaAnh: n.tranh.moTa };
+  const pTranh = ch.tranhTruoc ? 'p1' : 'p2', pKhong = ch.tranhTruoc ? 'p2' : 'p1';
+  const khong: BuocNoi[] = n.khongTranh.map((c) => ({
+    phan: pKhong, kieu: 'hoi', loi: c.loi, hoi: c.loi, hien: hienCau(c), mau: c.mau, dapAn: c.dapAn, diem: ch.diemKhongTranh, giayNoi: 40,
+  }));
+  const tranh: BuocNoi[] = [
+    { phan: pTranh, kieu: 'the', loi: n.tranh.gioiThieu, hien: n.tranh.gioiThieuHien, the, ...anh, giayChuanBi: 10, giayNoi: 0 },
+    ...n.tranh.cau.map((c): BuocNoi => ({
+      phan: pTranh, kieu: 'hoi', loi: c.loi, hoi: c.loi, hien: hienCau(c), the, ...anh, mau: c.mau, dapAn: c.dapAn, diem: ch.diemTranh, giayNoi: 40,
+    })),
+  ];
+  const cuoi = 'p2'; // cả hai khuôn đều kết thúc ở phần 2
+  const buoc: BuocNoi[] = [
+    { phan: 'p1', kieu: 'hoi', khongCham: true, giayNoi: 15, loi: 'こんにちは。どうぞ よろしく おねがいします。おなまえは？', hien: 'こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?' },
+    ...(ch.tranhTruoc ? [...tranh, ...khong] : [...khong, ...tranh]),
+    { phan: cuoi, kieu: 'hoi', khongCham: true, giayNoi: 10, loi: 'これで しけんは おわりです。', hien: 'これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)' },
+    { phan: cuoi, kieu: 'ket', giayNoi: 0, loi: 'おつかれさまでした。' },
+  ];
+  const soTranh = n.tranh.cau.length, soKhong = n.khongTranh.length;
+  const theoBai = n.cap === 'DEKIRU-NOI';
+  if (theoBai && !(Number.isInteger(n.bai) && n.bai! > 0)) throw new Error('deNoiJpd: đề DEKIRU-NOI phải có bai');
+  const khuon = `${ch.tranhTruoc ? `câu ① có tranh + ${soKhong} câu không tranh` : `${soKhong} câu không tranh + ${soTranh} câu về một bức tranh`}, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong ${ch.tacPhong} điểm`;
+  return {
+    id: theoBai ? `dekiru-noi-b${n.bai}-${n.so}` : `${ch.mon.toLowerCase()}-noi-de-${n.so}`, nn: 'ja', kyThi: 'JPD', cap: n.cap,
+    ten: theoBai ? `Dekiru Bài ${n.bai} · Nói ${n.so} — ${n.chuDe}` : `${ch.mon} Nói · Đề ${n.so} — ${n.chuDe}`,
+    moTa: (theoBai
+      ? `Luyện nói theo Bài ${n.bai} できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài ${n.bai}, nhấn mẫu câu mới của bài): ${khuon}. Quy về thang 100.`
+      : `Phần hỏi–đáp của bài thi nói ${ch.mon} (${ch.bai}): ${khuon}. Chưa có phần đọc to (Reading). Quy về thang 100.`).slice(0, 300),
+    phut: ch.phut, diemDat: 50, diemToiDa: 100, diemTacPhong: ch.tacPhong, thuTu: theoBai ? n.bai! * 10 + n.so : n.so,
+    ...(theoBai ? { bai: n.bai } : {}), nguon: theoBai ? `dekiru-noi-b${n.bai}` : `${ch.mon.toLowerCase()}-noi`,
+    phan: ch.tranhTruoc
+      ? [
+        { id: 'p1', ten: 'Câu ① · Có tranh', moTa: 'Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh', giayToiDa: 0 },
+        { id: 'p2', ten: 'Câu ②③ · Không tranh', moTa: 'Câu hỏi về bản thân, quê hương, sở thích, dự định', giayToiDa: 0 },
+      ]
+      : [
+        { id: 'p1', ten: 'Câu không tranh', moTa: 'Một câu hỏi về bản thân (ngân hàng 22 câu)', giayToiDa: 0 },
+        { id: 'p2', ten: 'Câu hỏi về tranh', moTa: 'Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます', giayToiDa: 0 },
+      ],
+    buoc,
+  };
+}
+
+/** Lời dặn máy chấm đề JPD + danh sách câu được chấm. `banGhi` = bản ghi ĐẦY ĐỦ (cả bước chào/cảm ơn — để chấm tác phong). */
+export function deBaiChamJpd(de: DeNoi, banGhi: BanGhiNoi[]): { system: string; user: string; cau: { buoc: number; toiDa: number; coTraLoi: boolean }[] } {
+  const theo = new Map(banGhi.map((x) => [x.buoc, x]));
+  const cau = de.buoc.map((b, i) => ({ b, i })).filter((x) => x.b.giayNoi > 0 && !x.b.khongCham)
+    .map((x) => ({ buoc: x.i, toiDa: Number(x.b.diem) || 0, coTraLoi: !!theo.get(x.i)?.text.trim(), b: x.b }));
+  const tranhDaIn = new Set<string>();
+  const dong: string[] = [];
+  for (const c of cau) {
+    if (c.b.anh && !tranhDaIn.has(c.b.anh)) {
+      tranhDaIn.add(c.b.anh);
+      dong.push(`[TRANH] ${c.b.moTaAnh ?? ''}${c.b.the?.goiY?.length ? `\n[THẺ IN KÈM TRANH] ${c.b.the.goiY.join(' · ')}` : ''}`);
+    }
+    const tl = theo.get(c.buoc);
+    dong.push(`<câu buoc=${c.buoc} toiDa=${c.toiDa} ${c.b.anh ? 'có tranh' : 'không tranh'}>\nHỏi: ${c.b.hoi ?? c.b.loi}\nĐáp án mẫu: ${c.b.mau ?? ''}\nBắt buộc có: ${c.b.dapAn ?? ''}\nNgười thi trả lời (${tl?.giay ?? 0}s): ${tl?.text.trim() || '(không trả lời)'}`);
+  }
+  const chao = de.buoc.map((b, i) => ({ b, i })).filter((x) => x.b.khongCham && x.b.giayNoi > 0)
+    .map((x) => `Giám khảo: ${x.b.loi}\nNgười thi: ${theo.get(x.i)?.text.trim() || '(im lặng)'}`);
+  const tp = Number(de.diemTacPhong) || 0;
+  const system = [
+    `Bạn là giám thị chấm thi nói ${de.cap === 'DEKIRU-NOI' ? `(đề luyện theo Bài ${de.bai} できる日本語 — nhận xét chú ý mẫu câu mới của bài)` : de.cap.replace('-NOI', '')} (tiếng Nhật sơ cấp, giáo trình できる日本語) của Đại học FPT — nghiêm túc, công bằng, tử tế. Người thi là sinh viên Việt Nam. Câu trả lời là CHỮ do máy nghe ra: chữ Hán/kana/số Ả Rập có thể lẫn lộn, có thể sai chữ đồng âm — KHÔNG trừ điểm vì cách viết, chỉ xét điều người thi đã NÓI.`,
+    'Chấm từng câu theo phiếu chấm của trường (điểm thô, tối đa = toiDa của câu):',
+    '1. Không trả lời / im lặng ⇒ 0.',
+    '2. Sai thông tin (trái với tranh/thẻ hoặc với đáp án bắt buộc), trả lời sang câu khác, nói ngược nghĩa ⇒ 0 điểm cả câu. Câu không tranh: mọi thông tin cá nhân hợp lý đều đúng, miễn trả lời ĐÚNG câu được hỏi.',
+    '3. Lỗi không làm đổi nghĩa (câu Có/Không mà thiếu はい／いいえ; trả lời một từ trần không có です/ます; thiếu một phần thông tin phụ) ⇒ trừ tối đa 5.',
+    '4. Đúng ngữ pháp, hiểu câu hỏi nhưng dùng SAI TỪ VỰNG ⇒ tối đa 3 điểm.',
+    '5. Mỗi trợ từ sai ⇒ −2. Chia sai động từ/tính từ ⇒ −2.',
+    '6. Lưu loát + phát âm 2 điểm mỗi câu: trừ khi chữ nghe ra cho thấy đọc sai biến âm số (さんかい thay さんがい, ろくひゃく thay ろっぴゃく, きゅうじ thay くじ…), xen tiếng Việt/tiếng Anh, hoặc câu đứt đoạn khó hiểu. Từ đệm ええと／あのう không trừ.',
+    '7. Câu ngắn nhưng đủ ý, đúng ngữ pháp (ví dụ「さんがいです。」cho câu hỏi tầng) vẫn được tối đa.',
+    `Tác phong (tối đa ${tp}): chào bằng tiếng Nhật lúc đầu buổi (こんにちは／よろしく おねがいします, nói tên) và cảm ơn lúc kết thúc (ありがとうございました／しつれいしました)${tp > 5 ? ', cộng độ trôi chảy chung của cả buổi' : ''}. Chào bằng tiếng Việt/tiếng Anh hoặc im lặng ⇒ mất phần đó.`,
+    'Trả về DUY NHẤT một JSON: {"cau":[{"buoc":số,"diem":số,"nhanXet":"1 câu tiếng Việt: đúng/sai gì, trừ vì sao"}],"tacPhong":{"diem":số,"nhanXet":"1 câu tiếng Việt"},"nhanXet":"2 câu tổng quát tiếng Việt","goiY":["3 việc cụ thể để lên điểm"],"loi":[{"goc":"câu người thi nói sai","sua":"câu đúng","vi":"lý do ngắn tiếng Việt"}]}. Mảng "cau" có ĐỦ mọi buoc được chấm.',
+  ].join('\n');
+  return { system, user: [...chao.slice(0, 1), ...dong, ...chao.slice(1)].join('\n\n'), cau: cau.map(({ buoc, toiDa, coTraLoi }) => ({ buoc, toiDa, coTraLoi })) };
+}
+
+/** Đọc JSON model chấm đề JPD ⇒ kết quả (điểm câu kẹp 0…toiDa; câu không trả lời luôn 0; tổng quy thang 100). null = hỏng. */
+export function docChamJpd(raw: string, de: DeNoi, cau: { buoc: number; toiDa: number; coTraLoi: boolean }[]): KetQuaThiNoi | null {
+  const a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  let j: Record<string, unknown>;
+  try { j = JSON.parse(raw.slice(a, b + 1)) as Record<string, unknown>; } catch { return null; }
+  const theo = new Map<number, Record<string, unknown>>();
+  for (const x of Array.isArray(j.cau) ? j.cau : []) {
+    const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>;
+    if (Number.isInteger(Number(o.buoc))) theo.set(Number(o.buoc), o);
+  }
+  const kep = (v: unknown, max: number) => { const d = Number(v); return Number.isFinite(d) ? Math.round(Math.min(max, Math.max(0, d)) * 2) / 2 : NaN; };
+  const tieuChi: TieuChiNoi[] = [];
+  let so = 0;
+  for (const c of cau) {
+    const bc = de.buoc[c.buoc]!;
+    so++;
+    const ten = `Câu ${so} · ${bc.anh ? 'có tranh' : 'không tranh'}`;
+    if (!c.coTraLoi) { tieuChi.push({ ma: `cau_${so}`, ten, diem: 0, toiDa: c.toiDa, nhanXet: 'Bạn chưa trả lời câu này.' }); continue; }
+    const o = theo.get(c.buoc);
+    const d = kep(o?.diem, c.toiDa);
+    if (!o || Number.isNaN(d)) return null;
+    tieuChi.push({ ma: `cau_${so}`, ten, diem: d, toiDa: c.toiDa, nhanXet: s(o.nhanXet, 300) });
+  }
+  const tpMax = Number(de.diemTacPhong) || 0;
+  const tpRaw = (j.tacPhong && typeof j.tacPhong === 'object' ? j.tacPhong : {}) as Record<string, unknown>;
+  const tp = kep(tpRaw.diem, tpMax);
+  tieuChi.push({ ma: 'tac_phong', ten: 'Tác phong · chào hỏi', diem: Number.isNaN(tp) ? 0 : tp, toiDa: tpMax, nhanXet: s(tpRaw.nhanXet, 300) });
+  const max = tieuChi.reduce((x, t) => x + (t.toiDa ?? 0), 0);
+  const tong = max > 0 ? Math.round((tieuChi.reduce((x, t) => x + t.diem, 0) / max) * 100) : 0;
+  return {
+    thang: 'diem', tong, dat: tong >= de.diemDat, tieuChi, nhanXet: s(j.nhanXet, 600),
+    goiY: (Array.isArray(j.goiY) ? j.goiY : []).map((x) => s(x, 200)).filter(Boolean).slice(0, 4),
+    loi: (Array.isArray(j.loi) ? j.loi : []).map((x) => x as Record<string, unknown>).map((x) => ({ goc: s(x?.goc, 200), sua: s(x?.sua, 200), vi: s(x?.vi, 200) })).filter((x) => x.goc && x.sua).slice(0, 8),
+    phatAm: 'chu',
   };
 }

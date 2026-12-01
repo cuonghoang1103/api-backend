@@ -17,10 +17,29 @@ import { isAiAvailable, llmComplete } from '../interview/llm/index.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
 
+/**
+ * Thang nhận xét cho khoá Nền tảng A0 (`muc: 'a0'`, 01/12/2026): người học từ số 0, rất sợ nói. Band IELTS ở mức này
+ * luôn ra 2–3 ⇒ chỉ làm nản; thay bằng: khen điều làm được, sửa tối đa 2 lỗi, đưa câu mẫu ngắn nói lại được ngay.
+ */
+const HE_THONG_A0 = [
+  'Bạn là giáo viên tiếng Anh kiên nhẫn cho người Việt mới bắt đầu từ SỐ 0 (A0), họ rất sợ nói. Trả lời bằng TIẾNG VIỆT, ngắn.',
+  'Được dùng **đậm**. App dựng markdown thật.',
+  'Bạn nhận BẢN PHIÊN ÂM câu trả lời, không nghe được giọng thật ⇒ KHÔNG nhận xét phát âm.',
+  'TUYỆT ĐỐI KHÔNG cho band IELTS, không cho điểm số, không nhắc tiêu chí thi.',
+  'Viết đúng 4 phần:',
+  '  1. "✅ Làm được": 1–2 điều cụ thể người học đã làm đúng (trích câu của họ).',
+  '  2. "🔧 Sửa": TỐI ĐA 2 lỗi quan trọng nhất (ngữ pháp/từ sai làm đổi nghĩa hoặc trả lời lạc câu hỏi). Mỗi lỗi:',
+  '     ~~câu sai~~ → **câu đúng** + một câu giải thích dễ hiểu. Không có lỗi thì ghi "Không có lỗi cần sửa".',
+  '  3. "🗣️ Nói lại thế này": 2–3 câu tiếng Anh NGẮN, đơn giản (mức A1), giữ đúng ý của người học, kèm nghĩa tiếng Việt.',
+  '  4. Một câu động viên ngắn, cụ thể (không sáo rỗng).',
+  'Nếu câu trả lời không liên quan câu hỏi: nói nhẹ nhàng câu hỏi muốn gì, rồi đưa câu mẫu.',
+].join('\n');
+
 export async function chamBaiNoi(
   userId: number,
-  input: { audio: Buffer; filename: string; mimetype: string; cauHoi?: string; part?: string },
+  input: { audio: Buffer; filename: string; mimetype: string; cauHoi?: string; part?: string; muc?: 'a0' },
 ) {
+  const a0 = input.muc === 'a0';
   if (!input.audio?.length) throw new BadRequestError('Thiếu audio');
 
   let chu = '';
@@ -30,7 +49,9 @@ export async function chamBaiNoi(
       language: 'en',
       // Gợi ý cho Whisper biết đây là câu trả lời IELTS — nó bớt phiên âm
       // nhầm tên riêng và thuật ngữ thành từ thông dụng gần giống.
-      hints: input.cauHoi ? `IELTS Speaking answer. Question: ${input.cauHoi}` : 'IELTS Speaking answer.',
+      hints: a0
+        ? (input.cauHoi ? `Short beginner English answer. Question: ${input.cauHoi}` : 'Short beginner English answer.')
+        : input.cauHoi ? `IELTS Speaking answer. Question: ${input.cauHoi}` : 'IELTS Speaking answer.',
       detail: true,
     });
     chu = (tr.text ?? '').trim();
@@ -39,7 +60,8 @@ export async function chamBaiNoi(
     // Nên phải tự nhận ra clip rỗng, nếu không người học im lặng 30 giây vẫn
     // nhận về một bài chấm nghiêm túc cho câu họ chưa từng nói.
     const im = (tr as { noSpeechProb?: number }).noSpeechProb;
-    imLang = chu.length < 8 || (typeof im === 'number' && im > 0.6);
+    // Người mới (A0) trả lời rất ngắn ("I'm Nam." = 8 ký tự) ⇒ ngưỡng chữ thấp hơn, vẫn giữ ngưỡng im lặng của Whisper.
+    imLang = chu.length < (a0 ? 3 : 8) || (typeof im === 'number' && im > 0.6);
   } catch (e) {
     logger.error('[ielts] phiên âm hỏng', { error: (e as Error).message });
     return { chu: null, ketQua: null, lyDo: 'stt_unavailable' as const };
@@ -61,7 +83,7 @@ export async function chamBaiNoi(
     feature: 'chat',
     userId,
     maxTokens: 1000,
-    system: [
+    system: a0 ? HE_THONG_A0 : [
       'Bạn là giám khảo IELTS Speaking. Trả lời bằng TIẾNG VIỆT.',
       'Được dùng **đậm** cho tên tiêu chí và band. App dựng markdown thật.',
       '',
@@ -78,7 +100,7 @@ export async function chamBaiNoi(
     ].join('\n'),
     messages: [{
       role: 'user',
-      content: `Phần: ${input.part ?? 'Part 1'}\n`
+      content: (a0 ? 'Mức: người mới bắt đầu (A0)\n' : `Phần: ${input.part ?? 'Part 1'}\n`)
         + `Câu hỏi: ${String(input.cauHoi ?? '(không rõ)').slice(0, 600)}\n\n`
         + `Bản phiên âm câu trả lời:\n${chu.slice(0, 6000)}`,
     }],

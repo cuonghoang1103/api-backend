@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b15-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 15 · Nói 2 — Chợ đồ cũ ngoài trời & dự đoán thời tiết — ～たら · ～ても · たぶん／きっと～と思います",
+ "moTa": "Luyện nói theo Bài 15 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 15, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 152,
+ "bai": 15,
+ "nguon": "dekiru-noi-b15",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "あなたは雨が降っても、学校へ行きますか。",
+   "hoi": "あなたは雨が降っても、学校へ行きますか。",
+   "hien": "あなたは雨（あめ）が降（ふ）っても、学校へ行きますか。\nNghĩa: Dù trời mưa bạn vẫn đi học chứ?",
+   "mau": "はい、雨が降っても、毎日学校へ行きます。",
+   "dapAn": "bắt đầu はい／いいえ + dùng 雨が降っても、〜 (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "イベント：フリーマーケット",
+     "つよいあめ：ちゅうし",
+     "すこしのあめ：ある",
+     "そら：くもり（とてもくらい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-2",
+   "moTaAnh": "Chợ đồ cũ cuối tuần tổ chức ngoài trời trong công viên dưới bầu trời mây xám rất tối. Có nhiều gian hàng mái che sọc màu bày quần áo, túi xách, sách và đồ nhỏ. Phía trước bên trái, hai bạn trẻ (nam áo khoác xanh dương, nữ áo len hồng) đứng gần gian hàng đang ngước lên nhìn đám mây đen với vẻ hơi lo lắng. Thẻ thông tin: sự kiện chợ đồ cũ (フリーマーケット); mưa to thì huỷ (ちゅうし); mưa nhỏ thì vẫn tổ chức (ある); bầu trời nhiều mây và rất tối.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "強い雨が降ったら、フリーマーケットはどうなりますか。",
+   "hoi": "強い雨が降ったら、フリーマーケットはどうなりますか。",
+   "hien": "強（つよ）い雨（あめ）が降（ふ）ったら、フリーマーケットはどうなりますか。\nNghĩa: Nếu trời mưa to thì chợ đồ cũ sẽ thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "イベント：フリーマーケット",
+     "つよいあめ：ちゅうし",
+     "すこしのあめ：ある",
+     "そら：くもり（とてもくらい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-2",
+   "moTaAnh": "Chợ đồ cũ cuối tuần tổ chức ngoài trời trong công viên dưới bầu trời mây xám rất tối. Có nhiều gian hàng mái che sọc màu bày quần áo, túi xách, sách và đồ nhỏ. Phía trước bên trái, hai bạn trẻ (nam áo khoác xanh dương, nữ áo len hồng) đứng gần gian hàng đang ngước lên nhìn đám mây đen với vẻ hơi lo lắng. Thẻ thông tin: sự kiện chợ đồ cũ (フリーマーケット); mưa to thì huỷ (ちゅうし); mưa nhỏ thì vẫn tổ chức (ある); bầu trời nhiều mây và rất tối.",
+   "mau": "強い雨が降ったら、フリーマーケットは中止になります。",
+   "dapAn": "強い雨が降ったら、中止です／中止になります (dùng ～たら)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、少し雨が降っても、フリーマーケットはありますか。",
+   "hoi": "つぎに、少し雨が降っても、フリーマーケットはありますか。",
+   "hien": "つぎに、少（すこ）し雨（あめ）が降（ふ）っても、フリーマーケットはありますか。\nNghĩa: Tiếp theo, dù trời mưa một chút thì chợ đồ cũ vẫn có chứ?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "イベント：フリーマーケット",
+     "つよいあめ：ちゅうし",
+     "すこしのあめ：ある",
+     "そら：くもり（とてもくらい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-2",
+   "moTaAnh": "Chợ đồ cũ cuối tuần tổ chức ngoài trời trong công viên dưới bầu trời mây xám rất tối. Có nhiều gian hàng mái che sọc màu bày quần áo, túi xách, sách và đồ nhỏ. Phía trước bên trái, hai bạn trẻ (nam áo khoác xanh dương, nữ áo len hồng) đứng gần gian hàng đang ngước lên nhìn đám mây đen với vẻ hơi lo lắng. Thẻ thông tin: sự kiện chợ đồ cũ (フリーマーケット); mưa to thì huỷ (ちゅうし); mưa nhỏ thì vẫn tổ chức (ある); bầu trời nhiều mây và rất tối.",
+   "mau": "はい、少し雨が降っても、フリーマーケットはあります。",
+   "dapAn": "はい + 少し雨が降っても、あります (dùng ～ても)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、空がとても暗いですね。これから雨が降ると思いますか。「たぶん」か「きっと」を使って言ってください。",
+   "hoi": "つぎに、空がとても暗いですね。これから雨が降ると思いますか。「たぶん」か「きっと」を使って言ってください。",
+   "hien": "つぎに、空（そら）がとても暗（くら）いですね。これから雨（あめ）が降（ふ）ると思（おも）いますか。「たぶん」か「きっと」を使（つか）って言ってください。\nNghĩa: Tiếp theo, bầu trời rất tối nhỉ. Bạn có nghĩ sắp mưa không? Hãy dùng 「たぶん」 hoặc 「きっと」 để nói.",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "イベント：フリーマーケット",
+     "つよいあめ：ちゅうし",
+     "すこしのあめ：ある",
+     "そら：くもり（とてもくらい）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b15-2",
+   "moTaAnh": "Chợ đồ cũ cuối tuần tổ chức ngoài trời trong công viên dưới bầu trời mây xám rất tối. Có nhiều gian hàng mái che sọc màu bày quần áo, túi xách, sách và đồ nhỏ. Phía trước bên trái, hai bạn trẻ (nam áo khoác xanh dương, nữ áo len hồng) đứng gần gian hàng đang ngước lên nhìn đám mây đen với vẻ hơi lo lắng. Thẻ thông tin: sự kiện chợ đồ cũ (フリーマーケット); mưa to thì huỷ (ちゅうし); mưa nhỏ thì vẫn tổ chức (ある); bầu trời nhiều mây và rất tối.",
+   "mau": "はい、たぶん雨が降ると思います。",
+   "dapAn": "はい + たぶん／きっと雨が降ると思います (dùng たぶん／きっと + 普通形＋と思います)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

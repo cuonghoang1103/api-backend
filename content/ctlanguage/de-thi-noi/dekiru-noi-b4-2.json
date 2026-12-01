@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b4-2",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 4 · Nói 2 — Thời tiết theo mùa & cảm nhận quán xá, đồ ăn (ポイント 24, 26, 27, 33, 35)",
+ "moTa": "Luyện nói theo Bài 4 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 4, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 42,
+ "bai": 4,
+ "nguon": "dekiru-noi-b4",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "ハノイの夏はどうですか。",
+   "hoi": "ハノイの夏はどうですか。",
+   "hien": "ハノイの夏（なつ）はどうですか。\nNghĩa: Mùa hè ở Hà Nội như thế nào?",
+   "mau": "ハノイの夏はとても暑いです。そして、雨が多いです。",
+   "dapAn": "dùng tính từ miêu tả thời tiết mùa hè ở Hà Nội (ví dụ: とても暑い, 雨が多い) với phó từ mức độ hoặc nối câu bằng そして／が",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見（み）てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：さっぽろの きっさてん",
+     "さっぽろの 夏（なつ）：22℃（すずしい）",
+     "さっぽろの 冬（ふゆ）：-5℃（とても さむい・ゆき おおい）",
+     "メロン：すこし たかい ／ とても あまい・おいしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b4-2",
+   "moTaAnh": "Sân hiên quán cà phê ngoài trời rất yên tĩnh ở Sapporo, hầu hết các bàn đều trống, chỉ có một cô gái trẻ ngồi thưởng thức hai miếng dưa lưới tươi và một ly cà phê đá dưới nắng nhẹ mùa hè. Thẻ ghi: quán cà phê ở Sapporo; mùa hè Sapporo 22 độ (mát mẻ); mùa đông -5 độ (rất lạnh, nhiều tuyết); dưa lưới hơi đắt nhưng rất ngọt và ngon.",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "さっぽろの夏は暑いですか。冬はどうですか。",
+   "hoi": "さっぽろの夏は暑いですか。冬はどうですか。",
+   "hien": "さっぽろの夏（なつ）は暑（あつ）いですか。冬（ふゆ）はどうですか。\nNghĩa: Mùa hè ở Sapporo có nóng không? Còn mùa đông thì thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：さっぽろの きっさてん",
+     "さっぽろの 夏（なつ）：22℃（すずしい）",
+     "さっぽろの 冬（ふゆ）：-5℃（とても さむい・ゆき おおい）",
+     "メロン：すこし たかい ／ とても あまい・おいしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b4-2",
+   "moTaAnh": "Sân hiên quán cà phê ngoài trời rất yên tĩnh ở Sapporo, hầu hết các bàn đều trống, chỉ có một cô gái trẻ ngồi thưởng thức hai miếng dưa lưới tươi và một ly cà phê đá dưới nắng nhẹ mùa hè. Thẻ ghi: quán cà phê ở Sapporo; mùa hè Sapporo 22 độ (mát mẻ); mùa đông -5 độ (rất lạnh, nhiều tuyết); dưa lưới hơi đắt nhưng rất ngọt và ngon.",
+   "mau": "いいえ、夏はあまり暑くないです。冬はとても寒いです。",
+   "dapAn": "bắt đầu bằng いいえ + phủ định tính từ い (あまり暑くないです / 涼しいです) và miêu tả mùa đông とても寒いです (có thể thêm 雪が多いです)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、このきっさてんはにぎやかですか。",
+   "hoi": "つぎに、このきっさてんはにぎやかですか。",
+   "hien": "つぎに、このきっさてんはにぎやかですか。\nNghĩa: Tiếp theo, quán cà phê này có náo nhiệt không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：さっぽろの きっさてん",
+     "さっぽろの 夏（なつ）：22℃（すずしい）",
+     "さっぽろの 冬（ふゆ）：-5℃（とても さむい・ゆき おおい）",
+     "メロン：すこし たかい ／ とても あまい・おいしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b4-2",
+   "moTaAnh": "Sân hiên quán cà phê ngoài trời rất yên tĩnh ở Sapporo, hầu hết các bàn đều trống, chỉ có một cô gái trẻ ngồi thưởng thức hai miếng dưa lưới tươi và một ly cà phê đá dưới nắng nhẹ mùa hè. Thẻ ghi: quán cà phê ở Sapporo; mùa hè Sapporo 22 độ (mát mẻ); mùa đông -5 độ (rất lạnh, nhiều tuyết); dưa lưới hơi đắt nhưng rất ngọt và ngon.",
+   "mau": "いいえ、にぎやかじゃありません。とても静かです。",
+   "dapAn": "bắt đầu bằng いいえ + phủ định tính từ な (にぎやかじゃありません) + 静かです",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、このメロンはどうですか。",
+   "hoi": "つぎに、このメロンはどうですか。",
+   "hien": "つぎに、このメロンはどうですか。\nNghĩa: Tiếp theo, dưa lưới này thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "ばしょ：さっぽろの きっさてん",
+     "さっぽろの 夏（なつ）：22℃（すずしい）",
+     "さっぽろの 冬（ふゆ）：-5℃（とても さむい・ゆき おおい）",
+     "メロン：すこし たかい ／ とても あまい・おいしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b4-2",
+   "moTaAnh": "Sân hiên quán cà phê ngoài trời rất yên tĩnh ở Sapporo, hầu hết các bàn đều trống, chỉ có một cô gái trẻ ngồi thưởng thức hai miếng dưa lưới tươi và một ly cà phê đá dưới nắng nhẹ mùa hè. Thẻ ghi: quán cà phê ở Sapporo; mùa hè Sapporo 22 độ (mát mẻ); mùa đông -5 độ (rất lạnh, nhiều tuyết); dưa lưới hơi đắt nhưng rất ngọt và ngon.",
+   "mau": "このメロンは少し高いですが、とても甘いです。",
+   "dapAn": "dùng 少し高い + が + とても甘い (hoặc とてもおいしい) thể hiện hai vế tương phản",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

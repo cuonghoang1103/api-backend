@@ -1,0 +1,149 @@
+{
+ "id": "dekiru-noi-b11-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 11 · Nói 1 — Sinh hoạt hằng ngày & ngày nghỉ — Vています · VたりVたりします · N1は〜が、N2は〜",
+ "moTa": "Luyện nói theo Bài 11 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 11, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 111,
+ "bai": 11,
+ "nguon": "dekiru-noi-b11",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "休みの日、たいてい何をしますか。",
+   "hoi": "休みの日、たいてい何をしますか。",
+   "hien": "休みの日、たいてい何をしますか。\nNghĩa: Ngày nghỉ bạn thường làm gì?",
+   "mau": "休みの日は、たいてい友達とカフェで話したり、うちで映画を見たりします。",
+   "dapAn": "dùng VたりVたりします kể ít nhất 2 hoạt động ngày nghỉ (trọn câu です/ます)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マリアさん（ひとりぐらし）",
+     "まいあさ：ジョギング",
+     "やすみのひ：ざっしをよむ・こうえんをさんぽする",
+     "はじめ：さびしい → いま：たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b11-1",
+   "moTaAnh": "Phòng sống một mình sáng sủa của bạn nữ tên Maria (tóc nâu ngang vai, áo nỉ xanh nhạt, cười vui, đang ngồi viết ở bàn bên trái cạnh cửa sổ). Bên phải gần cửa có đôi giày chạy bộ màu cam và bình nước. Ở giữa phòng có bàn thấp trước ghế sofa màu be, trên bàn có quyển tạp chí và cốc. Thẻ thông tin: Maria sống một mình; mỗi sáng chạy bộ (ジョギング); ngày nghỉ đọc tạp chí và đi dạo công viên; ban đầu buồn/cô đơn (さびしい) nhưng bây giờ vui (たのしい).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "マリアさんは毎朝何をしていますか。",
+   "hoi": "マリアさんは毎朝何をしていますか。",
+   "hien": "マリアさんは毎朝（まいあさ）何をしていますか。\nNghĩa: Mỗi sáng Maria làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マリアさん（ひとりぐらし）",
+     "まいあさ：ジョギング",
+     "やすみのひ：ざっしをよむ・こうえんをさんぽする",
+     "はじめ：さびしい → いま：たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b11-1",
+   "moTaAnh": "Phòng sống một mình sáng sủa của bạn nữ tên Maria (tóc nâu ngang vai, áo nỉ xanh nhạt, cười vui, đang ngồi viết ở bàn bên trái cạnh cửa sổ). Bên phải gần cửa có đôi giày chạy bộ màu cam và bình nước. Ở giữa phòng có bàn thấp trước ghế sofa màu be, trên bàn có quyển tạp chí và cốc. Thẻ thông tin: Maria sống một mình; mỗi sáng chạy bộ (ジョギング); ngày nghỉ đọc tạp chí và đi dạo công viên; ban đầu buồn/cô đơn (さびしい) nhưng bây giờ vui (たのしい).",
+   "mau": "マリアさんは毎朝ジョギングをしています。",
+   "dapAn": "ジョギングをしています (dùng Vています diễn tả thói quen)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、マリアさんは休みの日、何をしますか。",
+   "hoi": "つぎに、マリアさんは休みの日、何をしますか。",
+   "hien": "つぎに、マリアさんは休みの日、何をしますか。\nNghĩa: Tiếp theo, vào ngày nghỉ Maria làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マリアさん（ひとりぐらし）",
+     "まいあさ：ジョギング",
+     "やすみのひ：ざっしをよむ・こうえんをさんぽする",
+     "はじめ：さびしい → いま：たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b11-1",
+   "moTaAnh": "Phòng sống một mình sáng sủa của bạn nữ tên Maria (tóc nâu ngang vai, áo nỉ xanh nhạt, cười vui, đang ngồi viết ở bàn bên trái cạnh cửa sổ). Bên phải gần cửa có đôi giày chạy bộ màu cam và bình nước. Ở giữa phòng có bàn thấp trước ghế sofa màu be, trên bàn có quyển tạp chí và cốc. Thẻ thông tin: Maria sống một mình; mỗi sáng chạy bộ (ジョギング); ngày nghỉ đọc tạp chí và đi dạo công viên; ban đầu buồn/cô đơn (さびしい) nhưng bây giờ vui (たのしい).",
+   "mau": "マリアさんは休みの日、雑誌を読んだり、公園を散歩したりします。",
+   "dapAn": "雑誌を読んだり、公園を散歩したりします (dùng VたりVたりします với đủ 2 hoạt động, đúng trợ từ 公園を散歩する)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、マリアさんは一人暮らしを始めました。初めはどうでしたか。今はどうですか。",
+   "hoi": "つぎに、マリアさんは一人暮らしを始めました。初めはどうでしたか。今はどうですか。",
+   "hien": "つぎに、マリアさんは一人暮らし（ひとりぐらし）を始（はじ）めました。初（はじ）めはどうでしたか。今はどうですか。\nNghĩa: Tiếp theo, Maria đã bắt đầu sống một mình. Lúc đầu thì thế nào? Bây giờ thì thế nào?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "マリアさん（ひとりぐらし）",
+     "まいあさ：ジョギング",
+     "やすみのひ：ざっしをよむ・こうえんをさんぽする",
+     "はじめ：さびしい → いま：たのしい"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b11-1",
+   "moTaAnh": "Phòng sống một mình sáng sủa của bạn nữ tên Maria (tóc nâu ngang vai, áo nỉ xanh nhạt, cười vui, đang ngồi viết ở bàn bên trái cạnh cửa sổ). Bên phải gần cửa có đôi giày chạy bộ màu cam và bình nước. Ở giữa phòng có bàn thấp trước ghế sofa màu be, trên bàn có quyển tạp chí và cốc. Thẻ thông tin: Maria sống một mình; mỗi sáng chạy bộ (ジョギング); ngày nghỉ đọc tạp chí và đi dạo công viên; ban đầu buồn/cô đơn (さびしい) nhưng bây giờ vui (たのしい).",
+   "mau": "初めは寂しかったですが、今は楽しいです。",
+   "dapAn": "初めは寂しかったですが、今は楽しいです (dùng mẫu đối chiếu N1は〜が、N2は〜 và chia đúng quá khứ 寂しかった)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

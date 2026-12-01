@@ -1,0 +1,141 @@
+{
+ "id": "dekiru-noi-b10-1",
+ "nn": "ja",
+ "kyThi": "JPD",
+ "cap": "DEKIRU-NOI",
+ "ten": "Dekiru Bài 10 · Nói 1 — Tham quan sở thú — cảnh tượng trước mắt, nhìn thấy gì và nội quy cấm (NがVています・見えます・Vてもいいですか・Vないでください)",
+ "moTa": "Luyện nói theo Bài 10 できる日本語 (chỉ dùng ngữ pháp, từ vựng tới hết Bài 10, nhấn mẫu câu mới của bài): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Quy về thang 100.",
+ "phut": 6,
+ "diemDat": 50,
+ "diemToiDa": 100,
+ "diemTacPhong": 5,
+ "thuTu": 101,
+ "bai": 10,
+ "nguon": "dekiru-noi-b10",
+ "phan": [
+  {
+   "id": "p1",
+   "ten": "Câu không tranh",
+   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+   "giayToiDa": 0
+  },
+  {
+   "id": "p2",
+   "ten": "Câu hỏi về tranh",
+   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+   "giayToiDa": 0
+  }
+ ],
+ "buoc": [
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 15,
+   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+  },
+  {
+   "phan": "p1",
+   "kieu": "hoi",
+   "loi": "ハノイは冬、どうなりますか。",
+   "hoi": "ハノイは冬、どうなりますか。",
+   "hien": "ハノイは冬（ふゆ）、どうなりますか。\nNghĩa: Ở Hà Nội vào mùa đông thời tiết/mọi thứ trở nên thế nào?",
+   "mau": "ハノイは冬、とても寒くなります。そして、5時ごろ暗くなります。",
+   "dapAn": "dùng đúng mẫu イA-くなります hoặc ナA/Nになります (như 寒くなります, 暗くなります)",
+   "diem": 10,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "the",
+   "loi": "では、この絵を見てください。",
+   "hien": "では、この絵（え）を見てください。",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "動物（どうぶつ）えん の ルール①：サルに えさ（×）",
+     "動物（どうぶつ）えん の ルール②：写真（しゃしん）（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-1",
+   "moTaAnh": "Quang cảnh một sở thú ngoài trời nắng đẹp. Bên trái trong chuồng có hàng rào gỗ, một con khỉ nâu đang ngồi trên tảng đá ăn quả chuối vàng. Bên phải có hai con chim cánh cụt đang bơi trong hồ nước xanh. Trên bầu trời có hai con chim trắng đang bay. Phía sau hàng cây xanh ở nền sau sở thú có một vòng đu quay khổng lồ nhiều màu sắc hiện rõ. Thẻ thông tin ghi nội quy sở thú: cho khỉ ăn thức ăn (×), chụp ảnh (○).",
+   "giayChuanBi": 10,
+   "giayNoi": 0
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "見てください。今、サルは何をしていますか。",
+   "hoi": "見てください。今、サルは何をしていますか。",
+   "hien": "見てください。今、サルは何をしていますか。\nNghĩa: Hãy nhìn kìa. Bây giờ con khỉ đang làm gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "動物（どうぶつ）えん の ルール①：サルに えさ（×）",
+     "動物（どうぶつ）えん の ルール②：写真（しゃしん）（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-1",
+   "moTaAnh": "Quang cảnh một sở thú ngoài trời nắng đẹp. Bên trái trong chuồng có hàng rào gỗ, một con khỉ nâu đang ngồi trên tảng đá ăn quả chuối vàng. Bên phải có hai con chim cánh cụt đang bơi trong hồ nước xanh. Trên bầu trời có hai con chim trắng đang bay. Phía sau hàng cây xanh ở nền sau sở thú có một vòng đu quay khổng lồ nhiều màu sắc hiện rõ. Thẻ thông tin ghi nội quy sở thú: cho khỉ ăn thức ăn (×), chụp ảnh (○).",
+   "mau": "今、サルがバナナを食べています。",
+   "dapAn": "サルがバナナを食べています (dùng đúng trợ từ が tả cảnh tượng trước mắt và バナナを食べています)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、動物園の後ろに何が見えますか。",
+   "hoi": "つぎに、動物園の後ろに何が見えますか。",
+   "hien": "つぎに、動物園（どうぶつえん）の後（うし）ろに何が見えますか。\nNghĩa: Tiếp theo, phía sau sở thú nhìn thấy cái gì?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "動物（どうぶつ）えん の ルール①：サルに えさ（×）",
+     "動物（どうぶつ）えん の ルール②：写真（しゃしん）（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-1",
+   "moTaAnh": "Quang cảnh một sở thú ngoài trời nắng đẹp. Bên trái trong chuồng có hàng rào gỗ, một con khỉ nâu đang ngồi trên tảng đá ăn quả chuối vàng. Bên phải có hai con chim cánh cụt đang bơi trong hồ nước xanh. Trên bầu trời có hai con chim trắng đang bay. Phía sau hàng cây xanh ở nền sau sở thú có một vòng đu quay khổng lồ nhiều màu sắc hiện rõ. Thẻ thông tin ghi nội quy sở thú: cho khỉ ăn thức ăn (×), chụp ảnh (○).",
+   "mau": "動物園の後ろに観覧車が見えます。",
+   "dapAn": "観覧車が見えます (đúng từ vựng 観覧車 và trợ từ が với 見えます)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "loi": "つぎに、サルにえさをやってもいいですか。",
+   "hoi": "つぎに、サルにえさをやってもいいですか。",
+   "hien": "つぎに、サルにえさをやってもいいですか。\nNghĩa: Tiếp theo, tôi cho khỉ ăn thức ăn có được không?",
+   "the": {
+    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+    "goiY": [
+     "動物（どうぶつ）えん の ルール①：サルに えさ（×）",
+     "動物（どうぶつ）えん の ルール②：写真（しゃしん）（○）"
+    ]
+   },
+   "anh": "ai-dtn-dekiru-noi-b10-1",
+   "moTaAnh": "Quang cảnh một sở thú ngoài trời nắng đẹp. Bên trái trong chuồng có hàng rào gỗ, một con khỉ nâu đang ngồi trên tảng đá ăn quả chuối vàng. Bên phải có hai con chim cánh cụt đang bơi trong hồ nước xanh. Trên bầu trời có hai con chim trắng đang bay. Phía sau hàng cây xanh ở nền sau sở thú có một vòng đu quay khổng lồ nhiều màu sắc hiện rõ. Thẻ thông tin ghi nội quy sở thú: cho khỉ ăn thức ăn (×), chụp ảnh (○).",
+   "mau": "いいえ、サルにえさをやらないでください。",
+   "dapAn": "いいえ、サルにえさをやらないでください (chia đúng thể ない やらない + でください)",
+   "diem": 15,
+   "giayNoi": 40
+  },
+  {
+   "phan": "p2",
+   "kieu": "hoi",
+   "khongCham": true,
+   "giayNoi": 10,
+   "loi": "これで しけんは おわりです。",
+   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+  },
+  {
+   "phan": "p2",
+   "kieu": "ket",
+   "giayNoi": 0,
+   "loi": "おつかれさまでした。"
+  }
+ ]
+}

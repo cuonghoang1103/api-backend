@@ -18,7 +18,9 @@ for (const tep of process.argv.slice(2)) {
   try { ls = JSON.parse(readFileSync(tep, 'utf8')); } catch (e) { console.log(`✗ ${tep}: JSON hỏng — ${e.message}`); tongLoi++; continue; }
   if (!Array.isArray(ls)) { console.log(`✗ ${tep}: không phải mảng`); tongLoi++; continue; }
   const kinds = ls.map((l) => l.kind).join(',');
-  if (!kinds.startsWith('vocab,conversation,speaking,homework')) loi.push(`thứ tự kind = ${kinds}`);
+  const ngayKiemTra = N % 7 === 0;
+  const khuon = ngayKiemTra ? 'vocab,conversation,speaking,review' : 'vocab,conversation,speaking,homework';
+  if (kinds !== khuon) loi.push(`thứ tự kind = ${kinds} (cần ${khuon})`);
   let soCauBT = 0;
   let soPhatam = 0;
   for (const l of ls) {
@@ -26,10 +28,11 @@ for (const tep of process.argv.slice(2)) {
     id(l.id);
     if (!l.goal || !l.title || typeof l.minutes !== 'number') loi.push(`${l.id}: thiếu goal/title/minutes`);
     if (l.blocks?.[0]?.t !== 'recap') loi.push(`${l.id}: khối đầu không phải recap`);
+    if (ngayKiemTra && l.kind === 'review' && l.id !== `${tienTo}kiem-tra`) loi.push(`bài kiểm tra phải có id ${tienTo}kiem-tra`);
     for (const b of l.blocks ?? []) {
       if (!KHOI.has(b.t)) loi.push(`${l.id}: khối lạ ${b.t}`);
       if (CO_ID.has(b.t)) id(b.id);
-      const dem = () => { if (l.kind === 'homework') soCauBT += (b.items ?? []).length; };
+      const dem = () => { if (l.kind === 'homework' || l.kind === 'review') soCauBT += (b.items ?? []).length; };
       switch (b.t) {
         case 'vocab':
           for (const v of b.items) {
@@ -83,7 +86,7 @@ for (const tep of process.argv.slice(2)) {
       }
     }
   }
-  if (soPhatam < 1) loi.push('không có khối phatam');
+  if (soPhatam !== (ngayKiemTra ? 2 : 1)) loi.push(`có ${soPhatam} khối phatam (cần ${ngayKiemTra ? 2 : 1})`);
   if (soCauBT < 25) loi.push(`bài tập chỉ ${soCauBT} câu (< 25)`);
   console.log(`${loi.length ? '✗' : '✓'} ${tep}: ${ls.length} bài · bài tập ${soCauBT} câu · phatam ${soPhatam}${loi.length ? '' : ' · 0 lỗi khuôn'}`);
   for (const x of loi) console.log('   - ' + x);

@@ -1700,3 +1700,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** model lấy từ env `VE_AI_MODEL`, mặc định `gemini-4-neon-medium`; bỏ `--sandbox` + `--dangerously-skip-permissions` (agy vẫn ghi được tệp vào cwd). Thử 3/3 ảnh lên R2 OK.
 - **Ảnh hưởng:** không vẽ được ảnh minh hoạ nào từ khi Antigravity đổi model; không mất dữ liệu.
 - **Bài học:** script gọi model theo TÊN phải có biến môi trường để đổi + in nguyên lỗi agy (đang cắt 160 ký tự che mất "invalid model selection").
+
+## 01/12/2026 — ~220 video đã render + đã lên R2 nhưng KHÔNG có trên web (NestJS 64, MongoDB 40, Agile 38…)
+- **Triệu chứng:** kiem-done báo NestJS/MongoDB "thiếu 82/66 video" trong khi máy nhà có 72/46 video.mp4 kèm r2Url; web chỉ có 1 link mỗi khoá.
+- **Nguyên nhân:** máy nhà tự đẩy R2 (len-r2) nhưng bước Mac kéo `thong-tin.json` về + `xuat/gan-web.mts` chỉ chạy tay theo từng khoá khi deploy — các khoá không được nhắc tới thì không ai gắn.
+- **Cách sửa:** rsync mọi `thong-tin.json` máy nhà ⇒ Mac (đã sao lưu bản Mac ở scratch bk-thongtin-mac-0112c.tgz), chạy gan-web cho MỌI khoá có course-videos; đối chiếu số `vi:` trước/sau (không khoá nào giảm), HEAD 543 link đổi đều 200. Commit b7bb2df19.
+- **Ảnh hưởng:** hàng trăm video làm xong nằm im nhiều ngày; DONE/kiểm tiến độ đếm sai "thiếu".
+- **Bài học:** mỗi lượt kiểm/deploy phải so "có r2Url ở máy nhà" với "có link trên web" cho TẤT CẢ khoá, không chỉ khoá đang làm.

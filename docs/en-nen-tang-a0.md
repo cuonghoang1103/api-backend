@@ -1,7 +1,7 @@
 # Chặng "Nền tảng A0" — tiếng Anh từ số 0 (đặt TRƯỚC IELTS Tập 1)
 
-> Soạn 01/12/2026 — **bản đề xuất để duyệt**, chưa có mã chạy trên web. 3 ngày mẫu (bản nháp đã soát) ở
-> `docs/en-nen-tang-a0-mau/ngay1..3.json`. Không có gì đã commit/deploy.
+> Soạn 01/12/2026 — đã duyệt và soạn đủ 28 ngày (mục 8). Nội dung thật ở `frontend/src/app/language/[code]/nen-tang/ngay/`.
+> Không có gì đã commit/deploy.
 
 ## 0. Vì sao cần chặng này (kết quả soát 01/12)
 
@@ -143,7 +143,7 @@ App iOS (`~/Downloads/ios-app/CuongThaiApp`) đọc khoá kiểu sách qua JSON 
 ## 5. Quy trình soạn nốt (theo luật dự án)
 
 1. Gemini soạn qua `agy -p … --model gemini-4-neon-high --output-format json` — brief chung + brief từng ngày
-   (mẫu: `docs/en-nen-tang-a0-mau/brief-chung.md`, `brief-ngayN.md`), bắt trả MỘT mảng JSON `Lesson[]`.
+   (mẫu: `docs/en-nen-tang-a0-mau/brief-chung.md`, `brief-changK.md`), bắt trả MỘT mảng JSON `Lesson[]`.
 2. Máy kiểm (`a0-kiem.mjs` trong thư mục mẫu): JSON hợp lệ, đúng khuôn khối, id `a0dN-` duy nhất, mcq `correct` trong phạm vi,
    quiz có `answers`, `build.answer` ⊂ `chips`, số cụm IPA `phatam` = số từ, không dấu nhấn trong `phatam`.
 3. Claude soát từng câu (IPA đối chiếu Cambridge/Oxford Anh-Anh, nghĩa, ngữ pháp, đáp án, "chỉ dùng thứ đã dạy").
@@ -151,7 +151,7 @@ App iOS (`~/Downloads/ios-app/CuongThaiApp`) đọc khoá kiểu sách qua JSON 
 
 ## 6. Ba ngày mẫu (01/12/2026)
 
-`docs/en-nen-tang-a0-mau/ngay1.json · ngay2.json · ngay3.json` — mỗi ngày 4 bài (Âm & từ · Mẫu câu & hội thoại · Nói ·
+(nay đã thay bằng bản cuối trong `nen-tang/ngay/ngay1..3.ts`) — mỗi ngày 4 bài (Âm & từ · Mẫu câu & hội thoại · Nói ·
 Bài tập 25 câu), Gemini `gemini-4-neon-high` soạn (~3,5 phút/ngày, ~30k token/ngày), Claude soát từng câu.
 Máy kiểm `a0-kiem.mjs`: 0 lỗi khuôn; `tsc --strict` gán vào `Lesson[]` (types.ts thật): 0 lỗi.
 
@@ -169,7 +169,7 @@ tự nhiên, ghi chú sai, đáp án chấm thiếu/thừa):
 Việc còn lại trước khi lên web (chưa làm, chờ duyệt khung): dựng thư mục `nen-tang/` + spec manifest + `CAC_SACH`;
 `videos.ts` (video YouTube cho từng bài); ảnh minh hoạ (`vocab.anh`); nghe thử TTS các câu đánh vần/số điện thoại trong trang thật.
 
-## 7. Ước lượng soạn nốt 25 ngày
+## 7. Ước lượng soạn nốt 25 ngày (đã xong cùng ngày — xem mục 8)
 
 | Việc | Ước lượng |
 |---|---|
@@ -181,17 +181,26 @@ Việc còn lại trước khi lên web (chưa làm, chờ duyệt khung): dựn
 | iOS (thêm khoá vào `HocCTL.KHOA`, bìa, build, gửi duyệt) + desktop phát hành | ~1–2 giờ + thời gian duyệt |
 | **Tổng** | **~3–4 ngày làm việc**, chặng 1 (Ngày 4–7) có thể lên web trước sau ~1 ngày |
 
-## 8. Trạng thái (01/12/2026 tối) — chặng 1 + khoá trên web
+## 8. Trạng thái (01/12/2026 đêm) — ĐỦ 28 ngày + khoá trên web
 
-- **Đã dựng** (chưa commit): `frontend/src/app/language/[code]/nen-tang/` (`data.ts` mục lục 28 ngày, `page.tsx`, `layout.tsx`,
-  `videos.ts` trống, `ngay/index.ts`, `ngay/manifest.ts` sinh tự động, `ngay/ngay1..7.ts`); spec `course-manifest.mts` +
-  `sach-hoc-xuat.mts` (`/sach-hoc/en-nen-tang/`); `'nentang1'` trong `CAC_SACH`; thẻ "Bắt đầu từ số 0" đầu `/language/en`; link ở
-  IELTS Tập 1 + Giao tiếp; tuyến desktop `/language/:code/nen-tang` (+1 số đếm test); tra cứu học liệu `en-nen-tang` (CT Work).
-- **Thang chấm nói A0:** `speak.muc = 'a0'` (types.ts) ⇒ `Blocks2.tsx` gửi `muc` ⇒ `POST /ielts/ai/cham-noi` ⇒ `chamNoi.service.ts`
-  dùng prompt A0 (khen 1–2 điều, sửa ≤ 2 lỗi, câu mẫu A1, không band; ngưỡng "không nghe thấy" hạ 8 → 3 ký tự). App iOS chưa gửi `muc`.
-- **Quy trình thật mỗi ngày:** Gemini Neon soạn → Gemini Carbon soát (danh sách lỗi JSON) → Neon sửa theo danh sách → Claude duyệt diff
-  + tự soát thêm. Carbon bắt ~6–20 lỗi/ngày (nhiều nhất: đáp án máy chấm thiếu cách viết đúng, từ chưa dạy, câu dịch từng chữ như
-  "My family has four people"). Neon nhận mọi lỗi kể cả vài lỗi Carbon báo nhầm "chưa dạy" (vô hại — đổi sang câu dùng thứ đã học).
-- **Kiểm tra:** `a0-kiem.mjs` 7/7 · `ielts-kiem-ngay.mts a0` 7/7 (thêm chế độ `a0`) · `course-manifest --check` · tsc frontend + backend sạch.
-- **Chưa làm:** video YouTube cho từng bài; ảnh `vocab.anh`; nghe thử TTS trong trang thật; đưa `nentang1` vào Nhận xét tuần
-  (`KHOA_EN` trong `nhanXetTuanThuan.ts` + mục lục `content/ielts/muc-luc-khoa.json` + test); mục tra cứu bảng 44 âm IPA.
+- **Nội dung:** `frontend/src/app/language/[code]/nen-tang/ngay/ngay1..28.ts` (28 ngày, 112 bài; ngày 7/14/21/28 là ôn + `review`).
+  Bài tập 25–41 câu/ngày, mỗi ngày 1 khối `phatam` (ngày kiểm tra 2), khối `speak` có `muc: 'a0'`.
+- **Quy trình thật mỗi ngày:** Gemini Neon soạn (brief chung + "đã học tới ngày N") → Gemini Carbon soát vòng 1 (danh sách lỗi JSON) →
+  Neon sửa theo danh sách → Claude duyệt diff + tự soát thêm (IPA, đáp án máy chấm, từ chưa dạy, câu tự nhiên) và sửa tay chỗ còn sai.
+  Tổng **306 lỗi được sửa qua danh sách** (Carbon 275 + Claude 31), chưa tính ~25 chỗ Claude sửa tay sau Neon. Theo loại: đáp án máy
+  chấm thiếu/thừa 116 · câu không tự nhiên 47 · giảng sai 46 · từ/ngữ pháp chưa dạy 46 · nghĩa 17 · IPA 16 · ngữ pháp 6.
+  Lỗi lặp nhiều nhất của bản nháp Gemini: chấp nhận "My family has four people" (dịch từng chữ — đã thay khắp khoá bằng
+  "There are four people in my family / We are a family of four"), đáp án dạng `'m going to` sau chỗ trống, ví dụ dùng từ chưa dạy
+  (by bus, weekend, walk…), gạch ngang nhầm chính từ đúng, dấu ` không hiển thị, thiếu dấu phẩy khi gọi tên ("Hi Minh!").
+- **Đã dựng (chưa commit):** khoá `nen-tang/` (data, page, layout, videos trống, loader, manifest); spec `course-manifest.mts` +
+  `sach-hoc-xuat.mts` (`/sach-hoc/en-nen-tang/`); `'nentang1'` trong `CAC_SACH`; thẻ "Bắt đầu từ số 0" đầu `/language/en`; link ở IELTS
+  Tập 1 + Giao tiếp; tuyến desktop (+1 số đếm test); tra học liệu `en-nen-tang`; `ielts-kiem-ngay.mts` chế độ `a0`.
+- **Thang chấm nói A0:** `speak.muc = 'a0'` ⇒ `Blocks2.tsx` gửi `muc` ⇒ `POST /ielts/ai/cham-noi` ⇒ `chamNoi.service.ts` prompt A0
+  (khen 1–2 điều, sửa ≤ 2 lỗi, câu mẫu A1, không band; ngưỡng "không nghe thấy" 8 → 3 ký tự). App iOS chưa gửi `muc`.
+- **Kiểm:** `a0-kiem.mjs` 28/28 · `ielts-kiem-ngay.mts a0` 28/28 (+ 3/4/5/gt vẫn xanh) · `course-manifest --check` · tsc FE + BE ·
+  `npm run build` · `dinhTuyenWeb.test.ts`.
+- **Chưa làm:** video YouTube từng bài; ảnh `vocab.anh`; nghe thử TTS trong trang thật (đặc biệt câu đánh vần, số điện thoại, tiền);
+  `nentang1` vào Nhận xét tuần (`KHOA_EN` + `content/ielts/muc-luc-khoa.json` + test); mục tra cứu bảng 44 âm IPA (lấy từ dữ liệu iOS);
+  app iOS (`HocCTL.KHOA` + bìa + gửi `muc`).
+- **Tài liệu quy trình** (để soạn lại/soạn thêm): `docs/en-nen-tang-a0-mau/` — `brief-chung.md`, `brief-chang1..4.md`, `da-hoc-1-21.md`,
+  `soat-dau.md` (prompt Carbon), `sua-dau.md` (prompt Neon sửa), `a0-kiem.mjs` (máy kiểm khuôn JSON).

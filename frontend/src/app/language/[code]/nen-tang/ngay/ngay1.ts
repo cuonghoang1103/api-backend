@@ -1031,7 +1031,7 @@ export const NGAY_1: Lesson[] = [
             "q": "Chào buổi sáng, Nam.",
             "answers": [
               "Good morning, Nam.",
-              "Good morning Nam."
+              "Good morning, Nam."
             ],
             "hint": "Dùng Good morning + Tên."
           },

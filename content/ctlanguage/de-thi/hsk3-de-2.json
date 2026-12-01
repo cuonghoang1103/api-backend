@@ -45,6 +45,12 @@
                 "节目",
                 "体育",
                 "比赛"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-1",
+                "ai-dt-hsk3-de-2-2",
+                "ai-dt-hsk3-de-2-3",
+                "ai-dt-hsk3-de-2-4"
               ]
             },
             {
@@ -72,6 +78,12 @@
               "tu": [
                 "司机",
                 "机场"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-5",
+                "ai-dt-hsk3-de-2-6",
+                "ai-dt-hsk3-de-2-7",
+                "ai-dt-hsk3-de-2-8"
               ]
             },
             {
@@ -99,6 +111,12 @@
               "tu": [
                 "跑步",
                 "锻炼"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-9",
+                "ai-dt-hsk3-de-2-10",
+                "ai-dt-hsk3-de-2-11",
+                "ai-dt-hsk3-de-2-12"
               ]
             },
             {
@@ -126,6 +144,12 @@
               "tu": [
                 "盘子",
                 "洗"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-13",
+                "ai-dt-hsk3-de-2-14",
+                "ai-dt-hsk3-de-2-15",
+                "ai-dt-hsk3-de-2-16"
               ]
             },
             {
@@ -154,6 +178,12 @@
                 "字",
                 "读",
                 "鸟"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-17",
+                "ai-dt-hsk3-de-2-18",
+                "ai-dt-hsk3-de-2-19",
+                "ai-dt-hsk3-de-2-20"
               ]
             },
             {
@@ -182,6 +212,12 @@
                 "牙",
                 "疼",
                 "检查"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-21",
+                "ai-dt-hsk3-de-2-22",
+                "ai-dt-hsk3-de-2-23",
+                "ai-dt-hsk3-de-2-24"
               ]
             },
             {
@@ -210,6 +246,12 @@
                 "上网",
                 "蛋糕",
                 "咖啡"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-25",
+                "ai-dt-hsk3-de-2-26",
+                "ai-dt-hsk3-de-2-27",
+                "ai-dt-hsk3-de-2-28"
               ]
             },
             {
@@ -238,6 +280,12 @@
                 "熊猫",
                 "只",
                 "可爱"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-29",
+                "ai-dt-hsk3-de-2-30",
+                "ai-dt-hsk3-de-2-31",
+                "ai-dt-hsk3-de-2-32"
               ]
             },
             {
@@ -266,6 +314,12 @@
                 "突然",
                 "自行车",
                 "骑"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-33",
+                "ai-dt-hsk3-de-2-34",
+                "ai-dt-hsk3-de-2-35",
+                "ai-dt-hsk3-de-2-36"
               ]
             },
             {
@@ -294,6 +348,12 @@
                 "放",
                 "还",
                 "把"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-2-37",
+                "ai-dt-hsk3-de-2-38",
+                "ai-dt-hsk3-de-2-39",
+                "ai-dt-hsk3-de-2-40"
               ]
             }
           ]

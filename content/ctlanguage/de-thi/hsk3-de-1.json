@@ -45,6 +45,12 @@
                 "舒服",
                 "疼",
                 "发烧"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-1",
+                "ai-dt-hsk3-de-1-2",
+                "ai-dt-hsk3-de-1-3",
+                "ai-dt-hsk3-de-1-4"
               ]
             },
             {
@@ -73,6 +79,12 @@
                 "伞",
                 "带",
                 "出租车"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-5",
+                "ai-dt-hsk3-de-1-6",
+                "ai-dt-hsk3-de-1-7",
+                "ai-dt-hsk3-de-1-8"
               ]
             },
             {
@@ -101,6 +113,12 @@
                 "行李箱",
                 "搬",
                 "帮"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-9",
+                "ai-dt-hsk3-de-1-10",
+                "ai-dt-hsk3-de-1-11",
+                "ai-dt-hsk3-de-1-12"
               ]
             },
             {
@@ -129,6 +147,12 @@
                 "生日",
                 "礼物",
                 "蛋糕"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-13",
+                "ai-dt-hsk3-de-1-14",
+                "ai-dt-hsk3-de-1-15",
+                "ai-dt-hsk3-de-1-16"
               ]
             },
             {
@@ -157,6 +181,12 @@
                 "图书馆",
                 "一直",
                 "银行"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-17",
+                "ai-dt-hsk3-de-1-18",
+                "ai-dt-hsk3-de-1-19",
+                "ai-dt-hsk3-de-1-20"
               ]
             },
             {
@@ -185,6 +215,12 @@
                 "可爱",
                 "公园",
                 "狗"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-21",
+                "ai-dt-hsk3-de-1-22",
+                "ai-dt-hsk3-de-1-23",
+                "ai-dt-hsk3-de-1-24"
               ]
             },
             {
@@ -213,6 +249,12 @@
                 "电梯",
                 "坏",
                 "层"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-25",
+                "ai-dt-hsk3-de-1-26",
+                "ai-dt-hsk3-de-1-27",
+                "ai-dt-hsk3-de-1-28"
               ]
             },
             {
@@ -241,6 +283,12 @@
                 "菜单",
                 "服务员",
                 "把"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-29",
+                "ai-dt-hsk3-de-1-30",
+                "ai-dt-hsk3-de-1-31",
+                "ai-dt-hsk3-de-1-32"
               ]
             },
             {
@@ -269,6 +317,12 @@
                 "眼镜",
                 "坏",
                 "打算"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-33",
+                "ai-dt-hsk3-de-1-34",
+                "ai-dt-hsk3-de-1-35",
+                "ai-dt-hsk3-de-1-36"
               ]
             },
             {
@@ -297,6 +351,12 @@
                 "照片",
                 "河",
                 "夏"
+              ],
+              "anhLuaChon": [
+                "ai-dt-hsk3-de-1-37",
+                "ai-dt-hsk3-de-1-38",
+                "ai-dt-hsk3-de-1-39",
+                "ai-dt-hsk3-de-1-40"
               ]
             }
           ]

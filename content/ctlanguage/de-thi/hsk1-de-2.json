@@ -38,7 +38,8 @@
               "tu": [
                 "吃",
                 "米饭"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-1"
             },
             {
               "id": "2",
@@ -59,7 +60,8 @@
               "tu": [
                 "坐",
                 "出租车"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-2"
             },
             {
               "id": "3",
@@ -81,7 +83,8 @@
                 "学生",
                 "五",
                 "个"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-3"
             },
             {
               "id": "4",
@@ -102,7 +105,8 @@
               "tu": [
                 "写",
                 "字"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-4"
             },
             {
               "id": "5",
@@ -122,7 +126,8 @@
               "giaiThich": "Lời nghe: 很高兴 (hěn gāoxìng) = rất vui — khớp với hình người đang cười. 高兴 = vui mừng.",
               "tu": [
                 "高兴"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-5"
             }
           ]
         },
@@ -540,7 +545,8 @@
               "tu": [
                 "出租车",
                 "飞机"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-6"
             },
             {
               "id": "22",
@@ -554,7 +560,8 @@
               "giaiThich": "茶 (chá) = trà — khớp với hình. Đọc thanh 2 (giọng đi lên).",
               "tu": [
                 "茶"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-7"
             },
             {
               "id": "23",
@@ -569,7 +576,8 @@
               "tu": [
                 "学生",
                 "医生"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-8"
             },
             {
               "id": "24",
@@ -583,7 +591,8 @@
               "giaiThich": "衣服 (yīfu) = quần áo — khớp với hình. Chữ 服 đọc nhẹ (thanh nhẹ).",
               "tu": [
                 "衣服"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-9"
             },
             {
               "id": "25",
@@ -597,7 +606,8 @@
               "giaiThich": "桌子 (zhuōzi) = cái bàn — khớp với hình. Đừng lẫn với 椅子 (yǐzi) = cái ghế.",
               "tu": [
                 "桌子"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-2-10"
             }
           ]
         },

@@ -38,7 +38,8 @@
               "tu": [
                 "看",
                 "电视"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-1"
             },
             {
               "id": "2",
@@ -60,7 +61,8 @@
                 "本",
                 "书",
                 "杯子"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-2"
             },
             {
               "id": "3",
@@ -81,7 +83,8 @@
               "tu": [
                 "冷",
                 "热"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-3"
             },
             {
               "id": "4",
@@ -101,7 +104,8 @@
               "giaiThich": "Lời nghe: 打电话 (dǎ diànhuà) = gọi điện thoại — khớp với hình. 打 ở đây không phải \"đánh\" mà đi với 电话 thành \"gọi điện\".",
               "tu": [
                 "打电话"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-4"
             },
             {
               "id": "5",
@@ -122,7 +126,8 @@
               "tu": [
                 "猫",
                 "小"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-5"
             }
           ]
         },
@@ -540,7 +545,8 @@
               "giaiThich": "椅子 (yǐzi) = cái ghế — khớp với hình. Dễ nhầm với 桌子 (zhuōzi) = cái bàn vì cùng đuôi 子.",
               "tu": [
                 "椅子"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-6"
             },
             {
               "id": "22",
@@ -555,7 +561,8 @@
               "tu": [
                 "猫",
                 "狗"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-7"
             },
             {
               "id": "23",
@@ -569,7 +576,8 @@
               "giaiThich": "睡觉 (shuìjiào) = ngủ — khớp với hình. Chú ý 觉 ở đây đọc jiào (thanh 4).",
               "tu": [
                 "睡觉"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-8"
             },
             {
               "id": "24",
@@ -584,7 +592,8 @@
               "tu": [
                 "水果",
                 "米饭"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-9"
             },
             {
               "id": "25",
@@ -599,7 +608,8 @@
               "tu": [
                 "电视",
                 "电脑"
-              ]
+              ],
+              "anh": "ai-dt-hsk1-de-1-10"
             }
           ]
         },

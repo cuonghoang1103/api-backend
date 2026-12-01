@@ -72,7 +72,7 @@ for (let i = 0; i < thieu.length; i += LO) {
     'Do not create any other files. When done, reply with the list of files saved.',
   ].join('\n');
   try {
-    const ra = String(execFileSync(AGY, ['-p', brief, '--model', 'gemini-3.8-flash-medium', '--sandbox', '--dangerously-skip-permissions',
+    const ra = String(execFileSync(AGY, ['-p', brief, '--model', process.env.VE_AI_MODEL || 'gemini-4-neon-medium',
       '--print-timeout', '1800s', '--output-format', 'json'], { cwd: TAM, stdio: ['ignore', 'pipe', 'pipe'], timeout: 2_000_000, maxBuffer: 64 << 20 }));
     // 29/11: hết hạn mức VẼ ẢNH (riêng với hạn mức chữ) ⇒ agy vẫn trả status SUCCESS, lỗi 429 nằm trong lời đáp ⇒ ném để nhánh chờ bên dưới bắt.
     if (/RESOURCE_EXHAUSTED|quota exceeded/i.test(ra)) throw Object.assign(new Error('RESOURCE_EXHAUSTED'), { stdout: ra.replace(/reset after ([0-9hms]+)/i, 'Resets in $1') });
@@ -90,7 +90,7 @@ for (let i = 0; i < thieu.length; i += LO) {
   for (const s of lo) {
     const f = path.join(TAM, `${s}.png`);
     if (!existsSync(f)) { console.error(`✗ ${s}: agy không tạo tệp`); process.exitCode = 1; continue; }
-    const webp = await sharp(f).resize(384, 384, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } }).webp({ quality: 84 }).toBuffer();
+    const webp = await sharp(f).resize(Number(process.env.VE_AI_CO) || 384, Number(process.env.VE_AI_CO) || 384, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 1 } }).webp({ quality: 84 }).toBuffer();
     await putObject(KHOA(s), webp, 'image/webp');
     moi++;
     console.log(`↑ ${s} (${(webp.length / 1024).toFixed(1)} KB)`);

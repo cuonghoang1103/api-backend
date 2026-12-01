@@ -36,6 +36,10 @@ export interface CauThi {
   de?: string;
   /** chon: 2–10 lựa chọn (đề cũ 2–4; hộp chữ cái A–J của IELTS / HSK 4 dùng tới 10). */
   luaChon?: string[];
+  /** 01/12/2026: ảnh minh hoạ của đề (slug ai-* ⇒ R2 hoc/hinh/<slug>.webp); `de` vẫn giữ dòng "Hình: …" làm chữ thay thế. */
+  anh?: string;
+  /** 01/12/2026: ảnh cho từng lựa chọn (song song `luaChon`; null = lựa chọn đó không có ảnh). */
+  anhLuaChon?: Array<string | null>;
   /** chon: chỉ số (0-based) · sapXep/dien: danh sách đáp án chấp nhận. */
   dapAn?: number | string[];
   /** sapXep: các mảnh (đã xáo sẵn). */

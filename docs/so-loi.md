@@ -1651,3 +1651,45 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** nâng `keo-sau-kbs.txt` 100 → 4000 (bản lưu `.bak-0112`), `touch keo-sau-r2.tat` để tắt đường R2 tạm, giết rsync đang bò, đưa 32 dòng DBI lên đầu hàng ⇒ ~1 phút/tập; 07:23 DBI đủ 195/195 trên R2.
 - **Ảnh hưởng:** video giọng mới của DBI và các khoá khác chậm lên web khoảng một ngày; ổ Kioxia nay đầy nhanh (~8 GB/giờ) vì hàng kéo xả dồn.
 - **Bài học:** mỗi lượt kiểm hằng giờ phải đếm hàng kéo + tốc độ thật (tập/giờ), không chỉ "tmux còn sống". Mọi giới hạn băng thông/đường tắt có token phải ghi hạn và nơi đặt vào sổ bàn giao.
+
+## 01/12/2026 — ổ /home máy nhà tụt 22 GB (dưới ngưỡng render 25 GB) vì ảnh docker deploy cũ
+- **Triệu chứng:** sau deploy b904ce1d0, `df /` máy nhà còn 22 GB, các làn render tự dừng (ngưỡng 25 GB); `docker system df` báo Images 107,9 GB, reclaimable 100 GB.
+- **Nguyên nhân:** `deploy-nha.sh` build mỗi lượt ra 2 ảnh `ghcr.io/…/api-backend-{backend,frontend}:<sha>` (~6 GB) và không gỡ ảnh SHA cũ; `docker image prune` không thu gì vì ảnh vẫn mang tag.
+- **Cách sửa:** gỡ tag 38 ảnh SHA cũ (giữ latest + 3 SHA gần nhất — tất cả đã có trên GHCR, `docker pull` lại được) rồi prune ⇒ 22 → 55 GB.
+- **Ảnh hưởng:** render máy nhà đứng ~1 giờ trong lúc deploy; không mất dữ liệu.
+- **Bài học:** sau mỗi deploy kiểm `df /` máy nhà; nên thêm bước gỡ ảnh SHA cũ (giữ 3) vào cuối deploy-nha.sh.
+
+## 01/12/2026 — CT Language iOS: iPad gõ bàn phím cứng không ra chữ "w" ở luyện chữ (wa/wo)
+- **Triệu chứng:** ở Bảng chữ cái (chặng "Nhìn chữ → gõ") và Luyện kana của Dekiru, iPad gắn bàn phím cứng bấm "w" không ra gì nên không gõ được わ/を.
+- **Nguyên nhân:** nguồn nhập đang là tiếng Việt Telex. Telex biến "w" thành "ư"; ô luyện kana lọc mọi ký tự ngoài a–z nên xoá mất "ư" (`LuyenKanaSH.swift › khiGo`), còn ô Bảng chữ cái (`LuyenChuNenCTL.swift`) thì so "ư" với "wa" nên chấm sai. `.keyboardType(.asciiCapable)` chỉ đổi BÀN PHÍM ẢO; bàn phím cứng luôn đi qua nguồn nhập đang chọn.
+- **Cách sửa:** ô gõ thô mới `Shared/NgonNgu/OGoLaTinh.swift`: `pressesBegan` tự chèn phím a–z/0–9/'/-/khoảng trắng theo `charactersIgnoringModifiers` và không chuyển phím cho bộ gõ, nên Telex/IME không thấy; bàn phím ảo tiếng Việt lọt vào thì `boTelex` đảo ngược (ư→w, ơ→ow, â→aa, dấu thanh→s/f/r/x/j). Thay cho 3 ô gõ romaji/pinyin. Bộ romaji→kana bổ sung "nn"+nguyên âm (konnichiwa ra こんにちわ, trước ra こんいちわ), "-" = ー, xtsu/ltu/xya…, fa/she/thi/wi/va… Test `GoLaTinhTests`. Commit ios-app (xem `git log` 01/12).
+- **Ảnh hưởng:** mọi người dùng iPad + bàn phím cứng (hoặc bàn phím ảo tiếng Việt) ở các ô gõ romaji/pinyin từ trước tới bản này.
+- **Bài học:** ô nhập mã/romaji phải chặn bộ gõ ở tầng phím, `keyboardType` không đủ (ghi chú `SuaBuoiHocView.swift` đã thấy Telex biến W→Ư từ trước nhưng chỉ vá bàn phím ảo). Thử trên máy ảo: đặt bàn phím `vi_VN@sw=Vietnamese` rồi gõ.
+
+## 01/12/2026 — CT Language iOS: lướt tab Học (và các trang có gấu/nền động) giật trên iPhone + iPad
+- **Triệu chứng:** cuộn tab Học / Hôm nay khựng, đơ, iPad 120 Hz lộ rõ. Màn đứng yên vẫn tốn 6–12 % CPU (đo trên máy ảo).
+- **Nguyên nhân:** nhiều `TimelineView(.animation)` 30 khung/giây chạy LIÊN TỤC kể cả lúc đang kéo: nền động toàn màn (Canvas + mask), Gấu CT thở/chớp mắt, gấu bốn mùa có hạt rơi (đầu tab Học), hộp quà. Thêm vào đó: `URLCache` mặc định chỉ 512 KB/10 MB nên AsyncImage tải và giải mã lại ảnh mỗi lần cuộn qua; mục lục sách học dùng VStack thường.
+- **Cách sửa:** `CTLanguageApp/GiaoDien/NhipCuonCTL.swift`: một bộ hẹn giờ ở chế độ `.common` đọc `RunLoop.main.currentMode == .tracking` ⇒ cờ `dangCuon` (chỉ đổi lúc bắt đầu/hết cuộn), mọi TimelineView trang trí `paused:` theo cờ đó. Đã kiểm bằng log trên máy ảo: "bat dau cuon" / "het cuon" đúng lúc. URLCache 64 MB/400 MB; mục lục sách học dùng LazyVStack.
+- **Ảnh hưởng:** mọi người dùng app từ khi thêm nền động (14/11) + Gấu CT (29/11).
+- **Bài học:** hiệu ứng trang trí chạy liên tục phải dừng lúc cuộn và lúc ẩn. Chưa đo bằng Instruments trên máy thật (iPhone/iPad không cắm vào Mac lúc sửa), còn nợ một lượt đo Animation Hitches.
+
+## 01/12/2026 — CT Language iOS: "Tra bằng ảnh" không đọc được ảnh chụp, mất dấu dài, tra ra "Chưa thấy từ này"
+- **Triệu chứng:** chụp slide lớp (20 từ romaji kōcha, chūgakkō…) thì gần như không ra chữ; chọn ảnh thì "kōcha" ra "1. kocha", chạm vào tra nguyên "1. kocha" nên Từ điển báo không thấy; tiêu đề tiếng Việt mất dấu; chọn từng dòng và quay lại là mất ảnh lẫn kết quả.
+- **Nguyên nhân:** (1) `CachNhapCTL.swift › nhan` đưa `cgImage` cho Vision mà không kèm hướng ảnh, nên ảnh chụp dọc bị đọc nằm ngang (màn Dịch thì đã truyền hướng, riêng màn này sót). (2) Chỉ một lượt Vision tiếng Nhật, nên mất dấu ō/ū và dấu tiếng Việt. (3) Không bỏ số thứ tự; máy chủ đọc romaji có dấu dài thành nguyên âm ngắn (kōcha ra こちゃ). (4) Kết quả nằm trong @State của sheet.
+- **Cách sửa:** `Modules/TuDien/AnhTraCTL.swift` viết lại: truyền hướng ảnh; HAI lượt Vision (ngôn ngữ học + vi-VT/en-US), mỗi dòng chọn bản đọc chuyển trọn được sang kana (lượt La-tinh từng đọc "sanbyakur", "chügakkor", ra cả chữ Kirin); bỏ số thứ tự; ō/ö/õ/ô → ou…; romaji không dấu thì dò biến thể trường âm rồi chọn mục khớp cách đọc + thông dụng; giữ ảnh và kết quả trong `KhoAnhTraCTL`; chọn nhiều/chọn tất cả/"Dịch cả ảnh" ra bảng (chữ · kana · nghĩa · nghe · lưu Sổ từ). Đo trên ảnh slide mẫu: 18/18 từ ra đúng mục.
+- **Ảnh hưởng:** tính năng Camera của Từ điển gần như không dùng được với ảnh chụp từ khi ra mắt.
+- **Bài học:** mọi chỗ gọi Vision từ UIImage phải truyền `imageOrientation`; với chữ La-tinh có dấu, chạy thêm một lượt nhận dạng La-tinh. Thử OCR trên máy ảo: `CT_ANH_TRA=<ảnh>` + `ctlanguage://tudien-anh`.
+
+## 01/12/2026 — CT Language iOS: Bảng chữ cái "Nhìn âm → chọn chữ" chấm xong thì ĐỨNG YÊN
+- **Triệu chứng:** (iPhone, bản 1.0.7) đề "ra", chọn な (đỏ) rồi ら (xanh), hiện "ら ra" rồi màn hình đứng: không tự sang câu, không có nút Tiếp, phải thoát ra vào lại.
+- **Nguyên nhân:** `CTLanguageApp/Modules/ChuNen/LuyenChuNenCTL.swift › PhienChuNenCTL`: chỉ chặng gõ có nút "Chữ tiếp" (trong `oGoChu`) và chỉ gõ ĐÚNG mới hẹn `sangChu()`. Hai chặng chọn ("Nhìn âm → chọn chữ", "Nghe → chọn chữ") chấm xong `daChon != nil` thì khoá mọi ô, không hẹn sang câu, không có nút.
+- **Cách sửa:** một luồng chung cho cả ba chặng: đúng thì tự sang sau 0,8 s (mã câu chặn lượt hẹn cũ); sai thì hiện đáp án + nút "Tiếp", chạm đâu cũng sang. Lượt 20 câu có thanh tiến độ "12/20" + màn tổng kết (chữ hay sai, Lượt mới). Thêm target test giao diện `CTLanguageUITests/ChuNenUITests` đi 4 câu đúng/sai xen kẽ ở cả hai chặng chọn, đòi bộ đếm tăng mỗi câu. Commit ios-app ae79f1a.
+- **Ảnh hưởng:** mọi người dùng hai chặng chọn của Bảng chữ cái (Nhật/Trung/Anh) từ khi ra chặng này.
+- **Bài học:** mọi màn luyện phải có test giao diện "trả lời xong ⇒ sang được câu sau" cho CẢ nhánh đúng lẫn sai; nút điều hướng không được nằm trong nhánh riêng của một chặng.
+
+## 01/12/2026 — vẽ ảnh AI (`scripts/hinh/ve-ai.mts`) ra 0 ảnh: "agy không tạo tệp"
+- **Triệu chứng:** `ve-ai.mts --nhom …` báo `✗ <slug>: agy không tạo tệp` cho mọi ảnh, "đẩy mới 0/N"; 10.572 ảnh ai-* đứng yên.
+- **Nguyên nhân:** `scripts/hinh/ve-ai.mts:75` gọi model `gemini-3.8-flash-medium` — Antigravity đã đổi danh sách model (nay Gemini 4 Neon/Carbon/Hydrogen) ⇒ lỗi "model not recognized"; sau khi đổi model, cờ `--sandbox` khiến ảnh không ghi ra thư mục làm việc.
+- **Cách sửa:** model lấy từ env `VE_AI_MODEL`, mặc định `gemini-4-neon-medium`; bỏ `--sandbox` + `--dangerously-skip-permissions` (agy vẫn ghi được tệp vào cwd). Thử 3/3 ảnh lên R2 OK.
+- **Ảnh hưởng:** không vẽ được ảnh minh hoạ nào từ khi Antigravity đổi model; không mất dữ liệu.
+- **Bài học:** script gọi model theo TÊN phải có biến môi trường để đổi + in nguyên lỗi agy (đang cắt 160 ký tự che mất "invalid model selection").

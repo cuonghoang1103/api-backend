@@ -19,6 +19,6 @@ export default {
     'wdp301-chong-truot-diem-cao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-06-chong-truot-diem-cao-2e69552c.mp4' }, defaultVideoTrack: 'VI'},
     'wdp301-7-1-defense': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/07-thuyet-trinh-bao-ve/07-01-thuyet-trinh-bao-ve-2f34117f.mp4' }, defaultVideoTrack: 'VI'},
     'wdp301-5-1-core-feature': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-01-tinh-nang-loi-a5f8391b.mp4' }, defaultVideoTrack: 'VI'},
-    'wdp301-gioi-thieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-01-gioi-thieu-wdp301-f611ddc6.mp4' }, defaultVideoTrack: 'VI' },
+    'wdp301-gioi-thieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-01-gioi-thieu-wdp301-f611ddc6.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

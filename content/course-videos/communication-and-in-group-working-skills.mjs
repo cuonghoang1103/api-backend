@@ -24,7 +24,7 @@ export default {
     // N1.1 — The group project & your career (teaming)
     "ssg104-n1-1-nghe-nghiep": { yt: "3boKz0Exros", credit: "TED — How to turn a group of strangers into a team | Amy Edmondson", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-01-phat-trien-nghe-nghiep-19c51c9e.mp4' }, defaultVideoTrack: 'VI'},
     'ssg104-b1-l1-nhom-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-01-dinh-nghia-nhom-doi-tron-6f1cb5d5.mp4' }, defaultVideoTrack: 'VI'},
-    'ssg104-b1-l2-hop-tac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-02-hop-tac-f288d370.mp4' }, defaultVideoTrack: 'VI'},
+    'ssg104-b1-l2-hop-tac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-02-hop-tac-97f26a18.mp4' }, defaultVideoTrack: 'VI'},
     'ssg104-b1-l3-tam-ly-nhom': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-03-tam-ly-hoc-nhom-tron-5b287c5c.mp4' }, defaultVideoTrack: 'VI'},
     'ssg104-b1-l4-so-sanh-xa-hoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-04-so-sanh-xa-hoi-tron-03f0913d.mp4' }, defaultVideoTrack: 'VI'},
     'ssg104-b2-l5-6-tu-duy': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-01-loi-tu-duy-sang-tao-tron-af759457.mp4' }, defaultVideoTrack: 'VI'},

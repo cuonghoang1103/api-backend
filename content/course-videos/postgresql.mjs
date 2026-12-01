@@ -111,7 +111,7 @@ export default {
     'postgresql-lab-9-capstone-node-prisma-ct-shop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-51-lab-9-capstone-node-prisma-ct-shop-2-029ff834.mp4' }, defaultVideoTrack: 'VI'},
     'postgresql-pe1-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-04-pe1-phan-4-8db3283d.mp4' }, defaultVideoTrack: 'VI'},
     'postgresql-pe2-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-10-pe2-phan-6-fcc8b900.mp4' }, defaultVideoTrack: 'VI'},
-    'postgresql-fe1-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-13-fe1-phan-3-64bae331.mp4' }, defaultVideoTrack: 'VI'},
+    'postgresql-fe1-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-17-fe1-phan-7-8ec73998.mp4' }, defaultVideoTrack: 'VI'},
     'postgresql-fe2-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-24-fe2-phan-7-7ba6383e.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

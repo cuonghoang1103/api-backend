@@ -146,6 +146,6 @@ export default {
     'dk-16-1-dong-goi': { yt: 'Zgx0o8QjJk4', credit: "Bret Fisher — Docker and Node.js Best Practices from Bret Fisher at DockerCon", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-02-dong-goi-9d365c4d.mp4' }, defaultVideoTrack: 'VI'},
     'dk-16-2-compose-dev-prod': { yt: 'T--X3v2pwtU', credit: "Nick Janetakis — Best Practices Around Production Ready Web Apps with Docker Compose", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-03-compose-dev-prod-dc3eba8b.mp4' }, defaultVideoTrack: 'VI'},
     'dk-16-3-ci-ghcr-deploy': { yt: '-NH8Urs4ST0', credit: "Nick Janetakis — Build Git Tagged Multi-Arch Docker Images with GitHub Actions", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-04-ci-ghcr-deploy-e674829b.mp4' }, defaultVideoTrack: 'VI'},
-    'dk-16-4-van-hanh-su-co': { yt: 'Kr-3WKA1_fI', credit: "Danie van der Merwe — Docker Punching Holes Through Your VPS Firewall? This Is How I Solved It" },
+    'dk-16-4-van-hanh-su-co': { yt: 'Kr-3WKA1_fI', credit: "Danie van der Merwe — Docker Punching Holes Through Your VPS Firewall? This Is How I Solved It", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-05-van-hanh-su-co-b8f09817.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

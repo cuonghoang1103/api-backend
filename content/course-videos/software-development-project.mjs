@@ -64,7 +64,7 @@ export default {
     'swp391-sample-g5-rds-screens-common': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-04-g5-rds-man-hinh-197bc754.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-sample-g5-rds-screens-recruiter-admin': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-05-g5-rds-recruiter-admin-8498aaa6.mp4' }, defaultVideoTrack: 'VI'},
     'swp391-8-2-ai-usage-log': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/09-ai-co-trach-nhiem/08-02-ai-usage-report-b305ebfb.mp4' }, defaultVideoTrack: 'VI'},
-    'swp391-sample-g5-rds-code-appendix': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-06-g5-rds-code-appendix-e5f09cf9.mp4' }, defaultVideoTrack: 'VI' },
-    'swp391-sample-g5-tracking-sql': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-07-g5-tracking-sql-8f7d391f.mp4' }, defaultVideoTrack: 'VI' },
+    'swp391-sample-g5-rds-code-appendix': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-06-g5-rds-code-appendix-e5f09cf9.mp4' }, defaultVideoTrack: 'VI'},
+    'swp391-sample-g5-tracking-sql': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-development-project/08-du-an-mau-g5/08-07-g5-tracking-sql-8f7d391f.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

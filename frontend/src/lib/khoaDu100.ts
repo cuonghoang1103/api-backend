@@ -35,6 +35,8 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'nwc204-computer-networking': { mau: 'do', ngay: '30/11/2026', ghiChu: 'NWC204 · 47/47 bài giảng có video giọng mới' },
   'mathematics-for-engineering': { mau: 'do', ngay: '30/11/2026', ghiChu: 'MAE101 · 31/31 bài giảng có video giọng mới' },
   'web-development-project': { mau: 'do', ngay: '30/11/2026', ghiChu: 'WDP301 · 13/13 bài giảng có video giọng mới' },
+  'csi106-introduction-to-computer-science': { mau: 'do', ngay: '01/12/2026', ghiChu: 'CSI106 · 31/31 bài giảng có video giọng mới' },
+  'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '01/12/2026', ghiChu: 'PRN212 · 18/18 bài giảng có video giọng mới' },
 });
 
 export function khoaDu100(slug: string | null | undefined): KhoaDu100 | null {

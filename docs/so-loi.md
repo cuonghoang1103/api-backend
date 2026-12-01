@@ -1637,3 +1637,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** để `docker pull` ảnh frontend chạy nền trên VPS tới khi xong (23:25), rồi chạy lại đúng SHA 2a2323e62. Lần này kéo ảnh là tức thì.
 - **Ảnh hưởng:** prod không gián đoạn (container cũ healthy suốt), chỉ lên muộn ~2 giờ.
 - **Bài học:** thấy bước tráo > 15 phút thì đo ngay tốc độ `docker pull` trên VPS. Nếu chậm thì kéo trước ảnh lên VPS (pull nền) rồi mới deploy, thay vì để chó gác 90 phút cắt.
+
+## 01/12/2026 — máy chủ giọng f5-tts (máy nhà) vẫn chạy model giọng cũ sau khi đã "cất giọng cũ"
+- **Triệu chứng:** user vẫn gặp giọng cũ. Soát thấy `f5-tts.service` (uvicorn f5_server, 127.0.0.1:8092) chạy liền 12 ngày với `F5_CKPT=cuong_giong_6000.pt`.
+- **Nguyên nhân:** 28/11 cất model cũ vào `~/f5-train/_giong-cu-khong-dung` và chặn ở `doc.py`, nhưng unit `~/.config/systemd/user/f5-tts.service` vẫn khai đường model cũ. Tiến trình đã nạp từ trước nên vẫn chạy được.
+- **Cách sửa:** đổi `F5_CKPT` sang `cuong8_giong.pt` trong unit + drop-in `zz-giong-moi.conf`, daemon-reload, restart; `/health` báo `ckpt: cuong8_giong.pt`. Cất thêm `~/f5-train/cuong4`.
+- **Ảnh hưởng:** mọi câu nói qua cổng 8092 trong 18/11–01/12 dùng giọng cũ; video bài giảng không bị (đi đường doc.py).
+- **Bài học:** đổi model giọng phải soát MỌI nơi nạp model (MO_HINH, unit systemd, bo.tar GCS, việc Colab), và kiểm bằng giá trị tiến trình ĐANG chạy (`/proc/<pid>/environ`, `/health`), không chỉ đọc tệp.
+
+## 01/12/2026 — hàng kéo video từ máy GCP về nhà ùn 372 tập (DBI chưa lên web)
+- **Triệu chứng:** 31 tập DBI202 đã render ok trên máy GCP mà mãi chưa về nhà để lên R2; `scratchpad/keo-video-sau.txt` ùn 361–403 dòng, mỗi tập mất hàng chục phút.
+- **Nguyên nhân:** `keo-video-sau.sh` đọc `keo-sau-kbs.txt` = 100 (rsync `--bwlimit` 100 KB/s, đặt từ lúc cần nhường băng thông); đường tắt qua R2 tạm thì hỏng vì token R2 tạm hết hạn 23/11 và máy GCP không có `.r2-tam.env`, nên mọi tập dồn về đường rsync chậm.
+- **Cách sửa:** nâng `keo-sau-kbs.txt` 100 → 4000 (bản lưu `.bak-0112`), `touch keo-sau-r2.tat` để tắt đường R2 tạm, giết rsync đang bò, đưa 32 dòng DBI lên đầu hàng ⇒ ~1 phút/tập; 07:23 DBI đủ 195/195 trên R2.
+- **Ảnh hưởng:** video giọng mới của DBI và các khoá khác chậm lên web khoảng một ngày; ổ Kioxia nay đầy nhanh (~8 GB/giờ) vì hàng kéo xả dồn.
+- **Bài học:** mỗi lượt kiểm hằng giờ phải đếm hàng kéo + tốc độ thật (tập/giờ), không chỉ "tmux còn sống". Mọi giới hạn băng thông/đường tắt có token phải ghi hạn và nơi đặt vào sổ bàn giao.

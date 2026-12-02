@@ -18,7 +18,7 @@ import path from 'node:path';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { AppError, BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { logger } from '../../utils/logger.js';
 import { chamNoi as chamNoiIelts, ketQuaChamNoi as ketQuaChamNoiIelts, type BanGhiVao, type KetQuaChamNoi } from '../ielts/thiNoi.service.js';
 import { goiChamNoi } from '../ielts/troChuyen/troChuyenLuong.service.js';
@@ -87,7 +87,7 @@ export async function danhMucNoi(nnRaw: unknown, userId: number | null, bayGio =
   const nn = docNn(nnRaw);
   // Kịch bản của kho đề Nói không vào danh mục (mở từ thẻ kho — `/thi/kho-ielts/noi`).
   const de = [...kho().values()].filter((d) => d.nn === nn && d.cap !== CAP_NOI_KHO).sort((a, b) => a.cap.localeCompare(b.cap) || theoThuTu(a, b));
-  const laPro = userId ? await isProEffective(userId) : false;
+  const laPro = userId ? await isProCtl(userId) : false;
   const cua = userId && de.length
     ? await prisma.ctlLuotThi.findMany({ where: { userId, nn, deId: { in: de.map((d) => d.id) } }, select: { deId: true, cap: true, diem: true, nopLuc: true, batDauLuc: true }, orderBy: { id: 'desc' }, take: 300 })
     : [];
@@ -112,7 +112,7 @@ export function deNoiCho(id: unknown): DeNoi { return layDe(id); }
 /** Mở một lượt thi nói. Free hết lượt của cấp trong tuần ⇒ 403 `CTL_THI_HET_LUOT`. */
 export async function batDauNoi(userId: number, deId: unknown, bayGio = new Date()) {
   const de = layDe(deId);
-  const laPro = await isProEffective(userId);
+  const laPro = await isProCtl(userId);
   const ds = await prisma.ctlLuotThi.findMany({ where: { userId, cap: de.cap, deId: { in: [...kho().keys()] }, batDauLuc: trongTuan(bayGio) }, distinct: ['deId'], select: { deId: true } });
   if (!duocThi({ laPro, kyThi: de.kyThi, deId: de.id, deDaThiTuanNay: ds.map((d) => d.deId) }).duoc) {
     throw new AppError('Bản miễn phí thi nói với giám khảo AI 1 đề mỗi cấp mỗi tuần (làm lại đúng đề đó thì được). Pro thi không giới hạn.', 403, 'CTL_THI_HET_LUOT');

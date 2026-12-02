@@ -15,7 +15,7 @@
  */
 import { prisma } from '../../config/database.js';
 import { AppError, BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { kiemNoiDung } from '../locNoiDung.js';
 import { docJsonCham } from '../ielts/thiMay.service.js';
 import { logger } from '../../utils/logger.js';
@@ -39,7 +39,7 @@ export interface PhuThuocBaiAi {
 }
 
 const THAT: PhuThuocBaiAi = {
-  laPro: isProEffective,
+  laPro: isProCtl,
   goi: async ({ system, user, userId }) => {
     const { llmComplete, isAiAvailable } = await import('../interview/llm/index.js');
     if (!isAiAvailable('language')) throw new AppError('AI đang tạm nghỉ, bạn thử lại sau ít phút nhé.', 503, 'CTL_BAI_AI_NGHI');

@@ -16,7 +16,7 @@
 import { prisma } from '../../config/database.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { kiemNoiDung } from '../locNoiDung.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { dauNgayVn } from '../agent/anthropicChinhHang/hanMuc.js';
 import { logger } from '../../utils/logger.js';
 import { baiChoThaoTac, chiTietBai, taoThongBao } from './congDong.js';
@@ -33,7 +33,7 @@ export interface PhuThuocGau {
 }
 
 const THAT: PhuThuocGau = {
-  laPro: isProEffective,
+  laPro: isProCtl,
   goi: async ({ system, user, userId }) => {
     const { llmComplete } = await import('../interview/llm/index.js');
     const r = await llmComplete({

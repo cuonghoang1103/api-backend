@@ -23,7 +23,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { AppError, BadRequestError } from '../../middleware/errorHandler.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { dauNgayVn } from '../agent/anthropicChinhHang/hanMuc.js';
 import { kiemNoiDung } from '../locNoiDung.js';
 import { logger } from '../../utils/logger.js';
@@ -125,7 +125,7 @@ export interface PhuThuocHoi {
 }
 
 const THAT: PhuThuocHoi = {
-  laPro: isProEffective,
+  laPro: isProCtl,
   goi: async ({ system, messages, userId, maxTokens, onToken, onRestart, coAnh }) => {
     const { llmComplete, isAiAvailable } = await import('../interview/llm/index.js');
     if (!isAiAvailable('language')) throw new AppError('AI đang tạm nghỉ, bạn thử lại sau ít phút nhé.', 503, 'CTL_HOI_AI_NGHI');

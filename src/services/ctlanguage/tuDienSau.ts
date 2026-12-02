@@ -17,7 +17,7 @@ import { AppError, NotFoundError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
 import { dauNgayVn } from '../agent/anthropicChinhHang/hanMuc.js';
 import { kiemNoiDung } from '../locNoiDung.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { kiemNn, type MucGon } from './tuDien.js';
 import { laChuHan } from './tuDienChuan.js';
 import {
@@ -165,7 +165,7 @@ const THAT: PhuThuocSau = {
     });
     return { text: r.text ?? '', biCat: r.biCat, model: r.model };
   },
-  laPro: isProEffective,
+  laPro: isProCtl,
   tang: tangRedis,
   dem: demRedis,
   lamGiau: lamGiauCsdl,

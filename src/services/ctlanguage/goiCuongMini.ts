@@ -10,7 +10,7 @@
  * Đếm trong RAM theo ngày — một tiến trình backend; khởi động lại thì đếm lại từ 0 (chấp nhận: lệch có lợi cho người dùng).
  */
 import { AppError } from '../../middleware/errorHandler.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { dauNgayVn } from '../agent/anthropicChinhHang/hanMuc.js';
 import { chamBuoi, chayLuot, type SuKienTC, type VaoLuot } from '../ielts/troChuyen/troChuyenLuong.service.js';
 import { loiGiamKhao } from './thiNoi.js';
@@ -21,7 +21,7 @@ const khoa = (userId: number) => `${userId}:${dauNgayVn().toISOString().slice(0,
 const daDung = (userId: number) => dem.get(khoa(userId)) ?? 0;
 
 export async function luotGoi(userId: number) {
-  const laPro = await isProEffective(userId);
+  const laPro = await isProCtl(userId);
   return { laPro, conLai: laPro ? null : Math.max(0, LUOT_FREE_NGAY - daDung(userId)), tran: laPro ? null : LUOT_FREE_NGAY };
 }
 
@@ -34,7 +34,7 @@ export interface PhuThuocGoi {
   /** Thi nói: lời giám khảo của bước `buoc` (kiểm lượt thi đang mở của đúng người). Ném lỗi nếu không hợp lệ. */
   loiThi?: typeof loiGiamKhao;
 }
-const THAT: PhuThuocGoi = { laPro: isProEffective, chay: chayLuot, loiThi: loiGiamKhao };
+const THAT: PhuThuocGoi = { laPro: isProCtl, chay: chayLuot, loiThi: loiGiamKhao };
 
 /**
  * Một lượt. Lượt free bị trừ TRƯỚC khi chạy (chặn hai yêu cầu song song lách trần), rồi HOÀN lại nếu lượt đó không
@@ -80,6 +80,6 @@ export async function chayLuotGoi(userId: number, vTho: VaoLuot & { nn?: unknown
 }
 
 export async function chamBuoiGoi(userId: number, b: { nn?: unknown; ngonNgu?: unknown; chuDeId?: unknown; tenBai?: unknown; luot?: unknown }) {
-  if (!(await isProEffective(userId))) throw new AppError('Chấm điểm cả buổi nói là tính năng Pro.', 403, 'CTL_CAN_PRO');
+  if (!(await isProCtl(userId))) throw new AppError('Chấm điểm cả buổi nói là tính năng Pro.', 403, 'CTL_CAN_PRO');
   return chamBuoi(userId, { ...b, ngonNgu: b.ngonNgu ?? b.nn });
 }

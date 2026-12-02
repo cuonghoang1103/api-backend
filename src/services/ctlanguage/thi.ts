@@ -14,7 +14,7 @@ import path from 'node:path';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { AppError, BadRequestError, NotFoundError } from '../../middleware/errorHandler.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { logger } from '../../utils/logger.js';
 import { TAC_GIA, TAC_GIA_SONG, tacGiaGon } from './congDong.js';
 import {
@@ -83,7 +83,7 @@ export const theoThuTu = (a: { id: string; thuTu?: number }, b: { id: string; th
 export async function danhMuc(nnRaw: unknown, userId: number | null, bayGio = new Date()) {
   const nn = docNn(nnRaw);
   const de = [...kho().values()].filter((d) => d.nn === nn);
-  const laPro = userId ? await isProEffective(userId) : false;
+  const laPro = userId ? await isProCtl(userId) : false;
   const cua = userId
     ? await prisma.ctlLuotThi.findMany({
       where: { userId, nn, nopLuc: { not: null } },
@@ -123,14 +123,14 @@ export async function danhMuc(nnRaw: unknown, userId: number | null, bayGio = ne
 /** Đề đầy đủ cho app (free: bỏ giải thích chi tiết, giữ đáp án). */
 export async function deCho(id: unknown, userId: number | null) {
   const de = layDe(id);
-  const laPro = userId ? await isProEffective(userId) : false;
+  const laPro = userId ? await isProCtl(userId) : false;
   return { ...deChoApp(de, laPro), laPro };
 }
 
 /** Bắt đầu một lượt (đăng nhập). Free hết lượt của cấp trong tuần ⇒ 403 `CTL_THI_HET_LUOT`. */
 export async function batDau(userId: number, deId: unknown, bayGio = new Date()) {
   const de = layDe(deId);
-  const laPro = await isProEffective(userId);
+  const laPro = await isProCtl(userId);
   const daThi = await deDaThiTuanNay(userId, de.cap, bayGio);
   const q = duocThi({ laPro, kyThi: de.kyThi, deId: de.id, deDaThiTuanNay: daThi });
   if (!q.duoc) {

@@ -14,7 +14,7 @@
  * App: đường có `/ai/` ⇒ app gọi `DongYChiaSeAI.batBuoc()` trước khi gửi (App Store 5.1.2(i) — Azure đã có trong công bố).
  */
 import { AppError, BadRequestError } from '../../middleware/errorHandler.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { dauNgayVn } from '../agent/anthropicChinhHang/hanMuc.js';
 import { chamAzure, coKhoaPhatAm, giayCuaWav, ngonNguPhatAm, type LyDoPhatAm, type NgonNguPhatAm } from '../ielts/phatAm.service.js';
 import { docNnPhatAm, ganThanh, giongAzure, goiYPhatAm, type ChuThanh, type KetQuaCham, type NnPhatAm } from './phatAmThuan.js';
@@ -53,7 +53,7 @@ export interface PhuThuocPhatAm {
   /** Đổi bản ghi bất kỳ (WAV lạ, m4a…) về WAV PCM 16 kHz mono 16-bit; null = không đọc được. Test thay được. */
   doiWav16k?: (buf: Buffer) => Promise<Buffer | null>;
 }
-const THAT: PhuThuocPhatAm = { laPro: isProEffective, cham: chamAzure, coKhoa: coKhoaPhatAm, bayGio: () => new Date(), doiWav16k };
+const THAT: PhuThuocPhatAm = { laPro: isProCtl, cham: chamAzure, coKhoa: coKhoaPhatAm, bayGio: () => new Date(), doiWav16k };
 
 /** WAV PCM 16 kHz mono 16-bit, khối `fmt ` ngay sau header (đúng dạng `giayCuaWav`/Azure đọc). THUẦN. */
 export function laWav16kChuan(buf: Buffer): boolean {

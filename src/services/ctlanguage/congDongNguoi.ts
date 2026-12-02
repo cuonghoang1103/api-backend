@@ -5,7 +5,8 @@
  */
 import { prisma } from '../../config/database.js';
 import { BadRequestError, NotFoundError, AppError } from '../../middleware/errorHandler.js';
-import { isProEffective, isAdminRoles } from '../pro.service.js';
+import { isAdminRoles } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { kiemNn } from './tuDien.js';
 import { dsChan, huyHieuCho, TAC_GIA, TAC_GIA_SONG, tacGiaGon, taoThongBao } from './congDong.js';
 import { diemXepHang, docKhoang, huyHieu, trich, tuNgayXepHang } from './congDongThuan.js';
@@ -25,7 +26,7 @@ export async function hoSoNguoi(id: number, xem: number | null) {
     prisma.ctlTheoDoi.count({ where: { duocId: id, nguoi: TAC_GIA_SONG, ...(chan.length ? { nguoiId: { notIn: chan } } : {}) } }),
     prisma.ctlTheoDoi.count({ where: { nguoiId: id, duoc: TAC_GIA_SONG, ...(chan.length ? { duocId: { notIn: chan } } : {}) } }),
     xem && xem !== id ? prisma.ctlTheoDoi.findUnique({ where: { nguoiId_duocId: { nguoiId: xem, duocId: id } }, select: { nguoiId: true } }) : null,
-    isProEffective(id),
+    isProCtl(id),
   ]);
   const laAdmin = isAdminRoles(u.roles.map((r) => r.role.name));
   return {

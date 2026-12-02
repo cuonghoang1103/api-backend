@@ -21,7 +21,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import { AppError, BadRequestError } from '../../middleware/errorHandler.js';
-import { isProEffective } from '../pro.service.js';
+import { isProCtl } from './proThu.js';
 import { dauNgayVn } from '../agent/anthropicChinhHang/hanMuc.js';
 import { kiemNoiDung } from '../locNoiDung.js';
 import { docJsonCham } from '../ielts/thiMay.service.js';
@@ -62,7 +62,7 @@ export interface PhuThuocSua {
 }
 
 const THAT: PhuThuocSua = {
-  laPro: isProEffective,
+  laPro: isProCtl,
   coAI: () => true,
   goi: async ({ system, user, userId }) => {
     const { llmComplete, isAiAvailable } = await import('../interview/llm/index.js');

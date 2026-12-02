@@ -11,7 +11,7 @@ import multer from 'multer';
 import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
 import { AppError, BadRequestError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
-import { isProEffective } from '../services/pro.service.js';
+import { isProCtl, kichHoatProThu, xemProThu } from '../services/ctlanguage/proThu.js';
 import type { ApiResponse } from '../types/index.js';
 import { docHoSo, luuHoSo } from '../services/ctlanguage/hoSo.js';
 import { layCauNen } from '../services/ctlanguage/cauNen.js';
@@ -206,12 +206,24 @@ router.get('/cau-nen', gioiHanTra, (req: Request, res: Response<ApiResponse>, ne
 router.use(authenticate);
 
 /**
+ * PRO DÙNG THỬ CT Language (02/12/2026): app gọi POST sau mỗi lần đăng nhập/mở app ⇒ lần đầu kích hoạt `soNgay` ngày
+ * (mỗi tài khoản 1 lần, chỉ Pro của CT Language — không mở Pro web). GET chỉ xem. Trả { soNgay, daNhan, conHan, batDau,
+ * hetHan, conNgay, laPro (Pro thật HOẶC đang dùng thử), moiKichHoat? }.
+ */
+router.get('/pro-thu', async (req: Request, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: { ...(await xemProThu(req.userId!)), laPro: await isProCtl(req.userId) } }); } catch (e) { next(e); }
+});
+router.post('/pro-thu', async (req: Request, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: { ...(await kichHoatProThu(req.userId!)), laPro: await isProCtl(req.userId) } }); } catch (e) { next(e); }
+});
+
+/**
  * Gói từ điển offline (quyền Pro — docs mục 4: "offline" là của Pro). Vài MB JSON (nén gzip ở middleware) ⇒ app tải
  * một lần, so `phienBan` để biết khi nào tải lại. Không Pro ⇒ 403 `CTL_CAN_PRO`.
  */
 router.get('/tu-dien/:nn/goi-offline', async (req: Request, res: Response<ApiResponse>, next) => {
   try {
-    if (!(await isProEffective(req.userId))) {
+    if (!(await isProCtl(req.userId))) {
       res.status(403).json({ success: false, message: 'Từ điển offline là tính năng Pro.', code: 'CTL_CAN_PRO' } as ApiResponse);
       return;
     }

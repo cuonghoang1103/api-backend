@@ -1749,3 +1749,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** cuối deploy-nha.sh (nhánh build ở nhà) thêm `docker image prune -af --filter until=72h` + `docker builder prune -f --filter until=168h` + in dung lượng còn lại; dọn tay ngay: thu 15,6 GB ảnh + 34,4 GB cache ⇒ còn 41 GB.
 - **Ảnh hưởng:** không ảnh hưởng người dùng; render ở nhà có lúc dừng vì thiếu đĩa.
 - **Bài học:** máy nào BUILD thì máy đó phải có bước dọn — đừng chỉ dọn ở máy chạy.
+
+## 02/12/2026 — `npm run dev` ở local tự nộp 962 URL cho IndexNow + gửi lỗi vào Sentry production
+- **Triệu chứng:** phiên iOS chạy backend local để thử ⇒ ~2 phút sau log "IndexNow: đã nộp URL {submitted: 962, status: 200}"; Sentry khởi tạo environment "production"; thiếu Redis local ⇒ request treo.
+- **Nguyên nhân:** `src/index.ts` khởi cron ở MỌI môi trường (chỉ tắt bằng CRON_DISABLED=1) ⇒ mọi việc định kỳ đối ngoại chạy bằng khoá thật trong .env; `sentry.service.ts` init chỉ theo DSN + SENTRY_ENVIRONMENT của .env (= production).
+- **Cách sửa:** ngoài production cron mặc định TẮT (bật ở local: CRON_DEV=1), Sentry không init (bật: SENTRY_DEV=1); production đặt NODE_ENV=production ở Dockerfile.backend + compose nên không đổi. Redis local: `docker start cuonghoang_redis` (cổng 6379).
+- **Ảnh hưởng:** một lượt nộp sitemap của chính web (vô hại); lỗi local có thể đã lẫn vào Sentry prod.
+- **Bài học:** như email/R2 sandbox — mọi đường đi RA NGOÀI phải mặc định tắt ngoài production, bật bằng cờ có chủ ý.

@@ -29,6 +29,9 @@ let initialized = false;
 
 export function initSentry(): void {
   if (initialized) return;
+  // 02/12/2026: .env local mang DSN + SENTRY_ENVIRONMENT=production thật ⇒ lỗi khi chạy dev lẫn vào Sentry prod.
+  // Ngoài production chỉ bật khi cố ý SENTRY_DEV=1.
+  if (process.env.NODE_ENV !== 'production' && process.env.SENTRY_DEV !== '1') return;
   if (!config.sentryDsn) {
     // DSN not configured → Sentry disabled. Don't touch the SDK so
     // SDK calls become cheap no-ops and we don't accidentally send

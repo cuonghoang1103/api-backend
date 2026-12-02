@@ -1078,8 +1078,10 @@ async function startServer(): Promise<void> {
     // Start cron jobs (Mục #6: auto-train + cleanup)
     // CRON_DISABLED=1: chạy thêm một backend phụ (worktree, cổng khác) để thử
     // mà không nhân đôi việc định kỳ của backend chính đang chạy cùng DB.
-    if (process.env.CRON_DISABLED === '1') {
-      logger.warn('Cron jobs disabled (CRON_DISABLED=1)');
+    // 02/12/2026: ngoài production cron MẶC ĐỊNH TẮT — `npm run dev` ở máy local từng tự nộp 962 URL cho IndexNow
+    // (và mọi việc định kỳ đối ngoại khác) bằng khoá thật trong .env. Muốn chạy cron ở local: CRON_DEV=1.
+    if (process.env.CRON_DISABLED === '1' || (process.env.NODE_ENV !== 'production' && process.env.CRON_DEV !== '1')) {
+      logger.warn('Cron jobs disabled (CRON_DISABLED=1 hoặc ngoài production không có CRON_DEV=1)');
     } else try {
       const { startCronJobs } = await import(path.join(__dirname, 'services', 'cron.service.js'));
       startCronJobs();

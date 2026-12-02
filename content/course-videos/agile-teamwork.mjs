@@ -65,5 +65,7 @@ export default {
     'agl-9-2-thuc-hien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-02-cong-viec-hang-ngay-pr-review-standup-44d10b67.mp4' }, defaultVideoTrack: 'VI'},
     'agl-9-3-ket-thuc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-03-review-retro-bao-cao-c29e1fef.mp4' }, defaultVideoTrack: 'VI'},
     'agl-9-4-tong-ket': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-04-checklist-va-cau-chuyen-phong-van-62144161.mp4' }, defaultVideoTrack: 'VI'},
+    'agl-6-3-bao-cao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-03-bao-cao-tien-do-rui-ro-711777f8.mp4' }, defaultVideoTrack: 'VI' },
+    'agl-6-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-06-lab-bo-giao-tiep-labflow-031abdc1.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

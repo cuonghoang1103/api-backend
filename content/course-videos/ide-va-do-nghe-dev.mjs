@@ -15,5 +15,6 @@ export default {
     'ide-1-3-cau-hinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-03-cau-hinh-1a386eae.mp4' }, defaultVideoTrack: 'VI'},
     'ide-1-4-extension': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-04-extension-b4ab93d4.mp4' }, defaultVideoTrack: 'VI'},
     'ide-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/01-vscode-chuyen-sau/01-05-lab-02c6e6b5.mp4' }, defaultVideoTrack: 'VI'},
+    'ide-7-3-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/ide-va-do-nghe-dev/07-du-an-cuoi-khoa/07-03-phong-van-cc21d931.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

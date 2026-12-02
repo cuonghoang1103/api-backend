@@ -58,5 +58,6 @@ export default {
     'dsa-11-5-thu-3': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-04-thu-3-d841e9f7.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-11-4-tong-ket': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-05-tong-ket-65351ee9.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-5-1-duyet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-01-duyet-ccb71cdc.mp4' }, defaultVideoTrack: 'VI'},
+    'dsa-4-2-xoay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-02-xoay-9f51736c.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -61,5 +61,7 @@ export default {
     'dbg-10-3-feature-flag': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-03-feature-flag-87a0490f.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-10-4-tu-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-04-tu-canh-bao-f0d42963.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-11-2-ghi-lai-ban-sua': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-02-ghi-lai-ban-sua-1ab43b61.mp4' }, defaultVideoTrack: 'VI'},
+    'dbg-8-2-thoi-gian': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/08-loi-bat-dinh/08-02-thoi-gian-7462230d.mp4' }, defaultVideoTrack: 'VI' },
+    'dbg-9-1-bisect-run': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-01-bisect-run-9b8d8c3b.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -81,6 +81,6 @@ export default {
     'nst-12-1-de-bai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-01-de-bai-75a3de51.mp4' }, defaultVideoTrack: 'VI'},
     'nst-12-5-kiem-thu-trien-khai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-05-kiem-thu-trien-khai-e0b7c5ec.mp4' }, defaultVideoTrack: 'VI'},
     'nst-12-6-bao-ve': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-06-bao-ve-80a5d788.mp4' }, defaultVideoTrack: 'VI'},
-    'nst-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-05-lab-notes-api-b969eba9.mp4' }, defaultVideoTrack: 'VI' },
+    'nst-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-05-lab-notes-api-b969eba9.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

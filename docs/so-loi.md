@@ -1721,3 +1721,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** lọc `grep -vx repo.git` trước `tail -n +4`; dựng lại kho trần, ghi `da-len-prod` = 383c25fc1, cài lại hook bằng `scripts/chot-deploy-may-nha/cai-dat.sh` (`--xem`: hook CÓ, push options true).
 - **Ảnh hưởng:** chốt chống lùi production đã tắt câm trong một thời gian không rõ; mỗi deploy đẩy lại ~150 MB lịch sử thay vì vài chục KB.
 - **Bài học:** lệnh dọn "giữ N bản mới nhất" phải liệt kê ĐÚNG loại mục nó được xoá (lọc theo mẫu tên), không quét cả thư mục có chứa thứ khác; cảnh báo WARN cuối deploy phải đọc, đừng coi "XONG" là đủ.
+
+## 02/12/2026 — ~1.000 tập đã LỒNG LẠI giọng cuong8 nhưng không bao giờ được render (web vẫn giọng cũ 1.153 bài / 33 khoá)
+- **Triệu chứng:** hàng giọng gần cạn (32 tập), 2.089 tập giọng cũ đã lồng lại xong, nhưng `kiem-done-khoa.mjs` vẫn báo 1.153 bài giọng cũ trên web; 1.024 id trong `giong-cu-ids.txt` có giọng ok mà KHÔNG có trong `hang-render-swt.txt`.
+- **Nguyên nhân:** `linux-nha:~/agent-nha/soat-tha.sh` (timer `vbg-soat-tha`, 15 phút) chỉ xét tập giọng xong ngày `16–31/11` (regex ngày cứng) và bỏ qua id đã có trong `.da-soat-giu` từ lượt giọng cũ; thêm 152 tập từng render ở Mac còn dòng `/Users/admin/...` trong `hang-render-swt-xong.txt` nên `render.sh` coi là xong.
+- **Cách sửa:** `agent-nha/tha-cu.sh` soát (điểm nghe ≥ 0,7, không âm tục, thoigian.json sau mốc cuong8) rồi thả 1.002 tập vào hàng render (20 tập điểm thấp để soát tay); gỡ 152 dòng xong cũ của Mac; regex ngày của soat-tha nhận cả `/12`; drop-in `vbg-soat-tha.service.d/tha-cu.conf` chạy tha-cu mỗi 15 phút. Sao lưu `*.bak-0212tc`.
+- **Ảnh hưởng:** từ 30/11 mọi tập lồng lại giọng chỉ dừng ở bước giọng; render thuê chạy với hàng gần rỗng trong khi ~1.000 tập chờ.
+- **Bài học:** đếm "đã xong" phải đo ở ĐÍCH (bài trên web giọng mới), không ở bước giữa (hàng giọng cạn); điều kiện lọc theo ngày cứng trong script nền là bom hẹn giờ — lọc theo trạng thái (chưa có trong hàng render), không theo lịch.

@@ -73,3 +73,60 @@
 @media (prefers-reduced-motion: reduce) {
   .chuTo, .romajiTo, .nutNghe, .theDung, .theSai, .chuoi, .phao i { animation: none !important; }
 }
+
+/* ── 03/12/2026: ba màn tách bạch, thẻ to kiểu bảng chữ (người học: "giao diện rối, muốn dễ hiểu như kana.pro") ── */
+.buoc { margin: 18px 0 8px; font-weight: 800; font-size: 15px; color: var(--lh-ink); }
+.buoc small { font-weight: 500; color: var(--lh-ink-3); margin-left: 6px; font-size: 12px; }
+.bat { border-color: var(--lh-accent) !important; background: var(--lh-accent-soft) !important; }
+.dau { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--lh-line); display: grid; place-items: center; font-size: 12px; font-style: normal; font-weight: 800; color: #fff; }
+.bat .dau { background: var(--lh-accent); border-color: var(--lh-accent); }
+
+.bangChon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bangThe { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 2px solid var(--lh-line); background: var(--lh-surface); color: var(--lh-ink); cursor: pointer; text-align: left; transition: border-color .12s, transform .12s; }
+.bangThe:hover, .hangThe:hover, .cachThe:hover { border-color: var(--lh-accent); transform: translateY(-1px); }
+.bangThe span:last-of-type { display: flex; flex-direction: column; }
+.bangThe small { color: var(--lh-ink-3); font-size: 12px; }
+.bangKy { font-size: 38px; line-height: 1; font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+
+.nhom { margin-bottom: 12px; }
+.nhomDau { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 14px; color: var(--lh-ink-2); }
+.luoiHang { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.hangThe { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px 12px; border-radius: 14px; border: 2px solid var(--lh-line); background: var(--lh-surface); color: var(--lh-ink); cursor: pointer; text-align: left; transition: border-color .12s, transform .12s; }
+.hangChu { font-size: 21px; line-height: 1.3; white-space: nowrap; padding-right: 24px; font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+.hangPhu { font-size: 15px; white-space: nowrap; color: var(--lh-ink-2); font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+.hangRo { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; color: var(--lh-ink-3); font-family: var(--font-jetbrains-mono), monospace; }
+.thanhThuoc { margin-top: 6px; width: 100%; height: 4px; border-radius: 99px; background: var(--lh-line); overflow: hidden; }
+.thanhThuoc i { display: block; height: 100%; background: var(--lh-good); }
+
+.cachLuoi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cachThe { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border-radius: 16px; border: 2px solid var(--lh-line); background: var(--lh-surface); color: var(--lh-ink); cursor: pointer; transition: border-color .12s, transform .12s; }
+.cachThe small { color: var(--lh-ink-3); font-size: 12px; }
+.cachIcon { font-size: 26px; }
+.soCauDong { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--lh-ink-2); }
+
+.dayDinh { position: sticky; bottom: 0; z-index: 5; margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--lh-line); background: var(--lh-surface); box-shadow: 0 -6px 20px rgba(0, 0, 0, .08); font-size: 14px; color: var(--lh-ink-2); }
+.nutTo { font-size: 16px; padding: 11px 22px; border-radius: 12px; font-weight: 700; }
+.nutTo small { opacity: .7; font-size: 11px; margin-left: 6px; font-weight: 500; }
+.nutPhu { background: var(--lh-surface) !important; color: var(--lh-ink) !important; border: 2px solid var(--lh-line) !important; }
+
+.dauMan { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+
+.kqMan { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 16px; border-radius: 20px; border: 2px solid var(--lh-line); background: var(--lh-surface); text-align: center; animation: vao .25s ease-out; }
+.kqVong { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--lh-good) var(--pt), var(--lh-line) 0); }
+.kqVong span { width: 104px; height: 104px; border-radius: 50%; background: var(--lh-surface); display: grid; place-items: center; font-size: 32px; font-weight: 800; color: var(--lh-ink); }
+.kqDong { font-size: 15px; color: var(--lh-ink-2); }
+.kqNhan { font-size: 14px; color: var(--lh-ink-3); }
+.kqSaiLuoi { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.kqSaiO { display: flex; flex-direction: column; align-items: center; width: 62px; padding: 6px 0; border-radius: 12px; border: 2px solid var(--lh-bad); background: var(--lh-bad-soft); color: var(--lh-ink); cursor: pointer; }
+.kqSaiO span { font-size: 26px; line-height: 1.2; font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+.kqSaiO small { font-size: 11px; color: var(--lh-ink-2); }
+.kqNut { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+
+@media (max-width: 520px) {
+  .cachLuoi { grid-template-columns: 1fr; }
+  .cachThe { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 14px; }
+  .luoiHang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hangChu { font-size: 19px; }
+  .dayDinh { flex-direction: column; align-items: stretch; text-align: center; }
+  .thanh { flex-wrap: wrap; justify-content: center; }
+}

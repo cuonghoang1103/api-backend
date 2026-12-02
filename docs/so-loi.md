@@ -1763,3 +1763,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** dừng `gcp-giu*.sh` + `render-het.sh` TRƯỚC, rồi stop 6 máy; user duyệt ⇒ xoá 12 VM kèm ổ (`--delete-disks=all`); dừng 12 làn t/u/w/x/y/z ở máy nhà, nhả 12 khoá render-khoa dở về hàng; còn router NAT (0 máy ⇒ 0₫) + bucket 1,4 GB.
 - **Ảnh hưởng:** không trừ thẻ; mất môi trường máy render (dựng lại ~1 giờ nếu cần); chỉ còn r1/r2 máy nhà, ~440 tập chờ.
 - **Bài học:** tín dụng cloud phải giữ ĐỆM ≥50% khi quyết giờ tắt — số Billing là số của vài giờ trước; hạn tắt phải tính cả ổ đĩa, và tắt máy phải tắt luôn vòng tự bật lại.
+
+## 03/12/2026 — Luyện bảng chữ (kana): luyện xong không có nút quay lại chọn hàng, giao diện chip rối
+- **Triệu chứng:** người học luyện từng hàng; hết lượt thì kết quả chen lên đầu danh sách chip dài, không có "Luyện lại / Chọn hàng khác", trang không cuộn về khung luyện ⇒ tưởng bị "out thẳng ra ngoài".
+- **Nguyên nhân:** `frontend/src/components/sach-hoc/nhat/LuyenKana.tsx` chỉ có hai trạng thái (đang luyện / còn lại), kết quả là một khối phụ trên bộ lọc chip `c.filters`; không có màn kết quả riêng, không có nút thoát giữa lượt.
+- **Cách sửa:** tách 4 màn (chọn · luyện · kết quả · bảng tiến độ); màn chọn là thẻ to theo hàng (bấm cả thẻ, thanh mức thuộc), thanh "Bắt đầu" dính đáy; màn kết quả có Luyện lại (Enter) · Ôn riêng chữ sai · Chọn hàng khác · Bảng tiến độ; nút "← Chọn lại hàng" trong lượt; đổi màn tự cuộn khung về đầu.
+- **Ảnh hưởng:** chỉ giao diện luyện kana (web + app dùng chung trang); tiến độ localStorage giữ nguyên khoá cũ.
+- **Bài học:** mỗi bài luyện phải có đường VỀ rõ ràng sau khi xong (kết quả ⇒ làm lại / chọn khác), đừng để người học tự cuộn tìm.

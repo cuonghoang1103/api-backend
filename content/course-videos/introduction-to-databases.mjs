@@ -18,7 +18,7 @@ export default {
   lessons: {
     /* ── Mục 0 — Giới thiệu & cài đặt ── */
     "dbi202-gioi-thieu": { yt: "hRulZhTtUTg", credit: "IBM Technology — What is a Database?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4' }, defaultVideoTrack: 'VI'},
-    "dbi202-cai-dat": { yt: "7GVFYt6_ZFM", credit: "kudvenkat — Install SQL Server 2019 Step by Step | Developer Edition | Free Software | Install SSMS", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-3ec1c853.mp4' }, defaultVideoTrack: 'VI'},
+    "dbi202-cai-dat": { yt: "7GVFYt6_ZFM", credit: "kudvenkat — Install SQL Server 2019 Step by Step | Developer Edition | Free Software | Install SSMS", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-266e741e.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 1 — CSDL & DBMS ── */
     "dbi202-csdl-dbms": { yt: "OMwgGL3lHlI", credit: "Neso Academy — Introduction to Database Management Systems (DBMS)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-01-slide-chapter-1-the-gioi-csdl-tron-131e4016.mp4' }, defaultVideoTrack: 'VI'},
@@ -60,7 +60,7 @@ export default {
 
     /* ── 30/09/2026 — bài 📑 theo slide, 🧪 thực hành, bài nền tảng & Xưởng ERD (flm-nguon/DBI202/video-ket-qua.tsv) ── */
     "dbi202-bat-dau-tai-day": { yt: "wR0jg0eQsZA", credit: "Lucid Software — Database Tutorial for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-database-la-gi-68a22205.mp4' }, defaultVideoTrack: 'VI'},
-    "dbi202-cai-dat-ket-noi": { yt: "WdvTb7YKi6Y", credit: "SQL Server 101 — How to install SQL Server 2022 Developer and SQL Server Management Studio (SSMS) - for FREE", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-3ec1c853.mp4' }, defaultVideoTrack: 'VI'},
+    "dbi202-cai-dat-ket-noi": { yt: "WdvTb7YKi6Y", credit: "SQL Server 101 — How to install SQL Server 2022 Developer and SQL Server Management Studio (SSMS) - for FREE", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-266e741e.mp4' }, defaultVideoTrack: 'VI'},
     "dbi202-buoi-dau-tien": { yt: "ft_JWXmH9y4", credit: "SQL Server 101 — Creating tables and adding data in Microsoft SQL Server - using GUI and T-SQL code", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-03-buoi-thuc-hanh-dau-tien-tron-f0e10820.mp4' }, defaultVideoTrack: 'VI'},
     "dbi202-slide-dbi1-1": { yt: "OqjJjpjDRLc", credit: "IBM Technology — What is a Relational Database?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4' }, defaultVideoTrack: 'VI'},
     "dbi202-slide-dbi2-1": { yt: "D-k-h0GuFmE", credit: "Stanford Dbclass — 01-01-introduction.mp4", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-01-slide-chapter-1-the-gioi-csdl-tron-131e4016.mp4' }, defaultVideoTrack: 'VI'},

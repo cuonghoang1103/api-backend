@@ -1177,7 +1177,9 @@ sshvps "
   df -h / | tail -1" | sed 's/^/         /'
 if [ "$BUILD_GITHUB" != true ]; then
     info "Dọn thư mục build cũ ở máy nhà (giữ 3 bản gần nhất)..."
-    sshnha "cd ${THU_MUC_NHA} 2>/dev/null && ls -1t | tail -n +4 | xargs -r rm -rf" 2>/dev/null || true
+    # 02/12/2026: loại kho trần repo.git khỏi danh sách dọn — nó nằm CÙNG thư mục và cũ hơn 3 bản build
+    # nên bị xoá mỗi lượt ⇒ lượt sau đẩy lại toàn bộ lịch sử, và bước ghi mốc da-len-prod ngay sau đó hỏng.
+    sshnha "cd ${THU_MUC_NHA} 2>/dev/null && ls -1t | grep -vx '$(basename "$KHO_TUONG_DOI")' | tail -n +4 | xargs -r rm -rf" 2>/dev/null || true
 fi
 
 # ─── 8. Tự đẩy lên GitHub khi các phép kiểm BẮT BUỘC của CI đều xanh ───

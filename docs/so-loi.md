@@ -1707,3 +1707,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** rsync mọi `thong-tin.json` máy nhà ⇒ Mac (đã sao lưu bản Mac ở scratch bk-thongtin-mac-0112c.tgz), chạy gan-web cho MỌI khoá có course-videos; đối chiếu số `vi:` trước/sau (không khoá nào giảm), HEAD 543 link đổi đều 200. Commit b7bb2df19.
 - **Ảnh hưởng:** hàng trăm video làm xong nằm im nhiều ngày; DONE/kiểm tiến độ đếm sai "thiếu".
 - **Bài học:** mỗi lượt kiểm/deploy phải so "có r2Url ở máy nhà" với "có link trên web" cho TẤT CẢ khoá, không chỉ khoá đang làm.
+
+## 01/12/2026 — CT Language iOS: khối "Thi nói với giám khảo AI" không bao giờ hiện trong Phòng thi (cả 3 ngôn ngữ)
+- **Triệu chứng:** đề nói JPD đã live (danh mục trả 46 đề, gọi API từ app cũng ra 46), nhưng Phòng thi tiếng Nhật không có khối thi nói; IELTS Speaking / HSKK cũng vậy.
+- **Nguyên nhân:** `CTLanguageApp/Modules/ThiThu/ThiNoiGiamKhaoCTL.swift › KhoiThiNoiCTL`: `Group { if !ds.isEmpty { … } }.task { tải danh mục }`. Modifier trên Group áp vào từng view con; lúc đầu `ds` rỗng ⇒ Group không có con ⇒ `.task` không bao giờ chạy ⇒ `ds` mãi rỗng.
+- **Cách sửa:** đổi `Group` thành `VStack(spacing: 0)` (khung luôn tồn tại) ⇒ task chạy, danh mục hiện, nhóm Dekiru/JPD113/JPD123. Commit ios-app (01/12 23:4x). Kiểm trên máy ảo với dữ liệu thật.
+- **Ảnh hưởng:** người dùng app chưa từng thấy phần thi nói với giám khảo AI kể từ khi có khối này.
+- **Bài học:** không gắn `.task` / `.onAppear` để TẢI dữ liệu vào một `Group` chỉ chứa nội dung có điều kiện — dùng container thật (VStack) hoặc gắn vào view cha luôn có mặt. Test "đi khắp app" chỉ bấm lối vào có sẵn nên không thấy được khối không bao giờ hiện.
+
+## 02/12/2026 — deploy-nha.sh xoá chính kho git trần ở máy nhà mỗi lượt ⇒ mất chốt chống lùi production
+- **Triệu chứng:** deploy 32 xanh nhưng báo `WARN Không ghi được mốc 'đã lên production'`; trên máy nhà `~/cuongthai-build/repo.git` không còn, nên hook `pre-receive` (chặn phiên khác deploy bản không chứa mã prod) cũng mất.
+- **Nguyên nhân:** `deploy-nha.sh` bước dọn (~dòng 1180) `cd ~/cuongthai-build && ls -1t | tail -n +4 | xargs rm -rf` — kho trần `repo.git` nằm CÙNG thư mục với các bản build `<sha>/` và cũ hơn 3 bản mới nhất ⇒ bị xoá; lượt sau `git init --bare` lại (không có hook), đẩy lại toàn bộ lịch sử, rồi lại bị xoá trước bước ghi mốc.
+- **Cách sửa:** lọc `grep -vx repo.git` trước `tail -n +4`; dựng lại kho trần, ghi `da-len-prod` = 383c25fc1, cài lại hook bằng `scripts/chot-deploy-may-nha/cai-dat.sh` (`--xem`: hook CÓ, push options true).
+- **Ảnh hưởng:** chốt chống lùi production đã tắt câm trong một thời gian không rõ; mỗi deploy đẩy lại ~150 MB lịch sử thay vì vài chục KB.
+- **Bài học:** lệnh dọn "giữ N bản mới nhất" phải liệt kê ĐÚNG loại mục nó được xoá (lọc theo mẫu tên), không quét cả thư mục có chứa thứ khác; cảnh báo WARN cuối deploy phải đọc, đừng coi "XONG" là đủ.

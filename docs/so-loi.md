@@ -1735,3 +1735,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm 14 tiền tố (csi lab mad mas mma swp cea mae prf wdp lxb net node tst) vào khoa-map; gỡ 24 dòng LOI (trừ video chữa đề đang tạm dừng) + rmdir render-khoa; làn vét nhận thêm tst-10b-3…7 + iot102-do-an-bao-ve.
 - **Ảnh hưởng:** ~200 tập đã soạn + 24 tập đã lồng giọng không lên video suốt 1–4 ngày; khoá Phỏng vấn, DSA phỏng vấn, Spring Boot, Debug… "gần xong" mãi.
 - **Bài học:** mở làn mới phải có bước "đi thử một tập tới hàng giọng" (không chỉ tới xong/); lỗi `exit 1` không ghi log là lỗi câm — mọi nhánh thoát của cửa phải ghi lý do; dòng LOI cần vòng tự thử lại khi nguyên nhân là tạm thời.
+
+## 02/12/2026 — deploy 33 hỏng build: test mới import đuôi `.ts`
+- **Triệu chứng:** `deploy-nha.sh` dừng ở bước build backend ở máy nhà: `src/services/ctlanguage/proThu.test.ts(3,41): error TS5097: An import path can only end with a '.ts' extension…`; production không đổi (vẫn 383c25fc1).
+- **Nguyên nhân:** test viết `import … from './proThu.ts'` (thói quen của script `scripts/*.mts` chạy bằng tsx); `tsc` của build gồm cả `src/**/*.test.ts` và không bật `allowImportingTsExtensions`. Lần chạy `tsc --noEmit` trước đó diễn ra TRƯỚC khi tạo tệp test nên không bắt được.
+- **Cách sửa:** đổi thành `'./proThu.js'` như mọi test trong `src/`; chạy lại `tsc --noEmit` toàn repo sau tệp cuối cùng rồi deploy lại.
+- **Ảnh hưởng:** mất ~18 phút một lượt build; không ảnh hưởng người dùng.
+- **Bài học:** import trong `src/` luôn đuôi `.js`; `tsc --noEmit` phải là bước CUỐI sau khi đã tạo/sửa xong mọi tệp, không phải giữa chừng.

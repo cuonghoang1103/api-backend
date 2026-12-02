@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { soNgayProThu, trangThai } from './proThu.ts';
+import { soNgayProThu, trangThai } from './proThu.js';
 
 test('Pro dùng thử CT Language: 15 ngày từ lúc kích hoạt, hết hạn không còn, env 0 = tắt', () => {
   delete process.env.CTL_PRO_THU_NGAY;

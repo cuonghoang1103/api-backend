@@ -27,7 +27,7 @@ import { docNn, napDe, theoThuTu } from './thi.js';
 import { deNoiTuKho } from './khoIelts.js';
 import { CAP_NOI_KHO } from './khoIeltsThuan.js';
 import {
-  deBaiChamJpd, deNoiHskk, diemNhacLai, docChamHskk, docChamJpd, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
+  deBaiChamJpd, deNoiHskk, diemNhacLai, docChamHskk, doKhopNhacLai, docChamJpd, kiemDeNoi, sachBanGhiNoi, tomTatDeNoi, tongHskk,
   type BanGhiNoi, type DeNoi, type KetQuaThiNoi,
 } from './thiNoiThuan.js';
 
@@ -252,25 +252,26 @@ export async function ketQuaChamThiNoi(userId: number, viecId: string, bayGio = 
 
 // ─── LUYỆN TỪNG CÂU đề JPD (02/12/2026 — app "Luyện từng câu": chọn 1 câu → giám khảo hỏi → trả lời → chấm ngay) ─────
 
-export type LoaiCauNoi = 'khongTranh' | 'tranh' | 'docTo';
-const loaiCau = (b: DeNoi['buoc'][number]): LoaiCauNoi => (b.docTo ? 'docTo' : b.anh ? 'tranh' : 'khongTranh');
+export type LoaiCauNoi = 'khongTranh' | 'tranh' | 'docTo' | 'nhacLai';
+const loaiCau = (b: DeNoi['buoc'][number]): LoaiCauNoi => (b.kieu === 'nhacLai' ? 'nhacLai' : b.docTo ? 'docTo' : b.anh ? 'tranh' : 'khongTranh');
+const KY_THI_LUYEN_CAU = new Set(['JPD', 'HSKK']);
 
 /** Danh sách câu được chấm của mọi đề JPD trong một cấp (gộp câu trùng theo lời hỏi). `loai` lọc (mặc định: tất cả). */
 export function danhSachCauNoi(capRaw: unknown, loaiRaw?: unknown) {
   const cap = String(capRaw ?? '').toUpperCase();
-  const loai = ['khongTranh', 'tranh', 'docTo'].includes(String(loaiRaw)) ? (String(loaiRaw) as LoaiCauNoi) : null;
+  const loai = ['khongTranh', 'tranh', 'docTo', 'nhacLai'].includes(String(loaiRaw)) ? (String(loaiRaw) as LoaiCauNoi) : null;
   const da = new Set<string>();
   const ds: Array<{ deId: string; buoc: number; loai: LoaiCauNoi; hoi: string; hien?: string; mau?: string; dapAn?: string; toiDa: number; nhom: string; anh?: string; moTaAnh?: string; the?: string[]; docTo?: DeNoi['buoc'][number]['docTo'] }> = [];
-  for (const de of [...kho().values()].filter((d) => d.kyThi === 'JPD' && d.cap === cap).sort((a, b) => (a.thuTu ?? 0) - (b.thuTu ?? 0))) {
+  for (const de of [...kho().values()].filter((d) => KY_THI_LUYEN_CAU.has(d.kyThi) && d.cap === cap).sort((a, b) => (a.thuTu ?? 0) - (b.thuTu ?? 0))) {
     de.buoc.forEach((b, i) => {
-      if (b.kieu !== 'hoi' || b.khongCham || !(b.giayNoi > 0)) return;
+      if ((b.kieu !== 'hoi' && b.kieu !== 'nhacLai') || b.khongCham || !(b.giayNoi > 0)) return;
       const l = loaiCau(b);
       if (loai && l !== loai) return;
       const khoa = `${l}|${b.hoi ?? b.loi}|${l === 'tranh' ? b.anh : ''}`;
       if (da.has(khoa)) return;
       da.add(khoa);
       ds.push({
-        deId: de.id, buoc: i, loai: l, hoi: b.hoi ?? b.loi, hien: b.hien, mau: b.mau, dapAn: b.dapAn, toiDa: Number(b.diem) || 0,
+        deId: de.id, buoc: i, loai: l, hoi: b.hoi ?? b.loi, hien: b.hien, mau: b.mau, dapAn: b.dapAn, toiDa: de.kyThi === 'HSKK' ? 100 : Number(b.diem) || 0,
         nhom: de.phan.find((p) => p.id === b.phan)?.ten ?? '',
         ...(b.anh ? { anh: b.anh, moTaAnh: b.moTaAnh, the: b.the?.goiY } : {}), ...(b.docTo ? { docTo: b.docTo } : {}),
       });
@@ -282,11 +283,12 @@ export function danhSachCauNoi(capRaw: unknown, loaiRaw?: unknown) {
 /** Chấm MỘT câu của đề JPD (không lưu lượt). Chữ app nghe ra ⇒ một lời gọi model theo đúng phiếu chấm của đề. */
 export async function chamCauNoi(userId: number, b: { deId?: unknown; buoc?: unknown; traLoi?: unknown; giay?: unknown }) {
   const de = layDe(b?.deId);
-  if (de.kyThi !== 'JPD') throw new BadRequestError('Luyện từng câu hiện chỉ có cho đề JPD.');
+  if (!KY_THI_LUYEN_CAU.has(de.kyThi)) throw new BadRequestError('Luyện từng câu có cho đề JPD và HSKK (IELTS dùng /ielts/ai/cham-noi).');
   const i = Number(b?.buoc);
   const bc = Number.isInteger(i) ? de.buoc[i] : undefined;
-  if (!bc || bc.kieu !== 'hoi' || bc.khongCham || !(bc.giayNoi > 0)) throw new BadRequestError('Bước này không phải câu được chấm.');
+  if (!bc || (bc.kieu !== 'hoi' && bc.kieu !== 'nhacLai') || bc.khongCham || !(bc.giayNoi > 0)) throw new BadRequestError('Bước này không phải câu được chấm.');
   const traLoi = String(b?.traLoi ?? '').trim().slice(0, 3000);
+  if (de.kyThi === 'HSKK') return chamCauHskk(userId, bc, traLoi);
   const toiDa = Number(bc.diem) || 0;
   const goc = { mau: bc.mau, dapAn: bc.dapAn };
   if (!traLoi) return { diem: 0, toiDa, nhanXet: 'Bạn chưa trả lời câu này.', ...goc, loi: [] };
@@ -301,5 +303,32 @@ export async function chamCauNoi(userId: number, b: { deId?: unknown; buoc?: unk
   return {
     diem: t?.diem ?? 0, toiDa, nhanXet: t?.nhanXet || kq.nhanXet, ...goc,
     loi: kq.loi.map((x) => ({ goc: x.goc, sua: x.sua, giaiThich: x.vi })),
+  };
+}
+
+/** HSKK một câu: nhắc lại ⇒ độ khớp chữ (không gọi model); trả lời ⇒ một lời gọi model, thang 0–100 (60 = đạt). */
+async function chamCauHskk(userId: number, bc: DeNoi['buoc'][number], traLoi: string) {
+  const goc = bc.hoi ?? bc.loi;
+  if (!traLoi) return { diem: 0, toiDa: 100, nhanXet: 'Bạn chưa trả lời câu này.', mau: bc.mau ?? (bc.kieu === 'nhacLai' ? goc : undefined), loi: [] };
+  if (bc.kieu === 'nhacLai') {
+    const m = doKhopNhacLai(traLoi, goc);
+    const diem = Math.round(m * 100);
+    return { diem, toiDa: 100, nhanXet: m >= 0.8 ? 'Nhắc lại gần như trọn câu — tốt!' : m >= 0.5 ? `Nhắc lại được khoảng ${diem}% câu — nghe lại và chú ý phần còn thiếu.` : 'Câu nhắc lại còn khác xa câu gốc — nghe lại chậm, nhắc từng cụm rồi cả câu.', mau: goc, loi: [] };
+  }
+  const system = [
+    'Bạn là giám khảo HSKK sơ cấp (汉语水平口语考试 初级) nghiêm túc nhưng tử tế. Người thi là người Việt; câu trả lời là CHỮ do máy nghe ra (có thể sai chữ đồng âm — không trừ điểm vì chữ đồng âm).',
+    'Chấm MỘT câu trả lời theo thang 0–100 (60 = đạt): trả lời đúng trọng tâm câu hỏi, đủ ý (câu dài nên vài câu liền mạch), đúng ngữ pháp, từ vựng HSK 1–2. Không trả lời / sai trọng tâm ⇒ dưới 30.',
+    'Trả về DUY NHẤT một JSON: {"diem":số,"nhanXet":"1–2 câu tiếng Việt, trích ví dụ","loi":[{"goc":"câu nói sai","sua":"câu đúng","vi":"lý do ngắn tiếng Việt"}]}',
+  ].join('\n');
+  const raw = await goiChamNoi(userId, system, `Hỏi: ${goc}${bc.mau ? `\nCâu trả lời mẫu: ${bc.mau}` : ''}\nNgười thi trả lời: ${traLoi}`);
+  const a = raw.indexOf('{'), z = raw.lastIndexOf('}');
+  let j: Record<string, unknown> | null = null;
+  try { j = a >= 0 && z > a ? JSON.parse(raw.slice(a, z + 1)) as Record<string, unknown> : null; } catch { j = null; }
+  const d = Number(j?.diem);
+  if (!j || !Number.isFinite(d)) throw new AppError('Máy chấm đang bận, bạn thử lại sau ít phút nhé.', 503);
+  const s = (x: unknown, n: number) => String(x ?? '').trim().slice(0, n);
+  return {
+    diem: Math.round(Math.min(100, Math.max(0, d))), toiDa: 100, nhanXet: s(j.nhanXet, 300), mau: bc.mau,
+    loi: (Array.isArray(j.loi) ? j.loi : []).map((x) => x as Record<string, unknown>).map((x) => ({ goc: s(x?.goc, 200), sua: s(x?.sua, 200), giaiThich: s(x?.vi, 200) })).filter((x) => x.goc && x.sua).slice(0, 6),
   };
 }

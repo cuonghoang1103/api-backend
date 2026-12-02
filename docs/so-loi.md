@@ -1756,3 +1756,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** ngoài production cron mặc định TẮT (bật ở local: CRON_DEV=1), Sentry không init (bật: SENTRY_DEV=1); production đặt NODE_ENV=production ở Dockerfile.backend + compose nên không đổi. Redis local: `docker start cuonghoang_redis` (cổng 6379).
 - **Ảnh hưởng:** một lượt nộp sitemap của chính web (vô hại); lỗi local có thể đã lẫn vào Sentry prod.
 - **Bài học:** như email/R2 sandbox — mọi đường đi RA NGOÀI phải mặc định tắt ngoài production, bật bằng cờ có chủ ý.
+
+## 02/12/2026 — Tín dụng GCP tụt 988k → 32k₫ trong ~2 giờ (Billing báo trễ), suýt trừ thẻ
+- **Triệu chứng:** 20:40 trang Credits báo còn 987.892₫ (38%) ⇒ giữ kế hoạch tắt 6 máy render lúc 23:00; 22:55 user chụp màn hình: còn 32.541₫ (1%).
+- **Nguyên nhân:** Billing GCP cập nhật chi phí TRỄ nhiều giờ rồi dồn một cục; ước "70–80k₫/giờ" lấy từ chênh lệch hai lần đọc trễ nên sai hẳn. Tắt máy thì ổ pd-balanced (12 ổ, 1.340 GB ≈ 120–130k₫/ngày) vẫn tính tiền; vòng `gcp-giu*.sh` còn tự bật lại máy bị dừng.
+- **Cách sửa:** dừng `gcp-giu*.sh` + `render-het.sh` TRƯỚC, rồi stop 6 máy; user duyệt ⇒ xoá 12 VM kèm ổ (`--delete-disks=all`); dừng 12 làn t/u/w/x/y/z ở máy nhà, nhả 12 khoá render-khoa dở về hàng; còn router NAT (0 máy ⇒ 0₫) + bucket 1,4 GB.
+- **Ảnh hưởng:** không trừ thẻ; mất môi trường máy render (dựng lại ~1 giờ nếu cần); chỉ còn r1/r2 máy nhà, ~440 tập chờ.
+- **Bài học:** tín dụng cloud phải giữ ĐỆM ≥50% khi quyết giờ tắt — số Billing là số của vài giờ trước; hạn tắt phải tính cả ổ đĩa, và tắt máy phải tắt luôn vòng tự bật lại.

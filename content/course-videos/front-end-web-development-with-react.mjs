@@ -104,7 +104,7 @@ export default {
     'fer202-q4-3-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-3-c422ddf9.mp4' }, defaultVideoTrack: 'VI'},
     'fer202-q4-4-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-4-379ee4fb.mp4' }, defaultVideoTrack: 'VI'},
     'fer202-q5-1-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-q5-chua-quiz-phan-1-0b445681.mp4' }, defaultVideoTrack: 'VI'},
-    'fer202-q5-2-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-q5-chua-quiz-phan-2-029a478d.mp4' }, defaultVideoTrack: 'VI'},
+    'fer202-q5-2-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-q5-chua-quiz-phan-2-af5f2be0.mp4' }, defaultVideoTrack: 'VI'},
     'fer202-q6-1-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-q6-chua-quiz-phan-1-bfb11a1f.mp4' }, defaultVideoTrack: 'VI'},
     'fer202-q6-2-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-q6-chua-quiz-phan-2-5bd9b252.mp4' }, defaultVideoTrack: 'VI'},
     'fer202-q7-1-chua-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-q7-chua-quiz-phan-1-5d335190.mp4' }, defaultVideoTrack: 'VI'},

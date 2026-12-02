@@ -1742,3 +1742,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đổi thành `'./proThu.js'` như mọi test trong `src/`; chạy lại `tsc --noEmit` toàn repo sau tệp cuối cùng rồi deploy lại.
 - **Ảnh hưởng:** mất ~18 phút một lượt build; không ảnh hưởng người dùng.
 - **Bài học:** import trong `src/` luôn đuôi `.js`; `tsc --noEmit` phải là bước CUỐI sau khi đã tạo/sửa xong mọi tệp, không phải giữa chừng.
+
+## 02/12/2026 — /home máy nhà còn 21 GB vì ảnh Docker của các lượt deploy cũ
+- **Triệu chứng:** sau 4 lượt deploy trong ngày `/home` linux-nha còn 21 GB (< ngưỡng 25 GB ⇒ làn render ở nhà tự dừng); `docker system df`: ảnh 54 GB (49 GB thu hồi được), cache build lớn.
+- **Nguyên nhân:** `deploy-nha.sh` dọn ảnh cũ trên VPS nhưng KHÔNG dọn ở máy nhà — nơi build cả hai ảnh mỗi lượt.
+- **Cách sửa:** cuối deploy-nha.sh (nhánh build ở nhà) thêm `docker image prune -af --filter until=72h` + `docker builder prune -f --filter until=168h` + in dung lượng còn lại; dọn tay ngay: thu 15,6 GB ảnh + 34,4 GB cache ⇒ còn 41 GB.
+- **Ảnh hưởng:** không ảnh hưởng người dùng; render ở nhà có lúc dừng vì thiếu đĩa.
+- **Bài học:** máy nào BUILD thì máy đó phải có bước dọn — đừng chỉ dọn ở máy chạy.

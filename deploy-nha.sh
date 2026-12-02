@@ -1180,6 +1180,12 @@ if [ "$BUILD_GITHUB" != true ]; then
     # 02/12/2026: loại kho trần repo.git khỏi danh sách dọn — nó nằm CÙNG thư mục và cũ hơn 3 bản build
     # nên bị xoá mỗi lượt ⇒ lượt sau đẩy lại toàn bộ lịch sử, và bước ghi mốc da-len-prod ngay sau đó hỏng.
     sshnha "cd ${THU_MUC_NHA} 2>/dev/null && ls -1t | grep -vx '$(basename "$KHO_TUONG_DOI")' | tail -n +4 | xargs -r rm -rf" 2>/dev/null || true
+    # 02/12/2026: ảnh Docker của các lượt deploy cũ nằm lại máy nhà (49 GB sau 4 lượt trong ngày ⇒ /home còn 21 GB, làn
+    # render ở nhà tự dừng dưới 25 GB). Dọn ảnh KHÔNG container nào dùng và cũ hơn 72 giờ (ảnh vừa build của lượt này + lượt
+    # song song luôn mới hơn ⇒ an toàn) + cache build cũ hơn 7 ngày (cache mới giữ ⇒ build vẫn nhanh). Rollback vẫn kéo được
+    # từ GHCR theo SHA; VPS có bước dọn riêng ở trên.
+    info "Dọn ảnh Docker + cache build cũ ở máy nhà (ảnh > 72 giờ, cache > 7 ngày)..."
+    sshnha "docker image prune -af --filter 'until=72h' >/dev/null 2>&1; docker builder prune -f --filter 'until=168h' >/dev/null 2>&1; df -h \$HOME | tail -1" 2>/dev/null | sed 's/^/         /' || true
 fi
 
 # ─── 8. Tự đẩy lên GitHub khi các phép kiểm BẮT BUỘC của CI đều xanh ───

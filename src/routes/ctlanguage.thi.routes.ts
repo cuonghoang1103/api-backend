@@ -15,6 +15,8 @@
  *   GET  /noi/de/:id              — kịch bản giám khảo (các bước, thẻ đề, thời gian) · khách được
  *   POST /noi/de/:id/bat-dau      — mở lượt (free: 1 đề nói/cấp/tuần ⇒ 403 CTL_THI_HET_LUOT)
  *   POST /noi/luot/:id/cham       — {banGhi:[{buoc,text,giay}]} ⇒ {ketQua} (HSKK · JPD) hoặc {viecId} (IELTS, chấm nền)
+ *   GET  /noi/cau?cap=JPD113-NOI&loai=khongTranh|tranh|docTo — câu được chấm của mọi đề JPD trong cấp (gộp trùng) — 02/12/2026
+ *   POST /noi/cau/cham            — {deId, buoc, traLoi, giay} ⇒ {diem, toiDa, nhanXet, mau, dapAn, loi[]} (luyện TỪNG câu, không lưu lượt)
  *   GET  /noi/cham/:viecId        — hỏi lại việc chấm IELTS ⇒ {xong, ketQua}
  * KHO ĐỀ IELTS NÓI + VIẾT (29/11/2026 — `services/ctlanguage/khoIelts.ts`, nội dung tĩnh, khách được):
  *   GET  /kho-ielts/noi?nhom=nguoi  — thẻ Part 2 gom theo nhóm (+ `deNoiId` để thi với giám khảo AI qua /noi/de/:id)
@@ -28,7 +30,7 @@ import rateLimit from 'express-rate-limit';
 import { authenticate, optionalAuth } from '../middleware/auth.js';
 import type { ApiResponse } from '../types/index.js';
 import { batDau, danhMuc, deCho, lichSu, nop, vinhDanh } from '../services/ctlanguage/thi.js';
-import { batDauNoi, chamThiNoi, danhMucNoi, deNoiCho, ketQuaChamThiNoi } from '../services/ctlanguage/thiNoi.js';
+import { batDauNoi, chamCauNoi, chamThiNoi, danhMucNoi, danhSachCauNoi, deNoiCho, ketQuaChamThiNoi } from '../services/ctlanguage/thiNoi.js';
 import { danhMucKhoNoi, danhMucKhoViet, deVietCho, theNoiCho } from '../services/ctlanguage/khoIelts.js';
 
 const router = Router();
@@ -87,6 +89,18 @@ const gioiHanCham = rateLimit({ windowMs: 10 * 60_000, max: 6, standardHeaders: 
 
 router.post('/noi/luot/:id/cham', authenticate, gioiHanCham, async (req: Request, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await chamThiNoi(req.userId!, req.params.id, req.body ?? {}) }); } catch (e) { next(e); }
+});
+
+router.get('/noi/cau', (req: Request, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: danhSachCauNoi(req.query.cap, req.query.loai) }); } catch (e) { next(e); }
+});
+
+/** Luyện từng câu: một lời gọi model / câu ⇒ 20 câu / 10 phút / người. */
+const gioiHanCau = rateLimit({ windowMs: 10 * 60_000, max: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: (req: Request) => `c${req.userId ?? req.ip}`,
+  message: { success: false, message: 'Bạn luyện hơi dày, nghỉ vài phút rồi tiếp nhé.', code: 'RATE_LIMIT_EXCEEDED' } });
+
+router.post('/noi/cau/cham', authenticate, gioiHanCau, async (req: Request, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await chamCauNoi(req.userId!, req.body ?? {}) }); } catch (e) { next(e); }
 });
 
 router.get('/noi/cham/:viecId', authenticate, async (req: Request, res: Response<ApiResponse>, next) => {

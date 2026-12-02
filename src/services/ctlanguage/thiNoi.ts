@@ -249,3 +249,57 @@ export async function ketQuaChamThiNoi(userId: number, viecId: string, bayGio = 
   await luuKetQua(luot.id, de, kq, luot.batDauLuc, bayGio).catch((e) => logger.warn('[ctl-thi-noi] không lưu được điểm', { error: (e as Error).message }));
   return { xong: true, ketQua: kq };
 }
+
+// ─── LUYỆN TỪNG CÂU đề JPD (02/12/2026 — app "Luyện từng câu": chọn 1 câu → giám khảo hỏi → trả lời → chấm ngay) ─────
+
+export type LoaiCauNoi = 'khongTranh' | 'tranh' | 'docTo';
+const loaiCau = (b: DeNoi['buoc'][number]): LoaiCauNoi => (b.docTo ? 'docTo' : b.anh ? 'tranh' : 'khongTranh');
+
+/** Danh sách câu được chấm của mọi đề JPD trong một cấp (gộp câu trùng theo lời hỏi). `loai` lọc (mặc định: tất cả). */
+export function danhSachCauNoi(capRaw: unknown, loaiRaw?: unknown) {
+  const cap = String(capRaw ?? '').toUpperCase();
+  const loai = ['khongTranh', 'tranh', 'docTo'].includes(String(loaiRaw)) ? (String(loaiRaw) as LoaiCauNoi) : null;
+  const da = new Set<string>();
+  const ds: Array<{ deId: string; buoc: number; loai: LoaiCauNoi; hoi: string; hien?: string; mau?: string; dapAn?: string; toiDa: number; nhom: string; anh?: string; moTaAnh?: string; the?: string[]; docTo?: DeNoi['buoc'][number]['docTo'] }> = [];
+  for (const de of [...kho().values()].filter((d) => d.kyThi === 'JPD' && d.cap === cap).sort((a, b) => (a.thuTu ?? 0) - (b.thuTu ?? 0))) {
+    de.buoc.forEach((b, i) => {
+      if (b.kieu !== 'hoi' || b.khongCham || !(b.giayNoi > 0)) return;
+      const l = loaiCau(b);
+      if (loai && l !== loai) return;
+      const khoa = `${l}|${b.hoi ?? b.loi}|${l === 'tranh' ? b.anh : ''}`;
+      if (da.has(khoa)) return;
+      da.add(khoa);
+      ds.push({
+        deId: de.id, buoc: i, loai: l, hoi: b.hoi ?? b.loi, hien: b.hien, mau: b.mau, dapAn: b.dapAn, toiDa: Number(b.diem) || 0,
+        nhom: de.phan.find((p) => p.id === b.phan)?.ten ?? '',
+        ...(b.anh ? { anh: b.anh, moTaAnh: b.moTaAnh, the: b.the?.goiY } : {}), ...(b.docTo ? { docTo: b.docTo } : {}),
+      });
+    });
+  }
+  return { cap, soCau: ds.length, cau: ds };
+}
+
+/** Chấm MỘT câu của đề JPD (không lưu lượt). Chữ app nghe ra ⇒ một lời gọi model theo đúng phiếu chấm của đề. */
+export async function chamCauNoi(userId: number, b: { deId?: unknown; buoc?: unknown; traLoi?: unknown; giay?: unknown }) {
+  const de = layDe(b?.deId);
+  if (de.kyThi !== 'JPD') throw new BadRequestError('Luyện từng câu hiện chỉ có cho đề JPD.');
+  const i = Number(b?.buoc);
+  const bc = Number.isInteger(i) ? de.buoc[i] : undefined;
+  if (!bc || bc.kieu !== 'hoi' || bc.khongCham || !(bc.giayNoi > 0)) throw new BadRequestError('Bước này không phải câu được chấm.');
+  const traLoi = String(b?.traLoi ?? '').trim().slice(0, 3000);
+  const toiDa = Number(bc.diem) || 0;
+  const goc = { mau: bc.mau, dapAn: bc.dapAn };
+  if (!traLoi) return { diem: 0, toiDa, nhanXet: 'Bạn chưa trả lời câu này.', ...goc, loi: [] };
+  const giay = Math.max(0, Math.min(600, Math.round(Number(b?.giay) || 0)));
+  // Đề thu nhỏ: đúng một câu, không chấm tác phong ⇒ dùng lại phiếu chấm của cả đề (deBaiChamJpd / docChamJpd).
+  const nho: DeNoi = { ...de, diemTacPhong: 0, buoc: [bc, { phan: bc.phan, kieu: 'ket', giayNoi: 0, loi: 'おつかれさまでした。' }] };
+  const { system, user, cau } = deBaiChamJpd(nho, [{ buoc: 0, text: traLoi, giay }]);
+  const raw = await goiChamNoi(userId, system, user);
+  const kq = docChamJpd(raw, nho, cau);
+  if (!kq) throw new AppError('Máy chấm đang bận, bạn thử lại sau ít phút nhé.', 503);
+  const t = kq.tieuChi.find((x) => x.ma === 'cau_1');
+  return {
+    diem: t?.diem ?? 0, toiDa, nhanXet: t?.nhanXet || kq.nhanXet, ...goc,
+    loi: kq.loi.map((x) => ({ goc: x.goc, sua: x.sua, giaiThich: x.vi })),
+  };
+}

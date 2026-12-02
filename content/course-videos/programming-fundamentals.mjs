@@ -118,7 +118,7 @@ export default {
 
     // Chapter 10 — tệp tin
     "prf192-10-0a-slides-tep-tin-mo-tep": { yt: "uk61sKTgpMA", credit: "CodeVault — Differences between binary and text files in C", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-01-slide-tep-tin-mo-tep-c57d9b3c.mp4' }, defaultVideoTrack: 'VI'},
-    "prf192-10-0b-slides-doc-ghi-tep-fseek": { yt: "BQJBe4IbsvQ", credit: "Jacob Sorber — Reading and Writing Files in C, two ways (fopen vs. open)" },
+    "prf192-10-0b-slides-doc-ghi-tep-fseek": { yt: "BQJBe4IbsvQ", credit: "Jacob Sorber — Reading and Writing Files in C, two ways (fopen vs. open)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-02-slide-doc-ghi-tep-fseek-60d200f8.mp4' }, defaultVideoTrack: 'VI'},
     "prf192-10-workshop5": { yt: "X-1qodkHCHo", credit: "Portfolio Courses — Read And Store Each Line Of A File Into An Array Of Strings | C Programming Example", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-05-workshop5-152a4c4f.mp4' }, defaultVideoTrack: 'VI'},
 
     // Nâng cao 1 — gỡ lỗi

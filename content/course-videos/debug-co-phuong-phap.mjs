@@ -58,8 +58,8 @@ export default {
     'dbg-12-3-loi-6-10': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-03-loi-6-10-97661842.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-12-4-bao-cao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-04-bao-cao-va-postmortem-9d913840.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-12-5-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-05-phong-van-6a2c1fc9.mp4' }, defaultVideoTrack: 'VI'},
-    'dbg-10-3-feature-flag': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-03-feature-flag-87a0490f.mp4' }, defaultVideoTrack: 'VI' },
-    'dbg-10-4-tu-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-04-tu-canh-bao-f0d42963.mp4' }, defaultVideoTrack: 'VI' },
-    'dbg-11-2-ghi-lai-ban-sua': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-02-ghi-lai-ban-sua-1ab43b61.mp4' }, defaultVideoTrack: 'VI' },
+    'dbg-10-3-feature-flag': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-03-feature-flag-87a0490f.mp4' }, defaultVideoTrack: 'VI'},
+    'dbg-10-4-tu-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-04-tu-canh-bao-f0d42963.mp4' }, defaultVideoTrack: 'VI'},
+    'dbg-11-2-ghi-lai-ban-sua': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/11-bug-report/11-02-ghi-lai-ban-sua-1ab43b61.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

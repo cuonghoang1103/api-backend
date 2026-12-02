@@ -1,148 +1,480 @@
 {
- "id": "jpd113-noi-de-7",
- "nn": "ja",
- "kyThi": "JPD",
- "cap": "JPD113-NOI",
- "ten": "JPD113 Nói · Đề 7 — Lịch làm việc trong tuần của nhân viên công ty",
- "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
- "phut": 6,
- "diemDat": 50,
- "diemToiDa": 100,
- "diemTacPhong": 5,
- "thuTu": 7,
- "nguon": "jpd113-noi",
- "phan": [
-  {
-   "id": "p1",
-   "ten": "Câu không tranh",
-   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
-   "giayToiDa": 0
-  },
-  {
-   "id": "p2",
-   "ten": "Câu hỏi về tranh",
-   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
-   "giayToiDa": 0
-  }
- ],
- "buoc": [
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 15,
-   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
-   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
-  },
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "loi": "まいあさ 何を たべますか。",
-   "hoi": "まいあさ 何を たべますか。",
-   "hien": "まいあさ 何（なに）を たべますか。\nNghĩa: Mỗi sáng bạn ăn gì?",
-   "mau": "私（わたし）は まいあさ ＿＿を たべます。（たとえば：パンを たべます。）",
-   "dapAn": "món ăn sáng của người học + を たべます (hoặc 何も たべません)",
-   "diem": 10,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "the",
-   "loi": "では、この絵を見てください。",
-   "hien": "では、この えを みて ください。",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "しごと：かいしゃいん",
-     "ばしょ：かいしゃ",
-     "月曜日（げつようび）〜金曜日（きんようび）",
-     "ごぜん 9:00〜ごご 6:00"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-7",
-   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
-   "giayChuanBi": 10,
-   "giayNoi": 0
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "この人は 何曜日から 何曜日まで はたらきますか。",
-   "hoi": "この人は 何曜日から 何曜日まで はたらきますか。",
-   "hien": "この 人（ひと）は 何曜日（なんようび）から 何曜日（なんようび）まで はたらきますか。\nNghĩa: Nào, người này làm việc từ thứ mấy đến thứ mấy?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "しごと：かいしゃいん",
-     "ばしょ：かいしゃ",
-     "月曜日（げつようび）〜金曜日（きんようび）",
-     "ごぜん 9:00〜ごご 6:00"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-7",
-   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
-   "mau": "この 人（ひと）は 月曜日（げつようび）から 金曜日（きんようび）まで はたらきます。",
-   "dapAn": "月曜日（げつようび）から 金曜日（きんようび）まで (từ thứ Hai đến thứ Sáu)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、何時から 何時まで はたらきますか。",
-   "hoi": "つぎに、何時から 何時まで はたらきますか。",
-   "hien": "つぎに、何時（なんじ）から 何時（なんじ）まで はたらきますか。\nNghĩa: Tiếp theo, người này làm việc từ mấy giờ đến mấy giờ?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "しごと：かいしゃいん",
-     "ばしょ：かいしゃ",
-     "月曜日（げつようび）〜金曜日（きんようび）",
-     "ごぜん 9:00〜ごご 6:00"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-7",
-   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
-   "mau": "ごぜん くじから ごご ろくじまで はたらきます。",
-   "dapAn": "ごぜん くじから ごご ろくじまで (từ 9 giờ sáng đến 6 giờ chiều, đúng cách đọc くじ)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、どこで はたらきますか。",
-   "hoi": "つぎに、どこで はたらきますか。",
-   "hien": "つぎに、どこで はたらきますか。\nNghĩa: Tiếp theo, người này làm việc ở đâu?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "しごと：かいしゃいん",
-     "ばしょ：かいしゃ",
-     "月曜日（げつようび）〜金曜日（きんようび）",
-     "ごぜん 9:00〜ごご 6:00"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-7",
-   "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
-   "mau": "かいしゃで はたらきます。",
-   "dapAn": "かいしゃで はたらきます (ở công ty, đúng trợ từ で)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 10,
-   "loi": "これで しけんは おわりです。",
-   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
-  },
-  {
-   "phan": "p2",
-   "kieu": "ket",
-   "giayNoi": 0,
-   "loi": "おつかれさまでした。"
-  }
- ]
+  "id": "jpd113-noi-de-7",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 7 — Lịch làm việc trong tuần của nhân viên công ty",
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 7 (30 điểm). Quy về thang 100.",
+  "phut": 9,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 7,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 7) — 30 điểm",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 7: Hội thoại nhà hàng (dài nhất)",
+      "hien": "📖 Bài đọc 7 — Hội thoại nhà hàng (dài nhất)\n\nてんいん (nhân viên)：いらっしゃいませ。こんにちは。なんめいさまですか。\nダニエル：三人です。\nてんいん：きんえんせきときつえんせき、どちらをごりようですか。\nダニエル：きんえんせきをおねがいします。\nてんいん：はい、こちらへどうぞ。\nパク：すみません！ちゅうもんをおねがいします。\nワン：私、ハンバーグとライス。\nダニエル：私もハンバーグとライス。それから、このビールはどこのビールですか。\nてんいん：ドイツの ビールです。\nダニエル：じゃ、ビールを2つください。\nパク：これはなんのカレーですか。\nてんいん：とりにくとやさいのカレーです。\nてんいん：はい、ハンバーグを 2つとライスを 2つとカレーを 1つとビールを 3つですね。\nてんいん：かしこまりました。しょうしょうおまちください。\n\n(Cách đọc)\nてんいん (nhân viên)：いらっしゃいませ。 こんにちは。 なんめいさまですか。\nダニエル：さんにんです。\nてんいん：きんえんせきと きつえんせき、 どちらを ごりようですか。\nダニエル：きんえんせきをおねがいします。\nてんいん：はい、 こちらへどうぞ。\nパク：すみません！ ちゅうもんをおねがいします。\nワン：わたし、 ハンバーグと ライス。\nダニエル：わたしも ハンバーグと ライス。 それから、 このビールは どこの ビールですか。\nてんいん：ドイツの ビールです。\nダニエル：じゃ、 ビールを ふたつください。\nパク：これは なんの カレーですか。\nてんいん：とりにくと やさいの カレーです。\nてんいん：はい、 ハンバーグを ふたつと ライスを ふたつと カレーを ひとつと ビールを みっつですね。\nてんいん：かしこまりました。 しょうしょうおまちください。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "てんいん (nhân viên)：いらっしゃいませ。 こんにちは。 なんめいさまですか。\nダニエル：さんにんです。\nてんいん：きんえんせきと きつえんせき、 どちらを ごりようですか。\nダニエル：きんえんせきをおねがいします。\nてんいん：はい、 こちらへどうぞ。\nパク：すみません！ ちゅうもんをおねがいします。\nワン：わたし、 ハンバーグと ライス。\nダニエル：わたしも ハンバーグと ライス。 それから、 このビールは どこの ビールですか。\nてんいん：ドイツの ビールです。\nダニエル：じゃ、 ビールを ふたつください。\nパク：これは なんの カレーですか。\nてんいん：とりにくと やさいの カレーです。\nてんいん：はい、 ハンバーグを ふたつと ライスを ふたつと カレーを ひとつと ビールを みっつですね。\nてんいん：かしこまりました。 しょうしょうおまちください。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 7 — Hội thoại nhà hàng (dài nhất)",
+        "dong": [
+          {
+            "vai": "てんいん (nhân viên)",
+            "cum": [
+              {
+                "jp": "いらっしゃいませ。",
+                "kana": "いらっしゃいませ。",
+                "romaji": "Irasshaimase.",
+                "vi": "Xin mời vào."
+              },
+              {
+                "jp": "こんにちは。",
+                "kana": "こんにちは。",
+                "romaji": "Konnichiwa.",
+                "vi": "Xin chào."
+              },
+              {
+                "jp": "なんめいさまですか。",
+                "kana": "なんめいさまですか。",
+                "romaji": "Nanmeisama desu ka.",
+                "vi": "Quý khách mấy người ạ?"
+              }
+            ]
+          },
+          {
+            "vai": "ダニエル",
+            "cum": [
+              {
+                "jp": "三人です。",
+                "kana": "さんにんです。",
+                "romaji": "San-nin desu.",
+                "vi": "Ba người."
+              }
+            ]
+          },
+          {
+            "vai": "てんいん",
+            "cum": [
+              {
+                "jp": "きんえんせきと",
+                "kana": "きんえんせきと",
+                "romaji": "Kin-en-seki to",
+                "vi": "Chỗ cấm hút thuốc và"
+              },
+              {
+                "jp": "きつえんせき、",
+                "kana": "きつえんせき、",
+                "romaji": "kitsuen-seki,",
+                "vi": "chỗ được hút thuốc,"
+              },
+              {
+                "jp": "どちらを",
+                "kana": "どちらを",
+                "romaji": "dochira o",
+                "vi": "quý khách dùng"
+              },
+              {
+                "jp": "ごりようですか。",
+                "kana": "ごりようですか。",
+                "romaji": "goriyou desu ka.",
+                "vi": "bên nào ạ?"
+              }
+            ]
+          },
+          {
+            "vai": "ダニエル",
+            "cum": [
+              {
+                "jp": "きんえんせきをおねがいします。",
+                "kana": "きんえんせきをおねがいします。",
+                "romaji": "Kin-en-seki o onegaishimasu.",
+                "vi": "Cho tôi chỗ cấm hút thuốc."
+              }
+            ]
+          },
+          {
+            "vai": "てんいん",
+            "cum": [
+              {
+                "jp": "はい、",
+                "kana": "はい、",
+                "romaji": "Hai,",
+                "vi": "Vâng,"
+              },
+              {
+                "jp": "こちらへどうぞ。",
+                "kana": "こちらへどうぞ。",
+                "romaji": "kochira e douzo.",
+                "vi": "mời đi lối này."
+              }
+            ]
+          },
+          {
+            "vai": "パク",
+            "cum": [
+              {
+                "jp": "すみません！",
+                "kana": "すみません！",
+                "romaji": "Sumimasen!",
+                "vi": "Xin lỗi!"
+              },
+              {
+                "jp": "ちゅうもんをおねがいします。",
+                "kana": "ちゅうもんをおねがいします。",
+                "romaji": "Chuumon o onegaishimasu.",
+                "vi": "Cho tôi gọi món."
+              }
+            ]
+          },
+          {
+            "vai": "ワン",
+            "cum": [
+              {
+                "jp": "私、",
+                "kana": "わたし、",
+                "romaji": "Watashi,",
+                "vi": "Tôi thì,"
+              },
+              {
+                "jp": "ハンバーグと",
+                "kana": "ハンバーグと",
+                "romaji": "hanbaagu to",
+                "vi": "thịt viên sốt và"
+              },
+              {
+                "jp": "ライス。",
+                "kana": "ライス。",
+                "romaji": "raisu.",
+                "vi": "cơm."
+              }
+            ]
+          },
+          {
+            "vai": "ダニエル",
+            "cum": [
+              {
+                "jp": "私も",
+                "kana": "わたしも",
+                "romaji": "Watashi mo",
+                "vi": "Tôi CŨNG"
+              },
+              {
+                "jp": "ハンバーグと",
+                "kana": "ハンバーグと",
+                "romaji": "hanbaagu to",
+                "vi": "thịt viên sốt và"
+              },
+              {
+                "jp": "ライス。",
+                "kana": "ライス。",
+                "romaji": "raisu.",
+                "vi": "cơm."
+              },
+              {
+                "jp": "それから、",
+                "kana": "それから、",
+                "romaji": "Sorekara,",
+                "vi": "Với lại,"
+              },
+              {
+                "jp": "このビールは",
+                "kana": "このビールは",
+                "romaji": "kono biiru wa",
+                "vi": "bia này"
+              },
+              {
+                "jp": "どこの",
+                "kana": "どこの",
+                "romaji": "doko no",
+                "vi": "là bia"
+              },
+              {
+                "jp": "ビールですか。",
+                "kana": "ビールですか。",
+                "romaji": "biiru desu ka.",
+                "vi": "của nước nào?"
+              }
+            ]
+          },
+          {
+            "vai": "てんいん",
+            "cum": [
+              {
+                "jp": "ドイツの ビールです。",
+                "kana": "ドイツの ビールです。",
+                "romaji": "Doitsu no biiru desu.",
+                "vi": "Là bia Đức ạ."
+              }
+            ]
+          },
+          {
+            "vai": "ダニエル",
+            "cum": [
+              {
+                "jp": "じゃ、",
+                "kana": "じゃ、",
+                "romaji": "Ja,",
+                "vi": "Vậy thì,"
+              },
+              {
+                "jp": "ビールを",
+                "kana": "ビールを",
+                "romaji": "biiru o",
+                "vi": "cho hai cốc bia"
+              },
+              {
+                "jp": "2つください。",
+                "kana": "ふたつください。",
+                "romaji": "futatsu kudasai.",
+                "vi": ""
+              }
+            ]
+          },
+          {
+            "vai": "パク",
+            "cum": [
+              {
+                "jp": "これは",
+                "kana": "これは",
+                "romaji": "Kore wa",
+                "vi": "Đây là"
+              },
+              {
+                "jp": "なんの",
+                "kana": "なんの",
+                "romaji": "nan no",
+                "vi": "cà ri"
+              },
+              {
+                "jp": "カレーですか。",
+                "kana": "カレーですか。",
+                "romaji": "karee desu ka.",
+                "vi": "loại gì vậy?"
+              }
+            ]
+          },
+          {
+            "vai": "てんいん",
+            "cum": [
+              {
+                "jp": "とりにくと",
+                "kana": "とりにくと",
+                "romaji": "Toriniku to",
+                "vi": "Là cà ri gà và"
+              },
+              {
+                "jp": "やさいの",
+                "kana": "やさいの",
+                "romaji": "yasai no",
+                "vi": "rau ạ."
+              },
+              {
+                "jp": "カレーです。",
+                "kana": "カレーです。",
+                "romaji": "karee desu.",
+                "vi": ""
+              }
+            ]
+          },
+          {
+            "vai": "てんいん",
+            "cum": [
+              {
+                "jp": "はい、",
+                "kana": "はい、",
+                "romaji": "Hai,",
+                "vi": "Vâng,"
+              },
+              {
+                "jp": "ハンバーグを 2つと",
+                "kana": "ハンバーグを ふたつと",
+                "romaji": "hanbaagu o futatsu to",
+                "vi": "hai phần thịt viên,"
+              },
+              {
+                "jp": "ライスを 2つと",
+                "kana": "ライスを ふたつと",
+                "romaji": "raisu o futatsu to",
+                "vi": "hai phần cơm,"
+              },
+              {
+                "jp": "カレーを 1つと",
+                "kana": "カレーを ひとつと",
+                "romaji": "karee o hitotsu to",
+                "vi": "một cà ri"
+              },
+              {
+                "jp": "ビールを 3つですね。",
+                "kana": "ビールを みっつですね。",
+                "romaji": "biiru o mittsu desu ne.",
+                "vi": "và ba bia, đúng không ạ?"
+              }
+            ]
+          },
+          {
+            "vai": "てんいん",
+            "cum": [
+              {
+                "jp": "かしこまりました。",
+                "kana": "かしこまりました。",
+                "romaji": "Kashikomarimashita.",
+                "vi": "Vâng ạ."
+              },
+              {
+                "jp": "しょうしょうおまちください。",
+                "kana": "しょうしょうおまちください。",
+                "romaji": "Shoushou omachi kudasai.",
+                "vi": "Xin quý khách đợi một chút."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "まいあさ 何を たべますか。",
+      "hoi": "まいあさ 何を たべますか。",
+      "hien": "まいあさ 何（なに）を たべますか。\nNghĩa: Mỗi sáng bạn ăn gì?",
+      "mau": "私（わたし）は まいあさ ＿＿を たべます。（たとえば：パンを たべます。）",
+      "dapAn": "món ăn sáng của người học + を たべます (hoặc 何も たべません)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この絵を見てください。",
+      "hien": "では、この えを みて ください。",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "しごと：かいしゃいん",
+          "ばしょ：かいしゃ",
+          "月曜日（げつようび）〜金曜日（きんようび）",
+          "ごぜん 9:00〜ごご 6:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-7",
+      "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "この人は 何曜日から 何曜日まで はたらきますか。",
+      "hoi": "この人は 何曜日から 何曜日まで はたらきますか。",
+      "hien": "この 人（ひと）は 何曜日（なんようび）から 何曜日（なんようび）まで はたらきますか。\nNghĩa: Nào, người này làm việc từ thứ mấy đến thứ mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "しごと：かいしゃいん",
+          "ばしょ：かいしゃ",
+          "月曜日（げつようび）〜金曜日（きんようび）",
+          "ごぜん 9:00〜ごご 6:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-7",
+      "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+      "mau": "この 人（ひと）は 月曜日（げつようび）から 金曜日（きんようび）まで はたらきます。",
+      "dapAn": "月曜日（げつようび）から 金曜日（きんようび）まで (từ thứ Hai đến thứ Sáu)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、何時から 何時まで はたらきますか。",
+      "hoi": "つぎに、何時から 何時まで はたらきますか。",
+      "hien": "つぎに、何時（なんじ）から 何時（なんじ）まで はたらきますか。\nNghĩa: Tiếp theo, người này làm việc từ mấy giờ đến mấy giờ?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "しごと：かいしゃいん",
+          "ばしょ：かいしゃ",
+          "月曜日（げつようび）〜金曜日（きんようび）",
+          "ごぜん 9:00〜ごご 6:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-7",
+      "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+      "mau": "ごぜん くじから ごご ろくじまで はたらきます。",
+      "dapAn": "ごぜん くじから ごご ろくじまで (từ 9 giờ sáng đến 6 giờ chiều, đúng cách đọc くじ)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、どこで はたらきますか。",
+      "hoi": "つぎに、どこで はたらきますか。",
+      "hien": "つぎに、どこで はたらきますか。\nNghĩa: Tiếp theo, người này làm việc ở đâu?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "しごと：かいしゃいん",
+          "ばしょ：かいしゃ",
+          "月曜日（げつようび）〜金曜日（きんようび）",
+          "ごぜん 9:00〜ごご 6:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-7",
+      "moTaAnh": "Tranh 1 nam nhân viên văn phòng mặc vest xanh đậm ngồi làm việc với máy tính xách tay trong văn phòng công ty (かいしゃ). Thẻ thông tin kèm tranh: nghề nghiệp かいしゃいん, nơi làm việc かいしゃ, ngày làm việc 月曜日〜金曜日 (thứ Hai đến thứ Sáu), giờ làm việc ごぜん 9:00〜ごご 6:00 (9 giờ sáng đến 6 giờ chiều).",
+      "mau": "かいしゃで はたらきます。",
+      "dapAn": "かいしゃで はたらきます (ở công ty, đúng trợ từ で)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
 }

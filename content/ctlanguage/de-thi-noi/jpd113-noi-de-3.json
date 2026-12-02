@@ -1,156 +1,260 @@
 {
- "id": "jpd113-noi-de-3",
- "nn": "ja",
- "kyThi": "JPD",
- "cap": "JPD113-NOI",
- "ten": "JPD113 Nói · Đề 3 — Bảng tầng trung tâm thương mại",
- "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
- "phut": 6,
- "diemDat": 50,
- "diemToiDa": 100,
- "diemTacPhong": 5,
- "thuTu": 3,
- "nguon": "jpd113-noi",
- "phan": [
-  {
-   "id": "p1",
-   "ten": "Câu không tranh",
-   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
-   "giayToiDa": 0
-  },
-  {
-   "id": "p2",
-   "ten": "Câu hỏi về tranh",
-   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
-   "giayToiDa": 0
-  }
- ],
- "buoc": [
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 15,
-   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
-   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
-  },
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "loi": "たんじょうびは いつですか。",
-   "hoi": "たんじょうびは いつですか。",
-   "hien": "たんじょうびは いつですか。\nNghĩa: Sinh nhật của bạn là khi nào?",
-   "mau": "私（わたし）の たんじょうびは ＿月（がつ）＿日（にち）です。（たとえば：八月四日（はちがつ よっか）です。）",
-   "dapAn": "ngày tháng sinh nhật của người học (đọc đúng cách đọc tháng và ngày, trọn câu 〜です)",
-   "diem": 10,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "the",
-   "loi": "では、この絵を見てください。",
-   "hien": "では、この えを みて ください。",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "ちか1かい：スーパー",
-     "1かい：ケーキや",
-     "2かい：くつや",
-     "3かい：ほんや",
-     "4かい：かばん うりば",
-     "5かい：レストラン"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-3",
-   "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
-   "giayChuanBi": 10,
-   "giayNoi": 0
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "ほんやは 何階ですか。",
-   "hoi": "ほんやは 何階ですか。",
-   "hien": "ほんやは なんがいですか。\nNghĩa: Nào, hiệu sách ở tầng mấy?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "ちか1かい：スーパー",
-     "1かい：ケーキや",
-     "2かい：くつや",
-     "3かい：ほんや",
-     "4かい：かばん うりば",
-     "5かい：レストラン"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-3",
-   "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
-   "mau": "ほんやは さんがいです。",
-   "dapAn": "さんがい (tầng 3, bắt buộc đọc biến âm さんがい)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、スーパーは 何階ですか。",
-   "hoi": "つぎに、スーパーは 何階ですか。",
-   "hien": "つぎに、スーパーは なんがいですか。\nNghĩa: Tiếp theo, siêu thị ở tầng mấy?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "ちか1かい：スーパー",
-     "1かい：ケーキや",
-     "2かい：くつや",
-     "3かい：ほんや",
-     "4かい：かばん うりば",
-     "5かい：レストラン"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-3",
-   "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
-   "mau": "スーパーは ちかいっかいです。",
-   "dapAn": "ちかいっかい (tầng hầm 1, bắt buộc đọc biến âm いっかい)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、かばん うりばは 何階ですか。",
-   "hoi": "つぎに、かばん うりばは 何階ですか。",
-   "hien": "つぎに、かばん うりばは なんがいですか。\nNghĩa: Tiếp theo, quầy bán túi xách ở tầng mấy?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "ちか1かい：スーパー",
-     "1かい：ケーキや",
-     "2かい：くつや",
-     "3かい：ほんや",
-     "4かい：かばん うりば",
-     "5かい：レストラン"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-3",
-   "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
-   "mau": "かばん うりばは よんかいです。",
-   "dapAn": "よんかい (tầng 4, đọc đúng よんかい)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 10,
-   "loi": "これで しけんは おわりです。",
-   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
-  },
-  {
-   "phan": "p2",
-   "kieu": "ket",
-   "giayNoi": 0,
-   "loi": "おつかれさまでした。"
-  }
- ]
+  "id": "jpd113-noi-de-3",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 3 — Bảng tầng trung tâm thương mại",
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 3 (30 điểm). Quy về thang 100.",
+  "phut": 9,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 3,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 3) — 30 điểm",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 3: Thầy Watt",
+      "hien": "📖 Bài đọc 3 — Thầy Watt\n\nワットさんはアメリカ人です。おおさか大学の先生です。61才です。ワットさんのしゅみはおんがくとスポーツです。きむらさんのしゅみもスポーツです。学校で日本語をべんきょうしています。\n\n(Cách đọc)\nワットさんは アメリカじんです。 おおさかだいがくの せんせいです。 ろくじゅういっさいです。 ワットさんのしゅみは おんがくと スポーツです。 きむらさんのしゅみも スポーツです。 がっこうで にほんごを べんきょうしています。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "ワットさんは アメリカじんです。 おおさかだいがくの せんせいです。 ろくじゅういっさいです。 ワットさんのしゅみは おんがくと スポーツです。 きむらさんのしゅみも スポーツです。 がっこうで にほんごを べんきょうしています。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 3 — Thầy Watt",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "ワットさんは",
+                "kana": "ワットさんは",
+                "romaji": "Watto-san wa",
+                "vi": "Ông Watt thì"
+              },
+              {
+                "jp": "アメリカ人です。",
+                "kana": "アメリカじんです。",
+                "romaji": "Amerika-jin desu.",
+                "vi": "là người Mỹ."
+              },
+              {
+                "jp": "おおさか大学の",
+                "kana": "おおさかだいがくの",
+                "romaji": "Oosaka daigaku no",
+                "vi": "của Đại học Osaka"
+              },
+              {
+                "jp": "先生です。",
+                "kana": "せんせいです。",
+                "romaji": "sensei desu.",
+                "vi": "ông là giáo viên."
+              },
+              {
+                "jp": "61才です。",
+                "kana": "ろくじゅういっさいです。",
+                "romaji": "Rokujuu-issai desu.",
+                "vi": "Ông 61 tuổi."
+              },
+              {
+                "jp": "ワットさんのしゅみは",
+                "kana": "ワットさんのしゅみは",
+                "romaji": "Watto-san no shumi wa",
+                "vi": "Sở thích của ông Watt thì"
+              },
+              {
+                "jp": "おんがくと",
+                "kana": "おんがくと",
+                "romaji": "ongaku to",
+                "vi": "là âm nhạc và"
+              },
+              {
+                "jp": "スポーツです。",
+                "kana": "スポーツです。",
+                "romaji": "supootsu desu.",
+                "vi": "thể thao."
+              },
+              {
+                "jp": "きむらさんのしゅみも",
+                "kana": "きむらさんのしゅみも",
+                "romaji": "Kimura-san no shumi mo",
+                "vi": "Sở thích của ông Kimura CŨNG"
+              },
+              {
+                "jp": "スポーツです。",
+                "kana": "スポーツです。",
+                "romaji": "supootsu desu.",
+                "vi": "là thể thao."
+              },
+              {
+                "jp": "学校で",
+                "kana": "がっこうで",
+                "romaji": "Gakkou de",
+                "vi": "Ở trường"
+              },
+              {
+                "jp": "日本語を",
+                "kana": "にほんごを",
+                "romaji": "nihongo o",
+                "vi": "tiếng Nhật"
+              },
+              {
+                "jp": "べんきょうしています。",
+                "kana": "べんきょうしています。",
+                "romaji": "benkyou shite imasu.",
+                "vi": "ông đang học."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "たんじょうびは いつですか。",
+      "hoi": "たんじょうびは いつですか。",
+      "hien": "たんじょうびは いつですか。\nNghĩa: Sinh nhật của bạn là khi nào?",
+      "mau": "私（わたし）の たんじょうびは ＿月（がつ）＿日（にち）です。（たとえば：八月四日（はちがつ よっか）です。）",
+      "dapAn": "ngày tháng sinh nhật của người học (đọc đúng cách đọc tháng và ngày, trọn câu 〜です)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この絵を見てください。",
+      "hien": "では、この えを みて ください。",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ちか1かい：スーパー",
+          "1かい：ケーキや",
+          "2かい：くつや",
+          "3かい：ほんや",
+          "4かい：かばん うりば",
+          "5かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-3",
+      "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "ほんやは 何階ですか。",
+      "hoi": "ほんやは 何階ですか。",
+      "hien": "ほんやは なんがいですか。\nNghĩa: Nào, hiệu sách ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ちか1かい：スーパー",
+          "1かい：ケーキや",
+          "2かい：くつや",
+          "3かい：ほんや",
+          "4かい：かばん うりば",
+          "5かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-3",
+      "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
+      "mau": "ほんやは さんがいです。",
+      "dapAn": "さんがい (tầng 3, bắt buộc đọc biến âm さんがい)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、スーパーは 何階ですか。",
+      "hoi": "つぎに、スーパーは 何階ですか。",
+      "hien": "つぎに、スーパーは なんがいですか。\nNghĩa: Tiếp theo, siêu thị ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ちか1かい：スーパー",
+          "1かい：ケーキや",
+          "2かい：くつや",
+          "3かい：ほんや",
+          "4かい：かばん うりば",
+          "5かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-3",
+      "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
+      "mau": "スーパーは ちかいっかいです。",
+      "dapAn": "ちかいっかい (tầng hầm 1, bắt buộc đọc biến âm いっかい)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、かばん うりばは 何階ですか。",
+      "hoi": "つぎに、かばん うりばは 何階ですか。",
+      "hien": "つぎに、かばん うりばは なんがいですか。\nNghĩa: Tiếp theo, quầy bán túi xách ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ちか1かい：スーパー",
+          "1かい：ケーキや",
+          "2かい：くつや",
+          "3かい：ほんや",
+          "4かい：かばん うりば",
+          "5かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-3",
+      "moTaAnh": "Tranh mặt cắt một trung tâm thương mại (デパート) gồm 6 tầng (1 tầng hầm nằm dưới mặt đất có cỏ, 5 tầng nổi) có thang cuốn. Thẻ thông tin bảng tầng kèm tranh: ちか1かい スーパー (siêu thị), 1かい ケーキや (tiệm bánh ngọt), 2かい くつや (tiệm giày), 3かい ほんや (hiệu sách), 4かい かばん うりば (quầy bán túi xách), 5かい レストラン (nhà hàng).",
+      "mau": "かばん うりばは よんかいです。",
+      "dapAn": "よんかい (tầng 4, đọc đúng よんかい)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
 }

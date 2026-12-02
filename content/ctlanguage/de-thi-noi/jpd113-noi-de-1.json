@@ -1,148 +1,246 @@
 {
- "id": "jpd113-noi-de-1",
- "nn": "ja",
- "kyThi": "JPD",
- "cap": "JPD113-NOI",
- "ten": "JPD113 Nói · Đề 1 — Thẻ hồ sơ người",
- "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
- "phut": 6,
- "diemDat": 50,
- "diemToiDa": 100,
- "diemTacPhong": 5,
- "thuTu": 1,
- "nguon": "jpd113-noi",
- "phan": [
-  {
-   "id": "p1",
-   "ten": "Câu không tranh",
-   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
-   "giayToiDa": 0
-  },
-  {
-   "id": "p2",
-   "ten": "Câu hỏi về tranh",
-   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
-   "giayToiDa": 0
-  }
- ],
- "buoc": [
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 15,
-   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
-   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
-  },
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "loi": "お国は どちらですか。",
-   "hoi": "お国は どちらですか。",
-   "hien": "おくには どちらですか。\nNghĩa: Đất nước (quê hương) của bạn là ở đâu?",
-   "mau": "私（わたし）の くには ベトナムです。",
-   "dapAn": "ベトナム (hoặc tên quốc gia thật của người học, trả lời trọn câu 〜です)",
-   "diem": 10,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "the",
-   "loi": "では、この絵を見てください。",
-   "hien": "では、この えを みて ください。",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "なまえ：マリヤム",
-     "とし：20才",
-     "くに：インドネシア",
-     "しごと：学生（がくせい）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-1",
-   "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
-   "giayChuanBi": 10,
-   "giayNoi": 0
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "この人の 名前は 何ですか。",
-   "hoi": "この人の 名前は 何ですか。",
-   "hien": "この 人（ひと）の なまえは 何（なん）ですか。\nNghĩa: Nào, tên của người này là gì?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "なまえ：マリヤム",
-     "とし：20才",
-     "くに：インドネシア",
-     "しごと：学生（がくせい）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-1",
-   "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
-   "mau": "この 人（ひと）の なまえは マリヤムです。",
-   "dapAn": "マリヤム (trọn câu: この人の なまえは マリヤムです)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、マリヤムさんは 何才ですか。",
-   "hoi": "つぎに、マリヤムさんは 何才ですか。",
-   "hien": "つぎに、マリヤムさんは 何才（なんさい）ですか。\nNghĩa: Tiếp theo, chị Mariyam bao nhiêu tuổi?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "なまえ：マリヤム",
-     "とし：20才",
-     "くに：インドネシア",
-     "しごと：学生（がくせい）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-1",
-   "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
-   "mau": "マリヤムさんは はたちです。",
-   "dapAn": "はたち (20 tuổi, bắt buộc đọc biến âm はたち)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、マリヤムさんは 会社員ですか。",
-   "hoi": "つぎに、マリヤムさんは 会社員ですか。",
-   "hien": "つぎに、マリヤムさんは かいしゃいんですか。\nNghĩa: Tiếp theo, chị Mariyam là nhân viên công ty phải không?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "なまえ：マリヤム",
-     "とし：20才",
-     "くに：インドネシア",
-     "しごと：学生（がくせい）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-1",
-   "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
-   "mau": "いいえ、マリヤムさんは かいしゃいんじゃありません。学生（がくせい）です。",
-   "dapAn": "いいえ + かいしゃいんじゃありません + 学生（がくせい）です",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 10,
-   "loi": "これで しけんは おわりです。",
-   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
-  },
-  {
-   "phan": "p2",
-   "kieu": "ket",
-   "giayNoi": 0,
-   "loi": "おつかれさまでした。"
-  }
- ]
+  "id": "jpd113-noi-de-1",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 1 — Thẻ hồ sơ người",
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 1 (30 điểm). Quy về thang 100.",
+  "phut": 9,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 1,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 1) — 30 điểm",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 1: Tự giới thiệu — Anna",
+      "hien": "📖 Bài đọc 1 — Tự giới thiệu — Anna\n\nはじめまして、私はアンナです。オーストラリア人です。さくら日本語学校の学生です。ことし、二十歳です。私のしゅみはおんがくとどくしょです。よろしくおねがいします。\n\n(Cách đọc)\nはじめまして、 わたしは アンナです。 オーストラリアじんです。 さくらにほんごがっこうの がくせいです。 ことし、 はたちです。 わたしのしゅみは おんがくと どくしょです。 よろしくおねがいします。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "はじめまして、 わたしは アンナです。 オーストラリアじんです。 さくらにほんごがっこうの がくせいです。 ことし、 はたちです。 わたしのしゅみは おんがくと どくしょです。 よろしくおねがいします。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 1 — Tự giới thiệu — Anna",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "はじめまして、",
+                "kana": "はじめまして、",
+                "romaji": "Hajimemashite,",
+                "vi": "Rất vui được gặp,"
+              },
+              {
+                "jp": "私は",
+                "kana": "わたしは",
+                "romaji": "watashi wa",
+                "vi": "tôi thì"
+              },
+              {
+                "jp": "アンナです。",
+                "kana": "アンナです。",
+                "romaji": "Anna desu.",
+                "vi": "là Anna."
+              },
+              {
+                "jp": "オーストラリア人です。",
+                "kana": "オーストラリアじんです。",
+                "romaji": "Oosutoraria-jin desu.",
+                "vi": "Tôi là người Úc."
+              },
+              {
+                "jp": "さくら日本語学校の",
+                "kana": "さくらにほんごがっこうの",
+                "romaji": "Sakura nihongo gakkou no",
+                "vi": "của trường Nhật ngữ Sakura"
+              },
+              {
+                "jp": "学生です。",
+                "kana": "がくせいです。",
+                "romaji": "gakusei desu.",
+                "vi": "tôi là học sinh."
+              },
+              {
+                "jp": "ことし、",
+                "kana": "ことし、",
+                "romaji": "Kotoshi,",
+                "vi": "Năm nay,"
+              },
+              {
+                "jp": "二十歳です。",
+                "kana": "はたちです。",
+                "romaji": "hatachi desu.",
+                "vi": "tôi 20 tuổi."
+              },
+              {
+                "jp": "私のしゅみは",
+                "kana": "わたしのしゅみは",
+                "romaji": "Watashi no shumi wa",
+                "vi": "Sở thích của tôi thì"
+              },
+              {
+                "jp": "おんがくと",
+                "kana": "おんがくと",
+                "romaji": "ongaku to",
+                "vi": "là âm nhạc và"
+              },
+              {
+                "jp": "どくしょです。",
+                "kana": "どくしょです。",
+                "romaji": "dokusho desu.",
+                "vi": "đọc sách."
+              },
+              {
+                "jp": "よろしくおねがいします。",
+                "kana": "よろしくおねがいします。",
+                "romaji": "Yoroshiku onegaishimasu.",
+                "vi": "Mong được giúp đỡ."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "お国は どちらですか。",
+      "hoi": "お国は どちらですか。",
+      "hien": "おくには どちらですか。\nNghĩa: Đất nước (quê hương) của bạn là ở đâu?",
+      "mau": "私（わたし）の くには ベトナムです。",
+      "dapAn": "ベトナム (hoặc tên quốc gia thật của người học, trả lời trọn câu 〜です)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この絵を見てください。",
+      "hien": "では、この えを みて ください。",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリヤム",
+          "とし：20才",
+          "くに：インドネシア",
+          "しごと：学生（がくせい）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-1",
+      "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "この人の 名前は 何ですか。",
+      "hoi": "この人の 名前は 何ですか。",
+      "hien": "この 人（ひと）の なまえは 何（なん）ですか。\nNghĩa: Nào, tên của người này là gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリヤム",
+          "とし：20才",
+          "くに：インドネシア",
+          "しごと：学生（がくせい）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-1",
+      "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
+      "mau": "この 人（ひと）の なまえは マリヤムです。",
+      "dapAn": "マリヤム (trọn câu: この人の なまえは マリヤムです)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、マリヤムさんは 何才ですか。",
+      "hoi": "つぎに、マリヤムさんは 何才ですか。",
+      "hien": "つぎに、マリヤムさんは 何才（なんさい）ですか。\nNghĩa: Tiếp theo, chị Mariyam bao nhiêu tuổi?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリヤム",
+          "とし：20才",
+          "くに：インドネシア",
+          "しごと：学生（がくせい）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-1",
+      "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
+      "mau": "マリヤムさんは はたちです。",
+      "dapAn": "はたち (20 tuổi, bắt buộc đọc biến âm はたち)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、マリヤムさんは 会社員ですか。",
+      "hoi": "つぎに、マリヤムさんは 会社員ですか。",
+      "hien": "つぎに、マリヤムさんは かいしゃいんですか。\nNghĩa: Tiếp theo, chị Mariyam là nhân viên công ty phải không?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリヤム",
+          "とし：20才",
+          "くに：インドネシア",
+          "しごと：学生（がくせい）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-1",
+      "moTaAnh": "Tranh thẻ hồ sơ của 1 phụ nữ trẻ khoảng 20 tuổi, tóc đen ngang vai, mặc áo sơ mi xanh nhạt, đeo túi sinh viên nâu. Thẻ thông tin kèm tranh: tên マリヤム (Mariyam), tuổi 20才 (thẻ ghi とし：20才) (はたち), quốc tịch インドネシア (Indonesia), nghề nghiệp 学生 (sinh viên).",
+      "mau": "いいえ、マリヤムさんは かいしゃいんじゃありません。学生（がくせい）です。",
+      "dapAn": "いいえ + かいしゃいんじゃありません + 学生（がくせい）です",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
 }

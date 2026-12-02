@@ -4,14 +4,20 @@
   "kyThi": "JPD",
   "cap": "JPD113-NOI",
   "ten": "JPD113 Nói · Đề 16 — Tivi 49.800円 và máy tính xách tay 135.000円",
-  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
-  "phut": 6,
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 3 (30 điểm). Quy về thang 100.",
+  "phut": 9,
   "diemDat": 50,
   "diemToiDa": 100,
   "diemTacPhong": 5,
   "thuTu": 16,
   "nguon": "jpd113-noi",
   "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 3) — 30 điểm",
+      "giayToiDa": 0
+    },
     {
       "id": "p1",
       "ten": "Câu không tranh",
@@ -27,7 +33,7 @@
   ],
   "buoc": [
     {
-      "phan": "p1",
+      "phan": "p0",
       "kieu": "hoi",
       "khongCham": true,
       "giayNoi": 15,
@@ -35,13 +41,111 @@
       "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
     },
     {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 3: Thầy Watt",
+      "hien": "📖 Bài đọc 3 — Thầy Watt\n\nワットさんはアメリカ人です。おおさか大学の先生です。61才です。ワットさんのしゅみはおんがくとスポーツです。きむらさんのしゅみもスポーツです。学校で日本語をべんきょうしています。\n\n(Cách đọc)\nワットさんは アメリカじんです。 おおさかだいがくの せんせいです。 ろくじゅういっさいです。 ワットさんのしゅみは おんがくと スポーツです。 きむらさんのしゅみも スポーツです。 がっこうで にほんごを べんきょうしています。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "ワットさんは アメリカじんです。 おおさかだいがくの せんせいです。 ろくじゅういっさいです。 ワットさんのしゅみは おんがくと スポーツです。 きむらさんのしゅみも スポーツです。 がっこうで にほんごを べんきょうしています。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 3 — Thầy Watt",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "ワットさんは",
+                "kana": "ワットさんは",
+                "romaji": "Watto-san wa",
+                "vi": "Ông Watt thì"
+              },
+              {
+                "jp": "アメリカ人です。",
+                "kana": "アメリカじんです。",
+                "romaji": "Amerika-jin desu.",
+                "vi": "là người Mỹ."
+              },
+              {
+                "jp": "おおさか大学の",
+                "kana": "おおさかだいがくの",
+                "romaji": "Oosaka daigaku no",
+                "vi": "của Đại học Osaka"
+              },
+              {
+                "jp": "先生です。",
+                "kana": "せんせいです。",
+                "romaji": "sensei desu.",
+                "vi": "ông là giáo viên."
+              },
+              {
+                "jp": "61才です。",
+                "kana": "ろくじゅういっさいです。",
+                "romaji": "Rokujuu-issai desu.",
+                "vi": "Ông 61 tuổi."
+              },
+              {
+                "jp": "ワットさんのしゅみは",
+                "kana": "ワットさんのしゅみは",
+                "romaji": "Watto-san no shumi wa",
+                "vi": "Sở thích của ông Watt thì"
+              },
+              {
+                "jp": "おんがくと",
+                "kana": "おんがくと",
+                "romaji": "ongaku to",
+                "vi": "là âm nhạc và"
+              },
+              {
+                "jp": "スポーツです。",
+                "kana": "スポーツです。",
+                "romaji": "supootsu desu.",
+                "vi": "thể thao."
+              },
+              {
+                "jp": "きむらさんのしゅみも",
+                "kana": "きむらさんのしゅみも",
+                "romaji": "Kimura-san no shumi mo",
+                "vi": "Sở thích của ông Kimura CŨNG"
+              },
+              {
+                "jp": "スポーツです。",
+                "kana": "スポーツです。",
+                "romaji": "supootsu desu.",
+                "vi": "là thể thao."
+              },
+              {
+                "jp": "学校で",
+                "kana": "がっこうで",
+                "romaji": "Gakkou de",
+                "vi": "Ở trường"
+              },
+              {
+                "jp": "日本語を",
+                "kana": "にほんごを",
+                "romaji": "nihongo o",
+                "vi": "tiếng Nhật"
+              },
+              {
+                "jp": "べんきょうしています。",
+                "kana": "べんきょうしています。",
+                "romaji": "benkyou shite imasu.",
+                "vi": "ông đang học."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "phan": "p1",
       "kieu": "hoi",
-      "loi": "やすみは なんようびですか。",
-      "hoi": "やすみは なんようびですか。",
-      "hien": "やすみは なんようびですか。\nNghĩa: Ngày nghỉ của bạn là thứ mấy?",
-      "mau": "やすみは どようびと にちようびです。",
-      "dapAn": "thứ (〜ようび) + です; nhiều ngày nối bằng と",
+      "loi": "まいにち、コーヒーを飲みますか。／日本語を べんきょうしますか。",
+      "hoi": "まいにち、コーヒーを飲みますか。／日本語を べんきょうしますか。",
+      "hien": "まいにち、コーヒーを飲みますか。／日本語を べんきょうしますか。\nNghĩa: Hằng ngày bạn có uống cà phê không? Có học tiếng Nhật không?",
+      "mau": "まいにち、わたしは コーヒーを のみます。まいにち、わたしは 日本語を べんきょうします。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: まいにち、わたしは コーヒーを のみます。まいにち、わたしは 日本語を べんきょうします。). Nếu không uống thì のみません — nhớ trả lời đủ câu, đừng chỉ はい／いいえ.",
       "diem": 10,
       "giayNoi": 40
     },

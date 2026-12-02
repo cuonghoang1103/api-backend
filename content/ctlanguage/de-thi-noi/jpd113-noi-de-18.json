@@ -4,14 +4,20 @@
   "kyThi": "JPD",
   "cap": "JPD113-NOI",
   "ten": "JPD113 Nói · Đề 18 — Cửa hàng tiện lợi: giờ mở cửa và ngày nghỉ",
-  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
-  "phut": 6,
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 5 (30 điểm). Quy về thang 100.",
+  "phut": 9,
   "diemDat": 50,
   "diemToiDa": 100,
   "diemTacPhong": 5,
   "thuTu": 18,
   "nguon": "jpd113-noi",
   "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 5) — 30 điểm",
+      "giayToiDa": 0
+    },
     {
       "id": "p1",
       "ten": "Câu không tranh",
@@ -27,7 +33,7 @@
   ],
   "buoc": [
     {
-      "phan": "p1",
+      "phan": "p0",
       "kieu": "hoi",
       "khongCham": true,
       "giayNoi": 15,
@@ -35,13 +41,183 @@
       "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
     },
     {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 5: Một tuần của anh Tanaka",
+      "hien": "📖 Bài đọc 5 — Một tuần của anh Tanaka\n\n私はたなかです。日本人です。私はかいしゃいんです。月曜日から金曜日まで、会社へいきます。あさ、ごぜん9時からごご5時はんまで会社ではたらきます。土曜日のごぜん、しんぶんをよみます。ごご、うちでDVDをみます。日曜日、こうえんでテニスをします。\n\n(Cách đọc)\nわたしは たなかです。 にほんじんです。 わたしは かいしゃいんです。 げつようびから きんようびまで、 かいしゃへ いきます。 あさ、 ごぜんくじから ごごごじはんまで かいしゃで はたらきます。 どようびのごぜん、 しんぶんを よみます。 ごご、 うちで ディーブイディーを みます。 にちようび、 こうえんで テニスを します。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "わたしは たなかです。 にほんじんです。 わたしは かいしゃいんです。 げつようびから きんようびまで、 かいしゃへ いきます。 あさ、 ごぜんくじから ごごごじはんまで かいしゃで はたらきます。 どようびのごぜん、 しんぶんを よみます。 ごご、 うちで ディーブイディーを みます。 にちようび、 こうえんで テニスを します。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 5 — Một tuần của anh Tanaka",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "私は",
+                "kana": "わたしは",
+                "romaji": "Watashi wa",
+                "vi": "Tôi thì"
+              },
+              {
+                "jp": "たなかです。",
+                "kana": "たなかです。",
+                "romaji": "Tanaka desu.",
+                "vi": "là Tanaka."
+              },
+              {
+                "jp": "日本人です。",
+                "kana": "にほんじんです。",
+                "romaji": "Nihonjin desu.",
+                "vi": "Tôi là người Nhật."
+              },
+              {
+                "jp": "私は",
+                "kana": "わたしは",
+                "romaji": "Watashi wa",
+                "vi": "Tôi thì"
+              },
+              {
+                "jp": "かいしゃいんです。",
+                "kana": "かいしゃいんです。",
+                "romaji": "kaishain desu.",
+                "vi": "là nhân viên công ty."
+              },
+              {
+                "jp": "月曜日から",
+                "kana": "げつようびから",
+                "romaji": "Getsuyoubi kara",
+                "vi": "Từ thứ Hai"
+              },
+              {
+                "jp": "金曜日まで、",
+                "kana": "きんようびまで、",
+                "romaji": "kinyoubi made,",
+                "vi": "đến thứ Sáu,"
+              },
+              {
+                "jp": "会社へ",
+                "kana": "かいしゃへ",
+                "romaji": "kaisha e",
+                "vi": "đến công ty"
+              },
+              {
+                "jp": "いきます。",
+                "kana": "いきます。",
+                "romaji": "ikimasu.",
+                "vi": "tôi đi."
+              },
+              {
+                "jp": "あさ、",
+                "kana": "あさ、",
+                "romaji": "Asa,",
+                "vi": "Buổi sáng,"
+              },
+              {
+                "jp": "ごぜん9時から",
+                "kana": "ごぜんくじから",
+                "romaji": "gozen ku-ji kara",
+                "vi": "từ 9 giờ sáng"
+              },
+              {
+                "jp": "ごご5時はんまで",
+                "kana": "ごごごじはんまで",
+                "romaji": "gogo go-ji han made",
+                "vi": "đến 5 rưỡi chiều"
+              },
+              {
+                "jp": "会社で",
+                "kana": "かいしゃで",
+                "romaji": "kaisha de",
+                "vi": "ở công ty"
+              },
+              {
+                "jp": "はたらきます。",
+                "kana": "はたらきます。",
+                "romaji": "hatarakimasu.",
+                "vi": "tôi làm việc."
+              },
+              {
+                "jp": "土曜日のごぜん、",
+                "kana": "どようびのごぜん、",
+                "romaji": "Doyoubi no gozen,",
+                "vi": "Sáng thứ Bảy,"
+              },
+              {
+                "jp": "しんぶんを",
+                "kana": "しんぶんを",
+                "romaji": "shinbun o",
+                "vi": "báo"
+              },
+              {
+                "jp": "よみます。",
+                "kana": "よみます。",
+                "romaji": "yomimasu.",
+                "vi": "tôi đọc."
+              },
+              {
+                "jp": "ごご、",
+                "kana": "ごご、",
+                "romaji": "Gogo,",
+                "vi": "Buổi chiều,"
+              },
+              {
+                "jp": "うちで",
+                "kana": "うちで",
+                "romaji": "uchi de",
+                "vi": "ở nhà"
+              },
+              {
+                "jp": "DVDを",
+                "kana": "ディーブイディーを",
+                "romaji": "DVD o",
+                "vi": "DVD"
+              },
+              {
+                "jp": "みます。",
+                "kana": "みます。",
+                "romaji": "mimasu.",
+                "vi": "tôi xem."
+              },
+              {
+                "jp": "日曜日、",
+                "kana": "にちようび、",
+                "romaji": "Nichiyoubi,",
+                "vi": "Chủ Nhật,"
+              },
+              {
+                "jp": "こうえんで",
+                "kana": "こうえんで",
+                "romaji": "kouen de",
+                "vi": "ở công viên"
+              },
+              {
+                "jp": "テニスを",
+                "kana": "テニスを",
+                "romaji": "tenisu o",
+                "vi": "quần vợt"
+              },
+              {
+                "jp": "します。",
+                "kana": "します。",
+                "romaji": "shimasu.",
+                "vi": "tôi chơi."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "phan": "p1",
       "kieu": "hoi",
-      "loi": "おしごとは なんですか。",
-      "hoi": "おしごとは なんですか。",
-      "hien": "おしごとは なんですか。\nNghĩa: Bạn làm nghề gì?",
-      "mau": "わたしは がくせいです。",
-      "dapAn": "nghề nghiệp (がくせい/かいしゃいん…) + です",
+      "loi": "「コンピュータ」は ベトナム語で なんですか。",
+      "hoi": "「コンピュータ」は ベトナム語で なんですか。",
+      "hien": "「コンピュータ」は ベトナム語で なんですか。\nNghĩa: Máy tính tiếng Việt là gì?",
+      "mau": "「コンピュータ」は ベトナム語で「máy tính」です。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: 「コンピュータ」は ベトナム語で「máy tính」です。)",
       "diem": 10,
       "giayNoi": 40
     },

@@ -1,128 +1,264 @@
 {
- "id": "jpd113-noi-de-6",
- "nn": "ja",
- "kyThi": "JPD",
- "cap": "JPD113-NOI",
- "ten": "JPD113 Nói · Đề 6 — Buổi sáng ở nhà với đồng hồ treo tường",
- "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
- "phut": 6,
- "diemDat": 50,
- "diemToiDa": 100,
- "diemTacPhong": 5,
- "thuTu": 6,
- "nguon": "jpd113-noi",
- "phan": [
-  {
-   "id": "p1",
-   "ten": "Câu không tranh",
-   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
-   "giayToiDa": 0
-  },
-  {
-   "id": "p2",
-   "ten": "Câu hỏi về tranh",
-   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
-   "giayToiDa": 0
-  }
- ],
- "buoc": [
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 15,
-   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
-   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
-  },
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "loi": "何時から 何時まで べんきょうしますか。",
-   "hoi": "何時から 何時まで べんきょうしますか。",
-   "hien": "何時（なんじ）から 何時（なんじ）まで べんきょうしますか。\nNghĩa: Bạn học từ mấy giờ đến mấy giờ?",
-   "mau": "私（わたし）は ＿時（じ）から ＿時（じ）まで べんきょうします。（たとえば：しちじはんから じゅういちじはんまで べんきょうします。）",
-   "dapAn": "khoảng thời gian học của người học (〜から 〜まで べんきょうします)",
-   "diem": 10,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "the",
-   "loi": "では、この絵を見てください。",
-   "hien": "では、この えを みて ください。",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": []
-   },
-   "anh": "ai-dtn-jpd113-noi-de-6",
-   "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
-   "giayChuanBi": 10,
-   "giayNoi": 0
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "いま 何時ですか。",
-   "hoi": "いま 何時ですか。",
-   "hien": "いま 何時（なんじ）ですか。\nNghĩa: Nào, bây giờ là mấy giờ?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": []
-   },
-   "anh": "ai-dtn-jpd113-noi-de-6",
-   "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
-   "mau": "いま しちじです。",
-   "dapAn": "しちじ (7 giờ, đúng cách đọc しちじ)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、この人は 何を たべますか。",
-   "hoi": "つぎに、この人は 何を たべますか。",
-   "hien": "つぎに、この 人（ひと）は 何（なに）を たべますか。\nNghĩa: Tiếp theo, người này ăn gì?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": []
-   },
-   "anh": "ai-dtn-jpd113-noi-de-6",
-   "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
-   "mau": "この 人（ひと）は パンを たべます。",
-   "dapAn": "パンを たべます (ăn bánh mì, đúng trợ từ を)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、この人は 何を のみますか。",
-   "hoi": "つぎに、この人は 何を のみますか。",
-   "hien": "つぎに、この 人（ひと）は 何（なに）を のみますか。\nNghĩa: Tiếp theo, người này uống gì?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": []
-   },
-   "anh": "ai-dtn-jpd113-noi-de-6",
-   "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
-   "mau": "この 人（ひと）は ジュースを のみます。",
-   "dapAn": "ジュースを のみます (uống nước ép, đúng trợ từ を)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 10,
-   "loi": "これで しけんは おわりです。",
-   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
-  },
-  {
-   "phan": "p2",
-   "kieu": "ket",
-   "giayNoi": 0,
-   "loi": "おつかれさまでした。"
-  }
- ]
+  "id": "jpd113-noi-de-6",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 6 — Buổi sáng ở nhà với đồng hồ treo tường",
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 6 (30 điểm). Quy về thang 100.",
+  "phut": 9,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 6,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 6) — 30 điểm",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 6: Hội thoại — món oyakodon",
+      "hien": "📖 Bài đọc 6 — Hội thoại — món oyakodon\n\nA：あれはなんですか。\nB：おやこどんです。\nA：おやこどん？おやこどんはなにのりょうりですか。\nB：とりにくとたまごのりょうりです。\nA：「たまご」はえいごでなんですか。\nB：「egg」です。\n\n(Cách đọc)\nA：あれは なんですか。\nB：おやこどんです。\nA：おやこどん？ おやこどんは なにの りょうりですか。\nB：とりにくと たまごの りょうりです。\nA：「たまご」は えいごで なんですか。\nB：「エッグ」です。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "A：あれは なんですか。\nB：おやこどんです。\nA：おやこどん？ おやこどんは なにの りょうりですか。\nB：とりにくと たまごの りょうりです。\nA：「たまご」は えいごで なんですか。\nB：「エッグ」です。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 6 — Hội thoại — món oyakodon",
+        "dong": [
+          {
+            "vai": "A",
+            "cum": [
+              {
+                "jp": "あれは",
+                "kana": "あれは",
+                "romaji": "Are wa",
+                "vi": "Kia thì"
+              },
+              {
+                "jp": "なんですか。",
+                "kana": "なんですか。",
+                "romaji": "nan desu ka.",
+                "vi": "là cái gì vậy?"
+              }
+            ]
+          },
+          {
+            "vai": "B",
+            "cum": [
+              {
+                "jp": "おやこどんです。",
+                "kana": "おやこどんです。",
+                "romaji": "Oyakodon desu.",
+                "vi": "Là oyakodon."
+              }
+            ]
+          },
+          {
+            "vai": "A",
+            "cum": [
+              {
+                "jp": "おやこどん？",
+                "kana": "おやこどん？",
+                "romaji": "Oyakodon?",
+                "vi": "Oyakodon?"
+              },
+              {
+                "jp": "おやこどんは",
+                "kana": "おやこどんは",
+                "romaji": "Oyakodon wa",
+                "vi": "Oyakodon thì"
+              },
+              {
+                "jp": "なにの",
+                "kana": "なにの",
+                "romaji": "nani no",
+                "vi": "là món"
+              },
+              {
+                "jp": "りょうりですか。",
+                "kana": "りょうりですか。",
+                "romaji": "ryouri desu ka.",
+                "vi": "gì vậy?"
+              }
+            ]
+          },
+          {
+            "vai": "B",
+            "cum": [
+              {
+                "jp": "とりにくと",
+                "kana": "とりにくと",
+                "romaji": "Toriniku to",
+                "vi": "Là món làm từ thịt gà và"
+              },
+              {
+                "jp": "たまごの",
+                "kana": "たまごの",
+                "romaji": "tamago no",
+                "vi": "trứng."
+              },
+              {
+                "jp": "りょうりです。",
+                "kana": "りょうりです。",
+                "romaji": "ryouri desu.",
+                "vi": ""
+              }
+            ]
+          },
+          {
+            "vai": "A",
+            "cum": [
+              {
+                "jp": "「たまご」は",
+                "kana": "「たまご」は",
+                "romaji": "\"Tamago\" wa",
+                "vi": "\"Tamago\" thì"
+              },
+              {
+                "jp": "えいごで",
+                "kana": "えいごで",
+                "romaji": "eigo de",
+                "vi": "trong tiếng Anh"
+              },
+              {
+                "jp": "なんですか。",
+                "kana": "なんですか。",
+                "romaji": "nan desu ka.",
+                "vi": "gọi là gì?"
+              }
+            ]
+          },
+          {
+            "vai": "B",
+            "cum": [
+              {
+                "jp": "「egg」です。",
+                "kana": "「エッグ」です。",
+                "romaji": "\"Eggu\" desu.",
+                "vi": "Là \"egg\"."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "何時から 何時まで べんきょうしますか。",
+      "hoi": "何時から 何時まで べんきょうしますか。",
+      "hien": "何時（なんじ）から 何時（なんじ）まで べんきょうしますか。\nNghĩa: Bạn học từ mấy giờ đến mấy giờ?",
+      "mau": "私（わたし）は ＿時（じ）から ＿時（じ）まで べんきょうします。（たとえば：しちじはんから じゅういちじはんまで べんきょうします。）",
+      "dapAn": "khoảng thời gian học của người học (〜から 〜まで べんきょうします)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この絵を見てください。",
+      "hien": "では、この えを みて ください。",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": []
+      },
+      "anh": "ai-dtn-jpd113-noi-de-6",
+      "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "いま 何時ですか。",
+      "hoi": "いま 何時ですか。",
+      "hien": "いま 何時（なんじ）ですか。\nNghĩa: Nào, bây giờ là mấy giờ?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": []
+      },
+      "anh": "ai-dtn-jpd113-noi-de-6",
+      "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
+      "mau": "いま しちじです。",
+      "dapAn": "しちじ (7 giờ, đúng cách đọc しちじ)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、この人は 何を たべますか。",
+      "hoi": "つぎに、この人は 何を たべますか。",
+      "hien": "つぎに、この 人（ひと）は 何（なに）を たべますか。\nNghĩa: Tiếp theo, người này ăn gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": []
+      },
+      "anh": "ai-dtn-jpd113-noi-de-6",
+      "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
+      "mau": "この 人（ひと）は パンを たべます。",
+      "dapAn": "パンを たべます (ăn bánh mì, đúng trợ từ を)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、この人は 何を のみますか。",
+      "hoi": "つぎに、この人は 何を のみますか。",
+      "hien": "つぎに、この 人（ひと）は 何（なに）を のみますか。\nNghĩa: Tiếp theo, người này uống gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": []
+      },
+      "anh": "ai-dtn-jpd113-noi-de-6",
+      "moTaAnh": "Tranh buổi sáng trong phòng ăn ở nhà có 1 nam sinh viên mặc áo thun vàng ngồi trước bàn ăn sáng. Trên bàn có 1 đĩa bánh mì nướng (パン) và 1 ly nước ép cam (ジュース). Trên tường treo 1 đồng hồ mặt tròn không số chỉ đúng 7 giờ (kim giờ chỉ đúng vạch 7 giờ, kim phút chỉ thẳng lên 12 giờ).",
+      "mau": "この 人（ひと）は ジュースを のみます。",
+      "dapAn": "ジュースを のみます (uống nước ép, đúng trợ từ を)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
 }

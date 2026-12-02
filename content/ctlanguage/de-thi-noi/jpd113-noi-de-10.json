@@ -1,136 +1,228 @@
 {
- "id": "jpd113-noi-de-10",
- "nn": "ja",
- "kyThi": "JPD",
- "cap": "JPD113-NOI",
- "ten": "JPD113 Nói · Đề 10 — Sinh viên đi học bằng xe buýt buổi sáng",
- "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
- "phut": 6,
- "diemDat": 50,
- "diemToiDa": 100,
- "diemTacPhong": 5,
- "thuTu": 10,
- "nguon": "jpd113-noi",
- "phan": [
-  {
-   "id": "p1",
-   "ten": "Câu không tranh",
-   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
-   "giayToiDa": 0
-  },
-  {
-   "id": "p2",
-   "ten": "Câu hỏi về tranh",
-   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
-   "giayToiDa": 0
-  }
- ],
- "buoc": [
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 15,
-   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
-   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
-  },
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "loi": "学校へは なんで いきますか。",
-   "hoi": "学校へは なんで いきますか。",
-   "hien": "学校（がっこう）へは なんで いきますか。\nNghĩa: Bạn đi đến trường bằng phương tiện gì?",
-   "mau": "私（わたし）は ＿＿で 学校（がっこう）へ いきます。（たとえば：バイクで 学校（がっこう）へ いきます。）",
-   "dapAn": "phương tiện + で 学校（がっこう）へ いきます (đúng trợ từ で và へ)",
-   "diem": 10,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "the",
-   "loi": "では、この絵を見てください。",
-   "hien": "では、この えを みて ください。",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "学校（がっこう）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-10",
-   "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
-   "giayChuanBi": 10,
-   "giayNoi": 0
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "この人は どこへ いきますか。",
-   "hoi": "この人は どこへ いきますか。",
-   "hien": "この 人（ひと）は どこへ いきますか。\nNghĩa: Nào, người này đi đâu?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "学校（がっこう）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-10",
-   "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
-   "mau": "この 人（ひと）は 学校（がっこう）へ いきます。",
-   "dapAn": "学校（がっこう）へ いきます (đi đến trường, đúng trợ từ へ)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、この人は なんで 学校へ いきますか。",
-   "hoi": "つぎに、この人は なんで 学校へ いきますか。",
-   "hien": "つぎに、この 人（ひと）は なんで 学校（がっこう）へ いきますか。\nNghĩa: Tiếp theo, người này đi đến trường bằng phương tiện gì?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "学校（がっこう）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-10",
-   "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
-   "mau": "この 人（ひと）は バスで 学校（がっこう）へ いきます。",
-   "dapAn": "バスで (bằng xe buýt, đúng trợ từ で)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、何時に 学校へ いきますか。",
-   "hoi": "つぎに、何時に 学校へ いきますか。",
-   "hien": "つぎに、何時（なんじ）に 学校（がっこう）へ いきますか。\nNghĩa: Tiếp theo, người này đi đến trường lúc mấy giờ?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "学校（がっこう）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-10",
-   "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
-   "mau": "しちじはんに 学校（がっこう）へ いきます。",
-   "dapAn": "しちじはんに (lúc 7 giờ rưỡi, đúng cách đọc しちじはん và trợ từ に)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 10,
-   "loi": "これで しけんは おわりです。",
-   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
-  },
-  {
-   "phan": "p2",
-   "kieu": "ket",
-   "giayNoi": 0,
-   "loi": "おつかれさまでした。"
-  }
- ]
+  "id": "jpd113-noi-de-10",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 10 — Sinh viên đi học bằng xe buýt buổi sáng",
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 10 (30 điểm). Quy về thang 100.",
+  "phut": 9,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 10,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 10) — 30 điểm",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 10: Thầy Tanaka đi làm",
+      "hien": "📖 Bài đọc 10 — Thầy Tanaka đi làm\n\nたなかさんは毎日会社にいきます。たなかさんは会社ではたらきます。会社でたなかさんは日本語をおしえます。たなかさんは日本語の先生です。せいとはベトナム人です。せいとは毎日日本語をべんきょうします。\n\n(Cách đọc)\nたなかさんはまいにち かいしゃにいきます。 たなかさんはかいしゃで はたらきます。 かいしゃでたなかさんは にほんごをおしえます。 たなかさんはにほんごの せんせいです。 せいとはベトナムじんです。 せいとはまいにち にほんごをべんきょうします。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "たなかさんはまいにち かいしゃにいきます。 たなかさんはかいしゃで はたらきます。 かいしゃでたなかさんは にほんごをおしえます。 たなかさんはにほんごの せんせいです。 せいとはベトナムじんです。 せいとはまいにち にほんごをべんきょうします。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 10 — Thầy Tanaka đi làm",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "たなかさんは毎日",
+                "kana": "たなかさんはまいにち",
+                "romaji": "Tanaka-san wa mainichi",
+                "vi": "Anh Tanaka mỗi ngày"
+              },
+              {
+                "jp": "会社にいきます。",
+                "kana": "かいしゃにいきます。",
+                "romaji": "kaisha ni ikimasu.",
+                "vi": "đi đến công ty."
+              },
+              {
+                "jp": "たなかさんは会社で",
+                "kana": "たなかさんはかいしゃで",
+                "romaji": "Tanaka-san wa kaisha de",
+                "vi": "Anh Tanaka ở công ty"
+              },
+              {
+                "jp": "はたらきます。",
+                "kana": "はたらきます。",
+                "romaji": "hatarakimasu.",
+                "vi": "làm việc."
+              },
+              {
+                "jp": "会社でたなかさんは",
+                "kana": "かいしゃでたなかさんは",
+                "romaji": "Kaisha de Tanaka-san wa",
+                "vi": "Ở công ty anh Tanaka"
+              },
+              {
+                "jp": "日本語をおしえます。",
+                "kana": "にほんごをおしえます。",
+                "romaji": "nihongo o oshiemasu.",
+                "vi": "dạy tiếng Nhật."
+              },
+              {
+                "jp": "たなかさんは日本語の",
+                "kana": "たなかさんはにほんごの",
+                "romaji": "Tanaka-san wa nihongo no",
+                "vi": "Anh Tanaka là giáo viên"
+              },
+              {
+                "jp": "先生です。",
+                "kana": "せんせいです。",
+                "romaji": "sensei desu.",
+                "vi": "tiếng Nhật."
+              },
+              {
+                "jp": "せいとはベトナム人です。",
+                "kana": "せいとはベトナムじんです。",
+                "romaji": "Seito wa Betonamu-jin desu.",
+                "vi": "Học trò là người Việt Nam."
+              },
+              {
+                "jp": "せいとは毎日",
+                "kana": "せいとはまいにち",
+                "romaji": "Seito wa mainichi",
+                "vi": "Học trò mỗi ngày"
+              },
+              {
+                "jp": "日本語をべんきょうします。",
+                "kana": "にほんごをべんきょうします。",
+                "romaji": "nihongo o benkyou shimasu.",
+                "vi": "học tiếng Nhật."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "学校へは なんで いきますか。",
+      "hoi": "学校へは なんで いきますか。",
+      "hien": "学校（がっこう）へは なんで いきますか。\nNghĩa: Bạn đi đến trường bằng phương tiện gì?",
+      "mau": "私（わたし）は ＿＿で 学校（がっこう）へ いきます。（たとえば：バイクで 学校（がっこう）へ いきます。）",
+      "dapAn": "phương tiện + で 学校（がっこう）へ いきます (đúng trợ từ で và へ)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この絵を見てください。",
+      "hien": "では、この えを みて ください。",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "学校（がっこう）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-10",
+      "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "この人は どこへ いきますか。",
+      "hoi": "この人は どこへ いきますか。",
+      "hien": "この 人（ひと）は どこへ いきますか。\nNghĩa: Nào, người này đi đâu?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "学校（がっこう）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-10",
+      "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
+      "mau": "この 人（ひと）は 学校（がっこう）へ いきます。",
+      "dapAn": "学校（がっこう）へ いきます (đi đến trường, đúng trợ từ へ)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、この人は なんで 学校へ いきますか。",
+      "hoi": "つぎに、この人は なんで 学校へ いきますか。",
+      "hien": "つぎに、この 人（ひと）は なんで 学校（がっこう）へ いきますか。\nNghĩa: Tiếp theo, người này đi đến trường bằng phương tiện gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "学校（がっこう）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-10",
+      "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
+      "mau": "この 人（ひと）は バスで 学校（がっこう）へ いきます。",
+      "dapAn": "バスで (bằng xe buýt, đúng trợ từ で)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、何時に 学校へ いきますか。",
+      "hoi": "つぎに、何時に 学校へ いきますか。",
+      "hien": "つぎに、何時（なんじ）に 学校（がっこう）へ いきますか。\nNghĩa: Tiếp theo, người này đi đến trường lúc mấy giờ?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "学校（がっこう）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-10",
+      "moTaAnh": "Tranh buổi sáng nắng đẹp ở trạm xe buýt: 1 nữ sinh viên đeo ba lô đang bước lên 1 chiếc xe buýt (バス) màu xanh trắng. Trên cột trạm xe có 1 đồng hồ mặt tròn không số chỉ 7 giờ 30 phút (kim giờ nằm giữa vạch 7 và 8 giờ, kim phút chỉ thẳng xuống vạch 6 giờ). Thẻ thông tin kèm tranh: đích đến 学校 (trường học).",
+      "mau": "しちじはんに 学校（がっこう）へ いきます。",
+      "dapAn": "しちじはんに (lúc 7 giờ rưỡi, đúng cách đọc しちじはん và trợ từ に)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
 }

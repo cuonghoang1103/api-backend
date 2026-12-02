@@ -4,14 +4,20 @@
   "kyThi": "JPD",
   "cap": "JPD113-NOI",
   "ten": "JPD113 Nói · Đề 21 — Thẻ hồ sơ: マリアさん",
-  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
-  "phut": 6,
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 8 (30 điểm). Quy về thang 100.",
+  "phut": 9,
   "diemDat": 50,
   "diemToiDa": 100,
   "diemTacPhong": 5,
   "thuTu": 21,
   "nguon": "jpd113-noi",
   "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 8) — 30 điểm",
+      "giayToiDa": 0
+    },
     {
       "id": "p1",
       "ten": "Câu không tranh",
@@ -27,7 +33,7 @@
   ],
   "buoc": [
     {
-      "phan": "p1",
+      "phan": "p0",
       "kieu": "hoi",
       "khongCham": true,
       "giayNoi": 15,
@@ -35,13 +41,160 @@
       "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
     },
     {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 8: Hội thoại — thói quen buổi tối",
+      "hien": "📖 Bài đọc 8 — Hội thoại — thói quen buổi tối\n\nA：Bさん、まいばん、何時にねますか。\nB：12時にねます。\nA：そうですか。よる、何をしますか。\nB：インターネットをします。本をよみます。Aさんは何をしますか。\nA：私はまいばん、べんきょうします。\nB：何時から何時までべんきょうしますか。\nA：8時から12時までべんきょうします。\n\n(Cách đọc)\nA：ビーさん、 まいばん、 なんじにねますか。\nB：じゅうにじにねます。\nA：そうですか。 よる、 なにをしますか。\nB：インターネットをします。 ほんをよみます。 エーさんはなにをしますか。\nA：わたしはまいばん、 べんきょうします。\nB：なんじからなんじまで べんきょうしますか。\nA：はちじからじゅうにじまで べんきょうします。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "A：ビーさん、 まいばん、 なんじにねますか。\nB：じゅうにじにねます。\nA：そうですか。 よる、 なにをしますか。\nB：インターネットをします。 ほんをよみます。 エーさんはなにをしますか。\nA：わたしはまいばん、 べんきょうします。\nB：なんじからなんじまで べんきょうしますか。\nA：はちじからじゅうにじまで べんきょうします。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 8 — Hội thoại — thói quen buổi tối",
+        "dong": [
+          {
+            "vai": "A",
+            "cum": [
+              {
+                "jp": "Bさん、",
+                "kana": "ビーさん、",
+                "romaji": "B-san,",
+                "vi": "B ơi,"
+              },
+              {
+                "jp": "まいばん、",
+                "kana": "まいばん、",
+                "romaji": "maiban,",
+                "vi": "mỗi tối,"
+              },
+              {
+                "jp": "何時にねますか。",
+                "kana": "なんじにねますか。",
+                "romaji": "nanji ni nemasu ka.",
+                "vi": "bạn ngủ lúc mấy giờ?"
+              }
+            ]
+          },
+          {
+            "vai": "B",
+            "cum": [
+              {
+                "jp": "12時にねます。",
+                "kana": "じゅうにじにねます。",
+                "romaji": "Juuni-ji ni nemasu.",
+                "vi": "Tôi ngủ lúc 12 giờ."
+              }
+            ]
+          },
+          {
+            "vai": "A",
+            "cum": [
+              {
+                "jp": "そうですか。",
+                "kana": "そうですか。",
+                "romaji": "Sou desu ka.",
+                "vi": "Vậy à."
+              },
+              {
+                "jp": "よる、",
+                "kana": "よる、",
+                "romaji": "Yoru,",
+                "vi": "Buổi tối,"
+              },
+              {
+                "jp": "何をしますか。",
+                "kana": "なにをしますか。",
+                "romaji": "nani o shimasu ka.",
+                "vi": "bạn làm gì?"
+              }
+            ]
+          },
+          {
+            "vai": "B",
+            "cum": [
+              {
+                "jp": "インターネットをします。",
+                "kana": "インターネットをします。",
+                "romaji": "Intaanetto o shimasu.",
+                "vi": "Tôi lướt internet."
+              },
+              {
+                "jp": "本をよみます。",
+                "kana": "ほんをよみます。",
+                "romaji": "Hon o yomimasu.",
+                "vi": "Tôi đọc sách."
+              },
+              {
+                "jp": "Aさんは何をしますか。",
+                "kana": "エーさんはなにをしますか。",
+                "romaji": "A-san wa nani o shimasu ka.",
+                "vi": "Còn A thì làm gì?"
+              }
+            ]
+          },
+          {
+            "vai": "A",
+            "cum": [
+              {
+                "jp": "私はまいばん、",
+                "kana": "わたしはまいばん、",
+                "romaji": "Watashi wa maiban,",
+                "vi": "Mỗi tối tôi"
+              },
+              {
+                "jp": "べんきょうします。",
+                "kana": "べんきょうします。",
+                "romaji": "benkyou shimasu.",
+                "vi": "học bài."
+              }
+            ]
+          },
+          {
+            "vai": "B",
+            "cum": [
+              {
+                "jp": "何時から何時まで",
+                "kana": "なんじからなんじまで",
+                "romaji": "Nanji kara nanji made",
+                "vi": "Từ mấy giờ đến mấy giờ"
+              },
+              {
+                "jp": "べんきょうしますか。",
+                "kana": "べんきょうしますか。",
+                "romaji": "benkyou shimasu ka.",
+                "vi": "bạn học?"
+              }
+            ]
+          },
+          {
+            "vai": "A",
+            "cum": [
+              {
+                "jp": "8時から12時まで",
+                "kana": "はちじからじゅうにじまで",
+                "romaji": "Hachi-ji kara juuni-ji made",
+                "vi": "Từ 8 giờ đến 12 giờ"
+              },
+              {
+                "jp": "べんきょうします。",
+                "kana": "べんきょうします。",
+                "romaji": "benkyou shimasu.",
+                "vi": "tôi học."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "phan": "p1",
       "kieu": "hoi",
-      "loi": "がっこうは なんじから なんじまでですか。",
-      "hoi": "がっこうは なんじから なんじまでですか。",
-      "hien": "がっこうは なんじから なんじまでですか。\nNghĩa: Trường học từ mấy giờ đến mấy giờ?",
-      "mau": "ごぜん しちじから ごご ごじまでです。",
-      "dapAn": "giờ + から + giờ + まで + です",
+      "loi": "やすみの日はなにをしますか。",
+      "hoi": "やすみの日はなにをしますか。",
+      "hien": "やすみの日はなにをしますか。\nNghĩa: Ngày nghỉ bạn làm gì?",
+      "mau": "えいがを みます。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: えいがを みます。). BẪY: câu 18 hỏi どこ (nơi chốn) còn câu 19 hỏi なに (hoạt động). Nghe kỹ từ để hỏi trước khi đáp — nhầm là mất điểm dù tiếng Nhật hoàn hảo.",
       "diem": 10,
       "giayNoi": 40
     },

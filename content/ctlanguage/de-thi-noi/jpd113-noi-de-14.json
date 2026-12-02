@@ -4,14 +4,20 @@
   "kyThi": "JPD",
   "cap": "JPD113-NOI",
   "ten": "JPD113 Nói · Đề 14 — Cà vạt 4.700円 và quần 10.600円",
-  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
-  "phut": 6,
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 1 (30 điểm). Quy về thang 100.",
+  "phut": 9,
   "diemDat": 50,
   "diemToiDa": 100,
   "diemTacPhong": 5,
   "thuTu": 14,
   "nguon": "jpd113-noi",
   "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 1) — 30 điểm",
+      "giayToiDa": 0
+    },
     {
       "id": "p1",
       "ten": "Câu không tranh",
@@ -27,7 +33,7 @@
   ],
   "buoc": [
     {
-      "phan": "p1",
+      "phan": "p0",
       "kieu": "hoi",
       "khongCham": true,
       "giayNoi": 15,
@@ -35,13 +41,105 @@
       "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
     },
     {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 1: Tự giới thiệu — Anna",
+      "hien": "📖 Bài đọc 1 — Tự giới thiệu — Anna\n\nはじめまして、私はアンナです。オーストラリア人です。さくら日本語学校の学生です。ことし、二十歳です。私のしゅみはおんがくとどくしょです。よろしくおねがいします。\n\n(Cách đọc)\nはじめまして、 わたしは アンナです。 オーストラリアじんです。 さくらにほんごがっこうの がくせいです。 ことし、 はたちです。 わたしのしゅみは おんがくと どくしょです。 よろしくおねがいします。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "はじめまして、 わたしは アンナです。 オーストラリアじんです。 さくらにほんごがっこうの がくせいです。 ことし、 はたちです。 わたしのしゅみは おんがくと どくしょです。 よろしくおねがいします。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 1 — Tự giới thiệu — Anna",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "はじめまして、",
+                "kana": "はじめまして、",
+                "romaji": "Hajimemashite,",
+                "vi": "Rất vui được gặp,"
+              },
+              {
+                "jp": "私は",
+                "kana": "わたしは",
+                "romaji": "watashi wa",
+                "vi": "tôi thì"
+              },
+              {
+                "jp": "アンナです。",
+                "kana": "アンナです。",
+                "romaji": "Anna desu.",
+                "vi": "là Anna."
+              },
+              {
+                "jp": "オーストラリア人です。",
+                "kana": "オーストラリアじんです。",
+                "romaji": "Oosutoraria-jin desu.",
+                "vi": "Tôi là người Úc."
+              },
+              {
+                "jp": "さくら日本語学校の",
+                "kana": "さくらにほんごがっこうの",
+                "romaji": "Sakura nihongo gakkou no",
+                "vi": "của trường Nhật ngữ Sakura"
+              },
+              {
+                "jp": "学生です。",
+                "kana": "がくせいです。",
+                "romaji": "gakusei desu.",
+                "vi": "tôi là học sinh."
+              },
+              {
+                "jp": "ことし、",
+                "kana": "ことし、",
+                "romaji": "Kotoshi,",
+                "vi": "Năm nay,"
+              },
+              {
+                "jp": "二十歳です。",
+                "kana": "はたちです。",
+                "romaji": "hatachi desu.",
+                "vi": "tôi 20 tuổi."
+              },
+              {
+                "jp": "私のしゅみは",
+                "kana": "わたしのしゅみは",
+                "romaji": "Watashi no shumi wa",
+                "vi": "Sở thích của tôi thì"
+              },
+              {
+                "jp": "おんがくと",
+                "kana": "おんがくと",
+                "romaji": "ongaku to",
+                "vi": "là âm nhạc và"
+              },
+              {
+                "jp": "どくしょです。",
+                "kana": "どくしょです。",
+                "romaji": "dokusho desu.",
+                "vi": "đọc sách."
+              },
+              {
+                "jp": "よろしくおねがいします。",
+                "kana": "よろしくおねがいします。",
+                "romaji": "Yoroshiku onegaishimasu.",
+                "vi": "Mong được giúp đỡ."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "phan": "p1",
       "kieu": "hoi",
-      "loi": "まいにち なんじに ねますか。",
-      "hoi": "まいにち なんじに ねますか。",
-      "hien": "まいにち なんじに ねますか。\nNghĩa: Mỗi ngày bạn đi ngủ lúc mấy giờ?",
-      "mau": "じゅういちじに ねます。",
-      "dapAn": "giờ + に ねます (đúng trợ từ に, đúng cách đọc giờ: よじ・しちじ・くじ)",
+      "loi": "あなたの ひるやすみは なんじから なんじまでですか。",
+      "hoi": "あなたの ひるやすみは なんじから なんじまでですか。",
+      "hien": "あなたの ひるやすみは なんじから なんじまでですか。\nNghĩa: Giờ nghỉ trưa của bạn từ mấy giờ đến mấy giờ?",
+      "mau": "ひるやすみは じゅうにじから いちじまでです。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: ひるやすみは じゅうにじから いちじまでです。)",
       "diem": 10,
       "giayNoi": 40
     },

@@ -37,6 +37,11 @@ export interface BuocNoi {
    * (vẽ bằng `scripts/hinh/ai/de-thi-noi.json` + `ve-ai.mts`). Thẻ thông tin in kèm tranh (tên, giá, giờ…) nằm ở `the.goiY`.
    */
   anh?: string;
+  /**
+   * 02/12/2026 — bước ĐỌC TO (phần READING của thi nói JPD113, 30 điểm): `kieu` vẫn là 'hoi' để app cũ hiện `hien`
+   * (bài đọc + kana) và ghi âm như câu thường; app mới vẽ bài theo CỤM (文節) từ đây. Máy chấm đối chiếu với `kana`.
+   */
+  docTo?: { tieuDe: string; dong: Array<{ vai?: string; cum: Array<{ jp: string; kana: string; romaji?: string; vi?: string }> }> };
   /** Mô tả chữ đầy đủ của tranh (chữ thay thế khi ảnh chưa tải / VoiceOver; máy chấm dùng để đối chiếu đáp án). */
   moTaAnh?: string;
   /** Câu trả lời mẫu điểm tối đa (đề JPD) — máy chấm đối chiếu; app chỉ hiện SAU khi chấm. */
@@ -128,7 +133,9 @@ export function kiemDeNoi(de: DeNoi): string[] {
     if (b.anh !== undefined && !coChu(b.moTaAnh, 20)) loi.push(`${ob}: bước có ảnh phải có moTaAnh (chữ thay thế)`);
     if (laJpd && b.kieu === 'hoi' && !b.khongCham) {
       if (!coChu(b.hoi) || !coChu(b.mau) || !coChu(b.dapAn)) loi.push(`${ob}: câu JPD phải có hoi + mau + dapAn`);
-      if (!(Number(b.diem) > 0 && Number(b.diem) <= 20)) loi.push(`${ob}: câu JPD phải có diem 1–20`);
+      const tran = b.docTo ? 30 : 20;
+      if (!(Number(b.diem) > 0 && Number(b.diem) <= tran)) loi.push(`${ob}: câu JPD phải có diem 1–${tran}`);
+      if (b.docTo && (!coChu(b.docTo.tieuDe) || !b.docTo.dong?.length || b.docTo.dong.some((d) => !d.cum?.length || d.cum.some((c) => !coChu(c.jp, 1) || !coChu(c.kana, 1))))) loi.push(`${ob}: bước đọc to phải có docTo.tieuDe + dong[].cum[] (jp, kana)`);
     }
   });
   if (laJpd) {
@@ -422,6 +429,11 @@ export function deBaiChamJpd(de: DeNoi, banGhi: BanGhiNoi[]): { system: string; 
       dong.push(`[TRANH] ${c.b.moTaAnh ?? ''}${c.b.the?.goiY?.length ? `\n[THẺ IN KÈM TRANH] ${c.b.the.goiY.join(' · ')}` : ''}`);
     }
     const tl = theo.get(c.buoc);
+    if (c.b.docTo) {
+      const kana = c.b.docTo.dong.map((d) => `${d.vai ? `${d.vai}: ` : ''}${d.cum.map((x) => x.kana).join(' ')}`).join('\n');
+      dong.push(`<câu buoc=${c.buoc} toiDa=${c.toiDa} ĐỌC TO>\nBài phải đọc (kana chuẩn, cụm cách nhau dấu cách):\n${kana}\nMáy nghe người thi đọc (${tl?.giay ?? 0}s): ${tl?.text.trim() || '(không đọc)'}`);
+      continue;
+    }
     dong.push(`<câu buoc=${c.buoc} toiDa=${c.toiDa} ${c.b.anh ? 'có tranh' : 'không tranh'}>\nHỏi: ${c.b.hoi ?? c.b.loi}\nĐáp án mẫu: ${c.b.mau ?? ''}\nBắt buộc có: ${c.b.dapAn ?? ''}\nNgười thi trả lời (${tl?.giay ?? 0}s): ${tl?.text.trim() || '(không trả lời)'}`);
   }
   const chao = de.buoc.map((b, i) => ({ b, i })).filter((x) => x.b.khongCham && x.b.giayNoi > 0)
@@ -436,6 +448,7 @@ export function deBaiChamJpd(de: DeNoi, banGhi: BanGhiNoi[]): { system: string; 
     '4. Đúng ngữ pháp, hiểu câu hỏi nhưng dùng SAI TỪ VỰNG ⇒ tối đa 3 điểm.',
     '5. Mỗi trợ từ sai ⇒ −2. Chia sai động từ/tính từ ⇒ −2.',
     '6. Lưu loát + phát âm 2 điểm mỗi câu: trừ khi chữ nghe ra cho thấy đọc sai biến âm số (さんかい thay さんがい, ろくひゃく thay ろっぴゃく, きゅうじ thay くじ…), xen tiếng Việt/tiếng Anh, hoặc câu đứt đoạn khó hiểu. Từ đệm ええと／あのう không trừ.',
+    '8. Câu ĐỌC TO (phần READING): so chữ máy nghe với bài (kana chuẩn). Chấm theo phần bài đọc ĐÚNG: đọc hết, đúng chữ Hán (二十歳=はたち, 一人=ひとり…), trường âm/âm ngắt/biến âm số rõ ⇒ gần tối đa; mỗi cụm đọc sai/bỏ ⇒ trừ tỉ lệ theo số cụm; đọc ngắt từng chữ, lặp lại nhiều, bỏ dở ⇒ trừ lưu loát tới 1/3 số điểm; không đọc ⇒ 0. Máy nghe có thể viết khác mặt chữ — xét ÂM, không xét chữ.',
     '7. Câu ngắn nhưng đủ ý, đúng ngữ pháp (ví dụ「さんがいです。」cho câu hỏi tầng) vẫn được tối đa.',
     `Tác phong (tối đa ${tp}): chào bằng tiếng Nhật lúc đầu buổi (こんにちは／よろしく おねがいします, nói tên) và cảm ơn lúc kết thúc (ありがとうございました／しつれいしました)${tp > 5 ? ', cộng độ trôi chảy chung của cả buổi' : ''}. Chào bằng tiếng Việt/tiếng Anh hoặc im lặng ⇒ mất phần đó.`,
     'Trả về DUY NHẤT một JSON: {"cau":[{"buoc":số,"diem":số,"nhanXet":"1 câu tiếng Việt: đúng/sai gì, trừ vì sao"}],"tacPhong":{"diem":số,"nhanXet":"1 câu tiếng Việt"},"nhanXet":"2 câu tổng quát tiếng Việt","goiY":["3 việc cụ thể để lên điểm"],"loi":[{"goc":"câu người thi nói sai","sua":"câu đúng","vi":"lý do ngắn tiếng Việt"}]}. Mảng "cau" có ĐỦ mọi buoc được chấm.',
@@ -460,7 +473,7 @@ export function docChamJpd(raw: string, de: DeNoi, cau: { buoc: number; toiDa: n
   for (const c of cau) {
     const bc = de.buoc[c.buoc]!;
     so++;
-    const ten = `Câu ${so} · ${bc.anh ? 'có tranh' : 'không tranh'}`;
+    const ten = `Câu ${so} · ${bc.docTo ? 'đọc to' : bc.anh ? 'có tranh' : 'không tranh'}`;
     if (!c.coTraLoi) { tieuChi.push({ ma: `cau_${so}`, ten, diem: 0, toiDa: c.toiDa, nhanXet: 'Bạn chưa trả lời câu này.' }); continue; }
     const o = theo.get(c.buoc);
     const d = kep(o?.diem, c.toiDa);

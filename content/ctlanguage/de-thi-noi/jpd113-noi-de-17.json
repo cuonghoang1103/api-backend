@@ -4,14 +4,20 @@
   "kyThi": "JPD",
   "cap": "JPD113-NOI",
   "ten": "JPD113 Nói · Đề 17 — Bánh kem dâu ở tiệm bánh Sakura 600円",
-  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
-  "phut": 6,
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 4 (30 điểm). Quy về thang 100.",
+  "phut": 9,
   "diemDat": 50,
   "diemToiDa": 100,
   "diemTacPhong": 5,
   "thuTu": 17,
   "nguon": "jpd113-noi",
   "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 4) — 30 điểm",
+      "giayToiDa": 0
+    },
     {
       "id": "p1",
       "ten": "Câu không tranh",
@@ -27,7 +33,7 @@
   ],
   "buoc": [
     {
-      "phan": "p1",
+      "phan": "p0",
       "kieu": "hoi",
       "khongCham": true,
       "giayNoi": 15,
@@ -35,13 +41,129 @@
       "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
     },
     {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 4: Giới thiệu cô Emmy",
+      "hien": "📖 Bài đọc 4 — Giới thiệu cô Emmy\n\nみなさん、こんばんは。こちらはエミーさんです。エミーさんはオーストラリア人です。エミーさんのしゅみはりょこうとサッカーです。いま、わかやまたんきだいがくの先生です。学校で日本語をおしえています。よろしくおねがいします。\n\n(Cách đọc)\nみなさん、 こんばんは。 こちらは エミーさんです。 エミーさんは オーストラリアじんです。 エミーさんのしゅみは りょこうと サッカーです。 いま、 わかやまたんきだいがくの せんせいです。 がっこうで にほんごを おしえています。 よろしくおねがいします。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "みなさん、 こんばんは。 こちらは エミーさんです。 エミーさんは オーストラリアじんです。 エミーさんのしゅみは りょこうと サッカーです。 いま、 わかやまたんきだいがくの せんせいです。 がっこうで にほんごを おしえています。 よろしくおねがいします。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 4 — Giới thiệu cô Emmy",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "みなさん、",
+                "kana": "みなさん、",
+                "romaji": "Minasan,",
+                "vi": "Mọi người,"
+              },
+              {
+                "jp": "こんばんは。",
+                "kana": "こんばんは。",
+                "romaji": "konbanwa.",
+                "vi": "chào buổi tối."
+              },
+              {
+                "jp": "こちらは",
+                "kana": "こちらは",
+                "romaji": "Kochira wa",
+                "vi": "Đây là"
+              },
+              {
+                "jp": "エミーさんです。",
+                "kana": "エミーさんです。",
+                "romaji": "Emii-san desu.",
+                "vi": "cô Emmy."
+              },
+              {
+                "jp": "エミーさんは",
+                "kana": "エミーさんは",
+                "romaji": "Emii-san wa",
+                "vi": "Emmy thì"
+              },
+              {
+                "jp": "オーストラリア人です。",
+                "kana": "オーストラリアじんです。",
+                "romaji": "Oosutoraria-jin desu.",
+                "vi": "là người Úc."
+              },
+              {
+                "jp": "エミーさんのしゅみは",
+                "kana": "エミーさんのしゅみは",
+                "romaji": "Emii-san no shumi wa",
+                "vi": "Sở thích của Emmy thì"
+              },
+              {
+                "jp": "りょこうと",
+                "kana": "りょこうと",
+                "romaji": "ryokou to",
+                "vi": "là du lịch và"
+              },
+              {
+                "jp": "サッカーです。",
+                "kana": "サッカーです。",
+                "romaji": "sakkaa desu.",
+                "vi": "bóng đá."
+              },
+              {
+                "jp": "いま、",
+                "kana": "いま、",
+                "romaji": "Ima,",
+                "vi": "Hiện tại,"
+              },
+              {
+                "jp": "わかやまたんきだいがくの",
+                "kana": "わかやまたんきだいがくの",
+                "romaji": "Wakayama tanki daigaku no",
+                "vi": "của trường cao đẳng Wakayama"
+              },
+              {
+                "jp": "先生です。",
+                "kana": "せんせいです。",
+                "romaji": "sensei desu.",
+                "vi": "cô là giáo viên."
+              },
+              {
+                "jp": "学校で",
+                "kana": "がっこうで",
+                "romaji": "Gakkou de",
+                "vi": "Ở trường"
+              },
+              {
+                "jp": "日本語を",
+                "kana": "にほんごを",
+                "romaji": "nihongo o",
+                "vi": "tiếng Nhật"
+              },
+              {
+                "jp": "おしえています。",
+                "kana": "おしえています。",
+                "romaji": "oshiete imasu.",
+                "vi": "cô đang dạy."
+              },
+              {
+                "jp": "よろしくおねがいします。",
+                "kana": "よろしくおねがいします。",
+                "romaji": "Yoroshiku onegaishimasu.",
+                "vi": "Mong được giúp đỡ."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "phan": "p1",
       "kieu": "hoi",
-      "loi": "おくには どちらですか。",
-      "hoi": "おくには どちらですか。",
-      "hien": "おくには どちらですか。\nNghĩa: Bạn đến từ nước nào?",
-      "mau": "（わたしは）ベトナムから きました。／ベトナムです。",
-      "dapAn": "tên nước + です / から きました (trọn câu)",
+      "loi": "たんじょうびは いつですか。",
+      "hoi": "たんじょうびは いつですか。",
+      "hien": "たんじょうびは いつですか。\nNghĩa: Sinh nhật bạn khi nào?",
+      "mau": "わたしの たんじょうびは さんがつ よっか です。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: わたしの たんじょうびは さんがつ よっか です。). Nhớ ngày 1–10 bất quy tắc: ついたち, ふつか, みっか, よっか…",
       "diem": 10,
       "giayNoi": 40
     },

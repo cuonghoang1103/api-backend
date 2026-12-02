@@ -1,140 +1,256 @@
 {
- "id": "jpd113-noi-de-2",
- "nn": "ja",
- "kyThi": "JPD",
- "cap": "JPD113-NOI",
- "ten": "JPD113 Nói · Đề 2 — Đồ vật có chủ sở hữu và giá tiền",
- "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
- "phut": 6,
- "diemDat": 50,
- "diemToiDa": 100,
- "diemTacPhong": 5,
- "thuTu": 2,
- "nguon": "jpd113-noi",
- "phan": [
-  {
-   "id": "p1",
-   "ten": "Câu không tranh",
-   "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
-   "giayToiDa": 0
-  },
-  {
-   "id": "p2",
-   "ten": "Câu hỏi về tranh",
-   "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
-   "giayToiDa": 0
-  }
- ],
- "buoc": [
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 15,
-   "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
-   "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
-  },
-  {
-   "phan": "p1",
-   "kieu": "hoi",
-   "loi": "お仕事は 何ですか。",
-   "hoi": "お仕事は 何ですか。",
-   "hien": "おしごとは 何（なん）ですか。\nNghĩa: Nghề nghiệp của bạn là gì?",
-   "mau": "私（わたし）は 学生（がくせい）です。",
-   "dapAn": "学生（がくせい）です (hoặc nghề nghiệp thật của người học, trả lời trọn câu)",
-   "diem": 10,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "the",
-   "loi": "では、この絵を見てください。",
-   "hien": "では、この えを みて ください。",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "もちぬし：フランク",
-     "ねだん：38,600円（えん）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-2",
-   "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
-   "giayChuanBi": 10,
-   "giayNoi": 0
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "これは 何ですか。",
-   "hoi": "これは 何ですか。",
-   "hien": "これは 何（なん）ですか。\nNghĩa: Nào, cái này là cái gì?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "もちぬし：フランク",
-     "ねだん：38,600円（えん）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-2",
-   "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
-   "mau": "それは カメラです。",
-   "dapAn": "カメラ (trọn câu: それは／これは カメラです)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、このカメラは だれのですか。",
-   "hoi": "つぎに、このカメラは だれのですか。",
-   "hien": "つぎに、この カメラは だれのですか。\nNghĩa: Tiếp theo, chiếc máy ảnh này là của ai?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "もちぬし：フランク",
-     "ねだん：38,600円（えん）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-2",
-   "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
-   "mau": "その カメラは フランクさんのです。",
-   "dapAn": "フランクさんの (trọn câu: その／この カメラは フランクさんのです)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "loi": "つぎに、このカメラは いくらですか。",
-   "hoi": "つぎに、このカメラは いくらですか。",
-   "hien": "つぎに、この カメラは いくらですか。\nNghĩa: Tiếp theo, chiếc máy ảnh này bao nhiêu tiền?",
-   "the": {
-    "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
-    "goiY": [
-     "もちぬし：フランク",
-     "ねだん：38,600円（えん）"
-    ]
-   },
-   "anh": "ai-dtn-jpd113-noi-de-2",
-   "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
-   "mau": "その カメラは さんまん はっせん ろっぴゃく円（えん）です。",
-   "dapAn": "38,600円 / さんまん はっせん ろっぴゃくえん (đúng biến âm はっせん và ろっぴゃく)",
-   "diem": 15,
-   "giayNoi": 40
-  },
-  {
-   "phan": "p2",
-   "kieu": "hoi",
-   "khongCham": true,
-   "giayNoi": 10,
-   "loi": "これで しけんは おわりです。",
-   "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
-  },
-  {
-   "phan": "p2",
-   "kieu": "ket",
-   "giayNoi": 0,
-   "loi": "おつかれさまでした。"
-  }
- ]
+  "id": "jpd113-noi-de-2",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 2 — Đồ vật có chủ sở hữu và giá tiền",
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 2 (30 điểm). Quy về thang 100.",
+  "phut": 9,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 2,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 2) — 30 điểm",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 2: Giới thiệu người khác — Kim",
+      "hien": "📖 Bài đọc 2 — Giới thiệu người khác — Kim\n\nみなさん、おはようございます。こちらはキムさんです。キムさんはかんこく人です。キムさんのしゅみはすいえいとテニスです。いま、なごやたんきだいがくのがくせいです。学校で日本語をべんきょうしています。\n\n(Cách đọc)\nみなさん、 おはようございます。 こちらは キムさんです。 キムさんは かんこくじんです。 キムさんのしゅみは すいえいと テニスです。 いま、 なごやたんきだいがくの がくせいです。 がっこうで にほんごを べんきょうしています。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "みなさん、 おはようございます。 こちらは キムさんです。 キムさんは かんこくじんです。 キムさんのしゅみは すいえいと テニスです。 いま、 なごやたんきだいがくの がくせいです。 がっこうで にほんごを べんきょうしています。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 2 — Giới thiệu người khác — Kim",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "みなさん、",
+                "kana": "みなさん、",
+                "romaji": "Minasan,",
+                "vi": "Mọi người,"
+              },
+              {
+                "jp": "おはようございます。",
+                "kana": "おはようございます。",
+                "romaji": "ohayou gozaimasu.",
+                "vi": "chào buổi sáng."
+              },
+              {
+                "jp": "こちらは",
+                "kana": "こちらは",
+                "romaji": "Kochira wa",
+                "vi": "Đây là"
+              },
+              {
+                "jp": "キムさんです。",
+                "kana": "キムさんです。",
+                "romaji": "Kimu-san desu.",
+                "vi": "anh/chị Kim."
+              },
+              {
+                "jp": "キムさんは",
+                "kana": "キムさんは",
+                "romaji": "Kimu-san wa",
+                "vi": "Kim thì"
+              },
+              {
+                "jp": "かんこく人です。",
+                "kana": "かんこくじんです。",
+                "romaji": "kankoku-jin desu.",
+                "vi": "là người Hàn Quốc."
+              },
+              {
+                "jp": "キムさんのしゅみは",
+                "kana": "キムさんのしゅみは",
+                "romaji": "Kimu-san no shumi wa",
+                "vi": "Sở thích của Kim thì"
+              },
+              {
+                "jp": "すいえいと",
+                "kana": "すいえいと",
+                "romaji": "suiei to",
+                "vi": "là bơi lội và"
+              },
+              {
+                "jp": "テニスです。",
+                "kana": "テニスです。",
+                "romaji": "tenisu desu.",
+                "vi": "quần vợt."
+              },
+              {
+                "jp": "いま、",
+                "kana": "いま、",
+                "romaji": "Ima,",
+                "vi": "Hiện tại,"
+              },
+              {
+                "jp": "なごやたんきだいがくの",
+                "kana": "なごやたんきだいがくの",
+                "romaji": "Nagoya tanki daigaku no",
+                "vi": "của trường cao đẳng Nagoya"
+              },
+              {
+                "jp": "がくせいです。",
+                "kana": "がくせいです。",
+                "romaji": "gakusei desu.",
+                "vi": "Kim là sinh viên."
+              },
+              {
+                "jp": "学校で",
+                "kana": "がっこうで",
+                "romaji": "Gakkou de",
+                "vi": "Ở trường"
+              },
+              {
+                "jp": "日本語を",
+                "kana": "にほんごを",
+                "romaji": "nihongo o",
+                "vi": "tiếng Nhật"
+              },
+              {
+                "jp": "べんきょうしています。",
+                "kana": "べんきょうしています。",
+                "romaji": "benkyou shite imasu.",
+                "vi": "Kim đang học."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "お仕事は 何ですか。",
+      "hoi": "お仕事は 何ですか。",
+      "hien": "おしごとは 何（なん）ですか。\nNghĩa: Nghề nghiệp của bạn là gì?",
+      "mau": "私（わたし）は 学生（がくせい）です。",
+      "dapAn": "学生（がくせい）です (hoặc nghề nghiệp thật của người học, trả lời trọn câu)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この絵を見てください。",
+      "hien": "では、この えを みて ください。",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "もちぬし：フランク",
+          "ねだん：38,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-2",
+      "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "これは 何ですか。",
+      "hoi": "これは 何ですか。",
+      "hien": "これは 何（なん）ですか。\nNghĩa: Nào, cái này là cái gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "もちぬし：フランク",
+          "ねだん：38,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-2",
+      "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
+      "mau": "それは カメラです。",
+      "dapAn": "カメラ (trọn câu: それは／これは カメラです)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、このカメラは だれのですか。",
+      "hoi": "つぎに、このカメラは だれのですか。",
+      "hien": "つぎに、この カメラは だれのですか。\nNghĩa: Tiếp theo, chiếc máy ảnh này là của ai?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "もちぬし：フランク",
+          "ねだん：38,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-2",
+      "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
+      "mau": "その カメラは フランクさんのです。",
+      "dapAn": "フランクさんの (trọn câu: その／この カメラは フランクさんのです)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、このカメラは いくらですか。",
+      "hoi": "つぎに、このカメラは いくらですか。",
+      "hien": "つぎに、この カメラは いくらですか。\nNghĩa: Tiếp theo, chiếc máy ảnh này bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "もちぬし：フランク",
+          "ねだん：38,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-2",
+      "moTaAnh": "Tranh vẽ 1 chiếc máy ảnh (カメラ) màu đen có ống kính viền bạc và dây đeo đặt trên bàn gỗ. Thẻ thông tin kèm tranh: chủ sở hữu フランク (Frank), giá tiền 38,600円 (さんまん はっせん ろっぴゃくえん).",
+      "mau": "その カメラは さんまん はっせん ろっぴゃく円（えん）です。",
+      "dapAn": "38,600円 / さんまん はっせん ろっぴゃくえん (đúng biến âm はっせん và ろっぴゃく)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
 }

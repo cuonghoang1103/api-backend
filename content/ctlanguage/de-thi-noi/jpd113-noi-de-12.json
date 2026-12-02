@@ -4,14 +4,20 @@
   "kyThi": "JPD",
   "cap": "JPD113-NOI",
   "ten": "JPD113 Nói · Đề 12 — Đồng hồ Thuỵ Sĩ giá 35.900円",
-  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
-  "phut": 6,
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 12 (30 điểm). Quy về thang 100.",
+  "phut": 9,
   "diemDat": 50,
   "diemToiDa": 100,
   "diemTacPhong": 5,
   "thuTu": 12,
   "nguon": "jpd113-noi",
   "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 12) — 30 điểm",
+      "giayToiDa": 0
+    },
     {
       "id": "p1",
       "ten": "Câu không tranh",
@@ -27,7 +33,7 @@
   ],
   "buoc": [
     {
-      "phan": "p1",
+      "phan": "p0",
       "kieu": "hoi",
       "khongCham": true,
       "giayNoi": 15,
@@ -35,13 +41,135 @@
       "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
     },
     {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 12: Wan — vừa học vừa làm thêm",
+      "hien": "📖 Bài đọc 12 — Wan — vừa học vừa làm thêm\n\n私はワンです。私は日本語学校の学生です。月曜日から金曜日まで、学校へいきます。あさ、9時から12時半まで日本語を勉強します。しゅうまつ、としょかんへいきます。としょかんで、ほんをよみます。水曜日と土曜日、コンビニでアルバイトをします。4時から8時まで働きます。\n\n(Cách đọc)\nわたしはワンです。 わたしはにほんごがっこうの がくせいです。 げつようびからきんようびまで、 がっこうへいきます。 あさ、くじから じゅうにじはんまで にほんごをべんきょうします。 しゅうまつ、 としょかんへいきます。 としょかんで、 ほんをよみます。 すいようびとどようび、 コンビニで アルバイトをします。 よじからはちじまで はたらきます。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "わたしはワンです。 わたしはにほんごがっこうの がくせいです。 げつようびからきんようびまで、 がっこうへいきます。 あさ、くじから じゅうにじはんまで にほんごをべんきょうします。 しゅうまつ、 としょかんへいきます。 としょかんで、 ほんをよみます。 すいようびとどようび、 コンビニで アルバイトをします。 よじからはちじまで はたらきます。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 12 — Wan — vừa học vừa làm thêm",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "私はワンです。",
+                "kana": "わたしはワンです。",
+                "romaji": "Watashi wa Wan desu.",
+                "vi": "Tôi là Wan."
+              },
+              {
+                "jp": "私は日本語学校の",
+                "kana": "わたしはにほんごがっこうの",
+                "romaji": "Watashi wa nihongo gakkou no",
+                "vi": "Tôi là của trường Nhật ngữ"
+              },
+              {
+                "jp": "学生です。",
+                "kana": "がくせいです。",
+                "romaji": "gakusei desu.",
+                "vi": "học sinh."
+              },
+              {
+                "jp": "月曜日から金曜日まで、",
+                "kana": "げつようびからきんようびまで、",
+                "romaji": "Getsuyoubi kara kinyoubi made,",
+                "vi": "Từ thứ Hai đến thứ Sáu,"
+              },
+              {
+                "jp": "学校へいきます。",
+                "kana": "がっこうへいきます。",
+                "romaji": "gakkou e ikimasu.",
+                "vi": "tôi đi học."
+              },
+              {
+                "jp": "あさ、9時から",
+                "kana": "あさ、くじから",
+                "romaji": "Asa, ku-ji kara",
+                "vi": "Buổi sáng, từ 9 giờ"
+              },
+              {
+                "jp": "12時半まで",
+                "kana": "じゅうにじはんまで",
+                "romaji": "juuni-ji han made",
+                "vi": "đến 12 rưỡi"
+              },
+              {
+                "jp": "日本語を勉強します。",
+                "kana": "にほんごをべんきょうします。",
+                "romaji": "nihongo o benkyou shimasu.",
+                "vi": "tôi học tiếng Nhật."
+              },
+              {
+                "jp": "しゅうまつ、",
+                "kana": "しゅうまつ、",
+                "romaji": "Shuumatsu,",
+                "vi": "Cuối tuần,"
+              },
+              {
+                "jp": "としょかんへいきます。",
+                "kana": "としょかんへいきます。",
+                "romaji": "toshokan e ikimasu.",
+                "vi": "tôi đến thư viện."
+              },
+              {
+                "jp": "としょかんで、",
+                "kana": "としょかんで、",
+                "romaji": "Toshokan de,",
+                "vi": "Ở thư viện,"
+              },
+              {
+                "jp": "ほんをよみます。",
+                "kana": "ほんをよみます。",
+                "romaji": "hon o yomimasu.",
+                "vi": "tôi đọc sách."
+              },
+              {
+                "jp": "水曜日と土曜日、",
+                "kana": "すいようびとどようび、",
+                "romaji": "Suiyoubi to doyoubi,",
+                "vi": "Thứ Tư và thứ Bảy,"
+              },
+              {
+                "jp": "コンビニで",
+                "kana": "コンビニで",
+                "romaji": "konbini de",
+                "vi": "ở cửa hàng tiện lợi"
+              },
+              {
+                "jp": "アルバイトをします。",
+                "kana": "アルバイトをします。",
+                "romaji": "arubaito o shimasu.",
+                "vi": "tôi làm thêm."
+              },
+              {
+                "jp": "4時から8時まで",
+                "kana": "よじからはちじまで",
+                "romaji": "Yo-ji kara hachi-ji made",
+                "vi": "Từ 4 giờ đến 8 giờ"
+              },
+              {
+                "jp": "働きます。",
+                "kana": "はたらきます。",
+                "romaji": "hatarakimasu.",
+                "vi": "tôi làm việc."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "phan": "p1",
       "kieu": "hoi",
-      "loi": "おしごとは なんですか。",
-      "hoi": "おしごとは なんですか。",
-      "hien": "おしごとは なんですか。\nNghĩa: Bạn làm nghề gì?",
-      "mau": "わたしは がくせいです。",
-      "dapAn": "nghề nghiệp (がくせい/かいしゃいん…) + です",
+      "loi": "ぶたにく は えいごで なんですか。",
+      "hoi": "ぶたにく は えいごで なんですか。",
+      "hien": "ぶたにく は えいごで なんですか。\nNghĩa: Thịt lợn tiếng Anh là gì?",
+      "mau": "「ぶたにく」は えいごで「pork」です。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: 「ぶたにく」は えいごで「pork」です。). Trả lời ngắn ポークです cũng được chấp nhận, nhưng dùng mẫu đầy đủ được điểm cao hơn.",
       "diem": 10,
       "giayNoi": 40
     },

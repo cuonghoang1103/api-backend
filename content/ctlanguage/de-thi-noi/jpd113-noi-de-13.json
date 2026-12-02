@@ -4,14 +4,20 @@
   "kyThi": "JPD",
   "cap": "JPD113-NOI",
   "ten": "JPD113 Nói · Đề 13 — Túi xách giá 3.600円",
-  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
-  "phut": 6,
+  "moTa": "Bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm + đọc to bài 13 (30 điểm). Quy về thang 100.",
+  "phut": 9,
   "diemDat": 50,
   "diemToiDa": 100,
   "diemTacPhong": 5,
   "thuTu": 13,
   "nguon": "jpd113-noi",
   "phan": [
+    {
+      "id": "p0",
+      "ten": "Đọc to (Reading)",
+      "moTa": "Đọc to một bài trong ngân hàng 13 bài của môn (bài 13) — 30 điểm",
+      "giayToiDa": 0
+    },
     {
       "id": "p1",
       "ten": "Câu không tranh",
@@ -27,7 +33,7 @@
   ],
   "buoc": [
     {
-      "phan": "p1",
+      "phan": "p0",
       "kieu": "hoi",
       "khongCham": true,
       "giayNoi": 15,
@@ -35,13 +41,99 @@
       "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
     },
     {
+      "phan": "p0",
+      "kieu": "hoi",
+      "loi": "では、この ぶんを よんで ください。",
+      "hoi": "Đọc to bài 13: Gupta — học nhạc ở Nhật",
+      "hien": "📖 Bài đọc 13 — Gupta — học nhạc ở Nhật\n\n私はグプタです。アメリカ人です。私は日本の大学でおんがくをべんきょうします。月曜日から木曜日まで、大学でべんきょうします。金曜日と土曜日に「カラオケのみせ」でアルバイトをします。日曜日、こうえんでサッカーをします。\n\n(Cách đọc)\nわたしはグプタです。 アメリカじんです。 わたしはにほんのだいがくで おんがくをべんきょうします。 げつようびからもくようびまで、 だいがくでべんきょうします。 きんようびとどようびに 「カラオケのみせ」で アルバイトをします。 にちようび、こうえんで サッカーをします。\nNghĩa: Hãy đọc to bài này — đọc theo cụm, không ngắt từng chữ.",
+      "mau": "わたしはグプタです。 アメリカじんです。 わたしはにほんのだいがくで おんがくをべんきょうします。 げつようびからもくようびまで、 だいがくでべんきょうします。 きんようびとどようびに 「カラオケのみせ」で アルバイトをします。 にちようび、こうえんで サッカーをします。",
+      "dapAn": "Đọc hết bài, đúng chữ Hán và kana (trường âm, âm ngắt, biến âm số), ngắt theo cụm — trôi chảy, không đọc từng chữ.",
+      "diem": 30,
+      "giayNoi": 150,
+      "docTo": {
+        "tieuDe": "Bài đọc 13 — Gupta — học nhạc ở Nhật",
+        "dong": [
+          {
+            "cum": [
+              {
+                "jp": "私はグプタです。",
+                "kana": "わたしはグプタです。",
+                "romaji": "Watashi wa Guputa desu.",
+                "vi": "Tôi là Gupta."
+              },
+              {
+                "jp": "アメリカ人です。",
+                "kana": "アメリカじんです。",
+                "romaji": "Amerika-jin desu.",
+                "vi": "Tôi là người Mỹ."
+              },
+              {
+                "jp": "私は日本の大学で",
+                "kana": "わたしはにほんのだいがくで",
+                "romaji": "Watashi wa Nihon no daigaku de",
+                "vi": "Tôi ở một trường đại học tại Nhật"
+              },
+              {
+                "jp": "おんがくをべんきょうします。",
+                "kana": "おんがくをべんきょうします。",
+                "romaji": "ongaku o benkyou shimasu.",
+                "vi": "học âm nhạc."
+              },
+              {
+                "jp": "月曜日から木曜日まで、",
+                "kana": "げつようびからもくようびまで、",
+                "romaji": "Getsuyoubi kara mokuyoubi made,",
+                "vi": "Từ thứ Hai đến thứ Năm,"
+              },
+              {
+                "jp": "大学でべんきょうします。",
+                "kana": "だいがくでべんきょうします。",
+                "romaji": "daigaku de benkyou shimasu.",
+                "vi": "tôi học ở đại học."
+              },
+              {
+                "jp": "金曜日と土曜日に",
+                "kana": "きんようびとどようびに",
+                "romaji": "Kinyoubi to doyoubi ni",
+                "vi": "Thứ Sáu và thứ Bảy"
+              },
+              {
+                "jp": "「カラオケのみせ」で",
+                "kana": "「カラオケのみせ」で",
+                "romaji": "\"karaoke no mise\" de",
+                "vi": "ở \"quán karaoke\""
+              },
+              {
+                "jp": "アルバイトをします。",
+                "kana": "アルバイトをします。",
+                "romaji": "arubaito o shimasu.",
+                "vi": "tôi làm thêm."
+              },
+              {
+                "jp": "日曜日、こうえんで",
+                "kana": "にちようび、こうえんで",
+                "romaji": "Nichiyoubi, kouen de",
+                "vi": "Chủ Nhật, ở công viên"
+              },
+              {
+                "jp": "サッカーをします。",
+                "kana": "サッカーをします。",
+                "romaji": "sakkaa o shimasu.",
+                "vi": "tôi đá bóng."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "phan": "p1",
       "kieu": "hoi",
-      "loi": "しゅみは なんですか。",
-      "hoi": "しゅみは なんですか。",
-      "hien": "しゅみは なんですか。\nNghĩa: Sở thích của bạn là gì?",
-      "mau": "しゅみは サッカーです。",
-      "dapAn": "しゅみは + sở thích + です",
+      "loi": "なんじから なんじまで はたらきますか。",
+      "hoi": "なんじから なんじまで はたらきますか。",
+      "hien": "なんじから なんじまで はたらきますか。\nNghĩa: Bạn làm việc từ mấy giờ đến mấy giờ?",
+      "mau": "ごぜん9じから ごご6じまで はたらきます。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: ごぜん9じから ごご6じまで はたらきます。). Là sinh viên thì đổi thành べんきょうします và dùng giờ học thật của bạn.",
       "diem": 10,
       "giayNoi": 40
     },

@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deNoiJpd, kiemDeNoi, type CauJpd, type NguonNoiJpd } from '../../src/services/ctlanguage/thiNoiThuan.ts';
+import { TALK_QUESTIONS } from '../../frontend/src/app/tech-trends/on-thi-jpd113/data/speaking.ts';
 
 // ─── Đọc số (kana) ─────────────────────────────────────────────
 const DV = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'];
@@ -67,15 +68,15 @@ const THU: Record<string, { kana: string; vi: string }> = {
   nichi: { kana: 'にちようび', vi: 'Chủ nhật' },
 };
 
-// ─── Câu hỏi không tranh (về bản thân, Dekiru 第1–3課) ──────────
-const KHONG: CauJpd[] = [
-  { loi: 'おくには どちらですか。', hien: 'おくには どちらですか。', vi: 'Bạn đến từ nước nào?', mau: '（わたしは）ベトナムから きました。／ベトナムです。', dapAn: 'tên nước + です / から きました (trọn câu)' },
-  { loi: 'おしごとは なんですか。', hien: 'おしごとは なんですか。', vi: 'Bạn làm nghề gì?', mau: 'わたしは がくせいです。', dapAn: 'nghề nghiệp (がくせい/かいしゃいん…) + です' },
-  { loi: 'しゅみは なんですか。', hien: 'しゅみは なんですか。', vi: 'Sở thích của bạn là gì?', mau: 'しゅみは サッカーです。', dapAn: 'しゅみは + sở thích + です' },
-  { loi: 'まいにち なんじに ねますか。', hien: 'まいにち なんじに ねますか。', vi: 'Mỗi ngày bạn đi ngủ lúc mấy giờ?', mau: 'じゅういちじに ねます。', dapAn: 'giờ + に ねます (đúng trợ từ に, đúng cách đọc giờ: よじ・しちじ・くじ)' },
-  { loi: 'がっこうは なんじから なんじまでですか。', hien: 'がっこうは なんじから なんじまでですか。', vi: 'Trường học từ mấy giờ đến mấy giờ?', mau: 'ごぜん しちじから ごご ごじまでです。', dapAn: 'giờ + から + giờ + まで + です' },
-  { loi: 'やすみは なんようびですか。', hien: 'やすみは なんようびですか。', vi: 'Ngày nghỉ của bạn là thứ mấy?', mau: 'やすみは どようびと にちようびです。', dapAn: 'thứ (〜ようび) + です; nhiều ngày nối bằng と' },
-];
+// ─── 22 câu không tranh THẬT của ngân hàng S.4 (speaking.ts) — 12 đề mới ưu tiên 6 câu 10 đề gốc chưa có ─────
+const HO_SO: Record<string, string> = { name: 'グエン', country: 'ベトナム', job: 'がくせい', birthday: 'さんがつ よっか', hobby: 'サッカー', wake: 'ろくじ', sleep: 'じゅういちじ', breakfast: 'パン', weekend: 'えいがを みます', transport: 'バイク' };
+const cauThat = (n: number): CauJpd => {
+  const q = TALK_QUESTIONS.find((x) => x.n === n)!;
+  const mau = q.answer.replace(/\{\{(\w+)\}\}/g, (_, k: string) => HO_SO[k] ?? k);
+  return { loi: q.jp, hien: q.jp, vi: q.vi, mau, dapAn: `Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: ${mau})${q.note ? `. ${q.note}` : ''}`.slice(0, 400) };
+};
+/** Đề 11…22 ⇒ câu S.4 số: 6 câu còn thiếu ở 10 đề gốc trước, rồi các câu hay thi. */
+const CAU_THAT_THEO_DE = [6, 7, 9, 10, 16, 14, 4, 11, 13, 18, 19, 22];
 
 // ─── Mẫu câu hỏi về tranh ──────────────────────────────────────
 const cauNaniDesuka = (ten: string, kana: string, vi: string): CauJpd => ({
@@ -105,7 +106,7 @@ const cauNghi = (noi: string, noiVi: string, thu: keyof typeof THU): CauJpd => (
   mau: `${THU[thu].kana}です。`, dapAn: `${THU[thu].kana} (${THU[thu].vi}) + です`,
 });
 
-type The = { so: number; chuDe: string; khong: number; moTa: string; prompt: string; the: string[]; cau: CauJpd[] };
+type The = { so: number; chuDe: string; khong?: number; moTa: string; prompt: string; the: string[]; cau: CauJpd[] };
 const GIOI = { gioiThieu: 'では、この えを みて ください。', gioiThieuHien: 'では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.' };
 const PHONG = 'Flat vector illustration in the style of a Japanese language textbook (simple, clean outlines, bright flat colors, white background), no text, no letters, no numbers, no price tags anywhere in the image.';
 
@@ -188,7 +189,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   for (const t of DS) {
     const slug = `ai-dtn-jpd113-noi-de-${t.so}`;
     const nguon: NguonNoiJpd = {
-      cap: 'JPD113-NOI', so: t.so, chuDe: t.chuDe, khongTranh: [KHONG[t.khong]],
+      cap: 'JPD113-NOI', so: t.so, chuDe: t.chuDe, khongTranh: [cauThat(CAU_THAT_THEO_DE[t.so - 11]!)],
       // Câu đầu về tranh không mở bằng 「つぎに、」 (giám khảo vừa đưa tranh).
       tranh: { anh: slug, moTa: t.moTa, the: t.the, ...GIOI, cau: t.cau.map((c, i) => (i ? c : { ...c, loi: c.loi.replace(/^つぎに、/, ''), hien: c.hien.replace(/^つぎに、/, ''), vi: c.vi.replace(/^Tiếp theo, /, '').replace(/^./, (x) => x.toUpperCase()) })) },
     };

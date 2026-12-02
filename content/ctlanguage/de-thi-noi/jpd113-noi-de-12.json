@@ -1,0 +1,144 @@
+{
+  "id": "jpd113-noi-de-12",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 12 — Đồng hồ Thuỵ Sĩ giá 35.900円",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 12,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "おしごとは なんですか。",
+      "hoi": "おしごとは なんですか。",
+      "hien": "おしごとは なんですか。\nNghĩa: Bạn làm nghề gì?",
+      "mau": "わたしは がくせいです。",
+      "dapAn": "nghề nghiệp (がくせい/かいしゃいん…) + です",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "とけい（đồng hồ）",
+          "スイス（Thuỵ Sĩ）",
+          "35,900円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-12",
+      "moTaAnh": "Tranh một chiếc đồng hồ đeo tay dây xanh dương, mặt kim trắng. Thẻ: スイス・35,900円.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "これは なんですか。",
+      "hoi": "これは なんですか。",
+      "hien": "これは なんですか。\nNghĩa: Đây là cái gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "とけい（đồng hồ）",
+          "スイス（Thuỵ Sĩ）",
+          "35,900円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-12",
+      "moTaAnh": "Tranh một chiếc đồng hồ đeo tay dây xanh dương, mặt kim trắng. Thẻ: スイス・35,900円.",
+      "mau": "それは とけいです。",
+      "dapAn": "とけい (đồng hồ) — nói trọn câu それは／これは とけいです。 (đồng hồ)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、とけいは いくらですか。",
+      "hoi": "つぎに、とけいは いくらですか。",
+      "hien": "つぎに、とけいは いくらですか。\nNghĩa: Tiếp theo, chiếc đồng hồ bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "とけい（đồng hồ）",
+          "スイス（Thuỵ Sĩ）",
+          "35,900円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-12",
+      "moTaAnh": "Tranh một chiếc đồng hồ đeo tay dây xanh dương, mặt kim trắng. Thẻ: スイス・35,900円.",
+      "mau": "とけいは さんまん ごせん きゅうひゃく えんです。",
+      "dapAn": "35,900円 = さんまん ごせん きゅうひゃく えん. 35,900 = 3万（さんまん） + 5,900（ごせん きゅうひゃく） — tách 4 số cuối: 3|5900. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、これは どこの とけいですか。",
+      "hoi": "つぎに、これは どこの とけいですか。",
+      "hien": "つぎに、これは どこの とけいですか。\nNghĩa: Tiếp theo, đây là đồng hồ của đâu (nước/hãng nào)?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "とけい（đồng hồ）",
+          "スイス（Thuỵ Sĩ）",
+          "35,900円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-12",
+      "moTaAnh": "Tranh một chiếc đồng hồ đeo tay dây xanh dương, mặt kim trắng. Thẻ: スイス・35,900円.",
+      "mau": "スイスの とけいです。",
+      "dapAn": "スイス (Thuỵ Sĩ) + の とけいです",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

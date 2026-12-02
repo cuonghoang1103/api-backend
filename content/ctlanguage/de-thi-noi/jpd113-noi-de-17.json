@@ -1,0 +1,144 @@
+{
+  "id": "jpd113-noi-de-17",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 17 — Bánh kem dâu ở tiệm bánh Sakura 600円",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 17,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "おくには どちらですか。",
+      "hoi": "おくには どちらですか。",
+      "hien": "おくには どちらですか。\nNghĩa: Bạn đến từ nước nào?",
+      "mau": "（わたしは）ベトナムから きました。／ベトナムです。",
+      "dapAn": "tên nước + です / から きました (trọn câu)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ケーキ（bánh kem）：600円（えん）",
+          "さくらケーキや（tiệm bánh Sakura）",
+          "AM 10:00 – PM 8:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-17",
+      "moTaAnh": "Tranh một miếng bánh kem dâu (shortcake) trên đĩa trong tiệm bánh. Thẻ: さくらケーキや・600円・ごぜん じゅうじ〜ごご はちじ.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "これは なんですか。",
+      "hoi": "これは なんですか。",
+      "hien": "これは なんですか。\nNghĩa: Đây là cái gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ケーキ（bánh kem）：600円（えん）",
+          "さくらケーキや（tiệm bánh Sakura）",
+          "AM 10:00 – PM 8:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-17",
+      "moTaAnh": "Tranh một miếng bánh kem dâu (shortcake) trên đĩa trong tiệm bánh. Thẻ: さくらケーキや・600円・ごぜん じゅうじ〜ごご はちじ.",
+      "mau": "それは ケーキです。",
+      "dapAn": "ケーキ (bánh kem dâu) — nói trọn câu それは／これは ケーキです。 (bánh kem)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、ケーキは いくらですか。",
+      "hoi": "つぎに、ケーキは いくらですか。",
+      "hien": "つぎに、ケーキは いくらですか。\nNghĩa: Tiếp theo, miếng bánh bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ケーキ（bánh kem）：600円（えん）",
+          "さくらケーキや（tiệm bánh Sakura）",
+          "AM 10:00 – PM 8:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-17",
+      "moTaAnh": "Tranh một miếng bánh kem dâu (shortcake) trên đĩa trong tiệm bánh. Thẻ: さくらケーキや・600円・ごぜん じゅうじ〜ごご はちじ.",
+      "mau": "ケーキは ろっぴゃく えんです。",
+      "dapAn": "600円 = ろっぴゃく えん. 600 < 1万 ⇒ đọc thẳng: ろっぴゃく. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、さくらケーキやは なんじから なんじまでですか。",
+      "hoi": "つぎに、さくらケーキやは なんじから なんじまでですか。",
+      "hien": "つぎに、さくらケーキやは なんじから なんじまでですか。\nNghĩa: Tiếp theo, tiệm bánh Sakura mở từ mấy giờ đến mấy giờ?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ケーキ（bánh kem）：600円（えん）",
+          "さくらケーキや（tiệm bánh Sakura）",
+          "AM 10:00 – PM 8:00"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-17",
+      "moTaAnh": "Tranh một miếng bánh kem dâu (shortcake) trên đĩa trong tiệm bánh. Thẻ: さくらケーキや・600円・ごぜん じゅうじ〜ごご はちじ.",
+      "mau": "ごぜん じゅうじから ごご はちじまでです。",
+      "dapAn": "AM 10:00 – PM 8:00 ⇒ ごぜん じゅうじから ごご はちじまで (đúng から/まで; 4 giờ = よじ, 7 giờ = しちじ, 9 giờ = くじ, :30 = はん)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

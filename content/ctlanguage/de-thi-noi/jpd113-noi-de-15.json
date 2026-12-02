@@ -1,0 +1,144 @@
+{
+  "id": "jpd113-noi-de-15",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 15 — Rượu vang Pháp giá 13.800円",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 15,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "がっこうは なんじから なんじまでですか。",
+      "hoi": "がっこうは なんじから なんじまでですか。",
+      "hien": "がっこうは なんじから なんじまでですか。\nNghĩa: Trường học từ mấy giờ đến mấy giờ?",
+      "mau": "ごぜん しちじから ごご ごじまでです。",
+      "dapAn": "giờ + から + giờ + まで + です",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ワイン（rượu vang）",
+          "フランス（Pháp）",
+          "13,800円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-15",
+      "moTaAnh": "Tranh một chai rượu vang đỏ cạnh một ly rượu. Thẻ: フランス・13,800円.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "これは なんですか。",
+      "hoi": "これは なんですか。",
+      "hien": "これは なんですか。\nNghĩa: Đây là cái gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ワイン（rượu vang）",
+          "フランス（Pháp）",
+          "13,800円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-15",
+      "moTaAnh": "Tranh một chai rượu vang đỏ cạnh một ly rượu. Thẻ: フランス・13,800円.",
+      "mau": "それは ワインです。",
+      "dapAn": "ワイン (rượu vang) — nói trọn câu それは／これは ワインです。 (rượu vang)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、ワインは いくらですか。",
+      "hoi": "つぎに、ワインは いくらですか。",
+      "hien": "つぎに、ワインは いくらですか。\nNghĩa: Tiếp theo, chai rượu vang bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ワイン（rượu vang）",
+          "フランス（Pháp）",
+          "13,800円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-15",
+      "moTaAnh": "Tranh một chai rượu vang đỏ cạnh một ly rượu. Thẻ: フランス・13,800円.",
+      "mau": "ワインは いちまん さんぜん はっぴゃく えんです。",
+      "dapAn": "13,800円 = いちまん さんぜん はっぴゃく えん. 13,800 = 1万（いちまん） + 3,800（さんぜん はっぴゃく） — tách 4 số cuối: 1|3800. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、これは どこの ワインですか。",
+      "hoi": "つぎに、これは どこの ワインですか。",
+      "hien": "つぎに、これは どこの ワインですか。\nNghĩa: Tiếp theo, đây là rượu vang của đâu (nước/hãng nào)?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ワイン（rượu vang）",
+          "フランス（Pháp）",
+          "13,800円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-15",
+      "moTaAnh": "Tranh một chai rượu vang đỏ cạnh một ly rượu. Thẻ: フランス・13,800円.",
+      "mau": "フランスの ワインです。",
+      "dapAn": "フランス (Pháp) + の ワインです",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

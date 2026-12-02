@@ -204,9 +204,9 @@ test('chấm JPD: đề bài cho máy chấm có tranh + thẻ + chào; điểm 
   assert.equal(docChamJpd('xin lỗi', de, cau), null);
 });
 
-test('đề JPD trong repo: 10 đề JPD113 + 6 đề JPD123 + 30 đề luyện theo bài Dekiru 1–15, mỗi ảnh đã khai prompt ở scripts/hinh/ai/de-thi-noi.json', () => {
+test('đề JPD trong repo: 22 đề JPD113 (10 đề gốc + 12 đề tranh giá/giờ/hồ sơ 02/12) + 6 đề JPD123 + 30 đề luyện theo bài Dekiru 1–15, mỗi ảnh đã khai prompt ở scripts/hinh/ai/de-thi-noi.json', () => {
   const noi = [...napDeNoi().values()].filter((d) => d.kyThi === 'JPD');
-  assert.equal(noi.filter((d) => d.cap === 'JPD113-NOI').length, 10);
+  assert.equal(noi.filter((d) => d.cap === 'JPD113-NOI').length, 22);
   assert.equal(noi.filter((d) => d.cap === 'JPD123-NOI').length, 6);
   // Luyện theo bài: MỖI bài Dekiru 1–15 đúng 2 đề.
   const dk = noi.filter((d) => d.cap === 'DEKIRU-NOI');

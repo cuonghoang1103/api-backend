@@ -1,0 +1,140 @@
+{
+  "id": "jpd113-noi-de-16",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 16 — Tivi 49.800円 và máy tính xách tay 135.000円",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 16,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "やすみは なんようびですか。",
+      "hoi": "やすみは なんようびですか。",
+      "hien": "やすみは なんようびですか。\nNghĩa: Ngày nghỉ của bạn là thứ mấy?",
+      "mau": "やすみは どようびと にちようびです。",
+      "dapAn": "thứ (〜ようび) + です; nhiều ngày nối bằng と",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "テレビ（tivi）：49,800円（えん）",
+          "パソコン（máy tính）：135,000円（えん）・にほん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-16",
+      "moTaAnh": "Tranh cửa hàng điện máy: một chiếc tivi màn hình xanh bên trái, một máy tính xách tay mở bên phải. Thẻ: テレビ 49,800円 · パソコン 135,000円 (にほん).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "テレビは いくらですか。",
+      "hoi": "テレビは いくらですか。",
+      "hien": "テレビは いくらですか。\nNghĩa: Cái tivi bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "テレビ（tivi）：49,800円（えん）",
+          "パソコン（máy tính）：135,000円（えん）・にほん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-16",
+      "moTaAnh": "Tranh cửa hàng điện máy: một chiếc tivi màn hình xanh bên trái, một máy tính xách tay mở bên phải. Thẻ: テレビ 49,800円 · パソコン 135,000円 (にほん).",
+      "mau": "テレビは よんまん きゅうせん はっぴゃく えんです。",
+      "dapAn": "49,800円 = よんまん きゅうせん はっぴゃく えん. 49,800 = 4万（よんまん） + 9,800（きゅうせん はっぴゃく） — tách 4 số cuối: 4|9800. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、パソコンは いくらですか。",
+      "hoi": "つぎに、パソコンは いくらですか。",
+      "hien": "つぎに、パソコンは いくらですか。\nNghĩa: Tiếp theo, máy tính xách tay bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "テレビ（tivi）：49,800円（えん）",
+          "パソコン（máy tính）：135,000円（えん）・にほん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-16",
+      "moTaAnh": "Tranh cửa hàng điện máy: một chiếc tivi màn hình xanh bên trái, một máy tính xách tay mở bên phải. Thẻ: テレビ 49,800円 · パソコン 135,000円 (にほん).",
+      "mau": "パソコンは じゅうさんまん ごせん えんです。",
+      "dapAn": "135,000円 = じゅうさんまん ごせん えん. 135,000 = 13万（じゅうさんまん） + 5,000（ごせん） — tách 4 số cuối: 13|5000. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、これは どこの パソコンですか。",
+      "hoi": "つぎに、これは どこの パソコンですか。",
+      "hien": "つぎに、これは どこの パソコンですか。\nNghĩa: Tiếp theo, đây là máy tính của đâu (nước/hãng nào)?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "テレビ（tivi）：49,800円（えん）",
+          "パソコン（máy tính）：135,000円（えん）・にほん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-16",
+      "moTaAnh": "Tranh cửa hàng điện máy: một chiếc tivi màn hình xanh bên trái, một máy tính xách tay mở bên phải. Thẻ: テレビ 49,800円 · パソコン 135,000円 (にほん).",
+      "mau": "にほんの パソコンです。",
+      "dapAn": "にほん (Nhật Bản) + の パソコンです",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "jpd113-noi-de-20",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 20 — Thẻ hồ sơ: ナタポンさん",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 20,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "まいにち なんじに ねますか。",
+      "hoi": "まいにち なんじに ねますか。",
+      "hien": "まいにち なんじに ねますか。\nNghĩa: Mỗi ngày bạn đi ngủ lúc mấy giờ?",
+      "mau": "じゅういちじに ねます。",
+      "dapAn": "giờ + に ねます (đúng trợ từ に, đúng cách đọc giờ: よじ・しちじ・くじ)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：ナタポン",
+          "くに：タイ",
+          "20さい・がくせい",
+          "しゅみ：サッカーと おんがく"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-20",
+      "moTaAnh": "Tranh thẻ hồ sơ một nam sinh viên trẻ tóc ngắn, mặc áo thun, ôm quả bóng đá, đeo tai nghe. Thẻ: ナタポン・タイ・20さい・がくせい・しゅみ：サッカーと おんがく.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "この ひとの なまえは なんですか。",
+      "hoi": "この ひとの なまえは なんですか。",
+      "hien": "この ひとの なまえは なんですか。\nNghĩa: Tên của người này là gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：ナタポン",
+          "くに：タイ",
+          "20さい・がくせい",
+          "しゅみ：サッカーと おんがく"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-20",
+      "moTaAnh": "Tranh thẻ hồ sơ một nam sinh viên trẻ tóc ngắn, mặc áo thun, ôm quả bóng đá, đeo tai nghe. Thẻ: ナタポン・タイ・20さい・がくせい・しゅみ：サッカーと おんがく.",
+      "mau": "ナタポンさんです。",
+      "dapAn": "ナタポンさん + です (thêm さん khi nói về người khác)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、ナタポンさんは なんさいですか。",
+      "hoi": "つぎに、ナタポンさんは なんさいですか。",
+      "hien": "つぎに、ナタポンさんは なんさいですか。\nNghĩa: Tiếp theo, Natapon bao nhiêu tuổi?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：ナタポン",
+          "くに：タイ",
+          "20さい・がくせい",
+          "しゅみ：サッカーと おんがく"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-20",
+      "moTaAnh": "Tranh thẻ hồ sơ một nam sinh viên trẻ tóc ngắn, mặc áo thun, ôm quả bóng đá, đeo tai nghe. Thẻ: ナタポン・タイ・20さい・がくせい・しゅみ：サッカーと おんがく.",
+      "mau": "はたちです。",
+      "dapAn": "20 tuổi = はたち (cách nói chuẩn; にじゅっさい / にじっさい cũng chấp nhận)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、ナタポンさんの しゅみは なんですか。",
+      "hoi": "つぎに、ナタポンさんの しゅみは なんですか。",
+      "hien": "つぎに、ナタポンさんの しゅみは なんですか。\nNghĩa: Tiếp theo, sở thích của Natapon là gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：ナタポン",
+          "くに：タイ",
+          "20さい・がくせい",
+          "しゅみ：サッカーと おんがく"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-20",
+      "moTaAnh": "Tranh thẻ hồ sơ một nam sinh viên trẻ tóc ngắn, mặc áo thun, ôm quả bóng đá, đeo tai nghe. Thẻ: ナタポン・タイ・20さい・がくせい・しゅみ：サッカーと おんがく.",
+      "mau": "サッカーと おんがくです。",
+      "dapAn": "サッカー と おんがく + です (nối hai danh từ bằng と)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

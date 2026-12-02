@@ -1,0 +1,144 @@
+{
+  "id": "jpd113-noi-de-13",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 13 — Túi xách giá 3.600円",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 13,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "しゅみは なんですか。",
+      "hoi": "しゅみは なんですか。",
+      "hien": "しゅみは なんですか。\nNghĩa: Sở thích của bạn là gì?",
+      "mau": "しゅみは サッカーです。",
+      "dapAn": "しゅみは + sở thích + です",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "かばん（túi）",
+          "3,600円（えん）",
+          "ミンさんの かばん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-13",
+      "moTaAnh": "Tranh một chiếc túi tote vải màu trắng quai xanh dương. Thẻ: 3,600円・ミンさん.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "これは なんですか。",
+      "hoi": "これは なんですか。",
+      "hien": "これは なんですか。\nNghĩa: Đây là cái gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "かばん（túi）",
+          "3,600円（えん）",
+          "ミンさんの かばん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-13",
+      "moTaAnh": "Tranh một chiếc túi tote vải màu trắng quai xanh dương. Thẻ: 3,600円・ミンさん.",
+      "mau": "それは かばんです。",
+      "dapAn": "かばん (túi xách) — nói trọn câu それは／これは かばんです。 (túi)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、かばんは いくらですか。",
+      "hoi": "つぎに、かばんは いくらですか。",
+      "hien": "つぎに、かばんは いくらですか。\nNghĩa: Tiếp theo, chiếc túi bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "かばん（túi）",
+          "3,600円（えん）",
+          "ミンさんの かばん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-13",
+      "moTaAnh": "Tranh một chiếc túi tote vải màu trắng quai xanh dương. Thẻ: 3,600円・ミンさん.",
+      "mau": "かばんは さんぜん ろっぴゃく えんです。",
+      "dapAn": "3,600円 = さんぜん ろっぴゃく えん. 3,600 < 1万 ⇒ đọc thẳng: さんぜん ろっぴゃく. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、これは だれの かばんですか。",
+      "hoi": "つぎに、これは だれの かばんですか。",
+      "hien": "つぎに、これは だれの かばんですか。\nNghĩa: Tiếp theo, đây là chiếc túi của ai?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "かばん（túi）",
+          "3,600円（えん）",
+          "ミンさんの かばん"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-13",
+      "moTaAnh": "Tranh một chiếc túi tote vải màu trắng quai xanh dương. Thẻ: 3,600円・ミンさん.",
+      "mau": "ミンさんの かばんです。",
+      "dapAn": "ミンさん + の + かばん + です (đúng trợ từ の)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

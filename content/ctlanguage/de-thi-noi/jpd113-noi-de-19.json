@@ -1,0 +1,144 @@
+{
+  "id": "jpd113-noi-de-19",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 19 — Nhà thi đấu: giờ mở cửa và ngày nghỉ",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 19,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "しゅみは なんですか。",
+      "hoi": "しゅみは なんですか。",
+      "hien": "しゅみは なんですか。\nNghĩa: Sở thích của bạn là gì?",
+      "mau": "しゅみは サッカーです。",
+      "dapAn": "しゅみは + sở thích + です",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "たいいくかん（nhà thi đấu）",
+          "AM 5:00 – PM 6:30",
+          "やすみ（nghỉ）：げつようび"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-19",
+      "moTaAnh": "Tranh bên trong nhà thi đấu (たいいくかん) có sàn gỗ và rổ bóng rổ. Thẻ: AM 5:00 – PM 6:30 · やすみ：げつようび.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "これは なんですか。",
+      "hoi": "これは なんですか。",
+      "hien": "これは なんですか。\nNghĩa: Đây là cái gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "たいいくかん（nhà thi đấu）",
+          "AM 5:00 – PM 6:30",
+          "やすみ（nghỉ）：げつようび"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-19",
+      "moTaAnh": "Tranh bên trong nhà thi đấu (たいいくかん) có sàn gỗ và rổ bóng rổ. Thẻ: AM 5:00 – PM 6:30 · やすみ：げつようび.",
+      "mau": "それは たいいくかんです。",
+      "dapAn": "たいいくかん (nhà thi đấu) — nói trọn câu それは／これは たいいくかんです。 (nhà thi đấu)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、たいいくかんは なんじから なんじまでですか。",
+      "hoi": "つぎに、たいいくかんは なんじから なんじまでですか。",
+      "hien": "つぎに、たいいくかんは なんじから なんじまでですか。\nNghĩa: Tiếp theo, nhà thi đấu mở từ mấy giờ đến mấy giờ?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "たいいくかん（nhà thi đấu）",
+          "AM 5:00 – PM 6:30",
+          "やすみ（nghỉ）：げつようび"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-19",
+      "moTaAnh": "Tranh bên trong nhà thi đấu (たいいくかん) có sàn gỗ và rổ bóng rổ. Thẻ: AM 5:00 – PM 6:30 · やすみ：げつようび.",
+      "mau": "ごぜん ごじから ごご ろくじはんまでです。",
+      "dapAn": "AM 5:00 – PM 6:30 ⇒ ごぜん ごじから ごご ろくじはんまで (đúng から/まで; 4 giờ = よじ, 7 giờ = しちじ, 9 giờ = くじ, :30 = はん)",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、たいいくかんの やすみは なんようびですか。",
+      "hoi": "つぎに、たいいくかんの やすみは なんようびですか。",
+      "hien": "つぎに、たいいくかんの やすみは なんようびですか。\nNghĩa: Tiếp theo, nhà thi đấu nghỉ vào thứ mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "たいいくかん（nhà thi đấu）",
+          "AM 5:00 – PM 6:30",
+          "やすみ（nghỉ）：げつようび"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-19",
+      "moTaAnh": "Tranh bên trong nhà thi đấu (たいいくかん) có sàn gỗ và rổ bóng rổ. Thẻ: AM 5:00 – PM 6:30 · やすみ：げつようび.",
+      "mau": "げつようびです。",
+      "dapAn": "げつようび (thứ Hai) + です",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

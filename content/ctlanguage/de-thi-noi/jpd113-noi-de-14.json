@@ -1,0 +1,140 @@
+{
+  "id": "jpd113-noi-de-14",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 14 — Cà vạt 4.700円 và quần 10.600円",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 14,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "まいにち なんじに ねますか。",
+      "hoi": "まいにち なんじに ねますか。",
+      "hien": "まいにち なんじに ねますか。\nNghĩa: Mỗi ngày bạn đi ngủ lúc mấy giờ?",
+      "mau": "じゅういちじに ねます。",
+      "dapAn": "giờ + に ねます (đúng trợ từ に, đúng cách đọc giờ: よじ・しちじ・くじ)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ネクタイ（cà vạt）：4,700円（えん）・イタリア",
+          "ズボン（quần）：10,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-14",
+      "moTaAnh": "Tranh hai món treo trong cửa hàng quần áo: cà vạt sọc xanh dương bên trái, quần dài màu xanh lá bên phải. Thẻ: ネクタイ 4,700円 (イタリア) · ズボン 10,600円.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "ネクタイは いくらですか。",
+      "hoi": "ネクタイは いくらですか。",
+      "hien": "ネクタイは いくらですか。\nNghĩa: Cái cà vạt bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ネクタイ（cà vạt）：4,700円（えん）・イタリア",
+          "ズボン（quần）：10,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-14",
+      "moTaAnh": "Tranh hai món treo trong cửa hàng quần áo: cà vạt sọc xanh dương bên trái, quần dài màu xanh lá bên phải. Thẻ: ネクタイ 4,700円 (イタリア) · ズボン 10,600円.",
+      "mau": "ネクタイは よんせん ななひゃく えんです。",
+      "dapAn": "4,700円 = よんせん ななひゃく えん. 4,700 < 1万 ⇒ đọc thẳng: よんせん ななひゃく. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、ズボンは いくらですか。",
+      "hoi": "つぎに、ズボンは いくらですか。",
+      "hien": "つぎに、ズボンは いくらですか。\nNghĩa: Tiếp theo, cái quần bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ネクタイ（cà vạt）：4,700円（えん）・イタリア",
+          "ズボン（quần）：10,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-14",
+      "moTaAnh": "Tranh hai món treo trong cửa hàng quần áo: cà vạt sọc xanh dương bên trái, quần dài màu xanh lá bên phải. Thẻ: ネクタイ 4,700円 (イタリア) · ズボン 10,600円.",
+      "mau": "ズボンは いちまん ろっぴゃく えんです。",
+      "dapAn": "10,600円 = いちまん ろっぴゃく えん. 10,600 = 1万（いちまん） + 600（ろっぴゃく） — tách 4 số cuối: 1|0600. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、これは どこの ネクタイですか。",
+      "hoi": "つぎに、これは どこの ネクタイですか。",
+      "hien": "つぎに、これは どこの ネクタイですか。\nNghĩa: Tiếp theo, đây là cà vạt của đâu (nước/hãng nào)?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "ネクタイ（cà vạt）：4,700円（えん）・イタリア",
+          "ズボン（quần）：10,600円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-14",
+      "moTaAnh": "Tranh hai món treo trong cửa hàng quần áo: cà vạt sọc xanh dương bên trái, quần dài màu xanh lá bên phải. Thẻ: ネクタイ 4,700円 (イタリア) · ズボン 10,600円.",
+      "mau": "イタリアの ネクタイです。",
+      "dapAn": "イタリア (Ý) + の ネクタイです",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

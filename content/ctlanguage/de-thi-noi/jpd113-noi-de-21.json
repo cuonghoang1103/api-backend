@@ -1,0 +1,148 @@
+{
+  "id": "jpd113-noi-de-21",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 21 — Thẻ hồ sơ: マリアさん",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 21,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "がっこうは なんじから なんじまでですか。",
+      "hoi": "がっこうは なんじから なんじまでですか。",
+      "hien": "がっこうは なんじから なんじまでですか。\nNghĩa: Trường học từ mấy giờ đến mấy giờ?",
+      "mau": "ごぜん しちじから ごご ごじまでです。",
+      "dapAn": "giờ + から + giờ + まで + です",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリア",
+          "くに：ブラジル",
+          "23さい・かいしゃいん",
+          "しゅみ：りょうり"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-21",
+      "moTaAnh": "Tranh thẻ hồ sơ một nữ nhân viên công ty trẻ tóc nâu dài, mặc vest, đeo thẻ nhân viên, cầm cuốn sách nấu ăn. Thẻ: マリア・ブラジル・23さい・かいしゃいん・しゅみ：りょうり.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "この ひとの おくには どちらですか。",
+      "hoi": "この ひとの おくには どちらですか。",
+      "hien": "この ひとの おくには どちらですか。\nNghĩa: Người này đến từ nước nào?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリア",
+          "くに：ブラジル",
+          "23さい・かいしゃいん",
+          "しゅみ：りょうり"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-21",
+      "moTaAnh": "Tranh thẻ hồ sơ một nữ nhân viên công ty trẻ tóc nâu dài, mặc vest, đeo thẻ nhân viên, cầm cuốn sách nấu ăn. Thẻ: マリア・ブラジル・23さい・かいしゃいん・しゅみ：りょうり.",
+      "mau": "ブラジルです。",
+      "dapAn": "ブラジル + です",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、マリアさんは なんさいですか。",
+      "hoi": "つぎに、マリアさんは なんさいですか。",
+      "hien": "つぎに、マリアさんは なんさいですか。\nNghĩa: Tiếp theo, Maria bao nhiêu tuổi?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリア",
+          "くに：ブラジル",
+          "23さい・かいしゃいん",
+          "しゅみ：りょうり"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-21",
+      "moTaAnh": "Tranh thẻ hồ sơ một nữ nhân viên công ty trẻ tóc nâu dài, mặc vest, đeo thẻ nhân viên, cầm cuốn sách nấu ăn. Thẻ: マリア・ブラジル・23さい・かいしゃいん・しゅみ：りょうり.",
+      "mau": "にじゅうさんさいです。",
+      "dapAn": "23 tuổi = にじゅうさんさい",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、マリアさんの おしごとは なんですか。",
+      "hoi": "つぎに、マリアさんの おしごとは なんですか。",
+      "hien": "つぎに、マリアさんの おしごとは なんですか。\nNghĩa: Tiếp theo, Maria làm nghề gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "なまえ：マリア",
+          "くに：ブラジル",
+          "23さい・かいしゃいん",
+          "しゅみ：りょうり"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-21",
+      "moTaAnh": "Tranh thẻ hồ sơ một nữ nhân viên công ty trẻ tóc nâu dài, mặc vest, đeo thẻ nhân viên, cầm cuốn sách nấu ăn. Thẻ: マリア・ブラジル・23さい・かいしゃいん・しゅみ：りょうり.",
+      "mau": "かいしゃいんです。",
+      "dapAn": "かいしゃいん (nhân viên công ty) + です",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "jpd113-noi-de-22",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 22 — Điện thoại 89.800円 và tai nghe 6.300円",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 22,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "やすみは なんようびですか。",
+      "hoi": "やすみは なんようびですか。",
+      "hien": "やすみは なんようびですか。\nNghĩa: Ngày nghỉ của bạn là thứ mấy?",
+      "mau": "やすみは どようびと にちようびです。",
+      "dapAn": "thứ (〜ようび) + です; nhiều ngày nối bằng と",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "スマホ（điện thoại）：89,800円（えん）",
+          "イヤホン（tai nghe）：6,300円（えん）・アメリカ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-22",
+      "moTaAnh": "Tranh quầy điện thoại: một chiếc điện thoại thông minh màu đen bên trái, một đôi tai nghe không dây trắng trong hộp bên phải. Thẻ: スマホ 89,800円 · イヤホン 6,300円・アメリカ.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "スマホは いくらですか。",
+      "hoi": "スマホは いくらですか。",
+      "hien": "スマホは いくらですか。\nNghĩa: Chiếc điện thoại bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "スマホ（điện thoại）：89,800円（えん）",
+          "イヤホン（tai nghe）：6,300円（えん）・アメリカ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-22",
+      "moTaAnh": "Tranh quầy điện thoại: một chiếc điện thoại thông minh màu đen bên trái, một đôi tai nghe không dây trắng trong hộp bên phải. Thẻ: スマホ 89,800円 · イヤホン 6,300円・アメリカ.",
+      "mau": "スマホは はちまん きゅうせん はっぴゃく えんです。",
+      "dapAn": "89,800円 = はちまん きゅうせん はっぴゃく えん. 89,800 = 8万（はちまん） + 9,800（きゅうせん はっぴゃく） — tách 4 số cuối: 8|9800. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、イヤホンは いくらですか。",
+      "hoi": "つぎに、イヤホンは いくらですか。",
+      "hien": "つぎに、イヤホンは いくらですか。\nNghĩa: Tiếp theo, tai nghe bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "スマホ（điện thoại）：89,800円（えん）",
+          "イヤホン（tai nghe）：6,300円（えん）・アメリカ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-22",
+      "moTaAnh": "Tranh quầy điện thoại: một chiếc điện thoại thông minh màu đen bên trái, một đôi tai nghe không dây trắng trong hộp bên phải. Thẻ: スマホ 89,800円 · イヤホン 6,300円・アメリカ.",
+      "mau": "イヤホンは ろくせん さんびゃく えんです。",
+      "dapAn": "6,300円 = ろくせん さんびゃく えん. 6,300 < 1万 ⇒ đọc thẳng: ろくせん さんびゃく. Sai biến âm (さんひゃく, はちせん, ろくひゃく…) ⇒ trừ điểm.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、これは どこの イヤホンですか。",
+      "hoi": "つぎに、これは どこの イヤホンですか。",
+      "hien": "つぎに、これは どこの イヤホンですか。\nNghĩa: Tiếp theo, đây là tai nghe của đâu (nước/hãng nào)?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "スマホ（điện thoại）：89,800円（えん）",
+          "イヤホン（tai nghe）：6,300円（えん）・アメリカ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-22",
+      "moTaAnh": "Tranh quầy điện thoại: một chiếc điện thoại thông minh màu đen bên trái, một đôi tai nghe không dây trắng trong hộp bên phải. Thẻ: スマホ 89,800円 · イヤホン 6,300円・アメリカ.",
+      "mau": "アメリカの イヤホンです。",
+      "dapAn": "アメリカ (Mỹ) + の イヤホンです",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

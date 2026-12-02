@@ -1,0 +1,553 @@
+{
+  "id": "jpd113-small-test-1",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-ST",
+  "thuTu": 1,
+  "ten": "JPD113 · Small test 1 — Kana + Bài 1",
+  "moTa": "Bài kiểm tra nhỏ bấm giờ 35 phút (tự soạn theo cấu trúc): đọc Hiragana/Katakana (âm ngắt, trường âm, âm ghép) + Bài 1 (は・の・も・か, quốc tịch じん/ご, từ để hỏi).",
+  "diemDat": 40,
+  "xepHang": true,
+  "phan": [
+    {
+      "id": "tu-vung",
+      "ten": "Chữ cái 文字",
+      "kyNang": "tu-vung",
+      "phut": 20,
+      "diemToiDa": 60,
+      "nhom": [
+        {
+          "huongDan": "Chọn cách viết romaji đúng.",
+          "cau": [
+            {
+              "id": "1",
+              "kieu": "chon",
+              "de": "「ねこ」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "hikouki",
+                "neko",
+                "oniisan",
+                "inu"
+              ],
+              "dapAn": 1,
+              "giaiThich": "ねこ = neko (con mèo). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ねこ"
+              ]
+            },
+            {
+              "id": "2",
+              "kieu": "chon",
+              "de": "「びょういん」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "pyouin",
+                "byouin",
+                "inu",
+                "byoin"
+              ],
+              "dapAn": 1,
+              "giaiThich": "びょういん = byouin (bệnh viện). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "びょういん"
+              ]
+            },
+            {
+              "id": "3",
+              "kieu": "chon",
+              "de": "「おかあさん」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "okaasan",
+                "okasan",
+                "tsukue",
+                "densha"
+              ],
+              "dapAn": 0,
+              "giaiThich": "おかあさん = okaasan (mẹ). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "おかあさん"
+              ]
+            },
+            {
+              "id": "4",
+              "kieu": "chon",
+              "de": "「くるま」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "kuruma",
+                "zasshi",
+                "densha",
+                "guruma"
+              ],
+              "dapAn": 0,
+              "giaiThich": "くるま = kuruma (xe ô tô). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "くるま"
+              ]
+            },
+            {
+              "id": "5",
+              "kieu": "chon",
+              "de": "「いぬ」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "inu",
+                "kuruma",
+                "hikouki",
+                "byouin"
+              ],
+              "dapAn": 0,
+              "giaiThich": "いぬ = inu (con chó). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "いぬ"
+              ]
+            },
+            {
+              "id": "6",
+              "kieu": "chon",
+              "de": "「みず」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "jisho",
+                "mizu",
+                "kyou",
+                "chotto"
+              ],
+              "dapAn": 1,
+              "giaiThich": "みず = mizu (nước). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "みず"
+              ]
+            },
+            {
+              "id": "7",
+              "kieu": "chon",
+              "de": "「おにいさん」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "gakkou",
+                "onisan",
+                "kyou",
+                "oniisan"
+              ],
+              "dapAn": 3,
+              "giaiThich": "おにいさん = oniisan (anh trai). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "おにいさん"
+              ]
+            },
+            {
+              "id": "8",
+              "kieu": "chon",
+              "de": "「ひこうき」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "tsukue",
+                "hikouki",
+                "hikoki",
+                "bikouki"
+              ],
+              "dapAn": 1,
+              "giaiThich": "ひこうき = hikouki (máy bay). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ひこうき"
+              ]
+            },
+            {
+              "id": "9",
+              "kieu": "chon",
+              "de": "「りんご」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "zasshi",
+                "inu",
+                "ringo",
+                "okaasan"
+              ],
+              "dapAn": 2,
+              "giaiThich": "りんご = ringo (quả táo). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "りんご"
+              ]
+            },
+            {
+              "id": "10",
+              "kieu": "chon",
+              "de": "「がっこう」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "gakko",
+                "gakou",
+                "kakkou",
+                "gakkou"
+              ],
+              "dapAn": 3,
+              "giaiThich": "がっこう = gakkou (trường học). Hiragana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "がっこう"
+              ]
+            },
+            {
+              "id": "11",
+              "kieu": "chon",
+              "de": "「コーヒー」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "goohii",
+                "kohii",
+                "koohii",
+                "raamen"
+              ],
+              "dapAn": 2,
+              "giaiThich": "コーヒー = koohii (cà phê). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "コーヒー"
+              ]
+            },
+            {
+              "id": "12",
+              "kieu": "chon",
+              "de": "「ジュース」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "juusu",
+                "piano",
+                "shatsu",
+                "jusu"
+              ],
+              "dapAn": 0,
+              "giaiThich": "ジュース = juusu (nước ép). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ジュース"
+              ]
+            },
+            {
+              "id": "13",
+              "kieu": "chon",
+              "de": "「チーズ」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "tiizu",
+                "chiizu",
+                "chizu",
+                "keeki"
+              ],
+              "dapAn": 1,
+              "giaiThich": "チーズ = chiizu (phô mai). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "チーズ"
+              ]
+            },
+            {
+              "id": "14",
+              "kieu": "chon",
+              "de": "「ノート」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "nooto",
+                "takushii",
+                "noto",
+                "suupaa"
+              ],
+              "dapAn": 0,
+              "giaiThich": "ノート = nooto (vở). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ノート"
+              ]
+            },
+            {
+              "id": "15",
+              "kieu": "chon",
+              "de": "「ベトナム」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "petonamu",
+                "geemu",
+                "beddo",
+                "betonamu"
+              ],
+              "dapAn": 3,
+              "giaiThich": "ベトナム = betonamu (Việt Nam). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ベトナム"
+              ]
+            },
+            {
+              "id": "16",
+              "kieu": "chon",
+              "de": "「ケーキ」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "geemu",
+                "keki",
+                "geeki",
+                "keeki"
+              ],
+              "dapAn": 3,
+              "giaiThich": "ケーキ = keeki (bánh kem). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ケーキ"
+              ]
+            },
+            {
+              "id": "17",
+              "kieu": "chon",
+              "de": "「ピアノ」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "keeki",
+                "piano",
+                "biano",
+                "nooto"
+              ],
+              "dapAn": 1,
+              "giaiThich": "ピアノ = piano (đàn piano). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ピアノ"
+              ]
+            },
+            {
+              "id": "18",
+              "kieu": "chon",
+              "de": "「パソコン」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "basokon",
+                "meeru",
+                "pasokon",
+                "geemu"
+              ],
+              "dapAn": 2,
+              "giaiThich": "パソコン = pasokon (máy tính). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "パソコン"
+              ]
+            },
+            {
+              "id": "19",
+              "kieu": "chon",
+              "de": "「メール」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "chiizu",
+                "keeki",
+                "meru",
+                "meeru"
+              ],
+              "dapAn": 3,
+              "giaiThich": "メール = meeru (thư điện tử). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "メール"
+              ]
+            },
+            {
+              "id": "20",
+              "kieu": "chon",
+              "de": "「ラーメン」の ローマじ（romaji）は どれですか。",
+              "luaChon": [
+                "hoteru",
+                "ramen",
+                "nooto",
+                "raamen"
+              ],
+              "dapAn": 3,
+              "giaiThich": "ラーメン = raamen (mì ramen). Katakana: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.",
+              "tu": [
+                "ラーメン"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngu-phap",
+      "ten": "Ngữ pháp 文法",
+      "kyNang": "ngu-phap",
+      "phut": 15,
+      "diemToiDa": 40,
+      "nhom": [
+        {
+          "huongDan": "Chọn từ đúng điền vào（　）, hoặc sắp xếp thành câu.",
+          "cau": [
+            {
+              "id": "21",
+              "kieu": "chon",
+              "de": "わたし（　）ベトナムじんです。",
+              "luaChon": [
+                "を",
+                "の",
+                "と",
+                "は"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Tôi là người Việt Nam. — は đánh dấu chủ đề câu (đọc \"wa\"). も (cũng) cũng thành câu đúng nên không đưa vào lựa chọn.",
+              "tu": [
+                "は"
+              ]
+            },
+            {
+              "id": "22",
+              "kieu": "chon",
+              "de": "これは わたし（　）ほんです。",
+              "luaChon": [
+                "で",
+                "も",
+                "を",
+                "の"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Đây là sách của tôi. — の nối hai danh từ = \"của\": わたしの ほん.",
+              "tu": [
+                "の"
+              ]
+            },
+            {
+              "id": "23",
+              "kieu": "chon",
+              "de": "リンさんは がくせいです。マイさん（　）がくせいです。",
+              "luaChon": [
+                "で",
+                "が",
+                "を",
+                "も"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Linh là sinh viên. Mai cũng là sinh viên. — Câu trước đã nói Linh là sinh viên ⇒ \"cũng\" = も.",
+              "tu": [
+                "も"
+              ]
+            },
+            {
+              "id": "24",
+              "kieu": "chon",
+              "de": "あなたは がくせいです（　）。",
+              "luaChon": [
+                "の",
+                "か",
+                "まで",
+                "から"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Bạn là sinh viên phải không? — か cuối câu biến câu khẳng định thành câu hỏi.",
+              "tu": [
+                "か"
+              ]
+            },
+            {
+              "id": "25",
+              "kieu": "chon",
+              "de": "この かばんは だれ（　）ですか。",
+              "luaChon": [
+                "を",
+                "に",
+                "の",
+                "が"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Cái túi này là của ai? — だれの = của ai. Danh từ sau の đã rõ (かばん) nên được lược.",
+              "tu": [
+                "の"
+              ]
+            },
+            {
+              "id": "26",
+              "kieu": "chon",
+              "de": "タイの ひとは タイ（　）です。",
+              "luaChon": [
+                "ご",
+                "ごじん",
+                "じん",
+                "ひと"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Tên nước + じん (人) = người nước đó; tên nước + ご (語) = tiếng nước đó. タイじん = người Thái Lan.",
+              "tu": [
+                "人"
+              ]
+            },
+            {
+              "id": "27",
+              "kieu": "chon",
+              "de": "かんこくの ことばは かんこく（　）です。",
+              "luaChon": [
+                "じん",
+                "ご",
+                "ごじん",
+                "ひと"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Tên nước + じん (人) = người nước đó; tên nước + ご (語) = tiếng nước đó. かんこくご = tiếng Hàn Quốc.",
+              "tu": [
+                "語"
+              ]
+            },
+            {
+              "id": "28",
+              "kieu": "chon",
+              "de": "アメリカの ひとは アメリカ（　）です。",
+              "luaChon": [
+                "ごじん",
+                "じん",
+                "ひと",
+                "ご"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Tên nước + じん (人) = người nước đó; tên nước + ご (語) = tiếng nước đó. アメリカじん = người Mỹ.",
+              "tu": [
+                "人"
+              ]
+            },
+            {
+              "id": "29",
+              "kieu": "chon",
+              "de": "ベトナムの ことばは ベトナム（　）です。",
+              "luaChon": [
+                "じん",
+                "ご",
+                "ひと",
+                "ごじん"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Tên nước + じん (人) = người nước đó; tên nước + ご (語) = tiếng nước đó. ベトナムご = tiếng Việt Nam.",
+              "tu": [
+                "語"
+              ]
+            },
+            {
+              "id": "30",
+              "kieu": "chon",
+              "de": "A：これは（　）ですか。\nB：ほんです。",
+              "luaChon": [
+                "なん",
+                "なんさい",
+                "なんじ",
+                "いつ"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Điền なん: Hỏi đồ vật là gì ⇒ なん (なんですか).",
+              "tu": [
+                "なん"
+              ]
+            },
+            {
+              "id": "31",
+              "kieu": "chon",
+              "de": "A：あの ひとは（　）ですか。\nB：リンさんです。",
+              "luaChon": [
+                "どこ",
+                "なんじ",
+                "だれ",
+                "なんさい"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Điền だれ: Hỏi người ⇒ だれ (lịch sự hơn: どなた).",
+              "tu": [
+                "だれ"
+              ]
+            },
+            {
+              "id": "32",
+              "kieu": "chon",
+              "de": "A：おくには（　）ですか。\nB：ベトナムです。",
+              "luaChon": [
+                "なんじ",
+                "だれ",
+                "どちら",
+                "なん"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Điền どちら: おくには どちらですか — cách hỏi lịch sự \"bạn từ nước nào\". どこ cũng hiểu được nên không đưa vào lựa chọn.",
+              "tu": [
+                "どちら"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -169,9 +169,81 @@ function sinhDe(so: number): DeThi {
   } as unknown as DeThi;
 }
 
+
+// ─── 6. SMALL TEST (kana + Bài 1 · Bài 2–3), 32 câu / 35 phút ─────────────────
+const HIRA: Array<[string, string, string]> = [
+  ['いぬ', 'inu', 'con chó'], ['ねこ', 'neko', 'con mèo'], ['さかな', 'sakana', 'con cá'], ['くるま', 'kuruma', 'xe ô tô'], ['がっこう', 'gakkou', 'trường học'],
+  ['きって', 'kitte', 'tem thư'], ['おかあさん', 'okaasan', 'mẹ'], ['せんせい', 'sensei', 'giáo viên'], ['ひこうき', 'hikouki', 'máy bay'], ['でんしゃ', 'densha', 'tàu điện'],
+  ['りんご', 'ringo', 'quả táo'], ['みず', 'mizu', 'nước'], ['しゃしん', 'shashin', 'ảnh chụp'], ['きょう', 'kyou', 'hôm nay'], ['ちょっと', 'chotto', 'một chút'],
+  ['つくえ', 'tsukue', 'cái bàn'], ['じしょ', 'jisho', 'từ điển'], ['おにいさん', 'oniisan', 'anh trai'], ['ざっし', 'zasshi', 'tạp chí'], ['びょういん', 'byouin', 'bệnh viện'],
+];
+const KATA: Array<[string, string, string]> = [
+  ['コーヒー', 'koohii', 'cà phê'], ['テレビ', 'terebi', 'tivi'], ['カメラ', 'kamera', 'máy ảnh'], ['ノート', 'nooto', 'vở'], ['ケーキ', 'keeki', 'bánh kem'],
+  ['サッカー', 'sakkaa', 'bóng đá'], ['ベトナム', 'betonamu', 'Việt Nam'], ['タクシー', 'takushii', 'taxi'], ['ホテル', 'hoteru', 'khách sạn'], ['ラーメン', 'raamen', 'mì ramen'],
+  ['ジュース', 'juusu', 'nước ép'], ['チーズ', 'chiizu', 'phô mai'], ['シャツ', 'shatsu', 'áo sơ mi'], ['パソコン', 'pasokon', 'máy tính'], ['ゲーム', 'geemu', 'trò chơi'],
+  ['ピアノ', 'piano', 'đàn piano'], ['メール', 'meeru', 'thư điện tử'], ['スーパー', 'suupaa', 'siêu thị'], ['ベッド', 'beddo', 'giường'], ['フォーク', 'fooku', 'cái nĩa'],
+];
+/** Nhiễu romaji: bỏ phụ âm đôi (âm ngắt), rút nguyên âm dài (trường âm), đổi sh/ch/ts, đổi đục/trong ở chữ đầu. */
+function romajiSai(r: string): string[] {
+  const ds = [r.replace(/([kstpcgbdzfj])\1/, '$1'), r.replace(/(aa|ii|uu|ee|oo|ou)/, (x) => x[0]!), r.replace('sh', 's'), r.replace('ch', 't'), r.replace('ts', 's'),
+    r.replace(/^[kgsztdhbp]/, (x) => ({ k: 'g', g: 'k', s: 'z', z: 's', t: 'd', d: 't', h: 'b', b: 'p', p: 'b' } as Record<string, string>)[x] ?? x)];
+  return ds.filter((x) => x !== r);
+}
+const QUOC = [['ベトナム', 'Việt Nam'], ['にほん', 'Nhật Bản'], ['ちゅうごく', 'Trung Quốc'], ['かんこく', 'Hàn Quốc'], ['アメリカ', 'Mỹ'], ['タイ', 'Thái Lan']];
+
+function sinhST(so: 1 | 2): DeThi {
+  const r = rng(7300 + so * 131);
+  let id = 0;
+  const c = (x: Omit<CauThi, 'id'>): CauThi => ({ id: String(++id), ...x }) as CauThi;
+  const romaji = (bang: Array<[string, string, string]>, n: number, loai: string) => xao(bang, r).slice(0, n).map(([k, ro, vi]) => c({
+    kieu: 'chon', de: `「${k}」の ローマじ（romaji）は どれですか。`,
+    ...chon(ro, [...romajiSai(ro), ...xao(bang.filter((x) => x[1] !== ro), r).map((x) => x[1])], r),
+    giaiThich: `${k} = ${ro} (${vi}). ${loai}: chú ý âm ngắt っ/ッ (gấp đôi phụ âm), trường âm (ー hoặc nguyên âm kéo dài), shi/chi/tsu.`, tu: [k] }));
+  let tuVung: CauThi[], nguPhap: CauThi[];
+  if (so === 1) {
+    tuVung = [...romaji(HIRA, 10, 'Hiragana'), ...romaji(KATA, 10, 'Katakana')];
+    const bai1 = CAU_TRO.filter((q) => ['は', 'の', 'も', 'か'].includes(q.dung)).map((q) => c({
+      kieu: 'chon', de: q.de, ...chon(q.dung, xao(TRO_TU.filter((x) => x !== q.dung && !(q.ngoai ?? []).includes(x)), r), r), giaiThich: `${q.vi} — ${q.ly}`, tu: [q.dung] }));
+    const quoc = xao(QUOC, r).slice(0, 4).flatMap(([q, vi], i) => {
+      const nguoi = i % 2 === 0;
+      return [c({ kieu: 'chon', de: nguoi ? `${q}の ひとは ${q}（　）です。` : `${q}の ことばは ${q}（　）です。`,
+        ...chon(nguoi ? 'じん' : 'ご', ['じん', 'ご', 'ひと', 'ごじん', 'の'].filter((x) => x !== (nguoi ? 'じん' : 'ご')), r),
+        giaiThich: `Tên nước + じん (人) = người nước đó; tên nước + ご (語) = tiếng nước đó. ${q}${nguoi ? 'じん = người ' : 'ご = tiếng '}${vi}.`, tu: [nguoi ? '人' : '語'] })];
+    });
+    const hoi = CAU_HOI.filter((q) => ['なん', 'だれ', 'どちら'].includes(q.dung)).map((q) => c({
+      kieu: 'chon', de: q.de, ...chon(q.dung, xao(HOI.filter((x) => x !== q.dung && !(q.ngoai ?? []).includes(x)), r), r), giaiThich: `Điền ${q.dung}: ${q.ly}`, tu: [q.dung] }));
+    const sap = [SAP[1]!].map((q) => c({ kieu: 'sapXep', de: `Sắp xếp thành câu đúng: "${q.vi}"`, manh: xao(q.manh, r), dapAn: q.dung,
+      giaiThich: `Câu đúng: ${q.dung[0]} — ${q.vi} Khung: ＿さんは ＿じんです。`, tu: [q.manh[0]!] }));
+    nguPhap = [...bai1, ...quoc, ...hoi, ...sap].slice(0, 12);
+  } else {
+    const fe = sinhDe(10 + so);
+    const tv = fe.phan[0]!.nhom.flatMap((n) => n.cau), np = fe.phan[1]!.nhom.flatMap((n) => n.cau);
+    tuVung = [...tv, ...romaji(KATA, 2, 'Katakana')].map(({ id: _b, ...x }) => c(x));
+    nguPhap = np.map(({ id: _b, ...x }) => c(x));
+  }
+  return {
+    id: `jpd113-small-test-${so}`, nn: 'ja', kyThi: 'JPD', cap: 'JPD113-ST', thuTu: so,
+    ten: so === 1 ? 'JPD113 · Small test 1 — Kana + Bài 1' : 'JPD113 · Small test 2 — Bài 2–3',
+    moTa: so === 1 ? 'Bài kiểm tra nhỏ bấm giờ 35 phút (tự soạn theo cấu trúc): đọc Hiragana/Katakana (âm ngắt, trường âm, âm ghép) + Bài 1 (は・の・も・か, quốc tịch じん/ご, từ để hỏi).'
+      : 'Bài kiểm tra nhỏ bấm giờ 35 phút (tự soạn theo cấu trúc): kanji, số–tiền–giờ–ngày, trợ từ, từ để hỏi, sắp xếp câu của Bài 2–3.',
+    diemDat: 40, xepHang: true,
+    phan: [
+      { id: 'tu-vung', ten: so === 1 ? 'Chữ cái 文字' : 'Chữ & từ vựng 文字・語彙', kyNang: 'tu-vung', phut: 20, diemToiDa: 60, nhom: [{ huongDan: so === 1 ? 'Chọn cách viết romaji đúng.' : 'Chọn cách đọc / chữ đúng.', cau: tuVung }] },
+      { id: 'ngu-phap', ten: 'Ngữ pháp 文法', kyNang: 'ngu-phap', phut: 15, diemToiDa: 40, nhom: [{ huongDan: 'Chọn từ đúng điền vào（　）, hoặc sắp xếp thành câu.', cau: nguPhap }] },
+    ],
+  } as unknown as DeThi;
+}
+
 const THU_MUC = path.join(process.cwd(), 'content/ctlanguage/de-thi');
 for (let so = 1; so <= 4; so++) {
   const de = sinhDe(so);
+  const loi = kiemDe(de);
+  if (loi.length) throw new Error(`${de.id}: ${loi.slice(0, 8).join('; ')}`);
+  fs.writeFileSync(path.join(THU_MUC, `${de.id}.json`), JSON.stringify(de, null, 2) + '\n');
+  console.log(`✓ ${de.id}`);
+}
+for (const so of [1, 2] as const) {
+  const de = sinhST(so);
   const loi = kiemDe(de);
   if (loi.length) throw new Error(`${de.id}: ${loi.slice(0, 8).join('; ')}`);
   fs.writeFileSync(path.join(THU_MUC, `${de.id}.json`), JSON.stringify(de, null, 2) + '\n');

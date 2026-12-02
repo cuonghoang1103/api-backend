@@ -1728,3 +1728,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `agent-nha/tha-cu.sh` soát (điểm nghe ≥ 0,7, không âm tục, thoigian.json sau mốc cuong8) rồi thả 1.002 tập vào hàng render (20 tập điểm thấp để soát tay); gỡ 152 dòng xong cũ của Mac; regex ngày của soat-tha nhận cả `/12`; drop-in `vbg-soat-tha.service.d/tha-cu.conf` chạy tha-cu mỗi 15 phút. Sao lưu `*.bak-0212tc`.
 - **Ảnh hưởng:** từ 30/11 mọi tập lồng lại giọng chỉ dừng ở bước giọng; render thuê chạy với hàng gần rỗng trong khi ~1.000 tập chờ.
 - **Bài học:** đếm "đã xong" phải đo ở ĐÍCH (bài trên web giọng mới), không ở bước giữa (hàng giọng cạn); điều kiện lọc theo ngày cứng trong script nền là bom hẹn giờ — lọc theo trạng thái (chưa có trong hàng render), không theo lịch.
+
+## 02/12/2026 — ~180 kịch bản video Gemini kẹt ở cửa soát (csi/mas/lab/mad/swp/mma/node/prf…) + 24 tập render LOI không ai làm lại
+- **Triệu chứng:** `cong-agl.log` lặp "✗ soát Sonnet chưa xong" 2.838 lần cho 180 tập (CSI104 43, MAS291 38, LAB211 30, MAD101 13, SWP391 12…); khoá sắp xong thiếu video dù làn đã soạn xong từ đêm 01/12. Riêng ivp-2-2, dsi-4-2, mgo-*, agl-6-*, swt-lab* nằm `LOI` trong `hang-render-swt-xong.txt` từ 28/11.
+- **Nguyên nhân:** `soat-sua.sh` tra tiền tố id trong `scratchpad/khoa-map.txt` để lấy bài web; làn mới (agy-k-csi/lab/mad/mas/mma/swp/vet) không được thêm tiền tố ⇒ `exit 1` câm, không ghi .soat.md. Render LOI do ổ /home đầy (ENOSPC) / rsync lỗi tạm — dòng LOI chặn `render.sh` vĩnh viễn.
+- **Cách sửa:** thêm 14 tiền tố (csi lab mad mas mma swp cea mae prf wdp lxb net node tst) vào khoa-map; gỡ 24 dòng LOI (trừ video chữa đề đang tạm dừng) + rmdir render-khoa; làn vét nhận thêm tst-10b-3…7 + iot102-do-an-bao-ve.
+- **Ảnh hưởng:** ~200 tập đã soạn + 24 tập đã lồng giọng không lên video suốt 1–4 ngày; khoá Phỏng vấn, DSA phỏng vấn, Spring Boot, Debug… "gần xong" mãi.
+- **Bài học:** mở làn mới phải có bước "đi thử một tập tới hàng giọng" (không chỉ tới xong/); lỗi `exit 1` không ghi log là lỗi câm — mọi nhánh thoát của cửa phải ghi lý do; dòng LOI cần vòng tự thử lại khi nguyên nhân là tạm thời.

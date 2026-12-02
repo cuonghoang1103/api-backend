@@ -122,7 +122,7 @@ export interface DeThi {
   xepLop?: { nguong: number; muc: MucXepLop[]; vuot: MucXepLop };
 }
 
-export const KY_THI = ['HSK', 'HSKK', 'JLPT', 'IELTS', 'XEP-LOP'] as const;
+export const KY_THI = ['HSK', 'HSKK', 'JLPT', 'IELTS', 'XEP-LOP', 'JPD'] as const;
 
 /**
  * Số đề IELTS trên app (`ielts-de-N`, `ielts-viet-de-N`, `ielts-noi-de-N`) của một bộ đề web (`BO_DE` trong
@@ -144,6 +144,8 @@ export const SO_CAU_CHUAN: Record<string, Record<string, number>> = {
   HSK3: { nghe: 40, doc: 30, viet: 10 },
   'HSKK-SO': { noi: 27 },
   N5: { 'tu-vung': 21, 'ngu-phap': 22, nghe: 24 },
+  // 02/12/2026: đề luyện FE JPD113 (FPT, Dekiru 第1–3課) tự soạn theo cấu trúc 30 câu / 45 phút.
+  JPD113: { 'tu-vung': 18, 'ngu-phap': 12 },
   N4: { 'tu-vung': 28, 'ngu-phap': 29, nghe: 28 },
   'IELTS-MINI': { nghe: 20, doc: 20 },
   // 15/11/2026: HSK 4 (听力 10+15+20 · 阅读 10+10+20 · 书写 10+5), JLPT N3 (文字・語彙 8+6+11+5+5 · 文法 13+5+5 + 読解 4+6+4+2 ·
@@ -175,6 +177,7 @@ export const CAP_THEO_NN: Record<NnThi, Array<{ kyThi: string; cap: string; ten:
     { kyThi: 'JLPT', cap: 'N5', ten: 'JLPT N5', moTa: '文字・語彙 21 · 文法・読解 22 · 聴解 24 · 90 phút · đạt 80/180' },
     { kyThi: 'JLPT', cap: 'N4', ten: 'JLPT N4', moTa: '文字・語彙 28 · 文法・読解 29 · 聴解 28 · 115 phút · đạt 90/180' },
     { kyThi: 'JLPT', cap: 'N3', ten: 'JLPT N3', moTa: '文字・語彙 35 · 文法・読解 39 · 聴解 28 · 140 phút · đạt 95/180' },
+    { kyThi: 'JPD', cap: 'JPD113', ten: 'JPD113 · FE tự soạn — Dekiru 第1–3課', moTa: 'Đề luyện phần viết cuối kỳ môn JPD113 (FPT): chữ & từ vựng 18 · ngữ pháp 12 · 45 phút · đạt 40/100' },
   ],
   en: [
     { kyThi: 'IELTS', cap: 'IELTS-MINI', ten: 'IELTS Mini', moTa: 'Listening 20 câu · Reading 20 câu · 45 phút · đạt 24/40' },

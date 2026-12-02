@@ -1,0 +1,546 @@
+{
+  "id": "jpd113-fe-de-3",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113",
+  "ten": "JPD113 · FE tự soạn · Đề 3",
+  "thuTu": 3,
+  "moTa": "Đề luyện phần VIẾT cuối kỳ JPD113 (できる日本語 第1–3課), tự soạn theo cấu trúc đề trường: đọc/viết kanji, số–tiền–giờ–ngày, trợ từ, từ để hỏi, sắp xếp câu.",
+  "diemDat": 40,
+  "xepHang": true,
+  "phan": [
+    {
+      "id": "tu-vung",
+      "ten": "Chữ & từ vựng 文字・語彙",
+      "kyNang": "tu-vung",
+      "phut": 25,
+      "diemToiDa": 60,
+      "nhom": [
+        {
+          "huongDan": "Phần 1 — Chọn cách đọc đúng của chữ Hán.",
+          "cau": [
+            {
+              "id": "1",
+              "kieu": "chon",
+              "de": "「大学」の よみかたは どれですか。",
+              "luaChon": [
+                "だいがく",
+                "すいようび",
+                "たいがく",
+                "だいかく"
+              ],
+              "dapAn": 0,
+              "giaiThich": "大学 đọc là だいがく — nghĩa: đại học. Bẫy: たいがく, だいかく là cách đọc sai hay gặp.",
+              "tu": [
+                "大学"
+              ]
+            },
+            {
+              "id": "2",
+              "kieu": "chon",
+              "de": "「私」の よみかたは どれですか。",
+              "luaChon": [
+                "わだし",
+                "がくせい",
+                "わたし",
+                "あたし"
+              ],
+              "dapAn": 2,
+              "giaiThich": "私 đọc là わたし — nghĩa: tôi. Bẫy: わだし, あたし là cách đọc sai hay gặp.",
+              "tu": [
+                "私"
+              ]
+            },
+            {
+              "id": "3",
+              "kieu": "chon",
+              "de": "「一人」の よみかたは どれですか。",
+              "luaChon": [
+                "ひとり",
+                "いちにん",
+                "いちじん",
+                "にちようび"
+              ],
+              "dapAn": 0,
+              "giaiThich": "一人 đọc là ひとり — nghĩa: một người. Bẫy: いちにん, いちじん là cách đọc sai hay gặp.",
+              "tu": [
+                "一人"
+              ]
+            },
+            {
+              "id": "4",
+              "kieu": "chon",
+              "de": "「学生」の よみかたは どれですか。",
+              "luaChon": [
+                "えん",
+                "がくせい",
+                "かくせい",
+                "がくせ"
+              ],
+              "dapAn": 1,
+              "giaiThich": "学生 đọc là がくせい — nghĩa: học sinh, sinh viên. Bẫy: がくせ, かくせい là cách đọc sai hay gặp.",
+              "tu": [
+                "学生"
+              ]
+            },
+            {
+              "id": "5",
+              "kieu": "chon",
+              "de": "「英語」の よみかたは どれですか。",
+              "luaChon": [
+                "きんようび",
+                "えいご",
+                "えいこ",
+                "えご"
+              ],
+              "dapAn": 1,
+              "giaiThich": "英語 đọc là えいご — nghĩa: tiếng Anh. Bẫy: えご, えいこ là cách đọc sai hay gặp.",
+              "tu": [
+                "英語"
+              ]
+            },
+            {
+              "id": "6",
+              "kieu": "chon",
+              "de": "「円」の よみかたは どれですか。",
+              "luaChon": [
+                "えい",
+                "せんせい",
+                "まる",
+                "えん"
+              ],
+              "dapAn": 3,
+              "giaiThich": "円 đọc là えん — nghĩa: yên (tiền Nhật). Bẫy: まる, えい là cách đọc sai hay gặp.",
+              "tu": [
+                "円"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 2 — Chọn chữ Hán đúng cho từ viết bằng hiragana.",
+          "cau": [
+            {
+              "id": "7",
+              "kieu": "chon",
+              "de": "「がくせい」を かんじで かくと どれですか。",
+              "luaChon": [
+                "英語",
+                "中国",
+                "学生",
+                "名前"
+              ],
+              "dapAn": 2,
+              "giaiThich": "がくせい (học sinh, sinh viên) viết là 学生. Các phương án còn lại là từ khác trong bài 1–3.",
+              "tu": [
+                "学生"
+              ]
+            },
+            {
+              "id": "8",
+              "kieu": "chon",
+              "de": "「がっこう」を かんじで かくと どれですか。",
+              "luaChon": [
+                "日本語",
+                "月曜日",
+                "何時",
+                "学校"
+              ],
+              "dapAn": 3,
+              "giaiThich": "がっこう (trường học) viết là 学校. Các phương án còn lại là từ khác trong bài 1–3.",
+              "tu": [
+                "学校"
+              ]
+            },
+            {
+              "id": "9",
+              "kieu": "chon",
+              "de": "「きょう」を かんじで かくと どれですか。",
+              "luaChon": [
+                "学生",
+                "今日",
+                "日本語",
+                "英語"
+              ],
+              "dapAn": 1,
+              "giaiThich": "きょう (hôm nay) viết là 今日. Các phương án còn lại là từ khác trong bài 1–3.",
+              "tu": [
+                "今日"
+              ]
+            },
+            {
+              "id": "10",
+              "kieu": "chon",
+              "de": "「にほんご」を かんじで かくと どれですか。",
+              "luaChon": [
+                "国",
+                "二人",
+                "大学",
+                "日本語"
+              ],
+              "dapAn": 3,
+              "giaiThich": "にほんご (tiếng Nhật) viết là 日本語. Các phương án còn lại là từ khác trong bài 1–3.",
+              "tu": [
+                "日本語"
+              ]
+            },
+            {
+              "id": "11",
+              "kieu": "chon",
+              "de": "「どようび」を かんじで かくと どれですか。",
+              "luaChon": [
+                "金曜日",
+                "土曜日",
+                "大学",
+                "何時"
+              ],
+              "dapAn": 1,
+              "giaiThich": "どようび (thứ Bảy) viết là 土曜日. Các phương án còn lại là từ khác trong bài 1–3.",
+              "tu": [
+                "土曜日"
+              ]
+            },
+            {
+              "id": "12",
+              "kieu": "chon",
+              "de": "「かいしゃいん」を かんじで かくと どれですか。",
+              "luaChon": [
+                "会社員",
+                "英語",
+                "金曜日",
+                "一人"
+              ],
+              "dapAn": 0,
+              "giaiThich": "かいしゃいん (nhân viên công ty) viết là 会社員. Các phương án còn lại là từ khác trong bài 1–3.",
+              "tu": [
+                "会社員"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 3 — Chọn cách đọc đúng của số tiền, giờ, ngày.",
+          "cau": [
+            {
+              "id": "13",
+              "kieu": "chon",
+              "de": "「1,800円」の よみかたは どれですか。",
+              "luaChon": [
+                "せん きゅうひゃく えん",
+                "せん はちひゃく えん",
+                "せん はっぴゃく えん",
+                "せん ななひゃく えん"
+              ],
+              "dapAn": 2,
+              "giaiThich": "1,800円 = せん はっぴゃく えん. Tách 4 số cuối để đọc 万 (まん); nhớ biến âm 300 さんびゃく · 600 ろっぴゃく · 800 はっぴゃく · 3000 さんぜん · 8000 はっせん.",
+              "tu": [
+                "円"
+              ]
+            },
+            {
+              "id": "14",
+              "kieu": "chon",
+              "de": "「600円」の よみかたは どれですか。",
+              "luaChon": [
+                "ななひゃく えん",
+                "ろっぴゃく えん",
+                "ごひゃく えん",
+                "ろくひゃく えん"
+              ],
+              "dapAn": 1,
+              "giaiThich": "600円 = ろっぴゃく えん. Tách 4 số cuối để đọc 万 (まん); nhớ biến âm 300 さんびゃく · 600 ろっぴゃく · 800 はっぴゃく · 3000 さんぜん · 8000 はっせん.",
+              "tu": [
+                "円"
+              ]
+            },
+            {
+              "id": "15",
+              "kieu": "chon",
+              "de": "「49,800円」の よみかたは どれですか。",
+              "luaChon": [
+                "よんまん きゅうせん きゅうひゃく えん",
+                "よんまん きゅうせん ななひゃく えん",
+                "よんまん きゅうせん はちひゃく えん",
+                "よんまん きゅうせん はっぴゃく えん"
+              ],
+              "dapAn": 3,
+              "giaiThich": "49,800円 = よんまん きゅうせん はっぴゃく えん. Tách 4 số cuối để đọc 万 (まん); nhớ biến âm 300 さんびゃく · 600 ろっぴゃく · 800 はっぴゃく · 3000 さんぜん · 8000 はっせん.",
+              "tu": [
+                "円"
+              ]
+            },
+            {
+              "id": "16",
+              "kieu": "chon",
+              "de": "「ごご 2:00」の よみかたは どれですか。",
+              "luaChon": [
+                "ごぜん にじ",
+                "ごご さんじ",
+                "ごご にじ",
+                "ごご にじはん"
+              ],
+              "dapAn": 2,
+              "giaiThich": "= ごご にじ. Giờ bất quy tắc: 4 giờ よじ, 7 giờ しちじ, 9 giờ くじ; :30 = はん (時 = じ).",
+              "tu": [
+                "時"
+              ]
+            },
+            {
+              "id": "17",
+              "kieu": "chon",
+              "de": "「ごぜん 4:00」の よみかたは どれですか。",
+              "luaChon": [
+                "ごぜん ごじ",
+                "ごぜん よじ",
+                "ごぜん よじはん",
+                "ごぜん よんじ"
+              ],
+              "dapAn": 1,
+              "giaiThich": "= ごぜん よじ. Giờ bất quy tắc: 4 giờ よじ, 7 giờ しちじ, 9 giờ くじ; :30 = はん (時 = じ).",
+              "tu": [
+                "時"
+              ]
+            },
+            {
+              "id": "18",
+              "kieu": "chon",
+              "de": "「10日（ngày 10）」の よみかたは どれですか。",
+              "luaChon": [
+                "ついたち",
+                "とか",
+                "とおか",
+                "じゅうか"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Ngày 10 đọc とおか. Ngày 1–10, 14, 20, 24 đọc bất quy tắc — phải thuộc lòng.",
+              "tu": [
+                "日"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngu-phap",
+      "ten": "Ngữ pháp 文法",
+      "kyNang": "ngu-phap",
+      "phut": 20,
+      "diemToiDa": 40,
+      "nhom": [
+        {
+          "huongDan": "Phần 4 — Chọn trợ từ đúng điền vào（　）.",
+          "cau": [
+            {
+              "id": "19",
+              "kieu": "chon",
+              "de": "ぎんこうは ９じ（　）３じまでです。",
+              "luaChon": [
+                "と",
+                "も",
+                "から",
+                "に"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Ngân hàng mở từ 9 giờ đến 3 giờ. — から ~ まで = từ ~ đến (giờ, ngày, nơi).",
+              "tu": [
+                "から"
+              ]
+            },
+            {
+              "id": "20",
+              "kieu": "chon",
+              "de": "これは わたし（　）ほんです。",
+              "luaChon": [
+                "に",
+                "の",
+                "か",
+                "へ"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Đây là sách của tôi. — の nối hai danh từ = \"của\": わたしの ほん.",
+              "tu": [
+                "の"
+              ]
+            },
+            {
+              "id": "21",
+              "kieu": "chon",
+              "de": "としょかん（　）べんきょうします。",
+              "luaChon": [
+                "か",
+                "まで",
+                "で",
+                "が"
+              ],
+              "dapAn": 2,
+              "giaiThich": "Tôi học ở thư viện. — で = nơi diễn ra hành động (học, ăn, làm việc ở đâu).",
+              "tu": [
+                "で"
+              ]
+            },
+            {
+              "id": "22",
+              "kieu": "chon",
+              "de": "リンさんは がくせいです。マイさん（　）がくせいです。",
+              "luaChon": [
+                "から",
+                "も",
+                "を",
+                "へ"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Linh là sinh viên. Mai cũng là sinh viên. — Câu trước đã nói Linh là sinh viên ⇒ \"cũng\" = も.",
+              "tu": [
+                "も"
+              ]
+            },
+            {
+              "id": "23",
+              "kieu": "chon",
+              "de": "「ぶたにく」は えいご（　）「pork」です。",
+              "luaChon": [
+                "か",
+                "も",
+                "で",
+                "を"
+              ],
+              "dapAn": 2,
+              "giaiThich": "\"Thịt lợn\" tiếng Anh là \"pork\". — Mẫu 「〜」は 〜ご で 「〜」です — で = bằng (ngôn ngữ).",
+              "tu": [
+                "で"
+              ]
+            },
+            {
+              "id": "24",
+              "kieu": "chon",
+              "de": "つくえの うえに ほん（　）あります。",
+              "luaChon": [
+                "と",
+                "は",
+                "まで",
+                "が"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Trên bàn có quyển sách. — 〜に 〜が あります: vật tồn tại đánh dấu bằng が.",
+              "tu": [
+                "が"
+              ]
+            },
+            {
+              "id": "25",
+              "kieu": "chon",
+              "de": "バス（　）がっこうへ いきます。",
+              "luaChon": [
+                "が",
+                "で",
+                "か",
+                "に"
+              ],
+              "dapAn": 1,
+              "giaiThich": "Tôi đi đến trường bằng xe buýt. — で = phương tiện (バスで, でんしゃで). Đi bộ thì あるいて, không có で.",
+              "tu": [
+                "で"
+              ]
+            },
+            {
+              "id": "26",
+              "kieu": "chon",
+              "de": "まいにち ６じ（　）おきます。",
+              "luaChon": [
+                "で",
+                "が",
+                "は",
+                "に"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Hằng ngày tôi dậy lúc 6 giờ. — に đứng sau giờ cụ thể (６じに). Từ không có số như まいにち, あした thì KHÔNG dùng に.",
+              "tu": [
+                "に"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 5 — Chọn từ để hỏi đúng điền vào（　）.",
+          "cau": [
+            {
+              "id": "27",
+              "kieu": "chon",
+              "de": "A：リンさんは（　）ですか。\nB：はたちです。",
+              "luaChon": [
+                "いつ",
+                "どこ",
+                "なんじ",
+                "なんさい"
+              ],
+              "dapAn": 3,
+              "giaiThich": "Điền なんさい: Hỏi tuổi ⇒ なんさい (lịch sự hơn: おいくつ). はたち = 20 tuổi.",
+              "tu": [
+                "なんさい"
+              ]
+            },
+            {
+              "id": "28",
+              "kieu": "chon",
+              "de": "A：トイレは（　）ですか。\nB：あそこです。",
+              "luaChon": [
+                "どこ",
+                "なんじ",
+                "いつ",
+                "なんさい"
+              ],
+              "dapAn": 0,
+              "giaiThich": "Điền どこ: Hỏi nơi chốn ⇒ どこ. どちら (lịch sự) cũng đúng nên không đưa vào lựa chọn.",
+              "tu": [
+                "どこ"
+              ]
+            }
+          ]
+        },
+        {
+          "huongDan": "Phần 6 — Sắp xếp các mảnh thành câu đúng.",
+          "cau": [
+            {
+              "id": "29",
+              "kieu": "sapXep",
+              "de": "Sắp xếp thành câu đúng: \"Đây là sách của tôi.\"",
+              "manh": [
+                "わたしの",
+                "ほん",
+                "これは",
+                "です"
+              ],
+              "dapAn": [
+                "これはわたしのほんです"
+              ],
+              "giaiThich": "Câu đúng: これはわたしのほんです — Đây là sách của tôi. Trật tự cơ bản: chủ đề は → (thời gian) → (phương tiện/nơi) → tân ngữ を → động từ / です.",
+              "tu": [
+                "これは"
+              ]
+            },
+            {
+              "id": "30",
+              "kieu": "sapXep",
+              "de": "Sắp xếp thành câu đúng: \"Tôi đi đến trường bằng xe buýt.\"",
+              "manh": [
+                "がっこうへ",
+                "いきます",
+                "わたしは",
+                "バスで"
+              ],
+              "dapAn": [
+                "わたしはバスでがっこうへいきます",
+                "わたしはがっこうへバスでいきます"
+              ],
+              "giaiThich": "Câu đúng: わたしはバスでがっこうへいきます — Tôi đi đến trường bằng xe buýt. Trật tự cơ bản: chủ đề は → (thời gian) → (phương tiện/nơi) → tân ngữ を → động từ / です.",
+              "tu": [
+                "バスで"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

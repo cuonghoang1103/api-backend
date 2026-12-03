@@ -1777,3 +1777,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** điều kiện đổi thành `grep -qE '"r2Url": *"http'` (thay tệp bằng mv, không sửa chồng tệp đang chạy); gỡ 433 dòng khỏi sổ xong (sao lưu `.bak-0312-mat`) + gỡ khoá ⇒ render lại (giọng giữ nguyên); danh sách `scratchpad/mat-render-0312.txt`.
 - **Ảnh hưởng:** 433 bài (OSG 140, Prisma 60, Observability 55, Node 39, SDN 36, PRJ301 29, OSD 19…) chậm lên web ~1,5 ngày; không mất giọng.
 - **Bài học:** "xong" phải kiểm bằng sản phẩm cuối (URL R2 trả 200), không bằng sự có mặt của một khoá JSON; trước khi xoá máy thuê phải đối chiếu mọi tập nó đánh `ok` đã có video ở nơi bền.
+
+## 03/12/2026 — 44 tập đề thi (SWR/SWT FE·PE·Lab, FER) render LOI "404 de-1.png"
+- **Triệu chứng:** `hang-render-swt-xong.txt` ghi `LOI`; log Remotion: `Error loading image … public/bai/<id>/de-1.png 404`.
+- **Nguyên nhân:** tập lồng lại giọng chỉ còn `giong.wav`+`thoigian.json`; `dieu-phoi-linux/render.sh:98` chỉ bù THƯ MỤC CON từ `/mnt/kioxia/mac-public-bai/<id>/`, bỏ sót tệp lẻ ở gốc (ảnh đề `de-*.png`).
+- **Cách sửa:** thêm `find "$KX" -maxdepth 1 -type f -exec cp -n …` (thay tệp bằng mv); chép bù 435 tệp lẻ cho mọi bài; gỡ dòng LOI + khoá của 43 tập ⇒ render lại (dkr-10-0 còn thiếu 1 ảnh, để soát tay).
+- **Ảnh hưởng:** các bài chữa đề FE/PE/Lab của SWR302/SWT301 + 3 tập FER chưa có video giọng mới; không mất dữ liệu.
+- **Bài học:** bước "bù tài nguyên" phải bù TOÀN BỘ cây thư mục, và LOI cần soát nguyên nhân theo nhóm mỗi giờ chứ không để tích 55 dòng.

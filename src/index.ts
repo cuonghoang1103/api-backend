@@ -76,6 +76,7 @@ const profileRoutes = (await import(path.join(__dirname, 'routes', 'profile.rout
 const classScheduleRoutes = (await import(path.join(__dirname, 'routes', 'classSchedule.routes.js'))).default;
 const hocKyRoutes = (await import(path.join(__dirname, 'routes', 'hocKy.routes.js'))).default;
 const hocTapRoutes = (await import(path.join(__dirname, 'routes', 'hocTap.routes.js'))).default;
+const bangHocRoutes = (await import(path.join(__dirname, 'routes', 'bangHoc.routes.js'))).default;
 const hocLieuRoutes = (await import(path.join(__dirname, 'routes', 'hocLieu.routes.js'))).default; // 24/11/2026: học liệu + tiến độ (CuongMini)
 const userRoutes = (await import(path.join(__dirname, 'routes', 'user.routes.js'))).default;
 const timKiemRoutes = (await import(path.join(__dirname, 'routes', 'timKiem.routes.js'))).default;
@@ -622,6 +623,7 @@ app.use('/api/v1/profile', profileRoutes);
 app.use('/api/v1/class-schedule', classScheduleRoutes);
 app.use('/api/v1/hoc-ky', hocKyRoutes);
 app.use('/api/v1/hoc-tap', hocTapRoutes);
+app.use('/api/v1/bang-hoc', bangHocRoutes);
 app.use('/api/v1/hoc-lieu', hocLieuRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/tim-kiem', timKiemRoutes);

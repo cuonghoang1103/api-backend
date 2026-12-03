@@ -8,10 +8,10 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   Archive, ArrowRight, BookOpen, Briefcase, Cloud, Code2, Cpu, Database, Flame, GraduationCap, Inbox,
-  Languages, LayoutTemplate, Lightbulb, LogIn, Network, PlayCircle, Server, Shield, Sparkles, Wrench, type LucideIcon,
+  Languages, LayoutTemplate, Lightbulb, LogIn, Network, NotebookPen, CheckCircle2, PlayCircle, Server, Shield, Sparkles, Wrench, type LucideIcon,
 } from 'lucide-react';
 import { The, ThanhTienDo, cx } from '@/components/hoc-tap/ui';
-import { bangHocApi, type BangHoc as DuLieu, type KhoaBangHoc, type TrangThaiKhoa } from '@/lib/bang-hoc-api';
+import { bangHocApi, type BangHoc as DuLieu, type KhoaBangHoc, type MucSoTay, type TrangThaiKhoa } from '@/lib/bang-hoc-api';
 import { khoaDu100 } from '@/lib/khoaDu100';
 import { useAuthStore } from '@/store/authStore';
 
@@ -48,7 +48,8 @@ const NHAN_TT: Record<TrangThaiKhoa, { chu: string; lop: string; giai: string }>
 };
 const NHAN_VT = { chinh: 'Lộ trình chính', 'mo-rong': 'Mở rộng', 'de-sau': 'Để sau' } as const;
 
-type Tab = 'courses' | 'academy' | 'tieng-anh' | 'cach-hoc';
+type Tab = 'courses' | 'academy' | 'tieng-anh' | 'so-tay' | 'cach-hoc';
+const CAC_TAB: readonly Tab[] = ['courses', 'academy', 'tieng-anh', 'so-tay', 'cach-hoc'];
 
 function NhanTrangThai({ t }: { t: TrangThaiKhoa }) {
   const n = NHAN_TT[t];
@@ -106,6 +107,7 @@ function HomNay({ d }: { d: DuLieu }) {
         <div className="flex items-center gap-4 text-sm">
           <span className="inline-flex items-center gap-1 text-orange-500"><Flame size={16} /> {d.nhip.chuoiNgay} ngày liên tục</span>
           <span className="text-text-muted">{d.nhip.baiTuanNay} bài trong 7 ngày</span>
+          <span className="text-text-muted">{d.nhip.soTay} trang sổ tay · {d.nhip.tuKiemDat} bài đạt tự kiểm</span>
         </div>
       </div>
       <div className="grid gap-3 md:grid-cols-3">
@@ -272,16 +274,72 @@ function TabCachHoc({ d }: { d: DuLieu }) {
   );
 }
 
+function TabSoTay() {
+  const [trang, setTrang] = useState(1);
+  const [kq, setKq] = useState<{ tong: number; soTrang: number; muc: MucSoTay[] } | null>(null);
+  const [loc, setLoc] = useState('');
+  const [loi, setLoi] = useState('');
+  useEffect(() => { setKq(null); bangHocApi.soTay(trang).then(setKq).catch(() => setLoi('Không tải được sổ tay.')); }, [trang]);
+  if (!kq) return <p className="py-10 text-center text-sm text-text-muted">{loi || 'Đang tải…'}</p>;
+  const q = loc.trim().toLowerCase();
+  const ds = q ? kq.muc.filter((m) => [m.baiHoc, m.khoa, m.hieuGi, m.maChot, m.loiGap].some((x) => x.toLowerCase().includes(q))) : kq.muc;
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-text-muted">{kq.tong} bài đã ghi sổ. Dòng “Lỗi đã gặp” chính là kinh nghiệm của bạn — đọc lại trước khi phỏng vấn.</p>
+        <input value={loc} onChange={(e) => setLoc(e.target.value)} placeholder="Tìm trong trang này…"
+          className="w-56 rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-1.5 text-sm text-text-primary outline-none focus:border-neon-violet" />
+      </div>
+      {kq.tong === 0 && (
+        <The><p className="text-sm text-text-muted">Chưa có trang nào. Mở một bài học, kéo xuống cuối bài là thấy ô <b>Sổ tay 3 dòng</b> và <b>3 câu tự kiểm</b>.</p></The>
+      )}
+      {ds.map((m) => (
+        <The key={m.lessonId}>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <Link href={`/courses/${m.khoaSlug}/learn?lessonId=${m.lessonId}`} className="font-medium text-text-primary hover:underline">{m.baiHoc}</Link>
+            <span className="flex items-center gap-2 text-[11px] text-text-muted">
+              {m.tuKiemDat && <span className="inline-flex items-center gap-1 text-emerald-600"><CheckCircle2 size={12} /> Đạt tự kiểm</span>}
+              {m.khoa} · {new Date(m.capNhat).toLocaleDateString('vi-VN')}
+            </span>
+          </div>
+          {m.hieuGi && <p className="text-sm text-text-primary"><b>Hiểu:</b> {m.hieuGi}</p>}
+          {m.maChot && <pre className="mt-1 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[var(--bg-secondary)] p-2 font-mono text-[12px] text-text-primary">{m.maChot}</pre>}
+          {m.loiGap && <p className="mt-1 text-sm text-text-primary"><b>Lỗi + cách sửa:</b> {m.loiGap}</p>}
+        </The>
+      ))}
+      {kq.soTrang > 1 && (
+        <div className="flex items-center justify-center gap-3 text-sm">
+          <button type="button" disabled={trang <= 1} onClick={() => setTrang(trang - 1)} className="rounded-lg border border-[var(--border-color)] px-3 py-1 disabled:opacity-40">← Trước</button>
+          <span className="text-text-muted">Trang {trang}/{kq.soTrang}</span>
+          <button type="button" disabled={trang >= kq.soTrang} onClick={() => setTrang(trang + 1)} className="rounded-lg border border-[var(--border-color)] px-3 py-1 disabled:opacity-40">Sau →</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function BangHoc() {
   const [d, setD] = useState<DuLieu | null>(null);
   const [loi, setLoi] = useState('');
-  const [tab, setTab] = useState<Tab>('courses');
+  const [tab, setTabState] = useState<Tab>('courses');
   useEffect(() => { bangHocApi.tai().then(setD).catch(() => setLoi('Không tải được bảng học — thử tải lại trang.')); }, []);
+  // ?tab=so-tay (link "Xem cả sổ tay" trong trang học) — đọc một lần lúc vào trang, đổi tab thì ghi lại vào URL.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('tab') as Tab | null;
+    if (t && CAC_TAB.includes(t)) setTabState(t);
+  }, []);
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    const u = new URL(window.location.href);
+    if (t === 'courses') u.searchParams.delete('tab'); else u.searchParams.set('tab', t);
+    window.history.replaceState(null, '', u.toString());
+  };
 
   const tabs = useMemo(() => [
     { id: 'courses' as const, ten: 'Courses', icon: BookOpen },
     { id: 'academy' as const, ten: 'Academy chuyên ngành', icon: GraduationCap },
     { id: 'tieng-anh' as const, ten: 'Tiếng Anh', icon: Languages },
+    { id: 'so-tay' as const, ten: 'Sổ tay', icon: NotebookPen },
     { id: 'cach-hoc' as const, ten: 'Cách học', icon: Lightbulb },
   ], []);
 
@@ -305,6 +363,7 @@ export default function BangHoc() {
       {tab === 'courses' && <TabCourses d={d} />}
       {tab === 'academy' && <TabAcademy d={d} />}
       {tab === 'tieng-anh' && <TabTiengAnh d={d} />}
+      {tab === 'so-tay' && <TabSoTay />}
       {tab === 'cach-hoc' && <TabCachHoc d={d} />}
     </Khung>
   );

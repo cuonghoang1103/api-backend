@@ -176,6 +176,10 @@ export async function tongQuan(userId: number) {
   }
   const bayNgay = new Set(Array.from({ length: 7 }, (_, i) => ngayVN(new Date(homNay.getTime() - i * 86_400_000))));
   const baiTuanNay = ngay.filter((n) => bayNgay.has(n.ngay)).reduce((s, n) => s + n.so, 0);
+  const [soTay, tuKiemDat] = await Promise.all([
+    prisma.lessonSoTay.count({ where: { userId, OR: [{ hieuGi: { not: '' } }, { maChot: { not: '' } }, { loiGap: { not: '' } }] } }),
+    prisma.lessonSoTay.count({ where: { userId, tuKiemDatLuc: { not: null } } }),
+  ]);
 
   const demTrangThai = (ks: KhoaBangHoc[]) => ({
     du: ks.filter((k) => k.trangThai === 'du').length,
@@ -185,7 +189,7 @@ export async function tongQuan(userId: number) {
 
   return {
     homNay: { khoaChinh, baiKeTiep, dangHoc, keTiep },
-    nhip: { chuoiNgay: chuoi, baiTuanNay, theoNgay: ngay },
+    nhip: { chuoiNgay: chuoi, baiTuanNay, theoNgay: ngay, soTay, tuKiemDat },
     giaiDoan: GIAI_DOAN,
     nhanh,
     academy,

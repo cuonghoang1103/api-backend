@@ -38,6 +38,8 @@ import dynamic from 'next/dynamic';
 // Bôi đen → "📝 Lưu vào sổ tay" + mục "Ghi chú của bạn cho bài này".
 // Tải lười, và tự tắt khi chưa đăng nhập — xem LuuVaoSoTay.tsx.
 const LuuVaoSoTay = dynamic(() => import('./LuuVaoSoTay'), { ssr: false });
+// Bảng học (03/12/2026): sổ tay 3 dòng + 3 câu tự kiểm của bài — cũng tải lười, khách không thấy.
+const SoTayTuKiem = dynamic(() => import('./SoTayTuKiem'), { ssr: false });
 
 function formatDuration(seconds: number): string {
   if (!seconds) return '0:00';
@@ -1308,6 +1310,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
               )}
 
               <LuuVaoSoTay courseSlug={slug} lessonId={currentLesson.id} />
+              <SoTayTuKiem lessonId={currentLesson.id} />
 
               {/* Gia sư AI — hỏi bất cứ điều gì về bài đang học (bắt đầu từ đâu,
                   chỗ khó, kiến thức nền, tạo/chữa bài tập, review). Pro-gated. */}

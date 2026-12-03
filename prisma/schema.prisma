@@ -548,6 +548,7 @@ model User {
   // CT Lồng Tiếng (18/11/2026): việc lồng tiếng + mã kết nối app — docs/long-tieng-hop-dong.md
   longTiengViec            LongTiengViec[]           @relation("LongTiengViecNguoi")
   longTiengMaKetNoi        LongTiengMaKetNoi[]       @relation("LongTiengMaKetNoiNguoi")
+  lessonSoTay              LessonSoTay[]
 
   @@index([email], name: "idx_users_email")
   @@map("users")
@@ -1448,6 +1449,9 @@ model Lesson {
   lenhVideo      LessonVideoCommand[]
   videoYeuThich  VideoYeuThich[]       @relation("VideoYeuThichBaiGiang")
   gopY           CourseSuggestion[]
+  // Bảng học (03/12/2026): 3 câu tự kiểm của bài (chung) + sổ tay 3 dòng của từng người.
+  tuKiem         LessonTuKiem?
+  soTay          LessonSoTay[]
 
   @@index([sectionId], name: "idx_lessons_section")
   @@index([isPublished], name: "idx_lessons_published")
@@ -18777,4 +18781,40 @@ model LongTiengMaKetNoi {
 
   @@index([userId], map: "idx_long_tieng_ma_user")
   @@map("long_tieng_ma_ket_noi")
+}
+
+/// Bảng học (03/12/2026) — 3 câu tự kiểm của MỘT bài, AI sinh một lần từ nội dung bài rồi dùng chung cho mọi người.
+/// `cauHoi`: [{ cau, yChinh }] — `yChinh` (ý phải có) chỉ dùng để chấm, không gửi cho người học trước khi chấm.
+model LessonTuKiem {
+  lessonId  Int      @id @map("lesson_id")
+  cauHoi    Json     @map("cau_hoi")
+  model     String?  @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("lesson_tu_kiem")
+}
+
+/// Bảng học (03/12/2026) — sổ tay 3 dòng của một người cho một bài (hiểu gì · code/lệnh mấu chốt · lỗi gặp + cách sửa)
+/// + lần tự kiểm gần nhất (`tuKiem`: [{ traLoi, dat, nhanXet }]). `tuKiemDatLuc` có giá trị = đạt cả 3 câu.
+model LessonSoTay {
+  id           Int       @id @default(autoincrement())
+  userId       Int       @map("user_id")
+  lessonId     Int       @map("lesson_id")
+  hieuGi       String?   @map("hieu_gi") @db.Text
+  maChot       String?   @map("ma_chot") @db.Text
+  loiGap       String?   @map("loi_gap") @db.Text
+  tuKiem       Json?     @map("tu_kiem")
+  tuKiemDatLuc DateTime? @map("tu_kiem_dat_luc")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId], map: "uk_lesson_so_tay_user_lesson")
+  @@index([userId, updatedAt], map: "idx_lesson_so_tay_user_updated")
+  @@index([lessonId], map: "idx_lesson_so_tay_lesson")
+  @@map("lesson_so_tay")
 }

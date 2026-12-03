@@ -25,7 +25,7 @@ export interface BangHoc {
     dangHoc: KhoaBangHoc[];
     keTiep: KhoaBangHoc | null;
   };
-  nhip: { chuoiNgay: number; baiTuanNay: number; theoNgay: Array<{ ngay: string; so: number }> };
+  nhip: { chuoiNgay: number; baiTuanNay: number; theoNgay: Array<{ ngay: string; so: number }>; soTay: number; tuKiemDat: number };
   giaiDoan: Array<{ so: number; ten: string; thoiGian: string }>;
   nhanh: NhanhBangHoc[];
   academy: NhomAcademy[];
@@ -38,6 +38,30 @@ export interface BangHoc {
   };
 }
 
+export interface SoTayBai { hieuGi: string; maChot: string; loiGap: string; capNhat: string | null }
+export interface KetQuaCau { traLoi: string; dat: boolean; nhanXet: string }
+export interface TuKiemBai {
+  cauHoi: Array<{ cau: string; yChinh?: string }>;
+  ketQua: KetQuaCau[] | null;
+  datLuc: string | null;
+}
+export interface MucSoTay {
+  lessonId: number; baiHoc: string; khoaSlug: string; khoa: string;
+  hieuGi: string; maChot: string; loiGap: string; tuKiemDat: boolean; capNhat: string;
+}
+
+const d = <T,>(p: Promise<{ data: { data: T } }>) => p.then((r) => r.data.data);
+/** AI ra câu / chấm có thể mất 20–60 giây; axios mặc định cắt ở 30. */
+const AI = { timeout: 95_000 };
+
 export const bangHocApi = {
-  tai: () => api.get<{ data: BangHoc }>('/bang-hoc').then((r) => r.data.data),
+  tai: () => d<BangHoc>(api.get('/bang-hoc')),
+  soTay: (trang = 1) => d<{ tong: number; trang: number; soTrang: number; muc: MucSoTay[] }>(api.get('/bang-hoc/so-tay', { params: { trang } })),
+  bai: (lessonId: number) => d<{ soTay: SoTayBai; tuKiem: TuKiemBai | null }>(api.get(`/bang-hoc/bai/${lessonId}`)),
+  luuSoTay: (lessonId: number, b: { hieuGi: string; maChot: string; loiGap: string }) =>
+    d<{ capNhat: string }>(api.put(`/bang-hoc/bai/${lessonId}/so-tay`, b)),
+  taoCauHoi: (lessonId: number) => d<{ cauHoi: Array<{ cau: string }> }>(api.post(`/bang-hoc/bai/${lessonId}/tu-kiem/tao`, {}, AI)),
+  cham: (lessonId: number, traLoi: string[]) =>
+    d<{ cauHoi: Array<{ cau: string; yChinh: string }>; ketQua: KetQuaCau[]; datHet: boolean; datLuc: string | null }>(
+      api.post(`/bang-hoc/bai/${lessonId}/tu-kiem/cham`, { traLoi }, AI)),
 };

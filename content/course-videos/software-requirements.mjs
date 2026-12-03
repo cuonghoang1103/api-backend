@@ -119,7 +119,7 @@ export default {
     'swr302-pe25-su26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-25-4b-pe25-state-335fc29e.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-lo-trinh-36a9846f.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-tai-lieu-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-nop-bai-a962cec9.mp4' }, defaultVideoTrack: 'VI'},
-    'swr302-fe27-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-01-fe27-sp26-tron-5aaf2a1c.mp4' }, defaultVideoTrack: 'VI'},
+    'swr302-fe27-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-04-fe27-sp26-phan-4-83c2eb58.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-assignment-ke-hoach-tuan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-05-ke-hoach-tuan-2-9-3ea92f9d.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-tp2-goi-01-vision-scope': { yt: 'mm8sTgoUhRY', credit: 'AltexSoft — Business Requirements Document Explained: Your Blueprint for Project Success', vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-01-tp2-d1-vision-scope-e65496e5.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-tp2-goi-02-use-cases': { yt: 'i3dg99MWLZU', credit: 'LTL Academy — L04 Use Case Description', vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-02-tp2-d2-use-cases-tron-c9afaa38.mp4' }, defaultVideoTrack: 'VI'},
@@ -146,7 +146,7 @@ export default {
     'swr302-18r-3-ch18-barriers-success': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-3a-tron-2864ce4e.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-00-thi-pe-tong-quan-a7a795a5.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-00-thi-fe-tong-quan-783b9012.mp4' }, defaultVideoTrack: 'VI'},
-    'swr302-fe1-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-08-fe1-sp26-phan-4-6b825923.mp4' }, defaultVideoTrack: 'VI'},
-    'swr302-fe2-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-12-fe2-sp26-phan-4-bf605320.mp4' }, defaultVideoTrack: 'VI'},
+    'swr302-fe1-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-07-fe1-sp26-phan-3-676ed842.mp4' }, defaultVideoTrack: 'VI'},
+    'swr302-fe2-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-11-fe2-sp26-phan-3-5e8783f5.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

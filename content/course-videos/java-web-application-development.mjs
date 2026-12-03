@@ -115,6 +115,6 @@ export default {
     'prj301-luyen-pe-3': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-05-luyen-pe-3-diem-sinh-vien-bfd04697.mp4' }, defaultVideoTrack: 'VI'},
     'prj301-cs7-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-27-cs7-on-bai-tap-4ee49422.mp4' }, defaultVideoTrack: 'VI'},
     'prj301-luyen-pe-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-03-luyen-pe-1-thu-vien-1e7c3ab8.mp4' }, defaultVideoTrack: 'VI'},
-    'prj301-slide-cs3-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-09-slide-cs3-1-du-lieu-0f64ecf2.mp4' }, defaultVideoTrack: 'VI'},
+    'prj301-slide-cs3-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-09-slide-cs3-1-du-lieu-6651d996.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

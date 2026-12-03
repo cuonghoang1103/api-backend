@@ -107,9 +107,9 @@ export default {
     'os-17-4-bao-cao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-04-bao-cao-82c6eb25.mp4' }, defaultVideoTrack: 'VI'},
     'os-17-5-container': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-05-container-4ab8f2fa.mp4' }, defaultVideoTrack: 'VI'},
     'os-4-1-pthreads': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-01-c-pthreads-d0a514e2.mp4' }, defaultVideoTrack: 'VI'},
-    'os-13-3-leo-thang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-03-dac-quyen-7cc65093.mp4' }, defaultVideoTrack: 'VI'},
-    'os-14-5-tien-trinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-02-tien-trinh-ba-he-287f5284.mp4' }, defaultVideoTrack: 'VI'},
-    'os-16-4-on-tap-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-01-on-tap-1-55acd384.mp4' }, defaultVideoTrack: 'VI'},
-    'os-16-1-cau-hoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-06-cau-hoi-fcc80412.mp4' }, defaultVideoTrack: 'VI'},
+    'os-13-3-leo-thang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-03-dac-quyen-44bb7605.mp4' }, defaultVideoTrack: 'VI'},
+    'os-14-5-tien-trinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-02-tien-trinh-ba-he-da8c7471.mp4' }, defaultVideoTrack: 'VI'},
+    'os-16-4-on-tap-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-01-on-tap-1-72b8bafe.mp4' }, defaultVideoTrack: 'VI'},
+    'os-16-1-cau-hoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-06-cau-hoi-fc2bc748.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

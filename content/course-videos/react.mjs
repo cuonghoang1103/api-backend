@@ -43,7 +43,7 @@ export default {
     /* ── Chương 3 — Form ── */
     'rx-3-0-slides': { yt: '_QpTQrxzY8A', credit: "Cosden Solutions — The Correct Way to Use Form Data in React" },
     'rx-3-1-controlled': { yt: 'tIdNeoHniEY', credit: "Lama Dev — BEST Ways to Handle and Validate React Forms without a Library", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/03-form/03-02-controlled-fad989e4.mp4' }, defaultVideoTrack: 'VI'},
-    'rx-3-2-react-hook-form': { yt: 'cc_xmawJ8Kg', credit: "Cosden Solutions — React Hook Form - Complete Tutorial (with Zod)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/03-form/03-03-react-hook-form-1ec9bf6e.mp4' }, defaultVideoTrack: 'VI'},
+    'rx-3-2-react-hook-form': { yt: 'cc_xmawJ8Kg', credit: "Cosden Solutions — React Hook Form - Complete Tutorial (with Zod)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/03-form/03-03-react-hook-form-14345084.mp4' }, defaultVideoTrack: 'VI'},
     'rx-3-3-loi': { yt: 'u6PQ5xZAv7Q', credit: "ByteGrad — React Hook Form (+ Zod) - Complete Tutorial", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/03-form/03-04-loi-1939512f.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 4 — Effect ── */
@@ -65,7 +65,7 @@ export default {
     'rx-6-0-slides': { yt: 'lVLz_ASqAio', credit: "Web Dev Simplified — React Query Makes Writing React Code 200% Better", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-01-slide-chuong-6-795d0208.mp4' }, defaultVideoTrack: 'VI'},
     'rx-6-1-fetch': { yt: 'bGzanfKVFeU', credit: "BeJS — Goodbye, useEffect - David Khourshid", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-02-fetch-c5c19b05.mp4' }, defaultVideoTrack: 'VI'},
     'rx-6-2-tanstack': { yt: 'mPaCnwpFvZY', credit: "Austin Davis — TanStack Query - How to become a React Query God", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-03-tanstack-7c505f46.mp4' }, defaultVideoTrack: 'VI'},
-    'rx-6-3-mutation': { yt: 'e74rB-14-m8', credit: "PedroTech — React Query Crash Course - Learn Queries, Mutations, Caching, Optimistic Updates...", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-04-mutation-26ec8cbf.mp4' }, defaultVideoTrack: 'VI'},
+    'rx-6-3-mutation': { yt: 'e74rB-14-m8', credit: "PedroTech — React Query Crash Course - Learn Queries, Mutations, Caching, Optimistic Updates...", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-04-mutation-3cb0ede7.mp4' }, defaultVideoTrack: 'VI'},
     'rx-6-4-loi-api': { yt: 'OQQAv8t3bfc', credit: "Cosden Solutions — Error Handling in React (Complete Tutorial)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-05-loi-api-d5441256.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 7 — Định tuyến và cấu trúc ── */
@@ -115,8 +115,8 @@ export default {
     'rx-13-0-slides': { yt: 'MdvzlDIdQ0o', credit: "Cosden Solutions — Design patterns in React", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-01-slide-chuong-13-379a11b1.mp4' }, defaultVideoTrack: 'VI'},
     'rx-13-1-compound-headless': { yt: 'N_WgBU3S9W8', credit: "Cosden Solutions — Compound Components in React (Design Patterns)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-02-compound-headless-784bb0a5.mp4' }, defaultVideoTrack: 'VI'},
     'rx-13-2-hook-styling': { yt: 'I2Bgi0Qcdvc', credit: "Cosden Solutions — Custom Hooks in React (Design Patterns)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-03-hook-styling-04ed4abf.mp4' }, defaultVideoTrack: 'VI'},
-    'rx-13-3-danh-sach-dai': { yt: 'DBdo7mmuGx4', credit: "Austin Davis — TanStack Virtual - Lightning Fast React Pages", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-04-danh-sach-dai-98f103fb.mp4' }, defaultVideoTrack: 'VI'},
-    'rx-13-4-bao-mat-i18n': { yt: 'fnQdZdxYxrU', credit: "Coding Garden — XSS Explained with React and Vanilla JS Examples | Cross Site Scripting | dangerouslySetInnerHTML", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-05-bao-mat-i18n-f82c46be.mp4' }, defaultVideoTrack: 'VI'},
+    'rx-13-3-danh-sach-dai': { yt: 'DBdo7mmuGx4', credit: "Austin Davis — TanStack Virtual - Lightning Fast React Pages", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-04-danh-sach-dai-dd062974.mp4' }, defaultVideoTrack: 'VI'},
+    'rx-13-4-bao-mat-i18n': { yt: 'fnQdZdxYxrU', credit: "Coding Garden — XSS Explained with React and Vanilla JS Examples | Cross Site Scripting | dangerouslySetInnerHTML", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-05-bao-mat-i18n-cd0d41e5.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 14 — Lên production ── */
     'rx-14-1-xac-thuc': { yt: 'AcYF18oGn6Y', credit: "Cosden Solutions — Authentication in React with JWTs, Access & Refresh Tokens (Complete Tutorial)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-02-xac-thuc-e3356ccc.mp4' }, defaultVideoTrack: 'VI'},

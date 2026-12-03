@@ -45,7 +45,7 @@ export default {
     'git-2-0-slides': { yt: 'UZN7tPC4dHk', credit: "Ben Kadel — Full Git Tutorial (Part 7) - Git Log Fully Explained", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-00-slide-chuong-2-a1aa6a74.mp4' }, defaultVideoTrack: 'VI'},
     'git-2-1-git-log': { yt: '8yjCjakdGQs', credit: "Bogdan Stashchuk — Git log options - oneline, graph, stat | Advanced Git - 02", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-01-git-log-f09037fe.mp4' }, defaultVideoTrack: 'VI'},
     'git-2-2-show-va-diff': { yt: 'UvMJb2eeo6g', credit: "GitKraken — Git Tutorial #33: How to Use Git Diff Between Branches, Commits, and More | Learn Git", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-02-show-va-diff-89bcee39.mp4' }, defaultVideoTrack: 'VI'},
-    'git-2-3-blame-va-pickaxe': { yt: '8uuueHkWy-E', credit: "anthonywritescode — how I use git blame (beginner - intermediate) anthony explains #528", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-03-blame-va-cuoc-chim-952fc0cc.mp4' }, defaultVideoTrack: 'VI'},
+    'git-2-3-blame-va-pickaxe': { yt: '8uuueHkWy-E', credit: "anthonywritescode — how I use git blame (beginner - intermediate) anthony explains #528", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-03-blame-va-cuoc-chim-2bf54306.mp4' }, defaultVideoTrack: 'VI'},
     'git-2-4-bisect': { yt: 'Q-kqm0AgJZ8', credit: "Joshua Morony — Git bisect is insanely good (and so easy)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-04-bisect-f783a224.mp4' }, defaultVideoTrack: 'VI'},
     'git-2-5-dieu-tra-thuc-te': { yt: 'KKeucpfAuuA', credit: "Jim Hester — Using git bisect to pinpoint bugs in your commit history", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-05-dieu-tra-thuc-te-145406d5.mp4' }, defaultVideoTrack: 'VI'},
 
@@ -107,17 +107,17 @@ export default {
     'git-11-0-slides': { yt: 'NUELGzIHT-I', credit: "GitHub — The ultimate beginner's guide to GitHub in 2026", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-00-slide-chuong-11-26dd1dd9.mp4' }, defaultVideoTrack: 'VI'},
     'git-11-1-issue-projects-gh': { yt: 'c67GaAkf1BE', credit: "GitHub — How to use GitHub issues and projects | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-01-issue-projects-gh-dac189ff.mp4' }, defaultVideoTrack: 'VI'},
     'git-11-2-actions': { yt: 'R8_veQiYBjI', credit: "TechWorld with Nana — GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-02-actions-a08f316c.mp4' }, defaultVideoTrack: 'VI'},
-    'git-11-4-bao-mat-kho': { yt: 'zhxXaFzzJYA', credit: "GitHub — Getting started with GitHub security | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-03-bao-mat-kho-tron-5c9c5ad9.mp4' }, defaultVideoTrack: 'VI'},
+    'git-11-4-bao-mat-kho': { yt: 'zhxXaFzzJYA', credit: "GitHub — Getting started with GitHub security | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-03-bao-mat-kho-tron-509a316b.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 12 — Hook, ký commit & tự động hoá ── */
     'git-12-0-slides': { yt: '1OFiiPretCM', credit: "GitGuardian — What are GitHooks? Explained in 5 minutes", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-00-slide-chuong-12-7188fbda.mp4' }, defaultVideoTrack: 'VI'},
     'git-12-1-hooks': { yt: 'ObksvAZyWdo', credit: "GitGuardian — Complete guide to GitHooks - Creating your own pre-commit hooks", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-01-hooks-092d2d73.mp4' }, defaultVideoTrack: 'VI'},
     'git-12-2-ky-commit': { yt: '4166ExAnxmo', credit: "Nick Janetakis — Signing and Verifying Git Commits on the Command Line and GitHub", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-02-ky-commit-a42d9d6b.mp4' }, defaultVideoTrack: 'VI'},
-    'git-12-4-chinh-sach-may-chu': { yt: 'ZTbM-h9RZOo', credit: "Mickey Gousset — Introduction to GitHub Actions - Part 6 - Repository Rulesets", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-03-chinh-sach-may-chu-tron-fbb170f1.mp4' }, defaultVideoTrack: 'VI'},
+    'git-12-4-chinh-sach-may-chu': { yt: 'ZTbM-h9RZOo', credit: "Mickey Gousset — Introduction to GitHub Actions - Part 6 - Repository Rulesets", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-03-chinh-sach-may-chu-tron-43263d68.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 13 — Cứu hộ & Git trong quy trình thật ── */
     'git-13-0-slides': { yt: 'FsSTd4Vcm90', credit: "International PHP Conference — Git: Undoing Things and recovering from Mistakes | Tobias Günther | IPC Spring 2018", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-00-slide-chuong-13-f63ea938.mp4' }, defaultVideoTrack: 'VI'},
-    'git-13-1-cuu-ho': { yt: 'lX9hsdsAeTk', credit: "freeCodeCamp.org — How to Undo Mistakes With Git Using the Command Line", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-01-cuu-ho-tron-7f3e75ba.mp4' }, defaultVideoTrack: 'VI'},
+    'git-13-1-cuu-ho': { yt: 'lX9hsdsAeTk', credit: "freeCodeCamp.org — How to Undo Mistakes With Git Using the Command Line", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-01-cuu-ho-tron-118cb509.mp4' }, defaultVideoTrack: 'VI'},
     'git-13-2-quy-trinh-that': { yt: 'jhtbhSpV5YA', credit: "Ako Dev — How to use GIT when working with a team?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-03-quy-trinh-that-1a7f821f.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 14 — Git hằng ngày trong công cụ: VS Code, giao diện đồ hoạ & cấu hình ── */
@@ -136,10 +136,10 @@ export default {
 
     /* ── Chương 16 — Dự án nhóm cuối khoá: vận hành một dự án nhóm trên GitHub ── */
     'git-16-0-slides': { yt: 'ygqx50-JHEE', credit: "HenrikM Dev — How To Use Git to Collaborate with Others [Git Tutorial]", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-00-slide-chuong-16-1701df1a.mp4' }, defaultVideoTrack: 'VI'},
-    'git-16-1-khoi-tao-repo-nhom': { yt: 'IUgvj0lPYVM', credit: "FullStackWithLawrence — Pro Tips For Setting Up Your GitHub Repo - Part I", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-01-khoi-tao-repo-nhom-tron-96a10418.mp4' }, defaultVideoTrack: 'VI'},
+    'git-16-1-khoi-tao-repo-nhom': { yt: 'IUgvj0lPYVM', credit: "FullStackWithLawrence — Pro Tips For Setting Up Your GitHub Repo - Part I", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-01-khoi-tao-repo-nhom-tron-3c48f9f9.mp4' }, defaultVideoTrack: 'VI'},
     'git-16-2-sprint-mo-phong': { yt: '02aQhH5cNBg', credit: "Kahan Data Solutions — A typical GitHub workflow // what to expect", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-02-sprint-mo-phong-tron-4b60c4c8.mp4' }, defaultVideoTrack: 'VI'},
-    'git-16-3-phat-hanh-hotfix': { yt: '5q75eeEYApk', credit: "Cameron McKenzie — Gitflow Hotfix Branch Example", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-03-phat-hanh-hotfix-tron-ca8f4b80.mp4' }, defaultVideoTrack: 'VI'},
-    'git-16-4-su-co-nhom': { yt: 'FdZecVxzJbk', credit: "Corey Schafer — Git Tutorial: Fixing Common Mistakes and Undoing Bad Commits", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-04-su-co-nhom-tron-984aba84.mp4' }, defaultVideoTrack: 'VI'},
+    'git-16-3-phat-hanh-hotfix': { yt: '5q75eeEYApk', credit: "Cameron McKenzie — Gitflow Hotfix Branch Example", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-03-phat-hanh-hotfix-tron-4ee029ad.mp4' }, defaultVideoTrack: 'VI'},
+    'git-16-4-su-co-nhom': { yt: 'FdZecVxzJbk', credit: "Corey Schafer — Git Tutorial: Fixing Common Mistakes and Undoing Bad Commits", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-04-su-co-nhom-tron-daedc7b0.mp4' }, defaultVideoTrack: 'VI'},
     'git-kd-1-kiem-tra-cai-dat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-01-cai-va-kiem-tra-git-a1e63b9d.mp4' }, defaultVideoTrack: 'VI'},
     'git-kd-2-danh-tinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-02-danh-tinh-git-44058983.mp4' }, defaultVideoTrack: 'VI'},
     'git-kd-3-dang-nhap-github': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-03-dang-nhap-github-13556d50.mp4' }, defaultVideoTrack: 'VI'},
@@ -152,7 +152,7 @@ export default {
     'git-kd-10-noi-ct-work': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-10-noi-ct-work-2f5aa55d.mp4' }, defaultVideoTrack: 'VI'},
     'git-kd-0-slides': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-00-slide-khoi-dong-nhanh-287a358c.mp4' }, defaultVideoTrack: 'VI'},
     'git-18-0-slides': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-00-slide-chuong-18-6dd48f83.mp4' }, defaultVideoTrack: 'VI'},
-    'git-18-1-lo-commit-build': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-01-lo-commit-build-tron-28930533.mp4' }, defaultVideoTrack: 'VI'},
+    'git-18-1-lo-commit-build': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-01-lo-commit-build-tron-a3e87b92.mp4' }, defaultVideoTrack: 'VI'},
     'git-18-2-xung-dot-web-xml': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-02-xung-dot-web-xml-a359f042.mp4' }, defaultVideoTrack: 'VI'},
     'git-18-3-keo-main-va-push-tu-choi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-03-keo-main-va-push-tu-choi-953a1575.mp4' }, defaultVideoTrack: 'VI'},
     'git-18-4-sua-nham-tren-main': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-04-sua-nham-tren-main-275523b1.mp4' }, defaultVideoTrack: 'VI'},

@@ -45,7 +45,7 @@ export default {
     'dsa-10-2-code-sach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-02-code-sach-63e6aa10.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-10-3-test': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-03-test-a0369267.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-11-2-thu-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-02-thu-1-9d37aeff.mp4' }, defaultVideoTrack: 'VI'},
-    'dsa-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-01-bat-dau-tai-day-1-cd4784ae.mp4' }, defaultVideoTrack: 'VI'},
+    'dsa-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-01-bat-dau-tai-day-1-efa7c2e6.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-3-2-queue': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-02-queue-7bfb1e77.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-3-3-linked-list': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-03-linked-list-1169fd8d.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-4-3-khong-gian-dap-an': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-03-khong-gian-dap-an-bcf669be.mp4' }, defaultVideoTrack: 'VI'},
@@ -58,6 +58,6 @@ export default {
     'dsa-11-5-thu-3': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-04-thu-3-d841e9f7.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-11-4-tong-ket': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-05-tong-ket-65351ee9.mp4' }, defaultVideoTrack: 'VI'},
     'dsa-5-1-duyet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-01-duyet-ccb71cdc.mp4' }, defaultVideoTrack: 'VI'},
-    'dsa-4-2-xoay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-02-xoay-9f51736c.mp4' }, defaultVideoTrack: 'VI' },
+    'dsa-4-2-xoay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-02-xoay-9f51736c.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

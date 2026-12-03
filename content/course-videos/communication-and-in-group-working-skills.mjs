@@ -8,7 +8,7 @@ export default {
   defaultVideoTrack: 'YT',
   lessons: {
     // 0.1 — About the course: general communication-skills overview
-    "ssg104-gioi-thieu": { yt: "759ltCNvZNM", credit: "Vinh Giang — 3 Steps To Quickly Improve Your Communication Skills", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-3a16e22a.mp4' }, defaultVideoTrack: 'VI'},
+    "ssg104-gioi-thieu": { yt: "759ltCNvZNM", credit: "Vinh Giang — 3 Steps To Quickly Improve Your Communication Skills", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4' }, defaultVideoTrack: 'VI'},
     // 1.1 — Group vs team & how teams form (Tuckman stages)
     "ssg104-1-1-nhom-doi": { yt: "-RwkZxGPQb8", credit: "The Right Questions — Tuckman's 5 Stages of Team Development (Forming, Storming, Norming, Performing, Re-forming)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-01-dinh-nghia-nhom-doi-tron-6f1cb5d5.mp4' }, defaultVideoTrack: 'VI'},
     // 2.1 — Verbal, nonverbal & listening
@@ -44,8 +44,8 @@ export default {
     'ssg104-b5-l20-nghe-nghiep': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-01-phat-trien-nghe-nghiep-19c51c9e.mp4' }, defaultVideoTrack: 'VI'},
     'ssg104-b5-l21-22-cv': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-02-cv-thu-xin-viec-tron-d704b88b.mp4' }, defaultVideoTrack: 'VI'},
     'ssg104-b5-l23-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-03-chuan-bi-phong-van-tron-0cc5945f.mp4' }, defaultVideoTrack: 'VI'},
-    'ssg104-dieu-kien-qua-mon': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-3a16e22a.mp4' }, defaultVideoTrack: 'VI'},
-    'ssg104-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-3a16e22a.mp4' }, defaultVideoTrack: 'VI'},
-    'ssg104-tai-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-3a16e22a.mp4' }, defaultVideoTrack: 'VI'},
+    'ssg104-dieu-kien-qua-mon': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4' }, defaultVideoTrack: 'VI'},
+    'ssg104-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4' }, defaultVideoTrack: 'VI'},
+    'ssg104-tai-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

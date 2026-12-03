@@ -1784,3 +1784,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `find "$KX" -maxdepth 1 -type f -exec cp -n …` (thay tệp bằng mv); chép bù 435 tệp lẻ cho mọi bài; gỡ dòng LOI + khoá của 43 tập ⇒ render lại (dkr-10-0 còn thiếu 1 ảnh, để soát tay).
 - **Ảnh hưởng:** các bài chữa đề FE/PE/Lab của SWR302/SWT301 + 3 tập FER chưa có video giọng mới; không mất dữ liệu.
 - **Bài học:** bước "bù tài nguyên" phải bù TOÀN BỘ cây thư mục, và LOI cần soát nguyên nhân theo nhóm mỗi giờ chứ không để tích 55 dòng.
+
+## 03/12/2026 — hàng kéo video gốc (keo-video-sau) đứng im 12 giờ
+- **Triệu chứng:** `keo-video-sau.log` không có dòng mới từ 03:32; hàng còn 463 dòng (344 trên VM Azure) dù tiến trình vẫn sống.
+- **Nguyên nhân:** `dieu-phoi-linux/keo-video-sau.sh:43` — máy ở dòng đầu không với tới thì `sleep 60; continue` trên CÙNG dòng; dòng đầu là `gcp2` (VM GCP đã xoá 02/12) ⇒ chờ mãi, chặn mọi dòng sau.
+- **Cách sửa:** máy không với tới ⇒ đẩy dòng xuống cuối hàng + log `?` (thay tệp bằng mv, bản cũ .bak-0312); chuyển 118 dòng gcp2/thue3 sang `keo-video-mat-0312-mayxoa.txt` (các tập đó đã nằm trong đợt render lại 433); chạy lại trong tmux `keo-sau`.
+- **Ảnh hưởng:** video gốc render trên Azure (r2Url null — chưa lên web) không về nhà suốt 12 giờ; không mất vì VM Azure còn sống.
+- **Bài học:** vòng lặp hàng đợi không bao giờ được chờ vô hạn ở phần tử đầu; mọi lượt kiểm giờ phải xem cả log tiến trình nền (mốc giờ dòng cuối), không chỉ "tiến trình còn sống".

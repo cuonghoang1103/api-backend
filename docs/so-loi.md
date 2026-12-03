@@ -1770,3 +1770,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** tách 4 màn (chọn · luyện · kết quả · bảng tiến độ); màn chọn là thẻ to theo hàng (bấm cả thẻ, thanh mức thuộc), thanh "Bắt đầu" dính đáy; màn kết quả có Luyện lại (Enter) · Ôn riêng chữ sai · Chọn hàng khác · Bảng tiến độ; nút "← Chọn lại hàng" trong lượt; đổi màn tự cuộn khung về đầu.
 - **Ảnh hưởng:** chỉ giao diện luyện kana (web + app dùng chung trang); tiến độ localStorage giữ nguyên khoá cũ.
 - **Bài học:** mỗi bài luyện phải có đường VỀ rõ ràng sau khi xong (kết quả ⇒ làm lại / chọn khác), đừng để người học tự cuộn tìm.
+
+## 03/12/2026 — 433 tập "render xong" trên máy GCP nhưng video không bao giờ lên R2 (mất khi xoá VM)
+- **Triệu chứng:** soát DONE thấy Prisma/Observability/OS/Node/SDN/PRJ301… vẫn giọng cũ trên web dù giọng mới đã lồng và `hang-render-swt-xong.txt` ghi `ok`; thư mục bài chỉ có `thong-tin.json` với `"r2Url": null`, không `video.mp4`.
+- **Nguyên nhân:** máy GCP không có `~/.r2-tam.env` ⇒ để video trên VM chờ `keo-video-sau.sh`; `dieu-phoi-linux/render.sh:111` coi là xong khi `grep -q '"r2Url"'` — khớp cả `"r2Url": null` ⇒ đánh `ok`. 02/12 xoá 12 VM ⇒ 433 video mất theo.
+- **Cách sửa:** điều kiện đổi thành `grep -qE '"r2Url": *"http'` (thay tệp bằng mv, không sửa chồng tệp đang chạy); gỡ 433 dòng khỏi sổ xong (sao lưu `.bak-0312-mat`) + gỡ khoá ⇒ render lại (giọng giữ nguyên); danh sách `scratchpad/mat-render-0312.txt`.
+- **Ảnh hưởng:** 433 bài (OSG 140, Prisma 60, Observability 55, Node 39, SDN 36, PRJ301 29, OSD 19…) chậm lên web ~1,5 ngày; không mất giọng.
+- **Bài học:** "xong" phải kiểm bằng sản phẩm cuối (URL R2 trả 200), không bằng sự có mặt của một khoá JSON; trước khi xoá máy thuê phải đối chiếu mọi tập nó đánh `ok` đã có video ở nơi bền.

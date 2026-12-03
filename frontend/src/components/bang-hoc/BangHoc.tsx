@@ -14,10 +14,22 @@ import { The, ThanhTienDo, cx } from '@/components/hoc-tap/ui';
 import { bangHocApi, type BangHoc as DuLieu, type KhoaBangHoc, type MucSoTay, type TrangThaiKhoa } from '@/lib/bang-hoc-api';
 import { khoaDu100 } from '@/lib/khoaDu100';
 import { useAuthStore } from '@/store/authStore';
+import { usePro } from '@/hooks/usePro';
 
 function Khung({ children }: { children: ReactNode }) {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const isHydrated = useAuthStore((s) => s.isHydrated);
+  const { status, isLoading } = usePro();
+  // Trang học riêng của chủ web (03/12): chỉ admin thấy; API cũng chặn bằng requireAdmin.
+  if (isHydrated && isAuthenticated && !isLoading && !status.isAdmin) {
+    return (
+      <div className="flex min-h-[70vh] flex-col items-center justify-center gap-3 px-6 pt-16 text-center">
+        <div className="text-4xl">🔒</div>
+        <h1 className="font-heading text-xl font-bold text-text-primary">Trang riêng</h1>
+        <p className="max-w-sm text-sm text-text-muted">Trang này chỉ dành cho quản trị viên.</p>
+      </div>
+    );
+  }
   if (isHydrated && !isAuthenticated) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-6 pt-16 text-center">

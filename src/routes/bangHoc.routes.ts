@@ -5,13 +5,14 @@
  */
 import { Router, type Request, type Response, type NextFunction } from 'express';
 import { z } from 'zod';
-import { authenticate } from '../middleware/auth.js';
+import { authenticate, requireAdmin } from '../middleware/auth.js';
 import { BadRequestError } from '../middleware/errorHandler.js';
 import { tongQuan } from '../services/bangHoc/bangHoc.service.js';
 import * as soTay from '../services/bangHoc/soTay.service.js';
 
 const router = Router();
-router.use(authenticate);
+// Trang học riêng của chủ web (user dặn 03/12): chỉ ADMIN.
+router.use(authenticate, requireAdmin('ROLE_ADMIN'));
 
 type H = (req: Request) => Promise<unknown>;
 const h = (fn: H) => (req: Request, res: Response, next: NextFunction) => {

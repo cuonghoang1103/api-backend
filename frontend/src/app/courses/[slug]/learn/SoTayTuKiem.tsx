@@ -3,12 +3,13 @@
  * 📝 Sổ tay 3 dòng + ✅ 3 câu tự kiểm của bài (Bảng học, 03/12/2026) — API /api/v1/bang-hoc/bai/:lessonId.
  *
  * Sổ tay tự lưu 1,2 s sau khi ngừng gõ. Câu tự kiểm do AI ra MỘT lần cho mỗi bài (dùng chung), người học tự viết trả
- * lời rồi bấm chấm — "ý phải có" chỉ hiện sau khi chấm. Khách thì không vẽ gì; dữ liệu chỉ tải khi khối được cuộn tới.
+ * lời rồi bấm chấm — "ý phải có" chỉ hiện sau khi chấm. Chỉ admin (khác ⇒ không vẽ gì); dữ liệu chỉ tải khi khối được cuộn tới.
  */
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Loader2, NotebookPen, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
+import { usePro } from '@/hooks/usePro';
 import { bangHocApi, type KetQuaCau, type SoTayBai, type TuKiemBai } from '@/lib/bang-hoc-api';
 
 function loiCua(e: unknown): string {
@@ -24,7 +25,10 @@ const DONG: Array<{ k: keyof Omit<SoTayBai, 'capNhat'>; nhan: string; goiY: stri
 ];
 
 export default function SoTayTuKiem({ lessonId }: { lessonId: number }) {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const dangNhap = useAuthStore((s) => s.isAuthenticated);
+  // Chỉ admin (chủ web) — cùng luật với /bang-hoc (03/12).
+  const laAdmin = usePro().status.isAdmin;
+  const isAuthenticated = dangNhap && laAdmin;
   const ref = useRef<HTMLDivElement>(null);
   const [thay, setThay] = useState(false);
   const [soTay, setSoTay] = useState<SoTayBai | null>(null);

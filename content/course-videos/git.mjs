@@ -25,10 +25,10 @@ export default {
   defaultVideoTrack: 'YT',
   lessons: {
     /* ── Mục 0 — Giới thiệu, Vì sao cần Git, Cài đặt & Cách học ── */
-    'git-0-5-bat-dau-tai-day': { yt: 'sCr_gb8rdEI', credit: "GitHub — Two decades of Git: A conversation with creator Linus Torvalds", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-05-bat-dau-tai-day-4369ac28.mp4' }, defaultVideoTrack: 'VI'},
+    'git-0-5-bat-dau-tai-day': { yt: 'sCr_gb8rdEI', credit: "GitHub — Two decades of Git: A conversation with creator Linus Torvalds", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-05-bat-dau-tai-day-b529f6be.mp4' }, defaultVideoTrack: 'VI'},
     'git-0-6-bat-dau-khi-khong-co-git': { yt: '1JuYQgpbrW0', credit: "Phạm Huy Hoàng — Từ gà tới pro Git và Github trong 20 phút - Tự học Git siêu tốc", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-06-khi-khong-co-git-e781b144.mp4' }, defaultVideoTrack: 'VI'},
-    'git-0-0-slides': { yt: 'r8jQ9hVA2qs', credit: "GitHub — A brief introduction to Git for beginners | GitHub", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-00-slide-muc-0-4a70e2e2.mp4' }, defaultVideoTrack: 'VI'},
-    'git-0-1-gioi-thieu-lo-trinh': { yt: 'zTjRZNkhiEU', credit: "freeCodeCamp.org — Learn Git – Full Course for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-01-gioi-thieu-lo-trinh-092463fe.mp4' }, defaultVideoTrack: 'VI'},
+    'git-0-0-slides': { yt: 'r8jQ9hVA2qs', credit: "GitHub — A brief introduction to Git for beginners | GitHub", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-00-slide-muc-0-59d03603.mp4' }, defaultVideoTrack: 'VI'},
+    'git-0-1-gioi-thieu-lo-trinh': { yt: 'zTjRZNkhiEU', credit: "freeCodeCamp.org — Learn Git – Full Course for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-01-gioi-thieu-lo-trinh-e7d597aa.mp4' }, defaultVideoTrack: 'VI'},
     'git-0-2-van-de-git-giai-quyet': { yt: 'lJu5xwbGgRk', credit: "Computerphile — Git Version Control _final_new_final.new - Computerphile", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-02-van-de-git-giai-quyet-c6c4cb8c.mp4' }, defaultVideoTrack: 'VI'},
     'git-0-3-cai-dat-cau-hinh': { yt: 'AdzKzlp66sQ', credit: "ProgrammingKnowledge — How to Install and Configure Git and GitHub on Windows 11", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-03-cai-dat-cau-hinh-465686f7.mp4' }, defaultVideoTrack: 'VI'},
     'git-0-4-cach-hoc': { yt: 'CvUiKWv2-C0', credit: "Dave Gray — Git Tutorial for Absolute Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-04-cach-hoc-68609235.mp4' }, defaultVideoTrack: 'VI'},
@@ -60,17 +60,17 @@ export default {
     /* ── Chương 4 — Hoàn tác: lưới an toàn ── */
     'git-4-0-slides': { yt: '-JqV3MPWrik', credit: "Tower — How to Undo Mistakes in Git", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-00-slide-chuong-4-8e0e8a78.mp4' }, defaultVideoTrack: 'VI'},
     'git-4-1-ban-do-hoan-tac': { yt: 'Dr1EjJFX86E', credit: "HenrikM Dev — Git Reset vs Revert vs Rebase - Fix Your Mistakes the Right Way", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-01-ban-do-hoan-tac-b0b1f52e.mp4' }, defaultVideoTrack: 'VI'},
-    'git-4-2-reset': { yt: 's1idhUiCk38', credit: "GitKraken — Git Tutorial #34: How to Use Git Reset Soft, Mixed, and Hard | Learn Git", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-02-reset-3c8156b1.mp4' }, defaultVideoTrack: 'VI'},
-    'git-4-3-revert': { yt: 'GytsxgB4-HU', credit: "Philomatics — Undo a git commit - git reset/revert - pushed/not pushed", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-03-revert-6a9154bc.mp4' }, defaultVideoTrack: 'VI'},
-    'git-4-4-reflog': { yt: 'K7-wrGpnqUM', credit: "System Crafters — How to Rescue Your Commits with Git Reflog", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-04-reflog-7728b37e.mp4' }, defaultVideoTrack: 'VI'},
+    'git-4-2-reset': { yt: 's1idhUiCk38', credit: "GitKraken — Git Tutorial #34: How to Use Git Reset Soft, Mixed, and Hard | Learn Git", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-02-reset-e18dd9e0.mp4' }, defaultVideoTrack: 'VI'},
+    'git-4-3-revert': { yt: 'GytsxgB4-HU', credit: "Philomatics — Undo a git commit - git reset/revert - pushed/not pushed", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-03-revert-c4264bc4.mp4' }, defaultVideoTrack: 'VI'},
+    'git-4-4-reflog': { yt: 'K7-wrGpnqUM', credit: "System Crafters — How to Rescue Your Commits with Git Reflog", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-04-reflog-99a3f018.mp4' }, defaultVideoTrack: 'VI'},
     'git-4-5-stash': { yt: 'fXGug4itlTk', credit: "GitKraken — Git Tutorial #15: How to Use Git Stash, Apply, and Pop | Learn Git with GitKraken", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-05-stash-0c4eecce.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 5 — Remote & GitHub ── */
     'git-5-0-slides': { yt: 'Gg4bLk8cGNo', credit: "David Mahler — Introduction to Git - Remotes", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-00-slide-chuong-5-58d06b46.mp4' }, defaultVideoTrack: 'VI'},
     'git-5-1-remote-fetch-pull': { yt: 'T13gDBXarj0', credit: "The Modern Coder — Git Pull vs Fetch: When To Use Each", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-01-remote-fetch-pull-feade100.mp4' }, defaultVideoTrack: 'VI'},
-    'git-5-2-xac-thuc': { yt: 'Lhyu_2iLO8w', credit: "HenrikM Dev — How to Git Clone From GitHub via HTTPS and SSH [2 Ways]", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-02-xac-thuc-839e65ca.mp4' }, defaultVideoTrack: 'VI'},
-    'git-5-3-push': { yt: 'wBc0WcyTtOA', credit: "Cameron McKenzie — Git Set Upstream Example | Learn Branch Management in Git", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-03-push-cd60ef0a.mp4' }, defaultVideoTrack: 'VI'},
-    'git-5-4-fork-upstream': { yt: 'deEYHVpE1c8', credit: "Faraday Academy — Git Forking & Fetch: How to Keep your Fork in Sync with an Upstream Repository", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-04-fork-upstream-cd3e8fc7.mp4' }, defaultVideoTrack: 'VI'},
+    'git-5-2-xac-thuc': { yt: 'Lhyu_2iLO8w', credit: "HenrikM Dev — How to Git Clone From GitHub via HTTPS and SSH [2 Ways]", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-02-xac-thuc-c891600a.mp4' }, defaultVideoTrack: 'VI'},
+    'git-5-3-push': { yt: 'wBc0WcyTtOA', credit: "Cameron McKenzie — Git Set Upstream Example | Learn Branch Management in Git", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-03-push-2e93a020.mp4' }, defaultVideoTrack: 'VI'},
+    'git-5-4-fork-upstream': { yt: 'deEYHVpE1c8', credit: "Faraday Academy — Git Forking & Fetch: How to Keep your Fork in Sync with an Upstream Repository", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-04-fork-upstream-dc92dbba.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 6 — Pull request & code review ── */
     'git-6-0-slides': { yt: 'nCKdihvneS0', credit: "GitHub — How to create a pull request in 4 min | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-00-slide-chuong-6-6f238782.mp4' }, defaultVideoTrack: 'VI'},
@@ -105,7 +105,7 @@ export default {
 
     /* ── Chương 11 — Nền tảng GitHub ── */
     'git-11-0-slides': { yt: 'NUELGzIHT-I', credit: "GitHub — The ultimate beginner's guide to GitHub in 2026", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-00-slide-chuong-11-26dd1dd9.mp4' }, defaultVideoTrack: 'VI'},
-    'git-11-1-issue-projects-gh': { yt: 'c67GaAkf1BE', credit: "GitHub — How to use GitHub issues and projects | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-01-issue-projects-gh-dac189ff.mp4' }, defaultVideoTrack: 'VI'},
+    'git-11-1-issue-projects-gh': { yt: 'c67GaAkf1BE', credit: "GitHub — How to use GitHub issues and projects | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-01-issue-projects-gh-9af9b1ce.mp4' }, defaultVideoTrack: 'VI'},
     'git-11-2-actions': { yt: 'R8_veQiYBjI', credit: "TechWorld with Nana — GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-02-actions-a08f316c.mp4' }, defaultVideoTrack: 'VI'},
     'git-11-4-bao-mat-kho': { yt: 'zhxXaFzzJYA', credit: "GitHub — Getting started with GitHub security | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-03-bao-mat-kho-tron-509a316b.mp4' }, defaultVideoTrack: 'VI'},
 
@@ -129,10 +129,10 @@ export default {
 
     /* ── Chương 15 — GitHub cho sinh viên: hồ sơ, portfolio & mã nguồn mở ── */
     'git-15-0-slides': { yt: 'z8UPAVTh2aE', credit: "Miraya — How To Make Your GitHub Stand Out (Gets You Hired!)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-00-slide-chuong-15-8f9ca811.mp4' }, defaultVideoTrack: 'VI'},
-    'git-15-1-ho-so-github': { yt: 'DWFs6aqknqw', credit: "Magdeline Huang — How to level up your GitHub profile README (Basic to Pro!)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-01-ho-so-github-f1578220.mp4' }, defaultVideoTrack: 'VI'},
-    'git-15-2-github-pages': { yt: 'b2r9Cdvssi0', credit: "GitHub — Getting started with GitHub Pages for beginners | Tutorial", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-02-github-pages-5301c2af.mp4' }, defaultVideoTrack: 'VI'},
-    'git-15-3-student-pack-codespaces': { yt: 'HIVFdN9VGgw', credit: "GitHub — GitHub GitHub Education: free programs, technology, and opportunities available for Students", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-03-student-pack-codespaces-eb5c2aed.mp4' }, defaultVideoTrack: 'VI'},
-    'git-15-4-dong-gop-ma-nguon-mo': { yt: 'WldXhauP024', credit: "GitHub — Getting started with open source contributions for beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-04-dong-gop-ma-nguon-mo-5159ebea.mp4' }, defaultVideoTrack: 'VI'},
+    'git-15-1-ho-so-github': { yt: 'DWFs6aqknqw', credit: "Magdeline Huang — How to level up your GitHub profile README (Basic to Pro!)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-01-ho-so-github-c6e81d4c.mp4' }, defaultVideoTrack: 'VI'},
+    'git-15-2-github-pages': { yt: 'b2r9Cdvssi0', credit: "GitHub — Getting started with GitHub Pages for beginners | Tutorial", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-02-github-pages-38032a00.mp4' }, defaultVideoTrack: 'VI'},
+    'git-15-3-student-pack-codespaces': { yt: 'HIVFdN9VGgw', credit: "GitHub — GitHub GitHub Education: free programs, technology, and opportunities available for Students", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-03-student-pack-codespaces-1ace5bc1.mp4' }, defaultVideoTrack: 'VI'},
+    'git-15-4-dong-gop-ma-nguon-mo': { yt: 'WldXhauP024', credit: "GitHub — Getting started with open source contributions for beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-04-dong-gop-ma-nguon-mo-326b9f5d.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 16 — Dự án nhóm cuối khoá: vận hành một dự án nhóm trên GitHub ── */
     'git-16-0-slides': { yt: 'ygqx50-JHEE', credit: "HenrikM Dev — How To Use Git to Collaborate with Others [Git Tutorial]", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-00-slide-chuong-16-1701df1a.mp4' }, defaultVideoTrack: 'VI'},
@@ -157,7 +157,7 @@ export default {
     'git-18-3-keo-main-va-push-tu-choi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-03-keo-main-va-push-tu-choi-953a1575.mp4' }, defaultVideoTrack: 'VI'},
     'git-18-4-sua-nham-tren-main': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-04-sua-nham-tren-main-275523b1.mp4' }, defaultVideoTrack: 'VI'},
     'git-18-5-tu-merge-khong-review': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-05-tu-merge-khong-review-92401785.mp4' }, defaultVideoTrack: 'VI'},
-    'git-18-6-hoan-tac-merge': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-06-hoan-tac-merge-9e3e3e00.mp4' }, defaultVideoTrack: 'VI'},
+    'git-18-6-hoan-tac-merge': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-06-hoan-tac-merge-03c9f592.mp4' }, defaultVideoTrack: 'VI'},
     'git-18-7-buoi-cuu-ho-nhom': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-07-buoi-cuu-ho-nhom-27940a77.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

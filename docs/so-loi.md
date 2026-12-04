@@ -1798,3 +1798,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** CHUYỂN (rsync --remove-source-files, không xoá) public-bai của 1.200 tập cũ nhất đã ok + không còn trong hàng (≈65 GB, trước 14/11) sang `CUONG FILA/kioxia-chuyen/public-bai-0412/` (danh sách `scratchpad/public-bai-chuyen-0412.txt`); các tập LOI tự được làn nhận lại.
 - **Ảnh hưởng:** ~25 phút render hỏng kéo về; không mất video (VM Azure giữ bản), không ảnh hưởng web.
 - **Bài học:** đo dung lượng theo ĐÍCH THẬT của symlink (`df -h /mnt/kioxia`), không theo `/home`; thêm `/mnt/kioxia` vào lượt kiểm giờ, < 30 GB ⇒ chuyển tiếp public-bai cũ sang FILA. Cần tài nguyên tập cũ để render lại ⇒ chép ngược từ FILA.
+
+## 04/12/2026 — video lồng giọng mới cho bài ĐÃ có video cũ không bao giờ được đẩy R2
+- **Triệu chứng:** soát DONE báo FER202/Git/Web Foundations còn "giọng cũ" dù tập đã render giọng cuong8 từ 20–22/11; 76 tập có `video.mp4` mới mà `thong-tin.json` không có `r2Url`.
+- **Nguyên nhân:** `~/agent-nha/r2/tu-day-r2-nha.mjs` (máy nhà) chỉ đẩy tập khi bài web CHƯA có `vi.url` ("bài web đã có video ⇒ bỏ") ⇒ bản lồng lại giọng của bài đã có video cũ bị bỏ câm; thêm nữa bản `-tron` ghép từ phần cũ không được ghép lại khi phần được lồng giọng mới.
+- **Cách sửa:** đẩy tay 39 tập (bỏ video chữa đề theo luật 31/10) bằng `~/agent-nha/r2/day-0412.sh`; ghép lại tron CSD201 cs2-1 + SWR302 14-01 (`xuat/ghep-phan.mts`) rồi gan-web — commit 67fe5c810 + đợt gắn kế tiếp.
+- **Ảnh hưởng:** ~40 bài trên web vẫn chiếu giọng cũ khó nghe 2 tuần dù bản mới đã có; khoá gần đủ không lên DONE.
+- **Bài học:** soát "đã lên web" phải so cả bản MỚI NHẤT (thời điểm video so với URL web), không chỉ "bài có URL chưa"; lồng giọng lại phần ⇒ phải ghép lại tron.

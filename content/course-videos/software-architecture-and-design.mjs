@@ -101,5 +101,7 @@ export default {
     'swd392-5-2-ai-tools': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-03-cong-cu-ai-kien-truc-thiet-ke-8616cbaf.mp4' }, defaultVideoTrack: 'VI'},
     'swd392-slide-cs5-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-17-do-an-phong-van-1-6156101f.mp4' }, defaultVideoTrack: 'VI'},
     'swd392-luyen-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/09-thi-cuoi-ky/09-02-luyen-pe-phong-kham-truong-110c88d5.mp4' }, defaultVideoTrack: 'VI'},
+    'swd392-6-1-defense': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-01-checklist-project-van-dap-ee8eab42.mp4' }, defaultVideoTrack: 'VI' },
+    'swd392-6-2-exam-question-bank': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-02-on-thi-ngan-hang-cau-hoi-clo-e546501e.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

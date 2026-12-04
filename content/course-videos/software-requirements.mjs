@@ -145,8 +145,8 @@ export default {
     'swr302-3-6-ch7-done-missing': { yt: '1bJpXahTSeU', credit: 'Bridging the Gap - Resources for Business Analysts — How to Avoid Incomplete Business Requirements', vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-06-biet-khi-nao-xong-tron-f8f9b7e3.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-18r-3-ch18-barriers-success': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-3a-tron-2864ce4e.mp4' }, defaultVideoTrack: 'VI'},
     'swr302-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-00-thi-pe-tong-quan-a7a795a5.mp4' }, defaultVideoTrack: 'VI'},
-    'swr302-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-00-thi-fe-tong-quan-783b9012.mp4' }, defaultVideoTrack: 'VI'},
-    'swr302-fe1-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-07-fe1-sp26-phan-3-676ed842.mp4' }, defaultVideoTrack: 'VI'},
-    'swr302-fe2-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-11-fe2-sp26-phan-3-5e8783f5.mp4' }, defaultVideoTrack: 'VI'},
+    'swr302-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-00-thi-fe-tong-quan-4976d17b.mp4' }, defaultVideoTrack: 'VI'},
+    'swr302-fe1-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-08-fe1-sp26-phan-4-ea8d24cd.mp4' }, defaultVideoTrack: 'VI'},
+    'swr302-fe2-sp26-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-12-fe2-sp26-phan-4-ea917fbf.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

@@ -1791,3 +1791,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** máy không với tới ⇒ đẩy dòng xuống cuối hàng + log `?` (thay tệp bằng mv, bản cũ .bak-0312); chuyển 118 dòng gcp2/thue3 sang `keo-video-mat-0312-mayxoa.txt` (các tập đó đã nằm trong đợt render lại 433); chạy lại trong tmux `keo-sau`.
 - **Ảnh hưởng:** video gốc render trên Azure (r2Url null — chưa lên web) không về nhà suốt 12 giờ; không mất vì VM Azure còn sống.
 - **Bài học:** vòng lặp hàng đợi không bao giờ được chờ vô hạn ở phần tử đầu; mọi lượt kiểm giờ phải xem cả log tiến trình nền (mốc giờ dòng cuối), không chỉ "tiến trình còn sống".
+
+## 04/12/2026 — ổ Kioxia máy nhà đầy 100% ⇒ render hỏng "No space left on device"
+- **Triệu chứng:** 13:15–13:40 ba tập OSG (`osg-cs2-on-2`, `osg-cs3-on`, `osg-cs3-2-3`) LOI; log `rsync: [receiver] write failed … lenh.json: No space left on device`, trong khi `df /home` còn 81 GB.
+- **Nguyên nhân:** `~/Videos/CuongThai-KhoaHoc` và `~/vbg-dp/public/bai` là symlink sang `/mnt/kioxia` (ext4 916 GB) — ổ này đầy (public-bai 336 GB + giong-cache 177 GB + video 390 GB); lượt kiểm giờ chỉ đo `/home` + ổ Mac nên không thấy.
+- **Cách sửa:** CHUYỂN (rsync --remove-source-files, không xoá) public-bai của 1.200 tập cũ nhất đã ok + không còn trong hàng (≈65 GB, trước 14/11) sang `CUONG FILA/kioxia-chuyen/public-bai-0412/` (danh sách `scratchpad/public-bai-chuyen-0412.txt`); các tập LOI tự được làn nhận lại.
+- **Ảnh hưởng:** ~25 phút render hỏng kéo về; không mất video (VM Azure giữ bản), không ảnh hưởng web.
+- **Bài học:** đo dung lượng theo ĐÍCH THẬT của symlink (`df -h /mnt/kioxia`), không theo `/home`; thêm `/mnt/kioxia` vào lượt kiểm giờ, < 30 GB ⇒ chuyển tiếp public-bai cũ sang FILA. Cần tài nguyên tập cũ để render lại ⇒ chép ngược từ FILA.

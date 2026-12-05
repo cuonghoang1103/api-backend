@@ -116,5 +116,7 @@ export default {
     'sb-17-3-github-actions-spring': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-03-github-actions-spring-c2819c3b.mp4' }, defaultVideoTrack: 'VI'},
     'sb-18-2-xay-api': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-02-xay-api-ba758f14.mp4' }, defaultVideoTrack: 'VI'},
     'sb-20-3-mongo-query-index': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-03-mongo-query-index-4b9dcd67.mp4' }, defaultVideoTrack: 'VI'},
+    'sb-11-2-mockito': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-02-mockito-5ed938da.mp4' }, defaultVideoTrack: 'VI' },
+    'sb-11-3-mockmvc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-03-mockmvc-45022379.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

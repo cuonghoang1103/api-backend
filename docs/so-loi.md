@@ -1805,3 +1805,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đẩy tay 39 tập (bỏ video chữa đề theo luật 31/10) bằng `~/agent-nha/r2/day-0412.sh`; ghép lại tron CSD201 cs2-1 + SWR302 14-01 (`xuat/ghep-phan.mts`) rồi gan-web — commit 67fe5c810 + đợt gắn kế tiếp.
 - **Ảnh hưởng:** ~40 bài trên web vẫn chiếu giọng cũ khó nghe 2 tuần dù bản mới đã có; khoá gần đủ không lên DONE.
 - **Bài học:** soát "đã lên web" phải so cả bản MỚI NHẤT (thời điểm video so với URL web), không chỉ "bài có URL chưa"; lồng giọng lại phần ⇒ phải ghép lại tron.
+
+## 05/12/2026 — render 2 tập hỏng `Cannot read properties of undefined (reading 'hien')`
+- **Triệu chứng:** làn r1/x1 (máy thuê Azure) báo `agl-6-4 LOI`, `sb-15-2 LOI` sau ~20 phút render; log `out/render-<id>.log` chỉ có TypeError `reading 'hien'`.
+- **Nguyên nhân:** `kichban.ts` của 2 tập bị sửa (soát 26/11 08:23/08:36) SAU khi đã lồng giọng (thoigian.json 06:01/08:32) ⇒ số câu mỗi cảnh lệch (sb-15-2 demob 12≠11; agl-6-4 v3_suco 8≠6, thoathuan_hop 10≠7) ⇒ `giongTu()` ở `src/khung/ThoiGian.tsx:32` gọi `c.hien` trên câu không có.
+- **Cách sửa:** gỡ dòng `ok` ở `hang-giong-xong.txt` + dòng `LOI` ở `hang-render-swt-xong.txt` (có .bak12051742) ⇒ làn giọng đọc lại theo kịch bản mới, render tự nhận khi có `ok` giọng.
+- **Ảnh hưởng:** 2 tập trễ ~1 ngày, tốn ~40 phút máy thuê.
+- **Bài học:** sửa kịch bản tập đã lồng giọng ⇒ phải gỡ `ok` giọng cùng lúc; lỗi `reading 'hien'` = lệch số câu kịch bản ↔ thoigian, đếm `canh[].cau.length` hai bên là ra ngay.

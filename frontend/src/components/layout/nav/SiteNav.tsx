@@ -338,7 +338,7 @@ export default function SiteNav() {
 
           <Link href="/" className={s.brand} aria-label={t.home}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/favicon.png" alt="" width={34} height={34} className={s.brandMark} data-pro={isPro ? 'true' : 'false'} />
+            <img src="/images/logo-avatar.jpg" alt="" width={34} height={34} className={s.brandMark} data-pro={isPro ? 'true' : 'false'} />
             <span className={s.brandWord}>Cuong<b>Thai</b></span>
             {isPro && <span className={`${s.proChip} ${s.hideBelowSm}`}><Crown size={10} aria-hidden />PRO</span>}
           </Link>

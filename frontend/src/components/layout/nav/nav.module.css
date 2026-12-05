@@ -88,10 +88,13 @@
   height: 34px;
   border-radius: 10px;
   object-fit: cover;
-  box-shadow: 0 0 0 1px var(--nv-line);
+  object-position: center 30%;
+  /* vòng trắng mỏng tách ảnh khỏi nền + viền ngoài nhạt (05/12: logo = ảnh đại diện chủ web) */
+  box-shadow: 0 0 0 2px var(--nv-panel, #fff), 0 0 0 3px var(--nv-line);
+  flex-shrink: 0;
 }
 .brandMark[data-pro='true'] {
-  box-shadow: 0 0 0 2px #f5b83d;
+  box-shadow: 0 0 0 2px var(--nv-panel, #fff), 0 0 0 4px #f5b83d;
 }
 .brandWord {
   font-family: var(--font-poppins), 'Poppins', system-ui, sans-serif;

@@ -74,7 +74,7 @@ export default {
 
     /* ── Chương 6 — Pull request & code review ── */
     'git-6-0-slides': { yt: 'nCKdihvneS0', credit: "GitHub — How to create a pull request in 4 min | GitHub for Beginners", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-00-slide-chuong-6-6f238782.mp4' }, defaultVideoTrack: 'VI'},
-    'git-6-1-giai-phau-pr': { yt: 'XmIlJYdBgvc', credit: "Ben Kadel — Full Git Tutorial (Part 6) - Pull Requests & Code Reviews", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-01-giai-phau-pr-62fdff69.mp4' }, defaultVideoTrack: 'VI'},
+    'git-6-1-giai-phau-pr': { yt: 'XmIlJYdBgvc', credit: "Ben Kadel — Full Git Tutorial (Part 6) - Pull Requests & Code Reviews", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-01-giai-phau-pr-2caa32c5.mp4' }, defaultVideoTrack: 'VI'},
     'git-6-2-review': { yt: 'LheeJPkdCu8', credit: "Matt Stauffer — How to Review a Pull Request Like a Senior Developer", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-02-review-bbd5de94.mp4' }, defaultVideoTrack: 'VI'},
     'git-6-3-chien-luoc-merge': { yt: 'rFRtsiQEJZw', credit: "Dev Leonardo — How to Close a Pull Request - Merge Commit vs Squash vs Rebase on GitHub", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-03-chien-luoc-merge-888b2e65.mp4' }, defaultVideoTrack: 'VI'},
     'git-6-4-bao-ve-nhanh': { yt: 'HWRzJKO7C0o', credit: "Swiftful Thinking — How to Add Branch Rules, CodeOwners, Pull Request Templates  | Git & Source Control #11", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-04-bao-ve-nhanh-8b93a950.mp4' }, defaultVideoTrack: 'VI'},

@@ -6,7 +6,7 @@ export default {
   courseSlug: "introduction-to-computer-science",
   defaultVideoTrack: "YT",
   lessons: {
-    "csi104-gioi-thieu": { yt: "O5nskjZ_GoI", credit: "CrashCourse — Early Computing: Crash Course Computer Science #1" },
+    "csi104-gioi-thieu": { yt: "O5nskjZ_GoI", credit: "CrashCourse — Early Computing: Crash Course Computer Science #1", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-c3f23183.mp4' }, defaultVideoTrack: 'VI'},
     "csi104-1-1-von-neumann": { yt: "Ml3-kVYLNr8", credit: "Computerphile — Von Neumann Architecture - Computerphile" },
     "csi104-1-2-the-he-phan-he": { yt: "LN0ucKNX0hc", credit: "CrashCourse — Electronic Computing: Crash Course Computer Science #2" },
     "csi104-1-3-cpu-cycle": { yt: "FZGugFqdr60", credit: "CrashCourse — The Central Processing Unit (CPU): Crash Course Computer Science #7" },
@@ -77,10 +77,11 @@ export default {
     "csi104-3-3-phep-logic": { yt: "jlQmeyce65Q", credit: "Neso Academy — Bitwise Operators in C (Part 1)" },
     "csi104-6-1-thuat-toan": { yt: "cuhLSGGV-1k", credit: "Simplilearn — What Is An Algorithm? | What Exactly Is Algorithm? | Algorithm Basics Explained | Simplilearn" },
     "csi104-6-3-tim-kiem": { yt: "X3xRQ-j_sOI", credit: "MrBrownCS — Linear & Binary Search Algorithms" },
-    "csi104-7-1-dich-chuong-trinh": { yt: "1OukpDfsuXE", credit: "Banchory Academy Live — Machine Code and High level Languages Using Interpreters and Compilers" },
-    "csi104-7-2-paradigm": { yt: "sqV3pL5x8PI", credit: "Computerphile — Programming Paradigms - Computerphile" },
+    "csi104-7-1-dich-chuong-trinh": { yt: "1OukpDfsuXE", credit: "Banchory Academy Live — Machine Code and High level Languages Using Interpreters and Compilers", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/07-ngon-ngu-lap-trinh/07-01-dich-chuong-trinh-43f88bd5.mp4' }, defaultVideoTrack: 'VI'},
+    "csi104-7-2-paradigm": { yt: "sqV3pL5x8PI", credit: "Computerphile — Programming Paradigms - Computerphile", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/07-ngon-ngu-lap-trinh/07-02-paradigm-a22f9003.mp4' }, defaultVideoTrack: 'VI'},
     "csi104-10-2-truy-cap-tep": { yt: "aruUAN9lYU4", credit: "Casey Cole — File Access Methods (OS)" },
     "csi104-11-1-csdl-la-gi": { yt: "hRulZhTtUTg", credit: "IBM Technology — What is a Database?" },
     "csi104-12-3-dao-duc": { yt: "b2SoQwjB9VU", credit: "Learners Coach — Introduction To Computer Ethics | Privacy and Security" },
+    'csi104-tai-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-04-tai-lieu-da552ed8.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

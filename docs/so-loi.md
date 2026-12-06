@@ -1826,3 +1826,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `touch hang-render.dung-linux-{w1..d1}` + `systemctl --user stop vbg-render@{w1..d1}`, nhả khoá 8 tập; chuyển 49 khoá cũ sang `scratchpad/_khoa-cu-0512/render/<id>-0112`; bật thêm làn nhà `vbg-render@r3`; `az-het-dung` cho az-het2.sh.
 - **Ảnh hưởng:** ~57 tập chậm render 5 giờ tới 4 ngày; deploy đợt cuối 05/12 không đủ tập.
 - **Bài học:** máy thuê bị tắt/xoá ⇒ phải dừng làn + nhả khoá CÙNG LÚC; lượt kiểm hằng giờ phải soát "tập đang làm đứng yên > 2 giờ" và "khoá render không có làn nào giữ", không chỉ `is-active` của unit.
+
+## 06/12/2026 — dọn cache giọng làm vỡ cặp json/wav ⇒ nst-11-6 LOI `ENOENT …/giong/cache/<khoá>.wav`
+- **Triệu chứng:** 01:40 06/12 tập nst-11-6 ghi `LOI` vào `hang-giong-xong.txt`, log báo `ENOENT … giong/cache/2f2886914c5a9149.wav`.
+- **Nguyên nhân:** lượt dọn 21:35 05/12 (mục "72 tập kẹt hàng lồng giọng") chuyển 44 tệp `.wav` RỖNG sang `_cache-hong-0512/rong` nhưng `.json` cùng khoá KHÔNG rỗng nên ở lại; `giong/lam-giong.mts` thấy json ⇒ coi là trúng cache ⇒ mở wav không có.
+- **Cách sửa:** chuyển 9 json mồ côi (có json, không wav) sang `_cache-hong-0512/rong/*.json.mo-coi`; gỡ dòng LOI (.bak12060145) + `rmdir giong-khoa/nst-11-6` ⇒ làn đọc lại.
+- **Ảnh hưởng:** 1 tập trễ ~1 giờ; không mất dữ liệu (mọi tệp chỉ chuyển chỗ).
+- **Bài học:** cache là CẶP json+wav — dọn thì chuyển nguyên cặp theo khoá, rồi soát lại "json không wav" và "wav không json" bằng một vòng lặp trước khi để làn chạy tiếp.
+
+## 06/12/2026 — giọng tiếng Nhật hỏng `Azure TTS 401` ⇒ chuyển VOICEVOX ở máy nhà
+- **Triệu chứng:** từ 01:14 06/12 vòng `giong-nhat-mac.sh` báo `jp-b8-0 LOI`, `jp-b8-kj LOI`; log `giong/lam-giong-<id>.log`: `Error: Azure TTS 401:` cả 3 lượt. Tập nào mọi câu Nhật đã có cache thì vẫn qua (jp-b4-p3 OK 02:21).
+- **Nguyên nhân:** gói Azure for Students hết 100 $ (~18:10 05/12) ⇒ subscription `ReadOnlyDisabledSubscription` ⇒ khoá Speech (F0, miễn phí) cũng bị từ chối; `video-bai-giang/giong/doc-nhat.mts` chỉ có một nhà cung cấp là Azure.
+- **Cách sửa:** VOICEVOX engine 0.26.2 (docker `voicevox`, CPU, `--cpus 4`, 127.0.0.1:50021 ở linux-nha) + đường hầm Mac `claude-scratch-ae6/vv-ham.sh`; `doc-nhat.mts`: Azure 401/403 ⇒ ghi cờ `cache-nhat/_azure-het` rồi đọc bằng VOICEVOX (cache `vv-*.wav`, `NHAT_TTS=voicevox|azure` để ép); giọng nu=No.7 アナウンス, nam=玄野武宏… (`GIONG_VV`); `cho-mac4.sh` chạy lại các tập LOI khi hai vòng Mac xong.
+- **Ảnh hưởng:** ~45 tập Dekiru/JPD chờ đọc tiếng Nhật; tập mới có giọng Nhật khác giọng Azure cũ (nhãn trên hình vẫn ghi Nanami/Keita); điều khoản VOICEVOX yêu cầu ghi "VOICEVOX:<nhân vật>" ở mô tả video.
+- **Bài học:** dịch vụ "miễn phí" nằm trong subscription trả trước chết cùng subscription — hết tín dụng cloud phải soát MỌI dịch vụ dùng chung tài khoản đó (VM, Speech, Storage…), không chỉ VM.
+
+## 06/12/2026 — Mac mất người dùng uid 501 (giao diện sập) ⇒ 39 tập Nhật + 2 làn Gemini hỏng câm; làn render r1 treo 12 giờ
+- **Triệu chứng:** ~06:59–12:10 06/12 mọi lệnh ssh/scp từ Mac báo `No user exists for uid 501` ⇒ `giong-nhat-mac*.sh` ghi 39 LOI liền (mỗi tập 1–2 phút); sau khi đăng nhập lại, làn agy cũ (background-jobs, llm-apps) báo `tls: failed to verify certificate: x509: OSStatus -26276` 318 lần; máy nhà `.dang-lam-linux-r1` đứng ở lxb-14-0 từ 23:46 05/12, log render dừng 00:23 với lỗi websocket mà tiến trình `lam-bai.mts` không thoát.
+- **Nguyên nhân:** phiên đăng nhập macOS (WindowServer/opendirectory) sập ⇒ tiến trình đang chạy mất tra cứu người dùng + keychain/trust; Mac KHÔNG khởi động lại (uptime 6 ngày) nên tiến trình cũ vẫn sống nhưng vô dụng. r1: `render.sh` không có hạn giờ cho một tập ⇒ Chrome/Remotion chết giữa chừng là làn treo vô hạn.
+- **Cách sửa:** chạy lại 39 tập (`giong-nhat-mac4.sh`, danh sách = id chưa có dòng ok trên máy nhà); `touch dung` 2 làn agy cũ rồi bật lại từ shell mới (đồng thời bỏ `khong-cc.bat` ⇒ Gemini soạn, Claude soát); `systemctl --user restart vbg-render@r1`.
+- **Ảnh hưởng:** ~5 giờ mất giọng Nhật + 2 làn soạn; r1 mất 12 giờ render; đợt gắn web + deploy hẹn 07:43 chạy trễ tới trưa.
+- **Bài học:** sau mọi sự cố Mac phải kiểm cả tiến trình CÒN SỐNG (thử ssh/agy từ chính nó), không chỉ đếm tiến trình; lượt kiểm hằng giờ soát "tập đang render đứng > 2 giờ" (đã ghi ở mục 05/12 mà chưa áp cho làn nhà).

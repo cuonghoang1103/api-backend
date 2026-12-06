@@ -23,8 +23,10 @@ import { useTranslation } from '@/context/LocaleContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuthStore } from '@/store/authStore';
 import AcademyBackground from '@/components/academy/AcademyBackground';
+import { useUiV2 } from '@/lib/useUiV2';
 import { CHU, chonNgonNgu, khopTuKhoa, type BoChu, type CheDoXem, type NgonNgu } from './chu';
 import { TheHocTiep, TheKhoa } from './KhoaHoc';
+import TrangV2 from './v2/TrangV2';
 import s from './chuongTrinh.module.css';
 
 const CHE_DO: CheDoXem[] = ['lo-trinh', 'chuyen-nganh', 'tat-ca'];
@@ -52,6 +54,7 @@ export default function ChuongTrinhClient({ banDau, trangThaiDau, daiApp }: {
   const router = useRouter();
   const pathname = usePathname();
   const { resolvedTheme } = useTheme();
+  const uiV2 = useUiV2();
   // Nền sao của Academy chỉ vẽ ở giao diện tối, và chỉ sau khi gắn (canvas đọc kích thước cửa sổ).
   const [daGan, setDaGan] = useState(false);
   useEffect(() => setDaGan(true), []);
@@ -130,6 +133,34 @@ export default function ChuongTrinhClient({ banDau, trangThaiDau, daiApp }: {
 
   const coLoc = Boolean(tuKhoa || capDo || (xem !== 'lo-trinh' && chuyenNganh));
   const xoaLoc = () => { setOTim(''); setTuKhoa(''); setCapDo(''); setChuyenNganh(''); };
+
+  if (uiV2) {
+    return (
+      <TrangV2
+        duLieu={duLieu}
+        c={c}
+        nn={nn}
+        xem={xem}
+        setXem={setXem}
+        oTim={oTim}
+        setOTim={setOTim}
+        capDo={capDo}
+        setCapDo={setCapDo}
+        chuyenNganh={chuyenNganh}
+        setChuyenNganh={setChuyenNganh}
+        tatCa={tatCa}
+        khop={khop}
+        cacNganh={cacNganh}
+        dangHoc={dangHoc}
+        coLoc={coLoc}
+        xoaLoc={xoaLoc}
+        loi={loi}
+        tai={tai}
+        daDangNhap={daDangNhap}
+        daiApp={daiApp}
+      />
+    );
+  }
 
   return (
     <div className={`${s.goc} min-h-screen pb-20 pt-20 sm:pt-24`}>

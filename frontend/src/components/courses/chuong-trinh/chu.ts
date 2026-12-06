@@ -48,11 +48,13 @@ export const CHU = {
     gio: (giay: number) => dinhGio(giay, 'vi'),
     sapRaMat: 'Sắp ra mắt',
     tuChonTieuDe: 'Môn tự chọn · Sắp ra mắt',
+    tuChonNgan: 'Môn tự chọn',
     tuChonMoTa: 'Khung chương trình đã sẵn — mục lục từng phần, từng bài. Nội dung mở dần khi soạn xong; chưa đăng ký được.',
     khung: (phan: number, bai: number) => `${phan} phần · ${bai} bài dự kiến`,
     khoaMoi: 'Khoá mới',
     khoaMoiMoTa: 'Khoá vừa ra mắt, chưa xếp vào học kỳ nào. Học độc lập được ngay.',
     ketQua: (n: number) => `${n} khoá khớp`,
+    ketQuaTatCa: (a: number, b: number) => (b > 0 ? `${a} khoá · ${b} sắp ra mắt` : `${a} khoá`),
     khongCo: 'Không có khoá nào khớp bộ lọc.',
     boLocXoa: 'Xoá bộ lọc',
     loi: 'Chưa tải được chương trình đào tạo.',
@@ -80,6 +82,11 @@ export const CHU = {
     tiepTuc: 'Tiếp tục',
     daXong: 'Đã học xong',
     ketQuaTimLoTrinh: 'Kết quả theo lộ trình',
+    trangChu: 'CuongThai',
+    soKhoaNgan: 'khoá',
+    soBaiNgan: 'bài',
+    denHocKy: 'Đến học kỳ',
+    daXongTrenTong: (a: number, b: number) => `${a}/${b} đã xong`,
   },
   en: {
     duongDan: 'Courses',
@@ -113,11 +120,16 @@ export const CHU = {
     gio: (giay: number) => dinhGio(giay, 'en'),
     sapRaMat: 'Coming soon',
     tuChonTieuDe: 'Electives · Coming soon',
+    tuChonNgan: 'Electives',
     tuChonMoTa: 'The syllabus is ready — every part and lesson is listed. Content opens as it is finished; enrolment is not open yet.',
     khung: (phan: number, bai: number) => `${phan} parts · ${bai} planned lessons`,
     khoaMoi: 'New courses',
     khoaMoiMoTa: 'Recently launched and not yet placed in a term. Each one stands on its own.',
     ketQua: (n: number) => `${n} ${n === 1 ? 'course matches' : 'courses match'}`,
+    ketQuaTatCa: (a: number, b: number) =>
+      b > 0
+        ? `${a} ${a === 1 ? 'course' : 'courses'} · ${b} coming soon`
+        : `${a} ${a === 1 ? 'course' : 'courses'}`,
     khongCo: 'No course matches these filters.',
     boLocXoa: 'Clear filters',
     loi: 'The curriculum could not be loaded.',
@@ -145,6 +157,11 @@ export const CHU = {
     tiepTuc: 'Continue',
     daXong: 'Completed',
     ketQuaTimLoTrinh: 'Matches by term',
+    trangChu: 'CuongThai',
+    soKhoaNgan: 'courses',
+    soBaiNgan: 'lessons',
+    denHocKy: 'Jump to term',
+    daXongTrenTong: (a: number, b: number) => `${a}/${b} completed`,
   },
 } as const;
 
@@ -175,4 +192,22 @@ export function khopTuKhoa(m: MonChuongTrinh, tuKhoa: string): boolean {
   if (!k) return true;
   const hay = boDau([m.title, m.shortDescription, m.courseCode, m.slug, m.categoryName].filter(Boolean).join(' '));
   return k.split(/\s+/).every((tu) => hay.includes(tu));
+}
+
+const TEN_NGANH: Record<string, { vi: string; en: string }> = {
+  frontend: { vi: 'Frontend', en: 'Frontend' },
+  devops: { vi: 'DevOps & Vận hành', en: 'DevOps & Operations' },
+  'cs-fundamentals': { vi: 'Nền tảng khoa học máy tính', en: 'Computer science fundamentals' },
+  career: { vi: 'Nghề nghiệp', en: 'Career' },
+  languages: { vi: 'Ngôn ngữ lập trình', en: 'Programming languages' },
+  backend: { vi: 'Backend', en: 'Backend' },
+  ai: { vi: 'AI & Tự động hoá', en: 'AI & Automation' },
+  databases: { vi: 'Cơ sở dữ liệu', en: 'Databases' },
+  security: { vi: 'Bảo mật', en: 'Security' },
+  'content-creation': { vi: 'Sáng tạo nội dung', en: 'Content creation' },
+};
+
+export function tenNganh(slug: string | null | undefined, ten: string | null | undefined, nn: NgonNgu): string {
+  if (slug && TEN_NGANH[slug]) return TEN_NGANH[slug][nn];
+  return (ten && ten.trim()) || CHU[nn].chuyenNganhKhac;
 }

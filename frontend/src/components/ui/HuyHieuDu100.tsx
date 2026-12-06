@@ -8,6 +8,7 @@
  */
 import { BadgeCheck } from 'lucide-react';
 import { khoaDu100 } from '@/lib/khoaDu100';
+import { Badge } from './Badge';
 
 const MAU = {
   xanh: {
@@ -26,11 +27,32 @@ const MAU = {
   },
 } as const;
 
-export default function HuyHieuDu100({ slug, className = '' }: { slug: string | null | undefined; className?: string }) {
+export default function HuyHieuDu100({
+  slug,
+  bien = 'anh',
+  className = '',
+}: {
+  slug: string | null | undefined;
+  bien?: 'anh' | 'phang';
+  className?: string;
+}) {
   const k = khoaDu100(slug);
   if (!k) return null;
   const m = MAU[k.mau];
   const tip = `${m.tip} — kiểm ngày ${k.ngay}${k.ghiChu ? ` · ${k.ghiChu}` : ''}`;
+  if (bien === 'phang') {
+    return (
+      <Badge
+        tone={k.mau === 'xanh' ? 'success' : 'danger'}
+        title={tip}
+        aria-label={m.aria}
+        className={className}
+      >
+        <BadgeCheck size={13} aria-hidden />
+        Done
+      </Badge>
+    );
+  }
   return (
     <span
       title={tip}

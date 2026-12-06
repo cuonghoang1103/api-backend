@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 import type { ChuongTrinhDaoTao } from '@/types';
@@ -36,6 +37,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Reco
   // Link cũ: ?tab=academy (tab FPTU Academy của trang cũ) ⇒ trang Academy riêng; ?tab=lo-trinh ⇒ mặc định.
   if (lay('tab') === 'academy') redirect('/academy');
 
+  const lang = (cookies().get('locale')?.value ?? 'en') === 'vi' ? 'vi' : 'en';
   const banDau = await layChuongTrinh();
   return (
     <ChuongTrinhClient
@@ -44,7 +46,12 @@ export default async function CoursesPage({ searchParams }: { searchParams: Reco
       daiApp={
         <DaiQuangBa
           site={CTCOURSES_SITE}
-          loiMoi="Học tiếp trên iPhone, iPad: video bài học, Code Lab chấm ngay, phòng thi có đồng hồ, phỏng vấn thử với AI và vở Apple Pencil — cùng tài khoản, cùng tiến độ với web."
+          lang={lang}
+          loiMoi={
+            lang === 'en'
+              ? 'Keep learning on iPhone and iPad: lesson videos, Code Lab with instant grading, timed exam rooms, AI mock interviews and an Apple Pencil notebook — same account, same progress as the web.'
+              : 'Học tiếp trên iPhone, iPad: video bài học, Code Lab chấm ngay, phòng thi có đồng hồ, phỏng vấn thử với AI và vở Apple Pencil — cùng tài khoản, cùng tiến độ với web.'
+          }
         />
       }
     />

@@ -773,7 +773,7 @@ RSS sau 1.5 giây      : 213 MB</div>
 </div>
 
 <div class="pitfall">
-<p><strong>Three things that look like defences and are not.</strong> (1) A regex on the URL — <code>http://127.1</code>, <code>http://[::1]</code>, <code>http://2130706433</code> and <code>http://localhost.evil.example</code> all resolve to loopback and defeat naive string checks; parse with <code>new URL()</code> instead. (2) A timeout on the regex — JavaScript is single-threaded, there is nothing to interrupt the running <code>RegExp</code>; the only real timeout is running it in a worker thread. (3) Trusting that <code>JSON.parse</code> "cleans" input — it happily produces an object with <code>__proto__</code> as an own key, as measured above.</p>
+<p><strong>Three things that look like defences and are not.</strong> (1) A regex on the URL — <code>http://127.1</code>, <code>http://[::1]</code>, <code>http://2130706433</code> and <code>http://localhost.evil.example</code> all resolve to loopback and defeat naive string checks; parse with <code>new URL()</code> instead. (2) A timeout around the regex — a <code>setTimeout</code> or <code>Promise.race</code> cannot fire while the <code>RegExp</code> is running, because JavaScript is single-threaded; a real timeout needs a watchdog outside the running code: a worker thread you can terminate (the usual choice), or <code>vm</code>'s <code>timeout</code> option (measured: <code>ERR_SCRIPT_EXECUTION_TIMEOUT</code> after ~100 ms). (3) Trusting that <code>JSON.parse</code> "cleans" input — it happily produces an object with <code>__proto__</code> as an own key, as measured above.</p>
 </div>
 
 <a class="link-card codelab" href="/code-lab/typescript${REF}#module-570" target="_blank" rel="noopener">
@@ -927,7 +927,7 @@ RSS sau 1.5 giây      : 213 MB</div>
 </div>
 
 <div class="pitfall">
-<p><strong>Ba thứ trông như lớp phòng thủ mà không phải.</strong> (1) Một regex trên URL — <code>http://127.1</code>, <code>http://[::1]</code>, <code>http://2130706433</code> và <code>http://localhost.evil.example</code> đều trỏ về loopback và qua mặt kiểu kiểm chuỗi ngây thơ; hãy phân tích bằng <code>new URL()</code>. (2) Đặt timeout cho regex — JavaScript đơn luồng, không có gì để ngắt một <code>RegExp</code> đang chạy; timeout thật sự duy nhất là chạy nó trong worker thread. (3) Tin rằng <code>JSON.parse</code> "làm sạch" đầu vào — nó vui vẻ tạo ra object có <code>__proto__</code> làm khoá của chính nó, như đã đo ở trên.</p>
+<p><strong>Ba thứ trông như lớp phòng thủ mà không phải.</strong> (1) Một regex trên URL — <code>http://127.1</code>, <code>http://[::1]</code>, <code>http://2130706433</code> và <code>http://localhost.evil.example</code> đều trỏ về loopback và qua mặt kiểu kiểm chuỗi ngây thơ; hãy phân tích bằng <code>new URL()</code>. (2) Đặt timeout bọc quanh regex — <code>setTimeout</code> hay <code>Promise.race</code> không thể chạy khi <code>RegExp</code> đang chạy, vì JavaScript đơn luồng; timeout thật cần một "người canh" nằm ngoài đoạn mã đang chạy: một worker thread mà bạn có thể huỷ (cách thường dùng), hoặc tuỳ chọn <code>timeout</code> của <code>vm</code> (đo thật: <code>ERR_SCRIPT_EXECUTION_TIMEOUT</code> sau ~100 ms). (3) Tin rằng <code>JSON.parse</code> "làm sạch" đầu vào — nó vui vẻ tạo ra object có <code>__proto__</code> làm khoá của chính nó, như đã đo ở trên.</p>
 </div>
 
 <a class="link-card codelab" href="/code-lab/typescript${REF}#module-570" target="_blank" rel="noopener">

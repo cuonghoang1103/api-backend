@@ -273,7 +273,7 @@ join    : /var/www/uploads</div>
 buffer length : 9 bytes
 hex           : 58696e206368c3a06f
 base64        : WGluIGNow6Bv</div>
-<p>Eight characters, nine bytes. The culprit is <code>à</code>: in UTF-8 an ASCII character costs 1 byte, but Vietnamese accented letters cost 2 (and emoji cost 4). <code>'à'</code> is the two bytes <code>c3 a0</code>.</p>
+<p>Eight characters, nine bytes. The culprit is <code>à</code>: in UTF-8 an ASCII character costs 1 byte, but Vietnamese accented letters cost 2 or 3 (<code>à</code> is 2, <code>ệ</code> is 3) and emoji cost 4. <code>'à'</code> is the two bytes <code>c3 a0</code>.</p>
 
 <h3>Cut in the wrong place and the text breaks</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> n <span class="tok-keyword">of</span> [<span class="tok-number">6</span>, <span class="tok-number">7</span>, <span class="tok-number">8</span>, <span class="tok-number">9</span>])
@@ -355,7 +355,7 @@ Buffer.<span class="tok-function">concat</span>([a, b]);                <span cl
 độ dài buffer : 9 byte
 dạng hex      : 58696e206368c3a06f
 dạng base64   : WGluIGNow6Bv</div>
-<p>Tám ký tự, chín byte. Thủ phạm là chữ <code>à</code>: trong UTF-8 một ký tự ASCII tốn 1 byte, nhưng chữ cái tiếng Việt có dấu tốn 2 byte (còn emoji tốn 4). Chữ <code>'à'</code> chính là hai byte <code>c3 a0</code>.</p>
+<p>Tám ký tự, chín byte. Thủ phạm là chữ <code>à</code>: trong UTF-8 một ký tự ASCII tốn 1 byte, nhưng chữ cái tiếng Việt có dấu tốn 2 hoặc 3 byte (<code>à</code> 2 byte, <code>ệ</code> 3 byte), còn emoji tốn 4. Chữ <code>'à'</code> chính là hai byte <code>c3 a0</code>.</p>
 
 <h3>Cắt sai chỗ là hỏng chữ</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> n <span class="tok-keyword">of</span> [<span class="tok-number">6</span>, <span class="tok-number">7</span>, <span class="tok-number">8</span>, <span class="tok-number">9</span>])
@@ -466,7 +466,7 @@ lines: 6000000 | time: 2544 ms</div>
   <div class="kv"><span class="k">createReadStream</span><span class="v">120 MB peak · 2544 ms</span></div>
   <div class="kv"><span class="k">Verdict</span><span class="v">The stream used a third of the memory AND finished faster — it starts working on the first chunk while the disk is still delivering the rest.</span></div>
 </div>
-<div class="callout danger">Now scale it up. Ten users uploading a 348 MB file at once: the buffered version needs ~3.5 GB of RAM and the container dies with an out-of-memory kill. The streaming version stays flat. And there is a hard ceiling anyway — a single Buffer cannot exceed roughly 2 GB, so <code>readFile</code> on a larger file throws no matter how much RAM you have.</div>
+<div class="callout danger">Now scale it up. Ten users uploading a 348 MB file at once: the buffered version needs ~3.5 GB of RAM and the container dies with an out-of-memory kill. The streaming version stays flat. And there is a hard ceiling anyway — <code>fs.readFile</code> / <code>readFileSync</code> refuse any file over 2 GiB (<code>ERR_FS_FILE_TOO_LARGE</code>), no matter how much RAM you have. (The limit belongs to <code>fs</code>, not to Buffer: on 64-bit Node 22 a single Buffer can be far larger.)</div>
 
 <h3>The four kinds of stream</h3>
 <div class="lz-flow">
@@ -569,7 +569,7 @@ số dòng: 6000000 | thời gian: 2544 ms</div>
   <div class="kv"><span class="k">createReadStream</span><span class="v">đỉnh 120 MB · 2544 ms</span></div>
   <div class="kv"><span class="k">Kết luận</span><span class="v">Stream dùng một phần ba bộ nhớ VÀ còn xong sớm hơn — nó bắt tay xử lý khúc đầu tiên trong lúc ổ đĩa vẫn đang giao phần còn lại.</span></div>
 </div>
-<div class="callout danger">Giờ nhân quy mô lên. Mười người cùng upload file 348 MB một lúc: cách nạp-hết-vào-RAM cần khoảng 3,5 GB bộ nhớ và container bị hệ điều hành giết vì hết RAM. Cách stream thì vẫn phẳng lì. Mà dù sao cũng có một trần cứng — một Buffer đơn lẻ không vượt quá được khoảng 2 GB, nên <code>readFile</code> trên file lớn hơn sẽ ném lỗi bất kể máy bạn nhiều RAM cỡ nào.</div>
+<div class="callout danger">Giờ nhân quy mô lên. Mười người cùng upload file 348 MB một lúc: cách nạp-hết-vào-RAM cần khoảng 3,5 GB bộ nhớ và container bị hệ điều hành giết vì hết RAM. Cách stream thì vẫn phẳng lì. Mà dù sao cũng có một trần cứng — <code>fs.readFile</code> / <code>readFileSync</code> từ chối mọi file lớn hơn 2 GiB (<code>ERR_FS_FILE_TOO_LARGE</code>), bất kể máy bạn nhiều RAM cỡ nào. (Trần này là của <code>fs</code>, không phải của Buffer: trên Node 22 bản 64-bit, một Buffer đơn lẻ có thể lớn hơn thế nhiều.)</div>
 
 <h3>Bốn loại stream</h3>
 <div class="lz-flow">

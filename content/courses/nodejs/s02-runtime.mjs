@@ -228,7 +228,7 @@ process.<span class="tok-function">nextTick</span>(() =&gt; <span class="tok-fun
 [6] setImmediate   — check phase
 [5] setTimeout 0   — timers phase</div>
 <p>Read it carefully. All synchronous code finishes <strong>first</strong> — always. Then nextTick. Then microtasks. Only then does the loop start turning. And notice the last two came out in the "wrong" order…</p>
-<div class="pitfall"><strong>ES module trap.</strong> Save the same code as <code>.mjs</code> (ES module, which is what we use from chapter 5 on) and the order becomes <code>[1] [2] [4] [3] [5] [6]</code>: the Promise runs <em>before</em> <code>nextTick</code>. Reason: an ES module's top-level code itself runs inside a microtask, so the microtask queue is still being drained when <code>nextTick</code> gets its turn. In a CommonJS <code>.js</code>/<code>.cjs</code> file, <code>nextTick</code> wins. Measured on Node 22.23.3.</div>
+<div class="pitfall"><strong>ES module trap.</strong> Save the same code as <code>.mjs</code> (ES module, which is what we use from chapter 5 on) and the first four lines become <code>[1] [2] [4] [3]</code>: the Promise runs <em>before</em> <code>nextTick</code>. (The last two, <code>[5]</code> and <code>[6]</code>, can still come out in either order, exactly as in the next section.) Reason: an ES module's top-level code itself runs inside a microtask, so the microtask queue is still being drained when <code>nextTick</code> gets its turn. In a CommonJS <code>.js</code>/<code>.cjs</code> file, <code>nextTick</code> wins. Measured on Node 22.23.3.</div>
 
 <h3>setTimeout(0) vs setImmediate: genuinely unpredictable</h3>
 <p>Run the same two lines many times and the answer is not fixed. We ran them 300 times on a fast machine: <code>immediate</code> came first 292 times and <code>timeout</code> came first 8 times. It is not a coin flip, but you cannot predict which one you will get on any single run:</p>
@@ -319,7 +319,7 @@ process.<span class="tok-function">nextTick</span>(() =&gt; <span class="tok-fun
 [6] setImmediate   — pha check
 [5] setTimeout 0   — pha timers</div>
 <p>Hãy đọc kỹ. Toàn bộ code đồng bộ chạy xong <strong>trước tiên</strong> — luôn luôn. Rồi tới nextTick. Rồi microtask. Chỉ sau đó vòng lặp mới bắt đầu quay. Và để ý hai dòng cuối ra "sai" thứ tự…</p>
-<div class="pitfall"><strong>Bẫy ES module.</strong> Lưu đúng đoạn mã đó thành <code>.mjs</code> (ES module, thứ ta dùng từ chương 5 trở đi) thì thứ tự thành <code>[1] [2] [4] [3] [5] [6]</code>: Promise chạy <em>trước</em> <code>nextTick</code>. Lý do: bản thân mã cấp cao nhất của ES module chạy bên trong một microtask, nên hàng đợi microtask vẫn đang được xả khi tới lượt <code>nextTick</code>. Với file CommonJS <code>.js</code>/<code>.cjs</code> thì <code>nextTick</code> thắng. Đo thật trên Node 22.23.3.</div>
+<div class="pitfall"><strong>Bẫy ES module.</strong> Lưu đúng đoạn mã đó thành <code>.mjs</code> (ES module, thứ ta dùng từ chương 5 trở đi) thì bốn dòng đầu thành <code>[1] [2] [4] [3]</code>: Promise chạy <em>trước</em> <code>nextTick</code>. (Hai dòng cuối <code>[5]</code> và <code>[6]</code> vẫn có thể ra theo thứ tự nào cũng được, y như mục ngay sau đây.) Lý do: bản thân mã cấp cao nhất của ES module chạy bên trong một microtask, nên hàng đợi microtask vẫn đang được xả khi tới lượt <code>nextTick</code>. Với file CommonJS <code>.js</code>/<code>.cjs</code> thì <code>nextTick</code> thắng. Đo thật trên Node 22.23.3.</div>
 
 <h3>setTimeout(0) vs setImmediate: thật sự không đoán được</h3>
 <p>Chạy đúng hai dòng đó nhiều lần thì kết quả không cố định. Chúng tôi chạy 300 lần trên một máy nhanh: <code>immediate</code> ra trước 292 lần, <code>timeout</code> ra trước 8 lần. Không phải tung đồng xu 50/50, nhưng bạn không thể đoán được lần chạy cụ thể nào sẽ ra gì:</p>
@@ -427,7 +427,7 @@ immediate timeout</div>
 
 <h3>Both queues drain before any timer</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">let</span> n = <span class="tok-number">0</span>;
-<span class="tok-function">setTimeout</span>(() =&gt; <span class="tok-function">console.log</span>(<span class="tok-string">'does setTimeout still get to run?'</span>), <span class="tok-number">0</span>);
+<span class="tok-function">setTimeout</span>(() =&gt; { <span class="tok-function">console.log</span>(<span class="tok-string">'does setTimeout still get to run?'</span>); <span class="tok-function">console.log</span>(<span class="tok-string">'nextTick ran:'</span>, n, <span class="tok-string">'times'</span>); }, <span class="tok-number">0</span>);
 
 <span class="tok-keyword">function</span> <span class="tok-function">recurse</span>() { <span class="tok-keyword">if</span> (++n &lt; <span class="tok-number">1e6</span>) process.<span class="tok-function">nextTick</span>(recurse); }
 <span class="tok-function">recurse</span>();
@@ -435,7 +435,7 @@ immediate timeout</div>
 <div class="out">queued a million nextTicks
 does setTimeout still get to run?
 nextTick ran: 1000000 times</div>
-<p>All one million nextTicks ran <strong>before</strong> the timer callback — the loop never reached the timers phase until the queue was empty. Here it finished in a few milliseconds so the timer still fired. Make the recursion unbounded, though, and the queue never empties: the timer never runs, no I/O is ever polled, and the process is frozen while using 100% CPU.</p>
+<p>All one million nextTicks ran <strong>before</strong> the timer callback — the loop never reached the timers phase until the queue was empty. Here the chain ended (after about 64 ms on our machine) so the timer still fired. Make the recursion unbounded, though, and the queue never empties: the timer never runs, no I/O is ever polled, and the process is frozen while using 100% CPU.</p>
 <div class="pitfall">A <code>process.nextTick</code> that schedules itself with no exit condition is one of the few ways to hang Node completely — no error, no crash, just a dead process that answers nothing. Recursion inside microtasks (a <code>.then()</code> that re-queues itself forever) does the same.</div>
 
 <h3>nextTick vs Promise: which to use</h3>
@@ -495,7 +495,7 @@ nextTick ran: 1000000 times</div>
 
 <h3>Cả hai hàng đợi đều xả xong trước mọi timer</h3>
 <pre><code class="language-javascript"><span class="tok-keyword">let</span> n = <span class="tok-number">0</span>;
-<span class="tok-function">setTimeout</span>(() =&gt; <span class="tok-function">console.log</span>(<span class="tok-string">'setTimeout còn chạy được không?'</span>), <span class="tok-number">0</span>);
+<span class="tok-function">setTimeout</span>(() =&gt; { <span class="tok-function">console.log</span>(<span class="tok-string">'setTimeout còn chạy được không?'</span>); <span class="tok-function">console.log</span>(<span class="tok-string">'nextTick đã chạy:'</span>, n, <span class="tok-string">'lần'</span>); }, <span class="tok-number">0</span>);
 
 <span class="tok-keyword">function</span> <span class="tok-function">recurse</span>() { <span class="tok-keyword">if</span> (++n &lt; <span class="tok-number">1e6</span>) process.<span class="tok-function">nextTick</span>(recurse); }
 <span class="tok-function">recurse</span>();
@@ -503,7 +503,7 @@ nextTick ran: 1000000 times</div>
 <div class="out">đã xếp 1 triệu nextTick vào hàng đợi
 setTimeout còn chạy được không?
 nextTick đã chạy: 1000000 lần</div>
-<p>Cả một triệu nextTick chạy <strong>trước</strong> callback của timer — vòng lặp không hề chạm tới pha timers cho tới khi hàng đợi rỗng. Ở đây nó xong trong vài mili giây nên timer vẫn kịp chạy. Nhưng cho vòng đệ quy chạy vô hạn thì hàng đợi không bao giờ rỗng: timer không bao giờ chạy, không I/O nào được thăm dò, và tiến trình đóng băng trong khi ngốn 100% CPU.</p>
+<p>Cả một triệu nextTick chạy <strong>trước</strong> callback của timer — vòng lặp không hề chạm tới pha timers cho tới khi hàng đợi rỗng. Ở đây chuỗi nextTick có điểm dừng (khoảng 64 ms trên máy chúng tôi) nên timer vẫn được chạy. Nhưng cho vòng đệ quy chạy vô hạn thì hàng đợi không bao giờ rỗng: timer không bao giờ chạy, không I/O nào được thăm dò, và tiến trình đóng băng trong khi ngốn 100% CPU.</p>
 <div class="pitfall">Một <code>process.nextTick</code> tự xếp lại chính nó mà không có điều kiện dừng là một trong số ít cách làm treo Node hoàn toàn — không lỗi, không sập, chỉ là một tiến trình chết lâm sàng không trả lời gì cả. Đệ quy trong microtask (một <code>.then()</code> tự xếp lại mình mãi mãi) cũng y hệt.</div>
 
 <h3>nextTick hay Promise: dùng cái nào</h3>
@@ -578,9 +578,17 @@ nextTick đã chạy: 1000000 lần</div>
 }, <span class="tok-number">100</span>);
 
 <span class="tok-function">setTimeout</span>(() =&gt; {
+  <span class="tok-function">console.log</span>(<span class="tok-string">'→ heavy computation started (synchronous)...'</span>);
+  <span class="tok-keyword">const</span> t = Date.<span class="tok-function">now</span>();
   <span class="tok-keyword">let</span> s = <span class="tok-number">0</span>;
   <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; <span class="tok-number">3e9</span>; i++) s += i;    <span class="tok-comment">// CPU-bound, synchronous</span>
-}, <span class="tok-number">300</span>);</code></pre>
+  <span class="tok-function">console.log</span>(<span class="tok-string">'→ finished after'</span>, Date.<span class="tok-function">now</span>() - t, <span class="tok-string">'ms'</span>);
+}, <span class="tok-number">300</span>);
+
+<span class="tok-function">setTimeout</span>(() =&gt; {
+  <span class="tok-function">console.log</span>(<span class="tok-string">'→ heartbeat was LATE by up to:'</span>, max, <span class="tok-string">'ms'</span>);
+  <span class="tok-function">clearInterval</span>(beat);
+}, <span class="tok-number">3800</span>);</code></pre>
 <div class="out">→ heavy computation started (synchronous)...
 → finished after 2871 ms
 → heartbeat was LATE by up to: 2873 ms</div>
@@ -591,7 +599,7 @@ nextTick đã chạy: 1000000 lần</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">Blocking (bad)</span><span class="v">Big loops, JSON.parse on a huge payload, synchronous crypto, regex backtracking, <code>fs.readFileSync</code>, image processing in-process.</span></div>
   <div class="kv"><span class="k">Not blocking (fine)</span><span class="v">Anything you <code>await</code>: database queries, HTTP calls, async file reads. Waiting is free.</span></div>
-  <div class="kv"><span class="k">Sneaky</span><span class="v">A regex on user input can backtrack exponentially — a 30-character string can hang the loop for minutes. This is a real denial-of-service class (ReDoS).</span></div>
+  <div class="kv"><span class="k">Sneaky</span><span class="v">A regex on user input can backtrack exponentially — a string of about 30 characters already hangs the loop for seconds (7 s measured in our run), and every extra character roughly doubles that. This is a real denial-of-service class (ReDoS).</span></div>
 </div>
 
 <h3>The hidden thread pool</h3>
@@ -691,9 +699,17 @@ h.<span class="tok-function">enable</span>();
 }, <span class="tok-number">100</span>);
 
 <span class="tok-function">setTimeout</span>(() =&gt; {
+  <span class="tok-function">console.log</span>(<span class="tok-string">'→ bắt đầu tính toán nặng (đồng bộ)...'</span>);
+  <span class="tok-keyword">const</span> t = Date.<span class="tok-function">now</span>();
   <span class="tok-keyword">let</span> s = <span class="tok-number">0</span>;
   <span class="tok-keyword">for</span> (<span class="tok-keyword">let</span> i = <span class="tok-number">0</span>; i &lt; <span class="tok-number">3e9</span>; i++) s += i;    <span class="tok-comment">// nặng CPU, đồng bộ</span>
-}, <span class="tok-number">300</span>);</code></pre>
+  <span class="tok-function">console.log</span>(<span class="tok-string">'→ tính xong sau'</span>, Date.<span class="tok-function">now</span>() - t, <span class="tok-string">'ms'</span>);
+}, <span class="tok-number">300</span>);
+
+<span class="tok-function">setTimeout</span>(() =&gt; {
+  <span class="tok-function">console.log</span>(<span class="tok-string">'→ nhịp tim bị trễ TỐI ĐA:'</span>, max, <span class="tok-string">'ms'</span>);
+  <span class="tok-function">clearInterval</span>(nhip);
+}, <span class="tok-number">3800</span>);</code></pre>
 <div class="out">→ bắt đầu tính toán nặng (đồng bộ)...
 → tính xong sau 2871 ms
 → nhịp tim bị trễ TỐI ĐA: 2873 ms</div>
@@ -704,7 +720,7 @@ h.<span class="tok-function">enable</span>();
 <div class="kv-grid">
   <div class="kv"><span class="k">Chặn (xấu)</span><span class="v">Vòng lặp lớn, JSON.parse một payload khổng lồ, crypto đồng bộ, regex quay lui, <code>fs.readFileSync</code>, xử lý ảnh ngay trong tiến trình.</span></div>
   <div class="kv"><span class="k">Không chặn (ổn)</span><span class="v">Mọi thứ bạn <code>await</code>: truy vấn database, gọi HTTP, đọc file bất đồng bộ. Chờ đợi là miễn phí.</span></div>
-  <div class="kv"><span class="k">Ngấm ngầm</span><span class="v">Một regex chạy trên dữ liệu người dùng nhập có thể quay lui theo cấp số nhân — một chuỗi 30 ký tự đủ làm treo vòng lặp hàng phút. Đây là một loại tấn công từ chối dịch vụ có thật (ReDoS).</span></div>
+  <div class="kv"><span class="k">Ngấm ngầm</span><span class="v">Một regex chạy trên dữ liệu người dùng nhập có thể quay lui theo cấp số nhân — một chuỗi khoảng 30 ký tự đã đủ làm treo vòng lặp vài giây (đo thật: 7 s), và mỗi ký tự thêm vào làm thời gian tăng gần gấp đôi. Đây là một loại tấn công từ chối dịch vụ có thật (ReDoS).</span></div>
 </div>
 
 <h3>Thread pool ẩn</h3>
@@ -821,6 +837,7 @@ h.<span class="tok-function">enable</span>();
 parentPort.<span class="tok-function">postMessage</span>(s);
 
 <span class="tok-comment">// main.js — heartbeat still running, same as before</span>
+<span class="tok-keyword">const</span> { Worker } = <span class="tok-function">require</span>(<span class="tok-string">'node:worker_threads'</span>);
 <span class="tok-keyword">const</span> w = <span class="tok-keyword">new</span> <span class="tok-function">Worker</span>(<span class="tok-string">'./worker.js'</span>);
 w.<span class="tok-function">on</span>(<span class="tok-string">'message'</span>, () =&gt; <span class="tok-function">console.log</span>(<span class="tok-string">'worker finished'</span>));</code></pre>
 <div class="out">→ handing heavy work to a worker...
@@ -918,6 +935,7 @@ w.<span class="tok-function">on</span>(<span class="tok-string">'message'</span>
 parentPort.<span class="tok-function">postMessage</span>(s);
 
 <span class="tok-comment">// main.js — nhịp tim vẫn chạy, y như thí nghiệm trước</span>
+<span class="tok-keyword">const</span> { Worker } = <span class="tok-function">require</span>(<span class="tok-string">'node:worker_threads'</span>);
 <span class="tok-keyword">const</span> w = <span class="tok-keyword">new</span> <span class="tok-function">Worker</span>(<span class="tok-string">'./worker.js'</span>);
 w.<span class="tok-function">on</span>(<span class="tok-string">'message'</span>, () =&gt; <span class="tok-function">console.log</span>(<span class="tok-string">'worker xong'</span>));</code></pre>
 <div class="out">→ giao việc nặng cho worker...

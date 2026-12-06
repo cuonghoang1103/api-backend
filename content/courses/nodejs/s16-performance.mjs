@@ -1172,7 +1172,8 @@ app.get('/__heap', (req, res) =&gt; {
   res.json({ file: f });
 });
 // or from outside, with no code change:
-//   kill -USR2 &lt;pid&gt;    (enables the debugger)  → Chrome DevTools → Memory → Take snapshot</code></pre>
+//   kill -USR1 &lt;pid&gt;    (opens the inspector on 127.0.0.1:9229)  → Chrome DevTools → Memory → Take snapshot
+//   (NOT -USR2: Node has no default handler for it, so it simply kills the process)</code></pre>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-n">1</span><span class="lz-t">Take a heap snapshot right after startup</span><span class="lz-d">this is your baseline</span></div>
@@ -1187,7 +1188,7 @@ app.get('/__heap', (req, res) =&gt; {
 <h3>Heap limits and the OOM kill</h3>
 <div class="kv-grid">
   <div class="kv"><span>The default heap ceiling</span><b>4,144MB on this machine. Node 22 also reads the CONTAINER limit: measured in node:22-alpine, --memory=512m gives a 259MB heap and --memory=2g gives 1.048MB — about half</b></div>
-  <div class="kv"><span>--max-old-space-size=512</span><b>Hitting the ceiling → Node throws and prints a stack trace. YOU KNOW why</b></div>
+  <div class="kv"><span>--max-old-space-size=512</span><b>Hitting the ceiling → Node crashes with FATAL ERROR: … JavaScript heap out of memory (exit 134; it is not a catchable exception). YOU KNOW why</b></div>
   <div class="kv"><span>Memory OUTSIDE the heap fills the container</span><b>Buffers, native modules, or a heap flag set above the container limit → the kernel kills it with SIGKILL, exit 137, and NO log at all (measured: 128m container, RSS 161MB, heapUsed 4MB, exit 137)</b></div>
   <div class="kv"><span>The rule</span><b>Set the heap to ≈75% of the container limit. Leave room for Buffers, sockets and stacks — they live OUTSIDE the heap</b></div>
 </div>
@@ -1222,7 +1223,7 @@ app.get('/__heap', (req, res) =&gt; {
   <div class="kv"><span class="k">LRU cache</span><span class="v">A capped cache that evicts least-recently-used entries.</span></div>
   <div class="kv"><span class="k">Listener leak</span><span class="v">Listeners added per request and never removed.</span></div>
   <div class="kv"><span class="k">Heap snapshot</span><span class="v">A capture of live objects for diffing.</span></div>
-  <div class="kv"><span class="k">OOM kill</span><span class="v">The process killed when it exceeds the heap limit.</span></div>
+  <div class="kv"><span class="k">OOM kill</span><span class="v">The kernel killing the process (SIGKILL, exit 137) when it exceeds the container's memory limit. Hitting the V8 heap limit is a different death: FATAL ERROR, exit 134.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
@@ -1307,7 +1308,8 @@ app.get('/__heap', (req, res) =&gt; {
   res.json({ file: f });
 });
 // hoặc từ bên ngoài, không cần sửa code:
-//   kill -USR2 &lt;pid&gt;    (bật debugger)  → Chrome DevTools → Memory → Take snapshot</code></pre>
+//   kill -USR1 &lt;pid&gt;    (mở inspector ở 127.0.0.1:9229)  → Chrome DevTools → Memory → Take snapshot
+//   (KHÔNG phải -USR2: Node không có xử lý mặc định cho nó, nên nó giết luôn tiến trình)</code></pre>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-n">1</span><span class="lz-t">Chụp ảnh heap khi vừa khởi động xong</span><span class="lz-d">đây là mốc so sánh</span></div>
@@ -1322,7 +1324,7 @@ app.get('/__heap', (req, res) =&gt; {
 <h3>Trần heap và cú giết vì hết bộ nhớ</h3>
 <div class="kv-grid">
   <div class="kv"><span>Trần heap mặc định</span><b>4.144MB trên máy này. Node 22 còn đọc giới hạn CONTAINER: đo trong node:22-alpine, --memory=512m cho heap 259MB, --memory=2g cho 1.048MB — khoảng một nửa</b></div>
-  <div class="kv"><span>--max-old-space-size=512</span><b>Chạm trần → Node ném lỗi và in stack trace. BẠN BIẾT vì sao</b></div>
+  <div class="kv"><span>--max-old-space-size=512</span><b>Chạm trần → Node sập với FATAL ERROR: … JavaScript heap out of memory (exit 134; không phải exception bắt được bằng try/catch). BẠN BIẾT vì sao</b></div>
   <div class="kv"><span>Bộ nhớ NGOÀI heap làm đầy container</span><b>Buffer, module native, hoặc cờ heap đặt cao hơn giới hạn container → kernel giết bằng SIGKILL, exit 137, KHÔNG có log gì (đo: container 128m, RSS 161MB, heapUsed 4MB, exit 137)</b></div>
   <div class="kv"><span>Quy tắc</span><b>Đặt heap ≈ 75% giới hạn container. Chừa chỗ cho Buffer, socket, stack — chúng nằm NGOÀI heap</b></div>
 </div>
@@ -1357,7 +1359,7 @@ app.get('/__heap', (req, res) =&gt; {
   <div class="kv"><span class="k">Cache LRU</span><span class="v">Một cache có trần trục xuất mục ít-dùng-gần-nhất.</span></div>
   <div class="kv"><span class="k">Rò rỉ listener</span><span class="v">Listener thêm mỗi request và không bao giờ gỡ.</span></div>
   <div class="kv"><span class="k">Heap snapshot</span><span class="v">Một bản chụp object sống để diff.</span></div>
-  <div class="kv"><span class="k">OOM kill</span><span class="v">Tiến trình bị giết khi vượt giới hạn heap.</span></div>
+  <div class="kv"><span class="k">OOM kill</span><span class="v">Kernel giết tiến trình (SIGKILL, exit 137) khi nó vượt giới hạn bộ nhớ của container. Chạm trần heap của V8 là kiểu chết khác: FATAL ERROR, exit 134.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>

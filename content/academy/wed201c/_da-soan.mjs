@@ -5,8 +5,10 @@ import c1 from './d01.mjs';
 import c2 from './d02.mjs';
 import c3 from './d03.mjs';
 import c4 from './d04.mjs';
-import c5 from './d06.mjs';
-const CH = [c0, c1, c2, c3, c4, c5];
+import c5 from './d05.mjs';
+import c6 from './d06.mjs';
+import c7 from './d07.mjs';
+const CH = [c0, c1, c2, c3, c4, c5, c6, c7];
 export function daSoan(sections) {
   const s = sections.map((x) => ({ ...x, lessons: [...(x.lessons || [])] }));
   const goc = s.slice();

@@ -25,10 +25,12 @@ import s09 from './redis/s09-bo-nho-luu-tru.mjs';
 import s10 from './redis/s10-van-hanh.mjs';
 import s11 from './redis/s11-mo-rong.mjs';
 import s12 from './redis/s12-chan-doan.mjs';
+import { themLab } from './redis/_lab-bo-sung.mjs';
 
 export default {
   category: { slug: 'databases', name: 'Cơ sở dữ liệu', icon: 'Database', sortOrder: 3 },
   course: {
+    syncOrder: true, // 06/12/2026: bài lab bổ sung phải đứng TRƯỚC bài kiểm tra cuối chương (seeder mặc định đẩy bài mới xuống cuối)
     slug: 'redis',
     title: 'Redis',
     level: 'BEGINNER',
@@ -46,7 +48,7 @@ export default {
     requirements: 'Biết mở terminal và gõ lệnh cơ bản. KHÔNG cần biết Redis trước — Mục 0 dựng lại từ đầu. Biết một ngôn ngữ lập trình ở mức đọc hiểu được (ví dụ dùng JavaScript/Node và redis-cli). Có Docker để chạy Redis trong hai mươi giây (khoá Docker của CuongThai bao phần đó), hoặc cài trực tiếp.',
     documentsNote: 'Tài liệu tham chiếu chính: redis.io/docs (tài liệu chính thức, phần Reference cho từng câu lệnh) • redis.io/docs/latest/commands (tra cứu 240+ câu lệnh kèm độ phức tạp) • antirez.com (blog của tác giả, giải thích các quyết định thiết kế) • github.com/redis/redis (mã nguồn, đọc được hơn bạn nghĩ). Phần thực hành đi kèm: track "Redis" trên Code Lab.',
   },
-  sections: [
+  sections: themLab([
     s00,
     s01,
     s02,
@@ -60,5 +62,5 @@ export default {
     s10,
     s11,
     s12,
-  ],
+  ]),
 };

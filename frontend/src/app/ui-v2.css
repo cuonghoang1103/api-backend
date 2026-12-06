@@ -68,7 +68,7 @@ html.theme-dark {
 /* Theme-independent tokens */
 :root {
   /* Fonts */
-  --ff-heading: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+  --ff-heading: 'Inter', system-ui, sans-serif; /* 06/12: MỘT họ font cho cả web (chủ web chốt) */
   --ff-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ff-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 
@@ -191,71 +191,7 @@ html.theme-dark {
   --bg-surface-active: rgba(255, 255, 255, 0.10);
 }
 
-/* ── 1c. Seasonal themes under ui-v2 — accent only ── */
-
-:root.ui-v2[data-mua="xuan"] {
-  --c-accent: #C0262D;
-  --c-accent-hover: #9E1C22;
-  --c-accent-text: #9E1C22;
-  --c-focus: #C0262D;
-  --c-accent-soft: rgba(192, 38, 45, 0.08);
-}
-:root.ui-v2.theme-dark[data-mua="xuan"] {
-  --c-accent: #EF5350;
-  --c-accent-hover: #FF7B73;
-  --c-accent-text: #FF7B73;
-  --c-focus: #FF7B73;
-  --c-accent-soft: rgba(239, 83, 80, 0.14);
-  --c-on-accent: #0B0C10;
-}
-
-:root.ui-v2[data-mua="ha"] {
-  --c-accent: #0A6A9E;
-  --c-accent-hover: #075580;
-  --c-accent-text: #075580;
-  --c-focus: #0A6A9E;
-  --c-accent-soft: rgba(10, 106, 158, 0.08);
-}
-:root.ui-v2.theme-dark[data-mua="ha"] {
-  --c-accent: #3393D0;
-  --c-accent-hover: #5DB2E6;
-  --c-accent-text: #5DB2E6;
-  --c-focus: #5DB2E6;
-  --c-accent-soft: rgba(51, 147, 208, 0.14);
-  --c-on-accent: #0B0C10;
-}
-
-:root.ui-v2[data-mua="thu"] {
-  --c-accent: #B0441A;
-  --c-accent-hover: #8F3410;
-  --c-accent-text: #8F3410;
-  --c-focus: #B0441A;
-  --c-accent-soft: rgba(176, 68, 26, 0.08);
-}
-:root.ui-v2.theme-dark[data-mua="thu"] {
-  --c-accent: #DD6F35;
-  --c-accent-hover: #F0915C;
-  --c-accent-text: #F0915C;
-  --c-focus: #F0915C;
-  --c-accent-soft: rgba(221, 111, 53, 0.14);
-  --c-on-accent: #0B0C10;
-}
-
-:root.ui-v2[data-mua="dong"] {
-  --c-accent: #1E5AA8;
-  --c-accent-hover: #17488A;
-  --c-accent-text: #17488A;
-  --c-focus: #1E5AA8;
-  --c-accent-soft: rgba(30, 90, 168, 0.08);
-}
-:root.ui-v2.theme-dark[data-mua="dong"] {
-  --c-accent: #4D8FE3;
-  --c-accent-hover: #7BAEF0;
-  --c-accent-text: #7BAEF0;
-  --c-focus: #7BAEF0;
-  --c-accent-soft: rgba(77, 143, 227, 0.14);
-  --c-on-accent: #0B0C10;
-}
+/* ── 1c. Chủ đề mùa KHÔNG đổi màu nhấn (chủ web chốt 06/12: tím quanh năm; mùa chỉ còn dải 2px dưới thanh điều hướng) ── */
 
 /* Hide full-page seasonal gradient and restore solid page roots under ui-v2 */
 :root.ui-v2[data-mua] body::before {

@@ -34,7 +34,11 @@ const ICON: Record<LoaiNut, LucideIcon> = {
   'du-an': Hammer, 'de-thi': Trophy, 'on-tap': Layers, 'tai-lieu': FileText, 'chuyen-sau': Sparkles,
 };
 const MAU_TT: Record<TrangThai, string> = { xong: '#22c55e', dang: '#8b5cf6', chua: '#94a3b8' };
-const VANG = { nen: '#facc15', chu: '#1c1917', vien: '#a16207' };
+const VANG = {
+  nen: 'var(--sd-chuong-nen, #facc15)',
+  chu: 'var(--sd-chuong-chu, #1c1917)',
+  vien: 'var(--sd-chuong-vien, #a16207)',
+};
 const RONG = 1160; // bề ngang canvas (px, chưa thu phóng)
 
 const T = {
@@ -300,7 +304,7 @@ function SoDoMayTinh({ chang, lang, chonId, onChon, yeuCau, hocDuoc, toanMan }: 
         <div className="relative mx-auto" style={{ width: RONG * z, height: cao * z }}>
           <div ref={canvasRef} className="absolute left-0 top-0 px-6 pb-10 pt-6" style={{ width: RONG, transform: `scale(${z})`, transformOrigin: '0 0' }}>
             {/* Trục chính */}
-            <div aria-hidden className="absolute bottom-16 top-16 w-[3px] -translate-x-1/2 rounded-full" style={{ left: '50%', background: 'linear-gradient(#3b82f6, #6366f1)' }} />
+            <div aria-hidden className="absolute bottom-16 top-16 w-[3px] -translate-x-1/2 rounded-full" style={{ left: '50%', background: 'var(--sd-truc, linear-gradient(#3b82f6, #6366f1))' }} />
             {/* Đầu sơ đồ: cần biết trước · Bắt đầu · học xong làm được */}
             <div className="grid items-start pb-2" style={{ gridTemplateColumns: '1fr 270px 1fr', columnGap: 76 }}>
               <div className="justify-self-end" style={{ width: 300 }}>
@@ -342,7 +346,7 @@ function SoDoDienThoai({ chang, lang, chonId, onChon }: { chang: ChangRoadmap[];
   const [mo, setMo] = useState<Set<number>>(() => new Set(dangMo != null ? [dangMo] : []));
   return (
     <ol className="relative space-y-3 pl-7">
-      <span aria-hidden className="absolute bottom-3 left-[11px] top-3 w-[3px] rounded-full" style={{ background: 'linear-gradient(#3b82f6, #6366f1)' }} />
+      <span aria-hidden className="absolute bottom-3 left-[11px] top-3 w-[3px] rounded-full" style={{ background: 'var(--sd-truc, linear-gradient(#3b82f6, #6366f1))' }} />
       {chang.map((c) => {
         const m = mo.has(c.id);
         return (
@@ -494,15 +498,19 @@ export interface SoDoKhoaProps {
   hocDuoc?: string[];
   /** Nhãn nút "Vào học" (trang giới thiệu chưa đăng ký có thể đổi). */
   nhanVao?: string;
+  /** Mở thẳng dạng toàn màn hình qua portal (không vẽ khung nội tuyến). */
+  moToanMan?: boolean;
+  /** Gọi khi thoát toàn màn hình (khi `moToanMan` bật). */
+  onDong?: () => void;
   className?: string;
 }
 
 /** Thành phần chính: vỏ có tiêu đề + thu gọn, tự tải mô tả 4 ý, chọn bố cục theo bề rộng. */
-export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang = 'vi', macDinhMo = true, yeuCau, hocDuoc, nhanVao, className }: SoDoKhoaProps) {
+export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang = 'vi', macDinhMo = true, yeuCau, hocDuoc, nhanVao, moToanMan, onDong: onDongSoDo, className }: SoDoKhoaProps) {
   const s = T[lang] as Chu;
   const hep = useLaHep();
-  const [mo, setMo] = useState(macDinhMo);
-  const [toanMan, setToanMan] = useState(false);
+  const [mo, setMo] = useState(moToanMan ? true : macDinhMo);
+  const [toanMan, setToanMan] = useState(Boolean(moToanMan));
   const [meta, setMeta] = useState<MetaRoadmap | null>(null);
   const [daTai, setDaTai] = useState(false);
   const [chonId, setChonId] = useState<number | null>(null);
@@ -523,13 +531,17 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
   const chuongChon = chon ? rd.chang.find((c) => c.nut.some((x) => x.id === chon.id)) : undefined;
   const onChon = useCallback((n: NutRoadmap) => setChonId(n.id), []);
   const onDong = useCallback(() => setChonId(null), []);
+  const thoatToanMan = useCallback(() => {
+    if (moToanMan) onDongSoDo?.();
+    else setToanMan(false);
+  }, [moToanMan, onDongSoDo]);
   useEffect(() => {
     if (!toanMan) return;
-    const f = (e: KeyboardEvent) => { if (e.key === 'Escape' && chonId == null) setToanMan(false); };
+    const f = (e: KeyboardEvent) => { if (e.key === 'Escape' && chonId == null) thoatToanMan(); };
     window.addEventListener('keydown', f);
     const cu = document.body.style.overflow; document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', f); document.body.style.overflow = cu; };
-  }, [toanMan, chonId]);
+  }, [toanMan, chonId, thoatToanMan]);
 
   if (!rd.chang.length) return null;
   const pct = rd.tongNut ? Math.round((rd.soXong / rd.tongNut) * 100) : 0;
@@ -537,9 +549,9 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
 
   // Ngăn chi tiết + chế độ toàn màn hình đi qua PORTAL ra <body>: trang giới thiệu bọc nội dung trong `relative z-10`
   // (một stacking context) ⇒ `fixed` bên trong bị kẹt DƯỚI thanh điều hướng (z-40) dù z-index cao hơn (đo 28/11).
-  const ngan = chon ? createPortal(
+  const ngan = chon && typeof document !== 'undefined' ? createPortal(
     <NganChiTiet n={chon} c={chuongChon} lang={lang} tatCa={tatCa} onChon={onChon} onDong={onDong} nhanVao={nhanVao}
-      onVaoHoc={(id) => { setChonId(null); setToanMan(false); onVaoHoc(id); }} />,
+      onVaoHoc={(id) => { setChonId(null); thoatToanMan(); onVaoHoc(id); }} />,
     document.body,
   ) : null;
   const khung = (
@@ -547,7 +559,7 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
       className={toanMan ? 'fixed inset-0 z-[85] overflow-y-auto p-4 sm:p-6' : `rounded-2xl border p-4 sm:p-5 ${className ?? ''}`}
       style={{ background: toanMan ? 'var(--bg-primary)' : 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
       <div className="flex flex-wrap items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow" style={{ background: 'linear-gradient(135deg,#f59e0b,#eab308)' }}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow" style={{ background: 'var(--sd-icon-nen, linear-gradient(135deg,#f59e0b,#eab308))' }}>
           <MapIcon className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -560,15 +572,17 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          {mo && !hep && (
-            <button type="button" onClick={() => setToanMan((v) => !v)} className="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition hover:opacity-80" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
+          {mo && (!hep || moToanMan) && (
+            <button type="button" onClick={() => (toanMan ? thoatToanMan() : setToanMan(true))} className="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition hover:opacity-80" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
               {toanMan ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />} {toanMan ? s.thoat : s.toanMan}
             </button>
           )}
-          <button type="button" onClick={() => { setMo((v) => !v); setToanMan(false); }} aria-expanded={mo}
-            className="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition hover:opacity-80" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-            {mo ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />} {mo ? s.thuGon : s.moRong}
-          </button>
+          {!moToanMan && (
+            <button type="button" onClick={() => { setMo((v) => !v); setToanMan(false); }} aria-expanded={mo}
+              className="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition hover:opacity-80" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
+              {mo ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />} {mo ? s.thuGon : s.moRong}
+            </button>
+          )}
         </div>
       </div>
 
@@ -597,6 +611,9 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
       {ngan}
     </section>
   );
+  if (moToanMan) {
+    return typeof document !== 'undefined' ? createPortal(khung, document.body) : null;
+  }
   if (!toanMan) return khung;
   return (
     <>

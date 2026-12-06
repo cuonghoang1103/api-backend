@@ -31,6 +31,9 @@ import type { Course, CourseReview } from '@/types';
 import { CHU } from '@/components/courses/chuong-trinh/chu';
 import { CHU_KHOA } from '@/components/courses/chuong-trinh/chuKhoa';
 import { AnhBia, ChipCapDo, ChipNhan, NhanDangSoan, NhanSapRaMat, TienDo } from '@/components/courses/chuong-trinh/KhoaHoc';
+import { useUiV2 } from '@/lib/useUiV2';
+import TrangKhoaV2, { type TrangKhoaV2Props } from '@/components/courses/khoa/v2/TrangKhoaV2';
+import { KhongThayKhoaV2, KhungChoKhoaV2 } from '@/components/courses/khoa/v2/KhungChoKhoaV2';
 import s from '@/components/courses/chuong-trinh/chuongTrinh.module.css';
 
 /** "2 giờ 15 phút" / "2h 15m" — dưới 1 phút trả chuỗi rỗng: KHÔNG BAO GIỜ in "0 min" (trước 01/11 trang in
@@ -331,6 +334,7 @@ function OldCourseAccessOptions({
  * học tiếp, quyền admin). null (máy chủ lỗi / 404 / khoá nháp chỉ admin thấy) ⇒ y như cũ: spinner rồi client tải.
  */
 export default function CourseDetailPage({ initialCourse = null }: { initialCourse?: Course | null }) {
+  const uiV2 = useUiV2();
   const params = useParams();
   const router = useRouter();
   const slug = params.slug as string;
@@ -552,6 +556,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   };
 
   if (loading) {
+    if (uiV2) return <KhungChoKhoaV2 />;
     return (
       <div className={`${s.goc} flex min-h-screen items-center justify-center`}>
         <Loader2 className="h-10 w-10 animate-spin text-[var(--k-accent)]" aria-label={t.dangTai} />
@@ -560,6 +565,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   }
 
   if (!course) {
+    if (uiV2) return <KhongThayKhoaV2 en={en} />;
     return (
       <div className={`${s.goc} flex min-h-screen items-center justify-center px-4`}>
         <div className={`${s.the} rounded-2xl p-8 text-center`}>
@@ -675,6 +681,68 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       : l.videoDurationSeconds > 0
         ? { icon: <PlayCircle className="h-4 w-4" />, nhan: t.videoNgan }
         : { icon: <FileText className="h-4 w-4" />, nhan: t.baiDoc };
+
+  if (uiV2) {
+    const v2Props: TrangKhoaV2Props = {
+      course,
+      locale,
+      en,
+      t,
+      c,
+      reviews,
+      sections,
+      allLessons,
+      soChuong,
+      soBai,
+      giayVideo,
+      soQuiz,
+      bg,
+      dangSoan,
+      sapRaMat,
+      khungSRM,
+      accessType,
+      isPaidCourse,
+      isCodeCourse,
+      vaoDuoc,
+      tienDo,
+      isAuthenticated,
+      isAdminViewer,
+      isAcademy,
+      whatYouLearnList,
+      requirementsList,
+      baiXong,
+      laBaiXong,
+      expandedSections,
+      setExpandedSections,
+      toggleSection,
+      batDauHoc,
+      nhanNut,
+      duongBai,
+      enrolling,
+      buying,
+      activatingCode,
+      accessCode,
+      setAccessCode,
+      codeError,
+      setCodeError,
+      handleEnroll,
+      handleBuyCourse,
+      handleActivateCode,
+      soGopY,
+      canReview,
+      displayReviewCount,
+      displayAvgRating,
+      reviewRating,
+      setReviewRating,
+      reviewHover,
+      setReviewHover,
+      reviewContent,
+      setReviewContent,
+      submittingReview,
+      submitReview,
+    };
+    return <TrangKhoaV2 {...v2Props} />;
+  }
 
   return (
     <div className={`${s.goc} min-h-screen pb-20 pt-20 sm:pt-24`}>

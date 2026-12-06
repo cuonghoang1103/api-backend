@@ -316,3 +316,13 @@ html.theme-dark {
 :root.ui-v2 .landing-rail-index {
   letter-spacing: -0.02em;
 }
+
+/* ── 1h. Course map (SoDoKhoa) palette under ui-v2 ── */
+
+html.ui-v2 {
+  --sd-chuong-nen: var(--c-accent-soft);
+  --sd-chuong-chu: var(--c-text);
+  --sd-chuong-vien: var(--c-accent);
+  --sd-icon-nen: var(--c-accent);
+  --sd-truc: var(--c-border-strong);
+}

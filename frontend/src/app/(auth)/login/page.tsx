@@ -14,6 +14,7 @@ import { useAuthStore } from '@/store/authStore';
 import { authApi } from '@/lib/api';
 import { TurnstileWidget } from '@/components/TurnstileWidget';
 import { NutDangNhapMxh } from '@/components/auth/NutDangNhapMxh';
+import { Button, Card, Input } from '@/components/ui';
 import type { AuthResponse } from '@/types';
 
 const loginSchema = z.object({
@@ -262,109 +263,68 @@ function LoginForm() {
   };
 
   return (
-    // `dark-surface` pins the theme CSS variables to their dark values for
-    // this subtree. The background here is a fixed dark hero (bg-darkbg) in
-    // BOTH themes, but the text uses `text-text-*` utilities that map to
-    // theme variables — under the light theme those resolved to near-black
-    // on near-black and the form became unreadable. See globals.css.
-    <div suppressHydrationWarning className="dark-surface min-h-screen bg-darkbg flex items-center justify-center px-4 py-12">
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-indigo/10 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-violet/10 rounded-full blur-[150px]" />
-      </div>
-
+    <div suppressHydrationWarning className="min-h-screen bg-ct-canvas flex items-center justify-center px-4 py-12">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="relative w-full max-w-md"
+        transition={{ duration: 0.2 }}
+        className="w-full max-w-[400px]"
       >
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
             <img
               src="/images/avatar.png"
-              alt="CuongHoang"
-              className="w-16 h-16 mx-auto rounded-2xl object-cover mb-4"
+              alt="CuongThai"
+              className="w-12 h-12 mx-auto rounded-ct-md ring-1 ring-ct-border object-cover mb-4"
             />
           </Link>
-          <motion.h1
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl font-heading font-bold text-text-primary"
-          >
+          <h1 className="font-ct-heading text-ct-h2 text-ct-text">
             Welcome Back
-          </motion.h1>
-          <p className="text-text-secondary mt-2">Sign in to continue with CuongHoang</p>
+          </h1>
+          <p className="text-ct-sm text-ct-text-2 mt-2">Sign in to continue with CuongThai</p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.15 }}
-          className="bg-darkcard border border-darkborder rounded-2xl p-8"
-        >
+        <Card padding="none" className="p-6 sm:p-8">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {backendError && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                className="px-4 py-3 bg-red-500/10 border border-red-500/30 rounded-xl text-sm text-red-400"
-              >
+              <div className="bg-ct-danger-bg text-ct-danger border border-transparent rounded-ct-sm px-4 py-3 text-ct-sm">
                 {backendError}
-              </motion.div>
+              </div>
             )}
 
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">Username</label>
-              <input
-                {...register('username')}
-                type="text"
-                placeholder="Enter your username"
-                autoComplete="username"
-                className={`w-full px-4 py-3 rounded-xl bg-darkbg border text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors ${
-                  errors.username
-                    ? 'border-red-500/60 focus:border-red-500'
-                    : 'border-darkborder'
-                }`}
-              />
-              {errors.username && (
-                <p className="text-red-500 text-sm mt-1.5">{errors.username.message}</p>
-              )}
-            </div>
+            <Input
+              label="Username"
+              type="text"
+              placeholder="Enter your username"
+              autoComplete="username"
+              error={errors.username?.message}
+              {...register('username')}
+            />
 
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">Password</label>
-              <div className="relative">
-                <input
-                  {...register('password')}
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
-                  className={`w-full px-4 py-3 pr-12 rounded-xl bg-darkbg border text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors ${
-                    errors.password
-                      ? 'border-red-500/60 focus:border-red-500'
-                      : 'border-darkborder'
-                  }`}
-                />
+            <Input
+              label="Password"
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              error={errors.password?.message}
+              className="pr-12"
+              rightSlot={
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-muted hover:text-text-primary transition-colors"
-                  tabIndex={-1}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-ct-sm text-ct-text-3 hover:text-ct-text transition-colors ct-focus"
                 >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
-              </div>
-              {errors.password && (
-                <p className="text-red-500 text-sm mt-1.5">{errors.password.message}</p>
-              )}
-            </div>
+              }
+              {...register('password')}
+            />
 
             <div className="flex items-center justify-end">
               <Link
                 href="/forgot-password"
-                className="text-sm text-neon-violet hover:text-neon-indigo transition-colors"
+                className="text-ct-sm text-ct-accent-text hover:underline underline-offset-4 font-medium"
               >
                 Forgot password?
               </Link>
@@ -382,52 +342,47 @@ function LoginForm() {
               </div>
             )}
             {captchaError && (
-              <p className="text-red-400 text-sm text-center">
+              <p className="text-ct-danger text-ct-sm text-center">
                 CAPTCHA verification failed. Please try again.
               </p>
             )}
 
-            <motion.button
+            <Button
               type="submit"
-              disabled={isLoading || !captchaReady}
-              whileTap={{ scale: isLoading ? 1 : 0.98 }}
-              className="w-full py-3.5 bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+              variant="primary"
+              size="lg"
+              fullWidth
+              loading={isLoading}
+              disabled={!captchaReady}
             >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  Signing in...
-                </>
-              ) : (
-                'Sign In'
-              )}
-            </motion.button>
+              {isLoading ? 'Signing in...' : 'Sign In'}
+            </Button>
           </form>
 
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-darkborder" />
+              <div className="w-full border-t border-ct-border" />
             </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-darkcard text-text-muted">or continue with</span>
+            <div className="relative flex justify-center">
+              <span className="bg-ct-surface px-3 text-ct-xs text-ct-text-3">or continue with</span>
             </div>
           </div>
 
           <NutDangNhapMxh callbackUrl={duongVe} />
 
-          <p className="text-center text-text-muted text-sm mt-6">
+          <p className="text-center text-ct-text-2 text-ct-sm mt-6">
             Don&apos;t have an account?{' '}
             <Link
               href="/register"
-              className="text-neon-violet hover:text-neon-indigo transition-colors font-medium"
+              className="text-ct-accent-text hover:underline underline-offset-4 font-medium"
             >
               Sign Up
             </Link>
           </p>
-        </motion.div>
+        </Card>
 
-        <p className="text-center text-text-muted text-sm mt-6">
-          <Link href="/" className="hover:text-text-primary transition-colors">
+        <p className="text-center mt-6">
+          <Link href="/" className="text-ct-sm text-ct-text-3 hover:text-ct-text transition-colors">
             Back to Home
           </Link>
         </p>
@@ -438,8 +393,8 @@ function LoginForm() {
 
 function LoginFallback() {
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center">
-      <Loader2 className="w-8 h-8 animate-spin text-neon-violet" />
+    <div className="min-h-screen bg-ct-canvas flex items-center justify-center px-4 py-12">
+      <Loader2 className="w-8 h-8 animate-spin text-ct-accent" />
     </div>
   );
 }

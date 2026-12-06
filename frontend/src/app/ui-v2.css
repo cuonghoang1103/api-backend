@@ -329,3 +329,54 @@ html.theme-dark {
     animation: none !important;
   }
 }
+
+/* ── 1f. Floating AI assistant & seasonal decorations under ui-v2 ── */
+
+:root.ui-v2 .ai-fab-bubble {
+  display: none !important;
+}
+
+@media (max-width: 639.98px) {
+  :root.ui-v2 .ai-robot-fab {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h) +
+        var(--music-offset, 0px) + 16px
+    ) !important;
+    right: 16px !important;
+    /* 66px robot ⇒ ~48px FAB on phones (plan §4.6). `scale` is independent of `transform`, so the
+       entrance/bounce animations of the robot keep working. */
+    scale: 0.73;
+    transform-origin: 100% 100%;
+  }
+}
+
+:root.ui-v2 .nen-mua-canvas,
+:root.ui-v2 .nen-mua-quang {
+  display: none !important;
+}
+
+/* ── 1g. Homepage typography under ui-v2 (Be Vietnam Pro + Inter) ── */
+
+:root.ui-v2 .landing-root {
+  --font-display: var(--ff-heading);
+  --font-body: var(--ff-body);
+}
+
+:root.ui-v2 .landing-hero-title {
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-weight: 700;
+  font-variation-settings: normal;
+  max-width: 12ch;
+}
+
+:root.ui-v2 .landing-deep-heading h2,
+:root.ui-v2 .landing-rail-intro h2,
+:root.ui-v2 .landing-footer-statement,
+:root.ui-v2 .landing-deep-card-copy h3,
+:root.ui-v2 .landing-showcase-head h2,
+:root.ui-v2 .flag-name,
+:root.ui-v2 .flag-stats dd,
+:root.ui-v2 .landing-rail-index {
+  letter-spacing: -0.02em;
+}

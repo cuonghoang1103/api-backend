@@ -138,6 +138,9 @@ export default function FloatingAIAssistant() {
     if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     if (tooltipTimerRef.current) clearTimeout(tooltipTimerRef.current);
     setShowTooltip(false);
+    if (typeof document !== 'undefined' && document.documentElement.classList.contains('ui-v2')) {
+      return;
+    }
 
     idleTimerRef.current = setTimeout(() => {
       const msg = IDLE_MESSAGES[Math.floor(Math.random() * IDLE_MESSAGES.length)];
@@ -275,7 +278,7 @@ export default function FloatingAIAssistant() {
               // default pointer events it silently swallowed clicks meant
               // for UI underneath (e.g. the admin exp-hub modal's Tạo/Lưu
               // buttons, 2026-07-06).
-              className="pointer-events-none absolute bottom-full right-0 mb-3 whitespace-nowrap"
+              className="ai-fab-bubble pointer-events-none absolute bottom-full right-0 mb-3 whitespace-nowrap"
             >
               <div className="relative bg-darkcard border border-neon-violet/30 rounded-2xl px-4 py-2.5 shadow-2xl shadow-neon-violet/10">
                 <div className="absolute -bottom-2 right-6 w-4 h-4 bg-darkcard border-r border-b border-neon-violet/30 transform rotate-45" />

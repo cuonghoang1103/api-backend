@@ -20,8 +20,8 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import {
-  ArrowLeft, Bell, ChevronDown, Crown, Home, Menu, MessageCircle, Moon,
-  Newspaper, Search, ShoppingBag, Sparkles, Sun,
+  ArrowLeft, Bell, BookOpen, ChevronDown, Crown, Home, Menu, MessageCircle, Moon,
+  Newspaper, PlayCircle, Search, ShoppingBag, Sparkles, Sun, UserRound,
 } from 'lucide-react';
 import { useChromeAutoHide } from '@/hooks/useChromeAutoHide';
 import { adminCheckUserKey, useAdminCheck } from '@/lib/useAdminCheck';
@@ -443,7 +443,7 @@ export default function SiteNav() {
                 <button
                   ref={chatsRef}
                   type="button"
-                  className={`${s.iconBtn} ${s.hideBelowSm}`}
+                  className={`${s.iconBtn} ${s.hideBelowSm} ${s.msgBtn}`}
                   aria-label={t.messages}
                   aria-haspopup="dialog"
                   aria-expanded={chatsOpen}
@@ -550,14 +550,28 @@ export default function SiteNav() {
 
       {/* Phone bottom tabs — hidden on /messages so the composer owns the bottom edge. */}
       {!(pathname?.startsWith('/messages')) && (
-        <nav className={`${s.tabs} app-bottom-nav`} aria-label={t.mainNav}>
-          <BottomTab href="/" icon={<Home />} label={lang === 'vi' ? 'Trang chủ' : 'Home'} pathname={pathname} />
-          <BottomTab href="/feed" icon={<Newspaper />} label={lang === 'vi' ? 'Bảng tin' : 'Feed'} pathname={pathname} />
-          {isAuthenticated && (
-            <BottomTab href="/messages" icon={<MessageCircle />} label={lang === 'vi' ? 'Tin nhắn' : 'Messages'} pathname={pathname} badge={unreadMessages} />
-          )}
-          <BottomTab href="/chat" icon={<Sparkles />} label="AI Chat" pathname={pathname} />
-        </nav>
+        <>
+          <nav className={`${s.tabs} app-bottom-nav`} aria-label={t.mainNav}>
+            <BottomTab href="/" icon={<Home />} label={lang === 'vi' ? 'Trang chủ' : 'Home'} pathname={pathname} />
+            <BottomTab href="/feed" icon={<Newspaper />} label={lang === 'vi' ? 'Bảng tin' : 'Feed'} pathname={pathname} />
+            {isAuthenticated && (
+              <BottomTab href="/messages" icon={<MessageCircle />} label={lang === 'vi' ? 'Tin nhắn' : 'Messages'} pathname={pathname} badge={unreadMessages} />
+            )}
+            <BottomTab href="/chat" icon={<Sparkles />} label="AI Chat" pathname={pathname} />
+          </nav>
+          <nav className={`${s.tabsV2} app-bottom-nav`} aria-label={t.mainNav}>
+            <BottomTab href="/" icon={<Home />} label={lang === 'vi' ? 'Trang chủ' : 'Home'} pathname={pathname} />
+            <BottomTab href="/courses" icon={<BookOpen />} label={lang === 'vi' ? 'Khoá học' : 'Courses'} pathname={pathname} />
+            <BottomTab href="/my-courses" icon={<PlayCircle />} label={lang === 'vi' ? 'Học tiếp' : 'Continue'} pathname={pathname} />
+            <BottomTabButton icon={<Search />} label={lang === 'vi' ? 'Tìm' : 'Search'} onClick={() => setPaletteOpen(true)} />
+            <BottomTab
+              href={isAuthenticated ? '/profile' : '/login'}
+              icon={<UserRound />}
+              label={lang === 'vi' ? 'Tài khoản' : 'Account'}
+              pathname={pathname}
+            />
+          </nav>
+        </>
       )}
 
       {isAuthenticated && bellOpen && (
@@ -583,5 +597,16 @@ function BottomTab({ href, icon, label, pathname, badge }: {
       <span>{label}</span>
       {!!badge && badge > 0 && <span className={s.badge}>{badge > 99 ? '99+' : badge}</span>}
     </Link>
+  );
+}
+
+function BottomTabButton({ icon, label, onClick }: {
+  icon: React.ReactNode; label: string; onClick: () => void;
+}) {
+  return (
+    <button type="button" className={s.tab} onClick={onClick}>
+      {icon}
+      <span>{label}</span>
+    </button>
   );
 }

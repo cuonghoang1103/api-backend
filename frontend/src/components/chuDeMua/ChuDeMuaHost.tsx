@@ -34,6 +34,10 @@ export default function ChuDeMuaHost() {
   const { chuDe, hieuUngDong } = useChuDeMua();
   const { mua, yen, toi, giamClass } = useDomChuDe();
   const giamHdh = useGiamHeDieuHanh();
+  const [uiV2, setUiV2] = useState(false);
+  useEffect(() => {
+    setUiV2(document.documentElement.classList.contains('ui-v2'));
+  }, []);
 
   // Đổi trang / đổi lựa chọn ⇒ gắn lại. Quay lại tab (có thể đã qua nửa đêm 31/10 → 1/11) ⇒ tính lại "Tự động".
   useEffect(() => { apChuDeLenDom(pathname); }, [pathname, chuDe]);
@@ -45,7 +49,7 @@ export default function ChuDeMuaHost() {
     return () => document.removeEventListener('visibilitychange', f);
   }, []);
 
-  if (!mua || yen) return null;
+  if (!mua || yen || uiV2) return null;
   // 27/10/2026: "Giảm chuyển động" của HỆ ĐIỀU HÀNH (nhiều Mac bật sẵn để tiết kiệm pin) không còn làm đứng yên hẳn —
   // chỉ chậm còn một nửa. Đứng yên khi người dùng tắt "Hiệu ứng động" hoặc bật Giảm chuyển động của CHÍNH web.
   const chay = hieuUngDong && !giamClass;

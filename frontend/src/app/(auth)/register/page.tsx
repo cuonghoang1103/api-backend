@@ -14,6 +14,7 @@ import { authApi } from '@/lib/api';
 import type { ApiError } from '@/lib/api';
 import { TurnstileWidget } from '@/components/TurnstileWidget';
 import { NutDangNhapMxh } from '@/components/auth/NutDangNhapMxh';
+import { Button, Card, Input } from '@/components/ui';
 
 const registerSchema = z
   .object({
@@ -151,157 +152,108 @@ export default function RegisterPage() {
       router.replace(`/verify-otp?email=${encodeURIComponent(registeredEmail)}&resend=1`);
     }
     return (
-      <div className="dark-surface min-h-screen bg-darkbg flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-neon-violet animate-spin" />
+      <div className="min-h-screen bg-ct-canvas flex items-center justify-center px-4 py-12">
+        <Loader2 className="w-8 h-8 text-ct-accent animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="dark-surface min-h-screen bg-darkbg flex items-center justify-center px-4 py-12">
-      {/* Background Effects */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-indigo/10 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-fuchsia/10 rounded-full blur-[150px]" />
-      </div>
-
+    <div className="min-h-screen bg-ct-canvas flex items-center justify-center px-4 py-12">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="relative w-full max-w-lg"
+        transition={{ duration: 0.2 }}
+        className="w-full max-w-[400px]"
       >
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
             <img
               src="/images/avatar.png"
-              alt="CuongHoang"
-              className="w-16 h-16 mx-auto rounded-2xl object-cover mb-4"
+              alt="CuongThai"
+              className="w-12 h-12 mx-auto rounded-ct-md ring-1 ring-ct-border object-cover mb-4"
             />
           </Link>
-          <motion.h1
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl font-heading font-bold text-text-primary"
-          >
+          <h1 className="font-ct-heading text-ct-h2 text-ct-text">
             Create Account
-          </motion.h1>
-          <p className="text-text-secondary mt-2">
-            Join the CuongHoang community today
+          </h1>
+          <p className="text-ct-sm text-ct-text-2 mt-2">
+            Join the CuongThai community today
           </p>
         </div>
 
         {/* Form Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.15 }}
-          className="bg-darkcard border border-darkborder rounded-2xl p-8"
-        >
+        <Card padding="none" className="p-6 sm:p-8">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Backend error banner */}
             {backendError && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                className="px-4 py-3 bg-red-500/10 border border-red-500/30 rounded-xl text-sm text-red-400"
-              >
+              <div className="bg-ct-danger-bg text-ct-danger border border-transparent rounded-ct-sm px-4 py-3 text-ct-sm">
                 {backendError}
-              </motion.div>
+              </div>
             )}
 
             {/* Username */}
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Username <span className="text-red-500">*</span>
-              </label>
-              <input
-                {...register('username')}
-                type="text"
-                placeholder="cuonghoang"
-                autoComplete="username"
-                className={`w-full px-4 py-3 rounded-xl bg-darkbg border text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors ${
-                  errors.username ? 'border-red-500/60' : 'border-darkborder'
-                }`}
-              />
-              {errors.username && (
-                <p className="text-red-500 text-sm mt-1.5">{errors.username.message}</p>
-              )}
-            </div>
+            <Input
+              label="Username"
+              type="text"
+              placeholder="cuongthai"
+              autoComplete="username"
+              error={errors.username?.message}
+              {...register('username')}
+            />
 
             {/* Email */}
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Email <span className="text-red-500">*</span>
-              </label>
-              <input
-                {...register('email')}
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
-                className={`w-full px-4 py-3 rounded-xl bg-darkbg border text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors ${
-                  errors.email ? 'border-red-500/60' : 'border-darkborder'
-                }`}
-              />
-              {errors.email && (
-                <p className="text-red-500 text-sm mt-1.5">{errors.email.message}</p>
-              )}
-            </div>
+            <Input
+              label="Email"
+              type="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              error={errors.email?.message}
+              {...register('email')}
+            />
 
             {/* Full Name */}
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Full Name <span className="text-text-muted">(optional)</span>
-              </label>
-              <input
-                {...register('fullName')}
-                type="text"
-                placeholder="John Doe"
-                autoComplete="name"
-                className="w-full px-4 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
-              />
-            </div>
+            <Input
+              label="Full Name (optional)"
+              type="text"
+              placeholder="John Doe"
+              autoComplete="name"
+              {...register('fullName')}
+            />
 
             {/* Password */}
             <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Password <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  {...register('password')}
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Create a strong password"
-                  autoComplete="new-password"
-                  className={`w-full px-4 py-3 pr-12 rounded-xl bg-darkbg border text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors ${
-                    errors.password ? 'border-red-500/60' : 'border-darkborder'
-                  }`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-muted hover:text-text-primary transition-colors"
-                  tabIndex={-1}
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
-              </div>
-              {errors.password && (
-                <p className="text-red-500 text-sm mt-1.5">{errors.password.message}</p>
-              )}
+              <Input
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Create a strong password"
+                autoComplete="new-password"
+                error={errors.password?.message}
+                className="pr-12"
+                rightSlot={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-ct-sm text-ct-text-3 hover:text-ct-text transition-colors ct-focus"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                }
+                {...register('password')}
+              />
               {/* Password strength hints */}
               {password && (
                 <div className="mt-2 space-y-1">
                   {passwordChecks.map((check, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs">
+                    <div key={i} className="flex items-center gap-2 text-ct-xs">
                       {check.ok ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-green-500" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-ct-success shrink-0" />
                       ) : (
-                        <XCircle className="w-3.5 h-3.5 text-text-muted" />
+                        <XCircle className="w-3.5 h-3.5 text-ct-text-3 shrink-0" />
                       )}
-                      <span className={check.ok ? 'text-green-500' : 'text-text-muted'}>
+                      <span className={check.ok ? 'text-ct-success' : 'text-ct-text-3'}>
                         {check.label}
                       </span>
                     </div>
@@ -311,33 +263,25 @@ export default function RegisterPage() {
             </div>
 
             {/* Confirm Password */}
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Confirm Password <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  {...register('confirmPassword')}
-                  type={showConfirm ? 'text' : 'password'}
-                  placeholder="Re-enter your password"
-                  autoComplete="new-password"
-                  className={`w-full px-4 py-3 pr-12 rounded-xl bg-darkbg border text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors ${
-                    errors.confirmPassword ? 'border-red-500/60' : 'border-darkborder'
-                  }`}
-                />
+            <Input
+              label="Confirm Password"
+              type={showConfirm ? 'text' : 'password'}
+              placeholder="Re-enter your password"
+              autoComplete="new-password"
+              error={errors.confirmPassword?.message}
+              className="pr-12"
+              rightSlot={
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-muted hover:text-text-primary transition-colors"
-                  tabIndex={-1}
+                  aria-label={showConfirm ? 'Hide password' : 'Show password'}
+                  className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-ct-sm text-ct-text-3 hover:text-ct-text transition-colors ct-focus"
                 >
-                  {showConfirm ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
-              </div>
-              {errors.confirmPassword && (
-                <p className="text-red-500 text-sm mt-1.5">{errors.confirmPassword.message}</p>
-              )}
-            </div>
+              }
+              {...register('confirmPassword')}
+            />
 
             {/* CAPTCHA — Cloudflare Turnstile (only rendered if backend has it enabled) */}
             {captchaEnabled && captchaSiteKey && (
@@ -352,56 +296,51 @@ export default function RegisterPage() {
               </div>
             )}
             {captchaError && (
-              <p className="text-red-400 text-sm text-center">
+              <p className="text-ct-danger text-ct-sm text-center">
                 CAPTCHA verification failed. Please try again.
               </p>
             )}
 
             {/* Submit */}
-            <motion.button
+            <Button
               type="submit"
-              disabled={isLoading || !allChecksPassed || !captchaReady}
-              whileTap={{ scale: isLoading ? 1 : 0.98 }}
-              className="w-full py-3.5 bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              variant="primary"
+              size="lg"
+              fullWidth
+              loading={isLoading}
+              disabled={!allChecksPassed || !captchaReady}
             >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  Creating account...
-                </>
-              ) : (
-                'Create Account'
-              )}
-            </motion.button>
+              {isLoading ? 'Creating account...' : 'Create Account'}
+            </Button>
           </form>
 
           {/* Đăng ký bằng Google/GitHub/Apple — cùng một luồng với đăng nhập: lần đầu tạo
               tài khoản, email đã có tài khoản thì gắn nhà cung cấp vào tài khoản đó. */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-darkborder" />
+              <div className="w-full border-t border-ct-border" />
             </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-darkcard text-text-muted">or sign up with</span>
+            <div className="relative flex justify-center">
+              <span className="bg-ct-surface px-3 text-ct-xs text-ct-text-3">or sign up with</span>
             </div>
           </div>
 
           <NutDangNhapMxh callbackUrl={() => '/oauth-callback'} />
 
           {/* Footer */}
-          <p className="text-center text-text-muted text-sm mt-6">
+          <p className="text-center text-ct-text-2 text-ct-sm mt-6">
             Already have an account?{' '}
             <Link
               href="/login"
-              className="text-neon-violet hover:text-neon-indigo transition-colors font-medium"
+              className="text-ct-accent-text hover:underline underline-offset-4 font-medium"
             >
               Sign In
             </Link>
           </p>
-        </motion.div>
+        </Card>
 
-        <p className="text-center text-text-muted text-sm mt-6">
-          <Link href="/" className="hover:text-text-primary transition-colors">
+        <p className="text-center mt-6">
+          <Link href="/" className="text-ct-sm text-ct-text-3 hover:text-ct-text transition-colors">
             ← Back to Home
           </Link>
         </p>

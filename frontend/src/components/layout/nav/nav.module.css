@@ -852,3 +852,255 @@
   box-shadow: 0 0 0 2px var(--bg-card);
 }
 .iconBtn[data-active] { background: var(--nv-hover); color: var(--nv-accent); }
+
+/* Hidden unless html.ui-v2 is active */
+.tabsV2 {
+  display: none;
+}
+
+/* ── CT Design v1 (ui-v2) ── */
+:global(html.ui-v2) .scope,
+:global(html.ui-v2.theme-dark) .scope,
+:global(html.ui-v2[data-mua]) .scope {
+  --nv-accent: var(--c-accent);
+  --nv-accent-ink: var(--c-accent-hover);
+  --nv-panel: var(--c-surface);
+  --nv-ink: var(--c-text);
+  --nv-ink-2: var(--c-text-2);
+  --nv-ink-3: var(--c-text-3);
+  --nv-line: var(--c-border);
+  --nv-hover: var(--c-surface-2);
+  --nv-bar: color-mix(in srgb, var(--c-canvas) 85%, transparent);
+  --nv-shadow: var(--sh-3);
+  --nv-radius: var(--r-xl);
+}
+
+:global(html.ui-v2) .barInner {
+  max-width: var(--container);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+}
+@media (min-width: 1024px) {
+  :global(html.ui-v2) .barInner {
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+  }
+}
+
+:global(html.ui-v2) .brand {
+  padding-left: 0;
+  margin-left: 0;
+}
+:global(html.ui-v2) .brandMark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1px var(--c-border);
+}
+:global(html.ui-v2) .brandMark[data-pro='true'] {
+  box-shadow: 0 0 0 2px var(--c-warning);
+}
+:global(html.ui-v2) .brandWord {
+  font-family: var(--ff-heading);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+:global(html.ui-v2) .brandWord b {
+  color: inherit;
+}
+:global(html.ui-v2) .proChip {
+  background: var(--c-warning-bg);
+  color: var(--c-warning);
+  font-size: 12px;
+}
+
+:global(html.ui-v2) .pill {
+  background: var(--c-surface-2);
+  border-radius: var(--r-sm);
+}
+:global(html.ui-v2) .trigger {
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-text-2);
+  border-radius: var(--r-sm);
+}
+:global(html.ui-v2) .trigger:hover,
+:global(html.ui-v2) .trigger[aria-expanded='true'],
+:global(html.ui-v2) .trigger[data-current='true'] {
+  color: var(--c-text);
+}
+:global(html.ui-v2) .trigger[data-current='true']::after {
+  content: none;
+}
+
+:global(html.ui-v2) .searchPill {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  color: var(--c-text-3);
+  font-size: 13px;
+}
+:global(html.ui-v2) .searchPill:hover {
+  border-color: var(--c-border-strong);
+  color: var(--c-text-2);
+}
+:global(html.ui-v2) .kbd {
+  font-size: 12px;
+  background: var(--c-surface-2);
+  border-radius: var(--r-xs);
+}
+
+:global(html.ui-v2) .iconBtn {
+  border-radius: var(--r-sm);
+  color: var(--c-text-2);
+}
+:global(html.ui-v2) .iconBtn:hover {
+  background: var(--c-surface-2);
+  color: var(--c-text);
+}
+
+:global(html.ui-v2) .loginLink {
+  height: 36px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+:global(html.ui-v2) .loginLink:hover {
+  background: var(--c-surface-2);
+}
+
+:global(html.ui-v2) .signupLink {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  border-radius: var(--r-md);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  transition: background-color var(--dur-1) var(--ease);
+}
+:global(html.ui-v2.theme-dark) .signupLink,
+:global(html.ui-v2.theme-dark[data-mua]) .signupLink {
+  color: var(--c-on-accent);
+}
+:global(html.ui-v2) .signupLink:hover {
+  background: var(--c-accent-hover);
+  filter: none;
+  transform: none;
+}
+
+:global(html.ui-v2) .badge {
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 12px;
+  box-shadow: 0 0 0 2px var(--c-canvas);
+}
+
+/* The v2 phone tab bar has no "Messages" tab ⇒ keep the messenger icon in the top bar on phones too. */
+.msgBtn { position: relative; }
+:global(html.ui-v2) .msgBtn.hideBelowSm {
+  display: inline-flex !important;
+}
+
+/* Mega panel / mobile sheet / user menu / palette typography & radii */
+:global(html.ui-v2) .sectionHead,
+:global(html.ui-v2) .sheetSectionHead,
+:global(html.ui-v2) .paletteGroupHead {
+  font-size: 12px;
+}
+:global(html.ui-v2) .itemTitle,
+:global(html.ui-v2) .paletteItemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+:global(html.ui-v2) .itemDesc,
+:global(html.ui-v2) .paletteItemDesc {
+  font-size: 13px;
+  color: var(--c-text-2);
+}
+:global(html.ui-v2) .userMenu,
+:global(html.ui-v2) .palette {
+  border-radius: var(--r-xl);
+}
+:global(html.ui-v2) .menuRowPro,
+:global(html.ui-v2.theme-dark) .menuRowPro {
+  color: var(--c-warning);
+}
+:global(html.ui-v2) .menuRowDanger,
+:global(html.ui-v2.theme-dark) .menuRowDanger {
+  color: var(--c-danger);
+}
+
+/* Seasonal header strip — the only seasonal decoration under ui-v2 */
+:global(html.ui-v2[data-mua]) .bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+}
+:global(html.ui-v2[data-mua='dong']) .bar::after {
+  background: linear-gradient(90deg, #7cc4ff, #e8f4ff 35%, #d72638 70%, #1e7a46);
+}
+:global(html.ui-v2[data-mua='xuan']) .bar::after {
+  background: linear-gradient(90deg, #c0262d, #f6c453 50%, #c0262d);
+}
+:global(html.ui-v2[data-mua='ha']) .bar::after {
+  background: linear-gradient(90deg, #0a6a9e, #ffd36e 55%, #0a6a9e);
+}
+:global(html.ui-v2[data-mua='thu']) .bar::after {
+  background: linear-gradient(90deg, #c2410c, #f59e0b 50%, #be123c);
+}
+
+/* Phone bottom tab bar v2 */
+:global(html.ui-v2) .tabs {
+  display: none !important;
+}
+@media (max-width: 639.98px) {
+  :global(html.ui-v2) .tabsV2 {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 61;
+    display: flex;
+    align-items: stretch;
+    padding: 5px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    background: var(--nv-bar);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    backdrop-filter: saturate(1.6) blur(16px);
+    border-top: 1px solid var(--c-border);
+  }
+}
+:global(html.ui-v2) .tabsV2 .tab {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--c-text-3);
+  cursor: pointer;
+}
+:global(html.ui-v2) .tabsV2 .tab svg {
+  width: 22px;
+  height: 22px;
+}
+:global(html.ui-v2) .tabsV2 .tab span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+:global(html.ui-v2) .tabsV2 .tab[aria-current='page'] {
+  color: var(--c-accent-text);
+}
+:global(html.ui-v2) .tabsV2 .tab[aria-current='page'] span {
+  font-weight: 600;
+}

@@ -133,6 +133,7 @@ export const NHANH: readonly Nhanh[] = [
       { slug: 'performance-load-testing', vaiTro: 'mo-rong' },
       { slug: 'email-infrastructure', vaiTro: 'mo-rong' },
       { slug: 'media-processing', vaiTro: 'mo-rong' },
+      { slug: 'van-hanh-he-thong-lon', vaiTro: 'mo-rong', ghiChu: 'Giai đoạn 6, sau observability + log + system-design — capstone vận hành.' },
       { slug: 'kubernetes', vaiTro: 'mo-rong', ghiChu: 'Giai đoạn 6.' },
       { slug: 'infrastructure-as-code', vaiTro: 'mo-rong', ghiChu: 'Giai đoạn 6.' },
       { slug: 'cloud-architecture', vaiTro: 'mo-rong', ghiChu: 'Giai đoạn 6.' },

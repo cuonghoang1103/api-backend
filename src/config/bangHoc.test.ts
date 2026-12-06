@@ -15,7 +15,10 @@ function slugCourses(): string[] {
   const ra = new Set<string>();
   for (const n of fs.readdirSync(DIR)) {
     if (!n.endsWith('.mjs') || n.startsWith('_')) continue;
-    const m = /course:\s*\{\s*slug:\s*'([^']+)'/.exec(fs.readFileSync(path.join(DIR, n), 'utf8'));
+    const src = fs.readFileSync(path.join(DIR, n), 'utf8');
+    // Khoá riêng admin (status ADMIN_ONLY, vd. nang-cap-ban-than) cố ý KHÔNG xếp vào bảng học công khai.
+    if (/status:\s*'ADMIN_ONLY'/.test(src)) continue;
+    const m = /course:\s*\{\s*slug:\s*'([^']+)'/.exec(src);
     if (m) ra.add(m[1]);
   }
   return [...ra];

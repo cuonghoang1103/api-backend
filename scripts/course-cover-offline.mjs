@@ -111,6 +111,8 @@ const KHOA = [
   // 30/11/2026 — khoá Java Core chuyên sâu + Điện tử, nhúng & IoT chuyên sâu; logo tự vẽ (scripts/icons/coffee-cup.svg, chip-iot.svg), không dùng logo hãng.
   ['java-core-chuyen-sau', 'coffee-cup', 'F89820', 'Java Core In Depth', 'JVM · Collections · Concurrency · Interviews'],
   ['nhung-iot-chuyen-sau', 'chip-iot', '22D3EE', 'Embedded & IoT In Depth', 'Electronics · ESP32/STM32 · Embedded C · IoT'],
+  // 06/12/2026 — khoá "Vận hành hệ thống triệu người dùng"; logo tự vẽ (scripts/icons/server-pulse.svg: tủ máy chủ + nhịp tim), không dùng logo hãng.
+  ['van-hanh-he-thong-lon', 'server-pulse', '2DD4BF', 'Operating at Scale', 'SLOs · Peaks · Zero-downtime · DR'],
 ];
 
 const esc = (s) => String(s)

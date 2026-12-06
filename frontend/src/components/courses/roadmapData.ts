@@ -294,6 +294,8 @@ export const THAP: TangThap[] = [
         dongGop: 'Use case, sơ đồ lớp và sơ đồ tuần tự cho LabFlow — đúng phần hội đồng SWD392 và SEP490 hỏi.' },
       { slug: 'system-design', ten: 'System Design in Practice', khung: true, viSao: 'Nhìn cả hệ thống khi lớn lên, qua 8 case study.',
         dongGop: 'Dự án cuối khoá: thiết kế LabFlow cho quy mô lớn — cả nghìn sinh viên giành lịch lab cùng lúc.' },
+      { slug: 'van-hanh-he-thong-lon', ten: 'Vận hành hệ thống triệu người dùng', khung: true, viSao: 'Vẽ xong hệ thống lớn thì phải giữ nó sống — ghép observability, log, deploy, PostgreSQL vào việc vận hành thật.',
+        dongGop: 'Vận hành LabFlow qua ngày mở đăng ký lab: SLO, kế hoạch năng lực, deploy giữa giờ cao điểm, diễn tập sự cố và postmortem.' },
       { slug: 'distributed-systems', ten: 'Distributed Systems', khung: true, viSao: 'Hiểu vì sao nhiều máy lại khó trước khi tách dịch vụ.',
         dongGop: 'Chống đặt trùng phòng lab khi nhiều máy chủ cùng xử lý: khoá, lease, idempotency.' },
       { slug: 'software-architecture', ten: 'Software Architecture chuyên sâu', khung: true, viSao: 'Ghép SWD392 + system design thành nghề kiến trúc sư: DDD, C4, ADR.',
@@ -737,6 +739,13 @@ export const KHOA: Record<string, ThongTinKhoa> = {
     'Mở rộng từ một máy chủ tới triệu người dùng',
     'Giải 8 case study kinh điển: rút gọn link, rate limiter, feed, chat, thanh toán…',
     'Viết design doc và bảo vệ nó trong review',
+  ] },
+  'van-hanh-he-thong-lon': { tuan: 3, lamDuoc: [
+    'Đặt SLI/SLO, đọc ngân sách lỗi và dự báo năng lực, chi phí từ số đo thật',
+    'Chuẩn bị và vận hành một ngày cao điểm: cache nhiều tầng, hàng đợi, bỏ bớt tải, công tắc ngắt',
+    'Deploy blue-green/canary và migration CSDL không downtime, lùi bản được',
+    'Vận hành PostgreSQL: nhân bản, chuyển dự phòng, sao lưu + PITR, diễn tập phục hồi có bấm giờ',
+    'Bảo vệ dữ liệu cá nhân, vận hành bảo mật, nâng cấp phiên bản lớn và chaos engineering',
   ] },
   'distributed-systems': { tuan: 4, lamDuoc: [
     'Lý luận về lỗi, timeout và đồng hồ trong hệ nhiều máy',

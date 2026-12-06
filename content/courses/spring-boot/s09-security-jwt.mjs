@@ -101,7 +101,7 @@ ${OUT91_SAI}
 <h3>The Spring Security 5 recipe no longer compiles</h3>
 ${MA91_CU}
 ${OUT91_CU}
-<p><code>WebSecurityConfigurerAdapter</code> was deprecated in 5.7 and removed in 6.0; <code>authorizeRequests()</code> and <code>antMatchers()</code> went with it. If a tutorial extends that class, it was written before 2022. SWP391 projects that still run Spring Boot 2 use it — read them, but write new code in the bean style.</p>
+<p><code>WebSecurityConfigurerAdapter</code> was deprecated in 5.7 and removed in 6.0, together with <code>antMatchers()</code>; <code>authorizeRequests()</code> survived 6.x as deprecated and was removed in Spring Security 7 (the version used here). If a tutorial extends that class, it was written before 2022. SWP391 projects that still run Spring Boot 2 use it — read them, but write new code in the bean style.</p>
 
 <h3>🕵️ Hacker corner — a regex that forgot one character</h3>
 <p>In May 2022 Spring published CVE-2022-22978 (CVSS 9.8). Applications that protected URLs with <code>RegexRequestMatcher</code> and a pattern containing <code>.</code> could be bypassed: in Java regex the dot does not match a line break, so a URL with an encoded newline (<code>%0a</code>) slipped past a rule like <code>/admin/.*</code> and reached the controller unauthenticated. The fix (5.5.7, 5.6.4) compiled patterns with <code>DOTALL</code>. The general lessons hold in Spring Security 7:</p>
@@ -248,7 +248,7 @@ ${OUT91_SAI}
 <h3>Công thức Spring Security 5 không còn biên dịch được</h3>
 ${MA91_CU}
 ${OUT91_CU}
-<p><code>WebSecurityConfigurerAdapter</code> bị đánh dấu lỗi thời ở 5.7 và bị gỡ ở 6.0; <code>authorizeRequests()</code> và <code>antMatchers()</code> đi theo. Hướng dẫn nào còn kế thừa lớp đó là viết trước năm 2022. Đồ án SWP391 còn chạy Spring Boot 2 vẫn dùng nó — đọc được, nhưng mã mới hãy viết kiểu bean.</p>
+<p><code>WebSecurityConfigurerAdapter</code> bị đánh dấu lỗi thời ở 5.7 và bị gỡ ở 6.0, cùng với <code>antMatchers()</code>; <code>authorizeRequests()</code> còn sống qua các bản 6.x (dạng lỗi thời) và bị gỡ ở Spring Security 7 (bản dùng trong khoá). Hướng dẫn nào còn kế thừa lớp đó là viết trước năm 2022. Đồ án SWP391 còn chạy Spring Boot 2 vẫn dùng nó — đọc được, nhưng mã mới hãy viết kiểu bean.</p>
 
 <h3>🕵️ Góc hacker — một regex quên một ký tự</h3>
 <p>Tháng 5/2022 Spring công bố CVE-2022-22978 (CVSS 9.8). Ứng dụng nào bảo vệ URL bằng <code>RegexRequestMatcher</code> với mẫu có dấu <code>.</code> đều có thể bị vượt: trong regex Java, dấu chấm không khớp ký tự xuống dòng, nên URL chứa ký tự xuống dòng đã mã hoá (<code>%0a</code>) lọt qua luật kiểu <code>/admin/.*</code> và tới thẳng controller mà không cần đăng nhập. Bản vá (5.5.7, 5.6.4) biên dịch mẫu với cờ <code>DOTALL</code>. Bài học chung vẫn đúng với Spring Security 7:</p>

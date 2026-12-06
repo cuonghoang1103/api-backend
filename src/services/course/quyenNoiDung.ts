@@ -10,6 +10,14 @@ import { chanSapRaMat, laSapRaMat } from '../khoaSapRaMat.js';
 
 export type AccessMode = 'enrolled' | 'preview' | 'admin-or-enrolled';
 
+/**
+ * Khoá RIÊNG ADMIN (06/12/2026): `status = 'ADMIN_ONLY'` (seeder đặt isPublished=false ⇒ không lên danh sách nào).
+ * Chỉ admin / giảng viên của khoá mở được — người khác, kể cả có link, nhận 404 như khoá không tồn tại.
+ * Dùng cho khoá học cá nhân của chủ web (vd. nang-cap-ban-than).
+ */
+export const RIENG_ADMIN = 'ADMIN_ONLY';
+export const laRiengAdmin = (c: { status?: string | null }) => c.status === RIENG_ADMIN;
+
 export async function laAdminNguoiDung(userId: number): Promise<boolean> {
   const u = await prisma.user.findUnique({
     where: { id: userId },
@@ -33,6 +41,10 @@ export async function assertCanAccessCourseContent(
   if (laSapRaMat(course)) {
     const laNguoiSoan = Boolean(userId) && (course.instructorId === userId || await laAdminNguoiDung(userId!));
     if (!laNguoiSoan) chanSapRaMat(course);
+  }
+  if (laRiengAdmin(course)) {
+    const laNguoiSoan = Boolean(userId) && (course.instructorId === userId || await laAdminNguoiDung(userId!));
+    if (!laNguoiSoan) throw new AppError('Course not found', 404);
   }
   if (course.isPublished !== true) {
     // Only admins or the instructor can see draft content. Public

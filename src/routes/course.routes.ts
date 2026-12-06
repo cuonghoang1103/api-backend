@@ -22,7 +22,7 @@ import type { ApiResponse } from '../types/index.js';
 import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
-import { assertCanAccessCourseContent } from '../services/course/quyenNoiDung.js';
+import { assertCanAccessCourseContent, laRiengAdmin } from '../services/course/quyenNoiDung.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
@@ -2050,6 +2050,10 @@ router.get('/:slug', optionalAuth, async (req, res: Response<ApiResponse>, next)
       });
       const roleNames = viewer?.roles?.map((ur) => ur.role.name) || [];
       isAdminViewer = roleNames.some((n) => /^(role_)?(admin|superadmin)$/i.test(n));
+    }
+    // Khoá riêng admin: người khác nhận 404 y như khoá không tồn tại (xem quyenNoiDung.ts › RIENG_ADMIN).
+    if (laRiengAdmin(course) && !isAdminViewer && course.instructorId !== req.userId) {
+      throw new AppError('Course not found', 404);
     }
     const serializedCourse = await serializeCourse(
       course.id,

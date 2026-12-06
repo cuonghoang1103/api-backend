@@ -9,7 +9,8 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      shadow: [{ shadow: ['neon', 'neon-lg', 'neon-cyan', 'premium-card', 'premium-card-hover', 'studio-card', 'studio-card-hover'] }],
+      shadow: [{ shadow: ['neon', 'neon-lg', 'neon-cyan', 'premium-card', 'premium-card-hover', 'studio-card', 'studio-card-hover', 'ct-1', 'ct-2', 'ct-3'] }],
+      'font-size': [{ text: ['ct-display', 'ct-h1', 'ct-h2', 'ct-h3', 'ct-h4', 'ct-body-lg', 'ct-body', 'ct-sm', 'ct-xs', 'ct-caption'] }],
     },
   },
 });

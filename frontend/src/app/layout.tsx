@@ -3,6 +3,8 @@ import PageViewTracker from '@/components/analytics/PageViewTracker';
 import '@/app/globals.css'
 // Chủ đề 4 mùa (lựa chọn thêm) — chỉ có luật khi <html data-mua=…>; không chọn gì thì không khớp luật nào.
 import '@/app/chu-de-mua.css'
+// CT Design v1 tokens + opt-in overrides (active only when <html class="ui-v2">).
+import '@/app/ui-v2.css'
 import type { Metadata, Viewport } from 'next'
 // Self-hosted fonts via @fontsource (npm) instead of next/font/google.
 // The Google-Fonts build-time fetch (fonts.gstatic.com) was flaky from
@@ -20,6 +22,10 @@ import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
 import '@fontsource/inter/700.css'
+import '@fontsource/be-vietnam-pro/400.css'
+import '@fontsource/be-vietnam-pro/500.css'
+import '@fontsource/be-vietnam-pro/600.css'
+import '@fontsource/be-vietnam-pro/700.css'
 import '@fontsource/poppins/400.css'
 import '@fontsource/poppins/500.css'
 import '@fontsource/poppins/600.css'
@@ -61,6 +67,7 @@ import ClientOnly from '@/components/providers/ClientOnly'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { THEME_BOOT_SCRIPT } from '@/context/themeLogic'
 import { CHU_DE_MUA_BOOT_SCRIPT } from '@/lib/chuDeMua/logic'
+import { UI_V2_BOOT_SCRIPT } from '@/lib/uiV2'
 import ChuDeMuaHost from '@/components/chuDeMua/ChuDeMuaHost'
 
 // Font families are self-hosted via the @fontsource CSS imports above
@@ -384,7 +391,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html:
               // + chủ đề mùa (24/10/2026): gắn data-mua trước lần vẽ đầu — Mặc định thì không đụng gì.
-              THEME_BOOT_SCRIPT + CHU_DE_MUA_BOOT_SCRIPT,
+              THEME_BOOT_SCRIPT + CHU_DE_MUA_BOOT_SCRIPT + UI_V2_BOOT_SCRIPT,
           }}
         />
         {/* Site-wide JSON-LD. The next/script wrapper defers it

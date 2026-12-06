@@ -1,0 +1,331 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   CT Design v1 — Foundation Tokens & Opt-In Overrides (`html.ui-v2`)
+   Imported in app/layout.tsx AFTER globals.css and AFTER chu-de-mua.css.
+   Plain CSS only (no @tailwind, no @apply).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1a. Design Tokens (always defined — harmless when ui-v2 is off) ── */
+
+:root,
+html.light {
+  --c-canvas: #F7F7F9;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F1F1F5;
+  --c-surface-3: #E8E8EE;
+  --c-border: #E3E3EA;
+  --c-border-strong: #CFCFD9;
+  --c-text: #0E1016;
+  --c-text-2: #454A57;
+  --c-text-3: #5F6472;
+  --c-accent: #5B3DF5;
+  --c-accent-hover: #4A2EE0;
+  --c-accent-soft: rgba(91, 61, 245, 0.08);
+  --c-accent-text: #4A2EE0;
+  --c-on-accent: #FFFFFF;
+  --c-success: #0F7A4A;
+  --c-success-bg: #E7F6EE;
+  --c-warning: #94560A;
+  --c-warning-bg: #FDF3E1;
+  --c-danger: #BE1E2D;
+  --c-danger-bg: #FDECEE;
+  --c-info: #0B63C4;
+  --c-focus: #5B3DF5;
+  --c-overlay: rgba(14, 16, 22, 0.45);
+  --sh-1: 0 1px 2px rgba(14, 16, 22, 0.06);
+  --sh-2: 0 1px 2px rgba(14, 16, 22, 0.05), 0 6px 16px -6px rgba(14, 16, 22, 0.10);
+  --sh-3: 0 20px 48px -16px rgba(14, 16, 22, 0.22);
+}
+
+html.theme-dark {
+  --c-canvas: #0B0C10;
+  --c-surface: #131419;
+  --c-surface-2: #1A1B22;
+  --c-surface-3: #22242C;
+  --c-border: #24262F;
+  --c-border-strong: #343743;
+  --c-text: #EDEEF3;
+  --c-text-2: #AEB2C0;
+  --c-text-3: #8E93A3;
+  --c-accent: #8E7DFF;
+  --c-accent-hover: #A598FF;
+  --c-accent-soft: rgba(142, 125, 255, 0.14);
+  --c-accent-text: #A598FF;
+  --c-on-accent: #0B0C10;
+  --c-success: #4ADE9A;
+  --c-success-bg: rgba(74, 222, 154, 0.12);
+  --c-warning: #F5B451;
+  --c-warning-bg: rgba(245, 180, 81, 0.12);
+  --c-danger: #FF7A85;
+  --c-danger-bg: rgba(255, 122, 133, 0.12);
+  --c-info: #6CB2FF;
+  --c-focus: #A598FF;
+  --c-overlay: rgba(0, 0, 0, 0.6);
+  --sh-1: none;
+  --sh-2: 0 0 0 1px var(--c-border), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --sh-3: 0 24px 64px -16px rgba(0, 0, 0, 0.75);
+}
+
+/* Theme-independent tokens */
+:root {
+  /* Fonts */
+  --ff-heading: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif;
+  --ff-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* Type scale */
+  --fs-display: 3.5rem;
+  --lh-display: 3.75rem;
+  --fs-h1: 2.5rem;
+  --lh-h1: 3rem;
+  --fs-h2: 1.75rem;
+  --lh-h2: 2.25rem;
+  --fs-h3: 1.25rem;
+  --lh-h3: 1.75rem;
+  --fs-h4: 1.0625rem;
+  --lh-h4: 1.5rem;
+  --fs-body-lg: 1.125rem;
+  --lh-body-lg: 1.875rem;
+  --fs-body: 1rem;
+  --lh-body: 1.625rem;
+  --fs-sm: 0.875rem;
+  --lh-sm: 1.375rem;
+  --fs-xs: 0.8125rem;
+  --lh-xs: 1.125rem;
+  --fs-caption: 0.75rem;
+  --lh-caption: 1rem;
+
+  /* Spacing (4px scale) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  /* Radius */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-full: 9999px;
+
+  /* Layout */
+  --container: 1280px;
+  --container-narrow: 760px;
+  --gutter: 16px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --fs-display: 2.25rem;
+    --lh-display: 2.625rem;
+    --fs-h1: 1.875rem;
+    --lh-h1: 2.375rem;
+    --fs-h2: 1.5rem;
+    --lh-h2: 2rem;
+    --fs-h3: 1.125rem;
+    --lh-h3: 1.625rem;
+    --fs-h4: 1rem;
+    --lh-h4: 1.5rem;
+    --fs-body-lg: 1.0625rem;
+    --lh-body-lg: 1.75rem;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+/* ── 1b. Legacy-variable remap — ONLY under ui-v2 ── */
+
+:root.ui-v2,
+:root.ui-v2[data-mua],
+:root.ui-v2[data-mua] .landing-root,
+:root.ui-v2 .xem-mua[data-xem="macDinh"] {
+  --bg-primary: var(--c-canvas);
+  --bg-card: var(--c-surface);
+  --bg-surface: var(--c-surface-2);
+  --bg-surface-hover: rgba(14, 16, 22, 0.04);
+  --bg-surface-active: rgba(14, 16, 22, 0.08);
+  --bg-overlay: color-mix(in srgb, var(--c-surface) 96%, transparent);
+  --bg-glass: color-mix(in srgb, var(--c-surface) 96%, transparent);
+  --border-color: var(--c-border);
+  --border-light: var(--c-border);
+  --border-light-hover: var(--c-border-strong);
+  --text-primary: var(--c-text);
+  --text-secondary: var(--c-text-2);
+  --text-muted: var(--c-text-3);
+  --accent-color: var(--c-accent);
+  --accent-hover: var(--c-accent-hover);
+  --shadow-sm: var(--sh-1);
+  --shadow-md: var(--sh-1);
+  --shadow-lg: var(--sh-2);
+  --shadow-xl: var(--sh-3);
+}
+
+:root.ui-v2.theme-dark,
+:root.ui-v2.theme-dark[data-mua],
+:root.ui-v2.theme-dark[data-mua] .landing-root,
+:root.ui-v2.theme-dark .xem-mua[data-xem="macDinh"] {
+  --bg-surface-hover: rgba(255, 255, 255, 0.06);
+  --bg-surface-active: rgba(255, 255, 255, 0.10);
+}
+
+/* ── 1c. Seasonal themes under ui-v2 — accent only ── */
+
+:root.ui-v2[data-mua="xuan"] {
+  --c-accent: #C0262D;
+  --c-accent-hover: #9E1C22;
+  --c-accent-text: #9E1C22;
+  --c-focus: #C0262D;
+  --c-accent-soft: rgba(192, 38, 45, 0.08);
+}
+:root.ui-v2.theme-dark[data-mua="xuan"] {
+  --c-accent: #EF5350;
+  --c-accent-hover: #FF7B73;
+  --c-accent-text: #FF7B73;
+  --c-focus: #FF7B73;
+  --c-accent-soft: rgba(239, 83, 80, 0.14);
+  --c-on-accent: #0B0C10;
+}
+
+:root.ui-v2[data-mua="ha"] {
+  --c-accent: #0A6A9E;
+  --c-accent-hover: #075580;
+  --c-accent-text: #075580;
+  --c-focus: #0A6A9E;
+  --c-accent-soft: rgba(10, 106, 158, 0.08);
+}
+:root.ui-v2.theme-dark[data-mua="ha"] {
+  --c-accent: #3393D0;
+  --c-accent-hover: #5DB2E6;
+  --c-accent-text: #5DB2E6;
+  --c-focus: #5DB2E6;
+  --c-accent-soft: rgba(51, 147, 208, 0.14);
+  --c-on-accent: #0B0C10;
+}
+
+:root.ui-v2[data-mua="thu"] {
+  --c-accent: #B0441A;
+  --c-accent-hover: #8F3410;
+  --c-accent-text: #8F3410;
+  --c-focus: #B0441A;
+  --c-accent-soft: rgba(176, 68, 26, 0.08);
+}
+:root.ui-v2.theme-dark[data-mua="thu"] {
+  --c-accent: #DD6F35;
+  --c-accent-hover: #F0915C;
+  --c-accent-text: #F0915C;
+  --c-focus: #F0915C;
+  --c-accent-soft: rgba(221, 111, 53, 0.14);
+  --c-on-accent: #0B0C10;
+}
+
+:root.ui-v2[data-mua="dong"] {
+  --c-accent: #1E5AA8;
+  --c-accent-hover: #17488A;
+  --c-accent-text: #17488A;
+  --c-focus: #1E5AA8;
+  --c-accent-soft: rgba(30, 90, 168, 0.08);
+}
+:root.ui-v2.theme-dark[data-mua="dong"] {
+  --c-accent: #4D8FE3;
+  --c-accent-hover: #7BAEF0;
+  --c-accent-text: #7BAEF0;
+  --c-focus: #7BAEF0;
+  --c-accent-soft: rgba(77, 143, 227, 0.14);
+  --c-on-accent: #0B0C10;
+}
+
+/* Hide full-page seasonal gradient and restore solid page roots under ui-v2 */
+:root.ui-v2[data-mua] body::before {
+  content: none;
+}
+
+:root.ui-v2[data-mua]:not([data-mua-yen]) .app-main .min-h-screen.bg-\[var\(--bg-primary\)\] {
+  background-color: var(--bg-primary);
+}
+
+:root.ui-v2.theme-dark[data-mua]:not([data-mua-yen]) .app-main .min-h-screen.bg-darkbg {
+  background-color: #18191a;
+}
+
+:root.ui-v2[data-mua]:not([data-mua-yen]) .app-main .min-h-screen[style*="var(--bg-primary)"] {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Neutralise seasonal tint on legacy dark islands under ui-v2 */
+:root.ui-v2[data-mua] .bg-darkbg {
+  background-color: #18191a;
+}
+:root.ui-v2[data-mua] .bg-darkcard {
+  background-color: #242526;
+}
+:root.ui-v2[data-mua] .bg-darksurface {
+  background-color: #303031;
+}
+
+/* ── 1d. Fonts under ui-v2 — one type system ── */
+
+:root.ui-v2 {
+  --font-poppins: 'Be Vietnam Pro';
+  --font-fraunces: 'Be Vietnam Pro';
+}
+
+:root.ui-v2 body {
+  font-family: var(--ff-body);
+}
+
+/* Zero specificity: Tailwind `tracking-*` utilities on a heading still win. */
+:where(:root.ui-v2) :where(h1, h2, h3) {
+  letter-spacing: -0.015em;
+}
+
+/* ── 1e. Utility classes (usable anywhere, no ui-v2 needed) ── */
+
+.ct-container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.ct-container-narrow {
+  max-width: var(--container-narrow);
+}
+
+.ct-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-focus:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-anim {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

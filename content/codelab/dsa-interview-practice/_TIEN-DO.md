@@ -82,4 +82,4 @@ không chuyển sang ngôn ngữ khác được (đã bỏ).
 - Nạp (sau deploy, trong container backend): `codelab-create-track.mjs --file content/codelab/dsa-interview-practice/_track.json --apply`
   rồi `codelab-seed-authored.mjs --dir content/codelab/dsa-interview-practice --apply --update`.
 - Chạy lại lượt kiểm cuối lúc máy rảnh (không đặt `DSA_TRAN_GIAI_MS`) để chắc lời giải đúng < 1 s trong Node.
-- Tuỳ chọn: module "Lab" cuối mỗi nhóm chương (chưa làm). Sau đợt 2 mọi bài dạy (trừ bài "luyện"/quiz) đã có module luyện.
+- Tuỳ chọn: module "Lab" cuối mỗi nhóm chương (chưa làm). Sau đợt 2 mọi bài thuật toán chương 1–9 (trừ bài "luyện"/quiz) đã có module luyện.

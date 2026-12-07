@@ -11,6 +11,7 @@
 - **Cách sửa:** bỏ sticky ở tiêu đề bảng (giữ `overflow-x` để bảng cuộn ngang trên di động); script chụp chặn `GET /users/me/preferences` trả đúng theme cần chụp. Cùng commit với trang.
 - **Ảnh hưởng:** không — phát hiện trên server dev local trước khi commit.
 - **Bài học:** `position: sticky` bám vào tổ tiên cuộn GẦN NHẤT — bọc bảng trong `overflow:auto` là mất sticky theo trang; muốn cả hai thì sticky phải nằm ngoài khung cuộn. Chụp ảnh nghiệm thu theme khi đã đăng nhập phải khoá cả nguồn theme từ máy chủ.
+
 ### 07/12/2026 — Code Lab đa ngôn ngữ — chép hàm sang realm khác bằng toString() ⇒ `__name is not defined`
 - **Triệu chứng:** test `daNgon.test.ts` chạy bằng tsx: mã bắt tham số trong `vm` ném `ReferenceError: __name is not defined` ngay lời gọi đầu.
 - **Nguyên nhân:** `frontend/src/components/code-lab/cham/daNgon.mjs` (bản đầu) dựng `MA_CHUYEN_JS` bằng `ctJs2Dl.toString()`; esbuild (tsx, keepNames) chèn `__name(fn, "loi")` vào thân hàm — trợ giúp đó chỉ có ở module gốc, chép sang vm/Worker là mất. Bundler khác (SWC/Next) có thể làm y hệt hoặc đổi tên hàm.

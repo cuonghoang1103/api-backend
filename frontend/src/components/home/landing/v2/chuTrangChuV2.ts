@@ -7,11 +7,11 @@ export function dinhSoTC(n: number, nn: NgonNguTC): string {
 
 const VI = {
   hero: {
-    nhan: 'Lập trình · Ngoại ngữ · Luyện thi',
-    tieuDe: ['Học có lộ trình,', 'làm ra sản phẩm thật.'] as [string, string],
-    phu: 'Khoá học từ số 0, môn đại học theo khung FPT, lộ trình nghề, ngoại ngữ và phòng luyện có AI chấm. Đọc miễn phí, luyện bằng phản hồi thật.',
-    batDau: 'Bắt đầu học miễn phí',
-    xemKhoa: 'Xem khoá học',
+    nhan: 'CuongThai · Software developer',
+    tieuDe: ['Mình làm phần mềm,', 'và ghi lại đường đi.'] as [string, string],
+    phu: 'Đây là trang cá nhân của mình — nơi mình chia sẻ kinh nghiệm làm nghề, những dự án đã dựng và cả những lỗi đã vấp. Các khoá học ở đây là ghi chép mình tự soạn trong lúc học và làm; bạn cứ vào đọc, làm thử và cùng luyện.',
+    batDau: 'Vào học thử',
+    xemKhoa: 'Các khoá mình soạn',
     daCoTaiKhoan: 'Đã có tài khoản?',
     dangNhap: 'Đăng nhập',
     hocTiep: 'Học tiếp',
@@ -19,13 +19,14 @@ const VI = {
     xemLoTrinh: 'Xem lộ trình',
     dangHoc: (khoa: string, bai: string) => (bai ? `Đang học: ${khoa} · ${bai}` : `Đang học: ${khoa}`),
   },
-  so: {
-    nhan: 'Số liệu đếm trực tiếp từ nội dung trên web',
-    khoa: 'khoá học',
-    bai: 'bài học trong khoá',
-    gio: 'giờ video',
-    loTrinh: 'lộ trình',
-    baiTap: 'bài tập Code Lab',
+  duAn: {
+    nhan: 'Những thứ mình đang dựng',
+    ds: [
+      { ten: 'cuongthai.com', moTa: 'Chính trang này — Next.js, Express, PostgreSQL, tự build và deploy lên VPS.', href: '/about' },
+      { ten: 'CT Work', moTa: 'Quản lý dự án cho nhóm kiểu Jira, có trợ lý AI đọc và cập nhật việc.', href: '/ct-work' },
+      { ten: 'CT Language', moTa: 'App iOS học tiếng Anh, Nhật, Trung — đồng bộ với web.', href: '/language/app' },
+      { ten: 'AI Code', moTa: 'Trợ lý lập trình chạy trong app máy tính, đọc và sửa code thật.', href: '/ai-code' },
+    ],
   },
   hocTiep: {
     tieuDe: 'Học tiếp',
@@ -34,9 +35,9 @@ const VI = {
     tienDoSr: (khoa: string, p: number) => `${khoa}, đã học ${p}%`,
   },
   khoa: {
-    tieuDe: 'Khoá học từ số 0 tới chuyên sâu',
-    moTa: (soKhoa: string, soKy: string) =>
-      `${soKhoa} khoá xếp theo ${soKy} học kỳ — mỗi khoá có video, bài đọc, bài tập và dự án cuối khoá.`,
+    tieuDe: 'Khoá học mình đã soạn',
+    moTa: (_soKhoa: string, _soKy: string) =>
+      'Đi từ số 0 tới chuyên sâu, xếp theo học kỳ — mỗi khoá có video, bài đọc, bài tập và dự án cuối khoá.',
     moTaKhongSo: 'Khoá dài xếp theo học kỳ — mỗi khoá có video, bài đọc, bài tập và dự án cuối khoá.',
     xemTatCa: 'Xem tất cả khoá học',
   },
@@ -53,8 +54,7 @@ const VI = {
   loTrinh: {
     nhan: 'Lộ trình',
     tieuDe: 'Lộ trình theo nghề và kỹ năng',
-    moTa: (so: string, buoc: string) =>
-      `${so} lộ trình · ${buoc} bước. Mỗi bước giảng giải ngắn và dẫn thẳng tới bài học trên web.`,
+    moTa: (_so: string, _buoc: string) => 'Mỗi bước giảng giải ngắn và dẫn thẳng tới bài học trên web.',
     moTaKhongSo: 'Mỗi bước giảng giải ngắn và dẫn thẳng tới bài học trên web.',
     xemTatCa: 'Xem tất cả lộ trình',
     nhanDs: 'Lộ trình phổ biến',
@@ -180,11 +180,11 @@ type BoChuTC = typeof VI;
 
 const EN: BoChuTC = {
   hero: {
-    nhan: 'Programming · Languages · Exam practice',
-    tieuDe: ['Learn in order.', 'Build things that work.'] as [string, string],
-    phu: 'Courses from zero, university subjects on the FPT syllabus, career roadmaps, languages and practice rooms graded by AI. Free to read, practise with real feedback.',
-    batDau: 'Start learning for free',
-    xemKhoa: 'Browse courses',
+    nhan: 'CuongThai · Software developer',
+    tieuDe: ['I build software.', 'These are my notes.'] as [string, string],
+    phu: 'This is my personal site — where I share what I learn on the job, the projects I have built and the bugs I tripped over. The courses here are notes I wrote while learning and working; read them, try them and practise along.',
+    batDau: 'Try it out',
+    xemKhoa: 'Courses I wrote',
     daCoTaiKhoan: 'Already have an account?',
     dangNhap: 'Log in',
     hocTiep: 'Continue learning',
@@ -192,13 +192,14 @@ const EN: BoChuTC = {
     xemLoTrinh: 'See roadmaps',
     dangHoc: (khoa: string, bai: string) => (bai ? `In progress: ${khoa} · ${bai}` : `In progress: ${khoa}`),
   },
-  so: {
-    nhan: 'Counted live from the content on the site',
-    khoa: 'courses',
-    bai: 'course lessons',
-    gio: 'hours of video',
-    loTrinh: 'roadmaps',
-    baiTap: 'Code Lab exercises',
+  duAn: {
+    nhan: 'Things I am building',
+    ds: [
+      { ten: 'cuongthai.com', moTa: 'This very site — Next.js, Express, PostgreSQL, built and deployed to a VPS by hand.', href: '/about' },
+      { ten: 'CT Work', moTa: 'Jira-style project tracking for teams, with an AI assistant that reads and updates work.', href: '/ct-work' },
+      { ten: 'CT Language', moTa: 'iOS app for English, Japanese and Chinese — synced with the web.', href: '/language/app' },
+      { ten: 'AI Code', moTa: 'A coding assistant inside the desktop app that reads and edits real code.', href: '/ai-code' },
+    ],
   },
   hocTiep: {
     tieuDe: 'Continue learning',
@@ -207,9 +208,9 @@ const EN: BoChuTC = {
     tienDoSr: (khoa: string, p: number) => `${khoa}, ${p}% complete`,
   },
   khoa: {
-    tieuDe: 'Courses from zero to in-depth',
-    moTa: (soKhoa: string, soKy: string) =>
-      `${soKhoa} courses arranged into ${soKy} terms — each with videos, readings, exercises and a final project.`,
+    tieuDe: 'Courses I have written',
+    moTa: (_soKhoa: string, _soKy: string) =>
+      'From zero to in-depth, arranged by term — each with videos, readings, exercises and a final project.',
     moTaKhongSo: 'Long-form courses arranged by term — each with videos, readings, exercises and a final project.',
     xemTatCa: 'See all courses',
   },
@@ -226,8 +227,7 @@ const EN: BoChuTC = {
   loTrinh: {
     nhan: 'Roadmaps',
     tieuDe: 'Roadmaps by role and skill',
-    moTa: (so: string, buoc: string) =>
-      `${so} roadmaps · ${buoc} steps. Every step comes with a short explanation and a direct link to a lesson on the site.`,
+    moTa: (_so: string, _buoc: string) => 'Every step comes with a short explanation and a direct link to a lesson on the site.',
     moTaKhongSo: 'Every step comes with a short explanation and a direct link to a lesson on the site.',
     xemTatCa: 'See all roadmaps',
     nhanDs: 'Popular roadmaps',

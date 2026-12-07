@@ -67,7 +67,7 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
 
         {daDangNhap && muc.length > 0 && <DaiHocTiep c={c} nn={nn} muc={muc} />}
 
-        <HangSoLieu c={c} d={d} ds={ds} />
+        <HangDuAn c={c} />
 
         {/* ── Làng pixel sống (lối vào từ thẻ làng ở màn nổi bật) */}
         <LangPixelV2 c={c} nn={nn} />
@@ -333,28 +333,27 @@ function DaiHocTiep({ c, nn, muc }: { c: BoChuTC; nn: NgonNgu; muc: MucHocTiep[]
   );
 }
 
-/* ───────────────────────────── Số liệu ───────────────────────────── */
+/* ─────────────── Dự án đang dựng (thay hàng số liệu — 08/12 chủ web: trang cá nhân, không khoe số khoá) ─────────────── */
 
-function HangSoLieu({ c, d, ds }: { c: BoChuTC; d: DuLieuTrangChu; ds: (n: number) => string }) {
-  const o: Array<[string, string]> = [];
-  if (d.chuongTrinh) {
-    o.push([ds(d.chuongTrinh.tong.khoa), c.so.khoa], [ds(d.chuongTrinh.tong.bai), c.so.bai]);
-    if (d.chuongTrinh.tong.gio > 0) o.push([ds(d.chuongTrinh.tong.gio), c.so.gio]);
-  }
-  if (d.loTrinh) o.push([ds(d.loTrinh.so), c.so.loTrinh]);
-  if (d.thongKe?.baiTapCodeLab != null) o.push([ds(d.thongKe.baiTapCodeLab), c.so.baiTap]);
-
+function HangDuAn({ c }: { c: BoChuTC }) {
   return (
-    <section aria-label={c.so.nhan} className="border-y border-ct-border py-8">
-      <dl className="grid min-h-[4.5rem] grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
-        {o.map(([so, nhan]) => (
-          <div key={nhan} className="flex flex-col-reverse">
-            <dt className="mt-1 text-ct-sm text-ct-text-3">{nhan}</dt>
-            <dd className="font-ct-heading text-ct-h2 font-semibold tabular-nums text-ct-text">{so}</dd>
-          </div>
+    <section aria-labelledby="tc-du-an" className="border-y border-ct-border py-8">
+      <h2 id="tc-du-an" className="text-ct-caption uppercase text-ct-text-3">
+        {c.duAn.nhan}
+      </h2>
+      <ul className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+        {c.duAn.ds.map((p) => (
+          <li key={p.ten}>
+            <Link href={p.href} className="group block rounded-ct-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ct-focus">
+              <span className="flex items-center gap-1.5 font-ct-heading text-ct-body font-semibold text-ct-text group-hover:text-ct-accent-text">
+                {p.ten}
+                <ArrowRight size={14} aria-hidden="true" className="opacity-0 transition-opacity group-hover:opacity-100" />
+              </span>
+              <span className="mt-1 block text-ct-sm text-ct-text-2">{p.moTa}</span>
+            </Link>
+          </li>
         ))}
-      </dl>
-      <p className="mt-6 text-ct-xs text-ct-text-3">{c.so.nhan}</p>
+      </ul>
     </section>
   );
 }

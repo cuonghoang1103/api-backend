@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Render máy nhà — `cp -r` vào thư mục RỖNG có sẵn lồng ảnh thành `slides/slides` ⇒ prisma-7-2 LOI 404
+- **Triệu chứng:** `prisma-7-2` LOI 2 lần, log Remotion `public/bai/prisma-7-2/slides/001.webp` 404; soát ra 743 tập có `slides/slides` (hoặc `anh/anh`) với cấp trên rỗng.
+- **Nguyên nhân:** `~/vbg-dp/dieu-phoi-linux/render.sh:99` bù slide từ Kioxia khi `public/bai/<id>/<b>` rỗng bằng `cp -r "$sub" "public/bai/$id/$b"` — đích ĐÃ tồn tại (rỗng) nên `cp -r` chép VÀO trong, thành `<b>/<b>`.
+- **Cách sửa:** đổi thành `mkdir -p` + `cp -r "$sub." "…/$b/"` (thay script bằng tệp mới rồi `mv`, không sửa tại chỗ; bản cũ `render.sh.bak-0812-slides`); gỡ lồng 743 thư mục; xếp lại prisma-7-2 (xoá khoá `render-khoa/prisma-7-2`).
+- **Ảnh hưởng:** 742 tập kia đã render xong trước đó nên không hỏng video; chỉ tập render lại sau khi lồng mới LOI (prisma-7-2).
+- **Bài học:** `cp -r SRC DST` đổi nghĩa tuỳ DST có tồn tại hay không — muốn "chép nội dung" thì luôn `cp -r SRC/. DST/`.
+
 ### 08/12/2026 — Xuất sach-hoc cho app — khối `nganHang` (Kiểm tra Dekiru B1–3) lên app KHÔNG có câu hỏi
 - **Triệu chứng:** đối chiếu web↔app CT Language: `cuongthai.com/sach-hoc/dekiru/bai-2.json` có khối `nganHang` chỉ mang `{t,id,bai,title}` — 943 câu không có trong JSON, app (kể cả khi đã vẽ được khối này) không có gì để hiện.
 - **Nguyên nhân:** web tải câu CHẬM bằng `import()` `dekiru/bai/nganHangB13.ts` (`nhat/NganHang.tsx:30`); `frontend/scripts/sach-hoc-xuat.mts` chỉ chép `l.blocks` nguyên dạng, không biết khối này cần dữ liệu ngoài.

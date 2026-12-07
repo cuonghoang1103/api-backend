@@ -1847,3 +1847,51 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chạy lại 39 tập (`giong-nhat-mac4.sh`, danh sách = id chưa có dòng ok trên máy nhà); `touch dung` 2 làn agy cũ rồi bật lại từ shell mới (đồng thời bỏ `khong-cc.bat` ⇒ Gemini soạn, Claude soát); `systemctl --user restart vbg-render@r1`.
 - **Ảnh hưởng:** ~5 giờ mất giọng Nhật + 2 làn soạn; r1 mất 12 giờ render; đợt gắn web + deploy hẹn 07:43 chạy trễ tới trưa.
 - **Bài học:** sau mọi sự cố Mac phải kiểm cả tiến trình CÒN SỐNG (thử ssh/agy từ chính nó), không chỉ đếm tiến trình; lượt kiểm hằng giờ soát "tập đang render đứng > 2 giờ" (đã ghi ở mục 05/12 mà chưa áp cho làn nhà).
+
+## 06/12/2026 — fer-q15-1 LOI ở bước đọc câu tiếng Anh: Chatterbox "đọc lan man" 40 s một câu ngắn ⇒ CUDA OOM
+- **Triệu chứng:** `fer-q15-1 LOI linux-g3` trong `hang-giong-xong.txt` (6 lượt 29/11 + 6 lượt 05/12 đều đỏ); `giong/lam-giong-fer-q15-1.log` chỉ có `Command failed … doc-en-cau.py viec-en-fer-q15-1.json en-fer-q15-1 4`, stdout là Buffer (3 dòng cuối = traceback ở `s3gen/transformer/attention.py:113`, `torch.softmax(scores).masked_fill`).
+- **Nguyên nhân:** câu `89fe29b5d46dbd56` ("What is the purpose of the next slash link module in Next.js?") với `torch.manual_seed(1)` trong `video-bai-giang/doc-en-cau.py` làm Chatterbox sinh token không dừng (bản __1 dài 39,6 s thay vì ~4 s) ⇒ s3gen cần thêm ~390 MB VRAM, trong khi GPU 12 GB chỉ còn ~4 GB trống (llama-server Qwen giữ thường trực 5,9 GB + voice-training 0,7 GB) ⇒ OOM. Seed cố định ⇒ lần nào cũng chết đúng chỗ đó.
+- **Cách sửa:** chạy tay `flock .khoa-gpu … doc-en-cau.py viec-en-fer-q15-1.json en-fer-q15-1 4` lúc VRAM thoáng hơn ⇒ allocator OOM một lần rồi qua, sinh đủ 40 bản (bản __1 lan man sẽ bị bước `--chon` loại vì WER cao); sao lưu `hang-giong-xong.txt.bak0612-2157`, gỡ dòng LOI ⇒ làn g1–g4 nhận lại (bước sinh bỏ qua, chỉ còn chọn bản). Không sửa script dùng chung.
+- **Ảnh hưởng:** 1 tập quiz FER202 trễ ~8 ngày; không mất dữ liệu.
+- **Bài học:** `lam-giong.mts` in stdout của lệnh con dạng mảng byte ⇒ log không đọc được, phải chạy lại tay mới thấy OOM; nên (1) in `stdout.toString()` khi lỗi, (2) trong `doc-en-cau.py` bắt `torch.OutOfMemoryError` theo từng seed (bỏ bản đó, `empty_cache`, cho `--chon` chịu thiếu bản) hoặc đổi seed khi bản dài bất thường so với số từ.
+
+## 06/12/2026 — làn render nhà treo hàng giờ khi Chrome của Remotion chết giữa chừng (lxb-14-0 12,5 h, prf-9-0a)
+- **Triệu chứng:** `.dang-lam-linux-rN` đứng một tập nhiều giờ (r1 lxb-14-0 23:46→12:18, r2 13:40→14:41, r3 prf-9-0a 21:30→22:50); log `out/render-<id>.log` dừng ở `ProtocolError: Protocol error (Page.bringToFront): Target closed`, tiến trình `tsx xuat/lam-bai.mts` không thoát.
+- **Nguyên nhân:** tập dài (lxb-14-0 giọng 55 phút = 98.893 khung, conc 12 ⇒ 2–3 h) + máy nhà thiếu RAM (kernel OOM-killer 05/12 23:55, 06/12 12:37) ⇒ tab Chrome sập; Remotion 4.0.529 thay trình duyệt rồi không tiến không báo lỗi (`--log error` nuốt warn); `lam-bai.mts` gọi render bằng `execFileSync` không trần và `dieu-phoi-linux/render.sh` nhánh làn nhà không có `timeout` (làn máy thuê có trần 7 h); Chrome chạy detached nên `timeout` thường không giết được.
+- **Cách sửa:** `render.sh` (thay bằng `mv`, bản cũ `.bak12062300`): `timeout -k 120 $HAN` với HAN = max(3600 s, 5 × độ dài giọng), quá trần ghi `TREO:` rồi giết nhóm Chrome theo `--user-data-dir=$G/tmp/r-<id>/`; restart r1–r3; lxb-14-0 + prf-9-0a gác ở `tap-tam-gac.txt` (render riêng lúc máy rảnh: `scratchpad/thu-render-lxb-14-0-tay.sh`, trần ~4,5 h). Chi tiết: `claude-scratch-ae6/sua-treo-render-0612.md`.
+- **Ảnh hưởng:** ~16 giờ-làn render mất trong 05–06/12; 2 tập dài chưa có video giọng mới.
+- **Bài học:** mọi bước gọi tiến trình con chạy lâu phải có trần thời gian ở tầng ngoài cùng + dọn được cả tiến trình detached; lượt kiểm hằng giờ phải so "tập đang render bao lâu" với độ dài tập, không chỉ `is-active`.
+
+## 06/12/2026 — `frontend/node_modules` của cây chính bị làm rỗng (0 gói) do `npm ci` trong worktree đi qua symlink
+- **Triệu chứng:** ~22:52 06/12 `frontend/node_modules` ở /Users/admin/Downloads/api-backend còn là thư mục rỗng ⇒ `tsc`/`next build`/`scripts/kiem-ci-truoc-push.sh` trên Mac sẽ hỏng (bộ kiểm trước push symlink node_modules của cây chính).
+- **Nguyên nhân:** worktree giao diện `~/Downloads/api-backend-gd2` (nhánh giao-dien-v2) để `frontend/node_modules` là SYMLINK trỏ về cây chính; agent chạy `npm ci` trong worktree ⇒ npm xoá sạch thư mục node_modules mà symlink trỏ tới (của cây chính) rồi cài vào bản riêng.
+- **Cách sửa:** chép lại bằng `ditto ~/Downloads/api-backend-gd2/frontend/node_modules frontend/node_modules` (cùng package-lock, không tải mạng) — 833 gói, `npx tsc --noEmit` frontend xanh.
+- **Ảnh hưởng:** ~1 giờ cây chính không build được; không deploy nào chạy trong lúc đó.
+- **Bài học:** worktree dùng chung node_modules bằng symlink thì CẤM `npm ci`/`npm install` trong worktree (nó xoá đích của symlink) — muốn cài riêng thì `rm` symlink trước; brief cho agent làm worktree phải ghi rõ điều này.
+
+### 07/12/2026 — Bật lại cờ soat-cc.bat nhưng làn soạn vẫn đứng ~1 giờ
+- **Triệu chứng:** 07:4x bật lại `soat-cc.bat` (agy nhóm Claude hết tuần) nhưng 08:40 không làn nào tiến bài; log soát vẫn 429 "Third-party quota reached".
+- **Nguyên nhân:** `chay.sh › soat()` chọn MS lúc VÀO hàm; lời gọi đang kẹt trong vòng chờ 429 của `agy()` (ngủ ≤3600 s rồi thử lại) giữ nguyên model agy ⇒ cờ mới không có hiệu lực tới khi làn khởi động lại.
+- **Cách sửa:** chạy `doi-soat-cc-0712.sh` (cờ `dung` + bật lại từng làn) và diệt các tiến trình `sleep` con của `.chay-1.sh` để làn thức ngay ⇒ 08:41 cả 10 làn soát bằng Claude Code.
+- **Bài học:** đổi cờ soát/soạn ⇒ LUÔN khởi động lại làn (cờ chỉ đọc ở lời gọi mới), rồi kiểm có `claude -p` chạy thật trong 5 phút.
+
+## 07/12/2026 — 4 video "chuẩn…" không bao giờ lên R2: mẫu loại video chữa đề `/chua/` khớp nhầm chữ "chuan"
+- **Triệu chứng:** `introduction-to-computer-science/00-03-chuan-dau-ra` (render 06/12 17:06) và 3 tập `oop-with-java-lab/01-kien-truc-chuan-…` có `video.mp4` nhưng vòng tự đẩy R2 máy nhà (`~/agent-nha/r2/vong.log`) mỗi 30 phút đều báo "không có tập sót"; bài web CSI 0.3 không có video.
+- **Nguyên nhân:** `~/agent-nha/r2/tu-day-r2-nha.mjs:43` và `video-bai-giang/xuat/tu-day-r2.mjs:41` loại video chữa đề bằng `/chua|on-thi|de-thi|…/` — `chua` không neo ranh giới nên khớp cả `chuan` (chuẩn), mọi thư mục chứa chữ "chuẩn" bị bỏ câm.
+- **Cách sửa:** đổi thành `/(^|[-/])chua([-/]|$)|on-thi|de-thi|(^|[-/])(fe|pe|pt)\d/` ở cả hai bản (sao lưu `.bak-0712chua`); đẩy tay 4 tập bằng `len-r2.mts` của máy nhà; gắn CSI 0.3 vào `content/course-videos/introduction-to-computer-science.mjs` (commit gắn video 07/12). Quét toàn kho: đúng 4 tập dính, không còn tập nào.
+- **Ảnh hưởng:** 1 bài CSI104 trống video ~1 ngày; 3 tập LAB211 chưa gắn (tệp oop-with-java-lab.mjs của phiên khác — chờ điều phối).
+- **Bài học:** mẫu loại trừ theo tên thư mục phải neo ranh giới từ (`-chua-`), nhất là với tiếng Việt không dấu nơi một từ là tiền tố của từ khác (chua/chuan, de/den); thêm một phép đếm "có video.mp4, không r2Url, bị loại bởi mẫu nào" vào lượt soát để thấy chỗ loại câm.
+
+## 07/12/2026 — ghép lại lab (ghep-lab.mjs) xoá câm khối "📦 dựng trọn bộ khởi đầu" của 15 lab
+- **Triệu chứng:** trước đợt deploy 07/12, rd-lab-1..9, sdn302-lab-1/3, dsa-lab-1/2, obs-lab-1/2 không còn khối 📦 (đã chèn 06/12), chỉ còn dòng đầu tệp đổi giờ ghép.
+- **Nguyên nhân:** `agy-a-lab-*/ghep.mjs` (ghep-lab) SINH LẠI toàn bộ `content/<khoá>/lab/<slug>.mjs` từ `out/<slug>.html` của làn; khối 📦 được chèn thẳng vào tệp repo (công cụ `kit/gen.mjs`), không vào `out/`, nên mỗi lần làn ghép lại là mất.
+- **Cách sửa:** chạy lại `kit/gen.mjs --write` (17 lab, gồm rd-lab-10/11 mới chưa từng có khối) + `wording.py` bản bỏ qua chỗ đã sửa (rd-lab-9/10, sdn302-lab-3, obs-lab-1); thêm cấu hình cho csd201-lab-1, pr-lab-1 (chưa có khối); kiểm `one.mjs` + `verify.mjs`: mọi khối dán ra khớp `khoi-dau` (diff -r).
+- **Ảnh hưởng:** không lên web (chưa deploy giữa hai lần); tốn một lượt chèn + kiểm lại.
+- **Bài học:** sửa hậu kỳ trên tệp SINH RA thì phải sửa cả nguồn (`out/`) hoặc đưa bước hậu kỳ vào chính ghep-lab — không thì lần ghép sau xoá câm. Trước mỗi deploy đếm lab có/không khối 📦.
+
+## 07/12/2026 — gitleaks (cấu hình repo) chặn 3 tệp nội dung mới: JWT giả, JWT_SECRET mẫu, token scrape trong curl
+- **Triệu chứng:** `gitleaks dir --config .gitleaks.toml` báo `content/academy/sdn302/lab/sdn302-du-an-cuoi-khoa.mjs:522,2733` (generic-api-key, chuỗi `eyJ…invalid`), `content/academy/wdp301/d03.mjs:4422,6065` (`JWT_SECRET="chuoi-bi-mat-…"`), `content/courses/observability-monitoring/lab/obs-lab-4.mjs:1889,4524` (curl-auth-header `Bearer labflow-prom-scrape-secret`).
+- **Nguyên nhân:** miễn trừ generic-api-key/jwt chỉ phủ `content/(courses|exphub|exams)/`, không phủ `content/academy/`; rule curl-auth-header không miễn trừ ở đâu cả. Gemini viết giá trị mẫu thẳng vào lệnh.
+- **Cách sửa:** JWT giả ghép lúc chạy `['eyJ…','eyJ…','invalid'].join('.')`; `JWT_SECRET="$(openssl rand -hex 32)"`; `SCRAPE_TOKEN=…` một lần + `Bearer $SCRAPE_TOKEN` (cùng cách vá sdn302-lab-2). Sửa cả `out/` + `chay/…/khoi-dau` của làn để ghép lại không mất và khối khởi đầu vẫn khớp từng byte. Không thêm ignore.
+- **Ảnh hưởng:** không — chặn trước khi commit.
+- **Bài học:** brief soạn lab nên dặn: giá trị bí mật mẫu luôn qua biến môi trường/biến shell, không viết thẳng sau `Bearer`/`token:`; chạy gitleaks với `--config .gitleaks.toml` (chạy không cấu hình thì báo nhầm hàng chục chỗ đã được miễn).

@@ -70,5 +70,9 @@ export default {
     'tst-7-2-luong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-02-luong-nguoi-dung-2c264897.mp4' }, defaultVideoTrack: 'VI'},
     'tst-10b-1-collection-bien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-01-collection-bien-12cedf65.mp4' }, defaultVideoTrack: 'VI'},
     'tst-10b-2-test-script': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-02-test-script-278cbb43.mp4' }, defaultVideoTrack: 'VI'},
+    'tst-10b-3-xac-thuc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-03-xac-thuc-82f42f3f.mp4' }, defaultVideoTrack: 'VI' },
+    'tst-10b-4-du-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-04-du-lieu-7c6d5c23.mp4' }, defaultVideoTrack: 'VI' },
+    'tst-10b-5-newman-ci': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-05-newman-ci-091537a9.mp4' }, defaultVideoTrack: 'VI' },
+    'tst-10b-6-mock-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-06-mock-cong-cu-e591f0f2.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

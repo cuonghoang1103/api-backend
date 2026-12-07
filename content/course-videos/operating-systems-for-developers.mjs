@@ -111,5 +111,6 @@ export default {
     'os-14-5-tien-trinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-02-tien-trinh-ba-he-da8c7471.mp4' }, defaultVideoTrack: 'VI'},
     'os-16-4-on-tap-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-01-on-tap-1-72b8bafe.mp4' }, defaultVideoTrack: 'VI'},
     'os-16-1-cau-hoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-06-cau-hoi-fc2bc748.mp4' }, defaultVideoTrack: 'VI'},
+    'os-15-4-phuong-phap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-08-cau-chuyen-tinh-chinh-537e3528.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

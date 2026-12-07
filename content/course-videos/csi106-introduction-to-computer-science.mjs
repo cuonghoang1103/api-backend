@@ -63,7 +63,7 @@ export default {
 
     // Chương 12 — An toàn & đạo đức
     "csi106-12-0-slides-an-toan-dao-duc": { yt: "bPVaOlJ6ln0", credit: "CrashCourse — Cybersecurity: Crash Course Computer Science #31", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/12-an-toan-dao-duc/12-01-slide-an-toan-dao-duc-d6ae41d1.mp4' }, defaultVideoTrack: 'VI'},
-    "csi106-12-1-security-ethics": { yt: "jhXCTbFnK8o", credit: "CrashCourse — Cryptography: Crash Course Computer Science #33" },
+    "csi106-12-1-security-ethics": { yt: "jhXCTbFnK8o", credit: "CrashCourse — Cryptography: Crash Course Computer Science #33", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/12-an-toan-dao-duc/12-02-an-toan-mat-ma-dao-duc-nghe-1a5f3ff2.mp4' }, defaultVideoTrack: 'VI'},
 
     // Chương 13 — Nhập môn AI
     "csi106-13-1-intro-ai": { yt: "z-EtmaFJieY", credit: "CrashCourse — Machine Learning & Artificial Intelligence: Crash Course Computer Science #34", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/csi106-introduction-to-computer-science/13-nhap-mon-ai/13-01-cai-nhin-dau-tien-ve-ai-817443a2.mp4' }, defaultVideoTrack: 'VI'},

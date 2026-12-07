@@ -82,6 +82,11 @@ export default {
     'nst-12-5-kiem-thu-trien-khai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-05-kiem-thu-trien-khai-e0b7c5ec.mp4' }, defaultVideoTrack: 'VI'},
     'nst-12-6-bao-ve': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-06-bao-ve-80a5d788.mp4' }, defaultVideoTrack: 'VI'},
     'nst-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/01-nest-ben-duoi/01-05-lab-notes-api-b969eba9.mp4' }, defaultVideoTrack: 'VI'},
-    'nst-3-3-pipe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-03-pipe-7d93271c.mp4' }, defaultVideoTrack: 'VI' },
+    'nst-3-3-pipe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/03-day-chuyen-request/03-03-pipe-7d93271c.mp4' }, defaultVideoTrack: 'VI'},
+    'nst-9-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/09-viec-nen/09-04-lab-email-hang-doi-b6222ba7.mp4' }, defaultVideoTrack: 'VI' },
+    'nst-10-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/10-thoi-gian-thuc/10-05-lab-bang-truc-tiep-d3d35265.mp4' }, defaultVideoTrack: 'VI' },
+    'nst-11-4-hieu-nang-bao-mat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-04-hieu-nang-bao-mat-7bda937c.mp4' }, defaultVideoTrack: 'VI' },
+    'nst-11-6-moc-du-an': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-06-moc-du-an-59565fda.mp4' }, defaultVideoTrack: 'VI' },
+    'nst-12-4-hang-doi-realtime': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-04-hang-doi-realtime-27a18be9.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

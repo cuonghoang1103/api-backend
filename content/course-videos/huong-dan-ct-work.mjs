@@ -21,7 +21,7 @@ export default {
   courseSlug: 'huong-dan-ct-work',
   lessons: {
     /* ── Phần 1 — Người dùng mới & thành viên nhóm ── */
-    'ctw-01-bat-dau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-8715d6aa.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-01-bat-dau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-6cb8dece.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-02-board-hang-ngay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-08fb4f11.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-03-the-viec-chi-tiet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-2218a669.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-04-tro-chuyen-docs-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-47ada212.mp4' }, defaultVideoTrack: 'VI'},

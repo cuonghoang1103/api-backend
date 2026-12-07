@@ -82,6 +82,7 @@ export default {
     "csi104-10-2-truy-cap-tep": { yt: "aruUAN9lYU4", credit: "Casey Cole — File Access Methods (OS)" },
     "csi104-11-1-csdl-la-gi": { yt: "hRulZhTtUTg", credit: "IBM Technology — What is a Database?" },
     "csi104-12-3-dao-duc": { yt: "b2SoQwjB9VU", credit: "Learners Coach — Introduction To Computer Ethics | Privacy and Security" },
-    'csi104-tai-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-04-tai-lieu-da552ed8.mp4' }, defaultVideoTrack: 'VI' },
+    'csi104-tai-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-04-tai-lieu-da552ed8.mp4' }, defaultVideoTrack: 'VI'},
+    'csi104-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-03-chuan-dau-ra-906a242e.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

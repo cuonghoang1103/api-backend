@@ -1,0 +1,1146 @@
+{
+  "trackSlug": "dsa-interview-practice",
+  "moduleSlug": "dsa-7-4-dijkstra",
+  "lesson": {
+    "course": "dsa-interview",
+    "slug": "dsa-7-4-dijkstra"
+  },
+  "exercises": [
+    {
+      "title": "Student clubs desk: merge clubs and answer \"same club?\" on the fly",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "union-find",
+        "disjoint set union"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p><code>n</code> students start in their own one-person club. The student-affairs desk processes a log <code>ops</code> in order: <code>[0, a, b]</code> means \"the clubs of a and b merge into one\"; <code>[1, a, b]</code> is a question \"are a and b in the same club right now?\".</p>\n<p>Write <code>clubDesk(n, ops)</code> returning the answers to the questions, in order. Merges and questions are interleaved, so you cannot wait until the end.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p><code>n</code> sinh viên ban đầu mỗi người một câu lạc bộ một người. Phòng công tác sinh viên xử lý nhật ký <code>ops</code> theo thứ tự: <code>[0, a, b]</code> nghĩa là \"câu lạc bộ của a và của b gộp làm một\"; <code>[1, a, b]</code> là câu hỏi \"lúc này a và b có cùng câu lạc bộ không?\".</p>\n<p>Viết <code>clubDesk(n, ops)</code> trả về câu trả lời cho các câu hỏi, theo thứ tự. Gộp và hỏi xen kẽ nhau, nên bạn không thể đợi tới cuối.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of students; ops — array of [type, a, b] with type 0 (merge) or 1 (ask).|||n — số sinh viên; ops — mảng [type, a, b] với type 0 (gộp) hoặc 1 (hỏi).",
+      "outputSpec": "boolean[] — one answer per question.|||boolean[] — một câu trả lời cho mỗi câu hỏi.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ ops.length ≤ 2·10⁵.\nTarget: ~O(1) amortised per operation (union-find with path compression + union by size). A BFS per question is O(n + m) each.|||1 ≤ n ≤ 10⁵; 0 ≤ ops.length ≤ 2·10⁵.\nMục tiêu: ~O(1) khấu hao mỗi thao tác (union-find có nén đường + hợp theo cỡ). BFS cho mỗi câu hỏi là O(n + m) mỗi lần.",
+      "examplesJson": [
+        {
+          "input": "clubDesk(5, [[0,0,1],[1,0,2],[0,1,2],[1,0,2],[1,3,4]])",
+          "output": "[false,true,false]",
+          "explanation": "After merging {0,1} and then {0,1}+{2}: 0 and 2 become club-mates; 3 and 4 never merged.|||Sau khi gộp {0,1} rồi {0,1}+{2}: 0 và 2 thành cùng câu lạc bộ; 3 và 4 chưa từng gộp."
+        },
+        {
+          "input": "clubDesk(3, [[1,1,1],[0,2,0],[1,0,2]])",
+          "output": "[true,true]",
+          "explanation": "Everyone is in their own club; a merge, then a question.|||Mỗi người ở câu lạc bộ của mình; một lần gộp rồi một câu hỏi."
+        }
+      ],
+      "hintsJson": [
+        "Give every club a representative: <code>find(x)</code> follows <code>parent</code> pointers to the root. Same root ⇔ same club.|||Cho mỗi câu lạc bộ một người đại diện: <code>find(x)</code> đi theo con trỏ <code>parent</code> tới gốc. Cùng gốc ⇔ cùng câu lạc bộ.",
+        "Merge = point one root at the other. Keep trees flat: hang the smaller tree under the larger, and shortcut pointers inside <code>find</code>.|||Gộp = cho một gốc trỏ vào gốc kia. Giữ cây thấp: treo cây nhỏ dưới cây lớn, và đi tắt con trỏ ngay trong <code>find</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of students, ops: [type, a, b][] — type 0 merges the clubs of a and b, type 1 asks \"same club?\"\n * returns the answers to the questions, in order\n */\nfunction clubDesk(n, ops) {\n  // Write your solution here\n  return ops.filter(o => o[0] === 1).map(o => o[1] === o[2]);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — union-find with union by size and path halving.\nfunction clubDesk(n, ops) {\n  const parent = Array.from({ length: n }, (_, i) => i);\n  const size = new Array(n).fill(1);\n  const find = (x) => {\n    while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } // path halving\n    return x;\n  };\n  const out = [];\n  for (const [type, a, b] of ops) {\n    const ra = find(a), rb = find(b);\n    if (type === 0) {                    // merge: hang the smaller tree under the bigger one\n      if (ra === rb) continue;\n      if (size[ra] < size[rb]) { parent[ra] = rb; size[rb] += size[ra]; } else { parent[rb] = ra; size[ra] += size[rb]; }\n    } else out.push(ra === rb);          // ask: same root ⇔ same club\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Union-find keeps each group as a tree identified by its root. With union by size the trees stay O(log n) tall, and path halving flattens them further, giving an amortised cost of O(α(n)) — effectively constant — per merge or question. Total O(n + ops · α(n)) time, O(n) memory. Graph search would answer each question in O(n + m) and cannot be reused between interleaved merges.</p>",
+      "solutionExplanationHtmlVi": "<p>Union-find giữ mỗi nhóm là một cây, nhận diện bằng gốc. Hợp theo cỡ giữ cây cao O(log n), và nén nửa đường làm cây phẳng hơn nữa, cho chi phí khấu hao O(α(n)) — thực tế là hằng số — mỗi lần gộp hay hỏi. Tổng O(n + ops · α(n)) thời gian, O(n) bộ nhớ. Tìm kiếm trên đồ thị trả lời mỗi câu trong O(n + m) và không dùng lại được giữa các lần gộp xen kẽ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: clubDesk(5, [[0,0,1],[1,0,2],[0,1,2],[1,0,2],[1,3,4]])",
+              "vi": "Ca 1"
+            },
+            "goi": "clubDesk(5, [[0,0,1],[1,0,2],[0,1,2],[1,0,2],[1,3,4]])",
+            "mongDoi": [
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: clubDesk(3, [[1,1,1],[0,2,0],[1,0,2]])",
+              "vi": "Ca 2"
+            },
+            "goi": "clubDesk(3, [[1,1,1],[0,2,0],[1,0,2]])",
+            "mongDoi": [
+              true,
+              true
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Empty log",
+              "vi": "Nhật ký rỗng"
+            },
+            "goi": "clubDesk(2, [])",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "Old club-mates must follow a merge",
+              "vi": "Bạn cùng câu lạc bộ cũ phải đi theo khi gộp"
+            },
+            "goi": "clubDesk(6, [[0,0,1],[0,2,3],[0,4,5],[1,1,3],[0,1,2],[1,0,3],[1,0,5]])",
+            "mongDoi": [
+              false,
+              true,
+              false
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "clubDesk(4, [[0,0,1],[0,1,0],[0,2,2],[1,2,3],[1,1,0]])",
+            "mongDoi": [
+              false,
+              true
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A chain of merges",
+              "vi": "Một chuỗi gộp"
+            },
+            "goi": "clubDesk(5, [[0,4,3],[0,3,2],[0,2,1],[0,1,0],[1,4,0],[1,0,4]])",
+            "mongDoi": [
+              true,
+              true
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "clubDesk(3, [[1,0,1],[1,1,2],[1,0,2]])",
+            "mongDoi": [
+              false,
+              false,
+              false
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Merge through a non-root member",
+              "vi": "Gộp qua một thành viên không phải gốc"
+            },
+            "goi": "clubDesk(3, [[0,0,1],[0,0,2],[1,1,2]])",
+            "mongDoi": [
+              true
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 students, 200 000 interleaved operations (a search per question times out)",
+              "vi": "Hiệu năng: 100 000 sinh viên, 200 000 thao tác xen kẽ (tìm kiếm cho mỗi câu hỏi thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, ops = []; for (var i = 0; i < 200000; i++) ops.push([i % 2, R(n), R(n)]); var r = clubDesk(n, ops); var t = 0, h = 0; for (var k = 0; k < r.length; k++) if (r[k]) { t++; h = (h * 31 + k) % 1000000007; } return { asked: r.length, yes: t, h: h };\n})()",
+            "mongDoi": {
+              "asked": 100000,
+              "yes": 16126,
+              "h": 364773041
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Merging with <code>parent[a] = b</code> instead of <code>parent[find(a)] = find(b)</code>: a's old club-mates are left behind.|||Gộp bằng <code>parent[a] = b</code> thay vì <code>parent[find(a)] = find(b)</code>: bạn cùng câu lạc bộ cũ của a bị bỏ lại."
+        },
+        {
+          "loi": "Comparing <code>parent[a] === parent[b]</code> instead of the roots.|||So <code>parent[a] === parent[b]</code> thay vì so gốc."
+        },
+        {
+          "loi": "Running a BFS/DFS for every question: 10⁵ questions × 10⁵ edges ⇒ times out.|||Chạy BFS/DFS cho mỗi câu hỏi: 10⁵ câu × 10⁵ cạnh ⇒ hết giờ."
+        },
+        {
+          "loi": "A recursive <code>find</code> without union by size can build a 10⁵-deep chain and overflow the stack.|||<code>find</code> đệ quy mà không hợp theo cỡ có thể dựng chuỗi sâu 10⁵ và tràn ngăn xếp."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "union-find / DSU",
+          "vi": "cấu trúc hợp–tìm (tập rời nhau)"
+        },
+        {
+          "en": "path compression",
+          "vi": "nén đường"
+        },
+        {
+          "en": "union by size",
+          "vi": "hợp theo cỡ"
+        }
+      ]
+    },
+    {
+      "title": "Delivery hub: the fastest time to every drop-off point",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "Dijkstra",
+        "heap",
+        "shortest path"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A food-delivery start-up near Hòa Lạc has <code>n</code> places <code>0 … n − 1</code> and a hub at <code>hub</code>. Roads are two-way: <code>[u, v, w]</code> joins <code>u</code> and <code>v</code> and takes <code>w</code> minutes (w ≥ 1). There may be several roads between the same two places.</p>\n<p>Write <code>deliveryTimes(n, roads, hub)</code> returning an array whose entry <code>i</code> is the fastest travel time from the hub to place <code>i</code>, or <code>-1</code> if it cannot be reached.</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (lesson 6.1).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một start-up giao đồ ăn gần Hòa Lạc có <code>n</code> địa điểm <code>0 … n − 1</code> và kho ở <code>hub</code>. Đường đi hai chiều: <code>[u, v, w]</code> nối <code>u</code> với <code>v</code> và mất <code>w</code> phút (w ≥ 1). Giữa hai địa điểm có thể có nhiều con đường.</p>\n<p>Viết <code>deliveryTimes(n, roads, hub)</code> trả về mảng mà phần tử <code>i</code> là thời gian đi nhanh nhất từ kho tới địa điểm <code>i</code>, hoặc <code>-1</code> nếu không tới được.</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bài 6.1).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n; roads — array of [u, v, w]; hub — the start place.|||n; roads — mảng [u, v, w]; hub — địa điểm xuất phát.",
+      "outputSpec": "number[] — n shortest times (−1 if unreachable).|||number[] — n thời gian ngắn nhất (−1 nếu không tới được).",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.\nTarget: O((n + m) log n). Dijkstra that scans all nodes for the minimum is O(n²).|||1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.\nMục tiêu: O((n + m) log n). Dijkstra quét mọi đỉnh để tìm nhỏ nhất là O(n²).",
+      "examplesJson": [
+        {
+          "input": "deliveryTimes(5, [[0,1,10],[0,2,1],[2,3,1],[3,1,1],[1,4,5]], 0)",
+          "output": "[0,3,1,2,8]",
+          "explanation": "0→1 directly is 10, but 0→2→3→1 is 3; place 4 = 3 + 5 = 8.|||0→1 trực tiếp tốn 10, nhưng 0→2→3→1 chỉ 3; địa điểm 4 = 3 + 5 = 8."
+        },
+        {
+          "input": "deliveryTimes(3, [[0,1,4]], 1)",
+          "output": "[4,0,-1]",
+          "explanation": "Place 2 has no road at all.|||Địa điểm 2 không có con đường nào."
+        }
+      ],
+      "hintsJson": [
+        "BFS counts roads, not minutes. With positive weights, the place with the smallest tentative time that is not yet settled is final — always expand it next.|||BFS đếm số con đường, không đếm phút. Với trọng số dương, địa điểm chưa chốt có thời gian tạm nhỏ nhất là đã chốt — luôn mở rộng nó trước.",
+        "Push <code>[dist, node]</code> into a min-heap whenever you improve a distance; when you pop an entry whose distance is larger than <code>dist[node]</code>, skip it (it is stale).|||Đẩy <code>[dist, node]</code> vào heap nhỏ mỗi khi cải thiện một khoảng cách; khi pop ra mục có khoảng cách lớn hơn <code>dist[node]</code>, bỏ qua (mục cũ)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here.\n\n/**\n * n: number of places, roads: [u, v, w][] (two-way), hub: start\n * returns the shortest time from hub to every place (-1 if unreachable)\n */\nfunction deliveryTimes(n, roads, hub) {\n  // Write your solution here\n  return new Array(n).fill(-1);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Dijkstra with a binary heap and lazy deletion of stale entries.\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction deliveryTimes(n, roads, hub) {\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v, w] of roads) { adj[u].push([v, w]); adj[v].push([u, w]); }\n  const dist = new Array(n).fill(Infinity);\n  dist[hub] = 0;\n  const pq = new Heap((a, b) => a[0] < b[0]); // [distance, node], smallest distance first\n  pq.push([0, hub]);\n  while (pq.size()) {\n    const [d, u] = pq.pop();\n    if (d > dist[u]) continue;                  // stale entry: u was already settled with a shorter distance\n    for (const [v, w] of adj[u]) {\n      if (d + w < dist[v]) { dist[v] = d + w; pq.push([dist[v], v]); }\n    }\n  }\n  return dist.map((d) => (d === Infinity ? -1 : d));\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With non-negative weights, when the heap yields the unsettled place with the smallest tentative distance, no other path can improve it later (any detour only adds time), so it is final. Each road can lower a distance and push one heap entry, so at most O(m) entries: O((n + m) log n) time with lazy deletion of stale entries, O(n + m) memory. Parallel roads need no special case — the heap simply keeps the better one.</p>",
+      "solutionExplanationHtmlVi": "<p>Với trọng số không âm, khi heap đưa ra địa điểm chưa chốt có khoảng cách tạm nhỏ nhất, không đường nào khác có thể cải thiện nó sau này (đi vòng chỉ thêm thời gian), nên nó là cuối cùng. Mỗi con đường có thể giảm một khoảng cách và đẩy một mục vào heap, nên có tối đa O(m) mục: O((n + m) log n) thời gian với xoá lười các mục cũ, O(n + m) bộ nhớ. Đường song song không cần xử lý riêng — heap tự giữ con đường tốt hơn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: deliveryTimes(5, [[0,1,10],[0,2,1],[2,3,1],[3,1,1],[1,4,5]], 0)",
+              "vi": "Ca 1"
+            },
+            "goi": "deliveryTimes(5, [[0,1,10],[0,2,1],[2,3,1],[3,1,1],[1,4,5]], 0)",
+            "mongDoi": [
+              0,
+              3,
+              1,
+              2,
+              8
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: deliveryTimes(3, [[0,1,4]], 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "deliveryTimes(3, [[0,1,4]], 1)",
+            "mongDoi": [
+              4,
+              0,
+              -1
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Only the hub",
+              "vi": "Chỉ có kho"
+            },
+            "goi": "deliveryTimes(1, [], 0)",
+            "mongDoi": [
+              0
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Parallel roads",
+              "vi": "Đường song song"
+            },
+            "goi": "deliveryTimes(3, [[0,1,7],[0,1,2],[1,0,5],[1,2,1]], 2)",
+            "mongDoi": [
+              3,
+              1,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Roads listed in the other direction",
+              "vi": "Đường ghi theo chiều ngược"
+            },
+            "goi": "deliveryTimes(4, [[3,2,1],[2,1,1],[1,0,1]], 0)",
+            "mongDoi": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "deliveryTimes(6, [[0,1,2],[1,2,2],[2,5,2],[0,3,1],[3,4,1],[4,5,10]], 0)",
+            "mongDoi": [
+              0,
+              2,
+              4,
+              1,
+              2,
+              6
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "deliveryTimes(4, [[0,1,10000],[1,2,10000],[2,3,10000]], 3)",
+            "mongDoi": [
+              30000,
+              20000,
+              10000,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 places, 200 000 roads (O(n²) Dijkstra times out)",
+              "vi": "Hiệu năng: 100 000 địa điểm, 200 000 con đường (Dijkstra O(n²) thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, r = []; for (var i = 1; i < n; i++) r.push([R(i), i, 1 + R(10000)]); for (var j = 0; j < 100001; j++) r.push([R(n), R(n), 1 + R(10000)]); var d = deliveryTimes(n, r, 0); var h = 0, mx = 0; for (var k = 0; k < n; k++) { h = (h * 31 + d[k]) % 1000000007; if (d[k] > mx) mx = d[k]; } return { max: mx, h: h };\n})()",
+            "mongDoi": {
+              "max": 50336,
+              "h": 887892646
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using BFS (fewest roads): a 3-road route of 3 minutes beats a 1-road route of 10 minutes.|||Dùng BFS (ít con đường nhất): tuyến 3 đoạn tốn 3 phút thắng tuyến 1 đoạn tốn 10 phút."
+        },
+        {
+          "loi": "Adding only one direction of each road.|||Chỉ thêm một chiều của mỗi con đường."
+        },
+        {
+          "loi": "Linear scan for the closest unsettled node: O(n²) = 10¹⁰ for 10⁵ places ⇒ times out.|||Quét tuyến tính tìm đỉnh chưa chốt gần nhất: O(n²) = 10¹⁰ với 10⁵ địa điểm ⇒ hết giờ."
+        },
+        {
+          "loi": "Leaving <code>Infinity</code> in the output instead of −1.|||Để <code>Infinity</code> trong kết quả thay vì −1."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "Dijkstra",
+          "vi": "thuật toán Dijkstra"
+        },
+        {
+          "en": "relaxation",
+          "vi": "nới cạnh (cập nhật khoảng cách)"
+        },
+        {
+          "en": "stale entry",
+          "vi": "mục cũ trong heap"
+        }
+      ]
+    },
+    {
+      "title": "Orientation week: the biggest friend group after every new friendship",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "union-find",
+        "union by size"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>During orientation week, <code>n</code> new students (<code>0 … n − 1</code>) gradually make friends; <code>pairs</code> lists the new friendships in order. A <b>friend group</b> is a set of students connected through chains of friendships. The welcome app shows, after each new friendship, the size of the <b>largest</b> group so far.</p>\n<p>Write <code>largestGroupAfterEach(n, pairs)</code> returning that size after every pair (a pair may repeat or join students already in one group).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong tuần định hướng, <code>n</code> tân sinh viên (<code>0 … n − 1</code>) dần kết bạn; <code>pairs</code> liệt kê các tình bạn mới theo thứ tự. Một <b>nhóm bạn</b> là tập sinh viên nối với nhau qua chuỗi tình bạn. App chào mừng hiện, sau mỗi tình bạn mới, cỡ của nhóm <b>lớn nhất</b> tới lúc đó.</p>\n<p>Viết <code>largestGroupAfterEach(n, pairs)</code> trả về cỡ đó sau mỗi cặp (một cặp có thể lặp lại hoặc nối hai người đã cùng nhóm).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of students (≥ 1); pairs — array of [a, b].|||n — số sinh viên (≥ 1); pairs — mảng [a, b].",
+      "outputSpec": "number[] — the largest group size after each pair.|||number[] — cỡ nhóm lớn nhất sau mỗi cặp.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ pairs.length ≤ 2·10⁵.\nTarget: ~O(α(n)) per pair. Recomputing components after every pair is O(n + m) each.|||1 ≤ n ≤ 10⁵; 0 ≤ pairs.length ≤ 2·10⁵.\nMục tiêu: ~O(α(n)) mỗi cặp. Tính lại các thành phần sau mỗi cặp là O(n + m) mỗi lần.",
+      "examplesJson": [
+        {
+          "input": "largestGroupAfterEach(6, [[0,1],[2,3],[1,0],[1,2],[4,5]])",
+          "output": "[2,2,2,4,4]",
+          "explanation": "{0,1} → 2; {2,3} → 2; repeat → 2; {0,1,2,3} → 4; {4,5} → still 4.|||{0,1} → 2; {2,3} → 2; lặp lại → 2; {0,1,2,3} → 4; {4,5} → vẫn 4."
+        },
+        {
+          "input": "largestGroupAfterEach(3, [[2,2]])",
+          "output": "[1]",
+          "explanation": "A student \"befriending\" themselves changes nothing.|||Một sinh viên \"kết bạn\" với chính mình không đổi gì."
+        }
+      ],
+      "hintsJson": [
+        "Union-find already merges groups; also keep <code>size[root]</code> and update it when two roots are joined.|||Union-find vốn đã gộp nhóm; hãy giữ thêm <code>size[gốc]</code> và cập nhật nó khi nối hai gốc.",
+        "Groups never split, so the answer can only grow: after a successful union, <code>best = max(best, size[newRoot])</code>.|||Nhóm không bao giờ tách, nên đáp án chỉ có thể tăng: sau một phép hợp thành công, <code>best = max(best, size[gốcMới])</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of students, pairs: [a, b][] — friendships in order\n * returns the size of the largest friend group after each pair\n */\nfunction largestGroupAfterEach(n, pairs) {\n  // Write your solution here\n  return pairs.map(() => 2);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — union-find with sizes on the roots and a running maximum.\nfunction largestGroupAfterEach(n, pairs) {\n  const parent = Array.from({ length: n }, (_, i) => i);\n  const size = new Array(n).fill(1);\n  const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };\n  let best = n > 0 ? 1 : 0;              // before any pair everyone is a group of one\n  const out = [];\n  for (const [a, b] of pairs) {\n    let ra = find(a), rb = find(b);\n    if (ra !== rb) {\n      if (size[ra] < size[rb]) [ra, rb] = [rb, ra];\n      parent[rb] = ra;                    // smaller under larger\n      size[ra] += size[rb];               // the size lives on the ROOT only\n      if (size[ra] > best) best = size[ra]; // groups only grow, so the maximum never goes down\n    }\n    out.push(best);\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Union-find with a size per root merges two groups in near-constant time and knows the size of the merged group immediately. Because merges are the only events, the largest size is monotone, so a running maximum is enough — no need to scan all groups. O(n + m α(n)) time, O(n) memory. (If groups could also split, you would need offline tricks or a different structure.)</p>",
+      "solutionExplanationHtmlVi": "<p>Union-find có cỡ ở mỗi gốc gộp hai nhóm trong thời gian gần hằng số và biết ngay cỡ của nhóm đã gộp. Vì gộp là sự kiện duy nhất, cỡ lớn nhất chỉ tăng, nên giữ một giá trị max chạy là đủ — không cần quét mọi nhóm. O(n + m α(n)) thời gian, O(n) bộ nhớ. (Nếu nhóm còn có thể tách, bạn cần mẹo xử lý ngoại tuyến hoặc cấu trúc khác.)</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: largestGroupAfterEach(6, [[0,1],[2,3],[1,0],[1,2],[4,5]])",
+              "vi": "Ca 1"
+            },
+            "goi": "largestGroupAfterEach(6, [[0,1],[2,3],[1,0],[1,2],[4,5]])",
+            "mongDoi": [
+              2,
+              2,
+              2,
+              4,
+              4
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: largestGroupAfterEach(3, [[2,2]])",
+              "vi": "Ca 2"
+            },
+            "goi": "largestGroupAfterEach(3, [[2,2]])",
+            "mongDoi": [
+              1
+            ]
+          },
+          {
+            "moTa": {
+              "en": "No friendships",
+              "vi": "Chưa có tình bạn nào"
+            },
+            "goi": "largestGroupAfterEach(4, [])",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "largestGroupAfterEach(1, [[0,0]])",
+            "mongDoi": [
+              1
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The same friendship again and again",
+              "vi": "Cùng một tình bạn lặp đi lặp lại"
+            },
+            "goi": "largestGroupAfterEach(5, [[0,1],[0,1],[1,0],[0,1]])",
+            "mongDoi": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "largestGroupAfterEach(8, [[0,1],[2,3],[4,5],[6,7],[1,3],[5,7],[3,7]])",
+            "mongDoi": [
+              2,
+              2,
+              2,
+              2,
+              4,
+              4,
+              8
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "largestGroupAfterEach(5, [[4,3],[3,2],[2,1],[1,0]])",
+            "mongDoi": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "largestGroupAfterEach(6, [[0,1],[0,2],[3,4],[1,2],[4,5],[5,3]])",
+            "mongDoi": [
+              2,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 students, 200 000 friendships (recomputing groups each time times out)",
+              "vi": "Hiệu năng: 100 000 sinh viên, 200 000 tình bạn (tính lại các nhóm mỗi lần thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, p = []; for (var i = 0; i < 200000; i++) p.push([R(n), R(n)]); var r = largestGroupAfterEach(n, p); var h = 0; for (var k = 0; k < r.length; k += 97) h = (h * 31 + r[k]) % 1000000007; return { first: r.slice(0, 3), last: r[r.length - 1], h: h };\n})()",
+            "mongDoi": {
+              "first": [
+                2,
+                2,
+                2
+              ],
+              "last": 98054,
+              "h": 648913791
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding sizes when the two students are ALREADY in one group (a repeated friendship) — the group does not grow.|||Cộng cỡ khi hai sinh viên ĐÃ cùng một nhóm (tình bạn lặp lại) — nhóm không lớn thêm."
+        },
+        {
+          "loi": "Reading <code>size[a]</code> instead of <code>size[find(a)]</code>: only the root's size is up to date.|||Đọc <code>size[a]</code> thay vì <code>size[find(a)]</code>: chỉ cỡ ở gốc là cập nhật."
+        },
+        {
+          "loi": "Re-running a BFS over all students after each pair: O(m · (n + m)) ⇒ times out.|||Chạy lại BFS trên mọi sinh viên sau mỗi cặp: O(m · (n + m)) ⇒ hết giờ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "component size",
+          "vi": "cỡ thành phần liên thông"
+        },
+        {
+          "en": "monotone",
+          "vi": "đơn điệu (chỉ tăng)"
+        },
+        {
+          "en": "root",
+          "vi": "gốc (người đại diện)"
+        }
+      ]
+    },
+    {
+      "title": "New campus: the cheapest set of fibre cables that connects every building",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "minimum spanning tree",
+        "Kruskal",
+        "union-find"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The new campus has <code>n</code> buildings <code>0 … n − 1</code>. Contractors sent offers <code>[a, b, cost]</code>: \"we can lay a fibre cable between buildings a and b for <code>cost</code> million VND\". Pick offers so that every building can reach every other (possibly through others) at the <b>minimum total cost</b>.</p>\n<p>Write <code>cheapestCabling(n, offers)</code> returning that minimum, or <code>-1</code> if even accepting every offer leaves some building cut off. One building needs no cable (cost 0). (Same idea as LeetCode \"Connecting Cities With Minimum Cost\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cơ sở mới có <code>n</code> toà nhà <code>0 … n − 1</code>. Các nhà thầu gửi báo giá <code>[a, b, cost]</code>: \"chúng tôi kéo được một dây quang giữa toà a và b với giá <code>cost</code> triệu đồng\". Hãy chọn báo giá sao cho toà nào cũng tới được mọi toà khác (có thể qua toà khác) với <b>tổng chi phí nhỏ nhất</b>.</p>\n<p>Viết <code>cheapestCabling(n, offers)</code> trả về giá nhỏ nhất đó, hoặc <code>-1</code> nếu nhận hết mọi báo giá vẫn còn toà bị tách riêng. Một toà nhà thì không cần dây (giá 0). (Cùng ý với \"Connecting Cities With Minimum Cost\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of buildings (≥ 1); offers — array of [a, b, cost].|||n — số toà nhà (≥ 1); offers — mảng [a, b, cost].",
+      "outputSpec": "number — minimum total cost, or −1.|||number — tổng chi phí nhỏ nhất, hoặc −1.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ offers.length ≤ 2·10⁵; 1 ≤ cost ≤ 10⁴.\nTarget: O(m log m) (Kruskal) or O(m log n) (Prim with a heap). Prim with a linear scan is O(n²).|||1 ≤ n ≤ 10⁵; 0 ≤ offers.length ≤ 2·10⁵; 1 ≤ cost ≤ 10⁴.\nMục tiêu: O(m log m) (Kruskal) hoặc O(m log n) (Prim với heap). Prim quét tuyến tính là O(n²).",
+      "examplesJson": [
+        {
+          "input": "cheapestCabling(4, [[0,1,5],[1,2,3],[0,2,4],[2,3,7],[1,3,9]])",
+          "output": "14",
+          "explanation": "Take 3 (1–2), 4 (0–2), skip 5 (0–1 already connected), take 7 (2–3) ⇒ 14.|||Nhận 3 (1–2), 4 (0–2), bỏ 5 (0–1 đã nối), nhận 7 (2–3) ⇒ 14."
+        },
+        {
+          "input": "cheapestCabling(4, [[0,1,1],[2,3,1]])",
+          "output": "-1",
+          "explanation": "Two islands {0,1} and {2,3}: impossible.|||Hai đảo {0,1} và {2,3}: không thể."
+        }
+      ],
+      "hintsJson": [
+        "Go through the offers from cheapest to most expensive and accept an offer unless its two buildings are already connected.|||Duyệt báo giá từ rẻ tới đắt và nhận một báo giá trừ khi hai toà của nó đã được nối với nhau.",
+        "\"Already connected?\" is exactly the union-find question. Stop after accepting n − 1 cables; if you never reach n − 1, return −1.|||\"Đã nối chưa?\" chính là câu hỏi của union-find. Dừng khi đã nhận n − 1 dây; nếu không bao giờ đủ n − 1, trả −1."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of buildings, offers: [a, b, cost][]\n * returns the minimum total cost to connect all buildings, or -1\n */\nfunction cheapestCabling(n, offers) {\n  // Write your solution here\n  return offers.reduce((s, o) => s + o[2], 0);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Kruskal: cheapest offers first, union-find rejects loops.\nfunction cheapestCabling(n, offers) {\n  const parent = Array.from({ length: n }, (_, i) => i);\n  const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };\n  const sorted = offers.slice().sort((a, b) => a[2] - b[2]); // cheapest offer first (copy: do not reorder the input)\n  let cost = 0, used = 0;\n  for (const [a, b, c] of sorted) {\n    const ra = find(a), rb = find(b);\n    if (ra === rb) continue;          // would close a loop: never needed\n    parent[ra] = rb;\n    cost += c;\n    if (++used === n - 1) break;      // a spanning tree has exactly n − 1 cables\n  }\n  return used === n - 1 ? cost : -1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Kruskal's greedy choice is safe by the cut property: the cheapest offer crossing any split of the buildings into two sides belongs to some minimum spanning tree, and the cheapest offer joining two different components is such an offer. Union-find rejects offers that would close a loop in ~O(1). Sorting dominates: O(m log m) time, O(n + m) memory. The answer is −1 when the offers graph is disconnected — exactly when fewer than n − 1 offers are accepted.</p>",
+      "solutionExplanationHtmlVi": "<p>Lựa chọn tham lam của Kruskal an toàn nhờ tính chất lát cắt: báo giá rẻ nhất băng qua bất kỳ cách chia các toà thành hai phía nào cũng thuộc một cây khung nhỏ nhất nào đó, và báo giá rẻ nhất nối hai thành phần khác nhau là một báo giá như vậy. Union-find loại các báo giá tạo vòng trong ~O(1). Việc sắp chiếm phần lớn: O(m log m) thời gian, O(n + m) bộ nhớ. Đáp án là −1 khi đồ thị báo giá không liên thông — đúng khi nhận được ít hơn n − 1 báo giá.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: cheapestCabling(4, [[0,1,5],[1,2,3],[0,2,4],[2,3,7],[1,3,9]])",
+              "vi": "Ca 1"
+            },
+            "goi": "cheapestCabling(4, [[0,1,5],[1,2,3],[0,2,4],[2,3,7],[1,3,9]])",
+            "mongDoi": 14
+          },
+          {
+            "moTa": {
+              "en": "Case 2: cheapestCabling(4, [[0,1,1],[2,3,1]])",
+              "vi": "Ca 2"
+            },
+            "goi": "cheapestCabling(4, [[0,1,1],[2,3,1]])",
+            "mongDoi": -1
+          },
+          {
+            "moTa": {
+              "en": "One building",
+              "vi": "Một toà nhà"
+            },
+            "goi": "cheapestCabling(1, [])",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "cheapestCabling(2, [])",
+            "mongDoi": -1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Duplicate offers between the same buildings",
+              "vi": "Báo giá trùng giữa cùng hai toà"
+            },
+            "goi": "cheapestCabling(3, [[0,1,4],[0,1,2],[1,2,6],[1,2,6]])",
+            "mongDoi": 8,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "cheapestCabling(5, [[0,1,1],[1,2,1],[2,0,1],[3,4,1],[2,3,10000]])",
+            "mongDoi": 10003,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "cheapestCabling(4, [[0,1,2],[1,2,2],[2,3,2],[3,0,2],[0,2,1]])",
+            "mongDoi": 5,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "cheapestCabling(6, [[0,1,9],[0,2,1],[2,1,1],[3,4,2],[4,5,2],[5,3,1],[1,4,8],[2,5,9]])",
+            "mongDoi": 13,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 buildings, 200 000 offers (O(n²) Prim times out)",
+              "vi": "Hiệu năng: 100 000 toà, 200 000 báo giá (Prim O(n²) thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, o = []; for (var i = 1; i < n; i++) o.push([R(i), i, 1 + R(10000)]); for (var j = 0; j < 100001; j++) o.push([R(n), R(n), 1 + R(10000)]); return cheapestCabling(n, o);\n})()",
+            "mongDoi": 285472692
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Letting every building pick its own cheapest cable: the chosen cables may form two separate islands.|||Cho mỗi toà tự chọn dây rẻ nhất của mình: các dây được chọn có thể tạo thành hai đảo tách rời."
+        },
+        {
+          "loi": "Sorting <code>offers</code> in place: the caller's array is reordered (sort a copy).|||Sắp <code>offers</code> tại chỗ: mảng của người gọi bị đổi thứ tự (hãy sắp một bản sao)."
+        },
+        {
+          "loi": "Returning the sum anyway when fewer than n − 1 cables were accepted.|||Vẫn trả tổng khi nhận được ít hơn n − 1 dây."
+        },
+        {
+          "loi": "<code>offers.sort()</code> without a comparator sorts the arrays as strings.|||<code>offers.sort()</code> không comparator sắp các mảng như chuỗi."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "minimum spanning tree",
+          "vi": "cây khung nhỏ nhất"
+        },
+        {
+          "en": "cut property",
+          "vi": "tính chất lát cắt"
+        },
+        {
+          "en": "Kruskal / Prim",
+          "vi": "thuật toán Kruskal / Prim"
+        }
+      ]
+    },
+    {
+      "title": "Ride-hailing voucher: the cheapest trip when one ride is free",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "Dijkstra",
+        "state graph",
+        "layered graph"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>You need to get from stop <code>from</code> to stop <code>to</code> across Hà Nội by motorbike taxi. Each road <code>[u, v, w]</code> is a two-way ride costing <code>w</code> thousand VND. Your ride-hailing app gave you <b>one voucher</b>: exactly one ride (one road) of your choice is free; you may also not use it.</p>\n<p>Write <code>freeRideRoute(n, roads, from, to)</code> returning the minimum total you pay, or <code>-1</code> if <code>to</code> cannot be reached. (Shortest path on an expanded state graph — the \"Dijkstra with a coupon\" pattern.)</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (lesson 6.1).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn cần đi từ điểm <code>from</code> tới điểm <code>to</code> qua Hà Nội bằng xe ôm công nghệ. Mỗi con đường <code>[u, v, w]</code> là một chuyến hai chiều giá <code>w</code> nghìn đồng. App gọi xe tặng bạn <b>một phiếu</b>: đúng một chuyến (một con đường) tuỳ bạn chọn được miễn phí; bạn cũng có thể không dùng.</p>\n<p>Viết <code>freeRideRoute(n, roads, from, to)</code> trả về tổng tiền nhỏ nhất phải trả, hoặc <code>-1</code> nếu không tới được <code>to</code>. (Đường ngắn nhất trên đồ thị trạng thái mở rộng — mẫu \"Dijkstra có phiếu giảm giá\".)</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bài 6.1).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of stops; roads — array of [u, v, w]; from, to — stops.|||n — số điểm; roads — mảng [u, v, w]; from, to — các điểm.",
+      "outputSpec": "number — minimum total cost, or −1.|||number — tổng chi phí nhỏ nhất, hoặc −1.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.\nTarget: O((n + m) log n). Trying \"make road e free\" for every road and re-running Dijkstra is O(m · (n + m) log n).|||1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.\nMục tiêu: O((n + m) log n). Thử \"cho đường e miễn phí\" với mọi con đường rồi chạy lại Dijkstra là O(m · (n + m) log n).",
+      "examplesJson": [
+        {
+          "input": "freeRideRoute(3, [[0,2,100],[0,1,30],[1,2,30]], 0, 2)",
+          "output": "0",
+          "explanation": "Without the voucher 0→1→2 costs 60; with it the direct 100k ride is free ⇒ 0.|||Không có phiếu 0→1→2 tốn 60; có phiếu thì chuyến thẳng 100k miễn phí ⇒ 0."
+        },
+        {
+          "input": "freeRideRoute(4, [[0,1,5],[1,2,7],[2,3,4]], 0, 3)",
+          "output": "9",
+          "explanation": "One route only: make its 7k ride free ⇒ 9.|||Chỉ một tuyến: miễn phí chuyến 7k ⇒ 9."
+        }
+      ],
+      "hintsJson": [
+        "Where you are is not enough to describe the situation: you also need to know whether the voucher is still in your pocket.|||Chỉ biết đang ở đâu là chưa đủ mô tả tình huống: bạn còn cần biết phiếu còn trong túi hay không.",
+        "Make 2n states <code>(stop, used)</code>. From <code>(u, 0)</code> a road to v leads to <code>(v, 0)</code> for w or to <code>(v, 1)</code> for 0; from <code>(u, 1)</code> only to <code>(v, 1)</code> for w.|||Tạo 2n trạng thái <code>(điểm, đãDùng)</code>. Từ <code>(u, 0)</code> một con đường tới v dẫn tới <code>(v, 0)</code> với giá w hoặc tới <code>(v, 1)</code> với giá 0; từ <code>(u, 1)</code> chỉ tới <code>(v, 1)</code> với giá w.",
+        "Run ordinary Dijkstra on the state graph; the answer is <code>min(dist(to, 0), dist(to, 1))</code>.|||Chạy Dijkstra bình thường trên đồ thị trạng thái; đáp án là <code>min(dist(to, 0), dist(to, 1))</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here.\n\n/**\n * n: number of stops, roads: [u, v, w][] (two-way), from, to: stops\n * one road may be taken for free; returns the minimum total cost, or -1\n */\nfunction freeRideRoute(n, roads, from, to) {\n  // Write your solution here\n  return -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Dijkstra on states (stop, voucherUsed): 2n vertices.\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction freeRideRoute(n, roads, from, to) {\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v, w] of roads) { adj[u].push([v, w]); adj[v].push([u, w]); }\n  // state = node * 2 + used: used = 1 once the free-ride voucher has been spent\n  const dist = new Array(2 * n).fill(Infinity);\n  dist[from * 2] = 0;\n  const pq = new Heap((a, b) => a[0] < b[0]);\n  pq.push([0, from * 2]);\n  while (pq.size()) {\n    const [d, s] = pq.pop();\n    if (d > dist[s]) continue;\n    const u = s >> 1, used = s & 1;\n    for (const [v, w] of adj[u]) {\n      const pay = v * 2 + used;                      // pay for this road as usual\n      if (d + w < dist[pay]) { dist[pay] = d + w; pq.push([d + w, pay]); }\n      if (!used && d < dist[v * 2 + 1]) {            // or spend the voucher on THIS road: it costs 0\n        dist[v * 2 + 1] = d; pq.push([d, v * 2 + 1]);\n      }\n    }\n  }\n  const best = Math.min(dist[to * 2], dist[to * 2 + 1]);\n  return best === Infinity ? -1 : best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The state graph has 2n vertices and at most 3 directed edges per road and direction, all with non-negative weights, so Dijkstra on it is correct and costs O((n + m) log n). A path in the state graph from (from, 0) to (to, ·) is exactly a trip with the voucher used on at most one road (the single 0-cost edge from layer 0 to layer 1). The same \"add what you still own to the state\" trick handles k vouchers (k + 1 layers), fuel levels, or \"at most k stops\".</p>",
+      "solutionExplanationHtmlVi": "<p>Đồ thị trạng thái có 2n đỉnh và tối đa 3 cạnh có hướng cho mỗi con đường và mỗi chiều, đều có trọng số không âm, nên Dijkstra trên nó đúng và tốn O((n + m) log n). Một đường đi trong đồ thị trạng thái từ (from, 0) tới (to, ·) chính là một chuyến đi dùng phiếu trên tối đa một con đường (cạnh giá 0 duy nhất từ tầng 0 sang tầng 1). Cùng mẹo \"thêm thứ bạn còn sở hữu vào trạng thái\" xử lý được k phiếu (k + 1 tầng), mức nhiên liệu, hay \"tối đa k điểm dừng\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: freeRideRoute(3, [[0,2,100],[0,1,30],[1,2,30]], 0, 2)",
+              "vi": "Ca 1"
+            },
+            "goi": "freeRideRoute(3, [[0,2,100],[0,1,30],[1,2,30]], 0, 2)",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "Case 2: freeRideRoute(4, [[0,1,5],[1,2,7],[2,3,4]], 0, 3)",
+              "vi": "Ca 2"
+            },
+            "goi": "freeRideRoute(4, [[0,1,5],[1,2,7],[2,3,4]], 0, 3)",
+            "mongDoi": 9
+          },
+          {
+            "moTa": {
+              "en": "Unreachable",
+              "vi": "Không tới được"
+            },
+            "goi": "freeRideRoute(2, [], 0, 1)",
+            "mongDoi": -1
+          },
+          {
+            "moTa": {
+              "en": "Already there",
+              "vi": "Đã ở nơi cần tới"
+            },
+            "goi": "freeRideRoute(1, [], 0, 0)",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The cheap route has one huge ride",
+              "vi": "Tuyến rẻ có một chuyến cực đắt"
+            },
+            "goi": "freeRideRoute(5, [[0,1,10],[1,4,10],[0,2,1],[2,3,1],[3,4,50]], 0, 4)",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "freeRideRoute(4, [[0,1,3],[1,2,3],[2,3,3],[0,3,20]], 3, 0)",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Parallel roads",
+              "vi": "Đường song song"
+            },
+            "goi": "freeRideRoute(3, [[0,1,8],[0,1,2],[1,2,6]], 0, 2)",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "freeRideRoute(6, [[0,1,4],[1,2,4],[2,5,4],[0,3,1],[3,4,1],[4,5,9],[1,4,2]], 0, 5)",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 60 000 stops, 120 000 roads (one Dijkstra per road times out)",
+              "vi": "Hiệu năng: 60 000 điểm, 120 000 con đường (một lần Dijkstra cho mỗi đường thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 60000, r = []; for (var i = 1; i < n; i++) r.push([R(i), i, 1 + R(10000)]); for (var j = 0; j < 60001; j++) r.push([R(n), R(n), 1 + R(10000)]); return freeRideRoute(n, r, 0, n - 1);\n})()",
+            "mongDoi": 13812
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Finding the normal cheapest route and then making its most expensive road free: a route with one huge road may become the best once that road is free.|||Tìm tuyến rẻ nhất bình thường rồi miễn phí con đường đắt nhất trên đó: một tuyến có một đoạn cực đắt có thể thành tốt nhất khi đoạn đó được miễn phí."
+        },
+        {
+          "loi": "Keeping one distance per stop: arriving with the voucher unused is a different (more valuable) situation from arriving with it spent.|||Giữ một khoảng cách cho mỗi điểm: tới nơi khi còn phiếu là tình huống khác (đáng giá hơn) so với tới nơi khi đã dùng phiếu."
+        },
+        {
+          "loi": "Allowing the voucher on several roads (letting <code>(u, 1)</code> also take free roads).|||Cho dùng phiếu trên nhiều con đường (để <code>(u, 1)</code> cũng đi đường miễn phí)."
+        },
+        {
+          "loi": "Re-running Dijkstra once per road: 2·10⁵ runs ⇒ times out.|||Chạy lại Dijkstra một lần cho mỗi con đường: 2·10⁵ lần ⇒ hết giờ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "state graph",
+          "vi": "đồ thị trạng thái"
+        },
+        {
+          "en": "layered graph",
+          "vi": "đồ thị phân tầng"
+        },
+        {
+          "en": "voucher / coupon",
+          "vi": "phiếu giảm giá"
+        }
+      ]
+    },
+    {
+      "title": "Delivery planner: how many different fastest routes are there?",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "Dijkstra",
+        "counting paths",
+        "DAG of shortest paths"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A delivery planner wants to spread riders over different streets: it asks how many <b>different routes</b> from <code>from</code> to <code>to</code> take the <b>minimum possible time</b>. Roads are two-way: <code>[u, v, w]</code> joins <code>u</code> and <code>v</code> and takes <code>w</code> minutes (w ≥ 1). There may be several roads between the same two places. Two routes are different if their sequences of roads differ (parallel roads count as different roads).</p>\n<p>Write <code>countFastestRoutes(n, roads, from, to)</code> returning that number modulo <code>1 000 000 007</code> (0 if <code>to</code> is unreachable; 1 if <code>from === to</code>). (Same idea as LeetCode \"Number of Ways to Arrive at Destination\".)</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (lesson 6.1).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một bộ lập lịch giao hàng muốn rải tài xế ra nhiều tuyến phố: nó hỏi có bao nhiêu <b>tuyến khác nhau</b> từ <code>from</code> tới <code>to</code> mất <b>thời gian nhỏ nhất có thể</b>. Đường đi hai chiều: <code>[u, v, w]</code> nối <code>u</code> với <code>v</code> và mất <code>w</code> phút (w ≥ 1). Giữa hai địa điểm có thể có nhiều con đường. Hai tuyến khác nhau nếu dãy con đường của chúng khác nhau (đường song song tính là đường khác nhau).</p>\n<p>Viết <code>countFastestRoutes(n, roads, from, to)</code> trả về số đó modulo <code>1 000 000 007</code> (0 nếu không tới được <code>to</code>; 1 nếu <code>from === to</code>). (Cùng ý với \"Number of Ways to Arrive at Destination\" trên LeetCode.)</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bài 6.1).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n; roads — array of [u, v, w]; from, to.|||n; roads — mảng [u, v, w]; from, to.",
+      "outputSpec": "number — count of fastest routes mod 10⁹ + 7.|||number — số tuyến nhanh nhất mod 10⁹ + 7.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.\nTarget: O((n + m) log n). Enumerating routes is exponential.|||1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.\nMục tiêu: O((n + m) log n). Liệt kê các tuyến là hàm mũ.",
+      "examplesJson": [
+        {
+          "input": "countFastestRoutes(4, [[0,1,2],[0,2,1],[2,1,1],[1,3,5],[2,3,6]], 0, 3)",
+          "output": "3",
+          "explanation": "Fastest time 7: 0→1→3, 0→2→1→3 and 0→2→3 ⇒ 3 routes.|||Thời gian nhanh nhất 7: 0→1→3, 0→2→1→3 và 0→2→3 ⇒ 3 tuyến."
+        },
+        {
+          "input": "countFastestRoutes(2, [[0,1,3],[1,0,3],[0,1,4]], 0, 1)",
+          "output": "2",
+          "explanation": "Two parallel 3-minute roads are two different routes.|||Hai con đường song song 3 phút là hai tuyến khác nhau."
+        }
+      ],
+      "hintsJson": [
+        "Every fastest route to v ends with a road u → v where <code>dist[u] + w = dist[v]</code>. So <code>ways[v]</code> = Σ <code>ways[u]</code> over those u.|||Mọi tuyến nhanh nhất tới v kết thúc bằng một con đường u → v với <code>dist[u] + w = dist[v]</code>. Vậy <code>ways[v]</code> = Σ <code>ways[u]</code> trên các u đó.",
+        "Do it inside Dijkstra: when you find a strictly shorter distance to v, RESET <code>ways[v] = ways[u]</code>; when you find an equal one, ADD <code>ways[u]</code>.|||Làm ngay trong Dijkstra: khi tìm được khoảng cách tới v ngắn hơn hẳn, ĐẶT LẠI <code>ways[v] = ways[u]</code>; khi tìm được khoảng cách bằng, CỘNG thêm <code>ways[u]</code>.",
+        "It is correct because u is popped (settled, with final ways) before any v that it can reach with a positive weight. Take the modulo on every addition.|||Nó đúng vì u được pop (đã chốt, ways cuối cùng) trước mọi v mà nó tới được bằng trọng số dương. Lấy modulo ở mỗi phép cộng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here.\n\n/**\n * n: number of places, roads: [u, v, w][] (two-way), from, to\n * returns the number of fastest routes from -> to, modulo 1e9+7\n */\nfunction countFastestRoutes(n, roads, from, to) {\n  // Write your solution here\n  return 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Dijkstra that also counts: reset on strict improvement, add on ties.\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction countFastestRoutes(n, roads, from, to) {\n  const MOD = 1000000007;\n  const adj = Array.from({ length: n }, () => []);\n  for (const [u, v, w] of roads) { adj[u].push([v, w]); adj[v].push([u, w]); }\n  const dist = new Array(n).fill(Infinity), ways = new Array(n).fill(0);\n  dist[from] = 0; ways[from] = 1;\n  const pq = new Heap((a, b) => a[0] < b[0]);\n  pq.push([0, from]);\n  while (pq.size()) {\n    const [d, u] = pq.pop();\n    if (d > dist[u]) continue;           // settled already: its ways[] is final when it is popped first\n    for (const [v, w] of adj[u]) {\n      if (d + w < dist[v]) {             // strictly better: every fastest route to v now goes through u\n        dist[v] = d + w; ways[v] = ways[u]; pq.push([dist[v], v]);\n      } else if (d + w === dist[v]) {    // equally fast: add u's routes\n        ways[v] = (ways[v] + ways[u]) % MOD;\n      }\n    }\n  }\n  return ways[to];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Dijkstra settles nodes in non-decreasing distance; because all weights are positive, every u with dist[u] + w = dist[v] is settled before v, so when v is popped its ways[v] already sums all predecessors on fastest routes. Resetting on strict improvement discards routes that stopped being fastest. Stale heap entries are skipped, so each node contributes once. O((n + m) log n) time, O(n + m) memory; with zero-weight roads the argument breaks (equal distances could be settled in the wrong order), which is why the problem demands w ≥ 1.</p>",
+      "solutionExplanationHtmlVi": "<p>Dijkstra chốt các đỉnh theo khoảng cách không giảm; vì mọi trọng số dương, mọi u có dist[u] + w = dist[v] được chốt trước v, nên khi v được pop thì ways[v] đã cộng đủ mọi đỉnh trước trên các tuyến nhanh nhất. Đặt lại khi cải thiện hẳn loại bỏ các tuyến không còn nhanh nhất. Mục cũ trong heap bị bỏ qua, nên mỗi đỉnh đóng góp một lần. O((n + m) log n) thời gian, O(n + m) bộ nhớ; nếu có đường trọng số 0 thì lập luận vỡ (khoảng cách bằng nhau có thể chốt sai thứ tự), vì vậy đề yêu cầu w ≥ 1.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: countFastestRoutes(4, [[0,1,2],[0,2,1],[2,1,1],[1,3,5],[2,3,6]], 0, 3)",
+              "vi": "Ca 1"
+            },
+            "goi": "countFastestRoutes(4, [[0,1,2],[0,2,1],[2,1,1],[1,3,5],[2,3,6]], 0, 3)",
+            "mongDoi": 3
+          },
+          {
+            "moTa": {
+              "en": "Case 2: countFastestRoutes(2, [[0,1,3],[1,0,3],[0,1,4]], 0, 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "countFastestRoutes(2, [[0,1,3],[1,0,3],[0,1,4]], 0, 1)",
+            "mongDoi": 2
+          },
+          {
+            "moTa": {
+              "en": "Unreachable ⇒ 0",
+              "vi": "Không tới được ⇒ 0"
+            },
+            "goi": "countFastestRoutes(3, [[0,1,1]], 0, 2)",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "from = to ⇒ 1",
+              "vi": "from = to ⇒ 1"
+            },
+            "goi": "countFastestRoutes(1, [], 0, 0)",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "countFastestRoutes(4, [[0,1,1],[1,3,1],[0,2,1],[2,3,1],[0,3,2]], 0, 3)",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "countFastestRoutes(5, [[0,1,1],[0,2,1],[1,3,1],[2,3,1],[3,4,1],[0,4,3]], 4, 0)",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A shorter route replaces earlier counts",
+              "vi": "Tuyến ngắn hơn thay thế số đếm cũ"
+            },
+            "goi": "countFastestRoutes(4, [[0,1,1],[1,2,1],[2,3,1],[0,3,10],[0,2,3]], 0, 3)",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "countFastestRoutes(6, [[0,1,2],[0,2,1],[2,1,1],[1,3,1],[2,3,2],[3,4,1],[3,5,1],[4,5,1],[5,4,1]], 0, 5)",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: a 300 × 300 street grid, all blocks 1 minute (huge counts; enumeration times out)",
+              "vi": "Hiệu năng: lưới phố 300 × 300, mọi đoạn 1 phút (số đếm khổng lồ; liệt kê thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar S = 300, r = []; for (var i = 0; i < S; i++) for (var j = 0; j < S; j++) { var v = i * S + j; if (j + 1 < S) r.push([v, v + 1, 1]); if (i + 1 < S) r.push([v, v + S, 1]); } return [countFastestRoutes(S * S, r, 0, S * S - 1), countFastestRoutes(S * S, r, 7 * S + 3, 150 * S + 222)];\n})()",
+            "mongDoi": [
+              764315181,
+              513150515
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting routes with the fewest ROADS (BFS) instead of the least TIME.|||Đếm các tuyến ít CON ĐƯỜNG nhất (BFS) thay vì ít THỜI GIAN nhất."
+        },
+        {
+          "loi": "Adding instead of resetting when a strictly shorter distance is found: routes that are no longer fastest stay counted.|||Cộng thay vì đặt lại khi tìm được khoảng cách ngắn hơn hẳn: các tuyến không còn nhanh nhất vẫn bị đếm."
+        },
+        {
+          "loi": "Enumerating all routes with DFS: exponential (a 40 × 40 street grid has ~10²² fastest routes).|||Liệt kê mọi tuyến bằng DFS: hàm mũ (lưới phố 40 × 40 có ~10²² tuyến nhanh nhất)."
+        },
+        {
+          "loi": "Taking the modulo only at the end: the counts overflow 2⁵³ long before and lose precision.|||Chỉ lấy modulo ở cuối: số đếm vượt 2⁵³ từ lâu và mất chính xác."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "shortest-path DAG",
+          "vi": "DAG đường đi ngắn nhất",
+          "giaiThich": "các cạnh nằm trên ít nhất một đường ngắn nhất."
+        },
+        {
+          "en": "modulo arithmetic",
+          "vi": "số học đồng dư"
+        },
+        {
+          "en": "settled node",
+          "vi": "đỉnh đã chốt"
+        }
+      ]
+    }
+  ]
+}

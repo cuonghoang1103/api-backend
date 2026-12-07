@@ -1,0 +1,23 @@
+# Máy chấm Java của Code Lab (cuongthai.com/code-lab) — systemd USER unit trên máy nhà (linux-nha).
+# Cài/cập nhật: bash may-cham/cai-dat.sh (từ Mac, gốc repo). Nghe 127.0.0.1:8110; VPS với tới qua đường hầm (docs/may-cham-java.md).
+# Code người học chạy trong container ẤM docker (hop.mjs): --network none, read-only, 768 MB, 1 CPU, 128 pids, nobody.
+[Unit]
+Description=CT Code Lab — máy chấm Java (127.0.0.1:8110, tối đa 2 bài song song)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ct-cham/app
+Environment=CT_CHAM_CONG=8110
+Environment=CT_CHAM_SO_KHE=2
+ExecStart=/usr/bin/node %h/ct-cham/app/server.mjs
+# dừng dịch vụ ⇒ gỡ luôn container ấm (lần chạy sau dựng lại)
+ExecStopPost=/bin/sh -c 'ids=$(docker ps -aq --filter label=ct-cham=java); [ -n "$ids" ] && docker rm -f $ids >/dev/null; true'
+Restart=always
+RestartSec=5
+# nhường CPU cho hàng render khi tranh chấp (container có --cpus 1 riêng)
+Nice=5
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

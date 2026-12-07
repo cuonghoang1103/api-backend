@@ -304,6 +304,40 @@ export default function TrangHocV2({
     };
   }, [moMucLuc]);
 
+  // Phones/tablets: the floating assistant (`.ai-robot-fab`, fixed bottom-right just above the lesson bar) must never sit on
+  // the video's control strip (fullscreen / volume). While the bottom 72px of the video frame overlap the robot, the html
+  // class `hoc-v2-robot-nhuong` fades the robot out (hocV2.module.css); it comes back as soon as the video scrolls away.
+  useEffect(() => {
+    const goc = document.documentElement;
+    let raf = 0;
+    const kiem = () => {
+      raf = 0;
+      const fab = document.querySelector<HTMLElement>('.ai-robot-fab');
+      const khung = khungVideoRef.current;
+      let de = false;
+      if (fab && khung && window.innerWidth < 1024) {
+        const f = fab.getBoundingClientRect();
+        const v = khung.getBoundingClientRect();
+        de = f.width > 0 && v.width > 0 && f.left < v.right && f.right > v.left && f.top < v.bottom && f.bottom > v.bottom - 72;
+      }
+      goc.classList.toggle('hoc-v2-robot-nhuong', de);
+    };
+    const hen = () => {
+      if (!raf) raf = window.requestAnimationFrame(kiem);
+    };
+    hen();
+    const lap = window.setInterval(hen, 1000); // video frame can appear/resize after load without a scroll event
+    window.addEventListener('scroll', hen, { passive: true });
+    window.addEventListener('resize', hen);
+    return () => {
+      window.clearInterval(lap);
+      window.removeEventListener('scroll', hen);
+      window.removeEventListener('resize', hen);
+      if (raf) window.cancelAnimationFrame(raf);
+      goc.classList.remove('hoc-v2-robot-nhuong');
+    };
+  }, [khungVideoRef]);
+
   // Focus the close button once the drawer is actually in the DOM (the rAF above can run before it mounts).
   useEffect(() => {
     if (moMucLuc && veDrawer) nutDongMucLucRef.current?.focus();

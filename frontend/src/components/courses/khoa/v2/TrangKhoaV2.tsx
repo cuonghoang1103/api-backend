@@ -542,14 +542,14 @@ export default function TrangKhoaV2({
             )}
 
             {dangSoan && bg && (
-              <div className="mt-4 flex gap-3 rounded-ct-md bg-ct-warning-bg p-3 text-ct-sm text-ct-text">
+              <div className="mt-4 flex gap-3 rounded-ct-md border border-ct-border bg-ct-surface p-3 text-ct-sm text-ct-text-2">
                 <Hourglass
                   size={16}
                   aria-hidden="true"
                   className="mt-0.5 shrink-0 text-ct-warning"
                 />
                 <p className="min-w-0">
-                  <span className="font-semibold">{t.dangSoanTieuDe}</span>{' '}
+                  <span className="font-semibold text-ct-text">{t.dangSoanTieuDe}</span>{' '}
                   {t.dangSoanMoTa(bg.soBaiDaSoan, bg.soBai)}
                 </p>
               </div>

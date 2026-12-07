@@ -1,0 +1,316 @@
+/* CT Design v1 helpers & legacy bridges for /academy/tu-van-nganh */
+
+/* ── 1. Horizontal scroll utility ── */
+
+.anThanhCuon {
+  scrollbar-width: none;
+}
+
+.anThanhCuon::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── 2. Plain code sample block in TheNganhV2 ── */
+
+.khoiMaMau {
+  font-family: var(--ff-mono);
+  background-color: var(--c-code-bg);
+  color: var(--c-code-text);
+  border-color: var(--c-code-border);
+  line-height: 1.6;
+}
+
+/* ── 3. Advisor Markdown wrapper (.mdCoVan) — overrides .case-study-body with tokens only ── */
+
+.mdCoVan.mdCoVan :global(.case-study-body) {
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  word-break: break-word;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) > * + * {
+  margin-top: 0.5rem;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) h1,
+.mdCoVan.mdCoVan :global(.case-study-body) h2,
+.mdCoVan.mdCoVan :global(.case-study-body) h3,
+.mdCoVan.mdCoVan :global(.case-study-body) h4 {
+  font-family: var(--ff-heading);
+  color: var(--c-text);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.9em 0 0.35em;
+  padding: 0;
+  border: 0;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) h1 {
+  font-size: 1.125em;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) h2 {
+  font-size: 1.0625em;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) h3,
+.mdCoVan.mdCoVan :global(.case-study-body) h4 {
+  font-size: 1em;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) p {
+  color: var(--c-text-2);
+  margin: 0.5em 0;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) ul,
+.mdCoVan.mdCoVan :global(.case-study-body) ol {
+  margin: 0.4em 0 0.6em;
+  padding-left: 1.25em;
+  color: var(--c-text-2);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) li {
+  margin: 0.22em 0;
+  color: var(--c-text-2);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) li::marker {
+  color: var(--c-text-3);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) strong {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) em {
+  color: var(--c-text-2);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) a {
+  color: var(--c-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) a:hover {
+  color: var(--c-accent-hover);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) :not(pre) > code,
+.mdCoVan.mdCoVan :global(.bg-neon-violet\/10) {
+  background-color: var(--c-code-inline-bg);
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xs);
+  padding: 0.05em 0.35em;
+  font-family: var(--ff-mono);
+  font-size: 0.9em;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) pre {
+  background-color: var(--c-code-bg);
+  color: var(--c-code-text);
+  border: 1px solid var(--c-code-border);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 0.6em 0;
+  font-family: var(--ff-mono);
+  font-size: var(--fs-xs);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) pre code {
+  background-color: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) blockquote {
+  border-left: 3px solid var(--c-accent);
+  background-color: transparent;
+  margin: 0.6em 0;
+  padding: 0.15em 0.8em;
+  color: var(--c-text-3);
+  font-size: 0.95em;
+  font-style: normal;
+  border-radius: 0;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) hr {
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  margin: 0.8em 0;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) th,
+.mdCoVan.mdCoVan :global(.case-study-body) td {
+  border-color: var(--c-border);
+  color: var(--c-text-2);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) th {
+  background-color: var(--c-surface);
+  color: var(--c-text);
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) > :first-child {
+  margin-top: 0;
+}
+
+.mdCoVan.mdCoVan :global(.case-study-body) > :last-child {
+  margin-bottom: 0;
+}
+
+.mdCoVan.mdCoVan :global(.text-\[10px\]) {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.mdCoVan.mdCoVan :global(.bg-darkbg\/80) {
+  background-color: var(--c-surface-2);
+}
+
+.mdCoVan.mdCoVan :global(.border-darkborder) {
+  border-color: var(--c-border);
+}
+
+.mdCoVan.mdCoVan :global(.text-text-muted) {
+  color: var(--c-text-3);
+}
+
+.mdCoVan.mdCoVan :global(.hover\:text-text-primary):hover {
+  color: var(--c-text);
+}
+
+/* ── 4. Bridge CSS for legacy DiscussionSection scoped under .cauNoiThaoLuan ── */
+
+.cauNoiThaoLuan {
+  --bg-card: var(--c-surface);
+  --bg-primary: var(--c-canvas);
+  --bg-surface: var(--c-surface-2);
+  --bg-glass: var(--c-surface-2);
+  --bg-surface-hover: var(--c-surface-2);
+  --bg-surface-active: var(--c-surface-3);
+  --border-color: var(--c-border);
+  --border-light: var(--c-border);
+  --border-light-hover: var(--c-border-strong);
+  --text-primary: var(--c-text);
+  --text-secondary: var(--c-text-2);
+  --text-muted: var(--c-text-3);
+  --tone-violet: var(--c-accent-text);
+  --tone-indigo: var(--c-accent-text);
+  --tone-cyan: var(--c-accent-text);
+  --tone-pink: var(--c-danger);
+  --tone-amber: var(--c-warning);
+  --tone-red: var(--c-danger);
+  --tone-green: var(--c-success);
+  --tone-emerald: var(--c-success);
+  color: var(--c-text);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan > :global(.rounded-2xl) {
+  border-radius: var(--r-lg);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: 600;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-text-primary) {
+  color: var(--c-text);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-text-secondary) {
+  color: var(--c-text-2);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-text-muted) {
+  color: var(--c-text-3);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.placeholder\:text-text-muted)::placeholder {
+  color: var(--c-text-3);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.bg-neon-violet\/20) {
+  background-color: var(--c-accent-soft);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-tone-violet),
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.hover\:text-tone-violet):hover,
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.hover\:text-tone-cyan):hover {
+  color: var(--c-accent-text);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-tone-pink),
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.hover\:text-tone-pink):hover {
+  color: var(--c-danger);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.hover\:text-tone-amber):hover {
+  color: var(--c-warning);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.hover\:text-tone-red):hover {
+  color: var(--c-danger);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.focus\:border-neon-violet\/50):focus {
+  border-color: var(--c-accent);
+}
+
+/* Secondary-style submit button so the chat send button stays the page's sole primary CTA */
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.bg-gradient-to-r),
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-white) {
+  background-image: none;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border-strong);
+  color: var(--c-text);
+  border-radius: var(--r-md);
+  min-height: 40px;
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.bg-gradient-to-r):hover:not(:disabled) {
+  background-color: var(--c-surface-2);
+}
+
+/* Minimum 12px font-size floor */
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-\[10px\]),
+.cauNoiThaoLuan.cauNoiThaoLuan :global(.text-\[11px\]),
+.cauNoiThaoLuan.cauNoiThaoLuan [class*='text-[9'],
+.cauNoiThaoLuan.cauNoiThaoLuan [class*='text-[10'],
+.cauNoiThaoLuan.cauNoiThaoLuan [class*='text-[11'] {
+  font-size: max(0.75rem, 1em);
+  line-height: var(--lh-caption);
+}
+
+.cauNoiThaoLuan.cauNoiThaoLuan button:focus-visible,
+.cauNoiThaoLuan.cauNoiThaoLuan a:focus-visible,
+.cauNoiThaoLuan.cauNoiThaoLuan textarea:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639.98px) {
+  .cauNoiThaoLuan.cauNoiThaoLuan :global(.mt-1\.5) > button,
+  .cauNoiThaoLuan.cauNoiThaoLuan :global(.justify-between) > button {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cauNoiThaoLuan.cauNoiThaoLuan *,
+  .cauNoiThaoLuan.cauNoiThaoLuan :global(.animate-spin) {
+    transition: none;
+    animation: none;
+  }
+}

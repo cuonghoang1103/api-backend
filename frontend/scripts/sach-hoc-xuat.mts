@@ -111,7 +111,28 @@ const bam = (s: string) => createHash('sha256').update(s).digest('hex').slice(0,
 const KINDS = ['intro', 'grammar', 'vocab', 'listening', 'reading', 'writing', 'speaking', 'homework', 'conversation', 'kanji', 'kana', 'review'] as const;
 
 /** Bỏ cờ `ready` (chỉ có nghĩa ở mục lục) khỏi bài đầy đủ. */
-const baiDu = (l: Lesson) => ({ id: l.id, kind: l.kind, title: l.title, goal: l.goal, minutes: l.minutes, blocks: l.blocks ?? [] });
+const baiDu = (l: Lesson) => ({ id: l.id, kind: l.kind, title: l.title, goal: l.goal, minutes: l.minutes, blocks: (l.blocks ?? []).map(nhungNganHang) });
+
+/**
+ * Khối `nganHang` (Kiểm tra Dekiru, 07/12/2026): web tải câu hỏi CHẬM từ `dekiru/bai/nganHangB13.ts`, khối chỉ mang `bai`.
+ * App đọc JSON tĩnh ⇒ NHÚNG câu vào khối: `cau: { "<bài>": CauNH[] }`. Thiếu bài nào ⇒ dừng (đừng xuất khối rỗng câm).
+ */
+let NGAN_HANG: Record<number, unknown[]> | null = null;
+async function napNganHang() {
+  if (!NGAN_HANG) NGAN_HANG = (await load(join(LANG, 'dekiru/bai/nganHangB13.ts'))).NGAN_HANG as Record<number, unknown[]>;
+}
+function nhungNganHang(b: unknown) {
+  const k = b as { t?: string; bai?: number[]; id?: string };
+  if (k?.t !== 'nganHang') return b;
+  if (!NGAN_HANG) throw new Error(`khối nganHang ${k.id}: chưa nạp ngân hàng câu`);
+  const cau: Record<string, unknown[]> = {};
+  for (const n of k.bai ?? []) {
+    const ds = NGAN_HANG[n];
+    if (!ds?.length) throw new Error(`khối nganHang ${k.id}: ngân hàng không có câu cho Bài ${n}`);
+    cau[String(n)] = ds;
+  }
+  return { ...k, cau };
+}
 type KhoiViet = { t: 'write'; id: string; title?: string; chars?: string[] };
 /**
  * Khối tập viết của bài — app iOS dựng mục "✍ Luyện viết" ở mục lục (mở thẳng khối viết, khỏi lục
@@ -142,6 +163,7 @@ const baiMeta = (l: Lesson, nhom?: (l: Lesson) => string | undefined, nhomHoc?: 
 type Tep = { tep: string; hash: string; kb: number };
 
 async function xuatKhoa(spec: Spec): Promise<string> {
+  if (spec.khoa === 'dekiru') await napNganHang();
   const mod = await load(spec.data);
   const c = mod[spec.ten];
   if (!c?.days || !c?.load) throw new Error(`${relative(ROOT, spec.data)} không export ${spec.ten} (defineCourse)`);

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Xuất sach-hoc cho app — khối `nganHang` (Kiểm tra Dekiru B1–3) lên app KHÔNG có câu hỏi
+- **Triệu chứng:** đối chiếu web↔app CT Language: `cuongthai.com/sach-hoc/dekiru/bai-2.json` có khối `nganHang` chỉ mang `{t,id,bai,title}` — 943 câu không có trong JSON, app (kể cả khi đã vẽ được khối này) không có gì để hiện.
+- **Nguyên nhân:** web tải câu CHẬM bằng `import()` `dekiru/bai/nganHangB13.ts` (`nhat/NganHang.tsx:30`); `frontend/scripts/sach-hoc-xuat.mts` chỉ chép `l.blocks` nguyên dạng, không biết khối này cần dữ liệu ngoài.
+- **Cách sửa:** `sach-hoc-xuat.mts` nạp `NGAN_HANG` khi xuất khoá dekiru và nhúng `cau: { "<bài>": CauNH[] }` vào từng khối `nganHang`; thiếu câu cho bài nào ⇒ ném lỗi (không xuất khối rỗng câm). Đo: 4 khối, 1.886 câu (khối ôn B1–3 gộp đủ 3 bài).
+- **Ảnh hưởng:** app chưa vẽ khối này (đang hiện "cần bản app mới") nên chưa ai mất gì; sửa trước để bản app sau dùng được ngay.
+- **Bài học:** khối nào web nạp dữ liệu CHẬM (dynamic import) thì bộ xuất cho app phải nhúng dữ liệu đó — thêm loại khối mới ⇒ soát luôn `sach-hoc-xuat.mts`.
+
 ### 07/12/2026 — IELTS trên web — người học tưởng cả khoá chỉ có 15 ngày (Tập 2–5 bị "giấu")
 - **Triệu chứng:** user mở /language/en/ielts, thấy mục lục 15 buổi + "0/15 buổi", hỏi "sao tiếng Anh trên web chỉ có 15 ngày 1 tập".
 - **Nguyên nhân:** `frontend/src/app/language/[code]/ielts/data.ts:942` — Tập 2–5 là khoá riêng, lối sang chỉ là `links` (nút ở đầu mục lục + cuối trang Kế hoạch), mục lục cuộn xuống là mất; thanh trên chỉ ghi "Tập 1".

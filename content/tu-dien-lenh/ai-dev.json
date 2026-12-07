@@ -1828,501 +1828,6 @@
    ]
   },
   {
-   "slug": "python-venv",
-   "ten": "python -m venv",
-   "hdh": [
-    "linux",
-    "macos",
-    "windows"
-   ],
-   "muc": "co-ban",
-   "tomTat": "Tạo môi trường ảo Python riêng cho từng dự án để thư viện của dự án này không đụng dự án khác.",
-   "moTa": "`python -m venv .venv` tạo thư mục `.venv` chứa một bản Python và `pip` riêng. Sau khi kích hoạt (activate), `pip install` chỉ cài vào môi trường đó — dự án A dùng Django 4, dự án B dùng Django 5 cũng không sao. Đây là thói quen bắt buộc khi làm Python, nhất là trên Ubuntu/macOS mới nơi `pip` bị chặn cài vào Python hệ thống.",
-   "lienTuong": "Như mỗi môn học có một cái cặp riêng: sách vở môn nào bỏ cặp môn đó, không lẫn lộn.",
-   "cuPhap": [
-    "python3 -m venv [tuỳ chọn] <thư-mục>",
-    "source <thư-mục>/bin/activate",
-    "deactivate"
-   ],
-   "tuyChon": [
-    {
-     "co": "--prompt <tên>",
-     "giai": "Tên hiện trong ngoặc ở dấu nhắc shell khi kích hoạt (mặc định là tên thư mục)."
-    },
-    {
-     "co": "--upgrade-deps",
-     "giai": "Nâng `pip` trong môi trường lên bản mới nhất ngay khi tạo."
-    },
-    {
-     "co": "--system-site-packages",
-     "giai": "Cho môi trường thấy cả thư viện đã cài ở Python hệ thống."
-    },
-    {
-     "co": "--without-pip",
-     "giai": "Tạo môi trường không kèm pip (khi dùng công cụ khác như uv để cài gói)."
-    },
-    {
-     "co": "--clear",
-     "giai": "Xoá sạch nội dung thư mục môi trường cũ rồi tạo lại."
-    },
-    {
-     "co": "--copies",
-     "giai": "Chép file Python thay vì tạo symlink (hữu ích trên một số ổ đĩa mạng)."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Tạo môi trường ảo cho dự án",
-     "lenh": "python3 -m venv .venv",
-     "giai": "Quy ước đặt tên `.venv` để editor (VS Code) tự nhận. Trên Windows gõ `python` hoặc `py` thay cho `python3`."
-    },
-    {
-     "tieuDe": "Kích hoạt trên Linux/macOS",
-     "lenh": "source .venv/bin/activate",
-     "giai": "Dấu nhắc có thêm `(.venv)`; `python` và `pip` giờ trỏ vào môi trường ảo.",
-     "ketQua": "(.venv) sv@laptop:~/projects/api$"
-    },
-    {
-     "tieuDe": "Kích hoạt trên Windows PowerShell",
-     "lenh": ".venv\\Scripts\\Activate.ps1",
-     "giai": "Ở cmd dùng `.venv\\Scripts\\activate.bat`."
-    },
-    {
-     "tieuDe": "Kiểm tra đang dùng Python nào",
-     "lenh": "which python",
-     "giai": "Phải trỏ vào thư mục `.venv` của dự án (Windows: `where python`).",
-     "ketQua": "/home/sv/projects/api/.venv/bin/python"
-    },
-    {
-     "tieuDe": "Tạo, kích hoạt và cài thư viện một mạch",
-     "lenh": "python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt",
-     "giai": "Ba bước chuẩn khi clone một dự án Python về."
-    },
-    {
-     "tieuDe": "Thoát môi trường ảo",
-     "lenh": "deactivate",
-     "giai": "Trở lại Python hệ thống; thư mục `.venv` vẫn còn nguyên."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "The virtual environment was not created successfully because ensurepip is not available.",
-     "nguyenNhan": "Ubuntu/Debian tách module venv thành gói riêng.",
-     "sua": "`sudo apt install python3-venv` (hoặc đúng bản, vd `python3.12-venv`) rồi tạo lại."
-    },
-    {
-     "loi": "Activate.ps1 cannot be loaded because running scripts is disabled on this system.",
-     "nguyenNhan": "PowerShell chặn chạy script theo chính sách mặc định.",
-     "sua": "Chạy một lần `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, mở lại PowerShell."
-    },
-    {
-     "loi": "Đã activate mà `pip install` vẫn báo error: externally-managed-environment",
-     "nguyenNhan": "Thực ra chưa kích hoạt thành công (mở terminal mới, hoặc gõ `sh .venv/bin/activate` thay vì `source`).",
-     "sua": "Chạy `source .venv/bin/activate` trong chính terminal đó; kiểm tra bằng `which pip`."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "`--clear` xoá toàn bộ thư viện đã cài trong môi trường đó. Đừng bao giờ commit thư mục `.venv` lên git — thêm `.venv/` vào `.gitignore` và chia sẻ `requirements.txt` thay vào."
-    }
-   ],
-   "meo": [
-    "Không cần activate vẫn dùng được: gọi thẳng `.venv/bin/python app.py` hoặc `.venv/bin/pip install ...` — tiện trong script và cron."
-   ],
-   "khacBiet": "Linux/macOS: script kích hoạt ở `.venv/bin/activate`. Windows: `.venv\\Scripts\\activate.bat` (cmd) hoặc `.venv\\Scripts\\Activate.ps1` (PowerShell). `uv venv` tạo môi trường tương tự nhưng nhanh hơn.",
-   "lienQuan": [
-    "pip-install",
-    "pip-freeze",
-    "uv",
-    "conda",
-    "pyenv"
-   ],
-   "muonLam": [
-    "tạo môi trường ảo python",
-    "kích hoạt venv",
-    "tách thư viện python theo dự án",
-    "thoát môi trường ảo"
-   ],
-   "tuKhoa": [
-    "venv",
-    "virtualenv",
-    "python",
-    "activate",
-    "virtual environment"
-   ]
-  },
-  {
-   "slug": "pip-install",
-   "ten": "pip install",
-   "hdh": [
-    "linux",
-    "macos",
-    "windows"
-   ],
-   "muc": "co-ban",
-   "tomTat": "Cài thư viện Python từ PyPI, từ file requirements.txt hoặc từ chính thư mục dự án.",
-   "moTa": "`pip install` tải và cài gói Python (cùng các gói phụ thuộc) vào môi trường đang dùng. Nên luôn chạy trong môi trường ảo; trên Ubuntu 23.04+ và Python của Homebrew, cài thẳng vào Python hệ thống sẽ bị chặn với lỗi `externally-managed-environment`. Ghi phiên bản cụ thể (`requests==2.32.3`) để dự án chạy giống nhau trên mọi máy.",
-   "lienTuong": "Như đặt mua linh kiện: ghi rõ mã hàng và đời máy thì shop giao đúng, ghi chung chung thì nhận về đời mới nhất có khi không lắp vừa.",
-   "cuPhap": [
-    "pip install [tuỳ chọn] <gói>[==phiên bản] ...",
-    "pip install -r requirements.txt"
-   ],
-   "tuyChon": [
-    {
-     "co": "-r, --requirement <file>",
-     "giai": "Cài mọi gói liệt kê trong file (thường là `requirements.txt`)."
-    },
-    {
-     "co": "-U, --upgrade",
-     "giai": "Nâng gói lên bản mới nhất thoả điều kiện."
-    },
-    {
-     "co": "-e, --editable <đường dẫn>",
-     "giai": "Cài dự án ở chế độ \"sửa là có hiệu lực ngay\" (`pip install -e .`) khi phát triển thư viện."
-    },
-    {
-     "co": "--user",
-     "giai": "Cài vào thư mục của riêng user (không cần sudo). Không dùng được bên trong venv."
-    },
-    {
-     "co": "-i, --index-url <url>",
-     "giai": "Dùng kho gói khác thay cho PyPI (vd kho nội bộ công ty)."
-    },
-    {
-     "co": "--dry-run",
-     "giai": "Chỉ cho biết sẽ cài gì, không cài thật."
-    },
-    {
-     "co": "--no-cache-dir",
-     "giai": "Không dùng/lưu bộ đệm — hay dùng trong Dockerfile cho ảnh nhẹ hơn."
-    },
-    {
-     "co": "--force-reinstall",
-     "giai": "Cài lại dù đã có (khi nghi gói bị hỏng)."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Cài một thư viện",
-     "lenh": "pip install requests",
-     "giai": "Dòng cuối liệt kê gói và phiên bản đã cài, gồm cả gói phụ thuộc.",
-     "ketQua": "Collecting requests\n  Using cached requests-2.32.3-py3-none-any.whl (64 kB)\n...\nInstalling collected packages: urllib3, idna, charset_normalizer, certifi, requests\nSuccessfully installed certifi-2024.8.30 charset_normalizer-3.4.0 idna-3.10 requests-2.32.3 urllib3-2.2.3"
-    },
-    {
-     "tieuDe": "Cài đúng phiên bản",
-     "lenh": "pip install \"django>=5.0,<5.2\"",
-     "giai": "Đặt điều kiện trong ngoặc kép để shell không hiểu `<`/`>` là chuyển hướng."
-    },
-    {
-     "tieuDe": "Cài theo file requirements",
-     "lenh": "pip install -r requirements.txt",
-     "giai": "Bước đầu tiên sau khi clone một dự án Python."
-    },
-    {
-     "tieuDe": "Gõ sai tên gói",
-     "lenh": "pip install khongtontai-xyz-123",
-     "giai": "pip không tìm thấy gói nào tên như vậy trên PyPI.",
-     "ketQua": "ERROR: Could not find a version that satisfies the requirement khongtontai-xyz-123 (from versions: none)\nERROR: No matching distribution found for khongtontai-xyz-123"
-    },
-    {
-     "tieuDe": "Nâng cấp một gói",
-     "lenh": "pip install -U fastapi",
-     "giai": "Đọc changelog trước khi nâng bản lớn."
-    },
-    {
-     "tieuDe": "Cài dự án đang phát triển ở chế độ editable",
-     "lenh": "pip install -e .",
-     "giai": "Cần `pyproject.toml` (hoặc `setup.py`) trong thư mục hiện tại."
-    },
-    {
-     "tieuDe": "Gọi pip đúng của Python đang dùng",
-     "lenh": "python3 -m pip install numpy",
-     "giai": "Tránh nhầm khi máy có nhiều bản Python — `python3 -m pip` chắc chắn cài vào đúng Python đó."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "error: externally-managed-environment",
-     "nguyenNhan": "Đang cài vào Python hệ thống (Ubuntu 23.04+, Debian 12+, Homebrew) — bị chặn để không phá công cụ của hệ điều hành.",
-     "sua": "Tạo và kích hoạt venv: `python3 -m venv .venv && source .venv/bin/activate`, rồi cài lại. Cần công cụ dòng lệnh dùng chung thì dùng `pipx` hoặc `uv tool install`."
-    },
-    {
-     "loi": "ERROR: Could not find a version that satisfies the requirement khongtontai-xyz (from versions: none)",
-     "nguyenNhan": "Sai tên gói, hoặc gói không có bản cho phiên bản Python/hệ điều hành của bạn.",
-     "sua": "Kiểm tra tên trên pypi.org; xem gói yêu cầu Python bản nào."
-    },
-    {
-     "loi": "pip: command not found",
-     "nguyenNhan": "Máy chỉ có `pip3`, hoặc pip chưa cài.",
-     "sua": "Dùng `pip3` hoặc `python3 -m pip`; trong venv thì có sẵn `pip`."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "Đừng dùng `sudo pip install` hay `--break-system-packages` để \"chữa\" lỗi externally-managed — có thể làm hỏng công cụ của hệ điều hành. Gõ đúng tên gói: kẻ xấu từng đăng gói tên na ná (typosquatting) để cài mã độc."
-    }
-   ],
-   "meo": [
-    "`pip list --outdated` xem gói nào có bản mới; `pip show <gói>` xem phiên bản và gói phụ thuộc."
-   ],
-   "khacBiet": "Trên Windows thường gõ `py -m pip install ...`. `uv pip install` cùng cú pháp nhưng nhanh hơn nhiều; `conda install` dùng kho gói của conda.",
-   "lienQuan": [
-    "python-venv",
-    "pip-freeze",
-    "uv",
-    "conda",
-    "pyenv"
-   ],
-   "muonLam": [
-    "cài thư viện python",
-    "cài từ requirements.txt",
-    "nâng cấp gói python",
-    "sửa lỗi externally managed environment"
-   ],
-   "tuKhoa": [
-    "pip",
-    "pip install",
-    "pypi",
-    "requirements.txt",
-    "python package"
-   ]
-  },
-  {
-   "slug": "pip-freeze",
-   "ten": "pip freeze",
-   "hdh": [
-    "linux",
-    "macos",
-    "windows"
-   ],
-   "muc": "co-ban",
-   "tomTat": "In danh sách gói đã cài kèm đúng phiên bản (dạng requirements) để người khác dựng lại môi trường y hệt.",
-   "moTa": "`pip freeze` liệt kê mọi gói trong môi trường hiện tại theo định dạng `tên==phiên-bản`, sắp xếp theo tên. Ghi ra `requirements.txt` để đồng đội hoặc máy chủ cài đúng các bản bạn đã chạy thử. Lưu ý nó ghi cả gói phụ thuộc gián tiếp, nên chạy trong venv sạch của dự án để danh sách không lẫn rác.",
-   "lienTuong": "Như chụp ảnh lại kệ gia vị đúng lúc món ăn ngon nhất — lần sau nấu lại theo đúng ảnh là ra vị cũ.",
-   "cuPhap": [
-    "pip freeze [tuỳ chọn]"
-   ],
-   "tuyChon": [
-    {
-     "co": "-r, --requirement <file>",
-     "giai": "Giữ thứ tự và chú thích theo file requirements có sẵn, gói mới thêm xếp ở cuối."
-    },
-    {
-     "co": "-l, --local",
-     "giai": "Trong venv có quyền thấy gói hệ thống, chỉ in gói của chính venv."
-    },
-    {
-     "co": "--exclude-editable",
-     "giai": "Bỏ các gói cài ở chế độ editable (`-e`)."
-    },
-    {
-     "co": "--exclude <gói>",
-     "giai": "Bỏ một gói cụ thể khỏi danh sách."
-    },
-    {
-     "co": "--all",
-     "giai": "In cả các gói công cụ thường bị bỏ qua (như `pip`, `setuptools`)."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Xem gói đang có",
-     "lenh": "pip freeze",
-     "giai": "Mỗi dòng một gói với phiên bản chính xác.",
-     "ketQua": "certifi==2024.8.30\ncharset-normalizer==3.4.0\nidna==3.10\nrequests==2.32.3\nurllib3==2.2.3"
-    },
-    {
-     "tieuDe": "Ghi ra requirements.txt",
-     "lenh": "pip freeze > requirements.txt",
-     "giai": "Ghi đè file cũ. Commit file này cùng code."
-    },
-    {
-     "tieuDe": "Dựng lại môi trường ở máy khác",
-     "lenh": "pip install -r requirements.txt",
-     "giai": "Chạy trong venv mới tạo."
-    },
-    {
-     "tieuDe": "Tìm phiên bản một gói",
-     "lenh": "pip freeze | grep -i django",
-     "giai": "Trên Windows PowerShell: `pip freeze | Select-String django`.",
-     "ketQua": "Django==5.1.3"
-    },
-    {
-     "tieuDe": "So môi trường hai máy",
-     "lenh": "diff <(pip freeze) requirements.txt",
-     "giai": "Dòng khác nhau cho biết gói nào lệch phiên bản."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "requirements.txt dài hàng trăm dòng gói lạ",
-     "nguyenNhan": "Chạy `pip freeze` ngoài venv nên in cả gói của Python hệ thống/các dự án khác.",
-     "sua": "Kích hoạt venv của dự án rồi mới freeze; tốt nhất tạo venv sạch, cài đúng thứ cần, rồi freeze."
-    },
-    {
-     "loi": "Dòng dạng `ten-goi @ file:///...` trong requirements",
-     "nguyenNhan": "Gói cài từ file/thư mục cục bộ; máy khác không có đường dẫn đó.",
-     "sua": "Cài gói đó từ PyPI hoặc Git URL, hoặc sửa dòng bằng tay."
-    }
-   ],
-   "canhBao": [],
-   "meo": [
-    "Muốn chỉ ghi gói bạn trực tiếp dùng (không ghi gói phụ thuộc gián tiếp) thì quản lý bằng `pyproject.toml` + `uv lock`/`pip-tools` thay vì freeze."
-   ],
-   "khacBiet": "`pip list` in dạng bảng dễ đọc; `pip freeze` in dạng requirements để cài lại. Với uv: `uv pip freeze` hoặc `uv export`.",
-   "lienQuan": [
-    "pip-install",
-    "python-venv",
-    "uv",
-    "diff",
-    "grep"
-   ],
-   "muonLam": [
-    "xuất requirements.txt",
-    "xem phiên bản thư viện python đã cài",
-    "chép môi trường python sang máy khác"
-   ],
-   "tuKhoa": [
-    "pip freeze",
-    "requirements.txt",
-    "lock",
-    "dependencies",
-    "python"
-   ]
-  },
-  {
-   "slug": "uv",
-   "ten": "uv",
-   "hdh": [
-    "linux",
-    "macos",
-    "windows"
-   ],
-   "muc": "trung-cap",
-   "tomTat": "Trình quản lý gói và dự án Python siêu nhanh (viết bằng Rust): thay pip, venv, pyenv, pipx trong một lệnh.",
-   "moTa": "`uv` của Astral gom nhiều công cụ làm một: tạo dự án (`uv init`), thêm thư viện (`uv add`, tự ghi `pyproject.toml` và file khoá `uv.lock`), đồng bộ môi trường (`uv sync`), cài bản Python (`uv python install`) và chạy công cụ dùng một lần (`uvx`). Nhanh hơn pip nhiều lần nhờ cache toàn cục. `uv pip ...` giữ cú pháp pip quen thuộc cho người mới chuyển sang.",
-   "lienTuong": "Như con dao đa năng: thay vì mang kéo, dao, tua vít riêng, rút một cái là đủ — mà còn sắc hơn.",
-   "cuPhap": [
-    "uv <lệnh-con> [tuỳ chọn]"
-   ],
-   "tuyChon": [
-    {
-     "co": "init [tên]",
-     "giai": "Tạo dự án mới với `pyproject.toml`, `.python-version`, git."
-    },
-    {
-     "co": "add <gói>",
-     "giai": "Thêm thư viện vào dự án, cập nhật `pyproject.toml` + `uv.lock` và cài vào `.venv`. `--dev` cho thư viện chỉ dùng khi phát triển."
-    },
-    {
-     "co": "remove <gói>",
-     "giai": "Gỡ thư viện khỏi dự án."
-    },
-    {
-     "co": "sync",
-     "giai": "Làm cho `.venv` khớp đúng `uv.lock` — dùng sau khi clone dự án."
-    },
-    {
-     "co": "venv",
-     "giai": "Tạo môi trường ảo `.venv` (thay `python -m venv`)."
-    },
-    {
-     "co": "pip install <gói>",
-     "giai": "Giao diện tương thích pip, cài vào venv đang dùng."
-    },
-    {
-     "co": "python install <bản>",
-     "giai": "Tải và cài một bản Python, vd `uv python install 3.12`."
-    },
-    {
-     "co": "tool install <gói>",
-     "giai": "Cài công cụ dòng lệnh vào môi trường riêng (thay pipx); `uvx <công-cụ>` chạy thử một lần."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Cài uv (macOS/Linux)",
-     "lenh": "curl -LsSf https://astral.sh/uv/install.sh | sh",
-     "giai": "Windows: `powershell -ExecutionPolicy ByPass -c \"irm https://astral.sh/uv/install.ps1 | iex\"`. Hoặc `brew install uv` / `pip install uv`."
-    },
-    {
-     "tieuDe": "Tạo dự án mới",
-     "lenh": "uv init demo-api",
-     "giai": "Tạo thư mục dự án với `pyproject.toml` và git.",
-     "ketQua": "Initialized project `demo-api` at `/home/sv/demo-api`"
-    },
-    {
-     "tieuDe": "Thêm thư viện vào dự án",
-     "lenh": "uv add requests",
-     "giai": "Lần đầu tự tạo `.venv`; ghi `requests>=...` vào `pyproject.toml` và khoá phiên bản trong `uv.lock`.",
-     "ketQua": "Creating virtual environment at: .venv\nResolved 6 packages in 438ms\nPrepared 6 packages in 268ms\nInstalled 6 packages in 31ms\n + certifi==2026.11.20\n + charset-normalizer==3.5.3\n + idna==3.20\n + requests==2.34.2\n + urllib3==2.8.0"
-    },
-    {
-     "tieuDe": "Clone dự án về rồi dựng môi trường",
-     "lenh": "uv sync",
-     "giai": "Đọc `uv.lock`, cài đúng từng phiên bản — mọi người trong nhóm có môi trường giống hệt."
-    },
-    {
-     "tieuDe": "Cài bản Python mới mà không đụng hệ thống",
-     "lenh": "uv python install 3.12",
-     "giai": "Thay cho pyenv; `uv python list` xem các bản có sẵn và đã cài."
-    },
-    {
-     "tieuDe": "Chạy công cụ một lần không cần cài",
-     "lenh": "uvx ruff check .",
-     "giai": "Tải `ruff` vào cache rồi chạy; lần sau chạy ngay."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "uv: command not found",
-     "nguyenNhan": "Script cài đặt thêm `~/.local/bin` vào PATH nhưng terminal hiện tại chưa nạp lại.",
-     "sua": "Mở terminal mới hoặc `source $HOME/.local/bin/env` (theo hướng dẫn in ra cuối lúc cài)."
-    },
-    {
-     "loi": "error: Failed to create virtual environment\n  cause: A virtual environment already exists at: .venv",
-     "nguyenNhan": "Chạy `uv venv` khi đã có `.venv`.",
-     "sua": "Dùng luôn môi trường cũ, hoặc tạo lại bằng `uv venv --clear` (mất các gói đã cài trong đó)."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "Lệnh cài `curl ... | sh` chạy script tải từ mạng với quyền của bạn — chỉ dùng đúng địa chỉ chính thức `astral.sh`, gõ tay hoặc chép từ trang tài liệu gốc."
-    }
-   ],
-   "meo": [
-    "Commit cả `pyproject.toml` lẫn `uv.lock`; không commit `.venv`.",
-    "Đã quen pip thì cứ thêm `uv` phía trước: `uv pip install -r requirements.txt` nhanh hơn hẳn."
-   ],
-   "khacBiet": "Thay được: `pip` (`uv pip`), `python -m venv` (`uv venv`), `pyenv` (`uv python`), `pipx` (`uv tool`/`uvx`), `pip-tools`/`poetry` (`uv lock`).",
-   "lienQuan": [
-    "uv-run",
-    "pip-install",
-    "python-venv",
-    "pyenv",
-    "conda",
-    "pytest"
-   ],
-   "muonLam": [
-    "quản lý dự án python nhanh",
-    "cài thư viện python bằng uv",
-    "cài nhiều bản python",
-    "khoá phiên bản thư viện",
-    "chạy công cụ python không cần cài"
-   ],
-   "tuKhoa": [
-    "uv",
-    "astral",
-    "uvx",
-    "pyproject",
-    "uv.lock",
-    "python package manager"
-   ]
-  },
-  {
    "slug": "uv-run",
    "ten": "uv run",
    "hdh": [
@@ -2442,139 +1947,10 @@
     "run script",
     "python",
     "pyproject"
-   ]
-  },
-  {
-   "slug": "conda",
-   "ten": "conda",
-   "hdh": [
-    "linux",
-    "macos",
-    "windows"
    ],
-   "muc": "trung-cap",
-   "tomTat": "Quản lý môi trường và gói (cả Python lẫn thư viện C/CUDA) — phổ biến trong khoa học dữ liệu và AI.",
-   "moTa": "`conda` tạo các môi trường tách biệt, mỗi môi trường có bản Python và thư viện riêng — kể cả thư viện không phải Python như CUDA, MKL, GDAL mà pip khó cài. Nên dùng bản Miniforge (mặc định kênh `conda-forge` cộng đồng) hoặc Miniconda thay cho bản Anaconda đầy đủ nặng vài GB. Lệnh hay dùng: `create`, `activate`, `install`, `env list`, `env export`.",
-   "lienTuong": "Như phòng thí nghiệm có nhiều buồng kín: mỗi thí nghiệm một buồng với hoá chất riêng, không lo phản ứng lẫn nhau.",
-   "cuPhap": [
-    "conda <lệnh-con> [tuỳ chọn]"
-   ],
-   "tuyChon": [
-    {
-     "co": "create",
-     "giai": "Tạo môi trường: `conda create -n <tên> python=3.12 <gói...>`; `-y` để khỏi hỏi xác nhận."
-    },
-    {
-     "co": "activate <tên>",
-     "giai": "Kích hoạt môi trường (cần chạy `conda init` một lần trước)."
-    },
-    {
-     "co": "deactivate",
-     "giai": "Thoát môi trường hiện tại."
-    },
-    {
-     "co": "install",
-     "giai": "Cài gói vào môi trường đang kích hoạt; `-c conda-forge` để chọn kênh."
-    },
-    {
-     "co": "env list",
-     "giai": "Liệt kê các môi trường (dấu `*` là môi trường đang dùng)."
-    },
-    {
-     "co": "env export",
-     "giai": "Xuất cấu hình môi trường; kèm `--from-history` để chỉ ghi gói bạn tự cài."
-    },
-    {
-     "co": "env create",
-     "giai": "Dựng môi trường từ file: `conda env create -f environment.yml`."
-    },
-    {
-     "co": "remove",
-     "giai": "`conda remove -n <tên> --all` xoá cả môi trường."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Bật conda cho shell (một lần)",
-     "lenh": "conda init bash",
-     "giai": "Ghi đoạn khởi tạo vào `~/.bashrc`; mở terminal mới. Dùng zsh thì `conda init zsh`."
-    },
-    {
-     "tieuDe": "Tạo môi trường cho bài khoa học dữ liệu",
-     "lenh": "conda create -n ds python=3.12 numpy pandas jupyterlab -c conda-forge -y",
-     "giai": "Môi trường tên `ds` kèm sẵn thư viện."
-    },
-    {
-     "tieuDe": "Kích hoạt và kiểm tra",
-     "lenh": "conda activate ds && python --version",
-     "giai": "Dấu nhắc đổi thành `(ds)`."
-    },
-    {
-     "tieuDe": "Xem các môi trường",
-     "lenh": "conda env list",
-     "giai": "Đường dẫn bên phải là nơi môi trường nằm trên đĩa.",
-     "ketQua": "# conda environments:\n#\n# * -> active\n# + -> frozen\nbase                     /home/sv/miniforge3\nds                   *   /home/sv/miniforge3/envs/ds"
-    },
-    {
-     "tieuDe": "Xuất môi trường để chia sẻ",
-     "lenh": "conda env export --from-history > environment.yml",
-     "giai": "Chỉ ghi gói bạn chủ động cài, dễ dựng lại trên hệ điều hành khác."
-    },
-    {
-     "tieuDe": "Dựng lại môi trường từ file",
-     "lenh": "conda env create -f environment.yml",
-     "giai": "Tên môi trường lấy từ dòng `name:` trong file."
-    },
-    {
-     "tieuDe": "Kiểm tra phiên bản conda",
-     "lenh": "conda --version",
-     "giai": "Bước đầu tiên khi báo lỗi.",
-     "ketQua": "conda 26.9.4"
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "CondaError: Run 'conda init' before 'conda activate'",
-     "nguyenNhan": "Shell chưa được cấu hình cho conda.",
-     "sua": "Chạy `conda init bash` (hoặc `zsh`), mở terminal mới rồi thử lại."
-    },
-    {
-     "loi": "Giải phụ thuộc (Solving environment) rất lâu hoặc xung đột",
-     "nguyenNhan": "Trộn nhiều kênh (`defaults` + `conda-forge`) hoặc môi trường quá nhiều gói.",
-     "sua": "Dùng một kênh (`conda-forge`), tạo môi trường mới gọn thay vì cài chồng vào `base`."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "`conda remove -n <tên> --all` xoá toàn bộ môi trường, không có thùng rác — xuất `environment.yml` trước nếu cần dựng lại. Kênh `defaults` của Anaconda có điều khoản thương mại riêng cho tổ chức lớn; dùng `conda-forge` nếu không chắc."
-    }
-   ],
-   "meo": [
-    "Đừng cài mọi thứ vào môi trường `base` — mỗi dự án một môi trường.",
-    "Trong môi trường conda vẫn dùng được `pip install` cho gói không có trên conda, nhưng cài bằng conda trước, pip sau."
-   ],
-   "khacBiet": "Khác `venv`/`uv`: conda quản lý được cả thư viện hệ thống (C/C++, CUDA) và bản Python. Trên Windows dùng \"Miniforge Prompt\" hoặc chạy `conda init powershell`.",
-   "lienQuan": [
-    "python-venv",
-    "uv",
-    "pip-install",
-    "jupyter-lab",
-    "pyenv"
-   ],
-   "muonLam": [
-    "tạo môi trường conda",
-    "cài thư viện khoa học dữ liệu",
-    "xuất environment.yml",
-    "kích hoạt môi trường conda"
-   ],
-   "tuKhoa": [
-    "conda",
-    "miniforge",
-    "miniconda",
-    "anaconda",
-    "environment.yml",
-    "conda-forge"
+   "danhMuc": "python",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {
@@ -2818,6 +2194,10 @@
     "vram",
     "driver",
     "nvidia"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3424,129 +2804,701 @@
    ]
   },
   {
-   "slug": "pyenv",
-   "ten": "pyenv",
+   "slug": "python",
+   "ten": "python / python3",
+   "nhomPhu": [
+    "cai-thu-vien"
+   ],
+   "danhMuc": "python",
    "hdh": [
     "linux",
-    "macos"
+    "macos",
+    "windows"
    ],
-   "muc": "trung-cap",
-   "tomTat": "Cài và chuyển qua lại nhiều phiên bản Python trên cùng máy, chọn bản riêng cho từng thư mục dự án.",
-   "moTa": "`pyenv` tải mã nguồn và biên dịch các bản Python (3.10, 3.12, 3.13…) vào thư mục người dùng, không đụng Python của hệ điều hành. `pyenv global` chọn bản mặc định, `pyenv local` ghi file `.python-version` để thư mục dự án tự dùng đúng bản. Nó hoạt động bằng \"shim\" nên phải thêm dòng khởi tạo vào file cấu hình shell.",
-   "lienTuong": "Như tủ giày có nhiều đôi: đi học một đôi, đá bóng một đôi — bước vào sân nào tự động đổi đúng đôi.",
+   "muc": "co-ban",
+   "tomTat": "Chạy chương trình Python, mở REPL thử mã, chạy module có sẵn bằng `-m` (pip, venv, http.server…) và kiểm tra phiên bản Python.",
+   "moTa": "`python3` (Linux/macOS) hay `python`/`py` (Windows) là trình thông dịch Python. Gõ `python3 file.py` để chạy một file; gõ trống để vào REPL (thoát bằng `exit()` hoặc Ctrl+D, Windows Ctrl+Z rồi Enter). Cờ quan trọng nhất là `-m`: chạy một module như chương trình — `python3 -m pip`, `python3 -m venv`, `python3 -m http.server` — cách này luôn dùng đúng bản Python bạn gọi, tránh nhầm khi máy có nhiều bản. Trên Windows nên dùng trình khởi chạy `py`: `py -3.12` chọn đúng phiên bản, `py --list` xem các bản đã cài.",
+   "lienTuong": "Như người phiên dịch: đưa họ bản thảo (file .py) thì họ đọc to cả bài; hỏi từng câu (REPL) thì họ dịch ngay từng câu.",
    "cuPhap": [
-    "pyenv <lệnh-con> [tham số]"
+    "python3 [tuỳ chọn] <file.py> [đối số...]",
+    "python3 -m <module> [đối số...]",
+    "python3 -c \"<mã>\"",
+    "py [-<phiên-bản>] [...]   (Windows)"
    ],
    "tuyChon": [
     {
-     "co": "install <bản>",
-     "giai": "Cài một bản Python (biên dịch từ nguồn); `-l, --list` liệt kê các bản có thể cài."
+     "co": "-V, --version",
+     "giai": "In phiên bản Python."
     },
     {
-     "co": "versions",
-     "giai": "Các bản đã cài; dấu `*` là bản đang dùng và nơi đặt nó."
+     "co": "-m <module>",
+     "giai": "Chạy module như chương trình (pip, venv, http.server, pytest…)."
     },
     {
-     "co": "global <bản>",
-     "giai": "Đặt bản mặc định cho user."
+     "co": "-c \"<mã>\"",
+     "giai": "Chạy đoạn mã ngắn ngay trên dòng lệnh."
     },
     {
-     "co": "local <bản>",
-     "giai": "Ghi `.python-version` trong thư mục hiện tại."
+     "co": "-i",
+     "giai": "Chạy file xong thì ở lại REPL để xem biến — tiện gỡ lỗi."
     },
     {
-     "co": "shell <bản>",
-     "giai": "Chỉ đổi cho phiên shell hiện tại."
+     "co": "-u",
+     "giai": "Không đệm stdout/stderr — log hiện ngay (hữu ích trong Docker/CI)."
     },
     {
-     "co": "which python",
-     "giai": "Đường dẫn thật của `python` đang được shim trỏ tới."
+     "co": "-I",
+     "giai": "Chạy cô lập: bỏ qua biến môi trường PYTHON* và gói cài ở thư mục người dùng."
     },
     {
-     "co": "uninstall <bản>",
-     "giai": "Gỡ một bản đã cài."
+     "co": "py -<bản> / py --list",
+     "giai": "(Windows) Chọn phiên bản Python khi chạy / liệt kê các bản đã cài."
     }
    ],
    "viDu": [
     {
-     "tieuDe": "Cài pyenv",
-     "lenh": "curl -fsSL https://pyenv.run | bash",
-     "giai": "Hoặc `brew install pyenv` trên macOS. Sau đó thêm vào `~/.bashrc`: `export PYENV_ROOT=\"$HOME/.pyenv\"`, `export PATH=\"$PYENV_ROOT/bin:$PATH\"`, `eval \"$(pyenv init - bash)\"`."
+     "tieuDe": "Xem phiên bản Python",
+     "lenh": "python3 --version",
+     "giai": "Trên Windows gõ `python --version` hoặc `py --version`.",
+     "ketQua": "Python 3.12.7"
     },
     {
-     "tieuDe": "Cài thư viện để biên dịch Python (Ubuntu)",
-     "lenh": "sudo apt install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev",
-     "giai": "Thiếu các gói này thì Python biên dịch xong sẽ hỏng `ssl`, `sqlite3`…"
+     "tieuDe": "Chạy một file",
+     "lenh": "python3 main.py",
+     "giai": "Chạy file main.py ở thư mục hiện tại; Ctrl+C để dừng."
     },
     {
-     "tieuDe": "Cài Python 3.12 bản mới nhất",
-     "lenh": "pyenv install 3.12",
-     "giai": "Ghi `3.12` thì pyenv chọn bản vá mới nhất của dòng 3.12. Mất vài phút vì biên dịch."
+     "tieuDe": "Cài thư viện bằng đúng pip của bản Python này",
+     "lenh": "python3 -m pip install requests",
+     "giai": "Tránh tình huống `pip` trỏ sang bản Python khác."
     },
     {
-     "tieuDe": "Chọn bản cho dự án",
-     "lenh": "cd ~/projects/api && pyenv local 3.12",
-     "giai": "Tạo `.python-version`; vào thư mục này là `python` tự là 3.12."
+     "tieuDe": "Tạo môi trường ảo cho dự án",
+     "lenh": "python3 -m venv .venv",
+     "giai": "Rồi bật bằng `source .venv/bin/activate` (Windows: `.venv\\Scripts\\activate`)."
     },
     {
-     "tieuDe": "Xem bản đang được chọn và vì sao",
-     "lenh": "pyenv version",
-     "giai": "Chỉ in bản đang hiệu lực kèm nguồn đặt nó.",
-     "ketQua": "3.12.8 (set by /home/sv/projects/api/.python-version)"
+     "tieuDe": "Tính nhanh trên dòng lệnh",
+     "lenh": "python3 -c \"print(2**10, 7/2)\"",
+     "giai": "In kết quả ngay, không cần tạo file.",
+     "ketQua": "1024 3.5"
     },
     {
-     "tieuDe": "Xem các bản đang có",
-     "lenh": "pyenv versions",
-     "giai": "Dấu `*` và dòng `(set by ...)` cho biết vì sao bản đó được chọn.",
-     "ketQua": "  system\n* 3.12.8 (set by /home/sv/projects/api/.python-version)\n  3.13.1"
+     "tieuDe": "Windows: chạy bằng phiên bản cụ thể",
+     "lenh": "py -3.12 main.py",
+     "giai": "`py --list` (hoặc `py -0`) để xem máy có những bản nào."
+    },
+    {
+     "tieuDe": "Xem Python đang chạy nằm ở đâu",
+     "lenh": "python3 -c \"import sys; print(sys.executable)\"",
+     "giai": "Biết chắc đang dùng Python của venv hay của hệ thống."
     }
    ],
    "loiHayGap": [
     {
-     "loi": "pyenv: version `3.12.7' is not installed (set by /home/sv/projects/api/.python-version)",
-     "nguyenNhan": "File `.python-version` (thường clone từ git) ghi một bản chưa cài trên máy.",
-     "sua": "`pyenv install 3.12.7`, hoặc đổi sang bản đã có bằng `pyenv local <bản>`."
+     "loi": "zsh: command not found: python",
+     "nguyenNhan": "macOS/Linux mới chỉ có lệnh `python3`; `python` không còn được tạo sẵn.",
+     "sua": "Gõ `python3`. Trên Ubuntu có thể cài `sudo apt install python-is-python3` để có lệnh `python`; trong venv đã bật thì `python` luôn có."
     },
     {
-     "loi": "BUILD FAILED khi `pyenv install`",
-     "nguyenNhan": "Thiếu trình biên dịch hoặc thư viện phát triển (OpenSSL, zlib, readline…).",
-     "sua": "Cài đủ gói build theo hướng dẫn của pyenv cho hệ điều hành, rồi cài lại."
+     "loi": "Python was not found; run without arguments to install from the Microsoft Store...",
+     "nguyenNhan": "Windows: `python.exe` đang là lối tắt dẫn tới Microsoft Store (App execution aliases) vì chưa cài Python thật.",
+     "sua": "Cài Python (python.org hoặc `winget install Python.Python.3.12`), tick \"Add python.exe to PATH\"; hoặc tắt alias trong Settings › Apps › Advanced app settings › App execution aliases."
     },
     {
-     "loi": "Đã `pyenv global 3.12` mà `python --version` vẫn ra bản cũ",
-     "nguyenNhan": "Chưa thêm `eval \"$(pyenv init - bash)\"` vào file cấu hình shell, hoặc chưa mở terminal mới.",
-     "sua": "Thêm đúng 3 dòng khởi tạo vào `~/.bashrc`/`~/.zshrc`, mở terminal mới, kiểm tra `pyenv which python`."
+     "loi": "ModuleNotFoundError: No module named 'requests'",
+     "nguyenNhan": "Thư viện chưa cài, hoặc cài vào bản Python/venv khác với bản đang chạy.",
+     "sua": "Bật đúng venv rồi `python -m pip install requests`; kiểm tra bằng `python -c \"import sys; print(sys.executable)\"`."
     }
    ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "Lệnh cài `curl ... | bash` chạy script từ mạng với quyền của bạn — chỉ dùng đúng địa chỉ chính thức. Đừng gỡ hay ghi đè Python của hệ điều hành (`/usr/bin/python3`) để \"cho gọn\": nhiều công cụ hệ thống phụ thuộc vào nó."
-    }
-   ],
+   "canhBao": [],
    "meo": [
-    "pyenv chỉ lo bản Python; vẫn cần venv cho từng dự án: `pyenv local 3.12 && python -m venv .venv`."
+    "Thói quen tốt: luôn gọi `python3 -m pip …` thay cho `pip …` khi máy có nhiều bản Python.",
+    "`python3 -m http.server 8000` dựng nhanh web tĩnh từ thư mục hiện tại để chia sẻ file trong mạng LAN."
    ],
-   "khacBiet": "Windows dùng dự án riêng `pyenv-win` (lệnh tương tự) hoặc Python Launcher `py -3.12`. `uv python install` là cách mới thay pyenv, nhanh hơn vì tải bản dựng sẵn.",
+   "khacBiet": "Linux/macOS: gõ `python3` (macOS có thể dùng bản của Xcode CLT, Homebrew hoặc python.org). Windows: `python` hoặc trình khởi chạy `py` (chọn bản bằng `py -3.12`). Kích hoạt venv: Linux/macOS `source .venv/bin/activate`, Windows `.venv\\Scripts\\activate`.",
    "lienQuan": [
-    "uv",
-    "python-venv",
-    "conda",
     "pip-install",
-    "which"
+    "python-venv",
+    "pyenv",
+    "uv",
+    "ipython",
+    "python-http-server",
+    "pipx"
    ],
    "muonLam": [
-    "cài nhiều phiên bản python",
-    "đổi phiên bản python cho dự án",
-    "cài python 3.12 không đụng hệ thống",
-    "xem đang dùng python bản nào"
+    "chạy file python",
+    "xem phiên bản python",
+    "kiểm tra đã cài python chưa",
+    "chạy module python bằng -m",
+    "chọn phiên bản python trên windows",
+    "sửa lỗi python command not found"
    ],
    "tuKhoa": [
-    "pyenv",
-    "python version",
-    ".python-version",
-    "shim",
-    "multiple python"
+    "python",
+    "python3",
+    "py launcher",
+    "repl",
+    "interpreter",
+    "-m",
+    "version"
+   ]
+  },
+  {
+   "slug": "java",
+   "ten": "java / javac",
+   "nhomPhu": [
+    "cai-thu-vien"
+   ],
+   "danhMuc": "java",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Biên dịch (`javac`) và chạy (`java`) chương trình Java, chạy file `.jar`, chạy thẳng một file `.java`, kiểm tra phiên bản JDK.",
+   "moTa": "JDK có hai lệnh chính: `javac` dịch mã nguồn `.java` thành bytecode `.class`, và `java` chạy bytecode đó trên máy ảo JVM. Từ Java 11 có thể chạy thẳng một file nguồn đơn (`java Main.java`) không cần biên dịch trước — rất tiện khi học. Ứng dụng thật (Spring Boot…) thường đóng gói thành `.jar` và chạy bằng `java -jar app.jar`. Biến môi trường `JAVA_HOME` cho các công cụ (Maven, Gradle, IDE) biết dùng JDK nào; máy có nhiều JDK thì đây là nguồn lỗi hay gặp nhất.",
+   "lienTuong": "`javac` như thợ dịch sách sang \"ngôn ngữ máy ảo\"; `java` như người đọc to bản dịch đó trên mọi máy có JVM — viết một lần, chạy mọi nơi.",
+   "cuPhap": [
+    "javac [-d <thư-mục>] <File.java> ...",
+    "java [tuỳ chọn] <LớpChính> [đối số...]",
+    "java [tuỳ chọn] -jar <file.jar> [đối số...]",
+    "java <File.java>   (Java 11+)"
+   ],
+   "tuyChon": [
+    {
+     "co": "-version / --version",
+     "giai": "In phiên bản Java (`-version` in ra stderr, `--version` có từ Java 9 và in ra stdout)."
+    },
+    {
+     "co": "-jar <file.jar>",
+     "giai": "Chạy file jar có khai báo lớp chính (Main-Class)."
+    },
+    {
+     "co": "-cp, -classpath <đường-dẫn>",
+     "giai": "Nơi tìm các file .class / .jar (phân cách bằng `:` trên Linux/macOS, `;` trên Windows)."
+    },
+    {
+     "co": "-Xmx<cỡ> / -Xms<cỡ>",
+     "giai": "Trần / mức khởi đầu bộ nhớ heap, vd `-Xmx512m`, `-Xmx2g`."
+    },
+    {
+     "co": "-D<tên>=<giá-trị>",
+     "giai": "Đặt system property, vd `-Dspring.profiles.active=dev`."
+    },
+    {
+     "co": "javac -d <thư-mục>",
+     "giai": "Ghi file .class vào thư mục chỉ định (giữ cấu trúc package)."
+    },
+    {
+     "co": "javac --release <bản>",
+     "giai": "Biên dịch nhắm một phiên bản Java cũ hơn, vd `--release 17`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra đã cài JDK chưa",
+     "lenh": "java -version && javac -version",
+     "giai": "Có `java` mà không có `javac` nghĩa là mới có JRE (chỉ chạy được, không biên dịch được).",
+     "ketQua": "openjdk version \"21.0.9\" 2025-10-21\nOpenJDK Runtime Environment Homebrew (build 21.0.9)\nOpenJDK 64-Bit Server VM Homebrew (build 21.0.9, mixed mode, sharing)\njavac 21.0.9"
+    },
+    {
+     "tieuDe": "Chạy thẳng một file khi đang học",
+     "lenh": "java Main.java",
+     "giai": "Java 11+ tự biên dịch trong bộ nhớ rồi chạy — không tạo file .class."
+    },
+    {
+     "tieuDe": "Biên dịch rồi chạy kiểu truyền thống",
+     "lenh": "javac -d out src/Main.java && java -cp out Main",
+     "giai": "File .class nằm trong `out/`; `-cp out` để JVM tìm thấy lớp Main."
+    },
+    {
+     "tieuDe": "Chạy ứng dụng Spring Boot đã đóng gói",
+     "lenh": "java -jar target/demo-0.0.1-SNAPSHOT.jar",
+     "giai": "File jar do `mvn package` hoặc `./gradlew build` tạo ra."
+    },
+    {
+     "tieuDe": "Giới hạn RAM và chọn profile",
+     "lenh": "java -Xmx512m -Dspring.profiles.active=prod -jar app.jar",
+     "giai": "Hợp cho VPS ít RAM: JVM không dùng quá 512 MB heap."
+    },
+    {
+     "tieuDe": "macOS: liệt kê các JDK đã cài",
+     "lenh": "/usr/libexec/java_home -V",
+     "giai": "Dùng `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` để chọn JDK 21."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: Could not find or load main class Main",
+     "nguyenNhan": "Sai classpath hoặc sai tên lớp đầy đủ (có package thì phải ghi `com.example.Main`).",
+     "sua": "Chạy từ thư mục gốc chứa các .class với `-cp`, và ghi đủ tên package: `java -cp out com.example.Main`."
+    },
+    {
+     "loi": "UnsupportedClassVersionError: ... has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version ... only recognizes class file versions up to 61.0",
+     "nguyenNhan": "Mã biên dịch bằng Java 21 (65) nhưng chạy bằng Java 17 (61).",
+     "sua": "Chạy bằng JDK mới hơn (sửa PATH/JAVA_HOME), hoặc biên dịch lại với `--release 17`."
+    },
+    {
+     "loi": "no main manifest attribute, in app.jar",
+     "nguyenNhan": "File jar không khai báo Main-Class (jar thư viện, hoặc build chưa có plugin đóng gói ứng dụng).",
+     "sua": "Với Spring Boot dùng jar do plugin spring-boot tạo; hoặc chạy `java -cp app.jar com.example.Main`."
+    },
+    {
+     "loi": "'javac' is not recognized as an internal or external command",
+     "nguyenNhan": "Windows: chưa cài JDK hoặc thư mục `bin` của JDK chưa có trong PATH.",
+     "sua": "Cài JDK (vd `winget install EclipseAdoptium.Temurin.21.JDK`), đặt JAVA_HOME và thêm `%JAVA_HOME%\\bin` vào PATH, rồi mở terminal mới."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Máy Linux/macOS cần nhiều JDK: dùng SDKMAN (`sdk install java …`, `sdk use java …`) cho gọn.",
+    "Số \"class file version\": 52 = Java 8, 55 = 11, 61 = 17, 65 = 21."
+   ],
+   "khacBiet": "Lệnh giống nhau. Phân cách classpath: `:` trên Linux/macOS, `;` trên Windows. Chọn JDK: macOS dùng `/usr/libexec/java_home`, Ubuntu/Debian dùng `update-alternatives --config java`, Windows sửa JAVA_HOME + PATH.",
+   "lienQuan": [
+    "mvn",
+    "gradle",
+    "sdk",
+    "update-alternatives",
+    "spring-init",
+    "path"
+   ],
+   "muonLam": [
+    "chạy file java",
+    "biên dịch java",
+    "chạy file jar",
+    "kiểm tra phiên bản java",
+    "kiểm tra đã cài jdk chưa",
+    "sửa lỗi could not find or load main class"
+   ],
+   "tuKhoa": [
+    "java",
+    "javac",
+    "jdk",
+    "jar",
+    "jvm",
+    "JAVA_HOME",
+    "classpath"
+   ]
+  },
+  {
+   "slug": "dotnet",
+   "ten": "dotnet",
+   "nhomPhu": [
+    "cai-thu-vien"
+   ],
+   "danhMuc": "dotnet",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "CLI của .NET: xem SDK đã cài, build, chạy, tự chạy lại khi sửa code (`watch`), chạy test và xuất bản ứng dụng C#.",
+   "moTa": "`dotnet` là cửa ngõ của mọi việc với .NET (C#, F#). Một lệnh lo cả vòng đời: `dotnet build` biên dịch, `dotnet run` build rồi chạy, `dotnet watch` tự chạy lại khi bạn lưu file, `dotnet test` chạy bộ test, `dotnet publish` xuất bản bản chạy thật (có thể kèm cả runtime để máy đích không cần cài .NET). Muốn biết máy có những SDK/runtime nào thì `dotnet --info`, `dotnet --list-sdks`. Lệnh tự restore gói NuGet khi cần.",
+   "lienTuong": "Như con dao đa năng của dân C#: một cái cán, kéo ra lưỡi nào thì làm việc đó — build, run, test, publish.",
+   "cuPhap": [
+    "dotnet --info | --version | --list-sdks | --list-runtimes",
+    "dotnet build | run | watch | test [tuỳ chọn]",
+    "dotnet publish -c Release [-o <thư-mục>] [-r <RID>] [--self-contained]"
+   ],
+   "tuyChon": [
+    {
+     "co": "--info",
+     "giai": "In SDK/runtime đã cài, HĐH, đường dẫn cài đặt — dán vào khi hỏi lỗi."
+    },
+    {
+     "co": "--list-sdks / --list-runtimes",
+     "giai": "Liệt kê các bản SDK / runtime trên máy."
+    },
+    {
+     "co": "-c, --configuration <Debug|Release>",
+     "giai": "Cấu hình build (mặc định Debug; publish thường dùng Release)."
+    },
+    {
+     "co": "--project <đường-dẫn>",
+     "giai": "(run/watch) Chọn dự án cần chạy khi đứng ở thư mục khác."
+    },
+    {
+     "co": "-o, --output <thư-mục>",
+     "giai": "Nơi chứa kết quả build/publish."
+    },
+    {
+     "co": "-r, --runtime <RID>",
+     "giai": "Nền tảng đích, vd `linux-x64`, `win-x64`, `osx-arm64`."
+    },
+    {
+     "co": "--self-contained",
+     "giai": "(publish) Gói kèm runtime .NET — máy đích không cần cài .NET."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem SDK đã cài",
+     "lenh": "dotnet --list-sdks",
+     "giai": "Mỗi dòng là một bản SDK kèm đường dẫn cài đặt.",
+     "ketQua": "8.0.404 [/usr/local/share/dotnet/sdk]\n9.0.101 [/usr/local/share/dotnet/sdk]"
+    },
+    {
+     "tieuDe": "Chạy dự án",
+     "lenh": "dotnet run",
+     "giai": "Trong thư mục có .csproj: restore + build + chạy. Ctrl+C để dừng."
+    },
+    {
+     "tieuDe": "Tự chạy lại khi sửa code",
+     "lenh": "dotnet watch",
+     "giai": "Như nodemon: lưu file là app tự build lại (có hot reload với ASP.NET Core)."
+    },
+    {
+     "tieuDe": "Chạy toàn bộ test trong solution",
+     "lenh": "dotnet test",
+     "giai": "Tìm mọi dự án test (xUnit/NUnit/MSTest) và in kết quả."
+    },
+    {
+     "tieuDe": "Xuất bản bản chạy thật cho Linux",
+     "lenh": "dotnet publish -c Release -r linux-x64 --self-contained -o ./publish",
+     "giai": "Thư mục `publish/` có thể chép lên VPS và chạy mà không cần cài .NET."
+    },
+    {
+     "tieuDe": "Chạy một dự án trong solution",
+     "lenh": "dotnet run --project src/Shop.Api",
+     "giai": "Dùng khi đứng ở thư mục gốc solution."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The application 'run' does not exist. / No .NET SDKs were found.",
+     "nguyenNhan": "Máy chỉ có runtime chứ chưa có SDK (không build được).",
+     "sua": "Cài .NET SDK: `winget install Microsoft.DotNet.SDK.8`, `brew install --cask dotnet-sdk`, Ubuntu `sudo apt install dotnet-sdk-8.0`, Fedora `sudo dnf install dotnet-sdk-8.0`."
+    },
+    {
+     "loi": "error NETSDK1045: The current .NET SDK does not support targeting .NET 9.0.",
+     "nguyenNhan": "Dự án nhắm .NET 9 nhưng máy chỉ có SDK cũ hơn.",
+     "sua": "Cài SDK mới hơn (kiểm bằng `dotnet --list-sdks`), hoặc hạ `<TargetFramework>` của dự án."
+    },
+    {
+     "loi": "Couldn't find a project to run. Ensure a project exists in ...",
+     "nguyenNhan": "Đứng ở thư mục không có .csproj.",
+     "sua": "`cd` vào thư mục dự án hoặc dùng `dotnet run --project <đường-dẫn>`."
+    },
+    {
+     "loi": "Failed to bind to address http://127.0.0.1:5000: address already in use.",
+     "nguyenNhan": "Cổng đã có tiến trình khác (thường là chính app chạy lần trước) chiếm.",
+     "sua": "Tắt tiến trình cũ (`lsof -i :5000` / `netstat -ano | findstr :5000`) hoặc đổi cổng trong `Properties/launchSettings.json`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "File `global.json` ở gốc repo ghim phiên bản SDK cho cả nhóm (`dotnet new globaljson --sdk-version <bản>`).",
+    "Tắt thu thập telemetry: đặt biến môi trường `DOTNET_CLI_TELEMETRY_OPTOUT=1`."
+   ],
+   "khacBiet": "Lệnh như nhau trên Windows, macOS, Linux. Cách cài khác nhau: Windows dùng trình cài hoặc winget; macOS dùng trình cài .pkg hoặc Homebrew cask; Ubuntu/Fedora có gói `dotnet-sdk-<bản>` trong kho chính thức.",
+   "lienQuan": [
+    "dotnet-new",
+    "dotnet-add-package",
+    "dotnet-tool-install",
+    "winget",
+    "lsof"
+   ],
+   "muonLam": [
+    "chạy dự án c#",
+    "xem phiên bản .net sdk",
+    "build project .net",
+    "xuất bản ứng dụng .net lên linux",
+    "tự chạy lại app c# khi sửa code",
+    "chạy test c#"
+   ],
+   "tuKhoa": [
+    "dotnet",
+    ".net",
+    "c#",
+    "sdk",
+    "dotnet run",
+    "dotnet watch",
+    "publish",
+    "asp.net core"
+   ]
+  },
+  {
+   "slug": "go",
+   "ten": "go",
+   "nhomPhu": [
+    "cai-thu-vien"
+   ],
+   "danhMuc": "go-rust",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Bộ công cụ của ngôn ngữ Go: chạy, biên dịch, test, định dạng code và xem cấu hình — tất cả qua một lệnh `go`.",
+   "moTa": "`go` là lệnh duy nhất bạn cần khi làm việc với Go: `go run` chạy thẳng mã nguồn, `go build` biên dịch ra MỘT file chạy được (không cần cài gì thêm trên máy đích), `go test` chạy test, `go fmt` tự định dạng code theo chuẩn chung, `go env` xem các biến như GOPATH. Quản lý thư viện cũng nằm trong lệnh này (`go mod`, `go get`, `go install` — xem các mục riêng). Cài Go từ go.dev/dl, `brew install go`, `sudo apt install golang-go` (bản có thể cũ) hoặc `winget install GoLang.Go`.",
+   "lienTuong": "Như một con dao đa năng: một cán `go`, mở ra lưỡi `run` để nấu thử, lưỡi `build` để đóng hộp mang đi, lưỡi `test` để nếm kiểm tra.",
+   "cuPhap": [
+    "go <lệnh-con> [tuỳ chọn] [gói...]",
+    "go run .",
+    "go build -o <file-ra> .",
+    "go test ./..."
+   ],
+   "tuyChon": [
+    {
+     "co": "version",
+     "giai": "In phiên bản Go đang cài."
+    },
+    {
+     "co": "run <file.go | .>",
+     "giai": "Biên dịch tạm rồi chạy ngay, không để lại file chạy được — tiện khi đang phát triển."
+    },
+    {
+     "co": "build [-o <tên>]",
+     "giai": "Biên dịch ra file chạy được; `-o` đặt tên/đường dẫn file ra."
+    },
+    {
+     "co": "test [./...] [-v] [-run <mẫu>]",
+     "giai": "Chạy test (file `*_test.go`). `./...` = mọi gói trong thư mục con; `-v` in chi tiết; `-run` lọc theo tên test."
+    },
+    {
+     "co": "fmt ./...",
+     "giai": "Định dạng lại code theo chuẩn của Go (thụt lề, khoảng trắng)."
+    },
+    {
+     "co": "vet ./...",
+     "giai": "Soát lỗi hay gặp mà trình biên dịch không bắt (sai định dạng Printf, code không bao giờ chạy…)."
+    },
+    {
+     "co": "env [TÊN]",
+     "giai": "Xem biến môi trường của Go, vd `go env GOPATH`, `go env GOOS GOARCH`."
+    },
+    {
+     "co": "clean -modcache",
+     "giai": "Xoá bộ đệm thư viện đã tải (thư mục `pkg/mod`) khi đĩa đầy hoặc cache hỏng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra đã cài Go chưa",
+     "lenh": "go version",
+     "giai": "In phiên bản và nền tảng (hệ điều hành/kiến trúc CPU).",
+     "ketQua": "go version go1.23.4 darwin/arm64"
+    },
+    {
+     "tieuDe": "Chạy chương trình trong thư mục hiện tại",
+     "lenh": "go run .",
+     "giai": "Chạy gói `main` ở thư mục hiện tại. Dừng bằng Ctrl+C nếu là server."
+    },
+    {
+     "tieuDe": "Biên dịch ra một file chạy được",
+     "lenh": "go build -o bin/app .",
+     "giai": "Tạo file `bin/app` (Windows nên đặt `bin/app.exe`) — chép file này lên máy khác là chạy, không cần cài Go."
+    },
+    {
+     "tieuDe": "Chạy toàn bộ test, in chi tiết",
+     "lenh": "go test -v ./...",
+     "giai": "Chạy test của mọi gói trong dự án; `-v` in tên từng test và kết quả."
+    },
+    {
+     "tieuDe": "Build cho máy chủ Linux từ Mac/Windows",
+     "lenh": "GOOS=linux GOARCH=amd64 go build -o app-linux .",
+     "giai": "Biên dịch chéo: ra file cho Linux 64-bit ngay trên máy bạn. Trên PowerShell: `$env:GOOS=\"linux\"; $env:GOARCH=\"amd64\"; go build -o app-linux .`"
+    },
+    {
+     "tieuDe": "Xem thư viện được tải về đâu",
+     "lenh": "go env GOPATH",
+     "giai": "Thư viện nằm trong `<GOPATH>/pkg/mod`, lệnh cài bằng `go install` nằm trong `<GOPATH>/bin`.",
+     "ketQua": "/Users/cuong/go"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "go: go.mod file not found in current directory or any parent directory; see 'go help modules'",
+     "nguyenNhan": "Thư mục chưa phải một module Go (chưa có `go.mod`).",
+     "sua": "Chạy `go mod init <tên-module>` ở gốc dự án, rồi `go mod tidy`."
+    },
+    {
+     "loi": "command not found: go (hoặc 'go' is not recognized…)",
+     "nguyenNhan": "Chưa cài Go, hoặc thư mục `bin` của Go chưa có trong PATH.",
+     "sua": "Cài từ go.dev/dl; mở terminal mới. Trên Linux cài tay thì thêm `export PATH=$PATH:/usr/local/go/bin` vào `~/.bashrc`/`~/.zshrc`."
+    },
+    {
+     "loi": "declared and not used: x",
+     "nguyenNhan": "Go coi biến khai báo mà không dùng là LỖI biên dịch (không chỉ cảnh báo); import không dùng cũng vậy.",
+     "sua": "Xoá biến/import thừa, hoặc gán cho `_` nếu cố ý bỏ qua."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt trình soạn thảo tự chạy `gofmt` khi lưu file — cả cộng đồng Go dùng một kiểu định dạng nên không phải tranh cãi.",
+    "`go run .` tiện lúc phát triển, nhưng deploy thì `go build` rồi chạy file — khởi động nhanh hơn và không cần Go trên máy chủ."
+   ],
+   "khacBiet": "Lệnh `go` giống hệt nhau trên Linux, macOS, Windows. Khác ở cách đặt biến môi trường: bash/zsh viết `GOOS=linux go build`, PowerShell viết `$env:GOOS=\"linux\"; go build`, cmd viết `set GOOS=linux && go build`. File chạy được trên Windows cần đuôi `.exe`.",
+   "lienQuan": [
+    "go-mod",
+    "go-get",
+    "go-install",
+    "path",
+    "make",
+    "docker-build"
+   ],
+   "muonLam": [
+    "chạy chương trình go",
+    "build go ra file chạy",
+    "chạy test golang",
+    "xem phiên bản go",
+    "biên dịch go cho linux",
+    "định dạng code go"
+   ],
+   "tuKhoa": [
+    "go",
+    "golang",
+    "go run",
+    "go build",
+    "go test",
+    "gofmt",
+    "compile"
+   ]
+  },
+  {
+   "slug": "cargo",
+   "ten": "cargo",
+   "nhomPhu": [
+    "cai-thu-vien"
+   ],
+   "danhMuc": "go-rust",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Trình quản lý dự án và thư viện của Rust: tạo dự án, build, chạy, test, soát lỗi, định dạng code.",
+   "moTa": "Cài Rust bằng `rustup` là có sẵn `cargo`. Mọi việc với dự án Rust đi qua nó: `cargo new` tạo khung dự án (kèm `Cargo.toml` và git), `cargo build` biên dịch (bản `--release` tối ưu, chạy nhanh hơn nhiều), `cargo run` build rồi chạy, `cargo test` chạy test, `cargo check` chỉ kiểm lỗi (nhanh hơn build), `cargo fmt` định dạng, `cargo clippy` gợi ý sửa code. Thư viện (\"crate\") lấy từ crates.io, khai báo trong `Cargo.toml` — thêm bằng `cargo add`.",
+   "lienTuong": "Như quản lý công trường: bạn chỉ nói \"xây\" (`build`), \"nghiệm thu\" (`test`), \"dọn dẹp\" (`fmt`) — cargo tự gọi thợ (rustc), tự mua vật liệu (crate).",
+   "cuPhap": [
+    "cargo new <tên> [--lib]",
+    "cargo build [--release]",
+    "cargo run [-- <đối số chương trình>]",
+    "cargo test"
+   ],
+   "tuyChon": [
+    {
+     "co": "new <tên> [--lib]",
+     "giai": "Tạo dự án mới (mặc định là chương trình chạy được; `--lib` là thư viện)."
+    },
+    {
+     "co": "init",
+     "giai": "Biến thư mục hiện có thành dự án cargo."
+    },
+    {
+     "co": "build [--release]",
+     "giai": "Biên dịch; file ra ở `target/debug/` hoặc `target/release/`."
+    },
+    {
+     "co": "run [--release] [-- <đối số>]",
+     "giai": "Build rồi chạy; mọi thứ sau `--` được truyền cho chương trình của bạn."
+    },
+    {
+     "co": "check",
+     "giai": "Kiểm lỗi biên dịch, không tạo file chạy — nhanh, dùng liên tục khi code."
+    },
+    {
+     "co": "test",
+     "giai": "Chạy unit test + integration test."
+    },
+    {
+     "co": "fmt",
+     "giai": "Định dạng code bằng rustfmt."
+    },
+    {
+     "co": "clippy",
+     "giai": "Chạy bộ soát code Clippy, gợi ý cách viết đúng kiểu Rust."
+    },
+    {
+     "co": "clean",
+     "giai": "Xoá thư mục `target/` (thường rất nặng)."
+    },
+    {
+     "co": "doc --open",
+     "giai": "Sinh tài liệu cho dự án và các crate, mở trong trình duyệt."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tạo dự án và chạy thử",
+     "lenh": "cargo new hello && cd hello && cargo run",
+     "giai": "Dự án mới có sẵn `src/main.rs` in \"Hello, world!\".",
+     "ketQua": "   Compiling hello v0.1.0 (/home/sv/hello)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.52s\n     Running `target/debug/hello`\nHello, world!"
+    },
+    {
+     "tieuDe": "Build bản phát hành (tối ưu tốc độ)",
+     "lenh": "cargo build --release",
+     "giai": "File chạy nằm ở `target/release/<tên>` — bản này mới dùng để đo hiệu năng hay deploy."
+    },
+    {
+     "tieuDe": "Truyền đối số cho chương trình",
+     "lenh": "cargo run -- --port 8080 input.txt",
+     "giai": "Phần sau `--` đi vào chương trình của bạn, không phải cargo."
+    },
+    {
+     "tieuDe": "Soát lỗi nhanh khi đang code",
+     "lenh": "cargo check",
+     "giai": "Nhanh hơn `cargo build` vì không sinh mã máy."
+    },
+    {
+     "tieuDe": "Định dạng + soát kiểu trước khi commit",
+     "lenh": "cargo fmt && cargo clippy -- -D warnings",
+     "giai": "`-D warnings` biến mọi cảnh báo của clippy thành lỗi — hay dùng trong CI."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "error: could not find `Cargo.toml` in `/home/sv/x` or any parent directory",
+     "nguyenNhan": "Đứng ngoài thư mục dự án Rust.",
+     "sua": "`cd` vào thư mục có `Cargo.toml`, hoặc tạo dự án bằng `cargo new`/`cargo init`."
+    },
+    {
+     "loi": "error: no such command: `clippy` (hoặc `fmt`)",
+     "nguyenNhan": "Chưa cài thành phần clippy/rustfmt cho toolchain.",
+     "sua": "`rustup component add clippy rustfmt`."
+    },
+    {
+     "loi": "error: linker `cc` not found",
+     "nguyenNhan": "Máy thiếu trình liên kết C (Linux mới cài, chưa có build-essential).",
+     "sua": "Ubuntu/Debian: `sudo apt install build-essential`; Fedora: `sudo dnf install gcc`; macOS: `xcode-select --install`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Thư mục `target/` có thể lên vài GB — đã nằm sẵn trong `.gitignore` do `cargo new` tạo; dọn bằng `cargo clean` khi cần chỗ.",
+    "Đo tốc độ phải dùng `--release`: bản debug có thể chậm hơn hàng chục lần."
+   ],
+   "khacBiet": "Lệnh như nhau trên mọi hệ điều hành. Windows cần thêm bộ \"Build Tools for Visual Studio\" (C++) — trình cài rustup sẽ nhắc. File chạy trên Windows có đuôi `.exe`.",
+   "lienQuan": [
+    "rustup",
+    "cargo-add",
+    "cargo-install",
+    "go",
+    "make"
+   ],
+   "muonLam": [
+    "tạo dự án rust",
+    "chạy chương trình rust",
+    "build rust bản release",
+    "chạy test rust",
+    "định dạng code rust",
+    "kiểm lỗi rust nhanh"
+   ],
+   "tuKhoa": [
+    "cargo",
+    "rust",
+    "cargo build",
+    "cargo run",
+    "cargo test",
+    "clippy",
+    "rustfmt",
+    "Cargo.toml"
    ]
   }
  ]

@@ -2,129 +2,6 @@
  "nhom": "macos",
  "lenh": [
   {
-   "slug": "brew-install",
-   "ten": "brew install",
-   "hdh": [
-    "macos",
-    "linux"
-   ],
-   "muc": "co-ban",
-   "tomTat": "Cài đặt công cụ dòng lệnh (formula) hoặc ứng dụng giao diện (cask) trên macOS bằng Homebrew.",
-   "moTa": "brew install là lệnh chính của trình quản lý gói Homebrew để tải và cài phần mềm từ Terminal thay vì phải vào từng trang web tải file .dmg. Homebrew phân biệt hai loại gói: formula cho công cụ dòng lệnh hoặc thư viện (như git, jq, node) và cask cho ứng dụng có giao diện trên macOS (như Visual Studio Code, Firefox). Lệnh tự động giải quyết các thư viện phụ thuộc, tạo symlink vào PATH và dọn dẹp phiên bản cũ định kỳ.",
-   "lienTuong": "Như gọi một món ở siêu thị tự động: chỉ cần đọc tên món, hệ thống tự gom đủ nguyên liệu đi kèm và xếp gọn sẵn lên kệ cho bạn dùng ngay.",
-   "cuPhap": [
-    "brew install [tuỳ chọn] <formula|cask>...",
-    "brew install --cask <ứng-dụng>..."
-   ],
-   "tuyChon": [
-    {
-     "co": "--cask",
-     "giai": "Coi mọi tên gói là cask (thường là ứng dụng giao diện macOS, cài vào `/Applications`). Cask ứng dụng macOS không cài được trên Linux."
-    },
-    {
-     "co": "--formula",
-     "giai": "Ép cài gói dưới dạng công cụ dòng lệnh hoặc thư viện, hữu ích khi tên gói trùng giữa formula và cask."
-    },
-    {
-     "co": "-n, --dry-run",
-     "giai": "Chỉ liệt kê những gói và phụ thuộc sẽ được tải/cài mà không thực hiện cài thật."
-    },
-    {
-     "co": "-v, --verbose",
-     "giai": "Hiển thị chi tiết từng bước tải, giải nén, kiểm tra và hậu cài đặt."
-    },
-    {
-     "co": "-y, --yes",
-     "giai": "Không hỏi xác nhận trước khi tải và cài. Bản Homebrew mới mặc định hỏi `y/N` trước khi cài; thêm `-y` khi chạy trong script."
-    },
-    {
-     "co": "-f, --force",
-     "giai": "Cài formula mà không kiểm tra bản keg-only hoặc bản chưa di trú đã có; với cask thì ghi đè file ứng dụng đã tồn tại."
-    },
-    {
-     "co": "-s, --build-from-source",
-     "giai": "Biên dịch gói từ mã nguồn trên máy thay vì tải gói nhị phân dựng sẵn (bottle)."
-    },
-    {
-     "co": "--HEAD",
-     "giai": "Cài phiên bản phát triển mới nhất từ nhánh chính của kho mã nguồn nếu formula có hỗ trợ."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Cài một công cụ dòng lệnh",
-     "lenh": "brew install jq",
-     "giai": "Tải và cài `jq` cùng thư viện phụ thuộc (như `oniguruma`), sau đó có thể gọi `jq` ngay trong Terminal.",
-     "ketQua": "==> Fetching jq\n==> Pouring jq--1.7.1.arm64_sonoma.bottle.tar.gz\n🍺  /opt/homebrew/Cellar/jq/1.7.1: 19 files, 1.1MB"
-    },
-    {
-     "tieuDe": "Cài nhiều công cụ lập trình cùng lúc",
-     "lenh": "brew install git ripgrep fd fzf",
-     "giai": "Truyền nhiều tên gói cách nhau bằng dấu cách để cài trọn bộ trong một lệnh duy nhất."
-    },
-    {
-     "tieuDe": "Cài ứng dụng giao diện bằng cask",
-     "lenh": "brew install --cask visual-studio-code",
-     "giai": "Tải Visual Studio Code và đặt thẳng vào `/Applications`, đồng thời cài lệnh `code` nếu cask có hỗ trợ."
-    },
-    {
-     "tieuDe": "Xem trước các gói phụ thuộc trước khi cài",
-     "lenh": "brew install --dry-run postgresql@16",
-     "giai": "Xem cài PostgreSQL 16 sẽ kéo theo (hoặc nâng cấp) những gói phụ thuộc nào mà chưa thay đổi gì trên máy. Danh sách cụ thể tuỳ những gói máy bạn đã có.",
-     "ketQua": "==> Would install 1 formula:\npostgresql@16 16.16 (19.5MB)\n==> Would install 1 dependency for postgresql@16:\nicu4c@79 79.1\n==> Would upgrade 2 dependencies for postgresql@16:\nkrb5  1.22.2  -> 1.22.3\nzstd  1.5.7_1 -> 1.6.0"
-    },
-    {
-     "tieuDe": "Cài một nhánh phiên bản cố định",
-     "lenh": "brew install node@20",
-     "giai": "Dùng hậu tố `@phiên-bản` khi dự án yêu cầu đúng nhánh Node.js cụ thể thay vì bản mới nhất."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "zsh: command not found: brew",
-     "nguyenNhan": "Homebrew chưa được cài hoặc đường dẫn `/opt/homebrew/bin` (trên Apple Silicon) chưa có trong biến `PATH`.",
-     "sua": "Mac Apple Silicon: chạy `eval \"$(/opt/homebrew/bin/brew shellenv)\"` và thêm dòng đó vào `~/.zprofile` rồi mở lại Terminal (Mac Intel dùng `/usr/local/bin/brew`). Nếu chưa cài thì cài Homebrew theo hướng dẫn ở brew.sh."
-    },
-    {
-     "loi": "Warning: No available formula with the name \"jqq\". (kèm dòng Error: No formulae or casks found for jqq.)",
-     "nguyenNhan": "Gõ sai tên gói, gói là cask chứ không phải formula, hoặc gói thuộc kho bên thứ ba (tap) chưa thêm.",
-     "sua": "Tìm tên chính xác bằng `brew search <từ-khoá>`, thử thêm `--cask`, hoặc thêm kho ngoài bằng `brew tap <user/repo>`."
-    },
-    {
-     "loi": "Error: The `brew link` step did not complete successfully",
-     "nguyenNhan": "Đã có sẵn file trùng tên trong `/opt/homebrew/bin` hoặc `/usr/local/bin` từ lần cài thủ công trước.",
-     "sua": "Xem file nào sẽ bị ghi đè bằng `brew link --overwrite <tên-gói> --dry-run`; nếu đúng là file cũ do bạn cài tay thì chạy `brew link --overwrite <tên-gói>`."
-    }
-   ],
-   "canhBao": [],
-   "meo": [
-    "Nếu chưa biết tên chính xác của gói, gõ `brew search <từ-khoá>` và xem mô tả chi tiết bằng `brew info <tên-gói>` trước khi cài.",
-    "Gói cài theo phiên bản cố định như `postgresql@16` thường là keg-only (không tự gắn vào `PATH`); hãy đọc kỹ phần `Caveats` in ra ở cuối lệnh cài để thêm vào `~/.zshrc`."
-   ],
-   "khacBiet": "Trên Mac Apple Silicon, Homebrew cài vào `/opt/homebrew`; trên Mac Intel là `/usr/local`; trên Linux là `/home/linuxbrew/.linuxbrew` (chủ yếu dùng formula; cask ứng dụng macOS không cài được). Lệnh tương đương: `apt install` (Ubuntu/Debian), `dnf install` (Fedora), `winget install` (Windows).",
-   "lienQuan": [
-    "brew-upgrade",
-    "brew-services",
-    "apt",
-    "winget",
-    "mas"
-   ],
-   "muonLam": [
-    "cài phần mềm trên mac bằng terminal",
-    "cài công cụ lập trình trên macos",
-    "cài ứng dụng giao diện bằng homebrew",
-    "xem trước gói phụ thuộc khi cài brew"
-   ],
-   "tuKhoa": [
-    "brew",
-    "homebrew",
-    "install",
-    "formula",
-    "cask",
-    "package manager"
-   ]
-  },
-  {
    "slug": "brew-services",
    "ten": "brew services",
    "hdh": [
@@ -251,134 +128,10 @@
     "background service",
     "postgresql",
     "redis"
-   ]
-  },
-  {
-   "slug": "brew-upgrade",
-   "ten": "brew upgrade",
-   "hdh": [
-    "macos",
-    "linux"
    ],
-   "muc": "co-ban",
-   "tomTat": "Nâng cấp một gói cụ thể hoặc toàn bộ gói Homebrew đã cũ lên phiên bản mới nhất.",
-   "moTa": "brew upgrade kiểm tra các gói bạn đã cài qua Homebrew và nâng cấp những gói đã có bản mới hơn (trừ các gói đã khóa bằng `brew pin`). Nếu không truyền tên gói, lệnh nâng cấp tất cả formula và cask đã lỗi thời; nếu truyền tên gói, chỉ nâng cấp đúng gói đó và các phụ thuộc cần thiết. Khác với `brew update` (chỉ cập nhật danh mục công thức của Homebrew), `brew upgrade` mới là lệnh tải và thay phiên bản phần mềm trên máy.",
-   "lienTuong": "`brew update` giống như lấy tờ thực đơn mới nhất của quán, còn `brew upgrade` là gọi làm lại các món đã cũ theo công thức mới.",
-   "cuPhap": [
-    "brew upgrade [tuỳ chọn]",
-    "brew upgrade [tuỳ chọn] <formula|cask>..."
-   ],
-   "tuyChon": [
-    {
-     "co": "--formula",
-     "giai": "Chỉ nâng cấp các gói dòng lệnh (formula), không đụng tới ứng dụng giao diện (cask)."
-    },
-    {
-     "co": "--cask",
-     "giai": "Chỉ nâng cấp các ứng dụng giao diện (cask) trên macOS."
-    },
-    {
-     "co": "-n, --dry-run",
-     "giai": "Liệt kê các gói sẽ được nâng cấp mà không thực sự tải hay thay đổi gì trên máy."
-    },
-    {
-     "co": "-g, --greedy",
-     "giai": "Bao gồm cả những cask có cơ chế tự cập nhật (`auto_updates`) hoặc gắn nhãn phiên bản `:latest` mà mặc định bị bỏ qua."
-    },
-    {
-     "co": "-y, --yes",
-     "giai": "Không hỏi xác nhận trước khi tải và nâng cấp (bản Homebrew mới mặc định hỏi); dùng trong script."
-    },
-    {
-     "co": "--no-quit",
-     "giai": "Không tự động đóng ứng dụng cask đang chạy trong lúc nâng cấp."
-    },
-    {
-     "co": "-v, --verbose",
-     "giai": "Hiển thị chi tiết quá trình tải và cài đặt bản mới."
-    },
-    {
-     "co": "-f, --force",
-     "giai": "Cài bản mới mà không kiểm tra bản keg-only hoặc bản chưa di trú đã có; chỉ dùng khi biết rõ lý do."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Cập nhật danh mục rồi xem trước những gói sẽ nâng cấp",
-     "lenh": "brew update && brew upgrade --dry-run",
-     "giai": "Cách an toàn nhất để biết phiên bản cũ/mới trước khi quyết định nâng cấp thật.",
-     "ketQua": "==> Would upgrade 2 outdated packages\ngit                 2.45.2                 -> 2.46.0                      (21.3MB)\njq                  1.7                    -> 1.7.1                       (438.1KB)"
-    },
-    {
-     "tieuDe": "Nâng cấp duy nhất một công cụ cụ thể",
-     "lenh": "brew upgrade git",
-     "giai": "Chỉ cập nhật `git` mà không làm thay đổi các công cụ hay database khác đang dùng ổn định.",
-     "ketQua": "==> Upgrading 1 outdated package:\ngit 2.45.2 -> 2.46.0\n==> Pouring git--2.46.0.arm64_sonoma.bottle.tar.gz\n🍺  /opt/homebrew/Cellar/git/2.46.0: 1,660 files, 53.5MB"
-    },
-    {
-     "tieuDe": "Nâng cấp toàn bộ gói Homebrew đã cũ",
-     "lenh": "brew upgrade",
-     "giai": "Nâng cấp mọi formula và cask chưa bị khóa phiên bản lên bản mới nhất."
-    },
-    {
-     "tieuDe": "Chỉ nâng cấp các gói dòng lệnh",
-     "lenh": "brew upgrade --formula",
-     "giai": "Cập nhật nhanh các công cụ CLI mà không phải chờ tải lại các ứng dụng giao diện dung lượng lớn."
-    },
-    {
-     "tieuDe": "Nâng cấp tất cả ứng dụng giao diện kể cả app tự cập nhật",
-     "lenh": "brew upgrade --cask --greedy",
-     "giai": "Ép Homebrew kiểm tra và cập nhật luôn các cask như trình duyệt hay trình soạn thảo vốn có cơ chế auto-update riêng."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "Error: Not upgrading 1 pinned package: (dòng dưới là tên gói, ví dụ git 2.45.2)",
-     "nguyenNhan": "Gói bạn gọi tên đã bị khoá phiên bản bằng `brew pin` nên Homebrew từ chối nâng cấp (khi chạy `brew upgrade` không tên gói, nó chỉ cảnh báo và bỏ qua gói đó).",
-     "sua": "Chạy `brew unpin <tên-gói>` rồi chạy lại `brew upgrade <tên-gói>` nếu bạn thực sự muốn nâng cấp."
-    },
-    {
-     "loi": "Nâng cấp PostgreSQL xong dịch vụ không khởi động được do lệch phiên bản dữ liệu",
-     "nguyenNhan": "Nâng cấp major version (ví dụ 15 lên 16) tạo định dạng thư mục dữ liệu khác bản cũ.",
-     "sua": "Luôn khóa phiên bản bằng `brew pin <tên-gói>` hoặc dùng formula gắn phiên bản như `postgresql@16`, và chạy `pg_upgrade` khi cần chuyển dữ liệu sang bản mới."
-    },
-    {
-     "loi": "Error: Could not symlink bin/<tệp> (kèm dòng Target /opt/homebrew/bin/<tệp> already exists.)",
-     "nguyenNhan": "Có file trùng tên từ phần mềm khác hoặc cài đặt thủ công chặn đường tạo symlink mới.",
-     "sua": "Xem trước file sẽ bị ghi đè bằng `brew link --overwrite <tên-gói> --dry-run`, rồi chạy `brew link --overwrite <tên-gói>` nếu file cũ là do bạn cài tay."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "Chạy `brew upgrade` không kèm tên gói sẽ nâng cấp đồng loạt mọi công cụ, runtime (Node, Python) và database. Nên xem trước bằng `brew outdated` hoặc `brew upgrade --dry-run` và khóa các gói quan trọng bằng `brew pin`."
-    }
-   ],
-   "meo": [
-    "Chạy `brew outdated` bất cứ lúc nào để xem nhanh danh sách gói nào đang có bản mới.",
-    "Dùng `brew cleanup` sau khi nâng cấp lớn nếu muốn giải phóng ngay dung lượng cache tải về và các phiên bản cũ còn lưu lại."
-   ],
-   "khacBiet": "Chạy được trên cả macOS và Linux (trên Linux chủ yếu là formula, không có cask ứng dụng macOS). Tương đương `sudo apt update && sudo apt upgrade` trên Ubuntu/Debian hoặc `winget upgrade --all` trên Windows.",
-   "lienQuan": [
-    "brew-install",
-    "brew-services",
-    "apt",
-    "winget",
-    "softwareupdate"
-   ],
-   "muonLam": [
-    "cập nhật phần mềm đã cài bằng homebrew",
-    "nâng cấp một gói brew cụ thể",
-    "xem trước các gói homebrew có bản mới",
-    "cập nhật tất cả ứng dụng cask trên macos"
-   ],
-   "tuKhoa": [
-    "brew upgrade",
-    "homebrew",
-    "update",
-    "outdated",
-    "cask",
-    "formula"
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -514,6 +267,10 @@
     "launch",
     "reveal",
     "url"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -620,6 +377,10 @@
     "copy",
     "macos",
     "stdin"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -725,6 +486,10 @@
     "paste",
     "macos",
     "stdout"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -842,6 +607,10 @@
     "voice",
     "audio",
     "macos"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1113,6 +882,10 @@
     "plist",
     "bootstrap",
     "macos"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1256,6 +1029,10 @@
     "format",
     "usb",
     "macos"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1533,6 +1310,10 @@
     "rosetta",
     "upgrade",
     "xcode"
+   ],
+   "danhMuc": "he-thong",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {
@@ -1652,6 +1433,10 @@
     "idle",
     "power",
     "macos"
+   ],
+   "danhMuc": "nguon",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2426,6 +2211,10 @@
     "dhcp",
     "network",
     "macos"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2565,6 +2354,10 @@
     "vpn",
     "bonjour",
     "macos"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2694,7 +2487,9 @@
     "xem phần trăm pin macbook bằng terminal",
     "kiểm tra ứng dụng nào chặn máy mac ngủ",
     "chỉnh thời gian tắt màn hình macos",
-    "cho máy mac ngủ từ dòng lệnh"
+    "cho máy mac ngủ từ dòng lệnh",
+    "xem pin macbook",
+    "hẹn giờ cho mac ngủ"
    ],
    "tuKhoa": [
     "pmset",
@@ -2703,6 +2498,10 @@
     "sleep",
     "assertions",
     "macos"
+   ],
+   "danhMuc": "nguon",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2800,6 +2599,10 @@
     "build",
     "macos",
     "os version"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2903,7 +2706,8 @@
     "xem cấu hình phần cứng máy mac bằng terminal",
     "kiểm tra chip ram và số nhân cpu macos",
     "xem danh sách thiết bị usb đang cắm trên mac",
-    "kiểm tra số lần sạc pin macbook bằng lệnh"
+    "kiểm tra số lần sạc pin macbook bằng lệnh",
+    "xem cấu hình máy mac"
    ],
    "tuKhoa": [
     "system_profiler",
@@ -2912,6 +2716,10 @@
     "specs",
     "diagnostics",
     "macos"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3042,6 +2850,10 @@
     "clipboard",
     "capture",
     "macos"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3389,6 +3201,10 @@
     "automation",
     "notification",
     "macos"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3745,6 +3561,10 @@
     "cache",
     "directory-service",
     "macos"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -4274,127 +4094,240 @@
    ]
   },
   {
-   "slug": "mas",
-   "ten": "mas",
+   "slug": "vm-stat",
+   "ten": "vm_stat",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
    "hdh": [
     "macos"
    ],
-   "muc": "co-ban",
-   "tomTat": "Cài đặt, tìm kiếm và cập nhật ứng dụng từ Mac App Store trực tiếp bằng dòng lệnh (cài qua Homebrew).",
-   "moTa": "mas (Mac App Store command line interface) là công cụ mã nguồn mở cài qua Homebrew (`brew install mas`) giúp quản lý ứng dụng Mac App Store ngay trong terminal. Thay vì phải mở giao diện App Store rồi bấm tìm và cài từng ứng dụng, bạn có thể viết script tự động cài đặt hàng loạt app khi thiết lập máy Mac mới và cập nhật đồng loạt bằng một câu lệnh. Mỗi ứng dụng trên App Store được xác định bằng một mã số App ID duy nhất.",
-   "lienTuong": "Như bộ điều khiển từ xa cho Mac App Store: thay vì mở chợ ứng dụng rồi click tải từng món, bạn chỉ cần đọc mã số trong terminal là máy tự tải và cập nhật.",
+   "muc": "trung-cap",
+   "tomTat": "Xem tình trạng bộ nhớ RAM trên Mac (trang trống, đang dùng, bị nén, swap) — cùng các lệnh anh em `sysctl hw.memsize` và `memory_pressure`.",
+   "moTa": "macOS không có lệnh `free` như Linux. `vm_stat` in số liệu bộ nhớ ảo của nhân Mach tính bằng TRANG (page): trang trống, đang hoạt động, không hoạt động, bị khoá (wired), bị nén, số lần đổi ra swap. Dòng đầu cho biết kích thước một trang (16384 byte trên Mac chip Apple, 4096 byte trên Mac Intel) — nhân hai số với nhau ra byte. Muốn biết tổng RAM thì dùng `sysctl hw.memsize`; muốn một câu trả lời \"máy có đang thiếu RAM không\" thì `memory_pressure` gọn hơn.",
+   "lienTuong": "Như sổ kho của một nhà hàng: bao nhiêu bàn trống, bao nhiêu bàn đang có khách, bao nhiêu bàn ghép lại (nén) cho chật mà vẫn đủ chỗ.",
    "cuPhap": [
-    "mas <lệnh-con> [tham-số...]"
+    "vm_stat",
+    "vm_stat [[-c <số-lần>] <giây>]",
+    "sysctl -n hw.memsize",
+    "memory_pressure"
    ],
    "tuyChon": [
     {
-     "co": "list",
-     "giai": "Liệt kê tất cả ứng dụng đã cài từ Mac App Store kèm mã App ID và phiên bản."
+     "co": "<giây>",
+     "giai": "In lại số liệu sau mỗi khoảng giây (dạng bảng theo dõi). Ctrl+C để dừng."
     },
     {
-     "co": "search <từ-khoá>",
-     "giai": "Tìm ứng dụng trên Mac App Store, trả về App ID, tên ứng dụng và phiên bản."
-    },
-    {
-     "co": "install <app-id>...",
-     "giai": "Cài một hoặc nhiều ứng dụng theo App ID — chỉ cài được app mà Apple ID của bạn đã từng nhận (Get) hoặc mua."
-    },
-    {
-     "co": "outdated",
-     "giai": "Kiểm tra và liệt kê các ứng dụng Mac App Store đang có bản cập nhật mới."
-    },
-    {
-     "co": "upgrade [app-id...]",
-     "giai": "Cập nhật tất cả ứng dụng đã cũ, hoặc chỉ cập nhật các App ID được chỉ định."
-    },
-    {
-     "co": "info <app-id>",
-     "giai": "Hiển thị thông tin chi tiết của một ứng dụng (tên, dung lượng, ngày phát hành, đường dẫn App Store)."
-    },
-    {
-     "co": "open <app-id>",
-     "giai": "Mở thẳng trang ứng dụng đó trong ứng dụng Mac App Store (giao diện đồ hoạ)."
-    },
-    {
-     "co": "lucky <từ-khoá>",
-     "giai": "Tìm theo từ khoá và cài ngay kết quả khớp đầu tiên."
-    },
-    {
-     "co": "uninstall <app-id>",
-     "giai": "Gỡ ứng dụng đã cài từ App Store theo App ID (chuyển vào Thùng rác); tuỳ phiên bản mas có thể đòi chạy bằng `sudo`."
+     "co": "-c <số-lần>",
+     "giai": "Dùng cùng `<giây>`: chỉ in đúng số lần rồi tự dừng."
     }
    ],
    "viDu": [
     {
-     "tieuDe": "Liệt kê các ứng dụng Mac App Store đã cài trên máy kèm App ID",
-     "lenh": "mas list",
-     "giai": "Xem nhanh mã App ID của các ứng dụng hiện có để sao lưu danh sách cài đặt."
+     "tieuDe": "Xem số liệu bộ nhớ",
+     "lenh": "vm_stat",
+     "giai": "Số đơn vị là trang. \"Pages occupied by compressor\" lớn ⇒ macOS đang nén RAM để chống thiếu.",
+     "ketQua": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    19790.\nPages active:                                 660565.\nPages inactive:                               658101.\nPages speculative:                               984.\nPages throttled:                                   0.\nPages wired down:                             216993."
     },
     {
-     "tieuDe": "Tìm mã App ID của ứng dụng trên Mac App Store",
-     "lenh": "mas search Xcode",
-     "giai": "Tra cứu mã số App ID đứng đầu mỗi dòng để truyền vào lệnh `mas install`."
+     "tieuDe": "Xem tổng dung lượng RAM (GB)",
+     "lenh": "echo \"$(( $(sysctl -n hw.memsize) / 1024 / 1024 / 1024 )) GB\"",
+     "giai": "`hw.memsize` trả về byte; chia ba lần cho 1024 ra GB.",
+     "ketQua": "32 GB"
     },
     {
-     "tieuDe": "Cài đặt ứng dụng bằng App ID",
-     "lenh": "mas install 497799835",
-     "giai": "Tải và cài đặt ứng dụng tương ứng (ví dụ `497799835` là Xcode) trực tiếp từ terminal."
+     "tieuDe": "Máy có đang thiếu RAM không?",
+     "lenh": "memory_pressure | tail -1",
+     "giai": "Phần trăm còn trống theo cách macOS tính (gồm cả phần có thể giải phóng). Dưới ~20% kéo dài là máy đang chật.",
+     "ketQua": "System-wide memory free percentage: 65%"
     },
     {
-     "tieuDe": "Kiểm tra những ứng dụng App Store nào có bản cập nhật mới",
-     "lenh": "mas outdated",
-     "giai": "Liệt kê các app có phiên bản mới hơn bản đang cài trên máy."
+     "tieuDe": "Tóm tắt kiểu Activity Monitor",
+     "lenh": "top -l 1 | grep PhysMem",
+     "giai": "Một dòng: đã dùng, wired, phần nén, còn trống.",
+     "ketQua": "PhysMem: 31G used (3415M wired, 8311M compressor), 231M unused."
     },
     {
-     "tieuDe": "Cập nhật tất cả ứng dụng Mac App Store cùng lúc",
-     "lenh": "mas upgrade",
-     "giai": "Tự động tải và cài đặt mọi bản cập nhật đang chờ mà không cần mở giao diện App Store."
+     "tieuDe": "Theo dõi 5 lần, mỗi 2 giây",
+     "lenh": "vm_stat -c 5 2",
+     "giai": "Xem cột `swapouts` có tăng không khi đang mở nhiều ứng dụng — tăng liên tục nghĩa là RAM thật sự không đủ."
     }
    ],
    "loiHayGap": [
     {
-     "loi": "zsh: command not found: mas",
-     "nguyenNhan": "`mas` không có sẵn trong macOS mà là công cụ bên thứ ba cần cài qua Homebrew.",
-     "sua": "Cài đặt trước bằng lệnh `brew install mas`."
+     "loi": "\"Pages free\" rất nhỏ — tưởng máy sắp hết RAM",
+     "nguyenNhan": "macOS cố ý dùng RAM trống làm bộ đệm file (inactive/speculative/cached); \"free\" nhỏ là bình thường.",
+     "sua": "Nhìn `memory_pressure` hoặc tab Memory Pressure trong Activity Monitor thay vì chỉ nhìn \"Pages free\"."
     },
     {
-     "loi": "mas báo chưa đăng nhập (Not signed in) khi install/upgrade",
-     "nguyenNhan": "Bạn chưa đăng nhập Apple ID trong Mac App Store (trên các bản macOS hiện đại, Apple không cho đăng nhập App Store từ dòng lệnh).",
-     "sua": "Mở ứng dụng App Store (giao diện đồ hoạ), đăng nhập Apple ID thủ công rồi quay lại terminal chạy `mas`."
-    },
-    {
-     "loi": "mas install báo app không tải lại được cho Apple ID này (redownload is not available)",
-     "nguyenNhan": "Ứng dụng chưa từng được nhận/mua bằng Apple ID hiện tại trên tài khoản của bạn.",
-     "sua": "Chạy `mas open <app-id>` để mở trang ứng dụng trên App Store GUI và bấm Get/Mua lần đầu."
+     "loi": "vm_stat: illegal option -- h",
+     "nguyenNhan": "`vm_stat` không có `-h`/`--help` và không có đơn vị dễ đọc như `free -h`.",
+     "sua": "Tự nhân số trang với kích thước trang ở dòng đầu, hoặc dùng `top -l 1 | grep PhysMem`."
     }
    ],
    "canhBao": [],
    "meo": [
-    "Khi kết hợp với `brew bundle dump`, Homebrew tự động ghi cả danh sách ứng dụng từ `mas` vào file `Brewfile` để cài lại toàn bộ máy Mac chỉ bằng một lệnh `brew bundle`.",
-    "Có thể lấy nhanh App ID từ cuối đường dẫn web của ứng dụng trên App Store — chính là dãy số sau chữ `id` (vd `id497799835`)."
+    "Tổng quan cả máy (chip, RAM, model) dùng `system_profiler SPHardwareDataType`.",
+    "Tìm app ngốn RAM: `top -o mem -l 1 | head -20`."
    ],
-   "khacBiet": "Chỉ dành cho macOS (quản lý Mac App Store, cài qua Homebrew). Tương đương trên Windows là `winget` (cài được cả ứng dụng Microsoft Store); trên Linux dùng trình quản lý gói như `apt`, `dnf`, `snap` hoặc `flatpak`.",
+   "khacBiet": "Chỉ macOS. Linux dùng `free -h` (và `vmstat`, khác tên — có chữ \"_\" là bản Mac). Windows dùng `Get-CimInstance Win32_OperatingSystem` (FreePhysicalMemory) hoặc Task Manager.",
    "lienQuan": [
-    "brew-install",
-    "brew-upgrade",
-    "softwareupdate",
-    "open",
-    "winget"
+    "sysctl",
+    "top",
+    "system-profiler",
+    "free",
+    "vmstat",
+    "get-ciminstance"
    ],
    "muonLam": [
-    "cài ứng dụng app store bằng dòng lệnh mac",
-    "cập nhật tất cả app trên mac app store",
-    "tìm app id mac app store",
-    "tự động cài app khi setup máy mac mới"
+    "xem ram trên mac",
+    "xem mac có bao nhiêu ram",
+    "kiểm tra mac có thiếu ram không",
+    "xem bộ nhớ đang dùng trên macos",
+    "xem cấu hình máy mac"
    ],
    "tuKhoa": [
-    "mas",
-    "app-store",
-    "mac-app-store",
-    "homebrew",
-    "install",
-    "upgrade",
+    "vm_stat",
+    "memory",
+    "ram",
+    "bộ nhớ",
+    "memory_pressure",
+    "hw.memsize",
+    "swap"
+   ]
+  },
+  {
+   "slug": "ipconfig-getifaddr",
+   "ten": "ipconfig getifaddr (macOS)",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
     "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Lấy nhanh địa chỉ IP LAN của Mac (`ipconfig getifaddr en0`), kèm router (gateway), DNS và MAC — không phải đọc cả đống chữ của `ifconfig`.",
+   "moTa": "Trên macOS, `ipconfig` KHÁC hẳn lệnh cùng tên của Windows: nó là công cụ hỏi dịch vụ cấu hình mạng của máy. `ipconfig getifaddr en0` in đúng một dòng là IP của card `en0` (thường là Wi-Fi trên MacBook). `ipconfig getoption en0 router` cho gateway, `… domain_name_server` cho DNS do DHCP cấp. Muốn biết card nào là `en0`, `en1` thì dùng `networksetup -listallhardwareports`; MAC xem bằng `ifconfig en0 ether`.",
+   "lienTuong": "Như hỏi lễ tân \"phòng tôi số mấy?\" và nhận đúng một con số, thay vì phải đọc cả sổ đăng ký khách.",
+   "cuPhap": [
+    "ipconfig getifaddr <card>",
+    "ipconfig getoption <card> <router|domain_name_server|subnet_mask>",
+    "ipconfig getsummary <card>",
+    "ipconfig getpacket <card>"
+   ],
+   "tuyChon": [
+    {
+     "co": "getifaddr <card>",
+     "giai": "In IPv4 của card (vd `en0`). Card không có IP ⇒ không in gì."
+    },
+    {
+     "co": "getoption <card> router",
+     "giai": "Địa chỉ router/gateway mà DHCP cấp."
+    },
+    {
+     "co": "getoption <card> domain_name_server",
+     "giai": "Máy chủ DNS mà DHCP cấp."
+    },
+    {
+     "co": "getoption <card> subnet_mask",
+     "giai": "Mặt nạ mạng con, vd `255.255.255.0`."
+    },
+    {
+     "co": "getpacket <card>",
+     "giai": "Toàn bộ gói DHCP nhận được (IP, thời hạn thuê, router, DNS…)."
+    },
+    {
+     "co": "getsummary <card>",
+     "giai": "Tóm tắt trạng thái card (macOS mới) — nhiều thông tin, một số trường riêng tư được che."
+    },
+    {
+     "co": "getiflist",
+     "giai": "Liệt kê tên các card mạng."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem IP LAN của Mac (Wi-Fi)",
+     "lenh": "ipconfig getifaddr en0",
+     "giai": "Dùng IP này để điện thoại cùng Wi-Fi mở web đang chạy trên Mac: `http://192.168.0.64:3000`.",
+     "ketQua": "192.168.0.64"
+    },
+    {
+     "tieuDe": "Biết en0, en1 là card nào",
+     "lenh": "networksetup -listallhardwareports",
+     "giai": "Trên MacBook, `Wi-Fi` thường là `en0`; cắm dock/cáp mạng sẽ có thêm `en4`, `en5`…",
+     "ketQua": "Hardware Port: Wi-Fi\nDevice: en0\nEthernet Address: f4:d4:88:aa:bb:cc"
+    },
+    {
+     "tieuDe": "Xem gateway và DNS",
+     "lenh": "ipconfig getoption en0 router && ipconfig getoption en0 domain_name_server",
+     "giai": "Gateway thường là IP modem/router nhà bạn.",
+     "ketQua": "192.168.0.1\n192.168.0.1"
+    },
+    {
+     "tieuDe": "Xem địa chỉ MAC đang dùng",
+     "lenh": "ifconfig en0 ether",
+     "giai": "Dòng `ether` là MAC thật sự đang phát ra mạng.",
+     "ketQua": "en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n\tether e6:90:b3:12:34:56"
+    },
+    {
+     "tieuDe": "Xem IP public (IP ra Internet)",
+     "lenh": "curl ifconfig.me",
+     "giai": "IP LAN (192.168.x.x) chỉ có nghĩa trong nhà; IP public là địa chỉ nhà mạng cấp cho cả router."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Gõ `ipconfig getifaddr en0` không in gì",
+     "nguyenNhan": "Card `en0` không có IP — đang dùng cáp mạng qua card khác, hoặc Mac bàn (iMac/Mac mini) có `en0` là cổng Ethernet.",
+     "sua": "Chạy `networksetup -listallhardwareports` để tìm card đúng rồi thử `en1`, `en4`…"
+    },
+    {
+     "loi": "Gõ `ipconfig /all` theo thói quen Windows",
+     "nguyenNhan": "macOS `ipconfig` không có cú pháp `/all`.",
+     "sua": "Dùng `ifconfig` (xem tất cả) hoặc các lệnh con `getifaddr`, `getoption`, `getpacket`."
+    },
+    {
+     "loi": "MAC trong `ifconfig en0 ether` khác MAC ghi trong `networksetup`",
+     "nguyenNhan": "macOS mới bật \"Private Wi-Fi Address\": mỗi mạng Wi-Fi thấy một MAC ngẫu nhiên khác MAC phần cứng.",
+     "sua": "Bình thường. Cần MAC cố định (vd đăng ký với router) thì tắt Private Wi-Fi Address trong cài đặt Wi-Fi của mạng đó."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "DNS thực sự đang dùng (kể cả DNS đặt tay, VPN) xem bằng `scutil --dns | grep nameserver`.",
+    "Xoá cache DNS khi web đổi IP mà Mac vẫn vào chỗ cũ: `sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder`."
+   ],
+   "khacBiet": "Chỉ macOS. Windows `ipconfig` là lệnh khác hẳn (in mọi card, `/all`, `/flushdns`). Linux dùng `ip addr` / `hostname -I`; PowerShell dùng `Get-NetIPAddress` hoặc `Get-NetIPConfiguration`.",
+   "lienQuan": [
+    "ifconfig",
+    "networksetup",
+    "scutil",
+    "curl-ip",
+    "dscacheutil",
+    "ipconfig",
+    "ip-addr",
+    "hostname"
+   ],
+   "muonLam": [
+    "xem ip trên mac",
+    "xem ip lan của macbook",
+    "xem địa chỉ mac trên macos",
+    "xem gateway router trên mac",
+    "xem dns đang dùng trên mac",
+    "xem ip"
+   ],
+   "tuKhoa": [
+    "ipconfig",
+    "getifaddr",
+    "ip address",
+    "ip lan",
+    "mac address",
+    "gateway",
+    "en0",
+    "wifi"
    ]
   }
  ]

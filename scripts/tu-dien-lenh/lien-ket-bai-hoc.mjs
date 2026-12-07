@@ -28,6 +28,7 @@ const KHOA_NHA = {
   'mang': ['networking-for-developers', 'linux-bash'], 'deploy-ci': ['deploy-vps', 'github-actions', 'nginx'],
   'bao-mat': ['network-security', 'applied-cryptography', 'devsecops'], 'database': ['postgresql', 'mongodb', 'prisma-orm'],
   'cloud': ['cloud-aws', 'object-storage'], 'ai-dev': ['ai-coding', 'llm-apps'], 'doi-song': ['linux-bash', 'media-processing'],
+  'cai-thu-vien': ['nodejs', 'ide-va-do-nghe-dev', 'linux-bash'],
 };
 
 // Lệnh là KHÁI NIỆM (không có chuỗi token để khớp) hoặc cần mẫu riêng.
@@ -52,6 +53,15 @@ const MAU_RIENG = {
   'netstat-linux': /^netstat\s+-[a-z]*[tu][a-z]*/, 'prisma-migrate-dev': /^(?:npx\s+)?prisma\s+migrate\s+dev\b/, 'prisma-migrate-deploy': /^(?:npx\s+)?prisma\s+migrate\s+deploy\b/,
   'prisma-migrate-reset': /^(?:npx\s+)?prisma\s+migrate\s+reset\b/, 'prisma-db-push': /^(?:npx\s+)?prisma\s+db\s+push\b/, 'prisma-generate': /^(?:npx\s+)?prisma\s+generate\b/,
   'prisma-studio': /^(?:npx\s+)?prisma\s+studio\b/, 'systemctl-status': /^systemctl\s+(?:--\S+\s+)*status\b/,
+  // 08/12/2026 — lệnh mới có tên ghép / khái niệm
+  'path': null, 'nvm-windows': null, 'ver': null, 'os-release': /^cat\s+\/etc\/os-release\b/, 'ipconfig-getifaddr': /^ipconfig\s+getifaddr\b/,
+  'pip-list': /^pip3?\s+(?:list|show)\b/, 'gradle': /^(?:\.\/gradlew|gradlew(?:\.bat)?|gradle)\s/, 'python': /^(?:python3?|py)\s+(?:-[Vcm]\b|\S+\.py\b)/,
+  'java': /^javac?\s+(?:-version|-jar|\S+\.java)\b/, 'systemctl-suspend': /^systemctl\s+(?:suspend|hibernate|poweroff|reboot)\b/,
+  'restart-computer': /^(?:Restart|Stop)-Computer\b/i, 'start-service': /^(?:Start|Stop|Set)-Service\b/i, 'get-volume': /^Get-(?:Volume|PSDrive)\b/i,
+  'wl-copy': /^wl-(?:copy|paste)\b/, 'sestatus': /^(?:sestatus|getenforce|setenforce)\b/, 'brew-cleanup': /^brew\s+(?:cleanup|doctor)\b/,
+  'spring-init': /^(?:curl\s+(?:.*\s)?https?:\/\/start\.spring\.io|spring\s+init\b)/, 'powershell-version': /\$PSVersionTable/,
+  'set-alias': /^Set-Alias\b/i, 'net': /^net\s+(?:user|start|stop|use|localgroup)\b/i, 'sc': /^sc(?:\.exe)?\s+(?:query|qc|start|stop|config)\b/i,
+  'cmd-start': /^start\s+(?:\.|""|https?:)/i, 'clip': /^clip\s*$/i,
 };
 
 const ENT = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&quot;': '"', '&#39;': "'", '&#96;': '`', '&nbsp;': ' ' };

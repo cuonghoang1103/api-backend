@@ -245,6 +245,10 @@
     "memory",
     "monitor",
     "load average"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -368,6 +372,10 @@
     "cpu",
     "ram",
     "monitor"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -625,6 +633,10 @@
     "sigkill",
     "pid",
     "terminate"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2342,6 +2354,10 @@
     "socket",
     "Address already in use",
     "deleted"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2692,6 +2708,10 @@
     "boot time",
     "server health",
     "system load"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2804,6 +2824,10 @@
     "swap",
     "available",
     "buff/cache"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {

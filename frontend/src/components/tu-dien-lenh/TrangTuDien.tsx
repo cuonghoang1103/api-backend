@@ -10,13 +10,43 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { Bookmark, BookmarkCheck, Search, X } from 'lucide-react';
 import {
-  apiTuDien, soTay, TEN_HDH, TEN_MUC, timLenh, type ChiMucTuDien, type HeDieuHanh, type MucChiMuc, type MucDo,
+  apiTuDien, chuanHoa, nhacCuaMuc, soTay, TEN_HDH, TEN_MUC, thuocNhom, timLenh,
+  type ChiMucTuDien, type DanhMucNhom, type HeDieuHanh, type MucChiMuc, type MucDo, type NhomLenh,
 } from '@/lib/tuDienLenh';
 import s from './tuDienLenh.module.css';
 
-const GOI_Y = ['xem log mới nhất', 'tìm file lớn', 'huỷ commit vừa rồi', 'cổng nào đang mở', 'giải nén file', 'chép file lên server', 'tiến trình ngốn RAM', 'đổi quyền file'];
+const GOI_Y = ['xem ip', 'xem cấu hình máy', 'cài thư viện python', 'xem log mới nhất', 'tìm file lớn', 'huỷ commit vừa rồi', 'cổng nào đang mở', 'giải nén file', 'tắt máy hẹn giờ', 'tiến trình ngốn RAM'];
 const BUOC = 80;
-const nhacCua = (nhom: string) => (nhom === 'powershell' ? 'PS>' : nhom === 'cmd' ? '>' : '$');
+/** Thứ tự HĐH trong một danh mục con (nhóm `xepTheoHdh`): lệnh chạy mọi nơi → Linux → macOS → Windows. */
+const hangHdh = (m: MucChiMuc) => (m.hdh.length === 3 ? 0 : m.hdh.includes('linux') ? 1 : m.hdh.includes('macos') ? 2 : 3);
+
+/**
+ * Nhóm / danh mục con khớp câu tìm — "cài thư viện" ⇒ mở thẳng nhóm "Cài thư viện & công cụ", "cài thư viện python" ⇒
+ * danh mục Python. Khớp khi MỌI từ (≥ 2 ký tự, bỏ từ đệm) của câu tìm có trong tên + mô tả. Tối đa 4 lối tắt.
+ */
+const TU_BO = new Set(['toi', 'minh', 'muon', 'cua', 'cho', 'cach', 'lam', 'sao', 'nhu', 'the', 'nao', 'tren', 'trong', 'bang', 'lenh']);
+function nhomKhopCau(nhom: NhomLenh[], q: string): Array<{ href: string; icon: string; ten: string; so?: number }> {
+  const tu = chuanHoa(q).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter((t) => t.length >= 2 && !TU_BO.has(t));
+  if (!tu.length) return [];
+  const co = (vb: string) => { const v = ` ${chuanHoa(vb).replace(/[^a-z0-9]+/g, ' ')} `; return tu.every((t) => v.includes(` ${t}`)); };
+  const kq: Array<{ href: string; icon: string; ten: string; so?: number }> = [];
+  for (const g of nhom) {
+    const dms = (g.danhMuc ?? []).filter((dm) => co(`${g.ten} ${dm.ten} ${dm.moTa ?? ''}`));
+    if (dms.length) for (const dm of dms) kq.push({ href: `/tu-dien-lenh/nhom/${g.id}#dm-${dm.id}`, icon: dm.icon ?? g.icon, ten: `${g.ten} › ${dm.ten}` });
+    else if (co(`${g.ten} ${g.moTa}`)) kq.push({ href: `/tu-dien-lenh/nhom/${g.id}`, icon: g.icon, ten: g.ten, so: g.so });
+  }
+  return kq.slice(0, 4);
+}
+
+/** Chia lệnh của một nhóm hub theo danh mục con (giữ thứ tự danh mục khai ở _nhom.json); lệnh lạc danh mục ⇒ "Khác". */
+function chiaDanhMuc(g: NhomLenh, ds: MucChiMuc[]): Array<{ dm: DanhMucNhom; lenh: MucChiMuc[] }> {
+  const dms = g.danhMuc ?? [];
+  const kq = dms.map((dm) => ({ dm, lenh: ds.filter((m) => m.danhMuc === dm.id) }));
+  const khac = ds.filter((m) => !dms.some((dm) => dm.id === m.danhMuc));
+  if (khac.length) kq.push({ dm: { id: 'khac', ten: 'Khác', icon: '•' }, lenh: khac });
+  if (g.xepTheoHdh) for (const x of kq) x.lenh = x.lenh.map((m, i) => ({ m, i })).sort((a, b) => hangHdh(a.m) - hangHdh(b.m) || a.i - b.i).map((x2) => x2.m);
+  return kq.filter((x) => x.lenh.length);
+}
 
 function useSoTayDs() {
   const [st, datSt] = useState<{ luu: string[]; hoc: string[]; gan: string[] }>({ luu: [], hoc: [], gan: [] });
@@ -41,7 +71,7 @@ function Hang({ m, luu, hoc }: { m: MucChiMuc; luu: boolean; hoc: boolean }) {
           {m.nguyHiem ? <span className={s.huy} data-nguy="">Nguy hiểm</span> : null}
           {hoc ? <span className={s.huy} data-da-hoc="">Đã học</span> : null}
         </span>
-        <span className={`${s.viDuDong} ${s.mono}`}>{nhacCua(m.nhom)} {m.viDu}</span>
+        <span className={`${s.viDuDong} ${s.mono}`}>{nhacCuaMuc(m)} {m.viDu}</span>
       </Link>
       <button
         type="button"
@@ -113,6 +143,12 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
     () => (d ? timLenh(d.lenh, q, { nhom: nhom || undefined, hdh: hdh || undefined, muc: muc || undefined, chiLuu: chiLuu ? tapLuu : null }) : []),
     [d, q, nhom, hdh, muc, chiLuu, tapLuu],
   );
+  // Trang nhóm hub (có danh mục con) + chưa gõ tìm ⇒ chia khối theo danh mục, có mục lục nhỏ ở trên.
+  const theoDm = useMemo(
+    () => (nhomHien?.danhMuc?.length && !q.trim() ? chiaDanhMuc(nhomHien, ketQua) : null),
+    [nhomHien, ketQua, q],
+  );
+  const loiTat = useMemo(() => (d && q.trim() && !nhom ? nhomKhopCau(d.nhom, q) : []), [d, q, nhom]);
   const theoSlug = useMemo(() => new Map((d?.lenh ?? []).map((m) => [m.slug, m])), [d]);
   const ngay = d?.lenhCuaNgay ? theoSlug.get(d.lenhCuaNgay) ?? null : null;
   const dangLoc = !!(q.trim() || hdh || muc || chiLuu || nhom);
@@ -210,9 +246,43 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
           </aside>
 
           <section aria-live="polite" aria-label="Kết quả">
-            {dangLoc ? (
+            {theoDm ? (
+              theoDm.length ? (
+                <>
+                  <nav className={s.mucLucDm} aria-label="Mục lục danh mục">
+                    {theoDm.map(({ dm, lenh }) => (
+                      <a key={dm.id} href={`#dm-${dm.id}`}>
+                        {dm.icon ? <span aria-hidden>{dm.icon}</span> : null}{dm.ten}<span className={s.dem}>{lenh.length}</span>
+                      </a>
+                    ))}
+                  </nav>
+                  {hdh || muc || chiLuu ? <p className={s.ghiLoc}>{ketQua.length} lệnh khớp bộ lọc</p> : null}
+                  {theoDm.map(({ dm, lenh }) => (
+                    <div key={dm.id} className={`${s.khoiNhom} ${s.khoiDm}`} id={`dm-${dm.id}`}>
+                      <h2>
+                        {dm.icon ? <span aria-hidden>{dm.icon}</span> : null} {dm.ten}
+                        <span className={s.demDm}>{lenh.length} lệnh</span>
+                      </h2>
+                      {dm.moTa ? <p>{dm.moTa}</p> : null}
+                      <ul className={s.dsLenh}>
+                        {lenh.map((m) => <Hang key={m.slug} m={m} luu={tapLuu.has(m.slug)} hoc={tapHoc.has(m.slug)} />)}
+                      </ul>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <div className={s.rong}><p>Không có lệnh nào trong nhóm này khớp bộ lọc. Bỏ bớt bộ lọc HĐH / mức để xem lại.</p></div>
+              )
+            ) : dangLoc ? (
               ketQua.length ? (
                 <div className={s.khoiNhom}>
+                  {loiTat.length ? (
+                    <nav className={s.mucLucDm} aria-label="Nhóm khớp câu tìm">
+                      {loiTat.map((x) => (
+                        <Link key={x.href} href={x.href}><span aria-hidden>{x.icon}</span>Mở {x.ten}{x.so ? <span className={s.dem}>{x.so}</span> : null}</Link>
+                      ))}
+                    </nav>
+                  ) : null}
                   {q.trim() || hdh || muc || chiLuu ? <p>{ketQua.length} lệnh khớp{q.trim() ? <> với “{q.trim()}”</> : null}</p> : null}
                   <ul className={s.dsLenh}>
                     {ketQua.slice(0, soHien).map((m) => <Hang key={m.slug} m={m} luu={tapLuu.has(m.slug)} hoc={tapHoc.has(m.slug)} />)}
@@ -228,11 +298,20 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
               )
             ) : (
               d.nhom.map((g) => {
-                const ds = d.lenh.filter((m) => m.nhom === g.id);
+                const ds = d.lenh.filter((m) => thuocNhom(m, g.id));
                 return (
                   <div key={g.id} className={s.khoiNhom}>
                     <h2><Link href={`/tu-dien-lenh/nhom/${g.id}`}><span aria-hidden>{g.icon}</span> {g.ten}</Link></h2>
                     <p>{g.moTa}</p>
+                    {g.danhMuc?.length ? (
+                      <nav className={s.mucLucDm} aria-label={`Danh mục trong ${g.ten}`}>
+                        {chiaDanhMuc(g, ds).map(({ dm, lenh }) => (
+                          <Link key={dm.id} href={`/tu-dien-lenh/nhom/${g.id}#dm-${dm.id}`}>
+                            {dm.icon ? <span aria-hidden>{dm.icon}</span> : null}{dm.ten}<span className={s.dem}>{lenh.length}</span>
+                          </Link>
+                        ))}
+                      </nav>
+                    ) : null}
                     <ul className={s.dsLenh}>
                       {ds.slice(0, 6).map((m) => <Hang key={m.slug} m={m} luu={tapLuu.has(m.slug)} hoc={tapHoc.has(m.slug)} />)}
                     </ul>
@@ -249,7 +328,7 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
                 <h3>Lệnh của ngày</h3>
                 <Link className={`${s.tenNgay} ${s.mono}`} href={`/tu-dien-lenh/${ngay.slug}`}>{ngay.ten}</Link>
                 <p>{ngay.tomTat}</p>
-                <div className={s.term}><pre className={`${s.termThan} ${s.mono}`}><span className={s.p} aria-hidden>{nhacCua(ngay.nhom)}</span>{ngay.viDu}</pre></div>
+                <div className={s.term}><pre className={`${s.termThan} ${s.mono}`}><span className={s.p} aria-hidden>{nhacCuaMuc(ngay)}</span>{ngay.viDu}</pre></div>
               </div>
             ) : null}
             <div className={s.hop}>

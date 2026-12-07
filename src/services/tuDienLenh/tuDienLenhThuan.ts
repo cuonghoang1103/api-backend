@@ -32,9 +32,21 @@ export interface Lenh {
   lienQuan: string[];
   muonLam: string[];
   tuKhoa: string[];
+  /** Danh mục con trong nhóm "hub" có `danhMuc` (vd `cai-thu-vien` → `python`). Một lệnh thuộc tối đa MỘT hub. */
+  danhMuc?: string;
+  /** Nhóm PHỤ: lệnh cũng hiện ở các nhóm này (vd `npm install` — chính ở "Cài thư viện", phụ ở "Node.js & npm"). */
+  nhomPhu?: string[];
 }
 
-export interface NhomLenh { id: string; ten: string; icon: string; moTa: string; thuTu: number }
+/** Danh mục con của một nhóm (tiêu đề con + mục lục nhỏ trên trang nhóm). */
+export interface DanhMucNhom { id: string; ten: string; icon?: string; moTa?: string }
+export interface NhomLenh {
+  id: string; ten: string; icon: string; moTa: string; thuTu: number;
+  /** Danh mục con (nhóm "hub"). */
+  danhMuc?: DanhMucNhom[];
+  /** Trong mỗi danh mục con xếp lệnh theo HĐH (mọi HĐH → Linux → macOS → Windows) — hub "Xem & điều khiển máy". */
+  xepTheoHdh?: boolean;
+}
 
 /** Mục gọn cho danh sách / tìm kiếm (trang chủ từ điển tải MỘT lần, tìm ngay ở trình duyệt). */
 export interface MucChiMuc {
@@ -50,6 +62,8 @@ export interface MucChiMuc {
   nguyHiem: boolean;
   /** Ví dụ đầu tiên — hiện như dòng terminal trên thẻ. */
   viDu: string;
+  danhMuc?: string;
+  nhomPhu?: string[];
 }
 
 export interface KhoTuDien {
@@ -87,7 +101,14 @@ export function chiMucCua(l: Lenh): MucChiMuc {
     tuKhoa: l.tuKhoa,
     nguyHiem: l.canhBao.some((c) => c.muc === 'nguy-hiem'),
     viDu: l.viDu[0]?.lenh ?? l.cuPhap[0] ?? l.ten,
+    ...(l.danhMuc ? { danhMuc: l.danhMuc } : {}),
+    ...(l.nhomPhu?.length ? { nhomPhu: l.nhomPhu } : {}),
   };
+}
+
+/** Lệnh có thuộc nhóm `id` không — nhóm chính HOẶC nhóm phụ. */
+export function thuocNhom(m: { nhom: string; nhomPhu?: string[] }, id: string): boolean {
+  return m.nhom === id || !!m.nhomPhu?.includes(id);
 }
 
 export interface BoLoc { nhom?: string; hdh?: string; muc?: string }
@@ -139,7 +160,7 @@ export function diemKhop(m: MucChiMuc, q: string): number {
 export function timLenh(ds: MucChiMuc[], qGoc: string, loc: BoLoc = {}, tran = 60): MucChiMuc[] {
   const q = chuanHoa(qGoc).slice(0, 120);
   const qua = ds.filter((m) =>
-    (!loc.nhom || m.nhom === loc.nhom)
+    (!loc.nhom || thuocNhom(m, loc.nhom))
     && (!loc.hdh || m.hdh.includes(loc.hdh as HeDieuHanh))
     && (!loc.muc || m.muc === loc.muc));
   if (!q) return qua.slice(0, tran);
@@ -173,6 +194,11 @@ export function kiemLenh(l: Lenh, nhomHopLe: Set<string>): string[] {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(l.slug ?? '')) loi.push('slug sai dạng');
   if (!la(l.ten)) loi.push('thiếu ten');
   if (!nhomHopLe.has(l.nhom)) loi.push(`nhom lạ: ${l.nhom}`);
+  if (l.nhomPhu !== undefined) {
+    if (!Array.isArray(l.nhomPhu) || l.nhomPhu.some((g) => !nhomHopLe.has(g) || g === l.nhom)) loi.push(`nhomPhu sai: ${JSON.stringify(l.nhomPhu)}`);
+    else if (new Set(l.nhomPhu).size !== l.nhomPhu.length) loi.push('nhomPhu trùng');
+  }
+  if (l.danhMuc !== undefined && !/^[a-z0-9][a-z0-9-]*$/.test(l.danhMuc)) loi.push('danhMuc sai dạng');
   if (!Array.isArray(l.hdh) || !l.hdh.length || l.hdh.some((h) => !HDH.includes(h))) loi.push('hdh sai');
   if (!MUC.includes(l.muc)) loi.push('muc sai');
   if (!la(l.tomTat)) loi.push('thiếu tomTat');
@@ -187,5 +213,35 @@ export function kiemLenh(l: Lenh, nhomHopLe: Set<string>): string[] {
   if (!Array.isArray(l.lienQuan)) loi.push('lienQuan phải là mảng');
   if (!Array.isArray(l.muonLam) || !l.muonLam.length) loi.push('thiếu muonLam');
   if (!Array.isArray(l.tuKhoa)) loi.push('tuKhoa phải là mảng');
+  return loi;
+}
+
+/**
+ * Kiểm CẢ kho (08/12/2026) — slug không trùng, khuôn từng lệnh, lienQuan trỏ lệnh có thật, và danh mục con:
+ * nhóm có `danhMuc` (hub "Cài thư viện", "Xem & điều khiển máy") thì MỌI lệnh thuộc nhóm đó (chính hoặc phụ) phải có
+ * `danhMuc` nằm trong danh sách của nhóm; một lệnh không được thuộc hai hub (một trường `danhMuc` không phục vụ hai nơi);
+ * lệnh có `danhMuc` mà không thuộc hub nào ⇒ lỗi (danh mục mồ côi). Dùng ở test + `scripts/tu-dien-lenh/kiem-du-lieu.mjs`.
+ */
+export function kiemKho(kho: Pick<KhoTuDien, 'nhom' | 'lenh'>): string[] {
+  const loi: string[] = [];
+  const nhomHopLe = new Set(kho.nhom.map((g) => g.id));
+  const slug = new Set<string>();
+  for (const l of kho.lenh) {
+    if (slug.has(l.slug)) loi.push(`${l.slug}: trùng slug`);
+    slug.add(l.slug);
+    for (const e of kiemLenh(l, nhomHopLe)) loi.push(`${l.slug}: ${e}`);
+  }
+  for (const l of kho.lenh) for (const s of l.lienQuan ?? []) if (!slug.has(s)) loi.push(`${l.slug}: lienQuan lạ ${s}`);
+  const hub = kho.nhom.filter((g) => g.danhMuc?.length);
+  for (const g of hub) {
+    const ids = new Set(g.danhMuc!.map((d) => d.id));
+    if (ids.size !== g.danhMuc!.length) loi.push(`nhóm ${g.id}: danhMuc trùng id`);
+  }
+  for (const l of kho.lenh) {
+    const trong = hub.filter((g) => thuocNhom(l, g.id));
+    if (trong.length > 1) loi.push(`${l.slug}: thuộc nhiều hub (${trong.map((g) => g.id).join(', ')})`);
+    if (trong.length && !trong.some((g) => g.danhMuc!.some((d) => d.id === l.danhMuc))) loi.push(`${l.slug}: danhMuc "${l.danhMuc ?? ''}" không có trong nhóm ${trong[0].id}`);
+    if (!trong.length && l.danhMuc) loi.push(`${l.slug}: có danhMuc nhưng không thuộc hub nào`);
+  }
   return loi;
 }

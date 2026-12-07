@@ -1923,6 +1923,10 @@
     "executable",
     "binary",
     "locate command"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2584,6 +2588,10 @@
     "folder size",
     "storage",
     "cleanup"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2707,6 +2715,10 @@
     "inode",
     "filesystem",
     "mount"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {

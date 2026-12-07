@@ -115,6 +115,10 @@
     "service",
     "unit",
     "is-active"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -236,6 +240,10 @@
     "systemctl stop",
     "reload",
     "service"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -350,6 +358,10 @@
     "boot",
     "WantedBy",
     "autostart"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1199,6 +1211,10 @@
     "disk-usage",
     "journald.conf",
     "SystemMaxUse"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2199,6 +2215,253 @@
     "failed units",
     "reset-failed",
     "health check"
+   ]
+  },
+  {
+   "slug": "systemctl-suspend",
+   "ten": "systemctl suspend / poweroff / reboot",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "nguon",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cho máy Linux ngủ (suspend), ngủ đông (hibernate), tắt hẳn hoặc khởi động lại — kể cả vào thẳng BIOS/UEFI — bằng systemd.",
+   "moTa": "Trên các bản Linux dùng systemd (Ubuntu, Debian, Fedora…), `systemctl` điều khiển nguồn của cả máy: `suspend` giữ mọi thứ trong RAM và ngủ (thức dậy nhanh, vẫn tốn chút pin), `hibernate` ghi RAM ra ổ rồi tắt (cần swap đủ lớn và thường phải cấu hình thêm), `poweroff` tắt hẳn, `reboot` khởi động lại. Người đang ngồi trước máy thường không cần `sudo`; qua SSH thì cần. Muốn hẹn giờ hoặc báo trước cho người khác thì dùng `shutdown`.",
+   "lienTuong": "Như ba cách tạm biệt căn phòng: chợp mắt trên ghế (suspend), cất đồ vào tủ rồi đi ngủ (hibernate), tắt đèn khoá cửa (poweroff).",
+   "cuPhap": [
+    "systemctl suspend",
+    "systemctl hibernate",
+    "systemctl poweroff",
+    "systemctl reboot [--firmware-setup]",
+    "loginctl lock-session"
+   ],
+   "tuyChon": [
+    {
+     "co": "suspend",
+     "giai": "Ngủ: giữ trạng thái trong RAM, gần như tắt mọi thứ khác."
+    },
+    {
+     "co": "hibernate",
+     "giai": "Ngủ đông: ghi RAM ra swap rồi tắt nguồn; bật lại sẽ khôi phục. Ubuntu mặc định chưa bật — cần swap ≥ RAM và cấu hình resume."
+    },
+    {
+     "co": "hybrid-sleep",
+     "giai": "Vừa ghi RAM ra ổ vừa ngủ trong RAM — mất điện vẫn không mất phiên làm việc."
+    },
+    {
+     "co": "suspend-then-hibernate",
+     "giai": "Ngủ trước, sau một thời gian tự chuyển sang ngủ đông (tiết kiệm pin laptop)."
+    },
+    {
+     "co": "poweroff",
+     "giai": "Tắt máy ngay."
+    },
+    {
+     "co": "reboot",
+     "giai": "Khởi động lại ngay."
+    },
+    {
+     "co": "reboot --firmware-setup",
+     "giai": "Khởi động lại thẳng vào màn hình cài đặt UEFI/BIOS (máy UEFI có hỗ trợ)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cho laptop ngủ ngay",
+     "lenh": "systemctl suspend",
+     "giai": "Mở nắp/bấm phím để đánh thức."
+    },
+    {
+     "tieuDe": "Khoá màn hình trước khi rời bàn",
+     "lenh": "loginctl lock-session",
+     "giai": "Khoá phiên đăng nhập hiện tại (desktop GNOME/KDE)."
+    },
+    {
+     "tieuDe": "Tắt máy chủ qua SSH",
+     "lenh": "sudo systemctl poweroff",
+     "giai": "Kết nối SSH sẽ rớt ngay; muốn báo trước cho người khác thì dùng `sudo shutdown -h +5 \"Bảo trì\"`."
+    },
+    {
+     "tieuDe": "Khởi động lại vào BIOS/UEFI",
+     "lenh": "systemctl reboot --firmware-setup",
+     "giai": "Khỏi phải canh bấm F2/Del lúc khởi động."
+    },
+    {
+     "tieuDe": "Kiểm tra máy có hỗ trợ ngủ đông không",
+     "lenh": "cat /sys/power/state",
+     "giai": "Có chữ `disk` là kernel hỗ trợ ngủ đông (vẫn cần swap và cấu hình).",
+     "ketQua": "freeze mem disk"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Call to Hibernate failed: Not enough suitable swap space for hibernation available",
+     "nguyenNhan": "Swap nhỏ hơn RAM, hoặc dùng swapfile chưa khai báo resume.",
+     "sua": "Dùng `suspend` thay thế; hoặc tạo swap đủ lớn và cấu hình `resume=` theo hướng dẫn của distro."
+    },
+    {
+     "loi": "Interactive authentication required.",
+     "nguyenNhan": "Đang ở phiên SSH / không phải người dùng ngồi trước máy, polkit không cho phép.",
+     "sua": "Thêm `sudo` phía trước."
+    },
+    {
+     "loi": "Ngủ xong máy không dậy, màn hình đen",
+     "nguyenNhan": "Driver đồ hoạ/firmware chưa hỗ trợ tốt chế độ ngủ (hay gặp với card rời).",
+     "sua": "Cập nhật kernel/driver; xem log lần ngủ trước bằng `journalctl -b -1 | grep -i suspend`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`poweroff`/`reboot` trên máy chủ cắt ngay mọi người đang dùng và mọi dịch vụ — lưu dữ liệu, báo trước. Với VPS từ xa, `poweroff` nghĩa là phải vào trang quản trị nhà cung cấp mới bật lại được."
+    }
+   ],
+   "meo": [
+    "Hẹn giờ tắt: `sudo shutdown -h +30` (30 phút nữa), huỷ bằng `sudo shutdown -c`.",
+    "Không muốn máy ngủ trong lúc chạy việc dài: `systemd-inhibit --what=sleep <lệnh>`."
+   ],
+   "khacBiet": "Linux dùng systemd (Ubuntu, Debian, Fedora như nhau). macOS: ngủ bằng `pmset sleepnow`, tắt bằng `sudo shutdown -h now`. Windows: `shutdown /s /t 0`, `shutdown /r`, `shutdown /h` (ngủ đông), hoặc `Stop-Computer`/`Restart-Computer`.",
+   "lienQuan": [
+    "shutdown",
+    "reboot",
+    "loginctl",
+    "pmset",
+    "cmd-shutdown",
+    "restart-computer",
+    "systemctl-status"
+   ],
+   "muonLam": [
+    "cho máy linux ngủ",
+    "tắt máy linux bằng lệnh",
+    "khởi động lại máy",
+    "vào bios bằng lệnh",
+    "ngủ đông máy tính",
+    "khoá màn hình bằng lệnh"
+   ],
+   "tuKhoa": [
+    "suspend",
+    "sleep",
+    "ngủ",
+    "hibernate",
+    "poweroff",
+    "reboot",
+    "tắt máy",
+    "bios",
+    "uefi"
+   ]
+  },
+  {
+   "slug": "service",
+   "ten": "service",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "dich-vu",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Bật/tắt/khởi động lại/xem trạng thái một dịch vụ Linux theo cú pháp cũ `service <tên> <lệnh>` — vẫn gặp nhiều trong hướng dẫn và WSL/container.",
+   "moTa": "`service` là lệnh có từ thời trước systemd, chạy các script trong `/etc/init.d/`. Trên máy dùng systemd ngày nay, nó chỉ là lớp vỏ: `sudo service nginx restart` được chuyển thành `systemctl restart nginx`. Bạn vẫn gặp nó vì hướng dẫn cũ dùng rất nhiều, và vì trong môi trường không có systemd (container Docker, WSL đời đầu) đây là cách duy nhất chạy được script init. Cú pháp đảo thứ tự so với systemctl: TÊN dịch vụ đứng trước, LỆNH đứng sau.",
+   "lienTuong": "Như gọi lễ tân bằng điện thoại bàn đời cũ: vẫn gọi được, nhưng cuộc gọi được chuyển tiếp sang tổng đài mới (systemctl).",
+   "cuPhap": [
+    "sudo service <tên-dịch-vụ> <start|stop|restart|reload|status>",
+    "service --status-all"
+   ],
+   "tuyChon": [
+    {
+     "co": "start / stop",
+     "giai": "Chạy / dừng dịch vụ."
+    },
+    {
+     "co": "restart",
+     "giai": "Dừng rồi chạy lại (rớt kết nối đang có)."
+    },
+    {
+     "co": "reload",
+     "giai": "Nạp lại cấu hình mà không dừng hẳn (nếu dịch vụ hỗ trợ, vd nginx)."
+    },
+    {
+     "co": "status",
+     "giai": "Xem trạng thái đang chạy hay không."
+    },
+    {
+     "co": "--status-all",
+     "giai": "Liệt kê các dịch vụ kiểu init.d: `[ + ]` đang chạy, `[ - ]` đã dừng, `[ ? ]` không rõ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khởi động lại nginx",
+     "lenh": "sudo service nginx restart",
+     "giai": "Trên máy systemd tương đương `sudo systemctl restart nginx`."
+    },
+    {
+     "tieuDe": "Nạp lại cấu hình không làm rớt kết nối",
+     "lenh": "sudo nginx -t && sudo service nginx reload",
+     "giai": "Kiểm tra cấu hình trước, đúng mới reload."
+    },
+    {
+     "tieuDe": "Liệt kê dịch vụ",
+     "lenh": "service --status-all",
+     "giai": "Chỉ thấy các dịch vụ có script `/etc/init.d/` — danh sách đầy đủ dùng `systemctl list-units --type=service`.",
+     "ketQua": " [ + ]  cron\n [ - ]  nginx\n [ + ]  ssh\n [ ? ]  hwclock.sh"
+    },
+    {
+     "tieuDe": "Chạy PostgreSQL trong WSL/container không có systemd",
+     "lenh": "sudo service postgresql start",
+     "giai": "Ở nơi không có systemd, `systemctl` báo lỗi nhưng `service` vẫn chạy được script init."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "nginx: unrecognized service",
+     "nguyenNhan": "Dịch vụ chưa cài, hoặc gõ sai tên (vd `postgres` thay vì `postgresql`, `ssh` vs `sshd`).",
+     "sua": "Xem tên đúng bằng `systemctl list-unit-files | grep -i <từ>` hoặc `ls /etc/init.d/`."
+    },
+    {
+     "loi": "Redirecting to /bin/systemctl status nginx.service",
+     "nguyenNhan": "Không phải lỗi — Fedora/RHEL báo rằng lệnh được chuyển sang systemctl.",
+     "sua": "Có thể dùng thẳng `systemctl` cho quen."
+    },
+    {
+     "loi": "System has not been booted with systemd as init system (PID 1)",
+     "nguyenNhan": "Gặp khi dùng `systemctl` trong container/WSL đời đầu.",
+     "sua": "Dùng `sudo service <tên> start`; với WSL mới có thể bật systemd trong `/etc/wsl.conf`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Muốn dịch vụ tự chạy khi bật máy, `service` không làm được — dùng `sudo systemctl enable --now <tên>`.",
+    "Xem log của dịch vụ: `journalctl -u <tên> -f`."
+   ],
+   "khacBiet": "Ubuntu/Debian có sẵn. Fedora mới có thể không cài sẵn lệnh này (nằm trong gói `initscripts-service`) — dùng `systemctl`. macOS dùng `brew services` / `launchctl`; Windows dùng `Start-Service`, `sc`, `net start`.",
+   "lienQuan": [
+    "systemctl-start-stop",
+    "systemctl-status",
+    "systemctl-enable",
+    "journalctl-u-f",
+    "brew-services",
+    "start-service",
+    "sc"
+   ],
+   "muonLam": [
+    "khởi động lại dịch vụ linux",
+    "xem dịch vụ có đang chạy không",
+    "bật tắt dịch vụ trong wsl",
+    "restart nginx",
+    "liệt kê dịch vụ đang chạy"
+   ],
+   "tuKhoa": [
+    "service",
+    "init.d",
+    "restart",
+    "dịch vụ",
+    "daemon",
+    "sysvinit"
    ]
   }
  ]

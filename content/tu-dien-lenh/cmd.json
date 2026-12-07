@@ -1138,7 +1138,9 @@
     "xem địa chỉ ip máy tính windows",
     "xoá cache dns trên windows",
     "xem địa chỉ mac card mạng",
-    "xin cấp lại địa chỉ ip mới"
+    "xin cấp lại địa chỉ ip mới",
+    "xem ip windows",
+    "xem địa chỉ ip"
    ],
    "tuKhoa": [
     "ipconfig",
@@ -1147,6 +1149,10 @@
     "dhcp",
     "mac address",
     "network"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1373,6 +1379,10 @@
     "pid",
     "tcp",
     "network connections"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1491,6 +1501,10 @@
     "task manager",
     "memory",
     "windows"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1610,6 +1624,10 @@
     "pid",
     "force close",
     "windows"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1710,7 +1728,8 @@
     "xem cấu hình máy tính windows",
     "kiểm tra thời gian máy khởi động",
     "xem ram bằng cmd",
-    "kiểm tra bật ảo hóa hyper-v"
+    "kiểm tra bật ảo hóa hyper-v",
+    "xem cấu hình máy windows"
    ],
    "tuKhoa": [
     "systeminfo",
@@ -1720,6 +1739,10 @@
     "ram",
     "hotfix",
     "windows"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1835,6 +1858,10 @@
     "repair windows",
     "cbs log",
     "integrity"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1969,6 +1996,10 @@
     "winsxs",
     "repair windows",
     "windows feature"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2092,6 +2123,10 @@
     "ntfs",
     "repair disk",
     "filesystem"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2355,7 +2390,8 @@
     "hẹn giờ tắt máy tính windows",
     "hủy hẹn giờ tắt máy",
     "khởi động lại vào bios bằng cmd",
-    "tắt máy bằng dòng lệnh"
+    "tắt máy bằng dòng lệnh",
+    "tắt máy hẹn giờ windows"
    ],
    "tuKhoa": [
     "shutdown",
@@ -2365,6 +2401,10 @@
     "bios",
     "timer",
     "windows"
+   ],
+   "danhMuc": "nguon",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2465,6 +2505,10 @@
     "executable",
     "locate",
     "windows"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2587,6 +2631,10 @@
     "path",
     "batch",
     "cmd"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2702,6 +2750,10 @@
     "registry",
     "windows",
     "env"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3235,6 +3287,10 @@
     "schedule",
     "automation",
     "windows"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3368,6 +3424,10 @@
     "firewall",
     "winsock",
     "portproxy"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3931,138 +3991,1166 @@
    ]
   },
   {
-   "slug": "choco",
-   "ten": "choco",
+   "slug": "powercfg",
+   "ten": "powercfg",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
    "hdh": [
     "windows"
    ],
-   "muc": "co-ban",
-   "tomTat": "Trình quản lý gói Chocolatey giúp cài đặt, nâng cấp và gỡ phần mềm trên Windows chỉ bằng một dòng lệnh.",
-   "moTa": "`choco` là lệnh của Chocolatey — trình quản lý gói (package manager) bên thứ ba rất phổ biến trên Windows, tương tự `apt` trên Ubuntu hay `brew` trên macOS. Thay vì mở trình duyệt tìm bộ cài `.exe` rồi bấm Next nhiều lần, lập trình viên dùng `choco` để cài hàng loạt công cụ như Git, Node.js, 7-Zip nhanh gọn và dễ tự động hoá khi dựng máy mới.",
-   "lienTuong": "Như dịch vụ giao hàng kèm lắp đặt tận nhà: bạn chỉ cần đọc tên phần mềm muốn có, mọi khâu tải về và bấm Next đều được làm tự động.",
+   "muc": "trung-cap",
+   "tomTat": "Công cụ nguồn điện của Windows: xuất báo cáo sức khoẻ pin, xem cái gì chặn máy ngủ, đổi chế độ nguồn, bật/tắt ngủ đông.",
+   "moTa": "`powercfg` điều khiển mọi thứ liên quan tới điện năng. Dùng nhiều nhất là `powercfg /batteryreport` — tạo file HTML cho biết dung lượng pin thiết kế (Design Capacity) so với dung lượng còn sạc đầy được (Full Charge Capacity), từ đó biết pin đã chai bao nhiêu phần trăm. Ngoài ra: `/requests` chỉ ra chương trình nào đang giữ máy không cho ngủ, `/list` + `/setactive` đổi chế độ nguồn (Balanced / High performance), `/hibernate off` tắt ngủ đông để lấy lại vài GB ổ C, `/a` cho biết máy hỗ trợ những kiểu ngủ nào.",
+   "lienTuong": "Như sổ khám sức khoẻ của cục pin kèm bảng điều khiển điện trong nhà: vừa đo pin \"già\" tới đâu, vừa bật tắt chế độ tiết kiệm.",
    "cuPhap": [
-    "choco <lệnh_con> [tên_gói...] [tuỳ_chọn]"
+    "powercfg /batteryreport [/output \"<file.html>\"]",
+    "powercfg /list | /getactivescheme | /setactive <GUID|alias>",
+    "powercfg /change <thiết lập> <phút>",
+    "powercfg /requests | /a | /lastwake | /hibernate on|off"
    ],
    "tuyChon": [
     {
-     "co": "install <gói...>",
-     "giai": "Cài đặt một hoặc nhiều gói phần mềm từ kho Chocolatey (ví dụ `choco install git 7zip -y`)."
+     "co": "/batteryreport",
+     "giai": "Tạo báo cáo pin dạng HTML (mặc định lưu ở thư mục đang đứng). Kèm `/output \"<đường dẫn>\"` để chọn nơi lưu."
     },
     {
-     "co": "upgrade <gói | all>",
-     "giai": "Nâng cấp một gói cụ thể hoặc toàn bộ phần mềm đã cài qua Chocolatey (`choco upgrade all -y`)."
+     "co": "/energy",
+     "giai": "Theo dõi máy 60 giây rồi tạo báo cáo các vấn đề tiêu hao điện (cần quyền quản trị)."
     },
     {
-     "co": "uninstall <gói>",
-     "giai": "Gỡ cài đặt phần mềm đã cài bằng Chocolatey."
+     "co": "/list (hoặc /l)",
+     "giai": "Liệt kê các chế độ nguồn, dấu `*` là chế độ đang dùng."
     },
     {
-     "co": "search <từ_khoá>",
-     "giai": "Tìm kiếm tên gói trên kho cộng đồng Chocolatey."
+     "co": "/getactivescheme",
+     "giai": "In chế độ nguồn đang dùng."
     },
     {
-     "co": "list",
-     "giai": "Liệt kê các gói phần mềm hiện đang cài trên máy cục bộ (từ Chocolatey v2.0 trở đi chỉ liệt kê gói cục bộ)."
+     "co": "/setactive <GUID|alias>",
+     "giai": "Chuyển chế độ nguồn. Alias có sẵn: `SCHEME_BALANCED`, `SCHEME_MIN` (High performance — tiết kiệm ít nhất), `SCHEME_MAX` (Power saver)."
     },
     {
-     "co": "outdated",
-     "giai": "Kiểm tra những gói đã cài nào hiện có phiên bản mới hơn."
+     "co": "/change <thiết lập> <phút>",
+     "giai": "Đổi thời gian chờ, vd `monitor-timeout-ac`, `monitor-timeout-dc`, `standby-timeout-ac`, `standby-timeout-dc` (ac = cắm sạc, dc = chạy pin; 0 = không bao giờ)."
     },
     {
-     "co": "info <gói>",
-     "giai": "Xem mô tả chi tiết, phiên bản và nguồn của gói trước khi quyết định cài."
+     "co": "/requests",
+     "giai": "Liệt kê chương trình/driver đang chặn màn hình tắt hoặc chặn máy ngủ (cần quyền quản trị)."
     },
     {
-     "co": "-y, --yes",
-     "giai": "Tự động đồng ý mọi lời nhắc xác nhận, rất cần khi chạy trong script tự động."
+     "co": "/a (hoặc /availablesleepstates)",
+     "giai": "Máy hỗ trợ kiểu ngủ nào: S3 (Sleep thường), Modern Standby (S0), Hibernate…"
     },
     {
-     "co": "--version=<phiên_bản>",
-     "giai": "Cài đúng phiên bản chỉ định của gói thay vì lấy bản mới nhất."
+     "co": "/lastwake",
+     "giai": "Cho biết thứ gì vừa đánh thức máy."
+    },
+    {
+     "co": "/hibernate off | on (hoặc /h)",
+     "giai": "Tắt/bật ngủ đông. Tắt sẽ xoá file `hiberfil.sys` (thường vài GB) — cần quyền quản trị."
     }
    ],
    "viDu": [
     {
-     "tieuDe": "Tìm kiếm tên gói chính xác trước khi cài",
-     "lenh": "choco search 7zip",
-     "giai": "Tra cứu tên gói và trạng thái kiểm duyệt `[Approved]` trên kho cộng đồng Chocolatey."
+     "tieuDe": "Tạo báo cáo sức khoẻ pin",
+     "lenh": "powercfg /batteryreport /output \"%USERPROFILE%\\Desktop\\battery-report.html\"",
+     "giai": "Mở file trên Desktop, xem mục \"Installed batteries\": lấy FULL CHARGE CAPACITY chia DESIGN CAPACITY là ra % pin còn lại so với lúc mới.",
+     "ketQua": "Battery life report saved to file path C:\\Users\\An\\Desktop\\battery-report.html."
     },
     {
-     "tieuDe": "Cài nhiều công cụ lập trình cùng lúc không cần bấm xác nhận",
-     "lenh": "choco install git nodejs-lts vscode -y",
-     "giai": "Tải và cài đặt liên tiếp Git, Node.js LTS và VS Code trong một dòng lệnh (cần quyền Administrator)."
+     "tieuDe": "Xem chế độ nguồn và chuyển sang hiệu năng cao",
+     "lenh": "powercfg /list && powercfg /setactive SCHEME_MIN",
+     "giai": "Dòng có dấu `*` là chế độ đang dùng. `SCHEME_MIN` = High performance (máy chạy hết sức, tốn pin hơn).",
+     "ketQua": "Existing Power Schemes (* Active)\n-----------------------------------\nPower Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced) *\nPower Scheme GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (High performance)"
     },
     {
-     "tieuDe": "Xem danh sách các gói đã cài trên máy",
-     "lenh": "choco list",
-     "giai": "Liệt kê tên gói và phiên bản hiện có do Chocolatey quản lý.",
-     "ketQua": "Chocolatey v2.4.3\n7zip 24.09\nchocolatey 2.4.3\ngit 2.47.1\nnodejs-lts 22.12.0\n4 packages installed."
+     "tieuDe": "Vì sao máy không chịu ngủ?",
+     "lenh": "powercfg /requests",
+     "giai": "Chạy trong cmd \"Run as administrator\". Thường gặp: trình phát video, tab trình duyệt đang phát nhạc, phần mềm tải file."
     },
     {
-     "tieuDe": "Kiểm tra các phần mềm đã có bản cập nhật mới",
-     "lenh": "choco outdated",
-     "giai": "Xem trước gói nào cũ hơn bản mới nhất trước khi quyết định nâng cấp.",
-     "ketQua": "Chocolatey v2.4.3\nOutdated Packages\n Output is package name | current version | available version | pinned?\n\ngit|2.46.0|2.47.1|false\n\nChocolatey has determined 1 package(s) are outdated."
+     "tieuDe": "Màn hình tắt sau 10 phút khi chạy pin, không bao giờ ngủ khi cắm sạc",
+     "lenh": "powercfg /change monitor-timeout-dc 10 && powercfg /change standby-timeout-ac 0",
+     "giai": "Áp cho chế độ nguồn đang dùng. Hữu ích khi chạy máy làm server nhỏ hoặc render qua đêm."
     },
     {
-     "tieuDe": "Nâng cấp toàn bộ phần mềm đã cài qua Chocolatey",
-     "lenh": "choco upgrade all -y",
-     "giai": "Cập nhật đồng loạt mọi gói có bản mới trong một lần chạy."
-    },
-    {
-     "tieuDe": "Gỡ bỏ một phần mềm không dùng nữa",
-     "lenh": "choco uninstall 7zip -y",
-     "giai": "Gỡ cài đặt gọn gàng gói `7zip` khỏi hệ thống."
+     "tieuDe": "Tắt ngủ đông để lấy lại dung lượng ổ C",
+     "lenh": "powercfg /hibernate off",
+     "giai": "File `C:\\hiberfil.sys` bị xoá ngay. Cần cmd quyền quản trị. Lưu ý: Fast Startup cũng dựa trên ngủ đông nên sẽ tắt theo."
     }
    ],
    "loiHayGap": [
     {
-     "loi": "'choco' is not recognized as an internal or external command, operable program or batch file.",
-     "nguyenNhan": "Chocolatey không được cài sẵn theo Windows, hoặc bạn vừa cài xong nhưng chưa mở cửa sổ terminal mới.",
-     "sua": "Cài đặt Chocolatey theo hướng dẫn trên trang chủ chính thức bằng PowerShell (Admin), sau đó đóng và mở lại cửa sổ cmd."
+     "loi": "powercfg /energy hoặc /requests báo cần quyền quản trị",
+     "nguyenNhan": "Các tuỳ chọn này đọc thông tin hệ thống cấp thấp nên Windows yêu cầu chạy với quyền Administrator.",
+     "sua": "Mở Start → gõ cmd → chuột phải → Run as administrator, rồi chạy lại."
     },
     {
-     "loi": "Chocolatey detected you are not running from an elevated command shell (cmd/powershell).",
-     "nguyenNhan": "Hầu hết phần mềm cần ghi vào `C:\\Program Files` và Registry hệ thống nên đòi quyền quản trị.",
-     "sua": "Mở lại Command Prompt bằng `Run as administrator` rồi chạy lại lệnh `choco`."
+     "loi": "Unable to perform operation. An unexpected error (0x10d2) has occurred: The library, drive, or media pool is empty.",
+     "nguyenNhan": "Chạy `/batteryreport` trên máy không có pin (máy bàn, máy ảo).",
+     "sua": "Lệnh này chỉ dành cho laptop/tablet có pin."
     },
     {
-     "loi": "Cài xong gói (vd git, node) nhưng gõ lệnh ngay trong cùng cửa sổ vẫn báo không tìm thấy",
-     "nguyenNhan": "Phiên cmd hiện tại vẫn đang giữ biến môi trường `PATH` cũ trước khi cài.",
-     "sua": "Chạy lệnh `refreshenv` (đi kèm theo Chocolatey) hoặc mở một cửa sổ cmd mới."
+     "loi": "File battery-report.html nằm ở C:\\Windows\\system32",
+     "nguyenNhan": "Không ghi `/output`, cmd quyền quản trị lại mặc định đứng ở `C:\\Windows\\system32` nên file lưu ở đó.",
+     "sua": "Luôn kèm `/output \"%USERPROFILE%\\Desktop\\battery-report.html\"`."
     }
    ],
    "canhBao": [
     {
      "muc": "can-than",
-     "noiDung": "Các gói trên kho công cộng do cộng đồng đóng góp (có quy trình kiểm duyệt), nên hãy ưu tiên gói có nhãn `[Approved]` và xem trước bằng `choco info <gói>` trước khi cài trên máy làm việc."
+     "noiDung": "`/hibernate off` tắt luôn Fast Startup và chế độ ngủ đông — laptop hết pin khi đang ngủ sẽ mất phần việc chưa lưu. Chỉ tắt khi bạn thật sự cần chỗ trống."
     }
    ],
    "meo": [
-    "Sau khi cài công cụ mới bằng `choco`, chạy `refreshenv` để nạp lại biến môi trường `PATH` ngay trong cửa sổ hiện tại.",
-    "Muốn giữ nguyên phiên bản một gói không cho `choco upgrade all` đụng tới, hãy khoá lại bằng `choco pin add -n=<tên_gói>`."
+    "Full Charge Capacity dưới ~70% Design Capacity là pin đã chai rõ, nên tính chuyện thay.",
+    "Máy chỉ có \"Standby (S0 Low Power Idle)\" trong `/a` là Modern Standby — kiểu ngủ giống điện thoại, đôi khi vẫn hao pin trong balo."
    ],
-   "khacBiet": "Chỉ dành cho Windows và phải cài thêm (không có sẵn như `winget` trên Windows 11). Tương đương `winget` (của Microsoft), `apt`/`dnf` trên Linux và `brew` (Homebrew) trên macOS.",
+   "khacBiet": "macOS dùng `pmset -g batt` (pin), `pmset -g assertions` (cái gì chặn ngủ), `system_profiler SPPowerDataType` (số lần sạc, tình trạng pin). Linux dùng `upower -i <thiết bị pin>` và `systemctl suspend`/`hibernate`.",
    "lienQuan": [
-    "winget",
-    "apt",
-    "brew-install",
-    "dnf",
-    "setx"
+    "pmset",
+    "upower",
+    "get-ciminstance",
+    "cmd-shutdown",
+    "restart-computer",
+    "caffeinate",
+    "systemctl-suspend"
    ],
    "muonLam": [
-    "cài phần mềm bằng dòng lệnh windows",
-    "nâng cấp tất cả phần mềm trên windows",
-    "tìm và cài công cụ dev bằng chocolatey",
-    "gỡ phần mềm bằng choco"
+    "xem sức khoẻ pin laptop windows",
+    "kiểm tra pin chai bao nhiêu",
+    "xem cái gì chặn máy ngủ",
+    "tắt ngủ đông windows",
+    "đổi chế độ nguồn hiệu năng cao bằng lệnh",
+    "chỉnh thời gian tắt màn hình bằng lệnh"
    ],
    "tuKhoa": [
-    "choco",
-    "chocolatey",
-    "package manager",
-    "install",
-    "upgrade",
+    "powercfg",
+    "battery report",
+    "pin",
+    "battery",
+    "hibernate",
+    "ngủ đông",
+    "sleep",
+    "power plan",
+    "chế độ nguồn"
+   ]
+  },
+  {
+   "slug": "ver",
+   "ten": "ver / winver",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
     "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem phiên bản và số build Windows đang chạy — `ver` in một dòng trong cmd, `winver` mở hộp thoại \"About Windows\".",
+   "moTa": "`ver` là lệnh có sẵn của cmd, in ra số phiên bản dạng `10.0.<build>.<bản vá>`. Windows 10 và 11 đều mang số 10.0 — phân biệt bằng số build: từ 22000 trở lên là Windows 11. `winver` mở cửa sổ ghi rõ tên (Windows 11 Pro…) và mã phiên bản kiểu `23H2`/`24H2`. Muốn đầy đủ hơn (tên bản, ngày cài, kiến trúc) thì lọc `systeminfo`, hoặc trong PowerShell đọc `Win32_OperatingSystem`.",
+   "lienTuong": "Như xem tem năm sản xuất dán trên xe: biết đời nào để mua đúng phụ tùng (driver, phần mềm hỗ trợ).",
+   "cuPhap": [
+    "ver",
+    "winver",
+    "systeminfo | findstr /B /C:\"OS Name\" /C:\"OS Version\""
+   ],
+   "tuyChon": [
+    {
+     "co": "ver",
+     "giai": "Không có tham số — in một dòng phiên bản. Chỉ có trong cmd (PowerShell gõ `cmd /c ver`)."
+    },
+    {
+     "co": "winver",
+     "giai": "Mở hộp thoại đồ hoạ \"About Windows\" (tên bản + mã phiên bản 23H2/24H2 + build)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh số phiên bản",
+     "lenh": "ver",
+     "giai": "Build 22631 ≥ 22000 nên đây là Windows 11.",
+     "ketQua": "Microsoft Windows [Version 10.0.22631.4460]"
+    },
+    {
+     "tieuDe": "Mở hộp thoại About Windows",
+     "lenh": "winver",
+     "giai": "Gõ được cả trong cmd, PowerShell và hộp Run (Win+R)."
+    },
+    {
+     "tieuDe": "Tên bản Windows + số phiên bản trong một lệnh",
+     "lenh": "systeminfo | findstr /B /C:\"OS Name\" /C:\"OS Version\"",
+     "giai": "Chỉ chạy đúng trên Windows giao diện tiếng Anh (tên trường bị dịch trên Windows ngôn ngữ khác).",
+     "ketQua": "OS Name:                   Microsoft Windows 11 Pro\nOS Version:                10.0.22631 N/A Build 22631"
+    },
+    {
+     "tieuDe": "Trong PowerShell: tên bản và mã 23H2/24H2",
+     "lenh": "(Get-CimInstance Win32_OperatingSystem).Caption; (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion').DisplayVersion",
+     "giai": "Dòng 1 in tên bản (vd `Microsoft Windows 11 Pro`), dòng 2 in mã phiên bản (vd `23H2`)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ver : The term 'ver' is not recognized as the name of a cmdlet, function, script file, or operable program.",
+     "nguyenNhan": "`ver` là lệnh nội bộ của cmd, PowerShell không có.",
+     "sua": "Trong PowerShell gõ `cmd /c ver`, hoặc dùng `winver` / `Get-CimInstance Win32_OperatingSystem`."
+    },
+    {
+     "loi": "Windows 11 mà ver vẫn ghi \"Version 10.0...\"",
+     "nguyenNhan": "Microsoft giữ số 10.0 cho cả Windows 11 vì lý do tương thích phần mềm.",
+     "sua": "Nhìn số build: 22000 trở lên là Windows 11; hoặc mở `winver`."
+    },
+    {
+     "loi": "systeminfo | findstr \"OS Name\" không in gì",
+     "nguyenNhan": "Windows đang dùng ngôn ngữ khác tiếng Anh nên tên trường đã bị dịch.",
+     "sua": "Chạy `systeminfo` không lọc để xem tên trường thật, hoặc dùng cách PowerShell ở trên (không phụ thuộc ngôn ngữ)."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Báo lỗi phần mềm/driver nên gửi kèm dòng `ver` — người hỗ trợ biết ngay bạn đang ở bản cập nhật nào."
+   ],
+   "khacBiet": "macOS: `sw_vers` (ProductVersion + BuildVersion). Linux: `cat /etc/os-release` (tên distro + phiên bản) và `uname -r` (phiên bản kernel).",
+   "lienQuan": [
+    "systeminfo",
+    "get-ciminstance",
+    "get-computerinfo",
+    "powershell-version",
+    "sw-vers",
+    "os-release",
+    "uname"
+   ],
+   "muonLam": [
+    "xem phiên bản windows",
+    "máy mình là windows 10 hay 11",
+    "xem số build windows",
+    "xem windows 23h2 hay 24h2",
+    "kiểm tra phiên bản hệ điều hành bằng lệnh"
+   ],
+   "tuKhoa": [
+    "ver",
+    "winver",
+    "windows version",
+    "phiên bản windows",
+    "build",
+    "os version"
+   ]
+  },
+  {
+   "slug": "getmac",
+   "ten": "getmac",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In địa chỉ MAC (địa chỉ vật lý) của các card mạng trên Windows — một lệnh, không cần PowerShell.",
+   "moTa": "Mỗi card mạng có một địa chỉ MAC dạng `A4-C3-F0-12-34-56`. Bạn cần nó khi đăng ký thiết bị với mạng trường/công ty, cài lọc MAC trên router, hoặc đặt IP tĩnh theo MAC trong DHCP. `getmac` in danh sách MAC; thêm `/v` để thấy tên kết nối (Wi-Fi, Ethernet) và tên card, giúp biết MAC nào là của card nào.",
+   "lienTuong": "Như số khung xe: mỗi card mạng có một số riêng in từ nhà máy, dùng để nhận diện nó trong mạng nội bộ.",
+   "cuPhap": [
+    "getmac [/v] [/fo table|list|csv] [/nh]",
+    "getmac /s <máy> [/u <tài khoản>] [/p <mật khẩu>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/v",
+     "giai": "Chi tiết: thêm cột Connection Name (Wi-Fi/Ethernet) và Network Adapter."
+    },
+    {
+     "co": "/fo table|list|csv",
+     "giai": "Định dạng kết quả: bảng (mặc định), danh sách hoặc CSV."
+    },
+    {
+     "co": "/nh",
+     "giai": "Bỏ dòng tiêu đề (với dạng table/csv) — tiện khi xử lý tiếp bằng script."
+    },
+    {
+     "co": "/s <máy>",
+     "giai": "Hỏi MAC của máy khác trong mạng (cần quyền trên máy đó)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê MAC",
+     "lenh": "getmac",
+     "giai": "\"Media disconnected\" là card đang không cắm/không kết nối.",
+     "ketQua": "Physical Address    Transport Name\n=================== ==========================================================\nA4-C3-F0-12-34-56   \\Device\\Tcpip_{3F2A9C1D-7B6E-4F0A-9D2C-1E5B8A7C6D40}\n9C-6B-00-AB-CD-EF   Media disconnected"
+    },
+    {
+     "tieuDe": "Biết MAC nào thuộc Wi-Fi, MAC nào thuộc Ethernet",
+     "lenh": "getmac /v /fo list",
+     "giai": "Mỗi card in thành một khối: Connection Name, Network Adapter, Physical Address, Transport Name."
+    },
+    {
+     "tieuDe": "Xuất CSV không tiêu đề để chép vào bảng tính",
+     "lenh": "getmac /v /fo csv /nh > mac.csv",
+     "giai": "Mở `mac.csv` bằng Excel."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Thấy nhiều MAC lạ hơn số card thật",
+     "nguyenNhan": "Card ảo của VPN, Hyper-V, WSL, Bluetooth cũng có MAC.",
+     "sua": "Dùng `getmac /v` để đọc cột Connection Name/Network Adapter và chỉ lấy dòng Wi-Fi hoặc Ethernet."
+    },
+    {
+     "loi": "MAC Wi-Fi đổi sau mỗi lần nối lại mạng",
+     "nguyenNhan": "Tính năng \"Random hardware addresses\" của Windows đang bật cho mạng đó.",
+     "sua": "Tắt trong Settings → Network & internet → Wi-Fi nếu mạng của bạn đăng ký theo MAC."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "PowerShell có cách đọc đẹp hơn: `Get-NetAdapter | Select-Object Name, MacAddress, Status`."
+   ],
+   "khacBiet": "Linux: `ip link` (dòng `link/ether`). macOS: `ifconfig en0 ether` hoặc `networksetup -getmacaddress en0`.",
+   "lienQuan": [
+    "get-netadapter",
+    "ipconfig",
+    "arp",
+    "ip-link",
+    "ifconfig",
+    "networksetup"
+   ],
+   "muonLam": [
+    "xem địa chỉ mac",
+    "xem mac address windows cmd",
+    "lấy mac card wifi",
+    "đăng ký mac với mạng trường"
+   ],
+   "tuKhoa": [
+    "getmac",
+    "mac address",
+    "địa chỉ mac",
+    "physical address",
+    "địa chỉ vật lý"
+   ]
+  },
+  {
+   "slug": "route-print",
+   "ten": "route print",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem bảng định tuyến của Windows (gói tin đi ra cổng nào, qua gateway nào) và thêm/xoá tuyến tĩnh bằng `route add` / `route delete`.",
+   "moTa": "Bảng định tuyến quyết định gói tin tới một địa chỉ sẽ đi ra card nào và qua router nào. Dòng `0.0.0.0  0.0.0.0` là **default route** — mọi thứ không khớp dòng khác đều đi qua đó (thường là router nhà). Khi bật VPN mà vào mạng nội bộ không được, hoặc có hai card mạng cùng lúc, `route print` giúp thấy gói tin đang đi lối nào. `route add` thêm tuyến (cần quyền quản trị); thêm `-p` để tuyến còn sau khi khởi động lại.",
+   "lienTuong": "Như bảng chỉ đường ở ngã tư: đi Hà Nội rẽ trái, đi Hải Phòng rẽ phải, còn lại cứ đi thẳng (default route).",
+   "cuPhap": [
+    "route print [-4 | -6]",
+    "route [-p] add <mạng đích> mask <netmask> <gateway> [metric <số>] [if <ifIndex>]",
+    "route delete <mạng đích>"
+   ],
+   "tuyChon": [
+    {
+     "co": "print",
+     "giai": "In danh sách card (Interface List) và bảng định tuyến IPv4/IPv6."
+    },
+    {
+     "co": "-4 / -6",
+     "giai": "Chỉ in bảng IPv4 hoặc IPv6."
+    },
+    {
+     "co": "add <đích> mask <mặt nạ> <gateway>",
+     "giai": "Thêm tuyến tĩnh. Cần cmd quyền quản trị."
+    },
+    {
+     "co": "-p",
+     "giai": "Tuyến vĩnh viễn (lưu lại sau khi khởi động lại), dùng kèm `add`."
+    },
+    {
+     "co": "metric <số>",
+     "giai": "Độ ưu tiên: số nhỏ được ưu tiên khi có nhiều tuyến cùng khớp."
+    },
+    {
+     "co": "if <ifIndex>",
+     "giai": "Ép tuyến đi qua card có chỉ số này (xem ở Interface List đầu kết quả `route print`)."
+    },
+    {
+     "co": "delete <đích>",
+     "giai": "Xoá tuyến."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem bảng định tuyến IPv4",
+     "lenh": "route print -4",
+     "giai": "Tìm dòng Network Destination `0.0.0.0` để biết default gateway.",
+     "ketQua": "IPv4 Route Table\n===========================================================================\nActive Routes:\nNetwork Destination        Netmask          Gateway       Interface  Metric\n          0.0.0.0          0.0.0.0      192.168.1.1     192.168.1.23     50\n        127.0.0.0        255.0.0.0         On-link         127.0.0.1    331\n      192.168.1.0    255.255.255.0         On-link      192.168.1.23    306"
+    },
+    {
+     "tieuDe": "Cho mạng 10.10.0.0/16 đi qua một router riêng",
+     "lenh": "route add 10.10.0.0 mask 255.255.0.0 192.168.1.254",
+     "giai": "Ví dụ: phòng lab nằm sau router 192.168.1.254. Mất sau khi khởi động lại."
+    },
+    {
+     "tieuDe": "Thêm tuyến vĩnh viễn",
+     "lenh": "route -p add 10.10.0.0 mask 255.255.0.0 192.168.1.254 metric 10",
+     "giai": "Còn nguyên sau khi reboot (xem ở mục Persistent Routes của `route print`)."
+    },
+    {
+     "tieuDe": "Xoá tuyến đã thêm",
+     "lenh": "route delete 10.10.0.0",
+     "giai": "Xoá cả tuyến tạm và tuyến vĩnh viễn có đích này."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The requested operation requires elevation.",
+     "nguyenNhan": "`route add`/`delete` thay đổi cấu hình mạng nên cần quyền quản trị.",
+     "sua": "Mở cmd bằng \"Run as administrator\"."
+    },
+    {
+     "loi": "The route addition failed: The parameter is incorrect.",
+     "nguyenNhan": "Địa chỉ đích và mask không khớp nhau (vd `10.10.5.0 mask 255.255.0.0`) hoặc gateway không nằm trong mạng của card nào.",
+     "sua": "Dùng địa chỉ mạng chuẩn (`10.10.0.0` với mask `255.255.0.0`) và gateway cùng dải với IP của máy."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "KHÔNG chạy `route -f` nếu không hiểu rõ: nó xoá mọi tuyến gateway, máy mất kết nối mạng ngay (đặc biệt nguy hiểm khi đang điều khiển từ xa)."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Tuyến `-p` sống mãi tới khi bạn xoá — quên nó có thể làm mạng \"lỗi bí ẩn\" nhiều tháng sau khi đổi chỗ làm."
+    }
+   ],
+   "meo": [
+    "PowerShell hiện đại: `Get-NetRoute -DestinationPrefix \"0.0.0.0/0\"` xem default route; `New-NetRoute` / `Remove-NetRoute` để thêm/xoá."
+   ],
+   "khacBiet": "Linux: `ip route` (xem), `sudo ip route add 10.10.0.0/16 via 192.168.1.254`. macOS: `netstat -rn` (xem), `sudo route -n add -net 10.10.0.0/16 192.168.1.254`.",
+   "lienQuan": [
+    "ip-route",
+    "tracert",
+    "ipconfig",
+    "get-netipconfiguration",
+    "netstat",
+    "netsh"
+   ],
+   "muonLam": [
+    "xem bảng định tuyến windows",
+    "xem default gateway",
+    "thêm route tĩnh windows",
+    "vpn không vào được mạng nội bộ",
+    "xoá route"
+   ],
+   "tuKhoa": [
+    "route",
+    "route print",
+    "routing table",
+    "bảng định tuyến",
+    "gateway",
+    "route add",
+    "static route"
+   ]
+  },
+  {
+   "slug": "sc",
+   "ten": "sc",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "dich-vu",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ dòng lệnh quản lý dịch vụ Windows: xem trạng thái, PID, cấu hình, bật/tắt và đổi kiểu khởi động — chạy được trong script .bat.",
+   "moTa": "`sc` (Service Control) nói chuyện trực tiếp với trình quản lý dịch vụ của Windows. `sc query` xem trạng thái, `sc queryex` thêm PID (để `taskkill` khi dịch vụ treo), `sc qc` xem cấu hình (kiểu khởi động, đường dẫn file chạy), `sc start/stop` bật tắt, `sc config` đổi kiểu khởi động. Cú pháp có một bẫy nổi tiếng: tham số dạng `start= auto` BẮT BUỘC có dấu cách SAU dấu bằng và không có dấu cách trước.",
+   "lienTuong": "Như bảng điều khiển trong phòng kỹ thuật toà nhà: công tắc từng hệ thống (điện, nước, thang máy) kèm đèn báo trạng thái.",
+   "cuPhap": [
+    "sc query [<tên dịch vụ>] [state= all]",
+    "sc queryex <tên dịch vụ>",
+    "sc qc <tên dịch vụ>",
+    "sc start|stop <tên dịch vụ>",
+    "sc config <tên dịch vụ> start= auto|demand|disabled|delayed-auto"
+   ],
+   "tuyChon": [
+    {
+     "co": "query [tên]",
+     "giai": "Trạng thái dịch vụ (RUNNING/STOPPED…). Không ghi tên ⇒ liệt kê dịch vụ đang chạy."
+    },
+    {
+     "co": "state= all",
+     "giai": "(query) Liệt kê cả dịch vụ đang dừng. Chú ý dấu cách sau `=`."
+    },
+    {
+     "co": "queryex <tên>",
+     "giai": "Như query nhưng có thêm PID của tiến trình dịch vụ."
+    },
+    {
+     "co": "qc <tên>",
+     "giai": "Cấu hình: START_TYPE, BINARY_PATH_NAME, DEPENDENCIES, tài khoản chạy."
+    },
+    {
+     "co": "start / stop <tên>",
+     "giai": "Bật / dừng dịch vụ (cần quyền quản trị)."
+    },
+    {
+     "co": "config <tên> start= <kiểu>",
+     "giai": "`auto` (tự chạy), `demand` (thủ công), `disabled`, `delayed-auto` (tự chạy nhưng trễ một chút)."
+    },
+    {
+     "co": "description <tên>",
+     "giai": "Xem mô tả dịch vụ: dùng `sc qdescription <tên>`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trạng thái Print Spooler",
+     "lenh": "sc query Spooler",
+     "giai": "Dòng STATE cho biết RUNNING hay STOPPED.",
+     "ketQua": "SERVICE_NAME: Spooler\n        TYPE               : 110  WIN32_OWN_PROCESS  (interactive)\n        STATE              : 4  RUNNING\n                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)\n        WIN32_EXIT_CODE    : 0  (0x0)\n        SERVICE_EXIT_CODE  : 0  (0x0)\n        CHECKPOINT         : 0x0\n        WAIT_HINT          : 0x0"
+    },
+    {
+     "tieuDe": "Lấy PID của dịch vụ đang treo để diệt",
+     "lenh": "sc queryex Spooler",
+     "giai": "Đọc dòng `PID`, rồi `taskkill /PID <số> /F` nếu `sc stop` không dừng được."
+    },
+    {
+     "tieuDe": "Xem dịch vụ chạy file nào, khởi động kiểu gì",
+     "lenh": "sc qc MySQL80",
+     "giai": "`START_TYPE : 2 AUTO_START` là tự chạy cùng máy; `BINARY_PATH_NAME` là file chương trình."
+    },
+    {
+     "tieuDe": "Chuyển dịch vụ sang chạy thủ công",
+     "lenh": "sc config MySQL80 start= demand",
+     "giai": "Có dấu cách SAU `start=`. Kết quả: `[SC] ChangeServiceConfig SUCCESS`."
+    },
+    {
+     "tieuDe": "Liệt kê mọi dịch vụ đang dừng",
+     "lenh": "sc query state= inactive",
+     "giai": "`inactive` = dừng, `active` = đang chạy (mặc định), `all` = tất cả."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "[SC] OpenService FAILED 5: Access is denied.",
+     "nguyenNhan": "Bật/tắt/sửa dịch vụ cần quyền quản trị.",
+     "sua": "Mở cmd bằng \"Run as administrator\"."
+    },
+    {
+     "loi": "[SC] OpenService FAILED 1060: The specified service does not exist as an installed service.",
+     "nguyenNhan": "Sai tên dịch vụ — `sc` cần tên ngắn (SERVICE_NAME), không phải tên hiển thị.",
+     "sua": "Tìm tên ngắn bằng `sc query state= all | findstr /i \"mysql\"`."
+    },
+    {
+     "loi": "Gõ sc query trong PowerShell không ra gì / tạo ra file lạ",
+     "nguyenNhan": "Trong PowerShell, `sc` là bí danh của `Set-Content` (ghi file), không phải sc.exe.",
+     "sua": "Trong PowerShell luôn gõ `sc.exe query Spooler`."
+    },
+    {
+     "loi": "sc config ... start=auto báo lỗi cú pháp và in trang trợ giúp",
+     "nguyenNhan": "Thiếu dấu cách sau dấu `=`.",
+     "sua": "Viết `start= auto` (bằng liền chữ start, cách một khoảng trước giá trị)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`sc delete <tên>` gỡ hẳn dịch vụ khỏi hệ thống — gõ nhầm tên dịch vụ của Windows có thể làm hỏng tính năng hệ thống. Chỉ dùng cho dịch vụ do chính bạn tạo."
+    }
+   ],
+   "meo": [
+    "`sc` cổ điển nhưng có mặt trên mọi đời Windows và chạy trong file .bat; trong PowerShell nên dùng `Get-Service` / `Set-Service` cho dễ đọc."
+   ],
+   "khacBiet": "Linux: `systemctl status|start|stop|enable|disable <dịch vụ>`, `systemctl cat` (xem cấu hình). macOS: `launchctl list`, `launchctl kickstart`.",
+   "lienQuan": [
+    "start-service",
+    "get-service",
+    "net",
+    "taskkill",
+    "tasklist",
+    "systemctl-status",
+    "launchctl"
+   ],
+   "muonLam": [
+    "xem trạng thái dịch vụ windows cmd",
+    "tìm pid của dịch vụ",
+    "đổi dịch vụ sang tự khởi động",
+    "dịch vụ windows bị treo",
+    "liệt kê tất cả dịch vụ"
+   ],
+   "tuKhoa": [
+    "sc",
+    "sc.exe",
+    "service control",
+    "sc query",
+    "sc config",
+    "dịch vụ",
+    "windows service"
+   ]
+  },
+  {
+   "slug": "net",
+   "ten": "net (net user / net start / net use)",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "dich-vu",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Lệnh \"đa năng\" cổ điển của Windows: quản lý tài khoản (`net user`), nhóm (`net localgroup`), dịch vụ (`net start/stop`) và ổ mạng chia sẻ (`net use`).",
+   "moTa": "`net` gom nhiều việc quản trị dưới một lệnh. Hay dùng nhất: `net user` xem/tạo tài khoản và đổi mật khẩu; `net localgroup administrators` xem ai có quyền quản trị; `net start` liệt kê dịch vụ đang chạy, `net start/stop <dịch vụ>` bật tắt dịch vụ (đợi tới khi xong mới trả về); `net use` gắn thư mục chia sẻ trên máy khác/NAS thành ổ đĩa `Z:`. Phần lớn thao tác thay đổi cần cmd quyền quản trị.",
+   "lienTuong": "Như chùm chìa khoá của bác bảo vệ: một chùm mà mở được phòng nhân sự (tài khoản), phòng máy (dịch vụ) và kho chung (ổ mạng).",
+   "cuPhap": [
+    "net user [<tên> [<mật khẩu> | *] [/add | /delete]]",
+    "net localgroup <nhóm> [<tên> /add | /delete]",
+    "net start [<dịch vụ>] | net stop <dịch vụ>",
+    "net use [<ổ>: \\\\<máy>\\<thư mục chia sẻ>] [/persistent:yes|no] [/delete]"
+   ],
+   "tuyChon": [
+    {
+     "co": "user [tên]",
+     "giai": "Không tên ⇒ liệt kê tài khoản; có tên ⇒ thông tin chi tiết (lần đăng nhập cuối, nhóm…)."
+    },
+    {
+     "co": "user <tên> *",
+     "giai": "Đổi mật khẩu, dấu `*` để lệnh HỎI mật khẩu (không lộ trên màn hình/lịch sử)."
+    },
+    {
+     "co": "/add | /delete",
+     "giai": "Thêm / xoá tài khoản hoặc thành viên nhóm."
+    },
+    {
+     "co": "localgroup <nhóm>",
+     "giai": "Xem thành viên một nhóm cục bộ, vd `administrators`."
+    },
+    {
+     "co": "start | stop <dịch vụ>",
+     "giai": "Bật / dừng dịch vụ theo tên hoặc tên hiển thị. `net start` trống ⇒ liệt kê dịch vụ đang chạy."
+    },
+    {
+     "co": "use <ổ>: \\\\máy\\share",
+     "giai": "Gắn thư mục chia sẻ thành ổ đĩa. Không tham số ⇒ liệt kê ổ mạng đang gắn."
+    },
+    {
+     "co": "/persistent:yes|no",
+     "giai": "(use) Tự gắn lại ổ mạng sau khi đăng nhập lại."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Liệt kê tài khoản trên máy",
+     "lenh": "net user",
+     "giai": "Thấy cả tài khoản ẩn như Administrator, Guest, DefaultAccount."
+    },
+    {
+     "tieuDe": "Ai đang có quyền quản trị?",
+     "lenh": "net localgroup administrators",
+     "giai": "Kiểm tra xem có tài khoản lạ nào được thêm vào nhóm quản trị không."
+    },
+    {
+     "tieuDe": "Đổi mật khẩu tài khoản (nhập ẩn)",
+     "lenh": "net user An *",
+     "giai": "Lệnh hỏi \"Type a password for the user:\" — gõ không hiện ký tự. Cần quyền quản trị."
+    },
+    {
+     "tieuDe": "Khởi động lại dịch vụ in",
+     "lenh": "net stop spooler && net start spooler",
+     "giai": "`net` chờ dịch vụ dừng hẳn rồi mới chạy lệnh sau.",
+     "ketQua": "The Print Spooler service is stopping.\nThe Print Spooler service was stopped successfully.\n\nThe Print Spooler service is starting.\nThe Print Spooler service was started successfully."
+    },
+    {
+     "tieuDe": "Gắn thư mục chia sẻ của NAS thành ổ Z:",
+     "lenh": "net use Z: \\\\nas\\hoc-tap /persistent:yes",
+     "giai": "Mở File Explorer sẽ thấy ổ Z:. Gỡ bằng `net use Z: /delete`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "System error 5 has occurred. Access is denied.",
+     "nguyenNhan": "Thao tác tài khoản/dịch vụ cần quyền quản trị.",
+     "sua": "Mở cmd bằng \"Run as administrator\"."
+    },
+    {
+     "loi": "The service name is invalid.",
+     "nguyenNhan": "Sai tên dịch vụ.",
+     "sua": "Chạy `net start` để xem tên dịch vụ đang chạy, hoặc `sc query state= all` để tìm tên ngắn."
+    },
+    {
+     "loi": "System error 53 has occurred. The network path was not found.",
+     "nguyenNhan": "(net use) Sai tên máy/thư mục chia sẻ, máy kia tắt, hoặc tường lửa chặn chia sẻ file (SMB).",
+     "sua": "Kiểm tra bằng `ping nas`, thử mở `\\\\nas` trong File Explorer, bật Network discovery/File sharing."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Gõ mật khẩu thẳng vào lệnh (`net user An MatKhau123`) để lại mật khẩu trong lịch sử và trên màn hình — luôn dùng `*` để lệnh hỏi ẩn."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "`net user <tên> /delete` xoá tài khoản ngay, không hỏi lại; dữ liệu hồ sơ người dùng không tự xoá nhưng tài khoản không khôi phục được."
+    }
+   ],
+   "meo": [
+    "`net user %USERNAME%` xem nhanh tài khoản của chính mình thuộc nhóm nào, mật khẩu hết hạn khi nào."
+   ],
+   "khacBiet": "Linux: `getent passwd` / `useradd` / `passwd` (tài khoản), `groups`, `systemctl start/stop` (dịch vụ), `mount -t cifs` (ổ mạng). macOS: `dscl . list /Users`, `sudo launchctl`, `mount_smbfs` hoặc Finder → Connect to Server.",
+   "lienQuan": [
+    "sc",
+    "start-service",
+    "get-service",
+    "cmd-whoami",
+    "useradd",
+    "passwd",
+    "groups",
+    "icacls"
+   ],
+   "muonLam": [
+    "xem các tài khoản trên máy windows",
+    "đổi mật khẩu tài khoản windows bằng lệnh",
+    "xem ai có quyền admin",
+    "gắn ổ mạng chia sẻ",
+    "khởi động lại dịch vụ bằng cmd"
+   ],
+   "tuKhoa": [
+    "net",
+    "net user",
+    "net localgroup",
+    "net start",
+    "net stop",
+    "net use",
+    "ổ mạng",
+    "tài khoản",
+    "administrators"
+   ]
+  },
+  {
+   "slug": "clip",
+   "ten": "clip",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chép kết quả của một lệnh (hoặc nội dung file) vào clipboard Windows — rồi Ctrl+V dán vào chat, email, tài liệu.",
+   "moTa": "`clip` nhận dữ liệu qua ống dẫn `|` hoặc chuyển hướng `<` và đặt nó vào clipboard. Rất tiện khi cần gửi kết quả `ipconfig /all`, nội dung khoá SSH công khai, hay log lỗi cho người hỗ trợ mà không phải bôi đen trong cửa sổ terminal. `clip` chỉ CHÉP vào; để lấy ra (dán) trong script thì dùng `Get-Clipboard` của PowerShell.",
+   "lienTuong": "Như cái phễu đổ thẳng vào túi áo: kết quả lệnh chảy vào clipboard, ra ngoài chỉ cần Ctrl+V.",
+   "cuPhap": [
+    "<lệnh> | clip",
+    "clip < <file>"
+   ],
+   "tuyChon": [
+    {
+     "co": "<lệnh> | clip",
+     "giai": "Chép đầu ra của lệnh vào clipboard."
+    },
+    {
+     "co": "clip < <file>",
+     "giai": "Chép toàn bộ nội dung file vào clipboard."
+    },
+    {
+     "co": "/?",
+     "giai": "Xem trợ giúp — `clip` không có tuỳ chọn nào khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chép cấu hình mạng để gửi người hỗ trợ",
+     "lenh": "ipconfig /all | clip",
+     "giai": "Không in gì ra màn hình; mở Zalo/Messenger và Ctrl+V."
+    },
+    {
+     "tieuDe": "Chép khoá SSH công khai để dán lên GitHub",
+     "lenh": "clip < %USERPROFILE%\\.ssh\\id_ed25519.pub",
+     "giai": "Dán vào GitHub → Settings → SSH and GPG keys. Đây là khoá CÔNG KHAI (.pub), an toàn để chia sẻ."
+    },
+    {
+     "tieuDe": "Chép danh sách file trong thư mục",
+     "lenh": "dir /b | clip",
+     "giai": "`/b` chỉ in tên file, mỗi tên một dòng."
+    },
+    {
+     "tieuDe": "Chép một dòng chữ không kèm dấu cách thừa",
+     "lenh": "echo hello| clip",
+     "giai": "Viết `|` sát chữ để không dính dấu cách cuối dòng; clipboard vẫn có ký tự xuống dòng ở cuối."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Dán ra chữ tiếng Việt bị lỗi font (ký tự lạ)",
+     "nguyenNhan": "cmd đang dùng bảng mã cũ (code page 437/1258) nên dấu tiếng Việt bị đổi sai khi đi qua `clip`.",
+     "sua": "Dùng PowerShell: `Get-Content .\\file.txt -Encoding utf8 | Set-Clipboard`."
+    },
+    {
+     "loi": "Dán ra có thêm dòng trống ở cuối",
+     "nguyenNhan": "`echo` và hầu hết lệnh luôn in ký tự xuống dòng cuối cùng.",
+     "sua": "Chấp nhận hoặc dùng PowerShell `Set-Clipboard -Value \"hello\"` (không thêm dòng trống)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Clipboard có thể bị ứng dụng khác đọc và Windows có thể đồng bộ lịch sử clipboard (Win+V) lên đám mây — đừng chép khoá riêng tư (`id_ed25519` không có .pub), mật khẩu, token qua `clip`."
+    }
+   ],
+   "meo": [
+    "Trong PowerShell dùng `Set-Clipboard` / `Get-Clipboard`; trên Windows `clip` vẫn chạy được trong PowerShell: `Get-Process | Out-String | clip`."
+   ],
+   "khacBiet": "macOS: `pbcopy` (chép), `pbpaste` (dán). Linux: `xclip -selection clipboard` (X11), `wl-copy` / `wl-paste` (Wayland).",
+   "lienQuan": [
+    "set-clipboard",
+    "get-clipboard",
+    "pbcopy",
+    "pbpaste",
+    "xclip",
+    "wl-copy",
+    "ipconfig"
+   ],
+   "muonLam": [
+    "chép kết quả lệnh vào clipboard windows",
+    "copy nội dung file bằng cmd",
+    "copy khoá ssh public",
+    "gửi kết quả ipconfig cho người khác"
+   ],
+   "tuKhoa": [
+    "clip",
+    "clipboard",
+    "copy",
+    "chép",
+    "bộ nhớ tạm"
+   ]
+  },
+  {
+   "slug": "cmd-start",
+   "ten": "start",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở file, thư mục, trang web hoặc chương trình từ cmd như khi nháy đúp — kèm tuỳ chọn mở cửa sổ mới, thu nhỏ, chờ chạy xong.",
+   "moTa": "`start` giao việc mở cho Windows: `start .` mở thư mục hiện tại trong File Explorer, `start https://...` mở trình duyệt mặc định, `start bao-cao.pdf` mở bằng ứng dụng mặc định. Với chương trình, `start` chạy nó ở cửa sổ riêng và trả lại dấu nhắc ngay (hoặc chờ nếu có `/wait`). Bẫy kinh điển: chuỗi trong ngoặc kép ĐẦU TIÊN được hiểu là TIÊU ĐỀ cửa sổ — đường dẫn có dấu cách phải viết `start \"\" \"C:\\...\\app.exe\"`.",
+   "lienTuong": "Như nhờ lễ tân \"mở giúp cái này\": đưa file PDF thì lễ tân gọi trình đọc PDF, đưa địa chỉ web thì mở trình duyệt.",
+   "cuPhap": [
+    "start [\"<tiêu đề>\"] [/d <thư mục>] [/min | /max] [/wait] [/b] <lệnh | file | URL> [tham số]"
+   ],
+   "tuyChon": [
+    {
+     "co": "\"<tiêu đề>\"",
+     "giai": "Tiêu đề cửa sổ mới. Đặt `\"\"` khi đường dẫn chương trình có ngoặc kép."
+    },
+    {
+     "co": "/d <thư mục>",
+     "giai": "Thư mục làm việc cho chương trình được mở."
+    },
+    {
+     "co": "/min | /max",
+     "giai": "Mở cửa sổ thu nhỏ / phóng to."
+    },
+    {
+     "co": "/wait",
+     "giai": "Chờ chương trình đóng rồi mới chạy lệnh tiếp theo (dùng trong file .bat cài đặt)."
+    },
+    {
+     "co": "/b",
+     "giai": "Chạy chương trình dòng lệnh trong CÙNG cửa sổ, không mở cửa sổ mới."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở thư mục hiện tại trong File Explorer",
+     "lenh": "start .",
+     "giai": "Giống `explorer .`. Trong PowerShell cũng chạy được (`start` là bí danh của `Start-Process`)."
+    },
+    {
+     "tieuDe": "Mở trang web bằng trình duyệt mặc định",
+     "lenh": "start https://cuongthai.com/tu-dien-lenh",
+     "giai": "Tiện trong script: build xong tự mở trang."
+    },
+    {
+     "tieuDe": "Chạy chương trình có dấu cách trong đường dẫn",
+     "lenh": "start \"\" \"C:\\Program Files\\Notepad++\\notepad++.exe\" ghi-chu.txt",
+     "giai": "Cặp `\"\"` đầu là tiêu đề rỗng — thiếu nó, cmd sẽ mở một cửa sổ cmd mới mang tên là đường dẫn."
+    },
+    {
+     "tieuDe": "Mở server dev ở cửa sổ riêng có tên",
+     "lenh": "start \"Backend\" cmd /k npm run dev",
+     "giai": "`cmd /k` giữ cửa sổ mở sau khi lệnh dừng để đọc lỗi."
+    },
+    {
+     "tieuDe": "Chạy trình cài đặt và chờ xong",
+     "lenh": "start /wait setup.exe",
+     "giai": "Dòng lệnh sau trong file .bat chỉ chạy khi trình cài đặt đã đóng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Gõ start \"C:\\Program Files\\App\\app.exe\" thì chỉ mở ra một cửa sổ cmd trống",
+     "nguyenNhan": "Chuỗi trong ngoặc kép đầu tiên bị hiểu là tiêu đề cửa sổ, không phải chương trình.",
+     "sua": "Thêm tiêu đề rỗng: `start \"\" \"C:\\Program Files\\App\\app.exe\"`."
+    },
+    {
+     "loi": "Windows cannot find 'xyz'. Make sure you typed the name correctly, and then try again.",
+     "nguyenNhan": "Tên file/chương trình không tồn tại hoặc không nằm trong PATH.",
+     "sua": "Kiểm tra bằng `where xyz` hoặc dùng đường dẫn đầy đủ."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "PowerShell: `Invoke-Item .` (viết tắt `ii .`) mở thư mục; `Start-Process` có thêm `-Verb RunAs` để mở chương trình với quyền quản trị."
+   ],
+   "khacBiet": "macOS: `open .`, `open https://...`, `open -a \"Visual Studio Code\" .`. Linux: `xdg-open .`, `xdg-open https://...`.",
+   "lienQuan": [
+    "start-process",
+    "open",
+    "xdg-open",
+    "where",
+    "code"
+   ],
+   "muonLam": [
+    "mở thư mục hiện tại bằng lệnh windows",
+    "mở trang web từ cmd",
+    "mở file bằng ứng dụng mặc định",
+    "chạy chương trình cửa sổ mới",
+    "mở file explorer từ terminal"
+   ],
+   "tuKhoa": [
+    "start",
+    "mở file",
+    "mở thư mục",
+    "explorer",
+    "open",
+    "mở trình duyệt",
+    "start /wait"
+   ]
+  },
+  {
+   "slug": "cleanmgr",
+   "ten": "cleanmgr",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "don-dep",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở công cụ Disk Cleanup của Windows để dọn file tạm, bộ đệm, bản cập nhật cũ — giải phóng dung lượng ổ C.",
+   "moTa": "`cleanmgr` là Disk Cleanup quen thuộc: quét ổ rồi cho chọn loại rác cần xoá (Temporary files, Recycle Bin, Delivery Optimization, Windows Update Cleanup…). Có thể chạy tự động: `/sageset:<số>` lưu bộ lựa chọn một lần, `/sagerun:<số>` dùng lại bộ đó không cần bấm — hợp để đặt lịch. Với thư mục tạm của người dùng và kho thành phần cập nhật của Windows, có thêm hai lệnh dọn sâu đi kèm ở ví dụ bên dưới.",
+   "lienTuong": "Như dịch vụ dọn nhà theo gói: chọn phòng nào cần dọn một lần, lần sau chỉ cần gọi \"gói số 1\".",
+   "cuPhap": [
+    "cleanmgr [/d <ổ>]",
+    "cleanmgr /sageset:<số>",
+    "cleanmgr /sagerun:<số>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/d <ổ>",
+     "giai": "Chọn ổ cần dọn, vd `/d C`."
+    },
+    {
+     "co": "/sageset:<số>",
+     "giai": "Mở hộp chọn các loại rác và LƯU lựa chọn dưới một số (0–9999)."
+    },
+    {
+     "co": "/sagerun:<số>",
+     "giai": "Dọn theo bộ lựa chọn đã lưu, không hỏi gì."
+    },
+    {
+     "co": "/lowdisk",
+     "giai": "Mở Disk Cleanup với mọi loại rác đã được tick sẵn (chế độ ổ sắp đầy)."
+    },
+    {
+     "co": "/verylowdisk",
+     "giai": "Dọn mọi loại rác ngay không hỏi, cuối cùng báo dung lượng còn trống."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở Disk Cleanup cho ổ C",
+     "lenh": "cleanmgr /d C",
+     "giai": "Bấm \"Clean up system files\" trong cửa sổ để thấy thêm mục Windows Update Cleanup (cần quyền quản trị)."
+    },
+    {
+     "tieuDe": "Lưu bộ lựa chọn rồi dọn tự động",
+     "lenh": "cleanmgr /sageset:1 && cleanmgr /sagerun:1",
+     "giai": "Lần đầu tick các mục muốn dọn và OK; các lần sau chỉ cần `cleanmgr /sagerun:1` (có thể đặt lịch bằng `schtasks`)."
+    },
+    {
+     "tieuDe": "Xoá file tạm của người dùng",
+     "lenh": "del /q /s \"%TEMP%\\*\"",
+     "giai": "File đang được ứng dụng mở sẽ báo không xoá được — bỏ qua, là bình thường."
+    },
+    {
+     "tieuDe": "Dọn kho bản cập nhật cũ của Windows",
+     "lenh": "Dism /Online /Cleanup-Image /StartComponentCleanup",
+     "giai": "Cần cmd quyền quản trị, chạy vài phút. Sau đó không gỡ được các bản cập nhật đã bị dọn."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Error: 740 Elevated permissions are required to run DISM.",
+     "nguyenNhan": "Chạy DISM trong cmd thường.",
+     "sua": "Mở cmd bằng \"Run as administrator\"."
+    },
+    {
+     "loi": "The process cannot access the file because it is being used by another process.",
+     "nguyenNhan": "(Khi xoá %TEMP%) Một số file tạm đang được ứng dụng sử dụng.",
+     "sua": "Bình thường — các file còn lại vẫn bị xoá. Khởi động lại máy rồi chạy lại nếu muốn dọn hết."
+    },
+    {
+     "loi": "Không thấy mục \"Windows Update Cleanup\"",
+     "nguyenNhan": "Chưa bấm \"Clean up system files\" (chế độ quản trị) hoặc không có bản cập nhật cũ để dọn.",
+     "sua": "Bấm \"Clean up system files\" trong cửa sổ Disk Cleanup."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Mục \"Downloads\" trong Disk Cleanup sẽ xoá toàn bộ thư mục Tải về — bỏ tick nếu bạn còn file cần giữ ở đó."
+    }
+   ],
+   "meo": [
+    "Windows 10/11 có Storage Sense tự dọn định kỳ: Settings → System → Storage → Storage Sense (mở nhanh: `start ms-settings:storagesense`)."
+   ],
+   "khacBiet": "macOS: không có lệnh tương đương — dùng System Settings → General → Storage, dọn `~/Library/Caches` cẩn thận. Linux: `sudo apt autoremove && sudo apt clean` (Ubuntu), `sudo dnf clean all` (Fedora), `journalctl --vacuum-size=200M`, `ncdu` để tìm thư mục to.",
+   "lienQuan": [
+    "clear-recyclebin",
+    "dism",
+    "sfc",
+    "get-volume",
+    "schtasks",
+    "journalctl-vacuum",
+    "ncdu",
+    "docker-system-prune"
+   ],
+   "muonLam": [
+    "dọn rác ổ c windows",
+    "giải phóng dung lượng ổ c",
+    "xoá file tạm windows",
+    "disk cleanup bằng lệnh",
+    "xoá bản cập nhật windows cũ"
+   ],
+   "tuKhoa": [
+    "cleanmgr",
+    "disk cleanup",
+    "dọn rác",
+    "temp",
+    "file tạm",
+    "dọn ổ c",
+    "startcomponentcleanup",
+    "storage sense"
+   ]
+  },
+  {
+   "slug": "takeown",
+   "ten": "takeown",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Giành quyền sở hữu file/thư mục trên Windows khi bị \"Access is denied\" — thường đi cặp với `icacls` để cấp quyền sau đó.",
+   "moTa": "Mỗi file NTFS có một chủ sở hữu (owner). Khi chép ổ cứng từ máy cũ sang, hoặc thư mục do tài khoản khác/hệ thống tạo, bạn có thể bị chặn cả khi là quản trị viên. `takeown` biến bạn (hoặc nhóm Administrators) thành chủ sở hữu. Làm chủ rồi vẫn chưa chắc đọc/ghi được — bước tiếp theo là cấp quyền bằng `icacls`. Cần chạy cmd quyền quản trị.",
+   "lienTuong": "Như sang tên sổ đỏ: `takeown` ghi tên bạn làm chủ căn nhà; còn chìa khoá từng phòng (quyền đọc/ghi) phải cấp thêm bằng `icacls`.",
+   "cuPhap": [
+    "takeown /f <file|thư mục> [/a] [/r [/d y|n]]"
+   ],
+   "tuyChon": [
+    {
+     "co": "/f <đường dẫn>",
+     "giai": "File hoặc thư mục cần giành quyền (chấp nhận ký tự đại diện `*`)."
+    },
+    {
+     "co": "/a",
+     "giai": "Giao quyền sở hữu cho nhóm Administrators thay vì tài khoản đang chạy lệnh."
+    },
+    {
+     "co": "/r",
+     "giai": "Đệ quy: áp cho mọi file và thư mục con."
+    },
+    {
+     "co": "/d y|n",
+     "giai": "Câu trả lời mặc định khi gặp thư mục không có quyền liệt kê (`y` = giành luôn). Chữ cái phụ thuộc ngôn ngữ Windows."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Giành quyền một file",
+     "lenh": "takeown /f \"D:\\cu\\bao-cao.docx\"",
+     "giai": "Chạy trong cmd quyền quản trị.",
+     "ketQua": "SUCCESS: The file (or folder): \"D:\\cu\\bao-cao.docx\" now owned by user \"DESKTOP-AB12CD\\An\"."
+    },
+    {
+     "tieuDe": "Giành quyền cả thư mục từ ổ cứng máy cũ",
+     "lenh": "takeown /f \"D:\\Users\\OldUser\\Documents\" /r /d y",
+     "giai": "Đệ quy qua mọi file con; `/d y` tự trả lời \"có\" cho các thư mục bị chặn liệt kê."
+    },
+    {
+     "tieuDe": "Sau đó cấp quyền toàn quyền cho mình",
+     "lenh": "icacls \"D:\\Users\\OldUser\\Documents\" /grant %USERNAME%:F /t",
+     "giai": "`F` = Full control, `/t` = áp cho mọi file con. Giờ mới mở/sửa/xoá được."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "ERROR: Access is denied.",
+     "nguyenNhan": "cmd không chạy với quyền quản trị.",
+     "sua": "Mở cmd bằng \"Run as administrator\"."
+    },
+    {
+     "loi": "Đã takeown thành công nhưng mở file vẫn báo Access denied",
+     "nguyenNhan": "Làm chủ sở hữu không tự cấp quyền đọc/ghi.",
+     "sua": "Chạy tiếp `icacls \"<đường dẫn>\" /grant %USERNAME%:F /t`."
+    },
+    {
+     "loi": "Lệnh với /d y báo giá trị không hợp lệ",
+     "nguyenNhan": "Trên Windows ngôn ngữ khác, chữ cái trả lời \"có\" có thể khác `Y`.",
+     "sua": "Chạy `takeown /?` để xem chữ cái đúng, hoặc bỏ `/d` và trả lời khi được hỏi."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "KHÔNG takeown các thư mục hệ thống như `C:\\Windows`, `C:\\Program Files` hay cả ổ C: — đổi chủ sở hữu file hệ thống có thể làm hỏng Windows Update, ứng dụng Store và lỗ hổng bảo mật. Chỉ dùng cho dữ liệu của bạn."
+    }
+   ],
+   "meo": [
+    "Ổ cứng máy cũ gắn vào máy mới là trường hợp hay gặp nhất: dữ liệu thuộc tài khoản (SID) của máy cũ nên máy mới không nhận ra."
+   ],
+   "khacBiet": "Linux/macOS: `sudo chown -R $USER <thư mục>` (đổi chủ) rồi `chmod` (đổi quyền). PowerShell có `Get-Acl` / `Set-Acl` nhưng `takeown` + `icacls` vẫn là cách gọn nhất.",
+   "lienQuan": [
+    "icacls",
+    "chown",
+    "chmod",
+    "attrib",
+    "cmd-whoami",
+    "remove-item"
+   ],
+   "muonLam": [
+    "sửa lỗi access is denied windows",
+    "giành quyền sở hữu thư mục",
+    "không xoá được file windows",
+    "lấy quyền file từ ổ cứng máy cũ",
+    "take ownership windows"
+   ],
+   "tuKhoa": [
+    "takeown",
+    "take ownership",
+    "quyền sở hữu",
+    "access is denied",
+    "owner",
+    "icacls"
    ]
   }
  ]

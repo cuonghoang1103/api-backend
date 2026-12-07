@@ -1778,6 +1778,10 @@
     "allow",
     "deny",
     "port"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3324,6 +3328,10 @@
     "open ports",
     "socket",
     "audit"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3815,6 +3823,296 @@
     "supply chain",
     "rekor",
     "keyless"
+   ]
+  },
+  {
+   "slug": "firewall-cmd",
+   "ten": "firewall-cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở/đóng cổng và dịch vụ trên tường lửa firewalld của Fedora, RHEL, Rocky, AlmaLinux — phân biệt cấu hình tạm (runtime) và vĩnh viễn (--permanent).",
+   "moTa": "Fedora và họ RHEL dùng firewalld làm tường lửa mặc định (Ubuntu dùng ufw). `firewall-cmd` điều khiển nó theo \"vùng\" (zone): mỗi card mạng thuộc một vùng, vùng quyết định dịch vụ/cổng nào được vào. Điểm hay nhầm nhất: thay đổi KHÔNG có `--permanent` có hiệu lực ngay nhưng mất khi reload/khởi động lại; có `--permanent` thì được lưu nhưng chỉ có hiệu lực sau `--reload`. Thường làm cả hai: thêm `--permanent` rồi `--reload`.",
+   "lienTuong": "Như bảo vệ toà nhà với danh sách khách: dặn miệng (runtime) thì hết ca là quên; ghi vào sổ (permanent) thì phải đọc lại sổ (reload) mới áp dụng.",
+   "cuPhap": [
+    "sudo firewall-cmd [--zone=<vùng>] --add-port=<cổng>/<tcp|udp> [--permanent]",
+    "sudo firewall-cmd --add-service=<dịch-vụ> [--permanent]",
+    "sudo firewall-cmd --reload",
+    "sudo firewall-cmd --list-all"
+   ],
+   "tuyChon": [
+    {
+     "co": "--state",
+     "giai": "Tường lửa đang chạy (`running`) hay không."
+    },
+    {
+     "co": "--get-active-zones",
+     "giai": "Vùng đang dùng và card mạng nào thuộc vùng đó."
+    },
+    {
+     "co": "--list-all",
+     "giai": "Toàn bộ quy tắc của vùng (dịch vụ, cổng, chuyển tiếp…)."
+    },
+    {
+     "co": "--add-port=<cổng>/<tcp|udp>",
+     "giai": "Mở một cổng, vd `8080/tcp`; khoảng cổng `3000-3005/tcp`."
+    },
+    {
+     "co": "--remove-port=<cổng>/<giao-thức>",
+     "giai": "Đóng cổng đã mở."
+    },
+    {
+     "co": "--add-service=<tên>",
+     "giai": "Mở theo tên dịch vụ có sẵn (`http`, `https`, `ssh`, `postgresql`…); xem danh sách bằng `--get-services`."
+    },
+    {
+     "co": "--permanent",
+     "giai": "Ghi vào cấu hình lâu dài (cần `--reload` để áp dụng)."
+    },
+    {
+     "co": "--reload",
+     "giai": "Nạp lại cấu hình lâu dài."
+    },
+    {
+     "co": "--zone=<vùng>",
+     "giai": "Thao tác trên vùng cụ thể thay vì vùng mặc định."
+    },
+    {
+     "co": "--runtime-to-permanent",
+     "giai": "Lưu toàn bộ quy tắc đang chạy thành vĩnh viễn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tường lửa có đang chạy không",
+     "lenh": "sudo firewall-cmd --state",
+     "giai": "Không chạy sẽ báo `not running`.",
+     "ketQua": "running"
+    },
+    {
+     "tieuDe": "Xem đang mở những gì",
+     "lenh": "sudo firewall-cmd --list-all",
+     "giai": "Dòng `services` và `ports` là những thứ được phép đi vào.",
+     "ketQua": "public (active)\n  target: default\n  interfaces: eth0\n  services: cockpit dhcpv6-client ssh\n  ports: \n  forward: yes\n  masquerade: no"
+    },
+    {
+     "tieuDe": "Mở web HTTP/HTTPS vĩnh viễn",
+     "lenh": "sudo firewall-cmd --permanent --add-service=http --add-service=https && sudo firewall-cmd --reload",
+     "giai": "Cách chuẩn: ghi vĩnh viễn rồi nạp lại."
+    },
+    {
+     "tieuDe": "Mở cổng 3000 cho app Node đang thử",
+     "lenh": "sudo firewall-cmd --add-port=3000/tcp",
+     "giai": "Không có `--permanent` ⇒ có hiệu lực ngay, tự mất khi reload/khởi động lại — hợp lúc thử nghiệm."
+    },
+    {
+     "tieuDe": "Đóng lại cổng đã mở vĩnh viễn",
+     "lenh": "sudo firewall-cmd --permanent --remove-port=8080/tcp && sudo firewall-cmd --reload",
+     "giai": "Kiểm tra lại bằng `--list-ports`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đã --add-port … --permanent mà máy khác vẫn không vào được",
+     "nguyenNhan": "Quên `--reload` — quy tắc vĩnh viễn chưa được áp dụng.",
+     "sua": "`sudo firewall-cmd --reload` rồi `--list-ports` để kiểm tra."
+    },
+    {
+     "loi": "Mở cổng xong, reboot lại mất",
+     "nguyenNhan": "Thêm không có `--permanent`.",
+     "sua": "Thêm lại kèm `--permanent` + `--reload`, hoặc `--runtime-to-permanent`."
+    },
+    {
+     "loi": "FirewallD is not running",
+     "nguyenNhan": "Dịch vụ firewalld đang tắt (hoặc máy dùng ufw/nftables khác).",
+     "sua": "`sudo systemctl enable --now firewalld` — nhưng đừng chạy song song với ufw."
+    },
+    {
+     "loi": "Cổng đã mở trên tường lửa mà vẫn bị từ chối",
+     "nguyenNhan": "Ứng dụng chỉ nghe ở `127.0.0.1`, hoặc SELinux chặn dịch vụ dùng cổng lạ, hoặc tường lửa của nhà cung cấp cloud.",
+     "sua": "Kiểm `ss -tulpn` (nghe 0.0.0.0?), `sestatus`/`ausearch -m avc`, và Security Group trên cloud."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Trên VPS từ xa, đừng gỡ dịch vụ `ssh` hay đổi vùng của card mạng khi chưa chắc — có thể tự khoá mình ngoài máy chủ. Thử thay đổi runtime trước (mất khi reload), ổn rồi mới `--permanent`."
+    }
+   ],
+   "meo": [
+    "Fedora Workstation dùng vùng mặc định `FedoraWorkstation` (đã mở sẵn cổng 1025–65535 cho người dùng) — xem bằng `firewall-cmd --get-default-zone`.",
+    "Container Docker publish cổng (`-p`) tự thêm quy tắc riêng — kiểm tra kỹ thay vì tin rằng firewalld đang chặn."
+   ],
+   "khacBiet": "Fedora, RHEL, Rocky, AlmaLinux, CentOS dùng firewalld (`firewall-cmd`). Ubuntu/Debian dùng `ufw` (đơn giản hơn: `sudo ufw allow 80/tcp`). macOS có tường lửa ứng dụng trong System Settings; Windows dùng `New-NetFirewallRule` hoặc `netsh advfirewall`.",
+   "lienQuan": [
+    "ufw",
+    "iptables",
+    "nft",
+    "ss-tulpn",
+    "sestatus",
+    "new-netfirewallrule",
+    "systemctl-start-stop"
+   ],
+   "muonLam": [
+    "mở cổng trên fedora",
+    "mở port tường lửa centos rhel",
+    "xem tường lửa đang mở cổng nào",
+    "cho phép http https qua firewall",
+    "đóng cổng firewall",
+    "mở cổng 3000 cho máy khác truy cập"
+   ],
+   "tuKhoa": [
+    "firewall-cmd",
+    "firewalld",
+    "tường lửa",
+    "firewall",
+    "mở cổng",
+    "open port",
+    "fedora",
+    "rhel",
+    "zone"
+   ]
+  },
+  {
+   "slug": "sestatus",
+   "ten": "sestatus / setenforce",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Xem và tạm đổi chế độ SELinux trên Fedora/RHEL — thủ phạm quen thuộc của lỗi \"permission denied\" dù chmod/chown đã đúng.",
+   "moTa": "SELinux là lớp bảo mật thứ hai trên Fedora, RHEL, Rocky, AlmaLinux: ngoài quyền file thông thường, mỗi tiến trình và file còn mang \"nhãn\" (context), và chính sách quy định nhãn nào được đụng nhãn nào. Vì vậy nginx có thể bị từ chối đọc `/home/you/site` dù quyền 755, hoặc không được nghe cổng lạ. `sestatus`/`getenforce` cho biết SELinux đang Enforcing (chặn thật), Permissive (chỉ ghi log) hay Disabled. `setenforce 0` tạm chuyển sang Permissive để XÁC NHẬN thủ phạm; cách sửa đúng là gán lại nhãn (`restorecon`, `semanage`, `setsebool`), không phải tắt SELinux.",
+   "lienTuong": "Như thẻ ra vào toà nhà: chìa khoá phòng (chmod) đúng rồi nhưng thẻ của bạn không có quyền vào tầng đó thì cửa thang máy vẫn không mở.",
+   "cuPhap": [
+    "sestatus",
+    "getenforce",
+    "sudo setenforce <0|1>",
+    "ls -Z <đường-dẫn>",
+    "sudo restorecon -Rv <đường-dẫn>"
+   ],
+   "tuyChon": [
+    {
+     "co": "sestatus",
+     "giai": "Trạng thái đầy đủ: bật/tắt, chế độ hiện tại, chế độ trong file cấu hình, tên chính sách."
+    },
+    {
+     "co": "getenforce",
+     "giai": "Chỉ in một chữ: `Enforcing`, `Permissive` hoặc `Disabled`."
+    },
+    {
+     "co": "setenforce 0 / 1",
+     "giai": "Tạm chuyển Permissive (0) / Enforcing (1) tới lần khởi động lại."
+    },
+    {
+     "co": "ls -Z",
+     "giai": "Xem nhãn SELinux của file (vd `httpd_sys_content_t`)."
+    },
+    {
+     "co": "restorecon -Rv <dir>",
+     "giai": "Gán lại nhãn mặc định theo chính sách cho thư mục (hay cần sau khi `mv` file từ home sang)."
+    },
+    {
+     "co": "setsebool -P <boolean> on",
+     "giai": "Bật một công tắc chính sách vĩnh viễn, vd `httpd_can_network_connect` (cho nginx làm reverse proxy)."
+    },
+    {
+     "co": "semanage port -a -t <kiểu> -p tcp <cổng>",
+     "giai": "Cho dịch vụ dùng cổng không chuẩn (gói `policycoreutils-python-utils`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem trạng thái SELinux",
+     "lenh": "sestatus",
+     "giai": "`Current mode: enforcing` nghĩa là đang chặn thật.",
+     "ketQua": "SELinux status:                 enabled\nSELinuxfs mount:                /sys/fs/selinux\nSELinux root directory:         /etc/selinux\nLoaded policy name:             targeted\nCurrent mode:                   enforcing\nMode from config file:          enforcing"
+    },
+    {
+     "tieuDe": "Xem nhanh một chữ",
+     "lenh": "getenforce",
+     "giai": "Hợp dùng trong script.",
+     "ketQua": "Enforcing"
+    },
+    {
+     "tieuDe": "Thử xác nhận SELinux có phải thủ phạm không",
+     "lenh": "sudo setenforce 0 && curl -I http://localhost && sudo setenforce 1",
+     "giai": "Tắt tạm → thử lại → BẬT LẠI ngay. Chạy được khi Permissive ⇒ chắc chắn là SELinux; giờ đi sửa nhãn."
+    },
+    {
+     "tieuDe": "Sửa nhãn thư mục web sau khi chép từ home sang",
+     "lenh": "ls -Z /var/www/html && sudo restorecon -Rv /var/www/html",
+     "giai": "File `mv` từ home giữ nhãn `user_home_t` ⇒ nginx/httpd không được đọc; `restorecon` gán lại `httpd_sys_content_t`."
+    },
+    {
+     "tieuDe": "Cho nginx làm reverse proxy tới app Node",
+     "lenh": "sudo setsebool -P httpd_can_network_connect on",
+     "giai": "Sửa lỗi 502 \"connect() to 127.0.0.1:3000 failed (13: Permission denied)\" trong log nginx."
+    },
+    {
+     "tieuDe": "Xem SELinux vừa chặn gì",
+     "lenh": "sudo ausearch -m avc -ts recent",
+     "giai": "Mỗi dòng `denied` cho biết tiến trình nào bị chặn đụng vào file/cổng nào."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "(13: Permission denied) trong log nginx dù chmod 755",
+     "nguyenNhan": "Nhãn SELinux của file/thư mục sai, hoặc thiếu boolean cho phép kết nối mạng.",
+     "sua": "`ls -Z` để xem nhãn, `restorecon -Rv` để gán lại; reverse proxy thì `setsebool -P httpd_can_network_connect on`."
+    },
+    {
+     "loi": "setenforce: SELinux is disabled",
+     "nguyenNhan": "SELinux bị tắt hoàn toàn trong cấu hình — `setenforce` không bật lại được khi đang chạy.",
+     "sua": "Sửa `SELINUX=enforcing` trong `/etc/selinux/config` rồi khởi động lại (máy sẽ gán nhãn lại toàn bộ, lâu)."
+    },
+    {
+     "loi": "Container Docker/Podman không đọc được thư mục mount",
+     "nguyenNhan": "Thư mục host chưa có nhãn cho container.",
+     "sua": "Thêm hậu tố `:Z` (riêng một container) hoặc `:z` (dùng chung) vào volume: `-v ./data:/data:Z`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Đừng \"sửa\" bằng cách đặt `SELINUX=disabled` vĩnh viễn trên máy chủ — bỏ đi một lớp bảo vệ quan trọng chỉ để né một lỗi nhãn. Dùng `setenforce 0` chỉ để thử, rồi bật lại ngay."
+    }
+   ],
+   "meo": [
+    "Chép file bằng `cp` (nhận nhãn thư mục đích) ít lỗi hơn `mv` (giữ nhãn cũ).",
+    "Gói `setroubleshoot-server` cho lệnh `sealert -a /var/log/audit/audit.log` giải thích lỗi và gợi ý lệnh sửa."
+   ],
+   "khacBiet": "Fedora, RHEL, Rocky, AlmaLinux bật SELinux mặc định (Enforcing). Ubuntu/Debian dùng AppArmor thay thế (xem bằng `sudo aa-status`), nên các lệnh này thường không có. macOS và Windows không có SELinux.",
+   "lienQuan": [
+    "ausearch",
+    "chmod",
+    "chown",
+    "firewall-cmd",
+    "nginx-t",
+    "journalctl",
+    "ls"
+   ],
+   "muonLam": [
+    "sửa lỗi permission denied trên fedora dù đã chmod",
+    "xem selinux có bật không",
+    "tạm tắt selinux để thử",
+    "nginx 13 permission denied centos",
+    "sửa nhãn selinux thư mục web"
+   ],
+   "tuKhoa": [
+    "selinux",
+    "sestatus",
+    "setenforce",
+    "getenforce",
+    "restorecon",
+    "permission denied",
+    "fedora",
+    "rhel",
+    "enforcing"
    ]
   }
  ]

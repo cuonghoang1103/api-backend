@@ -11,25 +11,32 @@ import { after, test } from 'node:test';
 import express from 'express';
 import { errorHandler } from '../../middleware/errorHandler.js';
 import { napTuDienLenh } from './tuDienLenh.js';
-import { chiMucCua, chuanHoa, kiemLenh, lenhCuaNgay, timLenh } from './tuDienLenhThuan.js';
+import { chiMucCua, chuanHoa, kiemKho, lenhCuaNgay, thuocNhom, timLenh } from './tuDienLenhThuan.js';
 
 after(() => { setTimeout(() => process.exit(process.exitCode ?? 0), 200).unref(); });
 
 const kho = napTuDienLenh();
 const ds = kho.lenh.map(chiMucCua);
 
-test('dữ liệu: đủ số lượng, khuôn đúng, slug không trùng, lienQuan có thật', () => {
+test('dữ liệu: đủ số lượng, khuôn đúng, slug không trùng, lienQuan có thật, danh mục con hợp lệ', () => {
   assert.ok(kho.lenh.length >= 600, `chỉ có ${kho.lenh.length} lệnh`);
-  const nhom = new Set(kho.nhom.map((g) => g.id));
-  const slug = new Set<string>();
-  const loi: string[] = [];
-  for (const l of kho.lenh) {
-    if (slug.has(l.slug)) loi.push(`${l.slug}: trùng slug`);
-    slug.add(l.slug);
-    for (const e of kiemLenh(l, nhom)) loi.push(`${l.slug}: ${e}`);
+  assert.deepEqual(kiemKho(kho), []);
+});
+
+test('nhóm hub "Cài thư viện" + "Xem & điều khiển máy": danh mục con đủ, nhóm phụ được đếm + lọc', () => {
+  const cai = kho.nhom.find((g) => g.id === 'cai-thu-vien');
+  const may = kho.nhom.find((g) => g.id === 'may-tinh');
+  assert.ok(cai?.danhMuc?.length && may?.danhMuc?.length);
+  // Mỗi danh mục con có ít nhất một lệnh (không để tiêu đề rỗng trên trang).
+  for (const g of [cai!, may!]) for (const dm of g.danhMuc!) {
+    assert.ok(kho.lenh.some((l) => thuocNhom(l, g.id) && l.danhMuc === dm.id), `${g.id}/${dm.id} rỗng`);
   }
-  for (const l of kho.lenh) for (const s of l.lienQuan) if (!slug.has(s)) loi.push(`${l.slug}: lienQuan lạ ${s}`);
-  assert.deepEqual(loi, []);
+  // Lệnh cài chuyển sang hub vẫn hiện ở nhóm cũ (nhóm phụ) — lọc theo nhóm bắt cả nhóm phụ.
+  const npm = timLenh(ds, '', { nhom: 'node-npm' }, 999).map((m) => m.slug);
+  assert.ok(npm.includes('npm-install') && npm.includes('node'), npm.join(','));
+  assert.equal(kho.lenh.find((l) => l.slug === 'npm-install')?.nhom, 'cai-thu-vien');
+  const hub = timLenh(ds, '', { nhom: 'may-tinh' }, 999);
+  assert.ok(hub.length >= 60 && hub.every((m) => m.danhMuc));
 });
 
 test('lệnh phá dữ liệu nổi tiếng đều có cảnh báo nguy-hiem', () => {
@@ -58,6 +65,12 @@ test('tìm kiếm: không dấu, "tôi muốn…", lọc HĐH', () => {
   const win = timLenh(ds, '', { hdh: 'windows' });
   assert.ok(win.length > 50 && win.every((m) => m.hdh.includes('windows')));
   assert.ok(timLenh(ds, 'giai nen').some((m) => ['tar', 'unzip', '7z', 'expand-archive'].includes(m.slug)));
+  // Câu người dùng hay gõ (08/12/2026).
+  const dau = (q: string, n = 8) => timLenh(ds, q).slice(0, n).map((m) => m.slug);
+  assert.ok(dau('xem ip').some((s) => ['ip-addr', 'ipconfig', 'curl-ip', 'hostname', 'get-netipaddress', 'ipconfig-getifaddr'].includes(s)), dau('xem ip').join(','));
+  assert.ok(dau('cài thư viện python').some((s) => ['pip-install', 'uv', 'poetry', 'pipx'].includes(s)), dau('cài thư viện python').join(','));
+  assert.ok(dau('cài thư viện').some((s) => ['npm-install', 'pip-install'].includes(s)), dau('cài thư viện').join(','));
+  assert.ok(dau('xem cấu hình máy').some((s) => ['neofetch', 'fastfetch', 'lscpu', 'system-profiler', 'get-computerinfo', 'systeminfo'].includes(s)), dau('xem cấu hình máy').join(','));
 });
 
 test('lệnh của ngày cố định trong ngày, không chọn lệnh nguy hiểm', () => {

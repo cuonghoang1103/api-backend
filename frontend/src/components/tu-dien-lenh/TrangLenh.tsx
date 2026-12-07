@@ -9,13 +9,12 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { AlertTriangle, BookOpen, Bookmark, BookmarkCheck, CircleCheck, Circle, ShieldAlert } from 'lucide-react';
 import {
-  apiTuDien, cauHoiCuongMini, soTay, TEN_HDH, TEN_MUC, type ChiTietLenh, type Lenh,
+  apiTuDien, cauHoiCuongMini, nhacCuaMuc, soTay, TEN_HDH, TEN_MUC, type ChiTietLenh,
 } from '@/lib/tuDienLenh';
 import KhoiLenh, { ChuCoMa, NutChep } from './KhoiLenh';
 import NutHoiCuongMini, { useMoCuongMini } from './NutHoiCuongMini';
 import s from './tuDienLenh.module.css';
 
-function nhacCua(l: Lenh) { return l.nhom === 'powershell' ? 'PS>' : l.nhom === 'cmd' ? '>' : '$'; }
 
 function useSoTay(slug: string) {
   const [luu, datLuu] = useState(false);
@@ -52,7 +51,9 @@ export default function TrangLenh({ duLieu }: { duLieu?: ChiTietLenh | null }) {
     );
   }
   const l = d.lenh;
-  const nhac = nhacCua(l);
+  const nhac = nhacCuaMuc(l);
+  const phuKhac = (d.nhomPhu ?? []).filter((g) => g.id !== d.danhMuc?.nhom);
+  const tenHub = [d.nhom, ...(d.nhomPhu ?? [])].find((g) => g?.id === d.danhMuc?.nhom)?.ten ?? '';
   const nguyHiem = l.canhBao.filter((c) => c.muc === 'nguy-hiem');
   const canThan = l.canhBao.filter((c) => c.muc === 'can-than');
   const muc: Array<[string, string, boolean]> = [
@@ -84,6 +85,17 @@ export default function TrangLenh({ duLieu }: { duLieu?: ChiTietLenh | null }) {
           {hoc ? <span className={s.huy} data-da-hoc="">Đã học</span> : null}
         </div>
         <p className={s.chiDan}><ChuCoMa chu={l.tomTat} /></p>
+        {d.danhMuc || phuKhac.length ? (
+          <p className={s.cungCo}>
+            {d.danhMuc ? (
+              <Link data-dm="" href={`/tu-dien-lenh/nhom/${d.danhMuc.nhom}#dm-${d.danhMuc.id}`}>
+                {d.danhMuc.icon ? <span aria-hidden>{d.danhMuc.icon}</span> : null} {tenHub} › {d.danhMuc.ten}
+              </Link>
+            ) : null}
+            {phuKhac.length ? <span className={s.cungCoNhan}>Cũng có trong</span> : null}
+            {phuKhac.map((g) => <Link key={g.id} href={`/tu-dien-lenh/nhom/${g.id}`}><span aria-hidden>{g.icon}</span> {g.ten}</Link>)}
+          </p>
+        ) : null}
         <div className={s.hangNut}>
           <NutHoiCuongMini lenh={l} mo={mo} />
           <button type="button" className={s.nutNho} aria-pressed={luu} onClick={() => soTay.doiLuu(l.slug)}>

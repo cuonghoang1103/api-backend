@@ -226,7 +226,8 @@
     "tải code từ github về máy",
     "clone repository",
     "tải một nhánh cụ thể bằng git",
-    "clone nhanh không tải toàn bộ lịch sử"
+    "clone nhanh không tải toàn bộ lịch sử",
+    "tải dự án về máy rồi cài"
    ],
    "tuKhoa": [
     "git clone",
@@ -234,6 +235,10 @@
     "shallow clone",
     "depth",
     "submodule"
+   ],
+   "danhMuc": "khoi-tao",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {

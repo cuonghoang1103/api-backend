@@ -17,7 +17,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Search, X, Loader2, ArrowRight, GraduationCap, BookOpen, Boxes, CheckCircle2, FlaskConical, Hourglass, Sparkles, Target, AlertTriangle, MessageCircle,
+  Search, X, Loader2, ArrowRight, Swords, Flame, GraduationCap, BookOpen, Boxes, CheckCircle2, FlaskConical, Hourglass, Sparkles, Target, AlertTriangle, MessageCircle,
 } from 'lucide-react';
 import { codeLabApi } from '@/lib/code-lab-api';
 import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
@@ -244,6 +244,20 @@ export default function CodeLabHubPage() {
           )}
         </aside>
       </section>
+
+      {/* ————— Luyện phỏng vấn (07/12/2026) ————— */}
+      <Link
+        href="/code-lab/phong-van"
+        className="cl-suco-banner is-pv cl-in cl-in-3"
+        aria-label="Luyện phỏng vấn — thuật toán kiểu LeetCode"
+      >
+        <span className="cl-suco-ic" aria-hidden><Swords size={20} /></span>
+        <span className="cl-suco-tx">
+          <b>Luyện phỏng vấn</b>
+          <span>Thuật toán kiểu LeetCode: danh sách đề theo dạng, lộ trình từ hash map tới quy hoạch động, bài mỗi ngày và chuỗi ngày.</span>
+        </span>
+        <span className="cl-suco-go"><Flame size={15} /> <span>Bài hôm nay</span> <ArrowRight size={15} /></span>
+      </Link>
 
       {/* ————— Sự cố & Lỗi ————— */}
       <Link

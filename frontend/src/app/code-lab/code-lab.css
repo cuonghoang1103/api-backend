@@ -1066,3 +1066,17 @@ html.theme-dark .cl-toc-cokind > [data-kind="lab"] { background: #e2e8f0; color:
   .cl-suco-go span { display: none; }
   .cl-suco-go { padding: 8px; }
 }
+
+/* ───────── Luyện phỏng vấn — banner lối vào (07/12/2026), cùng khuôn banner Sự cố nhưng màu nhấn tím v2 ───────── */
+.cl-suco-banner.is-pv {
+  margin-bottom: 12px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--c-accent) 12%, transparent), transparent 60%),
+    var(--bg-card);
+}
+.cl-suco-banner.is-pv:hover {
+  border-color: color-mix(in srgb, var(--c-accent) 55%, transparent);
+  box-shadow: 0 10px 30px -14px color-mix(in srgb, var(--c-accent) 50%, transparent);
+}
+.cl-suco-banner.is-pv .cl-suco-ic,
+.cl-suco-banner.is-pv .cl-suco-go { color: var(--c-accent-text); background: var(--c-accent-soft); }

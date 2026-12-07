@@ -20,6 +20,7 @@ import { toast } from 'sonner';
 import { getPrerequisites, hasAcknowledgedPrereq, acknowledgePrereq } from '@/lib/coursePrerequisites';
 import { PrerequisiteModal, PrerequisiteBanner } from '@/components/courses/PrerequisiteGate';
 import CourseLabCard from '@/components/labs/CourseLabCard';
+import { LuyenPhongVanV2 } from '@/components/courses/khoa/v2/LuyenPhongVanV2';
 import TienDoDuAn from '@/components/courses/du-an/TienDoDuAn';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
 import { phimKhoa } from '@/lib/videoMoDau';
@@ -1032,6 +1033,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
           <div className="min-w-0 space-y-6">
             <PrerequisiteBanner prerequisites={getPrerequisites(course.slug)} />
             <CourseLabCard slug={course.slug} locale={locale} />
+            <LuyenPhongVanV2 slug={course.slug} locale={locale === 'en' ? 'en' : 'vi'} />
             {/* 🎯 Dự án cuối khoá (21/11/2026): đề tài đã chọn + mốc xong/còn + %. Khoá không có dự án ⇒ không vẽ gì. */}
             <TienDoDuAn
               courseSlug={course.slug}

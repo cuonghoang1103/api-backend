@@ -261,4 +261,214 @@ function sortLog(head) {
   ],
 });
 
-export default mod('dsa-3-3-linked-list', '3.3 Linked list: dummy nodes, cut & glue, merge sort', [D1, D2, D3, D4]);
+/* ════ Đợt 2 (07/12/2026): thêm 3 đề — xoá mọi nút có giá trị (nút giả), đảo một đoạn [l, r], đảo từng nhóm k ════ */
+// ví dụ hiện trong đề: dựng danh sách THẬT trong Node, chạy lời giải tham chiếu, đọc ra mảng
+const dsJs = (a) => { let h = null; for (let i = a.length - 1; i >= 0; i--) h = { val: a[i], next: h }; return h; };
+const raJs = (h) => { const o = []; while (h && o.length < 1000000) { o.push(h.val); h = h.next; } return o; };
+const vdDs = (ham, fn, ...ds) => ds.map(([a, rest, en, vi]) => ({
+  input: `${ham}(list ${JSON.stringify(a)}${rest.map((x) => `, ${JSON.stringify(x)}`).join('')})`,
+  output: JSON.stringify(raJs(fn(dsJs(a), ...rest))), explanation: `${en}|||${vi}`,
+}));
+
+/* ── 5. Nút giả: xoá mọi nút có giá trị cho trước ── */
+function removeCancelled(head, cancelId) {
+  const dummy = { val: 0, next: head };   // the head itself may have to go: the dummy makes that a normal case
+  let prev = dummy;
+  while (prev.next !== null) {
+    if (prev.next.val === cancelId) prev.next = prev.next.next; // unlink — and do NOT advance: the new next may match too
+    else prev = prev.next;
+  }
+  return dummy.next;
+}
+const D5 = bai({
+  ten: 'Food-delivery queue: drop every order from a cancelled customer', kho: 'EASY', phut: 15, ham: 'removeCancelled',
+  kieu: { args: ['ListNode', 'int'], ra: 'ListNode' },
+  en: `<p>The canteen's delivery queue is a singly linked list; each node's <code>val</code> is the customer ID of an order. A customer just cancelled everything: remove <b>every</b> node whose value is <code>cancelId</code>, keep the other orders in their original order, and return the (possibly new) head. (Same idea as LeetCode "Remove Linked List Elements".)</p>${NUT}`,
+  vi: `<p>Hàng đợi giao đồ ăn của căng tin là một danh sách liên kết đơn; <code>val</code> của mỗi nút là mã khách của một đơn. Một khách vừa huỷ tất cả: hãy xoá <b>mọi</b> nút có giá trị <code>cancelId</code>, giữ các đơn khác đúng thứ tự cũ, và trả về đầu danh sách (có thể là đầu mới). (Cùng ý với "Remove Linked List Elements" trên LeetCode.)</p>${NUT_VI}`,
+  dauVao: ['head — the first node (or null); cancelId — the value to remove.', 'head — nút đầu (hoặc null); cancelId — giá trị cần xoá.'],
+  dauRa: ['The head of the list without any node equal to cancelId.', 'Đầu danh sách không còn nút nào bằng cancelId.'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵.', '0 ≤ n ≤ 2·10⁵.'], ['Target: one pass, O(n) time, O(1) extra memory.', 'Mục tiêu: một lượt, O(n) thời gian, O(1) bộ nhớ thêm.']],
+  goiY: [
+    ['Removing a node means changing the <code>next</code> of the node BEFORE it — and the first node has nobody before it. Put a dummy node in front.', 'Xoá một nút nghĩa là đổi <code>next</code> của nút ĐỨNG TRƯỚC nó — mà nút đầu không có ai đứng trước. Hãy đặt một nút giả phía trước.'],
+    ['Look at <code>prev.next</code>: if it matches, unlink it and stay where you are (the new next may match too); otherwise move <code>prev</code> forward.', 'Xét <code>prev.next</code>: nếu khớp, tháo nó ra và đứng yên (nút kế mới cũng có thể khớp); ngược lại tiến <code>prev</code>.'],
+  ],
+  loi: [
+    ['Advancing <code>prev</code> right after unlinking: two consecutive cancelled orders — the second one survives.', 'Tiến <code>prev</code> ngay sau khi tháo: hai đơn bị huỷ liên tiếp — đơn thứ hai sống sót.'],
+    ['Returning the original <code>head</code>: wrong when the first orders were removed.', 'Trả về <code>head</code> ban đầu: sai khi các đơn đầu bị xoá.'],
+    ['Searching from the head again after every removal: O(n²) when the customer has many orders.', 'Tìm lại từ đầu sau mỗi lần xoá: O(n²) khi khách có nhiều đơn.'],
+  ],
+  gt: ['The dummy node gives every real node a predecessor, so "remove the head" and "remove from the middle" are the same operation. Not advancing after an unlink handles runs of matching nodes. One pass: O(n) time, O(1) extra memory; the answer is <code>dummy.next</code>, which may differ from the original head or be null.', 'Nút giả cho mọi nút thật một nút đứng trước, nên "xoá nút đầu" và "xoá ở giữa" là cùng một thao tác. Không tiến sau khi tháo xử lý được các dãy nút khớp liên tiếp. Một lượt: O(n) thời gian, O(1) bộ nhớ thêm; đáp án là <code>dummy.next</code>, có thể khác đầu ban đầu hoặc là null.'],
+  kn: ['linked list', 'dummy node'],
+  tns: [tn('dummy / sentinel node', 'nút giả (nút canh)'), tn('unlink', 'tháo nút khỏi danh sách'), tn('predecessor', 'nút đứng trước')],
+  dau: `/**
+ * head: { val, next } | null, cancelId: number
+ * returns the list without any node whose val === cancelId
+ */
+function removeCancelled(head, cancelId) {
+  // Write your solution here
+  return head;
+}
+`,
+  giai: '// Reference solution — dummy node; unlink matches without advancing.\n' + nguon(removeCancelled),
+  viDu: vdDs('removeCancelled', removeCancelled,
+    [[7, 3, 7, 7, 5, 7], [7], 'Customer 7 had four orders, two of them in a row, one at the head.', 'Khách 7 có bốn đơn, hai đơn liền nhau, một đơn ở đầu.'],
+    [[4, 4], [4], 'Everything is removed ⇒ empty list.', 'Xoá hết ⇒ danh sách rỗng.']),
+  cases: [
+    ca({}, 'removeCancelled', [7, 3, 7, 7, 5, 7], 7),
+    ca({}, 'removeCancelled', [4, 4], 4),
+    ca({ moTa: ['Nothing to remove', 'Không có gì để xoá'] }, 'removeCancelled', [1, 2, 3], 9),
+    ca({ an: true }, 'removeCancelled', [], 1),
+    ca({ an: true, moTa: ['Only the tail', 'Chỉ nút cuối'] }, 'removeCancelled', [1, 2, 3], 3),
+    ca({ an: true }, 'removeCancelled', [2, 2, 2, 1, 2, 2], 2),
+    ca({ an: true }, 'removeCancelled', [5], 5),
+    ca({ an: true }, 'removeCancelled', [0, -1, 0, -1], -1),
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 orders, half of them cancelled (restarting from the head times out)', 'Hiệu năng: 200 000 đơn, một nửa bị huỷ (tìm lại từ đầu thì hết giờ)'],
+    than: 'var a = []; for (var i = 0; i < 200000; i++) a.push(i % 2 ? 42 : R(1000)); var r = __raDs(removeCancelled(__ds(a), 42)); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k]) % 1000000007; return { len: r.length, h: h };',
+  }],
+  saiMau: [
+    { ten: ['Restart from the head after every removal, O(n²)', 'Tìm lại từ đầu sau mỗi lần xoá, O(n²)'], chiHieuNang: true, ma: 'function removeCancelled(head, cancelId) {\n  var d = { val: 0, next: head };\n  for (;;) { var p = d; while (p.next && p.next.val !== cancelId) p = p.next; if (!p.next) break; p.next = p.next.next; }\n  return d.next;\n}\n' },
+    { ten: ['Advances after unlinking (misses consecutive matches)', 'Tiến sau khi tháo (bỏ sót nút khớp liên tiếp)'], ma: 'function removeCancelled(head, cancelId) {\n  var d = { val: 0, next: head }, p = d;\n  while (p && p.next) { if (p.next.val === cancelId) p.next = p.next.next; p = p.next; }\n  return d.next;\n}\n' },
+  ],
+});
+
+/* ── 6. Đảo một đoạn [l, r] tại chỗ (chèn lên đầu đoạn) ── */
+function reverseSegment(head, l, r) {
+  const dummy = { val: 0, next: head };
+  let before = dummy;
+  for (let i = 1; i < l; i++) before = before.next;   // the node just before position l
+  const first = before.next;                          // will end up as the LAST node of the segment
+  for (let i = 0; i < r - l; i++) {
+    const moved = first.next;                         // take the node after `first` …
+    first.next = moved.next;
+    moved.next = before.next;                         // … and insert it right after `before`
+    before.next = moved;
+  }
+  return dummy.next;
+}
+const D6 = bai({
+  ten: 'Playlist editor: reverse the songs between two positions', kho: 'MEDIUM', phut: 20, ham: 'reverseSegment',
+  kieu: { args: ['ListNode', 'int', 'int'], ra: 'ListNode' },
+  en: `<p>The club radio stores tonight's playlist as a singly linked list. The DJ selects positions <code>l</code> to <code>r</code> (1-based, inclusive) and presses "reverse": the songs in that range must appear in the opposite order, the rest stays as it is. Do it by relinking nodes in one pass, without copying values into an array. (Same idea as LeetCode "Reverse Linked List II".)</p>${NUT}`,
+  vi: `<p>Đài phát thanh câu lạc bộ lưu danh sách phát tối nay thành danh sách liên kết đơn. DJ chọn các vị trí từ <code>l</code> tới <code>r</code> (đánh số từ 1, tính cả hai đầu) và bấm "đảo": các bài trong đoạn đó phải hiện theo thứ tự ngược lại, phần còn lại giữ nguyên. Làm bằng cách nối lại các nút trong một lượt, không chép giá trị ra mảng. (Cùng ý với "Reverse Linked List II" trên LeetCode.)</p>${NUT_VI}`,
+  dauVao: ['head — the first node; l, r — positions with 1 ≤ l ≤ r ≤ n.', 'head — nút đầu; l, r — vị trí với 1 ≤ l ≤ r ≤ n.'],
+  dauRa: ['The head of the list with positions l…r reversed.', 'Đầu danh sách với các vị trí l…r đã đảo.'],
+  rangBuoc: [['1 ≤ n ≤ 2·10⁵.', '1 ≤ n ≤ 2·10⁵.'], ['Target: O(n) time, O(1) extra memory.', 'Mục tiêu: O(n) thời gian, O(1) bộ nhớ thêm.']],
+  goiY: [
+    ['Find the node just BEFORE position l (a dummy node makes l = 1 work). Call it <code>before</code>; the node at position l is <code>first</code>.', 'Tìm nút ngay TRƯỚC vị trí l (nút giả giúp l = 1 chạy được). Gọi nó là <code>before</code>; nút ở vị trí l là <code>first</code>.'],
+    ['Repeat r − l times: detach the node right after <code>first</code> and insert it right after <code>before</code>. <code>first</code> drifts to the end of the segment and the order flips.', 'Lặp r − l lần: tách nút ngay sau <code>first</code> và chèn nó ngay sau <code>before</code>. <code>first</code> trôi dần về cuối đoạn và thứ tự bị lật.'],
+  ],
+  loi: [
+    ['Treating l and r as 0-based: the reversed range is shifted by one.', 'Coi l và r là đánh số từ 0: đoạn bị đảo lệch đi một vị trí.'],
+    ['No dummy node: when l = 1 the head changes and the old head is returned.', 'Không có nút giả: khi l = 1 thì đầu danh sách đổi mà vẫn trả về đầu cũ.'],
+    ['Reversing the segment but not reconnecting its last node to the node after r: the tail is lost.', 'Đảo đoạn nhưng không nối nút cuối của nó với nút sau r: mất phần đuôi.'],
+  ],
+  gt: ['Each iteration moves one node from just after <code>first</code> to the front of the segment, so after r − l moves the segment is reversed, <code>first</code> is its last node and still points to the node after position r — no separate reconnection step needed. Walking to l is O(l), the moves O(r − l): O(n) time, O(1) memory. The dummy node covers l = 1.', 'Mỗi vòng chuyển một nút từ ngay sau <code>first</code> lên đầu đoạn, nên sau r − l lần đoạn đã đảo, <code>first</code> là nút cuối của nó và vẫn trỏ tới nút sau vị trí r — không cần bước nối lại riêng. Đi tới l tốn O(l), các lần chuyển O(r − l): O(n) thời gian, O(1) bộ nhớ. Nút giả lo trường hợp l = 1.'],
+  kn: ['linked list', 'in-place reversal', 'dummy node'],
+  tns: [tn('head insertion', 'chèn vào đầu'), tn('1-based index', 'chỉ số đánh từ 1'), tn('in place', 'tại chỗ')],
+  dau: `/**
+ * head: { val, next }, l, r: 1-based positions (l <= r)
+ * returns the list with positions l..r reversed
+ */
+function reverseSegment(head, l, r) {
+  // Write your solution here
+  return head;
+}
+`,
+  giai: '// Reference solution — dummy node, then move each next node to the front of the segment.\n' + nguon(reverseSegment),
+  viDu: vdDs('reverseSegment', reverseSegment,
+    [['intro', 'A', 'B', 'C', 'D', 'outro'], [2, 5], 'Positions 2–5 (A, B, C, D) become D, C, B, A.', 'Vị trí 2–5 (A, B, C, D) thành D, C, B, A.'],
+    [[1, 2, 3], [1, 3], 'The whole list (the head changes).', 'Cả danh sách (đầu danh sách đổi).']),
+  cases: [
+    ca({}, 'reverseSegment', ['intro', 'A', 'B', 'C', 'D', 'outro'], 2, 5),
+    ca({}, 'reverseSegment', [1, 2, 3], 1, 3),
+    ca({ moTa: ['l = r: unchanged', 'l = r: giữ nguyên'] }, 'reverseSegment', [1, 2, 3], 2, 2),
+    ca({ an: true }, 'reverseSegment', [9], 1, 1),
+    ca({ an: true, moTa: ['Starts at the head', 'Bắt đầu từ đầu'] }, 'reverseSegment', [1, 2, 3, 4, 5], 1, 2),
+    ca({ an: true, moTa: ['Ends at the tail', 'Kết thúc ở cuối'] }, 'reverseSegment', [1, 2, 3, 4, 5], 3, 5),
+    ca({ an: true }, 'reverseSegment', [10, 20, 30, 40, 50, 60, 70], 3, 6),
+    ca({ an: true }, 'reverseSegment', [1, 2], 1, 2),
+  ],
+  saiMau: [
+    { ten: ['Treats l and r as 0-based', 'Coi l, r là đánh số từ 0'], ma: 'function reverseSegment(head, l, r) {\n  var d = { val: 0, next: head }, b = d;\n  for (var i = 0; i < l; i++) b = b.next;\n  var f = b.next;\n  for (var k = 0; k < r - l && f && f.next; k++) { var m = f.next; f.next = m.next; m.next = b.next; b.next = m; }\n  return d.next;\n}\n' },
+    { ten: ['No dummy node: returns the old head', 'Không có nút giả: trả về đầu cũ'], ma: 'function reverseSegment(head, l, r) {\n  var d = { val: 0, next: head }, b = d;\n  for (var i = 1; i < l; i++) b = b.next;\n  var f = b.next;\n  for (var k = 0; k < r - l; k++) { var m = f.next; f.next = m.next; m.next = b.next; b.next = m; }\n  return head;\n}\n' },
+  ],
+});
+
+/* ── 7. Đảo từng nhóm k nút; nhóm cuối thiếu thì giữ nguyên ── */
+function reverseInBatches(head, k) {
+  const dummy = { val: 0, next: head };
+  let before = dummy;                       // the node before the current group
+  for (;;) {
+    let probe = before;                     // is there a full group of k nodes after `before`?
+    for (let i = 0; i < k && probe !== null; i++) probe = probe.next;
+    if (probe === null) break;              // fewer than k left: keep them as they are
+    const first = before.next;              // reverse the group in place (head insertion, as in the previous exercise)
+    for (let i = 0; i < k - 1; i++) {
+      const moved = first.next;
+      first.next = moved.next;
+      moved.next = before.next;
+      before.next = moved;
+    }
+    before = first;                         // `first` is now the last node of the reversed group
+  }
+  return dummy.next;
+}
+const D7 = bai({
+  ten: 'Parcel sorting belt: reverse every batch of k parcels', kho: 'HARD', phut: 35, ham: 'reverseInBatches',
+  kieu: { args: ['ListNode', 'int'], ra: 'ListNode' },
+  en: `<p>At the campus post office, parcels ride a belt modelled as a singly linked list. The loading robot takes parcels in <b>batches of <code>k</code></b> and, because of how it stacks them, each full batch comes out <b>reversed</b>. If fewer than <code>k</code> parcels remain at the end, that last partial batch keeps its order.</p>
+<p>Write <code>reverseInBatches(head, k)</code> that relinks the nodes accordingly and returns the head, in O(n) time and O(1) extra memory. (Same idea as LeetCode "Reverse Nodes in k-Group".)</p>${NUT}`,
+  vi: `<p>Ở bưu cục trong trường, các bưu kiện đi trên băng chuyền được mô hình hoá là danh sách liên kết đơn. Robot xếp hàng lấy bưu kiện theo <b>lô <code>k</code> cái</b> và, do cách nó xếp chồng, mỗi lô đủ <code>k</code> ra khỏi máy theo thứ tự <b>ngược</b>. Nếu ở cuối còn ít hơn <code>k</code> bưu kiện, lô thiếu đó giữ nguyên thứ tự.</p>
+<p>Viết <code>reverseInBatches(head, k)</code> nối lại các nút tương ứng và trả về đầu danh sách, trong O(n) thời gian và O(1) bộ nhớ thêm. (Cùng ý với "Reverse Nodes in k-Group" trên LeetCode.)</p>${NUT_VI}`,
+  dauVao: ['head — the first node (or null); k — batch size ≥ 1.', 'head — nút đầu (hoặc null); k — cỡ lô ≥ 1.'],
+  dauRa: ['The head of the list with every full batch of k reversed.', 'Đầu danh sách với mọi lô đủ k đã đảo.'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ 2·10⁵.', '0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ 2·10⁵.'], ['Target: O(n) time, O(1) extra memory. Walking from the head to each batch is O(n² / k).', 'Mục tiêu: O(n) thời gian, O(1) bộ nhớ thêm. Đi từ đầu tới từng lô là O(n² / k).']],
+  goiY: [
+    ['Keep a pointer <code>before</code> = the node just before the current batch (start with a dummy). First check that k nodes exist after it; if not, stop.', 'Giữ con trỏ <code>before</code> = nút ngay trước lô hiện tại (bắt đầu từ nút giả). Trước hết kiểm có đủ k nút sau nó không; không đủ thì dừng.'],
+    ['Reverse the batch with head insertion (k − 1 moves). Its old first node is now its last node — that becomes the next <code>before</code>.', 'Đảo lô bằng chèn vào đầu (k − 1 lần chuyển). Nút đầu cũ của lô giờ là nút cuối — nó trở thành <code>before</code> tiếp theo.'],
+  ],
+  loi: [
+    ['Reversing the last partial batch too: <code>[1, 2, 3, 4, 5]</code>, k = 2 must end with 5, not change it.', 'Đảo luôn lô cuối thiếu: <code>[1, 2, 3, 4, 5]</code>, k = 2 phải kết thúc bằng 5 giữ nguyên.'],
+    ['Walking from the head to find each batch: O(n² / k) — with k = 2 and 2·10⁵ parcels it times out.', 'Đi từ đầu để tìm từng lô: O(n² / k) — với k = 2 và 2·10⁵ bưu kiện thì hết giờ.'],
+    ['Losing the link between batches: the reversed batch must point to the rest of the list, and the previous batch must point to its new first node.', 'Làm mất liên kết giữa các lô: lô đã đảo phải trỏ tới phần còn lại, và lô trước phải trỏ tới nút đầu mới của nó.'],
+    ['Recursion over the batches: n / k levels deep — with k = 1 and 2·10⁵ nodes it overflows the stack.', 'Đệ quy theo từng lô: sâu n / k tầng — với k = 1 và 2·10⁵ nút thì tràn ngăn xếp.'],
+  ],
+  gt: ['Each batch is handled with the head-insertion reversal of the previous exercise, using <code>before</code> as the anchor; after it, the old first node is the batch\'s tail and already points to the next batch, so it becomes the next anchor. Every node is visited a constant number of times (once by the probe, once by the reversal): O(n) time, O(1) memory, no recursion. The probe before reversing is what keeps the final partial batch intact.', 'Mỗi lô được xử lý bằng phép đảo chèn-vào-đầu của bài trước, với <code>before</code> làm mỏ neo; sau đó, nút đầu cũ là đuôi của lô và đã trỏ sẵn tới lô kế, nên nó thành mỏ neo tiếp theo. Mỗi nút được thăm một số lần cố định (một lần bởi bước dò, một lần bởi bước đảo): O(n) thời gian, O(1) bộ nhớ, không đệ quy. Bước dò trước khi đảo là thứ giữ lô thiếu cuối cùng nguyên vẹn.'],
+  kn: ['linked list', 'in-place reversal', 'dummy node'],
+  tns: [tn('batch / group', 'lô / nhóm'), tn('anchor node', 'nút mỏ neo'), tn('probe', 'bước dò trước')],
+  dau: `/**
+ * head: { val, next } | null, k: batch size
+ * reverses every full batch of k nodes; a final partial batch keeps its order
+ */
+function reverseInBatches(head, k) {
+  // Write your solution here
+  return head;
+}
+`,
+  giai: '// Reference solution — probe k nodes, reverse them by head insertion, move the anchor.\n' + nguon(reverseInBatches),
+  viDu: vdDs('reverseInBatches', reverseInBatches,
+    [[1, 2, 3, 4, 5, 6, 7, 8], [3], 'Batches [1,2,3] and [4,5,6] reversed; [7,8] is a partial batch and stays.', 'Lô [1,2,3] và [4,5,6] bị đảo; [7,8] là lô thiếu nên giữ nguyên.'],
+    [['P1', 'P2', 'P3', 'P4'], [2], 'Two full batches of 2.', 'Hai lô đủ, mỗi lô 2.']),
+  cases: [
+    ca({}, 'reverseInBatches', [1, 2, 3, 4, 5, 6, 7, 8], 3),
+    ca({}, 'reverseInBatches', ['P1', 'P2', 'P3', 'P4'], 2),
+    ca({ moTa: ['k = 1: unchanged', 'k = 1: giữ nguyên'] }, 'reverseInBatches', [1, 2, 3], 1),
+    ca({ an: true }, 'reverseInBatches', [], 2),
+    ca({ an: true, moTa: ['k = n: reverse everything', 'k = n: đảo tất cả'] }, 'reverseInBatches', [1, 2, 3, 4], 4),
+    ca({ an: true, moTa: ['k > n: unchanged', 'k > n: giữ nguyên'] }, 'reverseInBatches', [1, 2, 3], 5),
+    ca({ an: true }, 'reverseInBatches', [1, 2, 3, 4, 5], 2),
+    ca({ an: true }, 'reverseInBatches', [9, 8, 7, 6, 5, 4, 3, 2, 1, 0], 4),
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 parcels, k = 2 and k = 1 (walking from the head to each batch times out)', 'Hiệu năng: 200 000 bưu kiện, k = 2 và k = 1 (đi từ đầu tới từng lô thì hết giờ)'],
+    than: 'var a = []; for (var i = 0; i < 200000; i++) a.push(i); var r = __raDs(reverseInBatches(__ds(a), 2)); var s = __raDs(reverseInBatches(__ds(a), 1)); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k]) % 1000000007; return { len: r.length, first: r.slice(0, 6), h: h, same: s.length === a.length && s[199999] === 199999 };',
+  }],
+  saiMau: [
+    { ten: ['Walk from the head to every batch, O(n²/k)', 'Đi từ đầu tới từng lô, O(n²/k)'], chiHieuNang: true, ma: 'function reverseInBatches(head, k) {\n  var d = { val: 0, next: head };\n  for (var g = 0; ; g++) {\n    var b = d; for (var t = 0; t < g * k; t++) b = b.next;\n    var p = b; for (var i = 0; i < k && p; i++) p = p.next; if (!p) break;\n    var f = b.next; for (var j = 0; j < k - 1; j++) { var m = f.next; f.next = m.next; m.next = b.next; b.next = m; }\n  }\n  return d.next;\n}\n' },
+    { ten: ['Also reverses the last partial batch', 'Đảo luôn lô thiếu cuối cùng'], ma: 'function reverseInBatches(head, k) {\n  var d = { val: 0, next: head }, b = d;\n  while (b.next) { var f = b.next, c = 1; while (c < k && f.next) { var m = f.next; f.next = m.next; m.next = b.next; b.next = m; c++; } b = f; }\n  return d.next;\n}\n' },
+  ],
+});
+
+export default mod('dsa-3-3-linked-list', '3.3 Linked list: dummy nodes, cut & glue, merge sort', [D1, D2, D3, D4, D5, D6, D7]);

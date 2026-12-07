@@ -1095,7 +1095,9 @@
     "xem ip công khai",
     "xem ip ngoài của máy",
     "kiểm tra vpn có hoạt động",
-    "lấy ip để mở tường lửa"
+    "lấy ip để mở tường lửa",
+    "xem ip public",
+    "xem ip"
    ],
    "tuKhoa": [
     "ifconfig.me",
@@ -1104,6 +1106,10 @@
     "curl",
     "nat",
     "whatismyip"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1620,6 +1626,10 @@
     "du",
     "ổ đĩa đầy",
     "cleanup"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2747,6 +2757,10 @@
     "thùng rác",
     "restore",
     "undelete"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2974,6 +2988,10 @@
     "tốc độ mạng",
     "ping",
     "download speed"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3453,6 +3471,10 @@
     "default app",
     "finder",
     "start"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3549,7 +3571,8 @@
     "xem thông tin máy nhanh",
     "xem cấu hình máy tính",
     "khoe setup terminal",
-    "xem phiên bản hệ điều hành"
+    "xem phiên bản hệ điều hành",
+    "xem cấu hình máy"
    ],
    "tuKhoa": [
     "neofetch",
@@ -3557,6 +3580,10 @@
     "system info",
     "ascii logo",
     "specs"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3676,6 +3703,10 @@
     "x11",
     "wl-copy",
     "pbcopy"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3805,6 +3836,360 @@
     "p2p",
     "end-to-end encryption",
     "magic wormhole"
+   ]
+  },
+  {
+   "slug": "wl-copy",
+   "ten": "wl-copy / wl-paste",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chép kết quả lệnh vào clipboard và dán clipboard ra file trên Linux dùng Wayland (Ubuntu, Fedora mặc định) — bản Wayland của xclip/pbcopy.",
+   "moTa": "Ubuntu (từ 22.04) và Fedora (từ lâu) mặc định chạy phiên đồ hoạ Wayland, nơi `xclip`/`xsel` có thể không hoạt động. Gói `wl-clipboard` cung cấp `wl-copy` (đưa dữ liệu từ ống dẫn hoặc tham số vào clipboard) và `wl-paste` (in nội dung clipboard ra). Dùng giống hệt `pbcopy`/`pbpaste` trên Mac: chép khoá SSH, chép output dài để dán vào chat, lưu ảnh vừa chụp trong clipboard ra file.",
+   "lienTuong": "Như cái khay chung giữa terminal và mọi ứng dụng khác: đặt đồ vào khay bằng `wl-copy`, lấy ra bằng `wl-paste`.",
+   "cuPhap": [
+    "<lệnh> | wl-copy",
+    "wl-copy \"<văn bản>\"",
+    "wl-paste [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-n, --trim-newline (wl-copy)",
+     "giai": "Bỏ dấu xuống dòng cuối — dán vào ô mật khẩu/ô nhập một dòng không bị thừa Enter."
+    },
+    {
+     "co": "-c, --clear (wl-copy)",
+     "giai": "Xoá clipboard."
+    },
+    {
+     "co": "-p, --primary",
+     "giai": "Dùng vùng chọn \"primary\" (bôi đen là chép, bấm chuột giữa là dán) thay vì clipboard thường."
+    },
+    {
+     "co": "-t, --type <mime>",
+     "giai": "Chỉ định kiểu dữ liệu, vd `image/png`."
+    },
+    {
+     "co": "-l, --list-types (wl-paste)",
+     "giai": "Liệt kê các kiểu dữ liệu đang có trong clipboard."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kiểm tra phiên đang là Wayland hay X11",
+     "lenh": "echo $XDG_SESSION_TYPE",
+     "giai": "`wayland` ⇒ dùng wl-copy; `x11` ⇒ dùng xclip.",
+     "ketQua": "wayland"
+    },
+    {
+     "tieuDe": "Cài gói",
+     "lenh": "sudo apt install wl-clipboard",
+     "giai": "Fedora: `sudo dnf install wl-clipboard`."
+    },
+    {
+     "tieuDe": "Chép khoá SSH công khai để dán lên GitHub",
+     "lenh": "wl-copy < ~/.ssh/id_ed25519.pub",
+     "giai": "Rồi Ctrl+V vào ô \"Add SSH key\"."
+    },
+    {
+     "tieuDe": "Chép output một lệnh",
+     "lenh": "ip -4 addr show | wl-copy",
+     "giai": "Dán vào tin nhắn hỏi lỗi mà không phải bôi đen thủ công."
+    },
+    {
+     "tieuDe": "Lưu ảnh đang nằm trong clipboard ra file",
+     "lenh": "wl-paste --type image/png > anh.png",
+     "giai": "Ví dụ sau khi chụp màn hình bằng phím PrtSc (ảnh được chép vào clipboard)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Failed to connect to a Wayland server",
+     "nguyenNhan": "Đang chạy qua SSH, trong tmux mở từ phiên khác, hoặc phiên là X11.",
+     "sua": "Dùng trong terminal của chính màn hình đó; phiên X11 thì dùng `xclip -selection clipboard`."
+    },
+    {
+     "loi": "wl-copy: command not found",
+     "nguyenNhan": "Chưa cài gói `wl-clipboard`.",
+     "sua": "`sudo apt install wl-clipboard` hoặc `sudo dnf install wl-clipboard`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Clipboard đọc được bởi mọi ứng dụng đang chạy — chép mật khẩu/token xong nhớ `wl-copy --clear`."
+    }
+   ],
+   "meo": [
+    "Viết alias cho giống Mac: `alias pbcopy=\"wl-copy\"` và `alias pbpaste=\"wl-paste\"` trong `~/.bashrc`."
+   ],
+   "khacBiet": "Linux Wayland (Ubuntu 22.04+, Fedora): `wl-copy`/`wl-paste`. Linux X11: `xclip`/`xsel`. macOS: `pbcopy`/`pbpaste`. Windows: `clip` (cmd) và `Set-Clipboard`/`Get-Clipboard` (PowerShell).",
+   "lienQuan": [
+    "xclip",
+    "pbcopy",
+    "pbpaste",
+    "clip",
+    "set-clipboard",
+    "get-clipboard",
+    "gnome-screenshot"
+   ],
+   "muonLam": [
+    "chép kết quả lệnh vào clipboard linux",
+    "copy vào clipboard trên ubuntu",
+    "dán clipboard ra file",
+    "pbcopy trên linux",
+    "copy khoá ssh vào clipboard"
+   ],
+   "tuKhoa": [
+    "wl-copy",
+    "wl-paste",
+    "clipboard",
+    "wayland",
+    "copy",
+    "paste",
+    "pbcopy linux"
+   ]
+  },
+  {
+   "slug": "gnome-screenshot",
+   "ten": "gnome-screenshot",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Chụp màn hình trên Linux GNOME (Ubuntu, Fedora) bằng lệnh: cả màn hình, một cửa sổ, một vùng, có hẹn giờ, lưu file hoặc chép vào clipboard.",
+   "moTa": "Trên Ubuntu và Fedora bản mới, bấm phím PrtSc mở công cụ chụp có sẵn của GNOME. Khi cần chụp bằng lệnh — hẹn giờ vài giây để mở menu, chụp trong script, lưu thẳng vào một đường dẫn — thì dùng `gnome-screenshot` (cài thêm gói cùng tên). Không có tuỳ chọn ⇒ chụp toàn màn hình và lưu vào thư mục Ảnh.",
+   "lienTuong": "Như máy ảnh có nút hẹn giờ: đặt 5 giây, chạy ra đứng vào khung hình (mở menu cần chụp), tách!",
+   "cuPhap": [
+    "gnome-screenshot [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a, --area",
+     "giai": "Kéo chuột chọn một vùng."
+    },
+    {
+     "co": "-w, --window",
+     "giai": "Chụp cửa sổ đang được chọn."
+    },
+    {
+     "co": "-d, --delay=<giây>",
+     "giai": "Chờ vài giây rồi mới chụp."
+    },
+    {
+     "co": "-f, --file=<đường-dẫn>",
+     "giai": "Lưu thẳng vào file này thay vì thư mục mặc định."
+    },
+    {
+     "co": "-c, --clipboard",
+     "giai": "Chép ảnh vào clipboard thay vì lưu file."
+    },
+    {
+     "co": "-p, --include-pointer",
+     "giai": "Chụp cả con trỏ chuột."
+    },
+    {
+     "co": "-i, --interactive",
+     "giai": "Mở hộp thoại chọn kiểu chụp."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài đặt",
+     "lenh": "sudo apt install gnome-screenshot",
+     "giai": "Fedora: `sudo dnf install gnome-screenshot`."
+    },
+    {
+     "tieuDe": "Chụp một vùng và lưu vào file",
+     "lenh": "gnome-screenshot -a -f ~/Pictures/loi-dang-nhap.png",
+     "giai": "Con trỏ thành dấu cộng, kéo chọn vùng cần chụp."
+    },
+    {
+     "tieuDe": "Hẹn 5 giây rồi chụp toàn màn hình (kịp mở menu)",
+     "lenh": "gnome-screenshot -d 5",
+     "giai": "Ảnh lưu vào thư mục Ảnh (Pictures) với tên theo ngày giờ."
+    },
+    {
+     "tieuDe": "Chụp cửa sổ đang mở vào clipboard",
+     "lenh": "gnome-screenshot -w -c",
+     "giai": "Dán thẳng vào chat bằng Ctrl+V."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Ảnh chụp toàn màu đen hoặc lệnh không chụp được",
+     "nguyenNhan": "Không phải môi trường GNOME (KDE, Sway…), hoặc chính sách bảo mật Wayland chặn công cụ ngoài.",
+     "sua": "Dùng công cụ của desktop đó: KDE có `spectacle`, Sway/Hyprland dùng `grim`; trên GNOME dùng phím PrtSc."
+    },
+    {
+     "loi": "gnome-screenshot: command not found",
+     "nguyenNhan": "Ubuntu/Fedora bản mới không cài sẵn nữa (đã có công cụ chụp tích hợp).",
+     "sua": "Cài gói `gnome-screenshot`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Phím tắt GNOME: PrtSc mở công cụ chụp, Shift+PrtSc chụp toàn màn hình, Alt+PrtSc chụp cửa sổ.",
+    "Quay video màn hình trong terminal dùng `ffmpeg` hoặc công cụ ghi hình của GNOME (Ctrl+Shift+Alt+R)."
+   ],
+   "khacBiet": "Linux GNOME (Ubuntu, Fedora Workstation). macOS có sẵn `screencapture`. Windows không có lệnh chụp tích hợp — dùng Win+Shift+S (Snipping Tool).",
+   "lienQuan": [
+    "screencapture",
+    "wl-copy",
+    "xclip",
+    "ffmpeg",
+    "magick"
+   ],
+   "muonLam": [
+    "chụp màn hình bằng lệnh trên linux",
+    "chụp màn hình ubuntu",
+    "hẹn giờ chụp màn hình",
+    "chụp một vùng màn hình",
+    "chụp màn hình vào clipboard"
+   ],
+   "tuKhoa": [
+    "screenshot",
+    "chụp màn hình",
+    "gnome-screenshot",
+    "capture",
+    "prtsc",
+    "ảnh màn hình"
+   ]
+  },
+  {
+   "slug": "pactl",
+   "ten": "pactl",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Chỉnh âm lượng, tắt/mở tiếng loa và mic, đổi thiết bị phát âm thanh trên Linux bằng lệnh — chạy cả với PulseAudio lẫn PipeWire.",
+   "moTa": "`pactl` là công cụ điều khiển máy chủ âm thanh PulseAudio. Ubuntu (22.10+) và Fedora (34+) đã chuyển sang PipeWire nhưng PipeWire có lớp tương thích `pipewire-pulse`, nên `pactl` vẫn dùng được. \"Sink\" là đầu ra (loa, tai nghe), \"source\" là đầu vào (micro). Tên đặc biệt `@DEFAULT_SINK@`/`@DEFAULT_SOURCE@` trỏ tới thiết bị mặc định — không cần nhớ tên dài. Hữu ích để gán phím tắt, viết script, hoặc chỉnh âm qua SSH.",
+   "lienTuong": "Như cái bàn mixer của phòng thu: mỗi cần gạt là một loa hay một micro, `pactl` là bàn tay kéo cần gạt từ xa.",
+   "cuPhap": [
+    "pactl set-sink-volume @DEFAULT_SINK@ <+N%|-N%|N%>",
+    "pactl set-sink-mute @DEFAULT_SINK@ <toggle|1|0>",
+    "pactl list short sinks",
+    "pactl set-default-sink <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "info",
+     "giai": "Thông tin máy chủ âm thanh (PulseAudio hay PipeWire) và thiết bị mặc định."
+    },
+    {
+     "co": "list short sinks / sources",
+     "giai": "Liệt kê gọn đầu ra / đầu vào."
+    },
+    {
+     "co": "get-sink-volume @DEFAULT_SINK@",
+     "giai": "Xem âm lượng hiện tại (bản pactl mới)."
+    },
+    {
+     "co": "set-sink-volume <sink> <giá-trị>",
+     "giai": "Đặt âm lượng: `50%`, tăng `+5%`, giảm `-5%`."
+    },
+    {
+     "co": "set-sink-mute <sink> toggle",
+     "giai": "Bật/tắt tiếng loa."
+    },
+    {
+     "co": "set-source-mute @DEFAULT_SOURCE@ toggle",
+     "giai": "Bật/tắt micro."
+    },
+    {
+     "co": "set-default-sink <tên>",
+     "giai": "Đổi thiết bị phát mặc định (loa ↔ tai nghe Bluetooth)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Máy đang dùng PulseAudio hay PipeWire?",
+     "lenh": "pactl info | grep \"Server Name\"",
+     "giai": "Thấy \"on PipeWire\" là PipeWire qua lớp tương thích.",
+     "ketQua": "Server Name: PulseAudio (on PipeWire 1.0.5)"
+    },
+    {
+     "tieuDe": "Tăng âm lượng 10%",
+     "lenh": "pactl set-sink-volume @DEFAULT_SINK@ +10%",
+     "giai": "Giảm thì dùng `-10%`, đặt cố định thì `40%`."
+    },
+    {
+     "tieuDe": "Tắt/bật tiếng nhanh",
+     "lenh": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+     "giai": "Gán vào phím tắt bàn phím trong Settings → Keyboard."
+    },
+    {
+     "tieuDe": "Tắt micro khi họp",
+     "lenh": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+     "giai": "Chạy lại để bật."
+    },
+    {
+     "tieuDe": "Chuyển âm thanh sang tai nghe",
+     "lenh": "pactl list short sinks",
+     "giai": "Copy tên ở cột thứ hai rồi `pactl set-default-sink <tên>`.",
+     "ketQua": "55\talsa_output.pci-0000_00_1f.3.analog-stereo\tPipeWire\ts32le 2ch 48000Hz\tSUSPENDED\n78\tbluez_output.AA_BB_CC_DD_EE_FF.1\tPipeWire\ts16le 2ch 48000Hz\tRUNNING"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Connection failure: Connection refused",
+     "nguyenNhan": "Chạy bằng `sudo`/root hoặc qua SSH ở phiên không có máy chủ âm thanh của người dùng.",
+     "sua": "Chạy KHÔNG sudo, đúng người dùng đang đăng nhập desktop."
+    },
+    {
+     "loi": "pactl: command not found",
+     "nguyenNhan": "Thiếu gói công cụ.",
+     "sua": "Ubuntu/Debian: `sudo apt install pulseaudio-utils`; Fedora: `sudo dnf install pulseaudio-utils`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`+10%` có thể đẩy âm lượng vượt 100% (khuếch đại phần mềm) — dễ rè, hại loa/tai. Đặt giá trị cố định như `80%` nếu muốn chắc."
+    }
+   ],
+   "meo": [
+    "Với PipeWire còn có `wpctl`: `wpctl status`, `wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+`.",
+    "Giao diện chữ dễ dùng hơn: `alsamixer` hoặc `pavucontrol` (cửa sổ đồ hoạ)."
+   ],
+   "khacBiet": "Linux: Ubuntu 22.10+ và Fedora 34+ dùng PipeWire nhưng `pactl` vẫn chạy qua `pipewire-pulse`. macOS chỉnh âm lượng bằng `osascript -e \"set volume output volume 50\"`. Windows không có lệnh tích hợp đơn giản.",
+   "lienQuan": [
+    "osascript",
+    "say",
+    "afplay",
+    "ffmpeg",
+    "systemctl-status"
+   ],
+   "muonLam": [
+    "chỉnh âm lượng bằng lệnh linux",
+    "tắt tiếng máy tính bằng lệnh",
+    "tắt micro bằng lệnh",
+    "chuyển âm thanh sang tai nghe bluetooth",
+    "tăng giảm âm lượng"
+   ],
+   "tuKhoa": [
+    "pactl",
+    "volume",
+    "âm lượng",
+    "pulseaudio",
+    "pipewire",
+    "mute",
+    "micro",
+    "loa"
    ]
   }
  ]

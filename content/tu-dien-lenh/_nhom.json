@@ -1,152 +1,279 @@
 {
- "phienBan": "2026-11-30",
+ "phienBan": "2026-12-08",
  "nhom": [
+  {
+   "id": "cai-thu-vien",
+   "ten": "Cài thư viện & công cụ",
+   "icon": "📦",
+   "moTa": "MỌI lệnh cài đặt ở một chỗ: thư viện cho dự án (npm, pip, Maven, NuGet, Go, Cargo, Composer…), phần mềm cho máy (brew, apt, dnf, winget…), đổi phiên bản Node/Python/Java, tạo dự án mới, kéo image Docker.",
+   "danhMuc": [
+    {
+     "id": "js",
+     "ten": "JavaScript / Node.js",
+     "icon": "🟨",
+     "moTa": "npm · npx · pnpm · yarn · bun — cài, gỡ, cập nhật, kiểm lỗ hổng thư viện trong package.json."
+    },
+    {
+     "id": "python",
+     "ten": "Python",
+     "icon": "🐍",
+     "moTa": "pip · venv · pipx · uv · poetry · conda — cài thư viện vào môi trường ảo riêng của dự án."
+    },
+    {
+     "id": "java",
+     "ten": "Java",
+     "icon": "☕",
+     "moTa": "Maven · Gradle — tải thư viện theo pom.xml / build.gradle, build và chạy dự án Spring."
+    },
+    {
+     "id": "dotnet",
+     "ten": ".NET (C#)",
+     "icon": "🟪",
+     "moTa": "dotnet add package (NuGet), khôi phục gói, cài công cụ dotnet."
+    },
+    {
+     "id": "go-rust",
+     "ten": "Go & Rust",
+     "icon": "🦫",
+     "moTa": "go mod · go get · go install · cargo add · cargo install."
+    },
+    {
+     "id": "php-ruby",
+     "ten": "PHP & Ruby",
+     "icon": "🐘",
+     "moTa": "composer · gem · bundle."
+    },
+    {
+     "id": "he-thong",
+     "ten": "Cài phần mềm cho máy (trình quản lý gói)",
+     "icon": "🧰",
+     "moTa": "macOS: brew · mas. Ubuntu/Debian: apt · dpkg · snap. Fedora: dnf · rpm · flatpak. Windows: winget · choco · scoop. Alpine/Docker: apk."
+    },
+    {
+     "id": "phien-ban",
+     "ten": "Đổi phiên bản Node / Python / Java / Rust",
+     "icon": "🔀",
+     "moTa": "nvm · fnm · pyenv · SDKMAN · rustup · mise — mỗi dự án một phiên bản, không đụng nhau."
+    },
+    {
+     "id": "khoi-tao",
+     "ten": "Tạo dự án mới & lấy dự án về",
+     "icon": "🌱",
+     "moTa": "create-next-app · vite · nest · ng · expo · Spring Initializr · dotnet new · composer create-project · git clone rồi cài."
+    },
+    {
+     "id": "container",
+     "ten": "Docker image & Helm chart",
+     "icon": "🐳",
+     "moTa": "Kéo image, kéo cả stack compose, thêm kho chart và cài ứng dụng lên Kubernetes."
+    }
+   ],
+   "thuTu": 1
+  },
+  {
+   "id": "may-tinh",
+   "ten": "Xem & điều khiển máy",
+   "icon": "💻",
+   "moTa": "Tra nhanh theo việc trên cả Linux, macOS, Windows: xem cấu hình CPU/RAM/GPU/ổ/pin, phiên bản hệ điều hành, IP/MAC/DNS/Wi-Fi/cổng, tắt–ngủ–hẹn giờ, dịch vụ chạy nền, biến môi trường/PATH, clipboard, chụp màn hình, dọn dẹp.",
+   "xepTheoHdh": true,
+   "danhMuc": [
+    {
+     "id": "cau-hinh",
+     "ten": "Cấu hình phần cứng",
+     "icon": "🧮",
+     "moTa": "CPU, RAM, GPU, ổ đĩa, pin, nhiệt độ — máy mình mạnh tới đâu, còn bao nhiêu chỗ."
+    },
+    {
+     "id": "he-dieu-hanh",
+     "ten": "Hệ điều hành, tên máy & thời gian",
+     "icon": "🏷️",
+     "moTa": "Đang chạy Ubuntu/Fedora/macOS/Windows bản nào, tên máy, máy bật bao lâu rồi."
+    },
+    {
+     "id": "mang-ip",
+     "ten": "IP · MAC · DNS · Wi-Fi · cổng",
+     "icon": "📡",
+     "moTa": "Địa chỉ IP trong mạng nhà (LAN) và IP public, địa chỉ MAC, DNS đang dùng, cổng nào đang mở, tường lửa."
+    },
+    {
+     "id": "nguon",
+     "ten": "Tắt · khởi động lại · ngủ · hẹn giờ",
+     "icon": "⏻",
+     "moTa": "Tắt máy ngay hoặc hẹn giờ, khởi động lại, cho máy ngủ, giữ máy thức khi chạy việc dài."
+    },
+    {
+     "id": "dich-vu",
+     "ten": "Dịch vụ, tiến trình & chạy nền",
+     "icon": "🧩",
+     "moTa": "Bật/tắt dịch vụ, cho chạy cùng máy, xem chương trình nào đang ngốn máy và dừng nó, hẹn lịch chạy."
+    },
+    {
+     "id": "moi-truong",
+     "ten": "Biến môi trường · PATH · alias · shell",
+     "icon": "🧷",
+     "moTa": "Đặt biến môi trường, sửa PATH khi gõ lệnh báo \"not found\", tạo lệnh tắt, đổi shell mặc định."
+    },
+    {
+     "id": "tien-ich",
+     "ten": "Clipboard · chụp màn hình · mở file",
+     "icon": "✂️",
+     "moTa": "Chép/dán bằng lệnh, chụp màn hình, mở file/thư mục/URL bằng ứng dụng mặc định, âm lượng."
+    },
+    {
+     "id": "don-dep",
+     "ten": "Dọn dẹp & sửa lỗi hay gặp",
+     "icon": "🧹",
+     "moTa": "Tìm thứ chiếm ổ, dọn rác/cache/log, xoá cache DNS, quét sửa file hệ thống hỏng."
+    }
+   ],
+   "thuTu": 2
+  },
   {
    "id": "file-thu-muc",
    "ten": "File & thư mục",
    "icon": "📁",
    "moTa": "Đi lại, tạo, chép, xoá, tìm và nén file — những lệnh gõ nhiều nhất mỗi ngày.",
-   "thuTu": 1
+   "thuTu": 3
   },
   {
    "id": "van-ban",
    "ten": "Văn bản & ống dẫn",
    "icon": "🧵",
    "moTa": "Lọc, cắt, sắp xếp, thay thế chữ và nối các lệnh nhỏ thành dây chuyền.",
-   "thuTu": 2
+   "thuTu": 4
   },
   {
    "id": "tien-trinh",
    "ten": "Tiến trình & hiệu năng",
    "icon": "⚙️",
    "moTa": "Xem cái gì đang chạy, ai ngốn CPU/RAM, dừng tiến trình treo, chạy nền.",
-   "thuTu": 3
+   "thuTu": 5
   },
   {
    "id": "nguoi-dung-quyen",
    "ten": "Người dùng & quyền",
    "icon": "🔑",
    "moTa": "Ai đang đăng nhập, ai được làm gì: chmod, chown, sudo và quản lý tài khoản.",
-   "thuTu": 4
+   "thuTu": 6
   },
   {
    "id": "he-thong-goi",
    "ten": "Hệ thống, đĩa & gói",
    "icon": "🖥️",
    "moTa": "Thông tin máy, ổ đĩa, cài gói phần mềm, biến môi trường, hẹn giờ.",
-   "thuTu": 5
+   "thuTu": 7
   },
   {
    "id": "macos",
    "ten": "macOS",
    "icon": "🍎",
    "moTa": "Lệnh riêng của Mac: Homebrew, clipboard, Spotlight, launchd, đĩa và tinh chỉnh hệ thống.",
-   "thuTu": 6
+   "thuTu": 8
   },
   {
    "id": "powershell",
    "ten": "Windows PowerShell",
    "icon": "🪟",
    "moTa": "PowerShell: lệnh dạng Động-từ-Danh-từ, ống dẫn đối tượng — công cụ quản trị Windows hiện đại.",
-   "thuTu": 7
+   "thuTu": 9
   },
   {
    "id": "cmd",
    "ten": "Windows cmd",
    "icon": "⬛",
    "moTa": "Command Prompt cổ điển — vẫn gặp mỗi ngày trong script .bat, máy chủ cũ và hướng dẫn trên mạng.",
-   "thuTu": 8
+   "thuTu": 10
   },
   {
    "id": "git",
    "ten": "Git & GitHub",
    "icon": "🌿",
    "moTa": "Quản lý phiên bản mã nguồn — từ commit đầu tiên tới rebase, bisect và cứu commit đã mất.",
-   "thuTu": 9
+   "thuTu": 11
   },
   {
    "id": "docker",
    "ten": "Docker & Compose",
    "icon": "🐳",
    "moTa": "Đóng gói ứng dụng thành container, chạy cả hệ thống bằng một file compose.",
-   "thuTu": 10
+   "thuTu": 12
   },
   {
    "id": "kubernetes",
    "ten": "Kubernetes & Helm",
    "icon": "☸️",
    "moTa": "Điều khiển cụm Kubernetes bằng kubectl, cài ứng dụng bằng Helm, cụm thử ở máy bằng kind/minikube.",
-   "thuTu": 11
+   "thuTu": 13
   },
   {
    "id": "node-npm",
    "ten": "Node.js & npm",
    "icon": "🟩",
    "moTa": "Chạy JavaScript ngoài trình duyệt, cài thư viện, chạy script dự án và quản lý phiên bản Node.",
-   "thuTu": 12
+   "thuTu": 14
   },
   {
    "id": "ssh-tu-xa",
    "ten": "SSH & truyền file",
    "icon": "🔐",
    "moTa": "Vào máy chủ từ xa an toàn, chép file qua lại, mở đường hầm và giữ phiên làm việc không bị rớt.",
-   "thuTu": 13
+   "thuTu": 15
   },
   {
    "id": "systemd-log",
    "ten": "systemd & log",
    "icon": "📜",
    "moTa": "Chạy dịch vụ dưới systemd, bật khi khởi động, đọc log bằng journalctl và các công cụ xem log.",
-   "thuTu": 14
+   "thuTu": 16
   },
   {
    "id": "mang",
    "ten": "Mạng",
    "icon": "🌐",
    "moTa": "Gọi API, tra DNS, xem cổng đang mở, đo đường đi gói tin — đồ nghề chẩn đoán mạng hằng ngày.",
-   "thuTu": 15
+   "thuTu": 17
   },
   {
    "id": "deploy-ci",
    "ten": "Deploy & CI/CD",
    "icon": "🚀",
    "moTa": "Đưa code lên máy chủ: GitHub CLI, Terraform, Ansible, nginx, chứng chỉ HTTPS, PM2, Makefile.",
-   "thuTu": 16
+   "thuTu": 18
   },
   {
    "id": "bao-mat",
    "ten": "Bảo mật & phòng thủ",
    "icon": "🛡️",
    "moTa": "Mã hoá, chữ ký, kiểm tra chứng chỉ, tường lửa, quét lỗ hổng MÁY CỦA MÌNH — học để phòng thủ.",
-   "thuTu": 17
+   "thuTu": 19
   },
   {
    "id": "database",
    "ten": "Database CLI",
    "icon": "🗄️",
    "moTa": "Vào PostgreSQL, MySQL, Redis, MongoDB, SQLite từ terminal — truy vấn, sao lưu, khôi phục.",
-   "thuTu": 18
+   "thuTu": 20
   },
   {
    "id": "cloud",
    "ten": "Cloud CLI",
    "icon": "☁️",
    "moTa": "AWS, Google Cloud, Azure, Cloudflare từ terminal — đăng nhập, máy ảo, lưu trữ, log.",
-   "thuTu": 19
+   "thuTu": 21
   },
   {
    "id": "ai-dev",
    "ten": "AI & đồ nghề dev",
    "icon": "🤖",
    "moTa": "Chạy model AI ở máy, tải model từ Hugging Face, trợ lý code trong terminal, môi trường Python.",
-   "thuTu": 20
+   "thuTu": 22
   },
   {
    "id": "doi-song",
    "ten": "Đời sống hằng ngày",
    "icon": "☕",
    "moTa": "Những lệnh nhỏ làm đời dễ hơn: máy tính bỏ túi, đổi định dạng video/ảnh, tra thời tiết, tìm file nhanh.",
-   "thuTu": 21
+   "thuTu": 23
   }
  ]
 }

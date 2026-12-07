@@ -1,8 +1,9 @@
 /**
  * ⌨️ TỪ ĐIỂN LỆNH (30/11/2026) — nạp dữ liệu tĩnh `content/tu-dien-lenh/` MỘT lần.
  *
- *   _nhom.json      — danh sách nhóm (id, ten, icon, moTa, thuTu)
- *   <nhom>.json     — { "lenh": Lenh[] } của từng nhóm (Gemini soạn nháp → máy kiểm cờ với --help/man → Claude soát)
+ *   _nhom.json      — danh sách nhóm (id, ten, icon, moTa, thuTu, danhMuc? = danh mục con của nhóm "hub")
+ *   <nhom>.json     — { "lenh": Lenh[] } của từng nhóm CHÍNH (Gemini soạn nháp → máy kiểm cờ với --help/man → Claude soát).
+ *                     Lệnh có thể khai `nhomPhu` (cũng hiện ở nhóm khác) + `danhMuc` (danh mục con trong hub) — 08/12/2026.
  *   _lien-ket.json  — slug → bài học/khoá trên web nhắc lệnh đó (scripts/tu-dien-lenh/lien-ket-bai-hoc.mjs sinh)
  *
  * Thiếu/hỏng tệp ⇒ kho rỗng (tuyến vẫn trả 200, không làm sập backend). Tuyến: `routes/tuDienLenh.routes.ts`.
@@ -12,7 +13,7 @@ import path from 'node:path';
 import { NotFoundError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
 import {
-  chiMucCua, lenhCuaNgay, timLenh, type BoLoc, type KhoTuDien, type Lenh, type MucChiMuc, type NhomLenh,
+  chiMucCua, lenhCuaNgay, thuocNhom, timLenh, type BoLoc, type KhoTuDien, type Lenh, type MucChiMuc, type NhomLenh,
 } from './tuDienLenhThuan.js';
 
 export const THU_MUC_TDL = path.join(process.cwd(), 'content', 'tu-dien-lenh');
@@ -50,7 +51,8 @@ function dung(kho: KhoTuDien): ChiMucTDL {
   const theoSlug = new Map<string, Lenh>();
   for (const l of kho.lenh) if (!theoSlug.has(l.slug)) theoSlug.set(l.slug, l);
   const ds = [...theoSlug.values()].map(chiMucCua);
-  const nhomCoSo = kho.nhom.map((g) => ({ ...g, so: ds.filter((m) => m.nhom === g.id).length })).filter((g) => g.so > 0);
+  // Đếm cả lệnh khai nhóm này là nhóm PHỤ — tổng các nhóm vì thế lớn hơn số lệnh (một lệnh hiện ở nhiều nhóm).
+  const nhomCoSo = kho.nhom.map((g) => ({ ...g, so: ds.filter((m) => thuocNhom(m, g.id)).length })).filter((g) => g.so > 0);
   return { kho, theoSlug, ds, nhomCoSo };
 }
 function lay(): ChiMucTDL { return (cm ??= dung(napTuDienLenh())); }
@@ -81,7 +83,7 @@ export function nhomTuDien(id: string) {
   const c = lay();
   const g = c.nhomCoSo.find((x) => x.id === id);
   if (!g) throw new NotFoundError('Không có nhóm lệnh này');
-  return { nhom: g, lenh: c.ds.filter((m) => m.nhom === id) };
+  return { nhom: g, lenh: c.ds.filter((m) => thuocNhom(m, id)) };
 }
 
 export function chiTietLenh(slug: string) {
@@ -93,9 +95,15 @@ export function chiTietLenh(slug: string) {
   // Cùng nhóm, kề nhau theo thứ tự soạn — "lệnh trước / lệnh sau".
   const cungNhom = c.ds.filter((m) => m.nhom === l.nhom);
   const i = cungNhom.findIndex((m) => m.slug === l.slug);
+  // Nhóm phụ ("Cũng có trong …") + danh mục con (tên hiển thị lấy từ hub chứa lệnh).
+  const nhomPhu = (l.nhomPhu ?? []).map((id) => c.nhomCoSo.find((g) => g.id === id)).filter((g): g is NonNullable<typeof g> => !!g);
+  const hub = [nhom, ...nhomPhu].find((g) => g?.danhMuc?.some((x) => x.id === l.danhMuc));
+  const danhMuc = hub && l.danhMuc ? { nhom: hub.id, ...hub.danhMuc!.find((x) => x.id === l.danhMuc)! } : null;
   return {
     lenh: l,
     nhom,
+    nhomPhu,
+    danhMuc,
     lienQuan,
     baiHoc: c.kho.baiHoc[l.slug] ?? [],
     truoc: i > 0 ? cungNhom[i - 1] : null,

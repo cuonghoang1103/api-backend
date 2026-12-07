@@ -292,3 +292,31 @@
 @media (prefers-reduced-motion: no-preference) {
   .oTim input:placeholder-shown + .phimTat { animation: none; }
 }
+
+/* ───────── danh mục con của nhóm hub (08/12/2026): "Cài thư viện & công cụ", "Xem & điều khiển máy" ───────── */
+.mucLucDm { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.mucLucDm a {
+  display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--tdl-vien); border-radius: 10px;
+  padding: 6px 11px; font-size: 13.5px; color: var(--text-primary); text-decoration: none; background: var(--bg-card);
+}
+.mucLucDm a:hover { border-color: var(--tdl-nhan); color: var(--tdl-nhan); }
+.mucLucDm a:focus-visible { outline: 2px solid var(--tdl-nhan); outline-offset: 2px; }
+.mucLucDm .dem { font-size: 12px; color: var(--tdl-mo); font-variant-numeric: tabular-nums; }
+.khoiDm { scroll-margin-top: 92px; padding-top: 4px; }
+.khoiDm h2 { border-left: 3px solid var(--tdl-nhan); padding-left: 10px; }
+.demDm { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--tdl-mo); font-variant-numeric: tabular-nums; }
+.ghiLoc { margin: -6px 0 14px; color: var(--text-secondary); font-size: 14px; }
+.cungCo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 13.5px; }
+.cungCo a {
+  border: 1px solid var(--tdl-vien); border-radius: 999px; padding: 2px 10px; text-decoration: none;
+  color: var(--text-secondary); background: var(--bg-card);
+}
+.cungCo a[data-dm] { color: var(--tdl-nhan); border-color: color-mix(in srgb, var(--tdl-nhan) 45%, transparent); background: var(--tdl-nhan-nen); }
+.cungCo a:hover { border-color: var(--tdl-nhan); color: var(--tdl-nhan); }
+.cungCoNhan { color: var(--tdl-mo); }
+/* Điện thoại: mục lục danh mục thành MỘT hàng vuốt ngang (không chiếm cả màn hình như 10 hàng chip). */
+@media (max-width: 560px) {
+  .mucLucDm { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-right: -20px; padding-right: 20px; }
+  .mucLucDm::-webkit-scrollbar { display: none; }
+  .mucLucDm a { flex: 0 0 auto; white-space: nowrap; }
+}

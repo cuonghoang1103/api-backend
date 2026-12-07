@@ -473,6 +473,10 @@
     "docker hub",
     "platform",
     "digest"
+   ],
+   "danhMuc": "container",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {
@@ -2274,6 +2278,10 @@
     "reclaim space",
     "dangling",
     "build cache"
+   ],
+   "danhMuc": "don-dep",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -4179,6 +4187,10 @@
     "update image",
     "registry",
     "deploy"
+   ],
+   "danhMuc": "container",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {

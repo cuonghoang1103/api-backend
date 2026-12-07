@@ -1603,6 +1603,10 @@
     "ram",
     "cpu",
     "task manager"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1729,6 +1733,10 @@
     "terminate",
     "pid",
     "process"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1965,6 +1973,10 @@
     "services.msc",
     "status",
     "daemon"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2085,6 +2097,10 @@
     "windows",
     "spooler",
     "w3svc"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3834,6 +3850,10 @@
     "ipconfig",
     "network",
     "powershell"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3945,6 +3965,10 @@
     "tcp",
     "pid",
     "powershell"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -4318,6 +4342,10 @@
     "path",
     "export",
     "powershell"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -5037,6 +5065,10 @@
     "paste",
     "pbpaste",
     "powershell"
+   ],
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -5162,145 +5194,10 @@
     "copy",
     "pbcopy",
     "powershell"
-   ]
-  },
-  {
-   "slug": "winget",
-   "ten": "winget",
-   "hdh": [
-    "windows"
    ],
-   "muc": "co-ban",
-   "tomTat": "Trình quản lý gói chính chủ của Microsoft trên Windows — tìm, cài, nâng cấp và gỡ phần mềm bằng một dòng lệnh.",
-   "moTa": "winget (Windows Package Manager) được tích hợp sẵn trên Windows 11 qua gói App Installer của Microsoft. Thay vì mở trình duyệt tìm bộ cài `.exe`/`.msi` rồi bấm Next nhiều bước, bạn chỉ cần một lệnh `winget install` để cài Git, VS Code, Node.js, Python hay PowerShell 7. Lệnh `winget upgrade --all` còn giúp cập nhật đồng loạt hầu hết phần mềm đã cài trên máy.",
-   "lienTuong": "Như `apt` trên Ubuntu hay `brew` trên macOS — một siêu thị phần mềm dòng lệnh chính chủ dành riêng cho Windows.",
-   "cuPhap": [
-    "winget <lệnh con> [tên / ID gói] [tuỳ chọn]",
-    "winget install --id <Package.Id> -e"
-   ],
-   "tuyChon": [
-    {
-     "co": "search <từ khoá>",
-     "giai": "Lệnh con tìm phần mềm và xem mã gói (`Id`) chính xác trên kho."
-    },
-    {
-     "co": "install <gói>",
-     "giai": "Lệnh con tải và cài đặt phần mềm; nên đi kèm `--id` và `-e` để tránh cài nhầm."
-    },
-    {
-     "co": "upgrade",
-     "giai": "Lệnh con kiểm tra phần mềm có bản mới; thêm `--all` để cập nhật tất cả cùng lúc."
-    },
-    {
-     "co": "uninstall <gói>",
-     "giai": "Lệnh con gỡ cài đặt phần mềm khỏi Windows."
-    },
-    {
-     "co": "list",
-     "giai": "Lệnh con liệt kê toàn bộ phần mềm đang cài trên máy (kể cả phần mềm cài thủ công)."
-    },
-    {
-     "co": "-e, --exact",
-     "giai": "Khớp chính xác tuyệt đối mã gói (phân biệt hoa thường), tránh khớp nhầm gói khác."
-    },
-    {
-     "co": "--id <ID>",
-     "giai": "Chỉ định đúng mã định danh gói (ví dụ `Git.Git`, `Microsoft.VisualStudioCode`)."
-    },
-    {
-     "co": "-s, --source <nguồn>",
-     "giai": "Giới hạn kho tìm kiếm, ví dụ `-s winget` để bỏ qua kho `msstore`."
-    },
-    {
-     "co": "--accept-package-agreements",
-     "giai": "Tự đồng ý điều khoản gói khi chạy tự động (thường đi kèm `--accept-source-agreements`)."
-    },
-    {
-     "co": "export -o <file.json>",
-     "giai": "Lệnh con xuất danh sách phần mềm đang cài ra JSON để khôi phục nhanh bằng `winget import -i <file.json>`."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Tìm mã gói chính xác của Git trước khi cài",
-     "lenh": "winget search Git.Git",
-     "giai": "Tra cứu tên, mã `Id`, phiên bản và kho chứa của gói Git.",
-     "ketQua": "Name Id      Version Source\n---------------------------\nGit  Git.Git 2.47.1  winget"
-    },
-    {
-     "tieuDe": "Cài đặt Visual Studio Code theo đúng mã gói",
-     "lenh": "winget install --id Microsoft.VisualStudioCode -e",
-     "giai": "Tải và cài VS Code chính chủ mà không sợ trùng với gói cùng tên."
-    },
-    {
-     "tieuDe": "Kiểm tra các phần mềm đang có bản cập nhật mới",
-     "lenh": "winget upgrade",
-     "giai": "Liệt kê phiên bản hiện tại so với bản mới nhất sẵn có trên kho.",
-     "ketQua": "Name               Id                         Version Available Source\n----------------------------------------------------------------------\nGit                Git.Git                    2.46.0  2.47.1    winget\nVisual Studio Code Microsoft.VisualStudioCode 1.94.2  1.95.3    winget\n2 upgrades available."
-    },
-    {
-     "tieuDe": "Nâng cấp toàn bộ phần mềm trên máy một lần",
-     "lenh": "winget upgrade --all --accept-package-agreements --accept-source-agreements",
-     "giai": "Tự động cập nhật tất cả gói có bản mới mà không cần xác nhận điều khoản từng cái."
-    },
-    {
-     "tieuDe": "Gỡ cài đặt phần mềm bằng mã gói",
-     "lenh": "winget uninstall --id 7zip.7zip -e",
-     "giai": "Gỡ bỏ 7-Zip sạch sẽ mà không cần mở Settings hay Control Panel."
-    },
-    {
-     "tieuDe": "Xuất danh sách phần mềm đang cài để dự phòng cài lại máy",
-     "lenh": "winget export -o .\\my-apps.json",
-     "giai": "Ghi toàn bộ danh sách gói ra `my-apps.json`; khi đổi máy chỉ cần chạy `winget import -i .\\my-apps.json`."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "winget : The term 'winget' is not recognized as the name of a cmdlet, function, script file, or operable program.",
-     "nguyenNhan": "Gói App Installer của Microsoft chưa được cài hoặc chưa cập nhật (thường gặp trên Windows 10 cũ hoặc bản LTSC/Server).",
-     "sua": "Mở Microsoft Store tìm và cập nhật \"App Installer\", hoặc cài gói `.msixbundle` chính chủ từ trang phát hành `winget-cli` của Microsoft."
-    },
-    {
-     "loi": "Multiple packages found matching input criteria. Please refine the input.",
-     "nguyenNhan": "Tên bạn gõ khớp với nhiều gói khác nhau (ví dụ `winget install python`).",
-     "sua": "Chạy `winget search` lấy chính xác cột `Id`, sau đó cài bằng `winget install --id <ID> -e`."
-    },
-    {
-     "loi": "Cài xong công cụ CLI (như git, node) nhưng gõ lệnh vẫn báo không tìm thấy",
-     "nguyenNhan": "Cửa sổ PowerShell đang mở chưa nạp lại biến môi trường `PATH` vừa thay đổi.",
-     "sua": "Đóng và mở lại cửa sổ PowerShell hoặc Windows Terminal mới."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "Luôn dùng `--id` kèm `-e` (exact) và kiểm tra kỹ tên nhà phát hành khi cài để tránh cài nhầm gói có tên gần giống."
-    }
-   ],
-   "meo": [
-    "Sau khi cài công cụ mới bằng `winget`, nhớ mở tab terminal mới để nạp lại biến `PATH`.",
-    "Dùng cặp `winget export` và `winget import` để đồng bộ nhanh bộ công cụ lập trình giữa nhiều máy Windows."
-   ],
-   "khacBiet": "Chỉ có trên Windows. Tương đương `apt` trên Ubuntu/Debian, `dnf` trên Fedora, `brew` trên macOS và cùng vai trò với `choco` (Chocolatey) trên Windows nhưng được Microsoft tích hợp sẵn.",
-   "lienQuan": [
-    "choco",
-    "apt",
-    "brew-install",
-    "powershell-env",
-    "wsl"
-   ],
-   "muonLam": [
-    "cài phần mềm bằng dòng lệnh trên windows",
-    "cập nhật tất cả phần mềm trên windows",
-    "gỡ phần mềm bằng powershell",
-    "sao lưu danh sách phần mềm đã cài"
-   ],
-   "tuKhoa": [
-    "winget",
-    "package manager",
-    "install",
-    "upgrade",
-    "windows"
+   "danhMuc": "tien-ich",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -5543,7 +5440,8 @@
     "kiểm tra phiên bản windows và build",
     "xem thời gian máy đã bật uptime",
     "kiểm tra máy dùng uefi hay bios",
-    "xuất thông tin phần cứng ra json"
+    "xuất thông tin phần cứng ra json",
+    "xem cấu hình máy windows"
    ],
    "tuKhoa": [
     "Get-ComputerInfo",
@@ -5551,6 +5449,10 @@
     "hardware",
     "os version",
     "powershell"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -5683,6 +5585,1245 @@
     "open port",
     "netsecurity",
     "windows"
+   ]
+  },
+  {
+   "slug": "get-ciminstance",
+   "ten": "Get-CimInstance",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Hỏi Windows mọi thông tin phần cứng và hệ thống qua WMI/CIM: CPU, RAM, card màn hình, pin, phiên bản Windows, số serial máy.",
+   "moTa": "Windows ghi lại gần như mọi thứ về máy vào một \"kho thông tin\" gọi là WMI, chia thành các lớp (class) như `Win32_Processor` (CPU), `Win32_PhysicalMemory` (từng thanh RAM), `Win32_VideoController` (card màn hình), `Win32_Battery` (pin), `Win32_OperatingSystem` (hệ điều hành), `Win32_BIOS` (BIOS + số serial). `Get-CimInstance` đọc một lớp và trả về đối tượng PowerShell, nên bạn lọc cột bằng `Select-Object`, cộng dồn bằng `Measure-Object`, xuất ra JSON/CSV tuỳ ý. Đây là cách thay thế chính thức cho lệnh cũ `wmic` (Microsoft đang gỡ dần `wmic` khỏi Windows).",
+   "lienTuong": "Như tủ hồ sơ của máy: mỗi ngăn (lớp `Win32_...`) chứa một loại giấy tờ — ngăn CPU, ngăn RAM, ngăn pin. `Get-CimInstance` là mở đúng ngăn và rút hồ sơ ra đọc.",
+   "cuPhap": [
+    "Get-CimInstance -ClassName <Lớp> [-Filter \"<điều kiện>\"] [-Property <tên...>]",
+    "Get-CimInstance -ClassName <Lớp> | Select-Object <thuộc tính...>",
+    "Get-CimInstance -Query \"SELECT <cột> FROM <Lớp> [WHERE ...]\""
+   ],
+   "tuyChon": [
+    {
+     "co": "-ClassName <Lớp>",
+     "giai": "Tên lớp cần đọc, vd `Win32_Processor`. Đây là tham số vị trí đầu tiên nên có thể bỏ chữ `-ClassName`."
+    },
+    {
+     "co": "-Filter \"<điều kiện>\"",
+     "giai": "Lọc ngay ở phía WMI theo cú pháp WQL, vd `-Filter \"DriveType=3\"` (chỉ ổ cứng cục bộ). Nhanh hơn lọc bằng `Where-Object`."
+    },
+    {
+     "co": "-Property <tên...>",
+     "giai": "Chỉ lấy một số thuộc tính — giảm dữ liệu khi truy vấn máy khác qua mạng."
+    },
+    {
+     "co": "-Query \"<WQL>\"",
+     "giai": "Viết truy vấn kiểu SQL: `SELECT Name FROM Win32_Service WHERE State='Running'`."
+    },
+    {
+     "co": "-ComputerName <máy>",
+     "giai": "Hỏi một máy khác trong mạng nội bộ (cần quyền quản trị trên máy đó và WinRM đang bật)."
+    },
+    {
+     "co": "-Namespace <không gian>",
+     "giai": "Đổi không gian tên WMI (mặc định `root/cimv2`, nơi chứa các lớp `Win32_...`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem CPU: tên, số nhân, số luồng",
+     "lenh": "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed",
+     "giai": "`MaxClockSpeed` tính bằng MHz. Số luồng (LogicalProcessors) lớn hơn số nhân khi CPU có Hyper-Threading.",
+     "ketQua": "Name                                     NumberOfCores NumberOfLogicalProcessors MaxClockSpeed\n----                                     ------------- ------------------------- -------------\n12th Gen Intel(R) Core(TM) i7-12700H                14                        20          2300"
+    },
+    {
+     "tieuDe": "Tổng dung lượng RAM (GB) và từng thanh RAM",
+     "lenh": "(Get-CimInstance Win32_PhysicalMemory | Measure-Object -Property Capacity -Sum).Sum / 1GB; Get-CimInstance Win32_PhysicalMemory | Select-Object BankLabel, Capacity, Speed, Manufacturer",
+     "giai": "Dòng đầu in tổng RAM (vd `16`). Dòng sau cho biết máy đang cắm mấy thanh, mỗi thanh bao nhiêu byte, tốc độ bao nhiêu — biết còn khe trống để nâng cấp không."
+    },
+    {
+     "tieuDe": "Xem card màn hình (GPU) và phiên bản driver",
+     "lenh": "Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, VideoModeDescription",
+     "giai": "Máy laptop thường hiện hai dòng: GPU tích hợp (Intel/AMD) và GPU rời (NVIDIA)."
+    },
+    {
+     "tieuDe": "Xem phần trăm pin còn lại",
+     "lenh": "Get-CimInstance Win32_Battery | Select-Object Name, EstimatedChargeRemaining, BatteryStatus",
+     "giai": "`EstimatedChargeRemaining` là % pin. Máy bàn không có pin thì lệnh không in gì. Muốn xem sức khoẻ pin (độ chai) dùng `powercfg /batteryreport`."
+    },
+    {
+     "tieuDe": "Phiên bản Windows và lần khởi động gần nhất",
+     "lenh": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, OSArchitecture, LastBootUpTime",
+     "giai": "Biết máy chạy Windows 10 hay 11, 64-bit hay không, và đã bật liên tục từ lúc nào."
+    },
+    {
+     "tieuDe": "Lấy số serial máy (để tra bảo hành)",
+     "lenh": "Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SerialNumber, SMBIOSBIOSVersion",
+     "giai": "Số serial in trên tem dưới đáy laptop — tra bảo hành Dell/Lenovo/HP mà không cần lật máy."
+    },
+    {
+     "tieuDe": "Liệt kê chương trình tự chạy khi khởi động",
+     "lenh": "Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location",
+     "giai": "Tìm thủ phạm làm máy khởi động chậm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "'wmic' is not recognized as an internal or external command, operable program or batch file.",
+     "nguyenNhan": "Hướng dẫn cũ trên mạng dùng `wmic cpu get name`, nhưng `wmic` đã bị Microsoft đánh dấu lỗi thời và không còn cài sẵn trên Windows 11 bản mới.",
+     "sua": "Dùng `Get-CimInstance` với lớp tương ứng, vd `wmic cpu get name` ⇒ `Get-CimInstance Win32_Processor | Select-Object Name`."
+    },
+    {
+     "loi": "Get-CimInstance : Invalid class",
+     "nguyenNhan": "Gõ sai tên lớp (vd `Win32_CPU` thay vì `Win32_Processor`).",
+     "sua": "Tìm tên đúng bằng `Get-CimClass -ClassName Win32_*` rồi lọc theo từ khoá, vd `Get-CimClass -ClassName *Memory*`."
+    },
+    {
+     "loi": "Lệnh chạy xong không in ra dòng nào",
+     "nguyenNhan": "Thiết bị không tồn tại trên máy đó — vd `Win32_Battery` trên máy bàn, hoặc `-Filter` loại hết kết quả.",
+     "sua": "Bỏ `-Filter` / `Select-Object` để xem dữ liệu thô trước, rồi mới lọc dần."
+    },
+    {
+     "loi": "AdapterRAM của card màn hình chỉ hiện 4 GB dù card có 8 GB",
+     "nguyenNhan": "Thuộc tính `AdapterRAM` của `Win32_VideoController` là số 32-bit nên bị kẹt ở khoảng 4 GB.",
+     "sua": "Xem VRAM thật bằng `nvidia-smi` (card NVIDIA) hoặc tab Performance của Task Manager."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`Get-CimInstance Win32_Processor | Format-List *` in TẤT CẢ thuộc tính của lớp — cách nhanh nhất để biết lớp đó có những gì.",
+    "Xuất cấu hình máy ra file để gửi cho người hỗ trợ: `Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, TotalPhysicalMemory | ConvertTo-Json | Set-Content .\\may.json`.",
+    "Muốn bản tóm tắt nhanh hơn (một lệnh ra cả trăm dòng) thì dùng `Get-ComputerInfo` hoặc `systeminfo`."
+   ],
+   "khacBiet": "Chỉ có trên Windows (các cmdlet CIM không chạy trong PowerShell 7 trên Linux/macOS). Tương đương trên Linux: `lscpu` (CPU), `free -h` (RAM), `lspci` / `lshw` (GPU, phần cứng), `sudo dmidecode` (BIOS, serial), `upower` (pin). Trên macOS: `system_profiler SPHardwareDataType`, `sysctl -n machdep.cpu.brand_string`, `pmset -g batt`.",
+   "lienQuan": [
+    "get-computerinfo",
+    "systeminfo",
+    "powercfg",
+    "get-volume",
+    "lscpu",
+    "dmidecode",
+    "system-profiler",
+    "nvidia-smi"
+   ],
+   "muonLam": [
+    "xem cấu hình máy windows",
+    "xem cpu máy tính windows",
+    "xem máy có bao nhiêu ram",
+    "xem card màn hình gpu windows",
+    "xem phần trăm pin laptop bằng lệnh",
+    "xem số serial laptop",
+    "thay thế lệnh wmic"
+   ],
+   "tuKhoa": [
+    "cim",
+    "wmi",
+    "wmic",
+    "win32_processor",
+    "win32_physicalmemory",
+    "win32_videocontroller",
+    "win32_battery",
+    "cpu",
+    "ram",
+    "gpu",
+    "serial",
+    "cấu hình máy"
+   ]
+  },
+  {
+   "slug": "get-volume",
+   "ten": "Get-Volume / Get-PSDrive",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem các ổ đĩa trên Windows: dung lượng tổng, còn trống bao nhiêu, định dạng NTFS/FAT32, ổ SSD hay HDD và còn khoẻ không.",
+   "moTa": "`Get-Volume` liệt kê từng phân vùng (ổ C:, D:, USB…) kèm hệ thống tệp, tình trạng và dung lượng còn trống — tương đương mở \"This PC\" nhưng đọc được bằng script. `Get-PSDrive -PSProvider FileSystem` cho bảng gọn hơn với cột Used/Free tính sẵn bằng GB. Muốn biết ổ vật lý là SSD hay HDD, có đang báo lỗi không thì dùng `Get-PhysicalDisk`. Cả ba chỉ đọc, không thay đổi gì trên ổ.",
+   "lienTuong": "Như xem đồng hồ đo nước của từng bồn chứa trong nhà: bồn nào đầy, bồn nào còn trống, bồn nào đang rò.",
+   "cuPhap": [
+    "Get-Volume [-DriveLetter <chữ ổ>]",
+    "Get-PSDrive -PSProvider FileSystem",
+    "Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, Size"
+   ],
+   "tuyChon": [
+    {
+     "co": "-DriveLetter <chữ>",
+     "giai": "(Get-Volume) Chỉ xem một ổ, vd `-DriveLetter C`."
+    },
+    {
+     "co": "-FileSystemLabel <nhãn>",
+     "giai": "(Get-Volume) Tìm ổ theo tên nhãn, vd `-FileSystemLabel Data`."
+    },
+    {
+     "co": "-PSProvider FileSystem",
+     "giai": "(Get-PSDrive) Chỉ hiện ổ đĩa thật, bỏ các \"ổ ảo\" của PowerShell như `Env:`, `HKLM:`."
+    },
+    {
+     "co": "Get-PhysicalDisk",
+     "giai": "Xem ổ vật lý: `MediaType` (SSD/HDD), `HealthStatus` (Healthy/Warning/Unhealthy), `BusType` (NVMe/SATA/USB)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem mọi ổ và dung lượng còn trống",
+     "lenh": "Get-Volume",
+     "giai": "Cột `SizeRemaining` là dung lượng còn trống, `Size` là tổng.",
+     "ketQua": "DriveLetter FriendlyName FileSystemType DriveType HealthStatus OperationalStatus SizeRemaining      Size\n----------- ------------ -------------- --------- ------------ ----------------- -------------      ----\nC           Windows      NTFS           Fixed     Healthy      OK                     112.4 GB 475.83 GB\nD           Data         NTFS           Fixed     Healthy      OK                     301.2 GB 465.76 GB"
+    },
+    {
+     "tieuDe": "Bảng gọn: đã dùng / còn trống theo GB",
+     "lenh": "Get-PSDrive -PSProvider FileSystem",
+     "giai": "Hai cột `Used (GB)` và `Free (GB)` đã đổi sẵn đơn vị, dễ đọc hơn."
+    },
+    {
+     "tieuDe": "Tính % còn trống của ổ C",
+     "lenh": "$v = Get-Volume -DriveLetter C; [math]::Round($v.SizeRemaining / $v.Size * 100, 1)",
+     "giai": "In ra một con số, vd `23.6` — dùng trong script cảnh báo ổ sắp đầy."
+    },
+    {
+     "tieuDe": "Ổ là SSD hay HDD, còn khoẻ không",
+     "lenh": "Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, HealthStatus, Size",
+     "giai": "`HealthStatus` khác `Healthy` là dấu hiệu nên sao lưu dữ liệu ngay."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "MediaType hiện \"Unspecified\"",
+     "nguyenNhan": "Máy ảo, ổ USB hoặc một số bộ điều khiển RAID không báo loại ổ cho Windows.",
+     "sua": "Xem tên model ở cột `FriendlyName` rồi tra trên mạng, hoặc mở Task Manager → Performance (ghi rõ SSD/HDD)."
+    },
+    {
+     "loi": "Get-Volume : The term 'Get-Volume' is not recognized ...",
+     "nguyenNhan": "Đang chạy PowerShell 7 trên macOS/Linux, hoặc Windows quá cũ (trước Windows 8) không có module Storage.",
+     "sua": "Trên Windows cũ dùng `Get-PSDrive -PSProvider FileSystem`; trên Linux/macOS dùng `df -h`."
+    },
+    {
+     "loi": "Ổ USB vừa cắm không có chữ ổ (DriveLetter trống)",
+     "nguyenNhan": "Phân vùng chưa được gán chữ ổ hoặc định dạng Windows không đọc được (vd ext4 của Linux).",
+     "sua": "Mở Disk Management (`diskmgmt.msc`) để gán chữ ổ; ổ định dạng Linux cần công cụ riêng hoặc đọc qua WSL."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ổ C còn dưới ~10% là Windows Update và nhiều phần mềm bắt đầu lỗi — dọn bằng `cleanmgr` hoặc Storage Sense.",
+    "Tìm thư mục nào ngốn chỗ: `Get-ChildItem C:\\Users\\$env:USERNAME -Directory | ForEach-Object { [pscustomobject]@{ Ten = $_.Name; GB = [math]::Round((Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum / 1GB, 2) } } | Sort-Object GB -Descending`."
+   ],
+   "khacBiet": "Linux/macOS dùng `df -h` (dung lượng còn trống), `lsblk` (Linux, cây ổ đĩa), `diskutil list` (macOS). Trong cmd cổ điển có thể xem nhanh bằng `dir C:\\` (dòng cuối ghi số byte còn trống).",
+   "lienQuan": [
+    "get-ciminstance",
+    "df",
+    "du",
+    "lsblk",
+    "diskutil",
+    "chkdsk",
+    "cleanmgr",
+    "get-childitem"
+   ],
+   "muonLam": [
+    "xem ổ đĩa còn trống bao nhiêu windows",
+    "xem dung lượng ổ c",
+    "xem ổ cứng là ssd hay hdd",
+    "kiểm tra sức khoẻ ổ cứng windows",
+    "xem các ổ đĩa trong máy"
+   ],
+   "tuKhoa": [
+    "get-volume",
+    "get-psdrive",
+    "get-physicaldisk",
+    "disk",
+    "ổ đĩa",
+    "dung lượng",
+    "ssd",
+    "hdd",
+    "free space"
+   ]
+  },
+  {
+   "slug": "powershell-version",
+   "ten": "$PSVersionTable",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Biết mình đang dùng PowerShell bản nào: Windows PowerShell 5.1 cài sẵn (`powershell.exe`) hay PowerShell 7 mới (`pwsh`).",
+   "moTa": "Windows có HAI PowerShell song song: **Windows PowerShell 5.1** (cài sẵn, file `powershell.exe`, không còn được thêm tính năng) và **PowerShell 7** (cài thêm, file `pwsh.exe`, chạy được cả trên macOS/Linux). Nhiều cú pháp chỉ có ở bản 7 — toán tử `&&`/`||`, toán tử ba ngôi `? :`, `ForEach-Object -Parallel` — nên script mẫu trên mạng chạy lỗi ở bản 5.1. Biến tự động `$PSVersionTable` cho biết chính xác phiên bản (`PSVersion`) và loại (`PSEdition`: `Desktop` = 5.1, `Core` = 6/7).",
+   "lienTuong": "Như xem điện thoại đang chạy Android 10 hay 14 trước khi cài ứng dụng: có tính năng mới hay không phụ thuộc vào đời máy.",
+   "cuPhap": [
+    "$PSVersionTable",
+    "$PSVersionTable.PSVersion",
+    "$PSVersionTable.PSEdition"
+   ],
+   "tuyChon": [
+    {
+     "co": ".PSVersion",
+     "giai": "Số phiên bản PowerShell (Major/Minor/…)."
+    },
+    {
+     "co": ".PSEdition",
+     "giai": "`Desktop` = Windows PowerShell 5.1; `Core` = PowerShell 6/7."
+    },
+    {
+     "co": ".OS",
+     "giai": "(Chỉ bản Core) Tên hệ điều hành đang chạy PowerShell."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem toàn bộ thông tin phiên bản",
+     "lenh": "$PSVersionTable",
+     "giai": "Ở bản 7 thấy `PSEdition Core`; ở bản 5.1 thấy `Desktop`.",
+     "ketQua": "Name                           Value\n----                           -----\nPSVersion                      7.4.6\nPSEdition                      Core\nGitCommitId                    7.4.6\nOS                             Microsoft Windows 10.0.22631\nPlatform                       Win32NT\nPSCompatibleVersions           {1.0, 2.0, 3.0, 4.0…}\nPSRemotingProtocolVersion      2.3\nSerializationVersion           1.1.0.1\nWSManStackVersion              3.0"
+    },
+    {
+     "tieuDe": "Chỉ lấy số phiên bản",
+     "lenh": "$PSVersionTable.PSVersion.ToString()",
+     "giai": "In gọn một dòng, vd `5.1.22621.4391` hoặc `7.4.6` — tiện dùng trong script."
+    },
+    {
+     "tieuDe": "Cài PowerShell 7 bằng winget",
+     "lenh": "winget install --id Microsoft.PowerShell --source winget",
+     "giai": "Cài xong mở bằng lệnh `pwsh` (hoặc chọn \"PowerShell 7\" trong Windows Terminal). Bản 5.1 vẫn giữ nguyên."
+    },
+    {
+     "tieuDe": "Script tự kiểm tra phiên bản trước khi chạy",
+     "lenh": "if ($PSVersionTable.PSVersion.Major -lt 7) { Write-Warning \"Hãy chạy bằng pwsh (PowerShell 7)\"; return }",
+     "giai": "Dừng sớm với lời nhắc rõ ràng thay vì lỗi cú pháp khó hiểu."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The token '&&' is not a valid statement separator in this version.",
+     "nguyenNhan": "Đang chạy lệnh kiểu `npm install && npm run dev` trong Windows PowerShell 5.1 — toán tử `&&` chỉ có từ PowerShell 7.",
+     "sua": "Chạy trong `pwsh`, hoặc ở bản 5.1 viết `npm install; if ($?) { npm run dev }`."
+    },
+    {
+     "loi": "pwsh : The term 'pwsh' is not recognized ...",
+     "nguyenNhan": "Máy chưa cài PowerShell 7 (Windows chỉ cài sẵn bản 5.1).",
+     "sua": "Cài bằng `winget install --id Microsoft.PowerShell --source winget`, rồi mở cửa sổ terminal mới."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong VS Code, chọn terminal mặc định là \"PowerShell\" (pwsh 7) thay cho \"Windows PowerShell\" để chạy được script hiện đại.",
+    "Gõ `$PSVersionTable` là bước đầu tiên khi một lệnh PowerShell chép trên mạng báo lỗi lạ."
+   ],
+   "khacBiet": "Trên macOS/Linux chỉ có PowerShell 7 (`pwsh`, cài bằng `brew install powershell` hoặc gói của distro). Tương tự ở bash: `echo $BASH_VERSION`, zsh: `echo $ZSH_VERSION`.",
+   "lienQuan": [
+    "ver",
+    "winget",
+    "set-executionpolicy",
+    "get-help",
+    "get-command",
+    "set-alias"
+   ],
+   "muonLam": [
+    "xem phiên bản powershell",
+    "powershell 5.1 hay powershell 7",
+    "cài powershell 7",
+    "lỗi && không chạy trong powershell",
+    "kiểm tra pwsh đã cài chưa"
+   ],
+   "tuKhoa": [
+    "psversiontable",
+    "powershell version",
+    "pwsh",
+    "powershell 7",
+    "windows powershell 5.1",
+    "psedition"
+   ]
+  },
+  {
+   "slug": "get-netadapter",
+   "ten": "Get-NetAdapter",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê card mạng (Wi-Fi, Ethernet, VPN): đang kết nối hay không, địa chỉ MAC, tốc độ đường truyền — và bật/tắt/khởi động lại card.",
+   "moTa": "`Get-NetAdapter` cho một bảng gọn mọi card mạng của máy: tên (`Wi-Fi`, `Ethernet`…), mô tả phần cứng, trạng thái `Up`/`Disconnected`/`Disabled`, **địa chỉ MAC** và tốc độ kết nối. Đi kèm là các lệnh điều khiển `Disable-NetAdapter`, `Enable-NetAdapter`, `Restart-NetAdapter` (cần quyền quản trị) — cách \"rút ra cắm lại\" card mạng bằng phần mềm khi Wi-Fi bị đơ.",
+   "lienTuong": "Như danh sách các cửa ra vào của ngôi nhà: cửa nào đang mở, số hiệu cửa (MAC) là gì, cửa rộng bao nhiêu (tốc độ).",
+   "cuPhap": [
+    "Get-NetAdapter [-Name <tên>] [-Physical]",
+    "Restart-NetAdapter -Name <tên>",
+    "Disable-NetAdapter -Name <tên> [-Confirm:$false]",
+    "Enable-NetAdapter -Name <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Name <tên>",
+     "giai": "Chọn card theo tên hiển thị, vd `\"Wi-Fi\"`, `\"Ethernet\"` (có thể dùng ký tự đại diện `*`)."
+    },
+    {
+     "co": "-Physical",
+     "giai": "Chỉ hiện card vật lý, bỏ card ảo (VPN, Hyper-V, WSL…)."
+    },
+    {
+     "co": "-IncludeHidden",
+     "giai": "Hiện cả card ẩn."
+    },
+    {
+     "co": "-InterfaceIndex <số>",
+     "giai": "Chọn card theo số ifIndex (dùng chung với `Get-NetIPAddress`, `Get-NetRoute`)."
+    },
+    {
+     "co": "-Confirm:$false",
+     "giai": "(Disable-NetAdapter) Không hỏi lại \"Are you sure?\"."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem mọi card mạng và địa chỉ MAC",
+     "lenh": "Get-NetAdapter",
+     "giai": "`Status Up` là đang kết nối. Cột `MacAddress` là địa chỉ vật lý của card.",
+     "ketQua": "Name                      InterfaceDescription                    ifIndex Status       MacAddress             LinkSpeed\n----                      --------------------                    ------- ------       ----------             ---------\nWi-Fi                     Intel(R) Wi-Fi 6E AX211 160MHz               12 Up           A4-C3-F0-12-34-56       866.7 Mbps\nEthernet                  Realtek PCIe GbE Family Controller            7 Disconnected 9C-6B-00-AB-CD-EF          0 bps"
+    },
+    {
+     "tieuDe": "Chỉ card vật lý, chọn cột cần thiết",
+     "lenh": "Get-NetAdapter -Physical | Select-Object Name, Status, MacAddress, LinkSpeed",
+     "giai": "Gọn hơn khi máy có nhiều card ảo của Docker/WSL/VPN."
+    },
+    {
+     "tieuDe": "Khởi động lại card Wi-Fi khi mạng bị đơ",
+     "lenh": "Restart-NetAdapter -Name \"Wi-Fi\"",
+     "giai": "Chạy PowerShell quyền quản trị. Mạng rớt vài giây rồi tự nối lại."
+    },
+    {
+     "tieuDe": "Tắt rồi bật lại card Ethernet",
+     "lenh": "Disable-NetAdapter -Name \"Ethernet\" -Confirm:$false; Enable-NetAdapter -Name \"Ethernet\"",
+     "giai": "Tương đương vào Network Connections → chuột phải → Disable/Enable."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Disable-NetAdapter : Access is denied.",
+     "nguyenNhan": "Bật/tắt/khởi động lại card mạng cần quyền quản trị.",
+     "sua": "Mở PowerShell bằng \"Run as administrator\" rồi chạy lại."
+    },
+    {
+     "loi": "Get-NetAdapter : No MSFT_NetAdapter objects found with property 'Name' equal to 'Wifi'.",
+     "nguyenNhan": "Gõ sai tên card — tên thật thường là `Wi-Fi` (có gạch ngang), và có thể đã bị đổi tên hoặc dịch theo ngôn ngữ Windows.",
+     "sua": "Chạy `Get-NetAdapter` không tham số để xem cột `Name` thật, rồi đặt tên trong ngoặc kép."
+    },
+    {
+     "loi": "MAC trên Wi-Fi khác với MAC in trên tem máy",
+     "nguyenNhan": "Windows bật \"Random hardware addresses\" cho mạng Wi-Fi đó để chống theo dõi.",
+     "sua": "Nếu router lọc theo MAC, tắt tuỳ chọn này trong Settings → Network & internet → Wi-Fi → (tên mạng)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng `Disable-NetAdapter` card đang dùng khi điều khiển máy từ xa (Remote Desktop, SSH) — bạn sẽ tự cắt đường vào và không bật lại được từ xa."
+    }
+   ],
+   "meo": [
+    "Card tên `vEthernet (WSL)` hay `vEthernet (Default Switch)` là card ảo của WSL/Hyper-V — không phải lỗi."
+   ],
+   "khacBiet": "Linux: `ip link` (MAC + trạng thái), `nmcli device` (NetworkManager), `sudo ip link set <card> down/up`. macOS: `networksetup -listallhardwareports` (tên card + MAC), `ifconfig en0`. cmd cổ điển: `getmac /v`, `netsh interface show interface`.",
+   "lienQuan": [
+    "getmac",
+    "get-netipconfiguration",
+    "get-netipaddress",
+    "ipconfig",
+    "netsh",
+    "ip-link",
+    "networksetup",
+    "nmcli"
+   ],
+   "muonLam": [
+    "xem địa chỉ mac windows",
+    "xem card mạng windows",
+    "khởi động lại wifi bằng lệnh",
+    "tắt bật card mạng windows",
+    "xem tốc độ kết nối mạng"
+   ],
+   "tuKhoa": [
+    "get-netadapter",
+    "mac address",
+    "địa chỉ mac",
+    "network adapter",
+    "card mạng",
+    "wifi",
+    "ethernet",
+    "restart-netadapter",
+    "disable-netadapter"
+   ]
+  },
+  {
+   "slug": "get-dnsclientserveraddress",
+   "ten": "Get-DnsClientServerAddress",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem máy Windows đang hỏi DNS ở máy chủ nào, và đổi DNS (vd sang 1.1.1.1 / 8.8.8.8) bằng `Set-DnsClientServerAddress`.",
+   "moTa": "DNS là \"danh bạ\" đổi tên miền thành IP. Mỗi card mạng có danh sách máy chủ DNS riêng — thường là router nhà (`192.168.1.1`) do DHCP cấp. `Get-DnsClientServerAddress` cho biết card nào đang dùng DNS nào. Khi trang web không vào được nhưng ping IP vẫn thông, đổi DNS sang Cloudflare `1.1.1.1` hoặc Google `8.8.8.8` bằng `Set-DnsClientServerAddress` (cần quyền quản trị); muốn quay về nhận DNS tự động từ router thì dùng `-ResetServerAddresses`.",
+   "lienTuong": "Như chọn tổng đài 1080 để hỏi số điện thoại: tổng đài chậm hay trả sai thì đổi sang tổng đài khác.",
+   "cuPhap": [
+    "Get-DnsClientServerAddress [-InterfaceAlias <tên card>] [-AddressFamily IPv4|IPv6]",
+    "Set-DnsClientServerAddress -InterfaceAlias <tên card> -ServerAddresses <dns1>,<dns2>",
+    "Set-DnsClientServerAddress -InterfaceAlias <tên card> -ResetServerAddresses"
+   ],
+   "tuyChon": [
+    {
+     "co": "-InterfaceAlias <tên>",
+     "giai": "Tên card mạng, vd `\"Wi-Fi\"`, `\"Ethernet\"` (xem bằng `Get-NetAdapter`)."
+    },
+    {
+     "co": "-AddressFamily IPv4|IPv6",
+     "giai": "(Get) Chỉ hiện DNS IPv4 hoặc IPv6."
+    },
+    {
+     "co": "-ServerAddresses <dns...>",
+     "giai": "(Set) Danh sách DNS mới, cách nhau bằng dấu phẩy, máy chủ đầu tiên được hỏi trước."
+    },
+    {
+     "co": "-ResetServerAddresses",
+     "giai": "(Set) Xoá DNS đặt tay, quay về nhận DNS tự động từ DHCP/router."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem DNS IPv4 của mọi card",
+     "lenh": "Get-DnsClientServerAddress -AddressFamily IPv4",
+     "giai": "Card đang kết nối sẽ có địa chỉ trong `ServerAddresses`.",
+     "ketQua": "InterfaceAlias               Interface Address ServerAddresses\n                             Index     Family\n--------------               --------- ------- ---------------\nWi-Fi                               12 IPv4    {192.168.1.1}\nEthernet                             7 IPv4    {}"
+    },
+    {
+     "tieuDe": "Đổi DNS của Wi-Fi sang Cloudflare + Google",
+     "lenh": "Set-DnsClientServerAddress -InterfaceAlias \"Wi-Fi\" -ServerAddresses 1.1.1.1,8.8.8.8",
+     "giai": "Chạy PowerShell quyền quản trị. Sau đó nên `Clear-DnsClientCache` để bỏ kết quả DNS cũ."
+    },
+    {
+     "tieuDe": "Quay về DNS tự động của router",
+     "lenh": "Set-DnsClientServerAddress -InterfaceAlias \"Wi-Fi\" -ResetServerAddresses",
+     "giai": "Dùng khi mang laptop sang mạng công ty có DNS nội bộ."
+    },
+    {
+     "tieuDe": "Kiểm tra DNS mới trả lời đúng",
+     "lenh": "Resolve-DnsName cuongthai.com -Server 1.1.1.1",
+     "giai": "Hỏi thẳng một máy chủ DNS cụ thể để so kết quả."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No MSFT_DNSClientServerAddress objects found with property 'InterfaceAlias' equal to 'Wifi'.",
+     "nguyenNhan": "Tên card gõ sai (tên thật thường là `Wi-Fi`).",
+     "sua": "Xem tên chính xác bằng `Get-NetAdapter` rồi đặt trong ngoặc kép."
+    },
+    {
+     "loi": "Set-DnsClientServerAddress : Access is denied.",
+     "nguyenNhan": "Đổi cấu hình mạng cần quyền quản trị.",
+     "sua": "Mở PowerShell bằng \"Run as administrator\"."
+    },
+    {
+     "loi": "Đổi DNS rồi mà trang vẫn trỏ về IP cũ",
+     "nguyenNhan": "Windows và trình duyệt còn nhớ kết quả cũ trong bộ đệm; hoặc VPN đang ép DNS riêng.",
+     "sua": "`Clear-DnsClientCache`, khởi động lại trình duyệt; tắt VPN để kiểm tra."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Ở mạng công ty/trường, DNS nội bộ thường cần để vào các trang nội bộ — đặt DNS công cộng sẽ làm các trang đó không vào được. Nhớ `-ResetServerAddresses` khi đổi mạng."
+    }
+   ],
+   "meo": [
+    "Xem DNS kèm IP + gateway trong một lệnh: `Get-NetIPConfiguration`."
+   ],
+   "khacBiet": "Linux (systemd-resolved): `resolvectl status`, đổi DNS qua NetworkManager `nmcli`. macOS: `scutil --dns`, đổi bằng `networksetup -setdnsservers Wi-Fi 1.1.1.1 8.8.8.8`. cmd: `ipconfig /all` (dòng DNS Servers), `netsh interface ip set dns`.",
+   "lienQuan": [
+    "clear-dnsclientcache",
+    "resolve-dnsname",
+    "get-netipconfiguration",
+    "get-netadapter",
+    "ipconfig",
+    "resolvectl",
+    "networksetup",
+    "nslookup"
+   ],
+   "muonLam": [
+    "xem dns đang dùng windows",
+    "đổi dns sang 1.1.1.1",
+    "đổi dns 8.8.8.8 bằng lệnh",
+    "trả dns về tự động",
+    "vào web không được đổi dns"
+   ],
+   "tuKhoa": [
+    "dns",
+    "get-dnsclientserveraddress",
+    "set-dnsclientserveraddress",
+    "dns server",
+    "1.1.1.1",
+    "8.8.8.8",
+    "đổi dns"
+   ]
+  },
+  {
+   "slug": "clear-dnsclientcache",
+   "ten": "Clear-DnsClientCache",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "don-dep",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xoá bộ nhớ đệm DNS của Windows (giống `ipconfig /flushdns`) — sửa lỗi tên miền vẫn trỏ về IP cũ sau khi đổi DNS/đổi server.",
+   "moTa": "Windows nhớ tạm kết quả tra DNS để lần sau vào web nhanh hơn. Khi bạn vừa trỏ tên miền sang máy chủ mới, sửa file `hosts`, hoặc đổi DNS mà máy vẫn vào chỗ cũ — thủ phạm thường là bộ đệm này. `Clear-DnsClientCache` xoá sạch bộ đệm; `Get-DnsClientCache` cho xem bên trong đang nhớ những gì. Lệnh không đụng tới cấu hình mạng, an toàn để chạy bất cứ lúc nào.",
+   "lienTuong": "Như xoá danh bạ \"gọi gần đây\": lần gọi sau máy phải tra lại số mới nhất thay vì bấm số cũ đã lưu.",
+   "cuPhap": [
+    "Clear-DnsClientCache",
+    "Get-DnsClientCache [-Entry <tên miền>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "Clear-DnsClientCache",
+     "giai": "Xoá toàn bộ bộ đệm DNS của máy."
+    },
+    {
+     "co": "Get-DnsClientCache",
+     "giai": "Liệt kê các bản ghi đang được nhớ (Entry, Data, TimeToLive)."
+    },
+    {
+     "co": "-Entry <tên miền>",
+     "giai": "(Get-DnsClientCache) Chỉ xem bản ghi của một tên miền."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xoá bộ đệm DNS",
+     "lenh": "Clear-DnsClientCache",
+     "giai": "Không in gì là thành công. Nếu báo Access denied, mở PowerShell quyền quản trị."
+    },
+    {
+     "tieuDe": "Xem máy đang nhớ IP nào cho một tên miền",
+     "lenh": "Get-DnsClientCache -Entry \"cuongthai.com\" | Select-Object Entry, Data, TimeToLive",
+     "giai": "`Data` là IP đã nhớ, `TimeToLive` là số giây còn lại trước khi tự hết hạn."
+    },
+    {
+     "tieuDe": "Xoá đệm rồi tra lại ngay",
+     "lenh": "Clear-DnsClientCache; Resolve-DnsName cuongthai.com",
+     "giai": "Kiểm tra IP mới đã đúng chưa sau khi đổi bản ghi DNS."
+    },
+    {
+     "tieuDe": "Cách tương đương trong cmd",
+     "lenh": "ipconfig /flushdns",
+     "giai": "Kết quả in: \"Successfully flushed the DNS Resolver Cache.\""
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đã xoá đệm mà trình duyệt vẫn vào IP cũ",
+     "nguyenNhan": "Trình duyệt (Chrome/Edge) có bộ đệm DNS riêng; hoặc tên miền bị ghi cứng trong `C:\\Windows\\System32\\drivers\\etc\\hosts`.",
+     "sua": "Đóng hẳn trình duyệt rồi mở lại (hoặc vào `chrome://net-internals/#dns` bấm Clear host cache); kiểm tra file hosts."
+    },
+    {
+     "loi": "Clear-DnsClientCache : Access is denied.",
+     "nguyenNhan": "Tài khoản/phiên PowerShell không đủ quyền với dịch vụ DNS Client.",
+     "sua": "Mở PowerShell bằng \"Run as administrator\" hoặc dùng `ipconfig /flushdns`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Vừa đổi bản ghi DNS của tên miền thì máy CHỦ DNS khác (ISP) vẫn có thể giữ kết quả cũ tới hết TTL — xoá đệm ở máy mình chỉ giải quyết phần ở máy mình."
+   ],
+   "khacBiet": "macOS: `sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder`. Linux dùng systemd-resolved: `resolvectl flush-caches`.",
+   "lienQuan": [
+    "ipconfig",
+    "get-dnsclientserveraddress",
+    "resolve-dnsname",
+    "dscacheutil",
+    "resolvectl",
+    "nslookup"
+   ],
+   "muonLam": [
+    "xoá cache dns windows",
+    "flush dns",
+    "đổi dns rồi vẫn vào trang cũ",
+    "tên miền vẫn trỏ ip cũ",
+    "xem cache dns"
+   ],
+   "tuKhoa": [
+    "clear-dnsclientcache",
+    "flushdns",
+    "flush dns",
+    "dns cache",
+    "xoá cache dns",
+    "get-dnsclientcache"
+   ]
+  },
+  {
+   "slug": "get-netipconfiguration",
+   "ten": "Get-NetIPConfiguration",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Tóm tắt cấu hình mạng từng card: IP nội bộ, gateway (router), DNS — gọn hơn `ipconfig /all`. Kèm cách xem IP public.",
+   "moTa": "`Get-NetIPConfiguration` (viết tắt `gip`) in đúng những gì bạn thường cần khi kiểm tra mạng: tên card, IPv4 nội bộ (vd `192.168.1.23`), default gateway (địa chỉ router) và DNS. Đây là IP **trong mạng LAN**; IP public (IP mà website nhìn thấy) do router/nhà mạng cấp và phải hỏi một dịch vụ bên ngoài như `ifconfig.me`.",
+   "lienTuong": "Như tờ giấy dán trên cửa phòng ký túc: số phòng của bạn (IP LAN), cổng toà nhà (gateway) và số tổng đài hỏi đường (DNS). Địa chỉ toà nhà nhìn từ ngoài đường (IP public) là chuyện khác.",
+   "cuPhap": [
+    "Get-NetIPConfiguration [-InterfaceAlias <tên card>] [-Detailed] [-All]",
+    "(Invoke-RestMethod https://ifconfig.me/ip)"
+   ],
+   "tuyChon": [
+    {
+     "co": "-InterfaceAlias <tên>",
+     "giai": "Chỉ xem một card, vd `\"Wi-Fi\"`."
+    },
+    {
+     "co": "-Detailed",
+     "giai": "Thêm thông tin: MTU, trạng thái DHCP, MAC, tên profile mạng…"
+    },
+    {
+     "co": "-All",
+     "giai": "Hiện cả card đang ngắt kết nối."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem IP, gateway, DNS",
+     "lenh": "Get-NetIPConfiguration",
+     "giai": "Card nào có `IPv4DefaultGateway` là card đang ra Internet.",
+     "ketQua": "InterfaceAlias       : Wi-Fi\nInterfaceIndex       : 12\nInterfaceDescription : Intel(R) Wi-Fi 6E AX211 160MHz\nNetProfile.Name      : MyHome\nIPv4Address          : 192.168.1.23\nIPv6DefaultGateway   :\nIPv4DefaultGateway   : 192.168.1.1\nDNSServer            : 192.168.1.1"
+    },
+    {
+     "tieuDe": "Chỉ lấy địa chỉ IPv4 của Wi-Fi",
+     "lenh": "(Get-NetIPConfiguration -InterfaceAlias \"Wi-Fi\").IPv4Address.IPAddress",
+     "giai": "In một dòng, vd `192.168.1.23` — dùng khi cần gửi IP cho bạn cùng phòng để truy cập server dev."
+    },
+    {
+     "tieuDe": "Xem IP public (IP ra Internet)",
+     "lenh": "Invoke-RestMethod https://ifconfig.me/ip",
+     "giai": "Trả về IP mà các website thấy. Trong cmd hoặc PowerShell đều có thể dùng `curl.exe ifconfig.me`."
+    },
+    {
+     "tieuDe": "Chi tiết đầy đủ một card",
+     "lenh": "Get-NetIPConfiguration -InterfaceAlias \"Wi-Fi\" -Detailed",
+     "giai": "Xem thêm MAC, MTU, DHCP có bật không."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "IPv4Address là 169.254.x.x",
+     "nguyenNhan": "Card không xin được IP từ DHCP/router nên Windows tự gán địa chỉ APIPA — gần như chắc chắn không ra được Internet.",
+     "sua": "Kiểm tra cáp/Wi-Fi, khởi động lại router; thử `ipconfig /release` rồi `ipconfig /renew`."
+    },
+    {
+     "loi": "Gõ curl ifconfig.me trong PowerShell 5.1 ra một bảng dài khó đọc",
+     "nguyenNhan": "Trong Windows PowerShell 5.1, `curl` là bí danh của `Invoke-WebRequest`, không phải curl thật.",
+     "sua": "Gõ `curl.exe ifconfig.me` hoặc `Invoke-RestMethod https://ifconfig.me/ip`."
+    },
+    {
+     "loi": "Thấy nhiều card có IP lạ 172.x.x.x",
+     "nguyenNhan": "Card ảo của WSL/Hyper-V/Docker.",
+     "sua": "Chú ý card có `IPv4DefaultGateway` — đó mới là card ra Internet."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`gip` là bí danh có sẵn của lệnh này — gõ 3 chữ là đủ."
+   ],
+   "khacBiet": "cmd: `ipconfig` / `ipconfig /all`. Linux: `ip -4 addr`, `ip route` (gateway), `resolvectl status` (DNS), `hostname -I`. macOS: `ipconfig getifaddr en0`, `route -n get default`, `scutil --dns`. IP public trên mọi máy: `curl ifconfig.me`.",
+   "lienQuan": [
+    "ipconfig",
+    "get-netipaddress",
+    "get-netadapter",
+    "get-dnsclientserveraddress",
+    "curl-ip",
+    "invoke-restmethod",
+    "ip-addr",
+    "ipconfig-getifaddr"
+   ],
+   "muonLam": [
+    "xem ip máy windows",
+    "xem địa chỉ ip lan",
+    "xem ip public",
+    "xem default gateway router",
+    "xem ip wifi",
+    "xem dns và gateway"
+   ],
+   "tuKhoa": [
+    "get-netipconfiguration",
+    "gip",
+    "ip address",
+    "địa chỉ ip",
+    "gateway",
+    "ip public",
+    "ip lan",
+    "ifconfig.me"
+   ]
+  },
+  {
+   "slug": "restart-computer",
+   "ten": "Restart-Computer / Stop-Computer",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "nguon",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Khởi động lại hoặc tắt máy Windows bằng PowerShell. Muốn hẹn giờ thì dùng `shutdown /s /t <giây>`.",
+   "moTa": "`Restart-Computer` khởi động lại máy, `Stop-Computer` tắt máy — chạy ngay lập tức, không đếm ngược. Thêm `-Force` để ép tắt kể cả khi có người khác đang đăng nhập hoặc ứng dụng chưa chịu đóng (dữ liệu chưa lưu sẽ mất). Hai lệnh không có tham số hẹn giờ: hẹn tắt sau X phút, huỷ hẹn, hoặc khởi động thẳng vào BIOS thì dùng lệnh `shutdown` của Windows.",
+   "lienTuong": "Như công tắc nguồn trên bảng điều khiển: bấm là tắt/khởi động lại ngay; muốn hẹn giờ thì phải dùng đồng hồ hẹn giờ riêng (`shutdown /t`).",
+   "cuPhap": [
+    "Restart-Computer [-Force]",
+    "Stop-Computer [-Force]",
+    "Restart-Computer -ComputerName <máy> [-Force]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Force",
+     "giai": "Ép đóng ứng dụng và đăng xuất người dùng khác — dữ liệu chưa lưu sẽ mất."
+    },
+    {
+     "co": "-ComputerName <máy>",
+     "giai": "Khởi động lại/tắt máy khác trong mạng (cần quyền quản trị trên máy đó)."
+    },
+    {
+     "co": "-WhatIf",
+     "giai": "Chỉ in ra lệnh SẼ làm gì, không tắt máy thật — tiện để thử script."
+    },
+    {
+     "co": "-Confirm",
+     "giai": "Hỏi xác nhận trước khi thực hiện."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Khởi động lại máy ngay",
+     "lenh": "Restart-Computer",
+     "giai": "Lưu hết công việc trước khi chạy."
+    },
+    {
+     "tieuDe": "Tắt máy ngay, ép đóng ứng dụng",
+     "lenh": "Stop-Computer -Force",
+     "giai": "Dùng khi ứng dụng treo không chịu đóng. Dữ liệu chưa lưu sẽ mất."
+    },
+    {
+     "tieuDe": "Thử script mà không tắt máy thật",
+     "lenh": "Restart-Computer -WhatIf",
+     "giai": "In một dòng \"What if: Performing the operation ...\" rồi dừng."
+    },
+    {
+     "tieuDe": "Hẹn tắt máy sau 1 giờ (và huỷ nếu đổi ý)",
+     "lenh": "shutdown /s /t 3600; shutdown /a",
+     "giai": "Dòng đầu hẹn tắt sau 3600 giây; `shutdown /a` huỷ hẹn. Chạy được trong cả PowerShell và cmd."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Restart-Computer : Failed to restart the computer ... The system shutdown cannot be initiated because there are other users logged on to the computer.",
+     "nguyenNhan": "Có tài khoản khác đang đăng nhập (chuyển người dùng nhanh, Remote Desktop).",
+     "sua": "Thêm `-Force` nếu chắc chắn chấp nhận mất dữ liệu chưa lưu của phiên kia."
+    },
+    {
+     "loi": "Muốn hẹn giờ nhưng Restart-Computer không có -Delay cho máy mình",
+     "nguyenNhan": "Cmdlet này không có tham số hẹn giờ tắt máy cục bộ.",
+     "sua": "Dùng `shutdown /r /t <giây>` (khởi động lại) hoặc `shutdown /s /t <giây>` (tắt), huỷ bằng `shutdown /a`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lệnh chạy NGAY, không đếm ngược. Gõ nhầm trong cửa sổ Remote Desktop/SSH vào server là server khởi động lại ngay."
+    }
+   ],
+   "meo": [
+    "Cho máy ngủ (Sleep) không có cmdlet riêng. Lệnh hay được truyền trên mạng `rundll32.exe powrprof.dll,SetSuspendState 0,1,0` sẽ NGỦ ĐÔNG thay vì ngủ nếu máy đang bật hibernate (`powercfg /hibernate off` để nó ngủ thường).",
+    "Khởi động thẳng vào BIOS/UEFI: `shutdown /r /fw /t 0` (cmd quyền quản trị)."
+   ],
+   "khacBiet": "Linux: `sudo reboot`, `sudo poweroff`, `sudo shutdown -h +30` (hẹn giờ), `systemctl suspend` (ngủ). macOS: `sudo shutdown -r now`, `sudo shutdown -h +30`, `pmset sleepnow`.",
+   "lienQuan": [
+    "cmd-shutdown",
+    "shutdown",
+    "reboot",
+    "powercfg",
+    "systemctl-suspend",
+    "pmset"
+   ],
+   "muonLam": [
+    "khởi động lại máy windows bằng lệnh",
+    "tắt máy bằng powershell",
+    "hẹn giờ tắt máy windows",
+    "ép tắt máy khi ứng dụng treo",
+    "tắt máy tính từ xa"
+   ],
+   "tuKhoa": [
+    "restart-computer",
+    "stop-computer",
+    "reboot",
+    "shutdown",
+    "tắt máy",
+    "khởi động lại",
+    "hẹn giờ tắt máy"
+   ]
+  },
+  {
+   "slug": "start-service",
+   "ten": "Start-Service / Stop-Service / Set-Service",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "dich-vu",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Bật, tắt dịch vụ Windows (MySQL, Print Spooler, Windows Update…) và đặt chế độ khởi động cùng máy: tự động, thủ công hay vô hiệu.",
+   "moTa": "Dịch vụ (service) là chương trình chạy nền không có cửa sổ — cơ sở dữ liệu MySQL/PostgreSQL, máy in, Windows Update… `Start-Service` bật, `Stop-Service` tắt, còn `Set-Service -StartupType` quyết định dịch vụ có tự chạy mỗi lần mở máy không (`Automatic`), chỉ chạy khi cần (`Manual`) hay bị khoá hẳn (`Disabled`). Mọi lệnh thay đổi trạng thái đều cần PowerShell quyền quản trị. Xem trạng thái dùng `Get-Service`; khởi động lại dùng `Restart-Service`.",
+   "lienTuong": "Như nhân viên trực ca đêm: `Start-Service` gọi họ vào làm, `Stop-Service` cho về, `Set-Service -StartupType Automatic` là xếp lịch họ tự đến làm mỗi sáng.",
+   "cuPhap": [
+    "Start-Service -Name <tên dịch vụ>",
+    "Stop-Service -Name <tên dịch vụ> [-Force]",
+    "Set-Service -Name <tên dịch vụ> -StartupType Automatic|Manual|Disabled"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Name <tên>",
+     "giai": "Tên ngắn của dịch vụ (cột Name trong `Get-Service`), vd `Spooler`, `MySQL80`, `wuauserv`."
+    },
+    {
+     "co": "-DisplayName <tên hiển thị>",
+     "giai": "Chọn theo tên dài hiển thị, vd `\"Print Spooler\"`."
+    },
+    {
+     "co": "-Force",
+     "giai": "(Stop-Service) Dừng cả dịch vụ đang có dịch vụ khác phụ thuộc vào nó."
+    },
+    {
+     "co": "-StartupType <kiểu>",
+     "giai": "(Set-Service) `Automatic`, `Manual`, `Disabled`. PowerShell 7 có thêm `AutomaticDelayedStart`."
+    },
+    {
+     "co": "-PassThru",
+     "giai": "In ra đối tượng dịch vụ sau khi thao tác để xem trạng thái mới."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm tên dịch vụ MySQL rồi bật nó",
+     "lenh": "Get-Service *mysql*; Start-Service -Name MySQL80",
+     "giai": "Tên dịch vụ tuỳ bản cài (MySQL80, MySQL84…) — xem cột Name trước."
+    },
+    {
+     "tieuDe": "Dừng Print Spooler (sửa lỗi kẹt lệnh in)",
+     "lenh": "Stop-Service -Name Spooler -Force -PassThru",
+     "giai": "Dừng xong có thể xoá hàng đợi in kẹt, rồi `Start-Service Spooler`.",
+     "ketQua": "Status   Name               DisplayName\n------   ----               -----------\nStopped  Spooler            Print Spooler"
+    },
+    {
+     "tieuDe": "Không cho PostgreSQL tự chạy khi mở máy",
+     "lenh": "Set-Service -Name postgresql-x64-16 -StartupType Manual",
+     "giai": "Máy khởi động nhanh hơn; khi cần học thì `Start-Service postgresql-x64-16`."
+    },
+    {
+     "tieuDe": "Liệt kê dịch vụ đang chạy",
+     "lenh": "Get-Service | Where-Object Status -eq Running | Sort-Object DisplayName",
+     "giai": "Xem máy đang chạy nền những gì."
+    },
+    {
+     "tieuDe": "Xem kiểu khởi động hiện tại",
+     "lenh": "Get-Service Spooler | Select-Object Name, Status, StartType",
+     "giai": "`StartType` cho biết Automatic/Manual/Disabled."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Service 'Print Spooler (Spooler)' cannot be started due to the following error: Cannot open Spooler service on computer '.'.",
+     "nguyenNhan": "PowerShell không chạy với quyền quản trị.",
+     "sua": "Mở PowerShell bằng \"Run as administrator\" rồi chạy lại."
+    },
+    {
+     "loi": "Cannot stop service 'X' because it has dependent services. It can only be stopped if the Force flag is set.",
+     "nguyenNhan": "Có dịch vụ khác đang phụ thuộc vào dịch vụ bạn muốn dừng.",
+     "sua": "Thêm `-Force` (các dịch vụ phụ thuộc cũng bị dừng theo)."
+    },
+    {
+     "loi": "Cannot find any service with service name 'mysql'.",
+     "nguyenNhan": "Dùng sai tên — tên dịch vụ thường có số phiên bản (MySQL80) hoặc khác tên hiển thị.",
+     "sua": "Tìm bằng `Get-Service *mysql*` hoặc `Get-Service -DisplayName *SQL*`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đặt `Disabled` cho dịch vụ hệ thống (Windows Update, Windows Defender, RPC…) theo \"mẹo tăng tốc\" trên mạng có thể làm hỏng cập nhật bảo mật hoặc khiến Windows lỗi. Chỉ tắt dịch vụ của phần mềm bạn tự cài."
+    }
+   ],
+   "meo": [
+    "Mở giao diện quản lý dịch vụ: gõ `services.msc`."
+   ],
+   "khacBiet": "Linux (systemd): `sudo systemctl start|stop|restart <dịch vụ>`, `sudo systemctl enable|disable <dịch vụ>` (tự chạy khi khởi động). macOS: `brew services start|stop <gói>` hoặc `launchctl`. cmd cổ điển: `net start/stop`, `sc config <tên> start= auto`.",
+   "lienQuan": [
+    "get-service",
+    "restart-service",
+    "sc",
+    "net",
+    "systemctl-start-stop",
+    "systemctl-enable",
+    "brew-services",
+    "service"
+   ],
+   "muonLam": [
+    "bật dịch vụ windows bằng lệnh",
+    "tắt dịch vụ windows",
+    "không cho mysql tự chạy khi mở máy",
+    "đặt dịch vụ tự khởi động cùng windows",
+    "sửa lỗi kẹt lệnh in"
+   ],
+   "tuKhoa": [
+    "start-service",
+    "stop-service",
+    "set-service",
+    "service",
+    "dịch vụ",
+    "startuptype",
+    "automatic",
+    "manual",
+    "disabled"
+   ]
+  },
+  {
+   "slug": "set-alias",
+   "ten": "Set-Alias & $PROFILE",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "moi-truong",
+   "hdh": [
+    "windows",
+    "linux",
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đặt tên tắt cho lệnh PowerShell (`ll` → `Get-ChildItem`) và lưu vào file `$PROFILE` để mỗi lần mở terminal đều có sẵn.",
+   "moTa": "`Set-Alias` tạo bí danh: một tên ngắn trỏ tới MỘT lệnh. Bí danh chỉ sống trong cửa sổ hiện tại; muốn dùng mãi thì ghi vào **`$PROFILE`** — file script PowerShell tự chạy mỗi khi mở cửa sổ mới (giống `~/.bashrc` / `~/.zshrc`). Lưu ý quan trọng: bí danh KHÔNG mang theo tham số — `Set-Alias gs \"git status\"` sẽ lỗi; muốn tắt cả lệnh lẫn tham số thì viết một `function`.",
+   "lienTuong": "Như lưu số điện thoại \"Mẹ\" thay vì nhớ 10 số; còn `$PROFILE` là cuốn danh bạ được mở sẵn mỗi khi bạn cầm máy.",
+   "cuPhap": [
+    "Set-Alias -Name <tên tắt> -Value <lệnh>",
+    "Get-Alias [-Name <tên>] [-Definition <lệnh>]",
+    "function <tên> { <lệnh> @args }",
+    "notepad $PROFILE"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Name <tên>",
+     "giai": "Tên tắt muốn đặt."
+    },
+    {
+     "co": "-Value <lệnh>",
+     "giai": "Tên lệnh/cmdlet/chương trình mà bí danh trỏ tới (chỉ tên, không kèm tham số)."
+    },
+    {
+     "co": "Get-Alias -Definition <lệnh>",
+     "giai": "Tìm mọi bí danh đang trỏ tới một lệnh, vd `Get-ChildItem` ⇒ `dir`, `gci`, `ls`."
+    },
+    {
+     "co": "$PROFILE",
+     "giai": "Biến chứa đường dẫn file profile của người dùng hiện tại, cho cửa sổ PowerShell hiện tại."
+    },
+    {
+     "co": "@args",
+     "giai": "(trong function) Chuyển tiếp mọi tham số người dùng gõ thêm vào lệnh bên trong."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đặt bí danh tạm thời",
+     "lenh": "Set-Alias -Name ll -Value Get-ChildItem",
+     "giai": "Gõ `ll` sẽ liệt kê thư mục. Đóng cửa sổ là mất."
+    },
+    {
+     "tieuDe": "Tạo file profile nếu chưa có rồi mở để sửa",
+     "lenh": "if (!(Test-Path $PROFILE)) { New-Item -Path $PROFILE -ItemType File -Force }; notepad $PROFILE",
+     "giai": "`-Force` tạo luôn thư mục cha nếu thiếu. Thêm các dòng `Set-Alias`/`function` vào file rồi lưu."
+    },
+    {
+     "tieuDe": "Tắt lệnh có kèm tham số: dùng function",
+     "lenh": "function gs { git status @args }",
+     "giai": "Gõ `gs` = `git status`; gõ `gs -s` = `git status -s`. Ghi dòng này vào `$PROFILE` để dùng lâu dài."
+    },
+    {
+     "tieuDe": "Nạp lại profile sau khi sửa (không cần mở cửa sổ mới)",
+     "lenh": ". $PROFILE",
+     "giai": "Dấu chấm và dấu cách ở đầu là \"chạy file trong phiên hiện tại\" (dot-sourcing)."
+    },
+    {
+     "tieuDe": "Xem lệnh ls thật ra là gì",
+     "lenh": "Get-Alias ls",
+     "giai": "Trên Windows `ls` là bí danh của `Get-ChildItem`.",
+     "ketQua": "CommandType     Name                                               Version    Source\n-----------     ----                                               -------    ------\nAlias           ls -> Get-ChildItem"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "gs : The term 'git status' is not recognized as the name of a cmdlet, function, script file, or operable program.",
+     "nguyenNhan": "Đặt bí danh có kèm tham số `Set-Alias gs \"git status\"` — bí danh chỉ trỏ tới một tên lệnh.",
+     "sua": "Dùng function: `function gs { git status @args }`."
+    },
+    {
+     "loi": "File ...Microsoft.PowerShell_profile.ps1 cannot be loaded because running scripts is disabled on this system.",
+     "nguyenNhan": "Chính sách thực thi mặc định của Windows chặn chạy file .ps1, kể cả profile.",
+     "sua": "`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` rồi mở lại cửa sổ."
+    },
+    {
+     "loi": "Sửa profile rồi mà PowerShell 7 không nhận",
+     "nguyenNhan": "Windows PowerShell 5.1 và PowerShell 7 dùng HAI file profile khác nhau (thư mục `WindowsPowerShell` vs `PowerShell`).",
+     "sua": "Gõ `$PROFILE` trong đúng cửa sổ bạn dùng để thấy đường dẫn của nó, rồi sửa file đó."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Đặt bí danh cho lệnh hay gõ trong dự án: `function dev { npm run dev @args }`.",
+    "Bí danh mặc định `curl`, `wget` ở Windows PowerShell 5.1 trỏ tới `Invoke-WebRequest` — gõ `curl.exe` khi muốn curl thật."
+   ],
+   "khacBiet": "bash/zsh: `alias ll='ls -la'` ghi vào `~/.bashrc` / `~/.zshrc`, bí danh bash nhận được cả tham số. cmd cổ điển dùng `doskey ll=dir $*` (không tự lưu).",
+   "lienQuan": [
+    "alias",
+    "source",
+    "set-executionpolicy",
+    "get-command",
+    "powershell-env",
+    "powershell-version",
+    "get-childitem"
+   ],
+   "muonLam": [
+    "tạo alias trong powershell",
+    "lưu alias powershell vĩnh viễn",
+    "mở file profile powershell",
+    "tạo lệnh tắt git status",
+    "xem ls trong powershell là gì"
+   ],
+   "tuKhoa": [
+    "set-alias",
+    "alias",
+    "profile",
+    "$profile",
+    "bí danh",
+    "lệnh tắt",
+    "get-alias",
+    "function"
+   ]
+  },
+  {
+   "slug": "clear-recyclebin",
+   "ten": "Clear-RecycleBin",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "don-dep",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Dọn sạch Thùng rác (Recycle Bin) của Windows bằng PowerShell — cho mọi ổ hoặc một ổ cụ thể.",
+   "moTa": "File xoá bằng phím Delete chưa biến mất mà nằm trong Thùng rác, vẫn chiếm dung lượng ổ. `Clear-RecycleBin` làm trống Thùng rác như khi chuột phải → Empty Recycle Bin. Mặc định lệnh hỏi xác nhận; thêm `-Force` để bỏ qua câu hỏi (dùng trong script dọn dẹp). Sau khi dọn, file KHÔNG khôi phục lại được bằng cách thông thường.",
+   "lienTuong": "Như đổ thùng rác trong nhà ra xe rác: trước đó còn lục lại được, đổ rồi là xong.",
+   "cuPhap": [
+    "Clear-RecycleBin [-DriveLetter <chữ ổ>] [-Force]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-DriveLetter <chữ>",
+     "giai": "Chỉ dọn Thùng rác của một ổ, vd `C`. Bỏ trống ⇒ dọn mọi ổ."
+    },
+    {
+     "co": "-Force",
+     "giai": "Không hỏi xác nhận."
+    },
+    {
+     "co": "-WhatIf",
+     "giai": "Chỉ cho biết sẽ làm gì, không xoá thật."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dọn Thùng rác (có hỏi lại)",
+     "lenh": "Clear-RecycleBin",
+     "giai": "Gõ `Y` để đồng ý."
+    },
+    {
+     "tieuDe": "Dọn Thùng rác ổ C không hỏi",
+     "lenh": "Clear-RecycleBin -DriveLetter C -Force",
+     "giai": "Dùng trong script dọn máy định kỳ."
+    },
+    {
+     "tieuDe": "Thử trước, không xoá thật",
+     "lenh": "Clear-RecycleBin -WhatIf",
+     "giai": "In ra dòng \"What if: ...\" để xác nhận lệnh nhắm đúng chỗ."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Clear-RecycleBin : The system cannot find the path specified",
+     "nguyenNhan": "Thùng rác đã trống sẵn — Windows PowerShell 5.1 báo lỗi thay vì im lặng.",
+     "sua": "Bỏ qua được; trong script thêm `-ErrorAction SilentlyContinue`."
+    },
+    {
+     "loi": "Clear-RecycleBin : The term 'Clear-RecycleBin' is not recognized ...",
+     "nguyenNhan": "Đang chạy PowerShell trên macOS/Linux (lệnh chỉ có trên Windows) hoặc Windows PowerShell quá cũ (trước 5.0).",
+     "sua": "Trên Windows cập nhật PowerShell; trên Linux/macOS xem `trash-put` / `trash-empty`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "File trong Thùng rác bị xoá VĨNH VIỄN, không khôi phục được bằng Windows. Mở Thùng rác kiểm tra trước khi chạy, nhất là với `-Force`."
+    }
+   ],
+   "meo": [
+    "Xem Thùng rác đang chiếm bao nhiêu chỗ trước khi dọn: mở `shell:RecycleBinFolder` (gõ vào hộp Run) hoặc dùng Storage Sense trong Settings → System → Storage."
+   ],
+   "khacBiet": "macOS: Finder → Empty Trash (Thùng rác nằm ở `~/.Trash`). Linux: `trash-empty` (gói trash-cli) hoặc thùng rác ở `~/.local/share/Trash`.",
+   "lienQuan": [
+    "cleanmgr",
+    "remove-item",
+    "trash-put",
+    "get-volume",
+    "clear-dnsclientcache"
+   ],
+   "muonLam": [
+    "dọn thùng rác bằng lệnh",
+    "xoá sạch recycle bin",
+    "giải phóng dung lượng ổ c",
+    "dọn rác windows bằng powershell"
+   ],
+   "tuKhoa": [
+    "clear-recyclebin",
+    "recycle bin",
+    "thùng rác",
+    "dọn rác",
+    "empty trash"
    ]
   }
  ]

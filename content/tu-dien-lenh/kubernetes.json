@@ -4133,6 +4133,10 @@
     "release",
     "values",
     "atomic"
+   ],
+   "danhMuc": "container",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {
@@ -4660,6 +4664,10 @@
     "chart",
     "kubernetes",
     "k8s"
+   ],
+   "danhMuc": "container",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {

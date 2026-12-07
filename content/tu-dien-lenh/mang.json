@@ -401,6 +401,10 @@
     "latency",
     "packet loss",
     "rtt"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1400,7 +1404,9 @@
     "xem ip của máy linux",
     "xem địa chỉ mac",
     "thêm ip cho card mạng",
-    "xem card mạng nào đang bật"
+    "xem card mạng nào đang bật",
+    "xem ip linux",
+    "xem địa chỉ ip"
    ],
    "tuKhoa": [
     "ip addr",
@@ -1408,6 +1414,10 @@
     "ip address",
     "ipv4",
     "interface"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1526,6 +1536,10 @@
     "gateway",
     "default route",
     "iproute2"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1639,6 +1653,10 @@
     "veth",
     "up down",
     "nic"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1841,6 +1859,10 @@
     "interface",
     "ip address",
     "en0"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1961,6 +1983,10 @@
     "wifi",
     "static ip",
     "connection"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2795,6 +2821,10 @@
     "dns cache",
     "flush dns",
     "127.0.0.53"
+   ],
+   "danhMuc": "mang-ip",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {

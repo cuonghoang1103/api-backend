@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Build frontend trong git worktree của agent làm đầy ổ Mac (ENOSPC) + hết heap ở 8 GB
+- **Triệu chứng:** `next build` cho trang Từ điển lệnh trong worktree `.claude/worktrees/agent-*`: lần 1 chết `FATAL ERROR: Ineffective mark-compacts near heap limit` với `--max-old-space-size=8192`; lần 2 (12288) in `Caching failed for pack: Error: ENOSPC: no space left on device` — ổ Mac còn **218 MB**.
+- **Nguyên nhân:** mỗi worktree dựng `.next/` riêng, trong đó `.next/cache` (webpack) nặng **7,3 GB** sau một lần build; ổ vốn đã 99% (video, worktree khác). Heap: bản build hiện cần > 8 GB, đúng như `frontend/Dockerfile` ghi (deploy-nha truyền `NODE_HEAP_MB=12288`).
+- **Cách sửa:** xoá `frontend/.next/cache` của worktree ngay sau khi build (ổ về 11–12 GB trống); build lại bằng `NODE_OPTIONS=--max-old-space-size=12288`. Build vẫn xanh vì lỗi ghi cache webpack chỉ là cảnh báo.
+- **Ảnh hưởng:** vài phút ổ gần như đầy — mọi tiến trình khác trên Mac (render, đồng bộ, phiên Claude khác) có thể hỏng ghi file cùng lúc.
+- **Bài học:** build frontend trong worktree ⇒ `df -h` trước, dùng heap 12288 như Dockerfile, và **xoá `.next/cache` ngay khi build xong** (`rm -rf frontend/.next/cache`); đừng để worktree agent giữ 7 GB cache.
+
 ### 01/12/2026 — IELTS Tập 1 — người học từ số 0 không theo được: bài tập Ngày 1–3 đòi ngữ pháp chưa dạy
 - **Triệu chứng:** soát lộ trình tiếng Anh cho người học "gần như bằng 0": Tập 1 Ngày 1 vào thẳng câu S-V-O/C/A + Writing Task 2, không có bài số đếm, không dạy to be/phiên âm trước khi dùng; bài tập Ngày 1–3 bắt dịch/chọn câu ở quá khứ đơn ("Họ gọi cho tôi tối qua", "posted up", "checked in" — dạy ở Ngày 9), so sánh hơn (Ngày 7), câu hỏi quá khứ, will. Cụm "post up" không tự nhiên.
 - **Nguyên nhân:** `ielts/data.ts:550,864,866` + `ielts/ngay/ngay3.ts:161,206,246,411,601,1034` — câu mẫu/bài tập viết theo sách mà không đối chiếu "đã dạy tới đâu"; khoá không có chặng nền nào trước Tập 1 (Giao tiếp 30 ngày cũng bắt đầu ở A2).

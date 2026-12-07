@@ -18,16 +18,35 @@ export interface Lenh {
   tomTat: string; moTa: string; lienTuong?: string; cuPhap: string[];
   tuyChon: TuyChonLenh[]; viDu: ViDuLenh[]; loiHayGap: LoiLenh[]; canhBao: CanhBaoLenh[];
   meo?: string[]; khacBiet?: string; lienQuan: string[]; muonLam: string[]; tuKhoa: string[];
+  /** Danh mục con trong nhóm hub (vd "Cài thư viện" → `python`). */
+  danhMuc?: string;
+  /** Nhóm phụ — lệnh cũng hiện ở các nhóm này. */
+  nhomPhu?: string[];
 }
-export interface NhomLenh { id: string; ten: string; icon: string; moTa: string; thuTu: number; so: number }
+export interface DanhMucNhom { id: string; ten: string; icon?: string; moTa?: string }
+export interface NhomLenh { id: string; ten: string; icon: string; moTa: string; thuTu: number; so: number; danhMuc?: DanhMucNhom[]; xepTheoHdh?: boolean }
 export interface MucChiMuc {
   slug: string; ten: string; nhom: string; hdh: HeDieuHanh[]; muc: MucDo; tomTat: string;
-  muonLam: string[]; tuKhoa: string[]; nguyHiem: boolean; viDu: string;
+  muonLam: string[]; tuKhoa: string[]; nguyHiem: boolean; viDu: string; danhMuc?: string; nhomPhu?: string[];
+}
+
+/** Lệnh có thuộc nhóm `id` không — nhóm chính HOẶC nhóm phụ (bản sao của backend `thuocNhom`). */
+export function thuocNhom(m: { nhom: string; nhomPhu?: string[] }, id: string): boolean {
+  return m.nhom === id || !!m.nhomPhu?.includes(id);
 }
 export interface ChiMucTuDien { phienBan: string; nhom: NhomLenh[]; lenh: MucChiMuc[]; lenhCuaNgay: string | null }
 export interface ChiTietLenh {
-  lenh: Lenh; nhom: NhomLenh | null; lienQuan: MucChiMuc[]; baiHoc: BaiHocLienKet[];
+  lenh: Lenh; nhom: NhomLenh | null;
+  /** Nhóm phụ + danh mục con (backend từ 08/12/2026; bản cũ không có ⇒ tuỳ chọn). */
+  nhomPhu?: NhomLenh[]; danhMuc?: (DanhMucNhom & { nhom: string }) | null; lienQuan: MucChiMuc[]; baiHoc: BaiHocLienKet[];
   truoc: MucChiMuc | null; sau: MucChiMuc | null;
+}
+
+/** Dấu nhắc terminal hợp với lệnh: PowerShell `PS>`, cmd `>`, còn lại `$`. */
+export function nhacCuaMuc(m: { nhom: string; nhomPhu?: string[]; hdh: HeDieuHanh[] }): string {
+  if (thuocNhom(m, 'cmd')) return '>';
+  if (thuocNhom(m, 'powershell') || (m.hdh.length === 1 && m.hdh[0] === 'windows')) return 'PS>';
+  return '$';
 }
 
 export const TEN_HDH: Record<HeDieuHanh, string> = { linux: 'Linux', macos: 'macOS', windows: 'Windows' };
@@ -101,7 +120,7 @@ export interface BoLoc { nhom?: string; hdh?: string; muc?: string; chiLuu?: Set
 
 export function timLenh(ds: MucChiMuc[], qGoc: string, loc: BoLoc = {}): MucChiMuc[] {
   const q = chuanHoa(qGoc).slice(0, 120);
-  const qua = ds.filter((m) => (!loc.nhom || m.nhom === loc.nhom)
+  const qua = ds.filter((m) => (!loc.nhom || thuocNhom(m, loc.nhom))
     && (!loc.hdh || m.hdh.includes(loc.hdh as HeDieuHanh))
     && (!loc.muc || m.muc === loc.muc)
     && (!loc.chiLuu || loc.chiLuu.has(m.slug)));

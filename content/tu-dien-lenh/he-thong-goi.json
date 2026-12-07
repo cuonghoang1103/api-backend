@@ -120,6 +120,10 @@
     "x86_64",
     "arm64",
     "os"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -246,6 +250,10 @@
     "rename host",
     "static hostname",
     "os info"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -367,6 +375,10 @@
     "ip address",
     "host name",
     "node name"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -472,7 +484,9 @@
     "xem số nhân số luồng cpu",
     "kiểm tra tên chip cpu linux",
     "xem dung lượng cache cpu",
-    "kiểm tra cpu có hỗ trợ ảo hoá không"
+    "kiểm tra cpu có hỗ trợ ảo hoá không",
+    "xem cấu hình máy linux",
+    "xem cpu"
    ],
    "tuKhoa": [
     "lscpu",
@@ -482,6 +496,10 @@
     "cache",
     "hardware",
     "processor"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -605,6 +623,10 @@
     "storage",
     "uuid",
     "mountpoint"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -1847,6 +1869,10 @@
     "ip_forward",
     "proc",
     "tuning"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2089,7 +2115,8 @@
     "tắt máy tính từ terminal",
     "hẹn giờ tắt máy linux",
     "huỷ lệnh hẹn giờ tắt máy",
-    "khởi động lại server có hẹn giờ"
+    "khởi động lại server có hẹn giờ",
+    "tắt máy hẹn giờ linux"
    ],
    "tuKhoa": [
     "shutdown",
@@ -2098,6 +2125,10 @@
     "reboot",
     "schedule",
     "maintenance"
+   ],
+   "danhMuc": "nguon",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2217,6 +2248,10 @@
     "systemctl",
     "server",
     "boot"
+   ],
+   "danhMuc": "nguon",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2347,6 +2382,10 @@
     "clock",
     "systemd",
     "utc"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -2477,814 +2516,10 @@
     "epoch",
     "utc",
     "iso8601"
-   ]
-  },
-  {
-   "slug": "apt",
-   "ten": "apt",
-   "hdh": [
-    "linux"
    ],
-   "muc": "co-ban",
-   "tomTat": "Trình quản lý gói thân thiện mặc định trên Ubuntu/Debian để cập nhật, tìm kiếm, cài đặt và gỡ phần mềm.",
-   "moTa": "apt là giao diện dòng lệnh hiện đại gom những thao tác hay dùng nhất của `apt-get` và `apt-cache` vào một chỗ, kèm thanh tiến trình và màu sắc dễ nhìn cho người dùng trực tiếp trên terminal. Trước khi cài gói mới, bạn luôn chạy `sudo apt update` để cập nhật danh sách gói mới nhất từ kho phần mềm, rồi mới `sudo apt install`. Với Dockerfile hoặc script tự động, nên dùng `apt-get` vì giao diện của `apt` được thiết kế cho người tương tác.",
-   "lienTuong": "Như kho ứng dụng App Store trên điện thoại nhưng chạy bằng dòng lệnh: một lệnh làm mới danh sách, một lệnh tải cài cả ứng dụng lẫn các thư viện đi kèm.",
-   "cuPhap": [
-    "sudo apt <lệnh-con> [tuỳ chọn] [tên-gói...]"
-   ],
-   "tuyChon": [
-    {
-     "co": "update",
-     "giai": "Tải lại danh sách các gói và phiên bản mới nhất từ các kho phần mềm đã cấu hình (chưa nâng cấp gói nào)."
-    },
-    {
-     "co": "upgrade",
-     "giai": "Nâng cấp tất cả gói đã cài lên bản mới nhất mà không gỡ bỏ gói đang có."
-    },
-    {
-     "co": "full-upgrade",
-     "giai": "Nâng cấp toàn diện, cho phép cài thêm hoặc gỡ bỏ gói xung đột khi phụ thuộc thay đổi (như cập nhật nhân Linux)."
-    },
-    {
-     "co": "install <gói>",
-     "giai": "Cài đặt một hoặc nhiều gói phần mềm cùng các thư viện phụ thuộc (cũng cài được file cục bộ như `./app.deb`)."
-    },
-    {
-     "co": "remove <gói>",
-     "giai": "Gỡ bỏ gói phần mềm nhưng giữ lại các file cấu hình trong `/etc/`."
-    },
-    {
-     "co": "purge <gói>",
-     "giai": "Gỡ bỏ hoàn toàn gói phần mềm lẫn toàn bộ file cấu hình hệ thống của nó."
-    },
-    {
-     "co": "autoremove",
-     "giai": "Dọn sạch các gói thư viện phụ thuộc cũ không còn chương trình nào sử dụng."
-    },
-    {
-     "co": "search <từ-khoá>",
-     "giai": "Tìm kiếm gói trong kho theo tên và mô tả (không cần `sudo`)."
-    },
-    {
-     "co": "show <gói>",
-     "giai": "Xem thông tin chi tiết của gói: dung lượng, phụ thuộc, mô tả, nguồn kho (không cần `sudo`)."
-    },
-    {
-     "co": "-y, --yes",
-     "giai": "Tự động trả lời đồng ý (`Y`) ở mọi bước hỏi xác nhận."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Cập nhật danh sách kho và cài đặt gói jq",
-     "lenh": "sudo apt update && sudo apt install -y jq",
-     "giai": "Cặp lệnh kinh điển trên Ubuntu/Debian: làm mới chỉ mục kho trước rồi cài `jq` cùng thư viện phụ thuộc.",
-     "ketQua": "Reading package lists... Done\nBuilding dependency tree... Done\nReading state information... Done\nThe following additional packages will be installed:\n  libjq1 libonig5\nThe following NEW packages will be installed:\n  jq libjq1 libonig5\n0 upgraded, 3 newly installed, 0 to remove and 0 not upgraded."
-    },
-    {
-     "tieuDe": "Nâng cấp toàn bộ gói đã cài trên máy",
-     "lenh": "sudo apt update && sudo apt upgrade",
-     "giai": "Cập nhật các bản vá bảo mật và sửa lỗi mới nhất cho toàn bộ phần mềm đang có."
-    },
-    {
-     "tieuDe": "Tìm kiếm gói phần mềm theo tên",
-     "lenh": "apt search --names-only '^ripgrep$'",
-     "giai": "Thêm `--names-only` giúp chỉ tìm theo tên gói thay vì quét cả mô tả dài dòng."
-    },
-    {
-     "tieuDe": "Cài file .deb tải về máy kèm tự động tải phụ thuộc",
-     "lenh": "sudo apt install ./myapp.deb",
-     "giai": "Khác với `dpkg -i`, phải có `./` trước tên file để `apt` hiểu đây là file cục bộ và tự động kéo đủ gói phụ thuộc từ kho."
-    },
-    {
-     "tieuDe": "Gỡ sạch nginx cùng cấu hình và dọn gói phụ thuộc thừa",
-     "lenh": "sudo apt purge nginx nginx-common && sudo apt autoremove",
-     "giai": "Xoá gói `nginx` và `nginx-common` cùng các file cấu hình do gói quản lý trong `/etc/nginx/` (như `nginx.conf`), sau đó giải phóng các thư viện không còn dùng. Cấu hình bị xoá không khôi phục được — hãy sao lưu trước.",
-     "ketQua": "Reading package lists... Done\nBuilding dependency tree... Done\nReading state information... Done\nThe following packages will be REMOVED:\n  nginx* nginx-common*\n0 upgraded, 0 newly installed, 2 to remove and 0 not upgraded.\nAfter this operation, 1,546 kB disk space will be freed.\nDo you want to continue? [Y/n]"
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)",
-     "nguyenNhan": "Quên thêm `sudo` khi chạy các thao tác thay đổi hệ thống (`update`, `install`, `remove`).",
-     "sua": "Chạy lại lệnh với `sudo`, ví dụ `sudo apt install nginx`."
-    },
-    {
-     "loi": "E: Unable to locate package nginx",
-     "nguyenNhan": "Chưa chạy `sudo apt update` (bộ nhớ đệm kho đang trống, rất hay gặp trong Docker hoặc máy mới cài), gõ sai tên gói, hoặc chưa thêm kho ngoài.",
-     "sua": "Chạy `sudo apt update` trước rồi thử lại; dùng `apt search <từ-khoá>` để kiểm tra tên gói chính xác."
-    },
-    {
-     "loi": "Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 1842 (unattended-upgr)",
-     "nguyenNhan": "Một tiến trình `apt` khác (thường là dịch vụ cập nhật bảo mật nền `unattended-upgrades`) đang chạy.",
-     "sua": "Chờ vài chục giây cho tiến trình đó chạy xong (apt tự thử lại); không nên vội xoá file lock vì dễ làm hỏng cơ sở dữ liệu gói."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "nguy-hiem",
-     "noiDung": "`apt purge` xoá vĩnh viễn file cấu hình của gói (ví dụ `/etc/nginx/`), còn `autoremove` có thể gỡ thêm các gói bị coi là thừa. Sao lưu cấu hình cần giữ (`sudo cp -a /etc/nginx ~/nginx-backup`) và đọc kỹ danh sách trước khi nhấn `Y`."
-    },
-    {
-     "muc": "can-than",
-     "noiDung": "Luôn đọc kỹ mục `The following packages will be REMOVED:` trước khi nhấn `Y` lúc chạy `apt remove`, `apt purge` hoặc `apt full-upgrade`, vì gỡ nhầm gói lõi (như `python3`, `openssh-server`, `systemd`) có thể làm hỏng hệ điều hành hoặc mất quyền SSH."
-    }
-   ],
-   "meo": [
-    "Xem danh sách gói đang có bản cập nhật mới trước khi nâng cấp bằng `apt list --upgradable`.",
-    "Trong Dockerfile hoặc script CI/CD, hãy dùng `apt-get` thay vì `apt` để tránh cảnh báo `apt does not have a stable CLI interface`."
-   ],
-   "khacBiet": "Chỉ có trên các bản Linux họ Debian/Ubuntu (Ubuntu, Debian, Linux Mint, Pop!_OS). Trên Fedora/RHEL/Rocky dùng `dnf`; trên macOS dùng `brew install`; trên Windows dùng `winget` hoặc `choco`.",
-   "lienQuan": [
-    "apt-get",
-    "dpkg",
-    "dnf",
-    "snap",
-    "brew-install"
-   ],
-   "muonLam": [
-    "cài phần mềm trên ubuntu",
-    "cập nhật gói phần mềm debian",
-    "gỡ cài đặt phần mềm bằng dòng lệnh",
-    "dọn dẹp gói thừa trên ubuntu"
-   ],
-   "tuKhoa": [
-    "apt",
-    "ubuntu",
-    "debian",
-    "package manager",
-    "install",
-    "upgrade"
-   ]
-  },
-  {
-   "slug": "apt-get",
-   "ten": "apt-get",
-   "hdh": [
-    "linux"
-   ],
-   "muc": "co-ban",
-   "tomTat": "Công cụ quản lý gói APT ổn định giao diện cho Dockerfile, CI/CD và shell script trên Ubuntu/Debian.",
-   "moTa": "apt-get là công cụ nền tảng của hệ thống gói APT trên Debian và Ubuntu. So với lệnh `apt` thân thiện cho người gõ tay, `apt-get` giữ nguyên cú pháp và định dạng đầu ra ổn định qua nhiều năm, nên là lựa chọn bắt buộc trong Dockerfile, Ansible và các kịch bản tự động hoá. Lệnh hỗ trợ nhiều cờ tối ưu dung lượng và sửa lỗi phụ thuộc như `--no-install-recommends` và `-f`.",
-   "lienTuong": "Nếu `apt` là quầy giao dịch thân thiện cho khách lẻ, thì `apt-get` là cổng API tự động hoá dành cho robot và dây chuyền nhà máy vì không bao giờ tự ý đổi mẫu biểu.",
-   "cuPhap": [
-    "sudo apt-get [tuỳ chọn] <lệnh-con> [tên-gói...]"
-   ],
-   "tuyChon": [
-    {
-     "co": "update",
-     "giai": "Cập nhật danh sách chỉ mục gói từ các kho cấu hình trong `/etc/apt/sources.list*`."
-    },
-    {
-     "co": "install <gói>",
-     "giai": "Cài đặt mới hoặc nâng cấp các gói chỉ định."
-    },
-    {
-     "co": "upgrade / dist-upgrade",
-     "giai": "`upgrade` nâng cấp gói hiện có không gỡ gói cũ; `dist-upgrade` xử lý luôn thay đổi phụ thuộc phức tạp."
-    },
-    {
-     "co": "remove / purge",
-     "giai": "`remove` gỡ gói và giữ cấu hình; `purge` xoá cả file cấu hình."
-    },
-    {
-     "co": "autoremove / clean",
-     "giai": "`autoremove` xoá gói phụ thuộc thừa; `clean` xoá sạch các file `.deb` đã tải về trong `/var/cache/apt/archives/`."
-    },
-    {
-     "co": "-y, --yes",
-     "giai": "Tự động xác nhận đồng ý mọi câu hỏi (bắt buộc trong Dockerfile/CI)."
-    },
-    {
-     "co": "--no-install-recommends",
-     "giai": "Chỉ cài phụ thuộc bắt buộc, bỏ qua gói gợi ý — giúp giảm mạnh dung lượng Docker image."
-    },
-    {
-     "co": "-f, --fix-broken",
-     "giai": "Tự động sửa lỗi thiếu hoặc xung đột gói phụ thuộc (hay dùng ngay sau `dpkg -i`)."
-    },
-    {
-     "co": "-s, --simulate",
-     "giai": "Chạy thử mô phỏng (dry-run), chỉ in những gì sẽ cài/gỡ mà không thay đổi hệ thống thật."
-    },
-    {
-     "co": "-q, --quiet",
-     "giai": "Giảm bớt thanh tiến trình để log CI gọn gàng (`-qq` chỉ in lỗi)."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Cài gói gọn nhẹ chuẩn Dockerfile trên Ubuntu/Debian",
-     "lenh": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*",
-     "giai": "Dạng dùng trong một lệnh `RUN` của Dockerfile (chạy với quyền root; trên máy thật phải thêm `sudo`). Biến `DEBIAN_FRONTEND=noninteractive` đặt ngay trước `apt-get install` để tắt hộp thoại tương tác, `--no-install-recommends` bỏ gói gợi ý, và xoá cache danh sách gói ngay trong cùng tầng image để tiết kiệm dung lượng. Trên máy thật, sau lệnh này phải chạy lại `apt-get update` mới cài được gói khác."
-    },
-    {
-     "tieuDe": "Sửa lỗi thiếu gói phụ thuộc sau khi cài file .deb thủ công",
-     "lenh": "sudo apt-get install -f",
-     "giai": "Tự động tìm và tải các thư viện còn thiếu để hoàn tất cấu hình gói bị lỗi phụ thuộc.",
-     "ketQua": "Reading package lists... Done\nBuilding dependency tree... Done\nReading state information... Done\nCorrecting dependencies... Done\nThe following additional packages will be installed:\n  libcurl4t64\nThe following NEW packages will be installed:\n  libcurl4t64\n0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded."
-    },
-    {
-     "tieuDe": "Chạy thử mô phỏng nâng cấp trước khi làm thật",
-     "lenh": "apt-get upgrade -s",
-     "giai": "Xem trước toàn bộ gói sẽ bị thay đổi (mỗi dòng bắt đầu bằng `Inst`/`Conf`/`Remv`) mà không cần `sudo` và không đụng vào hệ thống."
-    },
-    {
-     "tieuDe": "Xoá bộ nhớ đệm file .deb để giải phóng ổ đĩa",
-     "lenh": "sudo apt-get clean && du -sh /var/cache/apt/archives",
-     "giai": "Hữu ích khi phân vùng `/` gần đầy 100% do tích tụ hàng trăm MB file `.deb` cũ.",
-     "ketQua": "8.0K\t/var/cache/apt/archives"
-    },
-    {
-     "tieuDe": "Gỡ sạch gói cùng cấu hình và dọn thư viện thừa",
-     "lenh": "sudo apt-get purge apache2 && sudo apt-get autoremove",
-     "giai": "Gỡ gói `apache2` cùng cấu hình trong `/etc/apache2/` rồi dọn thư viện thừa. Chạy `apt-get -s purge apache2` để xem trước; trong script không tương tác mới thêm `-y` sau khi đã kiểm tra danh sách gói bị gỡ."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).",
-     "nguyenNhan": "Cài một file `.deb` bằng `dpkg -i` nhưng thiếu thư viện phụ thuộc, hoặc quá trình nâng cấp trước đó bị ngắt giữa chừng.",
-     "sua": "Chạy `sudo apt-get install -f` để APT tự cài bù các phụ thuộc còn thiếu."
-    },
-    {
-     "loi": "debconf: unable to initialize frontend: Dialog",
-     "nguyenNhan": "Chạy `apt-get install` trong Docker build hoặc CI không có terminal tương tác, gặp gói yêu cầu chọn múi giờ/cấu hình (như `tzdata`).",
-     "sua": "Đặt `DEBIAN_FRONTEND=noninteractive` trước lệnh `apt-get install -y` (tránh dùng `ENV` cố định trong Dockerfile, nên truyền theo từng lệnh `RUN`)."
-    },
-    {
-     "loi": "E: Could not get lock /var/lib/apt/lists/lock. It is held by process 1234 (apt-get)",
-     "nguyenNhan": "Một tiến trình `apt`/`apt-get` khác đang cập nhật kho phần mềm cùng lúc.",
-     "sua": "Chờ tiến trình kia hoàn tất rồi chạy lại. Với `install`/`upgrade` trong script có thể thêm `-o DPkg::Lock::Timeout=60` để tự chờ tối đa 60 giây (tuỳ chọn này không áp dụng cho `apt-get update`)."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "nguy-hiem",
-     "noiDung": "`apt-get purge` xoá vĩnh viễn file cấu hình của gói (ví dụ `/etc/apache2/`) và `autoremove` có thể gỡ thêm gói bị coi là thừa. Sao lưu cấu hình cần giữ và xem trước bằng `-s` trước khi chạy, nhất là khi định thêm `-y`."
-    },
-    {
-     "muc": "can-than",
-     "noiDung": "Cờ `-y` bỏ qua mọi bước hỏi xác nhận; kết hợp `-y` với `remove`, `purge` hoặc `dist-upgrade` có thể âm thầm gỡ nhiều gói quan trọng. Hãy chạy thử với `-s` (`--simulate`) trước khi đưa vào script."
-    }
-   ],
-   "meo": [
-    "Trong Dockerfile, luôn gộp `apt-get update` và `apt-get install` trong CÙNG MỘT lệnh `RUN` để tránh Docker cache tầng `update` cũ gây lỗi `404 Not Found` sau này.",
-    "Muốn tải file `.deb` về máy mà không cài đặt (để mang sang máy offline), dùng `apt-get download <tên-gói>`."
-   ],
-   "khacBiet": "Chỉ có trên các bản Linux họ Debian/Ubuntu. Để gõ tương tác hằng ngày thì dùng `apt`; để viết Dockerfile/script thì ưu tiên `apt-get`. Trên Fedora/RHEL dùng `dnf`.",
-   "lienQuan": [
-    "apt",
-    "dpkg",
-    "dnf",
-    "docker-build",
-    "snap"
-   ],
-   "muonLam": [
-    "cài gói phần mềm trong dockerfile",
-    "sửa lỗi thiếu phụ thuộc apt",
-    "xoá cache apt để giải phóng ổ đĩa",
-    "cài gói không kèm recommends trên ubuntu"
-   ],
-   "tuKhoa": [
-    "apt-get",
-    "dockerfile",
-    "debian",
-    "ubuntu",
-    "fix-broken",
-    "noninteractive"
-   ]
-  },
-  {
-   "slug": "dpkg",
-   "ten": "dpkg",
-   "hdh": [
-    "linux"
-   ],
-   "muc": "trung-cap",
-   "tomTat": "Trình quản lý gói mức thấp của Debian/Ubuntu để cài file .deb cục bộ, tra cứu file thuộc gói nào và sửa cấu hình gói lỗi.",
-   "moTa": "dpkg là động cơ nằm bên dưới `apt` và `apt-get`, trực tiếp giải nén, cài đặt, gỡ bỏ và theo dõi cơ sở dữ liệu của từng gói `.deb` trên hệ thống. Khác với `apt`, `dpkg` không biết kết nối kho mạng để tự tải thư viện phụ thuộc. Kỹ sư Linux dùng `dpkg` rất nhiều để tra xem một file nhị phân đến từ gói nào (`-S`), xem gói đó đã cài những file gì (`-L`), hoặc cứu hệ thống khi quá trình cập nhật bị đứt giữa chừng (`--configure -a`).",
-   "lienTuong": "Nếu `apt` là người quản lý kho biết đặt thêm linh kiện từ nhà cung cấp khi thiếu, thì `dpkg` là người thợ trực tiếp mở thùng linh kiện `.deb` có sẵn trên tay để lắp vào máy và ghi sổ kiểm kê.",
-   "cuPhap": [
-    "dpkg [tuỳ chọn] <hành-động> <file.deb|tên-gói>"
-   ],
-   "tuyChon": [
-    {
-     "co": "-i, --install <file.deb>",
-     "giai": "Cài đặt một file `.deb` có sẵn trên đĩa (không tự tải gói phụ thuộc còn thiếu)."
-    },
-    {
-     "co": "-r, --remove <gói>",
-     "giai": "Gỡ bỏ gói đã cài nhưng giữ lại file cấu hình."
-    },
-    {
-     "co": "-P, --purge <gói>",
-     "giai": "Gỡ bỏ hoàn toàn gói cùng mọi file cấu hình của nó."
-    },
-    {
-     "co": "-l, --list [mẫu]",
-     "giai": "Liệt kê các gói đã cài (hoặc khớp mẫu wildcard), kèm trạng thái (ví dụ `ii` nghĩa là đã cài hoàn chỉnh)."
-    },
-    {
-     "co": "-L, --listfiles <gói>",
-     "giai": "Liệt kê toàn bộ đường dẫn file mà gói đó đã cài lên hệ thống."
-    },
-    {
-     "co": "-S, --search <đường-dẫn>",
-     "giai": "Tìm xem một file cụ thể trên máy thuộc về gói đã cài nào."
-    },
-    {
-     "co": "-s, --status <gói>",
-     "giai": "Xem trạng thái và thông tin chi tiết (phụ thuộc, kiến trúc, mô tả) của gói đã cài."
-    },
-    {
-     "co": "--configure -a",
-     "giai": "Hoàn tất bước cấu hình cho tất cả gói mới giải nén dở dang sau sự cố mất điện hoặc đứt SSH."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Tìm xem một file lệnh thuộc về gói phần mềm nào",
-     "lenh": "dpkg -S /usr/bin/jq",
-     "giai": "Rất hữu ích khi điều tra nguồn gốc một chương trình hoặc thư viện đang có trên máy chủ.",
-     "ketQua": "jq: /usr/bin/jq"
-    },
-    {
-     "tieuDe": "Xem các file mà một gói đã cài đặt (5 dòng đầu)",
-     "lenh": "dpkg -L jq | head -n 5",
-     "giai": "Biết ngay file chạy, file cấu hình, tài liệu man của gói nằm ở những thư mục nào; `head -n 5` chỉ cắt bớt danh sách dài.",
-     "ketQua": "/.\n/usr\n/usr/bin\n/usr/bin/jq\n/usr/share"
-    },
-    {
-     "tieuDe": "Cài đặt file .deb tải về và tự động bù phụ thuộc",
-     "lenh": "sudo dpkg -i ./myapp.deb || sudo apt-get install -f",
-     "giai": "Nếu `dpkg -i` báo thiếu thư viện phụ thuộc, vế sau (`apt-get install -f`) sẽ tự động kéo đủ và hoàn tất cài đặt."
-    },
-    {
-     "tieuDe": "Khắc phục hệ thống gói bị treo dở sau khi mất kết nối lúc nâng cấp",
-     "lenh": "sudo dpkg --configure -a",
-     "giai": "Chạy tiếp phần thiết lập của các gói bị gián đoạn để `apt` hoạt động bình thường trở lại."
-    },
-    {
-     "tieuDe": "Liệt kê các gói liên quan đến nginx đã cài trên máy",
-     "lenh": "dpkg -l 'nginx*'",
-     "giai": "Kiểm tra nhanh trạng thái cài đặt (`ii` là đã cài xong, `rc` là đã gỡ nhưng còn giữ file cấu hình)."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "dpkg: error processing package myapp (--install):\n dependency problems - leaving unconfigured",
-     "nguyenNhan": "Gói `.deb` cần các thư viện khác chưa có sẵn trên máy, mà `dpkg` không tự tải từ kho mạng.",
-     "sua": "Chạy ngay `sudo apt-get install -f` để tải bù phụ thuộc, hoặc từ đầu hãy cài bằng `sudo apt install ./myapp.deb`."
-    },
-    {
-     "loi": "E: dpkg was interrupted, you must manually run 'sudo dpkg --configure -a' to correct the problem.",
-     "nguyenNhan": "Lần cài đặt/nâng cấp trước bị dừng đột ngột (tắt máy, nhấn Ctrl+C hoặc rớt mạng giữa chừng).",
-     "sua": "Chạy đúng lệnh được gợi ý: `sudo dpkg --configure -a`."
-    },
-    {
-     "loi": "dpkg: error: dpkg frontend lock was locked by another process with pid 1234",
-     "nguyenNhan": "Đang có tiến trình `apt` hoặc `dpkg` khác chạy song song.",
-     "sua": "Chờ tiến trình kia chạy xong (kiểm tra bằng `ps aux | grep -E 'apt|dpkg'`)."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "Tránh dùng các cờ ép buộc như `--force-all` hoặc `--force-depends` trừ khi bạn hiểu rõ hậu quả; chúng bỏ qua kiểm tra phụ thuộc và có thể khiến cơ sở dữ liệu gói bị hỏng rất khó sửa."
-    }
-   ],
-   "meo": [
-    "Muốn cài file `.deb` có tự động xử lý phụ thuộc luôn trong một bước, trên hệ thống hiện đại hãy dùng `sudo apt install ./file.deb` thay cho `dpkg -i`.",
-    "Chạy `dpkg --print-architecture` để biết nhanh kiến trúc CPU của hệ thống (`amd64` hay `arm64`) trước khi tải bản `.deb` tương ứng."
-   ],
-   "khacBiet": "Chỉ có trên các bản Linux họ Debian/Ubuntu. Trên hệ thống họ RPM (Fedora/RHEL/Rocky), lệnh tương đương mức thấp là `rpm` (ví dụ `rpm -qf` tương đương `dpkg -S`, `rpm -ql` tương đương `dpkg -L`).",
-   "lienQuan": [
-    "apt",
-    "apt-get",
-    "dnf",
-    "which",
-    "update-alternatives"
-   ],
-   "muonLam": [
-    "cài file deb trên ubuntu",
-    "kiểm tra file thuộc gói nào trên linux",
-    "xem gói đã cài những file gì",
-    "sửa lỗi dpkg was interrupted"
-   ],
-   "tuKhoa": [
-    "dpkg",
-    "deb",
-    "debian",
-    "ubuntu",
-    "package",
-    "configure"
-   ]
-  },
-  {
-   "slug": "dnf",
-   "ten": "dnf",
-   "hdh": [
-    "linux"
-   ],
-   "muc": "co-ban",
-   "tomTat": "Trình quản lý gói mặc định trên Fedora, RHEL, Rocky Linux và AlmaLinux (thay thế cho yum).",
-   "moTa": "dnf là công cụ cài đặt, nâng cấp, tìm kiếm và gỡ bỏ các gói RPM trên dòng Linux doanh nghiệp và Fedora, thay thế cho `yum` cũ với tốc độ nhanh hơn và bộ giải quyết phụ thuộc chính xác hơn. Điểm đặc biệt tiện lợi của `dnf` là tự động cập nhật dữ liệu kho khi cần (không phải gõ lệnh update riêng trước khi install) và có lệnh `dnf history` giúp xem lại hoặc hoàn tác (undo) một đợt cài đặt vừa thực hiện.",
-   "lienTuong": "Như kho ứng dụng có sẵn sổ nhật ký giao dịch: cài món nào cũng tự kéo đủ phụ kiện đi kèm, và nếu lỡ cài nhầm thì lật sổ ra bấm hoàn tác nguyên đợt đó.",
-   "cuPhap": [
-    "sudo dnf [tuỳ chọn] <lệnh-con> [tên-gói...]"
-   ],
-   "tuyChon": [
-    {
-     "co": "install <gói>",
-     "giai": "Tải và cài đặt một hoặc nhiều gói RPM cùng toàn bộ phụ thuộc."
-    },
-    {
-     "co": "upgrade",
-     "giai": "Nâng cấp tất cả gói đã cài (hoặc gói chỉ định) lên phiên bản mới nhất (`update` là tên gọi tương đương)."
-    },
-    {
-     "co": "remove <gói>",
-     "giai": "Gỡ bỏ gói và các gói khác đang phụ thuộc vào nó."
-    },
-    {
-     "co": "search <từ-khoá>",
-     "giai": "Tìm kiếm gói trong các kho đang bật theo tên và mô tả ngắn (không cần `sudo`)."
-    },
-    {
-     "co": "info <gói>",
-     "giai": "Xem thông tin chi tiết của gói: dung lượng, kho nguồn, giấy phép, mô tả."
-    },
-    {
-     "co": "provides <đường-dẫn>",
-     "giai": "Tìm xem gói nào trong kho cung cấp một lệnh hoặc file cụ thể, ngay cả khi chưa cài (ví dụ `dnf provides '*/semanage'`)."
-    },
-    {
-     "co": "autoremove",
-     "giai": "Gỡ bỏ các gói phụ thuộc từng được cài tự động nay không còn gói nào cần."
-    },
-    {
-     "co": "history",
-     "giai": "Xem lịch sử các lần cài/nâng cấp/gỡ gói; hỗ trợ `sudo dnf history undo <ID>` để hoàn tác."
-    },
-    {
-     "co": "clean all",
-     "giai": "Xoá sạch cache dữ liệu kho và các file RPM tạm để giải phóng đĩa hoặc ép tải lại metadata."
-    },
-    {
-     "co": "-y, --assumeyes",
-     "giai": "Tự động trả lời đồng ý cho mọi câu hỏi xác nhận."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Tìm kiếm gói phần mềm trong kho",
-     "lenh": "dnf search jq",
-     "giai": "Tìm chính xác tên gói `jq` trước khi cài đặt (không cần `sudo`). Output dưới đây theo định dạng dnf4 của RHEL/Rocky/Alma; Fedora 41 trở lên dùng dnf5 nên trình bày khác.",
-     "ketQua": "Last metadata expiration check: 0:12:04 ago on Mon 30 Nov 2026 09:02:10 AM +07.\n========================= Name Exactly Matched: jq ==========================\njq.x86_64 : Command-line JSON processor\n======================== Name & Summary Matched: jq =========================\njq-devel.x86_64 : Development files for jq"
-    },
-    {
-     "tieuDe": "Cài đặt gói phần mềm",
-     "lenh": "sudo dnf install -y nginx",
-     "giai": "Tự động cập nhật metadata kho nếu đã hết hạn và cài `nginx` kèm phụ thuộc."
-    },
-    {
-     "tieuDe": "Xem danh sách các kho phần mềm đang bật",
-     "lenh": "dnf repolist",
-     "giai": "Kiểm tra nhanh máy chủ đang kết nối tới những repository nào (như `baseos`, `appstream`, `epel`).",
-     "ketQua": "repo id                   repo name\nappstream                 Rocky Linux - AppStream\nbaseos                    Rocky Linux - BaseOS\nextras                    Rocky Linux - Extras"
-    },
-    {
-     "tieuDe": "Tìm gói nào cung cấp một lệnh còn thiếu trên hệ thống",
-     "lenh": "dnf provides '*/dig'",
-     "giai": "Cực kỳ hữu ích khi bạn gõ một lệnh như `dig` hoặc `semanage` bị báo không tìm thấy mà không biết nó nằm trong gói tên gì (`bind-utils`)."
-    },
-    {
-     "tieuDe": "Nâng cấp toàn bộ hệ thống và dọn cache",
-     "lenh": "sudo dnf upgrade -y && sudo dnf clean all",
-     "giai": "Cập nhật tất cả bản vá bảo mật mới nhất rồi xoá file tải tạm để giữ sạch ổ đĩa."
-    },
-    {
-     "tieuDe": "Xem lịch sử cài đặt để hoàn tác nếu cần",
-     "lenh": "sudo dnf history list",
-     "giai": "Liệt kê mã ID các giao dịch gần nhất; nếu muốn quay lui giao dịch số 12, chạy `sudo dnf history undo 12`."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "Error: This command has to be run with superuser privileges (under the root user on most systems).",
-     "nguyenNhan": "Chạy thao tác cài đặt, nâng cấp hoặc gỡ gói mà thiếu `sudo`.",
-     "sua": "Thêm `sudo` vào trước lệnh, ví dụ `sudo dnf install nginx`."
-    },
-    {
-     "loi": "No match for argument: htop",
-     "nguyenNhan": "Gói cần cài không có trong kho mặc định của RHEL/Rocky/AlmaLinux mà nằm trong kho cộng đồng EPEL.",
-     "sua": "Trên Rocky/AlmaLinux bật kho EPEL bằng `sudo dnf install -y epel-release` rồi chạy lại `sudo dnf install -y htop`; trên RHEL chính hãng cài `epel-release` từ URL RPM do Fedora EPEL công bố (không có trong kho mặc định)."
-    },
-    {
-     "loi": "Errors during downloading metadata for repository 'appstream': ... Curl error (6): Couldn't resolve host name for <URL>",
-     "nguyenNhan": "Máy chủ mất mạng, sai cấu hình DNS hoặc cần khai báo proxy để ra internet.",
-     "sua": "Kiểm tra mạng/DNS bằng `ping` hoặc `dig`; nếu công ty dùng proxy, cấu hình dòng `proxy=...` trong `/etc/dnf/dnf.conf`."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "`dnf remove <gói>` sẽ gỡ luôn mọi gói khác đang phụ thuộc vào gói đó. Luôn đọc kỹ mục `Removing dependent packages:` trước khi xác nhận, đặc biệt cẩn thận khi dùng kèm cờ `-y`."
-    },
-    {
-     "muc": "can-than",
-     "noiDung": "`sudo dnf upgrade -y` nâng cấp toàn bộ gói không hỏi lại, có thể cập nhật kernel hoặc thư viện lõi làm dịch vụ đổi hành vi. Trên máy chủ production hãy đọc danh sách bằng `dnf check-update` trước và thử trên máy test."
-    }
-   ],
-   "meo": [
-    "Chỉ cập nhật các bản vá bảo mật mà không nâng cấp tính năng trên máy chủ RHEL/Rocky bằng `sudo dnf upgrade --security`.",
-    "Cài file `.rpm` tải sẵn về máy kèm tự động kéo phụ thuộc từ kho bằng `sudo dnf install ./myapp.rpm`."
-   ],
-   "khacBiet": "Chỉ có trên các bản Linux họ RPM (Fedora, RHEL, Rocky Linux, AlmaLinux, CentOS Stream); trên các máy này lệnh `yum` thường là liên kết trỏ thẳng sang `dnf`. Trên Ubuntu/Debian dùng `apt` / `apt-get`; trên macOS dùng `brew install`; trên Windows dùng `winget`.",
-   "lienQuan": [
-    "apt",
-    "apt-get",
-    "dpkg",
-    "snap",
-    "brew-install"
-   ],
-   "muonLam": [
-    "cài phần mềm trên fedora hoặc rocky linux",
-    "tìm gói chứa lệnh bị thiếu trên rhel",
-    "hoàn tác đợt cài đặt gói rpm",
-    "xoá cache dnf để giải phóng đĩa"
-   ],
-   "tuKhoa": [
-    "dnf",
-    "yum",
-    "rpm",
-    "fedora",
-    "rhel",
-    "rocky",
-    "package manager"
-   ]
-  },
-  {
-   "slug": "snap",
-   "ten": "snap",
-   "hdh": [
-    "linux"
-   ],
-   "muc": "co-ban",
-   "tomTat": "Quản lý gói phần mềm đóng hộp Snap của Canonical — cài đặt gọn, tự cập nhật và chạy tách biệt trong sandbox.",
-   "moTa": "snap là trình quản lý gói được cài sẵn trên Ubuntu và dùng được trên nhiều bản phân phối Linux khác. Mỗi gói snap đóng gói sẵn cả ứng dụng lẫn thư viện phụ thuộc vào một gói độc lập, chạy trong môi trường cách ly (sandbox) và tự động cập nhật nền qua dịch vụ `snapd`. Nhờ vậy phần mềm ít bị xung đột thư viện giữa các phiên bản hệ điều hành.",
-   "lienTuong": "Như mua hộp cơm phần đóng sẵn đủ cả đũa muỗng và nước chấm — mang đi đâu cũng mở ra ăn ngay mà không cần mượn đồ bếp của nhà ai.",
-   "cuPhap": [
-    "snap <lệnh-con> [tuỳ chọn] [tên-gói...]"
-   ],
-   "tuyChon": [
-    {
-     "co": "install <gói>",
-     "giai": "Tải và cài đặt một gói snap từ Snap Store (thường cần `sudo`)."
-    },
-    {
-     "co": "--classic",
-     "giai": "Dùng kèm `install` để tắt sandbox nghiêm ngặt; bắt buộc với công cụ lập trình cần truy cập toàn hệ thống như `code`, `kubectl`."
-    },
-    {
-     "co": "--channel=<kênh>",
-     "giai": "Chọn nhánh phát hành khi cài hoặc đổi kênh bằng `refresh`, ví dụ `latest/stable`, `latest/beta` hoặc `latest/edge`."
-    },
-    {
-     "co": "find <từ-khoá>",
-     "giai": "Tìm kiếm gói phần mềm có sẵn trên Snap Store."
-    },
-    {
-     "co": "list",
-     "giai": "Liệt kê các gói snap đã cài trên máy; thêm `--all` để hiện cả các bản revision cũ đang tắt."
-    },
-    {
-     "co": "refresh [gói]",
-     "giai": "Cập nhật ngay tất cả gói snap (hoặc một gói cụ thể) thay vì đợi `snapd` tự cập nhật."
-    },
-    {
-     "co": "remove <gói>",
-     "giai": "Gỡ bỏ gói snap. Mặc định `snap remove` tự lưu một snapshot dữ liệu của gói (khôi phục được bằng `snap restore`); thêm `--purge` để gỡ mà KHÔNG lưu snapshot — dữ liệu của gói mất luôn."
-    },
-    {
-     "co": "info <gói>",
-     "giai": "Xem mô tả, nhà phát hành, các kênh có sẵn và phiên bản của một gói."
-    },
-    {
-     "co": "revert <gói>",
-     "giai": "Quay lại bản revision ngay trước đó nếu bản mới cập nhật bị lỗi."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Tìm gói trên Snap Store",
-     "lenh": "snap find htop",
-     "giai": "Tìm các gói liên quan đến từ khoá `htop` cùng tên nhà phát hành và mô tả ngắn.",
-     "ketQua": "Name  Version  Publisher  Notes  Summary\nhtop  3.3.0    maxiberta  -      Interactive processes viewer"
-    },
-    {
-     "tieuDe": "Cài một gói thông thường",
-     "lenh": "sudo snap install htop",
-     "giai": "Tải và cài `htop` từ kênh mặc định `latest/stable`."
-    },
-    {
-     "tieuDe": "Cài công cụ lập trình cần quyền classic",
-     "lenh": "sudo snap install code --classic",
-     "giai": "Cài Visual Studio Code với chế độ classic để trình soạn thảo truy cập được mã nguồn và toolchain trên máy."
-    },
-    {
-     "tieuDe": "Xem danh sách gói snap đã cài",
-     "lenh": "snap list",
-     "giai": "Hiển thị tên gói, phiên bản, số revision, kênh theo dõi và nhà phát hành.",
-     "ketQua": "Name    Version   Rev    Tracking       Publisher   Notes\nbare    1.0       5      latest/stable  canonical✓  base\ncore22  20240823  1612   latest/stable  canonical✓  base\nhtop    3.3.0     4437   latest/stable  maxiberta   -"
-    },
-    {
-     "tieuDe": "Quay lại bản trước của một gói khi bản mới bị lỗi",
-     "lenh": "sudo snap revert htop",
-     "giai": "Lùi `htop` về revision ngay trước đó (chỉ được khi máy còn giữ bản cũ, xem bằng `snap list --all`). Muốn cập nhật ngay mọi gói thay vì chờ tự cập nhật thì dùng `sudo snap refresh`."
-    },
-    {
-     "tieuDe": "Gỡ gói hoàn toàn không giữ bản sao lưu",
-     "lenh": "sudo snap remove --purge htop",
-     "giai": "Gỡ `htop` mà không tạo snapshot dữ liệu như mặc định, nên giải phóng dung lượng ngay — đổi lại dữ liệu/cấu hình của gói mất hẳn, không khôi phục được."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "error: This revision of snap \"code\" was published using classic confinement and thus may perform arbitrary system changes outside of the security sandbox that snaps are usually confined to, which may put your system at risk.",
-     "nguyenNhan": "Gói này cần truy cập tài nguyên hệ thống bên ngoài sandbox nên `snap` chặn mặc định để bạn tự xác nhận.",
-     "sua": "Kiểm tra đúng nhà phát hành chính chủ rồi chạy lại với cờ `--classic`: `sudo snap install code --classic`."
-    },
-    {
-     "loi": "error: cannot communicate with server: Post \"http://localhost/v2/snaps/...\": dial unix /run/snapd.socket: connect: no such file or directory",
-     "nguyenNhan": "Dịch vụ nền `snapd` chưa chạy (thường gặp trên distro không cài sẵn snap hoặc bên trong Docker container không có systemd).",
-     "sua": "Bật dịch vụ bằng `sudo systemctl enable --now snapd.socket`. Trong Docker container, hãy dùng `apt` thay cho `snap`."
-    },
-    {
-     "loi": "error: access denied (try with sudo)",
-     "nguyenNhan": "Chạy lệnh cài, gỡ hoặc cập nhật gói mà quên cấp quyền quản trị `sudo`.",
-     "sua": "Thêm `sudo` vào trước lệnh, ví dụ `sudo snap install htop`."
-    }
-   ],
-   "canhBao": [
-    {
-     "muc": "can-than",
-     "noiDung": "`snap remove --purge` xoá luôn dữ liệu và cấu hình của gói mà không để lại snapshot khôi phục. Với gói chứa dữ liệu quan trọng (vd cơ sở dữ liệu cài bằng snap), hãy chạy `sudo snap save <gói>` trước hoặc bỏ `--purge`."
-    }
-   ],
-   "meo": [
-    "Xem và quản lý quyền truy cập (camera, thư mục ngoài, mạng) của một gói bằng `snap connections <tên-gói>`.",
-    "Mặc định snap giữ tối đa 2 revision của mỗi gói (bản đang dùng + 1 bản cũ) để hỗ trợ `revert`; xem các bản này bằng `snap list --all`."
-   ],
-   "khacBiet": "Chỉ có trên Linux (mặc định trên Ubuntu). Trên macOS dùng `brew install` (Homebrew), trên Windows dùng `winget` hoặc `choco`.",
-   "lienQuan": [
-    "flatpak",
-    "apt",
-    "dpkg",
-    "dnf",
-    "systemctl-status"
-   ],
-   "muonLam": [
-    "cài phần mềm bằng snap",
-    "xem danh sách gói snap đã cài",
-    "cập nhật gói snap",
-    "gỡ bỏ gói snap",
-    "quay lại phiên bản snap cũ"
-   ],
-   "tuKhoa": [
-    "snap",
-    "snapd",
-    "package manager",
-    "ubuntu",
-    "sandbox",
-    "classic"
-   ]
-  },
-  {
-   "slug": "flatpak",
-   "ten": "flatpak",
-   "hdh": [
-    "linux"
-   ],
-   "muc": "co-ban",
-   "tomTat": "Cài và chạy ứng dụng desktop Linux đóng gói độc lập trong sandbox, hoạt động thống nhất trên mọi bản phân phối.",
-   "moTa": "flatpak là hệ thống phân phối ứng dụng desktop phổ biến trên Linux (Fedora, Ubuntu, Linux Mint, Arch...), thường kết hợp với kho Flathub. Mỗi ứng dụng chạy trong môi trường cách ly (sandbox), chia sẻ các bộ runtime chung để tiết kiệm dung lượng và có thể cài riêng cho từng người dùng mà không cần quyền root. Tên ứng dụng dùng định dạng định danh ngược (Application ID) như `org.videolan.VLC`.",
-   "lienTuong": "Như một trung tâm thương mại có gian hàng riêng cho từng thương hiệu — vào tỉnh thành nào (distro nào) thì bố cục và cách vận hành vẫn y hệt nhau.",
-   "cuPhap": [
-    "flatpak <lệnh-con> [tuỳ chọn] [đối-số...]"
-   ],
-   "tuyChon": [
-    {
-     "co": "install [remote] <app-id>",
-     "giai": "Cài ứng dụng từ kho (thường là `flathub`); thêm `--user` để chỉ cài cho user hiện tại không cần `sudo`."
-    },
-    {
-     "co": "search <từ-khoá>",
-     "giai": "Tìm ứng dụng trên các kho Flatpak đã thêm vào máy."
-    },
-    {
-     "co": "list",
-     "giai": "Liệt kê ứng dụng và runtime đã cài; thêm `--app` để chỉ hiện ứng dụng."
-    },
-    {
-     "co": "run <app-id>",
-     "giai": "Khởi chạy ứng dụng Flatpak từ terminal theo Application ID."
-    },
-    {
-     "co": "update [app-id]",
-     "giai": "Cập nhật toàn bộ ứng dụng và runtime Flatpak (hoặc chỉ một gói cụ thể)."
-    },
-    {
-     "co": "uninstall <app-id>",
-     "giai": "Gỡ ứng dụng; thêm `--delete-data` để xoá dữ liệu cấu hình, hoặc dùng `uninstall --unused` để dọn runtime thừa."
-    },
-    {
-     "co": "remote-add",
-     "giai": "Thêm kho ứng dụng mới (thường dùng kèm `--if-not-exists` để tránh lỗi nếu kho đã tồn tại)."
-    },
-    {
-     "co": "override",
-     "giai": "Thay đổi quyền sandbox của ứng dụng, ví dụ cấp quyền truy cập thư mục bằng `--filesystem=...`."
-    }
-   ],
-   "viDu": [
-    {
-     "tieuDe": "Thêm kho Flathub lần đầu tiên",
-     "lenh": "flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
-     "giai": "Đăng ký kho Flathub chính thức cho toàn hệ thống (có thể hỏi mật khẩu quản trị); cờ `--if-not-exists` giúp chạy lại nhiều lần không báo lỗi. Muốn cài kiểu `--user` thì thêm kho cho riêng mình: `flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`."
-    },
-    {
-     "tieuDe": "Tìm ứng dụng trên Flathub",
-     "lenh": "flatpak search vlc",
-     "giai": "Tra cứu chính xác cột `Application ID` để dùng cho lệnh cài đặt.",
-     "ketQua": "Name  Description                                   Application ID    Version  Branch  Remotes\nVLC   VLC media player, the open-source multimedia  org.videolan.VLC  3.0.21   stable  flathub"
-    },
-    {
-     "tieuDe": "Cài ứng dụng chỉ cho tài khoản hiện tại",
-     "lenh": "flatpak install --user flathub org.videolan.VLC",
-     "giai": "Cài VLC vào thư mục người dùng (`~/.local/share/flatpak`), không cần quyền `sudo`. Cần kho `flathub` đã được thêm ở mức người dùng (`remote-add --user`); nếu chỉ thêm cho hệ thống thì bỏ `--user` đi."
-    },
-    {
-     "tieuDe": "Liệt kê các ứng dụng Flatpak đã cài",
-     "lenh": "flatpak list --app",
-     "giai": "Chỉ hiển thị các ứng dụng desktop, ẩn bớt danh sách runtime hệ thống.",
-     "ketQua": "Name  Application ID      Version  Branch  Installation\nGIMP  org.gimp.GIMP       2.10.38  stable  system\nVLC   org.videolan.VLC    3.0.21   stable  user"
-    },
-    {
-     "tieuDe": "Chạy ứng dụng từ terminal và xem log lỗi",
-     "lenh": "flatpak run org.videolan.VLC",
-     "giai": "Khởi động VLC trực tiếp từ dòng lệnh để quan sát thông báo lỗi nếu ứng dụng bị tắt đột ngột."
-    },
-    {
-     "tieuDe": "Cập nhật và dọn dẹp runtime không còn dùng",
-     "lenh": "flatpak update -y && flatpak uninstall --unused -y",
-     "giai": "Cập nhật tất cả gói rồi tự động xoá các thư viện runtime cũ không còn ứng dụng nào cần tới."
-    }
-   ],
-   "loiHayGap": [
-    {
-     "loi": "error: No remote refs found for 'flathub'",
-     "nguyenNhan": "Kho Flathub chưa được thêm vào đúng nơi cài: chưa thêm lần nào, hoặc chỉ thêm cho hệ thống (mặc định) mà lại cài bằng `--user` (hay ngược lại).",
-     "sua": "Thêm kho cho đúng nơi cài: `flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo` (hệ thống) hoặc thêm `--user` (riêng mình), rồi cài lại. Xem các kho đang có bằng `flatpak remotes`."
-    },
-    {
-     "loi": "Ứng dụng Flatpak không thấy hoặc không mở được file trên ổ đĩa gắn ngoài (/mnt/data)",
-     "nguyenNhan": "Cơ chế sandbox của Flatpak mặc định chặn quyền truy cập thư mục hệ thống và phân vùng ngoài.",
-     "sua": "Cấp thêm quyền đọc/ghi cho thư mục đó bằng `flatpak override --user --filesystem=/mnt/data org.videolan.VLC`."
-    },
-    {
-     "loi": "error: Nothing matches <tên> in remote flathub (khi gõ tên ứng dụng không khớp gì)",
-     "nguyenNhan": "Gõ sai tên hoặc sai Application ID nên Flatpak không tìm thấy gói nào gần giống trong kho.",
-     "sua": "Dùng `flatpak search vlc` để lấy đúng Application ID dạng `org.videolan.VLC` rồi cài bằng ID đó."
-    }
-   ],
-   "canhBao": [],
-   "meo": [
-    "Nếu không nhớ Application ID, bạn chỉ cần gõ tên ngắn (vd `flatpak install flathub vlc`), Flatpak sẽ gợi ý danh sách khớp để bạn chọn.",
-    "Dùng `flatpak info --show-permissions <app-id>` để kiểm tra một ứng dụng đang có những quyền sandbox nào."
-   ],
-   "khacBiet": "Chỉ có trên Linux (thiên về ứng dụng desktop GUI, khác `snap` dùng cho cả CLI và dịch vụ server). Trên macOS dùng Homebrew (`brew install --cask`), trên Windows dùng `winget`.",
-   "lienQuan": [
-    "snap",
-    "apt",
-    "dnf",
-    "dpkg",
-    "xdg-open"
-   ],
-   "muonLam": [
-    "cài ứng dụng từ flathub",
-    "xem ứng dụng flatpak đã cài",
-    "cấp quyền thư mục cho ứng dụng flatpak",
-    "dọn runtime thừa của flatpak",
-    "gỡ bỏ ứng dụng flatpak"
-   ],
-   "tuKhoa": [
-    "flatpak",
-    "flathub",
-    "sandbox",
-    "linux desktop",
-    "package manager"
+   "danhMuc": "he-dieu-hanh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3401,6 +2636,10 @@
     "shebang",
     "printenv",
     "unset"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3518,6 +2757,10 @@
     "PATH",
     "shell builtin",
     "unset"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3632,6 +2875,10 @@
     "bashrc",
     "zshrc",
     "shell builtin"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3745,6 +2992,10 @@
     "zshrc",
     "activate",
     "dotenv"
+   ],
+   "danhMuc": "moi-truong",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -3991,6 +3242,10 @@
     "schedule",
     "cron job",
     "periodic task"
+   ],
+   "danhMuc": "dich-vu",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -4220,6 +3475,10 @@
     "hardware",
     "vendor id",
     "driver"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -4339,6 +3598,10 @@
     "gpu",
     "driver",
     "hardware"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -4454,6 +3717,10 @@
     "ram slots",
     "serial number",
     "hardware"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
    ]
   },
   {
@@ -4819,6 +4086,10 @@
     "default version",
     "debian",
     "ubuntu"
+   ],
+   "danhMuc": "phien-ban",
+   "nhomPhu": [
+    "cai-thu-vien"
    ]
   },
   {
@@ -4926,6 +4197,931 @@
     "threads",
     "coreutils",
     "parallel"
+   ],
+   "danhMuc": "cau-hinh",
+   "nhomPhu": [
+    "may-tinh"
+   ]
+  },
+  {
+   "slug": "os-release",
+   "ten": "cat /etc/os-release",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem máy Linux đang chạy bản phân phối nào, phiên bản mấy (Ubuntu 24.04, Debian 12, Fedora 41…) — đọc file chuẩn `/etc/os-release`.",
+   "moTa": "Mọi bản Linux hiện đại (Ubuntu, Debian, Fedora, RHEL, Alpine, Arch…) đều có file `/etc/os-release` ghi tên và phiên bản hệ điều hành theo dạng `KHÓA=giá trị`. Đây là cách CHẮC ĂN NHẤT để biết \"máy này là Linux gì\" — kể cả trong container Docker tối giản không có `lsb_release` hay `hostnamectl`. Vì file viết đúng cú pháp biến shell nên script có thể nạp thẳng bằng `. /etc/os-release` rồi dùng `$ID`, `$VERSION_ID` để rẽ nhánh (vd. dùng `apt` hay `dnf`).",
+   "lienTuong": "Như tờ giấy đăng kiểm dán trong xe: không cần mở máy ra xem, đọc tờ giấy là biết xe hãng gì, đời nào.",
+   "cuPhap": [
+    "cat /etc/os-release",
+    "grep <KHÓA> /etc/os-release",
+    ". /etc/os-release && echo \"$ID $VERSION_ID\""
+   ],
+   "tuyChon": [
+    {
+     "co": "PRETTY_NAME",
+     "giai": "Tên đầy đủ dễ đọc, vd `Ubuntu 24.04.1 LTS` hay `Fedora Linux 41 (Workstation Edition)`."
+    },
+    {
+     "co": "ID",
+     "giai": "Mã ngắn chữ thường của bản phân phối: `ubuntu`, `debian`, `fedora`, `alpine`… — dùng để rẽ nhánh trong script."
+    },
+    {
+     "co": "ID_LIKE",
+     "giai": "Bản \"họ hàng\": Ubuntu ghi `debian`, Rocky/Alma ghi `rhel centos fedora` — biết dùng trình quản lý gói nào."
+    },
+    {
+     "co": "VERSION_ID",
+     "giai": "Số phiên bản ngắn: `24.04`, `12`, `41`."
+    },
+    {
+     "co": "VERSION_CODENAME",
+     "giai": "Tên mã (Ubuntu/Debian): `noble`, `jammy`, `bookworm` — hay xuất hiện trong dòng khai báo kho apt."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem toàn bộ thông tin bản Linux",
+     "lenh": "cat /etc/os-release",
+     "giai": "In mọi khoá. Trên Ubuntu 24.04 trông như dưới (đã rút gọn).",
+     "ketQua": "PRETTY_NAME=\"Ubuntu 24.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.1 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian"
+    },
+    {
+     "tieuDe": "Chỉ lấy tên dễ đọc",
+     "lenh": "grep PRETTY_NAME /etc/os-release",
+     "giai": "Gọn một dòng — tiện khi báo lỗi hoặc hỏi người khác \"máy bạn chạy gì\".",
+     "ketQua": "PRETTY_NAME=\"Fedora Linux 41 (Workstation Edition)\""
+    },
+    {
+     "tieuDe": "Dùng trong script để chọn apt hay dnf",
+     "lenh": ". /etc/os-release && echo \"Đang chạy $ID bản $VERSION_ID\"",
+     "giai": "Dấu chấm `.` nạp file như biến shell; sau đó `$ID`, `$VERSION_ID` có sẵn để `if [ \"$ID\" = fedora ]; then …`.",
+     "ketQua": "Đang chạy ubuntu bản 24.04"
+    },
+    {
+     "tieuDe": "Kiểm tra image Docker dựa trên distro nào",
+     "lenh": "docker run --rm node:22-alpine cat /etc/os-release",
+     "giai": "Container tối giản thường không có `lsb_release`, nhưng gần như luôn có `/etc/os-release`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "cat: /etc/os-release: No such file or directory",
+     "nguyenNhan": "Hệ quá cũ hoặc image rất tối giản (một số image `scratch`/distroless không có file này).",
+     "sua": "Thử `cat /usr/lib/os-release` (bản gốc mà `/etc/os-release` thường là symlink tới), hoặc `uname -a` để ít nhất biết kernel."
+    },
+    {
+     "loi": "Script báo \"unbound variable\" sau khi `. /etc/os-release`",
+     "nguyenNhan": "Không phải distro nào cũng có đủ khoá (vd Fedora không có `VERSION_CODENAME`), mà script chạy với `set -u`.",
+     "sua": "Dùng giá trị mặc định: `${VERSION_CODENAME:-}`; hoặc rẽ nhánh theo `ID`/`ID_LIKE` thay vì codename."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "`hostnamectl` cũng in dòng `Operating System:` lấy từ chính file này, kèm kernel và kiến trúc CPU.",
+    "Trên Fedora còn có `/etc/fedora-release` (một dòng kiểu `Fedora release 41 (Forty One)`); Debian có `/etc/debian_version`."
+   ],
+   "khacBiet": "Chỉ có trên Linux (mọi bản phổ biến: Ubuntu, Debian, Fedora, RHEL, Alpine, Arch). macOS xem phiên bản bằng `sw_vers`; Windows dùng `ver`, `winver` hoặc `Get-ComputerInfo`. Ubuntu/Debian có `VERSION_CODENAME` (noble, bookworm); Fedora không có codename mà có `VARIANT` (Workstation/Server).",
+   "lienQuan": [
+    "lsb-release",
+    "hostnamectl",
+    "uname",
+    "sw-vers",
+    "ver",
+    "get-computerinfo"
+   ],
+   "muonLam": [
+    "xem phiên bản linux",
+    "xem máy đang chạy ubuntu bản mấy",
+    "xem hệ điều hành linux là gì",
+    "kiểm tra fedora phiên bản nào",
+    "xem tên distro",
+    "xem phiên bản hệ điều hành"
+   ],
+   "tuKhoa": [
+    "os-release",
+    "distro",
+    "ubuntu version",
+    "fedora version",
+    "debian version",
+    "linux version",
+    "phiên bản"
+   ]
+  },
+  {
+   "slug": "lsb-release",
+   "ten": "lsb_release",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In tên, phiên bản và tên mã (codename) của bản Linux — `lsb_release -cs` là mảnh hay gặp trong lệnh thêm kho apt.",
+   "moTa": "`lsb_release` in thông tin bản phân phối theo chuẩn LSB (Linux Standard Base). Trên Ubuntu nó có sẵn và là cách quen thuộc để xem \"Ubuntu mấy\". Bạn sẽ gặp nó nhiều nhất trong hướng dẫn cài phần mềm (Docker, PostgreSQL, Node…): dòng khai báo kho apt chèn `$(lsb_release -cs)` để tự điền tên mã như `noble` hay `jammy`. Trên Fedora và nhiều image Docker, lệnh này thường KHÔNG cài sẵn — khi đó đọc `/etc/os-release` là đủ.",
+   "lienTuong": "Như hỏi tên một bộ phim theo ba kiểu: tên đầy đủ (Description), số tập (Release) và biệt danh fan hay gọi (Codename).",
+   "cuPhap": [
+    "lsb_release [tuỳ chọn]",
+    "lsb_release -cs"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a, --all",
+     "giai": "In tất cả: nhà phân phối, mô tả, số phiên bản, tên mã."
+    },
+    {
+     "co": "-d, --description",
+     "giai": "Chỉ dòng mô tả, vd `Ubuntu 24.04.1 LTS`."
+    },
+    {
+     "co": "-r, --release",
+     "giai": "Chỉ số phiên bản, vd `24.04`."
+    },
+    {
+     "co": "-c, --codename",
+     "giai": "Chỉ tên mã, vd `noble`."
+    },
+    {
+     "co": "-i, --id",
+     "giai": "Chỉ tên nhà phân phối, vd `Ubuntu`."
+    },
+    {
+     "co": "-s, --short",
+     "giai": "Bỏ nhãn phía trước, chỉ in giá trị — ghép với cờ khác: `-cs`, `-rs`, `-ds`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem đầy đủ",
+     "lenh": "lsb_release -a",
+     "giai": "Dòng \"No LSB modules are available.\" là thông báo bình thường, không phải lỗi.",
+     "ketQua": "No LSB modules are available.\nDistributor ID:\tUbuntu\nDescription:\tUbuntu 24.04.1 LTS\nRelease:\t24.04\nCodename:\tnoble"
+    },
+    {
+     "tieuDe": "Lấy tên mã để dùng trong script",
+     "lenh": "lsb_release -cs",
+     "giai": "Chỉ in giá trị, không nhãn.",
+     "ketQua": "noble"
+    },
+    {
+     "tieuDe": "Dòng kho apt kiểu hướng dẫn cài Docker",
+     "lenh": "echo \"deb [arch=$(dpkg --print-architecture)] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable\"",
+     "giai": "Xem trước dòng sẽ ghi vào `/etc/apt/sources.list.d/` — tên mã được điền tự động đúng bản Ubuntu của máy."
+    },
+    {
+     "tieuDe": "Chỉ số phiên bản",
+     "lenh": "lsb_release -rs",
+     "giai": "Hợp để so sánh trong script.",
+     "ketQua": "24.04"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "lsb_release: command not found",
+     "nguyenNhan": "Gói chưa cài — hay gặp trên Fedora, Debian tối giản và image Docker.",
+     "sua": "Debian/Ubuntu: `sudo apt install lsb-release`. Hoặc không cần cài: `. /etc/os-release && echo $VERSION_CODENAME`."
+    },
+    {
+     "loi": "Thêm kho apt xong báo \"does not have a Release file\"",
+     "nguyenNhan": "Dùng `$(lsb_release -cs)` trên bản Ubuntu quá mới/quá cũ mà nhà cung cấp chưa (hoặc không còn) phát hành kho cho tên mã đó; hoặc trên Linux Mint (codename của Mint, không phải Ubuntu).",
+     "sua": "Kiểm tra trang hướng dẫn xem họ hỗ trợ tên mã nào; trên Mint dùng `UBUNTU_CODENAME` trong `/etc/os-release`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Trong Dockerfile Ubuntu/Debian, đọc `/etc/os-release` thay vì cài thêm gói `lsb-release` chỉ để lấy tên mã — image nhỏ hơn."
+   ],
+   "khacBiet": "Ubuntu cài sẵn; Debian bản tối giản và Fedora thường không có (Fedora ưu tiên `/etc/os-release` và `hostnamectl`). macOS và Windows không có lệnh này — dùng `sw_vers` / `ver`.",
+   "lienQuan": [
+    "os-release",
+    "hostnamectl",
+    "uname",
+    "apt",
+    "dpkg"
+   ],
+   "muonLam": [
+    "xem ubuntu bản mấy",
+    "xem codename ubuntu",
+    "lấy tên mã phiên bản ubuntu để thêm kho apt",
+    "xem phiên bản linux",
+    "xem phiên bản hệ điều hành"
+   ],
+   "tuKhoa": [
+    "lsb_release",
+    "codename",
+    "ubuntu version",
+    "noble",
+    "jammy",
+    "release"
+   ]
+  },
+  {
+   "slug": "lshw",
+   "ten": "lshw",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê toàn bộ phần cứng của máy Linux — CPU, từng thanh RAM, card đồ hoạ, card mạng, ổ đĩa — dạng cây hoặc bảng gọn.",
+   "moTa": "`lshw` (list hardware) gom thông tin từ nhiều nguồn của kernel và BIOS để vẽ ra \"bản kê khai\" phần cứng: máy hãng gì, mainboard, CPU, mỗi khe RAM cắm thanh bao nhiêu GB tốc độ bao nhiêu, GPU, card mạng (kèm driver đang dùng), ổ đĩa. Cần chạy bằng `sudo` để đọc đủ; chạy không sudo chỉ ra một phần và in cảnh báo. Muốn xem nhanh thì dùng `-short`, muốn một loại thì dùng `-class`.",
+   "lienTuong": "Như mở nắp thùng máy ra và đọc nhãn trên từng linh kiện — nhưng không cần tua vít.",
+   "cuPhap": [
+    "sudo lshw [tuỳ chọn]",
+    "sudo lshw -short",
+    "sudo lshw -class <loại>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-short",
+     "giai": "Bảng gọn mỗi thiết bị một dòng: đường dẫn, tên thiết bị, loại, mô tả."
+    },
+    {
+     "co": "-class <loại>, -C <loại>",
+     "giai": "Chỉ hiện một loại: `memory`, `processor`, `display`, `network`, `disk`, `storage`, `system`… (lặp lại được)."
+    },
+    {
+     "co": "-businfo",
+     "giai": "Bảng theo địa chỉ bus (PCI, USB, SCSI)."
+    },
+    {
+     "co": "-html",
+     "giai": "Xuất báo cáo HTML (ghi ra file bằng `>`)."
+    },
+    {
+     "co": "-json",
+     "giai": "Xuất JSON để script đọc."
+    },
+    {
+     "co": "-sanitize",
+     "giai": "Che số serial, IP… trước khi gửi kết quả cho người khác."
+    },
+    {
+     "co": "-numeric",
+     "giai": "In thêm mã số nhà sản xuất/thiết bị (vendor:product ID)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tóm tắt phần cứng",
+     "lenh": "sudo lshw -short",
+     "giai": "Đọc nhanh model máy, CPU, RAM, GPU, ổ.",
+     "ketQua": "H/W path      Device     Class      Description\n================================================\n                           system     ThinkPad T14 Gen 3\n/0/4                       processor  12th Gen Intel(R) Core(TM) i7-1260P\n/0/2                       memory     16GiB System Memory\n/0/100/2                   display    Alder Lake-P Integrated Graphics\n/0/100/1d/0   nvme0n1      disk       512GB SAMSUNG MZVL2512HCJQ"
+    },
+    {
+     "tieuDe": "Xem từng thanh RAM đang cắm",
+     "lenh": "sudo lshw -class memory",
+     "giai": "Mỗi `bank` là một khe: dung lượng, tốc độ, hãng. Khe trống ghi `[empty]` — biết còn nâng cấp được không."
+    },
+    {
+     "tieuDe": "Xem card đồ hoạ và driver đang dùng",
+     "lenh": "sudo lshw -C display",
+     "giai": "Dòng `configuration: driver=…` cho biết đang chạy driver `i915`, `amdgpu`, `nvidia` hay `nouveau`."
+    },
+    {
+     "tieuDe": "Xem card mạng, MAC và driver",
+     "lenh": "sudo lshw -C network",
+     "giai": "Có `serial:` (địa chỉ MAC), `logical name:` (vd `wlp0s20f3`) và driver Wi-Fi."
+    },
+    {
+     "tieuDe": "Xuất báo cáo đã che thông tin riêng để gửi hỏi lỗi",
+     "lenh": "sudo lshw -sanitize -html > phan-cung.html",
+     "giai": "Mở file bằng trình duyệt; serial và IP đã được thay bằng chữ che."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "WARNING: you should run this program as super-user.",
+     "nguyenNhan": "Chạy không có `sudo` — nhiều mục (RAM, serial, firmware) bị thiếu.",
+     "sua": "Chạy lại với `sudo lshw …`."
+    },
+    {
+     "loi": "lshw: command not found",
+     "nguyenNhan": "Chưa cài gói (Fedora và một số bản tối giản không cài sẵn).",
+     "sua": "Ubuntu/Debian: `sudo apt install lshw`; Fedora: `sudo dnf install lshw`."
+    },
+    {
+     "loi": "Trong máy ảo/VPS chỉ thấy phần cứng \"lạ\" (QEMU, Virtio…)",
+     "nguyenNhan": "Máy ảo chỉ thấy phần cứng ảo do hypervisor giả lập, không thấy máy chủ thật.",
+     "sua": "Bình thường; muốn biết số nhân/RAM được cấp thì dùng `lscpu`, `free -h`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Bản đầy đủ chứa serial máy, MAC card mạng — thêm `-sanitize` trước khi dán kết quả lên diễn đàn hay gửi người lạ."
+    }
+   ],
+   "meo": [
+    "Chỉ cần CPU thì `lscpu` nhanh hơn; chỉ cần RAM thì `free -h`; chỉ cần ổ thì `lsblk` — `lshw` hợp khi muốn \"mọi thứ trong một lệnh\".",
+    "Lệnh chạy hơi lâu (vài giây) vì dò nhiều bus — đó là bình thường."
+   ],
+   "khacBiet": "Chỉ có trên Linux. Ubuntu Desktop thường có sẵn; Fedora cần `sudo dnf install lshw`. macOS dùng `system_profiler SPHardwareDataType`; Windows dùng `Get-CimInstance` hoặc `systeminfo`.",
+   "lienQuan": [
+    "lscpu",
+    "lsblk",
+    "lspci",
+    "lsusb",
+    "dmidecode",
+    "free",
+    "system-profiler",
+    "get-ciminstance"
+   ],
+   "muonLam": [
+    "xem cấu hình máy linux",
+    "xem máy có mấy thanh ram",
+    "xem card đồ hoạ đang dùng driver gì",
+    "liệt kê toàn bộ phần cứng",
+    "xem model laptop trên linux",
+    "xem cấu hình máy"
+   ],
+   "tuKhoa": [
+    "lshw",
+    "hardware",
+    "phần cứng",
+    "ram slot",
+    "gpu",
+    "cấu hình",
+    "specs"
+   ]
+  },
+  {
+   "slug": "sensors",
+   "ten": "sensors",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem nhiệt độ CPU, tốc độ quạt và điện áp trên Linux (gói lm-sensors) — kiểm tra máy có đang quá nóng không.",
+   "moTa": "`sensors` đọc các cảm biến phần cứng mà kernel phát hiện: nhiệt độ từng nhân CPU, chip, ổ NVMe, đôi khi cả tốc độ quạt (RPM) và điện áp. Hữu ích khi máy ồn, tự tắt, hay chậm bất thường (CPU nóng quá sẽ tự hạ xung). Lệnh thuộc gói `lm-sensors` (Ubuntu/Debian) hay `lm_sensors` (Fedora). Lần đầu nên chạy `sudo sensors-detect` để dò thêm chip cảm biến trên mainboard.",
+   "lienTuong": "Như đặt tay lên trán máy để xem nó có \"sốt\" không — nhưng có số đo chính xác từng độ.",
+   "cuPhap": [
+    "sensors [tuỳ chọn]",
+    "sudo sensors-detect",
+    "watch -n 2 sensors"
+   ],
+   "tuyChon": [
+    {
+     "co": "-f, --fahrenheit",
+     "giai": "Hiện nhiệt độ theo độ F thay vì độ C."
+    },
+    {
+     "co": "-A, --no-adapter",
+     "giai": "Bỏ dòng \"Adapter:\" cho gọn."
+    },
+    {
+     "co": "-u",
+     "giai": "In số thô (raw) từng cảm biến — dễ cho script đọc."
+    },
+    {
+     "co": "sensors-detect",
+     "giai": "Lệnh đi kèm (chạy bằng sudo) để dò chip cảm biến; trả lời các câu hỏi (Enter = chọn mặc định an toàn)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài lm-sensors",
+     "lenh": "sudo apt install lm-sensors",
+     "giai": "Ubuntu/Debian. Fedora: `sudo dnf install lm_sensors` (dấu gạch dưới)."
+    },
+    {
+     "tieuDe": "Xem nhiệt độ hiện tại",
+     "lenh": "sensors",
+     "giai": "`Package id 0` là nhiệt độ cả con CPU Intel; máy AMD hiện `k10temp` với `Tctl`. `high`/`crit` là ngưỡng nóng và ngưỡng nguy hiểm.",
+     "ketQua": "coretemp-isa-0000\nAdapter: ISA adapter\nPackage id 0:  +52.0°C  (high = +100.0°C, crit = +100.0°C)\nCore 0:        +48.0°C  (high = +100.0°C, crit = +100.0°C)\nCore 1:        +50.0°C  (high = +100.0°C, crit = +100.0°C)\n\nnvme-pci-0100\nAdapter: PCI adapter\nComposite:    +38.9°C"
+    },
+    {
+     "tieuDe": "Theo dõi nhiệt độ liên tục khi chạy việc nặng",
+     "lenh": "watch -n 2 sensors",
+     "giai": "Làm mới mỗi 2 giây; mở song song lúc build/render để xem CPU nóng tới đâu. Thoát bằng Ctrl+C."
+    },
+    {
+     "tieuDe": "Dò thêm cảm biến trên mainboard",
+     "lenh": "sudo sensors-detect",
+     "giai": "Trả lời Enter cho các câu hỏi để chọn mặc định; cuối cùng nó gợi ý module cần nạp (đồng ý cho ghi vào cấu hình)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No sensors found! Make sure you loaded all the kernel drivers you need.",
+     "nguyenNhan": "Đang chạy trong máy ảo/VPS/WSL (không có cảm biến thật), hoặc chưa nạp driver cảm biến.",
+     "sua": "Trên máy thật: chạy `sudo sensors-detect` rồi khởi động lại; trong máy ảo thì không đo được — xem ở máy chủ vật lý."
+    },
+    {
+     "loi": "Không thấy nhiệt độ GPU NVIDIA",
+     "nguyenNhan": "Driver NVIDIA độc quyền không báo qua lm-sensors.",
+     "sua": "Dùng `nvidia-smi` (cột Temp)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "CPU thường chạy 40–70°C; lúc tải nặng 80–95°C vẫn có thể bình thường với laptop mỏng. Chạm ngưỡng `crit` liên tục ⇒ vệ sinh quạt, thay keo tản nhiệt, đừng chỉ \"tắt cảnh báo\"."
+    }
+   ],
+   "meo": [
+    "Muốn hiện nhiệt độ ngay trên `btop`/`htop` — hai công cụ này cũng đọc từ cùng nguồn cảm biến.",
+    "Nhiệt độ ổ NVMe có thể xem riêng bằng `sudo nvme smart-log /dev/nvme0` (gói nvme-cli)."
+   ],
+   "khacBiet": "Chỉ Linux. Tên gói khác nhau: Ubuntu/Debian `lm-sensors`, Fedora `lm_sensors`. macOS không có công cụ đo nhiệt có sẵn ngoài `sudo powermetrics` (Apple Silicon); Windows không có lệnh tích hợp — dùng phần mềm như HWiNFO.",
+   "lienQuan": [
+    "watch",
+    "nvidia-smi",
+    "lscpu",
+    "btop",
+    "htop",
+    "upower"
+   ],
+   "muonLam": [
+    "xem nhiệt độ cpu",
+    "kiểm tra máy có bị nóng không",
+    "xem tốc độ quạt",
+    "đo nhiệt độ laptop linux",
+    "xem nhiệt độ ổ ssd"
+   ],
+   "tuKhoa": [
+    "sensors",
+    "lm-sensors",
+    "temperature",
+    "nhiệt độ",
+    "cpu temp",
+    "fan",
+    "quạt"
+   ]
+  },
+  {
+   "slug": "upower",
+   "ten": "upower",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem pin laptop trên Linux: còn bao nhiêu %, đang sạc hay xả, còn dùng được bao lâu và pin đã chai bao nhiêu (capacity).",
+   "moTa": "`upower` là công cụ dòng lệnh của dịch vụ quản lý nguồn UPower (có sẵn trên Ubuntu và Fedora bản desktop). `upower -e` liệt kê các thiết bị nguồn (pin, bộ sạc, chuột/tai nghe không dây); `upower -i <đường-dẫn>` in chi tiết một thiết bị: phần trăm, trạng thái, thời gian còn lại, dung lượng thiết kế so với dung lượng thực tế — tức \"sức khoẻ pin\". Không có upower (máy chủ, image tối giản) thì đọc thẳng các file trong `/sys/class/power_supply/`.",
+   "lienTuong": "Như đồng hồ xăng kèm sổ bảo dưỡng: vừa biết còn bao nhiêu, vừa biết bình xăng còn chứa được bao nhiêu so với lúc mới mua.",
+   "cuPhap": [
+    "upower -e",
+    "upower -i <đường-dẫn-thiết-bị>",
+    "upower -d",
+    "upower --monitor"
+   ],
+   "tuyChon": [
+    {
+     "co": "-e, --enumerate",
+     "giai": "Liệt kê đường dẫn mọi thiết bị nguồn, vd `/org/freedesktop/UPower/devices/battery_BAT0`."
+    },
+    {
+     "co": "-i, --show-info <đường-dẫn>",
+     "giai": "In chi tiết một thiết bị."
+    },
+    {
+     "co": "-d, --dump",
+     "giai": "In chi tiết mọi thiết bị cùng lúc."
+    },
+    {
+     "co": "--monitor",
+     "giai": "Theo dõi và in mỗi khi có thay đổi (cắm/rút sạc…). Ctrl+C để thoát."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm tên pin",
+     "lenh": "upower -e",
+     "giai": "Thường là `battery_BAT0` (có máy là `BAT1`); `line_power_AC` là bộ sạc.",
+     "ketQua": "/org/freedesktop/UPower/devices/line_power_AC\n/org/freedesktop/UPower/devices/battery_BAT0\n/org/freedesktop/UPower/devices/DisplayDevice"
+    },
+    {
+     "tieuDe": "Xem chi tiết pin",
+     "lenh": "upower -i /org/freedesktop/UPower/devices/battery_BAT0",
+     "giai": "`capacity` = dung lượng thực tế so với lúc mới (dưới ~80% là pin đã chai đáng kể). `time to empty` = còn dùng được bao lâu.",
+     "ketQua": "  native-path:          BAT0\n  battery\n    present:             yes\n    state:               discharging\n    energy-full:         47.1 Wh\n    energy-full-design:  57 Wh\n    time to empty:       3.4 hours\n    percentage:          76%\n    capacity:            82.6316%"
+    },
+    {
+     "tieuDe": "Chỉ lấy phần trăm và trạng thái",
+     "lenh": "upower -i $(upower -e | grep BAT) | grep -E \"state|percentage|capacity\"",
+     "giai": "Gọn cho thanh trạng thái hoặc script cảnh báo pin yếu."
+    },
+    {
+     "tieuDe": "Không có upower: đọc thẳng từ kernel",
+     "lenh": "cat /sys/class/power_supply/BAT0/capacity /sys/class/power_supply/BAT0/status",
+     "giai": "Ở đây `capacity` là PHẦN TRĂM PIN hiện tại (khác nghĩa với `capacity` của upower); `status` là Charging/Discharging/Full.",
+     "ketQua": "76\nDischarging"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "upower -i … chỉ in vài dòng trống, không có pin",
+     "nguyenNhan": "Gõ sai tên (máy bạn là `BAT1`) hoặc đang ở máy bàn/máy ảo không có pin.",
+     "sua": "Chạy `upower -e` trước để copy đúng đường dẫn."
+    },
+    {
+     "loi": "Failed to connect to upowerd / command not found",
+     "nguyenNhan": "Máy chủ hoặc bản tối giản không cài dịch vụ UPower.",
+     "sua": "Ubuntu/Debian `sudo apt install upower`; Fedora `sudo dnf install upower` — hoặc đọc `/sys/class/power_supply/`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Ở trong `/sys/class/power_supply/BAT0/` còn có `cycle_count` (số lần sạc) trên nhiều laptop: `cat /sys/class/power_supply/BAT0/cycle_count`.",
+    "Nhiều laptop (ThinkPad, ASUS…) cho giới hạn sạc tới 80% để pin bền — xem file `charge_control_end_threshold` trong cùng thư mục."
+   ],
+   "khacBiet": "Linux desktop (Ubuntu, Fedora) có sẵn. macOS: `pmset -g batt` (phần trăm) và `system_profiler SPPowerDataType` (số chu kỳ, tình trạng). Windows: `powercfg /batteryreport` tạo báo cáo HTML, hoặc `Get-CimInstance Win32_Battery`.",
+   "lienQuan": [
+    "pmset",
+    "powercfg",
+    "get-ciminstance",
+    "system-profiler",
+    "sensors"
+   ],
+   "muonLam": [
+    "xem pin laptop",
+    "xem pin còn bao nhiêu phần trăm",
+    "kiểm tra pin có bị chai không",
+    "xem sức khoẻ pin linux",
+    "xem laptop đang sạc hay không"
+   ],
+   "tuKhoa": [
+    "upower",
+    "battery",
+    "pin",
+    "capacity",
+    "sạc",
+    "charge",
+    "power supply"
+   ]
+  },
+  {
+   "slug": "fastfetch",
+   "ten": "fastfetch",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In một màn tóm tắt cấu hình máy kèm logo: hệ điều hành, kernel, CPU, GPU, RAM, ổ đĩa, pin, độ phân giải — người kế nhiệm neofetch.",
+   "moTa": "`fastfetch` gom thông tin hay hỏi nhất về máy vào một màn hình đẹp: tên máy, OS và phiên bản, kernel, thời gian bật máy, số gói đã cài, shell, màn hình, CPU, GPU, RAM đã dùng/tổng, ổ đĩa, pin, IP cục bộ. Nó viết bằng C nên chạy rất nhanh và chạy được cả Linux, macOS, Windows. `neofetch` (công cụ cũ cùng kiểu) đã ngừng phát triển từ 2024, nên các bản phân phối mới chuyển sang fastfetch.",
+   "lienTuong": "Như tờ \"thông số kỹ thuật\" dán ở kệ cửa hàng máy tính — nhìn một lần biết máy khoẻ cỡ nào.",
+   "cuPhap": [
+    "fastfetch [tuỳ chọn]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l, --logo <tên|none>",
+     "giai": "Đổi logo (vd `ubuntu`, `fedora`, `macos`) hoặc `none` để bỏ logo — gọn khi chép kết quả."
+    },
+    {
+     "co": "-s, --structure <mô-đun:mô-đun…>",
+     "giai": "Chỉ hiện các mục chọn, cách nhau bằng dấu hai chấm, vd `os:cpu:gpu:memory:disk`."
+    },
+    {
+     "co": "--list-modules",
+     "giai": "Liệt kê mọi mục (module) có thể hiện."
+    },
+    {
+     "co": "--gen-config",
+     "giai": "Tạo file cấu hình mẫu `~/.config/fastfetch/config.jsonc` để tuỳ biến lâu dài."
+    },
+    {
+     "co": "-c, --config <file>",
+     "giai": "Dùng một file cấu hình khác."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Cài đặt",
+     "lenh": "brew install fastfetch",
+     "giai": "macOS. Fedora: `sudo dnf install fastfetch`; Windows: `winget install fastfetch`; Ubuntu 25.04 trở lên: `sudo apt install fastfetch`."
+    },
+    {
+     "tieuDe": "Xem tóm tắt cấu hình máy",
+     "lenh": "fastfetch",
+     "giai": "Logo bên trái, thông số bên phải.",
+     "ketQua": "cuong@thinkpad\n--------------\nOS: Ubuntu 24.04.1 LTS x86_64\nKernel: Linux 6.8.0-49-generic\nUptime: 3 hours, 12 mins\nShell: bash 5.2.21\nCPU: 12th Gen Intel(R) Core(TM) i7-1260P (16) @ 4.70 GHz\nGPU: Intel Iris Xe Graphics @ 1.40 GHz [Integrated]\nMemory: 6.21 GiB / 15.31 GiB (41%)\nDisk (/): 112.40 GiB / 467.89 GiB (24%) - ext4\nBattery: 76% [Discharging]"
+    },
+    {
+     "tieuDe": "Chỉ lấy vài mục, không logo — để dán vào báo lỗi",
+     "lenh": "fastfetch --logo none -s os:kernel:cpu:gpu:memory:disk",
+     "giai": "Gọn, dễ chép vào issue GitHub hay tin nhắn hỏi bạn bè."
+    },
+    {
+     "tieuDe": "Xem mọi mục có thể hiện",
+     "lenh": "fastfetch --list-modules",
+     "giai": "Chọn tên mục để dùng với `-s` hoặc trong file cấu hình."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "E: Unable to locate package fastfetch",
+     "nguyenNhan": "Ubuntu 24.04 trở xuống chưa có fastfetch trong kho chính thức.",
+     "sua": "Tải file `.deb` từ trang Releases của dự án trên GitHub rồi `sudo apt install ./fastfetch-linux-amd64.deb`, hoặc dùng PPA của tác giả."
+    },
+    {
+     "loi": "Logo/ký tự bị vỡ thành ô vuông",
+     "nguyenNhan": "Terminal dùng font thiếu ký tự hoặc không hỗ trợ màu.",
+     "sua": "Dùng `--logo none`, hoặc đổi sang terminal hiện đại (Windows Terminal, iTerm2, GNOME Terminal)."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Kết quả có thể chứa tên người dùng, tên máy và IP cục bộ — xem lại trước khi chụp màn hình đăng công khai."
+    }
+   ],
+   "meo": [
+    "Thêm `fastfetch` vào cuối `~/.bashrc`/`~/.zshrc` nếu muốn mỗi lần mở terminal đều thấy bảng tóm tắt.",
+    "Cần số liệu chi tiết hơn từng linh kiện thì chuyển sang `lshw` (Linux), `system_profiler` (macOS), `Get-CimInstance` (Windows)."
+   ],
+   "khacBiet": "Cùng một lệnh trên cả ba HĐH; chỉ khác cách cài (brew / dnf / apt / winget). Ubuntu/Debian bản cũ chưa có trong kho chính thức, Fedora có sẵn trong kho.",
+   "lienQuan": [
+    "neofetch",
+    "lshw",
+    "uname",
+    "system-profiler",
+    "get-computerinfo",
+    "brew-install",
+    "winget"
+   ],
+   "muonLam": [
+    "xem cấu hình máy",
+    "xem thông tin máy tính nhanh",
+    "xem máy có cpu gpu ram gì",
+    "thay thế neofetch",
+    "khoe cấu hình máy trên terminal"
+   ],
+   "tuKhoa": [
+    "fastfetch",
+    "neofetch",
+    "system info",
+    "cấu hình",
+    "specs",
+    "thông số máy"
+   ]
+  },
+  {
+   "slug": "path",
+   "ten": "$PATH (biến PATH)",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "moi-truong",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Biến PATH là danh sách thư mục mà shell lục tìm khi bạn gõ tên lệnh — sửa lỗi \"command not found\" sau khi cài, thêm thư mục vào PATH vĩnh viễn.",
+   "moTa": "Khi bạn gõ `node`, shell không lục cả ổ đĩa mà chỉ tìm lần lượt trong các thư mục ghi ở biến `PATH` (Linux/macOS ngăn cách bằng `:`, Windows bằng `;`). Cài một công cụ mà nó nằm ở thư mục không có trong PATH ⇒ \"command not found\", dù file vẫn nằm đó. Thêm tạm cho phiên hiện tại bằng `export PATH=…`; thêm vĩnh viễn thì ghi dòng đó vào file khởi động của shell (`~/.zshrc` cho zsh — mặc định trên macOS, `~/.bashrc` cho bash — mặc định trên Ubuntu/Fedora). Thư mục đứng TRƯỚC được ưu tiên — đó là cách nvm, pyenv, Homebrew \"đè\" bản hệ thống.",
+   "lienTuong": "Như danh sách tủ đồ mà bạn cho phép trợ lý lục tìm: đồ cất ở tủ không có trong danh sách thì trợ lý trả lời \"không có\", dù nó vẫn nằm trong nhà.",
+   "cuPhap": [
+    "echo $PATH",
+    "export PATH=\"<thư-mục>:$PATH\"",
+    "$env:Path -split ';'   # PowerShell"
+   ],
+   "tuyChon": [
+    {
+     "co": "export PATH=\"<dir>:$PATH\"",
+     "giai": "Thêm thư mục vào ĐẦU danh sách (được ưu tiên) — chỉ trong phiên terminal hiện tại."
+    },
+    {
+     "co": "export PATH=\"$PATH:<dir>\"",
+     "giai": "Thêm vào CUỐI (chỉ dùng khi không có lệnh trùng tên ở chỗ khác)."
+    },
+    {
+     "co": "~/.zshrc, ~/.bashrc",
+     "giai": "Nơi ghi dòng `export` để lần sau mở terminal vẫn còn."
+    },
+    {
+     "co": "which / type -a / command -v",
+     "giai": "Hỏi \"lệnh này đang chạy từ file nào\" — xem PATH đã đúng chưa."
+    },
+    {
+     "co": "hash -r (bash) / rehash (zsh)",
+     "giai": "Bắt shell quên đường dẫn đã nhớ sau khi cài/gỡ công cụ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem PATH mỗi thư mục một dòng",
+     "lenh": "echo $PATH | tr ':' '\\n'",
+     "giai": "Dễ đọc hơn chuỗi dài dính liền.",
+     "ketQua": "/opt/homebrew/bin\n/usr/local/bin\n/usr/bin\n/bin\n/usr/sbin\n/sbin"
+    },
+    {
+     "tieuDe": "Thêm ~/.local/bin vĩnh viễn (zsh, macOS)",
+     "lenh": "echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.zshrc && source ~/.zshrc",
+     "giai": "Ubuntu/Fedora dùng bash thì thay `~/.zshrc` bằng `~/.bashrc`. Không biết mình dùng shell gì: `echo $SHELL`."
+    },
+    {
+     "tieuDe": "Lệnh đang chạy từ đâu?",
+     "lenh": "type -a python3",
+     "giai": "Liệt kê MỌI bản trùng tên theo thứ tự ưu tiên — dòng đầu là bản đang chạy.",
+     "ketQua": "python3 is /opt/homebrew/bin/python3\npython3 is /usr/bin/python3"
+    },
+    {
+     "tieuDe": "Xem PATH trên Windows (PowerShell)",
+     "lenh": "$env:Path -split ';'",
+     "giai": "Mỗi thư mục một dòng. Sửa vĩnh viễn an toàn nhất qua: Start → \"Edit the system environment variables\" → Environment Variables → Path → Edit."
+    },
+    {
+     "tieuDe": "Thêm thư mục vào PATH của người dùng trên Windows (PowerShell)",
+     "lenh": "[Environment]::SetEnvironmentVariable(\"Path\", [Environment]::GetEnvironmentVariable(\"Path\", \"User\") + \";C:\\tools\\bin\", \"User\")",
+     "giai": "Ghi vĩnh viễn vào PATH riêng của người dùng; mở terminal MỚI để thấy hiệu lực."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "zsh: command not found: code (hoặc bash: xyz: command not found)",
+     "nguyenNhan": "Công cụ đã cài nhưng thư mục chứa nó không có trong PATH, hoặc terminal mở từ trước khi cài.",
+     "sua": "Mở terminal mới; vẫn lỗi thì tìm file (`ls ~/.local/bin`, `ls /opt/homebrew/bin`) và thêm thư mục đó vào PATH."
+    },
+    {
+     "loi": "'node' is not recognized as an internal or external command, operable program or batch file.",
+     "nguyenNhan": "Windows: PATH chưa có thư mục cài Node, hoặc cửa sổ cmd/PowerShell mở trước khi cài.",
+     "sua": "Đóng hết terminal (cả VS Code) rồi mở lại; vẫn lỗi thì thêm `C:\\Program Files\\nodejs` vào Path."
+    },
+    {
+     "loi": "Sau khi sửa PATH, gõ ls/cat cũng báo command not found",
+     "nguyenNhan": "Lỡ gõ `export PATH=/thu-muc-moi` (thiếu `:$PATH`) ⇒ xoá sạch danh sách cũ.",
+     "sua": "Phiên đó: `export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`; rồi sửa dòng sai trong `~/.zshrc`/`~/.bashrc` và mở terminal mới."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Luôn viết `export PATH=\"<thư-mục>:$PATH\"` — quên `$PATH` là xoá mất mọi đường dẫn cũ."
+    },
+    {
+     "muc": "can-than",
+     "noiDung": "Trên Windows đừng dùng `setx PATH \"%PATH%;…\"`: `setx` cắt chuỗi ở 1024 ký tự và trộn PATH hệ thống vào PATH người dùng — có thể làm hỏng PATH. Dùng hộp thoại Environment Variables hoặc `[Environment]::SetEnvironmentVariable`."
+    }
+   ],
+   "meo": [
+    "Đừng thêm `.` (thư mục hiện tại) vào PATH — dễ chạy nhầm script lạ trùng tên lệnh hệ thống.",
+    "macOS còn đọc thêm các thư mục trong `/etc/paths` và `/etc/paths.d/` cho mọi người dùng."
+   ],
+   "khacBiet": "Linux/macOS: tên `PATH`, ngăn cách `:`, sửa trong `~/.bashrc` (bash — Ubuntu, Fedora) hoặc `~/.zshrc` (zsh — macOS mặc định). Windows: tên `Path` (không phân biệt hoa thường), ngăn cách `;`, có hai lớp User và System; cmd xem bằng `echo %PATH%`, PowerShell bằng `$env:Path`.",
+   "lienQuan": [
+    "export",
+    "env",
+    "which",
+    "type",
+    "source",
+    "powershell-env",
+    "setx",
+    "chsh",
+    "where"
+   ],
+   "muonLam": [
+    "thêm thư mục vào path",
+    "sửa lỗi command not found",
+    "xem biến path",
+    "cài xong gõ lệnh không nhận",
+    "đặt biến môi trường vĩnh viễn",
+    "is not recognized as an internal or external command"
+   ],
+   "tuKhoa": [
+    "path",
+    "$PATH",
+    "biến môi trường",
+    "environment variable",
+    "command not found",
+    "not recognized",
+    "zshrc",
+    "bashrc"
+   ]
+  },
+  {
+   "slug": "chsh",
+   "ten": "chsh",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "moi-truong",
+   "hdh": [
+    "linux",
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đổi shell mặc định của tài khoản (bash ↔ zsh ↔ fish) — lần sau mở terminal sẽ vào shell mới.",
+   "moTa": "`chsh` (change shell) ghi lại shell đăng nhập của người dùng. Shell muốn dùng phải được khai báo trong `/etc/shells` (danh sách shell \"hợp lệ\"); shell cài thêm bằng Homebrew hay đường dẫn lạ phải tự thêm vào đó trước. Sau khi đổi, cần đăng xuất/đăng nhập lại (hoặc mở terminal mới) mới thấy hiệu lực. Kiểm tra shell mặc định hiện tại bằng `echo $SHELL`.",
+   "lienTuong": "Như đổi ngôn ngữ mặc định của điện thoại: đổi xong phải mở lại ứng dụng mới thấy tiếng mới.",
+   "cuPhap": [
+    "chsh -s <đường-dẫn-shell>",
+    "sudo chsh -s <đường-dẫn-shell> <tên-người-dùng>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-s <shell>",
+     "giai": "Đặt shell đăng nhập, vd `/bin/zsh`. Phải là đường dẫn đầy đủ có trong `/etc/shells`."
+    },
+    {
+     "co": "<tên-người-dùng>",
+     "giai": "Đổi cho người khác (cần sudo)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem shell mặc định và các shell hợp lệ",
+     "lenh": "echo $SHELL && cat /etc/shells",
+     "giai": "`$SHELL` là shell đăng nhập mặc định (không nhất thiết là shell bạn đang gõ — xem cái đang gõ bằng `echo $0`).",
+     "ketQua": "/bin/zsh\n/bin/bash\n/bin/csh\n/bin/dash\n/bin/ksh\n/bin/sh\n/bin/tcsh\n/bin/zsh"
+    },
+    {
+     "tieuDe": "Chuyển sang zsh",
+     "lenh": "chsh -s \"$(which zsh)\"",
+     "giai": "Ubuntu phải cài trước: `sudo apt install zsh`. Hỏi mật khẩu, rồi đăng xuất/đăng nhập lại."
+    },
+    {
+     "tieuDe": "Dùng shell cài bằng Homebrew (vd fish)",
+     "lenh": "which fish | sudo tee -a /etc/shells && chsh -s \"$(which fish)\"",
+     "giai": "Thêm đường dẫn shell vào `/etc/shells` trước, nếu không `chsh` từ chối."
+    },
+    {
+     "tieuDe": "Quay về bash",
+     "lenh": "chsh -s /bin/bash",
+     "giai": "Dùng khi script cũ chỉ chạy đúng với bash."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "chsh: /opt/homebrew/bin/fish: non-standard shell",
+     "nguyenNhan": "macOS: shell không có trong `/etc/shells`.",
+     "sua": "`which fish | sudo tee -a /etc/shells` rồi chạy lại `chsh`."
+    },
+    {
+     "loi": "chsh: /usr/local/bin/fish is an invalid shell",
+     "nguyenNhan": "Linux: tương tự — shell chưa khai báo trong `/etc/shells`.",
+     "sua": "Thêm vào `/etc/shells` (bằng sudo) rồi chạy lại."
+    },
+    {
+     "loi": "bash: chsh: command not found (Fedora)",
+     "nguyenNhan": "Fedora tách `chsh` sang gói riêng.",
+     "sua": "`sudo dnf install util-linux-user`."
+    },
+    {
+     "loi": "Đã đổi mà mở terminal vẫn là shell cũ",
+     "nguyenNhan": "Chưa đăng xuất; hoặc ứng dụng terminal đặt cứng shell riêng trong phần cài đặt của nó.",
+     "sua": "Đăng xuất/đăng nhập lại; kiểm tra cài đặt \"Command/Shell\" của iTerm2, GNOME Terminal, VS Code."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đặt shell thành đường dẫn không tồn tại hoặc shell hỏng có thể khiến không đăng nhập được (nhất là qua SSH trên máy chủ). Thử chạy shell mới bằng tay trước (`zsh`), chắc chắn rồi mới `chsh`."
+    }
+   ],
+   "meo": [
+    "Đổi shell xong nhớ chuyển cấu hình: alias/PATH trong `~/.bashrc` không tự sang `~/.zshrc`.",
+    "Chỉ muốn thử shell khác một lúc: gõ `zsh` hay `fish` là vào, `exit` là về — không cần `chsh`."
+   ],
+   "khacBiet": "macOS (từ Catalina) mặc định zsh; Ubuntu, Debian, Fedora mặc định bash. Ubuntu/Debian có `chsh` sẵn (gói passwd); Fedora cần gói `util-linux-user`. Windows không có `chsh` — chọn shell mặc định trong cài đặt Windows Terminal.",
+   "lienQuan": [
+    "path",
+    "source",
+    "alias",
+    "export",
+    "usermod",
+    "which"
+   ],
+   "muonLam": [
+    "đổi shell mặc định",
+    "chuyển từ bash sang zsh",
+    "dùng fish làm shell mặc định",
+    "xem đang dùng shell gì",
+    "đổi terminal sang zsh"
+   ],
+   "tuKhoa": [
+    "chsh",
+    "shell",
+    "zsh",
+    "bash",
+    "fish",
+    "login shell",
+    "/etc/shells"
    ]
   }
  ]

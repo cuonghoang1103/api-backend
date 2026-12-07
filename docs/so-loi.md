@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 07/12/2026 — IELTS trên web — người học tưởng cả khoá chỉ có 15 ngày (Tập 2–5 bị "giấu")
+- **Triệu chứng:** user mở /language/en/ielts, thấy mục lục 15 buổi + "0/15 buổi", hỏi "sao tiếng Anh trên web chỉ có 15 ngày 1 tập".
+- **Nguyên nhân:** `frontend/src/app/language/[code]/ielts/data.ts:942` — Tập 2–5 là khoá riêng, lối sang chỉ là `links` (nút ở đầu mục lục + cuối trang Kế hoạch), mục lục cuộn xuống là mất; thanh trên chỉ ghi "Tập 1".
+- **Cách sửa:** thêm `Course.boTap` (course.ts) + dải T1…T5 ở thanh trên và thẻ "Lộ trình 5 tập" đầu mục lục (CoursePage.tsx), cấu hình chung `ielts/boTap.ts` cho cả 5 tập (cdc5f6fa8).
+- **Ảnh hưởng:** không mất dữ liệu; người học có thể bỏ lỡ 114 ngày Tập 2–5.
+- **Bài học:** khoá chia nhiều tập phải hiện "đang ở tập mấy / có bao nhiêu tập" ở chỗ LUÔN nhìn thấy, không chỉ ở link cuối trang.
+
 ### 07/12/2026 — Code Lab /code-lab/phong-van — hàng đề #1 biến mất, tiêu đề bảng che lên nó (lỗi lúc dựng, chưa lên web)
 - **Triệu chứng:** ảnh chụp bản nháp: bảng đề bắt đầu từ #2, có một dải trống phía trên tiêu đề cột; ảnh "sáng" và "tối" khi đăng nhập ra giống nhau (đều tối).
 - **Nguyên nhân:** `frontend/src/app/code-lab/phong-van/phong-van.css` (bản nháp) đặt `thead th { position: sticky; top: 64px }` trong khi bảng nằm trong khung `overflow-x: auto` ⇒ sticky bám vào KHUNG đó (không phải trang) và tụt 64px đè lên hàng 1. Ảnh: `ThemeContext.tsx` đồng bộ theme từ `/users/me/preferences` sau đăng nhập ⇒ đè `localStorage.theme` mà script chụp đặt.

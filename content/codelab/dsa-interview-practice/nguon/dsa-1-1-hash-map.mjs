@@ -12,7 +12,7 @@ function firstRepeat(scans) {
   return null; // nobody scanned twice
 }
 const D1 = bai({
-  ten: 'Lab check-in: the first student who scans twice', kho: 'EASY', phut: 10, ham: 'firstRepeat',
+  ten: 'Lab check-in: the first student who scans twice', kho: 'EASY', phut: 10, ham: 'firstRepeat', kieu: '(string[] scans) -> string?',
   en: `<p>Every student taps their card on the reader at the door of lab AL-R205. The reader keeps the raw log <code>scans</code>: student IDs in the order they were tapped. A second tap by the same card usually means a friend is tapping in for someone who is absent, so the lab assistant wants the <b>first moment</b> a card shows up again.</p>
 <p>Write <code>firstRepeat(scans)</code> that returns the ID whose <b>second</b> appearance comes earliest in the log, or <code>null</code> if every ID appears once.</p>
 <p>Careful: "the ID that appeared first and repeats later" is not the same thing. In <code>["SE1", "SE2", "SE2", "SE1"]</code> the answer is <code>"SE2"</code> — its repeat happens at position 2, before SE1's repeat at position 3.</p>`,
@@ -76,7 +76,7 @@ function countPairs(prices, target) {
   return count;
 }
 const D2 = bai({
-  ten: 'Voucher pairs: how many item pairs hit the exact total', kho: 'MEDIUM', phut: 15, ham: 'countPairs',
+  ten: 'Voucher pairs: how many item pairs hit the exact total', kho: 'MEDIUM', phut: 15, ham: 'countPairs', kieu: '(int[] prices, int target) -> long',
   en: `<p>A campus shop runs a promotion: buy <b>exactly two</b> items whose prices add up to exactly <code>target</code> (in thousand VND) and the voucher covers both. Marketing wants to know how many different pairs of items on the shelf qualify.</p>
 <p>Write <code>countPairs(prices, target)</code>: the number of index pairs <code>(i, j)</code> with <code>i &lt; j</code> and <code>prices[i] + prices[j] === target</code>. Items are different even when their prices are equal, so duplicates count separately.</p>`,
   vi: `<p>Căng-tin trường chạy khuyến mãi: mua <b>đúng hai</b> món có tổng giá đúng bằng <code>target</code> (nghìn đồng) thì voucher trả cả hai. Bộ phận marketing muốn biết trên kệ có bao nhiêu cặp món khác nhau đủ điều kiện.</p>
@@ -205,7 +205,7 @@ function canPairAll(amounts, k) {
   return ok;
 }
 const D4 = bai({
-  ten: 'Cash drawer audit: pair every entry into multiples of k', kho: 'HARD', phut: 25, ham: 'canPairAll',
+  ten: 'Cash drawer audit: pair every entry into multiples of k', kho: 'HARD', phut: 25, ham: 'canPairAll', kieu: '(int[] amounts, int k) -> bool',
   en: `<p>At closing time the shop's cash log <code>amounts</code> contains sales (positive) and refunds (negative), in thousand VND. The audit rule says the entries must be grouped into <b>pairs</b> (every entry used exactly once) so that the total of each pair is a multiple of <code>k</code> — the bank only accepts bundles of <code>k</code>.</p>
 <p>Write <code>canPairAll(amounts, k)</code> that returns <code>true</code> if such a pairing exists, <code>false</code> otherwise. An empty log is trivially fine.</p>`,
   vi: `<p>Cuối ngày, sổ tiền mặt <code>amounts</code> của cửa hàng có khoản bán (dương) và khoản hoàn tiền (âm), đơn vị nghìn đồng. Luật kiểm toán: các khoản phải ghép thành từng <b>cặp</b> (mỗi khoản dùng đúng một lần) sao cho tổng mỗi cặp là bội của <code>k</code> — ngân hàng chỉ nhận từng bó <code>k</code>.</p>

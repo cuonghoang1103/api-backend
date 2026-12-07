@@ -73,7 +73,31 @@
               3,
               2,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                "PPAPALAP",
+                [
+                  [
+                    0,
+                    7
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ]
+                ]
+              ],
+              "mong": [
+                3,
+                2,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -85,7 +109,31 @@
               1,
               3,
               4
-            ]
+            ],
+            "du": {
+              "args": [
+                "AAAA",
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ]
+              ],
+              "mong": [
+                1,
+                3,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -96,7 +144,21 @@
             "mongDoi": [
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "PLPL",
+                [
+                  [
+                    0,
+                    3
+                  ]
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -107,7 +169,21 @@
             "mongDoi": [
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "A",
+                [
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -116,7 +192,14 @@
             },
             "goi": "absencesInRange(\"PAPAPAPAPA\", [])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "PAPAPAPAPA",
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -131,7 +214,41 @@
               1,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "LAPAALPPAA",
+                [
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    0,
+                    9
+                  ],
+                  [
+                    3,
+                    6
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    6,
+                    8
+                  ]
+                ]
+              ],
+              "mong": [
+                1,
+                5,
+                2,
+                1,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -147,9 +264,25 @@
                 50052,
                 49823
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "absencesInRange",
+          "kieu": "(string log, int[][] queries) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] absencesInRange(String log, int[][] queries) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def absencesInRange(self, log: str, queries: List[List[int]]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -243,7 +376,33 @@
             "mongDoi": [
               50,
               9
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  [
+                    8,
+                    10,
+                    30
+                  ],
+                  [
+                    9,
+                    12,
+                    20
+                  ],
+                  [
+                    10,
+                    11,
+                    25
+                  ]
+                ],
+                24
+              ],
+              "mong": [
+                50,
+                9
+              ]
+            }
           },
           {
             "moTa": {
@@ -254,7 +413,28 @@
             "mongDoi": [
               30,
               8
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  [
+                    8,
+                    10,
+                    30
+                  ],
+                  [
+                    10,
+                    12,
+                    30
+                  ]
+                ],
+                24
+              ],
+              "mong": [
+                30,
+                8
+              ]
+            }
           },
           {
             "moTa": {
@@ -265,7 +445,17 @@
             "mongDoi": [
               0,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [],
+                168
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -277,7 +467,28 @@
               5,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    1,
+                    5
+                  ],
+                  [
+                    167,
+                    168,
+                    5
+                  ]
+                ],
+                168
+              ],
+              "mong": [
+                5,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -289,7 +500,38 @@
               30,
               4
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    2,
+                    6,
+                    10
+                  ],
+                  [
+                    3,
+                    5,
+                    10
+                  ],
+                  [
+                    4,
+                    8,
+                    10
+                  ],
+                  [
+                    5,
+                    6,
+                    1
+                  ]
+                ],
+                10
+              ],
+              "mong": [
+                30,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -301,7 +543,23 @@
               40,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    168,
+                    40
+                  ]
+                ],
+                168
+              ],
+              "mong": [
+                40,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -313,7 +571,38 @@
               14,
               6
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    9,
+                    3
+                  ],
+                  [
+                    1,
+                    4,
+                    7
+                  ],
+                  [
+                    3,
+                    7,
+                    2
+                  ],
+                  [
+                    6,
+                    8,
+                    9
+                  ]
+                ],
+                12
+              ],
+              "mong": [
+                14,
+                6
+              ]
+            }
           },
           {
             "moTa": {
@@ -324,9 +613,25 @@
             "mongDoi": [
               857889,
               606070
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "peakOccupancy",
+          "kieu": "(int[][] bookings, int hours) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] peakOccupancy(int[][] bookings, int hours) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def peakOccupancy(self, bookings: List[List[int]], hours: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -424,7 +729,23 @@
             "mongDoi": [
               0,
               5
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  -2,
+                  -3,
+                  4,
+                  1,
+                  -5
+                ]
+              ],
+              "mong": [
+                0,
+                5
+              ]
+            }
           },
           {
             "moTa": {
@@ -435,7 +756,19 @@
             "mongDoi": [
               0,
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  3,
+                  -3
+                ]
+              ],
+              "mong": [
+                0,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -443,7 +776,17 @@
               "vi": "Không có chuỗi hoà vốn ⇒ []"
             },
             "goi": "longestBreakEven([2,4,1])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  2,
+                  4,
+                  1
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -452,7 +795,13 @@
             },
             "goi": "longestBreakEven([])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -464,7 +813,20 @@
               0,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": [
+                0,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -476,7 +838,21 @@
               0,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  -1,
+                  2,
+                  -2
+                ]
+              ],
+              "mong": [
+                0,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -488,7 +864,23 @@
               0,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  -4,
+                  7,
+                  3,
+                  -3,
+                  9
+                ]
+              ],
+              "mong": [
+                0,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -500,7 +892,24 @@
               0,
               5
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -1,
+                  2,
+                  -1,
+                  5,
+                  -3,
+                  -2,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                5
+              ]
+            }
           },
           {
             "moTa": {
@@ -511,9 +920,25 @@
             "mongDoi": [
               408,
               196634
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestBreakEven",
+          "kieu": "(int[] net) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] longestBreakEven(int[] net) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestBreakEven(self, net: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -608,7 +1033,13 @@
               "vi": "A hai lần, B hai lần ⇒ cả log"
             },
             "goi": "longestEvenWindow(\"ABBA\")",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                "ABBA"
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -616,7 +1047,13 @@
               "vi": "Nhiễu trong đoạn bị bỏ qua ⇒ \"xABAyB\""
             },
             "goi": "longestEvenWindow(\"CxABAyB\")",
-            "mongDoi": 6
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                "CxABAyB"
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -624,7 +1061,13 @@
               "vi": "Mỗi chữ một lần ⇒ 0"
             },
             "goi": "longestEvenWindow(\"ABCDE\")",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                "ABCDE"
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -633,7 +1076,13 @@
             },
             "goi": "longestEvenWindow(\"\")",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -642,7 +1091,13 @@
             },
             "goi": "longestEvenWindow(\"xx-x\")",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "xx-x"
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -651,7 +1106,13 @@
             },
             "goi": "longestEvenWindow(\"AxAyBzB\")",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "AxAyBzB"
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -660,7 +1121,13 @@
             },
             "goi": "longestEvenWindow(\"EAEBDDBCC\")",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "EAEBDDBCC"
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -669,7 +1136,13 @@
             },
             "goi": "longestEvenWindow(\"DABCDEEAC-B\")",
             "mongDoi": 11,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "DABCDEEAC-B"
+              ],
+              "mong": 11
+            }
           },
           {
             "moTa": {
@@ -677,9 +1150,25 @@
               "vi": "Hiệu năng: 200 000 ký tự log (soát mọi đoạn hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar ch = \"ABCDEABCDEx-\", p = []; for (var i = 0; i < 200000; i++) p.push(ch[R(12)]); return longestEvenWindow(p.join(\"\"));\n})()",
-            "mongDoi": 199979
+            "mongDoi": 199979,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestEvenWindow",
+          "kieu": "(string log) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestEvenWindow(String log) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestEvenWindow(self, log: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

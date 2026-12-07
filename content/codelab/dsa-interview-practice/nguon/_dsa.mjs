@@ -16,6 +16,7 @@
  */
 import vm from 'node:vm';
 import { doiDau } from '../../web-foundations-practice/nguon/_luoc-do.mjs';
+import { dungDaNgon } from './_da-ngon.mjs';
 export { doiDau };
 
 export const KHOA = 'dsa-interview';
@@ -98,11 +99,13 @@ function bang(a, b) {
  *   cases: [{ goi | args: [...], an?, moTa?: [en,vi], hien?: 'chữ hiện thay cho goi (ca dùng boc())' }]  — ham: tên hàm (bắt buộc khi dùng args),
  *   perf: [{ than: 'thân hàm: sinh đầu vào bằng R(m), gọi hàm, RETURN một tóm tắt nhỏ', moTa: [en,vi], an?, seed? }],
  *   saiMau: [{ ten: [en,vi], ma: 'mã sai', chiHieuNang?: true }],
- *   viDu?: [{ input, output, explanation }] (mặc định: ca hiện đầu tiên), vdGt?: [en, vi]
+ *   viDu?: [{ input, output, explanation }] (mặc định: ca hiện đầu tiên), vdGt?: [en, vi],
+ *   kieu?: '(int[] prices, int target) -> long' — ĐA NGÔN NGỮ (07/12/2026): khai kiểu ⇒ đề chấm được cả Java + Python
+ *          (code khởi đầu + bộ kiểm dạng dữ liệu sinh tự động). Từ vựng + luật: docs/codelab-authoring/DA-NGON-NGU.md.
  * }
  */
 export function bai(s) {
-  const { ten, kho, phut, diem, en, vi, yc, dauVao, dauRa, rangBuoc, goiY, loi, gt, kn = [], tns = [], tq = [], dau, giai: giaiMa, ham, viDu, vdGt } = s;
+  const { ten, kho, phut, diem, en, vi, yc, dauVao, dauRa, rangBuoc, goiY, loi, gt, kn = [], tns = [], tq = [], dau, giai: giaiMa, ham, viDu, vdGt, kieu } = s;
   const cases = (s.cases || []).map((x) => ({ ...x, goi: x.goi ?? goi(ham, ...x.args) }));
   const perf = (s.perf || []).map((p, j) => ({
     ...p, laPerf: true,
@@ -151,8 +154,17 @@ export function bai(s) {
     tomTatSai.push(`${sm.ten[0]}: trượt ${truot.length}/${kq.length}${sm.chiHieuNang ? ' (chỉ hiệu năng)' : ''}`);
     SO_SAI_MAU.push({ tieuDe: ten, ma: sm.ma, ten: sm.ten, chiHieuNang: !!sm.chiHieuNang, perfIdx: kiem.map((k, i) => (k.__perf ? i : -1)).filter((i) => i >= 0) });
   }
+  // đa ngôn ngữ (07/12/2026): `kieu` ⇒ tham số + kết quả dạng dữ liệu cho Java/Python (lỗi ⇒ dừng dựng — sửa kieu hoặc bỏ)
+  let daNgon = null;
+  if (kieu) {
+    if (!ham) throw new Error(`${ten}: khai kieu thì phải có ham`);
+    const r = dungDaNgon({ ten, ham, kieu, dau, giai: giaiMa, kiem: kiem.map((k, i) => ({ goi: k.goi, mongDoi: k.mongDoi, perf: k.__perf, saiSo: tat[i].saiSo })) });
+    r.du.forEach((d, i) => { kiem[i].du = d; });
+    daNgon = r.daNgon;
+    if (process.env.DSA_IN && r.canhBao.length) console.log(`    ⚠ ${r.canhBao.join('\n    ⚠ ')}`);
+  }
   const msPerf = kiem.filter((k) => k.__perf).map((k) => k.__ms.toFixed(0));
-  if (process.env.DSA_IN) console.log(`    · ${ten}: ${kiem.length} kiểm (${kiem.filter((k) => k.an).length} ẩn, ${msPerf.length} hiệu năng ${msPerf.join('/')} ms)${tomTatSai.length ? ` · sai mẫu — ${tomTatSai.join('; ')}` : ''}`);
+  if (process.env.DSA_IN) console.log(`    · ${ten}: ${kiem.length} kiểm (${kiem.filter((k) => k.an).length} ẩn, ${msPerf.length} hiệu năng ${msPerf.join('/')} ms)${daNgon ? ` · đa ngôn ngữ ${daNgon.kieu}` : ''}${tomTatSai.length ? ` · sai mẫu — ${tomTatSai.join('; ')}` : ''}`);
   const kiemSach = kiem.map(({ __perf, __ms, __hien, ...k }) => k);
   const dau0 = kiem.find((k) => !k.an);
   const viDuMd = viDu || [{
@@ -178,7 +190,7 @@ export function bai(s) {
     goiY: goiY.map(hv), loiHayGap: loi.map(hv),
     giaiThich: bi(`<p>${gt[0]}</p>`, `<p>${gt[1]}</p>`),
     khaiNiem: kn, tienQuyet: tq, thuatNgu: tns,
-    tests: { loai: 'js', phienBan: 1, tepChinh: 'solution.js', tepNap: ['solution.js'], kiem: kiemSach },
+    tests: { loai: 'js', phienBan: 1, tepChinh: 'solution.js', tepNap: ['solution.js'], kiem: kiemSach, ...(daNgon ? { daNgon } : {}) },
     khoiDau: { 'solution.js': dau },
     loiGiai: { 'solution.js': giaiMa },
   };

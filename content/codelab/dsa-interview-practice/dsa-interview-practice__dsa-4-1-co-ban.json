@@ -73,7 +73,29 @@
               4,
               2,
               6
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  55,
+                  62,
+                  70,
+                  70,
+                  85,
+                  91
+                ],
+                [
+                  70,
+                  80,
+                  50
+                ]
+              ],
+              "mong": [
+                4,
+                2,
+                6
+              ]
+            }
           },
           {
             "moTa": {
@@ -84,7 +106,24 @@
             "mongDoi": [
               3,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  60,
+                  60,
+                  60
+                ],
+                [
+                  60,
+                  61
+                ]
+              ],
+              "mong": [
+                3,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -95,7 +134,18 @@
             "mongDoi": [
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  10
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -110,7 +160,30 @@
               0,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  20,
+                  30
+                ],
+                [
+                  0,
+                  100,
+                  30,
+                  31,
+                  10
+                ]
+              ],
+              "mong": [
+                3,
+                0,
+                1,
+                0,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -123,7 +196,24 @@
               1,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  50
+                ],
+                [
+                  49,
+                  50,
+                  51
+                ]
+              ],
+              "mong": [
+                1,
+                1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -137,7 +227,34 @@
               0,
               9
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  1
+                ]
+              ],
+              "mong": [
+                7,
+                4,
+                0,
+                9
+              ]
+            }
           },
           {
             "moTa": {
@@ -153,9 +270,25 @@
                 59274,
                 31427
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countAtLeast",
+          "kieu": "(int[] scores, int[] queries) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] countAtLeast(int[] scores, int[] queries) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countAtLeast(self, scores: List[int], queries: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -260,7 +393,35 @@
               -1,
               1,
               -1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  450,
+                  555,
+                  660,
+                  780
+                ],
+                [
+                  540,
+                  645,
+                  750,
+                  870
+                ],
+                [
+                  460,
+                  545,
+                  555,
+                  900
+                ]
+              ],
+              "mong": [
+                0,
+                -1,
+                1,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -270,7 +431,25 @@
             "goi": "slotOf([450,540], [540,630], [540])",
             "mongDoi": [
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  450,
+                  540
+                ],
+                [
+                  540,
+                  630
+                ],
+                [
+                  540
+                ]
+              ],
+              "mong": [
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -281,7 +460,19 @@
             "mongDoi": [
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [
+                  100
+                ]
+              ],
+              "mong": [
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -295,7 +486,29 @@
               0,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  100
+                ],
+                [
+                  200
+                ],
+                [
+                  99,
+                  100,
+                  199,
+                  200
+                ]
+              ],
+              "mong": [
+                -1,
+                0,
+                0,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -312,7 +525,41 @@
               -1,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10,
+                  20,
+                  30
+                ],
+                [
+                  5,
+                  15,
+                  25,
+                  35
+                ],
+                [
+                  4,
+                  5,
+                  9,
+                  10,
+                  34,
+                  35,
+                  -1
+                ]
+              ],
+              "mong": [
+                0,
+                -1,
+                -1,
+                1,
+                3,
+                -1,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -326,7 +573,37 @@
               4,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  3,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "mong": [
+                2,
+                0,
+                4,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -337,9 +614,25 @@
             "mongDoi": {
               "free": 53105,
               "sumOfIndexes": 14707260917
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "slotOf",
+          "kieu": "(int[] starts, int[] ends, int[] times) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] slotOf(int[] starts, int[] ends, int[] times) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def slotOf(self, starts: List[int], ends: List[int], times: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -439,7 +732,31 @@
               2,
               5,
               -1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  300,
+                  0,
+                  500,
+                  200,
+                  0,
+                  1000
+                ],
+                [
+                  700,
+                  799,
+                  1000,
+                  5000
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                5,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -450,7 +767,23 @@
             "mongDoi": [
               -1,
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  100
+                ],
+                [
+                  200,
+                  199
+                ]
+              ],
+              "mong": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -461,7 +794,18 @@
             "mongDoi": [
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  0
+                ]
+              ],
+              "mong": [
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -474,7 +818,26 @@
               2,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  4,
+                  5
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -487,7 +850,24 @@
               -1,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ],
+                [
+                  6,
+                  7,
+                  0
+                ]
+              ],
+              "mong": [
+                0,
+                -1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -502,7 +882,37 @@
               -1,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                [
+                  10,
+                  15,
+                  54,
+                  55,
+                  1
+                ]
+              ],
+              "mong": [
+                4,
+                5,
+                9,
+                -1,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -513,9 +923,25 @@
             "mongDoi": {
               "never": 59923,
               "sumOfDays": 14027567514
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "firstDayOver",
+          "kieu": "(int[] dailyMB, int[] quotas) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] firstDayOver(int[] dailyMB, int[] quotas) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def firstDayOver(self, dailyMB: List[int], quotas: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -625,7 +1051,42 @@
                 190,
                 300
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  140,
+                  150,
+                  152,
+                  190,
+                  300
+                ],
+                3,
+                [
+                  151,
+                  0,
+                  1000
+                ]
+              ],
+              "mong": [
+                [
+                  140,
+                  150,
+                  152
+                ],
+                [
+                  100,
+                  140,
+                  150
+                ],
+                [
+                  152,
+                  190,
+                  300
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -638,7 +1099,28 @@
                 2,
                 3
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                2,
+                [
+                  3
+                ]
+              ],
+              "mong": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -657,7 +1139,31 @@
                 10
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10
+                ],
+                1,
+                [
+                  5,
+                  10,
+                  15
+                ]
+              ],
+              "mong": [
+                [
+                  10
+                ],
+                [
+                  10
+                ],
+                [
+                  10
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -682,7 +1188,45 @@
                 2
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3
+                ],
+                3,
+                [
+                  3,
+                  1,
+                  2
+                ]
+              ],
+              "mong": [
+                [
+                  2,
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -699,7 +1243,31 @@
                 9
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ],
+                5,
+                [
+                  4
+                ]
+              ],
+              "mong": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -729,7 +1297,48 @@
                 40
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40
+                ],
+                2,
+                [
+                  15,
+                  25,
+                  35,
+                  -5,
+                  45
+                ]
+              ],
+              "mong": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  20,
+                  30
+                ],
+                [
+                  30,
+                  40
+                ],
+                [
+                  0,
+                  10
+                ],
+                [
+                  30,
+                  40
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -751,7 +1360,37 @@
                 5
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                4,
+                [
+                  -1,
+                  6
+                ]
+              ],
+              "mong": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -769,9 +1408,25 @@
                 466717,
                 466720
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "nearestLogs",
+          "kieu": "(int[] times, int k, int[] incidents) -> int[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[][] nearestLogs(int[] times, int k, int[] incidents) {\n        // Write your solution here\n        return new int[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def nearestLogs(self, times: List[int], k: int, incidents: List[int]) -> List[List[int]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

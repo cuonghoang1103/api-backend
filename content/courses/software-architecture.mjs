@@ -9,6 +9,7 @@
  * Soạn chi tiết sau theo quy trình khoá Docker (content/courses/docker/_HOP-DONG.md). Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './software-architecture/_da-soan.mjs';
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -27,7 +28,7 @@ export default {
     requirements: 'Java/Spring Boot hoặc Node.js/TypeScript ở mức làm được dự án; SQL; Docker cơ bản. Nên học trước: môn Academy SWD392 (UML, COMET, GoF), khoá API Design, System Design. Nên học song song hoặc trước phần Chương 8–9: Distributed Systems và Apache Kafka. Sau khoá này: Cloud Architecture.',
     documentsNote: 'Tài liệu chính: "Fundamentals of Software Architecture" (Richards & Ford, O’Reilly, 2nd ed.) • "Software Architecture: The Hard Parts" (Ford, Richards, Sadalage, Dehghani) • "Domain-Driven Design" (Eric Evans, 2003) • "Implementing Domain-Driven Design" (Vaughn Vernon) • "Microservices Patterns" (Chris Richardson) và microservices.io • "Clean Architecture" (Robert C. Martin) • "Building Evolutionary Architectures" (Ford, Parsons, Kua) • "Team Topologies" (Skelton & Pais) • c4model.com • adr.github.io • arc42.org • SEI: ATAM (Carnegie Mellon Software Engineering Institute) • ISO/IEC/IEEE 42010 • iSAQB CPSA-F (isaqb.org).',
   },
-  sections: khung('swarch', [
+  sections: daSoan(khung('swarch', [
     ['Section 0 — Why software architecture is its own discipline', 'Mục 0 — Vì sao kiến trúc phần mềm là một nghề riêng', 'Kiến trúc là gì, lịch sử, những thất bại do kiến trúc, và nối tiếp từ SWD392.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Software architecture in everyday words, its history, and failures caused by architecture', 'Bắt đầu tại đây (1/2) — Kiến trúc phần mềm bằng lời đời thường, lịch sử, và những thất bại do kiến trúc', 'Kiến trúc = những quyết định khó đổi · Mốc: Dijkstra hệ THE (1968), Parnas che giấu thông tin (1972), Perry & Wolf (1992), Shaw & Garlan (1996), Kruchten 4+1 (1995), GoF (1994), Evans DDD (2003), Cockburn hexagonal (2005), Fowler & Lewis microservices (2014) · Healthcare.gov ra mắt sập (2013) · Knight Capital mất 440 triệu USD trong 45 phút (2012) · Prime Video quay về nguyên khối cho một luồng (2023)'],
       ['bat-dau-lo-trinh', 'Start here (2/2) — What you can do after this course, the architect career, and where it sits in the path', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, nghề kiến trúc sư, và vị trí khoá trong lộ trình', 'Dev → senior → tech lead → software/solution architect · Kiến trúc sư không chỉ vẽ: còn code, viết, thương lượng · Lộ trình: SWD392 → API Design → System Design → Distributed Systems → Kafka → khoá này → Cloud Architecture · Chuỗi LabFlow: Software Architect viết C4/ADR cho đồ án SEP490'],
@@ -132,5 +133,5 @@ export default {
       ['danh-gia', 'Evaluation: lightweight ATAM and fitness functions in CI', 'Đánh giá: ATAM rút gọn và fitness function trong CI', 'Cây tiện ích · Rủi ro và điểm đánh đổi · Fitness function chạy mỗi lần push'],
       ['bao-ve', 'Defending the architecture: thesis committee and interview story', 'Bảo vệ kiến trúc: trước hội đồng đồ án và trong phỏng vấn', 'Tài liệu arc42 rút gọn · Trả lời "vì sao không làm X" · Câu chuyện phỏng vấn'],
     ]],
-  ]),
+  ])),
 };

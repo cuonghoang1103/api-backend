@@ -6,6 +6,7 @@
  * nói chung. Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './llm-apps/_da-soan.mjs';
 
 export default {
   category: { slug: 'ai', name: 'AI & Tự động hoá', icon: 'Sparkles', sortOrder: 6 },
@@ -24,7 +25,7 @@ export default {
     requirements: 'Biết Node.js/TypeScript hoặc Python ở mức gọi được một REST API (khoá Node.js hoặc Python của CuongThai là đủ). Nên biết React để làm phần streaming UI ở Chương 8. Cần một API key của nhà cung cấp LLM tương thích Claude hoặc OpenAI để thực hành gọi thật (có gói miễn phí/dùng thử ở hầu hết nhà cung cấp).',
     documentsNote: 'Tài liệu chính: docs.anthropic.com (Messages API, streaming, tool use) • platform.openai.com/docs (Chat Completions, structured outputs, function calling) • modelcontextprotocol.io cho phần tool calling nâng cao ở khoá AI Agents tiếp theo.',
   },
-  sections: khung('llm', [
+  sections: daSoan(khung('llm', [
     ['Section 0 — The LLM app landscape', 'Mục 0 — Bức tranh ứng dụng LLM', 'Ứng dụng AI thật khác một khung chat demo ở đâu.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What an "LLM app" is, and why it is not just a chatbox', 'Bắt đầu tại đây (1/2) — "Ứng dụng LLM" là gì, và vì sao nó không chỉ là một ô chat', 'Từ GPT-3 API 2020 tới Claude/GPT hiện nay: model như một dịch vụ HTTP · Ứng dụng AI thật: streaming, tool calling, chi phí, an toàn · Câu hỏi phỏng vấn hay gặp về "AI engineering"'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — What breaks without these patterns, and how to study this course', 'Bắt đầu tại đây (2/2) — Không có những mẫu này thì hỏng ở đâu, và cách học khoá này', 'Tình huống thật: tính năng AI không streaming làm người dùng chờ 8 giây nhìn màn hình trắng · Output không ép schema làm code parse vỡ · Lộ trình: gọi API → prompt → streaming → structured → tool → chi phí → an toàn → gắn vào app thật'],
@@ -91,5 +92,5 @@ export default {
       ['chan-chi-phi-an-toan', 'Adding cost caps and safety checks', 'Thêm trần chi phí và kiểm tra an toàn', 'Giới hạn token/chi phí theo người dùng · Kiểm tra input trước khi gửi lên model · Log đủ để audit sau này'],
       ['tong-ket', 'Wrap-up and where to go next', 'Tổng kết và bước tiếp theo', 'Checklist năng lực cả khoá · Khi nào cần RAG (khoá tiếp theo) thay vì chỉ prompt · Khi nào cần một agent thật sự (khoá AI Agents)'],
     ]],
-  ]),
+  ])),
 };

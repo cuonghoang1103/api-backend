@@ -3,6 +3,7 @@
  * sau theo quy trình khoá Docker (content/courses/docker/_HOP-DONG.md). Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './background-jobs/_da-soan.mjs';
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -21,7 +22,7 @@ export default {
     requirements: 'Node.js + TypeScript cơ bản, Redis cơ bản. Nên học trước khoá Node.js, Redis và Docker.',
     documentsNote: 'Tài liệu chính: docs.bullmq.io • redis.io/docs • rabbitmq.com/docs • microservices.io (transactional outbox) • AWS SQS docs.',
   },
-  sections: khung('job', [
+  sections: daSoan(khung('job', [
     ['Section 0 — Why background work', 'Mục 0 — Vì sao cần việc chạy nền', 'Request phải nhanh; việc chậm đi đâu.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What queues and background jobs are, and why every real app has them', 'Bắt đầu tại đây (1/2) — Hàng đợi và việc chạy nền là gì, vì sao app thật nào cũng có', 'Hàng đợi bằng hình ảnh đời thường · Lịch sử message queue · Gửi email, xử lý ảnh, nhắc lịch · Câu hỏi phỏng vấn'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — Life without a queue: timeouts, lost emails, duplicate charges', 'Bắt đầu tại đây (2/2) — Khi không có hàng đợi: timeout, mất email, trừ tiền hai lần', 'Sự cố thật có nguồn · Tình huống đồ án · Lộ trình học'],
@@ -88,5 +89,5 @@ export default {
       ['van-hanh', 'Operating it', 'Vận hành', 'Compose · Giám sát · Diễn tập sự cố'],
       ['tong-ket', 'Review and interview story', 'Tổng kết và câu chuyện phỏng vấn', 'Checklist cả khoá · Kể dự án'],
     ]],
-  ]),
+  ])),
 };

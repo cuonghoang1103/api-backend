@@ -19,6 +19,7 @@
  * - Khoá khung liên quan: kubernetes, distributed-systems, ddos-protection, kafka (chỉ "sẽ học ở").
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './van-hanh-he-thong-lon/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -37,7 +38,7 @@ export default {
     requirements: 'Đã deploy ít nhất một ứng dụng web có PostgreSQL lên máy chủ. Nên học trước: /courses/linux-bash, /courses/docker, /courses/deploy-vps, /courses/postgresql, /courses/observability-monitoring; nên có /courses/redis, /courses/nginx, /courses/web-security và /courses/system-design. Học song song hoặc sau: incident-response, performance-load-testing. Máy học: Node 22+, PostgreSQL, Redis (Docker tuỳ chọn).',
     documentsNote: 'Tài liệu chính: "Site Reliability Engineering" và "The Site Reliability Workbook" (Google, sre.google — đọc miễn phí) • AWS Builders\' Library và AWS Well-Architected (Reliability Pillar) • tài liệu PostgreSQL (High Availability, Backup and Restore, pg_upgrade, Routine Vacuuming) • principlesofchaos.org • postmortem chính thức: Meta Engineering (10/2021), CrowdStrike (07/2024), blog Cloudflare, trang tóm tắt sự cố của AWS, GitLab (01/2017), blog kỹ thuật Discord • văn bản pháp luật Việt Nam về bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP, Luật Bảo vệ dữ liệu cá nhân 2025) — đọc bản gốc trên cổng văn bản chính thức • OWASP, CISA KEV.',
   },
-  sections: khung('vhl', [
+  sections: daSoan(khung('vhl', [
     ['Section 0 — What running a big system really means', 'Mục 0 — Vận hành một hệ thống lớn thật ra là gì', '"Chạy được" và "chạy bền" khác nhau một trời một vực.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Operations in everyday words, its history, and the days the internet stopped', 'Bắt đầu tại đây (1/2) — Vận hành bằng lời đời thường, lịch sử, và những ngày Internet đứng hình', 'Như vận hành một sân bay: máy bay không được ngừng cất cánh dù đang sửa đường băng · Từ sysadmin → DevOps → SRE (Google) → platform engineering · Những ngày cả thế giới thấy: Facebook 10/2021, CrowdStrike 07/2024, AWS us-east-1 · Khác gì system design, incident response, load testing · Dự án xuyên suốt: vận hành LabFlow'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, and how to study it', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, và học khoá này thế nào', 'Khi không có kỹ năng vận hành: deploy làm sập giờ cao điểm, sao lưu không phục hồi được, lộ dữ liệu không biết · Vị trí: SRE, DevOps/Platform, backend lo production · Bản đồ: SLO → năng lực → đỉnh tải → thay đổi an toàn → dữ liệu → bảo mật → quan sát → nâng cấp → diễn tập · Nhịp học: mỗi chương một lab vận hành có bấm giờ'],
@@ -129,5 +130,5 @@ export default {
       ['dien-tap', 'The drill: primary failure, a leaked key and a dead cache — timed', 'Buổi diễn tập: CSDL chính chết, một khoá bị lộ và bộ đệm chết — có bấm giờ', 'Người dẫn gây lỗi bí mật · Chuyển dự phòng CSDL và đo RTO · Xoay khoá bị lộ · Bộ đệm chết giữa đỉnh tải · Ghi dòng thời gian'],
       ['postmortem-bao-ve', 'Postmortem, operations report and defending your work', 'Postmortem, báo cáo vận hành và bảo vệ dự án', 'Postmortem không đổ lỗi cho buổi diễn tập · Báo cáo SLO, chi phí, năng lực · Việc cần làm có người và hạn · Bảo vệ trước hội đồng hoặc nhà tuyển dụng · Rubric chấm'],
     ]],
-  ]),
+  ])),
 };

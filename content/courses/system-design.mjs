@@ -12,6 +12,7 @@
  * - distributed-systems (anh em) dạy lý thuyết; performance-load-testing (Nhóm B) dạy đo tải — khoá này trỏ sang, không dạy lại.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './system-design/_da-soan.mjs';
 
 export default {
   category: { slug: 'cs-fundamentals', name: 'Nền tảng khoa học máy tính', icon: 'Cpu', sortOrder: 9 },
@@ -30,7 +31,7 @@ export default {
     requirements: 'Đã dựng và deploy ít nhất một ứng dụng web có CSDL. Nên học trước API Design & System Design (api-design), PostgreSQL, Redis, Queues & Background Jobs; học song song hoặc sau Hệ thống phân tán để hiểu phần lý thuyết.',
     documentsNote: 'Tài liệu chính: "Designing Data-Intensive Applications" (Martin Kleppmann) • "System Design Interview" tập 1–2 (Alex Xu) — dùng làm danh mục case, không học theo khung phỏng vấn • github.com/donnemartin/system-design-primer • Blog kỹ thuật chính thức: Discord, Stripe, Uber, Netflix, Cloudflare, Meta Engineering • "Site Reliability Engineering" (Google, sre.google/books) • highscalability.com (lưu trữ).',
   },
-  sections: khung('sysd', [
+  sections: daSoan(khung('sysd', [
     ['Section 0 — What system design really is', 'Mục 0 — System design thật ra là gì', 'Không phải vẽ hộp — là ra quyết định có số liệu và chịu trách nhiệm với nó.', [
       ['bat-dau-tai-day', 'Start here (1/2) — System design in everyday words, its history, and launches that collapsed', 'Bắt đầu tại đây (1/2) — System design bằng lời đời thường, lịch sử, và những lần ra mắt sập', 'Như thiết kế một bếp ăn từ 10 lên 10.000 suất/ngày · Từ mainframe → client-server → web 3 tầng → cloud (AWS 2006) → microservices · HealthCare.gov ra mắt 10/2013 gần như không dùng được · Ticketmaster bán vé tour Taylor Swift 11/2022 quá tải · "Fail whale" của Twitter những năm đầu · Điểm chung: thiết kế không khớp tải thật'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, and how it differs from interview prep', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, và khác gì luyện phỏng vấn', 'Nếu đã học api-design Ch11 và interview-prep Ch7: đó là khung trả lời 45 phút — khoá này thiết kế tới schema, chi phí, sự cố và dựng thử · Viết design doc, bảo vệ đồ án, lên senior · Lộ trình: api-design → distributed-systems → khoá này · Cách học: mỗi case một tài liệu thiết kế nộp được'],
@@ -115,5 +116,5 @@ export default {
       ['dung-thu', 'Build a vertical slice on Docker + VPS + Cloudflare', 'Dựng một lát cắt dọc trên Docker + VPS + Cloudflare', 'Đặt lịch + thu nhận cảm biến chạy thật · Thử tải bằng k6 · Đo so với ước lượng'],
       ['bao-ve', 'Design doc, review and defending it', 'Design doc, review và bảo vệ', 'Nộp design doc + 3 ADR · Phản biện chéo · Trình bày trước hội đồng/nhà tuyển dụng'],
     ]],
-  ]),
+  ])),
 };

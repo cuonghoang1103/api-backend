@@ -16,6 +16,7 @@
  * đo tải hệ thống người khác có thể bị coi là tấn công từ chối dịch vụ. Ảnh bìa: logo simple-icons k6 (người điều phối dựng).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './performance-load-testing/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -34,7 +35,7 @@ export default {
     requirements: 'Đã viết và deploy một API (Node.js/Express hoặc Spring Boot) có PostgreSQL; biết Docker và dòng lệnh Linux cơ bản. Nên học trước: /courses/observability-monitoring (Ch4, Ch5), /courses/postgresql (Ch9, Ch10, Ch14); nên có /courses/redis (Ch6), /courses/nodejs, /courses/testing. JavaScript đủ đọc kịch bản k6.',
     documentsNote: 'Tài liệu chính: grafana.com/docs/k6 (scenarios, executors, thresholds) • jmeter.apache.org • docs.gatling.io • nodejs.org/en/learn (Profiling Node.js applications, Flame graphs) • clinicjs.org • docs.oracle.com (JDK Flight Recorder, JDK Mission Control) • github.com/async-profiler/async-profiler • postgresql.org/docs (pg_stat_statements, auto_explain, Using EXPLAIN) • github.com/brettwooldridge/HikariCP (About Pool Sizing) • brendangregg.com (USE Method, Flame Graphs, Linux Performance) • sre.google (The Four Golden Signals) • web.dev (Core Web Vitals) • Gil Tene, "How NOT to Measure Latency" (bài nói, người soạn kiểm link chính thức).',
   },
-  sections: khung('perf', [
+  sections: daSoan(khung('perf', [
     ['Section 0 — Why performance is a feature', 'Mục 0 — Vì sao hiệu năng là một tính năng', 'Hiệu năng là gì, những lần sập vì tải, học xong làm được gì, điểm nối với các khoá cũ, và dựng lab đo.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Performance in everyday words, and launches that collapsed under load', 'Bắt đầu tại đây (1/2) — Hiệu năng bằng lời đời thường, và những lần ra mắt sập vì tải', 'Quán phở giờ trưa: bao nhiêu bát một phút, khách chờ bao lâu, bếp nào nghẽn · healthcare.gov 2013 sập ngày ra mắt · Pokémon Go 2016 vượt dự báo tải nhiều lần · Ticketmaster 2022 đợt bán vé Eras Tour · Con số "100 ms chậm hơn mất x% doanh thu" hay được trích — nguồn và giới hạn của nó · Vì sao không đo thì mọi tối ưu chỉ là đoán'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, and how to study it', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, và học khoá này thế nào', 'Vai trò: performance engineer, SRE, backend developer lo tải, QA/performance tester · Bản đồ khoá: đo đúng → tạo tải → tìm nút thắt → sửa → đo lại · Khoá nền: observability-monitoring, postgresql, redis, nodejs · Luật vàng: một thay đổi, một phép đo, một con số'],
@@ -135,5 +136,5 @@ export default {
       ['toi-uu', 'Optimise one change at a time', 'Tối ưu từng thay đổi một', 'Index, sửa N+1, cỡ pool · Cache Redis và Cloudflare · Bỏ code chặn event loop / chỉnh thread pool · Đo lại sau mỗi thay đổi, giữ nhật ký'],
       ['bao-cao', 'Report, CI guard and interview story', 'Báo cáo, chốt chặn CI và câu chuyện phỏng vấn', 'Bảng trước–sau có số liệu và biểu đồ · Ước lượng dung lượng mùa cao điểm · Smoke k6 + threshold trong CI · Kể dự án trong phỏng vấn'],
     ]],
-  ]),
+  ])),
 };

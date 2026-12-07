@@ -6,6 +6,7 @@
  * Ảnh bìa: scripts/covers/kafka.png (course-cover-offline.mjs, logo simple-icons apachekafka).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './kafka/_da-soan.mjs';
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -24,7 +25,7 @@ export default {
     requirements: 'Một ngôn ngữ backend (Java/Spring Boot hoặc Node.js), SQL cơ bản, Docker cơ bản. Nên học trước khoá Docker, PostgreSQL và Queues & Background Jobs.',
     documentsNote: 'Tài liệu chính: kafka.apache.org/documentation • developer.confluent.io • "Kafka: The Definitive Guide" (O’Reilly, 2nd ed.) • "Designing Data-Intensive Applications" (Kleppmann) • spring.io/projects/spring-kafka • kafka.js.org.',
   },
-  sections: khung('kafka', [
+  sections: daSoan(khung('kafka', [
     ['Section 0 — Why Kafka exists', 'Mục 0 — Vì sao có Kafka', 'Kafka là gì, sinh ra để giải bài toán nào, và ai cần nó.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What Kafka is, in everyday words, and where it came from', 'Bắt đầu tại đây (1/2) — Kafka là gì bằng lời đời thường, và nó từ đâu ra', 'Cuốn sổ chỉ ghi thêm · LinkedIn 2011 → Apache → Confluent · Ai dùng: Uber, Netflix, ngân hàng, Shopee · Câu hỏi phỏng vấn mở đầu'],
       ['bat-dau-khi-nao-can', 'Start here (2/2) — When you need Kafka and when you do not', 'Bắt đầu tại đây (2/2) — Khi nào cần Kafka và khi nào không', 'Gọi API trực tiếp vỡ ra sao khi hệ thống lớn · Sự cố thật có nguồn · Đồ án sinh viên thường KHÔNG cần · Lộ trình học'],
@@ -97,5 +98,5 @@ export default {
       ['van-hanh', 'Running, monitoring and breaking it on purpose', 'Chạy, giám sát và cố tình làm hỏng', 'Compose cả cụm · Grafana lag · Tắt broker giữa chừng'],
       ['tong-ket', 'Review and interview story', 'Tổng kết và câu chuyện phỏng vấn', 'Checklist cả khoá · Kể dự án trong phỏng vấn'],
     ]],
-  ]),
+  ])),
 };

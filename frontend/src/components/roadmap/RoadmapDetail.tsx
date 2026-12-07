@@ -22,6 +22,8 @@ import { useLocaleContext } from '@/context/LocaleContext';
 import { roadmapIcon } from './icons';
 import { LESSON_KIND, T, type Lang, type Strings } from './roadmapUi';
 import StepPanel from './StepPanel';
+import { useUiV2 } from '@/lib/useUiV2';
+import TrangMotLoTrinhV2 from './v2/TrangMotLoTrinhV2';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 // Chặng dài hơn NGUONG bước thì mở sẵn MO_SAN bước, phần còn lại bấm mới hiện.
@@ -119,6 +121,7 @@ function StepCard({
 }
 
 export default function RoadmapDetail({ slug }: { slug: string }) {
+  const uiV2 = useUiV2();
   const { isAuthenticated } = useAuthStore();
   const { locale } = useLocaleContext();
   const lang: Lang = locale === 'vi' ? 'vi' : 'en';
@@ -240,6 +243,12 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
   };
 
   const LOC: Array<[Loc, string]> = [['all', s.fAll], ['todo', s.fTodo], ['linked', s.fLinked], ['core', s.fCore]];
+
+  if (uiV2) return (
+    <TrangMotLoTrinhV2 slug={slug} lang={lang} s={s} loading={loading} data={data} done={done} toggling={toggling}
+      toggleDone={toggleDone} activeId={activeId} setActiveId={setActiveId} isAuthenticated={isAuthenticated}
+      currentId={currentId} khoaPhu={khoaPhu} />
+  );
 
   return (
     <div className="relative mx-auto max-w-[1280px] px-4 pb-24 pt-20 sm:px-6">

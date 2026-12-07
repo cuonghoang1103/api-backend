@@ -45,6 +45,7 @@ import { CoachPanel } from '@/components/code-lab/CoachPanel';
 import { ProblemCard } from '@/components/code-lab/ProblemCard';
 import { SolutionPanel } from '@/components/code-lab/SolutionPanel';
 import { BanIn, laDeLon } from '@/components/code-lab/BanIn';
+import { TomTatLuotNop, dinhDangMs } from '@/components/code-lab/LuotNopTomTat';
 import { TestPanel, CHAM_RONG, type TrangThaiCham } from '@/components/code-lab/TestPanel';
 import { TraLoiTinh } from '@/components/code-lab/TraLoiTinh';
 import { KhungAnToan } from '@/components/code-lab/KhungAnToan';
@@ -562,8 +563,10 @@ export default function ExerciseDetailPage() {
                   ) : luotNop.length === 0 ? (
                     <p className="cl-side-sub">Chưa có lượt nộp nào. Bấm <b>Nộp</b> để chấm toàn bộ kiểm (kể cả kiểm ẩn).</p>
                   ) : (
+                    <>
+                    <TomTatLuotNop luot={luotNop} phongVan={params.trackSlug === 'dsa-interview-practice' || params.trackSlug === 'csd201-practice'} />
                     <table className="cl-subs">
-                      <thead><tr><th>Lúc</th><th>Kết quả</th><th>Kiểm</th><th>Điểm</th><th /></tr></thead>
+                      <thead><tr><th>Lúc</th><th>Kết quả</th><th>Kiểm</th><th>Điểm</th><th>Thời gian</th><th /></tr></thead>
                       <tbody>
                         {luotNop.map((s) => (
                           <tr key={s.id} data-ok={s.accepted ? 'true' : 'false'}>
@@ -571,6 +574,7 @@ export default function ExerciseDetailPage() {
                             <td className="font-semibold">{s.accepted ? 'Accepted' : 'Chưa đạt'}</td>
                             <td className="tabular-nums">{s.passed}/{s.total}</td>
                             <td className="tabular-nums">{s.score != null ? (s.maxScore === 100 ? `${s.score}%` : `${s.score}/${s.maxScore}`) : '—'}</td>
+                            <td className="tabular-nums whitespace-nowrap" title="Thời gian máy chấm chạy toàn bộ kiểm (đo trong trình duyệt)">{dinhDangMs(s.ms)}</td>
                             <td>
                               {Array.isArray(s.code) && (s.code as CodeBlock[]).length > 0 && (
                                 <button type="button" className="cl-subs-load" onClick={() => { setFiles((s.code as CodeBlock[]).map((b) => ({ ...b }))); setPane('code'); toast.success('Đã nạp code của lượt này vào editor'); }}>Nạp code</button>
@@ -580,6 +584,7 @@ export default function ExerciseDetailPage() {
                         ))}
                       </tbody>
                     </table>
+                    </>
                   )}
                 </section>
               </div>

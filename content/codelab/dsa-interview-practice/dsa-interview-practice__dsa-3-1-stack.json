@@ -993,6 +993,781 @@
           "vi": "phần tử nhỏ hơn kế tiếp"
         }
       ]
+    },
+    {
+      "title": "Sticky keyboard: cancel every doubled letter until none is left",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "stack",
+        "string processing"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A lab keyboard has a sticky key bug: whenever two <b>identical letters</b> end up next to each other, the editor deletes both. Deleting a pair can bring two other identical letters together, which then vanish too, and so on until no two neighbours are equal.</p>\n<p>Write <code>removeStutter(text)</code> returning the final text. The result does not depend on the order in which pairs are removed. (Same idea as LeetCode \"Remove All Adjacent Duplicates In String\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bàn phím phòng lab bị lỗi phím dính: hễ hai <b>chữ cái giống nhau</b> đứng cạnh nhau là trình soạn thảo xoá cả hai. Xoá một cặp có thể làm hai chữ giống nhau khác đứng cạnh nhau, và chúng cũng biến mất, cứ thế tới khi không còn hai chữ kề nhau nào giống nhau.</p>\n<p>Viết <code>removeStutter(text)</code> trả về văn bản cuối cùng. Kết quả không phụ thuộc thứ tự xoá các cặp. (Cùng ý với \"Remove All Adjacent Duplicates In String\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "text — string of lowercase letters.|||text — chuỗi chữ thường.",
+      "outputSpec": "string — the text after all cancellations.|||string — văn bản sau mọi lần triệt tiêu.",
+      "constraints": "0 ≤ text.length ≤ 2·10⁵.\nTarget: O(n) with a stack. Repeatedly searching and replacing pairs is O(n²) in the worst case.|||0 ≤ text.length ≤ 2·10⁵.\nMục tiêu: O(n) với stack. Lặp lại việc tìm và thay các cặp là O(n²) trường hợp xấu.",
+      "examplesJson": [
+        {
+          "input": "removeStutter(\"helllo\")",
+          "output": "\"helo\"",
+          "explanation": "One \"ll\" pair disappears; the third l stays ⇒ \"helo\".|||Một cặp \"ll\" biến mất; chữ l thứ ba ở lại ⇒ \"helo\"."
+        },
+        {
+          "input": "removeStutter(\"xabbay\")",
+          "output": "\"xy\"",
+          "explanation": "bb goes, then the two a's meet and go ⇒ \"xy\".|||bb biến mất, rồi hai chữ a gặp nhau và biến mất ⇒ \"xy\"."
+        }
+      ],
+      "hintsJson": [
+        "When a new letter arrives, the only letter it can cancel with is the one right before it in the CURRENT (already cleaned) text.|||Khi một chữ mới tới, chữ duy nhất nó có thể triệt tiêu là chữ ngay trước nó trong văn bản HIỆN TẠI (đã được dọn).",
+        "Keep the cleaned text as a stack: equal to the top ⇒ pop; otherwise push. Join at the end.|||Giữ văn bản đã dọn như một stack: bằng đỉnh ⇒ pop; ngược lại push. Cuối cùng nối lại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * text: string\n * returns the text after repeatedly deleting pairs of equal neighbouring letters\n */\nfunction removeStutter(text) {\n  // Write your solution here\n  return text;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — the cleaned text lives on a stack; an equal letter cancels the top.\nfunction removeStutter(text) {\n  const st = [];\n  for (const ch of text) {\n    if (st.length && st[st.length - 1] === ch) st.pop(); // the new char cancels the one just before it\n    else st.push(ch);\n  }\n  return st.join('');\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invariant: the stack holds the fully reduced form of the prefix read so far (no two neighbours equal). A new letter can only cancel the top; if it does, the letter below the top is now adjacent to the next input letter, exactly as the cascading deletion requires. Each letter is pushed and popped at most once: O(n) time, O(n) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Bất biến: stack giữ dạng đã rút gọn hoàn toàn của phần đầu đã đọc (không có hai chữ kề nhau giống nhau). Một chữ mới chỉ có thể triệt tiêu đỉnh; nếu vậy, chữ dưới đỉnh giờ kề với chữ kế tiếp của đầu vào, đúng như việc xoá dây chuyền yêu cầu. Mỗi chữ được push và pop tối đa một lần: O(n) thời gian, O(n) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: removeStutter(\"helllo\")",
+              "vi": "Ca 1"
+            },
+            "goi": "removeStutter(\"helllo\")",
+            "mongDoi": "helo",
+            "du": {
+              "args": [
+                "helllo"
+              ],
+              "mong": "helo"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: removeStutter(\"xabbay\")",
+              "vi": "Ca 2"
+            },
+            "goi": "removeStutter(\"xabbay\")",
+            "mongDoi": "xy",
+            "du": {
+              "args": [
+                "xabbay"
+              ],
+              "mong": "xy"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Empty text",
+              "vi": "Văn bản rỗng"
+            },
+            "goi": "removeStutter(\"\")",
+            "mongDoi": "",
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": ""
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "removeStutter(\"a\")",
+            "mongDoi": "a",
+            "an": true,
+            "du": {
+              "args": [
+                "a"
+              ],
+              "mong": "a"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Cascades down to nothing",
+              "vi": "Dây chuyền tới rỗng"
+            },
+            "goi": "removeStutter(\"abba\")",
+            "mongDoi": "",
+            "an": true,
+            "du": {
+              "args": [
+                "abba"
+              ],
+              "mong": ""
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "removeStutter(\"aaaa\")",
+            "mongDoi": "",
+            "an": true,
+            "du": {
+              "args": [
+                "aaaa"
+              ],
+              "mong": ""
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "removeStutter(\"abcdef\")",
+            "mongDoi": "abcdef",
+            "an": true,
+            "du": {
+              "args": [
+                "abcdef"
+              ],
+              "mong": "abcdef"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "removeStutter(\"mississippi\")",
+            "mongDoi": "m",
+            "an": true,
+            "du": {
+              "args": [
+                "mississippi"
+              ],
+              "mong": "m"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 letters that cancel from the middle outwards (repeated replace times out)",
+              "vi": "Hiệu năng: 200 000 chữ triệt tiêu từ giữa ra ngoài (thay lặp lại thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar h = [], prev = \"\"; for (var i = 0; i < 100000; i++) { var c; do { c = \"abcd\"[R(4)]; } while (c === prev); h.push(c); prev = c; } var s = h.join(\"\") + h.slice().reverse().join(\"\"); var t = \"\"; for (var j = 0; j < 30; j++) t += \"abcde\"[R(5)]; return [removeStutter(s).length, removeStutter(t)];\n})()",
+            "mongDoi": [
+              0,
+              "ecdcedcdceadbdbd"
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "removeStutter",
+          "kieu": "(string text) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String removeStutter(String text) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def removeStutter(self, text: str) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One left-to-right pass that removes pairs but never looks back: \"abba\" becomes \"aa\" instead of \"\".|||Một lượt trái sang phải xoá các cặp mà không nhìn lại: \"abba\" thành \"aa\" thay vì \"\"."
+        },
+        {
+          "loi": "Looping <code>text = text.replace(/(.)\\1/g, \"\")</code> until nothing changes: correct, but a nested text needs n/2 passes ⇒ O(n²).|||Lặp <code>text = text.replace(/(.)\\1/g, \"\")</code> tới khi không đổi: đúng, nhưng văn bản lồng nhau cần n/2 lượt ⇒ O(n²)."
+        },
+        {
+          "loi": "Building the result with <code>result = result.slice(0, -1)</code> on every pop: strings are immutable, each slice copies — O(n²). Use an array as the stack.|||Dựng kết quả bằng <code>result = result.slice(0, -1)</code> mỗi lần pop: chuỗi bất biến, mỗi lần slice là một lần chép — O(n²). Hãy dùng mảng làm stack."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "stack",
+          "vi": "ngăn xếp"
+        },
+        {
+          "en": "cascade",
+          "vi": "dây chuyền"
+        },
+        {
+          "en": "reduction",
+          "vi": "rút gọn"
+        }
+      ]
+    },
+    {
+      "title": "Chat sticker codes: expand the compressed message",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "stack",
+        "parsing",
+        "nested structure"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The club's chat bot compresses long sticker messages: <code>k[text]</code> means \"<code>text</code> repeated <code>k</code> times\", groups can be <b>nested</b>, and <code>k</code> may have several digits. For example <code>2[ha3[!]]</code> means <code>ha!!!ha!!!</code>.</p>\n<p>Write <code>expandStickers(code)</code> returning the expanded message. The input is always well-formed (letters, digits right before every <code>[</code>, balanced brackets) and the output has at most 10⁵ characters. (Same idea as LeetCode \"Decode String\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bot chat của câu lạc bộ nén các tin nhắn sticker dài: <code>k[text]</code> nghĩa là \"<code>text</code> lặp lại <code>k</code> lần\", các nhóm có thể <b>lồng nhau</b>, và <code>k</code> có thể nhiều chữ số. Ví dụ <code>2[ha3[!]]</code> nghĩa là <code>ha!!!ha!!!</code>.</p>\n<p>Viết <code>expandStickers(code)</code> trả về tin nhắn đã giải nén. Đầu vào luôn đúng dạng (chữ cái, số đứng ngay trước mỗi <code>[</code>, ngoặc cân bằng) và đầu ra tối đa 10⁵ ký tự. (Cùng ý với \"Decode String\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "code — a well-formed compressed string (letters, \"!\", digits, brackets).|||code — chuỗi nén đúng dạng (chữ, \"!\", chữ số, ngoặc vuông).",
+      "outputSpec": "string — the expanded message.|||string — tin nhắn đã giải nén.",
+      "constraints": "1 ≤ code.length ≤ 3·10⁴; 1 ≤ k ≤ 300; output ≤ 10⁵ characters.\nTarget: O(output length) roughly.|||1 ≤ code.length ≤ 3·10⁴; 1 ≤ k ≤ 300; đầu ra ≤ 10⁵ ký tự.\nMục tiêu: xấp xỉ O(độ dài đầu ra).",
+      "examplesJson": [
+        {
+          "input": "expandStickers(\"3[ab]2[c]\")",
+          "output": "\"abababcc\"",
+          "explanation": "ab three times, then c twice.|||ab ba lần, rồi c hai lần."
+        },
+        {
+          "input": "expandStickers(\"2[ha3[!]]\")",
+          "output": "\"ha!!!ha!!!\"",
+          "explanation": "Inner group first: ha!!!, then twice.|||Nhóm trong trước: ha!!!, rồi lặp hai lần."
+        }
+      ],
+      "hintsJson": [
+        "When you meet <code>[</code>, you must \"pause\" what you were building and the count in front of the bracket, and start a fresh string inside. That pause is a stack push.|||Khi gặp <code>[</code>, bạn phải \"tạm dừng\" chuỗi đang dựng và số đứng trước ngoặc, rồi bắt đầu một chuỗi mới bên trong. Việc tạm dừng đó là một lần push vào stack.",
+        "On <code>]</code>: pop <code>[before, k]</code> and continue with <code>before + inside.repeat(k)</code>. Digits: <code>num = num · 10 + digit</code>.|||Khi gặp <code>]</code>: pop <code>[before, k]</code> rồi tiếp tục với <code>before + inside.repeat(k)</code>. Chữ số: <code>num = num · 10 + chữ_số</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * code: string — like \"3[ab]2[c]\" or \"2[ha3[!]]\"\n * returns the expanded message\n */\nfunction expandStickers(code) {\n  // Write your solution here\n  return code.replace(/[0-9\\[\\]]/g, '');\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — a stack of [text before the bracket, repeat count].\nfunction expandStickers(code) {\n  const stack = [];          // saved [textBefore, repeatCount] for every open bracket\n  let cur = '', num = 0;\n  for (const ch of code) {\n    if (ch >= '0' && ch <= '9') num = num * 10 + (ch.charCodeAt(0) - 48); // counts can have several digits\n    else if (ch === '[') { stack.push([cur, num]); cur = ''; num = 0; }  // enter a new group\n    else if (ch === ']') { const [before, k] = stack.pop(); cur = before + cur.repeat(k); } // close it\n    else cur += ch;\n  }\n  return cur;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Brackets nest, so the most recently opened group is always the first to close — a stack of saved contexts (text built so far, repeat count) mirrors the nesting exactly. Each character of the input is processed once; the work is dominated by building the output strings, roughly O(output · depth) in the worst case with string concatenation, O(output) with arrays of pieces. Memory is O(depth + output).</p>",
+      "solutionExplanationHtmlVi": "<p>Các ngoặc lồng nhau, nên nhóm mở gần nhất luôn là nhóm đóng trước — một stack các ngữ cảnh đã cất (chuỗi đã dựng, số lần lặp) phản ánh đúng cấu trúc lồng. Mỗi ký tự đầu vào xử lý một lần; công việc chủ yếu là dựng chuỗi đầu ra, xấp xỉ O(đầu ra · độ sâu) trường hợp xấu khi nối chuỗi, O(đầu ra) nếu dùng mảng các mảnh. Bộ nhớ O(độ sâu + đầu ra).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: expandStickers(\"3[ab]2[c]\")",
+              "vi": "Ca 1"
+            },
+            "goi": "expandStickers(\"3[ab]2[c]\")",
+            "mongDoi": "abababcc",
+            "du": {
+              "args": [
+                "3[ab]2[c]"
+              ],
+              "mong": "abababcc"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: expandStickers(\"2[ha3[!]]\")",
+              "vi": "Ca 2"
+            },
+            "goi": "expandStickers(\"2[ha3[!]]\")",
+            "mongDoi": "ha!!!ha!!!",
+            "du": {
+              "args": [
+                "2[ha3[!]]"
+              ],
+              "mong": "ha!!!ha!!!"
+            }
+          },
+          {
+            "moTa": {
+              "en": "No groups",
+              "vi": "Không có nhóm"
+            },
+            "goi": "expandStickers(\"hello\")",
+            "mongDoi": "hello",
+            "du": {
+              "args": [
+                "hello"
+              ],
+              "mong": "hello"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two-digit count",
+              "vi": "Số hai chữ số"
+            },
+            "goi": "expandStickers(\"12[a]\")",
+            "mongDoi": "aaaaaaaaaaaa",
+            "an": true,
+            "du": {
+              "args": [
+                "12[a]"
+              ],
+              "mong": "aaaaaaaaaaaa"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Text around a group",
+              "vi": "Chữ quanh một nhóm"
+            },
+            "goi": "expandStickers(\"ab2[c]de\")",
+            "mongDoi": "abccde",
+            "an": true,
+            "du": {
+              "args": [
+                "ab2[c]de"
+              ],
+              "mong": "abccde"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Three levels",
+              "vi": "Ba tầng lồng"
+            },
+            "goi": "expandStickers(\"2[a2[b2[c]]]\")",
+            "mongDoi": "abccbccabccbcc",
+            "an": true,
+            "du": {
+              "args": [
+                "2[a2[b2[c]]]"
+              ],
+              "mong": "abccbccabccbcc"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "expandStickers(\"3[z]2[2[y]pq4[2[jk]e1[f]]]ef\")",
+            "mongDoi": "zzzyypqjkjkefjkjkefjkjkefjkjkefyypqjkjkefjkjkefjkjkefjkjkefef",
+            "an": true,
+            "du": {
+              "args": [
+                "3[z]2[2[y]pq4[2[jk]e1[f]]]ef"
+              ],
+              "mong": "zzzyypqjkjkefjkjkefjkjkefjkjkefyypqjkjkefjkjkefjkjkefjkjkefef"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "expandStickers(\"1[x]\")",
+            "mongDoi": "x",
+            "an": true,
+            "du": {
+              "args": [
+                "1[x]"
+              ],
+              "mong": "x"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "expandStickers(\"100[ab]\")",
+            "mongDoi": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "an": true,
+            "du": {
+              "args": [
+                "100[ab]"
+              ],
+              "mong": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "expandStickers",
+          "kieu": "(string code) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String expandStickers(String code) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def expandStickers(self, code: str) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading only one digit: <code>12[a]</code> becomes \"aa\" (or crashes).|||Chỉ đọc một chữ số: <code>12[a]</code> thành \"aa\" (hoặc lỗi)."
+        },
+        {
+          "loi": "A single regex pass like <code>/(\\d+)\\[(.*?)\\]/</code>: the lazy match stops at the first <code>]</code> and breaks nested groups.|||Một lượt regex kiểu <code>/(\\d+)\\[(.*?)\\]/</code>: phép khớp lười dừng ở <code>]</code> đầu tiên và làm hỏng nhóm lồng nhau."
+        },
+        {
+          "loi": "Forgetting to reset <code>num</code> after pushing it: the next group inherits the old count.|||Quên đặt lại <code>num</code> sau khi push: nhóm kế tiếp thừa hưởng số cũ."
+        },
+        {
+          "loi": "Losing the text BEFORE a group (e.g. \"ab2[c]\" → \"cc\").|||Mất phần chữ TRƯỚC một nhóm (ví dụ \"ab2[c]\" → \"cc\")."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "parser",
+          "vi": "bộ phân tích cú pháp"
+        },
+        {
+          "en": "nesting",
+          "vi": "lồng nhau"
+        },
+        {
+          "en": "context",
+          "vi": "ngữ cảnh"
+        }
+      ]
+    },
+    {
+      "title": "Skyline billboard: the largest rectangle that fits on the rooftops",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "monotonic stack",
+        "histogram"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>An advertising company wants to hang one rectangular billboard across the facades of a row of buildings, each 1 metre wide, with heights <code>heights[i]</code> (metres). The billboard sits on the ground, spans a contiguous range of buildings, and cannot be taller than the <b>lowest</b> building in that range.</p>\n<p>Write <code>largestBillboard(heights)</code> returning the maximum possible area (m²). (Same idea as LeetCode \"Largest Rectangle in Histogram\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một công ty quảng cáo muốn treo một tấm biển hình chữ nhật dọc mặt tiền một dãy nhà, mỗi nhà rộng 1 mét, cao <code>heights[i]</code> mét. Tấm biển đặt sát mặt đất, trải trên một dãy nhà liên tiếp, và không được cao hơn nhà <b>thấp nhất</b> trong dãy đó.</p>\n<p>Viết <code>largestBillboard(heights)</code> trả về diện tích lớn nhất có thể (m²). (Cùng ý với \"Largest Rectangle in Histogram\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "heights — array of non-negative integers.|||heights — mảng số nguyên không âm.",
+      "outputSpec": "number — the maximum area (up to ~2·10⁹: long in Java).|||number — diện tích lớn nhất (tới ~2·10⁹: Java dùng long).",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 0 ≤ heights[i] ≤ 10⁴.\nTarget: O(n) with a monotonic stack. Trying every range is O(n²).|||0 ≤ n ≤ 2·10⁵; 0 ≤ heights[i] ≤ 10⁴.\nMục tiêu: O(n) với stack đơn điệu. Thử mọi dãy là O(n²).",
+      "examplesJson": [
+        {
+          "input": "largestBillboard([2,1,5,6,2,3])",
+          "output": "10",
+          "explanation": "Buildings 2–3 (heights 5, 6) at height 5 ⇒ 10.|||Nhà 2–3 (cao 5, 6) ở độ cao 5 ⇒ 10."
+        },
+        {
+          "input": "largestBillboard([4,4,4,1,4])",
+          "output": "12",
+          "explanation": "The first three buildings at height 4 ⇒ 12; the full row at height 1 is only 5.|||Ba nhà đầu ở độ cao 4 ⇒ 12; cả dãy ở độ cao 1 chỉ được 5."
+        }
+      ],
+      "hintsJson": [
+        "In the best billboard, some building is the lowest one. For every building i, how wide can a billboard of height <code>heights[i]</code> be? Until the first LOWER building on each side.|||Trong tấm biển tốt nhất, có một nhà là nhà thấp nhất. Với mỗi nhà i, tấm biển cao <code>heights[i]</code> rộng được bao nhiêu? Tới nhà THẤP HƠN đầu tiên ở mỗi bên.",
+        "A stack of indices with increasing heights finds both limits: when a lower bar <code>i</code> arrives, every taller bar popped has its right limit at <code>i</code> and its left limit just after the bar now under it.|||Một stack chỉ số với chiều cao tăng dần tìm được cả hai giới hạn: khi cột thấp hơn <code>i</code> tới, mọi cột cao hơn bị pop có giới hạn phải ở <code>i</code> và giới hạn trái ngay sau cột đang nằm dưới nó.",
+        "Append a virtual building of height 0 at the end so every bar is popped.|||Thêm một toà nhà ảo cao 0 ở cuối để mọi cột đều được pop."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * heights: number[] — building heights, 1 m wide each\n * returns the largest rectangle area under the skyline\n */\nfunction largestBillboard(heights) {\n  // Write your solution here\n  return Math.max(0, ...heights);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — increasing monotonic stack with a 0-height sentinel at the end.\nfunction largestBillboard(heights) {\n  const st = [];             // indices of bars with INCREASING heights\n  let best = 0;\n  for (let i = 0; i <= heights.length; i++) {\n    const h = i === heights.length ? 0 : heights[i]; // a 0-height sentinel flushes the stack at the end\n    while (st.length && heights[st[st.length - 1]] >= h) {\n      const top = st.pop();\n      // bar `top` is the lowest of everything between the new stack top (exclusive) and i (exclusive)\n      const left = st.length ? st[st.length - 1] + 1 : 0;\n      const area = heights[top] * (i - left);\n      if (area > best) best = area;\n    }\n    st.push(i);\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The optimal rectangle has the height of its lowest bar, and for that bar it extends exactly to the nearest strictly lower bars on both sides. The increasing stack computes those limits for every bar: a bar is popped by the first lower-or-equal bar to its right, and the bar beneath it in the stack is the nearest lower bar to its left (equal heights are handled because the last of a run of equals gets the full width). Every index is pushed and popped once: O(n) time, O(n) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Hình chữ nhật tối ưu cao bằng cột thấp nhất của nó, và với cột đó nó trải đúng tới các cột thấp hơn gần nhất ở hai bên. Stack tăng dần tính các giới hạn đó cho mọi cột: một cột bị pop bởi cột thấp-hơn-hoặc-bằng đầu tiên bên phải, và cột nằm dưới nó trong stack là cột thấp hơn gần nhất bên trái (chiều cao bằng nhau vẫn đúng vì cột cuối của một dãy bằng nhau nhận đủ độ rộng). Mỗi chỉ số được push và pop một lần: O(n) thời gian, O(n) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: largestBillboard([2,1,5,6,2,3])",
+              "vi": "Ca 1"
+            },
+            "goi": "largestBillboard([2,1,5,6,2,3])",
+            "mongDoi": 10,
+            "du": {
+              "args": [
+                [
+                  2,
+                  1,
+                  5,
+                  6,
+                  2,
+                  3
+                ]
+              ],
+              "mong": 10
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: largestBillboard([4,4,4,1,4])",
+              "vi": "Ca 2"
+            },
+            "goi": "largestBillboard([4,4,4,1,4])",
+            "mongDoi": 12,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4,
+                  1,
+                  4
+                ]
+              ],
+              "mong": 12
+            }
+          },
+          {
+            "moTa": {
+              "en": "No buildings",
+              "vi": "Không có nhà"
+            },
+            "goi": "largestBillboard([])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "largestBillboard([7])",
+            "mongDoi": 7,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ]
+              ],
+              "mong": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "Increasing (needs the final flush)",
+              "vi": "Tăng dần (cần dọn stack ở cuối)"
+            },
+            "goi": "largestBillboard([1,2,3,4,5])",
+            "mongDoi": 9,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "mong": 9
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "largestBillboard([5,4,3,2,1])",
+            "mongDoi": 9,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "mong": 9
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "largestBillboard([0,0,0])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "The best rectangle extends to the left",
+              "vi": "Hình tốt nhất mở rộng sang trái"
+            },
+            "goi": "largestBillboard([2,4,2])",
+            "mongDoi": 6,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  4,
+                  2
+                ]
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "largestBillboard([6,2,5,4,5,1,6])",
+            "mongDoi": 12,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6,
+                  2,
+                  5,
+                  4,
+                  5,
+                  1,
+                  6
+                ]
+              ],
+              "mong": 12
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 buildings (trying every range times out)",
+              "vi": "Hiệu năng: 200 000 nhà (thử mọi dãy thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 5000 + R(5001); var b = []; for (var j = 0; j < n; j++) b.push(1 + (j % 10000)); return [largestBillboard(a), largestBillboard(b)];\n})()",
+            "mongDoi": [
+              1000000000,
+              25005000
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "largestBillboard",
+          "kieu": "(int[] heights) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long largestBillboard(int[] heights) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def largestBillboard(self, heights: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Only extending to the right of each building: the best rectangle for a bar may extend to its left too.|||Chỉ mở rộng sang phải của mỗi nhà: hình tốt nhất cho một cột có thể mở rộng cả sang trái."
+        },
+        {
+          "loi": "Computing the width as <code>i − top</code> instead of <code>i − (newTop + 1)</code>: bars already popped to the left of <code>top</code> were taller and belong to its rectangle.|||Tính độ rộng là <code>i − top</code> thay vì <code>i − (đỉnhMới + 1)</code>: các cột đã bị pop bên trái <code>top</code> cao hơn và thuộc về hình của nó."
+        },
+        {
+          "loi": "Forgetting to flush the stack at the end (no 0 sentinel): increasing skylines report 0.|||Quên dọn stack ở cuối (không có lính canh 0): dãy nhà tăng dần báo 0."
+        },
+        {
+          "loi": "Trying every range with a running minimum: O(n²) ⇒ times out.|||Thử mọi dãy với min chạy: O(n²) ⇒ hết giờ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "monotonic stack",
+          "vi": "stack đơn điệu"
+        },
+        {
+          "en": "histogram",
+          "vi": "biểu đồ cột"
+        },
+        {
+          "en": "sentinel",
+          "vi": "phần tử canh (lính canh)"
+        }
+      ]
     }
   ]
 }

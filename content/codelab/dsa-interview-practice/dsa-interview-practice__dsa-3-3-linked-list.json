@@ -1128,6 +1128,1060 @@
           "vi": "con trỏ chậm/nhanh"
         }
       ]
+    },
+    {
+      "title": "Food-delivery queue: drop every order from a cancelled customer",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "linked list",
+        "dummy node"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The canteen's delivery queue is a singly linked list; each node's <code>val</code> is the customer ID of an order. A customer just cancelled everything: remove <b>every</b> node whose value is <code>cancelId</code>, keep the other orders in their original order, and return the (possibly new) head. (Same idea as LeetCode \"Remove Linked List Elements\".)</p><p>A node is <code>{ val, next }</code>; the list ends with <code>next === null</code>, and an empty list is <code>null</code>. The grader builds the list from an array, calls your function, and reads the returned list back into an array.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hàng đợi giao đồ ăn của căng tin là một danh sách liên kết đơn; <code>val</code> của mỗi nút là mã khách của một đơn. Một khách vừa huỷ tất cả: hãy xoá <b>mọi</b> nút có giá trị <code>cancelId</code>, giữ các đơn khác đúng thứ tự cũ, và trả về đầu danh sách (có thể là đầu mới). (Cùng ý với \"Remove Linked List Elements\" trên LeetCode.)</p><p>Một nút là <code>{ val, next }</code>; danh sách kết thúc khi <code>next === null</code>, danh sách rỗng là <code>null</code>. Máy chấm dựng danh sách từ một mảng, gọi hàm của bạn, rồi đọc danh sách trả về thành mảng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "head — the first node (or null); cancelId — the value to remove.|||head — nút đầu (hoặc null); cancelId — giá trị cần xoá.",
+      "outputSpec": "The head of the list without any node equal to cancelId.|||Đầu danh sách không còn nút nào bằng cancelId.",
+      "constraints": "0 ≤ n ≤ 2·10⁵.\nTarget: one pass, O(n) time, O(1) extra memory.|||0 ≤ n ≤ 2·10⁵.\nMục tiêu: một lượt, O(n) thời gian, O(1) bộ nhớ thêm.",
+      "examplesJson": [
+        {
+          "input": "removeCancelled(list [7,3,7,7,5,7], 7)",
+          "output": "[3,5]",
+          "explanation": "Customer 7 had four orders, two of them in a row, one at the head.|||Khách 7 có bốn đơn, hai đơn liền nhau, một đơn ở đầu."
+        },
+        {
+          "input": "removeCancelled(list [4,4], 4)",
+          "output": "[]",
+          "explanation": "Everything is removed ⇒ empty list.|||Xoá hết ⇒ danh sách rỗng."
+        }
+      ],
+      "hintsJson": [
+        "Removing a node means changing the <code>next</code> of the node BEFORE it — and the first node has nobody before it. Put a dummy node in front.|||Xoá một nút nghĩa là đổi <code>next</code> của nút ĐỨNG TRƯỚC nó — mà nút đầu không có ai đứng trước. Hãy đặt một nút giả phía trước.",
+        "Look at <code>prev.next</code>: if it matches, unlink it and stay where you are (the new next may match too); otherwise move <code>prev</code> forward.|||Xét <code>prev.next</code>: nếu khớp, tháo nó ra và đứng yên (nút kế mới cũng có thể khớp); ngược lại tiến <code>prev</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * head: { val, next } | null, cancelId: number\n * returns the list without any node whose val === cancelId\n */\nfunction removeCancelled(head, cancelId) {\n  // Write your solution here\n  return head;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — dummy node; unlink matches without advancing.\nfunction removeCancelled(head, cancelId) {\n  const dummy = { val: 0, next: head };   // the head itself may have to go: the dummy makes that a normal case\n  let prev = dummy;\n  while (prev.next !== null) {\n    if (prev.next.val === cancelId) prev.next = prev.next.next; // unlink — and do NOT advance: the new next may match too\n    else prev = prev.next;\n  }\n  return dummy.next;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The dummy node gives every real node a predecessor, so \"remove the head\" and \"remove from the middle\" are the same operation. Not advancing after an unlink handles runs of matching nodes. One pass: O(n) time, O(1) extra memory; the answer is <code>dummy.next</code>, which may differ from the original head or be null.</p>",
+      "solutionExplanationHtmlVi": "<p>Nút giả cho mọi nút thật một nút đứng trước, nên \"xoá nút đầu\" và \"xoá ở giữa\" là cùng một thao tác. Không tiến sau khi tháo xử lý được các dãy nút khớp liên tiếp. Một lượt: O(n) thời gian, O(1) bộ nhớ thêm; đáp án là <code>dummy.next</code>, có thể khác đầu ban đầu hoặc là null.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: removeCancelled(list [7,3,7,7,5,7], 7)",
+              "vi": "Ca 1"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([7,3,7,7,5,7]), 7)));\n})()",
+            "mongDoi": [
+              3,
+              5
+            ],
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  7,
+                  7,
+                  5,
+                  7
+                ],
+                7
+              ],
+              "mong": [
+                3,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: removeCancelled(list [4,4], 4)",
+              "vi": "Ca 2"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([4,4]), 4)));\n})()",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  4,
+                  4
+                ],
+                4
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nothing to remove",
+              "vi": "Không có gì để xoá"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([1,2,3]), 9)));\n})()",
+            "mongDoi": [
+              1,
+              2,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                9
+              ],
+              "mong": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([]), 1)));\n})()",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                1
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Only the tail",
+              "vi": "Chỉ nút cuối"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([1,2,3]), 3)));\n})()",
+            "mongDoi": [
+              1,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                3
+              ],
+              "mong": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([2,2,2,1,2,2]), 2)));\n})()",
+            "mongDoi": [
+              1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  2
+                ],
+                2
+              ],
+              "mong": [
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([5]), 5)));\n})()",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5
+                ],
+                5
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(removeCancelled(__ds([0,-1,0,-1]), -1)));\n})()",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  -1,
+                  0,
+                  -1
+                ],
+                -1
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 orders, half of them cancelled (restarting from the head times out)",
+              "vi": "Hiệu năng: 200 000 đơn, một nửa bị huỷ (tìm lại từ đầu thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(i % 2 ? 42 : R(1000)); var r = __raDs(removeCancelled(__ds(a), 42)); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k]) % 1000000007; return { len: r.length, h: h };\n})()",
+            "mongDoi": {
+              "len": 99905,
+              "h": 565758982
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "removeCancelled",
+          "kieu": "(ListNode? head, int cancelId) -> ListNode?",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\n/**\n * Definition for singly-linked list (provided by the grader — do not redeclare):\n *   class ListNode { int val; ListNode next; ListNode() {} ListNode(int val) {…} ListNode(int val, ListNode next) {…} }\n */\nclass Solution {\n    public ListNode removeCancelled(ListNode head, int cancelId) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\n# Definition for singly-linked list (provided by the grader — do not redeclare):\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeCancelled(self, head: Optional[ListNode], cancelId: int) -> Optional[ListNode]:\n        # Write your solution here\n        return None\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Advancing <code>prev</code> right after unlinking: two consecutive cancelled orders — the second one survives.|||Tiến <code>prev</code> ngay sau khi tháo: hai đơn bị huỷ liên tiếp — đơn thứ hai sống sót."
+        },
+        {
+          "loi": "Returning the original <code>head</code>: wrong when the first orders were removed.|||Trả về <code>head</code> ban đầu: sai khi các đơn đầu bị xoá."
+        },
+        {
+          "loi": "Searching from the head again after every removal: O(n²) when the customer has many orders.|||Tìm lại từ đầu sau mỗi lần xoá: O(n²) khi khách có nhiều đơn."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "dummy / sentinel node",
+          "vi": "nút giả (nút canh)"
+        },
+        {
+          "en": "unlink",
+          "vi": "tháo nút khỏi danh sách"
+        },
+        {
+          "en": "predecessor",
+          "vi": "nút đứng trước"
+        }
+      ]
+    },
+    {
+      "title": "Playlist editor: reverse the songs between two positions",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "linked list",
+        "in-place reversal",
+        "dummy node"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The club radio stores tonight's playlist as a singly linked list. The DJ selects positions <code>l</code> to <code>r</code> (1-based, inclusive) and presses \"reverse\": the songs in that range must appear in the opposite order, the rest stays as it is. Do it by relinking nodes in one pass, without copying values into an array. (Same idea as LeetCode \"Reverse Linked List II\".)</p><p>A node is <code>{ val, next }</code>; the list ends with <code>next === null</code>, and an empty list is <code>null</code>. The grader builds the list from an array, calls your function, and reads the returned list back into an array.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đài phát thanh câu lạc bộ lưu danh sách phát tối nay thành danh sách liên kết đơn. DJ chọn các vị trí từ <code>l</code> tới <code>r</code> (đánh số từ 1, tính cả hai đầu) và bấm \"đảo\": các bài trong đoạn đó phải hiện theo thứ tự ngược lại, phần còn lại giữ nguyên. Làm bằng cách nối lại các nút trong một lượt, không chép giá trị ra mảng. (Cùng ý với \"Reverse Linked List II\" trên LeetCode.)</p><p>Một nút là <code>{ val, next }</code>; danh sách kết thúc khi <code>next === null</code>, danh sách rỗng là <code>null</code>. Máy chấm dựng danh sách từ một mảng, gọi hàm của bạn, rồi đọc danh sách trả về thành mảng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "head — the first node; l, r — positions with 1 ≤ l ≤ r ≤ n.|||head — nút đầu; l, r — vị trí với 1 ≤ l ≤ r ≤ n.",
+      "outputSpec": "The head of the list with positions l…r reversed.|||Đầu danh sách với các vị trí l…r đã đảo.",
+      "constraints": "1 ≤ n ≤ 2·10⁵.\nTarget: O(n) time, O(1) extra memory.|||1 ≤ n ≤ 2·10⁵.\nMục tiêu: O(n) thời gian, O(1) bộ nhớ thêm.",
+      "examplesJson": [
+        {
+          "input": "reverseSegment(list [100,1,2,3,4,200], 2, 5)",
+          "output": "[100,4,3,2,1,200]",
+          "explanation": "Positions 2–5 (songs 1, 2, 3, 4) become 4, 3, 2, 1; the intro 100 and outro 200 stay.|||Vị trí 2–5 (bài 1, 2, 3, 4) thành 4, 3, 2, 1; intro 100 và outro 200 giữ nguyên."
+        },
+        {
+          "input": "reverseSegment(list [1,2,3], 1, 3)",
+          "output": "[3,2,1]",
+          "explanation": "The whole list (the head changes).|||Cả danh sách (đầu danh sách đổi)."
+        }
+      ],
+      "hintsJson": [
+        "Find the node just BEFORE position l (a dummy node makes l = 1 work). Call it <code>before</code>; the node at position l is <code>first</code>.|||Tìm nút ngay TRƯỚC vị trí l (nút giả giúp l = 1 chạy được). Gọi nó là <code>before</code>; nút ở vị trí l là <code>first</code>.",
+        "Repeat r − l times: detach the node right after <code>first</code> and insert it right after <code>before</code>. <code>first</code> drifts to the end of the segment and the order flips.|||Lặp r − l lần: tách nút ngay sau <code>first</code> và chèn nó ngay sau <code>before</code>. <code>first</code> trôi dần về cuối đoạn và thứ tự bị lật."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * head: { val, next }, l, r: 1-based positions (l <= r)\n * returns the list with positions l..r reversed\n */\nfunction reverseSegment(head, l, r) {\n  // Write your solution here\n  return head;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — dummy node, then move each next node to the front of the segment.\nfunction reverseSegment(head, l, r) {\n  const dummy = { val: 0, next: head };\n  let before = dummy;\n  for (let i = 1; i < l; i++) before = before.next;   // the node just before position l\n  const first = before.next;                          // will end up as the LAST node of the segment\n  for (let i = 0; i < r - l; i++) {\n    const moved = first.next;                         // take the node after `first` …\n    first.next = moved.next;\n    moved.next = before.next;                         // … and insert it right after `before`\n    before.next = moved;\n  }\n  return dummy.next;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each iteration moves one node from just after <code>first</code> to the front of the segment, so after r − l moves the segment is reversed, <code>first</code> is its last node and still points to the node after position r — no separate reconnection step needed. Walking to l is O(l), the moves O(r − l): O(n) time, O(1) memory. The dummy node covers l = 1.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi vòng chuyển một nút từ ngay sau <code>first</code> lên đầu đoạn, nên sau r − l lần đoạn đã đảo, <code>first</code> là nút cuối của nó và vẫn trỏ tới nút sau vị trí r — không cần bước nối lại riêng. Đi tới l tốn O(l), các lần chuyển O(r − l): O(n) thời gian, O(1) bộ nhớ. Nút giả lo trường hợp l = 1.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: reverseSegment(list [100,1,2,3,4,200], 2, 5)",
+              "vi": "Ca 1"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([100,1,2,3,4,200]), 2, 5)));\n})()",
+            "mongDoi": [
+              100,
+              4,
+              3,
+              2,
+              1,
+              200
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  1,
+                  2,
+                  3,
+                  4,
+                  200
+                ],
+                2,
+                5
+              ],
+              "mong": [
+                100,
+                4,
+                3,
+                2,
+                1,
+                200
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: reverseSegment(list [1,2,3], 1, 3)",
+              "vi": "Ca 2"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([1,2,3]), 1, 3)));\n})()",
+            "mongDoi": [
+              3,
+              2,
+              1
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                1,
+                3
+              ],
+              "mong": [
+                3,
+                2,
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "l = r: unchanged",
+              "vi": "l = r: giữ nguyên"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([1,2,3]), 2, 2)));\n})()",
+            "mongDoi": [
+              1,
+              2,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                2,
+                2
+              ],
+              "mong": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([9]), 1, 1)));\n})()",
+            "mongDoi": [
+              9
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9
+                ],
+                1,
+                1
+              ],
+              "mong": [
+                9
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Starts at the head",
+              "vi": "Bắt đầu từ đầu"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([1,2,3,4,5]), 1, 2)));\n})()",
+            "mongDoi": [
+              2,
+              1,
+              3,
+              4,
+              5
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                1,
+                2
+              ],
+              "mong": [
+                2,
+                1,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Ends at the tail",
+              "vi": "Kết thúc ở cuối"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([1,2,3,4,5]), 3, 5)));\n})()",
+            "mongDoi": [
+              1,
+              2,
+              5,
+              4,
+              3
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                3,
+                5
+              ],
+              "mong": [
+                1,
+                2,
+                5,
+                4,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([10,20,30,40,50,60,70]), 3, 6)));\n})()",
+            "mongDoi": [
+              10,
+              20,
+              60,
+              50,
+              40,
+              30,
+              70
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  20,
+                  30,
+                  40,
+                  50,
+                  60,
+                  70
+                ],
+                3,
+                6
+              ],
+              "mong": [
+                10,
+                20,
+                60,
+                50,
+                40,
+                30,
+                70
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseSegment(__ds([1,2]), 1, 2)));\n})()",
+            "mongDoi": [
+              2,
+              1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                1,
+                2
+              ],
+              "mong": [
+                2,
+                1
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "reverseSegment",
+          "kieu": "(ListNode? head, int l, int r) -> ListNode?",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\n/**\n * Definition for singly-linked list (provided by the grader — do not redeclare):\n *   class ListNode { int val; ListNode next; ListNode() {} ListNode(int val) {…} ListNode(int val, ListNode next) {…} }\n */\nclass Solution {\n    public ListNode reverseSegment(ListNode head, int l, int r) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\n# Definition for singly-linked list (provided by the grader — do not redeclare):\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseSegment(self, head: Optional[ListNode], l: int, r: int) -> Optional[ListNode]:\n        # Write your solution here\n        return None\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating l and r as 0-based: the reversed range is shifted by one.|||Coi l và r là đánh số từ 0: đoạn bị đảo lệch đi một vị trí."
+        },
+        {
+          "loi": "No dummy node: when l = 1 the head changes and the old head is returned.|||Không có nút giả: khi l = 1 thì đầu danh sách đổi mà vẫn trả về đầu cũ."
+        },
+        {
+          "loi": "Reversing the segment but not reconnecting its last node to the node after r: the tail is lost.|||Đảo đoạn nhưng không nối nút cuối của nó với nút sau r: mất phần đuôi."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "head insertion",
+          "vi": "chèn vào đầu"
+        },
+        {
+          "en": "1-based index",
+          "vi": "chỉ số đánh từ 1"
+        },
+        {
+          "en": "in place",
+          "vi": "tại chỗ"
+        }
+      ]
+    },
+    {
+      "title": "Parcel sorting belt: reverse every batch of k parcels",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "linked list",
+        "in-place reversal",
+        "dummy node"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>At the campus post office, parcels ride a belt modelled as a singly linked list. The loading robot takes parcels in <b>batches of <code>k</code></b> and, because of how it stacks them, each full batch comes out <b>reversed</b>. If fewer than <code>k</code> parcels remain at the end, that last partial batch keeps its order.</p>\n<p>Write <code>reverseInBatches(head, k)</code> that relinks the nodes accordingly and returns the head, in O(n) time and O(1) extra memory. (Same idea as LeetCode \"Reverse Nodes in k-Group\".)</p><p>A node is <code>{ val, next }</code>; the list ends with <code>next === null</code>, and an empty list is <code>null</code>. The grader builds the list from an array, calls your function, and reads the returned list back into an array.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở bưu cục trong trường, các bưu kiện đi trên băng chuyền được mô hình hoá là danh sách liên kết đơn. Robot xếp hàng lấy bưu kiện theo <b>lô <code>k</code> cái</b> và, do cách nó xếp chồng, mỗi lô đủ <code>k</code> ra khỏi máy theo thứ tự <b>ngược</b>. Nếu ở cuối còn ít hơn <code>k</code> bưu kiện, lô thiếu đó giữ nguyên thứ tự.</p>\n<p>Viết <code>reverseInBatches(head, k)</code> nối lại các nút tương ứng và trả về đầu danh sách, trong O(n) thời gian và O(1) bộ nhớ thêm. (Cùng ý với \"Reverse Nodes in k-Group\" trên LeetCode.)</p><p>Một nút là <code>{ val, next }</code>; danh sách kết thúc khi <code>next === null</code>, danh sách rỗng là <code>null</code>. Máy chấm dựng danh sách từ một mảng, gọi hàm của bạn, rồi đọc danh sách trả về thành mảng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "head — the first node (or null); k — batch size ≥ 1.|||head — nút đầu (hoặc null); k — cỡ lô ≥ 1.",
+      "outputSpec": "The head of the list with every full batch of k reversed.|||Đầu danh sách với mọi lô đủ k đã đảo.",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ 2·10⁵.\nTarget: O(n) time, O(1) extra memory. Walking from the head to each batch is O(n² / k).|||0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ 2·10⁵.\nMục tiêu: O(n) thời gian, O(1) bộ nhớ thêm. Đi từ đầu tới từng lô là O(n² / k).",
+      "examplesJson": [
+        {
+          "input": "reverseInBatches(list [1,2,3,4,5,6,7,8], 3)",
+          "output": "[3,2,1,6,5,4,7,8]",
+          "explanation": "Batches [1,2,3] and [4,5,6] reversed; [7,8] is a partial batch and stays.|||Lô [1,2,3] và [4,5,6] bị đảo; [7,8] là lô thiếu nên giữ nguyên."
+        },
+        {
+          "input": "reverseInBatches(list [101,102,103,104], 2)",
+          "output": "[102,101,104,103]",
+          "explanation": "Two full batches of 2.|||Hai lô đủ, mỗi lô 2."
+        }
+      ],
+      "hintsJson": [
+        "Keep a pointer <code>before</code> = the node just before the current batch (start with a dummy). First check that k nodes exist after it; if not, stop.|||Giữ con trỏ <code>before</code> = nút ngay trước lô hiện tại (bắt đầu từ nút giả). Trước hết kiểm có đủ k nút sau nó không; không đủ thì dừng.",
+        "Reverse the batch with head insertion (k − 1 moves). Its old first node is now its last node — that becomes the next <code>before</code>.|||Đảo lô bằng chèn vào đầu (k − 1 lần chuyển). Nút đầu cũ của lô giờ là nút cuối — nó trở thành <code>before</code> tiếp theo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * head: { val, next } | null, k: batch size\n * reverses every full batch of k nodes; a final partial batch keeps its order\n */\nfunction reverseInBatches(head, k) {\n  // Write your solution here\n  return head;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — probe k nodes, reverse them by head insertion, move the anchor.\nfunction reverseInBatches(head, k) {\n  const dummy = { val: 0, next: head };\n  let before = dummy;                       // the node before the current group\n  for (;;) {\n    let probe = before;                     // is there a full group of k nodes after `before`?\n    for (let i = 0; i < k && probe !== null; i++) probe = probe.next;\n    if (probe === null) break;              // fewer than k left: keep them as they are\n    const first = before.next;              // reverse the group in place (head insertion, as in the previous exercise)\n    for (let i = 0; i < k - 1; i++) {\n      const moved = first.next;\n      first.next = moved.next;\n      moved.next = before.next;\n      before.next = moved;\n    }\n    before = first;                         // `first` is now the last node of the reversed group\n  }\n  return dummy.next;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each batch is handled with the head-insertion reversal of the previous exercise, using <code>before</code> as the anchor; after it, the old first node is the batch's tail and already points to the next batch, so it becomes the next anchor. Every node is visited a constant number of times (once by the probe, once by the reversal): O(n) time, O(1) memory, no recursion. The probe before reversing is what keeps the final partial batch intact.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi lô được xử lý bằng phép đảo chèn-vào-đầu của bài trước, với <code>before</code> làm mỏ neo; sau đó, nút đầu cũ là đuôi của lô và đã trỏ sẵn tới lô kế, nên nó thành mỏ neo tiếp theo. Mỗi nút được thăm một số lần cố định (một lần bởi bước dò, một lần bởi bước đảo): O(n) thời gian, O(1) bộ nhớ, không đệ quy. Bước dò trước khi đảo là thứ giữ lô thiếu cuối cùng nguyên vẹn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: reverseInBatches(list [1,2,3,4,5,6,7,8], 3)",
+              "vi": "Ca 1"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([1,2,3,4,5,6,7,8]), 3)));\n})()",
+            "mongDoi": [
+              3,
+              2,
+              1,
+              6,
+              5,
+              4,
+              7,
+              8
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                3
+              ],
+              "mong": [
+                3,
+                2,
+                1,
+                6,
+                5,
+                4,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: reverseInBatches(list [101,102,103,104], 2)",
+              "vi": "Ca 2"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([101,102,103,104]), 2)));\n})()",
+            "mongDoi": [
+              102,
+              101,
+              104,
+              103
+            ],
+            "du": {
+              "args": [
+                [
+                  101,
+                  102,
+                  103,
+                  104
+                ],
+                2
+              ],
+              "mong": [
+                102,
+                101,
+                104,
+                103
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = 1: unchanged",
+              "vi": "k = 1: giữ nguyên"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([1,2,3]), 1)));\n})()",
+            "mongDoi": [
+              1,
+              2,
+              3
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                1
+              ],
+              "mong": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([]), 2)));\n})()",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                2
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = n: reverse everything",
+              "vi": "k = n: đảo tất cả"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([1,2,3,4]), 4)));\n})()",
+            "mongDoi": [
+              4,
+              3,
+              2,
+              1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                4
+              ],
+              "mong": [
+                4,
+                3,
+                2,
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "k > n: unchanged",
+              "vi": "k > n: giữ nguyên"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([1,2,3]), 5)));\n})()",
+            "mongDoi": [
+              1,
+              2,
+              3
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                5
+              ],
+              "mong": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([1,2,3,4,5]), 2)));\n})()",
+            "mongDoi": [
+              2,
+              1,
+              4,
+              3,
+              5
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                2
+              ],
+              "mong": [
+                2,
+                1,
+                4,
+                3,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(reverseInBatches(__ds([9,8,7,6,5,4,3,2,1,0]), 4)));\n})()",
+            "mongDoi": [
+              6,
+              7,
+              8,
+              9,
+              2,
+              3,
+              4,
+              5,
+              1,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9,
+                  8,
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                4
+              ],
+              "mong": [
+                6,
+                7,
+                8,
+                9,
+                2,
+                3,
+                4,
+                5,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 parcels, k = 2 and k = 1 (walking from the head to each batch times out)",
+              "vi": "Hiệu năng: 200 000 bưu kiện, k = 2 và k = 1 (đi từ đầu tới từng lô thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(i); var r = __raDs(reverseInBatches(__ds(a), 2)); var s = __raDs(reverseInBatches(__ds(a), 1)); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k]) % 1000000007; return { len: r.length, first: r.slice(0, 6), h: h, same: s.length === a.length && s[199999] === 199999 };\n})()",
+            "mongDoi": {
+              "len": 200000,
+              "first": [
+                1,
+                0,
+                3,
+                2,
+                5,
+                4
+              ],
+              "h": 989853860,
+              "same": true
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "reverseInBatches",
+          "kieu": "(ListNode? head, int k) -> ListNode?",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\n/**\n * Definition for singly-linked list (provided by the grader — do not redeclare):\n *   class ListNode { int val; ListNode next; ListNode() {} ListNode(int val) {…} ListNode(int val, ListNode next) {…} }\n */\nclass Solution {\n    public ListNode reverseInBatches(ListNode head, int k) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\n# Definition for singly-linked list (provided by the grader — do not redeclare):\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseInBatches(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        # Write your solution here\n        return None\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reversing the last partial batch too: <code>[1, 2, 3, 4, 5]</code>, k = 2 must end with 5, not change it.|||Đảo luôn lô cuối thiếu: <code>[1, 2, 3, 4, 5]</code>, k = 2 phải kết thúc bằng 5 giữ nguyên."
+        },
+        {
+          "loi": "Walking from the head to find each batch: O(n² / k) — with k = 2 and 2·10⁵ parcels it times out.|||Đi từ đầu để tìm từng lô: O(n² / k) — với k = 2 và 2·10⁵ bưu kiện thì hết giờ."
+        },
+        {
+          "loi": "Losing the link between batches: the reversed batch must point to the rest of the list, and the previous batch must point to its new first node.|||Làm mất liên kết giữa các lô: lô đã đảo phải trỏ tới phần còn lại, và lô trước phải trỏ tới nút đầu mới của nó."
+        },
+        {
+          "loi": "Recursion over the batches: n / k levels deep — with k = 1 and 2·10⁵ nodes it overflows the stack.|||Đệ quy theo từng lô: sâu n / k tầng — với k = 1 và 2·10⁵ nút thì tràn ngăn xếp."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "batch / group",
+          "vi": "lô / nhóm"
+        },
+        {
+          "en": "anchor node",
+          "vi": "nút mỏ neo"
+        },
+        {
+          "en": "probe",
+          "vi": "bước dò trước"
+        }
+      ]
     }
   ]
 }

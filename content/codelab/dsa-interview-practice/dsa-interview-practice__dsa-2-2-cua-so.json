@@ -1063,6 +1063,886 @@
           "giaiThich": "nới đoạn không làm điều kiện từ đúng thành sai."
         }
       ]
+    },
+    {
+      "title": "Campus café: the best k consecutive days of revenue",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "sliding window",
+        "fixed window"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The campus café records its daily profit in <code>sales</code> (thousand VND; negative on days it lost money). The manager wants to know the best total over any <code>k</code> <b>consecutive</b> days, to plan the next promotion of the same length.</p>\n<p>Write <code>bestKDayRevenue(sales, k)</code> (with <code>1 ≤ k ≤ sales.length</code>) returning the maximum sum of <code>k</code> consecutive days. (Same idea as LeetCode \"Maximum Average Subarray I\", returning the sum.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Quán cà phê trong trường ghi lợi nhuận mỗi ngày vào <code>sales</code> (nghìn đồng; âm vào ngày lỗ). Quản lý muốn biết tổng tốt nhất trên <code>k</code> ngày <b>liên tiếp</b> bất kỳ, để lên kế hoạch cho đợt khuyến mãi kế tiếp cùng độ dài.</p>\n<p>Viết <code>bestKDayRevenue(sales, k)</code> (với <code>1 ≤ k ≤ sales.length</code>) trả về tổng lớn nhất của <code>k</code> ngày liên tiếp. (Cùng ý với \"Maximum Average Subarray I\" trên LeetCode, trả về tổng.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "sales — array of integers; k — window length.|||sales — mảng số nguyên; k — độ dài cửa sổ.",
+      "outputSpec": "number — the maximum k-day sum.|||number — tổng k ngày lớn nhất.",
+      "constraints": "1 ≤ k ≤ n ≤ 2·10⁵; |sales[i]| ≤ 10⁶.\nTarget: O(n). Summing each window from scratch is O(n · k).|||1 ≤ k ≤ n ≤ 2·10⁵; |sales[i]| ≤ 10⁶.\nMục tiêu: O(n). Cộng lại từng cửa sổ từ đầu là O(n · k).",
+      "examplesJson": [
+        {
+          "input": "bestKDayRevenue([300,-200,500,400,-100,600], 3)",
+          "output": "900",
+          "explanation": "Windows: 600, 700, 800, 900 ⇒ 900 (the last three days).|||Các cửa sổ: 600, 700, 800, 900 ⇒ 900 (ba ngày cuối)."
+        },
+        {
+          "input": "bestKDayRevenue([-50,-20,-70], 2)",
+          "output": "-70",
+          "explanation": "Every stretch loses money: the best is −70.|||Đoạn nào cũng lỗ: tốt nhất là −70."
+        }
+      ],
+      "hintsJson": [
+        "Two neighbouring windows share k − 1 days. What changes when the window moves one day to the right?|||Hai cửa sổ cạnh nhau chung k − 1 ngày. Khi cửa sổ dịch sang phải một ngày, cái gì thay đổi?",
+        "Add <code>sales[i]</code> (entering) and subtract <code>sales[i − k]</code> (leaving). Start <code>best</code> from the first window, not from 0.|||Cộng <code>sales[i]</code> (vào) và trừ <code>sales[i − k]</code> (ra). Khởi tạo <code>best</code> bằng cửa sổ đầu tiên, không phải 0."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * sales: number[], k: number (1 <= k <= sales.length)\n * returns the maximum sum of k consecutive days\n */\nfunction bestKDayRevenue(sales, k) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — slide a window of k days, one in, one out.\nfunction bestKDayRevenue(sales, k) {\n  let sum = 0;\n  for (let i = 0; i < k; i++) sum += sales[i];   // the first window\n  let best = sum;                                  // NOT 0: every window may be negative\n  for (let i = k; i < sales.length; i++) {\n    sum += sales[i] - sales[i - k];                // slide: one day enters, one day leaves\n    if (sum > best) best = sum;\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each window differs from the previous one by exactly one day in and one day out, so its sum is updated in O(1). One pass over n days: O(n) time, O(1) memory. Initialising the best with the first window (instead of 0 or −∞ checks scattered in the loop) makes all-negative inputs correct.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi cửa sổ khác cửa sổ trước đúng một ngày vào và một ngày ra, nên tổng được cập nhật trong O(1). Một lượt qua n ngày: O(n) thời gian, O(1) bộ nhớ. Khởi tạo giá trị tốt nhất bằng cửa sổ đầu tiên (thay vì 0 hay rải kiểm −∞ trong vòng lặp) giúp đầu vào toàn số âm vẫn đúng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: bestKDayRevenue([300,-200,500,400,-100,600], 3)",
+              "vi": "Ca 1"
+            },
+            "goi": "bestKDayRevenue([300,-200,500,400,-100,600], 3)",
+            "mongDoi": 900,
+            "du": {
+              "args": [
+                [
+                  300,
+                  -200,
+                  500,
+                  400,
+                  -100,
+                  600
+                ],
+                3
+              ],
+              "mong": 900
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: bestKDayRevenue([-50,-20,-70], 2)",
+              "vi": "Ca 2"
+            },
+            "goi": "bestKDayRevenue([-50,-20,-70], 2)",
+            "mongDoi": -70,
+            "du": {
+              "args": [
+                [
+                  -50,
+                  -20,
+                  -70
+                ],
+                2
+              ],
+              "mong": -70
+            }
+          },
+          {
+            "moTa": {
+              "en": "One day",
+              "vi": "Một ngày"
+            },
+            "goi": "bestKDayRevenue([42], 1)",
+            "mongDoi": 42,
+            "du": {
+              "args": [
+                [
+                  42
+                ],
+                1
+              ],
+              "mong": 42
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = n",
+              "vi": "k = n"
+            },
+            "goi": "bestKDayRevenue([5,-1,7], 3)",
+            "mongDoi": 11,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  -1,
+                  7
+                ],
+                3
+              ],
+              "mong": 11
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "bestKDayRevenue([1,2,3,4,5], 1)",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                1
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "bestKDayRevenue([-3,-3,-3,-3], 2)",
+            "mongDoi": -6,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -3,
+                  -3,
+                  -3,
+                  -3
+                ],
+                2
+              ],
+              "mong": -6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "bestKDayRevenue([1000000,-1000000,1000000,1000000], 2)",
+            "mongDoi": 2000000,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000,
+                  -1000000,
+                  1000000,
+                  1000000
+                ],
+                2
+              ],
+              "mong": 2000000
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "bestKDayRevenue([4,0,0,0,4,3], 2)",
+            "mongDoi": 7,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  0,
+                  0,
+                  0,
+                  4,
+                  3
+                ],
+                2
+              ],
+              "mong": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 days, k = 100 000 (re-summing each window times out)",
+              "vi": "Hiệu năng: 200 000 ngày, k = 100 000 (cộng lại từng cửa sổ thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(2000001) - 1000000; return [bestKDayRevenue(a, 100000), bestKDayRevenue(a, 77777)];\n})()",
+            "mongDoi": [
+              219174565,
+              187703385
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "bestKDayRevenue",
+          "kieu": "(int[] sales, int k) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long bestKDayRevenue(int[] sales, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def bestKDayRevenue(self, sales: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Starting <code>best = 0</code>: if every k-day stretch lost money, the answer is negative.|||Khởi tạo <code>best = 0</code>: nếu mọi đoạn k ngày đều lỗ, đáp án là số âm."
+        },
+        {
+          "loi": "Off-by-one when sliding: subtracting <code>sales[i − k + 1]</code> keeps a window of k − 1 days.|||Lệch một khi trượt: trừ <code>sales[i − k + 1]</code> giữ lại cửa sổ k − 1 ngày."
+        },
+        {
+          "loi": "Re-summing every window: O(n · k) = 10¹⁰ for n = 2·10⁵, k = 10⁵.|||Cộng lại từng cửa sổ: O(n · k) = 10¹⁰ với n = 2·10⁵, k = 10⁵."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "fixed-size window",
+          "vi": "cửa sổ cố định"
+        },
+        {
+          "en": "slide",
+          "vi": "trượt"
+        },
+        {
+          "en": "running sum",
+          "vi": "tổng chạy"
+        }
+      ]
+    },
+    {
+      "title": "Attendance streak: the longest run if up to k absences are excused",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "sliding window",
+        "variable window"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The gym app stores a member's days as <code>1</code> (went) or <code>0</code> (skipped). For the \"streak\" badge, the member may use up to <code>k</code> sick-day passes, each turning one skipped day into a counted day.</p>\n<p>Write <code>longestWithExcuses(days, k)</code> returning the length of the longest run of consecutive days that contains <b>at most k</b> skipped days. (Same idea as LeetCode \"Max Consecutive Ones III\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ứng dụng phòng gym lưu các ngày của một hội viên là <code>1</code> (có đi) hoặc <code>0</code> (nghỉ). Để nhận huy hiệu \"chuỗi ngày\", hội viên được dùng tối đa <code>k</code> phiếu nghỉ ốm, mỗi phiếu biến một ngày nghỉ thành ngày được tính.</p>\n<p>Viết <code>longestWithExcuses(days, k)</code> trả về độ dài đoạn ngày liên tiếp dài nhất chứa <b>tối đa k</b> ngày nghỉ. (Cùng ý với \"Max Consecutive Ones III\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "days — array of 0/1; k — integer ≥ 0.|||days — mảng 0/1; k — số nguyên ≥ 0.",
+      "outputSpec": "number — the longest window with at most k zeros.|||number — cửa sổ dài nhất chứa tối đa k số 0.",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 0 ≤ k ≤ n.\nTarget: O(n). Trying every start and extending is O(n²).|||0 ≤ n ≤ 2·10⁵; 0 ≤ k ≤ n.\nMục tiêu: O(n). Thử mọi điểm đầu rồi kéo dài là O(n²).",
+      "examplesJson": [
+        {
+          "input": "longestWithExcuses([1,1,0,1,0,0,1,1,1,0,1], 2)",
+          "output": "6",
+          "explanation": "Days 3–8 (1, 0, 0, 1, 1, 1) use both passes ⇒ 6 (days 5–10 also give 6).|||Ngày 3–8 (1, 0, 0, 1, 1, 1) dùng cả hai phiếu ⇒ 6 (ngày 5–10 cũng được 6)."
+        },
+        {
+          "input": "longestWithExcuses([0,0,1], 0)",
+          "output": "1",
+          "explanation": "No passes: just the longest run of 1s.|||Không có phiếu: chỉ là chuỗi số 1 dài nhất."
+        }
+      ],
+      "hintsJson": [
+        "Rephrase: find the longest window with at most k zeros. Windows with ≤ k zeros stay valid when they shrink — a sign for the variable sliding window.|||Phát biểu lại: tìm cửa sổ dài nhất có tối đa k số 0. Cửa sổ có ≤ k số 0 vẫn hợp lệ khi co lại — dấu hiệu của cửa sổ trượt co giãn.",
+        "Extend <code>r</code> every step and count zeros; while the count exceeds k, move <code>l</code> right (decrementing the count when a zero leaves). Record <code>r − l + 1</code>.|||Mỗi bước kéo <code>r</code> và đếm số 0; khi số đếm vượt k, dịch <code>l</code> sang phải (giảm số đếm khi một số 0 rời đi). Ghi lại <code>r − l + 1</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * days: number[] (0 = skipped, 1 = went), k: number of passes\n * returns the length of the longest run with at most k skipped days\n */\nfunction longestWithExcuses(days, k) {\n  // Write your solution here\n  let best = 0, cur = 0;\n  for (const d of days) { cur = d === 1 ? cur + 1 : 0; best = Math.max(best, cur); }\n  return best;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — variable window holding at most k zeros.\nfunction longestWithExcuses(days, k) {\n  let l = 0, bad = 0, best = 0;\n  for (let r = 0; r < days.length; r++) {\n    if (days[r] === 0) bad++;              // an absence enters the window\n    while (bad > k) {                      // too many absences: shrink from the left until it is valid again\n      if (days[l] === 0) bad--;\n      l++;\n    }\n    if (r - l + 1 > best) best = r - l + 1;\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For each right end r, the best window ending at r starts at the smallest l keeping ≤ k zeros, and that l never moves left as r grows (adding days can only add zeros). So l and r each move at most n times: O(n) time, O(1) memory. The answer is the maximum window length seen.</p>",
+      "solutionExplanationHtmlVi": "<p>Với mỗi đầu phải r, cửa sổ tốt nhất kết thúc ở r bắt đầu ở l nhỏ nhất còn giữ ≤ k số 0, và l đó không bao giờ lùi sang trái khi r tăng (thêm ngày chỉ có thể thêm số 0). Vậy l và r mỗi con trỏ đi tối đa n lần: O(n) thời gian, O(1) bộ nhớ. Đáp án là độ dài cửa sổ lớn nhất đã gặp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: longestWithExcuses([1,1,0,1,0,0,1,1,1,0,1], 2)",
+              "vi": "Ca 1"
+            },
+            "goi": "longestWithExcuses([1,1,0,1,0,0,1,1,1,0,1], 2)",
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  0,
+                  1
+                ],
+                2
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: longestWithExcuses([0,0,1], 0)",
+              "vi": "Ca 2"
+            },
+            "goi": "longestWithExcuses([0,0,1], 0)",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  1
+                ],
+                0
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "No days",
+              "vi": "Không có ngày nào"
+            },
+            "goi": "longestWithExcuses([], 3)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [],
+                3
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "More passes than days",
+              "vi": "Nhiều phiếu hơn số ngày"
+            },
+            "goi": "longestWithExcuses([0,0,0], 5)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                5
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "longestWithExcuses([1,1,1], 0)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                0
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "longestWithExcuses([0,1,0,1,0,1,0], 1)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1,
+                  0,
+                  1,
+                  0,
+                  1,
+                  0
+                ],
+                1
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "longestWithExcuses([1,0,0,1,1,1,0,1,1,0,0,0,1], 2)",
+            "mongDoi": 7,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  1,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                2
+              ],
+              "mong": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "longestWithExcuses([0], 0)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0
+                ],
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 days (extending from every start times out)",
+              "vi": "Hiệu năng: 200 000 ngày (kéo dài từ mọi điểm đầu thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(10) ? 1 : 0; return [longestWithExcuses(a, 5000), longestWithExcuses(a, 0)];\n})()",
+            "mongDoi": [
+              51302,
+              103
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestWithExcuses",
+          "kieu": "(int[] days, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestWithExcuses(int[] days, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestWithExcuses(self, days: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Restarting the window right after the (k+1)-th absence (<code>l = r + 1</code>): the best window may still contain some of those absences.|||Bắt đầu lại cửa sổ ngay sau ngày nghỉ thứ k+1 (<code>l = r + 1</code>): cửa sổ tốt nhất vẫn có thể chứa một số ngày nghỉ đó."
+        },
+        {
+          "loi": "Decrementing the absence count whenever <code>l</code> moves, even when the day leaving was a 1.|||Giảm số ngày nghỉ mỗi khi <code>l</code> dịch, kể cả khi ngày rời đi là ngày 1."
+        },
+        {
+          "loi": "Trying every start day and extending as far as possible: O(n²) ⇒ times out.|||Thử mọi ngày bắt đầu rồi kéo dài tối đa: O(n²) ⇒ hết giờ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "variable-size window",
+          "vi": "cửa sổ co giãn"
+        },
+        {
+          "en": "constraint budget",
+          "vi": "ngân sách ràng buộc (k lần được miễn)"
+        },
+        {
+          "en": "two pointers",
+          "vi": "hai con trỏ"
+        }
+      ]
+    },
+    {
+      "title": "Mini-mart checkout log: stretches with exactly k different products",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "sliding window",
+        "at-most trick",
+        "hash map"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The dorm mini-mart's checkout log is a sequence of product IDs <code>items</code>, one per scanned item. For a \"variety\" study, the analyst counts the <b>contiguous stretches</b> of the log (subarrays) that contain <b>exactly <code>k</code> different products</b>. Stretches at different positions count separately even if they look the same.</p>\n<p>Write <code>basketsWithExactlyK(items, k)</code>. With 2·10⁵ scans there are 2·10¹⁰ stretches, so do not enumerate them. (Same idea as LeetCode \"Subarrays with K Different Integers\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhật ký thanh toán của tiệm tạp hoá ký túc xá là dãy mã sản phẩm <code>items</code>, mỗi lần quét một mã. Cho một nghiên cứu về \"độ đa dạng\", người phân tích đếm các <b>đoạn liên tiếp</b> của nhật ký (mảng con) chứa <b>đúng <code>k</code> sản phẩm khác nhau</b>. Các đoạn ở vị trí khác nhau tính riêng dù trông giống nhau.</p>\n<p>Viết <code>basketsWithExactlyK(items, k)</code>. Với 2·10⁵ lần quét có 2·10¹⁰ đoạn, nên đừng liệt kê chúng. (Cùng ý với \"Subarrays with K Different Integers\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "items — array of positive integers; k — integer ≥ 1.|||items — mảng số nguyên dương; k — số nguyên ≥ 1.",
+      "outputSpec": "number — count of subarrays with exactly k distinct values (up to ~2·10¹⁰: long in Java).|||number — số mảng con có đúng k giá trị khác nhau (tới ~2·10¹⁰: Java dùng long).",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ n (or k ≥ 1 when n = 0).\nTarget: O(n). Checking every start with a growing Set is O(n²).|||0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ n (hoặc k ≥ 1 khi n = 0).\nMục tiêu: O(n). Kiểm mọi điểm đầu với một Set lớn dần là O(n²).",
+      "examplesJson": [
+        {
+          "input": "basketsWithExactlyK([7,3,7,5,3], 2)",
+          "output": "5",
+          "explanation": "[7,3], [3,7], [7,5], [5,3], [7,3,7] ⇒ 5.|||[7,3], [3,7], [7,5], [5,3], [7,3,7] ⇒ 5."
+        },
+        {
+          "input": "basketsWithExactlyK([4,4,4], 1)",
+          "output": "6",
+          "explanation": "Every stretch has one kind: 3 + 2 + 1 = 6.|||Đoạn nào cũng có một loại: 3 + 2 + 1 = 6."
+        }
+      ],
+      "hintsJson": [
+        "\"Exactly k\" is not monotone (shrinking a window can drop below k), so one window does not work. \"At most m\" IS monotone.|||\"Đúng k\" không đơn điệu (co cửa sổ có thể tụt xuống dưới k), nên một cửa sổ là không đủ. \"Tối đa m\" thì CÓ đơn điệu.",
+        "exactly(k) = atMost(k) − atMost(k − 1).|||đúng(k) = tốiĐa(k) − tốiĐa(k − 1).",
+        "atMost(m): variable window with a Map of counts; for each right end r, all starts from l to r are valid ⇒ add <code>r − l + 1</code>.|||tốiĐa(m): cửa sổ co giãn với Map đếm; với mỗi đầu phải r, mọi điểm đầu từ l tới r đều hợp lệ ⇒ cộng <code>r − l + 1</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * items: number[] (product IDs), k: number\n * returns how many contiguous stretches contain exactly k different products\n */\nfunction basketsWithExactlyK(items, k) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — exactly(k) = atMost(k) − atMost(k − 1), each with a sliding window.\nfunction basketsWithExactlyK(items, k) {\n  // number of windows with AT MOST m distinct products: for each right end, every start in [l, r] works\n  const atMost = (m) => {\n    if (m <= 0) return 0;\n    const cnt = new Map();\n    let l = 0, total = 0;\n    for (let r = 0; r < items.length; r++) {\n      cnt.set(items[r], (cnt.get(items[r]) || 0) + 1);\n      while (cnt.size > m) {                    // too many kinds: shrink\n        const c = cnt.get(items[l]) - 1;\n        if (c === 0) cnt.delete(items[l]); else cnt.set(items[l], c);\n        l++;\n      }\n      total += r - l + 1;                       // windows [l..r], [l+1..r], …, [r..r]\n    }\n    return total;\n  };\n  return atMost(k) - atMost(k - 1);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For \"at most m distinct\", the valid starts for a right end r form an interval [l, r] whose left end only moves right as r grows, so the two-pointer window counts all such subarrays in O(n): each r contributes r − l + 1. Subarrays with exactly k distinct are those with at most k minus those with at most k − 1. Two passes: O(n) time, O(k) memory for the Map. The total can reach n(n+1)/2 ≈ 2·10¹⁰ — exact in a JS number, long in Java.</p>",
+      "solutionExplanationHtmlVi": "<p>Với \"tối đa m loại\", các điểm đầu hợp lệ cho một đầu phải r tạo thành đoạn [l, r] mà đầu trái chỉ dịch sang phải khi r tăng, nên cửa sổ hai con trỏ đếm hết các mảng con đó trong O(n): mỗi r góp r − l + 1. Mảng con có đúng k loại = số có tối đa k loại trừ số có tối đa k − 1 loại. Hai lượt: O(n) thời gian, O(k) bộ nhớ cho Map. Tổng có thể tới n(n+1)/2 ≈ 2·10¹⁰ — số JS chứa chính xác, Java dùng long.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: basketsWithExactlyK([7,3,7,5,3], 2)",
+              "vi": "Ca 1"
+            },
+            "goi": "basketsWithExactlyK([7,3,7,5,3], 2)",
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  7,
+                  5,
+                  3
+                ],
+                2
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: basketsWithExactlyK([4,4,4], 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "basketsWithExactlyK([4,4,4], 1)",
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4
+                ],
+                1
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "k larger than the number of kinds",
+              "vi": "k lớn hơn số loại"
+            },
+            "goi": "basketsWithExactlyK([1,2], 3)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                3
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "basketsWithExactlyK([], 1)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                1
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "basketsWithExactlyK([9], 1)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9
+                ],
+                1
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "basketsWithExactlyK([1,2,1,2,3], 2)",
+            "mongDoi": 7,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  1,
+                  2,
+                  3
+                ],
+                2
+              ],
+              "mong": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "basketsWithExactlyK([1,2,1,3,4], 3)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  1,
+                  3,
+                  4
+                ],
+                3
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "basketsWithExactlyK([5,5,6,6,7,7,5], 2)",
+            "mongDoi": 10,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  6,
+                  6,
+                  7,
+                  7,
+                  5
+                ],
+                2
+              ],
+              "mong": 10
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "basketsWithExactlyK([1,2,3,4,5], 5)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                5
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 scans (one Set per start times out)",
+              "vi": "Hiệu năng: 200 000 lần quét (một Set cho mỗi điểm đầu thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 1 + R(50); var b = new Array(n); for (var j = 0; j < n; j++) b[j] = 1 + R(3); return [basketsWithExactlyK(a, 50), basketsWithExactlyK(b, 3), basketsWithExactlyK(a, 20)];\n})()",
+            "mongDoi": [
+              19955312919,
+              19999199107,
+              333714
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "basketsWithExactlyK",
+          "kieu": "(int[] items, int k) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long basketsWithExactlyK(int[] items, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def basketsWithExactlyK(self, items: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "One window that adds <code>r − l + 1</code> whenever it has exactly k kinds: it also counts shorter stretches with fewer than k kinds.|||Một cửa sổ cộng <code>r − l + 1</code> mỗi khi có đúng k loại: nó đếm luôn các đoạn ngắn hơn có ít hơn k loại."
+        },
+        {
+          "loi": "Removing a product from the Map when its count drops but is not 0: <code>cnt.size</code> then under-counts kinds.|||Xoá sản phẩm khỏi Map khi số đếm giảm nhưng chưa về 0: <code>cnt.size</code> khi đó đếm thiếu số loại."
+        },
+        {
+          "loi": "Enumerating starts with a Set: O(n²) ⇒ times out.|||Liệt kê điểm đầu với Set: O(n²) ⇒ hết giờ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "at-most trick",
+          "vi": "mẹo \"tối đa k\" trừ \"tối đa k − 1\""
+        },
+        {
+          "en": "distinct count",
+          "vi": "số phần tử khác nhau"
+        },
+        {
+          "en": "subarray",
+          "vi": "mảng con (đoạn liên tiếp)"
+        }
+      ]
     }
   ]
 }

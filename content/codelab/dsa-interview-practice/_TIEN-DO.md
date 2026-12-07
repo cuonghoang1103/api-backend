@@ -63,6 +63,17 @@ kthSmallestScore (kiểm hiệu năng hàng nghìn lời gọi trên đầu vào
 Lưu ý khi soạn: lời giải tham chiếu chạy trong `node:vm` — gọi `Math.*` trong vòng lặp nóng chậm cả chục lần (tra biến
 toàn cục qua interceptor) ⇒ đặt bí danh cục bộ (`var ceil = Math.ceil`) hoặc so sánh tay.
 
+## Đợt 2 — phiên A (07/12/2026, chưa nạp, chưa deploy)
+
++61 đề (17 dễ / 27 vừa / 17 khó) · 561 kiểm (330 ẩn, 48 hiệu năng) · 126 sai mẫu (47 "chỉ chậm"). 6 module MỚI: 1.5 `dsa-1-5-bit` (6),
+4.2 `dsa-4-2-xoay` (5), 5.5 `dsa-5-5-trie` (6), 6.2 `dsa-6-2-trung-vi` (5), 7.1 `dsa-7-1-bieu-dien` (6), 7.4 `dsa-7-4-dijkstra` (6);
+thêm 3 đề vào 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 (đề mới nằm CUỐI mỗi module, khối "Đợt 2 (07/12/2026)" trong nguồn).
+Đa ngôn ngữ: 58/61 có `kieu`; bỏ 3 ở 4.2 — newestIndex · unreturnedKey (kiểm hiệu năng gọi hàm hàng nghìn lần trên mảng
+2·10⁶ ⇒ > 24 triệu ký tự tham số), findOnTrail (tham số là đối tượng API `trail` đếm số lần đọc). Đã thử Python thật
+(CPython + harnessPython/danhGia) cho đề bit, trie, Dijkstra, hai heap, danh sách liên kết.
+Lưu ý: tên tham số không được là từ khoá Python/Java (`from` → `src`); ListNode chỉ mang số nguyên; kiểm so DANH TÍNH nút
+không chuyển sang ngôn ngữ khác được (đã bỏ).
+
 ## Việc còn lại
 
 - **Danh mục Code Lab**: track chạy theo quy ước `<courseSlug>-practice` nên thẻ "🏋️ Luyện tập" dưới bài đã đủ; muốn track
@@ -71,5 +82,4 @@ toàn cục qua interceptor) ⇒ đặt bí danh cục bộ (`var ceil = Math.ce
 - Nạp (sau deploy, trong container backend): `codelab-create-track.mjs --file content/codelab/dsa-interview-practice/_track.json --apply`
   rồi `codelab-seed-authored.mjs --dir content/codelab/dsa-interview-practice --apply --update`.
 - Chạy lại lượt kiểm cuối lúc máy rảnh (không đặt `DSA_TRAN_GIAI_MS`) để chắc lời giải đúng < 1 s trong Node.
-- Tuỳ chọn: module "Lab" cuối mỗi nhóm chương (chưa làm); bài 1.4 bit, 4.2 xoay, 5.4 trie, 6.2 hai heap, 7.1, 7.4 Dijkstra/
-  union-find, 8.2, 8.3, 9.1, 9.4, 9.5 tham lam chưa có module.
+- Tuỳ chọn: module "Lab" cuối mỗi nhóm chương (chưa làm). Sau đợt 2 mọi bài thuật toán chương 1–9 (trừ bài "luyện"/quiz) đã có module luyện.

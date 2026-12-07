@@ -1,0 +1,2417 @@
+{
+  "trackSlug": "dsa-interview-practice",
+  "moduleSlug": "dsa-1-5-bit",
+  "lesson": {
+    "course": "dsa-interview",
+    "slug": "dsa-1-5-bit"
+  },
+  "exercises": [
+    {
+      "title": "Role audit: how many permissions differ between two roles",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "bit manipulation",
+        "XOR",
+        "popcount"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The Code Lab admin panel stores each role's permissions as one 31-bit integer: bit <code>i</code> is 1 when the role has permission number <code>i</code> (view, submit, grade, publish…). Before merging two roles, the auditor wants to know how many permissions the two roles <b>disagree on</b> — granted by one and not by the other.</p>\n<p>Write <code>permissionDiff(a, b)</code> returning that count. (Interview name: <i>Hamming distance</i> — same idea as LeetCode \"Hamming Distance\", our own data.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trang quản trị Code Lab lưu quyền của mỗi vai trò thành một số nguyên 31 bit: bit <code>i</code> bằng 1 khi vai trò có quyền số <code>i</code> (xem, nộp bài, chấm, xuất bản…). Trước khi gộp hai vai trò, người kiểm muốn biết hai vai trò <b>lệch nhau</b> ở bao nhiêu quyền — một bên có, bên kia không.</p>\n<p>Viết <code>permissionDiff(a, b)</code> trả về số đó. (Tên trong phỏng vấn: <i>khoảng cách Hamming</i> — cùng ý với \"Hamming Distance\" trên LeetCode, dữ liệu tự soạn.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "a, b — integers, 0 ≤ a, b ≤ 2³¹ − 1.|||a, b — số nguyên, 0 ≤ a, b ≤ 2³¹ − 1.",
+      "outputSpec": "number — how many bit positions differ.|||number — số vị trí bit khác nhau.",
+      "constraints": "0 ≤ a, b ≤ 2147483647.\nTarget: O(number of bits) time, O(1) memory.|||0 ≤ a, b ≤ 2147483647.\nMục tiêu: O(số bit) thời gian, O(1) bộ nhớ.",
+      "examplesJson": [
+        {
+          "input": "permissionDiff(5, 3)",
+          "output": "2",
+          "explanation": "5 = 101, 3 = 011 ⇒ XOR = 110 ⇒ 2 permissions differ.|||5 = 101, 3 = 011 ⇒ XOR = 110 ⇒ lệch 2 quyền."
+        },
+        {
+          "input": "permissionDiff(1024, 1023)",
+          "output": "11",
+          "explanation": "10000000000 vs 01111111111: every one of the 11 low bits differs.|||10000000000 với 01111111111: cả 11 bit thấp đều lệch."
+        }
+      ],
+      "hintsJson": [
+        "Which single operator gives a 1 exactly where two bits are different?|||Toán tử nào cho ra 1 đúng ở chỗ hai bit khác nhau?",
+        "<code>a ^ b</code> marks the disagreements; now count the 1-bits of that number.|||<code>a ^ b</code> đánh dấu chỗ lệch; giờ đếm số bit 1 của con số đó.",
+        "<code>x &amp;= x - 1</code> erases the lowest 1-bit, so a loop that does it until <code>x</code> is 0 runs once per 1-bit.|||<code>x &amp;= x - 1</code> xoá bit 1 thấp nhất, nên vòng lặp làm vậy tới khi <code>x</code> bằng 0 chạy đúng một lần cho mỗi bit 1."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * a, b: number — permission masks (31-bit, non-negative)\n * returns how many permissions differ between the two roles\n */\nfunction permissionDiff(a, b) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — XOR marks the differences, Kernighan counts them.\nfunction permissionDiff(a, b) {\n  let x = a ^ b;      // a 1-bit exactly where the two masks disagree\n  let count = 0;\n  while (x !== 0) {\n    x &= x - 1;       // clear the lowest set bit: the loop runs once per differing permission\n    count++;\n  }\n  return count;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>XOR turns \"where do the masks disagree?\" into \"which bits of one number are 1?\". Kernighan's trick <code>x &amp;= x - 1</code> removes the lowest 1-bit each round, so the loop runs exactly popcount(a ^ b) ≤ 31 times: O(1) for fixed-width integers, O(1) memory. Checking all 31 bits with <code>(x &gt;&gt; i) &amp; 1</code> is just as correct.</p>",
+      "solutionExplanationHtmlVi": "<p>XOR biến câu \"hai mặt nạ lệch ở đâu?\" thành \"bit nào của một con số bằng 1?\". Mẹo Kernighan <code>x &amp;= x - 1</code> xoá bit 1 thấp nhất mỗi vòng, nên vòng lặp chạy đúng popcount(a ^ b) ≤ 31 lần: O(1) với số nguyên độ rộng cố định, O(1) bộ nhớ. Duyệt cả 31 bit bằng <code>(x &gt;&gt; i) &amp; 1</code> cũng đúng y như vậy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: permissionDiff(5, 3)",
+              "vi": "Ca 1"
+            },
+            "goi": "permissionDiff(5, 3)",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                5,
+                3
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: permissionDiff(1024, 1023)",
+              "vi": "Ca 2"
+            },
+            "goi": "permissionDiff(1024, 1023)",
+            "mongDoi": 11,
+            "du": {
+              "args": [
+                1024,
+                1023
+              ],
+              "mong": 11
+            }
+          },
+          {
+            "moTa": {
+              "en": "Identical roles",
+              "vi": "Hai vai trò giống hệt"
+            },
+            "goi": "permissionDiff(7, 7)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                7,
+                7
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "permissionDiff(0, 0)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "All 31 bits differ",
+              "vi": "Lệch cả 31 bit"
+            },
+            "goi": "permissionDiff(2147483647, 0)",
+            "mongDoi": 31,
+            "an": true,
+            "du": {
+              "args": [
+                2147483647,
+                0
+              ],
+              "mong": 31
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "permissionDiff(1, 2147483647)",
+            "mongDoi": 30,
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                2147483647
+              ],
+              "mong": 30
+            }
+          },
+          {
+            "moTa": {
+              "en": "Different binary lengths",
+              "vi": "Độ dài nhị phân khác nhau"
+            },
+            "goi": "permissionDiff(8, 1)",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                8,
+                1
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "permissionDiff(123456789, 987654321)",
+            "mongDoi": 15,
+            "an": true,
+            "du": {
+              "args": [
+                123456789,
+                987654321
+              ],
+              "mong": 15
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "permissionDiff(1073741824, 1)",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                1073741824,
+                1
+              ],
+              "mong": 2
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "permissionDiff",
+          "kieu": "(int a, int b) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int permissionDiff(int a, int b) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def permissionDiff(self, a: int, b: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using <code>a &amp; b</code> or <code>a | b</code>: those count shared / combined permissions, not differences.|||Dùng <code>a &amp; b</code> hoặc <code>a | b</code>: đó là đếm quyền chung / quyền gộp, không phải chỗ lệch."
+        },
+        {
+          "loi": "Comparing <code>a.toString(2)</code> and <code>b.toString(2)</code> character by character from the left: the strings have different lengths, so bit positions do not line up.|||So <code>a.toString(2)</code> với <code>b.toString(2)</code> từng ký tự từ trái: hai chuỗi dài khác nhau nên các vị trí bit không thẳng hàng."
+        },
+        {
+          "loi": "Halving with <code>x / 2</code> instead of <code>x &gt;&gt; 1</code> or <code>Math.floor</code>: you get fractions and the loop never reaches 0 cleanly.|||Chia đôi bằng <code>x / 2</code> thay vì <code>x &gt;&gt; 1</code> hay <code>Math.floor</code>: ra số lẻ thập phân và vòng lặp không về 0 gọn gàng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "XOR",
+          "vi": "phép hoặc loại trừ",
+          "giaiThich": "1 khi hai bit khác nhau."
+        },
+        {
+          "en": "Hamming distance",
+          "vi": "khoảng cách Hamming"
+        },
+        {
+          "en": "popcount",
+          "vi": "số bit 1"
+        }
+      ]
+    },
+    {
+      "title": "Canteen combos: how many dish sets cost exactly the voucher",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "bitmask",
+        "subset enumeration"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The FPTU canteen gives each student a voucher worth <code>budget</code> thousand VND, usable only if the order costs <b>exactly</b> that much. Today's menu has <code>prices.length</code> dishes (at most 20); <code>prices[i]</code> is the price of dish <code>i</code>, and some dishes (free iced tea) cost 0. Each dish can be taken at most once, and two dishes with the same price are still different dishes.</p>\n<p>Write <code>comboCount(prices, budget)</code> returning how many <b>non-empty</b> sets of dishes cost exactly <code>budget</code>. With n ≤ 20 you can afford to look at every one of the 2ⁿ subsets — use the bitmask trick from the lesson: subset number <code>mask</code> contains dish <code>i</code> when bit <code>i</code> of <code>mask</code> is 1.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Căng tin FPTU phát cho mỗi sinh viên một phiếu trị giá <code>budget</code> nghìn đồng, chỉ dùng được nếu đơn <b>đúng bằng</b> số đó. Thực đơn hôm nay có <code>prices.length</code> món (tối đa 20); <code>prices[i]</code> là giá món <code>i</code>, vài món (trà đá miễn phí) giá 0. Mỗi món lấy tối đa một lần, và hai món cùng giá vẫn là hai món khác nhau.</p>\n<p>Viết <code>comboCount(prices, budget)</code> trả về số tập món <b>không rỗng</b> có tổng đúng bằng <code>budget</code>. Với n ≤ 20, duyệt hết 2ⁿ tập con là chấp nhận được — dùng mẹo bitmask của bài: tập con số <code>mask</code> chứa món <code>i</code> khi bit <code>i</code> của <code>mask</code> bằng 1.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "prices — array of integers ≥ 0 (length 0…20); budget — integer ≥ 0.|||prices — mảng số nguyên ≥ 0 (độ dài 0…20); budget — số nguyên ≥ 0.",
+      "outputSpec": "number — count of non-empty subsets whose sum equals budget.|||number — số tập con không rỗng có tổng bằng budget.",
+      "constraints": "0 ≤ n ≤ 20; 0 ≤ prices[i] ≤ 10⁴; 0 ≤ budget ≤ 2·10⁵.\nTarget: O(2ⁿ · n) or better (O(2ⁿ) with the lowest-bit reuse).|||0 ≤ n ≤ 20; 0 ≤ prices[i] ≤ 10⁴; 0 ≤ budget ≤ 2·10⁵.\nMục tiêu: O(2ⁿ · n) hoặc tốt hơn (O(2ⁿ) khi dùng lại tổng qua bit thấp nhất).",
+      "examplesJson": [
+        {
+          "input": "comboCount([25,30,20,35,15], 50)",
+          "output": "2",
+          "explanation": "Exactly 50: {30, 20} and {35, 15} ⇒ 2.|||Đúng 50: {30, 20} và {35, 15} ⇒ 2."
+        },
+        {
+          "input": "comboCount([0,10,0], 10)",
+          "output": "4",
+          "explanation": "{10}, {10, tea1}, {10, tea2}, {10, tea1, tea2} — free dishes multiply the combos.|||{10}, {10, trà1}, {10, trà2}, {10, trà1, trà2} — món miễn phí nhân số combo lên."
+        }
+      ],
+      "hintsJson": [
+        "Number the subsets 0 … 2ⁿ − 1. Subset <code>mask</code> takes dish <code>i</code> exactly when <code>(mask &gt;&gt; i) &amp; 1</code> is 1.|||Đánh số tập con 0 … 2ⁿ − 1. Tập <code>mask</code> lấy món <code>i</code> đúng khi <code>(mask &gt;&gt; i) &amp; 1</code> bằng 1.",
+        "Mask 0 is the empty set — a student cannot pay with an empty tray. Start from 1.|||Mask 0 là tập rỗng — không ai thanh toán một khay trống. Bắt đầu từ 1.",
+        "Faster: <code>mask &amp; -mask</code> is the lowest set bit; the sum of <code>mask</code> = the sum of <code>mask</code> without that bit + one price.|||Nhanh hơn: <code>mask &amp; -mask</code> là bit 1 thấp nhất; tổng của <code>mask</code> = tổng của <code>mask</code> bỏ bit đó + một giá."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * prices: number[] (n <= 20), budget: number\n * returns how many non-empty sets of dishes cost exactly budget\n */\nfunction comboCount(prices, budget) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — every subset is a bitmask; reuse the sum of the mask without its lowest bit.\nfunction comboCount(prices, budget) {\n  const n = prices.length;\n  const sum = new Array(1 << n).fill(0); // sum[mask] = total price of the dishes whose bits are set in mask\n  let count = 0;\n  for (let mask = 1; mask < (1 << n); mask++) {    // start at 1: the empty set is not a combo\n    const low = mask & -mask;                       // lowest set bit of mask\n    const j = 31 - Math.clz32(low);                 // … and its index\n    sum[mask] = sum[mask ^ low] + prices[j];        // reuse the subset without that dish: O(1) per mask\n    if (sum[mask] === budget) count++;\n  }\n  return count;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every subset of n dishes is one integer in [0, 2ⁿ), so a single loop visits each subset exactly once. Computing each sum from scratch costs O(n) ⇒ O(2ⁿ · n) ≈ 2·10⁷ for n = 20, fine. The reference reuses work: removing the lowest set bit gives a smaller mask whose sum is already known, so each sum is O(1) ⇒ O(2ⁿ) time, O(2ⁿ) memory. Starting at mask 1 is what keeps the empty tray out.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi tập con của n món là một số nguyên trong [0, 2ⁿ), nên một vòng lặp thăm mỗi tập con đúng một lần. Tính tổng từ đầu mỗi tập tốn O(n) ⇒ O(2ⁿ · n) ≈ 2·10⁷ khi n = 20, vẫn ổn. Lời giải mẫu dùng lại công: bỏ bit 1 thấp nhất cho một mask nhỏ hơn đã biết tổng, nên mỗi tổng là O(1) ⇒ O(2ⁿ) thời gian, O(2ⁿ) bộ nhớ. Bắt đầu từ mask 1 là điều giữ khay trống ở ngoài.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: comboCount([25,30,20,35,15], 50)",
+              "vi": "Ca 1"
+            },
+            "goi": "comboCount([25,30,20,35,15], 50)",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  25,
+                  30,
+                  20,
+                  35,
+                  15
+                ],
+                50
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: comboCount([0,10,0], 10)",
+              "vi": "Ca 2"
+            },
+            "goi": "comboCount([0,10,0], 10)",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10,
+                  0
+                ],
+                10
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Same price, different dishes",
+              "vi": "Cùng giá, khác món"
+            },
+            "goi": "comboCount([25,25,25], 50)",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  25,
+                  25,
+                  25
+                ],
+                50
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Empty menu",
+              "vi": "Thực đơn rỗng"
+            },
+            "goi": "comboCount([], 0)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "budget 0: the empty tray does not count",
+              "vi": "budget 0: khay trống không tính"
+            },
+            "goi": "comboCount([0,0], 0)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0
+                ],
+                0
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "comboCount([40], 40)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  40
+                ],
+                40
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "comboCount([40], 39)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  40
+                ],
+                39
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "n = 20, half of the total",
+              "vi": "n = 20, nửa tổng"
+            },
+            "goi": "comboCount([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], 105)",
+            "mongDoi": 15272,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                105
+              ],
+              "mong": 15272
+            }
+          },
+          {
+            "moTa": {
+              "en": "C(20, 10)",
+              "vi": "C(20, 10)"
+            },
+            "goi": "comboCount([5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5], 50)",
+            "mongDoi": 184756,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                50
+              ],
+              "mong": 184756
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "comboCount",
+          "kieu": "(int[] prices, int budget) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int comboCount(int[] prices, int budget) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def comboCount(self, prices: List[int], budget: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting mask 0: with <code>budget = 0</code> the empty set would be counted as a combo.|||Đếm cả mask 0: với <code>budget = 0</code> tập rỗng bị tính là một combo."
+        },
+        {
+          "loi": "De-duplicating prices with a <code>Set</code>: two 25k dishes are two different dishes, so they make different combos.|||Khử trùng giá bằng <code>Set</code>: hai món 25k là hai món khác nhau, nên tạo combo khác nhau."
+        },
+        {
+          "loi": "Looping <code>mask &lt;= (1 &lt;&lt; n)</code>: one subset too many, and the extra mask points at a dish that does not exist.|||Lặp <code>mask &lt;= (1 &lt;&lt; n)</code>: thừa một tập, và mask dư trỏ tới món không tồn tại."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "bitmask",
+          "vi": "mặt nạ bit",
+          "giaiThich": "một số nguyên đại diện cho một tập con."
+        },
+        {
+          "en": "lowest set bit",
+          "vi": "bit 1 thấp nhất",
+          "giaiThich": "mask & -mask."
+        },
+        {
+          "en": "subset",
+          "vi": "tập con"
+        }
+      ]
+    },
+    {
+      "title": "Badge scanner: the one badge read only once when the rest are read k times",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "bit manipulation",
+        "bit counting",
+        "two's complement"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The library gate has <code>k</code> sensors in a row, so every visitor's badge is read exactly <code>k</code> times — except one visitor who jumped the barrier and was read only <b>once</b>. Badge ids are 32-bit signed integers (old badges have negative ids).</p>\n<p>Write <code>scannedOnce(ids, k)</code> returning the id read once. The log can be huge, so aim for O(n) time and O(1) extra memory — no Map of counts. (Generalises LeetCode \"Single Number II\", which fixes k = 3.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cổng thư viện có <code>k</code> cảm biến xếp hàng, nên thẻ của mỗi người được đọc đúng <code>k</code> lần — trừ một người nhảy rào chỉ bị đọc <b>một lần</b>. Mã thẻ là số nguyên 32 bit có dấu (thẻ cũ có mã âm).</p>\n<p>Viết <code>scannedOnce(ids, k)</code> trả về mã bị đọc một lần. Nhật ký có thể rất lớn, nên nhắm O(n) thời gian và O(1) bộ nhớ thêm — không dùng Map đếm. (Tổng quát hoá \"Single Number II\" trên LeetCode, vốn cố định k = 3.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "ids — array of 32-bit signed integers; k — integer ≥ 2. Exactly one value appears once, every other value appears exactly k times.|||ids — mảng số nguyên 32 bit có dấu; k — số nguyên ≥ 2. Đúng một giá trị xuất hiện một lần, mọi giá trị khác xuất hiện đúng k lần.",
+      "outputSpec": "number — the id that appears once.|||number — mã xuất hiện một lần.",
+      "constraints": "1 ≤ ids.length ≤ 3·10⁵; 2 ≤ k ≤ 10; −2³¹ ≤ ids[i] ≤ 2³¹ − 1.\nTarget: O(32 · n) time, O(1) extra memory.|||1 ≤ ids.length ≤ 3·10⁵; 2 ≤ k ≤ 10; −2³¹ ≤ ids[i] ≤ 2³¹ − 1.\nMục tiêu: O(32 · n) thời gian, O(1) bộ nhớ thêm.",
+      "examplesJson": [
+        {
+          "input": "scannedOnce([7,3,7,7], 3)",
+          "output": "3",
+          "explanation": "Bit 0: four 1s ⇒ 4 % 3 = 1; bit 1: four ⇒ 1; bit 2: three ⇒ 0 ⇒ 011 = 3.|||Bit 0: bốn số 1 ⇒ 4 % 3 = 1; bit 1: bốn ⇒ 1; bit 2: ba ⇒ 0 ⇒ 011 = 3."
+        },
+        {
+          "input": "scannedOnce([-4,9,9,9,9], 4)",
+          "output": "-4",
+          "explanation": "Negative lone id: bit 31 must be rebuilt too.|||Mã lẻ loi âm: phải dựng lại cả bit 31."
+        }
+      ],
+      "hintsJson": [
+        "XOR of everything works when k = 2 (pairs cancel). Why does it break for k = 3?|||XOR tất cả chạy khi k = 2 (cặp triệt tiêu nhau). Vì sao nó hỏng khi k = 3?",
+        "Look at one bit position at a time. Each id that appears k times contributes 0 or k ones to that column. What does <code>ones % k</code> tell you?|||Nhìn từng vị trí bit một. Mỗi mã xuất hiện k lần góp 0 hoặc k số 1 vào cột đó. <code>ones % k</code> cho bạn biết gì?",
+        "Build the answer with <code>result |= 1 &lt;&lt; b</code> for every column whose count is not a multiple of k — over all 32 bits, including the sign bit 31.|||Dựng đáp án bằng <code>result |= 1 &lt;&lt; b</code> cho mọi cột có số đếm không chia hết cho k — trên cả 32 bit, kể cả bit dấu 31."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * ids: number[] (32-bit signed), k: number >= 2\n * every id appears exactly k times except one that appears once — return it\n */\nfunction scannedOnce(ids, k) {\n  // Write your solution here\n  let x = 0;\n  for (const id of ids) x ^= id;\n  return x;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — count each bit column modulo k.\nfunction scannedOnce(ids, k) {\n  let result = 0;\n  for (let b = 0; b < 32; b++) {             // all 32 bits — bit 31 is the sign bit of negative ids\n    let ones = 0;\n    for (const x of ids) ones += (x >> b) & 1;\n    // every id that appears k times adds a multiple of k to this column; the leftover belongs to the lone id\n    if (ones % k !== 0) result |= 1 << b;    // |= on bit 31 makes the result negative, exactly as the 32-bit id was\n  }\n  return result;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Column by column, the ids that appear k times add a multiple of k ones, so <code>ones % k</code> is exactly the lone id's bit (0 or 1). Collecting those bits with <code>|=</code> on a 32-bit integer rebuilds the id, sign included, because JavaScript bit operators work on 32-bit two's complement. Time O(32 · n), memory O(1). A Map of counts is O(n) memory; XOR is O(1) but only valid when k is even.</p>",
+      "solutionExplanationHtmlVi": "<p>Theo từng cột, các mã xuất hiện k lần cộng vào một bội của k số 1, nên <code>ones % k</code> đúng bằng bit của mã lẻ loi (0 hoặc 1). Gom các bit đó bằng <code>|=</code> trên số nguyên 32 bit dựng lại mã, kể cả dấu, vì toán tử bit của JavaScript làm việc trên bù hai 32 bit. Thời gian O(32 · n), bộ nhớ O(1). Map đếm tốn O(n) bộ nhớ; XOR là O(1) nhưng chỉ đúng khi k chẵn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: scannedOnce([7,3,7,7], 3)",
+              "vi": "Ca 1"
+            },
+            "goi": "scannedOnce([7,3,7,7], 3)",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  7,
+                  7
+                ],
+                3
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: scannedOnce([-4,9,9,9,9], 4)",
+              "vi": "Ca 2"
+            },
+            "goi": "scannedOnce([-4,9,9,9,9], 4)",
+            "mongDoi": -4,
+            "du": {
+              "args": [
+                [
+                  -4,
+                  9,
+                  9,
+                  9,
+                  9
+                ],
+                4
+              ],
+              "mong": -4
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = 2 (where XOR would also work)",
+              "vi": "k = 2 (chỗ XOR cũng đúng)"
+            },
+            "goi": "scannedOnce([5,8,5], 2)",
+            "mongDoi": 8,
+            "du": {
+              "args": [
+                [
+                  5,
+                  8,
+                  5
+                ],
+                2
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "Only the lone id",
+              "vi": "Chỉ có mã lẻ loi"
+            },
+            "goi": "scannedOnce([42], 5)",
+            "mongDoi": 42,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  42
+                ],
+                5
+              ],
+              "mong": 42
+            }
+          },
+          {
+            "moTa": {
+              "en": "The lone id is 0",
+              "vi": "Mã lẻ loi bằng 0"
+            },
+            "goi": "scannedOnce([0,6,6,6], 3)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  6,
+                  6,
+                  6
+                ],
+                3
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Lone id −2³¹",
+              "vi": "Mã lẻ loi −2³¹"
+            },
+            "goi": "scannedOnce([-2147483648,1,1,1], 3)",
+            "mongDoi": -2147483648,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -2147483648,
+                  1,
+                  1,
+                  1
+                ],
+                3
+              ],
+              "mong": -2147483648
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "scannedOnce([2147483647,-1,-1,-1,-1,-1], 5)",
+            "mongDoi": 2147483647,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2147483647,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                5
+              ],
+              "mong": 2147483647
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "scannedOnce([-7,-7,-7,12,12,12,-100], 3)",
+            "mongDoi": -100,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -7,
+                  -7,
+                  -7,
+                  12,
+                  12,
+                  12,
+                  -100
+                ],
+                3
+              ],
+              "mong": -100
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = 7, 700 reads",
+              "vi": "k = 7, 700 lượt đọc"
+            },
+            "goi": "(function () { var a = []; for (var v = -50; v < 50; v++) if (v !== 13) for (var t = 0; t < 7; t++) a.push(v * 40503); a.push(13); return scannedOnce(a, 7); })()",
+            "mongDoi": 13,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -2025150,
+                  -2025150,
+                  -2025150,
+                  -2025150,
+                  -2025150,
+                  -2025150,
+                  -2025150,
+                  -1984647,
+                  -1984647,
+                  -1984647,
+                  -1984647,
+                  -1984647,
+                  -1984647,
+                  -1984647,
+                  -1944144,
+                  -1944144,
+                  -1944144,
+                  -1944144,
+                  -1944144,
+                  -1944144,
+                  -1944144,
+                  -1903641,
+                  -1903641,
+                  -1903641,
+                  -1903641,
+                  -1903641,
+                  -1903641,
+                  -1903641,
+                  -1863138,
+                  -1863138,
+                  -1863138,
+                  -1863138,
+                  -1863138,
+                  -1863138,
+                  -1863138,
+                  -1822635,
+                  -1822635,
+                  -1822635,
+                  -1822635,
+                  -1822635,
+                  -1822635,
+                  -1822635,
+                  -1782132,
+                  -1782132,
+                  -1782132,
+                  -1782132,
+                  -1782132,
+                  -1782132,
+                  -1782132,
+                  -1741629,
+                  -1741629,
+                  -1741629,
+                  -1741629,
+                  -1741629,
+                  -1741629,
+                  -1741629,
+                  -1701126,
+                  -1701126,
+                  -1701126,
+                  -1701126,
+                  -1701126,
+                  -1701126,
+                  -1701126,
+                  -1660623,
+                  -1660623,
+                  -1660623,
+                  -1660623,
+                  -1660623,
+                  -1660623,
+                  -1660623,
+                  -1620120,
+                  -1620120,
+                  -1620120,
+                  -1620120,
+                  -1620120,
+                  -1620120,
+                  -1620120,
+                  -1579617,
+                  -1579617,
+                  -1579617,
+                  -1579617,
+                  -1579617,
+                  -1579617,
+                  -1579617,
+                  -1539114,
+                  -1539114,
+                  -1539114,
+                  -1539114,
+                  -1539114,
+                  -1539114,
+                  -1539114,
+                  -1498611,
+                  -1498611,
+                  -1498611,
+                  -1498611,
+                  -1498611,
+                  -1498611,
+                  -1498611,
+                  -1458108,
+                  -1458108,
+                  -1458108,
+                  -1458108,
+                  -1458108,
+                  -1458108,
+                  -1458108,
+                  -1417605,
+                  -1417605,
+                  -1417605,
+                  -1417605,
+                  -1417605,
+                  -1417605,
+                  -1417605,
+                  -1377102,
+                  -1377102,
+                  -1377102,
+                  -1377102,
+                  -1377102,
+                  -1377102,
+                  -1377102,
+                  -1336599,
+                  -1336599,
+                  -1336599,
+                  -1336599,
+                  -1336599,
+                  -1336599,
+                  -1336599,
+                  -1296096,
+                  -1296096,
+                  -1296096,
+                  -1296096,
+                  -1296096,
+                  -1296096,
+                  -1296096,
+                  -1255593,
+                  -1255593,
+                  -1255593,
+                  -1255593,
+                  -1255593,
+                  -1255593,
+                  -1255593,
+                  -1215090,
+                  -1215090,
+                  -1215090,
+                  -1215090,
+                  -1215090,
+                  -1215090,
+                  -1215090,
+                  -1174587,
+                  -1174587,
+                  -1174587,
+                  -1174587,
+                  -1174587,
+                  -1174587,
+                  -1174587,
+                  -1134084,
+                  -1134084,
+                  -1134084,
+                  -1134084,
+                  -1134084,
+                  -1134084,
+                  -1134084,
+                  -1093581,
+                  -1093581,
+                  -1093581,
+                  -1093581,
+                  -1093581,
+                  -1093581,
+                  -1093581,
+                  -1053078,
+                  -1053078,
+                  -1053078,
+                  -1053078,
+                  -1053078,
+                  -1053078,
+                  -1053078,
+                  -1012575,
+                  -1012575,
+                  -1012575,
+                  -1012575,
+                  -1012575,
+                  -1012575,
+                  -1012575,
+                  -972072,
+                  -972072,
+                  -972072,
+                  -972072,
+                  -972072,
+                  -972072,
+                  -972072,
+                  -931569,
+                  -931569,
+                  -931569,
+                  -931569,
+                  -931569,
+                  -931569,
+                  -931569,
+                  -891066,
+                  -891066,
+                  -891066,
+                  -891066,
+                  -891066,
+                  -891066,
+                  -891066,
+                  -850563,
+                  -850563,
+                  -850563,
+                  -850563,
+                  -850563,
+                  -850563,
+                  -850563,
+                  -810060,
+                  -810060,
+                  -810060,
+                  -810060,
+                  -810060,
+                  -810060,
+                  -810060,
+                  -769557,
+                  -769557,
+                  -769557,
+                  -769557,
+                  -769557,
+                  -769557,
+                  -769557,
+                  -729054,
+                  -729054,
+                  -729054,
+                  -729054,
+                  -729054,
+                  -729054,
+                  -729054,
+                  -688551,
+                  -688551,
+                  -688551,
+                  -688551,
+                  -688551,
+                  -688551,
+                  -688551,
+                  -648048,
+                  -648048,
+                  -648048,
+                  -648048,
+                  -648048,
+                  -648048,
+                  -648048,
+                  -607545,
+                  -607545,
+                  -607545,
+                  -607545,
+                  -607545,
+                  -607545,
+                  -607545,
+                  -567042,
+                  -567042,
+                  -567042,
+                  -567042,
+                  -567042,
+                  -567042,
+                  -567042,
+                  -526539,
+                  -526539,
+                  -526539,
+                  -526539,
+                  -526539,
+                  -526539,
+                  -526539,
+                  -486036,
+                  -486036,
+                  -486036,
+                  -486036,
+                  -486036,
+                  -486036,
+                  -486036,
+                  -445533,
+                  -445533,
+                  -445533,
+                  -445533,
+                  -445533,
+                  -445533,
+                  -445533,
+                  -405030,
+                  -405030,
+                  -405030,
+                  -405030,
+                  -405030,
+                  -405030,
+                  -405030,
+                  -364527,
+                  -364527,
+                  -364527,
+                  -364527,
+                  -364527,
+                  -364527,
+                  -364527,
+                  -324024,
+                  -324024,
+                  -324024,
+                  -324024,
+                  -324024,
+                  -324024,
+                  -324024,
+                  -283521,
+                  -283521,
+                  -283521,
+                  -283521,
+                  -283521,
+                  -283521,
+                  -283521,
+                  -243018,
+                  -243018,
+                  -243018,
+                  -243018,
+                  -243018,
+                  -243018,
+                  -243018,
+                  -202515,
+                  -202515,
+                  -202515,
+                  -202515,
+                  -202515,
+                  -202515,
+                  -202515,
+                  -162012,
+                  -162012,
+                  -162012,
+                  -162012,
+                  -162012,
+                  -162012,
+                  -162012,
+                  -121509,
+                  -121509,
+                  -121509,
+                  -121509,
+                  -121509,
+                  -121509,
+                  -121509,
+                  -81006,
+                  -81006,
+                  -81006,
+                  -81006,
+                  -81006,
+                  -81006,
+                  -81006,
+                  -40503,
+                  -40503,
+                  -40503,
+                  -40503,
+                  -40503,
+                  -40503,
+                  -40503,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  40503,
+                  40503,
+                  40503,
+                  40503,
+                  40503,
+                  40503,
+                  40503,
+                  81006,
+                  81006,
+                  81006,
+                  81006,
+                  81006,
+                  81006,
+                  81006,
+                  121509,
+                  121509,
+                  121509,
+                  121509,
+                  121509,
+                  121509,
+                  121509,
+                  162012,
+                  162012,
+                  162012,
+                  162012,
+                  162012,
+                  162012,
+                  162012,
+                  202515,
+                  202515,
+                  202515,
+                  202515,
+                  202515,
+                  202515,
+                  202515,
+                  243018,
+                  243018,
+                  243018,
+                  243018,
+                  243018,
+                  243018,
+                  243018,
+                  283521,
+                  283521,
+                  283521,
+                  283521,
+                  283521,
+                  283521,
+                  283521,
+                  324024,
+                  324024,
+                  324024,
+                  324024,
+                  324024,
+                  324024,
+                  324024,
+                  364527,
+                  364527,
+                  364527,
+                  364527,
+                  364527,
+                  364527,
+                  364527,
+                  405030,
+                  405030,
+                  405030,
+                  405030,
+                  405030,
+                  405030,
+                  405030,
+                  445533,
+                  445533,
+                  445533,
+                  445533,
+                  445533,
+                  445533,
+                  445533,
+                  486036,
+                  486036,
+                  486036,
+                  486036,
+                  486036,
+                  486036,
+                  486036,
+                  567042,
+                  567042,
+                  567042,
+                  567042,
+                  567042,
+                  567042,
+                  567042,
+                  607545,
+                  607545,
+                  607545,
+                  607545,
+                  607545,
+                  607545,
+                  607545,
+                  648048,
+                  648048,
+                  648048,
+                  648048,
+                  648048,
+                  648048,
+                  648048,
+                  688551,
+                  688551,
+                  688551,
+                  688551,
+                  688551,
+                  688551,
+                  688551,
+                  729054,
+                  729054,
+                  729054,
+                  729054,
+                  729054,
+                  729054,
+                  729054,
+                  769557,
+                  769557,
+                  769557,
+                  769557,
+                  769557,
+                  769557,
+                  769557,
+                  810060,
+                  810060,
+                  810060,
+                  810060,
+                  810060,
+                  810060,
+                  810060,
+                  850563,
+                  850563,
+                  850563,
+                  850563,
+                  850563,
+                  850563,
+                  850563,
+                  891066,
+                  891066,
+                  891066,
+                  891066,
+                  891066,
+                  891066,
+                  891066,
+                  931569,
+                  931569,
+                  931569,
+                  931569,
+                  931569,
+                  931569,
+                  931569,
+                  972072,
+                  972072,
+                  972072,
+                  972072,
+                  972072,
+                  972072,
+                  972072,
+                  1012575,
+                  1012575,
+                  1012575,
+                  1012575,
+                  1012575,
+                  1012575,
+                  1012575,
+                  1053078,
+                  1053078,
+                  1053078,
+                  1053078,
+                  1053078,
+                  1053078,
+                  1053078,
+                  1093581,
+                  1093581,
+                  1093581,
+                  1093581,
+                  1093581,
+                  1093581,
+                  1093581,
+                  1134084,
+                  1134084,
+                  1134084,
+                  1134084,
+                  1134084,
+                  1134084,
+                  1134084,
+                  1174587,
+                  1174587,
+                  1174587,
+                  1174587,
+                  1174587,
+                  1174587,
+                  1174587,
+                  1215090,
+                  1215090,
+                  1215090,
+                  1215090,
+                  1215090,
+                  1215090,
+                  1215090,
+                  1255593,
+                  1255593,
+                  1255593,
+                  1255593,
+                  1255593,
+                  1255593,
+                  1255593,
+                  1296096,
+                  1296096,
+                  1296096,
+                  1296096,
+                  1296096,
+                  1296096,
+                  1296096,
+                  1336599,
+                  1336599,
+                  1336599,
+                  1336599,
+                  1336599,
+                  1336599,
+                  1336599,
+                  1377102,
+                  1377102,
+                  1377102,
+                  1377102,
+                  1377102,
+                  1377102,
+                  1377102,
+                  1417605,
+                  1417605,
+                  1417605,
+                  1417605,
+                  1417605,
+                  1417605,
+                  1417605,
+                  1458108,
+                  1458108,
+                  1458108,
+                  1458108,
+                  1458108,
+                  1458108,
+                  1458108,
+                  1498611,
+                  1498611,
+                  1498611,
+                  1498611,
+                  1498611,
+                  1498611,
+                  1498611,
+                  1539114,
+                  1539114,
+                  1539114,
+                  1539114,
+                  1539114,
+                  1539114,
+                  1539114,
+                  1579617,
+                  1579617,
+                  1579617,
+                  1579617,
+                  1579617,
+                  1579617,
+                  1579617,
+                  1620120,
+                  1620120,
+                  1620120,
+                  1620120,
+                  1620120,
+                  1620120,
+                  1620120,
+                  1660623,
+                  1660623,
+                  1660623,
+                  1660623,
+                  1660623,
+                  1660623,
+                  1660623,
+                  1701126,
+                  1701126,
+                  1701126,
+                  1701126,
+                  1701126,
+                  1701126,
+                  1701126,
+                  1741629,
+                  1741629,
+                  1741629,
+                  1741629,
+                  1741629,
+                  1741629,
+                  1741629,
+                  1782132,
+                  1782132,
+                  1782132,
+                  1782132,
+                  1782132,
+                  1782132,
+                  1782132,
+                  1822635,
+                  1822635,
+                  1822635,
+                  1822635,
+                  1822635,
+                  1822635,
+                  1822635,
+                  1863138,
+                  1863138,
+                  1863138,
+                  1863138,
+                  1863138,
+                  1863138,
+                  1863138,
+                  1903641,
+                  1903641,
+                  1903641,
+                  1903641,
+                  1903641,
+                  1903641,
+                  1903641,
+                  1944144,
+                  1944144,
+                  1944144,
+                  1944144,
+                  1944144,
+                  1944144,
+                  1944144,
+                  1984647,
+                  1984647,
+                  1984647,
+                  1984647,
+                  1984647,
+                  1984647,
+                  1984647,
+                  13
+                ],
+                7
+              ],
+              "mong": 13
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "scannedOnce",
+          "kieu": "(int[] ids, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int scannedOnce(int[] ids, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def scannedOnce(self, ids: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "XOR-ing everything: only cancels pairs, so it is right for even k and wrong for k = 3, 5…|||XOR tất cả: chỉ triệt tiêu theo cặp, nên đúng với k chẵn và sai với k = 3, 5…"
+        },
+        {
+          "loi": "Looping bits 0…30 only: a negative lone id loses its sign bit.|||Chỉ lặp bit 0…30: mã lẻ loi âm mất bit dấu."
+        },
+        {
+          "loi": "Using <code>x &gt;&gt;&gt; b</code> then building with <code>+= Math.pow(2, b)</code>: you return 2³¹ + x instead of the negative id.|||Dùng <code>x &gt;&gt;&gt; b</code> rồi dựng bằng <code>+= Math.pow(2, b)</code>: trả về 2³¹ + x thay vì mã âm."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "bit column",
+          "vi": "cột bit",
+          "giaiThich": "cùng một vị trí bit trên mọi số."
+        },
+        {
+          "en": "two's complement",
+          "vi": "bù hai"
+        },
+        {
+          "en": "sign bit",
+          "vi": "bit dấu"
+        }
+      ]
+    },
+    {
+      "title": "Door controller: which bits survive an AND over a whole badge range",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "bit manipulation",
+        "common prefix"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A dormitory door controller grants a \"block permission\" to a range of badge numbers <code>lo … hi</code>. To compute the permission bits the whole range has in common, the firmware ANDs together <b>every</b> number from <code>lo</code> to <code>hi</code> (inclusive). Ranges can contain billions of numbers, and the controller recomputes this on every reconfiguration.</p>\n<p>Write <code>rangeAnd(lo, hi)</code> returning <code>lo &amp; (lo + 1) &amp; … &amp; hi</code> without looping over the range. (Same idea as LeetCode \"Bitwise AND of Numbers Range\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bộ điều khiển cửa ký túc xá cấp một \"quyền khối\" cho một đoạn mã thẻ <code>lo … hi</code>. Để tính các bit quyền mà cả đoạn cùng có, firmware AND lại <b>mọi</b> số từ <code>lo</code> tới <code>hi</code> (tính cả hai đầu). Một đoạn có thể chứa hàng tỉ số, và bộ điều khiển tính lại mỗi lần cấu hình.</p>\n<p>Viết <code>rangeAnd(lo, hi)</code> trả về <code>lo &amp; (lo + 1) &amp; … &amp; hi</code> mà không lặp qua cả đoạn. (Cùng ý với \"Bitwise AND of Numbers Range\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "lo, hi — integers, 0 ≤ lo ≤ hi ≤ 2³¹ − 1.|||lo, hi — số nguyên, 0 ≤ lo ≤ hi ≤ 2³¹ − 1.",
+      "outputSpec": "number — the AND of every integer in [lo, hi].|||number — AND của mọi số nguyên trong [lo, hi].",
+      "constraints": "0 ≤ lo ≤ hi ≤ 2147483647.\nTarget: O(31) per call. A loop over the range is O(hi − lo) — up to 2·10⁹ steps.|||0 ≤ lo ≤ hi ≤ 2147483647.\nMục tiêu: O(31) mỗi lần gọi. Lặp qua cả đoạn là O(hi − lo) — tới 2·10⁹ bước.",
+      "examplesJson": [
+        {
+          "input": "rangeAnd(12, 15)",
+          "output": "12",
+          "explanation": "1100 & 1101 & 1110 & 1111 = 1100 = 12.|||1100 & 1101 & 1110 & 1111 = 1100 = 12."
+        },
+        {
+          "input": "rangeAnd(5, 7)",
+          "output": "4",
+          "explanation": "101 & 110 & 111 = 100 = 4 — not 5 & 7 = 5.|||101 & 110 & 111 = 100 = 4 — không phải 5 & 7 = 5."
+        }
+      ],
+      "hintsJson": [
+        "Write 12, 13, 14, 15 in binary. Which bits stay 1 in all of them, and which flip at least once?|||Viết 12, 13, 14, 15 ở dạng nhị phân. Bit nào luôn bằng 1, bit nào lật ít nhất một lần?",
+        "Find the highest bit where <code>lo</code> and <code>hi</code> differ: counting from lo to hi must pass through a number with that bit 0 and every lower bit … also flipping. Everything from there down becomes 0.|||Tìm bit cao nhất mà <code>lo</code> và <code>hi</code> khác nhau: đếm từ lo tới hi buộc phải đi qua một số có bit đó bằng 0, và mọi bit thấp hơn cũng lật. Từ đó trở xuống đều thành 0.",
+        "So the answer is the common prefix: shift both right until they are equal, then shift back. Or: <code>while (hi &gt; lo) hi &amp;= hi - 1</code>.|||Vậy đáp án là tiền tố chung: dịch cả hai sang phải tới khi bằng nhau, rồi dịch trả lại. Hoặc: <code>while (hi &gt; lo) hi &amp;= hi - 1</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * lo, hi: number, 0 <= lo <= hi <= 2^31 - 1\n * returns lo & (lo+1) & ... & hi\n */\nfunction rangeAnd(lo, hi) {\n  // Write your solution here\n  return lo & hi;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — the answer is the common binary prefix of lo and hi.\nfunction rangeAnd(lo, hi) {\n  // Any bit below the highest bit where lo and hi differ flips somewhere inside [lo, hi] ⇒ it ANDs to 0.\n  // So the answer is the common binary prefix of lo and hi, followed by zeros.\n  let shift = 0;\n  while (lo !== hi) {\n    lo >>>= 1;   // >>> keeps values up to 2^31 − 1 non-negative\n    hi >>>= 1;\n    shift++;\n  }\n  return lo * Math.pow(2, shift); // multiply instead of << so a 31-bit result never turns negative\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>If lo and hi first differ at bit p (hi has 1, lo has 0), the range contains the number \"prefix, then 1, then all zeros\", whose low p bits are all 0, and the number just before it, whose bit p is 0 — so bits p … 0 AND to 0. Bits above p are identical in lo and hi and therefore in every number between them. Shifting until equal finds the prefix in at most 31 steps: O(1) time, O(1) memory, no matter how large the range is.</p>",
+      "solutionExplanationHtmlVi": "<p>Nếu lo và hi khác nhau lần đầu ở bit p (hi có 1, lo có 0), đoạn chứa số \"tiền tố, rồi 1, rồi toàn 0\" có p bit thấp bằng 0, và số ngay trước nó có bit p bằng 0 — nên các bit p … 0 AND ra 0. Các bit trên p giống nhau ở lo và hi nên giống nhau ở mọi số nằm giữa. Dịch tới khi bằng nhau tìm ra tiền tố trong tối đa 31 bước: O(1) thời gian, O(1) bộ nhớ, đoạn lớn cỡ nào cũng vậy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: rangeAnd(12, 15)",
+              "vi": "Ca 1"
+            },
+            "goi": "rangeAnd(12, 15)",
+            "mongDoi": 12,
+            "du": {
+              "args": [
+                12,
+                15
+              ],
+              "mong": 12
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: rangeAnd(5, 7)",
+              "vi": "Ca 2"
+            },
+            "goi": "rangeAnd(5, 7)",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                5,
+                7
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "One badge",
+              "vi": "Một thẻ"
+            },
+            "goi": "rangeAnd(8, 8)",
+            "mongDoi": 8,
+            "du": {
+              "args": [
+                8,
+                8
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "rangeAnd(0, 0)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Crosses a power of two ⇒ 0",
+              "vi": "Băng qua một luỹ thừa 2 ⇒ 0"
+            },
+            "goi": "rangeAnd(7, 8)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                7,
+                8
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Top of the range",
+              "vi": "Đỉnh miền giá trị"
+            },
+            "goi": "rangeAnd(2147483646, 2147483647)",
+            "mongDoi": 2147483646,
+            "an": true,
+            "du": {
+              "args": [
+                2147483646,
+                2147483647
+              ],
+              "mong": 2147483646
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "rangeAnd(1073741824, 1073745000)",
+            "mongDoi": 1073741824,
+            "an": true,
+            "du": {
+              "args": [
+                1073741824,
+                1073745000
+              ],
+              "mong": 1073741824
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "rangeAnd(600000000, 600000123)",
+            "mongDoi": 600000000,
+            "an": true,
+            "du": {
+              "args": [
+                600000000,
+                600000123
+              ],
+              "mong": 600000000
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "rangeAnd(26, 30)",
+            "mongDoi": 24,
+            "an": true,
+            "du": {
+              "args": [
+                26,
+                30
+              ],
+              "mong": 24
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 60 ranges of ~10⁹ badges each (looping over a range times out)",
+              "vi": "Hiệu năng: 60 đoạn, mỗi đoạn ~10⁹ thẻ (lặp qua đoạn thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar h = 0; for (var i = 0; i < 60; i++) { var lo = 1073741824 + R(5000), hi = 2147483647 - R(5000); h = (h * 31 + rangeAnd(lo, hi)) % 1000000007; } for (var j = 0; j < 1000; j++) { var a = R(1000000000), b = a + R(64); h = (h * 31 + rangeAnd(a, b)) % 1000000007; } return h;\n})()",
+            "mongDoi": 776468716,
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "rangeAnd",
+          "kieu": "(int lo, int hi) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int rangeAnd(int lo, int hi) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def rangeAnd(self, lo: int, hi: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looping <code>for (x = lo; x &lt;= hi; x++) acc &amp;= x</code>: correct, but 10⁹ steps per call — the many-ranges check times out.|||Lặp <code>for (x = lo; x &lt;= hi; x++) acc &amp;= x</code>: đúng, nhưng 10⁹ bước mỗi lần gọi — kiểm nhiều đoạn hết giờ."
+        },
+        {
+          "loi": "Returning <code>lo &amp; hi</code>: the numbers in between can clear more bits (<code>5 &amp; 7 = 5</code>, but 5 &amp; 6 &amp; 7 = 4).|||Trả <code>lo &amp; hi</code>: các số ở giữa có thể xoá thêm bit (<code>5 &amp; 7 = 5</code>, nhưng 5 &amp; 6 &amp; 7 = 4)."
+        },
+        {
+          "loi": "Shifting back with <code>lo &lt;&lt; shift</code> when the prefix reaches bit 30 is fine, but <code>1 &lt;&lt; 31</code> is negative in JS — keep results ≤ 2³¹ − 1 non-negative.|||Dịch trả bằng <code>lo &lt;&lt; shift</code> khi tiền tố tới bit 30 thì vẫn ổn, nhưng <code>1 &lt;&lt; 31</code> là số âm trong JS — giữ kết quả ≤ 2³¹ − 1 không âm."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "common prefix",
+          "vi": "tiền tố chung"
+        },
+        {
+          "en": "unsigned shift (>>>)",
+          "vi": "dịch phải không dấu"
+        },
+        {
+          "en": "bitwise AND",
+          "vi": "phép AND theo bit"
+        }
+      ]
+    },
+    {
+      "title": "Network lab: the two machine IDs that differ the most (maximum XOR)",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "bit manipulation",
+        "binary trie",
+        "greedy"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>For a load-balancing experiment the network lab wants to pick the two machines whose 31-bit hardware IDs are \"as far apart as possible\" in the bitwise sense: the pair <code>i &lt; j</code> with the largest <code>ids[i] ^ ids[j]</code>.</p>\n<p>Write <code>maxPairXor(ids)</code> returning that maximum XOR value (0 if there are fewer than two machines). There are up to 1.5·10⁵ machines, so checking every pair is far too slow. (Same idea as LeetCode \"Maximum XOR of Two Numbers in an Array\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cho một thí nghiệm cân bằng tải, phòng lab mạng muốn chọn hai máy có mã phần cứng 31 bit \"xa nhau nhất\" theo nghĩa bit: cặp <code>i &lt; j</code> có <code>ids[i] ^ ids[j]</code> lớn nhất.</p>\n<p>Viết <code>maxPairXor(ids)</code> trả về giá trị XOR lớn nhất đó (0 nếu có ít hơn hai máy). Có tới 1,5·10⁵ máy, nên thử mọi cặp là quá chậm. (Cùng ý với \"Maximum XOR of Two Numbers in an Array\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "ids — array of integers, 0 ≤ ids[i] ≤ 2³¹ − 1 (values may repeat).|||ids — mảng số nguyên, 0 ≤ ids[i] ≤ 2³¹ − 1 (giá trị có thể trùng).",
+      "outputSpec": "number — max of ids[i] ^ ids[j] over i &lt; j, or 0.|||number — max của ids[i] ^ ids[j] với i &lt; j, hoặc 0.",
+      "constraints": "0 ≤ n ≤ 1.5·10⁵.\nTarget: O(31 · n) time. All pairs is O(n²) ≈ 10¹⁰.|||0 ≤ n ≤ 1,5·10⁵.\nMục tiêu: O(31 · n) thời gian. Mọi cặp là O(n²) ≈ 10¹⁰.",
+      "examplesJson": [
+        {
+          "input": "maxPairXor([3,10,5,25,2,8])",
+          "output": "28",
+          "explanation": "5 ^ 25 = 00101 ^ 11001 = 11100 = 28.|||5 ^ 25 = 00101 ^ 11001 = 11100 = 28."
+        },
+        {
+          "input": "maxPairXor([8,7,1])",
+          "output": "15",
+          "explanation": "8 ^ 7 = 15 beats largest ^ smallest = 9.|||8 ^ 7 = 15 hơn lớn nhất ^ nhỏ nhất = 9."
+        }
+      ],
+      "hintsJson": [
+        "A XOR is large when its HIGH bits are 1. Decide the answer bit by bit from bit 30 down — greedy is safe because one high bit outweighs all lower bits together.|||XOR lớn khi các bit CAO bằng 1. Quyết định đáp án từng bit từ bit 30 xuống — tham lam an toàn vì một bit cao nặng hơn mọi bit thấp cộng lại.",
+        "Put every id into a binary trie (one level per bit, two children: 0 and 1). For a given x, walk down choosing the child with the OPPOSITE bit whenever it exists.|||Đưa mọi mã vào một trie nhị phân (mỗi tầng một bit, hai con: 0 và 1). Với một x, đi xuống chọn con có bit NGƯỢC LẠI mỗi khi nó tồn tại.",
+        "Query each id against the trie of the ids inserted before it, then insert it. Flat <code>Int32Array</code>s are much faster than objects for 4·10⁶ nodes.|||Truy vấn mỗi mã với trie của các mã đã chèn trước nó, rồi mới chèn nó. <code>Int32Array</code> phẳng nhanh hơn object nhiều khi có 4·10⁶ nút."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * ids: number[] — 31-bit non-negative integers\n * returns the maximum ids[i] ^ ids[j] over i < j (0 if fewer than two ids)\n */\nfunction maxPairXor(ids) {\n  // Write your solution here\n  if (ids.length < 2) return 0;\n  return Math.max(...ids) ^ Math.min(...ids);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — binary trie, greedy from the highest bit.\nfunction maxPairXor(ids) {\n  const n = ids.length;\n  if (n < 2) return 0;\n  // binary trie over bits 30…0 stored in flat arrays: child[2*node + bit] = child node index (0 = none)\n  const child = new Int32Array(2 * (n * 31 + 1));\n  let nodes = 1; // node 0 is the root\n  let best = 0;\n  for (let k = 0; k < n; k++) {\n    const x = ids[k];\n    if (k > 0) {           // query BEFORE inserting x: greedily walk to the opposite bit whenever it exists\n      let node = 0, cur = 0;\n      for (let b = 30; b >= 0; b--) {\n        const bit = (x >> b) & 1, want = bit ^ 1;\n        if (child[2 * node + want]) { cur |= 1 << b; node = child[2 * node + want]; }\n        else node = child[2 * node + bit];\n      }\n      if (cur > best) best = cur;\n    }\n    let node = 0;          // insert x\n    for (let b = 30; b >= 0; b--) {\n      const bit = (x >> b) & 1;\n      if (!child[2 * node + bit]) child[2 * node + bit] = nodes++;\n      node = child[2 * node + bit];\n    }\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Bit 30 is worth more than bits 29…0 combined, so the best partner for x is found greedily: at each level take the opposite bit if some earlier id has it. The trie answers exactly \"does an id with this prefix exist?\". Each insertion and query walks 31 levels ⇒ O(31 · n) time and at most 31 · n nodes of memory. A hash-set alternative builds the answer prefix by prefix (also O(31 · n)).</p>",
+      "solutionExplanationHtmlVi": "<p>Bit 30 đáng giá hơn bit 29…0 cộng lại, nên bạn tốt nhất của x được tìm tham lam: ở mỗi tầng lấy bit ngược nếu có mã trước đó mang nó. Trie trả lời đúng câu \"có mã nào với tiền tố này không?\". Mỗi lần chèn và truy vấn đi 31 tầng ⇒ O(31 · n) thời gian và tối đa 31 · n nút bộ nhớ. Cách thay thế bằng hash set dựng đáp án từng tiền tố (cũng O(31 · n)).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: maxPairXor([3,10,5,25,2,8])",
+              "vi": "Ca 1"
+            },
+            "goi": "maxPairXor([3,10,5,25,2,8])",
+            "mongDoi": 28,
+            "du": {
+              "args": [
+                [
+                  3,
+                  10,
+                  5,
+                  25,
+                  2,
+                  8
+                ]
+              ],
+              "mong": 28
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: maxPairXor([8,7,1])",
+              "vi": "Ca 2"
+            },
+            "goi": "maxPairXor([8,7,1])",
+            "mongDoi": 15,
+            "du": {
+              "args": [
+                [
+                  8,
+                  7,
+                  1
+                ]
+              ],
+              "mong": 15
+            }
+          },
+          {
+            "moTa": {
+              "en": "One machine",
+              "vi": "Một máy"
+            },
+            "goi": "maxPairXor([42])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "maxPairXor([])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "All equal ⇒ 0",
+              "vi": "Bằng nhau hết ⇒ 0"
+            },
+            "goi": "maxPairXor([6,6,6])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6,
+                  6,
+                  6
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "maxPairXor([0,2147483647])",
+            "mongDoi": 2147483647,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  2147483647
+                ]
+              ],
+              "mong": 2147483647
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "maxPairXor([1073741824,1073741823,5])",
+            "mongDoi": 2147483647,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1073741824,
+                  1073741823,
+                  5
+                ]
+              ],
+              "mong": 2147483647
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "maxPairXor([14,70,53,83,49,91,36,80,92,51,66,70])",
+            "mongDoi": 127,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  14,
+                  70,
+                  53,
+                  83,
+                  49,
+                  91,
+                  36,
+                  80,
+                  92,
+                  51,
+                  66,
+                  70
+                ]
+              ],
+              "mong": 127
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "maxPairXor([1,2,4,8,16,32,64])",
+            "mongDoi": 96,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              ],
+              "mong": 96
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 150 000 machine IDs (all pairs ≈ 10¹⁰ XORs times out)",
+              "vi": "Hiệu năng: 150 000 mã máy (mọi cặp ≈ 10¹⁰ phép XOR thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 150000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(2147483647); return maxPairXor(a);\n})()",
+            "mongDoi": 2147483646,
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxPairXor",
+          "kieu": "(int[] ids) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int maxPairXor(int[] ids) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxPairXor(self, ids: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Trying all pairs: ~10¹⁰ XORs for 1.5·10⁵ ids ⇒ times out.|||Thử mọi cặp: ~10¹⁰ phép XOR với 1,5·10⁵ mã ⇒ hết giờ."
+        },
+        {
+          "loi": "Pairing the largest id with the smallest: <code>[8, 7, 1]</code> gives 8 ^ 1 = 9, but 8 ^ 7 = 15.|||Ghép mã lớn nhất với mã nhỏ nhất: <code>[8, 7, 1]</code> cho 8 ^ 1 = 9, nhưng 8 ^ 7 = 15."
+        },
+        {
+          "loi": "Walking the trie from bit 0 upwards: the greedy choice only works from the most significant bit down.|||Đi trie từ bit 0 lên: lựa chọn tham lam chỉ đúng khi đi từ bit cao nhất xuống."
+        },
+        {
+          "loi": "Inserting x before querying it: x ^ x = 0 is harmless, but with one element you must return 0, not crash on an empty trie.|||Chèn x trước khi truy vấn chính nó: x ^ x = 0 thì vô hại, nhưng với một phần tử phải trả 0, đừng lỗi trên trie rỗng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "binary trie",
+          "vi": "trie nhị phân",
+          "giaiThich": "cây mỗi tầng là một bit."
+        },
+        {
+          "en": "most significant bit",
+          "vi": "bit cao nhất"
+        },
+        {
+          "en": "greedy",
+          "vi": "tham lam"
+        }
+      ]
+    },
+    {
+      "title": "SWP391 team: the fewest students who cover every required skill",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "bitmask DP",
+        "set cover"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The SWP391 project needs <code>m</code> skills (React, Spring, SQL, testing, UI design…), numbered <code>0 … m − 1</code>. Each candidate student is described by a bitmask <code>students[i]</code>: bit <code>j</code> is 1 when the student has skill <code>j</code> (bits ≥ m can be ignored).</p>\n<p>Write <code>smallestTeam(m, students)</code> returning the <b>minimum number of students</b> whose skills together cover all <code>m</code> skills, or <code>-1</code> if even everybody together cannot. With <code>m = 0</code> the answer is 0. (Same idea as LeetCode \"Smallest Sufficient Team\", returning only the size.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đồ án SWP391 cần <code>m</code> kỹ năng (React, Spring, SQL, kiểm thử, thiết kế UI…), đánh số <code>0 … m − 1</code>. Mỗi sinh viên ứng tuyển được mô tả bằng một bitmask <code>students[i]</code>: bit <code>j</code> bằng 1 khi sinh viên có kỹ năng <code>j</code> (bit ≥ m bỏ qua).</p>\n<p>Viết <code>smallestTeam(m, students)</code> trả về <b>số sinh viên ít nhất</b> mà kỹ năng gộp lại phủ đủ <code>m</code> kỹ năng, hoặc <code>-1</code> nếu cả lớp cộng lại cũng không đủ. Với <code>m = 0</code> đáp án là 0. (Cùng ý với \"Smallest Sufficient Team\" trên LeetCode, chỉ trả về số người.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "m — integer 0…16; students — array of non-negative integers (skill bitmasks).|||m — số nguyên 0…16; students — mảng số nguyên không âm (bitmask kỹ năng).",
+      "outputSpec": "number — smallest team size, or −1.|||number — số người ít nhất của đội, hoặc −1.",
+      "constraints": "0 ≤ m ≤ 16; 0 ≤ students.length ≤ 60.\nTarget: O(2ᵐ · n) ≈ 4·10⁶. Trying subsets of students is O(2ⁿ) — hopeless for n = 60.|||0 ≤ m ≤ 16; 0 ≤ students.length ≤ 60.\nMục tiêu: O(2ᵐ · n) ≈ 4·10⁶. Thử các tập con sinh viên là O(2ⁿ) — vô vọng khi n = 60.",
+      "examplesJson": [
+        {
+          "input": "smallestTeam(6, [15,19,44])",
+          "output": "2",
+          "explanation": "15 = {0,1,2,3}, 19 = {0,1,4}, 44 = {2,3,5}: 19 | 44 = 63 covers all six ⇒ 2.|||15 = {0,1,2,3}, 19 = {0,1,4}, 44 = {2,3,5}: 19 | 44 = 63 phủ đủ sáu ⇒ 2."
+        },
+        {
+          "input": "smallestTeam(3, [1,2])",
+          "output": "-1",
+          "explanation": "Nobody knows skill 2 ⇒ −1.|||Không ai biết kỹ năng 2 ⇒ −1."
+        }
+      ],
+      "hintsJson": [
+        "There are only 2¹⁶ = 65 536 possible \"sets of skills covered so far\", but 2⁶⁰ sets of students. Which one should be the DP state?|||Chỉ có 2¹⁶ = 65 536 \"tập kỹ năng đã phủ\" khả dĩ, nhưng có 2⁶⁰ tập sinh viên. Cái nào nên làm trạng thái DP?",
+        "<code>dp[mask]</code> = fewest students whose combined skills are <code>mask</code>. Adding student s moves you from <code>mask</code> to <code>mask | s</code> at cost +1.|||<code>dp[mask]</code> = số sinh viên ít nhất mà kỹ năng gộp lại là <code>mask</code>. Thêm sinh viên s đưa bạn từ <code>mask</code> tới <code>mask | s</code> với giá +1.",
+        "Start from <code>dp[0] = 0</code>, everything else ∞; for each student relax every mask; answer <code>dp[(1 &lt;&lt; m) - 1]</code>.|||Bắt đầu với <code>dp[0] = 0</code>, còn lại ∞; với mỗi sinh viên, cập nhật mọi mask; đáp án là <code>dp[(1 &lt;&lt; m) - 1]</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * m: number of required skills (<= 16), students: number[] — skill bitmasks\n * returns the minimum team size covering all m skills, or -1\n */\nfunction smallestTeam(m, students) {\n  // Write your solution here\n  return students.length ? 1 : -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — DP over skill masks (2^m states), one relaxation pass per student.\nfunction smallestTeam(m, students) {\n  const FULL = (1 << m) - 1;\n  const INF = Infinity;\n  const dp = new Array(1 << m).fill(INF); // dp[mask] = fewest students whose combined skills are exactly mask\n  dp[0] = 0;\n  for (const s of students) {\n    const sk = s & FULL;\n    if (sk === 0) continue;               // a student with no needed skill never helps\n    // going downwards is not needed: using a student twice never lowers a minimum, so a forward pass is safe\n    for (let mask = 0; mask <= FULL; mask++) {\n      if (dp[mask] === INF) continue;\n      const nm = mask | sk;\n      if (dp[mask] + 1 < dp[nm]) dp[nm] = dp[mask] + 1;\n    }\n  }\n  return dp[FULL] === INF ? -1 : dp[FULL];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The state is the set of skills covered, a number below 2ᵐ. Processing students one by one and relaxing <code>dp[mask | s] = min(dp[mask | s], dp[mask] + 1)</code> for every mask is a shortest-path / knapsack over masks: after all students, <code>dp[FULL]</code> is the smallest team. Using the same student twice can never help a minimum, so a single forward pass per student is safe. Time O(n · 2ᵐ) ≈ 60 · 65 536 ≈ 4·10⁶, memory O(2ᵐ). The exponential part is in m (16), not n (60) — that is the whole trick.</p>",
+      "solutionExplanationHtmlVi": "<p>Trạng thái là tập kỹ năng đã phủ, một số nhỏ hơn 2ᵐ. Xử lý từng sinh viên và cập nhật <code>dp[mask | s] = min(dp[mask | s], dp[mask] + 1)</code> cho mọi mask là bài đường đi ngắn nhất / cái túi trên mask: sau mọi sinh viên, <code>dp[FULL]</code> là đội nhỏ nhất. Dùng cùng một sinh viên hai lần không bao giờ làm giảm giá trị nhỏ nhất, nên một lượt tiến cho mỗi sinh viên là an toàn. Thời gian O(n · 2ᵐ) ≈ 60 · 65 536 ≈ 4·10⁶, bộ nhớ O(2ᵐ). Phần mũ nằm ở m (16), không ở n (60) — đó là toàn bộ mẹo.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: smallestTeam(6, [15,19,44])",
+              "vi": "Ca 1"
+            },
+            "goi": "smallestTeam(6, [15,19,44])",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                6,
+                [
+                  15,
+                  19,
+                  44
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: smallestTeam(3, [1,2])",
+              "vi": "Ca 2"
+            },
+            "goi": "smallestTeam(3, [1,2])",
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                3,
+                [
+                  1,
+                  2
+                ]
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "One student knows everything",
+              "vi": "Một người biết hết"
+            },
+            "goi": "smallestTeam(3, [7,1,2,4])",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                3,
+                [
+                  7,
+                  1,
+                  2,
+                  4
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "No skill needed",
+              "vi": "Không cần kỹ năng nào"
+            },
+            "goi": "smallestTeam(0, [])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "smallestTeam(2, [])",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                2,
+                []
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "smallestTeam(4, [1,2,4,8,3,12])",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  1,
+                  2,
+                  4,
+                  8,
+                  3,
+                  12
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Bits above m are ignored",
+              "vi": "Bit vượt m bị bỏ qua"
+            },
+            "goi": "smallestTeam(4, [16,32,15])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  16,
+                  32,
+                  15
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "smallestTeam(5, [1,2,4,8,16,0,0])",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  1,
+                  2,
+                  4,
+                  8,
+                  16,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "smallestTeam(8, [3,12,48,192,129,6,24,96,254])",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                8,
+                [
+                  3,
+                  12,
+                  48,
+                  192,
+                  129,
+                  6,
+                  24,
+                  96,
+                  254
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 16 skills, 60 students with 1–2 skills each (enumerating student subsets times out)",
+              "vi": "Hiệu năng: 16 kỹ năng, 60 sinh viên mỗi người 1–2 kỹ năng (liệt kê tập con sinh viên thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 60; i++) { var s = 1 << R(16); if (R(2)) s |= 1 << R(16); a.push(s); } for (var b = 0; b < 16; b++) a[b] |= 1 << b; return smallestTeam(16, a);\n})()",
+            "mongDoi": 7,
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "smallestTeam",
+          "kieu": "(int m, int[] students) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int smallestTeam(int m, int[] students) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def smallestTeam(self, m: int, students: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Greedy \"take whoever adds the most new skills\": skills {0,1,2,3}, {0,1,4}, {2,3,5} — greedy takes the first and still needs two more (3), the optimum is 2.|||Tham lam \"lấy người thêm nhiều kỹ năng mới nhất\": kỹ năng {0,1,2,3}, {0,1,4}, {2,3,5} — tham lam lấy người đầu rồi vẫn cần thêm hai (3), tối ưu là 2."
+        },
+        {
+          "loi": "Enumerating subsets of STUDENTS: fine for 10 students, but 2⁶⁰ for 60 — and <code>1 &lt;&lt; 60</code> silently wraps in JS.|||Liệt kê tập con SINH VIÊN: ổn với 10 người, nhưng 2⁶⁰ với 60 người — và <code>1 &lt;&lt; 60</code> âm thầm quay vòng trong JS."
+        },
+        {
+          "loi": "Forgetting the impossible case: if nobody has skill j, return −1 instead of ∞ or a huge number.|||Quên trường hợp không thể: nếu không ai có kỹ năng j, trả −1 chứ đừng trả ∞ hay một số rất lớn."
+        },
+        {
+          "loi": "Not masking away bits ≥ m: an extra skill bit makes <code>mask | s</code> overflow the table.|||Không cắt bỏ các bit ≥ m: một bit kỹ năng thừa làm <code>mask | s</code> vượt khỏi bảng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "bitmask DP",
+          "vi": "quy hoạch động trên bitmask"
+        },
+        {
+          "en": "state",
+          "vi": "trạng thái"
+        },
+        {
+          "en": "set cover",
+          "vi": "bài toán phủ tập",
+          "giaiThich": "NP-khó nói chung, giải được vì m nhỏ."
+        }
+      ]
+    }
+  ]
+}

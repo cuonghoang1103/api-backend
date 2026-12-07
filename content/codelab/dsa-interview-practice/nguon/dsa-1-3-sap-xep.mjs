@@ -1,5 +1,5 @@
 /** Coding Interview Prep · 1.3 — Sắp xếp làm công cụ: comparator nhiều khoá + ổn định, sắp rồi quét kề nhau, thứ tự tuỳ biến, top-k có phá hoà. Đề tự soạn. */
-import { mod, bai, tn, nguon } from './_dsa.mjs';
+import { mod, bai, tn, nguon, goi } from './_dsa.mjs';
 
 /* ── 1. Comparator + ổn định: bảng xếp hạng không phá thứ tự nộp ── */
 function rankSubmissions(subs) {
@@ -248,4 +248,212 @@ function topKeywords(searches, k) {
   ],
 });
 
-export default mod('dsa-1-3-sap-xep', '1.3 Sorting as a tool: comparators, stability, top-k', [S1, S2, S3, S4]);
+/* ════ Đợt 2 (07/12/2026): thêm 3 đề — h-index, comparator ghép chuỗi, đếm nghịch thế bằng merge sort ════ */
+const vd = (ham, fn, ...ds) => ds.map(([args, en, vi]) => ({ input: goi(ham, ...args), output: JSON.stringify(fn(...args)), explanation: `${en}|||${vi}` }));
+
+/* ── 5. Sắp giảm dần rồi đọc chỉ số ── */
+function authorScore(likes) {
+  const s = likes.slice().sort((a, b) => b - a); // copy, numeric, descending
+  let h = 0;
+  while (h < s.length && s[h] >= h + 1) h++;     // the (h+1)-th best solution still has at least h+1 likes
+  return h;
+}
+const S5 = bai({
+  ten: 'Code Lab author badge: the h-score of your solutions', kho: 'EASY', phut: 10, ham: 'authorScore',
+  kieu: '(int[] likes) -> int',
+  en: `<p>Code Lab gives each author an "h-score": the largest <code>h</code> such that the author has at least <code>h</code> published solutions with <b>at least <code>h</code> likes each</b>. <code>likes[i]</code> is the like count of solution <code>i</code>.</p>
+<p>Write <code>authorScore(likes)</code> returning the h-score without modifying <code>likes</code>. (Same idea as LeetCode "H-Index".)</p>`,
+  vi: `<p>Code Lab trao cho mỗi tác giả một "điểm h": số <code>h</code> lớn nhất sao cho tác giả có ít nhất <code>h</code> lời giải đã đăng, <b>mỗi lời giải có ít nhất <code>h</code> lượt thích</b>. <code>likes[i]</code> là số lượt thích của lời giải <code>i</code>.</p>
+<p>Viết <code>authorScore(likes)</code> trả về điểm h mà không sửa <code>likes</code>. (Cùng ý với "H-Index" trên LeetCode.)</p>`,
+  dauVao: ['likes — array of non-negative integers.', 'likes — mảng số nguyên không âm.'],
+  dauRa: ['number — the h-score.', 'number — điểm h.'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵; 0 ≤ likes[i] ≤ 10⁹.', '0 ≤ n ≤ 2·10⁵; 0 ≤ likes[i] ≤ 10⁹.'], ['Target: O(n log n) (sort) or O(n) (counting). Testing every candidate h by counting is O(n²).', 'Mục tiêu: O(n log n) (sắp) hoặc O(n) (đếm). Thử mọi h ứng viên bằng cách đếm là O(n²).']],
+  goiY: [
+    ['Sort the like counts from high to low. Then "at least h solutions with ≥ h likes" just means the h-th largest value is ≥ h.', 'Sắp số lượt thích từ cao xuống thấp. Khi đó "ít nhất h lời giải có ≥ h lượt thích" chỉ còn là giá trị lớn thứ h ≥ h.'],
+    ['Walk down the sorted list while <code>sorted[h] &gt;= h + 1</code>. (O(n) alternative: counts above n can be capped at n and bucketed.)', 'Đi xuống danh sách đã sắp khi <code>sorted[h] &gt;= h + 1</code>. (Cách O(n): số lượt thích vượt n có thể chặn ở n rồi đếm theo ngăn.)'],
+  ],
+  loi: [
+    ['<code>likes.sort()</code>: sorts the caller\'s array AND sorts as strings (100 before 9).', '<code>likes.sort()</code>: sắp luôn mảng của người gọi VÀ sắp như chuỗi (100 trước 9).'],
+    ['Returning the number of solutions with at least <code>max(likes)</code> likes, or the median: h is defined by the crossing point of "rank" and "value".', 'Trả số lời giải có ít nhất <code>max(likes)</code> lượt thích, hoặc trung vị: h được định nghĩa bởi điểm giao giữa "thứ hạng" và "giá trị".'],
+    ['Trying h = n, n − 1, … and counting each time: O(n²).', 'Thử h = n, n − 1, … rồi đếm mỗi lần: O(n²).'],
+  ],
+  gt: ['After sorting in descending order, sorted[i] ≥ i + 1 holds for a prefix of indices and fails afterwards (values go down, ranks go up), so h is the length of that prefix. Sorting a copy: O(n log n) time, O(n) memory. Counting sort with the cap "anything ≥ n counts as n" gives O(n), since h ≤ n.', 'Sau khi sắp giảm dần, sorted[i] ≥ i + 1 đúng với một đoạn đầu các chỉ số rồi sai từ đó về sau (giá trị giảm, thứ hạng tăng), nên h là độ dài đoạn đầu đó. Sắp một bản sao: O(n log n) thời gian, O(n) bộ nhớ. Sắp đếm với mức chặn "mọi giá trị ≥ n tính là n" cho O(n), vì h ≤ n.'],
+  kn: ['sorting', 'h-index'],
+  tns: [tn('h-index', 'chỉ số h'), tn('descending order', 'thứ tự giảm dần'), tn('counting sort', 'sắp xếp đếm')],
+  dau: `/**
+ * likes: number[]
+ * returns the largest h such that at least h solutions have >= h likes
+ */
+function authorScore(likes) {
+  // Write your solution here
+  return Math.min(likes.length, Math.max(0, ...likes));
+}
+`,
+  giai: '// Reference solution — sort a copy descending, walk while sorted[h] >= h + 1.\n' + nguon(authorScore),
+  viDu: vd('authorScore', authorScore,
+    [[[12, 3, 0, 7, 4, 3]], 'Sorted: 12, 7, 4, 3, 3, 0 — 3 solutions have ≥ 3 likes, but not 4 with ≥ 4 ⇒ 3.', 'Đã sắp: 12, 7, 4, 3, 3, 0 — có 3 lời giải ≥ 3 lượt thích, nhưng không có 4 lời giải ≥ 4 ⇒ 3.'],
+    [[[100, 9]], 'Two solutions with at least 2 likes each ⇒ 2.', 'Hai lời giải ≥ 2 lượt thích ⇒ 2.']),
+  cases: [
+    { args: [[12, 3, 0, 7, 4, 3]] },
+    { args: [[100, 9]] },
+    { args: [[]], moTa: ['No solutions', 'Chưa có lời giải'] },
+    { args: [[0, 0, 0]], an: true },
+    { args: [[1]], an: true },
+    { args: [[10, 10, 10, 10, 10]], an: true },
+    { args: [[5, 100, 6, 20, 8, 9]], an: true, moTa: ['String order would be wrong', 'Thứ tự chuỗi sẽ sai'] },
+    { goi: '(function () { var a = [3, 0, 6, 1, 5]; authorScore(a); return a; })()', an: true, moTa: ['The input must not be modified', 'Không được sửa đầu vào'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 solutions with few likes (trying every h by counting times out)', 'Hiệu năng: 200 000 lời giải ít lượt thích (thử mọi h bằng cách đếm thì hết giờ)'],
+    than: 'var n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(60); return authorScore(a);',
+  }],
+  saiMau: [
+    { ten: ['Try every h from n down, counting each time, O(n²)', 'Thử mọi h từ n xuống, đếm mỗi lần, O(n²)'], chiHieuNang: true, ma: 'function authorScore(likes) {\n  for (var h = likes.length; h > 0; h--) { var c = 0; for (var i = 0; i < likes.length; i++) if (likes[i] >= h) c++; if (c >= h) return h; }\n  return 0;\n}\n' },
+    { ten: ['likes.sort() — strings, in place', 'likes.sort() — chuỗi, tại chỗ'], ma: 'function authorScore(likes) {\n  var s = likes.sort().reverse(), h = 0;\n  while (h < s.length && s[h] >= h + 1) h++;\n  return h;\n}\n' },
+  ],
+});
+
+/* ── 6. Comparator theo phép ghép: a đứng trước b nếu a + b > b + a ── */
+function biggestTicket(parts) {
+  const s = parts.map(String);
+  // equal-length strings compare like numbers, and a+b / b+a always have equal length
+  s.sort((a, b) => (b + a > a + b ? 1 : b + a < a + b ? -1 : 0));
+  const out = s.join('');
+  return out[0] === '0' ? '0' : out;     // every part was 0 ⇒ "0", not "000"
+}
+const S6 = bai({
+  ten: 'Lucky draw: glue the ticket pieces into the biggest number', kho: 'MEDIUM', phut: 20, ham: 'biggestTicket',
+  kieu: '(int[] parts) -> string',
+  en: `<p>At the Tết party, each table receives cards with non-negative numbers <code>parts</code>. The table that lays <b>all</b> its cards side by side to form the <b>largest</b> possible number wins (cards cannot be cut or flipped). The result can have hundreds of digits, so return it as a string, without leading zeros (all zeros ⇒ <code>"0"</code>).</p>
+<p>Write <code>biggestTicket(parts)</code>. (Same idea as LeetCode "Largest Number".)</p>`,
+  vi: `<p>Ở tiệc Tết, mỗi bàn nhận các thẻ ghi số không âm <code>parts</code>. Bàn nào xếp <b>tất cả</b> thẻ cạnh nhau thành số <b>lớn nhất</b> có thể thì thắng (không được cắt hay lật thẻ). Kết quả có thể dài hàng trăm chữ số, nên trả về dạng chuỗi, không có số 0 ở đầu (toàn số 0 ⇒ <code>"0"</code>).</p>
+<p>Viết <code>biggestTicket(parts)</code>. (Cùng ý với "Largest Number" trên LeetCode.)</p>`,
+  dauVao: ['parts — array of non-negative integers (at least one).', 'parts — mảng số nguyên không âm (ít nhất một phần tử).'],
+  dauRa: ['string — the largest concatenation.', 'string — phép ghép lớn nhất.'],
+  rangBuoc: [['1 ≤ n ≤ 10⁴; 0 ≤ parts[i] ≤ 10⁹.', '1 ≤ n ≤ 10⁴; 0 ≤ parts[i] ≤ 10⁹.'], ['Target: O(n log n) comparisons (each O(digits)).', 'Mục tiêu: O(n log n) phép so (mỗi phép O(số chữ số)).']],
+  goiY: [
+    ['Sorting by numeric value fails (9 must come before 34), and sorting the strings descending also fails: "3" vs "30" — which goes first?', 'Sắp theo giá trị số thì sai (9 phải đứng trước 34), và sắp chuỗi giảm dần cũng sai: "3" với "30" — cái nào đứng trước?'],
+    ['Compare two cards by trying both orders: <code>a</code> goes first iff <code>a + b &gt; b + a</code> as strings ("330" &gt; "303", so "3" before "30").', 'So hai thẻ bằng cách thử cả hai thứ tự: <code>a</code> đứng trước khi và chỉ khi <code>a + b &gt; b + a</code> theo chuỗi ("330" &gt; "303", nên "3" trước "30").'],
+    ['After joining, an answer starting with "0" means every card was 0 — return "0".', 'Sau khi ghép, đáp án bắt đầu bằng "0" nghĩa là mọi thẻ đều là 0 — trả "0".'],
+  ],
+  loi: [
+    ['Sorting the strings in plain descending order: <code>[3, 30]</code> gives "303" instead of "330".', 'Sắp các chuỗi giảm dần thông thường: <code>[3, 30]</code> cho "303" thay vì "330".'],
+    ['Returning a number: 10⁴ cards of up to 10 digits do not fit in any number type.', 'Trả về một số: 10⁴ thẻ, mỗi thẻ tới 10 chữ số thì không kiểu số nào chứa nổi.'],
+    ['Forgetting the all-zero case: <code>[0, 0]</code> must give "0", not "00".', 'Quên trường hợp toàn số 0: <code>[0, 0]</code> phải cho "0", không phải "00".'],
+    ['A comparator that returns a boolean (<code>(a, b) =&gt; a + b &lt; b + a</code>): <code>sort</code> needs a negative/zero/positive number.', 'Comparator trả về boolean (<code>(a, b) =&gt; a + b &lt; b + a</code>): <code>sort</code> cần số âm/không/dương.'],
+  ],
+  gt: ['The rule "a before b iff ab &gt; ba" is a valid ordering (it is transitive: ab &gt; ba ⇔ a·10^|b| + b &gt; b·10^|a| + a ⇔ a/(10^|a| − 1) &gt; b/(10^|b| − 1)), and an exchange argument shows any arrangement with an adjacent pair out of this order can be improved by swapping it. So sorting with it yields the maximum. O(n log n) comparisons of O(d) digits each, O(n · d) memory for the strings.', 'Luật "a trước b khi và chỉ khi ab &gt; ba" là một thứ tự hợp lệ (có tính bắc cầu: ab &gt; ba ⇔ a·10^|b| + b &gt; b·10^|a| + a ⇔ a/(10^|a| − 1) &gt; b/(10^|b| − 1)), và lập luận hoán đổi cho thấy mọi cách xếp có một cặp kề sai thứ tự này đều cải thiện được bằng cách đổi chỗ. Vậy sắp theo nó cho ra giá trị lớn nhất. O(n log n) phép so, mỗi phép O(d) chữ số, O(n · d) bộ nhớ cho các chuỗi.'],
+  kn: ['custom comparator', 'sorting', 'exchange argument'],
+  tns: [tn('comparator', 'hàm so sánh'), tn('concatenation', 'phép ghép chuỗi'), tn('exchange argument', 'lập luận hoán đổi')],
+  dau: `/**
+ * parts: number[] (non-negative)
+ * returns the largest number (as a string) formed by concatenating all parts
+ */
+function biggestTicket(parts) {
+  // Write your solution here
+  return parts.slice().sort((a, b) => b - a).join('');
+}
+`,
+  giai: '// Reference solution — sort with "a before b iff a+b > b+a", then fix the all-zero case.\n' + nguon(biggestTicket),
+  viDu: vd('biggestTicket', biggestTicket,
+    [[[3, 30, 34, 5, 9]], '9, 5, 34, 3, 30: "3" goes before "30" because "330" > "303".', '9, 5, 34, 3, 30: "3" đứng trước "30" vì "330" > "303".'],
+    [[[0, 0, 0]], 'All zeros ⇒ "0".', 'Toàn số 0 ⇒ "0".']),
+  cases: [
+    { args: [[3, 30, 34, 5, 9]] },
+    { args: [[0, 0, 0]] },
+    { args: [[10, 2]], moTa: ['"210", not "102"', '"210", không phải "102"'] },
+    { args: [[7]], an: true },
+    { args: [[0, 1]], an: true },
+    { args: [[121, 12]], an: true, moTa: ['"12121" vs "12112"', '"12121" so với "12112"'] },
+    { args: [[824, 938, 1399, 5607, 6973, 5703, 9609, 4398, 8247]], an: true },
+    { args: [[1000000000, 999999999, 0, 9, 90]], an: true },
+    { args: [[432, 43243]], an: true },
+  ],
+  saiMau: [
+    { ten: ['Plain descending string sort', 'Sắp chuỗi giảm dần thông thường'], ma: 'function biggestTicket(parts) {\n  var s = parts.map(String).sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; }).join("");\n  return s[0] === "0" ? "0" : s;\n}\n' },
+    { ten: ['No all-zero fix', 'Không xử lý trường hợp toàn số 0'], ma: 'function biggestTicket(parts) {\n  return parts.map(String).sort(function (a, b) { return b + a > a + b ? 1 : -1; }).join("");\n}\n' },
+  ],
+});
+
+/* ── 7. Merge sort đếm nghịch thế ── */
+function disagreements(ranks) {
+  const a = ranks.slice(), buf = new Array(a.length);
+  let count = 0;
+  // bottom-up merge sort: while merging, every time an element of the RIGHT half is taken first,
+  // it jumps over all remaining elements of the left half — each of them forms an inversion with it
+  for (let width = 1; width < a.length; width *= 2) {
+    for (let lo = 0; lo < a.length; lo += 2 * width) {
+      const mid = Math.min(lo + width, a.length), hi = Math.min(lo + 2 * width, a.length);
+      let i = lo, j = mid, k = lo;
+      while (i < mid && j < hi) {
+        if (a[i] <= a[j]) buf[k++] = a[i++];          // <= : equal ranks are NOT a disagreement
+        else { count += mid - i; buf[k++] = a[j++]; }
+      }
+      while (i < mid) buf[k++] = a[i++];
+      while (j < hi) buf[k++] = a[j++];
+      for (let t = lo; t < hi; t++) a[t] = buf[t];
+    }
+  }
+  return count;
+}
+const S7 = bai({
+  ten: 'Hackathon judging: how many pairs of teams did the two judges order differently', kho: 'HARD', phut: 35, ham: 'disagreements',
+  kieu: '(int[] ranks) -> long',
+  en: `<p>Two judges ranked the same hackathon teams. Teams are listed in judge A's order (best first), and <code>ranks[i]</code> is the rank judge B gave to the team A placed <code>i</code>-th (1 = best; B may give equal ranks). A pair of teams <code>i &lt; j</code> is a <b>disagreement</b> when B ranked the later team strictly better: <code>ranks[i] &gt; ranks[j]</code>.</p>
+<p>Write <code>disagreements(ranks)</code> returning the number of disagreeing pairs — the "Kendall distance" organisers use to see whether the judges should talk. With 2·10⁵ teams there are 2·10¹⁰ pairs, so do not check them one by one. (Classic "count inversions".)</p>`,
+  vi: `<p>Hai giám khảo xếp hạng cùng các đội hackathon. Các đội được liệt kê theo thứ tự của giám khảo A (tốt nhất trước), và <code>ranks[i]</code> là hạng giám khảo B cho đội mà A xếp thứ <code>i</code> (1 = tốt nhất; B có thể cho hạng bằng nhau). Một cặp đội <code>i &lt; j</code> là <b>bất đồng</b> khi B xếp đội sau tốt hơn hẳn: <code>ranks[i] &gt; ranks[j]</code>.</p>
+<p>Viết <code>disagreements(ranks)</code> trả về số cặp bất đồng — "khoảng cách Kendall" mà ban tổ chức dùng để xem hai giám khảo có cần trao đổi không. Với 2·10⁵ đội có 2·10¹⁰ cặp, nên đừng kiểm từng cặp. (Bài kinh điển "đếm nghịch thế".)</p>`,
+  dauVao: ['ranks — array of positive integers.', 'ranks — mảng số nguyên dương.'],
+  dauRa: ['number — count of pairs i &lt; j with ranks[i] &gt; ranks[j] (up to ~2·10¹⁰: long in Java).', 'number — số cặp i &lt; j có ranks[i] &gt; ranks[j] (tới ~2·10¹⁰: Java dùng long).'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵; 1 ≤ ranks[i] ≤ 10⁹.', '0 ≤ n ≤ 2·10⁵; 1 ≤ ranks[i] ≤ 10⁹.'], ['Target: O(n log n) (merge sort or a Fenwick tree). Checking all pairs is O(n²).', 'Mục tiêu: O(n log n) (merge sort hoặc cây Fenwick). Kiểm mọi cặp là O(n²).']],
+  goiY: [
+    ['Merge sort splits the array in halves. Inversions are either inside the left half, inside the right half, or "cross" — one element in each half. Recursion counts the first two.', 'Merge sort chia mảng làm đôi. Nghịch thế hoặc nằm trong nửa trái, hoặc trong nửa phải, hoặc "chéo" — mỗi bên một phần tử. Đệ quy đếm hai loại đầu.'],
+    ['While merging two SORTED halves, when you take <code>right[j]</code> before <code>left[i]</code>, it is smaller than every remaining left element: add <code>mid − i</code> cross inversions at once.', 'Khi trộn hai nửa ĐÃ SẮP, lúc bạn lấy <code>right[j]</code> trước <code>left[i]</code>, nó nhỏ hơn mọi phần tử còn lại bên trái: cộng ngay <code>mid − i</code> nghịch thế chéo.'],
+    ['Use <code>&lt;=</code> when choosing from the left so equal ranks are not counted. Work on a copy so the input stays unchanged.', 'Dùng <code>&lt;=</code> khi chọn bên trái để hạng bằng nhau không bị đếm. Làm trên bản sao để đầu vào không đổi.'],
+  ],
+  loi: [
+    ['Two nested loops over all pairs: 2·10¹⁰ comparisons ⇒ times out.', 'Hai vòng lồng qua mọi cặp: 2·10¹⁰ phép so ⇒ hết giờ.'],
+    ['Taking from the right on ties (<code>&lt;</code> instead of <code>&lt;=</code>): equal ranks get counted as disagreements.', 'Lấy bên phải khi bằng nhau (<code>&lt;</code> thay vì <code>&lt;=</code>): hạng bằng nhau bị tính là bất đồng.'],
+    ['Adding 1 instead of <code>mid − i</code> when a right element is taken first.', 'Cộng 1 thay vì <code>mid − i</code> khi phần tử bên phải được lấy trước.'],
+    ['Recursive merge sort with <code>slice</code>/<code>concat</code> at every level: correct, but allocates heavily — fine here, just slower.', 'Merge sort đệ quy dùng <code>slice</code>/<code>concat</code> ở mọi tầng: đúng, nhưng cấp phát nhiều — vẫn ổn ở đây, chỉ chậm hơn.'],
+  ],
+  gt: ['Every inversion (i, j) is counted exactly once: at the unique merge where i and j are in different halves. At that moment both halves are sorted, so when right[j] is placed before left[i], all mid − i remaining left elements are larger than it — that is exactly the number of inversions it forms with the left half. Merge sort is O(n log n) time and O(n) extra memory; the bottom-up version avoids recursion depth and repeated allocation. A Fenwick tree over compressed ranks is the other O(n log n) classic.', 'Mỗi nghịch thế (i, j) được đếm đúng một lần: ở lần trộn duy nhất mà i và j nằm ở hai nửa khác nhau. Khi đó cả hai nửa đã sắp, nên lúc right[j] được đặt trước left[i], mọi mid − i phần tử còn lại bên trái đều lớn hơn nó — đúng bằng số nghịch thế nó tạo với nửa trái. Merge sort tốn O(n log n) thời gian và O(n) bộ nhớ thêm; bản từ dưới lên tránh độ sâu đệ quy và cấp phát lặp lại. Cây Fenwick trên hạng đã nén là cách O(n log n) kinh điển còn lại.'],
+  kn: ['merge sort', 'inversion count', 'divide and conquer'],
+  tns: [tn('inversion', 'nghịch thế'), tn('Kendall tau distance', 'khoảng cách Kendall'), tn('divide and conquer', 'chia để trị')],
+  dau: `/**
+ * ranks: number[] — judge B's rank for each team, in judge A's order
+ * returns the number of pairs i < j with ranks[i] > ranks[j]
+ */
+function disagreements(ranks) {
+  // Write your solution here
+  let c = 0;
+  for (let i = 0; i + 1 < ranks.length; i++) if (ranks[i] > ranks[i + 1]) c++;
+  return c;
+}
+`,
+  giai: '// Reference solution — bottom-up merge sort that counts cross inversions while merging.\n' + nguon(disagreements),
+  viDu: vd('disagreements', disagreements,
+    [[[2, 4, 1, 3, 5]], 'Pairs (2,1), (4,1), (4,3) ⇒ 3.', 'Các cặp (2,1), (4,1), (4,3) ⇒ 3.'],
+    [[[3, 3, 1]], 'Equal ranks are not a disagreement: only (3,1) twice ⇒ 2.', 'Hạng bằng nhau không phải bất đồng: chỉ (3,1) hai lần ⇒ 2.']),
+  cases: [
+    { args: [[2, 4, 1, 3, 5]] },
+    { args: [[3, 3, 1]] },
+    { args: [[]], moTa: ['No teams', 'Không có đội'] },
+    { args: [[1]], an: true },
+    { args: [[1, 2, 3, 4, 5, 6]], an: true, moTa: ['Full agreement', 'Đồng ý hoàn toàn'] },
+    { args: [[6, 5, 4, 3, 2, 1]], an: true, moTa: ['Completely reversed: 15', 'Ngược hoàn toàn: 15'] },
+    { args: [[4, 4, 4, 4]], an: true },
+    { args: [[5, 1, 5, 1, 5, 1, 2]], an: true },
+    { goi: '(function () { var a = [3, 1, 2]; disagreements(a); return a; })()', an: true, moTa: ['The input must not be modified', 'Không được sửa đầu vào'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 teams (checking all pairs times out)', 'Hiệu năng: 200 000 đội (kiểm mọi cặp thì hết giờ)'],
+    than: 'var n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 1 + R(150000); var b = []; for (var j = 0; j < n; j++) b.push(n - j); return [disagreements(a), disagreements(b)];',
+  }],
+  saiMau: [
+    { ten: ['All pairs, O(n²)', 'Mọi cặp, O(n²)'], chiHieuNang: true, ma: 'function disagreements(ranks) {\n  var c = 0;\n  for (var i = 0; i < ranks.length; i++) for (var j = i + 1; j < ranks.length; j++) if (ranks[i] > ranks[j]) c++;\n  return c;\n}\n' },
+    { ten: ['Takes from the right on ties (counts equal ranks)', 'Lấy bên phải khi bằng nhau (đếm cả hạng bằng nhau)'], ma: 'function disagreements(ranks) {\n  var c = 0;\n  function ms(a) { if (a.length < 2) return a; var m = a.length >> 1, L = ms(a.slice(0, m)), R = ms(a.slice(m)), out = [], i = 0, j = 0; while (i < L.length && j < R.length) { if (L[i] < R[j]) out.push(L[i++]); else { c += L.length - i; out.push(R[j++]); } } return out.concat(L.slice(i), R.slice(j)); }\n  ms(ranks.slice());\n  return c;\n}\n' },
+  ],
+});
+
+export default mod('dsa-1-3-sap-xep', '1.3 Sorting as a tool: comparators, stability, top-k', [S1, S2, S3, S4, S5, S6, S7]);

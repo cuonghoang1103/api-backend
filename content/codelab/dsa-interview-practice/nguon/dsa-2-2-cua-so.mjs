@@ -1,5 +1,5 @@
 /** Coding Interview Prep · 2.2 — Cửa sổ trượt: cố định (tổng trượt, cửa sổ vòng) và co giãn (đếm trong cửa sổ, đếm số đoạn). Đề tự soạn. */
-import { mod, bai, tn, nguon } from './_dsa.mjs';
+import { mod, bai, tn, nguon, goi } from './_dsa.mjs';
 
 /* ── 1. Cửa sổ cố định: số tuần ngủ đủ ── */
 function countRestedWindows(minutes, k, target) {
@@ -260,4 +260,220 @@ function countHotRanges(samples, k) {
   ],
 });
 
-export default mod('dsa-2-2-cua-so', '2.2 Sliding window: fixed and variable size', [W1, W2, W3, W4]);
+/* ════ Đợt 2 (07/12/2026): thêm 3 đề — cửa sổ cố định tổng lớn nhất, cửa sổ co giãn với k lần "được miễn", đếm đoạn có ĐÚNG k loại ════ */
+const vd = (ham, fn, ...ds) => ds.map(([args, en, vi]) => ({ input: goi(ham, ...args), output: JSON.stringify(fn(...args)), explanation: `${en}|||${vi}` }));
+
+/* ── 5. Cửa sổ cố định: cộng phần tử vào, trừ phần tử ra ── */
+function bestKDayRevenue(sales, k) {
+  let sum = 0;
+  for (let i = 0; i < k; i++) sum += sales[i];   // the first window
+  let best = sum;                                  // NOT 0: every window may be negative
+  for (let i = k; i < sales.length; i++) {
+    sum += sales[i] - sales[i - k];                // slide: one day enters, one day leaves
+    if (sum > best) best = sum;
+  }
+  return best;
+}
+const W5 = bai({
+  ten: 'Campus café: the best k consecutive days of revenue', kho: 'EASY', phut: 10, ham: 'bestKDayRevenue',
+  kieu: '(int[] sales, int k) -> long',
+  en: `<p>The campus café records its daily profit in <code>sales</code> (thousand VND; negative on days it lost money). The manager wants to know the best total over any <code>k</code> <b>consecutive</b> days, to plan the next promotion of the same length.</p>
+<p>Write <code>bestKDayRevenue(sales, k)</code> (with <code>1 ≤ k ≤ sales.length</code>) returning the maximum sum of <code>k</code> consecutive days. (Same idea as LeetCode "Maximum Average Subarray I", returning the sum.)</p>`,
+  vi: `<p>Quán cà phê trong trường ghi lợi nhuận mỗi ngày vào <code>sales</code> (nghìn đồng; âm vào ngày lỗ). Quản lý muốn biết tổng tốt nhất trên <code>k</code> ngày <b>liên tiếp</b> bất kỳ, để lên kế hoạch cho đợt khuyến mãi kế tiếp cùng độ dài.</p>
+<p>Viết <code>bestKDayRevenue(sales, k)</code> (với <code>1 ≤ k ≤ sales.length</code>) trả về tổng lớn nhất của <code>k</code> ngày liên tiếp. (Cùng ý với "Maximum Average Subarray I" trên LeetCode, trả về tổng.)</p>`,
+  dauVao: ['sales — array of integers; k — window length.', 'sales — mảng số nguyên; k — độ dài cửa sổ.'],
+  dauRa: ['number — the maximum k-day sum.', 'number — tổng k ngày lớn nhất.'],
+  rangBuoc: [['1 ≤ k ≤ n ≤ 2·10⁵; |sales[i]| ≤ 10⁶.', '1 ≤ k ≤ n ≤ 2·10⁵; |sales[i]| ≤ 10⁶.'], ['Target: O(n). Summing each window from scratch is O(n · k).', 'Mục tiêu: O(n). Cộng lại từng cửa sổ từ đầu là O(n · k).']],
+  goiY: [
+    ['Two neighbouring windows share k − 1 days. What changes when the window moves one day to the right?', 'Hai cửa sổ cạnh nhau chung k − 1 ngày. Khi cửa sổ dịch sang phải một ngày, cái gì thay đổi?'],
+    ['Add <code>sales[i]</code> (entering) and subtract <code>sales[i − k]</code> (leaving). Start <code>best</code> from the first window, not from 0.', 'Cộng <code>sales[i]</code> (vào) và trừ <code>sales[i − k]</code> (ra). Khởi tạo <code>best</code> bằng cửa sổ đầu tiên, không phải 0.'],
+  ],
+  loi: [
+    ['Starting <code>best = 0</code>: if every k-day stretch lost money, the answer is negative.', 'Khởi tạo <code>best = 0</code>: nếu mọi đoạn k ngày đều lỗ, đáp án là số âm.'],
+    ['Off-by-one when sliding: subtracting <code>sales[i − k + 1]</code> keeps a window of k − 1 days.', 'Lệch một khi trượt: trừ <code>sales[i − k + 1]</code> giữ lại cửa sổ k − 1 ngày.'],
+    ['Re-summing every window: O(n · k) = 10¹⁰ for n = 2·10⁵, k = 10⁵.', 'Cộng lại từng cửa sổ: O(n · k) = 10¹⁰ với n = 2·10⁵, k = 10⁵.'],
+  ],
+  gt: ['Each window differs from the previous one by exactly one day in and one day out, so its sum is updated in O(1). One pass over n days: O(n) time, O(1) memory. Initialising the best with the first window (instead of 0 or −∞ checks scattered in the loop) makes all-negative inputs correct.', 'Mỗi cửa sổ khác cửa sổ trước đúng một ngày vào và một ngày ra, nên tổng được cập nhật trong O(1). Một lượt qua n ngày: O(n) thời gian, O(1) bộ nhớ. Khởi tạo giá trị tốt nhất bằng cửa sổ đầu tiên (thay vì 0 hay rải kiểm −∞ trong vòng lặp) giúp đầu vào toàn số âm vẫn đúng.'],
+  kn: ['sliding window', 'fixed window'],
+  tns: [tn('fixed-size window', 'cửa sổ cố định'), tn('slide', 'trượt'), tn('running sum', 'tổng chạy')],
+  dau: `/**
+ * sales: number[], k: number (1 <= k <= sales.length)
+ * returns the maximum sum of k consecutive days
+ */
+function bestKDayRevenue(sales, k) {
+  // Write your solution here
+  return 0;
+}
+`,
+  giai: '// Reference solution — slide a window of k days, one in, one out.\n' + nguon(bestKDayRevenue),
+  viDu: vd('bestKDayRevenue', bestKDayRevenue,
+    [[[300, -200, 500, 400, -100, 600], 3], 'Windows: 600, 700, 800, 900 ⇒ 900 (the last three days).', 'Các cửa sổ: 600, 700, 800, 900 ⇒ 900 (ba ngày cuối).'],
+    [[[-50, -20, -70], 2], 'Every stretch loses money: the best is −70.', 'Đoạn nào cũng lỗ: tốt nhất là −70.']),
+  cases: [
+    { args: [[300, -200, 500, 400, -100, 600], 3] },
+    { args: [[-50, -20, -70], 2] },
+    { args: [[42], 1], moTa: ['One day', 'Một ngày'] },
+    { args: [[5, -1, 7], 3], an: true, moTa: ['k = n', 'k = n'] },
+    { args: [[1, 2, 3, 4, 5], 1], an: true },
+    { args: [[-3, -3, -3, -3], 2], an: true },
+    { args: [[1000000, -1000000, 1000000, 1000000], 2], an: true },
+    { args: [[4, 0, 0, 0, 4, 3], 2], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 days, k = 100 000 (re-summing each window times out)', 'Hiệu năng: 200 000 ngày, k = 100 000 (cộng lại từng cửa sổ thì hết giờ)'],
+    than: 'var n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(2000001) - 1000000; return [bestKDayRevenue(a, 100000), bestKDayRevenue(a, 77777)];',
+  }],
+  saiMau: [
+    { ten: ['Re-sum every window, O(n·k)', 'Cộng lại từng cửa sổ, O(n·k)'], chiHieuNang: true, ma: 'function bestKDayRevenue(sales, k) {\n  var best = -Infinity;\n  for (var s = 0; s + k <= sales.length; s++) { var t = 0; for (var i = s; i < s + k; i++) t += sales[i]; if (t > best) best = t; }\n  return best;\n}\n' },
+    { ten: ['best starts at 0', 'best khởi tạo bằng 0'], ma: 'function bestKDayRevenue(sales, k) {\n  var s = 0, best = 0;\n  for (var i = 0; i < sales.length; i++) { s += sales[i]; if (i >= k) s -= sales[i - k]; if (i >= k - 1 && s > best) best = s; }\n  return best;\n}\n' },
+  ],
+});
+
+/* ── 6. Cửa sổ co giãn: tối đa k phần tử "xấu" ── */
+function longestWithExcuses(days, k) {
+  let l = 0, bad = 0, best = 0;
+  for (let r = 0; r < days.length; r++) {
+    if (days[r] === 0) bad++;              // an absence enters the window
+    while (bad > k) {                      // too many absences: shrink from the left until it is valid again
+      if (days[l] === 0) bad--;
+      l++;
+    }
+    if (r - l + 1 > best) best = r - l + 1;
+  }
+  return best;
+}
+const W6 = bai({
+  ten: 'Attendance streak: the longest run if up to k absences are excused', kho: 'MEDIUM', phut: 20, ham: 'longestWithExcuses',
+  kieu: '(int[] days, int k) -> int',
+  en: `<p>The gym app stores a member's days as <code>1</code> (went) or <code>0</code> (skipped). For the "streak" badge, the member may use up to <code>k</code> sick-day passes, each turning one skipped day into a counted day.</p>
+<p>Write <code>longestWithExcuses(days, k)</code> returning the length of the longest run of consecutive days that contains <b>at most k</b> skipped days. (Same idea as LeetCode "Max Consecutive Ones III".)</p>`,
+  vi: `<p>Ứng dụng phòng gym lưu các ngày của một hội viên là <code>1</code> (có đi) hoặc <code>0</code> (nghỉ). Để nhận huy hiệu "chuỗi ngày", hội viên được dùng tối đa <code>k</code> phiếu nghỉ ốm, mỗi phiếu biến một ngày nghỉ thành ngày được tính.</p>
+<p>Viết <code>longestWithExcuses(days, k)</code> trả về độ dài đoạn ngày liên tiếp dài nhất chứa <b>tối đa k</b> ngày nghỉ. (Cùng ý với "Max Consecutive Ones III" trên LeetCode.)</p>`,
+  dauVao: ['days — array of 0/1; k — integer ≥ 0.', 'days — mảng 0/1; k — số nguyên ≥ 0.'],
+  dauRa: ['number — the longest window with at most k zeros.', 'number — cửa sổ dài nhất chứa tối đa k số 0.'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵; 0 ≤ k ≤ n.', '0 ≤ n ≤ 2·10⁵; 0 ≤ k ≤ n.'], ['Target: O(n). Trying every start and extending is O(n²).', 'Mục tiêu: O(n). Thử mọi điểm đầu rồi kéo dài là O(n²).']],
+  goiY: [
+    ['Rephrase: find the longest window with at most k zeros. Windows with ≤ k zeros stay valid when they shrink — a sign for the variable sliding window.', 'Phát biểu lại: tìm cửa sổ dài nhất có tối đa k số 0. Cửa sổ có ≤ k số 0 vẫn hợp lệ khi co lại — dấu hiệu của cửa sổ trượt co giãn.'],
+    ['Extend <code>r</code> every step and count zeros; while the count exceeds k, move <code>l</code> right (decrementing the count when a zero leaves). Record <code>r − l + 1</code>.', 'Mỗi bước kéo <code>r</code> và đếm số 0; khi số đếm vượt k, dịch <code>l</code> sang phải (giảm số đếm khi một số 0 rời đi). Ghi lại <code>r − l + 1</code>.'],
+  ],
+  loi: [
+    ['Restarting the window right after the (k+1)-th absence (<code>l = r + 1</code>): the best window may still contain some of those absences.', 'Bắt đầu lại cửa sổ ngay sau ngày nghỉ thứ k+1 (<code>l = r + 1</code>): cửa sổ tốt nhất vẫn có thể chứa một số ngày nghỉ đó.'],
+    ['Decrementing the absence count whenever <code>l</code> moves, even when the day leaving was a 1.', 'Giảm số ngày nghỉ mỗi khi <code>l</code> dịch, kể cả khi ngày rời đi là ngày 1.'],
+    ['Trying every start day and extending as far as possible: O(n²) ⇒ times out.', 'Thử mọi ngày bắt đầu rồi kéo dài tối đa: O(n²) ⇒ hết giờ.'],
+  ],
+  gt: ['For each right end r, the best window ending at r starts at the smallest l keeping ≤ k zeros, and that l never moves left as r grows (adding days can only add zeros). So l and r each move at most n times: O(n) time, O(1) memory. The answer is the maximum window length seen.', 'Với mỗi đầu phải r, cửa sổ tốt nhất kết thúc ở r bắt đầu ở l nhỏ nhất còn giữ ≤ k số 0, và l đó không bao giờ lùi sang trái khi r tăng (thêm ngày chỉ có thể thêm số 0). Vậy l và r mỗi con trỏ đi tối đa n lần: O(n) thời gian, O(1) bộ nhớ. Đáp án là độ dài cửa sổ lớn nhất đã gặp.'],
+  kn: ['sliding window', 'variable window'],
+  tns: [tn('variable-size window', 'cửa sổ co giãn'), tn('constraint budget', 'ngân sách ràng buộc (k lần được miễn)'), tn('two pointers', 'hai con trỏ')],
+  dau: `/**
+ * days: number[] (0 = skipped, 1 = went), k: number of passes
+ * returns the length of the longest run with at most k skipped days
+ */
+function longestWithExcuses(days, k) {
+  // Write your solution here
+  let best = 0, cur = 0;
+  for (const d of days) { cur = d === 1 ? cur + 1 : 0; best = Math.max(best, cur); }
+  return best;
+}
+`,
+  giai: '// Reference solution — variable window holding at most k zeros.\n' + nguon(longestWithExcuses),
+  viDu: vd('longestWithExcuses', longestWithExcuses,
+    [[[1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1], 2], 'Days 3–8 (1, 0, 0, 1, 1, 1) use both passes ⇒ 6 (days 5–10 also give 6).', 'Ngày 3–8 (1, 0, 0, 1, 1, 1) dùng cả hai phiếu ⇒ 6 (ngày 5–10 cũng được 6).'],
+    [[[0, 0, 1], 0], 'No passes: just the longest run of 1s.', 'Không có phiếu: chỉ là chuỗi số 1 dài nhất.']),
+  cases: [
+    { args: [[1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1], 2] },
+    { args: [[0, 0, 1], 0] },
+    { args: [[], 3], moTa: ['No days', 'Không có ngày nào'] },
+    { args: [[0, 0, 0], 5], an: true, moTa: ['More passes than days', 'Nhiều phiếu hơn số ngày'] },
+    { args: [[1, 1, 1], 0], an: true },
+    { args: [[0, 1, 0, 1, 0, 1, 0], 1], an: true },
+    { args: [[1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1], 2], an: true },
+    { args: [[0], 0], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 days (extending from every start times out)', 'Hiệu năng: 200 000 ngày (kéo dài từ mọi điểm đầu thì hết giờ)'],
+    than: 'var n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(10) ? 1 : 0; return [longestWithExcuses(a, 5000), longestWithExcuses(a, 0)];',
+  }],
+  saiMau: [
+    { ten: ['Extend from every start, O(n²)', 'Kéo dài từ mọi điểm đầu, O(n²)'], chiHieuNang: true, ma: 'function longestWithExcuses(days, k) {\n  var best = 0;\n  for (var s = 0; s < days.length; s++) { var bad = 0, e = s; while (e < days.length && bad + (days[e] === 0 ? 1 : 0) <= k) { if (days[e] === 0) bad++; e++; } if (e - s > best) best = e - s; }\n  return best;\n}\n' },
+    { ten: ['Restart the window after too many absences', 'Bắt đầu lại cửa sổ khi quá nhiều ngày nghỉ'], ma: 'function longestWithExcuses(days, k) {\n  var l = 0, bad = 0, best = 0;\n  for (var r = 0; r < days.length; r++) { if (days[r] === 0) bad++; if (bad > k) { l = r + 1; bad = 0; } if (r - l + 1 > best) best = r - l + 1; }\n  return best;\n}\n' },
+  ],
+});
+
+/* ── 7. "Đúng k" = "tối đa k" − "tối đa k − 1" ── */
+function basketsWithExactlyK(items, k) {
+  // number of windows with AT MOST m distinct products: for each right end, every start in [l, r] works
+  const atMost = (m) => {
+    if (m <= 0) return 0;
+    const cnt = new Map();
+    let l = 0, total = 0;
+    for (let r = 0; r < items.length; r++) {
+      cnt.set(items[r], (cnt.get(items[r]) || 0) + 1);
+      while (cnt.size > m) {                    // too many kinds: shrink
+        const c = cnt.get(items[l]) - 1;
+        if (c === 0) cnt.delete(items[l]); else cnt.set(items[l], c);
+        l++;
+      }
+      total += r - l + 1;                       // windows [l..r], [l+1..r], …, [r..r]
+    }
+    return total;
+  };
+  return atMost(k) - atMost(k - 1);
+}
+const W7 = bai({
+  ten: 'Mini-mart checkout log: stretches with exactly k different products', kho: 'HARD', phut: 35, ham: 'basketsWithExactlyK',
+  kieu: '(int[] items, int k) -> long',
+  en: `<p>The dorm mini-mart's checkout log is a sequence of product IDs <code>items</code>, one per scanned item. For a "variety" study, the analyst counts the <b>contiguous stretches</b> of the log (subarrays) that contain <b>exactly <code>k</code> different products</b>. Stretches at different positions count separately even if they look the same.</p>
+<p>Write <code>basketsWithExactlyK(items, k)</code>. With 2·10⁵ scans there are 2·10¹⁰ stretches, so do not enumerate them. (Same idea as LeetCode "Subarrays with K Different Integers".)</p>`,
+  vi: `<p>Nhật ký thanh toán của tiệm tạp hoá ký túc xá là dãy mã sản phẩm <code>items</code>, mỗi lần quét một mã. Cho một nghiên cứu về "độ đa dạng", người phân tích đếm các <b>đoạn liên tiếp</b> của nhật ký (mảng con) chứa <b>đúng <code>k</code> sản phẩm khác nhau</b>. Các đoạn ở vị trí khác nhau tính riêng dù trông giống nhau.</p>
+<p>Viết <code>basketsWithExactlyK(items, k)</code>. Với 2·10⁵ lần quét có 2·10¹⁰ đoạn, nên đừng liệt kê chúng. (Cùng ý với "Subarrays with K Different Integers" trên LeetCode.)</p>`,
+  dauVao: ['items — array of positive integers; k — integer ≥ 1.', 'items — mảng số nguyên dương; k — số nguyên ≥ 1.'],
+  dauRa: ['number — count of subarrays with exactly k distinct values (up to ~2·10¹⁰: long in Java).', 'number — số mảng con có đúng k giá trị khác nhau (tới ~2·10¹⁰: Java dùng long).'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ n (or k ≥ 1 when n = 0).', '0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ n (hoặc k ≥ 1 khi n = 0).'], ['Target: O(n). Checking every start with a growing Set is O(n²).', 'Mục tiêu: O(n). Kiểm mọi điểm đầu với một Set lớn dần là O(n²).']],
+  goiY: [
+    ['"Exactly k" is not monotone (shrinking a window can drop below k), so one window does not work. "At most m" IS monotone.', '"Đúng k" không đơn điệu (co cửa sổ có thể tụt xuống dưới k), nên một cửa sổ là không đủ. "Tối đa m" thì CÓ đơn điệu.'],
+    ['exactly(k) = atMost(k) − atMost(k − 1).', 'đúng(k) = tốiĐa(k) − tốiĐa(k − 1).'],
+    ['atMost(m): variable window with a Map of counts; for each right end r, all starts from l to r are valid ⇒ add <code>r − l + 1</code>.', 'tốiĐa(m): cửa sổ co giãn với Map đếm; với mỗi đầu phải r, mọi điểm đầu từ l tới r đều hợp lệ ⇒ cộng <code>r − l + 1</code>.'],
+  ],
+  loi: [
+    ['One window that adds <code>r − l + 1</code> whenever it has exactly k kinds: it also counts shorter stretches with fewer than k kinds.', 'Một cửa sổ cộng <code>r − l + 1</code> mỗi khi có đúng k loại: nó đếm luôn các đoạn ngắn hơn có ít hơn k loại.'],
+    ['Removing a product from the Map when its count drops but is not 0: <code>cnt.size</code> then under-counts kinds.', 'Xoá sản phẩm khỏi Map khi số đếm giảm nhưng chưa về 0: <code>cnt.size</code> khi đó đếm thiếu số loại.'],
+    ['Enumerating starts with a Set: O(n²) ⇒ times out.', 'Liệt kê điểm đầu với Set: O(n²) ⇒ hết giờ.'],
+  ],
+  gt: ['For "at most m distinct", the valid starts for a right end r form an interval [l, r] whose left end only moves right as r grows, so the two-pointer window counts all such subarrays in O(n): each r contributes r − l + 1. Subarrays with exactly k distinct are those with at most k minus those with at most k − 1. Two passes: O(n) time, O(k) memory for the Map. The total can reach n(n+1)/2 ≈ 2·10¹⁰ — exact in a JS number, long in Java.', 'Với "tối đa m loại", các điểm đầu hợp lệ cho một đầu phải r tạo thành đoạn [l, r] mà đầu trái chỉ dịch sang phải khi r tăng, nên cửa sổ hai con trỏ đếm hết các mảng con đó trong O(n): mỗi r góp r − l + 1. Mảng con có đúng k loại = số có tối đa k loại trừ số có tối đa k − 1 loại. Hai lượt: O(n) thời gian, O(k) bộ nhớ cho Map. Tổng có thể tới n(n+1)/2 ≈ 2·10¹⁰ — số JS chứa chính xác, Java dùng long.'],
+  kn: ['sliding window', 'at-most trick', 'hash map'],
+  tns: [tn('at-most trick', 'mẹo "tối đa k" trừ "tối đa k − 1"'), tn('distinct count', 'số phần tử khác nhau'), tn('subarray', 'mảng con (đoạn liên tiếp)')],
+  dau: `/**
+ * items: number[] (product IDs), k: number
+ * returns how many contiguous stretches contain exactly k different products
+ */
+function basketsWithExactlyK(items, k) {
+  // Write your solution here
+  return 0;
+}
+`,
+  giai: '// Reference solution — exactly(k) = atMost(k) − atMost(k − 1), each with a sliding window.\n' + nguon(basketsWithExactlyK),
+  viDu: vd('basketsWithExactlyK', basketsWithExactlyK,
+    [[[7, 3, 7, 5, 3], 2], '[7,3], [3,7], [7,5], [5,3], [7,3,7] ⇒ 5.', '[7,3], [3,7], [7,5], [5,3], [7,3,7] ⇒ 5.'],
+    [[[4, 4, 4], 1], 'Every stretch has one kind: 3 + 2 + 1 = 6.', 'Đoạn nào cũng có một loại: 3 + 2 + 1 = 6.']),
+  cases: [
+    { args: [[7, 3, 7, 5, 3], 2] },
+    { args: [[4, 4, 4], 1] },
+    { args: [[1, 2], 3], moTa: ['k larger than the number of kinds', 'k lớn hơn số loại'] },
+    { args: [[], 1], an: true },
+    { args: [[9], 1], an: true },
+    { args: [[1, 2, 1, 2, 3], 2], an: true },
+    { args: [[1, 2, 1, 3, 4], 3], an: true },
+    { args: [[5, 5, 6, 6, 7, 7, 5], 2], an: true },
+    { args: [[1, 2, 3, 4, 5], 5], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 scans (one Set per start times out)', 'Hiệu năng: 200 000 lần quét (một Set cho mỗi điểm đầu thì hết giờ)'],
+    than: 'var n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 1 + R(50); var b = new Array(n); for (var j = 0; j < n; j++) b[j] = 1 + R(3); return [basketsWithExactlyK(a, 50), basketsWithExactlyK(b, 3), basketsWithExactlyK(a, 20)];',
+  }],
+  saiMau: [
+    { ten: ['A growing Set from every start, O(n²)', 'Một Set lớn dần từ mọi điểm đầu, O(n²)'], chiHieuNang: true, ma: 'function basketsWithExactlyK(items, k) {\n  var c = 0;\n  for (var s = 0; s < items.length; s++) { var set = new Set(); for (var e = s; e < items.length; e++) { set.add(items[e]); if (set.size === k) c++; else if (set.size > k) break; } }\n  return c;\n}\n' },
+    { ten: ['One window counting r − l + 1 when it has exactly k kinds', 'Một cửa sổ cộng r − l + 1 khi có đúng k loại'], ma: 'function basketsWithExactlyK(items, k) {\n  var cnt = new Map(), l = 0, t = 0;\n  for (var r = 0; r < items.length; r++) { cnt.set(items[r], (cnt.get(items[r]) || 0) + 1); while (cnt.size > k) { var c = cnt.get(items[l]) - 1; if (c === 0) cnt.delete(items[l]); else cnt.set(items[l], c); l++; } if (cnt.size === k) t += r - l + 1; }\n  return t;\n}\n' },
+  ],
+});
+
+export default mod('dsa-2-2-cua-so', '2.2 Sliding window: fixed and variable size', [W1, W2, W3, W4, W5, W6, W7]);

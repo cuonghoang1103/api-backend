@@ -1,5 +1,5 @@
 /** Coding Interview Prep · 1.1 — Hash map và set: tra cứu O(1), đếm, gom nhóm theo khoá, phần bù. Đề tự soạn (không trùng đề LeetCode của bài). */
-import { mod, bai, tn, nguon } from './_dsa.mjs';
+import { mod, bai, tn, nguon, goi } from './_dsa.mjs';
 
 /* ── 1. Set: lần quét thẻ trùng đầu tiên ── */
 function firstRepeat(scans) {
@@ -261,4 +261,217 @@ function canPairAll(amounts, k) {
   ],
 });
 
-export default mod('dsa-1-1-hash-map', '1.1 Hash map & set: trade memory for time', [D1, D2, D3, D4]);
+/* ════ Đợt 2 (07/12/2026): thêm 3 đề — tần suất giữ thứ tự, chuỗi số liên tiếp dài nhất, nhiều điểm thẳng hàng nhất ════ */
+const vd = (ham, fn, ...ds) => ds.map(([args, en, vi]) => ({ input: goi(ham, ...args), output: JSON.stringify(fn(...args)), explanation: `${en}|||${vi}` }));
+
+/* ── 5. Đếm tần suất rồi quét lại theo thứ tự gốc ── */
+function firstLoner(authors) {
+  const count = new Map();
+  for (const a of authors) count.set(a, (count.get(a) || 0) + 1); // pass 1: how many times each author posted
+  for (const a of authors) if (count.get(a) === 1) return a;       // pass 2: original order, first with count 1
+  return '';
+}
+const D5 = bai({
+  ten: 'Class chat: the first student who posted exactly once', kho: 'EASY', phut: 10, ham: 'firstLoner',
+  kieu: '(string[] authors) -> string',
+  en: `<p>The lecturer exports the class group chat as the list of message authors in time order, <code>authors</code>. To encourage quiet students, she wants the <b>first</b> student (in chat order) who posted <b>exactly one</b> message all week.</p>
+<p>Write <code>firstLoner(authors)</code> returning that name, or <code>""</code> if everybody posted 0 or at least 2 times. Names are case-sensitive. (Same idea as LeetCode "First Unique Character in a String", on names instead of letters.)</p>`,
+  vi: `<p>Giảng viên xuất nhóm chat của lớp thành danh sách tác giả các tin nhắn theo thứ tự thời gian, <code>authors</code>. Để khích lệ các bạn ít nói, cô muốn tìm sinh viên <b>đầu tiên</b> (theo thứ tự chat) chỉ gửi <b>đúng một</b> tin cả tuần.</p>
+<p>Viết <code>firstLoner(authors)</code> trả về tên đó, hoặc <code>""</code> nếu ai cũng gửi 0 hoặc từ 2 tin trở lên. Tên phân biệt hoa thường. (Cùng ý với "First Unique Character in a String" trên LeetCode, trên tên thay vì chữ cái.)</p>`,
+  dauVao: ['authors — array of strings (names).', 'authors — mảng chuỗi (tên).'],
+  dauRa: ['string — the first name that occurs exactly once, or "".', 'string — tên đầu tiên xuất hiện đúng một lần, hoặc "".'],
+  rangBuoc: [['0 ≤ authors.length ≤ 2·10⁵.', '0 ≤ authors.length ≤ 2·10⁵.'], ['Target: O(n). Counting each name with indexOf/lastIndexOf or a nested loop is O(n²).', 'Mục tiêu: O(n). Đếm từng tên bằng indexOf/lastIndexOf hay vòng lồng là O(n²).']],
+  goiY: [
+    ['You cannot know a student posted only once until you have seen the WHOLE chat — so one pass is not enough.', 'Bạn không thể biết một bạn chỉ gửi một lần cho tới khi đã xem HẾT đoạn chat — nên một lượt là không đủ.'],
+    ['Pass 1: count every name in a <code>Map</code>. Pass 2: walk the list again in order and return the first name whose count is 1.', 'Lượt 1: đếm mọi tên bằng một <code>Map</code>. Lượt 2: đi lại danh sách theo thứ tự và trả về tên đầu tiên có số đếm bằng 1.'],
+  ],
+  loi: [
+    ['Returning the first name of the <code>Map</code> iteration with count 1: a Map keeps first-insertion order, which happens to work — but iterating an object with numeric-looking keys does not (keys like "2" are sorted first).', 'Trả tên đầu tiên khi duyệt <code>Map</code> có số đếm 1: Map giữ thứ tự chèn lần đầu, nên tình cờ vẫn đúng — nhưng duyệt object có khoá trông như số thì không (khoá kiểu "2" được xếp lên đầu).'],
+    ['<code>authors.indexOf(a) === authors.lastIndexOf(a)</code> for every name: correct but O(n²) — times out on 2·10⁵ messages.', '<code>authors.indexOf(a) === authors.lastIndexOf(a)</code> cho mọi tên: đúng nhưng O(n²) — hết giờ với 2·10⁵ tin.'],
+    ['Lower-casing names: "An" and "an" are different accounts here.', 'Chuyển tên về chữ thường: ở đây "An" và "an" là hai tài khoản khác nhau.'],
+  ],
+  gt: ['Uniqueness is a property of the whole list, so it needs a full counting pass; order is a property of the original list, so the answer comes from a second pass over it. Two linear passes with O(1) expected Map operations: O(n) time, O(k) memory for k distinct names. Using a plain object as the counter breaks the order guarantee for names like "2" and is open to keys such as "__proto__" — a Map has neither problem.', 'Tính duy nhất là thuộc tính của cả danh sách, nên cần một lượt đếm trọn; thứ tự là thuộc tính của danh sách gốc, nên đáp án đến từ lượt thứ hai trên nó. Hai lượt tuyến tính với thao tác Map O(1) kỳ vọng: O(n) thời gian, O(k) bộ nhớ cho k tên khác nhau. Dùng object thường làm bộ đếm phá vỡ đảm bảo thứ tự với tên kiểu "2" và dễ dính khoá như "__proto__" — Map không mắc lỗi nào trong hai lỗi đó.'],
+  kn: ['hash map', 'frequency count'],
+  tns: [tn('frequency count', 'đếm tần suất'), tn('two-pass', 'hai lượt duyệt'), tn('insertion order', 'thứ tự chèn')],
+  dau: `/**
+ * authors: string[] — message authors in time order
+ * returns the first author who posted exactly once, or ""
+ */
+function firstLoner(authors) {
+  // Write your solution here
+  return authors.length ? authors[0] : '';
+}
+`,
+  giai: '// Reference solution — count with a Map, then scan again in the original order.\n' + nguon(firstLoner),
+  viDu: vd('firstLoner', firstLoner,
+    [[['Minh', 'Lan', 'Minh', 'Huy', 'Lan', 'Trang']], 'Minh and Lan posted twice; Huy is the first who posted once.', 'Minh và Lan gửi hai lần; Huy là người đầu tiên chỉ gửi một lần.'],
+    [[['An', 'an', 'An']], 'Case-sensitive: "an" posted once.', 'Phân biệt hoa thường: "an" gửi một lần.']),
+  cases: [
+    { args: [['Minh', 'Lan', 'Minh', 'Huy', 'Lan', 'Trang']] },
+    { args: [['An', 'an', 'An']] },
+    { args: [['Bao', 'Bao']], moTa: ['Nobody posted once', 'Không ai gửi đúng một lần'] },
+    { args: [[]], an: true },
+    { args: [['Solo']], an: true },
+    { args: [['5', 'b', '3', 'b']], an: true, moTa: ['Number-like names keep chat order', 'Tên trông như số vẫn giữ thứ tự chat'] },
+    { args: [['a', 'b', 'c', 'c', 'b', 'a', 'd', 'e']], an: true },
+    { args: [['__proto__', 'constructor', '__proto__']], an: true, moTa: ['Names that break a plain object', 'Tên làm hỏng object thường'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 messages (indexOf/lastIndexOf per message times out)', 'Hiệu năng: 200 000 tin (indexOf/lastIndexOf cho mỗi tin thì hết giờ)'],
+    than: 'var a = []; for (var i = 0; i < 199999; i++) a.push("sv" + (i % 99999)); a.push("lastOne"); return firstLoner(a);',
+  }],
+  saiMau: [
+    { ten: ['indexOf === lastIndexOf for every name, O(n²)', 'indexOf === lastIndexOf cho mọi tên, O(n²)'], chiHieuNang: true, ma: 'function firstLoner(authors) {\n  for (var i = 0; i < authors.length; i++) if (authors.indexOf(authors[i]) === authors.lastIndexOf(authors[i])) return authors[i];\n  return "";\n}\n' },
+    { ten: ['Plain object as the counter, iterate its keys', 'Object thường làm bộ đếm, duyệt khoá của nó'], ma: 'function firstLoner(authors) {\n  var c = {};\n  authors.forEach(function (a) { c[a] = (c[a] || 0) + 1; });\n  for (var k in c) if (c[k] === 1) return k;\n  return "";\n}\n' },
+  ],
+});
+
+/* ── 6. Set + chỉ bắt đầu đếm ở đầu chuỗi ── */
+function longestIdRun(ids) {
+  const set = new Set(ids);
+  let best = 0;
+  for (const x of set) {
+    if (set.has(x - 1)) continue;          // not the START of a run: its run is counted from the smaller end
+    let len = 1;
+    while (set.has(x + len)) len++;         // walk up the run once
+    if (len > best) best = len;
+  }
+  return best;
+}
+const D6 = bai({
+  ten: 'Lost student cards: the longest run of consecutive IDs that were found', kho: 'MEDIUM', phut: 20, ham: 'longestIdRun',
+  kieu: '(int[] ids) -> int',
+  en: `<p>The lost-and-found office logs the ID numbers on the student cards it receives, in no particular order (the same card may be handed in twice; old test cards have negative numbers). To find the class that lost a whole box of cards, it wants the length of the <b>longest run of consecutive ID numbers</b> that all appear in the log, e.g. 1801, 1802, 1803, 1804.</p>
+<p>Write <code>longestIdRun(ids)</code> in O(n) expected time. (Same idea as LeetCode "Longest Consecutive Sequence".)</p>`,
+  vi: `<p>Phòng giữ đồ thất lạc ghi số ID trên các thẻ sinh viên nhận được, không theo thứ tự nào (cùng một thẻ có thể được nộp hai lần; thẻ thử cũ có số âm). Để tìm lớp làm mất cả hộp thẻ, phòng muốn biết độ dài của <b>dãy số ID liên tiếp dài nhất</b> mà mọi số đều có trong nhật ký, ví dụ 1801, 1802, 1803, 1804.</p>
+<p>Viết <code>longestIdRun(ids)</code> trong O(n) kỳ vọng. (Cùng ý với "Longest Consecutive Sequence" trên LeetCode.)</p>`,
+  dauVao: ['ids — array of integers (may repeat, may be negative).', 'ids — mảng số nguyên (có thể trùng, có thể âm).'],
+  dauRa: ['number — length of the longest run of consecutive integers present.', 'number — độ dài dãy số nguyên liên tiếp dài nhất có mặt.'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵; |ids[i]| ≤ 10⁹.', '0 ≤ n ≤ 2·10⁵; |ids[i]| ≤ 10⁹.'], ['Target: O(n) with a Set (sorting, O(n log n), is also accepted). Walking up from EVERY number is O(n²) on one long run.', 'Mục tiêu: O(n) với Set (sắp xếp, O(n log n), cũng được chấp nhận). Đi lên từ MỌI số là O(n²) trên một dãy dài.']],
+  goiY: [
+    ['Put everything in a <code>Set</code> so "is x present?" is O(1). From x you can walk x + 1, x + 2, … while present.', 'Đưa hết vào một <code>Set</code> để "x có không?" là O(1). Từ x bạn có thể đi x + 1, x + 2, … khi còn có mặt.'],
+    ['Walking from every x repeats work: from 1801 you count 4, from 1802 you count 3 again… Only start walking when <code>x − 1</code> is NOT in the set — x is then the start of its run.', 'Đi từ mọi x là làm lặp: từ 1801 đếm 4, từ 1802 lại đếm 3… Chỉ bắt đầu đi khi <code>x − 1</code> KHÔNG có trong tập — khi đó x là điểm đầu của dãy.'],
+  ],
+  loi: [
+    ['Walking up from every number: a run of 2·10⁵ consecutive IDs costs ~2·10¹⁰ steps.', 'Đi lên từ mọi số: một dãy 2·10⁵ ID liên tiếp tốn ~2·10¹⁰ bước.'],
+    ['Sorting and counting neighbours that differ by 1 but forgetting duplicates: <code>[1, 2, 2, 3]</code> is a run of 3, not "broken" at the repeated 2.', 'Sắp rồi đếm các số liền kề chênh 1 nhưng quên phần tử trùng: <code>[1, 2, 2, 3]</code> là dãy dài 3, không bị "đứt" ở số 2 lặp lại.'],
+    ['<code>ids.sort()</code> without a comparator sorts as strings (−1 after −10, 10 before 9).', '<code>ids.sort()</code> không comparator sắp như chuỗi (−1 sau −10, 10 trước 9).'],
+  ],
+  gt: ['Each run is walked exactly once — from its smallest element, the only one whose predecessor is missing — and every other element is skipped with a single O(1) lookup. So the total work is O(n) expected time plus O(n) memory for the Set. Sorting first gives O(n log n) and is a perfectly good interview answer; the trap is the O(n²) version that restarts the walk from every element.', 'Mỗi dãy được đi đúng một lần — từ phần tử nhỏ nhất, phần tử duy nhất không có số liền trước — và mọi phần tử khác bị bỏ qua bằng một lần tra O(1). Vậy tổng công là O(n) kỳ vọng cộng O(n) bộ nhớ cho Set. Sắp trước cho O(n log n) và vẫn là câu trả lời phỏng vấn tốt; cái bẫy là bản O(n²) bắt đầu đi lại từ mọi phần tử.'],
+  kn: ['hash set', 'run detection'],
+  tns: [tn('hash set', 'tập băm'), tn('run / streak', 'dãy liên tiếp'), tn('amortised O(n)', 'O(n) khấu hao')],
+  dau: `/**
+ * ids: number[]
+ * returns the length of the longest run of consecutive integers present in ids
+ */
+function longestIdRun(ids) {
+  // Write your solution here
+  return ids.length ? 1 : 0;
+}
+`,
+  giai: '// Reference solution — Set; walk only from numbers whose predecessor is missing.\n' + nguon(longestIdRun),
+  viDu: vd('longestIdRun', longestIdRun,
+    [[[1803, 77, 1801, 1804, 5, 1802, 76]], '1801–1804 is a run of 4; 76–77 a run of 2.', '1801–1804 là dãy dài 4; 76–77 dài 2.'],
+    [[[0, -1, 1, 1, -2]], 'Duplicates do not break a run: −2…1 has length 4.', 'Phần tử trùng không làm đứt dãy: −2…1 dài 4.']),
+  cases: [
+    { args: [[1803, 77, 1801, 1804, 5, 1802, 76]] },
+    { args: [[0, -1, 1, 1, -2]] },
+    { args: [[]], moTa: ['No cards', 'Không có thẻ'] },
+    { args: [[42]], an: true },
+    { args: [[7, 7, 7]], an: true },
+    { args: [[4, 4, 5, 5, 6, 6, 7]], an: true, moTa: ['Duplicates inside the run', 'Phần tử trùng nằm giữa dãy'] },
+    { args: [[10, 9, 1, 3, 2]], an: true, moTa: ['Numeric, not string order', 'Thứ tự số, không phải chuỗi'] },
+    { args: [[1000000000, -1000000000, 999999999]], an: true },
+    { args: [[5, 6, 100, 101, 102, 7, 8, 103, 104, 105]], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 IDs forming one long run, shuffled (walking from every ID times out)', 'Hiệu năng: 200 000 ID tạo một dãy dài, đã xáo (đi từ mọi ID thì hết giờ)'],
+    than: 'var n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 500000 - i; for (var j = n - 1; j > 0; j--) { var k = R(j + 1), t = a[j]; a[j] = a[k]; a[k] = t; } a.push(-7, 1000000); return longestIdRun(a);',
+  }],
+  saiMau: [
+    { ten: ['Walk up from every number, O(n²)', 'Đi lên từ mọi số, O(n²)'], chiHieuNang: true, ma: 'function longestIdRun(ids) {\n  var s = new Set(ids), best = 0;\n  s.forEach(function (x) { var l = 1; while (s.has(x + l)) l++; if (l > best) best = l; });\n  return best;\n}\n' },
+    { ten: ['Sorted scan where a duplicate breaks the run', 'Quét sau khi sắp, phần tử trùng làm đứt dãy'], ma: 'function longestIdRun(ids) {\n  if (!ids.length) return 0;\n  var a = ids.slice().sort(function (x, y) { return x - y; }), best = 1, cur = 1;\n  for (var i = 1; i < a.length; i++) { if (a[i] === a[i - 1] + 1) cur++; else cur = 1; if (cur > best) best = cur; }\n  return best;\n}\n' },
+  ],
+});
+
+/* ── 7. Băm hệ số góc đã chuẩn hoá ── */
+function maxOnOneLine(points) {
+  const gcd = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };
+  let best = 0;
+  for (let i = 0; i < points.length; i++) {
+    const slopes = new Map(); // direction from point i (reduced, sign-normalised) → how many points lie that way
+    let same = 0, local = 0;
+    for (let j = i + 1; j < points.length; j++) {
+      let dx = points[j][0] - points[i][0], dy = points[j][1] - points[i][1];
+      if (dx === 0 && dy === 0) { same++; continue; }       // a second sensor at the very same spot
+      const g = gcd(Math.abs(dx), Math.abs(dy));
+      dx /= g; dy /= g;
+      if (dx < 0 || (dx === 0 && dy < 0)) { dx = -dx; dy = -dy; } // (2, 4) and (-1, -2) are the same line
+      const key = dx * 40001 + (dy + 20000);                 // 0 ≤ dx ≤ 2·10⁴, |dy| ≤ 2·10⁴ ⇒ unique small-integer key
+      const c = (slopes.get(key) || 0) + 1;
+      slopes.set(key, c);
+      if (c > local) local = c;
+    }
+    best = Math.max(best, local + same + 1);                 // point i itself + duplicates + best direction
+  }
+  return best;
+}
+const D7 = bai({
+  ten: 'Drone survey: the most sensors on one straight line', kho: 'HARD', phut: 35, ham: 'maxOnOneLine',
+  kieu: '(int[][] points) -> int',
+  en: `<p>A drone will fly <b>one straight line</b> over the rice fields to read soil sensors by short-range radio, and it only reads sensors lying exactly on its path. Sensor positions are integer grid coordinates <code>points[i] = [x, y]</code>; two sensors may sit at the same spot (both are read).</p>
+<p>Write <code>maxOnOneLine(points)</code> returning the maximum number of sensors on one straight line. (Same idea as LeetCode "Max Points on a Line", including duplicate points.)</p>`,
+  vi: `<p>Một drone sẽ bay <b>một đường thẳng</b> qua cánh đồng để đọc cảm biến đất bằng sóng tầm ngắn, và chỉ đọc được cảm biến nằm đúng trên đường bay. Vị trí cảm biến là toạ độ nguyên <code>points[i] = [x, y]</code>; hai cảm biến có thể nằm cùng một chỗ (đều được đọc).</p>
+<p>Viết <code>maxOnOneLine(points)</code> trả về số cảm biến tối đa nằm trên một đường thẳng. (Cùng ý với "Max Points on a Line" trên LeetCode, có tính điểm trùng.)</p>`,
+  dauVao: ['points — array of [x, y] integers.', 'points — mảng các [x, y] nguyên.'],
+  dauRa: ['number — the maximum number of points on one line.', 'number — số điểm tối đa trên một đường thẳng.'],
+  rangBuoc: [['0 ≤ n ≤ 2000; |x|, |y| ≤ 10⁴.', '0 ≤ n ≤ 2000; |x|, |y| ≤ 10⁴.'], ['Target: O(n²) hash-map work. Testing every pair against every third point is O(n³) ≈ 4·10⁹.', 'Mục tiêu: O(n²) thao tác hash map. Thử mọi cặp với mọi điểm thứ ba là O(n³) ≈ 4·10⁹.']],
+  goiY: [
+    ['Fix one point P. Every line through P is a direction from P; the points on the same line through P share the same direction.', 'Cố định một điểm P. Mỗi đường thẳng qua P là một hướng từ P; các điểm trên cùng đường qua P có chung hướng.'],
+    ['Represent a direction exactly — no floating-point slopes: divide (dx, dy) by gcd(|dx|, |dy|) and fix the sign (dx &gt; 0, or dx = 0 and dy &gt; 0). Count directions in a Map.', 'Biểu diễn hướng chính xác — không dùng hệ số góc số thực: chia (dx, dy) cho gcd(|dx|, |dy|) và cố định dấu (dx &gt; 0, hoặc dx = 0 và dy &gt; 0). Đếm hướng bằng Map.'],
+    ['Points identical to P lie on EVERY line through P: count them separately and add them to the best direction (+1 for P itself).', 'Điểm trùng với P nằm trên MỌI đường qua P: đếm riêng rồi cộng vào hướng tốt nhất (+1 cho chính P).'],
+  ],
+  loi: [
+    ['Using <code>dy / dx</code> as the key: vertical lines divide by 0, and 1/3 vs 2/6 can differ in floating point for large coordinates.', 'Dùng <code>dy / dx</code> làm khoá: đường thẳng đứng chia cho 0, và 1/3 với 2/6 có thể khác nhau ở số thực khi toạ độ lớn.'],
+    ['Not normalising the sign: (1, 2) and (−1, −2) are the same line but different keys.', 'Không chuẩn hoá dấu: (1, 2) và (−1, −2) là cùng một đường nhưng khác khoá.'],
+    ['Ignoring duplicate points, or counting them as a direction of their own.', 'Bỏ qua điểm trùng, hoặc coi chúng là một hướng riêng.'],
+    ['Testing every pair against every other point: O(n³) ⇒ times out at n = 2000.', 'Thử mọi cặp với mọi điểm khác: O(n³) ⇒ hết giờ khi n = 2000.'],
+  ],
+  gt: ['Any line containing at least two points passes through its first point P (in index order) and is identified, among lines through P, by its reduced direction. Hashing the exact integer pair (dx/g, dy/g) with a fixed sign groups precisely the points on that line; duplicates of P are added to every line. Each pair is examined once: O(n² log C) time (gcd), O(n) memory per anchor. Floating-point slopes are the classic bug: they fail on vertical lines and can merge or split lines through rounding.', 'Mọi đường chứa ít nhất hai điểm đều đi qua điểm đầu tiên P của nó (theo thứ tự chỉ số) và được nhận diện, trong các đường qua P, bằng hướng đã rút gọn. Băm chính xác cặp số nguyên (dx/g, dy/g) với dấu cố định gom đúng các điểm trên đường đó; điểm trùng P được cộng vào mọi đường. Mỗi cặp xét một lần: O(n² log C) thời gian (gcd), O(n) bộ nhớ cho mỗi điểm neo. Hệ số góc số thực là lỗi kinh điển: nó hỏng với đường thẳng đứng và có thể gộp hay tách nhầm đường do làm tròn.'],
+  kn: ['hash map', 'geometry', 'gcd normalisation'],
+  tns: [tn('collinear', 'thẳng hàng'), tn('gcd', 'ước chung lớn nhất'), tn('canonical form', 'dạng chuẩn tắc')],
+  dau: `/**
+ * points: [x, y][] (integers, duplicates allowed)
+ * returns the maximum number of points on one straight line
+ */
+function maxOnOneLine(points) {
+  // Write your solution here
+  return Math.min(points.length, 2);
+}
+`,
+  giai: '// Reference solution — for each anchor, hash the reduced, sign-normalised direction to every later point.\n' + nguon(maxOnOneLine),
+  viDu: vd('maxOnOneLine', maxOnOneLine,
+    [[[[0, 0], [2, 1], [4, 2], [1, 3], [6, 3], [5, 5]]], '(0,0), (2,1), (4,2), (6,3) lie on y = x/2 ⇒ 4.', '(0,0), (2,1), (4,2), (6,3) nằm trên y = x/2 ⇒ 4.'],
+    [[[[3, 3], [3, 3], [3, 9], [7, 1]]], 'Two sensors at (3,3) and one at (3,9): the vertical line x = 3 reads 3.', 'Hai cảm biến ở (3,3) và một ở (3,9): đường thẳng đứng x = 3 đọc được 3.']),
+  cases: [
+    { args: [[[0, 0], [2, 1], [4, 2], [1, 3], [6, 3], [5, 5]]] },
+    { args: [[[3, 3], [3, 3], [3, 9], [7, 1]]] },
+    { args: [[]], moTa: ['No sensors', 'Không có cảm biến'] },
+    { args: [[[5, -5]]], an: true },
+    { args: [[[1, 1], [1, 1], [1, 1]]], an: true, moTa: ['All at one spot', 'Tất cả cùng một chỗ'] },
+    { args: [[[0, 0], [1, 1], [2, 2], [-3, -3], [1, 0], [2, 0], [3, 0], [4, 0]]], an: true },
+    { args: [[[0, 0], [10000, 9999], [-10000, -9999], [1, 1], [9999, 9998]]], an: true, moTa: ['Nearly equal slopes', 'Hệ số góc gần bằng nhau'] },
+    { args: [[[2, 0], [2, 5], [2, -7], [0, 2], [5, 2]]], an: true, moTa: ['A vertical line', 'Một đường thẳng đứng'] },
+    { args: [[[1, 2], [2, 4], [-1, -2], [-2, -4], [3, 5]]], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 2 000 sensors (testing each pair against every point times out)', 'Hiệu năng: 2 000 cảm biến (thử mỗi cặp với mọi điểm thì hết giờ)'],
+    than: 'var p = []; for (var i = 0; i < 1700; i++) p.push([R(20001) - 10000, R(20001) - 10000]); for (var j = 0; j < 300; j++) p.push([-6000 + 37 * j, 4000 - 23 * j]); return maxOnOneLine(p);',
+  }],
+  saiMau: [
+    { ten: ['Every pair × every point, O(n³)', 'Mọi cặp × mọi điểm, O(n³)'], chiHieuNang: true, ma: 'function maxOnOneLine(points) {\n  var n = points.length; if (n < 3) return n; var best = 1;\n  for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) {\n    var dx = points[j][0] - points[i][0], dy = points[j][1] - points[i][1], c = 0;\n    if (dx === 0 && dy === 0) { for (var k = 0; k < n; k++) if (points[k][0] === points[i][0] && points[k][1] === points[i][1]) c++; }\n    else for (var k2 = 0; k2 < n; k2++) if (dx * (points[k2][1] - points[i][1]) === dy * (points[k2][0] - points[i][0])) c++;\n    if (c > best) best = c;\n  }\n  return best;\n}\n' },
+    { ten: ['Floating-point slope dy/dx, duplicates ignored', 'Hệ số góc số thực dy/dx, bỏ qua điểm trùng'], ma: 'function maxOnOneLine(points) {\n  var best = Math.min(points.length, 1);\n  for (var i = 0; i < points.length; i++) { var m = new Map(); for (var j = i + 1; j < points.length; j++) { var s = (points[j][1] - points[i][1]) / (points[j][0] - points[i][0]); var c = (m.get(s) || 1) + 1; m.set(s, c); if (c > best) best = c; } }\n  return best;\n}\n' },
+  ],
+});
+
+export default mod('dsa-1-1-hash-map', '1.1 Hash map & set: trade memory for time', [D1, D2, D3, D4, D5, D6, D7]);

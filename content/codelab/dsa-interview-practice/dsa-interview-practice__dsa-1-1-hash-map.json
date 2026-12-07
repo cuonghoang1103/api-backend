@@ -1037,6 +1037,979 @@
           "giaiThich": "phần dư r mà r + r ≡ 0 (mod k): r = 0 và r = k/2."
         }
       ]
+    },
+    {
+      "title": "Class chat: the first student who posted exactly once",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "hash map",
+        "frequency count"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The lecturer exports the class group chat as the list of message authors in time order, <code>authors</code>. To encourage quiet students, she wants the <b>first</b> student (in chat order) who posted <b>exactly one</b> message all week.</p>\n<p>Write <code>firstLoner(authors)</code> returning that name, or <code>\"\"</code> if everybody posted 0 or at least 2 times. Names are case-sensitive. (Same idea as LeetCode \"First Unique Character in a String\", on names instead of letters.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giảng viên xuất nhóm chat của lớp thành danh sách tác giả các tin nhắn theo thứ tự thời gian, <code>authors</code>. Để khích lệ các bạn ít nói, cô muốn tìm sinh viên <b>đầu tiên</b> (theo thứ tự chat) chỉ gửi <b>đúng một</b> tin cả tuần.</p>\n<p>Viết <code>firstLoner(authors)</code> trả về tên đó, hoặc <code>\"\"</code> nếu ai cũng gửi 0 hoặc từ 2 tin trở lên. Tên phân biệt hoa thường. (Cùng ý với \"First Unique Character in a String\" trên LeetCode, trên tên thay vì chữ cái.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "authors — array of strings (names).|||authors — mảng chuỗi (tên).",
+      "outputSpec": "string — the first name that occurs exactly once, or \"\".|||string — tên đầu tiên xuất hiện đúng một lần, hoặc \"\".",
+      "constraints": "0 ≤ authors.length ≤ 2·10⁵.\nTarget: O(n). Counting each name with indexOf/lastIndexOf or a nested loop is O(n²).|||0 ≤ authors.length ≤ 2·10⁵.\nMục tiêu: O(n). Đếm từng tên bằng indexOf/lastIndexOf hay vòng lồng là O(n²).",
+      "examplesJson": [
+        {
+          "input": "firstLoner([\"Minh\",\"Lan\",\"Minh\",\"Huy\",\"Lan\",\"Trang\"])",
+          "output": "\"Huy\"",
+          "explanation": "Minh and Lan posted twice; Huy is the first who posted once.|||Minh và Lan gửi hai lần; Huy là người đầu tiên chỉ gửi một lần."
+        },
+        {
+          "input": "firstLoner([\"An\",\"an\",\"An\"])",
+          "output": "\"an\"",
+          "explanation": "Case-sensitive: \"an\" posted once.|||Phân biệt hoa thường: \"an\" gửi một lần."
+        }
+      ],
+      "hintsJson": [
+        "You cannot know a student posted only once until you have seen the WHOLE chat — so one pass is not enough.|||Bạn không thể biết một bạn chỉ gửi một lần cho tới khi đã xem HẾT đoạn chat — nên một lượt là không đủ.",
+        "Pass 1: count every name in a <code>Map</code>. Pass 2: walk the list again in order and return the first name whose count is 1.|||Lượt 1: đếm mọi tên bằng một <code>Map</code>. Lượt 2: đi lại danh sách theo thứ tự và trả về tên đầu tiên có số đếm bằng 1."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * authors: string[] — message authors in time order\n * returns the first author who posted exactly once, or \"\"\n */\nfunction firstLoner(authors) {\n  // Write your solution here\n  return authors.length ? authors[0] : '';\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — count with a Map, then scan again in the original order.\nfunction firstLoner(authors) {\n  const count = new Map();\n  for (const a of authors) count.set(a, (count.get(a) || 0) + 1); // pass 1: how many times each author posted\n  for (const a of authors) if (count.get(a) === 1) return a;       // pass 2: original order, first with count 1\n  return '';\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Uniqueness is a property of the whole list, so it needs a full counting pass; order is a property of the original list, so the answer comes from a second pass over it. Two linear passes with O(1) expected Map operations: O(n) time, O(k) memory for k distinct names. Using a plain object as the counter breaks the order guarantee for names like \"2\" and is open to keys such as \"__proto__\" — a Map has neither problem.</p>",
+      "solutionExplanationHtmlVi": "<p>Tính duy nhất là thuộc tính của cả danh sách, nên cần một lượt đếm trọn; thứ tự là thuộc tính của danh sách gốc, nên đáp án đến từ lượt thứ hai trên nó. Hai lượt tuyến tính với thao tác Map O(1) kỳ vọng: O(n) thời gian, O(k) bộ nhớ cho k tên khác nhau. Dùng object thường làm bộ đếm phá vỡ đảm bảo thứ tự với tên kiểu \"2\" và dễ dính khoá như \"__proto__\" — Map không mắc lỗi nào trong hai lỗi đó.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: firstLoner([\"Minh\",\"Lan\",\"Minh\",\"Huy\",\"Lan\",\"Trang\"])",
+              "vi": "Ca 1"
+            },
+            "goi": "firstLoner([\"Minh\",\"Lan\",\"Minh\",\"Huy\",\"Lan\",\"Trang\"])",
+            "mongDoi": "Huy",
+            "du": {
+              "args": [
+                [
+                  "Minh",
+                  "Lan",
+                  "Minh",
+                  "Huy",
+                  "Lan",
+                  "Trang"
+                ]
+              ],
+              "mong": "Huy"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: firstLoner([\"An\",\"an\",\"An\"])",
+              "vi": "Ca 2"
+            },
+            "goi": "firstLoner([\"An\",\"an\",\"An\"])",
+            "mongDoi": "an",
+            "du": {
+              "args": [
+                [
+                  "An",
+                  "an",
+                  "An"
+                ]
+              ],
+              "mong": "an"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nobody posted once",
+              "vi": "Không ai gửi đúng một lần"
+            },
+            "goi": "firstLoner([\"Bao\",\"Bao\"])",
+            "mongDoi": "",
+            "du": {
+              "args": [
+                [
+                  "Bao",
+                  "Bao"
+                ]
+              ],
+              "mong": ""
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "firstLoner([])",
+            "mongDoi": "",
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": ""
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "firstLoner([\"Solo\"])",
+            "mongDoi": "Solo",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Solo"
+                ]
+              ],
+              "mong": "Solo"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Number-like names keep chat order",
+              "vi": "Tên trông như số vẫn giữ thứ tự chat"
+            },
+            "goi": "firstLoner([\"5\",\"b\",\"3\",\"b\"])",
+            "mongDoi": "5",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "5",
+                  "b",
+                  "3",
+                  "b"
+                ]
+              ],
+              "mong": "5"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "firstLoner([\"a\",\"b\",\"c\",\"c\",\"b\",\"a\",\"d\",\"e\"])",
+            "mongDoi": "d",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "c",
+                  "b",
+                  "a",
+                  "d",
+                  "e"
+                ]
+              ],
+              "mong": "d"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Names that break a plain object",
+              "vi": "Tên làm hỏng object thường"
+            },
+            "goi": "firstLoner([\"__proto__\",\"constructor\",\"__proto__\"])",
+            "mongDoi": "constructor",
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "__proto__",
+                  "constructor",
+                  "__proto__"
+                ]
+              ],
+              "mong": "constructor"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 messages (indexOf/lastIndexOf per message times out)",
+              "vi": "Hiệu năng: 200 000 tin (indexOf/lastIndexOf cho mỗi tin thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 199999; i++) a.push(\"sv\" + (i % 99999)); a.push(\"lastOne\"); return firstLoner(a);\n})()",
+            "mongDoi": "lastOne",
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "firstLoner",
+          "kieu": "(string[] authors) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String firstLoner(String[] authors) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def firstLoner(self, authors: List[str]) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Returning the first name of the <code>Map</code> iteration with count 1: a Map keeps first-insertion order, which happens to work — but iterating an object with numeric-looking keys does not (keys like \"2\" are sorted first).|||Trả tên đầu tiên khi duyệt <code>Map</code> có số đếm 1: Map giữ thứ tự chèn lần đầu, nên tình cờ vẫn đúng — nhưng duyệt object có khoá trông như số thì không (khoá kiểu \"2\" được xếp lên đầu)."
+        },
+        {
+          "loi": "<code>authors.indexOf(a) === authors.lastIndexOf(a)</code> for every name: correct but O(n²) — times out on 2·10⁵ messages.|||<code>authors.indexOf(a) === authors.lastIndexOf(a)</code> cho mọi tên: đúng nhưng O(n²) — hết giờ với 2·10⁵ tin."
+        },
+        {
+          "loi": "Lower-casing names: \"An\" and \"an\" are different accounts here.|||Chuyển tên về chữ thường: ở đây \"An\" và \"an\" là hai tài khoản khác nhau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "frequency count",
+          "vi": "đếm tần suất"
+        },
+        {
+          "en": "two-pass",
+          "vi": "hai lượt duyệt"
+        },
+        {
+          "en": "insertion order",
+          "vi": "thứ tự chèn"
+        }
+      ]
+    },
+    {
+      "title": "Lost student cards: the longest run of consecutive IDs that were found",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "hash set",
+        "run detection"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The lost-and-found office logs the ID numbers on the student cards it receives, in no particular order (the same card may be handed in twice; old test cards have negative numbers). To find the class that lost a whole box of cards, it wants the length of the <b>longest run of consecutive ID numbers</b> that all appear in the log, e.g. 1801, 1802, 1803, 1804.</p>\n<p>Write <code>longestIdRun(ids)</code> in O(n) expected time. (Same idea as LeetCode \"Longest Consecutive Sequence\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng giữ đồ thất lạc ghi số ID trên các thẻ sinh viên nhận được, không theo thứ tự nào (cùng một thẻ có thể được nộp hai lần; thẻ thử cũ có số âm). Để tìm lớp làm mất cả hộp thẻ, phòng muốn biết độ dài của <b>dãy số ID liên tiếp dài nhất</b> mà mọi số đều có trong nhật ký, ví dụ 1801, 1802, 1803, 1804.</p>\n<p>Viết <code>longestIdRun(ids)</code> trong O(n) kỳ vọng. (Cùng ý với \"Longest Consecutive Sequence\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "ids — array of integers (may repeat, may be negative).|||ids — mảng số nguyên (có thể trùng, có thể âm).",
+      "outputSpec": "number — length of the longest run of consecutive integers present.|||number — độ dài dãy số nguyên liên tiếp dài nhất có mặt.",
+      "constraints": "0 ≤ n ≤ 2·10⁵; |ids[i]| ≤ 10⁹.\nTarget: O(n) with a Set (sorting, O(n log n), is also accepted). Walking up from EVERY number is O(n²) on one long run.|||0 ≤ n ≤ 2·10⁵; |ids[i]| ≤ 10⁹.\nMục tiêu: O(n) với Set (sắp xếp, O(n log n), cũng được chấp nhận). Đi lên từ MỌI số là O(n²) trên một dãy dài.",
+      "examplesJson": [
+        {
+          "input": "longestIdRun([1803,77,1801,1804,5,1802,76])",
+          "output": "4",
+          "explanation": "1801–1804 is a run of 4; 76–77 a run of 2.|||1801–1804 là dãy dài 4; 76–77 dài 2."
+        },
+        {
+          "input": "longestIdRun([0,-1,1,1,-2])",
+          "output": "4",
+          "explanation": "Duplicates do not break a run: −2…1 has length 4.|||Phần tử trùng không làm đứt dãy: −2…1 dài 4."
+        }
+      ],
+      "hintsJson": [
+        "Put everything in a <code>Set</code> so \"is x present?\" is O(1). From x you can walk x + 1, x + 2, … while present.|||Đưa hết vào một <code>Set</code> để \"x có không?\" là O(1). Từ x bạn có thể đi x + 1, x + 2, … khi còn có mặt.",
+        "Walking from every x repeats work: from 1801 you count 4, from 1802 you count 3 again… Only start walking when <code>x − 1</code> is NOT in the set — x is then the start of its run.|||Đi từ mọi x là làm lặp: từ 1801 đếm 4, từ 1802 lại đếm 3… Chỉ bắt đầu đi khi <code>x − 1</code> KHÔNG có trong tập — khi đó x là điểm đầu của dãy."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * ids: number[]\n * returns the length of the longest run of consecutive integers present in ids\n */\nfunction longestIdRun(ids) {\n  // Write your solution here\n  return ids.length ? 1 : 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Set; walk only from numbers whose predecessor is missing.\nfunction longestIdRun(ids) {\n  const set = new Set(ids);\n  let best = 0;\n  for (const x of set) {\n    if (set.has(x - 1)) continue;          // not the START of a run: its run is counted from the smaller end\n    let len = 1;\n    while (set.has(x + len)) len++;         // walk up the run once\n    if (len > best) best = len;\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each run is walked exactly once — from its smallest element, the only one whose predecessor is missing — and every other element is skipped with a single O(1) lookup. So the total work is O(n) expected time plus O(n) memory for the Set. Sorting first gives O(n log n) and is a perfectly good interview answer; the trap is the O(n²) version that restarts the walk from every element.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi dãy được đi đúng một lần — từ phần tử nhỏ nhất, phần tử duy nhất không có số liền trước — và mọi phần tử khác bị bỏ qua bằng một lần tra O(1). Vậy tổng công là O(n) kỳ vọng cộng O(n) bộ nhớ cho Set. Sắp trước cho O(n log n) và vẫn là câu trả lời phỏng vấn tốt; cái bẫy là bản O(n²) bắt đầu đi lại từ mọi phần tử.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: longestIdRun([1803,77,1801,1804,5,1802,76])",
+              "vi": "Ca 1"
+            },
+            "goi": "longestIdRun([1803,77,1801,1804,5,1802,76])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  1803,
+                  77,
+                  1801,
+                  1804,
+                  5,
+                  1802,
+                  76
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: longestIdRun([0,-1,1,1,-2])",
+              "vi": "Ca 2"
+            },
+            "goi": "longestIdRun([0,-1,1,1,-2])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  0,
+                  -1,
+                  1,
+                  1,
+                  -2
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "No cards",
+              "vi": "Không có thẻ"
+            },
+            "goi": "longestIdRun([])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "longestIdRun([42])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "longestIdRun([7,7,7])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  7,
+                  7
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Duplicates inside the run",
+              "vi": "Phần tử trùng nằm giữa dãy"
+            },
+            "goi": "longestIdRun([4,4,5,5,6,6,7])",
+            "mongDoi": 4,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  5,
+                  5,
+                  6,
+                  6,
+                  7
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Numeric, not string order",
+              "vi": "Thứ tự số, không phải chuỗi"
+            },
+            "goi": "longestIdRun([10,9,1,3,2])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  9,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "longestIdRun([1000000000,-1000000000,999999999])",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  -1000000000,
+                  999999999
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "longestIdRun([5,6,100,101,102,7,8,103,104,105])",
+            "mongDoi": 6,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  6,
+                  100,
+                  101,
+                  102,
+                  7,
+                  8,
+                  103,
+                  104,
+                  105
+                ]
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 IDs forming one long run, shuffled (walking from every ID times out)",
+              "vi": "Hiệu năng: 200 000 ID tạo một dãy dài, đã xáo (đi từ mọi ID thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 500000 - i; for (var j = n - 1; j > 0; j--) { var k = R(j + 1), t = a[j]; a[j] = a[k]; a[k] = t; } a.push(-7, 1000000); return longestIdRun(a);\n})()",
+            "mongDoi": 200000,
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestIdRun",
+          "kieu": "(int[] ids) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestIdRun(int[] ids) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestIdRun(self, ids: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Walking up from every number: a run of 2·10⁵ consecutive IDs costs ~2·10¹⁰ steps.|||Đi lên từ mọi số: một dãy 2·10⁵ ID liên tiếp tốn ~2·10¹⁰ bước."
+        },
+        {
+          "loi": "Sorting and counting neighbours that differ by 1 but forgetting duplicates: <code>[1, 2, 2, 3]</code> is a run of 3, not \"broken\" at the repeated 2.|||Sắp rồi đếm các số liền kề chênh 1 nhưng quên phần tử trùng: <code>[1, 2, 2, 3]</code> là dãy dài 3, không bị \"đứt\" ở số 2 lặp lại."
+        },
+        {
+          "loi": "<code>ids.sort()</code> without a comparator sorts as strings (−1 after −10, 10 before 9).|||<code>ids.sort()</code> không comparator sắp như chuỗi (−1 sau −10, 10 trước 9)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "hash set",
+          "vi": "tập băm"
+        },
+        {
+          "en": "run / streak",
+          "vi": "dãy liên tiếp"
+        },
+        {
+          "en": "amortised O(n)",
+          "vi": "O(n) khấu hao"
+        }
+      ]
+    },
+    {
+      "title": "Drone survey: the most sensors on one straight line",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "hash map",
+        "geometry",
+        "gcd normalisation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A drone will fly <b>one straight line</b> over the rice fields to read soil sensors by short-range radio, and it only reads sensors lying exactly on its path. Sensor positions are integer grid coordinates <code>points[i] = [x, y]</code>; two sensors may sit at the same spot (both are read).</p>\n<p>Write <code>maxOnOneLine(points)</code> returning the maximum number of sensors on one straight line. (Same idea as LeetCode \"Max Points on a Line\", including duplicate points.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một drone sẽ bay <b>một đường thẳng</b> qua cánh đồng để đọc cảm biến đất bằng sóng tầm ngắn, và chỉ đọc được cảm biến nằm đúng trên đường bay. Vị trí cảm biến là toạ độ nguyên <code>points[i] = [x, y]</code>; hai cảm biến có thể nằm cùng một chỗ (đều được đọc).</p>\n<p>Viết <code>maxOnOneLine(points)</code> trả về số cảm biến tối đa nằm trên một đường thẳng. (Cùng ý với \"Max Points on a Line\" trên LeetCode, có tính điểm trùng.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "points — array of [x, y] integers.|||points — mảng các [x, y] nguyên.",
+      "outputSpec": "number — the maximum number of points on one line.|||number — số điểm tối đa trên một đường thẳng.",
+      "constraints": "0 ≤ n ≤ 2000; |x|, |y| ≤ 10⁴.\nTarget: O(n²) hash-map work. Testing every pair against every third point is O(n³) ≈ 4·10⁹.|||0 ≤ n ≤ 2000; |x|, |y| ≤ 10⁴.\nMục tiêu: O(n²) thao tác hash map. Thử mọi cặp với mọi điểm thứ ba là O(n³) ≈ 4·10⁹.",
+      "examplesJson": [
+        {
+          "input": "maxOnOneLine([[0,0],[2,1],[4,2],[1,3],[6,3],[5,5]])",
+          "output": "4",
+          "explanation": "(0,0), (2,1), (4,2), (6,3) lie on y = x/2 ⇒ 4.|||(0,0), (2,1), (4,2), (6,3) nằm trên y = x/2 ⇒ 4."
+        },
+        {
+          "input": "maxOnOneLine([[3,3],[3,3],[3,9],[7,1]])",
+          "output": "3",
+          "explanation": "Two sensors at (3,3) and one at (3,9): the vertical line x = 3 reads 3.|||Hai cảm biến ở (3,3) và một ở (3,9): đường thẳng đứng x = 3 đọc được 3."
+        }
+      ],
+      "hintsJson": [
+        "Fix one point P. Every line through P is a direction from P; the points on the same line through P share the same direction.|||Cố định một điểm P. Mỗi đường thẳng qua P là một hướng từ P; các điểm trên cùng đường qua P có chung hướng.",
+        "Represent a direction exactly — no floating-point slopes: divide (dx, dy) by gcd(|dx|, |dy|) and fix the sign (dx &gt; 0, or dx = 0 and dy &gt; 0). Count directions in a Map.|||Biểu diễn hướng chính xác — không dùng hệ số góc số thực: chia (dx, dy) cho gcd(|dx|, |dy|) và cố định dấu (dx &gt; 0, hoặc dx = 0 và dy &gt; 0). Đếm hướng bằng Map.",
+        "Points identical to P lie on EVERY line through P: count them separately and add them to the best direction (+1 for P itself).|||Điểm trùng với P nằm trên MỌI đường qua P: đếm riêng rồi cộng vào hướng tốt nhất (+1 cho chính P)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * points: [x, y][] (integers, duplicates allowed)\n * returns the maximum number of points on one straight line\n */\nfunction maxOnOneLine(points) {\n  // Write your solution here\n  return Math.min(points.length, 2);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — for each anchor, hash the reduced, sign-normalised direction to every later point.\nfunction maxOnOneLine(points) {\n  const gcd = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };\n  let best = 0;\n  for (let i = 0; i < points.length; i++) {\n    const slopes = new Map(); // direction from point i (reduced, sign-normalised) → how many points lie that way\n    let same = 0, local = 0;\n    for (let j = i + 1; j < points.length; j++) {\n      let dx = points[j][0] - points[i][0], dy = points[j][1] - points[i][1];\n      if (dx === 0 && dy === 0) { same++; continue; }       // a second sensor at the very same spot\n      const g = gcd(Math.abs(dx), Math.abs(dy));\n      dx /= g; dy /= g;\n      if (dx < 0 || (dx === 0 && dy < 0)) { dx = -dx; dy = -dy; } // (2, 4) and (-1, -2) are the same line\n      const key = dx * 40001 + (dy + 20000);                 // 0 ≤ dx ≤ 2·10⁴, |dy| ≤ 2·10⁴ ⇒ unique small-integer key\n      const c = (slopes.get(key) || 0) + 1;\n      slopes.set(key, c);\n      if (c > local) local = c;\n    }\n    best = Math.max(best, local + same + 1);                 // point i itself + duplicates + best direction\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Any line containing at least two points passes through its first point P (in index order) and is identified, among lines through P, by its reduced direction. Hashing the exact integer pair (dx/g, dy/g) with a fixed sign groups precisely the points on that line; duplicates of P are added to every line. Each pair is examined once: O(n² log C) time (gcd), O(n) memory per anchor. Floating-point slopes are the classic bug: they fail on vertical lines and can merge or split lines through rounding.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi đường chứa ít nhất hai điểm đều đi qua điểm đầu tiên P của nó (theo thứ tự chỉ số) và được nhận diện, trong các đường qua P, bằng hướng đã rút gọn. Băm chính xác cặp số nguyên (dx/g, dy/g) với dấu cố định gom đúng các điểm trên đường đó; điểm trùng P được cộng vào mọi đường. Mỗi cặp xét một lần: O(n² log C) thời gian (gcd), O(n) bộ nhớ cho mỗi điểm neo. Hệ số góc số thực là lỗi kinh điển: nó hỏng với đường thẳng đứng và có thể gộp hay tách nhầm đường do làm tròn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: maxOnOneLine([[0,0],[2,1],[4,2],[1,3],[6,3],[5,5]])",
+              "vi": "Ca 1"
+            },
+            "goi": "maxOnOneLine([[0,0],[2,1],[4,2],[1,3],[6,3],[5,5]])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    6,
+                    3
+                  ],
+                  [
+                    5,
+                    5
+                  ]
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: maxOnOneLine([[3,3],[3,3],[3,9],[7,1]])",
+              "vi": "Ca 2"
+            },
+            "goi": "maxOnOneLine([[3,3],[3,3],[3,9],[7,1]])",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    9
+                  ],
+                  [
+                    7,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "No sensors",
+              "vi": "Không có cảm biến"
+            },
+            "goi": "maxOnOneLine([])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "maxOnOneLine([[5,-5]])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    -5
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "All at one spot",
+              "vi": "Tất cả cùng một chỗ"
+            },
+            "goi": "maxOnOneLine([[1,1],[1,1],[1,1]])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "maxOnOneLine([[0,0],[1,1],[2,2],[-3,-3],[1,0],[2,0],[3,0],[4,0]])",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ]
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nearly equal slopes",
+              "vi": "Hệ số góc gần bằng nhau"
+            },
+            "goi": "maxOnOneLine([[0,0],[10000,9999],[-10000,-9999],[1,1],[9999,9998]])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    10000,
+                    9999
+                  ],
+                  [
+                    -10000,
+                    -9999
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    9999,
+                    9998
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "A vertical line",
+              "vi": "Một đường thẳng đứng"
+            },
+            "goi": "maxOnOneLine([[2,0],[2,5],[2,-7],[0,2],[5,2]])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    2,
+                    -7
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "maxOnOneLine([[1,2],[2,4],[-1,-2],[-2,-4],[3,5]])",
+            "mongDoi": 4,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    -1,
+                    -2
+                  ],
+                  [
+                    -2,
+                    -4
+                  ],
+                  [
+                    3,
+                    5
+                  ]
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 2 000 sensors (testing each pair against every point times out)",
+              "vi": "Hiệu năng: 2 000 cảm biến (thử mỗi cặp với mọi điểm thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar p = []; for (var i = 0; i < 1700; i++) p.push([R(20001) - 10000, R(20001) - 10000]); for (var j = 0; j < 300; j++) p.push([-6000 + 37 * j, 4000 - 23 * j]); return maxOnOneLine(p);\n})()",
+            "mongDoi": 300,
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxOnOneLine",
+          "kieu": "(int[][] points) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int maxOnOneLine(int[][] points) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxOnOneLine(self, points: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using <code>dy / dx</code> as the key: vertical lines divide by 0, and 1/3 vs 2/6 can differ in floating point for large coordinates.|||Dùng <code>dy / dx</code> làm khoá: đường thẳng đứng chia cho 0, và 1/3 với 2/6 có thể khác nhau ở số thực khi toạ độ lớn."
+        },
+        {
+          "loi": "Not normalising the sign: (1, 2) and (−1, −2) are the same line but different keys.|||Không chuẩn hoá dấu: (1, 2) và (−1, −2) là cùng một đường nhưng khác khoá."
+        },
+        {
+          "loi": "Ignoring duplicate points, or counting them as a direction of their own.|||Bỏ qua điểm trùng, hoặc coi chúng là một hướng riêng."
+        },
+        {
+          "loi": "Testing every pair against every other point: O(n³) ⇒ times out at n = 2000.|||Thử mọi cặp với mọi điểm khác: O(n³) ⇒ hết giờ khi n = 2000."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "collinear",
+          "vi": "thẳng hàng"
+        },
+        {
+          "en": "gcd",
+          "vi": "ước chung lớn nhất"
+        },
+        {
+          "en": "canonical form",
+          "vi": "dạng chuẩn tắc"
+        }
+      ]
     }
   ]
 }

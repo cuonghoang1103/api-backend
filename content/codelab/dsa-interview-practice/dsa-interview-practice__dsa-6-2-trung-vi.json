@@ -1,0 +1,1947 @@
+{
+  "trackSlug": "dsa-interview-practice",
+  "moduleSlug": "dsa-6-2-trung-vi",
+  "lesson": {
+    "course": "dsa-interview",
+    "slug": "dsa-6-2-trung-vi"
+  },
+  "exercises": [
+    {
+      "title": "Hackathon live board: the score you need to be in the prize zone",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "heap",
+        "top-k",
+        "streaming"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>During the FPTU hackathon, team scores arrive one at a time (<code>scores</code>, in arrival order). The top <code>k</code> scores win prizes, and the live board shows the <b>prize line</b>: the k-th highest score received so far. Until <code>k</code> scores have arrived, the board shows <code>-1</code>.</p>\n<p>Write <code>prizeLine(scores, k)</code> returning the value on the board after each score. Equal scores are separate teams.</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (the one from lessons 6.1/6.2 is enough).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong hackathon FPTU, điểm các đội tới lần lượt (<code>scores</code>, theo thứ tự tới). <code>k</code> điểm cao nhất có giải, và bảng trực tiếp hiện <b>vạch giải</b>: điểm cao thứ k trong số đã nhận. Khi chưa đủ <code>k</code> điểm, bảng hiện <code>-1</code>.</p>\n<p>Viết <code>prizeLine(scores, k)</code> trả về giá trị trên bảng sau mỗi điểm. Điểm bằng nhau là các đội khác nhau.</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bản của bài 6.1/6.2 là đủ).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "scores — array of non-negative integers; k — integer ≥ 1.|||scores — mảng số nguyên không âm; k — số nguyên ≥ 1.",
+      "outputSpec": "number[] — the k-th highest so far after each score (−1 while fewer than k).|||number[] — điểm cao thứ k tới lúc đó sau mỗi điểm (−1 khi chưa đủ k).",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ 2·10⁵.\nTarget: O(n log k). Re-sorting after every score is O(n² log n).|||0 ≤ n ≤ 2·10⁵; 1 ≤ k ≤ 2·10⁵.\nMục tiêu: O(n log k). Sắp lại sau mỗi điểm là O(n² log n).",
+      "examplesJson": [
+        {
+          "input": "prizeLine([70,85,60,90,85], 3)",
+          "output": "[-1,-1,60,70,85]",
+          "explanation": "Third score: line = 60; 90 pushes 60 out (line 70); the second 85 pushes 70 out (line 85).|||Điểm thứ ba: vạch = 60; 90 đẩy 60 ra (vạch 70); điểm 85 thứ hai đẩy 70 ra (vạch 85)."
+        },
+        {
+          "input": "prizeLine([50,40], 1)",
+          "output": "[50,50]",
+          "explanation": "k = 1: the line is the best score so far.|||k = 1: vạch là điểm cao nhất tới lúc đó."
+        }
+      ],
+      "hintsJson": [
+        "You only care about the k best scores. Among them, which one is shown — and which one is thrown out when a better score arrives?|||Bạn chỉ quan tâm k điểm tốt nhất. Trong đó, điểm nào được hiện — và điểm nào bị loại khi có điểm tốt hơn tới?",
+        "Both are the WEAKEST of the k best ⇒ keep them in a MIN-heap of size k: push, pop if size &gt; k, the top is the prize line.|||Cả hai đều là điểm YẾU NHẤT trong k điểm tốt nhất ⇒ giữ chúng trong heap NHỎ cỡ k: đẩy vào, size &gt; k thì bỏ đỉnh, đỉnh chính là vạch giải."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here (push / pop / peek / size).\n\n/**\n * scores: number[], k: number\n * returns the k-th highest score so far after each score (-1 while fewer than k)\n */\nfunction prizeLine(scores, k) {\n  // Write your solution here\n  return scores.map(() => -1);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — a min-heap that keeps only the k best scores.\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {                       // sift up\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {                          // sift down\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction prizeLine(scores, k) {\n  const h = new Heap((a, b) => a < b); // min-heap of the k best scores so far: its top is the k-th best\n  const out = [];\n  for (const s of scores) {\n    h.push(s);\n    if (h.size() > k) h.pop();         // drop the weakest of the k + 1\n    out.push(h.size() === k ? h.peek() : -1);\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The k best scores so far are exactly what matters, and the k-th best is the smallest of them — the top of a min-heap. A new score either beats that top (it enters, the old top leaves) or not (it leaves immediately): one push and at most one pop, O(log k). Total O(n log k) time, O(k) memory. This is the one-heap half of the two-heap pattern: the \"upper\" heap with nothing below it.</p>",
+      "solutionExplanationHtmlVi": "<p>k điểm tốt nhất tới lúc đó chính là thứ quan trọng, và điểm tốt thứ k là điểm nhỏ nhất trong chúng — đỉnh của heap nhỏ. Một điểm mới hoặc hơn đỉnh đó (nó vào, đỉnh cũ ra) hoặc không (nó ra ngay): một lần push và tối đa một lần pop, O(log k). Tổng O(n log k) thời gian, O(k) bộ nhớ. Đây là nửa một-heap của mẫu hai heap: heap \"trên\" mà không có gì bên dưới.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: prizeLine([70,85,60,90,85], 3)",
+              "vi": "Ca 1"
+            },
+            "goi": "prizeLine([70,85,60,90,85], 3)",
+            "mongDoi": [
+              -1,
+              -1,
+              60,
+              70,
+              85
+            ],
+            "du": {
+              "args": [
+                [
+                  70,
+                  85,
+                  60,
+                  90,
+                  85
+                ],
+                3
+              ],
+              "mong": [
+                -1,
+                -1,
+                60,
+                70,
+                85
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: prizeLine([50,40], 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "prizeLine([50,40], 1)",
+            "mongDoi": [
+              50,
+              50
+            ],
+            "du": {
+              "args": [
+                [
+                  50,
+                  40
+                ],
+                1
+              ],
+              "mong": [
+                50,
+                50
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Never k scores",
+              "vi": "Chưa bao giờ đủ k điểm"
+            },
+            "goi": "prizeLine([10,20], 5)",
+            "mongDoi": [
+              -1,
+              -1
+            ],
+            "du": {
+              "args": [
+                [
+                  10,
+                  20
+                ],
+                5
+              ],
+              "mong": [
+                -1,
+                -1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "prizeLine([], 2)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                2
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Equal scores are separate teams",
+              "vi": "Điểm bằng nhau là đội khác nhau"
+            },
+            "goi": "prizeLine([90,90,90,80], 2)",
+            "mongDoi": [
+              -1,
+              90,
+              90,
+              90
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  90,
+                  90,
+                  90,
+                  80
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                90,
+                90,
+                90
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "prizeLine([1,2,3,4,5,6], 2)",
+            "mongDoi": [
+              -1,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "prizeLine([6,5,4,3,2,1], 2)",
+            "mongDoi": [
+              -1,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "prizeLine([0,100,0,100,0], 3)",
+            "mongDoi": [
+              -1,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  100,
+                  0,
+                  100,
+                  0
+                ],
+                3
+              ],
+              "mong": [
+                -1,
+                -1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 scores, k = 50 000 (re-sorting per score times out)",
+              "vi": "Hiệu năng: 200 000 điểm, k = 50 000 (sắp lại mỗi điểm thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(1000000); var r = prizeLine(a, 50000); var h = 0; for (var j = 0; j < r.length; j++) h = (h * 31 + r[j] + 1) % 1000000007; return { len: r.length, last: r.slice(-3), h: h };\n})()",
+            "mongDoi": {
+              "len": 200000,
+              "last": [
+                749679,
+                749679,
+                749679
+              ],
+              "h": 55206512
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "prizeLine",
+          "kieu": "(int[] scores, int k) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] prizeLine(int[] scores, int k) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def prizeLine(self, scores: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using a MAX-heap of all scores and popping k times per update: O(n · k log n).|||Dùng heap LỚN chứa mọi điểm rồi pop k lần mỗi lượt: O(n · k log n)."
+        },
+        {
+          "loi": "Sorting a copy after every new score: correct, O(n² log n) ⇒ times out at 2·10⁵.|||Sắp lại một bản sao sau mỗi điểm mới: đúng, O(n² log n) ⇒ hết giờ ở 2·10⁵."
+        },
+        {
+          "loi": "De-duplicating equal scores: two teams with 90 points are two prize places.|||Khử trùng điểm bằng nhau: hai đội 90 điểm là hai suất giải."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "min-heap",
+          "vi": "heap nhỏ"
+        },
+        {
+          "en": "k-th largest",
+          "vi": "phần tử lớn thứ k"
+        },
+        {
+          "en": "stream",
+          "vi": "luồng dữ liệu"
+        }
+      ]
+    },
+    {
+      "title": "API dashboard: the p-th percentile latency after every request",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "two heaps",
+        "percentile",
+        "streaming"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The Code Lab API dashboard shows \"p95 latency\": the response time that at least 95% of requests stayed under. It must update after <b>every</b> request. Response times (ms) arrive in <code>times</code>; the percentile <code>p</code> (1…100) is configurable.</p>\n<p>Use the <b>nearest-rank</b> definition: with <code>n</code> values so far, let <code>r = ⌈p · n / 100⌉</code>; the p-th percentile is the <code>r</code>-th smallest value. Write <code>percentileLine(times, p)</code> returning the percentile after each request. (With <code>p = 50</code> this is the lower median — LeetCode's \"Find Median from Data Stream\" generalised to any rank.)</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (the one from lessons 6.1/6.2 is enough).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng giám sát API Code Lab hiện \"độ trễ p95\": thời gian phản hồi mà ít nhất 95% yêu cầu không vượt quá. Nó phải cập nhật sau <b>mỗi</b> yêu cầu. Thời gian phản hồi (ms) tới trong <code>times</code>; phân vị <code>p</code> (1…100) cấu hình được.</p>\n<p>Dùng định nghĩa <b>hạng gần nhất</b>: với <code>n</code> giá trị tới lúc đó, đặt <code>r = ⌈p · n / 100⌉</code>; phân vị thứ p là giá trị nhỏ thứ <code>r</code>. Viết <code>percentileLine(times, p)</code> trả về phân vị sau mỗi yêu cầu. (Với <code>p = 50</code> đây là trung vị dưới — \"Find Median from Data Stream\" của LeetCode tổng quát hoá cho hạng bất kỳ.)</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bản của bài 6.1/6.2 là đủ).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "times — array of non-negative integers; p — integer 1…100.|||times — mảng số nguyên không âm; p — số nguyên 1…100.",
+      "outputSpec": "number[] — the p-th percentile after each value.|||number[] — phân vị thứ p sau mỗi giá trị.",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 0 ≤ times[i] ≤ 10⁹.\nTarget: O(n log n). Sorting after every request is O(n² log n).|||0 ≤ n ≤ 2·10⁵; 0 ≤ times[i] ≤ 10⁹.\nMục tiêu: O(n log n). Sắp sau mỗi yêu cầu là O(n² log n).",
+      "examplesJson": [
+        {
+          "input": "percentileLine([120,80,300,95,110,2000,90,105,100,130], 90)",
+          "output": "[120,120,300,300,300,2000,2000,2000,2000,300]",
+          "explanation": "After 10 requests r = ⌈9⌉ = 9 ⇒ the 9th smallest is 300; the 2000 ms outlier only matters when r = n.|||Sau 10 yêu cầu r = ⌈9⌉ = 9 ⇒ giá trị nhỏ thứ 9 là 300; giá trị ngoại lai 2000 ms chỉ có tác dụng khi r = n."
+        },
+        {
+          "input": "percentileLine([5,1,3,2], 50)",
+          "output": "[5,1,3,2]",
+          "explanation": "p = 50 is the lower median: 5, then 1, then 3, then 2.|||p = 50 là trung vị dưới: 5, rồi 1, rồi 3, rồi 2."
+        }
+      ],
+      "hintsJson": [
+        "The median pattern splits the values into \"lower half\" and \"upper half\". Here split them into \"the r smallest\" and \"the rest\" — r just is not n/2.|||Mẫu trung vị tách các giá trị thành \"nửa dưới\" và \"nửa trên\". Ở đây tách thành \"r giá trị nhỏ nhất\" và \"phần còn lại\" — chỉ là r không bằng n/2.",
+        "Keep the r smallest in a MAX-heap (its top is the answer) and the rest in a MIN-heap. Insert on the correct side, then move tops across until the max-heap has exactly r elements.|||Giữ r giá trị nhỏ nhất trong heap LỚN (đỉnh là đáp án) và phần còn lại trong heap NHỎ. Chèn vào đúng bên, rồi chuyển đỉnh qua lại tới khi heap lớn có đúng r phần tử.",
+        "r grows by at most 1 per value, so each rebalance moves at most one or two elements.|||r tăng tối đa 1 mỗi giá trị, nên mỗi lần cân bằng chuyển tối đa một hai phần tử."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here (push / pop / peek / size).\n\n/**\n * times: number[] — latencies in arrival order, p: 1..100\n * returns the nearest-rank p-th percentile after each value\n */\nfunction percentileLine(times, p) {\n  // Write your solution here\n  return times.slice();\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — max-heap of the r smallest values + min-heap of the rest, r = ceil(p*n/100).\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {                       // sift up\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {                          // sift down\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction percentileLine(times, p) {\n  const low = new Heap((a, b) => a > b);  // max-heap: the r smallest values (r = rank of the percentile)\n  const high = new Heap((a, b) => a < b); // min-heap: everything else\n  const out = [];\n  for (let n = 1; n <= times.length; n++) {\n    const x = times[n - 1];\n    if (low.size() && x <= low.peek()) low.push(x); else high.push(x);\n    const r = Math.ceil((p * n) / 100);   // nearest-rank: at least p% of the values are <= the answer\n    while (low.size() > r) high.push(low.pop());\n    while (low.size() < r) low.push(high.pop());\n    out.push(low.peek());                 // the r-th smallest value\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invariant: every value in <code>low</code> ≤ every value in <code>high</code>, and <code>low</code> holds exactly r = ⌈p·n/100⌉ values. Then <code>low</code>'s maximum is the r-th smallest value, i.e. the percentile. Inserting on the side that keeps the order invariant and moving one top across when the size is off restores both in O(log n). Total O(n log n) time, O(n) memory. The median is the special case p = 50; real monitoring systems (Prometheus, Datadog) use approximate sketches (t-digest, HDR histograms) when even O(n) memory is too much.</p>",
+      "solutionExplanationHtmlVi": "<p>Bất biến: mọi giá trị trong <code>low</code> ≤ mọi giá trị trong <code>high</code>, và <code>low</code> giữ đúng r = ⌈p·n/100⌉ giá trị. Khi đó max của <code>low</code> là giá trị nhỏ thứ r, tức là phân vị. Chèn vào bên giữ đúng bất biến thứ tự rồi chuyển một đỉnh khi kích thước lệch sẽ khôi phục cả hai trong O(log n). Tổng O(n log n) thời gian, O(n) bộ nhớ. Trung vị là trường hợp riêng p = 50; hệ thống giám sát thật (Prometheus, Datadog) dùng phác thảo xấp xỉ (t-digest, HDR histogram) khi O(n) bộ nhớ cũng là quá nhiều.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: percentileLine([120,80,300,95,110,2000,90,105,100,130], 90)",
+              "vi": "Ca 1"
+            },
+            "goi": "percentileLine([120,80,300,95,110,2000,90,105,100,130], 90)",
+            "mongDoi": [
+              120,
+              120,
+              300,
+              300,
+              300,
+              2000,
+              2000,
+              2000,
+              2000,
+              300
+            ],
+            "du": {
+              "args": [
+                [
+                  120,
+                  80,
+                  300,
+                  95,
+                  110,
+                  2000,
+                  90,
+                  105,
+                  100,
+                  130
+                ],
+                90
+              ],
+              "mong": [
+                120,
+                120,
+                300,
+                300,
+                300,
+                2000,
+                2000,
+                2000,
+                2000,
+                300
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: percentileLine([5,1,3,2], 50)",
+              "vi": "Ca 2"
+            },
+            "goi": "percentileLine([5,1,3,2], 50)",
+            "mongDoi": [
+              5,
+              1,
+              3,
+              2
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  3,
+                  2
+                ],
+                50
+              ],
+              "mong": [
+                5,
+                1,
+                3,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "No requests",
+              "vi": "Chưa có yêu cầu"
+            },
+            "goi": "percentileLine([], 95)",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [],
+                95
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "p = 100 is the maximum",
+              "vi": "p = 100 là giá trị lớn nhất"
+            },
+            "goi": "percentileLine([7,3,9], 100)",
+            "mongDoi": [
+              7,
+              7,
+              9
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  9
+                ],
+                100
+              ],
+              "mong": [
+                7,
+                7,
+                9
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "p = 1 is the minimum",
+              "vi": "p = 1 là giá trị nhỏ nhất"
+            },
+            "goi": "percentileLine([7,3,9,1], 1)",
+            "mongDoi": [
+              7,
+              3,
+              3,
+              1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  9,
+                  1
+                ],
+                1
+              ],
+              "mong": [
+                7,
+                3,
+                3,
+                1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Ceil, not round",
+              "vi": "Làm tròn lên, không làm tròn gần"
+            },
+            "goi": "percentileLine([10,20,30,40,50,60,70,80,90,100], 95)",
+            "mongDoi": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  20,
+                  30,
+                  40,
+                  50,
+                  60,
+                  70,
+                  80,
+                  90,
+                  100
+                ],
+                95
+              ],
+              "mong": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90,
+                100
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "percentileLine([4,4,4,1,1,9], 75)",
+            "mongDoi": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4,
+                  1,
+                  1,
+                  9
+                ],
+                75
+              ],
+              "mong": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "percentileLine([1000000000,0,500000000], 34)",
+            "mongDoi": [
+              1000000000,
+              0,
+              500000000
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  0,
+                  500000000
+                ],
+                34
+              ],
+              "mong": [
+                1000000000,
+                0,
+                500000000
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 latencies, p = 95 (sorting after each one times out)",
+              "vi": "Hiệu năng: 200 000 độ trễ, p = 95 (sắp sau mỗi giá trị thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 20 + R(500) + (R(50) === 0 ? R(100000) : 0); var r = percentileLine(a, 95); var h = 0; for (var j = 0; j < r.length; j++) h = (h * 31 + r[j]) % 1000000007; return { len: r.length, last: r.slice(-3), h: h };\n})()",
+            "mongDoi": {
+              "len": 200000,
+              "last": [
+                504,
+                504,
+                504
+              ],
+              "h": 359540549
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "percentileLine",
+          "kieu": "(int[] times, int p) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] percentileLine(int[] times, int p) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def percentileLine(self, times: List[int], p: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using <code>Math.floor</code> or <code>Math.round</code> for the rank: p95 of 10 values is the 10th smallest, not the 9th.|||Dùng <code>Math.floor</code> hoặc <code>Math.round</code> cho hạng: p95 của 10 giá trị là giá trị nhỏ thứ 10, không phải thứ 9."
+        },
+        {
+          "loi": "Splitting the heaps in half (the median recipe) and returning a top: right only for p = 50.|||Chia hai heap làm đôi (công thức trung vị) rồi trả một đỉnh: chỉ đúng khi p = 50."
+        },
+        {
+          "loi": "Sorting a growing array after every request: O(n² log n) ⇒ times out.|||Sắp lại mảng đang lớn dần sau mỗi yêu cầu: O(n² log n) ⇒ hết giờ."
+        },
+        {
+          "loi": "Pushing every new value into the low heap and then fixing: a huge latency must go to the high side, or the low heap's top is wrong.|||Đẩy mọi giá trị mới vào heap dưới rồi mới sửa: độ trễ rất lớn phải sang bên trên, không thì đỉnh heap dưới sai."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "percentile (nearest-rank)",
+          "vi": "phân vị (hạng gần nhất)"
+        },
+        {
+          "en": "p95 latency",
+          "vi": "độ trễ p95"
+        },
+        {
+          "en": "rebalance",
+          "vi": "cân bằng lại"
+        }
+      ]
+    },
+    {
+      "title": "Study group on one long street: the least total walking after each new member",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "two heaps",
+        "median",
+        "running sums"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A study group lives along Nguyễn Trãi street; <code>homes[i]</code> is the house number (a position in metres) of the i-th member to join. Whenever someone joins, the group picks the café position that <b>minimises the total walking distance</b> of all current members, Σ|home − café|, and the app shows that minimum.</p>\n<p>Write <code>meetupCost(homes)</code> returning the minimum total distance after each member joins. Several members may live at the same number.</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (the one from lessons 6.1/6.2 is enough).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một nhóm học sống dọc phố Nguyễn Trãi; <code>homes[i]</code> là số nhà (vị trí tính bằng mét) của thành viên thứ i tham gia. Mỗi khi có người tham gia, nhóm chọn vị trí quán cà phê <b>làm nhỏ nhất tổng quãng đường đi bộ</b> của mọi thành viên hiện có, Σ|nhà − quán|, và app hiện giá trị nhỏ nhất đó.</p>\n<p>Viết <code>meetupCost(homes)</code> trả về tổng quãng đường nhỏ nhất sau mỗi lần có người tham gia. Nhiều người có thể ở cùng số nhà.</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bản của bài 6.1/6.2 là đủ).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "homes — array of non-negative integers.|||homes — mảng số nguyên không âm.",
+      "outputSpec": "number[] — the minimum Σ|home − café| after each join.|||number[] — Σ|nhà − quán| nhỏ nhất sau mỗi lần tham gia.",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 0 ≤ homes[i] ≤ 10⁹ (answers up to ~10¹⁴ — still exact in a JS number; use long in Java).\nTarget: O(n log n). Recomputing the sum over all members each time is O(n²).|||0 ≤ n ≤ 2·10⁵; 0 ≤ homes[i] ≤ 10⁹ (đáp án tới ~10¹⁴ — số JS vẫn chính xác; Java dùng long).\nMục tiêu: O(n log n). Tính lại tổng trên mọi thành viên mỗi lần là O(n²).",
+      "examplesJson": [
+        {
+          "input": "meetupCost([100,300,200,1000])",
+          "output": "[0,200,200,1000]",
+          "explanation": "{100}: 0; {100, 300}: 200 anywhere between; {100, 200, 300}: meet at 200 ⇒ 200; add 1000: meet at 200 ⇒ 100 + 0 + 100 + 800 = 1000.|||{100}: 0; {100, 300}: 200, gặp đâu ở giữa cũng được; {100, 200, 300}: gặp ở 200 ⇒ 200; thêm 1000: gặp ở 200 ⇒ 100 + 0 + 100 + 800 = 1000."
+        },
+        {
+          "input": "meetupCost([0,0,100])",
+          "output": "[0,0,100]",
+          "explanation": "The median (0) costs 100; the average (33) would cost 133.|||Trung vị (0) tốn 100; trung bình (33) sẽ tốn 133."
+        }
+      ],
+      "hintsJson": [
+        "Where is the best café? Moving it one metre right helps everyone to its right and hurts everyone to its left — so it is optimal at a MEDIAN.|||Quán đặt ở đâu là tốt nhất? Dời nó sang phải một mét thì lợi cho mọi người bên phải và thiệt cho mọi người bên trái — nên tối ưu ở TRUNG VỊ.",
+        "Maintain the median with two heaps. The cost needs Σ|x − m|, which splits into the two halves: <code>m·|low| − Σlow + Σhigh − m·|high|</code>.|||Duy trì trung vị bằng hai heap. Chi phí cần Σ|x − m|, tách được theo hai nửa: <code>m·|low| − Σlow + Σhigh − m·|high|</code>.",
+        "So besides the heaps keep the running SUM of each half, updated on every push, pop and move.|||Vậy ngoài hai heap hãy giữ TỔNG của mỗi nửa, cập nhật ở mọi lần push, pop và chuyển."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here (push / pop / peek / size).\n\n/**\n * homes: number[] — positions in joining order\n * returns the minimum total walking distance to one café after each join\n */\nfunction meetupCost(homes) {\n  // Write your solution here\n  return homes.map(() => 0);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — two heaps for the median + the running sum of each half.\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {                       // sift up\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {                          // sift down\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction meetupCost(homes) {\n  const low = new Heap((a, b) => a > b), high = new Heap((a, b) => a < b);\n  let lowSum = 0, highSum = 0;            // sums of each half: the cost needs them, not the individual values\n  const out = [];\n  for (const x of homes) {\n    if (low.size() && x <= low.peek()) { low.push(x); lowSum += x; } else { high.push(x); highSum += x; }\n    if (low.size() > high.size() + 1) { const v = low.pop(); lowSum -= v; high.push(v); highSum += v; }\n    else if (high.size() > low.size()) { const v = high.pop(); highSum -= v; low.push(v); lowSum += v; }\n    const m = low.peek();                 // a median: any point between the two middle values is optimal\n    // Σ|x − m| = (m·|low| − Σlow) + (Σhigh − m·|high|)\n    out.push(m * low.size() - lowSum + highSum - m * high.size());\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For points on a line, f(m) = Σ|x − m| decreases while more points are right of m than left of it and increases afterwards, so any median minimises it. Two heaps keep the lower half (max-heap) and upper half (min-heap) with sizes differing by at most one, so the lower top is a median. Because every lower value ≤ m ≤ every upper value, Σ|x − m| = (m·|low| − Σlow) + (Σhigh − m·|high|) — O(1) once the two sums are maintained. Each join is O(log n): O(n log n) total, O(n) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Với các điểm trên một đường thẳng, f(m) = Σ|x − m| giảm khi bên phải m có nhiều điểm hơn bên trái, rồi tăng sau đó, nên mọi trung vị đều làm nó nhỏ nhất. Hai heap giữ nửa dưới (heap lớn) và nửa trên (heap nhỏ) với kích thước lệch nhau tối đa một, nên đỉnh nửa dưới là một trung vị. Vì mọi giá trị dưới ≤ m ≤ mọi giá trị trên, Σ|x − m| = (m·|low| − Σlow) + (Σhigh − m·|high|) — O(1) khi đã giữ hai tổng. Mỗi lần tham gia O(log n): tổng O(n log n), bộ nhớ O(n).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: meetupCost([100,300,200,1000])",
+              "vi": "Ca 1"
+            },
+            "goi": "meetupCost([100,300,200,1000])",
+            "mongDoi": [
+              0,
+              200,
+              200,
+              1000
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  300,
+                  200,
+                  1000
+                ]
+              ],
+              "mong": [
+                0,
+                200,
+                200,
+                1000
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: meetupCost([0,0,100])",
+              "vi": "Ca 2"
+            },
+            "goi": "meetupCost([0,0,100])",
+            "mongDoi": [
+              0,
+              0,
+              100
+            ],
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  100
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                100
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nobody yet",
+              "vi": "Chưa có ai"
+            },
+            "goi": "meetupCost([])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "meetupCost([42])",
+            "mongDoi": [
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Same house",
+              "vi": "Cùng một nhà"
+            },
+            "goi": "meetupCost([5,5,5,5])",
+            "mongDoi": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "meetupCost([1,2,3,4,5,6,7])",
+            "mongDoi": [
+              0,
+              1,
+              2,
+              4,
+              6,
+              9,
+              12
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                4,
+                6,
+                9,
+                12
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "meetupCost([7,6,5,4,3,2,1])",
+            "mongDoi": [
+              0,
+              1,
+              2,
+              4,
+              6,
+              9,
+              12
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                4,
+                6,
+                9,
+                12
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Large positions",
+              "vi": "Vị trí lớn"
+            },
+            "goi": "meetupCost([1000000000,0,1000000000,0,999999999])",
+            "mongDoi": [
+              0,
+              1000000000,
+              1000000000,
+              2000000000,
+              2000000000
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  0,
+                  1000000000,
+                  0,
+                  999999999
+                ]
+              ],
+              "mong": [
+                0,
+                1000000000,
+                1000000000,
+                2000000000,
+                2000000000
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 members (recomputing the sum each time times out)",
+              "vi": "Hiệu năng: 200 000 thành viên (tính lại tổng mỗi lần thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(1000000000); var r = meetupCost(a); var h = 0; for (var j = 0; j < r.length; j++) h = (h * 31 + r[j] % 1000000007) % 1000000007; return { len: r.length, last: r[r.length - 1], h: h };\n})()",
+            "mongDoi": {
+              "len": 200000,
+              "last": 52110112817276,
+              "h": 260776079
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "meetupCost",
+          "kieu": "(int[] homes) -> long[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long[] meetupCost(int[] homes) {\n        // Write your solution here\n        return new long[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def meetupCost(self, homes: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Meeting at the AVERAGE position: it minimises the sum of SQUARED distances, not of distances — <code>[0, 0, 100]</code> average 33 costs 133, the median 0 costs 100.|||Gặp ở vị trí TRUNG BÌNH: nó làm nhỏ nhất tổng BÌNH PHƯƠNG khoảng cách, không phải tổng khoảng cách — <code>[0, 0, 100]</code> trung bình 33 tốn 133, trung vị 0 tốn 100."
+        },
+        {
+          "loi": "Recomputing Σ|x − m| over all members after each join: O(n²) ⇒ times out.|||Tính lại Σ|x − m| trên mọi thành viên sau mỗi lần tham gia: O(n²) ⇒ hết giờ."
+        },
+        {
+          "loi": "Forgetting to update the sums when a top moves from one heap to the other.|||Quên cập nhật tổng khi một đỉnh chuyển từ heap này sang heap kia."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "median minimises absolute deviation",
+          "vi": "trung vị làm nhỏ nhất tổng độ lệch tuyệt đối"
+        },
+        {
+          "en": "running sum",
+          "vi": "tổng cộng dồn"
+        },
+        {
+          "en": "lower median",
+          "vi": "trung vị dưới"
+        }
+      ]
+    },
+    {
+      "title": "Code Lab grading farm: which machine grades each submission",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 30,
+      "points": 20,
+      "concepts": [
+        "two heaps",
+        "event simulation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The Code Lab grading farm has machines <code>0 … m − 1</code>; <code>weights[i]</code> is how loaded machine <code>i</code> already is with other services (lighter is better). Submission <code>j</code> arrives at second <code>j</code> and takes <code>jobs[j]</code> seconds to grade. Submissions are placed <b>in order</b>: at the moment submission j can be placed, it goes to the <b>free</b> machine with the smallest weight, ties → smallest index. If no machine is free, it waits for the earliest moment one finishes (machines finishing at the same second become free together), and later submissions wait behind it.</p>\n<p>Write <code>assignGraders(weights, jobs)</code> returning the machine index for each submission. (Same idea as LeetCode \"Process Tasks Using Servers\".)</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (the one from lessons 6.1/6.2 is enough).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trạm chấm Code Lab có các máy <code>0 … m − 1</code>; <code>weights[i]</code> là mức máy <code>i</code> đang gánh dịch vụ khác (nhẹ hơn là tốt hơn). Bài nộp <code>j</code> tới ở giây <code>j</code> và chấm mất <code>jobs[j]</code> giây. Bài nộp được xếp <b>theo thứ tự</b>: lúc bài j xếp được, nó vào máy <b>rảnh</b> có trọng số nhỏ nhất, hoà → chỉ số nhỏ nhất. Không máy nào rảnh thì nó chờ tới thời điểm sớm nhất có máy xong (các máy xong cùng giây cùng rảnh), và các bài sau chờ phía sau nó.</p>\n<p>Viết <code>assignGraders(weights, jobs)</code> trả về chỉ số máy cho mỗi bài nộp. (Cùng ý với \"Process Tasks Using Servers\" trên LeetCode.)</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bản của bài 6.1/6.2 là đủ).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "weights — array of non-negative integers (m ≥ 1); jobs — array of positive integers.|||weights — mảng số nguyên không âm (m ≥ 1); jobs — mảng số nguyên dương.",
+      "outputSpec": "number[] — the machine index for each submission.|||number[] — chỉ số máy cho mỗi bài nộp.",
+      "constraints": "1 ≤ m ≤ 2·10⁵; 0 ≤ n ≤ 2·10⁵; jobs[j] ≤ 2·10⁵.\nTarget: O((n + m) log m). Scanning every machine per submission is O(n · m).|||1 ≤ m ≤ 2·10⁵; 0 ≤ n ≤ 2·10⁵; jobs[j] ≤ 2·10⁵.\nMục tiêu: O((n + m) log m). Quét mọi máy cho mỗi bài nộp là O(n · m).",
+      "examplesJson": [
+        {
+          "input": "assignGraders([3,3,2], [1,2,3,2,1,2])",
+          "output": "[2,2,0,2,1,2]",
+          "explanation": "Job 0 → machine 2 (lightest); job 1 at t=1 → 2 again (it finished at 1); job 2 → 0; job 3 at t=3 → 2; …|||Bài 0 → máy 2 (nhẹ nhất); bài 1 ở t=1 → lại máy 2 (nó xong ở 1); bài 2 → 0; bài 3 ở t=3 → 2; …"
+        },
+        {
+          "input": "assignGraders([5], [3,1,1])",
+          "output": "[0,0,0]",
+          "explanation": "One machine: job 1 waits until 3, job 2 until 4.|||Một máy: bài 1 chờ tới 3, bài 2 tới 4."
+        }
+      ],
+      "hintsJson": [
+        "Two different questions are asked over and over: \"which FREE machine is best?\" (by weight, index) and \"which BUSY machine frees up first?\" (by finish time). One heap each.|||Có hai câu hỏi khác nhau bị hỏi đi hỏi lại: \"máy RẢNH nào tốt nhất?\" (theo trọng số, chỉ số) và \"máy BẬN nào rảnh sớm nhất?\" (theo giờ xong). Mỗi câu một heap.",
+        "Keep a clock <code>t = max(t, j)</code>. Release every busy machine with finish ≤ t; if none is free, jump <code>t</code> to the earliest finish and release again; pop the best free machine and push it to busy with finish <code>t + jobs[j]</code>.|||Giữ đồng hồ <code>t = max(t, j)</code>. Thả mọi máy bận có giờ xong ≤ t; nếu không máy nào rảnh, nhảy <code>t</code> tới giờ xong sớm nhất rồi thả lại; lấy máy rảnh tốt nhất và đẩy sang bận với giờ xong <code>t + jobs[j]</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here (push / pop / peek / size).\n\n/**\n * weights: number[] (machine loads), jobs: number[] (grading time of submission j, arriving at second j)\n * returns the machine index for each submission\n */\nfunction assignGraders(weights, jobs) {\n  // Write your solution here\n  return jobs.map((_, j) => j % weights.length);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — a heap of free machines (weight, index) and a heap of busy machines (finish time).\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {                       // sift up\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {                          // sift down\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction assignGraders(weights, jobs) {\n  // free machines: lightest first, then smallest index\n  const free = new Heap((a, b) => (a[0] !== b[0] ? a[0] < b[0] : a[1] < b[1]));\n  // busy machines: the one that frees up first (ties do not matter: all of them are released together)\n  const busy = new Heap((a, b) => a[2] < b[2]);\n  weights.forEach((w, i) => free.push([w, i, 0]));\n  const out = [];\n  let t = 0;\n  for (let j = 0; j < jobs.length; j++) {\n    t = Math.max(t, j);                                   // job j arrives at second j, never before an earlier job is placed\n    while (busy.size() && busy.peek()[2] <= t) free.push(busy.pop());\n    if (!free.size()) {                                   // everyone busy: wait for the first machine to finish\n      t = busy.peek()[2];\n      while (busy.size() && busy.peek()[2] <= t) free.push(busy.pop());\n    }\n    const m = free.pop();\n    out.push(m[1]);\n    busy.push([m[0], m[1], t + jobs[j]]);\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each heap answers one question in O(log m): the free heap orders by (weight, index), the busy heap by finish time. A machine moves free → busy when it takes a job and busy → free when its finish time ≤ the clock, so every machine moves O(1) times per job: O((n + m) log m) time, O(m) memory. The clock is max(previous placement time, arrival time) because placements happen in order; jumping it to the earliest finish when all machines are busy avoids simulating idle seconds.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi heap trả lời một câu hỏi trong O(log m): heap rảnh xếp theo (trọng số, chỉ số), heap bận theo giờ xong. Một máy chuyển rảnh → bận khi nhận việc và bận → rảnh khi giờ xong ≤ đồng hồ, nên mỗi máy chuyển O(1) lần mỗi việc: O((n + m) log m) thời gian, O(m) bộ nhớ. Đồng hồ là max(lúc xếp bài trước, lúc tới) vì việc xếp đi theo thứ tự; nhảy nó tới giờ xong sớm nhất khi mọi máy bận giúp khỏi mô phỏng từng giây rảnh.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: assignGraders([3,3,2], [1,2,3,2,1,2])",
+              "vi": "Ca 1"
+            },
+            "goi": "assignGraders([3,3,2], [1,2,3,2,1,2])",
+            "mongDoi": [
+              2,
+              2,
+              0,
+              2,
+              1,
+              2
+            ],
+            "du": {
+              "args": [
+                [
+                  3,
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  2,
+                  1,
+                  2
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                0,
+                2,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: assignGraders([5], [3,1,1])",
+              "vi": "Ca 2"
+            },
+            "goi": "assignGraders([5], [3,1,1])",
+            "mongDoi": [
+              0,
+              0,
+              0
+            ],
+            "du": {
+              "args": [
+                [
+                  5
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "No submissions",
+              "vi": "Không có bài nộp"
+            },
+            "goi": "assignGraders([1,2], [])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                []
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "assignGraders([5,1,4,3,2], [2,1,2,4,5,2,1])",
+            "mongDoi": [
+              1,
+              4,
+              1,
+              4,
+              1,
+              3,
+              2
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  2,
+                  4,
+                  5,
+                  2,
+                  1
+                ]
+              ],
+              "mong": [
+                1,
+                4,
+                1,
+                4,
+                1,
+                3,
+                2
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "All busy; several finish together ⇒ smallest index",
+              "vi": "Mọi máy bận; nhiều máy xong cùng lúc ⇒ chỉ số nhỏ nhất"
+            },
+            "goi": "assignGraders([2,2,2], [10,10,10,1,1])",
+            "mongDoi": [
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  10,
+                  10,
+                  10,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "assignGraders([1,0], [5,5,1,1,1])",
+            "mongDoi": [
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  5,
+                  5,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                1,
+                0,
+                1,
+                1,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "assignGraders([0,0,0,0], [1,1,1,1,1,1,1,1])",
+            "mongDoi": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "The light machine is stuck on a long job",
+              "vi": "Máy nhẹ kẹt ở việc dài"
+            },
+            "goi": "assignGraders([7,1], [100,1,1,1])",
+            "mongDoi": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  1
+                ],
+                [
+                  100,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                1,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 machines, 200 000 submissions (scanning machines per job times out)",
+              "vi": "Hiệu năng: 200 000 máy, 200 000 bài nộp (quét các máy cho mỗi bài thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar m = 200000, w = new Array(m); for (var i = 0; i < m; i++) w[i] = R(100000); var n = 200000, jb = new Array(n); for (var j = 0; j < n; j++) jb[j] = 1 + R(400000); var r = assignGraders(w, jb); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k]) % 1000000007; return { len: r.length, first: r.slice(0, 4), h: h };\n})()",
+            "mongDoi": {
+              "len": 200000,
+              "first": [
+                22752,
+                86521,
+                96996,
+                87917
+              ],
+              "h": 316103037
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "assignGraders",
+          "kieu": "(int[] weights, int[] jobs) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] assignGraders(int[] weights, int[] jobs) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def assignGraders(self, weights: List[int], jobs: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Scanning all machines for every submission: O(n · m) = 4·10¹⁰ ⇒ times out.|||Quét mọi máy cho mỗi bài nộp: O(n · m) = 4·10¹⁰ ⇒ hết giờ."
+        },
+        {
+          "loi": "Using <code>j</code> as the start time after a wait: if submission 3 had to wait until second 10, submission 4 also cannot start before 10 — keep <code>t</code> monotone.|||Dùng <code>j</code> làm giờ bắt đầu sau khi phải chờ: nếu bài 3 phải chờ tới giây 10, bài 4 cũng không thể bắt đầu trước 10 — giữ <code>t</code> không giảm."
+        },
+        {
+          "loi": "When everyone is busy, picking the machine that finishes first instead of the best among those finishing at that same second.|||Khi mọi máy đều bận, chọn máy xong sớm nhất thay vì máy tốt nhất trong các máy cùng xong ở giây đó."
+        },
+        {
+          "loi": "Comparing only the weight: ties must go to the smaller index.|||Chỉ so trọng số: hoà thì phải theo chỉ số nhỏ hơn."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "event simulation",
+          "vi": "mô phỏng theo sự kiện"
+        },
+        {
+          "en": "tie-break",
+          "vi": "luật phân xử khi hoà"
+        },
+        {
+          "en": "free / busy pool",
+          "vi": "nhóm máy rảnh / bận"
+        }
+      ]
+    },
+    {
+      "title": "Warehouse stock: cheapest way to equalise every k-day window",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 45,
+      "points": 30,
+      "concepts": [
+        "two heaps",
+        "lazy deletion",
+        "sliding window",
+        "median"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A campus bookshop records the stock level of its best-seller every evening in <code>a</code>. For planning, the manager looks at every window of <code>k</code> consecutive days and asks: if we had restocked or returned books so that all <code>k</code> days had the <b>same</b> level, what is the minimum total number of books moved, Σ|a[d] − level| over the window?</p>\n<p>Write <code>windowMeetupCost(a, k)</code> returning that minimum for each window, from the window starting at day 0 to the one ending at the last day (<code>n − k + 1</code> values). (The two-heap sliding-window median of the lesson, plus the cost.)</p><p><b>Note:</b> JavaScript has no built-in priority queue — write a small binary heap (the one from lessons 6.1/6.2 is enough).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà sách trong trường ghi mức tồn kho của cuốn bán chạy mỗi tối vào <code>a</code>. Để lập kế hoạch, quản lý xét mọi cửa sổ <code>k</code> ngày liên tiếp và hỏi: nếu nhập thêm hoặc trả bớt sách để cả <code>k</code> ngày có <b>cùng</b> một mức, tổng số sách phải dịch chuyển nhỏ nhất là bao nhiêu, Σ|a[d] − mức| trên cửa sổ?</p>\n<p>Viết <code>windowMeetupCost(a, k)</code> trả về giá trị nhỏ nhất đó cho từng cửa sổ, từ cửa sổ bắt đầu ở ngày 0 tới cửa sổ kết thúc ở ngày cuối (<code>n − k + 1</code> giá trị). (Trung vị cửa sổ trượt bằng hai heap của bài, cộng thêm chi phí.)</p><p><b>Lưu ý:</b> JavaScript không có sẵn hàng đợi ưu tiên — hãy tự viết một heap nhị phân nhỏ (bản của bài 6.1/6.2 là đủ).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "a — array of non-negative integers; k — integer, 1 ≤ k ≤ max(1, n).|||a — mảng số nguyên không âm; k — số nguyên, 1 ≤ k ≤ max(1, n).",
+      "outputSpec": "number[] — n − k + 1 minimum costs ([] when n &lt; k).|||number[] — n − k + 1 chi phí nhỏ nhất ([] khi n &lt; k).",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 0 ≤ a[i] ≤ 10⁹ (costs up to ~10¹⁴; long in Java).\nTarget: O(n log n). Sorting each window, or summing |x − m| over each window, is O(n · k).|||0 ≤ n ≤ 2·10⁵; 0 ≤ a[i] ≤ 10⁹ (chi phí tới ~10¹⁴; Java dùng long).\nMục tiêu: O(n log n). Sắp từng cửa sổ, hoặc cộng |x − m| trên từng cửa sổ, là O(n · k).",
+      "examplesJson": [
+        {
+          "input": "windowMeetupCost([40,10,30,70,20,20], 3)",
+          "output": "[30,60,50,50]",
+          "explanation": "[40,10,30] median 30 ⇒ 10+20+0 = 30; [10,30,70] ⇒ 60; [30,70,20] ⇒ 50; [70,20,20] ⇒ 50.|||[40,10,30] trung vị 30 ⇒ 10+20+0 = 30; [10,30,70] ⇒ 60; [30,70,20] ⇒ 50; [70,20,20] ⇒ 50."
+        },
+        {
+          "input": "windowMeetupCost([5,9,1], 1)",
+          "output": "[0,0,0]",
+          "explanation": "k = 1: every window is already equal ⇒ all zeros.|||k = 1: mỗi cửa sổ đã bằng nhau sẵn ⇒ toàn 0."
+        }
+      ],
+      "hintsJson": [
+        "The best common level is the window's median, and Σ|x − m| = m·|low| − Σlow + Σhigh − m·|high| with two heaps and two sums (like the study-group problem).|||Mức chung tốt nhất là trung vị của cửa sổ, và Σ|x − m| = m·|low| − Σlow + Σhigh − m·|high| với hai heap và hai tổng (như bài nhóm học).",
+        "The new part is REMOVING the day that leaves the window. A heap cannot delete from the middle — mark it in a <code>delayed</code> map and throw it away only when it reaches a top (lazy deletion).|||Phần mới là XOÁ ngày rời cửa sổ. Heap không xoá được ở giữa — đánh dấu nó trong map <code>delayed</code> và chỉ vứt đi khi nó lên tới đỉnh (xoá lười).",
+        "Because the heaps now contain dead values, track the sizes and sums of VALID elements yourself, and clean a heap's top every time it may have become a dead value (after a removal and after moving its top).|||Vì trong heap giờ có giá trị chết, hãy tự theo dõi kích thước và tổng của phần tử HỢP LỆ, và dọn đỉnh của một heap mỗi khi nó có thể vừa thành giá trị chết (sau khi xoá và sau khi chuyển đỉnh của nó)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// JavaScript has no PriorityQueue: write a small heap here (push / pop / peek / size).\n\n/**\n * a: number[] — daily stock levels, k: window length\n * returns, for each window of k days, the minimum total |a[d] - level| to make them equal\n */\nfunction windowMeetupCost(a, k) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — two heaps with lazy deletion, plus the valid size and sum of each half.\nclass Heap {\n  constructor(before) { this.a = []; this.before = before; }\n  size() { return this.a.length; }\n  peek() { return this.a[0]; }\n  push(x) {\n    const a = this.a; a.push(x);\n    let i = a.length - 1;\n    while (i > 0) {                       // sift up\n      const p = (i - 1) >> 1;\n      if (!this.before(a[i], a[p])) break;\n      [a[i], a[p]] = [a[p], a[i]]; i = p;\n    }\n  }\n  pop() {\n    const a = this.a, top = a[0], last = a.pop();\n    if (a.length) {\n      a[0] = last;\n      let i = 0;\n      for (;;) {                          // sift down\n        const l = 2 * i + 1, r = l + 1; let m = i;\n        if (l < a.length && this.before(a[l], a[m])) m = l;\n        if (r < a.length && this.before(a[r], a[m])) m = r;\n        if (m === i) break;\n        [a[i], a[m]] = [a[m], a[i]]; i = m;\n      }\n    }\n    return top;\n  }\n}\n\nfunction windowMeetupCost(a, k) {\n  const low = new Heap((x, y) => x > y), high = new Heap((x, y) => x < y);\n  const delayed = new Map();              // value -> how many copies are logically deleted but still inside a heap\n  let lowSize = 0, highSize = 0, lowSum = 0, highSum = 0; // VALID elements only\n  const clean = (h) => {                  // pop deleted values while they sit on top\n    while (h.size() && (delayed.get(h.peek()) || 0) > 0) { const v = h.pop(); delayed.set(v, delayed.get(v) - 1); }\n  };\n  const balance = () => {                 // keep lowSize = highSize or highSize + 1 (low's top = lower median)\n    while (lowSize > highSize + 1) { const v = low.pop(); lowSize--; lowSum -= v; high.push(v); highSize++; highSum += v; clean(low); }\n    while (lowSize < highSize) { const v = high.pop(); highSize--; highSum -= v; low.push(v); lowSize++; lowSum += v; clean(high); }\n  };\n  const out = [];\n  for (let i = 0; i < a.length; i++) {\n    const x = a[i];                       // add the new day\n    if (lowSize === 0 || x <= low.peek()) { low.push(x); lowSize++; lowSum += x; } else { high.push(x); highSize++; highSum += x; }\n    if (i >= k) {                         // remove the day that left the window — lazily\n      const y = a[i - k];\n      delayed.set(y, (delayed.get(y) || 0) + 1);\n      if (y <= low.peek()) { lowSize--; lowSum -= y; if (y === low.peek()) clean(low); }\n      else { highSize--; highSum -= y; if (y === high.peek()) clean(high); }\n    }\n    balance();\n    if (i >= k - 1) {\n      const m = low.peek();\n      out.push(m * lowSize - lowSum + highSum - m * highSize);\n    }\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invariants after each step: every valid value in <code>low</code> ≤ every valid value in <code>high</code>; the valid counts satisfy lowSize ∈ {highSize, highSize + 1}; both tops are valid. Then <code>low</code>'s top is the lower median and the cost is m·lowSize − lowSum + highSum − m·highSize. A leaving value y ≤ low top belongs to the lower half (if it equals the top it is cleaned immediately; if smaller, it stays buried until it surfaces), otherwise to the upper half. Each value is pushed, moved and popped O(1) times amortised ⇒ O(n log n) time, O(n) memory. Without lazy deletion you would need a balanced BST or an indexed heap.</p>",
+      "solutionExplanationHtmlVi": "<p>Bất biến sau mỗi bước: mọi giá trị hợp lệ trong <code>low</code> ≤ mọi giá trị hợp lệ trong <code>high</code>; số lượng hợp lệ thoả lowSize ∈ {highSize, highSize + 1}; cả hai đỉnh đều hợp lệ. Khi đó đỉnh <code>low</code> là trung vị dưới và chi phí là m·lowSize − lowSum + highSum − m·highSize. Giá trị rời đi y ≤ đỉnh dưới thuộc nửa dưới (nếu bằng đỉnh thì được dọn ngay; nếu nhỏ hơn thì nằm vùi tới khi nổi lên), ngược lại thuộc nửa trên. Mỗi giá trị được push, chuyển và pop O(1) lần theo khấu hao ⇒ O(n log n) thời gian, O(n) bộ nhớ. Không có xoá lười thì phải dùng cây tìm kiếm cân bằng hoặc heap có chỉ mục.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: windowMeetupCost([40,10,30,70,20,20], 3)",
+              "vi": "Ca 1"
+            },
+            "goi": "windowMeetupCost([40,10,30,70,20,20], 3)",
+            "mongDoi": [
+              30,
+              60,
+              50,
+              50
+            ],
+            "du": {
+              "args": [
+                [
+                  40,
+                  10,
+                  30,
+                  70,
+                  20,
+                  20
+                ],
+                3
+              ],
+              "mong": [
+                30,
+                60,
+                50,
+                50
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: windowMeetupCost([5,9,1], 1)",
+              "vi": "Ca 2"
+            },
+            "goi": "windowMeetupCost([5,9,1], 1)",
+            "mongDoi": [
+              0,
+              0,
+              0
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  9,
+                  1
+                ],
+                1
+              ],
+              "mong": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Fewer days than k",
+              "vi": "Ít ngày hơn k"
+            },
+            "goi": "windowMeetupCost([1,2], 3)",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                3
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "windowMeetupCost([], 1)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                1
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "windowMeetupCost([8,8,8,8,8], 4)",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  8,
+                  8,
+                  8,
+                  8,
+                  8
+                ],
+                4
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Even window: any level between the middles",
+              "vi": "Cửa sổ chẵn: mức nào giữa hai giá trị giữa cũng được"
+            },
+            "goi": "windowMeetupCost([1,100,1,100,1,100,1], 2)",
+            "mongDoi": [
+              99,
+              99,
+              99,
+              99,
+              99,
+              99
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  100,
+                  1,
+                  100,
+                  1,
+                  100,
+                  1
+                ],
+                2
+              ],
+              "mong": [
+                99,
+                99,
+                99,
+                99,
+                99,
+                99
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Duplicates leaving and entering",
+              "vi": "Giá trị trùng ra vào cửa sổ"
+            },
+            "goi": "windowMeetupCost([5,5,1,5,5,1,1,5], 3)",
+            "mongDoi": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  1,
+                  5,
+                  5,
+                  1,
+                  1,
+                  5
+                ],
+                3
+              ],
+              "mong": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = n",
+              "vi": "k = n"
+            },
+            "goi": "windowMeetupCost([1000000000,0,1000000000,0,1000000000], 5)",
+            "mongDoi": [
+              2000000000
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  0,
+                  1000000000,
+                  0,
+                  1000000000
+                ],
+                5
+              ],
+              "mong": [
+                2000000000
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "windowMeetupCost([3,1,4,1,5,9,2,6,5,3,5,8,9,7,9], 4)",
+            "mongDoi": [
+              5,
+              7,
+              9,
+              11,
+              8,
+              8,
+              6,
+              3,
+              5,
+              9,
+              5,
+              3
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  1,
+                  4,
+                  1,
+                  5,
+                  9,
+                  2,
+                  6,
+                  5,
+                  3,
+                  5,
+                  8,
+                  9,
+                  7,
+                  9
+                ],
+                4
+              ],
+              "mong": [
+                5,
+                7,
+                9,
+                11,
+                8,
+                8,
+                6,
+                3,
+                5,
+                9,
+                5,
+                3
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 days, k = 60 000 (per-window sorting or summing times out)",
+              "vi": "Hiệu năng: 200 000 ngày, k = 60 000 (sắp hay cộng theo từng cửa sổ thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(1000) * 1000 + R(1000); var r = windowMeetupCost(a, 60000); var h = 0; for (var j = 0; j < r.length; j++) h = (h * 31 + r[j] % 1000000007) % 1000000007; return { len: r.length, first: r[0], last: r[r.length - 1], h: h };\n})()",
+            "mongDoi": {
+              "len": 140001,
+              "first": 15070203684,
+              "last": 15014361900,
+              "h": 592416785
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "windowMeetupCost",
+          "kieu": "(int[] a, int k) -> long[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long[] windowMeetupCost(int[] a, int k) {\n        // Write your solution here\n        return new long[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def windowMeetupCost(self, a: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting every window (or keeping a sorted array with <code>splice</code> and summing): O(n · k) ⇒ the 2·10⁵-day check times out.|||Sắp từng cửa sổ (hoặc giữ mảng đã sắp bằng <code>splice</code> rồi cộng): O(n · k) ⇒ kiểm 2·10⁵ ngày hết giờ."
+        },
+        {
+          "loi": "Using <code>heap.size()</code> after lazy deletion: dead values are still inside, so the balance and the cost formula are off.|||Dùng <code>heap.size()</code> sau khi xoá lười: giá trị chết vẫn nằm trong đó, nên việc cân bằng và công thức chi phí bị lệch."
+        },
+        {
+          "loi": "Deciding which side the leaving value is on by searching the heaps: compare it with the low top instead — values ≤ low top are in the lower half.|||Tìm trong heap để biết giá trị rời đi ở bên nào: hãy so với đỉnh heap dưới — giá trị ≤ đỉnh dưới nằm ở nửa dưới."
+        },
+        {
+          "loi": "Using the window average as the level: it minimises squared, not absolute, deviation.|||Dùng trung bình cửa sổ làm mức: nó làm nhỏ nhất độ lệch bình phương, không phải tuyệt đối."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "lazy deletion",
+          "vi": "xoá lười",
+          "giaiThich": "đánh dấu xoá, chỉ loại bỏ khi phần tử lên đỉnh."
+        },
+        {
+          "en": "sliding window median",
+          "vi": "trung vị cửa sổ trượt"
+        },
+        {
+          "en": "amortised",
+          "vi": "khấu hao (tính trung bình trên cả chuỗi thao tác)"
+        }
+      ]
+    }
+  ]
+}

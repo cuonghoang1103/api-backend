@@ -21,6 +21,9 @@ import { hoiVeChu, chamBaiViet, CAC_Y } from '../services/ielts/hoiAI.service.js
 import { chamDich } from '../services/ielts/chamDich.service.js';
 import { dungDe, nopDe, lichSuThi } from '../services/ielts/deThi.service.js';
 import { chamBaiNoi } from '../services/ielts/chamNoi.service.js';
+import { chamNoiNhat } from '../services/ielts/chamNoiNhat.service.js';
+import { docMau } from '../services/ielts/chamNoiNhatThuan.js';
+import rateLimit from 'express-rate-limit';
 import { chamPhatAm } from '../services/ielts/phatAm.service.js';
 import { docGiaSuTheoGiong, docGiong, docNgonNgu, goiGiaSu, hoiGiaSu, troChuyen } from '../services/ielts/goiGiaSu.service.js';
 import { docTo } from '../services/ielts/docTo.service.js';
@@ -245,6 +248,33 @@ router.post('/ai/cham-noi', audioNoi.single('audio'), async (req, res: Response<
       cauHoi: req.body?.cauHoi ? String(req.body.cauHoi) : undefined,
       part: req.body?.part ? String(req.body.part) : undefined,
       muc: req.body?.muc === 'a0' ? 'a0' : undefined,
+    }));
+  } catch (e) { next(e); }
+});
+
+// 🎌 Chấm nói TIẾNG NHẬT (khoá Dekiru, 07/12/2026) — "Thi nói với AI" + khối 🎤 của bài tiếng Nhật.
+// multipart: `audio` (ghi âm) HOẶC `traLoi` (gõ chữ) + `cauHoi`, tuỳ chọn `viHoi`, `mau` (JSON mảng), `tranh`, `bai`.
+// Trần: 40 lượt / 10 phút / người ở đây + trần lượt/ngày + trần token/ngày + trần tiền/ngày (xem chamNoiNhat.service.ts).
+const gioiHanChamNhat = rateLimit({
+  windowMs: 10 * 60_000, max: 40, standardHeaders: true, legacyHeaders: false,
+  keyGenerator: (req: Request) => `u${req.userId ?? 'x'}`,
+  skip: async (req: Request) => laAdmin(req.userId).catch(() => false),
+  message: { success: false, message: 'Bạn nộp chấm hơi nhanh — nghỉ vài phút rồi thử lại nhé.', code: 'RATE_LIMIT_EXCEEDED' },
+});
+router.post('/ai/cham-noi-nhat', gioiHanChamNhat, audioNoi.single('audio'), async (req, res: Response<ApiResponse>, next) => {
+  try {
+    const f = req.file;
+    const bai = Number(req.body?.bai);
+    ok(res, await chamNoiNhat(uid(req), {
+      audio: f?.buffer?.length ? f.buffer : undefined,
+      filename: f?.originalname || 'noi.webm',
+      mimetype: f?.mimetype || 'audio/webm',
+      traLoi: req.body?.traLoi ? String(req.body.traLoi) : undefined,
+      cauHoi: req.body?.cauHoi ? String(req.body.cauHoi) : undefined,
+      viHoi: req.body?.viHoi ? String(req.body.viHoi) : undefined,
+      mau: docMau(req.body?.mau),
+      tranh: req.body?.tranh ? String(req.body.tranh) : undefined,
+      bai: Number.isInteger(bai) && bai >= 1 && bai <= 60 ? bai : undefined,
     }));
   } catch (e) { next(e); }
 });

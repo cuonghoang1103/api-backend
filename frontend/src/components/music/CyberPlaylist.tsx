@@ -1,15 +1,24 @@
 'use client';
 
+/**
+ * Danh sách bài của trang /music: Tất cả · Đã thích · Nghe nhiều · Lịch sử · Thống kê.
+ *
+ * 08/12/2026: nhãn tiếng Việt (bỏ chữ "cyber" vô nghĩa kiểu SYS.INFO / ENGINE ZUSTAND), tên bài
+ * dài hiện 2 dòng + tooltip, bài chưa rõ thời lượng thì ẩn (không hiện "0:00"), nút thao tác
+ * không còn chiếm chỗ của tên bài trên máy tính, menu "⋯" gọn cho điện thoại, và thao tác ADMIN
+ * ngay tại chỗ: "Lưu về R2" + "Xoá" (hộp xác nhận của web) — máy chủ kiểm vai trò (useNhacAdmin).
+ */
 import { useState, useRef, useEffect, useMemo, useCallback, type Dispatch, type SetStateAction } from 'react';
 import { motion } from 'framer-motion';
-import { Plus, ListPlus, CornerDownLeft, Heart, Flame, Clock, Download, Loader2 } from 'lucide-react';
-import { useQueryClient } from '@tanstack/react-query';
+import {
+  Plus, ListPlus, CornerDownLeft, Heart, Flame, Clock, Loader2, BarChart3, ListMusic,
+  CloudUpload, Trash2, MoreHorizontal, Youtube, Search, X,
+} from 'lucide-react';
 import { useMusicStore } from '@/store/musicStore';
 import { usePlaylistStore } from '@/store/playlistStore';
 import { useAuthStore } from '@/store/authStore';
-import { useAddToQueue, useLikedTrackIds, useLikedTracks, useToggleLike, useMostPlayedTracks, musicKeys } from '@/hooks/useMusicQueries';
-import { musicApi } from '@/lib/api';
-import { isYouTubeUrl } from '@/lib/youtube-player';
+import { useAddToQueue, useLikedTracks, useToggleLike, useMostPlayedTracks } from '@/hooks/useMusicQueries';
+import { useNhacAdmin, useNhacAdminStore, daLuuR2, laBaiYouTube } from '@/hooks/useNhacAdmin';
 import { toast } from 'sonner';
 import type { Track } from '@/types';
 
@@ -25,38 +34,58 @@ const C = {
   glow: 'rgba(139,92,246,0.2)',
   text: '#f8fafc',
   textSecondary: '#94a3b8',
-  textMuted: '#64748b',
-  glassBg: 'rgba(15,23,42,0.75)',
-  glassBgLight: 'rgba(20,15,40,0.6)',
+  textMuted: '#8a94a8',
+  glassBg: 'rgba(15,23,42,0.78)',
   border: 'rgba(139,92,246,0.15)',
   cardBgHover: 'rgba(139,92,246,0.08)',
   activeBg: 'rgba(139,92,246,0.12)',
 };
 
-function parseDuration(d: string | number | undefined): number {
-  if (!d && d !== 0) return 0;
-  if (typeof d === 'number') return d;
-  if (typeof d === 'string' && d.includes(':')) {
-    const parts = d.split(':').map(Number);
-    return parts[0] * 60 + (parts[1] || 0);
-  }
-  return Number(d) || 0;
+function giayCua(t: Pick<Track, 'duration' | 'durationSeconds'>): number {
+  if (t.durationSeconds && Number.isFinite(t.durationSeconds)) return t.durationSeconds;
+  const d = t.duration;
+  if (!d) return 0;
+  const p = d.split(':').map(Number);
+  if (p.some((x) => !Number.isFinite(x))) return 0;
+  return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p[0] || 0;
 }
 
-function formatTotal(s: number): string {
+function tongThoiGian(s: number): string {
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
-  if (h > 0) return `${h}h ${m}m`;
-  return `${m}m`;
+  return h > 0 ? `${h} giờ ${m} phút` : `${m} phút`;
 }
 
-// Phase 2a: which tab + sort the playlist is showing
-type PlaylistView = 'tracks' | 'liked' | 'history' | 'most-played' | 'info';
+function boDau(s: string): string {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+}
+
+function khop(t: Track, q: string): boolean {
+  return boDau(t.title).includes(q) || boDau(t.artist).includes(q);
+}
+
+type Tab = 'tracks' | 'liked' | 'history' | 'most-played' | 'info';
+
+const TABS: ReadonlyArray<{ key: Tab; label: string; icon: typeof Heart }> = [
+  { key: 'tracks', label: 'Tất cả', icon: ListMusic },
+  { key: 'liked', label: 'Đã thích', icon: Heart },
+  { key: 'most-played', label: 'Nghe nhiều', icon: Flame },
+  { key: 'history', label: 'Lịch sử', icon: Clock },
+  { key: 'info', label: 'Thống kê', icon: BarChart3 },
+];
+
+const TIEU_DE: Record<Tab, string> = {
+  tracks: 'Tất cả bài hát',
+  liked: 'Bài đã thích',
+  'most-played': 'Nghe nhiều nhất',
+  history: 'Nghe gần đây',
+  info: 'Thống kê thư viện',
+};
 
 export default function CyberPlaylist() {
   const {
     tracks, currentTrack, isPlaying, playTrackAtIndex,
-    allTracks, savedAllTracks, restoreAllTracks, recentlyPlayed,
+    savedAllTracks, restoreAllTracks, recentlyPlayed,
     playNext, addToManualQueue,
     likedIds, toggleLike,
   } = useMusicStore();
@@ -64,702 +93,363 @@ export default function CyberPlaylist() {
   const addToQueueApi = useAddToQueue();
   const toggleLikeApi = useToggleLike();
 
-  // Phase 2a: server-hydrated lists — auth-gated: /music/likes and
-  // /music/play-counts are per-user endpoints that 401 for guests, and the
-  // playlist mounts on every /music visit (audit 2026-07-05). Guests keep
-  // the local Zustand likes/history exactly as before.
+  // Danh sách theo người (thích / nghe nhiều) chỉ gọi khi đã đăng nhập — khách nhận 401 (audit 05/07).
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const user = useAuthStore((s) => s.user);
-  // Admin gate for the "Download to site" button (backend also enforces
-  // requireRole('ADMIN')). Mirrors SocialSidebar's admin check.
-  const isAdmin = !!(user as any)?.roles?.some((r: string) =>
-    ['admin', 'ADMIN', 'ROLE_ADMIN', 'SUPER_ADMIN'].includes(r),
-  );
-  const queryClient = useQueryClient();
-  // Which track is currently being extracted → R2 (spinner on its button).
-  const [downloadingId, setDownloadingId] = useState<string | number | null>(null);
+  const { laAdmin, luuVeR2, yeuCauXoa } = useNhacAdmin();
+  const viec = useNhacAdminStore((s) => s.viec);
   const { data: serverLikedTracks = [] } = useLikedTracks(isAuthenticated, 200);
   const { data: serverMostPlayed = [] } = useMostPlayedTracks(isAuthenticated, 50);
 
-  // Hydrate likedIds / likedTracks from the server snapshot.
-  // Phase 2a: keep the Zustand mirror in sync without spamming
-  // refetches. We do this in an effect so the hook-driven data
-  // (which updates on cache invalidation) flows into the store
-  // and the rest of the UI can read it synchronously.
   const hydrateLikedFromServer = useMusicStore((s) => s.hydrateLikedFromServer);
   useEffect(() => {
-    // Derive IDs from serverLikedTracks (so we always have both)
     const ids = serverLikedTracks.map((t) => Number(t.id)).filter(Number.isFinite);
     hydrateLikedFromServer(ids, serverLikedTracks);
   }, [serverLikedTracks, hydrateLikedFromServer]);
 
   const [search, setSearch] = useState('');
-  // Phase 2b: tracklist sort. 'added' keeps the original order.
   const [sortBy, setSortBy] = useState<'added' | 'title' | 'artist' | 'duration'>('added');
-  const [activeTab, setActiveTab] = useState<PlaylistView>('tracks');
+  const [chiChuaR2, setChiChuaR2] = useState(false);
+  const [activeTab, setActiveTab] = useState<Tab>('tracks');
   const [imgError, setImgError] = useState(false);
   const [failedThumbs, setFailedThumbs] = useState<Set<string>>(new Set());
-  // Track the previous track id so we can clear failedThumbs when
-  // the user switches to a brand-new track (otherwise the previous
-  // track's broken-thumb state would keep its cover hidden until a
-  // page reload — the symptom the user described as "reload to see
-  // the YouTube cover").
-  const prevTrackIdRef = useRef<string | null>(null);
-  useEffect(() => {
-    const id = tracks[0]?.id ?? null;
-    if (prevTrackIdRef.current !== null && prevTrackIdRef.current !== id) {
-      // The first listed track changed — its `failedThumbs` entry
-      // is no longer relevant and would otherwise hide the cover.
-      setFailedThumbs((prev) => {
-        if (!prev.has(id as string)) return prev;
-        const next = new Set(prev);
-        next.delete(id as string);
-        return next;
-      });
-    }
-    prevTrackIdRef.current = id;
-  }, [tracks]);
 
-  // ── Debounced search ──────────────────────────────────────────────
+  // ── Lọc (debounce 200 ms) ──────────────────────────────────────────
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [debouncedSearch, setDebouncedSearch] = useState('');
-
   const handleSearchChange = useCallback((value: string) => {
     setSearch(value);
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
-      setDebouncedSearch(value);
-    }, 300);
+    debounceRef.current = setTimeout(() => setDebouncedSearch(value), 200);
   }, []);
+  useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current); }, []);
 
-  useEffect(() => {
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, []);
+  const q = boDau(debouncedSearch.trim());
 
-  // ── Memoized derived values ────────────────────────────────────────
+  const soChuaR2 = useMemo(() => tracks.filter(laBaiYouTube).length, [tracks]);
+
   const filteredTracks = useMemo(() => {
-    const q = debouncedSearch.toLowerCase();
-    const base = debouncedSearch
-      ? tracks.filter(
-          (track) =>
-            track.title.toLowerCase().includes(q) ||
-            track.artist.toLowerCase().includes(q),
-        )
-      : tracks;
+    let base = q ? tracks.filter((t) => khop(t, q)) : tracks;
+    if (chiChuaR2) base = base.filter(laBaiYouTube);
     if (sortBy === 'added') return base;
-    // Copy before sort so we never mutate the source array / store.
     const sorted = [...base];
-    if (sortBy === 'title') {
-      sorted.sort((a, b) => a.title.localeCompare(b.title));
-    } else if (sortBy === 'artist') {
-      sorted.sort((a, b) => a.artist.localeCompare(b.artist));
-    } else if (sortBy === 'duration') {
-      sorted.sort((a, b) => parseDuration(a.duration) - parseDuration(b.duration));
-    }
+    if (sortBy === 'title') sorted.sort((a, b) => a.title.localeCompare(b.title, 'vi'));
+    else if (sortBy === 'artist') sorted.sort((a, b) => a.artist.localeCompare(b.artist, 'vi'));
+    else if (sortBy === 'duration') sorted.sort((a, b) => giayCua(a) - giayCua(b));
     return sorted;
-  }, [tracks, debouncedSearch, sortBy]);
+  }, [tracks, q, sortBy, chiChuaR2]);
 
   const filteredLikedTracks = useMemo(() => {
-    // Safe-guard against server returning null/empty
     const safe = Array.isArray(serverLikedTracks) ? serverLikedTracks : [];
-    if (!debouncedSearch) return safe;
-    const q = debouncedSearch.toLowerCase();
-    return safe.filter(
-      (track) =>
-        track.title.toLowerCase().includes(q) ||
-        track.artist.toLowerCase().includes(q),
-    );
-  }, [serverLikedTracks, debouncedSearch]);
+    return q ? safe.filter((t) => khop(t, q)) : safe;
+  }, [serverLikedTracks, q]);
 
   const filteredMostPlayed = useMemo(() => {
     const safe = Array.isArray(serverMostPlayed) ? serverMostPlayed : [];
-    if (!debouncedSearch) return safe;
-    const q = debouncedSearch.toLowerCase();
-    return safe.filter(
-      (track) =>
-        track.title.toLowerCase().includes(q) ||
-        track.artist.toLowerCase().includes(q),
-    );
-  }, [serverMostPlayed, debouncedSearch]);
+    return q ? safe.filter((t) => khop(t, q)) : safe;
+  }, [serverMostPlayed, q]);
 
-  const totalDuration = useMemo(
-    () => tracks.reduce((acc, t) => acc + parseDuration(t.duration), 0),
-    [tracks],
-  );
+  const thongKe = useMemo(() => {
+    let tong = 0; let r2 = 0; let yt = 0; let khongRo = 0;
+    for (const t of tracks) {
+      const g = giayCua(t);
+      tong += g;
+      if (!g) khongRo += 1;
+      if (daLuuR2(t)) r2 += 1; else if (laBaiYouTube(t)) yt += 1;
+    }
+    return { tong, r2, yt, khongRo };
+  }, [tracks]);
 
-  // ── Track action handlers ─────────────────────────────────────────
-  const handlePlayTrack = useCallback(
-    (track: Track) => {
-      const state = useMusicStore.getState();
-      // Clicking the currently playing track toggles play/pause — no restart.
-      if (state.currentTrack?.id === track.id) {
-        state.togglePlay();
-        return;
-      }
-      // Match by id, NOT reference: history rows come from `recentlyPlayed`,
-      // which rebuilds fresh objects on reload, so `indexOf(track)` returned
-      // -1 and the click did nothing. Fall back to a direct play when the
-      // track isn't in the current playlist (same as handlePlayLikedTrack).
-      const idx = tracks.findIndex((t) => t.id === track.id);
-      if (idx >= 0) {
-        playTrackAtIndex(idx);
-      } else {
-        state.playTrack(track);
-      }
-    },
-    [tracks, playTrackAtIndex],
-  );
+  // ── Thao tác ───────────────────────────────────────────────────────
+  const handlePlayTrack = useCallback((track: Track) => {
+    const state = useMusicStore.getState();
+    // Bấm vào bài đang phát ⇒ tạm dừng/phát tiếp, không phát lại từ đầu.
+    if (state.currentTrack?.id === track.id) { state.togglePlay(); return; }
+    // So theo id, KHÔNG theo tham chiếu: dòng lịch sử dựng lại object mới sau khi tải lại trang.
+    const idx = tracks.findIndex((t) => t.id === track.id);
+    if (idx >= 0) playTrackAtIndex(idx);
+    else state.playTrack(track);
+  }, [tracks, playTrackAtIndex]);
 
-  const handleAddToPlaylist = useCallback(
-    (track: Track) => {
-      setPendingTrack(track);
-      openDrawer();
-    },
-    [setPendingTrack, openDrawer],
-  );
+  const handleAddToPlaylist = useCallback((track: Track) => {
+    setPendingTrack(track);
+    openDrawer();
+  }, [setPendingTrack, openDrawer]);
 
-  // Cyber Phase 1: queue actions. Local Zustand mirror is the
-  // source of truth for instant UX; the server hook is a best-effort
-  // sync for cross-device persistence.
-  const handlePlayNext = useCallback(
-    (track: Track) => {
-      playNext(track);
-      const numericId = Number(track.id);
-      if (Number.isFinite(numericId) && numericId > 0) {
-        addToQueueApi.mutate({ trackId: numericId, intent: 'next' });
-      }
-      toast.success(`"${track.title}" will play next`);
-    },
-    [playNext, addToQueueApi],
-  );
+  const handlePlayNext = useCallback((track: Track) => {
+    playNext(track);
+    const numericId = Number(track.id);
+    if (Number.isFinite(numericId) && numericId > 0 && isAuthenticated) addToQueueApi.mutate({ trackId: numericId, intent: 'next' });
+    toast.success(`“${track.title}” sẽ phát tiếp theo`);
+  }, [playNext, addToQueueApi, isAuthenticated]);
 
-  const handleAddToQueue = useCallback(
-    (track: Track) => {
-      addToManualQueue(track);
-      const numericId = Number(track.id);
-      if (Number.isFinite(numericId) && numericId > 0) {
-        addToQueueApi.mutate({ trackId: numericId, intent: 'queue' });
-      }
-      toast.success(`Added "${track.title}" to queue`);
-    },
-    [addToManualQueue, addToQueueApi],
-  );
+  const handleAddToQueue = useCallback((track: Track) => {
+    addToManualQueue(track);
+    const numericId = Number(track.id);
+    if (Number.isFinite(numericId) && numericId > 0 && isAuthenticated) addToQueueApi.mutate({ trackId: numericId, intent: 'queue' });
+    toast.success(`Đã thêm “${track.title}” vào hàng đợi`);
+  }, [addToManualQueue, addToQueueApi, isAuthenticated]);
 
-  // Download a YouTube track's audio to R2 (admin only). Once stored, the
-  // row becomes an <audio>-backed track → plays in the background / with
-  // the screen locked on mobile. Extraction is server-side (yt-dlp+ffmpeg)
-  // and can take 10-60s, so we show a spinner and a loading toast.
-  const handleDownloadToSite = useCallback(
-    async (track: Track) => {
-      const numericId = Number(track.id);
-      if (!Number.isFinite(numericId) || numericId <= 0) {
-        toast('Bài này đang được lưu — thử lại sau giây lát');
-        return;
-      }
-      if (downloadingId != null) {
-        toast('Đang tải một bài khác về, đợi xong đã nhé');
-        return;
-      }
-      setDownloadingId(track.id);
-      const toastId = toast.loading(`Đang tải "${track.title}" về site…`);
-      try {
-        const res = await musicApi.downloadToSite(numericId);
-        const updated = (res?.data?.data ?? null) as
-          | { id?: number; localPath?: string; audioUrl?: string; coverImage?: string }
-          | null;
-        toast.success('Đã tải về site — giờ nghe nền / khoá màn hình được', { id: toastId });
-        // Patch the track in-place so the row immediately switches to its
-        // R2 source and the download button hides. A plain refetch won't
-        // do it: setTracks no-ops on a same-id/length list, so the store
-        // would keep the old YouTube audioUrl.
-        if (updated?.id != null) {
-          useMusicStore.setState((s) => {
-            const patch = (t: Track) =>
-              Number(t.id) === Number(updated.id)
-                ? {
-                    ...t,
-                    localPath: updated.localPath ?? t.localPath,
-                    audioUrl: updated.audioUrl ?? '',
-                    coverImage: updated.coverImage ?? t.coverImage,
-                  }
-                : t;
-            return {
-              tracks: s.tracks.map(patch),
-              allTracks: s.allTracks.map(patch),
-              savedAllTracks: s.savedAllTracks.map(patch),
-              queue: s.queue.map(patch),
-            };
-          });
-        }
-        queryClient.invalidateQueries({ queryKey: musicKeys.tracks() });
-      } catch (e: any) {
-        toast.error(
-          e?.response?.data?.message || e?.userFriendlyMessage || 'Tải nhạc thất bại',
-          { id: toastId },
-        );
-      } finally {
-        setDownloadingId(null);
-      }
-    },
-    [downloadingId, queryClient],
-  );
-
-  // Cyber Phase 2a: like/unlike toggle (optimistic via store).
-  // Fire-and-forget: server errors surface via React Query, but
-  // the optimistic update already gave the user instant feedback.
-  const handleToggleLike = useCallback(
-    (track: Track) => {
-      const numericId = Number(track.id);
-      if (!Number.isFinite(numericId) || numericId <= 0) {
-        // A just-searched YouTube track still has a transient `yt-<id>`
-        // id (no server row yet — it's persisted in the background and
-        // gets a numeric id on the next tracks refetch). Liking it now
-        // would corrupt likedIds with a bogus -1 entry, so we no-op and
-        // let the user like it once it has a real id.
-        toast('Bài này đang được lưu — thử lại sau giây lát');
-        return;
-      }
-      // Optimistic local flip first.
-      const isCurrentlyLiked = Array.isArray(likedIds) && likedIds.includes(numericId);
-      toggleLike(numericId, track);
-      toggleLikeApi.mutate(
-        { trackId: numericId, intent: isCurrentlyLiked ? 'unlike' : 'like' },
-        {
-          onError: () => {
-            // Revert on error.
-            toggleLike(numericId, track);
-            toast.error('Could not update like — try again');
-          },
+  const handleToggleLike = useCallback((track: Track) => {
+    if (!isAuthenticated) { toast('Đăng nhập để lưu bài đã thích'); return; }
+    const numericId = Number(track.id);
+    if (!Number.isFinite(numericId) || numericId <= 0) {
+      // Bài YouTube vừa tìm còn id tạm `yt-…` (dòng thư viện đang được ghi nền).
+      toast('Bài này đang được lưu vào thư viện — thử lại sau giây lát');
+      return;
+    }
+    const isCurrentlyLiked = Array.isArray(likedIds) && likedIds.includes(numericId);
+    toggleLike(numericId, track);
+    toggleLikeApi.mutate(
+      { trackId: numericId, intent: isCurrentlyLiked ? 'unlike' : 'like' },
+      {
+        onError: () => {
+          toggleLike(numericId, track);
+          toast.error('Chưa cập nhật được — thử lại nhé');
         },
-      );
-    },
-    [likedIds, toggleLike, toggleLikeApi],
+      },
+    );
+  }, [likedIds, toggleLike, toggleLikeApi, isAuthenticated]);
+
+  const renderRows = (list: Track[], opts: { badge?: (t: Track) => string; dimmed?: boolean; noIndex?: boolean } = {}) => (
+    <div className="space-y-0.5">
+      {list.map((track, idx) => (
+        <CyberTrackItem
+          key={`${track.id}-${opts.noIndex ? idx : ''}`}
+          track={track}
+          index={opts.noIndex ? -1 : idx}
+          isActive={currentTrack?.id === track.id}
+          isPlaying={currentTrack?.id === track.id && isPlaying}
+          liked={Array.isArray(likedIds) && likedIds.includes(Number(track.id))}
+          badge={opts.badge?.(track)}
+          onPlay={() => handlePlayTrack(track)}
+          onAddToPlaylist={() => handleAddToPlaylist(track)}
+          onPlayNext={() => handlePlayNext(track)}
+          onAddToQueue={() => handleAddToQueue(track)}
+          onToggleLike={() => handleToggleLike(track)}
+          onLuuR2={laAdmin && laBaiYouTube(track) ? () => void luuVeR2(track) : undefined}
+          onXoa={laAdmin && Number(track.id) > 0 ? () => yeuCauXoa(track) : undefined}
+          dangLuu={viec?.khoa === String(track.id)}
+          khoaLuu={!!viec}
+          dimmed={opts.dimmed}
+          failedThumbs={failedThumbs}
+          setFailedThumbs={setFailedThumbs}
+        />
+      ))}
+    </div>
   );
 
-  const handlePlayLikedTrack = useCallback(
-    (track: Track) => {
-      const idx = tracks.findIndex((t) => t.id === track.id);
-      if (idx >= 0) {
-        playTrackAtIndex(idx);
-      } else {
-        // Liked track is in store but not in current playlist —
-        // play it via direct setCurrent + play.
-        const state = useMusicStore.getState();
-        state.playTrack(track);
-      }
-    },
-    [tracks, playTrackAtIndex],
+  const Rong = ({ icon: Icon, chu, phu }: { icon: typeof Heart; chu: string; phu?: string }) => (
+    <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
+      <Icon className="mb-2 h-10 w-10" style={{ color: C.textMuted, opacity: 0.35 }} aria-hidden />
+      <p className="mt-2 text-sm" style={{ color: C.textSecondary }}>{chu}</p>
+      {phu && <p className="mt-1 text-xs" style={{ color: C.textMuted }}>{phu}</p>}
+    </div>
   );
 
-  const handlePlayMostPlayedTrack = useCallback(
-    (track: Track) => handlePlayLikedTrack(track),
-    [handlePlayLikedTrack],
-  );
+  const phuDe = activeTab === 'liked'
+    ? `${serverLikedTracks.length} bài`
+    : activeTab === 'most-played'
+      ? `${serverMostPlayed.length} bài, xếp theo lượt nghe của bạn`
+      : activeTab === 'history'
+        ? `${recentlyPlayed.length} bài gần nhất`
+        : `${tracks.length} bài · ${tongThoiGian(thongKe.tong)}`;
 
   return (
-    <div
-      className="rounded-3xl overflow-hidden"
-      style={{
-        background: C.glassBg,
-        backdropFilter: 'blur(32px)',
-        border: `1px solid ${C.border}`,
-      }}
-    >
-      {/* Accent line */}
-      <div
-        className="h-0.5 w-full"
-        style={{
-          background: `linear-gradient(90deg, ${C.primary}, ${C.secondary}, ${C.accent})`,
-        }}
-      />
+    <div className="overflow-hidden rounded-3xl" style={{ background: C.glassBg, backdropFilter: 'blur(32px)', border: `1px solid ${C.border}` }}>
+      <div className="h-0.5 w-full" style={{ background: `linear-gradient(90deg, ${C.primary}, ${C.secondary}, ${C.accent})` }} />
 
-      <div className="p-5">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-4">
-          <motion.div
-            className="w-14 h-14 rounded-2xl overflow-hidden shrink-0"
-            style={{
-              background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`,
-              boxShadow: `0 0 30px ${C.glow}`,
-            }}
-            whileHover={{ scale: 1.05, rotate: 2 }}
+      <div className="p-4 sm:p-5">
+        {/* Đầu khung */}
+        <div className="mb-4 flex items-center gap-3">
+          <div
+            className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl"
+            style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`, boxShadow: `0 0 30px ${C.glow}` }}
           >
             {isSafeUrl(tracks[0]?.coverImage) && !imgError ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={tracks[0].coverImage}
-                alt="Playlist"
-                className="object-cover w-full h-full"
-                style={{ width: 56, height: 56 }}
-                onError={() => setImgError(true)}
-              />
+              <img src={tracks[0].coverImage} alt="" className="h-full w-full object-cover" onError={() => setImgError(true)} />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5">
-                  <path d="M9 18V5l12-2v13" />
-                  <circle cx="6" cy="18" r="3" />
-                  <circle cx="18" cy="16" r="3" />
-                </svg>
-              </div>
+              <div className="flex h-full w-full items-center justify-center"><ListMusic className="h-7 w-7 text-white/70" aria-hidden /></div>
             )}
-          </motion.div>
+          </div>
           <div className="min-w-0 flex-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest" style={{ color: C.primary }}>
-              Neural Playlist
-            </span>
-            <h2 className="text-base font-bold font-mono truncate mt-0.5" style={{ color: C.text }}>
-              {activeTab === 'liked'
-                ? 'LIKED_SIGNALS'
-                : activeTab === 'most-played'
-                  ? 'NEURAL_HOT_PATH'
-                  : activeTab === 'history'
-                    ? 'RECENT_SIGNALS'
-                    : 'FULL_TRACKLIST'}
-            </h2>
-            <p className="text-[11px] font-mono" style={{ color: C.textMuted }}>
-              {activeTab === 'liked'
-                ? `${serverLikedTracks.length} liked`
-                : activeTab === 'most-played'
-                  ? `${serverMostPlayed.length} tracks ranked by plays`
-                  : activeTab === 'history'
-                    ? `${recentlyPlayed.length} signals logged`
-                    : `${tracks.length} tracks | ${formatTotal(totalDuration)}`}
-            </p>
+            <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: C.primary }}>Thư viện nhạc</span>
+            <h2 className="mt-0.5 truncate text-base font-bold" style={{ color: C.text }}>{TIEU_DE[activeTab]}</h2>
+            <p className="text-[11px]" style={{ color: C.textMuted }}>{phuDe}</p>
           </div>
         </div>
 
-        {/* Tab bar — Phase 2a: now includes LIKED + MOST_PLAYED */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {([
-            { key: 'tracks', label: 'TRACKS', icon: null },
-            { key: 'liked', label: 'LIKED', icon: Heart },
-            { key: 'most-played', label: 'HOT', icon: Flame },
-            { key: 'history', label: 'HISTORY', icon: Clock },
-            { key: 'info', label: 'SYS.INFO', icon: null },
-          ] as const).map(({ key, label, icon: Icon }) => {
+        {/* Thanh tab */}
+        <div className="-mx-1 mb-4 flex gap-1.5 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Chọn danh sách">
+          {TABS.map(({ key, label, icon: Icon }) => {
             const isActive = activeTab === key;
             return (
-              <motion.button
+              <button
                 key={key}
-                whileTap={{ scale: 0.95 }}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveTab(key)}
-                className="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all flex items-center gap-1.5"
+                className="flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all"
                 style={{
-                  background: isActive ? `${C.primary}20` : 'rgba(255,255,255,0.03)',
-                  border: `1px solid ${isActive ? `${C.primary}50` : C.border}`,
-                  color: isActive ? C.primary : C.textMuted,
+                  background: isActive ? `${C.primary}22` : 'rgba(255,255,255,0.03)',
+                  border: `1px solid ${isActive ? `${C.primary}55` : C.border}`,
+                  color: isActive ? '#c4b5fd' : C.textMuted,
                 }}
               >
-                {Icon && <Icon className="w-3 h-3" />}
+                <Icon className="h-3.5 w-3.5" aria-hidden />
                 {label}
-              </motion.button>
+              </button>
             );
           })}
         </div>
 
-        {/* Search — visible on track-listing tabs */}
+        {/* Lọc trong danh sách */}
         {(activeTab === 'tracks' || activeTab === 'liked' || activeTab === 'most-played') && (
           <div className="relative mb-3">
-            <svg
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-              viewBox="0 0 24 24" fill="none" stroke={C.textMuted} strokeWidth="2"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2" style={{ color: C.textMuted }} aria-hidden />
             <input
               type="text"
-              placeholder="Search matrix..."
+              placeholder="Lọc theo tên bài hoặc ca sĩ…"
+              aria-label="Lọc danh sách bài"
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm font-mono outline-none transition-all"
-              style={{
-                background: 'rgba(255,255,255,0.04)',
-                border: `1px solid ${C.border}`,
-                color: C.text,
-              }}
-              onFocus={(e) => { (e.target as HTMLElement).style.borderColor = C.primary; }}
-              onBlur={(e) => { (e.target as HTMLElement).style.borderColor = C.border; }}
+              className="w-full rounded-xl py-2.5 pl-10 pr-9 text-sm outline-none transition-colors focus:border-violet-500"
+              style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${C.border}`, color: C.text }}
             />
+            {search && (
+              <button type="button" aria-label="Xoá bộ lọc" onClick={() => handleSearchChange('')} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 hover:bg-white/10" style={{ color: C.textMuted }}>
+                <X className="h-3.5 w-3.5" aria-hidden />
+              </button>
+            )}
           </div>
         )}
 
-        {/* Sort control (Phase 2b) — tracks tab only */}
+        {/* Sắp xếp + lọc admin */}
         {activeTab === 'tracks' && (
-          <div className="flex items-center gap-1.5 mb-3 flex-wrap">
-            <span className="text-[10px] font-mono uppercase tracking-wider mr-1" style={{ color: C.textMuted }}>
-              SORT
-            </span>
+          <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[11px]" style={{ color: C.textMuted }}>Xếp theo</span>
             {([
-              { key: 'added', label: 'ADDED' },
-              { key: 'title', label: 'TITLE' },
-              { key: 'artist', label: 'ARTIST' },
-              { key: 'duration', label: 'TIME' },
+              { key: 'added', label: 'Mới thêm' },
+              { key: 'title', label: 'Tên bài' },
+              { key: 'artist', label: 'Ca sĩ' },
+              { key: 'duration', label: 'Thời lượng' },
             ] as const).map(({ key, label }) => {
               const isActive = sortBy === key;
               return (
                 <button
                   key={key}
+                  type="button"
+                  aria-pressed={isActive}
                   onClick={() => setSortBy(key)}
-                  className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all"
+                  className="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all"
                   style={{
                     background: isActive ? `${C.secondary}20` : 'rgba(255,255,255,0.03)',
-                    border: `1px solid ${isActive ? `${C.secondary}50` : C.border}`,
-                    color: isActive ? C.secondary : C.textMuted,
+                    border: `1px solid ${isActive ? `${C.secondary}55` : C.border}`,
+                    color: isActive ? '#67e8f9' : C.textMuted,
                   }}
                 >
                   {label}
                 </button>
               );
             })}
+            {laAdmin && soChuaR2 > 0 && (
+              <button
+                type="button"
+                aria-pressed={chiChuaR2}
+                onClick={() => setChiChuaR2((v) => !v)}
+                className="ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
+                style={{
+                  background: chiChuaR2 ? 'rgba(239,68,68,0.18)' : 'rgba(255,255,255,0.03)',
+                  border: `1px solid ${chiChuaR2 ? 'rgba(239,68,68,0.45)' : C.border}`,
+                  color: chiChuaR2 ? '#fca5a5' : C.textMuted,
+                }}
+                title="Chỉ hiện bài còn phát qua YouTube (chưa lưu về R2)"
+              >
+                <Youtube className="h-3 w-3" aria-hidden /> Chưa lưu R2 · {soChuaR2}
+              </button>
+            )}
           </div>
         )}
 
-        {/* All tracks pill */}
         {activeTab === 'tracks' && savedAllTracks.length > 0 && (
           <motion.button
+            type="button"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             whileTap={{ scale: 0.97 }}
             onClick={restoreAllTracks}
-            className="mb-3 py-1.5 px-3 rounded-xl text-xs font-mono flex items-center gap-1.5"
-            style={{
-              background: `${C.secondary}20`,
-              border: `1px solid ${C.secondary}40`,
-              color: C.secondary,
-            }}
+            className="mb-3 flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs"
+            style={{ background: `${C.secondary}20`, border: `1px solid ${C.secondary}40`, color: '#67e8f9' }}
           >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="8" y1="6" x2="21" y2="6" />
-              <line x1="8" y1="12" x2="21" y2="12" />
-              <line x1="8" y1="18" x2="21" y2="18" />
-              <line x1="3" y1="6" x2="3.01" y2="6" />
-              <line x1="3" y1="12" x2="3.01" y2="12" />
-              <line x1="3" y1="18" x2="3.01" y2="18" />
-            </svg>
-            ALL {savedAllTracks.length} TRACKS
+            <ListMusic className="h-3.5 w-3.5" aria-hidden /> Quay về toàn bộ {savedAllTracks.length} bài
           </motion.button>
         )}
       </div>
 
-      {/* Track list (TRACKS tab) */}
-      {activeTab === 'tracks' && (
-        <div
-          className="overflow-y-auto px-3 pb-3"
-          style={{
-            maxHeight: '460px',
-            scrollbarWidth: 'thin',
-            scrollbarColor: `${C.primary}40 transparent`,
-          }}
-        >
-          {filteredTracks.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 px-4">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke={C.primary} strokeWidth="1" opacity="0.3">
-                <path d="M9 18V5l12-2v13" />
-                <circle cx="6" cy="18" r="3" />
-                <circle cx="18" cy="16" r="3" />
-              </svg>
-              <p className="text-sm font-mono mt-3" style={{ color: C.textMuted }}>
-                {search ? 'Signal not found' : 'Matrix empty'}
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-0.5">
-              {filteredTracks.map((track, idx) => (
-                <CyberTrackItem
-                  key={track.id}
-                  track={track}
-                  index={idx}
-                  isActive={currentTrack?.id === track.id}
-                  isPlaying={currentTrack?.id === track.id && isPlaying}
-                  liked={Array.isArray(likedIds) && likedIds.includes(Number(track.id))}
-                  onPlay={() => handlePlayTrack(track)}
-                  onAddToPlaylist={() => handleAddToPlaylist(track)}
-                  onPlayNext={() => handlePlayNext(track)}
-                  onAddToQueue={() => handleAddToQueue(track)}
-                  onToggleLike={() => handleToggleLike(track)}
-                  onDownloadToSite={isAdmin ? () => handleDownloadToSite(track) : undefined}
-                  downloading={downloadingId === track.id}
-                  colors={C}
-                  failedThumbs={failedThumbs}
-                  setFailedThumbs={setFailedThumbs}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      {/* Danh sách */}
+      <div
+        className="overflow-y-auto px-2 pb-3 sm:px-3"
+        style={{ maxHeight: 'min(62vh, 560px)', scrollbarWidth: 'thin', scrollbarColor: `${C.primary}40 transparent` }}
+      >
+        {activeTab === 'tracks' && (
+          filteredTracks.length === 0
+            ? <Rong icon={ListMusic} chu={search || chiChuaR2 ? 'Không có bài nào khớp bộ lọc' : 'Thư viện đang trống'} phu={search || chiChuaR2 ? undefined : 'Dán link YouTube vào ô tìm phía trên để thêm bài.'} />
+            : renderRows(filteredTracks)
+        )}
 
-      {/* Liked Songs tab — Phase 2a */}
-      {activeTab === 'liked' && (
-        <div
-          className="overflow-y-auto px-3 pb-3"
-          style={{ maxHeight: '460px', scrollbarWidth: 'thin', scrollbarColor: `${C.primary}40 transparent` }}
-        >
-          {filteredLikedTracks.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 px-4">
-              <Heart className="w-12 h-12 mb-2" style={{ color: C.textMuted, opacity: 0.3 }} />
-              <p className="text-sm font-mono mt-3" style={{ color: C.textMuted }}>
-                {search ? 'No liked tracks match' : 'No liked tracks yet'}
-              </p>
-              <p className="text-[10px] font-mono text-text-muted/70 mt-1">
-                Tap the heart on any track to add it here
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-0.5">
-              {filteredLikedTracks.map((track, idx) => (
-                <CyberTrackItem
-                  key={track.id}
-                  track={track}
-                  index={idx}
-                  isActive={currentTrack?.id === track.id}
-                  isPlaying={currentTrack?.id === track.id && isPlaying}
-                  liked={true}
-                  onPlay={() => handlePlayLikedTrack(track)}
-                  onAddToPlaylist={() => handleAddToPlaylist(track)}
-                  onPlayNext={() => handlePlayNext(track)}
-                  onAddToQueue={() => handleAddToQueue(track)}
-                  onToggleLike={() => handleToggleLike(track)}
-                  onDownloadToSite={isAdmin ? () => handleDownloadToSite(track) : undefined}
-                  downloading={downloadingId === track.id}
-                  colors={C}
-                  failedThumbs={failedThumbs}
-                  setFailedThumbs={setFailedThumbs}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+        {activeTab === 'liked' && (
+          !isAuthenticated
+            ? <Rong icon={Heart} chu="Đăng nhập để lưu bài bạn thích" />
+            : filteredLikedTracks.length === 0
+              ? <Rong icon={Heart} chu={search ? 'Không có bài đã thích nào khớp' : 'Chưa thích bài nào'} phu="Bấm trái tim ở một bài để lưu vào đây." />
+              : renderRows(filteredLikedTracks)
+        )}
 
-      {/* Most Played tab — Phase 2a */}
-      {activeTab === 'most-played' && (
-        <div
-          className="overflow-y-auto px-3 pb-3"
-          style={{ maxHeight: '460px', scrollbarWidth: 'thin', scrollbarColor: `${C.primary}40 transparent` }}
-        >
-          {filteredMostPlayed.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 px-4">
-              <Flame className="w-12 h-12 mb-2" style={{ color: C.textMuted, opacity: 0.3 }} />
-              <p className="text-sm font-mono mt-3" style={{ color: C.textMuted }}>
-                {search ? 'No plays match' : 'No plays yet'}
-              </p>
-              <p className="text-[10px] font-mono text-text-muted/70 mt-1">
-                Play tracks to build your hot path
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-0.5">
-              {filteredMostPlayed.map((track, idx) => (
-                <CyberTrackItem
-                  key={track.id}
-                  track={track}
-                  index={idx}
-                  isActive={currentTrack?.id === track.id}
-                  isPlaying={currentTrack?.id === track.id && isPlaying}
-                  liked={Array.isArray(likedIds) && likedIds.includes(Number(track.id))}
-                  badge={`×${(track as Track & { count?: number }).count ?? 0}`}
-                  onPlay={() => handlePlayMostPlayedTrack(track)}
-                  onAddToPlaylist={() => handleAddToPlaylist(track)}
-                  onPlayNext={() => handlePlayNext(track)}
-                  onAddToQueue={() => handleAddToQueue(track)}
-                  onToggleLike={() => handleToggleLike(track)}
-                  onDownloadToSite={isAdmin ? () => handleDownloadToSite(track) : undefined}
-                  downloading={downloadingId === track.id}
-                  colors={C}
-                  failedThumbs={failedThumbs}
-                  setFailedThumbs={setFailedThumbs}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+        {activeTab === 'most-played' && (
+          !isAuthenticated
+            ? <Rong icon={Flame} chu="Đăng nhập để xem bài bạn nghe nhiều nhất" />
+            : filteredMostPlayed.length === 0
+              ? <Rong icon={Flame} chu={search ? 'Không có bài nào khớp' : 'Chưa có lượt nghe nào'} phu="Nghe vài bài là bảng này tự đầy." />
+              : renderRows(filteredMostPlayed, { badge: (t) => `×${(t as Track & { count?: number }).count ?? 0}` })
+        )}
 
-      {/* History tab */}
-      {activeTab === 'history' && (
-        <div
-          className="overflow-y-auto px-3 pb-3"
-          style={{ maxHeight: '460px', scrollbarWidth: 'thin', scrollbarColor: `${C.primary}40 transparent` }}
-        >
-          {recentlyPlayed.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 px-4">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke={C.primary} strokeWidth="1" opacity="0.3">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <p className="text-sm font-mono mt-3" style={{ color: C.textMuted }}>
-                No signals logged yet
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-0.5">
-              {recentlyPlayed.slice().reverse().map((track, idx) => (
-                <motion.div
-                  key={`${track.id}-${idx}`}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.03 }}
-                >
-                  <CyberTrackItem
-                    track={track}
-                    index={-1}
-                    isActive={false}
-                    isPlaying={false}
-                    liked={Array.isArray(likedIds) && likedIds.includes(Number(track.id))}
-                    onPlay={() => handlePlayTrack(track)}
-                    onAddToPlaylist={() => handleAddToPlaylist(track)}
-                    onPlayNext={() => handlePlayNext(track)}
-                    onAddToQueue={() => handleAddToQueue(track)}
-                    onToggleLike={() => handleToggleLike(track)}
-                  onDownloadToSite={isAdmin ? () => handleDownloadToSite(track) : undefined}
-                  downloading={downloadingId === track.id}
-                    colors={C}
-                    dimmed
-                    failedThumbs={failedThumbs}
-                    setFailedThumbs={setFailedThumbs}
-                  />
-                </motion.div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+        {activeTab === 'history' && (
+          recentlyPlayed.length === 0
+            ? <Rong icon={Clock} chu="Chưa nghe bài nào" />
+            : renderRows(recentlyPlayed.slice().reverse(), { dimmed: true, noIndex: true })
+        )}
 
-      {/* Info tab */}
-      {activeTab === 'info' && (
-        <div className="px-5 pb-5 space-y-3" style={{ maxHeight: '460px', overflowY: 'auto' }}>
-          {[
-            { label: 'TRACKS_LOADED', value: String(tracks.length) },
-            { label: 'TOTAL_DURATION', value: formatTotal(totalDuration) },
-            { label: 'SIGNALS_LOGGED', value: String(recentlyPlayed.length) },
-            { label: 'LIKED_TRACKS', value: String(serverLikedTracks.length) },
-            { label: 'UNIQUE_PLAYS', value: String(serverMostPlayed.length) },
-            { label: 'MATRIX_VERSION', value: 'v2.0.0' },
-            { label: 'ENGINE', value: 'ZUSTAND' },
-            { label: 'AUDIO_API', value: 'HTML5' },
-            { label: 'CROSS_ORIGIN', value: 'ANONYMOUS' },
-          ].map((item) => (
-            <div key={item.label} className="flex items-center justify-between py-2" style={{ borderBottom: `1px solid ${C.border}` }}>
-              <span className="text-xs font-mono" style={{ color: C.textMuted }}>{item.label}</span>
-              <span className="text-xs font-mono font-bold" style={{ color: C.primary }}>{item.value}</span>
-            </div>
-          ))}
-        </div>
-      )}
+        {activeTab === 'info' && (
+          <dl className="space-y-0 px-3 pb-2">
+            {[
+              { label: 'Số bài trong thư viện', value: String(tracks.length) },
+              { label: 'Tổng thời lượng', value: tongThoiGian(thongKe.tong) },
+              { label: 'Bài đã lưu trên máy chủ (nghe nền, khoá màn hình)', value: String(thongKe.r2) },
+              { label: 'Bài còn phát qua YouTube', value: String(thongKe.yt) },
+              ...(thongKe.khongRo ? [{ label: 'Bài chưa rõ thời lượng (tự điền khi phát)', value: String(thongKe.khongRo) }] : []),
+              { label: 'Bài bạn đã thích', value: isAuthenticated ? String(serverLikedTracks.length) : '—' },
+              { label: 'Số bài bạn đã nghe', value: isAuthenticated ? String(serverMostPlayed.length) : '—' },
+              { label: 'Lịch sử trên máy này', value: `${recentlyPlayed.length} bài` },
+            ].map((item) => (
+              <div key={item.label} className="flex items-center justify-between gap-4 py-2.5" style={{ borderBottom: `1px solid ${C.border}` }}>
+                <dt className="text-xs" style={{ color: C.textSecondary }}>{item.label}</dt>
+                <dd className="shrink-0 text-sm font-bold tabular-nums" style={{ color: '#c4b5fd' }}>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
     </div>
   );
 }
 
-// ── CyberTrackItem ──────────────────────────────────────────────────────────────────────
-const CyberTrackItem = motion(function CyberTrackItem({
+// ── Một dòng bài ───────────────────────────────────────────────────────────
+function CyberTrackItem({
   track, index, isActive, isPlaying, liked, badge,
   onPlay, onAddToPlaylist, onPlayNext, onAddToQueue, onToggleLike,
-  onDownloadToSite, downloading = false,
-  colors, dimmed = false,
+  onLuuR2, onXoa, dangLuu = false, khoaLuu = false,
+  dimmed = false,
   failedThumbs, setFailedThumbs,
 }: {
   track: Track;
@@ -770,213 +460,219 @@ const CyberTrackItem = motion(function CyberTrackItem({
   badge?: string;
   onPlay: () => void;
   onAddToPlaylist: () => void;
-  onPlayNext?: () => void;
-  onAddToQueue?: () => void;
-  onToggleLike?: () => void;
-  onDownloadToSite?: () => void;
-  downloading?: boolean;
-  colors: typeof C;
+  onPlayNext: () => void;
+  onAddToQueue: () => void;
+  onToggleLike: () => void;
+  onLuuR2?: () => void;
+  onXoa?: () => void;
+  dangLuu?: boolean;
+  khoaLuu?: boolean;
   dimmed?: boolean;
   failedThumbs: Set<string>;
   setFailedThumbs: Dispatch<SetStateAction<Set<string>>>;
 }) {
-  const [hovered, setHovered] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const yt = laBaiYouTube(track);
+
+  useEffect(() => {
+    if (!menu) return;
+    const dong = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent) { if (e.key === 'Escape') setMenu(false); return; }
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenu(false);
+    };
+    document.addEventListener('mousedown', dong);
+    document.addEventListener('keydown', dong);
+    return () => { document.removeEventListener('mousedown', dong); document.removeEventListener('keydown', dong); };
+  }, [menu]);
+
+  const muc = [
+    { label: 'Phát tiếp theo', icon: CornerDownLeft, onClick: onPlayNext },
+    { label: 'Thêm vào hàng đợi', icon: ListPlus, onClick: onAddToQueue },
+    { label: 'Thêm vào playlist', icon: Plus, onClick: onAddToPlaylist },
+    ...(onLuuR2 ? [{ label: dangLuu ? 'Đang lưu về R2…' : 'Lưu về R2 (admin)', icon: CloudUpload, onClick: onLuuR2, disabled: khoaLuu, tone: 'r2' as const }] : []),
+    ...(onXoa ? [{ label: 'Xoá khỏi thư viện (admin)', icon: Trash2, onClick: onXoa, tone: 'xoa' as const }] : []),
+  ];
 
   return (
-    <motion.div
-      whileHover={{ x: 3 }}
-      whileTap={{ scale: 0.99 }}
+    <div
       onClick={onPlay}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="flex items-center gap-3 p-3 rounded-xl cursor-pointer group"
+      onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onPlay(); }}
+      role="button"
+      tabIndex={0}
+      aria-label={`${isPlaying ? 'Tạm dừng' : 'Phát'} ${track.title} — ${track.artist}`}
+      className="group relative flex cursor-pointer items-center gap-3 rounded-xl p-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-violet-500 sm:p-3"
       style={{
-        background: isActive ? colors.activeBg : hovered ? colors.cardBgHover : 'transparent',
+        background: isActive ? C.activeBg : undefined,
         border: `1px solid ${isActive ? 'rgba(139,92,246,0.3)' : 'transparent'}`,
-        opacity: dimmed ? 0.6 : 1,
+        opacity: dimmed ? 0.75 : 1,
       }}
+      onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = C.cardBgHover; }}
+      onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = ''; }}
     >
-      {/* Index / playing indicator / badge */}
-      <div className="w-7 flex items-center justify-center shrink-0">
+      {/* Số thứ tự / đang phát / số lượt */}
+      <div className="flex w-6 shrink-0 items-center justify-center">
         {isPlaying ? (
-          <div className="flex items-end gap-0.5 h-5">
-            <div className="w-1 rounded-full cyber-bar-1" style={{ background: colors.primary, height: 4 }} />
-            <div className="w-1 rounded-full cyber-bar-2" style={{ background: colors.primary, height: 4 }} />
-            <div className="w-1 rounded-full cyber-bar-3" style={{ background: colors.primary, height: 4 }} />
+          <div className="flex h-5 items-end gap-0.5" aria-hidden>
+            <div className="cyber-bar-1 w-1 rounded-full" style={{ background: C.primary, height: 4 }} />
+            <div className="cyber-bar-2 w-1 rounded-full" style={{ background: C.primary, height: 4 }} />
+            <div className="cyber-bar-3 w-1 rounded-full" style={{ background: C.primary, height: 4 }} />
           </div>
         ) : badge ? (
-          <span
-            className="text-[10px] font-mono tabular-nums font-bold"
-            style={{ color: colors.accent }}
-            title="Play count"
-          >
-            {badge}
-          </span>
+          <span className="text-[10px] font-bold tabular-nums" style={{ color: C.accent }} title="Số lần bạn đã nghe">{badge}</span>
         ) : (
-          <span className="text-[11px] font-mono tabular-nums" style={{ color: isActive ? colors.primary : colors.textMuted }}>
-            {index >= 0 ? String(index + 1).padStart(2, '0') : '—'}
+          <span className="text-[11px] tabular-nums" style={{ color: isActive ? C.primary : C.textMuted }}>
+            {index >= 0 ? String(index + 1).padStart(2, '0') : '•'}
           </span>
         )}
       </div>
 
-      {/* Cover */}
-      <motion.div
-        className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 shadow-md"
-        whileHover={{ scale: 1.08 }}
-        style={{ opacity: dimmed ? 0.7 : 1 }}
-      >
+      {/* Ảnh bìa */}
+      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg shadow-md">
         {isSafeUrl(track.coverImage) && !failedThumbs.has(track.id) ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={track.coverImage}
-            alt={track.title}
-            style={{ width: 44, height: 44 }}
-            className="object-cover w-full h-full"
-            onError={() => {
-              setFailedThumbs(prev => {
-                const next = new Set(prev);
-                next.add(track.id);
-                return next;
-              });
-            }}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover"
+            onError={() => setFailedThumbs((prev) => new Set(prev).add(track.id))}
           />
         ) : (
-          <div
-            className="w-full h-full flex items-center justify-center"
-            style={{ background: `linear-gradient(135deg, ${colors.primary}, ${colors.accent})` }}
-          >
-            <span className="text-white/50 text-sm font-bold">{track.title.charAt(0)}</span>
+          <div className="flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.accent})` }}>
+            <span className="text-sm font-bold text-white/60">{track.title.charAt(0)}</span>
           </div>
         )}
-
-        {/* Hover overlay */}
-        <div
-          className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-          style={{ background: 'rgba(0,0,0,0.45)' }}
-        >
+        <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden>
           {isPlaying ? (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
           ) : (
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" style={{ marginLeft: '2px' }}>
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" style={{ marginLeft: 2 }}><polygon points="5 3 19 12 5 21 5 3" /></svg>
           )}
         </div>
-
-        {/* Active ring */}
-        {isActive && (
-          <div
-            className="absolute inset-0 rounded-lg"
-            style={{ boxShadow: `0 0 0 2px ${colors.primary}`, opacity: 0.6 }}
-          />
+        {dangLuu && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/60" aria-hidden>
+            <Loader2 className="h-5 w-5 animate-spin text-cyan-300" />
+          </div>
         )}
-      </motion.div>
+      </div>
 
-      {/* Track info */}
-      <div className="flex-1 min-w-0">
-        <p
-          className="text-sm font-semibold font-mono truncate"
-          style={{ color: isActive ? colors.primary : colors.text }}
-        >
+      {/* Tên bài (2 dòng) + ca sĩ */}
+      <div className="min-w-0 flex-1">
+        <p className="nhac-ten-2-dong text-[13px] font-semibold leading-snug sm:text-sm" style={{ color: isActive ? '#c4b5fd' : C.text }} title={track.title}>
           {track.title}
         </p>
-        <p className="text-[11px] font-mono truncate" style={{ color: colors.textMuted }}>
-          {track.artist}
+        <p className="flex items-center gap-1.5 truncate text-[11px]" style={{ color: C.textMuted }} title={track.artist}>
+          {yt && (
+            <span className="inline-flex shrink-0 items-center" title="Phát qua YouTube — chưa lưu về máy chủ">
+              <Youtube className="h-3 w-3 text-[#ff6b6b]" aria-label="YouTube" />
+            </span>
+          )}
+          <span className="truncate">{track.artist}</span>
         </p>
       </div>
 
-      {/* Queue + playlist + like actions — always visible on mobile, hover-only on desktop */}
-      <div className="flex items-center gap-1 opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
-        {/* Heart (Phase 2a) — visible at all times when liked, otherwise only on hover */}
-        {onToggleLike && (
-          <motion.button
-            whileHover={{ scale: 1.15 }}
-            whileTap={{ scale: 0.85 }}
-            onClick={(e) => { e.stopPropagation(); onToggleLike(); }}
-            className="w-7 h-7 rounded-lg flex items-center justify-center"
-            style={{
-              // When liked, always show (with filled heart). Otherwise
-              // ghost it on hover only.
-              opacity: liked ? 1 : undefined,
-              background: liked ? `${colors.accent}25` : 'transparent',
-              color: liked ? colors.accent : colors.textMuted,
-            }}
-            title={liked ? 'Unlike' : 'Like'}
-            aria-label={liked ? 'Unlike' : 'Like'}
-            aria-pressed={liked ? true : false}
-          >
-            <Heart
-              className="w-3.5 h-3.5"
-              fill={liked ? colors.accent : 'none'}
-              strokeWidth={liked ? 2 : 1.5}
-            />
-          </motion.button>
+      {/* Tim đã thích — luôn thấy trên máy tính (thanh nổi bên dưới chỉ hiện khi rê chuột) */}
+      {liked && (
+        <span className="hidden shrink-0 sm:inline-flex sm:group-hover:opacity-0 sm:group-focus-within:opacity-0" aria-hidden>
+          <Heart className="h-3.5 w-3.5" fill={C.accent} style={{ color: C.accent }} />
+        </span>
+      )}
+
+      {/* Thời lượng — ẩn khi chưa biết (không hiện "0:00" như bài hỏng) */}
+      {track.duration && (
+        <span className="shrink-0 text-[11px] tabular-nums transition-opacity sm:group-hover:opacity-0 sm:group-focus-within:opacity-0" style={{ color: C.textMuted }}>
+          {track.duration}
+        </span>
+      )}
+
+      {/* Máy tính: thanh thao tác NỔI khi rê chuột/focus — không ăn chỗ của tên bài */}
+      <div
+        className="absolute right-2 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-xl px-1 py-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 sm:flex"
+        style={{ background: 'rgba(15,23,42,0.94)', boxShadow: '0 4px 16px rgba(0,0,0,0.4)' }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <NutIcon label={liked ? 'Bỏ thích' : 'Thích'} pressed={!!liked} onClick={onToggleLike} mau={liked ? C.accent : C.textSecondary}>
+          <Heart className="h-3.5 w-3.5" fill={liked ? C.accent : 'none'} strokeWidth={liked ? 2 : 1.6} />
+        </NutIcon>
+        <NutIcon label="Phát tiếp theo" onClick={onPlayNext} mau={C.secondary}><CornerDownLeft className="h-3.5 w-3.5" /></NutIcon>
+        <NutIcon label="Thêm vào hàng đợi" onClick={onAddToQueue} mau={C.secondary}><ListPlus className="h-3.5 w-3.5" /></NutIcon>
+        <NutIcon label="Thêm vào playlist" onClick={onAddToPlaylist} mau={C.primary}><Plus className="h-3.5 w-3.5" /></NutIcon>
+        {onLuuR2 && (
+          <NutIcon label={dangLuu ? 'Đang lưu về R2…' : 'Lưu về R2 — nghe nền, khoá màn hình, không phụ thuộc YouTube'} onClick={onLuuR2} mau="#22d3ee" disabled={khoaLuu}>
+            {dangLuu ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CloudUpload className="h-3.5 w-3.5" />}
+          </NutIcon>
         )}
-        {onPlayNext && (
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={(e) => { e.stopPropagation(); onPlayNext(); }}
-            className="w-7 h-7 rounded-lg flex items-center justify-center"
-            style={{ background: `${colors.secondary}15`, color: colors.secondary }}
-            title="Play next"
-            aria-label="Play next"
-          >
-            <CornerDownLeft className="w-3.5 h-3.5" />
-          </motion.button>
+        {onXoa && (
+          <NutIcon label="Xoá khỏi thư viện" onClick={onXoa} mau="#fb7185"><Trash2 className="h-3.5 w-3.5" /></NutIcon>
         )}
-        {onAddToQueue && (
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={(e) => { e.stopPropagation(); onAddToQueue(); }}
-            className="w-7 h-7 rounded-lg flex items-center justify-center"
-            style={{ background: `${colors.secondary}15`, color: colors.secondary }}
-            title="Add to queue"
-            aria-label="Add to queue"
-          >
-            <ListPlus className="w-3.5 h-3.5" />
-          </motion.button>
-        )}
-        {/* Download-to-site: only for YouTube tracks (admin). Converts the
-            track to an R2 mp3 so it plays in the background / with the
-            screen locked on mobile. Hidden once it's no longer a YT track. */}
-        {onDownloadToSite && isYouTubeUrl(track.audioUrl).isYT && (
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={(e) => { e.stopPropagation(); if (!downloading) onDownloadToSite(); }}
-            disabled={downloading}
-            className="w-7 h-7 rounded-lg flex items-center justify-center disabled:opacity-70"
-            style={{ background: `${colors.accent}15`, color: colors.accent }}
-            title="Tải về site (nghe nền / khoá màn hình)"
-            aria-label="Tải nhạc về site"
-          >
-            {downloading
-              ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              : <Download className="w-3.5 h-3.5" />}
-          </motion.button>
-        )}
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={(e) => { e.stopPropagation(); onAddToPlaylist(); }}
-          className="w-7 h-7 rounded-lg flex items-center justify-center"
-          style={{ background: `${colors.primary}15`, color: colors.primary }}
-          title="Add to playlist"
-          aria-label="Add to playlist"
-        >
-          <Plus className="w-3.5 h-3.5" />
-        </motion.button>
       </div>
 
-      {/* Duration */}
-      <span className="text-[11px] tabular-nums font-mono shrink-0" style={{ color: colors.textMuted }}>
-        {track.duration}
-      </span>
-    </motion.div>
+      {/* Điện thoại: tim + menu ⋯ (đủ mọi thao tác, không chen chúc 6 nút trên một dòng) */}
+      <div className="flex shrink-0 items-center gap-0.5 sm:hidden" onClick={(e) => e.stopPropagation()}>
+        <NutIcon
+          label={liked ? 'Bỏ thích' : 'Thích'}
+          pressed={!!liked}
+          onClick={onToggleLike}
+          mau={liked ? C.accent : C.textMuted}
+          nen={liked ? `${C.accent}25` : 'transparent'}
+        >
+          <Heart className="h-4 w-4" fill={liked ? C.accent : 'none'} strokeWidth={liked ? 2 : 1.6} />
+        </NutIcon>
+        <div ref={menuRef} className="relative">
+          <NutIcon label="Thêm thao tác" onClick={() => setMenu((v) => !v)} mau={C.textSecondary} nen="transparent" expanded={menu}>
+            {dangLuu ? <Loader2 className="h-4 w-4 animate-spin" /> : <MoreHorizontal className="h-4 w-4" />}
+          </NutIcon>
+          {menu && (
+            <div role="menu" className="absolute right-0 top-full z-30 mt-1 w-60 overflow-hidden rounded-xl py-1" style={{ background: 'rgba(15,23,42,0.98)', border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(0,0,0,0.5)' }}>
+              {muc.map((m) => (
+                <button
+                  key={m.label}
+                  type="button"
+                  role="menuitem"
+                  disabled={'disabled' in m && m.disabled}
+                  onClick={() => { setMenu(false); m.onClick(); }}
+                  className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-[13px] hover:bg-white/5 disabled:opacity-40"
+                  style={{ color: 'tone' in m ? (m.tone === 'xoa' ? '#fda4af' : '#67e8f9') : C.text }}
+                >
+                  <m.icon className="h-4 w-4 shrink-0" aria-hidden />
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
   );
-});
+}
+
+function NutIcon({
+  label, onClick, children, mau, nen, disabled, pressed, expanded, className = '',
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+  mau: string;
+  nen?: string;
+  disabled?: boolean;
+  pressed?: boolean;
+  expanded?: boolean;
+  className?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => { e.stopPropagation(); if (!disabled) onClick(); }}
+      disabled={disabled}
+      className={`flex h-8 w-8 items-center justify-center rounded-lg transition-transform hover:scale-110 active:scale-90 disabled:opacity-40 sm:h-7 sm:w-7 ${className}`}
+      style={{ color: mau, background: nen ?? `${mau}18` }}
+      title={label}
+      aria-label={label}
+      aria-pressed={pressed}
+      aria-expanded={expanded}
+    >
+      {children}
+    </button>
+  );
+}

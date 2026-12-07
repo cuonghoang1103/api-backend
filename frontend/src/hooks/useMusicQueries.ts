@@ -40,19 +40,23 @@ interface RawTrack {
   active?: boolean | null;
   createdAt?: string | null;
   category?: string | null;
+  /** Link YouTube gốc của bài đã rút về R2 (máy chủ chỉ trả khi là link YouTube). */
+  publicId?: string | null;
 }
 
 /**
  * Normalize a raw backend track to the frontend Track format.
  * Converts numeric IDs to strings and builds a valid audioUrl.
  */
-function normalizeTrack(raw: RawTrack): Track {
+export function normalizeTrack(raw: RawTrack): Track {
   const audioUrl = buildPlaybackUrl(raw);
   return {
     id: String(raw.id),
     title: raw.title ?? 'Unknown',
     artist: raw.artist ?? 'Unknown Artist',
-    duration: raw.durationSeconds ? formatDuration(raw.durationSeconds) : '0:00',
+    // Chưa biết thời lượng ⇒ để TRỐNG (giao diện ẩn), không hiện "0:00" như bài hỏng (08/12/2026).
+    // Trình phát nạp xong file sẽ biết số thật và báo lên máy chủ (useBaoThoiLuong).
+    duration: raw.durationSeconds ? formatDuration(raw.durationSeconds) : '',
     durationSeconds: raw.durationSeconds ?? undefined,
     audioUrl,
     coverImage: raw.coverImage ?? '',
@@ -61,6 +65,7 @@ function normalizeTrack(raw: RawTrack): Track {
     active: raw.active ?? undefined,
     createdAt: raw.createdAt ?? undefined,
     category: raw.category ?? undefined,
+    publicId: raw.publicId ?? undefined,
   };
 }
 
@@ -138,17 +143,40 @@ export const musicKeys = {
  * Fetch all public tracks (with TanStack Query caching).
  * Stale time: 5 minutes — cache survives page navigations.
  */
-export function useTracks(params?: { page?: number; size?: number; keyword?: string; category?: 'NORMAL' | 'REMIX' }) {
+export function useTracks(params?: {
+  page?: number;
+  size?: number;
+  keyword?: string;
+  category?: 'NORMAL' | 'REMIX';
+  /**
+   * Nạp HẾT các trang (08/12/2026). Máy chủ chặn `size` ≤ 100 nên thư viện quá 100 bài
+   * thì trang /music lặng lẽ chỉ thấy 100 bài mới nhất. Dừng ở 20 trang (2.000 bài).
+   */
+  all?: boolean;
+}) {
   return useQuery({
     queryKey: [...musicKeys.tracks(), params],
-    queryFn: () => {
-      const sp = new URLSearchParams();
-      if (params?.page) sp.set('page', String(params.page));
-      if (params?.size) sp.set('size', String(params.size));
-      if (params?.keyword) sp.set('keyword', params.keyword);
-      if (params?.category) sp.set('category', params.category);
-      const qs = sp.toString();
-      return fetchJson<TracksResponse>(`/api/v1/music/tracks${qs ? `?${qs}` : ''}`);
+    queryFn: async () => {
+      const url = (page?: number) => {
+        const sp = new URLSearchParams();
+        if (page) sp.set('page', String(page));
+        if (params?.size) sp.set('size', String(params.size));
+        if (params?.keyword) sp.set('keyword', params.keyword);
+        if (params?.category) sp.set('category', params.category);
+        const qs = sp.toString();
+        return `/api/v1/music/tracks${qs ? `?${qs}` : ''}`;
+      };
+      const dau = await fetchJson<TracksResponse>(url(params?.page));
+      if (!params?.all) return dau;
+      const tong = Math.min(Number(dau.pagination?.totalPages) || 1, 20);
+      if (tong <= 1) return dau;
+      const conLai = await Promise.all(
+        Array.from({ length: tong - 1 }, (_, i) => fetchJson<TracksResponse>(url(i + 2))),
+      );
+      // Bài mới được thêm giữa hai lần gọi có thể làm một bài lặp lại ở ranh giới trang ⇒ bỏ trùng theo id.
+      const daCo = new Set<number>();
+      const data = [dau, ...conLai].flatMap((r) => r.data).filter((t) => (daCo.has(t.id) ? false : (daCo.add(t.id), true)));
+      return { ...dau, data };
     },
     select: (res) => {
       // Normalize backend tracks to frontend Track format

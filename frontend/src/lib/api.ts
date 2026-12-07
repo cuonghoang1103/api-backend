@@ -1291,6 +1291,25 @@ export const musicApi = {
   // extraction can take 10-60s.
   downloadToSite: (trackId: number) =>
     api.post(`/music/tracks/${trackId}/download-audio`, {}, { timeout: 180000 }),
+  // ─── Thao tác ADMIN ngay trên /music (08/12/2026) ─ máy chủ requireRole('ADMIN') + step-up MFA
+  // (interceptor của `api` tự bật hộp nhập mã khi 403 MFA_REQUIRED rồi gọi lại).
+  /** Rút bài YouTube đã có trong thư viện về R2. */
+  adminLuuR2: (trackId: number) =>
+    api.post<{ success: boolean; message?: string; data: { track: Record<string, unknown>; daCo: boolean } }>(
+      `/music/admin/tracks/${trackId}/luu-r2`, {}, { timeout: 180000 },
+    ),
+  /** Thêm bài từ video YouTube (link dán vào ô tìm) và — mặc định — lưu luôn về R2. */
+  adminTuYouTube: (body: { videoId: string; title?: string; artist?: string; durationSeconds?: number; luuR2?: boolean }) =>
+    api.post<{
+      success: boolean;
+      message?: string;
+      data: { track: Record<string, unknown>; taoMoi: boolean; daLuuR2: boolean; loiR2?: string };
+    }>('/music/admin/tracks/tu-youtube', body, { timeout: 180000 }),
+  /** Xoá bài khỏi thư viện dùng chung (xoá mềm + dọn file R2) — chỉ ADMIN. */
+  xoaBai: (trackId: number) => api.delete(`/music/tracks/${trackId}`),
+  /** Báo thời lượng thật cho bài còn trống — máy chủ chỉ ghi khi cột đang trống. */
+  baoThoiLuong: (trackId: number, durationSeconds: number) =>
+    api.patch(`/music/tracks/${trackId}/duration`, { durationSeconds }),
   getHistory: () => api.get('/music/history'),
   recordPlay: (trackId: number) =>
     api.post('/music/history', { trackId }),

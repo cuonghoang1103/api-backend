@@ -39,7 +39,7 @@ function toTrack(raw: PlaylistTrack): Track {
     id: String(raw.id),
     title: raw.title ?? 'Unknown',
     artist: raw.artist ?? 'Unknown Artist',
-    duration: raw.durationSeconds ? formatDuration(raw.durationSeconds) : '0:00',
+    duration: raw.durationSeconds ? formatDuration(raw.durationSeconds) : '', // chưa rõ thời lượng ⇒ để trống (giao diện ẩn), không hiện "0:00"
     durationSeconds: raw.durationSeconds ?? undefined,
     audioUrl: buildAudioUrl(raw),
     coverImage: raw.coverImage ?? '',
@@ -216,7 +216,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
         className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mb-4"
       >
         <ArrowLeft className="w-4 h-4" />
-        Tat ca bai hat
+        Tất cả bài hát
       </button>
 
       <div className="flex items-end gap-6 mb-8">
@@ -273,9 +273,9 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
           )}
           <div className="flex items-center gap-3 text-sm text-gray-500">
             {playlist.user && (
-              <span>Tao boi <span className="text-gray-300">{playlist.user.username}</span></span>
+              <span>Tạo bởi <span className="text-gray-300">{playlist.user.username}</span></span>
             )}
-            <span>{tracks.length} bai hat</span>
+            <span>{tracks.length} bài hát</span>
             {totalSec > 0 && (
               <span className="flex items-center gap-1">
                 <Clock className="w-3 h-3" />
@@ -307,7 +307,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
           className="flex items-center gap-1.5 px-3 py-2 text-gray-400 hover:text-red-400 text-sm transition-colors"
         >
           <Trash2 className="w-4 h-4" />
-          Xoa Playlist
+          Xoá playlist
         </button>
       </div>
 
@@ -341,7 +341,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(8px)' }}>
           <div className="bg-darkcard border border-darkborder rounded-2xl p-6 max-w-sm w-full shadow-2xl">
-            <h3 className="text-lg font-bold text-white mb-2">Xoa Playlist?</h3>
+            <h3 className="text-lg font-bold text-white mb-2">Xoá playlist?</h3>
             <p className="text-sm text-gray-400 mb-5">
               Ban that su muon xoa playlist "{playlist.name}"? Hanh dong nay khong the hoan tac.
             </p>
@@ -350,7 +350,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
                 onClick={() => setShowDeleteConfirm(false)}
                 className="flex-1 px-4 py-2.5 border border-darkborder rounded-xl text-sm text-gray-400 hover:text-white hover:border-white/20 transition-colors"
               >
-                Huy
+                Huỷ
               </button>
               <button
                 onClick={() => void handleDelete()}
@@ -358,7 +358,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
                 className="flex-1 px-4 py-2.5 bg-red-500 text-white text-sm font-medium rounded-xl hover:bg-red-600 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {deletePlaylist.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
-                Xoa
+                Xoá
               </button>
             </div>
           </div>

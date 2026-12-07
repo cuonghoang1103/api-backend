@@ -1,11 +1,24 @@
 'use client';
 
+/**
+ * Ô tìm của trang /music — thư viện + YouTube, và (08/12/2026) nhận LINK dán thẳng:
+ *   • link video (youtube.com/watch, youtu.be, shorts, live, music.youtube…) ⇒ thẻ đúng bài đó,
+ *     phát thử được ngay; bài đã có trong thư viện (kể cả đã rút về R2) ⇒ báo "Đã có";
+ *   • link danh sách phát (youtube.com/playlist?list=…) ⇒ tối đa 50 bài, "Phát tất cả";
+ *   • link khác ⇒ nói rõ chỉ nhận link YouTube (trước đây đem cả link đi tìm theo chữ ⇒ ra bài linh tinh).
+ * Admin thấy thêm nút "Lưu về R2" (máy chủ requireRole('ADMIN') — xem useNhacAdmin).
+ * Ngang tính năng app desktop (desktop/src/renderer/features/music/MusicPage.tsx › idLinkYT).
+ */
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
+import { CheckCircle2, CloudUpload, Link2, ListMusic, Loader2, Play, Search, X, Youtube } from 'lucide-react';
 import { useYouTubeSearch, musicKeys } from '@/hooks/useMusicQueries';
 import { useMusicStore } from '@/store/musicStore';
+import { useAuthStore } from '@/store/authStore';
 import { loadYouTubeAPI } from '@/lib/youtube-player';
+import { maVideoCuaBai, phanLoaiTruyVan } from '@/lib/linkYouTube';
+import { useNhacAdmin, useNhacAdminStore, daLuuR2 } from '@/hooks/useNhacAdmin';
 import type { Track } from '@/types';
 import type { YouTubeSearchResult } from '@/hooks/useMusicQueries';
 
@@ -17,14 +30,16 @@ const C = {
   textMuted: '#94a3b8',
 };
 
-interface SearchResult {
-  type: 'local' | 'youtube';
-  id: string;
+interface KetQua {
+  loai: 'thu-vien' | 'youtube';
+  key: string;
   title: string;
   artist: string;
   thumbnail: string;
   duration?: string;
-  audioUrl: string;
+  durationSeconds?: number;
+  /** Bài trong thư viện (khi loai = thu-vien). */
+  track?: Track;
   videoId?: string;
 }
 
@@ -32,243 +47,319 @@ interface CyberSearchProps {
   localTracks: Track[];
 }
 
-function formatDuration(s?: string | number | undefined): string {
-  if (!s) return '--:--';
-  if (typeof s === 'number') {
-    const m = Math.floor(s / 60);
-    const sec = s % 60;
-    return `${m}:${String(sec).padStart(2, '0')}`;
-  }
-  return s;
+function giayRaChu(s?: number): string {
+  if (!s || !Number.isFinite(s)) return '';
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const g = Math.floor(s % 60);
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(g).padStart(2, '0')}` : `${m}:${String(g).padStart(2, '0')}`;
 }
 
-function normalizeDuration(d?: string | number): number {
-  if (!d) return 0;
-  if (typeof d === 'number') return d;
-  const parts = String(d).split(':').map(Number);
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + (parts[2] || 0);
-  if (parts.length === 2) return parts[0] * 60 + (parts[1] || 0);
-  return Number(d) || 0;
+/** Bỏ dấu để tìm "lac troi" ra "Lạc Trôi". */
+function boDau(s: string): string {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+}
+
+function AnhBia({ src, ten, to = 40, yt }: { src: string; ten: string; to?: number; yt?: boolean }) {
+  const [hong, setHong] = useState(false);
+  useEffect(() => setHong(false), [src]);
+  return (
+    <div className="relative shrink-0 overflow-hidden rounded-lg bg-black/40" style={{ width: to, height: to }}>
+      {src && !hong ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" onError={() => setHong(true)} />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.accent})` }}>
+          <span className="text-sm font-bold text-white/60">{ten.charAt(0)}</span>
+        </div>
+      )}
+      {yt && (
+        <span className="absolute bottom-0.5 right-0.5 rounded bg-black/70 p-0.5" aria-hidden>
+          <Youtube className="h-2.5 w-2.5 text-[#ff4d4d]" />
+        </span>
+      )}
+    </div>
+  );
 }
 
 export default function CyberSearch({ localTracks }: CyberSearchProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [focusedIdx, setFocusedIdx] = useState(-1);
-  // Map of result.id → true (first load failed, retrying with lower quality)
-  const [retriedThumbs, setRetriedThumbs] = useState<Set<string>>(new Set());
-  // Map of result.id → true (all qualities exhausted, show gradient)
-  const [failedThumbs, setFailedThumbs] = useState<Set<string>>(new Set());
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [ytQuery, setYtQuery] = useState('');
   const queryClient = useQueryClient();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const { laAdmin, luuVeR2 } = useNhacAdmin();
+  const viec = useNhacAdminStore((s) => s.viec);
 
-  const { playTrack, tracks } = useMusicStore();
-  const { data: ytResults, isLoading: ytLoading } = useYouTubeSearch(ytQuery, open && ytQuery.trim().length >= 2);
+  const loai = useMemo(() => phanLoaiTruyVan(query), [query]);
+  const laLink = loai.loai === 'video' || loai.loai === 'playlist';
 
-  // Returns a thumbnail URL with the quality suffix swapped, e.g.
-  //   hqdefault.jpg → mqdefault.jpg
-  // YouTube's CDN serves smaller variants more reliably on production
-  // referrers (large `maxresdefault` requests are sometimes blocked
-  // or redirected by anti-hotlink rules). This is the same fallback
-  // strategy used by the YouTube IFrame API.
-  const downgradeYouTubeThumb = (url: string): string => {
-    return url
-      .replace('/maxresdefault.jpg', '/hqdefault.jpg')
-      .replace('/hqdefault.jpg', '/mqdefault.jpg')
-      .replace('/sddefault.jpg', '/mqdefault.jpg');
-  };
+  const { data: ytResults, isLoading: ytLoading, isError: ytError } = useYouTubeSearch(
+    ytQuery,
+    open && ytQuery.trim().length >= 2 && phanLoaiTruyVan(ytQuery).loai !== 'link-khac',
+  );
 
-  // ── Debounce query for YouTube API calls ────────────────────────────
   const handleQueryChange = useCallback((value: string) => {
     setQuery(value);
-    // Eagerly start loading the YouTube IFrame API the moment the
-    // user types — so by the time they click a result, the YT.Player
-    // constructor is already available and `handleYouTubeTrack` can
-    // run inside the click's user-gesture window without needing the
-    // API-ready → setTimeout fallback (which used to wait 500ms and
-    // fall outside the gesture window, silently failing autoplay).
-    if (typeof window !== 'undefined') {
-      void loadYouTubeAPI();
-    }
+    // Nạp sẵn YouTube IFrame API ngay khi gõ — để cú bấm vào kết quả YouTube nằm trọn trong
+    // "cử chỉ người dùng" (trình duyệt chặn tự phát nếu phải chờ API nạp xong).
+    if (typeof window !== 'undefined') void loadYouTubeAPI();
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
-      setYtQuery(value);
-    }, 300);
+    const l = phanLoaiTruyVan(value).loai;
+    // Link dán vào ⇒ hỏi ngay, không đợi gõ thêm.
+    if (l === 'video' || l === 'playlist') { setYtQuery(value.trim()); return; }
+    debounceRef.current = setTimeout(() => setYtQuery(value), 300);
   }, []);
 
-  // ── Memoized combined results ───────────────────────────────────────
-  const results = useMemo((): SearchResult[] => [
-    ...localTracks
-      .filter(
-        (t) =>
-          !query ||
-          t.title.toLowerCase().includes(query.toLowerCase()) ||
-          t.artist.toLowerCase().includes(query.toLowerCase()),
-      )
-      .slice(0, 5)
-      .map((t): SearchResult => ({
-        type: 'local',
-        id: `local-${t.id}`,
-        title: t.title,
-        artist: t.artist,
-        thumbnail: t.coverImage || '',
-        duration: t.duration,
-        audioUrl: t.audioUrl,
-      })),
-    ...(ytResults?.data || []).map((r): SearchResult => ({
-      type: 'youtube',
-      id: `yt-${r.videoId}`,
+  useEffect(() => () => { if (debounceRef.current) clearTimeout(debounceRef.current); }, []);
+
+  /** Bài trong thư viện ứng với link video đã dán (so theo mã video, kể cả bài đã rút R2). */
+  const baiTrongThuVien = useMemo(() => {
+    if (loai.loai !== 'video') return null;
+    return localTracks.find((t) => maVideoCuaBai(t) === loai.videoId) ?? null;
+  }, [loai, localTracks]);
+
+  const results = useMemo((): KetQua[] => {
+    const tuThuVien = (t: Track): KetQua => ({
+      loai: 'thu-vien',
+      key: `local-${t.id}`,
+      title: t.title,
+      artist: t.artist,
+      thumbnail: t.coverImage || '',
+      duration: t.duration || giayRaChu(t.durationSeconds),
+      durationSeconds: t.durationSeconds,
+      track: t,
+      videoId: maVideoCuaBai(t) ?? undefined,
+    });
+    const tuYouTube = (r: YouTubeSearchResult): KetQua => ({
+      loai: 'youtube',
+      key: `yt-${r.videoId}`,
       title: r.title,
       artist: r.artist,
       thumbnail: r.thumbnail,
-      duration: r.duration,
-      audioUrl: `https://www.youtube.com/watch?v=${r.videoId}`,
+      duration: r.durationSeconds ? giayRaChu(r.durationSeconds) : '',
+      durationSeconds: r.durationSeconds,
       videoId: r.videoId,
-    })),
-  ], [localTracks, query, ytResults]);
+    });
+
+    if (loai.loai === 'link-khac') return [];
+    const yt = (ytQuery.trim() === query.trim() ? ytResults?.data ?? [] : []).map(tuYouTube);
+
+    if (laLink) {
+      // Bài nào của danh sách/link đã có trong thư viện thì hiện bản thư viện (đã R2 ⇒ nghe nền được).
+      const theoMa = new Map<string, Track>();
+      for (const t of localTracks) { const m = maVideoCuaBai(t); if (m) theoMa.set(m, t); }
+      const ds = yt.map((r) => (r.videoId && theoMa.has(r.videoId) ? tuThuVien(theoMa.get(r.videoId)!) : r));
+      if (loai.loai === 'video' && baiTrongThuVien && !ds.some((r) => r.track?.id === baiTrongThuVien.id)) {
+        return [tuThuVien(baiTrongThuVien), ...ds];
+      }
+      return ds;
+    }
+
+    const q = boDau(query.trim());
+    const thuVien = q
+      ? localTracks.filter((t) => boDau(t.title).includes(q) || boDau(t.artist).includes(q)).slice(0, 6)
+      : [];
+    const maDaCo = new Set(thuVien.map((t) => maVideoCuaBai(t)).filter(Boolean));
+    return [...thuVien.map(tuThuVien), ...yt.filter((r) => !maDaCo.has(r.videoId ?? ''))];
+  }, [loai, laLink, localTracks, query, ytQuery, ytResults, baiTrongThuVien]);
 
   const totalResults = results.length;
+  const dangTim = ytLoading && ytQuery.trim().length >= 2 && loai.loai !== 'link-khac';
 
-  // ── Stable keyboard handler ───────────────────────────────────────
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (!open) return;
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setFocusedIdx((i) => Math.min(i + 1, totalResults - 1));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setFocusedIdx((i) => Math.max(i - 1, 0));
-      } else if (e.key === 'Enter') {
-        const idx = focusedIdx >= 0 ? focusedIdx : 0;
-        if (results[idx]) {
-          e.preventDefault();
-          handleSelect(results[idx]);
-        }
-      } else if (e.key === 'Escape') {
-        setOpen(false);
-        setFocusedIdx(-1);
-      }
-    },
-    [open, focusedIdx, totalResults, results],
-  );
+  /** Phát một bài YouTube chưa có trong thư viện: phát NGAY trong cú bấm, ghi vào thư viện sau. */
+  const phatYouTube = useCallback((r: KetQua, conLai: KetQua[] = []) => {
+    const thanhTrack = (x: KetQua): Track => ({
+      id: `yt-${x.videoId}`,
+      title: x.title,
+      artist: x.artist,
+      coverImage: x.thumbnail,
+      audioUrl: `https://www.youtube.com/watch?v=${x.videoId}`,
+      duration: x.duration || '',
+      durationSeconds: x.durationSeconds || undefined,
+    });
+    const baiChinh = r.track ?? thanhTrack(r);
+    const them = conLai.map((x) => x.track ?? thanhTrack(x));
 
-  const handleSelect = async (result: SearchResult) => {
-    if (result.type === 'local') {
-      // Play from existing local tracks
-      const track = localTracks.find((t) => String(t.id) === result.id.replace('local-', ''));
-      if (track) playTrack(track);
-    } else {
-      // YouTube: register the track in backend DB FIRST so it survives
-      // page reloads and shows up in the regular `useTracks` list
-      // (otherwise navigating to /music → back to /music/now-playing
-      // would clobber the YT track from the store and auto-play the
-      // first library track from the beginning). See
-      // backend/src/routes/music.routes.ts `/tracks/remote`.
-      const ytId = `yt-${result.videoId}`;
-      const trackData: Track = {
-        id: ytId,
-        title: result.title,
-        artist: result.artist,
-        coverImage: result.thumbnail,
-        audioUrl: result.audioUrl,
-        duration: result.duration || '0:00',
-        durationSeconds: normalizeDuration(result.duration),
-      };
+    // ── PHÁT TRƯỚC (trong cửa sổ cử chỉ của cú bấm) ──
+    // KHÔNG chờ mạng trước khi phát: trình phát YouTube chỉ tự phát trong cửa sổ cử chỉ; chờ
+    // POST /tracks/remote xong mới phát là bài YouTube đầu tiên câm (lỗi cũ, xem lịch sử tệp).
+    const cu = useMusicStore.getState().tracks;
+    const moi = [baiChinh, ...them].filter((t) => !cu.some((c) => c.id === t.id));
+    if (moi.length) useMusicStore.setState({ tracks: [...cu, ...moi] });
+    const fresh = useMusicStore.getState().tracks;
+    const idx = fresh.findIndex((t) => t.id === baiChinh.id);
+    useMusicStore.getState().playTrackAtIndex(idx >= 0 ? idx : fresh.length - 1);
+    // "Phát tất cả" của danh sách: các bài sau vào hàng đợi, đúng thứ tự.
+    if (them.length) {
+      useMusicStore.setState((s) => ({
+        manualQueue: [...s.manualQueue.filter((t) => !them.some((x) => x.id === t.id)), ...them],
+      }));
+    }
 
-      // ── PLAY FIRST (within the click gesture) ──────────────────
-      // CRITICAL: do NOT await the network before playing. The
-      // YouTube IFrame player can only autoplay inside the user-gesture
-      // window; awaiting POST /tracks/remote first consumed that window,
-      // so the very first YouTube pick was silent until the user had
-      // already interacted with the player (e.g. played a local track).
-      // We register + play synchronously here, then persist in the
-      // background below.
-      const currentTracks = useMusicStore.getState().tracks;
-      if (!currentTracks.find((t) => t.id === trackData.id)) {
-        useMusicStore.setState({ tracks: [...currentTracks, trackData] });
-      }
-      const fresh = useMusicStore.getState().tracks;
-      const idx = fresh.findIndex((t) => t.id === trackData.id);
-      useMusicStore.getState().playTrackAtIndex(idx >= 0 ? idx : fresh.length - 1);
-
-      // ── PERSIST IN BACKGROUND ──────────────────────────────────
-      // Register the YT track as a real DB row so it survives reloads
-      // and shows up in the regular track list. We intentionally do NOT
-      // mutate the now-playing track's id (changing currentTrack.id mid-
-      // play would reload the player and restart from 0). The DB row is
-      // picked up on the next page load via the invalidated tracks query.
-      void (async () => {
+    // ── GHI VÀO THƯ VIỆN (nền) ── chỉ người đã đăng nhập (máy chủ đòi authenticate).
+    if (!isAuthenticated) return;
+    const canGhi = [r, ...conLai].filter((x) => x.loai === 'youtube' && x.videoId);
+    void (async () => {
+      let coBaiMoi = false;
+      for (const x of canGhi) {
         try {
           const res = await fetch('/api/v1/music/tracks/remote', {
             method: 'POST',
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              title: trackData.title,
-              artist: trackData.artist,
-              audioUrl: trackData.audioUrl,
-              coverImage: trackData.coverImage,
-              durationSeconds: trackData.durationSeconds,
+              title: x.title,
+              artist: x.artist,
+              audioUrl: `https://www.youtube.com/watch?v=${x.videoId}`,
+              coverImage: x.thumbnail,
+              durationSeconds: x.durationSeconds,
               source: 'youtube',
-              videoId: result.videoId,
+              videoId: x.videoId,
             }),
           });
-          if (res.ok) {
-            queryClient.invalidateQueries({ queryKey: musicKeys.tracks() });
-          }
-        } catch {
-          // Network/backend down — playback already works from the store.
-        }
-      })();
-    }
-    setOpen(false);
-    setQuery('');
-    setFocusedIdx(-1);
-  };
+          if (res.ok) coBaiMoi = true;
+        } catch { /* mạng/máy chủ trục trặc — bài vẫn đang phát từ store */ }
+      }
+      if (coBaiMoi) queryClient.invalidateQueries({ queryKey: musicKeys.tracks() });
+    })();
+  }, [isAuthenticated, queryClient]);
 
-  // Close on outside click
+  const phat = useCallback((r: KetQua, conLai: KetQua[] = []) => {
+    if (r.loai === 'thu-vien' && r.track && conLai.length === 0) {
+      useMusicStore.getState().playTrack(r.track);
+    } else {
+      phatYouTube(r, conLai);
+    }
+  }, [phatYouTube]);
+
+  const dong = useCallback(() => {
+    setOpen(false);
+    setFocusedIdx(-1);
+  }, []);
+
+  const chon = useCallback((r: KetQua) => {
+    phat(r);
+    dong();
+    setQuery('');
+    setYtQuery('');
+  }, [phat, dong]);
+
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') { dong(); inputRef.current?.blur(); return; }
+    if (!open) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setFocusedIdx((i) => Math.min(i + 1, totalResults - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setFocusedIdx((i) => Math.max(i - 1, 0));
+    } else if (e.key === 'Enter') {
+      const r = results[focusedIdx >= 0 ? focusedIdx : 0];
+      if (r) { e.preventDefault(); chon(r); }
+    }
+  }, [open, totalResults, results, focusedIdx, chon, dong]);
+
+  // Bấm ra ngoài ⇒ đóng.
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  return (
-    <div ref={containerRef} className="relative w-full max-w-md">
-      {/* Search input */}
-      <motion.div
-        className="relative flex items-center"
-        animate={{ scale: open ? 1.02 : 1 }}
-        transition={{ duration: 0.2 }}
+  const tieuDe = loai.loai === 'video'
+    ? 'Video trong link bạn dán'
+    : loai.loai === 'playlist'
+      ? `Danh sách phát YouTube${totalResults ? ` · ${totalResults} bài` : ''}`
+      : totalResults > 0 ? `${totalResults} kết quả` : 'Kết quả';
+
+  const nutLuu = (r: KetQua) => {
+    if (!laAdmin) return null;
+    const daR2 = r.track ? daLuuR2(r.track) : false;
+    if (daR2) {
+      return (
+        <span className="nhac-chip nhac-chip-r2" title="Bài đã có bản trên R2 — nghe nền / khoá màn hình được">
+          <CheckCircle2 className="h-3 w-3" aria-hidden /> R2
+        </span>
+      );
+    }
+    const khoa = r.track ? String(r.track.id) : `yt-${r.videoId}`;
+    const dangLuu = viec?.khoa === khoa;
+    return (
+      <button
+        type="button"
+        className="nhac-nut-nho nhac-nut-r2"
+        disabled={!!viec}
+        onClick={(e) => {
+          e.stopPropagation();
+          const t: Track = r.track ?? {
+            id: `yt-${r.videoId}`, title: r.title, artist: r.artist, coverImage: r.thumbnail,
+            audioUrl: `https://www.youtube.com/watch?v=${r.videoId}`, duration: r.duration || '', durationSeconds: r.durationSeconds,
+          };
+          void luuVeR2(t);
+        }}
+        title="Tải âm thanh về máy chủ (R2) — nghe nền, khoá màn hình, không phụ thuộc YouTube"
       >
-        <div
-          className="absolute left-3.5 flex items-center pointer-events-none"
-        >
-          {ytLoading ? (
-            <motion.div
-              className="w-4 h-4 border-2 rounded-full"
-              style={{ borderColor: C.primary, borderTopColor: 'transparent' }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
-            />
-          ) : (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={C.textMuted} strokeWidth="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-          )}
+        {dangLuu ? <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> : <CloudUpload className="h-3 w-3" aria-hidden />}
+        <span>{dangLuu ? 'Đang lưu…' : 'Lưu về R2'}</span>
+      </button>
+    );
+  };
+
+  /** Thẻ lớn cho link video: rõ ràng là ĐÚNG bài trong link, phát thử ngay. */
+  const theLink = (r: KetQua) => (
+    <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+      <button type="button" onClick={() => chon(r)} className="group relative shrink-0 self-start" aria-label={`Phát ${r.title}`}>
+        <AnhBia src={r.thumbnail} ten={r.title} to={88} yt={r.loai === 'youtube'} />
+        <span className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/35 opacity-90 transition-opacity group-hover:opacity-100">
+          <Play className="h-7 w-7 text-white" fill="white" aria-hidden />
+        </span>
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className="nhac-ten-2-dong text-sm font-semibold" style={{ color: C.text }} title={r.title}>{r.title}</p>
+        <p className="mt-0.5 truncate text-xs" style={{ color: C.textMuted }} title={r.artist}>
+          {r.artist}{r.duration ? ` · ${r.duration}` : ''}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          {r.loai === 'thu-vien'
+            ? <span className="nhac-chip nhac-chip-co"><CheckCircle2 className="h-3 w-3" aria-hidden /> Đã có trong thư viện</span>
+            : <span className="nhac-chip nhac-chip-yt"><Youtube className="h-3 w-3" aria-hidden /> Từ YouTube</span>}
+          <button type="button" className="nhac-nut-nho nhac-nut-chinh" onClick={() => chon(r)}>
+            <Play className="h-3 w-3" fill="currentColor" aria-hidden /> Phát
+          </button>
+          {nutLuu(r)}
+        </div>
+      </div>
+    </div>
+  );
+
+  const hienKhung = open && query.trim().length >= 1;
+
+  return (
+    <div ref={containerRef} className="relative w-full">
+      <div className="relative flex items-center">
+        <div className="pointer-events-none absolute left-3.5 flex items-center">
+          {dangTim
+            ? <Loader2 className="h-4 w-4 animate-spin" style={{ color: C.primary }} aria-hidden />
+            : laLink
+              ? <Link2 className="h-4 w-4" style={{ color: C.secondary }} aria-hidden />
+              : <Search className="h-4 w-4" style={{ color: C.textMuted }} aria-hidden />}
         </div>
         <input
           ref={inputRef}
+          id="o-tim-nhac"
           type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          inputMode="search"
+          autoComplete="off"
+          spellCheck={false}
           value={query}
           onChange={(e) => {
             handleQueryChange(e.target.value);
@@ -276,194 +367,143 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
             setFocusedIdx(-1);
           }}
           onFocus={() => {
-            // Preload the YT API on focus so the first click on a
-            // YouTube result lands inside the gesture window.
             if (typeof window !== 'undefined') void loadYouTubeAPI();
             setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Search local tracks or YouTube..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm font-mono outline-none transition-all"
+          placeholder="Tên bài, ca sĩ hoặc link YouTube…"
+          aria-label="Tìm bài hát hoặc dán link YouTube"
+          aria-expanded={hienKhung}
+          aria-controls="ket-qua-tim-nhac"
+          className="w-full rounded-xl py-2.5 pl-10 pr-9 text-sm outline-none transition-all sm:pr-16"
           style={{
-            background: 'rgba(255,255,255,0.04)',
-            border: `1px solid ${open ? C.primary : 'rgba(139,92,246,0.15)'}`,
+            background: 'rgba(255,255,255,0.05)',
+            border: `1px solid ${open ? C.primary : 'rgba(139,92,246,0.22)'}`,
             color: C.text,
-            boxShadow: open ? `0 0 20px rgba(139,92,246,0.15)` : 'none',
+            boxShadow: open ? '0 0 20px rgba(139,92,246,0.15)' : 'none',
           }}
         />
-        {query && (
+        {query ? (
           <button
-            onClick={() => { setQuery(''); inputRef.current?.focus(); }}
-            className="absolute right-3 text-text-muted hover:text-text-primary transition-colors"
+            type="button"
+            onClick={() => { setQuery(''); setYtQuery(''); inputRef.current?.focus(); }}
+            className="absolute right-3 rounded p-1 transition-colors hover:bg-white/10"
+            style={{ color: C.textMuted }}
+            aria-label="Xoá ô tìm"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            <X className="h-3.5 w-3.5" aria-hidden />
           </button>
+        ) : (
+          <kbd className="pointer-events-none absolute right-3 hidden rounded border px-1.5 text-[10px] sm:inline" style={{ borderColor: 'rgba(255,255,255,0.15)', color: C.textMuted }}>/</kbd>
         )}
-      </motion.div>
+      </div>
 
-      {/* Results dropdown */}
       <AnimatePresence>
-        {open && query.trim().length >= 1 && (
+        {hienKhung && (
           <motion.div
+            id="ket-qua-tim-nhac"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full left-0 right-0 mt-2 rounded-2xl overflow-hidden z-50"
+            className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl md:left-auto md:w-[min(560px,92vw)]"
             style={{
-              background: 'rgba(15,23,42,0.95)',
+              background: '#0f172a',
               backdropFilter: 'blur(24px)',
-              border: `1px solid rgba(139,92,246,0.2)`,
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+              border: '1px solid rgba(139,92,246,0.25)',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.55)',
             }}
           >
-            {/* Header */}
-            <div
-              className="px-4 py-2.5 flex items-center justify-between"
-              style={{ borderBottom: '1px solid rgba(139,92,246,0.1)' }}
-            >
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest" style={{ color: C.primary }}>
-                {totalResults > 0 ? `${totalResults} result${totalResults !== 1 ? 's' : ''}` : 'No results'}
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5" style={{ borderBottom: '1px solid rgba(139,92,246,0.12)' }}>
+              <span className="flex min-w-0 items-center gap-1.5 truncate text-[11px] font-bold uppercase tracking-wider" style={{ color: C.primary }}>
+                {loai.loai === 'playlist' ? <ListMusic className="h-3.5 w-3.5" aria-hidden /> : laLink ? <Link2 className="h-3.5 w-3.5" aria-hidden /> : null}
+                {tieuDe}
               </span>
-              <div className="flex items-center gap-2">
-                {ytResults?.data && ytResults.data.length > 0 && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full" style={{ background: `${C.primary}15`, color: C.primary }}>
-                    YouTube
-                  </span>
-                )}
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full" style={{ background: `${C.secondary}15`, color: C.secondary }}>
-                  Local
-                </span>
-              </div>
+              {loai.loai === 'playlist' && results.length > 1 && (
+                <button
+                  type="button"
+                  className="nhac-nut-nho nhac-nut-chinh"
+                  onClick={() => { phat(results[0], results.slice(1)); dong(); setQuery(''); setYtQuery(''); }}
+                >
+                  <Play className="h-3 w-3" fill="currentColor" aria-hidden /> Phát tất cả
+                </button>
+              )}
             </div>
 
-            {/* Results list */}
-            <div className="max-h-80 overflow-y-auto py-1">
-              {totalResults === 0 && !ytLoading && (
-                <div className="flex flex-col items-center justify-center py-10 px-4">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke={C.primary} strokeWidth="1.5" opacity="0.4">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                  </svg>
-                  <p className="text-xs font-mono mt-3" style={{ color: C.textMuted }}>
-                    No tracks found for &quot;{query}&quot;
-                  </p>
+            <div className="max-h-[min(70vh,440px)] overflow-y-auto py-1" role="listbox" aria-label="Kết quả tìm">
+              {loai.loai === 'link-khac' && (
+                <p className="px-4 py-6 text-center text-xs leading-relaxed" style={{ color: C.textMuted }}>
+                  Chỉ nhận link <b>video</b> hoặc <b>danh sách phát</b> YouTube
+                  <br />(youtube.com/watch, youtu.be, shorts, music.youtube.com, youtube.com/playlist).
+                </p>
+              )}
+
+              {dangTim && totalResults === 0 && (
+                <div className="space-y-2 px-4 py-3" aria-label="Đang tìm">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="flex items-center gap-3">
+                      <div className="h-10 w-10 animate-pulse rounded-lg bg-white/10" />
+                      <div className="flex-1 space-y-1.5">
+                        <div className="h-3 w-2/3 animate-pulse rounded bg-white/10" />
+                        <div className="h-2.5 w-1/3 animate-pulse rounded bg-white/5" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
 
-              {results.map((result, idx) => (
-                <motion.div
-                  key={result.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.03 }}
-                  className="flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-all group"
-                  style={{
-                    background: focusedIdx === idx ? `${C.primary}12` : 'transparent',
-                    borderLeft: focusedIdx === idx ? `2px solid ${C.primary}` : '2px solid transparent',
-                  }}
-                  onClick={() => handleSelect(result)}
-                  onMouseEnter={() => setFocusedIdx(idx)}
-                >
-                  {/* Thumbnail */}
-                  <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 shadow-md bg-black/40">
-                    {result.thumbnail && !failedThumbs.has(result.id) ? (
-                      // Plain <img> instead of next/image so we can
-                      // attach referrerPolicy="no-referrer" (YouTube
-                      // CDN sometimes blocks hot-linked requests when
-                      // the referer is a production domain).
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={retriedThumbs.has(result.id) ? downgradeYouTubeThumb(result.thumbnail) : result.thumbnail}
-                        alt={result.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                        referrerPolicy="no-referrer"
-                        onError={() => {
-                          const isYT = result.type === 'youtube';
-                          if (isYT && !retriedThumbs.has(result.id)) {
-                            // First failure: downgrade to hqdefault
-                            setRetriedThumbs((prev) => new Set(prev).add(result.id));
-                          } else {
-                            // Second failure or local track: show gradient
-                            setFailedThumbs((prev) => new Set(prev).add(result.id));
-                          }
-                        }}
-                      />
-                    ) : (
-                      <div
-                        className="w-full h-full flex items-center justify-center"
-                        style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.accent})` }}
-                      >
-                        <span className="text-white/50 font-bold text-sm">{result.title.charAt(0)}</span>
-                      </div>
-                    )}
-                    {result.type === 'youtube' && (
-                      <div
-                        className="absolute inset-0 flex items-center justify-center"
-                        style={{ background: 'rgba(0,0,0,0.4)' }}
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF0000">
-                          <polygon points="5 3 19 12 5 21 5 3" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
+              {!dangTim && totalResults === 0 && loai.loai !== 'link-khac' && (
+                <p className="px-4 py-8 text-center text-xs" style={{ color: C.textMuted }}>
+                  {ytError
+                    ? 'Không tìm được trên YouTube lúc này — thử lại sau ít phút.'
+                    : laLink
+                      ? 'Không mở được link này — có thể video riêng tư, bị chặn theo vùng hoặc đã bị xoá.'
+                      : query.trim().length < 2 ? 'Gõ thêm chữ để tìm…' : `Không có bài nào khớp “${query.trim()}”.`}
+                </p>
+              )}
 
-                  {/* Info */}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold font-mono truncate" style={{ color: C.text }}>
-                      {result.title}
-                    </p>
-                    <p className="text-[11px] font-mono truncate" style={{ color: C.textMuted }}>
-                      {result.artist}
-                    </p>
-                  </div>
+              {loai.loai === 'video' && results.length > 0 && theLink(results[0])}
 
-                  {/* Type badge + duration */}
-                  <div className="flex items-center gap-2 shrink-0">
-                    {result.type === 'youtube' && (
-                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded" style={{ background: '#FF000020', color: '#FF0000' }}>
-                        YT
-                      </span>
-                    )}
-                    {result.type === 'local' && (
-                      <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded" style={{ background: `${C.secondary}15`, color: C.secondary }}>
-                        LOCAL
-                      </span>
-                    )}
-                    <span className="text-[11px] font-mono tabular-nums" style={{ color: C.textMuted }}>
-                      {formatDuration(result.duration)}
-                    </span>
-                  </div>
-
-                  {/* Play icon on hover */}
+              {(loai.loai === 'video' ? results.slice(1) : results).map((r, idx0) => {
+                const idx = loai.loai === 'video' ? idx0 + 1 : idx0;
+                const chonDong = focusedIdx === idx;
+                return (
                   <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})` }}
+                    key={r.key}
+                    role="option"
+                    aria-selected={chonDong}
+                    className="group flex cursor-pointer items-center gap-3 px-4 py-2.5 transition-colors"
+                    style={{
+                      background: chonDong ? `${C.primary}14` : 'transparent',
+                      borderLeft: chonDong ? `2px solid ${C.primary}` : '2px solid transparent',
+                    }}
+                    onClick={() => chon(r)}
+                    onMouseEnter={() => setFocusedIdx(idx)}
                   >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
-                      <polygon points="5 3 19 12 5 21 5 3" />
-                    </svg>
+                    <AnhBia src={r.thumbnail} ten={r.title} yt={r.loai === 'youtube'} />
+                    <div className="min-w-0 flex-1">
+                      <p className="nhac-ten-2-dong text-[13px] font-semibold leading-snug" style={{ color: C.text }} title={r.title}>{r.title}</p>
+                      <p className="truncate text-[11px]" style={{ color: C.textMuted }} title={r.artist}>
+                        {r.loai === 'thu-vien' ? 'Thư viện · ' : ''}{r.artist}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {nutLuu(r)}
+                      {r.duration && (
+                        <span className="w-10 text-right text-[11px] tabular-nums" style={{ color: C.textMuted }}>{r.duration}</span>
+                      )}
+                    </div>
                   </div>
-                </motion.div>
-              ))}
+                );
+              })}
             </div>
 
-            {/* Footer */}
             {totalResults > 0 && (
-              <div
-                className="px-4 py-2 flex items-center justify-between"
-                style={{ borderTop: '1px solid rgba(139,92,246,0.1)' }}
-              >
-                <div className="flex items-center gap-3 text-[10px] font-mono" style={{ color: C.textMuted }}>
-                  <span>↑↓ navigate</span>
-                  <span>↵ play</span>
-                  <span>esc close</span>
-                </div>
+              <div className="hidden items-center gap-3 px-4 py-2 text-[10px] sm:flex" style={{ borderTop: '1px solid rgba(139,92,246,0.1)', color: C.textMuted }}>
+                <span>↑↓ chọn</span>
+                <span>↵ phát</span>
+                <span>Esc đóng</span>
+                {!laLink && <span className="ml-auto">Mẹo: dán link YouTube để mở đúng bài</span>}
               </div>
             )}
           </motion.div>

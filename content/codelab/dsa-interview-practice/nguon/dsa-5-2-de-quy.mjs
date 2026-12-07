@@ -20,7 +20,7 @@ function subtreeTotals(root) {
   return { val: total, left: left, right: right };
 }
 const D1 = bai({
-  ten: 'Department headcount: replace every node by its subtree total', kho: 'EASY', phut: 15,
+  ten: 'Department headcount: replace every node by its subtree total', kho: 'EASY', phut: 15, ham: 'subtreeTotals', kieu: '(TreeNode root) -> TreeNode',
   en: `<p>A company stores its departments as a binary tree: <code>node.val</code> is the number of people working <i>directly</i> in that department, and the children are its sub-departments. For the yearly report, every department must show its <b>total</b> headcount — itself plus everything below it.</p>
 <p>Write <code>subtreeTotals(root)</code> that returns the root of a <b>new</b> tree with the same shape, where each node's value is the sum of its whole subtree in the original. <b>Do not modify the input tree</b> — the original numbers are still needed by payroll. The grader prints your tree in level-order form.</p>`,
   vi: `<p>Một công ty lưu các phòng ban dạng cây nhị phân: <code>node.val</code> là số người làm <i>trực tiếp</i> ở phòng đó, các con là phòng ban cấp dưới. Trong báo cáo năm, mỗi phòng phải ghi <b>tổng</b> quân số — chính nó cộng mọi thứ bên dưới.</p>
@@ -78,7 +78,7 @@ function longestStepChain(root) {
   return best;
 }
 const D2 = bai({
-  ten: 'Release tree: the longest chain of consecutive versions', kho: 'MEDIUM', phut: 20,
+  ten: 'Release tree: the longest chain of consecutive versions', kho: 'MEDIUM', phut: 20, ham: 'longestStepChain', kieu: '(TreeNode root) -> int',
   en: `<p>An internal tool records how builds were forked: each build is a node, its children are builds created from it, and <code>node.val</code> is the build number. A <b>clean upgrade chain</b> is a downward path (parent → child → grandchild …) where every next build number is exactly one more than the previous: 41 → 42 → 43.</p>
 <p>Write <code>longestStepChain(root)</code> returning the number of nodes on the longest clean upgrade chain. The chain may start at any node, not only at the root. Empty tree ⇒ <code>0</code>.</p>`,
   vi: `<p>Một công cụ nội bộ ghi lại cách các bản build được rẽ nhánh: mỗi build là một nút, con của nó là các build tạo ra từ nó, <code>node.val</code> là số hiệu build. Một <b>chuỗi nâng cấp sạch</b> là đường đi xuống (cha → con → cháu …) mà số hiệu sau luôn lớn hơn số trước đúng 1: 41 → 42 → 43.</p>
@@ -139,7 +139,7 @@ function longestSameFirmware(root) {
   return best;
 }
 const D3 = bai({
-  ten: 'Network closet: the longest cable path on one firmware version', kho: 'MEDIUM', phut: 25,
+  ten: 'Network closet: the longest cable path on one firmware version', kho: 'MEDIUM', phut: 25, ham: 'longestSameFirmware', kieu: '(TreeNode root) -> int',
   en: `<p>The switches of a campus building are wired as a binary tree, and <code>node.val</code> is the firmware version installed on each switch. Before an upgrade window, the network team wants the longest stretch of cable where <b>every switch on the path runs the same version</b>, so they can test a broadcast storm on it.</p>
 <p>Write <code>longestSameFirmware(root)</code> returning the length of the longest such path, counted in <b>edges</b> (cables). The path may go up through a switch and down the other side — it does not have to pass through the root. Empty tree or a single switch ⇒ <code>0</code>.</p>`,
   vi: `<p>Các switch của một toà nhà trong trường được nối thành cây nhị phân, <code>node.val</code> là phiên bản firmware cài trên mỗi switch. Trước đợt nâng cấp, đội mạng muốn tìm đoạn cáp dài nhất mà <b>mọi switch trên đường đi đều chạy cùng một phiên bản</b>, để thử bão broadcast trên đó.</p>
@@ -198,7 +198,7 @@ function minCameras(root) {
   return cams;
 }
 const D4 = bai({
-  ten: 'Security cameras on a lab corridor tree: the minimum number', kho: 'HARD', phut: 35,
+  ten: 'Security cameras on a lab corridor tree: the minimum number', kho: 'HARD', phut: 35, ham: 'minCameras', kieu: '(TreeNode root) -> int',
   en: `<p>The rooms of a new lab building are connected by corridors that form a binary tree (each node is a room; values do not matter). A camera installed in a room watches <b>that room, its parent room and its child rooms</b>. The facility manager wants every room watched using as few cameras as possible.</p>
 <p>Write <code>minCameras(root)</code> returning the minimum number of cameras. An empty building needs <code>0</code>.</p>`,
   vi: `<p>Các phòng của một toà lab mới nối với nhau bằng hành lang tạo thành cây nhị phân (mỗi nút là một phòng; giá trị không quan trọng). Một camera lắp trong một phòng quan sát được <b>phòng đó, phòng cha và các phòng con</b>. Quản lý toà nhà muốn mọi phòng đều được quan sát với ít camera nhất.</p>

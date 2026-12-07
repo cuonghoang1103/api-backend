@@ -13,7 +13,7 @@ function respectsDeps(order, deps) {
   return true;
 }
 const T1 = bai({
-  ten: 'CI pipeline: does this run order respect every dependency?', kho: 'EASY', phut: 10, ham: 'respectsDeps',
+  ten: 'CI pipeline: does this run order respect every dependency?', kho: 'EASY', phut: 10, ham: 'respectsDeps', kieu: '(string[] order, string[][] deps) -> bool',
   en: `<p>The CI server of the SWP391 team runs build jobs one at a time. A teammate hand-wrote the run order <code>order</code> (job names), and the pipeline config lists <code>deps</code>: each pair <code>[a, b]</code> means job <code>a</code> must <b>finish before</b> job <code>b</code> starts.</p>
 <p>Write <code>respectsDeps(order, deps)</code> returning <code>true</code> if the order satisfies every dependency, <code>false</code> otherwise. A dependency that mentions a job missing from <code>order</code> makes the order invalid.</p>`,
   vi: `<p>Máy chủ CI của nhóm SWP391 chạy các job build lần lượt từng cái. Một bạn trong nhóm tự viết tay thứ tự chạy <code>order</code> (tên job), còn cấu hình pipeline có <code>deps</code>: mỗi cặp <code>[a, b]</code> nghĩa là job <code>a</code> phải <b>xong trước</b> khi job <code>b</code> bắt đầu.</p>
@@ -82,7 +82,7 @@ function minSemesters(n, prereqs) {
   return taken === n ? semesters : -1; // courses left over ⇒ they sit on a cycle
 }
 const T2 = bai({
-  ten: 'Study plan: the minimum number of semesters', kho: 'MEDIUM', phut: 20, ham: 'minSemesters',
+  ten: 'Study plan: the minimum number of semesters', kho: 'MEDIUM', phut: 20, ham: 'minSemesters', kieu: '(int n, int[][] prereqs) -> int',
   en: `<p>A curriculum has <code>n</code> courses numbered <code>0 … n−1</code>. Each pair <code>[a, b]</code> in <code>prereqs</code> means course <code>a</code> must be <b>passed in an earlier semester</b> than course <code>b</code>. Suppose a student may take any number of courses in one semester and passes everything.</p>
 <p>Write <code>minSemesters(n, prereqs)</code> that returns the minimum number of semesters needed to finish all courses, or <code>−1</code> if the prerequisites contain a cycle (the curriculum can never be finished). With <code>n = 0</code> the answer is 0.</p>`,
   vi: `<p>Một chương trình học có <code>n</code> môn đánh số <code>0 … n−1</code>. Mỗi cặp <code>[a, b]</code> trong <code>prereqs</code> nghĩa là môn <code>a</code> phải <b>qua ở một học kỳ trước</b> môn <code>b</code>. Giả sử sinh viên được học bao nhiêu môn một kỳ cũng được và qua hết.</p>
@@ -173,7 +173,7 @@ function smallestOrder(tasks, deps) {
   return out.length === tasks.length ? out : []; // a cycle leaves tasks behind
 }
 const T3 = bai({
-  ten: 'Release checklist: the alphabetically smallest valid order', kho: 'HARD', phut: 35, ham: 'smallestOrder',
+  ten: 'Release checklist: the alphabetically smallest valid order', kho: 'HARD', phut: 35, ham: 'smallestOrder', kieu: '(string[] tasks, string[][] deps) -> string[]',
   en: `<p>The release manager prints the deployment checklist for the night shift. <code>tasks</code> are task names, <code>deps</code> pairs <code>[a, b]</code> mean <code>a</code> must be done before <code>b</code>. Many orders are valid, so to make every printout identical the team agreed on one rule: among all valid orders, print the <b>lexicographically smallest</b> one — at every step, do the smallest-named task that is ready.</p>
 <p>Write <code>smallestOrder(tasks, deps)</code> returning that order as an array, or <code>[]</code> if the dependencies contain a cycle. Compare names with plain JavaScript string comparison (<code>a &lt; b</code>, i.e. UTF-16 code units — <code>"Z" &lt; "a"</code>).</p>`,
   vi: `<p>Người quản lý phát hành in danh sách việc triển khai cho ca đêm. <code>tasks</code> là tên các việc, cặp <code>[a, b]</code> trong <code>deps</code> nghĩa là <code>a</code> phải làm trước <code>b</code>. Có nhiều thứ tự hợp lệ, nên để mọi bản in giống hệt nhau, nhóm thống nhất một luật: trong mọi thứ tự hợp lệ, in thứ tự <b>nhỏ nhất theo từ điển</b> — ở mỗi bước, làm việc có tên nhỏ nhất trong số việc đã sẵn sàng.</p>

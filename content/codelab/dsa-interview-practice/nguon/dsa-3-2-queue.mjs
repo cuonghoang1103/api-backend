@@ -15,7 +15,7 @@ function allowRequests(times, limit, windowMs) {
   return out;
 }
 const D1 = bai({
-  ten: 'Login rate limiter: accept or reject each attempt', kho: 'EASY', phut: 15, ham: 'allowRequests',
+  ten: 'Login rate limiter: accept or reject each attempt', kho: 'EASY', phut: 15, ham: 'allowRequests', kieu: '(int[] times, int limit, int windowMs) -> bool[]',
   en: `<p>To slow down password guessing, the FAP-style login endpoint accepts at most <code>limit</code> attempts per account in any sliding window of <code>windowMs</code> milliseconds. An attempt at time <code>t</code> is <b>accepted</b> if fewer than <code>limit</code> <b>accepted</b> attempts happened in the window <code>(t − windowMs, t]</code>; otherwise it is rejected — and a rejected attempt does <b>not</b> use up a slot.</p>
 <p>Write <code>allowRequests(times, limit, windowMs)</code>. <code>times</code> is sorted in non-decreasing order. Return an array of booleans, one per attempt.</p>`,
   vi: `<p>Để làm chậm việc dò mật khẩu, endpoint đăng nhập kiểu FAP nhận tối đa <code>limit</code> lần thử mỗi tài khoản trong bất kỳ cửa sổ trượt <code>windowMs</code> mili giây nào. Lần thử ở thời điểm <code>t</code> được <b>nhận</b> nếu trong cửa sổ <code>(t − windowMs, t]</code> có ít hơn <code>limit</code> lần thử <b>đã được nhận</b>; ngược lại bị từ chối — và lần bị từ chối <b>không</b> chiếm chỗ.</p>
@@ -142,7 +142,7 @@ function windowSwing(temps, k) {
   return out;
 }
 const D3 = bai({
-  ten: 'Server room sensor: temperature swing in every k-minute window', kho: 'HARD', phut: 30, ham: 'windowSwing',
+  ten: 'Server room sensor: temperature swing in every k-minute window', kho: 'HARD', phut: 30, ham: 'windowSwing', kieu: '(int[] temps, int k) -> int[]',
   en: `<p>A sensor in the server room of the Hoa Lac campus logs one temperature per minute: <code>temps[i]</code> (tenths of a degree, integers). A swing — max minus min — larger than 30 inside any 10-minute window suggests the air conditioner is cycling badly, so the facility team wants the swing of <b>every</b> window of <code>k</code> consecutive minutes.</p>
 <p>Write <code>windowSwing(temps, k)</code> returning an array of length <code>n − k + 1</code> whose element <code>i</code> is <code>max(temps[i..i+k−1]) − min(temps[i..i+k−1])</code>. If <code>k &gt; n</code> return <code>[]</code>.</p>`,
   vi: `<p>Cảm biến trong phòng máy chủ cơ sở Hoà Lạc ghi mỗi phút một nhiệt độ: <code>temps[i]</code> (phần mười độ, số nguyên). Biên độ — max trừ min — lớn hơn 30 trong bất kỳ cửa sổ 10 phút nào cho thấy điều hoà bật tắt thất thường, nên đội cơ sở vật chất muốn biên độ của <b>mọi</b> cửa sổ <code>k</code> phút liên tiếp.</p>

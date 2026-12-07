@@ -146,7 +146,7 @@ function findSwapped(root) {
   return [second.val, first.val]; // ascending
 }
 const D3 = bai({
-  ten: 'Data-entry slip: find the two swapped keys in a BST', kho: 'HARD', phut: 25,
+  ten: 'Data-entry slip: find the two swapped keys in a BST', kho: 'HARD', phut: 25, ham: 'findSwapped', kieu: '(TreeNode root) -> int[]',
   en: `<p>A night job rebuilt the student-ID index (a BST with distinct keys) and a bug <b>swapped the keys of exactly two nodes</b> — or, on a lucky night, did nothing. The shape of the tree is fine; only two values are in each other's place.</p>
 <p>Write <code>findSwapped(root)</code> returning the two swapped keys in ascending order <code>[small, big]</code>, or <code>[]</code> if the tree is a valid BST. Do not modify the tree.</p>`,
   vi: `<p>Một job chạy đêm dựng lại chỉ mục mã sinh viên (BST, khoá đôi một khác nhau) và một lỗi đã <b>đổi chỗ khoá của đúng hai nút</b> — hoặc, đêm may mắn, không làm gì. Hình dạng cây vẫn đúng; chỉ có hai giá trị nằm nhầm chỗ của nhau.</p>

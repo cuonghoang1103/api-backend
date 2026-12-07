@@ -11,6 +11,26 @@
 - **Cách sửa:** bỏ sticky ở tiêu đề bảng (giữ `overflow-x` để bảng cuộn ngang trên di động); script chụp chặn `GET /users/me/preferences` trả đúng theme cần chụp. Cùng commit với trang.
 - **Ảnh hưởng:** không — phát hiện trên server dev local trước khi commit.
 - **Bài học:** `position: sticky` bám vào tổ tiên cuộn GẦN NHẤT — bọc bảng trong `overflow:auto` là mất sticky theo trang; muốn cả hai thì sticky phải nằm ngoài khung cuộn. Chụp ảnh nghiệm thu theme khi đã đăng nhập phải khoá cả nguồn theme từ máy chủ.
+### 07/12/2026 — Code Lab đa ngôn ngữ — chép hàm sang realm khác bằng toString() ⇒ `__name is not defined`
+- **Triệu chứng:** test `daNgon.test.ts` chạy bằng tsx: mã bắt tham số trong `vm` ném `ReferenceError: __name is not defined` ngay lời gọi đầu.
+- **Nguyên nhân:** `frontend/src/components/code-lab/cham/daNgon.mjs` (bản đầu) dựng `MA_CHUYEN_JS` bằng `ctJs2Dl.toString()`; esbuild (tsx, keepNames) chèn `__name(fn, "loi")` vào thân hàm — trợ giúp đó chỉ có ở module gốc, chép sang vm/Worker là mất. Bundler khác (SWC/Next) có thể làm y hệt hoặc đổi tên hàm.
+- **Cách sửa:** viết hai hàm đổi dữ liệu dưới dạng CHUỖI MÃ `String.raw` (`MA_CHUYEN_JS`), hàm xuất ra cho realm hiện tại biên dịch LƯỜI bằng `new Function` (trang app desktop cấm eval — chỉ chạy khi thật sự cần). Commit đợt đa ngôn ngữ 07/12.
+- **Ảnh hưởng:** không lên web (bắt được ở test đầu tiên).
+- **Bài học:** mã nào phải chạy ở realm khác (vm, Worker, iframe) thì giữ ở dạng chuỗi nguồn, đừng `fn.toString()` — kết quả phụ thuộc bộ biên dịch. Cùng lý do HARNESS của máy chấm JS là chuỗi.
+
+### 07/12/2026 — Máy chấm Java — `docker run --rm` mất 21–30 s trên máy nhà ⇒ chuyển sang container ẤM
+- **Triệu chứng:** đo trên linux-nha (tải 30+ do hàng render): `docker run --rm --network none … eclipse-temurin:21-jdk-alpine true` = 21–30 s mỗi lần; javac+java bài một dòng trong container mới = 23–32 s.
+- **Nguyên nhân:** chi phí dựng container của dockerd/containerd khi máy đang quá tải + hết swap (không phải JVM: trong container đang chạy, `docker exec true` 0,06 s, javac+java 0,7–0,8 s).
+- **Cách sửa:** `may-cham/hop.mjs`: 2 container ấm (mỗi khe một bài một lúc), mỗi bài một thư mục mới + `exec -u 65534` + `timeout -s KILL`, dọn `kill -9 -1` + xoá /tmp sau bài (container chạy PID 1 bằng root không quyền để lệnh dọn của nobody không giết được nó); dựng lại container khi hỏng/OOM/500 bài.
+- **Ảnh hưởng:** một lượt chấm Java còn ~1,1–2,3 s (javac ~1 s), thay vì ~25 s.
+- **Bài học:** đo trước khi chọn kiến trúc hộp cát — "container dùng một lần" chỉ rẻ khi dockerd rảnh. Container ấm vẫn cách ly được nếu mỗi bài chạy bằng user không quyền và có bước dọn giết sạch tiến trình + kiểm lại /tmp rỗng.
+
+### 07/12/2026 — Máy chấm Python (Pyodide) — đệ quy 1 000 tầng đã RecursionError, 200 000 tầng tràn ngăn xếp WASM
+- **Triệu chứng:** bài `subtreeTotals` viết đệ quy đúng vẫn trượt kiểm cây lệch (~1 000 tầng): `RecursionError: maximum recursion depth exceeded`. Nâng giới hạn rồi thử 200 000 tầng: worker ném `Maximum call stack size exceeded` (lỗi JS, không phải Python).
+- **Nguyên nhân:** CPython mặc định `recursionlimit = 1000`; trong Pyodide, ngăn xếp C của WASM hữu hạn nên đệ quy rất sâu làm sập cả lời gọi `runPython`.
+- **Cách sửa:** harness đặt `sys.setrecursionlimit(20000)` (`TRAN_DE_QUY_PY` trong daNgon.mjs); `chamPython.ts` bắt lỗi "call stack" ⇒ báo "RecursionError: đệ quy quá sâu … viết bằng vòng lặp" và mở worker mới cho kiểm sau (đã thử: bài đúng chấm ngay sau vẫn 8/8).
+- **Ảnh hưởng:** không lên web (bắt ở `scripts/codelab-kiem-python-trinh-duyet.mjs`).
+- **Bài học:** máy chấm của mỗi ngôn ngữ phải thử ca "đệ quy sâu" riêng — JS (V8 ~10 000), Java (luồng 512 MB), Python (1 000 mặc định, WASM có trần cứng) khác nhau hoàn toàn.
 
 ### 01/12/2026 — IELTS Tập 1 — người học từ số 0 không theo được: bài tập Ngày 1–3 đòi ngữ pháp chưa dạy
 - **Triệu chứng:** soát lộ trình tiếng Anh cho người học "gần như bằng 0": Tập 1 Ngày 1 vào thẳng câu S-V-O/C/A + Writing Task 2, không có bài số đếm, không dạy to be/phiên âm trước khi dùng; bài tập Ngày 1–3 bắt dịch/chọn câu ở quá khứ đơn ("Họ gọi cho tôi tối qua", "posted up", "checked in" — dạy ở Ngày 9), so sánh hơn (Ngày 7), câu hỏi quá khứ, will. Cụm "post up" không tự nhiên.

@@ -17,7 +17,7 @@ function countAtLeast(scores, queries) {
   return queries.map(function (x) { return n - firstAtLeast(scores, x); });
 }
 const D1 = bai({
-  ten: 'Exam results: how many students reached at least x', kho: 'EASY', phut: 15, ham: 'countAtLeast',
+  ten: 'Exam results: how many students reached at least x', kho: 'EASY', phut: 15, ham: 'countAtLeast', kieu: '(int[] scores, int[] queries) -> int[]',
   en: `<p>The training office has the final scores of a cohort, already <b>sorted ascending</b> (scores × 10, so 8.5 is 85). Different scholarships have different thresholds, and the dashboard asks many questions of the form "how many students scored <b>at least</b> <code>x</code>?".</p>
 <p>Write <code>countAtLeast(scores, queries)</code> returning, for each <code>x</code> in <code>queries</code>, the number of scores <code>≥ x</code>.</p>`,
   vi: `<p>Phòng đào tạo có điểm tổng kết của một khoá, đã <b>sắp tăng dần</b> (điểm × 10, nên 8.5 là 85). Mỗi học bổng có ngưỡng riêng, và trang tổng quan hỏi rất nhiều câu dạng "bao nhiêu sinh viên đạt <b>ít nhất</b> <code>x</code>?".</p>
@@ -76,7 +76,7 @@ function slotOf(starts, ends, times) {
   });
 }
 const D2 = bai({
-  ten: 'Lab timetable: which slot is running at time t', kho: 'MEDIUM', phut: 20, ham: 'slotOf',
+  ten: 'Lab timetable: which slot is running at time t', kho: 'MEDIUM', phut: 20, ham: 'slotOf', kieu: '(int[] starts, int[] ends, int[] times) -> int[]',
   en: `<p>Room AL-L102 has a timetable of non-overlapping slots sorted by start time: slot <code>i</code> runs on the half-open interval <code>[starts[i], ends[i])</code> (minutes since midnight). There can be gaps between slots — breaks, lunch. The door screen receives many timestamps and must show which slot is running.</p>
 <p>Write <code>slotOf(starts, ends, times)</code> returning, for each <code>t</code>, the index of the slot that contains <code>t</code>, or <code>-1</code> if the room is free at <code>t</code>.</p>`,
   vi: `<p>Phòng AL-L102 có thời khoá biểu gồm các ca không chồng nhau, sắp theo giờ bắt đầu: ca <code>i</code> chạy trên khoảng nửa mở <code>[starts[i], ends[i])</code> (phút tính từ nửa đêm). Giữa các ca có thể có khoảng trống — giải lao, ăn trưa. Màn hình ở cửa nhận rất nhiều mốc thời gian và phải hiện ca nào đang diễn ra.</p>
@@ -136,7 +136,7 @@ function firstDayOver(dailyMB, quotas) {
   });
 }
 const D3 = bai({
-  ten: 'Cloud drive: the first day a quota is exceeded', kho: 'MEDIUM', phut: 20, ham: 'firstDayOver',
+  ten: 'Cloud drive: the first day a quota is exceeded', kho: 'MEDIUM', phut: 20, ham: 'firstDayOver', kieu: '(int[] dailyMB, int[] quotas) -> int[]',
   en: `<p>A student club shares one cloud drive. Nothing is ever deleted, and <code>dailyMB[d]</code> is how many MB were uploaded on day <code>d</code> (possibly 0). The admin compares several storage plans: for a plan with quota <code>q</code> MB, on which day does the total usage first go <b>strictly over</b> <code>q</code>?</p>
 <p>Write <code>firstDayOver(dailyMB, quotas)</code> returning, for each quota, the first day index <code>d</code> with <code>dailyMB[0] + … + dailyMB[d] &gt; q</code>, or <code>-1</code> if usage never exceeds it.</p>`,
   vi: `<p>Một câu lạc bộ sinh viên dùng chung một ổ đám mây. Không bao giờ xoá gì, và <code>dailyMB[d]</code> là số MB được tải lên ở ngày <code>d</code> (có thể bằng 0). Quản trị viên so vài gói lưu trữ: với gói hạn mức <code>q</code> MB, ngày nào tổng dung lượng lần đầu <b>vượt hẳn</b> <code>q</code>?</p>
@@ -201,7 +201,7 @@ function nearestLogs(times, k, incidents) {
   return incidents.map(function (t) { return closestWindow(times, k, t); });
 }
 const D4 = bai({
-  ten: 'Incident review: the k log entries nearest to the alert', kho: 'HARD', phut: 30, ham: 'nearestLogs',
+  ten: 'Incident review: the k log entries nearest to the alert', kho: 'HARD', phut: 30, ham: 'nearestLogs', kieu: '(int[] times, int k, int[] incidents) -> int[][]',
   en: `<p>When the monitoring system fires an alert at time <code>t</code>, the on-call dashboard shows the <code>k</code> log entries whose timestamps are <b>closest</b> to <code>t</code>. <code>times</code> is sorted ascending (it may contain duplicates). Distance is <code>|times[i] − t|</code>; when two entries are equally close, the <b>earlier</b> (smaller) one wins.</p>
 <p>Write <code>nearestLogs(times, k, incidents)</code> returning, for each incident time, the chosen <code>k</code> timestamps in ascending order. It is guaranteed that <code>1 ≤ k ≤ times.length</code>.</p>`,
   vi: `<p>Khi hệ thống giám sát báo động ở thời điểm <code>t</code>, bảng trực hiện <code>k</code> dòng log có mốc thời gian <b>gần</b> <code>t</code> nhất. <code>times</code> đã sắp tăng dần (có thể trùng). Khoảng cách là <code>|times[i] − t|</code>; khi hai dòng gần như nhau, dòng <b>sớm hơn</b> (nhỏ hơn) thắng.</p>

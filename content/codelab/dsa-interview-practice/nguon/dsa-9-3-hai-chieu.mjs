@@ -16,7 +16,7 @@ function boothColors(costs) {
   return Math.min(best[0], best[1], best[2]); // for 0 booths every entry is 0
 }
 const Q1 = bai({
-  ten: 'Job fair: colour the booths, neighbours must differ', kho: 'EASY', phut: 15, ham: 'boothColors',
+  ten: 'Job fair: colour the booths, neighbours must differ', kho: 'EASY', phut: 15, ham: 'boothColors', kieu: '(int[][] costs) -> int',
   en: `<p>At the FPT job fair the booths stand in one long row. Each booth gets a banner in one of three colours — red, green or blue — and two <b>adjacent</b> booths must not have the same colour, so visitors can tell companies apart. Printing prices differ per booth (sizes differ): <code>costs[i] = [red, green, blue]</code> in thousand VND.</p>
 <p>Write <code>boothColors(costs)</code> returning the minimum total printing cost. With no booths the cost is 0.</p>`,
   vi: `<p>Ở ngày hội việc làm FPT, các gian hàng xếp thành một hàng dài. Mỗi gian nhận một băng rôn màu đỏ, xanh lá hoặc xanh dương, và hai gian <b>liền kề</b> không được cùng màu để khách dễ phân biệt công ty. Giá in khác nhau theo gian (kích thước khác nhau): <code>costs[i] = [đỏ, xanh lá, xanh dương]</code> tính bằng nghìn đồng.</p>
@@ -81,7 +81,7 @@ function longestCommonStreak(a, b) {
   return best;
 }
 const Q2 = bai({
-  ten: 'Two request logs: the longest identical stretch', kho: 'MEDIUM', phut: 20, ham: 'longestCommonStreak',
+  ten: 'Two request logs: the longest identical stretch', kho: 'MEDIUM', phut: 20, ham: 'longestCommonStreak', kieu: '(int[] a, int[] b) -> int',
   en: `<p>An on-call engineer suspects that two servers replayed the same traffic. <code>a</code> and <code>b</code> are their request logs, each entry an endpoint code (a number). Write <code>longestCommonStreak(a, b)</code> returning the length of the longest <b>contiguous</b> run of entries that appears in both logs, in the same order and without gaps.</p>
 <p>This is not the longest common <i>subsequence</i>: <code>[1, 2, 3]</code> and <code>[1, 9, 2, 3]</code> share the subsequence 1, 2, 3, but the longest common contiguous run is <code>[2, 3]</code> ⇒ 2.</p>`,
   vi: `<p>Một kỹ sư trực sự cố nghi hai máy chủ đã phát lại cùng một luồng truy cập. <code>a</code> và <code>b</code> là log request của chúng, mỗi mục là mã endpoint (một số). Viết <code>longestCommonStreak(a, b)</code> trả về độ dài đoạn <b>liên tiếp</b> dài nhất xuất hiện trong cả hai log, cùng thứ tự và không có khoảng hở.</p>
@@ -143,7 +143,7 @@ function bestWorkshops(hours, credits, limit) {
   return best[limit];
 }
 const Q3 = bai({
-  ten: 'Soft-skill workshops: the most credits within your free hours', kho: 'MEDIUM', phut: 25, ham: 'bestWorkshops',
+  ten: 'Soft-skill workshops: the most credits within your free hours', kho: 'MEDIUM', phut: 25, ham: 'bestWorkshops', kieu: '(int[] hours, int[] credits, int limit) -> int',
   en: `<p>The student affairs office offers optional workshops this semester. Workshop <code>i</code> takes <code>hours[i]</code> hours and is worth <code>credits[i]</code> soft-skill points. A student has <code>limit</code> free hours and can attend each workshop <b>at most once</b>.</p>
 <p>Write <code>bestWorkshops(hours, credits, limit)</code> returning the maximum total points of a set of workshops whose total hours do not exceed <code>limit</code>.</p>`,
   vi: `<p>Phòng công tác sinh viên mở các buổi workshop tự chọn trong kỳ. Workshop <code>i</code> kéo dài <code>hours[i]</code> giờ và đáng <code>credits[i]</code> điểm kỹ năng mềm. Một sinh viên có <code>limit</code> giờ rảnh và mỗi workshop chỉ dự <b>tối đa một lần</b>.</p>
@@ -212,7 +212,7 @@ function lineDiff(a, b) {
   return out;
 }
 const Q4 = bai({
-  ten: 'Mini git diff: line changes from the LCS table', kho: 'HARD', phut: 40, ham: 'lineDiff',
+  ten: 'Mini git diff: line changes from the LCS table', kho: 'HARD', phut: 40, ham: 'lineDiff', kieu: '(string[] a, string[] b) -> string[]',
   en: `<p>Build the heart of a code-review tool: turn the old version <code>a</code> of a file (array of lines) into the new version <code>b</code> with as few changed lines as possible. Unchanged lines are exactly a <b>longest common subsequence</b> of the two files.</p>
 <p>Write <code>lineDiff(a, b)</code> returning the diff as an array of strings: <code>"  " + line</code> for an unchanged line, <code>"- " + line</code> for a deleted line of <code>a</code>, <code>"+ " + line</code> for an inserted line of <code>b</code>. Because many minimal diffs exist, follow this exact rule. Let <code>L(i, j)</code> be the LCS length of the suffixes <code>a[i…]</code> and <code>b[j…]</code>. Start at <code>i = j = 0</code>:</p>
 <ol><li>if <code>a[i] === b[j]</code>: output unchanged, move both;</li>

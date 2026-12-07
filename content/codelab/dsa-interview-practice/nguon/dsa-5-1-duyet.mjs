@@ -29,7 +29,7 @@ function levelSums(root) {
   return out;
 }
 const D1 = bai({
-  ten: 'Org chart budget: total salary per management level', kho: 'EASY', phut: 10,
+  ten: 'Org chart budget: total salary per management level', kho: 'EASY', phut: 10, ham: 'levelSums', kieu: '(TreeNode root) -> int[]',
   en: `<p>The HR team of a software company stores its org chart as a binary tree: every node is an employee and <code>node.val</code> is their monthly salary (million VND); the CEO is the root, each manager has at most two direct reports (<code>left</code>, <code>right</code>).</p>
 <p>Write <code>levelSums(root)</code> returning an array whose element <code>d</code> is the total salary of everyone at depth <code>d</code> (the CEO is depth 0). An empty company (<code>root === null</code>) gives <code>[]</code>.</p>
 <p>Tests describe trees in LeetCode level-order form, e.g. <code>[30, 20, 25, null, 12]</code>; the grader builds real nodes <code>{ val, left, right }</code> before calling you.</p>`,
@@ -96,7 +96,7 @@ function cohortPeers(root, x) {
   return []; // x is not in the tree
 }
 const D2 = bai({
-  ten: 'Mentoring tree: same-cohort peers with a different mentor', kho: 'MEDIUM', phut: 20,
+  ten: 'Mentoring tree: same-cohort peers with a different mentor', kho: 'MEDIUM', phut: 20, ham: 'cohortPeers', kieu: '(TreeNode root, int x) -> int[]',
   en: `<p>In the FPTU buddy programme every student mentors at most two juniors, forming a binary tree (student codes as numbers, all distinct). Students at the same depth joined in the same cohort. For a study group, the coordinator wants for student <code>x</code> the list of <b>cohort peers who have a different mentor</b> than <code>x</code> — siblings (same mentor) already meet each other.</p>
 <p>Write <code>cohortPeers(root, x)</code>: the values at the same depth as <code>x</code>, excluding <code>x</code> and its sibling, from left to right. If <code>x</code> is the root or is not in the tree, return <code>[]</code>.</p>`,
   vi: `<p>Trong chương trình buddy của FPTU, mỗi sinh viên kèm tối đa hai đàn em, tạo thành một cây nhị phân (mã sinh viên là số, đôi một khác nhau). Sinh viên cùng độ sâu là cùng một khoá. Để lập nhóm học, điều phối viên muốn biết với sinh viên <code>x</code> danh sách <b>bạn cùng khoá có người kèm khác</b> với <code>x</code> — anh em ruột (cùng người kèm) thì vốn đã gặp nhau.</p>
@@ -160,7 +160,7 @@ function columnView(root) {
   return out;
 }
 const D3 = bai({
-  ten: 'Wall chart: print the tree column by column', kho: 'HARD', phut: 25,
+  ten: 'Wall chart: print the tree column by column', kho: 'HARD', phut: 25, ham: 'columnView', kieu: '(TreeNode root) -> int[][]',
   en: `<p>The office wants the org chart printed as vertical strips on a narrow wall. Put the root in column 0; a left child is one column to the left of its parent (<code>col − 1</code>), a right child one column to the right (<code>col + 1</code>).</p>
 <p>Write <code>columnView(root)</code> returning the columns from the leftmost to the rightmost; each column lists its values <b>top to bottom</b>, and two nodes in the same row and the same column appear <b>left to right</b> (the order a level-by-level reading would meet them). Empty tree ⇒ <code>[]</code>.</p>`,
   vi: `<p>Văn phòng muốn in sơ đồ tổ chức thành các dải dọc trên một bức tường hẹp. Đặt gốc ở cột 0; con trái lệch một cột sang trái so với cha (<code>col − 1</code>), con phải lệch một cột sang phải (<code>col + 1</code>).</p>

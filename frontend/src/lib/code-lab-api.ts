@@ -82,9 +82,19 @@ export const codeLabApi = {
   getSubmitTests: (exerciseId: number) =>
     api.get<Ok<{ id: number; gradeKind: string | null; testsJson: TestsJson }>>(`${BASE}/exercises/${exerciseId}/tests`),
   getDemo: (exerciseId: number) => api.get<Ok<{ id: number; html: string }>>(`${BASE}/exercises/${exerciseId}/demo`),
-  submit: (exerciseId: number, body: { code?: CodeBlock[]; results?: Array<Pick<KetQuaKiem, 'dat' | 'thay' | 'ms'>>; answers?: Record<string, unknown>; ms?: number }) =>
+  submit: (exerciseId: number, body: { code?: CodeBlock[]; results?: Array<Pick<KetQuaKiem, 'dat' | 'thay' | 'ms'>>; answers?: Record<string, unknown>; ms?: number; ngon?: 'javascript' | 'python' }) =>
     api.post<Ok<{ submission: CodeSubmission; diem: Diem; ketQua: KetQuaKiem[]; status: 'IN_PROGRESS' | 'SOLVED' }>>(`${BASE}/exercises/${exerciseId}/submissions`, body),
   mySubmissions: (exerciseId: number) => api.get<Ok<CodeSubmission[]>>(`${BASE}/exercises/${exerciseId}/submissions`),
+  // Máy chấm MÁY CHỦ (Java, 07/12/2026): code chạy ở máy nhà; 'chay' không lưu, 'nop' lưu lượt nộp. Có thể chờ hàng ≤ 45 s.
+  chamMayChu: (exerciseId: number, body: { ngon: 'java'; code: CodeBlock[]; cheDo: 'chay' | 'nop' }) =>
+    api.post<Ok<{
+      cheDo: 'chay' | 'nop';
+      bienDich: { ok: boolean; loi?: string };
+      ketQua: KetQuaKiem[];
+      diem: Diem;
+      ms: number;
+      luu: null | { submission: CodeSubmission; diem: Diem; status: 'IN_PROGRESS' | 'SOLVED' };
+    }>>(`${BASE}/exercises/${exerciseId}/cham-may-chu`, body, { timeout: 100_000 }),
 
   // AI explanation of one exercise. Reading a cached one is free; generating it
   // and asking follow-ups is Pro-gated on the server.

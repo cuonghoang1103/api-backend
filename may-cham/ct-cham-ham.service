@@ -1,0 +1,23 @@
+# ĐỀ XUẤT — CHƯA BẬT (cần phiên điều phối duyệt, xem docs/may-cham-java.md §2).
+# Đường hầm ssh ngược RIÊNG cho máy chấm Java: VPS 172.18.0.1:18110 (bridge docker — chỉ container backend + chính VPS
+# với tới, không ra Internet) ⇒ máy nhà 127.0.0.1:8110. Tách khỏi tunnel-vps.service để KHÔNG phải restart hầm chung
+# (restart ⇒ rơi đường hầm 2222 về máy nhà). Cùng khoá ~/.ssh/tunnel_vps, cùng cờ như tunnel-vps.service.
+# Cài: cp may-cham/ct-cham-ham.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now ct-cham-ham.service
+[Unit]
+Description=Đường hầm SSH ngược cho máy chấm Java (VPS 172.18.0.1:18110 -> 127.0.0.1:8110)
+After=ct-cham-java.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -N -i %h/.ssh/tunnel_vps -o IdentitiesOnly=yes \
+    -o ExitOnForwardFailure=yes \
+    -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+    -o StrictHostKeyChecking=accept-new \
+    -R 172.18.0.1:18110:127.0.0.1:8110 root@160.187.1.208
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -10,6 +10,7 @@
 import { chamJs } from './chamJs';
 import { chamKhung } from './chamKhung';
 import { chamMutation } from './chamMutation';
+import { chamPython } from './chamPython';
 import { chamSql } from './chamSql';
 import { chamTinh, type TraLoiTinh } from './chamTinh';
 import { chamTs } from './chamTs';
@@ -20,6 +21,11 @@ export * from './kieu';
 export { tinhDiem, chapNhan, demDotBien } from './diem';
 export type { TraLoiTinh } from './chamTinh';
 export { moTruocTs } from './chamTs';
+export { moTruocPython } from './chamPython';
+export { coDaNgon } from './daNgon.mjs';
+
+/** Ngôn ngữ làm bài của đề đa ngôn ngữ (07/12/2026): JS + Python chấm trong trình duyệt, Java ở máy chấm máy nhà. */
+export type NgonLam = 'javascript' | 'java' | 'python';
 
 export interface ChamVao {
   exerciseId: number;
@@ -27,6 +33,8 @@ export interface ChamVao {
   files: TepMap;
   traLoi?: TraLoiTinh;
   onTung?: (r: KetQuaKiem) => void;
+  /** Đề đa ngôn ngữ: 'python' ⇒ Pyodide (chamPython). Java KHÔNG chấm ở đây (máy chấm máy chủ). */
+  ngon?: NgonLam;
 }
 
 export interface ChamRa {
@@ -41,11 +49,15 @@ export function chamDuoc(loai: string | null | undefined): boolean {
   return !!loai && LOAI_TRINH_DUYET.has(loai);
 }
 
-export async function chamBai({ exerciseId, tj, files, traLoi, onTung }: ChamVao): Promise<ChamRa> {
+export async function chamBai({ exerciseId, tj, files, traLoi, onTung, ngon }: ChamVao): Promise<ChamRa> {
   const t0 = performance.now();
   const kiem = Array.isArray(tj.kiem) ? tj.kiem : [];
   let ketQua: KetQuaKiem[];
-  switch (tj.loai) {
+  if (ngon === 'java') throw new Error('Java chấm bằng máy chấm máy chủ, không chấm trong trình duyệt.');
+  switch (ngon === 'python' ? 'python' : tj.loai) {
+    case 'python': // 07/12/2026: đề đa ngôn ngữ — Pyodide trong Web Worker
+      ketQua = await chamPython(tj, kiem, files, onTung);
+      break;
     case 'js':
     case 'console':
     case 'module':

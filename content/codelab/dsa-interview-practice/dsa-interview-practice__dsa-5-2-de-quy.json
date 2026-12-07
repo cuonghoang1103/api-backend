@@ -651,6 +651,339 @@
           "giaiThich": "chứng minh thay lựa chọn tối ưu bằng lựa chọn tham lam không làm tệ hơn."
         }
       ]
+    },
+    {
+      "title": "Org chart escalation: the lowest manager over two employees",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "tree recursion",
+        "lowest common ancestor",
+        "post-order"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A company's reporting lines form a binary tree of unique employee IDs (not sorted in any way). When employees <code>p</code> and <code>q</code> disagree, the issue goes to the <b>lowest</b> manager who has both of them in their team (a person counts as being in their own team, so if p manages q the answer is p).</p>\n<p>Write <code>lowestCommonManager(root, p, q)</code> returning that manager's ID. Both IDs are guaranteed to exist; <code>p</code> may equal <code>q</code>.</p>\n<p>Equivalent LeetCode pattern: <i>Lowest Common Ancestor of a Binary Tree</i> — decide what each call returns to its parent: \"the node of p or q found below me, the meeting point, or nothing\".</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các tuyến báo cáo của một công ty tạo thành cây nhị phân mã nhân viên không trùng (không sắp theo thứ tự nào). Khi nhân viên <code>p</code> và <code>q</code> bất đồng, việc được đẩy lên quản lý <b>thấp nhất</b> có cả hai trong nhóm mình (mỗi người tính là thuộc nhóm của chính mình, nên nếu p quản lý q thì đáp án là p).</p>\n<p>Viết <code>lowestCommonManager(root, p, q)</code> trả về mã của quản lý đó. Bảo đảm cả hai mã đều có trong cây; <code>p</code> có thể bằng <code>q</code>.</p>\n<p>Tương đương dạng LeetCode: <i>Lowest Common Ancestor of a Binary Tree</i> — quyết định mỗi lời gọi trả gì cho cha: \"nút p hoặc q tìm thấy bên dưới tôi, điểm gặp nhau, hoặc không gì cả\".</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "root — non-empty tree with unique values; p, q — values present in the tree.|||root — cây không rỗng, giá trị không trùng; p, q — giá trị có trong cây.",
+      "outputSpec": "number — the value of the lowest common ancestor.|||number — giá trị của tổ tiên chung thấp nhất.",
+      "constraints": "1 ≤ nodes ≤ 10⁵; depth ≤ 3 000.|||1 ≤ số nút ≤ 10⁵; độ sâu ≤ 3 000.",
+      "examplesJson": [
+        {
+          "input": "lowestCommonManager([3,5,1,6,2,0,8,null,null,7,4], 5, 1)",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Return value of <code>go(node)</code>: the node itself if it is p or q; otherwise combine the two children's answers.|||Giá trị trả về của <code>go(node)</code>: chính nút nếu nó là p hoặc q; không thì kết hợp câu trả lời của hai con.",
+        "If both children return something, p and q are on different sides — this node is the answer. If only one does, pass it up unchanged.|||Nếu cả hai con đều trả về thứ gì đó, p và q ở hai phía khác nhau — nút này là đáp án. Nếu chỉ một con trả về, chuyển nó lên nguyên vẹn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * root: { val, left, right } (unique values), p, q: values in the tree\n * returns the value of their lowest common ancestor\n */\nfunction lowestCommonManager(root, p, q) {\n  // Write your solution here\n  return root.val;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — post-order: return p/q if found, the node itself when both sides report.\nfunction lowestCommonManager(root, p, q) {\n  // returns the node where p and q meet, or the node of p / q if only one of them is below, or null\n  function go(node) {\n    if (!node) return null;\n    if (node.val === p || node.val === q) return node; // a manager is their own \"ancestor\" too\n    var l = go(node.left), r = go(node.right);\n    if (l && r) return node; // one found on each side ⇒ this node is the lowest common one\n    return l || r;           // pass up whatever was found (or null)\n  }\n  var hit = go(root);\n  return hit ? hit.val : null;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Claim: go(node) returns the LCA if both p and q are in node's subtree, the node of whichever one is there if only one is, and null otherwise. Leaves and p/q nodes satisfy it directly (if node is p, then whether or not q is below, node is the LCA of the pair within this subtree). For an internal node, if both children report something, p and q are split across the sides and node is the lowest common ancestor; otherwise the single report is passed up. One post-order pass: O(n) time, O(h) recursion depth.</p>",
+      "solutionExplanationHtmlVi": "<p>Mệnh đề: go(node) trả LCA nếu cả p và q nằm trong cây con của node, trả nút của người có mặt nếu chỉ một người, và null nếu không ai. Lá và nút p/q thoả trực tiếp (nếu node là p thì dù q có ở dưới hay không, node vẫn là LCA của cặp trong cây con này). Với nút trong, nếu cả hai con cùng báo, p và q bị chia hai phía và node là tổ tiên chung thấp nhất; không thì báo cáo duy nhất được chuyển lên. Một lượt hậu thứ tự: O(n) thời gian, độ sâu đệ quy O(h).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Split at the root ⇒ 3",
+              "vi": "Tách ở gốc ⇒ 3"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay([3,5,1,6,2,0,8,null,null,7,4]), 5, 1));\n})()",
+            "mongDoi": 3
+          },
+          {
+            "moTa": {
+              "en": "5 manages 4 ⇒ 5",
+              "vi": "5 quản lý 4 ⇒ 5"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay([3,5,1,6,2,0,8,null,null,7,4]), 5, 4));\n})()",
+            "mongDoi": 5
+          },
+          {
+            "moTa": {
+              "en": "p = q ⇒ itself",
+              "vi": "p = q ⇒ chính nó"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay([1,2]), 2, 2));\n})()",
+            "mongDoi": 2
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay([3,5,1,6,2,0,8,null,null,7,4]), 7, 4));\n})()",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay([3,5,1,6,2,0,8,null,null,7,4]), 6, 8));\n})()",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Values not sorted — the BST rule fails",
+              "vi": "Giá trị không sắp — luật BST sai"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay([10,20,5,1,30]), 1, 30));\n})()",
+            "mongDoi": 20,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay([1]), 1, 1));\n})()",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Chain of 3 000 ⇒ 1500",
+              "vi": "Chuỗi 3 000 ⇒ 1500"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (lowestCommonManager(__cay((function () { var a = [0]; for (var i = 1; i < 3000; i++) a.push(null, i); return a; })()), 1500, 2999));\n})()",
+            "mongDoi": 1500,
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using the BST rule (go left if both are smaller): the tree is not sorted.|||Dùng luật BST (cùng nhỏ hơn thì sang trái): cây này không được sắp."
+        },
+        {
+          "loi": "Searching both subtrees again for p and q at every node: O(n²) on a long chain.|||Ở mỗi nút lại tìm p và q trong cả hai cây con: O(n²) trên chuỗi dài."
+        },
+        {
+          "loi": "Always returning <code>l || r</code>, never the node itself when both sides answered: the result is p or q, not their manager.|||Luôn trả <code>l || r</code>, không bao giờ trả chính nút khi cả hai phía cùng trả lời: kết quả là p hoặc q chứ không phải quản lý của họ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "lowest common ancestor (LCA)",
+          "vi": "tổ tiên chung thấp nhất"
+        },
+        {
+          "en": "post-order",
+          "vi": "hậu thứ tự"
+        },
+        {
+          "en": "return value contract",
+          "vi": "hợp đồng giá trị trả về"
+        },
+        {
+          "en": "subtree",
+          "vi": "cây con"
+        }
+      ]
+    },
+    {
+      "title": "Year-end party: invite the best guests, never a boss with their direct report",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "tree DP",
+        "post-order",
+        "two-state return"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The company tree (binary) stores at every node a \"fun score\" ≥ 0. HR wants to invite a set of people with the largest total fun score, but nobody may be invited together with their <b>direct</b> manager (parent in the tree) — they would talk about work all night.</p>\n<p>Write <code>partyInvite(root)</code> returning the maximum total. An empty tree gives 0.</p>\n<p>Equivalent LeetCode pattern: <i>House Robber III</i>. The trick of this lesson: let each call return <b>two</b> numbers (best with me invited, best without me). The large check includes a 90-level chain: the \"grandchildren\" recursion without memo makes about 1.6⁹⁰ calls.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cây công ty (nhị phân) lưu ở mỗi nút một \"điểm vui\" ≥ 0. Phòng nhân sự muốn mời một nhóm người có tổng điểm vui lớn nhất, nhưng không ai được mời cùng với sếp <b>trực tiếp</b> của mình (cha trong cây) — họ sẽ bàn chuyện công việc cả tối.</p>\n<p>Viết <code>partyInvite(root)</code> trả về tổng lớn nhất. Cây rỗng cho 0.</p>\n<p>Tương đương dạng LeetCode: <i>House Robber III</i>. Mẹo của bài: cho mỗi lời gọi trả <b>hai</b> số (tốt nhất khi mời tôi, tốt nhất khi không mời tôi). Kiểm lớn có một chuỗi 90 tầng: đệ quy \"cháu\" không nhớ gọi khoảng 1,6⁹⁰ lần.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "root — tree node with non-negative values, or null.|||root — nút cây giá trị không âm, hoặc null.",
+      "outputSpec": "number — maximum total fun score.|||number — tổng điểm vui lớn nhất.",
+      "constraints": "0 ≤ nodes ≤ 10⁵; 0 ≤ val ≤ 10⁴; depth ≤ 3 000.\nTarget O(n).|||0 ≤ số nút ≤ 10⁵; 0 ≤ val ≤ 10⁴; độ sâu ≤ 3 000.\nMục tiêu O(n).",
+      "examplesJson": [
+        {
+          "input": "partyInvite([3,2,3,null,3,null,1])",
+          "output": "7",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "For a node there are two situations: invited (then both children must NOT be invited) or not invited (then each child can be either).|||Với một nút có hai tình huống: được mời (khi đó cả hai con KHÔNG được mời) hoặc không được mời (khi đó mỗi con tuỳ ý).",
+        "Return the pair <code>[take, skip]</code> from each call: <code>take = val + l.skip + r.skip</code>, <code>skip = max(l) + max(r)</code>. Each node is computed once.|||Trả cặp <code>[take, skip]</code> từ mỗi lời gọi: <code>take = val + l.skip + r.skip</code>, <code>skip = max(l) + max(r)</code>. Mỗi nút tính đúng một lần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * root: { val, left, right } | null (val >= 0)\n * returns the max total of chosen nodes with no node chosen together with its parent\n */\nfunction partyInvite(root) {\n  // Write your solution here\n  return root ? root.val : 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — post-order returning [best if invited, best if not invited].\nfunction partyInvite(root) {\n  // go(node) = [best if node IS invited, best if node is NOT invited] for node's subtree\n  function go(node) {\n    if (!node) return [0, 0];\n    var l = go(node.left), r = go(node.right);\n    var take = node.val + l[1] + r[1];                                   // invited ⇒ children must stay home\n    var skip = (l[0] > l[1] ? l[0] : l[1]) + (r[0] > r[1] ? r[0] : r[1]); // not invited ⇒ each child free to choose\n    return [take, skip];\n  }\n  var a = go(root);\n  return a[0] > a[1] ? a[0] : a[1];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>State per node: two values for its subtree — best total if the node is invited and if it is not. Invited ⇒ children excluded ⇒ val + skip(l) + skip(r); not invited ⇒ no constraint on children ⇒ max(l) + max(r). These are exhaustive and exact, and a post-order pass computes them bottom-up, each node once: O(n) time, O(h) recursion. Returning a pair is the tree version of the \"extra state\" from 9.2 — instead of memoising grandchildren, we make the parent's question answerable from the children's answers alone.</p>",
+      "solutionExplanationHtmlVi": "<p>Trạng thái mỗi nút: hai giá trị cho cây con — tổng tốt nhất nếu nút được mời và nếu không. Được mời ⇒ loại các con ⇒ val + skip(l) + skip(r); không mời ⇒ không ràng buộc con ⇒ max(l) + max(r). Hai trường hợp đầy đủ và chính xác, và một lượt hậu thứ tự tính chúng từ dưới lên, mỗi nút một lần: O(n) thời gian, O(h) đệ quy. Trả về một cặp là phiên bản trên cây của \"trạng thái phụ\" ở 9.2 — thay vì nhớ các cháu, ta làm cho câu hỏi của cha trả lời được chỉ từ câu trả lời của các con.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "3 + 3 + 1 = 7",
+              "vi": "3 + 3 + 1 = 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([3,2,3,null,3,null,1])));\n})()",
+            "mongDoi": 7
+          },
+          {
+            "moTa": {
+              "en": "4 + 5 = 9",
+              "vi": "4 + 5 = 9"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([3,4,5,1,3,null,1])));\n})()",
+            "mongDoi": 9
+          },
+          {
+            "moTa": {
+              "en": "Empty ⇒ 0",
+              "vi": "Rỗng ⇒ 0"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([])));\n})()",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([5])));\n})()",
+            "mongDoi": 5,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Skip two generations: 4 + 3 = 7",
+              "vi": "Bỏ hai thế hệ: 4 + 3 = 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([4,1,null,2,null,3])));\n})()",
+            "mongDoi": 7,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([2,1,3,null,4])));\n})()",
+            "mongDoi": 7,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Level sums are not the answer",
+              "vi": "Tổng theo tầng không phải đáp án"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([10,1,1,100,1,1,100])));\n})()",
+            "mongDoi": 212,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (partyInvite(__cay([0,0,0,0,0])));\n})()",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: a 90-level chain and a complete tree of 131 071 nodes (grandchildren recursion without memo ⇒ ~1.6⁹⁰ calls)",
+              "vi": "Hiệu năng: chuỗi 90 tầng và cây đầy đủ 131 071 nút (đệ quy cháu không nhớ ⇒ ~1,6⁹⁰ lời gọi)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar chain = null; for (var i = 0; i < 90; i++) chain = { val: 1 + R(100), left: chain, right: null }; var n = 131071, nodes = []; for (var j = 0; j < n; j++) nodes.push({ val: R(1000), left: null, right: null }); for (var k = 0; k < n; k++) { if (2 * k + 1 < n) nodes[k].left = nodes[2 * k + 1]; if (2 * k + 2 < n) nodes[k].right = nodes[2 * k + 2]; } return [partyInvite(chain), partyInvite(nodes[0])];\n})()",
+            "mongDoi": [
+              2714,
+              44166226
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>rob(node) = max(val + rob(grandchildren), rob(children))</code> without memo: grandchildren are recomputed through both branches — exponential on deep trees.|||<code>rob(node) = max(val + rob(cháu), rob(con))</code> không nhớ: các cháu bị tính lại qua cả hai nhánh — hàm mũ trên cây sâu."
+        },
+        {
+          "loi": "Inviting whole levels (sum of even levels vs odd levels): two people on non-adjacent levels in different branches can both be skipped or both be taken — levels are not the right unit.|||Mời theo cả tầng (tổng tầng chẵn so với tầng lẻ): tầng không phải đơn vị đúng — có thể bỏ hai tầng liền nhau ở một nhánh."
+        },
+        {
+          "loi": "When not invited, forcing the children to BE invited: the best may skip two generations in a row.|||Khi không mời, ép các con PHẢI được mời: phương án tốt nhất có thể bỏ hai thế hệ liền nhau."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "tree DP",
+          "vi": "quy hoạch động trên cây"
+        },
+        {
+          "en": "include / exclude",
+          "vi": "chọn / không chọn"
+        },
+        {
+          "en": "independent set",
+          "vi": "tập độc lập"
+        },
+        {
+          "en": "post-order",
+          "vi": "hậu thứ tự"
+        }
+      ]
     }
   ]
 }

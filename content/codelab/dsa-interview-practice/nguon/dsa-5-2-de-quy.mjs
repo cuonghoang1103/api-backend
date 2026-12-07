@@ -245,4 +245,134 @@ function minCameras(root) {
   ],
 });
 
-export default mod('dsa-5-2-de-quy', '5.2 Recursion on trees: what do you return to the parent?', [D1, D2, D3, D4]);
+/* ── 5 (đợt 2). Tổ tiên chung thấp nhất — hàm trả "tôi có chứa p hoặc q không" ── */
+function lowestCommonManager(root, p, q) {
+  // returns the node where p and q meet, or the node of p / q if only one of them is below, or null
+  function go(node) {
+    if (!node) return null;
+    if (node.val === p || node.val === q) return node; // a manager is their own "ancestor" too
+    var l = go(node.left), r = go(node.right);
+    if (l && r) return node; // one found on each side ⇒ this node is the lowest common one
+    return l || r;           // pass up whatever was found (or null)
+  }
+  var hit = go(root);
+  return hit ? hit.val : null;
+}
+const D5 = bai({
+  ten: 'Org chart escalation: the lowest manager over two employees', kho: 'MEDIUM', phut: 25, ham: 'lowestCommonManager',
+  kieu: { args: ['TreeNode', 'int', 'int'], ra: 'int' },
+  en: `<p>A company's reporting lines form a binary tree of unique employee IDs (not sorted in any way). When employees <code>p</code> and <code>q</code> disagree, the issue goes to the <b>lowest</b> manager who has both of them in their team (a person counts as being in their own team, so if p manages q the answer is p).</p>
+<p>Write <code>lowestCommonManager(root, p, q)</code> returning that manager's ID. Both IDs are guaranteed to exist; <code>p</code> may equal <code>q</code>.</p>
+<p>Equivalent LeetCode pattern: <i>Lowest Common Ancestor of a Binary Tree</i> — decide what each call returns to its parent: "the node of p or q found below me, the meeting point, or nothing".</p>`,
+  vi: `<p>Các tuyến báo cáo của một công ty tạo thành cây nhị phân mã nhân viên không trùng (không sắp theo thứ tự nào). Khi nhân viên <code>p</code> và <code>q</code> bất đồng, việc được đẩy lên quản lý <b>thấp nhất</b> có cả hai trong nhóm mình (mỗi người tính là thuộc nhóm của chính mình, nên nếu p quản lý q thì đáp án là p).</p>
+<p>Viết <code>lowestCommonManager(root, p, q)</code> trả về mã của quản lý đó. Bảo đảm cả hai mã đều có trong cây; <code>p</code> có thể bằng <code>q</code>.</p>
+<p>Tương đương dạng LeetCode: <i>Lowest Common Ancestor of a Binary Tree</i> — quyết định mỗi lời gọi trả gì cho cha: "nút p hoặc q tìm thấy bên dưới tôi, điểm gặp nhau, hoặc không gì cả".</p>`,
+  dauVao: ['root — non-empty tree with unique values; p, q — values present in the tree.', 'root — cây không rỗng, giá trị không trùng; p, q — giá trị có trong cây.'],
+  dauRa: ['number — the value of the lowest common ancestor.', 'number — giá trị của tổ tiên chung thấp nhất.'],
+  rangBuoc: [['1 ≤ nodes ≤ 10⁵; depth ≤ 3 000.', '1 ≤ số nút ≤ 10⁵; độ sâu ≤ 3 000.']],
+  goiY: [
+    ['Return value of <code>go(node)</code>: the node itself if it is p or q; otherwise combine the two children\'s answers.', 'Giá trị trả về của <code>go(node)</code>: chính nút nếu nó là p hoặc q; không thì kết hợp câu trả lời của hai con.'],
+    ['If both children return something, p and q are on different sides — this node is the answer. If only one does, pass it up unchanged.', 'Nếu cả hai con đều trả về thứ gì đó, p và q ở hai phía khác nhau — nút này là đáp án. Nếu chỉ một con trả về, chuyển nó lên nguyên vẹn.'],
+  ],
+  loi: [
+    ['Using the BST rule (go left if both are smaller): the tree is not sorted.', 'Dùng luật BST (cùng nhỏ hơn thì sang trái): cây này không được sắp.'],
+    ['Searching both subtrees again for p and q at every node: O(n²) on a long chain.', 'Ở mỗi nút lại tìm p và q trong cả hai cây con: O(n²) trên chuỗi dài.'],
+    ['Always returning <code>l || r</code>, never the node itself when both sides answered: the result is p or q, not their manager.', 'Luôn trả <code>l || r</code>, không bao giờ trả chính nút khi cả hai phía cùng trả lời: kết quả là p hoặc q chứ không phải quản lý của họ.'],
+  ],
+  gt: ['Claim: go(node) returns the LCA if both p and q are in node\'s subtree, the node of whichever one is there if only one is, and null otherwise. Leaves and p/q nodes satisfy it directly (if node is p, then whether or not q is below, node is the LCA of the pair within this subtree). For an internal node, if both children report something, p and q are split across the sides and node is the lowest common ancestor; otherwise the single report is passed up. One post-order pass: O(n) time, O(h) recursion depth.', 'Mệnh đề: go(node) trả LCA nếu cả p và q nằm trong cây con của node, trả nút của người có mặt nếu chỉ một người, và null nếu không ai. Lá và nút p/q thoả trực tiếp (nếu node là p thì dù q có ở dưới hay không, node vẫn là LCA của cặp trong cây con này). Với nút trong, nếu cả hai con cùng báo, p và q bị chia hai phía và node là tổ tiên chung thấp nhất; không thì báo cáo duy nhất được chuyển lên. Một lượt hậu thứ tự: O(n) thời gian, độ sâu đệ quy O(h).'],
+  kn: ['tree recursion', 'lowest common ancestor', 'post-order'],
+  tns: [tn('lowest common ancestor (LCA)', 'tổ tiên chung thấp nhất'), tn('post-order', 'hậu thứ tự'), tn('return value contract', 'hợp đồng giá trị trả về'), tn('subtree', 'cây con')],
+  dau: `/**
+ * root: { val, left, right } (unique values), p, q: values in the tree
+ * returns the value of their lowest common ancestor
+ */
+function lowestCommonManager(root, p, q) {
+  // Write your solution here
+  return root.val;
+}
+`,
+  giai: '// Reference solution — post-order: return p/q if found, the node itself when both sides report.\n' + nguon(lowestCommonManager),
+  cases: [
+    { ...T('lowestCommonManager', [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 1), moTa: ['Split at the root ⇒ 3', 'Tách ở gốc ⇒ 3'] },
+    { ...T('lowestCommonManager', [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 4), moTa: ['5 manages 4 ⇒ 5', '5 quản lý 4 ⇒ 5'] },
+    { ...T('lowestCommonManager', [1, 2], 2, 2), moTa: ['p = q ⇒ itself', 'p = q ⇒ chính nó'] },
+    { ...T('lowestCommonManager', [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 7, 4), an: true },
+    { ...T('lowestCommonManager', [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 6, 8), an: true },
+    { ...T('lowestCommonManager', [10, 20, 5, 1, 30], 1, 30), an: true, moTa: ['Values not sorted — the BST rule fails', 'Giá trị không sắp — luật BST sai'] },
+    { ...T('lowestCommonManager', [1], 1, 1), an: true },
+    { ...T('lowestCommonManager', XICH(3000, 'i'), 1500, 2999), hien: 'lowestCommonManager(<right-leaning chain 0 … 2999>, 1500, 2999)', an: true, moTa: ['Chain of 3 000 ⇒ 1500', 'Chuỗi 3 000 ⇒ 1500'] },
+  ],
+  saiMau: [
+    { ten: ['BST rule on an unsorted tree', 'Luật BST trên cây không sắp'], ma: 'function lowestCommonManager(root, p, q) {\n  var n = root;\n  while (n) { if (p < n.val && q < n.val) n = n.left; else if (p > n.val && q > n.val) n = n.right; else return n.val; }\n  return null;\n}\n' },
+    { ten: ['Never returns the meeting node', 'Không bao giờ trả nút gặp nhau'], ma: 'function lowestCommonManager(root, p, q) {\n  function go(n) { if (!n) return null; if (n.val === p || n.val === q) return n; return go(n.left) || go(n.right); }\n  var h = go(root);\n  return h ? h.val : null;\n}\n' },
+  ],
+});
+
+/* ── 6 (đợt 2). Mời dự tiệc không ai cùng sếp trực tiếp — trả CẶP (mời tôi, không mời tôi) ── */
+function partyInvite(root) {
+  // go(node) = [best if node IS invited, best if node is NOT invited] for node's subtree
+  function go(node) {
+    if (!node) return [0, 0];
+    var l = go(node.left), r = go(node.right);
+    var take = node.val + l[1] + r[1];                                   // invited ⇒ children must stay home
+    var skip = (l[0] > l[1] ? l[0] : l[1]) + (r[0] > r[1] ? r[0] : r[1]); // not invited ⇒ each child free to choose
+    return [take, skip];
+  }
+  var a = go(root);
+  return a[0] > a[1] ? a[0] : a[1];
+}
+const D6 = bai({
+  ten: 'Year-end party: invite the best guests, never a boss with their direct report', kho: 'HARD', phut: 35, ham: 'partyInvite',
+  kieu: { args: ['TreeNode?'], ra: 'long' },
+  en: `<p>The company tree (binary) stores at every node a "fun score" ≥ 0. HR wants to invite a set of people with the largest total fun score, but nobody may be invited together with their <b>direct</b> manager (parent in the tree) — they would talk about work all night.</p>
+<p>Write <code>partyInvite(root)</code> returning the maximum total. An empty tree gives 0.</p>
+<p>Equivalent LeetCode pattern: <i>House Robber III</i>. The trick of this lesson: let each call return <b>two</b> numbers (best with me invited, best without me). The large check includes a 90-level chain: the "grandchildren" recursion without memo makes about 1.6⁹⁰ calls.</p>`,
+  vi: `<p>Cây công ty (nhị phân) lưu ở mỗi nút một "điểm vui" ≥ 0. Phòng nhân sự muốn mời một nhóm người có tổng điểm vui lớn nhất, nhưng không ai được mời cùng với sếp <b>trực tiếp</b> của mình (cha trong cây) — họ sẽ bàn chuyện công việc cả tối.</p>
+<p>Viết <code>partyInvite(root)</code> trả về tổng lớn nhất. Cây rỗng cho 0.</p>
+<p>Tương đương dạng LeetCode: <i>House Robber III</i>. Mẹo của bài: cho mỗi lời gọi trả <b>hai</b> số (tốt nhất khi mời tôi, tốt nhất khi không mời tôi). Kiểm lớn có một chuỗi 90 tầng: đệ quy "cháu" không nhớ gọi khoảng 1,6⁹⁰ lần.</p>`,
+  dauVao: ['root — tree node with non-negative values, or null.', 'root — nút cây giá trị không âm, hoặc null.'],
+  dauRa: ['number — maximum total fun score.', 'number — tổng điểm vui lớn nhất.'],
+  rangBuoc: [['0 ≤ nodes ≤ 10⁵; 0 ≤ val ≤ 10⁴; depth ≤ 3 000.', '0 ≤ số nút ≤ 10⁵; 0 ≤ val ≤ 10⁴; độ sâu ≤ 3 000.'], ['Target O(n).', 'Mục tiêu O(n).']],
+  goiY: [
+    ['For a node there are two situations: invited (then both children must NOT be invited) or not invited (then each child can be either).', 'Với một nút có hai tình huống: được mời (khi đó cả hai con KHÔNG được mời) hoặc không được mời (khi đó mỗi con tuỳ ý).'],
+    ['Return the pair <code>[take, skip]</code> from each call: <code>take = val + l.skip + r.skip</code>, <code>skip = max(l) + max(r)</code>. Each node is computed once.', 'Trả cặp <code>[take, skip]</code> từ mỗi lời gọi: <code>take = val + l.skip + r.skip</code>, <code>skip = max(l) + max(r)</code>. Mỗi nút tính đúng một lần.'],
+  ],
+  loi: [
+    ['<code>rob(node) = max(val + rob(grandchildren), rob(children))</code> without memo: grandchildren are recomputed through both branches — exponential on deep trees.', '<code>rob(node) = max(val + rob(cháu), rob(con))</code> không nhớ: các cháu bị tính lại qua cả hai nhánh — hàm mũ trên cây sâu.'],
+    ['Inviting whole levels (sum of even levels vs odd levels): two people on non-adjacent levels in different branches can both be skipped or both be taken — levels are not the right unit.', 'Mời theo cả tầng (tổng tầng chẵn so với tầng lẻ): tầng không phải đơn vị đúng — có thể bỏ hai tầng liền nhau ở một nhánh.'],
+    ['When not invited, forcing the children to BE invited: the best may skip two generations in a row.', 'Khi không mời, ép các con PHẢI được mời: phương án tốt nhất có thể bỏ hai thế hệ liền nhau.'],
+  ],
+  gt: ['State per node: two values for its subtree — best total if the node is invited and if it is not. Invited ⇒ children excluded ⇒ val + skip(l) + skip(r); not invited ⇒ no constraint on children ⇒ max(l) + max(r). These are exhaustive and exact, and a post-order pass computes them bottom-up, each node once: O(n) time, O(h) recursion. Returning a pair is the tree version of the "extra state" from 9.2 — instead of memoising grandchildren, we make the parent\'s question answerable from the children\'s answers alone.', 'Trạng thái mỗi nút: hai giá trị cho cây con — tổng tốt nhất nếu nút được mời và nếu không. Được mời ⇒ loại các con ⇒ val + skip(l) + skip(r); không mời ⇒ không ràng buộc con ⇒ max(l) + max(r). Hai trường hợp đầy đủ và chính xác, và một lượt hậu thứ tự tính chúng từ dưới lên, mỗi nút một lần: O(n) thời gian, O(h) đệ quy. Trả về một cặp là phiên bản trên cây của "trạng thái phụ" ở 9.2 — thay vì nhớ các cháu, ta làm cho câu hỏi của cha trả lời được chỉ từ câu trả lời của các con.'],
+  kn: ['tree DP', 'post-order', 'two-state return'],
+  tns: [tn('tree DP', 'quy hoạch động trên cây'), tn('include / exclude', 'chọn / không chọn'), tn('independent set', 'tập độc lập'), tn('post-order', 'hậu thứ tự')],
+  dau: `/**
+ * root: { val, left, right } | null (val >= 0)
+ * returns the max total of chosen nodes with no node chosen together with its parent
+ */
+function partyInvite(root) {
+  // Write your solution here
+  return root ? root.val : 0;
+}
+`,
+  giai: '// Reference solution — post-order returning [best if invited, best if not invited].\n' + nguon(partyInvite),
+  cases: [
+    { ...T('partyInvite', [3, 2, 3, null, 3, null, 1]), moTa: ['3 + 3 + 1 = 7', '3 + 3 + 1 = 7'] },
+    { ...T('partyInvite', [3, 4, 5, 1, 3, null, 1]), moTa: ['4 + 5 = 9', '4 + 5 = 9'] },
+    { ...T('partyInvite', []), moTa: ['Empty ⇒ 0', 'Rỗng ⇒ 0'] },
+    { ...T('partyInvite', [5]), an: true },
+    { ...T('partyInvite', [4, 1, null, 2, null, 3]), an: true, moTa: ['Skip two generations: 4 + 3 = 7', 'Bỏ hai thế hệ: 4 + 3 = 7'] },
+    { ...T('partyInvite', [2, 1, 3, null, 4]), an: true },
+    { ...T('partyInvite', [10, 1, 1, 100, 1, 1, 100]), an: true, moTa: ['Level sums are not the answer', 'Tổng theo tầng không phải đáp án'] },
+    { ...T('partyInvite', [0, 0, 0, 0, 0]), an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: a 90-level chain and a complete tree of 131 071 nodes (grandchildren recursion without memo ⇒ ~1.6⁹⁰ calls)', 'Hiệu năng: chuỗi 90 tầng và cây đầy đủ 131 071 nút (đệ quy cháu không nhớ ⇒ ~1,6⁹⁰ lời gọi)'],
+    than: 'var chain = null; for (var i = 0; i < 90; i++) chain = { val: 1 + R(100), left: chain, right: null }; var n = 131071, nodes = []; for (var j = 0; j < n; j++) nodes.push({ val: R(1000), left: null, right: null }); for (var k = 0; k < n; k++) { if (2 * k + 1 < n) nodes[k].left = nodes[2 * k + 1]; if (2 * k + 2 < n) nodes[k].right = nodes[2 * k + 2]; } return [partyInvite(chain), partyInvite(nodes[0])];',
+  }],
+  saiMau: [
+    { ten: ['Grandchildren recursion without memo', 'Đệ quy qua cháu, không nhớ'], chiHieuNang: true, ma: 'function partyInvite(root) {\n  if (!root) return 0;\n  var withMe = root.val;\n  if (root.left) withMe += partyInvite(root.left.left) + partyInvite(root.left.right);\n  if (root.right) withMe += partyInvite(root.right.left) + partyInvite(root.right.right);\n  return Math.max(withMe, partyInvite(root.left) + partyInvite(root.right));\n}\n' },
+    { ten: ['Even levels vs odd levels', 'Tầng chẵn so với tầng lẻ'], ma: 'function partyInvite(root) {\n  var s = [0, 0], cur = root ? [root] : [], d = 0;\n  while (cur.length) { var nx = []; for (var n of cur) { s[d % 2] += n.val; if (n.left) nx.push(n.left); if (n.right) nx.push(n.right); } cur = nx; d++; }\n  return Math.max(s[0], s[1]);\n}\n' },
+  ],
+});
+
+export default mod('dsa-5-2-de-quy', '5.2 Recursion on trees: what do you return to the parent?', [D1, D2, D3, D4, D5, D6]);

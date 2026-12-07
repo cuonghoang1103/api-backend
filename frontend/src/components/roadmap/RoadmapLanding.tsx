@@ -11,8 +11,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Loader2, ArrowRight, Search, X, Layers, Route, GraduationCap, Sparkles, PlayCircle, Briefcase, Wrench } from 'lucide-react';
 import { roadmapApi, type RoadmapListItemT } from '@/lib/api';
 import { useLocaleContext } from '@/context/LocaleContext';
+import { useUiV2 } from '@/lib/useUiV2';
 import { roadmapIcon } from './icons';
 import { T, type Lang, type Strings } from './roadmapUi';
+import TrangLoTrinhV2 from './v2/TrangLoTrinhV2';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 type Tab = 'all' | 'role' | 'skill';
@@ -75,6 +77,7 @@ function StatTile({ value, label, icon: Icon }: { value: number; label: string; 
 }
 
 export default function RoadmapLanding() {
+  const uiV2 = useUiV2();
   const reduce = useReducedMotion();
   const { locale } = useLocaleContext();
   const lang: Lang = locale === 'vi' ? 'vi' : 'en';
@@ -107,6 +110,8 @@ export default function RoadmapLanding() {
   const skillL = tab === 'role' ? [] : loc(skill);
 
   const TABS: Array<[Tab, string, number]> = [['all', s.all, all.length], ['role', s.role, role.length], ['skill', s.skill, skill.length]];
+
+  if (uiV2) return <TrangLoTrinhV2 lang={lang} loading={loading} role={role} skill={skill} />;
 
   return (
     <div className="relative mx-auto max-w-[1280px] px-4 pb-24 pt-20 sm:px-6">

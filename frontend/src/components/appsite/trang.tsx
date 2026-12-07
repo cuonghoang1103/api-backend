@@ -1,5 +1,6 @@
 /** Các trang của bộ trang chủ app — mỗi hàm nhận `AppSite`, dựng ở máy chủ. */
 import Link from 'next/link';
+import KhoiVideoHauTruong from '@/components/video/KhoiVideoHauTruong';
 import { Check, Mail, Minus } from 'lucide-react';
 import type { AppSite } from './types';
 import { layThongTinStore } from './store';
@@ -422,6 +423,11 @@ export async function GioiThieuApp({ site }: { site: AppSite }) {
           ))}
         </div>
       </section>
+      {site.hauTruong && (
+        <section className={s.muc}>
+          <KhoiVideoHauTruong v={site.hauTruong} />
+        </section>
+      )}
       <KhoiTai site={site} st={st} lon />
     </>
   );

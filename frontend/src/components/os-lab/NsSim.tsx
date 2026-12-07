@@ -147,7 +147,7 @@ export default function NsSim({ lang = 'vi', preset = 'docker' }: { lang?: Lang;
               </div>
               <div className={s.grid3} style={{ marginTop: 8, gap: 6 }}>
                 {[['pause', '/pause', t('owns the namespaces, does nothing else', 'giữ namespace, không làm gì khác')], ['app', 'python3 -m http.server 8000', t('listens on :8000', 'nghe ở :8000')], ['sidecar', 'envoy / wget', t('calls 127.0.0.1:8000', 'gọi 127.0.0.1:8000')]].map(([n, cmd, what]) => (
-                  <div key={n} className={c.card}><b>{n}</b><code className={s.mono} style={{ display: 'block', fontSize: 11 }}>{cmd}</code><span className={c.link}>{what}</span>
+                  <div key={n} className={c.card}><b>{n}</b><code className={s.mono} style={{ display: 'block', fontSize: 'var(--ol-chu-nho, 11px)' }}>{cmd}</code><span className={c.link}>{what}</span>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3, marginTop: 4 }}>{(['net', 'ipc', 'uts', 'pid', 'mnt'] as const).map((k) => <span key={k} className={cx(c.tag, (k === 'mnt' ? false : pod[k as keyof PodShare]) && c.tagAcc)}>{k}</span>)}</div>
                   </div>
                 ))}

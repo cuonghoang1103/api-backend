@@ -166,3 +166,8 @@
 .sapCoDs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
 .sapCoChip { padding: .25rem .6rem; border-radius: 999px; font-size: .8rem; color: var(--text-secondary); background: var(--bg-surface); }
 .daiApp { margin: 0 0 2rem; }
+
+/* CT Design v1 giai đoạn 8: chữ ≥ 12px dưới ui-v2 (huy hiệu cấp độ, chip số liệu, nhãn "Sắp có"). `?ui=v1` không đổi. */
+:global(html.ui-v2) .capDo,
+:global(html.ui-v2) .badge,
+:global(html.ui-v2) .sapCoNhan { font-size: 12px; }

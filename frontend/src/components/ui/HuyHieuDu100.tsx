@@ -8,6 +8,7 @@
  */
 import { BadgeCheck } from 'lucide-react';
 import { khoaDu100 } from '@/lib/khoaDu100';
+import { Badge } from './Badge';
 
 const MAU = {
   xanh: {
@@ -26,11 +27,32 @@ const MAU = {
   },
 } as const;
 
-export default function HuyHieuDu100({ slug, className = '' }: { slug: string | null | undefined; className?: string }) {
+export default function HuyHieuDu100({
+  slug,
+  bien = 'anh',
+  className = '',
+}: {
+  slug: string | null | undefined;
+  bien?: 'anh' | 'phang';
+  className?: string;
+}) {
   const k = khoaDu100(slug);
   if (!k) return null;
   const m = MAU[k.mau];
   const tip = `${m.tip} — kiểm ngày ${k.ngay}${k.ghiChu ? ` · ${k.ghiChu}` : ''}`;
+  if (bien === 'phang') {
+    // CT Design v1 (chỉ thẻ v2 dùng 'phang'): trông như huy hiệu TRẠNG THÁI, không như báo lỗi — chữ trung tính, màu
+    // chỉ nằm ở chấm tròn (đỏ = đủ video + slide, xanh = xong 100%), giải thích ở tooltip + aria-label.
+    return (
+      <Badge tone="neutral" title={tip} aria-label={`${m.aria}. ${tip}`} className={className}>
+        <span
+          aria-hidden
+          className={`h-2 w-2 shrink-0 rounded-full ${k.mau === 'xanh' ? 'bg-ct-success' : 'bg-ct-danger'}`}
+        />
+        Done
+      </Badge>
+    );
+  }
   return (
     <span
       title={tip}

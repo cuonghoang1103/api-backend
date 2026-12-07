@@ -49,6 +49,50 @@ const config: Config = {
           current: "#FFC800",
           wrong: "#E05C5C",
         },
+        // CT Design v1 tokens (see app/ui-v2.css)
+        ct: {
+          canvas: "var(--c-canvas)",
+          surface: "var(--c-surface)",
+          "surface-2": "var(--c-surface-2)",
+          "surface-3": "var(--c-surface-3)",
+          border: "var(--c-border)",
+          "border-strong": "var(--c-border-strong)",
+          text: "var(--c-text)",
+          "text-2": "var(--c-text-2)",
+          "text-3": "var(--c-text-3)",
+          accent: {
+            DEFAULT: "var(--c-accent)",
+            hover: "var(--c-accent-hover)",
+            soft: "var(--c-accent-soft)",
+            text: "var(--c-accent-text)",
+          },
+          "on-accent": "var(--c-on-accent)",
+          success: {
+            DEFAULT: "var(--c-success)",
+            bg: "var(--c-success-bg)",
+          },
+          warning: {
+            DEFAULT: "var(--c-warning)",
+            bg: "var(--c-warning-bg)",
+          },
+          danger: {
+            DEFAULT: "var(--c-danger)",
+            bg: "var(--c-danger-bg)",
+          },
+          info: {
+            DEFAULT: "var(--c-info)",
+            bg: "var(--c-info-bg)",
+          },
+          code: {
+            bg: "var(--c-code-bg)",
+            text: "var(--c-code-text)",
+            border: "var(--c-code-border)",
+            "inline-bg": "var(--c-code-inline-bg)",
+          },
+          focus: "var(--c-focus)",
+          overlay: "var(--c-overlay)",
+        },
+        // DEPRECATED (CT Design v1): use colors.ct.* for new code
         // Dark theme colors
         darkbg: "#18191a",
         darkcard: "#242526",
@@ -117,10 +161,24 @@ const config: Config = {
  "studio-gradient": "linear-gradient(135deg, #f59e0b, #fbbf24, #fde68a)",
  "studio-gradient-soft": "linear-gradient(135deg, rgba(245,158,11,0.85), rgba(251,191,36,0.65))",
  },
+      fontSize: {
+        "ct-display": ["var(--fs-display)", { lineHeight: "var(--lh-display)", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "ct-h1": ["var(--fs-h1)", { lineHeight: "var(--lh-h1)", letterSpacing: "-0.015em", fontWeight: "700" }],
+        "ct-h2": ["var(--fs-h2)", { lineHeight: "var(--lh-h2)", letterSpacing: "-0.015em", fontWeight: "600" }],
+        "ct-h3": ["var(--fs-h3)", { lineHeight: "var(--lh-h3)", letterSpacing: "-0.015em", fontWeight: "600" }],
+        "ct-h4": ["var(--fs-h4)", { lineHeight: "var(--lh-h4)", fontWeight: "600" }],
+        "ct-body-lg": ["var(--fs-body-lg)", { lineHeight: "var(--lh-body-lg)" }],
+        "ct-body": ["var(--fs-body)", { lineHeight: "var(--lh-body)" }],
+        "ct-sm": ["var(--fs-sm)", { lineHeight: "var(--lh-sm)" }],
+        "ct-xs": ["var(--fs-xs)", { lineHeight: "var(--lh-xs)", fontWeight: "500" }],
+        "ct-caption": ["var(--fs-caption)", { lineHeight: "var(--lh-caption)", letterSpacing: "0.02em", fontWeight: "600" }],
+      },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
         heading: ["var(--font-poppins)", "Poppins", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "JetBrains Mono", "monospace"],
+        "ct-heading": ["var(--ff-heading)"],
+        "ct-body": ["var(--ff-body)"],
         // Chữ tròn cho My Language — tiêu đề, XP, streak. Xem layout.tsx.
         round: ["var(--font-nunito)", "Nunito", "var(--font-poppins)", "system-ui", "sans-serif"],
         // Chữ CÓ CHÂN, CHỈ dùng cho tiêu đề lớn của trang chủ "/". Dự phòng là
@@ -240,6 +298,23 @@ const config: Config = {
  "0 1px 0 0 rgba(255,255,255,0.04) inset, 0 1px 2px rgba(0,0,0,0.4), 0 12px 30px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.04)",
  "studio-card-hover":
  "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 24px 60px rgba(0,0,0,0.55), 0 0 50px rgba(245,158,11,0.18), 0 0 0 1px rgba(245,158,11,0.28)",
+ "ct-1": "var(--sh-1)",
+ "ct-2": "var(--sh-2)",
+ "ct-3": "var(--sh-3)",
+ },
+ borderRadius: {
+   "ct-xs": "var(--r-xs)",
+   "ct-sm": "var(--r-sm)",
+   "ct-md": "var(--r-md)",
+   "ct-lg": "var(--r-lg)",
+   "ct-xl": "var(--r-xl)",
+ },
+ maxWidth: {
+   "ct-container": "var(--container)",
+   "ct-narrow": "var(--container-narrow)",
+ },
+ transitionTimingFunction: {
+   ct: "cubic-bezier(.2,.8,.2,1)",
  },
  },
  },

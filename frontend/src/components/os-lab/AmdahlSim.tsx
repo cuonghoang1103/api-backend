@@ -46,7 +46,7 @@ function SpeedChart({ curves, dots, nMax, yMax, n, refs, lang }: { curves: Curve
         {curves.map((cv) => <circle key={`m${cv.name}`} cx={X(n)} cy={Y(cv.f(n))} r={3.5} fill={cv.color} />)}
         {dots.map((d, k) => <g key={k}><circle cx={X(d.n)} cy={Y(d.y)} r={5} fill="var(--ol-bg)" stroke={d.color} strokeWidth={2.4} />{d.label && <text x={X(d.n) - 6} y={Y(d.y) - 8} fontSize={10.5} textAnchor="end" fill={d.color} fontWeight={800}>{d.label}</text>}</g>)}
       </svg>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 11.5 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 'var(--ol-chu-nho, 11.5px)' }}>
         {curves.map((cv) => <span key={cv.name} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><span style={{ width: 16, height: 0, borderTop: `3px ${cv.dash ? 'dashed' : 'solid'} ${cv.color}`, display: 'inline-block' }} />{cv.name}</span>)}
         {dots.length > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><span style={{ width: 10, height: 10, borderRadius: '50%', border: `2.4px solid ${dots[0].color}`, display: 'inline-block' }} />{tx(lang, 'measured in the lab', 'đo thật trong lab')}</span>}
       </div>

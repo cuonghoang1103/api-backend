@@ -62,7 +62,7 @@ export default function PageCacheSim({ lang = 'vi', preset = 'seq' }: { lang?: L
               return <span key={pg} style={{ aspectRatio: '1', borderRadius: 2, background: bg, outline: cur ? '2px solid var(--ol-text)' : undefined, opacity: cached.has(pg) || cur ? 1 : 0.9 }} />;
             })}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 10px', fontSize: 11.5, marginTop: 6 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 10px', fontSize: 'var(--ol-chu-nho, 11.5px)', marginTop: 6 }}>
             {[['#2563eb', t('in page cache', 'trong page cache')], ['#f59e0b', t('being read ahead', 'đang đọc trước')], ['#16a34a', t('hit', 'trúng')], ['#dc2626', t('miss → disk', 'trượt → đĩa')], ['var(--ol-panel2)', t('only on disk', 'chỉ trên đĩa')]].map(([c, n]) => (
               <span key={n} style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><span style={{ width: 10, height: 10, borderRadius: 2, background: c, border: '1px solid var(--ol-border)' }} />{n}</span>
             ))}

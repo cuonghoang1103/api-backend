@@ -8,6 +8,8 @@ import type { PublicTechTrendArticle, RelatedTechTrendArticle } from '@/lib/api'
 import ArticleActions from './ArticleActions';
 import ReaderAiTools from './ReaderAiTools';
 import ReadingProgress from './ReadingProgress';
+import KhoiVideoHauTruong from '@/components/video/KhoiVideoHauTruong';
+import { VIDEO_THEO_BAI_VIET } from '@/components/video/hauTruong';
 import ArticleComments from './ArticleComments';
 import { OG_SITE, ogImageOr } from '@/lib/og/pickImage'; // UX-D
 
@@ -258,6 +260,12 @@ export default async function TechTrendArticlePage({ params }: PageProps) {
         {/* Body + TOC */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-8 min-w-0">
+            {/* Giai đoạn 7b: video 3D "cách làm" CT Work / AI Code (rời trang chủ, chủ web dặn 07/12/2026) — nhúng theo
+                slug bài, không sửa nội dung bài trong CSDL. Xem `components/video/hauTruong.ts`. */}
+            {VIDEO_THEO_BAI_VIET[params.slug] && (
+              <KhoiVideoHauTruong v={VIDEO_THEO_BAI_VIET[params.slug]} coLinkBai={false} className="mb-8" />
+            )}
+
             {/* Reader AI tools (PRO) */}
             <div className="mb-8">
               <ReaderAiTools articleId={article.id} hasCodeBlock={!!article.codeBlock} />

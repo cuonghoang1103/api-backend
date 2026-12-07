@@ -188,3 +188,13 @@
 .pkAddr { fill: #2563eb; } .pkData { fill: #059669; }
 .routeAddr { stroke: #60a5fa; opacity: 0.85; } .routeData { stroke: #34d399; opacity: 0.85; }
 @media (prefers-reduced-motion: reduce) { .regCase, .alu path, .cellCase { transition: none; } }
+
+/* CT Design v1 giai đoạn 8: chữ ≥ 12px dưới ui-v2 — kể cả trọng số trên ô bit (.weight, cột co theo chữ); trừ nhãn trong
+   ô byte/khung cố định (.byte .s, .fb, .secBar). */
+:global(html.ui-v2) .readItem .k,
+:global(html.ui-v2) .bulb .lv,
+:global(html.ui-v2) .carryRow td,
+:global(html.ui-v2) .reg .n,
+:global(html.ui-v2) .reg .d,
+:global(html.ui-v2) .root2 .mem th,
+:global(html.ui-v2) .weight { font-size: 12px; }

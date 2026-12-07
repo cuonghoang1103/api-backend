@@ -18,6 +18,7 @@ import { toast } from 'sonner';
 import { Loader2, NotebookPen, ExternalLink } from 'lucide-react';
 import { ghiNhanhApi, type DoanDaLuu } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface Props {
   courseSlug: string;
@@ -35,6 +36,9 @@ function vungBaiHoc(node: Node | null): HTMLElement | null {
 
 export default function LuuVaoSoTay({ courseSlug, lessonId }: Props) {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  /* Chữ giao diện VI/EN (07/12/2026 — trước đây cứng tiếng Việt cả ở giao diện EN). */
+  const laEn = useTranslation().locale === 'en';
+  const L = (vi: string, en: string) => (laEn ? en : vi);
   const [viTri, setViTri] = useState<ViTri | null>(null);
   const [dangLuu, setDangLuu] = useState(false);
   const [ds, setDs] = useState<{ noteId: number | null; doan: DoanDaLuu[] } | null>(null);
@@ -122,17 +126,18 @@ export default function LuuVaoSoTay({ courseSlug, lessonId }: Props) {
     try {
       const r = await ghiNhanhApi.luuDoanBaiHoc({ courseSlug, lessonId, text: viTri.text, laCode: viTri.laCode });
       const { noteId, subjectName } = r.data.data;
-      toast.success(`Đã lưu vào ${subjectName}`, {
-        action: { label: 'Mở', onClick: () => { window.location.href = `/notes?note=${noteId}`; } },
+      toast.success(L(`Đã lưu vào ${subjectName}`, `Saved to ${subjectName}`), {
+        action: { label: L('Mở', 'Open'), onClick: () => { window.location.href = `/notes?note=${noteId}`; } },
       });
       window.getSelection()?.removeAllRanges();
       setViTri(null);
       void taiDs();
     } catch (e) {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'Không lưu được vào sổ tay');
+      toast.error(msg || L('Không lưu được vào sổ tay', 'Could not save to your notebook'));
     } finally { setDangLuu(false); }
-  }, [viTri, dangLuu, courseSlug, lessonId, taiDs]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viTri, dangLuu, courseSlug, lessonId, taiDs, laEn]);
 
   if (!isAuthenticated) return null;
 
@@ -152,31 +157,33 @@ export default function LuuVaoSoTay({ courseSlug, lessonId }: Props) {
           style={{ top: viTri.top, left: viTri.left }}
         >
           {dangLuu ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <span aria-hidden>📝</span>}
-          Lưu vào sổ tay
+          {L('Lưu vào sổ tay', 'Save to notebook')}
         </button>
       )}
 
-      <section ref={mucRef} className="bg-darkcard border border-darkborder/50 rounded-2xl p-5 mb-8" aria-label="Ghi chú của bạn cho bài này">
+      <section ref={mucRef} className="bg-darkcard border border-darkborder/50 rounded-2xl p-5 mb-8" aria-label={L('Ghi chú của bạn cho bài này', 'Your notes for this lesson')}>
         <div className="flex items-center gap-2 mb-3">
           <NotebookPen className="w-5 h-5 text-neon-violet" />
-          <h3 className="font-semibold text-text-primary">Ghi chú của bạn cho bài này</h3>
+          <h3 className="font-semibold text-text-primary">{L('Ghi chú của bạn cho bài này', 'Your notes for this lesson')}</h3>
           {ds?.noteId && (
             <a href={`/notes?note=${ds.noteId}`} className="ml-auto inline-flex items-center gap-1 text-xs text-neon-violet hover:underline">
-              Mở trong Sổ tay <ExternalLink className="w-3 h-3" />
+              {L('Mở trong Sổ tay', 'Open in Notes')} <ExternalLink className="w-3 h-3" />
             </a>
           )}
         </div>
         {dangTai && ds === null ? (
-          <div className="flex items-center gap-2 text-sm text-text-muted"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải…</div>
+          <div className="flex items-center gap-2 text-sm text-text-muted"><Loader2 className="w-4 h-4 animate-spin" /> {L('Đang tải…', 'Loading…')}</div>
         ) : doan.length === 0 ? (
           <p className="text-sm text-text-muted">
-            Bôi đen một đoạn trong bài rồi bấm <strong>📝 Lưu vào sổ tay</strong> — đoạn đó vào sổ tay của khoá, kèm tên bài và đường về đây.
+            {laEn
+              ? <>Select a passage in the lesson and press <strong>📝 Save to notebook</strong> — it goes into this course&apos;s notebook with the lesson name and a link back here.</>
+              : <>Bôi đen một đoạn trong bài rồi bấm <strong>📝 Lưu vào sổ tay</strong> — đoạn đó vào sổ tay của khoá, kèm tên bài và đường về đây.</>}
           </p>
         ) : (
           <>
             {doan.length > hien.length && (
               <button type="button" onClick={() => setMoRong(true)} className="mb-2 text-xs text-neon-violet hover:underline">
-                Xem cả {doan.length} đoạn
+                {L(`Xem cả ${doan.length} đoạn`, `Show all ${doan.length} passages`)}
               </button>
             )}
             <ul className="space-y-2">

@@ -121,7 +121,7 @@ export default function SysmonSim({ lang = 'vi', preset = 'calm' }: { lang?: Lan
             <Meter label="Disk" total={S.disk.size} parts={[{ v: S.disk.used, color: y.diskPct >= 99 ? C.swap : C.disk }]} right={`${S.disk.used.toFixed(1)}G/${S.disk.size}G`} />
             <Meter label="I/O" total={100} parts={[{ v: S.io.util, color: S.io.util > 90 ? C.swap : C.wa }]} right={`util ${S.io.util.toFixed(0)}%`} />
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 11.5, marginTop: 6 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 'var(--ol-chu-nho, 11.5px)', marginTop: 6 }}>
             {([['us', C.us, t('user', 'người dùng')], ['ni', C.ni, 'nice'], ['sy', C.sy, 'kernel'], ['wa', C.wa, 'iowait'], ['buff/cache', C.cache, t('cache (reclaimable)', 'cache (lấy lại được)')]] as const).map(([k, c, n]) => (
               <span key={k} style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><span style={{ width: 10, height: 10, background: c, borderRadius: 2, display: 'inline-block' }} />{k} = {n}</span>
             ))}
@@ -189,7 +189,7 @@ export default function SysmonSim({ lang = 'vi', preset = 'calm' }: { lang?: Lan
             {HINTS.map((h) => (
               <div key={h.key}>
                 <button type="button" className={cx(s.btn, hint === h.key && s.on)} style={{ width: '100%', justifyContent: 'space-between' }} onClick={() => setHint(hint === h.key ? null : h.key)}>
-                  <span>{t(h.en, h.vi)}</span><span className={s.mono} style={{ fontSize: 11, opacity: 0.8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '55%' }}>{h.cmds.split(' · ')[0]}</span>
+                  <span>{t(h.en, h.vi)}</span><span className={s.mono} style={{ fontSize: 'var(--ol-chu-nho, 11px)', opacity: 0.8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '55%' }}>{h.cmds.split(' · ')[0]}</span>
                 </button>
                 {hint === h.key && <div className={s.small} style={{ padding: '4px 6px' }}><code className={s.mono}>{h.cmds}</code><br />{t(h.why[0], h.why[1])}</div>}
               </div>
@@ -207,7 +207,7 @@ export default function SysmonSim({ lang = 'vi', preset = 'calm' }: { lang?: Lan
           </div>
           <div className={s.panel} data-tour="sys-log">
             <div className={s.panelTitle}>{t('Recent log lines (dmesg / journal / shell)', 'Log gần nhất (dmesg / journal / shell)')}</div>
-            <div className={s.term} style={{ minHeight: 40, fontSize: 11 }}>{S.log.slice(-5).map((l) => `[${l.t}s] ${l.txt}`).join('\n') || t('(quiet)', '(yên ắng)')}</div>
+            <div className={s.term} style={{ minHeight: 40, fontSize: 'var(--ol-chu-nho, 11px)' }}>{S.log.slice(-5).map((l) => `[${l.t}s] ${l.txt}`).join('\n') || t('(quiet)', '(yên ắng)')}</div>
           </div>
           <div className={s.panel} data-tour="sys-diagnose">
             <div className={s.panelTitle}><Stethoscope style={{ width: 13, height: 13, verticalAlign: -2 }} /> {t('Your diagnosis: what is wrong?', 'Chẩn đoán của bạn: máy bị gì?')}</div>

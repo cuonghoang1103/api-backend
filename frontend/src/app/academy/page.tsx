@@ -15,8 +15,11 @@ import { getFaculty, getCatMajor, getCatCombo } from '@/data/academyCatalog';
 import { daChonNganhHep, locMonMotKy, maCuaKhung, xepTheoKhung, type MonHien, type NhomKy } from '@/components/academy/locTheoNganh';
 import { useTranslation } from '@/context/LocaleContext';
 import { cn, pickLang } from '@/lib/utils';
+import { useUiV2 } from '@/lib/useUiV2';
+import TrangAcademyV2 from '@/components/academy/v2/TrangAcademyV2';
 
 export default function AcademyPage() {
+  const uiV2 = useUiV2();
   const { locale } = useTranslation();
   const { data: semesters = [], isLoading: loadingSemesters, error: semestersError } = useSemesters();
   const coursesQueries = useCoursesBySemesters(semesters);
@@ -165,6 +168,38 @@ export default function AcademyPage() {
       ? prev.filter((item) => item !== semesterId)
       : [...prev, semesterId]);
   };
+
+  const clearPreset = () => {
+    setPreset(null);
+    if (typeof window !== 'undefined') window.history.replaceState(window.history.state, '', '/academy');
+  };
+
+  const academyV2 = {
+    locale,
+    semesters,
+    coursesBySemester,
+    loading,
+    error: semestersError,
+    allCourses,
+    nhomKy,
+    nhomKyHien,
+    leafActive,
+    shownTotal,
+    totalCourses,
+    soKhoaCu,
+    hienKhoaCu,
+    doiHienKhoaCu,
+    profile,
+    needsOnboarding,
+    faculty,
+    major,
+    combo,
+    isStudent,
+    preset,
+    clearPreset,
+  };
+
+  if (uiV2) return <TrangAcademyV2 {...academyV2} />;
 
   return (
     <div className="min-h-screen pt-24 pb-16" style={{ background: 'var(--bg-primary)' }}>

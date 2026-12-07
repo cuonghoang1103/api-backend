@@ -121,7 +121,7 @@ export default function PipelineSim({ lang = 'vi', preset }: { lang?: Lang; pres
         {stage === 3 && (
           <div className={s.panel} style={{ overflowX: 'auto' }}>
             <div className={s.panelTitle}>readelf -S prog · {B.header.machine} · {B.header.type}</div>
-            <div className={s.mono} style={{ fontSize: 11.5, wordBreak: 'break-all', marginBottom: 6 }}><b style={{ color: 'var(--ol-bad)' }}>{B.head64.slice(0, 11)}</b>{B.head64.slice(11, 96)} …</div>
+            <div className={s.mono} style={{ fontSize: 'var(--ol-chu-nho, 11.5px)', wordBreak: 'break-all', marginBottom: 6 }}><b style={{ color: 'var(--ol-bad)' }}>{B.head64.slice(0, 11)}</b>{B.head64.slice(11, 96)} …</div>
             <div className={c.secBar}>
               {key.map((x) => <div key={x.name} style={{ flex: Math.max(x.size, 1) / keyTotal, background: SEC_COLOR[x.name] }} title={`${x.name} ${x.size} B`}>{x.size / keyTotal > 0.08 ? x.name : ''}</div>)}
             </div>

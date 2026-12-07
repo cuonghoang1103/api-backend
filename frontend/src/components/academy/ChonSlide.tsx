@@ -23,6 +23,7 @@
 import { useState } from 'react';
 import { ChevronDown, Presentation } from 'lucide-react';
 import type { Slide } from '@/components/academy/docSlide';
+import { useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 
 export default function ChonSlide({ slides, khoa, onChon, toi }: {
   slides: Slide[];
@@ -33,6 +34,7 @@ export default function ChonSlide({ slides, khoa, onChon, toi }: {
   toi?: boolean;
 }) {
   const [mo, datMo] = useState(false);
+  const chu = useChuGiaSu();
   if (!slides.length) return null;
 
   const vienToi = { borderColor: 'rgba(34,211,238,0.18)' };
@@ -47,10 +49,10 @@ export default function ChonSlide({ slides, khoa, onChon, toi }: {
         onClick={() => datMo((m) => !m)}
         className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium ${toi ? 'bg-[#0d1117]' : ''}`}
         style={{ ...(toi ? vienToi : vienWeb), ...(toi ? chuToi : chuWeb) }}
-        title="Chọn một slide để gia sư giảng kỹ — không cần chụp màn hình"
+        title={chu.hoiTheoSlideTitle}
       >
         <Presentation size={13} />
-        Hỏi theo slide
+        {chu.hoiTheoSlide}
         <span className={`rounded-full px-1.5 text-[10px] font-bold ${toi ? 'bg-[#22d3ee]/15 text-[#22d3ee]' : ''}`}
           style={toi ? undefined : { background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>
           {slides.length}
@@ -80,7 +82,7 @@ export default function ChonSlide({ slides, khoa, onChon, toi }: {
                   tree)") không được kéo giãn khung nổi rộng ra. */}
               <span className={`min-w-0 flex-1 truncate text-xs ${toi ? 'text-[#cbd5e1]' : ''}`}
                 style={toi ? undefined : { color: 'var(--text-primary)' }} title={s.ten}>
-                {s.ten || '(không có tiêu đề)'}
+                {s.ten || chu.khongTieuDe}
               </span>
             </button>
           ))}

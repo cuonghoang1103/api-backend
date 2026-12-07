@@ -28,6 +28,8 @@ import AcademyBackground from '@/components/academy/AcademyBackground';
 import { academyAdvisorApi, fileApi, type AdvisorCommentDto } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import { getFaculty, getCatMajor, leafSemesterPlan } from '@/data/academyCatalog';
+import { useUiV2 } from '@/lib/useUiV2';
+import TuVanNganhV2 from '@/components/academy/v2/tu-van/TuVanNganhV2';
 
 export const dynamic = 'force-dynamic';
 
@@ -379,6 +381,7 @@ function DiscussionSection({ facultyId, majorId }: { facultyId: string; majorId:
 }
 
 export default function AcademyAdvisorPage() {
+  const uiV2 = useUiV2();
   const router = useRouter();
   const params = useSearchParams();
   const facultyId = params.get('faculty');
@@ -463,6 +466,34 @@ export default function AcademyAdvisorPage() {
   }, [busy, isAuthenticated, messages, facultyId, majorId, semester, completedCourses, faculty, major, router, loadFaq]);
 
   const backToChoose = () => router.push(`/academy?tuvan=${facultyId ?? ''}.${majorId ?? ''}`);
+
+  const tuVanV2 = {
+    faculty,
+    major,
+    facultyId,
+    majorId,
+    catalog,
+    specs,
+    hasSpecData,
+    faq,
+    market,
+    setMarket,
+    semester,
+    setSemester,
+    completedCourses,
+    chartData,
+    messages,
+    input,
+    setInput,
+    busy,
+    ask,
+    backToChoose,
+    scrollRef,
+    chatRef,
+    isAuthenticated,
+    thaoLuan: facultyId ? <DiscussionSection facultyId={facultyId} majorId={majorId} /> : null,
+  };
+  if (uiV2) return <TuVanNganhV2 {...tuVanV2} />;
 
   return (
     <div className="min-h-screen pt-24 pb-16" style={{ background: 'var(--bg-primary)' }}>

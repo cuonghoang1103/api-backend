@@ -56,4 +56,19 @@
  */
 // Bản "Ecosystem Index" cũ (`LegacyRiveLanding` + mảng RAILS) đã gỡ 11/11/2026 — không còn ai gọi. Trang thật ở
 // `LandingExperience.tsx`; danh mục ở `landingCopy.ts`. Các LUẬT ở chú thích trên vẫn áp dụng.
-export { default } from './LandingExperience';
+//
+// CT Design v1 (giai đoạn 7, 07/12/2026): có giao diện mới ở `./v2/` — chỉ dựng khi <html> có `ui-v2`. `?ui=v1` ⇒ trang cũ
+// `LandingExperience` NGUYÊN VẸN (không sửa dòng nào), tải bằng `next/dynamic` để người xem bản mới không phải tải mã
+// trang cũ (khối sản phẩm, làng pixel, bài dài…). Gỡ bản cũ về sau: xoá nhánh dưới + LandingExperience và các khối của nó.
+import dynamic from 'next/dynamic';
+import { useUiV2 } from '@/lib/useUiV2';
+import TrangChuV2 from './v2/TrangChuV2';
+import type { DuLieuTrangChu } from './v2/duLieuTrangChu';
+
+const LandingExperience = dynamic(() => import('./LandingExperience'));
+
+export default function RiveLanding({ duLieu }: { duLieu?: DuLieuTrangChu }) {
+  const uiV2 = useUiV2();
+  if (uiV2) return <TrangChuV2 banDau={duLieu} />;
+  return <LandingExperience />;
+}

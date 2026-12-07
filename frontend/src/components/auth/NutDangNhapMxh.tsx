@@ -18,7 +18,7 @@ import { useEffect, useState } from 'react';
 import { signIn } from 'next-auth/react';
 
 const LOP_NUT =
-  'flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-darkborder bg-darkbg hover:bg-white/5 text-text-secondary hover:text-text-primary transition-all text-sm font-medium';
+  'flex h-11 items-center justify-center gap-2 rounded-ct-md border border-ct-border bg-ct-surface px-4 text-ct-sm font-medium text-ct-text hover:bg-ct-surface-2 transition-colors';
 
 export function NutDangNhapMxh({ callbackUrl }: { callbackUrl: () => string }) {
   const [coApple, setCoApple] = useState(false);

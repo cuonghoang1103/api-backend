@@ -114,9 +114,9 @@ export default function EpollSim({ lang = 'vi', preset = 'ready' }: { lang?: Lan
             </div>
             <div className={s.grid2} style={{ gap: 8 }} data-tour="ep-lists">
               <div className={c.card}><b>{t('interest list', 'danh sách quan tâm')}</b><span className={c.link}>{t('edited by epoll_ctl, once per fd', 'sửa bằng epoll_ctl, mỗi fd một lần')}</span>
-                <div className={s.chips} style={{ minHeight: 26 }}>{R.interest.length ? R.interest.map((fd) => <span key={fd} className={s.chip} style={{ background: '#475569', height: 22, minWidth: 26, fontSize: 11 }}>{fd}</span>) : <span className={s.empty}>—</span>}</div></div>
+                <div className={s.chips} style={{ minHeight: 26 }}>{R.interest.length ? R.interest.map((fd) => <span key={fd} className={s.chip} style={{ background: '#475569', height: 22, minWidth: 26, fontSize: 'var(--ol-chu-nho, 11px)' }}>{fd}</span>) : <span className={s.empty}>—</span>}</div></div>
               <div className={c.card}><b>{t('ready list', 'danh sách sẵn sàng')}</b><span className={c.link}>{t('filled by the kernel when packets arrive', 'nhân điền vào khi gói tin tới')}</span>
-                <div className={s.chips} style={{ minHeight: 26 }}>{R.ready.length ? R.ready.map((fd) => <span key={fd} className={s.chip} style={{ background: '#059669', height: 22, minWidth: 26, fontSize: 11 }}>{fd}</span>) : <span className={s.empty}>—</span>}</div></div>
+                <div className={s.chips} style={{ minHeight: 26 }}>{R.ready.length ? R.ready.map((fd) => <span key={fd} className={s.chip} style={{ background: '#059669', height: 22, minWidth: 26, fontSize: 'var(--ol-chu-nho, 11px)' }}>{fd}</span>) : <span className={s.empty}>—</span>}</div></div>
             </div>
             <div className={s.kpis} data-tour="ep-cost">
               <Kpi k={t('thread', 'luồng')} v={R.sleeping ? t('💤 sleeping', '💤 đang ngủ') : t('⚙️ running', '⚙️ đang chạy')} tone={R.sleeping ? 'ok' : undefined} />
@@ -199,7 +199,7 @@ export default function EpollSim({ lang = 'vi', preset = 'ready' }: { lang?: Lan
                     <div key={m} className={cx(c.card, w.failAt !== null && c.cardBad)}>
                       <b>{m === 'thread' ? t('thread per connection', 'mỗi kết nối một luồng') : t('one thread + epoll', 'một luồng + epoll')}</b>
                       <span className={c.link}>{w.failAt !== null ? t(`breaks at ~${w.failAt.toLocaleString('en-US')} connections`, `gãy ở ~${w.failAt.toLocaleString('vi-VN')} kết nối`) : t('fine', 'ổn')}</span>
-                      <code className={s.mono} style={{ display: 'block', whiteSpace: 'pre-wrap', fontSize: 11 }}>{w.out.join('\n')}</code>
+                      <code className={s.mono} style={{ display: 'block', whiteSpace: 'pre-wrap', fontSize: 'var(--ol-chu-nho, 11px)' }}>{w.out.join('\n')}</code>
                     </div>
                   );
                 })}

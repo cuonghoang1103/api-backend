@@ -1,0 +1,1369 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   CT Design v1 — Lesson Player (/courses/[slug]/learn)
+   1. Layout helpers (sticky top bar, sticky sidebar, mobile drawer, bottom bar)
+   2. Bridge CSS for shared v1 child components scoped under `.goc`
+   3. Lesson-content (`.baiDoc`) token overrides for `.rich-content`
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Layout & Chrome ── */
+
+.goc {
+  --neon-indigo: var(--c-accent-text);
+  --neon-violet: var(--c-accent-text);
+  --accent-color: var(--c-accent);
+  --accent-hover: var(--c-accent-hover);
+  --bg-secondary: var(--c-surface-2);
+  --exam-ok: var(--c-success);
+  --exam-bad: var(--c-danger);
+}
+
+.thanhTren {
+  top: var(--app-nav-h, 4rem);
+  transition: top 280ms ease;
+}
+
+@media (max-width: 1023.98px) {
+  :global(html.chrome-hidden) .thanhTren {
+    top: env(safe-area-inset-top, 0px);
+  }
+}
+
+.thanhBen {
+  top: calc(var(--app-nav-h, 4rem) + 56px);
+  height: calc(100vh - var(--app-nav-h, 4rem) - 56px);
+}
+
+.manCheDrawer {
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+
+.manCheDrawerMo {
+  opacity: 1;
+}
+
+.nganDrawer {
+  transform: translateX(-100%);
+  transition: transform 200ms var(--ease);
+}
+
+.nganDrawerMo {
+  transform: translateX(0);
+}
+
+.thanhDuoi {
+  bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px));
+  transition: bottom 280ms ease;
+}
+
+:global(html.chrome-hidden) .thanhDuoi {
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-width: 1023.98px) {
+  :global(html.ui-v2) body:has(.thanhDuoi) :global(.ai-robot-fab) {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h, 0px) +
+        var(--music-offset, 0px) + 76px
+    ) !important;
+  }
+
+  :global(html.ui-v2.chrome-hidden) body:has(.thanhDuoi) :global(.ai-robot-fab) {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 76px
+    ) !important;
+  }
+
+  /* Giai đoạn 5: ONE bottom bar on the lesson player (Coursera/Udemy). The global tab bar (Trang chủ / Khoá học / …) is
+     hidden while the v2 lesson bar exists; leaving the lesson = ← / X in the top bar. Setting the nav height var to 0
+     drops the lesson bar, the music bar and the robot down to the screen edge with the same formulas. */
+  :global(html.ui-v2):has(.thanhDuoi) {
+    --app-bottom-nav-h: 0px;
+    --app-chrome-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  :global(html.ui-v2) body:has(.thanhDuoi) :global(.app-bottom-nav) {
+    display: none !important;
+  }
+
+  /* The robot fades out while the video's control strip passes under it (TrangHocV2 toggles the html class). */
+  :global(html.ui-v2) body:has(.thanhDuoi) :global(.ai-robot-fab) {
+    transition: opacity 160ms ease;
+  }
+
+  :global(html.ui-v2.hoc-v2-robot-nhuong) body:has(.thanhDuoi) :global(.ai-robot-fab) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thanhTren,
+  .manCheDrawer,
+  .nganDrawer,
+  .thanhDuoi {
+    transition: none;
+  }
+}
+
+/* ── 2. Bridge CSS for shared child components (scoped under `.goc`) ── */
+
+/* Undo the dark-surface island in globals.css (lines 400–495) and seasonal rules in ui-v2.css (specificity 0,4,0) */
+.goc.goc.goc.goc :global(.bg-darkbg),
+.goc.goc.goc.goc :global(.bg-darkcard),
+.goc.goc.goc.goc :global(.bg-darksurface),
+.goc.goc.goc.goc :global(.dark-surface) {
+  color-scheme: normal;
+  --bg-primary: var(--c-canvas);
+  --bg-card: var(--c-surface);
+  --bg-surface: var(--c-surface-2);
+  --bg-secondary: var(--c-surface-2);
+  --bg-surface-hover: color-mix(in srgb, var(--c-text) 5%, transparent);
+  --bg-surface-active: color-mix(in srgb, var(--c-text) 9%, transparent);
+  --bg-overlay: color-mix(in srgb, var(--c-surface) 96%, transparent);
+  --bg-glass: color-mix(in srgb, var(--c-surface) 96%, transparent);
+  --border-color: var(--c-border);
+  --border-light: var(--c-border);
+  --border-light-hover: var(--c-border-strong);
+  --text-primary: var(--c-text);
+  --text-secondary: var(--c-text-2);
+  --text-muted: var(--c-text-3);
+  --accent-color: var(--c-accent);
+  --accent-hover: var(--c-accent-hover);
+  --tone-violet: var(--c-accent-text);
+  --tone-indigo: var(--c-accent-text);
+  --tone-purple: var(--c-accent-text);
+  --tone-fuchsia: var(--c-accent-text);
+  --tone-pink: var(--c-accent-text);
+  --tone-emerald: var(--c-success);
+  --tone-green: var(--c-success);
+  --tone-teal: var(--c-success);
+  --tone-lime: var(--c-success);
+  --tone-amber: var(--c-warning);
+  --tone-yellow: var(--c-warning);
+  --tone-orange: var(--c-warning);
+  --tone-red: var(--c-danger);
+  --tone-rose: var(--c-danger);
+  --tone-cyan: var(--c-info);
+  --tone-sky: var(--c-info);
+  --tone-blue: var(--c-info);
+  color: var(--c-text);
+}
+
+/* Backgrounds */
+.goc.goc.goc.goc :global(.bg-darkcard) {
+  background-color: var(--c-surface);
+}
+
+.goc.goc.goc.goc :global(.bg-darkbg),
+.goc.goc.goc.goc :global(.bg-darkbg\/40),
+.goc.goc.goc.goc :global(.bg-darkbg\/50),
+.goc.goc.goc.goc :global(.bg-darkbg\/60),
+.goc.goc.goc.goc :global(.bg-darkbg\/80),
+.goc.goc.goc.goc :global(.bg-darksurface),
+.goc.goc.goc.goc :global(.bg-darksurface\/40),
+.goc :global(.bg-white\/5),
+.goc :global(.hover\:bg-white\/5):hover,
+.goc :global(.hover\:bg-darkbg):hover,
+.goc :global(.hover\:bg-darkbg\/50):hover,
+.goc :global(.hover\:bg-darkbg\/80):hover {
+  background-color: var(--c-surface-2);
+}
+
+.goc :global(.bg-darkborder),
+.goc :global(.bg-darkborder\/50),
+.goc :global(.bg-darkborder\/60) {
+  background-color: var(--c-border);
+}
+
+/* Borders */
+.goc :global(.border-darkborder),
+.goc :global(.border-darkborder\/10),
+.goc :global(.border-darkborder\/20),
+.goc :global(.border-darkborder\/30),
+.goc :global(.border-darkborder\/40),
+.goc :global(.border-darkborder\/50),
+.goc :global(.border-darkborder\/60),
+.goc :global(.border-darkborder\/70) {
+  border-color: var(--c-border);
+}
+
+/* Accent text */
+.goc :global(.text-neon-violet),
+.goc :global(.text-neon-indigo),
+.goc :global(.text-neon-cyan),
+.goc :global(.hover\:text-neon-violet):hover,
+.goc :global(.hover\:text-neon-indigo):hover {
+  color: var(--c-accent-text);
+}
+
+/* Solid accent / emerald buttons in children */
+.goc :global(.bg-neon-violet),
+.goc :global(.bg-violet-600) {
+  background-color: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.goc :global(.bg-emerald-600) {
+  background-color: var(--c-success);
+  color: var(--c-on-accent);
+}
+
+.goc :global(.hover\:bg-neon-violet\/85):hover,
+.goc :global(.hover\:bg-violet-500):hover {
+  background-color: var(--c-accent-hover);
+  color: var(--c-on-accent);
+}
+
+.goc :global(.hover\:bg-emerald-500):hover {
+  background-color: var(--c-success);
+  color: var(--c-on-accent);
+}
+
+/* Soft accent surfaces & hovers */
+.goc :global(.bg-neon-violet\/10),
+.goc :global(.bg-neon-violet\/15),
+.goc :global(.bg-neon-violet\/20),
+.goc :global(.bg-neon-violet\/\[0\.07\]),
+.goc :global(.bg-neon-indigo\/10),
+.goc :global(.bg-neon-indigo\/15),
+.goc :global(.bg-neon-indigo\/20),
+.goc :global(.bg-neon-cyan\/5),
+.goc :global(.bg-violet-500\/15),
+.goc :global(.hover\:bg-neon-violet\/10):hover,
+.goc :global(.hover\:bg-neon-violet\/25):hover,
+.goc :global(.hover\:bg-neon-violet\/30):hover,
+.goc :global(.hover\:bg-neon-indigo\/10):hover,
+.goc :global(.hover\:bg-neon-indigo\/15):hover,
+.goc :global(.hover\:bg-neon-indigo\/20):hover,
+.goc :global(.hover\:bg-neon-indigo\/25):hover {
+  background-color: var(--c-accent-soft);
+}
+
+/* Accent borders & rings */
+.goc :global(.border-neon-violet),
+.goc :global(.border-neon-violet\/30),
+.goc :global(.border-neon-violet\/40),
+.goc :global(.border-neon-violet\/60),
+.goc :global(.border-neon-indigo\/30),
+.goc :global(.border-neon-indigo\/40),
+.goc :global(.border-neon-cyan\/25),
+.goc :global(.hover\:border-neon-violet\/30):hover,
+.goc :global(.hover\:border-neon-violet\/40):hover,
+.goc :global(.hover\:border-neon-violet\/50):hover,
+.goc :global(.focus\:border-neon-violet):focus,
+.goc :global(.focus\:border-neon-violet\/50):focus,
+.goc :global(.focus\:border-neon-violet\/60):focus {
+  border-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
+}
+
+.goc :global(.ring-neon-violet\/25),
+.goc :global(.ring-neon-violet\/40) {
+  --tw-ring-color: color-mix(in srgb, var(--c-accent) 45%, transparent);
+}
+
+/* Gradient buttons & progress bars in children */
+.goc :global(.bg-gradient-to-r.from-neon-indigo),
+.goc :global(.from-neon-indigo.to-neon-violet) {
+  background-image: none;
+  background-color: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.goc :global(.accent-neon-violet) {
+  accent-color: var(--c-accent);
+}
+
+/* State text & soft state surfaces */
+.goc :global(.text-green-400),
+.goc :global(.text-emerald-500),
+.goc :global(.text-emerald-600) {
+  color: var(--c-success);
+}
+
+.goc :global(.text-red-400),
+.goc :global(.text-rose-500) {
+  color: var(--c-danger);
+}
+
+.goc :global(.text-amber-300),
+.goc :global(.text-amber-500),
+.goc :global(.text-amber-600),
+.goc :global(.text-yellow-400) {
+  color: var(--c-warning);
+}
+
+.goc :global(.bg-emerald-500\/10),
+.goc :global(.bg-emerald-500\/15),
+.goc :global(.bg-emerald-500\/20),
+.goc :global(.bg-green-500\/5),
+.goc :global(.bg-green-500\/10),
+.goc :global(.bg-green-500\/15),
+.goc :global(.bg-green-500\/20),
+.goc :global(.hover\:bg-emerald-500\/10):hover {
+  background-color: var(--c-success-bg);
+}
+
+.goc :global(.bg-amber-500\/10),
+.goc :global(.bg-amber-500\/15),
+.goc :global(.bg-amber-500\/20) {
+  background-color: var(--c-warning-bg);
+}
+
+.goc :global(.bg-red-500\/10),
+.goc :global(.bg-rose-500\/15) {
+  background-color: var(--c-danger-bg);
+}
+
+.goc :global(.bg-cyan-500\/15),
+.goc :global(.bg-sky-500\/15) {
+  background-color: var(--c-info-bg);
+}
+
+.goc :global(.border-emerald-500\/30),
+.goc :global(.border-emerald-500\/40),
+.goc :global(.border-emerald-500\/50),
+.goc :global(.border-green-500\/30),
+.goc :global(.border-green-500\/40),
+.goc :global(.border-green-500\/60) {
+  border-color: color-mix(in srgb, var(--c-success) 40%, transparent);
+}
+
+.goc :global(.border-amber-500\/30) {
+  border-color: color-mix(in srgb, var(--c-warning) 40%, transparent);
+}
+
+.goc :global(.border-red-500\/60),
+.goc :global(.border-rose-500\/30),
+.goc :global(.border-rose-500\/70) {
+  border-color: color-mix(in srgb, var(--c-danger) 40%, transparent);
+}
+
+/* Heading font & minimum 12px floor inside `.goc` */
+.goc :global(.font-heading) {
+  font-family: var(--ff-body);
+}
+
+.goc :global(.text-\[9px\]),
+.goc :global(.text-\[9\.5px\]),
+.goc :global(.text-\[10px\]),
+.goc :global(.text-\[10\.5px\]),
+.goc :global(.text-\[11px\]),
+.goc :global(.text-\[11\.5px\]) {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+/* Tutor / video outline (giaSu.css & lenhVideo.css) bridge */
+.goc :global(.gsb) {
+  --gsb-nhan: var(--c-accent-text);
+  --gsb-nhan-nhat: var(--c-accent-soft);
+  --gsb-nhan-vien: color-mix(in srgb, var(--c-accent) 32%, transparent);
+  --gsb-nen: var(--c-surface);
+  --gsb-nen-2: var(--c-surface-2);
+  --gsb-chu: var(--c-text);
+  --gsb-chu-2: var(--c-text-2);
+  --gsb-chu-3: var(--c-text-3);
+  --gsb-vien: var(--c-border);
+}
+
+.goc :global(.gsb-dau) {
+  background: var(--c-surface-2);
+}
+
+.goc :global(.gsb-bong-hoi),
+.goc :global(.gsb-nut-gui),
+.goc :global(.gsb-md) :global(.chat-markdown) a[href^='#tua-']:hover {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.goc :global(.gsb-huy-hieu),
+.goc :global(.gsb-hanh-dong),
+.goc :global(.gsb-nhom-ten),
+.goc :global(.gsb-meo),
+.goc :global(.lv-nhan) {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.goc :global(.gsb-nut-slide) {
+  border-color: color-mix(in srgb, var(--c-accent) 35%, transparent);
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+  font-size: var(--fs-caption);
+}
+
+.goc :global(.gsb-nut-slide):hover {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+/* ── 3. Lesson-content styles (`.baiDoc` on `.rich-content`) ── */
+
+.goc .baiDoc:global(.rich-content) {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--c-text-2);
+  overflow-wrap: break-word;
+}
+
+.goc .baiDoc:global(.rich-content) > * + * {
+  margin-top: 1em;
+}
+
+.goc .baiDoc:global(.rich-content) > :first-child {
+  margin-top: 0;
+}
+
+.goc .baiDoc:global(.rich-content) p,
+.goc .baiDoc:global(.rich-content) li,
+.goc .baiDoc:global(.rich-content) blockquote,
+.goc .baiDoc:global(.rich-content) :global(.lead) {
+  max-width: 70ch;
+}
+
+.goc .baiDoc:global(.rich-content) p {
+  font-size: 1.0625rem;
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lead) {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  color: var(--c-text);
+}
+
+.goc .baiDoc:global(.rich-content) strong,
+.goc .baiDoc:global(.rich-content) b {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+/* Headings */
+.goc .baiDoc:global(.rich-content) h1,
+.goc .baiDoc:global(.rich-content) h2,
+.goc .baiDoc:global(.rich-content) h3,
+.goc .baiDoc:global(.rich-content) h4 {
+  font-family: var(--ff-body);
+  color: var(--c-text);
+  letter-spacing: -0.01em;
+  scroll-margin-top: 140px;
+}
+
+.goc .baiDoc:global(.rich-content) h1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 650;
+  margin-top: 1.8em;
+}
+
+.goc .baiDoc:global(.rich-content) h2 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  font-weight: 650;
+  margin-top: 2em;
+}
+
+.goc .baiDoc:global(.rich-content) h3 {
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 1.6em;
+}
+
+.goc .baiDoc:global(.rich-content) h4 {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 600;
+  margin-top: 1.6em;
+}
+
+.goc .baiDoc:global(.rich-content) > h1:first-child,
+.goc .baiDoc:global(.rich-content) > h2:first-child,
+.goc .baiDoc:global(.rich-content) > h3:first-child,
+.goc .baiDoc:global(.rich-content) > h4:first-child {
+  margin-top: 0;
+}
+
+/* Links & lists */
+.goc .baiDoc:global(.rich-content) a {
+  color: var(--c-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.goc .baiDoc:global(.rich-content) a:hover {
+  color: var(--c-accent-hover);
+}
+
+.goc .baiDoc:global(.rich-content) ul,
+.goc .baiDoc:global(.rich-content) ol {
+  padding-left: 1.5rem;
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) li {
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) li::marker {
+  color: var(--c-text-3);
+}
+
+/* Inline code & preformatted code blocks */
+.goc .baiDoc:global(.rich-content) code {
+  font-family: var(--ff-mono);
+  font-size: 0.875em;
+  background: var(--c-code-inline-bg);
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xs);
+  padding: 0.1em 0.35em;
+}
+
+.goc .baiDoc:global(.rich-content) pre {
+  background: var(--c-code-bg);
+  color: var(--c-code-text);
+  border: 1px solid var(--c-code-border);
+  border-radius: var(--r-md);
+  font-family: var(--ff-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding: 16px 20px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.goc .baiDoc:global(.rich-content) pre:global(.khoi-code) {
+  padding-top: 2.6rem;
+}
+
+.goc .baiDoc:global(.rich-content) pre code {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.goc .baiDoc:global(.rich-content) pre strong,
+.goc .baiDoc:global(.rich-content) pre b {
+  color: inherit;
+}
+
+.goc .baiDoc:global(.rich-content) pre :global(.khoi-code-thanh) {
+  background: color-mix(in srgb, var(--c-code-text) 5%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--c-code-text) 10%, transparent);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  font-family: var(--ff-mono);
+}
+
+.goc .baiDoc:global(.rich-content) pre :global(.khoi-code-ngonngu) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--c-code-text) 65%, transparent);
+}
+
+.goc .baiDoc:global(.rich-content) pre :global(.khoi-code-chep) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--r-xs);
+  border: 1px solid color-mix(in srgb, var(--c-code-text) 16%, transparent);
+  background: color-mix(in srgb, var(--c-code-text) 6%, transparent);
+  color: color-mix(in srgb, var(--c-code-text) 88%, transparent);
+}
+
+.goc .baiDoc:global(.rich-content) pre :global(.khoi-code-chep):hover {
+  background: color-mix(in srgb, var(--c-code-text) 14%, transparent);
+  color: var(--c-code-text);
+  border-color: color-mix(in srgb, var(--c-code-text) 28%, transparent);
+}
+
+.goc .baiDoc:global(.rich-content) pre :global(.khoi-code-chep.da-chep) {
+  color: var(--c-code-text);
+  border-color: color-mix(in srgb, var(--c-code-text) 42%, transparent);
+  background: color-mix(in srgb, var(--c-code-text) 16%, transparent);
+}
+
+/* Callouts, pitfalls, CuongThai notes, tips & answers */
+.goc .baiDoc:global(.rich-content) :global(.callout) {
+  border-left: 3px solid var(--c-info);
+  background: var(--c-info-bg);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  color: var(--c-text);
+  padding: 0.75rem 1rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.callout.ok) {
+  border-left-color: var(--c-success);
+  background: var(--c-success-bg);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.callout.warn) {
+  border-left-color: var(--c-warning);
+  background: var(--c-warning-bg);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.callout.danger) {
+  border-left-color: var(--c-danger);
+  background: var(--c-danger-bg);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.pitfall) {
+  border-left: 3px solid var(--c-danger);
+  background: var(--c-danger-bg);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  padding: 0.75rem 1rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.pitfall)::before {
+  content: 'Bẫy thường gặp';
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-danger);
+  margin-bottom: 0.25rem;
+}
+
+.goc .baiDoc:global(.rich-content)[data-ml='en'] :global(.pitfall)::before,
+.goc .baiDoc:global(.rich-content) :global(.ml-en) :global(.pitfall)::before {
+  content: 'Common trap';
+}
+
+.goc .baiDoc:global(.rich-content) :global(.pitfall.co-tieu-de)::before {
+  display: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.pitfall.co-tieu-de) > strong:first-child,
+.goc .baiDoc:global(.rich-content) :global(.pitfall.co-tieu-de) > p:first-child > strong:first-child {
+  color: var(--c-danger);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.note-ct) {
+  border: 0;
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-accent-soft);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  padding: 0.75rem 1rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.note-ct)::before {
+  content: 'Ghi chú của CuongThai';
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-accent-text);
+  margin-bottom: 0.25rem;
+}
+
+.goc .baiDoc:global(.rich-content)[data-ml='en'] :global(.note-ct)::before,
+.goc .baiDoc:global(.rich-content) :global(.ml-en) :global(.note-ct)::before {
+  content: 'CuongThai note';
+}
+
+.goc .baiDoc:global(.rich-content) :global(.meo) {
+  background: var(--c-success-bg);
+  color: var(--c-text);
+  border-radius: var(--r-sm);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.dap-an) {
+  background: var(--c-success-bg);
+  border: 1px solid color-mix(in srgb, var(--c-success) 30%, transparent);
+  color: var(--c-text);
+  border-radius: var(--r-sm);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.ghi-chu) {
+  font-size: 0.875rem;
+  color: var(--c-text-3);
+}
+
+/* Eyebrow & link cards */
+.goc .baiDoc:global(.rich-content) :global(.eyebrow) {
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.link-card) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  text-decoration: none;
+  transform: none;
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.link-card):hover,
+.goc .baiDoc:global(.rich-content) :global(.link-card.dl):hover {
+  border-color: var(--c-border-strong);
+  transform: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.link-card) :global(.lc-title) {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.link-card) :global(.lc-sub) {
+  color: var(--c-text-3);
+  font-size: 0.875rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.link-card) :global(.lc-cta),
+.goc .baiDoc:global(.rich-content) :global(.link-card.codelab) :global(.lc-cta),
+.goc .baiDoc:global(.rich-content) :global(.link-card.exphub) :global(.lc-cta),
+.goc .baiDoc:global(.rich-content) :global(.link-card.dl) :global(.lc-cta) {
+  font-family: var(--ff-body);
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+/* Key-value grids */
+.goc .baiDoc:global(.rich-content) :global(.kv) {
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.kv) :global(.k) {
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.kv) :global(.v) {
+  color: var(--c-text);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.kv) :global(.v) small {
+  color: var(--c-text-2);
+}
+
+/* Visual roadmap / flow / stack diagrams (.lz-*) */
+.goc .baiDoc:global(.rich-content) :global(.lz-map),
+.goc .baiDoc:global(.rich-content) :global(.lz-flow),
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) {
+  --lz-accent: var(--c-accent);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-stage) {
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-stage)::before {
+  background: var(--c-accent);
+  box-shadow: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-node):not(:last-child)::before {
+  background: var(--c-border-strong);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-node) :global(.lz-badge) {
+  font-family: var(--ff-body);
+  font-size: 0.875rem;
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 28%, transparent);
+  border-radius: var(--r-sm);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-node) :global(.lz-nbody) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  transform: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-node) :global(.lz-nbody):hover {
+  border-color: var(--c-border-strong);
+  transform: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-node) :global(.lz-ntitle) {
+  font-family: var(--ff-body);
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-node) :global(.lz-nsub) {
+  font-size: 0.875rem;
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-k) {
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--c-accent-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-t),
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-st) {
+  font-family: var(--ff-body);
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-d),
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-sd) {
+  font-size: 0.8125rem;
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step):not(:last-child)::after {
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-si) {
+  font-size: 0.8125rem;
+  color: var(--c-accent-text);
+  background: var(--c-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 28%, transparent);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-sb) {
+  font-size: 0.875rem;
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-sb) b,
+.goc .baiDoc:global(.rich-content) :global(.lz-flow) :global(.lz-step) :global(.lz-sb) strong {
+  color: var(--c-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) :global(.lz-layer) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--r-sm);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) :global(.lz-layer) :global(.lz-lname),
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) :global(.lz-layer) :global(.lz-lt) {
+  font-family: var(--ff-mono);
+  font-size: 0.875rem;
+  color: var(--c-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) :global(.lz-layer) :global(.lz-lnote),
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) :global(.lz-layer) :global(.lz-ld) {
+  font-size: 0.8125rem;
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) :global(.lz-layer) :global(.lz-k) {
+  font-family: var(--ff-mono);
+  font-size: 0.8125rem;
+  color: var(--c-accent-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.lz-stack) :global(.lz-layer) :global(.lz-v) {
+  font-size: 0.875rem;
+  color: var(--c-text-2);
+}
+
+/* Output boxes, formulas, bilingual subtext */
+.goc .baiDoc:global(.rich-content) :global(.out) {
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-family: var(--ff-mono);
+  font-size: 0.8125rem;
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) pre + :global(.out) {
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.out) b {
+  color: var(--c-success);
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.formula) {
+  background: var(--c-accent-soft);
+  border: 1px solid var(--c-border);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--r-md);
+  font-family: var(--ff-mono);
+  color: var(--c-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.formula) :global(.lbl) {
+  font-family: var(--ff-body);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--c-accent-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.formula) b {
+  color: var(--c-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.en) {
+  color: var(--c-text-3);
+  font-size: 0.9375rem;
+}
+
+/* Tables, blockquote, hr, kbd, details, badge, diagram */
+.goc .baiDoc:global(.rich-content) table {
+  font-size: 0.9375rem;
+  border-collapse: collapse;
+}
+
+.goc .baiDoc:global(.rich-content) table th {
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  font-weight: 600;
+  border: 1px solid var(--c-border);
+  font-size: 0.9375rem;
+}
+
+.goc .baiDoc:global(.rich-content) table td {
+  border: 1px solid var(--c-border);
+  color: var(--c-text-2);
+  font-size: 0.9375rem;
+}
+
+.goc .baiDoc:global(.rich-content) table:global(.matrix) {
+  font-family: var(--ff-mono);
+}
+
+.goc .baiDoc:global(.rich-content) table:global(.matrix) th,
+.goc .baiDoc:global(.rich-content) table:global(.matrix) td {
+  border: 0;
+  background: transparent;
+}
+
+.goc .baiDoc:global(.rich-content) table:global(.matrix) caption {
+  font-size: 0.8125rem;
+  color: var(--c-text-3);
+}
+
+.goc .baiDoc:global(.rich-content) blockquote {
+  border-left: 3px solid var(--c-border-strong);
+  background: transparent;
+  border-radius: 0;
+  padding: 0.25em 1rem;
+  color: var(--c-text-2);
+  font-style: italic;
+}
+
+.goc .baiDoc:global(.rich-content) hr {
+  border: 0;
+  border-top: 1px solid var(--c-border);
+  height: 0;
+  background: none;
+  margin: 1.75em 0;
+}
+
+.goc .baiDoc:global(.rich-content) kbd {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  padding: 0.05rem 0.4rem;
+}
+
+.goc .baiDoc:global(.rich-content) details {
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: 0.75rem 1rem;
+}
+
+.goc .baiDoc:global(.rich-content) summary {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.badge) {
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+  border: 0;
+  border-radius: var(--r-xs);
+  padding: 0.125rem 0.45rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.diagram) {
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-family: var(--ff-mono);
+  font-size: 0.8125rem;
+  color: var(--c-text-2);
+}
+
+/* Simulation figures & cards */
+.goc .baiDoc:global(.rich-content) :global(.sim-video) {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  box-shadow: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-video) video {
+  background: var(--c-code-bg);
+  border-radius: 0;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-video) figcaption {
+  border-top: 1px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-card) {
+  border: 1px solid var(--c-border);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-card) figcaption {
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-video) :global(.sim-tag),
+.goc .baiDoc:global(.rich-content) :global(.sim-card) :global(.sim-tag) {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+  border: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-video) :global(.sim-hint),
+.goc .baiDoc:global(.rich-content) :global(.sim-card) :global(.sim-hint) {
+  color: var(--c-text-3);
+  font-size: 0.8125rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-video) :global(.sim-open),
+.goc .baiDoc:global(.rich-content) :global(.sim-card) :global(.sim-open) {
+  color: var(--c-accent-text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.sim-video) :global(.sim-open):hover,
+.goc .baiDoc:global(.rich-content) :global(.sim-card) :global(.sim-open):hover {
+  color: var(--c-accent-hover);
+  text-decoration: underline;
+}
+
+/* Images, slides, slide excerpts & commentary */
+.goc .baiDoc:global(.rich-content) img,
+.goc .baiDoc:global(.rich-content) figure {
+  max-width: 100%;
+}
+
+.goc .baiDoc:global(.rich-content) img {
+  border-radius: var(--r-md);
+  height: auto;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.anh-slide) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.anh-slide) img {
+  border-radius: 0;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.anh-slide) figcaption,
+.goc .baiDoc:global(.rich-content) :global(.anh-slide) :global(.chu-thich) {
+  font-size: 0.8125rem;
+  color: var(--c-text-3);
+  border-top: 1px solid var(--c-border);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.trich-slide) {
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-surface-2);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  color: var(--c-text-2);
+  font-size: 0.9375rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.trich-slide) :global(.nhan) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--c-accent-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.khoi-ma) :global(.nhan-ma) {
+  font-size: 0.8125rem;
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.di-toi) {
+  background: var(--c-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 30%, transparent);
+  border-radius: var(--r-md);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.di-toi) a {
+  color: var(--c-accent-text);
+  text-decoration: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.di-toi) a:hover {
+  color: var(--c-accent-hover);
+  text-decoration: underline;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.giang) {
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-surface-2);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.giang) li::marker {
+  color: var(--c-accent-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.giang) :global(.y-chinh) {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.nhan),
+.goc .baiDoc:global(.rich-content) :global(.giang) :global(.nhan) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--c-accent-text);
+}
+
+/* Book / reference cards (.khoi-sach / .the-sach) */
+.goc .baiDoc:global(.rich-content) :global(.the-sach),
+.goc .baiDoc:global(.rich-content) :global(.the-sach.chinh) {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--r-lg);
+  text-decoration: none;
+  transform: none;
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach):hover {
+  border-color: var(--c-border-strong);
+  border-left-color: var(--c-accent);
+  background: var(--c-surface);
+  transform: none;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach.khong-link) {
+  border-left-color: var(--c-warning);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach.khong-link):hover {
+  border-color: var(--c-border);
+  border-left-color: var(--c-warning);
+  background: var(--c-surface);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-ten) {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-phu) {
+  color: var(--c-text-2);
+  font-size: 0.875rem;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-nhan) {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-nhan.chinh) {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-nhan.mien-phi) {
+  background: var(--c-success-bg);
+  color: var(--c-success);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-nhan.tham-khao) {
+  background: var(--c-surface-2);
+  color: var(--c-text-2);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-nhan.giay) {
+  background: var(--c-warning-bg);
+  color: var(--c-warning);
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach) :global(.sach-nut) {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+  border: 0;
+  border-radius: var(--r-sm);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.the-sach):hover :global(.sach-nut) {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+/* ── 4. Claude soát (07/12): vá sau lần chụp đầu ── */
+
+/* Gia sư CuongMini: nút "Nâng cấp Pro" và huy hiệu Pro tô gradient cam bằng style nội tuyến — dưới v2 nút thành nút
+   PHỤ (một nút chính duy nhất trên trang là nút điều hướng bài), huy hiệu thành nhãn trạng thái. */
+.goc :global(a[href="/pro"][style*="gradient"]) {
+  background: var(--c-surface) !important;
+  color: var(--c-text) !important;
+  border: 1px solid var(--c-border-strong);
+}
+
+.goc :global(.gsb-huy-hieu[style*="gradient"]) {
+  background: var(--c-warning-bg) !important;
+  color: var(--c-warning) !important;
+}
+
+/* JetBrains Mono ghép "===" thành một dấu ≡ — trong bài học phải thấy đúng từng ký tự. */
+.goc .baiDoc:global(.rich-content) :global(code),
+.goc .baiDoc:global(.rich-content) :global(pre) {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+/* Trình phát video cũ trên điện thoại: thanh âm lượng 80px đẩy mốc thời gian xuống hai dòng — điện thoại dùng nút âm
+   lượng cứng, nên ẩn thanh trượt (nút tắt tiếng vẫn còn) và giữ "0:00 / 12:34" trên một dòng. */
+@media (max-width: 639.98px) {
+  .goc :global(.aspect-video input[aria-label="Volume"]) {
+    display: none;
+  }
+}
+
+.goc :global(.aspect-video span.tabular-nums) {
+  white-space: nowrap;
+}
+
+/* Robot trợ lý (z cao) nằm đè lên ngăn kéo mục lục — ẩn nó khi ngăn kéo mở. */
+:global(html.ui-v2) body:has(.nganDrawerMo) :global(.ai-robot-fab) {
+  display: none !important;
+}
+
+/* Thẻ "Luyện tập trên Code Lab" (LuyenTapCodeLab): khung xanh lá + nút xanh đặc là nút chính thứ hai trên màn hình.
+   Dưới v2: khung trung tính, nút thành nút PHỤ — nút chính duy nhất vẫn là "Đánh dấu đã xong" / "Bài tiếp". */
+.goc :global(.rounded-2xl.border-emerald-500\/40.bg-emerald-500\/10) {
+  border-color: var(--c-border);
+  background-color: var(--c-surface);
+  border-radius: var(--r-lg);
+}
+
+.goc.goc :global(.bg-emerald-600) {
+  background-color: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1px var(--c-border-strong);
+  border-radius: var(--r-md);
+}
+
+.goc.goc :global(.hover\:bg-emerald-500):hover {
+  background-color: var(--c-surface-2);
+  color: var(--c-text);
+}
+
+/* Nhịp dọc: thân bài thường bọc trong .ml-vi/.ml-en (hoặc section) nên quy tắc `> * + *` ở gốc không chạm tới — đoạn
+   văn dính sát tiêu đề. Đặt lại nhịp cho con của các khung bọc đó (không đổi lề trên của tiêu đề). */
+.goc .baiDoc:global(.rich-content) :is(:global(.ml-vi), :global(.ml-en), section, article) > * + :is(p, ul, ol, pre, table, blockquote, figure, details, div, aside) {
+  margin-top: 1em;
+}
+
+.goc .baiDoc:global(.rich-content) :is(h2, h3, h4) + :is(p, ul, ol, pre, table, blockquote, figure, details, div, aside) {
+  margin-top: 0.6em;
+}
+
+/* Nhãn mở đầu bài (".eyebrow" ở ĐẦU nội dung: "MỤC 0 · BẮT ĐẦU TẠI ĐÂY", "CHƯƠNG 5 · BÀI 5.1") trùng với dòng chương ở
+   đầu trang ⇒ ẩn; tiêu đề ngay sau nó đứng sát lên. Nhãn .eyebrow ở giữa bài vẫn hiện. */
+.goc .baiDoc:global(.rich-content) > :global(.eyebrow):first-child,
+.goc .baiDoc:global(.rich-content) > :first-child > :global(.eyebrow):first-child {
+  display: none;
+}
+
+.goc .baiDoc:global(.rich-content) > :global(.eyebrow):first-child + :is(h1, h2, h3),
+.goc .baiDoc:global(.rich-content) > :first-child > :global(.eyebrow):first-child + :is(h1, h2, h3) {
+  margin-top: 0;
+}
+
+.goc .baiDoc:global(.rich-content) :global(.eyebrow) + :is(h1, h2, h3, h4) {
+  margin-top: 0.35em;
+}
+
+/* Sàn 12px cho chữ "co theo em" trong bài: mã nội dòng nằm trong nhãn 12–13px (0.875em ⇒ 10,5–11,4px), chỉ số
+   trên/dưới của công thức. */
+.goc .baiDoc:global(.rich-content) code {
+  font-size: max(0.75rem, 0.875em);
+}
+
+.goc .baiDoc:global(.rich-content) pre code {
+  font-size: inherit;
+}
+
+.goc .baiDoc:global(.rich-content) :is(sub, sup, small) {
+  font-size: max(0.75rem, 0.75em);
+}

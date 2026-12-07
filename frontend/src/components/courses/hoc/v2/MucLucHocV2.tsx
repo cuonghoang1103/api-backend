@@ -1,0 +1,296 @@
+'use client';
+
+import { useEffect, useId, useRef, type RefObject } from 'react';
+import {
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  FileCheck2,
+  FileText,
+  FlaskConical,
+  FolderOpen,
+  ListChecks,
+  PenLine,
+  PlayCircle,
+} from 'lucide-react';
+import type { CourseSection, LessonDto } from '@/types';
+import { cn, pickLang } from '@/lib/utils';
+import {
+  giaiMa,
+  loaiBai,
+  tachSoChuong,
+  thoiLuongVideo,
+  type BoChuHocV2,
+  type LoaiBaiHocV2,
+  type NgonNgu,
+} from './chuHocV2';
+
+export interface MucLucHocV2Props {
+  sections: CourseSection[];
+  locale: 'vi' | 'en';
+  nn: NgonNgu;
+  h: BoChuHocV2;
+  currentLessonId: number | null;
+  soBaiXong: number;
+  tongBai: number;
+  overallProgress: number;
+  isCompleted: (lessonId: number) => boolean;
+  lessonDuration: (lesson: { id: number; videoDurationSeconds?: number }) => number;
+  expandedSections: Set<number>;
+  toggleSection: (id: number) => void;
+  onChonBai: (lesson: LessonDto) => void;
+  soTaiLieuKhoa: number;
+  onMoThuVien: () => void;
+  khungCuonRef: RefObject<HTMLElement>;
+  trongDrawer?: boolean;
+}
+
+export function MucLucHocV2({
+  sections,
+  locale,
+  nn,
+  h,
+  currentLessonId,
+  soBaiXong,
+  tongBai,
+  overallProgress,
+  isCompleted,
+  lessonDuration,
+  expandedSections,
+  toggleSection,
+  onChonBai,
+  soTaiLieuKhoa,
+  onMoThuVien,
+  khungCuonRef,
+  trongDrawer = false,
+}: MucLucHocV2Props) {
+  const tienToId = useId();
+  const daCuonBaiRef = useRef<number | null>(null);
+  const phanTram = Math.max(0, Math.min(100, overallProgress));
+
+  // Keep the current lesson in view inside the sidebar/drawer scroll container ONLY (never scroll the page).
+  useEffect(() => {
+    if (currentLessonId == null || daCuonBaiRef.current === currentLessonId) return;
+    const container = khungCuonRef.current;
+    if (!container) return;
+    const el = container.querySelector<HTMLElement>('[data-bai-dang-hoc="1"]');
+    if (!el) return;
+    daCuonBaiRef.current = currentLessonId;
+    container.scrollTop = Math.max(0, el.offsetTop - container.clientHeight / 3);
+  }, [currentLessonId, expandedSections, khungCuonRef]);
+
+  const nhanKieuBai = (kieu: LoaiBaiHocV2): string => {
+    switch (kieu) {
+      case 'quiz':
+        return h.loaiTracNghiem;
+      case 'bai-tap':
+        return h.loaiBaiTap;
+      case 'dap-an':
+        return h.loaiDapAn;
+      case 'lab':
+        return h.loaiThucHanh;
+      case 'video':
+        return h.loaiVideo;
+      case 'doc':
+      default:
+        return h.loaiBaiDoc;
+    }
+  };
+
+  const bieuTuongBai = (lesson: LessonDto, tenBai: string, giay: number, dangMo: boolean) => {
+    const xong = isCompleted(lesson.id);
+    if (xong) {
+      return (
+        <>
+          <CheckCircle2
+            size={16}
+            aria-hidden="true"
+            className="absolute left-5 top-3 shrink-0 text-ct-success"
+          />
+          <span className="sr-only">{h.daXong}</span>
+        </>
+      );
+    }
+
+    const kieu = loaiBai(
+      {
+        ...lesson,
+        videoDurationSeconds: Math.max(lesson.videoDurationSeconds || 0, giay),
+      },
+      tenBai,
+    );
+    const mau = cn(
+      'absolute left-5 top-3 shrink-0',
+      dangMo ? 'text-ct-accent-text' : 'text-ct-text-3',
+    );
+
+    const Icon =
+      kieu === 'quiz'
+        ? ListChecks
+        : kieu === 'bai-tap'
+          ? PenLine
+          : kieu === 'dap-an'
+            ? FileCheck2
+            : kieu === 'lab'
+              ? FlaskConical
+              : kieu === 'video'
+                ? PlayCircle
+                : FileText;
+
+    return (
+      <>
+        <Icon size={16} aria-hidden="true" className={mau} />
+        <span className="sr-only">{nhanKieuBai(kieu)}</span>
+      </>
+    );
+  };
+
+  return (
+    <nav aria-label={h.noiDungKhoaHoc}>
+      {/* 1. Sticky summary header */}
+      <div className="sticky top-0 z-[1] bg-ct-surface px-4 pb-3 pt-4">
+        {!trongDrawer && (
+          <p className="text-ct-sm font-semibold text-ct-text">{h.noiDungKhoaHoc}</p>
+        )}
+        <p className={cn(!trongDrawer && 'mt-0.5', 'text-ct-xs tabular-nums text-ct-text-3')}>
+          {h.tomTatTienDo(soBaiXong, tongBai, phanTram)}
+        </p>
+        <div
+          role="progressbar"
+          aria-label={h.tienDoKhoa}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={phanTram}
+          className="mt-2 h-1 overflow-hidden rounded-full bg-ct-surface-3"
+        >
+          <div
+            className="ct-anim h-full rounded-full bg-ct-accent transition-[width] duration-[200ms] ease-ct"
+            style={{ width: `${phanTram}%` }}
+          />
+        </div>
+      </div>
+
+      {/* 2. Course documents row */}
+      <button
+        type="button"
+        onClick={onMoThuVien}
+        className="ct-anim mx-3 mb-2 flex min-h-[44px] w-[calc(100%-24px)] items-center gap-3 rounded-ct-md border border-ct-border px-3 py-2.5 text-left text-ct-sm transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus"
+      >
+        <FolderOpen size={16} aria-hidden="true" className="shrink-0 text-ct-text-3" />
+        <span className="min-w-0 flex-1 truncate text-ct-text">{h.taiLieuKhoaHoc}</span>
+        {soTaiLieuKhoa > 0 && (
+          <span className="shrink-0 text-ct-xs tabular-nums text-ct-text-3">
+            {soTaiLieuKhoa.toLocaleString(nn === 'en' ? 'en-US' : 'vi-VN')}
+          </span>
+        )}
+        <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-ct-text-3" />
+      </button>
+
+      {/* 3. Chapters & lessons */}
+      {sections.length > 0 && (
+        <ol className="divide-y divide-ct-border border-t border-ct-border">
+          {sections.map((section, idx) => {
+            const mo = expandedSections.has(section.id);
+            const baiChuong = section.lessons ?? [];
+            const soBaiChuong = baiChuong.length || section.lessonCount || 0;
+            const soXongChuong = baiChuong.filter((l) => isCompleted(l.id)).length;
+            const xongChuong = baiChuong.length > 0 && soXongChuong === baiChuong.length;
+            const panelId = `${tienToId}-chuong-${section.id}`;
+
+            const tenChuongGoc = giaiMa(pickLang(section.title, locale));
+            const { so, ten } = tachSoChuong(tenChuongGoc);
+            const soHienThi = so ?? idx + 1;
+
+            return (
+              <li key={section.id}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={mo}
+                    aria-controls={panelId}
+                    onClick={() => toggleSection(section.id)}
+                    className="ct-anim flex min-h-[44px] w-full items-start gap-3 px-4 py-3 text-left transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'grid h-6 w-6 shrink-0 place-items-center rounded-ct-xs border text-ct-caption tabular-nums',
+                        xongChuong
+                          ? 'border-transparent bg-ct-success-bg text-ct-success'
+                          : 'border-ct-border-strong text-ct-text-3',
+                      )}
+                    >
+                      {xongChuong ? <Check size={12} /> : soHienThi}
+                    </span>
+
+                    <span className="min-w-0 flex-1 line-clamp-2 break-words text-ct-sm font-medium text-ct-text">
+                      {ten}
+                    </span>
+
+                    <span className="mt-0.5 flex shrink-0 items-center gap-1.5 text-ct-xs tabular-nums text-ct-text-3">
+                      {soBaiChuong > 0 && <span>{`${soXongChuong}/${soBaiChuong}`}</span>}
+                      <ChevronDown
+                        size={16}
+                        aria-hidden="true"
+                        className={cn(
+                          'shrink-0 text-ct-text-3 transition-transform duration-[120ms] motion-reduce:transition-none',
+                          mo && 'rotate-180',
+                        )}
+                      />
+                    </span>
+                  </button>
+                </h3>
+
+                {mo && baiChuong.length > 0 && (
+                  <ol id={panelId}>
+                    {baiChuong.map((lesson) => {
+                      const dangMo = currentLessonId === lesson.id;
+                      const tenBai = giaiMa(pickLang(lesson.title, locale));
+                      const giay = lessonDuration(lesson);
+                      const nhanThoiLuong = giay >= 60 ? thoiLuongVideo(giay, nn) : '';
+
+                      return (
+                        <li key={lesson.id}>
+                          <button
+                            type="button"
+                            data-bai-dang-hoc={dangMo ? '1' : undefined}
+                            aria-current={dangMo ? 'true' : undefined}
+                            onClick={() => onChonBai(lesson)}
+                            className={cn(
+                              'ct-anim relative flex min-h-[44px] w-full items-start gap-3 py-2.5 pl-[52px] pr-4 text-left text-ct-sm transition-colors duration-[120ms] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
+                              dangMo
+                                ? 'bg-ct-accent-soft font-medium text-ct-text shadow-[inset_3px_0_0_var(--c-accent)]'
+                                : 'hover:bg-ct-surface-2',
+                            )}
+                          >
+                            {bieuTuongBai(lesson, tenBai, giay, dangMo)}
+
+                            <span
+                              className={cn(
+                                'min-w-0 flex-1 line-clamp-2 break-words',
+                                dangMo ? 'font-medium text-ct-text' : 'text-ct-text-2',
+                              )}
+                            >
+                              {tenBai}
+                            </span>
+
+                            {nhanThoiLuong && (
+                              <span className="mt-0.5 shrink-0 text-ct-xs tabular-nums text-ct-text-3">
+                                {nhanThoiLuong}
+                              </span>
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </nav>
+  );
+}

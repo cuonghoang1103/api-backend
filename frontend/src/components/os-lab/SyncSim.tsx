@@ -82,11 +82,11 @@ export default function SyncSim({ lang = 'vi', preset = 'semaphore' }: { lang?: 
             <div key={k} className={s.panel} style={{ padding: '6px 8px', borderColor: S.ran === k ? colorOf(k) : undefined, borderWidth: S.ran === k ? 2 : 1 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, alignItems: 'center', marginBottom: 4 }}>
                 <span style={{ fontWeight: 800, color: colorOf(k) }}>{th.name} <span className={s.small}>{th.role}</span></span>
-                <span style={{ fontSize: 11, fontWeight: 800, color: ST_COLOR[th.status] }}>
+                <span style={{ fontSize: 'var(--ol-chu-nho, 11px)', fontWeight: 800, color: ST_COLOR[th.status] }}>
                   {th.status === 'blocked' ? `⏸ ${t('waits', 'chờ')} ${th.on}` : th.status === 'ready' ? (th.phase === 'relock' ? t('▶ woken, needs m', '▶ đã thức, cần m') : '▶ ready') : th.status === 'crashed' ? '💥' : '✓'}
                 </span>
               </div>
-              <div className={s.code} style={{ fontSize: 11.5, padding: '4px 0' }}>
+              <div className={s.code} style={{ fontSize: 'var(--ol-chu-nho, 11.5px)', padding: '4px 0' }}>
                 {th.prog.map((ins, j) => <span key={j} className={cx(s.ln, th.pc === j && th.status !== 'done' && s.cur)} style={{ padding: '0 8px' }}>{ins.txt}</span>)}
               </div>
               <div className={s.small} style={{ marginTop: 3 }}>

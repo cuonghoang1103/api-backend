@@ -1,0 +1,117 @@
+/* CT Design v1 helpers for /courses/[slug] (only rules Tailwind utilities cannot express). */
+
+.chiV2 {
+  display: none;
+}
+
+:global(html.ui-v2) .chiV1 {
+  display: none;
+}
+
+:global(html.ui-v2) .chiV2 {
+  display: block;
+}
+
+.neo {
+  scroll-margin-top: 96px;
+}
+
+.anhBia.anhBia {
+  background-color: var(--c-surface-2);
+  color: var(--c-text-2);
+}
+
+.anhBia.anhBia span {
+  font-family: var(--ff-body);
+}
+
+.thanhCta {
+  bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px));
+  transition:
+    bottom 280ms ease,
+    opacity 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+
+:global(html.chrome-hidden) .thanhCta {
+  bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.thanhCtaHien {
+  opacity: 1;
+}
+
+@media (max-width: 1023.98px) {
+  :global(html.ui-v2) body:has(.thanhCtaHien) :global(.ai-robot-fab) {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--app-bottom-nav-h, 0px) +
+        var(--music-offset, 0px) + 84px
+    ) !important;
+  }
+
+  :global(html.ui-v2.chrome-hidden) body:has(.thanhCtaHien) :global(.ai-robot-fab) {
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--music-offset, 0px) + 84px
+    ) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thanhCta {
+    transition: none;
+  }
+}
+
+/* Cầu nối cho khối cũ dùng biến --k-* (TienDoDuAn — "Dự án cuối khoá") khi nằm trong trang v2: không có `.goc` bên
+   trên nên --k-* rỗng (nút trắng trên nền trắng). Trỏ chúng về token CT Design; gradient ⇒ màu nhấn phẳng. */
+.cauNoiK {
+  --k-bg: var(--c-canvas);
+  --k-card: var(--c-surface);
+  --k-card-2: var(--c-surface-2);
+  --k-card-hover: var(--c-surface-2);
+  --k-border: var(--c-border);
+  --k-border-strong: var(--c-border-strong);
+  --k-ink: var(--c-text);
+  --k-ink-2: var(--c-text-2);
+  --k-ink-3: var(--c-text-3);
+  --k-accent: var(--c-accent-text);
+  --k-accent-soft: var(--c-accent-soft);
+  --k-accent-line: var(--c-border-strong);
+  --k-green: var(--c-success);
+  --k-green-soft: var(--c-success-bg);
+  --k-amber: var(--c-warning);
+  --k-amber-soft: var(--c-warning-bg);
+  --k-rose: var(--c-danger);
+  --k-rose-soft: var(--c-danger-bg);
+  --k-shadow: none;
+  --k-focus: var(--c-focus);
+  --k-grad: var(--c-accent);
+  --k-grad-text: var(--c-accent-text);
+}
+
+.cauNoiK :global(.font-heading) {
+  font-family: var(--ff-body);
+}
+
+/* Mô tả khoá (CourseDescription — thành phần dùng chung, giữ nguyên cho v1): trong trang v2 nâng chữ 11px lên sàn 12px
+   và đưa sắc tím riêng của nó về màu nhấn token. */
+.moTaV2 [class*='text-[11px]'] {
+  font-size: var(--fs-caption);
+}
+
+.moTaV2 [class*='text-violet-700'],
+.moTaV2 [class*='text-neon-violet'] {
+  color: var(--c-accent-text);
+}
+
+.moTaV2 [class*='bg-violet-500/10'] {
+  background-color: var(--c-accent-soft);
+}
+
+/* Nút "Đăng nhập" của khối dự án (nền var(--k-grad), chữ trắng) ⇒ nút phụ: trang chỉ có MỘT nút chính (thẻ đăng ký). */
+.cauNoiK a[style*='k-grad'],
+.cauNoiK button[style*='k-grad'] {
+  background: var(--c-surface) !important;
+  color: var(--c-text) !important;
+  border: 1px solid var(--c-border-strong);
+}

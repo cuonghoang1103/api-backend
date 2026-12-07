@@ -1,0 +1,89 @@
+/* CT Design v1 helpers for /courses (only rules Tailwind utilities cannot express cleanly). */
+
+.chiV2 {
+  display: none;
+}
+
+:global(html.ui-v2) .chiV1 {
+  display: none;
+}
+
+:global(html.ui-v2) .chiV2 {
+  display: block;
+}
+
+.dongActive::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--c-accent);
+}
+
+.thanhBen {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-strong) transparent;
+}
+
+.thanhBen::-webkit-scrollbar {
+  width: 6px;
+}
+
+.thanhBen::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thanhBen::-webkit-scrollbar-thumb {
+  background-color: var(--c-border-strong);
+  border-radius: 9999px;
+}
+
+.thanhMobile {
+  position: sticky;
+  top: 64px;
+  z-index: 20;
+  transition: top 280ms ease;
+}
+
+@media (max-width: 1023.98px) {
+  :global(html.chrome-hidden) .thanhMobile {
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thanhMobile {
+    transition: none;
+  }
+}
+
+.neo {
+  scroll-margin-top: 120px;
+}
+
+@media (min-width: 1024px) {
+  .neo {
+    scroll-margin-top: 96px;
+  }
+}
+
+.anThanhCuon {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.anThanhCuon::-webkit-scrollbar {
+  display: none;
+}
+
+.anhBia.anhBia {
+  background-color: var(--c-surface-2);
+  color: var(--c-text-2);
+}
+
+.anhBia.anhBia span {
+  font-family: var(--ff-body);
+}

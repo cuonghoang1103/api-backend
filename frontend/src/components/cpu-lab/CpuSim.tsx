@@ -228,7 +228,7 @@ export default function CpuSim({ lang = 'vi', preset }: { lang?: Lang; preset?: 
         <div className={s.panel} style={{ marginBottom: 8, overflowX: 'auto' }}>
           <table className={cx(s.tbl, s.compact)}>
             <thead><tr><th>{tx(lang, 'opcode', 'mã lệnh')}</th><th>{tx(lang, 'instruction', 'lệnh')}</th><th>{tx(lang, 'meaning', 'ý nghĩa')}</th><th>RTN</th></tr></thead>
-            <tbody>{OP_HELP.map((o) => <tr key={o.op}><td className={s.mono}>{o.op.toString(16).toUpperCase()} = {o.op.toString(2).padStart(4, '0')}</td><td className={s.mono}><b>{o.name}</b></td><td>{tx(lang, o.en, o.vi)}</td><td className={s.mono} style={{ fontSize: 11 }}>{o.rtn}</td></tr>)}</tbody>
+            <tbody>{OP_HELP.map((o) => <tr key={o.op}><td className={s.mono}>{o.op.toString(16).toUpperCase()} = {o.op.toString(2).padStart(4, '0')}</td><td className={s.mono}><b>{o.name}</b></td><td>{tx(lang, o.en, o.vi)}</td><td className={s.mono} style={{ fontSize: 'var(--ol-chu-nho, 11px)' }}>{o.rtn}</td></tr>)}</tbody>
           </table>
           <div className={s.small} style={{ marginTop: 6 }}>{tx(lang, 'Format of every instruction: 4-bit opcode | 12-bit address. Numbers in operands are hex. Data: DEC 5, HEX 1F, ADR Label. Also accepted: SUB, JMP, HLT, OUT, IN.', 'Khuôn mọi lệnh: 4 bit mã lệnh | 12 bit địa chỉ. Số trong toán hạng là hex. Dữ liệu: DEC 5, HEX 1F, ADR Nhãn. Nhận cả SUB, JMP, HLT, OUT, IN.')}</div>
         </div>

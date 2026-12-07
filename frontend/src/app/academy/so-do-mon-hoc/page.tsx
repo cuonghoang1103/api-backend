@@ -18,6 +18,8 @@ import { useTranslation } from '@/context/LocaleContext';
 import { pickLang, cn } from '@/lib/utils';
 import { isPlaceholderCode, subjectName } from '@/data/fptuCurriculum';
 import type { Course } from '@/types';
+import { useUiV2 } from '@/lib/useUiV2';
+import SoDoMonV2 from '@/components/academy/v2/so-do/SoDoMonV2';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +32,7 @@ const PYRAMID = [
 ] as const;
 
 export default function CourseRoadmapPage() {
+  const uiV2 = useUiV2();
   const router = useRouter();
   const params = useSearchParams();
   const { locale } = useTranslation();
@@ -84,6 +87,27 @@ export default function CourseRoadmapPage() {
   const selHint = selected ? (COURSE_HINTS[selected.trim().toUpperCase()] || phaseOf(selSemester).desc) : '';
 
   const backToAcademy = () => router.push(`/academy?tuvan=${facultyId ?? ''}.${majorId ?? ''}`);
+
+  const soDoV2 = {
+    locale,
+    faculty,
+    major,
+    combo,
+    career,
+    plan,
+    phaseGroups,
+    coursesByCode,
+    isProject,
+    projectCodes,
+    selected,
+    setSelected,
+    selCourse,
+    selName,
+    selSemester,
+    selHint,
+    backToAcademy,
+  };
+  if (uiV2) return <SoDoMonV2 {...soDoV2} />;
 
   return (
     <div className="min-h-screen pt-24 pb-16" style={{ background: 'var(--bg-primary)' }}>

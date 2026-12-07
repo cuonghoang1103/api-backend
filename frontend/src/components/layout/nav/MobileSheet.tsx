@@ -138,7 +138,7 @@ export default function MobileSheet(props: MobileSheetProps) {
             <div className={s.sheetHead}>
               <Link href="/" className={s.brand} onClick={onClose} aria-label={t.home}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/logo-avatar.jpg" alt="" width={32} height={32} className={s.brandMark} data-pro={isPro ? 'true' : 'false'} />
+                <img src="/images/logo-avatar-v2.jpg" alt="" width={32} height={32} className={s.brandMark} data-pro={isPro ? 'true' : 'false'} />
                 <span className={s.brandWord}>Cuong<b>Thai</b></span>
               </Link>
               <span className={s.spacer} />

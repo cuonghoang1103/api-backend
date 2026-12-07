@@ -594,6 +594,8 @@ const taiLieu = doc('prn232-0-0-tai-lieu',
 </ol>`,
   ]]);
 
+import { daSoan } from './prn232/_da-soan.mjs';
+
 export default {
   semester: { code: 'FPTU_Hola8', name: 'Kỳ 8', ordinal: 10 },
   course: {
@@ -610,7 +612,7 @@ export default {
     whatYouLearn: 'REST & ASP.NET Core Web API; Model/DTO & EF Core; media formatters & content negotiation; binding, validation, attribute routing; bảo mật JWT ([Authorize]/role/policy); JavaScript client & AJAX (fetch, CORS); gRPC (Protobuf/HTTP2) & giới thiệu microservices.',
     requirements: 'Đã học PRN212, PRN222. Cần .NET 8 SDK + Visual Studio 2022; nên biết SQL cơ bản (DBI202).',
   },
-  sections: [
+  sections: daSoan([
     { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
     { title: 'Giới thiệu môn học|||Course introduction', description: 'Mục tiêu, 5 CLO, cách đánh giá, lộ trình.', lessons: [intro] },
     { title: 'Chương 1 — Web API & REST|||Chapter 1 — Web API & REST', description: 'REST, HTTP verb, controller ControllerBase.', lessons: [c1, c1q] },
@@ -620,5 +622,5 @@ export default {
     { title: 'Chương 5 — Bảo mật (JWT)|||Chapter 5 — Security (JWT)', description: 'JWT, [Authorize], role/policy, CORS.', lessons: [c5, c5e, c5q] },
     { title: 'Chương 6 — Client JS & AJAX|||Chapter 6 — JS clients & AJAX', description: 'fetch, JWT, CORS.', lessons: [c6, c6q] },
     { title: 'Chương 7 — gRPC & microservices|||Chapter 7 — gRPC & microservices', description: 'gRPC/Protobuf, WCF di sản, microservices.', lessons: [c7, c7q] },
-  ],
+  ]),
 };

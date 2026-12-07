@@ -24,6 +24,7 @@ import fe from './dbi202/fe.mjs';
 // 🎬 Hai mục chữa đề (PE / FE) — NẰM NGOÀI bộ sinh flm-nguon/DBI202/gen, sửa tay ở ./dbi202/chuaDe*.mjs.
 import chuaDePe from './dbi202/chuaDePe.mjs';
 import chuaDeFe from './dbi202/chuaDeFe.mjs';
+import { themLab } from './dbi202/_lab-bo-sung.mjs'; // 06/12/2026: lab theo chương + đề PE bổ sung (scratchpad agy-a-lab-dbi202)
 
 export default {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
@@ -42,7 +43,7 @@ export default {
     requirements: 'Tiên quyết: không có. Cần cài Microsoft SQL Server + SQL Server Management Studio (SSMS). Không yêu cầu biết lập trình trước, nhưng tư duy logic sẽ giúp ích.',
     documentsNote: 'Giáo trình: Ullman & Widom — A First Course in Database Systems (Pearson 2008); Ramakrishnan — Database Management Systems; Chopra — DBMS: A Practical Approach. Kèm slide FU, labs & assignment. Công cụ: Microsoft SQL Server + SSMS. Luyện tập: track Code Lab SQL. Kèm file syllabus gốc DBI202.pdf.',
   },
-  sections: [
+  sections: themLab([
     /* ══════════════════ MỤC 0 ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -3133,5 +3134,5 @@ Booking the last seat: T1 runs <span class="badge">SELECT seats FROM Course WHER
     /* 🎬 Chữa trọn đề — đặt CUỐI (sau "Thi cuối kỳ") để không lệch thứ tự chương; ngoài bộ sinh. */
     chuaDePe,
     chuaDeFe,
-  ],
+  ]),
 };

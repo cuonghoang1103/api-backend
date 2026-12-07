@@ -8,6 +8,8 @@
  * ⚠️ Escaping: backtick trong code = &#96; ; ${...} = \${ ; <>& trong <pre> = &lt;&gt;&amp;.
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/WDP301.mjs --apply
  */
+import { daSoan } from './wdp301/_da-soan.mjs';
+
 export default {
   semester: { code: 'FPTU_Hola8', name: 'Kỳ 8', ordinal: 10 },
   course: {
@@ -24,7 +26,7 @@ export default {
     requirements: 'Nên đã học FER (React) và SDN (Node/Express/MongoDB). Cần: Node.js LTS, VS Code, MongoDB (local hoặc Atlas), một tài khoản GitLab/GitHub cho nhóm, Postman để test API, và một nhóm 3-5 người. Nắm cơ bản JavaScript/ES6, HTTP và JSON.',
     documentsNote: 'Tài liệu chính: Pro MERN Stack — Vasan Subramanian • React Native for Mobile Development — Akshat Paul & Abhishek Nalwaya • Mastering React Native — Sufyan bin Uzayr • React docs (react.dev) • Express (expressjs.com) • Mongoose (mongoosejs.com) • MongoDB Docs. Công cụ cài đặt & template → Exp Hub. Luyện từng phần → Code Lab (React, REST APIs, MongoDB, Authentication, Docker). Đây là project-course — vừa xây vừa quản lý dự án theo iteration.',
   },
-  sections: [
+  sections: daSoan([
     /* ══════════════════ MỤC 0 — GIỚI THIỆU & HƯỚNG DẪN ══════════════════ */
     {
       title: 'Section 0 — Introduction & Project Guide|||Mục 0 — Giới thiệu đồ án & Hướng dẫn',
@@ -1744,5 +1746,5 @@ services:
         }
       ]
     },
-  ],
+  ]),
 };

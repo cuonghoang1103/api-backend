@@ -27,6 +27,7 @@ import GS081 from './sdn302/giang/sdn-08-1.mjs';
 import GS082 from './sdn302/giang/sdn-08-2.mjs';
 // 09/11/2026: slide GỐC của trường = đường học chính (mỗi deck một bài, đứng đầu chương); bài cũ = ⭐ Chuyên sâu.
 import { MUC0, CH1, CH2, CH3, CH4, CH5, CH6, CH8, CS_NOTE } from './sdn302/goc-bai.mjs';
+import { themLab } from './sdn302/_lab-bo-sung.mjs';
 export default {
   semester: { code: 'FPTU_Hola7', name: 'Kỳ 7', ordinal: 9 },
   course: {
@@ -45,7 +46,7 @@ export default {
     requirements: 'Tiên quyết: DBI202 (Hệ CSDL) và FER202 (React). Cần: Node.js LTS (20.x+), Visual Studio Code, Postman (test API), MongoDB Compass + một MongoDB (local hoặc MongoDB Atlas free), và Git. Nên biết JavaScript ES6 (arrow function, promise, async/await) và cơ bản HTTP.',
     documentsNote: 'Giáo trình & tài liệu: "Full Stack Web Development Guide — Node, Express, EJS, React, DB Fundamentals" • "Ultimate Full-Stack Web Development with MERN" (Packt) • Tài liệu chính chủ: nodejs.org/docs, expressjs.com, mongodb.com, mongoosejs.com, ejs.co, handlebarsjs.com, nestjs.com, hono.dev. Công cụ: VS Code, Postman, MongoDB Compass, MongoDB Atlas. Luyện tập trực tiếp trên Code Lab: track MongoDB, REST APIs, Authentication, React (deep-link theo từng bài). Cài đặt môi trường → Exp Hub. Kèm file syllabus gốc SDN302.pdf.',
   },
-  sections: [
+  sections: themLab([
     /* ══════════════════ MỤC 0 — GIỚI THIỆU & HƯỚNG DẪN HỌC ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -2186,5 +2187,5 @@ app.<span class="tok-function">listen</span>(<span class="tok-number">3000</span
         }
       ]
     },
-  ],
+  ]),
 };

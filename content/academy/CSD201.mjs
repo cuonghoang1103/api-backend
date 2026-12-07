@@ -19,6 +19,7 @@ import ch7 from './csd201/ch7.mjs';
 import ch8 from './csd201/ch8.mjs';
 import nangCao from './csd201/nang-cao.mjs';
 import cs from './csd201/chuyen-sau.mjs';
+import { themLab } from './csd201/_lab-bo-sung.mjs'; // 06/12/2026: lab theo chương + đề PE bổ sung (scratchpad agy-a-lab-csd201)
 
 export default {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
@@ -37,7 +38,7 @@ export default {
     requirements: 'Tiên quyết: đạt PRO192 (vững lớp/đối tượng, generic, đệ quy trong Java). Cần JDK 8+ và một IDE (Eclipse theo syllabus, hoặc IntelliJ/NetBeans).',
     documentsNote: 'Giáo trình chính: Goodrich, Tamassia, Goldwasser — Data Structures and Algorithms in Java, 6th ed. (2014). Kèm slide FU, bài tập FU (pdf), code Java mẫu. Công cụ: JDK 8+, Eclipse. Luyện tập: track Code Lab Data Structures & Algorithms + Algorithm Visualizer (/algorithms). Kèm file syllabus gốc CSD201.pdf.',
   },
-  sections: [
+  sections: themLab([
     /* ══════════════════ MỤC 0 ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -5067,5 +5068,5 @@ Dựng danh sách kề trước (bài 5.2), rồi BFS (hàng đợi) và DFS (đ
         }
       ]
     },
-  ],
+  ]),
 };

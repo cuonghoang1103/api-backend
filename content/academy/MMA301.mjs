@@ -11,6 +11,8 @@
  * ESCAPE: backtick trong code -> &#96; ; ${..} -> \${ ; < > & trong <pre> -> &lt; &gt; &amp;
  * Seed: node scripts/academy-seed-course.mjs --file ./content/academy/MMA301.mjs --apply
  */
+import { daSoan } from './mma301/_da-soan.mjs';
+
 export default {
   semester: { code: 'FPTU_Hola7', name: 'Kỳ 7', ordinal: 9 },
   course: {
@@ -27,7 +29,7 @@ export default {
     requirements: 'Tiên quyết: FER202 (React). Cần: Node.js LTS, Visual Studio Code, Expo Go (app trên điện thoại thật để chạy thử nhanh nhất), và tuỳ chọn Android Studio (emulator) / Xcode (iOS simulator, chỉ trên macOS). Nên biết React (component, props, state, hooks) và JavaScript ES6.',
     documentsNote: 'Giáo trình & tài liệu: Coursera — "React Native: Developing Android and iOS Apps" và "Mobile App Notifications, Databases, & Publishing" • Expo docs (docs.expo.dev) • React Navigation docs • Firebase docs. Công cụ AI hỗ trợ (được phép, dùng có trách nhiệm): ChatGPT, Gemini, V0 by Vercel. Luyện tập trực tiếp trên Code Lab: track React Native, Expo, React (deep-link theo từng bài). Cài đặt môi trường → Exp Hub. Kèm file syllabus gốc MMA301.pdf.',
   },
-  sections: [
+  sections: daSoan([
     /* ══════════════════ MỤC 0 — GIỚI THIỆU & HƯỚNG DẪN HỌC ══════════════════ */
     {
       title: 'Section 0 — Introduction & Study Guide|||Mục 0 — Giới thiệu môn học & Hướng dẫn học',
@@ -1574,5 +1576,5 @@ npx eas submit</code></pre>
         }
       ]
     },
-  ],
+  ]),
 };

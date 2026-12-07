@@ -901,6 +901,8 @@ const taiLieu = doc('prn222-0-0-tai-lieu',
 </ol>`,
   ]]);
 
+import { daSoan } from './prn222/_da-soan.mjs';
+
 export default {
   semester: { code: 'FPTU_Hola7', name: 'Kỳ 7', ordinal: 9 },
   course: {
@@ -917,7 +919,7 @@ export default {
     whatYouLearn: 'Networking (HttpClient, TCP); async/await & parallel (Task, PLINQ, cancellation); Dependency Injection (vòng đời Transient/Scoped/Singleton); ASP.NET Core MVC (routing, model binding, validation, CRUD với EF); Razor Pages; Blazor (Server & WASM, component); SignalR real-time; Worker Service (BackgroundService).',
     requirements: 'Đã học PRN212 (C#/.NET desktop). Cần .NET 8 SDK + Visual Studio 2022 (hoặc VS Code + C# Dev Kit).',
   },
-  sections: [
+  sections: daSoan([
     { title: '📚 Tài liệu tham khảo|||📚 Course materials', description: 'Giáo trình & slide trên FLM, sách, tài liệu chính thức, YouTube, công cụ, lộ trình.', lessons: [taiLieu] },
     { title: 'Giới thiệu môn học|||Course introduction', description: 'Mục tiêu, 5 CLO, cách đánh giá, lộ trình 8 chương.', lessons: [intro] },
     { title: 'Chương 1 — Lập trình mạng|||Chapter 1 — Networking', description: 'HttpClient, TCP client/server.', lessons: [c1, c1e, c1q] },
@@ -928,5 +930,5 @@ export default {
     { title: 'Chương 6 — Blazor|||Chapter 6 — Blazor', description: 'Component, binding, Server vs WASM.', lessons: [c6, c6q] },
     { title: 'Chương 7 — Real-time (SignalR)|||Chapter 7 — Real-time (SignalR)', description: 'Hub, push server→client, WebSocket.', lessons: [c7, c7q] },
     { title: 'Chương 8 — Worker Service|||Chapter 8 — Worker Service', description: 'BackgroundService, ExecuteAsync, cancellation.', lessons: [c8, c8e, c8q] },
-  ],
+  ]),
 };

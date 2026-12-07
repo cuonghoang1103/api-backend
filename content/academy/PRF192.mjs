@@ -28,6 +28,7 @@ import ch9aSlides from './prf192/ch9a-slides.mjs';
 import ch9bSlides from './prf192/ch9b-slides.mjs';
 import ch10aSlides from './prf192/ch10a-slides.mjs';
 import ch10bSlides from './prf192/ch10b-slides.mjs';
+import { themLab } from './prf192/_lab-bo-sung.mjs'; // 06/12/2026: lab theo chương + đề PE bổ sung (scratchpad agy-a-lab-prf192)
 
 export default {
   semester: { code: 'KY1', name: 'Kỳ 1', ordinal: 1 },
@@ -45,7 +46,7 @@ export default {
     requirements: 'Không có môn tiên quyết. Cần máy tính cài được trình biên dịch C (DevC++ / VS Code + GCC).',
     documentsNote: 'Giáo trình: Foundations of Programming Using C (Evan Weaver) • The C Programming Language (Kernighan & Ritchie). Công cụ: DevC++ 6.3 hoặc VS Code + GCC. Kèm file syllabus gốc PRF192.pdf.',
   },
-  sections: [
+  sections: themLab([
     /* ══════════════════ 📚 TÀI LIỆU THAM KHẢO ══════════════════ */
     {
       title: '📚 Tài liệu tham khảo|||📚 Course materials & references',
@@ -2825,5 +2826,5 @@ fp(5);                        <span class="tok-comment">// gọi qua con trỏ h
         }
       ]
     },
-  ],
+  ]),
 };

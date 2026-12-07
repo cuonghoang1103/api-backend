@@ -251,4 +251,214 @@ function nearestLogs(times, k, incidents) {
   ],
 });
 
-export default mod('dsa-4-1-co-ban', '4.1 Binary search: one first-true template', [D1, D2, D3, D4]);
+/* ── 5 (đợt 2). Vị trí đầu và cuối của một giá trị — hai lần "T đầu tiên" ── */
+function scoreRange(scores, s) {
+  function firstAtLeast(x) { // first index with scores[i] >= x (scores.length if none)
+    var lo = 0, hi = scores.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (scores[mid] >= x) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+  var first = firstAtLeast(s);
+  if (first === scores.length || scores[first] !== s) return [-1, -1];
+  return [first, firstAtLeast(s + 1) - 1]; // integer scores ⇒ "first ≥ s + 1" is one past the last s
+}
+const D5 = bai({
+  ten: 'Exam rank list: where does a score start and end?', kho: 'EASY', phut: 15, ham: 'scoreRange',
+  kieu: { args: ['int[]', 'int'], ra: 'int[]' },
+  en: `<p>The exam office publishes all scores of a course in <b>non-decreasing</b> order (<code>scores</code>, integers 0 … 100, duplicates allowed). A student who scored <code>s</code> wants to know the block of positions holding that score — the first and the last index.</p>
+<p>Write <code>scoreRange(scores, s)</code> returning <code>[first, last]</code>, or <code>[-1, -1]</code> if nobody scored <code>s</code>.</p>
+<p>Equivalent LeetCode pattern: <i>Find First and Last Position of Element in Sorted Array</i>. The large check asks 200 000 questions on a list of a million scores with long runs of equal values — a linear scan, or one binary search followed by walking outwards, is too slow.</p>`,
+  vi: `<p>Phòng khảo thí công bố mọi điểm của một môn theo thứ tự <b>không giảm</b> (<code>scores</code>, số nguyên 0 … 100, có thể trùng). Một sinh viên được <code>s</code> điểm muốn biết khối vị trí mang điểm đó — chỉ số đầu và chỉ số cuối.</p>
+<p>Viết <code>scoreRange(scores, s)</code> trả về <code>[first, last]</code>, hoặc <code>[-1, -1]</code> nếu không ai được <code>s</code>.</p>
+<p>Tương đương dạng LeetCode: <i>Find First and Last Position of Element in Sorted Array</i>. Kiểm lớn hỏi 200 000 câu trên danh sách một triệu điểm có những dải dài giá trị bằng nhau — quét tuyến tính, hoặc một lần tìm nhị phân rồi lan ra hai bên, đều quá chậm.</p>`,
+  dauVao: ['scores — sorted non-decreasing integers; s — an integer.', 'scores — số nguyên đã sắp không giảm; s — một số nguyên.'],
+  dauRa: ['[first, last] or [-1, -1].', '[first, last] hoặc [-1, -1].'],
+  rangBuoc: [['0 ≤ n ≤ 10⁶; 0 ≤ scores[i], s ≤ 100.', '0 ≤ n ≤ 10⁶; 0 ≤ scores[i], s ≤ 100.'], ['Target O(log n) per call.', 'Mục tiêu O(log n) mỗi lời gọi.']],
+  goiY: [
+    ['Use the lesson\'s template "first index where <code>scores[i] ≥ x</code> is true". With x = s it gives the first position of s (check that it really holds s).', 'Dùng khuôn của bài "chỉ số đầu tiên mà <code>scores[i] ≥ x</code> đúng". Với x = s nó cho vị trí đầu của s (kiểm rằng ở đó đúng là s).'],
+    ['The last position of s is one before the first position of a score ≥ s + 1 — the same template again.', 'Vị trí cuối của s nằm ngay trước vị trí đầu của điểm ≥ s + 1 — lại đúng khuôn đó.'],
+  ],
+  loi: [
+    ['Finding one occurrence and walking left/right: O(n) when one score fills most of the list.', 'Tìm một vị trí rồi đi sang trái/phải: O(n) khi một mức điểm chiếm gần hết danh sách.'],
+    ['Not checking <code>scores[first] === s</code>: for a missing score the template still returns an index (where s would be inserted).', 'Không kiểm <code>scores[first] === s</code>: với điểm không có, khuôn vẫn trả một chỉ số (chỗ s sẽ được chèn vào).'],
+    ['Using <code>hi = n − 1</code> with <code>while (lo &lt; hi)</code>: "not found at the end" can no longer be represented and the last element is never rejected.', 'Dùng <code>hi = n − 1</code> với <code>while (lo &lt; hi)</code>: không còn cách biểu diễn "không thấy ở cuối" và phần tử cuối không bao giờ bị loại.'],
+  ],
+  gt: ['On a sorted list the predicate "scores[i] ≥ x" is false…false true…true, so the first-true search returns the boundary in O(log n). first = boundary for s; the block of s ends right before the boundary for s + 1 (scores are integers, so nothing lies strictly between s and s + 1). If the first boundary is the end of the list or holds a bigger score, s is absent. Two searches ⇒ O(log n) per call, O(1) memory — 200 000 calls on 10⁶ items is about 8·10⁶ steps.', 'Trên danh sách đã sắp, mệnh đề "scores[i] ≥ x" có dạng sai…sai đúng…đúng, nên tìm "đúng đầu tiên" trả ranh giới trong O(log n). first = ranh giới của s; khối của s kết thúc ngay trước ranh giới của s + 1 (điểm là số nguyên, không có gì nằm giữa s và s + 1). Nếu ranh giới đầu là cuối danh sách hoặc mang điểm lớn hơn thì s không có. Hai lần tìm ⇒ O(log n) mỗi lời gọi, O(1) bộ nhớ — 200 000 lời gọi trên 10⁶ phần tử là khoảng 8·10⁶ bước.'],
+  kn: ['binary search', 'lower bound', 'upper bound'],
+  tns: [tn('lower bound', 'cận dưới (vị trí đầu ≥ x)'), tn('upper bound', 'cận trên (vị trí đầu > x)'), tn('predicate', 'mệnh đề'), tn('duplicates', 'phần tử trùng')],
+  dau: `/**
+ * scores: number[] sorted non-decreasing, s: number
+ * returns [first index of s, last index of s] or [-1, -1]
+ */
+function scoreRange(scores, s) {
+  // Write your solution here
+  return [scores.indexOf(s), scores.indexOf(s)];
+}
+`,
+  giai: '// Reference solution — two "first index with scores[i] >= x" searches: x = s and x = s + 1.\n' + nguon(scoreRange),
+  cases: [
+    { args: [[5, 7, 7, 8, 8, 8, 10], 8], moTa: ['8 occupies positions 3 … 5', '8 nằm ở vị trí 3 … 5'] },
+    { args: [[5, 7, 7, 8, 8, 8, 10], 6], moTa: ['Missing score ⇒ [-1, -1]', 'Không có điểm ⇒ [-1, -1]'] },
+    { args: [[], 0], moTa: ['Empty list', 'Danh sách rỗng'] },
+    { args: [[3], 3], an: true },
+    { args: [[2, 2, 2, 2], 2], an: true, moTa: ['Everyone has the same score', 'Ai cũng cùng điểm'] },
+    { args: [[1, 2, 3], 4], an: true, moTa: ['Above every score', 'Lớn hơn mọi điểm'] },
+    { args: [[1, 2, 3], 0], an: true, moTa: ['Below every score', 'Nhỏ hơn mọi điểm'] },
+    { args: [[0, 0, 1, 5, 5, 9, 100, 100], 100], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 10⁶ scores in 11 long runs, 200 000 queries (linear scan or walking outwards ⇒ times out)', 'Hiệu năng: 10⁶ điểm thành 11 dải dài, 200 000 câu hỏi (quét tuyến tính hoặc lan ra hai bên ⇒ hết giờ)'],
+    than: 'var a = new Array(1000000); for (var i = 0; i < a.length; i++) a[i] = Math.floor(i / 100000) * 10; var t = 0; for (var q = 0; q < 200000; q++) { var r = scoreRange(a, R(11) * 10 + (R(5) ? 0 : 5)); t += r[0] * 3 + r[1]; } return t;',
+  }],
+  saiMau: [
+    { ten: ['One binary search, then walk outwards', 'Một lần tìm nhị phân rồi lan ra hai bên'], chiHieuNang: true, ma: 'function scoreRange(scores, s) {\n  var lo = 0, hi = scores.length - 1, at = -1;\n  while (lo <= hi) { var m = (lo + hi) >> 1; if (scores[m] === s) { at = m; break; } if (scores[m] < s) lo = m + 1; else hi = m - 1; }\n  if (at < 0) return [-1, -1];\n  var f = at, l = at; while (f > 0 && scores[f - 1] === s) f--; while (l + 1 < scores.length && scores[l + 1] === s) l++;\n  return [f, l];\n}\n' },
+    { ten: ['Linear scan', 'Quét tuyến tính'], chiHieuNang: true, ma: 'function scoreRange(scores, s) {\n  return [scores.indexOf(s), scores.lastIndexOf(s)];\n}\n' },
+    { ten: ['Missing score not detected', 'Không phát hiện điểm vắng mặt'], ma: 'function scoreRange(scores, s) {\n  function f(x) { var lo = 0, hi = scores.length; while (lo < hi) { var m = (lo + hi) >> 1; if (scores[m] >= x) hi = m; else lo = m + 1; } return lo; }\n  return [f(s), f(s + 1) - 1];\n}\n' },
+  ],
+});
+
+/* ── 6 (đợt 2). Tìm đỉnh: tìm nhị phân trên "độ dốc" — nhiều đáp án đúng ⇒ kiểm bằng hàm soát ── */
+function findPeakHour(visits) {
+  var lo = 0, hi = visits.length - 1;
+  while (lo < hi) {
+    var mid = (lo + hi) >> 1;
+    if (visits[mid] > visits[mid + 1]) hi = mid; // going down after mid ⇒ a peak at mid or to its left
+    else lo = mid + 1;                            // going up ⇒ a peak strictly to the right
+  }
+  return lo; // lo === hi: the slope changes from up to down here (or it is an end)
+}
+const PK = (arr, hien) => ({
+  goi: `(function (a) { var i = findPeakHour(a); return typeof i === "number" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })(${typeof arr === 'string' ? arr : JSON.stringify(arr)})`,
+  hien: `findPeakHour(${hien || JSON.stringify(arr)}) → is the returned index a peak?`,
+});
+const D6 = bai({
+  ten: 'Library gate counter: find any peak hour', kho: 'MEDIUM', phut: 20, ham: 'findPeakHour',
+  kieu: { args: ['int[]'], ra: 'int' },
+  en: `<p>The library gate counts visitors per time slot: <code>visits[i]</code>. Neighbouring slots never have the same count. A slot is a <b>peak</b> if it is strictly larger than each neighbour that exists (the first and last slots have only one neighbour; a single slot is a peak).</p>
+<p>Write <code>findPeakHour(visits)</code> returning the index of <b>any</b> peak. Several answers can be correct, so every check verifies that the index you return is a peak.</p>
+<p>Equivalent LeetCode pattern: <i>Find Peak Element</i> — binary search without a sorted array: the "slope" at mid tells you which side surely holds a peak. The large check asks 2 000 times on two million slots: a linear scan is too slow.</p>`,
+  vi: `<p>Cổng thư viện đếm lượt người theo từng khung giờ: <code>visits[i]</code>. Hai khung kề nhau không bao giờ có cùng số đếm. Một khung là <b>đỉnh</b> nếu nó lớn hơn hẳn mỗi khung kề có tồn tại (khung đầu và cuối chỉ có một khung kề; một khung duy nhất là đỉnh).</p>
+<p>Viết <code>findPeakHour(visits)</code> trả về chỉ số của <b>một</b> đỉnh bất kỳ. Có thể có nhiều đáp án đúng, nên mỗi kiểm soát xem chỉ số bạn trả có phải đỉnh không.</p>
+<p>Tương đương dạng LeetCode: <i>Find Peak Element</i> — tìm nhị phân mà không cần mảng đã sắp: "độ dốc" tại mid cho biết phía nào chắc chắn có đỉnh. Kiểm lớn hỏi 2 000 lần trên hai triệu khung: quét tuyến tính quá chậm.</p>`,
+  dauVao: ['visits — non-empty array of integers, adjacent values distinct.', 'visits — mảng số nguyên không rỗng, hai giá trị kề nhau khác nhau.'],
+  dauRa: ['number — the index of a peak.', 'number — chỉ số của một đỉnh.'],
+  rangBuoc: [['1 ≤ n ≤ 2·10⁶.', '1 ≤ n ≤ 2·10⁶.'], ['Target O(log n).', 'Mục tiêu O(log n).']],
+  goiY: [
+    ['Compare <code>visits[mid]</code> with <code>visits[mid + 1]</code>. If it goes up, climbing to the right must reach a peak (the array ends eventually); if it goes down, mid or something to its left is a peak.', 'So <code>visits[mid]</code> với <code>visits[mid + 1]</code>. Nếu đang lên, cứ leo sang phải ắt gặp đỉnh (mảng phải kết thúc); nếu đang xuống, mid hoặc thứ gì bên trái nó là đỉnh.'],
+    ['Keep the invariant "there is a peak in [lo, hi]" and shrink with <code>lo = mid + 1</code> or <code>hi = mid</code> until lo === hi.', 'Giữ bất biến "có một đỉnh trong [lo, hi]" và thu hẹp bằng <code>lo = mid + 1</code> hoặc <code>hi = mid</code> tới khi lo === hi.'],
+  ],
+  loi: [
+    ['Returning the index of the maximum: always correct, but O(n) per call — the large check times out.', 'Trả chỉ số của giá trị lớn nhất: luôn đúng, nhưng O(n) mỗi lời gọi — kiểm lớn hết giờ.'],
+    ['Comparing with <code>visits[mid − 1]</code> and moving <code>hi = mid − 1</code>: the peak can be skipped (and mid − 1 can be −1).', 'So với <code>visits[mid − 1]</code> rồi đặt <code>hi = mid − 1</code>: có thể nhảy qua mất đỉnh (và mid − 1 có thể là −1).'],
+    ['Forgetting the ends: index 0 is a peak if <code>visits[0] &gt; visits[1]</code>, even though it has no left neighbour.', 'Quên hai đầu: chỉ số 0 là đỉnh nếu <code>visits[0] &gt; visits[1]</code>, dù nó không có hàng xóm trái.'],
+  ],
+  gt: ['Invariant: [lo, hi] contains a peak, and visits[lo − 1] &lt; visits[lo] (or lo = 0), visits[hi] &gt; visits[hi + 1] (or hi = n − 1). If visits[mid] &gt; visits[mid + 1], [lo, mid] keeps the invariant with the right "wall" at mid; otherwise [mid + 1, hi] keeps it with the left wall at mid. A range whose left side rises into it and whose right side falls out of it always contains a peak (its maximum is one). When lo === hi both walls hold, so lo is a peak. O(log n) per call, O(1) memory.', 'Bất biến: [lo, hi] chứa một đỉnh, và visits[lo − 1] &lt; visits[lo] (hoặc lo = 0), visits[hi] &gt; visits[hi + 1] (hoặc hi = n − 1). Nếu visits[mid] &gt; visits[mid + 1], [lo, mid] giữ bất biến với "bức tường" phải tại mid; ngược lại [mid + 1, hi] giữ nó với bức tường trái tại mid. Một khoảng mà bên trái đi lên vào nó và bên phải đi xuống ra khỏi nó luôn chứa một đỉnh (giá trị lớn nhất của nó là một đỉnh). Khi lo === hi cả hai bức tường đều đúng, nên lo là đỉnh. O(log n) mỗi lời gọi, O(1) bộ nhớ.'],
+  kn: ['binary search', 'invariant', 'peak finding'],
+  tns: [tn('peak', 'đỉnh'), tn('slope', 'độ dốc'), tn('invariant', 'bất biến'), tn('multiple valid answers', 'nhiều đáp án hợp lệ')],
+  dau: `/**
+ * visits: number[] (adjacent values differ)
+ * returns the index of any peak (strictly greater than its existing neighbours)
+ */
+function findPeakHour(visits) {
+  // Write your solution here
+  return 0;
+}
+`,
+  giai: '// Reference solution — binary search on the slope: down after mid ⇒ go left (keep mid), up ⇒ go right.\n' + nguon(findPeakHour),
+  vdGt: ['The check calls your function and returns true when the index is a peak; [1, 3, 2] has exactly one peak, index 1.', 'Kiểm gọi hàm của bạn và trả true khi chỉ số là đỉnh; [1, 3, 2] có đúng một đỉnh, chỉ số 1.'],
+  cases: [
+    { ...PK([1, 3, 2]), moTa: ['[1, 3, 2] ⇒ 1', '[1, 3, 2] ⇒ 1'] },
+    { ...PK([1, 2, 1, 3, 5, 6, 4]), moTa: ['Two peaks — either index 1 or 5 is accepted', 'Hai đỉnh — chỉ số 1 hay 5 đều được'] },
+    { ...PK([7]), moTa: ['A single slot is a peak', 'Một khung duy nhất là đỉnh'] },
+    { ...PK([1, 2, 3, 4, 5]), an: true, moTa: ['Rising all day ⇒ the last slot', 'Tăng cả ngày ⇒ khung cuối'] },
+    { ...PK([9, 7, 5, 3]), an: true },
+    { ...PK([2, 1]), an: true },
+    { ...PK([1, 5, 1, 5, 1, 5, 1]), an: true },
+    { ...PK([0, 10, 20, 30, 25, 40, 50, 60, 70, 65]), an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 2 000 queries on 2 000 000 slots rising then falling (a linear scan ⇒ 4·10⁹ steps)', 'Hiệu năng: 2 000 câu hỏi trên 2 000 000 khung tăng rồi giảm (quét tuyến tính ⇒ 4·10⁹ bước)'],
+    than: 'var n = 2000000, top = 1500000 + R(1000), a = new Array(n); for (var i = 0; i < n; i++) a[i] = i <= top ? i : 2 * top - i; var ok = 0; for (var q = 0; q < 2000; q++) { var p = findPeakHour(a); if (p === top) ok++; } return ok;',
+  }],
+  saiMau: [
+    { ten: ['Index of the maximum (linear scan)', 'Chỉ số giá trị lớn nhất (quét tuyến tính)'], chiHieuNang: true, ma: 'function findPeakHour(visits) {\n  var b = 0;\n  for (var i = 1; i < visits.length; i++) if (visits[i] > visits[b]) b = i;\n  return b;\n}\n' },
+    { ten: ['hi = mid − 1 skips the peak', 'hi = mid − 1 nhảy qua đỉnh'], ma: 'function findPeakHour(visits) {\n  var lo = 0, hi = visits.length - 1;\n  while (lo < hi) { var mid = (lo + hi) >> 1; if (visits[mid] > visits[mid + 1]) hi = mid - 1; else lo = mid + 1; }\n  return Math.max(0, lo);\n}\n' },
+  ],
+});
+
+/* ── 7 (đợt 2). Trung vị của hai mảng đã sắp — tìm nhị phân trên vị trí cắt ── */
+function medianOfTwo(a, b) {
+  if (a.length > b.length) { var t = a; a = b; b = t; } // binary search on the SHORTER array
+  var m = a.length, n = b.length, half = (m + n + 1) >> 1;
+  var lo = 0, hi = m;
+  while (lo <= hi) {
+    var i = (lo + hi) >> 1, j = half - i; // take i from a and j from b into the left half
+    var aL = i > 0 ? a[i - 1] : -Infinity, aR = i < m ? a[i] : Infinity;
+    var bL = j > 0 ? b[j - 1] : -Infinity, bR = j < n ? b[j] : Infinity;
+    if (aL > bR) hi = i - 1;          // took too many from a
+    else if (bL > aR) lo = i + 1;     // took too few from a
+    else {                            // every left element ≤ every right element
+      var leftMax = Math.max(aL, bL);
+      if ((m + n) % 2) return leftMax;
+      return (leftMax + Math.min(aR, bR)) / 2;
+    }
+  }
+  return NaN; // unreachable for sorted input
+}
+const D7 = bai({
+  ten: 'Two campuses, one median: combine sorted score lists', kho: 'HARD', phut: 40, ham: 'medianOfTwo',
+  kieu: { args: ['int[]', 'int[]'], ra: 'double' },
+  en: `<p>Hòa Lạc and Quy Nhơn campuses each publish the scores of the same exam as a sorted (non-decreasing) list <code>a</code> and <code>b</code>. The academic board wants the <b>median</b> of all scores together: the middle value of the merged list, or the average of the two middle values when the total count is even.</p>
+<p>Write <code>medianOfTwo(a, b)</code>. At least one list is non-empty.</p>
+<p>Equivalent LeetCode pattern: <i>Median of Two Sorted Arrays</i> — binary search on how many elements of the shorter list go to the left half. The large check asks 3 000 times on two lists of a million scores: merging (O(m + n)) is too slow.</p>`,
+  vi: `<p>Cơ sở Hòa Lạc và Quy Nhơn mỗi bên công bố điểm của cùng một kỳ thi dạng danh sách đã sắp (không giảm) <code>a</code> và <code>b</code>. Hội đồng muốn <b>trung vị</b> của mọi điểm gộp lại: giá trị ở giữa của danh sách gộp, hoặc trung bình hai giá trị giữa khi tổng số lượng là chẵn.</p>
+<p>Viết <code>medianOfTwo(a, b)</code>. Ít nhất một danh sách không rỗng.</p>
+<p>Tương đương dạng LeetCode: <i>Median of Two Sorted Arrays</i> — tìm nhị phân trên số phần tử của danh sách ngắn hơn đi vào nửa trái. Kiểm lớn hỏi 3 000 lần trên hai danh sách một triệu điểm: trộn (O(m + n)) quá chậm.</p>`,
+  dauVao: ['a, b — sorted non-decreasing integer arrays, not both empty.', 'a, b — mảng số nguyên đã sắp không giảm, không cùng rỗng.'],
+  dauRa: ['number — the median (may end in .5).', 'number — trung vị (có thể có .5).'],
+  rangBuoc: [['0 ≤ m, n ≤ 10⁶; |values| ≤ 10⁹.', '0 ≤ m, n ≤ 10⁶; |giá trị| ≤ 10⁹.'], ['Target O(log min(m, n)). Do not modify the inputs.', 'Mục tiêu O(log min(m, n)). Không sửa đầu vào.']],
+  goiY: [
+    ['Cut a after i elements and b after j elements with i + j = ⌈(m + n)/2⌉. The cut is right when <code>a[i−1] ≤ b[j]</code> and <code>b[j−1] ≤ a[i]</code>.', 'Cắt a sau i phần tử và b sau j phần tử với i + j = ⌈(m + n)/2⌉. Chỗ cắt đúng khi <code>a[i−1] ≤ b[j]</code> và <code>b[j−1] ≤ a[i]</code>.'],
+    ['If <code>a[i−1] &gt; b[j]</code>, i is too big; if <code>b[j−1] &gt; a[i]</code>, i is too small — binary search i over 0 … m on the shorter array. Use ±∞ for missing neighbours at the ends.', 'Nếu <code>a[i−1] &gt; b[j]</code>, i quá lớn; nếu <code>b[j−1] &gt; a[i]</code>, i quá nhỏ — tìm nhị phân i trong 0 … m trên mảng ngắn hơn. Dùng ±∞ cho hàng xóm không tồn tại ở hai đầu.'],
+    ['Odd total: the median is max(left side). Even: average of max(left) and min(right).', 'Tổng lẻ: trung vị là max(phía trái). Chẵn: trung bình của max(trái) và min(phải).'],
+  ],
+  loi: [
+    ['Merging the two lists (or concatenating and sorting): correct but O(m + n) per call.', 'Trộn hai danh sách (hoặc nối rồi sắp): đúng nhưng O(m + n) mỗi lời gọi.'],
+    ['Binary searching on the longer array: j = half − i can become negative or exceed n.', 'Tìm nhị phân trên mảng dài hơn: j = half − i có thể âm hoặc vượt n.'],
+    ['Integer division for the even case (<code>&gt;&gt; 1</code> or <code>Math.floor</code>): 2.5 becomes 2.', 'Chia nguyên ở trường hợp chẵn (<code>&gt;&gt; 1</code> hoặc <code>Math.floor</code>): 2.5 thành 2.'],
+  ],
+  gt: ['The merged left half consists of some prefix of a (i elements) and some prefix of b (j = half − i). It is the true left half iff every element in it is ≤ every element outside it, which for sorted arrays reduces to the two cross comparisons. As i grows, a[i−1] grows and b[j] shrinks, so "a[i−1] &gt; b[j]" is monotone in i — binary search finds the unique valid cut in O(log m). Searching the shorter array keeps j inside 0 … n. O(1) extra memory; the inputs are only read.', 'Nửa trái của danh sách gộp gồm một tiền tố của a (i phần tử) và một tiền tố của b (j = half − i). Đó là nửa trái thật khi và chỉ khi mọi phần tử trong nó ≤ mọi phần tử ngoài nó, mà với mảng đã sắp thì quy về hai phép so chéo. Khi i tăng, a[i−1] tăng và b[j] giảm, nên "a[i−1] &gt; b[j]" đơn điệu theo i — tìm nhị phân ra chỗ cắt hợp lệ duy nhất trong O(log m). Tìm trên mảng ngắn giữ j trong 0 … n. Bộ nhớ phụ O(1); đầu vào chỉ được đọc.'],
+  kn: ['binary search', 'partition', 'median'],
+  tns: [tn('median', 'trung vị'), tn('partition', 'chỗ cắt / phân hoạch'), tn('sentinel ±∞', 'lính canh ±∞'), tn('monotone', 'đơn điệu')],
+  dau: `/**
+ * a, b: number[] sorted non-decreasing (not both empty)
+ * returns the median of all values together
+ */
+function medianOfTwo(a, b) {
+  // Write your solution here
+  return 0;
+}
+`,
+  giai: '// Reference solution — binary search the cut in the shorter array so both halves are ordered.\n' + nguon(medianOfTwo),
+  cases: [
+    { args: [[1, 3], [2]], moTa: ['Merged 1 2 3 ⇒ 2', 'Gộp 1 2 3 ⇒ 2'] },
+    { args: [[1, 2], [3, 4]], moTa: ['Even count ⇒ (2 + 3) / 2 = 2.5', 'Số lượng chẵn ⇒ (2 + 3) / 2 = 2.5'] },
+    { args: [[], [7]], moTa: ['One list empty', 'Một danh sách rỗng'] },
+    { args: [[5, 6, 7], []], an: true },
+    { args: [[1, 1, 1], [1, 1]], an: true },
+    { args: [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11]], an: true, moTa: ['All of a below all of b', 'Toàn bộ a nhỏ hơn toàn bộ b'] },
+    { args: [[-5, 3, 6, 12, 15], [-12, -10, -6, -3, 4, 10]], an: true },
+    { args: [[100], [1, 2, 3, 4, 5, 6]], an: true },
+    { args: [[2, 2, 4, 4], [2, 2, 4, 4]], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 3 000 queries on two lists of 10⁶ scores (merging ⇒ 6·10⁹ steps)', 'Hiệu năng: 3 000 câu hỏi trên hai danh sách 10⁶ điểm (trộn ⇒ 6·10⁹ bước)'],
+    than: 'var a = [], b = [], x = 0, y = 0; for (var i = 0; i < 1000000; i++) { x += R(3); y += R(3); a.push(x); b.push(y + 7); } var s = 0; for (var q = 0; q < 3000; q++) s += medianOfTwo(q % 2 ? a : b, q % 2 ? b : a); return s;',
+  }],
+  saiMau: [
+    { ten: ['Merge the two lists', 'Trộn hai danh sách'], chiHieuNang: true, ma: 'function medianOfTwo(a, b) {\n  var m = [], i = 0, j = 0;\n  while (i < a.length || j < b.length) m.push(j >= b.length || (i < a.length && a[i] <= b[j]) ? a[i++] : b[j++]);\n  var h = m.length >> 1;\n  return m.length % 2 ? m[h] : (m[h - 1] + m[h]) / 2;\n}\n' },
+    { ten: ['Integer division in the even case', 'Chia nguyên ở trường hợp chẵn'], ma: 'function medianOfTwo(a, b) {\n  var m = a.concat(b).sort(function (x, y) { return x - y; }), h = m.length >> 1;\n  return m.length % 2 ? m[h] : Math.floor((m[h - 1] + m[h]) / 2);\n}\n' },
+  ],
+});
+
+export default mod('dsa-4-1-co-ban', '4.1 Binary search: one first-true template', [D1, D2, D3, D4, D5, D6, D7]);

@@ -23,8 +23,12 @@
  *                                         Web Worker — tsc với tsconfig của khoá (biên dịch sạch / dòng `// expect TSxxxx`
  *                                         phải bị từ chối / đúng mã lỗi) + chạy test như Node 22 bỏ kiểu (worker nhẹ riêng,
  *                                         có giờ thật). Toàn vẹn như loại code: KHÔNG chạy lại trên VPS.
- *   python                              ⇒ Pyodide (đợt sau)
- *   java · tsql · bash                  ⇒ máy chấm máy chủ ở máy Linux nhà (đợt sau) — "sắp có"
+ *   ĐA NGÔN NGỮ (07/12/2026)            ⇒ đề `js` có `tests_json.daNgon` (khai `kieu`, docs/codelab-authoring/DA-NGON-NGU.md)
+ *                                         chấm thêm được: Python = Pyodide trong Web Worker (chamPython.ts — trình duyệt báo,
+ *                                         như JS); Java = máy chấm ở MÁY NHÀ (may-cham/, container docker không mạng) qua
+ *                                         POST /cham-may-chu (codeLab.mayChu.ts) — kết quả có chữ ký HMAC, KHÔNG chạy trên VPS.
+ *   python                              ⇒ đề loại riêng 'python' (đợt sau)
+ *   java · tsql · bash                  ⇒ đề loại riêng (đợt sau) — "sắp có"
  *   text-ai                             ⇒ AI chấm theo rubric (đợt sau)
  *   manual                              ⇒ người học tự đánh dấu
  *

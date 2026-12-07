@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, List, X, Clock, CalendarDays, BookOpen, Wrench } from 'lucide-react';
 import api from '@/lib/api';
 import RobotAI from '@/components/academy/RobotAI';
@@ -77,6 +78,14 @@ export default function CoursePage({ course, lessonExtra }: {
   // Đổi bài / buổi ⇒ thẻ đang mở theo bài mới (bỏ lựa chọn tay cũ).
   useEffect(() => { setDayMo(null); }, [viewKey]);
   const [tocOpen, setTocOpen] = useState(false);
+  // Tập đang mở trong bộ nhiều tập (khớp DÀI NHẤT: '/ielts/tap-2' thắng '/ielts').
+  const duongDan = usePathname() ?? '';
+  const tapDangMo = useMemo(() => {
+    const ds = course.boTap ?? [];
+    let tot = -1;
+    ds.forEach((t, i) => { if ((duongDan === t.href || duongDan.startsWith(t.href + '/')) && (tot < 0 || t.href.length > ds[tot].href.length)) tot = i; });
+    return tot;
+  }, [course.boTap, duongDan]);
   // Nhóm mục lục đang MỞ theo người dùng: khoá `${buổi}:${nhóm}` → true/false (không có = theo mặc định).
   const [nhomMo, setNhomMo] = useState<Record<string, boolean>>({});
   /**
@@ -336,6 +345,15 @@ export default function CoursePage({ course, lessonExtra }: {
               <ArrowLeft size={18} />
             </Link>
             <span className={s.barTitle}>{course.title}</span>
+            {course.boTap && course.boTap.length > 1 && (
+              <nav className={s.boTapBar} aria-label="Chọn tập">
+                {course.boTap.map((t, i) => (
+                  <Link key={t.href} href={t.href} className={`${s.boTapPill} ${tapDangMo === i ? s.boTapPillOn : ''}`} title={`${t.ten} — ${t.mota}`} aria-current={tapDangMo === i ? 'page' : undefined}>
+                    {t.ten.replace(/^Tập\s*/, 'T')}
+                  </Link>
+                ))}
+              </nav>
+            )}
             <button type="button" className={`${s.iconBtn} ${s.barProgress}`} onClick={() => go({ t: 'plan' })}>
               <CalendarDays size={15} /> {baiXong}/{baiCo.length}<span className={s.btnLabel}>&nbsp;bài · {doneDays}/{DAYS.length} buổi</span>
               <span className={s.chipVach} aria-hidden><i style={{ width: `${ptKhoa}%` }} /></span>
@@ -376,6 +394,19 @@ export default function CoursePage({ course, lessonExtra }: {
             <div className={s.tocClose}>
               <button type="button" className={s.iconBtn} onClick={() => setTocOpen(false)} aria-label="Đóng mục lục"><X size={18} /></button>
             </div>
+            {course.boTap && course.boTap.length > 1 && (
+              <div className={s.boTapToc}>
+                <div className={s.boTapTocHead}>Lộ trình {course.boTap.length} tập — đang ở {course.boTap[tapDangMo]?.ten ?? '…'}</div>
+                <div className={s.boTapTocList}>
+                  {course.boTap.map((t, i) => (
+                    <Link key={t.href} href={t.href} className={`${s.boTapItem} ${tapDangMo === i ? s.boTapItemOn : ''}`} aria-current={tapDangMo === i ? 'page' : undefined}>
+                      <b>{t.ten}</b>
+                      <small>{t.mota}</small>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
             {course.ghim && (
               <button
                 type="button"

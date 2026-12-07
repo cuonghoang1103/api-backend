@@ -76,6 +76,12 @@ export type CourseDef = {
   videoLoTrinh?: (lessons: Lesson[], dayN: number) => Array<{ ten: string; mota: string; videos: Array<{ id: string; tieuDe: string; giay?: number; lessonId: string }> }>;
   /** Trang riêng đi kèm khoá (vd. Phòng thi thử) — hiện ngay dưới "Kế hoạch & tiến độ". */
   links?: { href: string; label: string }[];
+  /**
+   * Bộ nhiều tập của cùng một lộ trình (vd. IELTS Tập 1→5, 07/12/2026): hiện dải chọn tập ở thanh trên + đầu mục lục,
+   * tập đang mở tô đậm (so `usePathname()` với `href`). Trước đây Tập 2–5 chỉ là link cuối trang ⇒ người học tưởng
+   * khoá chỉ có 15 ngày.
+   */
+  boTap?: { href: string; ten: string; mota: string }[];
   /** Mục lục các buổi. Buổi tải chậm: bài chỉ có metadata + `ready`, không có blocks. */
   days: Day[];
   /** Tóm tắt các buổi tải chậm, khoá theo `Day.n` (từ manifest.ts sinh tự động). */

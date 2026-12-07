@@ -17,6 +17,7 @@ import { TRA_CONG_THUC, TRA_TU_VUNG } from './tracuu';
 import { defineCourse } from '@/components/sach-hoc/course';
 import type { Lesson, Day } from '@/components/sach-hoc/types';
 import { VIDEO_BAI } from './videos';
+import { IELTS_BO_TAP } from './boTap';
 
 // Các tệp ngay/ngayN.ts lấy kiểu từ đây — giữ đường import cũ cho chúng.
 export type { Ex, Block, Voice, Role, Kind, Lesson, Day } from '@/components/sach-hoc/types';
@@ -925,6 +926,7 @@ export { INTRO };
 
 /** Khoá IELTS — mọi thứ bộ khung dùng chung (components/sach-hoc) cần biết. */
 export const IELTS = defineCourse({
+  boTap: IELTS_BO_TAP,
   stage: 'sach1',
   storageKey: 'ielts-v2',
   title: 'IELTS 4 kỹ năng · Tập 1',

@@ -22,6 +22,7 @@ import { VIDEO_BAI_T2 } from './videos';
 
 import { defineCourse } from '@/components/sach-hoc/course';
 import type { Lesson, Day } from '@/components/sach-hoc/types';
+import { IELTS_BO_TAP } from '../boTap';
 
 // Các tệp ngay/ngayN.ts lấy kiểu từ đây (giống Tập 1: `import type { Lesson } from '../data'`).
 export type { Ex, Block, Voice, Role, Kind, Lesson, Day } from '@/components/sach-hoc/types';
@@ -126,6 +127,7 @@ export { INTRO };
 
 /** Khoá IELTS Tập 2 — mọi thứ bộ khung dùng chung (components/sach-hoc) cần biết. */
 export const IELTS_T2 = defineCourse({
+  boTap: IELTS_BO_TAP,
   // ⚠️ Máy chủ chỉ nhận stage có trong `CAC_SACH` (src/services/ielts/ielts.service.ts) — 'sach2' đã thêm 12/11/2026.
   stage: 'sach2',
   storageKey: 'ielts-t2',

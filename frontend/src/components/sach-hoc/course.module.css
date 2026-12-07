@@ -2204,3 +2204,24 @@
   color: var(--lh-good);
   background: var(--lh-good-soft);
 }
+
+/* ═══════════ Bộ nhiều tập (IELTS Tập 1→5, 07/12/2026) ═══════════ */
+.boTapBar { display: flex; gap: 4px; flex-shrink: 0; }
+.boTapPill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 34px; height: 30px; padding: 0 8px; border-radius: 8px;
+  border: 1px solid var(--lh-line); background: var(--lh-surface);
+  font-size: 13px; font-weight: 600; color: var(--lh-ink-2);
+}
+.boTapPill:hover { border-color: var(--lh-accent); color: var(--lh-ink); }
+.boTapPillOn { background: var(--lh-accent); border-color: var(--lh-accent); color: #fff; }
+.boTapPillOn:hover { color: #fff; }
+@media (max-width: 900px) { .boTapBar { display: none; } }
+.boTapToc { margin-bottom: 16px; padding: 10px; border: 1px solid var(--lh-line); border-radius: 12px; background: var(--lh-surface); }
+.boTapTocHead { font-size: 12px; font-weight: 600; color: var(--lh-ink-3); margin: 0 2px 8px; }
+.boTapTocList { display: flex; flex-direction: column; gap: 4px; }
+.boTapItem { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: 8px; border: 1px solid transparent; color: var(--lh-ink); }
+.boTapItem b { font-size: 13px; font-weight: 600; }
+.boTapItem small { font-size: 12px; color: var(--lh-ink-3); }
+.boTapItem:hover { border-color: var(--lh-line); background: var(--lh-surface-2); }
+.boTapItemOn { border-color: var(--lh-accent); background: color-mix(in srgb, var(--lh-accent) 10%, var(--lh-surface)); }

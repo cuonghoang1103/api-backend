@@ -223,7 +223,7 @@ function visibleFromRight(root) {
 }
 const D4 = bai({
   ten: 'Org chart on the glass wall: who is visible from the right?', kho: 'EASY', phut: 15, ham: 'visibleFromRight',
-  kieu: { args: ['TreeNode?'], ra: 'int[]' },
+  kieu: '(TreeNode root) -> int[]',
   en: `<p>A start-up prints its org chart (a binary tree of employee IDs) on a glass wall. Standing at the <b>right</b> side of the wall, you see exactly one person per level: the rightmost one on that level.</p>
 <p>Write <code>visibleFromRight(root)</code> returning the IDs you see, from the top level down. An empty chart gives <code>[]</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Binary Tree Right Side View</i>. Note that the visible person on a level may sit in the LEFT subtree if the right subtree is shallower.</p>`,
@@ -293,7 +293,7 @@ function zigzagLevels(root) {
 }
 const D5 = bai({
   ten: 'Graduation photo call: read the rows in snake order', kho: 'MEDIUM', phut: 20, ham: 'zigzagLevels',
-  kieu: { args: ['TreeNode?'], ra: 'int[][]' },
+  kieu: '(TreeNode root) -> int[][]',
   en: `<p>For the faculty graduation photo, students stand in a tree-shaped formation (a binary tree of student IDs). The photographer calls names row by row in <b>snake order</b>: the first row left to right, the second row right to left, the third left to right again, and so on.</p>
 <p>Write <code>zigzagLevels(root)</code> returning the IDs level by level in that order, as an array of arrays.</p>
 <p>Equivalent LeetCode pattern: <i>Binary Tree Zigzag Level Order Traversal</i>. Do not change the order you push children into the queue — that breaks the next level.</p>`,

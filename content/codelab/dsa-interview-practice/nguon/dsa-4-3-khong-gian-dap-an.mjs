@@ -226,7 +226,7 @@ function printSpeed(pages, hours) {
 }
 const D4 = bai({
   ten: 'Print shop rush: the slowest printer speed that still makes the deadline', kho: 'EASY', phut: 20, ham: 'printSpeed',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] pages, int hours) -> int',
   en: `<p>Before exam week the campus print shop has orders of <code>pages[i]</code> pages and <code>hours</code> hours left. A printer set to <code>speed</code> pages/hour works on one order at a time and only switches orders at the start of an hour, so order i takes <code>⌈pages[i] / speed⌉</code> hours. Slower is quieter and cheaper.</p>
 <p>Write <code>printSpeed(pages, hours)</code> returning the <b>smallest integer speed</b> that finishes all orders within <code>hours</code>. It is guaranteed that <code>hours ≥ pages.length</code>, so an answer exists.</p>
 <p>Equivalent LeetCode pattern: <i>Koko Eating Bananas</i>. Large check: 100 000 orders of up to 10⁹ pages — trying speeds 1, 2, 3, … is hopeless.</p>`,
@@ -295,7 +295,7 @@ function placeAccessPoints(positions, k) {
 }
 const D5 = bai({
   ten: 'Dorm Wi-Fi: spread k access points as far apart as possible', kho: 'MEDIUM', phut: 25, ham: 'placeAccessPoints',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] positions, int k) -> int',
   en: `<p>A long dorm corridor has power sockets at the distinct positions <code>positions</code> (metres). IT must mount <code>k</code> access points on sockets so that interference is low: they want the <b>smallest distance between any two access points</b> to be as large as possible.</p>
 <p>Write <code>placeAccessPoints(positions, k)</code> returning that largest possible minimum distance (<code>2 ≤ k ≤ positions.length</code>).</p>
 <p>Equivalent LeetCode pattern: <i>Magnetic Force Between Two Balls</i> / <i>Aggressive Cows</i> — maximise the minimum, so binary search for the <b>last</b> feasible distance. Large check: 100 000 sockets over 10⁹ metres.</p>`,
@@ -363,7 +363,7 @@ function kthInTable(m, n, k) {
 }
 const D6 = bai({
   ten: 'Bulk price grid: the k-th cheapest combination', kho: 'HARD', phut: 35, ham: 'kthInTable',
-  kieu: { args: ['int', 'int', 'long'], ra: 'long' },
+  kieu: '(int m, int n, long k) -> long',
   en: `<p>The stationery shop prices bulk orders with a grid: buying <code>i</code> packs (1 ≤ i ≤ m) of a <code>j</code>-notebook bundle (1 ≤ j ≤ n) costs <code>i · j</code> thousand đồng. The grid has m · n entries (with repeats).</p>
 <p>Write <code>kthInTable(m, n, k)</code> returning the k-th smallest entry of the grid (1-based, counting repeats).</p>
 <p>Equivalent LeetCode pattern: <i>Kth Smallest Number in Multiplication Table</i>. The large checks have m = n = 30 000: 9·10⁸ entries — you cannot list them. Binary search on the <b>value</b>, and count entries ≤ x row by row in O(m).</p>`,

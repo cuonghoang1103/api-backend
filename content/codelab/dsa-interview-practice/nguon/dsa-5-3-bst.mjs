@@ -212,7 +212,7 @@ function isValidIndex(root) {
 }
 const D4 = bai({
   ten: 'Library catalogue index: is it still a valid search tree?', kho: 'EASY', phut: 15, ham: 'isValidIndex',
-  kieu: { args: ['TreeNode?'], ra: 'bool' },
+  kieu: '(TreeNode root) -> bool',
   en: `<p>The library catalogue keeps book IDs in a binary search tree. After a crash, someone patched nodes by hand. Check whether the tree is still a valid BST: for <b>every</b> node, all IDs in its left subtree are strictly smaller and all IDs in its right subtree are strictly larger (so duplicates are not allowed). An empty tree is valid.</p>
 <p>Write <code>isValidIndex(root)</code> returning <code>true</code> or <code>false</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Validate Binary Search Tree</i>. Comparing each node only with its two children is the classic wrong answer.</p>`,
@@ -274,7 +274,6 @@ function kthSmallestScore(root, k) {
 }
 const D5 = bai({
   ten: 'Scholarship shortlist: the k-th best rank without sorting everything', kho: 'MEDIUM', phut: 20, ham: 'kthSmallestScore',
-  kieu: { args: ['TreeNode', 'int'], ra: 'int' },
   en: `<p>The scholarship office stores applicants' rank numbers in a BST (distinct keys; rank 1 is best). Committee members repeatedly ask "who is the k-th best?", usually for small k.</p>
 <p>Write <code>kthSmallestScore(root, k)</code> returning the k-th smallest key (1-based, 1 ≤ k ≤ number of nodes).</p>
 <p>Equivalent LeetCode pattern: <i>Kth Smallest Element in a BST</i>. The large check asks 20 000 questions with k ≤ 20 on a tree of 200 000 keys: an in-order walk that collects all keys each time is too slow — stop after k steps.</p>`,
@@ -341,7 +340,7 @@ function deleteKey(root, key) {
 }
 const D6 = bai({
   ten: 'Withdrawn course code: delete a key from the catalogue BST', kho: 'MEDIUM', phut: 25, ham: 'deleteKey',
-  kieu: { args: ['TreeNode?', 'int'], ra: 'TreeNode?' },
+  kieu: '(TreeNode root, int key) -> TreeNode',
   yc: [
     ['Write the function in <code>solution.js</code> and <b>return</b> the root of the resulting tree.', 'Viết hàm trong <code>solution.js</code> và <b>trả về</b> gốc của cây kết quả.'],
     ['You may modify the tree in place; the root may change (or become null).', 'Được sửa cây tại chỗ; gốc có thể đổi (hoặc thành null).'],

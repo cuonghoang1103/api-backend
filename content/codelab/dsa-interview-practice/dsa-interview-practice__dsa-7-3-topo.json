@@ -1126,7 +1126,28 @@
               "vi": "Việc 2 chờ việc 0 (3 ngày) ⇒ 8"
             },
             "goi": "projectFinish(3, [3,2,5], [[0,2],[1,2]])",
-            "mongDoi": 8
+            "mongDoi": 8,
+            "du": {
+              "args": [
+                3,
+                [
+                  3,
+                  2,
+                  5
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -1134,7 +1155,38 @@
               "vi": "Bốn việc song song rồi một việc ⇒ 9"
             },
             "goi": "projectFinish(5, [1,2,3,4,5], [[0,4],[1,4],[2,4],[3,4]])",
-            "mongDoi": 9
+            "mongDoi": 9,
+            "du": {
+              "args": [
+                5,
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -1142,7 +1194,27 @@
               "vi": "Chu trình ⇒ -1"
             },
             "goi": "projectFinish(2, [1,1], [[0,1],[1,0]])",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                2,
+                [
+                  1,
+                  1
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1151,7 +1223,15 @@
             },
             "goi": "projectFinish(0, [], [])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                [],
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1160,7 +1240,19 @@
             },
             "goi": "projectFinish(3, [4,6,2], [])",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  4,
+                  6,
+                  2
+                ],
+                []
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1169,7 +1261,33 @@
             },
             "goi": "projectFinish(4, [2,3,4,1], [[0,1],[1,2],[2,3]])",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  2,
+                  3,
+                  4,
+                  1
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -1178,7 +1296,47 @@
             },
             "goi": "projectFinish(6, [1,10,1,1,1,1], [[0,1],[0,2],[2,3],[3,4],[1,5],[4,5]])",
             "mongDoi": 12,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  1,
+                  10,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              ],
+              "mong": 12
+            }
           },
           {
             "moTa": {
@@ -1187,7 +1345,37 @@
             },
             "goi": "projectFinish(4, [1,1,1,1], [[0,1],[1,2],[2,1],[0,3]])",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ]
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1198,9 +1386,25 @@
             "mongDoi": [
               500380475,
               -1
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "projectFinish",
+          "kieu": "(int n, int[] durations, int[][] deps) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long projectFinish(int n, int[] durations, int[][] deps) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def projectFinish(self, n: int, durations: List[int], deps: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1301,7 +1505,19 @@
               "vi": "t<f, w<e, r<t, e<r ⇒ \"wertf\""
             },
             "goi": "alienOrder([\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"])",
-            "mongDoi": "wertf"
+            "mongDoi": "wertf",
+            "du": {
+              "args": [
+                [
+                  "wrt",
+                  "wrf",
+                  "er",
+                  "ett",
+                  "rftt"
+                ]
+              ],
+              "mong": "wertf"
+            }
           },
           {
             "moTa": {
@@ -1309,7 +1525,17 @@
               "vi": "z<x và x<z ⇒ \"\""
             },
             "goi": "alienOrder([\"z\",\"x\",\"z\"])",
-            "mongDoi": ""
+            "mongDoi": "",
+            "du": {
+              "args": [
+                [
+                  "z",
+                  "x",
+                  "z"
+                ]
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -1317,7 +1543,16 @@
               "vi": "Từ đứng trước tiền tố của nó ⇒ \"\""
             },
             "goi": "alienOrder([\"abc\",\"ab\"])",
-            "mongDoi": ""
+            "mongDoi": "",
+            "du": {
+              "args": [
+                [
+                  "abc",
+                  "ab"
+                ]
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -1326,7 +1561,15 @@
             },
             "goi": "alienOrder([\"z\"])",
             "mongDoi": "z",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "z"
+                ]
+              ],
+              "mong": "z"
+            }
           },
           {
             "moTa": {
@@ -1335,7 +1578,18 @@
             },
             "goi": "alienOrder([\"ba\",\"bc\",\"ac\",\"cab\"])",
             "mongDoi": "bac",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "ba",
+                  "bc",
+                  "ac",
+                  "cab"
+                ]
+              ],
+              "mong": "bac"
+            }
           },
           {
             "moTa": {
@@ -1344,7 +1598,17 @@
             },
             "goi": "alienOrder([\"cab\",\"cab\",\"cabd\"])",
             "mongDoi": "abcd",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "cab",
+                  "cab",
+                  "cabd"
+                ]
+              ],
+              "mong": "abcd"
+            }
           },
           {
             "moTa": {
@@ -1353,7 +1617,17 @@
             },
             "goi": "alienOrder([\"qx\",\"qy\",\"p\"])",
             "mongDoi": "qpxy",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "qx",
+                  "qy",
+                  "p"
+                ]
+              ],
+              "mong": "qpxy"
+            }
           },
           {
             "moTa": {
@@ -1362,7 +1636,16 @@
             },
             "goi": "alienOrder([\"ab\",\"adc\"])",
             "mongDoi": "abcd",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "ab",
+                  "adc"
+                ]
+              ],
+              "mong": "abcd"
+            }
           },
           {
             "moTa": {
@@ -1371,9 +1654,33 @@
             },
             "goi": "alienOrder([\"a\",\"b\",\"ca\",\"cc\"])",
             "mongDoi": "abc",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "ca",
+                  "cc"
+                ]
+              ],
+              "mong": "abc"
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "alienOrder",
+          "kieu": "(string[] words) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String alienOrder(String[] words) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

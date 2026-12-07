@@ -287,7 +287,7 @@ function gridPaths(grid) {
 }
 const Q5 = bai({
   ten: 'Robot vacuum in the lab: count the routes around the desks', kho: 'EASY', phut: 20, ham: 'gridPaths',
-  kieu: { args: ['string[]'], ra: 'int' },
+  kieu: '(string[] grid) -> int',
   en: `<p>A robot vacuum cleans the computer lab, laid out as a grid <code>grid</code>: <code>'.'</code> is floor, <code>'#'</code> is a desk. It starts in the top-left cell, ends in the bottom-right cell, and only moves <b>right</b> or <b>down</b>, never onto a desk.</p>
 <p>Write <code>gridPaths(grid)</code> returning the number of different routes, <b>modulo 1 000 000 007</b> (0 if the start or the end is a desk).</p>
 <p>Equivalent LeetCode pattern: <i>Unique Paths II</i>. A classic bug: initialising the whole first row/column to 1 even after a desk blocks it. Large check: 1 000 × 1 000.</p>`,
@@ -361,7 +361,7 @@ function editDistance(a, b) {
 }
 const Q6 = bai({
   ten: 'Command-line "Did you mean": the edit distance between two words', kho: 'MEDIUM', phut: 25, ham: 'editDistance',
-  kieu: { args: ['string', 'string'], ra: 'int' },
+  kieu: '(string a, string b) -> int',
   en: `<p>The lab's custom CLI suggests "Did you mean …?" when a student mistypes a command. It ranks candidates by the <b>edit distance</b>: the minimum number of single-character insertions, deletions and replacements that turn <code>a</code> into <code>b</code>.</p>
 <p>Write <code>editDistance(a, b)</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Edit Distance</i> (Levenshtein). State <code>d[i][j]</code> = distance between the first i characters of a and the first j of b. Large check: two strings of 2 000 characters.</p>`,
@@ -432,7 +432,7 @@ function countSubsequences(text, word) {
 }
 const Q7 = bai({
   ten: 'Plagiarism hint: how many ways does a keyword hide in a text?', kho: 'HARD', phut: 35, ham: 'countSubsequences',
-  kieu: { args: ['string', 'string'], ra: 'int' },
+  kieu: '(string text, string word) -> int',
   en: `<p>A plagiarism checker flags how strongly a keyword <code>word</code> is "spread" through an essay <code>text</code>: it counts the number of ways to pick positions <code>i₁ &lt; i₂ &lt; … &lt; iₘ</code> in the text whose characters spell the word (a <b>subsequence</b>, not necessarily contiguous). Different position choices count separately even if they spell the same letters.</p>
 <p>Write <code>countSubsequences(text, word)</code> returning that number <b>modulo 1 000 000 007</b>. The empty word appears exactly once.</p>
 <p>Equivalent LeetCode pattern: <i>Distinct Subsequences</i>. Large check: a 20 000-character text and a 300-character word.</p>`,

@@ -264,7 +264,6 @@ function scoreRange(scores, s) {
 }
 const D5 = bai({
   ten: 'Exam rank list: where does a score start and end?', kho: 'EASY', phut: 15, ham: 'scoreRange',
-  kieu: { args: ['int[]', 'int'], ra: 'int[]' },
   en: `<p>The exam office publishes all scores of a course in <b>non-decreasing</b> order (<code>scores</code>, integers 0 … 100, duplicates allowed). A student who scored <code>s</code> wants to know the block of positions holding that score — the first and the last index.</p>
 <p>Write <code>scoreRange(scores, s)</code> returning <code>[first, last]</code>, or <code>[-1, -1]</code> if nobody scored <code>s</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Find First and Last Position of Element in Sorted Array</i>. The large check asks 200 000 questions on a list of a million scores with long runs of equal values — a linear scan, or one binary search followed by walking outwards, is too slow.</p>`,
@@ -333,7 +332,6 @@ const PK = (arr, hien) => ({
 });
 const D6 = bai({
   ten: 'Library gate counter: find any peak hour', kho: 'MEDIUM', phut: 20, ham: 'findPeakHour',
-  kieu: { args: ['int[]'], ra: 'int' },
   en: `<p>The library gate counts visitors per time slot: <code>visits[i]</code>. Neighbouring slots never have the same count. A slot is a <b>peak</b> if it is strictly larger than each neighbour that exists (the first and last slots have only one neighbour; a single slot is a peak).</p>
 <p>Write <code>findPeakHour(visits)</code> returning the index of <b>any</b> peak. Several answers can be correct, so every check verifies that the index you return is a peak.</p>
 <p>Equivalent LeetCode pattern: <i>Find Peak Element</i> — binary search without a sorted array: the "slope" at mid tells you which side surely holds a peak. The large check asks 2 000 times on two million slots: a linear scan is too slow.</p>`,
@@ -407,7 +405,6 @@ function medianOfTwo(a, b) {
 }
 const D7 = bai({
   ten: 'Two campuses, one median: combine sorted score lists', kho: 'HARD', phut: 40, ham: 'medianOfTwo',
-  kieu: { args: ['int[]', 'int[]'], ra: 'double' },
   en: `<p>Hòa Lạc and Quy Nhơn campuses each publish the scores of the same exam as a sorted (non-decreasing) list <code>a</code> and <code>b</code>. The academic board wants the <b>median</b> of all scores together: the middle value of the merged list, or the average of the two middle values when the total count is even.</p>
 <p>Write <code>medianOfTwo(a, b)</code>. At least one list is non-empty.</p>
 <p>Equivalent LeetCode pattern: <i>Median of Two Sorted Arrays</i> — binary search on how many elements of the shorter list go to the left half. The large check asks 3 000 times on two lists of a million scores: merging (O(m + n)) is too slow.</p>`,

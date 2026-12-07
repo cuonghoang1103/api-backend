@@ -1009,7 +1009,13 @@
               "vi": "2 2 6 · 22 6 · 2 26 ⇒ 3"
             },
             "goi": "decodeWays(\"226\")",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                "226"
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1017,7 +1023,13 @@
               "vi": "AB hoặc L ⇒ 2"
             },
             "goi": "decodeWays(\"12\")",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "12"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1025,7 +1037,13 @@
               "vi": "Số 0 đứng đầu ⇒ 0"
             },
             "goi": "decodeWays(\"06\")",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                "06"
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1034,7 +1052,13 @@
             },
             "goi": "decodeWays(\"\")",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1043,7 +1067,13 @@
             },
             "goi": "decodeWays(\"10\")",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "10"
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1052,7 +1082,13 @@
             },
             "goi": "decodeWays(\"100\")",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "100"
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1061,7 +1097,13 @@
             },
             "goi": "decodeWays(\"2101\")",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "2101"
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1070,7 +1112,13 @@
             },
             "goi": "decodeWays(\"27\")",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "27"
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1079,7 +1127,13 @@
             },
             "goi": "decodeWays(\"1111111111111111111111111\")",
             "mongDoi": 121393,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "1111111111111111111111111"
+              ],
+              "mong": 121393
+            }
           },
           {
             "moTa": {
@@ -1090,9 +1144,25 @@
             "mongDoi": [
               7116888,
               600866444
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "decodeWays",
+          "kieu": "(string s) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int decodeWays(String s) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def decodeWays(self, s: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1190,7 +1260,18 @@
               "vi": "3 + 3 ⇒ 2 (tham lam ra 3)"
             },
             "goi": "fewestNotes([1,3,4], 6)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  1,
+                  3,
+                  4
+                ],
+                6
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1198,7 +1279,16 @@
               "vi": "Số lẻ với token 2 ⇒ -1"
             },
             "goi": "fewestNotes([2], 3)",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  2
+                ],
+                3
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1206,7 +1296,17 @@
               "vi": "Không phải trả ⇒ 0"
             },
             "goi": "fewestNotes([5,10], 0)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  5,
+                  10
+                ],
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1215,7 +1315,18 @@
             },
             "goi": "fewestNotes([1,2,5], 11)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  5
+                ],
+                11
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1224,7 +1335,16 @@
             },
             "goi": "fewestNotes([7], 7)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ],
+                7
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1233,7 +1353,17 @@
             },
             "goi": "fewestNotes([3,7], 11)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  7
+                ],
+                11
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1242,7 +1372,19 @@
             },
             "goi": "fewestNotes([9,6,5,1], 11)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9,
+                  6,
+                  5,
+                  1
+                ],
+                11
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1251,7 +1393,17 @@
             },
             "goi": "fewestNotes([2,5], 23)",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  5
+                ],
+                23
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -1260,7 +1412,19 @@
             },
             "goi": "fewestNotes([1,4,6,9], 30)",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  4,
+                  6,
+                  9
+                ],
+                30
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1272,9 +1436,25 @@
               16,
               9093,
               -1
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fewestNotes",
+          "kieu": "(int[] notes, int amount) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int fewestNotes(int[] notes, int amount) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fewestNotes(self, notes: List[int], amount: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1373,7 +1553,13 @@
               "vi": "\"()\" ⇒ 2"
             },
             "goi": "longestBalanced(\"(()\")",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "(()"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1381,7 +1567,13 @@
               "vi": "\"()()\" ⇒ 4"
             },
             "goi": "longestBalanced(\")()())\")",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                ")()())"
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1389,7 +1581,13 @@
               "vi": "Rỗng ⇒ 0"
             },
             "goi": "longestBalanced(\"\")",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1398,7 +1596,13 @@
             },
             "goi": "longestBalanced(\"()(())\")",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "()(())"
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1407,7 +1611,13 @@
             },
             "goi": "longestBalanced(\"()(()\")",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "()(()"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1416,7 +1626,13 @@
             },
             "goi": "longestBalanced(\"))))((((\")",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "))))(((("
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1425,7 +1641,13 @@
             },
             "goi": "longestBalanced(\"((()))())(\")",
             "mongDoi": 8,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "((()))())("
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -1434,7 +1656,13 @@
             },
             "goi": "longestBalanced(\")(((((()())()()))()(()))(\")",
             "mongDoi": 22,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                ")(((((()())()()))()(()))("
+              ],
+              "mong": 22
+            }
           },
           {
             "moTa": {
@@ -1443,7 +1671,13 @@
             },
             "goi": "longestBalanced(\"()\")",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "()"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1454,9 +1688,25 @@
             "mongDoi": [
               300000,
               71906
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestBalanced",
+          "kieu": "(string s) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestBalanced(String s) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestBalanced(self, s: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

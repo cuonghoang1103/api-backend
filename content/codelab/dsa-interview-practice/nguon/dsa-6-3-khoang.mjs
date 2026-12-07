@@ -213,7 +213,7 @@ function canAttendAll(meetings) {
 }
 const D4 = bai({
   ten: 'Teaching assistant: can one person attend every office hour?', kho: 'EASY', phut: 15, ham: 'canAttendAll',
-  kieu: { args: ['int[][]'], ra: 'bool' },
+  kieu: '(int[][] meetings) -> bool',
   en: `<p>A teaching assistant is asked to sit in on every office-hour session in <code>meetings</code>, each <code>[start, end)</code> in minutes (half-open: a session ending at 10:00 and one starting at 10:00 do not clash). The list is in no particular order.</p>
 <p>Write <code>canAttendAll(meetings)</code> returning <code>true</code> if no two sessions overlap.</p>
 <p>Equivalent LeetCode pattern: <i>Meeting Rooms</i>. Large check: 200 000 sessions that do not overlap, shuffled — comparing every pair is O(n²).</p>`,
@@ -280,7 +280,7 @@ function insertBooking(bookings, nb) {
 }
 const D5 = bai({
   ten: 'Lab booking calendar: insert a new slot and merge', kho: 'MEDIUM', phut: 20, ham: 'insertBooking',
-  kieu: { args: ['int[][]', 'int[]'], ra: 'int[][]' },
+  kieu: '(int[][] bookings, int[] nb) -> int[][]',
   en: `<p>The lab calendar stores busy blocks <code>bookings</code> as closed intervals <code>[start, end]</code>, sorted by start, never overlapping or touching (touching blocks were already merged). A new booking <code>nb</code> arrives.</p>
 <p>Write <code>insertBooking(bookings, nb)</code> returning the new calendar in the same normal form: sorted, with every overlapping <b>or touching</b> blocks merged into one (<code>[1, 3]</code> and <code>[3, 5]</code> become <code>[1, 5]</code>). Do not modify the input.</p>
 <p>Equivalent LeetCode pattern: <i>Insert Interval</i> — one linear pass, no sorting needed.</p>`,
@@ -355,7 +355,7 @@ function assignRooms(bookings) {
 }
 const D6 = bai({
   ten: 'Lab rooms: assign every booking the lowest-numbered free room', kho: 'HARD', phut: 40, ham: 'assignRooms',
-  kieu: { args: ['int[][]'], ra: 'int[]' },
+  kieu: '(int[][] bookings) -> int[]',
   en: `<p>The faculty assigns lab rooms automatically. Bookings <code>[start, end)</code> (half-open) are processed in order of start time (equal starts: in input order). Each booking gets the <b>lowest-numbered room that is free</b> at its start (a room is free if every booking in it has ended by then, i.e. end ≤ start); if none is free, a new room with the next number (0, 1, 2, …) is opened.</p>
 <p>Write <code>assignRooms(bookings)</code> returning the room number of every booking, <b>in input order</b>.</p>
 <p>Two heaps: busy rooms keyed by end time, and free room numbers. Related LeetCode patterns: <i>Meeting Rooms II</i> (how many rooms) and <i>Meeting Rooms III</i>. Large check: 50 000 rooms stay busy all day while 150 000 short bookings arrive — scanning rooms 0, 1, 2, … per booking is too slow.</p>`,

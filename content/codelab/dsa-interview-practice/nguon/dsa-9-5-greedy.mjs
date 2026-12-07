@@ -14,7 +14,7 @@ function happyStudents(appetites, portions) {
 }
 const G1 = bai({
   ten: 'Volunteer lunch: feed as many students as possible', kho: 'EASY', phut: 15, ham: 'happyStudents',
-  kieu: { args: ['int[]', 'int[]'], ra: 'int' },
+  kieu: '(int[] appetites, int[] portions) -> int',
   en: `<p>After a volunteer event the club has leftover lunch boxes of sizes <code>portions</code>. Student <code>i</code> is only satisfied by a box of size at least <code>appetites[i]</code>. Each box goes to at most one student and each student gets at most one box.</p>
 <p>Write <code>happyStudents(appetites, portions)</code> returning the maximum number of satisfied students.</p>
 <p>Equivalent LeetCode pattern: <i>Assign Cookies</i>. Large check: 200 000 students and boxes.</p>`,
@@ -83,7 +83,7 @@ function cashierChange(bills) {
 }
 const G2 = bai({
   ten: 'Canteen cashier: can everyone get their change?', kho: 'EASY', phut: 15, ham: 'cashierChange',
-  kieu: { args: ['int[]'], ra: 'bool' },
+  kieu: '(int[] bills) -> bool',
   en: `<p>The canteen sells iced tea at <b>10k</b> each. Customers queue and pay one at a time with a single note of <code>10</code>, <code>20</code> or <code>50</code> (thousand đồng), listed in <code>bills</code>. The cashier starts with an empty drawer and must give exact change immediately, using only notes received earlier.</p>
 <p>Write <code>cashierChange(bills)</code> returning <code>true</code> if every customer can be given correct change.</p>
 <p>Equivalent LeetCode pattern: <i>Lemonade Change</i>, with 10/20/50 notes. The greedy question is which notes to hand back for a 50: there is a choice, and only one choice is always safe.</p>`,
@@ -141,7 +141,7 @@ function assignCampus(costs) {
 }
 const G3 = bai({
   ten: 'Orientation week: send exactly half the students to each campus', kho: 'MEDIUM', phut: 25, ham: 'assignCampus',
-  kieu: { args: ['int[][]'], ra: 'long' },
+  kieu: '(int[][] costs) -> long',
   en: `<p>For orientation week, <code>2m</code> new students must be split evenly: exactly <code>m</code> go to campus A (Hòa Lạc) and <code>m</code> to campus B (downtown). <code>costs[i] = [a, b]</code> is the travel allowance the university pays if student <code>i</code> goes to A or to B.</p>
 <p>Write <code>assignCampus(costs)</code> returning the minimum total allowance.</p>
 <p>Equivalent LeetCode pattern: <i>Two City Scheduling</i>. Sending each student to their cheaper campus breaks the "exactly half" rule; a DP over (students, how many in A) is correct but O(m²). Large check: 100 000 students.</p>`,
@@ -207,7 +207,7 @@ function splitBatches(ids) {
 }
 const G4 = bai({
   ten: 'Warehouse conveyor: cut into as many batches as possible', kho: 'MEDIUM', phut: 25, ham: 'splitBatches',
-  kieu: { args: ['int[]'], ra: 'int[]' },
+  kieu: '(int[] ids) -> int[]',
   en: `<p>Parcels for FPT dorms arrive on a conveyor in the order <code>ids</code> (each number is a customer ID; one customer can have several parcels). The warehouse cuts the line into consecutive batches, and every customer's parcels must all be in the <b>same</b> batch. More batches means more trucks can leave early.</p>
 <p>Write <code>splitBatches(ids)</code> returning the sizes of the batches, left to right, when the line is cut into <b>as many batches as possible</b>. Empty input ⇒ <code>[]</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Partition Labels</i> (here with numeric IDs instead of 26 letters, so a per-element <code>lastIndexOf</code> is O(n²)). Large check: 200 000 parcels.</p>`,
@@ -279,7 +279,7 @@ function minRepeaters(n, ranges) {
 }
 const G5 = bai({
   ten: 'Library corridor Wi-Fi: switch on the fewest repeaters', kho: 'HARD', phut: 35, ham: 'minRepeaters',
-  kieu: { args: ['int', 'int[]'], ra: 'int' },
+  kieu: '(int n, int[] ranges) -> int',
   en: `<p>The library's long corridor runs from position 0 to position <code>n</code>. At every integer position <code>i</code> (0 … n) there is a Wi-Fi repeater with range <code>ranges[i]</code>: when switched on, it covers the closed segment <code>[i − ranges[i], i + ranges[i]]</code>. To save power the IT team wants to switch on as few repeaters as possible so that the <b>whole</b> segment <code>[0, n]</code> is covered (covering touching segments like [0, 2] and [2, 5] is fine; [0, 2] and [3, 5] leave a gap).</p>
 <p>Write <code>minRepeaters(n, ranges)</code> returning the minimum number, or <code>-1</code> if impossible.</p>
 <p>Equivalent LeetCode pattern: <i>Minimum Number of Taps to Open to Water a Garden</i> — the lesson's Jump Game II greedy after turning each repeater into "from its left end you can jump to its right end". Large check: n = 100 000 with long ranges.</p>`,
@@ -355,7 +355,7 @@ function minRefuelStops(target, startFuel, stations) {
 }
 const G6 = bai({
   ten: 'Field trip bus: the fewest fuel stops to Ha Long', kho: 'HARD', phut: 40, ham: 'minRefuelStops',
-  kieu: { args: ['long', 'long', 'long[][]'], ra: 'int' },
+  kieu: '(long target, long startFuel, int[][] stations) -> int',
   en: `<p>The class bus drives east from km 0 to the hotel at km <code>target</code>, burning 1 litre per km. It starts with <code>startFuel</code> litres and an unlimited tank. <code>stations</code> lists fuel stops <code>[km, litres]</code> sorted by km (0 &lt; km &lt; target); stopping at one adds all its litres. The bus can reach a station or the hotel with exactly 0 litres left.</p>
 <p>Write <code>minRefuelStops(target, startFuel, stations)</code> returning the minimum number of stops, or <code>-1</code> if the hotel cannot be reached.</p>
 <p>Equivalent LeetCode pattern: <i>Minimum Number of Refueling Stops</i>. "Stop at every station that is reachable" is wasteful; "decide later" is the trick — drive as far as the fuel allows, and only when stuck pretend you stopped at the <b>largest</b> station already passed (a max-heap). Large check: 100 000 stations.</p>`,

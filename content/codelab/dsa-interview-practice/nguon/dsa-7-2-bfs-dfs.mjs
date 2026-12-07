@@ -247,7 +247,7 @@ function countDormBlocks(map) {
 }
 const E4 = bai({
   ten: 'Campus map: how many separate dorm blocks?', kho: 'EASY', phut: 20, ham: 'countDormBlocks',
-  kieu: { args: ['string[]'], ra: 'int' },
+  kieu: '(string[] map) -> int',
   en: `<p>A satellite map of the campus is a grid <code>map</code> of strings: <code>'#'</code> is a building cell, <code>'.'</code> is open ground. Building cells that touch <b>up, down, left or right</b> belong to the same block (diagonal contact does not connect).</p>
 <p>Write <code>countDormBlocks(map)</code> returning the number of separate blocks.</p>
 <p>Equivalent LeetCode pattern: <i>Number of Islands</i>. The large check is a 1 000 × 1 000 map that is one single block: a recursive DFS goes one million calls deep and crashes with <code>RangeError</code> — use an explicit stack or a queue.</p>`,
@@ -325,7 +325,7 @@ function infectionMinutes(grid) {
 }
 const E5 = bai({
   ten: 'Computer lab outbreak: minutes until every PC is infected', kho: 'MEDIUM', phut: 25, ham: 'infectionMinutes',
-  kieu: { args: ['string[]'], ra: 'int' },
+  kieu: '(string[] grid) -> int',
   en: `<p>A worm spreads through a computer lab laid out as a grid <code>grid</code>: <code>'2'</code> is an infected PC, <code>'1'</code> a healthy PC, <code>'0'</code> an empty desk. Every minute, each infected PC infects the healthy PCs directly up, down, left and right of it (cables do not cross empty desks).</p>
 <p>Write <code>infectionMinutes(grid)</code> returning the number of minutes until no healthy PC is left, <code>0</code> if there is none at the start, or <code>-1</code> if some PC can never be reached.</p>
 <p>Equivalent LeetCode pattern: <i>Rotting Oranges</i> — multi-source BFS: put <b>every</b> infected PC in the queue at minute 0. Large check: 1 000 × 1 000 lab with one infected corner — re-scanning the whole grid every minute does 2·10⁹ steps.</p>`,
@@ -407,7 +407,7 @@ function robotBreakWalls(grid, k) {
 }
 const E6 = bai({
   ten: 'Delivery robot: the shortest route if it may break through k walls', kho: 'HARD', phut: 40, ham: 'robotBreakWalls',
-  kieu: { args: ['string[]', 'int'], ra: 'int' },
+  kieu: '(string[] grid, int k) -> int',
   en: `<p>A delivery robot in a renovated building moves on a grid <code>grid</code>: <code>'0'</code> is free floor, <code>'1'</code> a temporary partition wall. It starts at the top-left cell and must reach the bottom-right cell (both free), moving up/down/left/right one cell per step. It may knock down <b>at most</b> <code>k</code> partitions in total (entering a wall cell knocks it down).</p>
 <p>Write <code>robotBreakWalls(grid, k)</code> returning the minimum number of steps, or <code>-1</code> if impossible.</p>
 <p>Equivalent LeetCode pattern: <i>Shortest Path in a Grid with Obstacles Elimination</i>. A plain "visited cell" array is wrong: reaching a cell with more breaks left can matter. BFS over states <b>(cell, breaks left)</b>, keeping for each cell the most breaks left seen so far.</p>`,

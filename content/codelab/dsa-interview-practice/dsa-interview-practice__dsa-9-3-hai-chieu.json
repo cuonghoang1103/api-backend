@@ -1397,7 +1397,17 @@
               "vi": "Vòng quanh bàn ⇒ 2"
             },
             "goi": "gridPaths([\"...\",\".#.\",\"...\"])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  "...",
+                  ".#.",
+                  "..."
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1405,7 +1415,16 @@
               "vi": "Chỉ xuống rồi sang phải ⇒ 1"
             },
             "goi": "gridPaths([\".#\",\"..\"])",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  ".#",
+                  ".."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1413,7 +1432,16 @@
               "vi": "Ô đầu là bàn ⇒ 0"
             },
             "goi": "gridPaths([\"#.\",\"..\"])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "#.",
+                  ".."
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1422,7 +1450,15 @@
             },
             "goi": "gridPaths([\".\"])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1431,7 +1467,16 @@
             },
             "goi": "gridPaths([\".#..\",\"....\"])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ".#..",
+                  "...."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1440,7 +1485,17 @@
             },
             "goi": "gridPaths([\"..\",\"#.\",\"..\"])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "..",
+                  "#.",
+                  ".."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1449,7 +1504,17 @@
             },
             "goi": "gridPaths([\"....\",\"....\",\"...#\"])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "....",
+                  "....",
+                  "...#"
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1458,7 +1523,22 @@
             },
             "goi": "gridPaths([\".........\",\".#...#...\",\"...#.....\",\".....#...\",\"..#......\",\".........\",\"....#..#.\",\".........\"])",
             "mongDoi": 251,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ".........",
+                  ".#...#...",
+                  "...#.....",
+                  ".....#...",
+                  "..#......",
+                  ".........",
+                  "....#..#.",
+                  "........."
+                ]
+              ],
+              "mong": 251
+            }
           },
           {
             "moTa": {
@@ -1467,7 +1547,13 @@
             },
             "goi": "gridPaths([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1478,9 +1564,25 @@
             "mongDoi": [
               877136148,
               0
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "gridPaths",
+          "kieu": "(string[] grid) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int gridPaths(String[] grid) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def gridPaths(self, grid: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1578,7 +1680,14 @@
               "vi": "Hai lần thay (hoặc xoá + chèn) ⇒ 2"
             },
             "goi": "editDistance(\"gti\", \"git\")",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "gti",
+                "git"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1586,7 +1695,14 @@
               "vi": "⇒ 5"
             },
             "goi": "editDistance(\"intention\", \"execution\")",
-            "mongDoi": 5
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                "intention",
+                "execution"
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -1594,7 +1710,14 @@
               "vi": "Ba lần chèn"
             },
             "goi": "editDistance(\"\", \"npm\")",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                "",
+                "npm"
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1603,7 +1726,14 @@
             },
             "goi": "editDistance(\"ls\", \"\")",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "ls",
+                ""
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1612,7 +1742,14 @@
             },
             "goi": "editDistance(\"cat\", \"cut\")",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "cat",
+                "cut"
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1621,7 +1758,14 @@
             },
             "goi": "editDistance(\"docker\", \"docker\")",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "docker",
+                "docker"
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1630,7 +1774,14 @@
             },
             "goi": "editDistance(\"kubectl\", \"kubeclt\")",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "kubectl",
+                "kubeclt"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1639,7 +1790,14 @@
             },
             "goi": "editDistance(\"sunday\", \"saturday\")",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "sunday",
+                "saturday"
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1648,7 +1806,14 @@
             },
             "goi": "editDistance(\"abcdef\", \"azced\")",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "abcdef",
+                "azced"
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1660,9 +1825,25 @@
               1051,
               1000,
               2000
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "editDistance",
+          "kieu": "(string a, string b) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int editDistance(String a, String b) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def editDistance(self, a: str, b: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1760,7 +1941,14 @@
               "vi": "Chọn 2 trong 3 chữ b ⇒ 3"
             },
             "goi": "countSubsequences(\"rabbbit\", \"rabbit\")",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                "rabbbit",
+                "rabbit"
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1768,7 +1956,14 @@
               "vi": "⇒ 5"
             },
             "goi": "countSubsequences(\"babgbag\", \"bag\")",
-            "mongDoi": 5
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                "babgbag",
+                "bag"
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -1776,7 +1971,14 @@
               "vi": "Từ rỗng ⇒ 1"
             },
             "goi": "countSubsequences(\"abc\", \"\")",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                "abc",
+                ""
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1785,7 +1987,14 @@
             },
             "goi": "countSubsequences(\"\", \"a\")",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "",
+                "a"
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1794,7 +2003,14 @@
             },
             "goi": "countSubsequences(\"a\", \"aa\")",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "a",
+                "aa"
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1803,7 +2019,14 @@
             },
             "goi": "countSubsequences(\"aaaa\", \"aa\")",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "aaaa",
+                "aa"
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1812,7 +2035,14 @@
             },
             "goi": "countSubsequences(\"plagiarism\", \"pism\")",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "plagiarism",
+                "pism"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1821,7 +2051,14 @@
             },
             "goi": "countSubsequences(\"xyzxyzxyz\", \"xyz\")",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "xyzxyzxyz",
+                "xyz"
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -1830,7 +2067,14 @@
             },
             "goi": "countSubsequences(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\", \"abcabcabc\")",
             "mongDoi": 3124550,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+                "abcabcabc"
+              ],
+              "mong": 3124550
+            }
           },
           {
             "moTa": {
@@ -1842,9 +2086,25 @@
               465301214,
               360937507,
               13123110
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countSubsequences",
+          "kieu": "(string text, string word) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int countSubsequences(String text, String word) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countSubsequences(self, text: str, word: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

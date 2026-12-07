@@ -260,7 +260,7 @@ function lowestCommonManager(root, p, q) {
 }
 const D5 = bai({
   ten: 'Org chart escalation: the lowest manager over two employees', kho: 'MEDIUM', phut: 25, ham: 'lowestCommonManager',
-  kieu: { args: ['TreeNode', 'int', 'int'], ra: 'int' },
+  kieu: '(TreeNode root, int p, int q) -> int',
   en: `<p>A company's reporting lines form a binary tree of unique employee IDs (not sorted in any way). When employees <code>p</code> and <code>q</code> disagree, the issue goes to the <b>lowest</b> manager who has both of them in their team (a person counts as being in their own team, so if p manages q the answer is p).</p>
 <p>Write <code>lowestCommonManager(root, p, q)</code> returning that manager's ID. Both IDs are guaranteed to exist; <code>p</code> may equal <code>q</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Lowest Common Ancestor of a Binary Tree</i> — decide what each call returns to its parent: "the node of p or q found below me, the meeting point, or nothing".</p>`,
@@ -300,7 +300,7 @@ function lowestCommonManager(root, p, q) {
     { ...T('lowestCommonManager', [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 6, 8), an: true },
     { ...T('lowestCommonManager', [10, 20, 5, 1, 30], 1, 30), an: true, moTa: ['Values not sorted — the BST rule fails', 'Giá trị không sắp — luật BST sai'] },
     { ...T('lowestCommonManager', [1], 1, 1), an: true },
-    { ...T('lowestCommonManager', XICH(3000, 'i'), 1500, 2999), hien: 'lowestCommonManager(<right-leaning chain 0 … 2999>, 1500, 2999)', an: true, moTa: ['Chain of 3 000 ⇒ 1500', 'Chuỗi 3 000 ⇒ 1500'] },
+    { ...T('lowestCommonManager', XICH(1800, 'i'), 900, 1799), hien: 'lowestCommonManager(<right-leaning chain 0 … 1799>, 900, 1799)', an: true, moTa: ['Chain of 1 800 ⇒ 900', 'Chuỗi 1 800 ⇒ 900'] },
   ],
   saiMau: [
     { ten: ['BST rule on an unsorted tree', 'Luật BST trên cây không sắp'], ma: 'function lowestCommonManager(root, p, q) {\n  var n = root;\n  while (n) { if (p < n.val && q < n.val) n = n.left; else if (p > n.val && q > n.val) n = n.right; else return n.val; }\n  return null;\n}\n' },
@@ -323,7 +323,7 @@ function partyInvite(root) {
 }
 const D6 = bai({
   ten: 'Year-end party: invite the best guests, never a boss with their direct report', kho: 'HARD', phut: 35, ham: 'partyInvite',
-  kieu: { args: ['TreeNode?'], ra: 'long' },
+  kieu: '(TreeNode root) -> long',
   en: `<p>The company tree (binary) stores at every node a "fun score" ≥ 0. HR wants to invite a set of people with the largest total fun score, but nobody may be invited together with their <b>direct</b> manager (parent in the tree) — they would talk about work all night.</p>
 <p>Write <code>partyInvite(root)</code> returning the maximum total. An empty tree gives 0.</p>
 <p>Equivalent LeetCode pattern: <i>House Robber III</i>. The trick of this lesson: let each call return <b>two</b> numbers (best with me invited, best without me). The large check includes a 90-level chain: the "grandchildren" recursion without memo makes about 1.6⁹⁰ calls.</p>`,

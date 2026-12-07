@@ -11,7 +11,7 @@ function tileWays(n) {
 }
 const F1 = bai({
   ten: 'Dorm corridor: count the ways to lay 2 × 1 tiles', kho: 'EASY', phut: 15, ham: 'tileWays',
-  kieu: { args: ['int'], ra: 'int' },
+  kieu: '(int n) -> int',
   en: `<p>The dorm is re-tiling a corridor that is 2 units wide and <code>n</code> units long, using 2 × 1 tiles. A tile can be laid <b>vertically</b> (covering one column of both rows) or <b>horizontally</b> (two horizontal tiles stacked cover a 2 × 2 block).</p>
 <p>Write <code>tileWays(n)</code> returning the number of different tilings, <b>modulo 1 000 000 007</b>. <code>n = 0</code> has exactly one tiling (nothing to do).</p>
 <p>Equivalent LeetCode pattern: <i>Climbing Stairs</i> / <i>Fibonacci Number</i> in disguise — say the state, the transition, the base case and the order before coding. The large check is n = 1 000 000.</p>`,
@@ -77,7 +77,7 @@ function payOrders(n, coins) {
 }
 const F2 = bai({
   ten: 'Vending machine: in how many orders can you insert the coins?', kho: 'EASY', phut: 20, ham: 'payOrders',
-  kieu: { args: ['int', 'int[]'], ra: 'int' },
+  kieu: '(int n, int[] coins) -> int',
   en: `<p>The vending machine in the library lobby accepts coins of the values in <code>coins</code> (distinct, unlimited supply). A drink costs <code>n</code>. Inserting 1 then 2 is a <b>different</b> order from 2 then 1 — the machine logs the sequence.</p>
 <p>Write <code>payOrders(n, coins)</code> returning the number of sequences of coins whose sum is exactly <code>n</code>, <b>modulo 1 000 000 007</b>. <code>n = 0</code> has one sequence (insert nothing).</p>
 <p>Two traps from the lesson live here. Many amounts can have <b>0</b> ways (e.g. odd amounts with only even coins), so a memo that tests <code>if (memo[s])</code> recomputes them forever; and the large check is n = 100 000, deeper than the call stack allows for top-down recursion.</p>`,
@@ -146,7 +146,7 @@ function bestExchange(n) {
 }
 const F3 = bai({
   ten: 'Campus token exchange: keep the token or split it?', kho: 'MEDIUM', phut: 25, ham: 'bestExchange',
-  kieu: { args: ['long'], ra: 'long' },
+  kieu: '(long n) -> long',
   en: `<p>At the spring festival, a game token worth <code>x</code> points can be exchanged at a booth for three tokens worth <code>⌊x/2⌋</code>, <code>⌊x/3⌋</code> and <code>⌊x/4⌋</code> points — and each of those can be exchanged again, as often as you like. At the end you cash in your tokens for points.</p>
 <p>Write <code>bestExchange(n)</code> returning the maximum number of points obtainable from one token worth <code>n</code>.</p>
 <p>The value can be up to 10⁹, so a table indexed by value is impossible, and plain recursion makes about n¹·⁰⁸ calls. Only a few thousand distinct values are ever reached — memoise them in a <code>Map</code>.</p>`,
@@ -214,7 +214,7 @@ function minEnergy(heights, k) {
 }
 const F4 = bai({
   ten: 'Hiking trail: the least tiring way across the stepping stones', kho: 'MEDIUM', phut: 25, ham: 'minEnergy',
-  kieu: { args: ['int[]', 'int'], ra: 'long' },
+  kieu: '(int[] heights, int k) -> long',
   en: `<p>On the FPT camping trip, a student crosses a stream on stepping stones of heights <code>heights[0 … n−1]</code>, starting on stone 0 and ending on stone <code>n − 1</code>. From stone i they can jump forward to any of the next <code>k</code> stones (i + 1 … i + k). A jump from i to j costs <code>|heights[i] − heights[j]|</code> energy.</p>
 <p>Write <code>minEnergy(heights, k)</code> returning the least total energy needed. With one stone (or none) the answer is 0.</p>
 <p>Equivalent pattern: the classic "Frog jump with k steps" (AtCoder DP contest style). Large check: n = 50 000, k = 60.</p>`,
@@ -284,7 +284,7 @@ function fewestDays(n) {
 }
 const F5 = bai({
   ten: 'Print queue: the fewest days to clear every document', kho: 'HARD', phut: 35, ham: 'fewestDays',
-  kieu: { args: ['long'], ra: 'int' },
+  kieu: '(long n) -> int',
   en: `<p>The faculty print shop has a queue of <code>n</code> documents. Each day it does exactly <b>one</b> of these:</p>
 <ul><li>print 1 document;</li><li>if the queue size is divisible by 2, print half of the queue;</li><li>if the queue size is divisible by 3, print two thirds of the queue.</li></ul>
 <p>Write <code>fewestDays(n)</code> returning the minimum number of days to empty the queue. <code>n</code> can be up to 2·10⁹.</p>

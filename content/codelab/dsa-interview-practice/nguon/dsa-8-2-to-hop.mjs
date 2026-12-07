@@ -18,7 +18,7 @@ function teamPicks(names, k) {
 }
 const C1 = bai({
   ten: 'SWP391 teams: every way to pick k members', kho: 'EASY', phut: 15, ham: 'teamPicks',
-  kieu: { args: ['string[]', 'int'], ra: 'string[][]' },
+  kieu: '(string[] names, int k) -> string[][]',
   en: `<p>A lecturer wants to see every possible SWP391 team of exactly <code>k</code> students drawn from a list of volunteers <code>names</code> (all names distinct). A team is a <b>set</b> — the order inside it does not matter — so it is written with its members in the same order as in <code>names</code>.</p>
 <p>Write <code>teamPicks(names, k)</code> returning every team, listed in lexicographic order of the members' <b>positions</b> in <code>names</code> (the team using positions <code>[0, 1]</code> comes before <code>[0, 2]</code>, which comes before <code>[1, 2]</code>). <code>k = 0</code> gives one empty team; <code>k &gt; names.length</code> gives none.</p>
 <p>Equivalent LeetCode pattern: <i>Combinations</i>. The large check picks 27 of 30 students: there are only 4 060 teams, but a search that does not stop when too few students remain visits about a billion dead prefixes.</p>`,
@@ -91,7 +91,7 @@ function topUpPlans(cards, amount, maxCards) {
 }
 const C2 = bai({
   ten: 'Phone top-up: every card plan within the card limit', kho: 'MEDIUM', phut: 25, ham: 'topUpPlans',
-  kieu: { args: ['int[]', 'int', 'int'], ra: 'int[][]' },
+  kieu: '(int[] cards, int amount, int maxCards) -> int[][]',
   en: `<p>A convenience store near the dorm sells scratch cards of the face values in <code>cards</code> (thousand đồng, all distinct, in any order), with unlimited stock. A student wants to top up exactly <code>amount</code> using <b>at most</b> <code>maxCards</code> cards.</p>
 <p>Write <code>topUpPlans(cards, amount, maxCards)</code> returning every plan. A plan is a multiset of face values written in <b>non-decreasing</b> order; plans are listed in lexicographic order (compare numbers left to right). <code>amount = 0</code> has one plan: <code>[]</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Combination Sum</i> (with an extra length limit). The large check has cards 1 … 20, amount 100, at most 6 cards — enumerating every plan of any length and filtering at the end walks through tens of millions of plans.</p>`,
@@ -165,7 +165,7 @@ function uniqueRefunds(amounts, target) {
 }
 const C3 = bai({
   ten: 'Refund desk: distinct sets of receipts that add up exactly', kho: 'MEDIUM', phut: 25, ham: 'uniqueRefunds',
-  kieu: { args: ['int[]', 'int'], ra: 'int[][]' },
+  kieu: '(int[] amounts, int target) -> int[][]',
   en: `<p>The canteen owes a student exactly <code>target</code> thousand đồng and pays it back by handing over some of the unused meal receipts in <code>amounts</code> (each receipt can be handed over at most once; several receipts can have the same value).</p>
 <p>Write <code>uniqueRefunds(amounts, target)</code> returning every <b>distinct</b> way, as a multiset of values: two ways that use different receipts with the same values count once. Write each way in non-decreasing order and list them in lexicographic order. <code>target = 0</code> has one way: <code>[]</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Combination Sum II</i>. The large check has forty 1 000 đ receipts and ten 5 000 đ receipts with target 25: only 6 distinct answers, but more than 10¹¹ ways to choose actual receipts.</p>`,
@@ -230,7 +230,7 @@ function sessionLogs(n, maxDepth) {
 }
 const C4 = bai({
   ten: 'Nested study sessions: every valid log with a depth limit', kho: 'MEDIUM', phut: 25, ham: 'sessionLogs',
-  kieu: { args: ['int', 'int'], ra: 'string[]' },
+  kieu: '(int n, int maxDepth) -> string[]',
   en: `<p>A study-timer app logs <code>(</code> when a focus session starts and <code>)</code> when the most recent open session ends. Sessions can nest (a short "review" session inside a long one), but the app only allows at most <code>maxDepth</code> sessions open at the same time.</p>
 <p>Write <code>sessionLogs(n, maxDepth)</code> returning every valid log of exactly <code>n</code> sessions: <code>n</code> opens and <code>n</code> closes, never closing more than is open, and never more than <code>maxDepth</code> open at once. Return them in ascending string order (<code>(</code> sorts before <code>)</code>). <code>n = 0</code> gives <code>[""]</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Generate Parentheses</i> with an extra depth bound. The large check is n = 18, depth ≤ 2: 131 072 logs, while there are 477 million balanced logs of that length.</p>`,
@@ -303,7 +303,7 @@ function ipCandidates(s) {
 }
 const C5 = bai({
   ten: 'Network lab: put the dots back into an IP address', kho: 'MEDIUM', phut: 20, ham: 'ipCandidates',
-  kieu: { args: ['string'], ra: 'string[]' },
+  kieu: '(string s) -> string[]',
   en: `<p>In the networking lab a student copied the IPv4 address of a router into their notebook but forgot the dots: only the digit string <code>s</code> remains. An IPv4 address is four numbers <b>0 … 255</b> joined by dots; a number has no leading zero unless it is exactly <code>0</code> (<code>0</code> is fine, <code>01</code> and <code>00</code> are not).</p>
 <p>Write <code>ipCandidates(s)</code> returning every address that uses <b>all</b> the digits of <code>s</code> in order, sorted in ascending string order. If none exists, return <code>[]</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Restore IP Addresses</i> — the same "the choice is where the piece ends" idea as palindrome partitioning in the lesson.</p>`,
@@ -388,7 +388,7 @@ function teamSplits(n, size, rivals) {
 }
 const C6 = bai({
   ten: 'Lab groups: count the splits with no rivals together', kho: 'HARD', phut: 40, ham: 'teamSplits',
-  kieu: { args: ['int', 'int', 'int[][]'], ra: 'int' },
+  kieu: '(int n, int size, int[][] rivals) -> int',
   en: `<p>A lab class of <code>n</code> students (numbered <code>0 … n−1</code>) must be split into groups of exactly <code>size</code> students each. Some pairs in <code>rivals</code> refuse to work together, so they may not be in the same group. Groups are <b>not numbered</b>: the split {{0,1},{2,3}} is the same as {{2,3},{1,0}}.</p>
 <p>Write <code>teamSplits(n, size, rivals)</code> returning the number of different splits. If <code>n</code> is not divisible by <code>size</code>, return 0. <code>n = 0</code> has exactly one (empty) split.</p>
 <p>The heart of the problem is the lesson's hardest knob — avoiding answers that differ only by order — applied to groups instead of single values. The large check has 15 students in groups of 3 (up to 1 401 400 splits): labelling the groups and dividing by 5! at the end does 120 times too much work.</p>`,

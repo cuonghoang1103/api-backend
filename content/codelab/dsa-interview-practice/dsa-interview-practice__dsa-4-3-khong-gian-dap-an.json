@@ -886,7 +886,19 @@
               "vi": "Tốc độ 4 ⇒ 1 + 2 + 2 + 3 = 8 giờ"
             },
             "goi": "printSpeed([3,6,7,11], 8)",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  3,
+                  6,
+                  7,
+                  11
+                ],
+                8
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -894,7 +906,20 @@
               "vi": "Mỗi đơn một giờ ⇒ 30"
             },
             "goi": "printSpeed([30,11,23,4,20], 5)",
-            "mongDoi": 30
+            "mongDoi": 30,
+            "du": {
+              "args": [
+                [
+                  30,
+                  11,
+                  23,
+                  4,
+                  20
+                ],
+                5
+              ],
+              "mong": 30
+            }
           },
           {
             "moTa": {
@@ -902,7 +927,20 @@
               "vi": "Dư một giờ ⇒ 23"
             },
             "goi": "printSpeed([30,11,23,4,20], 6)",
-            "mongDoi": 23
+            "mongDoi": 23,
+            "du": {
+              "args": [
+                [
+                  30,
+                  11,
+                  23,
+                  4,
+                  20
+                ],
+                6
+              ],
+              "mong": 23
+            }
           },
           {
             "moTa": {
@@ -911,7 +949,16 @@
             },
             "goi": "printSpeed([1], 1)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1
+                ],
+                1
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -920,7 +967,16 @@
             },
             "goi": "printSpeed([1001], 2)",
             "mongDoi": 501,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1001
+                ],
+                2
+              ],
+              "mong": 501
+            }
           },
           {
             "moTa": {
@@ -929,7 +985,19 @@
             },
             "goi": "printSpeed([5,5,5,5], 1000)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                1000
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -938,7 +1006,18 @@
             },
             "goi": "printSpeed([9,9,9], 7)",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9,
+                  9,
+                  9
+                ],
+                7
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -947,7 +1026,20 @@
             },
             "goi": "printSpeed([7,1,7,1,7], 7)",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  1,
+                  7,
+                  1,
+                  7
+                ],
+                7
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -959,9 +1051,25 @@
               999999879,
               239084184,
               47098
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "printSpeed",
+          "kieu": "(int[] pages, int hours) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int printSpeed(int[] pages, int hours) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def printSpeed(self, pages: List[int], hours: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1059,7 +1167,20 @@
               "vi": "1, 4, 7 ⇒ 3"
             },
             "goi": "placeAccessPoints([1,2,3,4,7], 3)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  7
+                ],
+                3
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1067,7 +1188,21 @@
               "vi": "Hai bộ: hai đầu ⇒ 999 999 999"
             },
             "goi": "placeAccessPoints([5,4,3,2,1,1000000000], 2)",
-            "mongDoi": 999999999
+            "mongDoi": 999999999,
+            "du": {
+              "args": [
+                [
+                  5,
+                  4,
+                  3,
+                  2,
+                  1,
+                  1000000000
+                ],
+                2
+              ],
+              "mong": 999999999
+            }
           },
           {
             "moTa": {
@@ -1075,7 +1210,18 @@
               "vi": "Đầu vào chưa sắp, dùng mọi ổ ⇒ 3"
             },
             "goi": "placeAccessPoints([9,1,4], 3)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  9,
+                  1,
+                  4
+                ],
+                3
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1084,7 +1230,17 @@
             },
             "goi": "placeAccessPoints([0,10], 2)",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10
+                ],
+                2
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -1093,7 +1249,20 @@
             },
             "goi": "placeAccessPoints([1,2,8,4,9], 3)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  8,
+                  4,
+                  9
+                ],
+                3
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1102,7 +1271,21 @@
             },
             "goi": "placeAccessPoints([0,3,6,9,12,15], 4)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  3,
+                  6,
+                  9,
+                  12,
+                  15
+                ],
+                4
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1111,7 +1294,21 @@
             },
             "goi": "placeAccessPoints([100,101,102,200,201,300], 4)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  100,
+                  101,
+                  102,
+                  200,
+                  201,
+                  300
+                ],
+                4
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1120,7 +1317,25 @@
             },
             "goi": "placeAccessPoints([0,1,2,3,4,5,6,7,8,9], 10)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                10
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1133,9 +1348,25 @@
               20397942,
               189698,
               true
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "placeAccessPoints",
+          "kieu": "(int[] positions, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int placeAccessPoints(int[] positions, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def placeAccessPoints(self, positions: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1234,7 +1465,15 @@
               "vi": "1 2 2 3 3 4 6 6 9 ⇒ 3"
             },
             "goi": "kthInTable(3, 3, 5)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                3,
+                3,
+                5
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1242,7 +1481,15 @@
               "vi": "Ô lớn nhất ⇒ 6"
             },
             "goi": "kthInTable(2, 3, 6)",
-            "mongDoi": 6
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                2,
+                3,
+                6
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1250,7 +1497,15 @@
               "vi": "Bảng 1 × 1"
             },
             "goi": "kthInTable(1, 1, 1)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                1,
+                1,
+                1
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1259,7 +1514,15 @@
             },
             "goi": "kthInTable(3, 3, 1)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                3,
+                1
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1268,7 +1531,15 @@
             },
             "goi": "kthInTable(3, 3, 9)",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                3,
+                9
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -1277,7 +1548,15 @@
             },
             "goi": "kthInTable(4, 4, 7)",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                4,
+                7
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1286,7 +1565,15 @@
             },
             "goi": "kthInTable(1, 50, 37)",
             "mongDoi": 37,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                50,
+                37
+              ],
+              "mong": 37
+            }
           },
           {
             "moTa": {
@@ -1295,7 +1582,15 @@
             },
             "goi": "kthInTable(45, 12, 300)",
             "mongDoi": 133,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                45,
+                12,
+                300
+              ],
+              "mong": 133
+            }
           },
           {
             "moTa": {
@@ -1304,7 +1599,15 @@
             },
             "goi": "kthInTable(100, 100, 5000)",
             "mongDoi": 1917,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                100,
+                100,
+                5000
+              ],
+              "mong": 1917
+            }
           },
           {
             "moTa": {
@@ -1316,9 +1619,25 @@
               168028638,
               2855354,
               4
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "kthInTable",
+          "kieu": "(int m, int n, long k) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long kthInTable(int m, int n, long k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def kthInTable(self, m: int, n: int, k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

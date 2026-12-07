@@ -22,7 +22,7 @@ function seatings(n, chatty) {
 }
 const N1 = bai({
   ten: 'Exam hall row: seat everyone, no chatty pair side by side', kho: 'EASY', phut: 20, ham: 'seatings',
-  kieu: { args: ['int', 'int[][]'], ra: 'long' },
+  kieu: '(int n, int[][] chatty) -> long',
   en: `<p>An invigilator seats <code>n</code> students (<code>0 … n−1</code>) in one row of <code>n</code> chairs. Each pair <code>[a, b]</code> in <code>chatty</code> are friends who whisper during exams, so they must not sit in <b>adjacent</b> chairs.</p>
 <p>Write <code>seatings(n, chatty)</code> returning the number of different seatings (orderings of all students along the row) that respect every pair. <code>n = 0</code> has one (empty) seating.</p>
 <p>The large check has 13 students where almost every pair is chatty: 13! ≈ 6.2·10⁹ orderings exist, but only prefixes with no chatty neighbours are worth extending — check each new student against the one just placed, before going deeper.</p>`,
@@ -96,7 +96,7 @@ function proctorPlacements(n, blocked) {
 }
 const N2 = bai({
   ten: 'Exam hall proctors: count placements that watch every line', kho: 'MEDIUM', phut: 25, ham: 'proctorPlacements',
-  kieu: { args: ['int', 'int[][]'], ra: 'int' },
+  kieu: '(int n, int[][] blocked) -> int',
   en: `<p>A square exam hall has an <code>n × n</code> grid of standing spots. The faculty places exactly <code>n</code> proctors so that no two of them watch the same line: no two in the same row, the same column, or the same diagonal (either direction). Some spots in <code>blocked</code> (<code>[row, col]</code>) hold a pillar or a projector and cannot be used.</p>
 <p>Write <code>proctorPlacements(n, blocked)</code> returning the number of valid placements. <code>n = 0</code> gives 1.</p>
 <p>Equivalent LeetCode pattern: <i>N-Queens II</i> with forbidden cells. The large check is n = 11 (2 680 placements): checking the board only when all 11 proctors are placed means 11¹¹ ≈ 2.9·10¹¹ boards.</p>`,
@@ -174,7 +174,7 @@ function wordOnBoard(board, word) {
 }
 const N3 = bai({
   ten: 'English club crossword: is the word hidden on the board?', kho: 'MEDIUM', phut: 25, ham: 'wordOnBoard',
-  kieu: { args: ['string[]', 'string'], ra: 'bool' },
+  kieu: '(string[] board, string word) -> bool',
   en: `<p>The English club prints a letter grid <code>board</code> (an array of equal-length strings) and asks whether a <code>word</code> can be traced on it: start on any cell, move up/down/left/right to a neighbouring cell for each next letter, and never use the same cell twice within one word.</p>
 <p>Write <code>wordOnBoard(board, word)</code> returning <code>true</code> or <code>false</code>. The empty word is always found.</p>
 <p>Equivalent LeetCode pattern: <i>Word Search</i>. The large checks use a 7 × 7 board full of <code>a</code> and words such as <code>aaa…ab</code> (20 a's then b): without first comparing letter counts, the search tries hundreds of millions of paths before giving up.</p>`,
@@ -255,7 +255,7 @@ function minMakespan(jobs, k) {
 }
 const N4 = bai({
   ten: 'Render farm: split the jobs so the busiest machine finishes earliest', kho: 'HARD', phut: 40, ham: 'minMakespan',
-  kieu: { args: ['int[]', 'int'], ra: 'long' },
+  kieu: '(int[] jobs, int k) -> long',
   en: `<p>The multimedia lab must render <code>jobs</code> (each a number of seconds) on <code>k</code> identical machines. Every job runs entirely on one machine; a machine runs its jobs one after another. The lab is done when the <b>busiest</b> machine is done.</p>
 <p>Write <code>minMakespan(jobs, k)</code> returning the smallest possible finishing time (the minimum over all assignments of the largest machine total). No jobs ⇒ 0.</p>
 <p>Equivalent LeetCode pattern: <i>Find Minimum Time to Finish All Jobs</i>. The large checks have 12 jobs on 4–6 machines: 6¹² ≈ 2·10⁹ assignments. You need branch and bound — abandon a branch whose machine already reaches the best answer known — plus "machines with equal load are interchangeable".</p>`,
@@ -350,7 +350,7 @@ function solveSudoku(rows) {
 const HARD_PUZ = ['.........', '.....3.85', '..1.2....', '...5.7...', '..4...1..', '.9.......', '5......73', '..2.1....', '....4...9'];
 const N5 = bai({
   ten: 'Student newspaper Sudoku: fill the puzzle, fast', kho: 'HARD', phut: 45, ham: 'solveSudoku',
-  kieu: { args: ['string[]'], ra: 'string[]' },
+  kieu: '(string[] rows) -> string[]',
   en: `<p>The student newspaper prints a Sudoku every week and wants a solver to check the puzzles before printing. <code>rows</code> is 9 strings of 9 characters: a digit <code>1</code>–<code>9</code> or <code>.</code> for an empty cell. Fill the grid so every row, every column and every 3 × 3 box contains each digit exactly once.</p>
 <p>Write <code>solveSudoku(rows)</code> returning the filled grid as 9 strings, or <code>[]</code> if the puzzle has no solution (including when the given digits already clash). All test puzzles with a solution have exactly one.</p>
 <p>Equivalent LeetCode pattern: <i>Sudoku Solver</i>. The large check contains puzzles built to defeat "fill cells top-left to bottom-right": that order needs over 10⁸ steps on them. Always fill the empty cell with the <b>fewest</b> legal digits next (MRV), and keep row/column/box digits in bitmasks.</p>`,

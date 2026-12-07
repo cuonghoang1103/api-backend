@@ -12,7 +12,7 @@ function bestSegment(profits) {
 }
 const R1 = bai({
   ten: 'Canteen stall: the most profitable run of consecutive days', kho: 'EASY', phut: 15, ham: 'bestSegment',
-  kieu: { args: ['int[]'], ra: 'long' },
+  kieu: '(int[] profits) -> long',
   en: `<p>A student runs a snack stall in the canteen; <code>profits[i]</code> is the profit (possibly negative) of day <code>i</code>. For a pitch to the student union they want to quote the best <b>consecutive</b> stretch of days: the largest possible sum of a non-empty contiguous segment.</p>
 <p>Write <code>bestSegment(profits)</code> returning that sum. The segment must contain at least one day, so if every day lost money the answer is the smallest loss.</p>
 <p>Equivalent LeetCode pattern: <i>Maximum Subarray</i> — the "ending here" family of states. Large check: 500 000 days.</p>`,
@@ -77,7 +77,7 @@ function textbookProfit(prices, fee) {
 }
 const R2 = bai({
   ten: 'Second-hand textbooks: trade with a fee per sale', kho: 'MEDIUM', phut: 25, ham: 'textbookProfit',
-  kieu: { args: ['int[]', 'int'], ra: 'long' },
+  kieu: '(int[] prices, int fee) -> long',
   en: `<p>A student trades one popular textbook on the university's second-hand group. <code>prices[i]</code> is the price on day <code>i</code>. They can hold <b>at most one copy</b> at a time: buy a copy, later sell it, buy again later, and so on (buying and selling on the same day is pointless). Every <b>sale</b> costs a platform fee of <code>fee</code>.</p>
 <p>Write <code>textbookProfit(prices, fee)</code> returning the maximum total profit (0 if no trade is worth it).</p>
 <p>Equivalent LeetCode pattern: <i>Best Time to Buy and Sell Stock with Transaction Fee</i> — a two-state machine (holding / not holding), the sibling of the lesson's cooldown example. Large check: 200 000 days.</p>`,
@@ -147,7 +147,7 @@ function countSquareSpots(grid) {
 }
 const R3 = bai({
   ten: 'Poster wall: count every square spot that is completely free', kho: 'MEDIUM', phut: 25, ham: 'countSquareSpots',
-  kieu: { args: ['string[]'], ra: 'long' },
+  kieu: '(string[] grid) -> long',
   en: `<p>The student union maps the notice wall as a grid: <code>grid[r][c]</code> is <code>'1'</code> if that tile is free and <code>'0'</code> if something is already pinned there. A square poster of any side length k ≥ 1 can go on any k × k block of free tiles.</p>
 <p>Write <code>countSquareSpots(grid)</code> returning the number of such blocks (all sizes, all positions; overlapping blocks count separately).</p>
 <p>Equivalent LeetCode pattern: <i>Count Square Submatrices with All Ones</i> — the lesson's Maximal Square state, summed instead of maximised. Large check: an 800 × 800 wall.</p>`,
@@ -215,7 +215,7 @@ function fewestHashtagWords(tag, words) {
 }
 const R4 = bai({
   ten: 'Hashtag reader: split it into the fewest dictionary words', kho: 'MEDIUM', phut: 25, ham: 'fewestHashtagWords',
-  kieu: { args: ['string', 'string[]'], ra: 'int' },
+  kieu: '(string tag, string[] words) -> int',
   en: `<p>A screen reader for the university's social page must read hashtags such as <code>#codelabfptu</code> aloud, so it splits the tag (without the <code>#</code>) into words from a dictionary <code>words</code>. Fewer words sound more natural.</p>
 <p>Write <code>fewestHashtagWords(tag, words)</code> returning the minimum number of dictionary words whose concatenation is exactly <code>tag</code> (words may repeat), or <code>-1</code> if the tag cannot be split. The empty tag needs 0 words.</p>
 <p>Equivalent LeetCode pattern: <i>Word Break</i>, minimisation variant — a prefix state on a string. Large check: a 3 000-character tag of <code>a</code>'s ending in <code>b</code> with dictionary <code>a, aa, …</code>: recursion without memo explodes; greedy "longest word first" is wrong.</p>`,
@@ -283,7 +283,7 @@ function stackBoxes(boxes) {
 }
 const R5 = bai({
   ten: 'Moving out of the dorm: the longest chain of nesting boxes', kho: 'HARD', phut: 35, ham: 'stackBoxes',
-  kieu: { args: ['int[][]'], ra: 'int' },
+  kieu: '(int[][] boxes) -> int',
   en: `<p>Moving out at the end of the semester, a student wants to pack boxes inside each other to save space. Box <code>[w, h]</code> fits inside box <code>[W, H]</code> iff <code>w &lt; W</code> <b>and</b> <code>h &lt; H</code> (strictly; boxes cannot be rotated).</p>
 <p>Write <code>stackBoxes(boxes)</code> returning the largest number of boxes that can be nested one inside another in a single chain.</p>
 <p>Equivalent LeetCode pattern: <i>Russian Doll Envelopes</i> — a Longest Increasing Subsequence in disguise. Large check: 100 000 boxes, so the O(n²) LIS is too slow; you need the O(n log n) "tails" method plus the right sort for equal widths.</p>`,
@@ -360,7 +360,7 @@ function minMergeCost(sizes) {
 }
 const R6 = bai({
   ten: 'Lecture recordings: merge adjacent clips at the lowest cost', kho: 'HARD', phut: 40, ham: 'minMergeCost',
-  kieu: { args: ['int[]'], ra: 'long' },
+  kieu: '(int[] sizes) -> long',
   en: `<p>A lecture was recorded as <code>n</code> consecutive clips of sizes <code>sizes[0 … n−1]</code> (MB). The video tool can only merge two <b>adjacent</b> clips at a time, and merging clips of sizes x and y costs x + y (it re-encodes both) and produces one clip of size x + y in their place. Repeat until one file remains.</p>
 <p>Write <code>minMergeCost(sizes)</code> returning the minimum total cost. Zero or one clip costs 0.</p>
 <p>This looks like lesson 6.1's "merge log files" (heap, any two files) — but the adjacency rule breaks the greedy: the right state is an interval <code>[l, r]</code> and the choice is where the last merge splits it. Equivalent LeetCode pattern: <i>Minimum Cost to Merge Stones</i> with K = 2.</p>`,

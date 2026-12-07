@@ -211,7 +211,7 @@ function decodeWays(s) {
 }
 const P4 = bai({
   ten: 'Old SMS code: in how many ways can the digits be read as letters?', kho: 'MEDIUM', phut: 20, ham: 'decodeWays',
-  kieu: { args: ['string'], ra: 'int' },
+  kieu: '(string s) -> int',
   en: `<p>A student found an old phone where messages were typed with the code A = 1, B = 2, …, Z = 26 and the separators were lost, leaving only the digit string <code>s</code>. A letter uses one digit (1–9) or two digits (10–26); a piece may not start with 0, so <code>"06"</code> is not a letter.</p>
 <p>Write <code>decodeWays(s)</code> returning the number of ways to read <code>s</code> as letters, <b>modulo 1 000 000 007</b>. The empty string has 1 reading.</p>
 <p>Equivalent LeetCode pattern: <i>Decode Ways</i>. Large check: a million digits.</p>`,
@@ -278,7 +278,7 @@ function fewestNotes(notes, amount) {
 }
 const P5 = bai({
   ten: 'Campus game tokens: pay exactly with the fewest tokens', kho: 'MEDIUM', phut: 20, ham: 'fewestNotes',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] notes, int amount) -> int',
   en: `<p>The campus arcade uses tokens of the values in <code>notes</code> (distinct, unlimited supply) — and the values are odd, like 1, 3 and 4. A game costs <code>amount</code>; pay exactly with as few tokens as possible.</p>
 <p>Write <code>fewestNotes(notes, amount)</code> returning the minimum number of tokens, or <code>-1</code> if the amount cannot be paid exactly. <code>amount = 0</code> needs 0 tokens.</p>
 <p>Equivalent LeetCode pattern: <i>Coin Change</i>. "Biggest token first" fails here (6 = 4 + 1 + 1 uses 3, but 3 + 3 uses 2) — lesson 9.5 shows why. Large check: amount 100 000.</p>`,
@@ -347,7 +347,7 @@ function longestBalanced(s) {
 }
 const P6 = bai({
   ten: 'Session log repair: the longest well-formed stretch', kho: 'HARD', phut: 35, ham: 'longestBalanced',
-  kieu: { args: ['string'], ra: 'int' },
+  kieu: '(string s) -> int',
   en: `<p>A study-timer app logs <code>(</code> when a session opens and <code>)</code> when it closes; a crash corrupted the log <code>s</code>. The engineers want the length of the longest <b>contiguous</b> stretch of the log that is well-formed on its own (every <code>)</code> closes an earlier <code>(</code> inside the stretch, and everything opened is closed).</p>
 <p>Write <code>longestBalanced(s)</code> returning that length (0 if none).</p>
 <p>Equivalent LeetCode pattern: <i>Longest Valid Parentheses</i>. State "ending here": <code>dp[i]</code> = length of the longest well-formed stretch ending exactly at i. Large check: 600 000 characters, including a long nested block — checking every start position is O(n²).</p>`,

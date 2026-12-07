@@ -1011,7 +1011,18 @@
               "vi": "4 khối"
             },
             "goi": "countDormBlocks([\"##..#\",\"#...#\",\"..#..\",\"....#\"])",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  "##..#",
+                  "#...#",
+                  "..#..",
+                  "....#"
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1019,7 +1030,16 @@
               "vi": "Chạm chéo ⇒ 2 khối"
             },
             "goi": "countDormBlocks([\"#.\",\".#\"])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  "#.",
+                  ".#"
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1027,7 +1047,15 @@
               "vi": "Không có nhà ⇒ 0"
             },
             "goi": "countDormBlocks([\"...\"])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "..."
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1036,7 +1064,13 @@
             },
             "goi": "countDormBlocks([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1045,7 +1079,15 @@
             },
             "goi": "countDormBlocks([\"#\"])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#"
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1054,7 +1096,17 @@
             },
             "goi": "countDormBlocks([\"###\",\"#.#\",\"###\"])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "###",
+                  "#.#",
+                  "###"
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1063,7 +1115,17 @@
             },
             "goi": "countDormBlocks([\"#.#.#\",\".#.#.\",\"#.#.#\"])",
             "mongDoi": 8,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#.#.#",
+                  ".#.#.",
+                  "#.#.#"
+                ]
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -1072,7 +1134,18 @@
             },
             "goi": "countDormBlocks([\"#...#\",\"#.#.#\",\"#.#.#\",\"###.#\"])",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#...#",
+                  "#.#.#",
+                  "#.#.#",
+                  "###.#"
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1083,9 +1156,25 @@
             "mongDoi": [
               1,
               106405
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countDormBlocks",
+          "kieu": "(string[] map) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int countDormBlocks(String[] map) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countDormBlocks(self, map: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1183,7 +1272,17 @@
               "vi": "4 phút"
             },
             "goi": "infectionMinutes([\"211\",\"110\",\"011\"])",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  "211",
+                  "110",
+                  "011"
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1191,7 +1290,17 @@
               "vi": "Máy góc dưới trái bị cô lập ⇒ -1"
             },
             "goi": "infectionMinutes([\"211\",\"011\",\"101\"])",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  "211",
+                  "011",
+                  "101"
+                ]
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1199,7 +1308,15 @@
               "vi": "Không có máy lành ⇒ 0"
             },
             "goi": "infectionMinutes([\"02\"])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "02"
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1208,7 +1325,13 @@
             },
             "goi": "infectionMinutes([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1217,7 +1340,15 @@
             },
             "goi": "infectionMinutes([\"1\"])",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "1"
+                ]
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1226,7 +1357,15 @@
             },
             "goi": "infectionMinutes([\"2111112\"])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "2111112"
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1235,7 +1374,19 @@
             },
             "goi": "infectionMinutes([\"21111\",\"00001\",\"11111\",\"10000\",\"11112\"])",
             "mongDoi": 8,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "21111",
+                  "00001",
+                  "11111",
+                  "10000",
+                  "11112"
+                ]
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -1244,7 +1395,18 @@
             },
             "goi": "infectionMinutes([\"2\",\"1\",\"1\",\"1\"])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "2",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1255,9 +1417,25 @@
             "mongDoi": [
               1998,
               -1
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "infectionMinutes",
+          "kieu": "(string[] grid) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int infectionMinutes(String[] grid) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def infectionMinutes(self, grid: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1356,7 +1534,20 @@
               "vi": "Phá một vách ⇒ 6 bước"
             },
             "goi": "robotBreakWalls([\"000\",\"110\",\"000\",\"011\",\"000\"], 1)",
-            "mongDoi": 6
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  "000",
+                  "110",
+                  "000",
+                  "011",
+                  "000"
+                ],
+                1
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1364,7 +1555,18 @@
               "vi": "Cần phá 2 vách ⇒ -1"
             },
             "goi": "robotBreakWalls([\"011\",\"111\",\"100\"], 1)",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  "011",
+                  "111",
+                  "100"
+                ],
+                1
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1372,7 +1574,16 @@
               "vi": "Đã ở đích ⇒ 0"
             },
             "goi": "robotBreakWalls([\"0\"], 0)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "0"
+                ],
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1381,7 +1592,18 @@
             },
             "goi": "robotBreakWalls([\"0110\",\"0110\",\"0000\"], 0)",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0110",
+                  "0110",
+                  "0000"
+                ],
+                0
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -1390,7 +1612,17 @@
             },
             "goi": "robotBreakWalls([\"01\",\"10\"], 0)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "01",
+                  "10"
+                ],
+                0
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1399,7 +1631,20 @@
             },
             "goi": "robotBreakWalls([\"0000000\",\"1111110\",\"0000000\",\"0111111\",\"0000000\"], 1)",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0000000",
+                  "1111110",
+                  "0000000",
+                  "0111111",
+                  "0000000"
+                ],
+                1
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -1408,7 +1653,19 @@
             },
             "goi": "robotBreakWalls([\"0101\",\"1010\",\"0101\",\"1010\"], 10)",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0101",
+                  "1010",
+                  "0101",
+                  "1010"
+                ],
+                10
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1417,7 +1674,20 @@
             },
             "goi": "robotBreakWalls([\"00000\",\"01110\",\"01010\",\"01110\",\"00000\"], 1)",
             "mongDoi": 8,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "00000",
+                  "01110",
+                  "01010",
+                  "01110",
+                  "00000"
+                ],
+                1
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -1426,7 +1696,19 @@
             },
             "goi": "robotBreakWalls([\"0111\",\"1111\",\"1111\",\"1110\"], 4)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0111",
+                  "1111",
+                  "1111",
+                  "1110"
+                ],
+                4
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -1438,9 +1720,25 @@
               158,
               158,
               -1
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "robotBreakWalls",
+          "kieu": "(string[] grid, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int robotBreakWalls(String[] grid, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def robotBreakWalls(self, grid: List[str], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

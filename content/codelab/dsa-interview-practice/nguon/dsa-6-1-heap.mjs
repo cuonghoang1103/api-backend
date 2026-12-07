@@ -252,7 +252,7 @@ function leaderboardKth(scores, k) {
 }
 const D4 = bai({
   ten: 'Hackathon live board: the k-th best score after every submission', kho: 'EASY', phut: 20, ham: 'leaderboardKth',
-  kieu: { args: ['int[]', 'int'], ra: 'int[]' },
+  kieu: '(int[] scores, int k) -> int[]',
   en: `<p>During the FPT hackathon, scores arrive one submission at a time (<code>scores</code>, in arrival order). The live board shows the score of the team currently in <b>k-th place</b> — the cut-off for the final round. Ties count separately (two teams with 90 take two places).</p>
 <p>Write <code>leaderboardKth(scores, k)</code> returning an array with one entry per submission: the k-th largest score among the submissions so far, or <code>-1</code> while fewer than k have arrived.</p>
 <p>Equivalent LeetCode pattern: <i>Kth Largest Element in a Stream</i>. Large check: 200 000 submissions with k = 1 000 — sorting after every submission is far too slow; keep a <b>min-heap of size k</b>.</p>`,
@@ -319,7 +319,7 @@ function topKFrequentTags(tags, k) {
 }
 const D5 = bai({
   ten: 'Campus forum: the k most used hashtags this week', kho: 'MEDIUM', phut: 20, ham: 'topKFrequentTags',
-  kieu: { args: ['string[]', 'int'], ra: 'string[]' },
+  kieu: '(string[] tags, int k) -> string[]',
   en: `<p>The student forum logs every hashtag used this week in <code>tags</code> (lowercase strings, with repeats). The homepage shows the <code>k</code> most used tags, most used first; tags used equally often are shown in alphabetical order (plain string comparison).</p>
 <p>Write <code>topKFrequentTags(tags, k)</code>. If there are fewer than k distinct tags, return them all.</p>
 <p>Equivalent LeetCode pattern: <i>Top K Frequent Words</i>. Count with a <code>Map</code> in one pass; then either sort the distinct tags or keep a heap of size k. Large check: 200 000 uses of 50 000 different tags — counting each distinct tag with <code>filter</code> is O(n · m).</p>`,
@@ -393,7 +393,7 @@ function startupFund(k, capital, profits, needs) {
 }
 const D6 = bai({
   ten: 'Student start-up fund: pick projects to grow your capital', kho: 'HARD', phut: 35, ham: 'startupFund',
-  kieu: { args: ['int', 'long', 'int[]', 'int[]'], ra: 'long' },
+  kieu: '(int k, long capital, int[] profits, int[] needs) -> long',
   en: `<p>A student start-up has <code>capital</code> million đồng and time for at most <code>k</code> projects, done one after another. Project i can only be started if current capital is at least <code>needs[i]</code> (the money is not spent — it is a deposit), and when finished it adds <code>profits[i]</code> to the capital. Each project can be done once.</p>
 <p>Write <code>startupFund(k, capital, profits, needs)</code> returning the maximum final capital.</p>
 <p>Equivalent LeetCode pattern: <i>IPO</i>. Greedy with two structures: projects sorted by <code>needs</code> (to unlock them as capital grows) and a <b>max-heap</b> of the profits of unlocked projects. Large check: 100 000 projects with k = 100 000 — scanning all projects each round is O(n · k).</p>`,

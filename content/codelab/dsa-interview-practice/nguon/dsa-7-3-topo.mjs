@@ -246,7 +246,7 @@ function projectFinish(n, durations, deps) {
 }
 const T4 = bai({
   ten: 'Capstone project plan: the earliest possible finish', kho: 'MEDIUM', phut: 25, ham: 'projectFinish',
-  kieu: { args: ['int', 'int[]', 'int[][]'], ra: 'long' },
+  kieu: '(int n, int[] durations, int[][] deps) -> long',
   en: `<p>An SWP391 team has <code>n</code> tasks (<code>0 … n−1</code>), task i takes <code>durations[i]</code> days, and <code>deps</code> lists pairs <code>[a, b]</code>: task a must be finished before task b starts. With enough people, any number of tasks can run in parallel.</p>
 <p>Write <code>projectFinish(n, durations, deps)</code> returning the earliest day on which every task is finished (the project starts at day 0), or <code>-1</code> if the dependencies contain a cycle.</p>
 <p>Equivalent LeetCode pattern: <i>Parallel Courses III</i> — the critical path, computed in topological order. Large check: 100 000 tasks and 200 000 dependencies.</p>`,
@@ -324,7 +324,7 @@ function alienOrder(words) {
 }
 const T5 = bai({
   ten: 'Invented alphabet: recover the letter order from a sorted word list', kho: 'HARD', phut: 40, ham: 'alienOrder',
-  kieu: { args: ['string[]'], ra: 'string' },
+  kieu: '(string[] words) -> string',
   en: `<p>For a linguistics club game, a student invented a new order of the lowercase letters and gave you a word list <code>words</code> that is <b>sorted</b> by that order (compared like a dictionary: first different letter decides; a word comes before any longer word it is a prefix of).</p>
 <p>Write <code>alienOrder(words)</code> returning an order of <b>all letters that appear</b> in the words that is consistent with the list. If several orders are consistent, return the <b>alphabetically smallest</b> one (in normal a–z order) — e.g. letters with no constraint come out as a, b, c… If the list cannot be sorted in any order (a contradiction, or a word before its own prefix), return <code>""</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Alien Dictionary</i> (with a deterministic tie-break). Only <b>adjacent</b> words give information, and only at their first differing letter.</p>`,

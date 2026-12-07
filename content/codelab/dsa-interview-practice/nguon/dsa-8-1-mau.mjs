@@ -229,7 +229,7 @@ function snackSets(items) {
 }
 const B4 = bai({
   ten: 'Club snack box: list every possible combo', kho: 'EASY', phut: 15, ham: 'snackSets',
-  kieu: { args: ['string[]'], ra: 'string[][]' },
+  kieu: '(string[] items) -> string[][]',
   en: `<p>The coding club offers a "build your own snack box" with the distinct items in <code>items</code>; a box may contain any subset (including the empty box). The menu board lists every combo, each written with its items in the same order as <code>items</code>.</p>
 <p>Write <code>snackSets(items)</code> returning all 2ⁿ combos in this exact order: lexicographic order of the items' <b>positions</b> — <code>[]</code>, <code>[0]</code>, <code>[0,1]</code>, <code>[0,1,2]</code>, <code>[0,2]</code>, <code>[1]</code>, <code>[1,2]</code>, <code>[2]</code> for three items.</p>
 <p>Equivalent LeetCode pattern: <i>Subsets</i>, with a fixed output order. This order is exactly the preorder of the backtracking tree where every node is recorded.</p>`,
@@ -298,7 +298,7 @@ function uniqueLineups(names) {
 }
 const B5 = bai({
   ten: 'Presentation order: every distinct line-up of the speakers', kho: 'MEDIUM', phut: 25, ham: 'uniqueLineups',
-  kieu: { args: ['string[]'], ra: 'string[][]' },
+  kieu: '(string[] names) -> string[][]',
   en: `<p>For a seminar, each group sends speakers whose names are in <code>names</code>; several speakers can share a first name, and two line-ups that differ only by swapping two people with the same name look identical on the printed programme.</p>
 <p>Write <code>uniqueLineups(names)</code> returning every <b>distinct</b> ordering of the names, sorted in lexicographic order (compare element by element with normal string comparison).</p>
 <p>Equivalent LeetCode pattern: <i>Permutations II</i>. Large check: 13 speakers, ten of them named "An" — only 858 distinct line-ups, but 6.2·10⁹ raw permutations: generating them all and removing duplicates afterwards times out.</p>`,
@@ -374,7 +374,7 @@ function wordBreakSentences(s, words) {
 }
 const B6 = bai({
   ten: 'Lost spaces: every way to read a run-together sentence', kho: 'HARD', phut: 40, ham: 'wordBreakSentences',
-  kieu: { args: ['string', 'string[]'], ra: 'string[]' },
+  kieu: '(string s, string[] words) -> string[]',
   en: `<p>An old student chat export lost all its spaces. Given a message <code>s</code> (lowercase, no spaces) and a dictionary <code>words</code>, list <b>every</b> way to insert spaces so that each piece is a dictionary word (words may be reused).</p>
 <p>Write <code>wordBreakSentences(s, words)</code> returning the sentences (words joined by single spaces) sorted in ascending string order (JavaScript's default sort). If <code>s</code> cannot be split, return <code>[]</code>.</p>
 <p>Equivalent LeetCode pattern: <i>Word Break II</i>. Large check: 60 a's followed by "b" with dictionary a … aaaaaa — there is no answer, but plain backtracking explores billions of splits of the a's before discovering that. Prune with a table of "suffixes that can be split" first.</p>`,

@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 1 — Debugging LabFlow's Redis execution model / 🧪 Lab 1 — Gỡ lỗi mô hình thực thi Redis cho LabFlow
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-1.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-1.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-1/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -71,6 +71,377 @@ npm install ioredis</code></pre>
 ├── 03-pipeline-bench.mjs     (Task 3 starter — slow N+1 loop ready to benchmark &amp; fix)
 ├── 04-buggy-client.mjs       (Task 4 incident code — reproduces all 3 real bugs!)
 └── 05-resilient-cache.mjs    (Task 5 starter — TODOs for fail-fast cache wrapper)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch1/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-1 starter kit (5 starter files)
+# Run this inside the lab-redis-ch1/ folder you created above
+
+cat &gt; 01-resp-client.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/01-resp-client.mjs
+// Nhiệm vụ 1: Nói chuyện trực tiếp với Redis bằng giao thức RESP2 &amp; RESP3 qua TCP (không dùng thư viện Redis).
+import net from 'node:net';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết hàm mã hoá mảng tham số thành khung mảng RESP2 (*N&#92;r&#92;n&#36;&lt;so_byte&gt;&#92;r&#92;n&lt;gia_tri&gt;&#92;r&#92;n...)
+// Gợi ý: dùng Buffer.byteLength(s, 'utf8'), KHÔNG dùng s.length vì tiếng Việt có ký tự nhiều byte.
+export function encodeRespCommand(args) {
+  throw new Error('TODO 1: Hãy hoàn thiện encodeRespCommand(args)');
+}
+
+// TODO 2: Viết hàm rút mã lỗi máy đọc được (từ đầu tiên sau dấu '-') từ dòng lỗi RESP.
+// Ví dụ: "-WRONGTYPE Operation against a key..." -&gt; "WRONGTYPE"
+export function getRedisErrorCode(rawErrorLine) {
+  throw new Error('TODO 2: Hãy hoàn thiện getRedisErrorCode(rawErrorLine)');
+}
+
+// Hàm trợ giúp gửi một danh sách lệnh RESP tuần tự trên cùng một kết nối TCP và gom kết quả thô.
+function sendRaw(commands) {
+  return new Promise((resolve, reject) =&gt; {
+    const socket = net.createConnection({ host: '127.0.0.1', port: PORT });
+    let data = '';
+    socket.on('connect', () =&gt; {
+      for (const args of commands) {
+        socket.write(encodeRespCommand(args));
+      }
+      // Đóng chiều ghi sau khi gửi lệnh QUIT để server trả hết rồi tự ngắt kết nối gọn gàng.
+      socket.write(encodeRespCommand(['QUIT']));
+    });
+    socket.on('data', (chunk) =&gt; {
+      data += chunk.toString('utf8');
+    });
+    socket.on('end', () =&gt; resolve(data));
+    socket.on('error', reject);
+  });
+}
+
+async function main() {
+  const roomName = 'Phòng Lab A101';
+  console.log(&#96;Chuỗi gốc: "&#36;{roomName}" | JS .length = &#36;{roomName.length} | UTF-8 bytes = &#36;{Buffer.byteLength(roomName, 'utf8')}&#96;);
+
+  // TODO 3: Gửi chuỗi lệnh RESP2 để thấy đủ 5 kiểu trả lời (+, &#36;, :, -, *)
+  // 1) PING
+  // 2) SET labflow:room:A101:name "Phòng Lab A101"
+  // 3) GET labflow:room:A101:name
+  // 4) STRLEN labflow:room:A101:name
+  // 5) LPUSH labflow:room:A101:name x   (cố tình gây lỗi WRONGTYPE)
+  // 6) HSET labflow:room:A101:meta status available seats 40
+  // 7) HGETALL labflow:room:A101:meta
+  const resp2Raw = await sendRaw([
+    ['PING'],
+    // TODO: điền tiếp các lệnh trên
+  ]);
+  console.log('&#92;n--- RESP2 raw frames ---');
+  console.log(JSON.stringify(resp2Raw));
+
+  // TODO 4: Chuyển sang RESP3 bằng HELLO 3 rồi chạy lại HGETALL labflow:room:A101:meta
+  // Quan sát dấu '%' (map) thay cho '*' (mảng phẳng).
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-single-thread-and-lifecycle.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/02-single-thread-and-lifecycle.mjs
+// Nhiệm vụ 2: Đo cú chặn của mô hình 1 luồng và đọc thông tin vòng đời lệnh qua INFO / CLIENT LIST / CONFIG GET.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const blocker = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-blocker' });
+  const health = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-health' });
+
+  try {
+    // TODO 1: Đọc INFO server (lọc multiplexing_api, io_threads_active)
+    // và CONFIG GET cho client-output-buffer-limit, appendfsync.
+
+    // TODO 2: Đo độ trễ lệnh PING bình thường của client &#96;health&#96; khi Redis rảnh.
+
+    // TODO 3: Cho &#96;blocker&#96; chạy DEBUG SLEEP 1 (1 giây), sau 50ms gọi &#96;health.ping()&#96;
+    // và đo thời gian &#96;health.ping()&#96; phải chờ.
+    // Chú ý: Redis 7+ cần &#96;--enable-debug-command yes&#96; (Docker, gắn 127.0.0.1) hoặc &#96;--enable-debug-command local&#96; (redis-server trực tiếp).
+
+    // TODO 4: Gọi &#96;CLIENT LIST&#96;, lọc hai dòng có &#96;name=labflow-blocker&#96; và &#96;name=labflow-health&#96;
+    // để xem các trường qbuf, omem, cmd, resp; sau đó SET 1 khoá và đọc &#96;INFO persistence&#96;.
+
+    // TODO 5: Hạ tạm &#96;client-output-buffer-limit&#96; cho lớp &#96;pubsub&#96; (vd &#96;pubsub 262144 131072 5&#96;),
+    // mở một socket chậm (&#96;net.createConnection&#96; + &#96;socket.pause()&#96;) đang SUBSCRIBE &#96;labflow:firehose&#96;,
+    // PUBLISH dữ liệu lớn để thấy &#96;omem &gt; 0&#96; trong &#96;CLIENT LIST&#96; rồi bị Redis tự ngắt, và khôi phục cấu hình cũ.
+
+    console.log('TODO: Hoàn thiện 4 bước trong 02-single-thread-and-lifecycle.mjs');
+  } finally {
+    await Promise.allSettled([blocker.quit(), health.quit()]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-pipeline-bench.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/03-pipeline-bench.mjs
+// Nhiệm vụ 3: So sánh vòng lặp N+1 tuần tự với MGET và pipeline chia mẻ cho dashboard 200 phòng LabFlow.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const ROOM_COUNT = 200;
+
+async function seedRooms(redis) {
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= ROOM_COUNT; i++) {
+    pipe.set(&#96;labflow:room:&#36;{i}:status&#96;, i % 3 === 0 ? 'booked' : 'available', 'EX', 300);
+    pipe.hset(&#96;labflow:room:&#36;{i}:info&#96;, {
+      name: &#96;Room-&#36;{i}&#96;,
+      building: i &lt;= 100 ? 'Alpha' : 'Beta',
+      seats: String(30 + (i % 20)),
+    });
+  }
+  await pipe.exec();
+}
+
+// Cách chậm (N+1) hiện đang chạy trên backend LabFlow:
+async function loadStatusesSequential(redis) {
+  const result = [];
+  for (let i = 1; i &lt;= ROOM_COUNT; i++) {
+    result.push(await redis.get(&#96;labflow:room:&#36;{i}:status&#96;));
+  }
+  return result;
+}
+
+// TODO 1: Viết loadStatusesMget(redis) dùng ĐÚNG MỘT lệnh MGET cho 200 khoá.
+async function loadStatusesMget(redis) {
+  throw new Error('TODO 1: Hoàn thiện loadStatusesMget');
+}
+
+// Cách chậm cho màn hình chi tiết (trộn 2 lệnh khác nhau: HGETALL + TTL cho mỗi phòng = 400 vòng mạng)
+async function loadDashboardSequential(redis) {
+  const rooms = [];
+  for (let i = 1; i &lt;= ROOM_COUNT; i++) {
+    const info = await redis.hgetall(&#96;labflow:room:&#36;{i}:info&#96;);
+    const ttl = await redis.ttl(&#96;labflow:room:&#36;{i}:status&#96;);
+    rooms.push({ id: i, info, ttl });
+  }
+  return rooms;
+}
+
+// TODO 2: Viết loadDashboardPipelined(redis, chunkSize = 100) dùng redis.pipeline() chia mẻ.
+async function loadDashboardPipelined(redis, chunkSize = 100) {
+  throw new Error('TODO 2: Hoàn thiện loadDashboardPipelined');
+}
+
+// TODO 3: Viết testPipelineErrorIsolation(redis) chứng minh pipeline KHÔNG phải giao dịch:
+// gửi 3 lệnh trong 1 pipeline: SET labflow:pipe:a 1, LPUSH labflow:pipe:a bad (gây WRONGTYPE trên chính khoá đó),
+// và SET labflow:pipe:b 2; kiểm chứng lệnh thứ 3 vẫn chạy thành công và labflow:pipe:b == "2".
+async function testPipelineErrorIsolation(redis) {
+  throw new Error('TODO 3: Hoàn thiện testPipelineErrorIsolation');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-bench' });
+  try {
+    await seedRooms(redis);
+
+    const t0 = performance.now();
+    const s1 = await loadStatusesSequential(redis);
+    const seqMs = performance.now() - t0;
+    console.log(&#96;1) Sequential GET x&#36;{ROOM_COUNT}: &#36;{seqMs.toFixed(2)} ms (sample=&#36;{s1[0]})&#96;);
+
+    // TODO: Gọi và đo loadStatusesMget, loadDashboardSequential, loadDashboardPipelined, testPipelineErrorIsolation
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-buggy-client.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/04-buggy-client.mjs
+// Nhiệm vụ 4 (BẮT LỖI): Đoạn mã HỎNG của nhóm LabFlow — tái hiện 3 lỗi kết nối thật:
+//   Lỗi A: Gọi SUBSCRIBE trên chính client dùng chung để GET/SET.
+//   Lỗi B: Chạy BLPOP trên cùng client dùng chung, làm kẹt các lệnh thường phía sau.
+//   Lỗi C: Tạo &#96;new Redis()&#96; mới cho mỗi request mà không đóng (rò rỉ kết nối).
+// Hãy chạy tệp này trước để nhìn tận mắt cả 3 lỗi, rồi sửa chúng trong bản của bạn!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const api = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-api-buggy' });
+  const sharedWorker = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-shared-worker' });
+  const inspector = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-inspector' });
+  const leakedClients = [];
+
+  try {
+    await api.set('labflow:room:A101:status', 'available');
+
+    // --- LỖI A: Bắt cóc kết nối bằng SUBSCRIBE trên client dùng chung ---
+    console.log('=== Bug A: SUBSCRIBE on shared client ===');
+    await api.subscribe('labflow:room-events');
+    try {
+      const status = await api.get('labflow:room:A101:status');
+      console.log('GET result:', status);
+    } catch (err) {
+      console.log('GET failed:', err.message);
+    }
+
+    // --- LỖI B: Chặn kết nối dùng chung bằng BLPOP ---
+    console.log('&#92;n=== Bug B: BLPOP blocking shared client ===');
+    const t0 = performance.now();
+    const blpopPromise = sharedWorker.blpop('labflow:empty-queue', 1);
+    const pingPromise = sharedWorker.ping().then((res) =&gt; ({
+      res,
+      ms: (performance.now() - t0).toFixed(1),
+    }));
+    const [, pingOut] = await Promise.all([blpopPromise, pingPromise]);
+    console.log(&#96;PING on same client waited: &#36;{pingOut.ms} ms (reply=&#36;{pingOut.res})&#96;);
+
+    // --- LỖI C: Rò rỉ kết nối — tạo new Redis() cho mỗi request ---
+    console.log('&#92;n=== Bug C: Connection leak (new Redis per request) ===');
+    for (let i = 1; i &lt;= 15; i++) {
+      const reqClient = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-leaky-req' });
+      await reqClient.get('labflow:room:A101:status');
+      leakedClients.push(reqClient); // Quên gọi quit() sau khi xong request!
+    }
+
+    const list = await inspector.client('LIST');
+    const lines = list.trim().split('&#92;n');
+    const subLines = lines.filter((l) =&gt; /&#92;bsub=[1-9]/.test(l));
+    const leakyLines = lines.filter((l) =&gt; l.includes('name=labflow-leaky-req'));
+    console.log(&#96;CLIENT LIST summary: total=&#36;{lines.length}, subscriber_clients(sub&gt;=1)=&#36;{subLines.length}, leaked_clients=&#36;{leakyLines.length}&#96;);
+    if (subLines[0]) {
+      const fields = subLines[0].split(' ').filter((f) =&gt; /^(name|sub|cmd|resp)=/.test(f)).join(' ');
+      console.log('Hijacked client:', fields);
+    }
+    const infoClients = await inspector.info('clients');
+    const clientStats = infoClients
+      .split('&#92;r&#92;n')
+      .filter((l) =&gt; /^(connected_clients|blocked_clients|maxclients):/.test(l))
+      .join(' | ');
+    console.log('INFO clients:', clientStats);
+  } finally {
+    // Dọn dẹp toàn bộ kết nối để tiến trình thoát sạch sau khi tái hiện lỗi.
+    await Promise.allSettled([
+      api.disconnect(),
+      sharedWorker.quit(),
+      inspector.quit(),
+      ...leakedClients.map((c) =&gt; c.quit()),
+    ]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-resilient-cache.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/05-resilient-cache.mjs
+// Nhiệm vụ 5: Viết lớp bọc cache chịu lỗi (fail-fast) để API LabFlow không chết khi Redis bị chặn hoặc sập hẳn.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const DEAD_PORT = Number(process.env.DEAD_REDIS_PORT ?? 19149);
+
+let dbCalls = 0;
+async function fetchRoomsFromPostgres() {
+  dbCalls++;
+  await new Promise((r) =&gt; setTimeout(r, 15)); // Giả lập truy vấn PostgreSQL tốn 15ms
+  return [
+    { id: 'A101', status: 'available', seats: 40 },
+    { id: 'A102', status: 'booked', seats: 35 },
+  ];
+}
+
+// TODO 1: Tạo hàm makeCacheClient(port, name) trả về ioredis client cấu hình fail-fast:
+// - lazyConnect: true (để chủ động gọi await client.connect() trước khi dùng khi bật enableOfflineQueue: false)
+// - connectTimeout: 500
+// - commandTimeout: 150
+// - maxRetriesPerRequest: 1
+// - enableOfflineQueue: false
+// - retryStrategy: () =&gt; null  (trong lab để thấy rõ fail-fast, production dùng backoff)
+// - gắn listener 'error' để Node không ném Unhandled 'error' event!
+export function makeCacheClient(port, name) {
+  throw new Error('TODO 1: Hoàn thiện makeCacheClient(port, name)');
+}
+
+// TODO 2: Viết hàm cached(redis, key, ttlSec, compute) chịu lỗi:
+// - Thử đọc redis.get(key) trong try/catch; nếu hit != null thì JSON.parse và trả về { source: 'redis', data }.
+// - Nếu đọc lỗi/timeout: log cảnh báo rồi rơi xuống gọi compute().
+// - Sau khi có dữ liệu từ compute(): gọi redis.set(key, JSON.stringify(data), 'EX', ttlSec)
+//   NHƯNG không await và không để lỗi ghi làm sập request (dùng .catch(...) ghi log cảnh báo).
+// - Trả về { source: 'db', data }.
+export async function cached(redis, key, ttlSec, compute) {
+  throw new Error('TODO 2: Hoàn thiện cached(redis, key, ttlSec, compute)');
+}
+
+async function main() {
+  const liveCache = makeCacheClient(PORT, 'labflow-cache');
+  const blocker = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-blocker' });
+  const deadCache = makeCacheClient(DEAD_PORT, 'labflow-cache-dead');
+
+  try {
+    await liveCache.connect();
+    await liveCache.del('labflow:dashboard:rooms');
+
+    // Kịch bản 1: Cache MISS khi Redis khoẻ
+    const t1 = performance.now();
+    const r1 = await cached(liveCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;1) MISS (Redis healthy) : source=&#36;{r1.source}, rooms=&#36;{r1.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t1).toFixed(1)} ms&#96;);
+
+    await new Promise((r) =&gt; setTimeout(r, 20));
+
+    // Kịch bản 2: Cache HIT khi Redis khoẻ
+    const t2 = performance.now();
+    const r2 = await cached(liveCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;2) HIT  (Redis healthy) : source=&#36;{r2.source}, rooms=&#36;{r2.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t2).toFixed(1)} ms&#96;);
+
+    // Kịch bản 3: Redis bị chặn 1 giây (client thứ hai gọi DEBUG SLEEP 1 KHÔNG await)
+    const sleepPromise = blocker.call('DEBUG', 'SLEEP', '1');
+    await new Promise((r) =&gt; setTimeout(r, 30));
+    const t3 = performance.now();
+    const r3 = await cached(liveCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;3) BLOCKED (1s sleep)   : source=&#36;{r3.source}, rooms=&#36;{r3.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t3).toFixed(1)} ms&#96;);
+    await sleepPromise;
+
+    // Kịch bản 4: Redis tắt hẳn (cổng đóng DEAD_PORT=19149) — bắt lỗi connect() trước khi gọi cached()
+    await deadCache.connect().catch(() =&gt; {});
+    const t4 = performance.now();
+    const r4 = await cached(deadCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;4) DOWN (Redis stopped) : source=&#36;{r4.source}, rooms=&#36;{r4.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t4).toFixed(1)} ms&#96;);
+
+    await new Promise((r) =&gt; setTimeout(r, 30));
+
+    // Đọc lại CLIENT LIST sau sự cố để kiểm chứng không rò rỉ socket
+    const list = await blocker.client('LIST');
+    const labflowClients = list.trim().split('&#92;n').filter((l) =&gt; l.includes('name=labflow-'));
+    console.log(&#96;&#92;nPost-incident CLIENT LIST (&#36;{labflowClients.length} LabFlow clients):&#96;);
+    for (const l of labflowClients) {
+      console.log(' ', l.split(' ').filter((f) =&gt; /^(name|cmd|omem|idle)=/.test(f)).join(' '));
+    }
+  } finally {
+    deadCache.disconnect();
+    await Promise.allSettled([liveCache.quit(), blocker.quit()]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">Raw RESP2 &amp; RESP3</span><span class="lz-d">Talk TCP directly with <code>node:net</code>, verify UTF-8 byte length &amp; error codes.</span></div>
@@ -1173,6 +1544,377 @@ npm install ioredis</code></pre>
 ├── 03-pipeline-bench.mjs     (Khung Nhiệm vụ 3 — có sẵn vòng lặp N+1 chậm để bạn đo &amp; sửa)
 ├── 04-buggy-client.mjs       (Mã sự cố Nhiệm vụ 4 — tái hiện đủ 3 lỗi thật!)
 └── 05-resilient-cache.mjs    (Khung Nhiệm vụ 5 — các TODO cho lớp bọc cache fail-fast)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch1/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-1 (5 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch1/ vừa tạo ở trên
+
+cat &gt; 01-resp-client.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/01-resp-client.mjs
+// Nhiệm vụ 1: Nói chuyện trực tiếp với Redis bằng giao thức RESP2 &amp; RESP3 qua TCP (không dùng thư viện Redis).
+import net from 'node:net';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết hàm mã hoá mảng tham số thành khung mảng RESP2 (*N&#92;r&#92;n&#36;&lt;so_byte&gt;&#92;r&#92;n&lt;gia_tri&gt;&#92;r&#92;n...)
+// Gợi ý: dùng Buffer.byteLength(s, 'utf8'), KHÔNG dùng s.length vì tiếng Việt có ký tự nhiều byte.
+export function encodeRespCommand(args) {
+  throw new Error('TODO 1: Hãy hoàn thiện encodeRespCommand(args)');
+}
+
+// TODO 2: Viết hàm rút mã lỗi máy đọc được (từ đầu tiên sau dấu '-') từ dòng lỗi RESP.
+// Ví dụ: "-WRONGTYPE Operation against a key..." -&gt; "WRONGTYPE"
+export function getRedisErrorCode(rawErrorLine) {
+  throw new Error('TODO 2: Hãy hoàn thiện getRedisErrorCode(rawErrorLine)');
+}
+
+// Hàm trợ giúp gửi một danh sách lệnh RESP tuần tự trên cùng một kết nối TCP và gom kết quả thô.
+function sendRaw(commands) {
+  return new Promise((resolve, reject) =&gt; {
+    const socket = net.createConnection({ host: '127.0.0.1', port: PORT });
+    let data = '';
+    socket.on('connect', () =&gt; {
+      for (const args of commands) {
+        socket.write(encodeRespCommand(args));
+      }
+      // Đóng chiều ghi sau khi gửi lệnh QUIT để server trả hết rồi tự ngắt kết nối gọn gàng.
+      socket.write(encodeRespCommand(['QUIT']));
+    });
+    socket.on('data', (chunk) =&gt; {
+      data += chunk.toString('utf8');
+    });
+    socket.on('end', () =&gt; resolve(data));
+    socket.on('error', reject);
+  });
+}
+
+async function main() {
+  const roomName = 'Phòng Lab A101';
+  console.log(&#96;Chuỗi gốc: "&#36;{roomName}" | JS .length = &#36;{roomName.length} | UTF-8 bytes = &#36;{Buffer.byteLength(roomName, 'utf8')}&#96;);
+
+  // TODO 3: Gửi chuỗi lệnh RESP2 để thấy đủ 5 kiểu trả lời (+, &#36;, :, -, *)
+  // 1) PING
+  // 2) SET labflow:room:A101:name "Phòng Lab A101"
+  // 3) GET labflow:room:A101:name
+  // 4) STRLEN labflow:room:A101:name
+  // 5) LPUSH labflow:room:A101:name x   (cố tình gây lỗi WRONGTYPE)
+  // 6) HSET labflow:room:A101:meta status available seats 40
+  // 7) HGETALL labflow:room:A101:meta
+  const resp2Raw = await sendRaw([
+    ['PING'],
+    // TODO: điền tiếp các lệnh trên
+  ]);
+  console.log('&#92;n--- RESP2 raw frames ---');
+  console.log(JSON.stringify(resp2Raw));
+
+  // TODO 4: Chuyển sang RESP3 bằng HELLO 3 rồi chạy lại HGETALL labflow:room:A101:meta
+  // Quan sát dấu '%' (map) thay cho '*' (mảng phẳng).
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-single-thread-and-lifecycle.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/02-single-thread-and-lifecycle.mjs
+// Nhiệm vụ 2: Đo cú chặn của mô hình 1 luồng và đọc thông tin vòng đời lệnh qua INFO / CLIENT LIST / CONFIG GET.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const blocker = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-blocker' });
+  const health = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-health' });
+
+  try {
+    // TODO 1: Đọc INFO server (lọc multiplexing_api, io_threads_active)
+    // và CONFIG GET cho client-output-buffer-limit, appendfsync.
+
+    // TODO 2: Đo độ trễ lệnh PING bình thường của client &#96;health&#96; khi Redis rảnh.
+
+    // TODO 3: Cho &#96;blocker&#96; chạy DEBUG SLEEP 1 (1 giây), sau 50ms gọi &#96;health.ping()&#96;
+    // và đo thời gian &#96;health.ping()&#96; phải chờ.
+    // Chú ý: Redis 7+ cần &#96;--enable-debug-command yes&#96; (Docker, gắn 127.0.0.1) hoặc &#96;--enable-debug-command local&#96; (redis-server trực tiếp).
+
+    // TODO 4: Gọi &#96;CLIENT LIST&#96;, lọc hai dòng có &#96;name=labflow-blocker&#96; và &#96;name=labflow-health&#96;
+    // để xem các trường qbuf, omem, cmd, resp; sau đó SET 1 khoá và đọc &#96;INFO persistence&#96;.
+
+    // TODO 5: Hạ tạm &#96;client-output-buffer-limit&#96; cho lớp &#96;pubsub&#96; (vd &#96;pubsub 262144 131072 5&#96;),
+    // mở một socket chậm (&#96;net.createConnection&#96; + &#96;socket.pause()&#96;) đang SUBSCRIBE &#96;labflow:firehose&#96;,
+    // PUBLISH dữ liệu lớn để thấy &#96;omem &gt; 0&#96; trong &#96;CLIENT LIST&#96; rồi bị Redis tự ngắt, và khôi phục cấu hình cũ.
+
+    console.log('TODO: Hoàn thiện 4 bước trong 02-single-thread-and-lifecycle.mjs');
+  } finally {
+    await Promise.allSettled([blocker.quit(), health.quit()]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-pipeline-bench.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/03-pipeline-bench.mjs
+// Nhiệm vụ 3: So sánh vòng lặp N+1 tuần tự với MGET và pipeline chia mẻ cho dashboard 200 phòng LabFlow.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const ROOM_COUNT = 200;
+
+async function seedRooms(redis) {
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= ROOM_COUNT; i++) {
+    pipe.set(&#96;labflow:room:&#36;{i}:status&#96;, i % 3 === 0 ? 'booked' : 'available', 'EX', 300);
+    pipe.hset(&#96;labflow:room:&#36;{i}:info&#96;, {
+      name: &#96;Room-&#36;{i}&#96;,
+      building: i &lt;= 100 ? 'Alpha' : 'Beta',
+      seats: String(30 + (i % 20)),
+    });
+  }
+  await pipe.exec();
+}
+
+// Cách chậm (N+1) hiện đang chạy trên backend LabFlow:
+async function loadStatusesSequential(redis) {
+  const result = [];
+  for (let i = 1; i &lt;= ROOM_COUNT; i++) {
+    result.push(await redis.get(&#96;labflow:room:&#36;{i}:status&#96;));
+  }
+  return result;
+}
+
+// TODO 1: Viết loadStatusesMget(redis) dùng ĐÚNG MỘT lệnh MGET cho 200 khoá.
+async function loadStatusesMget(redis) {
+  throw new Error('TODO 1: Hoàn thiện loadStatusesMget');
+}
+
+// Cách chậm cho màn hình chi tiết (trộn 2 lệnh khác nhau: HGETALL + TTL cho mỗi phòng = 400 vòng mạng)
+async function loadDashboardSequential(redis) {
+  const rooms = [];
+  for (let i = 1; i &lt;= ROOM_COUNT; i++) {
+    const info = await redis.hgetall(&#96;labflow:room:&#36;{i}:info&#96;);
+    const ttl = await redis.ttl(&#96;labflow:room:&#36;{i}:status&#96;);
+    rooms.push({ id: i, info, ttl });
+  }
+  return rooms;
+}
+
+// TODO 2: Viết loadDashboardPipelined(redis, chunkSize = 100) dùng redis.pipeline() chia mẻ.
+async function loadDashboardPipelined(redis, chunkSize = 100) {
+  throw new Error('TODO 2: Hoàn thiện loadDashboardPipelined');
+}
+
+// TODO 3: Viết testPipelineErrorIsolation(redis) chứng minh pipeline KHÔNG phải giao dịch:
+// gửi 3 lệnh trong 1 pipeline: SET labflow:pipe:a 1, LPUSH labflow:pipe:a bad (gây WRONGTYPE trên chính khoá đó),
+// và SET labflow:pipe:b 2; kiểm chứng lệnh thứ 3 vẫn chạy thành công và labflow:pipe:b == "2".
+async function testPipelineErrorIsolation(redis) {
+  throw new Error('TODO 3: Hoàn thiện testPipelineErrorIsolation');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-bench' });
+  try {
+    await seedRooms(redis);
+
+    const t0 = performance.now();
+    const s1 = await loadStatusesSequential(redis);
+    const seqMs = performance.now() - t0;
+    console.log(&#96;1) Sequential GET x&#36;{ROOM_COUNT}: &#36;{seqMs.toFixed(2)} ms (sample=&#36;{s1[0]})&#96;);
+
+    // TODO: Gọi và đo loadStatusesMget, loadDashboardSequential, loadDashboardPipelined, testPipelineErrorIsolation
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-buggy-client.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/04-buggy-client.mjs
+// Nhiệm vụ 4 (BẮT LỖI): Đoạn mã HỎNG của nhóm LabFlow — tái hiện 3 lỗi kết nối thật:
+//   Lỗi A: Gọi SUBSCRIBE trên chính client dùng chung để GET/SET.
+//   Lỗi B: Chạy BLPOP trên cùng client dùng chung, làm kẹt các lệnh thường phía sau.
+//   Lỗi C: Tạo &#96;new Redis()&#96; mới cho mỗi request mà không đóng (rò rỉ kết nối).
+// Hãy chạy tệp này trước để nhìn tận mắt cả 3 lỗi, rồi sửa chúng trong bản của bạn!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const api = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-api-buggy' });
+  const sharedWorker = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-shared-worker' });
+  const inspector = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-inspector' });
+  const leakedClients = [];
+
+  try {
+    await api.set('labflow:room:A101:status', 'available');
+
+    // --- LỖI A: Bắt cóc kết nối bằng SUBSCRIBE trên client dùng chung ---
+    console.log('=== Bug A: SUBSCRIBE on shared client ===');
+    await api.subscribe('labflow:room-events');
+    try {
+      const status = await api.get('labflow:room:A101:status');
+      console.log('GET result:', status);
+    } catch (err) {
+      console.log('GET failed:', err.message);
+    }
+
+    // --- LỖI B: Chặn kết nối dùng chung bằng BLPOP ---
+    console.log('&#92;n=== Bug B: BLPOP blocking shared client ===');
+    const t0 = performance.now();
+    const blpopPromise = sharedWorker.blpop('labflow:empty-queue', 1);
+    const pingPromise = sharedWorker.ping().then((res) =&gt; ({
+      res,
+      ms: (performance.now() - t0).toFixed(1),
+    }));
+    const [, pingOut] = await Promise.all([blpopPromise, pingPromise]);
+    console.log(&#96;PING on same client waited: &#36;{pingOut.ms} ms (reply=&#36;{pingOut.res})&#96;);
+
+    // --- LỖI C: Rò rỉ kết nối — tạo new Redis() cho mỗi request ---
+    console.log('&#92;n=== Bug C: Connection leak (new Redis per request) ===');
+    for (let i = 1; i &lt;= 15; i++) {
+      const reqClient = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-leaky-req' });
+      await reqClient.get('labflow:room:A101:status');
+      leakedClients.push(reqClient); // Quên gọi quit() sau khi xong request!
+    }
+
+    const list = await inspector.client('LIST');
+    const lines = list.trim().split('&#92;n');
+    const subLines = lines.filter((l) =&gt; /&#92;bsub=[1-9]/.test(l));
+    const leakyLines = lines.filter((l) =&gt; l.includes('name=labflow-leaky-req'));
+    console.log(&#96;CLIENT LIST summary: total=&#36;{lines.length}, subscriber_clients(sub&gt;=1)=&#36;{subLines.length}, leaked_clients=&#36;{leakyLines.length}&#96;);
+    if (subLines[0]) {
+      const fields = subLines[0].split(' ').filter((f) =&gt; /^(name|sub|cmd|resp)=/.test(f)).join(' ');
+      console.log('Hijacked client:', fields);
+    }
+    const infoClients = await inspector.info('clients');
+    const clientStats = infoClients
+      .split('&#92;r&#92;n')
+      .filter((l) =&gt; /^(connected_clients|blocked_clients|maxclients):/.test(l))
+      .join(' | ');
+    console.log('INFO clients:', clientStats);
+  } finally {
+    // Dọn dẹp toàn bộ kết nối để tiến trình thoát sạch sau khi tái hiện lỗi.
+    await Promise.allSettled([
+      api.disconnect(),
+      sharedWorker.quit(),
+      inspector.quit(),
+      ...leakedClients.map((c) =&gt; c.quit()),
+    ]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-resilient-cache.mjs &lt;&lt;'EOF'
+// chay/rd-lab-1/khoi-dau/05-resilient-cache.mjs
+// Nhiệm vụ 5: Viết lớp bọc cache chịu lỗi (fail-fast) để API LabFlow không chết khi Redis bị chặn hoặc sập hẳn.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const DEAD_PORT = Number(process.env.DEAD_REDIS_PORT ?? 19149);
+
+let dbCalls = 0;
+async function fetchRoomsFromPostgres() {
+  dbCalls++;
+  await new Promise((r) =&gt; setTimeout(r, 15)); // Giả lập truy vấn PostgreSQL tốn 15ms
+  return [
+    { id: 'A101', status: 'available', seats: 40 },
+    { id: 'A102', status: 'booked', seats: 35 },
+  ];
+}
+
+// TODO 1: Tạo hàm makeCacheClient(port, name) trả về ioredis client cấu hình fail-fast:
+// - lazyConnect: true (để chủ động gọi await client.connect() trước khi dùng khi bật enableOfflineQueue: false)
+// - connectTimeout: 500
+// - commandTimeout: 150
+// - maxRetriesPerRequest: 1
+// - enableOfflineQueue: false
+// - retryStrategy: () =&gt; null  (trong lab để thấy rõ fail-fast, production dùng backoff)
+// - gắn listener 'error' để Node không ném Unhandled 'error' event!
+export function makeCacheClient(port, name) {
+  throw new Error('TODO 1: Hoàn thiện makeCacheClient(port, name)');
+}
+
+// TODO 2: Viết hàm cached(redis, key, ttlSec, compute) chịu lỗi:
+// - Thử đọc redis.get(key) trong try/catch; nếu hit != null thì JSON.parse và trả về { source: 'redis', data }.
+// - Nếu đọc lỗi/timeout: log cảnh báo rồi rơi xuống gọi compute().
+// - Sau khi có dữ liệu từ compute(): gọi redis.set(key, JSON.stringify(data), 'EX', ttlSec)
+//   NHƯNG không await và không để lỗi ghi làm sập request (dùng .catch(...) ghi log cảnh báo).
+// - Trả về { source: 'db', data }.
+export async function cached(redis, key, ttlSec, compute) {
+  throw new Error('TODO 2: Hoàn thiện cached(redis, key, ttlSec, compute)');
+}
+
+async function main() {
+  const liveCache = makeCacheClient(PORT, 'labflow-cache');
+  const blocker = new Redis({ host: '127.0.0.1', port: PORT, connectionName: 'labflow-blocker' });
+  const deadCache = makeCacheClient(DEAD_PORT, 'labflow-cache-dead');
+
+  try {
+    await liveCache.connect();
+    await liveCache.del('labflow:dashboard:rooms');
+
+    // Kịch bản 1: Cache MISS khi Redis khoẻ
+    const t1 = performance.now();
+    const r1 = await cached(liveCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;1) MISS (Redis healthy) : source=&#36;{r1.source}, rooms=&#36;{r1.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t1).toFixed(1)} ms&#96;);
+
+    await new Promise((r) =&gt; setTimeout(r, 20));
+
+    // Kịch bản 2: Cache HIT khi Redis khoẻ
+    const t2 = performance.now();
+    const r2 = await cached(liveCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;2) HIT  (Redis healthy) : source=&#36;{r2.source}, rooms=&#36;{r2.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t2).toFixed(1)} ms&#96;);
+
+    // Kịch bản 3: Redis bị chặn 1 giây (client thứ hai gọi DEBUG SLEEP 1 KHÔNG await)
+    const sleepPromise = blocker.call('DEBUG', 'SLEEP', '1');
+    await new Promise((r) =&gt; setTimeout(r, 30));
+    const t3 = performance.now();
+    const r3 = await cached(liveCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;3) BLOCKED (1s sleep)   : source=&#36;{r3.source}, rooms=&#36;{r3.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t3).toFixed(1)} ms&#96;);
+    await sleepPromise;
+
+    // Kịch bản 4: Redis tắt hẳn (cổng đóng DEAD_PORT=19149) — bắt lỗi connect() trước khi gọi cached()
+    await deadCache.connect().catch(() =&gt; {});
+    const t4 = performance.now();
+    const r4 = await cached(deadCache, 'labflow:dashboard:rooms', 60, fetchRoomsFromPostgres);
+    console.log(&#96;4) DOWN (Redis stopped) : source=&#36;{r4.source}, rooms=&#36;{r4.data.length}, dbCalls=&#36;{dbCalls}, &#36;{(performance.now() - t4).toFixed(1)} ms&#96;);
+
+    await new Promise((r) =&gt; setTimeout(r, 30));
+
+    // Đọc lại CLIENT LIST sau sự cố để kiểm chứng không rò rỉ socket
+    const list = await blocker.client('LIST');
+    const labflowClients = list.trim().split('&#92;n').filter((l) =&gt; l.includes('name=labflow-'));
+    console.log(&#96;&#92;nPost-incident CLIENT LIST (&#36;{labflowClients.length} LabFlow clients):&#96;);
+    for (const l of labflowClients) {
+      console.log(' ', l.split(' ').filter((f) =&gt; /^(name|cmd|omem|idle)=/.test(f)).join(' '));
+    }
+  } finally {
+    deadCache.disconnect();
+    await Promise.allSettled([liveCache.quit(), blocker.quit()]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Tự nói RESP2 &amp; RESP3</span><span class="lz-d">Gửi khung TCP thuần bằng <code>node:net</code>, kiểm byte UTF-8 &amp; mã lỗi.</span></div>

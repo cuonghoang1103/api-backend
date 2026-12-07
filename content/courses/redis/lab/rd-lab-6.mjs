@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 6 — LabFlow caching: invalidation, stampede, consistency & metrics / 🧪 Lab 6 — Bộ đệm LabFlow: đẩy khoá cũ, chống giẫm đạp, nhất quán và đo hiệu quả
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-6.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-6.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-6/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -96,6 +96,1146 @@ redis-cli -p 6390 -3
 ├── 04-consistency-fixed.mjs           (Task 4 starter skeleton — write-then-UNLINK, double delete, primary pin)
 ├── 05-metrics-slowlog.mjs             (Task 5 starter skeleton — INFO delta, Work Avoided, SLOWLOG &amp; LATENCY)
 └── 06-incident-pr-audit.mjs           (Task 6 2 AM PR audit — diagnose &amp; fix 4 silent Chapter 6 bugs)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch6/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-6 starter kit (10 starter files)
+# Run this inside the lab-redis-ch6/ folder you created above
+
+cat &gt; 01-cache-aside-buggy.mjs &lt;&lt;'EOF'
+// Task 1 Incident: 01-cache-aside-buggy.mjs
+// Reproduces 4 real-world failures of a naive 5-line cache-aside in LabFlow:
+//   (1) Redis outage throws unhandled error -&gt; HTTP 500 instead of degrading to DB
+//   (2) Missing IDs (/api/labs/999001..999020) are never cached -&gt; 100% DB penetration
+//   (3) Fixed TTL without jitter -&gt; all warmed keys share the exact same expiry
+//   (4) Caching the wrong layer (cheap 2 ms row) while repeating 45 ms DTO/permission assembly
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+const FAKE_DB = new Map([
+  [101, { id: 101, code: 'A101', name: 'IoT Robotics Lab', seats: 30, quotaPerHr: 12 }],
+  [102, { id: 102, code: 'B204', name: 'Embedded Systems Lab', seats: 24, quotaPerHr: 10 }],
+]);
+
+let dbReads = 0;
+async function dbFindRoom(id) {
+  dbReads++;
+  await new Promise((r) =&gt; setTimeout(r, 4));
+  return FAKE_DB.get(id) ?? null;
+}
+
+async function assembleRoomDto(row) {
+  // Simulates permission checks + schedule join + formatting (~35 ms)
+  await new Promise((r) =&gt; setTimeout(r, 35));
+  return { ...row, summary: &#96;&#36;{row.code} - &#36;{row.name} (&#36;{row.seats} seats)&#96; };
+}
+
+// Naive 5-line cache-aside (missing try/catch, null caching, and jitter)
+async function getRoomNaive(redis, id) {
+  const key = &#96;labflow:room:&#36;{id}&#96;;
+  const hit = await redis.get(key);
+  if (hit !== null) return JSON.parse(hit);
+  const row = await dbFindRoom(id);
+  if (!row) return null;
+  await redis.set(key, JSON.stringify(row), 'EX', 300);
+  return row;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Redis outage turns into HTTP 500 (no try/catch degrade) ===');
+    const deadRedis = new Redis({
+      host: '127.0.0.1',
+      port: PORT + 25, // nothing listens here
+      maxRetriesPerRequest: 0,
+      enableOfflineQueue: false,
+      retryStrategy: () =&gt; null,
+    });
+    deadRedis.on('error', () =&gt; {});
+    try {
+      await getRoomNaive(deadRedis, 101);
+      console.log('Returned room successfully');
+    } catch (err) {
+      console.log(&#96;HTTP 500! Unhandled Redis error: &#36;{err.message}&#96;);
+    } finally {
+      deadRedis.disconnect();
+    }
+
+    console.log('&#92;n=== Bug 2: Bot scraping non-existent IDs (cache penetration) ===');
+    dbReads = 0;
+    for (let round = 0; round &lt; 3; round++) {
+      for (let id = 999001; id &lt;= 999005; id++) {
+        await getRoomNaive(redis, id);
+      }
+    }
+    console.log(&#96;15 requests for 5 missing IDs -&gt; dbReads=&#36;{dbReads} (expected &lt;= 5 if nulls were cached!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Uniform TTL without jitter ===');
+    const pipe = redis.pipeline();
+    for (let i = 1; i &lt;= 5; i++) {
+      pipe.set(&#96;labflow:warm:&#36;{i}&#96;, JSON.stringify({ id: i }), 'EX', 300);
+    }
+    await pipe.exec();
+    const ttls = await Promise.all([1, 2, 3, 4, 5].map((i) =&gt; redis.ttl(&#96;labflow:warm:&#36;{i}&#96;)));
+    console.log(&#96;TTLs of 5 warmed keys: [&#36;{ttls.join(', ')}] (distinct=&#36;{new Set(ttls).size} -&gt; all expire together!)&#96;);
+
+    console.log('&#92;n=== Bug 4: Caching the cheap DB row instead of the assembled DTO ===');
+    await getRoomNaive(redis, 101); // warm row cache
+    const t0 = performance.now();
+    const cachedRow = await getRoomNaive(redis, 101);
+    const dto = await assembleRoomDto(cachedRow);
+    const elapsedMs = (performance.now() - t0).toFixed(1);
+    console.log(&#96;Row cache HIT, still paid &#36;{elapsedMs} ms to assemble DTO ("&#36;{dto.summary}")!&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-cache-aside-fixed.mjs &lt;&lt;'EOF'
+// Task 1 Starter: 01-cache-aside-fixed.mjs
+// Complete TODO 1-4 to build a production-grade cache-aside wrapper for LabFlow:
+//   TODO 1: Wrap Redis GET/SET in try/catch so an unreachable Redis degrades to a DB miss
+//   TODO 2: Cache missing IDs using a sentinel value ("__NULL__") with short TTL (30s)
+//   TODO 3: Add upward TTL jitter (+0..20% of base TTL) inside ttlWithJitter()
+//   TODO 4: Cache the assembled DTO (highest user-independent layer) + implement chooseCachePattern()
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+const NULL_SENTINEL = '__NULL__';
+
+const FAKE_DB = new Map([
+  [101, { id: 101, code: 'A101', name: 'IoT Robotics Lab', seats: 30, quotaPerHr: 12 }],
+  [102, { id: 102, code: 'B204', name: 'Embedded Systems Lab', seats: 24, quotaPerHr: 10 }],
+]);
+
+let dbReads = 0;
+async function loadRoomDto(id) {
+  dbReads++;
+  await new Promise((r) =&gt; setTimeout(r, 4)); // DB row lookup
+  const row = FAKE_DB.get(id);
+  if (!row) return null;
+  await new Promise((r) =&gt; setTimeout(r, 35)); // DTO assembly
+  return { ...row, summary: &#96;&#36;{row.code} - &#36;{row.name} (&#36;{row.seats} seats)&#96; };
+}
+
+function ttlWithJitter(baseSec) {
+  // TODO 3: Return baseSec + random integer in [0, Math.ceil(baseSec * 0.2)]
+  //         (jitter UPWARD from the minimum acceptable TTL, never downward!)
+  return baseSec;
+}
+
+async function getRoomDtoSafe(redis, id, baseTtl = 300) {
+  const key = &#96;labflow:room:dto:&#36;{id}&#96;;
+
+  // TODO 1: Read from Redis inside try/catch. On Redis error, treat as miss (raw = null) and continue!
+  // TODO 2: If raw === NULL_SENTINEL, return null immediately without hitting DB.
+  //         If raw !== null, return JSON.parse(raw).
+  //         On miss, call loadRoomDto(id).
+  //         If result is null, store NULL_SENTINEL with EX 30 (inside try/catch).
+  //         Otherwise store JSON.stringify(result) with EX ttlWithJitter(baseTtl) (inside try/catch).
+  void redis;
+  void baseTtl;
+  void key;
+  throw new Error('TODO 1-3: implement getRoomDtoSafe()');
+}
+
+/**
+ * @param {object} [opts]
+ * @param {boolean} [opts.lossAcceptable=false] - true for lossy counters/analytics -&gt; 'write-behind'
+ * @param {boolean} [opts.staleUnacceptable=false] - true for fees/quotas/roles -&gt; 'write-through'
+ * @param {boolean} [opts.manyCallSitesNeedUniformPolicy=false] - true for shared catalog -&gt; 'read-through'
+ * @returns {'cache-aside' | 'read-through' | 'write-through' | 'write-behind'}
+ */
+function chooseCachePattern({
+  lossAcceptable = false,
+  staleUnacceptable = false,
+  manyCallSitesNeedUniformPolicy = false,
+} = {}) {
+  // TODO 4: Return 'write-behind' | 'write-through' | 'read-through' | 'cache-aside'
+  void lossAcceptable;
+  void staleUnacceptable;
+  void manyCallSitesNeedUniformPolicy;
+  throw new Error('TODO 4: implement chooseCachePattern()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Fix 1: Graceful degradation when Redis is down ===');
+    const deadRedis = new Redis({
+      host: '127.0.0.1',
+      port: PORT + 25,
+      maxRetriesPerRequest: 0,
+      enableOfflineQueue: false,
+      retryStrategy: () =&gt; null,
+    });
+    deadRedis.on('error', () =&gt; {});
+    try {
+      const degraded = await getRoomDtoSafe(deadRedis, 101);
+      console.log(&#96;Redis down -&gt; degraded cleanly to DB: "&#36;{degraded.summary}"&#96;);
+    } finally {
+      deadRedis.disconnect();
+    }
+
+    console.log('&#92;n=== Fix 2: Null-sentinel caching blocks penetration ===');
+    dbReads = 0;
+    for (let round = 0; round &lt; 3; round++) {
+      for (let id = 999001; id &lt;= 999005; id++) {
+        await getRoomDtoSafe(redis, id);
+      }
+    }
+    const sentinelVal = await redis.get('labflow:room:dto:999001');
+    const sentinelTtl = await redis.ttl('labflow:room:dto:999001');
+    console.log(&#96;15 requests for 5 missing IDs -&gt; dbReads=&#36;{dbReads} (sentinel="&#36;{sentinelVal}", ttl=&#36;{sentinelTtl}s)&#96;);
+
+    console.log('&#92;n=== Fix 3: Upward TTL jitter + Cache warming ===');
+    const ttls = [];
+    for (let i = 1; i &lt;= 10; i++) {
+      await redis.set(&#96;labflow:warm:&#36;{i}&#96;, JSON.stringify({ id: i }), 'EX', ttlWithJitter(300));
+      ttls.push(await redis.ttl(&#96;labflow:warm:&#36;{i}&#96;));
+    }
+    console.log(&#96;10 warmed keys TTLs: min=&#36;{Math.min(...ttls)}s, max=&#36;{Math.max(...ttls)}s, distinct=&#36;{new Set(ttls).size} (all in [300..360])&#96;);
+
+    console.log('&#92;n=== Fix 4: DTO-layer caching + Pattern decision matrix ===');
+    dbReads = 0;
+    const tMiss0 = performance.now();
+    const first = await getRoomDtoSafe(redis, 101);
+    const missMs = (performance.now() - tMiss0).toFixed(1);
+
+    const tHit0 = performance.now();
+    const second = await getRoomDtoSafe(redis, 101);
+    const hitMs = (performance.now() - tHit0).toFixed(2);
+    console.log(&#96;DTO MISS: &#36;{missMs} ms | DTO HIT: &#36;{hitMs} ms | dbReads=&#36;{dbReads} | same=&#36;{first.summary === second.summary}&#96;);
+
+    const cases = [
+      { name: 'Lab room detail page', opts: {}, expected: 'cache-aside' },
+      { name: 'Shared catalog across 12 services', opts: { manyCallSitesNeedUniformPolicy: true }, expected: 'read-through' },
+      { name: 'Equipment deposit fee &amp; access role', opts: { staleUnacceptable: true }, expected: 'write-through' },
+      { name: 'Room view counter &amp; last-seen ping', opts: { lossAcceptable: true }, expected: 'write-behind' },
+    ];
+    let matched = 0;
+    for (const c of cases) {
+      const got = chooseCachePattern(c.opts);
+      if (got === c.expected) matched++;
+      console.log(&#96;  [&#36;{got === c.expected ? 'OK' : 'FAIL'}] &#36;{c.name} -&gt; &#36;{got}&#96;);
+    }
+    console.log(&#96;Pattern selector matched: &#36;{matched}/&#36;{cases.length}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-invalidation-buggy.mjs &lt;&lt;'EOF'
+// Task 2 Incident: 02-invalidation-buggy.mjs
+// Reproduces 3 painful cache invalidation bugs in LabFlow:
+//   (1) Updating room:42 deletes only the entity key -&gt; derived building list &amp; search cache stay STALE
+//   (2) Tag set expires BEFORE the cached pages (tag TTL 60s &lt; page TTL 600s) -&gt; pages become un-invalidatable
+//   (3) Deploy "clear cache" runs FLUSHDB -&gt; wipes active student sessions &amp; rate-limit counters!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Deleting only the entity leaves derived list caches STALE ===');
+    await redis.set('labflow:room:42', JSON.stringify({ id: 42, seats: 30 }), 'EX', 600);
+    await redis.set('labflow:building:A:page:1', JSON.stringify([{ id: 42, seats: 30 }]), 'EX', 600);
+    await redis.set('labflow:search:iot:page:1', JSON.stringify([{ id: 42, seats: 30 }]), 'EX', 600);
+
+    // Room 42 seats updated in DB to 18; naive code only deletes labflow:room:42
+    await redis.del('labflow:room:42');
+    const entity = await redis.get('labflow:room:42');
+    const buildingPage = await redis.get('labflow:building:A:page:1');
+    const searchPage = await redis.get('labflow:search:iot:page:1');
+    console.log(&#96;Entity after DEL:        &#36;{entity}&#96;);
+    console.log(&#96;Building list (STALE!):  &#36;{buildingPage}&#96;);
+    console.log(&#96;Search result (STALE!):  &#36;{searchPage}&#96;);
+
+    console.log('&#92;n=== Bug 2: Tag set TTL shorter than page TTL ===');
+    await redis.set('labflow:page:home', JSON.stringify({ featuredSeats: 30 }), 'EX', 600);
+    await redis.sadd('labflow:tag:room:42', 'labflow:page:home');
+    await redis.pexpire('labflow:tag:room:42', 80); // shorter than page TTL!
+    await new Promise((r) =&gt; setTimeout(r, 120));
+    const tagMembers = await redis.smembers('labflow:tag:room:42');
+    const orphanPage = await redis.get('labflow:page:home');
+    console.log(&#96;Tag members after 120ms: [&#36;{tagMembers.join(', ')}] (tag already expired!)&#96;);
+    console.log(&#96;Page still cached &amp; un-invalidatable: &#36;{orphanPage}&#96;);
+
+    console.log('&#92;n=== Bug 3: FLUSHDB wipes sessions &amp; rate-limit counters along with cache ===');
+    await redis.set('labflow:session:stu1042', JSON.stringify({ userId: 1042 }), 'EX', 3600);
+    await redis.set('labflow:rl:login:10.0.0.5', '4', 'EX', 60);
+    await redis.set('labflow:cache:room:42', JSON.stringify({ v: 1 }), 'EX', 300);
+    console.log(&#96;Before FLUSHDB -&gt; session=&#36;{await redis.exists('labflow:session:stu1042')}, rateLimit=&#36;{await redis.exists('labflow:rl:login:10.0.0.5')}&#96;);
+    await redis.flushdb();
+    console.log(&#96;After FLUSHDB  -&gt; session=&#36;{await redis.exists('labflow:session:stu1042')}, rateLimit=&#36;{await redis.exists('labflow:rl:login:10.0.0.5')} (ALL STUDENTS LOGGED OUT!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-invalidation-fixed.mjs &lt;&lt;'EOF'
+// Task 2 Starter: 02-invalidation-fixed.mjs
+// Complete TODO 1-4 covering Lesson 6.2's 5 invalidation strategies + RESP3 CLIENT TRACKING:
+//   TODO 1: Strategy 2 (delete-on-write with UNLINK, not DEL) + TTL safety net
+//   TODO 2: Strategy 3 (versioned keys via INCR building:A:v) for O(1) group invalidation
+//   TODO 3: Strategy 4 (surrogate-key tags: tag TTL &gt; page TTL, single multi-key UNLINK)
+//   TODO 4: Strategy 5 (namespace generation INCR labflow:cache:gen) replacing FLUSHDB + SCAN cleanup
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function invalidateByTag(redis, tagKey) {
+  // TODO 3: Read tag members via SMEMBERS; if non-empty, UNLINK all member keys AND tagKey in ONE UNLINK call!
+  // Return the number of keys unlinked (0 if empty).
+  void redis;
+  void tagKey;
+  throw new Error('TODO 3: implement invalidateByTag()');
+}
+
+async function scanGenerationKeys(redis, gen) {
+  // TODO 4a: Use cursor-based SCAN MATCH &#96;labflow:cache:g&#36;{gen}:*&#96; COUNT 200 (never KEYS *)
+  // Return the sorted list of matching keys.
+  void redis;
+  void gen;
+  throw new Error('TODO 4a: implement scanGenerationKeys()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Strategy 1 &amp; 2: TTL safety net + UNLINK on write ===');
+    await redis.set('labflow:room:42', JSON.stringify({ id: 42, seats: 30 }), 'EX', 300);
+    const ttlBefore = await redis.ttl('labflow:room:42');
+    // TODO 1: Replace 0 with non-blocking UNLINK (not DEL) on 'labflow:room:42'
+    const unlinked = 0;
+    console.log(&#96;room:42 ttlBefore=&#36;{ttlBefore}s -&gt; UNLINK removed=&#36;{unlinked}, exists=&#36;{await redis.exists('labflow:room:42')}&#96;);
+
+    console.log('&#92;n=== Strategy 3: Versioned keys (O(1) group invalidation via INCR) ===');
+    await redis.set('labflow:building:A:v', '7');
+    await redis.set('labflow:building:A:v7:page:1', JSON.stringify([{ id: 42, seats: 30 }]), 'EX', 600);
+    // TODO 2: Bump 'labflow:building:A:v' with INCR so v7 becomes an orphan with its own TTL
+    const newVer = 7;
+    const oldStillExists = await redis.exists('labflow:building:A:v7:page:1');
+    const oldTtl = await redis.ttl('labflow:building:A:v7:page:1');
+    const newKeyVal = await redis.get(&#96;labflow:building:A:v&#36;{newVer}:page:1&#96;);
+    console.log(&#96;INCR building:A:v -&gt; v&#36;{newVer} | new key=&#36;{newKeyVal} (miss -&gt; reloads fresh) | orphan v7 exists=&#36;{oldStillExists} (self-expires in &#36;{oldTtl}s)&#96;);
+
+    console.log('&#92;n=== Strategy 4: Surrogate-key tags for irregular derived pages ===');
+    const pages = ['labflow:page:home', 'labflow:building:A:page:1', 'labflow:search:iot:page:1'];
+    const tagKey = 'labflow:tag:room:42';
+    const pipe = redis.pipeline();
+    for (const p of pages) pipe.set(p, JSON.stringify({ room42Seats: 30 }), 'EX', 600);
+    pipe.sadd(tagKey, ...pages);
+    pipe.expire(tagKey, 900); // tag TTL (900s) MUST outlive page TTL (600s)
+    await pipe.exec();
+    const tagTtl = await redis.ttl(tagKey);
+    const pageTtl = await redis.ttl(pages[0]);
+    const removedCount = await invalidateByTag(redis, tagKey);
+    const remaining = await redis.exists(...pages, tagKey);
+    console.log(&#96;Tag TTL (&#36;{tagTtl}s) &gt; Page TTL (&#36;{pageTtl}s) -&gt; single UNLINK removed=&#36;{removedCount}, remaining=&#36;{remaining}&#96;);
+
+    console.log('&#92;n=== Strategy 5: Namespace generation bump (safe replacement for FLUSHDB) ===');
+    await redis.set('labflow:session:stu1042', JSON.stringify({ userId: 1042 }), 'EX', 3600);
+    await redis.set('labflow:rl:login:10.0.0.5', '4', 'EX', 60);
+    await redis.set('labflow:cache:gen', '12');
+    await redis.set('labflow:cache:g12:room:42', '{"seats":30}', 'EX', 300);
+    await redis.set('labflow:cache:g12:room:43', '{"seats":24}', 'EX', 300);
+    // TODO 4b: Replace 12 with INCR on 'labflow:cache:gen' (never FLUSHDB!)
+    const nextGen = 12;
+    const oldKeys = await scanGenerationKeys(redis, 12);
+    console.log(&#96;Bumped labflow:cache:gen -&gt; &#36;{nextGen} | session intact=&#36;{await redis.exists('labflow:session:stu1042')} | rateLimit intact=&#36;{await redis.exists('labflow:rl:login:10.0.0.5')}&#96;);
+    console.log(&#96;SCAN old gen 12 keys (&#36;{oldKeys.length}): [&#36;{oldKeys.join(', ')}]&#96;);
+
+    console.log('&#92;n=== Bonus (6.2): RESP3 CLIENT TRACKING ON &amp; TRACKINGINFO ===');
+    await redis.set('labflow:room:42', JSON.stringify({ id: 42, seats: 18 }), 'EX', 300);
+    const cliOut = execFileSync('redis-cli', ['-p', String(PORT), '-3'], {
+      input: 'CLIENT TRACKING ON&#92;nGET labflow:room:42&#92;nCLIENT TRACKINGINFO&#92;n',
+      encoding: 'utf8',
+    }).trim();
+    console.log(cliOut);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-stampede-buggy.mjs &lt;&lt;'EOF'
+// Task 3 Incident: 03-stampede-buggy.mjs
+// Reproduces 2 severe stampede &amp; lock failures in LabFlow:
+//   (1) Hot-key stampede: 60 concurrent requests hit an expired key -&gt; 60 identical DB queries!
+//   (2) Plain DEL lock release bug: slow Worker 1 finishes after TTL expires and deletes Worker 2's active lock!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+let dbQueries = 0;
+async function expensiveHomepageQuery() {
+  dbQueries++;
+  await new Promise((r) =&gt; setTimeout(r, 40));
+  return { featuredRooms: ['A101', 'B204', 'C305'], generatedAt: Date.now() };
+}
+
+async function getHomepageNaive(redis, key) {
+  const hit = await redis.get(key);
+  if (hit !== null) return JSON.parse(hit);
+  const data = await expensiveHomepageQuery();
+  await redis.set(key, JSON.stringify(data), 'EX', 60);
+  return data;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Hot-key stampede (60 concurrent misses on expired homepage) ===');
+    const hotKey = 'labflow:hot:homepage';
+    dbQueries = 0;
+    const t0 = performance.now();
+    await Promise.all(Array.from({ length: 60 }, () =&gt; getHomepageNaive(redis, hotKey)));
+    const elapsedMs = (performance.now() - t0).toFixed(1);
+    console.log(&#96;60 concurrent requests -&gt; dbQueries=&#36;{dbQueries} (59 redundant DB queries!) in &#36;{elapsedMs} ms&#96;);
+
+    console.log('&#92;n=== Bug 2: Plain DEL releases ANOTHER worker&#92;'s lock ===');
+    const lockKey = 'lock:labflow:hot:homepage';
+    // Worker 1 acquires a short 100ms lock
+    const w1Got = await redis.set(lockKey, 'worker-1-token', 'PX', 100, 'NX');
+    console.log(&#96;Worker 1 acquired lock: &#36;{w1Got}&#96;);
+
+    // Worker 1 stalls for 150ms (&gt; 100ms TTL); lock expires and Worker 2 acquires it at t=120ms
+    await new Promise((r) =&gt; setTimeout(r, 120));
+    const w2Got = await redis.set(lockKey, 'worker-2-token', 'PX', 5000, 'NX');
+    console.log(&#96;Worker 2 acquired lock after expiry: &#36;{w2Got} (owner=&#36;{await redis.get(lockKey)})&#96;);
+
+    // Worker 1 finishes and blindly runs DEL lockKey in finally{}!
+    await redis.del(lockKey);
+    const ownerAfterBuggyDel = await redis.get(lockKey);
+    console.log(&#96;After Worker 1 plain DEL -&gt; lock owner is now: &#36;{ownerAfterBuggyDel} (Worker 2's lock was STOLEN!)&#96;);
+
+    // Now Worker 3 enters the critical section while Worker 2 is still running!
+    const w3Got = await redis.set(lockKey, 'worker-3-token', 'PX', 5000, 'NX');
+    console.log(&#96;Worker 3 also acquired lock simultaneously: &#36;{w3Got} (TWO workers in critical section!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-stampede-fixed.mjs &lt;&lt;'EOF'
+// Task 3 Starter: 03-stampede-fixed.mjs
+// Complete TODO 1-4 to defend LabFlow against hot-key stampedes &amp; lock theft (Lesson 6.3):
+//   TODO 1: Fix B (Single-flight lock): SET lockKey token EX 10 NX + retry polling (10 x 20ms) + Lua release
+//   TODO 2: Prove token-checked Lua release refuses to delete Worker 2's lock when Worker 1 finishes late
+//   TODO 3: Fix C (XFetch probabilistic early recomputation): store { value, delta, expiry } envelope
+//   TODO 4: Fix D (Stale-While-Revalidate): logical staleAt &lt; physical EX + non-blocking background refresh
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+const RELEASE_LOCK_LUA = &#96;
+  if redis.call('get', KEYS[1]) == ARGV[1] then
+    return redis.call('del', KEYS[1])
+  else
+    return 0
+  end
+&#96;;
+
+let dbQueries = 0;
+async function expensiveHomepageQuery() {
+  dbQueries++;
+  await new Promise((r) =&gt; setTimeout(r, 40));
+  return { featuredRooms: ['A101', 'B204', 'C305'], gen: dbQueries };
+}
+
+function jitter(baseSec) {
+  return baseSec + Math.floor(Math.random() * Math.max(1, Math.ceil(baseSec * 0.2)));
+}
+
+async function getWithSingleFlight(redis, key, loader, ttlSec = 60) {
+  // TODO 1:
+  //   1. Check cache via redis.get(key). If hit, return JSON.parse(hit).
+  //   2. Try SET &#96;lock:&#36;{key}&#96; token EX 10 NX (token = crypto.randomUUID()).
+  //   3. If NOT acquired: poll in a loop up to 10 times (sleep 20ms, re-read redis.get(key);
+  //      if hit return JSON.parse(hit)); only after exhausting attempts (~200ms) fallback to loader().
+  //   4. If acquired: run loader() in try{}, SET key with EX jitter(ttlSec),
+  //      and release lock in finally{} using redis.eval(RELEASE_LOCK_LUA, 1, lockKey, token).
+  void redis;
+  void key;
+  void loader;
+  void ttlSec;
+  void crypto;
+  void jitter;
+  void RELEASE_LOCK_LUA;
+  throw new Error('TODO 1: implement getWithSingleFlight()');
+}
+
+async function getWithXFetch(redis, key, loader, ttlSec = 2, beta = 1.0, randFn = Math.random) {
+  // TODO 3:
+  //   1. Read envelope { value, delta, expiry } from Redis.
+  //   2. If present, compute early = now - delta * beta * Math.log(Math.max(1e-9, randFn())).
+  //      If early &lt; expiry, return { value, refreshed: false }.
+  //   3. Otherwise measure loader() time -&gt; delta (ms), write envelope with EX ttlSec + 1,
+  //      and return { value, refreshed: true, delta }.
+  void redis;
+  void key;
+  void loader;
+  void ttlSec;
+  void beta;
+  void randFn;
+  throw new Error('TODO 3: implement getWithXFetch()');
+}
+
+async function getWithSWR(redis, key, loader, softTtlMs = 120, hardTtlSec = 60) {
+  // TODO 4:
+  //   1. Read envelope { value, staleAt } from Redis.
+  //   2. If fresh (now &lt; staleAt), return { value, status: 'FRESH', refreshPromise: null }.
+  //   3. If stale (now &gt;= staleAt), try SET &#96;refresh:&#36;{key}&#96; token EX 10 NX;
+  //      if acquired, trigger background refresh (do NOT await before returning!) and release via Lua in finally{},
+  //      and immediately return { value, status: 'STALE_SERVED', refreshPromise }.
+  //   4. If missing, load synchronously, store { value, staleAt: Date.now() + softTtlMs } with EX hardTtlSec,
+  //      and return { value, status: 'COLD_MISS', refreshPromise: null }.
+  void redis;
+  void key;
+  void loader;
+  void softTtlMs;
+  void hardTtlSec;
+  throw new Error('TODO 4: implement getWithSWR()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Fix 1: Single-flight lock collapses 60 misses into 1 DB query ===');
+    dbQueries = 0;
+    const t0 = performance.now();
+    const results = await Promise.all(
+      Array.from({ length: 60 }, () =&gt; getWithSingleFlight(redis, 'labflow:hot:homepage', expensiveHomepageQuery)),
+    );
+    console.log(&#96;60 concurrent requests -&gt; dbQueries=&#36;{dbQueries} (down from 60!), all got gen=&#36;{results[0].gen} in &#36;{(performance.now() - t0).toFixed(1)} ms&#96;);
+
+    console.log('&#92;n=== Fix 2: Token-checked Lua release protects Worker 2&#92;'s lock ===');
+    const lockKey = 'lock:labflow:safe-demo';
+    await redis.set(lockKey, 'worker-1-token', 'PX', 100, 'NX');
+    await new Promise((r) =&gt; setTimeout(r, 120));
+    await redis.set(lockKey, 'worker-2-token', 'PX', 5000, 'NX');
+    // TODO 2: Call redis.eval(RELEASE_LOCK_LUA, 1, lockKey, 'worker-1-token') (must return 0),
+    //         check ownerStillW2 = await redis.get(lockKey), then release with 'worker-2-token' (must return 1).
+    const w1Released = -1;
+    const ownerStillW2 = await redis.get(lockKey);
+    const w2Released = -1;
+    console.log(&#96;Late Worker 1 Lua release -&gt; &#36;{w1Released} | owner still="&#36;{ownerStillW2}" | Worker 2 Lua release -&gt; &#36;{w2Released}&#96;);
+
+    console.log('&#92;n=== Fix 3: XFetch probabilistic early recomputation ===');
+    dbQueries = 1;
+    const xfKey = 'labflow:xfetch:homepage';
+    await redis.set(xfKey, JSON.stringify({ value: { gen: 1 }, delta: 80, expiry: Date.now() + 200 }), 'EX', 10);
+    const rA = await getWithXFetch(redis, xfKey, expensiveHomepageQuery, 5, 1.0, () =&gt; 0.8);
+    const rB = await getWithXFetch(redis, xfKey, expensiveHomepageQuery, 5, 1.0, () =&gt; 0.01);
+    console.log(&#96;Reader A (rand=0.80): refreshed=&#36;{rA.refreshed}, gen=&#36;{rA.value.gen}&#96;);
+    console.log(&#96;Reader B (rand=0.01): refreshed=&#36;{rB.refreshed}, new gen=&#36;{rB.value.gen} (refreshed BEFORE expiry, dbQueries=&#36;{dbQueries - 1})&#96;);
+
+    console.log('&#92;n=== Fix 4: Stale-While-Revalidate (constant read latency + background refresh) ===');
+    dbQueries = 0;
+    const swrKey = 'labflow:swr:homepage';
+    await getWithSWR(redis, swrKey, expensiveHomepageQuery, 100, 60);
+    await new Promise((r) =&gt; setTimeout(r, 130));
+    const tSwr0 = performance.now();
+    const swrRes = await getWithSWR(redis, swrKey, expensiveHomepageQuery, 100, 60);
+    console.log(&#96;Stale read returned immediately in &#36;{(performance.now() - tSwr0).toFixed(2)} ms -&gt; status=&#36;{swrRes.status}, served gen=&#36;{swrRes.value.gen}&#96;);
+    if (swrRes.refreshPromise) await swrRes.refreshPromise;
+    const afterRefresh = await getWithSWR(redis, swrKey, expensiveHomepageQuery, 100, 60);
+    console.log(&#96;Next read after background refresh -&gt; status=&#36;{afterRefresh.status}, gen=&#36;{afterRefresh.value.gen}, hardTTL=&#36;{await redis.ttl(swrKey)}s&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-consistency-buggy.mjs &lt;&lt;'EOF'
+// Task 4 Incident: 04-consistency-buggy.mjs
+// Reproduces 4 real Cache-DB consistency bugs from Lesson 6.4 in LabFlow:
+//   (1) Delete-then-update order: concurrent reader caches old row for full TTL!
+//   (2) Update-DB-then-update-cache order: two concurrent writers interleave -&gt; stale value wins!
+//   (3) Surviving race under write-then-delete: slow reader writes back pre-write row after UNLINK!
+//   (4) Read-Your-Own-Writes broken by replica lag: valid UNLINK, next read hits lagging replica -&gt; caches stale bio!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Delete-then-update (reader slips into window) ===');
+    let dbPrice = 129900;
+    const k1 = 'labflow:fee:room42';
+    await redis.set(k1, String(dbPrice), 'EX', 300);
+
+    // Writer deletes cache FIRST, then takes 40ms to commit DB update
+    const writer1 = (async () =&gt; {
+      await redis.unlink(k1);
+      await new Promise((r) =&gt; setTimeout(r, 40));
+      dbPrice = 99900;
+    })();
+    // Concurrent reader misses at t=10ms, reads OLD dbPrice (129900), caches it for 300s!
+    const reader1 = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      const hit = await redis.get(k1);
+      if (hit === null) {
+        const val = dbPrice; // still 129900!
+        await redis.set(k1, String(val), 'EX', 300);
+      }
+    })();
+    await Promise.all([writer1, reader1]);
+    console.log(&#96;DB fee=&#36;{dbPrice}, Redis cache=&#36;{await redis.get(k1)} (STALE for 300s!)&#96;);
+
+    console.log('&#92;n=== Bug 2: Update-DB-then-update-cache (writer A/B race) ===');
+    let dbQuota = 10;
+    const k2 = 'labflow:quota:room42';
+    // Writer A updates DB=12 first, stalls before updating cache
+    const writerA = (async () =&gt; {
+      dbQuota = 12;
+      await new Promise((r) =&gt; setTimeout(r, 40));
+      await redis.set(k2, '12', 'EX', 300); // overwrites B's newer value!
+    })();
+    // Writer B updates DB=20 second, updates cache=20 immediately
+    const writerB = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      dbQuota = 20;
+      await redis.set(k2, '20', 'EX', 300);
+    })();
+    await Promise.all([writerA, writerB]);
+    console.log(&#96;DB quota=&#36;{dbQuota}, Redis cache=&#36;{await redis.get(k2)} (older writer A overwrote newer B!)&#96;);
+
+    console.log('&#92;n=== Bug 3: The rare race that survives write-then-delete (T0-&gt;T3) ===');
+    let dbStatus = 'OPEN';
+    const k3 = 'labflow:status:room42';
+    // T0: Cache is empty (just expired); slow reader R misses and reads T1='OPEN', then pauses (GC/CPU)
+    const slowReader = (async () =&gt; {
+      const hit = await redis.get(k3); // nil
+      if (hit === null) {
+        const snapshot = dbStatus; // T1: 'OPEN'
+        await new Promise((r) =&gt; setTimeout(r, 40)); // GC pause
+        await redis.set(k3, snapshot, 'EX', 300); // T3: writes back stale 'OPEN'!
+      }
+    })();
+    // T2: Writer updates DB='MAINTENANCE' and UNLINKs k3 (key doesn't exist yet -&gt; no-op!)
+    const goodWriter = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      dbStatus = 'MAINTENANCE';
+      await redis.unlink(k3);
+    })();
+    await Promise.all([slowReader, goodWriter]);
+    console.log(&#96;DB status=&#36;{dbStatus}, Redis cache=&#36;{await redis.get(k3)} (slow reader wrote back stale value at T3!)&#96;);
+
+    console.log('&#92;n=== Bug 4: Read-Your-Own-Writes broken by read-replica lag ===');
+    let primaryBio = 'Old bio';
+    let replicaBio = 'Old bio'; // lags 60ms behind primary
+    const k4 = 'labflow:profile:1042';
+    // Student edits bio -&gt; write primary + UNLINK cache (both done properly!)
+    primaryBio = 'SWP391 Backend Lead';
+    setTimeout(() =&gt; { replicaBio = primaryBio; }, 60);
+    await redis.unlink(k4);
+
+    // Student immediately reloads profile page -&gt; cache miss -&gt; queries lagging replica -&gt; caches 'Old bio' for 300s!
+    let cachedBio = await redis.get(k4);
+    if (cachedBio === null) {
+      cachedBio = replicaBio; // replica still has 'Old bio'!
+      await redis.set(k4, cachedBio, 'EX', 300);
+    }
+    await new Promise((r) =&gt; setTimeout(r, 80)); // replica caught up, but cache is already poisoned!
+    console.log(&#96;Primary="&#36;{primaryBio}", Replica="&#36;{replicaBio}", Redis cache="&#36;{await redis.get(k4)}" (poisoned for 300s!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-consistency-fixed.mjs &lt;&lt;'EOF'
+// Task 4 Starter: 04-consistency-fixed.mjs
+// Complete TODO 1-4 to fix LabFlow's Cache-DB consistency issues (Lesson 6.4):
+//   TODO 1: Use best write order (update DB FIRST, then UNLINK cache) for concurrent writers
+//   TODO 2: Narrow the surviving T0-&gt;T3 slow-reader race with delayed double UNLINK
+//   TODO 3: Fix Read-Your-Own-Writes under replica lag using primary pinning (&#96;pin:user:&lt;id&gt;&#96;)
+//           and NEVER populating Redis cache from a read replica
+//   TODO 4: Implement chooseConsistencyStrategy() matching Lesson 6.4's pragmatic advice
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function writeAndDelayedDoubleDelete(redis, key, updateDbFn, delayMs = 70) {
+  // TODO 2:
+  //   1. Call await updateDbFn() FIRST.
+  //   2. Immediately await redis.unlink(key).catch(() =&gt; {}) (TTL is the safety net).
+  //   3. Schedule a second redis.unlink(key) after delayMs and return { secondDelete }
+  //      (wrap the Promise in an object so &#96;await writeAndDelayedDoubleDelete(...)&#96; does not wait for the timer!).
+  void redis;
+  void key;
+  void updateDbFn;
+  void delayMs;
+  throw new Error('TODO 2: implement writeAndDelayedDoubleDelete()');
+}
+
+async function updateBioAndPin(redis, userId, newBio, writePrimaryFn) {
+  // TODO 3a: Write to primary first, UNLINK &#96;labflow:profile:&#36;{userId}&#96;,
+  //          and SET &#96;pin:user:&#36;{userId}&#96; '1' EX 10 so this user reads primary briefly.
+  void redis;
+  void userId;
+  void newBio;
+  void writePrimaryFn;
+  throw new Error('TODO 3a: implement updateBioAndPin()');
+}
+
+async function readBioSafe(redis, userId, readPrimaryFn, readReplicaFn) {
+  // TODO 3b:
+  //   1. Check &#96;(await redis.exists('pin:user:' + userId)) === 1&#96;.
+  //   2. If pinned -&gt; return &#96;{ bio: await readPrimaryFn(), source: 'primary-pinned' }&#96;.
+  //   3. If not pinned -&gt; check Redis cache; on hit return &#96;{ bio: hit, source: 'cache' }&#96;.
+  //   4. On miss from replica -&gt; return &#96;{ bio: await readReplicaFn(), source: 'replica-no-cache' }&#96; (NEVER cache!).
+  void redis;
+  void userId;
+  void readPrimaryFn;
+  void readReplicaFn;
+  throw new Error('TODO 3b: implement readBioSafe()');
+}
+
+/**
+ * @param {object} [opts]
+ * @param {boolean} [opts.strongConsistencyRequired=false] - seat lock / bank balance -&gt; 'dont-cache'
+ * @param {boolean} [opts.manyUncontrolledWriters=false] - admin SQL / ETL / 3rd-party -&gt; 'cdc-debezium'
+ * @param {boolean} [opts.hasReadReplica=false] - read replica exists
+ * @param {boolean} [opts.userSeesOwnWrite=false] - user reloads right after editing
+ * @returns {'dont-cache' | 'cdc-debezium' | 'primary-pin+write-then-unlink' | 'write-then-unlink+ttl'}
+ */
+function chooseConsistencyStrategy({
+  strongConsistencyRequired = false,
+  manyUncontrolledWriters = false,
+  hasReadReplica = false,
+  userSeesOwnWrite = false,
+} = {}) {
+  // TODO 4: Return 'dont-cache' | 'cdc-debezium' | 'primary-pin+write-then-unlink' | 'write-then-unlink+ttl'
+  void strongConsistencyRequired;
+  void manyUncontrolledWriters;
+  void hasReadReplica;
+  void userSeesOwnWrite;
+  throw new Error('TODO 4: implement chooseConsistencyStrategy()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Fix 1: Concurrent writers with write-then-UNLINK (no stale overwrite) ===');
+    let dbQuota = 10;
+    const k1 = 'labflow:quota:room42';
+    await redis.set(k1, '10', 'EX', 300);
+    // TODO 1: Replace redis.set() in both writers with redis.unlink(k1) AFTER updating dbQuota
+    await Promise.all([
+      (async () =&gt; { dbQuota = 12; await new Promise((r) =&gt; setTimeout(r, 35)); await redis.set(k1, '12', 'EX', 300); })(),
+      (async () =&gt; { await new Promise((r) =&gt; setTimeout(r, 10)); dbQuota = 20; await redis.set(k1, '20', 'EX', 300); })(),
+    ]);
+    await redis.set(k1, (await redis.get(k1)) ?? String(dbQuota), 'EX', 300);
+    console.log(&#96;DB quota=&#36;{dbQuota}, cache after next read=&#36;{await redis.get(k1)} (consistent!)&#96;);
+
+    console.log('&#92;n=== Fix 2: Delayed double UNLINK catches T0-&gt;T3 slow reader ===');
+    let dbStatus = 'OPEN';
+    let secondDeletePromise;
+    const k2 = 'labflow:status:room42';
+    await Promise.all([
+      (async () =&gt; {
+        if ((await redis.get(k2)) === null) {
+          const snapshot = dbStatus;
+          await new Promise((r) =&gt; setTimeout(r, 35));
+          await redis.set(k2, snapshot, 'EX', 300);
+        }
+      })(),
+      (async () =&gt; {
+        await new Promise((r) =&gt; setTimeout(r, 10));
+        const res = await writeAndDelayedDoubleDelete(redis, k2, async () =&gt; { dbStatus = 'MAINTENANCE'; }, 70);
+        secondDeletePromise = res.secondDelete;
+      })(),
+    ]);
+    console.log(&#96;Right after T3 (before 2nd UNLINK): cache=&#36;{await redis.get(k2)}&#96;);
+    await secondDeletePromise;
+    console.log(&#96;After delayed 2nd UNLINK:           cache=&#36;{await redis.get(k2)} (stale write-back evicted -&gt; next read gets "&#36;{dbStatus}")&#96;);
+
+    console.log('&#92;n=== Fix 3: Primary pinning fixes Read-Your-Own-Writes under replica lag ===');
+    let primaryBio = 'Old bio';
+    let replicaBio = 'Old bio';
+    await updateBioAndPin(redis, 1042, 'SWP391 Backend Lead', async (bio) =&gt; {
+      primaryBio = bio;
+      setTimeout(() =&gt; { replicaBio = bio; }, 60);
+    });
+    const immediateRead = await readBioSafe(redis, 1042, async () =&gt; primaryBio, async () =&gt; replicaBio);
+    console.log(&#96;Immediate reload -&gt; bio="&#36;{immediateRead.bio}", source=&#36;{immediateRead.source}, cache=&#36;{await redis.get('labflow:profile:1042')} (NOT poisoned!)&#96;);
+    await new Promise((r) =&gt; setTimeout(r, 80));
+    await redis.unlink('pin:user:1042');
+    const laterRead = await readBioSafe(redis, 1042, async () =&gt; primaryBio, async () =&gt; replicaBio);
+    console.log(&#96;After replica caught up -&gt; bio="&#36;{laterRead.bio}", source=&#36;{laterRead.source}&#96;);
+
+    console.log('&#92;n=== Fix 4: Consistency strategy decision matrix ===');
+    const cases = [
+      { name: 'Room reservation seat lock / balance', opts: { strongConsistencyRequired: true }, expected: 'dont-cache' },
+      { name: 'Lab room description (60s stale OK)', opts: {}, expected: 'write-then-unlink+ttl' },
+      { name: 'Student profile edit with read replica', opts: { hasReadReplica: true, userSeesOwnWrite: true }, expected: 'primary-pin+write-then-unlink' },
+      { name: 'Catalog updated by app + admin SQL + ETL', opts: { manyUncontrolledWriters: true }, expected: 'cdc-debezium' },
+    ];
+    let matched = 0;
+    for (const c of cases) {
+      const got = chooseConsistencyStrategy(c.opts);
+      if (got === c.expected) matched++;
+      console.log(&#96;  [&#36;{got === c.expected ? 'OK' : 'FAIL'}] &#36;{c.name} -&gt; &#36;{got}&#96;);
+    }
+    console.log(&#96;Strategy selector matched: &#36;{matched}/&#36;{cases.length}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-metrics-slowlog.mjs &lt;&lt;'EOF'
+// Task 5 Starter: 05-metrics-slowlog.mjs
+// Complete TODO 1-4 to measure whether LabFlow's caches actually help (Lesson 6.5):
+//   TODO 1: Parse INFO stats twice (delta hit rate) + parse INFO keyspace to spot keys without TTL
+//   TODO 2: Implement per-cache wrapper cached() &amp; summary() to unmask a 20% room cache behind 99% sessions
+//   TODO 3: Compute Work Avoided = hits * (avgMissMs - avgHitMs) to compare Cache A vs Cache B
+//   TODO 4: Configure slowlog-log-slower-than (100 us) &amp; latency-monitor-threshold (1 ms), run HGETALL,
+//           and diagnose the culprit using SLOWLOG LEN/GET, INFO commandstats, and LATENCY LATEST
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+function parseInfoFields(infoText, fieldNames) {
+  // TODO 1a: Parse "key:value" lines from INFO output and return an object with numeric values
+  void infoText;
+  void fieldNames;
+  throw new Error('TODO 1a: implement parseInfoFields()');
+}
+
+function parseKeyspaceDb0(keyspaceText) {
+  // TODO 1b: Match /db0:keys=(&#92;d+),expires=(&#92;d+),avg_ttl=(&#92;d+)/ and return { keys, expires, avgTtl, noTtl }
+  void keyspaceText;
+  throw new Error('TODO 1b: implement parseKeyspaceDb0()');
+}
+
+function createCacheMetrics() {
+  const stats = new Map();
+  function ensure(name) {
+    if (!stats.has(name)) stats.set(name, { hits: 0, misses: 0, hitMsTotal: 0, missMsTotal: 0 });
+    return stats.get(name);
+  }
+  return {
+    recordHit(name, ms) {
+      const s = ensure(name);
+      s.hits++;
+      s.hitMsTotal += ms;
+    },
+    recordMiss(name, ms) {
+      const s = ensure(name);
+      s.misses++;
+      s.missMsTotal += ms;
+    },
+    summary(name) {
+      // TODO 2 &amp; 3: Return { hits, misses, hitRatePct, avgHitMs, avgMissMs, workAvoidedMs }
+      //             where workAvoidedMs = Math.max(0, hits * (avgMissMs - avgHitMs))
+      void name;
+      throw new Error('TODO 2-3: implement summary()');
+    },
+  };
+}
+
+async function cached(redis, metrics, name, key, loader, ttlSec = 120) {
+  // TODO 2: Measure elapsed time with performance.now(), GET key (wrapped in try/catch),
+  //         record hit or miss in metrics, and populate cache with upward jitter on miss.
+  void redis;
+  void metrics;
+  void name;
+  void key;
+  void loader;
+  void ttlSec;
+  throw new Error('TODO 2: implement cached()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+    await redis.call('CLIENT', 'SETNAME', 'labflow-api-worker');
+
+    // Seed 2 keys WITHOUT TTL (simulating a leak) + 50 session keys WITH TTL
+    await redis.set('labflow:leaked:temp1', 'orphan');
+    await redis.set('labflow:leaked:temp2', 'orphan');
+    for (let i = 1; i &lt;= 50; i++) {
+      await redis.set(&#96;labflow:sess:&#36;{i}&#96;, JSON.stringify({ uid: i }), 'EX', 3600);
+    }
+
+    console.log('=== Step 1 &amp; 2: Global INFO stats lies vs Per-cache metrics ===');
+    const s1 = parseInfoFields(await redis.info('stats'), ['keyspace_hits', 'keyspace_misses', 'expired_keys', 'evicted_keys']);
+    const metrics = createCacheMetrics();
+    for (let i = 0; i &lt; 400; i++) {
+      const id = (i % 50) + 1;
+      await cached(redis, metrics, 'session', &#96;labflow:sess:&#36;{id}&#96;, async () =&gt; ({ uid: id }), 3600);
+    }
+    await cached(redis, metrics, 'room-detail', 'labflow:room:1', async () =&gt; ({ id: 1 }), 120);
+    const roomMetrics = createCacheMetrics();
+    for (let i = 1; i &lt;= 20; i++) {
+      await cached(redis, roomMetrics, 'room-detail', 'labflow:room:1', async () =&gt; ({ id: 1 }), 120);
+    }
+    for (let i = 100; i &lt; 180; i++) {
+      await cached(redis, roomMetrics, 'room-detail', &#96;labflow:room:&#36;{i}&#96;, async () =&gt; {
+        await new Promise((r) =&gt; setTimeout(r, 2));
+        return { id: i };
+      }, 120);
+    }
+
+    const s2 = parseInfoFields(await redis.info('stats'), ['keyspace_hits', 'keyspace_misses', 'expired_keys', 'evicted_keys']);
+    const dHits = s2.keyspace_hits - s1.keyspace_hits;
+    const dMisses = s2.keyspace_misses - s1.keyspace_misses;
+    const ks = parseKeyspaceDb0(await redis.info('keyspace'));
+    console.log(&#96;Global INFO delta: hits=&#36;{dHits}, misses=&#36;{dMisses}, globalHitRate=&#36;{((dHits / (dHits + dMisses)) * 100).toFixed(1)}%, evicted_keys=&#36;{s2.evicted_keys}&#96;);
+    console.log(&#96;Per-cache -&gt; session:     &#36;{JSON.stringify(metrics.summary('session'))}&#96;);
+    console.log(&#96;Per-cache -&gt; room-detail: &#36;{JSON.stringify(roomMetrics.summary('room-detail'))}&#96;);
+    console.log(&#96;INFO keyspace db0: keys=&#36;{ks.keys}, expires=&#36;{ks.expires}, keysWithoutTTL=&#36;{ks.noTtl} (spot the 2 leaked keys!)&#96;);
+
+    console.log('&#92;n=== Step 3: Work Avoided proves 60% hit rate (slow query) &gt;&gt; 99% hit rate (fast query) ===');
+    const waMetrics = createCacheMetrics();
+    for (let i = 0; i &lt; 99; i++) waMetrics.recordHit('fast-lookup-A', 0.3);
+    waMetrics.recordMiss('fast-lookup-A', 0.5);
+    for (let i = 0; i &lt; 60; i++) waMetrics.recordHit('heavy-report-B', 0.4);
+    for (let i = 0; i &lt; 40; i++) waMetrics.recordMiss('heavy-report-B', 120.0);
+    const sumA = waMetrics.summary('fast-lookup-A');
+    const sumB = waMetrics.summary('heavy-report-B');
+    console.log(&#96;Cache A (99% on 0.5ms):   hitRate=&#36;{sumA.hitRatePct}%, workAvoided=&#36;{sumA.workAvoidedMs} ms&#96;);
+    console.log(&#96;Cache B (60% on 120ms):   hitRate=&#36;{sumB.hitRatePct}%, workAvoided=&#36;{sumB.workAvoidedMs} ms&#96;);
+    console.log(&#96;Winner by Work Avoided:   &#36;{sumB.workAvoidedMs &gt; sumA.workAvoidedMs ? 'Cache B' : 'Cache A'} (&#36;{(sumB.workAvoidedMs / sumA.workAvoidedMs).toFixed(0)}x more DB time saved!)&#96;);
+
+    console.log('&#92;n=== Step 4: Diagnose a slow command via SLOWLOG, INFO commandstats &amp; LATENCY LATEST ===');
+    const bigHash = 'labflow:legacy:big_audit';
+    const pipe = redis.pipeline();
+    for (let i = 0; i &lt; 120_000; i += 1000) {
+      const args = [];
+      for (let j = i; j &lt; i + 1000; j++) args.push(&#96;k&#36;{j}&#96;, &#96;v&#36;{j}&#96;);
+      pipe.hset(bigHash, ...args);
+    }
+    await pipe.exec();
+    // Reset and enable SLOWLOG (100 us) &amp; LATENCY (1 ms) right after seeding so only HGETALL is recorded
+    await redis.call('SLOWLOG', 'RESET');
+    await redis.call('LATENCY', 'RESET');
+    await redis.call('CONFIG', 'SET', 'slowlog-log-slower-than', '100'); // 100 us = 0.1 ms
+    await redis.call('CONFIG', 'SET', 'latency-monitor-threshold', '1'); // 1 ms
+    await redis.hgetall(bigHash);
+
+    // TODO 4: Read SLOWLOG LEN, SLOWLOG GET 3, INFO commandstats (cmdstat_get &amp; cmdstat_hgetall),
+    //         and LATENCY LATEST, then print the offending command and client name.
+    throw new Error('TODO 4: print SLOWLOG, INFO commandstats, and LATENCY LATEST');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Task 6 Incident PR Audit: 06-incident-pr-audit.mjs
+// A teammate opened a 2 AM staging PR combining 4 silent Chapter 6 caching bugs.
+// Run this script first to see 0/4 passed, then fix all 4 functions until it reports 4/4 passed!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+// Provided from Task 3 — use this atomic Lua script in releaseLock() to fix Bug 3:
+const RELEASE_LOCK_LUA = &#96;
+  if redis.call('get', KEYS[1]) == ARGV[1] then
+    return redis.call('del', KEYS[1])
+  else
+    return 0
+  end
+&#96;;
+
+// BUG 1 (Lesson 6.1 &amp; 6.3): No try/catch degrade on Redis outage AND no null-sentinel caching
+async function getEquipment(redis, id, dbLoad) {
+  const key = &#96;labflow:eq:&#36;{id}&#96;;
+  const raw = await redis.get(key);
+  if (raw !== null) return JSON.parse(raw);
+  const row = await dbLoad(id);
+  if (!row) return null;
+  await redis.set(key, JSON.stringify(row), 'EX', 300);
+  return row;
+}
+
+// BUG 2 (Lesson 6.2): Runs FLUSHDB to clear cache (wiping active sessions!) AND sets tag TTL &lt; page TTL
+async function flushCatalogCache(redis) {
+  await redis.flushdb();
+}
+
+async function cacheTaggedPage(redis, pageKey, tagKey, payload) {
+  await redis.set(pageKey, JSON.stringify(payload), 'EX', 600);
+  await redis.sadd(tagKey, pageKey);
+  await redis.expire(tagKey, 120); // BUG: shorter than page TTL (600s)!
+}
+
+// BUG 3 (Lesson 6.3): Releases single-flight lock using plain DEL (deletes another worker's lock!)
+async function releaseLock(redis, lockKey, _myToken) {
+  return redis.del(lockKey);
+}
+
+// BUG 4 (Lesson 6.4): Delete-then-update order AND no primary pin after write
+async function updateStudentBio(redis, userId, newBio, writePrimary) {
+  await redis.unlink(&#96;labflow:bio:&#36;{userId}&#96;); // BUG: deleted BEFORE DB update!
+  await writePrimary(newBio);
+  // BUG: forgot to set pin:user:&lt;id&gt; so immediate reload hits lagging replica
+}
+
+async function runAudit() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  let passed = 0;
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    // Check 1: Graceful degrade + null-sentinel caching
+    let c1DegradeOk = false;
+    const dead = new Redis({
+      host: '127.0.0.1',
+      port: PORT + 25,
+      maxRetriesPerRequest: 0,
+      enableOfflineQueue: false,
+      retryStrategy: () =&gt; null,
+    });
+    dead.on('error', () =&gt; {});
+    try {
+      const r = await getEquipment(dead, 7, async () =&gt; ({ id: 7, name: 'Oscilloscope' }));
+      c1DegradeOk = r?.name === 'Oscilloscope';
+    } catch {
+      c1DegradeOk = false;
+    } finally {
+      dead.disconnect();
+    }
+    let missCalls = 0;
+    for (let i = 0; i &lt; 4; i++) {
+      await getEquipment(redis, 99999, async () =&gt; { missCalls++; return null; });
+    }
+    const c1Ok = c1DegradeOk &amp;&amp; missCalls === 1;
+    if (c1Ok) passed++;
+    console.log(&#96;[&#36;{c1Ok ? 'PASS' : 'FAIL'}] Check 1 (6.1/6.3 Degrade + Null cache): degradeOk=&#36;{c1DegradeOk}, missingIdDbCalls=&#36;{missCalls} (need 1)&#96;);
+
+    // Check 2: Generation bump preserves sessions + tag TTL &gt; page TTL
+    await redis.set('labflow:session:keepme', 'alive', 'EX', 3600);
+    await redis.set('labflow:cache:gen', '1');
+    await flushCatalogCache(redis);
+    const sessionAlive = (await redis.exists('labflow:session:keepme')) === 1;
+    const genAfter = Number(await redis.get('labflow:cache:gen'));
+    await cacheTaggedPage(redis, 'labflow:page:eq', 'labflow:tag:eq:7', { ok: true });
+    const pageTtl = await redis.ttl('labflow:page:eq');
+    const tagTtl = await redis.ttl('labflow:tag:eq:7');
+    const c2Ok = sessionAlive &amp;&amp; genAfter === 2 &amp;&amp; tagTtl &gt; pageTtl;
+    if (c2Ok) passed++;
+    console.log(&#96;[&#36;{c2Ok ? 'PASS' : 'FAIL'}] Check 2 (6.2 Safe clear + Tag TTL): sessionAlive=&#36;{sessionAlive}, gen=&#36;{genAfter}, tagTtl=&#36;{tagTtl}s &gt; pageTtl=&#36;{pageTtl}s&#96;);
+
+    // Check 3: Conditional Lua lock release does not delete another worker's lock
+    const lk = 'lock:labflow:audit';
+    await redis.set(lk, 'worker-2-token', 'EX', 30, 'NX');
+    const staleRelease = await releaseLock(redis, lk, 'worker-1-stale-token');
+    const stillW2 = (await redis.get(lk)) === 'worker-2-token';
+    const ownerRelease = await releaseLock(redis, lk, 'worker-2-token');
+    const c3Ok = staleRelease === 0 &amp;&amp; stillW2 &amp;&amp; ownerRelease === 1;
+    if (c3Ok) passed++;
+    console.log(&#96;[&#36;{c3Ok ? 'PASS' : 'FAIL'}] Check 3 (6.3 Token lock release): staleRelease=&#36;{staleRelease}, w2Intact=&#36;{stillW2}, ownerRelease=&#36;{ownerRelease}&#96;);
+
+    // Check 4: Write-then-UNLINK order + primary pinning
+    const kBio = 'labflow:bio:1042';
+    let dbBio = 'Old bio';
+    await redis.set(kBio, dbBio, 'EX', 300);
+    const writer = updateStudentBio(redis, 1042, 'New bio', async (b) =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 35));
+      dbBio = b;
+    });
+    const concurrentReader = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      const hit = await redis.get(kBio);
+      if (hit === null) await redis.set(kBio, dbBio, 'EX', 300);
+    })();
+    await Promise.all([writer, concurrentReader]);
+    const cacheAfter = await redis.get(kBio);
+    const pinned = (await redis.exists('pin:user:1042')) === 1;
+    const c4Ok = cacheAfter === null &amp;&amp; pinned;
+    if (c4Ok) passed++;
+    console.log(&#96;[&#36;{c4Ok ? 'PASS' : 'FAIL'}] Check 4 (6.4 Write-then-UNLINK + Pin): cacheAfter=&#36;{cacheAfter}, pinned=&#36;{pinned}&#96;);
+
+    console.log(&#96;&#92;nAUDIT RESULT: &#36;{passed}/4 passed&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+runAudit().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">Harden cache-aside</span><span class="lz-d">Add <code>try/catch</code> degrade, <code>"__NULL__"</code> caching, upward jitter, DTO-layer cache, and pattern selector.</span></div>
@@ -2140,6 +3280,1146 @@ redis-cli -p 6390 -3
 ├── 04-consistency-fixed.mjs           (Khung Nhiệm vụ 4 — ghi-rồi-UNLINK, xoá đôi, ghim bản chính)
 ├── 05-metrics-slowlog.mjs             (Khung Nhiệm vụ 5 — INFO delta, Work Avoided, SLOWLOG &amp; LATENCY)
 └── 06-incident-pr-audit.mjs           (Kiểm toán PR Nhiệm vụ 6 — bắt &amp; sửa 4 lỗi âm thầm Chương 6)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch6/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-6 (10 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch6/ vừa tạo ở trên
+
+cat &gt; 01-cache-aside-buggy.mjs &lt;&lt;'EOF'
+// Task 1 Incident: 01-cache-aside-buggy.mjs
+// Reproduces 4 real-world failures of a naive 5-line cache-aside in LabFlow:
+//   (1) Redis outage throws unhandled error -&gt; HTTP 500 instead of degrading to DB
+//   (2) Missing IDs (/api/labs/999001..999020) are never cached -&gt; 100% DB penetration
+//   (3) Fixed TTL without jitter -&gt; all warmed keys share the exact same expiry
+//   (4) Caching the wrong layer (cheap 2 ms row) while repeating 45 ms DTO/permission assembly
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+const FAKE_DB = new Map([
+  [101, { id: 101, code: 'A101', name: 'IoT Robotics Lab', seats: 30, quotaPerHr: 12 }],
+  [102, { id: 102, code: 'B204', name: 'Embedded Systems Lab', seats: 24, quotaPerHr: 10 }],
+]);
+
+let dbReads = 0;
+async function dbFindRoom(id) {
+  dbReads++;
+  await new Promise((r) =&gt; setTimeout(r, 4));
+  return FAKE_DB.get(id) ?? null;
+}
+
+async function assembleRoomDto(row) {
+  // Simulates permission checks + schedule join + formatting (~35 ms)
+  await new Promise((r) =&gt; setTimeout(r, 35));
+  return { ...row, summary: &#96;&#36;{row.code} - &#36;{row.name} (&#36;{row.seats} seats)&#96; };
+}
+
+// Naive 5-line cache-aside (missing try/catch, null caching, and jitter)
+async function getRoomNaive(redis, id) {
+  const key = &#96;labflow:room:&#36;{id}&#96;;
+  const hit = await redis.get(key);
+  if (hit !== null) return JSON.parse(hit);
+  const row = await dbFindRoom(id);
+  if (!row) return null;
+  await redis.set(key, JSON.stringify(row), 'EX', 300);
+  return row;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Redis outage turns into HTTP 500 (no try/catch degrade) ===');
+    const deadRedis = new Redis({
+      host: '127.0.0.1',
+      port: PORT + 25, // nothing listens here
+      maxRetriesPerRequest: 0,
+      enableOfflineQueue: false,
+      retryStrategy: () =&gt; null,
+    });
+    deadRedis.on('error', () =&gt; {});
+    try {
+      await getRoomNaive(deadRedis, 101);
+      console.log('Returned room successfully');
+    } catch (err) {
+      console.log(&#96;HTTP 500! Unhandled Redis error: &#36;{err.message}&#96;);
+    } finally {
+      deadRedis.disconnect();
+    }
+
+    console.log('&#92;n=== Bug 2: Bot scraping non-existent IDs (cache penetration) ===');
+    dbReads = 0;
+    for (let round = 0; round &lt; 3; round++) {
+      for (let id = 999001; id &lt;= 999005; id++) {
+        await getRoomNaive(redis, id);
+      }
+    }
+    console.log(&#96;15 requests for 5 missing IDs -&gt; dbReads=&#36;{dbReads} (expected &lt;= 5 if nulls were cached!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Uniform TTL without jitter ===');
+    const pipe = redis.pipeline();
+    for (let i = 1; i &lt;= 5; i++) {
+      pipe.set(&#96;labflow:warm:&#36;{i}&#96;, JSON.stringify({ id: i }), 'EX', 300);
+    }
+    await pipe.exec();
+    const ttls = await Promise.all([1, 2, 3, 4, 5].map((i) =&gt; redis.ttl(&#96;labflow:warm:&#36;{i}&#96;)));
+    console.log(&#96;TTLs of 5 warmed keys: [&#36;{ttls.join(', ')}] (distinct=&#36;{new Set(ttls).size} -&gt; all expire together!)&#96;);
+
+    console.log('&#92;n=== Bug 4: Caching the cheap DB row instead of the assembled DTO ===');
+    await getRoomNaive(redis, 101); // warm row cache
+    const t0 = performance.now();
+    const cachedRow = await getRoomNaive(redis, 101);
+    const dto = await assembleRoomDto(cachedRow);
+    const elapsedMs = (performance.now() - t0).toFixed(1);
+    console.log(&#96;Row cache HIT, still paid &#36;{elapsedMs} ms to assemble DTO ("&#36;{dto.summary}")!&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-cache-aside-fixed.mjs &lt;&lt;'EOF'
+// Task 1 Starter: 01-cache-aside-fixed.mjs
+// Complete TODO 1-4 to build a production-grade cache-aside wrapper for LabFlow:
+//   TODO 1: Wrap Redis GET/SET in try/catch so an unreachable Redis degrades to a DB miss
+//   TODO 2: Cache missing IDs using a sentinel value ("__NULL__") with short TTL (30s)
+//   TODO 3: Add upward TTL jitter (+0..20% of base TTL) inside ttlWithJitter()
+//   TODO 4: Cache the assembled DTO (highest user-independent layer) + implement chooseCachePattern()
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+const NULL_SENTINEL = '__NULL__';
+
+const FAKE_DB = new Map([
+  [101, { id: 101, code: 'A101', name: 'IoT Robotics Lab', seats: 30, quotaPerHr: 12 }],
+  [102, { id: 102, code: 'B204', name: 'Embedded Systems Lab', seats: 24, quotaPerHr: 10 }],
+]);
+
+let dbReads = 0;
+async function loadRoomDto(id) {
+  dbReads++;
+  await new Promise((r) =&gt; setTimeout(r, 4)); // DB row lookup
+  const row = FAKE_DB.get(id);
+  if (!row) return null;
+  await new Promise((r) =&gt; setTimeout(r, 35)); // DTO assembly
+  return { ...row, summary: &#96;&#36;{row.code} - &#36;{row.name} (&#36;{row.seats} seats)&#96; };
+}
+
+function ttlWithJitter(baseSec) {
+  // TODO 3: Return baseSec + random integer in [0, Math.ceil(baseSec * 0.2)]
+  //         (jitter UPWARD from the minimum acceptable TTL, never downward!)
+  return baseSec;
+}
+
+async function getRoomDtoSafe(redis, id, baseTtl = 300) {
+  const key = &#96;labflow:room:dto:&#36;{id}&#96;;
+
+  // TODO 1: Read from Redis inside try/catch. On Redis error, treat as miss (raw = null) and continue!
+  // TODO 2: If raw === NULL_SENTINEL, return null immediately without hitting DB.
+  //         If raw !== null, return JSON.parse(raw).
+  //         On miss, call loadRoomDto(id).
+  //         If result is null, store NULL_SENTINEL with EX 30 (inside try/catch).
+  //         Otherwise store JSON.stringify(result) with EX ttlWithJitter(baseTtl) (inside try/catch).
+  void redis;
+  void baseTtl;
+  void key;
+  throw new Error('TODO 1-3: implement getRoomDtoSafe()');
+}
+
+/**
+ * @param {object} [opts]
+ * @param {boolean} [opts.lossAcceptable=false] - true for lossy counters/analytics -&gt; 'write-behind'
+ * @param {boolean} [opts.staleUnacceptable=false] - true for fees/quotas/roles -&gt; 'write-through'
+ * @param {boolean} [opts.manyCallSitesNeedUniformPolicy=false] - true for shared catalog -&gt; 'read-through'
+ * @returns {'cache-aside' | 'read-through' | 'write-through' | 'write-behind'}
+ */
+function chooseCachePattern({
+  lossAcceptable = false,
+  staleUnacceptable = false,
+  manyCallSitesNeedUniformPolicy = false,
+} = {}) {
+  // TODO 4: Return 'write-behind' | 'write-through' | 'read-through' | 'cache-aside'
+  void lossAcceptable;
+  void staleUnacceptable;
+  void manyCallSitesNeedUniformPolicy;
+  throw new Error('TODO 4: implement chooseCachePattern()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Fix 1: Graceful degradation when Redis is down ===');
+    const deadRedis = new Redis({
+      host: '127.0.0.1',
+      port: PORT + 25,
+      maxRetriesPerRequest: 0,
+      enableOfflineQueue: false,
+      retryStrategy: () =&gt; null,
+    });
+    deadRedis.on('error', () =&gt; {});
+    try {
+      const degraded = await getRoomDtoSafe(deadRedis, 101);
+      console.log(&#96;Redis down -&gt; degraded cleanly to DB: "&#36;{degraded.summary}"&#96;);
+    } finally {
+      deadRedis.disconnect();
+    }
+
+    console.log('&#92;n=== Fix 2: Null-sentinel caching blocks penetration ===');
+    dbReads = 0;
+    for (let round = 0; round &lt; 3; round++) {
+      for (let id = 999001; id &lt;= 999005; id++) {
+        await getRoomDtoSafe(redis, id);
+      }
+    }
+    const sentinelVal = await redis.get('labflow:room:dto:999001');
+    const sentinelTtl = await redis.ttl('labflow:room:dto:999001');
+    console.log(&#96;15 requests for 5 missing IDs -&gt; dbReads=&#36;{dbReads} (sentinel="&#36;{sentinelVal}", ttl=&#36;{sentinelTtl}s)&#96;);
+
+    console.log('&#92;n=== Fix 3: Upward TTL jitter + Cache warming ===');
+    const ttls = [];
+    for (let i = 1; i &lt;= 10; i++) {
+      await redis.set(&#96;labflow:warm:&#36;{i}&#96;, JSON.stringify({ id: i }), 'EX', ttlWithJitter(300));
+      ttls.push(await redis.ttl(&#96;labflow:warm:&#36;{i}&#96;));
+    }
+    console.log(&#96;10 warmed keys TTLs: min=&#36;{Math.min(...ttls)}s, max=&#36;{Math.max(...ttls)}s, distinct=&#36;{new Set(ttls).size} (all in [300..360])&#96;);
+
+    console.log('&#92;n=== Fix 4: DTO-layer caching + Pattern decision matrix ===');
+    dbReads = 0;
+    const tMiss0 = performance.now();
+    const first = await getRoomDtoSafe(redis, 101);
+    const missMs = (performance.now() - tMiss0).toFixed(1);
+
+    const tHit0 = performance.now();
+    const second = await getRoomDtoSafe(redis, 101);
+    const hitMs = (performance.now() - tHit0).toFixed(2);
+    console.log(&#96;DTO MISS: &#36;{missMs} ms | DTO HIT: &#36;{hitMs} ms | dbReads=&#36;{dbReads} | same=&#36;{first.summary === second.summary}&#96;);
+
+    const cases = [
+      { name: 'Lab room detail page', opts: {}, expected: 'cache-aside' },
+      { name: 'Shared catalog across 12 services', opts: { manyCallSitesNeedUniformPolicy: true }, expected: 'read-through' },
+      { name: 'Equipment deposit fee &amp; access role', opts: { staleUnacceptable: true }, expected: 'write-through' },
+      { name: 'Room view counter &amp; last-seen ping', opts: { lossAcceptable: true }, expected: 'write-behind' },
+    ];
+    let matched = 0;
+    for (const c of cases) {
+      const got = chooseCachePattern(c.opts);
+      if (got === c.expected) matched++;
+      console.log(&#96;  [&#36;{got === c.expected ? 'OK' : 'FAIL'}] &#36;{c.name} -&gt; &#36;{got}&#96;);
+    }
+    console.log(&#96;Pattern selector matched: &#36;{matched}/&#36;{cases.length}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-invalidation-buggy.mjs &lt;&lt;'EOF'
+// Task 2 Incident: 02-invalidation-buggy.mjs
+// Reproduces 3 painful cache invalidation bugs in LabFlow:
+//   (1) Updating room:42 deletes only the entity key -&gt; derived building list &amp; search cache stay STALE
+//   (2) Tag set expires BEFORE the cached pages (tag TTL 60s &lt; page TTL 600s) -&gt; pages become un-invalidatable
+//   (3) Deploy "clear cache" runs FLUSHDB -&gt; wipes active student sessions &amp; rate-limit counters!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Deleting only the entity leaves derived list caches STALE ===');
+    await redis.set('labflow:room:42', JSON.stringify({ id: 42, seats: 30 }), 'EX', 600);
+    await redis.set('labflow:building:A:page:1', JSON.stringify([{ id: 42, seats: 30 }]), 'EX', 600);
+    await redis.set('labflow:search:iot:page:1', JSON.stringify([{ id: 42, seats: 30 }]), 'EX', 600);
+
+    // Room 42 seats updated in DB to 18; naive code only deletes labflow:room:42
+    await redis.del('labflow:room:42');
+    const entity = await redis.get('labflow:room:42');
+    const buildingPage = await redis.get('labflow:building:A:page:1');
+    const searchPage = await redis.get('labflow:search:iot:page:1');
+    console.log(&#96;Entity after DEL:        &#36;{entity}&#96;);
+    console.log(&#96;Building list (STALE!):  &#36;{buildingPage}&#96;);
+    console.log(&#96;Search result (STALE!):  &#36;{searchPage}&#96;);
+
+    console.log('&#92;n=== Bug 2: Tag set TTL shorter than page TTL ===');
+    await redis.set('labflow:page:home', JSON.stringify({ featuredSeats: 30 }), 'EX', 600);
+    await redis.sadd('labflow:tag:room:42', 'labflow:page:home');
+    await redis.pexpire('labflow:tag:room:42', 80); // shorter than page TTL!
+    await new Promise((r) =&gt; setTimeout(r, 120));
+    const tagMembers = await redis.smembers('labflow:tag:room:42');
+    const orphanPage = await redis.get('labflow:page:home');
+    console.log(&#96;Tag members after 120ms: [&#36;{tagMembers.join(', ')}] (tag already expired!)&#96;);
+    console.log(&#96;Page still cached &amp; un-invalidatable: &#36;{orphanPage}&#96;);
+
+    console.log('&#92;n=== Bug 3: FLUSHDB wipes sessions &amp; rate-limit counters along with cache ===');
+    await redis.set('labflow:session:stu1042', JSON.stringify({ userId: 1042 }), 'EX', 3600);
+    await redis.set('labflow:rl:login:10.0.0.5', '4', 'EX', 60);
+    await redis.set('labflow:cache:room:42', JSON.stringify({ v: 1 }), 'EX', 300);
+    console.log(&#96;Before FLUSHDB -&gt; session=&#36;{await redis.exists('labflow:session:stu1042')}, rateLimit=&#36;{await redis.exists('labflow:rl:login:10.0.0.5')}&#96;);
+    await redis.flushdb();
+    console.log(&#96;After FLUSHDB  -&gt; session=&#36;{await redis.exists('labflow:session:stu1042')}, rateLimit=&#36;{await redis.exists('labflow:rl:login:10.0.0.5')} (ALL STUDENTS LOGGED OUT!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-invalidation-fixed.mjs &lt;&lt;'EOF'
+// Task 2 Starter: 02-invalidation-fixed.mjs
+// Complete TODO 1-4 covering Lesson 6.2's 5 invalidation strategies + RESP3 CLIENT TRACKING:
+//   TODO 1: Strategy 2 (delete-on-write with UNLINK, not DEL) + TTL safety net
+//   TODO 2: Strategy 3 (versioned keys via INCR building:A:v) for O(1) group invalidation
+//   TODO 3: Strategy 4 (surrogate-key tags: tag TTL &gt; page TTL, single multi-key UNLINK)
+//   TODO 4: Strategy 5 (namespace generation INCR labflow:cache:gen) replacing FLUSHDB + SCAN cleanup
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function invalidateByTag(redis, tagKey) {
+  // TODO 3: Read tag members via SMEMBERS; if non-empty, UNLINK all member keys AND tagKey in ONE UNLINK call!
+  // Return the number of keys unlinked (0 if empty).
+  void redis;
+  void tagKey;
+  throw new Error('TODO 3: implement invalidateByTag()');
+}
+
+async function scanGenerationKeys(redis, gen) {
+  // TODO 4a: Use cursor-based SCAN MATCH &#96;labflow:cache:g&#36;{gen}:*&#96; COUNT 200 (never KEYS *)
+  // Return the sorted list of matching keys.
+  void redis;
+  void gen;
+  throw new Error('TODO 4a: implement scanGenerationKeys()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Strategy 1 &amp; 2: TTL safety net + UNLINK on write ===');
+    await redis.set('labflow:room:42', JSON.stringify({ id: 42, seats: 30 }), 'EX', 300);
+    const ttlBefore = await redis.ttl('labflow:room:42');
+    // TODO 1: Replace 0 with non-blocking UNLINK (not DEL) on 'labflow:room:42'
+    const unlinked = 0;
+    console.log(&#96;room:42 ttlBefore=&#36;{ttlBefore}s -&gt; UNLINK removed=&#36;{unlinked}, exists=&#36;{await redis.exists('labflow:room:42')}&#96;);
+
+    console.log('&#92;n=== Strategy 3: Versioned keys (O(1) group invalidation via INCR) ===');
+    await redis.set('labflow:building:A:v', '7');
+    await redis.set('labflow:building:A:v7:page:1', JSON.stringify([{ id: 42, seats: 30 }]), 'EX', 600);
+    // TODO 2: Bump 'labflow:building:A:v' with INCR so v7 becomes an orphan with its own TTL
+    const newVer = 7;
+    const oldStillExists = await redis.exists('labflow:building:A:v7:page:1');
+    const oldTtl = await redis.ttl('labflow:building:A:v7:page:1');
+    const newKeyVal = await redis.get(&#96;labflow:building:A:v&#36;{newVer}:page:1&#96;);
+    console.log(&#96;INCR building:A:v -&gt; v&#36;{newVer} | new key=&#36;{newKeyVal} (miss -&gt; reloads fresh) | orphan v7 exists=&#36;{oldStillExists} (self-expires in &#36;{oldTtl}s)&#96;);
+
+    console.log('&#92;n=== Strategy 4: Surrogate-key tags for irregular derived pages ===');
+    const pages = ['labflow:page:home', 'labflow:building:A:page:1', 'labflow:search:iot:page:1'];
+    const tagKey = 'labflow:tag:room:42';
+    const pipe = redis.pipeline();
+    for (const p of pages) pipe.set(p, JSON.stringify({ room42Seats: 30 }), 'EX', 600);
+    pipe.sadd(tagKey, ...pages);
+    pipe.expire(tagKey, 900); // tag TTL (900s) MUST outlive page TTL (600s)
+    await pipe.exec();
+    const tagTtl = await redis.ttl(tagKey);
+    const pageTtl = await redis.ttl(pages[0]);
+    const removedCount = await invalidateByTag(redis, tagKey);
+    const remaining = await redis.exists(...pages, tagKey);
+    console.log(&#96;Tag TTL (&#36;{tagTtl}s) &gt; Page TTL (&#36;{pageTtl}s) -&gt; single UNLINK removed=&#36;{removedCount}, remaining=&#36;{remaining}&#96;);
+
+    console.log('&#92;n=== Strategy 5: Namespace generation bump (safe replacement for FLUSHDB) ===');
+    await redis.set('labflow:session:stu1042', JSON.stringify({ userId: 1042 }), 'EX', 3600);
+    await redis.set('labflow:rl:login:10.0.0.5', '4', 'EX', 60);
+    await redis.set('labflow:cache:gen', '12');
+    await redis.set('labflow:cache:g12:room:42', '{"seats":30}', 'EX', 300);
+    await redis.set('labflow:cache:g12:room:43', '{"seats":24}', 'EX', 300);
+    // TODO 4b: Replace 12 with INCR on 'labflow:cache:gen' (never FLUSHDB!)
+    const nextGen = 12;
+    const oldKeys = await scanGenerationKeys(redis, 12);
+    console.log(&#96;Bumped labflow:cache:gen -&gt; &#36;{nextGen} | session intact=&#36;{await redis.exists('labflow:session:stu1042')} | rateLimit intact=&#36;{await redis.exists('labflow:rl:login:10.0.0.5')}&#96;);
+    console.log(&#96;SCAN old gen 12 keys (&#36;{oldKeys.length}): [&#36;{oldKeys.join(', ')}]&#96;);
+
+    console.log('&#92;n=== Bonus (6.2): RESP3 CLIENT TRACKING ON &amp; TRACKINGINFO ===');
+    await redis.set('labflow:room:42', JSON.stringify({ id: 42, seats: 18 }), 'EX', 300);
+    const cliOut = execFileSync('redis-cli', ['-p', String(PORT), '-3'], {
+      input: 'CLIENT TRACKING ON&#92;nGET labflow:room:42&#92;nCLIENT TRACKINGINFO&#92;n',
+      encoding: 'utf8',
+    }).trim();
+    console.log(cliOut);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-stampede-buggy.mjs &lt;&lt;'EOF'
+// Task 3 Incident: 03-stampede-buggy.mjs
+// Reproduces 2 severe stampede &amp; lock failures in LabFlow:
+//   (1) Hot-key stampede: 60 concurrent requests hit an expired key -&gt; 60 identical DB queries!
+//   (2) Plain DEL lock release bug: slow Worker 1 finishes after TTL expires and deletes Worker 2's active lock!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+let dbQueries = 0;
+async function expensiveHomepageQuery() {
+  dbQueries++;
+  await new Promise((r) =&gt; setTimeout(r, 40));
+  return { featuredRooms: ['A101', 'B204', 'C305'], generatedAt: Date.now() };
+}
+
+async function getHomepageNaive(redis, key) {
+  const hit = await redis.get(key);
+  if (hit !== null) return JSON.parse(hit);
+  const data = await expensiveHomepageQuery();
+  await redis.set(key, JSON.stringify(data), 'EX', 60);
+  return data;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Hot-key stampede (60 concurrent misses on expired homepage) ===');
+    const hotKey = 'labflow:hot:homepage';
+    dbQueries = 0;
+    const t0 = performance.now();
+    await Promise.all(Array.from({ length: 60 }, () =&gt; getHomepageNaive(redis, hotKey)));
+    const elapsedMs = (performance.now() - t0).toFixed(1);
+    console.log(&#96;60 concurrent requests -&gt; dbQueries=&#36;{dbQueries} (59 redundant DB queries!) in &#36;{elapsedMs} ms&#96;);
+
+    console.log('&#92;n=== Bug 2: Plain DEL releases ANOTHER worker&#92;'s lock ===');
+    const lockKey = 'lock:labflow:hot:homepage';
+    // Worker 1 acquires a short 100ms lock
+    const w1Got = await redis.set(lockKey, 'worker-1-token', 'PX', 100, 'NX');
+    console.log(&#96;Worker 1 acquired lock: &#36;{w1Got}&#96;);
+
+    // Worker 1 stalls for 150ms (&gt; 100ms TTL); lock expires and Worker 2 acquires it at t=120ms
+    await new Promise((r) =&gt; setTimeout(r, 120));
+    const w2Got = await redis.set(lockKey, 'worker-2-token', 'PX', 5000, 'NX');
+    console.log(&#96;Worker 2 acquired lock after expiry: &#36;{w2Got} (owner=&#36;{await redis.get(lockKey)})&#96;);
+
+    // Worker 1 finishes and blindly runs DEL lockKey in finally{}!
+    await redis.del(lockKey);
+    const ownerAfterBuggyDel = await redis.get(lockKey);
+    console.log(&#96;After Worker 1 plain DEL -&gt; lock owner is now: &#36;{ownerAfterBuggyDel} (Worker 2's lock was STOLEN!)&#96;);
+
+    // Now Worker 3 enters the critical section while Worker 2 is still running!
+    const w3Got = await redis.set(lockKey, 'worker-3-token', 'PX', 5000, 'NX');
+    console.log(&#96;Worker 3 also acquired lock simultaneously: &#36;{w3Got} (TWO workers in critical section!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-stampede-fixed.mjs &lt;&lt;'EOF'
+// Task 3 Starter: 03-stampede-fixed.mjs
+// Complete TODO 1-4 to defend LabFlow against hot-key stampedes &amp; lock theft (Lesson 6.3):
+//   TODO 1: Fix B (Single-flight lock): SET lockKey token EX 10 NX + retry polling (10 x 20ms) + Lua release
+//   TODO 2: Prove token-checked Lua release refuses to delete Worker 2's lock when Worker 1 finishes late
+//   TODO 3: Fix C (XFetch probabilistic early recomputation): store { value, delta, expiry } envelope
+//   TODO 4: Fix D (Stale-While-Revalidate): logical staleAt &lt; physical EX + non-blocking background refresh
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+const RELEASE_LOCK_LUA = &#96;
+  if redis.call('get', KEYS[1]) == ARGV[1] then
+    return redis.call('del', KEYS[1])
+  else
+    return 0
+  end
+&#96;;
+
+let dbQueries = 0;
+async function expensiveHomepageQuery() {
+  dbQueries++;
+  await new Promise((r) =&gt; setTimeout(r, 40));
+  return { featuredRooms: ['A101', 'B204', 'C305'], gen: dbQueries };
+}
+
+function jitter(baseSec) {
+  return baseSec + Math.floor(Math.random() * Math.max(1, Math.ceil(baseSec * 0.2)));
+}
+
+async function getWithSingleFlight(redis, key, loader, ttlSec = 60) {
+  // TODO 1:
+  //   1. Check cache via redis.get(key). If hit, return JSON.parse(hit).
+  //   2. Try SET &#96;lock:&#36;{key}&#96; token EX 10 NX (token = crypto.randomUUID()).
+  //   3. If NOT acquired: poll in a loop up to 10 times (sleep 20ms, re-read redis.get(key);
+  //      if hit return JSON.parse(hit)); only after exhausting attempts (~200ms) fallback to loader().
+  //   4. If acquired: run loader() in try{}, SET key with EX jitter(ttlSec),
+  //      and release lock in finally{} using redis.eval(RELEASE_LOCK_LUA, 1, lockKey, token).
+  void redis;
+  void key;
+  void loader;
+  void ttlSec;
+  void crypto;
+  void jitter;
+  void RELEASE_LOCK_LUA;
+  throw new Error('TODO 1: implement getWithSingleFlight()');
+}
+
+async function getWithXFetch(redis, key, loader, ttlSec = 2, beta = 1.0, randFn = Math.random) {
+  // TODO 3:
+  //   1. Read envelope { value, delta, expiry } from Redis.
+  //   2. If present, compute early = now - delta * beta * Math.log(Math.max(1e-9, randFn())).
+  //      If early &lt; expiry, return { value, refreshed: false }.
+  //   3. Otherwise measure loader() time -&gt; delta (ms), write envelope with EX ttlSec + 1,
+  //      and return { value, refreshed: true, delta }.
+  void redis;
+  void key;
+  void loader;
+  void ttlSec;
+  void beta;
+  void randFn;
+  throw new Error('TODO 3: implement getWithXFetch()');
+}
+
+async function getWithSWR(redis, key, loader, softTtlMs = 120, hardTtlSec = 60) {
+  // TODO 4:
+  //   1. Read envelope { value, staleAt } from Redis.
+  //   2. If fresh (now &lt; staleAt), return { value, status: 'FRESH', refreshPromise: null }.
+  //   3. If stale (now &gt;= staleAt), try SET &#96;refresh:&#36;{key}&#96; token EX 10 NX;
+  //      if acquired, trigger background refresh (do NOT await before returning!) and release via Lua in finally{},
+  //      and immediately return { value, status: 'STALE_SERVED', refreshPromise }.
+  //   4. If missing, load synchronously, store { value, staleAt: Date.now() + softTtlMs } with EX hardTtlSec,
+  //      and return { value, status: 'COLD_MISS', refreshPromise: null }.
+  void redis;
+  void key;
+  void loader;
+  void softTtlMs;
+  void hardTtlSec;
+  throw new Error('TODO 4: implement getWithSWR()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Fix 1: Single-flight lock collapses 60 misses into 1 DB query ===');
+    dbQueries = 0;
+    const t0 = performance.now();
+    const results = await Promise.all(
+      Array.from({ length: 60 }, () =&gt; getWithSingleFlight(redis, 'labflow:hot:homepage', expensiveHomepageQuery)),
+    );
+    console.log(&#96;60 concurrent requests -&gt; dbQueries=&#36;{dbQueries} (down from 60!), all got gen=&#36;{results[0].gen} in &#36;{(performance.now() - t0).toFixed(1)} ms&#96;);
+
+    console.log('&#92;n=== Fix 2: Token-checked Lua release protects Worker 2&#92;'s lock ===');
+    const lockKey = 'lock:labflow:safe-demo';
+    await redis.set(lockKey, 'worker-1-token', 'PX', 100, 'NX');
+    await new Promise((r) =&gt; setTimeout(r, 120));
+    await redis.set(lockKey, 'worker-2-token', 'PX', 5000, 'NX');
+    // TODO 2: Call redis.eval(RELEASE_LOCK_LUA, 1, lockKey, 'worker-1-token') (must return 0),
+    //         check ownerStillW2 = await redis.get(lockKey), then release with 'worker-2-token' (must return 1).
+    const w1Released = -1;
+    const ownerStillW2 = await redis.get(lockKey);
+    const w2Released = -1;
+    console.log(&#96;Late Worker 1 Lua release -&gt; &#36;{w1Released} | owner still="&#36;{ownerStillW2}" | Worker 2 Lua release -&gt; &#36;{w2Released}&#96;);
+
+    console.log('&#92;n=== Fix 3: XFetch probabilistic early recomputation ===');
+    dbQueries = 1;
+    const xfKey = 'labflow:xfetch:homepage';
+    await redis.set(xfKey, JSON.stringify({ value: { gen: 1 }, delta: 80, expiry: Date.now() + 200 }), 'EX', 10);
+    const rA = await getWithXFetch(redis, xfKey, expensiveHomepageQuery, 5, 1.0, () =&gt; 0.8);
+    const rB = await getWithXFetch(redis, xfKey, expensiveHomepageQuery, 5, 1.0, () =&gt; 0.01);
+    console.log(&#96;Reader A (rand=0.80): refreshed=&#36;{rA.refreshed}, gen=&#36;{rA.value.gen}&#96;);
+    console.log(&#96;Reader B (rand=0.01): refreshed=&#36;{rB.refreshed}, new gen=&#36;{rB.value.gen} (refreshed BEFORE expiry, dbQueries=&#36;{dbQueries - 1})&#96;);
+
+    console.log('&#92;n=== Fix 4: Stale-While-Revalidate (constant read latency + background refresh) ===');
+    dbQueries = 0;
+    const swrKey = 'labflow:swr:homepage';
+    await getWithSWR(redis, swrKey, expensiveHomepageQuery, 100, 60);
+    await new Promise((r) =&gt; setTimeout(r, 130));
+    const tSwr0 = performance.now();
+    const swrRes = await getWithSWR(redis, swrKey, expensiveHomepageQuery, 100, 60);
+    console.log(&#96;Stale read returned immediately in &#36;{(performance.now() - tSwr0).toFixed(2)} ms -&gt; status=&#36;{swrRes.status}, served gen=&#36;{swrRes.value.gen}&#96;);
+    if (swrRes.refreshPromise) await swrRes.refreshPromise;
+    const afterRefresh = await getWithSWR(redis, swrKey, expensiveHomepageQuery, 100, 60);
+    console.log(&#96;Next read after background refresh -&gt; status=&#36;{afterRefresh.status}, gen=&#36;{afterRefresh.value.gen}, hardTTL=&#36;{await redis.ttl(swrKey)}s&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-consistency-buggy.mjs &lt;&lt;'EOF'
+// Task 4 Incident: 04-consistency-buggy.mjs
+// Reproduces 4 real Cache-DB consistency bugs from Lesson 6.4 in LabFlow:
+//   (1) Delete-then-update order: concurrent reader caches old row for full TTL!
+//   (2) Update-DB-then-update-cache order: two concurrent writers interleave -&gt; stale value wins!
+//   (3) Surviving race under write-then-delete: slow reader writes back pre-write row after UNLINK!
+//   (4) Read-Your-Own-Writes broken by replica lag: valid UNLINK, next read hits lagging replica -&gt; caches stale bio!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Bug 1: Delete-then-update (reader slips into window) ===');
+    let dbPrice = 129900;
+    const k1 = 'labflow:fee:room42';
+    await redis.set(k1, String(dbPrice), 'EX', 300);
+
+    // Writer deletes cache FIRST, then takes 40ms to commit DB update
+    const writer1 = (async () =&gt; {
+      await redis.unlink(k1);
+      await new Promise((r) =&gt; setTimeout(r, 40));
+      dbPrice = 99900;
+    })();
+    // Concurrent reader misses at t=10ms, reads OLD dbPrice (129900), caches it for 300s!
+    const reader1 = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      const hit = await redis.get(k1);
+      if (hit === null) {
+        const val = dbPrice; // still 129900!
+        await redis.set(k1, String(val), 'EX', 300);
+      }
+    })();
+    await Promise.all([writer1, reader1]);
+    console.log(&#96;DB fee=&#36;{dbPrice}, Redis cache=&#36;{await redis.get(k1)} (STALE for 300s!)&#96;);
+
+    console.log('&#92;n=== Bug 2: Update-DB-then-update-cache (writer A/B race) ===');
+    let dbQuota = 10;
+    const k2 = 'labflow:quota:room42';
+    // Writer A updates DB=12 first, stalls before updating cache
+    const writerA = (async () =&gt; {
+      dbQuota = 12;
+      await new Promise((r) =&gt; setTimeout(r, 40));
+      await redis.set(k2, '12', 'EX', 300); // overwrites B's newer value!
+    })();
+    // Writer B updates DB=20 second, updates cache=20 immediately
+    const writerB = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      dbQuota = 20;
+      await redis.set(k2, '20', 'EX', 300);
+    })();
+    await Promise.all([writerA, writerB]);
+    console.log(&#96;DB quota=&#36;{dbQuota}, Redis cache=&#36;{await redis.get(k2)} (older writer A overwrote newer B!)&#96;);
+
+    console.log('&#92;n=== Bug 3: The rare race that survives write-then-delete (T0-&gt;T3) ===');
+    let dbStatus = 'OPEN';
+    const k3 = 'labflow:status:room42';
+    // T0: Cache is empty (just expired); slow reader R misses and reads T1='OPEN', then pauses (GC/CPU)
+    const slowReader = (async () =&gt; {
+      const hit = await redis.get(k3); // nil
+      if (hit === null) {
+        const snapshot = dbStatus; // T1: 'OPEN'
+        await new Promise((r) =&gt; setTimeout(r, 40)); // GC pause
+        await redis.set(k3, snapshot, 'EX', 300); // T3: writes back stale 'OPEN'!
+      }
+    })();
+    // T2: Writer updates DB='MAINTENANCE' and UNLINKs k3 (key doesn't exist yet -&gt; no-op!)
+    const goodWriter = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      dbStatus = 'MAINTENANCE';
+      await redis.unlink(k3);
+    })();
+    await Promise.all([slowReader, goodWriter]);
+    console.log(&#96;DB status=&#36;{dbStatus}, Redis cache=&#36;{await redis.get(k3)} (slow reader wrote back stale value at T3!)&#96;);
+
+    console.log('&#92;n=== Bug 4: Read-Your-Own-Writes broken by read-replica lag ===');
+    let primaryBio = 'Old bio';
+    let replicaBio = 'Old bio'; // lags 60ms behind primary
+    const k4 = 'labflow:profile:1042';
+    // Student edits bio -&gt; write primary + UNLINK cache (both done properly!)
+    primaryBio = 'SWP391 Backend Lead';
+    setTimeout(() =&gt; { replicaBio = primaryBio; }, 60);
+    await redis.unlink(k4);
+
+    // Student immediately reloads profile page -&gt; cache miss -&gt; queries lagging replica -&gt; caches 'Old bio' for 300s!
+    let cachedBio = await redis.get(k4);
+    if (cachedBio === null) {
+      cachedBio = replicaBio; // replica still has 'Old bio'!
+      await redis.set(k4, cachedBio, 'EX', 300);
+    }
+    await new Promise((r) =&gt; setTimeout(r, 80)); // replica caught up, but cache is already poisoned!
+    console.log(&#96;Primary="&#36;{primaryBio}", Replica="&#36;{replicaBio}", Redis cache="&#36;{await redis.get(k4)}" (poisoned for 300s!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-consistency-fixed.mjs &lt;&lt;'EOF'
+// Task 4 Starter: 04-consistency-fixed.mjs
+// Complete TODO 1-4 to fix LabFlow's Cache-DB consistency issues (Lesson 6.4):
+//   TODO 1: Use best write order (update DB FIRST, then UNLINK cache) for concurrent writers
+//   TODO 2: Narrow the surviving T0-&gt;T3 slow-reader race with delayed double UNLINK
+//   TODO 3: Fix Read-Your-Own-Writes under replica lag using primary pinning (&#96;pin:user:&lt;id&gt;&#96;)
+//           and NEVER populating Redis cache from a read replica
+//   TODO 4: Implement chooseConsistencyStrategy() matching Lesson 6.4's pragmatic advice
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+async function writeAndDelayedDoubleDelete(redis, key, updateDbFn, delayMs = 70) {
+  // TODO 2:
+  //   1. Call await updateDbFn() FIRST.
+  //   2. Immediately await redis.unlink(key).catch(() =&gt; {}) (TTL is the safety net).
+  //   3. Schedule a second redis.unlink(key) after delayMs and return { secondDelete }
+  //      (wrap the Promise in an object so &#96;await writeAndDelayedDoubleDelete(...)&#96; does not wait for the timer!).
+  void redis;
+  void key;
+  void updateDbFn;
+  void delayMs;
+  throw new Error('TODO 2: implement writeAndDelayedDoubleDelete()');
+}
+
+async function updateBioAndPin(redis, userId, newBio, writePrimaryFn) {
+  // TODO 3a: Write to primary first, UNLINK &#96;labflow:profile:&#36;{userId}&#96;,
+  //          and SET &#96;pin:user:&#36;{userId}&#96; '1' EX 10 so this user reads primary briefly.
+  void redis;
+  void userId;
+  void newBio;
+  void writePrimaryFn;
+  throw new Error('TODO 3a: implement updateBioAndPin()');
+}
+
+async function readBioSafe(redis, userId, readPrimaryFn, readReplicaFn) {
+  // TODO 3b:
+  //   1. Check &#96;(await redis.exists('pin:user:' + userId)) === 1&#96;.
+  //   2. If pinned -&gt; return &#96;{ bio: await readPrimaryFn(), source: 'primary-pinned' }&#96;.
+  //   3. If not pinned -&gt; check Redis cache; on hit return &#96;{ bio: hit, source: 'cache' }&#96;.
+  //   4. On miss from replica -&gt; return &#96;{ bio: await readReplicaFn(), source: 'replica-no-cache' }&#96; (NEVER cache!).
+  void redis;
+  void userId;
+  void readPrimaryFn;
+  void readReplicaFn;
+  throw new Error('TODO 3b: implement readBioSafe()');
+}
+
+/**
+ * @param {object} [opts]
+ * @param {boolean} [opts.strongConsistencyRequired=false] - seat lock / bank balance -&gt; 'dont-cache'
+ * @param {boolean} [opts.manyUncontrolledWriters=false] - admin SQL / ETL / 3rd-party -&gt; 'cdc-debezium'
+ * @param {boolean} [opts.hasReadReplica=false] - read replica exists
+ * @param {boolean} [opts.userSeesOwnWrite=false] - user reloads right after editing
+ * @returns {'dont-cache' | 'cdc-debezium' | 'primary-pin+write-then-unlink' | 'write-then-unlink+ttl'}
+ */
+function chooseConsistencyStrategy({
+  strongConsistencyRequired = false,
+  manyUncontrolledWriters = false,
+  hasReadReplica = false,
+  userSeesOwnWrite = false,
+} = {}) {
+  // TODO 4: Return 'dont-cache' | 'cdc-debezium' | 'primary-pin+write-then-unlink' | 'write-then-unlink+ttl'
+  void strongConsistencyRequired;
+  void manyUncontrolledWriters;
+  void hasReadReplica;
+  void userSeesOwnWrite;
+  throw new Error('TODO 4: implement chooseConsistencyStrategy()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    console.log('=== Fix 1: Concurrent writers with write-then-UNLINK (no stale overwrite) ===');
+    let dbQuota = 10;
+    const k1 = 'labflow:quota:room42';
+    await redis.set(k1, '10', 'EX', 300);
+    // TODO 1: Replace redis.set() in both writers with redis.unlink(k1) AFTER updating dbQuota
+    await Promise.all([
+      (async () =&gt; { dbQuota = 12; await new Promise((r) =&gt; setTimeout(r, 35)); await redis.set(k1, '12', 'EX', 300); })(),
+      (async () =&gt; { await new Promise((r) =&gt; setTimeout(r, 10)); dbQuota = 20; await redis.set(k1, '20', 'EX', 300); })(),
+    ]);
+    await redis.set(k1, (await redis.get(k1)) ?? String(dbQuota), 'EX', 300);
+    console.log(&#96;DB quota=&#36;{dbQuota}, cache after next read=&#36;{await redis.get(k1)} (consistent!)&#96;);
+
+    console.log('&#92;n=== Fix 2: Delayed double UNLINK catches T0-&gt;T3 slow reader ===');
+    let dbStatus = 'OPEN';
+    let secondDeletePromise;
+    const k2 = 'labflow:status:room42';
+    await Promise.all([
+      (async () =&gt; {
+        if ((await redis.get(k2)) === null) {
+          const snapshot = dbStatus;
+          await new Promise((r) =&gt; setTimeout(r, 35));
+          await redis.set(k2, snapshot, 'EX', 300);
+        }
+      })(),
+      (async () =&gt; {
+        await new Promise((r) =&gt; setTimeout(r, 10));
+        const res = await writeAndDelayedDoubleDelete(redis, k2, async () =&gt; { dbStatus = 'MAINTENANCE'; }, 70);
+        secondDeletePromise = res.secondDelete;
+      })(),
+    ]);
+    console.log(&#96;Right after T3 (before 2nd UNLINK): cache=&#36;{await redis.get(k2)}&#96;);
+    await secondDeletePromise;
+    console.log(&#96;After delayed 2nd UNLINK:           cache=&#36;{await redis.get(k2)} (stale write-back evicted -&gt; next read gets "&#36;{dbStatus}")&#96;);
+
+    console.log('&#92;n=== Fix 3: Primary pinning fixes Read-Your-Own-Writes under replica lag ===');
+    let primaryBio = 'Old bio';
+    let replicaBio = 'Old bio';
+    await updateBioAndPin(redis, 1042, 'SWP391 Backend Lead', async (bio) =&gt; {
+      primaryBio = bio;
+      setTimeout(() =&gt; { replicaBio = bio; }, 60);
+    });
+    const immediateRead = await readBioSafe(redis, 1042, async () =&gt; primaryBio, async () =&gt; replicaBio);
+    console.log(&#96;Immediate reload -&gt; bio="&#36;{immediateRead.bio}", source=&#36;{immediateRead.source}, cache=&#36;{await redis.get('labflow:profile:1042')} (NOT poisoned!)&#96;);
+    await new Promise((r) =&gt; setTimeout(r, 80));
+    await redis.unlink('pin:user:1042');
+    const laterRead = await readBioSafe(redis, 1042, async () =&gt; primaryBio, async () =&gt; replicaBio);
+    console.log(&#96;After replica caught up -&gt; bio="&#36;{laterRead.bio}", source=&#36;{laterRead.source}&#96;);
+
+    console.log('&#92;n=== Fix 4: Consistency strategy decision matrix ===');
+    const cases = [
+      { name: 'Room reservation seat lock / balance', opts: { strongConsistencyRequired: true }, expected: 'dont-cache' },
+      { name: 'Lab room description (60s stale OK)', opts: {}, expected: 'write-then-unlink+ttl' },
+      { name: 'Student profile edit with read replica', opts: { hasReadReplica: true, userSeesOwnWrite: true }, expected: 'primary-pin+write-then-unlink' },
+      { name: 'Catalog updated by app + admin SQL + ETL', opts: { manyUncontrolledWriters: true }, expected: 'cdc-debezium' },
+    ];
+    let matched = 0;
+    for (const c of cases) {
+      const got = chooseConsistencyStrategy(c.opts);
+      if (got === c.expected) matched++;
+      console.log(&#96;  [&#36;{got === c.expected ? 'OK' : 'FAIL'}] &#36;{c.name} -&gt; &#36;{got}&#96;);
+    }
+    console.log(&#96;Strategy selector matched: &#36;{matched}/&#36;{cases.length}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-metrics-slowlog.mjs &lt;&lt;'EOF'
+// Task 5 Starter: 05-metrics-slowlog.mjs
+// Complete TODO 1-4 to measure whether LabFlow's caches actually help (Lesson 6.5):
+//   TODO 1: Parse INFO stats twice (delta hit rate) + parse INFO keyspace to spot keys without TTL
+//   TODO 2: Implement per-cache wrapper cached() &amp; summary() to unmask a 20% room cache behind 99% sessions
+//   TODO 3: Compute Work Avoided = hits * (avgMissMs - avgHitMs) to compare Cache A vs Cache B
+//   TODO 4: Configure slowlog-log-slower-than (100 us) &amp; latency-monitor-threshold (1 ms), run HGETALL,
+//           and diagnose the culprit using SLOWLOG LEN/GET, INFO commandstats, and LATENCY LATEST
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+
+function parseInfoFields(infoText, fieldNames) {
+  // TODO 1a: Parse "key:value" lines from INFO output and return an object with numeric values
+  void infoText;
+  void fieldNames;
+  throw new Error('TODO 1a: implement parseInfoFields()');
+}
+
+function parseKeyspaceDb0(keyspaceText) {
+  // TODO 1b: Match /db0:keys=(&#92;d+),expires=(&#92;d+),avg_ttl=(&#92;d+)/ and return { keys, expires, avgTtl, noTtl }
+  void keyspaceText;
+  throw new Error('TODO 1b: implement parseKeyspaceDb0()');
+}
+
+function createCacheMetrics() {
+  const stats = new Map();
+  function ensure(name) {
+    if (!stats.has(name)) stats.set(name, { hits: 0, misses: 0, hitMsTotal: 0, missMsTotal: 0 });
+    return stats.get(name);
+  }
+  return {
+    recordHit(name, ms) {
+      const s = ensure(name);
+      s.hits++;
+      s.hitMsTotal += ms;
+    },
+    recordMiss(name, ms) {
+      const s = ensure(name);
+      s.misses++;
+      s.missMsTotal += ms;
+    },
+    summary(name) {
+      // TODO 2 &amp; 3: Return { hits, misses, hitRatePct, avgHitMs, avgMissMs, workAvoidedMs }
+      //             where workAvoidedMs = Math.max(0, hits * (avgMissMs - avgHitMs))
+      void name;
+      throw new Error('TODO 2-3: implement summary()');
+    },
+  };
+}
+
+async function cached(redis, metrics, name, key, loader, ttlSec = 120) {
+  // TODO 2: Measure elapsed time with performance.now(), GET key (wrapped in try/catch),
+  //         record hit or miss in metrics, and populate cache with upward jitter on miss.
+  void redis;
+  void metrics;
+  void name;
+  void key;
+  void loader;
+  void ttlSec;
+  throw new Error('TODO 2: implement cached()');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+    await redis.call('CLIENT', 'SETNAME', 'labflow-api-worker');
+
+    // Seed 2 keys WITHOUT TTL (simulating a leak) + 50 session keys WITH TTL
+    await redis.set('labflow:leaked:temp1', 'orphan');
+    await redis.set('labflow:leaked:temp2', 'orphan');
+    for (let i = 1; i &lt;= 50; i++) {
+      await redis.set(&#96;labflow:sess:&#36;{i}&#96;, JSON.stringify({ uid: i }), 'EX', 3600);
+    }
+
+    console.log('=== Step 1 &amp; 2: Global INFO stats lies vs Per-cache metrics ===');
+    const s1 = parseInfoFields(await redis.info('stats'), ['keyspace_hits', 'keyspace_misses', 'expired_keys', 'evicted_keys']);
+    const metrics = createCacheMetrics();
+    for (let i = 0; i &lt; 400; i++) {
+      const id = (i % 50) + 1;
+      await cached(redis, metrics, 'session', &#96;labflow:sess:&#36;{id}&#96;, async () =&gt; ({ uid: id }), 3600);
+    }
+    await cached(redis, metrics, 'room-detail', 'labflow:room:1', async () =&gt; ({ id: 1 }), 120);
+    const roomMetrics = createCacheMetrics();
+    for (let i = 1; i &lt;= 20; i++) {
+      await cached(redis, roomMetrics, 'room-detail', 'labflow:room:1', async () =&gt; ({ id: 1 }), 120);
+    }
+    for (let i = 100; i &lt; 180; i++) {
+      await cached(redis, roomMetrics, 'room-detail', &#96;labflow:room:&#36;{i}&#96;, async () =&gt; {
+        await new Promise((r) =&gt; setTimeout(r, 2));
+        return { id: i };
+      }, 120);
+    }
+
+    const s2 = parseInfoFields(await redis.info('stats'), ['keyspace_hits', 'keyspace_misses', 'expired_keys', 'evicted_keys']);
+    const dHits = s2.keyspace_hits - s1.keyspace_hits;
+    const dMisses = s2.keyspace_misses - s1.keyspace_misses;
+    const ks = parseKeyspaceDb0(await redis.info('keyspace'));
+    console.log(&#96;Global INFO delta: hits=&#36;{dHits}, misses=&#36;{dMisses}, globalHitRate=&#36;{((dHits / (dHits + dMisses)) * 100).toFixed(1)}%, evicted_keys=&#36;{s2.evicted_keys}&#96;);
+    console.log(&#96;Per-cache -&gt; session:     &#36;{JSON.stringify(metrics.summary('session'))}&#96;);
+    console.log(&#96;Per-cache -&gt; room-detail: &#36;{JSON.stringify(roomMetrics.summary('room-detail'))}&#96;);
+    console.log(&#96;INFO keyspace db0: keys=&#36;{ks.keys}, expires=&#36;{ks.expires}, keysWithoutTTL=&#36;{ks.noTtl} (spot the 2 leaked keys!)&#96;);
+
+    console.log('&#92;n=== Step 3: Work Avoided proves 60% hit rate (slow query) &gt;&gt; 99% hit rate (fast query) ===');
+    const waMetrics = createCacheMetrics();
+    for (let i = 0; i &lt; 99; i++) waMetrics.recordHit('fast-lookup-A', 0.3);
+    waMetrics.recordMiss('fast-lookup-A', 0.5);
+    for (let i = 0; i &lt; 60; i++) waMetrics.recordHit('heavy-report-B', 0.4);
+    for (let i = 0; i &lt; 40; i++) waMetrics.recordMiss('heavy-report-B', 120.0);
+    const sumA = waMetrics.summary('fast-lookup-A');
+    const sumB = waMetrics.summary('heavy-report-B');
+    console.log(&#96;Cache A (99% on 0.5ms):   hitRate=&#36;{sumA.hitRatePct}%, workAvoided=&#36;{sumA.workAvoidedMs} ms&#96;);
+    console.log(&#96;Cache B (60% on 120ms):   hitRate=&#36;{sumB.hitRatePct}%, workAvoided=&#36;{sumB.workAvoidedMs} ms&#96;);
+    console.log(&#96;Winner by Work Avoided:   &#36;{sumB.workAvoidedMs &gt; sumA.workAvoidedMs ? 'Cache B' : 'Cache A'} (&#36;{(sumB.workAvoidedMs / sumA.workAvoidedMs).toFixed(0)}x more DB time saved!)&#96;);
+
+    console.log('&#92;n=== Step 4: Diagnose a slow command via SLOWLOG, INFO commandstats &amp; LATENCY LATEST ===');
+    const bigHash = 'labflow:legacy:big_audit';
+    const pipe = redis.pipeline();
+    for (let i = 0; i &lt; 120_000; i += 1000) {
+      const args = [];
+      for (let j = i; j &lt; i + 1000; j++) args.push(&#96;k&#36;{j}&#96;, &#96;v&#36;{j}&#96;);
+      pipe.hset(bigHash, ...args);
+    }
+    await pipe.exec();
+    // Reset and enable SLOWLOG (100 us) &amp; LATENCY (1 ms) right after seeding so only HGETALL is recorded
+    await redis.call('SLOWLOG', 'RESET');
+    await redis.call('LATENCY', 'RESET');
+    await redis.call('CONFIG', 'SET', 'slowlog-log-slower-than', '100'); // 100 us = 0.1 ms
+    await redis.call('CONFIG', 'SET', 'latency-monitor-threshold', '1'); // 1 ms
+    await redis.hgetall(bigHash);
+
+    // TODO 4: Read SLOWLOG LEN, SLOWLOG GET 3, INFO commandstats (cmdstat_get &amp; cmdstat_hgetall),
+    //         and LATENCY LATEST, then print the offending command and client name.
+    throw new Error('TODO 4: print SLOWLOG, INFO commandstats, and LATENCY LATEST');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err.message);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Task 6 Incident PR Audit: 06-incident-pr-audit.mjs
+// A teammate opened a 2 AM staging PR combining 4 silent Chapter 6 caching bugs.
+// Run this script first to see 0/4 passed, then fix all 4 functions until it reports 4/4 passed!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6390);
+// Provided from Task 3 — use this atomic Lua script in releaseLock() to fix Bug 3:
+const RELEASE_LOCK_LUA = &#96;
+  if redis.call('get', KEYS[1]) == ARGV[1] then
+    return redis.call('del', KEYS[1])
+  else
+    return 0
+  end
+&#96;;
+
+// BUG 1 (Lesson 6.1 &amp; 6.3): No try/catch degrade on Redis outage AND no null-sentinel caching
+async function getEquipment(redis, id, dbLoad) {
+  const key = &#96;labflow:eq:&#36;{id}&#96;;
+  const raw = await redis.get(key);
+  if (raw !== null) return JSON.parse(raw);
+  const row = await dbLoad(id);
+  if (!row) return null;
+  await redis.set(key, JSON.stringify(row), 'EX', 300);
+  return row;
+}
+
+// BUG 2 (Lesson 6.2): Runs FLUSHDB to clear cache (wiping active sessions!) AND sets tag TTL &lt; page TTL
+async function flushCatalogCache(redis) {
+  await redis.flushdb();
+}
+
+async function cacheTaggedPage(redis, pageKey, tagKey, payload) {
+  await redis.set(pageKey, JSON.stringify(payload), 'EX', 600);
+  await redis.sadd(tagKey, pageKey);
+  await redis.expire(tagKey, 120); // BUG: shorter than page TTL (600s)!
+}
+
+// BUG 3 (Lesson 6.3): Releases single-flight lock using plain DEL (deletes another worker's lock!)
+async function releaseLock(redis, lockKey, _myToken) {
+  return redis.del(lockKey);
+}
+
+// BUG 4 (Lesson 6.4): Delete-then-update order AND no primary pin after write
+async function updateStudentBio(redis, userId, newBio, writePrimary) {
+  await redis.unlink(&#96;labflow:bio:&#36;{userId}&#96;); // BUG: deleted BEFORE DB update!
+  await writePrimary(newBio);
+  // BUG: forgot to set pin:user:&lt;id&gt; so immediate reload hits lagging replica
+}
+
+async function runAudit() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  let passed = 0;
+  try {
+    await redis.flushdb(); // WARNING: wipes entire connected DB — run only on isolated lab6-redis (port 6390)!
+
+    // Check 1: Graceful degrade + null-sentinel caching
+    let c1DegradeOk = false;
+    const dead = new Redis({
+      host: '127.0.0.1',
+      port: PORT + 25,
+      maxRetriesPerRequest: 0,
+      enableOfflineQueue: false,
+      retryStrategy: () =&gt; null,
+    });
+    dead.on('error', () =&gt; {});
+    try {
+      const r = await getEquipment(dead, 7, async () =&gt; ({ id: 7, name: 'Oscilloscope' }));
+      c1DegradeOk = r?.name === 'Oscilloscope';
+    } catch {
+      c1DegradeOk = false;
+    } finally {
+      dead.disconnect();
+    }
+    let missCalls = 0;
+    for (let i = 0; i &lt; 4; i++) {
+      await getEquipment(redis, 99999, async () =&gt; { missCalls++; return null; });
+    }
+    const c1Ok = c1DegradeOk &amp;&amp; missCalls === 1;
+    if (c1Ok) passed++;
+    console.log(&#96;[&#36;{c1Ok ? 'PASS' : 'FAIL'}] Check 1 (6.1/6.3 Degrade + Null cache): degradeOk=&#36;{c1DegradeOk}, missingIdDbCalls=&#36;{missCalls} (need 1)&#96;);
+
+    // Check 2: Generation bump preserves sessions + tag TTL &gt; page TTL
+    await redis.set('labflow:session:keepme', 'alive', 'EX', 3600);
+    await redis.set('labflow:cache:gen', '1');
+    await flushCatalogCache(redis);
+    const sessionAlive = (await redis.exists('labflow:session:keepme')) === 1;
+    const genAfter = Number(await redis.get('labflow:cache:gen'));
+    await cacheTaggedPage(redis, 'labflow:page:eq', 'labflow:tag:eq:7', { ok: true });
+    const pageTtl = await redis.ttl('labflow:page:eq');
+    const tagTtl = await redis.ttl('labflow:tag:eq:7');
+    const c2Ok = sessionAlive &amp;&amp; genAfter === 2 &amp;&amp; tagTtl &gt; pageTtl;
+    if (c2Ok) passed++;
+    console.log(&#96;[&#36;{c2Ok ? 'PASS' : 'FAIL'}] Check 2 (6.2 Safe clear + Tag TTL): sessionAlive=&#36;{sessionAlive}, gen=&#36;{genAfter}, tagTtl=&#36;{tagTtl}s &gt; pageTtl=&#36;{pageTtl}s&#96;);
+
+    // Check 3: Conditional Lua lock release does not delete another worker's lock
+    const lk = 'lock:labflow:audit';
+    await redis.set(lk, 'worker-2-token', 'EX', 30, 'NX');
+    const staleRelease = await releaseLock(redis, lk, 'worker-1-stale-token');
+    const stillW2 = (await redis.get(lk)) === 'worker-2-token';
+    const ownerRelease = await releaseLock(redis, lk, 'worker-2-token');
+    const c3Ok = staleRelease === 0 &amp;&amp; stillW2 &amp;&amp; ownerRelease === 1;
+    if (c3Ok) passed++;
+    console.log(&#96;[&#36;{c3Ok ? 'PASS' : 'FAIL'}] Check 3 (6.3 Token lock release): staleRelease=&#36;{staleRelease}, w2Intact=&#36;{stillW2}, ownerRelease=&#36;{ownerRelease}&#96;);
+
+    // Check 4: Write-then-UNLINK order + primary pinning
+    const kBio = 'labflow:bio:1042';
+    let dbBio = 'Old bio';
+    await redis.set(kBio, dbBio, 'EX', 300);
+    const writer = updateStudentBio(redis, 1042, 'New bio', async (b) =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 35));
+      dbBio = b;
+    });
+    const concurrentReader = (async () =&gt; {
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      const hit = await redis.get(kBio);
+      if (hit === null) await redis.set(kBio, dbBio, 'EX', 300);
+    })();
+    await Promise.all([writer, concurrentReader]);
+    const cacheAfter = await redis.get(kBio);
+    const pinned = (await redis.exists('pin:user:1042')) === 1;
+    const c4Ok = cacheAfter === null &amp;&amp; pinned;
+    if (c4Ok) passed++;
+    console.log(&#96;[&#36;{c4Ok ? 'PASS' : 'FAIL'}] Check 4 (6.4 Write-then-UNLINK + Pin): cacheAfter=&#36;{cacheAfter}, pinned=&#36;{pinned}&#96;);
+
+    console.log(&#96;&#92;nAUDIT RESULT: &#36;{passed}/4 passed&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+runAudit().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Gia cố cache-aside</span><span class="lz-d">Thêm <code>try/catch</code> suy giảm, đệm <code>"__NULL__"</code>, rắc nhiễu hướng lên, đệm tầng DTO và hàm chọn khuôn.</span></div>

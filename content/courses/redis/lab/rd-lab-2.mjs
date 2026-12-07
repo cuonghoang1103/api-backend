@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 2 — Designing LabFlow's keyspace, TTL, SCAN & keyspace notifications / 🧪 Lab 2 — Thiết kế khoá, sửa rò TTL, SCAN/UNLINK và thông báo cho LabFlow
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-2.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-2.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-2/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -77,6 +77,614 @@ npm install ioredis</code></pre>
 ├── 04-keyspace-notify-fixed.mjs  (Task 4 starter skeleton — TODOs for Ex hint + SCAN sweeper)
 ├── 05-db-select-and-migrate.mjs  (Task 5 starter — SELECT leak, COPY/RENAME, DUMP/RESTORE)
 └── 06-keyspace-forensics.mjs     (Task 6 starter — OBJECT, MEMORY USAGE, --bigkeys/--memkeys)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch2/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-2 starter kit (9 starter files)
+# Run this inside the lab-redis-ch2/ folder you created above
+
+cat &gt; 01-keyspace-audit.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/01-keyspace-audit.mjs
+// Nhiệm vụ 1 (Khởi đầu): Thiết kế tên khoá, sửa WRONGTYPE, băm đầu vào tìm kiếm, đo chi phí bộ nhớ mỗi khoá.
+import { createHash } from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const CACHE_VERSION = 'v2';
+
+export function roomCacheKey(roomId) {
+  // TODO 1: trả về tiền tố vứt-được có phiên bản và hình dạng, vd: cache:v2:room:&lt;roomId&gt;:json
+  throw new Error('TODO 1: implement roomCacheKey');
+}
+
+export function roomMetaKey(roomId) {
+  // TODO 2: trả về khoá riêng cho hash metadata của phòng, vd: room:&lt;roomId&gt;:meta
+  throw new Error('TODO 2: implement roomMetaKey');
+}
+
+export function searchCacheKey(rawQuery) {
+  // TODO 3: băm rawQuery bằng SHA-256, cắt 16 ký tự hex, trả về cache:v2:search:&lt;hash16&gt;
+  throw new Error('TODO 3: implement searchCacheKey');
+}
+
+async function measureBulkOverhead(redis, prefix, count) {
+  await redis.flushdb();
+  const baseInfo = await redis.info('memory');
+  const baseMem = Number(baseInfo.match(/used_memory:(&#92;d+)/)[1]);
+
+  // Nạp theo lô 2.000 lệnh bằng pipeline (Bài 1.4)
+  const BATCH = 2000;
+  for (let start = 1; start &lt;= count; start += BATCH) {
+    const pipe = redis.pipeline();
+    const end = Math.min(start + BATCH - 1, count);
+    for (let i = start; i &lt;= end; i++) {
+      pipe.set(&#96;&#36;{prefix}&#36;{i}&#96;, '1');
+    }
+    await pipe.exec();
+  }
+
+  const afterInfo = await redis.info('memory');
+  const afterMem = Number(afterInfo.match(/used_memory:(&#92;d+)/)[1]);
+  const singleUsage = await redis.call('MEMORY', 'USAGE', &#96;&#36;{prefix}1&#96;);
+  return {
+    baseMem,
+    afterMem,
+    deltaBytes: afterMem - baseMem,
+    bytesPerKey: Number(((afterMem - baseMem) / count).toFixed(1)),
+    singleUsage,
+  };
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // Phần A: Tái hiện WRONGTYPE do 2 tính năng dùng chung tên khoá labflow:room:A101
+    console.log('=== Part A: WRONGTYPE collision -&gt; fixed by naming schema ===');
+    await redis.set('labflow:room:A101', JSON.stringify({ status: 'available', seats: 40 }));
+    try {
+      await redis.hset('labflow:room:A101', 'building', 'Alpha', 'floor', '2');
+    } catch (err) {
+      console.log('Collision error:', err.message);
+      console.log('TYPE labflow:room:A101:', await redis.type('labflow:room:A101'));
+    }
+
+    // TODO 4: dùng roomCacheKey('A101') cho JSON (kèm EX 300) và roomMetaKey('A101') cho hash
+    const cacheK = roomCacheKey('A101');
+    const metaK = roomMetaKey('A101');
+    await redis.set(cacheK, JSON.stringify({ status: 'available', seats: 40 }), 'EX', 300);
+    await redis.hset(metaK, 'building', 'Alpha', 'floor', '2');
+    console.log(&#96;Fixed: &#36;{cacheK} (type=&#36;{await redis.type(cacheK)}, ttl=&#36;{await redis.ttl(cacheK)})&#96;);
+    console.log(&#96;Fixed: &#36;{metaK} (type=&#36;{await redis.type(metaK)})&#96;);
+
+    // Phần B: Đầu vào tìm kiếm không giới hạn -&gt; băm cố định 16 hex + bắt buộc TTL
+    console.log('&#92;n=== Part B: Bounded search key vs 400-byte raw key ===');
+    const longQuery = 'oscilloscope 100MHz '.repeat(20).trim();
+    const badKey = &#96;cache:search:&#36;{longQuery}&#96;;
+    await redis.set(badKey, '["OSC-01"]');
+    const badUsage = await redis.call('MEMORY', 'USAGE', badKey);
+
+    const goodKey = searchCacheKey(longQuery);
+    await redis.set(goodKey, '["OSC-01"]', 'EX', 120);
+    const goodUsage = await redis.call('MEMORY', 'USAGE', goodKey);
+    const goodTtl = await redis.ttl(goodKey);
+    console.log(&#96;Raw key:    len=&#36;{badKey.length} bytes, MEMORY USAGE=&#36;{badUsage} bytes, TTL=&#36;{await redis.ttl(badKey)}&#96;);
+    console.log(&#96;Hashed key: &#36;{goodKey} (len=&#36;{goodKey.length} bytes, MEMORY USAGE=&#36;{goodUsage} bytes, TTL=&#36;{goodTtl})&#96;);
+
+    // Phần C: Đo chi phí cố định mỗi khoá (20.000 khoá tên ngắn vs tên dài)
+    console.log('&#92;n=== Part C: Per-key memory overhead (20,000 keys) ===');
+    const shortRes = await measureBulkOverhead(redis, 'u:', 20_000);
+    const longRes = await measureBulkOverhead(redis, 'labflow:application:cache:room:profile:data:', 20_000);
+    console.log(&#96;Short keys ("u:1"):  delta=&#36;{shortRes.deltaBytes} B (~&#36;{shortRes.bytesPerKey} B/key), MEMORY USAGE u:1=&#36;{shortRes.singleUsage} B&#96;);
+    console.log(&#96;Long  keys (44+ ch): delta=&#36;{longRes.deltaBytes} B (~&#36;{longRes.bytesPerKey} B/key), MEMORY USAGE ...:1=&#36;{longRes.singleUsage} B&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-ttl-and-hexpire.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/02-ttl-and-hexpire.mjs
+// Nhiệm vụ 2 (Khung khởi đầu): Sửa rò rỉ TTL (KEEPTTL / EX / EXPIRE GT / EXAT / PX / PERSIST),
+// quan sát hết hạn chủ động theo thời gian, và dùng HEXPIRE/HTTL/HPERSIST (Redis 7.4+).
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function refreshSessionKeepTtl(redis, studentId) {
+  // TODO 1a: đọc session:&lt;studentId&gt;, cập nhật lastSeen, ghi lại bằng SET ... KEEPTTL
+  throw new Error('TODO 1a: implement refreshSessionKeepTtl');
+}
+
+async function refreshSessionSliding(redis, studentId, windowSec = 1800) {
+  // TODO 1b: đọc session:&lt;studentId&gt;, cập nhật lastSeen, ghi lại bằng SET ... EX windowSec
+  throw new Error('TODO 1b: implement refreshSessionSliding');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Fixing session TTL leak &amp; TTL options ===');
+    // TODO 1c: tạo 5 phiên session:SE18001..5 (EX 1200);
+    //   gọi refreshSessionKeepTtl (SE18001), refreshSessionSliding (SE18002, 1800);
+    //   thử EXPIRE session:SE18003 3600 GT rồi 600 GT;
+    //   thử SET quota:daily:SE18001 '5' EXAT (now + 86400) + kiểm EXPIRETIME;
+    //   thử SET token:otp:SE18001 '948210' PX 45000 -&gt; PTTL -&gt; PERSIST -&gt; TTL (rồi DEL trước khi in INFO keyspace).
+
+    console.log('&#92;n=== Part B: Active expiration drain (160,000 keys expiring at same second) ===');
+    // TODO 2: FLUSHDB, đọc mốc expired_keys ban đầu từ INFO stats;
+    //   đặt targetExat = Math.floor(Date.now() / 1000) + 3;
+    //   pipeline nạp 160.000 khoá burst:1..160000 với EXAT targetExat;
+    //   sleep tới ngay sau targetExat (+50ms), rồi lặp mỗi 250ms in DBSIZE và expired_delta tới khi DBSIZE === 0.
+
+    console.log('&#92;n=== Part C: Per-field Hash TTL (Redis 7.4+ HEXPIRE) ===');
+    // TODO 3: FLUSHDB, tạo hash cart:student:SE18042 với 3 trường:
+    //   kit:oscilloscope='1', kit:multimeter='2', note:lab='Phong A101';
+    //   đo OBJECT ENCODING trước/sau khi HEXPIRE kit:oscilloscope=30s và kit:multimeter=60s;
+    //   đọc HTTL cho 4 trường [kit:oscilloscope, kit:multimeter, note:lab, missing:field];
+    //   chạy HPERSIST cho kit:multimeter rồi kiểm HTTL lại;
+    //   tạo hash 1 trường hold:temp:SE18042 (kit:probe='1', HEXPIRE 1), sleep 1250ms, kiểm EXISTS.
+    throw new Error('TODO 1-3: implement Task 2');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-ttl-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/02-ttl-buggy.mjs
+// Nhiệm vụ 2 (Mã lỗi sự cố): Tái hiện lỗi rò bộ nhớ kho phiên đăng nhập do lệnh SET trơn xoá mất TTL.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// ❌ LỖI PRODUCTION: nạp phiên, cập nhật lastSeen rồi ghi ngược bằng SET trơn -&gt; xoá sạch TTL!
+async function refreshSessionBuggy(redis, studentId) {
+  const key = &#96;session:&#36;{studentId}&#96;;
+  const raw = await redis.get(key);
+  if (!raw) return;
+  const session = JSON.parse(raw);
+  session.lastSeen = Date.now();
+  await redis.set(key, JSON.stringify(session)); // &lt;-- KHÔNG có KEEPTTL hay EX!
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // Tạo 5 phiên sinh viên có TTL 1800 giây
+    for (let i = 1; i &lt;= 5; i++) {
+      await redis.set(&#96;session:SE1800&#36;{i}&#96;, JSON.stringify({ user: &#96;SE1800&#36;{i}&#96;, role: 'student' }), 'EX', 1800);
+    }
+    const beforeKeyspace = (await redis.info('keyspace')).split('&#92;r&#92;n').find((l) =&gt; l.startsWith('db0:')) ?? 'empty';
+    console.log('Before refresh:', beforeKeyspace);
+    console.log('TTL session:SE18001 before:', await redis.ttl('session:SE18001'));
+
+    // 3 sinh viên hoạt động và làm mới phiên bằng hàm lỗi
+    await refreshSessionBuggy(redis, 'SE18001');
+    await refreshSessionBuggy(redis, 'SE18002');
+    await refreshSessionBuggy(redis, 'SE18003');
+
+    const afterKeyspace = (await redis.info('keyspace')).split('&#92;r&#92;n').find((l) =&gt; l.startsWith('db0:')) ?? 'empty';
+    console.log('After buggy refresh:', afterKeyspace);
+    console.log('TTL session:SE18001 after SET:', await redis.ttl('session:SE18001'));
+
+    // Kiểm thêm lệnh thay thế giá trị (GETSET) so với lệnh sửa tại chỗ (APPEND, INCR)
+    await redis.set('labflow:token:demo', 'v1', 'EX', 100);
+    await redis.getset('labflow:token:demo', 'v2');
+    console.log('TTL after GETSET:', await redis.ttl('labflow:token:demo'));
+
+    await redis.set('labflow:log:demo', 'start', 'EX', 100);
+    await redis.append('labflow:log:demo', '|ok');
+    console.log('TTL after APPEND:', await redis.ttl('labflow:log:demo'));
+
+    await redis.set('labflow:hits:demo', '10', 'EX', 100);
+    await redis.incr('labflow:hits:demo');
+    console.log('TTL after INCR:', await redis.ttl('labflow:hits:demo'));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-scan-unlink-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/03-scan-unlink-buggy.mjs
+// Nhiệm vụ 3 (Mã lỗi sự cố): Tái hiện 2 lỗi thực tế:
+//   Bug A: Vòng lặp SCAN dừng khi gặp mẻ rỗng -&gt; bỏ sót phần lớn cache:v1:*
+//   Bug B: DEL một set 500.000 phần tử làm đông cứng luồng chính, PING từ client khác bị chặn.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function seedSparseKeyspace(redis) {
+  await redis.flushdb();
+  const BATCH = 2000;
+  for (let start = 1; start &lt;= 10_000; start += BATCH) {
+    const pipe = redis.pipeline();
+    for (let i = start; i &lt; start + BATCH; i++) {
+      pipe.set(&#96;session:student:&#36;{i}&#96;, '1', 'EX', 3600);
+    }
+    await pipe.exec();
+  }
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= 120; i++) {
+    pipe.set(&#96;cache:v1:room:&#36;{i}&#96;, '{"stale":true}');
+  }
+  await pipe.exec();
+}
+
+async function seedBigSet(redis, key, members) {
+  const BATCH = 5000;
+  for (let start = 0; start &lt; members; start += BATCH) {
+    const chunk = [];
+    for (let i = start; i &lt; Math.min(start + BATCH, members); i++) {
+      chunk.push(&#96;reading:&#36;{i}&#96;);
+    }
+    await redis.sadd(key, ...chunk);
+  }
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    // BUG A: SCAN dừng sớm khi gặp mẻ rỗng vì MATCH lọc SAU khi lấy về
+    console.log('=== Bug A: SCAN stopping on empty batch ===');
+    await seedSparseKeyspace(redis);
+    let cursor = '0';
+    let calls = 0;
+    let deleted = 0;
+    while (true) {
+      const [next, keys] = await redis.scan(cursor, 'MATCH', 'cache:v1:*', 'COUNT', 100);
+      calls++;
+      if (keys.length === 0) {
+        console.log(&#96;Stopped early on call #&#36;{calls} because keys.length === 0 (cursor was "&#36;{next}")&#96;);
+        break; // ❌ SAI: dừng vì mẻ rỗng thay vì cursor === '0'!
+      }
+      deleted += await redis.del(...keys);
+      cursor = next;
+      if (cursor === '0') break;
+    }
+    // Đếm thật còn bao nhiêu cache:v1:* bị bỏ sót
+    let remaining = 0;
+    let c = '0';
+    do {
+      const [n, ks] = await redis.scan(c, 'MATCH', 'cache:v1:*', 'COUNT', 1000);
+      remaining += ks.length;
+      c = n;
+    } while (c !== '0');
+    console.log(&#96;Buggy cleanup deleted=&#36;{deleted}, left behind=&#36;{remaining} of 120 stale keys&#96;);
+
+    // BUG B: DEL một set 500.000 phần tử chặn luồng chính
+    console.log('&#92;n=== Bug B: Blocking DEL on a 500,000-member set ===');
+    await redis.flushdb();
+    await redis.config('SET', 'lazyfree-lazy-user-del', 'no');
+    const bigKey = 'labflow:telemetry:old-readings';
+    await seedBigSet(redis, bigKey, 500_000);
+    const card = await redis.scard(bigKey);
+    const usage = await redis.call('MEMORY', 'USAGE', bigKey);
+    console.log(&#96;Seeded &#36;{bigKey}: SCARD=&#36;{card}, MEMORY USAGE=&#36;{usage} bytes&#96;);
+
+    let maxPingMs = 0;
+    let running = true;
+    const pingLoop = (async () =&gt; {
+      while (running) {
+        const t0 = performance.now();
+        await probe.ping();
+        const dt = performance.now() - t0;
+        if (dt &gt; maxPingMs) maxPingMs = dt;
+        await new Promise((r) =&gt; setTimeout(r, 2));
+      }
+    })();
+
+    await new Promise((r) =&gt; setTimeout(r, 10));
+    const tDel = performance.now();
+    await redis.del(bigKey);
+    const delMs = performance.now() - tDel;
+    running = false;
+    await pingLoop;
+    console.log(&#96;DEL took=&#36;{delMs.toFixed(1)} ms | concurrent PING max stall=&#36;{maxPingMs.toFixed(1)} ms&#96;);
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-scan-unlink-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/03-scan-unlink-fixed.mjs
+// Nhiệm vụ 3 (Khung khởi đầu): Vòng lặp SCAN + UNLINK an toàn, TYPE hash, HSCAN NOVALUES,
+// so găng DEL vs UNLINK trên set 500.000 phần tử, bật 4 cờ lazyfree-* và thử FLUSHDB ASYNC.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function seedSparseKeyspace(redis) {
+  await redis.flushdb();
+  const BATCH = 2000;
+  for (let start = 1; start &lt;= 10_000; start += BATCH) {
+    const pipe = redis.pipeline();
+    for (let i = start; i &lt; start + BATCH; i++) {
+      pipe.set(&#96;session:student:&#36;{i}&#96;, '1', 'EX', 3600);
+    }
+    await pipe.exec();
+  }
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= 120; i++) {
+    pipe.set(&#96;cache:v1:room:&#36;{i}&#96;, '{"stale":true}');
+  }
+  pipe.hset('labflow:room:A101:sensors', 'temp', '24.5', 'humidity', '60', 'power_w', '310', 'door', 'closed');
+  await pipe.exec();
+}
+
+async function seedBigSet(redis, key, members) {
+  const BATCH = 5000;
+  for (let start = 0; start &lt; members; start += BATCH) {
+    const chunk = [];
+    for (let i = start; i &lt; Math.min(start + BATCH, members); i++) {
+      chunk.push(&#96;reading:&#36;{i}&#96;);
+    }
+    await redis.sadd(key, ...chunk);
+  }
+}
+
+async function scanAndUnlink(redis, pattern, count = 100) {
+  // TODO 1: duyệt toàn bộ không gian khoá với SCAN (giữ cursor là chuỗi, KHÔNG dừng ở mẻ rỗng),
+  //   đếm calls &amp; emptyBatches, khử trùng bằng Set, và chỉ gọi UNLINK khi có khoá mới.
+  //   Trả về { calls, emptyBatches, uniqueFound, unlinked }.
+  throw new Error('TODO 1: implement scanAndUnlink');
+}
+
+async function measureDeleteWithProbe(redis, probe, method, key) {
+  // TODO 3: chạy vòng lặp probe.ping() song song (mỗi 2ms) trong lúc gọi DEL hoặc UNLINK trên key,
+  //   trả về { opMs, maxPingMs }.
+  throw new Error('TODO 3: implement measureDeleteWithProbe');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    console.log('=== Part A: Safe SCAN + UNLINK, TYPE filter &amp; HSCAN NOVALUES ===');
+    await seedSparseKeyspace(redis);
+    // TODO 2: gọi scanAndUnlink(redis, 'cache:v1:*', 100), in kết quả &amp; DBSIZE còn lại (10001);
+    //   chạy SCAN ... TYPE hash tìm labflow:room:A101:sensors;
+    //   chạy HSCAN labflow:room:A101:sensors 0 COUNT 10 NOVALUES (Redis 7.4+).
+
+    console.log('&#92;n=== Part B: DEL vs UNLINK on 500,000-member set ===');
+    // TODO 3b: FLUSHDB, đặt lazyfree-lazy-user-del = no, seedBigSet 500_000 phần tử cho
+    //   labflow:telemetry:old-readings, đo DEL rồi seed lại và đo UNLINK bằng measureDeleteWithProbe.
+
+    console.log('&#92;n=== Part C: Enable 4 lazyfree-lazy-* settings &amp; FLUSHDB ASYNC ===');
+    // TODO 4: bật 4 cờ lazyfree-lazy-{user-del,expire,eviction,server-del} -&gt; yes;
+    //   nạp set 100_000 phần tử labflow:scratch:dump rồi đo FLUSHDB ASYNC (DBSIZE 1 -&gt; 0).
+    throw new Error('TODO 1-4: implement Task 3');
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 04-keyspace-notify-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/04-keyspace-notify-buggy.mjs
+// Nhiệm vụ 4 (Mã lỗi sự cố): Tái hiện 2 lỗi khi dùng Keyspace Notifications:
+//   Bug A: Đặt notify-keyspace-events = "x" (thiếu E hoặc K) -&gt; không nhận được sự kiện nào!
+//   Bug B: Chỉ dựa vào sự kiện expired mà không có vòng quét dự phòng -&gt; mất sự kiện khi subscriber ngắt kết nối.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const cmd = new Redis({ host: '127.0.0.1', port: PORT });
+  const sub = cmd.duplicate();
+  try {
+    await cmd.flushdb();
+
+    // BUG A: Cấu hình thiếu E/K -&gt; im lặng không gửi gì
+    console.log('=== Bug A: notify-keyspace-events "x" (missing E or K) ===');
+    await cmd.config('SET', 'notify-keyspace-events', 'x');
+    console.log('CONFIG GET notify-keyspace-events:', (await cmd.config('GET', 'notify-keyspace-events'))[1]);
+
+    const gotBugA = [];
+    sub.on('message', (channel, key) =&gt; gotBugA.push({ channel, key }));
+    await sub.subscribe('__keyevent@0__:expired');
+
+    await cmd.set('hold:eq:OSC-01', 'SE18042', 'EX', 1);
+    await sleep(1600);
+    // Đọc kích hoạt hết hạn lười nếu chu kỳ chủ động chưa quét tới
+    await cmd.get('hold:eq:OSC-01');
+    await sleep(100);
+    console.log(&#96;Events received with flag "x": &#36;{gotBugA.length}&#96;);
+
+    // BUG B: Sửa thành "Ex" nhưng subscriber bị ngắt đúng lúc khoá hết hạn (giống lúc deploy!)
+    console.log('&#92;n=== Bug B: Subscriber disconnects during deploy -&gt; missed forever ===');
+    await cmd.config('SET', 'notify-keyspace-events', 'Ex');
+    const gotBugB = [];
+    const sub2 = cmd.duplicate();
+    sub2.on('message', (channel, key) =&gt; gotBugB.push({ channel, key }));
+    await sub2.subscribe('__keyevent@0__:expired');
+
+    await cmd.set('hold:eq:OSC-02', 'SE18042', 'EX', 1);
+    // Giả lập subscriber bị ngắt khi deploy lại container backend
+    sub2.disconnect();
+    await sleep(1400);
+    await cmd.get('hold:eq:OSC-02'); // hết hạn xảy ra khi sub2 vắng mặt
+
+    // Subscriber mới kết nối lại sau khi deploy xong
+    const sub3 = cmd.duplicate();
+    sub3.on('message', (channel, key) =&gt; gotBugB.push({ channel, key }));
+    await sub3.subscribe('__keyevent@0__:expired');
+    await sleep(300);
+    console.log(&#96;Events received for OSC-02 after reconnect: &#36;{gotBugB.length} (hold leaked forever!)&#96;);
+    await sub3.quit();
+  } finally {
+    await cmd.config('SET', 'notify-keyspace-events', '');
+    await Promise.allSettled([sub.quit(), cmd.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 04-keyspace-notify-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/04-keyspace-notify-fixed.mjs
+// Nhiệm vụ 4 (Khung khởi đầu): Phân biệt __keyspace@0__ vs __keyevent@0__, đặt cờ tối thiểu "Ex",
+// đo độ trễ sự kiện expired, và ghép "thông báo làm gợi ý + vòng quét SCAN dự phòng".
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function reconcileExpiredHolds(cmd, released) {
+  // TODO 4: quét toàn bộ hold:meta:* bằng SCAN; với mỗi eqId, nếu hold:eq:&lt;eqId&gt; không còn tồn tại
+  //   (EXISTS === 0) thì thêm eqId vào released (nếu chưa có), đẩy vào mảng swept, và UNLINK hold:meta:&lt;eqId&gt;.
+  //   Trả về mảng swept.
+  throw new Error('TODO 4: implement reconcileExpiredHolds');
+}
+
+async function main() {
+  const cmd = new Redis({ host: '127.0.0.1', port: PORT });
+  const debugSub = cmd.duplicate();
+  const sub = cmd.duplicate();
+  try {
+    await cmd.flushdb();
+
+    console.log('=== Part A: __keyspace@0__ vs __keyevent@0__ (dev inspection) ===');
+    // TODO 1: đặt notify-keyspace-events = "KEx", psubscribe('__key*@0__:*') bằng debugSub,
+    //   tạo hold:demo:1 (EX 1), chờ 1300ms + GET để đảm bảo xoá vật lý, in cả 2 dòng pmessage rồi punsubscribe.
+
+    console.log('&#92;n=== Part B: Minimal flag "Ex" &amp; measuring expired lag ===');
+    // TODO 2: chuyển notify-keyspace-events = "Ex" (in giá trị CONFIG GET trả về),
+    //   đăng ký __keyevent@0__:expired trên sub (nhận hold:eq:&lt;id&gt; -&gt; ghi nhận thời điểm, thêm vào released, UNLINK hold:meta:&lt;id&gt;);
+    //   tạo cặp khoá cho OSC-01: hold:meta:OSC-01 (không TTL, JSON { student: 'SE18042', expiresAt })
+    //   và hold:eq:OSC-01 ('SE18042', EX 1); chờ sự kiện tới (không GET) và in độ trễ sau mốc 1000ms.
+
+    console.log('&#92;n=== Part C: Pub/Sub outage -&gt; fallback SCAN sweeper guarantees correctness ===');
+    // TODO 3: tạo cặp khoá cho OSC-02 (hold:meta:OSC-02 không TTL + hold:eq:OSC-02 EX 1);
+    //   gọi sub.disconnect(false) giả lập container khởi động lại 1,4 giây trong lúc OSC-02 hết hạn;
+    //   in released.has('OSC-02') (phải là false), sau đó gọi reconcileExpiredHolds(cmd, released)
+    //   và in danh sách sweeper cứu được + Final released holds: [OSC-01, OSC-02].
+    throw new Error('TODO 1-4: implement Task 4');
+  } finally {
+    await cmd.config('SET', 'notify-keyspace-events', '');
+    await Promise.allSettled([debugSub.quit(), cmd.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 05-db-select-and-migrate.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/05-db-select-and-migrate.mjs
+// Nhiệm vụ 5 (Khởi đầu): Tái hiện rò rỉ trạng thái SELECT trên client dùng chung,
+// thực hành COPY / RENAMENX / RENAME giữ TTL, và DUMP / RESTORE có kiểm tra CRC64 sang Redis thứ hai.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const TARGET_PORT = Number(process.env.REDIS_TARGET_PORT ?? 6380);
+const MIGRATE_HOST = process.env.MIGRATE_HOST ?? '127.0.0.1';
+const MIGRATE_PORT = Number(process.env.MIGRATE_PORT ?? TARGET_PORT);
+
+async function main() {
+  const shared = new Redis({ host: '127.0.0.1', port: PORT });
+  const freshDb0 = new Redis({ host: '127.0.0.1', port: PORT });
+  const target = new Redis({ host: '127.0.0.1', port: TARGET_PORT });
+
+  try {
+    await shared.flushall();
+    await target.flushall();
+
+    // Phần A: Tái hiện lỗi rò trạng thái SELECT trên client dùng chung
+    console.log('=== Part A: SELECT connection-state leak -&gt; fixed with db0 prefixes ===');
+    console.log('CONFIG GET databases:', (await shared.config('GET', 'databases'))[1]);
+    await shared.select(3);
+    await shared.set('report:daily', 'ok');
+    // Handler khác dùng chung &#96;shared&#96;, tưởng mình đang ở db0!
+    await shared.set('room:B202:status', 'booked');
+    console.log('Leak check — freshDb0 GET room:B202:status:', await freshDb0.get('room:B202:status'));
+    const leakKs = (await freshDb0.info('keyspace')).split('&#92;r&#92;n').filter((l) =&gt; l.startsWith('db'));
+    console.log('Keyspace during leak:', leakKs.join(' | '));
+
+    // TODO 1 (Part A fix): Đưa shared về db0, flushall, ghi report:daily:2026-12-06 ('ok', EX 3600)
+    //   và room:B202:status ('booked', EX 3600) trên db0; xác nhận freshDb0.get('room:B202:status') === 'booked'.
+    // TODO 2 (Part B): Tạo session:lab:101 = '{"student":"SE18042"}' (EX 600) và session:lab:102 = '{"student":"SE18099"}' (EX 900);
+    //   thử COPY -&gt; session:lab:101:bak, RENAMENX -&gt; session:lab:102 (phải trả 0), và RENAME -&gt; session:lab:101:moved giữ nguyên TTL.
+    // TODO 3 (Part C &amp; D): Dùng callBuffer('DUMP', 'session:lab:101:moved') + RESTORE sang target kèm PTTL,
+    //   lật 1 byte trong buffer để kiểm lỗi CRC64; sau đó chạy MIGRATE bằng MIGRATE_HOST và MIGRATE_PORT
+    //   (MIGRATE &lt;MIGRATE_HOST&gt; &lt;MIGRATE_PORT&gt; session:lab:102 0 5000 COPY REPLACE).
+    throw new Error('TODO 1-3: implement Task 5');
+  } finally {
+    await Promise.allSettled([shared.quit(), freshDb0.quit(), target.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 06-keyspace-forensics.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/06-keyspace-forensics.mjs
+// Nhiệm vụ 6 (Khởi đầu): Nạp một không gian khoá "bí ẩn" rồi điều tra an toàn KHÔNG dùng KEYS *.
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function seedMysteryInstance(redis) {
+  await redis.flushdb();
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= 500; i++) {
+    pipe.set(&#96;cache:v2:room:R&#36;{i}:status&#96;, 'available', 'EX', 600);
+  }
+  pipe.set('stats:rooms:active', '42');
+  pipe.set('stats:requests:total', '100000');
+  pipe.set('cache:v2:export:full-semester', 'X'.repeat(1_500_000), 'EX', 3600);
+  for (let i = 1; i &lt;= 40; i++) {
+    pipe.hset('room:A101:schedule', &#96;slot:&#36;{i}&#96;, &#96;SE180&#36;{i}&#96;);
+  }
+  await pipe.exec();
+
+  // Một set lớn 50.000 thành viên
+  const BATCH = 5000;
+  for (let start = 0; start &lt; 50_000; start += BATCH) {
+    const members = [];
+    for (let i = start; i &lt; start + BATCH; i++) members.push(&#96;SE&#36;{180000 + i}&#96;);
+    await redis.sadd('labflow:audit:all-student-ids', ...members);
+  }
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await seedMysteryInstance(redis);
+
+    // TODO 1: In DBSIZE và lấy mẫu 5 khoá bằng RANDOMKEY (kèm TYPE)
+    // TODO 2: Kiểm OBJECT ENCODING cho 4 khoá đại diện và OBJECT REFCOUNT cho stats:rooms:active vs stats:requests:total
+    // TODO 3: Chờ 1,1 giây rồi kiểm OBJECT IDLETIME và MEMORY USAGE ... SAMPLES 0 cho 2 khoá lớn nhất
+    // TODO 4: Chạy redis-cli --bigkeys và redis-cli --memkeys (dùng execFileSync hoặc gõ thẳng trên terminal)
+    throw new Error('TODO 1-4: implement safe keyspace forensics');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">Key schema &amp; RAM</span><span class="lz-d">Fix <code>WRONGTYPE</code>, hash search keys + TTL, measure 20k key overhead.</span></div>
@@ -1623,6 +2231,614 @@ npm install ioredis</code></pre>
 ├── 04-keyspace-notify-fixed.mjs  (Nhiệm vụ 4 khung khởi đầu — TODO gợi ý Ex + vòng quét SCAN)
 ├── 05-db-select-and-migrate.mjs  (Nhiệm vụ 5 khởi đầu — rò SELECT, COPY/RENAME, DUMP/RESTORE)
 └── 06-keyspace-forensics.mjs     (Nhiệm vụ 6 khởi đầu — OBJECT, MEMORY USAGE, --bigkeys/--memkeys)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch2/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-2 (9 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch2/ vừa tạo ở trên
+
+cat &gt; 01-keyspace-audit.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/01-keyspace-audit.mjs
+// Nhiệm vụ 1 (Khởi đầu): Thiết kế tên khoá, sửa WRONGTYPE, băm đầu vào tìm kiếm, đo chi phí bộ nhớ mỗi khoá.
+import { createHash } from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const CACHE_VERSION = 'v2';
+
+export function roomCacheKey(roomId) {
+  // TODO 1: trả về tiền tố vứt-được có phiên bản và hình dạng, vd: cache:v2:room:&lt;roomId&gt;:json
+  throw new Error('TODO 1: implement roomCacheKey');
+}
+
+export function roomMetaKey(roomId) {
+  // TODO 2: trả về khoá riêng cho hash metadata của phòng, vd: room:&lt;roomId&gt;:meta
+  throw new Error('TODO 2: implement roomMetaKey');
+}
+
+export function searchCacheKey(rawQuery) {
+  // TODO 3: băm rawQuery bằng SHA-256, cắt 16 ký tự hex, trả về cache:v2:search:&lt;hash16&gt;
+  throw new Error('TODO 3: implement searchCacheKey');
+}
+
+async function measureBulkOverhead(redis, prefix, count) {
+  await redis.flushdb();
+  const baseInfo = await redis.info('memory');
+  const baseMem = Number(baseInfo.match(/used_memory:(&#92;d+)/)[1]);
+
+  // Nạp theo lô 2.000 lệnh bằng pipeline (Bài 1.4)
+  const BATCH = 2000;
+  for (let start = 1; start &lt;= count; start += BATCH) {
+    const pipe = redis.pipeline();
+    const end = Math.min(start + BATCH - 1, count);
+    for (let i = start; i &lt;= end; i++) {
+      pipe.set(&#96;&#36;{prefix}&#36;{i}&#96;, '1');
+    }
+    await pipe.exec();
+  }
+
+  const afterInfo = await redis.info('memory');
+  const afterMem = Number(afterInfo.match(/used_memory:(&#92;d+)/)[1]);
+  const singleUsage = await redis.call('MEMORY', 'USAGE', &#96;&#36;{prefix}1&#96;);
+  return {
+    baseMem,
+    afterMem,
+    deltaBytes: afterMem - baseMem,
+    bytesPerKey: Number(((afterMem - baseMem) / count).toFixed(1)),
+    singleUsage,
+  };
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // Phần A: Tái hiện WRONGTYPE do 2 tính năng dùng chung tên khoá labflow:room:A101
+    console.log('=== Part A: WRONGTYPE collision -&gt; fixed by naming schema ===');
+    await redis.set('labflow:room:A101', JSON.stringify({ status: 'available', seats: 40 }));
+    try {
+      await redis.hset('labflow:room:A101', 'building', 'Alpha', 'floor', '2');
+    } catch (err) {
+      console.log('Collision error:', err.message);
+      console.log('TYPE labflow:room:A101:', await redis.type('labflow:room:A101'));
+    }
+
+    // TODO 4: dùng roomCacheKey('A101') cho JSON (kèm EX 300) và roomMetaKey('A101') cho hash
+    const cacheK = roomCacheKey('A101');
+    const metaK = roomMetaKey('A101');
+    await redis.set(cacheK, JSON.stringify({ status: 'available', seats: 40 }), 'EX', 300);
+    await redis.hset(metaK, 'building', 'Alpha', 'floor', '2');
+    console.log(&#96;Fixed: &#36;{cacheK} (type=&#36;{await redis.type(cacheK)}, ttl=&#36;{await redis.ttl(cacheK)})&#96;);
+    console.log(&#96;Fixed: &#36;{metaK} (type=&#36;{await redis.type(metaK)})&#96;);
+
+    // Phần B: Đầu vào tìm kiếm không giới hạn -&gt; băm cố định 16 hex + bắt buộc TTL
+    console.log('&#92;n=== Part B: Bounded search key vs 400-byte raw key ===');
+    const longQuery = 'oscilloscope 100MHz '.repeat(20).trim();
+    const badKey = &#96;cache:search:&#36;{longQuery}&#96;;
+    await redis.set(badKey, '["OSC-01"]');
+    const badUsage = await redis.call('MEMORY', 'USAGE', badKey);
+
+    const goodKey = searchCacheKey(longQuery);
+    await redis.set(goodKey, '["OSC-01"]', 'EX', 120);
+    const goodUsage = await redis.call('MEMORY', 'USAGE', goodKey);
+    const goodTtl = await redis.ttl(goodKey);
+    console.log(&#96;Raw key:    len=&#36;{badKey.length} bytes, MEMORY USAGE=&#36;{badUsage} bytes, TTL=&#36;{await redis.ttl(badKey)}&#96;);
+    console.log(&#96;Hashed key: &#36;{goodKey} (len=&#36;{goodKey.length} bytes, MEMORY USAGE=&#36;{goodUsage} bytes, TTL=&#36;{goodTtl})&#96;);
+
+    // Phần C: Đo chi phí cố định mỗi khoá (20.000 khoá tên ngắn vs tên dài)
+    console.log('&#92;n=== Part C: Per-key memory overhead (20,000 keys) ===');
+    const shortRes = await measureBulkOverhead(redis, 'u:', 20_000);
+    const longRes = await measureBulkOverhead(redis, 'labflow:application:cache:room:profile:data:', 20_000);
+    console.log(&#96;Short keys ("u:1"):  delta=&#36;{shortRes.deltaBytes} B (~&#36;{shortRes.bytesPerKey} B/key), MEMORY USAGE u:1=&#36;{shortRes.singleUsage} B&#96;);
+    console.log(&#96;Long  keys (44+ ch): delta=&#36;{longRes.deltaBytes} B (~&#36;{longRes.bytesPerKey} B/key), MEMORY USAGE ...:1=&#36;{longRes.singleUsage} B&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-ttl-and-hexpire.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/02-ttl-and-hexpire.mjs
+// Nhiệm vụ 2 (Khung khởi đầu): Sửa rò rỉ TTL (KEEPTTL / EX / EXPIRE GT / EXAT / PX / PERSIST),
+// quan sát hết hạn chủ động theo thời gian, và dùng HEXPIRE/HTTL/HPERSIST (Redis 7.4+).
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function refreshSessionKeepTtl(redis, studentId) {
+  // TODO 1a: đọc session:&lt;studentId&gt;, cập nhật lastSeen, ghi lại bằng SET ... KEEPTTL
+  throw new Error('TODO 1a: implement refreshSessionKeepTtl');
+}
+
+async function refreshSessionSliding(redis, studentId, windowSec = 1800) {
+  // TODO 1b: đọc session:&lt;studentId&gt;, cập nhật lastSeen, ghi lại bằng SET ... EX windowSec
+  throw new Error('TODO 1b: implement refreshSessionSliding');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Fixing session TTL leak &amp; TTL options ===');
+    // TODO 1c: tạo 5 phiên session:SE18001..5 (EX 1200);
+    //   gọi refreshSessionKeepTtl (SE18001), refreshSessionSliding (SE18002, 1800);
+    //   thử EXPIRE session:SE18003 3600 GT rồi 600 GT;
+    //   thử SET quota:daily:SE18001 '5' EXAT (now + 86400) + kiểm EXPIRETIME;
+    //   thử SET token:otp:SE18001 '948210' PX 45000 -&gt; PTTL -&gt; PERSIST -&gt; TTL (rồi DEL trước khi in INFO keyspace).
+
+    console.log('&#92;n=== Part B: Active expiration drain (160,000 keys expiring at same second) ===');
+    // TODO 2: FLUSHDB, đọc mốc expired_keys ban đầu từ INFO stats;
+    //   đặt targetExat = Math.floor(Date.now() / 1000) + 3;
+    //   pipeline nạp 160.000 khoá burst:1..160000 với EXAT targetExat;
+    //   sleep tới ngay sau targetExat (+50ms), rồi lặp mỗi 250ms in DBSIZE và expired_delta tới khi DBSIZE === 0.
+
+    console.log('&#92;n=== Part C: Per-field Hash TTL (Redis 7.4+ HEXPIRE) ===');
+    // TODO 3: FLUSHDB, tạo hash cart:student:SE18042 với 3 trường:
+    //   kit:oscilloscope='1', kit:multimeter='2', note:lab='Phong A101';
+    //   đo OBJECT ENCODING trước/sau khi HEXPIRE kit:oscilloscope=30s và kit:multimeter=60s;
+    //   đọc HTTL cho 4 trường [kit:oscilloscope, kit:multimeter, note:lab, missing:field];
+    //   chạy HPERSIST cho kit:multimeter rồi kiểm HTTL lại;
+    //   tạo hash 1 trường hold:temp:SE18042 (kit:probe='1', HEXPIRE 1), sleep 1250ms, kiểm EXISTS.
+    throw new Error('TODO 1-3: implement Task 2');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-ttl-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/02-ttl-buggy.mjs
+// Nhiệm vụ 2 (Mã lỗi sự cố): Tái hiện lỗi rò bộ nhớ kho phiên đăng nhập do lệnh SET trơn xoá mất TTL.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// ❌ LỖI PRODUCTION: nạp phiên, cập nhật lastSeen rồi ghi ngược bằng SET trơn -&gt; xoá sạch TTL!
+async function refreshSessionBuggy(redis, studentId) {
+  const key = &#96;session:&#36;{studentId}&#96;;
+  const raw = await redis.get(key);
+  if (!raw) return;
+  const session = JSON.parse(raw);
+  session.lastSeen = Date.now();
+  await redis.set(key, JSON.stringify(session)); // &lt;-- KHÔNG có KEEPTTL hay EX!
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // Tạo 5 phiên sinh viên có TTL 1800 giây
+    for (let i = 1; i &lt;= 5; i++) {
+      await redis.set(&#96;session:SE1800&#36;{i}&#96;, JSON.stringify({ user: &#96;SE1800&#36;{i}&#96;, role: 'student' }), 'EX', 1800);
+    }
+    const beforeKeyspace = (await redis.info('keyspace')).split('&#92;r&#92;n').find((l) =&gt; l.startsWith('db0:')) ?? 'empty';
+    console.log('Before refresh:', beforeKeyspace);
+    console.log('TTL session:SE18001 before:', await redis.ttl('session:SE18001'));
+
+    // 3 sinh viên hoạt động và làm mới phiên bằng hàm lỗi
+    await refreshSessionBuggy(redis, 'SE18001');
+    await refreshSessionBuggy(redis, 'SE18002');
+    await refreshSessionBuggy(redis, 'SE18003');
+
+    const afterKeyspace = (await redis.info('keyspace')).split('&#92;r&#92;n').find((l) =&gt; l.startsWith('db0:')) ?? 'empty';
+    console.log('After buggy refresh:', afterKeyspace);
+    console.log('TTL session:SE18001 after SET:', await redis.ttl('session:SE18001'));
+
+    // Kiểm thêm lệnh thay thế giá trị (GETSET) so với lệnh sửa tại chỗ (APPEND, INCR)
+    await redis.set('labflow:token:demo', 'v1', 'EX', 100);
+    await redis.getset('labflow:token:demo', 'v2');
+    console.log('TTL after GETSET:', await redis.ttl('labflow:token:demo'));
+
+    await redis.set('labflow:log:demo', 'start', 'EX', 100);
+    await redis.append('labflow:log:demo', '|ok');
+    console.log('TTL after APPEND:', await redis.ttl('labflow:log:demo'));
+
+    await redis.set('labflow:hits:demo', '10', 'EX', 100);
+    await redis.incr('labflow:hits:demo');
+    console.log('TTL after INCR:', await redis.ttl('labflow:hits:demo'));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-scan-unlink-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/03-scan-unlink-buggy.mjs
+// Nhiệm vụ 3 (Mã lỗi sự cố): Tái hiện 2 lỗi thực tế:
+//   Bug A: Vòng lặp SCAN dừng khi gặp mẻ rỗng -&gt; bỏ sót phần lớn cache:v1:*
+//   Bug B: DEL một set 500.000 phần tử làm đông cứng luồng chính, PING từ client khác bị chặn.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function seedSparseKeyspace(redis) {
+  await redis.flushdb();
+  const BATCH = 2000;
+  for (let start = 1; start &lt;= 10_000; start += BATCH) {
+    const pipe = redis.pipeline();
+    for (let i = start; i &lt; start + BATCH; i++) {
+      pipe.set(&#96;session:student:&#36;{i}&#96;, '1', 'EX', 3600);
+    }
+    await pipe.exec();
+  }
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= 120; i++) {
+    pipe.set(&#96;cache:v1:room:&#36;{i}&#96;, '{"stale":true}');
+  }
+  await pipe.exec();
+}
+
+async function seedBigSet(redis, key, members) {
+  const BATCH = 5000;
+  for (let start = 0; start &lt; members; start += BATCH) {
+    const chunk = [];
+    for (let i = start; i &lt; Math.min(start + BATCH, members); i++) {
+      chunk.push(&#96;reading:&#36;{i}&#96;);
+    }
+    await redis.sadd(key, ...chunk);
+  }
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    // BUG A: SCAN dừng sớm khi gặp mẻ rỗng vì MATCH lọc SAU khi lấy về
+    console.log('=== Bug A: SCAN stopping on empty batch ===');
+    await seedSparseKeyspace(redis);
+    let cursor = '0';
+    let calls = 0;
+    let deleted = 0;
+    while (true) {
+      const [next, keys] = await redis.scan(cursor, 'MATCH', 'cache:v1:*', 'COUNT', 100);
+      calls++;
+      if (keys.length === 0) {
+        console.log(&#96;Stopped early on call #&#36;{calls} because keys.length === 0 (cursor was "&#36;{next}")&#96;);
+        break; // ❌ SAI: dừng vì mẻ rỗng thay vì cursor === '0'!
+      }
+      deleted += await redis.del(...keys);
+      cursor = next;
+      if (cursor === '0') break;
+    }
+    // Đếm thật còn bao nhiêu cache:v1:* bị bỏ sót
+    let remaining = 0;
+    let c = '0';
+    do {
+      const [n, ks] = await redis.scan(c, 'MATCH', 'cache:v1:*', 'COUNT', 1000);
+      remaining += ks.length;
+      c = n;
+    } while (c !== '0');
+    console.log(&#96;Buggy cleanup deleted=&#36;{deleted}, left behind=&#36;{remaining} of 120 stale keys&#96;);
+
+    // BUG B: DEL một set 500.000 phần tử chặn luồng chính
+    console.log('&#92;n=== Bug B: Blocking DEL on a 500,000-member set ===');
+    await redis.flushdb();
+    await redis.config('SET', 'lazyfree-lazy-user-del', 'no');
+    const bigKey = 'labflow:telemetry:old-readings';
+    await seedBigSet(redis, bigKey, 500_000);
+    const card = await redis.scard(bigKey);
+    const usage = await redis.call('MEMORY', 'USAGE', bigKey);
+    console.log(&#96;Seeded &#36;{bigKey}: SCARD=&#36;{card}, MEMORY USAGE=&#36;{usage} bytes&#96;);
+
+    let maxPingMs = 0;
+    let running = true;
+    const pingLoop = (async () =&gt; {
+      while (running) {
+        const t0 = performance.now();
+        await probe.ping();
+        const dt = performance.now() - t0;
+        if (dt &gt; maxPingMs) maxPingMs = dt;
+        await new Promise((r) =&gt; setTimeout(r, 2));
+      }
+    })();
+
+    await new Promise((r) =&gt; setTimeout(r, 10));
+    const tDel = performance.now();
+    await redis.del(bigKey);
+    const delMs = performance.now() - tDel;
+    running = false;
+    await pingLoop;
+    console.log(&#96;DEL took=&#36;{delMs.toFixed(1)} ms | concurrent PING max stall=&#36;{maxPingMs.toFixed(1)} ms&#96;);
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-scan-unlink-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/03-scan-unlink-fixed.mjs
+// Nhiệm vụ 3 (Khung khởi đầu): Vòng lặp SCAN + UNLINK an toàn, TYPE hash, HSCAN NOVALUES,
+// so găng DEL vs UNLINK trên set 500.000 phần tử, bật 4 cờ lazyfree-* và thử FLUSHDB ASYNC.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function seedSparseKeyspace(redis) {
+  await redis.flushdb();
+  const BATCH = 2000;
+  for (let start = 1; start &lt;= 10_000; start += BATCH) {
+    const pipe = redis.pipeline();
+    for (let i = start; i &lt; start + BATCH; i++) {
+      pipe.set(&#96;session:student:&#36;{i}&#96;, '1', 'EX', 3600);
+    }
+    await pipe.exec();
+  }
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= 120; i++) {
+    pipe.set(&#96;cache:v1:room:&#36;{i}&#96;, '{"stale":true}');
+  }
+  pipe.hset('labflow:room:A101:sensors', 'temp', '24.5', 'humidity', '60', 'power_w', '310', 'door', 'closed');
+  await pipe.exec();
+}
+
+async function seedBigSet(redis, key, members) {
+  const BATCH = 5000;
+  for (let start = 0; start &lt; members; start += BATCH) {
+    const chunk = [];
+    for (let i = start; i &lt; Math.min(start + BATCH, members); i++) {
+      chunk.push(&#96;reading:&#36;{i}&#96;);
+    }
+    await redis.sadd(key, ...chunk);
+  }
+}
+
+async function scanAndUnlink(redis, pattern, count = 100) {
+  // TODO 1: duyệt toàn bộ không gian khoá với SCAN (giữ cursor là chuỗi, KHÔNG dừng ở mẻ rỗng),
+  //   đếm calls &amp; emptyBatches, khử trùng bằng Set, và chỉ gọi UNLINK khi có khoá mới.
+  //   Trả về { calls, emptyBatches, uniqueFound, unlinked }.
+  throw new Error('TODO 1: implement scanAndUnlink');
+}
+
+async function measureDeleteWithProbe(redis, probe, method, key) {
+  // TODO 3: chạy vòng lặp probe.ping() song song (mỗi 2ms) trong lúc gọi DEL hoặc UNLINK trên key,
+  //   trả về { opMs, maxPingMs }.
+  throw new Error('TODO 3: implement measureDeleteWithProbe');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    console.log('=== Part A: Safe SCAN + UNLINK, TYPE filter &amp; HSCAN NOVALUES ===');
+    await seedSparseKeyspace(redis);
+    // TODO 2: gọi scanAndUnlink(redis, 'cache:v1:*', 100), in kết quả &amp; DBSIZE còn lại (10001);
+    //   chạy SCAN ... TYPE hash tìm labflow:room:A101:sensors;
+    //   chạy HSCAN labflow:room:A101:sensors 0 COUNT 10 NOVALUES (Redis 7.4+).
+
+    console.log('&#92;n=== Part B: DEL vs UNLINK on 500,000-member set ===');
+    // TODO 3b: FLUSHDB, đặt lazyfree-lazy-user-del = no, seedBigSet 500_000 phần tử cho
+    //   labflow:telemetry:old-readings, đo DEL rồi seed lại và đo UNLINK bằng measureDeleteWithProbe.
+
+    console.log('&#92;n=== Part C: Enable 4 lazyfree-lazy-* settings &amp; FLUSHDB ASYNC ===');
+    // TODO 4: bật 4 cờ lazyfree-lazy-{user-del,expire,eviction,server-del} -&gt; yes;
+    //   nạp set 100_000 phần tử labflow:scratch:dump rồi đo FLUSHDB ASYNC (DBSIZE 1 -&gt; 0).
+    throw new Error('TODO 1-4: implement Task 3');
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 04-keyspace-notify-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/04-keyspace-notify-buggy.mjs
+// Nhiệm vụ 4 (Mã lỗi sự cố): Tái hiện 2 lỗi khi dùng Keyspace Notifications:
+//   Bug A: Đặt notify-keyspace-events = "x" (thiếu E hoặc K) -&gt; không nhận được sự kiện nào!
+//   Bug B: Chỉ dựa vào sự kiện expired mà không có vòng quét dự phòng -&gt; mất sự kiện khi subscriber ngắt kết nối.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const cmd = new Redis({ host: '127.0.0.1', port: PORT });
+  const sub = cmd.duplicate();
+  try {
+    await cmd.flushdb();
+
+    // BUG A: Cấu hình thiếu E/K -&gt; im lặng không gửi gì
+    console.log('=== Bug A: notify-keyspace-events "x" (missing E or K) ===');
+    await cmd.config('SET', 'notify-keyspace-events', 'x');
+    console.log('CONFIG GET notify-keyspace-events:', (await cmd.config('GET', 'notify-keyspace-events'))[1]);
+
+    const gotBugA = [];
+    sub.on('message', (channel, key) =&gt; gotBugA.push({ channel, key }));
+    await sub.subscribe('__keyevent@0__:expired');
+
+    await cmd.set('hold:eq:OSC-01', 'SE18042', 'EX', 1);
+    await sleep(1600);
+    // Đọc kích hoạt hết hạn lười nếu chu kỳ chủ động chưa quét tới
+    await cmd.get('hold:eq:OSC-01');
+    await sleep(100);
+    console.log(&#96;Events received with flag "x": &#36;{gotBugA.length}&#96;);
+
+    // BUG B: Sửa thành "Ex" nhưng subscriber bị ngắt đúng lúc khoá hết hạn (giống lúc deploy!)
+    console.log('&#92;n=== Bug B: Subscriber disconnects during deploy -&gt; missed forever ===');
+    await cmd.config('SET', 'notify-keyspace-events', 'Ex');
+    const gotBugB = [];
+    const sub2 = cmd.duplicate();
+    sub2.on('message', (channel, key) =&gt; gotBugB.push({ channel, key }));
+    await sub2.subscribe('__keyevent@0__:expired');
+
+    await cmd.set('hold:eq:OSC-02', 'SE18042', 'EX', 1);
+    // Giả lập subscriber bị ngắt khi deploy lại container backend
+    sub2.disconnect();
+    await sleep(1400);
+    await cmd.get('hold:eq:OSC-02'); // hết hạn xảy ra khi sub2 vắng mặt
+
+    // Subscriber mới kết nối lại sau khi deploy xong
+    const sub3 = cmd.duplicate();
+    sub3.on('message', (channel, key) =&gt; gotBugB.push({ channel, key }));
+    await sub3.subscribe('__keyevent@0__:expired');
+    await sleep(300);
+    console.log(&#96;Events received for OSC-02 after reconnect: &#36;{gotBugB.length} (hold leaked forever!)&#96;);
+    await sub3.quit();
+  } finally {
+    await cmd.config('SET', 'notify-keyspace-events', '');
+    await Promise.allSettled([sub.quit(), cmd.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 04-keyspace-notify-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/04-keyspace-notify-fixed.mjs
+// Nhiệm vụ 4 (Khung khởi đầu): Phân biệt __keyspace@0__ vs __keyevent@0__, đặt cờ tối thiểu "Ex",
+// đo độ trễ sự kiện expired, và ghép "thông báo làm gợi ý + vòng quét SCAN dự phòng".
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function reconcileExpiredHolds(cmd, released) {
+  // TODO 4: quét toàn bộ hold:meta:* bằng SCAN; với mỗi eqId, nếu hold:eq:&lt;eqId&gt; không còn tồn tại
+  //   (EXISTS === 0) thì thêm eqId vào released (nếu chưa có), đẩy vào mảng swept, và UNLINK hold:meta:&lt;eqId&gt;.
+  //   Trả về mảng swept.
+  throw new Error('TODO 4: implement reconcileExpiredHolds');
+}
+
+async function main() {
+  const cmd = new Redis({ host: '127.0.0.1', port: PORT });
+  const debugSub = cmd.duplicate();
+  const sub = cmd.duplicate();
+  try {
+    await cmd.flushdb();
+
+    console.log('=== Part A: __keyspace@0__ vs __keyevent@0__ (dev inspection) ===');
+    // TODO 1: đặt notify-keyspace-events = "KEx", psubscribe('__key*@0__:*') bằng debugSub,
+    //   tạo hold:demo:1 (EX 1), chờ 1300ms + GET để đảm bảo xoá vật lý, in cả 2 dòng pmessage rồi punsubscribe.
+
+    console.log('&#92;n=== Part B: Minimal flag "Ex" &amp; measuring expired lag ===');
+    // TODO 2: chuyển notify-keyspace-events = "Ex" (in giá trị CONFIG GET trả về),
+    //   đăng ký __keyevent@0__:expired trên sub (nhận hold:eq:&lt;id&gt; -&gt; ghi nhận thời điểm, thêm vào released, UNLINK hold:meta:&lt;id&gt;);
+    //   tạo cặp khoá cho OSC-01: hold:meta:OSC-01 (không TTL, JSON { student: 'SE18042', expiresAt })
+    //   và hold:eq:OSC-01 ('SE18042', EX 1); chờ sự kiện tới (không GET) và in độ trễ sau mốc 1000ms.
+
+    console.log('&#92;n=== Part C: Pub/Sub outage -&gt; fallback SCAN sweeper guarantees correctness ===');
+    // TODO 3: tạo cặp khoá cho OSC-02 (hold:meta:OSC-02 không TTL + hold:eq:OSC-02 EX 1);
+    //   gọi sub.disconnect(false) giả lập container khởi động lại 1,4 giây trong lúc OSC-02 hết hạn;
+    //   in released.has('OSC-02') (phải là false), sau đó gọi reconcileExpiredHolds(cmd, released)
+    //   và in danh sách sweeper cứu được + Final released holds: [OSC-01, OSC-02].
+    throw new Error('TODO 1-4: implement Task 4');
+  } finally {
+    await cmd.config('SET', 'notify-keyspace-events', '');
+    await Promise.allSettled([debugSub.quit(), cmd.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 05-db-select-and-migrate.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/05-db-select-and-migrate.mjs
+// Nhiệm vụ 5 (Khởi đầu): Tái hiện rò rỉ trạng thái SELECT trên client dùng chung,
+// thực hành COPY / RENAMENX / RENAME giữ TTL, và DUMP / RESTORE có kiểm tra CRC64 sang Redis thứ hai.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const TARGET_PORT = Number(process.env.REDIS_TARGET_PORT ?? 6380);
+const MIGRATE_HOST = process.env.MIGRATE_HOST ?? '127.0.0.1';
+const MIGRATE_PORT = Number(process.env.MIGRATE_PORT ?? TARGET_PORT);
+
+async function main() {
+  const shared = new Redis({ host: '127.0.0.1', port: PORT });
+  const freshDb0 = new Redis({ host: '127.0.0.1', port: PORT });
+  const target = new Redis({ host: '127.0.0.1', port: TARGET_PORT });
+
+  try {
+    await shared.flushall();
+    await target.flushall();
+
+    // Phần A: Tái hiện lỗi rò trạng thái SELECT trên client dùng chung
+    console.log('=== Part A: SELECT connection-state leak -&gt; fixed with db0 prefixes ===');
+    console.log('CONFIG GET databases:', (await shared.config('GET', 'databases'))[1]);
+    await shared.select(3);
+    await shared.set('report:daily', 'ok');
+    // Handler khác dùng chung &#96;shared&#96;, tưởng mình đang ở db0!
+    await shared.set('room:B202:status', 'booked');
+    console.log('Leak check — freshDb0 GET room:B202:status:', await freshDb0.get('room:B202:status'));
+    const leakKs = (await freshDb0.info('keyspace')).split('&#92;r&#92;n').filter((l) =&gt; l.startsWith('db'));
+    console.log('Keyspace during leak:', leakKs.join(' | '));
+
+    // TODO 1 (Part A fix): Đưa shared về db0, flushall, ghi report:daily:2026-12-06 ('ok', EX 3600)
+    //   và room:B202:status ('booked', EX 3600) trên db0; xác nhận freshDb0.get('room:B202:status') === 'booked'.
+    // TODO 2 (Part B): Tạo session:lab:101 = '{"student":"SE18042"}' (EX 600) và session:lab:102 = '{"student":"SE18099"}' (EX 900);
+    //   thử COPY -&gt; session:lab:101:bak, RENAMENX -&gt; session:lab:102 (phải trả 0), và RENAME -&gt; session:lab:101:moved giữ nguyên TTL.
+    // TODO 3 (Part C &amp; D): Dùng callBuffer('DUMP', 'session:lab:101:moved') + RESTORE sang target kèm PTTL,
+    //   lật 1 byte trong buffer để kiểm lỗi CRC64; sau đó chạy MIGRATE bằng MIGRATE_HOST và MIGRATE_PORT
+    //   (MIGRATE &lt;MIGRATE_HOST&gt; &lt;MIGRATE_PORT&gt; session:lab:102 0 5000 COPY REPLACE).
+    throw new Error('TODO 1-3: implement Task 5');
+  } finally {
+    await Promise.allSettled([shared.quit(), freshDb0.quit(), target.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 06-keyspace-forensics.mjs &lt;&lt;'EOF'
+// chay/rd-lab-2/khoi-dau/06-keyspace-forensics.mjs
+// Nhiệm vụ 6 (Khởi đầu): Nạp một không gian khoá "bí ẩn" rồi điều tra an toàn KHÔNG dùng KEYS *.
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function seedMysteryInstance(redis) {
+  await redis.flushdb();
+  const pipe = redis.pipeline();
+  for (let i = 1; i &lt;= 500; i++) {
+    pipe.set(&#96;cache:v2:room:R&#36;{i}:status&#96;, 'available', 'EX', 600);
+  }
+  pipe.set('stats:rooms:active', '42');
+  pipe.set('stats:requests:total', '100000');
+  pipe.set('cache:v2:export:full-semester', 'X'.repeat(1_500_000), 'EX', 3600);
+  for (let i = 1; i &lt;= 40; i++) {
+    pipe.hset('room:A101:schedule', &#96;slot:&#36;{i}&#96;, &#96;SE180&#36;{i}&#96;);
+  }
+  await pipe.exec();
+
+  // Một set lớn 50.000 thành viên
+  const BATCH = 5000;
+  for (let start = 0; start &lt; 50_000; start += BATCH) {
+    const members = [];
+    for (let i = start; i &lt; start + BATCH; i++) members.push(&#96;SE&#36;{180000 + i}&#96;);
+    await redis.sadd('labflow:audit:all-student-ids', ...members);
+  }
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await seedMysteryInstance(redis);
+
+    // TODO 1: In DBSIZE và lấy mẫu 5 khoá bằng RANDOMKEY (kèm TYPE)
+    // TODO 2: Kiểm OBJECT ENCODING cho 4 khoá đại diện và OBJECT REFCOUNT cho stats:rooms:active vs stats:requests:total
+    // TODO 3: Chờ 1,1 giây rồi kiểm OBJECT IDLETIME và MEMORY USAGE ... SAMPLES 0 cho 2 khoá lớn nhất
+    // TODO 4: Chạy redis-cli --bigkeys và redis-cli --memkeys (dùng execFileSync hoặc gõ thẳng trên terminal)
+    throw new Error('TODO 1-4: implement safe keyspace forensics');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Tên khoá &amp; RAM</span><span class="lz-d">Sửa <code>WRONGTYPE</code>, băm khoá tìm kiếm + TTL, đo chi phí 20k khoá.</span></div>

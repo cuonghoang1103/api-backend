@@ -30,10 +30,12 @@ import s09 from './prisma-orm/s09-hieu-nang.mjs';
 import s10 from './prisma-orm/s10-thoat-hiem.mjs';
 import s11 from './prisma-orm/s11-len-production.mjs';
 import s12 from './prisma-orm/s12-chan-doan.mjs';
+import { themLab } from './prisma-orm/_lab-bo-sung.mjs';
 
 export default {
   category: { slug: 'databases', name: 'Cơ sở dữ liệu', icon: 'Database', sortOrder: 3 },
   course: {
+    syncOrder: true, // 06/12/2026: bài lab bổ sung phải đứng TRƯỚC bài kiểm tra cuối chương (seeder mặc định đẩy bài mới xuống cuối)
     slug: 'prisma-orm',
     title: 'Prisma ORM',
     level: 'BEGINNER',
@@ -51,7 +53,7 @@ export default {
     requirements: 'Biết JavaScript hoặc TypeScript ở mức đọc hiểu được. Biết SQL cơ bản thì tốt (SELECT, JOIN) nhưng KHÔNG bắt buộc — Chương 1 dựng lại phần cần thiết, và khoá PostgreSQL của CuongThai là nơi đào sâu. Có Node.js 18 trở lên. Có Docker để chạy PostgreSQL trong một câu lệnh (khoá Docker của CuongThai bao phần đó), hoặc một PostgreSQL sẵn có.',
     documentsNote: 'Tài liệu tham chiếu chính: prisma.io/docs (tài liệu chính thức) • prisma.io/docs/orm/reference/prisma-schema-reference (tra cứu từng thuộc tính lược đồ) • prisma.io/docs/orm/reference/prisma-client-reference (tra cứu từng phương thức Client) • prisma.io/docs/orm/reference/error-reference (bảng mã lỗi P1xxx–P6xxx) • github.com/prisma/prisma (mã nguồn và issue tracker). Phần thực hành đi kèm: track "Prisma ORM" trên Code Lab. Tài nguyên tra cứu: Từ điển lệnh database CLI (/tu-dien-lenh/nhom/database) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: [
+  sections: themLab([
     s00,
     s01,
     s02,
@@ -65,5 +67,5 @@ export default {
     s10,
     s11,
     s12,
-  ],
+  ]),
 };

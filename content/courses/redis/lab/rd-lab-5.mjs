@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 5 — LabFlow hashes, bucketing, modeling, HEXPIRE & production patterns / 🧪 Lab 5 — Hash, chia gáo tiết kiệm RAM, mô hình hoá, HEXPIRE và 4 khuôn thực tế cho LabFlow
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-5.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-5.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-5/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -86,6 +86,658 @@ redis-cli HTTL labflow:sess:s1 FIELDS 3 token csrf user</code></pre>
 ├── 05-hash-patterns-buggy.mjs         (Task 5 incident — unrevocable session, -4 cart, unbounded stats, config bug)
 ├── 05-hash-patterns-fixed.mjs         (Task 5 starter skeleton — TODOs 1–4)
 └── 06-incident-pr-audit.mjs           (Task 6 2 AM PR audit — diagnose &amp; fix 4 silent Chapter 5 bugs)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch5/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-5 starter kit (10 starter files)
+# Run this inside the lab-redis-ch5/ folder you created above
+
+cat &gt; 01-hash-basics-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 1: 01-hash-basics-buggy.mjs
+// Tái hiện 3 lỗi kinh điển khi dùng JSON string và Hash ở LabFlow:
+//   (1) Đọc-sửa-ghi trên chuỗi JSON gây mất lần ghi (lost update) khi 2 yêu cầu chạy song song
+//   (2) HGETALL trên hash lớn 150.000 trường làm đứng máy chủ đơn luồng so với HMGET
+//   (3) Quên mọi giá trị Hash là chuỗi: "false" là truthy trong JS, chuỗi rỗng "" vẫn HEXISTS=1,
+//       và HINCRBY trên "true" ném lỗi ERR hash value is not an integer
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: JSON string read-modify-write lost update ===');
+    const key = 'labflow:user:1042:json';
+    await redis.set(key, JSON.stringify({ name: 'Cuong', bio: 'Initial bio', checkins: 10 }));
+
+    // Hai tiến trình cùng đọc snapshot cũ trước khi một trong hai kịp ghi lại
+    async function updateBio() {
+      const user = JSON.parse(await redis.get(key));
+      await new Promise((r) =&gt; setTimeout(r, 25)); // giả lập độ trễ mạng / xử lý
+      user.bio = 'SWP391 Node.js team';
+      await redis.set(key, JSON.stringify(user));
+    }
+    async function bumpCheckins() {
+      const user = JSON.parse(await redis.get(key));
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      user.checkins += 1;
+      await redis.set(key, JSON.stringify(user));
+    }
+    await Promise.all([updateBio(), bumpCheckins()]);
+    const after = JSON.parse(await redis.get(key));
+    console.log(&#96;After concurrent JSON writes: bio="&#36;{after.bio}", checkins=&#36;{after.checkins} (expected 11!)&#96;);
+
+    console.log('&#92;n=== Bug 2: HGETALL on a 150,000-field hash vs HMGET ===');
+    const bigKey = 'labflow:legacy:audit_hash';
+    const pipe = redis.pipeline();
+    for (let i = 0; i &lt; 150_000; i += 1000) {
+      const args = [];
+      for (let j = i; j &lt; i + 1000; j++) {
+        args.push(&#96;f:&#36;{j}&#96;, &#96;val:&#36;{j}&#96;);
+      }
+      pipe.hset(bigKey, ...args);
+    }
+    await pipe.exec();
+    console.log(&#96;HLEN &#36;{bigKey}: &#36;{await redis.hlen(bigKey)}&#96;);
+
+    const t0 = performance.now();
+    const allFields = await redis.hgetall(bigKey);
+    const msAll = (performance.now() - t0).toFixed(2);
+
+    const t1 = performance.now();
+    const picked = await redis.hmget(bigKey, 'f:1', 'f:2', 'f:3');
+    const msPick = (performance.now() - t1).toFixed(2);
+    console.log(&#96;HGETALL returned &#36;{Object.keys(allFields).length} fields in &#36;{msAll} ms&#96;);
+    console.log(&#96;HMGET (3 fields) returned [&#36;{picked.join(', ')}] in &#36;{msPick} ms&#96;);
+
+    console.log('&#92;n=== Bug 3: Every Hash value is a string ===');
+    const cfgKey = 'labflow:room:A101:cfg';
+    await redis.hset(cfgKey, 'autoApprove', 'false', 'maxSeats', '30', 'note', '');
+    const raw = await redis.hgetall(cfgKey);
+    const buggyEnabled = Boolean(raw.autoApprove);
+    const noteExists = await redis.hexists(cfgKey, 'note');
+    console.log(&#96;raw.autoApprove = "&#36;{raw.autoApprove}" -&gt; if (raw.autoApprove) is &#36;{buggyEnabled} (WRONG!)&#96;);
+    console.log(&#96;raw.note = "&#36;{raw.note}" (falsy in JS: &#36;{!raw.note}), yet HEXISTS = &#36;{noteExists}&#96;);
+    try {
+      await redis.hincrby(cfgKey, 'autoApprove', 1);
+    } catch (err) {
+      console.log(&#96;HINCRBY on "false" threw: &#36;{err.message}&#96;);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-hash-basics-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 1: 01-hash-basics-fixed.mjs
+// Hoàn thành TODO 1–4 để sửa trọn 3 sự cố Bài 5.1 trên LabFlow.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function parseRoomConfig(raw) {
+  // TODO 4: Ép kiểu tập trung ở MỘT chỗ:
+  //   - autoApprove: raw.autoApprove === '1'
+  //   - maxSeats: Number(raw.maxSeats ?? 20)
+  //   - note: raw.note !== undefined ? raw.note : null (phân biệt chưa đặt vs chuỗi rỗng "")
+  //   - missingNote: raw.missingNote !== undefined ? raw.missingNote : null (trường không tồn tại -&gt; null)
+  // (Gọi HEXISTS trên cả 'note' lẫn 'missingNote' ở TODO 3 để so sánh.)
+  return raw;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Dùng Hash cho labflow:user:1042 (HSET khởi tạo name/bio/checkins),
+    // chạy song song HSET bio và HINCRBY checkins 1 → chứng minh không mất lần ghi nào.
+    // Thêm HSETNX cho trường 'tier' hai lần (lần 1 trả 1, lần 2 trả 0), HDEL trường tạm,
+    // kiểm HLEN và HSTRLEN trên bio.
+
+    // TODO 2: Tạo hash labflow:legacy:audit_hash 5.000 trường; đọc 3 trường bằng HMGET
+    // (không dùng HGETALL), duyệt đếm toàn bộ bằng HSCAN ... NOVALUES (Redis 7.4+),
+    // và lấy mẫu 3 trường khác nhau (HRANDFIELD +3) vs 4 trường có lặp (HRANDFIELD -4 WITHVALUES).
+
+    // TODO 3: Lưu cấu hình phòng labflow:room:A101:cfg với autoApprove='0', maxSeats='30',
+    // note='' (chuỗi rỗng); KHÔNG HSET trường missingNote.
+    // Dùng parseRoomConfig(raw) và gọi HEXISTS trên cả 'note' lẫn 'missingNote' để chứng minh:
+    //   autoApprove === false, maxSeats === 30, note === '' (HEXISTS=1) và missingNote === null (HEXISTS=0).
+
+    console.log('TODO: complete Tasks 1.1–1.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-encoding-bucketing-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 2: 02-encoding-bucketing-buggy.mjs
+// Tái hiện 3 bẫy bộ nhớ &amp; mã hoá Hash ở Bài 5.2:
+//   (1) 50.000 cảm biến IoT lưu thành 50.000 khoá cấp cao nhất (trả chi phí khoá 50.000 lần)
+//   (2) Vượt 1 trong 2 ngưỡng (128 trường HOẶC 64 byte) lật listpack -&gt; hashtable vĩnh viễn (một chiều)
+//   (3) Nhìn số trường (--bigkeys) nhầm thủ phạm so với bộ nhớ thật (MEMORY USAGE SAMPLES 0 / --memkeys)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function extractMetric(infoText, field) {
+  const line = infoText.split(/&#92;r?&#92;n/).find((l) =&gt; l.startsWith(&#96;&#36;{field}:&#96;));
+  return line ? line.split(':')[1].trim() : 'N/A';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: 50,000 flat top-level string keys ===');
+    const N = 50_000;
+    const pipe = redis.pipeline();
+    for (let i = 0; i &lt; N; i++) {
+      pipe.set(&#96;labflow:iot:&#36;{i}&#96;, &#96;t:24.&#36;{i % 10}|ok&#96;);
+    }
+    await pipe.exec();
+    const infoFlat = await redis.info('memory');
+    console.log(&#96;DBSIZE: &#36;{await redis.dbsize()}&#96;);
+    console.log(&#96;used_memory_human: &#36;{extractMetric(infoFlat, 'used_memory_human')}&#96;);
+    console.log(&#96;used_memory_bytes: &#36;{extractMetric(infoFlat, 'used_memory')}&#96;);
+
+    console.log('&#92;n=== Bug 2: Two silent thresholds &amp; one-way promotion to hashtable ===');
+    await redis.flushdb();
+    const [, maxEntriesStr] = await redis.config('GET', 'hash-max-listpack-entries');
+    const maxEntries = Number(maxEntriesStr);
+    // Ngưỡng 1: vượt quá hash-max-listpack-entries (mặc định 512 -&gt; nạp 513 trường)
+    const entriesArgs = [];
+    for (let i = 0; i &lt; maxEntries + 1; i++) entriesArgs.push(&#96;s:&#36;{i}&#96;, &#96;&#36;{i}&#96;);
+    await redis.hset('labflow:bucket:over_entries', ...entriesArgs);
+    // Ngưỡng 2: chỉ 1 trường nhưng giá trị dài 80 byte (&gt; 64 byte)
+    await redis.hset('labflow:bucket:over_value', 'url', 'x'.repeat(80));
+
+    const enc1 = await redis.object('ENCODING', 'labflow:bucket:over_entries');
+    const mem1 = await redis.memory('USAGE', 'labflow:bucket:over_entries', 'SAMPLES', 0);
+    const enc2 = await redis.object('ENCODING', 'labflow:bucket:over_value');
+    const mem2 = await redis.memory('USAGE', 'labflow:bucket:over_value', 'SAMPLES', 0);
+    console.log(&#96;over_entries (&#36;{maxEntries + 1} fields, limit=&#36;{maxEntries}): encoding=&#36;{enc1}, memory=&#36;{mem1} bytes&#96;);
+    console.log(&#96;over_value   (1 field, 80B, limit=64): encoding=&#36;{enc2}, memory=&#36;{mem2} bytes&#96;);
+
+    // Thử xoá bớt về chỉ còn 9 trường — hashtable KHÔNG BAO GIỜ tự quay về listpack!
+    const delFields = [];
+    for (let i = 9; i &lt; maxEntries + 1; i++) delFields.push(&#96;s:&#36;{i}&#96;);
+    await redis.hdel('labflow:bucket:over_entries', ...delFields);
+    const encAfterDel = await redis.object('ENCODING', 'labflow:bucket:over_entries');
+    console.log(&#96;After HDEL down to &#36;{await redis.hlen('labflow:bucket:over_entries')} fields: encoding=&#36;{encAfterDel} (STILL hashtable!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Field count (--bigkeys) vs real RAM (--memkeys / MEMORY USAGE) ===');
+    const manySmall = [];
+    for (let i = 0; i &lt; 500; i++) manySmall.push(&#96;c:&#36;{i}&#96;, String(i));
+    await redis.hset('labflow:hash:many_tiny', ...manySmall);
+    const fewHuge = [];
+    for (let i = 0; i &lt; 10; i++) fewHuge.push(&#96;blob:&#36;{i}&#96;, 'A'.repeat(20_000));
+    await redis.hset('labflow:hash:few_huge', ...fewHuge);
+
+    console.log(&#96;many_tiny: HLEN=&#36;{await redis.hlen('labflow:hash:many_tiny')}, MEMORY=&#36;{await redis.memory('USAGE', 'labflow:hash:many_tiny', 'SAMPLES', 0)} bytes&#96;);
+    console.log(&#96;few_huge : HLEN=&#36;{await redis.hlen('labflow:hash:few_huge')}, MEMORY=&#36;{await redis.memory('USAGE', 'labflow:hash:few_huge', 'SAMPLES', 0)} bytes&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-encoding-bucketing-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 2: 02-encoding-bucketing-fixed.mjs
+// Hoàn thành TODO 1–4 để cắt mạnh RAM cho 50.000 cảm biến IoT bằng mẹo chia gáo (bucketing)
+// và kiểm toán bộ nhớ bằng MEMORY USAGE SAMPLES 0 + MEMORY DOCTOR.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const BUCKET_SIZE = 100; // TODO: giữ luôn &lt; hash-max-listpack-entries (cả 128 lẫn mặc định 512)
+
+function bucketKey(id) {
+  // TODO 2: trả về &#96;labflow:iot:b:&#36;{Math.floor(id / BUCKET_SIZE)}&#96;
+  return &#96;labflow:iot:&#36;{id}&#96;;
+}
+
+function bucketField(id) {
+  // TODO 2: trả về String(id % BUCKET_SIZE)
+  return 'v';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Đọc ngưỡng hiện tại bằng CONFIG GET hash-max-listpack-entries và hash-max-listpack-value.
+
+    // TODO 2: Nạp 50.000 cảm biến (giá trị &#96;t:24.&#36;{i % 10}|ok&#96;) bằng hai cách:
+    //   (a) 50.000 khoá SET phẳng &#96;labflow:iot:&#36;{i}&#96;
+    //   (b) chia gáo 100 cảm biến/hash dùng bucketKey(i) / bucketField(i)
+    // Đo used_memory, DBSIZE, OBJECT ENCODING labflow:iot:b:0 và tính tỉ lệ tiết kiệm RAM (x lần).
+    // Đọc thử 1 cảm biến (id = 42317) để xác nhận tra cứu ngược trả về "t:24.7|ok".
+
+    // TODO 3: Trước hết tạo hash bị lật sang hashtable:
+    //   HSET labflow:bucket:promoted s:1 ok s:2 ok s:bad &lt;chuỗi 100 byte, vd 'x'.repeat(100)&gt;
+    // Đo OBJECT ENCODING và MEMORY USAGE SAMPLES 0 trước khi sửa; sau đó lọc các trường gọn
+    // (Buffer.byteLength(v) &lt;= 64), ghi sang khoá tạm &#96;labflow:bucket:promoted:rebuild&#96; rồi RENAME đè khoá cũ,
+    // và đo lại để xác nhận đã quay về listpack (còn 2 trường sạch).
+
+    // TODO 4: Tạo thêm hai hash mẫu để đối chiếu HLEN với RAM thật:
+    //   - labflow:hash:many_tiny: 500 trường (c:0..c:499, giá trị '0'..'499')
+    //   - labflow:hash:few_huge : 10 trường (blob:0..blob:9, mỗi giá trị 'A'.repeat(20_000))
+    // Xếp hạng ['labflow:iot:b:0', 'labflow:hash:many_tiny', 'labflow:hash:few_huge'] theo
+    // MEMORY USAGE ... SAMPLES 0 (giống --memkeys -&gt; few_huge đứng #1), rồi gọi MEMORY DOCTOR
+    // và đọc used_memory_overhead + mem_fragmentation_ratio từ INFO memory.
+
+    console.log('TODO: complete Tasks 2.1–2.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-modeling-objects.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 3: 03-modeling-objects.mjs
+// Luyện Bài 5.3: đo 3 cách lưu cùng một đối tượng (JSON / Hash / khoá rời),
+// áp 3 câu hỏi quyết định, làm phẳng đối tượng lồng nhau và chuẩn hoá tên khoá.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// Dữ liệu mẫu Step 1 (6 trường -&gt; JSON ~111 byte):
+const PROFILE = {
+  id: '1042',
+  name: 'Cuong',
+  email: 'c@example.com',
+  plan: 'pro',
+  bio: 'Backend student at FPTU',
+  logins: '37',
+};
+
+// 5 thực thể thật của LabFlow và kết quả mong đợi cho Step 2:
+// Các trường của workload: { partialRead, partialWrite, perFieldTtl, deepNested, isArray, redisVersion }
+const CASES = [
+  { name: 'User session (token expires separately, Redis 7.4)', input: { partialRead: true, partialWrite: true, perFieldTtl: true, deepNested: false, isArray: false, redisVersion: 7.4 }, expected: 'hash_with_hexpire' },
+  { name: 'User session on legacy Redis 7.0', input: { partialRead: true, partialWrite: true, perFieldTtl: true, deepNested: false, isArray: false, redisVersion: 7.0 }, expected: 'split_keys' },
+  { name: 'Immutable 3-level nested syllabus cache (whole GET)', input: { partialRead: false, partialWrite: false, perFieldTtl: false, deepNested: true, isArray: false, redisVersion: 7.4 }, expected: 'json_string' },
+  { name: 'Lab room status (worker updates temp, admin updates status)', input: { partialRead: true, partialWrite: true, perFieldTtl: false, deepNested: false, isArray: false, redisVersion: 7.4 }, expected: 'hash' },
+  { name: 'Room equipment tag list', input: { partialRead: false, partialWrite: true, perFieldTtl: false, deepNested: false, isArray: true, redisVersion: 7.4 }, expected: 'separate_set_or_list' },
+];
+
+// Dữ liệu phòng A101 cho Step 3:
+const ROOM_SPECS = { cpu: 'i7-13700', ramGb: 32, gpu: 'RTX4060' };
+const ROOM_TAGS = ['iot', 'soldering', 'oscilloscope'];
+
+function chooseObjectModel(workload) {
+  // TODO 2: Cài đặt bảng quyết định dùng 6 trường của workload:
+  //   { partialRead, partialWrite, perFieldTtl, deepNested, isArray, redisVersion }
+  //   - Nếu isArray: 'separate_set_or_list'
+  //   - Nếu perFieldTtl: redisVersion &gt;= 7.4 -&gt; 'hash_with_hexpire', ngược lại -&gt; 'split_keys'
+  //   - Nếu deepNested &amp;&amp; !partialWrite: 'json_string'
+  //   - Nếu partialWrite || partialRead: 'hash'
+  //   - Mặc định (đọc nguyên khối, ghi nguyên khối): 'json_string'
+  return 'TODO';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Lưu PROFILE theo 3 cách:
+    //   A) JSON string: labflow:u:json:1042 (JSON.stringify(PROFILE))
+    //   B) Hash:        labflow:u:hash:1042
+    //   C) Split keys:  labflow:u:split:1042:{id,name,email,plan,bio,logins}
+    // Đo OBJECT ENCODING và tổng MEMORY USAGE ... SAMPLES 0 của từng cách.
+    // Sau đó HSET bio thành 'B'.repeat(90) trên bản Hash để thấy nó lật sang hashtable.
+
+    // TODO 2: Chạy chooseObjectModel(c.input) trên cả 5 ca trong CASES,
+    // so sánh với c.expected và in allMatched=true.
+
+    // TODO 3: Trên labflow:room:A101, lưu name='IoT Lab A101' cùng ROOM_SPECS theo hai cách:
+    //   Cách 1: tên trường dấu chấm (specs.cpu, specs.ramGb, specs.gpu) -&gt; cập nhật nguyên tử
+    //           specs.ramGb từ '32' lên '64', quét tên trường bằng HSCAN MATCH "specs.*" NOVALUES và đọc HMGET.
+    //   Cách 2: trường specs_json lưu JSON.stringify(ROOM_SPECS) (giữ nguyên ramGb=32 để đối chiếu).
+    //   Và lưu mảng ROOM_TAGS vào Set riêng labflow:room:A101:tags (kiểm SISMEMBER 'iot' và SCARD).
+
+    // TODO 4: Tạo bộ khoá theo chuẩn type:id:aspect + di trú v2 + khoá tạm:
+    //   - Hash labflow:user:1042 (name='Cuong')
+    //   - Hash labflow:user:1042:prefs (theme='dark')
+    //   - Set  labflow:user:1042:roles ('student', 'lab_monitor')
+    //   - Hash labflow:user:v2:1042 (fullName='Thai Cuong', schema='2')
+    //   - String tmp:export:99 ('in-progress', EX 300)
+    // Quét bằng SCAN 0 MATCH "labflow:user:1042*" và kiểm EXISTS v2 + TTL tmp:export:99.
+
+    console.log('TODO: complete Tasks 3.1–3.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-hexpire-field-ttl-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 4: 04-hexpire-field-ttl-buggy.mjs
+// Tái hiện 3 lỗi hay gặp nhất với HEXPIRE (Redis 7.4+, Bài 5.4):
+//   (1) Quên mệnh đề bắt buộc FIELDS &lt;numfields&gt;
+//   (2) Dùng HEXPIRE -1 (lỗi cú pháp) hoặc HEXPIRE 0 để "gỡ TTL" -&gt; XOÁ NGAY trường (mã trả về 2!)
+//   (3) Gộp mã trả về HTTL -1 (tồn tại, sống mãi) và -2 (không có trường) làm một
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    const key = 'labflow:sess:buggy';
+    await redis.hset(key, 'user', '1042', 'token', 'tok_abc', 'csrf', 'csrf_xyz');
+    await redis.hexpire(key, 600, 'FIELDS', 1, 'token');
+
+    console.log('=== Bug 1: Missing mandatory FIELDS clause ===');
+    try {
+      await redis.call('HEXPIRE', key, 300, 'csrf');
+    } catch (err) {
+      console.log(&#96;HEXPIRE without FIELDS threw: &#36;{err.message}&#96;);
+    }
+
+    console.log('&#92;n=== Bug 2: Trying -1 or 0 to "disable TTL" instead of HPERSIST ===');
+    try {
+      await redis.hexpire(key, -1, 'FIELDS', 1, 'token');
+    } catch (err) {
+      console.log(&#96;HEXPIRE -1 threw: &#36;{err.message}&#96;);
+    }
+    const delCode = await redis.hexpire(key, 0, 'FIELDS', 1, 'token');
+    const stillThere = await redis.hexists(key, 'token');
+    console.log(&#96;HEXPIRE 0 returned: [&#36;{delCode.join(', ')}] (2 = deleted immediately!)&#96;);
+    console.log(&#96;HEXISTS token after HEXPIRE 0: &#36;{stillThere} (LOST!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Conflating HTTL -1 (no TTL) and -2 (missing field) ===');
+    const ttls = await redis.httl(key, 'FIELDS', 2, 'user', 'nosuch');
+    console.log(&#96;HTTL [user, nosuch] = [&#36;{ttls.join(', ')}]&#96;);
+    for (const [name, val] of [['user', ttls[0]], ['nosuch', ttls[1]]]) {
+      // Lỗi: coi mọi số &lt; 0 là "thiếu trường"
+      const status = val &lt; 0 ? 'MISSING_OR_EXPIRED' : &#96;expires in &#36;{val}s&#96;;
+      console.log(&#96;  buggy check(&#36;{name}) =&gt; &#36;{status}&#96;);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-hexpire-field-ttl-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 4: 04-hexpire-field-ttl-fixed.mjs
+// Hoàn thành TODO 1–4 để làm chủ HEXPIRE (Redis 7.4+): kiểm phiên bản, đọc đủ 5 mã trả về,
+// đón sự kiện hexpired khi trường cuối biến mất, và áp dụng 3 khuôn thực tế.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function assertRedisSupportsHexpire(redis) {
+  // TODO 1: Đọc INFO server, tách dòng redis_version (major.minor),
+  // ném lỗi ngay khi khởi động nếu &lt; 7.4 để tránh lỗi fail-open lúc chạy thật.
+  return '0.0.0';
+}
+
+function classifyHttl(code) {
+  // TODO 2: Tách rõ -2 ('missing'), -1 ('persistent'), &gt;= 0 ('expiring')
+  return 'unknown';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Gọi assertRedisSupportsHexpire(redis)
+
+    // TODO 2: Trên labflow:sess:s1 (user, token, csrf, temp):
+    //   - HEXPIRE token 1800s, csrf 600s -&gt; kiểm OBJECT ENCODING (listpackex)
+    //   - Thử điều kiện (chỉ 1 cờ mỗi lệnh): HEXPIRE NX trên token (mã 0),
+    //     HEXPIRE GT 3600s (mã 1), HEXPIRE GT 100s (mã 0), HEXPIRE GT trên user không TTL (mã 0)
+    //   - Thử HEXPIRE trên trường không tồn tại (mã -2), khoá không tồn tại (mã -2) và khoá sai kiểu (WRONGTYPE)
+    //   - Thử HEXPIRE 0 trên temp (mã 2 -&gt; xoá ngay, HEXISTS=0)
+    //   - Dùng HPERSIST trên csrf (mã 1) rồi kiểm HTTL trả -1; phân loại đủ bằng classifyHttl().
+
+    // TODO 3: Bật notify-keyspace-events KEAg, lắng nghe __keyevent@0__:* trên kết nối riêng,
+    // đặt HPEXPIRE 200ms cho trường duy nhất của labflow:ephemeral, đợi 450ms -&gt;
+    // xác nhận bắt được CẢ 'hexpired' (tên trường) LẪN 'del' (tên khoá) và EXISTS=0, TYPE=none.
+
+    // TODO 4: Dựng 3 khuôn mới mở khoá bởi 7.4:
+    //   (a) Bộ đệm chia gáo labflow:cache:b:0 có 2 mục với TTL độc lập (300s và 60s)
+    //   (b) Gáo rate-limit tự dọn: HINCRBY + HEXPIRE 120 NX
+    //   (c) Cờ tính năng có hạn tuyệt đối: HEXPIREAT + HEXPIRETIME.
+
+    console.log('TODO: complete Tasks 4.1–4.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-hash-patterns-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 5: 05-hash-patterns-buggy.mjs
+// Tái hiện 4 lỗi ẩn trong 4 khuôn Hash thực tế (Bài 5.5) trên LabFlow:
+//   (1) Kho phiên thiếu chỉ mục ngược -&gt; không thu hồi được toàn bộ thiết bị khi đổi mật khẩu
+//   (2) Giỏ mượn thiết bị dùng HINCRBY trừ quá tay -&gt; số lượng xuống âm (-4)!
+//   (3) Hash thống kê theo ngày nhận chiều URL do người dùng sinh -&gt; phình quá 128 thành hashtable
+//   (4) Bộ nạp cấu hình đọc raw.signupsOpen trực tiếp ("false" là truthy!) và hỏng khi Redis rỗng
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Session without reverse index cannot revokeAll ===');
+    await redis.hset('labflow:sess:s-laptop', 'user', '1042', 'ip', '10.0.0.1');
+    await redis.hset('labflow:sess:s-phone', 'user', '1042', 'ip', '10.0.0.2');
+    const reverseIndexExists = await redis.exists('labflow:user:1042:sessions');
+    console.log(&#96;Reverse index labflow:user:1042:sessions exists? &#36;{reverseIndexExists} (must SCAN whole DB to logout all!)&#96;);
+
+    console.log('&#92;n=== Bug 2: Borrow cart HINCRBY goes negative ===');
+    await redis.hincrby('labflow:cart:1042', 'kit:arduino', 2);
+    await redis.hincrby('labflow:cart:1042', 'kit:oscilloscope', 1);
+    await redis.hincrby('labflow:cart:1042', 'kit:oscilloscope', -5);
+    console.log('Buggy cart state:', JSON.stringify(await redis.hgetall('labflow:cart:1042')));
+
+    console.log('&#92;n=== Bug 3: Unbounded user-supplied dimension blows up daily stats hash ===');
+    const statsKey = 'labflow:stats:2026-12-06';
+    const pipe = redis.pipeline();
+    pipe.hincrby(statsKey, 'bookings', 10);
+    for (let i = 0; i &lt; 600; i++) {
+      // Lỗi: ghép đường dẫn/query tuỳ ý của người dùng làm tên trường Hash (&gt; 512 trường!)
+      pipe.hincrby(statsKey, &#96;path:/rooms?search=user_q_&#36;{i}&#96;, 1);
+    }
+    await pipe.exec();
+    console.log(&#96;Daily stats HLEN=&#36;{await redis.hlen(statsKey)}, encoding=&#36;{await redis.object('ENCODING', statsKey)} (exploded out of listpack!)&#96;);
+
+    console.log('&#92;n=== Bug 4: Config hash reads "false" as truthy &amp; fails on empty Redis ===');
+    await redis.hset('labflow:config:app', 'signupsOpen', 'false', 'maxUploadMb', '25');
+    const raw = await redis.hgetall('labflow:config:app');
+    console.log(&#96;if (raw.signupsOpen) on "false" =&gt; &#36;{Boolean(raw.signupsOpen)} (WRONG: signups appear OPEN!)&#96;);
+    await redis.del('labflow:config:app');
+    const emptyRaw = await redis.hgetall('labflow:config:app');
+    console.log(&#96;On empty Redis: Number(emptyRaw.maxUploadMb) =&gt; &#36;{Number(emptyRaw.maxUploadMb)} (NaN breaks upload guard!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-hash-patterns-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 5: 05-hash-patterns-fixed.mjs
+// Hoàn thành TODO 1–4 để dựng 4 khuôn Hash chuẩn production cho LabFlow (Bài 5.5).
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// Script Lua ngắn (chép nguyên dùng cho TODO 2; cơ chế Lua sẽ học kỹ ở Chương 7):
+// Cộng/trừ nguyên tử bằng HINCRBY; nếu kết quả &lt;= 0 thì HDEL ngay và trả về 0.
+const CART_ADJUST_LUA = &#96;
+local q = redis.call('HINCRBY', KEYS[1], ARGV[1], tonumber(ARGV[2]))
+if q &lt;= 0 then
+  redis.call('HDEL', KEYS[1], ARGV[1])
+  return 0
+end
+return q
+&#96;;
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1 (Kho phiên thu hồi được):
+    //   - createSession(userId, ip): MULTI HSET + EXPIRE 1800 + SADD user:&lt;id&gt;:sessions sid + EXPIRE 86400
+    //     và đặt HEXPIRE 900s cho trường csrf bên trong phiên.
+    //   - readSession(sid): MULTI HMGET (user, ip) + EXPIRE 1800 (hạn trượt - sliding expiry).
+    //   - revokeAll(userId): SMEMBERS -&gt; DEL mọi khoá sess:&lt;sid&gt; + DEL chỉ mục ngược.
+
+    // TODO 2 (Giỏ mượn thiết bị an toàn hai tab, không bao giờ xuống âm):
+    //   - Chạy song song redis.eval(CART_ADJUST_LUA, 1, cartKey, ...) cho 2 kit khác nhau
+    //     (kit:arduino +2, kit:oscilloscope +1) -&gt; cả 2 cùng sống.
+    //   - Dùng tiếp CART_ADJUST_LUA ở trên (chép nguyên, học kỹ Lua ở Chương 7) để trừ -5 khỏi
+    //     kit:oscilloscope (đang là 1) -&gt; trả về 0 và tự HDEL thay vì thành -4; đặt EXPIRE 7 ngày (604800s).
+
+    // TODO 3 (Hash bộ đếm phân tích theo ngày có trần):
+    //   - Chỉ cho phép danh sách chiều cố định (bookings, checkins, type:iot, type:ai, deposit_vnd).
+    //   - Dùng HINCRBY / HINCRBYFLOAT + EXPIRE ... NX 90 ngày; từ chối chiều lạ path:*;
+    //     xác nhận OBJECT ENCODING là listpack và HGETALL an toàn.
+
+    // TODO 4 (Cấu hình nạp nóng không cần deploy):
+    //   - loadConfig(): mặc định nằm trong mã (maxUploadMb: 25, signupsOpen: false),
+    //     ép boolean bằng === '1', chạy tốt kể cả khi Redis rỗng.
+    //   - Bật notify-keyspace-events Kh, lắng nghe __keyspace@0__:labflow:config:app trên kết nối riêng
+    //     redis.duplicate() -&gt; khi HSET đổi cấu hình, bộ nhớ đệm tự cập nhật;
+    //     kèm hàm nạp lại định kỳ (fallback) xử lý trường hợp lỡ sự kiện Pub/Sub.
+
+    console.log('TODO: complete Tasks 5.1–5.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 6 (2 giờ sáng): 06-incident-pr-audit.mjs
+// Một đồng đội vừa mở PR cho dịch vụ "Cấu hình &amp; cờ thiết bị LabFlow".
+// Test đơn vị nhỏ đều xanh, nhưng lên staging lộ ra 4 lỗi âm thầm thuộc Chương 5.
+// Hãy chạy tệp này để xem 4 kiểm chứng đỏ, chẩn đoán bằng Redis, rồi sửa cho xanh cả 4!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function runStagingPR(redis) {
+  // --- Nhóm A (Bài 5.1): đọc cờ bảo trì từ Hash ---
+  await redis.hset('labflow:pr:cfg', 'maintenanceMode', 'false');
+  const rawCfg = await redis.hgetall('labflow:pr:cfg');
+  const maintenanceOn = Boolean(rawCfg.maintenanceMode); // LỖI 1
+
+  // --- Nhóm B (Bài 5.2): chia gáo 128 mục + lưu ghi chú 90 ký tự ---
+  const BUCKET = 128; // LỖI 2a: sát ngưỡng, lố 1 mục hoặc giá trị &gt; 64B là lật hashtable
+  const bKey = &#96;labflow:pr:dev:b:&#36;{Math.floor(10 / BUCKET)}&#96;;
+  await redis.hset(bKey, '10', 'note:' + 'z'.repeat(85)); // LỖI 2b: &gt; 64 byte
+  const bEnc = await redis.object('ENCODING', bKey);
+
+  // --- Nhóm C (Bài 5.4): gỡ TTL bằng HEXPIRE 0 (nghĩ 0 = không giới hạn) và gộp HTTL -1/-2 ---
+  const sessKey = 'labflow:pr:sess:99';
+  await redis.hset(sessKey, 'user', '1042', 'pin', '9999');
+  await redis.hexpire(sessKey, 600, 'FIELDS', 1, 'pin');
+  await redis.hexpire(sessKey, 0, 'FIELDS', 1, 'pin'); // LỖI 3a: 0 giây XOÁ NGAY trường (mã 2)!
+  const pinExists = await redis.hexists(sessKey, 'pin');
+  const [userTtl] = await redis.httl(sessKey, 'FIELDS', 1, 'user');
+  const userState = userTtl &lt; 0 ? 'missing' : 'active'; // LỖI 3b: -1 là sống mãi, không phải missing!
+
+  // --- Nhóm D (Bài 5.5): hash thống kê nhận chiều tuỳ ý (&gt; 512 trường) + phiên không có chỉ mục ngược ---
+  const statsKey = 'labflow:pr:stats:2026-12-06';
+  const pipe = redis.pipeline();
+  for (let i = 0; i &lt; 600; i++) pipe.hincrby(statsKey, &#96;ref:https://site.test/p/&#36;{i}&#96;, 1); // LỖI 4a
+  await pipe.exec();
+  const statsEnc = await redis.object('ENCODING', statsKey);
+  const reverseIdxTtl = await redis.ttl('labflow:pr:user:1042:sessions'); // LỖI 4b: chưa tạo &amp; chưa đặt TTL
+
+  return { maintenanceOn, bEnc, pinExists, userState, statsEnc, reverseIdxTtl };
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    const res = await runStagingPR(redis);
+    const checks = [
+      ['Check 1 (5.1 boolean string)', res.maintenanceOn === false, &#96;maintenanceOn=&#36;{res.maintenanceOn}&#96;],
+      ['Check 2 (5.2 bucket listpack)', res.bEnc === 'listpack', &#96;encoding=&#36;{res.bEnc}&#96;],
+      ['Check 3 (5.4 HPERSIST &amp; HTTL)', res.pinExists === 1 &amp;&amp; res.userState === 'persistent', &#96;pinExists=&#36;{res.pinExists}, userState=&#36;{res.userState}&#96;],
+      ['Check 4 (5.5 bounded stats + rev index TTL)', res.statsEnc === 'listpack' &amp;&amp; res.reverseIdxTtl &gt; 0, &#96;statsEnc=&#36;{res.statsEnc}, reverseIdxTtl=&#36;{res.reverseIdxTtl}&#96;],
+    ];
+    let passed = 0;
+    for (const [label, ok, detail] of checks) {
+      if (ok) passed++;
+      console.log(&#96;[&#36;{ok ? 'PASS' : 'FAIL'}] &#36;{label} -&gt; &#36;{detail}&#96;);
+    }
+    console.log(&#96;Audit result: &#36;{passed}/&#36;{checks.length} passed&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">Hash basics &amp; safety</span><span class="lz-d">Kill JSON lost updates, replace <code>HGETALL</code> with <code>HMGET</code>/<code>HSCAN NOVALUES</code>, centralize type parsing.</span></div>
@@ -1964,6 +2616,658 @@ redis-cli HTTL labflow:sess:s1 FIELDS 3 token csrf user</code></pre>
 ├── 05-hash-patterns-buggy.mjs         (Sự cố NV5 — phiên không thu hồi, giỏ -4, thống kê phình, lỗi config)
 ├── 05-hash-patterns-fixed.mjs         (Khung khởi đầu NV5 — TODO 1–4)
 └── 06-incident-pr-audit.mjs           (Kiểm toán PR 2h sáng NV6 — bắt &amp; sửa 4 lỗi âm thầm Chương 5)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch5/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-5 (10 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch5/ vừa tạo ở trên
+
+cat &gt; 01-hash-basics-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 1: 01-hash-basics-buggy.mjs
+// Tái hiện 3 lỗi kinh điển khi dùng JSON string và Hash ở LabFlow:
+//   (1) Đọc-sửa-ghi trên chuỗi JSON gây mất lần ghi (lost update) khi 2 yêu cầu chạy song song
+//   (2) HGETALL trên hash lớn 150.000 trường làm đứng máy chủ đơn luồng so với HMGET
+//   (3) Quên mọi giá trị Hash là chuỗi: "false" là truthy trong JS, chuỗi rỗng "" vẫn HEXISTS=1,
+//       và HINCRBY trên "true" ném lỗi ERR hash value is not an integer
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: JSON string read-modify-write lost update ===');
+    const key = 'labflow:user:1042:json';
+    await redis.set(key, JSON.stringify({ name: 'Cuong', bio: 'Initial bio', checkins: 10 }));
+
+    // Hai tiến trình cùng đọc snapshot cũ trước khi một trong hai kịp ghi lại
+    async function updateBio() {
+      const user = JSON.parse(await redis.get(key));
+      await new Promise((r) =&gt; setTimeout(r, 25)); // giả lập độ trễ mạng / xử lý
+      user.bio = 'SWP391 Node.js team';
+      await redis.set(key, JSON.stringify(user));
+    }
+    async function bumpCheckins() {
+      const user = JSON.parse(await redis.get(key));
+      await new Promise((r) =&gt; setTimeout(r, 10));
+      user.checkins += 1;
+      await redis.set(key, JSON.stringify(user));
+    }
+    await Promise.all([updateBio(), bumpCheckins()]);
+    const after = JSON.parse(await redis.get(key));
+    console.log(&#96;After concurrent JSON writes: bio="&#36;{after.bio}", checkins=&#36;{after.checkins} (expected 11!)&#96;);
+
+    console.log('&#92;n=== Bug 2: HGETALL on a 150,000-field hash vs HMGET ===');
+    const bigKey = 'labflow:legacy:audit_hash';
+    const pipe = redis.pipeline();
+    for (let i = 0; i &lt; 150_000; i += 1000) {
+      const args = [];
+      for (let j = i; j &lt; i + 1000; j++) {
+        args.push(&#96;f:&#36;{j}&#96;, &#96;val:&#36;{j}&#96;);
+      }
+      pipe.hset(bigKey, ...args);
+    }
+    await pipe.exec();
+    console.log(&#96;HLEN &#36;{bigKey}: &#36;{await redis.hlen(bigKey)}&#96;);
+
+    const t0 = performance.now();
+    const allFields = await redis.hgetall(bigKey);
+    const msAll = (performance.now() - t0).toFixed(2);
+
+    const t1 = performance.now();
+    const picked = await redis.hmget(bigKey, 'f:1', 'f:2', 'f:3');
+    const msPick = (performance.now() - t1).toFixed(2);
+    console.log(&#96;HGETALL returned &#36;{Object.keys(allFields).length} fields in &#36;{msAll} ms&#96;);
+    console.log(&#96;HMGET (3 fields) returned [&#36;{picked.join(', ')}] in &#36;{msPick} ms&#96;);
+
+    console.log('&#92;n=== Bug 3: Every Hash value is a string ===');
+    const cfgKey = 'labflow:room:A101:cfg';
+    await redis.hset(cfgKey, 'autoApprove', 'false', 'maxSeats', '30', 'note', '');
+    const raw = await redis.hgetall(cfgKey);
+    const buggyEnabled = Boolean(raw.autoApprove);
+    const noteExists = await redis.hexists(cfgKey, 'note');
+    console.log(&#96;raw.autoApprove = "&#36;{raw.autoApprove}" -&gt; if (raw.autoApprove) is &#36;{buggyEnabled} (WRONG!)&#96;);
+    console.log(&#96;raw.note = "&#36;{raw.note}" (falsy in JS: &#36;{!raw.note}), yet HEXISTS = &#36;{noteExists}&#96;);
+    try {
+      await redis.hincrby(cfgKey, 'autoApprove', 1);
+    } catch (err) {
+      console.log(&#96;HINCRBY on "false" threw: &#36;{err.message}&#96;);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-hash-basics-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 1: 01-hash-basics-fixed.mjs
+// Hoàn thành TODO 1–4 để sửa trọn 3 sự cố Bài 5.1 trên LabFlow.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function parseRoomConfig(raw) {
+  // TODO 4: Ép kiểu tập trung ở MỘT chỗ:
+  //   - autoApprove: raw.autoApprove === '1'
+  //   - maxSeats: Number(raw.maxSeats ?? 20)
+  //   - note: raw.note !== undefined ? raw.note : null (phân biệt chưa đặt vs chuỗi rỗng "")
+  //   - missingNote: raw.missingNote !== undefined ? raw.missingNote : null (trường không tồn tại -&gt; null)
+  // (Gọi HEXISTS trên cả 'note' lẫn 'missingNote' ở TODO 3 để so sánh.)
+  return raw;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Dùng Hash cho labflow:user:1042 (HSET khởi tạo name/bio/checkins),
+    // chạy song song HSET bio và HINCRBY checkins 1 → chứng minh không mất lần ghi nào.
+    // Thêm HSETNX cho trường 'tier' hai lần (lần 1 trả 1, lần 2 trả 0), HDEL trường tạm,
+    // kiểm HLEN và HSTRLEN trên bio.
+
+    // TODO 2: Tạo hash labflow:legacy:audit_hash 5.000 trường; đọc 3 trường bằng HMGET
+    // (không dùng HGETALL), duyệt đếm toàn bộ bằng HSCAN ... NOVALUES (Redis 7.4+),
+    // và lấy mẫu 3 trường khác nhau (HRANDFIELD +3) vs 4 trường có lặp (HRANDFIELD -4 WITHVALUES).
+
+    // TODO 3: Lưu cấu hình phòng labflow:room:A101:cfg với autoApprove='0', maxSeats='30',
+    // note='' (chuỗi rỗng); KHÔNG HSET trường missingNote.
+    // Dùng parseRoomConfig(raw) và gọi HEXISTS trên cả 'note' lẫn 'missingNote' để chứng minh:
+    //   autoApprove === false, maxSeats === 30, note === '' (HEXISTS=1) và missingNote === null (HEXISTS=0).
+
+    console.log('TODO: complete Tasks 1.1–1.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-encoding-bucketing-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 2: 02-encoding-bucketing-buggy.mjs
+// Tái hiện 3 bẫy bộ nhớ &amp; mã hoá Hash ở Bài 5.2:
+//   (1) 50.000 cảm biến IoT lưu thành 50.000 khoá cấp cao nhất (trả chi phí khoá 50.000 lần)
+//   (2) Vượt 1 trong 2 ngưỡng (128 trường HOẶC 64 byte) lật listpack -&gt; hashtable vĩnh viễn (một chiều)
+//   (3) Nhìn số trường (--bigkeys) nhầm thủ phạm so với bộ nhớ thật (MEMORY USAGE SAMPLES 0 / --memkeys)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function extractMetric(infoText, field) {
+  const line = infoText.split(/&#92;r?&#92;n/).find((l) =&gt; l.startsWith(&#96;&#36;{field}:&#96;));
+  return line ? line.split(':')[1].trim() : 'N/A';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: 50,000 flat top-level string keys ===');
+    const N = 50_000;
+    const pipe = redis.pipeline();
+    for (let i = 0; i &lt; N; i++) {
+      pipe.set(&#96;labflow:iot:&#36;{i}&#96;, &#96;t:24.&#36;{i % 10}|ok&#96;);
+    }
+    await pipe.exec();
+    const infoFlat = await redis.info('memory');
+    console.log(&#96;DBSIZE: &#36;{await redis.dbsize()}&#96;);
+    console.log(&#96;used_memory_human: &#36;{extractMetric(infoFlat, 'used_memory_human')}&#96;);
+    console.log(&#96;used_memory_bytes: &#36;{extractMetric(infoFlat, 'used_memory')}&#96;);
+
+    console.log('&#92;n=== Bug 2: Two silent thresholds &amp; one-way promotion to hashtable ===');
+    await redis.flushdb();
+    const [, maxEntriesStr] = await redis.config('GET', 'hash-max-listpack-entries');
+    const maxEntries = Number(maxEntriesStr);
+    // Ngưỡng 1: vượt quá hash-max-listpack-entries (mặc định 512 -&gt; nạp 513 trường)
+    const entriesArgs = [];
+    for (let i = 0; i &lt; maxEntries + 1; i++) entriesArgs.push(&#96;s:&#36;{i}&#96;, &#96;&#36;{i}&#96;);
+    await redis.hset('labflow:bucket:over_entries', ...entriesArgs);
+    // Ngưỡng 2: chỉ 1 trường nhưng giá trị dài 80 byte (&gt; 64 byte)
+    await redis.hset('labflow:bucket:over_value', 'url', 'x'.repeat(80));
+
+    const enc1 = await redis.object('ENCODING', 'labflow:bucket:over_entries');
+    const mem1 = await redis.memory('USAGE', 'labflow:bucket:over_entries', 'SAMPLES', 0);
+    const enc2 = await redis.object('ENCODING', 'labflow:bucket:over_value');
+    const mem2 = await redis.memory('USAGE', 'labflow:bucket:over_value', 'SAMPLES', 0);
+    console.log(&#96;over_entries (&#36;{maxEntries + 1} fields, limit=&#36;{maxEntries}): encoding=&#36;{enc1}, memory=&#36;{mem1} bytes&#96;);
+    console.log(&#96;over_value   (1 field, 80B, limit=64): encoding=&#36;{enc2}, memory=&#36;{mem2} bytes&#96;);
+
+    // Thử xoá bớt về chỉ còn 9 trường — hashtable KHÔNG BAO GIỜ tự quay về listpack!
+    const delFields = [];
+    for (let i = 9; i &lt; maxEntries + 1; i++) delFields.push(&#96;s:&#36;{i}&#96;);
+    await redis.hdel('labflow:bucket:over_entries', ...delFields);
+    const encAfterDel = await redis.object('ENCODING', 'labflow:bucket:over_entries');
+    console.log(&#96;After HDEL down to &#36;{await redis.hlen('labflow:bucket:over_entries')} fields: encoding=&#36;{encAfterDel} (STILL hashtable!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Field count (--bigkeys) vs real RAM (--memkeys / MEMORY USAGE) ===');
+    const manySmall = [];
+    for (let i = 0; i &lt; 500; i++) manySmall.push(&#96;c:&#36;{i}&#96;, String(i));
+    await redis.hset('labflow:hash:many_tiny', ...manySmall);
+    const fewHuge = [];
+    for (let i = 0; i &lt; 10; i++) fewHuge.push(&#96;blob:&#36;{i}&#96;, 'A'.repeat(20_000));
+    await redis.hset('labflow:hash:few_huge', ...fewHuge);
+
+    console.log(&#96;many_tiny: HLEN=&#36;{await redis.hlen('labflow:hash:many_tiny')}, MEMORY=&#36;{await redis.memory('USAGE', 'labflow:hash:many_tiny', 'SAMPLES', 0)} bytes&#96;);
+    console.log(&#96;few_huge : HLEN=&#36;{await redis.hlen('labflow:hash:few_huge')}, MEMORY=&#36;{await redis.memory('USAGE', 'labflow:hash:few_huge', 'SAMPLES', 0)} bytes&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-encoding-bucketing-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 2: 02-encoding-bucketing-fixed.mjs
+// Hoàn thành TODO 1–4 để cắt mạnh RAM cho 50.000 cảm biến IoT bằng mẹo chia gáo (bucketing)
+// và kiểm toán bộ nhớ bằng MEMORY USAGE SAMPLES 0 + MEMORY DOCTOR.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const BUCKET_SIZE = 100; // TODO: giữ luôn &lt; hash-max-listpack-entries (cả 128 lẫn mặc định 512)
+
+function bucketKey(id) {
+  // TODO 2: trả về &#96;labflow:iot:b:&#36;{Math.floor(id / BUCKET_SIZE)}&#96;
+  return &#96;labflow:iot:&#36;{id}&#96;;
+}
+
+function bucketField(id) {
+  // TODO 2: trả về String(id % BUCKET_SIZE)
+  return 'v';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Đọc ngưỡng hiện tại bằng CONFIG GET hash-max-listpack-entries và hash-max-listpack-value.
+
+    // TODO 2: Nạp 50.000 cảm biến (giá trị &#96;t:24.&#36;{i % 10}|ok&#96;) bằng hai cách:
+    //   (a) 50.000 khoá SET phẳng &#96;labflow:iot:&#36;{i}&#96;
+    //   (b) chia gáo 100 cảm biến/hash dùng bucketKey(i) / bucketField(i)
+    // Đo used_memory, DBSIZE, OBJECT ENCODING labflow:iot:b:0 và tính tỉ lệ tiết kiệm RAM (x lần).
+    // Đọc thử 1 cảm biến (id = 42317) để xác nhận tra cứu ngược trả về "t:24.7|ok".
+
+    // TODO 3: Trước hết tạo hash bị lật sang hashtable:
+    //   HSET labflow:bucket:promoted s:1 ok s:2 ok s:bad &lt;chuỗi 100 byte, vd 'x'.repeat(100)&gt;
+    // Đo OBJECT ENCODING và MEMORY USAGE SAMPLES 0 trước khi sửa; sau đó lọc các trường gọn
+    // (Buffer.byteLength(v) &lt;= 64), ghi sang khoá tạm &#96;labflow:bucket:promoted:rebuild&#96; rồi RENAME đè khoá cũ,
+    // và đo lại để xác nhận đã quay về listpack (còn 2 trường sạch).
+
+    // TODO 4: Tạo thêm hai hash mẫu để đối chiếu HLEN với RAM thật:
+    //   - labflow:hash:many_tiny: 500 trường (c:0..c:499, giá trị '0'..'499')
+    //   - labflow:hash:few_huge : 10 trường (blob:0..blob:9, mỗi giá trị 'A'.repeat(20_000))
+    // Xếp hạng ['labflow:iot:b:0', 'labflow:hash:many_tiny', 'labflow:hash:few_huge'] theo
+    // MEMORY USAGE ... SAMPLES 0 (giống --memkeys -&gt; few_huge đứng #1), rồi gọi MEMORY DOCTOR
+    // và đọc used_memory_overhead + mem_fragmentation_ratio từ INFO memory.
+
+    console.log('TODO: complete Tasks 2.1–2.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-modeling-objects.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 3: 03-modeling-objects.mjs
+// Luyện Bài 5.3: đo 3 cách lưu cùng một đối tượng (JSON / Hash / khoá rời),
+// áp 3 câu hỏi quyết định, làm phẳng đối tượng lồng nhau và chuẩn hoá tên khoá.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// Dữ liệu mẫu Step 1 (6 trường -&gt; JSON ~111 byte):
+const PROFILE = {
+  id: '1042',
+  name: 'Cuong',
+  email: 'c@example.com',
+  plan: 'pro',
+  bio: 'Backend student at FPTU',
+  logins: '37',
+};
+
+// 5 thực thể thật của LabFlow và kết quả mong đợi cho Step 2:
+// Các trường của workload: { partialRead, partialWrite, perFieldTtl, deepNested, isArray, redisVersion }
+const CASES = [
+  { name: 'User session (token expires separately, Redis 7.4)', input: { partialRead: true, partialWrite: true, perFieldTtl: true, deepNested: false, isArray: false, redisVersion: 7.4 }, expected: 'hash_with_hexpire' },
+  { name: 'User session on legacy Redis 7.0', input: { partialRead: true, partialWrite: true, perFieldTtl: true, deepNested: false, isArray: false, redisVersion: 7.0 }, expected: 'split_keys' },
+  { name: 'Immutable 3-level nested syllabus cache (whole GET)', input: { partialRead: false, partialWrite: false, perFieldTtl: false, deepNested: true, isArray: false, redisVersion: 7.4 }, expected: 'json_string' },
+  { name: 'Lab room status (worker updates temp, admin updates status)', input: { partialRead: true, partialWrite: true, perFieldTtl: false, deepNested: false, isArray: false, redisVersion: 7.4 }, expected: 'hash' },
+  { name: 'Room equipment tag list', input: { partialRead: false, partialWrite: true, perFieldTtl: false, deepNested: false, isArray: true, redisVersion: 7.4 }, expected: 'separate_set_or_list' },
+];
+
+// Dữ liệu phòng A101 cho Step 3:
+const ROOM_SPECS = { cpu: 'i7-13700', ramGb: 32, gpu: 'RTX4060' };
+const ROOM_TAGS = ['iot', 'soldering', 'oscilloscope'];
+
+function chooseObjectModel(workload) {
+  // TODO 2: Cài đặt bảng quyết định dùng 6 trường của workload:
+  //   { partialRead, partialWrite, perFieldTtl, deepNested, isArray, redisVersion }
+  //   - Nếu isArray: 'separate_set_or_list'
+  //   - Nếu perFieldTtl: redisVersion &gt;= 7.4 -&gt; 'hash_with_hexpire', ngược lại -&gt; 'split_keys'
+  //   - Nếu deepNested &amp;&amp; !partialWrite: 'json_string'
+  //   - Nếu partialWrite || partialRead: 'hash'
+  //   - Mặc định (đọc nguyên khối, ghi nguyên khối): 'json_string'
+  return 'TODO';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Lưu PROFILE theo 3 cách:
+    //   A) JSON string: labflow:u:json:1042 (JSON.stringify(PROFILE))
+    //   B) Hash:        labflow:u:hash:1042
+    //   C) Split keys:  labflow:u:split:1042:{id,name,email,plan,bio,logins}
+    // Đo OBJECT ENCODING và tổng MEMORY USAGE ... SAMPLES 0 của từng cách.
+    // Sau đó HSET bio thành 'B'.repeat(90) trên bản Hash để thấy nó lật sang hashtable.
+
+    // TODO 2: Chạy chooseObjectModel(c.input) trên cả 5 ca trong CASES,
+    // so sánh với c.expected và in allMatched=true.
+
+    // TODO 3: Trên labflow:room:A101, lưu name='IoT Lab A101' cùng ROOM_SPECS theo hai cách:
+    //   Cách 1: tên trường dấu chấm (specs.cpu, specs.ramGb, specs.gpu) -&gt; cập nhật nguyên tử
+    //           specs.ramGb từ '32' lên '64', quét tên trường bằng HSCAN MATCH "specs.*" NOVALUES và đọc HMGET.
+    //   Cách 2: trường specs_json lưu JSON.stringify(ROOM_SPECS) (giữ nguyên ramGb=32 để đối chiếu).
+    //   Và lưu mảng ROOM_TAGS vào Set riêng labflow:room:A101:tags (kiểm SISMEMBER 'iot' và SCARD).
+
+    // TODO 4: Tạo bộ khoá theo chuẩn type:id:aspect + di trú v2 + khoá tạm:
+    //   - Hash labflow:user:1042 (name='Cuong')
+    //   - Hash labflow:user:1042:prefs (theme='dark')
+    //   - Set  labflow:user:1042:roles ('student', 'lab_monitor')
+    //   - Hash labflow:user:v2:1042 (fullName='Thai Cuong', schema='2')
+    //   - String tmp:export:99 ('in-progress', EX 300)
+    // Quét bằng SCAN 0 MATCH "labflow:user:1042*" và kiểm EXISTS v2 + TTL tmp:export:99.
+
+    console.log('TODO: complete Tasks 3.1–3.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-hexpire-field-ttl-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 4: 04-hexpire-field-ttl-buggy.mjs
+// Tái hiện 3 lỗi hay gặp nhất với HEXPIRE (Redis 7.4+, Bài 5.4):
+//   (1) Quên mệnh đề bắt buộc FIELDS &lt;numfields&gt;
+//   (2) Dùng HEXPIRE -1 (lỗi cú pháp) hoặc HEXPIRE 0 để "gỡ TTL" -&gt; XOÁ NGAY trường (mã trả về 2!)
+//   (3) Gộp mã trả về HTTL -1 (tồn tại, sống mãi) và -2 (không có trường) làm một
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    const key = 'labflow:sess:buggy';
+    await redis.hset(key, 'user', '1042', 'token', 'tok_abc', 'csrf', 'csrf_xyz');
+    await redis.hexpire(key, 600, 'FIELDS', 1, 'token');
+
+    console.log('=== Bug 1: Missing mandatory FIELDS clause ===');
+    try {
+      await redis.call('HEXPIRE', key, 300, 'csrf');
+    } catch (err) {
+      console.log(&#96;HEXPIRE without FIELDS threw: &#36;{err.message}&#96;);
+    }
+
+    console.log('&#92;n=== Bug 2: Trying -1 or 0 to "disable TTL" instead of HPERSIST ===');
+    try {
+      await redis.hexpire(key, -1, 'FIELDS', 1, 'token');
+    } catch (err) {
+      console.log(&#96;HEXPIRE -1 threw: &#36;{err.message}&#96;);
+    }
+    const delCode = await redis.hexpire(key, 0, 'FIELDS', 1, 'token');
+    const stillThere = await redis.hexists(key, 'token');
+    console.log(&#96;HEXPIRE 0 returned: [&#36;{delCode.join(', ')}] (2 = deleted immediately!)&#96;);
+    console.log(&#96;HEXISTS token after HEXPIRE 0: &#36;{stillThere} (LOST!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Conflating HTTL -1 (no TTL) and -2 (missing field) ===');
+    const ttls = await redis.httl(key, 'FIELDS', 2, 'user', 'nosuch');
+    console.log(&#96;HTTL [user, nosuch] = [&#36;{ttls.join(', ')}]&#96;);
+    for (const [name, val] of [['user', ttls[0]], ['nosuch', ttls[1]]]) {
+      // Lỗi: coi mọi số &lt; 0 là "thiếu trường"
+      const status = val &lt; 0 ? 'MISSING_OR_EXPIRED' : &#96;expires in &#36;{val}s&#96;;
+      console.log(&#96;  buggy check(&#36;{name}) =&gt; &#36;{status}&#96;);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-hexpire-field-ttl-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 4: 04-hexpire-field-ttl-fixed.mjs
+// Hoàn thành TODO 1–4 để làm chủ HEXPIRE (Redis 7.4+): kiểm phiên bản, đọc đủ 5 mã trả về,
+// đón sự kiện hexpired khi trường cuối biến mất, và áp dụng 3 khuôn thực tế.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function assertRedisSupportsHexpire(redis) {
+  // TODO 1: Đọc INFO server, tách dòng redis_version (major.minor),
+  // ném lỗi ngay khi khởi động nếu &lt; 7.4 để tránh lỗi fail-open lúc chạy thật.
+  return '0.0.0';
+}
+
+function classifyHttl(code) {
+  // TODO 2: Tách rõ -2 ('missing'), -1 ('persistent'), &gt;= 0 ('expiring')
+  return 'unknown';
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1: Gọi assertRedisSupportsHexpire(redis)
+
+    // TODO 2: Trên labflow:sess:s1 (user, token, csrf, temp):
+    //   - HEXPIRE token 1800s, csrf 600s -&gt; kiểm OBJECT ENCODING (listpackex)
+    //   - Thử điều kiện (chỉ 1 cờ mỗi lệnh): HEXPIRE NX trên token (mã 0),
+    //     HEXPIRE GT 3600s (mã 1), HEXPIRE GT 100s (mã 0), HEXPIRE GT trên user không TTL (mã 0)
+    //   - Thử HEXPIRE trên trường không tồn tại (mã -2), khoá không tồn tại (mã -2) và khoá sai kiểu (WRONGTYPE)
+    //   - Thử HEXPIRE 0 trên temp (mã 2 -&gt; xoá ngay, HEXISTS=0)
+    //   - Dùng HPERSIST trên csrf (mã 1) rồi kiểm HTTL trả -1; phân loại đủ bằng classifyHttl().
+
+    // TODO 3: Bật notify-keyspace-events KEAg, lắng nghe __keyevent@0__:* trên kết nối riêng,
+    // đặt HPEXPIRE 200ms cho trường duy nhất của labflow:ephemeral, đợi 450ms -&gt;
+    // xác nhận bắt được CẢ 'hexpired' (tên trường) LẪN 'del' (tên khoá) và EXISTS=0, TYPE=none.
+
+    // TODO 4: Dựng 3 khuôn mới mở khoá bởi 7.4:
+    //   (a) Bộ đệm chia gáo labflow:cache:b:0 có 2 mục với TTL độc lập (300s và 60s)
+    //   (b) Gáo rate-limit tự dọn: HINCRBY + HEXPIRE 120 NX
+    //   (c) Cờ tính năng có hạn tuyệt đối: HEXPIREAT + HEXPIRETIME.
+
+    console.log('TODO: complete Tasks 4.1–4.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-hash-patterns-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 5: 05-hash-patterns-buggy.mjs
+// Tái hiện 4 lỗi ẩn trong 4 khuôn Hash thực tế (Bài 5.5) trên LabFlow:
+//   (1) Kho phiên thiếu chỉ mục ngược -&gt; không thu hồi được toàn bộ thiết bị khi đổi mật khẩu
+//   (2) Giỏ mượn thiết bị dùng HINCRBY trừ quá tay -&gt; số lượng xuống âm (-4)!
+//   (3) Hash thống kê theo ngày nhận chiều URL do người dùng sinh -&gt; phình quá 128 thành hashtable
+//   (4) Bộ nạp cấu hình đọc raw.signupsOpen trực tiếp ("false" là truthy!) và hỏng khi Redis rỗng
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Session without reverse index cannot revokeAll ===');
+    await redis.hset('labflow:sess:s-laptop', 'user', '1042', 'ip', '10.0.0.1');
+    await redis.hset('labflow:sess:s-phone', 'user', '1042', 'ip', '10.0.0.2');
+    const reverseIndexExists = await redis.exists('labflow:user:1042:sessions');
+    console.log(&#96;Reverse index labflow:user:1042:sessions exists? &#36;{reverseIndexExists} (must SCAN whole DB to logout all!)&#96;);
+
+    console.log('&#92;n=== Bug 2: Borrow cart HINCRBY goes negative ===');
+    await redis.hincrby('labflow:cart:1042', 'kit:arduino', 2);
+    await redis.hincrby('labflow:cart:1042', 'kit:oscilloscope', 1);
+    await redis.hincrby('labflow:cart:1042', 'kit:oscilloscope', -5);
+    console.log('Buggy cart state:', JSON.stringify(await redis.hgetall('labflow:cart:1042')));
+
+    console.log('&#92;n=== Bug 3: Unbounded user-supplied dimension blows up daily stats hash ===');
+    const statsKey = 'labflow:stats:2026-12-06';
+    const pipe = redis.pipeline();
+    pipe.hincrby(statsKey, 'bookings', 10);
+    for (let i = 0; i &lt; 600; i++) {
+      // Lỗi: ghép đường dẫn/query tuỳ ý của người dùng làm tên trường Hash (&gt; 512 trường!)
+      pipe.hincrby(statsKey, &#96;path:/rooms?search=user_q_&#36;{i}&#96;, 1);
+    }
+    await pipe.exec();
+    console.log(&#96;Daily stats HLEN=&#36;{await redis.hlen(statsKey)}, encoding=&#36;{await redis.object('ENCODING', statsKey)} (exploded out of listpack!)&#96;);
+
+    console.log('&#92;n=== Bug 4: Config hash reads "false" as truthy &amp; fails on empty Redis ===');
+    await redis.hset('labflow:config:app', 'signupsOpen', 'false', 'maxUploadMb', '25');
+    const raw = await redis.hgetall('labflow:config:app');
+    console.log(&#96;if (raw.signupsOpen) on "false" =&gt; &#36;{Boolean(raw.signupsOpen)} (WRONG: signups appear OPEN!)&#96;);
+    await redis.del('labflow:config:app');
+    const emptyRaw = await redis.hgetall('labflow:config:app');
+    console.log(&#96;On empty Redis: Number(emptyRaw.maxUploadMb) =&gt; &#36;{Number(emptyRaw.maxUploadMb)} (NaN breaks upload guard!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-hash-patterns-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 5: 05-hash-patterns-fixed.mjs
+// Hoàn thành TODO 1–4 để dựng 4 khuôn Hash chuẩn production cho LabFlow (Bài 5.5).
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// Script Lua ngắn (chép nguyên dùng cho TODO 2; cơ chế Lua sẽ học kỹ ở Chương 7):
+// Cộng/trừ nguyên tử bằng HINCRBY; nếu kết quả &lt;= 0 thì HDEL ngay và trả về 0.
+const CART_ADJUST_LUA = &#96;
+local q = redis.call('HINCRBY', KEYS[1], ARGV[1], tonumber(ARGV[2]))
+if q &lt;= 0 then
+  redis.call('HDEL', KEYS[1], ARGV[1])
+  return 0
+end
+return q
+&#96;;
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // TODO 1 (Kho phiên thu hồi được):
+    //   - createSession(userId, ip): MULTI HSET + EXPIRE 1800 + SADD user:&lt;id&gt;:sessions sid + EXPIRE 86400
+    //     và đặt HEXPIRE 900s cho trường csrf bên trong phiên.
+    //   - readSession(sid): MULTI HMGET (user, ip) + EXPIRE 1800 (hạn trượt - sliding expiry).
+    //   - revokeAll(userId): SMEMBERS -&gt; DEL mọi khoá sess:&lt;sid&gt; + DEL chỉ mục ngược.
+
+    // TODO 2 (Giỏ mượn thiết bị an toàn hai tab, không bao giờ xuống âm):
+    //   - Chạy song song redis.eval(CART_ADJUST_LUA, 1, cartKey, ...) cho 2 kit khác nhau
+    //     (kit:arduino +2, kit:oscilloscope +1) -&gt; cả 2 cùng sống.
+    //   - Dùng tiếp CART_ADJUST_LUA ở trên (chép nguyên, học kỹ Lua ở Chương 7) để trừ -5 khỏi
+    //     kit:oscilloscope (đang là 1) -&gt; trả về 0 và tự HDEL thay vì thành -4; đặt EXPIRE 7 ngày (604800s).
+
+    // TODO 3 (Hash bộ đếm phân tích theo ngày có trần):
+    //   - Chỉ cho phép danh sách chiều cố định (bookings, checkins, type:iot, type:ai, deposit_vnd).
+    //   - Dùng HINCRBY / HINCRBYFLOAT + EXPIRE ... NX 90 ngày; từ chối chiều lạ path:*;
+    //     xác nhận OBJECT ENCODING là listpack và HGETALL an toàn.
+
+    // TODO 4 (Cấu hình nạp nóng không cần deploy):
+    //   - loadConfig(): mặc định nằm trong mã (maxUploadMb: 25, signupsOpen: false),
+    //     ép boolean bằng === '1', chạy tốt kể cả khi Redis rỗng.
+    //   - Bật notify-keyspace-events Kh, lắng nghe __keyspace@0__:labflow:config:app trên kết nối riêng
+    //     redis.duplicate() -&gt; khi HSET đổi cấu hình, bộ nhớ đệm tự cập nhật;
+    //     kèm hàm nạp lại định kỳ (fallback) xử lý trường hợp lỡ sự kiện Pub/Sub.
+
+    console.log('TODO: complete Tasks 5.1–5.4');
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 6 (2 giờ sáng): 06-incident-pr-audit.mjs
+// Một đồng đội vừa mở PR cho dịch vụ "Cấu hình &amp; cờ thiết bị LabFlow".
+// Test đơn vị nhỏ đều xanh, nhưng lên staging lộ ra 4 lỗi âm thầm thuộc Chương 5.
+// Hãy chạy tệp này để xem 4 kiểm chứng đỏ, chẩn đoán bằng Redis, rồi sửa cho xanh cả 4!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function runStagingPR(redis) {
+  // --- Nhóm A (Bài 5.1): đọc cờ bảo trì từ Hash ---
+  await redis.hset('labflow:pr:cfg', 'maintenanceMode', 'false');
+  const rawCfg = await redis.hgetall('labflow:pr:cfg');
+  const maintenanceOn = Boolean(rawCfg.maintenanceMode); // LỖI 1
+
+  // --- Nhóm B (Bài 5.2): chia gáo 128 mục + lưu ghi chú 90 ký tự ---
+  const BUCKET = 128; // LỖI 2a: sát ngưỡng, lố 1 mục hoặc giá trị &gt; 64B là lật hashtable
+  const bKey = &#96;labflow:pr:dev:b:&#36;{Math.floor(10 / BUCKET)}&#96;;
+  await redis.hset(bKey, '10', 'note:' + 'z'.repeat(85)); // LỖI 2b: &gt; 64 byte
+  const bEnc = await redis.object('ENCODING', bKey);
+
+  // --- Nhóm C (Bài 5.4): gỡ TTL bằng HEXPIRE 0 (nghĩ 0 = không giới hạn) và gộp HTTL -1/-2 ---
+  const sessKey = 'labflow:pr:sess:99';
+  await redis.hset(sessKey, 'user', '1042', 'pin', '9999');
+  await redis.hexpire(sessKey, 600, 'FIELDS', 1, 'pin');
+  await redis.hexpire(sessKey, 0, 'FIELDS', 1, 'pin'); // LỖI 3a: 0 giây XOÁ NGAY trường (mã 2)!
+  const pinExists = await redis.hexists(sessKey, 'pin');
+  const [userTtl] = await redis.httl(sessKey, 'FIELDS', 1, 'user');
+  const userState = userTtl &lt; 0 ? 'missing' : 'active'; // LỖI 3b: -1 là sống mãi, không phải missing!
+
+  // --- Nhóm D (Bài 5.5): hash thống kê nhận chiều tuỳ ý (&gt; 512 trường) + phiên không có chỉ mục ngược ---
+  const statsKey = 'labflow:pr:stats:2026-12-06';
+  const pipe = redis.pipeline();
+  for (let i = 0; i &lt; 600; i++) pipe.hincrby(statsKey, &#96;ref:https://site.test/p/&#36;{i}&#96;, 1); // LỖI 4a
+  await pipe.exec();
+  const statsEnc = await redis.object('ENCODING', statsKey);
+  const reverseIdxTtl = await redis.ttl('labflow:pr:user:1042:sessions'); // LỖI 4b: chưa tạo &amp; chưa đặt TTL
+
+  return { maintenanceOn, bEnc, pinExists, userState, statsEnc, reverseIdxTtl };
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    const res = await runStagingPR(redis);
+    const checks = [
+      ['Check 1 (5.1 boolean string)', res.maintenanceOn === false, &#96;maintenanceOn=&#36;{res.maintenanceOn}&#96;],
+      ['Check 2 (5.2 bucket listpack)', res.bEnc === 'listpack', &#96;encoding=&#36;{res.bEnc}&#96;],
+      ['Check 3 (5.4 HPERSIST &amp; HTTL)', res.pinExists === 1 &amp;&amp; res.userState === 'persistent', &#96;pinExists=&#36;{res.pinExists}, userState=&#36;{res.userState}&#96;],
+      ['Check 4 (5.5 bounded stats + rev index TTL)', res.statsEnc === 'listpack' &amp;&amp; res.reverseIdxTtl &gt; 0, &#96;statsEnc=&#36;{res.statsEnc}, reverseIdxTtl=&#36;{res.reverseIdxTtl}&#96;],
+    ];
+    let passed = 0;
+    for (const [label, ok, detail] of checks) {
+      if (ok) passed++;
+      console.log(&#96;[&#36;{ok ? 'PASS' : 'FAIL'}] &#36;{label} -&gt; &#36;{detail}&#96;);
+    }
+    console.log(&#96;Audit result: &#36;{passed}/&#36;{checks.length} passed&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Lõi Hash &amp; an toàn</span><span class="lz-d">Diệt lost update JSON, thay <code>HGETALL</code> bằng <code>HMGET</code>/<code>HSCAN NOVALUES</code>, ép kiểu tập trung.</span></div>

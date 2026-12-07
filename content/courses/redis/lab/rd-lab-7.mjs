@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 7 — LabFlow atomicity: MULTI, WATCH, Lua, Functions & locks / 🧪 Lab 7 — Tính nguyên tử cho LabFlow: MULTI, WATCH, Lua, Functions và khoá phân tán
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-7.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-7.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-7/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -101,6 +101,1097 @@ redis-cli
 ├── 05-lock-fencing-buggy.mjs         (Task 5 incident — plain-DEL lock theft &amp; GC pause overwriting fresher data)
 ├── 05-lock-fencing-fixed.mjs         (Task 5 starter skeleton — Lua lock, aborting watchdog, fencing token, idempotency)
 └── 06-incident-pr-audit.mjs          (Task 6 2 AM PR audit — diagnose &amp; fix 4 silent Chapter 7 bugs)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch7/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-7 starter kit (11 starter files)
+# Run this inside the lab-redis-ch7/ folder you created above
+
+cat &gt; 01-multi-buggy.mjs &lt;&lt;'EOF'
+// Task 1 Incident: 01-multi-buggy.mjs
+// Tái hiện 3 lỗi kinh điển khi hiểu nhầm MULTI/EXEC như giao dịch SQL (Bài 7.1)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const rival = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Lỗi lúc chạy (runtime error): KHÔNG có quay lui, kết quả nửa vời bị nuốt
+    console.log('=== 1. Runtime error inside MULTI (no rollback) ===');
+    await redis.set('labflow:kit:esp32:status', 'ready'); // chuỗi, KHÔNG phải số nguyên
+    await redis.set('labflow:kit:esp32:qty', '10');
+
+    const replies = await redis
+      .multi()
+      .decr('labflow:kit:esp32:qty')         // lệnh 1: OK (10 -&gt; 9)
+      .incr('labflow:kit:esp32:status')      // lệnh 2: LỖI lúc chạy (không phải số nguyên!)
+      .set('labflow:order:901', 'confirmed') // lệnh 3: VẪN CHẠY dù lệnh 2 hỏng!
+      .exec();
+
+    // BUG: chỉ kiểm replies !== null, quên duyệt từng phần tử [err, val]
+    console.log('Naive check (replies !== null):', replies !== null ? 'TREATED AS SUCCESS' : 'ABORTED');
+    console.log('Raw replies errors:', replies.map(([err]) =&gt; (err ? err.message : 'OK')));
+    console.log('After partial failure -&gt; qty=%s, order=%s',
+      await redis.get('labflow:kit:esp32:qty'),
+      await redis.get('labflow:order:901'));
+
+    // 2. Lỗi lúc xếp hàng (queue-time error): EXECABORT huỷ cả khối
+    console.log('&#92;n=== 2. Queue-time syntax/arity error (EXECABORT) ===');
+    await redis.set('labflow:before:abort', 'unchanged');
+    try {
+      await redis
+        .multi()
+        .set('labflow:before:abort', 'mutated')
+        .call('SET', 'labflow:missing:value') // sai số tham số lúc xếp hàng
+        .exec();
+    } catch (err) {
+      console.log('EXEC threw:', err.message);
+    }
+    console.log('After EXECABORT -&gt; labflow:before:abort=%s', await redis.get('labflow:before:abort'));
+
+    // 3. Đọc trước MULTI (check-then-MULTI): cuộc đua trừ âm tồn kho
+    console.log('&#92;n=== 3. Read-before-MULTI race (stock goes negative) ===');
+    await redis.set('labflow:kit:pi5:stock', '1');
+
+    async function reserveBuggy(client, student) {
+      const stock = Number(await client.get('labflow:kit:pi5:stock'));
+      if (stock &lt; 1) return { student, ok: false };
+      // Khe hở giữa lượt đọc và lệnh MULTI/EXEC
+      await new Promise((r) =&gt; setTimeout(r, 25));
+      await client
+        .multi()
+        .decr('labflow:kit:pi5:stock')
+        .sadd('labflow:kit:pi5:borrowers', student)
+        .exec();
+      return { student, ok: true };
+    }
+
+    const [r1, r2] = await Promise.all([
+      reserveBuggy(redis, 'sv-an'),
+      reserveBuggy(rival, 'sv-binh'),
+    ]);
+    console.log('Concurrent results:', JSON.stringify([r1, r2]));
+    console.log('Final stock (NEGATIVE!):', await redis.get('labflow:kit:pi5:stock'));
+    console.log('Borrowers:', (await redis.smembers('labflow:kit:pi5:borrowers')).sort());
+  } finally {
+    await redis.quit();
+    await rival.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-multi-fixed.mjs &lt;&lt;'EOF'
+// Task 1 Starter: 01-multi-fixed.mjs
+// Hoàn thành TODO 1–4 để kiểm lỗi từng lệnh trong MULTI, dùng DISCARD, và tách đúng pipeline vs MULTI
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết hàm inspectMultiReplies(replies)
+// - Nếu replies === null -&gt; trả về { status: 'ABORTED_BY_WATCH', values: [], errors: [] }
+// - Duyệt từng cặp [err, val] theo chỉ số i:
+//   + Nếu err tồn tại -&gt; thêm { index: i, message: err.message } vào errors
+//   + Đẩy val vào values
+// - Nếu errors.length &gt; 0 -&gt; trả về { status: 'PARTIAL_FAILURE', values, errors }
+// - Ngược lại -&gt; trả về { status: 'OK', values, errors: [] }
+export function inspectMultiReplies(replies) {
+  throw new Error('TODO 1: implement inspectMultiReplies');
+}
+
+// TODO 2: Viết hàm createSessionAtomically(redis, sid, uid, ttlSec)
+// Dùng redis.multi() để HSET labflow:sess:&lt;sid&gt; { user: String(uid), role: 'student' }
+// VÀ EXPIRE labflow:sess:&lt;sid&gt; ttlSec trong CÙNG một khối cô lập (không bao giờ tồn tại khoá thiếu TTL).
+// Kiểm kết quả qua inspectMultiReplies; nếu status !== 'OK' thì ném lỗi.
+export async function createSessionAtomically(redis, sid, uid, ttlSec) {
+  throw new Error('TODO 2: implement createSessionAtomically');
+}
+
+// TODO 3: Viết hàm readDashboardStats(redis, roomId)
+// Dùng redis.pipeline() (KHÔNG cần MULTI vì 3 lệnh đọc độc lập) để GET:
+//   labflow:views:&lt;roomId&gt;, labflow:likes:&lt;roomId&gt;, labflow:bookings:&lt;roomId&gt;
+// Trả về { views: Number(...), likes: Number(...), bookings: Number(...) } (mặc định 0 nếu null).
+export async function readDashboardStats(redis, roomId) {
+  throw new Error('TODO 3: implement readDashboardStats');
+}
+
+// TODO 4: Viết hàm queueThenDiscard(redis, key)
+// Dùng một kết nối chuyên biệt (hoặc lệnh thô MULTI / SET / DISCARD trên kết nối hiện tại):
+// Gọi redis.call('MULTI'), rồi redis.call('SET', key, 'should-not-commit'),
+// rồi quyết định huỷ bằng redis.call('DISCARD'). Trả về kết quả của DISCARD ('OK').
+export async function queueThenDiscard(redis, key) {
+  throw new Error('TODO 4: implement queueThenDiscard');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Catch runtime errors inside MULTI ===');
+    await redis.set('labflow:kit:esp32:status', 'ready');
+    await redis.set('labflow:kit:esp32:qty', '10');
+    const raw = await redis
+      .multi()
+      .decr('labflow:kit:esp32:qty')
+      .incr('labflow:kit:esp32:status')
+      .set('labflow:order:901', 'confirmed')
+      .exec();
+    const checked = inspectMultiReplies(raw);
+    console.log('Status:', checked.status);
+    console.log('Errors:', JSON.stringify(checked.errors));
+    console.log('Values:', JSON.stringify(checked.values));
+
+    console.log('&#92;n=== 2. MULTI for isolation: session never exists without TTL ===');
+    await createSessionAtomically(redis, 's-701', 2026, 1800);
+    const sess = await redis.hgetall('labflow:sess:s-701');
+    const ttl = await redis.ttl('labflow:sess:s-701');
+    console.log('Session:', JSON.stringify(sess), 'TTL_in_range:', ttl &gt; 1700 &amp;&amp; ttl &lt;= 1800);
+
+    console.log('&#92;n=== 3. Pipeline for independent reads (no MULTI overhead needed) ===');
+    await redis.mset(
+      'labflow:views:A101', '420',
+      'labflow:likes:A101', '58',
+      'labflow:bookings:A101', '19'
+    );
+    const stats = await readDashboardStats(redis, 'A101');
+    console.log('Dashboard stats:', JSON.stringify(stats));
+
+    console.log('&#92;n=== 4. DISCARD drops queued commands cleanly ===');
+    await redis.set('labflow:draft:room', 'original');
+    const discardRes = await queueThenDiscard(redis, 'labflow:draft:room');
+    console.log('DISCARD reply:', discardRes, '| key value:', await redis.get('labflow:draft:room'));
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 02-watch-buggy.mjs &lt;&lt;'EOF'
+// Task 2 Incident: 02-watch-buggy.mjs
+// Tái hiện 3 bẫy kinh điển của WATCH (Bài 7.2): đọc trước WATCH, rò rỉ UNWATCH, và "cái gì tính là đã đổi"
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const connA = new Redis({ host: '127.0.0.1', port: PORT });
+  const connB = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await connA.flushdb();
+
+    // 1. BUG: Đọc TRƯỚC khi WATCH -&gt; cửa sổ race lọt qua không bị phát hiện
+    console.log('=== 1. Read BEFORE WATCH misses concurrent write ===');
+    await connA.set('labflow:quota:slot1', '1');
+    const seenByA = Number(await connA.get('labflow:quota:slot1')); // Đọc trước!
+    // Conn B chen vào giảm xuống 0 TRƯỚC khi Conn A kịp WATCH
+    await connB.decr('labflow:quota:slot1');
+    await connA.watch('labflow:quota:slot1'); // Muộn rồi!
+    const res1 = seenByA &gt;= 1
+      ? await connA.multi().decr('labflow:quota:slot1').exec()
+      : null;
+    console.log('A saw=%d, EXEC returned=%s, final quota=%s (NEGATIVE!)',
+      seenByA, res1 === null ? 'null' : JSON.stringify(res1.map(([, v]) =&gt; v)),
+      await connA.get('labflow:quota:slot1'));
+
+    // 2. BUG: Quên UNWATCH khi quyết định không ghi -&gt; rò rỉ phép canh sang việc sau trên cùng kết nối
+    console.log('&#92;n=== 2. Leaked WATCH (missing UNWATCH) poisons unrelated transaction ===');
+    await connA.set('labflow:wallet:sv1', '5');
+    await connA.set('labflow:profile:sv9', 'old');
+
+    // Handler 1 dùng connA: WATCH wallet:sv1, thấy không đủ 50 điểm -&gt; return sớm mà QUÊN UNWATCH!
+    await connA.watch('labflow:wallet:sv1');
+    const bal = Number(await connA.get('labflow:wallet:sv1'));
+    if (bal &lt; 50) {
+      console.log('Handler 1 aborted early (bal=%d &lt; 50) WITHOUT calling UNWATCH', bal);
+    }
+
+    // Trong lúc đó, connB sửa wallet:sv1 (không liên quan gì tới profile:sv9)
+    await connB.incr('labflow:wallet:sv1');
+
+    // Handler 2 mượn lại connA từ pool để cập nhật profile:sv9 (chẳng hề đụng wallet:sv1!)
+    const leakedExec = await connA.multi().set('labflow:profile:sv9', 'updated').exec();
+    console.log('Handler 2 EXEC on profile:sv9 returned:', leakedExec, '(NULL because of leaked WATCH!)');
+    console.log('profile:sv9 is still:', await connA.get('labflow:profile:sv9'));
+
+    // 3. Cái gì tính là "đã đổi": đọc GET, ghi cùng giá trị, tự hết hạn TTL, và DEL tường minh
+    console.log('&#92;n=== 3. What counts as modified? ===');
+    await connA.set('labflow:readonly', 'v1');
+    await connA.watch('labflow:readonly');
+    await connB.get('labflow:readonly'); // Chỉ đọc -&gt; KHÔNG tính là sửa đổi
+    const roRes = await connA.multi().set('labflow:ro:marker', '1').exec();
+    console.log('Read-only GET from peer -&gt; EXEC:', roRes === null ? 'ABORTED (null)' : 'COMMITTED');
+
+    await connA.set('labflow:same', 'v1');
+    await connA.watch('labflow:same');
+    await connB.set('labflow:same', 'v1'); // Ghi y hệt giá trị cũ!
+    const sameRes = await connA.multi().set('labflow:same:marker', '1').exec();
+    console.log('Same-value overwrite -&gt; EXEC:', sameRes === null ? 'ABORTED (null)' : 'COMMITTED');
+
+    await connA.set('labflow:ttlkey', 'temp', 'PX', 80);
+    await connA.watch('labflow:ttlkey');
+    await new Promise((r) =&gt; setTimeout(r, 150)); // Chờ hết hạn tự nhiên (active expire)
+    const ttlRes = await connA.multi().set('labflow:ttl:marker', '1').exec();
+    console.log('Natural TTL expiration (active expire, Redis 6.0.9+) -&gt; EXEC:', ttlRes === null ? 'ABORTED (null)' : 'COMMITTED');
+
+    await connA.set('labflow:delkey', 'temp');
+    await connA.watch('labflow:delkey');
+    await connB.del('labflow:delkey'); // Xoá tường minh
+    const delRes = await connA.multi().set('labflow:del:marker', '1').exec();
+    console.log('Explicit DEL -&gt; EXEC:', delRes === null ? 'ABORTED (null)' : 'COMMITTED');
+  } finally {
+    await connA.quit();
+    await connB.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-watch-fixed.mjs &lt;&lt;'EOF'
+// Task 2 Starter: 02-watch-fixed.mjs
+// Hoàn thành TODO 1–2: vòng lặp WATCH chuyển điểm chuẩn + benchmark WATCH vs Lua trên khoá nóng
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết transferQuota(client, fromKey, toKey, amount, maxRetries = 10)
+// Quy tắc bắt buộc:
+// 1. Mỗi lần thử (attempt 0..maxRetries-1):
+//    - Gọi client.watch(fromKey, toKey) TRƯỚC khi đọc.
+//    - Đọc số dư hiện tại bằng client.mget(fromKey, toKey).
+//    - Nếu Number(fromBal ?? 0) &lt; amount:
+//      + GỌI await client.unwatch() để không làm rò rỉ phép canh trên kết nối!
+//      + Trả về { ok: false, reason: 'INSUFFICIENT', attempts: attempt + 1 }.
+//    - Gửi client.multi().decrby(fromKey, amount).incrby(toKey, amount).exec().
+//    - Nếu kết quả !== null: kiểm từng phần tử [err], trả { ok: true, attempts: attempt + 1 }.
+//    - Nếu kết quả === null (xung đột WATCH): ngủ lùi dần có nhiễu (vd Math.floor(Math.random() * (attempt + 1) * 4) + 1 ms) rồi lặp.
+// 2. Hết maxRetries mà vẫn xung đột -&gt; trả { ok: false, reason: 'MAX_RETRIES', attempts: maxRetries }.
+export async function transferQuota(client, fromKey, toKey, amount, maxRetries = 10) {
+  throw new Error('TODO 1: implement transferQuota with WATCH + UNWATCH + jittered retry');
+}
+
+// TODO 2: Viết benchmarkHotKey(port, clientsCount, opsPerClient)
+// So sánh WATCH retry loop với Lua script khi clientsCount khách cùng trừ 1 khoá nóng:
+// - Chuẩn bị khoá 'labflow:hot:watch' = totalOps, chạy clientsCount kết nối song song, mỗi kết nối
+//   giảm opsPerClient lần bằng WATCH (maxRetries = 15). Đếm: succeeded, execAttempts, gaveUp, wallMs.
+//   (execAttempts = tổng số lần gọi .exec() — tăng 1 ở mỗi lần gửi MULTI...EXEC, tính cả thành công lẫn trả null.)
+// - Chuẩn bị khoá 'labflow:hot:lua' = totalOps, chạy cùng clientsCount kết nối song song, mỗi kết nối
+//   giảm opsPerClient lần bằng Lua EVAL (đọc -&gt; kiểm &gt;= 1 -&gt; DECR). Đếm: succeeded, scriptCalls, wallMs.
+// - Đóng sạch toàn bộ kết nối trong finally và trả về { watch: {...}, lua: {...} }.
+export async function benchmarkHotKey(port, clientsCount = 20, opsPerClient = 25) {
+  throw new Error('TODO 2: implement benchmarkHotKey comparing WATCH vs Lua');
+}
+
+async function main() {
+  const admin = new Redis({ host: '127.0.0.1', port: PORT });
+  const workers = Array.from({ length: 4 }, () =&gt; new Redis({ host: '127.0.0.1', port: PORT }));
+  try {
+    await admin.flushdb();
+
+    console.log('=== 1. Safe UNWATCH prevents connection-pool leak ===');
+    await admin.set('labflow:wallet:sv1', '5');
+    await admin.set('labflow:wallet:sv2', '100');
+    await admin.set('labflow:profile:sv9', 'old');
+    const low = await transferQuota(workers[0], 'labflow:wallet:sv1', 'labflow:wallet:sv2', 50);
+    await admin.incr('labflow:wallet:sv1'); // đổi wallet:sv1 sau khi workers[0] đã UNWATCH
+    const unrelated = await workers[0].multi().set('labflow:profile:sv9', 'updated').exec();
+    console.log('Insufficient transfer:', JSON.stringify(low));
+    console.log('Unrelated tx on same conn:', unrelated !== null ? 'COMMITTED' : 'LEAKED_ABORT',
+      '| profile:sv9=', await admin.get('labflow:profile:sv9'));
+
+    console.log('&#92;n=== 2. Concurrent multi-key transfer preserves total invariant ===');
+    await admin.set('labflow:wallet:A', '100');
+    await admin.set('labflow:wallet:B', '100');
+    // 4 worker thực hiện 20 giao dịch luân phiên A-&gt;B và B-&gt;A
+    const results = await Promise.all(
+      workers.map(async (w, idx) =&gt; {
+        const out = [];
+        for (let i = 0; i &lt; 5; i++) {
+          const from = (idx + i) % 2 === 0 ? 'labflow:wallet:A' : 'labflow:wallet:B';
+          const to = from === 'labflow:wallet:A' ? 'labflow:wallet:B' : 'labflow:wallet:A';
+          out.push(await transferQuota(w, from, to, 7, 25));
+        }
+        return out;
+      })
+    );
+    const flat = results.flat();
+    const okCount = flat.filter((r) =&gt; r.ok).length;
+    const totalRetries = flat.reduce((s, r) =&gt; s + (r.attempts - 1), 0);
+    const balA = Number(await admin.get('labflow:wallet:A'));
+    const balB = Number(await admin.get('labflow:wallet:B'));
+    console.log('Transfers ok=%d/%d | retries=%d | A=%d, B=%d, total=%d (expected 200)',
+      okCount, flat.length, totalRetries, balA, balB, balA + balB);
+
+    console.log('&#92;n=== 3. Hot-key benchmark: 20 clients x 25 ops = 500 decrements ===');
+    const bench = await benchmarkHotKey(PORT, 20, 25);
+    const amp = (bench.watch.execAttempts / Math.max(1, bench.watch.succeeded)).toFixed(2);
+    console.log(&#96;WATCH: ok=&#36;{bench.watch.succeeded}/500 | execAttempts=&#36;{bench.watch.execAttempts} (&#36;{amp}x) | gaveUp=&#36;{bench.watch.gaveUp} | wall=&#36;{bench.watch.wallMs}ms&#96;);
+    console.log(&#96;LUA:   ok=&#36;{bench.lua.succeeded}/500 | scriptCalls=&#36;{bench.lua.scriptCalls} (1.00x) | wall=&#36;{bench.lua.wallMs}ms&#96;);
+  } finally {
+    await Promise.all([admin.quit(), ...workers.map((w) =&gt; w.quit())]);
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 03-lua-buggy.mjs &lt;&lt;'EOF'
+// Task 3 Incident: 03-lua-buggy.mjs
+// Tái hiện 5 bẫy chuyển đổi kiểu Lua&lt;-&gt;Redis, so sánh chuỗi và lỗi NOSCRIPT sau SCRIPT FLUSH (Bài 7.3)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Five Lua&lt;-&gt;Redis type-conversion traps ===');
+    // Bẫy 1: số thực bị cắt cụt thành số nguyên
+    const trunc = await redis.eval('return 4.8', 0);
+    console.log('Trap 1 (float 4.8 truncated):', trunc);
+
+    // Bẫy 2: false thành null — giống hệt không trả về gì
+    const boolFalse = await redis.eval('return false', 0);
+    const missingKey = await redis.eval("return redis.call('GET', KEYS[1])", 1, 'labflow:nosuch');
+    console.log('Trap 2 (false vs missing key):', { boolFalse, missingKey });
+
+    // Bẫy 3: bảng dừng ở nil đầu tiên
+    const cutArray = await redis.eval('return {1, 2, nil, 4}', 0);
+    console.log('Trap 3 (table stops at nil):', JSON.stringify(cutArray));
+
+    // Bẫy 4: khoá vắng mặt trả false -&gt; tonumber(false) là nil -&gt; nổ khi so sánh
+    try {
+      await redis.eval(
+        "local cur = tonumber(redis.call('GET', KEYS[1])); if cur &lt; 1 then return 0 end; return cur",
+        1,
+        'labflow:absent:stock'
+      );
+    } catch (err) {
+      console.log('Trap 4 (missing key without or 0):', err.message.split('&#92;n')[0]);
+    }
+
+    // Bẫy 5: ARGV là chuỗi -&gt; "10" &lt; "9" đúng theo thứ tự từ điển!
+    const strCmp = await redis.eval('if ARGV[1] &lt; ARGV[2] then return 1 else return 0 end', 0, '10', '9');
+    console.log('Trap 5 (string compare "10" &lt; "9"):', strCmp, '(WRONG! Forgot tonumber())');
+
+    console.log('&#92;n=== 2. EVALSHA without NOSCRIPT fallback after SCRIPT FLUSH ===');
+    const sha = await redis.script('LOAD', "return redis.call('GET', KEYS[1])");
+    await redis.set('labflow:hello', 'world');
+    console.log('Before SCRIPT FLUSH -&gt; EVALSHA:', await redis.evalsha(sha, 1, 'labflow:hello'));
+    await redis.script('FLUSH');
+    try {
+      await redis.evalsha(sha, 1, 'labflow:hello');
+    } catch (err) {
+      console.log('After SCRIPT FLUSH -&gt; EVALSHA threw:', err.message);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-lua-fixed.mjs &lt;&lt;'EOF'
+// Task 3 Starter: 03-lua-fixed.mjs
+// Hoàn thành TODO 1–4: luật chuyển kiểu sạch, EVALSHA+NOSCRIPT fallback, 3 script chuẩn và giải cứu SCRIPT KILL
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết evalCached(redis, cacheMap, name, script, keys, args)
+// - Nếu cacheMap chưa có SHA cho &#96;name&#96;, gọi redis.script('LOAD', script) và lưu vào cacheMap.
+// - Gọi redis.evalsha(sha, keys.length, ...keys, ...args).
+// - Nếu gặp lỗi có chữ 'NOSCRIPT' trong err.message:
+//   gọi lại redis.eval(script, keys.length, ...keys, ...args) (lùi về EVAL sẽ nạp lại vào máy chủ),
+//   và trả về { value, recoveredFromNoScript: true }.
+// - Ngược lại trả về { value, recoveredFromNoScript: false }.
+export async function evalCached(redis, cacheMap, name, script, keys, args) {
+  throw new Error('TODO 1: implement evalCached with NOSCRIPT fallback');
+}
+
+// TODO 2: Viết 2 script Lua chuẩn (KHÔNG ghép tên khoá bên trong script; mọi khoá qua KEYS):
+// A. CLAMPED_CART_DEC_LUA:
+//    KEYS[1] = khoá hash giỏ mượn, ARGV[1] = mã thiết bị (field), ARGV[2] = delta (âm hoặc dương).
+//    Chạy HINCRBY KEYS[1] ARGV[1] tonumber(ARGV[2]).
+//    Nếu kết quả &lt;= 0 -&gt; HDEL KEYS[1] ARGV[1] và trả 0. Ngược lại trả kết quả mới.
+export const CLAMPED_CART_DEC_LUA = &#96;-- TODO 2A&#96;;
+
+// B. TOKEN_BUCKET_LUA:
+//    KEYS[1] = khoá hash gáo token
+//    ARGV[1] = capacity, ARGV[2] = refillPerSec (có thể là số thực, vd 0.5),
+//    ARGV[3] = nowMs (truyền từ ngoài để kiểm thử được!), ARGV[4] = cost (vd 1)
+//    - Đọc tokens, ts từ HMGET KEYS[1] 'tokens' 'ts'.
+//    - Nếu chưa tồn tại -&gt; tokens = capacity, ts = nowMs.
+//    - Tính tokens = math.min(capacity, tokens + math.max(0, (nowMs - ts) / 1000) * refillPerSec).
+//    - Nếu tokens &gt;= cost: trừ cost, HSET tokens &amp; ts, PEXPIRE 60000, trả { 1, tostring(tokens) }.
+//    - Ngược lại: giữ nguyên tokens (đã nạp), HSET tokens &amp; ts, PEXPIRE 60000, trả { 0, tostring(tokens) }.
+export const TOKEN_BUCKET_LUA = &#96;-- TODO 2B&#96;;
+
+// TODO 3: Viết script SAFE_PCALL_INCR_LUA dùng redis.pcall('INCR', KEYS[1]).
+// Nếu ok.err tồn tại -&gt; trả về 'handled: ' .. ok.err. Ngược lại trả về ok.
+export const SAFE_PCALL_INCR_LUA = &#96;-- TODO 3&#96;;
+
+// TODO 4: Viết rescueStuckScript(port)
+// - Mở 2 kết nối: victim và rescuer.
+// - Lưu busy-reply-threshold cũ, đặt CONFIG SET busy-reply-threshold 200.
+// - Trên victim, khởi chạy EVAL "while true do end" 0 (KHÔNG await ngay; nhớ gắn .catch để bắt lỗi killed).
+// - Đợi 300ms để vượt ngưỡng 200ms.
+// - Trên rescuer, thử gọi GET labflow:any -&gt; bắt lỗi BUSY (ghi busyErr).
+// - Trên rescuer, gọi SCRIPT KILL -&gt; ghi killReply ('OK').
+// - Đợi victim settled (ghi victimErr), kiểm tra rescuer.ping() === 'PONG'.
+// - Khôi phục busy-reply-threshold về giá trị cũ và đóng 2 kết nối trong finally.
+// - Trả về { busyErr, killReply, victimErr, pingAfter }.
+export async function rescueStuckScript(port) {
+  throw new Error('TODO 4: implement rescueStuckScript');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Clean Lua type conversions + protocol replies ===');
+    const floatStr = await redis.eval('return tostring(4.8)', 0);
+    const boolInt = await redis.eval('if tonumber(ARGV[1]) &lt; tonumber(ARGV[2]) then return 1 else return 0 end', 0, '10', '9');
+    const packed = await redis.eval('local t = {}; table.insert(t, 1); table.insert(t, 2); table.insert(t, 4); return t', 0);
+    const absentSafe = await redis.eval("return tonumber(redis.call('GET', KEYS[1]) or 0)", 1, 'labflow:absent:stock');
+    const customOk = await redis.eval("return { ok = 'RESERVED' }", 0);
+    let customErr = '';
+    try {
+      await redis.eval("return { err = 'ERR_OUT_OF_STOCK' }", 0);
+    } catch (e) {
+      customErr = e.message;
+    }
+    console.log('floatStr=%s | cmp("10"&lt;"9")=%d | packed=%s | absent=%d | ok=%s | err=%s',
+      floatStr, boolInt, JSON.stringify(packed), absentSafe, customOk, customErr);
+
+    console.log('&#92;n=== 2. EVALSHA with automatic NOSCRIPT fallback ===');
+    const shaCache = new Map();
+    const getScript = "return redis.call('GET', KEYS[1])";
+    await redis.set('labflow:hello', 'world');
+    const first = await evalCached(redis, shaCache, 'get', getScript, ['labflow:hello'], []);
+    await redis.script('FLUSH');
+    const afterFlush = await evalCached(redis, shaCache, 'get', getScript, ['labflow:hello'], []);
+    console.log('Before flush:', JSON.stringify(first));
+    console.log('After SCRIPT FLUSH:', JSON.stringify(afterFlush));
+
+    console.log('&#92;n=== 3. Three production Lua scripts ===');
+    // 3A. Clamped cart decrement
+    await redis.hset('labflow:cart:sv1', 'esp32', '2');
+    const c1 = await redis.eval(CLAMPED_CART_DEC_LUA, 1, 'labflow:cart:sv1', 'esp32', '-1');
+    const c2 = await redis.eval(CLAMPED_CART_DEC_LUA, 1, 'labflow:cart:sv1', 'esp32', '-5');
+    const fieldExists = await redis.hexists('labflow:cart:sv1', 'esp32');
+    console.log('Clamped cart -&gt; after -1: %d | after -5: %d | fieldExists: %d', c1, c2, fieldExists);
+
+    // 3B. Deterministic token bucket returning float as string
+    const tb1 = await redis.eval(TOKEN_BUCKET_LUA, 1, 'labflow:rl:sv1', '5', '0.5', '1000', '1');
+    const tb2 = await redis.eval(TOKEN_BUCKET_LUA, 1, 'labflow:rl:sv1', '5', '0.5', '2000', '1');
+    const tb3 = await redis.eval(TOKEN_BUCKET_LUA, 1, 'labflow:rl:sv1', '5', '0.5', '2000', '4');
+    console.log('Token bucket -&gt; t=1000 cost 1: %s | t=2000(+0.5) cost 1: %s | t=2000 cost 4: %s',
+      JSON.stringify(tb1), JSON.stringify(tb2), JSON.stringify(tb3));
+
+    // 3C. redis.pcall catches expected error cleanly
+    await redis.set('labflow:badint', 'not-a-number');
+    const pcallRes = await redis.eval(SAFE_PCALL_INCR_LUA, 1, 'labflow:badint');
+    console.log('pcall result:', pcallRes);
+
+    console.log('&#92;n=== 4. Rescue runaway read-only script with SCRIPT KILL ===');
+    const rescued = await rescueStuckScript(PORT);
+    console.log('BUSY error:', rescued.busyErr);
+    console.log('SCRIPT KILL:', rescued.killReply, '| victimErr:', rescued.victimErr, '| PING after:', rescued.pingAfter);
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 04-functions-buggy.mjs &lt;&lt;'EOF'
+// Task 4 Incident: 04-functions-buggy.mjs
+// Tái hiện 4 lỗi khi chuyển từ EVAL sang Redis Functions (Bài 7.4)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.call('FUNCTION', 'FLUSH');
+
+    // 1. Quên dòng shebang #!lua name=... ở dòng đầu
+    console.log('=== 1. Missing shebang line ===');
+    try {
+      await redis.call('FUNCTION', 'LOAD', "redis.register_function('bad', function(keys, args) return 1 end)");
+    } catch (err) {
+      console.log('Missing shebang -&gt;', err.message);
+    }
+
+    // 2. Dùng biến toàn cục KEYS/ARGV kiểu EVAL bên trong Function (phải dùng tham số keys, args)
+    console.log('&#92;n=== 2. Using EVAL globals KEYS/ARGV inside a Function ===');
+    const badGlobalsLib = &#96;#!lua name=bad_globals
+redis.register_function('read_bad', function()
+  return redis.call('GET', KEYS[1])
+end)&#96;;
+    await redis.call('FUNCTION', 'LOAD', badGlobalsLib);
+    await redis.set('labflow:stock:esp32', '10');
+    try {
+      await redis.call('FCALL', 'read_bad', 1, 'labflow:stock:esp32');
+    } catch (err) {
+      console.log('Calling bad_globals.read_bad -&gt;', err.message.split('&#92;n')[0]);
+    }
+
+    // 3. Nạp lại cùng tên thư viện mà quên cờ REPLACE
+    console.log('&#92;n=== 3. FUNCTION LOAD without REPLACE on existing library ===');
+    try {
+      await redis.call('FUNCTION', 'LOAD', badGlobalsLib);
+    } catch (err) {
+      console.log('Duplicate LOAD without REPLACE -&gt;', err.message);
+    }
+
+    // 4. Gọi FCALL_RO trên hàm không khai báo cờ no-writes
+    console.log('&#92;n=== 4. FCALL_RO on a function without no-writes flag ===');
+    const writeLib = &#96;#!lua name=bad_ro
+redis.register_function('reserve_only', function(keys, args)
+  return redis.call('DECRBY', keys[1], tonumber(args[1]))
+end)&#96;;
+    await redis.call('FUNCTION', 'LOAD', writeLib);
+    try {
+      await redis.call('FCALL_RO', 'reserve_only', 1, 'labflow:stock:esp32', '2');
+    } catch (err) {
+      console.log('FCALL_RO on write function -&gt;', err.message);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-functions-fixed.mjs &lt;&lt;'EOF'
+// Task 4 Starter: 04-functions-fixed.mjs
+// Hoàn thành TODO 1–4: kiểm sàn Redis 7.0+, nạp thư viện labflow_inv, FCALL/FCALL_RO, DUMP/RESTORE
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết mã thư viện Lua LABFLOW_INV_LIB với shebang &#96;#!lua name=labflow_inv&#96;
+// Đăng ký 2 hàm (nhận tham số thường &#96;(keys, args)&#96;):
+// 1. &#96;reserve_kit&#96;:
+//    keys[1] = khoá tồn kho (string số nguyên), keys[2] = khoá hash các đơn đã giữ
+//    args[1] = số lượng cần giữ, args[2] = mã đơn (vd 'order:88')
+//    - Đọc stock = tonumber(redis.call('GET', keys[1]) or 0), qty = tonumber(args[1])
+//    - Nếu stock &lt; qty -&gt; trả về { err = 'ERR_INSUFFICIENT_STOCK' }
+//    - Ngược lại: DECRBY keys[1] qty, HSET keys[2] args[2] qty, trả về stock - qty.
+// 2. &#96;peek_kit&#96; (dùng dạng bảng với &#96;function_name&#96;, &#96;callback&#96;, &#96;description&#96;, &#96;flags = { 'no-writes' }&#96;):
+//    keys[1] = khoá tồn kho -&gt; trả về redis.call('GET', keys[1]) or '0'.
+export const LABFLOW_INV_LIB = &#96;-- TODO 1&#96;;
+
+// TODO 2: Viết assertFunctionsSupported(redis)
+// - Đọc &#96;INFO server&#96;, trích &#96;redis_version&#96; (vd "8.2.2" hoặc "7.4.0").
+// - Kiểm major &gt;= 7; nếu &lt; 7 thì ném Error rõ ràng (fail loud, KHÔNG lùi sang mã không nguyên tử).
+// - Gọi &#96;COMMAND INFO fcall&#96;; nếu không có phần tử hợp lệ -&gt; ném Error "FCALL command unavailable".
+// - Trả về { redisVersion, fcallSupported: true }.
+export async function assertFunctionsSupported(redis) {
+  throw new Error('TODO 2: implement assertFunctionsSupported');
+}
+
+// TODO 3: Viết backupAndRestoreFunctions(redis)
+// - Gọi &#96;redis.callBuffer('FUNCTION', 'DUMP')&#96; để lấy Buffer nhị phân nguyên vẹn.
+// - Xoá sạch toàn bộ thư viện hiện có bằng &#96;redis.call('FUNCTION', 'FLUSH')&#96;.
+// - Khôi phục lại từ Buffer bằng &#96;redis.call('FUNCTION', 'RESTORE', dumpBuf, 'REPLACE')&#96;.
+// - Trả về { dumpBytes: dumpBuf.length, restoreReply }.
+export async function backupAndRestoreFunctions(redis) {
+  throw new Error('TODO 3: implement backupAndRestoreFunctions');
+}
+
+// TODO 4: Viết chooseProgrammability({ sharedAcrossServices = false, supportsFunctions = true } = {})
+// - Nếu !supportsFunctions -&gt; trả 'EVAL' (hoặc cảnh báo môi trường khoá Functions).
+// - Nếu sharedAcrossServices -&gt; trả 'REDIS_FUNCTIONS' (nhiều dịch vụ phụ thuộc, cần tên/phiên bản/tồn tại trong RDB).
+// - Ngược lại -&gt; trả 'EVAL' (script riêng 1 dịch vụ, thư viện khách tự lo SHA/NOSCRIPT).
+export function chooseProgrammability({ sharedAcrossServices = false, supportsFunctions = true } = {}) {
+  throw new Error('TODO 4: implement chooseProgrammability');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.call('FUNCTION', 'FLUSH');
+
+    console.log('=== 1. Version &amp; COMMAND INFO gate (fail loud) ===');
+    const envCheck = await assertFunctionsSupported(redis);
+    console.log('Redis supports Functions:', envCheck.fcallSupported, '| major &gt;= 7:', Number(envCheck.redisVersion.split('.')[0]) &gt;= 7);
+
+    console.log('&#92;n=== 2. Load library labflow_inv &amp; inspect metadata ===');
+    const libName = await redis.call('FUNCTION', 'LOAD', 'REPLACE', LABFLOW_INV_LIB);
+    const list = await redis.call('FUNCTION', 'LIST', 'LIBRARYNAME', 'labflow_inv');
+    const stats = await redis.call('FUNCTION', 'STATS');
+    const engineIdx = stats.indexOf('engines');
+    const luaStats = stats[engineIdx + 1][1];
+    console.log('Loaded library:', libName, '| list count:', list.length, '| stats:', JSON.stringify(luaStats));
+
+    console.log('&#92;n=== 3. FCALL write vs FCALL_RO read-only contract ===');
+    await redis.set('labflow:stock:esp32', '10');
+    const rem1 = await redis.call('FCALL', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '3', 'order:88');
+    const peek1 = await redis.call('FCALL_RO', 'peek_kit', 1, 'labflow:stock:esp32');
+    const reserved = await redis.hgetall('labflow:reserved:esp32');
+    let roWriteErr = '';
+    try {
+      await redis.call('FCALL_RO', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '1', 'order:89');
+    } catch (e) {
+      roWriteErr = e.message;
+    }
+    let overbookErr = '';
+    try {
+      await redis.call('FCALL', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '20', 'order:90');
+    } catch (e) {
+      overbookErr = e.message;
+    }
+    console.log('After reserve 3 -&gt; remaining=%d | FCALL_RO peek=%s | reserved=%s', rem1, peek1, JSON.stringify(reserved));
+    console.log('FCALL_RO on write fn:', roWriteErr);
+    console.log('Overbook error:', overbookErr);
+
+    console.log('&#92;n=== 4. Atomic FUNCTION LOAD REPLACE + DUMP / FLUSH / RESTORE ===');
+    await redis.call('FUNCTION', 'LOAD', 'REPLACE', LABFLOW_INV_LIB);
+    const mig = await backupAndRestoreFunctions(redis);
+    const rem2 = await redis.call('FCALL', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '2', 'order:91');
+    console.log(&#96;DUMP bytes &gt; 0: &#36;{mig.dumpBytes &gt; 0} | RESTORE: &#36;{mig.restoreReply} | FCALL after restore -&gt; remaining=&#36;{rem2}&#96;);
+
+    console.log('&#92;n=== 5. EVAL vs Functions decision matrix ===');
+    console.log('Single service, 5-line unlock:', chooseProgrammability({ sharedAcrossServices: false, supportsFunctions: true }));
+    console.log('3 services sharing inventory:', chooseProgrammability({ sharedAcrossServices: true, supportsFunctions: true }));
+    console.log('Managed Redis without Functions:', chooseProgrammability({ sharedAcrossServices: true, supportsFunctions: false }));
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 05-lock-fencing-buggy.mjs &lt;&lt;'EOF'
+// Task 5 Incident: 05-lock-fencing-buggy.mjs
+// Tái hiện 2 sự cố kinh điển của khoá phân tán (Bài 7.5):
+// (1) DEL trơn xoá nhầm khoá người khác, (2) GC pause khiến khoá hết hạn và ghi đè dữ liệu mới
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// Khoá một máy viết SAI: nhả bằng DEL trơn
+const RELEASE_LUA_SAFE = &#96;
+if redis.call('GET', KEYS[1]) == ARGV[1] then
+  return redis.call('DEL', KEYS[1])
+end
+return 0&#96;;
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. BUG: DEL trơn xoá nhầm khoá của Worker B -&gt; Worker C chui vào cùng B
+    console.log('=== 1. Plain DEL steals Worker B lock ===');
+    const lockKey = 'labflow:lock:export-report';
+    const gotA = await redis.set(lockKey, 'worker-A', 'PX', 180, 'NX');
+    console.log('t=0ms   Worker A acquire:', gotA);
+
+    await sleep(230); // Worker A chạy chậm quá TTL 180ms -&gt; khoá tự hết hạn
+    const gotB = await redis.set(lockKey, 'worker-B', 'PX', 500, 'NX');
+    console.log('t=230ms Worker B acquire (after A expired):', gotB);
+
+    // Worker A làm xong muộn và gọi DEL trơn trong finally!
+    await redis.del(lockKey);
+    console.log('t=240ms Worker A ran plain DEL -&gt; holder now:', await redis.get(lockKey));
+
+    // Worker C giành khoá ngay trong lúc Worker B vẫn đang làm việc!
+    const gotC = await redis.set(lockKey, 'worker-C', 'PX', 500, 'NX');
+    console.log('t=250ms Worker C acquire while B still running:', gotC, '(BOTH B &amp; C IN CRITICAL SECTION!)');
+
+    // 2. BUG: Kể cả khi dùng Lua nhả đúng, nhịp dừng GC &gt; TTL vẫn cho A ghi đè dữ liệu mới của B!
+    console.log('&#92;n=== 2. Process pause (GC stall) breaks TTL lock even WITH safe Lua release ===');
+    const dbRow = { bookingId: 'BK-77', payload: 'init' };
+    const key2 = 'labflow:lock:booking:BK-77';
+    const tokA = crypto.randomUUID();
+    const tokB = crypto.randomUUID();
+
+    await redis.set(key2, tokA, 'PX', 150, 'NX');
+    console.log('t=0ms   Worker A acquired lock (TTL 150ms), then freezes in GC pause...');
+    await sleep(210); // GC pause 210ms &gt; TTL 150ms
+
+    const bOk = await redis.set(key2, tokB, 'PX', 500, 'NX');
+    console.log('t=210ms Worker B acquired lock:', bOk);
+    dbRow.payload = 'approved-by-B';
+    console.log('t=220ms Worker B wrote to DB -&gt;', dbRow.payload);
+
+    // Worker A tỉnh lại, tin rằng mình vẫn giữ khoá, ghi thẳng xuống DB không có fencing token!
+    dbRow.payload = 'stale-overwrite-by-A';
+    const aRel = await redis.eval(RELEASE_LUA_SAFE, 1, key2, tokA);
+    console.log('t=240ms Worker A woke up, overwrote DB -&gt;', dbRow.payload, '| Lua release returned:', aRel);
+    console.log('Final DB row CORRUPTED:', JSON.stringify(dbRow));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-lock-fencing-fixed.mjs &lt;&lt;'EOF'
+// Task 5 Starter: 05-lock-fencing-fixed.mjs
+// Hoàn thành TODO 1–4: khoá Lua an toàn, watchdog tự dừng khi mất khoá, fencing token, và lặp-lại-vô-hại
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// TODO 1: Viết 3 script Lua chuẩn cho khoá phân tán:
+// A. ACQUIRE_FENCED_LUA:
+//    KEYS[1] = lockKey, KEYS[2] = fenceKey (KHÔNG đặt TTL cho fenceKey!), ARGV[1] = token, ARGV[2] = ttlMs
+//    Nếu SET KEYS[1] ARGV[1] NX PX ARGV[2] thành công -&gt; tăng và trả INCR KEYS[2] (số fence &gt; 0).
+//    Ngược lại -&gt; trả 0.
+export const ACQUIRE_FENCED_LUA = &#96;-- TODO 1A&#96;;
+
+// B. RELEASE_LOCK_LUA:
+//    KEYS[1] = lockKey, ARGV[1] = token
+//    Nếu GET KEYS[1] == ARGV[1] -&gt; trả DEL KEYS[1]. Ngược lại -&gt; trả 0.
+export const RELEASE_LOCK_LUA = &#96;-- TODO 1B&#96;;
+
+// C. EXTEND_LOCK_LUA:
+//    KEYS[1] = lockKey, ARGV[1] = token, ARGV[2] = ttlMs
+//    Nếu GET KEYS[1] == ARGV[1] -&gt; trả PEXPIRE KEYS[1] ARGV[2]. Ngược lại -&gt; trả 0.
+export const EXTEND_LOCK_LUA = &#96;-- TODO 1C&#96;;
+
+// TODO 2: Viết hàm runWithWatchdog(redis, name, ttlMs, workFn)
+// - Tên khoá BẮT BUỘC khớp harness bên dưới:
+//   + lockKey = &#96;labflow:lock:&#36;{name}&#96;
+//   + fenceKey = &#96;&#36;{lockKey}:fence&#96; (KHÔNG được đặt TTL cho fenceKey để bộ đếm tăng đơn điệu mãi!)
+// - Giành khoá bằng ACQUIRE_FENCED_LUA (token = crypto.randomUUID()). Nếu fence === 0 -&gt; trả { acquired: false }.
+// - Tạo AbortController; đặt setInterval mỗi Math.max(20, Math.floor(ttlMs / 3)) ms gọi EXTEND_LOCK_LUA.
+//   + Nếu EXTEND trả 1 -&gt; tăng biến extensions.
+//   + Nếu EXTEND trả 0 -&gt; ĐÃ MẤT KHOÁ! gọi controller.abort(new Error('lock lost')) và clearInterval ngay!
+// - Gọi await workFn({ fence, token, signal: controller.signal }).
+// - Trong finally: clearInterval và nhả khoá bằng RELEASE_LOCK_LUA (bỏ qua nếu trả 0).
+// - Trả về { acquired: true, fence, extensions, value }.
+export async function runWithWatchdog(redis, name, ttlMs, workFn) {
+  throw new Error('TODO 2: implement runWithWatchdog');
+}
+
+// TODO 3: Viết lớp FencedStore mô phỏng bảng DB kiểm mã hàng rào (WHERE fence &lt; newFence)
+// - write(id, value, fence): nếu bản ghi hiện tại có existing.fence &gt;= fence -&gt; KHÔNG ghi đè,
+//   trả { accepted: false, reason: 'STALE_FENCE', currentFence: existing.fence }.
+//   Ngược lại -&gt; lưu { value, fence } và trả { accepted: true, fence }.
+// - read(id): trả bản ghi hiện tại hoặc null.
+export class FencedStore {
+  constructor() {
+    this.rows = new Map();
+  }
+  write(id, value, fence) {
+    throw new Error('TODO 3: implement FencedStore.write');
+  }
+  read(id) {
+    return this.rows.get(id) ?? null;
+  }
+}
+
+// TODO 4: Viết sendNotificationIdempotent(redis, eventId)
+// Không cần khoá phân tán! Dùng khoá riêng cho từng sự kiện:
+//   SET labflow:sent:&lt;eventId&gt; 1 NX EX 3600
+//   (redis.set(&#96;labflow:sent:&#36;{eventId}&#96;, '1', 'EX', 3600, 'NX'))
+// Vì sao không dùng một Set chung + EXPIRE? Vì EXPIRE bị làm mới ở mỗi lần gọi — khi có tải đều,
+// Set chung không bao giờ hết hạn, phình mãi và kéo trượt cửa sổ chống trùng!
+// - Nếu SET trả 'OK' -&gt; lần đầu thấy -&gt; trả { sent: true, duplicate: false }.
+// - Nếu SET trả null -&gt; đã gửi trong cửa sổ 3600s -&gt; trả { sent: false, duplicate: true }.
+export async function sendNotificationIdempotent(redis, eventId) {
+  throw new Error('TODO 4: implement sendNotificationIdempotent');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Safe Lua release prevents stealing Worker B lock ===');
+    const lockKey = 'labflow:lock:export-report';
+    const fenceKey = 'labflow:lock:export-report:fence';
+    const tokA = crypto.randomUUID();
+    const tokB = crypto.randomUUID();
+    const tokC = crypto.randomUUID();
+    const fA = await redis.eval(ACQUIRE_FENCED_LUA, 2, lockKey, fenceKey, tokA, '160');
+    await sleep(210); // A expired
+    const fB = await redis.eval(ACQUIRE_FENCED_LUA, 2, lockKey, fenceKey, tokB, '600');
+    const lateReleaseA = await redis.eval(RELEASE_LOCK_LUA, 1, lockKey, tokA);
+    const fC = await redis.eval(ACQUIRE_FENCED_LUA, 2, lockKey, fenceKey, tokC, '600');
+    const relB = await redis.eval(RELEASE_LOCK_LUA, 1, lockKey, tokB);
+    console.log('fA=%d, fB=%d | late A release=%d (0=blocked) | C while B active=%d (0=blocked) | B release=%d',
+      fA, fB, lateReleaseA, fC, relB);
+
+    console.log('&#92;n=== 2. Watchdog extends lock for long work AND aborts when lock is lost ===');
+    const okRun = await runWithWatchdog(redis, 'nightly-sync', 180, async ({ fence, signal }) =&gt; {
+      await sleep(290); // dài hơn TTL 180ms nhưng watchdog tự gia hạn
+      return { finished: !signal.aborted, fence };
+    });
+    console.log('Long job with watchdog -&gt; acquired=%s, extensions&gt;=2:%s, value=%s',
+      okRun.acquired, okRun.extensions &gt;= 2, JSON.stringify(okRun.value));
+
+    let abortedReason = '';
+    try {
+      await runWithWatchdog(redis, 'stolen-job', 180, async ({ signal }) =&gt; {
+        // Giả lập sự cố: khoá bị mất và worker khác chiếm lấy giữa chừng
+        await redis.set('labflow:lock:stolen-job', 'other-worker-token', 'PX', 1000);
+        await new Promise((resolve, reject) =&gt; {
+          const t = setTimeout(resolve, 400);
+          signal.addEventListener('abort', () =&gt; {
+            clearTimeout(t);
+            reject(signal.reason);
+          });
+        });
+      });
+    } catch (err) {
+      abortedReason = err.message;
+    }
+    console.log('Watchdog abort on lost lock -&gt;', abortedReason);
+
+    console.log('&#92;n=== 3. Fencing token stops stale write after GC pause ===');
+    const store = new FencedStore();
+    const k3 = 'labflow:lock:booking:BK-77';
+    const fk3 = 'labflow:lock:booking:BK-77:fence';
+    const fence1 = await redis.eval(ACQUIRE_FENCED_LUA, 2, k3, fk3, 'tok-A', '140');
+    await sleep(190); // A dính GC pause quá TTL 140ms
+    const fence2 = await redis.eval(ACQUIRE_FENCED_LUA, 2, k3, fk3, 'tok-B', '600');
+    const writeB = store.write('BK-77', 'approved-by-B', fence2);
+    const writeA = store.write('BK-77', 'stale-overwrite-by-A', fence1);
+    console.log('Worker B write (fence=%d): %s', fence2, JSON.stringify(writeB));
+    console.log('Worker A stale write (fence=%d): %s', fence1, JSON.stringify(writeA));
+    console.log('Final DB row INTACT:', JSON.stringify(store.read('BK-77')));
+
+    console.log('&#92;n=== 4. Idempotency replaces lock for duplicate-safe actions ===');
+    const n1 = await sendNotificationIdempotent(redis, 'evt-booking-901');
+    const n2 = await sendNotificationIdempotent(redis, 'evt-booking-901');
+    console.log('Call 1:', JSON.stringify(n1), '| Call 2 (duplicate):', JSON.stringify(n2));
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Task 6 Incident PR Audit (Starter): 06-incident-pr-audit.mjs
+// Một PR gấp lúc 2 giờ sáng gom 4 lỗi chương 7 âm thầm.
+// Chạy thử để thấy 0/4 passed, sau đó sửa 4 hàm (TODO 1–4) để đạt 4/4 passed!
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// ============================================================================
+// BUG 1 (Bài 7.1): Nuốt lỗi runtime bên trong MULTI/EXEC
+// TODO 1: Kiểm từng phần tử [err, val] trong replies; nếu có bất kỳ err nào thì trả { ok: false, errors }
+// ============================================================================
+async function submitBookingBatch(redis, qtyKey, badCounterKey, orderKey) {
+  const replies = await redis
+    .multi()
+    .decr(qtyKey)
+    .incr(badCounterKey) // lỗi runtime nếu badCounterKey chứa chuỗi
+    .set(orderKey, 'ok')
+    .exec();
+  // BUG: chỉ kiểm replies !== null!
+  if (replies !== null) return { ok: true, errors: [] };
+  return { ok: false, errors: ['ABORTED'] };
+}
+
+// ============================================================================
+// BUG 2 (Bài 7.2): Quên UNWATCH khi bỏ ghi làm rò rỉ phép canh trên kết nối
+// TODO 2: WATCH trước khi đọc; nếu số dư &lt; amount phải gọi UNWATCH trước khi return!
+// ============================================================================
+async function reserveCreditsWatch(client, key, amount) {
+  const cur = Number((await client.get(key)) ?? 0); // BUG: đọc TRƯỚC WATCH
+  await client.watch(key);
+  if (cur &lt; amount) {
+    // BUG: quên await client.unwatch()!
+    return { ok: false, reason: 'INSUFFICIENT' };
+  }
+  const res = await client.multi().decrby(key, amount).exec();
+  return res !== null ? { ok: true } : { ok: false, reason: 'CONFLICT' };
+}
+
+// ============================================================================
+// BUG 3 (Bài 7.3): Ba lỗi Lua gộp chung — ghép khoá trong script, quên or 0, cắt cụt số thực &amp; trả false
+// TODO 3: Truyền khoá qua KEYS[1] bằng redis.eval(script, 1, 'labflow:credit:' + userId, String(rateFloat))
+//         (rateFloat là ARGV[1]). Dùng local cur = tonumber(redis.call('GET', KEYS[1]) or 0).
+//         - Nếu khoá vắng mặt hoặc cur &lt; 1 -&gt; trả { 0, '0' } (0 = không đủ tín dụng).
+//         - Ngược lại -&gt; tính refund = cur * tonumber(ARGV[1]) và trả { 1, tostring(refund) } (1 = hợp lệ).
+// ============================================================================
+async function computeRefundLua(redis, userId, rateFloat) {
+  const badScript = &#96;
+    local k = 'labflow:credit:' .. ARGV[1]
+    local cur = tonumber(redis.call('GET', k))
+    if cur &lt; 1 then return false end
+    local refund = cur * tonumber(ARGV[2])
+    return refund
+  &#96;;
+  return await redis.eval(badScript, 0, userId, String(rateFloat));
+}
+
+// ============================================================================
+// BUG 4 (Bài 7.5): Nhả khoá bằng DEL trơn + ghi xuống DB không kiểm fencing token
+// TODO 4: Dùng lại ACQUIRE_FENCED_LUA và RELEASE_LOCK_LUA ở Nhiệm vụ 5:
+//         - acquireLock: lockKey = &#96;labflow:prlock:&#36;{name}&#96;, fenceKey = &#96;labflow:prlock:&#36;{name}:fence&#96;
+//           (khoá fence là một khoá riêng, KHÔNG đặt TTL, tăng INCR KEYS[2] trong cùng script Lua khi SET NX PX thành công).
+//         - releaseLock: nhả bằng Lua so token trước khi DEL.
+//         - writeResource: từ chối ghi nếu existing &amp;&amp; existing.fence &gt;= fence ({ accepted: false, reason: 'STALE_FENCE' }).
+// ============================================================================
+async function acquireLock(redis, name, ttlMs) {
+  const token = crypto.randomUUID();
+  const ok = await redis.set(&#96;labflow:prlock:&#36;{name}&#96;, token, 'PX', ttlMs, 'NX');
+  if (!ok) return null;
+  return { token, fence: 0 }; // BUG: không có fencing token
+}
+
+async function releaseLock(redis, name, token) {
+  // BUG: DEL trơn xoá nhầm khoá của worker khác!
+  return await redis.del(&#96;labflow:prlock:&#36;{name}&#96;);
+}
+
+function writeResource(store, id, value, fence) {
+  // BUG: không kiểm fence -&gt; cho phép worker bị khựng ghi đè dữ liệu mới!
+  store.set(id, { value, fence });
+  return { accepted: true };
+}
+
+// ============================================================================
+// HARNESS KIỂM TOÁN (KHÔNG SỬA PHẦN DƯỚI NÀY)
+// ============================================================================
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const peer = new Redis({ host: '127.0.0.1', port: PORT });
+  let passed = 0;
+  try {
+    await redis.flushdb();
+
+    // Check 1: MULTI phải phát hiện lỗi runtime ở lệnh thứ 2
+    await redis.set('pr:qty', '5');
+    await redis.set('pr:bad', 'not-int');
+    const c1 = await submitBookingBatch(redis, 'pr:qty', 'pr:bad', 'pr:order:1');
+    const ok1 = c1.ok === false &amp;&amp; c1.errors.length === 1;
+    console.log(&#96;[&#36;{ok1 ? 'PASS' : 'FAIL'}] Check 1 (7.1 MULTI runtime error): ok=&#36;{c1.ok}, errors=&#36;{c1.errors.length}&#96;);
+    if (ok1) passed++;
+
+    // Check 2: WATCH phải UNWATCH khi bỏ ghi để không phá giao dịch kế tiếp trên cùng kết nối
+    await redis.set('pr:wallet', '10');
+    await redis.set('pr:other', 'v0');
+    const r2 = await reserveCreditsWatch(redis, 'pr:wallet', 99);
+    await peer.incr('pr:wallet'); // bên ngoài sửa pr:wallet
+    const unrelated = await redis.multi().set('pr:other', 'v1').exec();
+    const ok2 = r2.ok === false &amp;&amp; unrelated !== null &amp;&amp; (await redis.get('pr:other')) === 'v1';
+    console.log(&#96;[&#36;{ok2 ? 'PASS' : 'FAIL'}] Check 2 (7.2 WATCH UNWATCH leak): earlyReturn=&#36;{!r2.ok}, unrelatedCommitted=&#36;{unrelated !== null}&#96;);
+    if (ok2) passed++;
+
+    // Check 3: Lua phải xử lý khoá vắng mặt (trả [0, "0"]) và giữ nguyên số thực "3.75" qua KEYS[1]
+    let c3Missing, c3Float;
+    try {
+      c3Missing = await computeRefundLua(redis, 'absent-user', 0.75);
+      await redis.set('labflow:credit:u42', '5');
+      c3Float = await computeRefundLua(redis, 'u42', 0.75);
+    } catch (e) {
+      c3Missing = e.message;
+    }
+    const ok3 =
+      Array.isArray(c3Missing) &amp;&amp; c3Missing[0] === 0 &amp;&amp;
+      Array.isArray(c3Float) &amp;&amp; c3Float[0] === 1 &amp;&amp; Number(c3Float[1]) === 3.75;
+    console.log(&#96;[&#36;{ok3 ? 'PASS' : 'FAIL'}] Check 3 (7.3 Lua types &amp; KEYS): missing=&#36;{JSON.stringify(c3Missing)}, float=&#36;{JSON.stringify(c3Float)}&#96;);
+    if (ok3) passed++;
+
+    // Check 4: Lua release không xoá khoá của B + fencing token chặn lượt ghi cũ của A
+    const store = new Map();
+    const lockA = await acquireLock(redis, 'job1', 120);
+    await sleep(170); // A hết hạn
+    const lockB = await acquireLock(redis, 'job1', 500);
+    const lateDel = await releaseLock(redis, 'job1', lockA.token);
+    const holderAfterLateDel = await redis.get('labflow:prlock:job1');
+    const wB = writeResource(store, 'doc1', 'fresh-from-B', lockB.fence);
+    const wA = writeResource(store, 'doc1', 'stale-from-A', lockA.fence);
+    const ok4 =
+      lateDel === 0 &amp;&amp;
+      holderAfterLateDel === lockB.token &amp;&amp;
+      wB.accepted === true &amp;&amp;
+      wA.accepted === false &amp;&amp;
+      store.get('doc1')?.value === 'fresh-from-B';
+    console.log(&#96;[&#36;{ok4 ? 'PASS' : 'FAIL'}] Check 4 (7.5 Lua release + fence): lateDel=&#36;{lateDel}, holderIntact=&#36;{holderAfterLateDel === lockB.token}, staleRejected=&#36;{!wA.accepted}, final=&#36;{store.get('doc1')?.value}&#96;);
+    if (ok4) passed++;
+
+    console.log(&#96;&#92;nAUDIT RESULT: &#36;{passed}/4 passed&#96;);
+  } finally {
+    await redis.quit();
+    await peer.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">MULTI limits</span><span class="lz-d">Reproduce no-rollback, <code>EXECABORT</code>, and read-before-<code>MULTI</code>; inspect replies and split <code>multi</code> vs <code>pipeline</code>.</span></div>
@@ -2566,6 +3657,1097 @@ redis-cli
 ├── 05-lock-fencing-buggy.mjs         (Nhiệm vụ 5 sự cố — DEL trơn cướp khoá &amp; nhịp dừng GC ghi đè dữ liệu mới)
 ├── 05-lock-fencing-fixed.mjs         (Nhiệm vụ 5 khung khởi đầu — khoá Lua, watchdog tự dừng, fencing token, lặp-lại-vô-hại)
 └── 06-incident-pr-audit.mjs          (Nhiệm vụ 6 kiểm toán PR 2 giờ sáng — bắt &amp; sửa 4 lỗi ẩn chương 7)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch7/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-7 (11 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch7/ vừa tạo ở trên
+
+cat &gt; 01-multi-buggy.mjs &lt;&lt;'EOF'
+// Task 1 Incident: 01-multi-buggy.mjs
+// Tái hiện 3 lỗi kinh điển khi hiểu nhầm MULTI/EXEC như giao dịch SQL (Bài 7.1)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const rival = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Lỗi lúc chạy (runtime error): KHÔNG có quay lui, kết quả nửa vời bị nuốt
+    console.log('=== 1. Runtime error inside MULTI (no rollback) ===');
+    await redis.set('labflow:kit:esp32:status', 'ready'); // chuỗi, KHÔNG phải số nguyên
+    await redis.set('labflow:kit:esp32:qty', '10');
+
+    const replies = await redis
+      .multi()
+      .decr('labflow:kit:esp32:qty')         // lệnh 1: OK (10 -&gt; 9)
+      .incr('labflow:kit:esp32:status')      // lệnh 2: LỖI lúc chạy (không phải số nguyên!)
+      .set('labflow:order:901', 'confirmed') // lệnh 3: VẪN CHẠY dù lệnh 2 hỏng!
+      .exec();
+
+    // BUG: chỉ kiểm replies !== null, quên duyệt từng phần tử [err, val]
+    console.log('Naive check (replies !== null):', replies !== null ? 'TREATED AS SUCCESS' : 'ABORTED');
+    console.log('Raw replies errors:', replies.map(([err]) =&gt; (err ? err.message : 'OK')));
+    console.log('After partial failure -&gt; qty=%s, order=%s',
+      await redis.get('labflow:kit:esp32:qty'),
+      await redis.get('labflow:order:901'));
+
+    // 2. Lỗi lúc xếp hàng (queue-time error): EXECABORT huỷ cả khối
+    console.log('&#92;n=== 2. Queue-time syntax/arity error (EXECABORT) ===');
+    await redis.set('labflow:before:abort', 'unchanged');
+    try {
+      await redis
+        .multi()
+        .set('labflow:before:abort', 'mutated')
+        .call('SET', 'labflow:missing:value') // sai số tham số lúc xếp hàng
+        .exec();
+    } catch (err) {
+      console.log('EXEC threw:', err.message);
+    }
+    console.log('After EXECABORT -&gt; labflow:before:abort=%s', await redis.get('labflow:before:abort'));
+
+    // 3. Đọc trước MULTI (check-then-MULTI): cuộc đua trừ âm tồn kho
+    console.log('&#92;n=== 3. Read-before-MULTI race (stock goes negative) ===');
+    await redis.set('labflow:kit:pi5:stock', '1');
+
+    async function reserveBuggy(client, student) {
+      const stock = Number(await client.get('labflow:kit:pi5:stock'));
+      if (stock &lt; 1) return { student, ok: false };
+      // Khe hở giữa lượt đọc và lệnh MULTI/EXEC
+      await new Promise((r) =&gt; setTimeout(r, 25));
+      await client
+        .multi()
+        .decr('labflow:kit:pi5:stock')
+        .sadd('labflow:kit:pi5:borrowers', student)
+        .exec();
+      return { student, ok: true };
+    }
+
+    const [r1, r2] = await Promise.all([
+      reserveBuggy(redis, 'sv-an'),
+      reserveBuggy(rival, 'sv-binh'),
+    ]);
+    console.log('Concurrent results:', JSON.stringify([r1, r2]));
+    console.log('Final stock (NEGATIVE!):', await redis.get('labflow:kit:pi5:stock'));
+    console.log('Borrowers:', (await redis.smembers('labflow:kit:pi5:borrowers')).sort());
+  } finally {
+    await redis.quit();
+    await rival.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-multi-fixed.mjs &lt;&lt;'EOF'
+// Task 1 Starter: 01-multi-fixed.mjs
+// Hoàn thành TODO 1–4 để kiểm lỗi từng lệnh trong MULTI, dùng DISCARD, và tách đúng pipeline vs MULTI
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết hàm inspectMultiReplies(replies)
+// - Nếu replies === null -&gt; trả về { status: 'ABORTED_BY_WATCH', values: [], errors: [] }
+// - Duyệt từng cặp [err, val] theo chỉ số i:
+//   + Nếu err tồn tại -&gt; thêm { index: i, message: err.message } vào errors
+//   + Đẩy val vào values
+// - Nếu errors.length &gt; 0 -&gt; trả về { status: 'PARTIAL_FAILURE', values, errors }
+// - Ngược lại -&gt; trả về { status: 'OK', values, errors: [] }
+export function inspectMultiReplies(replies) {
+  throw new Error('TODO 1: implement inspectMultiReplies');
+}
+
+// TODO 2: Viết hàm createSessionAtomically(redis, sid, uid, ttlSec)
+// Dùng redis.multi() để HSET labflow:sess:&lt;sid&gt; { user: String(uid), role: 'student' }
+// VÀ EXPIRE labflow:sess:&lt;sid&gt; ttlSec trong CÙNG một khối cô lập (không bao giờ tồn tại khoá thiếu TTL).
+// Kiểm kết quả qua inspectMultiReplies; nếu status !== 'OK' thì ném lỗi.
+export async function createSessionAtomically(redis, sid, uid, ttlSec) {
+  throw new Error('TODO 2: implement createSessionAtomically');
+}
+
+// TODO 3: Viết hàm readDashboardStats(redis, roomId)
+// Dùng redis.pipeline() (KHÔNG cần MULTI vì 3 lệnh đọc độc lập) để GET:
+//   labflow:views:&lt;roomId&gt;, labflow:likes:&lt;roomId&gt;, labflow:bookings:&lt;roomId&gt;
+// Trả về { views: Number(...), likes: Number(...), bookings: Number(...) } (mặc định 0 nếu null).
+export async function readDashboardStats(redis, roomId) {
+  throw new Error('TODO 3: implement readDashboardStats');
+}
+
+// TODO 4: Viết hàm queueThenDiscard(redis, key)
+// Dùng một kết nối chuyên biệt (hoặc lệnh thô MULTI / SET / DISCARD trên kết nối hiện tại):
+// Gọi redis.call('MULTI'), rồi redis.call('SET', key, 'should-not-commit'),
+// rồi quyết định huỷ bằng redis.call('DISCARD'). Trả về kết quả của DISCARD ('OK').
+export async function queueThenDiscard(redis, key) {
+  throw new Error('TODO 4: implement queueThenDiscard');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Catch runtime errors inside MULTI ===');
+    await redis.set('labflow:kit:esp32:status', 'ready');
+    await redis.set('labflow:kit:esp32:qty', '10');
+    const raw = await redis
+      .multi()
+      .decr('labflow:kit:esp32:qty')
+      .incr('labflow:kit:esp32:status')
+      .set('labflow:order:901', 'confirmed')
+      .exec();
+    const checked = inspectMultiReplies(raw);
+    console.log('Status:', checked.status);
+    console.log('Errors:', JSON.stringify(checked.errors));
+    console.log('Values:', JSON.stringify(checked.values));
+
+    console.log('&#92;n=== 2. MULTI for isolation: session never exists without TTL ===');
+    await createSessionAtomically(redis, 's-701', 2026, 1800);
+    const sess = await redis.hgetall('labflow:sess:s-701');
+    const ttl = await redis.ttl('labflow:sess:s-701');
+    console.log('Session:', JSON.stringify(sess), 'TTL_in_range:', ttl &gt; 1700 &amp;&amp; ttl &lt;= 1800);
+
+    console.log('&#92;n=== 3. Pipeline for independent reads (no MULTI overhead needed) ===');
+    await redis.mset(
+      'labflow:views:A101', '420',
+      'labflow:likes:A101', '58',
+      'labflow:bookings:A101', '19'
+    );
+    const stats = await readDashboardStats(redis, 'A101');
+    console.log('Dashboard stats:', JSON.stringify(stats));
+
+    console.log('&#92;n=== 4. DISCARD drops queued commands cleanly ===');
+    await redis.set('labflow:draft:room', 'original');
+    const discardRes = await queueThenDiscard(redis, 'labflow:draft:room');
+    console.log('DISCARD reply:', discardRes, '| key value:', await redis.get('labflow:draft:room'));
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 02-watch-buggy.mjs &lt;&lt;'EOF'
+// Task 2 Incident: 02-watch-buggy.mjs
+// Tái hiện 3 bẫy kinh điển của WATCH (Bài 7.2): đọc trước WATCH, rò rỉ UNWATCH, và "cái gì tính là đã đổi"
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const connA = new Redis({ host: '127.0.0.1', port: PORT });
+  const connB = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await connA.flushdb();
+
+    // 1. BUG: Đọc TRƯỚC khi WATCH -&gt; cửa sổ race lọt qua không bị phát hiện
+    console.log('=== 1. Read BEFORE WATCH misses concurrent write ===');
+    await connA.set('labflow:quota:slot1', '1');
+    const seenByA = Number(await connA.get('labflow:quota:slot1')); // Đọc trước!
+    // Conn B chen vào giảm xuống 0 TRƯỚC khi Conn A kịp WATCH
+    await connB.decr('labflow:quota:slot1');
+    await connA.watch('labflow:quota:slot1'); // Muộn rồi!
+    const res1 = seenByA &gt;= 1
+      ? await connA.multi().decr('labflow:quota:slot1').exec()
+      : null;
+    console.log('A saw=%d, EXEC returned=%s, final quota=%s (NEGATIVE!)',
+      seenByA, res1 === null ? 'null' : JSON.stringify(res1.map(([, v]) =&gt; v)),
+      await connA.get('labflow:quota:slot1'));
+
+    // 2. BUG: Quên UNWATCH khi quyết định không ghi -&gt; rò rỉ phép canh sang việc sau trên cùng kết nối
+    console.log('&#92;n=== 2. Leaked WATCH (missing UNWATCH) poisons unrelated transaction ===');
+    await connA.set('labflow:wallet:sv1', '5');
+    await connA.set('labflow:profile:sv9', 'old');
+
+    // Handler 1 dùng connA: WATCH wallet:sv1, thấy không đủ 50 điểm -&gt; return sớm mà QUÊN UNWATCH!
+    await connA.watch('labflow:wallet:sv1');
+    const bal = Number(await connA.get('labflow:wallet:sv1'));
+    if (bal &lt; 50) {
+      console.log('Handler 1 aborted early (bal=%d &lt; 50) WITHOUT calling UNWATCH', bal);
+    }
+
+    // Trong lúc đó, connB sửa wallet:sv1 (không liên quan gì tới profile:sv9)
+    await connB.incr('labflow:wallet:sv1');
+
+    // Handler 2 mượn lại connA từ pool để cập nhật profile:sv9 (chẳng hề đụng wallet:sv1!)
+    const leakedExec = await connA.multi().set('labflow:profile:sv9', 'updated').exec();
+    console.log('Handler 2 EXEC on profile:sv9 returned:', leakedExec, '(NULL because of leaked WATCH!)');
+    console.log('profile:sv9 is still:', await connA.get('labflow:profile:sv9'));
+
+    // 3. Cái gì tính là "đã đổi": đọc GET, ghi cùng giá trị, tự hết hạn TTL, và DEL tường minh
+    console.log('&#92;n=== 3. What counts as modified? ===');
+    await connA.set('labflow:readonly', 'v1');
+    await connA.watch('labflow:readonly');
+    await connB.get('labflow:readonly'); // Chỉ đọc -&gt; KHÔNG tính là sửa đổi
+    const roRes = await connA.multi().set('labflow:ro:marker', '1').exec();
+    console.log('Read-only GET from peer -&gt; EXEC:', roRes === null ? 'ABORTED (null)' : 'COMMITTED');
+
+    await connA.set('labflow:same', 'v1');
+    await connA.watch('labflow:same');
+    await connB.set('labflow:same', 'v1'); // Ghi y hệt giá trị cũ!
+    const sameRes = await connA.multi().set('labflow:same:marker', '1').exec();
+    console.log('Same-value overwrite -&gt; EXEC:', sameRes === null ? 'ABORTED (null)' : 'COMMITTED');
+
+    await connA.set('labflow:ttlkey', 'temp', 'PX', 80);
+    await connA.watch('labflow:ttlkey');
+    await new Promise((r) =&gt; setTimeout(r, 150)); // Chờ hết hạn tự nhiên (active expire)
+    const ttlRes = await connA.multi().set('labflow:ttl:marker', '1').exec();
+    console.log('Natural TTL expiration (active expire, Redis 6.0.9+) -&gt; EXEC:', ttlRes === null ? 'ABORTED (null)' : 'COMMITTED');
+
+    await connA.set('labflow:delkey', 'temp');
+    await connA.watch('labflow:delkey');
+    await connB.del('labflow:delkey'); // Xoá tường minh
+    const delRes = await connA.multi().set('labflow:del:marker', '1').exec();
+    console.log('Explicit DEL -&gt; EXEC:', delRes === null ? 'ABORTED (null)' : 'COMMITTED');
+  } finally {
+    await connA.quit();
+    await connB.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-watch-fixed.mjs &lt;&lt;'EOF'
+// Task 2 Starter: 02-watch-fixed.mjs
+// Hoàn thành TODO 1–2: vòng lặp WATCH chuyển điểm chuẩn + benchmark WATCH vs Lua trên khoá nóng
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết transferQuota(client, fromKey, toKey, amount, maxRetries = 10)
+// Quy tắc bắt buộc:
+// 1. Mỗi lần thử (attempt 0..maxRetries-1):
+//    - Gọi client.watch(fromKey, toKey) TRƯỚC khi đọc.
+//    - Đọc số dư hiện tại bằng client.mget(fromKey, toKey).
+//    - Nếu Number(fromBal ?? 0) &lt; amount:
+//      + GỌI await client.unwatch() để không làm rò rỉ phép canh trên kết nối!
+//      + Trả về { ok: false, reason: 'INSUFFICIENT', attempts: attempt + 1 }.
+//    - Gửi client.multi().decrby(fromKey, amount).incrby(toKey, amount).exec().
+//    - Nếu kết quả !== null: kiểm từng phần tử [err], trả { ok: true, attempts: attempt + 1 }.
+//    - Nếu kết quả === null (xung đột WATCH): ngủ lùi dần có nhiễu (vd Math.floor(Math.random() * (attempt + 1) * 4) + 1 ms) rồi lặp.
+// 2. Hết maxRetries mà vẫn xung đột -&gt; trả { ok: false, reason: 'MAX_RETRIES', attempts: maxRetries }.
+export async function transferQuota(client, fromKey, toKey, amount, maxRetries = 10) {
+  throw new Error('TODO 1: implement transferQuota with WATCH + UNWATCH + jittered retry');
+}
+
+// TODO 2: Viết benchmarkHotKey(port, clientsCount, opsPerClient)
+// So sánh WATCH retry loop với Lua script khi clientsCount khách cùng trừ 1 khoá nóng:
+// - Chuẩn bị khoá 'labflow:hot:watch' = totalOps, chạy clientsCount kết nối song song, mỗi kết nối
+//   giảm opsPerClient lần bằng WATCH (maxRetries = 15). Đếm: succeeded, execAttempts, gaveUp, wallMs.
+//   (execAttempts = tổng số lần gọi .exec() — tăng 1 ở mỗi lần gửi MULTI...EXEC, tính cả thành công lẫn trả null.)
+// - Chuẩn bị khoá 'labflow:hot:lua' = totalOps, chạy cùng clientsCount kết nối song song, mỗi kết nối
+//   giảm opsPerClient lần bằng Lua EVAL (đọc -&gt; kiểm &gt;= 1 -&gt; DECR). Đếm: succeeded, scriptCalls, wallMs.
+// - Đóng sạch toàn bộ kết nối trong finally và trả về { watch: {...}, lua: {...} }.
+export async function benchmarkHotKey(port, clientsCount = 20, opsPerClient = 25) {
+  throw new Error('TODO 2: implement benchmarkHotKey comparing WATCH vs Lua');
+}
+
+async function main() {
+  const admin = new Redis({ host: '127.0.0.1', port: PORT });
+  const workers = Array.from({ length: 4 }, () =&gt; new Redis({ host: '127.0.0.1', port: PORT }));
+  try {
+    await admin.flushdb();
+
+    console.log('=== 1. Safe UNWATCH prevents connection-pool leak ===');
+    await admin.set('labflow:wallet:sv1', '5');
+    await admin.set('labflow:wallet:sv2', '100');
+    await admin.set('labflow:profile:sv9', 'old');
+    const low = await transferQuota(workers[0], 'labflow:wallet:sv1', 'labflow:wallet:sv2', 50);
+    await admin.incr('labflow:wallet:sv1'); // đổi wallet:sv1 sau khi workers[0] đã UNWATCH
+    const unrelated = await workers[0].multi().set('labflow:profile:sv9', 'updated').exec();
+    console.log('Insufficient transfer:', JSON.stringify(low));
+    console.log('Unrelated tx on same conn:', unrelated !== null ? 'COMMITTED' : 'LEAKED_ABORT',
+      '| profile:sv9=', await admin.get('labflow:profile:sv9'));
+
+    console.log('&#92;n=== 2. Concurrent multi-key transfer preserves total invariant ===');
+    await admin.set('labflow:wallet:A', '100');
+    await admin.set('labflow:wallet:B', '100');
+    // 4 worker thực hiện 20 giao dịch luân phiên A-&gt;B và B-&gt;A
+    const results = await Promise.all(
+      workers.map(async (w, idx) =&gt; {
+        const out = [];
+        for (let i = 0; i &lt; 5; i++) {
+          const from = (idx + i) % 2 === 0 ? 'labflow:wallet:A' : 'labflow:wallet:B';
+          const to = from === 'labflow:wallet:A' ? 'labflow:wallet:B' : 'labflow:wallet:A';
+          out.push(await transferQuota(w, from, to, 7, 25));
+        }
+        return out;
+      })
+    );
+    const flat = results.flat();
+    const okCount = flat.filter((r) =&gt; r.ok).length;
+    const totalRetries = flat.reduce((s, r) =&gt; s + (r.attempts - 1), 0);
+    const balA = Number(await admin.get('labflow:wallet:A'));
+    const balB = Number(await admin.get('labflow:wallet:B'));
+    console.log('Transfers ok=%d/%d | retries=%d | A=%d, B=%d, total=%d (expected 200)',
+      okCount, flat.length, totalRetries, balA, balB, balA + balB);
+
+    console.log('&#92;n=== 3. Hot-key benchmark: 20 clients x 25 ops = 500 decrements ===');
+    const bench = await benchmarkHotKey(PORT, 20, 25);
+    const amp = (bench.watch.execAttempts / Math.max(1, bench.watch.succeeded)).toFixed(2);
+    console.log(&#96;WATCH: ok=&#36;{bench.watch.succeeded}/500 | execAttempts=&#36;{bench.watch.execAttempts} (&#36;{amp}x) | gaveUp=&#36;{bench.watch.gaveUp} | wall=&#36;{bench.watch.wallMs}ms&#96;);
+    console.log(&#96;LUA:   ok=&#36;{bench.lua.succeeded}/500 | scriptCalls=&#36;{bench.lua.scriptCalls} (1.00x) | wall=&#36;{bench.lua.wallMs}ms&#96;);
+  } finally {
+    await Promise.all([admin.quit(), ...workers.map((w) =&gt; w.quit())]);
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 03-lua-buggy.mjs &lt;&lt;'EOF'
+// Task 3 Incident: 03-lua-buggy.mjs
+// Tái hiện 5 bẫy chuyển đổi kiểu Lua&lt;-&gt;Redis, so sánh chuỗi và lỗi NOSCRIPT sau SCRIPT FLUSH (Bài 7.3)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Five Lua&lt;-&gt;Redis type-conversion traps ===');
+    // Bẫy 1: số thực bị cắt cụt thành số nguyên
+    const trunc = await redis.eval('return 4.8', 0);
+    console.log('Trap 1 (float 4.8 truncated):', trunc);
+
+    // Bẫy 2: false thành null — giống hệt không trả về gì
+    const boolFalse = await redis.eval('return false', 0);
+    const missingKey = await redis.eval("return redis.call('GET', KEYS[1])", 1, 'labflow:nosuch');
+    console.log('Trap 2 (false vs missing key):', { boolFalse, missingKey });
+
+    // Bẫy 3: bảng dừng ở nil đầu tiên
+    const cutArray = await redis.eval('return {1, 2, nil, 4}', 0);
+    console.log('Trap 3 (table stops at nil):', JSON.stringify(cutArray));
+
+    // Bẫy 4: khoá vắng mặt trả false -&gt; tonumber(false) là nil -&gt; nổ khi so sánh
+    try {
+      await redis.eval(
+        "local cur = tonumber(redis.call('GET', KEYS[1])); if cur &lt; 1 then return 0 end; return cur",
+        1,
+        'labflow:absent:stock'
+      );
+    } catch (err) {
+      console.log('Trap 4 (missing key without or 0):', err.message.split('&#92;n')[0]);
+    }
+
+    // Bẫy 5: ARGV là chuỗi -&gt; "10" &lt; "9" đúng theo thứ tự từ điển!
+    const strCmp = await redis.eval('if ARGV[1] &lt; ARGV[2] then return 1 else return 0 end', 0, '10', '9');
+    console.log('Trap 5 (string compare "10" &lt; "9"):', strCmp, '(WRONG! Forgot tonumber())');
+
+    console.log('&#92;n=== 2. EVALSHA without NOSCRIPT fallback after SCRIPT FLUSH ===');
+    const sha = await redis.script('LOAD', "return redis.call('GET', KEYS[1])");
+    await redis.set('labflow:hello', 'world');
+    console.log('Before SCRIPT FLUSH -&gt; EVALSHA:', await redis.evalsha(sha, 1, 'labflow:hello'));
+    await redis.script('FLUSH');
+    try {
+      await redis.evalsha(sha, 1, 'labflow:hello');
+    } catch (err) {
+      console.log('After SCRIPT FLUSH -&gt; EVALSHA threw:', err.message);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-lua-fixed.mjs &lt;&lt;'EOF'
+// Task 3 Starter: 03-lua-fixed.mjs
+// Hoàn thành TODO 1–4: luật chuyển kiểu sạch, EVALSHA+NOSCRIPT fallback, 3 script chuẩn và giải cứu SCRIPT KILL
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết evalCached(redis, cacheMap, name, script, keys, args)
+// - Nếu cacheMap chưa có SHA cho &#96;name&#96;, gọi redis.script('LOAD', script) và lưu vào cacheMap.
+// - Gọi redis.evalsha(sha, keys.length, ...keys, ...args).
+// - Nếu gặp lỗi có chữ 'NOSCRIPT' trong err.message:
+//   gọi lại redis.eval(script, keys.length, ...keys, ...args) (lùi về EVAL sẽ nạp lại vào máy chủ),
+//   và trả về { value, recoveredFromNoScript: true }.
+// - Ngược lại trả về { value, recoveredFromNoScript: false }.
+export async function evalCached(redis, cacheMap, name, script, keys, args) {
+  throw new Error('TODO 1: implement evalCached with NOSCRIPT fallback');
+}
+
+// TODO 2: Viết 2 script Lua chuẩn (KHÔNG ghép tên khoá bên trong script; mọi khoá qua KEYS):
+// A. CLAMPED_CART_DEC_LUA:
+//    KEYS[1] = khoá hash giỏ mượn, ARGV[1] = mã thiết bị (field), ARGV[2] = delta (âm hoặc dương).
+//    Chạy HINCRBY KEYS[1] ARGV[1] tonumber(ARGV[2]).
+//    Nếu kết quả &lt;= 0 -&gt; HDEL KEYS[1] ARGV[1] và trả 0. Ngược lại trả kết quả mới.
+export const CLAMPED_CART_DEC_LUA = &#96;-- TODO 2A&#96;;
+
+// B. TOKEN_BUCKET_LUA:
+//    KEYS[1] = khoá hash gáo token
+//    ARGV[1] = capacity, ARGV[2] = refillPerSec (có thể là số thực, vd 0.5),
+//    ARGV[3] = nowMs (truyền từ ngoài để kiểm thử được!), ARGV[4] = cost (vd 1)
+//    - Đọc tokens, ts từ HMGET KEYS[1] 'tokens' 'ts'.
+//    - Nếu chưa tồn tại -&gt; tokens = capacity, ts = nowMs.
+//    - Tính tokens = math.min(capacity, tokens + math.max(0, (nowMs - ts) / 1000) * refillPerSec).
+//    - Nếu tokens &gt;= cost: trừ cost, HSET tokens &amp; ts, PEXPIRE 60000, trả { 1, tostring(tokens) }.
+//    - Ngược lại: giữ nguyên tokens (đã nạp), HSET tokens &amp; ts, PEXPIRE 60000, trả { 0, tostring(tokens) }.
+export const TOKEN_BUCKET_LUA = &#96;-- TODO 2B&#96;;
+
+// TODO 3: Viết script SAFE_PCALL_INCR_LUA dùng redis.pcall('INCR', KEYS[1]).
+// Nếu ok.err tồn tại -&gt; trả về 'handled: ' .. ok.err. Ngược lại trả về ok.
+export const SAFE_PCALL_INCR_LUA = &#96;-- TODO 3&#96;;
+
+// TODO 4: Viết rescueStuckScript(port)
+// - Mở 2 kết nối: victim và rescuer.
+// - Lưu busy-reply-threshold cũ, đặt CONFIG SET busy-reply-threshold 200.
+// - Trên victim, khởi chạy EVAL "while true do end" 0 (KHÔNG await ngay; nhớ gắn .catch để bắt lỗi killed).
+// - Đợi 300ms để vượt ngưỡng 200ms.
+// - Trên rescuer, thử gọi GET labflow:any -&gt; bắt lỗi BUSY (ghi busyErr).
+// - Trên rescuer, gọi SCRIPT KILL -&gt; ghi killReply ('OK').
+// - Đợi victim settled (ghi victimErr), kiểm tra rescuer.ping() === 'PONG'.
+// - Khôi phục busy-reply-threshold về giá trị cũ và đóng 2 kết nối trong finally.
+// - Trả về { busyErr, killReply, victimErr, pingAfter }.
+export async function rescueStuckScript(port) {
+  throw new Error('TODO 4: implement rescueStuckScript');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Clean Lua type conversions + protocol replies ===');
+    const floatStr = await redis.eval('return tostring(4.8)', 0);
+    const boolInt = await redis.eval('if tonumber(ARGV[1]) &lt; tonumber(ARGV[2]) then return 1 else return 0 end', 0, '10', '9');
+    const packed = await redis.eval('local t = {}; table.insert(t, 1); table.insert(t, 2); table.insert(t, 4); return t', 0);
+    const absentSafe = await redis.eval("return tonumber(redis.call('GET', KEYS[1]) or 0)", 1, 'labflow:absent:stock');
+    const customOk = await redis.eval("return { ok = 'RESERVED' }", 0);
+    let customErr = '';
+    try {
+      await redis.eval("return { err = 'ERR_OUT_OF_STOCK' }", 0);
+    } catch (e) {
+      customErr = e.message;
+    }
+    console.log('floatStr=%s | cmp("10"&lt;"9")=%d | packed=%s | absent=%d | ok=%s | err=%s',
+      floatStr, boolInt, JSON.stringify(packed), absentSafe, customOk, customErr);
+
+    console.log('&#92;n=== 2. EVALSHA with automatic NOSCRIPT fallback ===');
+    const shaCache = new Map();
+    const getScript = "return redis.call('GET', KEYS[1])";
+    await redis.set('labflow:hello', 'world');
+    const first = await evalCached(redis, shaCache, 'get', getScript, ['labflow:hello'], []);
+    await redis.script('FLUSH');
+    const afterFlush = await evalCached(redis, shaCache, 'get', getScript, ['labflow:hello'], []);
+    console.log('Before flush:', JSON.stringify(first));
+    console.log('After SCRIPT FLUSH:', JSON.stringify(afterFlush));
+
+    console.log('&#92;n=== 3. Three production Lua scripts ===');
+    // 3A. Clamped cart decrement
+    await redis.hset('labflow:cart:sv1', 'esp32', '2');
+    const c1 = await redis.eval(CLAMPED_CART_DEC_LUA, 1, 'labflow:cart:sv1', 'esp32', '-1');
+    const c2 = await redis.eval(CLAMPED_CART_DEC_LUA, 1, 'labflow:cart:sv1', 'esp32', '-5');
+    const fieldExists = await redis.hexists('labflow:cart:sv1', 'esp32');
+    console.log('Clamped cart -&gt; after -1: %d | after -5: %d | fieldExists: %d', c1, c2, fieldExists);
+
+    // 3B. Deterministic token bucket returning float as string
+    const tb1 = await redis.eval(TOKEN_BUCKET_LUA, 1, 'labflow:rl:sv1', '5', '0.5', '1000', '1');
+    const tb2 = await redis.eval(TOKEN_BUCKET_LUA, 1, 'labflow:rl:sv1', '5', '0.5', '2000', '1');
+    const tb3 = await redis.eval(TOKEN_BUCKET_LUA, 1, 'labflow:rl:sv1', '5', '0.5', '2000', '4');
+    console.log('Token bucket -&gt; t=1000 cost 1: %s | t=2000(+0.5) cost 1: %s | t=2000 cost 4: %s',
+      JSON.stringify(tb1), JSON.stringify(tb2), JSON.stringify(tb3));
+
+    // 3C. redis.pcall catches expected error cleanly
+    await redis.set('labflow:badint', 'not-a-number');
+    const pcallRes = await redis.eval(SAFE_PCALL_INCR_LUA, 1, 'labflow:badint');
+    console.log('pcall result:', pcallRes);
+
+    console.log('&#92;n=== 4. Rescue runaway read-only script with SCRIPT KILL ===');
+    const rescued = await rescueStuckScript(PORT);
+    console.log('BUSY error:', rescued.busyErr);
+    console.log('SCRIPT KILL:', rescued.killReply, '| victimErr:', rescued.victimErr, '| PING after:', rescued.pingAfter);
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 04-functions-buggy.mjs &lt;&lt;'EOF'
+// Task 4 Incident: 04-functions-buggy.mjs
+// Tái hiện 4 lỗi khi chuyển từ EVAL sang Redis Functions (Bài 7.4)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.call('FUNCTION', 'FLUSH');
+
+    // 1. Quên dòng shebang #!lua name=... ở dòng đầu
+    console.log('=== 1. Missing shebang line ===');
+    try {
+      await redis.call('FUNCTION', 'LOAD', "redis.register_function('bad', function(keys, args) return 1 end)");
+    } catch (err) {
+      console.log('Missing shebang -&gt;', err.message);
+    }
+
+    // 2. Dùng biến toàn cục KEYS/ARGV kiểu EVAL bên trong Function (phải dùng tham số keys, args)
+    console.log('&#92;n=== 2. Using EVAL globals KEYS/ARGV inside a Function ===');
+    const badGlobalsLib = &#96;#!lua name=bad_globals
+redis.register_function('read_bad', function()
+  return redis.call('GET', KEYS[1])
+end)&#96;;
+    await redis.call('FUNCTION', 'LOAD', badGlobalsLib);
+    await redis.set('labflow:stock:esp32', '10');
+    try {
+      await redis.call('FCALL', 'read_bad', 1, 'labflow:stock:esp32');
+    } catch (err) {
+      console.log('Calling bad_globals.read_bad -&gt;', err.message.split('&#92;n')[0]);
+    }
+
+    // 3. Nạp lại cùng tên thư viện mà quên cờ REPLACE
+    console.log('&#92;n=== 3. FUNCTION LOAD without REPLACE on existing library ===');
+    try {
+      await redis.call('FUNCTION', 'LOAD', badGlobalsLib);
+    } catch (err) {
+      console.log('Duplicate LOAD without REPLACE -&gt;', err.message);
+    }
+
+    // 4. Gọi FCALL_RO trên hàm không khai báo cờ no-writes
+    console.log('&#92;n=== 4. FCALL_RO on a function without no-writes flag ===');
+    const writeLib = &#96;#!lua name=bad_ro
+redis.register_function('reserve_only', function(keys, args)
+  return redis.call('DECRBY', keys[1], tonumber(args[1]))
+end)&#96;;
+    await redis.call('FUNCTION', 'LOAD', writeLib);
+    try {
+      await redis.call('FCALL_RO', 'reserve_only', 1, 'labflow:stock:esp32', '2');
+    } catch (err) {
+      console.log('FCALL_RO on write function -&gt;', err.message);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-functions-fixed.mjs &lt;&lt;'EOF'
+// Task 4 Starter: 04-functions-fixed.mjs
+// Hoàn thành TODO 1–4: kiểm sàn Redis 7.0+, nạp thư viện labflow_inv, FCALL/FCALL_RO, DUMP/RESTORE
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// TODO 1: Viết mã thư viện Lua LABFLOW_INV_LIB với shebang &#96;#!lua name=labflow_inv&#96;
+// Đăng ký 2 hàm (nhận tham số thường &#96;(keys, args)&#96;):
+// 1. &#96;reserve_kit&#96;:
+//    keys[1] = khoá tồn kho (string số nguyên), keys[2] = khoá hash các đơn đã giữ
+//    args[1] = số lượng cần giữ, args[2] = mã đơn (vd 'order:88')
+//    - Đọc stock = tonumber(redis.call('GET', keys[1]) or 0), qty = tonumber(args[1])
+//    - Nếu stock &lt; qty -&gt; trả về { err = 'ERR_INSUFFICIENT_STOCK' }
+//    - Ngược lại: DECRBY keys[1] qty, HSET keys[2] args[2] qty, trả về stock - qty.
+// 2. &#96;peek_kit&#96; (dùng dạng bảng với &#96;function_name&#96;, &#96;callback&#96;, &#96;description&#96;, &#96;flags = { 'no-writes' }&#96;):
+//    keys[1] = khoá tồn kho -&gt; trả về redis.call('GET', keys[1]) or '0'.
+export const LABFLOW_INV_LIB = &#96;-- TODO 1&#96;;
+
+// TODO 2: Viết assertFunctionsSupported(redis)
+// - Đọc &#96;INFO server&#96;, trích &#96;redis_version&#96; (vd "8.2.2" hoặc "7.4.0").
+// - Kiểm major &gt;= 7; nếu &lt; 7 thì ném Error rõ ràng (fail loud, KHÔNG lùi sang mã không nguyên tử).
+// - Gọi &#96;COMMAND INFO fcall&#96;; nếu không có phần tử hợp lệ -&gt; ném Error "FCALL command unavailable".
+// - Trả về { redisVersion, fcallSupported: true }.
+export async function assertFunctionsSupported(redis) {
+  throw new Error('TODO 2: implement assertFunctionsSupported');
+}
+
+// TODO 3: Viết backupAndRestoreFunctions(redis)
+// - Gọi &#96;redis.callBuffer('FUNCTION', 'DUMP')&#96; để lấy Buffer nhị phân nguyên vẹn.
+// - Xoá sạch toàn bộ thư viện hiện có bằng &#96;redis.call('FUNCTION', 'FLUSH')&#96;.
+// - Khôi phục lại từ Buffer bằng &#96;redis.call('FUNCTION', 'RESTORE', dumpBuf, 'REPLACE')&#96;.
+// - Trả về { dumpBytes: dumpBuf.length, restoreReply }.
+export async function backupAndRestoreFunctions(redis) {
+  throw new Error('TODO 3: implement backupAndRestoreFunctions');
+}
+
+// TODO 4: Viết chooseProgrammability({ sharedAcrossServices = false, supportsFunctions = true } = {})
+// - Nếu !supportsFunctions -&gt; trả 'EVAL' (hoặc cảnh báo môi trường khoá Functions).
+// - Nếu sharedAcrossServices -&gt; trả 'REDIS_FUNCTIONS' (nhiều dịch vụ phụ thuộc, cần tên/phiên bản/tồn tại trong RDB).
+// - Ngược lại -&gt; trả 'EVAL' (script riêng 1 dịch vụ, thư viện khách tự lo SHA/NOSCRIPT).
+export function chooseProgrammability({ sharedAcrossServices = false, supportsFunctions = true } = {}) {
+  throw new Error('TODO 4: implement chooseProgrammability');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.call('FUNCTION', 'FLUSH');
+
+    console.log('=== 1. Version &amp; COMMAND INFO gate (fail loud) ===');
+    const envCheck = await assertFunctionsSupported(redis);
+    console.log('Redis supports Functions:', envCheck.fcallSupported, '| major &gt;= 7:', Number(envCheck.redisVersion.split('.')[0]) &gt;= 7);
+
+    console.log('&#92;n=== 2. Load library labflow_inv &amp; inspect metadata ===');
+    const libName = await redis.call('FUNCTION', 'LOAD', 'REPLACE', LABFLOW_INV_LIB);
+    const list = await redis.call('FUNCTION', 'LIST', 'LIBRARYNAME', 'labflow_inv');
+    const stats = await redis.call('FUNCTION', 'STATS');
+    const engineIdx = stats.indexOf('engines');
+    const luaStats = stats[engineIdx + 1][1];
+    console.log('Loaded library:', libName, '| list count:', list.length, '| stats:', JSON.stringify(luaStats));
+
+    console.log('&#92;n=== 3. FCALL write vs FCALL_RO read-only contract ===');
+    await redis.set('labflow:stock:esp32', '10');
+    const rem1 = await redis.call('FCALL', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '3', 'order:88');
+    const peek1 = await redis.call('FCALL_RO', 'peek_kit', 1, 'labflow:stock:esp32');
+    const reserved = await redis.hgetall('labflow:reserved:esp32');
+    let roWriteErr = '';
+    try {
+      await redis.call('FCALL_RO', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '1', 'order:89');
+    } catch (e) {
+      roWriteErr = e.message;
+    }
+    let overbookErr = '';
+    try {
+      await redis.call('FCALL', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '20', 'order:90');
+    } catch (e) {
+      overbookErr = e.message;
+    }
+    console.log('After reserve 3 -&gt; remaining=%d | FCALL_RO peek=%s | reserved=%s', rem1, peek1, JSON.stringify(reserved));
+    console.log('FCALL_RO on write fn:', roWriteErr);
+    console.log('Overbook error:', overbookErr);
+
+    console.log('&#92;n=== 4. Atomic FUNCTION LOAD REPLACE + DUMP / FLUSH / RESTORE ===');
+    await redis.call('FUNCTION', 'LOAD', 'REPLACE', LABFLOW_INV_LIB);
+    const mig = await backupAndRestoreFunctions(redis);
+    const rem2 = await redis.call('FCALL', 'reserve_kit', 2, 'labflow:stock:esp32', 'labflow:reserved:esp32', '2', 'order:91');
+    console.log(&#96;DUMP bytes &gt; 0: &#36;{mig.dumpBytes &gt; 0} | RESTORE: &#36;{mig.restoreReply} | FCALL after restore -&gt; remaining=&#36;{rem2}&#96;);
+
+    console.log('&#92;n=== 5. EVAL vs Functions decision matrix ===');
+    console.log('Single service, 5-line unlock:', chooseProgrammability({ sharedAcrossServices: false, supportsFunctions: true }));
+    console.log('3 services sharing inventory:', chooseProgrammability({ sharedAcrossServices: true, supportsFunctions: true }));
+    console.log('Managed Redis without Functions:', chooseProgrammability({ sharedAcrossServices: true, supportsFunctions: false }));
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 05-lock-fencing-buggy.mjs &lt;&lt;'EOF'
+// Task 5 Incident: 05-lock-fencing-buggy.mjs
+// Tái hiện 2 sự cố kinh điển của khoá phân tán (Bài 7.5):
+// (1) DEL trơn xoá nhầm khoá người khác, (2) GC pause khiến khoá hết hạn và ghi đè dữ liệu mới
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// Khoá một máy viết SAI: nhả bằng DEL trơn
+const RELEASE_LUA_SAFE = &#96;
+if redis.call('GET', KEYS[1]) == ARGV[1] then
+  return redis.call('DEL', KEYS[1])
+end
+return 0&#96;;
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. BUG: DEL trơn xoá nhầm khoá của Worker B -&gt; Worker C chui vào cùng B
+    console.log('=== 1. Plain DEL steals Worker B lock ===');
+    const lockKey = 'labflow:lock:export-report';
+    const gotA = await redis.set(lockKey, 'worker-A', 'PX', 180, 'NX');
+    console.log('t=0ms   Worker A acquire:', gotA);
+
+    await sleep(230); // Worker A chạy chậm quá TTL 180ms -&gt; khoá tự hết hạn
+    const gotB = await redis.set(lockKey, 'worker-B', 'PX', 500, 'NX');
+    console.log('t=230ms Worker B acquire (after A expired):', gotB);
+
+    // Worker A làm xong muộn và gọi DEL trơn trong finally!
+    await redis.del(lockKey);
+    console.log('t=240ms Worker A ran plain DEL -&gt; holder now:', await redis.get(lockKey));
+
+    // Worker C giành khoá ngay trong lúc Worker B vẫn đang làm việc!
+    const gotC = await redis.set(lockKey, 'worker-C', 'PX', 500, 'NX');
+    console.log('t=250ms Worker C acquire while B still running:', gotC, '(BOTH B &amp; C IN CRITICAL SECTION!)');
+
+    // 2. BUG: Kể cả khi dùng Lua nhả đúng, nhịp dừng GC &gt; TTL vẫn cho A ghi đè dữ liệu mới của B!
+    console.log('&#92;n=== 2. Process pause (GC stall) breaks TTL lock even WITH safe Lua release ===');
+    const dbRow = { bookingId: 'BK-77', payload: 'init' };
+    const key2 = 'labflow:lock:booking:BK-77';
+    const tokA = crypto.randomUUID();
+    const tokB = crypto.randomUUID();
+
+    await redis.set(key2, tokA, 'PX', 150, 'NX');
+    console.log('t=0ms   Worker A acquired lock (TTL 150ms), then freezes in GC pause...');
+    await sleep(210); // GC pause 210ms &gt; TTL 150ms
+
+    const bOk = await redis.set(key2, tokB, 'PX', 500, 'NX');
+    console.log('t=210ms Worker B acquired lock:', bOk);
+    dbRow.payload = 'approved-by-B';
+    console.log('t=220ms Worker B wrote to DB -&gt;', dbRow.payload);
+
+    // Worker A tỉnh lại, tin rằng mình vẫn giữ khoá, ghi thẳng xuống DB không có fencing token!
+    dbRow.payload = 'stale-overwrite-by-A';
+    const aRel = await redis.eval(RELEASE_LUA_SAFE, 1, key2, tokA);
+    console.log('t=240ms Worker A woke up, overwrote DB -&gt;', dbRow.payload, '| Lua release returned:', aRel);
+    console.log('Final DB row CORRUPTED:', JSON.stringify(dbRow));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-lock-fencing-fixed.mjs &lt;&lt;'EOF'
+// Task 5 Starter: 05-lock-fencing-fixed.mjs
+// Hoàn thành TODO 1–4: khoá Lua an toàn, watchdog tự dừng khi mất khoá, fencing token, và lặp-lại-vô-hại
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// TODO 1: Viết 3 script Lua chuẩn cho khoá phân tán:
+// A. ACQUIRE_FENCED_LUA:
+//    KEYS[1] = lockKey, KEYS[2] = fenceKey (KHÔNG đặt TTL cho fenceKey!), ARGV[1] = token, ARGV[2] = ttlMs
+//    Nếu SET KEYS[1] ARGV[1] NX PX ARGV[2] thành công -&gt; tăng và trả INCR KEYS[2] (số fence &gt; 0).
+//    Ngược lại -&gt; trả 0.
+export const ACQUIRE_FENCED_LUA = &#96;-- TODO 1A&#96;;
+
+// B. RELEASE_LOCK_LUA:
+//    KEYS[1] = lockKey, ARGV[1] = token
+//    Nếu GET KEYS[1] == ARGV[1] -&gt; trả DEL KEYS[1]. Ngược lại -&gt; trả 0.
+export const RELEASE_LOCK_LUA = &#96;-- TODO 1B&#96;;
+
+// C. EXTEND_LOCK_LUA:
+//    KEYS[1] = lockKey, ARGV[1] = token, ARGV[2] = ttlMs
+//    Nếu GET KEYS[1] == ARGV[1] -&gt; trả PEXPIRE KEYS[1] ARGV[2]. Ngược lại -&gt; trả 0.
+export const EXTEND_LOCK_LUA = &#96;-- TODO 1C&#96;;
+
+// TODO 2: Viết hàm runWithWatchdog(redis, name, ttlMs, workFn)
+// - Tên khoá BẮT BUỘC khớp harness bên dưới:
+//   + lockKey = &#96;labflow:lock:&#36;{name}&#96;
+//   + fenceKey = &#96;&#36;{lockKey}:fence&#96; (KHÔNG được đặt TTL cho fenceKey để bộ đếm tăng đơn điệu mãi!)
+// - Giành khoá bằng ACQUIRE_FENCED_LUA (token = crypto.randomUUID()). Nếu fence === 0 -&gt; trả { acquired: false }.
+// - Tạo AbortController; đặt setInterval mỗi Math.max(20, Math.floor(ttlMs / 3)) ms gọi EXTEND_LOCK_LUA.
+//   + Nếu EXTEND trả 1 -&gt; tăng biến extensions.
+//   + Nếu EXTEND trả 0 -&gt; ĐÃ MẤT KHOÁ! gọi controller.abort(new Error('lock lost')) và clearInterval ngay!
+// - Gọi await workFn({ fence, token, signal: controller.signal }).
+// - Trong finally: clearInterval và nhả khoá bằng RELEASE_LOCK_LUA (bỏ qua nếu trả 0).
+// - Trả về { acquired: true, fence, extensions, value }.
+export async function runWithWatchdog(redis, name, ttlMs, workFn) {
+  throw new Error('TODO 2: implement runWithWatchdog');
+}
+
+// TODO 3: Viết lớp FencedStore mô phỏng bảng DB kiểm mã hàng rào (WHERE fence &lt; newFence)
+// - write(id, value, fence): nếu bản ghi hiện tại có existing.fence &gt;= fence -&gt; KHÔNG ghi đè,
+//   trả { accepted: false, reason: 'STALE_FENCE', currentFence: existing.fence }.
+//   Ngược lại -&gt; lưu { value, fence } và trả { accepted: true, fence }.
+// - read(id): trả bản ghi hiện tại hoặc null.
+export class FencedStore {
+  constructor() {
+    this.rows = new Map();
+  }
+  write(id, value, fence) {
+    throw new Error('TODO 3: implement FencedStore.write');
+  }
+  read(id) {
+    return this.rows.get(id) ?? null;
+  }
+}
+
+// TODO 4: Viết sendNotificationIdempotent(redis, eventId)
+// Không cần khoá phân tán! Dùng khoá riêng cho từng sự kiện:
+//   SET labflow:sent:&lt;eventId&gt; 1 NX EX 3600
+//   (redis.set(&#96;labflow:sent:&#36;{eventId}&#96;, '1', 'EX', 3600, 'NX'))
+// Vì sao không dùng một Set chung + EXPIRE? Vì EXPIRE bị làm mới ở mỗi lần gọi — khi có tải đều,
+// Set chung không bao giờ hết hạn, phình mãi và kéo trượt cửa sổ chống trùng!
+// - Nếu SET trả 'OK' -&gt; lần đầu thấy -&gt; trả { sent: true, duplicate: false }.
+// - Nếu SET trả null -&gt; đã gửi trong cửa sổ 3600s -&gt; trả { sent: false, duplicate: true }.
+export async function sendNotificationIdempotent(redis, eventId) {
+  throw new Error('TODO 4: implement sendNotificationIdempotent');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== 1. Safe Lua release prevents stealing Worker B lock ===');
+    const lockKey = 'labflow:lock:export-report';
+    const fenceKey = 'labflow:lock:export-report:fence';
+    const tokA = crypto.randomUUID();
+    const tokB = crypto.randomUUID();
+    const tokC = crypto.randomUUID();
+    const fA = await redis.eval(ACQUIRE_FENCED_LUA, 2, lockKey, fenceKey, tokA, '160');
+    await sleep(210); // A expired
+    const fB = await redis.eval(ACQUIRE_FENCED_LUA, 2, lockKey, fenceKey, tokB, '600');
+    const lateReleaseA = await redis.eval(RELEASE_LOCK_LUA, 1, lockKey, tokA);
+    const fC = await redis.eval(ACQUIRE_FENCED_LUA, 2, lockKey, fenceKey, tokC, '600');
+    const relB = await redis.eval(RELEASE_LOCK_LUA, 1, lockKey, tokB);
+    console.log('fA=%d, fB=%d | late A release=%d (0=blocked) | C while B active=%d (0=blocked) | B release=%d',
+      fA, fB, lateReleaseA, fC, relB);
+
+    console.log('&#92;n=== 2. Watchdog extends lock for long work AND aborts when lock is lost ===');
+    const okRun = await runWithWatchdog(redis, 'nightly-sync', 180, async ({ fence, signal }) =&gt; {
+      await sleep(290); // dài hơn TTL 180ms nhưng watchdog tự gia hạn
+      return { finished: !signal.aborted, fence };
+    });
+    console.log('Long job with watchdog -&gt; acquired=%s, extensions&gt;=2:%s, value=%s',
+      okRun.acquired, okRun.extensions &gt;= 2, JSON.stringify(okRun.value));
+
+    let abortedReason = '';
+    try {
+      await runWithWatchdog(redis, 'stolen-job', 180, async ({ signal }) =&gt; {
+        // Giả lập sự cố: khoá bị mất và worker khác chiếm lấy giữa chừng
+        await redis.set('labflow:lock:stolen-job', 'other-worker-token', 'PX', 1000);
+        await new Promise((resolve, reject) =&gt; {
+          const t = setTimeout(resolve, 400);
+          signal.addEventListener('abort', () =&gt; {
+            clearTimeout(t);
+            reject(signal.reason);
+          });
+        });
+      });
+    } catch (err) {
+      abortedReason = err.message;
+    }
+    console.log('Watchdog abort on lost lock -&gt;', abortedReason);
+
+    console.log('&#92;n=== 3. Fencing token stops stale write after GC pause ===');
+    const store = new FencedStore();
+    const k3 = 'labflow:lock:booking:BK-77';
+    const fk3 = 'labflow:lock:booking:BK-77:fence';
+    const fence1 = await redis.eval(ACQUIRE_FENCED_LUA, 2, k3, fk3, 'tok-A', '140');
+    await sleep(190); // A dính GC pause quá TTL 140ms
+    const fence2 = await redis.eval(ACQUIRE_FENCED_LUA, 2, k3, fk3, 'tok-B', '600');
+    const writeB = store.write('BK-77', 'approved-by-B', fence2);
+    const writeA = store.write('BK-77', 'stale-overwrite-by-A', fence1);
+    console.log('Worker B write (fence=%d): %s', fence2, JSON.stringify(writeB));
+    console.log('Worker A stale write (fence=%d): %s', fence1, JSON.stringify(writeA));
+    console.log('Final DB row INTACT:', JSON.stringify(store.read('BK-77')));
+
+    console.log('&#92;n=== 4. Idempotency replaces lock for duplicate-safe actions ===');
+    const n1 = await sendNotificationIdempotent(redis, 'evt-booking-901');
+    const n2 = await sendNotificationIdempotent(redis, 'evt-booking-901');
+    console.log('Call 1:', JSON.stringify(n1), '| Call 2 (duplicate):', JSON.stringify(n2));
+  } finally {
+    await redis.quit();
+  }
+}
+
+if (import.meta.url === &#96;file://&#36;{process.argv[1]}&#96;) {
+  main().catch((err) =&gt; {
+    console.error(err);
+    process.exit(1);
+  });
+}
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Task 6 Incident PR Audit (Starter): 06-incident-pr-audit.mjs
+// Một PR gấp lúc 2 giờ sáng gom 4 lỗi chương 7 âm thầm.
+// Chạy thử để thấy 0/4 passed, sau đó sửa 4 hàm (TODO 1–4) để đạt 4/4 passed!
+import crypto from 'node:crypto';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// ============================================================================
+// BUG 1 (Bài 7.1): Nuốt lỗi runtime bên trong MULTI/EXEC
+// TODO 1: Kiểm từng phần tử [err, val] trong replies; nếu có bất kỳ err nào thì trả { ok: false, errors }
+// ============================================================================
+async function submitBookingBatch(redis, qtyKey, badCounterKey, orderKey) {
+  const replies = await redis
+    .multi()
+    .decr(qtyKey)
+    .incr(badCounterKey) // lỗi runtime nếu badCounterKey chứa chuỗi
+    .set(orderKey, 'ok')
+    .exec();
+  // BUG: chỉ kiểm replies !== null!
+  if (replies !== null) return { ok: true, errors: [] };
+  return { ok: false, errors: ['ABORTED'] };
+}
+
+// ============================================================================
+// BUG 2 (Bài 7.2): Quên UNWATCH khi bỏ ghi làm rò rỉ phép canh trên kết nối
+// TODO 2: WATCH trước khi đọc; nếu số dư &lt; amount phải gọi UNWATCH trước khi return!
+// ============================================================================
+async function reserveCreditsWatch(client, key, amount) {
+  const cur = Number((await client.get(key)) ?? 0); // BUG: đọc TRƯỚC WATCH
+  await client.watch(key);
+  if (cur &lt; amount) {
+    // BUG: quên await client.unwatch()!
+    return { ok: false, reason: 'INSUFFICIENT' };
+  }
+  const res = await client.multi().decrby(key, amount).exec();
+  return res !== null ? { ok: true } : { ok: false, reason: 'CONFLICT' };
+}
+
+// ============================================================================
+// BUG 3 (Bài 7.3): Ba lỗi Lua gộp chung — ghép khoá trong script, quên or 0, cắt cụt số thực &amp; trả false
+// TODO 3: Truyền khoá qua KEYS[1] bằng redis.eval(script, 1, 'labflow:credit:' + userId, String(rateFloat))
+//         (rateFloat là ARGV[1]). Dùng local cur = tonumber(redis.call('GET', KEYS[1]) or 0).
+//         - Nếu khoá vắng mặt hoặc cur &lt; 1 -&gt; trả { 0, '0' } (0 = không đủ tín dụng).
+//         - Ngược lại -&gt; tính refund = cur * tonumber(ARGV[1]) và trả { 1, tostring(refund) } (1 = hợp lệ).
+// ============================================================================
+async function computeRefundLua(redis, userId, rateFloat) {
+  const badScript = &#96;
+    local k = 'labflow:credit:' .. ARGV[1]
+    local cur = tonumber(redis.call('GET', k))
+    if cur &lt; 1 then return false end
+    local refund = cur * tonumber(ARGV[2])
+    return refund
+  &#96;;
+  return await redis.eval(badScript, 0, userId, String(rateFloat));
+}
+
+// ============================================================================
+// BUG 4 (Bài 7.5): Nhả khoá bằng DEL trơn + ghi xuống DB không kiểm fencing token
+// TODO 4: Dùng lại ACQUIRE_FENCED_LUA và RELEASE_LOCK_LUA ở Nhiệm vụ 5:
+//         - acquireLock: lockKey = &#96;labflow:prlock:&#36;{name}&#96;, fenceKey = &#96;labflow:prlock:&#36;{name}:fence&#96;
+//           (khoá fence là một khoá riêng, KHÔNG đặt TTL, tăng INCR KEYS[2] trong cùng script Lua khi SET NX PX thành công).
+//         - releaseLock: nhả bằng Lua so token trước khi DEL.
+//         - writeResource: từ chối ghi nếu existing &amp;&amp; existing.fence &gt;= fence ({ accepted: false, reason: 'STALE_FENCE' }).
+// ============================================================================
+async function acquireLock(redis, name, ttlMs) {
+  const token = crypto.randomUUID();
+  const ok = await redis.set(&#96;labflow:prlock:&#36;{name}&#96;, token, 'PX', ttlMs, 'NX');
+  if (!ok) return null;
+  return { token, fence: 0 }; // BUG: không có fencing token
+}
+
+async function releaseLock(redis, name, token) {
+  // BUG: DEL trơn xoá nhầm khoá của worker khác!
+  return await redis.del(&#96;labflow:prlock:&#36;{name}&#96;);
+}
+
+function writeResource(store, id, value, fence) {
+  // BUG: không kiểm fence -&gt; cho phép worker bị khựng ghi đè dữ liệu mới!
+  store.set(id, { value, fence });
+  return { accepted: true };
+}
+
+// ============================================================================
+// HARNESS KIỂM TOÁN (KHÔNG SỬA PHẦN DƯỚI NÀY)
+// ============================================================================
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const peer = new Redis({ host: '127.0.0.1', port: PORT });
+  let passed = 0;
+  try {
+    await redis.flushdb();
+
+    // Check 1: MULTI phải phát hiện lỗi runtime ở lệnh thứ 2
+    await redis.set('pr:qty', '5');
+    await redis.set('pr:bad', 'not-int');
+    const c1 = await submitBookingBatch(redis, 'pr:qty', 'pr:bad', 'pr:order:1');
+    const ok1 = c1.ok === false &amp;&amp; c1.errors.length === 1;
+    console.log(&#96;[&#36;{ok1 ? 'PASS' : 'FAIL'}] Check 1 (7.1 MULTI runtime error): ok=&#36;{c1.ok}, errors=&#36;{c1.errors.length}&#96;);
+    if (ok1) passed++;
+
+    // Check 2: WATCH phải UNWATCH khi bỏ ghi để không phá giao dịch kế tiếp trên cùng kết nối
+    await redis.set('pr:wallet', '10');
+    await redis.set('pr:other', 'v0');
+    const r2 = await reserveCreditsWatch(redis, 'pr:wallet', 99);
+    await peer.incr('pr:wallet'); // bên ngoài sửa pr:wallet
+    const unrelated = await redis.multi().set('pr:other', 'v1').exec();
+    const ok2 = r2.ok === false &amp;&amp; unrelated !== null &amp;&amp; (await redis.get('pr:other')) === 'v1';
+    console.log(&#96;[&#36;{ok2 ? 'PASS' : 'FAIL'}] Check 2 (7.2 WATCH UNWATCH leak): earlyReturn=&#36;{!r2.ok}, unrelatedCommitted=&#36;{unrelated !== null}&#96;);
+    if (ok2) passed++;
+
+    // Check 3: Lua phải xử lý khoá vắng mặt (trả [0, "0"]) và giữ nguyên số thực "3.75" qua KEYS[1]
+    let c3Missing, c3Float;
+    try {
+      c3Missing = await computeRefundLua(redis, 'absent-user', 0.75);
+      await redis.set('labflow:credit:u42', '5');
+      c3Float = await computeRefundLua(redis, 'u42', 0.75);
+    } catch (e) {
+      c3Missing = e.message;
+    }
+    const ok3 =
+      Array.isArray(c3Missing) &amp;&amp; c3Missing[0] === 0 &amp;&amp;
+      Array.isArray(c3Float) &amp;&amp; c3Float[0] === 1 &amp;&amp; Number(c3Float[1]) === 3.75;
+    console.log(&#96;[&#36;{ok3 ? 'PASS' : 'FAIL'}] Check 3 (7.3 Lua types &amp; KEYS): missing=&#36;{JSON.stringify(c3Missing)}, float=&#36;{JSON.stringify(c3Float)}&#96;);
+    if (ok3) passed++;
+
+    // Check 4: Lua release không xoá khoá của B + fencing token chặn lượt ghi cũ của A
+    const store = new Map();
+    const lockA = await acquireLock(redis, 'job1', 120);
+    await sleep(170); // A hết hạn
+    const lockB = await acquireLock(redis, 'job1', 500);
+    const lateDel = await releaseLock(redis, 'job1', lockA.token);
+    const holderAfterLateDel = await redis.get('labflow:prlock:job1');
+    const wB = writeResource(store, 'doc1', 'fresh-from-B', lockB.fence);
+    const wA = writeResource(store, 'doc1', 'stale-from-A', lockA.fence);
+    const ok4 =
+      lateDel === 0 &amp;&amp;
+      holderAfterLateDel === lockB.token &amp;&amp;
+      wB.accepted === true &amp;&amp;
+      wA.accepted === false &amp;&amp;
+      store.get('doc1')?.value === 'fresh-from-B';
+    console.log(&#96;[&#36;{ok4 ? 'PASS' : 'FAIL'}] Check 4 (7.5 Lua release + fence): lateDel=&#36;{lateDel}, holderIntact=&#36;{holderAfterLateDel === lockB.token}, staleRejected=&#36;{!wA.accepted}, final=&#36;{store.get('doc1')?.value}&#96;);
+    if (ok4) passed++;
+
+    console.log(&#96;&#92;nAUDIT RESULT: &#36;{passed}/4 passed&#96;);
+  } finally {
+    await redis.quit();
+    await peer.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Giới hạn MULTI</span><span class="lz-d">Tái hiện không quay lui, <code>EXECABORT</code>, race đọc-trước-<code>MULTI</code>; kiểm từng kết quả và tách <code>multi</code> vs <code>pipeline</code>.</span></div>

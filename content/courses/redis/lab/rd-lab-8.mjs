@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 8 — LabFlow messaging: Pub/Sub, Streams, consumer groups & DLQ / 🧪 Lab 8 — Nhắn tin LabFlow: Pub/Sub, Stream, nhóm tiêu thụ và thư chết
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-8.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-8.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-8/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -94,6 +94,1027 @@ redis-cli CONFIG GET maxmemory-policy</code></pre>
 ├── 05-choose-bench-buggy.mjs          (Task 5 incident — crash loss Pub/Sub vs List vs Stream &amp; cache-mode risk)
 ├── 05-choose-bench-fixed.mjs          (Task 5 starter skeleton — 4-mode bench, Lua capacity math, 3 questions, audit)
 └── 06-incident-pr-audit.mjs           (Task 6 2 AM PR audit — diagnose &amp; fix 4 silent Chapter 8 bugs)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch8/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-8 starter kit (11 starter files)
+# Run this inside the lab-redis-ch8/ folder you created above
+
+cat &gt; 01-pubsub-buggy.mjs &lt;&lt;'EOF'
+// Task 1 Incident: 01-pubsub-buggy.mjs
+// Tái hiện 3 lỗi kinh điển khi dùng Redis Pub/Sub sai cách (Bài 8.1)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const w1 = new Redis({ host: '127.0.0.1', port: PORT });
+  const w2 = new Redis({ host: '127.0.0.1', port: PORT });
+  const w3 = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Nhiều-nhất-một-lần (at-most-once): PUBLISH khi chưa có ai nghe trả 0 và mất vĩnh viễn
+    console.log('=== 1. At-most-once: PUBLISH before subscriber connects ===');
+    const r0a = await redis.publish('labflow:jobs:email', 'booking:1001');
+    const r0b = await redis.publish('labflow:jobs:email', 'booking:1002');
+    console.log('PUBLISH while offline -&gt; receivers:', r0a, r0b, '(both VANISHED forever)');
+
+    const lateReceived = [];
+    w1.on('message', (_ch, msg) =&gt; lateReceived.push(msg));
+    await w1.subscribe('labflow:jobs:email');
+    const r1 = await redis.publish('labflow:jobs:email', 'booking:1003');
+    await sleep(60);
+    console.log('PUBLISH after w1 joined -&gt; receivers:', r1);
+    console.log('w1 received only:', JSON.stringify(lateReceived), '(missed 1001 &amp; 1002)');
+
+    // 2. Bẫy dùng Pub/Sub làm hàng đợi việc: 3 worker nhận CÙNG 1 việc (chạy 3 lần!)
+    console.log('&#92;n=== 2. Pub/Sub as a job queue: 3 workers duplicate the same job ===');
+    const executedBy = [];
+    w2.on('message', (_ch, msg) =&gt; executedBy.push(&#96;w2:&#36;{msg}&#96;));
+    w3.on('message', (_ch, msg) =&gt; executedBy.push(&#96;w3:&#36;{msg}&#96;));
+    await w2.subscribe('labflow:jobs:email');
+    await w3.subscribe('labflow:jobs:email');
+    // w1 đã nghe từ trước -&gt; tổng 3 worker cùng nghe
+    const pubCount = await redis.publish('labflow:jobs:email', 'job:send-invoice-55');
+    await sleep(60);
+    console.log('PUBLISH job:send-invoice-55 -&gt; receivers:', pubCount);
+    console.log('Total executions (w1 + w2 + w3):', 1 + executedBy.length, '-&gt; duplicated on:', ['w1:job:send-invoice-55', ...executedBy].sort().join(', '));
+
+    // 3. Chế độ đăng ký trên kết nối chính (RESP2): gọi GET bị ném lỗi
+    console.log('&#92;n=== 3. Subscriber mode breaks normal commands on the same connection ===');
+    await redis.set('labflow:room:A101', 'available');
+    console.log('DBSIZE before subscribe (channels are NOT keys):', await redis.dbsize());
+    await redis.subscribe('labflow:alerts');
+    try {
+      await redis.get('labflow:room:A101');
+    } catch (err) {
+      console.log('GET on subscribed connection threw:', err.message);
+    }
+
+    // 4. Kiểm tra giới hạn bộ đệm đầu ra cho pubsub (bảo vệ RAM khi bên nhận chậm)
+    console.log('&#92;n=== 4. Slow subscriber protection (client-output-buffer-limit) ===');
+    const inspector = new Redis({ host: '127.0.0.1', port: PORT });
+    try {
+      const cfg = await inspector.config('GET', 'client-output-buffer-limit');
+      console.log('client-output-buffer-limit:', cfg[1]);
+    } finally {
+      await inspector.quit();
+    }
+  } finally {
+    w1.disconnect();
+    w2.disconnect();
+    w3.disconnect();
+    redis.disconnect();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-pubsub-fixed.mjs &lt;&lt;'EOF'
+// Task 1 Starter: 01-pubsub-fixed.mjs
+// Sửa đúng kiến trúc Pub/Sub cho LabFlow: tách kết nối, soi kênh, vô hiệu cache L1, và SPUBLISH (Bài 8.1)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const mainClient = new Redis({ host: '127.0.0.1', port: PORT });
+  // TODO 1: Tạo 2 kết nối đăng ký riêng bằng mainClient.duplicate() (app1Sub, app2Sub)
+  //         và 1 kết nối đăng ký theo mẫu / shard (shardSub) để mainClient không bao giờ rơi vào subscriber mode.
+  const app1Sub = null;
+  const app2Sub = null;
+  const shardSub = null;
+
+  try {
+    await mainClient.flushdb();
+    await mainClient.set('labflow:room:A101', 'open', 'EX', 60);
+
+    // Giả lập bộ đệm cục bộ L1 trên 2 máy ứng dụng Express (có TTL 60s đỡ lưng nếu lỡ tin)
+    const app1Cache = new Map([['room:A101', 'open']]);
+    const app2Cache = new Map([['room:A101', 'open']]);
+    const patternEvents = [];
+    const shardEvents = [];
+
+    // TODO 2: Đăng ký 'labflow:cache:invalidate' trên cả app1Sub và app2Sub:
+    //         khi nhận được tên khoá (vd 'room:A101'), xoá nó khỏi app1Cache / app2Cache.
+    //         Đồng thời cho app1Sub gọi psubscribe('labflow:room:*') để nhận thông báo phòng theo mẫu glob.
+
+    // TODO 3: Dùng mainClient (vẫn chạy lệnh thường bình thường!) để:
+    //         - Đọc lại 'labflow:room:A101' (chứng minh kết nối chính không bị khoá)
+    //         - Gọi PUBSUB CHANNELS 'labflow:*', PUBSUB NUMSUB cho cả 'labflow:cache:invalidate' và 'labflow:empty' (để thấy 0), và PUBSUB NUMPAT
+    //         - PUBLISH 'labflow:cache:invalidate' 'room:A101', PUBLISH 'labflow:room:A101' 'maintenance', và PUBLISH cả 'labflow:empty' 'ping' (để thấy empty=0)
+
+    // TODO 4: Dùng Pub/Sub chia mảnh (Redis 7.0+):
+    //         - shardSub.ssubscribe('labflow:shard:room1') và lắng nghe sự kiện 'smessage'
+    //         - mainClient.spublish('labflow:shard:room1', 'sensor:temp=26.4')
+    //         - Soi bằng mainClient.call('PUBSUB', 'SHARDCHANNELS') và mainClient.call('PUBSUB', 'SHARDNUMSUB', 'labflow:shard:room1')
+
+    await sleep(80);
+    console.log('TODO not implemented yet:', { app1Sub: !!app1Sub, app2Sub: !!app2Sub, shardSub: !!shardSub, app1Cache: app1Cache.size, app2Cache: app2Cache.size, patternEvents, shardEvents });
+  } finally {
+    app1Sub?.disconnect();
+    app2Sub?.disconnect();
+    shardSub?.disconnect();
+    await mainClient.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-stream-buggy.mjs &lt;&lt;'EOF'
+// Task 2 Incident: 02-stream-buggy.mjs
+// Tái hiện bẫy stream không trần, bia mộ XDEL không trả RAM, và mã tường minh sai thứ tự (Bài 8.2)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function parseXInfo(arr) {
+  const obj = {};
+  for (let i = 0; i &lt; arr.length; i += 2) obj[arr[i]] = arr[i + 1];
+  return obj;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Ghi 25.000 mục KHÔNG đặt MAXLEN -&gt; stream phình tự do
+    console.log('=== 1. Unbounded stream + scattered XDEL tombstones ===');
+    const TOTAL = 25_000;
+    const BATCH = 1000;
+    for (let start = 0; start &lt; TOTAL; start += BATCH) {
+      const pipe = redis.pipeline();
+      for (let i = start; i &lt; start + BATCH; i++) {
+        pipe.xadd('labflow:events:leaky', '*', 'seq', String(i), 'room', &#96;R&#36;{i % 20}&#96;, 'payload', &#96;check-in:&#36;{i}&#96;);
+      }
+      await pipe.exec();
+    }
+
+    const lenBefore = await redis.xlen('labflow:events:leaky');
+    const memBefore = await redis.call('MEMORY', 'USAGE', 'labflow:events:leaky', 'SAMPLES', '0');
+    const infoBefore = parseXInfo(await redis.xinfo('STREAM', 'labflow:events:leaky'));
+    console.log('Before XDEL -&gt; XLEN=%d, radix-tree-nodes=%d, MEMORY_USAGE=%d bytes', lenBefore, infoBefore['radix-tree-nodes'], memBefore);
+
+    // 2. Xoá rải rác 2.000 mục (cách đều nhau) bằng XDEL -&gt; XLEN giảm nhưng RAM KHÔNG về!
+    const all = await redis.xrange('labflow:events:leaky', '-', '+');
+    const scatteredIds = [];
+    for (let i = 0; i &lt; all.length &amp;&amp; scatteredIds.length &lt; 2000; i += 12) {
+      scatteredIds.push(all[i][0]);
+    }
+    const delCount = await redis.xdel('labflow:events:leaky', ...scatteredIds);
+
+    const lenAfter = await redis.xlen('labflow:events:leaky');
+    const memAfter = await redis.call('MEMORY', 'USAGE', 'labflow:events:leaky', 'SAMPLES', '0');
+    const infoAfter = parseXInfo(await redis.xinfo('STREAM', 'labflow:events:leaky'));
+    console.log('XDEL scattered deleted:', delCount);
+    console.log('After XDEL  -&gt; XLEN=%d, radix-tree-nodes=%d, MEMORY_USAGE=%d bytes (delta=%d bytes)',
+      lenAfter, infoAfter['radix-tree-nodes'], memAfter, memAfter - memBefore);
+
+    // 3. Thử ghi mã tường minh không tăng nghiêm ngặt -&gt; Redis từ chối
+    console.log('&#92;n=== 2. Explicit non-monotonic ID rejected ===');
+    try {
+      await redis.xadd('labflow:events:leaky', '1-0', 'seq', 'bad');
+    } catch (err) {
+      console.log('XADD with stale ID threw:', err.message);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-stream-fixed.mjs &lt;&lt;'EOF'
+// Task 2 Starter: 02-stream-fixed.mjs
+// Dựng cuốn nhật ký sự kiện LabFlow bằng Stream: ghi có trần MAXLEN ~, đọc chặn, phát lại, cắt theo tuổi MINID (Bài 8.2)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+async function main() {
+  const writer = new Redis({ host: '127.0.0.1', port: PORT });
+  const reader = writer.duplicate(); // kết nối riêng cho XREAD BLOCK
+  try {
+    await writer.flushdb();
+
+    // TODO 1: Ghi 3 sự kiện đặt phòng vào 'labflow:events' với XADD kèm MAXLEN '~' 1000 '*':
+    //         (room='A101', action='booked', student='sv01'), (room='B202', action='booked', student='sv02'),
+    //         (room='A101', action='checked-in', student='sv01').
+    //         Kiểm tra TYPE, OBJECT ENCODING, XLEN, XRANGE - + COUNT 2 và XREVRANGE + - COUNT 1.
+
+    // TODO 2: Đọc mục mới theo thời gian thực bằng XREAD BLOCK 1500 STREAMS labflow:events '&#36;' trên kết nối reader,
+    //         đồng thời sau 50ms writer ghi thêm sự kiện thứ 4 (room='C303', action='booked', student='sv03').
+    //         Sau đó mô phỏng một dịch vụ vừa khởi động lại từ mã thứ 2 (lastId):
+    //         dùng XREAD COUNT 10 STREAMS labflow:events &lt;lastId&gt; để phát lại đủ các mục nằm sau nó.
+    //         Truy vấn theo khoảng thời gian từ phần mili giây đầu tiên của mã mục: XRANGE &lt;firstMs&gt; +.
+
+    // TODO 3: Nạp 25.000 mục vào 'labflow:events:big', đo XLEN &amp; MEMORY USAGE SAMPLES 0,
+    //         rồi cắt từng bước bằng XTRIM 'labflow:events:big' MAXLEN '~' 5000 LIMIT 5000 (chạy vòng lặp tới khi ngừng cắt)
+    //         và so sánh bộ nhớ trước/sau (chứng minh XTRIM thật sự giải phóng nút radix).
+    //         Cuối cùng minh hoạ XTRIM MINID trên 'labflow:events' (giữ từ mã thứ 3 trở về sau).
+
+    await sleep(20);
+    console.log('TODO not implemented yet:', typeof fieldsToObj);
+  } finally {
+    await reader.quit();
+    await writer.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-group-buggy.mjs &lt;&lt;'EOF'
+// Task 3 Incident: 03-group-buggy.mjs
+// Tái hiện 4 lỗi nhóm tiêu thụ: thiếu MKSTREAM, XACK trong finally, bỏ qua vét '0', và trừ tín dụng 2 lần (Bài 8.3)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Tạo nhóm khi stream chưa tồn tại và QUÊN MKSTREAM
+    console.log('=== 1. XGROUP CREATE without MKSTREAM on missing key ===');
+    try {
+      await redis.xgroup('CREATE', 'labflow:bookings', 'fulfillment', '&#36;');
+    } catch (err) {
+      console.log('XGROUP CREATE threw:', err.message);
+    }
+
+    // Tạo nhóm đúng để tái hiện các lỗi tiếp theo
+    await redis.xgroup('CREATE', 'labflow:bookings', 'fulfillment', '&#36;', 'MKSTREAM');
+
+    // 2. Bẫy gọi XACK trong finally: handler ném lỗi nhưng việc vẫn bị gỡ khỏi PEL và biến mất!
+    console.log('&#92;n=== 2. Bug: XACK inside finally silently drops failed job ===');
+    await redis.xadd('labflow:bookings', '*', 'bookingId', 'BK-BAD-1', 'fail', '1');
+    const batch1 = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 1, 'STREAMS', 'labflow:bookings', '&gt;');
+    const [badId, badFields] = batch1[0][1][0];
+    const badJob = fieldsToObj(badFields);
+    let caughtErr = '';
+    try {
+      if (badJob.fail === '1') throw new Error('SMTP gateway timeout');
+    } catch (err) {
+      caughtErr = err.message;
+    } finally {
+      // BUG: ack trong finally -&gt; công việc thất bại bị xoá khỏi PEL vĩnh viễn!
+      await redis.xack('labflow:bookings', 'fulfillment', badId);
+    }
+    const pendingAfterFinally = await redis.xpending('labflow:bookings', 'fulfillment');
+    console.log('Handler failed with "%s", yet XPENDING count is:', caughtErr, pendingAfterFinally[0], '(LOST FOREVER!)');
+
+    // 3. Bẫy khởi động lại worker nhảy thẳng vào '&gt;' mà không vét '0' -&gt; mục cũ kẹt mãi trong PEL
+    console.log('&#92;n=== 3. Bug: Worker restarts straight to "&gt;" and abandons PEL ===');
+    await redis.xadd('labflow:bookings', '*', 'bookingId', 'BK-101', 'fee', '10');
+    await redis.xadd('labflow:bookings', '*', 'bookingId', 'BK-102', 'fee', '10');
+    const batch2 = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 2, 'STREAMS', 'labflow:bookings', '&gt;');
+    // Giả lập: worker-1 xử lý xong BK-101, ack nó, rồi SẬP trước khi kịp xử lý BK-102
+    await redis.xack('labflow:bookings', 'fulfillment', batch2[0][1][0][0]);
+    // Worker-1 khởi động lại nhưng chỉ đọc '&gt;' (mục mới)
+    const restartRead = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 5, 'STREAMS', 'labflow:bookings', '&gt;');
+    const pendingAfterRestart = await redis.xpending('labflow:bookings', 'fulfillment');
+    console.log('Restart reading "&gt;" returned:', restartRead, '| still stuck in PEL:', pendingAfterRestart[0]);
+
+    // 4. Bẫy không lặp-lại-vô-hại (non-idempotent): chết giữa lúc trừ tín dụng và XACK -&gt; trừ 2 lần!
+    console.log('&#92;n=== 4. Bug: Non-idempotent handler double-charges on redelivery ===');
+    let studentCredits = 100;
+    const stuckRes = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 5, 'STREAMS', 'labflow:bookings', '0');
+    const [stuckId, stuckFields] = stuckRes[0][1][0];
+    const stuckJob = fieldsToObj(stuckFields);
+    // Lần 1: trừ tín dụng thành công, nhưng tiến trình chết NGAY TRƯỚC khi gửi XACK
+    studentCredits -= Number(stuckJob.fee);
+    console.log('Attempt 1 deducted %s -&gt; credits=%d (crashed BEFORE XACK!)', stuckJob.fee, studentCredits);
+    // Lần 2: worker bật lại vét '0', nhận lại đúng mục đó và trừ thêm lần nữa!
+    const retryRes = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 5, 'STREAMS', 'labflow:bookings', '0');
+    const [retryId, retryFields] = retryRes[0][1][0];
+    studentCredits -= Number(fieldsToObj(retryFields).fee);
+    await redis.xack('labflow:bookings', 'fulfillment', retryId);
+    console.log('Attempt 2 (same entry=%s) deducted again -&gt; credits=%d (expected 90, DOUBLE CHARGED!)', retryId === stuckId, studentCredits);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-group-fixed.mjs &lt;&lt;'EOF'
+// Task 3 Starter: 03-group-fixed.mjs
+// Dựng dàn worker nhóm tiêu thụ chuẩn: 2 nhóm độc lập, chia việc trong nhóm, vét '0' lúc khởi động, lặp-lại-vô-hại &amp; XINFO (Bài 8.3)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const STREAM = 'labflow:bookings';
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+function parseKvList(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+// TODO 1: Viết ensureGroup(redis, stream, group) gọi XGROUP CREATE ... '&#36;' MKSTREAM
+//         - Trả 'CREATED' khi tạo mới thành công.
+//         - Nếu thông báo lỗi chứa 'BUSYGROUP' -&gt; trả 'EXISTS' (mọi lỗi khác phải ném lại).
+async function ensureGroup(redis, stream, group) {
+  throw new Error('TODO 1: implement ensureGroup');
+}
+
+// TODO 2: Viết processEntryIdempotent(redis, entryId, job, ledger, opts = {}):
+//         - Nếu job.fail === '1' -&gt; ném lỗi ngay (không đặt khoá done, không trừ tín dụng).
+//         - Dùng chính entryId làm khoá chống trùng: SET labflow:done:&lt;entryId&gt; 1 EX 86400 NX
+//           (Lưu ý thực tế: khoá Redis tách rời chỉ chặn trừ trùng khi crash xảy ra SAU tác dụng phụ, ngay trước XACK;
+//            muốn nguyên tử thật sự phải đặt khoá UNIQUE cùng giao dịch DB với bước trừ tín dụng.)
+//         - Nếu khoá đã tồn tại (SET trả null) -&gt; tăng ledger.dedupSkipped++, trả { skipped: true }.
+//         - Ngược lại trừ ledger.credits -= Number(job.fee) và đẩy job.bookingId vào ledger.appliedBookings.
+//         - Nếu opts.simulateCrashBeforeAck === true -&gt; ném lỗi 'SIMULATED_CRASH_BEFORE_XACK' để giả lập chết trước XACK.
+//         - Trả { skipped: false }.
+async function processEntryIdempotent(redis, entryId, job, ledger, opts = {}) {
+  throw new Error('TODO 2: implement processEntryIdempotent');
+}
+
+// TODO 3: Viết drainBatch(reader, ackClient, group, consumer, fromId, ledger, opts = {}):
+//         - Với fromId === '&gt;' gọi XREADGROUP ... COUNT &lt;count&gt; BLOCK &lt;blockMs&gt; STREAMS &lt;STREAM&gt; '&gt;'
+//           (với '0' không cần BLOCK, đọc ngay PEL của consumer).
+//         - Nếu kết quả là null (hết giờ BLOCK) -&gt; trả { processed: 0, failed: 0, bookings: [] } bình thường.
+//         - Với từng mục: gọi processEntryIdempotent(ackClient, id, job, ledger, opts);
+//           CHỈ gọi ackClient.xack(STREAM, group, id) sau khi thành công (tuyệt đối KHÔNG trong finally!).
+//         - Trả { processed, failed, bookings }.
+async function drainBatch(reader, ackClient, group, consumer, fromId, ledger, opts = {}) {
+  throw new Error('TODO 3: implement drainBatch');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const r1 = redis.duplicate();
+  const r2 = redis.duplicate();
+  const rAudit = redis.duplicate();
+  try {
+    await redis.flushdb();
+
+    // 1. Tạo nhóm an toàn (MKSTREAM + bỏ qua BUSYGROUP)
+    console.log('=== 1. Idempotent group setup (2 independent groups) ===');
+    const g1a = await ensureGroup(redis, STREAM, 'fulfillment');
+    const g1b = await ensureGroup(redis, STREAM, 'fulfillment');
+    const g2 = await ensureGroup(redis, STREAM, 'audit');
+    console.log('ensureGroup -&gt; fulfillment(1st)=%s, fulfillment(2nd)=%s, audit=%s', g1a, g1b, g2);
+
+    // 2. Chia việc bên trong nhóm 'fulfillment', toả đủ sang nhóm 'audit'
+    console.log('&#92;n=== 2. Compete inside group, fan-out across groups ===');
+    for (let i = 1; i &lt;= 6; i++) {
+      await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'bookingId', &#96;BK-&#36;{i}&#96;, 'fee', '10', 'fail', '0');
+    }
+    const ledger = { credits: 100, appliedBookings: [], dedupSkipped: 0 };
+    const w1Res = await drainBatch(r1, redis, 'fulfillment', 'worker-1', '&gt;', ledger, { count: 3, blockMs: 100 });
+    const w2Res = await drainBatch(r2, redis, 'fulfillment', 'worker-2', '&gt;', ledger, { count: 3, blockMs: 100 });
+    const emptyBlock = await drainBatch(r1, redis, 'fulfillment', 'worker-1', '&gt;', ledger, { count: 3, blockMs: 80 });
+
+    const auditSeen = [];
+    const auditRaw = await rAudit.xreadgroup('GROUP', 'audit', 'audit-1', 'COUNT', 10, 'STREAMS', STREAM, '&gt;');
+    for (const [id, rawFields] of auditRaw[0][1]) {
+      auditSeen.push(fieldsToObj(rawFields).bookingId);
+      await redis.xack(STREAM, 'audit', id);
+    }
+    const overlap = w1Res.bookings.filter((b) =&gt; w2Res.bookings.includes(b));
+    console.log('fulfillment/worker-1:', JSON.stringify(w1Res.bookings));
+    console.log('fulfillment/worker-2:', JSON.stringify(w2Res.bookings));
+    console.log('Overlap inside fulfillment:', overlap.length, '| BLOCK timeout processed:', emptyBlock.processed);
+    console.log('audit/audit-1 received all:', JSON.stringify(auditSeen));
+
+    // 3. Handler thất bại ở lại PEL + chết sau khi trừ tín dụng (ngay trước XACK) vẫn an toàn nhờ vét '0' &amp; khoá chống trùng
+    console.log('&#92;n=== 3. Failure stays in PEL + crash-before-ACK safe via drain("0") &amp; idempotency ===');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'bookingId', 'BK-7-FAIL', 'fee', '10', 'fail', '1');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'bookingId', 'BK-8-CRASH', 'fee', '15', 'fail', '0');
+
+    const failRun = await drainBatch(r1, redis, 'fulfillment', 'worker-1', '&gt;', ledger, { count: 1, blockMs: 100 });
+    const crashRun = await drainBatch(r2, redis, 'fulfillment', 'worker-2', '&gt;', ledger, {
+      count: 1,
+      blockMs: 100,
+      simulateCrashBeforeAck: true,
+    });
+    const pendMid = await redis.xpending(STREAM, 'fulfillment');
+    console.log('After fail &amp; crash -&gt; failRun.failed=%d, crashRun.failed=%d, PEL pending=%d, credits=%d',
+      failRun.failed, crashRun.failed, pendMid[0], ledger.credits);
+
+    const recoveryRun = await drainBatch(r2, redis, 'fulfillment', 'worker-2', '0', ledger, { count: 10 });
+    console.log('worker-2 startup drain("0") -&gt; processed=%d, dedupSkipped=%d, credits=%d (expected 25, NO double charge!)',
+      recoveryRun.processed, ledger.dedupSkipped, ledger.credits);
+
+    // 4. Giám sát sức khoẻ bằng XINFO GROUPS &amp; XINFO CONSUMERS (audit chưa đọc 2 mục mới -&gt; lag=2)
+    console.log('&#92;n=== 4. Observability: XINFO GROUPS &amp; XINFO CONSUMERS ===');
+    const groups = (await redis.xinfo('GROUPS', STREAM)).map(parseKvList);
+    for (const g of groups) {
+      console.log('GROUP %s -&gt; consumers=%d, pending=%d, entries-read=%d, lag=%d',
+        String(g.name).padEnd(11), g.consumers, g.pending, g['entries-read'], g.lag);
+    }
+    const consumers = (await redis.xinfo('CONSUMERS', STREAM, 'fulfillment')).map(parseKvList);
+    for (const c of consumers) {
+      console.log('CONSUMER %s -&gt; pending=%d (idle&gt;=0ms)', String(c.name).padEnd(8), c.pending);
+    }
+  } finally {
+    await r1.quit();
+    await r2.quit();
+    await rAudit.quit();
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-xclaim-buggy.mjs &lt;&lt;'EOF'
+// Task 4 Incident: 04-xclaim-buggy.mjs
+// Tái hiện 3 sự cố hồi phục worker: mục kẹt vĩnh viễn khi thiếu sweeper, min-idle-time quá ngắn chạy trùng 2 lần, và JUSTID không tăng bộ đếm (Bài 8.4)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const STREAM = 'labflow:jobs';
+const GROUP = 'emailers';
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.xgroup('CREATE', STREAM, GROUP, '&#36;', 'MKSTREAM');
+
+    // 1. Worker chết sau khi lấy việc -&gt; không có sweeper thì nằm kẹt trong PEL mãi mãi
+    console.log('=== 1. Dead worker leaves orphaned entries in PEL ===');
+    const deadId = await redis.xadd(STREAM, '*', 'job', 'send-receipt', 'orderId', 'ORD-901');
+    await redis.xreadgroup('GROUP', GROUP, 'worker-dead', 'COUNT', 1, 'STREAMS', STREAM, '&gt;');
+    await sleep(120);
+    const stuck = await redis.xpending(STREAM, GROUP, 'IDLE', 80, '-', '+', 10);
+    console.log('XPENDING IDLE &gt;= 80ms -&gt; count=%d, owner=%s, deliveries=%d',
+      stuck.length, stuck[0][1], stuck[0][3]);
+
+    // 2. Bẫy min-idle-time quá ngắn (80ms) so với handler chậm hợp lệ (240ms) -&gt; chạy HAI LẦN đồng thời!
+    console.log('&#92;n=== 2. Trap: min-idle-time (80ms) &lt; legitimate handler (240ms) ===');
+    const slowId = await redis.xadd(STREAM, '*', 'job', 'render-pdf', 'orderId', 'ORD-902');
+    await redis.xreadgroup('GROUP', GROUP, 'worker-healthy', 'COUNT', 1, 'STREAMS', STREAM, '&gt;');
+
+    let concurrentExecutions = 0;
+    const healthyWork = (async () =&gt; {
+      await sleep(240); // handler hợp lệ mất 240ms
+      concurrentExecutions++;
+      await redis.xack(STREAM, GROUP, slowId);
+    })();
+
+    // Tiến trình quét đặt min-idle-time quá ngắn (80ms) -&gt; cướp việc của worker-healthy đang sống!
+    await sleep(110);
+    const stolen = await redis.xclaim(STREAM, GROUP, 'worker-sweeper', 80, slowId);
+    if (stolen.length &gt; 0) {
+      concurrentExecutions++; // sweeper chạy ĐỒNG THỜI với worker-healthy!
+    }
+    await healthyWork;
+    console.log('Stolen from healthy worker:', stolen.length &gt; 0, '| total executions for ORD-902:', concurrentExecutions, '(DOUBLE EXECUTION!)');
+
+    // 3. Bẫy dùng XCLAIM ... JUSTID cho việc đòi lại: bộ đếm deliveries KHÔNG tăng!
+    console.log('&#92;n=== 3. Side effect: XCLAIM ... JUSTID does not increment deliveries ===');
+    const beforeJustId = await redis.xpending(STREAM, GROUP, deadId, deadId, 1);
+    await redis.xclaim(STREAM, GROUP, 'worker-monitor', 50, deadId, 'JUSTID');
+    const afterJustId = await redis.xpending(STREAM, GROUP, deadId, deadId, 1);
+    console.log('Deliveries before JUSTID=%d -&gt; after JUSTID=%d (poison counter NEVER advances!)',
+      beforeJustId[0][3], afterJustId[0][3]);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-xclaim-fixed.mjs &lt;&lt;'EOF'
+// Task 4 Starter: 04-xclaim-fixed.mjs
+// Tiến trình quét XAUTOCLAIM đầy đủ, nhịp tim XCLAIM JUSTID cho việc dài, DLQ bằng MULTI, dọn consumer bóng ma &amp; phát lại DLQ (Bài 8.4)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const STREAM = 'labflow:jobs';
+const DLQ_STREAM = 'labflow:jobs:dead';
+const GROUP = 'emailers';
+const MAX_DELIVERIES = 3;
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+function parseKvList(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+// TODO 1: Viết runLongJobWithHeartbeat(redis, entryId, consumer, workMs, heartbeatEveryMs):
+//         Trong lúc chạy việc dài (workMs), định kỳ mỗi heartbeatEveryMs gọi
+//         XCLAIM &lt;STREAM&gt; &lt;GROUP&gt; &lt;consumer&gt; 0 &lt;entryId&gt; JUSTID để đặt lại idle về 0 mà không tăng deliveries;
+//         sau khi xong gọi XACK, dọn interval trong finally, và trả về số nhịp tim đã gửi.
+async function runLongJobWithHeartbeat(redis, entryId, consumer, workMs, heartbeatEveryMs) {
+  throw new Error('TODO 1: implement runLongJobWithHeartbeat');
+}
+
+// TODO 2: Viết moveToDeadLetter(redis, entryId, job, deliveries, reason):
+//         Dùng redis.multi():
+//           - XADD DLQ_STREAM MAXLEN '~' 1000 '*' ... (giữ các trường gốc + _origId, _deliveries, _failedAt, _reason)
+//           - XACK STREAM GROUP entryId  (cắt vòng lặp giao lại trong cùng MULTI!)
+async function moveToDeadLetter(redis, entryId, job, deliveries, reason) {
+  throw new Error('TODO 2: implement moveToDeadLetter');
+}
+
+// TODO 3: Viết sweepOnce(redis, sweeperConsumer, minIdleMs, handler):
+//         Lặp XAUTOCLAIM STREAM GROUP sweeperConsumer minIdleMs cursor COUNT 20 cho tới khi nextCursor === '0-0'.
+//         Cộng dồn deletedIds.length vào stats.orphanCleaned (mảng thứ 3, Redis 7.0+ tự dọn mục PEL mồ côi).
+//         Với mỗi mục đòi được:
+//           - Đọc số lần giao hiện tại bằng XPENDING STREAM GROUP id id 1
+//           - Nếu deliveries &gt; MAX_DELIVERIES -&gt; gọi moveToDeadLetter(..., 'exceeded_max_deliveries'), tăng deadLettered và continue
+//           - Ngược lại thử gọi handler(job); thành công thì XACK và tăng acked, thất bại thì tăng retriedFailed (giữ trong PEL).
+//         Trả về { claimed, acked, retriedFailed, deadLettered, orphanCleaned }.
+async function sweepOnce(redis, sweeperConsumer, minIdleMs, handler) {
+  throw new Error('TODO 3: implement sweepOnce');
+}
+
+// TODO 4: Viết replayDeadLetter(redis):
+//         Đọc các mục trong DLQ_STREAM (XRANGE - +), sửa poison='0', đẩy lại vào STREAM chính kèm replayedFrom=_origId
+//         và XDEL mục đó khỏi DLQ_STREAM trong cùng MULTI; trả về số mục đã phát lại.
+async function replayDeadLetter(redis) {
+  throw new Error('TODO 4: implement replayDeadLetter');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.xgroup('CREATE', STREAM, GROUP, '&#36;', 'MKSTREAM');
+
+    // 1. Việc dài (260ms) gửi nhịp tim mỗi 50ms -&gt; sweeper quét lúc 160ms với minIdle=120ms KHÔNG cướp việc!
+    console.log('=== 1. Long job protected by XCLAIM ... JUSTID heartbeat ===');
+    const longId = await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-LONG', 'poison', '0');
+    await redis.xreadgroup('GROUP', GROUP, 'worker-healthy', 'COUNT', 1, 'STREAMS', STREAM, '&gt;');
+
+    const longPromise = runLongJobWithHeartbeat(redis, longId, 'worker-healthy', 260, 50);
+    await sleep(160);
+    const midSweep = await sweepOnce(redis, 'worker-sweeper', 120, async () =&gt; {});
+    const hbCount = await longPromise;
+    console.log('Mid-run sweep claimed=%d (must be 0!) | heartbeats sent&gt;=2: %s', midSweep.claimed, hbCount &gt;= 2);
+
+    // 2. Worker chết bỏ lại 3 tình huống: ORD-GOOD, ORD-POISON (poison='1'), và ORD-ORPHAN (bị XDEL khỏi stream)
+    console.log('&#92;n=== 2. XAUTOCLAIM sweeper: recover good job, DLQ poison job, clean orphan PEL ===');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-GOOD', 'poison', '0');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-POISON', 'poison', '1');
+    const orphanId = await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-ORPHAN', 'poison', '0');
+
+    await redis.xreadgroup('GROUP', GROUP, 'worker-dead', 'COUNT', 5, 'STREAMS', STREAM, '&gt;');
+    await redis.xdel(STREAM, orphanId);
+
+    const jobHandler = async (job) =&gt; {
+      if (job.poison === '1') throw new Error('Malformed JSON payload');
+    };
+
+    // 3 vòng quét cách nhau 70ms với minIdle=50ms (deliveries: 1 -&gt; 2 -&gt; 3 -&gt; 4 &gt; MAX_DELIVERIES=3 =&gt; DLQ)
+    for (let round = 1; round &lt;= 3; round++) {
+      await sleep(70);
+      const st = await sweepOnce(redis, 'worker-sweeper', 50, jobHandler);
+      console.log('Sweep round %d -&gt; claimed=%d, acked=%d, retriedFailed=%d, deadLettered=%d, orphanCleaned=%d',
+        round, st.claimed, st.acked, st.retriedFailed, st.deadLettered, st.orphanCleaned);
+    }
+
+    // 3. Kiểm tra DLQ, dọn consumer bóng ma bằng XGROUP DELCONSUMER, và phát lại DLQ sau khi sửa lỗi
+    console.log('&#92;n=== 3. Ghost consumer cleanup &amp; DLQ replay ===');
+    const dlqLenBefore = await redis.xlen(DLQ_STREAM);
+    const dlqEntry = fieldsToObj((await redis.xrange(DLQ_STREAM, '-', '+', 'COUNT', 1))[0][1]);
+    console.log('DLQ len=%d | entry orderId=%s, _deliveries=%s, hasOrigId=%s, _reason=%s',
+      dlqLenBefore, dlqEntry.orderId, dlqEntry._deliveries, Boolean(dlqEntry._origId), dlqEntry._reason);
+
+    const removedPending = await redis.xgroup('DELCONSUMER', STREAM, GROUP, 'worker-dead');
+    const replayed = await replayDeadLetter(redis);
+    const replayedBatch = await redis.xreadgroup('GROUP', GROUP, 'worker-healthy', 'COUNT', 5, 'STREAMS', STREAM, '&gt;');
+    for (const [id, rawFields] of replayedBatch[0][1]) {
+      await jobHandler(fieldsToObj(rawFields));
+      await redis.xack(STREAM, GROUP, id);
+    }
+    console.log('DELCONSUMER worker-dead (removed pending)=%d | DLQ replayed=%d | DLQ len after=%d',
+      removedPending, replayed, await redis.xlen(DLQ_STREAM));
+
+    // 4. Các con số khoẻ mạnh cuối cùng
+    console.log('&#92;n=== 4. Healthy final metrics ===');
+    const [g] = (await redis.xinfo('GROUPS', STREAM)).map(parseKvList);
+    const pendFinal = await redis.xpending(STREAM, GROUP);
+    console.log('XINFO GROUPS -&gt; consumers=%d, pending=%d, lag=%d | XPENDING=%d | DLQ XLEN=%d',
+      g.consumers, g.pending, g.lag, pendFinal[0], await redis.xlen(DLQ_STREAM));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-choose-bench-buggy.mjs &lt;&lt;'EOF'
+// Task 5 Incident: 05-choose-bench-buggy.mjs
+// Chứng minh sự khác biệt mất tin khi worker sập (Pub/Sub vs List vs Stream) &amp; chứng minh trực tiếp allkeys-lru đẩy mất khoá Stream (Bài 8.5)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const sub = redis.duplicate();
+  let origMaxMem = '0';
+  let origPolicy = 'noeviction';
+  try {
+    await redis.flushdb();
+    [, origMaxMem] = await redis.config('GET', 'maxmemory');
+    [, origPolicy] = await redis.config('GET', 'maxmemory-policy');
+
+    // 1. Giả lập sự cố worker rớt/chết giữa 50 thông điệp trên 3 cơ chế
+    console.log('=== 1. Message loss on worker crash/disconnect (50 jobs each) ===');
+
+    // (a) Pub/Sub: subscriber rớt kết nối giữa chừng -&gt; mọi tin phát trong lúc vắng mặt MẤT VĨNH VIỄN
+    let pubsubGot = 0;
+    sub.on('message', () =&gt; { pubsubGot++; });
+    await sub.subscribe('labflow:cmp:pubsub');
+    for (let i = 0; i &lt; 20; i++) await redis.publish('labflow:cmp:pubsub', &#96;job:&#36;{i}&#96;);
+    await sleep(40);
+    await sub.unsubscribe('labflow:cmp:pubsub'); // mô phỏng deploy / rớt kết nối
+    for (let i = 20; i &lt; 50; i++) await redis.publish('labflow:cmp:pubsub', &#96;job:&#36;{i}&#96;);
+    await sleep(30);
+    console.log('Pub/Sub  -&gt; sent=50, received=%d, LOST=%d', pubsubGot, 50 - pubsubGot);
+
+    // (b) List (LPUSH/RPOP không dùng LMOVE): worker lấy ra 3 việc rồi sập trước khi xử lý -&gt; 3 việc MẤT VĨNH VIỄN
+    for (let i = 0; i &lt; 50; i++) await redis.lpush('labflow:cmp:list', &#96;job:&#36;{i}&#96;);
+    let listDone = 0;
+    for (let i = 0; i &lt; 47; i++) {
+      await redis.rpop('labflow:cmp:list');
+      listDone++;
+    }
+    // Worker lấy ra 3 việc cuối rồi SẬP (không bao giờ xử lý xong)
+    for (let i = 0; i &lt; 3; i++) await redis.rpop('labflow:cmp:list');
+    const listRemaining = await redis.llen('labflow:cmp:list');
+    console.log('List     -&gt; sent=50, done=%d, remainingInQueue=%d, LOST=%d', listDone, listRemaining, 50 - listDone - listRemaining);
+
+    // (c) Stream (XADD/XREADGROUP): worker lấy 3 việc cuối rồi SẬP -&gt; 3 việc CÒN NGUYÊN trong PEL -&gt; 0 việc mất!
+    await redis.xgroup('CREATE', 'labflow:cmp:stream', 'workers', '&#36;', 'MKSTREAM');
+    for (let i = 0; i &lt; 50; i++) await redis.xadd('labflow:cmp:stream', 'MAXLEN', '~', 1000, '*', 'job', &#96;job:&#36;{i}&#96;);
+    let streamDone = 0;
+    const first47 = await redis.xreadgroup('GROUP', 'workers', 'w1', 'COUNT', 47, 'STREAMS', 'labflow:cmp:stream', '&gt;');
+    for (const [id] of first47[0][1]) {
+      await redis.xack('labflow:cmp:stream', 'workers', id);
+      streamDone++;
+    }
+    // Worker lấy 3 việc cuối rồi SẬP trước khi XACK
+    await redis.xreadgroup('GROUP', 'workers', 'w1', 'COUNT', 3, 'STREAMS', 'labflow:cmp:stream', '&gt;');
+    const pend = await redis.xpending('labflow:cmp:stream', 'workers');
+    console.log('Stream   -&gt; sent=50, done=%d, recoverableInPEL=%d, LOST=%d', streamDone, pend[0], 50 - streamDone - pend[0]);
+
+    // 2. Chứng minh trực tiếp: đặt maxmemory 2mb + allkeys-lru rồi đổ dữ liệu cache -&gt; Redis ĐẨY BAY khoá Stream!
+    console.log('&#92;n=== 2. Durability trap: live Stream eviction under allkeys-lru ===');
+    const existsBefore = await redis.exists('labflow:cmp:stream');
+    const xlenBefore = await redis.xlen('labflow:cmp:stream');
+    await redis.config('SET', 'maxmemory', '2mb');
+    await redis.config('SET', 'maxmemory-policy', 'allkeys-lru');
+    const [, aof] = await redis.config('GET', 'appendonly');
+    const [, policy] = await redis.config('GET', 'maxmemory-policy');
+    console.log('Current server config -&gt; appendonly=%s, maxmemory=2mb, maxmemory-policy=%s', aof, policy);
+
+    const filler = 'x'.repeat(16384); // 16 KB mỗi khoá cache chia sẻ
+    for (let i = 0; i &lt; 600; i++) {
+      await redis.set(&#96;labflow:cache:fill:&#36;{i}&#96;, filler);
+      if (i % 5 === 0 &amp;&amp; (await redis.exists('labflow:cmp:stream')) === 0) break;
+    }
+    const existsAfter = await redis.exists('labflow:cmp:stream');
+    const xlenAfter = await redis.xlen('labflow:cmp:stream');
+    console.log('EXISTS labflow:cmp:stream -&gt; before=%d (XLEN=%d) | after=%d (XLEN=%d) [STREAM KEY EVICTED=%s]',
+      existsBefore, xlenBefore, existsAfter, xlenAfter, existsAfter === 0);
+  } finally {
+    // Khôi phục cấu hình ban đầu để không ảnh hưởng bài sau
+    await redis.config('SET', 'maxmemory', origMaxMem).catch(() =&gt; {});
+    await redis.config('SET', 'maxmemory-policy', origPolicy).catch(() =&gt; {});
+    sub.disconnect();
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-choose-bench-fixed.mjs &lt;&lt;'EOF'
+// Task 5 Starter: 05-choose-bench-fixed.mjs
+// Đo thực nghiệm 4 cơ chế, tính dung lượng RAM mỗi mục bằng Lua, bộ phân loại ưu tiên của lab và kiểm toán độ bền (Bài 8.5)
+import { performance } from 'node:perf_hooks';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function benchmarkFourModes(redis, count = 4000) {
+  const tPub = performance.now();
+  for (let i = 0; i &lt; count; i++) {
+    await redis.publish('labflow:bench:ps', &#96;{"id":&#36;{i},"room":"A101"}&#96;);
+  }
+  const pubMs = performance.now() - tPub;
+
+  const tList = performance.now();
+  for (let i = 0; i &lt; count; i++) {
+    await redis.lpush('labflow:bench:list', &#96;{"id":&#36;{i},"room":"A101"}&#96;);
+  }
+  const listMs = performance.now() - tList;
+  const listMem = await redis.call('MEMORY', 'USAGE', 'labflow:bench:list', 'SAMPLES', '0');
+
+  const tStr = performance.now();
+  for (let i = 0; i &lt; count; i++) {
+    await redis.xadd('labflow:bench:stream1', '*', 'id', String(i), 'room', 'A101');
+  }
+  const strMs = performance.now() - tStr;
+  const strMem = await redis.call('MEMORY', 'USAGE', 'labflow:bench:stream1', 'SAMPLES', '0');
+
+  const tPipe = performance.now();
+  for (let start = 0; start &lt; count; start += 200) {
+    const pipe = redis.pipeline();
+    for (let i = start; i &lt; start + 200 &amp;&amp; i &lt; count; i++) {
+      pipe.xadd('labflow:bench:stream2', '*', 'id', String(i), 'room', 'A101');
+    }
+    await pipe.exec();
+  }
+  const pipeMs = performance.now() - tPipe;
+  const pipeMem = await redis.call('MEMORY', 'USAGE', 'labflow:bench:stream2', 'SAMPLES', '0');
+
+  return { count, pubMs, listMs, listMem, strMs, strMem, pipeMs, pipeMem };
+}
+
+// TODO 1: Viết measureBytesPerEntry(redis, streamKey, eventsPerSec = 5000) dùng EVAL đúng như Bài 8.5:
+//         "return redis.call('MEMORY','USAGE',KEYS[1],'SAMPLES','0') / redis.call('XLEN',KEYS[1])"
+//         Trả về { memBytes, len, bytesPerEntry, oneHourGB, oneDayGB } cho lưu lượng eventsPerSec sự kiện/giây.
+async function measureBytesPerEntry(redis, streamKey, eventsPerSec = 5000) {
+  throw new Error('TODO 1: implement measureBytesPerEntry');
+}
+
+// TODO 2: Viết chooseMessagingTransport(req) theo đúng thứ tự ưu tiên của lab (mở rộng từ 3 câu hỏi Bài 8.5):
+//         1) receiverSelfRecovers         -&gt; 'PUBSUB'
+//         2) needComplexRouting           -&gt; 'RABBITMQ'
+//         3) retentionExceedsRam          -&gt; 'KAFKA'   (kiểm trước Stream để ca nhiều consumer nhưng vượt RAM đi sang Kafka)
+//         4) needJobQueueFeatures         -&gt; 'BULLMQ'
+//         5) multipleIndependentConsumers -&gt; 'REDIS_STREAM'
+//         6) còn lại                      -&gt; 'LIST'
+function chooseMessagingTransport(req) {
+  throw new Error('TODO 2: implement chooseMessagingTransport');
+}
+
+// TODO 3: Viết evaluateDurabilityConfig({ appendonly, appendfsync, maxmemoryPolicy }):
+//         An toàn cho hàng đợi không được mất tin chỉ khi:
+//         - appendonly === 'yes'
+//         - maxmemoryPolicy === 'noeviction'
+//         - appendfsync là 'everysec' hoặc 'always' (khi appendonly === 'yes')
+//         Trả về { safe: boolean, issues: string[] }
+function evaluateDurabilityConfig(cfg) {
+  throw new Error('TODO 3: implement evaluateDurabilityConfig');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Đo thực nghiệm 4 cơ chế trên cùng 4.000 thông điệp
+    console.log('=== 1. Live benchmark (4,000 messages) ===');
+    const b = await benchmarkFourModes(redis, 4000);
+    const rate = (ms) =&gt; Math.round((b.count / ms) * 1000);
+    console.log('pubsub  (PUBLISH)        %d msgs  %dms  %d/s  mem=0B', b.count, Math.round(b.pubMs), rate(b.pubMs));
+    console.log('list    (LPUSH)          %d msgs  %dms  %d/s  mem=%dB', b.count, Math.round(b.listMs), rate(b.listMs), b.listMem);
+    console.log('stream  (XADD)           %d msgs  %dms  %d/s  mem=%dB', b.count, Math.round(b.strMs), rate(b.strMs), b.strMem);
+    console.log('stream  (pipelined XADD) %d msgs  %dms  %d/s  mem=%dB', b.count, Math.round(b.pipeMs), rate(b.pipeMs), b.pipeMem);
+    console.log('Pipelined XADD faster than sequential XADD:', b.pipeMs &lt; b.strMs);
+
+    // 2. Phép tính dung lượng RAM bằng Lua (MEMORY USAGE / XLEN)
+    console.log('&#92;n=== 2. Capacity math via Lua (MEMORY USAGE / XLEN) ===');
+    const cap = await measureBytesPerEntry(redis, 'labflow:bench:stream2', 5000);
+    console.log('XLEN=%d, MEMORY_USAGE=%dB -&gt; ~%d bytes/entry', cap.len, cap.memBytes, cap.bytesPerEntry);
+    console.log('At 5,000 events/s -&gt; 1h=%s GB (Redis Streams OK), 24h=%s GB (Kafka or short-TTL + R2 archive)',
+      cap.oneHourGB.toFixed(2), cap.oneDayGB.toFixed(2));
+
+    // 3. Phân loại 6 yêu cầu thật của LabFlow &amp; cuongthai.com
+    console.log('&#92;n=== 3. Transport decision matrix (6 real scenarios) ===');
+    const scenarios = [
+      { name: 'L1 cache invalidation (TTL fallback)', req: { receiverSelfRecovers: true } },
+      { name: 'AI grading job (retry/backoff/delay &gt; 125s Cloudflare limit)', req: { receiverSelfRecovers: false, needJobQueueFeatures: true } },
+      { name: 'Booking event log (billing + analytics + audit replay)', req: { receiverSelfRecovers: false, multipleIndependentConsumers: true, retentionExceedsRam: false } },
+      { name: '30-day IoT telemetry archive (100 GB/month)', req: { receiverSelfRecovers: false, multipleIndependentConsumers: true, retentionExceedsRam: true } },
+      { name: 'Header-based routing to 3 of 11 partner queues', req: { receiverSelfRecovers: false, needComplexRouting: true } },
+      { name: 'Simple single-worker thumbnail resize (ephemeral)', req: { receiverSelfRecovers: false, multipleIndependentConsumers: false, needJobQueueFeatures: false, retentionExceedsRam: false } },
+    ];
+    for (const s of scenarios) {
+      console.log('%s -&gt; %s', s.name.padEnd(60), chooseMessagingTransport(s.req));
+    }
+
+    // 4. Kiểm toán độ bền cấu hình Redis (Local từ CONFIG GET, Shared cache, Dedicated queue)
+    console.log('&#92;n=== 4. Pre-flight durability audit ===');
+    const [, aof] = await redis.config('GET', 'appendonly');
+    const [, fsync] = await redis.config('GET', 'appendfsync');
+    const [, policy] = await redis.config('GET', 'maxmemory-policy');
+    const currentAudit = evaluateDurabilityConfig({ appendonly: aof, appendfsync: fsync, maxmemoryPolicy: policy });
+    const cacheRedisAudit = evaluateDurabilityConfig({ appendonly: 'no', appendfsync: 'everysec', maxmemoryPolicy: 'allkeys-lru' });
+    const prodQueueAudit = evaluateDurabilityConfig({ appendonly: 'yes', appendfsync: 'everysec', maxmemoryPolicy: 'noeviction' });
+    console.log('Local ephemeral Redis -&gt; safe=%s, issues=%d', currentAudit.safe, currentAudit.issues.length);
+    console.log('Shared cache Redis    -&gt; safe=%s, issues=%d', cacheRedisAudit.safe, cacheRedisAudit.issues.length);
+    console.log('Dedicated queue Redis -&gt; safe=%s, issues=%d', prodQueueAudit.safe, prodQueueAudit.issues.length);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Task 6 Incident PR Audit: 06-incident-pr-audit.mjs
+// Một PR vội lúc 2 giờ sáng gom 4 lỗi âm thầm của Chương 8 — hãy chẩn đoán và sửa cả 4 để đạt 4/4 passed!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// BUG 1 (Bài 8.1): Đăng ký Pub/Sub ngay trên kết nối chính -&gt; gọi GET bị ném lỗi subscriber mode!
+//                  Và không PUBLISH lên chính &#96;channel&#96; trước khi có ai subscribe để bắt kết quả thật = 0.
+async function subscribeAndReadBuggy(mainRedis, channel, cacheKey) {
+  await mainRedis.subscribe(channel);
+  const val = await mainRedis.get(cacheKey); // NỔ: subscriber mode!
+  const receivers = await mainRedis.publish(channel, 'ping');
+  return { val, receivers, liveReceivers: 0, warnedNoListeners: false };
+}
+
+// BUG 2 (Bài 8.2): Ghi stream KHÔNG có trần MAXLEN ~ mà định dọn từng mục bằng XDEL -&gt; stream phình vượt trần!
+async function appendBoundedBuggy(redis, streamKey, maxLen, totalEvents) {
+  for (let i = 0; i &lt; totalEvents; i++) {
+    await redis.xadd(streamKey, '*', 'seq', String(i));
+  }
+  return await redis.xlen(streamKey);
+}
+
+// BUG 3 (Bài 8.3): Worker ack trong finally (nuốt lỗi) + handler không lặp-lại-vô-hại (trừ 2 lần khi giao lại)
+async function processEntryBuggy(redis, stream, group, id, job, ledger) {
+  try {
+    if (job.fail === '1') throw new Error('downstream error');
+    ledger.charged += Number(job.amount);
+    if (job.crashBeforeAck === '1') throw new Error('crash before ack');
+  } finally {
+    // BUG: luôn XACK kể cả khi ném lỗi!
+    await redis.xack(stream, group, id);
+  }
+}
+
+// BUG 4 (Bài 8.4 &amp; 8.5): Sweeper không có trần MAX_DELIVERIES -&gt; không đẩy mục độc sang DLQ + bỏ qua kiểm độ bền
+async function sweepPoisonBuggy(redis, stream, dlqStream, group, minIdleMs, maxDeliveries) {
+  const [, entries] = await redis.xautoclaim(stream, group, 'sweeper', minIdleMs, '0-0', 'COUNT', 10);
+  return { movedToDlq: 0, claimed: entries.length };
+}
+
+function isQueueRedisSafeBuggy(_cfg) {
+  // BUG: luôn trả true, bỏ qua appendonly và maxmemory-policy!
+  return true;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const peer = new Redis({ host: '127.0.0.1', port: PORT });
+  let passed = 0;
+  try {
+    await redis.flushdb();
+
+    // Check 1 (8.1): PUBLISH lên chính &#96;pr8:ch&#96; trước khi có ai subscribe trả receivers===0,
+    //                sau đó duplicate() subscribe &#96;pr8:ch&#96; mà mainRedis vẫn GET được 'A101' và PUBLISH lại trả 1
+    await peer.set('pr8:room', 'A101');
+    let c1Ok = false;
+    let c1Msg = '';
+    try {
+      const r1 = await subscribeAndReadBuggy(redis, 'pr8:ch', 'pr8:room');
+      c1Ok = r1.val === 'A101' &amp;&amp; r1.receivers === 0 &amp;&amp; r1.liveReceivers === 1 &amp;&amp; r1.warnedNoListeners === true;
+      c1Msg = &#96;val=&#36;{r1.val}, receivers=&#36;{r1.receivers}, liveReceivers=&#36;{r1.liveReceivers}, warnedNoListeners=&#36;{r1.warnedNoListeners}&#96;;
+    } catch (e) {
+      c1Msg = &#96;threw "&#36;{e.message}"&#96;;
+    }
+    console.log(&#96;[&#36;{c1Ok ? 'PASS' : 'FAIL'}] Check 1 (8.1 duplicate() &amp; PUBLISH=0): &#36;{c1Msg}&#96;);
+    if (c1Ok) passed++;
+
+    // Check 2 (8.2): Stream luôn bị chặn bằng MAXLEN ~ ngay khi XADD (chấp nhận sai số nút radix ~500 cho trần 500 trên 2000 mục)
+    const len2 = await appendBoundedBuggy(peer, 'pr8:events', 500, 2000);
+    const c2Ok = len2 &gt;= 500 &amp;&amp; len2 &lt;= 1000;
+    console.log(&#96;[&#36;{c2Ok ? 'PASS' : 'FAIL'}] Check 2 (8.2 XADD MAXLEN ~ bound): XLEN=&#36;{len2} (expected ~500..1000, not 2000)&#96;);
+    if (c2Ok) passed++;
+
+    // Check 3 (8.3): Lỗi vẫn ở trong PEL (không ack trong finally) &amp; giao lại không trừ tiền 2 lần
+    await peer.xgroup('CREATE', 'pr8:orders', 'billing', '&#36;', 'MKSTREAM');
+    const failId = await peer.xadd('pr8:orders', '*', 'amount', '50', 'fail', '1', 'crashBeforeAck', '0');
+    const crashId = await peer.xadd('pr8:orders', '*', 'amount', '50', 'fail', '0', 'crashBeforeAck', '1');
+    const batch = await peer.xreadgroup('GROUP', 'billing', 'w1', 'COUNT', 2, 'STREAMS', 'pr8:orders', '&gt;');
+    const ledger = { charged: 0 };
+    for (const [id, raw] of batch[0][1]) {
+      const job = {};
+      for (let i = 0; i &lt; raw.length; i += 2) job[raw[i]] = raw[i + 1];
+      try {
+        await processEntryBuggy(peer, 'pr8:orders', 'billing', id, job, ledger);
+      } catch {}
+    }
+    // Khởi động lại vét '0' cho crashId (lần này không sập nữa)
+    const retryBatch = await peer.xreadgroup('GROUP', 'billing', 'w1', 'COUNT', 5, 'STREAMS', 'pr8:orders', '0');
+    const retryIds = retryBatch ? retryBatch[0][1].map(([id]) =&gt; id) : [];
+    if (retryIds.includes(crashId)) {
+      await processEntryBuggy(peer, 'pr8:orders', 'billing', crashId, { amount: '50', fail: '0', crashBeforeAck: '0' }, ledger);
+    }
+    const pendAfter3 = await peer.xpending('pr8:orders', 'billing');
+    const failStillPending = retryIds.includes(failId) &amp;&amp; pendAfter3[0] === 1;
+    const c3Ok = failStillPending &amp;&amp; ledger.charged === 50;
+    console.log(&#96;[&#36;{c3Ok ? 'PASS' : 'FAIL'}] Check 3 (8.3 no-finally-ACK &amp; idempotent): failStillPending=&#36;{failStillPending}, charged=&#36;{ledger.charged} (expected 50)&#96;);
+    if (c3Ok) passed++;
+
+    // Check 4 (8.4 &amp; 8.5): Đẩy mục độc (deliveries &gt; 2) vào DLQ + XACK và chặn cấu hình allkeys-lru / appendonly=no
+    await peer.xgroup('CREATE', 'pr8:dlqtest', 'g1', '&#36;', 'MKSTREAM');
+    const poisonId = await peer.xadd('pr8:dlqtest', '*', 'job', 'bad-json');
+    await peer.xreadgroup('GROUP', 'g1', 'dead-w', 'COUNT', 1, 'STREAMS', 'pr8:dlqtest', '&gt;'); // delivery 1
+    await sleep(40);
+    await peer.xclaim('pr8:dlqtest', 'g1', 'w2', 20, poisonId); // delivery 2
+    await sleep(40);
+    const sw = await sweepPoisonBuggy(peer, 'pr8:dlqtest', 'pr8:dlqtest:dead', 'g1', 20, 2); // delivery 3 &gt; 2 -&gt; DLQ!
+    const dlqLen = await peer.xlen('pr8:dlqtest:dead');
+    const dlqPend = (await peer.xpending('pr8:dlqtest', 'g1'))[0];
+    const cfgBlocksBad = isQueueRedisSafeBuggy({ appendonly: 'no', maxmemoryPolicy: 'allkeys-lru' }) === false;
+    const cfgAllowsGood = isQueueRedisSafeBuggy({ appendonly: 'yes', maxmemoryPolicy: 'noeviction' }) === true;
+    const c4Ok = sw.movedToDlq === 1 &amp;&amp; dlqLen === 1 &amp;&amp; dlqPend === 0 &amp;&amp; cfgBlocksBad &amp;&amp; cfgAllowsGood;
+    console.log(&#96;[&#36;{c4Ok ? 'PASS' : 'FAIL'}] Check 4 (8.4 DLQ &amp; 8.5 durability gate): movedToDlq=&#36;{sw.movedToDlq}, dlqLen=&#36;{dlqLen}, pending=&#36;{dlqPend}, cfgGuard=&#36;{cfgBlocksBad &amp;&amp; cfgAllowsGood}&#96;);
+    if (c4Ok) passed++;
+
+    console.log(&#96;&#92;nAUDIT RESULT: &#36;{passed}/4 passed&#96;);
+  } finally {
+    redis.disconnect();
+    await peer.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">Pub/Sub limits</span><span class="lz-d">Reproduce <code>PUBLISH=0</code> loss, 3x job dup, and RESP2 crash; fix with <code>duplicate()</code> &amp; <code>SPUBLISH</code>.</span></div>
@@ -2491,6 +3512,1027 @@ redis-cli CONFIG GET maxmemory-policy</code></pre>
 ├── 05-choose-bench-buggy.mjs          (Nhiệm vụ 5 sự cố — so sánh mất tin Pub/Sub vs List vs Stream &amp; rủi ro Redis cache)
 ├── 05-choose-bench-fixed.mjs          (Nhiệm vụ 5 khung khởi đầu — benchmark 4 chế độ, Lua tính RAM, 3 câu hỏi, kiểm bền)
 └── 06-incident-pr-audit.mjs           (Nhiệm vụ 6 kiểm toán PR 2 giờ sáng — chẩn đoán &amp; sửa 4 lỗi ẩn Chương 8)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch8/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-8 (11 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch8/ vừa tạo ở trên
+
+cat &gt; 01-pubsub-buggy.mjs &lt;&lt;'EOF'
+// Task 1 Incident: 01-pubsub-buggy.mjs
+// Tái hiện 3 lỗi kinh điển khi dùng Redis Pub/Sub sai cách (Bài 8.1)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const w1 = new Redis({ host: '127.0.0.1', port: PORT });
+  const w2 = new Redis({ host: '127.0.0.1', port: PORT });
+  const w3 = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Nhiều-nhất-một-lần (at-most-once): PUBLISH khi chưa có ai nghe trả 0 và mất vĩnh viễn
+    console.log('=== 1. At-most-once: PUBLISH before subscriber connects ===');
+    const r0a = await redis.publish('labflow:jobs:email', 'booking:1001');
+    const r0b = await redis.publish('labflow:jobs:email', 'booking:1002');
+    console.log('PUBLISH while offline -&gt; receivers:', r0a, r0b, '(both VANISHED forever)');
+
+    const lateReceived = [];
+    w1.on('message', (_ch, msg) =&gt; lateReceived.push(msg));
+    await w1.subscribe('labflow:jobs:email');
+    const r1 = await redis.publish('labflow:jobs:email', 'booking:1003');
+    await sleep(60);
+    console.log('PUBLISH after w1 joined -&gt; receivers:', r1);
+    console.log('w1 received only:', JSON.stringify(lateReceived), '(missed 1001 &amp; 1002)');
+
+    // 2. Bẫy dùng Pub/Sub làm hàng đợi việc: 3 worker nhận CÙNG 1 việc (chạy 3 lần!)
+    console.log('&#92;n=== 2. Pub/Sub as a job queue: 3 workers duplicate the same job ===');
+    const executedBy = [];
+    w2.on('message', (_ch, msg) =&gt; executedBy.push(&#96;w2:&#36;{msg}&#96;));
+    w3.on('message', (_ch, msg) =&gt; executedBy.push(&#96;w3:&#36;{msg}&#96;));
+    await w2.subscribe('labflow:jobs:email');
+    await w3.subscribe('labflow:jobs:email');
+    // w1 đã nghe từ trước -&gt; tổng 3 worker cùng nghe
+    const pubCount = await redis.publish('labflow:jobs:email', 'job:send-invoice-55');
+    await sleep(60);
+    console.log('PUBLISH job:send-invoice-55 -&gt; receivers:', pubCount);
+    console.log('Total executions (w1 + w2 + w3):', 1 + executedBy.length, '-&gt; duplicated on:', ['w1:job:send-invoice-55', ...executedBy].sort().join(', '));
+
+    // 3. Chế độ đăng ký trên kết nối chính (RESP2): gọi GET bị ném lỗi
+    console.log('&#92;n=== 3. Subscriber mode breaks normal commands on the same connection ===');
+    await redis.set('labflow:room:A101', 'available');
+    console.log('DBSIZE before subscribe (channels are NOT keys):', await redis.dbsize());
+    await redis.subscribe('labflow:alerts');
+    try {
+      await redis.get('labflow:room:A101');
+    } catch (err) {
+      console.log('GET on subscribed connection threw:', err.message);
+    }
+
+    // 4. Kiểm tra giới hạn bộ đệm đầu ra cho pubsub (bảo vệ RAM khi bên nhận chậm)
+    console.log('&#92;n=== 4. Slow subscriber protection (client-output-buffer-limit) ===');
+    const inspector = new Redis({ host: '127.0.0.1', port: PORT });
+    try {
+      const cfg = await inspector.config('GET', 'client-output-buffer-limit');
+      console.log('client-output-buffer-limit:', cfg[1]);
+    } finally {
+      await inspector.quit();
+    }
+  } finally {
+    w1.disconnect();
+    w2.disconnect();
+    w3.disconnect();
+    redis.disconnect();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-pubsub-fixed.mjs &lt;&lt;'EOF'
+// Task 1 Starter: 01-pubsub-fixed.mjs
+// Sửa đúng kiến trúc Pub/Sub cho LabFlow: tách kết nối, soi kênh, vô hiệu cache L1, và SPUBLISH (Bài 8.1)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const mainClient = new Redis({ host: '127.0.0.1', port: PORT });
+  // TODO 1: Tạo 2 kết nối đăng ký riêng bằng mainClient.duplicate() (app1Sub, app2Sub)
+  //         và 1 kết nối đăng ký theo mẫu / shard (shardSub) để mainClient không bao giờ rơi vào subscriber mode.
+  const app1Sub = null;
+  const app2Sub = null;
+  const shardSub = null;
+
+  try {
+    await mainClient.flushdb();
+    await mainClient.set('labflow:room:A101', 'open', 'EX', 60);
+
+    // Giả lập bộ đệm cục bộ L1 trên 2 máy ứng dụng Express (có TTL 60s đỡ lưng nếu lỡ tin)
+    const app1Cache = new Map([['room:A101', 'open']]);
+    const app2Cache = new Map([['room:A101', 'open']]);
+    const patternEvents = [];
+    const shardEvents = [];
+
+    // TODO 2: Đăng ký 'labflow:cache:invalidate' trên cả app1Sub và app2Sub:
+    //         khi nhận được tên khoá (vd 'room:A101'), xoá nó khỏi app1Cache / app2Cache.
+    //         Đồng thời cho app1Sub gọi psubscribe('labflow:room:*') để nhận thông báo phòng theo mẫu glob.
+
+    // TODO 3: Dùng mainClient (vẫn chạy lệnh thường bình thường!) để:
+    //         - Đọc lại 'labflow:room:A101' (chứng minh kết nối chính không bị khoá)
+    //         - Gọi PUBSUB CHANNELS 'labflow:*', PUBSUB NUMSUB cho cả 'labflow:cache:invalidate' và 'labflow:empty' (để thấy 0), và PUBSUB NUMPAT
+    //         - PUBLISH 'labflow:cache:invalidate' 'room:A101', PUBLISH 'labflow:room:A101' 'maintenance', và PUBLISH cả 'labflow:empty' 'ping' (để thấy empty=0)
+
+    // TODO 4: Dùng Pub/Sub chia mảnh (Redis 7.0+):
+    //         - shardSub.ssubscribe('labflow:shard:room1') và lắng nghe sự kiện 'smessage'
+    //         - mainClient.spublish('labflow:shard:room1', 'sensor:temp=26.4')
+    //         - Soi bằng mainClient.call('PUBSUB', 'SHARDCHANNELS') và mainClient.call('PUBSUB', 'SHARDNUMSUB', 'labflow:shard:room1')
+
+    await sleep(80);
+    console.log('TODO not implemented yet:', { app1Sub: !!app1Sub, app2Sub: !!app2Sub, shardSub: !!shardSub, app1Cache: app1Cache.size, app2Cache: app2Cache.size, patternEvents, shardEvents });
+  } finally {
+    app1Sub?.disconnect();
+    app2Sub?.disconnect();
+    shardSub?.disconnect();
+    await mainClient.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-stream-buggy.mjs &lt;&lt;'EOF'
+// Task 2 Incident: 02-stream-buggy.mjs
+// Tái hiện bẫy stream không trần, bia mộ XDEL không trả RAM, và mã tường minh sai thứ tự (Bài 8.2)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function parseXInfo(arr) {
+  const obj = {};
+  for (let i = 0; i &lt; arr.length; i += 2) obj[arr[i]] = arr[i + 1];
+  return obj;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Ghi 25.000 mục KHÔNG đặt MAXLEN -&gt; stream phình tự do
+    console.log('=== 1. Unbounded stream + scattered XDEL tombstones ===');
+    const TOTAL = 25_000;
+    const BATCH = 1000;
+    for (let start = 0; start &lt; TOTAL; start += BATCH) {
+      const pipe = redis.pipeline();
+      for (let i = start; i &lt; start + BATCH; i++) {
+        pipe.xadd('labflow:events:leaky', '*', 'seq', String(i), 'room', &#96;R&#36;{i % 20}&#96;, 'payload', &#96;check-in:&#36;{i}&#96;);
+      }
+      await pipe.exec();
+    }
+
+    const lenBefore = await redis.xlen('labflow:events:leaky');
+    const memBefore = await redis.call('MEMORY', 'USAGE', 'labflow:events:leaky', 'SAMPLES', '0');
+    const infoBefore = parseXInfo(await redis.xinfo('STREAM', 'labflow:events:leaky'));
+    console.log('Before XDEL -&gt; XLEN=%d, radix-tree-nodes=%d, MEMORY_USAGE=%d bytes', lenBefore, infoBefore['radix-tree-nodes'], memBefore);
+
+    // 2. Xoá rải rác 2.000 mục (cách đều nhau) bằng XDEL -&gt; XLEN giảm nhưng RAM KHÔNG về!
+    const all = await redis.xrange('labflow:events:leaky', '-', '+');
+    const scatteredIds = [];
+    for (let i = 0; i &lt; all.length &amp;&amp; scatteredIds.length &lt; 2000; i += 12) {
+      scatteredIds.push(all[i][0]);
+    }
+    const delCount = await redis.xdel('labflow:events:leaky', ...scatteredIds);
+
+    const lenAfter = await redis.xlen('labflow:events:leaky');
+    const memAfter = await redis.call('MEMORY', 'USAGE', 'labflow:events:leaky', 'SAMPLES', '0');
+    const infoAfter = parseXInfo(await redis.xinfo('STREAM', 'labflow:events:leaky'));
+    console.log('XDEL scattered deleted:', delCount);
+    console.log('After XDEL  -&gt; XLEN=%d, radix-tree-nodes=%d, MEMORY_USAGE=%d bytes (delta=%d bytes)',
+      lenAfter, infoAfter['radix-tree-nodes'], memAfter, memAfter - memBefore);
+
+    // 3. Thử ghi mã tường minh không tăng nghiêm ngặt -&gt; Redis từ chối
+    console.log('&#92;n=== 2. Explicit non-monotonic ID rejected ===');
+    try {
+      await redis.xadd('labflow:events:leaky', '1-0', 'seq', 'bad');
+    } catch (err) {
+      console.log('XADD with stale ID threw:', err.message);
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-stream-fixed.mjs &lt;&lt;'EOF'
+// Task 2 Starter: 02-stream-fixed.mjs
+// Dựng cuốn nhật ký sự kiện LabFlow bằng Stream: ghi có trần MAXLEN ~, đọc chặn, phát lại, cắt theo tuổi MINID (Bài 8.2)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+async function main() {
+  const writer = new Redis({ host: '127.0.0.1', port: PORT });
+  const reader = writer.duplicate(); // kết nối riêng cho XREAD BLOCK
+  try {
+    await writer.flushdb();
+
+    // TODO 1: Ghi 3 sự kiện đặt phòng vào 'labflow:events' với XADD kèm MAXLEN '~' 1000 '*':
+    //         (room='A101', action='booked', student='sv01'), (room='B202', action='booked', student='sv02'),
+    //         (room='A101', action='checked-in', student='sv01').
+    //         Kiểm tra TYPE, OBJECT ENCODING, XLEN, XRANGE - + COUNT 2 và XREVRANGE + - COUNT 1.
+
+    // TODO 2: Đọc mục mới theo thời gian thực bằng XREAD BLOCK 1500 STREAMS labflow:events '&#36;' trên kết nối reader,
+    //         đồng thời sau 50ms writer ghi thêm sự kiện thứ 4 (room='C303', action='booked', student='sv03').
+    //         Sau đó mô phỏng một dịch vụ vừa khởi động lại từ mã thứ 2 (lastId):
+    //         dùng XREAD COUNT 10 STREAMS labflow:events &lt;lastId&gt; để phát lại đủ các mục nằm sau nó.
+    //         Truy vấn theo khoảng thời gian từ phần mili giây đầu tiên của mã mục: XRANGE &lt;firstMs&gt; +.
+
+    // TODO 3: Nạp 25.000 mục vào 'labflow:events:big', đo XLEN &amp; MEMORY USAGE SAMPLES 0,
+    //         rồi cắt từng bước bằng XTRIM 'labflow:events:big' MAXLEN '~' 5000 LIMIT 5000 (chạy vòng lặp tới khi ngừng cắt)
+    //         và so sánh bộ nhớ trước/sau (chứng minh XTRIM thật sự giải phóng nút radix).
+    //         Cuối cùng minh hoạ XTRIM MINID trên 'labflow:events' (giữ từ mã thứ 3 trở về sau).
+
+    await sleep(20);
+    console.log('TODO not implemented yet:', typeof fieldsToObj);
+  } finally {
+    await reader.quit();
+    await writer.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-group-buggy.mjs &lt;&lt;'EOF'
+// Task 3 Incident: 03-group-buggy.mjs
+// Tái hiện 4 lỗi nhóm tiêu thụ: thiếu MKSTREAM, XACK trong finally, bỏ qua vét '0', và trừ tín dụng 2 lần (Bài 8.3)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Tạo nhóm khi stream chưa tồn tại và QUÊN MKSTREAM
+    console.log('=== 1. XGROUP CREATE without MKSTREAM on missing key ===');
+    try {
+      await redis.xgroup('CREATE', 'labflow:bookings', 'fulfillment', '&#36;');
+    } catch (err) {
+      console.log('XGROUP CREATE threw:', err.message);
+    }
+
+    // Tạo nhóm đúng để tái hiện các lỗi tiếp theo
+    await redis.xgroup('CREATE', 'labflow:bookings', 'fulfillment', '&#36;', 'MKSTREAM');
+
+    // 2. Bẫy gọi XACK trong finally: handler ném lỗi nhưng việc vẫn bị gỡ khỏi PEL và biến mất!
+    console.log('&#92;n=== 2. Bug: XACK inside finally silently drops failed job ===');
+    await redis.xadd('labflow:bookings', '*', 'bookingId', 'BK-BAD-1', 'fail', '1');
+    const batch1 = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 1, 'STREAMS', 'labflow:bookings', '&gt;');
+    const [badId, badFields] = batch1[0][1][0];
+    const badJob = fieldsToObj(badFields);
+    let caughtErr = '';
+    try {
+      if (badJob.fail === '1') throw new Error('SMTP gateway timeout');
+    } catch (err) {
+      caughtErr = err.message;
+    } finally {
+      // BUG: ack trong finally -&gt; công việc thất bại bị xoá khỏi PEL vĩnh viễn!
+      await redis.xack('labflow:bookings', 'fulfillment', badId);
+    }
+    const pendingAfterFinally = await redis.xpending('labflow:bookings', 'fulfillment');
+    console.log('Handler failed with "%s", yet XPENDING count is:', caughtErr, pendingAfterFinally[0], '(LOST FOREVER!)');
+
+    // 3. Bẫy khởi động lại worker nhảy thẳng vào '&gt;' mà không vét '0' -&gt; mục cũ kẹt mãi trong PEL
+    console.log('&#92;n=== 3. Bug: Worker restarts straight to "&gt;" and abandons PEL ===');
+    await redis.xadd('labflow:bookings', '*', 'bookingId', 'BK-101', 'fee', '10');
+    await redis.xadd('labflow:bookings', '*', 'bookingId', 'BK-102', 'fee', '10');
+    const batch2 = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 2, 'STREAMS', 'labflow:bookings', '&gt;');
+    // Giả lập: worker-1 xử lý xong BK-101, ack nó, rồi SẬP trước khi kịp xử lý BK-102
+    await redis.xack('labflow:bookings', 'fulfillment', batch2[0][1][0][0]);
+    // Worker-1 khởi động lại nhưng chỉ đọc '&gt;' (mục mới)
+    const restartRead = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 5, 'STREAMS', 'labflow:bookings', '&gt;');
+    const pendingAfterRestart = await redis.xpending('labflow:bookings', 'fulfillment');
+    console.log('Restart reading "&gt;" returned:', restartRead, '| still stuck in PEL:', pendingAfterRestart[0]);
+
+    // 4. Bẫy không lặp-lại-vô-hại (non-idempotent): chết giữa lúc trừ tín dụng và XACK -&gt; trừ 2 lần!
+    console.log('&#92;n=== 4. Bug: Non-idempotent handler double-charges on redelivery ===');
+    let studentCredits = 100;
+    const stuckRes = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 5, 'STREAMS', 'labflow:bookings', '0');
+    const [stuckId, stuckFields] = stuckRes[0][1][0];
+    const stuckJob = fieldsToObj(stuckFields);
+    // Lần 1: trừ tín dụng thành công, nhưng tiến trình chết NGAY TRƯỚC khi gửi XACK
+    studentCredits -= Number(stuckJob.fee);
+    console.log('Attempt 1 deducted %s -&gt; credits=%d (crashed BEFORE XACK!)', stuckJob.fee, studentCredits);
+    // Lần 2: worker bật lại vét '0', nhận lại đúng mục đó và trừ thêm lần nữa!
+    const retryRes = await redis.xreadgroup('GROUP', 'fulfillment', 'worker-1', 'COUNT', 5, 'STREAMS', 'labflow:bookings', '0');
+    const [retryId, retryFields] = retryRes[0][1][0];
+    studentCredits -= Number(fieldsToObj(retryFields).fee);
+    await redis.xack('labflow:bookings', 'fulfillment', retryId);
+    console.log('Attempt 2 (same entry=%s) deducted again -&gt; credits=%d (expected 90, DOUBLE CHARGED!)', retryId === stuckId, studentCredits);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-group-fixed.mjs &lt;&lt;'EOF'
+// Task 3 Starter: 03-group-fixed.mjs
+// Dựng dàn worker nhóm tiêu thụ chuẩn: 2 nhóm độc lập, chia việc trong nhóm, vét '0' lúc khởi động, lặp-lại-vô-hại &amp; XINFO (Bài 8.3)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const STREAM = 'labflow:bookings';
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+function parseKvList(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+// TODO 1: Viết ensureGroup(redis, stream, group) gọi XGROUP CREATE ... '&#36;' MKSTREAM
+//         - Trả 'CREATED' khi tạo mới thành công.
+//         - Nếu thông báo lỗi chứa 'BUSYGROUP' -&gt; trả 'EXISTS' (mọi lỗi khác phải ném lại).
+async function ensureGroup(redis, stream, group) {
+  throw new Error('TODO 1: implement ensureGroup');
+}
+
+// TODO 2: Viết processEntryIdempotent(redis, entryId, job, ledger, opts = {}):
+//         - Nếu job.fail === '1' -&gt; ném lỗi ngay (không đặt khoá done, không trừ tín dụng).
+//         - Dùng chính entryId làm khoá chống trùng: SET labflow:done:&lt;entryId&gt; 1 EX 86400 NX
+//           (Lưu ý thực tế: khoá Redis tách rời chỉ chặn trừ trùng khi crash xảy ra SAU tác dụng phụ, ngay trước XACK;
+//            muốn nguyên tử thật sự phải đặt khoá UNIQUE cùng giao dịch DB với bước trừ tín dụng.)
+//         - Nếu khoá đã tồn tại (SET trả null) -&gt; tăng ledger.dedupSkipped++, trả { skipped: true }.
+//         - Ngược lại trừ ledger.credits -= Number(job.fee) và đẩy job.bookingId vào ledger.appliedBookings.
+//         - Nếu opts.simulateCrashBeforeAck === true -&gt; ném lỗi 'SIMULATED_CRASH_BEFORE_XACK' để giả lập chết trước XACK.
+//         - Trả { skipped: false }.
+async function processEntryIdempotent(redis, entryId, job, ledger, opts = {}) {
+  throw new Error('TODO 2: implement processEntryIdempotent');
+}
+
+// TODO 3: Viết drainBatch(reader, ackClient, group, consumer, fromId, ledger, opts = {}):
+//         - Với fromId === '&gt;' gọi XREADGROUP ... COUNT &lt;count&gt; BLOCK &lt;blockMs&gt; STREAMS &lt;STREAM&gt; '&gt;'
+//           (với '0' không cần BLOCK, đọc ngay PEL của consumer).
+//         - Nếu kết quả là null (hết giờ BLOCK) -&gt; trả { processed: 0, failed: 0, bookings: [] } bình thường.
+//         - Với từng mục: gọi processEntryIdempotent(ackClient, id, job, ledger, opts);
+//           CHỈ gọi ackClient.xack(STREAM, group, id) sau khi thành công (tuyệt đối KHÔNG trong finally!).
+//         - Trả { processed, failed, bookings }.
+async function drainBatch(reader, ackClient, group, consumer, fromId, ledger, opts = {}) {
+  throw new Error('TODO 3: implement drainBatch');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const r1 = redis.duplicate();
+  const r2 = redis.duplicate();
+  const rAudit = redis.duplicate();
+  try {
+    await redis.flushdb();
+
+    // 1. Tạo nhóm an toàn (MKSTREAM + bỏ qua BUSYGROUP)
+    console.log('=== 1. Idempotent group setup (2 independent groups) ===');
+    const g1a = await ensureGroup(redis, STREAM, 'fulfillment');
+    const g1b = await ensureGroup(redis, STREAM, 'fulfillment');
+    const g2 = await ensureGroup(redis, STREAM, 'audit');
+    console.log('ensureGroup -&gt; fulfillment(1st)=%s, fulfillment(2nd)=%s, audit=%s', g1a, g1b, g2);
+
+    // 2. Chia việc bên trong nhóm 'fulfillment', toả đủ sang nhóm 'audit'
+    console.log('&#92;n=== 2. Compete inside group, fan-out across groups ===');
+    for (let i = 1; i &lt;= 6; i++) {
+      await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'bookingId', &#96;BK-&#36;{i}&#96;, 'fee', '10', 'fail', '0');
+    }
+    const ledger = { credits: 100, appliedBookings: [], dedupSkipped: 0 };
+    const w1Res = await drainBatch(r1, redis, 'fulfillment', 'worker-1', '&gt;', ledger, { count: 3, blockMs: 100 });
+    const w2Res = await drainBatch(r2, redis, 'fulfillment', 'worker-2', '&gt;', ledger, { count: 3, blockMs: 100 });
+    const emptyBlock = await drainBatch(r1, redis, 'fulfillment', 'worker-1', '&gt;', ledger, { count: 3, blockMs: 80 });
+
+    const auditSeen = [];
+    const auditRaw = await rAudit.xreadgroup('GROUP', 'audit', 'audit-1', 'COUNT', 10, 'STREAMS', STREAM, '&gt;');
+    for (const [id, rawFields] of auditRaw[0][1]) {
+      auditSeen.push(fieldsToObj(rawFields).bookingId);
+      await redis.xack(STREAM, 'audit', id);
+    }
+    const overlap = w1Res.bookings.filter((b) =&gt; w2Res.bookings.includes(b));
+    console.log('fulfillment/worker-1:', JSON.stringify(w1Res.bookings));
+    console.log('fulfillment/worker-2:', JSON.stringify(w2Res.bookings));
+    console.log('Overlap inside fulfillment:', overlap.length, '| BLOCK timeout processed:', emptyBlock.processed);
+    console.log('audit/audit-1 received all:', JSON.stringify(auditSeen));
+
+    // 3. Handler thất bại ở lại PEL + chết sau khi trừ tín dụng (ngay trước XACK) vẫn an toàn nhờ vét '0' &amp; khoá chống trùng
+    console.log('&#92;n=== 3. Failure stays in PEL + crash-before-ACK safe via drain("0") &amp; idempotency ===');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'bookingId', 'BK-7-FAIL', 'fee', '10', 'fail', '1');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'bookingId', 'BK-8-CRASH', 'fee', '15', 'fail', '0');
+
+    const failRun = await drainBatch(r1, redis, 'fulfillment', 'worker-1', '&gt;', ledger, { count: 1, blockMs: 100 });
+    const crashRun = await drainBatch(r2, redis, 'fulfillment', 'worker-2', '&gt;', ledger, {
+      count: 1,
+      blockMs: 100,
+      simulateCrashBeforeAck: true,
+    });
+    const pendMid = await redis.xpending(STREAM, 'fulfillment');
+    console.log('After fail &amp; crash -&gt; failRun.failed=%d, crashRun.failed=%d, PEL pending=%d, credits=%d',
+      failRun.failed, crashRun.failed, pendMid[0], ledger.credits);
+
+    const recoveryRun = await drainBatch(r2, redis, 'fulfillment', 'worker-2', '0', ledger, { count: 10 });
+    console.log('worker-2 startup drain("0") -&gt; processed=%d, dedupSkipped=%d, credits=%d (expected 25, NO double charge!)',
+      recoveryRun.processed, ledger.dedupSkipped, ledger.credits);
+
+    // 4. Giám sát sức khoẻ bằng XINFO GROUPS &amp; XINFO CONSUMERS (audit chưa đọc 2 mục mới -&gt; lag=2)
+    console.log('&#92;n=== 4. Observability: XINFO GROUPS &amp; XINFO CONSUMERS ===');
+    const groups = (await redis.xinfo('GROUPS', STREAM)).map(parseKvList);
+    for (const g of groups) {
+      console.log('GROUP %s -&gt; consumers=%d, pending=%d, entries-read=%d, lag=%d',
+        String(g.name).padEnd(11), g.consumers, g.pending, g['entries-read'], g.lag);
+    }
+    const consumers = (await redis.xinfo('CONSUMERS', STREAM, 'fulfillment')).map(parseKvList);
+    for (const c of consumers) {
+      console.log('CONSUMER %s -&gt; pending=%d (idle&gt;=0ms)', String(c.name).padEnd(8), c.pending);
+    }
+  } finally {
+    await r1.quit();
+    await r2.quit();
+    await rAudit.quit();
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-xclaim-buggy.mjs &lt;&lt;'EOF'
+// Task 4 Incident: 04-xclaim-buggy.mjs
+// Tái hiện 3 sự cố hồi phục worker: mục kẹt vĩnh viễn khi thiếu sweeper, min-idle-time quá ngắn chạy trùng 2 lần, và JUSTID không tăng bộ đếm (Bài 8.4)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const STREAM = 'labflow:jobs';
+const GROUP = 'emailers';
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.xgroup('CREATE', STREAM, GROUP, '&#36;', 'MKSTREAM');
+
+    // 1. Worker chết sau khi lấy việc -&gt; không có sweeper thì nằm kẹt trong PEL mãi mãi
+    console.log('=== 1. Dead worker leaves orphaned entries in PEL ===');
+    const deadId = await redis.xadd(STREAM, '*', 'job', 'send-receipt', 'orderId', 'ORD-901');
+    await redis.xreadgroup('GROUP', GROUP, 'worker-dead', 'COUNT', 1, 'STREAMS', STREAM, '&gt;');
+    await sleep(120);
+    const stuck = await redis.xpending(STREAM, GROUP, 'IDLE', 80, '-', '+', 10);
+    console.log('XPENDING IDLE &gt;= 80ms -&gt; count=%d, owner=%s, deliveries=%d',
+      stuck.length, stuck[0][1], stuck[0][3]);
+
+    // 2. Bẫy min-idle-time quá ngắn (80ms) so với handler chậm hợp lệ (240ms) -&gt; chạy HAI LẦN đồng thời!
+    console.log('&#92;n=== 2. Trap: min-idle-time (80ms) &lt; legitimate handler (240ms) ===');
+    const slowId = await redis.xadd(STREAM, '*', 'job', 'render-pdf', 'orderId', 'ORD-902');
+    await redis.xreadgroup('GROUP', GROUP, 'worker-healthy', 'COUNT', 1, 'STREAMS', STREAM, '&gt;');
+
+    let concurrentExecutions = 0;
+    const healthyWork = (async () =&gt; {
+      await sleep(240); // handler hợp lệ mất 240ms
+      concurrentExecutions++;
+      await redis.xack(STREAM, GROUP, slowId);
+    })();
+
+    // Tiến trình quét đặt min-idle-time quá ngắn (80ms) -&gt; cướp việc của worker-healthy đang sống!
+    await sleep(110);
+    const stolen = await redis.xclaim(STREAM, GROUP, 'worker-sweeper', 80, slowId);
+    if (stolen.length &gt; 0) {
+      concurrentExecutions++; // sweeper chạy ĐỒNG THỜI với worker-healthy!
+    }
+    await healthyWork;
+    console.log('Stolen from healthy worker:', stolen.length &gt; 0, '| total executions for ORD-902:', concurrentExecutions, '(DOUBLE EXECUTION!)');
+
+    // 3. Bẫy dùng XCLAIM ... JUSTID cho việc đòi lại: bộ đếm deliveries KHÔNG tăng!
+    console.log('&#92;n=== 3. Side effect: XCLAIM ... JUSTID does not increment deliveries ===');
+    const beforeJustId = await redis.xpending(STREAM, GROUP, deadId, deadId, 1);
+    await redis.xclaim(STREAM, GROUP, 'worker-monitor', 50, deadId, 'JUSTID');
+    const afterJustId = await redis.xpending(STREAM, GROUP, deadId, deadId, 1);
+    console.log('Deliveries before JUSTID=%d -&gt; after JUSTID=%d (poison counter NEVER advances!)',
+      beforeJustId[0][3], afterJustId[0][3]);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-xclaim-fixed.mjs &lt;&lt;'EOF'
+// Task 4 Starter: 04-xclaim-fixed.mjs
+// Tiến trình quét XAUTOCLAIM đầy đủ, nhịp tim XCLAIM JUSTID cho việc dài, DLQ bằng MULTI, dọn consumer bóng ma &amp; phát lại DLQ (Bài 8.4)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const STREAM = 'labflow:jobs';
+const DLQ_STREAM = 'labflow:jobs:dead';
+const GROUP = 'emailers';
+const MAX_DELIVERIES = 3;
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+function fieldsToObj(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+function parseKvList(arr) {
+  const o = {};
+  for (let i = 0; i &lt; arr.length; i += 2) o[arr[i]] = arr[i + 1];
+  return o;
+}
+
+// TODO 1: Viết runLongJobWithHeartbeat(redis, entryId, consumer, workMs, heartbeatEveryMs):
+//         Trong lúc chạy việc dài (workMs), định kỳ mỗi heartbeatEveryMs gọi
+//         XCLAIM &lt;STREAM&gt; &lt;GROUP&gt; &lt;consumer&gt; 0 &lt;entryId&gt; JUSTID để đặt lại idle về 0 mà không tăng deliveries;
+//         sau khi xong gọi XACK, dọn interval trong finally, và trả về số nhịp tim đã gửi.
+async function runLongJobWithHeartbeat(redis, entryId, consumer, workMs, heartbeatEveryMs) {
+  throw new Error('TODO 1: implement runLongJobWithHeartbeat');
+}
+
+// TODO 2: Viết moveToDeadLetter(redis, entryId, job, deliveries, reason):
+//         Dùng redis.multi():
+//           - XADD DLQ_STREAM MAXLEN '~' 1000 '*' ... (giữ các trường gốc + _origId, _deliveries, _failedAt, _reason)
+//           - XACK STREAM GROUP entryId  (cắt vòng lặp giao lại trong cùng MULTI!)
+async function moveToDeadLetter(redis, entryId, job, deliveries, reason) {
+  throw new Error('TODO 2: implement moveToDeadLetter');
+}
+
+// TODO 3: Viết sweepOnce(redis, sweeperConsumer, minIdleMs, handler):
+//         Lặp XAUTOCLAIM STREAM GROUP sweeperConsumer minIdleMs cursor COUNT 20 cho tới khi nextCursor === '0-0'.
+//         Cộng dồn deletedIds.length vào stats.orphanCleaned (mảng thứ 3, Redis 7.0+ tự dọn mục PEL mồ côi).
+//         Với mỗi mục đòi được:
+//           - Đọc số lần giao hiện tại bằng XPENDING STREAM GROUP id id 1
+//           - Nếu deliveries &gt; MAX_DELIVERIES -&gt; gọi moveToDeadLetter(..., 'exceeded_max_deliveries'), tăng deadLettered và continue
+//           - Ngược lại thử gọi handler(job); thành công thì XACK và tăng acked, thất bại thì tăng retriedFailed (giữ trong PEL).
+//         Trả về { claimed, acked, retriedFailed, deadLettered, orphanCleaned }.
+async function sweepOnce(redis, sweeperConsumer, minIdleMs, handler) {
+  throw new Error('TODO 3: implement sweepOnce');
+}
+
+// TODO 4: Viết replayDeadLetter(redis):
+//         Đọc các mục trong DLQ_STREAM (XRANGE - +), sửa poison='0', đẩy lại vào STREAM chính kèm replayedFrom=_origId
+//         và XDEL mục đó khỏi DLQ_STREAM trong cùng MULTI; trả về số mục đã phát lại.
+async function replayDeadLetter(redis) {
+  throw new Error('TODO 4: implement replayDeadLetter');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    await redis.xgroup('CREATE', STREAM, GROUP, '&#36;', 'MKSTREAM');
+
+    // 1. Việc dài (260ms) gửi nhịp tim mỗi 50ms -&gt; sweeper quét lúc 160ms với minIdle=120ms KHÔNG cướp việc!
+    console.log('=== 1. Long job protected by XCLAIM ... JUSTID heartbeat ===');
+    const longId = await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-LONG', 'poison', '0');
+    await redis.xreadgroup('GROUP', GROUP, 'worker-healthy', 'COUNT', 1, 'STREAMS', STREAM, '&gt;');
+
+    const longPromise = runLongJobWithHeartbeat(redis, longId, 'worker-healthy', 260, 50);
+    await sleep(160);
+    const midSweep = await sweepOnce(redis, 'worker-sweeper', 120, async () =&gt; {});
+    const hbCount = await longPromise;
+    console.log('Mid-run sweep claimed=%d (must be 0!) | heartbeats sent&gt;=2: %s', midSweep.claimed, hbCount &gt;= 2);
+
+    // 2. Worker chết bỏ lại 3 tình huống: ORD-GOOD, ORD-POISON (poison='1'), và ORD-ORPHAN (bị XDEL khỏi stream)
+    console.log('&#92;n=== 2. XAUTOCLAIM sweeper: recover good job, DLQ poison job, clean orphan PEL ===');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-GOOD', 'poison', '0');
+    await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-POISON', 'poison', '1');
+    const orphanId = await redis.xadd(STREAM, 'MAXLEN', '~', 1000, '*', 'orderId', 'ORD-ORPHAN', 'poison', '0');
+
+    await redis.xreadgroup('GROUP', GROUP, 'worker-dead', 'COUNT', 5, 'STREAMS', STREAM, '&gt;');
+    await redis.xdel(STREAM, orphanId);
+
+    const jobHandler = async (job) =&gt; {
+      if (job.poison === '1') throw new Error('Malformed JSON payload');
+    };
+
+    // 3 vòng quét cách nhau 70ms với minIdle=50ms (deliveries: 1 -&gt; 2 -&gt; 3 -&gt; 4 &gt; MAX_DELIVERIES=3 =&gt; DLQ)
+    for (let round = 1; round &lt;= 3; round++) {
+      await sleep(70);
+      const st = await sweepOnce(redis, 'worker-sweeper', 50, jobHandler);
+      console.log('Sweep round %d -&gt; claimed=%d, acked=%d, retriedFailed=%d, deadLettered=%d, orphanCleaned=%d',
+        round, st.claimed, st.acked, st.retriedFailed, st.deadLettered, st.orphanCleaned);
+    }
+
+    // 3. Kiểm tra DLQ, dọn consumer bóng ma bằng XGROUP DELCONSUMER, và phát lại DLQ sau khi sửa lỗi
+    console.log('&#92;n=== 3. Ghost consumer cleanup &amp; DLQ replay ===');
+    const dlqLenBefore = await redis.xlen(DLQ_STREAM);
+    const dlqEntry = fieldsToObj((await redis.xrange(DLQ_STREAM, '-', '+', 'COUNT', 1))[0][1]);
+    console.log('DLQ len=%d | entry orderId=%s, _deliveries=%s, hasOrigId=%s, _reason=%s',
+      dlqLenBefore, dlqEntry.orderId, dlqEntry._deliveries, Boolean(dlqEntry._origId), dlqEntry._reason);
+
+    const removedPending = await redis.xgroup('DELCONSUMER', STREAM, GROUP, 'worker-dead');
+    const replayed = await replayDeadLetter(redis);
+    const replayedBatch = await redis.xreadgroup('GROUP', GROUP, 'worker-healthy', 'COUNT', 5, 'STREAMS', STREAM, '&gt;');
+    for (const [id, rawFields] of replayedBatch[0][1]) {
+      await jobHandler(fieldsToObj(rawFields));
+      await redis.xack(STREAM, GROUP, id);
+    }
+    console.log('DELCONSUMER worker-dead (removed pending)=%d | DLQ replayed=%d | DLQ len after=%d',
+      removedPending, replayed, await redis.xlen(DLQ_STREAM));
+
+    // 4. Các con số khoẻ mạnh cuối cùng
+    console.log('&#92;n=== 4. Healthy final metrics ===');
+    const [g] = (await redis.xinfo('GROUPS', STREAM)).map(parseKvList);
+    const pendFinal = await redis.xpending(STREAM, GROUP);
+    console.log('XINFO GROUPS -&gt; consumers=%d, pending=%d, lag=%d | XPENDING=%d | DLQ XLEN=%d',
+      g.consumers, g.pending, g.lag, pendFinal[0], await redis.xlen(DLQ_STREAM));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-choose-bench-buggy.mjs &lt;&lt;'EOF'
+// Task 5 Incident: 05-choose-bench-buggy.mjs
+// Chứng minh sự khác biệt mất tin khi worker sập (Pub/Sub vs List vs Stream) &amp; chứng minh trực tiếp allkeys-lru đẩy mất khoá Stream (Bài 8.5)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const sub = redis.duplicate();
+  let origMaxMem = '0';
+  let origPolicy = 'noeviction';
+  try {
+    await redis.flushdb();
+    [, origMaxMem] = await redis.config('GET', 'maxmemory');
+    [, origPolicy] = await redis.config('GET', 'maxmemory-policy');
+
+    // 1. Giả lập sự cố worker rớt/chết giữa 50 thông điệp trên 3 cơ chế
+    console.log('=== 1. Message loss on worker crash/disconnect (50 jobs each) ===');
+
+    // (a) Pub/Sub: subscriber rớt kết nối giữa chừng -&gt; mọi tin phát trong lúc vắng mặt MẤT VĨNH VIỄN
+    let pubsubGot = 0;
+    sub.on('message', () =&gt; { pubsubGot++; });
+    await sub.subscribe('labflow:cmp:pubsub');
+    for (let i = 0; i &lt; 20; i++) await redis.publish('labflow:cmp:pubsub', &#96;job:&#36;{i}&#96;);
+    await sleep(40);
+    await sub.unsubscribe('labflow:cmp:pubsub'); // mô phỏng deploy / rớt kết nối
+    for (let i = 20; i &lt; 50; i++) await redis.publish('labflow:cmp:pubsub', &#96;job:&#36;{i}&#96;);
+    await sleep(30);
+    console.log('Pub/Sub  -&gt; sent=50, received=%d, LOST=%d', pubsubGot, 50 - pubsubGot);
+
+    // (b) List (LPUSH/RPOP không dùng LMOVE): worker lấy ra 3 việc rồi sập trước khi xử lý -&gt; 3 việc MẤT VĨNH VIỄN
+    for (let i = 0; i &lt; 50; i++) await redis.lpush('labflow:cmp:list', &#96;job:&#36;{i}&#96;);
+    let listDone = 0;
+    for (let i = 0; i &lt; 47; i++) {
+      await redis.rpop('labflow:cmp:list');
+      listDone++;
+    }
+    // Worker lấy ra 3 việc cuối rồi SẬP (không bao giờ xử lý xong)
+    for (let i = 0; i &lt; 3; i++) await redis.rpop('labflow:cmp:list');
+    const listRemaining = await redis.llen('labflow:cmp:list');
+    console.log('List     -&gt; sent=50, done=%d, remainingInQueue=%d, LOST=%d', listDone, listRemaining, 50 - listDone - listRemaining);
+
+    // (c) Stream (XADD/XREADGROUP): worker lấy 3 việc cuối rồi SẬP -&gt; 3 việc CÒN NGUYÊN trong PEL -&gt; 0 việc mất!
+    await redis.xgroup('CREATE', 'labflow:cmp:stream', 'workers', '&#36;', 'MKSTREAM');
+    for (let i = 0; i &lt; 50; i++) await redis.xadd('labflow:cmp:stream', 'MAXLEN', '~', 1000, '*', 'job', &#96;job:&#36;{i}&#96;);
+    let streamDone = 0;
+    const first47 = await redis.xreadgroup('GROUP', 'workers', 'w1', 'COUNT', 47, 'STREAMS', 'labflow:cmp:stream', '&gt;');
+    for (const [id] of first47[0][1]) {
+      await redis.xack('labflow:cmp:stream', 'workers', id);
+      streamDone++;
+    }
+    // Worker lấy 3 việc cuối rồi SẬP trước khi XACK
+    await redis.xreadgroup('GROUP', 'workers', 'w1', 'COUNT', 3, 'STREAMS', 'labflow:cmp:stream', '&gt;');
+    const pend = await redis.xpending('labflow:cmp:stream', 'workers');
+    console.log('Stream   -&gt; sent=50, done=%d, recoverableInPEL=%d, LOST=%d', streamDone, pend[0], 50 - streamDone - pend[0]);
+
+    // 2. Chứng minh trực tiếp: đặt maxmemory 2mb + allkeys-lru rồi đổ dữ liệu cache -&gt; Redis ĐẨY BAY khoá Stream!
+    console.log('&#92;n=== 2. Durability trap: live Stream eviction under allkeys-lru ===');
+    const existsBefore = await redis.exists('labflow:cmp:stream');
+    const xlenBefore = await redis.xlen('labflow:cmp:stream');
+    await redis.config('SET', 'maxmemory', '2mb');
+    await redis.config('SET', 'maxmemory-policy', 'allkeys-lru');
+    const [, aof] = await redis.config('GET', 'appendonly');
+    const [, policy] = await redis.config('GET', 'maxmemory-policy');
+    console.log('Current server config -&gt; appendonly=%s, maxmemory=2mb, maxmemory-policy=%s', aof, policy);
+
+    const filler = 'x'.repeat(16384); // 16 KB mỗi khoá cache chia sẻ
+    for (let i = 0; i &lt; 600; i++) {
+      await redis.set(&#96;labflow:cache:fill:&#36;{i}&#96;, filler);
+      if (i % 5 === 0 &amp;&amp; (await redis.exists('labflow:cmp:stream')) === 0) break;
+    }
+    const existsAfter = await redis.exists('labflow:cmp:stream');
+    const xlenAfter = await redis.xlen('labflow:cmp:stream');
+    console.log('EXISTS labflow:cmp:stream -&gt; before=%d (XLEN=%d) | after=%d (XLEN=%d) [STREAM KEY EVICTED=%s]',
+      existsBefore, xlenBefore, existsAfter, xlenAfter, existsAfter === 0);
+  } finally {
+    // Khôi phục cấu hình ban đầu để không ảnh hưởng bài sau
+    await redis.config('SET', 'maxmemory', origMaxMem).catch(() =&gt; {});
+    await redis.config('SET', 'maxmemory-policy', origPolicy).catch(() =&gt; {});
+    sub.disconnect();
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-choose-bench-fixed.mjs &lt;&lt;'EOF'
+// Task 5 Starter: 05-choose-bench-fixed.mjs
+// Đo thực nghiệm 4 cơ chế, tính dung lượng RAM mỗi mục bằng Lua, bộ phân loại ưu tiên của lab và kiểm toán độ bền (Bài 8.5)
+import { performance } from 'node:perf_hooks';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function benchmarkFourModes(redis, count = 4000) {
+  const tPub = performance.now();
+  for (let i = 0; i &lt; count; i++) {
+    await redis.publish('labflow:bench:ps', &#96;{"id":&#36;{i},"room":"A101"}&#96;);
+  }
+  const pubMs = performance.now() - tPub;
+
+  const tList = performance.now();
+  for (let i = 0; i &lt; count; i++) {
+    await redis.lpush('labflow:bench:list', &#96;{"id":&#36;{i},"room":"A101"}&#96;);
+  }
+  const listMs = performance.now() - tList;
+  const listMem = await redis.call('MEMORY', 'USAGE', 'labflow:bench:list', 'SAMPLES', '0');
+
+  const tStr = performance.now();
+  for (let i = 0; i &lt; count; i++) {
+    await redis.xadd('labflow:bench:stream1', '*', 'id', String(i), 'room', 'A101');
+  }
+  const strMs = performance.now() - tStr;
+  const strMem = await redis.call('MEMORY', 'USAGE', 'labflow:bench:stream1', 'SAMPLES', '0');
+
+  const tPipe = performance.now();
+  for (let start = 0; start &lt; count; start += 200) {
+    const pipe = redis.pipeline();
+    for (let i = start; i &lt; start + 200 &amp;&amp; i &lt; count; i++) {
+      pipe.xadd('labflow:bench:stream2', '*', 'id', String(i), 'room', 'A101');
+    }
+    await pipe.exec();
+  }
+  const pipeMs = performance.now() - tPipe;
+  const pipeMem = await redis.call('MEMORY', 'USAGE', 'labflow:bench:stream2', 'SAMPLES', '0');
+
+  return { count, pubMs, listMs, listMem, strMs, strMem, pipeMs, pipeMem };
+}
+
+// TODO 1: Viết measureBytesPerEntry(redis, streamKey, eventsPerSec = 5000) dùng EVAL đúng như Bài 8.5:
+//         "return redis.call('MEMORY','USAGE',KEYS[1],'SAMPLES','0') / redis.call('XLEN',KEYS[1])"
+//         Trả về { memBytes, len, bytesPerEntry, oneHourGB, oneDayGB } cho lưu lượng eventsPerSec sự kiện/giây.
+async function measureBytesPerEntry(redis, streamKey, eventsPerSec = 5000) {
+  throw new Error('TODO 1: implement measureBytesPerEntry');
+}
+
+// TODO 2: Viết chooseMessagingTransport(req) theo đúng thứ tự ưu tiên của lab (mở rộng từ 3 câu hỏi Bài 8.5):
+//         1) receiverSelfRecovers         -&gt; 'PUBSUB'
+//         2) needComplexRouting           -&gt; 'RABBITMQ'
+//         3) retentionExceedsRam          -&gt; 'KAFKA'   (kiểm trước Stream để ca nhiều consumer nhưng vượt RAM đi sang Kafka)
+//         4) needJobQueueFeatures         -&gt; 'BULLMQ'
+//         5) multipleIndependentConsumers -&gt; 'REDIS_STREAM'
+//         6) còn lại                      -&gt; 'LIST'
+function chooseMessagingTransport(req) {
+  throw new Error('TODO 2: implement chooseMessagingTransport');
+}
+
+// TODO 3: Viết evaluateDurabilityConfig({ appendonly, appendfsync, maxmemoryPolicy }):
+//         An toàn cho hàng đợi không được mất tin chỉ khi:
+//         - appendonly === 'yes'
+//         - maxmemoryPolicy === 'noeviction'
+//         - appendfsync là 'everysec' hoặc 'always' (khi appendonly === 'yes')
+//         Trả về { safe: boolean, issues: string[] }
+function evaluateDurabilityConfig(cfg) {
+  throw new Error('TODO 3: implement evaluateDurabilityConfig');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    // 1. Đo thực nghiệm 4 cơ chế trên cùng 4.000 thông điệp
+    console.log('=== 1. Live benchmark (4,000 messages) ===');
+    const b = await benchmarkFourModes(redis, 4000);
+    const rate = (ms) =&gt; Math.round((b.count / ms) * 1000);
+    console.log('pubsub  (PUBLISH)        %d msgs  %dms  %d/s  mem=0B', b.count, Math.round(b.pubMs), rate(b.pubMs));
+    console.log('list    (LPUSH)          %d msgs  %dms  %d/s  mem=%dB', b.count, Math.round(b.listMs), rate(b.listMs), b.listMem);
+    console.log('stream  (XADD)           %d msgs  %dms  %d/s  mem=%dB', b.count, Math.round(b.strMs), rate(b.strMs), b.strMem);
+    console.log('stream  (pipelined XADD) %d msgs  %dms  %d/s  mem=%dB', b.count, Math.round(b.pipeMs), rate(b.pipeMs), b.pipeMem);
+    console.log('Pipelined XADD faster than sequential XADD:', b.pipeMs &lt; b.strMs);
+
+    // 2. Phép tính dung lượng RAM bằng Lua (MEMORY USAGE / XLEN)
+    console.log('&#92;n=== 2. Capacity math via Lua (MEMORY USAGE / XLEN) ===');
+    const cap = await measureBytesPerEntry(redis, 'labflow:bench:stream2', 5000);
+    console.log('XLEN=%d, MEMORY_USAGE=%dB -&gt; ~%d bytes/entry', cap.len, cap.memBytes, cap.bytesPerEntry);
+    console.log('At 5,000 events/s -&gt; 1h=%s GB (Redis Streams OK), 24h=%s GB (Kafka or short-TTL + R2 archive)',
+      cap.oneHourGB.toFixed(2), cap.oneDayGB.toFixed(2));
+
+    // 3. Phân loại 6 yêu cầu thật của LabFlow &amp; cuongthai.com
+    console.log('&#92;n=== 3. Transport decision matrix (6 real scenarios) ===');
+    const scenarios = [
+      { name: 'L1 cache invalidation (TTL fallback)', req: { receiverSelfRecovers: true } },
+      { name: 'AI grading job (retry/backoff/delay &gt; 125s Cloudflare limit)', req: { receiverSelfRecovers: false, needJobQueueFeatures: true } },
+      { name: 'Booking event log (billing + analytics + audit replay)', req: { receiverSelfRecovers: false, multipleIndependentConsumers: true, retentionExceedsRam: false } },
+      { name: '30-day IoT telemetry archive (100 GB/month)', req: { receiverSelfRecovers: false, multipleIndependentConsumers: true, retentionExceedsRam: true } },
+      { name: 'Header-based routing to 3 of 11 partner queues', req: { receiverSelfRecovers: false, needComplexRouting: true } },
+      { name: 'Simple single-worker thumbnail resize (ephemeral)', req: { receiverSelfRecovers: false, multipleIndependentConsumers: false, needJobQueueFeatures: false, retentionExceedsRam: false } },
+    ];
+    for (const s of scenarios) {
+      console.log('%s -&gt; %s', s.name.padEnd(60), chooseMessagingTransport(s.req));
+    }
+
+    // 4. Kiểm toán độ bền cấu hình Redis (Local từ CONFIG GET, Shared cache, Dedicated queue)
+    console.log('&#92;n=== 4. Pre-flight durability audit ===');
+    const [, aof] = await redis.config('GET', 'appendonly');
+    const [, fsync] = await redis.config('GET', 'appendfsync');
+    const [, policy] = await redis.config('GET', 'maxmemory-policy');
+    const currentAudit = evaluateDurabilityConfig({ appendonly: aof, appendfsync: fsync, maxmemoryPolicy: policy });
+    const cacheRedisAudit = evaluateDurabilityConfig({ appendonly: 'no', appendfsync: 'everysec', maxmemoryPolicy: 'allkeys-lru' });
+    const prodQueueAudit = evaluateDurabilityConfig({ appendonly: 'yes', appendfsync: 'everysec', maxmemoryPolicy: 'noeviction' });
+    console.log('Local ephemeral Redis -&gt; safe=%s, issues=%d', currentAudit.safe, currentAudit.issues.length);
+    console.log('Shared cache Redis    -&gt; safe=%s, issues=%d', cacheRedisAudit.safe, cacheRedisAudit.issues.length);
+    console.log('Dedicated queue Redis -&gt; safe=%s, issues=%d', prodQueueAudit.safe, prodQueueAudit.issues.length);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-incident-pr-audit.mjs &lt;&lt;'EOF'
+// Task 6 Incident PR Audit: 06-incident-pr-audit.mjs
+// Một PR vội lúc 2 giờ sáng gom 4 lỗi âm thầm của Chương 8 — hãy chẩn đoán và sửa cả 4 để đạt 4/4 passed!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+// BUG 1 (Bài 8.1): Đăng ký Pub/Sub ngay trên kết nối chính -&gt; gọi GET bị ném lỗi subscriber mode!
+//                  Và không PUBLISH lên chính &#96;channel&#96; trước khi có ai subscribe để bắt kết quả thật = 0.
+async function subscribeAndReadBuggy(mainRedis, channel, cacheKey) {
+  await mainRedis.subscribe(channel);
+  const val = await mainRedis.get(cacheKey); // NỔ: subscriber mode!
+  const receivers = await mainRedis.publish(channel, 'ping');
+  return { val, receivers, liveReceivers: 0, warnedNoListeners: false };
+}
+
+// BUG 2 (Bài 8.2): Ghi stream KHÔNG có trần MAXLEN ~ mà định dọn từng mục bằng XDEL -&gt; stream phình vượt trần!
+async function appendBoundedBuggy(redis, streamKey, maxLen, totalEvents) {
+  for (let i = 0; i &lt; totalEvents; i++) {
+    await redis.xadd(streamKey, '*', 'seq', String(i));
+  }
+  return await redis.xlen(streamKey);
+}
+
+// BUG 3 (Bài 8.3): Worker ack trong finally (nuốt lỗi) + handler không lặp-lại-vô-hại (trừ 2 lần khi giao lại)
+async function processEntryBuggy(redis, stream, group, id, job, ledger) {
+  try {
+    if (job.fail === '1') throw new Error('downstream error');
+    ledger.charged += Number(job.amount);
+    if (job.crashBeforeAck === '1') throw new Error('crash before ack');
+  } finally {
+    // BUG: luôn XACK kể cả khi ném lỗi!
+    await redis.xack(stream, group, id);
+  }
+}
+
+// BUG 4 (Bài 8.4 &amp; 8.5): Sweeper không có trần MAX_DELIVERIES -&gt; không đẩy mục độc sang DLQ + bỏ qua kiểm độ bền
+async function sweepPoisonBuggy(redis, stream, dlqStream, group, minIdleMs, maxDeliveries) {
+  const [, entries] = await redis.xautoclaim(stream, group, 'sweeper', minIdleMs, '0-0', 'COUNT', 10);
+  return { movedToDlq: 0, claimed: entries.length };
+}
+
+function isQueueRedisSafeBuggy(_cfg) {
+  // BUG: luôn trả true, bỏ qua appendonly và maxmemory-policy!
+  return true;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const peer = new Redis({ host: '127.0.0.1', port: PORT });
+  let passed = 0;
+  try {
+    await redis.flushdb();
+
+    // Check 1 (8.1): PUBLISH lên chính &#96;pr8:ch&#96; trước khi có ai subscribe trả receivers===0,
+    //                sau đó duplicate() subscribe &#96;pr8:ch&#96; mà mainRedis vẫn GET được 'A101' và PUBLISH lại trả 1
+    await peer.set('pr8:room', 'A101');
+    let c1Ok = false;
+    let c1Msg = '';
+    try {
+      const r1 = await subscribeAndReadBuggy(redis, 'pr8:ch', 'pr8:room');
+      c1Ok = r1.val === 'A101' &amp;&amp; r1.receivers === 0 &amp;&amp; r1.liveReceivers === 1 &amp;&amp; r1.warnedNoListeners === true;
+      c1Msg = &#96;val=&#36;{r1.val}, receivers=&#36;{r1.receivers}, liveReceivers=&#36;{r1.liveReceivers}, warnedNoListeners=&#36;{r1.warnedNoListeners}&#96;;
+    } catch (e) {
+      c1Msg = &#96;threw "&#36;{e.message}"&#96;;
+    }
+    console.log(&#96;[&#36;{c1Ok ? 'PASS' : 'FAIL'}] Check 1 (8.1 duplicate() &amp; PUBLISH=0): &#36;{c1Msg}&#96;);
+    if (c1Ok) passed++;
+
+    // Check 2 (8.2): Stream luôn bị chặn bằng MAXLEN ~ ngay khi XADD (chấp nhận sai số nút radix ~500 cho trần 500 trên 2000 mục)
+    const len2 = await appendBoundedBuggy(peer, 'pr8:events', 500, 2000);
+    const c2Ok = len2 &gt;= 500 &amp;&amp; len2 &lt;= 1000;
+    console.log(&#96;[&#36;{c2Ok ? 'PASS' : 'FAIL'}] Check 2 (8.2 XADD MAXLEN ~ bound): XLEN=&#36;{len2} (expected ~500..1000, not 2000)&#96;);
+    if (c2Ok) passed++;
+
+    // Check 3 (8.3): Lỗi vẫn ở trong PEL (không ack trong finally) &amp; giao lại không trừ tiền 2 lần
+    await peer.xgroup('CREATE', 'pr8:orders', 'billing', '&#36;', 'MKSTREAM');
+    const failId = await peer.xadd('pr8:orders', '*', 'amount', '50', 'fail', '1', 'crashBeforeAck', '0');
+    const crashId = await peer.xadd('pr8:orders', '*', 'amount', '50', 'fail', '0', 'crashBeforeAck', '1');
+    const batch = await peer.xreadgroup('GROUP', 'billing', 'w1', 'COUNT', 2, 'STREAMS', 'pr8:orders', '&gt;');
+    const ledger = { charged: 0 };
+    for (const [id, raw] of batch[0][1]) {
+      const job = {};
+      for (let i = 0; i &lt; raw.length; i += 2) job[raw[i]] = raw[i + 1];
+      try {
+        await processEntryBuggy(peer, 'pr8:orders', 'billing', id, job, ledger);
+      } catch {}
+    }
+    // Khởi động lại vét '0' cho crashId (lần này không sập nữa)
+    const retryBatch = await peer.xreadgroup('GROUP', 'billing', 'w1', 'COUNT', 5, 'STREAMS', 'pr8:orders', '0');
+    const retryIds = retryBatch ? retryBatch[0][1].map(([id]) =&gt; id) : [];
+    if (retryIds.includes(crashId)) {
+      await processEntryBuggy(peer, 'pr8:orders', 'billing', crashId, { amount: '50', fail: '0', crashBeforeAck: '0' }, ledger);
+    }
+    const pendAfter3 = await peer.xpending('pr8:orders', 'billing');
+    const failStillPending = retryIds.includes(failId) &amp;&amp; pendAfter3[0] === 1;
+    const c3Ok = failStillPending &amp;&amp; ledger.charged === 50;
+    console.log(&#96;[&#36;{c3Ok ? 'PASS' : 'FAIL'}] Check 3 (8.3 no-finally-ACK &amp; idempotent): failStillPending=&#36;{failStillPending}, charged=&#36;{ledger.charged} (expected 50)&#96;);
+    if (c3Ok) passed++;
+
+    // Check 4 (8.4 &amp; 8.5): Đẩy mục độc (deliveries &gt; 2) vào DLQ + XACK và chặn cấu hình allkeys-lru / appendonly=no
+    await peer.xgroup('CREATE', 'pr8:dlqtest', 'g1', '&#36;', 'MKSTREAM');
+    const poisonId = await peer.xadd('pr8:dlqtest', '*', 'job', 'bad-json');
+    await peer.xreadgroup('GROUP', 'g1', 'dead-w', 'COUNT', 1, 'STREAMS', 'pr8:dlqtest', '&gt;'); // delivery 1
+    await sleep(40);
+    await peer.xclaim('pr8:dlqtest', 'g1', 'w2', 20, poisonId); // delivery 2
+    await sleep(40);
+    const sw = await sweepPoisonBuggy(peer, 'pr8:dlqtest', 'pr8:dlqtest:dead', 'g1', 20, 2); // delivery 3 &gt; 2 -&gt; DLQ!
+    const dlqLen = await peer.xlen('pr8:dlqtest:dead');
+    const dlqPend = (await peer.xpending('pr8:dlqtest', 'g1'))[0];
+    const cfgBlocksBad = isQueueRedisSafeBuggy({ appendonly: 'no', maxmemoryPolicy: 'allkeys-lru' }) === false;
+    const cfgAllowsGood = isQueueRedisSafeBuggy({ appendonly: 'yes', maxmemoryPolicy: 'noeviction' }) === true;
+    const c4Ok = sw.movedToDlq === 1 &amp;&amp; dlqLen === 1 &amp;&amp; dlqPend === 0 &amp;&amp; cfgBlocksBad &amp;&amp; cfgAllowsGood;
+    console.log(&#96;[&#36;{c4Ok ? 'PASS' : 'FAIL'}] Check 4 (8.4 DLQ &amp; 8.5 durability gate): movedToDlq=&#36;{sw.movedToDlq}, dlqLen=&#36;{dlqLen}, pending=&#36;{dlqPend}, cfgGuard=&#36;{cfgBlocksBad &amp;&amp; cfgAllowsGood}&#96;);
+    if (c4Ok) passed++;
+
+    console.log(&#96;&#92;nAUDIT RESULT: &#36;{passed}/4 passed&#96;);
+  } finally {
+    redis.disconnect();
+    await peer.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Giới hạn Pub/Sub</span><span class="lz-d">Tái hiện mất tin <code>PUBLISH=0</code>, trùng 3x và lỗi RESP2; sửa bằng <code>duplicate()</code> &amp; <code>SPUBLISH</code>.</span></div>

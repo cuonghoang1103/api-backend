@@ -33,6 +33,7 @@ import s12 from './deploy-vps/s12-ten-mien-https.mjs';
 import s13 from './deploy-vps/s13-container-ci.mjs';
 import s14 from './deploy-vps/s14-moi-truong-mo-rong.mjs';
 import s15 from './deploy-vps/s15-du-an-cuoi-khoa.mjs';
+import { themLab } from './deploy-vps/_lab-bo-sung.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -56,7 +57,7 @@ export default {
     requirements: 'Biết dùng terminal ở mức cơ bản (khoá Linux & Bash của CuongThai bao phần đó). Biết git ở mức commit/push (khoá Git & GitHub là đủ). Hiểu HTTP ở mức request/response. KHÔNG cần biết Docker trước — khoá này có nhắc tới nhưng giải thích lại chỗ cần. Nên có một VPS rẻ tiền để thực hành; không có thì một máy ảo hoặc container cũng chạy được toàn bộ bài.',
     documentsNote: 'Tài liệu tham chiếu chính: man ssh, ssh_config(5), sshd_config(5) và rsync(1) (đây là ba trang man đáng đọc hết) • OpenSSH manual (openssh.com/manual.html) • The Twelve-Factor App (12factor.net — phần III Config và phần V Build/Release/Run là xương sống của khoá này) • systemd.service(5) và systemd.exec(5) cho phần chạy dịch vụ. Phần thực hành đi kèm: track "Deploy VPS" trên Code Lab. Tài nguyên tra cứu: Từ điển lệnh Deploy & CI/CD (/tu-dien-lenh/nhom/deploy-ci) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: [
+  sections: themLab([
     s00,
     s01,
     s02,
@@ -73,5 +74,5 @@ export default {
     s13,
     s14,
     s15,
-  ],
+  ]),
 };

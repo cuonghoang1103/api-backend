@@ -22,10 +22,12 @@ import s09 from './observability-monitoring/s09-canh-bao.mjs';
 import s10 from './observability-monitoring/s10-bang-theo-doi.mjs';
 import s11 from './observability-monitoring/s11-chan-doan.mjs';
 import s12 from './observability-monitoring/s12-tong-ket.mjs';
+import { themLab } from './observability-monitoring/_lab-bo-sung.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
   course: {
+    syncOrder: true, // 06/12/2026: bài lab bổ sung phải đứng TRƯỚC bài kiểm tra cuối chương (seeder mặc định đẩy bài mới xuống cuối)
     slug: 'observability-monitoring',
     title: 'Observability & Monitoring (Node.js trên VPS)',
     level: 'INTERMEDIATE',
@@ -37,5 +39,5 @@ export default {
     description: 'Khoá Observability & Monitoring cho backend Node.js tự vận hành trên VPS. 13 mục: log có cấu trúc và chi phí thật của nó, đường ống log tới nơi đọc được, correlation bằng AsyncLocalStorage, chỉ số và bùng nổ cardinality, chỉ số riêng của Node (độ trễ vòng lặp, heap, GC), trace phân tán và lấy mẫu, lỗi với Sentry, kiểm tra sức khoẻ và probe, cảnh báo dựa trên SLO, bảng theo dõi, và chẩn đoán sự cố. Số đo thật từ chính kho này: 945 khai báo route mà chỉ 16/73 file routes có import logger, 370 lời gọi logger so với 41 console, và bốn endpoint health mà một cái nói dối.',
     tags: 'observability,monitoring,logging,metrics,tracing,opentelemetry,sentry,prometheus,alerting,slo,nodejs',
   },
-  sections: [s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12],
+  sections: themLab([s00, s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12]),
 };

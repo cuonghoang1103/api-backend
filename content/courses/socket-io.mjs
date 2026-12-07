@@ -28,10 +28,12 @@ import s08 from './socket-io/s08-crdt.mjs';
 import s09 from './socket-io/s09-raw-ws.mjs';
 import s10 from './socket-io/s10-chan-doan.mjs';
 import s11 from './socket-io/s11-on-thi.mjs';
+import { themLab } from './socket-io/_lab-bo-sung.mjs';
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 3 },
   course: {
+    syncOrder: true, // 06/12/2026: bài lab bổ sung phải đứng TRƯỚC bài kiểm tra cuối chương (seeder mặc định đẩy bài mới xuống cuối)
     slug: 'socket-io',
     title: 'Socket.IO',
     level: 'INTERMEDIATE',
@@ -45,7 +47,7 @@ export default {
     requirements: 'Biết TypeScript/JavaScript ở mức component & async/await — khoá TypeScript hoặc Node.js của CuongThai bao phần đó. Hiểu HTTP request/response ở mức đọc được DevTools Network. KHÔNG cần biết WebSocket trước; Mục 0 dựng từ đầu. Có Node 18+ và Redis local (docker) để thực hành cluster ở Chương 5.',
     documentsNote: 'Tài liệu tham chiếu chính: socket.io/docs/v4 (chính thức — mục "How it works" + "Rooms" đáng đọc hết) • github.com/socketio/engine.io-protocol (đặc tả wire format packet, ngắn và dễ hiểu) • developer.mozilla.org/en-US/docs/Web/API/WebSockets_API (nền tảng WebSocket mà socket.io ngồi trên). Phần thực hành đi kèm: track "Socket.IO" trên Code Lab.',
   },
-  sections: [
+  sections: themLab([
     s00,
     s01,
     s02,
@@ -58,5 +60,5 @@ export default {
     s09,
     s10,
     s11,
-  ],
+  ]),
 };

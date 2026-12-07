@@ -26,6 +26,7 @@ import s14 from './linux-bash/s14-linux-chuyen-sau.mjs';
 import s15 from './linux-bash/s15-macos-windows.mjs';
 import s16 from './linux-bash/s16-du-an-cuoi-khoa.mjs';
 import s17 from './linux-bash/s17-phu-luc.mjs';
+import { themLab } from './linux-bash/_lab-bo-sung.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Rocket', sortOrder: 4 },
@@ -49,7 +50,7 @@ export default {
     requirements: 'Biết mở một cửa sổ terminal. KHÔNG cần biết Linux trước — Mục 0 dựng cho bạn một môi trường thí nghiệm trên Windows (WSL2), macOS hoặc Linux. KHÔNG cần biết lập trình; Chương 6 dạy shell như một ngôn ngữ từ đầu. Có Docker thì tốt (dùng làm sân tập vứt đi) nhưng không bắt buộc.',
     documentsNote: 'Tài liệu tham chiếu chính: gnu.org/software/bash/manual (sách Bash chuẩn mực) • man7.org/linux/man-pages (trang man trực tuyến) • explainshell.com để mổ xẻ một lệnh lạ • tldr.sh cho ví dụ thực dụng • linuxjourney.com đọc kèm. Phần thực hành đi kèm: track "Linux & Bash" trên Code Lab. Tài nguyên tra cứu: Từ điển lệnh (/tu-dien-lenh) — hơn 700 lệnh Linux, macOS, Windows, git, docker, kubectl, mạng, systemd có ví dụ bấm là chép, output mẫu và lỗi hay gặp.',
   },
-  sections: [
+  sections: themLab([
     s00,
     s01,
     s02,
@@ -68,5 +69,5 @@ export default {
     s15,
     s16,
     s17,
-  ],
+  ]),
 };

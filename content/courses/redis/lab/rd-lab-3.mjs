@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 3 — LabFlow strings, counters, bitmaps, HyperLogLog & rate limiters / 🧪 Lab 3 — Chuỗi, bộ đếm, bitmap, HyperLogLog và giới hạn tần suất cho LabFlow
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-3.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-3.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-3/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -78,6 +78,660 @@ npm install ioredis</code></pre>
 ├── 05-ratelimit-buggy.mjs        (Task 5 incident code — GET-then-INCR race, 2x burst, NAT starvation)
 ├── 05-ratelimit-fixed.mjs        (Task 5 starter skeleton — TODOs 1–5)
 └── 06-mystery-pr-audit.mjs       (Task 6 mystery PR — find hidden bugs, prove with measurements, fix)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch3/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-3 starter kit (10 starter files)
+# Run this inside the lab-redis-ch3/ folder you created above
+
+cat &gt; 01-string-audit-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/01-string-audit-buggy.mjs
+// Incident code: reproduces 4 string misuse bugs in LabFlow:
+// 1) APPEND building a buffer wastes ~2x RAM via SDS over-allocation
+// 2) JSON string read-modify-write loses concurrent field updates
+// 3) Unbounded SETRANGE offset from user input allocates huge zero-padded memory
+// 4) Storing a 4 MB blob in Redis stalls concurrent PING latency on the single thread
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: APPEND SDS over-allocation ===');
+    const chunk100 = '0123456789'.repeat(10);
+    for (let i = 0; i &lt; 165; i++) {
+      await redis.append('labflow:buf:sensor', chunk100);
+    }
+    const bufLen = await redis.strlen('labflow:buf:sensor');
+    const bufMem = await redis.call('MEMORY', 'USAGE', 'labflow:buf:sensor');
+    const bufEnc = await redis.call('OBJECT', 'ENCODING', 'labflow:buf:sensor');
+    console.log(&#96;STRLEN=&#36;{bufLen} MEMORY_USAGE=&#36;{bufMem} ENCODING=&#36;{bufEnc} ratio=&#36;{(bufMem / bufLen).toFixed(2)}x&#96;);
+
+    console.log('&#92;n=== Bug 2: JSON string read-modify-write lost update ===');
+    await redis.set('labflow:room:A101:json', JSON.stringify({ room: 'A101', seats: 40, lastSeen: 0, projector: 'off' }));
+    // Two concurrent requests read the exact same snapshot before either writes back
+    const [raw1, raw2] = await Promise.all([
+      redis.get('labflow:room:A101:json'),
+      redis.get('labflow:room:A101:json'),
+    ]);
+    const doc1 = JSON.parse(raw1);
+    doc1.lastSeen = 1796540000;
+    const doc2 = JSON.parse(raw2);
+    doc2.projector = 'on';
+    await Promise.all([
+      redis.set('labflow:room:A101:json', JSON.stringify(doc1)),
+      redis.set('labflow:room:A101:json', JSON.stringify(doc2)),
+    ]);
+    console.log('Final JSON (lastSeen update was silently lost!):', await redis.get('labflow:room:A101:json'));
+
+    console.log('&#92;n=== Bug 3: Unbounded SETRANGE offset from user input ===');
+    const attackerOffset = 5_000_000; // 5 MB zero-padded allocation from a single user parameter
+    const newLen = await redis.setrange('labflow:rec:unsafe', attackerOffset, 'x');
+    const recMem = await redis.call('MEMORY', 'USAGE', 'labflow:rec:unsafe');
+    console.log(&#96;SETRANGE offset=&#36;{attackerOffset} -&gt; STRLEN=&#36;{newLen} MEMORY_USAGE=&#36;{recMem} bytes&#96;);
+
+    console.log('&#92;n=== Bug 4: 4 MB blob in Redis stalls concurrent PINGs ===');
+    const blob4MB = 'A'.repeat(4 * 1024 * 1024);
+    await redis.set('labflow:floorplan:4mb', blob4MB);
+    console.log('Blob STRLEN:', await redis.strlen('labflow:floorplan:4mb'));
+
+    // Measure baseline PING latency when idle
+    const idlePings = [];
+    for (let i = 0; i &lt; 40; i++) {
+      const t0 = performance.now();
+      await probe.ping();
+      idlePings.push(performance.now() - t0);
+    }
+
+    // Now flood 120 GETs of the 4 MB string while probing PING latency concurrently
+    let probing = true;
+    const busyPings = [];
+    const probeLoop = (async () =&gt; {
+      while (probing) {
+        const t0 = performance.now();
+        await probe.ping();
+        busyPings.push(performance.now() - t0);
+      }
+    })();
+
+    for (let i = 0; i &lt; 120; i++) {
+      await redis.get('labflow:floorplan:4mb');
+    }
+    probing = false;
+    await probeLoop;
+
+    const avg = (arr) =&gt; (arr.reduce((a, b) =&gt; a + b, 0) / arr.length).toFixed(2);
+    const max = (arr) =&gt; Math.max(...arr).toFixed(2);
+    console.log(&#96;Idle PING  (&#36;{idlePings.length} samples): avg=&#36;{avg(idlePings)}ms max=&#36;{max(idlePings)}ms&#96;);
+    console.log(&#96;Under 4MB GET load (&#36;{busyPings.length} samples): avg=&#36;{avg(busyPings)}ms max=&#36;{max(busyPings)}ms&#96;);
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 01-string-audit-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/01-string-audit-fixed.mjs
+// Starter skeleton — complete TODO 1–5
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const MAX_SETRANGE_OFFSET = 4096;
+
+export async function safeSetRange(redis, key, offset, value) {
+  // TODO 3: reject negative, non-integer, or offset &gt; MAX_SETRANGE_OFFSET loudly before calling SETRANGE
+  throw new Error('TODO 3: implement safeSetRange');
+}
+
+export async function compactAppendedString(redis, key) {
+  // TODO 4: read the current string and rewrite it with SET key val KEEPTTL (Redis &gt;= 6.0)
+  // to reclaim SDS over-allocation without reading PTTL or drifting the expiration.
+  // Warning: GET + SET ... KEEPTTL is not atomic — only compact after writers stop calling APPEND,
+  // or wrap in WATCH/MULTI or a Lua script (Chapter 7) so a concurrent APPEND is never overwritten.
+  throw new Error('TODO 4: implement compactAppendedString');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Three encodings &amp; 44-byte boundary ===');
+    // TODO 1: SET enc:int = "42", enc:emb44 = 44 'x' chars, enc:raw45 = 45 'x' chars,
+    // enc:promo = "short text" then APPEND "!". Inspect OBJECT ENCODING and MEMORY USAGE for each.
+    throw new Error('TODO 1: inspect int, embstr (44B), raw (45B), and one-way APPEND promotion');
+
+    console.log('&#92;n=== Part B: Modern SET options (EX, NX, XX, KEEPTTL, GET, MSETNX) ===');
+    // TODO 2: demonstrate:
+    // - SET lock:room:A101 tok-1 EX 60 NX -&gt; OK, second NX -&gt; null
+    // - SET lock:room:A101 tok-2 XX KEEPTTL GET -&gt; returns "tok-1" and keeps TTL &gt; 0
+    // - MSETNX k1 v1 k2 v2 when k1 already exists -&gt; 0 (neither written)
+    // - unknown option SET k v IDLE 0 -&gt; syntax error
+
+    console.log('&#92;n=== Part C: GETRANGE / clamped SETRANGE ===');
+    // Seed: SET log:2026-12-06 'GET /home 200 GET /api 401 POST /login 200'
+    // 1) Print GETRANGE 0 12 ("GET /home 200") and GETRANGE -9 -1 ("login 200")
+    // 2) Call safeSetRange(redis, 'log:2026-12-06', 10, '404') and print GETRANGE 0 20 ("GET /home 404 GET /ap")
+    // 3) Call safeSetRange(redis, 'rec:padded', 10, 'hello') and print STRLEN (15: 10 zero-bytes + 5)
+    // 4) Call safeSetRange(redis, 'rec:padded', 5_000_000, 'x') inside try/catch (must throw RangeError)
+
+    console.log('&#92;n=== Part D: Reclaim APPEND SDS bloat with compactAppendedString ===');
+    // Build 16,500-byte string with 165 APPENDs of 100 bytes, compact it, print before/after STRLEN &amp; MEMORY USAGE
+
+    console.log('&#92;n=== Part E: Fix lost-update (Hash) &amp; 4 MB blob latency (cache R2 URL) ===');
+    // TODO 5:
+    // 1) Update lastSeen and projector concurrently using HSET on labflow:room:A101:hash (zero lost updates)
+    // 2) Cache a tiny Cloudflare R2 URL (~64 bytes) instead of a 4 MB blob, run 120 GETs with concurrent PINGs
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-counters-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/02-counters-buggy.mjs
+// Incident code: reproduces 3 counter bugs in LabFlow:
+// 1) Read-modify-write GET + SET loses increments under concurrency
+// 2) INCRBYFLOAT hides binary representation error on equipment deposit balances
+// 3) Setting EXPIRE only when count === 1 leaks immortal keys on crash/race
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Read-modify-write lost updates (50 workers x 40 bumps = 2000 expected) ===');
+    await redis.set('views:room:A101', '0');
+    await Promise.all(
+      Array.from({ length: 50 }, async () =&gt; {
+        for (let i = 0; i &lt; 40; i++) {
+          const cur = Number(await redis.get('views:room:A101')) || 0;
+          await redis.set('views:room:A101', String(cur + 1));
+        }
+      })
+    );
+    const actual = Number(await redis.get('views:room:A101'));
+    console.log(&#96;Expected=2000 Actual=&#36;{actual} Lost=&#36;{2000 - actual}&#96;);
+
+    console.log('&#92;n=== Bug 2: INCRBYFLOAT hides floating-point representation error ===');
+    await redis.set('deposit:float:SE18042', '0');
+    console.log('After +0.1:', await redis.incrbyfloat('deposit:float:SE18042', 0.1));
+    console.log('After +0.2:', await redis.incrbyfloat('deposit:float:SE18042', 0.2));
+    // Notice subtracting JS 0.1 + 0.2 (0.30000000000000004) yields exact "0" because long double hid the drift!
+    console.log('After -0.30000000000000004:', await redis.incrbyfloat('deposit:float:SE18042', -0.30000000000000004));
+    // Repeat 0.1 ten times vs integer cents
+    await redis.set('deposit:float:loop', '0');
+    for (let i = 0; i &lt; 10; i++) await redis.incrbyfloat('deposit:float:loop', 0.1);
+    console.log('10 x 0.1 formatted by Redis:', await redis.get('deposit:float:loop'), '| JS 0.1+0.2 =', 0.1 + 0.2);
+
+    console.log('&#92;n=== Bug 3: EXPIRE-only-on-1 leaks immortal time-window keys ===');
+    // Simulate 100 minute buckets where 20% of workers crash between INCR (returning 1) and EXPIRE
+    for (let b = 1; b &lt;= 100; b++) {
+      const key = &#96;views:room:A101:m:&#36;{b}&#96;;
+      const c = await redis.incr(key);
+      const crashedBeforeExpire = b % 5 === 0;
+      if (c === 1 &amp;&amp; !crashedBeforeExpire) {
+        await redis.expire(key, 3600);
+      }
+      // Subsequent traffic bumps the key, so c is never 1 again -&gt; TTL is NEVER repaired!
+      await redis.incr(key);
+    }
+    const ks = await redis.info('keyspace');
+    const db0Line = ks.split(/&#92;r?&#92;n/).find((l) =&gt; l.startsWith('db0:')) ?? 'db0:empty';
+    console.log('INFO keyspace (notice keys &gt; expires):', db0Line);
+    console.log('Sample leaked key TTL (views:room:A101:m:5):', await redis.ttl('views:room:A101:m:5'));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-counters-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/02-counters-fixed.mjs
+// Starter skeleton — complete TODO 1–4
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+export async function bumpWindowCounter(redis, metric, bucket, ttlSeconds = 3600) {
+  // TODO 4: use multi() with INCR + EXPIRE key ttlSeconds 'NX' on EVERY bump (idempotent, never leaks TTL)
+  // Return the incremented integer count.
+  throw new Error('TODO 4: implement bumpWindowCounter');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Atomic INCR (50 workers x 40 bumps = 2000 exact) ===');
+    // TODO 1: run 50 concurrent workers x 40 INCRs on views:room:A101 and verify count === 2000 &amp; encoding === int
+    throw new Error('TODO 1: implement concurrent atomic INCR proof');
+
+    console.log('&#92;n=== Part B: Full INCR family + loud type &amp; overflow errors ===');
+    // TODO 2: demonstrate INCR (auto-creates at 1), DECR, INCRBY 25, DECRBY 10, INCRBYFLOAT 0.5,
+    // HINCRBY on stats:room:A101, ZINCRBY on board:rooms, non-integer error on "abc", and 64-bit overflow error on 9223372036854775807
+
+    console.log('&#92;n=== Part C: Exact integer minor-unit deposits (no float drift) ===');
+    // TODO 3: track student deposit in cents (INCRBY deposit:cents:SE18042 10, +20, -30) and format on display
+
+    console.log('&#92;n=== Part D: Self-healing time-windowed buckets with EXPIRE NX + MGET ===');
+    // TODO 4 (Part D): flushdb(), pre-seed leaked views:room:A101:m:1002 with 1 raw INCR (no TTL -&gt; TTL = -1),
+    // then call bumpWindowCounter(redis, 'room:A101', bucket, 3600):
+    //   - bucket 1001: 5 times
+    //   - bucket 1002: 3 more times (already INCR'd once above -&gt; total 4, self-heals missing TTL)
+    //   - bucket 1003: skip (0 calls -&gt; MGET returns null)
+    //   - bucket 1004: 1 time
+    // Read [1001..1004] in 1 round trip with MGET (expect ["5","4",null,"1"] -&gt; [5,4,0,1]),
+    // verify m:1002 TTL &gt; 0, and check INFO keyspace has keys === expires.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-bitmap-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/03-bitmap-buggy.mjs
+// Incident code: reproduces 2 classic bitmap mistakes in LabFlow:
+// 1) Passing a sparse/large ID directly to SETBIT allocates ~10 MB for a SINGLE student
+// 2) Calling BITCOUNT with 0 150 counts BYTES (bits 0..1207), NOT bits 0..150!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Sparse ID memory bomb (1 student = ~10 MB!) ===');
+    const sparseStudentId = 80_000_000; // Imagine a Snowflake or large sequence ID (4B would eat 500 MB!)
+    await redis.setbit('active:2026-12-06:sparse', sparseStudentId, 1);
+    const bitCount = await redis.bitcount('active:2026-12-06:sparse');
+    const strLen = await redis.strlen('active:2026-12-06:sparse');
+    const memBytes = await redis.call('MEMORY', 'USAGE', 'active:2026-12-06:sparse');
+    console.log(&#96;BITCOUNT=&#36;{bitCount} (only 1 user!) STRLEN=&#36;{strLen} bytes MEMORY_USAGE=&#36;{memBytes} bytes&#96;);
+
+    console.log('&#92;n=== Bug 2: BITCOUNT off-by-8 trap (default unit is BYTE, not BIT) ===');
+    await redis.setbit('active:2026-12-06:range', 7, 1);
+    await redis.setbit('active:2026-12-06:range', 1042, 1);
+    await redis.setbit('active:2026-12-06:range', 2091, 1);
+    // Developer wanted to count active users with IDs 0..150 (only ID 7 should match -&gt; 1),
+    // but forgot 'BIT', so Redis counted BYTES 0..150 (bits 0..1207 -&gt; includes 1042 -&gt; 2!)
+    const wrongByteCount = await redis.call('BITCOUNT', 'active:2026-12-06:range', 0, 150);
+    console.log(&#96;BITCOUNT 0 150 (interpreted as BYTES 0..150 = bits 0..1207): &#36;{wrongByteCount} (expected 1 for bits 0..150!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-bitmap-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/03-bitmap-fixed.mjs
+// Starter skeleton — complete TODO 1–5
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const MAX_BITMAP_OFFSET = 1_000_000;
+
+export async function markActiveSafe(redis, key, offset) {
+  // TODO 1: validate integer 0 &lt;= offset &lt;= MAX_BITMAP_OFFSET before calling SETBIT
+  throw new Error('TODO 1: implement markActiveSafe');
+}
+
+export async function getOrAssignDenseId(redis, externalId) {
+  // TODO 2: map arbitrary externalId (e.g. "SNOWFLAKE_80000000") to a dense integer 0, 1, 2...
+  // stored in hash 'labflow:student:dense_map' using atomic counter 'labflow:student:next_id' + HSETNX.
+  // Note: under a rare race for the same new externalId, the losing worker discards its INCR value
+  // (leaving a 1-bit hole in the bitmap — acceptable in practice; wrap HGET+INCR+HSET in Lua in Chapter 7 for zero gaps).
+  throw new Error('TODO 2: implement getOrAssignDenseId');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Offset guard &amp; dense ID mapping ===');
+    // Reject raw 80_000_000 loudly, then map external IDs to dense offsets 0, 1, 2 and mark active
+    try {
+      await markActiveSafe(redis, 'active:2026-12-06', 80_000_000);
+    } catch (err) {
+      console.log('Blocked sparse offset:', err.message);
+    }
+    const denseIds = [];
+    for (const ext of ['SNOWFLAKE_80000000', 'SE180042', 'SE180099', 'SNOWFLAKE_80000000']) {
+      const id = await getOrAssignDenseId(redis, ext);
+      denseIds.push(&#96;&#36;{ext}-&gt;&#36;{id}&#96;);
+      await markActiveSafe(redis, 'active:2026-12-06', id);
+    }
+    console.log('Dense mappings:', denseIds.join(', '));
+    console.log('Safe bitmap STRLEN:', await redis.strlen('active:2026-12-06'), 'BITCOUNT:', await redis.bitcount('active:2026-12-06'));
+
+    console.log('&#92;n=== Part B: Real RAM benchmark — 200,000 dense students (Bitmap vs Set) ===');
+    // TODO 3: load 200,000 dense IDs (0..199999) into 'bench:bitmap' (SETBIT) and 'bench:set' (SADD) in pipelined batches,
+    // then print STRLEN, BITCOUNT/SCARD, MEMORY USAGE for both and the memory ratio.
+    throw new Error('TODO 3: implement 200k Bitmap vs Set benchmark');
+
+    console.log('&#92;n=== Part C: BITCOUNT … BIT (7.0+), BITPOS locker allocator &amp; BITFIELD quota ===');
+    // TODO 4:
+    // 1) Set bits 7, 1042, 2091 on 'active:range'; compare BITCOUNT 0 150 (byte) vs BITCOUNT 0 150 BIT (bit)
+    // 2) Set bits 0, 1, 2, 4 on 'lockers:alpha'; call BITPOS lockers:alpha 0 (returns #3), SETBIT #3 to 1, then BITPOS again (returns #5)
+    // 3) On 'quota:print:2026-12-06', run BITFIELD ... OVERFLOW SAT INCRBY u8 #0 200, then +100 -&gt; saturates at 255
+
+    console.log('&#92;n=== Part D: 3-day set algebra with BITOP AND / OR / XOR ===');
+    // TODO 5: seed day1 (bits 7, 1042), day2 (bits 1042, 2091), day3 (bits 7, 1042, 2091),
+    // compute BITOP AND (retained), BITOP OR (reach, with EXPIRE 3600), and BITOP XOR (day2 vs day3 churn)
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 04-hyperloglog-analytics.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/04-hyperloglog-analytics.mjs
+// Starter skeleton — complete TODO 1–5
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+export function chooseCardinalityStructure({ needsExact, needsMembership, needsMemberList, needsDelete, denseIntIds }) {
+  // TODO 5: return 'hll', 'bitmap', or 'set':
+  // - If needsMemberList -&gt; 'set' (neither bitmap nor HLL returns member lists directly)
+  // - If needsExact || needsMembership || needsDelete -&gt; denseIntIds ? 'bitmap' : 'set'
+  // - Otherwise (approximate unique count at scale) -&gt; 'hll'
+  throw new Error('TODO 5: implement chooseCardinalityStructure');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: PFADD, PFCOUNT (single &amp; multi-key union) &amp; PFMERGE ===');
+    // TODO 1:
+    // - PFADD 'uv:/rooms/A101:2026-12-05' with 'uuid-1042', 'uuid-2091', 'uuid-1042' (expect PFCOUNT = 2)
+    // - PFADD 'uv:/rooms/A101:2026-12-06' with 'uuid-1042', 'uuid-7788' (expect PFCOUNT = 2)
+    // - Compute on-the-fly 2-day PFCOUNT union (expect 3) and PFMERGE into 'uv:/rooms/A101:2days' (expect 3).
+    throw new Error('TODO 1: implement basic PFADD / PFCOUNT / PFMERGE');
+
+    console.log('&#92;n=== Part B: Real benchmark — 100,000 unique visitor UUIDs (HLL vs Set) ===');
+    // TODO 2: load 100,000 items &#96;vis:550e8400-e29b-41d4-a716-&#36;{String(i).padStart(12, '0')}&#96; (i = 0..99999)
+    // into 'uv:bench:hll' and 'uv:bench:set' via pipeline batches of 2000;
+    // print PFCOUNT, SCARD, relative error %, STRLEN, MEMORY USAGE for both, and RAM ratio.
+
+    console.log('&#92;n=== Part C: Sparse -&gt; dense transition &amp; hll-sparse-max-bytes ===');
+    // TODO 3: read CONFIG GET hll-sparse-max-bytes, then on 'uv:grow':
+    // 1) PFADD 'a', 'b', 'c' (3 items) -&gt; measure STRLEN &amp; MEMORY USAGE
+    // 2) PFADD item:1 .. item:200 (203 total) -&gt; measure STRLEN &amp; MEMORY USAGE
+    // 3) PFADD item:201 .. item:5200 (5,203 total) -&gt; measure STRLEN, MEMORY USAGE, and PFCOUNT (5270 with these exact keys)
+
+    console.log('&#92;n=== Part D: Determinism &amp; multi-dimensional daily/sitewide rollups ===');
+    // TODO 4:
+    // 1) Determinism: build 2,000 items &#96;stu:SE&#36;{180000 + i}&#96; (i = 0..1999); PFADD forward to 'hll:det:fwd'
+    //    and reversed to 'hll:det:rev', verify identical PFCOUNT (1980 with these exact keys).
+    // 2) Rollups: pages = ['/rooms/A101', '/rooms/B202', '/guides/oscilloscope'], days = ['2026-12-04', '2026-12-05', '2026-12-06'].
+    //    For each day index d (0..2) and page index p (0..2), PFADD 40 visitors &#96;u:&#36;{(i + d * 15 + p * 10) % 90}&#96; (i = 0..39)
+    //    into &#96;uv:&#36;{pages[p]}:&#36;{days[d]}&#96; with EXPIRE 86400.
+    //    Query 3-day union for '/rooms/A101' (72) and sitewide 3-page union on '2026-12-06' (61) in 1 PFCOUNT call each.
+
+    console.log('&#92;n=== Part E: Exact vs approximate decision guard ===');
+    // Calls chooseCardinalityStructure() on 4 LabFlow scenarios
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 05-ratelimit-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/05-ratelimit-buggy.mjs
+// Incident code: reproduces 3 production rate-limiting bugs in LabFlow:
+// 1) Check-then-increment race (GET -&gt; if &lt; limit -&gt; INCR) lets &gt; limit through under concurrency
+// 2) Fixed window allows 2x burst across the window boundary
+// 3) Global IP-only key lets a cheap polling endpoint starve expensive AI/login endpoints across campus NAT
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function checkThenIncrementBuggy(redis, key, limit) {
+  const current = Number(await redis.get(key)) || 0;
+  if (current &gt;= limit) return false;
+  await redis.incr(key);
+  await redis.expire(key, 60, 'NX');
+  return true;
+}
+
+async function fixedWindowAt(redis, id, limit, windowMs, nowMs) {
+  const bucket = Math.floor(nowMs / windowMs);
+  const key = &#96;rl:fw:&#36;{id}:&#36;{bucket}&#96;;
+  const res = await redis.multi().incr(key).call('EXPIRE', key, String(Math.ceil(windowMs / 1000)), 'NX').exec();
+  const count = res[0][1];
+  return count &lt;= limit;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Check-then-increment race (limit=20, 40 concurrent requests) ===');
+    const results = await Promise.all(
+      Array.from({ length: 40 }, () =&gt; checkThenIncrementBuggy(redis, 'rl:bug:login:SE18042', 20))
+    );
+    const allowed = results.filter(Boolean).length;
+    console.log(&#96;Limit=20 | Allowed=&#36;{allowed} (leaked &#36;{Math.max(0, allowed - 20)} extra requests!)&#96;);
+
+    console.log('&#92;n=== Bug 2: Fixed-window 2x boundary burst (limit=10 per 60s) ===');
+    let burstAllowed = 0;
+    // 10 requests at 59.9s (end of window 100) + 10 requests at 60.1s (start of window 101) = 200ms span!
+    for (let i = 0; i &lt; 10; i++) {
+      if (await fixedWindowAt(redis, 'bot-1', 10, 60_000, 100 * 60_000 + 59_900)) burstAllowed++;
+    }
+    for (let i = 0; i &lt; 10; i++) {
+      if (await fixedWindowAt(redis, 'bot-1', 10, 60_000, 101 * 60_000 + 100)) burstAllowed++;
+    }
+    console.log(&#96;Limit=10/min | Allowed in 200ms across boundary: &#36;{burstAllowed}/20 (2x spike!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Global IP-only key causes campus NAT starvation ===');
+    // Student A polls /api/health 10 times from campus NAT IP 203.0.113.10 -&gt; exhausts the shared IP bucket
+    const campusIp = '203.0.113.10';
+    for (let i = 0; i &lt; 10; i++) {
+      await fixedWindowAt(redis, &#96;ip:&#36;{campusIp}&#96;, 10, 60_000, 200 * 60_000);
+    }
+    // Student B behind the same campus Wi-Fi tries ONE /api/ai/ask call -&gt; blocked!
+    const studentBAllowed = await fixedWindowAt(redis, &#96;ip:&#36;{campusIp}&#96;, 10, 60_000, 200 * 60_000 + 500);
+    console.log(&#96;Student B /api/ai/ask allowed after Student A polled /api/health: &#36;{studentBAllowed}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 05-ratelimit-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/05-ratelimit-fixed.mjs
+// Starter skeleton — complete TODO 1–5 (all 4 algorithms + scoped keys &amp; standard HTTP headers)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// Return contract: string (e.g. 'rl:u:&lt;userId&gt;:&lt;route&gt;' or 'rl:ip:&lt;ip&gt;:&lt;route&gt;')
+export function buildRateLimitKey({ userId, ip, route }) {
+  // TODO 5a: scope by route AND userId (when authenticated), falling back to IP only when unauthenticated
+  throw new Error('TODO 5a: implement buildRateLimitKey');
+}
+
+// Return contract: { 'RateLimit-Limit': string, 'RateLimit-Remaining': string, 'RateLimit-Reset': string, 'Retry-After'?: string }
+export function formatRateLimitHeaders({ limit, remaining, resetSec, allowed, retryAfterSec }) {
+  // TODO 5b: return RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, plus Retry-After when !allowed
+  throw new Error('TODO 5b: implement formatRateLimitHeaders');
+}
+
+// Return contract: { allowed: boolean, count: number, remaining: number, resetSec: number }
+export async function fixedWindowAtomic(redis, keyPrefix, limit, windowSec, nowMs = Date.now()) {
+  // TODO 1: INCR-first inside multi() with EXPIRE key windowSec 'NX' — no check-then-increment race!
+  throw new Error('TODO 1: implement fixedWindowAtomic');
+}
+
+// Return contract: { allowed: boolean, weighted: number, count: number, prev: number, remaining: number }
+export async function slidingWindowApprox(redis, keyPrefix, limit, windowMs, nowMs = Date.now()) {
+  // TODO 2: increment current bucket, EXPIRE (ceil(windowMs/500)) NX, GET previous bucket,
+  // compute weighted = count + prev * (1 - elapsed), return allowed: weighted &lt;= limit
+  throw new Error('TODO 2: implement slidingWindowApprox');
+}
+
+// Return contract: { allowed: boolean, used: number, remaining: number }
+export async function slidingWindowLogLua(redis, key, limit, windowMs, nowMs, reqId) {
+  // TODO 3: atomic Lua script running ZREMRANGEBYSCORE, ZCARD, conditional ZADD + PEXPIRE
+  throw new Error('TODO 3: implement slidingWindowLogLua');
+}
+
+// Return contract: { allowed: boolean, remaining: number, retryAfterMs: number }
+// Note: convert the Lua tostring(tokens) reply back to a JS number with Number(...) so remaining.toFixed(2) works!
+export async function tokenBucketLua(redis, key, ratePerSec, capacity, cost, nowMs) {
+  // TODO 4: atomic Lua script using HMGET(tokens, ts), lazy refill capped at capacity,
+  // deduct cost if enough tokens else compute retryAfterMs
+  throw new Error('TODO 4: implement tokenBucketLua');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Algo 1: Atomic INCR-first Fixed Window (limit=20, 40 concurrent) ===');
+    const a1 = await Promise.all(
+      Array.from({ length: 40 }, () =&gt; fixedWindowAtomic(redis, 'rl:fw:u:SE18042:/api/rooms', 20, 60, 100 * 60_000))
+    );
+    console.log(&#96;Limit=20 | Allowed=&#36;{a1.filter((x) =&gt; x.allowed).length} Rejected=&#36;{a1.filter((x) =&gt; !x.allowed).length}&#96;);
+
+    console.log('&#92;n=== Algo 2: Weighted Sliding Window Approx (kills 2x boundary burst) ===');
+    let w1Allowed = 0;
+    for (let i = 0; i &lt; 10; i++) {
+      const r = await slidingWindowApprox(redis, 'rl:swa:u:bot1:/api/rooms', 10, 60_000, 100 * 60_000 + 59_900);
+      if (r.allowed) w1Allowed++;
+    }
+    const crossCheck = await slidingWindowApprox(redis, 'rl:swa:u:bot1:/api/rooms', 10, 60_000, 101 * 60_000 + 100);
+    console.log(&#96;Window 100 (59.9s) allowed=&#36;{w1Allowed}/10 | Window 101 (60.1s) first req allowed=&#36;{crossCheck.allowed} weighted=&#36;{crossCheck.weighted.toFixed(2)}&#96;);
+
+    console.log('&#92;n=== Algo 3: Exact Sliding Window Log via Lua (login limit=5/60s, 30 concurrent) ===');
+    const baseNow = 1_796_540_000_000;
+    const a3 = await Promise.all(
+      Array.from({ length: 30 }, (_, i) =&gt;
+        slidingWindowLogLua(redis, 'rl:log:ip:203.0.113.10:/api/auth/login', 5, 60_000, baseNow + i, &#96;req-&#36;{i}&#96;)
+      )
+    );
+    const afterExpiry = await slidingWindowLogLua(redis, 'rl:log:ip:203.0.113.10:/api/auth/login', 5, 60_000, baseNow + 60_100, 'req-after');
+    console.log(&#96;Limit=5 | Concurrent Allowed=&#36;{a3.filter((x) =&gt; x.allowed).length} Rejected=&#36;{a3.filter((x) =&gt; !x.allowed).length} | After 60.1s allowed=&#36;{afterExpiry.allowed} used=&#36;{afterExpiry.used}&#96;);
+
+    console.log('&#92;n=== Algo 4: Token Bucket via Lua (cap=5, rate=2/s, burst + Retry-After) ===');
+    const tbKey = 'rl:tb:u:SE18042:/api/ai/ask';
+    const burst = [];
+    for (let i = 0; i &lt; 7; i++) {
+      burst.push(await tokenBucketLua(redis, tbKey, 2, 5, 1, 10_000));
+    }
+    const denied6 = burst[5];
+    const afterRefill = await tokenBucketLua(redis, tbKey, 2, 5, 1, 10_600);
+    console.log(&#96;7 burst reqs at t=0: allowed=&#36;{burst.filter((x) =&gt; x.allowed).length} rejected=&#36;{burst.filter((x) =&gt; !x.allowed).length}&#96;);
+    console.log(&#96;Req #6 denied: retryAfterMs=&#36;{denied6.retryAfterMs} remaining=&#36;{denied6.remaining.toFixed(2)}&#96;);
+    console.log(&#96;After +600ms refill (rate=2/s -&gt; +1.2 tokens): allowed=&#36;{afterRefill.allowed} remaining=&#36;{afterRefill.remaining.toFixed(2)}&#96;);
+
+    console.log('&#92;n=== Part E: Scoped keys (no NAT/route starvation) &amp; RateLimit-* headers ===');
+    const kHealth = buildRateLimitKey({ userId: 'SE18042', ip: '203.0.113.10', route: '/api/health' });
+    const kAiOther = buildRateLimitKey({ userId: 'SE18099', ip: '203.0.113.10', route: '/api/ai/ask' });
+    const kAnonLogin = buildRateLimitKey({ userId: null, ip: '203.0.113.10', route: '/api/auth/login' });
+    for (let i = 0; i &lt; 10; i++) await fixedWindowAtomic(redis, kHealth, 10, 60, 200 * 60_000);
+    const otherUserRes = await fixedWindowAtomic(redis, kAiOther, 10, 60, 200 * 60_000 + 500);
+    console.log(&#96;Keys: health=&#36;{kHealth} | ai=&#36;{kAiOther} | anon=&#36;{kAnonLogin}&#96;);
+    console.log(&#96;Student B /api/ai/ask allowed=&#36;{otherUserRes.allowed} remaining=&#36;{otherUserRes.remaining}&#96;);
+    console.log('429 Headers:', JSON.stringify(formatRateLimitHeaders({
+      limit: 5,
+      remaining: 0,
+      resetSec: 1,
+      allowed: false,
+      retryAfterSec: Math.ceil(denied6.retryAfterMs / 1000),
+    })));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 06-mystery-pr-audit.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/06-mystery-pr-audit.mjs
+// Task 6 (Mystery PR Audit): A junior teammate opened this PR for /api/bookings and said:
+// "My 1-request smoke test passed! Ready to merge?"
+// Your job: inspect allowBookingPr WITHOUT hints, find every hidden bug, write probes that prove
+// each bug with real Redis measurements, then implement allowBookingFixed and re-run the same probes.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+export async function allowBookingPr(redis, studentId, limit = 5, windowSec = 60) {
+  const key = &#96;rl:booking:&#36;{studentId}&#96;;                     // L1
+  const current = Number(await redis.get(key)) || 0;         // L2
+  if (current === 0) {                                       // L3
+    await redis.expire(key, windowSec);                      // L4
+  }
+  if (current &gt;= limit) {                                    // L5
+    return { allowed: false, count: current };               // L6
+  }
+  const next = await redis.incr(key);                        // L7
+  return { allowed: true, count: next };                     // L8
+}
+
+// Return contract: { allowed: boolean, count: number, remaining: number }
+export async function allowBookingFixed(redis, studentId, limit = 5, windowSec = 60) {
+  // TODO 2: rewrite allowBookingPr so every bug you measured in TODO 1 is eliminated
+  throw new Error('TODO 2: implement allowBookingFixed');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log("=== Teammate's naive smoke test ===");
+    const first = await allowBookingPr(redis, 'SE18042', 5, 60);
+    console.log('Smoke test (1 req):', JSON.stringify(first));
+
+    // TODO 1: Write two live Redis probes against allowBookingPr:
+    // Probe A (key lifecycle / expiration): inspect TTL and INFO keyspace after 1 and 6 requests.
+    // Probe B (concurrency burst): fire 20 parallel requests via Promise.all for a fresh student (limit = 5).
+    // Then record which exact lines (L1..L8) are broken and why, and run the exact same probes on allowBookingFixed!
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">Strings &amp; blobs</span><span class="lz-d">Inspect 3 encodings, modern <code>SET</code>, clamp <code>SETRANGE</code>, compact <code>APPEND</code>, replace 4 MB blob.</span></div>
@@ -1823,6 +2477,660 @@ npm install ioredis</code></pre>
 ├── 05-ratelimit-buggy.mjs        (Nhiệm vụ 5 mã lỗi — cuộc đua GET-rồi-INCR, bùng nổ 2x, nghẽn NAT)
 ├── 05-ratelimit-fixed.mjs        (Nhiệm vụ 5 khung khởi đầu — TODO 1–5)
 └── 06-mystery-pr-audit.mjs       (Nhiệm vụ 6 PR bí ẩn — tự tìm lỗi ẩn, đo bằng chứng, tự sửa)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch3/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-3 (10 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch3/ vừa tạo ở trên
+
+cat &gt; 01-string-audit-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/01-string-audit-buggy.mjs
+// Incident code: reproduces 4 string misuse bugs in LabFlow:
+// 1) APPEND building a buffer wastes ~2x RAM via SDS over-allocation
+// 2) JSON string read-modify-write loses concurrent field updates
+// 3) Unbounded SETRANGE offset from user input allocates huge zero-padded memory
+// 4) Storing a 4 MB blob in Redis stalls concurrent PING latency on the single thread
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: APPEND SDS over-allocation ===');
+    const chunk100 = '0123456789'.repeat(10);
+    for (let i = 0; i &lt; 165; i++) {
+      await redis.append('labflow:buf:sensor', chunk100);
+    }
+    const bufLen = await redis.strlen('labflow:buf:sensor');
+    const bufMem = await redis.call('MEMORY', 'USAGE', 'labflow:buf:sensor');
+    const bufEnc = await redis.call('OBJECT', 'ENCODING', 'labflow:buf:sensor');
+    console.log(&#96;STRLEN=&#36;{bufLen} MEMORY_USAGE=&#36;{bufMem} ENCODING=&#36;{bufEnc} ratio=&#36;{(bufMem / bufLen).toFixed(2)}x&#96;);
+
+    console.log('&#92;n=== Bug 2: JSON string read-modify-write lost update ===');
+    await redis.set('labflow:room:A101:json', JSON.stringify({ room: 'A101', seats: 40, lastSeen: 0, projector: 'off' }));
+    // Two concurrent requests read the exact same snapshot before either writes back
+    const [raw1, raw2] = await Promise.all([
+      redis.get('labflow:room:A101:json'),
+      redis.get('labflow:room:A101:json'),
+    ]);
+    const doc1 = JSON.parse(raw1);
+    doc1.lastSeen = 1796540000;
+    const doc2 = JSON.parse(raw2);
+    doc2.projector = 'on';
+    await Promise.all([
+      redis.set('labflow:room:A101:json', JSON.stringify(doc1)),
+      redis.set('labflow:room:A101:json', JSON.stringify(doc2)),
+    ]);
+    console.log('Final JSON (lastSeen update was silently lost!):', await redis.get('labflow:room:A101:json'));
+
+    console.log('&#92;n=== Bug 3: Unbounded SETRANGE offset from user input ===');
+    const attackerOffset = 5_000_000; // 5 MB zero-padded allocation from a single user parameter
+    const newLen = await redis.setrange('labflow:rec:unsafe', attackerOffset, 'x');
+    const recMem = await redis.call('MEMORY', 'USAGE', 'labflow:rec:unsafe');
+    console.log(&#96;SETRANGE offset=&#36;{attackerOffset} -&gt; STRLEN=&#36;{newLen} MEMORY_USAGE=&#36;{recMem} bytes&#96;);
+
+    console.log('&#92;n=== Bug 4: 4 MB blob in Redis stalls concurrent PINGs ===');
+    const blob4MB = 'A'.repeat(4 * 1024 * 1024);
+    await redis.set('labflow:floorplan:4mb', blob4MB);
+    console.log('Blob STRLEN:', await redis.strlen('labflow:floorplan:4mb'));
+
+    // Measure baseline PING latency when idle
+    const idlePings = [];
+    for (let i = 0; i &lt; 40; i++) {
+      const t0 = performance.now();
+      await probe.ping();
+      idlePings.push(performance.now() - t0);
+    }
+
+    // Now flood 120 GETs of the 4 MB string while probing PING latency concurrently
+    let probing = true;
+    const busyPings = [];
+    const probeLoop = (async () =&gt; {
+      while (probing) {
+        const t0 = performance.now();
+        await probe.ping();
+        busyPings.push(performance.now() - t0);
+      }
+    })();
+
+    for (let i = 0; i &lt; 120; i++) {
+      await redis.get('labflow:floorplan:4mb');
+    }
+    probing = false;
+    await probeLoop;
+
+    const avg = (arr) =&gt; (arr.reduce((a, b) =&gt; a + b, 0) / arr.length).toFixed(2);
+    const max = (arr) =&gt; Math.max(...arr).toFixed(2);
+    console.log(&#96;Idle PING  (&#36;{idlePings.length} samples): avg=&#36;{avg(idlePings)}ms max=&#36;{max(idlePings)}ms&#96;);
+    console.log(&#96;Under 4MB GET load (&#36;{busyPings.length} samples): avg=&#36;{avg(busyPings)}ms max=&#36;{max(busyPings)}ms&#96;);
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 01-string-audit-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/01-string-audit-fixed.mjs
+// Starter skeleton — complete TODO 1–5
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const MAX_SETRANGE_OFFSET = 4096;
+
+export async function safeSetRange(redis, key, offset, value) {
+  // TODO 3: reject negative, non-integer, or offset &gt; MAX_SETRANGE_OFFSET loudly before calling SETRANGE
+  throw new Error('TODO 3: implement safeSetRange');
+}
+
+export async function compactAppendedString(redis, key) {
+  // TODO 4: read the current string and rewrite it with SET key val KEEPTTL (Redis &gt;= 6.0)
+  // to reclaim SDS over-allocation without reading PTTL or drifting the expiration.
+  // Warning: GET + SET ... KEEPTTL is not atomic — only compact after writers stop calling APPEND,
+  // or wrap in WATCH/MULTI or a Lua script (Chapter 7) so a concurrent APPEND is never overwritten.
+  throw new Error('TODO 4: implement compactAppendedString');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  const probe = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Three encodings &amp; 44-byte boundary ===');
+    // TODO 1: SET enc:int = "42", enc:emb44 = 44 'x' chars, enc:raw45 = 45 'x' chars,
+    // enc:promo = "short text" then APPEND "!". Inspect OBJECT ENCODING and MEMORY USAGE for each.
+    throw new Error('TODO 1: inspect int, embstr (44B), raw (45B), and one-way APPEND promotion');
+
+    console.log('&#92;n=== Part B: Modern SET options (EX, NX, XX, KEEPTTL, GET, MSETNX) ===');
+    // TODO 2: demonstrate:
+    // - SET lock:room:A101 tok-1 EX 60 NX -&gt; OK, second NX -&gt; null
+    // - SET lock:room:A101 tok-2 XX KEEPTTL GET -&gt; returns "tok-1" and keeps TTL &gt; 0
+    // - MSETNX k1 v1 k2 v2 when k1 already exists -&gt; 0 (neither written)
+    // - unknown option SET k v IDLE 0 -&gt; syntax error
+
+    console.log('&#92;n=== Part C: GETRANGE / clamped SETRANGE ===');
+    // Seed: SET log:2026-12-06 'GET /home 200 GET /api 401 POST /login 200'
+    // 1) Print GETRANGE 0 12 ("GET /home 200") and GETRANGE -9 -1 ("login 200")
+    // 2) Call safeSetRange(redis, 'log:2026-12-06', 10, '404') and print GETRANGE 0 20 ("GET /home 404 GET /ap")
+    // 3) Call safeSetRange(redis, 'rec:padded', 10, 'hello') and print STRLEN (15: 10 zero-bytes + 5)
+    // 4) Call safeSetRange(redis, 'rec:padded', 5_000_000, 'x') inside try/catch (must throw RangeError)
+
+    console.log('&#92;n=== Part D: Reclaim APPEND SDS bloat with compactAppendedString ===');
+    // Build 16,500-byte string with 165 APPENDs of 100 bytes, compact it, print before/after STRLEN &amp; MEMORY USAGE
+
+    console.log('&#92;n=== Part E: Fix lost-update (Hash) &amp; 4 MB blob latency (cache R2 URL) ===');
+    // TODO 5:
+    // 1) Update lastSeen and projector concurrently using HSET on labflow:room:A101:hash (zero lost updates)
+    // 2) Cache a tiny Cloudflare R2 URL (~64 bytes) instead of a 4 MB blob, run 120 GETs with concurrent PINGs
+  } finally {
+    await Promise.allSettled([redis.quit(), probe.quit()]);
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-counters-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/02-counters-buggy.mjs
+// Incident code: reproduces 3 counter bugs in LabFlow:
+// 1) Read-modify-write GET + SET loses increments under concurrency
+// 2) INCRBYFLOAT hides binary representation error on equipment deposit balances
+// 3) Setting EXPIRE only when count === 1 leaks immortal keys on crash/race
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Read-modify-write lost updates (50 workers x 40 bumps = 2000 expected) ===');
+    await redis.set('views:room:A101', '0');
+    await Promise.all(
+      Array.from({ length: 50 }, async () =&gt; {
+        for (let i = 0; i &lt; 40; i++) {
+          const cur = Number(await redis.get('views:room:A101')) || 0;
+          await redis.set('views:room:A101', String(cur + 1));
+        }
+      })
+    );
+    const actual = Number(await redis.get('views:room:A101'));
+    console.log(&#96;Expected=2000 Actual=&#36;{actual} Lost=&#36;{2000 - actual}&#96;);
+
+    console.log('&#92;n=== Bug 2: INCRBYFLOAT hides floating-point representation error ===');
+    await redis.set('deposit:float:SE18042', '0');
+    console.log('After +0.1:', await redis.incrbyfloat('deposit:float:SE18042', 0.1));
+    console.log('After +0.2:', await redis.incrbyfloat('deposit:float:SE18042', 0.2));
+    // Notice subtracting JS 0.1 + 0.2 (0.30000000000000004) yields exact "0" because long double hid the drift!
+    console.log('After -0.30000000000000004:', await redis.incrbyfloat('deposit:float:SE18042', -0.30000000000000004));
+    // Repeat 0.1 ten times vs integer cents
+    await redis.set('deposit:float:loop', '0');
+    for (let i = 0; i &lt; 10; i++) await redis.incrbyfloat('deposit:float:loop', 0.1);
+    console.log('10 x 0.1 formatted by Redis:', await redis.get('deposit:float:loop'), '| JS 0.1+0.2 =', 0.1 + 0.2);
+
+    console.log('&#92;n=== Bug 3: EXPIRE-only-on-1 leaks immortal time-window keys ===');
+    // Simulate 100 minute buckets where 20% of workers crash between INCR (returning 1) and EXPIRE
+    for (let b = 1; b &lt;= 100; b++) {
+      const key = &#96;views:room:A101:m:&#36;{b}&#96;;
+      const c = await redis.incr(key);
+      const crashedBeforeExpire = b % 5 === 0;
+      if (c === 1 &amp;&amp; !crashedBeforeExpire) {
+        await redis.expire(key, 3600);
+      }
+      // Subsequent traffic bumps the key, so c is never 1 again -&gt; TTL is NEVER repaired!
+      await redis.incr(key);
+    }
+    const ks = await redis.info('keyspace');
+    const db0Line = ks.split(/&#92;r?&#92;n/).find((l) =&gt; l.startsWith('db0:')) ?? 'db0:empty';
+    console.log('INFO keyspace (notice keys &gt; expires):', db0Line);
+    console.log('Sample leaked key TTL (views:room:A101:m:5):', await redis.ttl('views:room:A101:m:5'));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 02-counters-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/02-counters-fixed.mjs
+// Starter skeleton — complete TODO 1–4
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+export async function bumpWindowCounter(redis, metric, bucket, ttlSeconds = 3600) {
+  // TODO 4: use multi() with INCR + EXPIRE key ttlSeconds 'NX' on EVERY bump (idempotent, never leaks TTL)
+  // Return the incremented integer count.
+  throw new Error('TODO 4: implement bumpWindowCounter');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Atomic INCR (50 workers x 40 bumps = 2000 exact) ===');
+    // TODO 1: run 50 concurrent workers x 40 INCRs on views:room:A101 and verify count === 2000 &amp; encoding === int
+    throw new Error('TODO 1: implement concurrent atomic INCR proof');
+
+    console.log('&#92;n=== Part B: Full INCR family + loud type &amp; overflow errors ===');
+    // TODO 2: demonstrate INCR (auto-creates at 1), DECR, INCRBY 25, DECRBY 10, INCRBYFLOAT 0.5,
+    // HINCRBY on stats:room:A101, ZINCRBY on board:rooms, non-integer error on "abc", and 64-bit overflow error on 9223372036854775807
+
+    console.log('&#92;n=== Part C: Exact integer minor-unit deposits (no float drift) ===');
+    // TODO 3: track student deposit in cents (INCRBY deposit:cents:SE18042 10, +20, -30) and format on display
+
+    console.log('&#92;n=== Part D: Self-healing time-windowed buckets with EXPIRE NX + MGET ===');
+    // TODO 4 (Part D): flushdb(), pre-seed leaked views:room:A101:m:1002 with 1 raw INCR (no TTL -&gt; TTL = -1),
+    // then call bumpWindowCounter(redis, 'room:A101', bucket, 3600):
+    //   - bucket 1001: 5 times
+    //   - bucket 1002: 3 more times (already INCR'd once above -&gt; total 4, self-heals missing TTL)
+    //   - bucket 1003: skip (0 calls -&gt; MGET returns null)
+    //   - bucket 1004: 1 time
+    // Read [1001..1004] in 1 round trip with MGET (expect ["5","4",null,"1"] -&gt; [5,4,0,1]),
+    // verify m:1002 TTL &gt; 0, and check INFO keyspace has keys === expires.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-bitmap-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/03-bitmap-buggy.mjs
+// Incident code: reproduces 2 classic bitmap mistakes in LabFlow:
+// 1) Passing a sparse/large ID directly to SETBIT allocates ~10 MB for a SINGLE student
+// 2) Calling BITCOUNT with 0 150 counts BYTES (bits 0..1207), NOT bits 0..150!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Sparse ID memory bomb (1 student = ~10 MB!) ===');
+    const sparseStudentId = 80_000_000; // Imagine a Snowflake or large sequence ID (4B would eat 500 MB!)
+    await redis.setbit('active:2026-12-06:sparse', sparseStudentId, 1);
+    const bitCount = await redis.bitcount('active:2026-12-06:sparse');
+    const strLen = await redis.strlen('active:2026-12-06:sparse');
+    const memBytes = await redis.call('MEMORY', 'USAGE', 'active:2026-12-06:sparse');
+    console.log(&#96;BITCOUNT=&#36;{bitCount} (only 1 user!) STRLEN=&#36;{strLen} bytes MEMORY_USAGE=&#36;{memBytes} bytes&#96;);
+
+    console.log('&#92;n=== Bug 2: BITCOUNT off-by-8 trap (default unit is BYTE, not BIT) ===');
+    await redis.setbit('active:2026-12-06:range', 7, 1);
+    await redis.setbit('active:2026-12-06:range', 1042, 1);
+    await redis.setbit('active:2026-12-06:range', 2091, 1);
+    // Developer wanted to count active users with IDs 0..150 (only ID 7 should match -&gt; 1),
+    // but forgot 'BIT', so Redis counted BYTES 0..150 (bits 0..1207 -&gt; includes 1042 -&gt; 2!)
+    const wrongByteCount = await redis.call('BITCOUNT', 'active:2026-12-06:range', 0, 150);
+    console.log(&#96;BITCOUNT 0 150 (interpreted as BYTES 0..150 = bits 0..1207): &#36;{wrongByteCount} (expected 1 for bits 0..150!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 03-bitmap-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/03-bitmap-fixed.mjs
+// Starter skeleton — complete TODO 1–5
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const MAX_BITMAP_OFFSET = 1_000_000;
+
+export async function markActiveSafe(redis, key, offset) {
+  // TODO 1: validate integer 0 &lt;= offset &lt;= MAX_BITMAP_OFFSET before calling SETBIT
+  throw new Error('TODO 1: implement markActiveSafe');
+}
+
+export async function getOrAssignDenseId(redis, externalId) {
+  // TODO 2: map arbitrary externalId (e.g. "SNOWFLAKE_80000000") to a dense integer 0, 1, 2...
+  // stored in hash 'labflow:student:dense_map' using atomic counter 'labflow:student:next_id' + HSETNX.
+  // Note: under a rare race for the same new externalId, the losing worker discards its INCR value
+  // (leaving a 1-bit hole in the bitmap — acceptable in practice; wrap HGET+INCR+HSET in Lua in Chapter 7 for zero gaps).
+  throw new Error('TODO 2: implement getOrAssignDenseId');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: Offset guard &amp; dense ID mapping ===');
+    // Reject raw 80_000_000 loudly, then map external IDs to dense offsets 0, 1, 2 and mark active
+    try {
+      await markActiveSafe(redis, 'active:2026-12-06', 80_000_000);
+    } catch (err) {
+      console.log('Blocked sparse offset:', err.message);
+    }
+    const denseIds = [];
+    for (const ext of ['SNOWFLAKE_80000000', 'SE180042', 'SE180099', 'SNOWFLAKE_80000000']) {
+      const id = await getOrAssignDenseId(redis, ext);
+      denseIds.push(&#96;&#36;{ext}-&gt;&#36;{id}&#96;);
+      await markActiveSafe(redis, 'active:2026-12-06', id);
+    }
+    console.log('Dense mappings:', denseIds.join(', '));
+    console.log('Safe bitmap STRLEN:', await redis.strlen('active:2026-12-06'), 'BITCOUNT:', await redis.bitcount('active:2026-12-06'));
+
+    console.log('&#92;n=== Part B: Real RAM benchmark — 200,000 dense students (Bitmap vs Set) ===');
+    // TODO 3: load 200,000 dense IDs (0..199999) into 'bench:bitmap' (SETBIT) and 'bench:set' (SADD) in pipelined batches,
+    // then print STRLEN, BITCOUNT/SCARD, MEMORY USAGE for both and the memory ratio.
+    throw new Error('TODO 3: implement 200k Bitmap vs Set benchmark');
+
+    console.log('&#92;n=== Part C: BITCOUNT … BIT (7.0+), BITPOS locker allocator &amp; BITFIELD quota ===');
+    // TODO 4:
+    // 1) Set bits 7, 1042, 2091 on 'active:range'; compare BITCOUNT 0 150 (byte) vs BITCOUNT 0 150 BIT (bit)
+    // 2) Set bits 0, 1, 2, 4 on 'lockers:alpha'; call BITPOS lockers:alpha 0 (returns #3), SETBIT #3 to 1, then BITPOS again (returns #5)
+    // 3) On 'quota:print:2026-12-06', run BITFIELD ... OVERFLOW SAT INCRBY u8 #0 200, then +100 -&gt; saturates at 255
+
+    console.log('&#92;n=== Part D: 3-day set algebra with BITOP AND / OR / XOR ===');
+    // TODO 5: seed day1 (bits 7, 1042), day2 (bits 1042, 2091), day3 (bits 7, 1042, 2091),
+    // compute BITOP AND (retained), BITOP OR (reach, with EXPIRE 3600), and BITOP XOR (day2 vs day3 churn)
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 04-hyperloglog-analytics.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/04-hyperloglog-analytics.mjs
+// Starter skeleton — complete TODO 1–5
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+export function chooseCardinalityStructure({ needsExact, needsMembership, needsMemberList, needsDelete, denseIntIds }) {
+  // TODO 5: return 'hll', 'bitmap', or 'set':
+  // - If needsMemberList -&gt; 'set' (neither bitmap nor HLL returns member lists directly)
+  // - If needsExact || needsMembership || needsDelete -&gt; denseIntIds ? 'bitmap' : 'set'
+  // - Otherwise (approximate unique count at scale) -&gt; 'hll'
+  throw new Error('TODO 5: implement chooseCardinalityStructure');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Part A: PFADD, PFCOUNT (single &amp; multi-key union) &amp; PFMERGE ===');
+    // TODO 1:
+    // - PFADD 'uv:/rooms/A101:2026-12-05' with 'uuid-1042', 'uuid-2091', 'uuid-1042' (expect PFCOUNT = 2)
+    // - PFADD 'uv:/rooms/A101:2026-12-06' with 'uuid-1042', 'uuid-7788' (expect PFCOUNT = 2)
+    // - Compute on-the-fly 2-day PFCOUNT union (expect 3) and PFMERGE into 'uv:/rooms/A101:2days' (expect 3).
+    throw new Error('TODO 1: implement basic PFADD / PFCOUNT / PFMERGE');
+
+    console.log('&#92;n=== Part B: Real benchmark — 100,000 unique visitor UUIDs (HLL vs Set) ===');
+    // TODO 2: load 100,000 items &#96;vis:550e8400-e29b-41d4-a716-&#36;{String(i).padStart(12, '0')}&#96; (i = 0..99999)
+    // into 'uv:bench:hll' and 'uv:bench:set' via pipeline batches of 2000;
+    // print PFCOUNT, SCARD, relative error %, STRLEN, MEMORY USAGE for both, and RAM ratio.
+
+    console.log('&#92;n=== Part C: Sparse -&gt; dense transition &amp; hll-sparse-max-bytes ===');
+    // TODO 3: read CONFIG GET hll-sparse-max-bytes, then on 'uv:grow':
+    // 1) PFADD 'a', 'b', 'c' (3 items) -&gt; measure STRLEN &amp; MEMORY USAGE
+    // 2) PFADD item:1 .. item:200 (203 total) -&gt; measure STRLEN &amp; MEMORY USAGE
+    // 3) PFADD item:201 .. item:5200 (5,203 total) -&gt; measure STRLEN, MEMORY USAGE, and PFCOUNT (5270 with these exact keys)
+
+    console.log('&#92;n=== Part D: Determinism &amp; multi-dimensional daily/sitewide rollups ===');
+    // TODO 4:
+    // 1) Determinism: build 2,000 items &#96;stu:SE&#36;{180000 + i}&#96; (i = 0..1999); PFADD forward to 'hll:det:fwd'
+    //    and reversed to 'hll:det:rev', verify identical PFCOUNT (1980 with these exact keys).
+    // 2) Rollups: pages = ['/rooms/A101', '/rooms/B202', '/guides/oscilloscope'], days = ['2026-12-04', '2026-12-05', '2026-12-06'].
+    //    For each day index d (0..2) and page index p (0..2), PFADD 40 visitors &#96;u:&#36;{(i + d * 15 + p * 10) % 90}&#96; (i = 0..39)
+    //    into &#96;uv:&#36;{pages[p]}:&#36;{days[d]}&#96; with EXPIRE 86400.
+    //    Query 3-day union for '/rooms/A101' (72) and sitewide 3-page union on '2026-12-06' (61) in 1 PFCOUNT call each.
+
+    console.log('&#92;n=== Part E: Exact vs approximate decision guard ===');
+    // Calls chooseCardinalityStructure() on 4 LabFlow scenarios
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 05-ratelimit-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/05-ratelimit-buggy.mjs
+// Incident code: reproduces 3 production rate-limiting bugs in LabFlow:
+// 1) Check-then-increment race (GET -&gt; if &lt; limit -&gt; INCR) lets &gt; limit through under concurrency
+// 2) Fixed window allows 2x burst across the window boundary
+// 3) Global IP-only key lets a cheap polling endpoint starve expensive AI/login endpoints across campus NAT
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function checkThenIncrementBuggy(redis, key, limit) {
+  const current = Number(await redis.get(key)) || 0;
+  if (current &gt;= limit) return false;
+  await redis.incr(key);
+  await redis.expire(key, 60, 'NX');
+  return true;
+}
+
+async function fixedWindowAt(redis, id, limit, windowMs, nowMs) {
+  const bucket = Math.floor(nowMs / windowMs);
+  const key = &#96;rl:fw:&#36;{id}:&#36;{bucket}&#96;;
+  const res = await redis.multi().incr(key).call('EXPIRE', key, String(Math.ceil(windowMs / 1000)), 'NX').exec();
+  const count = res[0][1];
+  return count &lt;= limit;
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Check-then-increment race (limit=20, 40 concurrent requests) ===');
+    const results = await Promise.all(
+      Array.from({ length: 40 }, () =&gt; checkThenIncrementBuggy(redis, 'rl:bug:login:SE18042', 20))
+    );
+    const allowed = results.filter(Boolean).length;
+    console.log(&#96;Limit=20 | Allowed=&#36;{allowed} (leaked &#36;{Math.max(0, allowed - 20)} extra requests!)&#96;);
+
+    console.log('&#92;n=== Bug 2: Fixed-window 2x boundary burst (limit=10 per 60s) ===');
+    let burstAllowed = 0;
+    // 10 requests at 59.9s (end of window 100) + 10 requests at 60.1s (start of window 101) = 200ms span!
+    for (let i = 0; i &lt; 10; i++) {
+      if (await fixedWindowAt(redis, 'bot-1', 10, 60_000, 100 * 60_000 + 59_900)) burstAllowed++;
+    }
+    for (let i = 0; i &lt; 10; i++) {
+      if (await fixedWindowAt(redis, 'bot-1', 10, 60_000, 101 * 60_000 + 100)) burstAllowed++;
+    }
+    console.log(&#96;Limit=10/min | Allowed in 200ms across boundary: &#36;{burstAllowed}/20 (2x spike!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Global IP-only key causes campus NAT starvation ===');
+    // Student A polls /api/health 10 times from campus NAT IP 203.0.113.10 -&gt; exhausts the shared IP bucket
+    const campusIp = '203.0.113.10';
+    for (let i = 0; i &lt; 10; i++) {
+      await fixedWindowAt(redis, &#96;ip:&#36;{campusIp}&#96;, 10, 60_000, 200 * 60_000);
+    }
+    // Student B behind the same campus Wi-Fi tries ONE /api/ai/ask call -&gt; blocked!
+    const studentBAllowed = await fixedWindowAt(redis, &#96;ip:&#36;{campusIp}&#96;, 10, 60_000, 200 * 60_000 + 500);
+    console.log(&#96;Student B /api/ai/ask allowed after Student A polled /api/health: &#36;{studentBAllowed}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 05-ratelimit-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/05-ratelimit-fixed.mjs
+// Starter skeleton — complete TODO 1–5 (all 4 algorithms + scoped keys &amp; standard HTTP headers)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+// Return contract: string (e.g. 'rl:u:&lt;userId&gt;:&lt;route&gt;' or 'rl:ip:&lt;ip&gt;:&lt;route&gt;')
+export function buildRateLimitKey({ userId, ip, route }) {
+  // TODO 5a: scope by route AND userId (when authenticated), falling back to IP only when unauthenticated
+  throw new Error('TODO 5a: implement buildRateLimitKey');
+}
+
+// Return contract: { 'RateLimit-Limit': string, 'RateLimit-Remaining': string, 'RateLimit-Reset': string, 'Retry-After'?: string }
+export function formatRateLimitHeaders({ limit, remaining, resetSec, allowed, retryAfterSec }) {
+  // TODO 5b: return RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, plus Retry-After when !allowed
+  throw new Error('TODO 5b: implement formatRateLimitHeaders');
+}
+
+// Return contract: { allowed: boolean, count: number, remaining: number, resetSec: number }
+export async function fixedWindowAtomic(redis, keyPrefix, limit, windowSec, nowMs = Date.now()) {
+  // TODO 1: INCR-first inside multi() with EXPIRE key windowSec 'NX' — no check-then-increment race!
+  throw new Error('TODO 1: implement fixedWindowAtomic');
+}
+
+// Return contract: { allowed: boolean, weighted: number, count: number, prev: number, remaining: number }
+export async function slidingWindowApprox(redis, keyPrefix, limit, windowMs, nowMs = Date.now()) {
+  // TODO 2: increment current bucket, EXPIRE (ceil(windowMs/500)) NX, GET previous bucket,
+  // compute weighted = count + prev * (1 - elapsed), return allowed: weighted &lt;= limit
+  throw new Error('TODO 2: implement slidingWindowApprox');
+}
+
+// Return contract: { allowed: boolean, used: number, remaining: number }
+export async function slidingWindowLogLua(redis, key, limit, windowMs, nowMs, reqId) {
+  // TODO 3: atomic Lua script running ZREMRANGEBYSCORE, ZCARD, conditional ZADD + PEXPIRE
+  throw new Error('TODO 3: implement slidingWindowLogLua');
+}
+
+// Return contract: { allowed: boolean, remaining: number, retryAfterMs: number }
+// Note: convert the Lua tostring(tokens) reply back to a JS number with Number(...) so remaining.toFixed(2) works!
+export async function tokenBucketLua(redis, key, ratePerSec, capacity, cost, nowMs) {
+  // TODO 4: atomic Lua script using HMGET(tokens, ts), lazy refill capped at capacity,
+  // deduct cost if enough tokens else compute retryAfterMs
+  throw new Error('TODO 4: implement tokenBucketLua');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Algo 1: Atomic INCR-first Fixed Window (limit=20, 40 concurrent) ===');
+    const a1 = await Promise.all(
+      Array.from({ length: 40 }, () =&gt; fixedWindowAtomic(redis, 'rl:fw:u:SE18042:/api/rooms', 20, 60, 100 * 60_000))
+    );
+    console.log(&#96;Limit=20 | Allowed=&#36;{a1.filter((x) =&gt; x.allowed).length} Rejected=&#36;{a1.filter((x) =&gt; !x.allowed).length}&#96;);
+
+    console.log('&#92;n=== Algo 2: Weighted Sliding Window Approx (kills 2x boundary burst) ===');
+    let w1Allowed = 0;
+    for (let i = 0; i &lt; 10; i++) {
+      const r = await slidingWindowApprox(redis, 'rl:swa:u:bot1:/api/rooms', 10, 60_000, 100 * 60_000 + 59_900);
+      if (r.allowed) w1Allowed++;
+    }
+    const crossCheck = await slidingWindowApprox(redis, 'rl:swa:u:bot1:/api/rooms', 10, 60_000, 101 * 60_000 + 100);
+    console.log(&#96;Window 100 (59.9s) allowed=&#36;{w1Allowed}/10 | Window 101 (60.1s) first req allowed=&#36;{crossCheck.allowed} weighted=&#36;{crossCheck.weighted.toFixed(2)}&#96;);
+
+    console.log('&#92;n=== Algo 3: Exact Sliding Window Log via Lua (login limit=5/60s, 30 concurrent) ===');
+    const baseNow = 1_796_540_000_000;
+    const a3 = await Promise.all(
+      Array.from({ length: 30 }, (_, i) =&gt;
+        slidingWindowLogLua(redis, 'rl:log:ip:203.0.113.10:/api/auth/login', 5, 60_000, baseNow + i, &#96;req-&#36;{i}&#96;)
+      )
+    );
+    const afterExpiry = await slidingWindowLogLua(redis, 'rl:log:ip:203.0.113.10:/api/auth/login', 5, 60_000, baseNow + 60_100, 'req-after');
+    console.log(&#96;Limit=5 | Concurrent Allowed=&#36;{a3.filter((x) =&gt; x.allowed).length} Rejected=&#36;{a3.filter((x) =&gt; !x.allowed).length} | After 60.1s allowed=&#36;{afterExpiry.allowed} used=&#36;{afterExpiry.used}&#96;);
+
+    console.log('&#92;n=== Algo 4: Token Bucket via Lua (cap=5, rate=2/s, burst + Retry-After) ===');
+    const tbKey = 'rl:tb:u:SE18042:/api/ai/ask';
+    const burst = [];
+    for (let i = 0; i &lt; 7; i++) {
+      burst.push(await tokenBucketLua(redis, tbKey, 2, 5, 1, 10_000));
+    }
+    const denied6 = burst[5];
+    const afterRefill = await tokenBucketLua(redis, tbKey, 2, 5, 1, 10_600);
+    console.log(&#96;7 burst reqs at t=0: allowed=&#36;{burst.filter((x) =&gt; x.allowed).length} rejected=&#36;{burst.filter((x) =&gt; !x.allowed).length}&#96;);
+    console.log(&#96;Req #6 denied: retryAfterMs=&#36;{denied6.retryAfterMs} remaining=&#36;{denied6.remaining.toFixed(2)}&#96;);
+    console.log(&#96;After +600ms refill (rate=2/s -&gt; +1.2 tokens): allowed=&#36;{afterRefill.allowed} remaining=&#36;{afterRefill.remaining.toFixed(2)}&#96;);
+
+    console.log('&#92;n=== Part E: Scoped keys (no NAT/route starvation) &amp; RateLimit-* headers ===');
+    const kHealth = buildRateLimitKey({ userId: 'SE18042', ip: '203.0.113.10', route: '/api/health' });
+    const kAiOther = buildRateLimitKey({ userId: 'SE18099', ip: '203.0.113.10', route: '/api/ai/ask' });
+    const kAnonLogin = buildRateLimitKey({ userId: null, ip: '203.0.113.10', route: '/api/auth/login' });
+    for (let i = 0; i &lt; 10; i++) await fixedWindowAtomic(redis, kHealth, 10, 60, 200 * 60_000);
+    const otherUserRes = await fixedWindowAtomic(redis, kAiOther, 10, 60, 200 * 60_000 + 500);
+    console.log(&#96;Keys: health=&#36;{kHealth} | ai=&#36;{kAiOther} | anon=&#36;{kAnonLogin}&#96;);
+    console.log(&#96;Student B /api/ai/ask allowed=&#36;{otherUserRes.allowed} remaining=&#36;{otherUserRes.remaining}&#96;);
+    console.log('429 Headers:', JSON.stringify(formatRateLimitHeaders({
+      limit: 5,
+      remaining: 0,
+      resetSec: 1,
+      allowed: false,
+      retryAfterSec: Math.ceil(denied6.retryAfterMs / 1000),
+    })));
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF
+
+cat &gt; 06-mystery-pr-audit.mjs &lt;&lt;'EOF'
+// chay/rd-lab-3/khoi-dau/06-mystery-pr-audit.mjs
+// Task 6 (Mystery PR Audit): A junior teammate opened this PR for /api/bookings and said:
+// "My 1-request smoke test passed! Ready to merge?"
+// Your job: inspect allowBookingPr WITHOUT hints, find every hidden bug, write probes that prove
+// each bug with real Redis measurements, then implement allowBookingFixed and re-run the same probes.
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+export async function allowBookingPr(redis, studentId, limit = 5, windowSec = 60) {
+  const key = &#96;rl:booking:&#36;{studentId}&#96;;                     // L1
+  const current = Number(await redis.get(key)) || 0;         // L2
+  if (current === 0) {                                       // L3
+    await redis.expire(key, windowSec);                      // L4
+  }
+  if (current &gt;= limit) {                                    // L5
+    return { allowed: false, count: current };               // L6
+  }
+  const next = await redis.incr(key);                        // L7
+  return { allowed: true, count: next };                     // L8
+}
+
+// Return contract: { allowed: boolean, count: number, remaining: number }
+export async function allowBookingFixed(redis, studentId, limit = 5, windowSec = 60) {
+  // TODO 2: rewrite allowBookingPr so every bug you measured in TODO 1 is eliminated
+  throw new Error('TODO 2: implement allowBookingFixed');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log("=== Teammate's naive smoke test ===");
+    const first = await allowBookingPr(redis, 'SE18042', 5, 60);
+    console.log('Smoke test (1 req):', JSON.stringify(first));
+
+    // TODO 1: Write two live Redis probes against allowBookingPr:
+    // Probe A (key lifecycle / expiration): inspect TTL and INFO keyspace after 1 and 6 requests.
+    // Probe B (concurrency burst): fire 20 parallel requests via Promise.all for a fresh student (limit = 5).
+    // Then record which exact lines (L1..L8) are broken and why, and run the exact same probes on allowBookingFixed!
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; { console.error(err.message); process.exit(1); });
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Chuỗi &amp; blob</span><span class="lz-d">Soi 3 mã hoá, cờ <code>SET</code>, chặn <code>SETRANGE</code>, nén <code>APPEND</code>, thay blob 4 MB bằng URL.</span></div>

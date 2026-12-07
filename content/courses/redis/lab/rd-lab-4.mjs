@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 4 — LabFlow queues, sets, sorted sets & geo in Redis / 🧪 Lab 4 — Hàng đợi List, đại số Set, năm khuôn Sorted Set và Geo cho LabFlow
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-4.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-4.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-4/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -86,6 +86,689 @@ redis-cli GEOSEARCH labflow:campuses FROMMEMBER hanoi BYRADIUS 700 km ASC WITHDI
 ├── 04-zset-patterns-fixed.mjs       (Task 4 starter skeleton — TODOs 1–4)
 ├── 05-choose-and-geo.mjs            (Task 5 starter skeleton — 1:5:9 RAM, LPOS, decision matrix, Geo)
 └── 06-mystery-pr-audit.mjs          (Task 6 mystery PR — find 4 silent bug groups, prove with Redis, fix)</code></pre>
+
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) inside the <code>lab-redis-ch4/</code> folder you just created above. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-4 starter kit (10 starter files)
+# Run this inside the lab-redis-ch4/ folder you created above
+
+cat &gt; 01-list-queue-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 1: 01-list-queue-buggy.mjs
+// Tái hiện 3 lỗi dùng List ở LabFlow:
+//   (1) LPOP làm mất việc khi worker sập giữa chừng
+//   (2) Dòng hoạt động quên LTRIM → list phình + phân trang sâu LRANGE / LINDEX chậm O(N)
+//   (3) Dùng chung một kết nối cho BLPOP và lệnh thường (kết nối bị bắt cóc)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: LPOP loses job when worker crashes ===');
+    await redis.rpush('labflow:queue:reports', 'job:pdf-101', 'job:pdf-102', 'job:pdf-103');
+    const taken = await redis.lpop('labflow:queue:reports');
+    console.log(&#96;Worker took via LPOP: &#36;{taken}&#96;);
+    // Mô phỏng worker sập ngay trước khi xử lý xong
+    console.log('Worker crashed before finishing job:pdf-101!');
+    const remaining = await redis.lrange('labflow:queue:reports', 0, -1);
+    console.log(&#96;Remaining in queue: &#36;{JSON.stringify(remaining)} (job:pdf-101 is GONE forever)&#96;);
+
+    console.log('&#92;n=== Bug 2: Uncapped activity feed &amp; O(N) deep offset ===');
+    const pipe = redis.pipeline();
+    for (let base = 0; base &lt; 400000; base += 1000) {
+      const batch = [];
+      for (let j = 1; j &lt;= 1000; j++) batch.push(&#96;evt:&#36;{base + j}:checkin&#96;);
+      pipe.lpush('labflow:feed:A101', ...batch);
+    }
+    await pipe.exec();
+    const len = await redis.llen('labflow:feed:A101');
+    const enc = await redis.call('OBJECT', 'ENCODING', 'labflow:feed:A101');
+    const mem = await redis.call('MEMORY', 'USAGE', 'labflow:feed:A101');
+    console.log(&#96;Feed LLEN=&#36;{len} ENCODING=&#36;{enc} MEMORY_USAGE=&#36;{mem} bytes&#96;);
+
+    // Làm nóng 1 lần trước khi đo
+    await redis.lrange('labflow:feed:A101', 0, 19);
+    const tHead0 = performance.now();
+    for (let i = 0; i &lt; 30; i++) await redis.lrange('labflow:feed:A101', 0, 19);
+    const tHeadMs = (performance.now() - tHead0) / 30;
+
+    const tLrem0 = performance.now();
+    const removedMid = await redis.lrem('labflow:feed:A101', 1, 'evt:1:checkin');
+    const tLremMs = performance.now() - tLrem0;
+
+    const tAll0 = performance.now();
+    const allItems = await redis.lrange('labflow:feed:A101', 0, -1);
+    const tAllMs = performance.now() - tAll0;
+
+    console.log(&#96;Avg LRANGE 0..19 (head): &#36;{tHeadMs.toFixed(3)} ms | LREM tail (O(N), rm=&#36;{removedMid}): &#36;{tLremMs.toFixed(2)} ms | LRANGE 0 -1 (&#36;{allItems.length} items): &#36;{tAllMs.toFixed(2)} ms&#96;);
+
+    console.log('&#92;n=== Bug 3: Sharing one connection for BLPOP stalls ordinary commands ===');
+    const shared = new Redis({ host: '127.0.0.1', port: PORT });
+    try {
+      const t0 = performance.now();
+      // BLPOP đợi 1 giây trên khoá rỗng; lệnh PING trên CÙNG kết nối phải xếp hàng phía sau
+      const blpopPromise = shared.blpop('labflow:queue:empty', 1);
+      const pingPromise = shared.ping();
+      const [blpopRes, pingRes] = await Promise.all([blpopPromise, pingPromise]);
+      const elapsed = Math.round(performance.now() - t0);
+      console.log(&#96;Shared connection: BLPOP=&#36;{blpopRes} PING=&#36;{pingRes} waited ~&#36;{elapsed} ms (hijacked!)&#96;);
+    } finally {
+      await shared.quit();
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-list-queue-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 1: 01-list-queue-fixed.mjs
+// Hoàn thành TODO 1–4 rồi chạy: node 01-list-queue-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const producer = new Redis({ host: '127.0.0.1', port: PORT });
+  const blocker = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await producer.flushdb();
+
+    console.log('=== Step 1: Dedicated blocking connection + priority queues ===');
+    // TODO 1:
+    // - Dùng kết nối &#96;blocker&#96; riêng gọi &#96;blocker.blpop('labflow:q:urgent', 'labflow:q:normal', 2)&#96;
+    // - Trong khi &#96;blocker&#96; đang chờ (~100 ms sau), dùng &#96;producer&#96; kiểm &#96;INFO clients&#96; xem &#96;blocked_clients&#96;
+    //   và gọi &#96;producer.ping()&#96; để chứng minh máy chủ không bị chặn.
+    // - Đẩy 1 việc vào &#96;labflow:q:normal&#96;, rồi tiếp tục đẩy 1 việc vào &#96;labflow:q:urgent&#96; và 1 việc vào &#96;labflow:q:normal&#96;,
+    //   dùng &#96;blocker.blpop('labflow:q:urgent', 'labflow:q:normal', 2)&#96; để chứng minh &#96;urgent&#96; luôn thắng &#96;normal&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: Reliable queue with BLMOVE + lease-aware crash sweeper ===');
+    // TODO 2:
+    // - Dùng mốc &#96;now = 1765000000000&#96;.
+    // - Đẩy 3 việc ('job:pdf-101', 'job:pdf-102', 'job:pdf-103') vào &#96;labflow:q:jobs&#96; bằng RPUSH.
+    // - Worker 1 lấy 2 việc nguyên tử bằng &#96;blmove('labflow:q:jobs', 'labflow:processing:w1', 'LEFT', 'RIGHT', 2)&#96;
+    //   và ghi hạn thuê (lease) vào sorted set &#96;labflow:lease:w1&#96;:
+    //     * 'job:pdf-101' hết hạn 5 giây trước (&#96;now - 5000&#96;, giả lập kẹt quá hạn 60 giây)
+    //     * 'job:pdf-102' vẫn còn hạn 45 giây nữa (&#96;now + 45000&#96;, đang chạy bình thường)
+    // - Viết sweeper chỉ cứu việc đã quá hạn: quét &#96;ZRANGE labflow:lease:w1 -inf now BYSCORE&#96;,
+    //   với mỗi việc quá hạn thì &#96;LREM labflow:processing:w1 1 jobId&#96; (chỉ đẩy trả nếu gỡ được === 1),
+    //   đẩy về đầu &#96;labflow:q:jobs&#96; bằng &#96;LPUSH&#96;, và xoá khỏi &#96;labflow:lease:w1&#96; bằng &#96;ZREM&#96;.
+    //   (Chứng minh 'job:pdf-101' được cứu còn 'job:pdf-102' đang chạy không bị cướp!)
+    // - Worker 2 lấy lại 'job:pdf-101' bằng &#96;blmove&#96; vào &#96;labflow:processing:w2&#96;, xử lý xong thì gỡ bằng &#96;lrem&#96;.
+
+    console.log('&#92;n=== Step 3: Capped activity feed (LPUSH + LTRIM in one pipeline) ===');
+    // TODO 3:
+    // - Đẩy 250 sự kiện vào &#96;labflow:feed:A101&#96;, mỗi lượt gửi &#96;lpush&#96; + &#96;ltrim(key, 0, 99)&#96; trong một pipeline.
+    // - In LLEN (phải đúng 100), OBJECT ENCODING (100 mục ngắn vẫn dưới giới hạn 8 KB mặc định —
+    //   &#96;list-max-listpack-size = -2&#96; — của list nên còn là listpack), và 3 mục đầu của LRANGE 0 19.
+
+    console.log('&#92;n=== Step 4: Batch pop with LPOP count (Redis 6.2+) ===');
+    // TODO 4:
+    // - Đẩy 4 thông báo nhỏ không quan trọng vào &#96;labflow:q:batch&#96; và lấy ra 2 phần tử một lượt bằng &#96;lpop(key, 2)&#96;.
+  } finally {
+    await Promise.allSettled([blocker.quit(), producer.quit()]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-set-algebra-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 2: 02-set-algebra-buggy.mjs
+// Tái hiện 3 lỗi Set kinh điển ở LabFlow:
+//   (1) SMEMBERS kéo cả 80.000 phần tử về Node chỉ để kiểm 1 phần tử có tồn tại không (chặn server!)
+//   (2) Set chống trùng webhook vô hạn (không TTL từng mục) + SINTERSTORE tạo khoá tạm không có TTL
+//   (3) Nâng cấp mã hoá một chiều: intset -&gt; listpack -&gt; hashtable, xoá còn 3 mục vẫn mãi là hashtable
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: SMEMBERS on an 80k-member set blocks the server ===');
+    const pipe = redis.pipeline();
+    for (let i = 1; i &lt;= 80000; i++) pipe.sadd('labflow:devices:active', &#96;dev:&#36;{i}&#96;);
+    await pipe.exec();
+
+    const t0 = performance.now();
+    const all = await redis.smembers('labflow:devices:active');
+    const found = all.includes('dev:79999');
+    const smembersMs = (performance.now() - t0).toFixed(2);
+    console.log(&#96;SMEMBERS fetched &#36;{all.length} items to check 1 device: found=&#36;{found} in &#36;{smembersMs} ms&#96;);
+
+    console.log('&#92;n=== Bug 2: Unbounded seen:webhooks set &amp; immortal SINTERSTORE key ===');
+    const first = await redis.sadd('labflow:seen:webhooks', 'evt_9001');
+    const dup = await redis.sadd('labflow:seen:webhooks', 'evt_9001');
+    const seenTtl = await redis.ttl('labflow:seen:webhooks');
+    console.log(&#96;seen:webhooks SADD first=&#36;{first} dup=&#36;{dup} TTL=&#36;{seenTtl} (grows forever!)&#96;);
+
+    await redis.sadd('labflow:tag:oscilloscope', 'room:A101', 'room:A102', 'room:B201');
+    await redis.sadd('labflow:tag:ac-power', 'room:A101', 'room:B201', 'room:C301');
+    await redis.sinterstore('labflow:tmp:search:1', 'labflow:tag:oscilloscope', 'labflow:tag:ac-power');
+    const tmpTtl = await redis.ttl('labflow:tmp:search:1');
+    console.log(&#96;SINTERSTORE dest key TTL=&#36;{tmpTtl} (-1 = leaked forever unless EXPIRE is called!)&#96;);
+
+    console.log('&#92;n=== Bug 3: One-way encoding upgrade (hashtable never shrinks back) ===');
+    await redis.sadd('labflow:perm:tmp', '1', '2', '3');
+    const enc1 = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    await redis.sadd('labflow:perm:tmp', 'admin');
+    const enc2 = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    const bulk = [];
+    for (let i = 1; i &lt;= 200; i++) bulk.push(&#96;u:&#36;{i}&#96;);
+    await redis.sadd('labflow:perm:tmp', ...bulk);
+    const enc3 = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    await redis.srem('labflow:perm:tmp', ...bulk, 'admin');
+    const cardAfter = await redis.scard('labflow:perm:tmp');
+    const encAfter = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    console.log(&#96;Encodings: int=&#36;{enc1} -&gt; +string=&#36;{enc2} -&gt; +200=&#36;{enc3} -&gt; after SREM to &#36;{cardAfter} ints: STILL &#36;{encAfter}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-set-algebra-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 2: 02-set-algebra-fixed.mjs
+// Hoàn thành TODO 1–5 rồi chạy: node 02-set-algebra-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function scanSetAll(redis, key, count = 500) {
+  // TODO 2b: Dùng vòng lặp SSCAN với con trỏ bắt đầu từ '0' tới khi về '0',
+  // gom phần tử vào một Set JS để loại trùng lặp có thể phát sinh khi duyệt.
+  throw new Error('TODO 2b not implemented');
+}
+
+async function claimWebhookOnce(redis, eventId, ttlSeconds = 604800) {
+  // TODO 5: Thay set vô hạn &#96;seen:webhooks&#96; bằng khoá từng sự kiện có TTL:
+  // &#96;SET labflow:seen:evt:&lt;eventId&gt; 1 EX &lt;ttlSeconds&gt; NX&#96;
+  // Trả về true nếu lần đầu (OK), false nếu trùng (null).
+  throw new Error('TODO 5 not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Three encodings &amp; ~10x memory gap + rebuild ===');
+    // TODO 1:
+    // - Tạo 3 set:
+    //   &#96;s:intset&#96; gồm 500 số nguyên (1..500)
+    //   &#96;s:listpack&#96; gồm 50 chuỗi ngắn (&#96;role:1&#96;..&#96;role:50&#96;)
+    //   &#96;s:hashtable&#96; gồm 500 chuỗi (&#96;user:1&#96;..&#96;user:500&#96;)
+    // - In OBJECT ENCODING và MEMORY USAGE của cả 3, tính byte/phần tử giữa intset và hashtable.
+    // - Chứng minh tái tạo (DEL + SADD lại 3 số nguyên) đưa &#96;s:hashtable&#96; về lại &#96;intset&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: O(1) SISMEMBER, SMISMEMBER (6.2+) &amp; non-blocking SSCAN ===');
+    // TODO 2a:
+    // - Nạp 2.000 thiết bị vào &#96;labflow:devices:active&#96;.
+    // - Kiểm 1 thiết bị bằng SISMEMBER và kiểm 4 thiết bị cùng lúc bằng SMISMEMBER.
+    // - Gọi &#96;scanSetAll(redis, 'labflow:devices:active', 500)&#96; để đếm mà không dùng SMEMBERS.
+
+    console.log('&#92;n=== Step 3: Set algebra in Redis (SINTER, SDIFF, SUNION, SINTERCARD LIMIT, SINTERSTORE+TTL) ===');
+    // TODO 3:
+    // - Nạp 3 tập thẻ phòng: &#96;tag:oscilloscope&#96;, &#96;tag:ac-power&#96;, &#96;tag:maintenance&#96; và 2 tập toà &#96;bldg:alpha&#96;, &#96;bldg:beta&#96;.
+    // - Chạy SINTER, SDIFF, SUNION, &#96;SINTERCARD 2 tag:oscilloscope tag:ac-power LIMIT 1&#96;.
+    // - Chạy SINTERSTORE kèm EXPIRE 60 trong cùng một pipeline và kiểm TTL &gt; 0.
+
+    console.log('&#92;n=== Step 4: Random sampling (SRANDMEMBER +N/-N) vs atomic issue (SPOP) ===');
+    // TODO 4:
+    // - Nạp 4 mã ưu tiên vào &#96;labflow:vouchers:vip&#96;.
+    // - Gọi SRANDMEMBER với count = 3 (khác nhau, SCARD giữ nguyên 4),
+    //   SRANDMEMBER với count = -6 (có hoàn lại, cho phép lặp, dài đúng 6),
+    //   và SPOP với count = 1 (phát 1 lần duy nhất, SCARD còn 3).
+
+    console.log('&#92;n=== Step 5: Bounded webhook dedup via per-event TTL keys ===');
+    // TODO 5: Gọi &#96;claimWebhookOnce&#96; 2 lần cho 'evt_9001' và kiểm TTL của khoá &#96;labflow:seen:evt:evt_9001&#96;.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-zset-leaderboard-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 3: 03-zset-leaderboard-buggy.mjs
+// Tái hiện 3 lỗi Sorted Set kinh điển ở LabFlow:
+//   (1) Cuộc đua đọc-so-ghi (ZSCORE -&gt; so trong Node -&gt; ZADD) làm điểm thấp đè điểm cao
+//   (2) Lưu ID snowflake 64-bit làm score bị làm tròn âm thầm vì double IEEE-754 chỉ chính xác tới 2^53
+//   (3) Cộng tiền thưởng bằng ZINCRBY trên số thập phân 0.1 gây trôi dạt số thực
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Read-compare-write race overwrites high score with lower score ===');
+    await redis.zadd('labflow:lb:bug', 1500, 'student:an');
+
+    async function naiveUpdateHighScore(newScore, delayMs) {
+      const cur = Number((await redis.zscore('labflow:lb:bug', 'student:an')) ?? -Infinity);
+      if (newScore &gt; cur) {
+        await sleep(delayMs); // mô phỏng độ trễ mạng / xử lý giữa hai máy chủ Node
+        await redis.zadd('labflow:lb:bug', newScore, 'student:an');
+      }
+    }
+    // Hai server cùng đọc được 1500; server A có 2400 ghi trước, server B có 1800 ghi sau -&gt; 1800 thắng!
+    await Promise.all([
+      naiveUpdateHighScore(2400, 10),
+      naiveUpdateHighScore(1800, 60),
+    ]);
+    const finalBugScore = await redis.zscore('labflow:lb:bug', 'student:an');
+    console.log(&#96;Submitted 2400 and 1800 concurrently -&gt; stored=&#36;{finalBugScore} (expected 2400, lost high score!)&#96;);
+
+    console.log('&#92;n=== Bug 2: 64-bit snowflake ID silently rounded in IEEE-754 double ===');
+    await redis.call('ZADD', 'labflow:snowflakes', '9007199254740993', 'req:A', '9007199254740994', 'req:B');
+    const scoreA = await redis.zscore('labflow:snowflakes', 'req:A');
+    const scoreB = await redis.zscore('labflow:snowflakes', 'req:B');
+    console.log(&#96;Input 9007199254740993 -&gt; stored=&#36;{scoreA} (silently rounded to 2^53!)&#96;);
+    console.log(&#96;Input 9007199254740994 -&gt; stored=&#36;{scoreB}&#96;);
+
+    console.log('&#92;n=== Bug 3: Floating-point drift when accumulating money with ZINCRBY ===');
+    for (let i = 0; i &lt; 10; i++) {
+      await redis.zincrby('labflow:reward:usd', 0.1, 'student:an');
+    }
+    const drifted = await redis.zscore('labflow:reward:usd', 'student:an');
+    console.log(&#96;10 x ZINCRBY 0.1 -&gt; stored=&#36;{drifted} (exact 1.0 expected, binary float drifted!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-zset-leaderboard-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 3: 03-zset-leaderboard-fixed.mjs
+// Hoàn thành TODO 1–5 rồi chạy: node 03-zset-leaderboard-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function encodeTieBreakScore(points, reachedUnixSec) {
+  // TODO 3: Ghép điểm (&#96;points&#96;) và thời điểm đảo ngược (reachedUnixSec nhỏ hơn -&gt; phần phụ lớn hơn)
+  // vào một số nguyên an toàn &lt;= 2^53 (9_007_199_254_740_991), sao cho điểm cao hơn luôn đứng trên
+  // và bằng điểm thì ai đạt TRƯỚC đứng trên. Kiểm tra an toàn bằng &#96;Number.isSafeInteger(score)&#96;.
+  throw new Error('TODO 3 not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Race-free high score with ZADD GT CH (+ NX, XX, LT, INCR) ===');
+    // TODO 1:
+    // - Đặt điểm khởi đầu bằng &#96;ZADD labflow:lb:s1 NX 1500 student:an&#96;.
+    // - Thử ghi đè bằng &#96;ZADD ... NX 9999 student:an&#96; (phải trả 0, điểm vẫn 1500).
+    // - Chạy 20 cập nhật đồng thời (từ 1600 tới 3500 theo thứ tự xáo trộn) bằng &#96;ZADD key GT CH &lt;score&gt; student:an&#96;.
+    // - Chứng minh điểm cuối cùng LUÔN là 3500, thử hạ xuống 2000 bằng &#96;XX GT CH&#96; trả về 0, rồi cộng 50 bằng &#96;XX INCR&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: Leaderboard screen (Top 5, ZREVRANK WITHSCORE, aroundMe, ZREMRANGEBYRANK cap) ===');
+    const players = [
+      [1100, 'st:01'], [1250, 'st:02'], [1400, 'st:03'], [1550, 'st:04'],
+      [1700, 'st:05'], [1850, 'st:06'], [2000, 'st:07'], [2150, 'st:08'],
+      [2300, 'st:09'], [2450, 'st:10'], [2600, 'st:11'], [2750, 'st:12'],
+    ];
+    // TODO 2:
+    // - Nạp lần lượt 12 sinh viên trong &#96;players&#96; vào &#96;labflow:lb:top&#96;, mỗi lượt cắt trần giữ top 10 bằng &#96;ZREMRANGEBYRANK key 0 -11&#96;.
+    // - Lấy top 5 bằng &#96;ZRANGE labflow:lb:top 0 4 REV WITHSCORES&#96;.
+    // - Lấy hạng + điểm của &#96;st:06&#96; bằng &#96;ZREVRANK labflow:lb:top st:06 WITHSCORE&#96; (7.2+), cộng 1 thành hạng 1-based.
+    // - Lấy lát cắt "những người quanh tôi" (2 trên + mình + 2 dưới) và kiểm chứng &#96;st:ghost&#96; trả null.
+
+    console.log('&#92;n=== Step 3: Tie-breaking — default lexicographical vs first-to-reach composite score ===');
+    // TODO 3:
+    // - Chứng minh bằng điểm mặc định: &#96;student:an&#96; và &#96;student:binh&#96; cùng 2000 điểm -&gt; &#96;ZRANGE ... REV&#96; xếp &#96;binh&#96; trước &#96;an&#96;
+    //   (vì REV đảo ngược thứ tự byte: "binh" &gt; "an"!).
+    // - Dùng &#96;encodeTieBreakScore&#96; sao cho &#96;student:an&#96; đạt 2000 lúc t=1760001000 đứng TRƯỚC &#96;student:binh&#96; đạt 2000 lúc t=1760001050.
+
+    console.log('&#92;n=== Step 4: Unified ZRANGE (BYSCORE, exclusive (, REV LIMIT, ZCOUNT) &amp; ZUNIONSTORE WEIGHTS + TTL ===');
+    const week1 = [[100, 'st:06'], [200, 'st:09']];
+    const week2 = [[150, 'st:06'], [80, 'st:12']];
+    // TODO 4:
+    // - Trên &#96;labflow:lb:top&#96;, chạy hai lệnh ZRANGE hợp nhất:
+    //     1) &#96;ZRANGE labflow:lb:top (1850 +inf BYSCORE&#96; (đầu mút mở dưới)
+    //     2) &#96;ZRANGE labflow:lb:top 2500 -inf BYSCORE REV LIMIT 0 2&#96; (nhớ đầu mút cao trước khi có REV!)
+    //   và đếm &#96;ZCOUNT labflow:lb:top 1500 2300&#96;.
+    // - Nạp &#96;week1&#96; vào &#96;labflow:lb:w1&#96; và &#96;week2&#96; vào &#96;labflow:lb:w2&#96;, rồi gộp vào &#96;labflow:lb:combined&#96; bằng
+    //   &#96;ZUNIONSTORE labflow:lb:combined 2 labflow:lb:w1 labflow:lb:w2 WEIGHTS 0.5 1 AGGREGATE SUM&#96;
+    //   kèm &#96;EXPIRE labflow:lb:combined 3600&#96; trong pipeline.
+
+    console.log('&#92;n=== Step 5: Safe 64-bit IDs (in member, ms in score) &amp; integer cents/VND ===');
+    // TODO 5:
+    // - Lưu ID 64-bit &#96;'9007199254740993'&#96; và &#96;'9007199254740994'&#96; vào &#96;member&#96;, mốc &#96;tsMs = 1765000000123&#96; (và &#96;tsMs + 1&#96;) vào &#96;score&#96;.
+    // - Cộng 10 lần 10 cents (số nguyên) bằng &#96;ZINCRBY&#96; -&gt; chính xác 100 cents (= &#36;1.00, không trôi dạt).
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-zset-patterns-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 4: 04-zset-patterns-buggy.mjs
+// Tái hiện 3 lỗi âm thầm ở các khuôn mẫu Sorted Set:
+//   (1) Bộ hẹn giờ không dùng ZREM để nhận việc nguyên tử -&gt; nhiều worker chạy trùng cùng 1 job
+//   (2) Cửa sổ trượt dùng chính timestamp &#96;now&#96; làm member (mất request cùng mili giây) và quên EXPIRE
+//   (3) Gợi ý gõ BYLEX bị lẫn 1 mục có score=1 (thay vì 0) + chữ hoa -&gt; trả thiếu/sai âm thầm không lỗi!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Delayed scheduler without ZREM claim runs the same job twice ===');
+    const now = 1765000000000;
+    await redis.zadd('labflow:sched:bug', now - 1000, 'remind:return-oscilloscope-42');
+
+    // Hai worker cùng thăm dò ZRANGE BYSCORE mà không dùng ZREM === 1 làm khoá nhận việc
+    const [w1Due, w2Due] = await Promise.all([
+      redis.call('ZRANGE', 'labflow:sched:bug', '-inf', now, 'BYSCORE', 'LIMIT', 0, 10),
+      redis.call('ZRANGE', 'labflow:sched:bug', '-inf', now, 'BYSCORE', 'LIMIT', 0, 10),
+    ]);
+    console.log(&#96;Worker-1 saw: &#36;{JSON.stringify(w1Due)} | Worker-2 saw: &#36;{JSON.stringify(w2Due)} -&gt; BOTH send duplicate email!&#96;);
+
+    console.log('&#92;n=== Bug 2: Sliding window overwrites same-ms requests &amp; leaks empty key ===');
+    const sameMs = 1765000050000;
+    for (let i = 0; i &lt; 5; i++) {
+      // LỖI: member chỉ là chuỗi &#96;&#36;{sameMs}&#96; -&gt; 5 request cùng mili giây đè thành 1!
+      await redis.zadd('labflow:rl:bug:u1', sameMs, String(sameMs));
+    }
+    const buggyCount = await redis.zcard('labflow:rl:bug:u1');
+    const buggyTtl = await redis.ttl('labflow:rl:bug:u1');
+    console.log(&#96;5 requests at same ms -&gt; ZCARD=&#36;{buggyCount} (lost 4!) | TTL=&#36;{buggyTtl} (leaked forever!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Non-zero score &amp; unnormalized case silently corrupt ZRANGE BYLEX ===');
+    await redis.zadd(
+      'labflow:ac:bug',
+      0, 'phong a101',
+      0, 'phong a102',
+      1, 'phong a103',     // LỖI: đồng nghiệp lỡ truyền điểm 1 thay vì 0!
+      0, 'Phong a104',     // LỖI: chữ P viết hoa (0x50 &lt; 0x70) nằm xa 'p'!
+      0, 'phong b201',
+    );
+    const maxBound = Buffer.concat([Buffer.from('[phong a', 'utf8'), Buffer.from([0xff])]);
+    const buggySuggest = await redis.call('ZRANGE', 'labflow:ac:bug', '[phong a', maxBound, 'BYLEX');
+    console.log(&#96;Prefix "phong a" returned: &#36;{JSON.stringify(buggySuggest)} (missed phong a103 &amp; Phong a104 with ZERO errors!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-zset-patterns-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 4: 04-zset-patterns-fixed.mjs
+// Hoàn thành TODO 1–4 rồi chạy: node 04-zset-patterns-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function normalizeTerm(label) {
+  // Chuẩn hoá tiếng Việt không dấu, chữ thường, giữ nhãn hiển thị sau dấu '|'
+  const norm = label
+    .normalize('NFD')
+    .replace(/[&#92;u0300-&#92;u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase()
+    .trim();
+  return &#96;&#36;{norm}|&#36;{label}&#96;;
+}
+
+async function addAutocompleteItem(redis, key, label, score = 0) {
+  // TODO 4a: Từ chối ngay nếu score !== 0 (bảo vệ bất biến của ZRANGE BYLEX),
+  // rồi ghi &#96;ZADD key 0 &lt;normalizeTerm(label)&gt;&#96;.
+  throw new Error('TODO 4a not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Delayed job scheduler with atomic ZREM claim ===');
+    const now = 1765000000000;
+    const scheduledJobs = [
+      [now - 5000, 'remind:oscilloscope-42'],
+      [now - 1000, 'remind:arduino-kit-17'],
+      [now - 2000, 'remind:cancelled-99'],
+      [now + 60000, 'remind:future-room-B201'],
+    ];
+    // TODO 1:
+    // - Nạp 4 việc trong &#96;scheduledJobs&#96; vào &#96;labflow:jobs:scheduled&#96;, rồi huỷ &#96;'remind:cancelled-99'&#96; bằng &#96;ZREM&#96;.
+    // - Cho 10 worker song song cùng đọc &#96;ZRANGE labflow:jobs:scheduled -inf now BYSCORE LIMIT 0 10&#96;,
+    //   rồi từng worker gọi &#96;ZREM&#96; để giành việc; chỉ worker nhận lại 1 mới đẩy sang &#96;RPUSH labflow:q:reminders&#96;.
+    // - Chứng minh tổng số lần nhận thành công đúng bằng 2 và &#96;labflow:jobs:scheduled&#96; còn đúng &#96;'remind:future-room-B201'&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: Sliding window counter (unique member + prune-before-count + TTL) ===');
+    // TODO 2:
+    // - Cài cửa sổ trượt 60_000 ms trên &#96;labflow:rl:u42&#96;:
+    //   1) Ghi 2 request cũ lúc &#96;now - 90_000&#96; và &#96;now - 70_000&#96; (member &#96;&#36;{ts}-&#36;{seq}&#96;).
+    //   2) Ghi 5 request mới cùng 1 mili giây &#96;now&#96; với hậu tố duy nhất &#96;&#36;{now}-&#36;{seq}&#96;.
+    //   3) Trong 1 pipeline: &#96;ZREMRANGEBYSCORE key -inf (&#36;{now - 60000}&#96;, &#96;ZCARD key&#96;, &#96;EXPIRE key 120&#96;.
+    // - Chứng minh 2 request cũ bị quét sạch, ZCARD === 5, và TTL &gt; 0.
+
+    console.log('&#92;n=== Step 3: Secondary index (deposit price range &amp; newest bookings) ===');
+    const deposits = [
+      [50000, 'eq:hdmi-cable'],
+      [150000, 'eq:arduino-uno'],
+      [300000, 'eq:raspberry-pi5'],
+      [450000, 'eq:logic-analyzer'],
+      [900000, 'eq:oscilloscope-pro'],
+    ];
+    const bookings = [
+      [now - 30000, 'bk:101'],
+      [now - 10000, 'bk:102'],
+      [now - 1000, 'bk:103'],
+    ];
+    // TODO 3:
+    // - Nạp &#96;deposits&#96; vào &#96;labflow:idx:deposit&#96;, truy vấn khoảng &#96;100000..500000&#96; bằng
+    //   &#96;ZRANGE labflow:idx:deposit 100000 500000 BYSCORE LIMIT 0 20&#96; và tổng bằng &#96;ZCOUNT&#96;.
+    // - Nạp &#96;bookings&#96; vào &#96;labflow:idx:bookings:new&#96; và đọc 2 đơn mới nhất bằng
+    //   &#96;ZRANGE labflow:idx:bookings:new +inf -inf BYSCORE REV LIMIT 0 2&#96;.
+
+    console.log('&#92;n=== Step 4: Normalized ZRANGE BYLEX autocomplete with score=0 guard ===');
+    const rooms = ['Phòng A101', 'Phòng A102', 'Phòng A103', 'Phòng A104', 'Phòng B201'];
+    // TODO 4b:
+    // - Gọi &#96;addAutocompleteItem&#96; nạp 5 phòng trong &#96;rooms&#96; vào &#96;labflow:ac:rooms&#96;.
+    // - Xác nhận gọi &#96;addAutocompleteItem(redis, 'labflow:ac:rooms', 'Phòng C301', 1)&#96; bị từ chối bằng Error.
+    // - Truy vấn tiền tố &#96;'phong a'&#96; bằng &#96;ZRANGE key '[phong a' &lt;Buffer('[phong a' + 0xff)&gt; BYLEX LIMIT 0 10&#96;
+    //   và đếm tổng bằng &#96;ZLEXCOUNT&#96;.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-choose-and-geo.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 5: 05-choose-and-geo.mjs
+// Hoàn thành TODO 1–5 rồi chạy: node 05-choose-and-geo.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function chooseStructure(requirement) {
+  // TODO 3: Trả về một trong: 'list' | 'set' | 'zset' | 'stream' | 'hll' | 'hash'
+  // Dựa trên câu hỏi của ứng dụng (Bài 4.5), KHÔNG dựa trên hình dạng dữ liệu:
+  //   - needsAckAndReplay -&gt; 'stream'
+  //   - exactCountNotNeeded &amp;&amp; scaleMillions -&gt; 'hll'
+  //   - objectFieldUpdates -&gt; 'hash'
+  //   - needsOrderOrRangeOrRank -&gt; 'zset'
+  //   - needsMembershipOrAlgebra -&gt; 'set'
+  //   - needsDuplicatesOrFifo -&gt; 'list'
+  throw new Error('TODO 3 not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Same 30,000 events across List, Set, Sorted Set (1 : 5 : 9 RAM proof) ===');
+    // TODO 1:
+    // - Nạp 30.000 sự kiện &#96;evt:0&#96;..&#96;evt:29999&#96; vào 3 khoá:
+    //   &#96;ev:list&#96; (RPUSH), &#96;ev:set&#96; (SADD), &#96;ev:zset&#96; (ZADD với score = 1765000000 + i) bằng pipeline.
+    // - In OBJECT ENCODING, MEMORY USAGE, byte/phần tử và tỉ lệ so với &#96;ev:list&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: O(1) &amp; O(log N) vs the O(N) LPOS trap on 30,000 items ===');
+    // TODO 2:
+    // - Gửi 1.000 lượt mỗi lệnh trong MỘT pipeline (khử nhiễu thời gian vòng mạng RTT) để tìm phần tử cuối &#96;evt:29999&#96;:
+    //   SISMEMBER ev:set evt:29999 (O(1))
+    //   ZSCORE    ev:zset evt:29999 (O(1))
+    //   ZRANK     ev:zset evt:29999 (O(log N))
+    //   LPOS      ev:list evt:29999 (O(N) — đi bộ hết 30.000 phần tử!)
+    // - In tổng thời gian (ms) của 1.000 lượt cho cả 4 lệnh và tỉ lệ &#96;LPOS / SISMEMBER&#96;.
+
+    console.log('&#92;n=== Step 3: Decision matrix — choose by the question you ask ===');
+    // TODO 3: Kiểm chứng &#96;chooseStructure&#96; trên 6 bài toán thật của LabFlow.
+
+    console.log('&#92;n=== Step 4: Geo bonus — a sorted set in disguise + BYRADIUS vs BYBOX half-side trap ===');
+    // TODO 4:
+    // - Dùng GEOADD nạp 3 điểm vào &#96;labflow:campuses&#96;:
+    //   Hà Nội (105.8542, 21.0285, 'hanoi'), Đà Nẵng (108.2208, 16.0678, 'danang'), TP.HCM (106.6822, 10.7626, 'hcmc').
+    // - Kiểm TYPE (phải là 'zset'), OBJECT ENCODING ('listpack'), và ZSCORE 'hanoi' (geohash 52-bit &lt; 2^53).
+    // - Tính khoảng cách Hà Nội &lt;-&gt; Đà Nẵng bằng GEODIST ... km.
+    // - Chạy GEOSEARCH FROMMEMBER hanoi BYBOX 900 900 km ASC (chỉ có hanoi vì hộp cao 900 km, nửa cạnh 450 km,
+    //   Hà Nội–Đà Nẵng lệch bắc–nam ~551 km!) so với BYBOX 1400 1400 km ASC và BYRADIUS 700 km ASC WITHDIST.
+
+    console.log('&#92;n=== Step 5: Evicting stale Geo devices via companion last-seen sorted set ===');
+    const now = 1765000000000;
+    const cartsGeo = [
+      [105.5252, 21.0124, 'cart:01'],
+      [105.5260, 21.0130, 'cart:02'],
+      [105.5270, 21.0135, 'cart:03'],
+    ];
+    const cartsLastSeen = [
+      [now - 600000, 'cart:01'], // mất tín hiệu 10 phút trước
+      [now - 420000, 'cart:02'], // mất tín hiệu 7 phút trước
+      [now - 30000, 'cart:03'],  // mới báo 30 giây trước
+    ];
+    // TODO 5:
+    // - Nạp &#96;cartsGeo&#96; vào &#96;labflow:geo:carts&#96; (GEOADD) và &#96;cartsLastSeen&#96; vào &#96;labflow:geo:carts:seen&#96; (ZADD).
+    // - Với ngưỡng &#96;cutoff = now - 300000&#96; (5 phút), quét &#96;ZRANGE labflow:geo:carts:seen -inf cutoff BYSCORE&#96;
+    //   rồi dùng &#96;ZREM&#96; xoá các thiết bị cũ khỏi CẢ HAI khoá trong một pipeline.
+    // - Chứng minh &#96;ZCARD labflow:geo:carts === 1&#96; và chỉ còn &#96;'cart:03'&#96;.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-mystery-pr-audit.mjs &lt;&lt;'EOF'
+// Nhiệm vụ 6 (Bắt lỗi PR lúc 2 giờ sáng): 06-mystery-pr-audit.mjs
+// Cố tình KHÔNG ghi chú lỗi — hãy chạy, soi trạng thái Redis, tìm ra ĐỦ 4 nhóm lỗi âm thầm (ứng với 4 khối đánh số) rồi viết bản sửa!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function dispatchAndSearchPr(redis) {
+  // 1. Lấy việc từ hàng đợi và ghi nhật ký phòng
+  await redis.rpush('pr:queue:lending', 'loan:1', 'loan:2');
+  const job = await redis.lpop('pr:queue:lending');
+  // (giả sử tiến trình tắt ngang ngay lúc đang xử lý &#96;job&#96;)
+  for (let i = 1; i &lt;= 180; i++) {
+    await redis.lpush('pr:feed:lab', &#96;ev:&#36;{i}&#96;);
+  }
+
+  // 2. Lọc phòng đủ điều kiện rồi đếm thành viên
+  await redis.sadd('pr:tag:hdmi', 'room:A101', 'room:B201');
+  await redis.sadd('pr:tag:mic', 'room:A101', 'room:C301');
+  await redis.sinterstore('pr:tmp:eligible', 'pr:tag:hdmi', 'pr:tag:mic');
+  const eligible = await redis.smembers('pr:tmp:eligible');
+
+  // 3. Gợi ý gõ phòng và lưu mã đơn 64-bit làm điểm
+  await redis.zadd('pr:ac:rooms', 0, 'phong a101', 1, 'phong a102', 0, 'phong b201');
+  const upper = Buffer.concat([Buffer.from('[phong a', 'utf8'), Buffer.from([0xff])]);
+  const suggestions = await redis.call('ZRANGE', 'pr:ac:rooms', '[phong a', upper, 'BYLEX');
+  await redis.call('ZADD', 'pr:orders', '9007199254740993', 'ord:first');
+
+  // 4. Tìm cơ sở gần Hà Nội trong khoảng 700 km
+  await redis.geoadd('pr:sites', 105.8542, 21.0285, 'hanoi', 108.2208, 16.0678, 'danang');
+  const nearby = await redis.call('GEOSEARCH', 'pr:sites', 'FROMMEMBER', 'hanoi', 'BYBOX', 900, 900, 'km', 'ASC');
+
+  return { job, eligible, suggestions, nearby };
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    const res = await dispatchAndSearchPr(redis);
+    const feedLen = await redis.llen('pr:feed:lab');
+    const tmpTtl = await redis.ttl('pr:tmp:eligible');
+    const ordScore = await redis.zscore('pr:orders', 'ord:first');
+    console.log(&#96;PR output: &#36;{JSON.stringify(res)}&#96;);
+    console.log(&#96;Post-check: feedLen=&#36;{feedLen} tmpTtl=&#36;{tmpTtl} ordScore=&#36;{ordScore} queueLeft=&#36;{await redis.llen('pr:queue:lending')}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">List queues &amp; feed</span><span class="lz-d">Isolate <code>BLPOP</code>, build crash-safe <code>BLMOVE</code> + sweeper, cap feed with <code>LPUSH</code>+<code>LTRIM</code>.</span></div>
@@ -1950,6 +2633,689 @@ redis-cli GEOSEARCH labflow:campuses FROMMEMBER hanoi BYRADIUS 700 km ASC WITHDI
 ├── 04-zset-patterns-fixed.mjs       (Khung Nhiệm vụ 4 — TODO 1–4)
 ├── 05-choose-and-geo.mjs            (Khung Nhiệm vụ 5 — đo RAM 1:5:9, LPOS, chọn cấu trúc, Geo)
 └── 06-mystery-pr-audit.mjs          (PR bí ẩn Nhiệm vụ 6 — tự tìm 4 nhóm lỗi âm thầm, chứng minh và vá)</code></pre>
+
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) ngay bên trong thư mục <code>lab-redis-ch4/</code> vừa tạo ở trên. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-4 (10 tệp khởi đầu)
+# Chạy bên trong thư mục lab-redis-ch4/ vừa tạo ở trên
+
+cat &gt; 01-list-queue-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 1: 01-list-queue-buggy.mjs
+// Tái hiện 3 lỗi dùng List ở LabFlow:
+//   (1) LPOP làm mất việc khi worker sập giữa chừng
+//   (2) Dòng hoạt động quên LTRIM → list phình + phân trang sâu LRANGE / LINDEX chậm O(N)
+//   (3) Dùng chung một kết nối cho BLPOP và lệnh thường (kết nối bị bắt cóc)
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: LPOP loses job when worker crashes ===');
+    await redis.rpush('labflow:queue:reports', 'job:pdf-101', 'job:pdf-102', 'job:pdf-103');
+    const taken = await redis.lpop('labflow:queue:reports');
+    console.log(&#96;Worker took via LPOP: &#36;{taken}&#96;);
+    // Mô phỏng worker sập ngay trước khi xử lý xong
+    console.log('Worker crashed before finishing job:pdf-101!');
+    const remaining = await redis.lrange('labflow:queue:reports', 0, -1);
+    console.log(&#96;Remaining in queue: &#36;{JSON.stringify(remaining)} (job:pdf-101 is GONE forever)&#96;);
+
+    console.log('&#92;n=== Bug 2: Uncapped activity feed &amp; O(N) deep offset ===');
+    const pipe = redis.pipeline();
+    for (let base = 0; base &lt; 400000; base += 1000) {
+      const batch = [];
+      for (let j = 1; j &lt;= 1000; j++) batch.push(&#96;evt:&#36;{base + j}:checkin&#96;);
+      pipe.lpush('labflow:feed:A101', ...batch);
+    }
+    await pipe.exec();
+    const len = await redis.llen('labflow:feed:A101');
+    const enc = await redis.call('OBJECT', 'ENCODING', 'labflow:feed:A101');
+    const mem = await redis.call('MEMORY', 'USAGE', 'labflow:feed:A101');
+    console.log(&#96;Feed LLEN=&#36;{len} ENCODING=&#36;{enc} MEMORY_USAGE=&#36;{mem} bytes&#96;);
+
+    // Làm nóng 1 lần trước khi đo
+    await redis.lrange('labflow:feed:A101', 0, 19);
+    const tHead0 = performance.now();
+    for (let i = 0; i &lt; 30; i++) await redis.lrange('labflow:feed:A101', 0, 19);
+    const tHeadMs = (performance.now() - tHead0) / 30;
+
+    const tLrem0 = performance.now();
+    const removedMid = await redis.lrem('labflow:feed:A101', 1, 'evt:1:checkin');
+    const tLremMs = performance.now() - tLrem0;
+
+    const tAll0 = performance.now();
+    const allItems = await redis.lrange('labflow:feed:A101', 0, -1);
+    const tAllMs = performance.now() - tAll0;
+
+    console.log(&#96;Avg LRANGE 0..19 (head): &#36;{tHeadMs.toFixed(3)} ms | LREM tail (O(N), rm=&#36;{removedMid}): &#36;{tLremMs.toFixed(2)} ms | LRANGE 0 -1 (&#36;{allItems.length} items): &#36;{tAllMs.toFixed(2)} ms&#96;);
+
+    console.log('&#92;n=== Bug 3: Sharing one connection for BLPOP stalls ordinary commands ===');
+    const shared = new Redis({ host: '127.0.0.1', port: PORT });
+    try {
+      const t0 = performance.now();
+      // BLPOP đợi 1 giây trên khoá rỗng; lệnh PING trên CÙNG kết nối phải xếp hàng phía sau
+      const blpopPromise = shared.blpop('labflow:queue:empty', 1);
+      const pingPromise = shared.ping();
+      const [blpopRes, pingRes] = await Promise.all([blpopPromise, pingPromise]);
+      const elapsed = Math.round(performance.now() - t0);
+      console.log(&#96;Shared connection: BLPOP=&#36;{blpopRes} PING=&#36;{pingRes} waited ~&#36;{elapsed} ms (hijacked!)&#96;);
+    } finally {
+      await shared.quit();
+    }
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 01-list-queue-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 1: 01-list-queue-fixed.mjs
+// Hoàn thành TODO 1–4 rồi chạy: node 01-list-queue-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const producer = new Redis({ host: '127.0.0.1', port: PORT });
+  const blocker = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await producer.flushdb();
+
+    console.log('=== Step 1: Dedicated blocking connection + priority queues ===');
+    // TODO 1:
+    // - Dùng kết nối &#96;blocker&#96; riêng gọi &#96;blocker.blpop('labflow:q:urgent', 'labflow:q:normal', 2)&#96;
+    // - Trong khi &#96;blocker&#96; đang chờ (~100 ms sau), dùng &#96;producer&#96; kiểm &#96;INFO clients&#96; xem &#96;blocked_clients&#96;
+    //   và gọi &#96;producer.ping()&#96; để chứng minh máy chủ không bị chặn.
+    // - Đẩy 1 việc vào &#96;labflow:q:normal&#96;, rồi tiếp tục đẩy 1 việc vào &#96;labflow:q:urgent&#96; và 1 việc vào &#96;labflow:q:normal&#96;,
+    //   dùng &#96;blocker.blpop('labflow:q:urgent', 'labflow:q:normal', 2)&#96; để chứng minh &#96;urgent&#96; luôn thắng &#96;normal&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: Reliable queue with BLMOVE + lease-aware crash sweeper ===');
+    // TODO 2:
+    // - Dùng mốc &#96;now = 1765000000000&#96;.
+    // - Đẩy 3 việc ('job:pdf-101', 'job:pdf-102', 'job:pdf-103') vào &#96;labflow:q:jobs&#96; bằng RPUSH.
+    // - Worker 1 lấy 2 việc nguyên tử bằng &#96;blmove('labflow:q:jobs', 'labflow:processing:w1', 'LEFT', 'RIGHT', 2)&#96;
+    //   và ghi hạn thuê (lease) vào sorted set &#96;labflow:lease:w1&#96;:
+    //     * 'job:pdf-101' hết hạn 5 giây trước (&#96;now - 5000&#96;, giả lập kẹt quá hạn 60 giây)
+    //     * 'job:pdf-102' vẫn còn hạn 45 giây nữa (&#96;now + 45000&#96;, đang chạy bình thường)
+    // - Viết sweeper chỉ cứu việc đã quá hạn: quét &#96;ZRANGE labflow:lease:w1 -inf now BYSCORE&#96;,
+    //   với mỗi việc quá hạn thì &#96;LREM labflow:processing:w1 1 jobId&#96; (chỉ đẩy trả nếu gỡ được === 1),
+    //   đẩy về đầu &#96;labflow:q:jobs&#96; bằng &#96;LPUSH&#96;, và xoá khỏi &#96;labflow:lease:w1&#96; bằng &#96;ZREM&#96;.
+    //   (Chứng minh 'job:pdf-101' được cứu còn 'job:pdf-102' đang chạy không bị cướp!)
+    // - Worker 2 lấy lại 'job:pdf-101' bằng &#96;blmove&#96; vào &#96;labflow:processing:w2&#96;, xử lý xong thì gỡ bằng &#96;lrem&#96;.
+
+    console.log('&#92;n=== Step 3: Capped activity feed (LPUSH + LTRIM in one pipeline) ===');
+    // TODO 3:
+    // - Đẩy 250 sự kiện vào &#96;labflow:feed:A101&#96;, mỗi lượt gửi &#96;lpush&#96; + &#96;ltrim(key, 0, 99)&#96; trong một pipeline.
+    // - In LLEN (phải đúng 100), OBJECT ENCODING (100 mục ngắn vẫn dưới giới hạn 8 KB mặc định —
+    //   &#96;list-max-listpack-size = -2&#96; — của list nên còn là listpack), và 3 mục đầu của LRANGE 0 19.
+
+    console.log('&#92;n=== Step 4: Batch pop with LPOP count (Redis 6.2+) ===');
+    // TODO 4:
+    // - Đẩy 4 thông báo nhỏ không quan trọng vào &#96;labflow:q:batch&#96; và lấy ra 2 phần tử một lượt bằng &#96;lpop(key, 2)&#96;.
+  } finally {
+    await Promise.allSettled([blocker.quit(), producer.quit()]);
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-set-algebra-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 2: 02-set-algebra-buggy.mjs
+// Tái hiện 3 lỗi Set kinh điển ở LabFlow:
+//   (1) SMEMBERS kéo cả 80.000 phần tử về Node chỉ để kiểm 1 phần tử có tồn tại không (chặn server!)
+//   (2) Set chống trùng webhook vô hạn (không TTL từng mục) + SINTERSTORE tạo khoá tạm không có TTL
+//   (3) Nâng cấp mã hoá một chiều: intset -&gt; listpack -&gt; hashtable, xoá còn 3 mục vẫn mãi là hashtable
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: SMEMBERS on an 80k-member set blocks the server ===');
+    const pipe = redis.pipeline();
+    for (let i = 1; i &lt;= 80000; i++) pipe.sadd('labflow:devices:active', &#96;dev:&#36;{i}&#96;);
+    await pipe.exec();
+
+    const t0 = performance.now();
+    const all = await redis.smembers('labflow:devices:active');
+    const found = all.includes('dev:79999');
+    const smembersMs = (performance.now() - t0).toFixed(2);
+    console.log(&#96;SMEMBERS fetched &#36;{all.length} items to check 1 device: found=&#36;{found} in &#36;{smembersMs} ms&#96;);
+
+    console.log('&#92;n=== Bug 2: Unbounded seen:webhooks set &amp; immortal SINTERSTORE key ===');
+    const first = await redis.sadd('labflow:seen:webhooks', 'evt_9001');
+    const dup = await redis.sadd('labflow:seen:webhooks', 'evt_9001');
+    const seenTtl = await redis.ttl('labflow:seen:webhooks');
+    console.log(&#96;seen:webhooks SADD first=&#36;{first} dup=&#36;{dup} TTL=&#36;{seenTtl} (grows forever!)&#96;);
+
+    await redis.sadd('labflow:tag:oscilloscope', 'room:A101', 'room:A102', 'room:B201');
+    await redis.sadd('labflow:tag:ac-power', 'room:A101', 'room:B201', 'room:C301');
+    await redis.sinterstore('labflow:tmp:search:1', 'labflow:tag:oscilloscope', 'labflow:tag:ac-power');
+    const tmpTtl = await redis.ttl('labflow:tmp:search:1');
+    console.log(&#96;SINTERSTORE dest key TTL=&#36;{tmpTtl} (-1 = leaked forever unless EXPIRE is called!)&#96;);
+
+    console.log('&#92;n=== Bug 3: One-way encoding upgrade (hashtable never shrinks back) ===');
+    await redis.sadd('labflow:perm:tmp', '1', '2', '3');
+    const enc1 = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    await redis.sadd('labflow:perm:tmp', 'admin');
+    const enc2 = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    const bulk = [];
+    for (let i = 1; i &lt;= 200; i++) bulk.push(&#96;u:&#36;{i}&#96;);
+    await redis.sadd('labflow:perm:tmp', ...bulk);
+    const enc3 = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    await redis.srem('labflow:perm:tmp', ...bulk, 'admin');
+    const cardAfter = await redis.scard('labflow:perm:tmp');
+    const encAfter = await redis.call('OBJECT', 'ENCODING', 'labflow:perm:tmp');
+    console.log(&#96;Encodings: int=&#36;{enc1} -&gt; +string=&#36;{enc2} -&gt; +200=&#36;{enc3} -&gt; after SREM to &#36;{cardAfter} ints: STILL &#36;{encAfter}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 02-set-algebra-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 2: 02-set-algebra-fixed.mjs
+// Hoàn thành TODO 1–5 rồi chạy: node 02-set-algebra-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function scanSetAll(redis, key, count = 500) {
+  // TODO 2b: Dùng vòng lặp SSCAN với con trỏ bắt đầu từ '0' tới khi về '0',
+  // gom phần tử vào một Set JS để loại trùng lặp có thể phát sinh khi duyệt.
+  throw new Error('TODO 2b not implemented');
+}
+
+async function claimWebhookOnce(redis, eventId, ttlSeconds = 604800) {
+  // TODO 5: Thay set vô hạn &#96;seen:webhooks&#96; bằng khoá từng sự kiện có TTL:
+  // &#96;SET labflow:seen:evt:&lt;eventId&gt; 1 EX &lt;ttlSeconds&gt; NX&#96;
+  // Trả về true nếu lần đầu (OK), false nếu trùng (null).
+  throw new Error('TODO 5 not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Three encodings &amp; ~10x memory gap + rebuild ===');
+    // TODO 1:
+    // - Tạo 3 set:
+    //   &#96;s:intset&#96; gồm 500 số nguyên (1..500)
+    //   &#96;s:listpack&#96; gồm 50 chuỗi ngắn (&#96;role:1&#96;..&#96;role:50&#96;)
+    //   &#96;s:hashtable&#96; gồm 500 chuỗi (&#96;user:1&#96;..&#96;user:500&#96;)
+    // - In OBJECT ENCODING và MEMORY USAGE của cả 3, tính byte/phần tử giữa intset và hashtable.
+    // - Chứng minh tái tạo (DEL + SADD lại 3 số nguyên) đưa &#96;s:hashtable&#96; về lại &#96;intset&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: O(1) SISMEMBER, SMISMEMBER (6.2+) &amp; non-blocking SSCAN ===');
+    // TODO 2a:
+    // - Nạp 2.000 thiết bị vào &#96;labflow:devices:active&#96;.
+    // - Kiểm 1 thiết bị bằng SISMEMBER và kiểm 4 thiết bị cùng lúc bằng SMISMEMBER.
+    // - Gọi &#96;scanSetAll(redis, 'labflow:devices:active', 500)&#96; để đếm mà không dùng SMEMBERS.
+
+    console.log('&#92;n=== Step 3: Set algebra in Redis (SINTER, SDIFF, SUNION, SINTERCARD LIMIT, SINTERSTORE+TTL) ===');
+    // TODO 3:
+    // - Nạp 3 tập thẻ phòng: &#96;tag:oscilloscope&#96;, &#96;tag:ac-power&#96;, &#96;tag:maintenance&#96; và 2 tập toà &#96;bldg:alpha&#96;, &#96;bldg:beta&#96;.
+    // - Chạy SINTER, SDIFF, SUNION, &#96;SINTERCARD 2 tag:oscilloscope tag:ac-power LIMIT 1&#96;.
+    // - Chạy SINTERSTORE kèm EXPIRE 60 trong cùng một pipeline và kiểm TTL &gt; 0.
+
+    console.log('&#92;n=== Step 4: Random sampling (SRANDMEMBER +N/-N) vs atomic issue (SPOP) ===');
+    // TODO 4:
+    // - Nạp 4 mã ưu tiên vào &#96;labflow:vouchers:vip&#96;.
+    // - Gọi SRANDMEMBER với count = 3 (khác nhau, SCARD giữ nguyên 4),
+    //   SRANDMEMBER với count = -6 (có hoàn lại, cho phép lặp, dài đúng 6),
+    //   và SPOP với count = 1 (phát 1 lần duy nhất, SCARD còn 3).
+
+    console.log('&#92;n=== Step 5: Bounded webhook dedup via per-event TTL keys ===');
+    // TODO 5: Gọi &#96;claimWebhookOnce&#96; 2 lần cho 'evt_9001' và kiểm TTL của khoá &#96;labflow:seen:evt:evt_9001&#96;.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-zset-leaderboard-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 3: 03-zset-leaderboard-buggy.mjs
+// Tái hiện 3 lỗi Sorted Set kinh điển ở LabFlow:
+//   (1) Cuộc đua đọc-so-ghi (ZSCORE -&gt; so trong Node -&gt; ZADD) làm điểm thấp đè điểm cao
+//   (2) Lưu ID snowflake 64-bit làm score bị làm tròn âm thầm vì double IEEE-754 chỉ chính xác tới 2^53
+//   (3) Cộng tiền thưởng bằng ZINCRBY trên số thập phân 0.1 gây trôi dạt số thực
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Read-compare-write race overwrites high score with lower score ===');
+    await redis.zadd('labflow:lb:bug', 1500, 'student:an');
+
+    async function naiveUpdateHighScore(newScore, delayMs) {
+      const cur = Number((await redis.zscore('labflow:lb:bug', 'student:an')) ?? -Infinity);
+      if (newScore &gt; cur) {
+        await sleep(delayMs); // mô phỏng độ trễ mạng / xử lý giữa hai máy chủ Node
+        await redis.zadd('labflow:lb:bug', newScore, 'student:an');
+      }
+    }
+    // Hai server cùng đọc được 1500; server A có 2400 ghi trước, server B có 1800 ghi sau -&gt; 1800 thắng!
+    await Promise.all([
+      naiveUpdateHighScore(2400, 10),
+      naiveUpdateHighScore(1800, 60),
+    ]);
+    const finalBugScore = await redis.zscore('labflow:lb:bug', 'student:an');
+    console.log(&#96;Submitted 2400 and 1800 concurrently -&gt; stored=&#36;{finalBugScore} (expected 2400, lost high score!)&#96;);
+
+    console.log('&#92;n=== Bug 2: 64-bit snowflake ID silently rounded in IEEE-754 double ===');
+    await redis.call('ZADD', 'labflow:snowflakes', '9007199254740993', 'req:A', '9007199254740994', 'req:B');
+    const scoreA = await redis.zscore('labflow:snowflakes', 'req:A');
+    const scoreB = await redis.zscore('labflow:snowflakes', 'req:B');
+    console.log(&#96;Input 9007199254740993 -&gt; stored=&#36;{scoreA} (silently rounded to 2^53!)&#96;);
+    console.log(&#96;Input 9007199254740994 -&gt; stored=&#36;{scoreB}&#96;);
+
+    console.log('&#92;n=== Bug 3: Floating-point drift when accumulating money with ZINCRBY ===');
+    for (let i = 0; i &lt; 10; i++) {
+      await redis.zincrby('labflow:reward:usd', 0.1, 'student:an');
+    }
+    const drifted = await redis.zscore('labflow:reward:usd', 'student:an');
+    console.log(&#96;10 x ZINCRBY 0.1 -&gt; stored=&#36;{drifted} (exact 1.0 expected, binary float drifted!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 03-zset-leaderboard-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 3: 03-zset-leaderboard-fixed.mjs
+// Hoàn thành TODO 1–5 rồi chạy: node 03-zset-leaderboard-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function encodeTieBreakScore(points, reachedUnixSec) {
+  // TODO 3: Ghép điểm (&#96;points&#96;) và thời điểm đảo ngược (reachedUnixSec nhỏ hơn -&gt; phần phụ lớn hơn)
+  // vào một số nguyên an toàn &lt;= 2^53 (9_007_199_254_740_991), sao cho điểm cao hơn luôn đứng trên
+  // và bằng điểm thì ai đạt TRƯỚC đứng trên. Kiểm tra an toàn bằng &#96;Number.isSafeInteger(score)&#96;.
+  throw new Error('TODO 3 not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Race-free high score with ZADD GT CH (+ NX, XX, LT, INCR) ===');
+    // TODO 1:
+    // - Đặt điểm khởi đầu bằng &#96;ZADD labflow:lb:s1 NX 1500 student:an&#96;.
+    // - Thử ghi đè bằng &#96;ZADD ... NX 9999 student:an&#96; (phải trả 0, điểm vẫn 1500).
+    // - Chạy 20 cập nhật đồng thời (từ 1600 tới 3500 theo thứ tự xáo trộn) bằng &#96;ZADD key GT CH &lt;score&gt; student:an&#96;.
+    // - Chứng minh điểm cuối cùng LUÔN là 3500, thử hạ xuống 2000 bằng &#96;XX GT CH&#96; trả về 0, rồi cộng 50 bằng &#96;XX INCR&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: Leaderboard screen (Top 5, ZREVRANK WITHSCORE, aroundMe, ZREMRANGEBYRANK cap) ===');
+    const players = [
+      [1100, 'st:01'], [1250, 'st:02'], [1400, 'st:03'], [1550, 'st:04'],
+      [1700, 'st:05'], [1850, 'st:06'], [2000, 'st:07'], [2150, 'st:08'],
+      [2300, 'st:09'], [2450, 'st:10'], [2600, 'st:11'], [2750, 'st:12'],
+    ];
+    // TODO 2:
+    // - Nạp lần lượt 12 sinh viên trong &#96;players&#96; vào &#96;labflow:lb:top&#96;, mỗi lượt cắt trần giữ top 10 bằng &#96;ZREMRANGEBYRANK key 0 -11&#96;.
+    // - Lấy top 5 bằng &#96;ZRANGE labflow:lb:top 0 4 REV WITHSCORES&#96;.
+    // - Lấy hạng + điểm của &#96;st:06&#96; bằng &#96;ZREVRANK labflow:lb:top st:06 WITHSCORE&#96; (7.2+), cộng 1 thành hạng 1-based.
+    // - Lấy lát cắt "những người quanh tôi" (2 trên + mình + 2 dưới) và kiểm chứng &#96;st:ghost&#96; trả null.
+
+    console.log('&#92;n=== Step 3: Tie-breaking — default lexicographical vs first-to-reach composite score ===');
+    // TODO 3:
+    // - Chứng minh bằng điểm mặc định: &#96;student:an&#96; và &#96;student:binh&#96; cùng 2000 điểm -&gt; &#96;ZRANGE ... REV&#96; xếp &#96;binh&#96; trước &#96;an&#96;
+    //   (vì REV đảo ngược thứ tự byte: "binh" &gt; "an"!).
+    // - Dùng &#96;encodeTieBreakScore&#96; sao cho &#96;student:an&#96; đạt 2000 lúc t=1760001000 đứng TRƯỚC &#96;student:binh&#96; đạt 2000 lúc t=1760001050.
+
+    console.log('&#92;n=== Step 4: Unified ZRANGE (BYSCORE, exclusive (, REV LIMIT, ZCOUNT) &amp; ZUNIONSTORE WEIGHTS + TTL ===');
+    const week1 = [[100, 'st:06'], [200, 'st:09']];
+    const week2 = [[150, 'st:06'], [80, 'st:12']];
+    // TODO 4:
+    // - Trên &#96;labflow:lb:top&#96;, chạy hai lệnh ZRANGE hợp nhất:
+    //     1) &#96;ZRANGE labflow:lb:top (1850 +inf BYSCORE&#96; (đầu mút mở dưới)
+    //     2) &#96;ZRANGE labflow:lb:top 2500 -inf BYSCORE REV LIMIT 0 2&#96; (nhớ đầu mút cao trước khi có REV!)
+    //   và đếm &#96;ZCOUNT labflow:lb:top 1500 2300&#96;.
+    // - Nạp &#96;week1&#96; vào &#96;labflow:lb:w1&#96; và &#96;week2&#96; vào &#96;labflow:lb:w2&#96;, rồi gộp vào &#96;labflow:lb:combined&#96; bằng
+    //   &#96;ZUNIONSTORE labflow:lb:combined 2 labflow:lb:w1 labflow:lb:w2 WEIGHTS 0.5 1 AGGREGATE SUM&#96;
+    //   kèm &#96;EXPIRE labflow:lb:combined 3600&#96; trong pipeline.
+
+    console.log('&#92;n=== Step 5: Safe 64-bit IDs (in member, ms in score) &amp; integer cents/VND ===');
+    // TODO 5:
+    // - Lưu ID 64-bit &#96;'9007199254740993'&#96; và &#96;'9007199254740994'&#96; vào &#96;member&#96;, mốc &#96;tsMs = 1765000000123&#96; (và &#96;tsMs + 1&#96;) vào &#96;score&#96;.
+    // - Cộng 10 lần 10 cents (số nguyên) bằng &#96;ZINCRBY&#96; -&gt; chính xác 100 cents (= &#36;1.00, không trôi dạt).
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-zset-patterns-buggy.mjs &lt;&lt;'EOF'
+// Sự cố Nhiệm vụ 4: 04-zset-patterns-buggy.mjs
+// Tái hiện 3 lỗi âm thầm ở các khuôn mẫu Sorted Set:
+//   (1) Bộ hẹn giờ không dùng ZREM để nhận việc nguyên tử -&gt; nhiều worker chạy trùng cùng 1 job
+//   (2) Cửa sổ trượt dùng chính timestamp &#96;now&#96; làm member (mất request cùng mili giây) và quên EXPIRE
+//   (3) Gợi ý gõ BYLEX bị lẫn 1 mục có score=1 (thay vì 0) + chữ hoa -&gt; trả thiếu/sai âm thầm không lỗi!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Bug 1: Delayed scheduler without ZREM claim runs the same job twice ===');
+    const now = 1765000000000;
+    await redis.zadd('labflow:sched:bug', now - 1000, 'remind:return-oscilloscope-42');
+
+    // Hai worker cùng thăm dò ZRANGE BYSCORE mà không dùng ZREM === 1 làm khoá nhận việc
+    const [w1Due, w2Due] = await Promise.all([
+      redis.call('ZRANGE', 'labflow:sched:bug', '-inf', now, 'BYSCORE', 'LIMIT', 0, 10),
+      redis.call('ZRANGE', 'labflow:sched:bug', '-inf', now, 'BYSCORE', 'LIMIT', 0, 10),
+    ]);
+    console.log(&#96;Worker-1 saw: &#36;{JSON.stringify(w1Due)} | Worker-2 saw: &#36;{JSON.stringify(w2Due)} -&gt; BOTH send duplicate email!&#96;);
+
+    console.log('&#92;n=== Bug 2: Sliding window overwrites same-ms requests &amp; leaks empty key ===');
+    const sameMs = 1765000050000;
+    for (let i = 0; i &lt; 5; i++) {
+      // LỖI: member chỉ là chuỗi &#96;&#36;{sameMs}&#96; -&gt; 5 request cùng mili giây đè thành 1!
+      await redis.zadd('labflow:rl:bug:u1', sameMs, String(sameMs));
+    }
+    const buggyCount = await redis.zcard('labflow:rl:bug:u1');
+    const buggyTtl = await redis.ttl('labflow:rl:bug:u1');
+    console.log(&#96;5 requests at same ms -&gt; ZCARD=&#36;{buggyCount} (lost 4!) | TTL=&#36;{buggyTtl} (leaked forever!)&#96;);
+
+    console.log('&#92;n=== Bug 3: Non-zero score &amp; unnormalized case silently corrupt ZRANGE BYLEX ===');
+    await redis.zadd(
+      'labflow:ac:bug',
+      0, 'phong a101',
+      0, 'phong a102',
+      1, 'phong a103',     // LỖI: đồng nghiệp lỡ truyền điểm 1 thay vì 0!
+      0, 'Phong a104',     // LỖI: chữ P viết hoa (0x50 &lt; 0x70) nằm xa 'p'!
+      0, 'phong b201',
+    );
+    const maxBound = Buffer.concat([Buffer.from('[phong a', 'utf8'), Buffer.from([0xff])]);
+    const buggySuggest = await redis.call('ZRANGE', 'labflow:ac:bug', '[phong a', maxBound, 'BYLEX');
+    console.log(&#96;Prefix "phong a" returned: &#36;{JSON.stringify(buggySuggest)} (missed phong a103 &amp; Phong a104 with ZERO errors!)&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 04-zset-patterns-fixed.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 4: 04-zset-patterns-fixed.mjs
+// Hoàn thành TODO 1–4 rồi chạy: node 04-zset-patterns-fixed.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function normalizeTerm(label) {
+  // Chuẩn hoá tiếng Việt không dấu, chữ thường, giữ nhãn hiển thị sau dấu '|'
+  const norm = label
+    .normalize('NFD')
+    .replace(/[&#92;u0300-&#92;u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase()
+    .trim();
+  return &#96;&#36;{norm}|&#36;{label}&#96;;
+}
+
+async function addAutocompleteItem(redis, key, label, score = 0) {
+  // TODO 4a: Từ chối ngay nếu score !== 0 (bảo vệ bất biến của ZRANGE BYLEX),
+  // rồi ghi &#96;ZADD key 0 &lt;normalizeTerm(label)&gt;&#96;.
+  throw new Error('TODO 4a not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Delayed job scheduler with atomic ZREM claim ===');
+    const now = 1765000000000;
+    const scheduledJobs = [
+      [now - 5000, 'remind:oscilloscope-42'],
+      [now - 1000, 'remind:arduino-kit-17'],
+      [now - 2000, 'remind:cancelled-99'],
+      [now + 60000, 'remind:future-room-B201'],
+    ];
+    // TODO 1:
+    // - Nạp 4 việc trong &#96;scheduledJobs&#96; vào &#96;labflow:jobs:scheduled&#96;, rồi huỷ &#96;'remind:cancelled-99'&#96; bằng &#96;ZREM&#96;.
+    // - Cho 10 worker song song cùng đọc &#96;ZRANGE labflow:jobs:scheduled -inf now BYSCORE LIMIT 0 10&#96;,
+    //   rồi từng worker gọi &#96;ZREM&#96; để giành việc; chỉ worker nhận lại 1 mới đẩy sang &#96;RPUSH labflow:q:reminders&#96;.
+    // - Chứng minh tổng số lần nhận thành công đúng bằng 2 và &#96;labflow:jobs:scheduled&#96; còn đúng &#96;'remind:future-room-B201'&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: Sliding window counter (unique member + prune-before-count + TTL) ===');
+    // TODO 2:
+    // - Cài cửa sổ trượt 60_000 ms trên &#96;labflow:rl:u42&#96;:
+    //   1) Ghi 2 request cũ lúc &#96;now - 90_000&#96; và &#96;now - 70_000&#96; (member &#96;&#36;{ts}-&#36;{seq}&#96;).
+    //   2) Ghi 5 request mới cùng 1 mili giây &#96;now&#96; với hậu tố duy nhất &#96;&#36;{now}-&#36;{seq}&#96;.
+    //   3) Trong 1 pipeline: &#96;ZREMRANGEBYSCORE key -inf (&#36;{now - 60000}&#96;, &#96;ZCARD key&#96;, &#96;EXPIRE key 120&#96;.
+    // - Chứng minh 2 request cũ bị quét sạch, ZCARD === 5, và TTL &gt; 0.
+
+    console.log('&#92;n=== Step 3: Secondary index (deposit price range &amp; newest bookings) ===');
+    const deposits = [
+      [50000, 'eq:hdmi-cable'],
+      [150000, 'eq:arduino-uno'],
+      [300000, 'eq:raspberry-pi5'],
+      [450000, 'eq:logic-analyzer'],
+      [900000, 'eq:oscilloscope-pro'],
+    ];
+    const bookings = [
+      [now - 30000, 'bk:101'],
+      [now - 10000, 'bk:102'],
+      [now - 1000, 'bk:103'],
+    ];
+    // TODO 3:
+    // - Nạp &#96;deposits&#96; vào &#96;labflow:idx:deposit&#96;, truy vấn khoảng &#96;100000..500000&#96; bằng
+    //   &#96;ZRANGE labflow:idx:deposit 100000 500000 BYSCORE LIMIT 0 20&#96; và tổng bằng &#96;ZCOUNT&#96;.
+    // - Nạp &#96;bookings&#96; vào &#96;labflow:idx:bookings:new&#96; và đọc 2 đơn mới nhất bằng
+    //   &#96;ZRANGE labflow:idx:bookings:new +inf -inf BYSCORE REV LIMIT 0 2&#96;.
+
+    console.log('&#92;n=== Step 4: Normalized ZRANGE BYLEX autocomplete with score=0 guard ===');
+    const rooms = ['Phòng A101', 'Phòng A102', 'Phòng A103', 'Phòng A104', 'Phòng B201'];
+    // TODO 4b:
+    // - Gọi &#96;addAutocompleteItem&#96; nạp 5 phòng trong &#96;rooms&#96; vào &#96;labflow:ac:rooms&#96;.
+    // - Xác nhận gọi &#96;addAutocompleteItem(redis, 'labflow:ac:rooms', 'Phòng C301', 1)&#96; bị từ chối bằng Error.
+    // - Truy vấn tiền tố &#96;'phong a'&#96; bằng &#96;ZRANGE key '[phong a' &lt;Buffer('[phong a' + 0xff)&gt; BYLEX LIMIT 0 10&#96;
+    //   và đếm tổng bằng &#96;ZLEXCOUNT&#96;.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 05-choose-and-geo.mjs &lt;&lt;'EOF'
+// Khung khởi đầu Nhiệm vụ 5: 05-choose-and-geo.mjs
+// Hoàn thành TODO 1–5 rồi chạy: node 05-choose-and-geo.mjs
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+function chooseStructure(requirement) {
+  // TODO 3: Trả về một trong: 'list' | 'set' | 'zset' | 'stream' | 'hll' | 'hash'
+  // Dựa trên câu hỏi của ứng dụng (Bài 4.5), KHÔNG dựa trên hình dạng dữ liệu:
+  //   - needsAckAndReplay -&gt; 'stream'
+  //   - exactCountNotNeeded &amp;&amp; scaleMillions -&gt; 'hll'
+  //   - objectFieldUpdates -&gt; 'hash'
+  //   - needsOrderOrRangeOrRank -&gt; 'zset'
+  //   - needsMembershipOrAlgebra -&gt; 'set'
+  //   - needsDuplicatesOrFifo -&gt; 'list'
+  throw new Error('TODO 3 not implemented');
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+
+    console.log('=== Step 1: Same 30,000 events across List, Set, Sorted Set (1 : 5 : 9 RAM proof) ===');
+    // TODO 1:
+    // - Nạp 30.000 sự kiện &#96;evt:0&#96;..&#96;evt:29999&#96; vào 3 khoá:
+    //   &#96;ev:list&#96; (RPUSH), &#96;ev:set&#96; (SADD), &#96;ev:zset&#96; (ZADD với score = 1765000000 + i) bằng pipeline.
+    // - In OBJECT ENCODING, MEMORY USAGE, byte/phần tử và tỉ lệ so với &#96;ev:list&#96;.
+    throw new Error('TODO 1 not implemented');
+
+    console.log('&#92;n=== Step 2: O(1) &amp; O(log N) vs the O(N) LPOS trap on 30,000 items ===');
+    // TODO 2:
+    // - Gửi 1.000 lượt mỗi lệnh trong MỘT pipeline (khử nhiễu thời gian vòng mạng RTT) để tìm phần tử cuối &#96;evt:29999&#96;:
+    //   SISMEMBER ev:set evt:29999 (O(1))
+    //   ZSCORE    ev:zset evt:29999 (O(1))
+    //   ZRANK     ev:zset evt:29999 (O(log N))
+    //   LPOS      ev:list evt:29999 (O(N) — đi bộ hết 30.000 phần tử!)
+    // - In tổng thời gian (ms) của 1.000 lượt cho cả 4 lệnh và tỉ lệ &#96;LPOS / SISMEMBER&#96;.
+
+    console.log('&#92;n=== Step 3: Decision matrix — choose by the question you ask ===');
+    // TODO 3: Kiểm chứng &#96;chooseStructure&#96; trên 6 bài toán thật của LabFlow.
+
+    console.log('&#92;n=== Step 4: Geo bonus — a sorted set in disguise + BYRADIUS vs BYBOX half-side trap ===');
+    // TODO 4:
+    // - Dùng GEOADD nạp 3 điểm vào &#96;labflow:campuses&#96;:
+    //   Hà Nội (105.8542, 21.0285, 'hanoi'), Đà Nẵng (108.2208, 16.0678, 'danang'), TP.HCM (106.6822, 10.7626, 'hcmc').
+    // - Kiểm TYPE (phải là 'zset'), OBJECT ENCODING ('listpack'), và ZSCORE 'hanoi' (geohash 52-bit &lt; 2^53).
+    // - Tính khoảng cách Hà Nội &lt;-&gt; Đà Nẵng bằng GEODIST ... km.
+    // - Chạy GEOSEARCH FROMMEMBER hanoi BYBOX 900 900 km ASC (chỉ có hanoi vì hộp cao 900 km, nửa cạnh 450 km,
+    //   Hà Nội–Đà Nẵng lệch bắc–nam ~551 km!) so với BYBOX 1400 1400 km ASC và BYRADIUS 700 km ASC WITHDIST.
+
+    console.log('&#92;n=== Step 5: Evicting stale Geo devices via companion last-seen sorted set ===');
+    const now = 1765000000000;
+    const cartsGeo = [
+      [105.5252, 21.0124, 'cart:01'],
+      [105.5260, 21.0130, 'cart:02'],
+      [105.5270, 21.0135, 'cart:03'],
+    ];
+    const cartsLastSeen = [
+      [now - 600000, 'cart:01'], // mất tín hiệu 10 phút trước
+      [now - 420000, 'cart:02'], // mất tín hiệu 7 phút trước
+      [now - 30000, 'cart:03'],  // mới báo 30 giây trước
+    ];
+    // TODO 5:
+    // - Nạp &#96;cartsGeo&#96; vào &#96;labflow:geo:carts&#96; (GEOADD) và &#96;cartsLastSeen&#96; vào &#96;labflow:geo:carts:seen&#96; (ZADD).
+    // - Với ngưỡng &#96;cutoff = now - 300000&#96; (5 phút), quét &#96;ZRANGE labflow:geo:carts:seen -inf cutoff BYSCORE&#96;
+    //   rồi dùng &#96;ZREM&#96; xoá các thiết bị cũ khỏi CẢ HAI khoá trong một pipeline.
+    // - Chứng minh &#96;ZCARD labflow:geo:carts === 1&#96; và chỉ còn &#96;'cart:03'&#96;.
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF
+
+cat &gt; 06-mystery-pr-audit.mjs &lt;&lt;'EOF'
+// Nhiệm vụ 6 (Bắt lỗi PR lúc 2 giờ sáng): 06-mystery-pr-audit.mjs
+// Cố tình KHÔNG ghi chú lỗi — hãy chạy, soi trạng thái Redis, tìm ra ĐỦ 4 nhóm lỗi âm thầm (ứng với 4 khối đánh số) rồi viết bản sửa!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT ?? 6379);
+
+async function dispatchAndSearchPr(redis) {
+  // 1. Lấy việc từ hàng đợi và ghi nhật ký phòng
+  await redis.rpush('pr:queue:lending', 'loan:1', 'loan:2');
+  const job = await redis.lpop('pr:queue:lending');
+  // (giả sử tiến trình tắt ngang ngay lúc đang xử lý &#96;job&#96;)
+  for (let i = 1; i &lt;= 180; i++) {
+    await redis.lpush('pr:feed:lab', &#96;ev:&#36;{i}&#96;);
+  }
+
+  // 2. Lọc phòng đủ điều kiện rồi đếm thành viên
+  await redis.sadd('pr:tag:hdmi', 'room:A101', 'room:B201');
+  await redis.sadd('pr:tag:mic', 'room:A101', 'room:C301');
+  await redis.sinterstore('pr:tmp:eligible', 'pr:tag:hdmi', 'pr:tag:mic');
+  const eligible = await redis.smembers('pr:tmp:eligible');
+
+  // 3. Gợi ý gõ phòng và lưu mã đơn 64-bit làm điểm
+  await redis.zadd('pr:ac:rooms', 0, 'phong a101', 1, 'phong a102', 0, 'phong b201');
+  const upper = Buffer.concat([Buffer.from('[phong a', 'utf8'), Buffer.from([0xff])]);
+  const suggestions = await redis.call('ZRANGE', 'pr:ac:rooms', '[phong a', upper, 'BYLEX');
+  await redis.call('ZADD', 'pr:orders', '9007199254740993', 'ord:first');
+
+  // 4. Tìm cơ sở gần Hà Nội trong khoảng 700 km
+  await redis.geoadd('pr:sites', 105.8542, 21.0285, 'hanoi', 108.2208, 16.0678, 'danang');
+  const nearby = await redis.call('GEOSEARCH', 'pr:sites', 'FROMMEMBER', 'hanoi', 'BYBOX', 900, 900, 'km', 'ASC');
+
+  return { job, eligible, suggestions, nearby };
+}
+
+async function main() {
+  const redis = new Redis({ host: '127.0.0.1', port: PORT });
+  try {
+    await redis.flushdb();
+    const res = await dispatchAndSearchPr(redis);
+    const feedLen = await redis.llen('pr:feed:lab');
+    const tmpTtl = await redis.ttl('pr:tmp:eligible');
+    const ordScore = await redis.zscore('pr:orders', 'ord:first');
+    console.log(&#96;PR output: &#36;{JSON.stringify(res)}&#96;);
+    console.log(&#96;Post-check: feedLen=&#36;{feedLen} tmpTtl=&#36;{tmpTtl} ordScore=&#36;{ordScore} queueLeft=&#36;{await redis.llen('pr:queue:lending')}&#96;);
+  } finally {
+    await redis.quit();
+  }
+}
+
+main().catch((err) =&gt; {
+  console.error(err);
+  process.exit(1);
+});
+EOF</code></pre>
+
+
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Hàng đợi &amp; dòng tin</span><span class="lz-d">Tách <code>BLPOP</code>, dựng <code>BLMOVE</code> + sweeper chống mất việc, chốt trần <code>LPUSH</code>+<code>LTRIM</code>.</span></div>

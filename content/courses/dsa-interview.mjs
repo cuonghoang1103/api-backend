@@ -15,6 +15,7 @@ import s08 from './dsa-interview/s08-quay-lui.mjs';
 import s09 from './dsa-interview/s09-quy-hoach-dong.mjs';
 import s10 from './dsa-interview/s10-the-hien.mjs';
 import s11 from './dsa-interview/s11-phong-van-thu.mjs';
+import { themLab } from './dsa-interview/_lab-bo-sung.mjs';
 
 const KHOA = {
   category: { slug: 'languages', name: 'Ngôn ngữ lập trình', icon: 'Code2', sortOrder: 0 },
@@ -127,6 +128,6 @@ function ghep(k, m) {
   }) };
 }
 
-KHOA.sections = khung('dsa', KHUNG).map((k, i) => ghep(k, SOAN[i]));
+KHOA.sections = themLab(khung('dsa', KHUNG).map((k, i) => ghep(k, SOAN[i])));
 
 export default KHOA;

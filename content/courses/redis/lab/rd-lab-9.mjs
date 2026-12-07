@@ -1,7 +1,7 @@
 /**
  * redis — 🧪 Lab 9 — LabFlow Redis memory, eviction, RDB/AOF & disaster restore / 🧪 Lab 9 — Bộ nhớ, đẩy khoá, RDB/AOF và khôi phục Redis cho LabFlow
  * BỔ SUNG LAB (06/12/2026): soạn Gemini (agy) theo scratchpad agy-a-lab-redis/BRIEF.md · máy đo kiem.mjs (output đối chiếu lần chạy thật,
- * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-9.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T14:44.
+ * khung mục LAB/DA, rubric = 10, URL 200, link bài có thật) · soát chuyên môn (Claude/Gemini, soat/rd-lab-9.v*.md). Ghép bằng ghep-lab.mjs 2026-12-06T20:49.
  * Mã khởi đầu + lời giải chạy thật: scratchpad agy-a-lab-redis/chay/rd-lab-9/. SINH LẠI bằng ghep-lab.mjs — sửa tay ở đây sẽ bị ghi đè.
  */
 export default {
@@ -59,7 +59,7 @@ export default {
 
 <h3>🧰 Setup</h3>
 <p><strong>Prerequisites:</strong> Node.js 22+ (runs <code>.mjs</code> natively), <code>ioredis</code> installed, and Redis 7.4+ (<code>redis-server</code>, <code>redis-cli</code>, <code>redis-benchmark</code>, <code>redis-check-rdb</code>, <code>redis-check-aof</code>). All outputs in this lab were measured on the authoring machine (<strong>macOS arm64, Node v26.8.1, Redis 8.2.2, ioredis 5.11.1</strong>) — absolute byte counts, millisecond timings, and req/s on your machine will differ.</p>
-<p><strong>Port &amp; temp-server helper note:</strong> Tasks 1 and 2 connect to an external Redis via <code>REDIS_PORT</code> (default <code>6379</code>; we strongly recommend port <code>6391</code> on a disposable instance). Tasks 3 and 4 (plus <code>05-restore-buggy.mjs</code>) import <code>batRedisTam(port, extraArgs)</code> from the shared repo helper <code>cong-cu/redis-tam.mjs</code>: it spawns an isolated temporary <code>redis-server</code> on <code>127.0.0.1:&lt;port&gt;</code> with any extra flags (for example <code>['--dir', WORK, '--appendonly', 'yes']</code>) and returns <code>{ port, tat }</code> so you can call <code>await srv.tat()</code> in <code>finally</code> to stop it cleanly. Tasks 5 (<code>05-restore-fixed.mjs</code>) and 6 (<code>06-incident-audit.mjs</code>) include built-in <code>startWithConf</code>/<code>stopProc</code> helpers so they can boot and restart against a temporary <code>redis.conf</code> file without ever touching your main Redis.</p>
+<p><strong>Port &amp; temp-server helper note:</strong> Tasks 1 and 2 connect to an external Redis via <code>REDIS_PORT</code> (default <code>6379</code>; we strongly recommend port <code>6391</code> on a disposable instance). Tasks 3 and 4 (plus <code>05-restore-buggy.mjs</code>) import <code>batRedisTam(port, extraArgs)</code> from the shared helper <code>cong-cu/redis-tam.mjs</code> (written by the 📦 block below): it spawns an isolated temporary <code>redis-server</code> on <code>127.0.0.1:&lt;port&gt;</code> with any extra flags (for example <code>['--dir', WORK, '--appendonly', 'yes']</code>) and returns <code>{ port, tat }</code> so you can call <code>await srv.tat()</code> in <code>finally</code> to stop it cleanly. Tasks 5 (<code>05-restore-fixed.mjs</code>) and 6 (<code>06-incident-audit.mjs</code>) include built-in <code>startWithConf</code>/<code>stopProc</code> helpers so they can boot and restart against a temporary <code>redis.conf</code> file without ever touching your main Redis.</p>
 
 <div class="callout danger">
   <p><strong>WARNING — Use a disposable Redis for Tasks 1 &amp; 2 ONLY!</strong> All four Task 1–2 scripts (<code>01-*</code>, <code>02-*</code>) call <code>FLUSHDB</code> at startup and in <code>finally</code>, and Task 2 also changes <code>maxmemory</code> (<code>3mb</code> &rarr; <code>0</code>) and <code>maxmemory-policy</code> (<code>noeviction</code>). <strong>Never point them at a Redis server that holds data or config from Labs 1–8 or any real project.</strong> Always spin up a throwaway instance on a dedicated port (for example <code>redis-server --port 6391 --save "" --appendonly no</code> or a fresh <code>lab9-redis</code> Docker container on port <code>6391</code>) and pass <code>REDIS_PORT=6391</code>.</p>
@@ -75,7 +75,1044 @@ redis-cli -p 6391 PING
 redis-server --version
 node -v</code></pre>
 
-<p><strong>Workspace &amp; helper tree</strong> (repo root containing <code>cong-cu/</code> and <code>chay/rd-lab-9/</code>):</p>
+<p><strong>📦 Create the complete starter kit with one block.</strong> This web lesson has no downloadable attachment — the block below <em>is</em> the starter kit. Paste it into a terminal (macOS/Linux, or WSL2/Git Bash on Windows) from any folder — it creates <code>lab-redis-ch9/</code>, moves into it, and every later command in this lab runs from there. It writes every starter file byte-for-byte identical to the copy the authors ran to measure the outputs in this lab:</p>
+<pre><code class="language-bash"># 📦 Recreate the complete rd-lab-9 starter kit (11 starter files + 1 shared helper)
+mkdir -p lab-redis-ch9 &amp;&amp; cd lab-redis-ch9
+mkdir -p chay/rd-lab-9/khoi-dau cong-cu
+
+cat &gt; package.json &lt;&lt;'EOF'
+{
+  "name": "lab-redis-ch9",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ioredis": "5.11.1"
+  }
+}
+EOF
+
+cat &gt; cong-cu/redis-tam.mjs &lt;&lt;'EOF'
+// cong-cu/redis-tam.mjs — bật một redis-server TẠM (chỉ 127.0.0.1, không lưu đĩa) cho demo, tắt khi xong.
+//   import { batRedisTam } from '../../cong-cu/redis-tam.mjs';
+//   const r = await batRedisTam(18610);            // cổng trong dải của khoá
+//   const connection = { host: '127.0.0.1', port: r.port, maxRetriesPerRequest: null };   // BullMQ Worker BẮT BUỘC maxRetriesPerRequest: null
+//   … demo …
+//   await r.tat();                                  // LUÔN tắt (đặt trong finally)
+// Tham số thêm: batRedisTam(cong, ['--maxmemory', '2mb', '--maxmemory-policy', 'noeviction']) để demo bộ nhớ/chính sách đẩy khoá.
+import { spawn } from 'node:child_process';
+import net from 'node:net';
+export async function batRedisTam(port, them = []) {
+  const p = spawn('redis-server', ['--port', String(port), '--bind', '127.0.0.1', '--save', '', '--appendonly', 'no', '--protected-mode', 'yes', ...them], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = ''; p.stdout.on('data', (d) =&gt; (log += d)); p.stderr.on('data', (d) =&gt; (log += d));
+  const han = Date.now() + 5000;
+  for (;;) {
+    const ok = await new Promise((r) =&gt; { const c = net.connect(port, '127.0.0.1', () =&gt; { c.destroy(); r(true); }); c.on('error', (e) =&gt; r(e.code)); });
+    if (ok === true) break;
+    if (ok === 'EPERM') { p.kill(); throw new Error('Kết nối 127.0.0.1 bị SANDBOX chặn (EPERM) — đây không phải lỗi của demo; phải chạy lệnh này ngoài sandbox rồi mới chép output'); }
+    if (p.exitCode !== null || Date.now() &gt; han) { p.kill(); throw new Error('redis-server không lên: ' + log.slice(-400)); }
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  return { port, tat: () =&gt; new Promise((r) =&gt; { if (p.exitCode !== null) return r(); p.once('exit', () =&gt; r()); p.kill('SIGTERM'); }) };
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/01-memory-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/01-memory-buggy.mjs
+// Tinh huong hong: chi nhin used_memory, dung --bigkeys de tim "ke an RAM",
+// va dat maxmemory = 95% RAM may chu (bo qua chi phi phu, dinh used_memory_peak va fork/CoW).
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const map = {};
+  for (const line of raw.split(/&#92;r?&#92;n/)) {
+    if (!line || line.startsWith('#') || !line.includes(':')) continue;
+    const idx = line.indexOf(':');
+    map[line.slice(0, idx)] = line.slice(idx + 1).trim();
+  }
+  return map;
+}
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+try {
+  await redis.flushdb();
+
+  // 1) Tao 3.000 khoa chuoi ti hon (chi 8 byte gia tri) -&gt; chi phi phu dict + header rat lon
+  const p1 = redis.pipeline();
+  for (let i = 0; i &lt; 3000; i++) {
+    p1.set(&#96;labflow:ping:&#36;{i}&#96;, '12345678');
+  }
+  await p1.exec();
+
+  // 2) Tao 2 hash tuong phan:
+  //    - labflow:tiny_fields: 600 truong, moi truong la so nguyen nho (nhieu phan tu, it byte)
+  //    - labflow:heavy_report: chi 40 truong, nhung moi truong 4 KB (~160 KB tong, it phan tu, nhieu byte!)
+  const p2 = redis.pipeline();
+  for (let i = 0; i &lt; 600; i++) p2.hset('labflow:tiny_fields', &#96;f&#36;{i}&#96;, String(i));
+  const chunk4k = 'X'.repeat(4096);
+  for (let i = 0; i &lt; 40; i++) p2.hset('labflow:heavy_report', &#96;sec_&#36;{i}&#96;, chunk4k);
+  await p2.exec();
+
+  // 3) Kiem tra ngay tho: chi doc used_memory + chay --bigkeys
+  const info = parseInfo(await redis.info('memory'));
+  console.log('=== [BUGGY] NAIVE MEMORY CHECK ===');
+  console.log(&#96;used_memory_human: &#36;{info.used_memory_human}&#96;);
+  console.log(&#96;Naive maxmemory plan (95% of 1024 MB budget): &#36;{Math.round(1024 * 0.95)} MB  &lt;-- NO FORK/CoW HEADROOM!&#96;);
+
+  const bigkeysRaw = execFileSync('redis-cli', ['-h', HOST, '-p', String(PORT), '--bigkeys'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  });
+  const biggestHashLine = bigkeysRaw.split('&#92;n').find((l) =&gt; l.includes('Biggest') &amp;&amp; l.includes('hash found '));
+  console.log(&#96;--bigkeys winner (hash): &#36;{biggestHashLine ? biggestHashLine.trim() : 'none'}&#96;);
+
+  const tinyBytes = await redis.call('MEMORY', 'USAGE', 'labflow:tiny_fields', 'SAMPLES', '0');
+  const heavyBytes = await redis.call('MEMORY', 'USAGE', 'labflow:heavy_report', 'SAMPLES', '0');
+  console.log(&#96;Actual bytes -&gt; tiny_fields=&#36;{tinyBytes} B vs heavy_report=&#36;{heavyBytes} B&#96;);
+  console.log('BUG: --bigkeys ranked by FIELD COUNT (600 &gt; 40) and missed the 160+ KB heavy_report hash!');
+} finally {
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/01-memory-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/01-memory-fixed.mjs
+// Khung khoi dau cho Nhiệm vụ 1 — Dien cac cho TODO de phan tich bo nho chuan production.
+// CANH BAO: Script goi flushdb() -&gt; CHI chay tren Redis dung mot lan (vi du REDIS_PORT=6391)!
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const map = {};
+  for (const line of raw.split(/&#92;r?&#92;n/)) {
+    if (!line || line.startsWith('#') || !line.includes(':')) continue;
+    const idx = line.indexOf(':');
+    map[line.slice(0, idx)] = line.slice(idx + 1).trim();
+  }
+  return map;
+}
+
+function parseMemoryStats(arr) {
+  const obj = {};
+  for (let i = 0; i &lt; arr.length; i += 2) obj[arr[i]] = arr[i + 1];
+  return obj;
+}
+
+// TODO 1: Viet ham classifyFragmentation(ratio, isColdOrJustFlushed)
+// - Neu isColdOrJustFlushed === true -&gt; tra 'IGNORE_COLD'
+// - Neu ratio &lt; 1.0 -&gt; tra 'SWAP_EMERGENCY'
+// - Neu ratio &gt; 1.5 -&gt; tra 'HIGH_FRAGMENTATION'
+// - Nguoc lai -&gt; tra 'HEALTHY'
+function classifyFragmentation(ratio, isColdOrJustFlushed = false) {
+  // TODO: implement
+  return 'UNKNOWN';
+}
+
+// TODO 2: Viet ham planMemorySizing({ hostRedisBudgetMb, peakMb, maxmemoryRatio = 0.65 })
+// - Tinh maxmemoryMb = Math.floor(hostRedisBudgetMb * maxmemoryRatio)
+// - Tinh forkHeadroomMb = Math.ceil(peakMb * 0.5) (du phong CoW 50% cua dinh)
+// - Tinh requiredMb = peakMb + forkHeadroomMb
+// - safe = maxmemoryRatio &gt;= 0.6 &amp;&amp; maxmemoryRatio &lt;= 0.7 &amp;&amp; requiredMb &lt;= hostRedisBudgetMb
+// - Tra ve { maxmemoryMb, forkHeadroomMb, requiredMb, safe }
+function planMemorySizing({ hostRedisBudgetMb, peakMb, maxmemoryRatio = 0.65 }) {
+  // TODO: implement
+  return { maxmemoryMb: 0, forkHeadroomMb: 0, requiredMb: 0, safe: false };
+}
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+try {
+  await redis.flushdb();
+
+  // Tao lai cung tap du lieu voi ban buggy
+  const p1 = redis.pipeline();
+  for (let i = 0; i &lt; 3000; i++) p1.set(&#96;labflow:ping:&#36;{i}&#96;, '12345678');
+  await p1.exec();
+
+  const p2 = redis.pipeline();
+  for (let i = 0; i &lt; 600; i++) p2.hset('labflow:tiny_fields', &#96;f&#36;{i}&#96;, String(i));
+  const chunk4k = 'X'.repeat(4096);
+  for (let i = 0; i &lt; 40; i++) p2.hset('labflow:heavy_report', &#96;sec_&#36;{i}&#96;, chunk4k);
+  await p2.exec();
+
+  // TODO 3: Doc 4 con so tu INFO memory + chi phi phu tu MEMORY STATS + MEMORY DOCTOR
+  // Goi y: const mem = parseInfo(await redis.info('memory'));
+  //        const stats = parseMemoryStats(await redis.call('MEMORY', 'STATS'));
+  console.log('=== [FIXED] 4 MEMORY NUMBERS (INFO memory) ===');
+  console.log('TODO 3: in used_memory, used_memory_rss, used_memory_dataset, used_memory_peak, mem_fragmentation_ratio, mem_allocator');
+
+  console.log('=== OVERHEAD BREAKDOWN (MEMORY STATS) ===');
+  console.log('TODO 3: in keys.count, keys.bytes-per-key, overhead.total, dataset.bytes, dataset.percentage, clients.normal, replication.backlog, aof.buffer');
+
+  // TODO 4: Chay redis-cli --memkeys --memkeys-samples 0 bang execFileSync de tim thu pham theo BYTE (heavy_report)
+  console.log('=== BYTE-RANKED CULPRIT (--memkeys) ===');
+  console.log('TODO 4: in dong "Biggest ... hash found ..." tu --memkeys');
+
+  // TODO 5: Goi MEMORY DOCTOR + redis.config('GET', 'activedefrag', 'active-defrag-ignore-bytes', 'active-defrag-threshold-lower'),
+  //         kiem thu classifyFragmentation tren 4 tinh huong (0.85, 1.08, 1.72, 9.0 cold)
+  //         va goi planMemorySizing cho VPS 6 GB (ngan sach Redis 1024 MB, dinh 420 MB, ti le 0.65)
+  console.log('=== FRAGMENTATION &amp; ACTIVE DEFRAG ===');
+  console.log(&#96;classify(0.85)=&#36;{classifyFragmentation(0.85)} | classify(1.08)=&#36;{classifyFragmentation(1.08)} | classify(1.72)=&#36;{classifyFragmentation(1.72)} | classify(9.0, cold)=&#36;{classifyFragmentation(9.0, true)}&#96;);
+
+  const plan = planMemorySizing({ hostRedisBudgetMb: 1024, peakMb: 420, maxmemoryRatio: 0.65 });
+  console.log('=== SIZING PLAN (VPS 6 GB -&gt; Redis budget 1024 MB, peak 420 MB) ===');
+  console.log(&#96;maxmemory=&#36;{plan.maxmemoryMb} MB (65%) | forkHeadroom=&#36;{plan.forkHeadroomMb} MB | required=&#36;{plan.requiredMb} MB | safe=&#36;{plan.safe}&#96;);
+} finally {
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/02-eviction-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/02-eviction-buggy.mjs
+// Tinh huong hong: cham tran maxmemory voi 3 cau hinh sai pho bien:
+// (1) noeviction: ghi loi OOM nhung doc GET van chay -&gt; web hong nua voi;
+// (2) volatile-lru khi KHONG khoa nao co TTL -&gt; thoai hoa am tham thanh noeviction;
+// (3) allkeys-lru tren may dung chung -&gt; xoa mat khoa lock va hang doi khong mot loi bao!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+async function fillUntilOom(prefix, payload, ttlSec = 0) {
+  let written = 0;
+  let firstErr = null;
+  for (let i = 0; i &lt; 600; i++) {
+    try {
+      if (ttlSec &gt; 0) await redis.set(&#96;&#36;{prefix}:&#36;{i}&#96;, payload, 'EX', ttlSec);
+      else await redis.set(&#96;&#36;{prefix}:&#36;{i}&#96;, payload);
+      written++;
+    } catch (err) {
+      firstErr = err.message;
+      break;
+    }
+  }
+  return { written, firstErr };
+}
+
+try {
+  await redis.flushdb();
+  await redis.config('SET', 'maxmemory', '3mb');
+  await redis.config('SET', 'maxmemory-policy', 'noeviction');
+
+  // 1) noeviction: ghi cham tran -&gt; OOM, nhung doc GET van OK
+  await redis.set('labflow:lock:room-301', 'holder-A');
+  await redis.rpush('labflow:queue:emails', '{"to":"sv@fpt.edu.vn","type":"booking"}');
+  const pad8k = 'D'.repeat(8192);
+  const res1 = await fillUntilOom('labflow:cache:page', pad8k, 0);
+  const readDuringOom = await redis.get('labflow:lock:room-301');
+  console.log('=== [BUGGY 1] noeviction AT CEILING ===');
+  console.log(&#96;written=&#36;{res1.written} | writeError=&#36;{res1.firstErr}&#96;);
+  console.log(&#96;GET labflow:lock:room-301 during OOM =&gt; "&#36;{readDuringOom}" (reads succeed while writes fail!)&#96;);
+
+  // 2) volatile-lru khi 0 khoa co TTL -&gt; van OOM y het noeviction!
+  await redis.config('SET', 'maxmemory-policy', 'volatile-lru');
+  let volatileErr = 'none';
+  try {
+    await redis.set('labflow:cache:extra', pad8k);
+  } catch (err) {
+    volatileErr = err.message;
+  }
+  console.log('=== [BUGGY 2] volatile-lru WITH ZERO TTL KEYS ===');
+  console.log(&#96;SET labflow:cache:extra =&gt; ERROR: &#36;{volatileErr}&#96;);
+
+  // 3) allkeys-lru tren may dung chung -&gt; day mat khoa lock &amp; queue quan trong!
+  await redis.config('SET', 'maxmemory-policy', 'allkeys-lru');
+  // Ghi them nhieu khoa cache moi de ep eviction quet qua cac khoa cu dang nam im (lock &amp; queue)
+  for (let i = 0; i &lt; 500; i++) {
+    await redis.set(&#96;labflow:cache:flood:&#36;{i}&#96;, pad8k);
+  }
+  const lockAlive = await redis.exists('labflow:lock:room-301');
+  const queueAlive = await redis.exists('labflow:queue:emails');
+  const statsRaw = await redis.info('stats');
+  const evictedLine = statsRaw.split(/&#92;r?&#92;n/).find((l) =&gt; l.startsWith('evicted_keys:'));
+  console.log('=== [BUGGY 3] allkeys-lru ON SHARED INSTANCE ===');
+  console.log(&#96;&#36;{evictedLine} | lockAlive=&#36;{lockAlive} | queueAlive=&#36;{queueAlive}&#96;);
+  console.log('BUG: Blind eviction deleted idle lock/queue keys without any error or warning!');
+} finally {
+  await redis.config('SET', 'maxmemory', '0').catch(() =&gt; {});
+  await redis.config('SET', 'maxmemory-policy', 'noeviction').catch(() =&gt; {});
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/02-eviction-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/02-eviction-fixed.mjs
+// Khung khoi dau Nhiệm vụ 2 — Dien TODO de:
+// (1) Soi OBJECT IDLETIME (LRU) va OBJECT FREQ (LFU: khoi diem 5, 200 luot doc -&gt; logarit);
+// (2) Chung minh LFU bao ve khoa nong khoi dot quet bot (scan resistance) duoi maxmemory;
+// (3) Ep ky luat TTL (chi cache:* co TTL; lock:* &amp; queue:* KHONG co TTL) + volatile-lfu,
+//     va viet ham auditTtlDiscipline() phat hien vi pham.
+// CANH BAO: Script goi flushdb() va doi maxmemory -&gt; CHI chay tren Redis dung mot lan (vi du REDIS_PORT=6391)!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+// TODO 1: Viet ham auditTtlDiscipline(redis)
+// - Dung SCAN (KHONG dung KEYS *) duyet het cac khoa tien to labflow:*
+// - Neu khoa bat dau bang 'labflow:cache:' ma TTL === -1 -&gt; ghi vao cacheMissingTtl
+// - Neu khoa bat dau bang 'labflow:lock:' hoac 'labflow:queue:' ma TTL &gt;= 0 -&gt; ghi vao protectedHasTtl
+// - Tra ve { cacheMissingTtl, protectedHasTtl, ok: cacheMissingTtl.length === 0 &amp;&amp; protectedHasTtl.length === 0 }
+async function auditTtlDiscipline(redis) {
+  // TODO: implement
+  return { cacheMissingTtl: [], protectedHasTtl: [], ok: false };
+}
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+try {
+  await redis.flushdb();
+
+  // TODO 2: Thu OBJECT IDLETIME duoi allkeys-lru (kiem chung doc IDLETIME khong reset, GET moi reset ve 0)
+  console.log('=== [FIXED 1] APPROXIMATE LRU (OBJECT IDLETIME) ===');
+  console.log('TODO 2: in maxmemory-samples, idleBeforeGet, idleCheckAgain, idleAfterGet');
+
+  // TODO 3: Thu OBJECT FREQ duoi allkeys-lfu (tao khoa 'hot' doc 200 lan vs 'cold' moi tao = 5)
+  console.log('=== [FIXED 2] LOGARITHMIC LFU (OBJECT FREQ) ===');
+  console.log('TODO 3: in lfu-log-factor, lfu-decay-time, freq(hot after 200 GETs), freq(new cold)');
+
+  // TODO 4: Dat maxmemory=3mb, maxmemory-policy=volatile-lfu:
+  //         - Tao khoa bao ve labflow:lock:room-301 &amp; labflow:queue:emails KHONG co TTL
+  //         - Tao khoa nong labflow:cache:hot:rooms co TTL 3600 va doc 200 lan -&gt; ghi nhan hotFreqBeforeFlood
+  //         - Do du khoa de vuot tran 3 MB (vi du 380 khoa bot scan 8 KB, co TTL 600) ep eviction
+  //         - Doi chieu hotFreqBeforeFlood (&gt; 5) voi freq(new cold) (= 5)
+  //         - Kiem chung: lock &amp; queue song 100%, hot key song sot nho LFU, evicted_keys &gt; 0,
+  //           va auditTtlDiscipline(redis).ok === true
+  console.log('=== [FIXED 3] volatile-lfu + TTL DISCIPLINE UNDER BOT SCAN ===');
+  const audit = await auditTtlDiscipline(redis);
+  console.log(&#96;TODO 4: audit.ok=&#36;{audit.ok} (hoan thien TODO 1 &amp; TODO 4 de dat lockAlive=1, queueAlive=1, hotCacheAlive=1, evicted_keys &gt; 0)&#96;);
+} finally {
+  await redis.config('SET', 'maxmemory', '0').catch(() =&gt; {});
+  await redis.config('SET', 'maxmemory-policy', 'noeviction').catch(() =&gt; {});
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/03-rdb-cow-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/03-rdb-cow-buggy.mjs
+// Tinh huong hong: thu muc du lieu Redis bi chi-doc (chmod 500) -&gt; BGSAVE that bai -&gt; MISCONF,
+// va phan xa SAI luc 3 gio sang: tat stop-writes-on-bgsave-error = no de "sua loi nhanh"!
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19123);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t3-buggy');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--save', '3600 1 300 100 60 10000']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  await redis.set('labflow:booking:101', 'room-A201');
+  // Gia lap su co quyen so huu sau deploy: thu muc dir thanh chi-doc (0500)
+  fs.chmodSync(WORK, 0o500);
+  await redis.bgsave();
+  // Cho bgsave con ket thuc voi loi
+  for (let i = 0; i &lt; 40; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    if (p.rdb_bgsave_in_progress === '0' &amp;&amp; p.rdb_last_bgsave_status === 'err') break;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  const pErr = parseInfo(await redis.info('persistence'));
+  let misconfMsg = 'none';
+  try {
+    await redis.set('labflow:booking:102', 'room-B102');
+  } catch (err) {
+    misconfMsg = err.message;
+  }
+
+  console.log('=== [BUGGY] MISCONF TRIGGERED BY READ-ONLY DIR ===');
+  console.log(&#96;rdb_last_bgsave_status=&#36;{pErr.rdb_last_bgsave_status}&#96;);
+  console.log(&#96;SET labflow:booking:102 =&gt; &#36;{misconfMsg.slice(0, 140)}...&#96;);
+
+  // Phan xa SAI luc 3 gio sang: tat canh bao thay vi sua quyen thu muc!
+  await redis.config('SET', 'stop-writes-on-bgsave-error', 'no');
+  const writeAfterBandaid = await redis.set('labflow:booking:102', 'room-B102');
+  const pAfter = parseInfo(await redis.info('persistence'));
+  const rdbExists = fs.existsSync(path.join(WORK, 'dump.rdb'));
+  console.log('=== [BUGGY] 3 AM BAND-AID (stop-writes-on-bgsave-error no) ===');
+  console.log(&#96;SET after band-aid =&gt; &#36;{writeAfterBandaid} | rdb_last_bgsave_status=&#36;{pAfter.rdb_last_bgsave_status} | dump.rdb exists=&#36;{rdbExists}&#96;);
+  console.log('BUG: Writes look fine, but Redis is STILL failing to persist to disk silently!');
+} finally {
+  fs.chmodSync(WORK, 0o755);
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/03-rdb-cow-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/03-rdb-cow-fixed.mjs
+// Khung khoi dau Nhiệm vụ 3 — Dien TODO de:
+// (1) Doc cau hinh RDB (save, dir, dbfilename, rdbcompression, rdbchecksum, stop-writes-on-bgsave-error);
+// (2) Do BGSAVE khi ranh vs khi ghi de nang (so sanh used_memory, RSS, latest_fork_usec, rdb_last_cow_size);
+// (3) Sua su co MISCONF DUNG CACH: giu stop-writes-on-bgsave-error=yes, sua quyen thu muc (0755),
+//     chay BGSAVE thu cong, xac nhan rdb_last_bgsave_status=ok va ghi tu phuc hoi.
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19123);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t3-fixed');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+// TODO 1: Viet ham waitBgsaveDone(redis) hoi vong INFO persistence toi khi rdb_bgsave_in_progress === '0'
+async function waitBgsaveDone(redis) {
+  // TODO: implement
+  return parseInfo(await redis.info('persistence'));
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+// Ham batRedisTam(port, extraArgs) tu cong-cu/redis-tam.mjs bat redis-server tam va tra ve { port, tat() }
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--save', '3600 1 300 100 60 10000']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // TODO 2a: Doc cau hinh RDB bang redis.config('GET', 'save', 'dbfilename', 'rdbcompression', 'rdbchecksum', 'stop-writes-on-bgsave-error')
+  console.log('=== [FIXED 1] RDB CONFIG ===');
+  console.log('TODO 2a: in cac dong key=value cua cau hinh RDB');
+
+  // TODO 2b: Nap 4.000 khoa x 4 KB, chay BGSAVE luc ranh roi BGSAVE khi dang ghi de 3.000 khoa;
+  //          in used_memory, used_memory_rss, latest_fork_usec, rdb_last_cow_size va kich thuoc dump.rdb
+  console.log('=== [FIXED 2] BGSAVE IDLE vs WRITE-HEAVY (FORK &amp; CoW) ===');
+  console.log('TODO 2b: do Idle BGSAVE vs Write BGSAVE va kich thuoc dump.rdb');
+
+  // TODO 3: Tai hien MISCONF (fs.chmodSync(WORK, 0o500) + BGSAVE), giu nguyen stop-writes-on-bgsave-error=yes,
+  //         sua quyen lai 0755, chay BGSAVE, kiem rdb_last_bgsave_status=ok va SET lai thanh cong!
+  console.log('=== [FIXED 3] PROPER MISCONF RECOVERY (NO BAND-AID) ===');
+  console.log('TODO 3: xac nhan Blocked during error (MISCONF)=true, stop-writes-on-bgsave-error=yes, sau chmod 0755 + BGSAVE -&gt; ok &amp; SET OK');
+} finally {
+  fs.chmodSync(WORK, 0o755);
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/04-aof-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/04-aof-buggy.mjs
+// Tinh huong hong:
+// (1) Dat appendfsync=always cho he thong web thong thuong -&gt; thong luong sut manh;
+// (2) Ghi 5.000 lenh INCR len CUNG 1 bo dem ma khong BGREWRITEAOF -&gt; tep AOF phinh lon chi de luu 1 so nguyen!
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19124);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t4-buggy');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--appendonly', 'yes', '--appendfsync', 'always', '--auto-aof-rewrite-percentage', '0']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // 1) Do thong luong khi dat appendfsync always (chi 2.000 lenh SET de chay nhanh trong lab)
+  const benchAlways = execFileSync('redis-benchmark', ['-h', '127.0.0.1', '-p', String(PORT), '-t', 'set', '-n', '2000', '-q'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).split(/&#92;r|&#92;n/).map((s) =&gt; s.trim()).filter(Boolean).pop();
+
+  await redis.flushdb();
+  // 2) Chay 5.000 lenh INCR len DUNG 1 khoa bo dem (khong ghi lai AOF)
+  const pipe = redis.pipeline();
+  for (let i = 0; i &lt; 5000; i++) pipe.incr('labflow:views:home');
+  await pipe.exec();
+  await new Promise((r) =&gt; setTimeout(r, 150));
+
+  const val = await redis.get('labflow:views:home');
+  const pers = parseInfo(await redis.info('persistence'));
+  const aofDir = path.join(WORK, 'appendonlydir');
+  const incrFile = fs.readdirSync(aofDir).find((f) =&gt; f.endsWith('.incr.aof'));
+  const incrSize = fs.statSync(path.join(aofDir, incrFile)).size;
+
+  console.log('=== [BUGGY] appendfsync=always &amp; UNBOUNDED AOF BLOAT ===');
+  console.log(&#96;Benchmark (always, n=2000): &#36;{benchAlways}&#96;);
+  console.log(&#96;Counter labflow:views:home=&#36;{val} (just ONE integer!), yet &#36;{incrFile}=&#36;{incrSize} bytes&#96;);
+  console.log(&#96;aof_current_size=&#36;{pers.aof_current_size} | aof_base_size=&#36;{pers.aof_base_size} | auto-aof-rewrite-percentage=0&#96;);
+  console.log('BUG: Without BGREWRITEAOF, 5,000 INCRs leave 5,000 RESP commands on disk forever.');
+} finally {
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/04-aof-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/04-aof-fixed.mjs
+// Khung khoi dau Nhiệm vụ 4 — Chia 3 phan (4a / 4b / 4c):
+// - 4a: Bat AOF (appendfsync everysec), soi appendonlydir/ + manifest + RESP tho (EXPIRE -&gt; PEXPIREAT),
+//       va do benchmark 3 che do appendfsync (everysec, always, no) + kiem aof_delayed_fsync;
+// - 4b: Ghi 5.000 INCR, chay BGREWRITEAOF, do muc co lai cua aof_current_size va tang seq manifest;
+// - 4c: Chep ban sao thu muc appendonlydir, gia lap tep .incr.aof bi cat cut, sua bang redis-check-aof --fix.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19124);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t4-fixed');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+// Helper co san: chay redis-benchmark cho lenh SET va loc bo ky tu tien trinh &#92;r
+function runSetBenchmark(port, count = 2000) {
+  return execFileSync('redis-benchmark', ['-h', '127.0.0.1', '-p', String(port), '-t', 'set', '-n', String(count), '-q'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).split(/&#92;r|&#92;n/).map((s) =&gt; s.trim()).filter(Boolean).pop();
+}
+
+// TODO 1: Viet ham waitAofRewriteDone(redis) hoi vong INFO persistence toi khi aof_rewrite_in_progress === '0'
+async function waitAofRewriteDone(redis) {
+  // TODO: implement
+  return parseInfo(await redis.info('persistence'));
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+// Ham batRedisTam(port, extraArgs) tu cong-cu/redis-tam.mjs bat san Redis tam co AOF va tat gon trong finally
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--appendonly', 'yes', '--appendfsync', 'everysec']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // TODO 4a: Doc cau hinh AOF, chay SET + INCR + EXPIRE 60, doc file manifest va .incr.aof de thay PEXPIREAT;
+  //          sau do goi runSetBenchmark(PORT) lan luot duoi appendfsync=everysec, always, no va doc aof_delayed_fsync
+  console.log('=== [FIXED 1] MULTI-PART AOF &amp; DETERMINISTIC RESP ===');
+  console.log('TODO 4a: in config, files, manifest, raw RESP, Contains PEXPIREAT');
+  console.log('=== [FIXED 2] appendfsync BENCHMARK (n=2000 SET) ===');
+  console.log('TODO 4a: in ket qua everysec, always, no va aof_delayed_fsync');
+
+  // TODO 4b: Chay 5.000 INCR len labflow:views:home -&gt; do aof_current_size truoc va sau BGREWRITEAOF -&gt; xem seq manifest tang
+  console.log('=== [FIXED 3] BGREWRITEAOF COMPACTION ===');
+  console.log('TODO 4b: in Before/After rewrite, Counter preserved=5000, files &amp; manifest sau rewrite');
+
+  // TODO 4c: Chep appendonlydir sang thu muc ban sao (fs.cpSync), noi them lenh RESP cat cut vao ban sao,
+  //          kiem bang redis-check-aof va sua bang redis-check-aof --fix (truyen { input: 'y&#92;n' }), roi kiem lai thay "is valid"
+  console.log('=== [FIXED 4] SAFE AOF TRUNCATION REPAIR ON BACKUP COPY ===');
+  console.log('TODO 4c: in ket qua Before --fix, During --fix, After --fix');
+} finally {
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/05-restore-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/05-restore-buggy.mjs
+// Tinh huong hong:
+// (1) CONFIG REWRITE that bai khi Redis khoi dong khong co tep redis.conf;
+// (2) CONFIG SET appendonly yes nhung quen CONFIG REWRITE -&gt; mat sach sau khi khoi dong lai;
+// (3) Khoi phuc tu dump.rdb khi AOF dang bat ma quen doi appendonlydir / quen tat appendonly luc nap
+//     -&gt; Redis phat lai lenh FLUSHALL tu AOF (hoac tao AOF rong) va khoi dong voi DBSIZE=0!
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19125);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t5-buggy');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+async function startWithConf(confPath, extra = []) {
+  const p = spawn('redis-server', [confPath, '--port', String(PORT), ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = '';
+  p.stdout.on('data', (d) =&gt; (log += d));
+  p.stderr.on('data', (d) =&gt; (log += d));
+  const deadline = Date.now() + 5000;
+  while (Date.now() &lt; deadline) {
+    if (p.exitCode !== null) throw new Error('redis-server exited early: ' + log.slice(-300));
+    const ok = await new Promise((res) =&gt; {
+      const s = net.connect(PORT, '127.0.0.1', () =&gt; { s.destroy(); res(true); });
+      s.on('error', () =&gt; res(false));
+    });
+    if (ok) return p;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  p.kill('SIGKILL');
+  throw new Error('redis-server start timeout: ' + log.slice(-300));
+}
+
+const stopProc = (p) =&gt; new Promise((res) =&gt; {
+  if (!p || p.exitCode !== null) return res();
+  p.once('exit', () =&gt; res());
+  p.kill('SIGTERM');
+});
+
+async function waitAofReady(redis) {
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    const hasManifest = fs.existsSync(path.join(WORK, 'appendonlydir', 'appendonly.aof.manifest'));
+    if (p.aof_enabled === '1' &amp;&amp; p.aof_rewrite_in_progress === '0' &amp;&amp; p.aof_rewrite_scheduled === '0' &amp;&amp; hasManifest) return;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  throw new Error('AOF ready timeout');
+}
+
+async function safeBgsave(redis) {
+  const before = await redis.lastsave();
+  if (Math.floor(Date.now() / 1000) &lt;= before) await new Promise((r) =&gt; setTimeout(r, 1100));
+  await redis.bgsave();
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    const nowSave = await redis.lastsave();
+    if (p.rdb_bgsave_in_progress === '0') {
+      if (p.rdb_last_bgsave_status !== 'ok') throw new Error('BGSAVE failed');
+      if (nowSave &gt; before) return;
+    }
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  throw new Error('BGSAVE timeout');
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+// 1) Chung minh CONFIG REWRITE that bai khi khong co tep redis.conf
+const noConfSrv = await batRedisTam(PORT);
+const c0 = new Redis({ host: '127.0.0.1', port: PORT });
+let rewriteNoConfErr = 'none';
+try {
+  await c0.config('REWRITE');
+} catch (err) {
+  rewriteNoConfErr = err.message;
+} finally {
+  c0.disconnect();
+  await noConfSrv.tat();
+}
+console.log('=== [BUGGY 1] CONFIG REWRITE WITHOUT redis.conf ===');
+console.log(&#96;CONFIG REWRITE =&gt; ERROR: &#36;{rewriteNoConfErr}&#96;);
+
+// 2) Chung minh CONFIG SET khong co CONFIG REWRITE bi mat khi khoi dong lai
+const confPath = path.join(WORK, 'redis.conf');
+fs.writeFileSync(
+  confPath,
+  &#96;port &#36;{PORT}&#92;nbind 127.0.0.1&#92;nprotected-mode yes&#92;ndir &#36;{WORK}&#92;ndbfilename dump.rdb&#92;nappendonly no&#92;nsave 3600 1&#92;n&#96;,
+  'utf8',
+);
+
+let proc = null;
+let client = null;
+try {
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  await client.config('SET', 'appendonly', 'yes');
+  await waitAofReady(client);
+  const beforeRestart = parseInfo(await client.info('persistence')).aof_enabled;
+  client.disconnect();
+  await stopProc(proc);
+
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  const afterRestart = parseInfo(await client.info('persistence')).aof_enabled;
+  console.log('=== [BUGGY 2] CONFIG SET WITHOUT CONFIG REWRITE ===');
+  console.log(&#96;Before restart: aof_enabled=&#36;{beforeRestart} | After restart (forgot CONFIG REWRITE): aof_enabled=&#36;{afterRestart}&#96;);
+
+  // 3) Bat AOF + CONFIG REWRITE, tao 20 khoa, sao luu dump.rdb, gay su co FLUSHALL, roi khoi phuc SAI
+  await client.config('SET', 'appendonly', 'yes');
+  await client.config('REWRITE');
+  await waitAofReady(client);
+  for (let i = 1; i &lt;= 20; i++) await client.set(&#96;labflow:booking:&#36;{i}&#96;, &#96;room-&#36;{i}&#96;);
+  await safeBgsave(client);
+  fs.copyFileSync(path.join(WORK, 'dump.rdb'), path.join(WORK, 'dump-backup.rdb'));
+
+  // Su co: ai do lo tay chay FLUSHALL!
+  await client.flushall();
+  await new Promise((r) =&gt; setTimeout(r, 150));
+  const afterDisaster = await client.dbsize();
+  client.disconnect();
+  await stopProc(proc);
+
+  // Khoi phuc SAI (cach A): chep dump-backup.rdb vao ma GIU NGUYEN appendonlydir/
+  fs.copyFileSync(path.join(WORK, 'dump-backup.rdb'), path.join(WORK, 'dump.rdb'));
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  const dbAfterBuggyA = await client.dbsize();
+  client.disconnect();
+  await stopProc(proc);
+
+  // Khoi phuc SAI (cach B): doi appendonlydir sang ben NHUNG redis.conf VAN de appendonly yes!
+  fs.copyFileSync(path.join(WORK, 'dump-backup.rdb'), path.join(WORK, 'dump.rdb'));
+  fs.renameSync(path.join(WORK, 'appendonlydir'), path.join(WORK, 'appendonlydir.old'));
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  const dbAfterBuggyB = await client.dbsize();
+
+  console.log('=== [BUGGY 3] FAILED RDB RESTORE WHILE AOF WINS STARTUP ===');
+  console.log(&#96;After accidental FLUSHALL: DBSIZE=&#36;{afterDisaster}&#96;);
+  console.log(&#96;Buggy restore A (copied dump.rdb, kept appendonlydir):            DBSIZE=&#36;{dbAfterBuggyA} (AOF replayed FLUSHALL!)&#96;);
+  console.log(&#96;Buggy restore B (moved appendonlydir, conf still appendonly=yes): DBSIZE=&#36;{dbAfterBuggyB} (ignored dump.rdb!)&#96;);
+} finally {
+  if (client) client.disconnect();
+  if (proc) await stopProc(proc);
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/05-restore-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/05-restore-fixed.mjs
+// Khung khoi dau Nhiệm vụ 5 — Chia 3 phan (5a / 5b / 5c):
+// - 5a: Ap Tu the 4 (AOF everysec + RDB save + stop-writes-on-bgsave-error yes + noeviction) + CONFIG REWRITE,
+//       xac nhan song sot qua restart, va hoan thien bang chon tu the choosePersistencePosture();
+// - 5b: Viet ham backupAndVerifyRdb() hoi vong LASTSAVE + rdb_bgsave_in_progress va kiem bang redis-check-rdb;
+// - 5c: Dien tap quy trinh khoi phuc 5 buoc sau FLUSHALL + buoc xac minh khoi dong lai binh thuong bang redis.conf.
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 19125);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t5-fixed');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+// Helper co san (giong 06-incident-audit.mjs): khoi dong / dung redis-server voi tep redis.conf
+async function startWithConf(confPath, extra = []) {
+  const p = spawn('redis-server', [confPath, '--port', String(PORT), ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = '';
+  p.stdout.on('data', (d) =&gt; (log += d));
+  p.stderr.on('data', (d) =&gt; (log += d));
+  const deadline = Date.now() + 5000;
+  while (Date.now() &lt; deadline) {
+    if (p.exitCode !== null) throw new Error('redis-server exited early: ' + log.slice(-300));
+    const ok = await new Promise((res) =&gt; {
+      const s = net.connect(PORT, '127.0.0.1', () =&gt; { s.destroy(); res(true); });
+      s.on('error', () =&gt; res(false));
+    });
+    if (ok) return p;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  p.kill('SIGKILL');
+  throw new Error('redis-server start timeout: ' + log.slice(-300));
+}
+
+const stopProc = (p) =&gt; new Promise((res) =&gt; {
+  if (!p || p.exitCode !== null) return res();
+  p.once('exit', () =&gt; res());
+  p.kill('SIGTERM');
+});
+
+async function waitAofReady(redis) {
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    const hasManifest = fs.existsSync(path.join(WORK, 'appendonlydir', 'appendonly.aof.manifest'));
+    if (p.aof_enabled === '1' &amp;&amp; p.aof_rewrite_in_progress === '0' &amp;&amp; p.aof_rewrite_scheduled === '0' &amp;&amp; hasManifest) return;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  throw new Error('AOF ready timeout');
+}
+
+// TODO 5a-1: Viet ham choosePersistencePosture({ rebuildable, maxLossSeconds, needsFastBackup })
+// - rebuildable === true &amp;&amp; maxLossSeconds === Infinity -&gt; 'POSTURE_1_NONE'
+// - maxLossSeconds &gt;= 60 -&gt; 'POSTURE_2_RDB_ONLY'
+// - maxLossSeconds &lt;= 1 &amp;&amp; !needsFastBackup -&gt; 'POSTURE_3_AOF_ONLY'
+// - nguoc lai -&gt; 'POSTURE_4_RDB_AND_AOF'
+function choosePersistencePosture({ rebuildable, maxLossSeconds, needsFastBackup }) {
+  // TODO: implement
+  return 'UNKNOWN';
+}
+
+// TODO 5b: Viet ham backupAndVerifyRdb(redis, rdbSrc, rdbDst)
+// - Ghi nhan LASTSAVE (cho qua giay moi neu Math.floor(Date.now() / 1000) &lt;= before)
+// - Goi BGSAVE, hoi vong toi khi rdb_bgsave_in_progress === '0' va nowSave &gt; before
+// - Kiem rdb_last_bgsave_status === 'ok'
+// - Chep rdbSrc -&gt; rdbDst va chay redis-check-rdb xac nhan '&#92;o/ RDB looks OK! &#92;o/'
+async function backupAndVerifyRdb(redis, rdbSrc, rdbDst) {
+  // TODO: implement
+  return { ok: false, okLine: '' };
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+const confPath = path.join(WORK, 'redis.conf');
+fs.writeFileSync(
+  confPath,
+  &#96;port &#36;{PORT}&#92;nbind 127.0.0.1&#92;nprotected-mode yes&#92;ndir &#36;{WORK}&#92;ndbfilename dump.rdb&#92;nappendonly no&#92;nsave ""&#92;n&#96;,
+  'utf8',
+);
+
+let proc = null;
+let client = null;
+try {
+  // TODO 5a-2: Dung startWithConf(confPath) bat server, dat Tu the 4 + CONFIG REWRITE,
+  //            waitAofReady(client), dung server bang stopProc(proc), bat lai va xac nhan aof_enabled=1
+  console.log('=== [FIXED 1] POSTURE 4 + CONFIG REWRITE SURVIVED RESTART ===');
+  console.log('TODO 5a: aof_enabled=1 | aof_last_write_status=ok | maxmemory-policy=noeviction');
+
+  // TODO 5b-2: Nap 20 khoa labflow:booking:1..20, goi backupAndVerifyRdb(...) -&gt; in backupVerified &amp; checkLine
+  console.log('=== [FIXED 2] VERIFIED BACKUP (LASTSAVE POLL + redis-check-rdb) ===');
+  console.log('TODO 5b: backupVerified=true | checkLine=... RDB looks OK! ...');
+
+  // TODO 5c: Gia lap FLUSHALL -&gt; thuc hien dung 5 buoc khoi phuc thong nhat + buoc xac minh:
+  //   Buoc 1: Dung Redis (client.disconnect() + await stopProc(proc))
+  //   Buoc 2: Chep dump-backup.rdb -&gt; dump.rdb
+  //   Buoc 3: Doi appendonlydir -&gt; appendonlydir.old
+  //   Buoc 4: Bat Redis voi ['--appendonly', 'no'] de nap dump.rdb, xac nhan DBSIZE=20 &amp; labflow:booking:1=room-1
+  //   Buoc 5: Bat lai AOF (CONFIG SET appendonly yes + CONFIG REWRITE + waitAofReady)
+  //   Xac minh: Khoi dong lai binh thuong bang startWithConf(confPath) (khong co --appendonly no) -&gt; DBSIZE=20 &amp; aof_enabled=1
+  console.log('=== [FIXED 3] 5-STEP DISASTER RESTORE (AFTER FLUSHALL) ===');
+  console.log('TODO 5c: in DBSIZE sau FLUSHALL, sau Buoc 4 (--appendonly no), va sau buoc Xac minh');
+
+  // Kiem tra 3 ca chon tu the ben vung (tham so chuan da ghi san)
+  console.log('=== [FIXED 4] PERSISTENCE POSTURE MATRIX ===');
+  console.log(&#96;Pure room-list cache:    &#36;{choosePersistencePosture({ rebuildable: true, maxLossSeconds: Infinity, needsFastBackup: false })}&#96;);
+  console.log(&#96;Analytics view counters: &#36;{choosePersistencePosture({ rebuildable: false, maxLossSeconds: 60, needsFastBackup: true })}&#96;);
+  console.log(&#96;Booking queue &amp; ledger:  &#36;{choosePersistencePosture({ rebuildable: false, maxLossSeconds: 1, needsFastBackup: true })}&#96;);
+} finally {
+  if (client) client.disconnect();
+  if (proc) await stopProc(proc);
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/06-incident-audit.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/06-incident-audit.mjs
+// Nhiệm vụ 6 — Kiem toan su co 2 gio sang tren VPS 6 GB cua LabFlow (4 loi an tu Bai 9.1–9.5).
+// Ban khoi dau nay co y chua 4 cau hinh sai -&gt; chay se FAIL 0/4.
+// Nguoi hoc sua 4 cho TODO ben duoi (hoac doi chieu voi giai/06-incident-audit-fixed.mjs) de dat 4/4!
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 19126);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t6-buggy');
+const REDIS_RAM_BUDGET_MB = 1024; // Phan RAM danh rieng cho Redis tren VPS 6 GB (chung voi Next.js, Express, Postgres)
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+async function startWithConf(confPath) {
+  const p = spawn('redis-server', [confPath, '--port', String(PORT)], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = '';
+  p.stdout.on('data', (d) =&gt; (log += d));
+  p.stderr.on('data', (d) =&gt; (log += d));
+  const deadline = Date.now() + 5000;
+  while (Date.now() &lt; deadline) {
+    if (p.exitCode !== null) throw new Error('redis-server exited early: ' + log.slice(-300));
+    const ok = await new Promise((res) =&gt; {
+      const s = net.connect(PORT, '127.0.0.1', () =&gt; { s.destroy(); res(true); });
+      s.on('error', () =&gt; res(false));
+    });
+    if (ok) return p;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  p.kill('SIGKILL');
+  throw new Error('redis-server failed to start');
+}
+
+const stopProc = (p) =&gt; new Promise((res) =&gt; {
+  if (!p || p.exitCode !== null) return res();
+  const t = setTimeout(() =&gt; { try { p.kill('SIGKILL'); } catch {} res(); }, 3000);
+  t.unref();
+  p.once('exit', () =&gt; { clearTimeout(t); res(); });
+  p.kill('SIGTERM');
+});
+
+async function waitAofReady(redis) {
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    if (p.aof_enabled === '1' &amp;&amp; p.aof_rewrite_in_progress === '0' &amp;&amp; p.aof_rewrite_scheduled === '0') return;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+const confPath = path.join(WORK, 'redis.conf');
+
+// Muc tieu kiem toan: chay script truoc, doc 4 dong [FAIL] va tu tim ra 4 loi cau hinh/van hanh ben duoi.
+fs.writeFileSync(
+  confPath,
+  [
+    &#96;port &#36;{PORT}&#96;,
+    'bind 127.0.0.1',
+    'protected-mode yes',
+    &#96;dir &#36;{WORK}&#96;,
+    'dbfilename dump.rdb',
+    'maxmemory 960mb',
+    'maxmemory-policy allkeys-lru',
+    'save 900 1 300 100 60 10000',
+    'stop-writes-on-bgsave-error no',
+    'appendonly no',
+    'appendfsync everysec',
+  ].join('&#92;n') + '&#92;n',
+  'utf8',
+);
+
+const proc = await startWithConf(confPath);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // Nap du lieu mau cho LabFlow
+  await redis.set('labflow:cache:rooms:all', '["A201","B102"]');
+  await redis.set('labflow:lock:room-A201', 'worker-1', 'EX', 60);
+  await redis.rpush('labflow:queue:emails', '{"id":1}');
+
+  // Bat AOF luc dang chay
+  await redis.config('SET', 'appendonly', 'yes');
+  await waitAofReady(redis);
+
+  // --- 4 CONG KIEM TOAN ---
+  let passed = 0;
+
+  // Check 1: Sizing &amp; Fork Headroom (60-70% of REDIS_RAM_BUDGET_MB)
+  const maxmemBytes = Number((await redis.config('GET', 'maxmemory'))[1]);
+  const maxmemRatio = maxmemBytes / (REDIS_RAM_BUDGET_MB * 1024 * 1024);
+  const c1 = maxmemRatio &gt;= 0.6 &amp;&amp; maxmemRatio &lt;= 0.7;
+  if (c1) passed++;
+  console.log(&#96;[&#36;{c1 ? 'PASS' : 'FAIL'}] Check 1 (9.1 Sizing): maxmemory=&#36;{Math.round(maxmemBytes / 1048576)}MB (&#36;{(maxmemRatio * 100).toFixed(1)}% of &#36;{REDIS_RAM_BUDGET_MB}MB budget; must be 60%-70%)&#96;);
+
+  // Check 2: Eviction Policy &amp; TTL Discipline
+  const policy = (await redis.config('GET', 'maxmemory-policy'))[1];
+  const cacheTtl = await redis.ttl('labflow:cache:rooms:all');
+  const lockTtl = await redis.ttl('labflow:lock:room-A201');
+  const queueTtl = await redis.ttl('labflow:queue:emails');
+  const c2 = (policy === 'volatile-lfu' || policy === 'volatile-lru') &amp;&amp; cacheTtl &gt; 0 &amp;&amp; lockTtl === -1 &amp;&amp; queueTtl === -1;
+  if (c2) passed++;
+  console.log(&#96;[&#36;{c2 ? 'PASS' : 'FAIL'}] Check 2 (9.2 Eviction &amp; TTL): policy=&#36;{policy}, cacheTTL=&#36;{cacheTtl}, lockTTL=&#36;{lockTtl}, queueTTL=&#36;{queueTtl}&#96;);
+
+  // Check 3: RDB Integrity (stop-writes-on-bgsave-error=yes + BGSAVE ok)
+  const stopOnErr = (await redis.config('GET', 'stop-writes-on-bgsave-error'))[1];
+  await redis.bgsave();
+  for (let i = 0; i &lt; 60; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    if (p.rdb_bgsave_in_progress === '0') break;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  const pers = parseInfo(await redis.info('persistence'));
+  const c3 = stopOnErr === 'yes' &amp;&amp; pers.rdb_last_bgsave_status === 'ok';
+  if (c3) passed++;
+  console.log(&#96;[&#36;{c3 ? 'PASS' : 'FAIL'}] Check 3 (9.3 RDB &amp; MISCONF): stop-writes-on-bgsave-error=&#36;{stopOnErr}, rdb_last_bgsave_status=&#36;{pers.rdb_last_bgsave_status}&#96;);
+
+  // Check 4: Posture 4 + CONFIG REWRITE persisted to redis.conf + redis-check-rdb OK
+  const confDisk = fs.readFileSync(confPath, 'utf8');
+  const confHasAof = /^appendonly&#92;s+yes&#36;/m.test(confDisk);
+  const fsyncMode = (await redis.config('GET', 'appendfsync'))[1];
+  const rdbFile = path.join(WORK, 'dump.rdb');
+  let rdbCheckOk = false;
+  if (fs.existsSync(rdbFile)) {
+    const chk = execFileSync('redis-check-rdb', [rdbFile], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    rdbCheckOk = chk.includes('RDB looks OK');
+  }
+  const c4 = pers.aof_enabled === '1' &amp;&amp; fsyncMode === 'everysec' &amp;&amp; confHasAof &amp;&amp; rdbCheckOk;
+  if (c4) passed++;
+  console.log(&#96;[&#36;{c4 ? 'PASS' : 'FAIL'}] Check 4 (9.4-9.5 Posture &amp; REWRITE): aof_enabled=&#36;{pers.aof_enabled}, appendfsync=&#36;{fsyncMode}, confHasAof=&#36;{confHasAof}, rdbCheckOk=&#36;{rdbCheckOk}&#96;);
+
+  console.log(&#96;AUDIT RESULT: &#36;{passed}/4 passed&#96;);
+} finally {
+  redis.disconnect();
+  await stopProc(proc);
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+npm install</code></pre>
+
+
+
+<p><strong>Workspace &amp; helper tree</strong> (workspace root <code>lab-redis-ch9/</code>, containing <code>cong-cu/</code> and <code>chay/rd-lab-9/</code>):</p>
 <pre><code class="language-text">.
 ├── cong-cu/
 │   └── redis-tam.mjs              # Shared helper: batRedisTam(port, extraArgs) -&gt; { port, tat() } (used by Tasks 3–4 &amp; 05-buggy)
@@ -700,7 +1737,7 @@ AUDIT RESULT: 4/4 passed</div>
 
 <h3>🧰 Chuẩn bị</h3>
 <p><strong>Yêu cầu:</strong> Node.js 22+ (chạy thẳng <code>.mjs</code>), gói <code>ioredis</code> có sẵn và Redis 7.4+ (<code>redis-server</code>, <code>redis-cli</code>, <code>redis-benchmark</code>, <code>redis-check-rdb</code>, <code>redis-check-aof</code>). Mọi output đo trong bài được chạy thật trên máy soạn (<strong>macOS arm64, Node v26.8.1, Redis 8.2.2, ioredis 5.11.1</strong>) — số byte tuyệt đối, mili giây và số phép/giây trên máy bạn sẽ khác.</p>
-<p><strong>Lưu ý cổng kết nối và hàm dựng Redis tạm:</strong> Nhiệm vụ 1 và 2 nối vào một máy Redis bên ngoài qua biến <code>REDIS_PORT</code> (mặc định <code>6379</code>; rất nên dùng cổng <code>6391</code> trên máy Redis dùng một lần). Nhiệm vụ 3 và 4 (cùng <code>05-restore-buggy.mjs</code>) nhập hàm <code>batRedisTam(port, extraArgs)</code> từ tệp dùng chung <code>cong-cu/redis-tam.mjs</code> ở gốc kho: hàm này tự bật một <code>redis-server</code> tạm biệt lập trên <code>127.0.0.1:&lt;port&gt;</code> kèm các cờ cấu hình tuỳ chọn (ví dụ <code>['--dir', WORK, '--appendonly', 'yes']</code>) và trả về đối tượng <code>{ port, tat }</code> để bạn gọi <code>await srv.tat()</code> trong khối <code>finally</code> tắt sạch khi xong. Nhiệm vụ 5 (<code>05-restore-fixed.mjs</code>) và 6 (<code>06-incident-audit.mjs</code>) có sẵn hai hàm <code>startWithConf</code>/<code>stopProc</code> ngay trong khung để bật/tắt với tệp <code>redis.conf</code> tạm mà không bao giờ đụng tới Redis chính của bạn.</p>
+<p><strong>Lưu ý cổng kết nối và hàm dựng Redis tạm:</strong> Nhiệm vụ 1 và 2 nối vào một máy Redis bên ngoài qua biến <code>REDIS_PORT</code> (mặc định <code>6379</code>; rất nên dùng cổng <code>6391</code> trên máy Redis dùng một lần). Nhiệm vụ 3 và 4 (cùng <code>05-restore-buggy.mjs</code>) nhập hàm <code>batRedisTam(port, extraArgs)</code> từ tệp dùng chung <code>cong-cu/redis-tam.mjs</code> ở thư mục gốc <code>lab-redis-ch9/</code> (khối 📦 bên dưới ghi tệp này): hàm này tự bật một <code>redis-server</code> tạm biệt lập trên <code>127.0.0.1:&lt;port&gt;</code> kèm các cờ cấu hình tuỳ chọn (ví dụ <code>['--dir', WORK, '--appendonly', 'yes']</code>) và trả về đối tượng <code>{ port, tat }</code> để bạn gọi <code>await srv.tat()</code> trong khối <code>finally</code> tắt sạch khi xong. Nhiệm vụ 5 (<code>05-restore-fixed.mjs</code>) và 6 (<code>06-incident-audit.mjs</code>) có sẵn hai hàm <code>startWithConf</code>/<code>stopProc</code> ngay trong khung để bật/tắt với tệp <code>redis.conf</code> tạm mà không bao giờ đụng tới Redis chính của bạn.</p>
 
 <div class="callout danger">
   <p><strong>CẢNH BÁO — CHỈ chạy Nhiệm vụ 1 &amp; 2 trên Redis dùng một lần!</strong> Cả bốn script của Nhiệm vụ 1–2 (<code>01-*</code>, <code>02-*</code>) đều gọi <code>FLUSHDB</code> ở đầu và trong <code>finally</code>; Nhiệm vụ 2 còn sửa <code>maxmemory</code> (<code>3mb</code> &rarr; <code>0</code>) và <code>maxmemory-policy</code> (<code>noeviction</code>). <strong>Tuyệt đối đừng chỉ vào máy Redis đang chứa dữ liệu của Lab 1–8 hay bất kỳ dự án thật nào.</strong> Hãy bật một máy Redis dùng một lần ở cổng riêng (ví dụ <code>redis-server --port 6391 --save "" --appendonly no</code> hoặc một container Docker <code>lab9-redis</code> mới ở cổng <code>6391</code>) rồi truyền <code>REDIS_PORT=6391</code>.</p>
@@ -716,7 +1753,1044 @@ redis-cli -p 6391 PING
 redis-server --version
 node -v</code></pre>
 
-<p><strong>Cây thư mục làm việc và công cụ dùng chung</strong> (từ gốc kho chứa <code>cong-cu/</code> và <code>chay/rd-lab-9/</code>):</p>
+<p><strong>📦 Dựng trọn bộ khởi đầu bằng một khối lệnh.</strong> Bài học trên web không có tệp đính kèm để tải — khối lệnh dưới đây <em>chính là</em> bộ khởi đầu. Dán vào terminal (macOS/Linux, hoặc WSL2/Git Bash trên Windows) từ bất kỳ thư mục nào — nó tạo <code>lab-redis-ch9/</code>, chuyển vào đó, và mọi lệnh sau của lab đều chạy từ thư mục này. Nó ghi đủ mọi tệp khởi đầu, giống từng byte với bản tác giả đã chạy thử để đo các kết quả trong bài:</p>
+<pre><code class="language-bash"># 📦 Dựng trọn bộ khởi đầu rd-lab-9 (11 tệp khởi đầu + 1 tệp dùng chung)
+mkdir -p lab-redis-ch9 &amp;&amp; cd lab-redis-ch9
+mkdir -p chay/rd-lab-9/khoi-dau cong-cu
+
+cat &gt; package.json &lt;&lt;'EOF'
+{
+  "name": "lab-redis-ch9",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ioredis": "5.11.1"
+  }
+}
+EOF
+
+cat &gt; cong-cu/redis-tam.mjs &lt;&lt;'EOF'
+// cong-cu/redis-tam.mjs — bật một redis-server TẠM (chỉ 127.0.0.1, không lưu đĩa) cho demo, tắt khi xong.
+//   import { batRedisTam } from '../../cong-cu/redis-tam.mjs';
+//   const r = await batRedisTam(18610);            // cổng trong dải của khoá
+//   const connection = { host: '127.0.0.1', port: r.port, maxRetriesPerRequest: null };   // BullMQ Worker BẮT BUỘC maxRetriesPerRequest: null
+//   … demo …
+//   await r.tat();                                  // LUÔN tắt (đặt trong finally)
+// Tham số thêm: batRedisTam(cong, ['--maxmemory', '2mb', '--maxmemory-policy', 'noeviction']) để demo bộ nhớ/chính sách đẩy khoá.
+import { spawn } from 'node:child_process';
+import net from 'node:net';
+export async function batRedisTam(port, them = []) {
+  const p = spawn('redis-server', ['--port', String(port), '--bind', '127.0.0.1', '--save', '', '--appendonly', 'no', '--protected-mode', 'yes', ...them], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = ''; p.stdout.on('data', (d) =&gt; (log += d)); p.stderr.on('data', (d) =&gt; (log += d));
+  const han = Date.now() + 5000;
+  for (;;) {
+    const ok = await new Promise((r) =&gt; { const c = net.connect(port, '127.0.0.1', () =&gt; { c.destroy(); r(true); }); c.on('error', (e) =&gt; r(e.code)); });
+    if (ok === true) break;
+    if (ok === 'EPERM') { p.kill(); throw new Error('Kết nối 127.0.0.1 bị SANDBOX chặn (EPERM) — đây không phải lỗi của demo; phải chạy lệnh này ngoài sandbox rồi mới chép output'); }
+    if (p.exitCode !== null || Date.now() &gt; han) { p.kill(); throw new Error('redis-server không lên: ' + log.slice(-400)); }
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  return { port, tat: () =&gt; new Promise((r) =&gt; { if (p.exitCode !== null) return r(); p.once('exit', () =&gt; r()); p.kill('SIGTERM'); }) };
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/01-memory-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/01-memory-buggy.mjs
+// Tinh huong hong: chi nhin used_memory, dung --bigkeys de tim "ke an RAM",
+// va dat maxmemory = 95% RAM may chu (bo qua chi phi phu, dinh used_memory_peak va fork/CoW).
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const map = {};
+  for (const line of raw.split(/&#92;r?&#92;n/)) {
+    if (!line || line.startsWith('#') || !line.includes(':')) continue;
+    const idx = line.indexOf(':');
+    map[line.slice(0, idx)] = line.slice(idx + 1).trim();
+  }
+  return map;
+}
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+try {
+  await redis.flushdb();
+
+  // 1) Tao 3.000 khoa chuoi ti hon (chi 8 byte gia tri) -&gt; chi phi phu dict + header rat lon
+  const p1 = redis.pipeline();
+  for (let i = 0; i &lt; 3000; i++) {
+    p1.set(&#96;labflow:ping:&#36;{i}&#96;, '12345678');
+  }
+  await p1.exec();
+
+  // 2) Tao 2 hash tuong phan:
+  //    - labflow:tiny_fields: 600 truong, moi truong la so nguyen nho (nhieu phan tu, it byte)
+  //    - labflow:heavy_report: chi 40 truong, nhung moi truong 4 KB (~160 KB tong, it phan tu, nhieu byte!)
+  const p2 = redis.pipeline();
+  for (let i = 0; i &lt; 600; i++) p2.hset('labflow:tiny_fields', &#96;f&#36;{i}&#96;, String(i));
+  const chunk4k = 'X'.repeat(4096);
+  for (let i = 0; i &lt; 40; i++) p2.hset('labflow:heavy_report', &#96;sec_&#36;{i}&#96;, chunk4k);
+  await p2.exec();
+
+  // 3) Kiem tra ngay tho: chi doc used_memory + chay --bigkeys
+  const info = parseInfo(await redis.info('memory'));
+  console.log('=== [BUGGY] NAIVE MEMORY CHECK ===');
+  console.log(&#96;used_memory_human: &#36;{info.used_memory_human}&#96;);
+  console.log(&#96;Naive maxmemory plan (95% of 1024 MB budget): &#36;{Math.round(1024 * 0.95)} MB  &lt;-- NO FORK/CoW HEADROOM!&#96;);
+
+  const bigkeysRaw = execFileSync('redis-cli', ['-h', HOST, '-p', String(PORT), '--bigkeys'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  });
+  const biggestHashLine = bigkeysRaw.split('&#92;n').find((l) =&gt; l.includes('Biggest') &amp;&amp; l.includes('hash found '));
+  console.log(&#96;--bigkeys winner (hash): &#36;{biggestHashLine ? biggestHashLine.trim() : 'none'}&#96;);
+
+  const tinyBytes = await redis.call('MEMORY', 'USAGE', 'labflow:tiny_fields', 'SAMPLES', '0');
+  const heavyBytes = await redis.call('MEMORY', 'USAGE', 'labflow:heavy_report', 'SAMPLES', '0');
+  console.log(&#96;Actual bytes -&gt; tiny_fields=&#36;{tinyBytes} B vs heavy_report=&#36;{heavyBytes} B&#96;);
+  console.log('BUG: --bigkeys ranked by FIELD COUNT (600 &gt; 40) and missed the 160+ KB heavy_report hash!');
+} finally {
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/01-memory-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/01-memory-fixed.mjs
+// Khung khoi dau cho Nhiệm vụ 1 — Dien cac cho TODO de phan tich bo nho chuan production.
+// CANH BAO: Script goi flushdb() -&gt; CHI chay tren Redis dung mot lan (vi du REDIS_PORT=6391)!
+import { execFileSync } from 'node:child_process';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const map = {};
+  for (const line of raw.split(/&#92;r?&#92;n/)) {
+    if (!line || line.startsWith('#') || !line.includes(':')) continue;
+    const idx = line.indexOf(':');
+    map[line.slice(0, idx)] = line.slice(idx + 1).trim();
+  }
+  return map;
+}
+
+function parseMemoryStats(arr) {
+  const obj = {};
+  for (let i = 0; i &lt; arr.length; i += 2) obj[arr[i]] = arr[i + 1];
+  return obj;
+}
+
+// TODO 1: Viet ham classifyFragmentation(ratio, isColdOrJustFlushed)
+// - Neu isColdOrJustFlushed === true -&gt; tra 'IGNORE_COLD'
+// - Neu ratio &lt; 1.0 -&gt; tra 'SWAP_EMERGENCY'
+// - Neu ratio &gt; 1.5 -&gt; tra 'HIGH_FRAGMENTATION'
+// - Nguoc lai -&gt; tra 'HEALTHY'
+function classifyFragmentation(ratio, isColdOrJustFlushed = false) {
+  // TODO: implement
+  return 'UNKNOWN';
+}
+
+// TODO 2: Viet ham planMemorySizing({ hostRedisBudgetMb, peakMb, maxmemoryRatio = 0.65 })
+// - Tinh maxmemoryMb = Math.floor(hostRedisBudgetMb * maxmemoryRatio)
+// - Tinh forkHeadroomMb = Math.ceil(peakMb * 0.5) (du phong CoW 50% cua dinh)
+// - Tinh requiredMb = peakMb + forkHeadroomMb
+// - safe = maxmemoryRatio &gt;= 0.6 &amp;&amp; maxmemoryRatio &lt;= 0.7 &amp;&amp; requiredMb &lt;= hostRedisBudgetMb
+// - Tra ve { maxmemoryMb, forkHeadroomMb, requiredMb, safe }
+function planMemorySizing({ hostRedisBudgetMb, peakMb, maxmemoryRatio = 0.65 }) {
+  // TODO: implement
+  return { maxmemoryMb: 0, forkHeadroomMb: 0, requiredMb: 0, safe: false };
+}
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+try {
+  await redis.flushdb();
+
+  // Tao lai cung tap du lieu voi ban buggy
+  const p1 = redis.pipeline();
+  for (let i = 0; i &lt; 3000; i++) p1.set(&#96;labflow:ping:&#36;{i}&#96;, '12345678');
+  await p1.exec();
+
+  const p2 = redis.pipeline();
+  for (let i = 0; i &lt; 600; i++) p2.hset('labflow:tiny_fields', &#96;f&#36;{i}&#96;, String(i));
+  const chunk4k = 'X'.repeat(4096);
+  for (let i = 0; i &lt; 40; i++) p2.hset('labflow:heavy_report', &#96;sec_&#36;{i}&#96;, chunk4k);
+  await p2.exec();
+
+  // TODO 3: Doc 4 con so tu INFO memory + chi phi phu tu MEMORY STATS + MEMORY DOCTOR
+  // Goi y: const mem = parseInfo(await redis.info('memory'));
+  //        const stats = parseMemoryStats(await redis.call('MEMORY', 'STATS'));
+  console.log('=== [FIXED] 4 MEMORY NUMBERS (INFO memory) ===');
+  console.log('TODO 3: in used_memory, used_memory_rss, used_memory_dataset, used_memory_peak, mem_fragmentation_ratio, mem_allocator');
+
+  console.log('=== OVERHEAD BREAKDOWN (MEMORY STATS) ===');
+  console.log('TODO 3: in keys.count, keys.bytes-per-key, overhead.total, dataset.bytes, dataset.percentage, clients.normal, replication.backlog, aof.buffer');
+
+  // TODO 4: Chay redis-cli --memkeys --memkeys-samples 0 bang execFileSync de tim thu pham theo BYTE (heavy_report)
+  console.log('=== BYTE-RANKED CULPRIT (--memkeys) ===');
+  console.log('TODO 4: in dong "Biggest ... hash found ..." tu --memkeys');
+
+  // TODO 5: Goi MEMORY DOCTOR + redis.config('GET', 'activedefrag', 'active-defrag-ignore-bytes', 'active-defrag-threshold-lower'),
+  //         kiem thu classifyFragmentation tren 4 tinh huong (0.85, 1.08, 1.72, 9.0 cold)
+  //         va goi planMemorySizing cho VPS 6 GB (ngan sach Redis 1024 MB, dinh 420 MB, ti le 0.65)
+  console.log('=== FRAGMENTATION &amp; ACTIVE DEFRAG ===');
+  console.log(&#96;classify(0.85)=&#36;{classifyFragmentation(0.85)} | classify(1.08)=&#36;{classifyFragmentation(1.08)} | classify(1.72)=&#36;{classifyFragmentation(1.72)} | classify(9.0, cold)=&#36;{classifyFragmentation(9.0, true)}&#96;);
+
+  const plan = planMemorySizing({ hostRedisBudgetMb: 1024, peakMb: 420, maxmemoryRatio: 0.65 });
+  console.log('=== SIZING PLAN (VPS 6 GB -&gt; Redis budget 1024 MB, peak 420 MB) ===');
+  console.log(&#96;maxmemory=&#36;{plan.maxmemoryMb} MB (65%) | forkHeadroom=&#36;{plan.forkHeadroomMb} MB | required=&#36;{plan.requiredMb} MB | safe=&#36;{plan.safe}&#96;);
+} finally {
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/02-eviction-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/02-eviction-buggy.mjs
+// Tinh huong hong: cham tran maxmemory voi 3 cau hinh sai pho bien:
+// (1) noeviction: ghi loi OOM nhung doc GET van chay -&gt; web hong nua voi;
+// (2) volatile-lru khi KHONG khoa nao co TTL -&gt; thoai hoa am tham thanh noeviction;
+// (3) allkeys-lru tren may dung chung -&gt; xoa mat khoa lock va hang doi khong mot loi bao!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+async function fillUntilOom(prefix, payload, ttlSec = 0) {
+  let written = 0;
+  let firstErr = null;
+  for (let i = 0; i &lt; 600; i++) {
+    try {
+      if (ttlSec &gt; 0) await redis.set(&#96;&#36;{prefix}:&#36;{i}&#96;, payload, 'EX', ttlSec);
+      else await redis.set(&#96;&#36;{prefix}:&#36;{i}&#96;, payload);
+      written++;
+    } catch (err) {
+      firstErr = err.message;
+      break;
+    }
+  }
+  return { written, firstErr };
+}
+
+try {
+  await redis.flushdb();
+  await redis.config('SET', 'maxmemory', '3mb');
+  await redis.config('SET', 'maxmemory-policy', 'noeviction');
+
+  // 1) noeviction: ghi cham tran -&gt; OOM, nhung doc GET van OK
+  await redis.set('labflow:lock:room-301', 'holder-A');
+  await redis.rpush('labflow:queue:emails', '{"to":"sv@fpt.edu.vn","type":"booking"}');
+  const pad8k = 'D'.repeat(8192);
+  const res1 = await fillUntilOom('labflow:cache:page', pad8k, 0);
+  const readDuringOom = await redis.get('labflow:lock:room-301');
+  console.log('=== [BUGGY 1] noeviction AT CEILING ===');
+  console.log(&#96;written=&#36;{res1.written} | writeError=&#36;{res1.firstErr}&#96;);
+  console.log(&#96;GET labflow:lock:room-301 during OOM =&gt; "&#36;{readDuringOom}" (reads succeed while writes fail!)&#96;);
+
+  // 2) volatile-lru khi 0 khoa co TTL -&gt; van OOM y het noeviction!
+  await redis.config('SET', 'maxmemory-policy', 'volatile-lru');
+  let volatileErr = 'none';
+  try {
+    await redis.set('labflow:cache:extra', pad8k);
+  } catch (err) {
+    volatileErr = err.message;
+  }
+  console.log('=== [BUGGY 2] volatile-lru WITH ZERO TTL KEYS ===');
+  console.log(&#96;SET labflow:cache:extra =&gt; ERROR: &#36;{volatileErr}&#96;);
+
+  // 3) allkeys-lru tren may dung chung -&gt; day mat khoa lock &amp; queue quan trong!
+  await redis.config('SET', 'maxmemory-policy', 'allkeys-lru');
+  // Ghi them nhieu khoa cache moi de ep eviction quet qua cac khoa cu dang nam im (lock &amp; queue)
+  for (let i = 0; i &lt; 500; i++) {
+    await redis.set(&#96;labflow:cache:flood:&#36;{i}&#96;, pad8k);
+  }
+  const lockAlive = await redis.exists('labflow:lock:room-301');
+  const queueAlive = await redis.exists('labflow:queue:emails');
+  const statsRaw = await redis.info('stats');
+  const evictedLine = statsRaw.split(/&#92;r?&#92;n/).find((l) =&gt; l.startsWith('evicted_keys:'));
+  console.log('=== [BUGGY 3] allkeys-lru ON SHARED INSTANCE ===');
+  console.log(&#96;&#36;{evictedLine} | lockAlive=&#36;{lockAlive} | queueAlive=&#36;{queueAlive}&#96;);
+  console.log('BUG: Blind eviction deleted idle lock/queue keys without any error or warning!');
+} finally {
+  await redis.config('SET', 'maxmemory', '0').catch(() =&gt; {});
+  await redis.config('SET', 'maxmemory-policy', 'noeviction').catch(() =&gt; {});
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/02-eviction-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/02-eviction-fixed.mjs
+// Khung khoi dau Nhiệm vụ 2 — Dien TODO de:
+// (1) Soi OBJECT IDLETIME (LRU) va OBJECT FREQ (LFU: khoi diem 5, 200 luot doc -&gt; logarit);
+// (2) Chung minh LFU bao ve khoa nong khoi dot quet bot (scan resistance) duoi maxmemory;
+// (3) Ep ky luat TTL (chi cache:* co TTL; lock:* &amp; queue:* KHONG co TTL) + volatile-lfu,
+//     va viet ham auditTtlDiscipline() phat hien vi pham.
+// CANH BAO: Script goi flushdb() va doi maxmemory -&gt; CHI chay tren Redis dung mot lan (vi du REDIS_PORT=6391)!
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 6379);
+const HOST = process.env.REDIS_HOST || '127.0.0.1';
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+// TODO 1: Viet ham auditTtlDiscipline(redis)
+// - Dung SCAN (KHONG dung KEYS *) duyet het cac khoa tien to labflow:*
+// - Neu khoa bat dau bang 'labflow:cache:' ma TTL === -1 -&gt; ghi vao cacheMissingTtl
+// - Neu khoa bat dau bang 'labflow:lock:' hoac 'labflow:queue:' ma TTL &gt;= 0 -&gt; ghi vao protectedHasTtl
+// - Tra ve { cacheMissingTtl, protectedHasTtl, ok: cacheMissingTtl.length === 0 &amp;&amp; protectedHasTtl.length === 0 }
+async function auditTtlDiscipline(redis) {
+  // TODO: implement
+  return { cacheMissingTtl: [], protectedHasTtl: [], ok: false };
+}
+
+const redis = new Redis({ host: HOST, port: PORT });
+
+try {
+  await redis.flushdb();
+
+  // TODO 2: Thu OBJECT IDLETIME duoi allkeys-lru (kiem chung doc IDLETIME khong reset, GET moi reset ve 0)
+  console.log('=== [FIXED 1] APPROXIMATE LRU (OBJECT IDLETIME) ===');
+  console.log('TODO 2: in maxmemory-samples, idleBeforeGet, idleCheckAgain, idleAfterGet');
+
+  // TODO 3: Thu OBJECT FREQ duoi allkeys-lfu (tao khoa 'hot' doc 200 lan vs 'cold' moi tao = 5)
+  console.log('=== [FIXED 2] LOGARITHMIC LFU (OBJECT FREQ) ===');
+  console.log('TODO 3: in lfu-log-factor, lfu-decay-time, freq(hot after 200 GETs), freq(new cold)');
+
+  // TODO 4: Dat maxmemory=3mb, maxmemory-policy=volatile-lfu:
+  //         - Tao khoa bao ve labflow:lock:room-301 &amp; labflow:queue:emails KHONG co TTL
+  //         - Tao khoa nong labflow:cache:hot:rooms co TTL 3600 va doc 200 lan -&gt; ghi nhan hotFreqBeforeFlood
+  //         - Do du khoa de vuot tran 3 MB (vi du 380 khoa bot scan 8 KB, co TTL 600) ep eviction
+  //         - Doi chieu hotFreqBeforeFlood (&gt; 5) voi freq(new cold) (= 5)
+  //         - Kiem chung: lock &amp; queue song 100%, hot key song sot nho LFU, evicted_keys &gt; 0,
+  //           va auditTtlDiscipline(redis).ok === true
+  console.log('=== [FIXED 3] volatile-lfu + TTL DISCIPLINE UNDER BOT SCAN ===');
+  const audit = await auditTtlDiscipline(redis);
+  console.log(&#96;TODO 4: audit.ok=&#36;{audit.ok} (hoan thien TODO 1 &amp; TODO 4 de dat lockAlive=1, queueAlive=1, hotCacheAlive=1, evicted_keys &gt; 0)&#96;);
+} finally {
+  await redis.config('SET', 'maxmemory', '0').catch(() =&gt; {});
+  await redis.config('SET', 'maxmemory-policy', 'noeviction').catch(() =&gt; {});
+  await redis.flushdb().catch(() =&gt; {});
+  redis.disconnect();
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/03-rdb-cow-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/03-rdb-cow-buggy.mjs
+// Tinh huong hong: thu muc du lieu Redis bi chi-doc (chmod 500) -&gt; BGSAVE that bai -&gt; MISCONF,
+// va phan xa SAI luc 3 gio sang: tat stop-writes-on-bgsave-error = no de "sua loi nhanh"!
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19123);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t3-buggy');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--save', '3600 1 300 100 60 10000']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  await redis.set('labflow:booking:101', 'room-A201');
+  // Gia lap su co quyen so huu sau deploy: thu muc dir thanh chi-doc (0500)
+  fs.chmodSync(WORK, 0o500);
+  await redis.bgsave();
+  // Cho bgsave con ket thuc voi loi
+  for (let i = 0; i &lt; 40; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    if (p.rdb_bgsave_in_progress === '0' &amp;&amp; p.rdb_last_bgsave_status === 'err') break;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  const pErr = parseInfo(await redis.info('persistence'));
+  let misconfMsg = 'none';
+  try {
+    await redis.set('labflow:booking:102', 'room-B102');
+  } catch (err) {
+    misconfMsg = err.message;
+  }
+
+  console.log('=== [BUGGY] MISCONF TRIGGERED BY READ-ONLY DIR ===');
+  console.log(&#96;rdb_last_bgsave_status=&#36;{pErr.rdb_last_bgsave_status}&#96;);
+  console.log(&#96;SET labflow:booking:102 =&gt; &#36;{misconfMsg.slice(0, 140)}...&#96;);
+
+  // Phan xa SAI luc 3 gio sang: tat canh bao thay vi sua quyen thu muc!
+  await redis.config('SET', 'stop-writes-on-bgsave-error', 'no');
+  const writeAfterBandaid = await redis.set('labflow:booking:102', 'room-B102');
+  const pAfter = parseInfo(await redis.info('persistence'));
+  const rdbExists = fs.existsSync(path.join(WORK, 'dump.rdb'));
+  console.log('=== [BUGGY] 3 AM BAND-AID (stop-writes-on-bgsave-error no) ===');
+  console.log(&#96;SET after band-aid =&gt; &#36;{writeAfterBandaid} | rdb_last_bgsave_status=&#36;{pAfter.rdb_last_bgsave_status} | dump.rdb exists=&#36;{rdbExists}&#96;);
+  console.log('BUG: Writes look fine, but Redis is STILL failing to persist to disk silently!');
+} finally {
+  fs.chmodSync(WORK, 0o755);
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/03-rdb-cow-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/03-rdb-cow-fixed.mjs
+// Khung khoi dau Nhiệm vụ 3 — Dien TODO de:
+// (1) Doc cau hinh RDB (save, dir, dbfilename, rdbcompression, rdbchecksum, stop-writes-on-bgsave-error);
+// (2) Do BGSAVE khi ranh vs khi ghi de nang (so sanh used_memory, RSS, latest_fork_usec, rdb_last_cow_size);
+// (3) Sua su co MISCONF DUNG CACH: giu stop-writes-on-bgsave-error=yes, sua quyen thu muc (0755),
+//     chay BGSAVE thu cong, xac nhan rdb_last_bgsave_status=ok va ghi tu phuc hoi.
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19123);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t3-fixed');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+// TODO 1: Viet ham waitBgsaveDone(redis) hoi vong INFO persistence toi khi rdb_bgsave_in_progress === '0'
+async function waitBgsaveDone(redis) {
+  // TODO: implement
+  return parseInfo(await redis.info('persistence'));
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+// Ham batRedisTam(port, extraArgs) tu cong-cu/redis-tam.mjs bat redis-server tam va tra ve { port, tat() }
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--save', '3600 1 300 100 60 10000']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // TODO 2a: Doc cau hinh RDB bang redis.config('GET', 'save', 'dbfilename', 'rdbcompression', 'rdbchecksum', 'stop-writes-on-bgsave-error')
+  console.log('=== [FIXED 1] RDB CONFIG ===');
+  console.log('TODO 2a: in cac dong key=value cua cau hinh RDB');
+
+  // TODO 2b: Nap 4.000 khoa x 4 KB, chay BGSAVE luc ranh roi BGSAVE khi dang ghi de 3.000 khoa;
+  //          in used_memory, used_memory_rss, latest_fork_usec, rdb_last_cow_size va kich thuoc dump.rdb
+  console.log('=== [FIXED 2] BGSAVE IDLE vs WRITE-HEAVY (FORK &amp; CoW) ===');
+  console.log('TODO 2b: do Idle BGSAVE vs Write BGSAVE va kich thuoc dump.rdb');
+
+  // TODO 3: Tai hien MISCONF (fs.chmodSync(WORK, 0o500) + BGSAVE), giu nguyen stop-writes-on-bgsave-error=yes,
+  //         sua quyen lai 0755, chay BGSAVE, kiem rdb_last_bgsave_status=ok va SET lai thanh cong!
+  console.log('=== [FIXED 3] PROPER MISCONF RECOVERY (NO BAND-AID) ===');
+  console.log('TODO 3: xac nhan Blocked during error (MISCONF)=true, stop-writes-on-bgsave-error=yes, sau chmod 0755 + BGSAVE -&gt; ok &amp; SET OK');
+} finally {
+  fs.chmodSync(WORK, 0o755);
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/04-aof-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/04-aof-buggy.mjs
+// Tinh huong hong:
+// (1) Dat appendfsync=always cho he thong web thong thuong -&gt; thong luong sut manh;
+// (2) Ghi 5.000 lenh INCR len CUNG 1 bo dem ma khong BGREWRITEAOF -&gt; tep AOF phinh lon chi de luu 1 so nguyen!
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19124);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t4-buggy');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--appendonly', 'yes', '--appendfsync', 'always', '--auto-aof-rewrite-percentage', '0']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // 1) Do thong luong khi dat appendfsync always (chi 2.000 lenh SET de chay nhanh trong lab)
+  const benchAlways = execFileSync('redis-benchmark', ['-h', '127.0.0.1', '-p', String(PORT), '-t', 'set', '-n', '2000', '-q'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).split(/&#92;r|&#92;n/).map((s) =&gt; s.trim()).filter(Boolean).pop();
+
+  await redis.flushdb();
+  // 2) Chay 5.000 lenh INCR len DUNG 1 khoa bo dem (khong ghi lai AOF)
+  const pipe = redis.pipeline();
+  for (let i = 0; i &lt; 5000; i++) pipe.incr('labflow:views:home');
+  await pipe.exec();
+  await new Promise((r) =&gt; setTimeout(r, 150));
+
+  const val = await redis.get('labflow:views:home');
+  const pers = parseInfo(await redis.info('persistence'));
+  const aofDir = path.join(WORK, 'appendonlydir');
+  const incrFile = fs.readdirSync(aofDir).find((f) =&gt; f.endsWith('.incr.aof'));
+  const incrSize = fs.statSync(path.join(aofDir, incrFile)).size;
+
+  console.log('=== [BUGGY] appendfsync=always &amp; UNBOUNDED AOF BLOAT ===');
+  console.log(&#96;Benchmark (always, n=2000): &#36;{benchAlways}&#96;);
+  console.log(&#96;Counter labflow:views:home=&#36;{val} (just ONE integer!), yet &#36;{incrFile}=&#36;{incrSize} bytes&#96;);
+  console.log(&#96;aof_current_size=&#36;{pers.aof_current_size} | aof_base_size=&#36;{pers.aof_base_size} | auto-aof-rewrite-percentage=0&#96;);
+  console.log('BUG: Without BGREWRITEAOF, 5,000 INCRs leave 5,000 RESP commands on disk forever.');
+} finally {
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/04-aof-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/04-aof-fixed.mjs
+// Khung khoi dau Nhiệm vụ 4 — Chia 3 phan (4a / 4b / 4c):
+// - 4a: Bat AOF (appendfsync everysec), soi appendonlydir/ + manifest + RESP tho (EXPIRE -&gt; PEXPIREAT),
+//       va do benchmark 3 che do appendfsync (everysec, always, no) + kiem aof_delayed_fsync;
+// - 4b: Ghi 5.000 INCR, chay BGREWRITEAOF, do muc co lai cua aof_current_size va tang seq manifest;
+// - 4c: Chep ban sao thu muc appendonlydir, gia lap tep .incr.aof bi cat cut, sua bang redis-check-aof --fix.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19124);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t4-fixed');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+// Helper co san: chay redis-benchmark cho lenh SET va loc bo ky tu tien trinh &#92;r
+function runSetBenchmark(port, count = 2000) {
+  return execFileSync('redis-benchmark', ['-h', '127.0.0.1', '-p', String(port), '-t', 'set', '-n', String(count), '-q'], {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).split(/&#92;r|&#92;n/).map((s) =&gt; s.trim()).filter(Boolean).pop();
+}
+
+// TODO 1: Viet ham waitAofRewriteDone(redis) hoi vong INFO persistence toi khi aof_rewrite_in_progress === '0'
+async function waitAofRewriteDone(redis) {
+  // TODO: implement
+  return parseInfo(await redis.info('persistence'));
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+// Ham batRedisTam(port, extraArgs) tu cong-cu/redis-tam.mjs bat san Redis tam co AOF va tat gon trong finally
+const srv = await batRedisTam(PORT, ['--dir', WORK, '--appendonly', 'yes', '--appendfsync', 'everysec']);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // TODO 4a: Doc cau hinh AOF, chay SET + INCR + EXPIRE 60, doc file manifest va .incr.aof de thay PEXPIREAT;
+  //          sau do goi runSetBenchmark(PORT) lan luot duoi appendfsync=everysec, always, no va doc aof_delayed_fsync
+  console.log('=== [FIXED 1] MULTI-PART AOF &amp; DETERMINISTIC RESP ===');
+  console.log('TODO 4a: in config, files, manifest, raw RESP, Contains PEXPIREAT');
+  console.log('=== [FIXED 2] appendfsync BENCHMARK (n=2000 SET) ===');
+  console.log('TODO 4a: in ket qua everysec, always, no va aof_delayed_fsync');
+
+  // TODO 4b: Chay 5.000 INCR len labflow:views:home -&gt; do aof_current_size truoc va sau BGREWRITEAOF -&gt; xem seq manifest tang
+  console.log('=== [FIXED 3] BGREWRITEAOF COMPACTION ===');
+  console.log('TODO 4b: in Before/After rewrite, Counter preserved=5000, files &amp; manifest sau rewrite');
+
+  // TODO 4c: Chep appendonlydir sang thu muc ban sao (fs.cpSync), noi them lenh RESP cat cut vao ban sao,
+  //          kiem bang redis-check-aof va sua bang redis-check-aof --fix (truyen { input: 'y&#92;n' }), roi kiem lai thay "is valid"
+  console.log('=== [FIXED 4] SAFE AOF TRUNCATION REPAIR ON BACKUP COPY ===');
+  console.log('TODO 4c: in ket qua Before --fix, During --fix, After --fix');
+} finally {
+  redis.disconnect();
+  await srv.tat();
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/05-restore-buggy.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/05-restore-buggy.mjs
+// Tinh huong hong:
+// (1) CONFIG REWRITE that bai khi Redis khoi dong khong co tep redis.conf;
+// (2) CONFIG SET appendonly yes nhung quen CONFIG REWRITE -&gt; mat sach sau khi khoi dong lai;
+// (3) Khoi phuc tu dump.rdb khi AOF dang bat ma quen doi appendonlydir / quen tat appendonly luc nap
+//     -&gt; Redis phat lai lenh FLUSHALL tu AOF (hoac tao AOF rong) va khoi dong voi DBSIZE=0!
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import Redis from 'ioredis';
+import { batRedisTam } from '../../../cong-cu/redis-tam.mjs';
+
+const PORT = Number(process.env.REDIS_PORT || 19125);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t5-buggy');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 20000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+async function startWithConf(confPath, extra = []) {
+  const p = spawn('redis-server', [confPath, '--port', String(PORT), ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = '';
+  p.stdout.on('data', (d) =&gt; (log += d));
+  p.stderr.on('data', (d) =&gt; (log += d));
+  const deadline = Date.now() + 5000;
+  while (Date.now() &lt; deadline) {
+    if (p.exitCode !== null) throw new Error('redis-server exited early: ' + log.slice(-300));
+    const ok = await new Promise((res) =&gt; {
+      const s = net.connect(PORT, '127.0.0.1', () =&gt; { s.destroy(); res(true); });
+      s.on('error', () =&gt; res(false));
+    });
+    if (ok) return p;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  p.kill('SIGKILL');
+  throw new Error('redis-server start timeout: ' + log.slice(-300));
+}
+
+const stopProc = (p) =&gt; new Promise((res) =&gt; {
+  if (!p || p.exitCode !== null) return res();
+  p.once('exit', () =&gt; res());
+  p.kill('SIGTERM');
+});
+
+async function waitAofReady(redis) {
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    const hasManifest = fs.existsSync(path.join(WORK, 'appendonlydir', 'appendonly.aof.manifest'));
+    if (p.aof_enabled === '1' &amp;&amp; p.aof_rewrite_in_progress === '0' &amp;&amp; p.aof_rewrite_scheduled === '0' &amp;&amp; hasManifest) return;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  throw new Error('AOF ready timeout');
+}
+
+async function safeBgsave(redis) {
+  const before = await redis.lastsave();
+  if (Math.floor(Date.now() / 1000) &lt;= before) await new Promise((r) =&gt; setTimeout(r, 1100));
+  await redis.bgsave();
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    const nowSave = await redis.lastsave();
+    if (p.rdb_bgsave_in_progress === '0') {
+      if (p.rdb_last_bgsave_status !== 'ok') throw new Error('BGSAVE failed');
+      if (nowSave &gt; before) return;
+    }
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  throw new Error('BGSAVE timeout');
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+
+// 1) Chung minh CONFIG REWRITE that bai khi khong co tep redis.conf
+const noConfSrv = await batRedisTam(PORT);
+const c0 = new Redis({ host: '127.0.0.1', port: PORT });
+let rewriteNoConfErr = 'none';
+try {
+  await c0.config('REWRITE');
+} catch (err) {
+  rewriteNoConfErr = err.message;
+} finally {
+  c0.disconnect();
+  await noConfSrv.tat();
+}
+console.log('=== [BUGGY 1] CONFIG REWRITE WITHOUT redis.conf ===');
+console.log(&#96;CONFIG REWRITE =&gt; ERROR: &#36;{rewriteNoConfErr}&#96;);
+
+// 2) Chung minh CONFIG SET khong co CONFIG REWRITE bi mat khi khoi dong lai
+const confPath = path.join(WORK, 'redis.conf');
+fs.writeFileSync(
+  confPath,
+  &#96;port &#36;{PORT}&#92;nbind 127.0.0.1&#92;nprotected-mode yes&#92;ndir &#36;{WORK}&#92;ndbfilename dump.rdb&#92;nappendonly no&#92;nsave 3600 1&#92;n&#96;,
+  'utf8',
+);
+
+let proc = null;
+let client = null;
+try {
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  await client.config('SET', 'appendonly', 'yes');
+  await waitAofReady(client);
+  const beforeRestart = parseInfo(await client.info('persistence')).aof_enabled;
+  client.disconnect();
+  await stopProc(proc);
+
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  const afterRestart = parseInfo(await client.info('persistence')).aof_enabled;
+  console.log('=== [BUGGY 2] CONFIG SET WITHOUT CONFIG REWRITE ===');
+  console.log(&#96;Before restart: aof_enabled=&#36;{beforeRestart} | After restart (forgot CONFIG REWRITE): aof_enabled=&#36;{afterRestart}&#96;);
+
+  // 3) Bat AOF + CONFIG REWRITE, tao 20 khoa, sao luu dump.rdb, gay su co FLUSHALL, roi khoi phuc SAI
+  await client.config('SET', 'appendonly', 'yes');
+  await client.config('REWRITE');
+  await waitAofReady(client);
+  for (let i = 1; i &lt;= 20; i++) await client.set(&#96;labflow:booking:&#36;{i}&#96;, &#96;room-&#36;{i}&#96;);
+  await safeBgsave(client);
+  fs.copyFileSync(path.join(WORK, 'dump.rdb'), path.join(WORK, 'dump-backup.rdb'));
+
+  // Su co: ai do lo tay chay FLUSHALL!
+  await client.flushall();
+  await new Promise((r) =&gt; setTimeout(r, 150));
+  const afterDisaster = await client.dbsize();
+  client.disconnect();
+  await stopProc(proc);
+
+  // Khoi phuc SAI (cach A): chep dump-backup.rdb vao ma GIU NGUYEN appendonlydir/
+  fs.copyFileSync(path.join(WORK, 'dump-backup.rdb'), path.join(WORK, 'dump.rdb'));
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  const dbAfterBuggyA = await client.dbsize();
+  client.disconnect();
+  await stopProc(proc);
+
+  // Khoi phuc SAI (cach B): doi appendonlydir sang ben NHUNG redis.conf VAN de appendonly yes!
+  fs.copyFileSync(path.join(WORK, 'dump-backup.rdb'), path.join(WORK, 'dump.rdb'));
+  fs.renameSync(path.join(WORK, 'appendonlydir'), path.join(WORK, 'appendonlydir.old'));
+  proc = await startWithConf(confPath);
+  client = new Redis({ host: '127.0.0.1', port: PORT });
+  const dbAfterBuggyB = await client.dbsize();
+
+  console.log('=== [BUGGY 3] FAILED RDB RESTORE WHILE AOF WINS STARTUP ===');
+  console.log(&#96;After accidental FLUSHALL: DBSIZE=&#36;{afterDisaster}&#96;);
+  console.log(&#96;Buggy restore A (copied dump.rdb, kept appendonlydir):            DBSIZE=&#36;{dbAfterBuggyA} (AOF replayed FLUSHALL!)&#96;);
+  console.log(&#96;Buggy restore B (moved appendonlydir, conf still appendonly=yes): DBSIZE=&#36;{dbAfterBuggyB} (ignored dump.rdb!)&#96;);
+} finally {
+  if (client) client.disconnect();
+  if (proc) await stopProc(proc);
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/05-restore-fixed.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/05-restore-fixed.mjs
+// Khung khoi dau Nhiệm vụ 5 — Chia 3 phan (5a / 5b / 5c):
+// - 5a: Ap Tu the 4 (AOF everysec + RDB save + stop-writes-on-bgsave-error yes + noeviction) + CONFIG REWRITE,
+//       xac nhan song sot qua restart, va hoan thien bang chon tu the choosePersistencePosture();
+// - 5b: Viet ham backupAndVerifyRdb() hoi vong LASTSAVE + rdb_bgsave_in_progress va kiem bang redis-check-rdb;
+// - 5c: Dien tap quy trinh khoi phuc 5 buoc sau FLUSHALL + buoc xac minh khoi dong lai binh thuong bang redis.conf.
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 19125);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t5-fixed');
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+// Helper co san (giong 06-incident-audit.mjs): khoi dong / dung redis-server voi tep redis.conf
+async function startWithConf(confPath, extra = []) {
+  const p = spawn('redis-server', [confPath, '--port', String(PORT), ...extra], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = '';
+  p.stdout.on('data', (d) =&gt; (log += d));
+  p.stderr.on('data', (d) =&gt; (log += d));
+  const deadline = Date.now() + 5000;
+  while (Date.now() &lt; deadline) {
+    if (p.exitCode !== null) throw new Error('redis-server exited early: ' + log.slice(-300));
+    const ok = await new Promise((res) =&gt; {
+      const s = net.connect(PORT, '127.0.0.1', () =&gt; { s.destroy(); res(true); });
+      s.on('error', () =&gt; res(false));
+    });
+    if (ok) return p;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  p.kill('SIGKILL');
+  throw new Error('redis-server start timeout: ' + log.slice(-300));
+}
+
+const stopProc = (p) =&gt; new Promise((res) =&gt; {
+  if (!p || p.exitCode !== null) return res();
+  p.once('exit', () =&gt; res());
+  p.kill('SIGTERM');
+});
+
+async function waitAofReady(redis) {
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    const hasManifest = fs.existsSync(path.join(WORK, 'appendonlydir', 'appendonly.aof.manifest'));
+    if (p.aof_enabled === '1' &amp;&amp; p.aof_rewrite_in_progress === '0' &amp;&amp; p.aof_rewrite_scheduled === '0' &amp;&amp; hasManifest) return;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  throw new Error('AOF ready timeout');
+}
+
+// TODO 5a-1: Viet ham choosePersistencePosture({ rebuildable, maxLossSeconds, needsFastBackup })
+// - rebuildable === true &amp;&amp; maxLossSeconds === Infinity -&gt; 'POSTURE_1_NONE'
+// - maxLossSeconds &gt;= 60 -&gt; 'POSTURE_2_RDB_ONLY'
+// - maxLossSeconds &lt;= 1 &amp;&amp; !needsFastBackup -&gt; 'POSTURE_3_AOF_ONLY'
+// - nguoc lai -&gt; 'POSTURE_4_RDB_AND_AOF'
+function choosePersistencePosture({ rebuildable, maxLossSeconds, needsFastBackup }) {
+  // TODO: implement
+  return 'UNKNOWN';
+}
+
+// TODO 5b: Viet ham backupAndVerifyRdb(redis, rdbSrc, rdbDst)
+// - Ghi nhan LASTSAVE (cho qua giay moi neu Math.floor(Date.now() / 1000) &lt;= before)
+// - Goi BGSAVE, hoi vong toi khi rdb_bgsave_in_progress === '0' va nowSave &gt; before
+// - Kiem rdb_last_bgsave_status === 'ok'
+// - Chep rdbSrc -&gt; rdbDst va chay redis-check-rdb xac nhan '&#92;o/ RDB looks OK! &#92;o/'
+async function backupAndVerifyRdb(redis, rdbSrc, rdbDst) {
+  // TODO: implement
+  return { ok: false, okLine: '' };
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+const confPath = path.join(WORK, 'redis.conf');
+fs.writeFileSync(
+  confPath,
+  &#96;port &#36;{PORT}&#92;nbind 127.0.0.1&#92;nprotected-mode yes&#92;ndir &#36;{WORK}&#92;ndbfilename dump.rdb&#92;nappendonly no&#92;nsave ""&#92;n&#96;,
+  'utf8',
+);
+
+let proc = null;
+let client = null;
+try {
+  // TODO 5a-2: Dung startWithConf(confPath) bat server, dat Tu the 4 + CONFIG REWRITE,
+  //            waitAofReady(client), dung server bang stopProc(proc), bat lai va xac nhan aof_enabled=1
+  console.log('=== [FIXED 1] POSTURE 4 + CONFIG REWRITE SURVIVED RESTART ===');
+  console.log('TODO 5a: aof_enabled=1 | aof_last_write_status=ok | maxmemory-policy=noeviction');
+
+  // TODO 5b-2: Nap 20 khoa labflow:booking:1..20, goi backupAndVerifyRdb(...) -&gt; in backupVerified &amp; checkLine
+  console.log('=== [FIXED 2] VERIFIED BACKUP (LASTSAVE POLL + redis-check-rdb) ===');
+  console.log('TODO 5b: backupVerified=true | checkLine=... RDB looks OK! ...');
+
+  // TODO 5c: Gia lap FLUSHALL -&gt; thuc hien dung 5 buoc khoi phuc thong nhat + buoc xac minh:
+  //   Buoc 1: Dung Redis (client.disconnect() + await stopProc(proc))
+  //   Buoc 2: Chep dump-backup.rdb -&gt; dump.rdb
+  //   Buoc 3: Doi appendonlydir -&gt; appendonlydir.old
+  //   Buoc 4: Bat Redis voi ['--appendonly', 'no'] de nap dump.rdb, xac nhan DBSIZE=20 &amp; labflow:booking:1=room-1
+  //   Buoc 5: Bat lai AOF (CONFIG SET appendonly yes + CONFIG REWRITE + waitAofReady)
+  //   Xac minh: Khoi dong lai binh thuong bang startWithConf(confPath) (khong co --appendonly no) -&gt; DBSIZE=20 &amp; aof_enabled=1
+  console.log('=== [FIXED 3] 5-STEP DISASTER RESTORE (AFTER FLUSHALL) ===');
+  console.log('TODO 5c: in DBSIZE sau FLUSHALL, sau Buoc 4 (--appendonly no), va sau buoc Xac minh');
+
+  // Kiem tra 3 ca chon tu the ben vung (tham so chuan da ghi san)
+  console.log('=== [FIXED 4] PERSISTENCE POSTURE MATRIX ===');
+  console.log(&#96;Pure room-list cache:    &#36;{choosePersistencePosture({ rebuildable: true, maxLossSeconds: Infinity, needsFastBackup: false })}&#96;);
+  console.log(&#96;Analytics view counters: &#36;{choosePersistencePosture({ rebuildable: false, maxLossSeconds: 60, needsFastBackup: true })}&#96;);
+  console.log(&#96;Booking queue &amp; ledger:  &#36;{choosePersistencePosture({ rebuildable: false, maxLossSeconds: 1, needsFastBackup: true })}&#96;);
+} finally {
+  if (client) client.disconnect();
+  if (proc) await stopProc(proc);
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+cat &gt; chay/rd-lab-9/khoi-dau/06-incident-audit.mjs &lt;&lt;'EOF'
+// chay/rd-lab-9/khoi-dau/06-incident-audit.mjs
+// Nhiệm vụ 6 — Kiem toan su co 2 gio sang tren VPS 6 GB cua LabFlow (4 loi an tu Bai 9.1–9.5).
+// Ban khoi dau nay co y chua 4 cau hinh sai -&gt; chay se FAIL 0/4.
+// Nguoi hoc sua 4 cho TODO ben duoi (hoac doi chieu voi giai/06-incident-audit-fixed.mjs) de dat 4/4!
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import Redis from 'ioredis';
+
+const PORT = Number(process.env.REDIS_PORT || 19126);
+const WORK = path.resolve('chay/rd-lab-9/.tmp-t6-buggy');
+const REDIS_RAM_BUDGET_MB = 1024; // Phan RAM danh rieng cho Redis tren VPS 6 GB (chung voi Next.js, Express, Postgres)
+setTimeout(() =&gt; { console.error('TIMEOUT'); process.exit(2); }, 25000).unref();
+
+function parseInfo(raw) {
+  const m = {};
+  for (const l of raw.split(/&#92;r?&#92;n/)) {
+    if (!l || l.startsWith('#') || !l.includes(':')) continue;
+    const i = l.indexOf(':');
+    m[l.slice(0, i)] = l.slice(i + 1).trim();
+  }
+  return m;
+}
+
+async function startWithConf(confPath) {
+  const p = spawn('redis-server', [confPath, '--port', String(PORT)], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let log = '';
+  p.stdout.on('data', (d) =&gt; (log += d));
+  p.stderr.on('data', (d) =&gt; (log += d));
+  const deadline = Date.now() + 5000;
+  while (Date.now() &lt; deadline) {
+    if (p.exitCode !== null) throw new Error('redis-server exited early: ' + log.slice(-300));
+    const ok = await new Promise((res) =&gt; {
+      const s = net.connect(PORT, '127.0.0.1', () =&gt; { s.destroy(); res(true); });
+      s.on('error', () =&gt; res(false));
+    });
+    if (ok) return p;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  p.kill('SIGKILL');
+  throw new Error('redis-server failed to start');
+}
+
+const stopProc = (p) =&gt; new Promise((res) =&gt; {
+  if (!p || p.exitCode !== null) return res();
+  const t = setTimeout(() =&gt; { try { p.kill('SIGKILL'); } catch {} res(); }, 3000);
+  t.unref();
+  p.once('exit', () =&gt; { clearTimeout(t); res(); });
+  p.kill('SIGTERM');
+});
+
+async function waitAofReady(redis) {
+  for (let i = 0; i &lt; 80; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    if (p.aof_enabled === '1' &amp;&amp; p.aof_rewrite_in_progress === '0' &amp;&amp; p.aof_rewrite_scheduled === '0') return;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+}
+
+fs.rmSync(WORK, { recursive: true, force: true });
+fs.mkdirSync(WORK, { recursive: true });
+const confPath = path.join(WORK, 'redis.conf');
+
+// Muc tieu kiem toan: chay script truoc, doc 4 dong [FAIL] va tu tim ra 4 loi cau hinh/van hanh ben duoi.
+fs.writeFileSync(
+  confPath,
+  [
+    &#96;port &#36;{PORT}&#96;,
+    'bind 127.0.0.1',
+    'protected-mode yes',
+    &#96;dir &#36;{WORK}&#96;,
+    'dbfilename dump.rdb',
+    'maxmemory 960mb',
+    'maxmemory-policy allkeys-lru',
+    'save 900 1 300 100 60 10000',
+    'stop-writes-on-bgsave-error no',
+    'appendonly no',
+    'appendfsync everysec',
+  ].join('&#92;n') + '&#92;n',
+  'utf8',
+);
+
+const proc = await startWithConf(confPath);
+const redis = new Redis({ host: '127.0.0.1', port: PORT });
+
+try {
+  // Nap du lieu mau cho LabFlow
+  await redis.set('labflow:cache:rooms:all', '["A201","B102"]');
+  await redis.set('labflow:lock:room-A201', 'worker-1', 'EX', 60);
+  await redis.rpush('labflow:queue:emails', '{"id":1}');
+
+  // Bat AOF luc dang chay
+  await redis.config('SET', 'appendonly', 'yes');
+  await waitAofReady(redis);
+
+  // --- 4 CONG KIEM TOAN ---
+  let passed = 0;
+
+  // Check 1: Sizing &amp; Fork Headroom (60-70% of REDIS_RAM_BUDGET_MB)
+  const maxmemBytes = Number((await redis.config('GET', 'maxmemory'))[1]);
+  const maxmemRatio = maxmemBytes / (REDIS_RAM_BUDGET_MB * 1024 * 1024);
+  const c1 = maxmemRatio &gt;= 0.6 &amp;&amp; maxmemRatio &lt;= 0.7;
+  if (c1) passed++;
+  console.log(&#96;[&#36;{c1 ? 'PASS' : 'FAIL'}] Check 1 (9.1 Sizing): maxmemory=&#36;{Math.round(maxmemBytes / 1048576)}MB (&#36;{(maxmemRatio * 100).toFixed(1)}% of &#36;{REDIS_RAM_BUDGET_MB}MB budget; must be 60%-70%)&#96;);
+
+  // Check 2: Eviction Policy &amp; TTL Discipline
+  const policy = (await redis.config('GET', 'maxmemory-policy'))[1];
+  const cacheTtl = await redis.ttl('labflow:cache:rooms:all');
+  const lockTtl = await redis.ttl('labflow:lock:room-A201');
+  const queueTtl = await redis.ttl('labflow:queue:emails');
+  const c2 = (policy === 'volatile-lfu' || policy === 'volatile-lru') &amp;&amp; cacheTtl &gt; 0 &amp;&amp; lockTtl === -1 &amp;&amp; queueTtl === -1;
+  if (c2) passed++;
+  console.log(&#96;[&#36;{c2 ? 'PASS' : 'FAIL'}] Check 2 (9.2 Eviction &amp; TTL): policy=&#36;{policy}, cacheTTL=&#36;{cacheTtl}, lockTTL=&#36;{lockTtl}, queueTTL=&#36;{queueTtl}&#96;);
+
+  // Check 3: RDB Integrity (stop-writes-on-bgsave-error=yes + BGSAVE ok)
+  const stopOnErr = (await redis.config('GET', 'stop-writes-on-bgsave-error'))[1];
+  await redis.bgsave();
+  for (let i = 0; i &lt; 60; i++) {
+    const p = parseInfo(await redis.info('persistence'));
+    if (p.rdb_bgsave_in_progress === '0') break;
+    await new Promise((r) =&gt; setTimeout(r, 50));
+  }
+  const pers = parseInfo(await redis.info('persistence'));
+  const c3 = stopOnErr === 'yes' &amp;&amp; pers.rdb_last_bgsave_status === 'ok';
+  if (c3) passed++;
+  console.log(&#96;[&#36;{c3 ? 'PASS' : 'FAIL'}] Check 3 (9.3 RDB &amp; MISCONF): stop-writes-on-bgsave-error=&#36;{stopOnErr}, rdb_last_bgsave_status=&#36;{pers.rdb_last_bgsave_status}&#96;);
+
+  // Check 4: Posture 4 + CONFIG REWRITE persisted to redis.conf + redis-check-rdb OK
+  const confDisk = fs.readFileSync(confPath, 'utf8');
+  const confHasAof = /^appendonly&#92;s+yes&#36;/m.test(confDisk);
+  const fsyncMode = (await redis.config('GET', 'appendfsync'))[1];
+  const rdbFile = path.join(WORK, 'dump.rdb');
+  let rdbCheckOk = false;
+  if (fs.existsSync(rdbFile)) {
+    const chk = execFileSync('redis-check-rdb', [rdbFile], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    rdbCheckOk = chk.includes('RDB looks OK');
+  }
+  const c4 = pers.aof_enabled === '1' &amp;&amp; fsyncMode === 'everysec' &amp;&amp; confHasAof &amp;&amp; rdbCheckOk;
+  if (c4) passed++;
+  console.log(&#96;[&#36;{c4 ? 'PASS' : 'FAIL'}] Check 4 (9.4-9.5 Posture &amp; REWRITE): aof_enabled=&#36;{pers.aof_enabled}, appendfsync=&#36;{fsyncMode}, confHasAof=&#36;{confHasAof}, rdbCheckOk=&#36;{rdbCheckOk}&#96;);
+
+  console.log(&#96;AUDIT RESULT: &#36;{passed}/4 passed&#96;);
+} finally {
+  redis.disconnect();
+  await stopProc(proc);
+  fs.rmSync(WORK, { recursive: true, force: true });
+}
+EOF
+
+npm install</code></pre>
+
+
+
+<p><strong>Cây thư mục làm việc và công cụ dùng chung</strong> (thư mục gốc <code>lab-redis-ch9/</code>, chứa <code>cong-cu/</code> và <code>chay/rd-lab-9/</code>):</p>
 <pre><code class="language-text">.
 ├── cong-cu/
 │   └── redis-tam.mjs              # Công cụ dùng chung: batRedisTam(port, extraArgs) -&gt; { port, tat() } (dùng ở Nhiệm vụ 3–4 &amp; 05-buggy)

@@ -523,6 +523,580 @@
           "vi": "bất biến"
         }
       ]
+    },
+    {
+      "title": "Library catalogue index: is it still a valid search tree?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "binary search tree",
+        "in-order traversal",
+        "range constraints"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The library catalogue keeps book IDs in a binary search tree. After a crash, someone patched nodes by hand. Check whether the tree is still a valid BST: for <b>every</b> node, all IDs in its left subtree are strictly smaller and all IDs in its right subtree are strictly larger (so duplicates are not allowed). An empty tree is valid.</p>\n<p>Write <code>isValidIndex(root)</code> returning <code>true</code> or <code>false</code>.</p>\n<p>Equivalent LeetCode pattern: <i>Validate Binary Search Tree</i>. Comparing each node only with its two children is the classic wrong answer.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Danh mục thư viện giữ mã sách trong một cây nhị phân tìm kiếm. Sau một sự cố, có người vá các nút bằng tay. Hãy kiểm cây có còn là BST hợp lệ: với <b>mọi</b> nút, mọi mã trong cây con trái nhỏ hơn hẳn và mọi mã trong cây con phải lớn hơn hẳn (nên không được trùng). Cây rỗng là hợp lệ.</p>\n<p>Viết <code>isValidIndex(root)</code> trả về <code>true</code> hoặc <code>false</code>.</p>\n<p>Tương đương dạng LeetCode: <i>Validate Binary Search Tree</i>. Chỉ so mỗi nút với hai con là lời giải sai kinh điển.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "root — tree node or null; values are integers (may be negative).|||root — nút cây hoặc null; giá trị là số nguyên (có thể âm).",
+      "outputSpec": "boolean.",
+      "constraints": "0 ≤ nodes ≤ 10⁵; depth ≤ 3 000.|||0 ≤ số nút ≤ 10⁵; độ sâu ≤ 3 000.",
+      "examplesJson": [
+        {
+          "input": "isValidIndex([20,10,30,5,15,25,35])",
+          "output": "true",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "A node constrains its whole subtree, not just its children: pass an allowed range <code>(low, high)</code> down — going left sets <code>high = node.val</code>, going right sets <code>low = node.val</code>.|||Một nút ràng buộc cả cây con của nó, không chỉ hai con: truyền khoảng cho phép <code>(low, high)</code> xuống — đi trái đặt <code>high = node.val</code>, đi phải đặt <code>low = node.val</code>.",
+        "Equivalent and often simpler: an in-order walk of a valid BST is strictly increasing — compare each value with the previous one.|||Tương đương và thường gọn hơn: duyệt trung thứ tự một BST hợp lệ cho dãy tăng nghiêm ngặt — so mỗi giá trị với giá trị trước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * root: { val, left, right } | null\n * returns true if the tree is a valid BST with strictly distinct keys\n */\nfunction isValidIndex(root) {\n  // Write your solution here\n  return true;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — iterative in-order; the sequence must strictly increase.\nfunction isValidIndex(root) {\n  // iterative in-order: a BST with distinct keys is exactly a tree whose in-order sequence strictly increases\n  var stack = [], node = root, prev = -Infinity;\n  while (node || stack.length) {\n    while (node) { stack.push(node); node = node.left; }\n    node = stack.pop();\n    if (node.val <= prev) return false; // not strictly increasing ⇒ some ancestor's bound is broken\n    prev = node.val;\n    node = node.right;\n  }\n  return true;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>For distinct keys, the BST property holds at every node iff the in-order sequence is strictly increasing: in-order lists the left subtree, the node, then the right subtree, so a violation of any ancestor's bound shows up as a descent somewhere in the sequence, and conversely an increasing sequence means every left subtree is below and every right subtree above its node. The explicit stack avoids deep recursion and stops at the first descent. O(n) time, O(h) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Với khoá khác nhau, tính chất BST đúng ở mọi nút khi và chỉ khi dãy trung thứ tự tăng nghiêm ngặt: trung thứ tự liệt kê cây con trái, nút, rồi cây con phải, nên vi phạm cận của bất kỳ tổ tiên nào cũng hiện ra thành một chỗ giảm trong dãy, và ngược lại dãy tăng nghĩa là mọi cây con trái nằm dưới và mọi cây con phải nằm trên nút của nó. Ngăn xếp tự quản tránh đệ quy sâu và dừng ở chỗ giảm đầu tiên. O(n) thời gian, O(h) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A proper index ⇒ true",
+              "vi": "Chỉ mục đúng ⇒ true"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([20,10,30,5,15,25,35])));\n})()",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "25 is in the LEFT subtree of 20 ⇒ false",
+              "vi": "25 nằm trong cây con TRÁI của 20 ⇒ false"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([20,10,30,5,25])));\n})()",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "Empty ⇒ true",
+              "vi": "Rỗng ⇒ true"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([])));\n})()",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Duplicate ID ⇒ false",
+              "vi": "Mã trùng ⇒ false"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([2,2])));\n})()",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Negative IDs are fine",
+              "vi": "Mã âm vẫn hợp lệ"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([-10,-20,0])));\n})()",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "4 under 8 but right of 5 ⇒ false",
+              "vi": "4 dưới 8 nhưng bên phải 5 ⇒ false"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([5,1,8,null,null,4,9])));\n})()",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([7])));\n})()",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "1 000-deep chain, increasing ⇒ true",
+              "vi": "Chuỗi sâu 1 000, tăng dần ⇒ true"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay((function () { var a = [0]; for (var i = 1; i < 1000; i++) a.push(null, i * 10); return a; })())));\n})()",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (isValidIndex(__cay([2147483647,1])));\n})()",
+            "mongDoi": true,
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only <code>left.val &lt; node.val &lt; right.val</code>: a grandchild on the wrong side of the root slips through.|||Chỉ kiểm <code>left.val &lt; node.val &lt; right.val</code>: một cháu nằm sai phía của gốc lọt qua."
+        },
+        {
+          "loi": "Using <code>≤</code>: duplicate IDs are accepted.|||Dùng <code>≤</code>: mã trùng được chấp nhận."
+        },
+        {
+          "loi": "Starting the range at 0 or at a \"big number\": negative IDs or very large IDs are rejected. Use ±Infinity.|||Khởi tạo khoảng bằng 0 hoặc một \"số to\": mã âm hoặc rất lớn bị loại nhầm. Dùng ±Infinity."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "BST property",
+          "vi": "tính chất BST"
+        },
+        {
+          "en": "in-order",
+          "vi": "trung thứ tự"
+        },
+        {
+          "en": "bounds",
+          "vi": "cận"
+        },
+        {
+          "en": "strictly increasing",
+          "vi": "tăng nghiêm ngặt"
+        }
+      ]
+    },
+    {
+      "title": "Scholarship shortlist: the k-th best rank without sorting everything",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "binary search tree",
+        "iterative in-order",
+        "early exit"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The scholarship office stores applicants' rank numbers in a BST (distinct keys; rank 1 is best). Committee members repeatedly ask \"who is the k-th best?\", usually for small k.</p>\n<p>Write <code>kthSmallestScore(root, k)</code> returning the k-th smallest key (1-based, 1 ≤ k ≤ number of nodes).</p>\n<p>Equivalent LeetCode pattern: <i>Kth Smallest Element in a BST</i>. The large check asks 20 000 questions with k ≤ 20 on a tree of 200 000 keys: an in-order walk that collects all keys each time is too slow — stop after k steps.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng học bổng lưu số thứ hạng của ứng viên trong một BST (khoá khác nhau; hạng 1 là tốt nhất). Thành viên hội đồng liên tục hỏi \"ai đứng thứ k?\", thường với k nhỏ.</p>\n<p>Viết <code>kthSmallestScore(root, k)</code> trả về khoá nhỏ thứ k (đếm từ 1, 1 ≤ k ≤ số nút).</p>\n<p>Tương đương dạng LeetCode: <i>Kth Smallest Element in a BST</i>. Kiểm lớn hỏi 20 000 câu với k ≤ 20 trên cây 200 000 khoá: duyệt trung thứ tự gom hết khoá mỗi lần là quá chậm — hãy dừng sau k bước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "root — non-empty BST; k — 1 ≤ k ≤ nodes.|||root — BST không rỗng; k — 1 ≤ k ≤ số nút.",
+      "outputSpec": "number — the k-th smallest key.|||number — khoá nhỏ thứ k.",
+      "constraints": "1 ≤ nodes ≤ 2·10⁵.\nTarget O(h + k) per query.|||1 ≤ số nút ≤ 2·10⁵.\nMục tiêu O(h + k) mỗi truy vấn.",
+      "examplesJson": [
+        {
+          "input": "kthSmallestScore([5,3,6,2,4,null,null,1], 3)",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "In-order visits keys in increasing order, so the k-th visited key is the answer.|||Trung thứ tự thăm khoá theo thứ tự tăng, nên khoá thứ k được thăm là đáp án.",
+        "Use the iterative in-order with a stack (push the left spine, pop, go right) and return as soon as you have popped k nodes — you never touch the rest of the tree.|||Dùng trung thứ tự lặp với ngăn xếp (đẩy cả sườn trái, lấy ra, sang phải) và trả về ngay khi đã lấy ra k nút — không chạm tới phần còn lại của cây."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * root: BST { val, left, right }, k: 1-based rank\n * returns the k-th smallest key\n */\nfunction kthSmallestScore(root, k) {\n  // Write your solution here\n  return root.val;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — iterative in-order with a stack, stop at the k-th pop.\nfunction kthSmallestScore(root, k) {\n  var stack = [], node = root;\n  while (node || stack.length) {\n    while (node) { stack.push(node); node = node.left; } // go to the smallest unvisited key\n    node = stack.pop();\n    if (--k === 0) return node.val; // the k-th key popped in in-order is the k-th smallest — stop here\n    node = node.right;\n  }\n  return null; // k larger than the tree (not tested)\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The iterative in-order pops keys in increasing order; before the first pop it pushes the left spine (h nodes), and each later pop does O(1) amortised work plus pushing a left spine of the right child. Stopping at the k-th pop therefore costs O(h + k): with h ≈ 18 and k ≤ 20 that is about 40 node visits per query instead of 200 000. Memory O(h) for the stack.</p>",
+      "solutionExplanationHtmlVi": "<p>Trung thứ tự lặp lấy khoá ra theo thứ tự tăng; trước lần lấy đầu nó đẩy sườn trái (h nút), và mỗi lần lấy sau tốn O(1) khấu hao cộng việc đẩy sườn trái của con phải. Dừng ở lần lấy thứ k vì vậy tốn O(h + k): với h ≈ 18 và k ≤ 20 là khoảng 40 lần thăm nút mỗi truy vấn thay vì 200 000. Bộ nhớ O(h) cho ngăn xếp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "1 2 3 4 5 6 ⇒ 3rd is 3",
+              "vi": "1 2 3 4 5 6 ⇒ thứ 3 là 3"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay([5,3,6,2,4,null,null,1]), 3));\n})()",
+            "mongDoi": 3
+          },
+          {
+            "moTa": {
+              "en": "k = 1 ⇒ the minimum",
+              "vi": "k = 1 ⇒ nhỏ nhất"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay([5,3,6,2,4,null,null,1]), 1));\n})()",
+            "mongDoi": 1
+          },
+          {
+            "moTa": {
+              "en": "One node",
+              "vi": "Một nút"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay([8]), 1));\n})()",
+            "mongDoi": 8
+          },
+          {
+            "moTa": {
+              "en": "k = n ⇒ the maximum",
+              "vi": "k = n ⇒ lớn nhất"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay([5,3,6,2,4,null,null,1]), 6));\n})()",
+            "mongDoi": 6,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The root itself",
+              "vi": "Chính là gốc"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay([20,10,30,5,15,25,35]), 4));\n})()",
+            "mongDoi": 20,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "1 000-deep chain",
+              "vi": "Chuỗi sâu 1 000"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay((function () { var a = [0]; for (var i = 1; i < 1000; i++) a.push(null, i * 10); return a; })()), 777));\n})()",
+            "mongDoi": 7760,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay([50,30,70,20,40,60,80,null,25,35]), 5));\n})()",
+            "mongDoi": 40,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (kthSmallestScore(__cay([3,1,4,null,2]), 2));\n})()",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 20 000 queries with k ≤ 20 on 200 000 keys (collecting every key per query ⇒ 4·10⁹ visits)",
+              "vi": "Hiệu năng: 20 000 truy vấn với k ≤ 20 trên 200 000 khoá (gom mọi khoá mỗi truy vấn ⇒ 4·10⁹ lần thăm)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, keys = new Array(n); for (var i = 0; i < n; i++) keys[i] = i * 5; function build(lo, hi) { if (lo > hi) return null; var m = (lo + hi) >> 1; return { val: keys[m], left: build(lo, m - 1), right: build(m + 1, hi) }; } var root = build(0, n - 1); var t = 0; for (var q = 0; q < 20000; q++) t += kthSmallestScore(root, 1 + R(20)); t += kthSmallestScore(root, n); return t;\n})()",
+            "mongDoi": 1954240
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Building the full sorted array of keys on every call: O(n) per query ⇒ 4·10⁹ steps on the large check.|||Dựng cả mảng khoá đã sắp ở mỗi lời gọi: O(n) mỗi truy vấn ⇒ 4·10⁹ bước ở kiểm lớn."
+        },
+        {
+          "loi": "Off by one: returning the key after k pops, or treating k as 0-based.|||Lệch một: trả khoá sau k + 1 lần lấy ra, hoặc coi k là đếm từ 0."
+        },
+        {
+          "loi": "A recursive in-order that \"finds\" the answer but keeps recursing through the whole tree because the return value is ignored.|||Trung thứ tự đệ quy \"tìm thấy\" đáp án nhưng vẫn đệ quy hết cây vì giá trị trả về bị bỏ qua."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "k-th smallest",
+          "vi": "nhỏ thứ k"
+        },
+        {
+          "en": "left spine",
+          "vi": "sườn trái"
+        },
+        {
+          "en": "early exit",
+          "vi": "dừng sớm"
+        },
+        {
+          "en": "amortised",
+          "vi": "khấu hao"
+        }
+      ]
+    },
+    {
+      "title": "Withdrawn course code: delete a key from the catalogue BST",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "binary search tree",
+        "deletion",
+        "in-order successor"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The training department keeps course codes (distinct integers) in a BST. When a course is withdrawn, its code must be removed and the tree must remain a BST. To make every system produce the same tree, the department fixes the convention:</p>\n<ul><li>key not present ⇒ the tree is unchanged;</li><li>node with no child ⇒ removed; one child ⇒ that child takes its place;</li><li>two children ⇒ copy the <b>smallest key of the right subtree</b> (the in-order successor) into the node, then delete that key from the right subtree.</li></ul>\n<p>Write <code>deleteKey(root, key)</code> returning the new root. Checks print the result as a level-order array.</p>\n<p>Equivalent LeetCode pattern: <i>Delete Node in a BST</i> (with the successor convention fixed).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the root of the resulting tree.</li>\n  <li>You may modify the tree in place; the root may change (or become null).</li>\n  <li>Follow the convention exactly: a node with two children is replaced by its in-order <b>successor</b>.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng đào tạo giữ mã môn (số nguyên khác nhau) trong một BST. Khi một môn bị rút, mã của nó phải bị xoá và cây vẫn phải là BST. Để mọi hệ thống cho ra cùng một cây, phòng quy ước:</p>\n<ul><li>khoá không có ⇒ cây giữ nguyên;</li><li>nút không con ⇒ bỏ đi; một con ⇒ con đó thế chỗ;</li><li>hai con ⇒ chép <b>khoá nhỏ nhất của cây con phải</b> (khoá kế tiếp trong trung thứ tự) vào nút, rồi xoá khoá đó khỏi cây con phải.</li></ul>\n<p>Viết <code>deleteKey(root, key)</code> trả về gốc mới. Các kiểm in kết quả dạng mảng theo tầng.</p>\n<p>Tương đương dạng LeetCode: <i>Delete Node in a BST</i> (đã cố định quy ước successor).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> gốc của cây kết quả.</li>\n  <li>Được sửa cây tại chỗ; gốc có thể đổi (hoặc thành null).</li>\n  <li>Theo đúng quy ước: nút có hai con được thay bằng khoá <b>kế tiếp</b> trong trung thứ tự (successor).</li>\n</ul>",
+      "inputSpec": "root — BST or null; key — integer.|||root — BST hoặc null; key — số nguyên.",
+      "outputSpec": "The root of the BST without key (level-order array in the checks).|||Gốc của BST không còn key (mảng theo tầng trong các kiểm).",
+      "constraints": "0 ≤ nodes ≤ 10⁴; depth ≤ 1 000.\nTarget O(h).|||0 ≤ số nút ≤ 10⁴; độ sâu ≤ 1 000.\nMục tiêu O(h).",
+      "examplesJson": [
+        {
+          "input": "deleteKey([5,3,6,2,4,null,7], 3)  →  as level-order array",
+          "output": "[5,4,6,2,null,null,7]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Search like a BST lookup, recursing into one side and re-attaching the returned subtree: <code>root.left = deleteKey(root.left, key)</code>.|||Tìm như tra BST, đệ quy vào một phía rồi gắn lại cây con trả về: <code>root.left = deleteKey(root.left, key)</code>.",
+        "At the key: handle 0/1 child by returning the other child. With 2 children, walk to the leftmost node of the right subtree, copy its key, then delete that key from the right subtree (it has at most a right child).|||Tại khoá: trường hợp 0/1 con thì trả con còn lại. Hai con thì đi tới nút trái nhất của cây con phải, chép khoá của nó, rồi xoá khoá đó khỏi cây con phải (nó tối đa chỉ có con phải)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * root: BST { val, left, right } | null, key: number\n * returns the root after deleting key (two children => replace with the in-order successor)\n */\nfunction deleteKey(root, key) {\n  // Write your solution here\n  return root;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — recursive delete; two children ⇒ copy the in-order successor and delete it on the right.\nfunction deleteKey(root, key) {\n  if (!root) return null;\n  if (key < root.val) { root.left = deleteKey(root.left, key); return root; }\n  if (key > root.val) { root.right = deleteKey(root.right, key); return root; }\n  if (!root.left) return root.right;  // 0 or 1 child: the child (or null) takes the node's place\n  if (!root.right) return root.left;\n  var s = root.right;                 // 2 children: smallest key of the right subtree = in-order successor\n  while (s.left) s = s.left;\n  root.val = s.val;                   // copy it up …\n  root.right = deleteKey(root.right, s.val); // … and delete it from the right subtree (it has no left child)\n  return root;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Correctness follows the three cases. With 0/1 child, splicing the child up keeps the BST order because the whole child subtree was already on the correct side of every ancestor. With 2 children, the successor s is larger than everything in the left subtree and smaller than everything else in the right subtree, so writing s into the node preserves the order; s has no left child, so deleting it from the right subtree is a 0/1-child case. The search and the walk to s follow one root-to-leaf path: O(h) time, O(h) recursion.</p>",
+      "solutionExplanationHtmlVi": "<p>Tính đúng theo ba trường hợp. 0/1 con: kéo con lên vẫn giữ thứ tự BST vì cả cây con đó vốn đã nằm đúng phía so với mọi tổ tiên. 2 con: successor s lớn hơn mọi thứ trong cây con trái và nhỏ hơn mọi thứ khác trong cây con phải, nên ghi s vào nút vẫn giữ thứ tự; s không có con trái, nên xoá nó khỏi cây con phải là trường hợp 0/1 con. Việc tìm và đi tới s nằm trên một đường gốc–lá: O(h) thời gian, O(h) đệ quy.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "3 has two children ⇒ successor 4 moves up",
+              "vi": "3 có hai con ⇒ successor 4 lên thay"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([5,3,6,2,4,null,7]), 3)));\n})()",
+            "mongDoi": [
+              5,
+              4,
+              6,
+              2,
+              null,
+              null,
+              7
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Missing key ⇒ unchanged",
+              "vi": "Khoá không có ⇒ giữ nguyên"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([5,3,6,2,4,null,7]), 0)));\n})()",
+            "mongDoi": [
+              5,
+              3,
+              6,
+              2,
+              4,
+              null,
+              7
+            ]
+          },
+          {
+            "moTa": {
+              "en": "One child ⇒ 7 takes its place",
+              "vi": "Một con ⇒ 7 thế chỗ"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([5,3,6,2,4,null,7]), 6)));\n})()",
+            "mongDoi": [
+              5,
+              3,
+              7,
+              2,
+              4
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([]), 1)));\n})()",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Delete the only node ⇒ []",
+              "vi": "Xoá nút duy nhất ⇒ []"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([1]), 1)));\n})()",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Root with two children; the successor has a right child",
+              "vi": "Gốc hai con; successor có con phải"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([50,30,70,20,40,60,80,null,null,null,null,55,65,null,null,null,58]), 50)));\n})()",
+            "mongDoi": [
+              55,
+              30,
+              70,
+              20,
+              40,
+              60,
+              80,
+              null,
+              null,
+              null,
+              null,
+              58,
+              65
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Leaf",
+              "vi": "Lá"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([10,5,15,2]), 2)));\n})()",
+            "mongDoi": [
+              10,
+              5,
+              15
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([8,3,10,1,6,null,14,null,null,4,7,13]), 3)));\n})()",
+            "mongDoi": [
+              8,
+              4,
+              10,
+              1,
+              6,
+              null,
+              14,
+              null,
+              null,
+              null,
+              7,
+              13
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raCay(deleteKey(__cay([8,3,10,1,6,null,14,null,null,4,7,13]), 8)));\n})()",
+            "mongDoi": [
+              10,
+              3,
+              14,
+              1,
+              6,
+              13,
+              null,
+              null,
+              null,
+              4,
+              7
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Detaching the successor with <code>parent.left = null</code>: its right subtree is lost.|||Tháo successor bằng <code>parent.left = null</code>: mất luôn cây con phải của nó."
+        },
+        {
+          "loi": "Using the predecessor (largest key of the left subtree): still a BST, but not the agreed tree — the checks compare exact shapes.|||Dùng predecessor (khoá lớn nhất của cây con trái): vẫn là BST, nhưng không phải cây đã quy ước — các kiểm so đúng hình dạng."
+        },
+        {
+          "loi": "Forgetting to return the (possibly new) root, or not re-attaching the recursive result to the parent.|||Quên trả gốc (có thể đã đổi), hoặc không gắn kết quả đệ quy lại vào cha."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "in-order successor",
+          "vi": "khoá kế tiếp trong trung thứ tự"
+        },
+        {
+          "en": "predecessor",
+          "vi": "khoá liền trước"
+        },
+        {
+          "en": "splice",
+          "vi": "nối tắt / kéo con lên"
+        },
+        {
+          "en": "re-attach",
+          "vi": "gắn lại"
+        }
+      ]
     }
   ]
 }

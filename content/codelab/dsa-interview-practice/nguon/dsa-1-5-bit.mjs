@@ -17,7 +17,7 @@ function permissionDiff(a, b) {
 }
 const B1 = bai({
   ten: 'Role audit: how many permissions differ between two roles', kho: 'EASY', phut: 10, ham: 'permissionDiff',
-  kieu: { args: ['int', 'int'], ra: 'int' },
+  kieu: '(int a, int b) -> int',
   en: `<p>The Code Lab admin panel stores each role's permissions as one 31-bit integer: bit <code>i</code> is 1 when the role has permission number <code>i</code> (view, submit, grade, publish…). Before merging two roles, the auditor wants to know how many permissions the two roles <b>disagree on</b> — granted by one and not by the other.</p>
 <p>Write <code>permissionDiff(a, b)</code> returning that count. (Interview name: <i>Hamming distance</i> — same idea as LeetCode "Hamming Distance", our own data.)</p>`,
   vi: `<p>Trang quản trị Code Lab lưu quyền của mỗi vai trò thành một số nguyên 31 bit: bit <code>i</code> bằng 1 khi vai trò có quyền số <code>i</code> (xem, nộp bài, chấm, xuất bản…). Trước khi gộp hai vai trò, người kiểm muốn biết hai vai trò <b>lệch nhau</b> ở bao nhiêu quyền — một bên có, bên kia không.</p>
@@ -83,7 +83,7 @@ function comboCount(prices, budget) {
 }
 const B2 = bai({
   ten: 'Canteen combos: how many dish sets cost exactly the voucher', kho: 'EASY', phut: 15, ham: 'comboCount',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] prices, int budget) -> int',
   en: `<p>The FPTU canteen gives each student a voucher worth <code>budget</code> thousand VND, usable only if the order costs <b>exactly</b> that much. Today's menu has <code>prices.length</code> dishes (at most 20); <code>prices[i]</code> is the price of dish <code>i</code>, and some dishes (free iced tea) cost 0. Each dish can be taken at most once, and two dishes with the same price are still different dishes.</p>
 <p>Write <code>comboCount(prices, budget)</code> returning how many <b>non-empty</b> sets of dishes cost exactly <code>budget</code>. With n ≤ 20 you can afford to look at every one of the 2ⁿ subsets — use the bitmask trick from the lesson: subset number <code>mask</code> contains dish <code>i</code> when bit <code>i</code> of <code>mask</code> is 1.</p>`,
   vi: `<p>Căng tin FPTU phát cho mỗi sinh viên một phiếu trị giá <code>budget</code> nghìn đồng, chỉ dùng được nếu đơn <b>đúng bằng</b> số đó. Thực đơn hôm nay có <code>prices.length</code> món (tối đa 20); <code>prices[i]</code> là giá món <code>i</code>, vài món (trà đá miễn phí) giá 0. Mỗi món lấy tối đa một lần, và hai món cùng giá vẫn là hai món khác nhau.</p>
@@ -147,7 +147,7 @@ function scannedOnce(ids, k) {
 }
 const B3 = bai({
   ten: 'Badge scanner: the one badge read only once when the rest are read k times', kho: 'MEDIUM', phut: 20, ham: 'scannedOnce',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] ids, int k) -> int',
   en: `<p>The library gate has <code>k</code> sensors in a row, so every visitor's badge is read exactly <code>k</code> times — except one visitor who jumped the barrier and was read only <b>once</b>. Badge ids are 32-bit signed integers (old badges have negative ids).</p>
 <p>Write <code>scannedOnce(ids, k)</code> returning the id read once. The log can be huge, so aim for O(n) time and O(1) extra memory — no Map of counts. (Generalises LeetCode "Single Number II", which fixes k = 3.)</p>`,
   vi: `<p>Cổng thư viện có <code>k</code> cảm biến xếp hàng, nên thẻ của mỗi người được đọc đúng <code>k</code> lần — trừ một người nhảy rào chỉ bị đọc <b>một lần</b>. Mã thẻ là số nguyên 32 bit có dấu (thẻ cũ có mã âm).</p>
@@ -214,7 +214,7 @@ function rangeAnd(lo, hi) {
 }
 const B4 = bai({
   ten: 'Door controller: which bits survive an AND over a whole badge range', kho: 'MEDIUM', phut: 20, ham: 'rangeAnd',
-  kieu: { args: ['int', 'int'], ra: 'int' },
+  kieu: '(int lo, int hi) -> int',
   en: `<p>A dormitory door controller grants a "block permission" to a range of badge numbers <code>lo … hi</code>. To compute the permission bits the whole range has in common, the firmware ANDs together <b>every</b> number from <code>lo</code> to <code>hi</code> (inclusive). Ranges can contain billions of numbers, and the controller recomputes this on every reconfiguration.</p>
 <p>Write <code>rangeAnd(lo, hi)</code> returning <code>lo &amp; (lo + 1) &amp; … &amp; hi</code> without looping over the range. (Same idea as LeetCode "Bitwise AND of Numbers Range".)</p>`,
   vi: `<p>Bộ điều khiển cửa ký túc xá cấp một "quyền khối" cho một đoạn mã thẻ <code>lo … hi</code>. Để tính các bit quyền mà cả đoạn cùng có, firmware AND lại <b>mọi</b> số từ <code>lo</code> tới <code>hi</code> (tính cả hai đầu). Một đoạn có thể chứa hàng tỉ số, và bộ điều khiển tính lại mỗi lần cấu hình.</p>
@@ -299,7 +299,7 @@ function maxPairXor(ids) {
 }
 const B5 = bai({
   ten: 'Network lab: the two machine IDs that differ the most (maximum XOR)', kho: 'HARD', phut: 35, ham: 'maxPairXor',
-  kieu: { args: ['int[]'], ra: 'int' },
+  kieu: '(int[] ids) -> int',
   en: `<p>For a load-balancing experiment the network lab wants to pick the two machines whose 31-bit hardware IDs are "as far apart as possible" in the bitwise sense: the pair <code>i &lt; j</code> with the largest <code>ids[i] ^ ids[j]</code>.</p>
 <p>Write <code>maxPairXor(ids)</code> returning that maximum XOR value (0 if there are fewer than two machines). There are up to 1.5·10⁵ machines, so checking every pair is far too slow. (Same idea as LeetCode "Maximum XOR of Two Numbers in an Array".)</p>`,
   vi: `<p>Cho một thí nghiệm cân bằng tải, phòng lab mạng muốn chọn hai máy có mã phần cứng 31 bit "xa nhau nhất" theo nghĩa bit: cặp <code>i &lt; j</code> có <code>ids[i] ^ ids[j]</code> lớn nhất.</p>
@@ -376,7 +376,7 @@ function smallestTeam(m, students) {
 }
 const B6 = bai({
   ten: 'SWP391 team: the fewest students who cover every required skill', kho: 'HARD', phut: 40, ham: 'smallestTeam',
-  kieu: { args: ['int', 'int[]'], ra: 'int' },
+  kieu: '(int m, int[] students) -> int',
   en: `<p>The SWP391 project needs <code>m</code> skills (React, Spring, SQL, testing, UI design…), numbered <code>0 … m − 1</code>. Each candidate student is described by a bitmask <code>students[i]</code>: bit <code>j</code> is 1 when the student has skill <code>j</code> (bits ≥ m can be ignored).</p>
 <p>Write <code>smallestTeam(m, students)</code> returning the <b>minimum number of students</b> whose skills together cover all <code>m</code> skills, or <code>-1</code> if even everybody together cannot. With <code>m = 0</code> the answer is 0. (Same idea as LeetCode "Smallest Sufficient Team", returning only the size.)</p>`,
   vi: `<p>Đồ án SWP391 cần <code>m</code> kỹ năng (React, Spring, SQL, kiểm thử, thiết kế UI…), đánh số <code>0 … m − 1</code>. Mỗi sinh viên ứng tuyển được mô tả bằng một bitmask <code>students[i]</code>: bit <code>j</code> bằng 1 khi sinh viên có kỹ năng <code>j</code> (bit ≥ m bỏ qua).</p>

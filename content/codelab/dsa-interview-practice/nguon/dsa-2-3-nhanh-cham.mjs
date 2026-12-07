@@ -265,7 +265,7 @@ function isLuckyTicket(n) {
 }
 const F5 = bai({
   ten: 'Lucky ticket game: does the number end at 1 or loop forever?', kho: 'EASY', phut: 15, ham: 'isLuckyTicket',
-  kieu: { args: ['int'], ra: 'bool' },
+  kieu: '(int n) -> bool',
   en: `<p>At the club fair, your ticket number <code>n</code> is fed to a little machine that repeatedly replaces the number by the <b>sum of the squares of its digits</b> (e.g. 82 → 8² + 2² = 68). The ticket is <b>lucky</b> if the machine eventually shows <code>1</code>; otherwise the numbers repeat in a loop forever and the machine never stops.</p>
 <p>Write <code>isLuckyTicket(n)</code> returning whether the ticket is lucky. Think of the sequence as a hidden linked list <code>x → next(x)</code>. (Same idea as LeetCode "Happy Number".)</p>`,
   vi: `<p>Ở hội chợ câu lạc bộ, số vé <code>n</code> của bạn được đưa vào một chiếc máy nhỏ, máy lặp lại việc thay số bằng <b>tổng bình phương các chữ số</b> của nó (ví dụ 82 → 8² + 2² = 68). Vé <b>may mắn</b> nếu cuối cùng máy hiện <code>1</code>; ngược lại các số lặp thành vòng mãi mãi và máy không bao giờ dừng.</p>
@@ -327,7 +327,7 @@ function duplicateTag(tags) {
 }
 const F6 = bai({
   ten: 'Key-tag printer: the number printed more than once, without moving the tags', kho: 'MEDIUM', phut: 25, ham: 'duplicateTag',
-  kieu: { args: ['int[]'], ra: 'int' },
+  kieu: '(int[] tags) -> int',
   en: `<p>A faulty printer produced <code>n + 1</code> locker key tags, each with a number from <code>1</code> to <code>n</code>; so at least one number was printed twice. The tags are glued in a row (<code>tags</code>), and in this exercise <b>exactly one number</b> is repeated (possibly more than twice) — find it.</p>
 <p>Write <code>duplicateTag(tags)</code> <b>without modifying</b> <code>tags</code> and with O(1) extra memory in mind (no sort, no Set — the grader checks the array is untouched; memory you must police yourself). (Same idea as LeetCode "Find the Duplicate Number".)</p>`,
   vi: `<p>Một máy in lỗi in ra <code>n + 1</code> thẻ chìa khoá tủ, mỗi thẻ một số từ <code>1</code> tới <code>n</code>; vậy có ít nhất một số bị in hai lần. Các thẻ được dán thành hàng (<code>tags</code>), và trong bài này có <b>đúng một số</b> bị lặp (có thể hơn hai lần) — hãy tìm nó.</p>
@@ -404,7 +404,7 @@ function interleaveLine(head) {
 }
 const F7 = bai({
   ten: 'Boarding queue: alternate passengers from the front and the back', kho: 'MEDIUM', phut: 25, ham: 'interleaveLine',
-  kieu: { args: ['ListNode'], ra: 'ListNode' },
+  kieu: '(ListNode? head) -> ListNode?',
   en: `<p>To board a long-distance bus faster, the driver lets passengers in alternately from the <b>front</b> and the <b>back</b> of the waiting line: first, last, second, second-to-last, and so on. The line is a singly linked list of passengers.</p>
 <p>Write <code>interleaveLine(head)</code> that rearranges the <b>nodes</b> (not just the values) into the order L₀, Lₙ₋₁, L₁, Lₙ₋₂, … and returns the head, in O(n) time and O(1) extra memory. (Same idea as LeetCode "Reorder List".)</p>
 <p>A node is <code>{ val, next }</code>; the grader builds the list from an array and reads the returned list back into an array.</p>`,
@@ -439,11 +439,11 @@ function interleaveLine(head) {
 `,
   giai: '// Reference solution — middle with fast/slow, reverse the second half, weave.\n' + nguon(interleaveLine),
   viDu: [
-    { input: 'interleaveLine(list ["An","Binh","Chi","Dung","Em"])', output: '["An","Em","Binh","Dung","Chi"]', explanation: 'First, last, second, second-to-last, middle.|||Người đầu, người cuối, người thứ hai, người áp chót, người giữa.' },
+    { input: 'interleaveLine(list [11,12,13,14,15])', output: '[11,15,12,14,13]', explanation: 'First, last, second, second-to-last, middle.|||Người đầu, người cuối, người thứ hai, người áp chót, người giữa.' },
     { input: 'interleaveLine(list [1,2,3,4])', output: '[1,4,2,3]', explanation: 'Even length: halves [1,2] and [4,3] woven together.|||Độ dài chẵn: hai nửa [1,2] và [4,3] đan vào nhau.' },
   ],
   cases: [
-    { goi: boc('__raDs(interleaveLine(__ds(["An", "Binh", "Chi", "Dung", "Em"])))'), hien: 'interleaveLine(list ["An","Binh","Chi","Dung","Em"])' },
+    { goi: boc('__raDs(interleaveLine(__ds([11, 12, 13, 14, 15])))'), hien: 'interleaveLine(list [11,12,13,14,15])' },
     { goi: boc('__raDs(interleaveLine(__ds([1, 2, 3, 4])))'), hien: 'interleaveLine(list [1,2,3,4])' },
     { goi: boc('__raDs(interleaveLine(__ds([])))'), hien: 'interleaveLine(list [])', moTa: ['Empty line', 'Hàng rỗng'] },
     { goi: boc('__raDs(interleaveLine(__ds([7])))'), hien: 'interleaveLine(list [7])', an: true },

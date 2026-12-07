@@ -260,7 +260,7 @@ function authorScore(likes) {
 }
 const S5 = bai({
   ten: 'Code Lab author badge: the h-score of your solutions', kho: 'EASY', phut: 10, ham: 'authorScore',
-  kieu: { args: ['int[]'], ra: 'int' },
+  kieu: '(int[] likes) -> int',
   en: `<p>Code Lab gives each author an "h-score": the largest <code>h</code> such that the author has at least <code>h</code> published solutions with <b>at least <code>h</code> likes each</b>. <code>likes[i]</code> is the like count of solution <code>i</code>.</p>
 <p>Write <code>authorScore(likes)</code> returning the h-score without modifying <code>likes</code>. (Same idea as LeetCode "H-Index".)</p>`,
   vi: `<p>Code Lab trao cho mỗi tác giả một "điểm h": số <code>h</code> lớn nhất sao cho tác giả có ít nhất <code>h</code> lời giải đã đăng, <b>mỗi lời giải có ít nhất <code>h</code> lượt thích</b>. <code>likes[i]</code> là số lượt thích của lời giải <code>i</code>.</p>
@@ -323,7 +323,7 @@ function biggestTicket(parts) {
 }
 const S6 = bai({
   ten: 'Lucky draw: glue the ticket pieces into the biggest number', kho: 'MEDIUM', phut: 20, ham: 'biggestTicket',
-  kieu: { args: ['int[]'], ra: 'string' },
+  kieu: '(int[] parts) -> string',
   en: `<p>At the Tết party, each table receives cards with non-negative numbers <code>parts</code>. The table that lays <b>all</b> its cards side by side to form the <b>largest</b> possible number wins (cards cannot be cut or flipped). The result can have hundreds of digits, so return it as a string, without leading zeros (all zeros ⇒ <code>"0"</code>).</p>
 <p>Write <code>biggestTicket(parts)</code>. (Same idea as LeetCode "Largest Number".)</p>`,
   vi: `<p>Ở tiệc Tết, mỗi bàn nhận các thẻ ghi số không âm <code>parts</code>. Bàn nào xếp <b>tất cả</b> thẻ cạnh nhau thành số <b>lớn nhất</b> có thể thì thắng (không được cắt hay lật thẻ). Kết quả có thể dài hàng trăm chữ số, nên trả về dạng chuỗi, không có số 0 ở đầu (toàn số 0 ⇒ <code>"0"</code>).</p>
@@ -398,7 +398,7 @@ function disagreements(ranks) {
 }
 const S7 = bai({
   ten: 'Hackathon judging: how many pairs of teams did the two judges order differently', kho: 'HARD', phut: 35, ham: 'disagreements',
-  kieu: { args: ['int[]'], ra: 'long' },
+  kieu: '(int[] ranks) -> long',
   en: `<p>Two judges ranked the same hackathon teams. Teams are listed in judge A's order (best first), and <code>ranks[i]</code> is the rank judge B gave to the team A placed <code>i</code>-th (1 = best; B may give equal ranks). A pair of teams <code>i &lt; j</code> is a <b>disagreement</b> when B ranked the later team strictly better: <code>ranks[i] &gt; ranks[j]</code>.</p>
 <p>Write <code>disagreements(ranks)</code> returning the number of disagreeing pairs — the "Kendall distance" organisers use to see whether the judges should talk. With 2·10⁵ teams there are 2·10¹⁰ pairs, so do not check them one by one. (Classic "count inversions".)</p>`,
   vi: `<p>Hai giám khảo xếp hạng cùng các đội hackathon. Các đội được liệt kê theo thứ tự của giám khảo A (tốt nhất trước), và <code>ranks[i]</code> là hạng giám khảo B cho đội mà A xếp thứ <code>i</code> (1 = tốt nhất; B có thể cho hạng bằng nhau). Một cặp đội <code>i &lt; j</code> là <b>bất đồng</b> khi B xếp đội sau tốt hơn hẳn: <code>ranks[i] &gt; ranks[j]</code>.</p>

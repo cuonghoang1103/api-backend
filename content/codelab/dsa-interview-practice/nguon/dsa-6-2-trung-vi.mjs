@@ -55,7 +55,7 @@ function prizeLine(scores, k) {
 }
 const M1 = bai({
   ten: 'Hackathon live board: the score you need to be in the prize zone', kho: 'EASY', phut: 15, ham: 'prizeLine',
-  kieu: { args: ['int[]', 'int'], ra: 'int[]' },
+  kieu: '(int[] scores, int k) -> int[]',
   en: `<p>During the FPTU hackathon, team scores arrive one at a time (<code>scores</code>, in arrival order). The top <code>k</code> scores win prizes, and the live board shows the <b>prize line</b>: the k-th highest score received so far. Until <code>k</code> scores have arrived, the board shows <code>-1</code>.</p>
 <p>Write <code>prizeLine(scores, k)</code> returning the value on the board after each score. Equal scores are separate teams.</p>${GHI.en}`,
   vi: `<p>Trong hackathon FPTU, điểm các đội tới lần lượt (<code>scores</code>, theo thứ tự tới). <code>k</code> điểm cao nhất có giải, và bảng trực tiếp hiện <b>vạch giải</b>: điểm cao thứ k trong số đã nhận. Khi chưa đủ <code>k</code> điểm, bảng hiện <code>-1</code>.</p>
@@ -126,7 +126,7 @@ function percentileLine(times, p) {
 }
 const M2 = bai({
   ten: 'API dashboard: the p-th percentile latency after every request', kho: 'MEDIUM', phut: 25, ham: 'percentileLine',
-  kieu: { args: ['int[]', 'int'], ra: 'int[]' },
+  kieu: '(int[] times, int p) -> int[]',
   en: `<p>The Code Lab API dashboard shows "p95 latency": the response time that at least 95% of requests stayed under. It must update after <b>every</b> request. Response times (ms) arrive in <code>times</code>; the percentile <code>p</code> (1…100) is configurable.</p>
 <p>Use the <b>nearest-rank</b> definition: with <code>n</code> values so far, let <code>r = ⌈p · n / 100⌉</code>; the p-th percentile is the <code>r</code>-th smallest value. Write <code>percentileLine(times, p)</code> returning the percentile after each request. (With <code>p = 50</code> this is the lower median — LeetCode's "Find Median from Data Stream" generalised to any rank.)</p>${GHI.en}`,
   vi: `<p>Bảng giám sát API Code Lab hiện "độ trễ p95": thời gian phản hồi mà ít nhất 95% yêu cầu không vượt quá. Nó phải cập nhật sau <b>mỗi</b> yêu cầu. Thời gian phản hồi (ms) tới trong <code>times</code>; phân vị <code>p</code> (1…100) cấu hình được.</p>
@@ -199,7 +199,7 @@ function meetupCost(homes) {
 }
 const M3 = bai({
   ten: 'Study group on one long street: the least total walking after each new member', kho: 'MEDIUM', phut: 25, ham: 'meetupCost',
-  kieu: { args: ['int[]'], ra: 'long[]' },
+  kieu: '(int[] homes) -> long[]',
   en: `<p>A study group lives along Nguyễn Trãi street; <code>homes[i]</code> is the house number (a position in metres) of the i-th member to join. Whenever someone joins, the group picks the café position that <b>minimises the total walking distance</b> of all current members, Σ|home − café|, and the app shows that minimum.</p>
 <p>Write <code>meetupCost(homes)</code> returning the minimum total distance after each member joins. Several members may live at the same number.</p>${GHI.en}`,
   vi: `<p>Một nhóm học sống dọc phố Nguyễn Trãi; <code>homes[i]</code> là số nhà (vị trí tính bằng mét) của thành viên thứ i tham gia. Mỗi khi có người tham gia, nhóm chọn vị trí quán cà phê <b>làm nhỏ nhất tổng quãng đường đi bộ</b> của mọi thành viên hiện có, Σ|nhà − quán|, và app hiện giá trị nhỏ nhất đó.</p>
@@ -278,7 +278,7 @@ function assignGraders(weights, jobs) {
 }
 const M4 = bai({
   ten: 'Code Lab grading farm: which machine grades each submission', kho: 'MEDIUM', phut: 30, ham: 'assignGraders',
-  kieu: { args: ['int[]', 'int[]'], ra: 'int[]' },
+  kieu: '(int[] weights, int[] jobs) -> int[]',
   en: `<p>The Code Lab grading farm has machines <code>0 … m − 1</code>; <code>weights[i]</code> is how loaded machine <code>i</code> already is with other services (lighter is better). Submission <code>j</code> arrives at second <code>j</code> and takes <code>jobs[j]</code> seconds to grade. Submissions are placed <b>in order</b>: at the moment submission j can be placed, it goes to the <b>free</b> machine with the smallest weight, ties → smallest index. If no machine is free, it waits for the earliest moment one finishes (machines finishing at the same second become free together), and later submissions wait behind it.</p>
 <p>Write <code>assignGraders(weights, jobs)</code> returning the machine index for each submission. (Same idea as LeetCode "Process Tasks Using Servers".)</p>${GHI.en}`,
   vi: `<p>Trạm chấm Code Lab có các máy <code>0 … m − 1</code>; <code>weights[i]</code> là mức máy <code>i</code> đang gánh dịch vụ khác (nhẹ hơn là tốt hơn). Bài nộp <code>j</code> tới ở giây <code>j</code> và chấm mất <code>jobs[j]</code> giây. Bài nộp được xếp <b>theo thứ tự</b>: lúc bài j xếp được, nó vào máy <b>rảnh</b> có trọng số nhỏ nhất, hoà → chỉ số nhỏ nhất. Không máy nào rảnh thì nó chờ tới thời điểm sớm nhất có máy xong (các máy xong cùng giây cùng rảnh), và các bài sau chờ phía sau nó.</p>
@@ -365,7 +365,7 @@ function windowMeetupCost(a, k) {
 }
 const M5 = bai({
   ten: 'Warehouse stock: cheapest way to equalise every k-day window', kho: 'HARD', phut: 45, ham: 'windowMeetupCost',
-  kieu: { args: ['int[]', 'int'], ra: 'long[]' },
+  kieu: '(int[] a, int k) -> long[]',
   en: `<p>A campus bookshop records the stock level of its best-seller every evening in <code>a</code>. For planning, the manager looks at every window of <code>k</code> consecutive days and asks: if we had restocked or returned books so that all <code>k</code> days had the <b>same</b> level, what is the minimum total number of books moved, Σ|a[d] − level| over the window?</p>
 <p>Write <code>windowMeetupCost(a, k)</code> returning that minimum for each window, from the window starting at day 0 to the one ending at the last day (<code>n − k + 1</code> values). (The two-heap sliding-window median of the lesson, plus the cost.)</p>${GHI.en}`,
   vi: `<p>Nhà sách trong trường ghi mức tồn kho của cuốn bán chạy mỗi tối vào <code>a</code>. Để lập kế hoạch, quản lý xét mọi cửa sổ <code>k</code> ngày liên tiếp và hỏi: nếu nhập thêm hoặc trả bớt sách để cả <code>k</code> ngày có <b>cùng</b> một mức, tổng số sách phải dịch chuyển nhỏ nhất là bao nhiêu, Σ|a[d] − mức| trên cửa sổ?</p>

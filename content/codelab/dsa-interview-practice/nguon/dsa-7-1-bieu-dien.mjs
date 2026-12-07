@@ -15,7 +15,7 @@ function directLinks(n, cables, queries) {
 }
 const G1 = bai({
   ten: 'Dorm network: is there a direct cable between two rooms?', kho: 'EASY', phut: 15, ham: 'directLinks',
-  kieu: { args: ['int', 'int[][]', 'int[][]'], ra: 'bool[]' },
+  kieu: '(int n, int[][] cables, int[][] queries) -> bool[]',
   en: `<p>The dorm has <code>n</code> rooms numbered <code>0 … n − 1</code>. The IT team's spreadsheet lists every network cable as a pair <code>[a, b]</code> (cables are two-way; the same cable may be listed twice, in either order). The help desk receives many questions "are rooms <code>a</code> and <code>b</code> connected by a <b>direct</b> cable?" — not through other rooms.</p>
 <p>Write <code>directLinks(n, cables, queries)</code> returning one boolean per query. A room is never "directly cabled" to itself. With 10⁵ rooms an n × n matrix would need 10¹⁰ cells — choose a representation that fits.</p>`,
   vi: `<p>Ký túc xá có <code>n</code> phòng đánh số <code>0 … n − 1</code>. Bảng tính của đội IT liệt kê mọi dây mạng thành cặp <code>[a, b]</code> (dây hai chiều; cùng một dây có thể bị ghi hai lần, theo thứ tự bất kỳ). Quầy hỗ trợ nhận rất nhiều câu hỏi "phòng <code>a</code> và <code>b</code> có dây nối <b>thẳng</b> không?" — không qua phòng khác.</p>
@@ -83,7 +83,7 @@ function neighborTable(n, links) {
 }
 const G2 = bai({
   ten: 'Router admin page: the neighbour table of every switch', kho: 'EASY', phut: 15, ham: 'neighborTable',
-  kieu: { args: ['int', 'int[][]'], ra: 'int[][]' },
+  kieu: '(int n, int[][] links) -> int[][]',
   en: `<p>The campus network has <code>n</code> switches <code>0 … n − 1</code>. The discovery protocol produced a raw list of links <code>[a, b]</code>: every link is two-way, some were reported twice (in either direction), and a few faulty ports report a link from a switch to itself.</p>
 <p>Write <code>neighborTable(n, links)</code> returning an array of <code>n</code> lists: list <code>i</code> holds the distinct neighbours of switch <code>i</code> in increasing order (no self-links). This is the adjacency list every graph algorithm starts from.</p>`,
   vi: `<p>Mạng của trường có <code>n</code> switch <code>0 … n − 1</code>. Giao thức dò tìm tạo ra danh sách liên kết thô <code>[a, b]</code>: mọi liên kết hai chiều, một số bị báo hai lần (theo chiều bất kỳ), và vài cổng lỗi báo liên kết từ một switch tới chính nó.</p>
@@ -159,7 +159,7 @@ function corridorShape(grid) {
 }
 const G3 = bai({
   ten: 'Escape-room floor plan: count the dead ends and the junctions', kho: 'MEDIUM', phut: 20, ham: 'corridorShape',
-  kieu: { args: ['string[]'], ra: 'int[]' },
+  kieu: '(string[] grid) -> int[]',
   en: `<p>The club is designing an escape room on a grid: <code>grid</code> is an array of equal-length strings, <code>'.'</code> is floor, <code>'#'</code> is wall. Two floor cells are connected when they share a side (up, down, left, right — not diagonals). Puzzle designers want two numbers for balance:</p>
 <ul><li>a <b>dead end</b> is a floor cell with exactly <b>one</b> floor neighbour;</li><li>a <b>junction</b> is a floor cell with <b>three or four</b> floor neighbours.</li></ul>
 <p>Write <code>corridorShape(grid)</code> returning <code>[deadEnds, junctions]</code>. The grid is a graph you never build: neighbours are computed from coordinates.</p>`,
@@ -231,7 +231,7 @@ function isTreeNetwork(n, cables) {
 }
 const G4 = bai({
   ten: 'Campus cabling plan: does it form a tree?', kho: 'MEDIUM', phut: 20, ham: 'isTreeNetwork',
-  kieu: { args: ['int', 'int[][]'], ra: 'bool' },
+  kieu: '(int n, int[][] cables) -> bool',
   en: `<p>The facilities team proposes cables <code>[a, b]</code> between <code>n</code> buildings <code>0 … n − 1</code>. The budget rule says the plan must be a <b>tree</b>: every building reachable from every other, and <b>no redundant cable</b> — no loop, no cable listed twice, no cable from a building to itself.</p>
 <p>Write <code>isTreeNetwork(n, cables)</code> returning <code>true</code> exactly when the plan is a tree. One building with no cable is a tree. (Same idea as LeetCode "Graph Valid Tree".)</p>`,
   vi: `<p>Đội cơ sở vật chất đề xuất các dây <code>[a, b]</code> giữa <code>n</code> toà nhà <code>0 … n − 1</code>. Luật ngân sách yêu cầu phương án phải là một <b>cây</b>: toà nào cũng tới được mọi toà khác, và <b>không có dây thừa</b> — không vòng, không dây ghi hai lần, không dây từ một toà tới chính nó.</p>
@@ -305,7 +305,7 @@ function importedBy(n, imports, queries) {
 }
 const G5 = bai({
   ten: 'Monorepo refactor: which modules import this one?', kho: 'MEDIUM', phut: 20, ham: 'importedBy',
-  kieu: { args: ['int', 'int[][]', 'int[]'], ra: 'int[][]' },
+  kieu: '(int n, int[][] imports, int[] queries) -> int[][]',
   en: `<p>The SWP391 monorepo has <code>n</code> modules <code>0 … n − 1</code>. The build tool lists every import as a directed pair <code>[a, b]</code>: "module <code>a</code> imports module <code>b</code>" (a file may import the same module twice). Before renaming module <code>q</code>, you must know who will break: every module that imports <code>q</code> <b>directly</b>.</p>
 <p>Write <code>importedBy(n, imports, queries)</code> returning, for each queried module, the sorted list of distinct modules that import it. The import graph is stored "forwards"; the question is asked "backwards".</p>`,
   vi: `<p>Monorepo SWP391 có <code>n</code> module <code>0 … n − 1</code>. Công cụ build liệt kê mọi lệnh import thành cặp có hướng <code>[a, b]</code>: "module <code>a</code> import module <code>b</code>" (một tệp có thể import cùng một module hai lần). Trước khi đổi tên module <code>q</code>, bạn phải biết ai sẽ hỏng: mọi module import <code>q</code> <b>trực tiếp</b>.</p>
@@ -379,7 +379,7 @@ function proctorGroups(seats) {
 }
 const G6 = bai({
   ten: 'Exam hall: how many proctor groups when seats share rows or columns', kho: 'HARD', phut: 35, ham: 'proctorGroups',
-  kieu: { args: ['int[][]'], ra: 'int' },
+  kieu: '(int[][] seats) -> int',
   en: `<p>In a huge exam hall, <code>seats[i] = [row, col]</code> is an occupied seat. Proctors are assigned so that two occupied seats in the <b>same row or the same column</b> are watched by the same group — and this is transitive: if A shares a row with B and B shares a column with C, then A, B, C are one group.</p>
 <p>Write <code>proctorGroups(seats)</code> returning the number of groups. Rows and columns are numbered up to 10⁹ and there are up to 10⁵ seats, so comparing every pair of seats (10¹⁰ pairs) is too slow — find a smarter graph. (Close to LeetCode "Most Stones Removed with Same Row or Column", which asks n − groups.)</p>`,
   vi: `<p>Trong một phòng thi rất lớn, <code>seats[i] = [row, col]</code> là một ghế có người. Giám thị được phân sao cho hai ghế có người <b>cùng hàng hoặc cùng cột</b> do cùng một nhóm trông — và quan hệ này bắc cầu: nếu A cùng hàng với B và B cùng cột với C, thì A, B, C là một nhóm.</p>

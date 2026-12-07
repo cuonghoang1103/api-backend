@@ -18,7 +18,7 @@ function isRotatedSorted(times) {
 }
 const X1 = bai({
   ten: 'Bus stop display: is the departure list just rotated, or scrambled?', kho: 'EASY', phut: 10, ham: 'isRotatedSorted',
-  kieu: { args: ['int[]'], ra: 'bool' },
+  kieu: '(int[] times) -> bool',
   en: `<p>The LED board at the FPTU bus stop scrolls today's departure times (minutes after midnight), which are sorted in non-decreasing order — but the board may start showing from <b>any</b> position and wrap around. After a firmware glitch, the operator dumps what the board currently holds into <code>times</code>.</p>
 <p>Write <code>isRotatedSorted(times)</code> returning <code>true</code> if <code>times</code> is a non-decreasing list rotated by some amount (including 0), and <code>false</code> if the order is scrambled. Equal times (two buses at 07:30) are allowed. An empty or one-element list is trivially fine.</p>`,
   vi: `<p>Bảng LED ở trạm xe buýt FPTU chạy chữ các giờ khởi hành hôm nay (số phút tính từ nửa đêm), vốn đã sắp không giảm — nhưng bảng có thể bắt đầu hiện từ <b>bất kỳ</b> vị trí nào rồi quay vòng. Sau một lần lỗi firmware, người vận hành xuất nội dung bảng đang giữ vào <code>times</code>.</p>
@@ -86,7 +86,7 @@ function newestIndex(buf) {
 }
 const X2 = bai({
   ten: 'Ring-buffer log: the index of the newest entry', kho: 'MEDIUM', phut: 15, ham: 'newestIndex',
-  kieu: { args: ['int[]'], ra: 'int' },
+  kieu: '(int[] buf) -> int',
   en: `<p>The Code Lab grader keeps the timestamps of its last <code>n</code> submissions in a fixed-size <b>ring buffer</b>: new entries overwrite the oldest slot and the write position moves on, wrapping around at the end. So <code>buf</code> is a strictly increasing sequence that has been rotated by an unknown amount.</p>
 <p>The monitoring dashboard asks thousands of times per second "where is the newest entry?". Write <code>newestIndex(buf)</code> returning the index of the largest timestamp (−1 for an empty buffer) in O(log n).</p>`,
   vi: `<p>Máy chấm Code Lab giữ mốc thời gian của <code>n</code> lượt nộp gần nhất trong một <b>bộ đệm vòng</b> cố định: bản ghi mới đè lên ô cũ nhất và vị trí ghi tiến lên, tới cuối thì quay về đầu. Vậy <code>buf</code> là một dãy tăng ngặt bị xoay đi một đoạn không biết trước.</p>
@@ -155,7 +155,7 @@ function unreturnedKey(log) {
 }
 const X3 = bai({
   ten: 'Locker keys: the one key that was taken out and never brought back', kho: 'MEDIUM', phut: 20, ham: 'unreturnedKey',
-  kieu: { args: ['int[]'], ra: 'int' },
+  kieu: '(int[] log) -> int',
   en: `<p>The library logs every locker key movement, and the nightly report lists the locker numbers <b>sorted</b>: each locker appears twice (key out, key in) — except one locker whose key was never returned, which appears once. The report is huge and the security app queries it repeatedly.</p>
 <p>Write <code>unreturnedKey(log)</code> returning that locker number in O(log n) time. (Same idea as LeetCode "Single Element in a Sorted Array".)</p>`,
   vi: `<p>Thư viện ghi lại mọi lượt mượn/trả chìa khoá tủ, và báo cáo mỗi đêm liệt kê số tủ đã <b>sắp xếp</b>: mỗi tủ xuất hiện hai lần (lấy chìa, trả chìa) — trừ một tủ có chìa chưa bao giờ được trả, chỉ xuất hiện một lần. Báo cáo rất lớn và ứng dụng an ninh truy vấn nó nhiều lần.</p>
@@ -229,7 +229,7 @@ function rangeCounts(prices, queries) {
 }
 const X4 = bai({
   ten: 'Price board on a carousel: how many prices fall in each range', kho: 'MEDIUM', phut: 25, ham: 'rangeCounts',
-  kieu: { args: ['int[]', 'int[][]'], ra: 'int[]' },
+  kieu: '(int[] prices, int[][] queries) -> int[]',
   en: `<p>A second-hand laptop shop near campus shows its asking prices (thousand VND, all different) on a rotating carousel: the list is sorted ascending but the carousel starts at an arbitrary item, so <code>prices</code> is a <b>rotated</b> sorted array. Shoppers type a budget range <code>[a, b]</code> and want to know how many laptops cost between <code>a</code> and <code>b</code> inclusive.</p>
 <p>Write <code>rangeCounts(prices, queries)</code> where <code>queries[i] = [a, b]</code>; return an array with one count per query (a range with <code>a &gt; b</code> counts 0). Up to 2·10⁵ prices and 2·10⁵ queries.</p>`,
   vi: `<p>Một tiệm laptop cũ gần trường hiện giá chào (nghìn đồng, khác nhau hết) trên một băng chạy vòng: danh sách sắp tăng dần nhưng băng bắt đầu từ một món bất kỳ, nên <code>prices</code> là mảng đã sắp bị <b>xoay</b>. Khách gõ khoảng ngân sách <code>[a, b]</code> và muốn biết có bao nhiêu máy giá từ <code>a</code> tới <code>b</code> (tính cả hai đầu).</p>

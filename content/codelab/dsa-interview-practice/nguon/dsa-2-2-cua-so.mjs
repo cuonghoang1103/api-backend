@@ -276,7 +276,7 @@ function bestKDayRevenue(sales, k) {
 }
 const W5 = bai({
   ten: 'Campus café: the best k consecutive days of revenue', kho: 'EASY', phut: 10, ham: 'bestKDayRevenue',
-  kieu: { args: ['int[]', 'int'], ra: 'long' },
+  kieu: '(int[] sales, int k) -> long',
   en: `<p>The campus café records its daily profit in <code>sales</code> (thousand VND; negative on days it lost money). The manager wants to know the best total over any <code>k</code> <b>consecutive</b> days, to plan the next promotion of the same length.</p>
 <p>Write <code>bestKDayRevenue(sales, k)</code> (with <code>1 ≤ k ≤ sales.length</code>) returning the maximum sum of <code>k</code> consecutive days. (Same idea as LeetCode "Maximum Average Subarray I", returning the sum.)</p>`,
   vi: `<p>Quán cà phê trong trường ghi lợi nhuận mỗi ngày vào <code>sales</code> (nghìn đồng; âm vào ngày lỗ). Quản lý muốn biết tổng tốt nhất trên <code>k</code> ngày <b>liên tiếp</b> bất kỳ, để lên kế hoạch cho đợt khuyến mãi kế tiếp cùng độ dài.</p>
@@ -344,7 +344,7 @@ function longestWithExcuses(days, k) {
 }
 const W6 = bai({
   ten: 'Attendance streak: the longest run if up to k absences are excused', kho: 'MEDIUM', phut: 20, ham: 'longestWithExcuses',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] days, int k) -> int',
   en: `<p>The gym app stores a member's days as <code>1</code> (went) or <code>0</code> (skipped). For the "streak" badge, the member may use up to <code>k</code> sick-day passes, each turning one skipped day into a counted day.</p>
 <p>Write <code>longestWithExcuses(days, k)</code> returning the length of the longest run of consecutive days that contains <b>at most k</b> skipped days. (Same idea as LeetCode "Max Consecutive Ones III".)</p>`,
   vi: `<p>Ứng dụng phòng gym lưu các ngày của một hội viên là <code>1</code> (có đi) hoặc <code>0</code> (nghỉ). Để nhận huy hiệu "chuỗi ngày", hội viên được dùng tối đa <code>k</code> phiếu nghỉ ốm, mỗi phiếu biến một ngày nghỉ thành ngày được tính.</p>
@@ -421,7 +421,7 @@ function basketsWithExactlyK(items, k) {
 }
 const W7 = bai({
   ten: 'Mini-mart checkout log: stretches with exactly k different products', kho: 'HARD', phut: 35, ham: 'basketsWithExactlyK',
-  kieu: { args: ['int[]', 'int'], ra: 'long' },
+  kieu: '(int[] items, int k) -> long',
   en: `<p>The dorm mini-mart's checkout log is a sequence of product IDs <code>items</code>, one per scanned item. For a "variety" study, the analyst counts the <b>contiguous stretches</b> of the log (subarrays) that contain <b>exactly <code>k</code> different products</b>. Stretches at different positions count separately even if they look the same.</p>
 <p>Write <code>basketsWithExactlyK(items, k)</code>. With 2·10⁵ scans there are 2·10¹⁰ stretches, so do not enumerate them. (Same idea as LeetCode "Subarrays with K Different Integers".)</p>`,
   vi: `<p>Nhật ký thanh toán của tiệm tạp hoá ký túc xá là dãy mã sản phẩm <code>items</code>, mỗi lần quét một mã. Cho một nghiên cứu về "độ đa dạng", người phân tích đếm các <b>đoạn liên tiếp</b> của nhật ký (mảng con) chứa <b>đúng <code>k</code> sản phẩm khác nhau</b>. Các đoạn ở vị trí khác nhau tính riêng dù trông giống nhau.</p>

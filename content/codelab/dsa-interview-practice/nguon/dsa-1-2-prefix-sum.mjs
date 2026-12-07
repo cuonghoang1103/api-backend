@@ -273,7 +273,7 @@ function balanceDay(amounts) {
 }
 const P5 = bai({
   ten: 'Charity week: the day that splits the money evenly', kho: 'EASY', phut: 10, ham: 'balanceDay',
-  kieu: { args: ['int[]'], ra: 'int' },
+  kieu: '(int[] amounts) -> int',
   en: `<p>The volunteer club recorded the net amount raised each day of its charity week in <code>amounts</code> (thousand VND; negative on days when refunds were paid out). For the report, they look for a <b>balance day</b>: a day <code>i</code> such that the total of all days <b>before</b> it equals the total of all days <b>after</b> it (day <code>i</code> itself belongs to neither side; an empty side sums to 0).</p>
 <p>Write <code>balanceDay(amounts)</code> returning the <b>leftmost</b> balance day, or <code>-1</code>. (Same idea as LeetCode "Find Pivot Index".)</p>`,
   vi: `<p>Câu lạc bộ tình nguyện ghi số tiền ròng quyên góp được mỗi ngày của tuần từ thiện vào <code>amounts</code> (nghìn đồng; âm vào những ngày phải hoàn tiền). Để làm báo cáo, họ tìm một <b>ngày cân bằng</b>: ngày <code>i</code> sao cho tổng mọi ngày <b>trước</b> nó bằng tổng mọi ngày <b>sau</b> nó (bản thân ngày <code>i</code> không thuộc bên nào; một bên rỗng có tổng 0).</p>
@@ -341,7 +341,7 @@ function seatSums(grid, rects) {
 }
 const P6 = bai({
   ten: 'Lecture hall Wi-Fi map: users inside any rectangle of desks', kho: 'MEDIUM', phut: 20, ham: 'seatSums',
-  kieu: { args: ['int[][]', 'int[][]'], ra: 'int[]' },
+  kieu: '(int[][] grid, int[][] rects) -> int[]',
   en: `<p>The network team mapped lecture hall 301: <code>grid[r][c]</code> is how many devices are connected at the desk in row <code>r</code>, column <code>c</code>. To place access points they ask many questions "how many devices are inside the rectangle from desk <code>(r1, c1)</code> to desk <code>(r2, c2)</code>, corners included?".</p>
 <p>Write <code>seatSums(grid, rects)</code> where <code>rects[i] = [r1, c1, r2, c2]</code> (with r1 ≤ r2, c1 ≤ c2); return one sum per rectangle. Up to 500 × 500 desks and 2·10⁵ questions. (Same idea as LeetCode "Range Sum Query 2D – Immutable".)</p>`,
   vi: `<p>Đội mạng vẽ bản đồ giảng đường 301: <code>grid[r][c]</code> là số thiết bị đang kết nối ở bàn hàng <code>r</code>, cột <code>c</code>. Để đặt điểm phát sóng, họ hỏi rất nhiều câu "có bao nhiêu thiết bị trong hình chữ nhật từ bàn <code>(r1, c1)</code> tới bàn <code>(r2, c2)</code>, tính cả các góc?".</p>
@@ -412,7 +412,7 @@ function shortestSkip(collections, p) {
 }
 const P7 = bai({
   ten: 'Club fund: skip the shortest run of days so the money splits evenly', kho: 'HARD', phut: 35, ham: 'shortestSkip',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] collections, int p) -> int',
   en: `<p>The photography club collected <code>collections[i]</code> thousand VND on day <code>i</code>. At the end of the semester the fund must be split <b>exactly evenly</b> among <code>p</code> members, but the total may not be divisible by <code>p</code>. The treasurer may leave out the money of <b>one consecutive run of days</b> (it goes to next semester) — possibly no days at all, but never every day.</p>
 <p>Write <code>shortestSkip(collections, p)</code> returning the minimum number of consecutive days to leave out so the remaining total is divisible by <code>p</code>, or <code>-1</code> if impossible. (Same idea as LeetCode "Make Sum Divisible by P".)</p>`,
   vi: `<p>Câu lạc bộ nhiếp ảnh thu được <code>collections[i]</code> nghìn đồng vào ngày <code>i</code>. Cuối kỳ, quỹ phải chia <b>đều chính xác</b> cho <code>p</code> thành viên, nhưng tổng có thể không chia hết cho <code>p</code>. Thủ quỹ được để lại tiền của <b>một đoạn ngày liên tiếp</b> (chuyển sang kỳ sau) — có thể không bỏ ngày nào, nhưng không bao giờ bỏ hết mọi ngày.</p>

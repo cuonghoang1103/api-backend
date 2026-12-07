@@ -296,7 +296,7 @@ function removeStutter(text) {
 }
 const D5 = bai({
   ten: 'Sticky keyboard: cancel every doubled letter until none is left', kho: 'EASY', phut: 15, ham: 'removeStutter',
-  kieu: { args: ['string'], ra: 'string' },
+  kieu: '(string text) -> string',
   en: `<p>A lab keyboard has a sticky key bug: whenever two <b>identical letters</b> end up next to each other, the editor deletes both. Deleting a pair can bring two other identical letters together, which then vanish too, and so on until no two neighbours are equal.</p>
 <p>Write <code>removeStutter(text)</code> returning the final text. The result does not depend on the order in which pairs are removed. (Same idea as LeetCode "Remove All Adjacent Duplicates In String".)</p>`,
   vi: `<p>Bàn phím phòng lab bị lỗi phím dính: hễ hai <b>chữ cái giống nhau</b> đứng cạnh nhau là trình soạn thảo xoá cả hai. Xoá một cặp có thể làm hai chữ giống nhau khác đứng cạnh nhau, và chúng cũng biến mất, cứ thế tới khi không còn hai chữ kề nhau nào giống nhau.</p>
@@ -363,7 +363,7 @@ function expandStickers(code) {
 }
 const D6 = bai({
   ten: 'Chat sticker codes: expand the compressed message', kho: 'MEDIUM', phut: 25, ham: 'expandStickers',
-  kieu: { args: ['string'], ra: 'string' },
+  kieu: '(string code) -> string',
   en: `<p>The club's chat bot compresses long sticker messages: <code>k[text]</code> means "<code>text</code> repeated <code>k</code> times", groups can be <b>nested</b>, and <code>k</code> may have several digits. For example <code>2[ha3[!]]</code> means <code>ha!!!ha!!!</code>.</p>
 <p>Write <code>expandStickers(code)</code> returning the expanded message. The input is always well-formed (letters, digits right before every <code>[</code>, balanced brackets) and the output has at most 10⁵ characters. (Same idea as LeetCode "Decode String".)</p>`,
   vi: `<p>Bot chat của câu lạc bộ nén các tin nhắn sticker dài: <code>k[text]</code> nghĩa là "<code>text</code> lặp lại <code>k</code> lần", các nhóm có thể <b>lồng nhau</b>, và <code>k</code> có thể nhiều chữ số. Ví dụ <code>2[ha3[!]]</code> nghĩa là <code>ha!!!ha!!!</code>.</p>
@@ -433,7 +433,7 @@ function largestBillboard(heights) {
 }
 const D7 = bai({
   ten: 'Skyline billboard: the largest rectangle that fits on the rooftops', kho: 'HARD', phut: 40, ham: 'largestBillboard',
-  kieu: { args: ['int[]'], ra: 'long' },
+  kieu: '(int[] heights) -> long',
   en: `<p>An advertising company wants to hang one rectangular billboard across the facades of a row of buildings, each 1 metre wide, with heights <code>heights[i]</code> (metres). The billboard sits on the ground, spans a contiguous range of buildings, and cannot be taller than the <b>lowest</b> building in that range.</p>
 <p>Write <code>largestBillboard(heights)</code> returning the maximum possible area (m²). (Same idea as LeetCode "Largest Rectangle in Histogram".)</p>`,
   vi: `<p>Một công ty quảng cáo muốn treo một tấm biển hình chữ nhật dọc mặt tiền một dãy nhà, mỗi nhà rộng 1 mét, cao <code>heights[i]</code> mét. Tấm biển đặt sát mặt đất, trải trên một dãy nhà liên tiếp, và không được cao hơn nhà <b>thấp nhất</b> trong dãy đó.</p>

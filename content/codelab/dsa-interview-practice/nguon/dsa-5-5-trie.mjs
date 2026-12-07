@@ -28,7 +28,7 @@ function prefixCounts(emails, prefixes) {
 }
 const T1 = bai({
   ten: 'Student email directory: how many addresses start with each prefix', kho: 'EASY', phut: 15, ham: 'prefixCounts',
-  kieu: { args: ['string[]', 'string[]'], ra: 'int[]' },
+  kieu: '(string[] emails, string[] prefixes) -> int[]',
   en: `<p>The FPTU mail server's "To:" box shows a hint like <i>"anhnt… — 37 matches"</i> while you type. It has the list of mailbox names <code>emails</code> (lowercase letters, digits and dots; the same name may appear twice for two campuses) and receives many typed prefixes.</p>
 <p>Write <code>prefixCounts(emails, prefixes)</code> returning, for each prefix, how many entries of <code>emails</code> start with it (duplicates count separately; the empty prefix matches everything). Up to 10⁵ emails and 10⁵ prefixes.</p>`,
   vi: `<p>Ô "Tới:" của máy chủ thư FPTU hiện gợi ý kiểu <i>"anhnt… — 37 kết quả"</i> trong lúc bạn gõ. Nó có danh sách tên hộp thư <code>emails</code> (chữ thường, chữ số và dấu chấm; một tên có thể xuất hiện hai lần cho hai cơ sở) và nhận rất nhiều tiền tố được gõ.</p>
@@ -104,7 +104,7 @@ function abbreviations(commands) {
 }
 const T2 = bai({
   ten: 'Lab CLI: the shortest unambiguous abbreviation of every command', kho: 'MEDIUM', phut: 20, ham: 'abbreviations',
-  kieu: { args: ['string[]'], ra: 'string[]' },
+  kieu: '(string[] commands) -> string[]',
   en: `<p>The lab-management command-line tool lets you type any prefix of a command as long as no other command starts with it — like <code>git che</code> for <code>checkout</code>. The help page wants to print, next to each command, its <b>shortest unambiguous prefix</b>.</p>
 <p>Write <code>abbreviations(commands)</code> (all distinct, lowercase) returning an array where entry <code>i</code> is the shortest prefix of <code>commands[i]</code> that no other command starts with. If <code>commands[i]</code> is itself a prefix of another command (<code>run</code> and <code>runall</code>), no proper prefix works: return the whole command.</p>`,
   vi: `<p>Công cụ dòng lệnh quản lý phòng lab cho bạn gõ bất kỳ tiền tố nào của một lệnh, miễn không lệnh nào khác bắt đầu bằng nó — giống <code>git che</code> cho <code>checkout</code>. Trang trợ giúp muốn in cạnh mỗi lệnh <b>tiền tố phân biệt ngắn nhất</b> của nó.</p>
@@ -180,7 +180,7 @@ function normaliseTags(roots, text) {
 }
 const T3 = bai({
   ten: 'Hashtag normaliser: replace each word by its shortest registered root', kho: 'MEDIUM', phut: 20, ham: 'normaliseTags',
-  kieu: { args: ['string[]', 'string'], ra: 'string' },
+  kieu: '(string[] roots, string text) -> string',
   en: `<p>The campus social feed groups posts by topic: moderators register short <b>roots</b> (<code>react</code>, <code>java</code>, <code>intern</code>…), and before indexing a post every word that <b>starts with</b> a registered root is replaced by that root (<code>reacthooks → react</code>, <code>internship → intern</code>). If several roots fit, the <b>shortest</b> wins; a word that starts with no registered root is kept.</p>
 <p>Write <code>normaliseTags(roots, text)</code>; <code>text</code> is lowercase words separated by single spaces. Return the normalised text. (Same idea as LeetCode "Replace Words".)</p>`,
   vi: `<p>Bảng tin mạng xã hội của trường nhóm bài theo chủ đề: người kiểm duyệt đăng ký các <b>gốc</b> ngắn (<code>react</code>, <code>java</code>, <code>intern</code>…), và trước khi đánh chỉ mục một bài, mọi từ <b>bắt đầu bằng</b> một gốc đã đăng ký được thay bằng gốc đó (<code>reacthooks → react</code>, <code>internship → intern</code>). Nếu nhiều gốc khớp, gốc <b>ngắn nhất</b> thắng; từ không khớp gốc nào thì giữ nguyên.</p>
@@ -256,7 +256,7 @@ function longestBuildable(words) {
 }
 const T4 = bai({
   ten: 'Sticker quest: the longest word built one letter per level', kho: 'MEDIUM', phut: 20, ham: 'longestBuildable',
-  kieu: { args: ['string[]'], ra: 'string' },
+  kieu: '(string[] words) -> string',
   en: `<p>In the club's chat app, a word sticker unlocks only if the word <b>without its last letter</b> is already unlocked: level 1 is any one-letter word, level 2 adds a letter to it, and so on. Given the dictionary <code>words</code> of the sticker pack, find the longest word that can be fully unlocked — i.e. every prefix of it (length 1, 2, …) is in <code>words</code>.</p>
 <p>Write <code>longestBuildable(words)</code>; on ties return the alphabetically smallest; return <code>""</code> if no word qualifies. (Same idea as LeetCode "Longest Word in Dictionary".)</p>`,
   vi: `<p>Trong app chat của câu lạc bộ, một sticker chữ chỉ mở khoá khi từ đó <b>bỏ chữ cuối</b> đã được mở: cấp 1 là từ một chữ cái bất kỳ, cấp 2 thêm một chữ vào nó, cứ thế. Cho từ điển <code>words</code> của bộ sticker, tìm từ dài nhất mở khoá được trọn vẹn — tức là mọi tiền tố của nó (độ dài 1, 2, …) đều nằm trong <code>words</code>.</p>
@@ -329,7 +329,7 @@ function bannedAlerts(banned, stream) {
 }
 const T5 = bai({
   ten: 'Livestream chat filter: the moments a banned word has just been typed', kho: 'HARD', phut: 35, ham: 'bannedAlerts',
-  kieu: { args: ['string[]', 'string'], ra: 'int[]' },
+  kieu: '(string[] banned, string stream) -> int[]',
   en: `<p>The club's livestream receives the chat as one long stream of characters, one at a time. Every time a new character arrives, the moderation bot must decide <b>immediately</b> whether some banned word <b>ends right here</b> — i.e. the last characters received spell a word from <code>banned</code>.</p>
 <p>Write <code>bannedAlerts(banned, stream)</code> returning, in increasing order, every index <code>i</code> of <code>stream</code> such that some banned word ends at position <code>i</code> (report each index once, even if several words end there). (Same idea as LeetCode "Stream of Characters".)</p>`,
   vi: `<p>Buổi livestream của câu lạc bộ nhận phần chat như một luồng ký tự dài, từng ký tự một. Mỗi khi có ký tự mới, bot kiểm duyệt phải quyết định <b>ngay</b> xem có từ cấm nào <b>vừa kết thúc ở đây</b> không — tức là các ký tự nhận được cuối cùng ghép thành một từ trong <code>banned</code>.</p>
@@ -412,7 +412,7 @@ function traceableWords(board, words) {
 }
 const T6 = bai({
   ten: 'Club night word grid: every dictionary word you can trace', kho: 'HARD', phut: 40, ham: 'traceableWords',
-  kieu: { args: ['string[]', 'string[]'], ra: 'string[]' },
+  kieu: '(string[] board, string[] words) -> string[]',
   en: `<p>At the English club's game night, a grid of letter tiles <code>board</code> (rows given as strings of equal length) is laid on the table. A word can be <b>traced</b> by starting on any tile and moving up/down/left/right to a neighbouring tile for each next letter, <b>never using the same tile twice</b> in one word.</p>
 <p>Write <code>traceableWords(board, words)</code> returning every word of the dictionary <code>words</code> that can be traced, <b>without duplicates</b>, sorted alphabetically. (Same idea as LeetCode "Word Search II".)</p>`,
   vi: `<p>Ở buổi chơi của câu lạc bộ tiếng Anh, một lưới ô chữ <code>board</code> (mỗi hàng là một chuỗi, các hàng dài bằng nhau) được bày trên bàn. Một từ <b>vẽ được</b> nếu bắt đầu ở ô bất kỳ và với mỗi chữ kế tiếp đi lên/xuống/trái/phải sang ô kề, <b>không dùng một ô hai lần</b> trong cùng một từ.</p>

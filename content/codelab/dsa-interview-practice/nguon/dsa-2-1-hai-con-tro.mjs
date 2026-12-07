@@ -269,7 +269,7 @@ function squaredDeviations(devs) {
 }
 const T5 = bai({
   ten: 'Thermostat log: squared deviations, still in order', kho: 'EASY', phut: 10, ham: 'squaredDeviations',
-  kieu: { args: ['int[]'], ra: 'int[]' },
+  kieu: '(int[] devs) -> int[]',
   en: `<p>The server-room thermostat stores each reading's deviation from the target temperature, already <b>sorted in non-decreasing order</b> (<code>devs</code>, negative = too cold). The analytics job needs the <b>squared</b> deviations, also in non-decreasing order.</p>
 <p>Write <code>squaredDeviations(devs)</code> returning the sorted squares in O(n) — without calling a sort. (Same idea as LeetCode "Squares of a Sorted Array".)</p>`,
   vi: `<p>Bộ điều nhiệt phòng máy chủ lưu độ lệch của mỗi lần đo so với nhiệt độ mục tiêu, đã <b>sắp không giảm</b> (<code>devs</code>, âm = quá lạnh). Tác vụ phân tích cần các độ lệch <b>bình phương</b>, cũng theo thứ tự không giảm.</p>
@@ -342,7 +342,7 @@ function zeroSumTriples(amounts) {
 }
 const T6 = bai({
   ten: 'Expense audit: every distinct trio of transactions that cancels out', kho: 'MEDIUM', phut: 25, ham: 'zeroSumTriples',
-  kieu: { args: ['int[]'], ra: 'int[][]' },
+  kieu: '(int[] amounts) -> int[][]',
   en: `<p>The student union's books contain transaction amounts <code>amounts</code> (positive = income, negative = spending). An auditor suspects money moved in circles and wants every <b>distinct</b> triple of values <code>[a, b, c]</code> taken from three <b>different</b> transactions with <code>a + b + c = 0</code>.</p>
 <p>Write <code>zeroSumTriples(amounts)</code> returning the triples, each sorted ascending, the list sorted lexicographically, and no triple repeated even if the values appear many times. (Same idea as LeetCode "3Sum".)</p>`,
   vi: `<p>Sổ sách của hội sinh viên chứa các khoản giao dịch <code>amounts</code> (dương = thu, âm = chi). Kiểm toán viên nghi tiền bị quay vòng và muốn mọi bộ ba giá trị <b>khác nhau</b> <code>[a, b, c]</code> lấy từ ba giao dịch <b>khác nhau</b> có <code>a + b + c = 0</code>.</p>
@@ -414,7 +414,7 @@ function trappedRain(heights) {
 }
 const T7 = bai({
   ten: 'Rooftop garden: how much rain stays between the planter walls', kho: 'HARD', phut: 30, ham: 'trappedRain',
-  kieu: { args: ['int[]'], ra: 'long' },
+  kieu: '(int[] heights) -> long',
   en: `<p>The rooftop garden of building Alpha is a row of 1-metre-wide planter sections with wall heights <code>heights[i]</code> (cm). After a heavy rain, water stays above section <code>i</code> up to the height of the <b>lower</b> of the tallest wall on its left and the tallest wall on its right; water over the edges runs off.</p>
 <p>Write <code>trappedRain(heights)</code> returning the total water (sum over sections of the water depth, in cm·m) — in one pass and O(1) extra memory. (Same idea as LeetCode "Trapping Rain Water".)</p>`,
   vi: `<p>Vườn sân thượng toà Alpha là một dãy ô bồn cây rộng 1 mét với chiều cao vách <code>heights[i]</code> (cm). Sau một trận mưa lớn, nước đọng trên ô <code>i</code> tới độ cao của vách <b>thấp hơn</b> trong hai vách: vách cao nhất bên trái và vách cao nhất bên phải; nước tràn qua mép thì chảy mất.</p>

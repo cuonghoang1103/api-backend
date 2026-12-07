@@ -273,7 +273,7 @@ function firstLoner(authors) {
 }
 const D5 = bai({
   ten: 'Class chat: the first student who posted exactly once', kho: 'EASY', phut: 10, ham: 'firstLoner',
-  kieu: { args: ['string[]'], ra: 'string' },
+  kieu: '(string[] authors) -> string',
   en: `<p>The lecturer exports the class group chat as the list of message authors in time order, <code>authors</code>. To encourage quiet students, she wants the <b>first</b> student (in chat order) who posted <b>exactly one</b> message all week.</p>
 <p>Write <code>firstLoner(authors)</code> returning that name, or <code>""</code> if everybody posted 0 or at least 2 times. Names are case-sensitive. (Same idea as LeetCode "First Unique Character in a String", on names instead of letters.)</p>`,
   vi: `<p>Giảng viên xuất nhóm chat của lớp thành danh sách tác giả các tin nhắn theo thứ tự thời gian, <code>authors</code>. Để khích lệ các bạn ít nói, cô muốn tìm sinh viên <b>đầu tiên</b> (theo thứ tự chat) chỉ gửi <b>đúng một</b> tin cả tuần.</p>
@@ -340,7 +340,7 @@ function longestIdRun(ids) {
 }
 const D6 = bai({
   ten: 'Lost student cards: the longest run of consecutive IDs that were found', kho: 'MEDIUM', phut: 20, ham: 'longestIdRun',
-  kieu: { args: ['int[]'], ra: 'int' },
+  kieu: '(int[] ids) -> int',
   en: `<p>The lost-and-found office logs the ID numbers on the student cards it receives, in no particular order (the same card may be handed in twice; old test cards have negative numbers). To find the class that lost a whole box of cards, it wants the length of the <b>longest run of consecutive ID numbers</b> that all appear in the log, e.g. 1801, 1802, 1803, 1804.</p>
 <p>Write <code>longestIdRun(ids)</code> in O(n) expected time. (Same idea as LeetCode "Longest Consecutive Sequence".)</p>`,
   vi: `<p>Phòng giữ đồ thất lạc ghi số ID trên các thẻ sinh viên nhận được, không theo thứ tự nào (cùng một thẻ có thể được nộp hai lần; thẻ thử cũ có số âm). Để tìm lớp làm mất cả hộp thẻ, phòng muốn biết độ dài của <b>dãy số ID liên tiếp dài nhất</b> mà mọi số đều có trong nhật ký, ví dụ 1801, 1802, 1803, 1804.</p>
@@ -418,7 +418,7 @@ function maxOnOneLine(points) {
 }
 const D7 = bai({
   ten: 'Drone survey: the most sensors on one straight line', kho: 'HARD', phut: 35, ham: 'maxOnOneLine',
-  kieu: { args: ['int[][]'], ra: 'int' },
+  kieu: '(int[][] points) -> int',
   en: `<p>A drone will fly <b>one straight line</b> over the rice fields to read soil sensors by short-range radio, and it only reads sensors lying exactly on its path. Sensor positions are integer grid coordinates <code>points[i] = [x, y]</code>; two sensors may sit at the same spot (both are read).</p>
 <p>Write <code>maxOnOneLine(points)</code> returning the maximum number of sensors on one straight line. (Same idea as LeetCode "Max Points on a Line", including duplicate points.)</p>`,
   vi: `<p>Một drone sẽ bay <b>một đường thẳng</b> qua cánh đồng để đọc cảm biến đất bằng sóng tầm ngắn, và chỉ đọc được cảm biến nằm đúng trên đường bay. Vị trí cảm biến là toạ độ nguyên <code>points[i] = [x, y]</code>; hai cảm biến có thể nằm cùng một chỗ (đều được đọc).</p>

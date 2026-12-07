@@ -61,7 +61,7 @@ function clubDesk(n, ops) {
 }
 const D1 = bai({
   ten: 'Student clubs desk: merge clubs and answer "same club?" on the fly', kho: 'EASY', phut: 15, ham: 'clubDesk',
-  kieu: { args: ['int', 'int[][]'], ra: 'bool[]' },
+  kieu: '(int n, int[][] ops) -> bool[]',
   en: `<p><code>n</code> students start in their own one-person club. The student-affairs desk processes a log <code>ops</code> in order: <code>[0, a, b]</code> means "the clubs of a and b merge into one"; <code>[1, a, b]</code> is a question "are a and b in the same club right now?".</p>
 <p>Write <code>clubDesk(n, ops)</code> returning the answers to the questions, in order. Merges and questions are interleaved, so you cannot wait until the end.</p>`,
   vi: `<p><code>n</code> sinh viên ban đầu mỗi người một câu lạc bộ một người. Phòng công tác sinh viên xử lý nhật ký <code>ops</code> theo thứ tự: <code>[0, a, b]</code> nghĩa là "câu lạc bộ của a và của b gộp làm một"; <code>[1, a, b]</code> là câu hỏi "lúc này a và b có cùng câu lạc bộ không?".</p>
@@ -134,7 +134,7 @@ function deliveryTimes(n, roads, hub) {
 }
 const D2 = bai({
   ten: 'Delivery hub: the fastest time to every drop-off point', kho: 'MEDIUM', phut: 25, ham: 'deliveryTimes',
-  kieu: { args: ['int', 'int[][]', 'int'], ra: 'long[]' },
+  kieu: '(int n, int[][] roads, int hub) -> long[]',
   en: `<p>A food-delivery start-up near Hòa Lạc has <code>n</code> places <code>0 … n − 1</code> and a hub at <code>hub</code>. ${ROADS.en}</p>
 <p>Write <code>deliveryTimes(n, roads, hub)</code> returning an array whose entry <code>i</code> is the fastest travel time from the hub to place <code>i</code>, or <code>-1</code> if it cannot be reached.</p>${GHI_HEAP.en}`,
   vi: `<p>Một start-up giao đồ ăn gần Hòa Lạc có <code>n</code> địa điểm <code>0 … n − 1</code> và kho ở <code>hub</code>. ${ROADS.vi}</p>
@@ -210,7 +210,7 @@ function largestGroupAfterEach(n, pairs) {
 }
 const D3 = bai({
   ten: 'Orientation week: the biggest friend group after every new friendship', kho: 'MEDIUM', phut: 20, ham: 'largestGroupAfterEach',
-  kieu: { args: ['int', 'int[][]'], ra: 'int[]' },
+  kieu: '(int n, int[][] pairs) -> int[]',
   en: `<p>During orientation week, <code>n</code> new students (<code>0 … n − 1</code>) gradually make friends; <code>pairs</code> lists the new friendships in order. A <b>friend group</b> is a set of students connected through chains of friendships. The welcome app shows, after each new friendship, the size of the <b>largest</b> group so far.</p>
 <p>Write <code>largestGroupAfterEach(n, pairs)</code> returning that size after every pair (a pair may repeat or join students already in one group).</p>`,
   vi: `<p>Trong tuần định hướng, <code>n</code> tân sinh viên (<code>0 … n − 1</code>) dần kết bạn; <code>pairs</code> liệt kê các tình bạn mới theo thứ tự. Một <b>nhóm bạn</b> là tập sinh viên nối với nhau qua chuỗi tình bạn. App chào mừng hiện, sau mỗi tình bạn mới, cỡ của nhóm <b>lớn nhất</b> tới lúc đó.</p>
@@ -280,7 +280,7 @@ function cheapestCabling(n, offers) {
 }
 const D4 = bai({
   ten: 'New campus: the cheapest set of fibre cables that connects every building', kho: 'MEDIUM', phut: 25, ham: 'cheapestCabling',
-  kieu: { args: ['int', 'int[][]'], ra: 'long' },
+  kieu: '(int n, int[][] offers) -> long',
   en: `<p>The new campus has <code>n</code> buildings <code>0 … n − 1</code>. Contractors sent offers <code>[a, b, cost]</code>: "we can lay a fibre cable between buildings a and b for <code>cost</code> million VND". Pick offers so that every building can reach every other (possibly through others) at the <b>minimum total cost</b>.</p>
 <p>Write <code>cheapestCabling(n, offers)</code> returning that minimum, or <code>-1</code> if even accepting every offer leaves some building cut off. One building needs no cable (cost 0). (Same idea as LeetCode "Connecting Cities With Minimum Cost".)</p>`,
   vi: `<p>Cơ sở mới có <code>n</code> toà nhà <code>0 … n − 1</code>. Các nhà thầu gửi báo giá <code>[a, b, cost]</code>: "chúng tôi kéo được một dây quang giữa toà a và b với giá <code>cost</code> triệu đồng". Hãy chọn báo giá sao cho toà nào cũng tới được mọi toà khác (có thể qua toà khác) với <b>tổng chi phí nhỏ nhất</b>.</p>
@@ -335,14 +335,14 @@ function cheapestCabling(n, offers) {
 });
 
 /* ── 5. Dijkstra trên TRẠNG THÁI (đỉnh, đã dùng vé chưa) ── */
-function freeRideRoute(n, roads, from, to) {
+function freeRideRoute(n, roads, src, dst) {
   const adj = Array.from({ length: n }, () => []);
   for (const [u, v, w] of roads) { adj[u].push([v, w]); adj[v].push([u, w]); }
   // state = node * 2 + used: used = 1 once the free-ride voucher has been spent
   const dist = new Array(2 * n).fill(Infinity);
-  dist[from * 2] = 0;
+  dist[src * 2] = 0;
   const pq = new Heap((a, b) => a[0] < b[0]);
-  pq.push([0, from * 2]);
+  pq.push([0, src * 2]);
   while (pq.size()) {
     const [d, s] = pq.pop();
     if (d > dist[s]) continue;
@@ -355,23 +355,23 @@ function freeRideRoute(n, roads, from, to) {
       }
     }
   }
-  const best = Math.min(dist[to * 2], dist[to * 2 + 1]);
+  const best = Math.min(dist[dst * 2], dist[dst * 2 + 1]);
   return best === Infinity ? -1 : best;
 }
 const D5 = bai({
   ten: 'Ride-hailing voucher: the cheapest trip when one ride is free', kho: 'HARD', phut: 40, ham: 'freeRideRoute',
-  kieu: { args: ['int', 'int[][]', 'int', 'int'], ra: 'long' },
-  en: `<p>You need to get from stop <code>from</code> to stop <code>to</code> across Hà Nội by motorbike taxi. Each road <code>[u, v, w]</code> is a two-way ride costing <code>w</code> thousand VND. Your ride-hailing app gave you <b>one voucher</b>: exactly one ride (one road) of your choice is free; you may also not use it.</p>
-<p>Write <code>freeRideRoute(n, roads, from, to)</code> returning the minimum total you pay, or <code>-1</code> if <code>to</code> cannot be reached. (Shortest path on an expanded state graph — the "Dijkstra with a coupon" pattern.)</p>${GHI_HEAP.en}`,
-  vi: `<p>Bạn cần đi từ điểm <code>from</code> tới điểm <code>to</code> qua Hà Nội bằng xe ôm công nghệ. Mỗi con đường <code>[u, v, w]</code> là một chuyến hai chiều giá <code>w</code> nghìn đồng. App gọi xe tặng bạn <b>một phiếu</b>: đúng một chuyến (một con đường) tuỳ bạn chọn được miễn phí; bạn cũng có thể không dùng.</p>
-<p>Viết <code>freeRideRoute(n, roads, from, to)</code> trả về tổng tiền nhỏ nhất phải trả, hoặc <code>-1</code> nếu không tới được <code>to</code>. (Đường ngắn nhất trên đồ thị trạng thái mở rộng — mẫu "Dijkstra có phiếu giảm giá".)</p>${GHI_HEAP.vi}`,
-  dauVao: ['n — number of stops; roads — array of [u, v, w]; from, to — stops.', 'n — số điểm; roads — mảng [u, v, w]; from, to — các điểm.'],
+  kieu: '(int n, int[][] roads, int src, int dst) -> long',
+  en: `<p>You need to get from stop <code>src</code> to stop <code>dst</code> across Hà Nội by motorbike taxi. Each road <code>[u, v, w]</code> is a two-way ride costing <code>w</code> thousand VND. Your ride-hailing app gave you <b>one voucher</b>: exactly one ride (one road) of your choice is free; you may also not use it.</p>
+<p>Write <code>freeRideRoute(n, roads, src, dst)</code> returning the minimum total you pay, or <code>-1</code> if <code>dst</code> cannot be reached. (Shortest path on an expanded state graph — the "Dijkstra with a coupon" pattern.)</p>${GHI_HEAP.en}`,
+  vi: `<p>Bạn cần đi từ điểm <code>src</code> tới điểm <code>dst</code> qua Hà Nội bằng xe ôm công nghệ. Mỗi con đường <code>[u, v, w]</code> là một chuyến hai chiều giá <code>w</code> nghìn đồng. App gọi xe tặng bạn <b>một phiếu</b>: đúng một chuyến (một con đường) tuỳ bạn chọn được miễn phí; bạn cũng có thể không dùng.</p>
+<p>Viết <code>freeRideRoute(n, roads, src, dst)</code> trả về tổng tiền nhỏ nhất phải trả, hoặc <code>-1</code> nếu không tới được <code>dst</code>. (Đường ngắn nhất trên đồ thị trạng thái mở rộng — mẫu "Dijkstra có phiếu giảm giá".)</p>${GHI_HEAP.vi}`,
+  dauVao: ['n — number of stops; roads — array of [u, v, w]; src, dst — stops.', 'n — số điểm; roads — mảng [u, v, w]; src, dst — các điểm.'],
   dauRa: ['number — minimum total cost, or −1.', 'number — tổng chi phí nhỏ nhất, hoặc −1.'],
   rangBuoc: [['1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.', '1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.'], ['Target: O((n + m) log n). Trying "make road e free" for every road and re-running Dijkstra is O(m · (n + m) log n).', 'Mục tiêu: O((n + m) log n). Thử "cho đường e miễn phí" với mọi con đường rồi chạy lại Dijkstra là O(m · (n + m) log n).']],
   goiY: [
     ['Where you are is not enough to describe the situation: you also need to know whether the voucher is still in your pocket.', 'Chỉ biết đang ở đâu là chưa đủ mô tả tình huống: bạn còn cần biết phiếu còn trong túi hay không.'],
     ['Make 2n states <code>(stop, used)</code>. From <code>(u, 0)</code> a road to v leads to <code>(v, 0)</code> for w or to <code>(v, 1)</code> for 0; from <code>(u, 1)</code> only to <code>(v, 1)</code> for w.', 'Tạo 2n trạng thái <code>(điểm, đãDùng)</code>. Từ <code>(u, 0)</code> một con đường tới v dẫn tới <code>(v, 0)</code> với giá w hoặc tới <code>(v, 1)</code> với giá 0; từ <code>(u, 1)</code> chỉ tới <code>(v, 1)</code> với giá w.'],
-    ['Run ordinary Dijkstra on the state graph; the answer is <code>min(dist(to, 0), dist(to, 1))</code>.', 'Chạy Dijkstra bình thường trên đồ thị trạng thái; đáp án là <code>min(dist(to, 0), dist(to, 1))</code>.'],
+    ['Run ordinary Dijkstra on the state graph; the answer is <code>min(dist(dst, 0), dist(dst, 1))</code>.', 'Chạy Dijkstra bình thường trên đồ thị trạng thái; đáp án là <code>min(dist(dst, 0), dist(dst, 1))</code>.'],
   ],
   loi: [
     ['Finding the normal cheapest route and then making its most expensive road free: a route with one huge road may become the best once that road is free.', 'Tìm tuyến rẻ nhất bình thường rồi miễn phí con đường đắt nhất trên đó: một tuyến có một đoạn cực đắt có thể thành tốt nhất khi đoạn đó được miễn phí.'],
@@ -379,16 +379,16 @@ const D5 = bai({
     ['Allowing the voucher on several roads (letting <code>(u, 1)</code> also take free roads).', 'Cho dùng phiếu trên nhiều con đường (để <code>(u, 1)</code> cũng đi đường miễn phí).'],
     ['Re-running Dijkstra once per road: 2·10⁵ runs ⇒ times out.', 'Chạy lại Dijkstra một lần cho mỗi con đường: 2·10⁵ lần ⇒ hết giờ.'],
   ],
-  gt: ['The state graph has 2n vertices and at most 3 directed edges per road and direction, all with non-negative weights, so Dijkstra on it is correct and costs O((n + m) log n). A path in the state graph from (from, 0) to (to, ·) is exactly a trip with the voucher used on at most one road (the single 0-cost edge from layer 0 to layer 1). The same "add what you still own to the state" trick handles k vouchers (k + 1 layers), fuel levels, or "at most k stops".', 'Đồ thị trạng thái có 2n đỉnh và tối đa 3 cạnh có hướng cho mỗi con đường và mỗi chiều, đều có trọng số không âm, nên Dijkstra trên nó đúng và tốn O((n + m) log n). Một đường đi trong đồ thị trạng thái từ (from, 0) tới (to, ·) chính là một chuyến đi dùng phiếu trên tối đa một con đường (cạnh giá 0 duy nhất từ tầng 0 sang tầng 1). Cùng mẹo "thêm thứ bạn còn sở hữu vào trạng thái" xử lý được k phiếu (k + 1 tầng), mức nhiên liệu, hay "tối đa k điểm dừng".'],
+  gt: ['The state graph has 2n vertices and at most 3 directed edges per road and direction, all with non-negative weights, so Dijkstra on it is correct and costs O((n + m) log n). A path in the state graph from (src, 0) to (dst, ·) is exactly a trip with the voucher used on at most one road (the single 0-cost edge from layer 0 to layer 1). The same "add what you still own to the state" trick handles k vouchers (k + 1 layers), fuel levels, or "at most k stops".', 'Đồ thị trạng thái có 2n đỉnh và tối đa 3 cạnh có hướng cho mỗi con đường và mỗi chiều, đều có trọng số không âm, nên Dijkstra trên nó đúng và tốn O((n + m) log n). Một đường đi trong đồ thị trạng thái từ (src, 0) tới (dst, ·) chính là một chuyến đi dùng phiếu trên tối đa một con đường (cạnh giá 0 duy nhất từ tầng 0 sang tầng 1). Cùng mẹo "thêm thứ bạn còn sở hữu vào trạng thái" xử lý được k phiếu (k + 1 tầng), mức nhiên liệu, hay "tối đa k điểm dừng".'],
   kn: ['Dijkstra', 'state graph', 'layered graph'],
   tns: [tn('state graph', 'đồ thị trạng thái'), tn('layered graph', 'đồ thị phân tầng'), tn('voucher / coupon', 'phiếu giảm giá')],
   dau: `// JavaScript has no PriorityQueue: write a small heap here.
 
 /**
- * n: number of stops, roads: [u, v, w][] (two-way), from, to: stops
+ * n: number of stops, roads: [u, v, w][] (two-way), src, dst: stops
  * one road may be taken for free; returns the minimum total cost, or -1
  */
-function freeRideRoute(n, roads, from, to) {
+function freeRideRoute(n, roads, src, dst) {
   // Write your solution here
   return -1;
 }
@@ -412,21 +412,21 @@ function freeRideRoute(n, roads, from, to) {
     than: 'var n = 60000, r = []; for (var i = 1; i < n; i++) r.push([R(i), i, 1 + R(10000)]); for (var j = 0; j < 60001; j++) r.push([R(n), R(n), 1 + R(10000)]); return freeRideRoute(n, r, 0, n - 1);',
   }],
   saiMau: [
-    { ten: ['Make each road free in turn and re-run Dijkstra, O(m·(n+m) log n)', 'Lần lượt cho từng đường miễn phí rồi chạy lại Dijkstra, O(m·(n+m) log n)'], chiHieuNang: true, ma: 'function freeRideRoute(n, roads, from, to) {\n  function dij(free) {\n    var adj = Array.from({ length: n }, function () { return []; });\n    roads.forEach(function (e, i) { var w = i === free ? 0 : e[2]; adj[e[0]].push([e[1], w]); adj[e[1]].push([e[0], w]); });\n    var d = new Array(n).fill(Infinity), h = [[0, from]]; d[from] = 0;\n    function up(i) { while (i > 0) { var p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; var t = h[p]; h[p] = h[i]; h[i] = t; i = p; } }\n    function down(i) { for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) return; var t = h[m]; h[m] = h[i]; h[i] = t; i = m; } }\n    while (h.length) { var top = h[0], last = h.pop(); if (h.length) { h[0] = last; down(0); } var du = top[0], u = top[1]; if (du > d[u]) continue; adj[u].forEach(function (e) { if (du + e[1] < d[e[0]]) { d[e[0]] = du + e[1]; h.push([d[e[0]], e[0]]); up(h.length - 1); } }); }\n    return d[to];\n  }\n  var best = dij(-1);\n  for (var i = 0; i < roads.length; i++) best = Math.min(best, dij(i));\n  return best === Infinity ? -1 : best;\n}\n' },
-    { ten: ['Normal cheapest route, then its most expensive ride free', 'Tuyến rẻ nhất bình thường rồi miễn phí chuyến đắt nhất'], ma: 'function freeRideRoute(n, roads, from, to) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });\n  var d = new Array(n).fill(Infinity), mx = new Array(n).fill(0), done = new Uint8Array(n); d[from] = 0;\n  for (var it = 0; it < n; it++) { var u = -1; for (var i = 0; i < n; i++) if (!done[i] && (u < 0 || d[i] < d[u])) u = i; if (d[u] === Infinity) break; done[u] = 1; adj[u].forEach(function (e) { if (d[u] + e[1] < d[e[0]]) { d[e[0]] = d[u] + e[1]; mx[e[0]] = Math.max(mx[u], e[1]); } }); }\n  return d[to] === Infinity ? -1 : d[to] - mx[to];\n}\n' },
-    { ten: ['One distance per stop (voucher state forgotten)', 'Một khoảng cách cho mỗi điểm (quên trạng thái phiếu)'], ma: 'function freeRideRoute(n, roads, from, to) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });\n  var d = new Array(n).fill(Infinity), u0 = new Array(n).fill(false), done = new Uint8Array(n); d[from] = 0;\n  for (var it = 0; it < n; it++) { var u = -1; for (var i = 0; i < n; i++) if (!done[i] && (u < 0 || d[i] < d[u])) u = i; if (d[u] === Infinity) break; done[u] = 1; adj[u].forEach(function (e) { var c = u0[u] ? e[1] : 0; if (d[u] + c < d[e[0]]) { d[e[0]] = d[u] + c; u0[e[0]] = u0[u] || c === 0; } }); }\n  return d[to] === Infinity ? -1 : d[to];\n}\n' },
+    { ten: ['Make each road free in turn and re-run Dijkstra, O(m·(n+m) log n)', 'Lần lượt cho từng đường miễn phí rồi chạy lại Dijkstra, O(m·(n+m) log n)'], chiHieuNang: true, ma: 'function freeRideRoute(n, roads, src, dst) {\n  function dij(free) {\n    var adj = Array.from({ length: n }, function () { return []; });\n    roads.forEach(function (e, i) { var w = i === free ? 0 : e[2]; adj[e[0]].push([e[1], w]); adj[e[1]].push([e[0], w]); });\n    var d = new Array(n).fill(Infinity), h = [[0, src]]; d[src] = 0;\n    function up(i) { while (i > 0) { var p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; var t = h[p]; h[p] = h[i]; h[i] = t; i = p; } }\n    function down(i) { for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) return; var t = h[m]; h[m] = h[i]; h[i] = t; i = m; } }\n    while (h.length) { var top = h[0], last = h.pop(); if (h.length) { h[0] = last; down(0); } var du = top[0], u = top[1]; if (du > d[u]) continue; adj[u].forEach(function (e) { if (du + e[1] < d[e[0]]) { d[e[0]] = du + e[1]; h.push([d[e[0]], e[0]]); up(h.length - 1); } }); }\n    return d[dst];\n  }\n  var best = dij(-1);\n  for (var i = 0; i < roads.length; i++) best = Math.min(best, dij(i));\n  return best === Infinity ? -1 : best;\n}\n' },
+    { ten: ['Normal cheapest route, then its most expensive ride free', 'Tuyến rẻ nhất bình thường rồi miễn phí chuyến đắt nhất'], ma: 'function freeRideRoute(n, roads, src, dst) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });\n  var d = new Array(n).fill(Infinity), mx = new Array(n).fill(0), done = new Uint8Array(n); d[src] = 0;\n  for (var it = 0; it < n; it++) { var u = -1; for (var i = 0; i < n; i++) if (!done[i] && (u < 0 || d[i] < d[u])) u = i; if (d[u] === Infinity) break; done[u] = 1; adj[u].forEach(function (e) { if (d[u] + e[1] < d[e[0]]) { d[e[0]] = d[u] + e[1]; mx[e[0]] = Math.max(mx[u], e[1]); } }); }\n  return d[dst] === Infinity ? -1 : d[dst] - mx[dst];\n}\n' },
+    { ten: ['One distance per stop (voucher state forgotten)', 'Một khoảng cách cho mỗi điểm (quên trạng thái phiếu)'], ma: 'function freeRideRoute(n, roads, src, dst) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });\n  var d = new Array(n).fill(Infinity), u0 = new Array(n).fill(false), done = new Uint8Array(n); d[src] = 0;\n  for (var it = 0; it < n; it++) { var u = -1; for (var i = 0; i < n; i++) if (!done[i] && (u < 0 || d[i] < d[u])) u = i; if (d[u] === Infinity) break; done[u] = 1; adj[u].forEach(function (e) { var c = u0[u] ? e[1] : 0; if (d[u] + c < d[e[0]]) { d[e[0]] = d[u] + c; u0[e[0]] = u0[u] || c === 0; } }); }\n  return d[dst] === Infinity ? -1 : d[dst];\n}\n' },
   ],
 });
 
 /* ── 6. Dijkstra + đếm số đường ngắn nhất ── */
-function countFastestRoutes(n, roads, from, to) {
+function countFastestRoutes(n, roads, src, dst) {
   const MOD = 1000000007;
   const adj = Array.from({ length: n }, () => []);
   for (const [u, v, w] of roads) { adj[u].push([v, w]); adj[v].push([u, w]); }
   const dist = new Array(n).fill(Infinity), ways = new Array(n).fill(0);
-  dist[from] = 0; ways[from] = 1;
+  dist[src] = 0; ways[src] = 1;
   const pq = new Heap((a, b) => a[0] < b[0]);
-  pq.push([0, from]);
+  pq.push([0, src]);
   while (pq.size()) {
     const [d, u] = pq.pop();
     if (d > dist[u]) continue;           // settled already: its ways[] is final when it is popped first
@@ -438,16 +438,16 @@ function countFastestRoutes(n, roads, from, to) {
       }
     }
   }
-  return ways[to];
+  return ways[dst];
 }
 const D6 = bai({
   ten: 'Delivery planner: how many different fastest routes are there?', kho: 'HARD', phut: 40, ham: 'countFastestRoutes',
-  kieu: { args: ['int', 'int[][]', 'int', 'int'], ra: 'int' },
-  en: `<p>A delivery planner wants to spread riders over different streets: it asks how many <b>different routes</b> from <code>from</code> to <code>to</code> take the <b>minimum possible time</b>. ${ROADS.en} Two routes are different if their sequences of roads differ (parallel roads count as different roads).</p>
-<p>Write <code>countFastestRoutes(n, roads, from, to)</code> returning that number modulo <code>1 000 000 007</code> (0 if <code>to</code> is unreachable; 1 if <code>from === to</code>). (Same idea as LeetCode "Number of Ways to Arrive at Destination".)</p>${GHI_HEAP.en}`,
-  vi: `<p>Một bộ lập lịch giao hàng muốn rải tài xế ra nhiều tuyến phố: nó hỏi có bao nhiêu <b>tuyến khác nhau</b> từ <code>from</code> tới <code>to</code> mất <b>thời gian nhỏ nhất có thể</b>. ${ROADS.vi} Hai tuyến khác nhau nếu dãy con đường của chúng khác nhau (đường song song tính là đường khác nhau).</p>
-<p>Viết <code>countFastestRoutes(n, roads, from, to)</code> trả về số đó modulo <code>1 000 000 007</code> (0 nếu không tới được <code>to</code>; 1 nếu <code>from === to</code>). (Cùng ý với "Number of Ways to Arrive at Destination" trên LeetCode.)</p>${GHI_HEAP.vi}`,
-  dauVao: ['n; roads — array of [u, v, w]; from, to.', 'n; roads — mảng [u, v, w]; from, to.'],
+  kieu: '(int n, int[][] roads, int src, int dst) -> int',
+  en: `<p>A delivery planner wants to spread riders over different streets: it asks how many <b>different routes</b> from <code>src</code> to <code>dst</code> take the <b>minimum possible time</b>. ${ROADS.en} Two routes are different if their sequences of roads differ (parallel roads count as different roads).</p>
+<p>Write <code>countFastestRoutes(n, roads, src, dst)</code> returning that number modulo <code>1 000 000 007</code> (0 if <code>dst</code> is unreachable; 1 if <code>src === dst</code>). (Same idea as LeetCode "Number of Ways to Arrive at Destination".)</p>${GHI_HEAP.en}`,
+  vi: `<p>Một bộ lập lịch giao hàng muốn rải tài xế ra nhiều tuyến phố: nó hỏi có bao nhiêu <b>tuyến khác nhau</b> từ <code>src</code> tới <code>dst</code> mất <b>thời gian nhỏ nhất có thể</b>. ${ROADS.vi} Hai tuyến khác nhau nếu dãy con đường của chúng khác nhau (đường song song tính là đường khác nhau).</p>
+<p>Viết <code>countFastestRoutes(n, roads, src, dst)</code> trả về số đó modulo <code>1 000 000 007</code> (0 nếu không tới được <code>dst</code>; 1 nếu <code>src === dst</code>). (Cùng ý với "Number of Ways to Arrive at Destination" trên LeetCode.)</p>${GHI_HEAP.vi}`,
+  dauVao: ['n; roads — array of [u, v, w]; src, dst.', 'n; roads — mảng [u, v, w]; src, dst.'],
   dauRa: ['number — count of fastest routes mod 10⁹ + 7.', 'number — số tuyến nhanh nhất mod 10⁹ + 7.'],
   rangBuoc: [['1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.', '1 ≤ n ≤ 10⁵; 0 ≤ roads.length ≤ 2·10⁵; 1 ≤ w ≤ 10⁴.'], ['Target: O((n + m) log n). Enumerating routes is exponential.', 'Mục tiêu: O((n + m) log n). Liệt kê các tuyến là hàm mũ.']],
   goiY: [
@@ -467,10 +467,10 @@ const D6 = bai({
   dau: `// JavaScript has no PriorityQueue: write a small heap here.
 
 /**
- * n: number of places, roads: [u, v, w][] (two-way), from, to
- * returns the number of fastest routes from -> to, modulo 1e9+7
+ * n: number of places, roads: [u, v, w][] (two-way), src, dst
+ * returns the number of fastest routes src -> dst, modulo 1e9+7
  */
-function countFastestRoutes(n, roads, from, to) {
+function countFastestRoutes(n, roads, src, dst) {
   // Write your solution here
   return 1;
 }
@@ -483,7 +483,7 @@ function countFastestRoutes(n, roads, from, to) {
     { args: [4, [[0, 1, 2], [0, 2, 1], [2, 1, 1], [1, 3, 5], [2, 3, 6]], 0, 3] },
     { args: [2, [[0, 1, 3], [1, 0, 3], [0, 1, 4]], 0, 1] },
     { args: [3, [[0, 1, 1]], 0, 2], moTa: ['Unreachable ⇒ 0', 'Không tới được ⇒ 0'] },
-    { args: [1, [], 0, 0], an: true, moTa: ['from = to ⇒ 1', 'from = to ⇒ 1'] },
+    { args: [1, [], 0, 0], an: true, moTa: ['src = dst ⇒ 1', 'src = dst ⇒ 1'] },
     { args: [4, [[0, 1, 1], [1, 3, 1], [0, 2, 1], [2, 3, 1], [0, 3, 2]], 0, 3], an: true },
     { args: [5, [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 3, 1], [3, 4, 1], [0, 4, 3]], 4, 0], an: true },
     { args: [4, [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 3, 10], [0, 2, 3]], 0, 3], an: true, moTa: ['A shorter route replaces earlier counts', 'Tuyến ngắn hơn thay thế số đếm cũ'] },
@@ -494,8 +494,8 @@ function countFastestRoutes(n, roads, from, to) {
     than: 'var S = 300, r = []; for (var i = 0; i < S; i++) for (var j = 0; j < S; j++) { var v = i * S + j; if (j + 1 < S) r.push([v, v + 1, 1]); if (i + 1 < S) r.push([v, v + S, 1]); } return [countFastestRoutes(S * S, r, 0, S * S - 1), countFastestRoutes(S * S, r, 7 * S + 3, 150 * S + 222)];',
   }],
   saiMau: [
-    { ten: ['DFS over all routes (exponential)', 'DFS qua mọi tuyến (hàm mũ)'], chiHieuNang: true, ma: 'function countFastestRoutes(n, roads, from, to) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });\n  var best = Infinity, cnt = 0, seen = new Uint8Array(n);\n  function go(u, d) { if (d > best) return; if (u === to) { if (d < best) { best = d; cnt = 0; } cnt++; return; } seen[u] = 1; adj[u].forEach(function (e) { if (!seen[e[0]]) go(e[0], d + e[1]); }); seen[u] = 0; }\n  go(from, 0);\n  return best === Infinity ? 0 : cnt % 1000000007;\n}\n' },
-    { ten: ['Counts the routes with the fewest roads (BFS)', 'Đếm tuyến ít con đường nhất (BFS)'], ma: 'function countFastestRoutes(n, roads, from, to) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });\n  var d = new Array(n).fill(-1), w = new Array(n).fill(0), q = [from]; d[from] = 0; w[from] = 1;\n  for (var h = 0; h < q.length; h++) { var u = q[h]; adj[u].forEach(function (v) { if (d[v] < 0) { d[v] = d[u] + 1; w[v] = w[u]; q.push(v); } else if (d[v] === d[u] + 1) w[v] = (w[v] + w[u]) % 1000000007; }); }\n  return w[to];\n}\n' },
+    { ten: ['DFS over all routes (exponential)', 'DFS qua mọi tuyến (hàm mũ)'], chiHieuNang: true, ma: 'function countFastestRoutes(n, roads, src, dst) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push([e[1], e[2]]); adj[e[1]].push([e[0], e[2]]); });\n  var best = Infinity, cnt = 0, seen = new Uint8Array(n);\n  function go(u, d) { if (d > best) return; if (u === dst) { if (d < best) { best = d; cnt = 0; } cnt++; return; } seen[u] = 1; adj[u].forEach(function (e) { if (!seen[e[0]]) go(e[0], d + e[1]); }); seen[u] = 0; }\n  go(src, 0);\n  return best === Infinity ? 0 : cnt % 1000000007;\n}\n' },
+    { ten: ['Counts the routes with the fewest roads (BFS)', 'Đếm tuyến ít con đường nhất (BFS)'], ma: 'function countFastestRoutes(n, roads, src, dst) {\n  var adj = Array.from({ length: n }, function () { return []; });\n  roads.forEach(function (e) { adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });\n  var d = new Array(n).fill(-1), w = new Array(n).fill(0), q = [src]; d[src] = 0; w[src] = 1;\n  for (var h = 0; h < q.length; h++) { var u = q[h]; adj[u].forEach(function (v) { if (d[v] < 0) { d[v] = d[u] + 1; w[v] = w[u]; q.push(v); } else if (d[v] === d[u] + 1) w[v] = (w[v] + w[u]) % 1000000007; }); }\n  return w[dst];\n}\n' },
   ],
 });
 

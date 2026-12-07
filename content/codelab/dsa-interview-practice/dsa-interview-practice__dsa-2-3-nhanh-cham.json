@@ -1087,8 +1087,8 @@
       "constraints": "0 ≤ n ≤ 2·10⁵.\nTarget: O(n) time, O(1) extra memory. Walking to the tail for every move is O(n²).|||0 ≤ n ≤ 2·10⁵.\nMục tiêu: O(n) thời gian, O(1) bộ nhớ thêm. Đi tới đuôi cho mỗi lần chuyển là O(n²).",
       "examplesJson": [
         {
-          "input": "interleaveLine(list [\"An\",\"Binh\",\"Chi\",\"Dung\",\"Em\"])",
-          "output": "[\"An\",\"Em\",\"Binh\",\"Dung\",\"Chi\"]",
+          "input": "interleaveLine(list [11,12,13,14,15])",
+          "output": "[11,15,12,14,13]",
           "explanation": "First, last, second, second-to-last, middle.|||Người đầu, người cuối, người thứ hai, người áp chót, người giữa."
         },
         {
@@ -1130,16 +1130,16 @@
         "kiem": [
           {
             "moTa": {
-              "en": "Case 1: interleaveLine(list [\"An\",\"Binh\",\"Chi\",\"Dung\",\"Em\"])",
+              "en": "Case 1: interleaveLine(list [11,12,13,14,15])",
               "vi": "Ca 1"
             },
-            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([\"An\", \"Binh\", \"Chi\", \"Dung\", \"Em\"]))));\n})()",
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([11, 12, 13, 14, 15]))));\n})()",
             "mongDoi": [
-              "An",
-              "Em",
-              "Binh",
-              "Dung",
-              "Chi"
+              11,
+              15,
+              12,
+              14,
+              13
             ]
           },
           {

@@ -211,7 +211,7 @@ function eliminationOrder(n, k) {
 }
 const D4 = bai({
   ten: 'Orientation game: the order players leave the circle', kho: 'EASY', phut: 15, ham: 'eliminationOrder',
-  kieu: { args: ['int', 'int'], ra: 'int[]' },
+  kieu: '(int n, int k) -> int[]',
   en: `<p>In an orientation-week ice-breaker, <code>n</code> freshmen numbered <code>1 … n</code> stand in a circle. Counting starts at player 1: players count 1, 2, …, and the player who says <code>k</code> leaves the circle; counting restarts at 1 with the next player. This repeats until everyone has left.</p>
 <p>Write <code>eliminationOrder(n, k)</code> returning the players in the order they leave. (The classic Josephus problem, simulated with a queue.)</p>`,
   vi: `<p>Trong một trò làm quen tuần định hướng, <code>n</code> tân sinh viên đánh số <code>1 … n</code> đứng thành vòng tròn. Bắt đầu đếm từ người số 1: mọi người đếm 1, 2, …, và người nói <code>k</code> rời vòng; việc đếm bắt đầu lại từ 1 với người kế tiếp. Lặp lại tới khi mọi người đều rời vòng.</p>
@@ -279,7 +279,7 @@ function bestJumpScore(points, k) {
 }
 const D5 = bai({
   ten: 'Stepping-stone path in the park: collect the most points jumping at most k stones', kho: 'MEDIUM', phut: 30, ham: 'bestJumpScore',
-  kieu: { args: ['int[]', 'int'], ra: 'long' },
+  kieu: '(int[] points, int k) -> long',
   en: `<p>A team-building game in the park uses a line of stepping stones; landing on stone <code>i</code> adds <code>points[i]</code> to your score (some stones are traps with negative points). You start on stone 0 (its points count), must finish on the last stone, and each jump moves you forward by <b>1 to <code>k</code></b> stones.</p>
 <p>Write <code>bestJumpScore(points, k)</code> returning the maximum possible score. (Same idea as LeetCode "Jump Game VI".)</p>`,
   vi: `<p>Một trò chơi gắn kết đội trong công viên dùng một hàng đá bước; đáp xuống đá <code>i</code> cộng <code>points[i]</code> vào điểm (một số đá là bẫy với điểm âm). Bạn bắt đầu ở đá 0 (điểm của nó được tính), phải kết thúc ở đá cuối, và mỗi lần nhảy tiến <b>1 tới <code>k</code></b> viên.</p>
@@ -353,7 +353,7 @@ function shortestGoalStretch(net, goal) {
 }
 const D6 = bai({
   ten: 'Fundraiser ledger with refunds: the shortest run of days that reached the goal', kho: 'HARD', phut: 40, ham: 'shortestGoalStretch',
-  kieu: { args: ['int[]', 'int'], ra: 'int' },
+  kieu: '(int[] net, int goal) -> int',
   en: `<p>The fundraiser's ledger lists the <b>net</b> money of each day in <code>net</code> — negative on days with refunds. For the thank-you post, the organisers want the <b>shortest run of consecutive days</b> whose net total is <b>at least</b> <code>goal</code>.</p>
 <p>Write <code>shortestGoalStretch(net, goal)</code> returning that length, or <code>-1</code> if no run reaches the goal. Because of the negative days the usual two-pointer window does not work. (Same idea as LeetCode "Shortest Subarray with Sum at Least K".)</p>`,
   vi: `<p>Sổ quỹ của đợt gây quỹ ghi số tiền <b>ròng</b> mỗi ngày vào <code>net</code> — âm vào ngày có hoàn tiền. Để viết bài cảm ơn, ban tổ chức muốn tìm <b>đoạn ngày liên tiếp ngắn nhất</b> có tổng ròng <b>ít nhất</b> bằng <code>goal</code>.</p>

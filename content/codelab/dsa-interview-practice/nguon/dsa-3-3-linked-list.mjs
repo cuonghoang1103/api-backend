@@ -282,7 +282,7 @@ function removeCancelled(head, cancelId) {
 }
 const D5 = bai({
   ten: 'Food-delivery queue: drop every order from a cancelled customer', kho: 'EASY', phut: 15, ham: 'removeCancelled',
-  kieu: { args: ['ListNode', 'int'], ra: 'ListNode' },
+  kieu: '(ListNode? head, int cancelId) -> ListNode?',
   en: `<p>The canteen's delivery queue is a singly linked list; each node's <code>val</code> is the customer ID of an order. A customer just cancelled everything: remove <b>every</b> node whose value is <code>cancelId</code>, keep the other orders in their original order, and return the (possibly new) head. (Same idea as LeetCode "Remove Linked List Elements".)</p>${NUT}`,
   vi: `<p>Hàng đợi giao đồ ăn của căng tin là một danh sách liên kết đơn; <code>val</code> của mỗi nút là mã khách của một đơn. Một khách vừa huỷ tất cả: hãy xoá <b>mọi</b> nút có giá trị <code>cancelId</code>, giữ các đơn khác đúng thứ tự cũ, và trả về đầu danh sách (có thể là đầu mới). (Cùng ý với "Remove Linked List Elements" trên LeetCode.)</p>${NUT_VI}`,
   dauVao: ['head — the first node (or null); cancelId — the value to remove.', 'head — nút đầu (hoặc null); cancelId — giá trị cần xoá.'],
@@ -349,7 +349,7 @@ function reverseSegment(head, l, r) {
 }
 const D6 = bai({
   ten: 'Playlist editor: reverse the songs between two positions', kho: 'MEDIUM', phut: 20, ham: 'reverseSegment',
-  kieu: { args: ['ListNode', 'int', 'int'], ra: 'ListNode' },
+  kieu: '(ListNode? head, int l, int r) -> ListNode?',
   en: `<p>The club radio stores tonight's playlist as a singly linked list. The DJ selects positions <code>l</code> to <code>r</code> (1-based, inclusive) and presses "reverse": the songs in that range must appear in the opposite order, the rest stays as it is. Do it by relinking nodes in one pass, without copying values into an array. (Same idea as LeetCode "Reverse Linked List II".)</p>${NUT}`,
   vi: `<p>Đài phát thanh câu lạc bộ lưu danh sách phát tối nay thành danh sách liên kết đơn. DJ chọn các vị trí từ <code>l</code> tới <code>r</code> (đánh số từ 1, tính cả hai đầu) và bấm "đảo": các bài trong đoạn đó phải hiện theo thứ tự ngược lại, phần còn lại giữ nguyên. Làm bằng cách nối lại các nút trong một lượt, không chép giá trị ra mảng. (Cùng ý với "Reverse Linked List II" trên LeetCode.)</p>${NUT_VI}`,
   dauVao: ['head — the first node; l, r — positions with 1 ≤ l ≤ r ≤ n.', 'head — nút đầu; l, r — vị trí với 1 ≤ l ≤ r ≤ n.'],
@@ -378,10 +378,10 @@ function reverseSegment(head, l, r) {
 `,
   giai: '// Reference solution — dummy node, then move each next node to the front of the segment.\n' + nguon(reverseSegment),
   viDu: vdDs('reverseSegment', reverseSegment,
-    [['intro', 'A', 'B', 'C', 'D', 'outro'], [2, 5], 'Positions 2–5 (A, B, C, D) become D, C, B, A.', 'Vị trí 2–5 (A, B, C, D) thành D, C, B, A.'],
+    [[100, 1, 2, 3, 4, 200], [2, 5], 'Positions 2–5 (songs 1, 2, 3, 4) become 4, 3, 2, 1; the intro 100 and outro 200 stay.', 'Vị trí 2–5 (bài 1, 2, 3, 4) thành 4, 3, 2, 1; intro 100 và outro 200 giữ nguyên.'],
     [[1, 2, 3], [1, 3], 'The whole list (the head changes).', 'Cả danh sách (đầu danh sách đổi).']),
   cases: [
-    ca({}, 'reverseSegment', ['intro', 'A', 'B', 'C', 'D', 'outro'], 2, 5),
+    ca({}, 'reverseSegment', [100, 1, 2, 3, 4, 200], 2, 5),
     ca({}, 'reverseSegment', [1, 2, 3], 1, 3),
     ca({ moTa: ['l = r: unchanged', 'l = r: giữ nguyên'] }, 'reverseSegment', [1, 2, 3], 2, 2),
     ca({ an: true }, 'reverseSegment', [9], 1, 1),
@@ -417,7 +417,7 @@ function reverseInBatches(head, k) {
 }
 const D7 = bai({
   ten: 'Parcel sorting belt: reverse every batch of k parcels', kho: 'HARD', phut: 35, ham: 'reverseInBatches',
-  kieu: { args: ['ListNode', 'int'], ra: 'ListNode' },
+  kieu: '(ListNode? head, int k) -> ListNode?',
   en: `<p>At the campus post office, parcels ride a belt modelled as a singly linked list. The loading robot takes parcels in <b>batches of <code>k</code></b> and, because of how it stacks them, each full batch comes out <b>reversed</b>. If fewer than <code>k</code> parcels remain at the end, that last partial batch keeps its order.</p>
 <p>Write <code>reverseInBatches(head, k)</code> that relinks the nodes accordingly and returns the head, in O(n) time and O(1) extra memory. (Same idea as LeetCode "Reverse Nodes in k-Group".)</p>${NUT}`,
   vi: `<p>Ở bưu cục trong trường, các bưu kiện đi trên băng chuyền được mô hình hoá là danh sách liên kết đơn. Robot xếp hàng lấy bưu kiện theo <b>lô <code>k</code> cái</b> và, do cách nó xếp chồng, mỗi lô đủ <code>k</code> ra khỏi máy theo thứ tự <b>ngược</b>. Nếu ở cuối còn ít hơn <code>k</code> bưu kiện, lô thiếu đó giữ nguyên thứ tự.</p>
@@ -450,10 +450,10 @@ function reverseInBatches(head, k) {
   giai: '// Reference solution — probe k nodes, reverse them by head insertion, move the anchor.\n' + nguon(reverseInBatches),
   viDu: vdDs('reverseInBatches', reverseInBatches,
     [[1, 2, 3, 4, 5, 6, 7, 8], [3], 'Batches [1,2,3] and [4,5,6] reversed; [7,8] is a partial batch and stays.', 'Lô [1,2,3] và [4,5,6] bị đảo; [7,8] là lô thiếu nên giữ nguyên.'],
-    [['P1', 'P2', 'P3', 'P4'], [2], 'Two full batches of 2.', 'Hai lô đủ, mỗi lô 2.']),
+    [[101, 102, 103, 104], [2], 'Two full batches of 2.', 'Hai lô đủ, mỗi lô 2.']),
   cases: [
     ca({}, 'reverseInBatches', [1, 2, 3, 4, 5, 6, 7, 8], 3),
-    ca({}, 'reverseInBatches', ['P1', 'P2', 'P3', 'P4'], 2),
+    ca({}, 'reverseInBatches', [101, 102, 103, 104], 2),
     ca({ moTa: ['k = 1: unchanged', 'k = 1: giữ nguyên'] }, 'reverseInBatches', [1, 2, 3], 1),
     ca({ an: true }, 'reverseInBatches', [], 2),
     ca({ an: true, moTa: ['k = n: reverse everything', 'k = n: đảo tất cả'] }, 'reverseInBatches', [1, 2, 3, 4], 4),

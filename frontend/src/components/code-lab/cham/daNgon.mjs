@@ -549,6 +549,9 @@ ${dinhNghia ? `${dinhNghia}\n\n` : ''}class Solution:
 `;
 }
 
+/** Trần đệ quy của harness Python (CPython mặc định 1000 — quá thấp cho cây lệch). Đo trong Pyodide: xem docs/so-loi.md. */
+export const TRAN_DE_QUY_PY = 20000;
+
 /**
  * Harness Python (chạy trong Pyodide). Định nghĩa trong không gian tên toàn cục:
  *   __ct_nap(src) ⇒ '' nếu nạp được code người học, ngược lại JSON {loi, dong}
@@ -641,6 +644,8 @@ def __ct_dong(e):
     return d
 
 __ct_ns = None
+# đệ quy sâu như LeetCode (cây/danh sách lệch ~10^3–10^4 tầng); quá sâu ⇒ RecursionError, không sập
+__ct_sys.setrecursionlimit(max(__ct_sys.getrecursionlimit(), ${TRAN_DE_QUY_PY}))
 
 def __ct_nap(src):
     global __ct_ns

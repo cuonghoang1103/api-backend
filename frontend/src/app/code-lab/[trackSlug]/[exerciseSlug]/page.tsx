@@ -49,8 +49,19 @@ import { TestPanel, CHAM_RONG, type TrangThaiCham } from '@/components/code-lab/
 import { TraLoiTinh } from '@/components/code-lab/TraLoiTinh';
 import { KhungAnToan } from '@/components/code-lab/KhungAnToan';
 import { chayJs } from '@/components/code-lab/chayJs';
-import { chamBai, chamDuoc, chapNhan, moTruocTs, tinhDiem, LOAI_MAY_CHU, LOAI_TINH, TEN_LOAI, type TestsJson } from '@/components/code-lab/cham';
+import {
+  chamBai, chamDuoc, chapNhan, moTruocTs, moTruocPython, coDaNgon, tinhDiem, LOAI_MAY_CHU, LOAI_TINH, TEN_LOAI,
+  type KetQuaKiem, type NgonLam, type TestsJson,
+} from '@/components/code-lab/cham';
 import { bienDichReact, dungTrangDom, dungTrangReact } from '@/components/code-lab/cham/chamKhung';
+import { docKieu } from '@/components/code-lab/cham/daNgon.mjs';
+
+/** Đề đa ngôn ngữ (07/12/2026): tệp nào thuộc ngôn ngữ nào — mọi tệp ở chung `files` (lưu/nộp một lần), editor chỉ hiện tệp của ngôn ngữ đang chọn. */
+const laTepCua = (n: NgonLam) => (f: CodeBlock) =>
+  n === 'java' ? /\.java$/i.test(f.name) : n === 'python' ? /\.py$/i.test(f.name) : !/\.(java|py)$/i.test(f.name);
+const TEP_KHOI_DAU: Record<Exclude<NgonLam, 'javascript'>, string> = { java: 'Solution.java', python: 'solution.py' };
+const TEN_NGON: Record<NgonLam, string> = { javascript: 'JavaScript', java: 'Java', python: 'Python' };
+const KHOA_NGON = 'codelab.ngon';
 
 function defaultFileName(ex: { language: string; track?: { slug?: string } | null }): string {
   return flavorFor(ex.track?.slug ?? '', ex.language).defaultFile;
@@ -102,6 +113,8 @@ export default function ExerciseDetailPage() {
   const [luotNop, setLuotNop] = useState<CodeSubmission[] | null>(null);
   const [xemTruoc, setXemTruoc] = useState<string | null>(null);
   const [runOut, setRunOut] = useState<string | null>(null);
+  // đề đa ngôn ngữ (07/12/2026): ngôn ngữ đang làm — nhớ theo máy
+  const [ngon, setNgon] = useState<NgonLam>('javascript');
 
   // bố cục web ≥1024px
   const gridRef = useRef<HTMLDivElement>(null);
@@ -116,6 +129,8 @@ export default function ExerciseDetailPage() {
       if (saved === 'vi' || saved === 'en') setLang(saved);
       const t = Number(window.localStorage.getItem(KHOA_TY_LE));
       if (t >= 25 && t <= 75) setTyLe(t);
+      const n = window.localStorage.getItem(KHOA_NGON);
+      if (n === 'java' || n === 'python' || n === 'javascript') setNgon(n);
     } catch { /* storage bị chặn — giữ mặc định */ }
   }, []);
 
@@ -211,7 +226,32 @@ export default function ExerciseDetailPage() {
   const coMayCham = !!tj && chamDuoc(loai) && (tj.soKiem ?? (tj.kiem?.length ?? 0)) > 0;
   const laTinh = !!loai && LOAI_TINH.has(loai);
   const choMayChu = !!loai && LOAI_MAY_CHU.has(loai);
-  const tepMap = useMemo(() => Object.fromEntries(files.map((f) => [f.name, f.code])), [files]);
+  // ─── đề đa ngôn ngữ (07/12/2026): JS + Python chấm trong trình duyệt, Java ở máy chấm máy nhà ───
+  const ngonCo = useMemo<NgonLam[]>(() => {
+    if (!tj || !coMayCham) return [];
+    const khac = (['java', 'python'] as const).filter((n) => coDaNgon(tj, n));
+    return khac.length ? ['javascript', ...khac] : [];
+  }, [tj, coMayCham]);
+  const ngonDung: NgonLam = ngonCo.includes(ngon) ? ngon : 'javascript';
+  const daNgonDe = (tj?.daNgon ?? null) as { kieu?: string; ham?: string; khoiDau?: Record<string, string> } | null;
+  const tenThamSo = useMemo(() => {
+    try { return daNgonDe?.kieu && daNgonDe.ham ? docKieu(daNgonDe.kieu, daNgonDe.ham).vao.map((v) => v.ten) : []; } catch { return []; }
+  }, [daNgonDe]);
+  const filesHien = useMemo(() => (ngonCo.length ? files.filter(laTepCua(ngonDung)) : files), [files, ngonCo.length, ngonDung]);
+  const tepMap = useMemo(() => Object.fromEntries(filesHien.map((f) => [f.name, f.code])), [filesHien]);
+  // chọn Java/Python lần đầu ⇒ thêm tệp khởi đầu sinh từ `kieu` của đề (code JS + các ngôn ngữ khác vẫn giữ nguyên)
+  useEffect(() => {
+    if (ngonDung === 'javascript' || !daNgonDe?.khoiDau) return;
+    const ma = daNgonDe.khoiDau[ngonDung];
+    if (typeof ma !== 'string') return;
+    setFiles((ds) => (ds.some(laTepCua(ngonDung)) ? ds : [...ds, { name: TEP_KHOI_DAU[ngonDung], language: ngonDung, code: ma }]));
+  }, [ngonDung, daNgonDe, files.length]);
+  useEffect(() => { if (ngonDung === 'python') moTruocPython(); }, [ngonDung]);
+  const chonNgon = (n: NgonLam) => {
+    setNgon(n);
+    setCham(CHAM_RONG);
+    try { window.localStorage.setItem(KHOA_NGON, n); } catch { /* ignore */ }
+  };
   // ts (01/11/2026): mở trước trình biên dịch TypeScript 6.0.3 (tự lưu ở /vendor/, ~2 MB nén) ngay khi trang MỘT đề `ts` mở,
   // để lần Chạy đầu không phải đợi tải — trang đề loại khác không bao giờ tải nó.
   useEffect(() => { if (loai === 'ts' && coMayCham) moTruocTs(); }, [loai, coMayCham]);
@@ -229,20 +269,50 @@ export default function ExerciseDetailPage() {
     setRunOut(await chayJs(jsFile?.code ?? ''));
   }, [jsFile]);
 
+  /** Java (07/12/2026): chấm ở máy chấm máy nhà qua backend — cần đăng nhập; 'nop' được máy chủ lưu luôn. */
+  const chamJava = useCallback(async (cheDo: 'chay' | 'nop') => {
+    if (!ex || !tj || cham.dang) return;
+    setPane('code');
+    if (!isAuthed) { setCham({ ...CHAM_RONG, loi: 'Đăng nhập để chấm Java — code Java chạy trên máy chấm máy chủ (JavaScript/Python chấm ngay trong trình duyệt).' }); return; }
+    setCham({ ...CHAM_RONG, dang: cheDo });
+    const t0 = performance.now();
+    try {
+      const res = await codeLabApi.chamMayChu(ex.id, { ngon: 'java', code: files, cheDo });
+      const d = res.data.data;
+      const moTaCua = new Map((tj.kiem ?? []).map((k, idx) => [typeof k.i === 'number' ? k.i : idx, k.moTa]));
+      const ketQua: KetQuaKiem[] = d.ketQua.map((k) => ({ ...k, moTa: moTaCua.get(k.i) ?? k.moTa }));
+      const dat = ketQua.filter((k) => k.dat).length;
+      setCham({
+        ...CHAM_RONG, cheDo, ketQua, diem: d.diem, dat, tong: ketQua.length, ms: Math.round(performance.now() - t0),
+        daLuu: cheDo === 'nop' ? !!d.luu : null, bienDich: d.bienDich.ok ? null : (d.bienDich.loi || 'Lỗi biên dịch'),
+      });
+      if (d.luu) {
+        setStatus(d.luu.status);
+        if (d.luu.submission.accepted) toast.success('Accepted — bài đã được tính là ĐÃ GIẢI 🎉');
+        setLuotNop((ds) => (ds ? [d.luu!.submission, ...ds] : ds));
+      }
+    } catch (e) {
+      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      setCham({ ...CHAM_RONG, loi: msg || (e instanceof Error ? e.message : String(e)) });
+    }
+  }, [ex, tj, cham.dang, isAuthed, files]);
+
   const chayThu = useCallback(async () => {
     if (!ex || !tj || cham.dang || laTinh) return; // trắc nghiệm/bảng: chỉ có Nộp
+    if (ngonDung === 'java') { void chamJava('chay'); return; }
     setCham({ ...CHAM_RONG, dang: 'chay' });
     setPane('code');
     try {
-      const r = await chamBai({ exerciseId: ex.id, tj, files: tepMap });
+      const r = await chamBai({ exerciseId: ex.id, tj, files: tepMap, ngon: ngonDung });
       setCham({ ...CHAM_RONG, cheDo: 'chay', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms: r.ms });
     } catch (e) {
       setCham({ ...CHAM_RONG, loi: e instanceof Error ? e.message : String(e) });
     }
-  }, [ex, tj, tepMap, cham.dang, laTinh]);
+  }, [ex, tj, tepMap, cham.dang, laTinh, ngonDung, chamJava]);
 
   const nop = useCallback(async () => {
     if (!ex || !tj || cham.dang) return;
+    if (ngonDung === 'java') { void chamJava('nop'); return; }
     setCham({ ...CHAM_RONG, dang: 'nop' });
     setPane('code');
     const t0 = performance.now();
@@ -252,7 +322,7 @@ export default function ExerciseDetailPage() {
         const r = await codeLabApi.getSubmitTests(ex.id);
         tjDu = r.data.data.testsJson;
       }
-      const r = await chamBai({ exerciseId: ex.id, tj: tjDu, files: tepMap, traLoi });
+      const r = await chamBai({ exerciseId: ex.id, tj: tjDu, files: tepMap, traLoi, ngon: ngonDung });
       const ms = Math.round(performance.now() - t0);
       if (!isAuthed) {
         setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms, daLuu: false });
@@ -261,7 +331,7 @@ export default function ExerciseDetailPage() {
       try {
         const res = await codeLabApi.submit(ex.id, laTinh
           ? { answers: traLoi, ms }
-          : { code: files, results: r.ketQua.map((k) => ({ dat: k.dat && !k.boQua, thay: k.thay, ms: k.ms })), ms });
+          : { code: files, results: r.ketQua.map((k) => ({ dat: k.dat && !k.boQua, thay: k.thay, ms: k.ms })), ms, ...(ngonDung === 'python' ? { ngon: 'python' as const } : {}) });
         const d = res.data.data;
         // loại tĩnh: kết quả của MÁY CHỦ là chuẩn
         const ketQua = laTinh ? d.ketQua.map((k) => ({ ...k })) : r.ketQua;
@@ -278,7 +348,7 @@ export default function ExerciseDetailPage() {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
       setCham({ ...CHAM_RONG, loi: msg || (e instanceof Error ? e.message : String(e)) });
     }
-  }, [ex, tj, tepMap, traLoi, files, isAuthed, laTinh, cham.dang]);
+  }, [ex, tj, tepMap, traLoi, files, isAuthed, laTinh, cham.dang, ngonDung, chamJava]);
 
   const moXemTruoc = useCallback(async () => {
     if (!ex || !tj) return;
@@ -354,7 +424,7 @@ export default function ExerciseDetailPage() {
   const coThanhKiem = coMayCham && !laTinh;
   // Khung kiểm thử thấp khi chưa chạy (đủ thấy vài kiểm mẫu), cao hơn khi có kết quả — editor nhường chỗ.
   const tpH = coThanhKiem ? (cham.ketQua || cham.dang || cham.loi ? 360 : 196) : 0;
-  const rightChrome = 150 + tpH + (runOut != null ? 178 : 0) + (choMayChu ? 40 : 0);
+  const rightChrome = 150 + tpH + (runOut != null ? 178 : 0) + (choMayChu ? 40 : 0) + (ngonDung !== 'javascript' ? 64 : 0);
   const editorHeight = inDesk ? 440 : isWide && wsH ? Math.min(1400, Math.max(200, wsH - rightChrome)) : 340;
 
   const save = async (markSolved = false) => {
@@ -607,7 +677,17 @@ export default function ExerciseDetailPage() {
               {laTinh ? <ListChecks size={15} style={{ color: 'var(--cl-accent)' }} /> : <Code2 size={15} style={{ color: 'var(--cl-accent)' }} />}
               {laTinh ? 'Câu trả lời của bạn' : 'Code của bạn'}
             </span>
-            {!laTinh && <span className="cl-meta-chip cl-meta-chip-theme">{ex.language}</span>}
+            {!laTinh && ngonCo.length === 0 && <span className="cl-meta-chip cl-meta-chip-theme">{ex.language}</span>}
+            {ngonCo.length > 0 && (
+              <span className="cl-ngon" role="radiogroup" aria-label="Ngôn ngữ làm bài">
+                {ngonCo.map((n) => (
+                  <button key={n} type="button" role="radio" aria-checked={ngonDung === n} onClick={() => chonNgon(n)} disabled={!!cham.dang}
+                    title={n === 'java' ? 'Java 21 — chấm trên máy chấm máy chủ (cần đăng nhập)' : n === 'python' ? 'Python 3 (Pyodide) — chấm ngay trong trình duyệt' : 'JavaScript — chấm ngay trong trình duyệt'}>
+                    {TEN_NGON[n]}
+                  </button>
+                ))}
+              </span>
+            )}
             {coMayCham && <span className="cl-meta-chip cl-chip-cham" title={`Bài này có máy chấm tự động — ${TEN_LOAI[loai ?? ''] ?? loai}`}>Tự chấm<span className="max-sm:hidden"> · {TEN_LOAI[loai ?? ''] ?? loai}</span></span>}
             {daGiai && <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold" style={{ color: '#16a34a' }}><CheckCircle2 size={14} /> Đã giải</span>}
           </div>
@@ -616,11 +696,12 @@ export default function ExerciseDetailPage() {
             <TraLoiTinh tj={tj} traLoi={traLoi} onChange={setTraLoi} ketQua={cham.ketQua} daNop={cham.cheDo === 'nop'} />
           ) : (
             <Workspace
-              files={files}
-              onChange={setFiles}
+              key={ngonCo.length ? ngonDung : 'mot'}
+              files={filesHien}
+              onChange={(next) => setFiles((ds) => (ngonCo.length ? [...ds.filter((f) => !laTepCua(ngonDung)(f)), ...next] : next))}
               exerciseId={ex.id}
               trackSlug={params.trackSlug as string}
-              language={ex.language || 'text'}
+              language={ngonCo.length ? ngonDung : (ex.language || 'text')}
               projectName={ex.slug}
               editorHeight={editorHeight}
               compact={!inDesk}
@@ -668,6 +749,12 @@ export default function ExerciseDetailPage() {
           {choMayChu && (
             <p className="cl-note-server">⚙ Bài {TEN_LOAI[loai ?? ''] ?? loai}: <b>máy chấm máy chủ — sắp có</b>. Tạm thời chạy trên máy của bạn rồi tự đánh dấu.</p>
           )}
+          {ngonDung === 'java' && (
+            <p className="cl-note-server">☕ <b>Java 21</b> — chấm trên <b>máy chấm máy chủ</b> (hộp cát không mạng, chỉ đọc): viết trong <code>class Solution</code>, giữ đúng chữ ký; <code>ListNode</code>/<code>TreeNode</code> có sẵn. Mỗi kiểm tối đa 4 giây (không tính biên dịch). Một lượt mất khoảng 1–3 giây; máy chấm bận/tắt thì báo ngay — JavaScript/Python vẫn chấm trong trình duyệt.</p>
+          )}
+          {ngonDung === 'python' && (
+            <p className="cl-note-server">🐍 <b>Python 3</b> (Pyodide) — chạy ngay trong trình duyệt: viết <code>class Solution</code> (hoặc hàm cùng tên), có sẵn <code>List</code>/<code>Optional</code>, <code>ListNode</code>/<code>TreeNode</code>. Mỗi kiểm tối đa 12 giây. Lần đầu tải ~10 MB (rồi trình duyệt giữ lại).</p>
+          )}
 
           {loai === 'sql' && (
             <details className="cl-note-sql">
@@ -706,7 +793,7 @@ export default function ExerciseDetailPage() {
             </Link>
           )}
 
-          {coThanhKiem && <TestPanel tj={tj} st={cham} videoHref={video} />}
+          {coThanhKiem && <TestPanel tj={tj} st={cham} videoHref={video} ngon={ngonDung} tenThamSo={tenThamSo} />}
           {laTinh && (cham.ketQua || cham.loi || cham.dang) && <TestPanel tj={tj} st={cham} videoHref={video} chiKetQua />}
 
           {runOut != null && (

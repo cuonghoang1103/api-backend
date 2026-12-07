@@ -561,6 +561,635 @@
           "vi": "lập luận hoán đổi"
         }
       ]
+    },
+    {
+      "title": "Teaching assistant: can one person attend every office hour?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "intervals",
+        "sorting",
+        "half-open intervals"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A teaching assistant is asked to sit in on every office-hour session in <code>meetings</code>, each <code>[start, end)</code> in minutes (half-open: a session ending at 10:00 and one starting at 10:00 do not clash). The list is in no particular order.</p>\n<p>Write <code>canAttendAll(meetings)</code> returning <code>true</code> if no two sessions overlap.</p>\n<p>Equivalent LeetCode pattern: <i>Meeting Rooms</i>. Large check: 200 000 sessions that do not overlap, shuffled — comparing every pair is O(n²).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một trợ giảng được nhờ ngồi mọi buổi giờ hỏi bài trong <code>meetings</code>, mỗi buổi <code>[start, end)</code> tính bằng phút (nửa mở: buổi kết thúc lúc 10:00 và buổi bắt đầu lúc 10:00 không trùng). Danh sách không theo thứ tự nào.</p>\n<p>Viết <code>canAttendAll(meetings)</code> trả về <code>true</code> nếu không có hai buổi nào chồng nhau.</p>\n<p>Tương đương dạng LeetCode: <i>Meeting Rooms</i>. Kiểm lớn: 200 000 buổi không chồng nhau, xáo trộn — so mọi cặp là O(n²).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "meetings — array of [start, end] with start < end.|||meetings — mảng [start, end] với start < end.",
+      "outputSpec": "boolean.",
+      "constraints": "0 ≤ n ≤ 200 000; 0 ≤ start < end ≤ 10⁹.\nDo not modify the input.|||0 ≤ n ≤ 200 000; 0 ≤ start < end ≤ 10⁹.\nKhông sửa đầu vào.",
+      "examplesJson": [
+        {
+          "input": "canAttendAll([[0,30],[5,10],[15,20]])",
+          "output": "false",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "After sorting by start, an overlap — if any — always shows up between two NEIGHBOURS in the sorted order.|||Sau khi sắp theo giờ bắt đầu, nếu có chồng lấn thì nó luôn lộ ra giữa hai buổi KỀ NHAU trong thứ tự đã sắp.",
+        "Check <code>m[i].start &lt; m[i−1].end</code> for every i (strictly less: touching is allowed).|||Kiểm <code>m[i].start &lt; m[i−1].end</code> với mọi i (nhỏ hơn hẳn: chạm nhau thì được)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * meetings: [start, end][] (half-open)\n * returns true if no two sessions overlap\n */\nfunction canAttendAll(meetings) {\n  // Write your solution here\n  return true;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — sort a copy by start, compare each session with the previous one.\nfunction canAttendAll(meetings) {\n  var m = meetings.slice().sort(function (a, b) { return a[0] - b[0]; });\n  for (var i = 1; i < m.length; i++) if (m[i][0] < m[i - 1][1]) return false; // starts before the previous one ends\n  return true; // touching (end === next start) is fine: [start, end) half-open\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>If sessions a and c overlap (a starts first) and b starts between them, then b starts before a ends, so a and b overlap too — whenever some pair overlaps, some ADJACENT pair in start order overlaps. Hence checking neighbours is enough. Sorting O(n log n) + one pass O(n); memory O(n) for the copy.</p>",
+      "solutionExplanationHtmlVi": "<p>Nếu hai buổi a và c chồng nhau và b nằm giữa chúng theo giờ bắt đầu, thì b bắt đầu trước khi a kết thúc nên a và b cũng chồng — tức là luôn có một cặp KỀ NHAU trong thứ tự đã sắp bị chồng. Vì vậy chỉ cần kiểm các cặp kề. Sắp O(n log n) + một lượt O(n); bộ nhớ O(n) cho bản sao.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "[0,30) covers the others ⇒ false",
+              "vi": "[0,30) phủ các buổi khác ⇒ false"
+            },
+            "goi": "canAttendAll([[0,30],[5,10],[15,20]])",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "Disjoint ⇒ true",
+              "vi": "Rời nhau ⇒ true"
+            },
+            "goi": "canAttendAll([[7,10],[2,4]])",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Back to back ⇒ true",
+              "vi": "Nối tiếp ⇒ true"
+            },
+            "goi": "canAttendAll([[9,10],[10,11]])",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "canAttendAll([])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "canAttendAll([[1,5]])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "canAttendAll([[1,5],[5,9],[4,6]])",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "canAttendAll([[10,20],[0,10],[20,30],[30,31]])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "canAttendAll([[1,100],[50,51],[200,300]])",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 disjoint sessions, shuffled (every-pair check ⇒ 2·10¹⁰ comparisons)",
+              "vi": "Hiệu năng: 200 000 buổi rời nhau, xáo trộn (so mọi cặp ⇒ 2·10¹⁰ phép so)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar m = []; for (var i = 0; i < 200000; i++) m.push([i * 10, i * 10 + 1 + R(10)]); for (var j = m.length - 1; j > 0; j--) { var k = R(j + 1), t = m[j]; m[j] = m[k]; m[k] = t; } var f = m[0][0]; var a = canAttendAll(m); m.push([555555, 555556]); return [a, canAttendAll(m), m[0][0] === f];\n})()",
+            "mongDoi": [
+              true,
+              false,
+              true
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing every pair of sessions: O(n²) — 2·10¹⁰ pairs for the large check.|||So mọi cặp buổi: O(n²) — 2·10¹⁰ cặp ở kiểm lớn."
+        },
+        {
+          "loi": "Using <code>&lt;=</code>: back-to-back sessions are reported as a clash.|||Dùng <code>&lt;=</code>: hai buổi nối tiếp bị báo là trùng."
+        },
+        {
+          "loi": "Sorting <code>meetings</code> in place: the caller's array is reordered.|||Sắp <code>meetings</code> tại chỗ: mảng của người gọi bị đảo thứ tự."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "half-open interval",
+          "vi": "khoảng nửa mở"
+        },
+        {
+          "en": "overlap",
+          "vi": "chồng lấn"
+        },
+        {
+          "en": "adjacent pair",
+          "vi": "cặp kề nhau"
+        },
+        {
+          "en": "sort by start",
+          "vi": "sắp theo đầu"
+        }
+      ]
+    },
+    {
+      "title": "Lab booking calendar: insert a new slot and merge",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "intervals",
+        "merge",
+        "linear scan"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The lab calendar stores busy blocks <code>bookings</code> as closed intervals <code>[start, end]</code>, sorted by start, never overlapping or touching (touching blocks were already merged). A new booking <code>nb</code> arrives.</p>\n<p>Write <code>insertBooking(bookings, nb)</code> returning the new calendar in the same normal form: sorted, with every overlapping <b>or touching</b> blocks merged into one (<code>[1, 3]</code> and <code>[3, 5]</code> become <code>[1, 5]</code>). Do not modify the input.</p>\n<p>Equivalent LeetCode pattern: <i>Insert Interval</i> — one linear pass, no sorting needed.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Lịch phòng lab lưu các khối bận <code>bookings</code> dạng khoảng đóng <code>[start, end]</code>, sắp theo start, không bao giờ chồng hay chạm nhau (khối chạm nhau đã được gộp sẵn). Một lượt đặt mới <code>nb</code> đến.</p>\n<p>Viết <code>insertBooking(bookings, nb)</code> trả về lịch mới cùng dạng chuẩn: đã sắp, mọi khối chồng <b>hoặc chạm</b> nhau gộp thành một (<code>[1, 3]</code> và <code>[3, 5]</code> thành <code>[1, 5]</code>). Không sửa đầu vào.</p>\n<p>Tương đương dạng LeetCode: <i>Insert Interval</i> — một lượt tuyến tính, không cần sắp.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "bookings — sorted, disjoint, non-touching [start, end]; nb — [start, end].|||bookings — đã sắp, rời nhau, không chạm [start, end]; nb — [start, end].",
+      "outputSpec": "number[][] — the merged calendar.|||number[][] — lịch đã gộp.",
+      "constraints": "0 ≤ n ≤ 10⁵; 0 ≤ start ≤ end ≤ 10⁹.\nTarget O(n).|||0 ≤ n ≤ 10⁵; 0 ≤ start ≤ end ≤ 10⁹.\nMục tiêu O(n).",
+      "examplesJson": [
+        {
+          "input": "insertBooking([[1,3],[6,9]], [2,5])",
+          "output": "[[1,5],[6,9]]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Three phases: copy blocks that end before <code>nb</code> starts; absorb every block that starts at or before <code>nb</code>'s (growing) end; copy the rest.|||Ba pha: chép các khối kết thúc trước khi <code>nb</code> bắt đầu; nuốt mọi khối bắt đầu trước hoặc đúng lúc <code>nb</code> (đang lớn dần) kết thúc; chép phần còn lại.",
+        "While absorbing, extend <code>nb</code> to <code>min(start)</code> and <code>max(end)</code>. Touching means <code>block.start === e</code> or <code>block.end === s</code> — both merge.|||Khi nuốt, nới <code>nb</code> thành <code>min(start)</code> và <code>max(end)</code>. Chạm nhau là <code>block.start === e</code> hoặc <code>block.end === s</code> — đều gộp."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * bookings: [start, end][] sorted, disjoint, non-touching; nb: [start, end]\n * returns the calendar with nb inserted and overlapping/touching blocks merged\n */\nfunction insertBooking(bookings, nb) {\n  // Write your solution here\n  return bookings.concat([nb]);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — copy blocks before, absorb overlapping/touching ones, copy blocks after.\nfunction insertBooking(bookings, nb) {\n  var out = [], i = 0, n = bookings.length, s = nb[0], e = nb[1];\n  while (i < n && bookings[i][1] < s) out.push(bookings[i++].slice());   // 1) entirely before (not even touching)\n  while (i < n && bookings[i][0] <= e) {                                // 2) overlapping or touching ⇒ absorb\n    if (bookings[i][0] < s) s = bookings[i][0];\n    if (bookings[i][1] > e) e = bookings[i][1];\n    i++;\n  }\n  out.push([s, e]);\n  while (i < n) out.push(bookings[i++].slice());                         // 3) entirely after\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Because the calendar is sorted and blocks are pairwise separated, the blocks that interact with nb form one contiguous run: everything ending before s comes first, everything starting after the final e comes last. The absorbing loop maintains [s, e] as the union of nb with the blocks seen so far; each block is looked at once ⇒ O(n) time, O(n) for the output. The result stays sorted and separated: the merged block is strictly after phase 1 and strictly before phase 3.</p>",
+      "solutionExplanationHtmlVi": "<p>Vì lịch đã sắp và các khối đôi một tách rời, những khối tương tác với nb tạo thành một dải liền: mọi khối kết thúc trước s đứng đầu, mọi khối bắt đầu sau e cuối cùng đứng cuối. Vòng nuốt giữ [s, e] là hợp của nb với các khối đã gặp; mỗi khối xét một lần ⇒ O(n) thời gian, O(n) cho đầu ra. Kết quả vẫn sắp và tách rời: khối đã gộp nằm hẳn sau pha 1 và hẳn trước pha 3.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Merges with [1,3] ⇒ [[1,5],[6,9]]",
+              "vi": "Gộp với [1,3] ⇒ [[1,5],[6,9]]"
+            },
+            "goi": "insertBooking([[1,3],[6,9]], [2,5])",
+            "mongDoi": [
+              [
+                1,
+                5
+              ],
+              [
+                6,
+                9
+              ]
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Swallows three blocks",
+              "vi": "Nuốt ba khối"
+            },
+            "goi": "insertBooking([[1,2],[3,5],[6,7],[8,10],[12,16]], [4,8])",
+            "mongDoi": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                12,
+                16
+              ]
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Empty calendar",
+              "vi": "Lịch rỗng"
+            },
+            "goi": "insertBooking([], [5,7])",
+            "mongDoi": [
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Not touching (5 < 6) ⇒ separate",
+              "vi": "Không chạm (5 < 6) ⇒ tách riêng"
+            },
+            "goi": "insertBooking([[1,5]], [6,8])",
+            "mongDoi": [
+              [
+                1,
+                5
+              ],
+              [
+                6,
+                8
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Touching ⇒ [[1, 8]]",
+              "vi": "Chạm nhau ⇒ [[1, 8]]"
+            },
+            "goi": "insertBooking([[1,5]], [5,8])",
+            "mongDoi": [
+              [
+                1,
+                8
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Before everything",
+              "vi": "Trước tất cả"
+            },
+            "goi": "insertBooking([[3,5],[7,9]], [0,1])",
+            "mongDoi": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "After everything",
+              "vi": "Sau tất cả"
+            },
+            "goi": "insertBooking([[3,5],[7,9]], [10,12])",
+            "mongDoi": [
+              [
+                3,
+                5
+              ],
+              [
+                7,
+                9
+              ],
+              [
+                10,
+                12
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Covers everything",
+              "vi": "Phủ tất cả"
+            },
+            "goi": "insertBooking([[3,5],[7,9]], [0,20])",
+            "mongDoi": [
+              [
+                0,
+                20
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Bridges two blocks",
+              "vi": "Nối hai khối"
+            },
+            "goi": "insertBooking([[1,2],[4,6]], [2,4])",
+            "mongDoi": [
+              [
+                1,
+                6
+              ]
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Merging with only one neighbour: a long new booking can swallow many blocks.|||Chỉ gộp với một hàng xóm: một lượt đặt dài có thể nuốt nhiều khối."
+        },
+        {
+          "loi": "Using strict comparisons so touching blocks stay separate.|||Dùng so sánh nghiêm ngặt nên các khối chạm nhau vẫn tách rời."
+        },
+        {
+          "loi": "Pushing the original arrays into the result and then mutating them: the caller's data changes.|||Đẩy chính các mảng gốc vào kết quả rồi sửa chúng: dữ liệu của người gọi bị đổi."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "insert interval",
+          "vi": "chèn khoảng"
+        },
+        {
+          "en": "touching",
+          "vi": "chạm nhau"
+        },
+        {
+          "en": "closed interval",
+          "vi": "khoảng đóng"
+        },
+        {
+          "en": "normal form",
+          "vi": "dạng chuẩn"
+        }
+      ]
+    },
+    {
+      "title": "Lab rooms: assign every booking the lowest-numbered free room",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "intervals",
+        "two heaps",
+        "simulation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The faculty assigns lab rooms automatically. Bookings <code>[start, end)</code> (half-open) are processed in order of start time (equal starts: in input order). Each booking gets the <b>lowest-numbered room that is free</b> at its start (a room is free if every booking in it has ended by then, i.e. end ≤ start); if none is free, a new room with the next number (0, 1, 2, …) is opened.</p>\n<p>Write <code>assignRooms(bookings)</code> returning the room number of every booking, <b>in input order</b>.</p>\n<p>Two heaps: busy rooms keyed by end time, and free room numbers. Related LeetCode patterns: <i>Meeting Rooms II</i> (how many rooms) and <i>Meeting Rooms III</i>. Large check: 50 000 rooms stay busy all day while 150 000 short bookings arrive — scanning rooms 0, 1, 2, … per booking is too slow.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khoa gán phòng lab tự động. Các lượt đặt <code>[start, end)</code> (nửa mở) được xử lý theo giờ bắt đầu (bắt đầu bằng nhau: theo thứ tự đầu vào). Mỗi lượt nhận <b>phòng số nhỏ nhất đang trống</b> lúc nó bắt đầu (phòng trống nếu mọi lượt trong đó đã kết thúc, tức end ≤ start); nếu không phòng nào trống, mở phòng mới với số tiếp theo (0, 1, 2, …).</p>\n<p>Viết <code>assignRooms(bookings)</code> trả về số phòng của từng lượt, <b>theo thứ tự đầu vào</b>.</p>\n<p>Hai heap: phòng bận theo giờ kết thúc, và số phòng đang trống. Dạng LeetCode liên quan: <i>Meeting Rooms II</i> (bao nhiêu phòng) và <i>Meeting Rooms III</i>. Kiểm lớn: 50 000 phòng bận cả ngày trong khi 150 000 lượt ngắn kéo đến — quét phòng 0, 1, 2, … cho mỗi lượt là quá chậm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "bookings — array of [start, end] with start < end.|||bookings — mảng [start, end] với start < end.",
+      "outputSpec": "number[] — room of each booking, in input order.|||number[] — phòng của từng lượt, theo thứ tự đầu vào.",
+      "constraints": "0 ≤ n ≤ 200 000; 0 ≤ start < end ≤ 10⁹.\nTarget O(n log n).|||0 ≤ n ≤ 200 000; 0 ≤ start < end ≤ 10⁹.\nMục tiêu O(n log n).",
+      "examplesJson": [
+        {
+          "input": "assignRooms([[0,10],[1,5],[2,7],[3,4]])",
+          "output": "[0,1,2,3]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Sort booking indices by (start, index). Keep a min-heap <code>busy</code> of [end, room] and a min-heap <code>free</code> of room numbers.|||Sắp chỉ số các lượt theo (start, chỉ số). Giữ min-heap <code>busy</code> các cặp [end, phòng] và min-heap <code>free</code> các số phòng.",
+        "For each booking: move every busy room with <code>end ≤ start</code> into <code>free</code>; take the smallest free number, or open room <code>rooms++</code>; push [end, room] into busy. Write the room at the booking's ORIGINAL index.|||Với mỗi lượt: chuyển mọi phòng bận có <code>end ≤ start</code> sang <code>free</code>; lấy số trống nhỏ nhất, hoặc mở phòng <code>rooms++</code>; đẩy [end, phòng] vào busy. Ghi phòng vào chỉ số GỐC của lượt."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * bookings: [start, end][] (half-open)\n * returns the room number of every booking (input order), lowest-numbered free room rule\n */\nfunction assignRooms(bookings) {\n  // Write your solution here\n  return bookings.map(function () { return 0; });\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — process by start; busy heap [end, room] releases into a free-room heap.\nfunction assignRooms(bookings) {\n  function Heap(less) { this.a = []; this.less = less; }\n  Heap.prototype.push = function (x) { var a = this.a; a.push(x); var i = a.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (!this.less(a[i], a[p])) break; var t = a[p]; a[p] = a[i]; a[i] = t; i = p; } };\n  Heap.prototype.pop = function () {\n    var a = this.a, top = a[0], last = a.pop();\n    if (a.length) { a[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < a.length && this.less(a[l], a[m])) m = l; if (r < a.length && this.less(a[r], a[m])) m = r; if (m === i) break; var t = a[m]; a[m] = a[i]; a[i] = t; i = m; } }\n    return top;\n  };\n  var order = [];\n  for (var i = 0; i < bookings.length; i++) order.push(i);\n  order.sort(function (x, y) { return bookings[x][0] - bookings[y][0] || x - y; }); // by start, ties by input order\n  var busy = new Heap(function (x, y) { return x[0] < y[0] || (x[0] === y[0] && x[1] < y[1]); }); // [end, room]\n  var free = new Heap(function (x, y) { return x < y; });                                          // room numbers\n  var rooms = 0, out = new Array(bookings.length);\n  for (var k = 0; k < order.length; k++) {\n    var b = bookings[order[k]];\n    while (busy.a.length && busy.a[0][0] <= b[0]) free.push(busy.pop()[1]); // release every room finished by now\n    var room = free.a.length ? free.pop() : rooms++;                         // lowest free number, or open a new room\n    out[order[k]] = room;\n    busy.push([b[1], room]);\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invariant before booking k: <code>busy</code> holds exactly the rooms whose last booking ends after the previous start, <code>free</code> the others, and rooms are numbered 0 … rooms−1 without gaps. Since starts are processed in non-decreasing order, a room that is free now stays free for later bookings until it is reused, so moving it once from busy to free is enough. The smallest free number is the heap minimum, which is the rule. Each booking does O(1) heap operations plus releases that are paid once per booking ⇒ O(n log n) time, O(n) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Bất biến trước lượt k: <code>busy</code> giữ đúng các phòng có lượt cuối kết thúc sau giờ bắt đầu trước đó, <code>free</code> giữ phần còn lại, và các phòng đánh số 0 … rooms−1 không khuyết. Vì giờ bắt đầu được xử lý không giảm, phòng trống bây giờ vẫn trống cho các lượt sau tới khi được dùng lại, nên chuyển nó một lần từ busy sang free là đủ. Số trống nhỏ nhất là đỉnh heap, đúng như luật. Mỗi lượt làm O(1) thao tác heap cộng các lần giải phóng được trả một lần cho mỗi lượt ⇒ O(n log n) thời gian, O(n) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Four overlapping bookings ⇒ rooms 0, 1, 2, 3",
+              "vi": "Bốn lượt chồng nhau ⇒ phòng 0, 1, 2, 3"
+            },
+            "goi": "assignRooms([[0,10],[1,5],[2,7],[3,4]])",
+            "mongDoi": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Back to back reuses room 0",
+              "vi": "Nối tiếp dùng lại phòng 0"
+            },
+            "goi": "assignRooms([[1,5],[5,10],[2,6]])",
+            "mongDoi": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "moTa": {
+              "en": "No bookings",
+              "vi": "Không có lượt"
+            },
+            "goi": "assignRooms([])",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "Input order ≠ start order",
+              "vi": "Thứ tự đầu vào ≠ thứ tự bắt đầu"
+            },
+            "goi": "assignRooms([[10,20],[0,5]])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Room 1 frees at 3, room 0 at 10 — lowest number wins",
+              "vi": "Phòng 1 trống lúc 3, phòng 0 lúc 10 — số nhỏ thắng"
+            },
+            "goi": "assignRooms([[0,10],[0,3],[3,8],[9,12],[10,11]])",
+            "mongDoi": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "assignRooms([[0,4],[1,2],[2,3],[3,6],[5,7]])",
+            "mongDoi": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Equal starts: input order",
+              "vi": "Bắt đầu bằng nhau: theo thứ tự đầu vào"
+            },
+            "goi": "assignRooms([[5,6],[5,6],[5,6]])",
+            "mongDoi": [
+              0,
+              1,
+              2
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Earliest-freed room is not the lowest-numbered",
+              "vi": "Phòng trống sớm nhất không phải phòng số nhỏ nhất"
+            },
+            "goi": "assignRooms([[0,100],[10,20],[30,40],[15,35],[20,30]])",
+            "mongDoi": [
+              0,
+              1,
+              1,
+              2,
+              1
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 50 000 bookings that never end + 150 000 short ones, shuffled (scanning rooms 0, 1, 2, … per booking ⇒ 7·10⁹ steps)",
+              "vi": "Hiệu năng: 50 000 lượt gần như không kết thúc + 150 000 lượt ngắn, xáo trộn (quét phòng 0, 1, 2, … cho mỗi lượt ⇒ 7·10⁹ bước)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar b = []; for (var i = 0; i < 50000; i++) b.push([i, 1000000000 - R(1000)]); for (var j = 0; j < 150000; j++) { var s = 50000 + j * 2; b.push([s, s + 1 + R(3)]); } for (var x = b.length - 1; x > 0; x--) { var y = R(x + 1), tt = b[x]; b[x] = b[y]; b[y] = tt; } var r = assignRooms(b), mx = 0, t = 0; for (var j = 0; j < r.length; j++) { if (r[j] > mx) mx = r[j]; t += r[j] * (j % 7); } return [mx + 1, t];\n})()",
+            "mongDoi": [
+              50002,
+              26248990544
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Giving the room that freed up earliest instead of the lowest-numbered free room.|||Đưa phòng trống sớm nhất thay vì phòng trống có số nhỏ nhất."
+        },
+        {
+          "loi": "Releasing rooms with <code>end &lt; start</code>: back-to-back bookings cannot reuse a room.|||Giải phóng phòng với <code>end &lt; start</code>: lượt nối tiếp không dùng lại được phòng."
+        },
+        {
+          "loi": "Returning rooms in sorted order instead of input order.|||Trả số phòng theo thứ tự đã sắp thay vì thứ tự đầu vào."
+        },
+        {
+          "loi": "Scanning an array of room end times for every booking: O(n · rooms).|||Quét mảng giờ kết thúc của các phòng cho mỗi lượt: O(n · số phòng)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "min-heap",
+          "vi": "heap nhỏ nhất"
+        },
+        {
+          "en": "release",
+          "vi": "giải phóng"
+        },
+        {
+          "en": "simulation",
+          "vi": "mô phỏng"
+        },
+        {
+          "en": "lowest free id",
+          "vi": "số trống nhỏ nhất"
+        }
+      ]
     }
   ]
 }

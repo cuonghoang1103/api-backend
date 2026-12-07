@@ -296,9 +296,71 @@ html.theme-dark {
   }
 }
 
+/* Giai đoạn 8 — robot không đè nội dung (đo: ở 1280/1024px robot 80px nằm trên thẻ khoá, thẻ lộ trình, nút lọc, "Bài tiếp").
+   Máy tính: cùng cỡ ~56px và cùng khoảng 16px với điện thoại (một nút nổi thống nhất), sát góc ⇒ ở 1440px nằm hẳn trong lề
+   ngoài khung nội dung 1216px. Trang chủ giữ nút chữ "Hỏi CuongMini" của mục 1i. */
+@media (min-width: 640px) {
+  :root.ui-v2 .ai-robot-fab:not(.landing-ai-fab) {
+    scale: 0.7;
+    transform-origin: 100% 100%;
+  }
+}
+/* Vị trí chỉ đổi từ 1024px: dưới đó trang học / trang khoá có thanh đáy riêng và tự nâng robot lên trên thanh
+   (hocV2.module.css, khoa/v2/v2.module.css) — không được đè các quy tắc đó. */
+@media (min-width: 1024px) {
+  :root.ui-v2 .ai-robot-fab {
+    right: 16px !important;
+    bottom: calc(16px + var(--music-offset, 0px)) !important;
+  }
+}
+/* Chừa vùng cuối trang: khi có nút nổi, cuộn hết trang thì mục cuối (chân trang, "Bài tiếp", thẻ cuối) luôn lên được trên
+   nút thay vì nằm dưới nó. `:has` chỉ áp khi nút thật sự có mặt (trang ẩn robot không bị thêm khoảng trống). Thanh tab
+   điện thoại (< 640px) đã có biến `--app-bottom-nav-h`; máy tính thì biến đó không có ⇒ 0. */
+:root.ui-v2 body:has(.ai-robot-fab) .app-main {
+  padding-bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 72px);
+}
+
 :root.ui-v2 .nen-mua-canvas,
 :root.ui-v2 .nen-mua-quang {
   display: none !important;
+}
+
+/* Giai đoạn 8 — phòng lab (os-lab / cpu-lab): style nội tuyến 11–11,5px đọc biến này (`var(--ol-chu-nho, 11.5px)`), nên chỉ
+   dưới ui-v2 mới thành 12px; `?ui=v1` giữ cỡ cũ. Các lớp CSS module của lab tự có khối ui-v2 riêng. */
+:root.ui-v2 {
+  --ol-chu-nho: 12px;
+}
+
+/* Giai đoạn 8 — /pro ở theme SÁNG: trang dựng cho nền tối, chữ `text-white` / `text-slate-300` cứng ⇒ trên nền sáng gần như
+   không đọc được (tiêu đề "CuongThai", "AI Code — trên app desktop", tên quyền lợi). Lỗi có sẵn cả ở `?ui=v1`; ở đây chỉ vá
+   dưới ui-v2: đưa chữ về token theo theme. Theme tối giữ nguyên. Chữ 10–11px của trang (huy hiệu "Chỉ Pro", nhãn app) ⇒ 12px. */
+:root.ui-v2:not(.theme-dark) .trang-pro .text-white:not(svg):not([class*='bg-gradient']) {
+  color: var(--c-text);
+}
+:root.ui-v2:not(.theme-dark) .trang-pro .text-slate-300,
+:root.ui-v2:not(.theme-dark) .trang-pro .text-slate-400 {
+  color: var(--c-text-2);
+}
+:root.ui-v2:not(.theme-dark) .trang-pro .text-slate-500,
+:root.ui-v2:not(.theme-dark) .trang-pro .text-slate-600 {
+  color: var(--c-text-3);
+}
+:root.ui-v2:not(.theme-dark) .trang-pro .text-violet-200,
+:root.ui-v2:not(.theme-dark) .trang-pro .text-violet-300 {
+  color: var(--c-accent-text);
+}
+:root.ui-v2:not(.theme-dark) .trang-pro .text-emerald-200,
+:root.ui-v2:not(.theme-dark) .trang-pro .text-emerald-300,
+:root.ui-v2:not(.theme-dark) .trang-pro .text-emerald-400 {
+  color: var(--c-success);
+}
+:root.ui-v2:not(.theme-dark) .trang-pro .text-amber-300,
+:root.ui-v2:not(.theme-dark) .trang-pro .text-amber-400 {
+  color: var(--c-warning);
+}
+:root.ui-v2 .trang-pro .text-\[10px\],
+:root.ui-v2 .trang-pro .text-\[11px\] {
+  font-size: 12px;
 }
 
 /* ── 1g. Homepage typography under ui-v2 (Be Vietnam Pro + Inter) ── */

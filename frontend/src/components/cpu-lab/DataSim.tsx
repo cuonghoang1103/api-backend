@@ -229,7 +229,7 @@ function ColorTab({ lang }: { lang: Lang }) {
             {grid.map((v, i) => <button type="button" key={i} className={c.px} style={{ background: PAL[v] }} aria-label={`pixel ${i}`} onClick={() => { labSfx('pop'); setGrid(grid.map((x, j) => (j === i ? brush : x))); }} />)}
           </div>
           <div className={s.small} style={{ marginTop: 6 }}>{tx(lang, 'Row 1 in memory:', 'Hàng 1 trong bộ nhớ:')}</div>
-          <div className={s.mono} style={{ fontSize: 11, wordBreak: 'break-all' }}>{grid.slice(0, 8).map((v) => PAL[v].slice(1).match(/../g)!.join(' ')).join(' · ')}</div>
+          <div className={s.mono} style={{ fontSize: 'var(--ol-chu-nho, 11px)', wordBreak: 'break-all' }}>{grid.slice(0, 8).map((v) => PAL[v].slice(1).match(/../g)!.join(' ')).join(' · ')}</div>
         </div>
       </div>
       <Explain>{tx(lang,

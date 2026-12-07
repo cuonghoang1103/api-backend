@@ -395,7 +395,7 @@ export default function ProPage() {
       : '';
 
   return (
-    <div className="relative min-h-screen pt-20 pb-16 px-4 overflow-hidden" style={{ background: 'var(--bg-primary, #0a0a0f)' }}>
+    <div className="trang-pro relative min-h-screen pt-20 pb-16 px-4 overflow-hidden" style={{ background: 'var(--bg-primary, #0a0a0f)' }}>
       <NenDong />
       <div className="max-w-3xl mx-auto">
         <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white mb-6"><ArrowLeft className="w-4 h-4" /> Trang chủ</Link>

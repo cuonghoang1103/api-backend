@@ -25,6 +25,21 @@ const IDLE_MESSAGES = [
   'Chào bạn! Hỏi mình nhé',
   'Có gì mình có thể giúp?',
 ];
+const IDLE_MESSAGES_EN = ['Need any help?', 'How can I help?', 'Hi! Ask me anything', 'Anything I can help with?'];
+
+/** Chữ của nút nổi (07/12/2026 — trước đây cứng tiếng Việt cả ở giao diện EN). */
+const CHU_FAB = {
+  vi: {
+    daAn: 'Đã ẩn trợ lý. Bật lại ở Cài đặt → Giao diện.', an: 'Ẩn trợ lý',
+    moHoc: 'Mở CuongMini — gia sư bài học (phím A)', hoiHoc: 'Hỏi CuongMini về bài này (phím A)',
+    mo: 'Mở trợ lý CuongMini', troLy: 'Trợ lý CuongMini',
+  },
+  en: {
+    daAn: 'Assistant hidden. Turn it back on in Settings → Appearance.', an: 'Hide assistant',
+    moHoc: 'Open CuongMini — lesson tutor (key A)', hoiHoc: 'Ask CuongMini about this lesson (key A)',
+    mo: 'Open the CuongMini assistant', troLy: 'CuongMini assistant',
+  },
+};
 
 export default function FloatingAIAssistant() {
  // /creator is a full-screen workspace with its own topbar
@@ -39,6 +54,8 @@ export default function FloatingAIAssistant() {
  const isLanding = pathname === '/';
  const { locale } = useTranslation();
  const landingCopy = getLandingCopy(locale);
+ const chu = CHU_FAB[locale === 'en' ? 'en' : 'vi'];
+ const idleMessages = locale === 'en' ? IDLE_MESSAGES_EN : IDLE_MESSAGES;
  // On MOBILE, show the AI bubble only on the home feed ('/') — on every other
  // page it covered content/action buttons (user request 2026-07-09). Desktop
  // is unaffected. Uses matchMedia (a plain call, not a hook) so the value is
@@ -143,12 +160,12 @@ export default function FloatingAIAssistant() {
     }
 
     idleTimerRef.current = setTimeout(() => {
-      const msg = IDLE_MESSAGES[Math.floor(Math.random() * IDLE_MESSAGES.length)];
+      const msg = idleMessages[Math.floor(Math.random() * idleMessages.length)];
       setTooltipMessage(msg);
       setShowTooltip(true);
       tooltipTimerRef.current = setTimeout(() => setShowTooltip(false), 5000);
     }, 6000 + Math.random() * 2000);
-  }, []);
+  }, [idleMessages]);
 
   useEffect(() => {
     // On routes where the bubble is hidden, don't schedule idle tooltips —
@@ -295,10 +312,10 @@ export default function FloatingAIAssistant() {
             onClick={(e) => {
               e.stopPropagation();
               setHienTroLy(false);
-              toast.success('Đã ẩn trợ lý. Bật lại ở Cài đặt → Giao diện.', { duration: 5000 });
+              toast.success(chu.daAn, { duration: 5000 });
             }}
-            aria-label="Ẩn trợ lý"
-            title="Ẩn trợ lý"
+            aria-label={chu.an}
+            title={chu.an}
             className="absolute -top-1 -right-1 z-10 hidden h-6 w-6 items-center justify-center rounded-full border border-white/15 bg-darkcard text-text-secondary shadow-lg transition-colors hover:text-white group-hover/rb:flex focus:flex"
           >
             <X aria-hidden className="h-3.5 w-3.5" />
@@ -312,8 +329,8 @@ export default function FloatingAIAssistant() {
             onFocus={() => setHover(true)}
             onBlur={() => setHover(false)}
             className="cmr-fab relative flex h-20 w-20 cursor-pointer items-center justify-center rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet"
-            aria-label={laTrangHoc ? 'Mở CuongMini — gia sư bài học (phím A)' : 'Mở trợ lý CuongMini'}
-            title={laTrangHoc ? 'Hỏi CuongMini về bài này (phím A)' : 'Trợ lý CuongMini'}
+            aria-label={laTrangHoc ? chu.moHoc : chu.mo}
+            title={laTrangHoc ? chu.hoiHoc : chu.troLy}
           >
             <span className="cmr-fab-nen" aria-hidden />
             <CuongMiniRobot mood={mood} size={66} hover={hover && !reduceAnim} chopMat={!reduceAnim} />

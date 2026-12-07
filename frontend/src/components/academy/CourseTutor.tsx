@@ -30,6 +30,7 @@ import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
 import { doanQuanhGiay } from '@/lib/mucLucVideo';
 import { moc } from '@/lib/mocThoiGian';
+import { useChuGiaSu, type ChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 import '@/components/academy/giaSu/giaSu.css';
 
 export type { TutorQuizItem };
@@ -46,7 +47,7 @@ function dangGo(t: EventTarget | null): boolean {
  * Phím tắt trang học: **A** mở CuongMini, **Shift+A** ghim ±30 s quanh chỗ đang xem rồi mở. Không chạy khi đang gõ,
  * khi giữ Ctrl/⌘/Alt (đừng cướp phím tắt của trình duyệt).
  */
-function usePhimTatGiaSu(lessonId: number, bat: boolean) {
+function usePhimTatGiaSu(lessonId: number, bat: boolean, chu: ChuGiaSu) {
   useEffect(() => {
     if (!bat) return undefined;
     const nghe = (e: KeyboardEvent) => {
@@ -56,12 +57,12 @@ function usePhimTatGiaSu(lessonId: number, bat: boolean) {
       const v = useGiaSuBaiStore.getState().video;
       if (e.shiftKey && v?.lessonId === lessonId && v.coPhuDe) {
         const g = v.layGiay() ?? 0;
-        moGiaSuBai(lessonId, { loai: 'doan', doan: { ...doanQuanhGiay(g, v.thoiLuong), ten: `Quanh ${moc(g)}` } });
+        moGiaSuBai(lessonId, { loai: 'doan', doan: { ...doanQuanhGiay(g, v.thoiLuong), ten: chu.quanh(moc(g)) } });
       } else moGiaSuBai(lessonId);
     };
     window.addEventListener('keydown', nghe);
     return () => window.removeEventListener('keydown', nghe);
-  }, [lessonId, bat]);
+  }, [lessonId, bat, chu]);
 }
 
 export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, noiDungHtml, quizContext, autoAsk }: {
@@ -75,6 +76,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
 }) {
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const { isPro } = usePro();
+  const chu = useChuGiaSu();
 
   const g = useGiaSuBai({
     lessonId, ...(quizContext ? { quizContext } : {}), ...(autoAsk ? { autoAsk } : {}), nhanCauCho: 'cuoiBai',
@@ -90,9 +92,9 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
 
   // Bấm "Câu N" → điền sẵn vào ô để học viên trình bày chỗ chưa hiểu.
   const pickCau = useCallback((n: number) => {
-    setQuestion(`Câu ${n}: mình chưa hiểu `);
+    setQuestion(chu.cauChuaHieu(n));
     datFocusLan((x) => x + 1);
-  }, [setQuestion]);
+  }, [setQuestion, chu]);
 
   /*
    * CÔNG BỐ "đang học bài nào" cho con robot nổi.
@@ -120,7 +122,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
     };
   }, [inQuiz, lessonId, courseCode, courseTitle, lessonTitle, slides, datBai]);
 
-  usePhimTatGiaSu(lessonId, !inQuiz);
+  usePhimTatGiaSu(lessonId, !inQuiz, chu);
 
   /* Không có nút trợ lý nổi (người dùng đã ẩn) ⇒ mọi nút "Hỏi …" đưa người học tới ĐÂY. */
   const moYeuCau = useGiaSuBaiStore((s) => s.moYeuCau);
@@ -141,7 +143,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
   }, [turns]);
 
   const video = g.videoBai;
-  const label = [courseCode, courseTitle].filter(Boolean).join(' · ') || 'khoá học';
+  const label = [courseCode, courseTitle].filter(Boolean).join(' · ') || chu.khoaHoc;
 
   return (
     <section ref={khungRef} id={inQuiz ? undefined : ID_GIA_SU_CUOI_BAI} className="gsb mb-5 scroll-mt-20">
@@ -150,25 +152,25 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
           <CuongMiniRobot mood={mood} size={40} title="CuongMini" />
           <div style={{ minWidth: 0, flex: 1 }}>
             <div className="gsb-dau-ten">
-              {inQuiz ? 'Hỏi CuongMini về câu trong đề' : 'Hỏi CuongMini'}
+              {inQuiz ? chu.tieuDeQuiz : chu.tieuDe}
               <span className="gsb-huy-hieu" style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff' }}>
                 <Crown size={10} /> Pro
               </span>
             </div>
             <div className="gsb-dau-phu" title={lessonTitle || label}>
-              {inQuiz ? 'Gia sư đã biết đề & đáp án — chọn câu bạn thấy khó' : `Gia sư riêng cho “${lessonTitle || label}”`}
+              {inQuiz ? chu.phuQuiz : chu.phu(lessonTitle || label)}
             </div>
           </div>
-          {g.coVideo && <span className="gsb-huy-hieu" title="Gia sư đã đọc lời giảng của video đang phát">🎬 Đã nghe video</span>}
+          {g.coVideo && <span className="gsb-huy-hieu" title={chu.daNgheVideoTitle}>{chu.daNgheVideo}</span>}
         </div>
 
         {turns.length === 0 && (
           <p style={{ padding: '10px 14px 0', fontSize: 13.5, lineHeight: 1.6, color: 'var(--gsb-chu-2)' }}>
             {inQuiz
-              ? <>Chọn câu bạn thấy khó bên dưới (hoặc gõ thẳng &ldquo;câu 3 …&rdquo;) rồi trình bày chỗ chưa hiểu — gia sư sẽ giảng vì sao đúng, khỏi cần chép lại đề.</>
-              : <>Hỏi bất cứ điều gì về bài này — chỗ chưa hiểu, kiến thức nền, xin bài tập, dán bài nhờ chữa.
-                {video ? <> Bấm <b>Hỏi phần này</b> ở mục lục dưới video để hỏi đúng một đoạn.</> : null}
-                {' '}Phím tắt: <b>A</b> mở gia sư{video ? <>, <b>Shift+A</b> hỏi đoạn đang xem</> : null}.</>}
+              ? <>{chu.gioiThieuQuiz1}</>
+              : <>{chu.gioiThieu}
+                {video ? <>{chu.bam}<b>{chu.hoiPhanNay}</b>{chu.oMucLucVideo}</> : null}
+                {' '}{chu.phimTat}<b>A</b>{chu.moGiaSu}{video ? <>, <b>Shift+A</b>{chu.hoiDoanDangXemPhim}</> : null}.</>}
           </p>
         )}
 
@@ -188,13 +190,13 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
 
         {!isAuthed ? (
           <div style={{ padding: 14 }}>
-            <Link href="/login" className="text-sm underline" style={{ color: 'var(--gsb-nhan)' }}>Đăng nhập để dùng gia sư AI</Link>
+            <Link href="/login" className="text-sm underline" style={{ color: 'var(--gsb-nhan)' }}>{chu.dangNhapDeDung}</Link>
           </div>
         ) : !isPro ? (
           <div style={{ padding: 14 }}>
             <Link href="/pro" className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold"
               style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff' }}>
-              <Crown size={15} /> Nâng cấp Pro để hỏi AI
+              <Crown size={15} /> {chu.nangCapDeHoi}
             </Link>
           </div>
         ) : (
@@ -204,7 +206,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
                 {inQuiz ? (
                   <div className="gsb-goi-y">
                     {quizContext!.map((c) => (
-                      <button key={c.n} type="button" onClick={() => pickCau(c.n)} disabled={asking}>Câu {c.n}</button>
+                      <button key={c.n} type="button" onClick={() => pickCau(c.n)} disabled={asking}>{chu.cau(c.n)}</button>
                     ))}
                   </div>
                 ) : (
@@ -214,11 +216,14 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
                         onChon={(sl: Slide) => void ask(cauHoiSlide(sl), { cacheKey: khoaCacheSlide(sl), nguCanh: { loai: 'slide', slide: sl }, cauDaCoNguCanh: true })} />
                     )}
                     <div className="gsb-goi-y">
-                      {GOI_Y_GIA_SU.map((s) => (
-                        <button key={s.key} type="button" onClick={() => void ask(s.q, { cacheKey: s.key, nguCanh: null })} disabled={asking}>
-                          {s.q}
-                        </button>
-                      ))}
+                      {GOI_Y_GIA_SU.map((s) => {
+                        const q = chu.goiY[s.key] ?? s.q;
+                        return (
+                          <button key={s.key} type="button" onClick={() => void ask(q, { cacheKey: s.key, nguCanh: null })} disabled={asking}>
+                            {q}
+                          </button>
+                        );
+                      })}
                     </div>
                   </>
                 )}
@@ -236,7 +241,7 @@ export function CourseTutor({ lessonId, courseCode, courseTitle, lessonTitle, no
               ghim={g.ghim}
               boGhim={g.boGhim}
               focusKhi={focusLan || undefined}
-              placeholder={inQuiz ? 'Ví dụ: câu 3 vì sao đáp án là B…' : undefined}
+              placeholder={inQuiz ? chu.goiYQuiz : undefined}
             />
           </>
         )}

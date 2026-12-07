@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation';
 import { ChevronDown, Check, Sparkles, Zap, Gem, Crown, Lock, TriangleAlert } from 'lucide-react';
 import { CHAT_MODELS, useChatModelStore, getChatModel, DEFAULT_CHAT_MODEL_ID } from '@/lib/aiChatModels';
 import { usePro } from '@/hooks/usePro';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const TIER_ICON = { default: Zap, pro: Gem, max: Crown, groq: TriangleAlert } as const;
 const TIER_COLOR = {
@@ -26,6 +27,7 @@ export default function ModelPicker({ disabled = false, variant = 'terminal' }: 
   const isStudio = variant === 'studio';
   const { modelId, setModelId } = useChatModelStore();
   const { isPro } = usePro();
+  const laEn = useTranslation().locale === 'en';
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -49,7 +51,7 @@ export default function ModelPicker({ disabled = false, variant = 'terminal' }: 
         type="button"
         onClick={() => !disabled && setOpen((s) => !s)}
         disabled={disabled}
-        title="Chọn model AI"
+        title={laEn ? 'Choose an AI model' : 'Chọn model AI'}
         className={
           isStudio
             ? 'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium text-[color:var(--studio-text-soft)] transition-colors hover:bg-[var(--studio-panel-soft)] hover:text-[color:var(--studio-text)] disabled:opacity-50'

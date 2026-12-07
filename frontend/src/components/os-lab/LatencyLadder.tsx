@@ -36,7 +36,7 @@ export default function LatencyLadder({ lang = 'vi' }: { lang?: Lang; preset?: s
             <span style={{ fontSize: 12.5, fontWeight: k === p.i ? 800 : 600 }}>{tx(lang, x.en, x.vi)}</span>
             <div style={{ position: 'relative', height: 22, background: 'var(--ol-panel2)', borderRadius: 6 }}>
               <div style={{ width: `${k <= p.i ? w(x.ns) : 0}%`, height: '100%', background: x.c, borderRadius: 6, transition: 'width .6s ease' }} />
-              <span className={s.mono} style={{ position: 'absolute', right: 6, top: 3, fontSize: 11.5, fontWeight: 800 }}>{scale === 'human' ? tx(lang, x.human[0], x.human[1]) : real(x.ns)}</span>
+              <span className={s.mono} style={{ position: 'absolute', right: 6, top: 3, fontSize: 'var(--ol-chu-nho, 11.5px)', fontWeight: 800 }}>{scale === 'human' ? tx(lang, x.human[0], x.human[1]) : real(x.ns)}</span>
             </div>
           </div>
         ))}

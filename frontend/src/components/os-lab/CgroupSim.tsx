@@ -90,7 +90,7 @@ function MemTab({ lang, preset }: { lang: Lang; preset: string }) {
           {pts.filter((x, k) => k <= p.i && x.note?.tone === 'bad').map((x) => { const k = pts.indexOf(x); return <g key={k}><line x1={X(k)} x2={X(k)} y1={T} y2={H - B} stroke="var(--ol-bad)" strokeWidth={2} /><text x={X(k) + 3} y={T + 22} fontSize={11} fill="var(--ol-bad)" fontWeight={800}>💀 137</text></g>; })}
           <text x={L} y={H - 4} fontSize={11} className={s.svgMuted}>0 s</text><text x={W - R} y={H - 4} fontSize={11} textAnchor="end" className={s.svgMuted}>{cfg.duration} s</text>
         </svg>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 11.5 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 'var(--ol-chu-nho, 11.5px)' }}>
           {([['anon', t('anon (heap, the leak)', 'anon (heap, chỗ rò)')], ['file', t('file (page cache — reclaimable)', 'file (page cache — lấy lại được)')], ['swap', 'swap']] as const).map(([k, n]) => <span key={k} style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><span style={{ width: 10, height: 10, borderRadius: 2, background: COL[k] }} />{n}</span>)}
         </div>
       </div>

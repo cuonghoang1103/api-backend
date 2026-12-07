@@ -20,7 +20,7 @@ interface LocaleContextType {
   isLoaded: boolean;
 }
 
-const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
+export const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 
 // Translation data — statically bundled, identical on server and client.
 const translations: Record<Locale, Record<string, any>> = {

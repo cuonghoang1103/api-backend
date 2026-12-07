@@ -18,6 +18,7 @@
 import { BookMarked, ChevronDown, Loader2, MessageCirclePlus, Trash2 } from 'lucide-react';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { useFaqGiaSu, type MucFaq } from '@/components/academy/useFaqGiaSu';
+import { useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 
 export type { MucFaq };
 
@@ -31,6 +32,7 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
   onHoiTiep?: (m: MucFaq) => void;
 }) {
   const { mo, batMo, ds, dangTai, moMuc, datMoMuc, xoa, conNua, napThem } = useFaqGiaSu(duong, khoaDoiBai);
+  const chu = useChuGiaSu();
 
   return (
     <div className="mt-3">
@@ -39,9 +41,9 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
         onClick={batMo}
         className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold"
         style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
-        title="Câu hỏi mọi người đã hỏi ở bài này, kèm câu trả lời của AI"
+        title={chu.faqTitle}
       >
-        <BookMarked size={14} /> Câu hỏi thường gặp
+        <BookMarked size={14} /> {chu.faq}
         {ds && ds.length > 0 && (
           <span className="rounded-full px-1.5 text-[11px]"
             style={{ background: 'var(--accent-color, #8b5cf6)', color: '#fff' }}>{ds.length}</span>
@@ -52,10 +54,10 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
       {mo && (
         <div className="mt-2 rounded-lg border" style={{ borderColor: 'var(--border-color)' }}>
           {dangTai ? (
-            <p className="px-3 py-4 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>Đang tải…</p>
+            <p className="px-3 py-4 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>{chu.dangTai}</p>
           ) : !ds || ds.length === 0 ? (
             <p className="px-3 py-4 text-center text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Chưa ai hỏi gì ở bài này. Câu bạn hỏi sẽ được lưu lại đây cho người sau.
+              {chu.faqRong}
             </p>
           ) : (
             <ul>
@@ -71,16 +73,16 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
                         <span className="mt-0.5 block text-[11px]" style={{ color: 'var(--text-secondary)' }}>
                           {f.nguoiHoi}
                           {' · '}
-                          {new Date(f.createdAt).toLocaleDateString('vi-VN')}
+                          {new Date(f.createdAt).toLocaleDateString(chu.ngay)}
                           {f.lang === 'en' && ' · EN'}
-                          {!dangMo && ' · bấm để xem câu trả lời'}
+                          {!dangMo && chu.bamXemTraLoi}
                         </span>
                       </button>
                       {f.cuaToi && (
                         <button
                           type="button"
                           onClick={() => void xoa(f.id)}
-                          aria-label="Xoá câu hỏi này"
+                          aria-label={chu.xoaCau}
                           className="shrink-0 rounded p-1.5 opacity-50 hover:opacity-100"
                           style={{ color: 'var(--text-secondary)' }}
                         >
@@ -104,7 +106,7 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
                             className="mt-2 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium"
                             style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
                           >
-                            <MessageCirclePlus size={13} /> Hỏi tiếp từ câu này
+                            <MessageCirclePlus size={13} /> {chu.hoiTiep}
                           </button>
                         )}
                       </div>
@@ -125,8 +127,8 @@ export default function FaqGiaSu({ duong, khoaDoiBai, onHoiTiep }: {
               style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}
             >
               {dangTai
-                ? <span className="inline-flex items-center gap-1.5"><Loader2 size={12} className="animate-spin" /> Đang tải…</span>
-                : 'Xem thêm câu cũ hơn'}
+                ? <span className="inline-flex items-center gap-1.5"><Loader2 size={12} className="animate-spin" /> {chu.dangTai}</span>
+                : chu.xemCuHon}
             </button>
           )}
         </div>

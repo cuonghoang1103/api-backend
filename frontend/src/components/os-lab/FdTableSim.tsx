@@ -136,7 +136,7 @@ export default function FdTableSim({ lang = 'vi', preset = 'twice' }: { lang?: L
               <div key={n.ino} className={cx(c.card, H.ino === n.ino && c.cardHot, n.links === 0 && c.cardBad)}>
                 <b>inode {n.ino}</b> <span className={s.small}>{n.kind === 'symlink' ? 'symlink' : fmtBytes(n.size)}</span>
                 <span className={c.link}>links {n.links} · {t('open', 'đang mở')} {oc}{n.links === 0 ? t(' · (deleted)', ' · (đã xoá)') : ''}</span>
-                {n.kind === 'symlink' ? <span className={c.link}>→ "{n.target}"</span> : n.size < 200 && n.data ? <code className={s.mono} style={{ fontSize: 11, whiteSpace: 'pre-wrap', display: 'block' }}>{n.data.replace(/\n/g, '↵\n')}</code> : null}
+                {n.kind === 'symlink' ? <span className={c.link}>→ "{n.target}"</span> : n.size < 200 && n.data ? <code className={s.mono} style={{ fontSize: 'var(--ol-chu-nho, 11px)', whiteSpace: 'pre-wrap', display: 'block' }}>{n.data.replace(/\n/g, '↵\n')}</code> : null}
                 {names.length === 0 && <span className={c.link}>{t('no name left', 'không còn tên nào')}</span>}
               </div>
             );

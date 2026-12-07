@@ -76,7 +76,7 @@ export function LineChart({ series, height = 120, yMax, yMin = 0, xLabels, refs 
         </>}
       </svg>
       {series.length > 1 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 11.5 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 12px', fontSize: 'var(--ol-chu-nho, 11.5px)' }}>
           {series.map((sr) => <span key={sr.name} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><span style={{ width: 14, height: 3, background: sr.color, display: 'inline-block', borderRadius: 2 }} />{sr.name}</span>)}
         </div>
       )}
@@ -92,7 +92,7 @@ export function Meter({ label, parts, total, right, title }: { label: string; pa
       <div style={{ display: 'flex', height: 14, background: 'var(--ol-panel2)', borderRadius: 4, overflow: 'hidden', border: '1px solid var(--ol-border)' }}>
         {parts.map((p, k) => <div key={k} title={p.name} style={{ width: `${Math.max(0, Math.min(100, (100 * p.v) / total))}%`, background: p.color, transition: 'width .35s' }} />)}
       </div>
-      <span className={s.mono} style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>{right}</span>
+      <span className={s.mono} style={{ fontSize: 'var(--ol-chu-nho, 11.5px)', whiteSpace: 'nowrap' }}>{right}</span>
     </div>
   );
 }

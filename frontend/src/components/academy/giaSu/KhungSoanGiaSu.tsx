@@ -15,10 +15,11 @@ import { HOI_NHANH_DOAN, khoaCacheDoan } from '@/lib/mucLucVideo';
 import { cauHoiSlide, khoaCacheSlide } from '@/components/academy/docSlide';
 import type { TuyChonHoi } from '@/components/academy/useGiaSuBai';
 import { ChipNguCanh } from './TinNhanGiaSu';
+import { CHU_GIA_SU, useChuGiaSu, type ChuGiaSu } from './chuGiaSu';
 import './giaSu.css';
 
 /** Câu hỏi nhanh cho chip đang ghim. Chip theo CHƯƠNG / theo SLIDE thì có cache dùng chung (mọi người cùng câu). */
-export function hoiNhanhCho(nc: NguCanhHoi): { nhan: string; cau: string; opts: TuyChonHoi }[] {
+export function hoiNhanhCho(nc: NguCanhHoi, chu: ChuGiaSu = CHU_GIA_SU.vi): { nhan: string; cau: string; opts: TuyChonHoi }[] {
   if (nc.loai === 'doan') {
     const d = nc.doan;
     return HOI_NHANH_DOAN.map((k) => ({
@@ -28,12 +29,12 @@ export function hoiNhanhCho(nc: NguCanhHoi): { nhan: string; cau: string; opts: 
     }));
   }
   const sl = nc.slide;
-  const ten = `slide ${sl.so}${sl.tong ? `/${sl.tong}` : ''} của bộ ${sl.bo}${sl.ten ? ` (“${sl.ten}”)` : ''}`;
+  const ten = chu.tenSlide(sl.so, sl.tong, sl.bo, sl.ten);
   return [
-    { nhan: 'Giảng kỹ slide này', cau: cauHoiSlide(sl), opts: { nguCanh: nc, cauDaCoNguCanh: true, cacheKey: khoaCacheSlide(sl) } },
-    { nhan: 'Ví dụ đời thường', cau: `Cho mình một ví dụ đời thường để hiểu ${ten}.`, opts: { nguCanh: nc, cauDaCoNguCanh: true } },
-    { nhan: 'Tóm tắt slide này', cau: `Tóm tắt ${ten} thành 3 ý chính, kèm thuật ngữ cần nhớ.`, opts: { nguCanh: nc, cauDaCoNguCanh: true } },
-    { nhan: 'Đố mình 3 câu', cau: `Đố mình 3 câu về ${ten} (đáp án để ở cuối, sau dòng "Đáp án").`, opts: { nguCanh: nc, cauDaCoNguCanh: true } },
+    { nhan: chu.chipSlide.giang, cau: cauHoiSlide(sl), opts: { nguCanh: nc, cauDaCoNguCanh: true, cacheKey: khoaCacheSlide(sl) } },
+    { nhan: chu.chipSlide.viDu, cau: chu.cauViDu(ten), opts: { nguCanh: nc, cauDaCoNguCanh: true } },
+    { nhan: chu.chipSlide.tomTat, cau: chu.cauTomTat(ten), opts: { nguCanh: nc, cauDaCoNguCanh: true } },
+    { nhan: chu.chipSlide.do, cau: chu.cauDo(ten), opts: { nguCanh: nc, cauDaCoNguCanh: true } },
   ];
 }
 
@@ -58,6 +59,7 @@ export default function KhungSoanGiaSu({
 }) {
   const oNhap = useRef<HTMLTextAreaElement>(null);
   const oFile = useRef<HTMLInputElement>(null);
+  const chu = useChuGiaSu();
 
   // Ô tự cao theo chữ (tối đa ~5 dòng — CSS max-height), co lại khi xoá.
   useEffect(() => {
@@ -74,7 +76,7 @@ export default function KhungSoanGiaSu({
   }, [focusKhi]);
 
   const ph = placeholder
-    ?? (ghim ? (ghim.loai === 'doan' ? 'Hỏi về đoạn này…' : 'Hỏi về slide này…') : 'Hỏi về bài này… (dán ảnh chụp màn hình được)');
+    ?? (ghim ? (ghim.loai === 'doan' ? chu.goiYDoan : chu.goiYSlide) : chu.goiYBai);
 
   return (
     <div className="gsb-soan">
@@ -82,7 +84,7 @@ export default function KhungSoanGiaSu({
         <div className="gsb-goi-y-soan">
           <div style={{ marginBottom: 6 }}><ChipNguCanh nc={ghim} onBo={boGhim} /></div>
           <div className="gsb-goi-y">
-            {hoiNhanhCho(ghim).map((g) => (
+            {hoiNhanhCho(ghim, chu).map((g) => (
               <button key={g.nhan} type="button" disabled={asking} onClick={() => void hoi(g.cau, g.opts)}>{g.nhan}</button>
             ))}
           </div>
@@ -94,7 +96,7 @@ export default function KhungSoanGiaSu({
             <div key={i} className="gsb-anh-nho">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={u} alt="" />
-              <button type="button" onClick={() => boAnh(i)} aria-label="Bỏ ảnh"><X size={11} /></button>
+              <button type="button" onClick={() => boAnh(i)} aria-label={chu.boAnh}><X size={11} /></button>
             </div>
           ))}
         </div>
@@ -113,7 +115,7 @@ export default function KhungSoanGiaSu({
           }}
         />
         <button type="button" className="gsb-nut-anh" onClick={() => oFile.current?.click()} disabled={asking}
-          title="Gửi kèm ảnh (hoặc dán thẳng bằng Ctrl+V)" aria-label="Gửi kèm ảnh">
+          title={chu.kemAnhTitle} aria-label={chu.kemAnh}>
           <ImagePlus size={17} />
         </button>
         <textarea
@@ -127,10 +129,10 @@ export default function KhungSoanGiaSu({
           }}
           onPaste={danVao}
           placeholder={ph}
-          aria-label="Câu hỏi cho gia sư"
+          aria-label={chu.oCauHoi}
         />
         <button type="button" className="gsb-nut-gui" onClick={() => void hoi(question)}
-          disabled={asking || (!question.trim() && anhDan.length === 0)} aria-label="Gửi câu hỏi">
+          disabled={asking || (!question.trim() && anhDan.length === 0)} aria-label={chu.guiCauHoi}>
           {asking ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
         </button>
       </div>

@@ -16,13 +16,15 @@ import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import type { LuotGiaSu, NguCanhHoi } from '@/store/giaSuBaiStore';
 import { giayTuURL, themLienKet } from '@/lib/mocThoiGian';
-import { HOI_TIEP, nhanDoan } from '@/lib/mucLucVideo';
+import { nhanDoan } from '@/lib/mucLucVideo';
+import { useChuGiaSu } from './chuGiaSu';
 import './giaSu.css';
 
 /** Chip ngữ cảnh gọn: "🎬 Tên chương · 3:20 – 5:10" / "📑 SWT0 · slide 2 — ISTQB". */
 export function ChipNguCanh({ nc, onBo }: { nc: NguCanhHoi; onBo?: () => void }) {
+  const c = useChuGiaSu();
   const [bieuTuong, chu, moc] = nc.loai === 'doan'
-    ? ['🎬', nc.doan.ten || 'Đoạn video', nhanDoan(nc.doan)]
+    ? ['🎬', nc.doan.ten || c.doanVideo, nhanDoan(nc.doan)]
     : ['📑', `${nc.slide.bo} · slide ${nc.slide.so}${nc.slide.ten ? ` — ${nc.slide.ten}` : ''}`, ''];
   return (
     <span className="gsb-chip" title={nc.loai === 'doan' ? `${chu} (${moc})` : chu}>
@@ -30,7 +32,7 @@ export function ChipNguCanh({ nc, onBo }: { nc: NguCanhHoi; onBo?: () => void })
       <span className="gsb-chip-chu">{chu}</span>
       {moc && <span className="gsb-chip-moc">{moc}</span>}
       {onBo && (
-        <button type="button" onClick={onBo} aria-label="Bỏ ngữ cảnh này" title="Bỏ ngữ cảnh này">
+        <button type="button" onClick={onBo} aria-label={c.boNguCanh} title={c.boNguCanh}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
@@ -45,15 +47,16 @@ const boDuoiNguCanh = (s: string) => s.replace(/\n\n\(Hỏi về (?:đoạn|slid
 
 function NutChep({ chu }: { chu: string }) {
   const [xong, datXong] = useState(false);
+  const c = useChuGiaSu();
   return (
     <button
       type="button"
       onClick={async () => {
         try { await navigator.clipboard.writeText(chu); datXong(true); window.setTimeout(() => datXong(false), 1800); } catch { /* trình duyệt chặn clipboard */ }
       }}
-      title="Chép câu trả lời"
+      title={c.chepTitle}
     >
-      {xong ? <Check size={12} /> : <Copy size={12} />} {xong ? 'Đã chép' : 'Chép'}
+      {xong ? <Check size={12} /> : <Copy size={12} />} {xong ? c.daChep : c.chep}
     </button>
   );
 }
@@ -73,6 +76,7 @@ export default function TinNhanGiaSu({
   coTiengAnh?: boolean;
 }) {
   const iCuoi = turns.length - 1;
+  const c = useChuGiaSu();
 
   /* Bấm mốc ⇒ tua. Chặn ở vùng bao (một trình nghe cho cả danh sách) vì `ChatMarkdown` tự vẽ thẻ <a>. */
   const bam = (e: MouseEvent<HTMLDivElement>) => {
@@ -114,7 +118,7 @@ export default function TinNhanGiaSu({
             <div className="gsb-tra-loi">
               <div className="gsb-the">
                 {t.streaming && !t.content ? (
-                  <span className="gsb-cho"><Loader2 size={14} className="animate-spin" /> CuongMini đang soạn…</span>
+                  <span className="gsb-cho"><Loader2 size={14} className="animate-spin" /> {c.dangSoan}</span>
                 ) : (
                   <div className="gsb-md">
                     {/* `renderMath` chỉ bật khi đã gõ xong — KaTeX/mermaid dựng lại ở mỗi mẩu delta thì nhấp nháy. */}
@@ -125,19 +129,19 @@ export default function TinNhanGiaSu({
               </div>
               {!t.streaming && t.content && (
                 <div className="gsb-hanh-dong">
-                  {t.cached && <span className="gsb-co-san">⚡ Trả lời có sẵn</span>}
+                  {t.cached && <span className="gsb-co-san">{c.coSan}</span>}
                   <NutChep chu={t.content} />
                   {coTiengAnh && !t.english && t.srcQuestion && !t.enDone && (
-                    <button type="button" onClick={() => onTiengAnh(i)} disabled={asking}><Languages size={12} /> Bản tiếng Anh</button>
+                    <button type="button" onClick={() => onTiengAnh(i)} disabled={asking}><Languages size={12} /> {c.banTiengAnh}</button>
                   )}
                   {t.srcQuestion && (
-                    <button type="button" onClick={() => onHoiLaiMoi(i)} disabled={asking}><RefreshCw size={11} /> Hỏi lại mới</button>
+                    <button type="button" onClick={() => onHoiLaiMoi(i)} disabled={asking}><RefreshCw size={11} /> {c.hoiLaiMoi}</button>
                   )}
                 </div>
               )}
               {i === iCuoi && !t.streaming && !asking && onHoiTiep && t.content && (
                 <div className="gsb-goi-y" style={{ marginTop: 8 }}>
-                  {HOI_TIEP.map((g) => (
+                  {c.hoiTiepGoiY.map((g) => (
                     <button key={g.nhan} type="button" onClick={() => onHoiTiep(g.cau)}>{g.nhan}</button>
                   ))}
                 </div>

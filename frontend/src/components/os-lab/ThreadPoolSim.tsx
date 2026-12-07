@@ -103,7 +103,7 @@ export default function ThreadPoolSim({ lang = 'vi', preset = 'healthy' }: { lan
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(25, cfg.dbPool)}, minmax(0, 1fr))`, gap: 3 }}>
             {Array.from({ length: cfg.dbPool }, (_, k) => <span key={k} style={{ height: 14, borderRadius: 4, background: k < F.conns ? WCOL[4] : 'var(--ol-panel2)', border: '1px solid var(--ol-border)' }} />)}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 10px', fontSize: 11.5, marginTop: 6 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 10px', fontSize: 'var(--ol-chu-nho, 11.5px)', marginTop: 6 }}>
             {[[t('idle', 'rảnh'), 0], [t('waits for a core', 'chờ lõi'), 1], [t('on a core', 'đang chạy CPU'), 2], [t('waits for a DB conn', 'chờ kết nối'), 3], [t('in the DB', 'trong CSDL'), 4]].map(([n, c]) => (
               <span key={String(c)} style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><span style={{ width: 10, height: 10, borderRadius: 2, background: WCOL[c as number], border: '1px solid var(--ol-border)' }} />{n}</span>
             ))}

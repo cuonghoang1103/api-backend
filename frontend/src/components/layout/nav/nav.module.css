@@ -989,6 +989,24 @@
   transform: none;
 }
 
+/* Giai đoạn 8: trên THANH ĐẦU TRANG "Đăng ký" là nút VIỀN (nút phụ). Nút tím duy nhất của màn đầu thuộc về trang (vd
+   "Bắt đầu học miễn phí" ở trang chủ) — trước đây trang chủ có 2 nút tím cạnh nhau. Nút trong ngăn menu điện thoại
+   (MobileSheet) vẫn là nút chính vì ở đó nó là hành động chính. Không ảnh hưởng `?ui=v1` (lớp này chỉ có kiểu dưới ui-v2). */
+:global(html.ui-v2) .signupTop,
+:global(html.ui-v2.theme-dark) .signupTop,
+:global(html.ui-v2.theme-dark[data-mua]) .signupTop {
+  background: transparent;
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1px var(--c-border-strong);
+}
+:global(html.ui-v2) .signupTop:hover {
+  background: var(--c-surface-2);
+}
+:global(html.ui-v2) .signupTop:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
 :global(html.ui-v2) .badge {
   min-width: 18px;
   height: 18px;

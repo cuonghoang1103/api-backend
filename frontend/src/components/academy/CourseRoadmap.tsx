@@ -244,6 +244,8 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
 // Vỏ có tiêu đề gập/mở — dùng ở đầu cột nội dung trang học.
 export function CourseRoadmapPanel(props: Props & { defaultOpen?: boolean }) {
   const [open, setOpen] = useState(props.defaultOpen ?? false);
+  const { locale: localeHook } = useTranslation();
+  const en = (props.locale ?? localeHook) === 'en';
   return (
     <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl mb-8 overflow-hidden">
       <button
@@ -253,8 +255,8 @@ export function CourseRoadmapPanel(props: Props & { defaultOpen?: boolean }) {
       >
         <span className="flex items-center gap-2">
           <MapIcon className="w-5 h-5 text-tone-violet" />
-          <span className="font-semibold text-text-primary">Lộ trình học</span>
-          <span className="text-sm text-text-muted">· {props.overallProgress}% hoàn thành</span>
+          <span className="font-semibold text-text-primary">{en ? 'Learning path' : 'Lộ trình học'}</span>
+          <span className="text-sm text-text-muted">· {props.overallProgress}% {en ? 'complete' : 'hoàn thành'}</span>
         </span>
         {open ? <ChevronDown className="w-5 h-5 text-text-muted" /> : <ChevronRight className="w-5 h-5 text-text-muted" />}
       </button>

@@ -374,7 +374,10 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "setTimeout(function(){var s=document.getElementById('app-splash');if(s)s.remove();},7000)",
+              // ẨN chứ KHÔNG gỡ khỏi DOM (07/12/2026). Splash là một nút React: gỡ nó TRƯỚC khi hydrate xong (mạng chậm,
+              // JS về sau 7 s) ⇒ React lỗi #418 ⇒ dựng lại cả cây ⇒ <html> mất lớp `ui-v2` (trang chủ rơi về giao diện
+              // cũ) và người dùng thấy splash hiện lại. Đổi lớp/thuộc tính không làm hỏng hydrate; AppBootSplash gỡ hẳn sau.
+              "setTimeout(function(){var s=document.getElementById('app-splash');if(s){s.classList.add('app-splash--hide');setTimeout(function(){s.style.display='none'},500)}},7000)",
           }}
         />
 

@@ -22,6 +22,7 @@ import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 import { toast } from 'sonner';
 import type { ChatMessage, ChatSession } from '@/types';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const INITIAL_PROMPTS = [
   { id: '1', label: 'About', icon: '1', prompt: 'Tell me about CuongHoang' },
@@ -38,9 +39,11 @@ const LOADING_MESSAGES = [
   'Đang suy nghĩ...',
   'Đang chuẩn bị câu trả lời...',
 ];
+const LOADING_MESSAGES_EN = ['Looking things up...', 'Analysing the question...', 'Retrieving documents...', 'Thinking...', 'Preparing the answer...'];
 
 function MechTypingIndicator() {
   const [msgIdx, setMsgIdx] = useState(0);
+  const loadingMessages = useTranslation().locale === 'en' ? LOADING_MESSAGES_EN : LOADING_MESSAGES;
 
   useEffect(() => {
     // Rotate friendly loading messages every 4s
@@ -78,7 +81,7 @@ function MechTypingIndicator() {
             transition={{ duration: 0.25 }}
             className="text-[11px] text-[#94a3b8] font-mono whitespace-nowrap"
           >
-            {LOADING_MESSAGES[msgIdx]}
+            {loadingMessages[msgIdx % loadingMessages.length]}
           </motion.span>
         </AnimatePresence>
         <div className="flex gap-1">
@@ -196,6 +199,9 @@ class LoiMayChuChat extends Error {}
 export default function ChatModal({ onClose }: ChatModalProps) {
   const { isAuthenticated: isBackendAuth } = useAuthStore();
   const { status } = useSession();
+  /* Chữ giao diện VI/EN (07/12/2026 — trước đây cứng tiếng Việt cả ở giao diện EN). Câu trả lời của AI không đi qua đây. */
+  const laEn = useTranslation().locale === 'en';
+  const L = (vi: string, en: string) => (laEn ? en : vi);
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
   const isAuthenticated = mounted && (isBackendAuth || status === 'authenticated');
@@ -282,11 +288,11 @@ export default function ChatModal({ onClose }: ChatModalProps) {
       const ds = (res.data?.data ?? []) as Array<{ id: string; title?: string | null; _count?: { messages?: number } }>;
       setSu(ds.slice(0, 30).map((x) => ({
         id: x.id,
-        ten: (x.title ?? '').trim() || 'Cuộc chưa đặt tên',
+        ten: (x.title ?? '').trim() || L('Cuộc chưa đặt tên', 'Untitled conversation'),
         so: x._count?.messages ?? 0,
       })));
     } catch {
-      toast.error('Không tải được lịch sử.');
+      toast.error(L('Không tải được lịch sử.', 'Could not load your history.'));
     } finally {
       setDangNapSu(false);
     }
@@ -311,7 +317,7 @@ finished: true,
       setCurrentSessionId(id);
       setShowPrompts(false);
     } catch {
-      toast.error('Không mở được cuộc này.');
+      toast.error(L('Không mở được cuộc này.', 'Could not open this conversation.'));
     } finally {
       setDangNapSu(false);
     }
@@ -322,7 +328,7 @@ finished: true,
   // Tài liệu cần Pro + model đọc được file; đang ở bậc mặc định thì tự lên Pro 2 và nói ra.
   const baoDamDocFile = (): boolean => {
     if (!isPro) {
-      toast.info('Gửi ảnh và tài liệu cần tài khoản Pro', { action: { label: 'Nâng cấp', onClick: () => router.push('/pro') } });
+      toast.info(L('Gửi ảnh và tài liệu cần tài khoản Pro', 'Sending images and documents needs a Pro account'), { action: { label: L('Nâng cấp', 'Upgrade'), onClick: () => router.push('/pro') } });
       return false;
     }
     const st = useChatModelStore.getState();
@@ -330,20 +336,20 @@ finished: true,
     const tier = getChatModel(st.modelId).tier;
     if (tier !== 'pro' && tier !== 'max') {
       st.setModelId('cuongmini-pro-2');
-      toast.info('Đã chuyển sang CuongMini Pro 2 để đọc ảnh/tài liệu');
+      toast.info(L('Đã chuyển sang CuongMini Pro 2 để đọc ảnh/tài liệu', 'Switched to CuongMini Pro 2 to read images/documents'));
     }
     return true;
   };
 
   const themDuAn = async (ten: string, items: { path: string; file?: File; bytes?: Uint8Array; size: number }[]) => {
     if (!items.length || !baoDamDocFile()) return;
-    if (taiLieu.length >= MAX_DOCS) { toast.info(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`); return; }
+    if (taiLieu.length >= MAX_DOCS) { toast.info(L(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`, `Up to ${MAX_DOCS} documents per message`)); return; }
     setDangGoi(true);
     try {
       const doc = await buildProjectDoc(ten, items);
-      if (!doc) { toast.error('Không thấy file code/text nào trong đó'); return; }
+      if (!doc) { toast.error(L('Không thấy file code/text nào trong đó', 'No code/text files found in it')); return; }
       setTaiLieu((p) => [...p, { ten: doc.name, dataUrl: doc.dataUrl }].slice(0, MAX_DOCS));
-      toast.success(`Đã gói ${doc.fileCount} file${doc.truncated ? ' (rút gọn theo trần)' : ''}${doc.skipped ? `, bỏ ${doc.skipped}` : ''}`);
+      toast.success(L(`Đã gói ${doc.fileCount} file${doc.truncated ? ' (rút gọn theo trần)' : ''}${doc.skipped ? `, bỏ ${doc.skipped}` : ''}`, `Packed ${doc.fileCount} files${doc.truncated ? ' (trimmed to the limit)' : ''}${doc.skipped ? `, skipped ${doc.skipped}` : ''}`));
     } finally { setDangGoi(false); }
   };
 
@@ -354,26 +360,26 @@ finished: true,
       try {
         const ex = await filesFromZip(z);
         await themDuAn(z.name.replace(/\.zip$/i, ''), ex.map((x) => ({ path: x.path, bytes: x.bytes, size: x.bytes.length })));
-      } catch { toast.error(`Không mở được ${z.name}`); }
+      } catch { toast.error(L(`Không mở được ${z.name}`, `Could not open ${z.name}`)); }
     }
     const conLai = files.filter((f) => !/\.zip$/i.test(f.name));
     if (!conLai.length) return;
     const imgs = conLai.filter((f) => f.type.startsWith('image/'));
     const ds = conLai.map((f) => ({ f, media: docMediaType(f) })).filter((x): x is { f: File; media: string } => !!x.media);
-    if (conLai.length - imgs.length - ds.length > 0) toast.error('Chỉ nhận ảnh, .zip, folder, PDF, Word, Excel, PowerPoint hoặc .txt/.md/.csv');
+    if (conLai.length - imgs.length - ds.length > 0) toast.error(L('Chỉ nhận ảnh, .zip, folder, PDF, Word, Excel, PowerPoint hoặc .txt/.md/.csv', 'Only images, .zip, folders, PDF, Word, Excel, PowerPoint or .txt/.md/.csv are accepted'));
     setDangGoi(true);
     try {
       if (imgs.length && baoDamDocFile()) {
         const room = Math.max(0, MAX_IMAGES - anh.length);
-        if (imgs.length > room) toast.info(`Tối đa ${MAX_IMAGES} ảnh mỗi tin`);
+        if (imgs.length > room) toast.info(L(`Tối đa ${MAX_IMAGES} ảnh mỗi tin`, `Up to ${MAX_IMAGES} images per message`));
         const out = await Promise.all(imgs.slice(0, room).map(compressImage));
         setAnh((c) => [...c, ...out].slice(0, MAX_IMAGES));
       }
       if (ds.length && baoDamDocFile()) {
         const room = Math.max(0, MAX_DOCS - taiLieu.length);
-        if (ds.length > room) toast.info(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`);
+        if (ds.length > room) toast.info(L(`Tối đa ${MAX_DOCS} tài liệu mỗi tin`, `Up to ${MAX_DOCS} documents per message`));
         const out = await Promise.all(ds.slice(0, room).map(async ({ f, media }) => {
-          if (f.size > MAX_DOC_BYTES) { toast.error(`"${f.name}" quá lớn (tối đa 6MB)`); return null; }
+          if (f.size > MAX_DOC_BYTES) { toast.error(L(`"${f.name}" quá lớn (tối đa 6MB)`, `"${f.name}" is too large (max 6MB)`)); return null; }
           const raw = await readAsDataURL(f);
           return { ten: f.name, dataUrl: `data:${media};base64,${raw.slice(raw.indexOf(',') + 1)}` };
         }));
@@ -399,10 +405,10 @@ finished: true,
         const items: { path: string; file?: File; bytes?: Uint8Array; size: number }[] = [];
         for (const z of zips) {
           try { const ex = await filesFromZip(z.file); items.push(...ex.map((x) => ({ path: x.path, bytes: x.bytes, size: x.bytes.length }))); }
-          catch { toast.error(`Không mở được ${z.file.name}`); }
+          catch { toast.error(L(`Không mở được ${z.file.name}`, `Could not open ${z.file.name}`)); }
         }
         for (const f of tepFolder) items.push({ path: f.path, file: f.file, size: f.file.size });
-        const ten = (zips[0] ? zips[0].file.name.replace(/\.zip$/i, '') : '') || tepFolder[0]?.path.split('/')[0] || 'Dự án';
+        const ten = (zips[0] ? zips[0].file.name.replace(/\.zip$/i, '') : '') || tepFolder[0]?.path.split('/')[0] || L('Dự án', 'Project');
         if (items.length) await themDuAn(ten, items);
       }
       if (tepLe.length) await themTep(tepLe);
@@ -421,7 +427,7 @@ finished: true,
     e.preventDefault();
     if (!baoDamDocFile()) return;
     const con = MAX_IMAGES - anh.length;
-    if (con <= 0) { toast.error(`Tối đa ${MAX_IMAGES} ảnh một lượt.`); return; }
+    if (con <= 0) { toast.error(L(`Tối đa ${MAX_IMAGES} ảnh một lượt.`, `Up to ${MAX_IMAGES} images at a time.`)); return; }
     /* Nén như đường chọn tệp (cạnh dài ≤1568px, JPEG): ảnh chụp màn hình PNG dán thẳng dễ vượt trần 4MB/ảnh của máy
        chủ ⇒ 400 và cả lượt hỏng. */
     void Promise.all(tep.slice(0, con).map(compressImage)).then((out) => {
@@ -516,7 +522,7 @@ finished: true,
 
       if (!res.ok) {
         // 429 hết ví chat / 400 ảnh quá lớn…: máy chủ trả JSON có câu tiếng Việt — hiện đúng câu đó.
-        let loi = `Máy chủ trả lỗi ${res.status}`;
+        let loi = L(`Máy chủ trả lỗi ${res.status}`, `Server error ${res.status}`);
         try {
           const j = await res.json();
           loi = j?.error?.message || j?.message || (typeof j?.error === 'string' ? j.error : loi);
@@ -595,22 +601,22 @@ finished: true,
                 const laGroq = data.effective === 'cuongmini-groq' || data.reason === 'groq_fallback';
                 if (laGroq) {
                   useChatModelStore.getState().setModelId('cuongmini-groq');
-                  toast.warning(`${requested.label} không phản hồi — đã trả lời bằng CuongMini Groq (dự phòng, có thể kém hơn)`, { duration: 7000 });
+                  toast.warning(L(`${requested.label} không phản hồi — đã trả lời bằng CuongMini Groq (dự phòng, có thể kém hơn)`, `${requested.label} did not respond — answered with CuongMini Groq (fallback, may be weaker)`), { duration: 7000 });
                 } else {
                   useChatModelStore.getState().setModelId(DEFAULT_CHAT_MODEL_ID);
                   const macDinh = getChatModel(DEFAULT_CHAT_MODEL_ID).label;
                   const r = String(data.reason ?? '');
-                  toast.info(r === 'pro_required' ? `${requested.label} dành cho tài khoản Pro — đã trả lời bằng ${macDinh}`
-                    : r === 'claude_cham_tran' ? `${requested.label} đã chạm hạn mức hôm nay — đã trả lời bằng ${macDinh}`
-                      : r === 'claude_khach' ? `Đăng nhập để dùng ${requested.label} — đã trả lời bằng ${macDinh}`
-                        : `${requested.label} không phản hồi — đã chuyển về ${macDinh}`);
+                  toast.info(r === 'pro_required' ? L(`${requested.label} dành cho tài khoản Pro — đã trả lời bằng ${macDinh}`, `${requested.label} is for Pro accounts — answered with ${macDinh}`)
+                    : r === 'claude_cham_tran' ? L(`${requested.label} đã chạm hạn mức hôm nay — đã trả lời bằng ${macDinh}`, `${requested.label} reached today's limit — answered with ${macDinh}`)
+                      : r === 'claude_khach' ? L(`Đăng nhập để dùng ${requested.label} — đã trả lời bằng ${macDinh}`, `Sign in to use ${requested.label} — answered with ${macDinh}`)
+                        : L(`${requested.label} không phản hồi — đã chuyển về ${macDinh}`, `${requested.label} did not respond — switched to ${macDinh}`));
                 }
               } else if (data.reason === 'nang_bac_tep') {
                 // Máy chủ tự chạy bậc đọc được ảnh/tệp (đang ở 3.11) ⇒ đổi nút chọn theo.
                 const bac = getChatModel(data.effective);
                 if (useChatModelStore.getState().modelId !== bac.id) {
                   useChatModelStore.getState().setModelId(bac.id);
-                  toast.info(`Đã dùng ${bac.label} để đọc ảnh/tài liệu`);
+                  toast.info(L(`Đã dùng ${bac.label} để đọc ảnh/tài liệu`, `Used ${bac.label} to read images/documents`));
                 }
               }
               continue;
@@ -691,7 +697,7 @@ finished: true,
         };
         addMessage(sessionId, fallbackMsg);
       } else {
-        toast.error('Không kết nối được AI — kiểm tra mạng rồi thử lại.');
+        toast.error(L('Không kết nối được AI — kiểm tra mạng rồi thử lại.', 'Could not reach the AI — check your connection and try again.'));
         setRobotEmotion('sad');
       }
       setMessages(sessionId, (messages[sessionId] || []).filter(m => m.id !== tempId && m.id !== (tempId + 1)));
@@ -735,14 +741,14 @@ finished: true,
     const nut = (
       <>
         <button type="button" className="gsb-nut-tron" onClick={() => datMuonChung(true)}
-          title="Chuyển sang trợ lý chung" aria-label="Chuyển sang trợ lý chung">
+          title={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')} aria-label={L('Chuyển sang trợ lý chung', 'Switch to the general assistant')}>
           <MessageSquare className="h-4 w-4" />
         </button>
         <button type="button" className="gsb-nut-tron hidden lg:inline-flex" onClick={() => datRong((v) => !v)}
-          title={rong ? 'Thu nhỏ khung' : 'Phóng to khung'} aria-label={rong ? 'Thu nhỏ khung' : 'Phóng to khung'}>
+          title={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')} aria-label={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}>
           {rong ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
         </button>
-        <button type="button" className="gsb-nut-tron" onClick={onClose} title="Đóng (Esc)" aria-label="Đóng gia sư">
+        <button type="button" className="gsb-nut-tron" onClick={onClose} title={L('Đóng (Esc)', 'Close (Esc)')} aria-label={L('Đóng gia sư', 'Close the tutor')}>
           <X className="h-4 w-4" />
         </button>
       </>
@@ -754,7 +760,7 @@ finished: true,
         exit={{ opacity: 0, scale: 0.96, y: 16 }}
         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
         role="dialog"
-        aria-label="Gia sư bài học CuongMini"
+        aria-label={L('Gia sư bài học CuongMini', 'CuongMini lesson tutor')}
         onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
         className={`fixed bottom-24 right-6 z-[120] ${rong ? 'w-[760px] h-[720px]' : 'w-[420px] h-[620px]'} max-w-[calc(100vw-24px)] max-h-[calc(100dvh-120px)]
           flex flex-col overflow-hidden rounded-2xl`}
@@ -816,10 +822,10 @@ finished: true,
             {cheDoGiaSu ? (
               <>
                 <h2 className="flex items-center gap-1.5 text-sm font-semibold text-[#f8fafc]">
-                  <GraduationCap className="h-4 w-4 shrink-0 text-[#22d3ee]" /> Gia sư bài học
+                  <GraduationCap className="h-4 w-4 shrink-0 text-[#22d3ee]" /> {L('Gia sư bài học', 'Lesson tutor')}
                 </h2>
                 <p className="truncate text-[11px] text-[#64748b]">
-                  {isStreaming ? 'Đang soạn câu trả lời…' : 'Hỏi ngay tại đây, khỏi cuộn xuống cuối bài'}
+                  {isStreaming ? L('Đang soạn câu trả lời…', 'Writing an answer…') : L('Hỏi ngay tại đây, khỏi cuộn xuống cuối bài', 'Ask right here — no need to scroll to the end of the lesson')}
                 </p>
               </>
             ) : (
@@ -847,8 +853,8 @@ finished: true,
             <button
               onClick={() => datMuonChung((v) => !v)}
               disabled={isStreaming}
-              title={cheDoGiaSu ? 'Chuyển sang trợ lý chung' : 'Quay lại gia sư của bài đang học'}
-              aria-label={cheDoGiaSu ? 'Chuyển sang trợ lý chung' : 'Quay lại gia sư của bài đang học'}
+              title={cheDoGiaSu ? L('Chuyển sang trợ lý chung', 'Switch to the general assistant') : L('Quay lại gia sư của bài đang học', 'Back to the tutor for this lesson')}
+              aria-label={cheDoGiaSu ? L('Chuyển sang trợ lý chung', 'Switch to the general assistant') : L('Quay lại gia sư của bài đang học', 'Back to the tutor for this lesson')}
               className="rounded-xl border border-transparent p-2 text-[#64748b] transition-colors hover:border-[#22d3ee]/20 hover:bg-[#22d3ee]/10 hover:text-[#22d3ee] disabled:opacity-40"
             >
               {cheDoGiaSu ? <MessageSquare className="h-4 w-4" /> : <GraduationCap className="h-4 w-4" />}
@@ -859,8 +865,8 @@ finished: true,
               rộng thêm được, chỉ là một cái nút chết. */}
           <button
             onClick={() => datRong((v) => !v)}
-            title={rong ? 'Thu nhỏ khung' : 'Phóng to khung'}
-            aria-label={rong ? 'Thu nhỏ khung' : 'Phóng to khung'}
+            title={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}
+            aria-label={rong ? L('Thu nhỏ khung', 'Shrink panel') : L('Phóng to khung', 'Expand panel')}
             className="hidden rounded-xl border border-transparent p-2 text-[#64748b] transition-colors hover:border-[#22d3ee]/20 hover:bg-[#22d3ee]/10 hover:text-[#22d3ee] lg:block"
           >
             {rong ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
@@ -873,8 +879,8 @@ finished: true,
           <button
             onClick={() => void moLichSu()}
             disabled={isStreaming}
-            title="Lịch sử trò chuyện"
-            aria-label="Lịch sử trò chuyện"
+            title={L('Lịch sử trò chuyện', 'Chat history')}
+            aria-label={L('Lịch sử trò chuyện', 'Chat history')}
             className="p-2 rounded-xl hover:bg-[#22d3ee]/10 text-[#64748b] hover:text-[#22d3ee] transition-colors border border-transparent hover:border-[#22d3ee]/20 disabled:opacity-40"
           >
             <History className="w-4 h-4" />
@@ -890,7 +896,8 @@ finished: true,
                 setShowPrompts(true);
               }}
               disabled={isStreaming}
-              title="Chat mới (xoá hội thoại để đỡ tốn token)"
+              title={L('Chat mới (xoá hội thoại để đỡ tốn token)', 'New chat (clears the conversation to save tokens)')}
+              aria-label={L('Chat mới', 'New chat')}
               className="p-2 rounded-xl hover:bg-[#22d3ee]/10 text-[#64748b] hover:text-[#22d3ee] transition-colors border border-transparent hover:border-[#22d3ee]/20 disabled:opacity-40"
             >
               <SquarePen className="w-4 h-4" />
@@ -959,9 +966,9 @@ finished: true,
             {moSu && (
               <div className="mb-3 rounded-xl border border-[#22d3ee]/15 bg-[#0a0a0f]/80 p-1">
                 {dangNapSu && su.length === 0 ? (
-                  <p className="px-3 py-2 text-xs font-mono text-[#64748b]">Đang tải…</p>
+                  <p className="px-3 py-2 text-xs font-mono text-[#64748b]">{L('Đang tải…', 'Loading…')}</p>
                 ) : su.length === 0 ? (
-                  <p className="px-3 py-2 text-xs font-mono text-[#64748b]">Chưa có cuộc nào.</p>
+                  <p className="px-3 py-2 text-xs font-mono text-[#64748b]">{L('Chưa có cuộc nào.', 'No conversations yet.')}</p>
                 ) : (
                   <div className="max-h-52 overflow-y-auto">
                     {su.map((x) => (
@@ -1014,8 +1021,8 @@ finished: true,
                 type="button"
                 onClick={() => tepRef.current?.click()}
                 disabled={isStreaming || dangGoi}
-                aria-label="Đính kèm ảnh, tệp hoặc .zip"
-                title="Đính kèm ảnh, tệp hoặc .zip (hoặc kéo thả cả folder vào đây)"
+                aria-label={L('Đính kèm ảnh, tệp hoặc .zip', 'Attach images, files or a .zip')}
+                title={L('Đính kèm ảnh, tệp hoặc .zip (hoặc kéo thả cả folder vào đây)', 'Attach images, files or a .zip (or drop a whole folder here)')}
                 className="ml-auto flex h-7 w-7 items-center justify-center rounded-lg border border-[#22d3ee]/15 text-[#94a3b8] hover:text-white hover:border-[#22d3ee]/40 disabled:opacity-40"
               >
                 <Paperclip className="h-3.5 w-3.5" />
@@ -1031,7 +1038,7 @@ finished: true,
             </div>
             {keoTha && (
               <div className="mb-2 rounded-lg border border-dashed border-[#22d3ee]/40 px-3 py-2 text-center font-mono text-[11px] text-[#22d3ee]">
-                Thả folder, .zip, ảnh hoặc tài liệu vào đây
+                {L('Thả folder, .zip, ảnh hoặc tài liệu vào đây', 'Drop a folder, .zip, images or documents here')}
               </div>
             )}
             {(taiLieu.length > 0 || dangGoi) && (
@@ -1043,7 +1050,7 @@ finished: true,
                     <button
                       type="button"
                       onClick={() => setTaiLieu((c) => c.filter((_, k) => k !== i))}
-                      aria-label="Bỏ tệp"
+                      aria-label={L('Bỏ tệp', 'Remove file')}
                       className="absolute right-1 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center rounded-full text-[#94a3b8] hover:text-white"
                     >
                       <X className="h-3 w-3" />
@@ -1052,7 +1059,7 @@ finished: true,
                 ))}
                 {dangGoi && (
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#22d3ee]/20 px-2 py-1.5 text-[11px] text-[#94a3b8]">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" /> Đang xử lý…
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" /> {L('Đang xử lý…', 'Processing…')}
                   </span>
                 )}
               </div>
@@ -1066,7 +1073,7 @@ finished: true,
                     <img src={u} alt="" className="h-12 w-12 rounded-lg border border-[#22d3ee]/20 object-cover" />
                     <button
                       onClick={() => setAnh((c) => c.filter((_, k) => k !== i))}
-                      aria-label="Bỏ ảnh"
+                      aria-label={L('Bỏ ảnh', 'Remove image')}
                       className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-[#22d3ee]/25 bg-[#0a0a0f] text-[#94a3b8] hover:text-white"
                     >
                       <X className="h-3 w-3" />
@@ -1089,7 +1096,7 @@ finished: true,
                 onPaste={nhanDan}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                placeholder="enter command... (dán ảnh · kéo folder/.zip)"
+                placeholder={L('enter command... (dán ảnh · kéo folder/.zip)', 'enter command... (paste images · drop a folder/.zip)')}
                 rows={1}
                 className={`
                   w-full pl-7 pr-12 py-2.5 bg-[#0a0a0f] rounded-xl text-xs text-[#f8fafc]
@@ -1107,8 +1114,8 @@ finished: true,
                 whileTap={{ scale: 0.95 }}
                 onClick={isStreaming ? stopStreaming : () => handleSend(input)}
                 disabled={!isStreaming && ((!input.trim() && anh.length === 0 && taiLieu.length === 0) || dangGoi)}
-                aria-label={isStreaming ? 'Dừng sinh câu trả lời' : 'Gửi'}
-                title={isStreaming ? 'Dừng sinh câu trả lời' : 'Gửi'}
+                aria-label={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
+                title={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
                 className={`
                   absolute right-1.5 bottom-1.5 w-8 h-8 rounded-lg flex items-center justify-center
                   transition-all overflow-hidden exec-btn-glitch

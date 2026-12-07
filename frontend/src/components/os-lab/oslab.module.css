@@ -174,3 +174,10 @@
 @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
 
 .loading { padding: 18px; text-align: center; color: var(--ol-muted); font-size: 13px; }
+
+/* CT Design v1 giai đoạn 8: chữ ≥ 12px dưới ui-v2 (nhãn, bảng, chú thích). Nhãn trong ô sơ đồ kích thước cố định (bit,
+   byte, ô Gantt, thước) giữ cỡ cũ — phóng to là tràn ô. `?ui=v1` không đổi. Biến --ol-chu-nho dùng cho style nội tuyến. */
+:global(html.ui-v2) .badge,
+:global(html.ui-v2) .root .compact th,
+:global(html.ui-v2) .root .compact td,
+:global(html.ui-v2) .kpi .k { font-size: 12px; }

@@ -151,3 +151,17 @@
 .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 10px; align-items: start; }
 .splitR { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px; align-items: start; }
 @media (max-width: 760px) { .split, .splitR { grid-template-columns: minmax(0, 1fr); } }
+
+/* CT Design v1 giai đoạn 8: chữ ≥ 12px dưới ui-v2 — trừ nhãn trong ô cố định (.byte, .sock, .bitHead). */
+:global(html.ui-v2) .rowName small,
+:global(html.ui-v2) .rowFn,
+:global(html.ui-v2) .rowNs,
+:global(html.ui-v2) .boundary,
+:global(html.ui-v2) .reg,
+:global(html.ui-v2) .tag,
+:global(html.ui-v2) .node code,
+:global(html.ui-v2) .colHead,
+:global(html.ui-v2) .link,
+:global(html.ui-v2) .kv dd,
+:global(html.ui-v2) .file,
+:global(html.ui-v2) .bstep code { font-size: 12px; }

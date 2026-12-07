@@ -111,3 +111,17 @@
 /* ── Chế độ quay video: chỉ còn mô phỏng ─────────────────────────────────────────── */
 .recordStage { position: fixed; inset: 0; z-index: 10000; overflow: auto; background: var(--bg-primary, #f4f6fa); }
 .recordInner { max-width: 1120px; margin: 0 auto; padding: 22px 20px 40px; }
+
+/* CT Design v1 giai đoạn 8: chữ ≥ 12px dưới ui-v2 (kể cả trọng số trên đèn LED — nút co theo lưới, “128” vẫn vừa). */
+:global(html.ui-v2) .readout i,
+:global(html.ui-v2) .coreName,
+:global(html.ui-v2) .queue span,
+:global(html.ui-v2) .ledW { font-size: 12px; }
+
+/* CT Design v1 giai đoạn 8: công tắc Tiếng Việt / English là lựa chọn, không phải nút chính ⇒ ô đang chọn nền mặt nổi + chữ
+   đậm (kiểu tab), để màn đầu chỉ còn MỘT nút tím ("Bắt đầu với bài hướng dẫn"). */
+:global(html.ui-v2) .seg .segOn {
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: inset 0 0 0 1px var(--c-border-strong);
+}

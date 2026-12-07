@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { apLopUiV2 } from '@/lib/uiV2';
 
 /**
  * Fades out and removes the boot splash (`#app-splash`) that is rendered
@@ -14,6 +15,8 @@ import { useEffect } from 'react';
  */
 export default function AppBootSplash() {
   useEffect(() => {
+    // Gắn lại lớp `ui-v2` nếu React vừa dựng lại <html> (hydrate lỗi) — trang không dùng useUiV2 cũng được che.
+    apLopUiV2();
     const el = document.getElementById('app-splash');
     if (!el) return;
 

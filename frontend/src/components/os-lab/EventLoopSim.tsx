@@ -20,7 +20,7 @@ function Q({ title, items, empty, color, sub }: { title: string; items: Inst[]; 
     <div className={s.panel} style={{ padding: '6px 8px' }}>
       <div className={s.panelTitle} style={{ marginBottom: 4 }}>{title}</div>
       <div className={s.chips} style={{ minHeight: 26 }}>
-        {items.length ? items.map((i, k) => <span key={k} className={s.chip} style={{ background: color, fontSize: 11.5, height: 'auto', padding: '2px 7px' }}>{i.label}{sub ? ` · ${sub(i)}` : ''}</span>) : <span className={s.empty}>{empty}</span>}
+        {items.length ? items.map((i, k) => <span key={k} className={s.chip} style={{ background: color, fontSize: 'var(--ol-chu-nho, 11.5px)', height: 'auto', padding: '2px 7px' }}>{i.label}{sub ? ` · ${sub(i)}` : ''}</span>) : <span className={s.empty}>{empty}</span>}
       </div>
     </div>
   );
@@ -127,7 +127,7 @@ export default function EventLoopSim({ lang = 'vi', preset = 'order' }: { lang?:
               {S.pool.map((j, k) => {
                 const pr = j ? Math.max(0, Math.min(1, (S.now - j.start) / j.ms)) : 0;
                 return (
-                  <div key={k} style={{ border: '1px solid var(--ol-border)', borderRadius: 7, padding: '3px 6px', fontSize: 11.5, minWidth: 0, background: 'var(--ol-bg)' }}>
+                  <div key={k} style={{ border: '1px solid var(--ol-border)', borderRadius: 7, padding: '3px 6px', fontSize: 'var(--ol-chu-nho, 11.5px)', minWidth: 0, background: 'var(--ol-bg)' }}>
                     <div style={{ fontWeight: 800 }}>#{k + 1}</div>
                     <div style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{j ? j.label : t('idle', 'rảnh')}</div>
                     <div style={{ height: 4, background: 'var(--ol-panel2)', borderRadius: 2 }}><div style={{ width: `${pr * 100}%`, height: '100%', background: '#059669', borderRadius: 2 }} /></div>
@@ -140,7 +140,7 @@ export default function EventLoopSim({ lang = 'vi', preset = 'order' }: { lang?:
           <div className={s.panel} style={{ padding: '6px 8px' }}>
             <div className={s.panelTitle}>{t('Kernel: sockets in epoll (no thread)', 'Kernel: socket trong epoll (không tốn luồng)')}</div>
             <div className={s.chips} style={{ minHeight: 24 }}>
-              {S.net.length ? S.net.map((j) => <span key={j.id} className={s.chip} style={{ background: '#475569', fontSize: 11.5, height: 'auto', padding: '2px 7px' }}>{j.label} · @{j.end} ms</span>) : <span className={s.empty}>—</span>}
+              {S.net.length ? S.net.map((j) => <span key={j.id} className={s.chip} style={{ background: '#475569', fontSize: 'var(--ol-chu-nho, 11.5px)', height: 'auto', padding: '2px 7px' }}>{j.label} · @{j.end} ms</span>) : <span className={s.empty}>—</span>}
             </div>
           </div>
         </div>

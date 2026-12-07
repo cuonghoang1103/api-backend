@@ -148,3 +148,15 @@
 .osBadgeReal { color: var(--ol-ok); border-color: var(--ol-ok); background: var(--ol-ok-bg); }
 .osBadgeDoc { color: var(--ol-warn); border-color: var(--ol-warn); background: var(--ol-warn-bg); border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { .osGrid { animation: none; } .osCard { transition: none; } }
+
+/* CT Design v1 giai đoạn 8: chữ ≥ 12px dưới ui-v2 — trừ nhãn trong ô cố định (.gcell, .core, .b, .gfix, .gruler, .gt,
+   .lineLbl, chữ SVG .fgText). */
+:global(html.ui-v2) .fieldLbl,
+:global(html.ui-v2) .walkBox b,
+:global(html.ui-v2) .fgCrumbs,
+:global(html.ui-v2) .rank span:nth-child(odd),
+:global(html.ui-v2) .osCellOs,
+:global(html.ui-v2) .osCmd,
+:global(html.ui-v2) .osOut,
+:global(html.ui-v2) .osMeta,
+:global(html.ui-v2) .osBadge { font-size: 12px; }

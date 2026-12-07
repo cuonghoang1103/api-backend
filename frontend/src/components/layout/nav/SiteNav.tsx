@@ -492,7 +492,7 @@ export default function SiteNav() {
             {!isAuthenticated && mounted && (
               <>
                 <Link href="/login" className={`${s.loginLink} ${s.hideBelowLg}`}>{t.login}</Link>
-                <Link href="/register" className={`${s.signupLink} ${s.hideBelowSm}`}>{t.signup}</Link>
+                <Link href="/register" className={`${s.signupLink} ${s.signupTop} ${s.hideBelowSm}`}>{t.signup}</Link>
               </>
             )}
 

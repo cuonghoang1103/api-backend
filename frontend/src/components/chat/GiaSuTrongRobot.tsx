@@ -31,6 +31,7 @@ import HoiAICauLuyen from '@/components/academy/HoiAICauLuyen';
 import { cauHoiSlide, khoaCacheSlide, type Slide } from '@/components/academy/docSlide';
 import TinNhanGiaSu from '@/components/academy/giaSu/TinNhanGiaSu';
 import KhungSoanGiaSu from '@/components/academy/giaSu/KhungSoanGiaSu';
+import { useChuGiaSu } from '@/components/academy/giaSu/chuGiaSu';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
 import { useCamXucGiaSu } from '@/components/cuongmini/useCamXucGiaSu';
 import { CAU_TOM_TAT_VIDEO, KHOA_TOM_TAT_VIDEO, doanQuanhGiay } from '@/lib/mucLucVideo';
@@ -48,6 +49,7 @@ const BIEU_TUONG_GOI_Y: Record<string, string> = { start: '🧭', exercises: '�
 export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHoc; rong: boolean; nutPhai?: ReactNode }) {
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const { isPro } = usePro();
+  const chu = useChuGiaSu();
 
   /*
    * ── ĐANG LUYỆN QUIZ CHƯƠNG ⇒ robot mở đúng câu đang làm (22/09/2026) ──
@@ -71,23 +73,23 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
   const cuoiRef = useRef<HTMLDivElement>(null);
   useEffect(() => { cuoiRef.current?.scrollIntoView({ block: 'end', behavior: 'auto' }); }, [turns]);
 
-  const ten = bai.lessonTitle || bai.courseTitle || 'bài đang học';
+  const ten = bai.lessonTitle || bai.courseTitle || chu.baiDangHoc;
 
   const dau = (
     <div className="gsb-dau">
       <CuongMiniRobot mood={mood} size={42} title="CuongMini" />
       <div style={{ minWidth: 0, flex: 1 }}>
         <div className="gsb-dau-ten">
-          CuongMini <span className="gsb-huy-hieu">Gia sư bài học</span>
+          CuongMini <span className="gsb-huy-hieu">{chu.giaSuBaiHoc}</span>
         </div>
         <div className="gsb-dau-phu" title={ten}>
-          {asking ? 'Đang soạn câu trả lời…' : ten}
+          {asking ? chu.dangSoanTraLoi : ten}
           {bai.courseCode && !asking ? ` · ${bai.courseCode}` : ''}
         </div>
       </div>
       {coVideo && (
-        <span className="gsb-huy-hieu" title="Gia sư đã đọc lời giảng của video đang phát — hỏi về bất kỳ phút nào">
-          🎬 Đã nghe video
+        <span className="gsb-huy-hieu" title={chu.daNgheVideoTitleRobot}>
+          {chu.daNgheVideo}
         </span>
       )}
       {isAuthed && (
@@ -96,8 +98,8 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
           className="gsb-nut-tron"
           onClick={faq.batMo}
           aria-pressed={faq.mo}
-          title="Câu hỏi thường gặp của bài này"
-          aria-label="Câu hỏi thường gặp"
+          title={chu.faqTitleRobot}
+          aria-label={chu.faq}
         >
           <BookMarked size={14} />{faq.ds?.length ? faq.ds.length : ''}
         </button>
@@ -108,8 +110,8 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
 
   /* Thanh hai thẻ — chỉ khi có phiên luyện quiz. */
   const thanhThe = phien && cauPhien ? (
-    <div className="gsb-goi-y" role="tablist" aria-label="Robot đang hỏi về" style={{ padding: '8px 12px', borderBottom: '1px solid var(--gsb-vien)' }}>
-      {([['cau', `Câu đang luyện · ${cauPhien.soThuTu}/${phien.dsCau.length}`, FileQuestion], ['bai', 'Bài học', BookOpen]] as const).map(([ma, nhan, Icon]) => (
+    <div className="gsb-goi-y" role="tablist" aria-label={chu.robotHoiVe} style={{ padding: '8px 12px', borderBottom: '1px solid var(--gsb-vien)' }}>
+      {([['cau', chu.cauDangLuyen(cauPhien.soThuTu, phien.dsCau.length), FileQuestion], ['bai', chu.baiHoc, BookOpen]] as const).map(([ma, nhan, Icon]) => (
         <button key={ma} type="button" role="tab" aria-selected={the === ma} onClick={() => datThe(ma)}
           style={the === ma ? { borderColor: 'var(--gsb-nhan-vien)', color: 'var(--gsb-nhan)', background: 'var(--gsb-nhan-nhat)' } : undefined}>
           <Icon size={13} /> {nhan}
@@ -137,15 +139,15 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
           {!isAuthed ? (
             <>
               <CuongMiniRobot mood="vay" size={84} />
-              <p style={{ fontSize: 14, color: 'var(--gsb-chu-2)' }}>Đăng nhập để hỏi CuongMini về bài này.</p>
-              <Link href="/login" className="gsb-nut-gui" style={{ width: 'auto', padding: '0 16px', fontSize: 14, fontWeight: 600 }}>Đăng nhập</Link>
+              <p style={{ fontSize: 14, color: 'var(--gsb-chu-2)' }}>{chu.dangNhapDeHoiBai}</p>
+              <Link href="/login" className="gsb-nut-gui" style={{ width: 'auto', padding: '0 16px', fontSize: 14, fontWeight: 600 }}>{chu.dangNhap}</Link>
             </>
           ) : (
             <>
               <Crown size={30} color="#f59e0b" />
-              <p style={{ fontSize: 14, color: 'var(--gsb-chu-2)' }}>Gia sư riêng từng bài là tính năng Pro.</p>
+              <p style={{ fontSize: 14, color: 'var(--gsb-chu-2)' }}>{chu.laTinhNangPro}</p>
               <Link href="/pro" className="gsb-nut-gui" style={{ width: 'auto', padding: '0 16px', fontSize: 14, fontWeight: 700, background: 'linear-gradient(90deg,#f59e0b,#f97316)' }}>
-                Nâng cấp Pro
+                {chu.nangCapPro}
               </Link>
             </>
           )}
@@ -157,7 +159,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
   const hoiDoanDangXem = () => {
     if (!videoBai) return;
     const giay = videoBai.layGiay() ?? 0;
-    datGhim(khoaGiaSu(bai.lessonId), { loai: 'doan', doan: { ...doanQuanhGiay(giay, videoBai.thoiLuong), ten: `Quanh ${moc(giay)}` } });
+    datGhim(khoaGiaSu(bai.lessonId), { loai: 'doan', doan: { ...doanQuanhGiay(giay, videoBai.thoiLuong), ten: chu.quanh(moc(giay)) } });
   };
 
   return (
@@ -168,10 +170,10 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
       {faq.mo && (
         <div className="gsb-faq">
           {faq.dangTai && !faq.ds ? (
-            <p style={{ padding: 14, textAlign: 'center', fontSize: 12, color: 'var(--gsb-chu-3)' }}>Đang tải…</p>
+            <p style={{ padding: 14, textAlign: 'center', fontSize: 12, color: 'var(--gsb-chu-3)' }}>{chu.dangTai}</p>
           ) : !faq.ds?.length ? (
             <p style={{ padding: 14, textAlign: 'center', fontSize: 12, color: 'var(--gsb-chu-3)' }}>
-              Chưa ai hỏi gì ở bài này. Câu bạn hỏi sẽ được lưu lại đây cho người sau.
+              {chu.faqRong}
             </p>
           ) : (
             <>
@@ -184,11 +186,11 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
                         style={{ minWidth: 0, flex: 1, textAlign: 'left', background: 'none', border: 0, cursor: 'pointer', padding: 0 }}>
                         <span style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--gsb-chu)' }}>{f.question}</span>
                         <span style={{ display: 'block', marginTop: 2, fontSize: 11, color: 'var(--gsb-chu-3)' }}>
-                          {f.nguoiHoi} · {new Date(f.createdAt).toLocaleDateString('vi-VN')}{f.lang === 'en' && ' · EN'}{!dangMo && ' · bấm để xem'}
+                          {f.nguoiHoi} · {new Date(f.createdAt).toLocaleDateString(chu.ngay)}{f.lang === 'en' && ' · EN'}{!dangMo && chu.bamXem}
                         </span>
                       </button>
                       {f.cuaToi && (
-                        <button type="button" onClick={() => void faq.xoa(f.id)} aria-label="Xoá câu hỏi này" className="gsb-nut-tron" style={{ height: 24, minWidth: 24 }}>
+                        <button type="button" onClick={() => void faq.xoa(f.id)} aria-label={chu.xoaCau} className="gsb-nut-tron" style={{ height: 24, minWidth: 24 }}>
                           <Trash2 size={12} />
                         </button>
                       )}
@@ -198,7 +200,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
                         <div className="gsb-md gsb-the"><ChatMarkdown content={f.answer} /></div>
                         <div className="gsb-goi-y" style={{ marginTop: 8 }}>
                           <button type="button" onClick={() => { nhoLaiCauCu(f); faq.datMoMuc(null); }}>
-                            <MessageCirclePlus size={13} /> Hỏi tiếp từ câu này
+                            <MessageCirclePlus size={13} /> {chu.hoiTiep}
                           </button>
                         </div>
                       </div>
@@ -209,7 +211,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
               {faq.conNua && (
                 <div className="gsb-goi-y" style={{ justifyContent: 'center', padding: 8 }}>
                   <button type="button" onClick={() => void faq.napThem()} disabled={faq.dangTai}>
-                    {faq.dangTai ? 'Đang tải…' : 'Xem thêm câu cũ hơn'}
+                    {faq.dangTai ? chu.dangTai : chu.xemCuHon}
                   </button>
                 </div>
               )}
@@ -224,22 +226,22 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
             <div className="gsb-chao">
               <CuongMiniRobot size={30} tinh mood="vui" />
               <div className="gsb-chao-the">
-                Chào bạn! Mình là <b>CuongMini</b>, gia sư của bài này. Mình đã đọc nội dung bài
-                {coVideo ? <> và <b>nghe hết lời giảng trong video</b> (có mốc thời gian)</> : null} —
-                hỏi chỗ chưa hiểu, xin ví dụ, nhờ chữa bài, hoặc bấm một gợi ý bên dưới.
+                {chu.chao1}<b>CuongMini</b>{chu.chao2}
+                {coVideo ? <>{chu.chaoVideo1}<b>{chu.chaoVideo2}</b>{chu.chaoVideo3}</> : null}
+                {chu.chao3}
               </div>
             </div>
 
             {videoBai && (
               <>
-                <div className="gsb-nhom-ten">Video đang học</div>
+                <div className="gsb-nhom-ten">{chu.videoDangHoc}</div>
                 <div className="gsb-the-goi-y">
                   <button type="button" disabled={asking} onClick={hoiDoanDangXem}>
-                    <span className="gsb-bieu-tuong">🎯</span> Hỏi đoạn đang xem (±30 giây)
+                    <span className="gsb-bieu-tuong">🎯</span> {chu.hoiDoanDangXem}
                   </button>
                   <button type="button" disabled={asking}
                     onClick={() => void hoi(CAU_TOM_TAT_VIDEO, { cacheKey: KHOA_TOM_TAT_VIDEO, nguCanh: null })}>
-                    <span className="gsb-bieu-tuong">🗂️</span> Tóm tắt video theo từng phần
+                    <span className="gsb-bieu-tuong">🗂️</span> {chu.tomTatVideo}
                   </button>
                 </div>
               </>
@@ -247,7 +249,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
 
             {!!bai.slides?.length && (
               <>
-                <div className="gsb-nhom-ten">Slide của bài</div>
+                <div className="gsb-nhom-ten">{chu.slideCuaBai}</div>
                 <ChonSlide
                   slides={bai.slides}
                   khoa={asking}
@@ -258,14 +260,17 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
               </>
             )}
 
-            <div className="gsb-nhom-ten">Gợi ý</div>
+            <div className="gsb-nhom-ten">{chu.goiYNhom}</div>
             <div className="gsb-the-goi-y">
-              {GOI_Y_GIA_SU.map((gy) => (
-                <button key={gy.key} type="button" disabled={asking}
-                  onClick={() => void hoi(gy.q, { cacheKey: gy.key, nguCanh: null })}>
-                  <span className="gsb-bieu-tuong">{BIEU_TUONG_GOI_Y[gy.key] ?? '✨'}</span> {gy.q}
-                </button>
-              ))}
+              {GOI_Y_GIA_SU.map((gy) => {
+                const q = chu.goiY[gy.key] ?? gy.q;
+                return (
+                  <button key={gy.key} type="button" disabled={asking}
+                    onClick={() => void hoi(q, { cacheKey: gy.key, nguCanh: null })}>
+                    <span className="gsb-bieu-tuong">{BIEU_TUONG_GOI_Y[gy.key] ?? '✨'}</span> {q}
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
@@ -294,7 +299,7 @@ export default function GiaSuTrongRobot({ bai, rong, nutPhai }: { bai: BaiDangHo
         ghim={ghim}
         boGhim={g.boGhim}
         focusKhi={ghim}
-        meo={rong ? <>Enter để gửi · Shift+Enter xuống dòng · phím <b>A</b> mở gia sư, <b>Shift+A</b> hỏi đoạn đang xem</> : undefined}
+        meo={rong ? <>{chu.meo1}<b>A</b>{chu.meo2}<b>Shift+A</b>{chu.meo3}</> : undefined}
       />
     </div>
   );

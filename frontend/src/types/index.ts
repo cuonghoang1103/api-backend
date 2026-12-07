@@ -872,6 +872,8 @@ export interface Track {
   createdAt?: string;
   /** Content bucket: 'NORMAL' (regular library) or 'REMIX' (DJ deck). */
   category?: string;
+  /** Link YouTube gốc của bài đã rút về R2 — để nhận ra link dán vào ô tìm đã có trong thư viện. */
+  publicId?: string;
 }
 
 export interface Playlist {

@@ -2,9 +2,14 @@
 
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Share2, X, Youtube, CloudUpload, Loader2, Keyboard } from 'lucide-react';
 import { useMusicStore } from '@/store/musicStore';
 import { useAuthStore } from '@/store/authStore';
+import { musicApi } from '@/lib/api';
+import { useNhacAdmin, useNhacAdminStore, laBaiYouTube, daLuuR2 } from '@/hooks/useNhacAdmin';
+import type { Track } from '@/types';
 import CyberAudioVisualizer from './CyberAudioVisualizer';
+import ShareTrackModal from './ShareTrackModal';
 
 function isSafeUrl(url: unknown): url is string {
   if (typeof url !== 'string' || !url.trim()) return false;
@@ -24,64 +29,6 @@ const C = {
   border: 'rgba(139,92,246,0.15)',
   progressBg: 'rgba(255,255,255,0.06)',
 };
-
-function MarqueeTitle({
-  text, active, className,
-}: {
-  text: string;
-  active: boolean;
-  className?: string;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLSpanElement>(null);
-  const [isOverflowing, setIsOverflowing] = useState(false);
-
-  useEffect(() => {
-    const check = () => {
-      const t = textRef.current;
-      const c = containerRef.current;
-      if (t && c) {
-        setIsOverflowing(t.scrollWidth > c.clientWidth);
-      }
-    };
-    check();
-    const ro = new ResizeObserver(check);
-    if (containerRef.current) ro.observe(containerRef.current);
-    return () => ro.disconnect();
-  }, [text]);
-
-  return (
-    <div ref={containerRef} className="mb-1 overflow-hidden relative">
-      <span
-        ref={textRef}
-        className={className}
-        style={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
-      >
-        {text}
-      </span>
-      {isOverflowing && active && (
-        <div className="absolute inset-0 flex items-center pointer-events-none overflow-hidden">
-          <style>{`
-            @keyframes marquee-player {
-              0% { transform: translateX(100%); }
-              100% { transform: translateX(-100%); }
-            }
-          `}</style>
-          <div
-            className={className}
-            style={{
-              whiteSpace: 'nowrap',
-              animation: 'marquee-player 6s linear infinite',
-              marginLeft: containerRef.current?.clientWidth,
-            }}
-          >
-            {text}&nbsp;&nbsp;&nbsp;
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 // For YouTube thumbnails: try successively smaller variants until one loads.
 // maxresdefault (1280px) is often absent for older videos; hqdefault (480px)
@@ -239,8 +186,123 @@ function VinylDisc({
 }
 
 function formatTime(t: number) {
-  if (!t || isNaN(t)) return '00:00';
-  return `${Math.floor(t / 60).toString().padStart(2, '0')}:${Math.floor(t % 60).toString().padStart(2, '0')}`;
+  if (!t || isNaN(t) || !Number.isFinite(t)) return '0:00';
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const g = Math.floor(t % 60);
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(g).padStart(2, '0')}` : `${m}:${String(g).padStart(2, '0')}`;
+}
+
+/**
+ * Điền thời lượng THẬT cho bài còn trống (08/12/2026): trình phát biết số giây khi nạp xong
+ * file ⇒ sửa ngay trong store (danh sách hết "trống") và báo máy chủ một lần (máy chủ chỉ ghi
+ * khi cột đang trống). `duration` của store KHÔNG reset khi đổi bài ⇒ chỉ tin số đã ĐỔI sau khi
+ * bài này bắt đầu, và bài đã chạy được > 2 giây.
+ */
+function useDienThoiLuong(currentTrack: Track | null, duration: number, currentTime: number) {
+  const mocRef = useRef<{ id: string | null; dur: number }>({ id: null, dur: 0 });
+  const daBaoRef = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    mocRef.current = { id: currentTrack?.id ?? null, dur: useMusicStore.getState().duration };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentTrack?.id]);
+  useEffect(() => {
+    if (!currentTrack || currentTrack.durationSeconds) return;
+    if (mocRef.current.id !== currentTrack.id || duration === mocRef.current.dur) return;
+    if (!Number.isFinite(duration) || duration < 1 || duration > 36000 || currentTime < 2) return;
+    const giay = Math.round(duration);
+    const chu = formatTime(giay);
+    const id = currentTrack.id;
+    useMusicStore.setState((s) => {
+      const va = (t: Track) => (t.id === id ? { ...t, durationSeconds: giay, duration: chu } : t);
+      return { tracks: s.tracks.map(va), allTracks: s.allTracks.map(va), queue: s.queue.map(va) };
+    });
+    const so = Number(id);
+    if (Number.isFinite(so) && so > 0 && useAuthStore.getState().isAuthenticated && !daBaoRef.current.has(id)) {
+      daBaoRef.current.add(id);
+      musicApi.baoThoiLuong(so, giay).catch(() => { /* không quan trọng — lần phát sau báo lại */ });
+    }
+  }, [currentTrack, duration, currentTime]);
+}
+
+/** "Tiếp theo": hàng đợi người dùng xếp trước, rồi các bài kế trong danh sách (khi không trộn). */
+function TiepTheo() {
+  const manualQueue = useMusicStore((s) => s.manualQueue);
+  const tracks = useMusicStore((s) => s.tracks);
+  const currentIndex = useMusicStore((s) => s.currentIndex);
+  const isShuffled = useMusicStore((s) => s.isShuffled);
+  const repeatMode = useMusicStore((s) => s.repeatMode);
+  const removeFromManualQueue = useMusicStore((s) => s.removeFromManualQueue);
+
+  const hang = Array.isArray(manualQueue) ? manualQueue : [];
+  const ke: Track[] = [];
+  if (!isShuffled && tracks.length > 0) {
+    for (let i = 1; ke.length + hang.length < 5 && i < tracks.length; i++) {
+      const j = currentIndex + i;
+      if (j >= tracks.length && repeatMode !== 'all') break;
+      ke.push(tracks[j % tracks.length]);
+    }
+  }
+  if (hang.length === 0 && ke.length === 0) return null;
+
+  const dong = (t: Track, trongHang: boolean, i: number) => (
+    <li key={`${trongHang ? 'q' : 'k'}-${t.id}-${i}`} className="group flex items-center gap-2.5 py-1.5">
+      <button
+        type="button"
+        className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+        onClick={() => {
+          const st = useMusicStore.getState();
+          if (trongHang) st.removeFromManualQueue(t.id);
+          const idx = st.tracks.findIndex((x) => x.id === t.id);
+          if (idx >= 0) st.playTrackAtIndex(idx); else st.playTrack(t);
+        }}
+        title={`Phát ngay: ${t.title}`}
+      >
+        <span className="h-8 w-8 shrink-0 overflow-hidden rounded-md bg-white/5">
+          {isSafeUrl(t.coverImage) && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={t.coverImage}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover"
+              onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+            />
+          )}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-xs font-semibold" style={{ color: C.text }}>{t.title}</span>
+          <span className="block truncate text-[11px]" style={{ color: C.textMuted }}>{t.artist}</span>
+        </span>
+      </button>
+      {trongHang ? (
+        <button
+          type="button"
+          className="rounded p-1 opacity-60 hover:bg-white/10 hover:opacity-100"
+          style={{ color: C.textSecondary }}
+          onClick={() => removeFromManualQueue(t.id)}
+          aria-label={`Bỏ “${t.title}” khỏi hàng đợi`}
+          title="Bỏ khỏi hàng đợi"
+        >
+          <X className="h-3.5 w-3.5" aria-hidden />
+        </button>
+      ) : t.duration ? (
+        <span className="text-[11px] tabular-nums" style={{ color: C.textMuted }}>{t.duration}</span>
+      ) : null}
+    </li>
+  );
+
+  return (
+    <div className="nhac-tiep-theo mt-5 pt-4">
+      <p className="mb-1 text-[11px] font-bold uppercase tracking-wider" style={{ color: C.secondary }}>
+        Tiếp theo{hang.length > 0 ? ` · ${hang.length} bài trong hàng đợi` : ''}
+      </p>
+      <ul>
+        {hang.slice(0, 5).map((t, i) => dong(t, true, i))}
+        {ke.map((t, i) => dong(t, false, i))}
+      </ul>
+    </div>
+  );
 }
 
 export default function CyberPlayer() {
@@ -253,8 +315,11 @@ export default function CyberPlayer() {
   const progressRef = useRef<HTMLDivElement>(null);
   const volumeRef = useRef<HTMLDivElement>(null);
   const [showVolume, setShowVolume] = useState(false);
-  const [hoveredTitle, setHoveredTitle] = useState(false);
   const [showVolumeValue, setShowVolumeValue] = useState(false);
+  const [showShare, setShowShare] = useState(false);
+  const { laAdmin, luuVeR2 } = useNhacAdmin();
+  const viec = useNhacAdminStore((s) => s.viec);
+  useDienThoiLuong(currentTrack, duration, currentTime);
   const prevTrackRef = useRef<string | null>(null);
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
@@ -276,9 +341,6 @@ export default function CyberPlayer() {
     }).catch(() => { /* ignore */ });
   }, [currentTrack, isPlaying]);
 
-  const RepeatIcon = repeatMode === 'one'
-    ? () => <span className="text-[8px] font-bold absolute -top-0.5 -right-0.5" style={{ color: C.primary }}>1</span>
-    : () => null;
 
   const handleProgressClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!progressRef.current || !duration) return;
@@ -367,8 +429,11 @@ export default function CyberPlayer() {
                 <circle cx="18" cy="16" r="3" />
               </svg>
             </div>
-            <p className="text-sm font-mono" style={{ color: C.textMuted }}>
-              No signal — select a track to initiate
+            <p className="text-sm font-semibold" style={{ color: C.textSecondary }}>
+              Chưa phát bài nào
+            </p>
+            <p className="mt-1 max-w-xs text-xs leading-relaxed" style={{ color: C.textMuted }}>
+              Chọn một bài trong danh sách, hoặc dán link YouTube vào ô tìm phía trên để nghe ngay.
             </p>
           </motion.div>
         </div>
@@ -408,37 +473,66 @@ export default function CyberPlayer() {
               : { scale: 1, opacity: 0.4 }}
             transition={{ duration: 1.5, repeat: Infinity }}
           />
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest" style={{ color: C.primary }}>
-            NOW_PLAYING
+          <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: C.primary }}>
+            {isPlaying ? 'Đang phát' : 'Tạm dừng'}
           </span>
+          <button
+            type="button"
+            onClick={() => setShowShare(true)}
+            className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors hover:bg-white/10"
+            style={{ color: C.textSecondary, border: `1px solid ${C.border}` }}
+            title="Chia sẻ bài này lên bảng tin hoặc tin nhắn"
+          >
+            <Share2 className="h-3.5 w-3.5" aria-hidden /> Chia sẻ
+          </button>
         </div>
 
         {/* Disc + Info */}
-        <div className="flex gap-5 items-center mb-6">
+        <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-center mb-6 text-center sm:text-left">
           <VinylDisc coverImage={currentTrack.coverImage} title={currentTrack.title} isPlaying={isPlaying} />
 
           <div className="flex-1 min-w-0">
-            <MarqueeTitle
-              text={currentTrack.title}
-              active={hoveredTitle}
-              className="text-lg md:text-xl font-bold font-mono text-text-primary"
-            />
-            <p className="text-sm font-mono truncate" style={{ color: C.textSecondary }}>
+            <h3
+              className="nhac-ten-2-dong text-lg md:text-xl font-bold leading-snug"
+              style={{ color: C.text }}
+              title={currentTrack.title}
+            >
+              {currentTrack.title}
+            </h3>
+            <p className="mt-0.5 text-sm truncate" style={{ color: C.textSecondary }} title={currentTrack.artist}>
               {currentTrack.artist}
             </p>
 
-            {/* Tags */}
-            <div className="flex items-center gap-2 mt-2">
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-mono" style={{
-                background: `${C.primary}15`, border: `1px solid ${C.border}`, color: C.primary,
-              }}>
-                NEURAL
-              </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-mono" style={{
-                background: `${C.secondary}15`, border: '1px solid rgba(6,182,212,0.15)', color: C.secondary,
-              }}>
-                CHILL
-              </span>
+            {/* Nhãn THẬT thay cho "NEURAL / CHILL" cố định: nguồn phát + thời lượng */}
+            <div className="flex flex-wrap items-center gap-1.5 mt-2">
+              {laBaiYouTube(currentTrack) ? (
+                <span className="nhac-chip nhac-chip-yt" title="Phát qua YouTube — điện thoại khoá màn hình sẽ dừng">
+                  <Youtube className="h-3 w-3" aria-hidden /> YouTube
+                </span>
+              ) : daLuuR2(currentTrack) ? (
+                <span className="nhac-chip nhac-chip-r2" title="Tệp nằm trên máy chủ — nghe nền, khoá màn hình được">
+                  Máy chủ · nghe nền được
+                </span>
+              ) : null}
+              {(currentTrack.duration || duration > 0) && (
+                <span className="nhac-chip" style={{ background: 'rgba(139,92,246,0.14)', color: '#c4b5fd' }}>
+                  {currentTrack.duration || formatTime(duration)}
+                </span>
+              )}
+              {laAdmin && laBaiYouTube(currentTrack) && (
+                <button
+                  type="button"
+                  className="nhac-nut-nho nhac-nut-r2"
+                  disabled={!!viec}
+                  onClick={() => void luuVeR2(currentTrack)}
+                  title="Tải bài này về máy chủ (R2) — lần phát sau nghe nền được"
+                >
+                  {viec?.khoa === String(currentTrack.id)
+                    ? <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
+                    : <CloudUpload className="h-3 w-3" aria-hidden />}
+                  {viec?.khoa === String(currentTrack.id) ? 'Đang lưu…' : 'Lưu về R2'}
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -457,8 +551,14 @@ export default function CyberPlayer() {
             onPointerMove={handleProgressPointerMove}
             onPointerUp={handleProgressPointerUp}
             onPointerCancel={handleProgressPointerUp}
-            className="relative h-1.5 rounded-full cursor-crosshair group touch-none select-none"
+            className="relative h-1.5 rounded-full cursor-pointer group touch-none select-none"
             style={{ background: C.progressBg }}
+            role="slider"
+            aria-label="Vị trí bài hát"
+            aria-valuemin={0}
+            aria-valuemax={Math.round(duration) || 0}
+            aria-valuenow={Math.round(currentTime) || 0}
+            aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
           >
             {/* Glow under progress */}
             <div
@@ -506,7 +606,9 @@ export default function CyberPlayer() {
               onClick={toggleShuffle}
               className="p-2.5 rounded-xl transition-all relative"
               style={{ color: isShuffled ? C.primary : C.textMuted, background: isShuffled ? `${C.primary}15` : 'transparent' }}
-              title="Smart Shuffle"
+              title={isShuffled ? 'Tắt trộn bài' : 'Trộn bài'}
+              aria-label="Trộn bài"
+              aria-pressed={isShuffled}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="16 3 21 3 21 8" />
@@ -522,7 +624,8 @@ export default function CyberPlayer() {
               onClick={cycleRepeat}
               className="p-2.5 rounded-xl transition-all relative"
               style={{ color: repeatMode !== 'none' ? C.primary : C.textMuted, background: repeatMode !== 'none' ? `${C.primary}15` : 'transparent' }}
-              title="Repeat"
+              title={repeatMode === 'one' ? 'Đang lặp 1 bài' : repeatMode === 'all' ? 'Đang lặp cả danh sách' : 'Lặp lại'}
+              aria-label="Chế độ lặp"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="17 1 21 5 17 9" />
@@ -544,7 +647,8 @@ export default function CyberPlayer() {
               onClick={previous}
               className="p-3 rounded-xl transition-all"
               style={{ color: C.text }}
-              title="Previous"
+              title="Bài trước (Shift+P)"
+              aria-label="Bài trước"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="19 20 9 12 19 4 19 20" />
@@ -560,7 +664,8 @@ export default function CyberPlayer() {
                 background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`,
                 boxShadow: `0 0 40px ${C.glow}`,
               }}
-              title={isPlaying ? 'Pause' : 'Play'}
+              title={isPlaying ? 'Tạm dừng (Space)' : 'Phát (Space)'}
+              aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
             >
               <AnimatePresence mode="wait">
                 {isPlaying ? (
@@ -589,7 +694,8 @@ export default function CyberPlayer() {
               onClick={next}
               className="p-3 rounded-xl transition-all"
               style={{ color: C.text }}
-              title="Next"
+              title="Bài sau (Shift+N)"
+              aria-label="Bài sau"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="5 4 15 12 5 20 5 4" />
@@ -608,7 +714,8 @@ export default function CyberPlayer() {
               onMouseLeave={() => setShowVolume(false)}
               className="p-2.5 rounded-xl transition-all"
               style={{ color: C.textMuted }}
-              title="Volume"
+              title={isMuted ? 'Bật tiếng (M)' : 'Tắt tiếng (M)'}
+              aria-label="Âm lượng"
             >
               {isMuted || volume === 0 ? (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -673,23 +780,24 @@ export default function CyberPlayer() {
           </div>
         </div>
 
-        {/* Status bar */}
-        <div className="text-center mt-4 flex items-center justify-center gap-3">
-          <span className="text-[10px] font-mono" style={{ color: C.textMuted }}>
-            SYS://AUDIO.MATRIX.v2.0
-          </span>
-          <span style={{ color: C.textMuted, opacity: 0.3 }}>|</span>
-          <span className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full" style={{
-              background: isPlaying ? '#4ade80' : C.textMuted,
-              boxShadow: isPlaying ? '0 0 6px #4ade80' : 'none',
-            }} />
-            <span className="text-[10px] font-mono" style={{ color: isPlaying ? '#4ade80' : C.textMuted }}>
-              {isPlaying ? 'PLAYING' : 'IDLE'}
-            </span>
-          </span>
+        {/* Tiếp theo + gợi ý phím tắt */}
+        <TiepTheo />
+        <div className="mt-4 flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('nhac:phim-tat'))}
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] transition-colors hover:bg-white/5"
+            style={{ color: C.textMuted }}
+          >
+            <Keyboard className="h-3.5 w-3.5" aria-hidden /> Phím tắt (?)
+          </button>
         </div>
       </div>
+      <ShareTrackModal
+        open={showShare}
+        onClose={() => setShowShare(false)}
+        item={{ kind: 'track', title: currentTrack.title, artist: currentTrack.artist, audioUrl: currentTrack.audioUrl }}
+      />
     </motion.div>
   );
 }

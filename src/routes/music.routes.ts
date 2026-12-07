@@ -42,6 +42,7 @@ import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import type { ApiResponse } from '../types/index.js';
 import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
+import { layIdVideoYouTube, layIdPlaylistYouTube } from '../utils/linkYouTube.js';
 
 const router = Router();
 
@@ -521,10 +522,15 @@ router.post(
 // ════════════════════════════════════════════════════════════════
 // PUT /api/v1/music/tracks/:id
 // Update track metadata
+//
+// ⛔ CHỈ ADMIN (08/12/2026). Trước đó chỉ có `authenticate` ⇒ bất kỳ tài khoản nào
+// gửi `{ active: false }` là "xoá" được bài của thư viện DÙNG CHUNG (cùng lỗ hổng
+// DELETE đã vá 05/09), hoặc đổi tên/ảnh bìa bài người khác. Chỉ trang /admin/music gọi.
 // ════════════════════════════════════════════════════════════════
 router.put(
   '/tracks/:id',
   authenticate,
+  requireRole('ADMIN'),
   async (req: any, res: Response<ApiResponse>, next) => {
     try {
       const id = parseInt(req.params.id, 10);
@@ -617,6 +623,67 @@ const RUT_TOI_DA_GIAY = 20 * 60;
 const RUT_LUOT_NGAY = 20;
 const daRut = new Map<string, number>();
 
+/** BigInt → number cho JSON (fileSize/playCount/…); bỏ quan hệ playlists nặng. */
+function serializeTrack(raw: unknown): Record<string, unknown> {
+  const t: Record<string, unknown> = { ...(raw as Record<string, unknown>) };
+  for (const k of ['id', 'fileSize', 'durationSeconds', 'playCount', 'uploadedBy']) {
+    if (t[k] !== undefined && t[k] !== null) t[k] = Number(t[k]);
+  }
+  delete t.playlists;
+  return t;
+}
+
+/**
+ * Rút âm thanh một dòng YouTube về R2 — DÙNG CHUNG cho `download-audio` (mọi tài khoản,
+ * trần lượt/ngày nằm ở route) và `admin/tracks/:id/luu-r2` (trang /music, chỉ ADMIN).
+ * Bài đã có bản R2 ⇒ trả luôn (`daCo: true`), không rút lại.
+ */
+async function rutBaiVeR2(id: number, userId: number | undefined): Promise<{ track: Record<string, unknown>; daCo: boolean }> {
+  const track = (await musicService.getTrackById(id, true)) as {
+    audioUrl?: string | null;
+    localPath?: string | null;
+    coverImage?: string | null;
+    durationSeconds?: number | null;
+  };
+
+  // Already backed by an R2 object → nothing to do (idempotent).
+  if (track.localPath && !track.localPath.startsWith('http')) {
+    return { track: serializeTrack(track), daCo: true };
+  }
+
+  // For a YouTube track, getTrackById returns audioUrl = the YouTube
+  // watch URL (buildAudioUrl passes it through when set).
+  const youtubeUrl = track.audioUrl || '';
+  const thoiLuong = Number(track.durationSeconds) || 0;
+  if (thoiLuong > RUT_TOI_DA_GIAY) {
+    throw new AppError(`Bài dài ${Math.round(thoiLuong / 60)} phút — chỉ rút được bài dưới ${RUT_TOI_DA_GIAY / 60} phút (≤ 30 MB).`, 413, 'TOO_LONG');
+  }
+
+  const { extractYoutubeAudioToR2, downloadImageToR2, YoutubeAudioError } = await import(
+    '../services/youtubeAudio.service.js'
+  );
+  try {
+    const { key, size } = await extractYoutubeAudioToR2(youtubeUrl, { userId, maxBytes: RUT_TOI_DA_BYTE });
+
+    // Also copy the cover to R2 when it's still a YouTube thumbnail, so
+    // the track is fully self-contained (cover never breaks if YouTube
+    // removes the video). Best-effort — audio already succeeded.
+    let coverUrl: string | null = null;
+    const cover = track.coverImage || '';
+    if (/ytimg\.com|ggpht\.com|youtube\.com/.test(cover)) {
+      coverUrl = await downloadImageToR2(cover, { userId });
+    }
+
+    const updated = await musicService.markTrackDownloaded(id, key, size, coverUrl, youtubeUrl);
+    return { track: serializeTrack(updated), daCo: false };
+  } catch (e) {
+    if (e instanceof YoutubeAudioError) {
+      throw new AppError(e.message, e.status, e.code);
+    }
+    throw e;
+  }
+}
+
 router.post(
   '/tracks/:id/download-audio',
   authenticate,
@@ -631,59 +698,162 @@ router.post(
       if (!laAdmin && (daRut.get(khoaNgay) ?? 0) >= RUT_LUOT_NGAY) {
         throw new AppError(`Hôm nay bạn đã rút ${RUT_LUOT_NGAY} bài — mai rút tiếp nhé.`, 429, 'EXTRACT_DAILY_LIMIT');
       }
-
-      const track = (await musicService.getTrackById(id, true)) as {
-        audioUrl?: string | null;
-        localPath?: string | null;
-        coverImage?: string | null;
-      };
-
-      // Already backed by an R2 object → nothing to do (idempotent).
-      if (track.localPath && !track.localPath.startsWith('http')) {
-        res.json({ success: true, message: 'Đã tải về site rồi', data: track });
+      const kq = await rutBaiVeR2(id, req.user?.userId);
+      if (kq.daCo) {
+        res.json({ success: true, message: 'Đã tải về site rồi', data: kq.track });
         return;
       }
+      if (!laAdmin) { daRut.set(khoaNgay, (daRut.get(khoaNgay) ?? 0) + 1); if (daRut.size > 5000) daRut.clear(); }
+      res.json({ success: true, message: 'Đã tải nhạc về site', data: kq.track });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-      // For a YouTube track, getTrackById returns audioUrl = the YouTube
-      // watch URL (buildAudioUrl passes it through when set).
-      const youtubeUrl = track.audioUrl || '';
-      const thoiLuong = Number((track as { durationSeconds?: number | null }).durationSeconds) || 0;
-      if (thoiLuong > RUT_TOI_DA_GIAY) {
-        throw new AppError(`Bài dài ${Math.round(thoiLuong / 60)} phút — chỉ rút được bài dưới ${RUT_TOI_DA_GIAY / 60} phút (≤ 30 MB).`, 413, 'TOO_LONG');
+// ════════════════════════════════════════════════════════════════
+// Thao tác ADMIN ngay trên trang /music (08/12/2026)
+// ────────────────────────────────────────────────────────────────
+// Trước đây "lưu về R2" / thêm bài từ link phải qua /admin/music. Hai tuyến dưới
+// đây cho trang /music làm thẳng, và quyền nằm ở MÁY CHỦ: `requireRole('ADMIN')`
+// (đọc lại vai trò từ DB + step-up MFA admin — web tự bật hộp nhập mã khi 403
+// MFA_REQUIRED). Ẩn nút ở giao diện chỉ là lớp phụ. Xoá bài dùng tuyến có sẵn
+// `DELETE /tracks/:id` (cũng requireRole('ADMIN')).
+// ════════════════════════════════════════════════════════════════
+
+/** POST /api/v1/music/admin/tracks/:id/luu-r2 — rút bài YouTube đã có trong thư viện về R2. */
+router.post(
+  '/admin/tracks/:id/luu-r2',
+  authenticate,
+  requireRole('ADMIN'),
+  async (req: any, res: Response<ApiResponse>, next) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id) || id <= 0) throw new AppError('Invalid track ID', 400, 'INVALID_ID');
+      const kq = await rutBaiVeR2(id, req.user?.userId);
+      res.json({ success: true, message: kq.daCo ? 'Bài đã có bản trên R2' : 'Đã lưu bài về R2', data: kq });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+/**
+ * POST /api/v1/music/admin/tracks/tu-youtube — thêm bài từ một video YouTube (thường là
+ * link vừa dán vào ô tìm) rồi, mặc định, rút luôn về R2.
+ * body { videoId | url, title?, artist?, durationSeconds?, luuR2? = true }
+ * Bài đã có (so theo mã video, kể cả bài đã rút — link gốc nằm ở `publicId`) ⇒ dùng lại dòng cũ.
+ * Thêm được mà rút R2 hỏng ⇒ vẫn 2xx với `daLuuR2: false` + `loiR2` (bài đã vào thư viện,
+ * nghe qua YouTube được; bấm "Lưu về R2" lại sau).
+ */
+router.post(
+  '/admin/tracks/tu-youtube',
+  authenticate,
+  requireRole('ADMIN'),
+  async (req: any, res: Response<ApiResponse>, next) => {
+    try {
+      const b = (req.body ?? {}) as {
+        videoId?: string; url?: string; title?: string; artist?: string;
+        durationSeconds?: number; luuR2?: boolean;
+      };
+      const videoId = (typeof b.videoId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(b.videoId))
+        ? b.videoId
+        : layIdVideoYouTube(String(b.url ?? ''));
+      if (!videoId) throw new AppError('Link/mã video YouTube không hợp lệ', 400, 'INVALID_YOUTUBE_URL');
+      const audioUrl = `https://www.youtube.com/watch?v=${videoId}`;
+
+      let taoMoi = false;
+      let row = (await musicService.getTrackByAudioUrl(audioUrl)) as { id: number | bigint } | null;
+      if (!row) {
+        let title = typeof b.title === 'string' ? b.title.trim() : '';
+        let artist = typeof b.artist === 'string' ? b.artist.trim() : '';
+        let durationSeconds = typeof b.durationSeconds === 'number' && Number.isFinite(b.durationSeconds) && b.durationSeconds > 0
+          ? Math.floor(b.durationSeconds) : 0;
+        // Thiếu tên/thời lượng ⇒ hỏi YouTube (nếu có khoá API); không có khoá vẫn thêm được với tên tạm.
+        if ((!title || !durationSeconds) && config.youtubeApiKey) {
+          const u = new URL('https://www.googleapis.com/youtube/v3/videos');
+          u.searchParams.set('part', 'snippet,contentDetails');
+          u.searchParams.set('id', videoId);
+          u.searchParams.set('key', config.youtubeApiKey);
+          const r = await fetch(u.toString()).catch(() => null);
+          if (r?.ok) {
+            const d = (await r.json()) as { items?: Array<{ snippet: { title: string; channelTitle: string }; contentDetails?: { duration?: string } }> };
+            const v = d.items?.[0];
+            if (!v) throw new AppError('Không tìm thấy video này trên YouTube (riêng tư hoặc đã xoá)', 404, 'VIDEO_NOT_FOUND');
+            const kq = ketQuaYouTube(videoId, v.snippet.title, v.snippet.channelTitle, parseYouTubeDuration(v.contentDetails?.duration || ''));
+            if (!title) { title = kq.title; artist = artist || kq.artist; }
+            if (!durationSeconds) durationSeconds = kq.durationSeconds;
+          }
+        }
+        row = (await musicService.createTrack({
+          title: (title || `YouTube ${videoId}`).slice(0, 255),
+          artist: (artist || 'YouTube').slice(0, 255),
+          audioUrl,
+          coverImage: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+          durationSeconds: durationSeconds || undefined,
+        })) as { id: number | bigint };
+        taoMoi = true;
       }
+      const id = Number(row.id);
+      const ma = taoMoi ? 201 : 200;
 
-      const { extractYoutubeAudioToR2, downloadImageToR2, YoutubeAudioError } = await import(
-        '../services/youtubeAudio.service.js'
-      );
-      try {
-        const { key, size } = await extractYoutubeAudioToR2(youtubeUrl, {
-          userId: req.user?.userId,
-          maxBytes: RUT_TOI_DA_BYTE,
+      if (b.luuR2 === false) {
+        res.status(ma).json({
+          success: true,
+          message: taoMoi ? 'Đã thêm vào thư viện' : 'Bài đã có trong thư viện',
+          data: { track: serializeTrack(await musicService.getTrackById(id, true)), taoMoi, daLuuR2: false },
         });
-        if (!laAdmin) { daRut.set(khoaNgay, (daRut.get(khoaNgay) ?? 0) + 1); if (daRut.size > 5000) daRut.clear(); }
-
-        // Also copy the cover to R2 when it's still a YouTube thumbnail, so
-        // the track is fully self-contained (cover never breaks if YouTube
-        // removes the video). Best-effort — audio already succeeded.
-        let coverUrl: string | null = null;
-        const cover = track.coverImage || '';
-        if (/ytimg\.com|ggpht\.com|youtube\.com/.test(cover)) {
-          coverUrl = await downloadImageToR2(cover, { userId: req.user?.userId });
-        }
-
-        const updated = await musicService.markTrackDownloaded(id, key, size, coverUrl, youtubeUrl);
-        res.json({ success: true, message: 'Đã tải nhạc về site', data: updated });
+        return;
+      }
+      try {
+        const kq = await rutBaiVeR2(id, req.user?.userId);
+        res.status(ma).json({
+          success: true,
+          message: kq.daCo ? 'Bài đã có trong thư viện (đã ở R2)' : 'Đã thêm và lưu bài về R2',
+          data: { track: kq.track, taoMoi, daLuuR2: true },
+        });
       } catch (e) {
-        if (e instanceof YoutubeAudioError) {
-          throw new AppError(e.message, e.status, e.code);
-        }
-        throw e;
+        const loiR2 = e instanceof Error ? e.message : String(e);
+        logger.warn('[music] tu-youtube: thêm được nhưng rút R2 hỏng', { id, loiR2 });
+        res.status(ma).json({
+          success: true,
+          message: 'Đã thêm vào thư viện nhưng chưa lưu được về R2',
+          data: { track: serializeTrack(await musicService.getTrackById(id, true)), taoMoi, daLuuR2: false, loiR2 },
+        });
       }
     } catch (error) {
       next(error);
     }
   },
 );
+
+// ════════════════════════════════════════════════════════════════
+// PATCH /api/v1/music/tracks/:id/duration — điền thời lượng THẬT cho bài còn trống (08/12/2026)
+// ────────────────────────────────────────────────────────────────
+// Vài bài tải lên không kèm thời lượng ⇒ danh sách hiện "0:00". Trình phát biết thời
+// lượng thật khi nạp xong file nên báo về đây. CHỈ điền khi cột đang trống/0 — không ai
+// sửa được thời lượng đã có, nên mọi tài khoản đã đăng nhập gọi được (cùng mức với gán
+// nhãn ngôn ngữ). Giới hạn 1 giây … 10 giờ.
+// ════════════════════════════════════════════════════════════════
+router.patch(
+  '/tracks/:id/duration',
+  authenticate,
+  async (req: any, res: Response<ApiResponse>, next) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      if (isNaN(id) || id <= 0) throw new AppError('Invalid track ID', 400, 'INVALID_ID');
+      const giay = Math.round(Number(req.body?.durationSeconds));
+      if (!Number.isFinite(giay) || giay < 1 || giay > 36000) {
+        throw new AppError('durationSeconds phải trong khoảng 1 … 36000', 400, 'INVALID_DURATION');
+      }
+      const capNhat = await musicService.dienThoiLuongNeuTrong(id, giay);
+      res.json({ success: true, data: { id, durationSeconds: giay, capNhat } });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 
 // ════════════════════════════════════════════════════════════════
 // PATCH /api/v1/music/tracks/:id/language — gán loại Nhạc Việt / Anh / Trung (05/10/2026)
@@ -1413,6 +1583,50 @@ async function handleYouTubeSearch(
       return;
     }
 
+    /* Dán link DANH SÁCH PHÁT (`youtube.com/playlist?list=…`, 08/12/2026): trả tối đa 50
+       bài đầu của danh sách, cùng hình dạng kết quả tìm. Bài riêng tư/đã xoá bị bỏ (không
+       có `videoOwnerChannelTitle`). Tốn 2 đơn vị quota (playlistItems + videos). */
+    const idDanhSach = layIdPlaylistYouTube(query);
+    if (idDanhSach) {
+      const u = new URL('https://www.googleapis.com/youtube/v3/playlistItems');
+      u.searchParams.set('part', 'snippet,contentDetails');
+      u.searchParams.set('playlistId', idDanhSach);
+      u.searchParams.set('maxResults', '50');
+      u.searchParams.set('key', apiKey);
+      const r = await fetch(u.toString());
+      if (r.status === 404) { res.json({ success: true, data: [] }); return; }
+      if (!r.ok) {
+        logger.error('YouTube playlist-by-link API error', { body: await r.text() });
+        throw new AppError('YouTube lookup failed', 502, 'YOUTUBE_ERROR');
+      }
+      const d = (await r.json()) as {
+        items?: Array<{ snippet?: { title?: string; videoOwnerChannelTitle?: string }; contentDetails?: { videoId?: string } }>;
+      };
+      const muc = (d.items ?? []).filter((it) => it.contentDetails?.videoId && it.snippet?.videoOwnerChannelTitle);
+      const thoiLuong: Record<string, number> = {};
+      if (muc.length > 0) {
+        const v = new URL('https://www.googleapis.com/youtube/v3/videos');
+        v.searchParams.set('part', 'contentDetails');
+        v.searchParams.set('id', muc.map((it) => it.contentDetails!.videoId).join(','));
+        v.searchParams.set('key', apiKey);
+        const rv = await fetch(v.toString());
+        if (rv.ok) {
+          const dv = (await rv.json()) as { items?: Array<{ id: string; contentDetails?: { duration?: string } }> };
+          for (const it of dv.items ?? []) thoiLuong[it.id] = parseYouTubeDuration(it.contentDetails?.duration || '');
+        }
+      }
+      res.json({
+        success: true,
+        data: muc.map((it) => {
+          const vid = it.contentDetails!.videoId!;
+          // Kênh "Ca sĩ - Topic" của YouTube Music: bỏ đuôi " - Topic" cho tên ca sĩ gọn.
+          const kenh = (it.snippet!.videoOwnerChannelTitle || '').replace(/\s+-\s+Topic$/i, '');
+          return ketQuaYouTube(vid, it.snippet!.title || '', kenh, thoiLuong[vid] ?? 0);
+        }),
+      });
+      return;
+    }
+
     // Step 1: Search YouTube for the music video
     const searchUrl = new URL('https://www.googleapis.com/youtube/v3/search');
     searchUrl.searchParams.set('part', 'snippet');
@@ -1497,22 +1711,8 @@ async function handleYouTubeSearch(
 
 
 
-/**
- * Lấy mã video (11 ký tự) từ một link YouTube bất kỳ người dùng dán vào:
- * watch?v=, youtu.be/, shorts/, live/, embed/, music.youtube.com, m.youtube.com,
- * kể cả đuôi `?si=…&t=…`. Không phải link YouTube ⇒ null (tìm theo từ khoá như cũ).
- */
-export function layIdVideoYouTube(q: string): string | null {
-  let u: URL;
-  try { u = new URL(/^https?:\/\//i.test(q) ? q : `https://${q}`); } catch { return null; }
-  const host = u.hostname.replace(/^(www|m|music)\./, '');
-  const hopLe = (id: string | null | undefined) => (id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null);
-  if (host === 'youtu.be') return hopLe(u.pathname.split('/')[1]);
-  if (host !== 'youtube.com' && host !== 'youtube-nocookie.com') return null;
-  if (u.pathname === '/watch') return hopLe(u.searchParams.get('v'));
-  const m = /^\/(?:shorts|live|embed|v)\/([^/?#]+)/.exec(u.pathname);
-  return hopLe(m?.[1]);
-}
+/* layIdVideoYouTube / layIdPlaylistYouTube sống ở utils/linkYouTube.ts (hàm thuần, có test chung với web). */
+export { layIdVideoYouTube };
 
 /** Một dòng kết quả YouTube — tách "Ca sĩ - Tên bài" và bỏ đuôi "(Official Video)"… */
 function ketQuaYouTube(videoId: string, rawTitle: string, channelTitle: string | undefined, durationSeconds: number) {

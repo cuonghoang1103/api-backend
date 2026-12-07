@@ -407,6 +407,9 @@ export class MusicService {
           category: true,
           // Nhãn Nhạc Việt / Anh / Trung (05/10/2026) — thiếu dòng này thì app chỉ thấy phần tự đoán.
           language: true,
+          // Bài YouTube đã rút về R2 giữ link gốc ở đây (markTrackDownloaded) — web dùng để
+          // nhận ra "link bạn dán đã có trong thư viện" (08/12/2026). Chỉ là link YouTube công khai.
+          publicId: true,
           createdAt: true,
         },
       }),
@@ -421,6 +424,8 @@ export class MusicService {
     const data = (tracks as Array<Record<string, unknown>>).map((t) => ({
       ...t,
       audioUrl: buildAudioUrl(t.audioUrl as string | null, t.localPath as string | null),
+      // Chỉ lộ link YouTube gốc; mã Cloudinary cũ (nếu còn) thì bỏ.
+      publicId: typeof t.publicId === 'string' && /youtube\.com|youtu\.be/.test(t.publicId) ? t.publicId : null,
     }));
 
     return {
@@ -902,6 +907,16 @@ export class MusicService {
   // ─── Loại theo ngôn ngữ (Nhạc Việt / Anh / Trung) ─────────
   async setTrackLanguage(id: number, language: 'vi' | 'en' | 'zh' | null): Promise<void> {
     await prisma.musicTrack.update({ where: { id }, data: { language } });
+  }
+
+  // ─── Điền thời lượng thật khi cột đang trống (08/12/2026) ─
+  /** Chỉ ghi khi `durationSeconds` là null/0 — không bao giờ đè số đã có. Trả true nếu đã ghi. */
+  async dienThoiLuongNeuTrong(id: number, giay: number): Promise<boolean> {
+    const kq = await prisma.musicTrack.updateMany({
+      where: { id, OR: [{ durationSeconds: null }, { durationSeconds: 0 }] },
+      data: { durationSeconds: giay },
+    });
+    return kq.count > 0;
   }
 
   // ─── Gỡ bản âm thanh trên R2 (05/10/2026) ────────────────

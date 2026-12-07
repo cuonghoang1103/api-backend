@@ -57,11 +57,11 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setError('Chi duoc upload anh');
+      setError('Chỉ nhận tệp ảnh');
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setError('Anh qua lon (toi da 5MB)');
+      setError('Ảnh quá lớn (tối đa 5 MB)');
       return;
     }
     setCoverFile(file);
@@ -71,7 +71,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
 
   const handleCreate = async () => {
     if (!name.trim()) {
-      setError('Vui long nhap ten playlist');
+      setError('Vui lòng nhập tên playlist');
       return;
     }
     setCreating(true);
@@ -109,7 +109,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
       }
     } catch (err: unknown) {
       const e = err as { message?: string; status?: number };
-      const msg = e?.message || 'Loi tao playlist';
+      const msg = e?.message || 'Chưa tạo được playlist';
       setError(msg);
       // If 401 → re-prompt login
       if (e?.status === 401) {
@@ -139,7 +139,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
           className="flex items-center gap-1.5 px-3 py-1.5 bg-neon-violet/30 border border-neon-violet/50 text-neon-violet text-xs font-semibold rounded-lg hover:bg-neon-violet/40 transition-colors whitespace-nowrap shrink-0 shadow-sm shadow-neon-violet/20"
         >
           <Plus className="w-3.5 h-3.5 shrink-0" />
-          <span className="whitespace-nowrap">Tao Playlist</span>
+          <span className="whitespace-nowrap">Tạo playlist</span>
         </button>
       </div>
 
@@ -149,10 +149,12 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
           <Loader2 className="w-6 h-6 text-neon-violet animate-spin" />
         </div>
       ) : playlists.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
-          <ListMusic className="w-10 h-10 mx-auto mb-2 opacity-30" />
-          <p className="text-sm">Chua co playlist nao</p>
-          <p className="text-xs mt-1">Tao playlist dau tien cua ban</p>
+        <div className="flex items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 px-4 py-5 text-left text-gray-400 sm:py-6">
+          <ListMusic className="w-8 h-8 shrink-0 opacity-40" />
+          <div>
+            <p className="text-sm">Chưa có playlist nào</p>
+            <p className="text-xs mt-0.5 text-gray-500">Bấm “Tạo playlist” để gom những bài bạn thích</p>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
@@ -194,7 +196,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
               <div className="flex items-center justify-between mb-5">
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
                   <ListMusic className="w-5 h-5 text-neon-violet" />
-                  Tao Playlist moi
+                  Tạo playlist mới
                 </h3>
                 <button
                   onClick={() => setShowForm(false)}
@@ -234,13 +236,13 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
 
               {/* Name */}
               <div className="mb-3">
-                <label className="block text-xs text-gray-400 mb-1.5">Ten playlist *</label>
+                <label className="block text-xs text-gray-400 mb-1.5">Tên playlist *</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => { setName(e.target.value); setError(''); }}
                   onKeyDown={(e) => e.key === 'Enter' && void handleCreate()}
-                  placeholder="VD: Nhac hay cua toi"
+                  placeholder="VD: Nhạc học bài"
                   maxLength={100}
                   className="w-full px-4 py-2.5 bg-darkbg border border-darkborder rounded-xl text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-neon-violet/60"
                 />
@@ -248,11 +250,11 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
 
               {/* Description */}
               <div className="mb-4">
-                <label className="block text-xs text-gray-400 mb-1.5">Mo ta (khong bat buoc)</label>
+                <label className="block text-xs text-gray-400 mb-1.5">Mô tả (không bắt buộc)</label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Mo ta playlist..."
+                  placeholder="Mô tả playlist…"
                   rows={2}
                   maxLength={500}
                   className="w-full px-4 py-2.5 bg-darkbg border border-darkborder rounded-xl text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-neon-violet/60 resize-none"
@@ -270,7 +272,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
                   onClick={() => setShowForm(false)}
                   className="flex-1 px-4 py-2.5 border border-darkborder rounded-xl text-sm text-gray-400 hover:text-white hover:border-white/20 transition-colors"
                 >
-                  Huy
+                  Huỷ
                 </button>
                 <button
                   onClick={() => void handleCreate()}
@@ -278,7 +280,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
                   className="flex-1 px-4 py-2.5 bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-sm font-medium rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
-                  Tao Playlist
+                  Tạo playlist
                 </button>
               </div>
             </motion.div>

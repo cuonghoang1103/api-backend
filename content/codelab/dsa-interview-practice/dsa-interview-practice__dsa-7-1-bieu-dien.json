@@ -1,0 +1,1251 @@
+{
+  "trackSlug": "dsa-interview-practice",
+  "moduleSlug": "dsa-7-1-bieu-dien",
+  "lesson": {
+    "course": "dsa-interview",
+    "slug": "dsa-7-1-bieu-dien"
+  },
+  "exercises": [
+    {
+      "title": "Dorm network: is there a direct cable between two rooms?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "graph representation",
+        "edge set",
+        "hashing"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The dorm has <code>n</code> rooms numbered <code>0 … n − 1</code>. The IT team's spreadsheet lists every network cable as a pair <code>[a, b]</code> (cables are two-way; the same cable may be listed twice, in either order). The help desk receives many questions \"are rooms <code>a</code> and <code>b</code> connected by a <b>direct</b> cable?\" — not through other rooms.</p>\n<p>Write <code>directLinks(n, cables, queries)</code> returning one boolean per query. A room is never \"directly cabled\" to itself. With 10⁵ rooms an n × n matrix would need 10¹⁰ cells — choose a representation that fits.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ký túc xá có <code>n</code> phòng đánh số <code>0 … n − 1</code>. Bảng tính của đội IT liệt kê mọi dây mạng thành cặp <code>[a, b]</code> (dây hai chiều; cùng một dây có thể bị ghi hai lần, theo thứ tự bất kỳ). Quầy hỗ trợ nhận rất nhiều câu hỏi \"phòng <code>a</code> và <code>b</code> có dây nối <b>thẳng</b> không?\" — không qua phòng khác.</p>\n<p>Viết <code>directLinks(n, cables, queries)</code> trả về một boolean cho mỗi truy vấn. Một phòng không bao giờ \"nối thẳng\" với chính nó. Với 10⁵ phòng, ma trận n × n cần 10¹⁰ ô — hãy chọn cách biểu diễn vừa sức.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of rooms; cables — array of [a, b] with a ≠ b; queries — array of [a, b].|||n — số phòng; cables — mảng [a, b] với a ≠ b; queries — mảng [a, b].",
+      "outputSpec": "boolean[] — one answer per query.|||boolean[] — một câu trả lời cho mỗi truy vấn.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ cables.length, queries.length ≤ 2·10⁵.\nTarget: O(m + q). Scanning the cable list per query is O(m · q).|||1 ≤ n ≤ 10⁵; 0 ≤ cables.length, queries.length ≤ 2·10⁵.\nMục tiêu: O(m + q). Quét danh sách dây cho mỗi truy vấn là O(m · q).",
+      "examplesJson": [
+        {
+          "input": "directLinks(5, [[0,1],[3,1],[2,4]], [[1,3],[0,3],[4,2],[2,2]])",
+          "output": "[true,false,true,false]",
+          "explanation": "[3, 1] answers [1, 3]; 0–3 only through room 1, not direct; a room is not cabled to itself.|||[3, 1] trả lời cho [1, 3]; 0–3 chỉ nối qua phòng 1, không thẳng; một phòng không nối với chính nó."
+        },
+        {
+          "input": "directLinks(3, [], [[0,1]])",
+          "output": "[false]",
+          "explanation": "No cables at all.|||Không có dây nào."
+        }
+      ],
+      "hintsJson": [
+        "The only question is \"is this exact edge present?\" — that is a set-membership question, not a traversal.|||Câu hỏi duy nhất là \"cạnh này có tồn tại không?\" — đó là câu hỏi thuộc tập hợp, không phải duyệt đồ thị.",
+        "Store every cable in a <code>Set</code> under a key that is the same for <code>[a, b]</code> and <code>[b, a]</code>: e.g. <code>min · n + max</code> or the string <code>min + \",\" + max</code>.|||Lưu mọi dây vào một <code>Set</code> với khoá giống nhau cho <code>[a, b]</code> và <code>[b, a]</code>: ví dụ <code>min · n + max</code> hoặc chuỗi <code>min + \",\" + max</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of rooms, cables: [a, b][] (two-way), queries: [a, b][]\n * returns, for each query, whether a direct cable joins a and b\n */\nfunction directLinks(n, cables, queries) {\n  // Write your solution here\n  return queries.map(() => false);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — a hash set of normalised (min, max) pairs.\nfunction directLinks(n, cables, queries) {\n  // one number per UNORDERED pair: (a, b) and (b, a) must give the same key. n ≤ 10^5 ⇒ key < 10^10, exact in a JS number\n  const key = (a, b) => (a < b ? a * n + b : b * n + a);\n  const edges = new Set();\n  for (const [a, b] of cables) edges.add(key(a, b));\n  return queries.map(([a, b]) => a !== b && edges.has(key(a, b)));\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Choosing the representation by the question being asked: \"is edge (a, b) present?\" needs a membership structure, so a hash set of normalised pairs answers it in O(1) expected time. Building is O(m), queries O(q), memory O(m) — versus O(n²) memory for a matrix (the other O(1) option) and O(deg) per query for an adjacency list. The key <code>min · n + max</code> is unique for every unordered pair and stays below 10¹⁰, exact in a double.</p>",
+      "solutionExplanationHtmlVi": "<p>Chọn cách biểu diễn theo câu hỏi được hỏi: \"cạnh (a, b) có không?\" cần một cấu trúc kiểm thuộc, nên một hash set các cặp đã chuẩn hoá trả lời trong O(1) kỳ vọng. Dựng O(m), truy vấn O(q), bộ nhớ O(m) — so với O(n²) bộ nhớ của ma trận (lựa chọn O(1) còn lại) và O(bậc) mỗi truy vấn của danh sách kề. Khoá <code>min · n + max</code> là duy nhất cho mỗi cặp không thứ tự và nhỏ hơn 10¹⁰, chính xác trong số thực double.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: directLinks(5, [[0,1],[3,1],[2,4]], [[1,3],[0,3],[4,2],[2,2]])",
+              "vi": "Ca 1"
+            },
+            "goi": "directLinks(5, [[0,1],[3,1],[2,4]], [[1,3],[0,3],[4,2],[2,2]])",
+            "mongDoi": [
+              true,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: directLinks(3, [], [[0,1]])",
+              "vi": "Ca 2"
+            },
+            "goi": "directLinks(3, [], [[0,1]])",
+            "mongDoi": [
+              false
+            ]
+          },
+          {
+            "moTa": {
+              "en": "The same cable listed three times",
+              "vi": "Cùng một dây ghi ba lần"
+            },
+            "goi": "directLinks(4, [[0,1],[1,0],[0,1]], [[1,0],[2,3]])",
+            "mongDoi": [
+              true,
+              false
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "directLinks(1, [], [])",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Keys must not collide (2·3 = 1·6, 2+3 = 0+5)",
+              "vi": "Khoá không được đụng nhau (2·3 = 1·6, 2+3 = 0+5)"
+            },
+            "goi": "directLinks(10, [[2,3]], [[1,6],[6,1],[3,2],[5,0]])",
+            "mongDoi": [
+              false,
+              false,
+              true,
+              false
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "directLinks(100000, [[99999,0],[12345,54321]], [[0,99999],[54321,12345],[0,1]])",
+            "mongDoi": [
+              true,
+              true,
+              false
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "directLinks(6, [[0,5],[1,4],[2,3]], [[5,0],[4,1],[3,2],[0,1],[5,4]])",
+            "mongDoi": [
+              true,
+              true,
+              true,
+              false,
+              false
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 cables, 200 000 questions (scanning the list per question times out)",
+              "vi": "Hiệu năng: 200 000 dây, 200 000 câu hỏi (quét danh sách mỗi câu thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, c = [], q = []; for (var i = 0; i < 200000; i++) { var a = R(n), b = R(n); if (a === b) b = (b + 1) % n; c.push([a, b]); } for (var j = 0; j < 200000; j++) q.push(j % 2 ? [c[R(200000)][1], c[R(200000)][0]] : [R(n), R(n)]); var r = directLinks(n, c, q); var t = 0, h = 0; for (var k = 0; k < r.length; k++) { if (r[k]) { t++; h = (h * 31 + k) % 1000000007; } } return { yes: t, h: h };\n})()",
+            "mongDoi": {
+              "yes": 13,
+              "h": 151592192
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Keying by <code>a + \",\" + b</code> without ordering the pair: the cable listed as [3, 1] is not found for the query [1, 3].|||Lấy khoá <code>a + \",\" + b</code> mà không sắp cặp: dây ghi là [3, 1] không được tìm thấy cho truy vấn [1, 3]."
+        },
+        {
+          "loi": "Building an n × n adjacency matrix: 10¹⁰ cells for 10⁵ rooms — out of memory.|||Dựng ma trận kề n × n: 10¹⁰ ô cho 10⁵ phòng — tràn bộ nhớ."
+        },
+        {
+          "loi": "<code>cables.some(...)</code> per query: O(m · q) = 4·10¹⁰ ⇒ times out.|||<code>cables.some(...)</code> cho mỗi truy vấn: O(m · q) = 4·10¹⁰ ⇒ hết giờ."
+        },
+        {
+          "loi": "Keying by <code>a * b</code> or <code>a + b</code>: different pairs collide ([2, 3] and [1, 6]).|||Lấy khoá <code>a * b</code> hay <code>a + b</code>: các cặp khác nhau đụng khoá ([2, 3] và [1, 6])."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "edge set",
+          "vi": "tập cạnh"
+        },
+        {
+          "en": "adjacency matrix",
+          "vi": "ma trận kề"
+        },
+        {
+          "en": "unordered pair",
+          "vi": "cặp không thứ tự"
+        }
+      ]
+    },
+    {
+      "title": "Router admin page: the neighbour table of every switch",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "graph representation",
+        "adjacency list"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The campus network has <code>n</code> switches <code>0 … n − 1</code>. The discovery protocol produced a raw list of links <code>[a, b]</code>: every link is two-way, some were reported twice (in either direction), and a few faulty ports report a link from a switch to itself.</p>\n<p>Write <code>neighborTable(n, links)</code> returning an array of <code>n</code> lists: list <code>i</code> holds the distinct neighbours of switch <code>i</code> in increasing order (no self-links). This is the adjacency list every graph algorithm starts from.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mạng của trường có <code>n</code> switch <code>0 … n − 1</code>. Giao thức dò tìm tạo ra danh sách liên kết thô <code>[a, b]</code>: mọi liên kết hai chiều, một số bị báo hai lần (theo chiều bất kỳ), và vài cổng lỗi báo liên kết từ một switch tới chính nó.</p>\n<p>Viết <code>neighborTable(n, links)</code> trả về mảng gồm <code>n</code> danh sách: danh sách <code>i</code> chứa các hàng xóm khác nhau của switch <code>i</code> theo thứ tự tăng (không có liên kết tự thân). Đây là danh sách kề mà mọi thuật toán đồ thị bắt đầu từ đó.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of switches; links — array of [a, b].|||n — số switch; links — mảng [a, b].",
+      "outputSpec": "number[][] — n sorted lists of distinct neighbours.|||number[][] — n danh sách hàng xóm khác nhau, đã sắp.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ links.length ≤ 2·10⁵.\nTarget: O(n + m log m). Scanning all links for every switch is O(n · m).|||1 ≤ n ≤ 10⁵; 0 ≤ links.length ≤ 2·10⁵.\nMục tiêu: O(n + m log m). Quét mọi liên kết cho mỗi switch là O(n · m).",
+      "examplesJson": [
+        {
+          "input": "neighborTable(4, [[0,2],[2,0],[1,2],[3,3]])",
+          "output": "[[2],[2],[0,1],[]]",
+          "explanation": "0–2 reported twice ⇒ once; 3 only links to itself ⇒ no neighbours.|||0–2 báo hai lần ⇒ một lần; 3 chỉ nối với chính nó ⇒ không có hàng xóm."
+        },
+        {
+          "input": "neighborTable(11, [[10,0],[9,0]])",
+          "output": "[[9,10],[],[],[],[],[],[],[],[],[0],[0]]",
+          "explanation": "Numeric order: 9 before 10.|||Thứ tự số: 9 trước 10."
+        }
+      ],
+      "hintsJson": [
+        "Create <code>n</code> empty arrays first (<code>Array.from({ length: n }, () =&gt; [])</code> — not <code>new Array(n).fill([])</code>!). Then one pass over the links.|||Tạo trước <code>n</code> mảng rỗng (<code>Array.from({ length: n }, () =&gt; [])</code> — đừng dùng <code>new Array(n).fill([])</code>!). Rồi một lượt qua các liên kết.",
+        "Two-way link ⇒ push <code>b</code> into <code>adj[a]</code> AND <code>a</code> into <code>adj[b]</code>. At the end sort each list numerically and drop equal neighbours.|||Liên kết hai chiều ⇒ đẩy <code>b</code> vào <code>adj[a]</code> VÀ <code>a</code> vào <code>adj[b]</code>. Cuối cùng sắp từng danh sách theo số và bỏ hàng xóm trùng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of switches, links: [a, b][] (two-way, may repeat, may contain [x, x])\n * returns n sorted lists of distinct neighbours\n */\nfunction neighborTable(n, links) {\n  // Write your solution here\n  const adj = new Array(n).fill([]);\n  for (const [a, b] of links) adj[a].push(b);\n  return adj;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — append both directions, then sort numerically and drop duplicates.\nfunction neighborTable(n, links) {\n  const adj = Array.from({ length: n }, () => []);\n  for (const [a, b] of links) {\n    if (a === b) continue;          // a self-link is not a neighbour\n    adj[a].push(b);                 // undirected: record BOTH directions\n    adj[b].push(a);\n  }\n  return adj.map((list) => {\n    list.sort((x, y) => x - y);     // numeric sort, then drop repeats (they are adjacent after sorting)\n    return list.filter((v, i) => i === 0 || v !== list[i - 1]);\n  });\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>One pass appends each link to both endpoints' lists: O(n + m). Sorting the lists costs O(Σ deg log deg) ≤ O(m log m), and after sorting duplicates sit next to each other, so one filter removes them. Memory O(n + m) — the reason adjacency lists beat a matrix on sparse graphs (m ≪ n²). A Set per node also dedupes, but still needs the final sort.</p>",
+      "solutionExplanationHtmlVi": "<p>Một lượt nối mỗi liên kết vào danh sách của cả hai đầu: O(n + m). Sắp các danh sách tốn O(Σ bậc log bậc) ≤ O(m log m), và sau khi sắp các phần tử trùng nằm cạnh nhau, nên một lần lọc là xoá được. Bộ nhớ O(n + m) — lý do danh sách kề thắng ma trận trên đồ thị thưa (m ≪ n²). Một Set cho mỗi nút cũng khử trùng được, nhưng vẫn cần sắp ở cuối.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: neighborTable(4, [[0,2],[2,0],[1,2],[3,3]])",
+              "vi": "Ca 1"
+            },
+            "goi": "neighborTable(4, [[0,2],[2,0],[1,2],[3,3]])",
+            "mongDoi": [
+              [
+                2
+              ],
+              [
+                2
+              ],
+              [
+                0,
+                1
+              ],
+              []
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: neighborTable(11, [[10,0],[9,0]])",
+              "vi": "Ca 2"
+            },
+            "goi": "neighborTable(11, [[10,0],[9,0]])",
+            "mongDoi": [
+              [
+                9,
+                10
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "moTa": {
+              "en": "No links",
+              "vi": "Không có liên kết"
+            },
+            "goi": "neighborTable(3, [])",
+            "mongDoi": [
+              [],
+              [],
+              []
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "neighborTable(1, [[0,0]])",
+            "mongDoi": [
+              []
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A ring",
+              "vi": "Một vòng"
+            },
+            "goi": "neighborTable(5, [[0,1],[1,2],[2,3],[3,4],[4,0]])",
+            "mongDoi": [
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "neighborTable(4, [[0,1],[0,2],[0,3],[1,0],[2,0],[3,0]])",
+            "mongDoi": [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "neighborTable(6, [[5,4],[4,5],[5,4],[2,1]])",
+            "mongDoi": [
+              [],
+              [
+                2
+              ],
+              [
+                1
+              ],
+              [],
+              [
+                5
+              ],
+              [
+                4
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 switches, 200 000 links (scanning all links per switch times out)",
+              "vi": "Hiệu năng: 100 000 switch, 200 000 liên kết (quét mọi liên kết cho mỗi switch thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, L = []; for (var i = 0; i < 200000; i++) L.push([R(n), R(n)]); var r = neighborTable(n, L); var h = 0, tot = 0; for (var k = 0; k < r.length; k++) { tot += r[k].length; for (var j = 0; j < r[k].length; j++) h = (h * 31 + r[k][j] + k) % 1000000007; } return { n: r.length, total: tot, h: h };\n})()",
+            "mongDoi": {
+              "n": 100000,
+              "total": 399990,
+              "h": 406640673
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>new Array(n).fill([])</code>: all n entries are the SAME array, so every switch gets every neighbour.|||<code>new Array(n).fill([])</code>: cả n phần tử là CÙNG một mảng, nên switch nào cũng nhận mọi hàng xóm."
+        },
+        {
+          "loi": "Recording only <code>adj[a].push(b)</code>: the link is two-way.|||Chỉ ghi <code>adj[a].push(b)</code>: liên kết là hai chiều."
+        },
+        {
+          "loi": "<code>list.sort()</code> without a comparator sorts as strings: <code>[10, 9]</code> stays <code>[10, 9]</code>.|||<code>list.sort()</code> không comparator sắp như chuỗi: <code>[10, 9]</code> vẫn là <code>[10, 9]</code>."
+        },
+        {
+          "loi": "Keeping duplicates or self-links.|||Giữ hàng xóm trùng hoặc liên kết tự thân."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "adjacency list",
+          "vi": "danh sách kề"
+        },
+        {
+          "en": "undirected edge",
+          "vi": "cạnh vô hướng"
+        },
+        {
+          "en": "self-loop",
+          "vi": "khuyên (cạnh tự nối)"
+        }
+      ]
+    },
+    {
+      "title": "Escape-room floor plan: count the dead ends and the junctions",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "grid graph",
+        "degree",
+        "implicit graph"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The club is designing an escape room on a grid: <code>grid</code> is an array of equal-length strings, <code>'.'</code> is floor, <code>'#'</code> is wall. Two floor cells are connected when they share a side (up, down, left, right — not diagonals). Puzzle designers want two numbers for balance:</p>\n<ul><li>a <b>dead end</b> is a floor cell with exactly <b>one</b> floor neighbour;</li><li>a <b>junction</b> is a floor cell with <b>three or four</b> floor neighbours.</li></ul>\n<p>Write <code>corridorShape(grid)</code> returning <code>[deadEnds, junctions]</code>. The grid is a graph you never build: neighbours are computed from coordinates.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Câu lạc bộ đang thiết kế một phòng thoát hiểm trên lưới: <code>grid</code> là mảng chuỗi dài bằng nhau, <code>'.'</code> là sàn, <code>'#'</code> là tường. Hai ô sàn được nối khi chung một cạnh (lên, xuống, trái, phải — không tính chéo). Người thiết kế muốn hai con số để cân bằng câu đố:</p>\n<ul><li><b>ngõ cụt</b> là ô sàn có đúng <b>một</b> ô sàn kề;</li><li><b>ngã ba/ngã tư</b> là ô sàn có <b>ba hoặc bốn</b> ô sàn kề.</li></ul>\n<p>Viết <code>corridorShape(grid)</code> trả về <code>[deadEnds, junctions]</code>. Lưới là đồ thị bạn không bao giờ dựng: hàng xóm được tính từ toạ độ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "grid — array of R strings of length C over {\".\", \"#\"}.|||grid — mảng R chuỗi độ dài C trên {\".\", \"#\"}.",
+      "outputSpec": "[number, number] — dead ends, junctions.|||[number, number] — số ngõ cụt, số ngã ba/ngã tư.",
+      "constraints": "0 ≤ R, C ≤ 1000.\nTarget: O(R · C).|||0 ≤ R, C ≤ 1000.\nMục tiêu: O(R · C).",
+      "examplesJson": [
+        {
+          "input": "corridorShape([\"#.#\",\"...\",\"#.#\"])",
+          "output": "[4,1]",
+          "explanation": "A plus sign: the centre has 4 floor neighbours (junction), the four arms have 1 (dead ends).|||Hình dấu cộng: ô giữa có 4 ô sàn kề (ngã tư), bốn nhánh mỗi nhánh 1 (ngõ cụt)."
+        },
+        {
+          "input": "corridorShape([\"..#\",\"#..\"])",
+          "output": "[2,0]",
+          "explanation": "Row 0 ends with a wall: (0,1) touches (1,1) below, not (1,0) by wrapping.|||Hàng 0 kết thúc bằng tường: (0,1) chạm (1,1) bên dưới, không phải (1,0) do quay vòng."
+        }
+      ],
+      "hintsJson": [
+        "For each floor cell look at its 4 neighbours with direction arrays <code>DR = [-1, 1, 0, 0]</code>, <code>DC = [0, 0, -1, 1]</code> and count the floor ones.|||Với mỗi ô sàn, xét 4 ô kề bằng mảng hướng <code>DR = [-1, 1, 0, 0]</code>, <code>DC = [0, 0, -1, 1]</code> và đếm số ô sàn.",
+        "Check the bounds before reading the neighbour. If you flatten the grid to one index <code>r · C + c</code>, ±1 must not jump to the previous/next row.|||Kiểm biên trước khi đọc ô kề. Nếu làm phẳng lưới thành một chỉ số <code>r · C + c</code>, ±1 không được nhảy sang hàng trước/sau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * grid: string[] — '.' floor, '#' wall\n * returns [deadEnds, junctions]: floor cells with exactly 1 / at least 3 floor neighbours (4 directions)\n */\nfunction corridorShape(grid) {\n  // Write your solution here\n  return [0, 0];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — the grid is an implicit graph: count floor neighbours with direction arrays.\nfunction corridorShape(grid) {\n  const R = grid.length, C = R ? grid[0].length : 0;\n  const DR = [-1, 1, 0, 0], DC = [0, 0, -1, 1]; // the 4 neighbours, generated on the fly — no graph is built\n  let deadEnds = 0, junctions = 0;\n  for (let r = 0; r < R; r++) {\n    for (let c = 0; c < C; c++) {\n      if (grid[r][c] !== '.') continue;\n      let deg = 0;\n      for (let d = 0; d < 4; d++) {\n        const nr = r + DR[d], nc = c + DC[d];\n        if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] === '.') deg++; // bounds FIRST, then the cell\n      }\n      if (deg === 1) deadEnds++;\n      else if (deg >= 3) junctions++;\n    }\n  }\n  return [deadEnds, junctions];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A grid is an implicit graph: vertices are cells, edges join side-adjacent floor cells, and the neighbours of (r, c) are generated from the four direction offsets with a bounds check — no adjacency list needed. The degree of a cell is the number of floor neighbours, so one pass over the R · C cells with 4 checks each gives both counts: O(R · C) time, O(1) extra memory. Flattened indices are fine for storage, but adjacency must be decided in (r, c) coordinates.</p>",
+      "solutionExplanationHtmlVi": "<p>Lưới là đồ thị ngầm: đỉnh là ô, cạnh nối các ô sàn chung cạnh, và hàng xóm của (r, c) được sinh từ bốn độ lệch hướng kèm kiểm biên — không cần danh sách kề. Bậc của một ô là số ô sàn kề, nên một lượt qua R · C ô, mỗi ô 4 phép kiểm, cho ra cả hai số: O(R · C) thời gian, O(1) bộ nhớ thêm. Chỉ số phẳng ổn để lưu trữ, nhưng quan hệ kề phải quyết định bằng toạ độ (r, c).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: corridorShape([\"#.#\",\"...\",\"#.#\"])",
+              "vi": "Ca 1"
+            },
+            "goi": "corridorShape([\"#.#\",\"...\",\"#.#\"])",
+            "mongDoi": [
+              4,
+              1
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: corridorShape([\"..#\",\"#..\"])",
+              "vi": "Ca 2"
+            },
+            "goi": "corridorShape([\"..#\",\"#..\"])",
+            "mongDoi": [
+              2,
+              0
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Empty plan",
+              "vi": "Bản vẽ rỗng"
+            },
+            "goi": "corridorShape([])",
+            "mongDoi": [
+              0,
+              0
+            ]
+          },
+          {
+            "moTa": {
+              "en": "One isolated cell",
+              "vi": "Một ô cô lập"
+            },
+            "goi": "corridorShape([\".\"])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Diagonals do not connect",
+              "vi": "Đường chéo không nối"
+            },
+            "goi": "corridorShape([\".#.\",\"#.#\",\".#.\"])",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "corridorShape([\"....\",\"....\"])",
+            "mongDoi": [
+              0,
+              4
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "corridorShape([\"#.\",\".#\",\"..\"])",
+            "mongDoi": [
+              2,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "One corridor",
+              "vi": "Một hành lang"
+            },
+            "goi": "corridorShape([\".....\"])",
+            "mongDoi": [
+              2,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "corridorShape([\"..\",\"..\",\"..\",\"..\"])",
+            "mongDoi": [
+              0,
+              4
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 10",
+              "vi": "Ca ẩn 10"
+            },
+            "goi": "corridorShape([\"#.#.#\",\".....\",\"#.#.#\"])",
+            "mongDoi": [
+              6,
+              2
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Flattened index <code>i ± 1</code> without checking the column: the last cell of a row \"touches\" the first cell of the next row.|||Chỉ số phẳng <code>i ± 1</code> mà không kiểm cột: ô cuối một hàng \"chạm\" ô đầu hàng kế tiếp."
+        },
+        {
+          "loi": "Counting the 8 neighbours (diagonals): corridors that only touch at a corner are not connected.|||Đếm 8 ô kề (cả chéo): các hành lang chỉ chạm nhau ở góc thì không thông."
+        },
+        {
+          "loi": "Counting isolated floor cells (0 neighbours) as dead ends, or straight corridor cells (2) as anything.|||Coi ô sàn cô lập (0 ô kề) là ngõ cụt, hoặc tính các ô hành lang thẳng (2) vào loại nào đó."
+        },
+        {
+          "loi": "Reading <code>grid[r - 1][c]</code> on row 0: <code>grid[-1]</code> is <code>undefined</code> and indexing it throws.|||Đọc <code>grid[r - 1][c]</code> ở hàng 0: <code>grid[-1]</code> là <code>undefined</code> và đánh chỉ số vào nó sẽ ném lỗi."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "implicit graph",
+          "vi": "đồ thị ngầm"
+        },
+        {
+          "en": "degree",
+          "vi": "bậc của đỉnh"
+        },
+        {
+          "en": "direction array",
+          "vi": "mảng hướng"
+        }
+      ]
+    },
+    {
+      "title": "Campus cabling plan: does it form a tree?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "graph representation",
+        "tree",
+        "connectivity"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The facilities team proposes cables <code>[a, b]</code> between <code>n</code> buildings <code>0 … n − 1</code>. The budget rule says the plan must be a <b>tree</b>: every building reachable from every other, and <b>no redundant cable</b> — no loop, no cable listed twice, no cable from a building to itself.</p>\n<p>Write <code>isTreeNetwork(n, cables)</code> returning <code>true</code> exactly when the plan is a tree. One building with no cable is a tree. (Same idea as LeetCode \"Graph Valid Tree\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Đội cơ sở vật chất đề xuất các dây <code>[a, b]</code> giữa <code>n</code> toà nhà <code>0 … n − 1</code>. Luật ngân sách yêu cầu phương án phải là một <b>cây</b>: toà nào cũng tới được mọi toà khác, và <b>không có dây thừa</b> — không vòng, không dây ghi hai lần, không dây từ một toà tới chính nó.</p>\n<p>Viết <code>isTreeNetwork(n, cables)</code> trả <code>true</code> đúng khi phương án là một cây. Một toà nhà không có dây nào là một cây. (Cùng ý với \"Graph Valid Tree\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of buildings (≥ 1); cables — array of [a, b].|||n — số toà nhà (≥ 1); cables — mảng [a, b].",
+      "outputSpec": "boolean.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ cables.length ≤ 2·10⁵.\nTarget: O(n + m) time and memory. An n × n matrix needs 10¹⁰ cells.|||1 ≤ n ≤ 10⁵; 0 ≤ cables.length ≤ 2·10⁵.\nMục tiêu: O(n + m) thời gian và bộ nhớ. Ma trận n × n cần 10¹⁰ ô.",
+      "examplesJson": [
+        {
+          "input": "isTreeNetwork(5, [[0,1],[0,2],[0,3],[1,4]])",
+          "output": "true",
+          "explanation": "4 cables, everyone reachable ⇒ a tree.|||4 dây, ai cũng tới được ⇒ là cây."
+        },
+        {
+          "input": "isTreeNetwork(4, [[0,1],[1,2],[2,0]])",
+          "output": "false",
+          "explanation": "3 cables = n − 1, but building 3 is cut off and 0–1–2 is a loop.|||3 dây = n − 1, nhưng toà 3 bị tách riêng và 0–1–2 là một vòng."
+        }
+      ],
+      "hintsJson": [
+        "A tree on n vertices has exactly n − 1 edges. With exactly n − 1 edges, \"connected\" and \"no cycle\" become the same condition.|||Cây trên n đỉnh có đúng n − 1 cạnh. Khi có đúng n − 1 cạnh, \"liên thông\" và \"không có chu trình\" trở thành cùng một điều kiện.",
+        "So: reject if <code>cables.length !== n - 1</code>; otherwise build an adjacency list and check that a DFS/BFS from 0 reaches all n buildings.|||Vậy: loại ngay nếu <code>cables.length !== n - 1</code>; ngược lại dựng danh sách kề và kiểm DFS/BFS từ 0 tới được đủ n toà.",
+        "Use an explicit stack — a recursive DFS on a 10⁵-building chain overflows the call stack.|||Dùng ngăn xếp tự quản — DFS đệ quy trên chuỗi 10⁵ toà sẽ tràn ngăn xếp lời gọi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of buildings, cables: [a, b][]\n * returns true if the cables form a tree on all n buildings\n */\nfunction isTreeNetwork(n, cables) {\n  // Write your solution here\n  return cables.length === n - 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — exactly n − 1 edges, and a DFS from 0 reaches everyone.\nfunction isTreeNetwork(n, cables) {\n  if (cables.length !== n - 1) return false;  // a tree on n nodes has exactly n − 1 edges\n  const adj = Array.from({ length: n }, () => []);\n  for (const [a, b] of cables) { adj[a].push(b); adj[b].push(a); }\n  // with exactly n − 1 edges, \"connected\" ⇔ \"no cycle\": check connectivity with an iterative DFS from 0\n  const seen = new Uint8Array(n);\n  const stack = [0];\n  seen[0] = 1;\n  let count = 1;\n  while (stack.length) {\n    const v = stack.pop();\n    for (const w of adj[v]) if (!seen[w]) { seen[w] = 1; count++; stack.push(w); }\n  }\n  return count === n;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A connected graph with n vertices has at least n − 1 edges, and exactly n − 1 iff it is acyclic; so \"n − 1 edges and connected\" characterises trees. Duplicated cables and self-loops automatically fail one of the two tests (they waste an edge, so the n − 1 edges cannot reach everything). The edge-count check is O(1), the adjacency list O(n + m), the iterative DFS O(n + m); memory O(n + m). Union-find (lesson 7.4) is the other classic: a union that finds both ends already joined is a cycle.</p>",
+      "solutionExplanationHtmlVi": "<p>Đồ thị liên thông n đỉnh có ít nhất n − 1 cạnh, và đúng n − 1 khi và chỉ khi không có chu trình; nên \"n − 1 cạnh và liên thông\" đặc trưng cho cây. Dây trùng và khuyên tự động trượt một trong hai phép kiểm (chúng phí một cạnh, nên n − 1 cạnh không thể nối tới mọi toà). Kiểm số cạnh O(1), danh sách kề O(n + m), DFS lặp O(n + m); bộ nhớ O(n + m). Union-find (bài 7.4) là cách kinh điển còn lại: một phép hợp thấy hai đầu đã cùng nhóm chính là chu trình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: isTreeNetwork(5, [[0,1],[0,2],[0,3],[1,4]])",
+              "vi": "Ca 1"
+            },
+            "goi": "isTreeNetwork(5, [[0,1],[0,2],[0,3],[1,4]])",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Case 2: isTreeNetwork(4, [[0,1],[1,2],[2,0]])",
+              "vi": "Ca 2"
+            },
+            "goi": "isTreeNetwork(4, [[0,1],[1,2],[2,0]])",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "One building",
+              "vi": "Một toà nhà"
+            },
+            "goi": "isTreeNetwork(1, [])",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Connected but with a loop",
+              "vi": "Liên thông nhưng có vòng"
+            },
+            "goi": "isTreeNetwork(3, [[0,1],[1,2],[2,0]])",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A duplicated cable",
+              "vi": "Dây ghi hai lần"
+            },
+            "goi": "isTreeNetwork(3, [[0,1],[1,0]])",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Self-loop",
+              "vi": "Dây tự nối"
+            },
+            "goi": "isTreeNetwork(2, [[1,1]])",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "isTreeNetwork(2, [])",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "isTreeNetwork(6, [[5,4],[4,3],[3,2],[2,1],[1,0]])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: a 100 000-building chain (deep DFS; a matrix does not fit)",
+              "vi": "Hiệu năng: chuỗi 100 000 toà (DFS sâu; ma trận không vừa)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar c = []; for (var i = 1; i < 100000; i++) c.push([i - 1, i]); return isTreeNetwork(100000, c);\n})()",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 buildings, random tree + one variant with a loop (a matrix does not fit)",
+              "vi": "Hiệu năng: 100 000 toà, cây ngẫu nhiên + một biến thể có vòng (ma trận không vừa)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261116; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, c = []; for (var i = 1; i < n; i++) c.push([R(i), i]); var a = isTreeNetwork(n, c); var d = c.slice(); d[R(n - 1)] = [R(n), R(n)]; var b = isTreeNetwork(n, d); return [a, b];\n})()",
+            "mongDoi": [
+              true,
+              false
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Checking only the edge count: 4 buildings with a triangle 0–1–2 and building 3 alone also have 3 cables.|||Chỉ kiểm số cạnh: 4 toà với tam giác 0–1–2 và toà 3 đứng riêng cũng có 3 dây."
+        },
+        {
+          "loi": "Checking only connectivity: an extra cable creates a loop but everything is still reachable.|||Chỉ kiểm liên thông: một dây thừa tạo vòng nhưng mọi toà vẫn tới được."
+        },
+        {
+          "loi": "Allocating an n × n adjacency matrix: impossible at n = 10⁵.|||Cấp phát ma trận kề n × n: không thể khi n = 10⁵."
+        },
+        {
+          "loi": "Recursive DFS on a long chain: <code>RangeError: Maximum call stack size exceeded</code>.|||DFS đệ quy trên chuỗi dài: <code>RangeError: Maximum call stack size exceeded</code>."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "tree",
+          "vi": "cây (đồ thị liên thông không chu trình)"
+        },
+        {
+          "en": "cycle",
+          "vi": "chu trình"
+        },
+        {
+          "en": "connected",
+          "vi": "liên thông"
+        }
+      ]
+    },
+    {
+      "title": "Monorepo refactor: which modules import this one?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "graph representation",
+        "directed graph",
+        "transpose graph"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The SWP391 monorepo has <code>n</code> modules <code>0 … n − 1</code>. The build tool lists every import as a directed pair <code>[a, b]</code>: \"module <code>a</code> imports module <code>b</code>\" (a file may import the same module twice). Before renaming module <code>q</code>, you must know who will break: every module that imports <code>q</code> <b>directly</b>.</p>\n<p>Write <code>importedBy(n, imports, queries)</code> returning, for each queried module, the sorted list of distinct modules that import it. The import graph is stored \"forwards\"; the question is asked \"backwards\".</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Monorepo SWP391 có <code>n</code> module <code>0 … n − 1</code>. Công cụ build liệt kê mọi lệnh import thành cặp có hướng <code>[a, b]</code>: \"module <code>a</code> import module <code>b</code>\" (một tệp có thể import cùng một module hai lần). Trước khi đổi tên module <code>q</code>, bạn phải biết ai sẽ hỏng: mọi module import <code>q</code> <b>trực tiếp</b>.</p>\n<p>Viết <code>importedBy(n, imports, queries)</code> trả về, với mỗi module được hỏi, danh sách đã sắp các module khác nhau import nó. Đồ thị import được lưu \"xuôi\"; câu hỏi lại hỏi \"ngược\".</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — number of modules; imports — array of [a, b] (a ≠ b); queries — array of module ids.|||n — số module; imports — mảng [a, b] (a ≠ b); queries — mảng mã module.",
+      "outputSpec": "number[][] — one sorted list of importers per query.|||number[][] — mỗi truy vấn một danh sách module import nó, đã sắp.",
+      "constraints": "1 ≤ n ≤ 10⁵; 0 ≤ imports.length ≤ 2·10⁵; 0 ≤ queries.length ≤ 10⁵.\nTarget: O(n + m + output). Scanning all imports per query is O(m · q).|||1 ≤ n ≤ 10⁵; 0 ≤ imports.length ≤ 2·10⁵; 0 ≤ queries.length ≤ 10⁵.\nMục tiêu: O(n + m + kích thước kết quả). Quét mọi import cho mỗi truy vấn là O(m · q).",
+      "examplesJson": [
+        {
+          "input": "importedBy(5, [[0,3],[1,3],[3,4],[2,3],[1,3]], [3,4,0])",
+          "output": "[[0,1,2],[3],[]]",
+          "explanation": "Module 3 is imported by 0, 1 (twice) and 2; 4 by 3; nobody imports 0.|||Module 3 được 0, 1 (hai lần) và 2 import; 4 được 3 import; không ai import 0."
+        },
+        {
+          "input": "importedBy(3, [[0,1]], [1,1])",
+          "output": "[[0],[0]]",
+          "explanation": "The same module asked twice.|||Cùng một module hỏi hai lần."
+        }
+      ],
+      "hintsJson": [
+        "The forward adjacency list answers \"what does a import?\". You need the TRANSPOSE graph: reverse every edge.|||Danh sách kề xuôi trả lời \"a import những gì?\". Bạn cần đồ thị CHUYỂN VỊ: đảo chiều mọi cạnh.",
+        "<code>rev[b].push(a)</code> for every <code>[a, b]</code>, then sort + dedupe the lists you are asked about. Remember answers if the same module is asked twice.|||<code>rev[b].push(a)</code> cho mọi <code>[a, b]</code>, rồi sắp + khử trùng những danh sách được hỏi. Nhớ lại đáp án nếu một module bị hỏi hai lần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of modules, imports: [a, b][] meaning \"a imports b\", queries: number[]\n * returns, for each query q, the sorted distinct modules that import q\n */\nfunction importedBy(n, imports, queries) {\n  // Write your solution here\n  const adj = Array.from({ length: n }, () => []);\n  for (const [a, b] of imports) adj[a].push(b);\n  return queries.map(q => adj[q]);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — build the transpose graph once; sort + dedupe the asked lists (cached).\nfunction importedBy(n, imports, queries) {\n  const rev = Array.from({ length: n }, () => []); // rev[b] = modules that import b  (edge a → b reversed)\n  for (const [a, b] of imports) rev[b].push(a);\n  const cache = new Map();                          // the same module may be asked about many times\n  return queries.map((q) => {\n    if (!cache.has(q)) {\n      const list = rev[q].slice().sort((x, y) => x - y);\n      cache.set(q, list.filter((v, i) => i === 0 || v !== list[i - 1]));\n    }\n    return cache.get(q);\n  });\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Reversing every edge once builds the transpose graph in O(n + m); in it, the neighbours of q are exactly the modules with an edge into q. Each answer is then a sort + dedupe of rev[q]: total O(n + m log m) in the worst case, O(n + m) memory, and a cache keeps repeated questions free. Transposes appear everywhere: \"who follows me\", reverse dependencies in npm, and the second pass of Kosaraju's strongly-connected-components algorithm.</p>",
+      "solutionExplanationHtmlVi": "<p>Đảo chiều mọi cạnh một lần dựng đồ thị chuyển vị trong O(n + m); trong đó, hàng xóm của q chính là các module có cạnh đi vào q. Mỗi câu trả lời là sắp + khử trùng rev[q]: tổng O(n + m log m) trường hợp xấu, bộ nhớ O(n + m), và bộ nhớ đệm giữ cho câu hỏi lặp lại không tốn gì. Đồ thị chuyển vị xuất hiện khắp nơi: \"ai theo dõi tôi\", phụ thuộc ngược trong npm, và lượt thứ hai của thuật toán thành phần liên thông mạnh Kosaraju.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: importedBy(5, [[0,3],[1,3],[3,4],[2,3],[1,3]], [3,4,0])",
+              "vi": "Ca 1"
+            },
+            "goi": "importedBy(5, [[0,3],[1,3],[3,4],[2,3],[1,3]], [3,4,0])",
+            "mongDoi": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                3
+              ],
+              []
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: importedBy(3, [[0,1]], [1,1])",
+              "vi": "Ca 2"
+            },
+            "goi": "importedBy(3, [[0,1]], [1,1])",
+            "mongDoi": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "moTa": {
+              "en": "No imports",
+              "vi": "Không có import"
+            },
+            "goi": "importedBy(2, [], [0,1])",
+            "mongDoi": [
+              [],
+              []
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "importedBy(4, [[3,0],[2,0],[1,0]], [])",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A cycle of imports",
+              "vi": "Vòng import"
+            },
+            "goi": "importedBy(4, [[0,1],[1,2],[2,3],[3,0]], [0,1,2,3])",
+            "mongDoi": [
+              [
+                3
+              ],
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Numeric order",
+              "vi": "Thứ tự số"
+            },
+            "goi": "importedBy(12, [[11,5],[10,5],[9,5],[2,5]], [5])",
+            "mongDoi": [
+              [
+                2,
+                9,
+                10,
+                11
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "importedBy(3, [[0,1],[0,2],[1,2]], [2,1,0])",
+            "mongDoi": [
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ],
+              []
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 modules, 200 000 imports, 100 000 questions (scanning per question times out)",
+              "vi": "Hiệu năng: 100 000 module, 200 000 import, 100 000 câu hỏi (quét mỗi câu thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, im = [], q = []; for (var i = 0; i < 200000; i++) { var a = R(n), b = R(n); if (a === b) b = (b + 1) % n; im.push([a, b]); } for (var j = 0; j < 100000; j++) q.push(R(n)); var r = importedBy(n, im, q); var h = 0, tot = 0; for (var k = 0; k < r.length; k++) { tot += r[k].length; for (var t = 0; t < r[k].length; t++) h = (h * 31 + r[k][t]) % 1000000007; } return { total: tot, h: h };\n})()",
+            "mongDoi": {
+              "total": 199379,
+              "h": 320736024
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Answering with the forward list <code>adj[q]</code>: that is what q imports, not who imports q.|||Trả danh sách xuôi <code>adj[q]</code>: đó là những gì q import, không phải ai import q."
+        },
+        {
+          "loi": "Filtering the whole import list for every query: O(m · q) = 2·10¹⁰ ⇒ times out.|||Lọc toàn bộ danh sách import cho mỗi truy vấn: O(m · q) = 2·10¹⁰ ⇒ hết giờ."
+        },
+        {
+          "loi": "Forgetting to dedupe: a module that imports q from two files appears twice.|||Quên khử trùng: một module import q từ hai tệp sẽ xuất hiện hai lần."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "directed edge",
+          "vi": "cạnh có hướng"
+        },
+        {
+          "en": "transpose graph",
+          "vi": "đồ thị chuyển vị (đảo chiều cạnh)"
+        },
+        {
+          "en": "reverse dependency",
+          "vi": "phụ thuộc ngược"
+        }
+      ]
+    },
+    {
+      "title": "Exam hall: how many proctor groups when seats share rows or columns",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "graph modelling",
+        "bipartite graph",
+        "union-find"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>In a huge exam hall, <code>seats[i] = [row, col]</code> is an occupied seat. Proctors are assigned so that two occupied seats in the <b>same row or the same column</b> are watched by the same group — and this is transitive: if A shares a row with B and B shares a column with C, then A, B, C are one group.</p>\n<p>Write <code>proctorGroups(seats)</code> returning the number of groups. Rows and columns are numbered up to 10⁹ and there are up to 10⁵ seats, so comparing every pair of seats (10¹⁰ pairs) is too slow — find a smarter graph. (Close to LeetCode \"Most Stones Removed with Same Row or Column\", which asks n − groups.)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong một phòng thi rất lớn, <code>seats[i] = [row, col]</code> là một ghế có người. Giám thị được phân sao cho hai ghế có người <b>cùng hàng hoặc cùng cột</b> do cùng một nhóm trông — và quan hệ này bắc cầu: nếu A cùng hàng với B và B cùng cột với C, thì A, B, C là một nhóm.</p>\n<p>Viết <code>proctorGroups(seats)</code> trả về số nhóm. Hàng và cột đánh số tới 10⁹ và có tới 10⁵ ghế, nên so mọi cặp ghế (10¹⁰ cặp) là quá chậm — hãy tìm một đồ thị khôn hơn. (Gần với \"Most Stones Removed with Same Row or Column\" trên LeetCode, đề đó hỏi n − số nhóm.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "seats — array of [row, col] (0 ≤ row, col ≤ 10⁹; a seat may be listed twice).|||seats — mảng [row, col] (0 ≤ row, col ≤ 10⁹; một ghế có thể bị ghi hai lần).",
+      "outputSpec": "number — the number of proctor groups.|||number — số nhóm giám thị.",
+      "constraints": "0 ≤ seats.length ≤ 10⁵.\nTarget: O(n α(n)) with union-find (or O(n) with BFS over row/column vertices). The seat-to-seat graph has O(n²) edges.|||0 ≤ seats.length ≤ 10⁵.\nMục tiêu: O(n α(n)) với union-find (hoặc O(n) với BFS trên các đỉnh hàng/cột). Đồ thị ghế-nối-ghế có O(n²) cạnh.",
+      "examplesJson": [
+        {
+          "input": "proctorGroups([[0,0],[0,7],[5,7],[3,3],[9,1]])",
+          "output": "3",
+          "explanation": "(0,0)–(0,7) share row 0, (0,7)–(5,7) share column 7 ⇒ one group; (3,3) and (9,1) are alone ⇒ 3.|||(0,0)–(0,7) chung hàng 0, (0,7)–(5,7) chung cột 7 ⇒ một nhóm; (3,3) và (9,1) đứng riêng ⇒ 3."
+        },
+        {
+          "input": "proctorGroups([[5,2],[2,5]])",
+          "output": "2",
+          "explanation": "Row 5 and column 5 are different things: 2 groups.|||Hàng 5 và cột 5 là hai thứ khác nhau: 2 nhóm."
+        }
+      ],
+      "hintsJson": [
+        "Building edges between seats can create n² edges (everyone in one row). Change what the vertices are.|||Dựng cạnh giữa các ghế có thể tạo n² cạnh (mọi người cùng một hàng). Hãy đổi thứ đóng vai đỉnh.",
+        "Make every distinct ROW and every distinct COLUMN a vertex, and each seat an EDGE between its row and its column. Two seats in the same row now share a vertex.|||Cho mỗi HÀNG khác nhau và mỗi CỘT khác nhau làm một đỉnh, và mỗi ghế là một CẠNH nối hàng với cột của nó. Hai ghế cùng hàng giờ chung một đỉnh.",
+        "The answer is the number of connected components of that bipartite graph. Union-find with a Map from \"r&lt;row&gt;\" / \"c&lt;col&gt;\" to an index does it in one pass (rows and columns need different keys!).|||Đáp án là số thành phần liên thông của đồ thị hai phía đó. Union-find với Map từ \"r&lt;row&gt;\" / \"c&lt;col&gt;\" sang chỉ số làm được trong một lượt (hàng và cột phải khác khoá!)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * seats: [row, col][] — occupied seats\n * returns the number of groups (seats sharing a row or a column, transitively)\n */\nfunction proctorGroups(seats) {\n  // Write your solution here\n  return new Set(seats.map(s => s[0])).size;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — rows and columns are vertices, each seat is an edge; count components with union-find.\nfunction proctorGroups(seats) {\n  // Vertices = distinct rows and distinct columns; each seat is an EDGE joining its row to its column.\n  // Two seats sharing a row or a column share a vertex ⇒ the groups are the connected components that contain a seat.\n  const id = new Map(); // 'r12' / 'c7' → vertex number\n  const parent = [];\n  const vertex = (k) => { if (!id.has(k)) { id.set(k, parent.length); parent.push(parent.length); } return id.get(k); };\n  const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };\n  let components = 0;\n  for (const [r, c] of seats) {\n    const before = parent.length;\n    const a = vertex('r' + r), b = vertex('c' + c);\n    components += parent.length - before;     // every new vertex starts as its own component\n    const ra = find(a), rb = find(b);\n    if (ra !== rb) { parent[ra] = rb; components--; } // joining two components\n  }\n  return components;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Seats are connected iff they share a row or column, transitively — exactly the connectivity of the bipartite graph whose vertices are rows ∪ columns and whose edges are seats (two seats sharing a row share that row vertex). That graph has at most 2n vertices and n edges, unlike the seat graph with up to n² edges. Union-find with path halving counts components on the fly: each new vertex adds one, each successful union removes one. O(n α(n)) time, O(n) memory. Picking the right vertices is the whole representation lesson.</p>",
+      "solutionExplanationHtmlVi": "<p>Các ghế nối nhau khi và chỉ khi chung hàng hoặc cột, theo bắc cầu — đúng bằng tính liên thông của đồ thị hai phía có đỉnh là hàng ∪ cột và cạnh là ghế (hai ghế cùng hàng chung đỉnh hàng đó). Đồ thị đó có tối đa 2n đỉnh và n cạnh, khác với đồ thị ghế có tới n² cạnh. Union-find với nén nửa đường đếm thành phần ngay trong lúc chạy: mỗi đỉnh mới cộng một, mỗi phép hợp thành công trừ một. O(n α(n)) thời gian, O(n) bộ nhớ. Chọn đúng thứ làm đỉnh chính là toàn bộ bài học về biểu diễn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: proctorGroups([[0,0],[0,7],[5,7],[3,3],[9,1]])",
+              "vi": "Ca 1"
+            },
+            "goi": "proctorGroups([[0,0],[0,7],[5,7],[3,3],[9,1]])",
+            "mongDoi": 3
+          },
+          {
+            "moTa": {
+              "en": "Case 2: proctorGroups([[5,2],[2,5]])",
+              "vi": "Ca 2"
+            },
+            "goi": "proctorGroups([[5,2],[2,5]])",
+            "mongDoi": 2
+          },
+          {
+            "moTa": {
+              "en": "Empty hall",
+              "vi": "Phòng trống"
+            },
+            "goi": "proctorGroups([])",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "proctorGroups([[1000000000,1000000000]])",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The same seat listed three times",
+              "vi": "Cùng một ghế ghi ba lần"
+            },
+            "goi": "proctorGroups([[1,1],[1,1],[1,1]])",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "proctorGroups([[0,0],[1,1],[2,2],[0,2]])",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "proctorGroups([[0,1],[1,0],[1,2],[2,1],[3,3]])",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Everyone in one row",
+              "vi": "Mọi người cùng một hàng"
+            },
+            "goi": "proctorGroups([[0,0],[0,1],[0,2],[0,3]])",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "proctorGroups([[4,4],[4,5],[6,5],[6,4],[7,9],[8,10],[7,10]])",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 seats (comparing every pair times out)",
+              "vi": "Hiệu năng: 100 000 ghế (so mọi cặp thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar s = []; for (var i = 0; i < 100000; i++) s.push([R(150000), R(150000)]); for (var j = 0; j < 2000; j++) s.push([7, R(1000000000)]); return proctorGroups(s);\n})()",
+            "mongDoi": 45670
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing every pair of seats: O(n²) = 10¹⁰ ⇒ times out.|||So mọi cặp ghế: O(n²) = 10¹⁰ ⇒ hết giờ."
+        },
+        {
+          "loi": "Using the same key space for rows and columns: row 5 and column 5 become one vertex and unrelated seats merge.|||Dùng chung không gian khoá cho hàng và cột: hàng 5 và cột 5 thành một đỉnh và các ghế không liên quan bị gộp."
+        },
+        {
+          "loi": "Allocating arrays of size 10⁹ for rows/columns: map the coordinates that actually occur instead.|||Cấp phát mảng cỡ 10⁹ cho hàng/cột: hãy ánh xạ chỉ những toạ độ thực sự xuất hiện."
+        },
+        {
+          "loi": "Counting distinct rows (or columns) only: rows joined through a shared column are one group.|||Chỉ đếm số hàng (hoặc cột) khác nhau: các hàng nối với nhau qua một cột chung là một nhóm."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "bipartite graph",
+          "vi": "đồ thị hai phía"
+        },
+        {
+          "en": "connected component",
+          "vi": "thành phần liên thông"
+        },
+        {
+          "en": "coordinate mapping",
+          "vi": "ánh xạ toạ độ (nén toạ độ)"
+        }
+      ]
+    }
+  ]
+}

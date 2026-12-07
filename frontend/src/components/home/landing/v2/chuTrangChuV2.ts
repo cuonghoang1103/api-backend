@@ -19,13 +19,6 @@ const VI = {
     xemLoTrinh: 'Xem lộ trình',
     dangHoc: (khoa: string, bai: string) => (bai ? `Đang học: ${khoa} · ${bai}` : `Đang học: ${khoa}`),
   },
-  khungCt: {
-    tieuDe: (soKy: number) => `Chương trình ${soKy} học kỳ`,
-    phu: 'Đi theo thứ tự, từ nhập môn tới ra nghề',
-    ky: (so: number) => `Kỳ ${so}`,
-    conLai: (n: number) => `và ${n} kỳ nữa`,
-    xemHet: 'Xem cả chương trình',
-  },
   so: {
     nhan: 'Số liệu đếm trực tiếp từ nội dung trên web',
     khoa: 'khoá học',
@@ -102,6 +95,7 @@ const VI = {
       moTa: 'Trợ lý CuongMini đọc mã, sửa tệp và chạy lệnh ngay trên máy bạn — có bản cho VS Code, Cursor.',
       lienKet: 'Tải AI Code',
     },
+    videoCachLam: 'Video cách làm',
     app: 'Ứng dụng di động',
     ctCourses: 'CT Courses (iPhone, iPad)',
     ctLanguage: 'CT Language',
@@ -137,6 +131,48 @@ const VI = {
     banQuyen: (nam: number) => `© ${nam} CuongThai. Xây dựng và viết bởi CuongHoang.`,
     nhanNav: 'Liên kết cuối trang',
   },
+  noiBat: {
+    nhanKhu: 'Học mà chơi',
+    sanChoi: {
+      chip: 'Sân chơi 3D',
+      alt: 'Khung hình thật trong sân chơi 3D của CuongThai: chiếc xe địa hình đỗ dưới tán cây hoa',
+      tieuDe: 'Lái xe quanh đảo học tập',
+      moTa: 'Thế giới 3D chạy ngay trong trình duyệt — phá tường để nhận câu hỏi từ vựng.',
+      vao: 'Vào sân chơi',
+      aria: 'Vào sân chơi 3D (mở hộp thoại lưu ý trước khi tải khoảng 35 MB)',
+      anhPhu: ['Đường đua', 'Thành tích', 'Hậu trường'] as [string, string, string],
+    },
+    lang: {
+      chip: 'Làng pixel',
+      tieuDe: 'Làng CuongMini',
+      moTa: 'Các bạn nhỏ trực từng góc web — chạm để nghe gợi ý.',
+      vao: 'Gặp các bạn',
+      alt: 'Khung hình làng pixel ban đêm: CuongMini và các agent đứng quanh đống lửa dưới dây đèn',
+    },
+    amThanh: { bat: 'Tắt âm thanh hiệu ứng', tat: 'Bật âm thanh hiệu ứng', nhan: 'Âm thanh' },
+  },
+  langPixel: {
+    tieuDe: 'Làng pixel CuongMini',
+    moTa: (n: number) =>
+      `CuongMini cùng ${n} người bạn nhỏ, mỗi bạn trông một góc web — luyện code, học trên trường, đi thi, học tiếng, làm dự án nhóm. Chạm vào một bạn để nghe gợi ý.`,
+    nhanDs: 'Ai trực ở đâu',
+    tai: 'Đang dựng làng…',
+  },
+  cuaSanChoi: {
+    nhan: 'Trước khi bước vào',
+    tieuDe: 'Sân chơi này chạy bằng card đồ hoạ của bạn',
+    moDau:
+      'Đây là thế giới 3D thời gian thực, dựng hoàn toàn bằng GPU trên thiết bị của bạn — không stream từ máy chủ, nên độ mượt phụ thuộc vào chiếc máy bạn đang dùng.',
+    y: [
+      ['Tải khoảng 35 MB', 'lần đầu chờ một chút nếu mạng chậm; lần sau trình duyệt dùng lại bộ nhớ đệm.'],
+      ['Cần trình duyệt tương đối mới', 'Chrome, Edge hoặc Safari vài năm gần đây; WebGPU có WebGL dự phòng.'],
+      ['Không dành cho máy yếu', 'laptop cũ, điện thoại giá rẻ và GPU tích hợp có thể bị giật.'],
+    ] as Array<[string, string]>,
+    ket: 'Mọi phần khác của web vẫn chạy bình thường nếu bạn bỏ qua.',
+    oLai: 'Ở lại trang này',
+    vao: 'Bước vào sân chơi',
+    dong: 'Đóng',
+  },
   lkXemThem: 'Xem thêm',
 };
 
@@ -155,13 +191,6 @@ const EN: BoChuTC = {
     chonKhoa: 'Choose a course',
     xemLoTrinh: 'See roadmaps',
     dangHoc: (khoa: string, bai: string) => (bai ? `In progress: ${khoa} · ${bai}` : `In progress: ${khoa}`),
-  },
-  khungCt: {
-    tieuDe: (soKy: number) => `A ${soKy}-term curriculum`,
-    phu: 'In order, from your first steps to your first job',
-    ky: (so: number) => `Term ${so}`,
-    conLai: (n: number) => `and ${n} more terms`,
-    xemHet: 'See the whole curriculum',
   },
   so: {
     nhan: 'Counted live from the content on the site',
@@ -239,6 +268,7 @@ const EN: BoChuTC = {
       moTa: 'CuongMini reads your code, edits files and runs commands on your machine — also inside VS Code and Cursor.',
       lienKet: 'Get AI Code',
     },
+    videoCachLam: 'How they were built (video)',
     app: 'Mobile apps',
     ctCourses: 'CT Courses (iPhone, iPad)',
     ctLanguage: 'CT Language',
@@ -273,6 +303,48 @@ const EN: BoChuTC = {
     },
     banQuyen: (nam: number) => `© ${nam} CuongThai. Built and written by CuongHoang.`,
     nhanNav: 'Footer links',
+  },
+  noiBat: {
+    nhanKhu: 'Learn by playing',
+    sanChoi: {
+      chip: '3D playground',
+      alt: 'A real frame from the CuongThai 3D playground: an off-road car parked under a blossom tree',
+      tieuDe: 'Drive around the learning island',
+      moTa: 'A 3D world right in your browser — break a wall to get a vocabulary question.',
+      vao: 'Enter the playground',
+      aria: 'Enter the 3D playground (opens a notice before downloading about 35 MB)',
+      anhPhu: ['Race track', 'Achievements', 'Behind the scenes'] as [string, string, string],
+    },
+    lang: {
+      chip: 'Pixel village',
+      tieuDe: 'The CuongMini village',
+      moTa: 'Little friends keep each corner of the site — tap one for a tip.',
+      vao: 'Meet them',
+      alt: 'A frame of the night pixel village: CuongMini and the agents around a campfire under string lights',
+    },
+    amThanh: { bat: 'Turn effect sounds off', tat: 'Turn effect sounds on', nhan: 'Sound' },
+  },
+  langPixel: {
+    tieuDe: 'The CuongMini pixel village',
+    moTa: (n: number) =>
+      `CuongMini and ${n} small friends each look after one part of the site — coding, coursework, exams, languages, team projects. Tap one for a tip.`,
+    nhanDs: 'Who keeps what',
+    tai: 'Building the village…',
+  },
+  cuaSanChoi: {
+    nhan: 'Before you enter',
+    tieuDe: 'This one runs on your graphics card',
+    moDau:
+      'The playground is a real-time 3D world rendered entirely on your device’s GPU — nothing is streamed from a server, so performance depends on the machine you are using.',
+    y: [
+      ['About 35 MB to download', 'the first visit takes a moment on a slow connection; it is cached afterwards.'],
+      ['Needs a recent browser', 'Chrome, Edge or Safari from the last couple of years; WebGPU with a WebGL fallback.'],
+      ['Not built for weak hardware', 'older laptops, low-end phones and integrated graphics may stutter.'],
+    ] as Array<[string, string]>,
+    ket: 'Everything else on the site works without it.',
+    oLai: 'Stay here',
+    vao: 'Enter the playground',
+    dong: 'Close',
   },
   lkXemThem: 'See more',
 };

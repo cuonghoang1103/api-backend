@@ -24,6 +24,7 @@ import DanhSachKyV2 from './DanhSachKyV2';
 import KhoiNganhV2 from './KhoiNganhV2';
 import TimMonV2 from './TimMonV2';
 import s from './academyV2.module.css';
+import KhuNoiBatMon from '@/components/courses/noi-bat/KhuNoiBatMon';
 
 export interface TrangAcademyV2Props {
   locale: 'en' | 'vi';
@@ -204,6 +205,11 @@ export default function TrangAcademyV2({
               ))}
             </ul>
           </section>
+        )}
+
+        {/* Giai đoạn 7b: khu "Môn nổi bật / Hot mùa thi / Nâng cao" kiểu trang khuyến mãi (mọi môn miễn phí). */}
+        {!coLoi && !loading && (
+          <KhuNoiBatMon allCourses={allCourses} semesters={semesters} nn={nn} c={cCourses} className="mt-10 sm:mt-12" />
         )}
 
         {coLoi ? (

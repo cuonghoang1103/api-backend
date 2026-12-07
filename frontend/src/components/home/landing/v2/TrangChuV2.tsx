@@ -3,9 +3,10 @@
 /**
  * Trang chủ "/" — CT Design v1, giai đoạn 7 (chỉ dựng khi <html> có `ui-v2`; `?ui=v1` trả nguyên trang cũ).
  *
- * Thứ tự: hero (một câu giá trị, một dòng phụ, MỘT nút chính + một nút phụ, bên phải là khung chương trình học thật)
- * → [đã đăng nhập] dải "Học tiếp" → hàng số liệu đếm thật → Khoá học → Academy + Lộ trình → Ngoại ngữ → Luyện tập
- * → CT Work / AI Code → chân trang gọn.
+ * Thứ tự: hero (một câu giá trị, một dòng phụ, MỘT nút chính + một nút phụ; bên phải là MÀN NỔI BẬT — sân chơi 3D + làng
+ * pixel, khung hình thật, âm thanh cute — giai đoạn 7b) → [đã đăng nhập] dải "Học tiếp" → hàng số liệu đếm thật → làng
+ * pixel sống → Khoá học → Academy + Lộ trình → Ngoại ngữ → Luyện tập → CT Work / AI Code → chân trang gọn.
+ * Video giới thiệu CT Work / AI Code KHÔNG ở trang chủ (chủ web dặn 07/12) — ở bài "cách làm" của từng cái (VideoHauTruong).
  *
  * Luật giữ khi sửa: mọi màu qua token `--c-*` (không `dark:`, không hex), chữ ≥ 12px, một nút nền tím duy nhất mỗi màn
  * (nút chính hero), số liệu chỉ lấy từ `duLieuTrangChu.ts` — thiếu thì bỏ ô, không thay bằng 0.
@@ -38,6 +39,9 @@ import { cn, pickLang } from '@/lib/utils';
 import { CHU_TRANG_CHU, dinhSoTC, type BoChuTC } from './chuTrangChuV2';
 import type { DuLieuTrangChu } from './duLieuTrangChu';
 import { useDuLieuTrangChu, useHocTiep, type MucHocTiep } from './useDuLieuTrangChu';
+import ManNoiBat from './ManNoiBat';
+import { VIDEO_HAU_TRUONG } from '@/components/video/hauTruong';
+import LangPixelV2 from './LangPixelV2';
 
 // Chỉ icon của các lộ trình tiêu biểu (tên icon đọc từ API) — không kéo cả bảng ~60 icon của `roadmap/icons.ts`.
 const ICON_LO_TRINH: Record<string, LucideIcon> = { Monitor, Server, Infinity: InfinityIcon, Layers, Sparkles, Grid3x3 };
@@ -59,11 +63,14 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
   return (
     <div className="bg-ct-canvas text-ct-text">
       <div className={KHUNG}>
-        <Hero c={c} nn={nn} d={d} daDangNhap={daDangNhap} hocTiep={muc[0] ?? null} />
+        <Hero c={c} nn={nn} daDangNhap={daDangNhap} hocTiep={muc[0] ?? null} />
 
         {daDangNhap && muc.length > 0 && <DaiHocTiep c={c} nn={nn} muc={muc} />}
 
         <HangSoLieu c={c} d={d} ds={ds} />
+
+        {/* ── Làng pixel sống (lối vào từ thẻ làng ở màn nổi bật) */}
+        <LangPixelV2 c={c} nn={nn} />
 
         {/* ── Khoá học */}
         <section aria-labelledby="tc-khoa" className="mt-16 sm:mt-20">
@@ -158,6 +165,16 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
             />
           </ul>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-ct-sm text-ct-text-3">
+            <span>{c.sanPham.videoCachLam}:</span>
+            <Link href={`/tech-trends/${VIDEO_HAU_TRUONG['ct-work'].baiViet.slug}`} className={LIEN_KET_CHU}>
+              CT Work
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href={`/tech-trends/${VIDEO_HAU_TRUONG['ai-code'].baiViet.slug}`} className={LIEN_KET_CHU}>
+              AI Code
+            </Link>
+          </p>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ct-sm text-ct-text-3">
             <span>{c.sanPham.app}:</span>
             <Link href="/ct-courses" className={LIEN_KET_CHU}>
               {c.sanPham.ctCourses}
@@ -183,19 +200,17 @@ const LIEN_KET_CHU =
 function Hero({
   c,
   nn,
-  d,
   daDangNhap,
   hocTiep,
 }: {
   c: BoChuTC;
   nn: NgonNgu;
-  d: DuLieuTrangChu;
   daDangNhap: boolean;
   hocTiep: MucHocTiep | null;
 }) {
   return (
-    <section aria-labelledby="tc-hero" className="pb-12 pt-20 sm:pb-16 sm:pt-28 lg:pt-32">
-      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_460px]">
+    <section aria-labelledby="tc-hero" className="pb-12 pt-20 sm:pb-16 sm:pt-24 lg:pt-28">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-16">
         <div className="min-w-0">
           <p className="text-ct-caption uppercase text-ct-accent-text">{c.hero.nhan}</p>
           <h1
@@ -258,71 +273,9 @@ function Hero({
           </p>
         </div>
 
-        <KhungChuongTrinh c={c} nn={nn} d={d} />
+        <ManNoiBat c={c} />
       </div>
     </section>
-  );
-}
-
-/** Khung bên phải hero: 4 học kỳ đầu của chương trình THẬT (tên kỳ + tên khoá), ẩn trên điện thoại. */
-function KhungChuongTrinh({ c, nn, d }: { c: BoChuTC; nn: NgonNgu; d: DuLieuTrangChu }) {
-  const ct = d.chuongTrinh;
-  return (
-    <div className="hidden rounded-ct-xl border border-ct-border bg-ct-surface p-6 shadow-ct-2 lg:block">
-      <p className="font-ct-heading text-ct-h4 font-semibold text-ct-text">
-        {ct ? c.khungCt.tieuDe(ct.soKy) : ' '}
-      </p>
-      <p className="mt-0.5 text-ct-sm text-ct-text-3">{c.khungCt.phu}</p>
-
-      <ol className="relative mt-5 space-y-4 before:absolute before:bottom-3 before:left-[13px] before:top-3 before:w-px before:bg-ct-border">
-        {ct
-          ? ct.kyDau.map((k, i) => (
-              <li key={k.so} className="relative grid grid-cols-[28px_minmax(0,1fr)] gap-3">
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'z-[1] flex h-7 w-7 items-center justify-center rounded-full border text-ct-caption tabular-nums',
-                    i === 0
-                      ? 'border-ct-accent bg-ct-accent-soft text-ct-accent-text'
-                      : 'border-ct-border-strong bg-ct-surface text-ct-text-2',
-                  )}
-                >
-                  {k.so}
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-ct-sm font-semibold text-ct-text">
-                    <span className="sr-only">{c.khungCt.ky(k.so)}: </span>
-                    {nn === 'vi' ? k.ten : k.tenEn}
-                  </p>
-                  <p className="mt-0.5 line-clamp-1 text-ct-xs text-ct-text-3">
-                    {k.mon.map((t) => pickLang(t, nn)).join(' · ')}
-                  </p>
-                </div>
-              </li>
-            ))
-          : Array.from({ length: 4 }, (_, i) => (
-              <li key={i} className="grid grid-cols-[28px_minmax(0,1fr)] gap-3" aria-hidden="true">
-                <span className="h-7 w-7 rounded-full bg-ct-surface-2" />
-                <div className="space-y-1.5 pt-0.5">
-                  <span className="block h-3.5 w-2/3 rounded-ct-xs bg-ct-surface-2" />
-                  <span className="block h-3 w-full rounded-ct-xs bg-ct-surface-2" />
-                </div>
-              </li>
-            ))}
-        {ct && ct.soKy > ct.kyDau.length && (
-          <li className="relative grid grid-cols-[28px_minmax(0,1fr)] gap-3">
-            <span aria-hidden="true" className="z-[1] flex h-7 w-7 items-center justify-center rounded-full border border-dashed border-ct-border-strong bg-ct-surface text-ct-text-3">
-              …
-            </span>
-            <p className="self-center text-ct-sm text-ct-text-3">{c.khungCt.conLai(ct.soKy - ct.kyDau.length)}</p>
-          </li>
-        )}
-      </ol>
-
-      <div className="mt-6 border-t border-ct-border pt-4">
-        <LienKetMuiTen href="/courses" nhan={c.khungCt.xemHet} />
-      </div>
-    </div>
   );
 }
 

@@ -13,10 +13,13 @@
 import type { Metadata } from 'next';
 import type { AppSite } from '@/components/appsite/types';
 import { CTW_COURSE_HREF } from '@/components/work/help/videos';
+import { VIDEO_HAU_TRUONG } from '@/components/video/hauTruong';
 
 const A = '/images/ct-work/app';
 
 export const CTWORK_SITE: AppSite = {
+  // Giai đoạn 7b: video 3D giới thiệu (từng tự phát trên trang chủ cũ) ⇒ mục "Hậu trường · Cách làm" ở /ct-work/gioi-thieu.
+  hauTruong: VIDEO_HAU_TRUONG['ct-work'],
   goc: '/ct-work',
   ten: 'CT Work',
   phuDe: 'Quản lý dự án cho nhóm',

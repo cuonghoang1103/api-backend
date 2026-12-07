@@ -12,6 +12,7 @@ import { chonNgonNgu, tenNganh, type BoChu, type CheDoXem, type NgonNgu } from '
 import { ThanhHocKyDesktop, ThanhHocKyMobile, useMucDangXem } from './ThanhHocKy';
 import { HangKhoaV2, MucHocTiepV2, TheKhoaV2 } from './TheKhoaV2';
 import v2s from './v2.module.css';
+import KhuNoiBatKhoa from '../../noi-bat/KhuNoiBatKhoa';
 
 const CHE_DO: readonly CheDoXem[] = ['lo-trinh', 'chuyen-nganh', 'tat-ca'];
 const CAP_DO = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'] as const;
@@ -80,6 +81,9 @@ export default function TrangV2({
             </ul>
           </section>
         )}
+
+        {/* Giai đoạn 7b: khu "Khoá nổi bật / Đang hot / Nâng cao" kiểu trang khuyến mãi (mọi khoá miễn phí). */}
+        {duLieu && <KhuNoiBatKhoa tatCa={tatCa} nn={nn} c={c} className="mt-10 sm:mt-12" />}
 
         {!duLieu ? (
           loi ? (

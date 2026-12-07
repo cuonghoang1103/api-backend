@@ -461,3 +461,64 @@ html.ui-v2 {
     justify-content: center;
   }
 }
+
+/* ── 1j. Trang chủ v2 (giai đoạn 7b): làng pixel sống trong khung `.tc-lang` (LangPixelV2) ──
+   Sân khấu thấp hơn bản cũ (bản cũ 560–640px, chiếm cả màn) và giữ chỗ đúng chiều cao ⇒ CLS 0 khi cảnh tải lười.
+   Chữ trong cảnh: bản cũ dùng mono 10–11px ⇒ nâng lên ≥ 12px; nhãn tên + bong bóng về Inter (khung code giữ mono vì là code). */
+.tc-lang.aw-section {
+  margin-top: var(--sp-6);
+}
+.tc-lang .aw-stage {
+  height: clamp(360px, 34vw, 460px);
+}
+.tc-lang .aw-name {
+  font-family: var(--ff-body);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.tc-lang .aw-bubble-place,
+.tc-lang .aw-bubble-tip,
+.tc-lang .aw-bubble-link {
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+}
+.tc-lang .aw-code,
+.tc-lang .aw-code-file,
+.tc-lang .aw-code-lang,
+.tc-lang .aw-code-status {
+  font-size: 12px;
+}
+.tc-lang .aw-chip {
+  width: 24px;
+  font: 700 12px/18px var(--ff-body);
+}
+.tc-lang .aw-emote {
+  font-family: var(--ff-body);
+}
+.tc-lang .aw-code {
+  --aw-lh: 17px;
+  width: 372px;
+}
+@media (max-width: 639px) {
+  .tc-lang .aw-stage {
+    height: 340px;
+  }
+  .tc-lang .aw-name {
+    font-size: 12px;
+    padding: 1px 6px;
+  }
+  .tc-lang .aw-code {
+    --aw-lh: 16px;
+    width: min(330px, calc(100vw - 20px));
+    font-size: 12px;
+  }
+}
+
+/* ── 1k. Hàng ngang cuộn được nhưng ẩn thanh cuộn (khu "Nổi bật" /courses, /academy — giai đoạn 7b) ── */
+.ct-cuon-an {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.ct-cuon-an::-webkit-scrollbar {
+  display: none;
+}

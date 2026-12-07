@@ -1,3 +1,4 @@
+import type { VideoHauTruong } from '@/components/video/hauTruong';
 /**
  * Bộ "trang chủ app" dùng chung (17/11/2026) — CT Language (/language/app), CT Work (/ct-work), CT Courses sau này.
  *
@@ -93,4 +94,6 @@ export interface AppSite {
   loiChao?: string;
   /** 2–4 sticker chữ dán quanh điện thoại ở hero (あ · 汉 · Aa…) */
   nhanDan?: string[];
+  /** Video "Hậu trường · Cách làm" ở trang Giới thiệu (giai đoạn 7b — video 3D rời trang chủ). */
+  hauTruong?: VideoHauTruong;
 }

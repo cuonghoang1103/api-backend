@@ -208,6 +208,8 @@ export interface KetQuaKiem {
   nhom?: string | null;
   moTa?: string;
   thay?: string;
+  /** Giá trị mong đợi (kiểm mẫu — máy chấm Java, 07/12/2026). */
+  mong?: string;
   ms?: number;
 }
 

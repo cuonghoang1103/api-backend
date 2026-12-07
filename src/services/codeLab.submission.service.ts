@@ -21,6 +21,7 @@ import {
   type KetQuaKiem,
 } from './codeLab.cham.js';
 import { normalizeCodeBlocks, upsertProgress } from './codeLab.service.js';
+import { chamJavaMayNha, coDaNgon, tinhLuotNgay } from './codeLab.mayChu.js';
 
 const DE_SELECT = {
   id: true,
@@ -66,15 +67,25 @@ export interface SubmissionInput {
   answers?: unknown;
   /** Tổng thời gian chấm (ms) đo ở trình duyệt. */
   ms?: unknown;
+  /**
+   * Đề đa ngôn ngữ (07/12/2026): ngôn ngữ người học đã chọn. 'python' ⇒ trình duyệt chấm bằng Pyodide (như JS), lưu
+   * grade_kind 'python'. 'java' KHÔNG đi đường này (trình duyệt không chấm được) — dùng POST /cham-may-chu.
+   */
+  ngon?: unknown;
 }
 
 const TRAN_CODE_BYTES = 400_000;
 
 export async function createSubmission(userId: number, exerciseId: number, input: SubmissionInput) {
   const ex = await layDe(exerciseId);
-  const kind = gradeKindOf(ex.testsJson, ex.gradeKind);
+  let kind = gradeKindOf(ex.testsJson, ex.gradeKind);
   if (!kind || !BROWSER_GRADE_KINDS.has(kind)) {
     throw new BadRequestError('Bài này chưa có máy chấm trên web — chấm máy chủ (Java/SQL/Bash) sắp có.');
+  }
+  if (input.ngon != null && input.ngon !== 'javascript' && input.ngon !== kind) {
+    if (input.ngon === 'java') throw new BadRequestError('Bài Java chấm bằng máy chấm máy chủ — bấm Nộp lại trên trang bài.');
+    if (input.ngon !== 'python' || !coDaNgon(ex.testsJson, 'python')) throw new BadRequestError('Bài này không chấm được bằng ngôn ngữ đó.');
+    kind = 'python';
   }
 
   let ketQua: KetQuaKiem[];
@@ -95,12 +106,50 @@ export async function createSubmission(userId: number, exerciseId: number, input
     code = blocks as unknown as Prisma.InputJsonValue;
   }
 
+  const savedCode = STATIC_GRADE_KINDS.has(kind) ? undefined : input.code;
+  return ghiLuot(userId, ex, kind, ketQua, code, savedCode, input.ms);
+}
+
+/**
+ * Chấm Java bằng máy chấm máy nhà (07/12/2026). `cheDo: 'chay'` ⇒ chỉ kiểm mẫu, KHÔNG lưu. `'nop'` ⇒ mọi kiểm, LƯU lượt nộp
+ * (grade_kind 'java') — kết quả do máy chấm ký HMAC trả về, không phải trình duyệt báo.
+ */
+export async function chamMayChu(userId: number, exerciseId: number, input: { code?: unknown; cheDo?: unknown; ngon?: unknown }) {
+  if (input.ngon !== 'java') throw new BadRequestError('Máy chấm máy chủ hiện chỉ chấm Java.');
+  const cheDo = input.cheDo === 'nop' ? 'nop' : 'chay';
+  const ex = await layDe(exerciseId);
+  const blocks = normalizeCodeBlocks(input.code, 'java');
+  if (JSON.stringify(blocks).length > TRAN_CODE_BYTES) throw new BadRequestError('Bài làm quá lớn (tối đa ~400 KB).');
+  tinhLuotNgay(userId);
+  const r = await chamJavaMayNha(ex.testsJson, blocks, cheDo);
+  const tinh = r.ketQua;
+  const diemChay = tinhDiem(ex.testsJson, tinh);
+  if (cheDo === 'chay') {
+    return { cheDo, bienDich: r.bienDich, ketQua: tinh, diem: diemChay, ms: r.ms, luu: null };
+  }
+  const luu = await ghiLuot(userId, ex, 'java', tinh, blocks as unknown as Prisma.InputJsonValue, input.code, r.ms);
+  return { cheDo, bienDich: r.bienDich, ketQua: tinh, diem: luu.diem, ms: r.ms, luu };
+}
+
+type DeNop = Awaited<ReturnType<typeof layDe>>;
+
+/** Lưu một lượt Nộp + cập nhật tiến độ (đạt ⇒ SOLVED, không hạ bài đã giải). */
+async function ghiLuot(
+  userId: number,
+  ex: DeNop,
+  kind: string,
+  ketQua: KetQuaKiem[],
+  code: Prisma.InputJsonValue | typeof Prisma.DbNull,
+  savedCode: unknown,
+  msVao: unknown,
+) {
+  const exerciseId = ex.id;
   const passed = ketQua.filter((k) => k.dat).length;
   const total = ketQua.length;
   const diem = tinhDiem(ex.testsJson, ketQua);
   // đạt 100% kiểm — riêng 'mutation': bộ test xanh + diệt ≥ ngưỡng đột biến của đề (chapNhan)
   const accepted = total > 0 && chapNhan(ex.testsJson, ketQua);
-  const ms = typeof input.ms === 'number' && Number.isFinite(input.ms) ? Math.max(0, Math.min(3_600_000, Math.round(input.ms))) : null;
+  const ms = typeof msVao === 'number' && Number.isFinite(msVao) ? Math.max(0, Math.min(3_600_000, Math.round(msVao))) : null;
 
   const sub = await prisma.codeSubmission.create({
     data: {
@@ -124,7 +173,6 @@ export async function createSubmission(userId: number, exerciseId: number, input
     where: { uk_code_progress_user_exercise: { userId, exerciseId } },
     select: { status: true },
   });
-  const savedCode = STATIC_GRADE_KINDS.has(kind) ? undefined : input.code;
   const progress = await upsertProgress(
     userId,
     exerciseId,

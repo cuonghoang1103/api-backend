@@ -78,7 +78,28 @@
               3,
               4,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "anhnt",
+                  "anhnt2",
+                  "anhtv",
+                  "binhpq",
+                  "anhnt"
+                ],
+                [
+                  "anhnt",
+                  "an",
+                  "c"
+                ]
+              ],
+              "mong": [
+                3,
+                4,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -90,7 +111,25 @@
               2,
               1,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "hoa.lt",
+                  "hoang"
+                ],
+                [
+                  "",
+                  "hoa.",
+                  "hoang.x"
+                ]
+              ],
+              "mong": [
+                2,
+                1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -101,7 +140,20 @@
             "mongDoi": [
               0,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [],
+                [
+                  "a",
+                  ""
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -116,7 +168,30 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "ab",
+                  "abc"
+                ],
+                [
+                  "a",
+                  "ab",
+                  "abc",
+                  "abcd",
+                  "b"
+                ]
+              ],
+              "mong": [
+                3,
+                2,
+                1,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -125,7 +200,16 @@
             },
             "goi": "prefixCounts([\"x\"], [])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "x"
+                ],
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -139,7 +223,29 @@
               0,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "se1801",
+                  "se1802",
+                  "se1702",
+                  "ai1801"
+                ],
+                [
+                  "se18",
+                  "se1",
+                  "1801",
+                  "s"
+                ]
+              ],
+              "mong": [
+                2,
+                3,
+                0,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -152,7 +258,26 @@
               3,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "dup",
+                  "dup",
+                  "dup"
+                ],
+                [
+                  "dup",
+                  "du",
+                  "dupe"
+                ]
+              ],
+              "mong": [
+                3,
+                3,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -164,9 +289,25 @@
               "count": 100000,
               "total": 284415944,
               "h": 975377965
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "prefixCounts",
+          "kieu": "(string[] emails, string[] prefixes) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] prefixCounts(String[] emails, String[] prefixes) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def prefixCounts(self, emails: List[str], prefixes: List[str]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -274,7 +415,25 @@
               "co",
               "pus",
               "pul"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "checkout",
+                  "cherry",
+                  "commit",
+                  "push",
+                  "pull"
+                ]
+              ],
+              "mong": [
+                "chec",
+                "cher",
+                "co",
+                "pus",
+                "pul"
+              ]
+            }
           },
           {
             "moTa": {
@@ -286,7 +445,21 @@
               "run",
               "runa",
               "re"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "run",
+                  "runall",
+                  "reset"
+                ]
+              ],
+              "mong": [
+                "run",
+                "runa",
+                "re"
+              ]
+            }
           },
           {
             "moTa": {
@@ -294,7 +467,13 @@
               "vi": "Không có lệnh"
             },
             "goi": "abbreviations([])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -305,7 +484,17 @@
             "mongDoi": [
               "s"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "status"
+                ]
+              ],
+              "mong": [
+                "s"
+              ]
+            }
           },
           {
             "moTa": {
@@ -318,7 +507,21 @@
               "ab",
               "abc"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "ab",
+                  "abc"
+                ]
+              ],
+              "mong": [
+                "a",
+                "ab",
+                "abc"
+              ]
+            }
           },
           {
             "moTa": {
@@ -332,7 +535,23 @@
               "logo",
               "li"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "log",
+                  "login",
+                  "logout",
+                  "list"
+                ]
+              ],
+              "mong": [
+                "log",
+                "logi",
+                "logo",
+                "li"
+              ]
+            }
           },
           {
             "moTa": {
@@ -347,7 +566,25 @@
               "gro",
               "g"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "grade",
+                  "grader",
+                  "graph",
+                  "group",
+                  "g"
+                ]
+              ],
+              "mong": [
+                "grade",
+                "grader",
+                "grap",
+                "gro",
+                "g"
+              ]
+            }
           },
           {
             "moTa": {
@@ -360,7 +597,21 @@
               "zy",
               "y"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "zz",
+                  "zy",
+                  "yz"
+                ]
+              ],
+              "mong": [
+                "zz",
+                "zy",
+                "y"
+              ]
+            }
           },
           {
             "moTa": {
@@ -372,9 +623,25 @@
               "n": 80000,
               "totalLen": 436845,
               "h": 665722995
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "abbreviations",
+          "kieu": "(string[] commands) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] abbreviations(String[] commands) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def abbreviations(self, commands: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -472,7 +739,18 @@
               "vi": "Ca 1"
             },
             "goi": "normaliseTags([\"react\",\"intern\",\"java\"], \"looking for internship reacthooks javascript devs\")",
-            "mongDoi": "looking for intern react java devs"
+            "mongDoi": "looking for intern react java devs",
+            "du": {
+              "args": [
+                [
+                  "react",
+                  "intern",
+                  "java"
+                ],
+                "looking for internship reacthooks javascript devs"
+              ],
+              "mong": "looking for intern react java devs"
+            }
           },
           {
             "moTa": {
@@ -480,7 +758,17 @@
               "vi": "Ca 2"
             },
             "goi": "normaliseTags([\"re\",\"react\"], \"reactnative rest\")",
-            "mongDoi": "re re"
+            "mongDoi": "re re",
+            "du": {
+              "args": [
+                [
+                  "re",
+                  "react"
+                ],
+                "reactnative rest"
+              ],
+              "mong": "re re"
+            }
           },
           {
             "moTa": {
@@ -488,7 +776,14 @@
               "vi": "Không có gốc"
             },
             "goi": "normaliseTags([], \"nothing changes here\")",
-            "mongDoi": "nothing changes here"
+            "mongDoi": "nothing changes here",
+            "du": {
+              "args": [
+                [],
+                "nothing changes here"
+              ],
+              "mong": "nothing changes here"
+            }
           },
           {
             "moTa": {
@@ -497,7 +792,16 @@
             },
             "goi": "normaliseTags([\"a\"], \"\")",
             "mongDoi": "",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a"
+                ],
+                ""
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -506,7 +810,16 @@
             },
             "goi": "normaliseTags([\"reac\"], \"react rea reac\")",
             "mongDoi": "reac rea reac",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "reac"
+                ],
+                "react rea reac"
+              ],
+              "mong": "reac rea reac"
+            }
           },
           {
             "moTa": {
@@ -515,7 +828,18 @@
             },
             "goi": "normaliseTags([\"cat\",\"cat\",\"ca\"], \"cattle cart cab c\")",
             "mongDoi": "ca ca ca c",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "cat",
+                  "cat",
+                  "ca"
+                ],
+                "cattle cart cab c"
+              ],
+              "mong": "ca ca ca c"
+            }
           },
           {
             "moTa": {
@@ -524,7 +848,18 @@
             },
             "goi": "normaliseTags([\"spring\",\"sprint\",\"sp\"], \"springboot sprintreview spa s\")",
             "mongDoi": "sp sp sp s",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "spring",
+                  "sprint",
+                  "sp"
+                ],
+                "springboot sprintreview spa s"
+              ],
+              "mong": "sp sp sp s"
+            }
           },
           {
             "moTa": {
@@ -533,7 +868,16 @@
             },
             "goi": "normaliseTags([\"abc\"], \"ab abc abcd\")",
             "mongDoi": "ab abc abc",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "abc"
+                ],
+                "ab abc abcd"
+              ],
+              "mong": "ab abc abc"
+            }
           },
           {
             "moTa": {
@@ -544,9 +888,25 @@
             "mongDoi": {
               "len": 1550816,
               "h": 294595400
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "normaliseTags",
+          "kieu": "(string[] roots, string text) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String normaliseTags(String[] roots, String text) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def normaliseTags(self, roots: List[str], text: str) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -647,7 +1007,23 @@
               "vi": "Ca 1"
             },
             "goi": "longestBuildable([\"c\",\"co\",\"cod\",\"code\",\"coder\",\"b\",\"bu\",\"bug\",\"bugs\"])",
-            "mongDoi": "coder"
+            "mongDoi": "coder",
+            "du": {
+              "args": [
+                [
+                  "c",
+                  "co",
+                  "cod",
+                  "code",
+                  "coder",
+                  "b",
+                  "bu",
+                  "bug",
+                  "bugs"
+                ]
+              ],
+              "mong": "coder"
+            }
           },
           {
             "moTa": {
@@ -655,7 +1031,21 @@
               "vi": "Ca 2"
             },
             "goi": "longestBuildable([\"a\",\"ap\",\"app\",\"appl\",\"apply\",\"apple\",\"banana\"])",
-            "mongDoi": "apple"
+            "mongDoi": "apple",
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "ap",
+                  "app",
+                  "appl",
+                  "apply",
+                  "apple",
+                  "banana"
+                ]
+              ],
+              "mong": "apple"
+            }
           },
           {
             "moTa": {
@@ -663,7 +1053,16 @@
               "vi": "Không có từ một chữ ⇒ \"\""
             },
             "goi": "longestBuildable([\"hello\",\"world\"])",
-            "mongDoi": ""
+            "mongDoi": "",
+            "du": {
+              "args": [
+                [
+                  "hello",
+                  "world"
+                ]
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -672,7 +1071,13 @@
             },
             "goi": "longestBuildable([])",
             "mongDoi": "",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -681,7 +1086,17 @@
             },
             "goi": "longestBuildable([\"z\",\"y\",\"x\"])",
             "mongDoi": "x",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "z",
+                  "y",
+                  "x"
+                ]
+              ],
+              "mong": "x"
+            }
           },
           {
             "moTa": {
@@ -690,7 +1105,23 @@
             },
             "goi": "longestBuildable([\"a\",\"ab\",\"abc\",\"abcd\",\"b\",\"abd\",\"abde\",\"abdef\",\"ac\"])",
             "mongDoi": "abdef",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "ab",
+                  "abc",
+                  "abcd",
+                  "b",
+                  "abd",
+                  "abde",
+                  "abdef",
+                  "ac"
+                ]
+              ],
+              "mong": "abdef"
+            }
           },
           {
             "moTa": {
@@ -699,7 +1130,17 @@
             },
             "goi": "longestBuildable([\"ab\",\"abc\",\"abcd\"])",
             "mongDoi": "",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "ab",
+                  "abc",
+                  "abcd"
+                ]
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -708,9 +1149,37 @@
             },
             "goi": "longestBuildable([\"m\",\"m\",\"ma\",\"mat\",\"math\",\"mb\",\"mba\",\"mbaa\"])",
             "mongDoi": "math",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "m",
+                  "m",
+                  "ma",
+                  "mat",
+                  "math",
+                  "mb",
+                  "mba",
+                  "mbaa"
+                ]
+              ],
+              "mong": "math"
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestBuildable",
+          "kieu": "(string[] words) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String longestBuildable(String[] words) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestBuildable(self, words: List[str]) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -813,7 +1282,21 @@
             "mongDoi": [
               2,
               6
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "spam",
+                  "scam",
+                  "am"
+                ],
+                "iamscammed"
+              ],
+              "mong": [
+                2,
+                6
+              ]
+            }
           },
           {
             "moTa": {
@@ -824,7 +1307,20 @@
             "mongDoi": [
               3,
               7
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "bad",
+                  "badword"
+                ],
+                "abadwordx"
+              ],
+              "mong": [
+                3,
+                7
+              ]
+            }
           },
           {
             "moTa": {
@@ -832,7 +1328,16 @@
               "vi": "Luồng rỗng"
             },
             "goi": "bannedAlerts([\"x\"], \"\")",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "x"
+                ],
+                ""
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -841,7 +1346,14 @@
             },
             "goi": "bannedAlerts([], \"hello\")",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                "hello"
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -854,7 +1366,20 @@
               2,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "aa"
+                ],
+                "aaaa"
+              ],
+              "mong": [
+                1,
+                2,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -866,7 +1391,20 @@
               2,
               5
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "abc",
+                  "c"
+                ],
+                "abcabc"
+              ],
+              "mong": [
+                2,
+                5
+              ]
+            }
           },
           {
             "moTa": {
@@ -878,7 +1416,20 @@
               4,
               12
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "longword",
+                  "word"
+                ],
+                "swordlongwordd"
+              ],
+              "mong": [
+                4,
+                12
+              ]
+            }
           },
           {
             "moTa": {
@@ -891,7 +1442,20 @@
               1,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "q"
+                ],
+                "qqq"
+              ],
+              "mong": [
+                0,
+                1,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -903,7 +1467,19 @@
               4,
               7
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "xyz"
+                ],
+                "xyxyzxyz"
+              ],
+              "mong": [
+                4,
+                7
+              ]
+            }
           },
           {
             "moTa": {
@@ -921,9 +1497,25 @@
                 133
               ],
               "h": 263043390
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "bannedAlerts",
+          "kieu": "(string[] banned, string stream) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] bannedAlerts(String[] banned, String stream) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def bannedAlerts(self, banned: List[str], stream: str) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1032,7 +1624,31 @@
               "code",
               "lab",
               "pie"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "code",
+                  "lpie",
+                  "abug"
+                ],
+                [
+                  "code",
+                  "cold",
+                  "bug",
+                  "pie",
+                  "cope",
+                  "lab",
+                  "clap"
+                ]
+              ],
+              "mong": [
+                "bug",
+                "code",
+                "lab",
+                "pie"
+              ]
+            }
           },
           {
             "moTa": {
@@ -1043,7 +1659,24 @@
             "mongDoi": [
               "ab",
               "ba"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "ab"
+                ],
+                [
+                  "aba",
+                  "ab",
+                  "ba",
+                  "ab"
+                ]
+              ],
+              "mong": [
+                "ab",
+                "ba"
+              ]
+            }
           },
           {
             "moTa": {
@@ -1051,7 +1684,16 @@
               "vi": "Lưới rỗng"
             },
             "goi": "traceableWords([], [\"a\"])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [],
+                [
+                  "a"
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -1062,7 +1704,22 @@
             "mongDoi": [
               "a"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a"
+                ],
+                [
+                  "a",
+                  "aa",
+                  "b"
+                ]
+              ],
+              "mong": [
+                "a"
+              ]
+            }
           },
           {
             "moTa": {
@@ -1074,7 +1731,24 @@
               "aaa",
               "aaaa"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "aa",
+                  "aa"
+                ],
+                [
+                  "aaaa",
+                  "aaaaa",
+                  "aaa"
+                ]
+              ],
+              "mong": [
+                "aaa",
+                "aaaa"
+              ]
+            }
           },
           {
             "moTa": {
@@ -1087,7 +1761,29 @@
               "abed",
               "ihgfedcba"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "abc",
+                  "fed",
+                  "ghi"
+                ],
+                [
+                  "abcdefghi",
+                  "adg",
+                  "cfi",
+                  "abed",
+                  "ihgfedcba",
+                  "aei"
+                ]
+              ],
+              "mong": [
+                "abcdefghi",
+                "abed",
+                "ihgfedcba"
+              ]
+            }
           },
           {
             "moTa": {
@@ -1102,7 +1798,35 @@
               "neat",
               "oath"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "oaan",
+                  "etae",
+                  "ihkr",
+                  "iflv"
+                ],
+                [
+                  "oath",
+                  "pea",
+                  "eat",
+                  "rain",
+                  "hike",
+                  "tea",
+                  "ate",
+                  "eta",
+                  "neat"
+                ]
+              ],
+              "mong": [
+                "ate",
+                "eat",
+                "eta",
+                "neat",
+                "oath"
+              ]
+            }
           },
           {
             "moTa": {
@@ -1111,7 +1835,17 @@
             },
             "goi": "traceableWords([\"xy\",\"zw\"], [])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "xy",
+                  "zw"
+                ],
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -1124,9 +1858,42 @@
               "bab",
               "baba"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "abab",
+                  "baba"
+                ],
+                [
+                  "abab",
+                  "baba",
+                  "abba",
+                  "aabb",
+                  "bab"
+                ]
+              ],
+              "mong": [
+                "abab",
+                "bab",
+                "baba"
+              ]
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "traceableWords",
+          "kieu": "(string[] board, string[] words) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] traceableWords(String[] board, String[] words) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def traceableWords(self, board: List[str], words: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

@@ -80,7 +80,50 @@
               false,
               true,
               false
-            ]
+            ],
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              ],
+              "mong": [
+                true,
+                false,
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -90,7 +133,22 @@
             "goi": "directLinks(3, [], [[0,1]])",
             "mongDoi": [
               false
-            ]
+            ],
+            "du": {
+              "args": [
+                3,
+                [],
+                [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              "mong": [
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -101,7 +159,40 @@
             "mongDoi": [
               true,
               false
-            ]
+            ],
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              ],
+              "mong": [
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -110,7 +201,15 @@
             },
             "goi": "directLinks(1, [], [])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                [],
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -124,7 +223,42 @@
               true,
               false
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                10,
+                [
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    6,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                false,
+                false,
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -137,7 +271,41 @@
               true,
               false
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                100000,
+                [
+                  [
+                    99999,
+                    0
+                  ],
+                  [
+                    12345,
+                    54321
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    99999
+                  ],
+                  [
+                    54321,
+                    12345
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              "mong": [
+                true,
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -152,7 +320,55 @@
               false,
               false
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    5,
+                    4
+                  ]
+                ]
+              ],
+              "mong": [
+                true,
+                true,
+                true,
+                false,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -163,9 +379,25 @@
             "mongDoi": {
               "yes": 13,
               "h": 151592192
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "directLinks",
+          "kieu": "(int n, int[][] cables, int[][] queries) -> bool[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public boolean[] directLinks(int n, int[][] cables, int[][] queries) {\n        // Write your solution here\n        return new boolean[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def directLinks(self, n: int, cables: List[List[int]], queries: List[List[int]]) -> List[bool]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -278,7 +510,43 @@
                 1
               ],
               []
-            ]
+            ],
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  2
+                ],
+                [
+                  2
+                ],
+                [
+                  0,
+                  1
+                ],
+                []
+              ]
+            }
           },
           {
             "moTa": {
@@ -305,7 +573,42 @@
               [
                 0
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                11,
+                [
+                  [
+                    10,
+                    0
+                  ],
+                  [
+                    9,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  9,
+                  10
+                ],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -317,7 +620,18 @@
               [],
               [],
               []
-            ]
+            ],
+            "du": {
+              "args": [
+                3,
+                []
+              ],
+              "mong": [
+                [],
+                [],
+                []
+              ]
+            }
           },
           {
             "moTa": {
@@ -328,7 +642,21 @@
             "mongDoi": [
               []
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                [
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                []
+              ]
+            }
           },
           {
             "moTa": {
@@ -358,7 +686,56 @@
                 3
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -382,7 +759,54 @@
                 0
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -406,7 +830,46 @@
                 4
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  2
+                ],
+                [
+                  1
+                ],
+                [],
+                [
+                  5
+                ],
+                [
+                  4
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -418,9 +881,25 @@
               "n": 100000,
               "total": 399990,
               "h": 406640673
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "neighborTable",
+          "kieu": "(int n, int[][] links) -> int[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[][] neighborTable(int n, int[][] links) {\n        // Write your solution here\n        return new int[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def neighborTable(self, n: int, links: List[List[int]]) -> List[List[int]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -525,7 +1004,20 @@
             "mongDoi": [
               4,
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "#.#",
+                  "...",
+                  "#.#"
+                ]
+              ],
+              "mong": [
+                4,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -536,7 +1028,19 @@
             "mongDoi": [
               2,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "..#",
+                  "#.."
+                ]
+              ],
+              "mong": [
+                2,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -547,7 +1051,16 @@
             "mongDoi": [
               0,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -559,7 +1072,18 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "."
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -571,7 +1095,20 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ".#.",
+                  "#.#",
+                  ".#."
+                ]
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -583,7 +1120,19 @@
               0,
               4
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "....",
+                  "...."
+                ]
+              ],
+              "mong": [
+                0,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -595,7 +1144,20 @@
               2,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#.",
+                  ".#",
+                  ".."
+                ]
+              ],
+              "mong": [
+                2,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -607,7 +1169,18 @@
               2,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "....."
+                ]
+              ],
+              "mong": [
+                2,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -619,7 +1192,21 @@
               0,
               4
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "..",
+                  "..",
+                  "..",
+                  ".."
+                ]
+              ],
+              "mong": [
+                0,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -631,9 +1218,35 @@
               6,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#.#.#",
+                  ".....",
+                  "#.#.#"
+                ]
+              ],
+              "mong": [
+                6,
+                2
+              ]
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "corridorShape",
+          "kieu": "(string[] grid) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] corridorShape(String[] grid) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def corridorShape(self, grid: List[str]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -736,7 +1349,31 @@
               "vi": "Ca 1"
             },
             "goi": "isTreeNetwork(5, [[0,1],[0,2],[0,3],[1,4]])",
-            "mongDoi": true
+            "mongDoi": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ]
+              ],
+              "mong": true
+            }
           },
           {
             "moTa": {
@@ -744,7 +1381,27 @@
               "vi": "Ca 2"
             },
             "goi": "isTreeNetwork(4, [[0,1],[1,2],[2,0]])",
-            "mongDoi": false
+            "mongDoi": false,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -752,7 +1409,14 @@
               "vi": "Một toà nhà"
             },
             "goi": "isTreeNetwork(1, [])",
-            "mongDoi": true
+            "mongDoi": true,
+            "du": {
+              "args": [
+                1,
+                []
+              ],
+              "mong": true
+            }
           },
           {
             "moTa": {
@@ -761,7 +1425,27 @@
             },
             "goi": "isTreeNetwork(3, [[0,1],[1,2],[2,0]])",
             "mongDoi": false,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -770,7 +1454,23 @@
             },
             "goi": "isTreeNetwork(3, [[0,1],[1,0]])",
             "mongDoi": false,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -779,7 +1479,19 @@
             },
             "goi": "isTreeNetwork(2, [[1,1]])",
             "mongDoi": false,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                2,
+                [
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -788,7 +1500,14 @@
             },
             "goi": "isTreeNetwork(2, [])",
             "mongDoi": false,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                2,
+                []
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -797,7 +1516,35 @@
             },
             "goi": "isTreeNetwork(6, [[5,4],[4,3],[3,2],[2,1],[1,0]])",
             "mongDoi": true,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              "mong": true
+            }
           },
           {
             "moTa": {
@@ -805,7 +1552,10 @@
               "vi": "Hiệu năng: chuỗi 100 000 toà (DFS sâu; ma trận không vừa)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar c = []; for (var i = 1; i < 100000; i++) c.push([i - 1, i]); return isTreeNetwork(100000, c);\n})()",
-            "mongDoi": true
+            "mongDoi": true,
+            "du": {
+              "sinh": 1
+            }
           },
           {
             "moTa": {
@@ -816,9 +1566,25 @@
             "mongDoi": [
               true,
               false
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "isTreeNetwork",
+          "kieu": "(int n, int[][] cables) -> bool",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public boolean isTreeNetwork(int n, int[][] cables) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def isTreeNetwork(self, n: int, cables: List[List[int]]) -> bool:\n        # Write your solution here\n        return False\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -930,7 +1696,50 @@
                 3
               ],
               []
-            ]
+            ],
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                [
+                  3,
+                  4,
+                  0
+                ]
+              ],
+              "mong": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  3
+                ],
+                []
+              ]
+            }
           },
           {
             "moTa": {
@@ -945,7 +1754,30 @@
               [
                 0
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -956,7 +1788,21 @@
             "mongDoi": [
               [],
               []
-            ]
+            ],
+            "du": {
+              "args": [
+                2,
+                [],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "mong": [
+                [],
+                []
+              ]
+            }
           },
           {
             "moTa": {
@@ -965,7 +1811,28 @@
             },
             "goi": "importedBy(4, [[3,0],[2,0],[1,0]], [])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -987,7 +1854,50 @@
                 2
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "mong": [
+                [
+                  3
+                ],
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1003,7 +1913,41 @@
                 11
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                12,
+                [
+                  [
+                    11,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    9,
+                    5
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ],
+                [
+                  5
+                ]
+              ],
+              "mong": [
+                [
+                  2,
+                  9,
+                  10,
+                  11
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1021,7 +1965,41 @@
               ],
               []
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                [
+                  2,
+                  1,
+                  0
+                ]
+              ],
+              "mong": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0
+                ],
+                []
+              ]
+            }
           },
           {
             "moTa": {
@@ -1032,9 +2010,25 @@
             "mongDoi": {
               "total": 199379,
               "h": 320736024
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "importedBy",
+          "kieu": "(int n, int[][] imports, int[] queries) -> int[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[][] importedBy(int n, int[][] imports, int[] queries) {\n        // Write your solution here\n        return new int[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def importedBy(self, n: int, imports: List[List[int]], queries: List[int]) -> List[List[int]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1134,7 +2128,34 @@
               "vi": "Ca 1"
             },
             "goi": "proctorGroups([[0,0],[0,7],[5,7],[3,3],[9,1]])",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    7
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    9,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1142,7 +2163,22 @@
               "vi": "Ca 2"
             },
             "goi": "proctorGroups([[5,2],[2,5]])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    2
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1150,7 +2186,13 @@
               "vi": "Phòng trống"
             },
             "goi": "proctorGroups([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1159,7 +2201,18 @@
             },
             "goi": "proctorGroups([[1000000000,1000000000]])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1000000000,
+                    1000000000
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1168,7 +2221,26 @@
             },
             "goi": "proctorGroups([[1,1],[1,1],[1,1]])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1177,7 +2249,30 @@
             },
             "goi": "proctorGroups([[0,0],[1,1],[2,2],[0,2]])",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1186,7 +2281,34 @@
             },
             "goi": "proctorGroups([[0,1],[1,0],[1,2],[2,1],[3,3]])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1195,7 +2317,30 @@
             },
             "goi": "proctorGroups([[0,0],[0,1],[0,2],[0,3]])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1204,7 +2349,42 @@
             },
             "goi": "proctorGroups([[4,4],[4,5],[6,5],[6,4],[7,9],[8,10],[7,10]])",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    5
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    8,
+                    10
+                  ],
+                  [
+                    7,
+                    10
+                  ]
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1212,9 +2392,25 @@
               "vi": "Hiệu năng: 100 000 ghế (so mọi cặp thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar s = []; for (var i = 0; i < 100000; i++) s.push([R(150000), R(150000)]); for (var j = 0; j < 2000; j++) s.push([7, R(1000000000)]); return proctorGroups(s);\n})()",
-            "mongDoi": 45670
+            "mongDoi": 45670,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "proctorGroups",
+          "kieu": "(int[][] seats) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int proctorGroups(int[][] seats) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def proctorGroups(self, seats: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

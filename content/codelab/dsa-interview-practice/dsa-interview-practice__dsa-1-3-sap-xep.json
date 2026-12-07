@@ -1105,7 +1105,20 @@
               "vi": "Ca 1"
             },
             "goi": "authorScore([12,3,0,7,4,3])",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  12,
+                  3,
+                  0,
+                  7,
+                  4,
+                  3
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1113,7 +1126,16 @@
               "vi": "Ca 2"
             },
             "goi": "authorScore([100,9])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  100,
+                  9
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1121,7 +1143,13 @@
               "vi": "Chưa có lời giải"
             },
             "goi": "authorScore([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1130,7 +1158,17 @@
             },
             "goi": "authorScore([0,0,0])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1139,7 +1177,15 @@
             },
             "goi": "authorScore([1])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1148,7 +1194,19 @@
             },
             "goi": "authorScore([10,10,10,10,10])",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ]
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -1157,7 +1215,20 @@
             },
             "goi": "authorScore([5,100,6,20,8,9])",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  100,
+                  6,
+                  20,
+                  8,
+                  9
+                ]
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -1172,7 +1243,19 @@
               1,
               5
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  0,
+                  6,
+                  1,
+                  5
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1180,9 +1263,25 @@
               "vi": "Hiệu năng: 200 000 lời giải ít lượt thích (thử mọi h bằng cách đếm thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(60); return authorScore(a);\n})()",
-            "mongDoi": 59
+            "mongDoi": 59,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "authorScore",
+          "kieu": "(int[] likes) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int authorScore(int[] likes) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def authorScore(self, likes: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1282,7 +1381,19 @@
               "vi": "Ca 1"
             },
             "goi": "biggestTicket([3,30,34,5,9])",
-            "mongDoi": "9534330"
+            "mongDoi": "9534330",
+            "du": {
+              "args": [
+                [
+                  3,
+                  30,
+                  34,
+                  5,
+                  9
+                ]
+              ],
+              "mong": "9534330"
+            }
           },
           {
             "moTa": {
@@ -1290,7 +1401,17 @@
               "vi": "Ca 2"
             },
             "goi": "biggestTicket([0,0,0])",
-            "mongDoi": "0"
+            "mongDoi": "0",
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": "0"
+            }
           },
           {
             "moTa": {
@@ -1298,7 +1419,16 @@
               "vi": "\"210\", không phải \"102\""
             },
             "goi": "biggestTicket([10,2])",
-            "mongDoi": "210"
+            "mongDoi": "210",
+            "du": {
+              "args": [
+                [
+                  10,
+                  2
+                ]
+              ],
+              "mong": "210"
+            }
           },
           {
             "moTa": {
@@ -1307,7 +1437,15 @@
             },
             "goi": "biggestTicket([7])",
             "mongDoi": "7",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ]
+              ],
+              "mong": "7"
+            }
           },
           {
             "moTa": {
@@ -1316,7 +1454,16 @@
             },
             "goi": "biggestTicket([0,1])",
             "mongDoi": "10",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "mong": "10"
+            }
           },
           {
             "moTa": {
@@ -1325,7 +1472,16 @@
             },
             "goi": "biggestTicket([121,12])",
             "mongDoi": "12121",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  121,
+                  12
+                ]
+              ],
+              "mong": "12121"
+            }
           },
           {
             "moTa": {
@@ -1334,7 +1490,23 @@
             },
             "goi": "biggestTicket([824,938,1399,5607,6973,5703,9609,4398,8247])",
             "mongDoi": "9609938824824769735703560743981399",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  824,
+                  938,
+                  1399,
+                  5607,
+                  6973,
+                  5703,
+                  9609,
+                  4398,
+                  8247
+                ]
+              ],
+              "mong": "9609938824824769735703560743981399"
+            }
           },
           {
             "moTa": {
@@ -1343,7 +1515,19 @@
             },
             "goi": "biggestTicket([1000000000,999999999,0,9,90])",
             "mongDoi": "99999999999010000000000",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  999999999,
+                  0,
+                  9,
+                  90
+                ]
+              ],
+              "mong": "99999999999010000000000"
+            }
           },
           {
             "moTa": {
@@ -1352,9 +1536,31 @@
             },
             "goi": "biggestTicket([432,43243])",
             "mongDoi": "43243432",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  432,
+                  43243
+                ]
+              ],
+              "mong": "43243432"
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "biggestTicket",
+          "kieu": "(int[] parts) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String biggestTicket(int[] parts) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def biggestTicket(self, parts: List[int]) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1457,7 +1663,19 @@
               "vi": "Ca 1"
             },
             "goi": "disagreements([2,4,1,3,5])",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  2,
+                  4,
+                  1,
+                  3,
+                  5
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1465,7 +1683,17 @@
               "vi": "Ca 2"
             },
             "goi": "disagreements([3,3,1])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  3,
+                  3,
+                  1
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1473,7 +1701,13 @@
               "vi": "Không có đội"
             },
             "goi": "disagreements([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1482,7 +1716,15 @@
             },
             "goi": "disagreements([1])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1491,7 +1733,20 @@
             },
             "goi": "disagreements([1,2,3,4,5,6])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1500,7 +1755,20 @@
             },
             "goi": "disagreements([6,5,4,3,2,1])",
             "mongDoi": 15,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "mong": 15
+            }
           },
           {
             "moTa": {
@@ -1509,7 +1777,18 @@
             },
             "goi": "disagreements([4,4,4,4])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4,
+                  4
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1518,7 +1797,21 @@
             },
             "goi": "disagreements([5,1,5,1,5,1,2])",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  5,
+                  1,
+                  5,
+                  1,
+                  2
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -1531,7 +1824,17 @@
               1,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  1,
+                  2
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1542,9 +1845,25 @@
             "mongDoi": [
               10019215953,
               19999900000
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "disagreements",
+          "kieu": "(int[] ranks) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long disagreements(int[] ranks) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def disagreements(self, ranks: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

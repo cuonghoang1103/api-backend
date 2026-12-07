@@ -1178,7 +1178,25 @@
               9,
               25,
               49
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  -7,
+                  -3,
+                  0,
+                  2,
+                  5
+                ]
+              ],
+              "mong": [
+                0,
+                4,
+                9,
+                25,
+                49
+              ]
+            }
           },
           {
             "moTa": {
@@ -1190,7 +1208,21 @@
               1,
               4,
               16
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  -4,
+                  -2,
+                  -1
+                ]
+              ],
+              "mong": [
+                1,
+                4,
+                16
+              ]
+            }
           },
           {
             "moTa": {
@@ -1198,7 +1230,13 @@
               "vi": "Không có lần đo"
             },
             "goi": "squaredDeviations([])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -1209,7 +1247,17 @@
             "mongDoi": [
               36
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6
+                ]
+              ],
+              "mong": [
+                36
+              ]
+            }
           },
           {
             "moTa": {
@@ -1222,7 +1270,21 @@
               4,
               9
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "mong": [
+                1,
+                4,
+                9
+              ]
+            }
           },
           {
             "moTa": {
@@ -1236,7 +1298,23 @@
               9,
               9
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -3,
+                  -3,
+                  3,
+                  3
+                ]
+              ],
+              "mong": [
+                9,
+                9,
+                9,
+                9
+              ]
+            }
           },
           {
             "moTa": {
@@ -1251,7 +1329,25 @@
               99980001,
               100000000
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -10000,
+                  -1,
+                  0,
+                  0,
+                  9999
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                1,
+                99980001,
+                100000000
+              ]
+            }
           },
           {
             "moTa": {
@@ -1268,9 +1364,44 @@
               25,
               36
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -5,
+                  -4,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6
+                ]
+              ],
+              "mong": [
+                1,
+                4,
+                9,
+                16,
+                16,
+                25,
+                36
+              ]
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "squaredDeviations",
+          "kieu": "(int[] devs) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] squaredDeviations(int[] devs) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def squaredDeviations(self, devs: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1385,7 +1516,37 @@
                 0,
                 20
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  -50,
+                  20,
+                  30,
+                  -20,
+                  0,
+                  50,
+                  -50
+                ]
+              ],
+              "mong": [
+                [
+                  -50,
+                  0,
+                  50
+                ],
+                [
+                  -50,
+                  20,
+                  30
+                ],
+                [
+                  -20,
+                  0,
+                  20
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1399,7 +1560,24 @@
                 0,
                 0
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1407,7 +1585,17 @@
               "vi": "Không có bộ ba"
             },
             "goi": "zeroSumTriples([1,2,-4])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  -4
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -1416,7 +1604,13 @@
             },
             "goi": "zeroSumTriples([])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -1425,7 +1619,16 @@
             },
             "goi": "zeroSumTriples([0,0])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -1455,7 +1658,43 @@
                 1
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -1,
+                  -1,
+                  0,
+                  1,
+                  1,
+                  2,
+                  -2,
+                  2
+                ]
+              ],
+              "mong": [
+                [
+                  -2,
+                  0,
+                  2
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  2
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1470,7 +1709,26 @@
                 3
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  -6,
+                  3,
+                  3,
+                  -6,
+                  0
+                ]
+              ],
+              "mong": [
+                [
+                  -6,
+                  3,
+                  3
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1490,7 +1748,31 @@
                 50000
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -100000,
+                  50000,
+                  50000,
+                  100000,
+                  0,
+                  -100000
+                ]
+              ],
+              "mong": [
+                [
+                  -100000,
+                  0,
+                  100000
+                ],
+                [
+                  -100000,
+                  50000,
+                  50000
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1503,7 +1785,23 @@
               -1,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  -1,
+                  -1
+                ]
+              ],
+              "mong": [
+                [
+                  -1,
+                  -1,
+                  2
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -1519,9 +1817,25 @@
                 19886
               ],
               "h": 54350530
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "zeroSumTriples",
+          "kieu": "(int[] amounts) -> int[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[][] zeroSumTriples(int[] amounts) {\n        // Write your solution here\n        return new int[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def zeroSumTriples(self, amounts: List[int]) -> List[List[int]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1623,7 +1937,26 @@
               "vi": "Ca 1"
             },
             "goi": "trappedRain([0,30,0,20,10,0,10,30,20,10,20,10])",
-            "mongDoi": 120
+            "mongDoi": 120,
+            "du": {
+              "args": [
+                [
+                  0,
+                  30,
+                  0,
+                  20,
+                  10,
+                  0,
+                  10,
+                  30,
+                  20,
+                  10,
+                  20,
+                  10
+                ]
+              ],
+              "mong": 120
+            }
           },
           {
             "moTa": {
@@ -1631,7 +1964,20 @@
               "vi": "Ca 2"
             },
             "goi": "trappedRain([40,20,0,30,20,50])",
-            "mongDoi": 90
+            "mongDoi": 90,
+            "du": {
+              "args": [
+                [
+                  40,
+                  20,
+                  0,
+                  30,
+                  20,
+                  50
+                ]
+              ],
+              "mong": 90
+            }
           },
           {
             "moTa": {
@@ -1639,7 +1985,13 @@
               "vi": "Không có ô nào"
             },
             "goi": "trappedRain([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1648,7 +2000,15 @@
             },
             "goi": "trappedRain([5])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1657,7 +2017,19 @@
             },
             "goi": "trappedRain([1,2,3,4,5])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1666,7 +2038,17 @@
             },
             "goi": "trappedRain([5,0,5])",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  0,
+                  5
+                ]
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -1675,7 +2057,19 @@
             },
             "goi": "trappedRain([3,0,0,0,1])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1684,7 +2078,21 @@
             },
             "goi": "trappedRain([2,0,2,0,2,0,2])",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1693,7 +2101,19 @@
             },
             "goi": "trappedRain([10000,0,0,0,10000])",
             "mongDoi": 30000,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10000,
+                  0,
+                  0,
+                  0,
+                  10000
+                ]
+              ],
+              "mong": 30000
+            }
           },
           {
             "moTa": {
@@ -1704,9 +2124,25 @@
             "mongDoi": [
               999717017,
               9908684
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "trappedRain",
+          "kieu": "(int[] heights) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long trappedRain(int[] heights) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def trappedRain(self, heights: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

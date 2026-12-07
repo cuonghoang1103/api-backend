@@ -1106,7 +1106,20 @@
               "vi": "Ca 1"
             },
             "goi": "firstLoner([\"Minh\",\"Lan\",\"Minh\",\"Huy\",\"Lan\",\"Trang\"])",
-            "mongDoi": "Huy"
+            "mongDoi": "Huy",
+            "du": {
+              "args": [
+                [
+                  "Minh",
+                  "Lan",
+                  "Minh",
+                  "Huy",
+                  "Lan",
+                  "Trang"
+                ]
+              ],
+              "mong": "Huy"
+            }
           },
           {
             "moTa": {
@@ -1114,7 +1127,17 @@
               "vi": "Ca 2"
             },
             "goi": "firstLoner([\"An\",\"an\",\"An\"])",
-            "mongDoi": "an"
+            "mongDoi": "an",
+            "du": {
+              "args": [
+                [
+                  "An",
+                  "an",
+                  "An"
+                ]
+              ],
+              "mong": "an"
+            }
           },
           {
             "moTa": {
@@ -1122,7 +1145,16 @@
               "vi": "Không ai gửi đúng một lần"
             },
             "goi": "firstLoner([\"Bao\",\"Bao\"])",
-            "mongDoi": ""
+            "mongDoi": "",
+            "du": {
+              "args": [
+                [
+                  "Bao",
+                  "Bao"
+                ]
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -1131,7 +1163,13 @@
             },
             "goi": "firstLoner([])",
             "mongDoi": "",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -1140,7 +1178,15 @@
             },
             "goi": "firstLoner([\"Solo\"])",
             "mongDoi": "Solo",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Solo"
+                ]
+              ],
+              "mong": "Solo"
+            }
           },
           {
             "moTa": {
@@ -1149,7 +1195,18 @@
             },
             "goi": "firstLoner([\"5\",\"b\",\"3\",\"b\"])",
             "mongDoi": "5",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "5",
+                  "b",
+                  "3",
+                  "b"
+                ]
+              ],
+              "mong": "5"
+            }
           },
           {
             "moTa": {
@@ -1158,7 +1215,22 @@
             },
             "goi": "firstLoner([\"a\",\"b\",\"c\",\"c\",\"b\",\"a\",\"d\",\"e\"])",
             "mongDoi": "d",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "c",
+                  "b",
+                  "a",
+                  "d",
+                  "e"
+                ]
+              ],
+              "mong": "d"
+            }
           },
           {
             "moTa": {
@@ -1167,7 +1239,17 @@
             },
             "goi": "firstLoner([\"__proto__\",\"constructor\",\"__proto__\"])",
             "mongDoi": "constructor",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "__proto__",
+                  "constructor",
+                  "__proto__"
+                ]
+              ],
+              "mong": "constructor"
+            }
           },
           {
             "moTa": {
@@ -1175,9 +1257,25 @@
               "vi": "Hiệu năng: 200 000 tin (indexOf/lastIndexOf cho mỗi tin thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 199999; i++) a.push(\"sv\" + (i % 99999)); a.push(\"lastOne\"); return firstLoner(a);\n})()",
-            "mongDoi": "lastOne"
+            "mongDoi": "lastOne",
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "firstLoner",
+          "kieu": "(string[] authors) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String firstLoner(String[] authors) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def firstLoner(self, authors: List[str]) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1275,7 +1373,21 @@
               "vi": "Ca 1"
             },
             "goi": "longestIdRun([1803,77,1801,1804,5,1802,76])",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  1803,
+                  77,
+                  1801,
+                  1804,
+                  5,
+                  1802,
+                  76
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1283,7 +1395,19 @@
               "vi": "Ca 2"
             },
             "goi": "longestIdRun([0,-1,1,1,-2])",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  0,
+                  -1,
+                  1,
+                  1,
+                  -2
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1291,7 +1415,13 @@
               "vi": "Không có thẻ"
             },
             "goi": "longestIdRun([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1300,7 +1430,15 @@
             },
             "goi": "longestIdRun([42])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1309,7 +1447,17 @@
             },
             "goi": "longestIdRun([7,7,7])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  7,
+                  7
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1318,7 +1466,21 @@
             },
             "goi": "longestIdRun([4,4,5,5,6,6,7])",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  5,
+                  5,
+                  6,
+                  6,
+                  7
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1327,7 +1489,19 @@
             },
             "goi": "longestIdRun([10,9,1,3,2])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  9,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1336,7 +1510,17 @@
             },
             "goi": "longestIdRun([1000000000,-1000000000,999999999])",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  -1000000000,
+                  999999999
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1345,7 +1529,24 @@
             },
             "goi": "longestIdRun([5,6,100,101,102,7,8,103,104,105])",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  6,
+                  100,
+                  101,
+                  102,
+                  7,
+                  8,
+                  103,
+                  104,
+                  105
+                ]
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1353,9 +1554,25 @@
               "vi": "Hiệu năng: 200 000 ID tạo một dãy dài, đã xáo (đi từ mọi ID thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 500000 - i; for (var j = n - 1; j > 0; j--) { var k = R(j + 1), t = a[j]; a[j] = a[k]; a[k] = t; } a.push(-7, 1000000); return longestIdRun(a);\n})()",
-            "mongDoi": 200000
+            "mongDoi": 200000,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestIdRun",
+          "kieu": "(int[] ids) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestIdRun(int[] ids) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestIdRun(self, ids: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1455,7 +1672,38 @@
               "vi": "Ca 1"
             },
             "goi": "maxOnOneLine([[0,0],[2,1],[4,2],[1,3],[6,3],[5,5]])",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    6,
+                    3
+                  ],
+                  [
+                    5,
+                    5
+                  ]
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1463,7 +1711,30 @@
               "vi": "Ca 2"
             },
             "goi": "maxOnOneLine([[3,3],[3,3],[3,9],[7,1]])",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    9
+                  ],
+                  [
+                    7,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1471,7 +1742,13 @@
               "vi": "Không có cảm biến"
             },
             "goi": "maxOnOneLine([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1480,7 +1757,18 @@
             },
             "goi": "maxOnOneLine([[5,-5]])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    -5
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1489,7 +1777,26 @@
             },
             "goi": "maxOnOneLine([[1,1],[1,1],[1,1]])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1498,7 +1805,46 @@
             },
             "goi": "maxOnOneLine([[0,0],[1,1],[2,2],[-3,-3],[1,0],[2,0],[3,0],[4,0]])",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ]
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -1507,7 +1853,34 @@
             },
             "goi": "maxOnOneLine([[0,0],[10000,9999],[-10000,-9999],[1,1],[9999,9998]])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    10000,
+                    9999
+                  ],
+                  [
+                    -10000,
+                    -9999
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    9999,
+                    9998
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1516,7 +1889,34 @@
             },
             "goi": "maxOnOneLine([[2,0],[2,5],[2,-7],[0,2],[5,2]])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    2,
+                    -7
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1525,7 +1925,34 @@
             },
             "goi": "maxOnOneLine([[1,2],[2,4],[-1,-2],[-2,-4],[3,5]])",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    -1,
+                    -2
+                  ],
+                  [
+                    -2,
+                    -4
+                  ],
+                  [
+                    3,
+                    5
+                  ]
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -1533,9 +1960,25 @@
               "vi": "Hiệu năng: 2 000 cảm biến (thử mỗi cặp với mọi điểm thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar p = []; for (var i = 0; i < 1700; i++) p.push([R(20001) - 10000, R(20001) - 10000]); for (var j = 0; j < 300; j++) p.push([-6000 + 37 * j, 4000 - 23 * j]); return maxOnOneLine(p);\n})()",
-            "mongDoi": 300
+            "mongDoi": 300,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxOnOneLine",
+          "kieu": "(int[][] points) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int maxOnOneLine(int[][] points) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxOnOneLine(self, points: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

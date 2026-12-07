@@ -81,7 +81,26 @@
               60,
               70,
               85
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  70,
+                  85,
+                  60,
+                  90,
+                  85
+                ],
+                3
+              ],
+              "mong": [
+                -1,
+                -1,
+                60,
+                70,
+                85
+              ]
+            }
           },
           {
             "moTa": {
@@ -92,7 +111,20 @@
             "mongDoi": [
               50,
               50
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  50,
+                  40
+                ],
+                1
+              ],
+              "mong": [
+                50,
+                50
+              ]
+            }
           },
           {
             "moTa": {
@@ -103,7 +135,20 @@
             "mongDoi": [
               -1,
               -1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  10,
+                  20
+                ],
+                5
+              ],
+              "mong": [
+                -1,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -112,7 +157,14 @@
             },
             "goi": "prizeLine([], 2)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                2
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -126,7 +178,24 @@
               90,
               90
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  90,
+                  90,
+                  90,
+                  80
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                90,
+                90,
+                90
+              ]
+            }
           },
           {
             "moTa": {
@@ -142,7 +211,28 @@
               4,
               5
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
           },
           {
             "moTa": {
@@ -158,7 +248,28 @@
               5,
               5
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
           },
           {
             "moTa": {
@@ -173,7 +284,26 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  100,
+                  0,
+                  100,
+                  0
+                ],
+                3
+              ],
+              "mong": [
+                -1,
+                -1,
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -189,9 +319,25 @@
                 749679
               ],
               "h": 55206512
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "prizeLine",
+          "kieu": "(int[] scores, int k) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] prizeLine(int[] scores, int k) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def prizeLine(self, scores: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -302,7 +448,36 @@
               2000,
               2000,
               300
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  120,
+                  80,
+                  300,
+                  95,
+                  110,
+                  2000,
+                  90,
+                  105,
+                  100,
+                  130
+                ],
+                90
+              ],
+              "mong": [
+                120,
+                120,
+                300,
+                300,
+                300,
+                2000,
+                2000,
+                2000,
+                2000,
+                300
+              ]
+            }
           },
           {
             "moTa": {
@@ -315,7 +490,24 @@
               1,
               3,
               2
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  3,
+                  2
+                ],
+                50
+              ],
+              "mong": [
+                5,
+                1,
+                3,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -323,7 +515,14 @@
               "vi": "Chưa có yêu cầu"
             },
             "goi": "percentileLine([], 95)",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [],
+                95
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -336,7 +535,22 @@
               7,
               9
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  9
+                ],
+                100
+              ],
+              "mong": [
+                7,
+                7,
+                9
+              ]
+            }
           },
           {
             "moTa": {
@@ -350,7 +564,24 @@
               3,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  9,
+                  1
+                ],
+                1
+              ],
+              "mong": [
+                7,
+                3,
+                3,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -370,7 +601,36 @@
               90,
               100
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  20,
+                  30,
+                  40,
+                  50,
+                  60,
+                  70,
+                  80,
+                  90,
+                  100
+                ],
+                95
+              ],
+              "mong": [
+                10,
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90,
+                100
+              ]
+            }
           },
           {
             "moTa": {
@@ -386,7 +646,28 @@
               4,
               4
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4,
+                  1,
+                  1,
+                  9
+                ],
+                75
+              ],
+              "mong": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -399,7 +680,22 @@
               0,
               500000000
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  0,
+                  500000000
+                ],
+                34
+              ],
+              "mong": [
+                1000000000,
+                0,
+                500000000
+              ]
+            }
           },
           {
             "moTa": {
@@ -415,9 +711,25 @@
                 504
               ],
               "h": 359540549
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "percentileLine",
+          "kieu": "(int[] times, int p) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] percentileLine(int[] times, int p) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def percentileLine(self, times: List[int], p: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -525,7 +837,23 @@
               200,
               200,
               1000
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  300,
+                  200,
+                  1000
+                ]
+              ],
+              "mong": [
+                0,
+                200,
+                200,
+                1000
+              ]
+            }
           },
           {
             "moTa": {
@@ -537,7 +865,21 @@
               0,
               0,
               100
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  100
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                100
+              ]
+            }
           },
           {
             "moTa": {
@@ -545,7 +887,13 @@
               "vi": "Chưa có ai"
             },
             "goi": "meetupCost([])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -556,7 +904,17 @@
             "mongDoi": [
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -570,7 +928,23 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -587,7 +961,29 @@
               9,
               12
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                4,
+                6,
+                9,
+                12
+              ]
+            }
           },
           {
             "moTa": {
@@ -604,7 +1000,29 @@
               9,
               12
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                4,
+                6,
+                9,
+                12
+              ]
+            }
           },
           {
             "moTa": {
@@ -619,7 +1037,25 @@
               2000000000,
               2000000000
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  0,
+                  1000000000,
+                  0,
+                  999999999
+                ]
+              ],
+              "mong": [
+                0,
+                1000000000,
+                1000000000,
+                2000000000,
+                2000000000
+              ]
+            }
           },
           {
             "moTa": {
@@ -631,9 +1067,25 @@
               "len": 200000,
               "last": 52110112817276,
               "h": 260776079
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "meetupCost",
+          "kieu": "(int[] homes) -> long[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long[] meetupCost(int[] homes) {\n        // Write your solution here\n        return new long[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def meetupCost(self, homes: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -738,7 +1190,32 @@
               2,
               1,
               2
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  3,
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  2,
+                  1,
+                  2
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                0,
+                2,
+                1,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -750,7 +1227,24 @@
               0,
               0,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  5
+                ],
+                [
+                  3,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -758,7 +1252,17 @@
               "vi": "Không có bài nộp"
             },
             "goi": "assignGraders([1,2], [])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -775,7 +1279,36 @@
               3,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  2,
+                  4,
+                  5,
+                  2,
+                  1
+                ]
+              ],
+              "mong": [
+                1,
+                4,
+                1,
+                4,
+                1,
+                3,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -790,7 +1323,30 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  10,
+                  10,
+                  10,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -805,7 +1361,29 @@
               1,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  5,
+                  5,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                1,
+                0,
+                1,
+                1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -823,7 +1401,37 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -837,7 +1445,27 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  1
+                ],
+                [
+                  100,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": [
+                1,
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -854,9 +1482,25 @@
                 87917
               ],
               "h": 316103037
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "assignGraders",
+          "kieu": "(int[] weights, int[] jobs) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] assignGraders(int[] weights, int[] jobs) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def assignGraders(self, weights: List[int], jobs: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -965,7 +1609,26 @@
               60,
               50,
               50
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  40,
+                  10,
+                  30,
+                  70,
+                  20,
+                  20
+                ],
+                3
+              ],
+              "mong": [
+                30,
+                60,
+                50,
+                50
+              ]
+            }
           },
           {
             "moTa": {
@@ -977,7 +1640,22 @@
               0,
               0,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  9,
+                  1
+                ],
+                1
+              ],
+              "mong": [
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -985,7 +1663,17 @@
               "vi": "Ít ngày hơn k"
             },
             "goi": "windowMeetupCost([1,2], 3)",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                3
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -994,7 +1682,14 @@
             },
             "goi": "windowMeetupCost([], 1)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                1
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -1006,7 +1701,23 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  8,
+                  8,
+                  8,
+                  8,
+                  8
+                ],
+                4
+              ],
+              "mong": [
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -1022,7 +1733,29 @@
               99,
               99
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  100,
+                  1,
+                  100,
+                  1,
+                  100,
+                  1
+                ],
+                2
+              ],
+              "mong": [
+                99,
+                99,
+                99,
+                99,
+                99,
+                99
+              ]
+            }
           },
           {
             "moTa": {
@@ -1038,7 +1771,30 @@
               4,
               4
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  1,
+                  5,
+                  5,
+                  1,
+                  1,
+                  5
+                ],
+                3
+              ],
+              "mong": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -1049,7 +1805,22 @@
             "mongDoi": [
               2000000000
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  0,
+                  1000000000,
+                  0,
+                  1000000000
+                ],
+                5
+              ],
+              "mong": [
+                2000000000
+              ]
+            }
           },
           {
             "moTa": {
@@ -1071,7 +1842,43 @@
               5,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  1,
+                  4,
+                  1,
+                  5,
+                  9,
+                  2,
+                  6,
+                  5,
+                  3,
+                  5,
+                  8,
+                  9,
+                  7,
+                  9
+                ],
+                4
+              ],
+              "mong": [
+                5,
+                7,
+                9,
+                11,
+                8,
+                8,
+                6,
+                3,
+                5,
+                9,
+                5,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -1084,9 +1891,25 @@
               "first": 15070203684,
               "last": 15014361900,
               "h": 592416785
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "windowMeetupCost",
+          "kieu": "(int[] a, int k) -> long[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long[] windowMeetupCost(int[] a, int k) {\n        // Write your solution here\n        return new long[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def windowMeetupCost(self, a: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

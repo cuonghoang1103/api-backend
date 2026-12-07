@@ -1062,7 +1062,13 @@
               "vi": "Ca 1"
             },
             "goi": "removeStutter(\"helllo\")",
-            "mongDoi": "helo"
+            "mongDoi": "helo",
+            "du": {
+              "args": [
+                "helllo"
+              ],
+              "mong": "helo"
+            }
           },
           {
             "moTa": {
@@ -1070,7 +1076,13 @@
               "vi": "Ca 2"
             },
             "goi": "removeStutter(\"xabbay\")",
-            "mongDoi": "xy"
+            "mongDoi": "xy",
+            "du": {
+              "args": [
+                "xabbay"
+              ],
+              "mong": "xy"
+            }
           },
           {
             "moTa": {
@@ -1078,7 +1090,13 @@
               "vi": "Văn bản rỗng"
             },
             "goi": "removeStutter(\"\")",
-            "mongDoi": ""
+            "mongDoi": "",
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -1087,7 +1105,13 @@
             },
             "goi": "removeStutter(\"a\")",
             "mongDoi": "a",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "a"
+              ],
+              "mong": "a"
+            }
           },
           {
             "moTa": {
@@ -1096,7 +1120,13 @@
             },
             "goi": "removeStutter(\"abba\")",
             "mongDoi": "",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "abba"
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -1105,7 +1135,13 @@
             },
             "goi": "removeStutter(\"aaaa\")",
             "mongDoi": "",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "aaaa"
+              ],
+              "mong": ""
+            }
           },
           {
             "moTa": {
@@ -1114,7 +1150,13 @@
             },
             "goi": "removeStutter(\"abcdef\")",
             "mongDoi": "abcdef",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "abcdef"
+              ],
+              "mong": "abcdef"
+            }
           },
           {
             "moTa": {
@@ -1123,7 +1165,13 @@
             },
             "goi": "removeStutter(\"mississippi\")",
             "mongDoi": "m",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "mississippi"
+              ],
+              "mong": "m"
+            }
           },
           {
             "moTa": {
@@ -1134,9 +1182,25 @@
             "mongDoi": [
               0,
               "ecdcedcdceadbdbd"
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "removeStutter",
+          "kieu": "(string text) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String removeStutter(String text) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def removeStutter(self, text: str) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1235,7 +1299,13 @@
               "vi": "Ca 1"
             },
             "goi": "expandStickers(\"3[ab]2[c]\")",
-            "mongDoi": "abababcc"
+            "mongDoi": "abababcc",
+            "du": {
+              "args": [
+                "3[ab]2[c]"
+              ],
+              "mong": "abababcc"
+            }
           },
           {
             "moTa": {
@@ -1243,7 +1313,13 @@
               "vi": "Ca 2"
             },
             "goi": "expandStickers(\"2[ha3[!]]\")",
-            "mongDoi": "ha!!!ha!!!"
+            "mongDoi": "ha!!!ha!!!",
+            "du": {
+              "args": [
+                "2[ha3[!]]"
+              ],
+              "mong": "ha!!!ha!!!"
+            }
           },
           {
             "moTa": {
@@ -1251,7 +1327,13 @@
               "vi": "Không có nhóm"
             },
             "goi": "expandStickers(\"hello\")",
-            "mongDoi": "hello"
+            "mongDoi": "hello",
+            "du": {
+              "args": [
+                "hello"
+              ],
+              "mong": "hello"
+            }
           },
           {
             "moTa": {
@@ -1260,7 +1342,13 @@
             },
             "goi": "expandStickers(\"12[a]\")",
             "mongDoi": "aaaaaaaaaaaa",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "12[a]"
+              ],
+              "mong": "aaaaaaaaaaaa"
+            }
           },
           {
             "moTa": {
@@ -1269,7 +1357,13 @@
             },
             "goi": "expandStickers(\"ab2[c]de\")",
             "mongDoi": "abccde",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "ab2[c]de"
+              ],
+              "mong": "abccde"
+            }
           },
           {
             "moTa": {
@@ -1278,7 +1372,13 @@
             },
             "goi": "expandStickers(\"2[a2[b2[c]]]\")",
             "mongDoi": "abccbccabccbcc",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "2[a2[b2[c]]]"
+              ],
+              "mong": "abccbccabccbcc"
+            }
           },
           {
             "moTa": {
@@ -1287,7 +1387,13 @@
             },
             "goi": "expandStickers(\"3[z]2[2[y]pq4[2[jk]e1[f]]]ef\")",
             "mongDoi": "zzzyypqjkjkefjkjkefjkjkefjkjkefyypqjkjkefjkjkefjkjkefjkjkefef",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "3[z]2[2[y]pq4[2[jk]e1[f]]]ef"
+              ],
+              "mong": "zzzyypqjkjkefjkjkefjkjkefjkjkefyypqjkjkefjkjkefjkjkefjkjkefef"
+            }
           },
           {
             "moTa": {
@@ -1296,7 +1402,13 @@
             },
             "goi": "expandStickers(\"1[x]\")",
             "mongDoi": "x",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "1[x]"
+              ],
+              "mong": "x"
+            }
           },
           {
             "moTa": {
@@ -1305,9 +1417,28 @@
             },
             "goi": "expandStickers(\"100[ab]\")",
             "mongDoi": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "100[ab]"
+              ],
+              "mong": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "expandStickers",
+          "kieu": "(string code) -> string",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String expandStickers(String code) {\n        // Write your solution here\n        return \"\";\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def expandStickers(self, code: str) -> str:\n        # Write your solution here\n        return \"\"\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1409,7 +1540,20 @@
               "vi": "Ca 1"
             },
             "goi": "largestBillboard([2,1,5,6,2,3])",
-            "mongDoi": 10
+            "mongDoi": 10,
+            "du": {
+              "args": [
+                [
+                  2,
+                  1,
+                  5,
+                  6,
+                  2,
+                  3
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -1417,7 +1561,19 @@
               "vi": "Ca 2"
             },
             "goi": "largestBillboard([4,4,4,1,4])",
-            "mongDoi": 12
+            "mongDoi": 12,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4,
+                  1,
+                  4
+                ]
+              ],
+              "mong": 12
+            }
           },
           {
             "moTa": {
@@ -1425,7 +1581,13 @@
               "vi": "Không có nhà"
             },
             "goi": "largestBillboard([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1434,7 +1596,15 @@
             },
             "goi": "largestBillboard([7])",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ]
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -1443,7 +1613,19 @@
             },
             "goi": "largestBillboard([1,2,3,4,5])",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -1452,7 +1634,19 @@
             },
             "goi": "largestBillboard([5,4,3,2,1])",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -1461,7 +1655,17 @@
             },
             "goi": "largestBillboard([0,0,0])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1470,7 +1674,17 @@
             },
             "goi": "largestBillboard([2,4,2])",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  4,
+                  2
+                ]
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -1479,7 +1693,21 @@
             },
             "goi": "largestBillboard([6,2,5,4,5,1,6])",
             "mongDoi": 12,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6,
+                  2,
+                  5,
+                  4,
+                  5,
+                  1,
+                  6
+                ]
+              ],
+              "mong": 12
+            }
           },
           {
             "moTa": {
@@ -1490,9 +1718,25 @@
             "mongDoi": [
               1000000000,
               25005000
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "largestBillboard",
+          "kieu": "(int[] heights) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long largestBillboard(int[] heights) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def largestBillboard(self, heights: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

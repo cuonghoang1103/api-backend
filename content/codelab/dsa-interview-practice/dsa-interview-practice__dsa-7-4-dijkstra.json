@@ -78,7 +78,44 @@
               false,
               true,
               false
-            ]
+            ],
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3,
+                    4
+                  ]
+                ]
+              ],
+              "mong": [
+                false,
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -89,7 +126,33 @@
             "mongDoi": [
               true,
               true
-            ]
+            ],
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    2
+                  ]
+                ]
+              ],
+              "mong": [
+                true,
+                true
+              ]
+            }
           },
           {
             "moTa": {
@@ -97,7 +160,14 @@
               "vi": "Nhật ký rỗng"
             },
             "goi": "clubDesk(2, [])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                2,
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -110,7 +180,54 @@
               true,
               false
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    4,
+                    5
+                  ],
+                  [
+                    1,
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    0,
+                    5
+                  ]
+                ]
+              ],
+              "mong": [
+                false,
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -122,7 +239,43 @@
               false,
               true
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                false,
+                true
+              ]
+            }
           },
           {
             "moTa": {
@@ -134,7 +287,48 @@
               true,
               true
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    4
+                  ]
+                ]
+              ],
+              "mong": [
+                true,
+                true
+              ]
+            }
           },
           {
             "moTa": {
@@ -147,7 +341,34 @@
               false,
               false
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    1,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    0,
+                    2
+                  ]
+                ]
+              ],
+              "mong": [
+                false,
+                false,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -158,7 +379,32 @@
             "mongDoi": [
               true
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    1,
+                    2
+                  ]
+                ]
+              ],
+              "mong": [
+                true
+              ]
+            }
           },
           {
             "moTa": {
@@ -170,9 +416,25 @@
               "asked": 100000,
               "yes": 16126,
               "h": 364773041
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "clubDesk",
+          "kieu": "(int n, int[][] ops) -> bool[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public boolean[] clubDesk(int n, int[][] ops) {\n        // Write your solution here\n        return new boolean[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def clubDesk(self, n: int, ops: List[List[int]]) -> List[bool]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -280,7 +542,47 @@
               1,
               2,
               8
-            ]
+            ],
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1,
+                    10
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    4,
+                    5
+                  ]
+                ],
+                0
+              ],
+              "mong": [
+                0,
+                3,
+                1,
+                2,
+                8
+              ]
+            }
           },
           {
             "moTa": {
@@ -292,7 +594,25 @@
               4,
               0,
               -1
-            ]
+            ],
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1,
+                    4
+                  ]
+                ],
+                1
+              ],
+              "mong": [
+                4,
+                0,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -302,7 +622,17 @@
             "goi": "deliveryTimes(1, [], 0)",
             "mongDoi": [
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                1,
+                [],
+                0
+              ],
+              "mong": [
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -315,7 +645,40 @@
               1,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1,
+                    7
+                  ],
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    0,
+                    5
+                  ],
+                  [
+                    1,
+                    2,
+                    1
+                  ]
+                ],
+                2
+              ],
+              "mong": [
+                3,
+                1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -329,7 +692,36 @@
               2,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    3,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                0
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -345,7 +737,53 @@
               2,
               6
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    5,
+                    2
+                  ],
+                  [
+                    0,
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    10
+                  ]
+                ],
+                0
+              ],
+              "mong": [
+                0,
+                2,
+                4,
+                1,
+                2,
+                6
+              ]
+            }
           },
           {
             "moTa": {
@@ -359,7 +797,36 @@
               10000,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    10000
+                  ],
+                  [
+                    1,
+                    2,
+                    10000
+                  ],
+                  [
+                    2,
+                    3,
+                    10000
+                  ]
+                ],
+                3
+              ],
+              "mong": [
+                30000,
+                20000,
+                10000,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -370,9 +837,25 @@
             "mongDoi": {
               "max": 50336,
               "h": 887892646
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "deliveryTimes",
+          "kieu": "(int n, int[][] roads, int hub) -> long[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long[] deliveryTimes(int n, int[][] roads, int hub) {\n        // Write your solution here\n        return new long[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def deliveryTimes(self, n: int, roads: List[List[int]], hub: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -479,7 +962,41 @@
               2,
               4,
               4
-            ]
+            ],
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                2,
+                4,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -489,7 +1006,21 @@
             "goi": "largestGroupAfterEach(3, [[2,2]])",
             "mongDoi": [
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              ],
+              "mong": [
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -497,7 +1028,14 @@
               "vi": "Chưa có tình bạn nào"
             },
             "goi": "largestGroupAfterEach(4, [])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                4,
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -508,7 +1046,21 @@
             "mongDoi": [
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                [
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -522,7 +1074,36 @@
               2,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                2,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -539,7 +1120,51 @@
               4,
               8
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                8,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    3,
+                    7
+                  ]
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                2,
+                2,
+                4,
+                4,
+                8
+              ]
+            }
           },
           {
             "moTa": {
@@ -553,7 +1178,36 @@
               4,
               5
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              ],
+              "mong": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
           },
           {
             "moTa": {
@@ -569,7 +1223,46 @@
               3,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    3
+                  ]
+                ]
+              ],
+              "mong": [
+                2,
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -585,9 +1278,25 @@
               ],
               "last": 98054,
               "h": 648913791
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "largestGroupAfterEach",
+          "kieu": "(int n, int[][] pairs) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] largestGroupAfterEach(int n, int[][] pairs) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def largestGroupAfterEach(self, n: int, pairs: List[List[int]]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -686,7 +1395,40 @@
               "vi": "Ca 1"
             },
             "goi": "cheapestCabling(4, [[0,1,5],[1,2,3],[0,2,4],[2,3,7],[1,3,9]])",
-            "mongDoi": 14
+            "mongDoi": 14,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    5
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    3,
+                    7
+                  ],
+                  [
+                    1,
+                    3,
+                    9
+                  ]
+                ]
+              ],
+              "mong": 14
+            }
           },
           {
             "moTa": {
@@ -694,7 +1436,25 @@
               "vi": "Ca 2"
             },
             "goi": "cheapestCabling(4, [[0,1,1],[2,3,1]])",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ]
+                ]
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -702,7 +1462,14 @@
               "vi": "Một toà nhà"
             },
             "goi": "cheapestCabling(1, [])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                1,
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -711,7 +1478,14 @@
             },
             "goi": "cheapestCabling(2, [])",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                2,
+                []
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -720,7 +1494,35 @@
             },
             "goi": "cheapestCabling(3, [[0,1,4],[0,1,2],[1,2,6],[1,2,6]])",
             "mongDoi": 8,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    6
+                  ],
+                  [
+                    1,
+                    2,
+                    6
+                  ]
+                ]
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -729,7 +1531,40 @@
             },
             "goi": "cheapestCabling(5, [[0,1,1],[1,2,1],[2,0,1],[3,4,1],[2,3,10000]])",
             "mongDoi": 10003,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    10000
+                  ]
+                ]
+              ],
+              "mong": 10003
+            }
           },
           {
             "moTa": {
@@ -738,7 +1573,40 @@
             },
             "goi": "cheapestCabling(4, [[0,1,2],[1,2,2],[2,3,2],[3,0,2],[0,2,1]])",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -747,7 +1615,55 @@
             },
             "goi": "cheapestCabling(6, [[0,1,9],[0,2,1],[2,1,1],[3,4,2],[4,5,2],[5,3,1],[1,4,8],[2,5,9]])",
             "mongDoi": 13,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1,
+                    9
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    5,
+                    2
+                  ],
+                  [
+                    5,
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    4,
+                    8
+                  ],
+                  [
+                    2,
+                    5,
+                    9
+                  ]
+                ]
+              ],
+              "mong": 13
+            }
           },
           {
             "moTa": {
@@ -755,9 +1671,25 @@
               "vi": "Hiệu năng: 100 000 toà, 200 000 báo giá (Prim O(n²) thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, o = []; for (var i = 1; i < n; i++) o.push([R(i), i, 1 + R(10000)]); for (var j = 0; j < 100001; j++) o.push([R(n), R(n), 1 + R(10000)]); return cheapestCabling(n, o);\n})()",
-            "mongDoi": 285472692
+            "mongDoi": 285472692,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "cheapestCabling",
+          "kieu": "(int n, int[][] offers) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long cheapestCabling(int n, int[][] offers) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def cheapestCabling(self, n: int, offers: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -860,7 +1792,32 @@
               "vi": "Ca 1"
             },
             "goi": "freeRideRoute(3, [[0,2,100],[0,1,30],[1,2,30]], 0, 2)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    2,
+                    100
+                  ],
+                  [
+                    0,
+                    1,
+                    30
+                  ],
+                  [
+                    1,
+                    2,
+                    30
+                  ]
+                ],
+                0,
+                2
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -868,7 +1825,32 @@
               "vi": "Ca 2"
             },
             "goi": "freeRideRoute(4, [[0,1,5],[1,2,7],[2,3,4]], 0, 3)",
-            "mongDoi": 9
+            "mongDoi": 9,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    5
+                  ],
+                  [
+                    1,
+                    2,
+                    7
+                  ],
+                  [
+                    2,
+                    3,
+                    4
+                  ]
+                ],
+                0,
+                3
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -876,7 +1858,16 @@
               "vi": "Không tới được"
             },
             "goi": "freeRideRoute(2, [], 0, 1)",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                2,
+                [],
+                0,
+                1
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -885,7 +1876,16 @@
             },
             "goi": "freeRideRoute(1, [], 0, 0)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                [],
+                0,
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -894,7 +1894,42 @@
             },
             "goi": "freeRideRoute(5, [[0,1,10],[1,4,10],[0,2,1],[2,3,1],[3,4,50]], 0, 4)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1,
+                    10
+                  ],
+                  [
+                    1,
+                    4,
+                    10
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    50
+                  ]
+                ],
+                0,
+                4
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -903,7 +1938,37 @@
             },
             "goi": "freeRideRoute(4, [[0,1,3],[1,2,3],[2,3,3],[0,3,20]], 3, 0)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    3,
+                    20
+                  ]
+                ],
+                3,
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -912,7 +1977,32 @@
             },
             "goi": "freeRideRoute(3, [[0,1,8],[0,1,2],[1,2,6]], 0, 2)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1,
+                    8
+                  ],
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    6
+                  ]
+                ],
+                0,
+                2
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -921,7 +2011,52 @@
             },
             "goi": "freeRideRoute(6, [[0,1,4],[1,2,4],[2,5,4],[0,3,1],[3,4,1],[4,5,9],[1,4,2]], 0, 5)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    5,
+                    4
+                  ],
+                  [
+                    0,
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    9
+                  ],
+                  [
+                    1,
+                    4,
+                    2
+                  ]
+                ],
+                0,
+                5
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -929,9 +2064,25 @@
               "vi": "Hiệu năng: 60 000 điểm, 120 000 con đường (một lần Dijkstra cho mỗi đường thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 60000, r = []; for (var i = 1; i < n; i++) r.push([R(i), i, 1 + R(10000)]); for (var j = 0; j < 60001; j++) r.push([R(n), R(n), 1 + R(10000)]); return freeRideRoute(n, r, 0, n - 1);\n})()",
-            "mongDoi": 13812
+            "mongDoi": 13812,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "freeRideRoute",
+          "kieu": "(int n, int[][] roads, int src, int dst) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long freeRideRoute(int n, int[][] roads, int src, int dst) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def freeRideRoute(self, n: int, roads: List[List[int]], src: int, dst: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -1034,7 +2185,42 @@
               "vi": "Ca 1"
             },
             "goi": "countFastestRoutes(4, [[0,1,2],[0,2,1],[2,1,1],[1,3,5],[2,3,6]], 0, 3)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    3,
+                    5
+                  ],
+                  [
+                    2,
+                    3,
+                    6
+                  ]
+                ],
+                0,
+                3
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1042,7 +2228,32 @@
               "vi": "Ca 2"
             },
             "goi": "countFastestRoutes(2, [[0,1,3],[1,0,3],[0,1,4]], 0, 1)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                2,
+                [
+                  [
+                    0,
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    1,
+                    4
+                  ]
+                ],
+                0,
+                1
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -1050,7 +2261,22 @@
               "vi": "Không tới được ⇒ 0"
             },
             "goi": "countFastestRoutes(3, [[0,1,1]], 0, 2)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                0,
+                2
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -1059,7 +2285,16 @@
             },
             "goi": "countFastestRoutes(1, [], 0, 0)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                [],
+                0,
+                0
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1068,7 +2303,42 @@
             },
             "goi": "countFastestRoutes(4, [[0,1,1],[1,3,1],[0,2,1],[2,3,1],[0,3,2]], 0, 3)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    3,
+                    2
+                  ]
+                ],
+                0,
+                3
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1077,7 +2347,47 @@
             },
             "goi": "countFastestRoutes(5, [[0,1,1],[0,2,1],[1,3,1],[2,3,1],[3,4,1],[0,4,3]], 4, 0)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    3,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    1
+                  ],
+                  [
+                    0,
+                    4,
+                    3
+                  ]
+                ],
+                4,
+                0
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1086,7 +2396,42 @@
             },
             "goi": "countFastestRoutes(4, [[0,1,1],[1,2,1],[2,3,1],[0,3,10],[0,2,3]], 0, 3)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    3,
+                    10
+                  ],
+                  [
+                    0,
+                    2,
+                    3
+                  ]
+                ],
+                0,
+                3
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -1095,7 +2440,62 @@
             },
             "goi": "countFastestRoutes(6, [[0,1,2],[0,2,1],[2,1,1],[1,3,1],[2,3,2],[3,4,1],[3,5,1],[4,5,1],[5,4,1]], 0, 5)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    3,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    4,
+                    1
+                  ],
+                  [
+                    3,
+                    5,
+                    1
+                  ],
+                  [
+                    4,
+                    5,
+                    1
+                  ],
+                  [
+                    5,
+                    4,
+                    1
+                  ]
+                ],
+                0,
+                5
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -1106,9 +2506,25 @@
             "mongDoi": [
               764315181,
               513150515
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countFastestRoutes",
+          "kieu": "(int n, int[][] roads, int src, int dst) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int countFastestRoutes(int n, int[][] roads, int src, int dst) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countFastestRoutes(self, n: int, roads: List[List[int]], src: int, dst: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

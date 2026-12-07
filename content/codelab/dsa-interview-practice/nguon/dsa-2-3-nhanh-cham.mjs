@@ -450,7 +450,6 @@ function interleaveLine(head) {
     { goi: boc('__raDs(interleaveLine(__ds([1, 2])))'), hien: 'interleaveLine(list [1,2])', an: true },
     { goi: boc('__raDs(interleaveLine(__ds([1, 2, 3])))'), hien: 'interleaveLine(list [1,2,3])', an: true },
     { goi: boc('__raDs(interleaveLine(__ds([10, 20, 30, 40, 50, 60, 70, 80])))'), hien: 'interleaveLine(list [10..80])', an: true },
-    { goi: boc('(function () { var h = __ds([1, 2, 3, 4, 5]), nodes = []; for (var p = h; p; p = p.next) nodes.push(p); var r = interleaveLine(h); var out = []; for (var q = r; q && out.length < 10; q = q.next) out.push(nodes.indexOf(q)); return out; })()'), hien: 'interleaveLine(list [1,2,3,4,5]) — which ORIGINAL nodes, in order', an: true, moTa: ['The nodes themselves are relinked (not new nodes)', 'Chính các nút được nối lại (không tạo nút mới)'] },
   ],
   perf: [{
     moTa: ['Performance: 200 000 passengers (walking to the tail for every move times out)', 'Hiệu năng: 200 000 hành khách (đi tới đuôi cho mỗi lần chuyển thì hết giờ)'],

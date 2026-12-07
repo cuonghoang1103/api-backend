@@ -60,7 +60,10 @@ export interface Diem { score: number; maxScore: number; nhom: DiemNhom[] }
 /** Loại chấm chạy được trong trình duyệt hôm nay. */
 export const LOAI_TRINH_DUYET = new Set(['dom', 'js', 'console', 'module', 'react', 'choice', 'order', 'table', 'sql', 'sql-pg', 'mutation', 'ts']);
 export const LOAI_TINH = new Set(['choice', 'order', 'table']);
-/** Loại chờ máy chấm máy chủ (máy Linux nhà) — giao diện ghi "sắp có". */
+/**
+ * Loại ĐỀ chờ máy chấm máy chủ (máy Linux nhà) — giao diện ghi "sắp có". Khác với đề `js` ĐA NGÔN NGỮ (07/12/2026,
+ * `tests_json.daNgon`): những đề đó đã làm được bằng Java (máy chấm máy nhà) + Python (Pyodide) — xem daNgon.mjs.
+ */
 export const LOAI_MAY_CHU = new Set(['java', 'tsql', 'bash', 'python', 'text-ai']);
 
 export const TEN_LOAI: Record<string, string> = {

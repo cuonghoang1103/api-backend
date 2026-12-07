@@ -76,7 +76,29 @@
               false,
               true,
               false
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  0,
+                  100,
+                  200,
+                  300,
+                  1000,
+                  1001
+                ],
+                3,
+                1000
+              ],
+              "mong": [
+                true,
+                true,
+                true,
+                false,
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -89,7 +111,25 @@
               true,
               false,
               false
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                2,
+                10
+              ],
+              "mong": [
+                true,
+                true,
+                false,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -98,7 +138,15 @@
             },
             "goi": "allowRequests([], 3, 1000)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                3,
+                1000
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -114,7 +162,29 @@
               false,
               false
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40,
+                  50
+                ],
+                1,
+                25
+              ],
+              "mong": [
+                true,
+                false,
+                false,
+                true,
+                false,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -129,7 +199,27 @@
               false,
               true
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  999,
+                  1000,
+                  1999,
+                  2000
+                ],
+                1,
+                1000
+              ],
+              "mong": [
+                true,
+                false,
+                true,
+                false,
+                true
+              ]
+            }
           },
           {
             "moTa": {
@@ -147,7 +237,33 @@
               true,
               false
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                3,
+                4
+              ],
+              "mong": [
+                true,
+                true,
+                true,
+                false,
+                true,
+                true,
+                true,
+                false
+              ]
+            }
           },
           {
             "moTa": {
@@ -158,9 +274,25 @@
             "mongDoi": {
               "accepted": 99833,
               "indexChecksum": 973984847
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "allowRequests",
+          "kieu": "(int[] times, int limit, int windowMs) -> bool[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public boolean[] allowRequests(int[] times, int limit, int windowMs) {\n        // Write your solution here\n        return new boolean[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def allowRequests(self, times: List[int], limit: int, windowMs: int) -> List[bool]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -436,7 +568,26 @@
               29,
               29,
               15
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  250,
+                  262,
+                  241,
+                  270,
+                  255,
+                  258
+                ],
+                3
+              ],
+              "mong": [
+                21,
+                29,
+                29,
+                15
+              ]
+            }
           },
           {
             "moTa": {
@@ -448,7 +599,23 @@
               0,
               0,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                2
+              ],
+              "mong": [
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -456,7 +623,18 @@
               "vi": "k > n ⇒ []"
             },
             "goi": "windowSwing([1,2,3], 5)",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                5
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -465,7 +643,14 @@
             },
             "goi": "windowSwing([], 1)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                1
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -478,7 +663,22 @@
               0,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  -3,
+                  4
+                ],
+                1
+              ],
+              "mong": [
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -494,7 +694,31 @@
               4,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  9,
+                  2,
+                  8,
+                  3,
+                  7,
+                  4,
+                  6,
+                  5
+                ],
+                4
+              ],
+              "mong": [
+                8,
+                7,
+                6,
+                5,
+                4,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -508,7 +732,26 @@
               0,
               9
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  1,
+                  1,
+                  1,
+                  1,
+                  10
+                ],
+                3
+              ],
+              "mong": [
+                9,
+                0,
+                0,
+                9
+              ]
+            }
           },
           {
             "moTa": {
@@ -519,7 +762,21 @@
             "mongDoi": [
               8
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -5,
+                  -1,
+                  -9,
+                  -2
+                ],
+                4
+              ],
+              "mong": [
+                8
+              ]
+            }
           },
           {
             "moTa": {
@@ -533,9 +790,25 @@
               "maxSwing": 3131,
               "first": 2046,
               "last": 2866
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "windowSwing",
+          "kieu": "(int[] temps, int k) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] windowSwing(int[] temps, int k) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def windowSwing(self, temps: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

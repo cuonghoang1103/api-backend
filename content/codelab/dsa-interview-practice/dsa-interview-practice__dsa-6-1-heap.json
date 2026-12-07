@@ -73,7 +73,24 @@
               58900,
               59800,
               60500
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  61200,
+                  59800,
+                  60500,
+                  58900,
+                  62000
+                ],
+                3
+              ],
+              "mong": [
+                58900,
+                59800,
+                60500
+              ]
+            }
           },
           {
             "moTa": {
@@ -84,7 +101,22 @@
             "mongDoi": [
               8000,
               9000
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  9000,
+                  10000,
+                  9500,
+                  8000
+                ],
+                2
+              ],
+              "mong": [
+                8000,
+                9000
+              ]
+            }
           },
           {
             "moTa": {
@@ -95,7 +127,20 @@
             "mongDoi": [
               65000,
               70000
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  70000,
+                  65000
+                ],
+                5
+              ],
+              "mong": [
+                65000,
+                70000
+              ]
+            }
           },
           {
             "moTa": {
@@ -104,7 +149,14 @@
             },
             "goi": "fastestLaps([], 3)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                3
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -113,7 +165,18 @@
             },
             "goi": "fastestLaps([5,1,4], 0)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  4
+                ],
+                0
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -127,7 +190,25 @@
               7,
               7
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  7,
+                  3,
+                  7,
+                  3
+                ],
+                4
+              ],
+              "mong": [
+                3,
+                3,
+                7,
+                7
+              ]
+            }
           },
           {
             "moTa": {
@@ -141,7 +222,22 @@
               500,
               300
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  900,
+                  100,
+                  500,
+                  300
+                ],
+                2
+              ],
+              "mong": [
+                100,
+                300
+              ]
+            }
           },
           {
             "moTa": {
@@ -162,9 +258,25 @@
                 65002
               ],
               "sum": 5750193793
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fastestLaps",
+          "kieu": "(int[] times, int k) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] fastestLaps(int[] times, int k) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fastestLaps(self, times: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -258,7 +370,18 @@
               "vi": "2+3=5, 4+5=9, 6+9=15 ⇒ 29"
             },
             "goi": "mergeLogsCost([4,3,2,6])",
-            "mongDoi": 29
+            "mongDoi": 29,
+            "du": {
+              "args": [
+                [
+                  4,
+                  3,
+                  2,
+                  6
+                ]
+              ],
+              "mong": 29
+            }
           },
           {
             "moTa": {
@@ -266,7 +389,18 @@
               "vi": "(1+1) + (1+1) + (2+2) = 8, không phải 9"
             },
             "goi": "mergeLogsCost([1,1,1,1])",
-            "mongDoi": 8
+            "mongDoi": 8,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -274,7 +408,15 @@
               "vi": "Ca 3"
             },
             "goi": "mergeLogsCost([42])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -283,7 +425,13 @@
             },
             "goi": "mergeLogsCost([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -292,7 +440,16 @@
             },
             "goi": "mergeLogsCost([5,5])",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -301,7 +458,20 @@
             },
             "goi": "mergeLogsCost([10,1,1,1,1,1])",
             "mongDoi": 27,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": 27
+            }
           },
           {
             "moTa": {
@@ -310,7 +480,22 @@
             },
             "goi": "mergeLogsCost([20,4,8,2,1,7,3,9])",
             "mongDoi": 141,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  20,
+                  4,
+                  8,
+                  2,
+                  1,
+                  7,
+                  3,
+                  9
+                ]
+              ],
+              "mong": 141
+            }
           },
           {
             "moTa": {
@@ -318,9 +503,25 @@
               "vi": "Hiệu năng: 100 000 tệp (sắp lại sau mỗi lần gộp thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 1 + R(10000); return mergeLogsCost(a);\n})()",
-            "mongDoi": 8185108182
+            "mongDoi": 8185108182,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "mergeLogsCost",
+          "kieu": "(int[] sizes) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long mergeLogsCost(int[] sizes) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def mergeLogsCost(self, sizes: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -547,6 +748,1050 @@
           "en": "non-preemptive",
           "vi": "không ngắt ngang",
           "giaiThich": "việc đang làm không bị việc gấp hơn chen vào."
+        }
+      ]
+    },
+    {
+      "title": "Hackathon live board: the k-th best score after every submission",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 20,
+      "points": 10,
+      "concepts": [
+        "heap",
+        "top-k",
+        "streaming"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>During the FPT hackathon, scores arrive one submission at a time (<code>scores</code>, in arrival order). The live board shows the score of the team currently in <b>k-th place</b> — the cut-off for the final round. Ties count separately (two teams with 90 take two places).</p>\n<p>Write <code>leaderboardKth(scores, k)</code> returning an array with one entry per submission: the k-th largest score among the submissions so far, or <code>-1</code> while fewer than k have arrived.</p>\n<p>Equivalent LeetCode pattern: <i>Kth Largest Element in a Stream</i>. Large check: 200 000 submissions with k = 1 000 — sorting after every submission is far too slow; keep a <b>min-heap of size k</b>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong hackathon FPT, điểm đến lần lượt theo từng bài nộp (<code>scores</code>, theo thứ tự đến). Bảng trực tiếp hiện điểm của đội đang đứng <b>thứ k</b> — ngưỡng vào chung kết. Điểm bằng nhau tính riêng (hai đội 90 điểm chiếm hai vị trí).</p>\n<p>Viết <code>leaderboardKth(scores, k)</code> trả về mảng mỗi bài nộp một phần tử: điểm lớn thứ k trong các bài đã nộp tới lúc đó, hoặc <code>-1</code> khi chưa đủ k bài.</p>\n<p>Tương đương dạng LeetCode: <i>Kth Largest Element in a Stream</i>. Kiểm lớn: 200 000 bài nộp với k = 1 000 — sắp lại sau mỗi bài là quá chậm; hãy giữ một <b>min-heap cỡ k</b>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "scores — array of integers (arrival order); k ≥ 1.|||scores — mảng số nguyên (thứ tự đến); k ≥ 1.",
+      "outputSpec": "number[] — same length as scores.|||number[] — cùng độ dài với scores.",
+      "constraints": "0 ≤ n ≤ 200 000; 1 ≤ k ≤ 10 000; 0 ≤ scores[i] ≤ 10⁹.\nTarget O(n log k).|||0 ≤ n ≤ 200 000; 1 ≤ k ≤ 10 000; 0 ≤ scores[i] ≤ 10⁹.\nMục tiêu O(n log k).",
+      "examplesJson": [
+        {
+          "input": "leaderboardKth([40,70,50,90,60,30], 3)",
+          "output": "[-1,-1,40,50,60,60]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep only the k largest scores so far. Among them, the SMALLEST one is the k-th largest overall — so store them in a min-heap.|||Chỉ giữ k điểm lớn nhất tới giờ. Trong số đó, điểm NHỎ NHẤT là điểm lớn thứ k của tất cả — nên cất chúng trong min-heap.",
+        "New score: if the heap has fewer than k items, push; else if it beats the heap top, replace the top and sift down. The answer is the top once the heap holds k.|||Điểm mới: nếu heap chưa đủ k phần tử thì đẩy vào; không thì nếu nó lớn hơn đỉnh heap, thay đỉnh rồi đẩy xuống. Đáp án là đỉnh khi heap đã đủ k."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * scores: number[] in arrival order, k: number\n * returns, after each submission, the k-th largest score so far (or -1 if fewer than k)\n */\nfunction leaderboardKth(scores, k) {\n  // Write your solution here\n  return scores.map(function () { return -1; });\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — min-heap holding the k largest scores; its top is the k-th largest.\nfunction leaderboardKth(scores, k) {\n  var h = []; // min-heap holding the k largest scores seen so far; h[0] is the k-th largest\n  function up(i) { while (i > 0) { var p = (i - 1) >> 1; if (h[p] <= h[i]) break; var t = h[p]; h[p] = h[i]; h[i] = t; i = p; } }\n  function down(i) {\n    for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < h.length && h[l] < h[m]) m = l; if (r < h.length && h[r] < h[m]) m = r; if (m === i) return; var t = h[m]; h[m] = h[i]; h[i] = t; i = m; }\n  }\n  var out = [];\n  for (var i = 0; i < scores.length; i++) {\n    var s = scores[i];\n    if (h.length < k) { h.push(s); up(h.length - 1); }\n    else if (s > h[0]) { h[0] = s; down(0); } // the new score beats the current k-th ⇒ it replaces the smallest of the top k\n    out.push(h.length === k ? h[0] : -1);\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invariant: the heap holds exactly the min(k, seen) largest scores so far. A new score smaller than or equal to the top cannot enter the top k (ties: the existing equal score already occupies that place, and the value of the k-th place is unchanged either way). A larger one enters and evicts the current k-th. With the invariant, the heap minimum is the k-th largest. Each step is O(log k): 200 000 · log₂ 1 000 ≈ 2·10⁶ operations. Memory O(k) plus the output.</p>",
+      "solutionExplanationHtmlVi": "<p>Bất biến: heap giữ đúng min(k, số đã thấy) điểm lớn nhất tới giờ. Điểm mới nhỏ hơn hoặc bằng đỉnh không thể vào top k (khi hoà, điểm bằng nó đã chiếm chỗ đó, và giá trị của vị trí thứ k không đổi dù theo cách nào). Điểm lớn hơn thì vào và đẩy điểm thứ k hiện tại ra. Với bất biến này, phần tử nhỏ nhất của heap là điểm lớn thứ k. Mỗi bước O(log k): 200 000 · log₂ 1 000 ≈ 2·10⁶ thao tác. Bộ nhớ O(k) cộng đầu ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "-1, -1, 40, 50, 60, 60",
+              "vi": "-1, -1, 40, 50, 60, 60"
+            },
+            "goi": "leaderboardKth([40,70,50,90,60,30], 3)",
+            "mongDoi": [
+              -1,
+              -1,
+              40,
+              50,
+              60,
+              60
+            ],
+            "du": {
+              "args": [
+                [
+                  40,
+                  70,
+                  50,
+                  90,
+                  60,
+                  30
+                ],
+                3
+              ],
+              "mong": [
+                -1,
+                -1,
+                40,
+                50,
+                60,
+                60
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Ties take separate places",
+              "vi": "Điểm hoà chiếm vị trí riêng"
+            },
+            "goi": "leaderboardKth([5,5,5], 2)",
+            "mongDoi": [
+              -1,
+              5,
+              5
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                5,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = 1 ⇒ running maximum (numeric order!)",
+              "vi": "k = 1 ⇒ max đang chạy (so theo số!)"
+            },
+            "goi": "leaderboardKth([100,99,9], 1)",
+            "mongDoi": [
+              100,
+              100,
+              100
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  99,
+                  9
+                ],
+                1
+              ],
+              "mong": [
+                100,
+                100,
+                100
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "leaderboardKth([], 2)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                2
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Never enough submissions",
+              "vi": "Không bao giờ đủ bài"
+            },
+            "goi": "leaderboardKth([1,2], 3)",
+            "mongDoi": [
+              -1,
+              -1
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                3
+              ],
+              "mong": [
+                -1,
+                -1
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "leaderboardKth([3,1,4,1,5,9,2,6,5,3,5], 4)",
+            "mongDoi": [
+              -1,
+              -1,
+              -1,
+              1,
+              1,
+              3,
+              3,
+              4,
+              5,
+              5,
+              5
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  1,
+                  4,
+                  1,
+                  5,
+                  9,
+                  2,
+                  6,
+                  5,
+                  3,
+                  5
+                ],
+                4
+              ],
+              "mong": [
+                -1,
+                -1,
+                -1,
+                1,
+                1,
+                3,
+                3,
+                4,
+                5,
+                5,
+                5
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "leaderboardKth([10,9,8,7,6,5], 2)",
+            "mongDoi": [
+              -1,
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  9,
+                  8,
+                  7,
+                  6,
+                  5
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                9,
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "leaderboardKth([0,1000000000,0,1000000000], 2)",
+            "mongDoi": [
+              -1,
+              0,
+              0,
+              1000000000
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1000000000,
+                  0,
+                  1000000000
+                ],
+                2
+              ],
+              "mong": [
+                -1,
+                0,
+                0,
+                1000000000
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 submissions, k = 1 000 (sorting after each one ⇒ times out)",
+              "vi": "Hiệu năng: 200 000 bài nộp, k = 1 000 (sắp lại sau mỗi bài ⇒ hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar s = []; for (var i = 0; i < 200000; i++) s.push(R(1000000001)); var r = leaderboardKth(s, 1000), t = 0; for (var j = 0; j < r.length; j += 97) t += r[j]; return [t, r[999], r[r.length - 1]];\n})()",
+            "mongDoi": [
+              1992776491462,
+              35344,
+              994516696
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "leaderboardKth",
+          "kieu": "(int[] scores, int k) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] leaderboardKth(int[] scores, int k) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def leaderboardKth(self, scores: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting all scores after every submission: O(n² log n).|||Sắp lại mọi điểm sau mỗi bài nộp: O(n² log n)."
+        },
+        {
+          "loi": "Sorting with the default <code>sort()</code>: 100 is placed before 99 because it compares as strings.|||Sắp bằng <code>sort()</code> mặc định: 100 bị xếp trước 99 vì so dạng chuỗi."
+        },
+        {
+          "loi": "Using a max-heap of everything and popping k times per submission: O(n · k log n).|||Dùng max-heap chứa tất cả rồi lấy ra k lần mỗi bài: O(n · k log n)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "min-heap",
+          "vi": "heap nhỏ nhất"
+        },
+        {
+          "en": "stream",
+          "vi": "luồng dữ liệu"
+        },
+        {
+          "en": "top-k",
+          "vi": "k phần tử lớn nhất"
+        },
+        {
+          "en": "sift down",
+          "vi": "đẩy xuống"
+        }
+      ]
+    },
+    {
+      "title": "Campus forum: the k most used hashtags this week",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "hash map counting",
+        "top-k",
+        "custom comparator"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The student forum logs every hashtag used this week in <code>tags</code> (lowercase strings, with repeats). The homepage shows the <code>k</code> most used tags, most used first; tags used equally often are shown in alphabetical order (plain string comparison).</p>\n<p>Write <code>topKFrequentTags(tags, k)</code>. If there are fewer than k distinct tags, return them all.</p>\n<p>Equivalent LeetCode pattern: <i>Top K Frequent Words</i>. Count with a <code>Map</code> in one pass; then either sort the distinct tags or keep a heap of size k. Large check: 200 000 uses of 50 000 different tags — counting each distinct tag with <code>filter</code> is O(n · m).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Diễn đàn sinh viên ghi lại mọi hashtag được dùng trong tuần vào <code>tags</code> (chuỗi chữ thường, có lặp). Trang chủ hiện <code>k</code> thẻ được dùng nhiều nhất, nhiều nhất trước; các thẻ dùng ngang nhau xếp theo bảng chữ cái (so chuỗi thường).</p>\n<p>Viết <code>topKFrequentTags(tags, k)</code>. Nếu có ít hơn k thẻ khác nhau, trả hết.</p>\n<p>Tương đương dạng LeetCode: <i>Top K Frequent Words</i>. Đếm bằng <code>Map</code> trong một lượt; rồi hoặc sắp các thẻ khác nhau, hoặc giữ heap cỡ k. Kiểm lớn: 200 000 lần dùng của 50 000 thẻ khác nhau — đếm từng thẻ bằng <code>filter</code> là O(n · m).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "tags — array of lowercase strings; k ≥ 1.|||tags — mảng chuỗi chữ thường; k ≥ 1.",
+      "outputSpec": "string[] — up to k tags in the required order.|||string[] — tối đa k thẻ theo đúng thứ tự.",
+      "constraints": "0 ≤ n ≤ 200 000; 1 ≤ k ≤ 1 000.\nTarget O(n + m log m) (m = distinct tags) or O(n + m log k).|||0 ≤ n ≤ 200 000; 1 ≤ k ≤ 1 000.\nMục tiêu O(n + m log m) (m = số thẻ khác nhau) hoặc O(n + m log k).",
+      "examplesJson": [
+        {
+          "input": "topKFrequentTags([\"ai\",\"exam\",\"ai\",\"lab\",\"exam\",\"ai\"], 2)",
+          "output": "[\"ai\",\"exam\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "One pass with a Map: tag → count.|||Một lượt với Map: thẻ → số lần.",
+        "Order the distinct tags by (count descending, tag ascending) and take the first k. Make the comparator return a number for both keys.|||Xếp các thẻ khác nhau theo (số lần giảm, thẻ tăng) rồi lấy k cái đầu. Hàm so sánh phải trả số cho cả hai khoá."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * tags: string[], k: number\n * returns the k most frequent tags (ties alphabetically)\n */\nfunction topKFrequentTags(tags, k) {\n  // Write your solution here\n  return tags.slice(0, k);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — count with a Map, sort distinct tags by (count desc, tag asc), take k.\nfunction topKFrequentTags(tags, k) {\n  var cnt = new Map();\n  for (var i = 0; i < tags.length; i++) cnt.set(tags[i], (cnt.get(tags[i]) || 0) + 1);\n  var entries = Array.from(cnt.entries());\n  entries.sort(function (a, b) { // more frequent first; equal counts ⇒ alphabetical (code-unit order)\n    if (a[1] !== b[1]) return b[1] - a[1];\n    return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;\n  });\n  var out = [];\n  for (var j = 0; j < k && j < entries.length; j++) out.push(entries[j][0]);\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Counting is O(n) with a Map. Sorting the m distinct tags by the composite key gives exactly the required order, and the first k entries are the answer; total O(n + m log m). (A heap of size k ordered by the reverse key gives O(n + m log k), useful when m is huge and k small.) Memory O(m).</p>",
+      "solutionExplanationHtmlVi": "<p>Đếm là O(n) với Map. Sắp m thẻ khác nhau theo khoá ghép cho đúng thứ tự yêu cầu, và k phần tử đầu là đáp án; tổng O(n + m log m). (Heap cỡ k theo khoá đảo cho O(n + m log k), có ích khi m rất lớn và k nhỏ.) Bộ nhớ O(m).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "ai ×3, exam ×2",
+              "vi": "ai ×3, exam ×2"
+            },
+            "goi": "topKFrequentTags([\"ai\",\"exam\",\"ai\",\"lab\",\"exam\",\"ai\"], 2)",
+            "mongDoi": [
+              "ai",
+              "exam"
+            ],
+            "du": {
+              "args": [
+                [
+                  "ai",
+                  "exam",
+                  "ai",
+                  "lab",
+                  "exam",
+                  "ai"
+                ],
+                2
+              ],
+              "mong": [
+                "ai",
+                "exam"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "All tied ⇒ alphabetical: ai, exam",
+              "vi": "Hoà hết ⇒ theo chữ cái: ai, exam"
+            },
+            "goi": "topKFrequentTags([\"lab\",\"ai\",\"exam\"], 2)",
+            "mongDoi": [
+              "ai",
+              "exam"
+            ],
+            "du": {
+              "args": [
+                [
+                  "lab",
+                  "ai",
+                  "exam"
+                ],
+                2
+              ],
+              "mong": [
+                "ai",
+                "exam"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Fewer distinct tags than k",
+              "vi": "Ít thẻ hơn k"
+            },
+            "goi": "topKFrequentTags([\"x\"], 5)",
+            "mongDoi": [
+              "x"
+            ],
+            "du": {
+              "args": [
+                [
+                  "x"
+                ],
+                5
+              ],
+              "mong": [
+                "x"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "topKFrequentTags([], 3)",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                3
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "topKFrequentTags([\"b\",\"a\",\"b\",\"a\",\"c\"], 3)",
+            "mongDoi": [
+              "a",
+              "b",
+              "c"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "c"
+                ],
+                3
+              ],
+              "mong": [
+                "a",
+                "b",
+                "c"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Prefix ties: \"zoo\" < \"zoom\"",
+              "vi": "Hoà có tiền tố: \"zoo\" < \"zoom\""
+            },
+            "goi": "topKFrequentTags([\"zoom\",\"zoo\",\"zoom\",\"zoo\",\"z\"], 2)",
+            "mongDoi": [
+              "zoo",
+              "zoom"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "zoom",
+                  "zoo",
+                  "zoom",
+                  "zoo",
+                  "z"
+                ],
+                2
+              ],
+              "mong": [
+                "zoo",
+                "zoom"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "topKFrequentTags([\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"a\",\"g\",\"g\"], 1)",
+            "mongDoi": [
+              "g"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f",
+                  "g",
+                  "a",
+                  "g",
+                  "g"
+                ],
+                1
+              ],
+              "mong": [
+                "g"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case-sensitive: \"Dev\" < \"dev\"",
+              "vi": "Phân biệt hoa thường: \"Dev\" < \"dev\""
+            },
+            "goi": "topKFrequentTags([\"dev\",\"Dev\",\"dev\"], 2)",
+            "mongDoi": [
+              "dev",
+              "Dev"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "dev",
+                  "Dev",
+                  "dev"
+                ],
+                2
+              ],
+              "mong": [
+                "dev",
+                "Dev"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 uses of 50 000 tags (counting each distinct tag with filter ⇒ 10¹⁰ steps)",
+              "vi": "Hiệu năng: 200 000 lần dùng của 50 000 thẻ (đếm từng thẻ bằng filter ⇒ 10¹⁰ bước)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar t = []; for (var i = 0; i < 200000; i++) { var x = R(50000); t.push(\"t\" + (R(4) ? x : x % 300)); } return topKFrequentTags(t, 10);\n})()",
+            "mongDoi": [
+              "t145",
+              "t30",
+              "t222",
+              "t117",
+              "t21",
+              "t244",
+              "t163",
+              "t291",
+              "t45",
+              "t179"
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "topKFrequentTags",
+          "kieu": "(string[] tags, int k) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] topKFrequentTags(String[] tags, int k) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def topKFrequentTags(self, tags: List[str], k: int) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Ties left in first-appearance order: the spec asks for alphabetical order.|||Để thẻ hoà theo thứ tự xuất hiện đầu: đề yêu cầu theo bảng chữ cái."
+        },
+        {
+          "loi": "Counting each distinct tag with <code>tags.filter(...)</code>: O(n) per tag.|||Đếm từng thẻ khác nhau bằng <code>tags.filter(...)</code>: O(n) mỗi thẻ."
+        },
+        {
+          "loi": "Comparator <code>a[0] &gt; b[0]</code> returning a boolean: <code>sort</code> needs a negative / zero / positive number.|||Hàm so sánh <code>a[0] &gt; b[0]</code> trả boolean: <code>sort</code> cần số âm / không / dương."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "frequency",
+          "vi": "tần suất"
+        },
+        {
+          "en": "comparator",
+          "vi": "hàm so sánh"
+        },
+        {
+          "en": "tie-break",
+          "vi": "luật phân xử khi hoà"
+        },
+        {
+          "en": "top-k",
+          "vi": "k phần tử đứng đầu"
+        }
+      ]
+    },
+    {
+      "title": "Student start-up fund: pick projects to grow your capital",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "greedy",
+        "max-heap",
+        "sorting + sweep"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A student start-up has <code>capital</code> million đồng and time for at most <code>k</code> projects, done one after another. Project i can only be started if current capital is at least <code>needs[i]</code> (the money is not spent — it is a deposit), and when finished it adds <code>profits[i]</code> to the capital. Each project can be done once.</p>\n<p>Write <code>startupFund(k, capital, profits, needs)</code> returning the maximum final capital.</p>\n<p>Equivalent LeetCode pattern: <i>IPO</i>. Greedy with two structures: projects sorted by <code>needs</code> (to unlock them as capital grows) and a <b>max-heap</b> of the profits of unlocked projects. Large check: 100 000 projects with k = 100 000 — scanning all projects each round is O(n · k).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một start-up sinh viên có <code>capital</code> triệu đồng và thời gian cho tối đa <code>k</code> dự án, làm lần lượt. Dự án i chỉ bắt đầu được nếu vốn hiện có ít nhất <code>needs[i]</code> (tiền không bị tiêu — chỉ là ký quỹ), và khi xong nó cộng <code>profits[i]</code> vào vốn. Mỗi dự án làm một lần.</p>\n<p>Viết <code>startupFund(k, capital, profits, needs)</code> trả về vốn cuối cùng lớn nhất.</p>\n<p>Tương đương dạng LeetCode: <i>IPO</i>. Tham lam với hai cấu trúc: dự án sắp theo <code>needs</code> (để mở khoá dần khi vốn tăng) và một <b>max-heap</b> lãi của các dự án đã mở khoá. Kiểm lớn: 100 000 dự án với k = 100 000 — quét mọi dự án mỗi vòng là O(n · k).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "k ≥ 0; capital ≥ 0; profits, needs — arrays of equal length of non-negative integers.|||k ≥ 0; capital ≥ 0; profits, needs — hai mảng cùng độ dài số nguyên không âm.",
+      "outputSpec": "number — maximum final capital.|||number — vốn cuối lớn nhất.",
+      "constraints": "0 ≤ n, k ≤ 100 000; 0 ≤ profits[i] ≤ 10⁴; 0 ≤ needs[i], capital ≤ 10⁹.\nTarget O(n log n). Do not modify the inputs.|||0 ≤ n, k ≤ 100 000; 0 ≤ profits[i] ≤ 10⁴; 0 ≤ needs[i], capital ≤ 10⁹.\nMục tiêu O(n log n). Không sửa đầu vào.",
+      "examplesJson": [
+        {
+          "input": "startupFund(2, 0, [1,2,3], [0,1,1])",
+          "output": "4",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Profits are never negative, so among the projects you can afford right now, taking the most profitable one is never worse — it leaves you with the most capital for unlocking others.|||Lãi không bao giờ âm, nên trong các dự án làm được ngay, chọn cái lãi nhất không bao giờ tệ hơn — nó để lại nhiều vốn nhất để mở khoá cái khác.",
+        "Sort project indices by need. Each round: move every newly affordable project into a max-heap of profits; pop the best. Stop early if the heap is empty.|||Sắp chỉ số dự án theo vốn cần. Mỗi vòng: chuyển mọi dự án mới làm được vào max-heap lãi; lấy cái tốt nhất. Dừng sớm nếu heap rỗng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * k: max projects, capital: starting capital, profits: number[], needs: number[]\n * returns the maximum capital after doing at most k projects\n */\nfunction startupFund(k, capital, profits, needs) {\n  // Write your solution here\n  return capital;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — sort by need, unlock into a max-heap of profits, take the best each round.\nfunction startupFund(k, capital, profits, needs) {\n  var n = profits.length, idx = [];\n  for (var i = 0; i < n; i++) idx.push(i);\n  idx.sort(function (a, b) { return needs[a] - needs[b]; }); // projects by required capital\n  var h = []; // max-heap of profits of projects we can already afford\n  function push(v) { h.push(v); var i = h.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (h[p] >= h[i]) break; var t = h[p]; h[p] = h[i]; h[i] = t; i = p; } }\n  function pop() {\n    var top = h[0], last = h.pop();\n    if (h.length) { h[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < h.length && h[l] > h[m]) m = l; if (r < h.length && h[r] > h[m]) m = r; if (m === i) break; var t = h[m]; h[m] = h[i]; h[i] = t; i = m; } }\n    return top;\n  }\n  var j = 0;\n  for (var round = 0; round < k; round++) {\n    while (j < n && needs[idx[j]] <= capital) { push(profits[idx[j]]); j++; } // unlock everything affordable now\n    if (!h.length) break;  // nothing affordable — more rounds cannot help\n    capital += pop();      // best affordable project; capital only grows, so unlocked projects stay unlocked\n  }\n  return capital;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Exchange argument: let P be the most profitable affordable project in some round. If an optimal plan does not take P now, swap its current choice with P — capital after this round is at least as large, so everything affordable later in the optimal plan remains affordable, and P (if the plan took it later) can be replaced by the displaced project. So greedy is optimal. Capital never decreases, so a project once unlocked stays unlocked — which is why the sorted pointer only moves forward. Sorting O(n log n), each project pushed/popped once: O((n + k) log n). Memory O(n).</p>",
+      "solutionExplanationHtmlVi": "<p>Lập luận hoán đổi: gọi P là dự án lãi nhất làm được ở một vòng. Nếu một phương án tối ưu không chọn P lúc này, đổi lựa chọn hiện tại của nó lấy P — vốn sau vòng này ít nhất bằng, nên mọi thứ làm được về sau trong phương án tối ưu vẫn làm được, và P (nếu phương án chọn nó sau) được thay bằng dự án bị đổi ra. Vậy tham lam là tối ưu. Vốn không bao giờ giảm, nên dự án đã mở khoá luôn mở khoá — vì thế con trỏ trên danh sách đã sắp chỉ tiến lên. Sắp O(n log n), mỗi dự án vào/ra heap một lần: O((n + k) log n). Bộ nhớ O(n).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Do project 0 (+1), then project 2 (+3) ⇒ 4",
+              "vi": "Làm dự án 0 (+1), rồi dự án 2 (+3) ⇒ 4"
+            },
+            "goi": "startupFund(2, 0, [1,2,3], [0,1,1])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                2,
+                0,
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "All three in order ⇒ 6",
+              "vi": "Cả ba theo thứ tự ⇒ 6"
+            },
+            "goi": "startupFund(3, 0, [1,2,3], [0,1,2])",
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                3,
+                0,
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nothing affordable ⇒ stays 1",
+              "vi": "Không làm được gì ⇒ vẫn 1"
+            },
+            "goi": "startupFund(5, 1, [10,20], [5,6])",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                5,
+                1,
+                [
+                  10,
+                  20
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = 0",
+              "vi": "k = 0"
+            },
+            "goi": "startupFund(0, 7, [5], [0])",
+            "mongDoi": 7,
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                7,
+                [
+                  5
+                ],
+                [
+                  0
+                ]
+              ],
+              "mong": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "startupFund(3, 0, [], [])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                0,
+                [],
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Most profitable affordable, not the cheapest",
+              "vi": "Lãi nhất trong số làm được, không phải rẻ nhất"
+            },
+            "goi": "startupFund(1, 10, [1,100,5], [0,10,11])",
+            "mongDoi": 110,
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                10,
+                [
+                  1,
+                  100,
+                  5
+                ],
+                [
+                  0,
+                  10,
+                  11
+                ]
+              ],
+              "mong": 110
+            }
+          },
+          {
+            "moTa": {
+              "en": "The big project stays locked",
+              "vi": "Dự án lớn vẫn bị khoá"
+            },
+            "goi": "startupFund(2, 0, [100,1], [1000,0])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                2,
+                0,
+                [
+                  100,
+                  1
+                ],
+                [
+                  1000,
+                  0
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "startupFund(4, 2, [3,1,4,1,5,9], [2,0,6,1,9,20])",
+            "mongDoi": 15,
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                2,
+                [
+                  3,
+                  1,
+                  4,
+                  1,
+                  5,
+                  9
+                ],
+                [
+                  2,
+                  0,
+                  6,
+                  1,
+                  9,
+                  20
+                ]
+              ],
+              "mong": 15
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "startupFund(10, 0, [0,0,1], [0,0,0])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                10,
+                0,
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 projects, k = 100 000 (re-scanning each round ⇒ 10¹⁰ steps)",
+              "vi": "Hiệu năng: 100 000 dự án, k = 100 000 (quét lại mỗi vòng ⇒ 10¹⁰ bước)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar p = [], q = []; for (var i = 0; i < 100000; i++) { p.push(1 + R(10000)); q.push(R(500000000)); } return [startupFund(100000, 1, p, q), startupFund(50000, 1000000, p, q), p[0] + q[0]];\n})()",
+            "mongDoi": [
+              1,
+              305441188,
+              495701847
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "startupFund",
+          "kieu": "(int k, long capital, int[] profits, int[] needs) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long startupFund(int k, long capital, int[] profits, int[] needs) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def startupFund(self, k: int, capital: int, profits: List[int], needs: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Picking the most profitable project overall without checking you can afford it.|||Chọn dự án lãi nhất trong tất cả mà không kiểm có đủ vốn không."
+        },
+        {
+          "loi": "Picking the cheapest project first: a cheap but low-profit project wastes one of the k slots.|||Chọn dự án cần ít vốn nhất trước: dự án rẻ mà lãi thấp làm phí một trong k lượt."
+        },
+        {
+          "loi": "Re-scanning all projects every round for the best affordable one: O(n · k) = 10¹⁰ on the large check.|||Mỗi vòng quét lại mọi dự án tìm cái làm được tốt nhất: O(n · k) = 10¹⁰ ở kiểm lớn."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "max-heap",
+          "vi": "heap lớn nhất"
+        },
+        {
+          "en": "unlock",
+          "vi": "mở khoá"
+        },
+        {
+          "en": "exchange argument",
+          "vi": "lập luận hoán đổi"
+        },
+        {
+          "en": "capital",
+          "vi": "vốn"
         }
       ]
     }

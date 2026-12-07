@@ -69,7 +69,21 @@
               "vi": "Ba cửa sổ ⇒ 2 đạt"
             },
             "goi": "countRestedWindows([420,360,480,450,300], 3, 420)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  420,
+                  360,
+                  480,
+                  450,
+                  300
+                ],
+                3,
+                420
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -77,7 +91,18 @@
               "vi": "Ít đêm hơn k ⇒ 0"
             },
             "goi": "countRestedWindows([400,500], 3, 300)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  400,
+                  500
+                ],
+                3,
+                300
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -85,7 +110,19 @@
               "vi": "Đúng bằng mục tiêu cũng tính"
             },
             "goi": "countRestedWindows([480,480,480], 3, 480)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  480,
+                  480,
+                  480
+                ],
+                3,
+                480
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -94,7 +131,15 @@
             },
             "goi": "countRestedWindows([], 1, 0)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                1,
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -103,7 +148,21 @@
             },
             "goi": "countRestedWindows([300,600,300,600,300], 2, 450)",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  300,
+                  600,
+                  300,
+                  600,
+                  300
+                ],
+                2,
+                450
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -112,7 +171,20 @@
             },
             "goi": "countRestedWindows([0,0,0,1440], 1, 1)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  1440
+                ],
+                1,
+                1
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -121,7 +193,23 @@
             },
             "goi": "countRestedWindows([420,410,430,400,440,450,390], 7, 420)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  420,
+                  410,
+                  430,
+                  400,
+                  440,
+                  450,
+                  390
+                ],
+                7,
+                420
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -129,9 +217,25 @@
               "vi": "Hiệu năng: 200 000 đêm, k = 100 000 (cộng lại từng cửa sổ hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(300 + R(241)); return countRestedWindows(a, 100000, 420);\n})()",
-            "mongDoi": 80227
+            "mongDoi": 80227,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countRestedWindows",
+          "kieu": "(int[] minutes, int k, int target) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int countRestedWindows(int[] minutes, int k, int target) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countRestedWindows(self, minutes: List[int], k: int, target: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -221,7 +325,21 @@
               "vi": "\"binh an an chi binh\" ⇒ 5"
             },
             "goi": "longestFairStretch([\"an\",\"binh\",\"an\",\"an\",\"chi\",\"binh\"], 2)",
-            "mongDoi": 5
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                [
+                  "an",
+                  "binh",
+                  "an",
+                  "an",
+                  "chi",
+                  "binh"
+                ],
+                2
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -229,7 +347,18 @@
               "vi": "Cùng một người, hạn mức 1 ⇒ 1"
             },
             "goi": "longestFairStretch([\"u1\",\"u1\",\"u1\"], 1)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  "u1",
+                  "u1",
+                  "u1"
+                ],
+                1
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -237,7 +366,14 @@
               "vi": "Ca 3"
             },
             "goi": "longestFairStretch([], 3)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [],
+                3
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -246,7 +382,21 @@
             },
             "goi": "longestFairStretch([\"a\",\"b\",\"c\",\"a\",\"b\",\"c\"], 2)",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "a",
+                  "b",
+                  "c"
+                ],
+                2
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -255,7 +405,24 @@
             },
             "goi": "longestFairStretch([\"x\",\"y\",\"x\",\"z\",\"y\",\"x\",\"y\",\"z\",\"z\"], 1)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "x",
+                  "y",
+                  "x",
+                  "z",
+                  "y",
+                  "x",
+                  "y",
+                  "z",
+                  "z"
+                ],
+                1
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -264,7 +431,23 @@
             },
             "goi": "longestFairStretch([\"a\",\"b\",\"b\",\"c\",\"a\",\"a\",\"d\",\"a\"], 2)",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "b",
+                  "c",
+                  "a",
+                  "a",
+                  "d",
+                  "a"
+                ],
+                2
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -273,7 +456,16 @@
             },
             "goi": "longestFairStretch([\"p\"], 5)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "p"
+                ],
+                5
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -281,9 +473,25 @@
               "vi": "Hiệu năng: 200 000 request (đếm lại từ mỗi điểm bắt đầu hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(\"u\" + R(20000)); return longestFairStretch(a, 3);\n})()",
-            "mongDoi": 6500
+            "mongDoi": 6500,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestFairStretch",
+          "kieu": "(string[] users, int maxPer) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestFairStretch(String[] users, int maxPer) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestFairStretch(self, users: List[str], maxPer: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -377,7 +585,19 @@
               "vi": "Ghế 4, 0 liền nhau qua chỗ vòng ⇒ 1 lần"
             },
             "goi": "minSeatSwaps([1,0,1,0,1])",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  1,
+                  0,
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -385,7 +605,21 @@
               "vi": "Ca 2"
             },
             "goi": "minSeatSwaps([0,1,0,1,1,0,0])",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -393,7 +627,17 @@
               "vi": "Không có sinh viên FPT ⇒ 0"
             },
             "goi": "minSeatSwaps([0,0,0])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -402,7 +646,19 @@
             },
             "goi": "minSeatSwaps([1,1,0,0,1])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -411,7 +667,15 @@
             },
             "goi": "minSeatSwaps([1])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -420,7 +684,24 @@
             },
             "goi": "minSeatSwaps([1,0,0,1,0,1,1,0,1,0])",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  0,
+                  0,
+                  1,
+                  0,
+                  1,
+                  1,
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -429,7 +710,26 @@
             },
             "goi": "minSeatSwaps([0,1,1,1,0,0,1,1,0,1,0,0])",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -437,9 +737,25 @@
               "vi": "Hiệu năng: 200 000 ghế, ~100 000 sinh viên FPT (đếm lại từng cửa sổ hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(R(2)); return minSeatSwaps(a);\n})()",
-            "mongDoi": 49778
+            "mongDoi": 49778,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "minSeatSwaps",
+          "kieu": "(int[] seats) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int minSeatSwaps(int[] seats) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def minSeatSwaps(self, seats: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -534,7 +850,20 @@
               "vi": "Đỉnh 95; các khoảng có ≥ 2 lần"
             },
             "goi": "countHotRanges([40,95,60,95,95], 2)",
-            "mongDoi": 6
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  40,
+                  95,
+                  60,
+                  95,
+                  95
+                ],
+                2
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -542,7 +871,18 @@
               "vi": "Đỉnh chỉ xuất hiện một lần ⇒ 0"
             },
             "goi": "countHotRanges([70,80,70], 2)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  70,
+                  80,
+                  70
+                ],
+                2
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -550,7 +890,18 @@
               "vi": "Mọi khoảng đều đạt ⇒ 6"
             },
             "goi": "countHotRanges([50,50,50], 1)",
-            "mongDoi": 6
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  50,
+                  50,
+                  50
+                ],
+                1
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -559,7 +910,14 @@
             },
             "goi": "countHotRanges([], 1)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                1
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -568,7 +926,22 @@
             },
             "goi": "countHotRanges([10,100,10,10,100,10,100], 2)",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  100,
+                  10,
+                  10,
+                  100,
+                  10,
+                  100
+                ],
+                2
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -577,7 +950,21 @@
             },
             "goi": "countHotRanges([5,1,5,1,1,5], 3)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  5,
+                  1,
+                  1,
+                  5
+                ],
+                3
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -586,7 +973,20 @@
             },
             "goi": "countHotRanges([90,90,10,20,90], 1)",
             "mongDoi": 12,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  90,
+                  90,
+                  10,
+                  20,
+                  90
+                ],
+                1
+              ],
+              "mong": 12
+            }
           },
           {
             "moTa": {
@@ -595,7 +995,19 @@
             },
             "goi": "countHotRanges([30,60,30,60], 3)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  30,
+                  60,
+                  30,
+                  60
+                ],
+                3
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -603,9 +1015,25 @@
               "vi": "Hiệu năng: 200 000 mẫu, đỉnh hiếm, k = 150 (quét từ mỗi điểm bắt đầu hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(R(1000) === 0 ? 100 : R(100)); return countHotRanges(a, 150);\n})()",
-            "mongDoi": 1238389190
+            "mongDoi": 1238389190,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countHotRanges",
+          "kieu": "(int[] samples, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int countHotRanges(int[] samples, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countHotRanges(self, samples: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

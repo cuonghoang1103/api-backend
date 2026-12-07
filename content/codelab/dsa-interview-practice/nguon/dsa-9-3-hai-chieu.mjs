@@ -16,7 +16,7 @@ function boothColors(costs) {
   return Math.min(best[0], best[1], best[2]); // for 0 booths every entry is 0
 }
 const Q1 = bai({
-  ten: 'Job fair: colour the booths, neighbours must differ', kho: 'EASY', phut: 15, ham: 'boothColors',
+  ten: 'Job fair: colour the booths, neighbours must differ', kho: 'EASY', phut: 15, ham: 'boothColors', kieu: '(int[][] costs) -> int',
   en: `<p>At the FPT job fair the booths stand in one long row. Each booth gets a banner in one of three colours — red, green or blue — and two <b>adjacent</b> booths must not have the same colour, so visitors can tell companies apart. Printing prices differ per booth (sizes differ): <code>costs[i] = [red, green, blue]</code> in thousand VND.</p>
 <p>Write <code>boothColors(costs)</code> returning the minimum total printing cost. With no booths the cost is 0.</p>`,
   vi: `<p>Ở ngày hội việc làm FPT, các gian hàng xếp thành một hàng dài. Mỗi gian nhận một băng rôn màu đỏ, xanh lá hoặc xanh dương, và hai gian <b>liền kề</b> không được cùng màu để khách dễ phân biệt công ty. Giá in khác nhau theo gian (kích thước khác nhau): <code>costs[i] = [đỏ, xanh lá, xanh dương]</code> tính bằng nghìn đồng.</p>
@@ -81,7 +81,7 @@ function longestCommonStreak(a, b) {
   return best;
 }
 const Q2 = bai({
-  ten: 'Two request logs: the longest identical stretch', kho: 'MEDIUM', phut: 20, ham: 'longestCommonStreak',
+  ten: 'Two request logs: the longest identical stretch', kho: 'MEDIUM', phut: 20, ham: 'longestCommonStreak', kieu: '(int[] a, int[] b) -> int',
   en: `<p>An on-call engineer suspects that two servers replayed the same traffic. <code>a</code> and <code>b</code> are their request logs, each entry an endpoint code (a number). Write <code>longestCommonStreak(a, b)</code> returning the length of the longest <b>contiguous</b> run of entries that appears in both logs, in the same order and without gaps.</p>
 <p>This is not the longest common <i>subsequence</i>: <code>[1, 2, 3]</code> and <code>[1, 9, 2, 3]</code> share the subsequence 1, 2, 3, but the longest common contiguous run is <code>[2, 3]</code> ⇒ 2.</p>`,
   vi: `<p>Một kỹ sư trực sự cố nghi hai máy chủ đã phát lại cùng một luồng truy cập. <code>a</code> và <code>b</code> là log request của chúng, mỗi mục là mã endpoint (một số). Viết <code>longestCommonStreak(a, b)</code> trả về độ dài đoạn <b>liên tiếp</b> dài nhất xuất hiện trong cả hai log, cùng thứ tự và không có khoảng hở.</p>
@@ -143,7 +143,7 @@ function bestWorkshops(hours, credits, limit) {
   return best[limit];
 }
 const Q3 = bai({
-  ten: 'Soft-skill workshops: the most credits within your free hours', kho: 'MEDIUM', phut: 25, ham: 'bestWorkshops',
+  ten: 'Soft-skill workshops: the most credits within your free hours', kho: 'MEDIUM', phut: 25, ham: 'bestWorkshops', kieu: '(int[] hours, int[] credits, int limit) -> int',
   en: `<p>The student affairs office offers optional workshops this semester. Workshop <code>i</code> takes <code>hours[i]</code> hours and is worth <code>credits[i]</code> soft-skill points. A student has <code>limit</code> free hours and can attend each workshop <b>at most once</b>.</p>
 <p>Write <code>bestWorkshops(hours, credits, limit)</code> returning the maximum total points of a set of workshops whose total hours do not exceed <code>limit</code>.</p>`,
   vi: `<p>Phòng công tác sinh viên mở các buổi workshop tự chọn trong kỳ. Workshop <code>i</code> kéo dài <code>hours[i]</code> giờ và đáng <code>credits[i]</code> điểm kỹ năng mềm. Một sinh viên có <code>limit</code> giờ rảnh và mỗi workshop chỉ dự <b>tối đa một lần</b>.</p>
@@ -212,7 +212,7 @@ function lineDiff(a, b) {
   return out;
 }
 const Q4 = bai({
-  ten: 'Mini git diff: line changes from the LCS table', kho: 'HARD', phut: 40, ham: 'lineDiff',
+  ten: 'Mini git diff: line changes from the LCS table', kho: 'HARD', phut: 40, ham: 'lineDiff', kieu: '(string[] a, string[] b) -> string[]',
   en: `<p>Build the heart of a code-review tool: turn the old version <code>a</code> of a file (array of lines) into the new version <code>b</code> with as few changed lines as possible. Unchanged lines are exactly a <b>longest common subsequence</b> of the two files.</p>
 <p>Write <code>lineDiff(a, b)</code> returning the diff as an array of strings: <code>"  " + line</code> for an unchanged line, <code>"- " + line</code> for a deleted line of <code>a</code>, <code>"+ " + line</code> for an inserted line of <code>b</code>. Because many minimal diffs exist, follow this exact rule. Let <code>L(i, j)</code> be the LCS length of the suffixes <code>a[i…]</code> and <code>b[j…]</code>. Start at <code>i = j = 0</code>:</p>
 <ol><li>if <code>a[i] === b[j]</code>: output unchanged, move both;</li>
@@ -271,4 +271,218 @@ function lineDiff(a, b) {
   ],
 });
 
-export default mod('dsa-9-3-hai-chieu', '9.3 2D dynamic programming: tables, knapsack, diff', [Q1, Q2, Q3, Q4]);
+/* ── 5 (đợt 2). Đếm đường đi trên lưới có vật cản — bảng 2 chiều cuộn thành 1 hàng ── */
+function gridPaths(grid) {
+  var MOD = 1000000007, R = grid.length, C = R ? grid[0].length : 0;
+  if (!R || !C) return 0;
+  var row = new Array(C).fill(0); // row[c] = paths to (current r, c)
+  for (var r = 0; r < R; r++) {
+    for (var c = 0; c < C; c++) {
+      if (grid[r][c] === '#') { row[c] = 0; continue; }                // blocked: nobody passes through
+      if (r === 0 && c === 0) { row[c] = 1; continue; }                // the start (free)
+      row[c] = ((c > 0 ? row[c - 1] : 0) + row[c]) % MOD;              // from the left (updated) + from above (old value)
+    }
+  }
+  return row[C - 1];
+}
+const Q5 = bai({
+  ten: 'Robot vacuum in the lab: count the routes around the desks', kho: 'EASY', phut: 20, ham: 'gridPaths',
+  kieu: '(string[] grid) -> int',
+  en: `<p>A robot vacuum cleans the computer lab, laid out as a grid <code>grid</code>: <code>'.'</code> is floor, <code>'#'</code> is a desk. It starts in the top-left cell, ends in the bottom-right cell, and only moves <b>right</b> or <b>down</b>, never onto a desk.</p>
+<p>Write <code>gridPaths(grid)</code> returning the number of different routes, <b>modulo 1 000 000 007</b> (0 if the start or the end is a desk).</p>
+<p>Equivalent LeetCode pattern: <i>Unique Paths II</i>. A classic bug: initialising the whole first row/column to 1 even after a desk blocks it. Large check: 1 000 × 1 000.</p>`,
+  vi: `<p>Robot hút bụi lau phòng máy bố trí dạng lưới <code>grid</code>: <code>'.'</code> là sàn, <code>'#'</code> là bàn. Nó bắt đầu ở ô trái trên, kết thúc ở ô phải dưới, và chỉ đi <b>sang phải</b> hoặc <b>xuống dưới</b>, không bao giờ lên bàn.</p>
+<p>Viết <code>gridPaths(grid)</code> trả về số đường đi khác nhau, <b>modulo 1 000 000 007</b> (0 nếu ô đầu hoặc ô cuối là bàn).</p>
+<p>Tương đương dạng LeetCode: <i>Unique Paths II</i>. Lỗi kinh điển: gán cả hàng/cột đầu bằng 1 kể cả sau khi bị bàn chặn. Kiểm lớn: 1 000 × 1 000.</p>`,
+  dauVao: ['grid — array of strings over "." and "#".', 'grid — mảng chuỗi gồm "." và "#".'],
+  dauRa: ['A number in [0, 1 000 000 007).', 'Một số trong [0, 1 000 000 007).'],
+  rangBuoc: [['0 ≤ R, C ≤ 1 000.', '0 ≤ R, C ≤ 1 000.'], ['Target O(R · C) time, O(C) memory.', 'Mục tiêu O(R · C) thời gian, O(C) bộ nhớ.']],
+  goiY: [
+    ['<code>paths[r][c] = paths[r−1][c] + paths[r][c−1]</code> for floor cells, 0 for desks, 1 for the start.', '<code>paths[r][c] = paths[r−1][c] + paths[r][c−1]</code> với ô sàn, 0 với ô bàn, 1 với ô đầu.'],
+    ['Roll it into one row: before the update <code>row[c]</code> still holds the value from the row above; <code>row[c−1]</code> already holds the current row.', 'Cuộn thành một hàng: trước khi cập nhật <code>row[c]</code> vẫn giữ giá trị của hàng trên; <code>row[c−1]</code> đã là hàng hiện tại.'],
+  ],
+  loi: [
+    ['Filling the first row and column with 1 regardless of desks: cells behind a desk on the edge get routes they cannot have.', 'Điền hàng và cột đầu toàn 1 bất kể bàn: các ô sau một cái bàn ở mép nhận được đường đi không thể có.'],
+    ['Plain recursion <code>f(r, c) = f(r−1, c) + f(r, c−1)</code>: exponential.', 'Đệ quy trần <code>f(r, c) = f(r−1, c) + f(r, c−1)</code>: hàm mũ.'],
+    ['Forgetting the modulo: the count for a 1 000 × 1 000 floor is astronomically large.', 'Quên modulo: số đường cho sàn 1 000 × 1 000 lớn khủng khiếp.'],
+  ],
+  gt: ['Every route into (r, c) arrives from above or from the left — disjoint cases — so the counts add; desks contribute nothing and block everything through them, which also handles the edges correctly because the edge cells only have one predecessor. Processing rows top-down and columns left-to-right makes both predecessors ready; one rolling row suffices. O(R · C) time, O(C) memory.', 'Mọi đường vào (r, c) đến từ phía trên hoặc bên trái — hai trường hợp rời nhau — nên số đếm cộng lại; bàn không đóng góp gì và chặn mọi thứ đi qua, điều này cũng xử lý đúng các mép vì ô ở mép chỉ có một ô đứng trước. Duyệt hàng từ trên xuống và cột từ trái sang làm cả hai ô trước đã sẵn; một hàng cuộn là đủ. O(R · C) thời gian, O(C) bộ nhớ.'],
+  kn: ['2D dynamic programming', 'grid paths', 'rolling array'],
+  tns: [tn('grid path counting', 'đếm đường đi trên lưới'), tn('obstacle', 'vật cản'), tn('rolling array', 'mảng cuộn'), tn('modulo', 'lấy dư')],
+  dau: `/**
+ * grid: string[] of '.' (floor) and '#' (desk)
+ * returns the number of right/down routes from top-left to bottom-right, modulo 1 000 000 007
+ */
+function gridPaths(grid) {
+  // Write your solution here
+  return 1;
+}
+`,
+  giai: '// Reference solution — paths = from above + from the left, desks are 0, one rolling row.\n' + nguon(gridPaths),
+  cases: [
+    { args: [['...', '.#.', '...']], moTa: ['Around the desk ⇒ 2', 'Vòng quanh bàn ⇒ 2'] },
+    { args: [['.#', '..']], moTa: ['Only down then right ⇒ 1', 'Chỉ xuống rồi sang phải ⇒ 1'] },
+    { args: [['#.', '..']], moTa: ['Start is a desk ⇒ 0', 'Ô đầu là bàn ⇒ 0'] },
+    { args: [['.']], an: true },
+    { args: [['.#..', '....']], an: true, moTa: ['Desk on the first row blocks the cells behind it', 'Bàn ở hàng đầu chặn các ô phía sau'] },
+    { args: [['..', '#.', '..']], an: true },
+    { args: [['....', '....', '...#']], an: true, moTa: ['End is a desk ⇒ 0', 'Ô cuối là bàn ⇒ 0'] },
+    { args: [['.........', '.#...#...', '...#.....', '.....#...', '..#......', '.........', '....#..#.', '.........']], an: true },
+    { args: [[]], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 1 000 × 1 000 lab with 5% desks (plain recursion ⇒ exponential; needs the modulo)', 'Hiệu năng: phòng 1 000 × 1 000 có 5% bàn (đệ quy trần ⇒ hàm mũ; cần modulo)'],
+    than: 'var g = []; for (var r = 0; r < 1000; r++) { var s = ""; for (var c = 0; c < 1000; c++) s += (r + c > 0 && r + c < 1998 && R(20) === 0) ? "#" : "."; g.push(s); } return [gridPaths(g), gridPaths(g.slice(0, 40))];',
+  }],
+  saiMau: [
+    { ten: ['Plain recursion', 'Đệ quy trần'], chiHieuNang: true, ma: 'function gridPaths(grid) {\n  var R = grid.length, C = R ? grid[0].length : 0;\n  function f(r, c) { if (r < 0 || c < 0 || grid[r][c] === "#") return 0; if (r === 0 && c === 0) return 1; return (f(r - 1, c) + f(r, c - 1)) % 1000000007; }\n  return R && C ? f(R - 1, C - 1) : 0;\n}\n' },
+    { ten: ['First row and column filled with 1', 'Hàng và cột đầu điền toàn 1'], ma: 'function gridPaths(grid) {\n  var R = grid.length, C = R ? grid[0].length : 0; if (!R || !C || grid[0][0] === "#") return 0;\n  var d = []; for (var r = 0; r < R; r++) { d.push([]); for (var c = 0; c < C; c++) d[r][c] = grid[r][c] === "#" ? 0 : (r === 0 || c === 0 ? 1 : (d[r - 1][c] + d[r][c - 1]) % 1000000007); }\n  return d[R - 1][C - 1];\n}\n' },
+  ],
+});
+
+/* ── 6 (đợt 2). Khoảng cách sửa (Levenshtein) — hai hàng cuộn ── */
+function editDistance(a, b) {
+  var n = a.length, m = b.length;
+  var prev = new Int32Array(m + 1), cur = new Int32Array(m + 1);
+  for (var j = 0; j <= m; j++) prev[j] = j; // "" → b[0..j): j insertions
+  for (var i = 1; i <= n; i++) {
+    cur[0] = i;                            // a[0..i) → "": i deletions
+    var ai = a.charCodeAt(i - 1);
+    for (var k = 1; k <= m; k++) {
+      if (ai === b.charCodeAt(k - 1)) { cur[k] = prev[k - 1]; continue; } // same last char: free
+      var best = prev[k - 1];              // replace
+      if (prev[k] < best) best = prev[k];  // delete a[i-1]
+      if (cur[k - 1] < best) best = cur[k - 1]; // insert b[k-1]
+      cur[k] = best + 1;
+    }
+    var t = prev; prev = cur; cur = t;
+  }
+  return prev[m];
+}
+const Q6 = bai({
+  ten: 'Command-line "Did you mean": the edit distance between two words', kho: 'MEDIUM', phut: 25, ham: 'editDistance',
+  kieu: '(string a, string b) -> int',
+  en: `<p>The lab's custom CLI suggests "Did you mean …?" when a student mistypes a command. It ranks candidates by the <b>edit distance</b>: the minimum number of single-character insertions, deletions and replacements that turn <code>a</code> into <code>b</code>.</p>
+<p>Write <code>editDistance(a, b)</code>.</p>
+<p>Equivalent LeetCode pattern: <i>Edit Distance</i> (Levenshtein). State <code>d[i][j]</code> = distance between the first i characters of a and the first j of b. Large check: two strings of 2 000 characters.</p>`,
+  vi: `<p>CLI tự viết của phòng lab gợi ý "Did you mean …?" khi sinh viên gõ sai lệnh. Nó xếp hạng ứng viên theo <b>khoảng cách sửa</b>: số thao tác chèn, xoá, thay một ký tự ít nhất để biến <code>a</code> thành <code>b</code>.</p>
+<p>Viết <code>editDistance(a, b)</code>.</p>
+<p>Tương đương dạng LeetCode: <i>Edit Distance</i> (Levenshtein). Trạng thái <code>d[i][j]</code> = khoảng cách giữa i ký tự đầu của a và j ký tự đầu của b. Kiểm lớn: hai chuỗi 2 000 ký tự.</p>`,
+  dauVao: ['a, b — strings.', 'a, b — chuỗi.'],
+  dauRa: ['number — the edit distance.', 'number — khoảng cách sửa.'],
+  rangBuoc: [['0 ≤ |a|, |b| ≤ 2 000.', '0 ≤ |a|, |b| ≤ 2 000.'], ['Target O(|a| · |b|) time, O(|b|) memory.', 'Mục tiêu O(|a| · |b|) thời gian, O(|b|) bộ nhớ.']],
+  goiY: [
+    ['Look at the last characters. Equal ⇒ <code>d[i][j] = d[i−1][j−1]</code>. Otherwise the last operation was a replace (<code>d[i−1][j−1]</code>), a delete (<code>d[i−1][j]</code>) or an insert (<code>d[i][j−1]</code>), plus 1.', 'Nhìn ký tự cuối. Bằng nhau ⇒ <code>d[i][j] = d[i−1][j−1]</code>. Không thì thao tác cuối là thay (<code>d[i−1][j−1]</code>), xoá (<code>d[i−1][j]</code>) hoặc chèn (<code>d[i][j−1]</code>), cộng 1.'],
+    ['Base: <code>d[i][0] = i</code>, <code>d[0][j] = j</code>. Only the previous row is needed — keep two rows.', 'Cơ sở: <code>d[i][0] = i</code>, <code>d[0][j] = j</code>. Chỉ cần hàng trước — giữ hai hàng.'],
+  ],
+  loi: [
+    ['Using |a| + |b| − 2·LCS: that counts only insertions and deletions; a replacement is cheaper ("cat" → "cut" is 1, not 2).', 'Dùng |a| + |b| − 2·LCS: cách đó chỉ tính chèn và xoá; thay một ký tự rẻ hơn ("cat" → "cut" là 1, không phải 2).'],
+    ['Plain recursion over the three operations: exponential.', 'Đệ quy trần qua ba thao tác: hàm mũ.'],
+    ['Wrong base row/column (0 instead of i / j): turning "abc" into "" is 3 deletions, not 0.', 'Sai hàng/cột cơ sở (0 thay vì i / j): biến "abc" thành "" là 3 lần xoá, không phải 0.'],
+  ],
+  gt: ['Consider an optimal edit script aligned on the last characters: either they are matched (free if equal, one replacement otherwise), or a[i−1] is deleted, or b[j−1] is inserted. These cover every possibility, and the remaining problem is the same on shorter prefixes, so the recurrence is exact. The table has (n+1)(m+1) entries each O(1); rolling two rows keeps memory O(m). 4·10⁶ steps for the large check.', 'Xét một kịch bản sửa tối ưu căn theo ký tự cuối: hoặc hai ký tự được ghép (miễn phí nếu bằng nhau, một lần thay nếu khác), hoặc a[i−1] bị xoá, hoặc b[j−1] được chèn. Ba trường hợp phủ mọi khả năng, và phần còn lại là cùng bài toán trên tiền tố ngắn hơn, nên công thức là chính xác. Bảng có (n+1)(m+1) ô, mỗi ô O(1); cuộn hai hàng giữ bộ nhớ O(m). 4·10⁶ bước ở kiểm lớn.'],
+  kn: ['2D dynamic programming', 'edit distance', 'string alignment'],
+  tns: [tn('edit distance (Levenshtein)', 'khoảng cách sửa (Levenshtein)'), tn('insertion / deletion / substitution', 'chèn / xoá / thay'), tn('alignment', 'căn hàng'), tn('rolling rows', 'hàng cuộn')],
+  dau: `/**
+ * a, b: strings
+ * returns the minimum number of single-character insertions, deletions and replacements turning a into b
+ */
+function editDistance(a, b) {
+  // Write your solution here
+  return Math.abs(a.length - b.length);
+}
+`,
+  giai: '// Reference solution — Levenshtein table with two rolling rows.\n' + nguon(editDistance),
+  cases: [
+    { args: ['gti', 'git'], moTa: ['Two replacements (or delete + insert) ⇒ 2', 'Hai lần thay (hoặc xoá + chèn) ⇒ 2'] },
+    { args: ['intention', 'execution'], moTa: ['⇒ 5', '⇒ 5'] },
+    { args: ['', 'npm'], moTa: ['Three insertions', 'Ba lần chèn'] },
+    { args: ['ls', ''], an: true },
+    { args: ['cat', 'cut'], an: true, moTa: ['One replacement (LCS formula says 2)', 'Một lần thay (công thức LCS ra 2)'] },
+    { args: ['docker', 'docker'], an: true },
+    { args: ['kubectl', 'kubeclt'], an: true },
+    { args: ['sunday', 'saturday'], an: true },
+    { args: ['abcdef', 'azced'], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: two 2 000-character strings (plain recursion ⇒ exponential)', 'Hiệu năng: hai chuỗi 2 000 ký tự (đệ quy trần ⇒ hàm mũ)'],
+    than: 'var x = "", y = ""; for (var i = 0; i < 2000; i++) { x += String.fromCharCode(97 + R(4)); y += String.fromCharCode(97 + R(4)); } return [editDistance(x, y), editDistance(x, x.slice(0, 1000)), editDistance(y, "")];',
+  }],
+  saiMau: [
+    { ten: ['Plain recursion', 'Đệ quy trần'], chiHieuNang: true, ma: 'function editDistance(a, b) {\n  function f(i, j) { if (!i) return j; if (!j) return i; if (a[i - 1] === b[j - 1]) return f(i - 1, j - 1); return 1 + Math.min(f(i - 1, j - 1), f(i - 1, j), f(i, j - 1)); }\n  return f(a.length, b.length);\n}\n' },
+    { ten: ['|a| + |b| − 2·LCS (no replacement)', '|a| + |b| − 2·LCS (không có thay)'], ma: 'function editDistance(a, b) {\n  var p = new Array(b.length + 1).fill(0);\n  for (var i = 1; i <= a.length; i++) { var c = [0]; for (var j = 1; j <= b.length; j++) c[j] = a[i - 1] === b[j - 1] ? p[j - 1] + 1 : Math.max(p[j], c[j - 1]); p = c; }\n  return a.length + b.length - 2 * p[b.length];\n}\n' },
+  ],
+});
+
+/* ── 7 (đợt 2). Đếm số lần một từ xuất hiện như DÃY CON — bảng 1 chiều duyệt j giảm dần ── */
+function countSubsequences(text, word) {
+  var MOD = 1000000007, m = word.length;
+  var ways = new Array(m + 1).fill(0); // ways[j] = number of ways to form word[0..j) from the text seen so far
+  ways[0] = 1;                         // the empty prefix: one way (pick nothing)
+  for (var i = 0; i < text.length; i++) {
+    var ch = text.charCodeAt(i);
+    for (var j = m; j >= 1; j--) {     // DESCENDING: each text character is used at most once per way
+      if (word.charCodeAt(j - 1) === ch) {
+        var v = ways[j] + ways[j - 1];
+        ways[j] = v >= MOD ? v - MOD : v;
+      }
+    }
+  }
+  return ways[m];
+}
+const Q7 = bai({
+  ten: 'Plagiarism hint: how many ways does a keyword hide in a text?', kho: 'HARD', phut: 35, ham: 'countSubsequences',
+  kieu: '(string text, string word) -> int',
+  en: `<p>A plagiarism checker flags how strongly a keyword <code>word</code> is "spread" through an essay <code>text</code>: it counts the number of ways to pick positions <code>i₁ &lt; i₂ &lt; … &lt; iₘ</code> in the text whose characters spell the word (a <b>subsequence</b>, not necessarily contiguous). Different position choices count separately even if they spell the same letters.</p>
+<p>Write <code>countSubsequences(text, word)</code> returning that number <b>modulo 1 000 000 007</b>. The empty word appears exactly once.</p>
+<p>Equivalent LeetCode pattern: <i>Distinct Subsequences</i>. Large check: a 20 000-character text and a 300-character word.</p>`,
+  vi: `<p>Một bộ kiểm đạo văn đánh giá một từ khoá <code>word</code> "rải" trong bài luận <code>text</code> mạnh tới đâu: nó đếm số cách chọn vị trí <code>i₁ &lt; i₂ &lt; … &lt; iₘ</code> trong văn bản mà các ký tự ghép thành từ đó (một <b>dãy con</b>, không cần liên tiếp). Các cách chọn vị trí khác nhau tính riêng dù ghép ra cùng chữ.</p>
+<p>Viết <code>countSubsequences(text, word)</code> trả về số đó <b>modulo 1 000 000 007</b>. Từ rỗng xuất hiện đúng một lần.</p>
+<p>Tương đương dạng LeetCode: <i>Distinct Subsequences</i>. Kiểm lớn: văn bản 20 000 ký tự và từ 300 ký tự.</p>`,
+  dauVao: ['text, word — strings.', 'text, word — chuỗi.'],
+  dauRa: ['A number in [0, 1 000 000 007).', 'Một số trong [0, 1 000 000 007).'],
+  rangBuoc: [['0 ≤ |text| ≤ 20 000; 0 ≤ |word| ≤ 300.', '0 ≤ |text| ≤ 20 000; 0 ≤ |word| ≤ 300.'], ['Target O(|text| · |word|) time, O(|word|) memory.', 'Mục tiêu O(|text| · |word|) thời gian, O(|word|) bộ nhớ.']],
+  goiY: [
+    ['2D state: <code>d[i][j]</code> = ways to form <code>word[0..j)</code> from <code>text[0..i)</code>. Text character i−1 is either unused (<code>d[i−1][j]</code>) or, if it equals word[j−1], used as its last letter (<code>d[i−1][j−1]</code>).', 'Trạng thái 2 chiều: <code>d[i][j]</code> = số cách tạo <code>word[0..j)</code> từ <code>text[0..i)</code>. Ký tự text thứ i−1 hoặc không dùng (<code>d[i−1][j]</code>), hoặc nếu bằng word[j−1] thì dùng làm chữ cuối (<code>d[i−1][j−1]</code>).'],
+    ['Base <code>d[i][0] = 1</code>. Roll it into one array and loop j <b>from high to low</b>, so <code>ways[j−1]</code> still holds the value from before this text character.', 'Cơ sở <code>d[i][0] = 1</code>. Cuộn thành một mảng và lặp j <b>từ cao xuống thấp</b>, để <code>ways[j−1]</code> vẫn giữ giá trị trước ký tự text này.'],
+  ],
+  loi: [
+    ['Looping j upwards in the 1D array: one text character is used for two letters of the word (e.g. "a" counted as "aa").', 'Lặp j tăng dần trên mảng 1 chiều: một ký tự text bị dùng cho hai chữ của từ (ví dụ "a" bị đếm thành "aa").'],
+    ['Plain recursion "use it or skip it": exponential in the text length.', 'Đệ quy trần "dùng hay bỏ qua": hàm mũ theo độ dài văn bản.'],
+    ['Counting contiguous occurrences only (indexOf in a loop): subsequences need not be contiguous.', 'Chỉ đếm lần xuất hiện liên tiếp (indexOf trong vòng lặp): dãy con không cần liên tiếp.'],
+  ],
+  gt: ['Classify the ways to form word[0..j) from text[0..i) by whether the last text character is part of the pick: if not, d[i−1][j] ways; if yes it must be word[j−1], and the rest form word[0..j−1) from text[0..i−1): d[i−1][j−1] ways. Disjoint and exhaustive ⇒ they add. In the rolled array, iterating j downwards means ways[j−1] is still the old (row i−1) value when ways[j] is updated — exactly the recurrence. O(|text| · |word|) = 6·10⁶ steps for the big check, O(|word|) memory.', 'Phân loại các cách tạo word[0..j) từ text[0..i) theo việc ký tự text cuối có được chọn không: không thì d[i−1][j] cách; có thì nó phải là word[j−1], phần còn lại tạo word[0..j−1) từ text[0..i−1): d[i−1][j−1] cách. Rời nhau và đầy đủ ⇒ cộng lại. Trong mảng cuộn, lặp j giảm dần nghĩa là ways[j−1] vẫn là giá trị cũ (hàng i−1) khi cập nhật ways[j] — đúng công thức. O(|text| · |word|) = 6·10⁶ bước ở kiểm lớn, bộ nhớ O(|word|).'],
+  kn: ['2D dynamic programming', 'subsequence counting', 'rolling array direction'],
+  tns: [tn('subsequence', 'dãy con'), tn('contiguous', 'liên tiếp'), tn('iteration direction', 'chiều lặp'), tn('modulo', 'lấy dư')],
+  dau: `/**
+ * text, word: strings
+ * returns the number of index choices i1 < ... < im in text spelling word, modulo 1 000 000 007
+ */
+function countSubsequences(text, word) {
+  // Write your solution here
+  return text.indexOf(word) >= 0 ? 1 : 0;
+}
+`,
+  giai: '// Reference solution — ways[j] += ways[j-1] when text char matches word[j-1], j looped downwards.\n' + nguon(countSubsequences),
+  cases: [
+    { args: ['rabbbit', 'rabbit'], moTa: ['Choose 2 of the 3 b\'s ⇒ 3', 'Chọn 2 trong 3 chữ b ⇒ 3'] },
+    { args: ['babgbag', 'bag'], moTa: ['⇒ 5', '⇒ 5'] },
+    { args: ['abc', ''], moTa: ['Empty word ⇒ 1', 'Từ rỗng ⇒ 1'] },
+    { args: ['', 'a'], an: true },
+    { args: ['a', 'aa'], an: true, moTa: ['One "a" cannot be used twice ⇒ 0', 'Một chữ "a" không dùng hai lần ⇒ 0'] },
+    { args: ['aaaa', 'aa'], an: true, moTa: ['C(4, 2) = 6', 'C(4, 2) = 6'] },
+    { args: ['plagiarism', 'pism'], an: true },
+    { args: ['xyzxyzxyz', 'xyz'], an: true },
+    { args: ['abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc', 'abcabcabc'], an: true, moTa: ['A large count from many overlapping choices', 'Số đếm lớn từ rất nhiều cách chọn chồng nhau'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 20 000-character text, 300-character word (plain recursion ⇒ exponential)', 'Hiệu năng: văn bản 20 000 ký tự, từ 300 ký tự (đệ quy trần ⇒ hàm mũ)'],
+    than: 'var t = "", w = ""; for (var i = 0; i < 20000; i++) t += String.fromCharCode(97 + R(3)); for (var j = 0; j < 300; j++) w += String.fromCharCode(97 + R(3)); return [countSubsequences(t, w), countSubsequences(t, "abc"), countSubsequences(t.slice(0, 100), "aaaaaaaaaa")];',
+  }],
+  saiMau: [
+    { ten: ['Plain recursion: use it or skip it', 'Đệ quy trần: dùng hay bỏ'], chiHieuNang: true, ma: 'function countSubsequences(text, word) {\n  function f(i, j) { if (j === word.length) return 1; if (i === text.length) return 0; var r = f(i + 1, j); if (text[i] === word[j]) r += f(i + 1, j + 1); return r % 1000000007; }\n  return f(0, 0);\n}\n' },
+    { ten: ['1D array with j ascending', 'Mảng 1 chiều lặp j tăng dần'], ma: 'function countSubsequences(text, word) {\n  var w = new Array(word.length + 1).fill(0); w[0] = 1;\n  for (var c of text) for (var j = 1; j <= word.length; j++) if (word[j - 1] === c) w[j] = (w[j] + w[j - 1]) % 1000000007;\n  return w[word.length];\n}\n' },
+  ],
+});
+
+export default mod('dsa-9-3-hai-chieu', '9.3 2D dynamic programming: tables, knapsack, diff', [Q1, Q2, Q3, Q4, Q5, Q6, Q7]);

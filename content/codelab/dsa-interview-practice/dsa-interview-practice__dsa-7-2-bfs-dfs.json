@@ -69,7 +69,37 @@
               "vi": "1, 4 (1 bước) và 2, 5 (2 bước) ⇒ 4"
             },
             "goi": "devicesWithinHops(6, [[0,1],[1,2],[2,3],[0,4],[4,5]], 0, 2)",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                0,
+                2
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -77,7 +107,29 @@
               "vi": "Tam giác: mỗi hàng xóm đếm một lần ⇒ 2"
             },
             "goi": "devicesWithinHops(3, [[0,1],[1,2],[0,2]], 0, 1)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                0,
+                1
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -85,7 +137,25 @@
               "vi": "Mạng không liên thông ⇒ 1"
             },
             "goi": "devicesWithinHops(4, [[0,1],[2,3]], 0, 5)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                0,
+                5
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -94,7 +164,25 @@
             },
             "goi": "devicesWithinHops(5, [[0,1],[1,2]], 2, 0)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                2,
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -103,7 +191,16 @@
             },
             "goi": "devicesWithinHops(1, [], 0, 3)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                [],
+                0,
+                3
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -112,7 +209,41 @@
             },
             "goi": "devicesWithinHops(5, [[0,1],[0,1],[1,0],[1,2],[2,3],[3,4]], 1, 2)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                1,
+                2
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -121,7 +252,49 @@
             },
             "goi": "devicesWithinHops(7, [[3,0],[3,1],[3,2],[0,4],[1,4],[2,5],[5,6],[4,6]], 3, 2)",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                7,
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    4,
+                    6
+                  ]
+                ],
+                3,
+                2
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -129,9 +302,25 @@
               "vi": "Hiệu năng: 150 000 điểm phát, 200 000 liên kết, k = 40 (quét mọi liên kết cho mỗi nút hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 150000, L = []; for (var i = 1; i < n; i++) L.push([i, R(i)]); for (var j = 0; j < 50000; j++) L.push([R(n), R(n)]); return devicesWithinHops(n, L, 7, 40);\n})()",
-            "mongDoi": 149999
+            "mongDoi": 149999,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "devicesWithinHops",
+          "kieu": "(int n, int[][] links, int start, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int devicesWithinHops(int n, int[][] links, int start, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def devicesWithinHops(self, n: int, links: List[List[int]], start: int, k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -231,7 +420,18 @@
               "vi": "Hai phòng: 4 ô và 9 ô ⇒ 9"
             },
             "goi": "largestRoom([\"..#..\",\"..#..\",\"###..\",\"#....\"])",
-            "mongDoi": 10
+            "mongDoi": 10,
+            "du": {
+              "args": [
+                [
+                  "..#..",
+                  "..#..",
+                  "###..",
+                  "#...."
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -239,7 +439,16 @@
               "vi": "Chạm chéo không tính là nối ⇒ 1"
             },
             "goi": "largestRoom([\".#\",\"#.\"])",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  ".#",
+                  "#."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -247,7 +456,16 @@
               "vi": "Không có sàn ⇒ 0"
             },
             "goi": "largestRoom([\"###\",\"###\"])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "###",
+                  "###"
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -256,7 +474,13 @@
             },
             "goi": "largestRoom([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -265,7 +489,15 @@
             },
             "goi": "largestRoom([\".\"])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -274,7 +506,19 @@
             },
             "goi": "largestRoom([\".....\",\".###.\",\".#.#.\",\".###.\",\".....\"])",
             "mongDoi": 16,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ".....",
+                  ".###.",
+                  ".#.#.",
+                  ".###.",
+                  "....."
+                ]
+              ],
+              "mong": 16
+            }
           },
           {
             "moTa": {
@@ -283,7 +527,17 @@
             },
             "goi": "largestRoom([\"..#...#..\",\"#.#.#.#.#\",\"..#.#....\"])",
             "mongDoi": 13,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "..#...#..",
+                  "#.#.#.#.#",
+                  "..#.#...."
+                ]
+              ],
+              "mong": 13
+            }
           },
           {
             "moTa": {
@@ -294,9 +548,25 @@
             "mongDoi": [
               245350,
               2301
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "largestRoom",
+          "kieu": "(string[] plan) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int largestRoom(String[] plan) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def largestRoom(self, plan: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -395,7 +665,26 @@
               "vi": "Đi tuyến 0 tới trạm 7, đổi sang tuyến 1 ⇒ 2"
             },
             "goi": "fewestShuttles([[1,2,7],[3,6,7]], 1, 6)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    7
+                  ],
+                  [
+                    3,
+                    6,
+                    7
+                  ]
+                ],
+                1,
+                6
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -403,7 +692,23 @@
               "vi": "Một xe đi suốt ⇒ 1"
             },
             "goi": "fewestShuttles([[1,2,3,4,5]], 1, 5)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                ],
+                1,
+                5
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -411,7 +716,24 @@
               "vi": "Không có trạm chung ⇒ −1"
             },
             "goi": "fewestShuttles([[1,2],[3,4]], 1, 4)",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                1,
+                4
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -420,7 +742,20 @@
             },
             "goi": "fewestShuttles([[1,2]], 9, 9)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                9,
+                9
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -429,7 +764,20 @@
             },
             "goi": "fewestShuttles([[1,2]], 9, 2)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                9,
+                2
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -438,7 +786,37 @@
             },
             "goi": "fewestShuttles([[7,12],[4,5,15],[6],[15,19],[9,12,13]], 15, 12)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    7,
+                    12
+                  ],
+                  [
+                    4,
+                    5,
+                    15
+                  ],
+                  [
+                    6
+                  ],
+                  [
+                    15,
+                    19
+                  ],
+                  [
+                    9,
+                    12,
+                    13
+                  ]
+                ],
+                15,
+                12
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -447,7 +825,36 @@
             },
             "goi": "fewestShuttles([[1,10],[10,20],[20,30],[30,40],[1,40]], 1, 30)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    10
+                  ],
+                  [
+                    10,
+                    20
+                  ],
+                  [
+                    20,
+                    30
+                  ],
+                  [
+                    30,
+                    40
+                  ],
+                  [
+                    1,
+                    40
+                  ]
+                ],
+                1,
+                30
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -456,7 +863,31 @@
             },
             "goi": "fewestShuttles([[1,2,3],[3,4,5],[5,6,1]], 2, 6)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6,
+                    1
+                  ]
+                ],
+                2,
+                6
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -467,9 +898,25 @@
             "mongDoi": [
               200,
               -1
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fewestShuttles",
+          "kieu": "(int[][] routes, int source, int target) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int fewestShuttles(int[][] routes, int source, int target) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fewestShuttles(self, routes: List[List[int]], source: int, target: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -497,6 +944,831 @@
         {
           "en": "layer-by-layer BFS",
           "vi": "BFS theo từng tầng"
+        }
+      ]
+    },
+    {
+      "title": "Campus map: how many separate dorm blocks?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 20,
+      "points": 10,
+      "concepts": [
+        "flood fill",
+        "connected components",
+        "explicit stack"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A satellite map of the campus is a grid <code>map</code> of strings: <code>'#'</code> is a building cell, <code>'.'</code> is open ground. Building cells that touch <b>up, down, left or right</b> belong to the same block (diagonal contact does not connect).</p>\n<p>Write <code>countDormBlocks(map)</code> returning the number of separate blocks.</p>\n<p>Equivalent LeetCode pattern: <i>Number of Islands</i>. The large check is a 1 000 × 1 000 map that is one single block: a recursive DFS goes one million calls deep and crashes with <code>RangeError</code> — use an explicit stack or a queue.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ảnh vệ tinh khuôn viên là lưới chuỗi <code>map</code>: <code>'#'</code> là ô nhà, <code>'.'</code> là đất trống. Các ô nhà chạm nhau theo <b>trên, dưới, trái, phải</b> thuộc cùng một khối (chạm chéo không tính).</p>\n<p>Viết <code>countDormBlocks(map)</code> trả về số khối tách rời.</p>\n<p>Tương đương dạng LeetCode: <i>Number of Islands</i>. Kiểm lớn là bản đồ 1 000 × 1 000 chỉ gồm một khối: DFS đệ quy lồng sâu một triệu lời gọi và sập với <code>RangeError</code> — hãy dùng ngăn xếp tự quản hoặc hàng đợi.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "map — array of R strings of length C over \"#\" and \".\".|||map — mảng R chuỗi dài C gồm \"#\" và \".\".",
+      "outputSpec": "number — count of blocks.|||number — số khối.",
+      "constraints": "0 ≤ R, C ≤ 1 000.\nTarget O(R · C).|||0 ≤ R, C ≤ 1 000.\nMục tiêu O(R · C).",
+      "examplesJson": [
+        {
+          "input": "countDormBlocks([\"##..#\",\"#...#\",\"..#..\",\"....#\"])",
+          "output": "4",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Scan every cell. An unvisited <code>#</code> starts a new block: count it and flood-fill the whole block so its other cells are never counted again.|||Quét mọi ô. Một ô <code>#</code> chưa thăm mở một khối mới: đếm nó và loang hết cả khối để các ô khác của khối không bị đếm lại.",
+        "Flood with an explicit stack of cell indices <code>r · C + c</code>; mark a cell as seen when you PUSH it, not when you pop it.|||Loang bằng ngăn xếp tự quản chứa chỉ số ô <code>r · C + c</code>; đánh dấu đã thấy khi ĐẨY vào, không phải khi lấy ra."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * map: string[] of '#' (building) and '.' (open)\n * returns the number of 4-connected building blocks\n */\nfunction countDormBlocks(map) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — scan cells; each unseen \"#\" starts a flood fill with an explicit stack.\nfunction countDormBlocks(map) {\n  var R = map.length, C = R ? map[0].length : 0, seen = new Uint8Array(R * C), blocks = 0, stack = [];\n  for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {\n    if (map[r][c] !== '#' || seen[r * C + c]) continue;\n    blocks++;                         // a new, unvisited building cell starts a new block\n    seen[r * C + c] = 1; stack.push(r * C + c);\n    while (stack.length) {            // flood the whole block; mark when PUSHING so no cell enters twice\n      var p = stack.pop(), pr = (p / C) | 0, pc = p - pr * C;\n      if (pr > 0 && map[pr - 1][pc] === '#' && !seen[p - C]) { seen[p - C] = 1; stack.push(p - C); }\n      if (pr + 1 < R && map[pr + 1][pc] === '#' && !seen[p + C]) { seen[p + C] = 1; stack.push(p + C); }\n      if (pc > 0 && map[pr][pc - 1] === '#' && !seen[p - 1]) { seen[p - 1] = 1; stack.push(p - 1); }\n      if (pc + 1 < C && map[pr][pc + 1] === '#' && !seen[p + 1]) { seen[p + 1] = 1; stack.push(p + 1); }\n    }\n  }\n  return blocks;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each flood fill visits exactly the connected component of its starting cell (4-neighbourhood), and the outer scan starts a fill only at cells not yet seen, so each component is counted once. Every cell is pushed and popped at most once and looks at 4 neighbours: O(R · C) time; the seen array and the stack are O(R · C) memory, and no recursion means no call-stack limit.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi lần loang thăm đúng thành phần liên thông của ô xuất phát (4 hướng), và vòng quét ngoài chỉ bắt đầu loang ở ô chưa thấy, nên mỗi thành phần được đếm một lần. Mỗi ô được đẩy và lấy ra tối đa một lần, xét 4 hàng xóm: O(R · C) thời gian; mảng đánh dấu và ngăn xếp O(R · C) bộ nhớ, và không đệ quy nên không vướng giới hạn ngăn xếp lời gọi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "4 blocks",
+              "vi": "4 khối"
+            },
+            "goi": "countDormBlocks([\"##..#\",\"#...#\",\"..#..\",\"....#\"])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  "##..#",
+                  "#...#",
+                  "..#..",
+                  "....#"
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Diagonal contact ⇒ 2 blocks",
+              "vi": "Chạm chéo ⇒ 2 khối"
+            },
+            "goi": "countDormBlocks([\"#.\",\".#\"])",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  "#.",
+                  ".#"
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "No buildings ⇒ 0",
+              "vi": "Không có nhà ⇒ 0"
+            },
+            "goi": "countDormBlocks([\"...\"])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "..."
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "countDormBlocks([])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "countDormBlocks([\"#\"])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#"
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "A ring is one block",
+              "vi": "Một vòng là một khối"
+            },
+            "goi": "countDormBlocks([\"###\",\"#.#\",\"###\"])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "###",
+                  "#.#",
+                  "###"
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Checkerboard ⇒ 8",
+              "vi": "Bàn cờ ⇒ 8"
+            },
+            "goi": "countDormBlocks([\"#.#.#\",\".#.#.\",\"#.#.#\"])",
+            "mongDoi": 8,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#.#.#",
+                  ".#.#.",
+                  "#.#.#"
+                ]
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "countDormBlocks([\"#...#\",\"#.#.#\",\"#.#.#\",\"###.#\"])",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "#...#",
+                  "#.#.#",
+                  "#.#.#",
+                  "###.#"
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 1 000 × 1 000 single block + a random map (recursive DFS ⇒ RangeError)",
+              "vi": "Hiệu năng: một khối 1 000 × 1 000 + một bản đồ ngẫu nhiên (DFS đệ quy ⇒ RangeError)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar row = \"\", a = [], b = []; for (var c = 0; c < 1000; c++) row += \"#\"; for (var r = 0; r < 1000; r++) { a.push(row); var s = \"\"; for (var c2 = 0; c2 < 1000; c2++) s += R(5) < 2 ? \"#\" : \".\"; b.push(s); } return [countDormBlocks(a), countDormBlocks(b)];\n})()",
+            "mongDoi": [
+              1,
+              106405
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countDormBlocks",
+          "kieu": "(string[] map) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int countDormBlocks(String[] map) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countDormBlocks(self, map: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Recursive DFS: correct on small maps, <code>RangeError: Maximum call stack size exceeded</code> on the 1 000 × 1 000 block.|||DFS đệ quy: đúng với bản đồ nhỏ, <code>RangeError: Maximum call stack size exceeded</code> với khối 1 000 × 1 000."
+        },
+        {
+          "loi": "Connecting diagonal neighbours: two blocks touching at a corner are merged.|||Nối cả hàng xóm chéo: hai khối chạm góc bị gộp thành một."
+        },
+        {
+          "loi": "Marking cells only when popped: the same cell is pushed many times (up to 4×), wasting time and memory.|||Chỉ đánh dấu khi lấy ra: cùng một ô bị đẩy nhiều lần (tới 4 lần), phí thời gian và bộ nhớ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "connected component",
+          "vi": "thành phần liên thông"
+        },
+        {
+          "en": "flood fill",
+          "vi": "loang"
+        },
+        {
+          "en": "4-neighbourhood",
+          "vi": "lân cận 4 hướng"
+        },
+        {
+          "en": "call stack overflow",
+          "vi": "tràn ngăn xếp lời gọi"
+        }
+      ]
+    },
+    {
+      "title": "Computer lab outbreak: minutes until every PC is infected",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "multi-source BFS",
+        "grid BFS",
+        "shortest distance"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A worm spreads through a computer lab laid out as a grid <code>grid</code>: <code>'2'</code> is an infected PC, <code>'1'</code> a healthy PC, <code>'0'</code> an empty desk. Every minute, each infected PC infects the healthy PCs directly up, down, left and right of it (cables do not cross empty desks).</p>\n<p>Write <code>infectionMinutes(grid)</code> returning the number of minutes until no healthy PC is left, <code>0</code> if there is none at the start, or <code>-1</code> if some PC can never be reached.</p>\n<p>Equivalent LeetCode pattern: <i>Rotting Oranges</i> — multi-source BFS: put <b>every</b> infected PC in the queue at minute 0. Large check: 1 000 × 1 000 lab with one infected corner — re-scanning the whole grid every minute does 2·10⁹ steps.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một con sâu máy tính lan trong phòng máy bố trí dạng lưới <code>grid</code>: <code>'2'</code> là máy đã nhiễm, <code>'1'</code> máy lành, <code>'0'</code> bàn trống. Mỗi phút, mỗi máy nhiễm lây sang các máy lành ngay trên, dưới, trái, phải nó (dây mạng không đi qua bàn trống).</p>\n<p>Viết <code>infectionMinutes(grid)</code> trả về số phút tới khi không còn máy lành, <code>0</code> nếu ngay từ đầu không có máy lành, hoặc <code>-1</code> nếu có máy không bao giờ bị lây.</p>\n<p>Tương đương dạng LeetCode: <i>Rotting Oranges</i> — BFS nhiều nguồn: đưa <b>mọi</b> máy nhiễm vào hàng đợi ở phút 0. Kiểm lớn: phòng 1 000 × 1 000 với một góc nhiễm — quét lại cả lưới mỗi phút tốn 2·10⁹ bước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "grid — array of strings over \"0\", \"1\", \"2\".|||grid — mảng chuỗi gồm \"0\", \"1\", \"2\".",
+      "outputSpec": "number — minutes, 0, or -1.|||number — số phút, 0, hoặc -1.",
+      "constraints": "0 ≤ R, C ≤ 1 000.\nTarget O(R · C).|||0 ≤ R, C ≤ 1 000.\nMục tiêu O(R · C).",
+      "examplesJson": [
+        {
+          "input": "infectionMinutes([\"211\",\"110\",\"011\"])",
+          "output": "4",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Enqueue all <code>'2'</code> cells with distance 0 and count the healthy ones. BFS: each newly infected neighbour gets distance + 1.|||Đưa mọi ô <code>'2'</code> vào hàng với khoảng cách 0 và đếm số máy lành. BFS: mỗi hàng xóm vừa nhiễm nhận khoảng cách + 1.",
+        "The answer is the largest distance assigned — unless some healthy PC was never reached (then −1).|||Đáp án là khoảng cách lớn nhất được gán — trừ khi còn máy lành chưa bao giờ được chạm tới (khi đó −1)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * grid: string[] of '0' (empty), '1' (healthy), '2' (infected)\n * returns minutes until no healthy PC remains, 0 if none at start, -1 if impossible\n */\nfunction infectionMinutes(grid) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — multi-source BFS from every infected PC at once.\nfunction infectionMinutes(grid) {\n  var R = grid.length, C = R ? grid[0].length : 0, healthy = 0;\n  var dist = new Int32Array(R * C).fill(-1), q = new Int32Array(R * C), head = 0, tail = 0;\n  for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {\n    var ch = grid[r][c];\n    if (ch === '2') { dist[r * C + c] = 0; q[tail++] = r * C + c; } // ALL infected PCs start in the queue at minute 0\n    else if (ch === '1') healthy++;\n  }\n  var minutes = 0;\n  while (head < tail) {\n    var p = q[head++], pr = (p / C) | 0, pc = p - pr * C, d = dist[p];\n    var nb = [pr > 0 ? p - C : -1, pr + 1 < R ? p + C : -1, pc > 0 ? p - 1 : -1, pc + 1 < C ? p + 1 : -1];\n    for (var i = 0; i < 4; i++) {\n      var x = nb[i];\n      if (x < 0 || dist[x] !== -1) continue;\n      var xr = (x / C) | 0;\n      if (grid[xr][x - xr * C] !== '1') continue; // only healthy PCs get infected; empty desks block the spread\n      dist[x] = d + 1; minutes = d + 1; healthy--;\n      q[tail++] = x;\n    }\n  }\n  return healthy > 0 ? -1 : minutes;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Multi-source BFS is BFS from a virtual super-source connected to every infected PC: it assigns each reachable healthy PC its distance to the NEAREST infected PC, which is exactly the minute it gets infected. The last infection time is the maximum distance. Each cell enters the queue at most once: O(R · C) time and memory (typed arrays keep the million-cell grid compact).</p>",
+      "solutionExplanationHtmlVi": "<p>BFS nhiều nguồn chính là BFS từ một siêu nguồn ảo nối tới mọi máy nhiễm: nó gán cho mỗi máy lành tới được khoảng cách tới máy nhiễm GẦN NHẤT, đúng là phút nó bị lây. Thời điểm lây cuối cùng là khoảng cách lớn nhất. Mỗi ô vào hàng đợi tối đa một lần: O(R · C) thời gian và bộ nhớ (typed array giữ lưới một triệu ô gọn gàng).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "4 minutes",
+              "vi": "4 phút"
+            },
+            "goi": "infectionMinutes([\"211\",\"110\",\"011\"])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  "211",
+                  "110",
+                  "011"
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Bottom-left PC isolated ⇒ -1",
+              "vi": "Máy góc dưới trái bị cô lập ⇒ -1"
+            },
+            "goi": "infectionMinutes([\"211\",\"011\",\"101\"])",
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  "211",
+                  "011",
+                  "101"
+                ]
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "No healthy PC ⇒ 0",
+              "vi": "Không có máy lành ⇒ 0"
+            },
+            "goi": "infectionMinutes([\"02\"])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "02"
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "infectionMinutes([])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Healthy but no source ⇒ -1",
+              "vi": "Máy lành mà không có nguồn ⇒ -1"
+            },
+            "goi": "infectionMinutes([\"1\"])",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "1"
+                ]
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two sources meet in the middle ⇒ 3",
+              "vi": "Hai nguồn gặp nhau ở giữa ⇒ 3"
+            },
+            "goi": "infectionMinutes([\"2111112\"])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "2111112"
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "infectionMinutes([\"21111\",\"00001\",\"11111\",\"10000\",\"11112\"])",
+            "mongDoi": 8,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "21111",
+                  "00001",
+                  "11111",
+                  "10000",
+                  "11112"
+                ]
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "infectionMinutes([\"2\",\"1\",\"1\",\"1\"])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "2",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 1 000 × 1 000 lab infected from one corner (minute-by-minute full scans ⇒ ~2·10⁹ steps)",
+              "vi": "Hiệu năng: phòng 1 000 × 1 000 lây từ một góc (quét cả lưới từng phút ⇒ ~2·10⁹ bước)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar g = [], row = \"\"; for (var c = 0; c < 1000; c++) row += \"1\"; for (var r = 0; r < 1000; r++) g.push(row); g[0] = \"2\" + row.slice(1); var h = []; for (var r2 = 0; r2 < 1000; r2++) { var s = \"\"; for (var c2 = 0; c2 < 1000; c2++) s += R(10) === 0 ? \"0\" : (R(2000) === 0 ? \"2\" : \"1\"); h.push(s); } return [infectionMinutes(g), infectionMinutes(h)];\n})()",
+            "mongDoi": [
+              1998,
+              -1
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "infectionMinutes",
+          "kieu": "(string[] grid) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int infectionMinutes(String[] grid) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def infectionMinutes(self, grid: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running a separate BFS from each infected PC and combining: correct but O(sources · R · C).|||Chạy BFS riêng từ từng máy nhiễm rồi kết hợp: đúng nhưng O(số nguồn · R · C)."
+        },
+        {
+          "loi": "Simulating minute by minute over the whole grid: O(minutes · R · C).|||Mô phỏng từng phút trên cả lưới: O(số phút · R · C)."
+        },
+        {
+          "loi": "Forgetting the −1 case: a healthy PC walled in by empty desks is silently ignored.|||Quên trường hợp −1: máy lành bị bàn trống vây quanh bị bỏ qua câm lặng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "multi-source BFS",
+          "vi": "BFS nhiều nguồn"
+        },
+        {
+          "en": "super source",
+          "vi": "siêu nguồn"
+        },
+        {
+          "en": "distance layer",
+          "vi": "lớp khoảng cách"
+        },
+        {
+          "en": "unreachable",
+          "vi": "không tới được"
+        }
+      ]
+    },
+    {
+      "title": "Delivery robot: the shortest route if it may break through k walls",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "BFS on states",
+        "state augmentation",
+        "dominance pruning"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A delivery robot in a renovated building moves on a grid <code>grid</code>: <code>'0'</code> is free floor, <code>'1'</code> a temporary partition wall. It starts at the top-left cell and must reach the bottom-right cell (both free), moving up/down/left/right one cell per step. It may knock down <b>at most</b> <code>k</code> partitions in total (entering a wall cell knocks it down).</p>\n<p>Write <code>robotBreakWalls(grid, k)</code> returning the minimum number of steps, or <code>-1</code> if impossible.</p>\n<p>Equivalent LeetCode pattern: <i>Shortest Path in a Grid with Obstacles Elimination</i>. A plain \"visited cell\" array is wrong: reaching a cell with more breaks left can matter. BFS over states <b>(cell, breaks left)</b>, keeping for each cell the most breaks left seen so far.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một robot giao hàng trong toà nhà đang sửa di chuyển trên lưới <code>grid</code>: <code>'0'</code> là sàn trống, <code>'1'</code> là vách ngăn tạm. Nó bắt đầu ở ô trái trên và phải tới ô phải dưới (cả hai đều trống), mỗi bước đi lên/xuống/trái/phải một ô. Nó được phá <b>tối đa</b> <code>k</code> vách trong cả hành trình (đi vào ô vách là phá vách đó).</p>\n<p>Viết <code>robotBreakWalls(grid, k)</code> trả về số bước ít nhất, hoặc <code>-1</code> nếu không thể.</p>\n<p>Tương đương dạng LeetCode: <i>Shortest Path in a Grid with Obstacles Elimination</i>. Một mảng \"ô đã thăm\" thường là sai: tới một ô mà còn nhiều lượt phá hơn có thể quan trọng. BFS trên trạng thái <b>(ô, số lượt phá còn lại)</b>, giữ cho mỗi ô số lượt phá còn lại nhiều nhất đã thấy.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "grid — R strings of length C over \"0\"/\"1\", grid[0][0] = grid[R-1][C-1] = \"0\"; k ≥ 0.|||grid — R chuỗi dài C gồm \"0\"/\"1\", grid[0][0] = grid[R-1][C-1] = \"0\"; k ≥ 0.",
+      "outputSpec": "number — minimum steps, or -1.|||number — số bước ít nhất, hoặc -1.",
+      "constraints": "1 ≤ R, C ≤ 80; 0 ≤ k ≤ R · C.\nTarget O(R · C · k).|||1 ≤ R, C ≤ 80; 0 ≤ k ≤ R · C.\nMục tiêu O(R · C · k).",
+      "examplesJson": [
+        {
+          "input": "robotBreakWalls([\"000\",\"110\",\"000\",\"011\",\"000\"], 1)",
+          "output": "6",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "State = (row, col, breaks left). Moving into a wall costs one break. BFS by levels gives the fewest steps.|||Trạng thái = (hàng, cột, lượt phá còn lại). Đi vào vách tốn một lượt phá. BFS theo tầng cho số bước ít nhất.",
+        "Prune: if a cell was already reached with at least as many breaks left, arriving again (with the same or more steps) cannot be better. Store <code>best[cell]</code> = max breaks left seen.|||Cắt: nếu một ô đã được tới với số lượt phá còn lại ít nhất bằng, tới lại (với số bước bằng hoặc nhiều hơn) không thể tốt hơn. Lưu <code>best[ô]</code> = số lượt phá còn lại lớn nhất đã thấy.",
+        "Shortcut: with k ≥ R + C − 3 you can walk the straight route and break whatever is on it — the answer is R + C − 2.|||Lối tắt: với k ≥ R + C − 3 có thể đi thẳng tuyến ngắn nhất và phá mọi thứ trên đó — đáp án là R + C − 2."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * grid: string[] of '0' (floor) and '1' (wall), k: max walls to break\n * returns the fewest steps from top-left to bottom-right, or -1\n */\nfunction robotBreakWalls(grid, k) {\n  // Write your solution here\n  return grid.length + grid[0].length - 2;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — BFS over (cell, breaks left), keeping per cell the most breaks left seen.\nfunction robotBreakWalls(grid, k) {\n  var R = grid.length, C = grid[0].length;\n  if (R === 1 && C === 1) return 0;\n  if (k >= R + C - 3) return R + C - 2; // enough breaks to walk the straight Manhattan route through anything\n  // best[cell] = the MOST breaks left with which we have reached this cell so far; arriving with fewer (or equal) is never useful\n  var best = new Int16Array(R * C).fill(-1);\n  var q = [[0, 0, k]], head = 0, steps = 0;\n  best[0] = k;\n  while (head < q.length) {\n    var levelEnd = q.length;\n    steps++;\n    for (; head < levelEnd; head++) {\n      var cur = q[head], r = cur[0], c = cur[1], left = cur[2];\n      var moves = [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]];\n      for (var i = 0; i < 4; i++) {\n        var nr = moves[i][0], nc = moves[i][1];\n        if (nr < 0 || nc < 0 || nr >= R || nc >= C) continue;\n        var nl = left - (grid[nr][nc] === '1' ? 1 : 0);\n        if (nl < 0 || nl <= best[nr * C + nc]) continue; // out of breaks, or already reached with at least as many left\n        if (nr === R - 1 && nc === C - 1) return steps;\n        best[nr * C + nc] = nl;\n        q.push([nr, nc, nl]);\n      }\n    }\n  }\n  return -1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>BFS over the state graph (cell, breaks left) explores states in order of steps, so the first time the target is reached is optimal. The pruning is safe: among states at the same cell, one with more breaks left dominates (any continuation of the weaker state is available to the stronger one), and BFS reaches it no later. So each cell is expanded at most k + 1 times: O(R · C · k) time and the queue is bounded likewise; with the Manhattan shortcut, k is effectively at most R + C. Memory O(R · C · k) worst case.</p>",
+      "solutionExplanationHtmlVi": "<p>BFS trên đồ thị trạng thái (ô, lượt phá còn lại) duyệt trạng thái theo số bước, nên lần đầu chạm đích là tối ưu. Phép cắt an toàn: trong các trạng thái cùng ô, cái còn nhiều lượt phá hơn trội hơn (mọi cách đi tiếp của trạng thái yếu đều có sẵn cho trạng thái mạnh), và BFS tới nó không muộn hơn. Vậy mỗi ô được mở rộng tối đa k + 1 lần: O(R · C · k) thời gian và hàng đợi cũng bị chặn như thế; với lối tắt Manhattan, k thực chất không quá R + C. Bộ nhớ O(R · C · k) trường hợp xấu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Break one wall ⇒ 6 steps",
+              "vi": "Phá một vách ⇒ 6 bước"
+            },
+            "goi": "robotBreakWalls([\"000\",\"110\",\"000\",\"011\",\"000\"], 1)",
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  "000",
+                  "110",
+                  "000",
+                  "011",
+                  "000"
+                ],
+                1
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Needs 2 breaks ⇒ -1",
+              "vi": "Cần phá 2 vách ⇒ -1"
+            },
+            "goi": "robotBreakWalls([\"011\",\"111\",\"100\"], 1)",
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  "011",
+                  "111",
+                  "100"
+                ],
+                1
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Already there ⇒ 0",
+              "vi": "Đã ở đích ⇒ 0"
+            },
+            "goi": "robotBreakWalls([\"0\"], 0)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "0"
+                ],
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "k = 0: walk around",
+              "vi": "k = 0: đi vòng"
+            },
+            "goi": "robotBreakWalls([\"0110\",\"0110\",\"0000\"], 0)",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0110",
+                  "0110",
+                  "0000"
+                ],
+                0
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Boxed in, k = 0 ⇒ -1",
+              "vi": "Bị vây, k = 0 ⇒ -1"
+            },
+            "goi": "robotBreakWalls([\"01\",\"10\"], 0)",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "01",
+                  "10"
+                ],
+                0
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "A visited-cell array blocks the second visit with a break left",
+              "vi": "Mảng đã-thăm chặn lần tới thứ hai còn lượt phá"
+            },
+            "goi": "robotBreakWalls([\"0000000\",\"1111110\",\"0000000\",\"0111111\",\"0000000\"], 1)",
+            "mongDoi": 10,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0000000",
+                  "1111110",
+                  "0000000",
+                  "0111111",
+                  "0000000"
+                ],
+                1
+              ],
+              "mong": 10
+            }
+          },
+          {
+            "moTa": {
+              "en": "Plenty of breaks ⇒ Manhattan",
+              "vi": "Thừa lượt phá ⇒ Manhattan"
+            },
+            "goi": "robotBreakWalls([\"0101\",\"1010\",\"0101\",\"1010\"], 10)",
+            "mongDoi": 6,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0101",
+                  "1010",
+                  "0101",
+                  "1010"
+                ],
+                10
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "robotBreakWalls([\"00000\",\"01110\",\"01010\",\"01110\",\"00000\"], 1)",
+            "mongDoi": 8,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "00000",
+                  "01110",
+                  "01010",
+                  "01110",
+                  "00000"
+                ],
+                1
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "robotBreakWalls([\"0111\",\"1111\",\"1111\",\"1110\"], 4)",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "0111",
+                  "1111",
+                  "1111",
+                  "1110"
+                ],
+                4
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 80 × 80 grids with 30–45% walls, k = 10 and 25 (exhaustive DFS ⇒ exponential)",
+              "vi": "Hiệu năng: lưới 80 × 80 với 30–45% vách, k = 10 và 25 (DFS vét cạn ⇒ hàm mũ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nfunction g(p) { var a = []; for (var r = 0; r < 80; r++) { var s = \"\"; for (var c = 0; c < 80; c++) s += R(100) < p ? \"1\" : \"0\"; a.push(s); } a[0] = \"0\" + a[0].slice(1); a[79] = a[79].slice(0, 79) + \"0\"; return a; } return [robotBreakWalls(g(30), 10), robotBreakWalls(g(45), 25), robotBreakWalls(g(60), 3)];\n})()",
+            "mongDoi": [
+              158,
+              158,
+              -1
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "robotBreakWalls",
+          "kieu": "(string[] grid, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int robotBreakWalls(String[] grid, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def robotBreakWalls(self, grid: List[str], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "A plain visited[r][c]: the first visit may have used up its breaks, and a later visit with breaks left is wrongly rejected.|||Mảng visited[r][c] thường: lần tới đầu có thể đã tiêu hết lượt phá, và lần tới sau còn lượt phá bị loại sai."
+        },
+        {
+          "loi": "Ignoring k (walking through walls freely): returns the Manhattan distance even when the walls are too many.|||Bỏ qua k (đi xuyên vách tự do): trả khoảng cách Manhattan dù vách quá nhiều."
+        },
+        {
+          "loi": "DFS trying every path: exponential, and the first path found is not the shortest.|||DFS thử mọi đường: hàm mũ, và đường tìm thấy đầu tiên không phải ngắn nhất."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "state augmentation",
+          "vi": "mở rộng trạng thái"
+        },
+        {
+          "en": "dominance",
+          "vi": "trội hơn"
+        },
+        {
+          "en": "implicit graph",
+          "vi": "đồ thị ngầm"
+        },
+        {
+          "en": "Manhattan distance",
+          "vi": "khoảng cách Manhattan"
         }
       ]
     }

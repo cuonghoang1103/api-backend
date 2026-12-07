@@ -100,6 +100,7 @@ lỗi trang · commit theo pathspec · `deploy-nha.sh` (tự push).
 | 14 | ✅ ポイント 113–118, 65 từ (27/09) — sách in 開(あ)きます (bản trích đọc nhầm ひら) |
 | 15 | ✅ ポイント 119–124, 48 từ (27/09) — TRỌN SÁCH |
 | Chữ Hán B1–6 | ✅ bổ sung 👁/✍, đứng riêng/chung, readkanji (27/09) |
+| 📝 Kiểm tra B1–3 | ✅ (07/12/2026) `kiemTraBai13.ts` — mỗi bài 5 mục `bN-kiem-tra-*` (ngân hàng câu · bài viết 40 câu · đọc hiểu · nói · thi nói với AI) + `b3-on-tong-b13`; câu ngân hàng ở `nganHangB13.ts` (khối `nganHang`, tải chậm); chấm nói tiếng Nhật: `POST /ielts/ai/cham-noi-nhat`. Bài 4+ làm tiếp theo cùng khuôn (thêm `NGAN_HANG[n]` + `KIEM_TRA[n]`) |
 
 ## 5. 📷 Sách gốc (RIÊNG TƯ — 29/09/2026)
 

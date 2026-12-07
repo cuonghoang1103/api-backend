@@ -70,6 +70,7 @@ import {
 import { DuAnKhoaV2 } from './DuAnKhoaV2';
 import { MucLucV2 } from './MucLucV2';
 import { PhongLabV2 } from './PhongLabV2';
+import { LuyenPhongVanV2 } from './LuyenPhongVanV2';
 import { ThanhCtaMobileV2 } from './ThanhCtaMobileV2';
 import { TheDangKyV2 } from './TheDangKyV2';
 import v2s from './v2.module.css';
@@ -418,6 +419,7 @@ export default function TrangKhoaV2({
   const labVaDuAn = (
     <>
       <PhongLabV2 slug={course.slug} locale={locale} />
+      <LuyenPhongVanV2 slug={course.slug} locale={locale} />
       <DuAnKhoaV2 courseSlug={course.slug} locale={locale} baiTheoSlug={baiTheoSlug} />
     </>
   );

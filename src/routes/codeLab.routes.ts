@@ -19,6 +19,7 @@
  * Authenticated (any logged-in user):
  *  - GET  /exercises/:id/solution       — lời giải chính thức (tách khỏi payload đề)
  *  - POST /exercises/:id/progress       — save attempt / mark solved
+ *  - POST /exercises/:id/cham-may-chu   — chấm Java ở máy chấm máy nhà (07/12/2026; codeLab.mayChu.ts)
  *  - GET  /progress/mine ? trackId=
  *  - /lab-rooms/…                       — Phòng Lab: chọn bài theo mục tiêu LOC,
  *                                         gia sư AI kèm, nộp .zip cho AI chấm
@@ -38,6 +39,7 @@ import type { ApiResponse } from '../types/index.js';
 import rateLimit from 'express-rate-limit';
 import * as codeLab from '../services/codeLab.service.js';
 import * as luotNop from '../services/codeLab.submission.service.js';
+import * as phongVan from '../services/codeLab.phongVan.service.js';
 import { isSafeSlug } from '../services/codeLab.practice.js';
 import * as explainService from '../services/codeLab.explain.service.js';
 import * as coachService from '../services/codeLab.coach.service.js';
@@ -164,6 +166,18 @@ router.get('/catalog', optionalAuth, async (req, res: Response<ApiResponse>, nex
   } catch (e) { next(e); }
 });
 
+// GET /phong-van — khu "Luyện phỏng vấn" kiểu LeetCode (07/12/2026): mọi đề thuật toán + dạng bài + tỉ lệ đạt
+// + bài mỗi ngày; đăng nhập ⇒ kèm `me` (trạng thái từng đề, streak, lịch 12 tuần). Không bảng mới.
+router.get('/phong-van', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    const userId = req.user?.userId ?? null;
+    const admin = isEditor(req);
+    const data = await phongVan.getPhongVan({ userId, admin });
+    res.set('Cache-Control', userId || admin ? 'private, no-store' : 'public, max-age=60, stale-while-revalidate=300');
+    res.json({ success: true, data });
+  } catch (e) { next(e); }
+});
+
 // GET /exercises/:id/tests — bộ kiểm ĐỦ (cả kiểm ẩn) cho lúc NỘP. Trang bài chỉ mang kiểm mẫu
 // (Chạy thử). Lộ được qua Network — chấp nhận cho mục đích học (xem codeLab.cham.ts). Khách cũng
 // lấy được để Nộp thử (kết quả không lưu).
@@ -252,6 +266,28 @@ router.post('/exercises/:id(\\d+)/submissions', authenticate, nopLimiter, async 
   try {
     const data = await luotNop.createSubmission(req.user!.userId, Number(req.params.id), req.body ?? {});
     res.status(201).json({ success: true, data });
+  } catch (e) { next(e); }
+});
+
+// ─── Máy chấm MÁY CHỦ (Java — 07/12/2026): code chạy ở máy nhà (container docker không mạng), KHÔNG trên VPS ───
+// Trần: 20 lượt / 5 phút / người (route) + CODELAB_CHAM_TRAN_NGAY (300) lượt / ngày / người (service). Máy nhà tắt ⇒ 503 tiếng Việt.
+const chamMayChuLimiter = rateLimit({
+  windowMs: 5 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req: Request): string => `codelab-may-chu:${req.user?.userId ?? req.ip ?? 'anon'}`,
+  message: { success: false, message: 'Chấm Java quá nhanh — nghỉ vài phút rồi chấm tiếp nhé.', code: 'CODELAB_MAY_CHAM_QUA_NHANH' },
+});
+
+// POST /exercises/:id/cham-may-chu — { ngon: 'java', code: [{ name: 'Solution.java', code }], cheDo: 'chay' | 'nop' }
+// ⇒ { bienDich: { ok, loi? }, ketQua: [{ i, dat, thay?, mong?, ms? }], diem, ms, luu: null | { submission, status } }
+// 'chay' = kiểm mẫu, không lưu · 'nop' = mọi kiểm, lưu lượt nộp (kết quả có chữ ký của máy chấm).
+router.post('/exercises/:id(\\d+)/cham-may-chu', authenticate, chamMayChuLimiter, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    const data = await luotNop.chamMayChu(req.user!.userId, Number(req.params.id), req.body ?? {});
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ success: true, data });
   } catch (e) { next(e); }
 });
 

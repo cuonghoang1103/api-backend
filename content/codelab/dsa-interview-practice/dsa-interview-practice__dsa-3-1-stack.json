@@ -69,7 +69,13 @@
               "vi": "Cân bằng ⇒ -1"
             },
             "goi": "firstBadBracket(\"if (a[i] > 0) { sum += a[i]; }\")",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                "if (a[i] > 0) { sum += a[i]; }"
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -77,7 +83,13 @@
               "vi": "\")\" đóng một \"[\" ⇒ 2"
             },
             "goi": "firstBadBracket(\"([)]\")",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "([)]"
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -85,7 +97,13 @@
               "vi": "Hai ngoặc mở bị bỏ dở: báo cái sớm nhất ⇒ 0"
             },
             "goi": "firstBadBracket(\"((x)(\")",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                "((x)("
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -94,7 +112,13 @@
             },
             "goi": "firstBadBracket(\"\")",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -103,7 +127,13 @@
             },
             "goi": "firstBadBracket(\"}\")",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "}"
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -112,7 +142,13 @@
             },
             "goi": "firstBadBracket(\"for (i = 0; i < n; i++) { if (a[i]) { x(); } \")",
             "mongDoi": 24,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "for (i = 0; i < n; i++) { if (a[i]) { x(); } "
+              ],
+              "mong": 24
+            }
           },
           {
             "moTa": {
@@ -121,7 +157,13 @@
             },
             "goi": "firstBadBracket(\"{[()()]}{\")",
             "mongDoi": 8,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "{[()()]}{"
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -130,7 +172,13 @@
             },
             "goi": "firstBadBracket(\"a(b[c]d)e]f\")",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "a(b[c]d)e]f"
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -139,7 +187,13 @@
             },
             "goi": "firstBadBracket(\"\\\"(\\\" + \\\")\\\"\")",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                "\"(\" + \")\""
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -147,9 +201,25 @@
               "vi": "Hiệu năng: đoạn mã 200 000 ký tự có một ngoặc mở bị bỏ dở"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar P = \"([{\", Q = \")]}\", out = [], st = []; while (out.length < 199990) { var r = R(10); if (r < 4 || !st.length) { var k = R(3); st.push(k); out.push(P[k]); } else if (r < 8) out.push(Q[st.pop()]); else out.push(\"x\"); } while (st.length) out.push(Q[st.pop()]); var p = R(out.length); out.splice(p, 0, \"(\"); return firstBadBracket(out.join(\"\"));\n})()",
-            "mongDoi": 12128
+            "mongDoi": 12128,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "firstBadBracket",
+          "kieu": "(string code) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int firstBadBracket(String code) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def firstBadBracket(self, code: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -250,7 +320,27 @@
               2,
               -1,
               4
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  120,
+                  80,
+                  95,
+                  60,
+                  200,
+                  150
+                ]
+              ],
+              "mong": [
+                -1,
+                0,
+                0,
+                2,
+                -1,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -262,7 +352,21 @@
               -1,
               -1,
               -1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "mong": [
+                -1,
+                -1,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -271,7 +375,13 @@
             },
             "goi": "previousHigher([])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -286,7 +396,25 @@
               2,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9,
+                  7,
+                  5,
+                  3,
+                  1
+                ]
+              ],
+              "mong": [
+                -1,
+                0,
+                1,
+                2,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -301,7 +429,25 @@
               -1,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "mong": [
+                -1,
+                -1,
+                -1,
+                -1,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -319,7 +465,31 @@
               -1,
               6
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  50,
+                  10,
+                  50,
+                  20,
+                  40,
+                  30,
+                  60,
+                  0
+                ]
+              ],
+              "mong": [
+                -1,
+                0,
+                -1,
+                2,
+                2,
+                4,
+                -1,
+                6
+              ]
+            }
           },
           {
             "moTa": {
@@ -330,7 +500,17 @@
             "mongDoi": [
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0
+                ]
+              ],
+              "mong": [
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -343,9 +523,25 @@
               "minusOnes": 191874,
               "sumOfIndexes": 813269043,
               "last": -1
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "previousHigher",
+          "kieu": "(int[] counts) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] previousHigher(int[] counts) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def previousHigher(self, counts: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -612,7 +808,18 @@
               "vi": "10 chuỗi, tổng nút cổ chai 17"
             },
             "goi": "sumOfBottlenecks([3,1,2,4])",
-            "mongDoi": 17
+            "mongDoi": 17,
+            "du": {
+              "args": [
+                [
+                  3,
+                  1,
+                  2,
+                  4
+                ]
+              ],
+              "mong": 17
+            }
           },
           {
             "moTa": {
@@ -620,7 +827,16 @@
               "vi": "Bằng nhau: [2], [2], [2,2] ⇒ 6"
             },
             "goi": "sumOfBottlenecks([2,2])",
-            "mongDoi": 6
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  2,
+                  2
+                ]
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -629,7 +845,13 @@
             },
             "goi": "sumOfBottlenecks([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -638,7 +860,15 @@
             },
             "goi": "sumOfBottlenecks([5])",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5
+                ]
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -647,7 +877,19 @@
             },
             "goi": "sumOfBottlenecks([1,2,3,4,5])",
             "mongDoi": 35,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "mong": 35
+            }
           },
           {
             "moTa": {
@@ -656,7 +898,18 @@
             },
             "goi": "sumOfBottlenecks([4,4,4,4])",
             "mongDoi": 40,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4,
+                  4
+                ]
+              ],
+              "mong": 40
+            }
           },
           {
             "moTa": {
@@ -665,7 +918,21 @@
             },
             "goi": "sumOfBottlenecks([7,3,7,3,7,1,9])",
             "mongDoi": 78,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  3,
+                  7,
+                  3,
+                  7,
+                  1,
+                  9
+                ]
+              ],
+              "mong": 78
+            }
           },
           {
             "moTa": {
@@ -673,9 +940,25 @@
               "vi": "Hiệu năng: 200 000 ngày (hai vòng lồng = 2·10¹⁰ bước)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 1 + R(10000); return sumOfBottlenecks(a);\n})()",
-            "mongDoi": 38465291028
+            "mongDoi": 38465291028,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "sumOfBottlenecks",
+          "kieu": "(int[] caps) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long sumOfBottlenecks(int[] caps) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def sumOfBottlenecks(self, caps: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

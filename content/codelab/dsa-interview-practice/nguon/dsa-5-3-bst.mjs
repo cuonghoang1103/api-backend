@@ -146,7 +146,7 @@ function findSwapped(root) {
   return [second.val, first.val]; // ascending
 }
 const D3 = bai({
-  ten: 'Data-entry slip: find the two swapped keys in a BST', kho: 'HARD', phut: 25,
+  ten: 'Data-entry slip: find the two swapped keys in a BST', kho: 'HARD', phut: 25, ham: 'findSwapped', kieu: '(TreeNode root) -> int[]',
   en: `<p>A night job rebuilt the student-ID index (a BST with distinct keys) and a bug <b>swapped the keys of exactly two nodes</b> — or, on a lucky night, did nothing. The shape of the tree is fine; only two values are in each other's place.</p>
 <p>Write <code>findSwapped(root)</code> returning the two swapped keys in ascending order <code>[small, big]</code>, or <code>[]</code> if the tree is a valid BST. Do not modify the tree.</p>`,
   vi: `<p>Một job chạy đêm dựng lại chỉ mục mã sinh viên (BST, khoá đôi một khác nhau) và một lỗi đã <b>đổi chỗ khoá của đúng hai nút</b> — hoặc, đêm may mắn, không làm gì. Hình dạng cây vẫn đúng; chỉ có hai giá trị nằm nhầm chỗ của nhau.</p>
@@ -191,4 +191,209 @@ function findSwapped(root) {
   ],
 });
 
-export default mod('dsa-5-3-bst', '5.3 Binary search trees: prune, floor/ceil, in-order', [D1, D2, D3]);
+/** Ca kiểm trả CÂY ⇒ in ra mảng theo tầng. */
+const TC = (fn, arr, ...rest) => {
+  const r = rest.map((x) => `, ${JSON.stringify(x)}`).join('');
+  return { goi: boc(`__raCay(${fn}(__cay(${JSON.stringify(arr)})${r}))`), hien: `${fn}(${JSON.stringify(arr)}${r})  →  as level-order array` };
+};
+
+/* ── 4 (đợt 2). Kiểm cây có đúng là BST — truyền KHOẢNG xuống, không chỉ so với con ── */
+function isValidIndex(root) {
+  // iterative in-order: a BST with distinct keys is exactly a tree whose in-order sequence strictly increases
+  var stack = [], node = root, prev = -Infinity;
+  while (node || stack.length) {
+    while (node) { stack.push(node); node = node.left; }
+    node = stack.pop();
+    if (node.val <= prev) return false; // not strictly increasing ⇒ some ancestor's bound is broken
+    prev = node.val;
+    node = node.right;
+  }
+  return true;
+}
+const D4 = bai({
+  ten: 'Library catalogue index: is it still a valid search tree?', kho: 'EASY', phut: 15, ham: 'isValidIndex',
+  kieu: '(TreeNode root) -> bool',
+  en: `<p>The library catalogue keeps book IDs in a binary search tree. After a crash, someone patched nodes by hand. Check whether the tree is still a valid BST: for <b>every</b> node, all IDs in its left subtree are strictly smaller and all IDs in its right subtree are strictly larger (so duplicates are not allowed). An empty tree is valid.</p>
+<p>Write <code>isValidIndex(root)</code> returning <code>true</code> or <code>false</code>.</p>
+<p>Equivalent LeetCode pattern: <i>Validate Binary Search Tree</i>. Comparing each node only with its two children is the classic wrong answer.</p>`,
+  vi: `<p>Danh mục thư viện giữ mã sách trong một cây nhị phân tìm kiếm. Sau một sự cố, có người vá các nút bằng tay. Hãy kiểm cây có còn là BST hợp lệ: với <b>mọi</b> nút, mọi mã trong cây con trái nhỏ hơn hẳn và mọi mã trong cây con phải lớn hơn hẳn (nên không được trùng). Cây rỗng là hợp lệ.</p>
+<p>Viết <code>isValidIndex(root)</code> trả về <code>true</code> hoặc <code>false</code>.</p>
+<p>Tương đương dạng LeetCode: <i>Validate Binary Search Tree</i>. Chỉ so mỗi nút với hai con là lời giải sai kinh điển.</p>`,
+  dauVao: ['root — tree node or null; values are integers (may be negative).', 'root — nút cây hoặc null; giá trị là số nguyên (có thể âm).'],
+  dauRa: ['boolean.', 'boolean.'],
+  rangBuoc: [['0 ≤ nodes ≤ 10⁵; depth ≤ 3 000.', '0 ≤ số nút ≤ 10⁵; độ sâu ≤ 3 000.']],
+  goiY: [
+    ['A node constrains its whole subtree, not just its children: pass an allowed range <code>(low, high)</code> down — going left sets <code>high = node.val</code>, going right sets <code>low = node.val</code>.', 'Một nút ràng buộc cả cây con của nó, không chỉ hai con: truyền khoảng cho phép <code>(low, high)</code> xuống — đi trái đặt <code>high = node.val</code>, đi phải đặt <code>low = node.val</code>.'],
+    ['Equivalent and often simpler: an in-order walk of a valid BST is strictly increasing — compare each value with the previous one.', 'Tương đương và thường gọn hơn: duyệt trung thứ tự một BST hợp lệ cho dãy tăng nghiêm ngặt — so mỗi giá trị với giá trị trước.'],
+  ],
+  loi: [
+    ['Checking only <code>left.val &lt; node.val &lt; right.val</code>: a grandchild on the wrong side of the root slips through.', 'Chỉ kiểm <code>left.val &lt; node.val &lt; right.val</code>: một cháu nằm sai phía của gốc lọt qua.'],
+    ['Using <code>≤</code>: duplicate IDs are accepted.', 'Dùng <code>≤</code>: mã trùng được chấp nhận.'],
+    ['Starting the range at 0 or at a "big number": negative IDs or very large IDs are rejected. Use ±Infinity.', 'Khởi tạo khoảng bằng 0 hoặc một "số to": mã âm hoặc rất lớn bị loại nhầm. Dùng ±Infinity.'],
+  ],
+  gt: ['For distinct keys, the BST property holds at every node iff the in-order sequence is strictly increasing: in-order lists the left subtree, the node, then the right subtree, so a violation of any ancestor\'s bound shows up as a descent somewhere in the sequence, and conversely an increasing sequence means every left subtree is below and every right subtree above its node. The explicit stack avoids deep recursion and stops at the first descent. O(n) time, O(h) memory.', 'Với khoá khác nhau, tính chất BST đúng ở mọi nút khi và chỉ khi dãy trung thứ tự tăng nghiêm ngặt: trung thứ tự liệt kê cây con trái, nút, rồi cây con phải, nên vi phạm cận của bất kỳ tổ tiên nào cũng hiện ra thành một chỗ giảm trong dãy, và ngược lại dãy tăng nghĩa là mọi cây con trái nằm dưới và mọi cây con phải nằm trên nút của nó. Ngăn xếp tự quản tránh đệ quy sâu và dừng ở chỗ giảm đầu tiên. O(n) thời gian, O(h) bộ nhớ.'],
+  kn: ['binary search tree', 'in-order traversal', 'range constraints'],
+  tns: [tn('BST property', 'tính chất BST'), tn('in-order', 'trung thứ tự'), tn('bounds', 'cận'), tn('strictly increasing', 'tăng nghiêm ngặt')],
+  dau: `/**
+ * root: { val, left, right } | null
+ * returns true if the tree is a valid BST with strictly distinct keys
+ */
+function isValidIndex(root) {
+  // Write your solution here
+  return true;
+}
+`,
+  giai: '// Reference solution — iterative in-order; the sequence must strictly increase.\n' + nguon(isValidIndex),
+  cases: [
+    { ...T('isValidIndex', [20, 10, 30, 5, 15, 25, 35]), moTa: ['A proper index ⇒ true', 'Chỉ mục đúng ⇒ true'] },
+    { ...T('isValidIndex', [20, 10, 30, 5, 25]), moTa: ['25 is in the LEFT subtree of 20 ⇒ false', '25 nằm trong cây con TRÁI của 20 ⇒ false'] },
+    { ...T('isValidIndex', []), moTa: ['Empty ⇒ true', 'Rỗng ⇒ true'] },
+    { ...T('isValidIndex', [2, 2]), an: true, moTa: ['Duplicate ID ⇒ false', 'Mã trùng ⇒ false'] },
+    { ...T('isValidIndex', [-10, -20, 0]), an: true, moTa: ['Negative IDs are fine', 'Mã âm vẫn hợp lệ'] },
+    { ...T('isValidIndex', [5, 1, 8, null, null, 4, 9]), an: true, moTa: ['4 under 8 but right of 5 ⇒ false', '4 dưới 8 nhưng bên phải 5 ⇒ false'] },
+    { ...T('isValidIndex', [7]), an: true },
+    { ...T('isValidIndex', XICH), an: true, moTa: ['1 000-deep chain, increasing ⇒ true', 'Chuỗi sâu 1 000, tăng dần ⇒ true'] },
+    { ...T('isValidIndex', [2147483647, 1]), an: true },
+  ],
+  saiMau: [
+    { ten: ['Compares each node only with its children', 'Chỉ so mỗi nút với hai con'], ma: 'function isValidIndex(root) {\n  function ok(n) { if (!n) return true; if (n.left && n.left.val >= n.val) return false; if (n.right && n.right.val <= n.val) return false; return ok(n.left) && ok(n.right); }\n  return ok(root);\n}\n' },
+    { ten: ['Allows duplicates (<=)', 'Cho phép trùng (<=)'], ma: 'function isValidIndex(root) {\n  function ok(n, lo, hi) { if (!n) return true; if (n.val < lo || n.val > hi) return false; return ok(n.left, lo, n.val) && ok(n.right, n.val, hi); }\n  return ok(root, -Infinity, Infinity);\n}\n' },
+  ],
+});
+
+/* ── 5 (đợt 2). Phần tử nhỏ thứ k — in-order dừng sớm, O(h + k) ── */
+function kthSmallestScore(root, k) {
+  var stack = [], node = root;
+  while (node || stack.length) {
+    while (node) { stack.push(node); node = node.left; } // go to the smallest unvisited key
+    node = stack.pop();
+    if (--k === 0) return node.val; // the k-th key popped in in-order is the k-th smallest — stop here
+    node = node.right;
+  }
+  return null; // k larger than the tree (not tested)
+}
+const D5 = bai({
+  ten: 'Scholarship shortlist: the k-th best rank without sorting everything', kho: 'MEDIUM', phut: 20, ham: 'kthSmallestScore',
+  en: `<p>The scholarship office stores applicants' rank numbers in a BST (distinct keys; rank 1 is best). Committee members repeatedly ask "who is the k-th best?", usually for small k.</p>
+<p>Write <code>kthSmallestScore(root, k)</code> returning the k-th smallest key (1-based, 1 ≤ k ≤ number of nodes).</p>
+<p>Equivalent LeetCode pattern: <i>Kth Smallest Element in a BST</i>. The large check asks 20 000 questions with k ≤ 20 on a tree of 200 000 keys: an in-order walk that collects all keys each time is too slow — stop after k steps.</p>`,
+  vi: `<p>Phòng học bổng lưu số thứ hạng của ứng viên trong một BST (khoá khác nhau; hạng 1 là tốt nhất). Thành viên hội đồng liên tục hỏi "ai đứng thứ k?", thường với k nhỏ.</p>
+<p>Viết <code>kthSmallestScore(root, k)</code> trả về khoá nhỏ thứ k (đếm từ 1, 1 ≤ k ≤ số nút).</p>
+<p>Tương đương dạng LeetCode: <i>Kth Smallest Element in a BST</i>. Kiểm lớn hỏi 20 000 câu với k ≤ 20 trên cây 200 000 khoá: duyệt trung thứ tự gom hết khoá mỗi lần là quá chậm — hãy dừng sau k bước.</p>`,
+  dauVao: ['root — non-empty BST; k — 1 ≤ k ≤ nodes.', 'root — BST không rỗng; k — 1 ≤ k ≤ số nút.'],
+  dauRa: ['number — the k-th smallest key.', 'number — khoá nhỏ thứ k.'],
+  rangBuoc: [['1 ≤ nodes ≤ 2·10⁵.', '1 ≤ số nút ≤ 2·10⁵.'], ['Target O(h + k) per query.', 'Mục tiêu O(h + k) mỗi truy vấn.']],
+  goiY: [
+    ['In-order visits keys in increasing order, so the k-th visited key is the answer.', 'Trung thứ tự thăm khoá theo thứ tự tăng, nên khoá thứ k được thăm là đáp án.'],
+    ['Use the iterative in-order with a stack (push the left spine, pop, go right) and return as soon as you have popped k nodes — you never touch the rest of the tree.', 'Dùng trung thứ tự lặp với ngăn xếp (đẩy cả sườn trái, lấy ra, sang phải) và trả về ngay khi đã lấy ra k nút — không chạm tới phần còn lại của cây.'],
+  ],
+  loi: [
+    ['Building the full sorted array of keys on every call: O(n) per query ⇒ 4·10⁹ steps on the large check.', 'Dựng cả mảng khoá đã sắp ở mỗi lời gọi: O(n) mỗi truy vấn ⇒ 4·10⁹ bước ở kiểm lớn.'],
+    ['Off by one: returning the key after k pops, or treating k as 0-based.', 'Lệch một: trả khoá sau k + 1 lần lấy ra, hoặc coi k là đếm từ 0.'],
+    ['A recursive in-order that "finds" the answer but keeps recursing through the whole tree because the return value is ignored.', 'Trung thứ tự đệ quy "tìm thấy" đáp án nhưng vẫn đệ quy hết cây vì giá trị trả về bị bỏ qua.'],
+  ],
+  gt: ['The iterative in-order pops keys in increasing order; before the first pop it pushes the left spine (h nodes), and each later pop does O(1) amortised work plus pushing a left spine of the right child. Stopping at the k-th pop therefore costs O(h + k): with h ≈ 18 and k ≤ 20 that is about 40 node visits per query instead of 200 000. Memory O(h) for the stack.', 'Trung thứ tự lặp lấy khoá ra theo thứ tự tăng; trước lần lấy đầu nó đẩy sườn trái (h nút), và mỗi lần lấy sau tốn O(1) khấu hao cộng việc đẩy sườn trái của con phải. Dừng ở lần lấy thứ k vì vậy tốn O(h + k): với h ≈ 18 và k ≤ 20 là khoảng 40 lần thăm nút mỗi truy vấn thay vì 200 000. Bộ nhớ O(h) cho ngăn xếp.'],
+  kn: ['binary search tree', 'iterative in-order', 'early exit'],
+  tns: [tn('k-th smallest', 'nhỏ thứ k'), tn('left spine', 'sườn trái'), tn('early exit', 'dừng sớm'), tn('amortised', 'khấu hao')],
+  dau: `/**
+ * root: BST { val, left, right }, k: 1-based rank
+ * returns the k-th smallest key
+ */
+function kthSmallestScore(root, k) {
+  // Write your solution here
+  return root.val;
+}
+`,
+  giai: '// Reference solution — iterative in-order with a stack, stop at the k-th pop.\n' + nguon(kthSmallestScore),
+  cases: [
+    { ...T('kthSmallestScore', [5, 3, 6, 2, 4, null, null, 1], 3), moTa: ['1 2 3 4 5 6 ⇒ 3rd is 3', '1 2 3 4 5 6 ⇒ thứ 3 là 3'] },
+    { ...T('kthSmallestScore', [5, 3, 6, 2, 4, null, null, 1], 1), moTa: ['k = 1 ⇒ the minimum', 'k = 1 ⇒ nhỏ nhất'] },
+    { ...T('kthSmallestScore', [8], 1), moTa: ['One node', 'Một nút'] },
+    { ...T('kthSmallestScore', [5, 3, 6, 2, 4, null, null, 1], 6), an: true, moTa: ['k = n ⇒ the maximum', 'k = n ⇒ lớn nhất'] },
+    { ...T('kthSmallestScore', [20, 10, 30, 5, 15, 25, 35], 4), an: true, moTa: ['The root itself', 'Chính là gốc'] },
+    { ...T('kthSmallestScore', XICH, 777), an: true, moTa: ['1 000-deep chain', 'Chuỗi sâu 1 000'] },
+    { ...T('kthSmallestScore', [50, 30, 70, 20, 40, 60, 80, null, 25, 35], 5), an: true },
+    { ...T('kthSmallestScore', [3, 1, 4, null, 2], 2), an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 20 000 queries with k ≤ 20 on 200 000 keys (collecting every key per query ⇒ 4·10⁹ visits)', 'Hiệu năng: 20 000 truy vấn với k ≤ 20 trên 200 000 khoá (gom mọi khoá mỗi truy vấn ⇒ 4·10⁹ lần thăm)'],
+    than: CAY_LON + ' var t = 0; for (var q = 0; q < 20000; q++) t += kthSmallestScore(root, 1 + R(20)); t += kthSmallestScore(root, n); return t;',
+  }],
+  saiMau: [
+    { ten: ['Full in-order into an array every call', 'Duyệt trung thứ tự gom cả mảng mỗi lần gọi'], chiHieuNang: true, ma: 'function kthSmallestScore(root, k) {\n  var a = [], st = [], n = root;\n  while (n || st.length) { while (n) { st.push(n); n = n.left; } n = st.pop(); a.push(n.val); n = n.right; }\n  return a[k - 1];\n}\n' },
+    { ten: ['k treated as 0-based', 'Coi k đếm từ 0'], ma: 'function kthSmallestScore(root, k) {\n  var st = [], n = root, i = 0;\n  while (n || st.length) { while (n) { st.push(n); n = n.left; } n = st.pop(); if (i++ === k) return n.val; n = n.right; }\n  return null;\n}\n' },
+  ],
+});
+
+/* ── 6 (đợt 2). Xoá khoá khỏi BST — quy ước: nút hai con lấy khoá KẾ TIẾP (successor) ── */
+function deleteKey(root, key) {
+  if (!root) return null;
+  if (key < root.val) { root.left = deleteKey(root.left, key); return root; }
+  if (key > root.val) { root.right = deleteKey(root.right, key); return root; }
+  if (!root.left) return root.right;  // 0 or 1 child: the child (or null) takes the node's place
+  if (!root.right) return root.left;
+  var s = root.right;                 // 2 children: smallest key of the right subtree = in-order successor
+  while (s.left) s = s.left;
+  root.val = s.val;                   // copy it up …
+  root.right = deleteKey(root.right, s.val); // … and delete it from the right subtree (it has no left child)
+  return root;
+}
+const D6 = bai({
+  ten: 'Withdrawn course code: delete a key from the catalogue BST', kho: 'MEDIUM', phut: 25, ham: 'deleteKey',
+  kieu: '(TreeNode root, int key) -> TreeNode',
+  yc: [
+    ['Write the function in <code>solution.js</code> and <b>return</b> the root of the resulting tree.', 'Viết hàm trong <code>solution.js</code> và <b>trả về</b> gốc của cây kết quả.'],
+    ['You may modify the tree in place; the root may change (or become null).', 'Được sửa cây tại chỗ; gốc có thể đổi (hoặc thành null).'],
+    ['Follow the convention exactly: a node with two children is replaced by its in-order <b>successor</b>.', 'Theo đúng quy ước: nút có hai con được thay bằng khoá <b>kế tiếp</b> trong trung thứ tự (successor).'],
+  ],
+  en: `<p>The training department keeps course codes (distinct integers) in a BST. When a course is withdrawn, its code must be removed and the tree must remain a BST. To make every system produce the same tree, the department fixes the convention:</p>
+<ul><li>key not present ⇒ the tree is unchanged;</li><li>node with no child ⇒ removed; one child ⇒ that child takes its place;</li><li>two children ⇒ copy the <b>smallest key of the right subtree</b> (the in-order successor) into the node, then delete that key from the right subtree.</li></ul>
+<p>Write <code>deleteKey(root, key)</code> returning the new root. Checks print the result as a level-order array.</p>
+<p>Equivalent LeetCode pattern: <i>Delete Node in a BST</i> (with the successor convention fixed).</p>`,
+  vi: `<p>Phòng đào tạo giữ mã môn (số nguyên khác nhau) trong một BST. Khi một môn bị rút, mã của nó phải bị xoá và cây vẫn phải là BST. Để mọi hệ thống cho ra cùng một cây, phòng quy ước:</p>
+<ul><li>khoá không có ⇒ cây giữ nguyên;</li><li>nút không con ⇒ bỏ đi; một con ⇒ con đó thế chỗ;</li><li>hai con ⇒ chép <b>khoá nhỏ nhất của cây con phải</b> (khoá kế tiếp trong trung thứ tự) vào nút, rồi xoá khoá đó khỏi cây con phải.</li></ul>
+<p>Viết <code>deleteKey(root, key)</code> trả về gốc mới. Các kiểm in kết quả dạng mảng theo tầng.</p>
+<p>Tương đương dạng LeetCode: <i>Delete Node in a BST</i> (đã cố định quy ước successor).</p>`,
+  dauVao: ['root — BST or null; key — integer.', 'root — BST hoặc null; key — số nguyên.'],
+  dauRa: ['The root of the BST without key (level-order array in the checks).', 'Gốc của BST không còn key (mảng theo tầng trong các kiểm).'],
+  rangBuoc: [['0 ≤ nodes ≤ 10⁴; depth ≤ 1 000.', '0 ≤ số nút ≤ 10⁴; độ sâu ≤ 1 000.'], ['Target O(h).', 'Mục tiêu O(h).']],
+  goiY: [
+    ['Search like a BST lookup, recursing into one side and re-attaching the returned subtree: <code>root.left = deleteKey(root.left, key)</code>.', 'Tìm như tra BST, đệ quy vào một phía rồi gắn lại cây con trả về: <code>root.left = deleteKey(root.left, key)</code>.'],
+    ['At the key: handle 0/1 child by returning the other child. With 2 children, walk to the leftmost node of the right subtree, copy its key, then delete that key from the right subtree (it has at most a right child).', 'Tại khoá: trường hợp 0/1 con thì trả con còn lại. Hai con thì đi tới nút trái nhất của cây con phải, chép khoá của nó, rồi xoá khoá đó khỏi cây con phải (nó tối đa chỉ có con phải).'],
+  ],
+  loi: [
+    ['Detaching the successor with <code>parent.left = null</code>: its right subtree is lost.', 'Tháo successor bằng <code>parent.left = null</code>: mất luôn cây con phải của nó.'],
+    ['Using the predecessor (largest key of the left subtree): still a BST, but not the agreed tree — the checks compare exact shapes.', 'Dùng predecessor (khoá lớn nhất của cây con trái): vẫn là BST, nhưng không phải cây đã quy ước — các kiểm so đúng hình dạng.'],
+    ['Forgetting to return the (possibly new) root, or not re-attaching the recursive result to the parent.', 'Quên trả gốc (có thể đã đổi), hoặc không gắn kết quả đệ quy lại vào cha.'],
+  ],
+  gt: ['Correctness follows the three cases. With 0/1 child, splicing the child up keeps the BST order because the whole child subtree was already on the correct side of every ancestor. With 2 children, the successor s is larger than everything in the left subtree and smaller than everything else in the right subtree, so writing s into the node preserves the order; s has no left child, so deleting it from the right subtree is a 0/1-child case. The search and the walk to s follow one root-to-leaf path: O(h) time, O(h) recursion.', 'Tính đúng theo ba trường hợp. 0/1 con: kéo con lên vẫn giữ thứ tự BST vì cả cây con đó vốn đã nằm đúng phía so với mọi tổ tiên. 2 con: successor s lớn hơn mọi thứ trong cây con trái và nhỏ hơn mọi thứ khác trong cây con phải, nên ghi s vào nút vẫn giữ thứ tự; s không có con trái, nên xoá nó khỏi cây con phải là trường hợp 0/1 con. Việc tìm và đi tới s nằm trên một đường gốc–lá: O(h) thời gian, O(h) đệ quy.'],
+  kn: ['binary search tree', 'deletion', 'in-order successor'],
+  tns: [tn('in-order successor', 'khoá kế tiếp trong trung thứ tự'), tn('predecessor', 'khoá liền trước'), tn('splice', 'nối tắt / kéo con lên'), tn('re-attach', 'gắn lại')],
+  dau: `/**
+ * root: BST { val, left, right } | null, key: number
+ * returns the root after deleting key (two children => replace with the in-order successor)
+ */
+function deleteKey(root, key) {
+  // Write your solution here
+  return root;
+}
+`,
+  giai: '// Reference solution — recursive delete; two children ⇒ copy the in-order successor and delete it on the right.\n' + nguon(deleteKey),
+  cases: [
+    { ...TC('deleteKey', [5, 3, 6, 2, 4, null, 7], 3), moTa: ['3 has two children ⇒ successor 4 moves up', '3 có hai con ⇒ successor 4 lên thay'] },
+    { ...TC('deleteKey', [5, 3, 6, 2, 4, null, 7], 0), moTa: ['Missing key ⇒ unchanged', 'Khoá không có ⇒ giữ nguyên'] },
+    { ...TC('deleteKey', [5, 3, 6, 2, 4, null, 7], 6), moTa: ['One child ⇒ 7 takes its place', 'Một con ⇒ 7 thế chỗ'] },
+    { ...TC('deleteKey', [], 1), an: true },
+    { ...TC('deleteKey', [1], 1), an: true, moTa: ['Delete the only node ⇒ []', 'Xoá nút duy nhất ⇒ []'] },
+    { ...TC('deleteKey', [50, 30, 70, 20, 40, 60, 80, null, null, null, null, 55, 65, null, null, null, 58], 50), an: true, moTa: ['Root with two children; the successor has a right child', 'Gốc hai con; successor có con phải'] },
+    { ...TC('deleteKey', [10, 5, 15, 2], 2), an: true, moTa: ['Leaf', 'Lá'] },
+    { ...TC('deleteKey', [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], 3), an: true },
+    { ...TC('deleteKey', [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13], 8), an: true },
+  ],
+  saiMau: [
+    { ten: ['Uses the in-order predecessor', 'Dùng predecessor'], ma: 'function deleteKey(root, key) {\n  if (!root) return null;\n  if (key < root.val) { root.left = deleteKey(root.left, key); return root; }\n  if (key > root.val) { root.right = deleteKey(root.right, key); return root; }\n  if (!root.left) return root.right; if (!root.right) return root.left;\n  var p = root.left; while (p.right) p = p.right;\n  root.val = p.val; root.left = deleteKey(root.left, p.val);\n  return root;\n}\n' },
+    { ten: ['Drops the successor\'s right subtree', 'Làm mất cây con phải của successor'], ma: 'function deleteKey(root, key) {\n  if (!root) return null;\n  if (key < root.val) { root.left = deleteKey(root.left, key); return root; }\n  if (key > root.val) { root.right = deleteKey(root.right, key); return root; }\n  if (!root.left) return root.right; if (!root.right) return root.left;\n  var par = root, s = root.right; while (s.left) { par = s; s = s.left; }\n  root.val = s.val;\n  if (par === root) par.right = null; else par.left = null;\n  return root;\n}\n' },
+  ],
+});
+
+export default mod('dsa-5-3-bst', '5.3 Binary search trees: prune, floor/ceil, in-order', [D1, D2, D3, D4, D5, D6]);

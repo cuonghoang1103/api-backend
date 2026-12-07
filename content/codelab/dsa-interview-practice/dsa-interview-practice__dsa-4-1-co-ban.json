@@ -73,7 +73,29 @@
               4,
               2,
               6
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  55,
+                  62,
+                  70,
+                  70,
+                  85,
+                  91
+                ],
+                [
+                  70,
+                  80,
+                  50
+                ]
+              ],
+              "mong": [
+                4,
+                2,
+                6
+              ]
+            }
           },
           {
             "moTa": {
@@ -84,7 +106,24 @@
             "mongDoi": [
               3,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  60,
+                  60,
+                  60
+                ],
+                [
+                  60,
+                  61
+                ]
+              ],
+              "mong": [
+                3,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -95,7 +134,18 @@
             "mongDoi": [
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  10
+                ]
+              ],
+              "mong": [
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -110,7 +160,30 @@
               0,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  20,
+                  30
+                ],
+                [
+                  0,
+                  100,
+                  30,
+                  31,
+                  10
+                ]
+              ],
+              "mong": [
+                3,
+                0,
+                1,
+                0,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -123,7 +196,24 @@
               1,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  50
+                ],
+                [
+                  49,
+                  50,
+                  51
+                ]
+              ],
+              "mong": [
+                1,
+                1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -137,7 +227,34 @@
               0,
               9
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  1
+                ]
+              ],
+              "mong": [
+                7,
+                4,
+                0,
+                9
+              ]
+            }
           },
           {
             "moTa": {
@@ -153,9 +270,25 @@
                 59274,
                 31427
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countAtLeast",
+          "kieu": "(int[] scores, int[] queries) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] countAtLeast(int[] scores, int[] queries) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countAtLeast(self, scores: List[int], queries: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -260,7 +393,35 @@
               -1,
               1,
               -1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  450,
+                  555,
+                  660,
+                  780
+                ],
+                [
+                  540,
+                  645,
+                  750,
+                  870
+                ],
+                [
+                  460,
+                  545,
+                  555,
+                  900
+                ]
+              ],
+              "mong": [
+                0,
+                -1,
+                1,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -270,7 +431,25 @@
             "goi": "slotOf([450,540], [540,630], [540])",
             "mongDoi": [
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  450,
+                  540
+                ],
+                [
+                  540,
+                  630
+                ],
+                [
+                  540
+                ]
+              ],
+              "mong": [
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -281,7 +460,19 @@
             "mongDoi": [
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                [
+                  100
+                ]
+              ],
+              "mong": [
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -295,7 +486,29 @@
               0,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  100
+                ],
+                [
+                  200
+                ],
+                [
+                  99,
+                  100,
+                  199,
+                  200
+                ]
+              ],
+              "mong": [
+                -1,
+                0,
+                0,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -312,7 +525,41 @@
               -1,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10,
+                  20,
+                  30
+                ],
+                [
+                  5,
+                  15,
+                  25,
+                  35
+                ],
+                [
+                  4,
+                  5,
+                  9,
+                  10,
+                  34,
+                  35,
+                  -1
+                ]
+              ],
+              "mong": [
+                0,
+                -1,
+                -1,
+                1,
+                3,
+                -1,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -326,7 +573,37 @@
               4,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  3,
+                  1,
+                  5,
+                  6
+                ]
+              ],
+              "mong": [
+                2,
+                0,
+                4,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -337,9 +614,25 @@
             "mongDoi": {
               "free": 53105,
               "sumOfIndexes": 14707260917
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "slotOf",
+          "kieu": "(int[] starts, int[] ends, int[] times) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] slotOf(int[] starts, int[] ends, int[] times) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def slotOf(self, starts: List[int], ends: List[int], times: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -439,7 +732,31 @@
               2,
               5,
               -1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  300,
+                  0,
+                  500,
+                  200,
+                  0,
+                  1000
+                ],
+                [
+                  700,
+                  799,
+                  1000,
+                  5000
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                5,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -450,7 +767,23 @@
             "mongDoi": [
               -1,
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  100
+                ],
+                [
+                  200,
+                  199
+                ]
+              ],
+              "mong": [
+                -1,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -461,7 +794,18 @@
             "mongDoi": [
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  0
+                ]
+              ],
+              "mong": [
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -474,7 +818,26 @@
               2,
               -1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  4,
+                  5
+                ]
+              ],
+              "mong": [
+                2,
+                2,
+                -1
+              ]
+            }
           },
           {
             "moTa": {
@@ -487,7 +850,24 @@
               -1,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ],
+                [
+                  6,
+                  7,
+                  0
+                ]
+              ],
+              "mong": [
+                0,
+                -1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -502,7 +882,37 @@
               -1,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                [
+                  10,
+                  15,
+                  54,
+                  55,
+                  1
+                ]
+              ],
+              "mong": [
+                4,
+                5,
+                9,
+                -1,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -513,9 +923,25 @@
             "mongDoi": {
               "never": 59923,
               "sumOfDays": 14027567514
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "firstDayOver",
+          "kieu": "(int[] dailyMB, int[] quotas) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] firstDayOver(int[] dailyMB, int[] quotas) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def firstDayOver(self, dailyMB: List[int], quotas: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -625,7 +1051,42 @@
                 190,
                 300
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  100,
+                  140,
+                  150,
+                  152,
+                  190,
+                  300
+                ],
+                3,
+                [
+                  151,
+                  0,
+                  1000
+                ]
+              ],
+              "mong": [
+                [
+                  140,
+                  150,
+                  152
+                ],
+                [
+                  100,
+                  140,
+                  150
+                ],
+                [
+                  152,
+                  190,
+                  300
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -638,7 +1099,28 @@
                 2,
                 3
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                2,
+                [
+                  3
+                ]
+              ],
+              "mong": [
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -657,7 +1139,31 @@
                 10
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10
+                ],
+                1,
+                [
+                  5,
+                  10,
+                  15
+                ]
+              ],
+              "mong": [
+                [
+                  10
+                ],
+                [
+                  10
+                ],
+                [
+                  10
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -682,7 +1188,45 @@
                 2
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3
+                ],
+                3,
+                [
+                  3,
+                  1,
+                  2
+                ]
+              ],
+              "mong": [
+                [
+                  2,
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -699,7 +1243,31 @@
                 9
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ],
+                5,
+                [
+                  4
+                ]
+              ],
+              "mong": [
+                [
+                  1,
+                  3,
+                  5,
+                  7,
+                  9
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -729,7 +1297,48 @@
                 40
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10,
+                  20,
+                  30,
+                  40
+                ],
+                2,
+                [
+                  15,
+                  25,
+                  35,
+                  -5,
+                  45
+                ]
+              ],
+              "mong": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  20,
+                  30
+                ],
+                [
+                  30,
+                  40
+                ],
+                [
+                  0,
+                  10
+                ],
+                [
+                  30,
+                  40
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -751,7 +1360,37 @@
                 5
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                4,
+                [
+                  -1,
+                  6
+                ]
+              ],
+              "mong": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -769,9 +1408,25 @@
                 466717,
                 466720
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "nearestLogs",
+          "kieu": "(int[] times, int k, int[] incidents) -> int[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[][] nearestLogs(int[] times, int k, int[] incidents) {\n        // Write your solution here\n        return new int[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def nearestLogs(self, times: List[int], k: int, incidents: List[int]) -> List[List[int]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -803,6 +1458,547 @@
           "en": "search space",
           "vi": "không gian tìm kiếm",
           "giaiThich": "tập giá trị mà phép tìm nhị phân chạy trên đó (ở đây là [0, n−k])."
+        }
+      ]
+    },
+    {
+      "title": "Exam rank list: where does a score start and end?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "binary search",
+        "lower bound",
+        "upper bound"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The exam office publishes all scores of a course in <b>non-decreasing</b> order (<code>scores</code>, integers 0 … 100, duplicates allowed). A student who scored <code>s</code> wants to know the block of positions holding that score — the first and the last index.</p>\n<p>Write <code>scoreRange(scores, s)</code> returning <code>[first, last]</code>, or <code>[-1, -1]</code> if nobody scored <code>s</code>.</p>\n<p>Equivalent LeetCode pattern: <i>Find First and Last Position of Element in Sorted Array</i>. The large check asks 200 000 questions on a list of a million scores with long runs of equal values — a linear scan, or one binary search followed by walking outwards, is too slow.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Phòng khảo thí công bố mọi điểm của một môn theo thứ tự <b>không giảm</b> (<code>scores</code>, số nguyên 0 … 100, có thể trùng). Một sinh viên được <code>s</code> điểm muốn biết khối vị trí mang điểm đó — chỉ số đầu và chỉ số cuối.</p>\n<p>Viết <code>scoreRange(scores, s)</code> trả về <code>[first, last]</code>, hoặc <code>[-1, -1]</code> nếu không ai được <code>s</code>.</p>\n<p>Tương đương dạng LeetCode: <i>Find First and Last Position of Element in Sorted Array</i>. Kiểm lớn hỏi 200 000 câu trên danh sách một triệu điểm có những dải dài giá trị bằng nhau — quét tuyến tính, hoặc một lần tìm nhị phân rồi lan ra hai bên, đều quá chậm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "scores — sorted non-decreasing integers; s — an integer.|||scores — số nguyên đã sắp không giảm; s — một số nguyên.",
+      "outputSpec": "[first, last] or [-1, -1].|||[first, last] hoặc [-1, -1].",
+      "constraints": "0 ≤ n ≤ 10⁶; 0 ≤ scores[i], s ≤ 100.\nTarget O(log n) per call.|||0 ≤ n ≤ 10⁶; 0 ≤ scores[i], s ≤ 100.\nMục tiêu O(log n) mỗi lời gọi.",
+      "examplesJson": [
+        {
+          "input": "scoreRange([5,7,7,8,8,8,10], 8)",
+          "output": "[3,5]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Use the lesson's template \"first index where <code>scores[i] ≥ x</code> is true\". With x = s it gives the first position of s (check that it really holds s).|||Dùng khuôn của bài \"chỉ số đầu tiên mà <code>scores[i] ≥ x</code> đúng\". Với x = s nó cho vị trí đầu của s (kiểm rằng ở đó đúng là s).",
+        "The last position of s is one before the first position of a score ≥ s + 1 — the same template again.|||Vị trí cuối của s nằm ngay trước vị trí đầu của điểm ≥ s + 1 — lại đúng khuôn đó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * scores: number[] sorted non-decreasing, s: number\n * returns [first index of s, last index of s] or [-1, -1]\n */\nfunction scoreRange(scores, s) {\n  // Write your solution here\n  return [scores.indexOf(s), scores.indexOf(s)];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — two \"first index with scores[i] >= x\" searches: x = s and x = s + 1.\nfunction scoreRange(scores, s) {\n  function firstAtLeast(x) { // first index with scores[i] >= x (scores.length if none)\n    var lo = 0, hi = scores.length;\n    while (lo < hi) { var mid = (lo + hi) >> 1; if (scores[mid] >= x) hi = mid; else lo = mid + 1; }\n    return lo;\n  }\n  var first = firstAtLeast(s);\n  if (first === scores.length || scores[first] !== s) return [-1, -1];\n  return [first, firstAtLeast(s + 1) - 1]; // integer scores ⇒ \"first ≥ s + 1\" is one past the last s\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>On a sorted list the predicate \"scores[i] ≥ x\" is false…false true…true, so the first-true search returns the boundary in O(log n). first = boundary for s; the block of s ends right before the boundary for s + 1 (scores are integers, so nothing lies strictly between s and s + 1). If the first boundary is the end of the list or holds a bigger score, s is absent. Two searches ⇒ O(log n) per call, O(1) memory — 200 000 calls on 10⁶ items is about 8·10⁶ steps.</p>",
+      "solutionExplanationHtmlVi": "<p>Trên danh sách đã sắp, mệnh đề \"scores[i] ≥ x\" có dạng sai…sai đúng…đúng, nên tìm \"đúng đầu tiên\" trả ranh giới trong O(log n). first = ranh giới của s; khối của s kết thúc ngay trước ranh giới của s + 1 (điểm là số nguyên, không có gì nằm giữa s và s + 1). Nếu ranh giới đầu là cuối danh sách hoặc mang điểm lớn hơn thì s không có. Hai lần tìm ⇒ O(log n) mỗi lời gọi, O(1) bộ nhớ — 200 000 lời gọi trên 10⁶ phần tử là khoảng 8·10⁶ bước.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "8 occupies positions 3 … 5",
+              "vi": "8 nằm ở vị trí 3 … 5"
+            },
+            "goi": "scoreRange([5,7,7,8,8,8,10], 8)",
+            "mongDoi": [
+              3,
+              5
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Missing score ⇒ [-1, -1]",
+              "vi": "Không có điểm ⇒ [-1, -1]"
+            },
+            "goi": "scoreRange([5,7,7,8,8,8,10], 6)",
+            "mongDoi": [
+              -1,
+              -1
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Empty list",
+              "vi": "Danh sách rỗng"
+            },
+            "goi": "scoreRange([], 0)",
+            "mongDoi": [
+              -1,
+              -1
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "scoreRange([3], 3)",
+            "mongDoi": [
+              0,
+              0
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Everyone has the same score",
+              "vi": "Ai cũng cùng điểm"
+            },
+            "goi": "scoreRange([2,2,2,2], 2)",
+            "mongDoi": [
+              0,
+              3
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Above every score",
+              "vi": "Lớn hơn mọi điểm"
+            },
+            "goi": "scoreRange([1,2,3], 4)",
+            "mongDoi": [
+              -1,
+              -1
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Below every score",
+              "vi": "Nhỏ hơn mọi điểm"
+            },
+            "goi": "scoreRange([1,2,3], 0)",
+            "mongDoi": [
+              -1,
+              -1
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "scoreRange([0,0,1,5,5,9,100,100], 100)",
+            "mongDoi": [
+              6,
+              7
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 10⁶ scores in 11 long runs, 200 000 queries (linear scan or walking outwards ⇒ times out)",
+              "vi": "Hiệu năng: 10⁶ điểm thành 11 dải dài, 200 000 câu hỏi (quét tuyến tính hoặc lan ra hai bên ⇒ hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = new Array(1000000); for (var i = 0; i < a.length; i++) a[i] = Math.floor(i / 100000) * 10; var t = 0; for (var q = 0; q < 200000; q++) { var r = scoreRange(a, R(11) * 10 + (R(5) ? 0 : 5)); t += r[0] * 3 + r[1]; } return t;\n})()",
+            "mongDoi": 276073036014
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Finding one occurrence and walking left/right: O(n) when one score fills most of the list.|||Tìm một vị trí rồi đi sang trái/phải: O(n) khi một mức điểm chiếm gần hết danh sách."
+        },
+        {
+          "loi": "Not checking <code>scores[first] === s</code>: for a missing score the template still returns an index (where s would be inserted).|||Không kiểm <code>scores[first] === s</code>: với điểm không có, khuôn vẫn trả một chỉ số (chỗ s sẽ được chèn vào)."
+        },
+        {
+          "loi": "Using <code>hi = n − 1</code> with <code>while (lo &lt; hi)</code>: \"not found at the end\" can no longer be represented and the last element is never rejected.|||Dùng <code>hi = n − 1</code> với <code>while (lo &lt; hi)</code>: không còn cách biểu diễn \"không thấy ở cuối\" và phần tử cuối không bao giờ bị loại."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "lower bound",
+          "vi": "cận dưới (vị trí đầu ≥ x)"
+        },
+        {
+          "en": "upper bound",
+          "vi": "cận trên (vị trí đầu > x)"
+        },
+        {
+          "en": "predicate",
+          "vi": "mệnh đề"
+        },
+        {
+          "en": "duplicates",
+          "vi": "phần tử trùng"
+        }
+      ]
+    },
+    {
+      "title": "Library gate counter: find any peak hour",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "binary search",
+        "invariant",
+        "peak finding"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The library gate counts visitors per time slot: <code>visits[i]</code>. Neighbouring slots never have the same count. A slot is a <b>peak</b> if it is strictly larger than each neighbour that exists (the first and last slots have only one neighbour; a single slot is a peak).</p>\n<p>Write <code>findPeakHour(visits)</code> returning the index of <b>any</b> peak. Several answers can be correct, so every check verifies that the index you return is a peak.</p>\n<p>Equivalent LeetCode pattern: <i>Find Peak Element</i> — binary search without a sorted array: the \"slope\" at mid tells you which side surely holds a peak. The large check asks 2 000 times on two million slots: a linear scan is too slow.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cổng thư viện đếm lượt người theo từng khung giờ: <code>visits[i]</code>. Hai khung kề nhau không bao giờ có cùng số đếm. Một khung là <b>đỉnh</b> nếu nó lớn hơn hẳn mỗi khung kề có tồn tại (khung đầu và cuối chỉ có một khung kề; một khung duy nhất là đỉnh).</p>\n<p>Viết <code>findPeakHour(visits)</code> trả về chỉ số của <b>một</b> đỉnh bất kỳ. Có thể có nhiều đáp án đúng, nên mỗi kiểm soát xem chỉ số bạn trả có phải đỉnh không.</p>\n<p>Tương đương dạng LeetCode: <i>Find Peak Element</i> — tìm nhị phân mà không cần mảng đã sắp: \"độ dốc\" tại mid cho biết phía nào chắc chắn có đỉnh. Kiểm lớn hỏi 2 000 lần trên hai triệu khung: quét tuyến tính quá chậm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "visits — non-empty array of integers, adjacent values distinct.|||visits — mảng số nguyên không rỗng, hai giá trị kề nhau khác nhau.",
+      "outputSpec": "number — the index of a peak.|||number — chỉ số của một đỉnh.",
+      "constraints": "1 ≤ n ≤ 2·10⁶.\nTarget O(log n).|||1 ≤ n ≤ 2·10⁶.\nMục tiêu O(log n).",
+      "examplesJson": [
+        {
+          "input": "findPeakHour([1,3,2]) → is the returned index a peak?",
+          "output": "true",
+          "explanation": "The check calls your function and returns true when the index is a peak; [1, 3, 2] has exactly one peak, index 1.|||Kiểm gọi hàm của bạn và trả true khi chỉ số là đỉnh; [1, 3, 2] có đúng một đỉnh, chỉ số 1."
+        }
+      ],
+      "hintsJson": [
+        "Compare <code>visits[mid]</code> with <code>visits[mid + 1]</code>. If it goes up, climbing to the right must reach a peak (the array ends eventually); if it goes down, mid or something to its left is a peak.|||So <code>visits[mid]</code> với <code>visits[mid + 1]</code>. Nếu đang lên, cứ leo sang phải ắt gặp đỉnh (mảng phải kết thúc); nếu đang xuống, mid hoặc thứ gì bên trái nó là đỉnh.",
+        "Keep the invariant \"there is a peak in [lo, hi]\" and shrink with <code>lo = mid + 1</code> or <code>hi = mid</code> until lo === hi.|||Giữ bất biến \"có một đỉnh trong [lo, hi]\" và thu hẹp bằng <code>lo = mid + 1</code> hoặc <code>hi = mid</code> tới khi lo === hi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * visits: number[] (adjacent values differ)\n * returns the index of any peak (strictly greater than its existing neighbours)\n */\nfunction findPeakHour(visits) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — binary search on the slope: down after mid ⇒ go left (keep mid), up ⇒ go right.\nfunction findPeakHour(visits) {\n  var lo = 0, hi = visits.length - 1;\n  while (lo < hi) {\n    var mid = (lo + hi) >> 1;\n    if (visits[mid] > visits[mid + 1]) hi = mid; // going down after mid ⇒ a peak at mid or to its left\n    else lo = mid + 1;                            // going up ⇒ a peak strictly to the right\n  }\n  return lo; // lo === hi: the slope changes from up to down here (or it is an end)\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Invariant: [lo, hi] contains a peak, and visits[lo − 1] &lt; visits[lo] (or lo = 0), visits[hi] &gt; visits[hi + 1] (or hi = n − 1). If visits[mid] &gt; visits[mid + 1], [lo, mid] keeps the invariant with the right \"wall\" at mid; otherwise [mid + 1, hi] keeps it with the left wall at mid. A range whose left side rises into it and whose right side falls out of it always contains a peak (its maximum is one). When lo === hi both walls hold, so lo is a peak. O(log n) per call, O(1) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Bất biến: [lo, hi] chứa một đỉnh, và visits[lo − 1] &lt; visits[lo] (hoặc lo = 0), visits[hi] &gt; visits[hi + 1] (hoặc hi = n − 1). Nếu visits[mid] &gt; visits[mid + 1], [lo, mid] giữ bất biến với \"bức tường\" phải tại mid; ngược lại [mid + 1, hi] giữ nó với bức tường trái tại mid. Một khoảng mà bên trái đi lên vào nó và bên phải đi xuống ra khỏi nó luôn chứa một đỉnh (giá trị lớn nhất của nó là một đỉnh). Khi lo === hi cả hai bức tường đều đúng, nên lo là đỉnh. O(log n) mỗi lời gọi, O(1) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "[1, 3, 2] ⇒ 1",
+              "vi": "[1, 3, 2] ⇒ 1"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([1,3,2])",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Two peaks — either index 1 or 5 is accepted",
+              "vi": "Hai đỉnh — chỉ số 1 hay 5 đều được"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([1,2,1,3,5,6,4])",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "A single slot is a peak",
+              "vi": "Một khung duy nhất là đỉnh"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([7])",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Rising all day ⇒ the last slot",
+              "vi": "Tăng cả ngày ⇒ khung cuối"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([1,2,3,4,5])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([9,7,5,3])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([2,1])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([1,5,1,5,1,5,1])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "(function (a) { var i = findPeakHour(a); return typeof i === \"number\" && i >= 0 && i < a.length && (i === 0 || a[i - 1] < a[i]) && (i === a.length - 1 || a[i + 1] < a[i]); })([0,10,20,30,25,40,50,60,70,65])",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 2 000 queries on 2 000 000 slots rising then falling (a linear scan ⇒ 4·10⁹ steps)",
+              "vi": "Hiệu năng: 2 000 câu hỏi trên 2 000 000 khung tăng rồi giảm (quét tuyến tính ⇒ 4·10⁹ bước)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 2000000, top = 1500000 + R(1000), a = new Array(n); for (var i = 0; i < n; i++) a[i] = i <= top ? i : 2 * top - i; var ok = 0; for (var q = 0; q < 2000; q++) { var p = findPeakHour(a); if (p === top) ok++; } return ok;\n})()",
+            "mongDoi": 2000
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Returning the index of the maximum: always correct, but O(n) per call — the large check times out.|||Trả chỉ số của giá trị lớn nhất: luôn đúng, nhưng O(n) mỗi lời gọi — kiểm lớn hết giờ."
+        },
+        {
+          "loi": "Comparing with <code>visits[mid − 1]</code> and moving <code>hi = mid − 1</code>: the peak can be skipped (and mid − 1 can be −1).|||So với <code>visits[mid − 1]</code> rồi đặt <code>hi = mid − 1</code>: có thể nhảy qua mất đỉnh (và mid − 1 có thể là −1)."
+        },
+        {
+          "loi": "Forgetting the ends: index 0 is a peak if <code>visits[0] &gt; visits[1]</code>, even though it has no left neighbour.|||Quên hai đầu: chỉ số 0 là đỉnh nếu <code>visits[0] &gt; visits[1]</code>, dù nó không có hàng xóm trái."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "peak",
+          "vi": "đỉnh"
+        },
+        {
+          "en": "slope",
+          "vi": "độ dốc"
+        },
+        {
+          "en": "invariant",
+          "vi": "bất biến"
+        },
+        {
+          "en": "multiple valid answers",
+          "vi": "nhiều đáp án hợp lệ"
+        }
+      ]
+    },
+    {
+      "title": "Two campuses, one median: combine sorted score lists",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "binary search",
+        "partition",
+        "median"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Hòa Lạc and Quy Nhơn campuses each publish the scores of the same exam as a sorted (non-decreasing) list <code>a</code> and <code>b</code>. The academic board wants the <b>median</b> of all scores together: the middle value of the merged list, or the average of the two middle values when the total count is even.</p>\n<p>Write <code>medianOfTwo(a, b)</code>. At least one list is non-empty.</p>\n<p>Equivalent LeetCode pattern: <i>Median of Two Sorted Arrays</i> — binary search on how many elements of the shorter list go to the left half. The large check asks 3 000 times on two lists of a million scores: merging (O(m + n)) is too slow.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cơ sở Hòa Lạc và Quy Nhơn mỗi bên công bố điểm của cùng một kỳ thi dạng danh sách đã sắp (không giảm) <code>a</code> và <code>b</code>. Hội đồng muốn <b>trung vị</b> của mọi điểm gộp lại: giá trị ở giữa của danh sách gộp, hoặc trung bình hai giá trị giữa khi tổng số lượng là chẵn.</p>\n<p>Viết <code>medianOfTwo(a, b)</code>. Ít nhất một danh sách không rỗng.</p>\n<p>Tương đương dạng LeetCode: <i>Median of Two Sorted Arrays</i> — tìm nhị phân trên số phần tử của danh sách ngắn hơn đi vào nửa trái. Kiểm lớn hỏi 3 000 lần trên hai danh sách một triệu điểm: trộn (O(m + n)) quá chậm.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "a, b — sorted non-decreasing integer arrays, not both empty.|||a, b — mảng số nguyên đã sắp không giảm, không cùng rỗng.",
+      "outputSpec": "number — the median (may end in .5).|||number — trung vị (có thể có .5).",
+      "constraints": "0 ≤ m, n ≤ 10⁶; |values| ≤ 10⁹.\nTarget O(log min(m, n)). Do not modify the inputs.|||0 ≤ m, n ≤ 10⁶; |giá trị| ≤ 10⁹.\nMục tiêu O(log min(m, n)). Không sửa đầu vào.",
+      "examplesJson": [
+        {
+          "input": "medianOfTwo([1,3], [2])",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Cut a after i elements and b after j elements with i + j = ⌈(m + n)/2⌉. The cut is right when <code>a[i−1] ≤ b[j]</code> and <code>b[j−1] ≤ a[i]</code>.|||Cắt a sau i phần tử và b sau j phần tử với i + j = ⌈(m + n)/2⌉. Chỗ cắt đúng khi <code>a[i−1] ≤ b[j]</code> và <code>b[j−1] ≤ a[i]</code>.",
+        "If <code>a[i−1] &gt; b[j]</code>, i is too big; if <code>b[j−1] &gt; a[i]</code>, i is too small — binary search i over 0 … m on the shorter array. Use ±∞ for missing neighbours at the ends.|||Nếu <code>a[i−1] &gt; b[j]</code>, i quá lớn; nếu <code>b[j−1] &gt; a[i]</code>, i quá nhỏ — tìm nhị phân i trong 0 … m trên mảng ngắn hơn. Dùng ±∞ cho hàng xóm không tồn tại ở hai đầu.",
+        "Odd total: the median is max(left side). Even: average of max(left) and min(right).|||Tổng lẻ: trung vị là max(phía trái). Chẵn: trung bình của max(trái) và min(phải)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * a, b: number[] sorted non-decreasing (not both empty)\n * returns the median of all values together\n */\nfunction medianOfTwo(a, b) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — binary search the cut in the shorter array so both halves are ordered.\nfunction medianOfTwo(a, b) {\n  if (a.length > b.length) { var t = a; a = b; b = t; } // binary search on the SHORTER array\n  var m = a.length, n = b.length, half = (m + n + 1) >> 1;\n  var lo = 0, hi = m;\n  while (lo <= hi) {\n    var i = (lo + hi) >> 1, j = half - i; // take i from a and j from b into the left half\n    var aL = i > 0 ? a[i - 1] : -Infinity, aR = i < m ? a[i] : Infinity;\n    var bL = j > 0 ? b[j - 1] : -Infinity, bR = j < n ? b[j] : Infinity;\n    if (aL > bR) hi = i - 1;          // took too many from a\n    else if (bL > aR) lo = i + 1;     // took too few from a\n    else {                            // every left element ≤ every right element\n      var leftMax = Math.max(aL, bL);\n      if ((m + n) % 2) return leftMax;\n      return (leftMax + Math.min(aR, bR)) / 2;\n    }\n  }\n  return NaN; // unreachable for sorted input\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The merged left half consists of some prefix of a (i elements) and some prefix of b (j = half − i). It is the true left half iff every element in it is ≤ every element outside it, which for sorted arrays reduces to the two cross comparisons. As i grows, a[i−1] grows and b[j] shrinks, so \"a[i−1] &gt; b[j]\" is monotone in i — binary search finds the unique valid cut in O(log m). Searching the shorter array keeps j inside 0 … n. O(1) extra memory; the inputs are only read.</p>",
+      "solutionExplanationHtmlVi": "<p>Nửa trái của danh sách gộp gồm một tiền tố của a (i phần tử) và một tiền tố của b (j = half − i). Đó là nửa trái thật khi và chỉ khi mọi phần tử trong nó ≤ mọi phần tử ngoài nó, mà với mảng đã sắp thì quy về hai phép so chéo. Khi i tăng, a[i−1] tăng và b[j] giảm, nên \"a[i−1] &gt; b[j]\" đơn điệu theo i — tìm nhị phân ra chỗ cắt hợp lệ duy nhất trong O(log m). Tìm trên mảng ngắn giữ j trong 0 … n. Bộ nhớ phụ O(1); đầu vào chỉ được đọc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Merged 1 2 3 ⇒ 2",
+              "vi": "Gộp 1 2 3 ⇒ 2"
+            },
+            "goi": "medianOfTwo([1,3], [2])",
+            "mongDoi": 2
+          },
+          {
+            "moTa": {
+              "en": "Even count ⇒ (2 + 3) / 2 = 2.5",
+              "vi": "Số lượng chẵn ⇒ (2 + 3) / 2 = 2.5"
+            },
+            "goi": "medianOfTwo([1,2], [3,4])",
+            "mongDoi": 2.5
+          },
+          {
+            "moTa": {
+              "en": "One list empty",
+              "vi": "Một danh sách rỗng"
+            },
+            "goi": "medianOfTwo([], [7])",
+            "mongDoi": 7
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "medianOfTwo([5,6,7], [])",
+            "mongDoi": 6,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "medianOfTwo([1,1,1], [1,1])",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "All of a below all of b",
+              "vi": "Toàn bộ a nhỏ hơn toàn bộ b"
+            },
+            "goi": "medianOfTwo([1,2,3,4,5], [6,7,8,9,10,11])",
+            "mongDoi": 6,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "medianOfTwo([-5,3,6,12,15], [-12,-10,-6,-3,4,10])",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "medianOfTwo([100], [1,2,3,4,5,6])",
+            "mongDoi": 4,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "medianOfTwo([2,2,4,4], [2,2,4,4])",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 3 000 queries on two lists of 10⁶ scores (merging ⇒ 6·10⁹ steps)",
+              "vi": "Hiệu năng: 3 000 câu hỏi trên hai danh sách 10⁶ điểm (trộn ⇒ 6·10⁹ bước)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = [], b = [], x = 0, y = 0; for (var i = 0; i < 1000000; i++) { x += R(3); y += R(3); a.push(x); b.push(y + 7); } var s = 0; for (var q = 0; q < 3000; q++) s += medianOfTwo(q % 2 ? a : b, q % 2 ? b : a); return s;\n})()",
+            "mongDoi": 1499626500
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Merging the two lists (or concatenating and sorting): correct but O(m + n) per call.|||Trộn hai danh sách (hoặc nối rồi sắp): đúng nhưng O(m + n) mỗi lời gọi."
+        },
+        {
+          "loi": "Binary searching on the longer array: j = half − i can become negative or exceed n.|||Tìm nhị phân trên mảng dài hơn: j = half − i có thể âm hoặc vượt n."
+        },
+        {
+          "loi": "Integer division for the even case (<code>&gt;&gt; 1</code> or <code>Math.floor</code>): 2.5 becomes 2.|||Chia nguyên ở trường hợp chẵn (<code>&gt;&gt; 1</code> hoặc <code>Math.floor</code>): 2.5 thành 2."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "median",
+          "vi": "trung vị"
+        },
+        {
+          "en": "partition",
+          "vi": "chỗ cắt / phân hoạch"
+        },
+        {
+          "en": "sentinel ±∞",
+          "vi": "lính canh ±∞"
+        },
+        {
+          "en": "monotone",
+          "vi": "đơn điệu"
         }
       ]
     }

@@ -192,7 +192,7 @@ function redirectLoop(next, start) {
   return [mu, lam];
 }
 const F4 = bai({
-  ten: 'Redirect chain: how far until the loop, and how long is it', kho: 'HARD', phut: 30, ham: 'redirectLoop',
+  ten: 'Redirect chain: how far until the loop, and how long is it', kho: 'HARD', phut: 30, ham: 'redirectLoop', kieu: '(int[] next, int start) -> int[]',
   en: `<p>A misconfigured web server rewrites URLs: page <code>i</code> redirects to page <code>next[i]</code>, and <code>next[i] === −1</code> means page i is served normally. A browser that starts at page <code>start</code> keeps following redirects. The incident report needs two numbers:</p>
 <ul><li><code>μ</code> — how many redirects happen before the browser first enters a loop (the length of the "tail");</li>
 <li><code>λ</code> — the length of the loop.</li></ul>

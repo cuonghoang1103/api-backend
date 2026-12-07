@@ -70,7 +70,14 @@
               "vi": "Không bậc ướt: 5 cách"
             },
             "goi": "stairWays(4, [])",
-            "mongDoi": 5
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                4,
+                []
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -78,7 +85,16 @@
               "vi": "Bậc 2 ướt ⇒ 2 cách"
             },
             "goi": "stairWays(5, [2])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                5,
+                [
+                  2
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -86,7 +102,17 @@
               "vi": "Hai bậc ướt liền nhau chặn hết ⇒ 0"
             },
             "goi": "stairWays(6, [3,4])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                6,
+                [
+                  3,
+                  4
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -95,7 +121,14 @@
             },
             "goi": "stairWays(0, [])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                []
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -104,7 +137,16 @@
             },
             "goi": "stairWays(7, [7])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                7,
+                [
+                  7
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -113,7 +155,14 @@
             },
             "goi": "stairWays(1, [])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                []
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -122,7 +171,18 @@
             },
             "goi": "stairWays(24, [5,11,17])",
             "mongDoi": 1625,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                24,
+                [
+                  5,
+                  11,
+                  17
+                ]
+              ],
+              "mong": 1625
+            }
           },
           {
             "moTa": {
@@ -131,7 +191,14 @@
             },
             "goi": "stairWays(25, [])",
             "mongDoi": 121393,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                25,
+                []
+              ],
+              "mong": 121393
+            }
           },
           {
             "moTa": {
@@ -142,9 +209,25 @@
             "mongDoi": [
               949926014,
               755204270
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "stairWays",
+          "kieu": "(int n, int[] broken) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int stairWays(int n, int[] broken) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def stairWays(self, n: int, broken: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -242,7 +325,18 @@
               "vi": "Làm, làm, nghỉ, làm ⇒ 15"
             },
             "goi": "maxShiftPay([5,5,5,5])",
-            "mongDoi": 15
+            "mongDoi": 15,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "mong": 15
+            }
           },
           {
             "moTa": {
@@ -250,7 +344,18 @@
               "vi": "Hai ngày liền VẪN được ⇒ 21"
             },
             "goi": "maxShiftPay([10,1,1,10])",
-            "mongDoi": 21
+            "mongDoi": 21,
+            "du": {
+              "args": [
+                [
+                  10,
+                  1,
+                  1,
+                  10
+                ]
+              ],
+              "mong": 21
+            }
           },
           {
             "moTa": {
@@ -258,7 +363,17 @@
               "vi": "⇒ 103"
             },
             "goi": "maxShiftPay([3,100,3])",
-            "mongDoi": 103
+            "mongDoi": 103,
+            "du": {
+              "args": [
+                [
+                  3,
+                  100,
+                  3
+                ]
+              ],
+              "mong": 103
+            }
           },
           {
             "moTa": {
@@ -267,7 +382,13 @@
             },
             "goi": "maxShiftPay([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -276,7 +397,17 @@
             },
             "goi": "maxShiftPay([0,0,0])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -285,7 +416,15 @@
             },
             "goi": "maxShiftPay([7])",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ]
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -294,7 +433,22 @@
             },
             "goi": "maxShiftPay([4,4,9,4,4,9,4,4])",
             "mongDoi": 30,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  9,
+                  4,
+                  4,
+                  9,
+                  4,
+                  4
+                ]
+              ],
+              "mong": 30
+            }
           },
           {
             "moTa": {
@@ -303,7 +457,24 @@
             },
             "goi": "maxShiftPay([50,1,50,50,1,50,50,50,1,2])",
             "mongDoi": 253,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  50,
+                  1,
+                  50,
+                  50,
+                  1,
+                  50,
+                  50,
+                  50,
+                  1,
+                  2
+                ]
+              ],
+              "mong": 253
+            }
           },
           {
             "moTa": {
@@ -312,7 +483,30 @@
             },
             "goi": "maxShiftPay([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16])",
             "mongDoi": 96,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16
+                ]
+              ],
+              "mong": 96
+            }
           },
           {
             "moTa": {
@@ -320,9 +514,25 @@
               "vi": "Hiệu năng: 200 000 ngày (đệ quy thử hết là hàm mũ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, p = new Array(n); for (var i = 0; i < n; i++) p[i] = R(1000001); return maxShiftPay(p);\n})()",
-            "mongDoi": 76799173749
+            "mongDoi": 76799173749,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxShiftPay",
+          "kieu": "(int[] pay) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long maxShiftPay(int[] pay) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxShiftPay(self, pay: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -417,7 +627,29 @@
               "vi": "Một lịch dài thắng hai lịch ngắn ⇒ 120"
             },
             "goi": "maxBookingRevenue([[540,600,50],[600,660,50],[540,660,120]])",
-            "mongDoi": 120
+            "mongDoi": 120,
+            "du": {
+              "args": [
+                [
+                  [
+                    540,
+                    600,
+                    50
+                  ],
+                  [
+                    600,
+                    660,
+                    50
+                  ],
+                  [
+                    540,
+                    660,
+                    120
+                  ]
+                ]
+              ],
+              "mong": 120
+            }
           },
           {
             "moTa": {
@@ -425,7 +657,29 @@
               "vi": "Lịch nối tiếp không đụng nhau ⇒ 140"
             },
             "goi": "maxBookingRevenue([[540,600,70],[600,660,70],[540,660,120]])",
-            "mongDoi": 140
+            "mongDoi": 140,
+            "du": {
+              "args": [
+                [
+                  [
+                    540,
+                    600,
+                    70
+                  ],
+                  [
+                    600,
+                    660,
+                    70
+                  ],
+                  [
+                    540,
+                    660,
+                    120
+                  ]
+                ]
+              ],
+              "mong": 140
+            }
           },
           {
             "moTa": {
@@ -433,7 +687,44 @@
               "vi": "⇒ 17"
             },
             "goi": "maxBookingRevenue([[1,3,5],[2,5,6],[4,6,5],[6,7,4],[5,8,11],[7,9,2]])",
-            "mongDoi": 17
+            "mongDoi": 17,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    3,
+                    5
+                  ],
+                  [
+                    2,
+                    5,
+                    6
+                  ],
+                  [
+                    4,
+                    6,
+                    5
+                  ],
+                  [
+                    6,
+                    7,
+                    4
+                  ],
+                  [
+                    5,
+                    8,
+                    11
+                  ],
+                  [
+                    7,
+                    9,
+                    2
+                  ]
+                ]
+              ],
+              "mong": 17
+            }
           },
           {
             "moTa": {
@@ -442,7 +733,13 @@
             },
             "goi": "maxBookingRevenue([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -451,7 +748,19 @@
             },
             "goi": "maxBookingRevenue([[0,10,7]])",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    10,
+                    7
+                  ]
+                ]
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -460,7 +769,29 @@
             },
             "goi": "maxBookingRevenue([[1,2,1],[1,2,9],[1,2,4]])",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    9
+                  ],
+                  [
+                    1,
+                    2,
+                    4
+                  ]
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -469,7 +800,39 @@
             },
             "goi": "maxBookingRevenue([[5,9,3],[0,5,3],[9,12,3],[0,12,8],[3,6,4]])",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    9,
+                    3
+                  ],
+                  [
+                    0,
+                    5,
+                    3
+                  ],
+                  [
+                    9,
+                    12,
+                    3
+                  ],
+                  [
+                    0,
+                    12,
+                    8
+                  ],
+                  [
+                    3,
+                    6,
+                    4
+                  ]
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -478,7 +841,44 @@
             },
             "goi": "maxBookingRevenue([[10,20,5],[12,18,2],[13,14,2],[15,16,2],[17,18,2],[19,30,1]])",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    10,
+                    20,
+                    5
+                  ],
+                  [
+                    12,
+                    18,
+                    2
+                  ],
+                  [
+                    13,
+                    14,
+                    2
+                  ],
+                  [
+                    15,
+                    16,
+                    2
+                  ],
+                  [
+                    17,
+                    18,
+                    2
+                  ],
+                  [
+                    19,
+                    30,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -489,9 +889,25 @@
             "mongDoi": [
               2097172,
               true
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxBookingRevenue",
+          "kieu": "(int[][] bookings) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int maxBookingRevenue(int[][] bookings) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxBookingRevenue(self, bookings: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -526,6 +942,801 @@
           "en": "upper bound",
           "vi": "cận trên",
           "giaiThich": "vị trí đầu tiên lớn hơn giá trị cần tìm."
+        }
+      ]
+    },
+    {
+      "title": "Old SMS code: in how many ways can the digits be read as letters?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "1D dynamic programming",
+        "counting",
+        "string parsing"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A student found an old phone where messages were typed with the code A = 1, B = 2, …, Z = 26 and the separators were lost, leaving only the digit string <code>s</code>. A letter uses one digit (1–9) or two digits (10–26); a piece may not start with 0, so <code>\"06\"</code> is not a letter.</p>\n<p>Write <code>decodeWays(s)</code> returning the number of ways to read <code>s</code> as letters, <b>modulo 1 000 000 007</b>. The empty string has 1 reading.</p>\n<p>Equivalent LeetCode pattern: <i>Decode Ways</i>. Large check: a million digits.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một sinh viên tìm được chiếc điện thoại cũ nhắn tin theo mã A = 1, B = 2, …, Z = 26 và mất hết dấu phân cách, chỉ còn chuỗi chữ số <code>s</code>. Một chữ cái dùng một chữ số (1–9) hoặc hai chữ số (10–26); một mảnh không được bắt đầu bằng 0, nên <code>\"06\"</code> không phải chữ cái.</p>\n<p>Viết <code>decodeWays(s)</code> trả về số cách đọc <code>s</code> thành chữ cái, <b>modulo 1 000 000 007</b>. Chuỗi rỗng có 1 cách đọc.</p>\n<p>Tương đương dạng LeetCode: <i>Decode Ways</i>. Kiểm lớn: một triệu chữ số.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "s — string of digits.|||s — chuỗi chữ số.",
+      "outputSpec": "A number in [0, 1 000 000 007).|||Một số trong [0, 1 000 000 007).",
+      "constraints": "0 ≤ s.length ≤ 10⁶.\nTarget O(n) time, O(1) memory.|||0 ≤ s.length ≤ 10⁶.\nMục tiêu O(n) thời gian, O(1) bộ nhớ.",
+      "examplesJson": [
+        {
+          "input": "decodeWays(\"226\")",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "State: <code>ways[i]</code> = readings of the first i digits. The last letter uses either digit i alone or digits i−1, i together.|||Trạng thái: <code>ways[i]</code> = số cách đọc i chữ số đầu. Chữ cái cuối dùng hoặc riêng chữ số i, hoặc chữ số i−1 và i cùng nhau.",
+        "Add <code>ways[i−1]</code> if digit i is not 0; add <code>ways[i−2]</code> if the two-digit number is between 10 and 26. Keep two variables, modulo at each step.|||Cộng <code>ways[i−1]</code> nếu chữ số i khác 0; cộng <code>ways[i−2]</code> nếu số hai chữ số nằm trong 10 … 26. Giữ hai biến, lấy modulo mỗi bước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * s: string of digits\n * returns the number of ways to read s with A=1 … Z=26, modulo 1 000 000 007\n */\nfunction decodeWays(s) {\n  // Write your solution here\n  return 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — ways[i] from ways[i-1] (one digit, not 0) and ways[i-2] (two digits 10..26), rolled.\nfunction decodeWays(s) {\n  var MOD = 1000000007, n = s.length;\n  var prev2 = 1, prev1 = s.charCodeAt(0) === 48 ? 0 : 1; // ways(0) = 1 (empty prefix), ways(1)\n  if (n === 0) return 1;\n  for (var i = 2; i <= n; i++) {\n    var one = s.charCodeAt(i - 1) - 48, ten = s.charCodeAt(i - 2) - 48, two = ten * 10 + one;\n    var cur = 0;\n    if (one !== 0) cur = prev1;                          // last letter uses one digit 1..9\n    if (ten !== 0 && two <= 26) cur = (cur + prev2) % MOD; // last letter uses two digits 10..26 (no leading zero)\n    prev2 = prev1; prev1 = cur;\n  }\n  return prev1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every reading of the first i digits ends with a letter made of the last one or last two digits; these cases are disjoint, and each is valid only under its digit condition — so ways[i] is the sum of the valid cases. Base ways[0] = 1, ways[1] = (s[0] ≠ \"0\"). A zero that cannot be paired (like \"30\" or \"00\") makes ways 0 from then on, automatically. One pass, two variables: O(n) time, O(1) memory; char codes avoid creating substrings.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi cách đọc i chữ số đầu đều kết thúc bằng một chữ cái làm từ chữ số cuối hoặc hai chữ số cuối; hai trường hợp tách rời, và mỗi trường hợp chỉ hợp lệ khi thoả điều kiện chữ số của nó — nên ways[i] là tổng các trường hợp hợp lệ. Cơ sở ways[0] = 1, ways[1] = (s[0] ≠ \"0\"). Một số 0 không ghép được (như \"30\" hay \"00\") tự động làm ways bằng 0 từ đó về sau. Một lượt, hai biến: O(n) thời gian, O(1) bộ nhớ; dùng mã ký tự để khỏi tạo chuỗi con.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "2 2 6 · 22 6 · 2 26 ⇒ 3",
+              "vi": "2 2 6 · 22 6 · 2 26 ⇒ 3"
+            },
+            "goi": "decodeWays(\"226\")",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                "226"
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "AB or L ⇒ 2",
+              "vi": "AB hoặc L ⇒ 2"
+            },
+            "goi": "decodeWays(\"12\")",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "12"
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Leading zero ⇒ 0",
+              "vi": "Số 0 đứng đầu ⇒ 0"
+            },
+            "goi": "decodeWays(\"06\")",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                "06"
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "decodeWays(\"\")",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Only \"10\" ⇒ 1",
+              "vi": "Chỉ \"10\" ⇒ 1"
+            },
+            "goi": "decodeWays(\"10\")",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                "10"
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "The last 0 cannot be read ⇒ 0",
+              "vi": "Số 0 cuối không đọc được ⇒ 0"
+            },
+            "goi": "decodeWays(\"100\")",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                "100"
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "decodeWays(\"2101\")",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                "2101"
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "27 is not a letter ⇒ 1",
+              "vi": "27 không phải chữ cái ⇒ 1"
+            },
+            "goi": "decodeWays(\"27\")",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                "27"
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "25 ones ⇒ Fibonacci",
+              "vi": "25 chữ số 1 ⇒ Fibonacci"
+            },
+            "goi": "decodeWays(\"1111111111111111111111111\")",
+            "mongDoi": 121393,
+            "an": true,
+            "du": {
+              "args": [
+                "1111111111111111111111111"
+              ],
+              "mong": 121393
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: a million digits (plain recursion ⇒ exponential / stack overflow)",
+              "vi": "Hiệu năng: một triệu chữ số (đệ quy trần ⇒ hàm mũ / tràn ngăn xếp)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = new Array(1000000); for (var i = 0; i < a.length; i++) a[i] = R(9) === 0 ? \"0\" : String(1 + R(2)); for (var j = 0; j < a.length; j++) if (a[j] === \"0\" && (j === 0 || a[j - 1] === \"0\")) a[j] = \"1\"; var s = a.join(\"\"); return [decodeWays(s), decodeWays(s.slice(0, 1000))];\n})()",
+            "mongDoi": [
+              7116888,
+              600866444
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "decodeWays",
+          "kieu": "(string s) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int decodeWays(String s) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def decodeWays(self, s: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Accepting \"0\" as a one-digit letter or \"05\" as a two-digit letter.|||Chấp nhận \"0\" là chữ cái một chữ số hoặc \"05\" là chữ cái hai chữ số."
+        },
+        {
+          "loi": "Plain recursion <code>f(i) = f(i+1) + f(i+2)</code>: exponential (and a million deep).|||Đệ quy trần <code>f(i) = f(i+1) + f(i+2)</code>: hàm mũ (và sâu một triệu tầng)."
+        },
+        {
+          "loi": "Comparing the two-digit piece as a string (<code>\"3\" &lt; \"26\"</code> is false but <code>\"100\" &lt; \"26\"</code> is true).|||So mảnh hai chữ số dạng chuỗi (<code>\"3\" &lt; \"26\"</code> là sai nhưng <code>\"100\" &lt; \"26\"</code> lại đúng)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "decode",
+          "vi": "giải mã"
+        },
+        {
+          "en": "prefix state",
+          "vi": "trạng thái tiền tố"
+        },
+        {
+          "en": "leading zero",
+          "vi": "số 0 đứng đầu"
+        },
+        {
+          "en": "modulo",
+          "vi": "lấy dư"
+        }
+      ]
+    },
+    {
+      "title": "Campus game tokens: pay exactly with the fewest tokens",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "1D dynamic programming",
+        "coin change",
+        "greedy counterexample"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The campus arcade uses tokens of the values in <code>notes</code> (distinct, unlimited supply) — and the values are odd, like 1, 3 and 4. A game costs <code>amount</code>; pay exactly with as few tokens as possible.</p>\n<p>Write <code>fewestNotes(notes, amount)</code> returning the minimum number of tokens, or <code>-1</code> if the amount cannot be paid exactly. <code>amount = 0</code> needs 0 tokens.</p>\n<p>Equivalent LeetCode pattern: <i>Coin Change</i>. \"Biggest token first\" fails here (6 = 4 + 1 + 1 uses 3, but 3 + 3 uses 2) — lesson 9.5 shows why. Large check: amount 100 000.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Khu trò chơi trong trường dùng token có giá trị trong <code>notes</code> (không trùng, không giới hạn số lượng) — và các giá trị khá lạ, như 1, 3 và 4. Một lượt chơi giá <code>amount</code>; trả đúng bằng ít token nhất.</p>\n<p>Viết <code>fewestNotes(notes, amount)</code> trả về số token ít nhất, hoặc <code>-1</code> nếu không trả đúng được. <code>amount = 0</code> cần 0 token.</p>\n<p>Tương đương dạng LeetCode: <i>Coin Change</i>. \"Token lớn nhất trước\" sai ở đây (6 = 4 + 1 + 1 dùng 3, nhưng 3 + 3 chỉ dùng 2) — bài 9.5 giải thích vì sao. Kiểm lớn: số tiền 100 000.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "notes — distinct positive integers; amount ≥ 0.|||notes — số nguyên dương không trùng; amount ≥ 0.",
+      "outputSpec": "number — minimum tokens, or -1.|||number — số token ít nhất, hoặc -1.",
+      "constraints": "1 ≤ notes.length ≤ 12; 1 ≤ notes[i] ≤ 10 000; 0 ≤ amount ≤ 100 000.\nTarget O(amount · notes).|||1 ≤ notes.length ≤ 12; 1 ≤ notes[i] ≤ 10 000; 0 ≤ amount ≤ 100 000.\nMục tiêu O(amount · notes).",
+      "examplesJson": [
+        {
+          "input": "fewestNotes([1,3,4], 6)",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "State: <code>best[a]</code> = fewest tokens for amount a. The last token is some c ≤ a, so <code>best[a] = 1 + min best[a − c]</code>.|||Trạng thái: <code>best[a]</code> = ít token nhất cho số tiền a. Token cuối là một c ≤ a, nên <code>best[a] = 1 + min best[a − c]</code>.",
+        "Fill a = 1 … amount in order with \"infinity\" for unreachable amounts; return −1 if <code>best[amount]</code> stays infinite.|||Điền a = 1 … amount theo thứ tự với \"vô cực\" cho số tiền không đạt được; trả −1 nếu <code>best[amount]</code> vẫn vô cực."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * notes: number[] (distinct token values, unlimited), amount: number\n * returns the fewest tokens summing exactly to amount, or -1\n */\nfunction fewestNotes(notes, amount) {\n  // Write your solution here\n  return -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — best[a] = 1 + min best[a - c] over token values c, filled for a = 1..amount.\nfunction fewestNotes(notes, amount) {\n  var INF = 1e9, best = new Array(amount + 1).fill(INF);\n  best[0] = 0;\n  for (var a = 1; a <= amount; a++) {\n    for (var j = 0; j < notes.length; j++) {\n      var c = notes[j];\n      if (c <= a && best[a - c] + 1 < best[a]) best[a] = best[a - c] + 1; // the LAST note handed over is c\n    }\n  }\n  return best[amount] >= INF ? -1 : best[amount];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Any optimal payment of a ends with some token c, and the rest is a payment of a − c, which must itself be optimal (otherwise improve it). So best[a] = 1 + min over c of best[a − c], with best[0] = 0 and unreachable amounts infinite. Increasing a guarantees every best[a − c] is ready. O(amount · notes) = 1.2·10⁶ steps for the big check; memory O(amount).</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi cách trả tối ưu cho a đều kết thúc bằng một token c, phần còn lại là một cách trả a − c, mà bản thân nó phải tối ưu (không thì cải thiện được). Vậy best[a] = 1 + min theo c của best[a − c], với best[0] = 0 và số tiền không đạt được là vô cực. a tăng dần bảo đảm mọi best[a − c] đã sẵn. O(amount · notes) = 1,2·10⁶ bước ở kiểm lớn; bộ nhớ O(amount).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "3 + 3 ⇒ 2 (greedy says 3)",
+              "vi": "3 + 3 ⇒ 2 (tham lam ra 3)"
+            },
+            "goi": "fewestNotes([1,3,4], 6)",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  1,
+                  3,
+                  4
+                ],
+                6
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Odd amount with 2s ⇒ -1",
+              "vi": "Số lẻ với token 2 ⇒ -1"
+            },
+            "goi": "fewestNotes([2], 3)",
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  2
+                ],
+                3
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nothing to pay ⇒ 0",
+              "vi": "Không phải trả ⇒ 0"
+            },
+            "goi": "fewestNotes([5,10], 0)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  5,
+                  10
+                ],
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "fewestNotes([1,2,5], 11)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  5
+                ],
+                11
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "fewestNotes([7], 7)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ],
+                7
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Unreachable ⇒ -1",
+              "vi": "Không trả được ⇒ -1"
+            },
+            "goi": "fewestNotes([3,7], 11)",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  7
+                ],
+                11
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "6 + 5 ⇒ 2",
+              "vi": "6 + 5 ⇒ 2"
+            },
+            "goi": "fewestNotes([9,6,5,1], 11)",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9,
+                  6,
+                  5,
+                  1
+                ],
+                11
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "fewestNotes([2,5], 23)",
+            "mongDoi": 7,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  5
+                ],
+                23
+              ],
+              "mong": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "fewestNotes([1,4,6,9], 30)",
+            "mongDoi": 4,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  4,
+                  6,
+                  9
+                ],
+                30
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: amount 100 000 with 12 token values (plain recursion ⇒ exponential)",
+              "vi": "Hiệu năng: số tiền 100 000 với 12 mệnh giá (đệ quy trần ⇒ hàm mũ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar c = [7, 13, 29, 31, 101, 211, 503, 997, 1009, 2003, 4999, 9973]; return [fewestNotes(c, 100000), fewestNotes([3, 7, 11], 99999), fewestNotes([1000, 2000], 99999)];\n})()",
+            "mongDoi": [
+              16,
+              9093,
+              -1
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fewestNotes",
+          "kieu": "(int[] notes, int amount) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int fewestNotes(int[] notes, int amount) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fewestNotes(self, notes: List[int], amount: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Greedy largest token first: 6 with [1, 3, 4] gives 3 tokens, the optimum is 2.|||Tham lam token lớn nhất trước: 6 với [1, 3, 4] cho 3 token, tối ưu là 2."
+        },
+        {
+          "loi": "Plain recursion over the last token without memo: exponential in the amount.|||Đệ quy trần theo token cuối không nhớ: hàm mũ theo số tiền."
+        },
+        {
+          "loi": "Initialising unreachable amounts with 0 or <code>amount</code>: the minimum then picks up impossible values.|||Khởi tạo số tiền không đạt được bằng 0 hoặc <code>amount</code>: phép min nhặt nhầm giá trị không thể."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "coin change",
+          "vi": "đổi tiền"
+        },
+        {
+          "en": "unbounded",
+          "vi": "không giới hạn số lượng"
+        },
+        {
+          "en": "infinity sentinel",
+          "vi": "giá trị canh vô cực"
+        },
+        {
+          "en": "optimal substructure",
+          "vi": "cấu trúc con tối ưu"
+        }
+      ]
+    },
+    {
+      "title": "Session log repair: the longest well-formed stretch",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "1D dynamic programming",
+        "ending-here state",
+        "parentheses"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A study-timer app logs <code>(</code> when a session opens and <code>)</code> when it closes; a crash corrupted the log <code>s</code>. The engineers want the length of the longest <b>contiguous</b> stretch of the log that is well-formed on its own (every <code>)</code> closes an earlier <code>(</code> inside the stretch, and everything opened is closed).</p>\n<p>Write <code>longestBalanced(s)</code> returning that length (0 if none).</p>\n<p>Equivalent LeetCode pattern: <i>Longest Valid Parentheses</i>. State \"ending here\": <code>dp[i]</code> = length of the longest well-formed stretch ending exactly at i. Large check: 600 000 characters, including a long nested block — checking every start position is O(n²).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>App hẹn giờ học ghi <code>(</code> khi mở một phiên và <code>)</code> khi đóng; một lần sập làm hỏng nhật ký <code>s</code>. Kỹ sư muốn độ dài đoạn <b>liên tiếp</b> dài nhất của nhật ký mà tự thân hợp lệ (mọi <code>)</code> đóng một <code>(</code> mở trước đó trong đoạn, và mọi thứ mở đều được đóng).</p>\n<p>Viết <code>longestBalanced(s)</code> trả về độ dài đó (0 nếu không có).</p>\n<p>Tương đương dạng LeetCode: <i>Longest Valid Parentheses</i>. Trạng thái \"kết thúc tại đây\": <code>dp[i]</code> = độ dài đoạn hợp lệ dài nhất kết thúc đúng tại i. Kiểm lớn: 600 000 ký tự, có một khối lồng rất dài — xét mọi vị trí bắt đầu là O(n²).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "s — string of \"(\" and \")\".|||s — chuỗi gồm \"(\" và \")\".",
+      "outputSpec": "number — the longest valid length.|||number — độ dài hợp lệ dài nhất.",
+      "constraints": "0 ≤ s.length ≤ 600 000.\nTarget O(n).|||0 ≤ s.length ≤ 600 000.\nMục tiêu O(n).",
+      "examplesJson": [
+        {
+          "input": "longestBalanced(\"(()\")",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "A valid stretch ends with <code>)</code>. If <code>s[i−1] = (</code>, then <code>dp[i] = dp[i−2] + 2</code> — a pair glued after whatever ended at i−2.|||Đoạn hợp lệ kết thúc bằng <code>)</code>. Nếu <code>s[i−1] = (</code> thì <code>dp[i] = dp[i−2] + 2</code> — một cặp dán sau đoạn kết thúc tại i−2.",
+        "If <code>s[i−1] = )</code>, skip the block ending at i−1: look at <code>j = i − dp[i−1] − 1</code>. If <code>s[j] = (</code>, it matches s[i]: <code>dp[i] = dp[i−1] + 2 + dp[j−1]</code> (glue the stretch that ends right before j).|||Nếu <code>s[i−1] = )</code>, bỏ qua khối kết thúc tại i−1: xét <code>j = i − dp[i−1] − 1</code>. Nếu <code>s[j] = (</code>, nó khớp với s[i]: <code>dp[i] = dp[i−1] + 2 + dp[j−1]</code> (dán đoạn kết thúc ngay trước j).",
+        "(An equally good O(n) alternative keeps a stack of indices with a \"last unmatched\" sentinel.)|||(Cách O(n) khác cũng tốt: ngăn xếp chỉ số với một lính canh \"vị trí không khớp cuối cùng\".)"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * s: string of '(' and ')'\n * returns the length of the longest contiguous well-formed substring\n */\nfunction longestBalanced(s) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — dp[i] = longest valid segment ending at i, glueing the block before the matching \"(\".\nfunction longestBalanced(s) {\n  var n = s.length, best = 0, dp = new Int32Array(n); // dp[i] = length of the longest valid segment ENDING at i\n  for (var i = 1; i < n; i++) {\n    if (s.charCodeAt(i) !== 41) continue; // only ')' can end a valid segment\n    if (s.charCodeAt(i - 1) === 40) dp[i] = (i >= 2 ? dp[i - 2] : 0) + 2; // \"...()\"\n    else {\n      var j = i - dp[i - 1] - 1; // the char just before the valid block that ends at i-1\n      if (j >= 0 && s.charCodeAt(j) === 40) dp[i] = dp[i - 1] + 2 + (j >= 1 ? dp[j - 1] : 0); // \"( block )\" + whatever ends before it\n    }\n    if (dp[i] > best) best = dp[i];\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>dp[i] is defined for segments ending exactly at i, so the answer is max dp[i]. A valid segment ending in \")\" either ends with \"()\" (then it is that pair plus the valid segment ending at i−2, possibly empty) or ends with \")\" closing a \"(\" at j that wraps the maximal valid block ending at i−1 — maximal because any longer valid block would also be wrapped. Preceding valid text that ends at j−1 is glued on. Each i is O(1): O(n) time, O(n) memory (Int32Array).</p>",
+      "solutionExplanationHtmlVi": "<p>dp[i] định nghĩa cho các đoạn kết thúc đúng tại i, nên đáp án là max dp[i]. Một đoạn hợp lệ kết thúc bằng \")\" hoặc kết thúc bằng \"()\" (khi đó là cặp đó cộng đoạn hợp lệ kết thúc tại i−2, có thể rỗng), hoặc kết thúc bằng \")\" đóng một \"(\" ở j bao lấy khối hợp lệ lớn nhất kết thúc tại i−1 — lớn nhất vì mọi khối hợp lệ dài hơn cũng sẽ bị bao. Đoạn hợp lệ đứng trước kết thúc tại j−1 được dán thêm. Mỗi i O(1): O(n) thời gian, O(n) bộ nhớ (Int32Array).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "\"()\" ⇒ 2",
+              "vi": "\"()\" ⇒ 2"
+            },
+            "goi": "longestBalanced(\"(()\")",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "(()"
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "\"()()\" ⇒ 4",
+              "vi": "\"()()\" ⇒ 4"
+            },
+            "goi": "longestBalanced(\")()())\")",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                ")()())"
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Empty ⇒ 0",
+              "vi": "Rỗng ⇒ 0"
+            },
+            "goi": "longestBalanced(\"\")",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                ""
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Glue the block before ⇒ 6",
+              "vi": "Dán khối phía trước ⇒ 6"
+            },
+            "goi": "longestBalanced(\"()(())\")",
+            "mongDoi": 6,
+            "an": true,
+            "du": {
+              "args": [
+                "()(())"
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two pairs, not contiguous ⇒ 2",
+              "vi": "Hai cặp, không liên tiếp ⇒ 2"
+            },
+            "goi": "longestBalanced(\"()(()\")",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                "()(()"
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "longestBalanced(\"))))((((\")",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                "))))(((("
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "longestBalanced(\"((()))())(\")",
+            "mongDoi": 8,
+            "an": true,
+            "du": {
+              "args": [
+                "((()))())("
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "longestBalanced(\")(((((()())()()))()(()))(\")",
+            "mongDoi": 22,
+            "an": true,
+            "du": {
+              "args": [
+                ")(((((()())()()))()(()))("
+              ],
+              "mong": 22
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "longestBalanced(\"()\")",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                "()"
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 600 000 characters — a 300 000-deep nested block plus random noise (every-start scan ⇒ O(n²))",
+              "vi": "Hiệu năng: 600 000 ký tự — một khối lồng sâu 300 000 cộng nhiễu ngẫu nhiên (quét mọi điểm đầu ⇒ O(n²))"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 150000; i++) a.push(\"(\"); for (var j = 0; j < 150000; j++) a.push(\")\"); for (var k = 0; k < 300000; k++) a.push(R(2) ? \"(\" : \")\"); a.splice(R(1000), 0, \")\"); var s = a.join(\"\"); return [longestBalanced(s), longestBalanced(s.slice(300000))];\n})()",
+            "mongDoi": [
+              300000,
+              71906
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestBalanced",
+          "kieu": "(string s) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestBalanced(String s) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestBalanced(self, s: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting all matched pairs in the whole string: <code>\"()(()\"</code> has 2 matched pairs but the longest contiguous valid stretch is 2, not 4.|||Đếm mọi cặp khớp trong cả chuỗi: <code>\"()(()\"</code> có 2 cặp khớp nhưng đoạn liên tiếp hợp lệ dài nhất là 2, không phải 4."
+        },
+        {
+          "loi": "Forgetting to glue <code>dp[j − 1]</code>: <code>\"()(())\"</code> gives 4 instead of 6.|||Quên dán <code>dp[j − 1]</code>: <code>\"()(())\"</code> cho 4 thay vì 6."
+        },
+        {
+          "loi": "Trying every start position with a counter: O(n²) on long nested blocks.|||Thử mọi vị trí bắt đầu với một bộ đếm: O(n²) trên khối lồng dài."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "well-formed",
+          "vi": "hợp lệ / cân bằng"
+        },
+        {
+          "en": "contiguous",
+          "vi": "liên tiếp"
+        },
+        {
+          "en": "ending here",
+          "vi": "kết thúc tại đây"
+        },
+        {
+          "en": "sentinel",
+          "vi": "lính canh"
         }
       ]
     }

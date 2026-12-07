@@ -54,7 +54,7 @@ function fastestLaps(times, k) {
   return out.reverse();               // … so reverse for ascending order
 }
 const D1 = bai({
-  ten: 'Go-kart club: the k fastest lap times', kho: 'EASY', phut: 15, ham: 'fastestLaps',
+  ten: 'Go-kart club: the k fastest lap times', kho: 'EASY', phut: 15, ham: 'fastestLaps', kieu: '(int[] times, int k) -> int[]',
   en: `<p>The FPTU go-kart club logs every lap time (in milliseconds) of a race day in <code>times</code>. The leaderboard screen shows the <code>k</code> fastest laps, fastest first.</p>
 <p>Write <code>fastestLaps(times, k)</code> returning the <code>k</code> smallest values in ascending order (duplicates are separate laps and are kept). If there are fewer than <code>k</code> laps, return them all, sorted. <b>Do not modify</b> <code>times</code> — the timing system still uses it.</p>${GHI_HEAP.en}`,
   vi: `<p>Câu lạc bộ go-kart FPTU ghi mọi thời gian vòng chạy (mili giây) của một ngày đua vào <code>times</code>. Màn hình bảng xếp hạng hiện <code>k</code> vòng nhanh nhất, nhanh nhất trước.</p>
@@ -117,7 +117,7 @@ function mergeLogsCost(sizes) {
   return cost;
 }
 const D2 = bai({
-  ten: 'Log rotation: merge all log files at minimum cost', kho: 'MEDIUM', phut: 20, ham: 'mergeLogsCost',
+  ten: 'Log rotation: merge all log files at minimum cost', kho: 'MEDIUM', phut: 20, ham: 'mergeLogsCost', kieu: '(int[] sizes) -> long',
   en: `<p>Every night the server keeps one log file per service, with sizes <code>sizes</code> (MB). The archiver can only merge <b>two files at a time</b>, and merging files of sizes <code>a</code> and <code>b</code> costs <code>a + b</code> (it reads both and writes the result, which is a file of size <code>a + b</code>). Files can be merged in any order until one file is left.</p>
 <p>Write <code>mergeLogsCost(sizes)</code> returning the minimum total cost. Zero or one file costs <code>0</code>.</p>${GHI_HEAP.en}`,
   vi: `<p>Mỗi đêm máy chủ giữ một tệp log cho mỗi dịch vụ, kích thước <code>sizes</code> (MB). Bộ lưu trữ chỉ gộp được <b>hai tệp một lúc</b>, và gộp hai tệp cỡ <code>a</code> và <code>b</code> tốn <code>a + b</code> (đọc cả hai và ghi kết quả là một tệp cỡ <code>a + b</code>). Có thể gộp theo thứ tự bất kỳ cho tới khi còn một tệp.</p>
@@ -234,4 +234,216 @@ function helpDeskOrder(tickets) {
   ],
 });
 
-export default mod('dsa-6-1-heap', '6.1 Heaps and priority queues: top-k, greedy merging, scheduling', [D1, D2, D3]);
+/* ── 4 (đợt 2). Phần tử lớn thứ k trên luồng — min-heap cỡ k ── */
+function leaderboardKth(scores, k) {
+  var h = []; // min-heap holding the k largest scores seen so far; h[0] is the k-th largest
+  function up(i) { while (i > 0) { var p = (i - 1) >> 1; if (h[p] <= h[i]) break; var t = h[p]; h[p] = h[i]; h[i] = t; i = p; } }
+  function down(i) {
+    for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < h.length && h[l] < h[m]) m = l; if (r < h.length && h[r] < h[m]) m = r; if (m === i) return; var t = h[m]; h[m] = h[i]; h[i] = t; i = m; }
+  }
+  var out = [];
+  for (var i = 0; i < scores.length; i++) {
+    var s = scores[i];
+    if (h.length < k) { h.push(s); up(h.length - 1); }
+    else if (s > h[0]) { h[0] = s; down(0); } // the new score beats the current k-th ⇒ it replaces the smallest of the top k
+    out.push(h.length === k ? h[0] : -1);
+  }
+  return out;
+}
+const D4 = bai({
+  ten: 'Hackathon live board: the k-th best score after every submission', kho: 'EASY', phut: 20, ham: 'leaderboardKth',
+  kieu: '(int[] scores, int k) -> int[]',
+  en: `<p>During the FPT hackathon, scores arrive one submission at a time (<code>scores</code>, in arrival order). The live board shows the score of the team currently in <b>k-th place</b> — the cut-off for the final round. Ties count separately (two teams with 90 take two places).</p>
+<p>Write <code>leaderboardKth(scores, k)</code> returning an array with one entry per submission: the k-th largest score among the submissions so far, or <code>-1</code> while fewer than k have arrived.</p>
+<p>Equivalent LeetCode pattern: <i>Kth Largest Element in a Stream</i>. Large check: 200 000 submissions with k = 1 000 — sorting after every submission is far too slow; keep a <b>min-heap of size k</b>.</p>`,
+  vi: `<p>Trong hackathon FPT, điểm đến lần lượt theo từng bài nộp (<code>scores</code>, theo thứ tự đến). Bảng trực tiếp hiện điểm của đội đang đứng <b>thứ k</b> — ngưỡng vào chung kết. Điểm bằng nhau tính riêng (hai đội 90 điểm chiếm hai vị trí).</p>
+<p>Viết <code>leaderboardKth(scores, k)</code> trả về mảng mỗi bài nộp một phần tử: điểm lớn thứ k trong các bài đã nộp tới lúc đó, hoặc <code>-1</code> khi chưa đủ k bài.</p>
+<p>Tương đương dạng LeetCode: <i>Kth Largest Element in a Stream</i>. Kiểm lớn: 200 000 bài nộp với k = 1 000 — sắp lại sau mỗi bài là quá chậm; hãy giữ một <b>min-heap cỡ k</b>.</p>`,
+  dauVao: ['scores — array of integers (arrival order); k ≥ 1.', 'scores — mảng số nguyên (thứ tự đến); k ≥ 1.'],
+  dauRa: ['number[] — same length as scores.', 'number[] — cùng độ dài với scores.'],
+  rangBuoc: [['0 ≤ n ≤ 200 000; 1 ≤ k ≤ 10 000; 0 ≤ scores[i] ≤ 10⁹.', '0 ≤ n ≤ 200 000; 1 ≤ k ≤ 10 000; 0 ≤ scores[i] ≤ 10⁹.'], ['Target O(n log k).', 'Mục tiêu O(n log k).']],
+  goiY: [
+    ['Keep only the k largest scores so far. Among them, the SMALLEST one is the k-th largest overall — so store them in a min-heap.', 'Chỉ giữ k điểm lớn nhất tới giờ. Trong số đó, điểm NHỎ NHẤT là điểm lớn thứ k của tất cả — nên cất chúng trong min-heap.'],
+    ['New score: if the heap has fewer than k items, push; else if it beats the heap top, replace the top and sift down. The answer is the top once the heap holds k.', 'Điểm mới: nếu heap chưa đủ k phần tử thì đẩy vào; không thì nếu nó lớn hơn đỉnh heap, thay đỉnh rồi đẩy xuống. Đáp án là đỉnh khi heap đã đủ k.'],
+  ],
+  loi: [
+    ['Sorting all scores after every submission: O(n² log n).', 'Sắp lại mọi điểm sau mỗi bài nộp: O(n² log n).'],
+    ['Sorting with the default <code>sort()</code>: 100 is placed before 99 because it compares as strings.', 'Sắp bằng <code>sort()</code> mặc định: 100 bị xếp trước 99 vì so dạng chuỗi.'],
+    ['Using a max-heap of everything and popping k times per submission: O(n · k log n).', 'Dùng max-heap chứa tất cả rồi lấy ra k lần mỗi bài: O(n · k log n).'],
+  ],
+  gt: ['Invariant: the heap holds exactly the min(k, seen) largest scores so far. A new score smaller than or equal to the top cannot enter the top k (ties: the existing equal score already occupies that place, and the value of the k-th place is unchanged either way). A larger one enters and evicts the current k-th. With the invariant, the heap minimum is the k-th largest. Each step is O(log k): 200 000 · log₂ 1 000 ≈ 2·10⁶ operations. Memory O(k) plus the output.', 'Bất biến: heap giữ đúng min(k, số đã thấy) điểm lớn nhất tới giờ. Điểm mới nhỏ hơn hoặc bằng đỉnh không thể vào top k (khi hoà, điểm bằng nó đã chiếm chỗ đó, và giá trị của vị trí thứ k không đổi dù theo cách nào). Điểm lớn hơn thì vào và đẩy điểm thứ k hiện tại ra. Với bất biến này, phần tử nhỏ nhất của heap là điểm lớn thứ k. Mỗi bước O(log k): 200 000 · log₂ 1 000 ≈ 2·10⁶ thao tác. Bộ nhớ O(k) cộng đầu ra.'],
+  kn: ['heap', 'top-k', 'streaming'],
+  tns: [tn('min-heap', 'heap nhỏ nhất'), tn('stream', 'luồng dữ liệu'), tn('top-k', 'k phần tử lớn nhất'), tn('sift down', 'đẩy xuống')],
+  dau: `/**
+ * scores: number[] in arrival order, k: number
+ * returns, after each submission, the k-th largest score so far (or -1 if fewer than k)
+ */
+function leaderboardKth(scores, k) {
+  // Write your solution here
+  return scores.map(function () { return -1; });
+}
+`,
+  giai: '// Reference solution — min-heap holding the k largest scores; its top is the k-th largest.\n' + nguon(leaderboardKth),
+  cases: [
+    { args: [[40, 70, 50, 90, 60, 30], 3], moTa: ['-1, -1, 40, 50, 60, 60', '-1, -1, 40, 50, 60, 60'] },
+    { args: [[5, 5, 5], 2], moTa: ['Ties take separate places', 'Điểm hoà chiếm vị trí riêng'] },
+    { args: [[100, 99, 9], 1], moTa: ['k = 1 ⇒ running maximum (numeric order!)', 'k = 1 ⇒ max đang chạy (so theo số!)'] },
+    { args: [[], 2], an: true },
+    { args: [[1, 2], 3], an: true, moTa: ['Never enough submissions', 'Không bao giờ đủ bài'] },
+    { args: [[3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5], 4], an: true },
+    { args: [[10, 9, 8, 7, 6, 5], 2], an: true },
+    { args: [[0, 1000000000, 0, 1000000000], 2], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 submissions, k = 1 000 (sorting after each one ⇒ times out)', 'Hiệu năng: 200 000 bài nộp, k = 1 000 (sắp lại sau mỗi bài ⇒ hết giờ)'],
+    than: 'var s = []; for (var i = 0; i < 200000; i++) s.push(R(1000000001)); var r = leaderboardKth(s, 1000), t = 0; for (var j = 0; j < r.length; j += 97) t += r[j]; return [t, r[999], r[r.length - 1]];',
+  }],
+  saiMau: [
+    { ten: ['Sort everything after every submission', 'Sắp tất cả sau mỗi bài nộp'], chiHieuNang: true, ma: 'function leaderboardKth(scores, k) {\n  var seen = [], out = [];\n  for (var s of scores) { seen.push(s); seen.sort(function (a, b) { return b - a; }); out.push(seen.length >= k ? seen[k - 1] : -1); }\n  return out;\n}\n' },
+    { ten: ['Default (string) sort', 'Sắp mặc định (theo chuỗi)'], ma: 'function leaderboardKth(scores, k) {\n  var seen = [], out = [];\n  for (var s of scores) { seen.push(s); var c = seen.slice().sort().reverse(); out.push(c.length >= k ? c[k - 1] : -1); }\n  return out;\n}\n' },
+  ],
+});
+
+/* ── 5 (đợt 2). k thẻ phổ biến nhất — đếm bằng Map, hoà thì theo bảng chữ cái ── */
+function topKFrequentTags(tags, k) {
+  var cnt = new Map();
+  for (var i = 0; i < tags.length; i++) cnt.set(tags[i], (cnt.get(tags[i]) || 0) + 1);
+  var entries = Array.from(cnt.entries());
+  entries.sort(function (a, b) { // more frequent first; equal counts ⇒ alphabetical (code-unit order)
+    if (a[1] !== b[1]) return b[1] - a[1];
+    return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;
+  });
+  var out = [];
+  for (var j = 0; j < k && j < entries.length; j++) out.push(entries[j][0]);
+  return out;
+}
+const D5 = bai({
+  ten: 'Campus forum: the k most used hashtags this week', kho: 'MEDIUM', phut: 20, ham: 'topKFrequentTags',
+  kieu: '(string[] tags, int k) -> string[]',
+  en: `<p>The student forum logs every hashtag used this week in <code>tags</code> (lowercase strings, with repeats). The homepage shows the <code>k</code> most used tags, most used first; tags used equally often are shown in alphabetical order (plain string comparison).</p>
+<p>Write <code>topKFrequentTags(tags, k)</code>. If there are fewer than k distinct tags, return them all.</p>
+<p>Equivalent LeetCode pattern: <i>Top K Frequent Words</i>. Count with a <code>Map</code> in one pass; then either sort the distinct tags or keep a heap of size k. Large check: 200 000 uses of 50 000 different tags — counting each distinct tag with <code>filter</code> is O(n · m).</p>`,
+  vi: `<p>Diễn đàn sinh viên ghi lại mọi hashtag được dùng trong tuần vào <code>tags</code> (chuỗi chữ thường, có lặp). Trang chủ hiện <code>k</code> thẻ được dùng nhiều nhất, nhiều nhất trước; các thẻ dùng ngang nhau xếp theo bảng chữ cái (so chuỗi thường).</p>
+<p>Viết <code>topKFrequentTags(tags, k)</code>. Nếu có ít hơn k thẻ khác nhau, trả hết.</p>
+<p>Tương đương dạng LeetCode: <i>Top K Frequent Words</i>. Đếm bằng <code>Map</code> trong một lượt; rồi hoặc sắp các thẻ khác nhau, hoặc giữ heap cỡ k. Kiểm lớn: 200 000 lần dùng của 50 000 thẻ khác nhau — đếm từng thẻ bằng <code>filter</code> là O(n · m).</p>`,
+  dauVao: ['tags — array of lowercase strings; k ≥ 1.', 'tags — mảng chuỗi chữ thường; k ≥ 1.'],
+  dauRa: ['string[] — up to k tags in the required order.', 'string[] — tối đa k thẻ theo đúng thứ tự.'],
+  rangBuoc: [['0 ≤ n ≤ 200 000; 1 ≤ k ≤ 1 000.', '0 ≤ n ≤ 200 000; 1 ≤ k ≤ 1 000.'], ['Target O(n + m log m) (m = distinct tags) or O(n + m log k).', 'Mục tiêu O(n + m log m) (m = số thẻ khác nhau) hoặc O(n + m log k).']],
+  goiY: [
+    ['One pass with a Map: tag → count.', 'Một lượt với Map: thẻ → số lần.'],
+    ['Order the distinct tags by (count descending, tag ascending) and take the first k. Make the comparator return a number for both keys.', 'Xếp các thẻ khác nhau theo (số lần giảm, thẻ tăng) rồi lấy k cái đầu. Hàm so sánh phải trả số cho cả hai khoá.'],
+  ],
+  loi: [
+    ['Ties left in first-appearance order: the spec asks for alphabetical order.', 'Để thẻ hoà theo thứ tự xuất hiện đầu: đề yêu cầu theo bảng chữ cái.'],
+    ['Counting each distinct tag with <code>tags.filter(...)</code>: O(n) per tag.', 'Đếm từng thẻ khác nhau bằng <code>tags.filter(...)</code>: O(n) mỗi thẻ.'],
+    ['Comparator <code>a[0] &gt; b[0]</code> returning a boolean: <code>sort</code> needs a negative / zero / positive number.', 'Hàm so sánh <code>a[0] &gt; b[0]</code> trả boolean: <code>sort</code> cần số âm / không / dương.'],
+  ],
+  gt: ['Counting is O(n) with a Map. Sorting the m distinct tags by the composite key gives exactly the required order, and the first k entries are the answer; total O(n + m log m). (A heap of size k ordered by the reverse key gives O(n + m log k), useful when m is huge and k small.) Memory O(m).', 'Đếm là O(n) với Map. Sắp m thẻ khác nhau theo khoá ghép cho đúng thứ tự yêu cầu, và k phần tử đầu là đáp án; tổng O(n + m log m). (Heap cỡ k theo khoá đảo cho O(n + m log k), có ích khi m rất lớn và k nhỏ.) Bộ nhớ O(m).'],
+  kn: ['hash map counting', 'top-k', 'custom comparator'],
+  tns: [tn('frequency', 'tần suất'), tn('comparator', 'hàm so sánh'), tn('tie-break', 'luật phân xử khi hoà'), tn('top-k', 'k phần tử đứng đầu')],
+  dau: `/**
+ * tags: string[], k: number
+ * returns the k most frequent tags (ties alphabetically)
+ */
+function topKFrequentTags(tags, k) {
+  // Write your solution here
+  return tags.slice(0, k);
+}
+`,
+  giai: '// Reference solution — count with a Map, sort distinct tags by (count desc, tag asc), take k.\n' + nguon(topKFrequentTags),
+  cases: [
+    { args: [['ai', 'exam', 'ai', 'lab', 'exam', 'ai'], 2], moTa: ['ai ×3, exam ×2', 'ai ×3, exam ×2'] },
+    { args: [['lab', 'ai', 'exam'], 2], moTa: ['All tied ⇒ alphabetical: ai, exam', 'Hoà hết ⇒ theo chữ cái: ai, exam'] },
+    { args: [['x'], 5], moTa: ['Fewer distinct tags than k', 'Ít thẻ hơn k'] },
+    { args: [[], 3], an: true },
+    { args: [['b', 'a', 'b', 'a', 'c'], 3], an: true },
+    { args: [['zoom', 'zoo', 'zoom', 'zoo', 'z'], 2], an: true, moTa: ['Prefix ties: "zoo" < "zoom"', 'Hoà có tiền tố: "zoo" < "zoom"'] },
+    { args: [['a', 'b', 'c', 'd', 'e', 'f', 'g', 'a', 'g', 'g'], 1], an: true },
+    { args: [['dev', 'Dev', 'dev'], 2], an: true, moTa: ['Case-sensitive: "Dev" < "dev"', 'Phân biệt hoa thường: "Dev" < "dev"'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 uses of 50 000 tags (counting each distinct tag with filter ⇒ 10¹⁰ steps)', 'Hiệu năng: 200 000 lần dùng của 50 000 thẻ (đếm từng thẻ bằng filter ⇒ 10¹⁰ bước)'],
+    than: 'var t = []; for (var i = 0; i < 200000; i++) { var x = R(50000); t.push("t" + (R(4) ? x : x % 300)); } return topKFrequentTags(t, 10);',
+  }],
+  saiMau: [
+    { ten: ['Count each distinct tag with filter', 'Đếm từng thẻ bằng filter'], chiHieuNang: true, ma: 'function topKFrequentTags(tags, k) {\n  var uniq = Array.from(new Set(tags));\n  var e = uniq.map(function (u) { return [u, tags.filter(function (x) { return x === u; }).length]; });\n  e.sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });\n  return e.slice(0, k).map(function (x) { return x[0]; });\n}\n' },
+    { ten: ['Ties in first-appearance order', 'Hoà theo thứ tự xuất hiện'], ma: 'function topKFrequentTags(tags, k) {\n  var c = new Map(); for (var t of tags) c.set(t, (c.get(t) || 0) + 1);\n  return Array.from(c.entries()).sort(function (a, b) { return b[1] - a[1]; }).slice(0, k).map(function (x) { return x[0]; });\n}\n' },
+  ],
+});
+
+/* ── 6 (đợt 2). Vốn khởi nghiệp: chọn ≤ k dự án — mở khoá theo vốn, lấy lãi lớn nhất (sắp + max-heap) ── */
+function startupFund(k, capital, profits, needs) {
+  var n = profits.length, idx = [];
+  for (var i = 0; i < n; i++) idx.push(i);
+  idx.sort(function (a, b) { return needs[a] - needs[b]; }); // projects by required capital
+  var h = []; // max-heap of profits of projects we can already afford
+  function push(v) { h.push(v); var i = h.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (h[p] >= h[i]) break; var t = h[p]; h[p] = h[i]; h[i] = t; i = p; } }
+  function pop() {
+    var top = h[0], last = h.pop();
+    if (h.length) { h[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < h.length && h[l] > h[m]) m = l; if (r < h.length && h[r] > h[m]) m = r; if (m === i) break; var t = h[m]; h[m] = h[i]; h[i] = t; i = m; } }
+    return top;
+  }
+  var j = 0;
+  for (var round = 0; round < k; round++) {
+    while (j < n && needs[idx[j]] <= capital) { push(profits[idx[j]]); j++; } // unlock everything affordable now
+    if (!h.length) break;  // nothing affordable — more rounds cannot help
+    capital += pop();      // best affordable project; capital only grows, so unlocked projects stay unlocked
+  }
+  return capital;
+}
+const D6 = bai({
+  ten: 'Student start-up fund: pick projects to grow your capital', kho: 'HARD', phut: 35, ham: 'startupFund',
+  kieu: '(int k, long capital, int[] profits, int[] needs) -> long',
+  en: `<p>A student start-up has <code>capital</code> million đồng and time for at most <code>k</code> projects, done one after another. Project i can only be started if current capital is at least <code>needs[i]</code> (the money is not spent — it is a deposit), and when finished it adds <code>profits[i]</code> to the capital. Each project can be done once.</p>
+<p>Write <code>startupFund(k, capital, profits, needs)</code> returning the maximum final capital.</p>
+<p>Equivalent LeetCode pattern: <i>IPO</i>. Greedy with two structures: projects sorted by <code>needs</code> (to unlock them as capital grows) and a <b>max-heap</b> of the profits of unlocked projects. Large check: 100 000 projects with k = 100 000 — scanning all projects each round is O(n · k).</p>`,
+  vi: `<p>Một start-up sinh viên có <code>capital</code> triệu đồng và thời gian cho tối đa <code>k</code> dự án, làm lần lượt. Dự án i chỉ bắt đầu được nếu vốn hiện có ít nhất <code>needs[i]</code> (tiền không bị tiêu — chỉ là ký quỹ), và khi xong nó cộng <code>profits[i]</code> vào vốn. Mỗi dự án làm một lần.</p>
+<p>Viết <code>startupFund(k, capital, profits, needs)</code> trả về vốn cuối cùng lớn nhất.</p>
+<p>Tương đương dạng LeetCode: <i>IPO</i>. Tham lam với hai cấu trúc: dự án sắp theo <code>needs</code> (để mở khoá dần khi vốn tăng) và một <b>max-heap</b> lãi của các dự án đã mở khoá. Kiểm lớn: 100 000 dự án với k = 100 000 — quét mọi dự án mỗi vòng là O(n · k).</p>`,
+  dauVao: ['k ≥ 0; capital ≥ 0; profits, needs — arrays of equal length of non-negative integers.', 'k ≥ 0; capital ≥ 0; profits, needs — hai mảng cùng độ dài số nguyên không âm.'],
+  dauRa: ['number — maximum final capital.', 'number — vốn cuối lớn nhất.'],
+  rangBuoc: [['0 ≤ n, k ≤ 100 000; 0 ≤ profits[i] ≤ 10⁴; 0 ≤ needs[i], capital ≤ 10⁹.', '0 ≤ n, k ≤ 100 000; 0 ≤ profits[i] ≤ 10⁴; 0 ≤ needs[i], capital ≤ 10⁹.'], ['Target O(n log n). Do not modify the inputs.', 'Mục tiêu O(n log n). Không sửa đầu vào.']],
+  goiY: [
+    ['Profits are never negative, so among the projects you can afford right now, taking the most profitable one is never worse — it leaves you with the most capital for unlocking others.', 'Lãi không bao giờ âm, nên trong các dự án làm được ngay, chọn cái lãi nhất không bao giờ tệ hơn — nó để lại nhiều vốn nhất để mở khoá cái khác.'],
+    ['Sort project indices by need. Each round: move every newly affordable project into a max-heap of profits; pop the best. Stop early if the heap is empty.', 'Sắp chỉ số dự án theo vốn cần. Mỗi vòng: chuyển mọi dự án mới làm được vào max-heap lãi; lấy cái tốt nhất. Dừng sớm nếu heap rỗng.'],
+  ],
+  loi: [
+    ['Picking the most profitable project overall without checking you can afford it.', 'Chọn dự án lãi nhất trong tất cả mà không kiểm có đủ vốn không.'],
+    ['Picking the cheapest project first: a cheap but low-profit project wastes one of the k slots.', 'Chọn dự án cần ít vốn nhất trước: dự án rẻ mà lãi thấp làm phí một trong k lượt.'],
+    ['Re-scanning all projects every round for the best affordable one: O(n · k) = 10¹⁰ on the large check.', 'Mỗi vòng quét lại mọi dự án tìm cái làm được tốt nhất: O(n · k) = 10¹⁰ ở kiểm lớn.'],
+  ],
+  gt: ['Exchange argument: let P be the most profitable affordable project in some round. If an optimal plan does not take P now, swap its current choice with P — capital after this round is at least as large, so everything affordable later in the optimal plan remains affordable, and P (if the plan took it later) can be replaced by the displaced project. So greedy is optimal. Capital never decreases, so a project once unlocked stays unlocked — which is why the sorted pointer only moves forward. Sorting O(n log n), each project pushed/popped once: O((n + k) log n). Memory O(n).', 'Lập luận hoán đổi: gọi P là dự án lãi nhất làm được ở một vòng. Nếu một phương án tối ưu không chọn P lúc này, đổi lựa chọn hiện tại của nó lấy P — vốn sau vòng này ít nhất bằng, nên mọi thứ làm được về sau trong phương án tối ưu vẫn làm được, và P (nếu phương án chọn nó sau) được thay bằng dự án bị đổi ra. Vậy tham lam là tối ưu. Vốn không bao giờ giảm, nên dự án đã mở khoá luôn mở khoá — vì thế con trỏ trên danh sách đã sắp chỉ tiến lên. Sắp O(n log n), mỗi dự án vào/ra heap một lần: O((n + k) log n). Bộ nhớ O(n).'],
+  kn: ['greedy', 'max-heap', 'sorting + sweep'],
+  tns: [tn('max-heap', 'heap lớn nhất'), tn('unlock', 'mở khoá'), tn('exchange argument', 'lập luận hoán đổi'), tn('capital', 'vốn')],
+  dau: `/**
+ * k: max projects, capital: starting capital, profits: number[], needs: number[]
+ * returns the maximum capital after doing at most k projects
+ */
+function startupFund(k, capital, profits, needs) {
+  // Write your solution here
+  return capital;
+}
+`,
+  giai: '// Reference solution — sort by need, unlock into a max-heap of profits, take the best each round.\n' + nguon(startupFund),
+  cases: [
+    { args: [2, 0, [1, 2, 3], [0, 1, 1]], moTa: ['Do project 0 (+1), then project 2 (+3) ⇒ 4', 'Làm dự án 0 (+1), rồi dự án 2 (+3) ⇒ 4'] },
+    { args: [3, 0, [1, 2, 3], [0, 1, 2]], moTa: ['All three in order ⇒ 6', 'Cả ba theo thứ tự ⇒ 6'] },
+    { args: [5, 1, [10, 20], [5, 6]], moTa: ['Nothing affordable ⇒ stays 1', 'Không làm được gì ⇒ vẫn 1'] },
+    { args: [0, 7, [5], [0]], an: true, moTa: ['k = 0', 'k = 0'] },
+    { args: [3, 0, [], []], an: true },
+    { args: [1, 10, [1, 100, 5], [0, 10, 11]], an: true, moTa: ['Most profitable affordable, not the cheapest', 'Lãi nhất trong số làm được, không phải rẻ nhất'] },
+    { args: [2, 0, [100, 1], [1000, 0]], an: true, moTa: ['The big project stays locked', 'Dự án lớn vẫn bị khoá'] },
+    { args: [4, 2, [3, 1, 4, 1, 5, 9], [2, 0, 6, 1, 9, 20]], an: true },
+    { args: [10, 0, [0, 0, 1], [0, 0, 0]], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 100 000 projects, k = 100 000 (re-scanning each round ⇒ 10¹⁰ steps)', 'Hiệu năng: 100 000 dự án, k = 100 000 (quét lại mỗi vòng ⇒ 10¹⁰ bước)'],
+    than: 'var p = [], q = []; for (var i = 0; i < 100000; i++) { p.push(1 + R(10000)); q.push(R(500000000)); } return [startupFund(100000, 1, p, q), startupFund(50000, 1000000, p, q), p[0] + q[0]];',
+  }],
+  saiMau: [
+    { ten: ['Re-scan every project each round', 'Quét lại mọi dự án mỗi vòng'], chiHieuNang: true, ma: 'function startupFund(k, capital, profits, needs) {\n  var used = new Array(profits.length).fill(false);\n  for (var r = 0; r < k; r++) { var b = -1; for (var i = 0; i < profits.length; i++) if (!used[i] && needs[i] <= capital && (b < 0 || profits[i] > profits[b])) b = i; if (b < 0) break; used[b] = true; capital += profits[b]; }\n  return capital;\n}\n' },
+    { ten: ['Cheapest project first', 'Dự án rẻ nhất trước'], ma: 'function startupFund(k, capital, profits, needs) {\n  var idx = profits.map(function (_, i) { return i; }).sort(function (a, b) { return needs[a] - needs[b]; }), j = 0;\n  for (var r = 0; r < k && j < idx.length && needs[idx[j]] <= capital; r++) capital += profits[idx[j++]];\n  return capital;\n}\n' },
+  ],
+});
+
+export default mod('dsa-6-1-heap', '6.1 Heaps and priority queues: top-k, greedy merging, scheduling', [D1, D2, D3, D4, D5, D6]);

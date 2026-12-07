@@ -578,7 +578,22 @@
             "mongDoi": [
               1,
               3
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  1
+                ],
+                0
+              ],
+              "mong": [
+                1,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -589,7 +604,21 @@
             "mongDoi": [
               3,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  -1
+                ],
+                0
+              ],
+              "mong": [
+                3,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -600,7 +629,19 @@
             "mongDoi": [
               0,
               1
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  0
+                ],
+                0
+              ],
+              "mong": [
+                0,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -612,7 +653,19 @@
               1,
               0
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -1
+                ],
+                0
+              ],
+              "mong": [
+                1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -624,7 +677,23 @@
               0,
               5
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  0,
+                  1,
+                  4,
+                  2
+                ],
+                2
+              ],
+              "mong": [
+                0,
+                5
+              ]
+            }
           },
           {
             "moTa": {
@@ -636,7 +705,26 @@
               4,
               4
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  4
+                ],
+                0
+              ],
+              "mong": [
+                4,
+                4
+              ]
+            }
           },
           {
             "moTa": {
@@ -648,7 +736,24 @@
               2,
               3
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  2,
+                  3,
+                  4,
+                  5,
+                  3
+                ],
+                1
+              ],
+              "mong": [
+                2,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -660,7 +765,22 @@
               2,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  0,
+                  1,
+                  2
+                ],
+                3
+              ],
+              "mong": [
+                2,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -671,9 +791,25 @@
             "mongDoi": [
               142653,
               157347
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "redirectLoop",
+          "kieu": "(int[] next, int start) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] redirectLoop(int[] next, int start) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def redirectLoop(self, next: List[int], start: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

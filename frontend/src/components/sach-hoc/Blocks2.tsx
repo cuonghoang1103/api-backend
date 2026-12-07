@@ -35,6 +35,9 @@ const OnTapThe = dynamic(() => import('./nhat/OnTapThe'), { ssr: false, loading:
 // 🔁 Luyện câu 2 chiều + ✍️ giấy ô vuông viết tay (khoá Dekiru, 28/11/2026) — chunk riêng, chỉ tải khi mở mục.
 const LuyenCau = dynamic(() => import('./nhat/LuyenCau'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải bộ luyện câu…</div> });
 const GiayViet = dynamic(() => import('./nhat/GiayViet'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải giấy viết…</div> });
+// 🗂️ Ngân hàng câu luyện + 🤖🎤 Thi nói với AI (Kiểm tra Bài N, khoá Dekiru, 07/12/2026) — chunk riêng.
+const NganHang = dynamic(() => import('./nhat/NganHang'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải ngân hàng câu…</div> });
+const ThiNoiAi = dynamic(() => import('./nhat/ThiNoiAi'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải phòng thi nói…</div> });
 // Tra cứu từ vựng cả khoá — cũng chỉ ở một mục tra cứu.
 const TraTuVung = dynamic(() => import('./TraTuVung'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải…</div> });
 
@@ -395,10 +398,10 @@ function Chart({ b }: { b: Extract<Block, { t: 'chart' }> }) {
 /* ── Luyện nói: ghi âm + AI chấm ─────────────────────────────────────── */
 
 function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
-  // Máy chấm nói hiện chỉ hiểu tiếng Anh (Whisper 'en' + tiêu chí IELTS) — khoá
-  // tiếng Nhật/Trung chỉ ghi âm & nghe lại, không gửi đi chấm sai ngôn ngữ.
+  // Máy chấm: tiếng Anh ⇒ /ielts/ai/cham-noi (Whisper 'en' + tiêu chí IELTS); tiếng Nhật ⇒ /ielts/ai/cham-noi-nhat
+  // (07/12/2026 — Whisper 'ja' + chấm /10 theo trình độ sơ cấp). Tiếng Trung chưa có máy chấm ⇒ chỉ ghi âm & nghe lại.
   const nn = useNgoaiNgu();
-  const ja = !!nn;
+  const khongCham = nn === 'zh';
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -421,14 +424,14 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
       fd.append('cauHoi', q);
       fd.append('part', part);
       if (muc) fd.append('muc', muc);
-      const r = await api.post('/ielts/ai/cham-noi', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
+      const r = await api.post(nn === 'ja' ? '/ielts/ai/cham-noi-nhat' : '/ielts/ai/cham-noi', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       if (my !== luot.current) return;
       const d = r.data?.data as { chu: string | null; ketQua: string | null; lyDo?: string };
-      setOut(d?.ketQua ? d : { chu: d?.chu, err: d?.lyDo === 'khong_nghe_thay' ? 'Chưa nghe thấy bạn nói — thử nói to và gần micro hơn.' : 'Chưa chấm được, thử lại nhé.' });
+      setOut(d?.ketQua ? d : { chu: d?.chu, err: d?.lyDo === 'khong_nghe_thay' ? 'Chưa nghe thấy bạn nói — thử nói to và gần micro hơn.' : d?.lyDo === 'het_han_muc' || d?.lyDo === 'het_luot_ngay' ? 'Hôm nay đã hết lượt AI chấm — mai thử lại nhé.' : 'Chưa chấm được, thử lại nhé.' });
     } catch (e) {
       if (my !== luot.current) return;
       const st = (e as { response?: { status?: number } })?.response?.status;
-      setOut({ err: st === 401 ? 'Đăng nhập để AI chấm phần nói.' : 'Không gửi được bản ghi. Thử lại nhé.' });
+      setOut({ err: st === 401 ? 'Đăng nhập để AI chấm phần nói.' : st === 429 ? 'Bạn nộp hơi nhanh — nghỉ vài phút rồi thử lại.' : 'Không gửi được bản ghi. Thử lại nhé.' });
     } finally {
       if (my === luot.current) setBusy(false);
     }
@@ -452,7 +455,7 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
         )}
         {mic.trangThai === 'ghi' && <span className={s.paMeter} title="Mức micro"><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span>}
         {url && <audio src={url} controls className={s.recAudio} />}
-        {blob && !ja && (
+        {blob && !khongCham && (
           <button type="button" className={s.btn} disabled={busy} onClick={grade}>
             <Sparkles size={14} /> {busy ? 'Đang chấm…' : 'AI chấm'}
           </button>
@@ -470,12 +473,13 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
 }
 
 function Speak({ b }: { b: Extract<Block, { t: 'speak' }> }) {
-  const ja = !!useNgoaiNgu();
+  const nn = useNgoaiNgu();
+  const ja = !!nn;
   const [k, setK] = useState(0);
   return (
     <div className={s.quiz} key={k}>
       <div className={s.quizTitle}>🎤 Luyện nói{ja || b.muc ? '' : ` — Speaking Part ${b.part}`}</div>
-      <div className={s.quizSub}>{ja ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời → nghe lại và so với câu mẫu.' : b.muc ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời (nói chậm, câu ngắn là đủ) → nghe lại → nhờ AI nhận xét.' : 'Bấm câu hỏi để nghe giám khảo hỏi → bấm ghi âm và trả lời → nghe lại → nhờ AI chấm.'}</div>
+      <div className={s.quizSub}>{nn === 'ja' ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời (trọn câu) → nghe lại, so với câu mẫu → nhờ AI chấm (/10, sửa lỗi, gợi ý câu hay hơn).' : ja ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời → nghe lại và so với câu mẫu.' : b.muc ? 'Bấm câu hỏi để nghe → ghi âm câu trả lời (nói chậm, câu ngắn là đủ) → nghe lại → nhờ AI nhận xét.' : 'Bấm câu hỏi để nghe giám khảo hỏi → bấm ghi âm và trả lời → nghe lại → nhờ AI chấm.'}</div>
       {b.questions.map((q) => <SpeakQ key={q} q={q} part={b.part} muc={b.muc} />)}
       <div className={s.quizFoot}>
         <span />
@@ -672,6 +676,8 @@ export function renderBlock2(b: Block, i: number) {
     case 'luyenCau': return <LuyenCau key={b.id} b={b} />;
     case 'giayViet': return <GiayViet key={b.id} b={b} />;
     case 'moBai': return <MoBai key={i} b={b} />;
+    case 'nganHang': return <NganHang key={b.id} b={b} />;
+    case 'thiNoiAi': return <ThiNoiAi key={b.id} b={b} />;
     default: return null;
   }
 }

@@ -67,73 +67,103 @@
       "slug": "dsa-4-1-co-ban",
       "name": "4.1 Binary search: one first-true template",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Exam results: how many students reached at least x · Lab timetable: which slot is running at time t · Cloud drive: the first day a quota is exceeded · Incident review: the k log entries nearest to the alert"
+      "description": "Luyện: Exam results: how many students reached at least x · Lab timetable: which slot is running at time t · Cloud drive: the first day a quota is exceeded · Incident review: the k log entries nearest to the alert · Exam rank list: where does a score start and end? · Library gate counter: find any peak hour · Two campuses, one median: combine sorted score lists"
     },
     {
       "slug": "dsa-4-3-khong-gian-dap-an",
       "name": "4.3 Binary search on the answer",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Volunteer kitchen: the biggest equal portion for everyone · Lecture videos: cut so the longest segment is as short as possible · Network lab: the k-th smallest latency gap between two PCs"
+      "description": "Luyện: Volunteer kitchen: the biggest equal portion for everyone · Lecture videos: cut so the longest segment is as short as possible · Network lab: the k-th smallest latency gap between two PCs · Print shop rush: the slowest printer speed that still makes the deadline · Dorm Wi-Fi: spread k access points as far apart as possible · Bulk price grid: the k-th cheapest combination"
     },
     {
       "slug": "dsa-5-1-duyet",
       "name": "5.1 Tree traversal: DFS orders and BFS by level",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Org chart budget: total salary per management level · Mentoring tree: same-cohort peers with a different mentor · Wall chart: print the tree column by column"
+      "description": "Luyện: Org chart budget: total salary per management level · Mentoring tree: same-cohort peers with a different mentor · Wall chart: print the tree column by column · Org chart on the glass wall: who is visible from the right? · Graduation photo call: read the rows in snake order"
     },
     {
       "slug": "dsa-5-2-de-quy",
       "name": "5.2 Recursion on trees: what do you return to the parent?",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Department headcount: replace every node by its subtree total · Release tree: the longest chain of consecutive versions · Network closet: the longest cable path on one firmware version · Security cameras on a lab corridor tree: the minimum number"
+      "description": "Luyện: Department headcount: replace every node by its subtree total · Release tree: the longest chain of consecutive versions · Network closet: the longest cable path on one firmware version · Security cameras on a lab corridor tree: the minimum number · Org chart escalation: the lowest manager over two employees · Year-end party: invite the best guests, never a boss with their direct report"
     },
     {
       "slug": "dsa-5-3-bst",
       "name": "5.3 Binary search trees: prune, floor/ceil, in-order",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Grade index: count the scores inside a range · Locker desk: nearest free locker below and above · Data-entry slip: find the two swapped keys in a BST"
+      "description": "Luyện: Grade index: count the scores inside a range · Locker desk: nearest free locker below and above · Data-entry slip: find the two swapped keys in a BST · Library catalogue index: is it still a valid search tree? · Scholarship shortlist: the k-th best rank without sorting everything · Withdrawn course code: delete a key from the catalogue BST"
     },
     {
       "slug": "dsa-6-1-heap",
       "name": "6.1 Heaps and priority queues: top-k, greedy merging, scheduling",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Go-kart club: the k fastest lap times · Log rotation: merge all log files at minimum cost · IT help desk: the order tickets get served"
+      "description": "Luyện: Go-kart club: the k fastest lap times · Log rotation: merge all log files at minimum cost · IT help desk: the order tickets get served · Hackathon live board: the k-th best score after every submission · Campus forum: the k most used hashtags this week · Student start-up fund: pick projects to grow your capital"
     },
     {
       "slug": "dsa-6-3-khoang",
       "name": "6.3 Intervals: merge, free slots, scheduling",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Lab usage report: total minutes the room was booked · SWP391 team: find common free slots for a meeting · Online exam proctoring: supervise as many sessions as possible"
+      "description": "Luyện: Lab usage report: total minutes the room was booked · SWP391 team: find common free slots for a meeting · Online exam proctoring: supervise as many sessions as possible · Teaching assistant: can one person attend every office hour? · Lab booking calendar: insert a new slot and merge · Lab rooms: assign every booking the lowest-numbered free room"
     },
     {
       "slug": "dsa-7-2-bfs-dfs",
       "name": "7.2 BFS & DFS: layers, flood fill, implicit graphs",
       "level": "INTERMEDIATE",
-      "description": "Luyện: Mesh Wi-Fi: devices within k hops of the router · Floor plan: the largest connected room · Campus shuttles: the fewest rides between two stops"
+      "description": "Luyện: Mesh Wi-Fi: devices within k hops of the router · Floor plan: the largest connected room · Campus shuttles: the fewest rides between two stops · Campus map: how many separate dorm blocks? · Computer lab outbreak: minutes until every PC is infected · Delivery robot: the shortest route if it may break through k walls"
     },
     {
       "slug": "dsa-7-3-topo",
       "name": "7.3 Topological sort: verify, layer, order",
       "level": "INTERMEDIATE",
-      "description": "Luyện: CI pipeline: does this run order respect every dependency? · Study plan: the minimum number of semesters · Release checklist: the alphabetically smallest valid order"
+      "description": "Luyện: CI pipeline: does this run order respect every dependency? · Study plan: the minimum number of semesters · Release checklist: the alphabetically smallest valid order · Capstone project plan: the earliest possible finish · Invented alphabet: recover the letter order from a sorted word list"
     },
     {
       "slug": "dsa-8-1-mau",
       "name": "8.1 Backtracking template: choose, explore, un-choose",
       "level": "ADVANCED",
-      "description": "Luyện: Forgot my password: every candidate from what I remember · Campus tour: every route that fits the time budget · Exam timetable: the earliest-slot assignment with no clashes"
+      "description": "Luyện: Forgot my password: every candidate from what I remember · Campus tour: every route that fits the time budget · Exam timetable: the earliest-slot assignment with no clashes · Club snack box: list every possible combo · Presentation order: every distinct line-up of the speakers · Lost spaces: every way to read a run-together sentence"
+    },
+    {
+      "slug": "dsa-8-2-to-hop",
+      "name": "8.2 Combinations, combination sum and duplicate-free answers",
+      "level": "ADVANCED",
+      "description": "Luyện: SWP391 teams: every way to pick k members · Phone top-up: every card plan within the card limit · Refund desk: distinct sets of receipts that add up exactly · Nested study sessions: every valid log with a depth limit · Network lab: put the dots back into an IP address · Lab groups: count the splits with no rivals together"
+    },
+    {
+      "slug": "dsa-8-3-cat-nhanh",
+      "name": "8.3 Pruning: fail early, bound, break symmetry",
+      "level": "ADVANCED",
+      "description": "Luyện: Exam hall row: seat everyone, no chatty pair side by side · Exam hall proctors: count placements that watch every line · English club crossword: is the word hidden on the board? · Render farm: split the jobs so the busiest machine finishes earliest · Student newspaper Sudoku: fill the puzzle, fast"
+    },
+    {
+      "slug": "dsa-9-1-nhap-mon",
+      "name": "9.1 DP from zero: recursion, memo, table, two variables",
+      "level": "ADVANCED",
+      "description": "Luyện: Dorm corridor: count the ways to lay 2 × 1 tiles · Vending machine: in how many orders can you insert the coins? · Campus token exchange: keep the token or split it? · Hiking trail: the least tiring way across the stepping stones · Print queue: the fewest days to clear every document"
     },
     {
       "slug": "dsa-9-2-mot-chieu",
       "name": "9.2 1D dynamic programming: count, extra state, sorted DP",
       "level": "ADVANCED",
-      "description": "Luyện: Wet stairs: count the safe ways up · Part-time shifts: never three days in a row · Meeting room: accept the bookings that earn the most"
+      "description": "Luyện: Wet stairs: count the safe ways up · Part-time shifts: never three days in a row · Meeting room: accept the bookings that earn the most · Old SMS code: in how many ways can the digits be read as letters? · Campus game tokens: pay exactly with the fewest tokens · Session log repair: the longest well-formed stretch"
     },
     {
       "slug": "dsa-9-3-hai-chieu",
       "name": "9.3 2D dynamic programming: tables, knapsack, diff",
       "level": "ADVANCED",
-      "description": "Luyện: Job fair: colour the booths, neighbours must differ · Two request logs: the longest identical stretch · Soft-skill workshops: the most credits within your free hours · Mini git diff: line changes from the LCS table"
+      "description": "Luyện: Job fair: colour the booths, neighbours must differ · Two request logs: the longest identical stretch · Soft-skill workshops: the most credits within your free hours · Mini git diff: line changes from the LCS table · Robot vacuum in the lab: count the routes around the desks · Command-line \"Did you mean\": the edit distance between two words · Plagiarism hint: how many ways does a keyword hide in a text?"
+    },
+    {
+      "slug": "dsa-9-4-nhan-dien",
+      "name": "9.4 Recognising DP: say the state before the code",
+      "level": "ADVANCED",
+      "description": "Luyện: Canteen stall: the most profitable run of consecutive days · Second-hand textbooks: trade with a fee per sale · Poster wall: count every square spot that is completely free · Hashtag reader: split it into the fewest dictionary words · Moving out of the dorm: the longest chain of nesting boxes · Lecture recordings: merge adjacent clips at the lowest cost"
+    },
+    {
+      "slug": "dsa-9-5-greedy",
+      "name": "9.5 Greedy: when the local best is the global best",
+      "level": "ADVANCED",
+      "description": "Luyện: Volunteer lunch: feed as many students as possible · Canteen cashier: can everyone get their change? · Orientation week: send exactly half the students to each campus · Warehouse conveyor: cut into as many batches as possible · Library corridor Wi-Fi: switch on the fewest repeaters · Field trip bus: the fewest fuel stops to Ha Long"
     }
   ]
 }

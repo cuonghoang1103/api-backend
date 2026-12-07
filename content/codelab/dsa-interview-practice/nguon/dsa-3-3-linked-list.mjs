@@ -67,7 +67,7 @@ function sortLog(head) {
 }
 
 const D1 = bai({
-  ten: 'Exam registration: insert into a sorted linked list', kho: 'EASY', phut: 15,
+  ten: 'Exam registration: insert into a sorted linked list', kho: 'EASY', phut: 15, ham: 'insertSorted', kieu: '(ListNode head, int val) -> ListNode',
   en: `<p>The exam office keeps re-take registrations as a singly linked list ordered by registration number (ascending). Late registrations arrive one at a time and must be inserted <b>in place</b>, keeping the order; if the number already exists, the new node goes <b>after</b> the existing ones.</p>
 <p>Write <code>insertSorted(head, val)</code> that inserts a new node with value <code>val</code> and returns the head of the list (which changes when the new value is the smallest).</p>${NUT}`,
   vi: `<p>Phòng khảo thí giữ danh sách đăng ký thi lại dưới dạng danh sách liên kết đơn sắp theo số đăng ký (tăng dần). Đăng ký muộn đến từng cái một và phải được chèn <b>tại chỗ</b>, giữ thứ tự; nếu số đó đã có, nút mới đứng <b>sau</b> các nút sẵn có.</p>
@@ -164,7 +164,7 @@ function moveLastToFront(head, k) {
 });
 
 const D3 = bai({
-  ten: 'Help desk: urgent tickets first, order kept', kho: 'MEDIUM', phut: 20,
+  ten: 'Help desk: urgent tickets first, order kept', kho: 'MEDIUM', phut: 20, ham: 'priorityFirst', kieu: '(ListNode head, int x) -> ListNode',
   en: `<p>The IT help desk queue is a linked list of ticket priority numbers (smaller = more urgent). Before the morning stand-up, every ticket with priority <b>below</b> <code>x</code> must move ahead of the others. Inside each part the original order must stay the same — people who reported first are served first.</p>
 <p>Write <code>priorityFirst(head, x)</code> that rearranges the <b>existing nodes</b> and returns the new head.</p>${NUT}`,
   vi: `<p>Hàng đợi bộ phận hỗ trợ IT là danh sách liên kết các số ưu tiên của phiếu (số nhỏ = gấp hơn). Trước buổi họp sáng, mọi phiếu có ưu tiên <b>nhỏ hơn</b> <code>x</code> phải lên trước các phiếu còn lại. Trong mỗi phần, thứ tự ban đầu giữ nguyên — ai báo trước được xử lý trước.</p>
@@ -210,7 +210,7 @@ function priorityFirst(head, x) {
 });
 
 const D4 = bai({
-  ten: 'Lab logs: sort a linked list of timestamps', kho: 'HARD', phut: 35,
+  ten: 'Lab logs: sort a linked list of timestamps', kho: 'HARD', phut: 35, ham: 'sortLog', kieu: '(ListNode head) -> ListNode',
   en: `<p>Each PC in a lab streams its log lines into one shared singly linked list, so the timestamps (seconds, integers) arrive out of order. Write <code>sortLog(head)</code> that sorts the list ascending by <b>relinking nodes</b> and returns the new head. Equal timestamps must keep their original relative order.</p>
 <p>The list can hold 200 000 lines. Interview follow-up you should be ready for: "now do it without copying the values into an array".</p>${NUT}`,
   vi: `<p>Mỗi máy trong phòng lab đẩy dòng log vào một danh sách liên kết đơn dùng chung, nên các mốc thời gian (giây, số nguyên) đến lộn xộn. Viết <code>sortLog(head)</code> sắp danh sách tăng dần bằng cách <b>nối lại các nút</b> và trả về đầu mới. Mốc bằng nhau phải giữ thứ tự tương đối ban đầu.</p>

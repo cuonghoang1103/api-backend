@@ -43,6 +43,26 @@ Kết quả lượt kiểm cuối (máy đang rất bận, load 300–600 do phi
 - `_kiem-sai-mau.mjs`: 137/137 sai mẫu bị máy chấm trình duyệt bắt; 55 sai mẫu "chỉ chậm" đạt mọi kiểm thường và chỉ trượt
   kiểm hiệu năng ("quá 4s"; vài bản đệ quy trượt vì `RangeError` tràn stack ở n lớn — đúng bẫy ghi trong "Lỗi hay gặp").
 
+## Đa ngôn ngữ JS · Java · Python (07/12/2026)
+
+62/74 đề khai `kieu` (spec `docs/codelab-authoring/DA-NGON-NGU.md`) ⇒ trang bài có ô chọn JavaScript / Java / Python;
+code khởi đầu Java/Python + bộ kiểm dạng dữ liệu sinh tự động (JSON có thêm `tests.daNgon` + `kiem[].du`).
+12 đề KHÔNG biểu diễn được (giữ JS): groupSameSoftware, rankSubmissions, printOrder, helpDeskOrder (tham số object) ·
+kthFromEnd, moveLastToFront (ListNode mang chuỗi) · splitHalves (trả mảng ListNode + so danh tính nút), removeMiddle
+(ListNode chuỗi) · cartMax, lockerFloorCeil (mảng có null) · commonFreeSlots (int[][][]) · countInRange (kiểm hiệu năng
+20 000 truy vấn trên cây 200 000 nút ⇒ > 24 triệu ký tự tham số). Gợi ý kiểu cho đề mới:
+`node content/codelab/dsa-interview-practice/nguon/_de-xuat-kieu.mjs`. Xuất lại nhanh (bỏ thử sai mẫu): `DSA_BO_SAI=1`.
+
+## Đợt 2 — phiên B (07/12/2026, chưa nạp, chưa deploy)
+
++61 đề (16 dễ / 27 vừa / 18 khó) · 577 kiểm (343 ẩn, 51 hiệu năng) · 126 sai mẫu. 5 module MỚI: 8.2 `dsa-8-2-to-hop` (6),
+8.3 `dsa-8-3-cat-nhanh` (5), 9.1 `dsa-9-1-nhap-mon` (5), 9.4 `dsa-9-4-nhan-dien` (6), 9.5 `dsa-9-5-greedy` (6); thêm 2–3 đề
+vào 4.1 4.3 5.1 5.2 5.3 6.1 6.3 7.2 7.3 8.1 9.2 9.3 (đề mới nằm CUỐI mỗi module, đánh dấu "đợt 2" trong nguồn).
+Đa ngôn ngữ: 57/61 có `kieu`; bỏ 4 — findPeakHour (nhiều đáp án đúng, kiểm bằng hàm soát), scoreRange · medianOfTwo ·
+kthSmallestScore (kiểm hiệu năng hàng nghìn lời gọi trên đầu vào lớn ⇒ > 24 triệu ký tự tham số).
+Lưu ý khi soạn: lời giải tham chiếu chạy trong `node:vm` — gọi `Math.*` trong vòng lặp nóng chậm cả chục lần (tra biến
+toàn cục qua interceptor) ⇒ đặt bí danh cục bộ (`var ceil = Math.ceil`) hoặc so sánh tay.
+
 ## Việc còn lại
 
 - **Danh mục Code Lab**: track chạy theo quy ước `<courseSlug>-practice` nên thẻ "🏋️ Luyện tập" dưới bài đã đủ; muốn track

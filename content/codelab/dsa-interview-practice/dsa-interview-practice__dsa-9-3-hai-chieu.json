@@ -69,7 +69,29 @@
               "vi": "xanh lá, xanh dương, xanh lá ⇒ 10"
             },
             "goi": "boothColors([[17,2,17],[16,16,5],[14,3,19]])",
-            "mongDoi": 10
+            "mongDoi": 10,
+            "du": {
+              "args": [
+                [
+                  [
+                    17,
+                    2,
+                    17
+                  ],
+                  [
+                    16,
+                    16,
+                    5
+                  ],
+                  [
+                    14,
+                    3,
+                    19
+                  ]
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -77,7 +99,24 @@
               "vi": "Bẫy tham lam ⇒ 6"
             },
             "goi": "boothColors([[1,5,9],[1,100,100]])",
-            "mongDoi": 6
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    5,
+                    9
+                  ],
+                  [
+                    1,
+                    100,
+                    100
+                  ]
+                ]
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -85,7 +124,13 @@
               "vi": "Không có gian ⇒ 0"
             },
             "goi": "boothColors([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -94,7 +139,19 @@
             },
             "goi": "boothColors([[7,3,8]])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    7,
+                    3,
+                    8
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -103,7 +160,34 @@
             },
             "goi": "boothColors([[1,1,1],[1,1,1],[1,1,1],[1,1,1]])",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -112,7 +196,39 @@
             },
             "goi": "boothColors([[5,8,6],[19,14,13],[7,5,12],[14,15,17],[3,20,10]])",
             "mongDoi": 43,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    8,
+                    6
+                  ],
+                  [
+                    19,
+                    14,
+                    13
+                  ],
+                  [
+                    7,
+                    5,
+                    12
+                  ],
+                  [
+                    14,
+                    15,
+                    17
+                  ],
+                  [
+                    3,
+                    20,
+                    10
+                  ]
+                ]
+              ],
+              "mong": 43
+            }
           },
           {
             "moTa": {
@@ -121,7 +237,44 @@
             },
             "goi": "boothColors([[0,10,10],[0,10,10],[0,10,10],[0,10,10],[0,10,10],[0,10,10]])",
             "mongDoi": 30,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    10,
+                    10
+                  ]
+                ]
+              ],
+              "mong": 30
+            }
           },
           {
             "moTa": {
@@ -129,9 +282,25 @@
               "vi": "Hiệu năng: 100 000 gian (thử mọi cách tô là hàm mũ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, c = new Array(n); for (var i = 0; i < n; i++) c[i] = [R(10001), R(10001), R(10001)]; return boothColors(c);\n})()",
-            "mongDoi": 301481089
+            "mongDoi": 301481089,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "boothColors",
+          "kieu": "(int[][] costs) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int boothColors(int[][] costs) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def boothColors(self, costs: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -225,7 +394,26 @@
               "vi": "[3, 2, 1] ⇒ 3"
             },
             "goi": "longestCommonStreak([1,2,3,2,1], [3,2,1,4,7])",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2,
+                  1,
+                  4,
+                  7
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -233,7 +421,23 @@
               "vi": "Không cho phép khoảng hở ⇒ 2"
             },
             "goi": "longestCommonStreak([1,2,3], [1,9,2,3])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  9,
+                  2,
+                  3
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -241,7 +445,20 @@
               "vi": "Không có gì chung ⇒ 0"
             },
             "goi": "longestCommonStreak([5,5], [6,6])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5
+                ],
+                [
+                  6,
+                  6
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -250,7 +467,17 @@
             },
             "goi": "longestCommonStreak([], [1,2])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -259,7 +486,24 @@
             },
             "goi": "longestCommonStreak([0,0,0,0,0], [0,0,0])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -268,7 +512,26 @@
             },
             "goi": "longestCommonStreak([7,8,9,1,2], [1,2,7,8,9])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  8,
+                  9,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  7,
+                  8,
+                  9
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -277,7 +540,26 @@
             },
             "goi": "longestCommonStreak([4,1,4,1,4,1], [1,4,1,4])",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  1,
+                  4,
+                  1,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  1,
+                  4
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -285,9 +567,25 @@
               "vi": "Hiệu năng: hai log 3 000 mục gần giống hệt nhau (vét cạn kéo dài là O(n·m·L) ⇒ hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = new Array(3000).fill(0), b = new Array(3000).fill(0); b[0] = 5; a[2999 - R(3)] = 7; return longestCommonStreak(a, b);\n})()",
-            "mongDoi": 2998
+            "mongDoi": 2998,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "longestCommonStreak",
+          "kieu": "(int[] a, int[] b) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int longestCommonStreak(int[] a, int[] b) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def longestCommonStreak(self, a: List[int], b: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -384,7 +682,23 @@
               "vi": "2 giờ + 3 giờ ⇒ 7 điểm"
             },
             "goi": "bestWorkshops([2,3,4], [3,4,5], 5)",
-            "mongDoi": 7
+            "mongDoi": 7,
+            "du": {
+              "args": [
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  4,
+                  5
+                ],
+                5
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -392,7 +706,23 @@
               "vi": "Điểm mỗi giờ đánh lừa ⇒ 18"
             },
             "goi": "bestWorkshops([6,5,5], [12,9,9], 10)",
-            "mongDoi": 18
+            "mongDoi": 18,
+            "du": {
+              "args": [
+                [
+                  6,
+                  5,
+                  5
+                ],
+                [
+                  12,
+                  9,
+                  9
+                ],
+                10
+              ],
+              "mong": 18
+            }
           },
           {
             "moTa": {
@@ -400,7 +730,19 @@
               "vi": "Mỗi workshop tối đa một lần ⇒ 10"
             },
             "goi": "bestWorkshops([2], [10], 10)",
-            "mongDoi": 10
+            "mongDoi": 10,
+            "du": {
+              "args": [
+                [
+                  2
+                ],
+                [
+                  10
+                ],
+                10
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -409,7 +751,15 @@
             },
             "goi": "bestWorkshops([], [], 8)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [],
+                8
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -418,7 +768,21 @@
             },
             "goi": "bestWorkshops([3,4], [5,6], 0)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6
+                ],
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -427,7 +791,25 @@
             },
             "goi": "bestWorkshops([1,1,1,1], [1,2,3,4], 2)",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                2
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -436,7 +818,25 @@
             },
             "goi": "bestWorkshops([5,4,6,3], [10,40,30,50], 10)",
             "mongDoi": 90,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  4,
+                  6,
+                  3
+                ],
+                [
+                  10,
+                  40,
+                  30,
+                  50
+                ],
+                10
+              ],
+              "mong": 90
+            }
           },
           {
             "moTa": {
@@ -445,7 +845,45 @@
             },
             "goi": "bestWorkshops([12,7,11,8,9,6,10,5,13,4,3,14,2,15], [24,13,23,15,16,11,19,8,27,7,5,26,3,30], 26)",
             "mongDoi": 53,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  12,
+                  7,
+                  11,
+                  8,
+                  9,
+                  6,
+                  10,
+                  5,
+                  13,
+                  4,
+                  3,
+                  14,
+                  2,
+                  15
+                ],
+                [
+                  24,
+                  13,
+                  23,
+                  15,
+                  16,
+                  11,
+                  19,
+                  8,
+                  27,
+                  7,
+                  5,
+                  26,
+                  3,
+                  30
+                ],
+                26
+              ],
+              "mong": 53
+            }
           },
           {
             "moTa": {
@@ -456,9 +894,25 @@
             "mongDoi": [
               515316,
               144277
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "bestWorkshops",
+          "kieu": "(int[] hours, int[] credits, int limit) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int bestWorkshops(int[] hours, int[] credits, int limit) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def bestWorkshops(self, hours: List[int], credits: List[int], limit: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -563,7 +1017,27 @@
               "- const a = 1",
               "+ const a = 2",
               "  log(a)"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "import x",
+                  "const a = 1",
+                  "log(a)"
+                ],
+                [
+                  "import x",
+                  "const a = 2",
+                  "log(a)"
+                ]
+              ],
+              "mong": [
+                "  import x",
+                "- const a = 1",
+                "+ const a = 2",
+                "  log(a)"
+              ]
+            }
           },
           {
             "moTa": {
@@ -577,7 +1051,29 @@
               "  C",
               "- D",
               "+ E"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                [
+                  "B",
+                  "C",
+                  "E"
+                ]
+              ],
+              "mong": [
+                "- A",
+                "  B",
+                "  C",
+                "- D",
+                "+ E"
+              ]
+            }
           },
           {
             "moTa": {
@@ -587,7 +1083,18 @@
             "goi": "lineDiff([], [\"hello\"])",
             "mongDoi": [
               "+ hello"
-            ]
+            ],
+            "du": {
+              "args": [
+                [],
+                [
+                  "hello"
+                ]
+              ],
+              "mong": [
+                "+ hello"
+              ]
+            }
           },
           {
             "moTa": {
@@ -598,7 +1105,18 @@
             "mongDoi": [
               "- x"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "x"
+                ],
+                []
+              ],
+              "mong": [
+                "- x"
+              ]
+            }
           },
           {
             "moTa": {
@@ -611,7 +1129,24 @@
               "  b",
               "+ a"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "a"
+                ]
+              ],
+              "mong": [
+                "- a",
+                "  b",
+                "+ a"
+              ]
+            }
           },
           {
             "moTa": {
@@ -623,7 +1158,23 @@
               "  same",
               "  same"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "same",
+                  "same"
+                ],
+                [
+                  "same",
+                  "same"
+                ]
+              ],
+              "mong": [
+                "  same",
+                "  same"
+              ]
+            }
           },
           {
             "moTa": {
@@ -640,7 +1191,34 @@
               "+ p",
               "  t"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "p",
+                  "q",
+                  "r",
+                  "s",
+                  "t"
+                ],
+                [
+                  "q",
+                  "x",
+                  "s",
+                  "p",
+                  "t"
+                ]
+              ],
+              "mong": [
+                "- p",
+                "  q",
+                "- r",
+                "+ x",
+                "  s",
+                "+ p",
+                "  t"
+              ]
+            }
           },
           {
             "moTa": {
@@ -655,7 +1233,30 @@
               "- return 0",
               "  }"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "}",
+                  "}",
+                  "return 0",
+                  "}"
+                ],
+                [
+                  "}",
+                  "return 1",
+                  "}",
+                  "}"
+                ]
+              ],
+              "mong": [
+                "  }",
+                "+ return 1",
+                "  }",
+                "- return 0",
+                "  }"
+              ]
+            }
           },
           {
             "moTa": {
@@ -679,9 +1280,25 @@
                 "+ new 1498",
                 "  line 240"
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "lineDiff",
+          "kieu": "(string[] a, string[] b) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] lineDiff(String[] a, String[] b) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def lineDiff(self, a: List[str], b: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -713,6 +1330,811 @@
           "en": "reconstruction",
           "vi": "dựng lại lời giải",
           "giaiThich": "đi ngược/xuôi trên bảng để lấy ra các bước."
+        }
+      ]
+    },
+    {
+      "title": "Robot vacuum in the lab: count the routes around the desks",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 20,
+      "points": 10,
+      "concepts": [
+        "2D dynamic programming",
+        "grid paths",
+        "rolling array"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A robot vacuum cleans the computer lab, laid out as a grid <code>grid</code>: <code>'.'</code> is floor, <code>'#'</code> is a desk. It starts in the top-left cell, ends in the bottom-right cell, and only moves <b>right</b> or <b>down</b>, never onto a desk.</p>\n<p>Write <code>gridPaths(grid)</code> returning the number of different routes, <b>modulo 1 000 000 007</b> (0 if the start or the end is a desk).</p>\n<p>Equivalent LeetCode pattern: <i>Unique Paths II</i>. A classic bug: initialising the whole first row/column to 1 even after a desk blocks it. Large check: 1 000 × 1 000.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Robot hút bụi lau phòng máy bố trí dạng lưới <code>grid</code>: <code>'.'</code> là sàn, <code>'#'</code> là bàn. Nó bắt đầu ở ô trái trên, kết thúc ở ô phải dưới, và chỉ đi <b>sang phải</b> hoặc <b>xuống dưới</b>, không bao giờ lên bàn.</p>\n<p>Viết <code>gridPaths(grid)</code> trả về số đường đi khác nhau, <b>modulo 1 000 000 007</b> (0 nếu ô đầu hoặc ô cuối là bàn).</p>\n<p>Tương đương dạng LeetCode: <i>Unique Paths II</i>. Lỗi kinh điển: gán cả hàng/cột đầu bằng 1 kể cả sau khi bị bàn chặn. Kiểm lớn: 1 000 × 1 000.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "grid — array of strings over \".\" and \"#\".|||grid — mảng chuỗi gồm \".\" và \"#\".",
+      "outputSpec": "A number in [0, 1 000 000 007).|||Một số trong [0, 1 000 000 007).",
+      "constraints": "0 ≤ R, C ≤ 1 000.\nTarget O(R · C) time, O(C) memory.|||0 ≤ R, C ≤ 1 000.\nMục tiêu O(R · C) thời gian, O(C) bộ nhớ.",
+      "examplesJson": [
+        {
+          "input": "gridPaths([\"...\",\".#.\",\"...\"])",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "<code>paths[r][c] = paths[r−1][c] + paths[r][c−1]</code> for floor cells, 0 for desks, 1 for the start.|||<code>paths[r][c] = paths[r−1][c] + paths[r][c−1]</code> với ô sàn, 0 với ô bàn, 1 với ô đầu.",
+        "Roll it into one row: before the update <code>row[c]</code> still holds the value from the row above; <code>row[c−1]</code> already holds the current row.|||Cuộn thành một hàng: trước khi cập nhật <code>row[c]</code> vẫn giữ giá trị của hàng trên; <code>row[c−1]</code> đã là hàng hiện tại."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * grid: string[] of '.' (floor) and '#' (desk)\n * returns the number of right/down routes from top-left to bottom-right, modulo 1 000 000 007\n */\nfunction gridPaths(grid) {\n  // Write your solution here\n  return 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — paths = from above + from the left, desks are 0, one rolling row.\nfunction gridPaths(grid) {\n  var MOD = 1000000007, R = grid.length, C = R ? grid[0].length : 0;\n  if (!R || !C) return 0;\n  var row = new Array(C).fill(0); // row[c] = paths to (current r, c)\n  for (var r = 0; r < R; r++) {\n    for (var c = 0; c < C; c++) {\n      if (grid[r][c] === '#') { row[c] = 0; continue; }                // blocked: nobody passes through\n      if (r === 0 && c === 0) { row[c] = 1; continue; }                // the start (free)\n      row[c] = ((c > 0 ? row[c - 1] : 0) + row[c]) % MOD;              // from the left (updated) + from above (old value)\n    }\n  }\n  return row[C - 1];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every route into (r, c) arrives from above or from the left — disjoint cases — so the counts add; desks contribute nothing and block everything through them, which also handles the edges correctly because the edge cells only have one predecessor. Processing rows top-down and columns left-to-right makes both predecessors ready; one rolling row suffices. O(R · C) time, O(C) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi đường vào (r, c) đến từ phía trên hoặc bên trái — hai trường hợp rời nhau — nên số đếm cộng lại; bàn không đóng góp gì và chặn mọi thứ đi qua, điều này cũng xử lý đúng các mép vì ô ở mép chỉ có một ô đứng trước. Duyệt hàng từ trên xuống và cột từ trái sang làm cả hai ô trước đã sẵn; một hàng cuộn là đủ. O(R · C) thời gian, O(C) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Around the desk ⇒ 2",
+              "vi": "Vòng quanh bàn ⇒ 2"
+            },
+            "goi": "gridPaths([\"...\",\".#.\",\"...\"])",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  "...",
+                  ".#.",
+                  "..."
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Only down then right ⇒ 1",
+              "vi": "Chỉ xuống rồi sang phải ⇒ 1"
+            },
+            "goi": "gridPaths([\".#\",\"..\"])",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  ".#",
+                  ".."
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Start is a desk ⇒ 0",
+              "vi": "Ô đầu là bàn ⇒ 0"
+            },
+            "goi": "gridPaths([\"#.\",\"..\"])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "#.",
+                  ".."
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "gridPaths([\".\"])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "."
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Desk on the first row blocks the cells behind it",
+              "vi": "Bàn ở hàng đầu chặn các ô phía sau"
+            },
+            "goi": "gridPaths([\".#..\",\"....\"])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ".#..",
+                  "...."
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "gridPaths([\"..\",\"#.\",\"..\"])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "..",
+                  "#.",
+                  ".."
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "End is a desk ⇒ 0",
+              "vi": "Ô cuối là bàn ⇒ 0"
+            },
+            "goi": "gridPaths([\"....\",\"....\",\"...#\"])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "....",
+                  "....",
+                  "...#"
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "gridPaths([\".........\",\".#...#...\",\"...#.....\",\".....#...\",\"..#......\",\".........\",\"....#..#.\",\".........\"])",
+            "mongDoi": 251,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ".........",
+                  ".#...#...",
+                  "...#.....",
+                  ".....#...",
+                  "..#......",
+                  ".........",
+                  "....#..#.",
+                  "........."
+                ]
+              ],
+              "mong": 251
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "gridPaths([])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 1 000 × 1 000 lab with 5% desks (plain recursion ⇒ exponential; needs the modulo)",
+              "vi": "Hiệu năng: phòng 1 000 × 1 000 có 5% bàn (đệ quy trần ⇒ hàm mũ; cần modulo)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar g = []; for (var r = 0; r < 1000; r++) { var s = \"\"; for (var c = 0; c < 1000; c++) s += (r + c > 0 && r + c < 1998 && R(20) === 0) ? \"#\" : \".\"; g.push(s); } return [gridPaths(g), gridPaths(g.slice(0, 40))];\n})()",
+            "mongDoi": [
+              877136148,
+              0
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "gridPaths",
+          "kieu": "(string[] grid) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int gridPaths(String[] grid) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def gridPaths(self, grid: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filling the first row and column with 1 regardless of desks: cells behind a desk on the edge get routes they cannot have.|||Điền hàng và cột đầu toàn 1 bất kể bàn: các ô sau một cái bàn ở mép nhận được đường đi không thể có."
+        },
+        {
+          "loi": "Plain recursion <code>f(r, c) = f(r−1, c) + f(r, c−1)</code>: exponential.|||Đệ quy trần <code>f(r, c) = f(r−1, c) + f(r, c−1)</code>: hàm mũ."
+        },
+        {
+          "loi": "Forgetting the modulo: the count for a 1 000 × 1 000 floor is astronomically large.|||Quên modulo: số đường cho sàn 1 000 × 1 000 lớn khủng khiếp."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "grid path counting",
+          "vi": "đếm đường đi trên lưới"
+        },
+        {
+          "en": "obstacle",
+          "vi": "vật cản"
+        },
+        {
+          "en": "rolling array",
+          "vi": "mảng cuộn"
+        },
+        {
+          "en": "modulo",
+          "vi": "lấy dư"
+        }
+      ]
+    },
+    {
+      "title": "Command-line \"Did you mean\": the edit distance between two words",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "2D dynamic programming",
+        "edit distance",
+        "string alignment"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The lab's custom CLI suggests \"Did you mean …?\" when a student mistypes a command. It ranks candidates by the <b>edit distance</b>: the minimum number of single-character insertions, deletions and replacements that turn <code>a</code> into <code>b</code>.</p>\n<p>Write <code>editDistance(a, b)</code>.</p>\n<p>Equivalent LeetCode pattern: <i>Edit Distance</i> (Levenshtein). State <code>d[i][j]</code> = distance between the first i characters of a and the first j of b. Large check: two strings of 2 000 characters.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>CLI tự viết của phòng lab gợi ý \"Did you mean …?\" khi sinh viên gõ sai lệnh. Nó xếp hạng ứng viên theo <b>khoảng cách sửa</b>: số thao tác chèn, xoá, thay một ký tự ít nhất để biến <code>a</code> thành <code>b</code>.</p>\n<p>Viết <code>editDistance(a, b)</code>.</p>\n<p>Tương đương dạng LeetCode: <i>Edit Distance</i> (Levenshtein). Trạng thái <code>d[i][j]</code> = khoảng cách giữa i ký tự đầu của a và j ký tự đầu của b. Kiểm lớn: hai chuỗi 2 000 ký tự.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "a, b — strings.|||a, b — chuỗi.",
+      "outputSpec": "number — the edit distance.|||number — khoảng cách sửa.",
+      "constraints": "0 ≤ |a|, |b| ≤ 2 000.\nTarget O(|a| · |b|) time, O(|b|) memory.|||0 ≤ |a|, |b| ≤ 2 000.\nMục tiêu O(|a| · |b|) thời gian, O(|b|) bộ nhớ.",
+      "examplesJson": [
+        {
+          "input": "editDistance(\"gti\", \"git\")",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Look at the last characters. Equal ⇒ <code>d[i][j] = d[i−1][j−1]</code>. Otherwise the last operation was a replace (<code>d[i−1][j−1]</code>), a delete (<code>d[i−1][j]</code>) or an insert (<code>d[i][j−1]</code>), plus 1.|||Nhìn ký tự cuối. Bằng nhau ⇒ <code>d[i][j] = d[i−1][j−1]</code>. Không thì thao tác cuối là thay (<code>d[i−1][j−1]</code>), xoá (<code>d[i−1][j]</code>) hoặc chèn (<code>d[i][j−1]</code>), cộng 1.",
+        "Base: <code>d[i][0] = i</code>, <code>d[0][j] = j</code>. Only the previous row is needed — keep two rows.|||Cơ sở: <code>d[i][0] = i</code>, <code>d[0][j] = j</code>. Chỉ cần hàng trước — giữ hai hàng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * a, b: strings\n * returns the minimum number of single-character insertions, deletions and replacements turning a into b\n */\nfunction editDistance(a, b) {\n  // Write your solution here\n  return Math.abs(a.length - b.length);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Levenshtein table with two rolling rows.\nfunction editDistance(a, b) {\n  var n = a.length, m = b.length;\n  var prev = new Int32Array(m + 1), cur = new Int32Array(m + 1);\n  for (var j = 0; j <= m; j++) prev[j] = j; // \"\" → b[0..j): j insertions\n  for (var i = 1; i <= n; i++) {\n    cur[0] = i;                            // a[0..i) → \"\": i deletions\n    var ai = a.charCodeAt(i - 1);\n    for (var k = 1; k <= m; k++) {\n      if (ai === b.charCodeAt(k - 1)) { cur[k] = prev[k - 1]; continue; } // same last char: free\n      var best = prev[k - 1];              // replace\n      if (prev[k] < best) best = prev[k];  // delete a[i-1]\n      if (cur[k - 1] < best) best = cur[k - 1]; // insert b[k-1]\n      cur[k] = best + 1;\n    }\n    var t = prev; prev = cur; cur = t;\n  }\n  return prev[m];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Consider an optimal edit script aligned on the last characters: either they are matched (free if equal, one replacement otherwise), or a[i−1] is deleted, or b[j−1] is inserted. These cover every possibility, and the remaining problem is the same on shorter prefixes, so the recurrence is exact. The table has (n+1)(m+1) entries each O(1); rolling two rows keeps memory O(m). 4·10⁶ steps for the large check.</p>",
+      "solutionExplanationHtmlVi": "<p>Xét một kịch bản sửa tối ưu căn theo ký tự cuối: hoặc hai ký tự được ghép (miễn phí nếu bằng nhau, một lần thay nếu khác), hoặc a[i−1] bị xoá, hoặc b[j−1] được chèn. Ba trường hợp phủ mọi khả năng, và phần còn lại là cùng bài toán trên tiền tố ngắn hơn, nên công thức là chính xác. Bảng có (n+1)(m+1) ô, mỗi ô O(1); cuộn hai hàng giữ bộ nhớ O(m). 4·10⁶ bước ở kiểm lớn.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Two replacements (or delete + insert) ⇒ 2",
+              "vi": "Hai lần thay (hoặc xoá + chèn) ⇒ 2"
+            },
+            "goi": "editDistance(\"gti\", \"git\")",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "gti",
+                "git"
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "⇒ 5",
+              "vi": "⇒ 5"
+            },
+            "goi": "editDistance(\"intention\", \"execution\")",
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                "intention",
+                "execution"
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Three insertions",
+              "vi": "Ba lần chèn"
+            },
+            "goi": "editDistance(\"\", \"npm\")",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                "",
+                "npm"
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "editDistance(\"ls\", \"\")",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                "ls",
+                ""
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "One replacement (LCS formula says 2)",
+              "vi": "Một lần thay (công thức LCS ra 2)"
+            },
+            "goi": "editDistance(\"cat\", \"cut\")",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                "cat",
+                "cut"
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "editDistance(\"docker\", \"docker\")",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                "docker",
+                "docker"
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "editDistance(\"kubectl\", \"kubeclt\")",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                "kubectl",
+                "kubeclt"
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "editDistance(\"sunday\", \"saturday\")",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                "sunday",
+                "saturday"
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "editDistance(\"abcdef\", \"azced\")",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                "abcdef",
+                "azced"
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: two 2 000-character strings (plain recursion ⇒ exponential)",
+              "vi": "Hiệu năng: hai chuỗi 2 000 ký tự (đệ quy trần ⇒ hàm mũ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar x = \"\", y = \"\"; for (var i = 0; i < 2000; i++) { x += String.fromCharCode(97 + R(4)); y += String.fromCharCode(97 + R(4)); } return [editDistance(x, y), editDistance(x, x.slice(0, 1000)), editDistance(y, \"\")];\n})()",
+            "mongDoi": [
+              1051,
+              1000,
+              2000
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "editDistance",
+          "kieu": "(string a, string b) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int editDistance(String a, String b) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def editDistance(self, a: str, b: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using |a| + |b| − 2·LCS: that counts only insertions and deletions; a replacement is cheaper (\"cat\" → \"cut\" is 1, not 2).|||Dùng |a| + |b| − 2·LCS: cách đó chỉ tính chèn và xoá; thay một ký tự rẻ hơn (\"cat\" → \"cut\" là 1, không phải 2)."
+        },
+        {
+          "loi": "Plain recursion over the three operations: exponential.|||Đệ quy trần qua ba thao tác: hàm mũ."
+        },
+        {
+          "loi": "Wrong base row/column (0 instead of i / j): turning \"abc\" into \"\" is 3 deletions, not 0.|||Sai hàng/cột cơ sở (0 thay vì i / j): biến \"abc\" thành \"\" là 3 lần xoá, không phải 0."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "edit distance (Levenshtein)",
+          "vi": "khoảng cách sửa (Levenshtein)"
+        },
+        {
+          "en": "insertion / deletion / substitution",
+          "vi": "chèn / xoá / thay"
+        },
+        {
+          "en": "alignment",
+          "vi": "căn hàng"
+        },
+        {
+          "en": "rolling rows",
+          "vi": "hàng cuộn"
+        }
+      ]
+    },
+    {
+      "title": "Plagiarism hint: how many ways does a keyword hide in a text?",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "2D dynamic programming",
+        "subsequence counting",
+        "rolling array direction"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A plagiarism checker flags how strongly a keyword <code>word</code> is \"spread\" through an essay <code>text</code>: it counts the number of ways to pick positions <code>i₁ &lt; i₂ &lt; … &lt; iₘ</code> in the text whose characters spell the word (a <b>subsequence</b>, not necessarily contiguous). Different position choices count separately even if they spell the same letters.</p>\n<p>Write <code>countSubsequences(text, word)</code> returning that number <b>modulo 1 000 000 007</b>. The empty word appears exactly once.</p>\n<p>Equivalent LeetCode pattern: <i>Distinct Subsequences</i>. Large check: a 20 000-character text and a 300-character word.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một bộ kiểm đạo văn đánh giá một từ khoá <code>word</code> \"rải\" trong bài luận <code>text</code> mạnh tới đâu: nó đếm số cách chọn vị trí <code>i₁ &lt; i₂ &lt; … &lt; iₘ</code> trong văn bản mà các ký tự ghép thành từ đó (một <b>dãy con</b>, không cần liên tiếp). Các cách chọn vị trí khác nhau tính riêng dù ghép ra cùng chữ.</p>\n<p>Viết <code>countSubsequences(text, word)</code> trả về số đó <b>modulo 1 000 000 007</b>. Từ rỗng xuất hiện đúng một lần.</p>\n<p>Tương đương dạng LeetCode: <i>Distinct Subsequences</i>. Kiểm lớn: văn bản 20 000 ký tự và từ 300 ký tự.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "text, word — strings.|||text, word — chuỗi.",
+      "outputSpec": "A number in [0, 1 000 000 007).|||Một số trong [0, 1 000 000 007).",
+      "constraints": "0 ≤ |text| ≤ 20 000; 0 ≤ |word| ≤ 300.\nTarget O(|text| · |word|) time, O(|word|) memory.|||0 ≤ |text| ≤ 20 000; 0 ≤ |word| ≤ 300.\nMục tiêu O(|text| · |word|) thời gian, O(|word|) bộ nhớ.",
+      "examplesJson": [
+        {
+          "input": "countSubsequences(\"rabbbit\", \"rabbit\")",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "2D state: <code>d[i][j]</code> = ways to form <code>word[0..j)</code> from <code>text[0..i)</code>. Text character i−1 is either unused (<code>d[i−1][j]</code>) or, if it equals word[j−1], used as its last letter (<code>d[i−1][j−1]</code>).|||Trạng thái 2 chiều: <code>d[i][j]</code> = số cách tạo <code>word[0..j)</code> từ <code>text[0..i)</code>. Ký tự text thứ i−1 hoặc không dùng (<code>d[i−1][j]</code>), hoặc nếu bằng word[j−1] thì dùng làm chữ cuối (<code>d[i−1][j−1]</code>).",
+        "Base <code>d[i][0] = 1</code>. Roll it into one array and loop j <b>from high to low</b>, so <code>ways[j−1]</code> still holds the value from before this text character.|||Cơ sở <code>d[i][0] = 1</code>. Cuộn thành một mảng và lặp j <b>từ cao xuống thấp</b>, để <code>ways[j−1]</code> vẫn giữ giá trị trước ký tự text này."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * text, word: strings\n * returns the number of index choices i1 < ... < im in text spelling word, modulo 1 000 000 007\n */\nfunction countSubsequences(text, word) {\n  // Write your solution here\n  return text.indexOf(word) >= 0 ? 1 : 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — ways[j] += ways[j-1] when text char matches word[j-1], j looped downwards.\nfunction countSubsequences(text, word) {\n  var MOD = 1000000007, m = word.length;\n  var ways = new Array(m + 1).fill(0); // ways[j] = number of ways to form word[0..j) from the text seen so far\n  ways[0] = 1;                         // the empty prefix: one way (pick nothing)\n  for (var i = 0; i < text.length; i++) {\n    var ch = text.charCodeAt(i);\n    for (var j = m; j >= 1; j--) {     // DESCENDING: each text character is used at most once per way\n      if (word.charCodeAt(j - 1) === ch) {\n        var v = ways[j] + ways[j - 1];\n        ways[j] = v >= MOD ? v - MOD : v;\n      }\n    }\n  }\n  return ways[m];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Classify the ways to form word[0..j) from text[0..i) by whether the last text character is part of the pick: if not, d[i−1][j] ways; if yes it must be word[j−1], and the rest form word[0..j−1) from text[0..i−1): d[i−1][j−1] ways. Disjoint and exhaustive ⇒ they add. In the rolled array, iterating j downwards means ways[j−1] is still the old (row i−1) value when ways[j] is updated — exactly the recurrence. O(|text| · |word|) = 6·10⁶ steps for the big check, O(|word|) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Phân loại các cách tạo word[0..j) từ text[0..i) theo việc ký tự text cuối có được chọn không: không thì d[i−1][j] cách; có thì nó phải là word[j−1], phần còn lại tạo word[0..j−1) từ text[0..i−1): d[i−1][j−1] cách. Rời nhau và đầy đủ ⇒ cộng lại. Trong mảng cuộn, lặp j giảm dần nghĩa là ways[j−1] vẫn là giá trị cũ (hàng i−1) khi cập nhật ways[j] — đúng công thức. O(|text| · |word|) = 6·10⁶ bước ở kiểm lớn, bộ nhớ O(|word|).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Choose 2 of the 3 b's ⇒ 3",
+              "vi": "Chọn 2 trong 3 chữ b ⇒ 3"
+            },
+            "goi": "countSubsequences(\"rabbbit\", \"rabbit\")",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                "rabbbit",
+                "rabbit"
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "⇒ 5",
+              "vi": "⇒ 5"
+            },
+            "goi": "countSubsequences(\"babgbag\", \"bag\")",
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                "babgbag",
+                "bag"
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Empty word ⇒ 1",
+              "vi": "Từ rỗng ⇒ 1"
+            },
+            "goi": "countSubsequences(\"abc\", \"\")",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                "abc",
+                ""
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "countSubsequences(\"\", \"a\")",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                "",
+                "a"
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "One \"a\" cannot be used twice ⇒ 0",
+              "vi": "Một chữ \"a\" không dùng hai lần ⇒ 0"
+            },
+            "goi": "countSubsequences(\"a\", \"aa\")",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                "a",
+                "aa"
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "C(4, 2) = 6",
+              "vi": "C(4, 2) = 6"
+            },
+            "goi": "countSubsequences(\"aaaa\", \"aa\")",
+            "mongDoi": 6,
+            "an": true,
+            "du": {
+              "args": [
+                "aaaa",
+                "aa"
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "countSubsequences(\"plagiarism\", \"pism\")",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                "plagiarism",
+                "pism"
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "countSubsequences(\"xyzxyzxyz\", \"xyz\")",
+            "mongDoi": 10,
+            "an": true,
+            "du": {
+              "args": [
+                "xyzxyzxyz",
+                "xyz"
+              ],
+              "mong": 10
+            }
+          },
+          {
+            "moTa": {
+              "en": "A large count from many overlapping choices",
+              "vi": "Số đếm lớn từ rất nhiều cách chọn chồng nhau"
+            },
+            "goi": "countSubsequences(\"abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc\", \"abcabcabc\")",
+            "mongDoi": 3124550,
+            "an": true,
+            "du": {
+              "args": [
+                "abcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+                "abcabcabc"
+              ],
+              "mong": 3124550
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 20 000-character text, 300-character word (plain recursion ⇒ exponential)",
+              "vi": "Hiệu năng: văn bản 20 000 ký tự, từ 300 ký tự (đệ quy trần ⇒ hàm mũ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar t = \"\", w = \"\"; for (var i = 0; i < 20000; i++) t += String.fromCharCode(97 + R(3)); for (var j = 0; j < 300; j++) w += String.fromCharCode(97 + R(3)); return [countSubsequences(t, w), countSubsequences(t, \"abc\"), countSubsequences(t.slice(0, 100), \"aaaaaaaaaa\")];\n})()",
+            "mongDoi": [
+              465301214,
+              360937507,
+              13123110
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countSubsequences",
+          "kieu": "(string text, string word) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int countSubsequences(String text, String word) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countSubsequences(self, text: str, word: str) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looping j upwards in the 1D array: one text character is used for two letters of the word (e.g. \"a\" counted as \"aa\").|||Lặp j tăng dần trên mảng 1 chiều: một ký tự text bị dùng cho hai chữ của từ (ví dụ \"a\" bị đếm thành \"aa\")."
+        },
+        {
+          "loi": "Plain recursion \"use it or skip it\": exponential in the text length.|||Đệ quy trần \"dùng hay bỏ qua\": hàm mũ theo độ dài văn bản."
+        },
+        {
+          "loi": "Counting contiguous occurrences only (indexOf in a loop): subsequences need not be contiguous.|||Chỉ đếm lần xuất hiện liên tiếp (indexOf trong vòng lặp): dãy con không cần liên tiếp."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "subsequence",
+          "vi": "dãy con"
+        },
+        {
+          "en": "contiguous",
+          "vi": "liên tiếp"
+        },
+        {
+          "en": "iteration direction",
+          "vi": "chiều lặp"
+        },
+        {
+          "en": "modulo",
+          "vi": "lấy dư"
         }
       ]
     }

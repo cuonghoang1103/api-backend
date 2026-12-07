@@ -1,0 +1,1922 @@
+{
+  "trackSlug": "dsa-interview-practice",
+  "moduleSlug": "dsa-9-4-nhan-dien",
+  "lesson": {
+    "course": "dsa-interview",
+    "slug": "dsa-9-4-nhan-dien"
+  },
+  "exercises": [
+    {
+      "title": "Canteen stall: the most profitable run of consecutive days",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "dynamic programming",
+        "Kadane",
+        "ending-here state"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A student runs a snack stall in the canteen; <code>profits[i]</code> is the profit (possibly negative) of day <code>i</code>. For a pitch to the student union they want to quote the best <b>consecutive</b> stretch of days: the largest possible sum of a non-empty contiguous segment.</p>\n<p>Write <code>bestSegment(profits)</code> returning that sum. The segment must contain at least one day, so if every day lost money the answer is the smallest loss.</p>\n<p>Equivalent LeetCode pattern: <i>Maximum Subarray</i> — the \"ending here\" family of states. Large check: 500 000 days.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một sinh viên bán đồ ăn vặt ở căng-tin; <code>profits[i]</code> là lợi nhuận (có thể âm) của ngày <code>i</code>. Để thuyết trình với hội sinh viên, bạn ấy muốn nêu chuỗi ngày <b>liên tiếp</b> tốt nhất: tổng lớn nhất của một đoạn liên tiếp không rỗng.</p>\n<p>Viết <code>bestSegment(profits)</code> trả về tổng đó. Đoạn phải có ít nhất một ngày, nên nếu ngày nào cũng lỗ thì đáp án là khoản lỗ nhỏ nhất.</p>\n<p>Tương đương dạng LeetCode: <i>Maximum Subarray</i> — họ trạng thái \"kết thúc tại đây\". Kiểm lớn: 500 000 ngày.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "profits — non-empty array of integers.|||profits — mảng số nguyên không rỗng.",
+      "outputSpec": "number — the maximum segment sum.|||number — tổng đoạn lớn nhất.",
+      "constraints": "1 ≤ n ≤ 10⁶; |profits[i]| ≤ 10⁶.\nTarget O(n) time, O(1) memory.|||1 ≤ n ≤ 10⁶; |profits[i]| ≤ 10⁶.\nMục tiêu O(n) thời gian, O(1) bộ nhớ.",
+      "examplesJson": [
+        {
+          "input": "bestSegment([3,-5,4,-1,2,1,-6,2])",
+          "output": "6",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "\"Best segment anywhere\" is hard to extend; \"best segment that ENDS today\" is easy: it either is today alone, or yesterday's best ending segment plus today.|||\"Đoạn tốt nhất ở đâu cũng được\" khó mở rộng; \"đoạn tốt nhất KẾT THÚC hôm nay\" thì dễ: hoặc chỉ gồm hôm nay, hoặc là đoạn tốt nhất kết thúc hôm qua cộng hôm nay.",
+        "<code>end[i] = max(p[i], end[i−1] + p[i])</code>; the answer is the max of all <code>end[i]</code>. Start both from <code>p[0]</code>, not from 0.|||<code>end[i] = max(p[i], end[i−1] + p[i])</code>; đáp án là max của mọi <code>end[i]</code>. Khởi tạo cả hai bằng <code>p[0]</code>, không phải 0."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * profits: number[] (non-empty)\n * returns the largest sum of a non-empty contiguous segment\n */\nfunction bestSegment(profits) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Kadane: best segment ending here = max(today, yesterday's best + today).\nfunction bestSegment(profits) {\n  var endHere = profits[0], best = profits[0]; // best segment ENDING at the current day, and overall\n  for (var i = 1; i < profits.length; i++) {\n    endHere = Math.max(profits[i], endHere + profits[i]); // extend yesterday's best segment, or start fresh today\n    if (endHere > best) best = endHere;\n  }\n  return best;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>State: end[i] = best sum of a segment ending exactly at day i. Every such segment is either [i] alone or a segment ending at i − 1 extended by day i, and for the latter the best choice is end[i − 1] — so end[i] = max(p[i], end[i−1] + p[i]). Every non-empty segment ends somewhere, so the answer is max end[i]. Only the previous value is needed ⇒ O(1) memory, one pass ⇒ O(n). Sums stay within ±10¹², exact in a JS number.</p>",
+      "solutionExplanationHtmlVi": "<p>Trạng thái: end[i] = tổng lớn nhất của đoạn kết thúc đúng tại ngày i. Mọi đoạn như vậy hoặc chỉ là [i], hoặc là một đoạn kết thúc tại i − 1 nối thêm ngày i, và với loại sau lựa chọn tốt nhất là end[i − 1] — nên end[i] = max(p[i], end[i−1] + p[i]). Mọi đoạn không rỗng đều kết thúc ở đâu đó, nên đáp án là max end[i]. Chỉ cần giá trị trước ⇒ O(1) bộ nhớ, một lượt ⇒ O(n). Tổng nằm trong ±10¹², chính xác trong số JS.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "4 − 1 + 2 + 1 = 6",
+              "vi": "4 − 1 + 2 + 1 = 6"
+            },
+            "goi": "bestSegment([3,-5,4,-1,2,1,-6,2])",
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  3,
+                  -5,
+                  4,
+                  -1,
+                  2,
+                  1,
+                  -6,
+                  2
+                ]
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "All losses ⇒ the smallest loss, −1",
+              "vi": "Toàn lỗ ⇒ khoản lỗ nhỏ nhất, −1"
+            },
+            "goi": "bestSegment([-3,-1,-7])",
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  -3,
+                  -1,
+                  -7
+                ]
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "One day",
+              "vi": "Một ngày"
+            },
+            "goi": "bestSegment([5])",
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                [
+                  5
+                ]
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Take everything",
+              "vi": "Lấy hết"
+            },
+            "goi": "bestSegment([2,3,4])",
+            "mongDoi": 9,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "mong": 9
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "bestSegment([0,0,0])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "bestSegment([1,-1,1,-1,1])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  -1,
+                  1,
+                  -1,
+                  1
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "bestSegment([-2,1,-3,4,-1,2,1,-5,4])",
+            "mongDoi": 6,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -2,
+                  1,
+                  -3,
+                  4,
+                  -1,
+                  2,
+                  1,
+                  -5,
+                  4
+                ]
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "bestSegment([1000000,-1,1000000,-1000000,1000000])",
+            "mongDoi": 1999999,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000,
+                  -1,
+                  1000000,
+                  -1000000,
+                  1000000
+                ]
+              ],
+              "mong": 1999999
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "bestSegment([-5,10,-20,15,-1,7,-30,9])",
+            "mongDoi": 21,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  -5,
+                  10,
+                  -20,
+                  15,
+                  -1,
+                  7,
+                  -30,
+                  9
+                ]
+              ],
+              "mong": 21
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 500 000 days (every-pair O(n²) ⇒ times out)",
+              "vi": "Hiệu năng: 500 000 ngày (thử mọi cặp O(n²) ⇒ hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar p = new Array(500000); for (var i = 0; i < p.length; i++) p[i] = R(2000001) - 1000000; var q = p.map(function (x) { return -Math.abs(x) - 1; }); return [bestSegment(p), bestSegment(q)];\n})()",
+            "mongDoi": [
+              262844759,
+              -6
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "bestSegment",
+          "kieu": "(int[] profits) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long bestSegment(int[] profits) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def bestSegment(self, profits: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Initialising <code>best = 0</code>: an all-negative week returns 0, i.e. the empty segment, which is not allowed.|||Khởi tạo <code>best = 0</code>: một tuần toàn lỗ trả về 0, tức đoạn rỗng — không được phép."
+        },
+        {
+          "loi": "Trying every pair (start, end): O(n²) — 10¹¹ steps for 500 000 days.|||Thử mọi cặp (đầu, cuối): O(n²) — 10¹¹ bước với 500 000 ngày."
+        },
+        {
+          "loi": "Dropping the running sum only when it becomes negative but then comparing before adding today: the order of the two lines matters.|||Bỏ tổng đang chạy khi nó âm nhưng lại so sánh trước khi cộng hôm nay: thứ tự hai dòng là quan trọng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "contiguous segment",
+          "vi": "đoạn liên tiếp"
+        },
+        {
+          "en": "ending here",
+          "vi": "kết thúc tại đây"
+        },
+        {
+          "en": "running sum",
+          "vi": "tổng đang chạy"
+        },
+        {
+          "en": "Kadane's algorithm",
+          "vi": "thuật toán Kadane"
+        }
+      ]
+    },
+    {
+      "title": "Second-hand textbooks: trade with a fee per sale",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "dynamic programming",
+        "state machine",
+        "stock trading"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A student trades one popular textbook on the university's second-hand group. <code>prices[i]</code> is the price on day <code>i</code>. They can hold <b>at most one copy</b> at a time: buy a copy, later sell it, buy again later, and so on (buying and selling on the same day is pointless). Every <b>sale</b> costs a platform fee of <code>fee</code>.</p>\n<p>Write <code>textbookProfit(prices, fee)</code> returning the maximum total profit (0 if no trade is worth it).</p>\n<p>Equivalent LeetCode pattern: <i>Best Time to Buy and Sell Stock with Transaction Fee</i> — a two-state machine (holding / not holding), the sibling of the lesson's cooldown example. Large check: 200 000 days.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một sinh viên buôn một cuốn giáo trình \"hot\" trên nhóm đồ cũ của trường. <code>prices[i]</code> là giá ngày <code>i</code>. Bạn ấy giữ <b>tối đa một cuốn</b> mỗi lúc: mua, sau đó bán, sau nữa lại mua… (mua và bán cùng ngày là vô nghĩa). Mỗi <b>lần bán</b> mất phí nền tảng <code>fee</code>.</p>\n<p>Viết <code>textbookProfit(prices, fee)</code> trả về tổng lợi nhuận lớn nhất (0 nếu không giao dịch nào đáng).</p>\n<p>Tương đương dạng LeetCode: <i>Best Time to Buy and Sell Stock with Transaction Fee</i> — máy hai trạng thái (đang giữ / không giữ), anh em với ví dụ có ngày nghỉ trong bài. Kiểm lớn: 200 000 ngày.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "prices — array of non-negative integers; fee ≥ 0.|||prices — mảng số nguyên không âm; fee ≥ 0.",
+      "outputSpec": "number — maximum profit.|||number — lợi nhuận lớn nhất.",
+      "constraints": "0 ≤ n ≤ 200 000; 0 ≤ prices[i] ≤ 10⁶; 0 ≤ fee ≤ 10⁶.\nTarget O(n).|||0 ≤ n ≤ 200 000; 0 ≤ prices[i] ≤ 10⁶; 0 ≤ fee ≤ 10⁶.\nMục tiêu O(n).",
+      "examplesJson": [
+        {
+          "input": "textbookProfit([10,30,20,80,40,90], 20)",
+          "output": "80",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "At the end of each day you are in one of two states: holding a book or not. Track the best cash for each state.|||Cuối mỗi ngày bạn ở một trong hai trạng thái: đang giữ sách hoặc không. Theo dõi số tiền tốt nhất cho mỗi trạng thái.",
+        "<code>free = max(free, hold + price − fee)</code> (sell today), <code>hold = max(hold, oldFree − price)</code> (buy today). Start with <code>free = 0</code>, <code>hold = −∞</code>.|||<code>free = max(free, hold + giá − fee)</code> (bán hôm nay), <code>hold = max(hold, freeCũ − giá)</code> (mua hôm nay). Khởi tạo <code>free = 0</code>, <code>hold = −∞</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * prices: number[] (daily price), fee: number (paid on every sale)\n * returns the maximum total profit holding at most one copy at a time\n */\nfunction textbookProfit(prices, fee) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — two states per day: free (no book) and hold (one book).\nfunction textbookProfit(prices, fee) {\n  var free = 0, hold = -Infinity; // free = best cash holding no book; hold = best cash while holding one book\n  for (var i = 0; i < prices.length; i++) {\n    var prevFree = free;\n    free = Math.max(free, hold + prices[i] - fee); // rest, or sell today (pay the fee once per round trip)\n    hold = Math.max(hold, prevFree - prices[i]);   // rest, or buy today with yesterday's free cash\n  }\n  return free;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The state machine has two states per day, and every action is a transition: rest (stay), buy (free → hold, −price), sell (hold → free, +price − fee). The best value of each state after day i depends only on both states after day i − 1, so two variables suffice; using yesterday's <code>free</code> when buying prevents a same-day sell-and-buy from being counted twice (it would be harmless anyway). The answer is <code>free</code> at the end — finishing while holding a book is never better. O(n) time, O(1) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Máy trạng thái có hai trạng thái mỗi ngày, và mọi hành động là một bước chuyển: nghỉ (giữ nguyên), mua (free → hold, −giá), bán (hold → free, +giá − phí). Giá trị tốt nhất của mỗi trạng thái sau ngày i chỉ phụ thuộc hai trạng thái sau ngày i − 1, nên hai biến là đủ; dùng <code>free</code> của hôm qua khi mua để không đếm việc bán-rồi-mua cùng ngày hai lần (mà kể cả có cũng vô hại). Đáp án là <code>free</code> lúc cuối — kết thúc khi còn giữ sách không bao giờ tốt hơn. O(n) thời gian, O(1) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Buy 10 sell 80, buy 40 sell 90 ⇒ 80",
+              "vi": "Mua 10 bán 80, mua 40 bán 90 ⇒ 80"
+            },
+            "goi": "textbookProfit([10,30,20,80,40,90], 20)",
+            "mongDoi": 80,
+            "du": {
+              "args": [
+                [
+                  10,
+                  30,
+                  20,
+                  80,
+                  40,
+                  90
+                ],
+                20
+              ],
+              "mong": 80
+            }
+          },
+          {
+            "moTa": {
+              "en": "High fee ⇒ one trade 10 → 90 ⇒ 30",
+              "vi": "Phí cao ⇒ một giao dịch 10 → 90 ⇒ 30"
+            },
+            "goi": "textbookProfit([10,30,20,80,40,90], 50)",
+            "mongDoi": 30,
+            "du": {
+              "args": [
+                [
+                  10,
+                  30,
+                  20,
+                  80,
+                  40,
+                  90
+                ],
+                50
+              ],
+              "mong": 30
+            }
+          },
+          {
+            "moTa": {
+              "en": "Falling prices ⇒ 0",
+              "vi": "Giá giảm ⇒ 0"
+            },
+            "goi": "textbookProfit([90,70,50], 1)",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  90,
+                  70,
+                  50
+                ],
+                1
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "textbookProfit([], 5)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                5
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "textbookProfit([50], 0)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  50
+                ],
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "A long rise is one trade, not five",
+              "vi": "Đợt tăng dài là một giao dịch, không phải năm"
+            },
+            "goi": "textbookProfit([1,2,3,4,5,6], 2)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                2
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "textbookProfit([1,3,2,8,4,9], 2)",
+            "mongDoi": 8,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  3,
+                  2,
+                  8,
+                  4,
+                  9
+                ],
+                2
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "textbookProfit([5,5,5,5], 0)",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                0
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "textbookProfit([3,9,1,7,2,12,6,10], 3)",
+            "mongDoi": 14,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  9,
+                  1,
+                  7,
+                  2,
+                  12,
+                  6,
+                  10
+                ],
+                3
+              ],
+              "mong": 14
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 days (scan every earlier buy day ⇒ O(n²), times out)",
+              "vi": "Hiệu năng: 200 000 ngày (quét mọi ngày mua trước ⇒ O(n²), hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar p = []; for (var i = 0; i < 200000; i++) p.push(R(1000001)); return [textbookProfit(p, 0), textbookProfit(p, 300000), textbookProfit(p, 999999)];\n})()",
+            "mongDoi": [
+              33284060023,
+              16324532720,
+              0
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "textbookProfit",
+          "kieu": "(int[] prices, int fee) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long textbookProfit(int[] prices, int fee) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def textbookProfit(self, prices: List[int], fee: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Summing every positive day-to-day rise and subtracting the fee for each: a long rise split into many small \"trades\" pays the fee many times.|||Cộng mọi lần tăng giá ngày-qua-ngày và trừ phí cho mỗi lần: một đợt tăng dài bị chẻ thành nhiều \"giao dịch\" nhỏ, trả phí nhiều lần."
+        },
+        {
+          "loi": "Charging the fee on both buy and sell: the answer is too low.|||Tính phí cả lúc mua lẫn lúc bán: đáp án quá thấp."
+        },
+        {
+          "loi": "For every sell day, scanning all earlier buy days: O(n²), too slow for 200 000 days (and it still needs the previous trades' profit).|||Với mỗi ngày bán, quét mọi ngày mua trước đó: O(n²), quá chậm với 200 000 ngày (và vẫn cần lãi của các giao dịch trước)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "state machine",
+          "vi": "máy trạng thái"
+        },
+        {
+          "en": "transaction fee",
+          "vi": "phí giao dịch"
+        },
+        {
+          "en": "hold / free",
+          "vi": "đang giữ / không giữ"
+        },
+        {
+          "en": "transition",
+          "vi": "bước chuyển"
+        }
+      ]
+    },
+    {
+      "title": "Poster wall: count every square spot that is completely free",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "2D dynamic programming",
+        "ending-here state",
+        "counting"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The student union maps the notice wall as a grid: <code>grid[r][c]</code> is <code>'1'</code> if that tile is free and <code>'0'</code> if something is already pinned there. A square poster of any side length k ≥ 1 can go on any k × k block of free tiles.</p>\n<p>Write <code>countSquareSpots(grid)</code> returning the number of such blocks (all sizes, all positions; overlapping blocks count separately).</p>\n<p>Equivalent LeetCode pattern: <i>Count Square Submatrices with All Ones</i> — the lesson's Maximal Square state, summed instead of maximised. Large check: an 800 × 800 wall.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hội sinh viên số hoá bảng tin thành lưới: <code>grid[r][c]</code> là <code>'1'</code> nếu ô trống và <code>'0'</code> nếu đã có thứ ghim ở đó. Một poster vuông cạnh k ≥ 1 bất kỳ dán được lên mọi khối k × k toàn ô trống.</p>\n<p>Viết <code>countSquareSpots(grid)</code> trả về số khối như vậy (mọi cỡ, mọi vị trí; các khối chồng nhau tính riêng).</p>\n<p>Tương đương dạng LeetCode: <i>Count Square Submatrices with All Ones</i> — trạng thái Maximal Square của bài, nhưng cộng dồn thay vì lấy max. Kiểm lớn: bảng tin 800 × 800.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "grid — array of R strings of length C over \"0\"/\"1\".|||grid — mảng R chuỗi dài C gồm \"0\"/\"1\".",
+      "outputSpec": "number — the count of all-free square blocks.|||number — số khối vuông toàn ô trống.",
+      "constraints": "0 ≤ R, C ≤ 800.\nTarget O(R · C).|||0 ≤ R, C ≤ 800.\nMục tiêu O(R · C).",
+      "examplesJson": [
+        {
+          "input": "countSquareSpots([\"0111\",\"1111\",\"0111\"])",
+          "output": "15",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "State \"ending here\": <code>s[r][c]</code> = side of the largest free square whose bottom-right corner is (r, c).|||Trạng thái \"kết thúc tại đây\": <code>s[r][c]</code> = cạnh hình vuông trống lớn nhất có góc dưới-phải tại (r, c).",
+        "<code>s[r][c] = 1 + min(up, left, up-left)</code> for a free tile, 0 otherwise. A corner with value s is the corner of exactly s squares (sides 1 … s), so the answer is the sum of all values.|||<code>s[r][c] = 1 + min(trên, trái, chéo trên-trái)</code> với ô trống, 0 nếu không. Một góc có giá trị s là góc của đúng s hình vuông (cạnh 1 … s), nên đáp án là tổng mọi giá trị."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * grid: string[] of '0'/'1' ('1' = free tile)\n * returns the number of all-'1' square blocks of every size\n */\nfunction countSquareSpots(grid) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — side[r][c] = 1 + min(up, left, up-left); every corner contributes its side to the count.\nfunction countSquareSpots(grid) {\n  var R = grid.length, C = R ? grid[0].length : 0, total = 0;\n  var prev = new Int32Array(C + 1), cur = new Int32Array(C + 1); // side of the largest all-1 square with bottom-right corner here\n  for (var r = 0; r < R; r++) {\n    for (var c = 0; c < C; c++) {\n      if (grid[r][c] === '1') {\n        cur[c + 1] = 1 + Math.min(prev[c + 1], cur[c], prev[c]); // up, left, up-left\n        total += cur[c + 1]; // a corner with largest side s is the corner of exactly s squares (sides 1..s)\n      } else cur[c + 1] = 0;\n    }\n    var t = prev; prev = cur; cur = t;\n  }\n  return total;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A k × k free square with corner (r, c) exists iff the three neighbouring corners (up, left, up-left) each have a free square of side k − 1 — so the largest side at (r, c) is 1 + the minimum of the three. All squares with this corner are nested, sides 1 … s, hence exactly s of them, and every square has exactly one bottom-right corner, so summing counts each square once. Two rolling rows give O(C) memory, one pass O(R · C) time; the 800 × 800 answer (~1.7·10⁸) fits easily.</p>",
+      "solutionExplanationHtmlVi": "<p>Tồn tại hình vuông trống k × k với góc (r, c) khi và chỉ khi ba góc lân cận (trên, trái, chéo trên-trái) đều có hình vuông trống cạnh k − 1 — nên cạnh lớn nhất tại (r, c) là 1 + min của ba. Mọi hình vuông có góc này lồng nhau, cạnh 1 … s, nên có đúng s cái, và mỗi hình vuông có đúng một góc dưới-phải, nên cộng dồn đếm mỗi hình đúng một lần. Hai hàng cuộn cho bộ nhớ O(C), một lượt O(R · C) thời gian; đáp án 800 × 800 (~1,7·10⁸) vừa thoải mái.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "10 ones + 4 squares 2 × 2 + 1 square 3 × 3 = 15",
+              "vi": "10 ô + 4 hình 2 × 2 + 1 hình 3 × 3 = 15"
+            },
+            "goi": "countSquareSpots([\"0111\",\"1111\",\"0111\"])",
+            "mongDoi": 15,
+            "du": {
+              "args": [
+                [
+                  "0111",
+                  "1111",
+                  "0111"
+                ]
+              ],
+              "mong": 15
+            }
+          },
+          {
+            "moTa": {
+              "en": "Only 1 × 1 spots ⇒ 6",
+              "vi": "Chỉ có chỗ 1 × 1 ⇒ 6"
+            },
+            "goi": "countSquareSpots([\"101\",\"110\",\"011\"])",
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                [
+                  "101",
+                  "110",
+                  "011"
+                ]
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "Wall full ⇒ 0",
+              "vi": "Bảng kín ⇒ 0"
+            },
+            "goi": "countSquareSpots([\"000\"])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "000"
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "countSquareSpots([])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "countSquareSpots([\"1\"])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "1"
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "countSquareSpots([\"11\",\"11\"])",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "11",
+                  "11"
+                ]
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "countSquareSpots([\"1111\",\"1111\",\"1111\",\"1111\"])",
+            "mongDoi": 30,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "1111",
+                  "1111",
+                  "1111",
+                  "1111"
+                ]
+              ],
+              "mong": 30
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "countSquareSpots([\"11011\",\"11111\",\"01111\",\"11110\"])",
+            "mongDoi": 25,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "11011",
+                  "11111",
+                  "01111",
+                  "11110"
+                ]
+              ],
+              "mong": 25
+            }
+          },
+          {
+            "moTa": {
+              "en": "A single column",
+              "vi": "Một cột duy nhất"
+            },
+            "goi": "countSquareSpots([\"1\",\"1\",\"1\",\"1\"])",
+            "mongDoi": 4,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1"
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 800 × 800 free wall and a random one (grow-and-check ⇒ O(n⁴), times out)",
+              "vi": "Hiệu năng: bảng 800 × 800 trống và một bảng ngẫu nhiên (nới rồi kiểm ⇒ O(n⁴), hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = [], b = [], row = \"\"; for (var c = 0; c < 800; c++) row += \"1\"; for (var r = 0; r < 800; r++) { a.push(row); var s = \"\"; for (var c2 = 0; c2 < 800; c2++) s += R(20) ? \"1\" : \"0\"; b.push(s); } return [countSquareSpots(a), countSquareSpots(b)];\n})()",
+            "mongDoi": [
+              170986800,
+              2169946
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countSquareSpots",
+          "kieu": "(string[] grid) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long countSquareSpots(String[] grid) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countSquareSpots(self, grid: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "For each top-left corner, growing the square and re-checking the new row and column: O(n⁴) on a free wall.|||Với mỗi góc trên-trái, nới hình vuông rồi kiểm lại hàng và cột mới: O(n⁴) trên bảng trống."
+        },
+        {
+          "loi": "Taking the <code>max</code> of the table (that is the Maximal Square answer, not the count).|||Lấy <code>max</code> của bảng (đó là đáp án Maximal Square, không phải số đếm)."
+        },
+        {
+          "loi": "Comparing <code>grid[r][c] === 1</code> with a number: the grid holds characters, so nothing is ever free.|||So <code>grid[r][c] === 1</code> với số: lưới chứa ký tự, nên không ô nào được coi là trống."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "bottom-right corner",
+          "vi": "góc dưới-phải"
+        },
+        {
+          "en": "submatrix",
+          "vi": "ma trận con"
+        },
+        {
+          "en": "rolling rows",
+          "vi": "hàng cuộn"
+        },
+        {
+          "en": "maximal square",
+          "vi": "hình vuông lớn nhất"
+        }
+      ]
+    },
+    {
+      "title": "Hashtag reader: split it into the fewest dictionary words",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "dynamic programming",
+        "prefix state",
+        "word break"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A screen reader for the university's social page must read hashtags such as <code>#codelabfptu</code> aloud, so it splits the tag (without the <code>#</code>) into words from a dictionary <code>words</code>. Fewer words sound more natural.</p>\n<p>Write <code>fewestHashtagWords(tag, words)</code> returning the minimum number of dictionary words whose concatenation is exactly <code>tag</code> (words may repeat), or <code>-1</code> if the tag cannot be split. The empty tag needs 0 words.</p>\n<p>Equivalent LeetCode pattern: <i>Word Break</i>, minimisation variant — a prefix state on a string. Large check: a 3 000-character tag of <code>a</code>'s ending in <code>b</code> with dictionary <code>a, aa, …</code>: recursion without memo explodes; greedy \"longest word first\" is wrong.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trình đọc màn hình của trang mạng xã hội trường phải đọc to các hashtag như <code>#codelabfptu</code>, nên nó tách tag (bỏ <code>#</code>) thành các từ trong từ điển <code>words</code>. Ít từ nghe tự nhiên hơn.</p>\n<p>Viết <code>fewestHashtagWords(tag, words)</code> trả về số từ điển ít nhất mà nối lại đúng bằng <code>tag</code> (từ được lặp lại), hoặc <code>-1</code> nếu không tách được. Tag rỗng cần 0 từ.</p>\n<p>Tương đương dạng LeetCode: <i>Word Break</i>, biến thể tối thiểu — trạng thái tiền tố trên chuỗi. Kiểm lớn: tag 3 000 ký tự <code>a</code> kết thúc bằng <code>b</code> với từ điển <code>a, aa, …</code>: đệ quy không nhớ bùng nổ; tham lam \"từ dài nhất trước\" thì sai.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "tag — lowercase string; words — array of non-empty lowercase strings.|||tag — chuỗi chữ thường; words — mảng chuỗi chữ thường không rỗng.",
+      "outputSpec": "number — fewest words, or -1.|||number — số từ ít nhất, hoặc -1.",
+      "constraints": "0 ≤ tag.length ≤ 3 000; 1 ≤ words.length ≤ 1 000; 1 ≤ word length ≤ 20.\nTarget O(n · L) dictionary lookups, L = longest word.|||0 ≤ tag.length ≤ 3 000; 1 ≤ words.length ≤ 1 000; 1 ≤ độ dài từ ≤ 20.\nMục tiêu O(n · L) lần tra từ điển, L = từ dài nhất.",
+      "examplesJson": [
+        {
+          "input": "fewestHashtagWords(\"codelabfptu\", [\"code\",\"lab\",\"codelab\",\"fpt\",\"u\",\"fptu\"])",
+          "output": "2",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "State: <code>best[i]</code> = fewest words that spell the first i characters. The last of those words ends at i.|||Trạng thái: <code>best[i]</code> = số từ ít nhất ghép thành i ký tự đầu. Từ cuối cùng trong đó kết thúc tại i.",
+        "<code>best[i] = 1 + min best[i − len]</code> over lengths len where <code>tag.slice(i − len, i)</code> is a word; only lengths up to the longest word matter. Put the words in a Set.|||<code>best[i] = 1 + min best[i − len]</code> qua các độ dài len mà <code>tag.slice(i − len, i)</code> là một từ; chỉ cần xét độ dài tới từ dài nhất. Cho từ điển vào Set."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * tag: string, words: string[]\n * returns the fewest dictionary words whose concatenation is tag, or -1\n */\nfunction fewestHashtagWords(tag, words) {\n  // Write your solution here\n  return -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — best[i] = 1 + min best[i - len] over dictionary words ending at i.\nfunction fewestHashtagWords(tag, words) {\n  var dict = new Set(words), maxLen = 0;\n  for (var w of dict) if (w.length > maxLen) maxLen = w.length;\n  var n = tag.length, best = new Array(n + 1).fill(Infinity); // best[i] = fewest words covering tag[0 .. i)\n  best[0] = 0;\n  for (var i = 1; i <= n; i++) {\n    for (var len = 1; len <= maxLen && len <= i; len++) { // the LAST word ends at i and has length len\n      if (best[i - len] + 1 < best[i] && dict.has(tag.slice(i - len, i))) best[i] = best[i - len] + 1;\n    }\n  }\n  return best[n] === Infinity ? -1 : best[n];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Any split of tag[0..i) ends with some dictionary word tag[i−len..i), and the rest is a split of tag[0..i−len) — the fewest words for that prefix is best[i − len] (optimal substructure). Taking the minimum over all valid last words gives best[i]; best[0] = 0, and unreachable prefixes stay ∞ ⇒ answer −1. Filling i left to right makes each best[i − len] available. Time O(n · L) slices/lookups (each slice is O(L), so O(n · L²) characters in the worst case — still about 10⁶ for the limits), memory O(n + dictionary).</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi cách tách tag[0..i) đều kết thúc bằng một từ tag[i−len..i), phần còn lại là một cách tách tag[0..i−len) — số từ ít nhất cho tiền tố đó là best[i − len] (cấu trúc con tối ưu). Lấy min qua mọi từ cuối hợp lệ cho best[i]; best[0] = 0, tiền tố không tách được giữ ∞ ⇒ đáp án −1. Điền i từ trái sang phải để mỗi best[i − len] đã sẵn. Thời gian O(n · L) lần cắt/tra (mỗi lần cắt O(L), nên O(n · L²) ký tự trong trường hợp xấu — vẫn cỡ 10⁶ với ràng buộc), bộ nhớ O(n + từ điển).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "codelab + fptu ⇒ 2",
+              "vi": "codelab + fptu ⇒ 2"
+            },
+            "goi": "fewestHashtagWords(\"codelabfptu\", [\"code\",\"lab\",\"codelab\",\"fpt\",\"u\",\"fptu\"])",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "codelabfptu",
+                [
+                  "code",
+                  "lab",
+                  "codelab",
+                  "fpt",
+                  "u",
+                  "fptu"
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Greedy abc gets stuck; ab + cd ⇒ 2",
+              "vi": "Tham lam abc bị kẹt; ab + cd ⇒ 2"
+            },
+            "goi": "fewestHashtagWords(\"abcd\", [\"abc\",\"ab\",\"cd\"])",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "abcd",
+                [
+                  "abc",
+                  "ab",
+                  "cd"
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Impossible ⇒ -1",
+              "vi": "Không tách được ⇒ -1"
+            },
+            "goi": "fewestHashtagWords(\"hello\", [\"hel\",\"lo\",\"he\"])",
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                "hello",
+                [
+                  "hel",
+                  "lo",
+                  "he"
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Empty tag ⇒ 0",
+              "vi": "Tag rỗng ⇒ 0"
+            },
+            "goi": "fewestHashtagWords(\"\", [\"a\"])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                "",
+                [
+                  "a"
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "fewestHashtagWords(\"aaaa\", [\"a\",\"aa\"])",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                "aaaa",
+                [
+                  "a",
+                  "aa"
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "fewestHashtagWords(\"studyhardplayhard\", [\"study\",\"hard\",\"play\",\"stud\",\"yhard\",\"playhard\"])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                "studyhardplayhard",
+                [
+                  "study",
+                  "hard",
+                  "play",
+                  "stud",
+                  "yhard",
+                  "playhard"
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "fewestHashtagWords(\"xyz\", [\"x\",\"y\"])",
+            "mongDoi": -1,
+            "an": true,
+            "du": {
+              "args": [
+                "xyz",
+                [
+                  "x",
+                  "y"
+                ]
+              ],
+              "mong": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "fewestHashtagWords(\"catsanddogs\", [\"cat\",\"cats\",\"and\",\"sand\",\"dog\",\"dogs\",\"s\"])",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                "catsanddogs",
+                [
+                  "cat",
+                  "cats",
+                  "and",
+                  "sand",
+                  "dog",
+                  "dogs",
+                  "s"
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "fewestHashtagWords(\"abab\", [\"ab\",\"aba\",\"b\",\"a\"])",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                "abab",
+                [
+                  "ab",
+                  "aba",
+                  "b",
+                  "a"
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 3 000 a's ending in \"b\", dictionary a … a×10 (recursion without memo ⇒ exponential) + a 3 000-char solvable tag",
+              "vi": "Hiệu năng: 3 000 chữ a kết thúc bằng \"b\", từ điển a … a×10 (đệ quy không nhớ ⇒ hàm mũ) + một tag 3 000 ký tự tách được"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar w = [], s = \"\"; for (var i = 1; i <= 10; i++) { s += \"a\"; w.push(s); } var t = \"\"; for (var j = 0; j < 3000; j++) t += \"a\"; var syl = [\"ba\", \"na\", \"ban\", \"ana\", \"nab\"], u = \"\"; while (u.length < 2990) u += syl[R(5)]; return [fewestHashtagWords(t + \"b\", w), fewestHashtagWords(t, w), fewestHashtagWords(u, syl)];\n})()",
+            "mongDoi": [
+              -1,
+              300,
+              1132
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fewestHashtagWords",
+          "kieu": "(string tag, string[] words) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int fewestHashtagWords(String tag, String[] words) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fewestHashtagWords(self, tag: str, words: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Greedy longest match from the left: <code>\"abcd\"</code> with words <code>abc, ab, cd</code> takes <code>abc</code> and gets stuck, although <code>ab + cd</code> works.|||Tham lam khớp dài nhất từ trái: <code>\"abcd\"</code> với từ <code>abc, ab, cd</code> lấy <code>abc</code> rồi kẹt, dù <code>ab + cd</code> được."
+        },
+        {
+          "loi": "Recursion over \"which word comes first\" without memo: exponential on inputs like <code>aaaa…ab</code>.|||Đệ quy theo \"từ nào đứng đầu\" không nhớ: hàm mũ với đầu vào như <code>aaaa…ab</code>."
+        },
+        {
+          "loi": "Looking words up with <code>words.includes</code>: every lookup scans the whole list.|||Tra từ bằng <code>words.includes</code>: mỗi lần tra quét cả danh sách."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "prefix",
+          "vi": "tiền tố"
+        },
+        {
+          "en": "segmentation",
+          "vi": "tách từ"
+        },
+        {
+          "en": "dictionary lookup",
+          "vi": "tra từ điển"
+        },
+        {
+          "en": "optimal substructure",
+          "vi": "cấu trúc con tối ưu"
+        }
+      ]
+    },
+    {
+      "title": "Moving out of the dorm: the longest chain of nesting boxes",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "longest increasing subsequence",
+        "sorting trick",
+        "binary search"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Moving out at the end of the semester, a student wants to pack boxes inside each other to save space. Box <code>[w, h]</code> fits inside box <code>[W, H]</code> iff <code>w &lt; W</code> <b>and</b> <code>h &lt; H</code> (strictly; boxes cannot be rotated).</p>\n<p>Write <code>stackBoxes(boxes)</code> returning the largest number of boxes that can be nested one inside another in a single chain.</p>\n<p>Equivalent LeetCode pattern: <i>Russian Doll Envelopes</i> — a Longest Increasing Subsequence in disguise. Large check: 100 000 boxes, so the O(n²) LIS is too slow; you need the O(n log n) \"tails\" method plus the right sort for equal widths.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Dọn khỏi ký túc xá cuối kỳ, một sinh viên muốn lồng các hộp vào nhau cho gọn. Hộp <code>[w, h]</code> vừa trong hộp <code>[W, H]</code> khi và chỉ khi <code>w &lt; W</code> <b>và</b> <code>h &lt; H</code> (nghiêm ngặt; không xoay hộp).</p>\n<p>Viết <code>stackBoxes(boxes)</code> trả về số hộp lớn nhất lồng được vào nhau thành một chuỗi.</p>\n<p>Tương đương dạng LeetCode: <i>Russian Doll Envelopes</i> — dãy con tăng dài nhất đội lốt. Kiểm lớn: 100 000 hộp, nên LIS O(n²) quá chậm; cần cách \"tails\" O(n log n) cộng với cách sắp đúng cho các hộp cùng chiều rộng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "boxes — array of [w, h] with positive integers.|||boxes — mảng [w, h] số nguyên dương.",
+      "outputSpec": "number — the longest nesting chain.|||number — chuỗi lồng dài nhất.",
+      "constraints": "0 ≤ n ≤ 100 000; 1 ≤ w, h ≤ 10⁹.\nTarget O(n log n). Do not modify the input.|||0 ≤ n ≤ 100 000; 1 ≤ w, h ≤ 10⁹.\nMục tiêu O(n log n). Không sửa đầu vào.",
+      "examplesJson": [
+        {
+          "input": "stackBoxes([[5,4],[6,4],[6,7],[2,3]])",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Sort by width. Then a chain is a subsequence whose heights strictly increase — the LIS problem on heights.|||Sắp theo chiều rộng. Khi đó một chuỗi là dãy con có chiều cao tăng nghiêm ngặt — bài LIS trên chiều cao.",
+        "Trap: boxes with the SAME width must not both be picked. Sort equal widths by height DESCENDING, then no two of them can form an increasing pair.|||Bẫy: hai hộp CÙNG chiều rộng không được chọn cả hai. Sắp các hộp cùng rộng theo chiều cao GIẢM dần, khi đó không hai hộp nào trong số đó tạo được cặp tăng.",
+        "LIS in O(n log n): keep <code>tails[L]</code> = smallest last height of an increasing run of length L + 1; for each height, binary-search the first tail ≥ h and replace it (or append).|||LIS trong O(n log n): giữ <code>tails[L]</code> = chiều cao cuối nhỏ nhất của dãy tăng dài L + 1; với mỗi chiều cao, tìm nhị phân tail đầu tiên ≥ h và thay nó (hoặc nối vào cuối)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * boxes: [w, h][]\n * returns the length of the longest chain of boxes nested strictly in both dimensions\n */\nfunction stackBoxes(boxes) {\n  // Write your solution here\n  return boxes.length;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — sort (w asc, h desc), then O(n log n) LIS on heights with the tails array.\nfunction stackBoxes(boxes) {\n  var b = boxes.slice().sort(function (x, y) { return x[0] - y[0] || y[1] - x[1]; });\n  // After this sort, a nesting chain = a strictly increasing subsequence of heights.\n  // Equal widths are sorted by height DESCENDING so two of them can never both be chosen.\n  var tails = []; // tails[L] = smallest possible last height of an increasing run of length L + 1\n  for (var i = 0; i < b.length; i++) {\n    var h = b[i][1], lo = 0, hi = tails.length;\n    while (lo < hi) { var mid = (lo + hi) >> 1; if (tails[mid] < h) lo = mid + 1; else hi = mid; } // first tail ≥ h\n    tails[lo] = h;\n  }\n  return tails.length;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After sorting by (width asc, height desc), any strictly increasing subsequence of heights has strictly increasing widths as well: two boxes of equal width appear in decreasing height order, so they cannot both be in it. Conversely every nesting chain, listed from small to large, is such a subsequence. So the answer is the LIS of heights. The tails array is sorted and tails[L] is the smallest possible end of an increasing run of length L + 1; replacing the first tail ≥ h keeps that invariant, and its length is the LIS (patience sorting). O(n log n) time, O(n) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>Sau khi sắp theo (rộng tăng, cao giảm), mọi dãy con chiều cao tăng nghiêm ngặt cũng có chiều rộng tăng nghiêm ngặt: hai hộp cùng rộng xuất hiện theo chiều cao giảm, nên không thể cùng nằm trong dãy. Ngược lại mọi chuỗi lồng, liệt kê từ nhỏ tới lớn, là một dãy con như thế. Vậy đáp án là LIS của chiều cao. Mảng tails luôn sắp tăng và tails[L] là phần tử cuối nhỏ nhất có thể của một dãy tăng dài L + 1; thay tail đầu tiên ≥ h giữ nguyên bất biến đó, và độ dài mảng chính là LIS (patience sorting). O(n log n) thời gian, O(n) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "[2,3] ⊂ [5,4] ⊂ [6,7] ⇒ 3",
+              "vi": "[2,3] ⊂ [5,4] ⊂ [6,7] ⇒ 3"
+            },
+            "goi": "stackBoxes([[5,4],[6,4],[6,7],[2,3]])",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Identical boxes ⇒ 1",
+              "vi": "Hộp giống hệt ⇒ 1"
+            },
+            "goi": "stackBoxes([[1,1],[1,1],[1,1]])",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Equal widths must not chain",
+              "vi": "Cùng rộng không được nối"
+            },
+            "goi": "stackBoxes([[4,5],[4,6],[6,7],[2,3],[1,1]])",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    6,
+                    7
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "stackBoxes([])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "stackBoxes([[3,3]])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Widths up, heights down ⇒ 1",
+              "vi": "Rộng tăng, cao giảm ⇒ 1"
+            },
+            "goi": "stackBoxes([[1,9],[2,8],[3,7],[4,6]])",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    7
+                  ],
+                  [
+                    4,
+                    6
+                  ]
+                ]
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "stackBoxes([[1,1],[2,2],[3,3],[4,4],[5,5]])",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    5,
+                    5
+                  ]
+                ]
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "stackBoxes([[2,100],[3,200],[4,300],[5,500],[5,400],[5,250],[6,370],[6,360],[7,380]])",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    2,
+                    100
+                  ],
+                  [
+                    3,
+                    200
+                  ],
+                  [
+                    4,
+                    300
+                  ],
+                  [
+                    5,
+                    500
+                  ],
+                  [
+                    5,
+                    400
+                  ],
+                  [
+                    5,
+                    250
+                  ],
+                  [
+                    6,
+                    370
+                  ],
+                  [
+                    6,
+                    360
+                  ],
+                  [
+                    7,
+                    380
+                  ]
+                ]
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "stackBoxes([[10,8],[1,12],[6,15],[2,18]])",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    6,
+                    15
+                  ],
+                  [
+                    2,
+                    18
+                  ]
+                ]
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 random boxes (O(n²) LIS ⇒ 5·10⁹ steps, times out)",
+              "vi": "Hiệu năng: 100 000 hộp ngẫu nhiên (LIS O(n²) ⇒ 5·10⁹ bước, hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar b = []; for (var i = 0; i < 100000; i++) b.push([1 + R(1000), 1 + R(1000000)]); var first = b[0].join(); var r = stackBoxes(b); return [r, b[0].join() === first];\n})()",
+            "mongDoi": [
+              527,
+              true
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "stackBoxes",
+          "kieu": "(int[][] boxes) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int stackBoxes(int[][] boxes) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def stackBoxes(self, boxes: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting equal widths by height ascending: <code>[5, 4], [5, 7]</code> is counted as a chain of 2 although the widths are equal.|||Sắp các hộp cùng rộng theo cao tăng dần: <code>[5, 4], [5, 7]</code> bị tính là chuỗi 2 dù chiều rộng bằng nhau."
+        },
+        {
+          "loi": "The O(n²) LIS (<code>dp[i] = 1 + max dp[j]</code>): correct, but 5·10⁹ comparisons for 100 000 boxes.|||LIS O(n²) (<code>dp[i] = 1 + max dp[j]</code>): đúng, nhưng 5·10⁹ phép so với 100 000 hộp."
+        },
+        {
+          "loi": "Binary-searching for the first tail &gt; h instead of ≥ h: equal heights extend the run, breaking \"strictly\".|||Tìm nhị phân tail đầu tiên &gt; h thay vì ≥ h: chiều cao bằng nhau kéo dài dãy, phá chữ \"nghiêm ngặt\"."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "longest increasing subsequence (LIS)",
+          "vi": "dãy con tăng dài nhất"
+        },
+        {
+          "en": "patience sorting",
+          "vi": "sắp xếp kiểu bài patience"
+        },
+        {
+          "en": "strictly",
+          "vi": "nghiêm ngặt"
+        },
+        {
+          "en": "in disguise",
+          "vi": "đội lốt"
+        }
+      ]
+    },
+    {
+      "title": "Lecture recordings: merge adjacent clips at the lowest cost",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "interval DP",
+        "prefix sums",
+        "greedy vs DP"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A lecture was recorded as <code>n</code> consecutive clips of sizes <code>sizes[0 … n−1]</code> (MB). The video tool can only merge two <b>adjacent</b> clips at a time, and merging clips of sizes x and y costs x + y (it re-encodes both) and produces one clip of size x + y in their place. Repeat until one file remains.</p>\n<p>Write <code>minMergeCost(sizes)</code> returning the minimum total cost. Zero or one clip costs 0.</p>\n<p>This looks like lesson 6.1's \"merge log files\" (heap, any two files) — but the adjacency rule breaks the greedy: the right state is an interval <code>[l, r]</code> and the choice is where the last merge splits it. Equivalent LeetCode pattern: <i>Minimum Cost to Merge Stones</i> with K = 2.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một buổi giảng được ghi thành <code>n</code> đoạn liên tiếp cỡ <code>sizes[0 … n−1]</code> (MB). Công cụ video chỉ gộp được hai đoạn <b>kề nhau</b> mỗi lần, gộp hai đoạn cỡ x và y tốn x + y (mã hoá lại cả hai) và tạo một đoạn cỡ x + y thay vào chỗ chúng. Lặp lại tới khi còn một tệp.</p>\n<p>Viết <code>minMergeCost(sizes)</code> trả về tổng chi phí nhỏ nhất. Không có hoặc chỉ một đoạn thì tốn 0.</p>\n<p>Đề này trông giống \"gộp tệp log\" của bài 6.1 (heap, hai tệp bất kỳ) — nhưng luật kề nhau làm tham lam sai: trạng thái đúng là một khoảng <code>[l, r]</code> và lựa chọn là lần gộp cuối chia nó ở đâu. Tương đương dạng LeetCode: <i>Minimum Cost to Merge Stones</i> với K = 2.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "sizes — array of positive integers.|||sizes — mảng số nguyên dương.",
+      "outputSpec": "number — minimum total cost.|||number — tổng chi phí nhỏ nhất.",
+      "constraints": "0 ≤ n ≤ 200; 1 ≤ sizes[i] ≤ 10⁶.\nTarget O(n³).|||0 ≤ n ≤ 200; 1 ≤ sizes[i] ≤ 10⁶.\nMục tiêu O(n³).",
+      "examplesJson": [
+        {
+          "input": "minMergeCost([3,2,4])",
+          "output": "14",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Think about the LAST merge: it joins the file made from <code>[l..m]</code> with the file made from <code>[m+1..r]</code>, and it costs the total size of <code>[l..r]</code> no matter what.|||Nghĩ về lần gộp CUỐI: nó nối tệp tạo từ <code>[l..m]</code> với tệp tạo từ <code>[m+1..r]</code>, và luôn tốn tổng cỡ của <code>[l..r]</code> bất kể thế nào.",
+        "<code>cost[l][r] = min over m of cost[l][m] + cost[m+1][r] + sum(l..r)</code>, <code>cost[i][i] = 0</code>. Compute by increasing interval length; prefix sums give <code>sum(l..r)</code> in O(1).|||<code>cost[l][r] = min theo m của cost[l][m] + cost[m+1][r] + tổng(l..r)</code>, <code>cost[i][i] = 0</code>. Tính theo độ dài khoảng tăng dần; tổng tiền tố cho <code>tổng(l..r)</code> trong O(1)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * sizes: number[] (clip sizes in order)\n * returns the minimum total cost to merge adjacent clips into one (merging x and y costs x + y)\n */\nfunction minMergeCost(sizes) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — interval DP by increasing length: cost[l][r] = min_m cost[l][m] + cost[m+1][r] + sum(l..r).\nfunction minMergeCost(sizes) {\n  var n = sizes.length;\n  if (n <= 1) return 0;\n  var pre = [0];\n  for (var i = 0; i < n; i++) pre.push(pre[i] + sizes[i]);\n  // cost[i][j] = cheapest way to merge sizes[i..j] into ONE file\n  var cost = [];\n  for (var a = 0; a < n; a++) cost.push(new Float64Array(n));\n  for (var len = 2; len <= n; len++) {          // ORDER: shorter intervals first\n    for (var l = 0; l + len - 1 < n; l++) {\n      var r = l + len - 1, best = Infinity;\n      for (var m = l; m < r; m++) {             // the LAST merge joins [l..m] and [m+1..r]\n        var c = cost[l][m] + cost[m + 1][r];\n        if (c < best) best = c;\n      }\n      cost[l][r] = best + pre[r + 1] - pre[l]; // the last merge always costs the whole range\n    }\n  }\n  return cost[0][n - 1];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Any merge sequence for [l..r] ends with one merge of two adjacent blocks [l..m] and [m+1..r]; those were built independently, so the cheapest total with that split is cost[l][m] + cost[m+1][r] plus the final merge, which always costs sum(l..r). Minimising over m gives the recurrence (optimal substructure on intervals). Processing by length guarantees both sub-intervals are done. O(n³) time (1.3·10⁶ inner steps for n = 200), O(n²) memory. The greedy fails because a cheap early merge can create a large block that must be re-encoded many times later — exactly the kind of choice DP explores and greedy cannot undo.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi chuỗi gộp cho [l..r] đều kết thúc bằng một lần gộp hai khối kề [l..m] và [m+1..r]; hai khối đó dựng độc lập, nên tổng rẻ nhất với cách chia đó là cost[l][m] + cost[m+1][r] cộng lần gộp cuối, luôn tốn tổng(l..r). Lấy min theo m cho công thức (cấu trúc con tối ưu trên khoảng). Xử lý theo độ dài bảo đảm hai khoảng con đã xong. O(n³) thời gian (1,3·10⁶ bước trong cùng với n = 200), O(n²) bộ nhớ. Tham lam sai vì một lần gộp rẻ lúc đầu có thể tạo khối lớn phải mã hoá lại nhiều lần về sau — đúng loại lựa chọn DP xét hết còn tham lam không rút lại được.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "(3+2) then +4 ⇒ 5 + 9 = 14",
+              "vi": "(3+2) rồi +4 ⇒ 5 + 9 = 14"
+            },
+            "goi": "minMergeCost([3,2,4])",
+            "mongDoi": 14,
+            "du": {
+              "args": [
+                [
+                  3,
+                  2,
+                  4
+                ]
+              ],
+              "mong": 14
+            }
+          },
+          {
+            "moTa": {
+              "en": "Pairs first ⇒ 2 + 2 + 4 = 8",
+              "vi": "Gộp cặp trước ⇒ 2 + 2 + 4 = 8"
+            },
+            "goi": "minMergeCost([1,1,1,1])",
+            "mongDoi": 8,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": 8
+            }
+          },
+          {
+            "moTa": {
+              "en": "One clip ⇒ 0",
+              "vi": "Một đoạn ⇒ 0"
+            },
+            "goi": "minMergeCost([7])",
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  7
+                ]
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "minMergeCost([])",
+            "mongDoi": 0,
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "minMergeCost([5,9])",
+            "mongDoi": 14,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  9
+                ]
+              ],
+              "mong": 14
+            }
+          },
+          {
+            "moTa": {
+              "en": "Cheapest adjacent pair first is not optimal",
+              "vi": "Gộp cặp kề rẻ nhất trước không tối ưu"
+            },
+            "goi": "minMergeCost([3,2,2,3])",
+            "mongDoi": 20,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  2,
+                  2,
+                  3
+                ]
+              ],
+              "mong": 20
+            }
+          },
+          {
+            "moTa": {
+              "en": "Heap merging would ignore adjacency",
+              "vi": "Gộp bằng heap sẽ bỏ qua luật kề nhau"
+            },
+            "goi": "minMergeCost([10,1,10,1,10])",
+            "mongDoi": 75,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  1,
+                  10,
+                  1,
+                  10
+                ]
+              ],
+              "mong": 75
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "minMergeCost([7,4,4,2,6])",
+            "mongDoi": 52,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  4,
+                  4,
+                  2,
+                  6
+                ]
+              ],
+              "mong": 52
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "minMergeCost([4,1,1,4])",
+            "mongDoi": 18,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  1,
+                  1,
+                  4
+                ]
+              ],
+              "mong": 18
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 10",
+              "vi": "Ca ẩn 10"
+            },
+            "goi": "minMergeCost([3,5,1,2,6,8,2,9,4,1])",
+            "mongDoi": 131,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  5,
+                  1,
+                  2,
+                  6,
+                  8,
+                  2,
+                  9,
+                  4,
+                  1
+                ]
+              ],
+              "mong": 131
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 clips (recursion over split points without memo ⇒ Catalan many orders, times out)",
+              "vi": "Hiệu năng: 200 đoạn (đệ quy theo điểm chia không nhớ ⇒ số Catalan cách gộp, hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar s = []; for (var i = 0; i < 200; i++) s.push(1 + R(1000000)); return [minMergeCost(s), minMergeCost(s.slice(0, 57))];\n})()",
+            "mongDoi": [
+              758977713,
+              167653210
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "minMergeCost",
+          "kieu": "(int[] sizes) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long minMergeCost(int[] sizes) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def minMergeCost(self, sizes: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Greedy \"merge the cheapest adjacent pair\": on <code>[3, 2, 2, 3]</code> it merges 2 + 2 first and pays 21, while (3 + 2) and (2 + 3) first pays 20.|||Tham lam \"gộp cặp kề rẻ nhất\": với <code>[3, 2, 2, 3]</code> nó gộp 2 + 2 trước và tốn 21, trong khi gộp (3 + 2) và (2 + 3) trước chỉ tốn 20."
+        },
+        {
+          "loi": "Using a heap as in 6.1 (merge the two smallest anywhere): ignores adjacency, so the answer can be lower than possible.|||Dùng heap như 6.1 (gộp hai đoạn nhỏ nhất bất kỳ): bỏ qua luật kề nhau, nên đáp án có thể thấp hơn mức làm được."
+        },
+        {
+          "loi": "Filling the table by l and r in plain index order: <code>cost[m+1][r]</code> is read before it is computed. Iterate by interval length.|||Điền bảng theo l và r theo thứ tự chỉ số thường: <code>cost[m+1][r]</code> bị đọc trước khi tính. Hãy lặp theo độ dài khoảng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "interval DP",
+          "vi": "quy hoạch động trên khoảng"
+        },
+        {
+          "en": "split point",
+          "vi": "điểm chia"
+        },
+        {
+          "en": "prefix sum",
+          "vi": "tổng tiền tố"
+        },
+        {
+          "en": "adjacent",
+          "vi": "kề nhau"
+        }
+      ]
+    }
+  ]
+}

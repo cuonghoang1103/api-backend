@@ -69,7 +69,18 @@
               "vi": "2 666 g: 1 + 3 + 1 = 5 phần"
             },
             "goi": "maxPortion([5000,8000,3000], 5)",
-            "mongDoi": 2666
+            "mongDoi": 2666,
+            "du": {
+              "args": [
+                [
+                  5000,
+                  8000,
+                  3000
+                ],
+                5
+              ],
+              "mong": 2666
+            }
           },
           {
             "moTa": {
@@ -77,7 +88,17 @@
               "vi": "Không gộp được bao ⇒ 4"
             },
             "goi": "maxPortion([9,1], 2)",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  9,
+                  1
+                ],
+                2
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -85,7 +106,17 @@
               "vi": "Không đủ cả 1 gam mỗi phần ⇒ 0"
             },
             "goi": "maxPortion([2,3], 6)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  2,
+                  3
+                ],
+                6
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -94,7 +125,16 @@
             },
             "goi": "maxPortion([10000000], 1)",
             "mongDoi": 10000000,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10000000
+                ],
+                1
+              ],
+              "mong": 10000000
+            }
           },
           {
             "moTa": {
@@ -103,7 +143,18 @@
             },
             "goi": "maxPortion([7,7,7], 3)",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  7,
+                  7
+                ],
+                3
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -112,7 +163,18 @@
             },
             "goi": "maxPortion([1,1,1], 3)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                3
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -121,7 +183,19 @@
             },
             "goi": "maxPortion([100,1,1,1], 4)",
             "mongDoi": 25,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  100,
+                  1,
+                  1,
+                  1
+                ],
+                4
+              ],
+              "mong": 25
+            }
           },
           {
             "moTa": {
@@ -130,7 +204,17 @@
             },
             "goi": "maxPortion([10000000,10000000], 1000000000000)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10000000,
+                  10000000
+                ],
+                1000000000000
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -141,9 +225,25 @@
             "mongDoi": [
               9994403,
               4043
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxPortion",
+          "kieu": "(int[] bags, long students) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int maxPortion(int[] bags, long students) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxPortion(self, bags: List[int], students: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -237,7 +337,16 @@
               "vi": "3 + 3 + 3 (cắt đôi tham lam ra 4)"
             },
             "goi": "shortestLongestSegment([9], 2)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  9
+                ],
+                2
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -245,7 +354,18 @@
               "vi": "Ca 2"
             },
             "goi": "shortestLongestSegment([2700,1800,600], 4)",
-            "mongDoi": 900
+            "mongDoi": 900,
+            "du": {
+              "args": [
+                [
+                  2700,
+                  1800,
+                  600
+                ],
+                4
+              ],
+              "mong": 900
+            }
           },
           {
             "moTa": {
@@ -253,7 +373,17 @@
               "vi": "Không cắt ⇒ video dài nhất"
             },
             "goi": "shortestLongestSegment([500,300], 0)",
-            "mongDoi": 500
+            "mongDoi": 500,
+            "du": {
+              "args": [
+                [
+                  500,
+                  300
+                ],
+                0
+              ],
+              "mong": 500
+            }
           },
           {
             "moTa": {
@@ -262,7 +392,18 @@
             },
             "goi": "shortestLongestSegment([1,1,1], 100)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                100
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -271,7 +412,17 @@
             },
             "goi": "shortestLongestSegment([10,10], 2)",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  10
+                ],
+                2
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -280,7 +431,16 @@
             },
             "goi": "shortestLongestSegment([1000000000], 999999999)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000
+                ],
+                999999999
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -289,7 +449,19 @@
             },
             "goi": "shortestLongestSegment([7,17,4,9], 5)",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  17,
+                  4,
+                  9
+                ],
+                5
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -298,7 +470,17 @@
             },
             "goi": "shortestLongestSegment([1000000000,1], 3)",
             "mongDoi": 250000000,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1000000000,
+                  1
+                ],
+                3
+              ],
+              "mong": 250000000
+            }
           },
           {
             "moTa": {
@@ -306,9 +488,25 @@
               "vi": "Hiệu năng: 100 000 video tới 10⁹ giây, 1 000 nhát (thử x = 1, 2, 3 … không bao giờ xong)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = new Array(100000); for (var i = 0; i < a.length; i++) a[i] = 1 + R(1000000000); return shortestLongestSegment(a, 1000);\n})()",
-            "mongDoi": 989003143
+            "mongDoi": 989003143,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "shortestLongestSegment",
+          "kieu": "(int[] lengths, int maxCuts) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int shortestLongestSegment(int[] lengths, int maxCuts) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def shortestLongestSegment(self, lengths: List[int], maxCuts: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -404,7 +602,19 @@
               "vi": "Khoảng cách 10, 15, 20, 30, 35, 45 ⇒ thứ 2 là 15"
             },
             "goi": "kthSmallestGap([120,90,135,100], 2)",
-            "mongDoi": 15
+            "mongDoi": 15,
+            "du": {
+              "args": [
+                [
+                  120,
+                  90,
+                  135,
+                  100
+                ],
+                2
+              ],
+              "mong": 15
+            }
           },
           {
             "moTa": {
@@ -412,7 +622,18 @@
               "vi": "Mọi khoảng cách là 0"
             },
             "goi": "kthSmallestGap([5,5,5], 3)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5
+                ],
+                3
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -420,7 +641,17 @@
               "vi": "Sắp theo số, không theo chuỗi"
             },
             "goi": "kthSmallestGap([9,100], 1)",
-            "mongDoi": 91
+            "mongDoi": 91,
+            "du": {
+              "args": [
+                [
+                  9,
+                  100
+                ],
+                1
+              ],
+              "mong": 91
+            }
           },
           {
             "moTa": {
@@ -429,7 +660,18 @@
             },
             "goi": "kthSmallestGap([1,3,1], 1)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  3,
+                  1
+                ],
+                1
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -438,7 +680,18 @@
             },
             "goi": "kthSmallestGap([1,3,1], 3)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  3,
+                  1
+                ],
+                3
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -447,7 +700,21 @@
             },
             "goi": "kthSmallestGap([10,2,33,4,1000,7], 7)",
             "mongDoi": 23,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  2,
+                  33,
+                  4,
+                  1000,
+                  7
+                ],
+                7
+              ],
+              "mong": 23
+            }
           },
           {
             "moTa": {
@@ -456,7 +723,17 @@
             },
             "goi": "kthSmallestGap([0,1000000000], 1)",
             "mongDoi": 1000000000,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1000000000
+                ],
+                1
+              ],
+              "mong": 1000000000
+            }
           },
           {
             "moTa": {
@@ -465,7 +742,21 @@
             },
             "goi": "kthSmallestGap([1,2,3,4,5,6], 15)",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                15
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -477,9 +768,25 @@
               0,
               304074287,
               true
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "kthSmallestGap",
+          "kieu": "(int[] latencies, long k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int kthSmallestGap(int[] latencies, long k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def kthSmallestGap(self, latencies: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -512,6 +819,855 @@
         {
           "en": "comparator",
           "vi": "hàm so sánh"
+        }
+      ]
+    },
+    {
+      "title": "Print shop rush: the slowest printer speed that still makes the deadline",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 20,
+      "points": 10,
+      "concepts": [
+        "binary search on the answer",
+        "monotone predicate",
+        "ceiling division"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>Before exam week the campus print shop has orders of <code>pages[i]</code> pages and <code>hours</code> hours left. A printer set to <code>speed</code> pages/hour works on one order at a time and only switches orders at the start of an hour, so order i takes <code>⌈pages[i] / speed⌉</code> hours. Slower is quieter and cheaper.</p>\n<p>Write <code>printSpeed(pages, hours)</code> returning the <b>smallest integer speed</b> that finishes all orders within <code>hours</code>. It is guaranteed that <code>hours ≥ pages.length</code>, so an answer exists.</p>\n<p>Equivalent LeetCode pattern: <i>Koko Eating Bananas</i>. Large check: 100 000 orders of up to 10⁹ pages — trying speeds 1, 2, 3, … is hopeless.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trước tuần thi, tiệm in của trường có các đơn <code>pages[i]</code> trang và còn <code>hours</code> giờ. Máy in đặt tốc độ <code>speed</code> trang/giờ làm từng đơn một và chỉ đổi đơn ở đầu mỗi giờ, nên đơn i mất <code>⌈pages[i] / speed⌉</code> giờ. Chạy chậm thì êm và tiết kiệm hơn.</p>\n<p>Viết <code>printSpeed(pages, hours)</code> trả về <b>tốc độ nguyên nhỏ nhất</b> in xong mọi đơn trong <code>hours</code> giờ. Bảo đảm <code>hours ≥ pages.length</code>, nên luôn có đáp án.</p>\n<p>Tương đương dạng LeetCode: <i>Koko Eating Bananas</i>. Kiểm lớn: 100 000 đơn tới 10⁹ trang — thử tốc độ 1, 2, 3, … là vô vọng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "pages — positive integers; hours — integer ≥ pages.length.|||pages — số nguyên dương; hours — số nguyên ≥ pages.length.",
+      "outputSpec": "number — the minimum speed.|||number — tốc độ nhỏ nhất.",
+      "constraints": "1 ≤ n ≤ 100 000; 1 ≤ pages[i] ≤ 10⁹; n ≤ hours ≤ 10⁹.\nTarget O(n log max).|||1 ≤ n ≤ 100 000; 1 ≤ pages[i] ≤ 10⁹; n ≤ hours ≤ 10⁹.\nMục tiêu O(n log max).",
+      "examplesJson": [
+        {
+          "input": "printSpeed([3,6,7,11], 8)",
+          "output": "4",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Monotone question: \"can speed v finish in time?\" — if v works, every faster speed works too. So binary search for the first v that works.|||Câu hỏi đơn điệu: \"tốc độ v có kịp không?\" — nếu v kịp thì mọi tốc độ nhanh hơn cũng kịp. Vậy tìm nhị phân v đầu tiên kịp.",
+        "Range: 1 … max(pages) (at max(pages) every order takes exactly 1 hour). The check sums <code>Math.ceil(p / v)</code>.|||Khoảng: 1 … max(pages) (ở max(pages) mọi đơn mất đúng 1 giờ). Phép kiểm cộng <code>Math.ceil(p / v)</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * pages: number[], hours: number (>= pages.length)\n * returns the smallest integer speed so that sum(ceil(pages[i] / speed)) <= hours\n */\nfunction printSpeed(pages, hours) {\n  // Write your solution here\n  return Math.max(...pages);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — first speed in [1, max(pages)] whose total hours fit.\nfunction printSpeed(pages, hours) {\n  var ceil = Math.ceil; // local alias: one lookup instead of one per order\n  function hoursAt(speed) { // each order takes ceil(p / speed) whole hours (the printer does one order per hour slot)\n    var h = 0;\n    for (var i = 0; i < pages.length; i++) { h += ceil(pages[i] / speed); if (h > hours) return h; } // stop early\n    return h;\n  }\n  var lo = 1, hi = 1;\n  for (var j = 0; j < pages.length; j++) if (pages[j] > hi) hi = pages[j]; // speed = max pages: one hour per order — always enough\n  while (lo < hi) { // first speed where hoursAt(speed) <= hours (monotone: faster never takes longer)\n    var mid = Math.floor((lo + hi) / 2);\n    if (hoursAt(mid) <= hours) hi = mid; else lo = mid + 1;\n  }\n  return lo;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>hoursAt(v) is non-increasing in v, so the predicate hoursAt(v) ≤ hours is false…false true…true over 1 … max(pages), and max(pages) is true because n ≤ hours. The first-true binary search does O(log max) ≈ 30 checks of O(n) each — about 3·10⁶ steps for the big input. Stopping the sum once it exceeds <code>hours</code> keeps it cheap and keeps the sum small.</p>",
+      "solutionExplanationHtmlVi": "<p>hoursAt(v) không tăng theo v, nên mệnh đề hoursAt(v) ≤ hours có dạng sai…sai đúng…đúng trên 1 … max(pages), và max(pages) cho đúng vì n ≤ hours. Tìm nhị phân \"đúng đầu tiên\" làm O(log max) ≈ 30 lần kiểm, mỗi lần O(n) — khoảng 3·10⁶ bước ở đầu vào lớn. Dừng phép cộng khi đã vượt <code>hours</code> giữ nó rẻ và giữ tổng nhỏ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Speed 4 ⇒ 1 + 2 + 2 + 3 = 8 hours",
+              "vi": "Tốc độ 4 ⇒ 1 + 2 + 2 + 3 = 8 giờ"
+            },
+            "goi": "printSpeed([3,6,7,11], 8)",
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  3,
+                  6,
+                  7,
+                  11
+                ],
+                8
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "One hour per order ⇒ 30",
+              "vi": "Mỗi đơn một giờ ⇒ 30"
+            },
+            "goi": "printSpeed([30,11,23,4,20], 5)",
+            "mongDoi": 30,
+            "du": {
+              "args": [
+                [
+                  30,
+                  11,
+                  23,
+                  4,
+                  20
+                ],
+                5
+              ],
+              "mong": 30
+            }
+          },
+          {
+            "moTa": {
+              "en": "One spare hour ⇒ 23",
+              "vi": "Dư một giờ ⇒ 23"
+            },
+            "goi": "printSpeed([30,11,23,4,20], 6)",
+            "mongDoi": 23,
+            "du": {
+              "args": [
+                [
+                  30,
+                  11,
+                  23,
+                  4,
+                  20
+                ],
+                6
+              ],
+              "mong": 23
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "printSpeed([1], 1)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1
+                ],
+                1
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "One order over two hours ⇒ 501",
+              "vi": "Một đơn trong hai giờ ⇒ 501"
+            },
+            "goi": "printSpeed([1001], 2)",
+            "mongDoi": 501,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1001
+                ],
+                2
+              ],
+              "mong": 501
+            }
+          },
+          {
+            "moTa": {
+              "en": "Plenty of time ⇒ speed 1",
+              "vi": "Thừa thời gian ⇒ tốc độ 1"
+            },
+            "goi": "printSpeed([5,5,5,5], 1000)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ],
+                1000
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Total/hours says 4, the ceilings force 5",
+              "vi": "Tổng/giờ ra 4, phần làm tròn buộc phải là 5"
+            },
+            "goi": "printSpeed([9,9,9], 7)",
+            "mongDoi": 5,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  9,
+                  9,
+                  9
+                ],
+                7
+              ],
+              "mong": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "printSpeed([7,1,7,1,7], 7)",
+            "mongDoi": 7,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  1,
+                  7,
+                  1,
+                  7
+                ],
+                7
+              ],
+              "mong": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 orders up to 10⁹ pages (trying speeds 1, 2, 3, … ⇒ times out)",
+              "vi": "Hiệu năng: 100 000 đơn tới 10⁹ trang (thử tốc độ 1, 2, 3, … ⇒ hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar p = []; for (var i = 0; i < 100000; i++) p.push(1 + R(1000000000)); return [printSpeed(p, 100000), printSpeed(p, 250000), printSpeed(p, 1000000000)];\n})()",
+            "mongDoi": [
+              999999879,
+              239084184,
+              47098
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "printSpeed",
+          "kieu": "(int[] pages, int hours) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int printSpeed(int[] pages, int hours) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def printSpeed(self, pages: List[int], hours: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Trying speeds upward from 1: up to 10⁹ checks of O(n) each.|||Thử tốc độ tăng dần từ 1: tới 10⁹ lần kiểm, mỗi lần O(n)."
+        },
+        {
+          "loi": "Answering <code>⌈total pages / hours⌉</code>: ignores that each order wastes the rest of its last hour.|||Trả <code>⌈tổng trang / hours⌉</code>: bỏ qua việc mỗi đơn phí phần còn lại của giờ cuối."
+        },
+        {
+          "loi": "Using <code>Math.floor</code> instead of <code>Math.ceil</code>: an order of 5 pages at speed 4 needs 2 hours, not 1.|||Dùng <code>Math.floor</code> thay vì <code>Math.ceil</code>: đơn 5 trang ở tốc độ 4 cần 2 giờ, không phải 1."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "answer space",
+          "vi": "không gian đáp án"
+        },
+        {
+          "en": "feasibility check",
+          "vi": "phép kiểm khả thi"
+        },
+        {
+          "en": "ceiling",
+          "vi": "làm tròn lên"
+        },
+        {
+          "en": "monotone",
+          "vi": "đơn điệu"
+        }
+      ]
+    },
+    {
+      "title": "Dorm Wi-Fi: spread k access points as far apart as possible",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "binary search on the answer",
+        "greedy feasibility",
+        "last true"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A long dorm corridor has power sockets at the distinct positions <code>positions</code> (metres). IT must mount <code>k</code> access points on sockets so that interference is low: they want the <b>smallest distance between any two access points</b> to be as large as possible.</p>\n<p>Write <code>placeAccessPoints(positions, k)</code> returning that largest possible minimum distance (<code>2 ≤ k ≤ positions.length</code>).</p>\n<p>Equivalent LeetCode pattern: <i>Magnetic Force Between Two Balls</i> / <i>Aggressive Cows</i> — maximise the minimum, so binary search for the <b>last</b> feasible distance. Large check: 100 000 sockets over 10⁹ metres.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hành lang ký túc xá dài có ổ điện ở các vị trí khác nhau <code>positions</code> (mét). IT phải gắn <code>k</code> bộ phát Wi-Fi vào ổ sao cho ít nhiễu: họ muốn <b>khoảng cách nhỏ nhất giữa hai bộ phát bất kỳ</b> càng lớn càng tốt.</p>\n<p>Viết <code>placeAccessPoints(positions, k)</code> trả về khoảng cách nhỏ nhất lớn nhất có thể đó (<code>2 ≤ k ≤ positions.length</code>).</p>\n<p>Tương đương dạng LeetCode: <i>Magnetic Force Between Two Balls</i> / <i>Aggressive Cows</i> — tối đa hoá cái nhỏ nhất, nên tìm nhị phân khoảng cách khả thi <b>cuối cùng</b>. Kiểm lớn: 100 000 ổ trên 10⁹ mét.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "positions — distinct non-negative integers (any order); k — number of access points.|||positions — số nguyên không âm khác nhau (thứ tự bất kỳ); k — số bộ phát.",
+      "outputSpec": "number — the maximum possible minimum gap.|||number — khoảng cách nhỏ nhất lớn nhất có thể.",
+      "constraints": "2 ≤ k ≤ n ≤ 100 000; 0 ≤ positions[i] ≤ 10⁹.\nDo not modify <code>positions</code>.|||2 ≤ k ≤ n ≤ 100 000; 0 ≤ positions[i] ≤ 10⁹.\nKhông sửa <code>positions</code>.",
+      "examplesJson": [
+        {
+          "input": "placeAccessPoints([1,2,3,4,7], 3)",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Feasibility of a distance d is easy: sort, put the first point on the leftmost socket, then always on the next socket at least d further. If you place k, d is feasible.|||Kiểm khả thi một khoảng d thì dễ: sắp xếp, đặt bộ đầu ở ổ trái nhất, rồi luôn đặt ở ổ kế tiếp cách ít nhất d. Đặt được k bộ thì d khả thi.",
+        "Feasible d's form a prefix 0 … D, so binary search the LAST true. Use <code>mid = ⌊(lo + hi + 1) / 2⌋</code> with <code>lo = mid</code> / <code>hi = mid − 1</code>.|||Các d khả thi tạo thành tiền tố 0 … D, nên tìm nhị phân \"đúng CUỐI cùng\". Dùng <code>mid = ⌊(lo + hi + 1) / 2⌋</code> với <code>lo = mid</code> / <code>hi = mid − 1</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * positions: number[] (distinct socket positions), k: number of access points\n * returns the largest possible minimum distance between chosen positions\n */\nfunction placeAccessPoints(positions, k) {\n  // Write your solution here\n  return 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — sort a copy; binary search the last distance d for which greedy placement fits k points.\nfunction placeAccessPoints(positions, k) {\n  var p = positions.slice().sort(function (a, b) { return a - b; });\n  function fits(d) { // can we place k points with every gap >= d? greedy: always take the leftmost allowed spot\n    var count = 1, last = p[0];\n    for (var i = 1; i < p.length; i++) if (p[i] - last >= d) { count++; last = p[i]; if (count >= k) return true; }\n    return count >= k;\n  }\n  var lo = 0, hi = p[p.length - 1] - p[0]; // answer in [0, span]; fits(0) is always true\n  while (lo < hi) { // LAST d where fits(d) is true\n    var mid = Math.floor((lo + hi + 1) / 2); // round UP so lo = mid always makes progress\n    if (fits(mid)) lo = mid; else hi = mid - 1;\n  }\n  return lo;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Greedy feasibility is exact: if any placement with gaps ≥ d exists, moving each point to the leftmost allowed socket (in order) keeps all gaps ≥ d, so the greedy places at least as many points. Feasibility is monotone (a smaller d is easier), so the answer is the last feasible d in [0, span]. Sorting O(n log n) plus O(log span) ≈ 30 greedy passes of O(n). The rounding-up mid is what guarantees progress for \"last true\".</p>",
+      "solutionExplanationHtmlVi": "<p>Kiểm khả thi tham lam là chính xác: nếu có cách đặt với mọi khoảng ≥ d, dời từng bộ về ổ hợp lệ trái nhất (theo thứ tự) vẫn giữ mọi khoảng ≥ d, nên tham lam đặt được ít nhất chừng ấy bộ. Tính khả thi đơn điệu (d nhỏ hơn dễ hơn), nên đáp án là d khả thi cuối cùng trong [0, độ dài]. Sắp O(n log n) cộng O(log độ dài) ≈ 30 lượt tham lam O(n). mid làm tròn lên là thứ bảo đảm vòng lặp tiến lên với \"đúng cuối cùng\".</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "1, 4, 7 ⇒ 3",
+              "vi": "1, 4, 7 ⇒ 3"
+            },
+            "goi": "placeAccessPoints([1,2,3,4,7], 3)",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  7
+                ],
+                3
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two points: the two ends ⇒ 999 999 999",
+              "vi": "Hai bộ: hai đầu ⇒ 999 999 999"
+            },
+            "goi": "placeAccessPoints([5,4,3,2,1,1000000000], 2)",
+            "mongDoi": 999999999,
+            "du": {
+              "args": [
+                [
+                  5,
+                  4,
+                  3,
+                  2,
+                  1,
+                  1000000000
+                ],
+                2
+              ],
+              "mong": 999999999
+            }
+          },
+          {
+            "moTa": {
+              "en": "Unsorted input, all sockets used ⇒ 3",
+              "vi": "Đầu vào chưa sắp, dùng mọi ổ ⇒ 3"
+            },
+            "goi": "placeAccessPoints([9,1,4], 3)",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  9,
+                  1,
+                  4
+                ],
+                3
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "placeAccessPoints([0,10], 2)",
+            "mongDoi": 10,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  10
+                ],
+                2
+              ],
+              "mong": 10
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "placeAccessPoints([1,2,8,4,9], 3)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  8,
+                  4,
+                  9
+                ],
+                3
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "placeAccessPoints([0,3,6,9,12,15], 4)",
+            "mongDoi": 3,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  3,
+                  6,
+                  9,
+                  12,
+                  15
+                ],
+                4
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "placeAccessPoints([100,101,102,200,201,300], 4)",
+            "mongDoi": 2,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  100,
+                  101,
+                  102,
+                  200,
+                  201,
+                  300
+                ],
+                4
+              ],
+              "mong": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "placeAccessPoints([0,1,2,3,4,5,6,7,8,9], 10)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                10
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 100 000 sockets over 10⁹ m, k = 2, 50 and 5 000 (linear search on d ⇒ times out)",
+              "vi": "Hiệu năng: 100 000 ổ trên 10⁹ m, k = 2, 50 và 5 000 (dò d tuyến tính ⇒ hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar s = new Set(); while (s.size < 100000) s.add(R(1000000000)); var p = Array.from(s); var f = p[0]; return [placeAccessPoints(p, 2), placeAccessPoints(p, 50), placeAccessPoints(p, 5000), p[0] === f];\n})()",
+            "mongDoi": [
+              999999316,
+              20397942,
+              189698,
+              true
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "placeAccessPoints",
+          "kieu": "(int[] positions, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int placeAccessPoints(int[] positions, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def placeAccessPoints(self, positions: List[int], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting to sort: the greedy placement assumes sockets in corridor order.|||Quên sắp xếp: cách đặt tham lam giả định ổ theo thứ tự dọc hành lang."
+        },
+        {
+          "loi": "<code>mid = ⌊(lo + hi) / 2⌋</code> together with <code>lo = mid</code>: when hi = lo + 1 the loop never ends.|||<code>mid = ⌊(lo + hi) / 2⌋</code> cùng với <code>lo = mid</code>: khi hi = lo + 1 vòng lặp không bao giờ dừng."
+        },
+        {
+          "loi": "Trying d = 1, 2, 3, … one by one: up to 10⁹ feasibility checks.|||Thử d = 1, 2, 3, … lần lượt: tới 10⁹ lần kiểm khả thi."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "maximise the minimum",
+          "vi": "tối đa hoá giá trị nhỏ nhất"
+        },
+        {
+          "en": "last true",
+          "vi": "đúng cuối cùng"
+        },
+        {
+          "en": "feasibility",
+          "vi": "tính khả thi"
+        },
+        {
+          "en": "round up",
+          "vi": "làm tròn lên"
+        }
+      ]
+    },
+    {
+      "title": "Bulk price grid: the k-th cheapest combination",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "binary search on the answer",
+        "counting",
+        "k-th smallest"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The stationery shop prices bulk orders with a grid: buying <code>i</code> packs (1 ≤ i ≤ m) of a <code>j</code>-notebook bundle (1 ≤ j ≤ n) costs <code>i · j</code> thousand đồng. The grid has m · n entries (with repeats).</p>\n<p>Write <code>kthInTable(m, n, k)</code> returning the k-th smallest entry of the grid (1-based, counting repeats).</p>\n<p>Equivalent LeetCode pattern: <i>Kth Smallest Number in Multiplication Table</i>. The large checks have m = n = 30 000: 9·10⁸ entries — you cannot list them. Binary search on the <b>value</b>, and count entries ≤ x row by row in O(m).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhà sách định giá đơn sỉ theo một bảng: mua <code>i</code> gói (1 ≤ i ≤ m) loại bó <code>j</code> cuốn vở (1 ≤ j ≤ n) giá <code>i · j</code> nghìn đồng. Bảng có m · n ô (có lặp giá trị).</p>\n<p>Viết <code>kthInTable(m, n, k)</code> trả về giá trị nhỏ thứ k của bảng (đếm từ 1, tính cả lặp).</p>\n<p>Tương đương dạng LeetCode: <i>Kth Smallest Number in Multiplication Table</i>. Các kiểm lớn có m = n = 30 000: 9·10⁸ ô — không thể liệt kê. Tìm nhị phân trên <b>giá trị</b>, và đếm số ô ≤ x theo từng hàng trong O(m).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "m, n — grid size; k — rank (1 ≤ k ≤ m · n).|||m, n — cỡ bảng; k — thứ hạng (1 ≤ k ≤ m · n).",
+      "outputSpec": "number — the k-th smallest entry.|||number — giá trị nhỏ thứ k.",
+      "constraints": "1 ≤ m, n ≤ 30 000.\nTarget O(m log(m·n)).|||1 ≤ m, n ≤ 30 000.\nMục tiêu O(m log(m·n)).",
+      "examplesJson": [
+        {
+          "input": "kthInTable(3, 3, 5)",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "\"How many entries are ≤ x?\" is easy: row i holds i, 2i, …, n·i, so it contributes <code>min(n, ⌊x / i⌋)</code>.|||\"Có bao nhiêu ô ≤ x?\" thì dễ: hàng i chứa i, 2i, …, n·i, nên góp <code>min(n, ⌊x / i⌋)</code>.",
+        "That count is non-decreasing in x. The answer is the FIRST x whose count reaches k — search x in [1, m·n].|||Số đếm đó không giảm theo x. Đáp án là x ĐẦU TIÊN có số đếm đạt k — tìm x trong [1, m·n].",
+        "No need to check that x is a product: the first x with count ≥ k always is (the count only jumps at products).|||Không cần kiểm x có phải tích không: x đầu tiên có số đếm ≥ k luôn là một tích (số đếm chỉ nhảy tại các tích)."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * m, n: grid size, k: 1-based rank\n * returns the k-th smallest value among i * j (1 <= i <= m, 1 <= j <= n)\n */\nfunction kthInTable(m, n, k) {\n  // Write your solution here\n  return k;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — first x whose count of products <= x reaches k; count row by row with min(n, floor(x / i)).\nfunction kthInTable(m, n, k) {\n  function countAtMost(x) { // how many products i*j (1 ≤ i ≤ m, 1 ≤ j ≤ n) are ≤ x: row i contributes min(n, ⌊x/i⌋)\n    var c = 0;\n    for (var i = 1; i <= m; i++) { var r = Math.floor(x / i); if (r === 0) break; c += r < n ? r : n; }\n    return c;\n  }\n  var lo = 1, hi = m * n;\n  while (lo < hi) { // FIRST x with countAtMost(x) >= k — that x is itself a product in the table\n    var mid = Math.floor((lo + hi) / 2);\n    if (countAtMost(mid) >= k) hi = mid; else lo = mid + 1;\n  }\n  return lo;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Let c(x) = number of entries ≤ x. c is non-decreasing, c(m·n) = m·n ≥ k, and the k-th smallest value v is exactly the smallest x with c(x) ≥ k (c(v − 1) &lt; k ≤ c(v) by definition of rank). So a first-true binary search over x ∈ [1, m·n] returns v; c(x) costs O(m) (with an early break once ⌊x/i⌋ = 0). Total O(m · log(m·n)) ≈ 30 000 · 30 = 9·10⁵ steps per query. Values stay below 9·10⁸, exact.</p>",
+      "solutionExplanationHtmlVi": "<p>Gọi c(x) = số ô ≤ x. c không giảm, c(m·n) = m·n ≥ k, và giá trị nhỏ thứ k là v đúng bằng x nhỏ nhất có c(x) ≥ k (theo định nghĩa thứ hạng, c(v − 1) &lt; k ≤ c(v)). Vậy tìm nhị phân \"đúng đầu tiên\" trên x ∈ [1, m·n] trả về v; c(x) tốn O(m) (dừng sớm khi ⌊x/i⌋ = 0). Tổng O(m · log(m·n)) ≈ 30 000 · 30 = 9·10⁵ bước mỗi truy vấn. Giá trị dưới 9·10⁸, chính xác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "1 2 2 3 3 4 6 6 9 ⇒ 3",
+              "vi": "1 2 2 3 3 4 6 6 9 ⇒ 3"
+            },
+            "goi": "kthInTable(3, 3, 5)",
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                3,
+                3,
+                5
+              ],
+              "mong": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Largest entry ⇒ 6",
+              "vi": "Ô lớn nhất ⇒ 6"
+            },
+            "goi": "kthInTable(2, 3, 6)",
+            "mongDoi": 6,
+            "du": {
+              "args": [
+                2,
+                3,
+                6
+              ],
+              "mong": 6
+            }
+          },
+          {
+            "moTa": {
+              "en": "1 × 1 grid",
+              "vi": "Bảng 1 × 1"
+            },
+            "goi": "kthInTable(1, 1, 1)",
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                1,
+                1,
+                1
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "kthInTable(3, 3, 1)",
+            "mongDoi": 1,
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                3,
+                1
+              ],
+              "mong": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "kthInTable(3, 3, 9)",
+            "mongDoi": 9,
+            "an": true,
+            "du": {
+              "args": [
+                3,
+                3,
+                9
+              ],
+              "mong": 9
+            }
+          },
+          {
+            "moTa": {
+              "en": "A value repeated several times",
+              "vi": "Một giá trị lặp nhiều lần"
+            },
+            "goi": "kthInTable(4, 4, 7)",
+            "mongDoi": 4,
+            "an": true,
+            "du": {
+              "args": [
+                4,
+                4,
+                7
+              ],
+              "mong": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "A single row",
+              "vi": "Một hàng duy nhất"
+            },
+            "goi": "kthInTable(1, 50, 37)",
+            "mongDoi": 37,
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                50,
+                37
+              ],
+              "mong": 37
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "kthInTable(45, 12, 300)",
+            "mongDoi": 133,
+            "an": true,
+            "du": {
+              "args": [
+                45,
+                12,
+                300
+              ],
+              "mong": 133
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "kthInTable(100, 100, 5000)",
+            "mongDoi": 1917,
+            "an": true,
+            "du": {
+              "args": [
+                100,
+                100,
+                5000
+              ],
+              "mong": 1917
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: m = n = 30 000 (9·10⁸ entries — listing them is impossible)",
+              "vi": "Hiệu năng: m = n = 30 000 (9·10⁸ ô — không thể liệt kê)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nreturn [kthInTable(30000, 30000, 450000000), kthInTable(30000, 29999, 1 + R(899970000)), kthInTable(29000, 30000, 7)];\n})()",
+            "mongDoi": [
+              168028638,
+              2855354,
+              4
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "kthInTable",
+          "kieu": "(int m, int n, long k) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long kthInTable(int m, int n, long k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def kthInTable(self, m: int, n: int, k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Building all m·n products and sorting: impossible at 9·10⁸ entries.|||Dựng cả m·n tích rồi sắp: bất khả với 9·10⁸ ô."
+        },
+        {
+          "loi": "Searching for an x with count EXACTLY k: with repeats such an x may not exist.|||Tìm x có số đếm ĐÚNG BẰNG k: khi có lặp thì x như vậy có thể không tồn tại."
+        },
+        {
+          "loi": "Counting <code>⌊x / i⌋</code> without capping at n: rows count products beyond the grid.|||Đếm <code>⌊x / i⌋</code> mà không chặn ở n: các hàng đếm cả tích nằm ngoài bảng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "k-th smallest",
+          "vi": "nhỏ thứ k"
+        },
+        {
+          "en": "rank",
+          "vi": "thứ hạng"
+        },
+        {
+          "en": "count function",
+          "vi": "hàm đếm"
+        },
+        {
+          "en": "multiplication table",
+          "vi": "bảng cửu chương"
         }
       ]
     }

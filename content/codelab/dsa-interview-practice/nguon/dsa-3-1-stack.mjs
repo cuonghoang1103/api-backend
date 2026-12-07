@@ -19,7 +19,7 @@ function firstBadBracket(code) {
   return stack.length ? stack[0] : -1;
 }
 const D1 = bai({
-  ten: 'Editor lint: the first bracket to underline', kho: 'EASY', phut: 15, ham: 'firstBadBracket',
+  ten: 'Editor lint: the first bracket to underline', kho: 'EASY', phut: 15, ham: 'firstBadBracket', kieu: '(string code) -> int',
   en: `<p>The code editor in CT Work's snippet box underlines the <b>first</b> bracket that breaks the structure, so a student sees where their <code>if</code> block went wrong before pressing Run. Brackets are <code>()</code>, <code>[]</code> and <code>{}</code>; every other character is ignored.</p>
 <p>Write <code>firstBadBracket(code)</code> returning the index to underline:</p>
 <ul><li>scanning left to right, the first <b>closing</b> bracket that has no opener waiting, or whose most recent unclosed opener is of a different kind ⇒ its index;</li>
@@ -89,7 +89,7 @@ function previousHigher(counts) {
   return res;
 }
 const D2 = bai({
-  ten: 'Traffic spikes: the previous busier minute', kho: 'MEDIUM', phut: 20, ham: 'previousHigher',
+  ten: 'Traffic spikes: the previous busier minute', kho: 'MEDIUM', phut: 20, ham: 'previousHigher', kieu: '(int[] counts) -> int[]',
   en: `<p>The API gateway of the FPT course portal stores <code>counts[i]</code> = number of requests in minute <code>i</code>. When a minute looks busy, the on-call engineer asks: "when was the last minute that was even <b>busier</b>?" — that tells them whether this is a new peak or just a small wave.</p>
 <p>Write <code>previousHigher(counts)</code> returning an array <code>res</code> where <code>res[i]</code> is the largest index <code>j &lt; i</code> with <code>counts[j] &gt; counts[i]</code> (strictly greater), or <code>-1</code> if there is none.</p>`,
   vi: `<p>Cổng API của cổng học tập FPT lưu <code>counts[i]</code> = số request trong phút <code>i</code>. Khi một phút trông đông, kỹ sư trực hỏi: "lần gần nhất có phút còn <b>đông hơn</b> là khi nào?" — để biết đây là đỉnh mới hay chỉ một gợn sóng nhỏ.</p>
@@ -230,7 +230,7 @@ function sumOfBottlenecks(caps) {
   return total;
 }
 const D4 = bai({
-  ten: 'Capacity planning: the bottleneck of every stretch of days', kho: 'HARD', phut: 35, ham: 'sumOfBottlenecks',
+  ten: 'Capacity planning: the bottleneck of every stretch of days', kho: 'HARD', phut: 35, ham: 'sumOfBottlenecks', kieu: '(int[] caps) -> long',
   en: `<p>The exam server's capacity forecast gives <code>caps[i]</code> = how many concurrent students it can serve on day <code>i</code>. A booking of the server for a <b>contiguous stretch</b> of days can only promise the <b>smallest</b> capacity in that stretch (its bottleneck). The planning team wants one number to compare forecasts: the sum of the bottleneck over <b>all</b> contiguous stretches.</p>
 <p>Write <code>sumOfBottlenecks(caps)</code> returning <code>Σ min(caps[l..r])</code> over all <code>0 ≤ l ≤ r &lt; n</code>.</p>`,
   vi: `<p>Dự báo sức chứa của máy chủ thi cho <code>caps[i]</code> = số sinh viên đồng thời phục vụ được ở ngày <code>i</code>. Một lần đặt máy chủ cho một <b>chuỗi ngày liên tiếp</b> chỉ hứa được sức chứa <b>nhỏ nhất</b> trong chuỗi đó (nút cổ chai). Nhóm kế hoạch muốn một con số để so các bản dự báo: tổng nút cổ chai của <b>mọi</b> chuỗi ngày liên tiếp.</p>

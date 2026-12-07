@@ -71,7 +71,7 @@ function minGapSeconds(starts) {
   return best;
 }
 const S2 = bai({
-  ten: 'Weekly backup jobs: the smallest gap, including over the weekend', kho: 'MEDIUM', phut: 15, ham: 'minGapSeconds',
+  ten: 'Weekly backup jobs: the smallest gap, including over the weekend', kho: 'MEDIUM', phut: 15, ham: 'minGapSeconds', kieu: '(int[] starts) -> int',
   en: `<p>The university's backup jobs run every week at fixed moments, given as <b>seconds since Monday 00:00:00</b> (<code>0 ≤ t &lt; 604800</code>). Two jobs that start too close together overload the storage, so the ops team wants the smallest gap, in seconds, between the starts of two jobs. The schedule repeats every week, so the gap between the last job of the week and the first job of the following Monday counts too.</p>
 <p>Write <code>minGapSeconds(starts)</code> (at least two jobs). Two jobs at the same second give a gap of 0.</p>`,
   vi: `<p>Các job sao lưu của trường chạy hằng tuần ở những thời điểm cố định, cho dưới dạng <b>số giây tính từ 00:00:00 thứ Hai</b> (<code>0 ≤ t &lt; 604800</code>). Hai job bắt đầu quá sát nhau làm quá tải ổ lưu trữ, nên đội vận hành cần khoảng hở nhỏ nhất (giây) giữa thời điểm bắt đầu của hai job. Lịch lặp lại mỗi tuần, nên khoảng giữa job cuối tuần và job đầu tiên của thứ Hai tuần sau cũng tính.</p>
@@ -134,7 +134,7 @@ function pickingOrder(items, aisleOrder) {
   return keyed.map(function (x) { return x.code; });
 }
 const S3 = bai({
-  ten: 'Warehouse picking: sort items by the aisle walking route', kho: 'MEDIUM', phut: 20, ham: 'pickingOrder',
+  ten: 'Warehouse picking: sort items by the aisle walking route', kho: 'MEDIUM', phut: 20, ham: 'pickingOrder', kieu: '(string[] items, string[] aisleOrder) -> string[]',
   en: `<p>The shop's warehouse is walked along a fixed route: <code>aisleOrder</code> lists aisle codes in walking order (e.g. <code>["C2", "A1", "B7"]</code>). Every item code on an order slip starts with its aisle, then a dash: <code>"A1-0042"</code> lives in aisle <code>A1</code>.</p>
 <p>Write <code>pickingOrder(items, aisleOrder)</code> returning the item codes sorted by the position of their aisle on the route. Items in the same aisle keep their order from the slip. Items whose aisle is not on the route (a new shelf) go <b>after</b> all the others, also keeping their slip order. Do not modify the inputs.</p>`,
   vi: `<p>Kho của shop được đi theo một lộ trình cố định: <code>aisleOrder</code> liệt kê mã lối đi theo thứ tự đi (vd <code>["C2", "A1", "B7"]</code>). Mỗi mã hàng trên phiếu bắt đầu bằng mã lối đi rồi một dấu gạch: <code>"A1-0042"</code> nằm ở lối <code>A1</code>.</p>
@@ -199,7 +199,7 @@ function topKeywords(searches, k) {
   return words.slice(0, k);
 }
 const S4 = bai({
-  ten: 'Student portal: top k search keywords with a tie-break', kho: 'HARD', phut: 25, ham: 'topKeywords',
+  ten: 'Student portal: top k search keywords with a tie-break', kho: 'HARD', phut: 25, ham: 'topKeywords', kieu: '(string[] searches, int k) -> string[]',
   en: `<p>The student portal logs every search box entry in <code>searches</code>. People type the same thing differently — <code>"SWP391"</code>, <code>" swp391 "</code> — so a keyword is the entry with surrounding spaces removed and converted to lower case; an entry that is empty after trimming is ignored.</p>
 <p>Write <code>topKeywords(searches, k)</code> returning the <code>k</code> most frequent keywords, most frequent first. Equal frequencies are ordered by plain string comparison (<code>a &lt; b</code>, i.e. UTF-16 code units — <b>not</b> <code>localeCompare</code>). If there are fewer than k distinct keywords, return them all.</p>`,
   vi: `<p>Cổng thông tin sinh viên ghi mọi lần gõ ô tìm kiếm vào <code>searches</code>. Mỗi người gõ một kiểu — <code>"SWP391"</code>, <code>" swp391 "</code> — nên một từ khoá là chuỗi đã bỏ khoảng trắng hai đầu và đổi về chữ thường; chuỗi rỗng sau khi bỏ khoảng trắng thì bỏ qua.</p>

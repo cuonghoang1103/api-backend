@@ -72,7 +72,25 @@
             "mongDoi": [
               101,
               105
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  101,
+                  102,
+                  105,
+                  109
+                ],
+                [
+                  102,
+                  109
+                ]
+              ],
+              "mong": [
+                101,
+                105
+              ]
+            }
           },
           {
             "moTa": {
@@ -82,7 +100,26 @@
             "goi": "missingStudents([101,102,105], [100,101,103,105,200])",
             "mongDoi": [
               102
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  101,
+                  102,
+                  105
+                ],
+                [
+                  100,
+                  101,
+                  103,
+                  105,
+                  200
+                ]
+              ],
+              "mong": [
+                102
+              ]
+            }
           },
           {
             "moTa": {
@@ -94,7 +131,22 @@
               1,
               2,
               3
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                []
+              ],
+              "mong": [
+                1,
+                2,
+                3
+              ]
+            }
           },
           {
             "moTa": {
@@ -103,7 +155,17 @@
             },
             "goi": "missingStudents([], [5,6])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -116,7 +178,32 @@
               23,
               42
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  8,
+                  15,
+                  16,
+                  23,
+                  42
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  8,
+                  15
+                ]
+              ],
+              "mong": [
+                16,
+                23,
+                42
+              ]
+            }
           },
           {
             "moTa": {
@@ -125,7 +212,22 @@
             },
             "goi": "missingStudents([10,20,30], [10,20,30])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  20,
+                  30
+                ],
+                [
+                  10,
+                  20,
+                  30
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -138,7 +240,26 @@
               70,
               700
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  70,
+                  700
+                ],
+                [
+                  8,
+                  80,
+                  800
+                ]
+              ],
+              "mong": [
+                7,
+                70,
+                700
+              ]
+            }
           },
           {
             "moTa": {
@@ -154,9 +275,25 @@
                 1003,
                 1008
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "missingStudents",
+          "kieu": "(int[] roster, int[] present) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] missingStudents(int[] roster, int[] present) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def missingStudents(self, roster: List[int], present: List[int]) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -250,7 +387,19 @@
               "vi": "1+4 và 2+3 ⇒ 2 chuyến"
             },
             "goi": "minTrips([1,2,3,4], 5)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                5
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -258,7 +407,18 @@
               "vi": "Không ghép được ⇒ 3"
             },
             "goi": "minTrips([50,60,70], 100)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  50,
+                  60,
+                  70
+                ],
+                100
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -266,7 +426,16 @@
               "vi": "Một thùng duy nhất"
             },
             "goi": "minTrips([30], 100)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  30
+                ],
+                100
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -275,7 +444,14 @@
             },
             "goi": "minTrips([], 100)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                100
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -284,7 +460,20 @@
             },
             "goi": "minTrips([40,60,40,60,50], 100)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  40,
+                  60,
+                  40,
+                  60,
+                  50
+                ],
+                100
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -293,7 +482,19 @@
             },
             "goi": "minTrips([3,5,3,4], 5)",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  3,
+                  5,
+                  3,
+                  4
+                ],
+                5
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -302,7 +503,19 @@
             },
             "goi": "minTrips([10,10,10,10], 20)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  10,
+                  10,
+                  10
+                ],
+                20
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -311,7 +524,21 @@
             },
             "goi": "minTrips([90,15,80,20,5,85], 100)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  90,
+                  15,
+                  80,
+                  20,
+                  5,
+                  85
+                ],
+                100
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -319,9 +546,25 @@
               "vi": "Hiệu năng: 200 000 thùng (tìm bạn ghép bằng vòng lồng hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(1 + R(100000)); return minTrips(a, 100000);\n})()",
-            "mongDoi": 100093
+            "mongDoi": 100093,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "minTrips",
+          "kieu": "(int[] weights, int limit) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int minTrips(int[] weights, int limit) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def minTrips(self, weights: List[int], limit: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -415,7 +658,20 @@
               "vi": "80 + 410 = 490"
             },
             "goi": "bestGiftPair([120,350,80,260,410], 500)",
-            "mongDoi": 490
+            "mongDoi": 490,
+            "du": {
+              "args": [
+                [
+                  120,
+                  350,
+                  80,
+                  260,
+                  410
+                ],
+                500
+              ],
+              "mong": 490
+            }
           },
           {
             "moTa": {
@@ -423,7 +679,17 @@
               "vi": "Không cặp nào vừa ⇒ −1"
             },
             "goi": "bestGiftPair([300,400], 500)",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  300,
+                  400
+                ],
+                500
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -431,7 +697,18 @@
               "vi": "Hai món cùng giá vẫn là hai món"
             },
             "goi": "bestGiftPair([250,250,100], 500)",
-            "mongDoi": 500
+            "mongDoi": 500,
+            "du": {
+              "args": [
+                [
+                  250,
+                  250,
+                  100
+                ],
+                500
+              ],
+              "mong": 500
+            }
           },
           {
             "moTa": {
@@ -440,7 +717,16 @@
             },
             "goi": "bestGiftPair([40], 100)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  40
+                ],
+                100
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -449,7 +735,14 @@
             },
             "goi": "bestGiftPair([], 100)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                100
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -458,7 +751,20 @@
             },
             "goi": "bestGiftPair([5,15,25,35,45], 59)",
             "mongDoi": 50,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  15,
+                  25,
+                  35,
+                  45
+                ],
+                59
+              ],
+              "mong": 50
+            }
           },
           {
             "moTa": {
@@ -467,7 +773,20 @@
             },
             "goi": "bestGiftPair([100,1,99,2,98], 100)",
             "mongDoi": 100,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  100,
+                  1,
+                  99,
+                  2,
+                  98
+                ],
+                100
+              ],
+              "mong": 100
+            }
           },
           {
             "moTa": {
@@ -475,9 +794,25 @@
               "vi": "Hiệu năng: 200 000 món (thử mọi cặp hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(2 * (1 + R(400000000))); return bestGiftPair(a, 800000001);\n})()",
-            "mongDoi": 800000000
+            "mongDoi": 800000000,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "bestGiftPair",
+          "kieu": "(int[] prices, int budget) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int bestGiftPair(int[] prices, int budget) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def bestGiftPair(self, prices: List[int], budget: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -571,7 +906,20 @@
               "vi": "3+5, 5+2 và 8+2 vừa ⇒ 3 cặp"
             },
             "goi": "countFittingPairs([3,5,8,2], 7, 10)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  3,
+                  5,
+                  8,
+                  2
+                ],
+                7,
+                10
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -579,7 +927,19 @@
               "vi": "Ba nhóm bằng nhau ⇒ 3 cặp"
             },
             "goi": "countFittingPairs([4,4,4], 8, 8)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  4
+                ],
+                8,
+                8
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -587,7 +947,18 @@
               "vi": "Quá nhỏ ⇒ 0"
             },
             "goi": "countFittingPairs([1,2], 10, 20)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                10,
+                20
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -596,7 +967,15 @@
             },
             "goi": "countFittingPairs([], 0, 5)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                0,
+                5
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -605,7 +984,22 @@
             },
             "goi": "countFittingPairs([6,1,9,3,7,2], 9, 9)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  6,
+                  1,
+                  9,
+                  3,
+                  7,
+                  2
+                ],
+                9,
+                9
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -614,7 +1008,21 @@
             },
             "goi": "countFittingPairs([10,20,30,40,50], 0, 1000)",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  20,
+                  30,
+                  40,
+                  50
+                ],
+                0,
+                1000
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -623,7 +1031,22 @@
             },
             "goi": "countFittingPairs([5,5,5,5,6,6], 10, 11)",
             "mongDoi": 14,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5,
+                  6,
+                  6
+                ],
+                10,
+                11
+              ],
+              "mong": 14
+            }
           },
           {
             "moTa": {
@@ -631,9 +1054,25 @@
               "vi": "Hiệu năng: 200 000 nhóm (soát mọi cặp hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(1 + R(1000000)); return countFittingPairs(a, 700000, 1300000);\n})()",
-            "mongDoi": 10199444357
+            "mongDoi": 10199444357,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "countFittingPairs",
+          "kieu": "(int[] sizes, int lo, int hi) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long countFittingPairs(int[] sizes, int lo, int hi) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def countFittingPairs(self, sizes: List[int], lo: int, hi: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

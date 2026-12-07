@@ -14,7 +14,7 @@ function countRestedWindows(minutes, k, target) {
   return good;
 }
 const W1 = bai({
-  ten: 'Sleep tracker: how many k-day stretches met the target', kho: 'EASY', phut: 10, ham: 'countRestedWindows',
+  ten: 'Sleep tracker: how many k-day stretches met the target', kho: 'EASY', phut: 10, ham: 'countRestedWindows', kieu: '(int[] minutes, int k, int target) -> int',
   en: `<p>A wellbeing app for FPT students records how many <b>minutes</b> the user slept each night, <code>minutes[i]</code>. Its weekly report asks: among all stretches of <code>k</code> consecutive nights, how many have an <b>average</b> of at least <code>target</code> minutes?</p>
 <p>Write <code>countRestedWindows(minutes, k, target)</code> returning that count. If there are fewer than k nights, the answer is 0.</p>`,
   vi: `<p>Một app sức khoẻ cho sinh viên FPT ghi số <b>phút</b> người dùng ngủ mỗi đêm, <code>minutes[i]</code>. Báo cáo tuần hỏi: trong mọi chuỗi <code>k</code> đêm liên tiếp, có bao nhiêu chuỗi có <b>trung bình</b> ít nhất <code>target</code> phút?</p>
@@ -79,7 +79,7 @@ function longestFairStretch(users, maxPer) {
   return best;
 }
 const W2 = bai({
-  ten: 'Rate-limit audit: the longest stretch where nobody exceeds the quota', kho: 'MEDIUM', phut: 20, ham: 'longestFairStretch',
+  ten: 'Rate-limit audit: the longest stretch where nobody exceeds the quota', kho: 'MEDIUM', phut: 20, ham: 'longestFairStretch', kieu: '(string[] users, int maxPer) -> int',
   en: `<p>The LMS gateway writes the user ID of every request into <code>users</code>, in arrival order. To tune the rate limiter, the team wants the longest contiguous stretch of the log in which <b>no single user appears more than <code>maxPer</code> times</b>.</p>
 <p>Write <code>longestFairStretch(users, maxPer)</code> returning the length of that stretch (0 for an empty log).</p>`,
   vi: `<p>Cổng LMS ghi mã người dùng của mọi request vào <code>users</code>, theo thứ tự đến. Để chỉnh bộ giới hạn tần suất, đội vận hành muốn đoạn log liên tiếp dài nhất trong đó <b>không người dùng nào xuất hiện quá <code>maxPer</code> lần</b>.</p>
@@ -144,7 +144,7 @@ function minSeatSwaps(seats) {
   return k - best; // every outsider inside the best window must swap with a student outside it
 }
 const W3 = bai({
-  ten: 'Round table: the fewest swaps to seat the FPT team together', kho: 'MEDIUM', phut: 20, ham: 'minSeatSwaps',
+  ten: 'Round table: the fewest swaps to seat the FPT team together', kho: 'MEDIUM', phut: 20, ham: 'minSeatSwaps', kieu: '(int[] seats) -> int',
   en: `<p>At a job fair dinner the guests sit around a <b>round</b> table. <code>seats[i]</code> is <code>1</code> if seat <code>i</code> is taken by an FPT student and <code>0</code> otherwise; seat <code>n − 1</code> is next to seat <code>0</code>. The organiser wants all FPT students in one contiguous block of seats (it may wrap past seat 0). One <b>swap</b> exchanges the people in two seats.</p>
 <p>Write <code>minSeatSwaps(seats)</code> returning the minimum number of swaps.</p>`,
   vi: `<p>Ở buổi tối ngày hội việc làm, khách ngồi quanh một bàn <b>tròn</b>. <code>seats[i]</code> là <code>1</code> nếu ghế <code>i</code> là sinh viên FPT, ngược lại <code>0</code>; ghế <code>n − 1</code> sát ghế <code>0</code>. Ban tổ chức muốn mọi sinh viên FPT ngồi thành một dãy ghế liền nhau (dãy có thể vòng qua ghế 0). Một lần <b>đổi chỗ</b> hoán đổi người ở hai ghế.</p>
@@ -210,7 +210,7 @@ function countHotRanges(samples, k) {
   return total;
 }
 const W4 = bai({
-  ten: 'CPU monitor: count time ranges with at least k overload samples', kho: 'HARD', phut: 25, ham: 'countHotRanges',
+  ten: 'CPU monitor: count time ranges with at least k overload samples', kho: 'HARD', phut: 25, ham: 'countHotRanges', kieu: '(int[] samples, int k) -> int',
   en: `<p>A monitoring agent on the CT Work server records CPU load every second in <code>samples</code>. The <b>overload level</b> is the maximum value of the whole recording. An alert fires for a time range (a contiguous subarray) if the overload level occurs in it <b>at least <code>k</code> times</b>.</p>
 <p>Write <code>countHotRanges(samples, k)</code> returning how many contiguous ranges would fire the alert. The answer can be large (up to about n²/2).</p>`,
   vi: `<p>Một agent giám sát trên máy chủ CT Work ghi tải CPU mỗi giây vào <code>samples</code>. <b>Mức quá tải</b> là giá trị lớn nhất của cả bản ghi. Cảnh báo bật cho một khoảng thời gian (mảng con liên tiếp) nếu mức quá tải xuất hiện trong đó <b>ít nhất <code>k</code> lần</b>.</p>

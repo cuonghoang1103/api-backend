@@ -29,6 +29,8 @@ export interface TrangThaiCham {
   loi: string | null;
   /** Lượt nộp đã lưu (đăng nhập) — số thứ tự để hiện "Lượt #12 đã lưu". */
   daLuu: boolean | null;
+  /** Java (máy chấm máy chủ, 07/12/2026): thông báo LỖI BIÊN DỊCH của javac (null = biên dịch được). */
+  bienDich?: string | null;
 }
 
 export const CHAM_RONG: TrangThaiCham = { dang: null, cheDo: null, ketQua: null, diem: null, dat: 0, tong: 0, ms: 0, loi: null, daLuu: null };
@@ -49,6 +51,15 @@ export function chuMoTa(m: unknown): string {
   return m == null ? '' : String(m);
 }
 
+/** Đề đa ngôn ngữ (07/12/2026) — Java/Python: hiện tham số dạng dữ liệu thay cho lời gọi JS. */
+function moTaDuLieu(k: Kiem, tenThamSo: string[]): string | null {
+  const du = k.du as { args?: unknown[]; sinh?: unknown } | undefined;
+  if (!du) return null;
+  if (du.sinh) return '(đầu vào lớn sinh bằng mã — kiểm hiệu năng)';
+  if (!Array.isArray(du.args)) return null;
+  return du.args.map((a, j) => `${tenThamSo[j] ?? `p${j}`} = ${ngan(a)}`).join(', ');
+}
+
 function moTaLoiGoi(k: Kiem): string | null {
   const goi = typeof k.goi === 'string' ? k.goi : null;
   if (!goi) return null;
@@ -59,7 +70,12 @@ const laBangSql = (v: unknown): v is { cot: string[]; hang: unknown[][] } => !!v
 
 const ngan = (v: unknown) => { const s = JSON.stringify(v); return s && s.length > 200 ? `${s.slice(0, 197)}...` : (s ?? String(v)); };
 
-export function TestPanel({ tj, st, onDong, videoHref, chiKetQua }: { tj: TestsJson | null | undefined; st: TrangThaiCham; onDong?: () => void; videoHref?: string | null; /** đề trắc nghiệm/bảng: không có tab Kiểm mẫu */ chiKetQua?: boolean }) {
+export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamSo = [] }: {
+  tj: TestsJson | null | undefined; st: TrangThaiCham; onDong?: () => void; videoHref?: string | null;
+  /** đề trắc nghiệm/bảng: không có tab Kiểm mẫu */ chiKetQua?: boolean;
+  /** đề đa ngôn ngữ: ngôn ngữ đang làm ('java' | 'python' ⇒ hiện tham số dạng dữ liệu) + tên tham số theo kieu */ ngon?: string; tenThamSo?: string[];
+}) {
+  const laDuLieu = ngon === 'java' || ngon === 'python';
   const [tab, setTab] = useState<'mau' | 'kq'>(chiKetQua ? 'kq' : 'mau');
   const [mo, setMo] = useState<Record<number, boolean>>({});
   const mau = (tj?.kiem ?? []).filter((k) => !k.an);
@@ -97,7 +113,9 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua }: { tj: TestsJ
           {mau.length === 0 && <p className="cl-tp-empty">Đề này không có kiểm mẫu — mọi kiểm chạy khi Nộp.</p>}
           <ol className="cl-tp-list">
             {mau.map((k, idx) => {
-              const loiGoi = moTaLoiGoi(k);
+              const loiGoi = laDuLieu ? null : moTaLoiGoi(k);
+              const duLieu = laDuLieu ? moTaDuLieu(k, tenThamSo) : null;
+              const du = k.du as { mong?: unknown; sinh?: unknown } | undefined;
               return (
                 <li key={idx} className="cl-tp-case">
                   <div className="cl-tp-row"><span className="cl-tp-n">{idx + 1}</span><span className="min-w-0 flex-1">{chuMoTa(k.moTa)}</span></div>
@@ -105,6 +123,12 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua }: { tj: TestsJ
                     <dl className="cl-tp-io">
                       <div><dt>Gọi</dt><dd><code>{loiGoi}</code></dd></div>
                       {k.mongDoi !== undefined && <div><dt>Mong đợi</dt><dd><code>{ngan(k.mongDoi)}</code></dd></div>}
+                    </dl>
+                  )}
+                  {duLieu && (
+                    <dl className="cl-tp-io">
+                      <div><dt>Đầu vào</dt><dd><code>{duLieu}</code></dd></div>
+                      {du && !du.sinh && du.mong !== undefined && <div><dt>Mong đợi</dt><dd><code>{ngan(du.mong)}</code></dd></div>}
                     </dl>
                   )}
                   {/* SQL (29/10/2026): bảng mong đợi của kiểm mẫu */}
@@ -128,7 +152,13 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua }: { tj: TestsJ
             <p className="cl-tp-run"><Loader2 size={15} className="animate-spin" /> {st.dang === 'nop' ? 'Đang chấm toàn bộ kiểm…' : 'Đang chạy kiểm mẫu…'}</p>
           )}
           {st.loi && <p className="cl-tp-loi">{st.loi}</p>}
-          {st.ketQua && !st.dang && (
+          {st.bienDich && !st.dang && (
+            <>
+              <p className="cl-tp-loi"><b>Compile Error</b> — javac từ chối code, chưa chạy kiểm nào.</p>
+              <pre className="cl-tp-biendich">{st.bienDich}</pre>
+            </>
+          )}
+          {st.ketQua && !st.dang && !st.bienDich && (
             <div className={`cl-tp-verdict ${tatCaDat ? 'is-ok' : 'is-bad'}`}>
               {tatCaDat ? <CheckCircle2 size={20} /> : <XCircle size={20} />}
               <div className="min-w-0">
@@ -172,7 +202,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua }: { tj: TestsJ
             </table>
           )}
 
-          {st.ketQua && (
+          {st.ketQua && !st.bienDich && (
             <ol className="cl-tp-list">
               {st.ketQua.map((r, idx) => {
                 const an = !!r.an;

@@ -75,7 +75,22 @@
               "cat",
               "C@t",
               "Cat"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "cC",
+                  "@a",
+                  "t"
+                ]
+              ],
+              "mong": [
+                "c@t",
+                "cat",
+                "C@t",
+                "Cat"
+              ]
+            }
           },
           {
             "moTa": {
@@ -92,7 +107,26 @@
               "101",
               "110",
               "111"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "01",
+                  "01",
+                  "01"
+                ]
+              ],
+              "mong": [
+                "000",
+                "001",
+                "010",
+                "011",
+                "100",
+                "101",
+                "110",
+                "111"
+              ]
+            }
           },
           {
             "moTa": {
@@ -102,7 +136,15 @@
             "goi": "passwordCandidates([])",
             "mongDoi": [
               ""
-            ]
+            ],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": [
+                ""
+              ]
+            }
           },
           {
             "moTa": {
@@ -111,7 +153,17 @@
             },
             "goi": "passwordCandidates([\"ab\",\"\",\"c\"])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "ab",
+                  "",
+                  "c"
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -122,7 +174,17 @@
             "mongDoi": [
               "x"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "x"
+                ]
+              ],
+              "mong": [
+                "x"
+              ]
+            }
           },
           {
             "moTa": {
@@ -136,7 +198,21 @@
               "ad",
               "ac"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "ba",
+                  "dc"
+                ]
+              ],
+              "mong": [
+                "bd",
+                "bc",
+                "ad",
+                "ac"
+              ]
+            }
           },
           {
             "moTa": {
@@ -178,9 +254,67 @@
               "h311o",
               "h3110"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Hh",
+                  "e3",
+                  "l1",
+                  "l1",
+                  "o0"
+                ]
+              ],
+              "mong": [
+                "Hello",
+                "Hell0",
+                "Hel1o",
+                "Hel10",
+                "He1lo",
+                "He1l0",
+                "He11o",
+                "He110",
+                "H3llo",
+                "H3ll0",
+                "H3l1o",
+                "H3l10",
+                "H31lo",
+                "H31l0",
+                "H311o",
+                "H3110",
+                "hello",
+                "hell0",
+                "hel1o",
+                "hel10",
+                "he1lo",
+                "he1l0",
+                "he11o",
+                "he110",
+                "h3llo",
+                "h3ll0",
+                "h3l1o",
+                "h3l10",
+                "h31lo",
+                "h31l0",
+                "h311o",
+                "h3110"
+              ]
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "passwordCandidates",
+          "kieu": "(string[] slots) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] passwordCandidates(String[] slots) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def passwordCandidates(self, slots: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -302,7 +436,66 @@
                 2,
                 3
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    5
+                  ],
+                  [
+                    1,
+                    3,
+                    5
+                  ],
+                  [
+                    0,
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    1
+                  ]
+                ],
+                0,
+                3,
+                10
+              ],
+              "mong": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  3
+                ],
+                [
+                  0,
+                  2,
+                  1,
+                  3
+                ],
+                [
+                  0,
+                  2,
+                  3
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -316,7 +509,49 @@
                 2,
                 3
               ]
-            ]
+            ],
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1,
+                    5
+                  ],
+                  [
+                    1,
+                    3,
+                    5
+                  ],
+                  [
+                    0,
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    2,
+                    1
+                  ]
+                ],
+                0,
+                3,
+                6
+              ],
+              "mong": [
+                [
+                  0,
+                  2,
+                  3
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -324,7 +559,23 @@
               "vi": "Không tới được ⇒ []"
             },
             "goi": "routesWithinBudget(3, [[0,1,1]], 0, 2, 50)",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                0,
+                2,
+                50
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -337,7 +588,27 @@
                 1
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                2,
+                [
+                  [
+                    0,
+                    1,
+                    4
+                  ]
+                ],
+                1,
+                1,
+                0
+              ],
+              "mong": [
+                [
+                  1
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -364,7 +635,66 @@
                 4
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    1
+                  ],
+                  [
+                    0,
+                    4,
+                    4
+                  ],
+                  [
+                    1,
+                    3,
+                    2
+                  ]
+                ],
+                0,
+                4,
+                4
+              ],
+              "mong": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -398,7 +728,73 @@
                 4
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    1
+                  ],
+                  [
+                    1,
+                    4,
+                    9
+                  ]
+                ],
+                0,
+                4,
+                20
+              ],
+              "mong": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  2,
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  2,
+                  3,
+                  4
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -423,7 +819,64 @@
                 5
               ]
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    5,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    5,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    5,
+                    1
+                  ],
+                  [
+                    5,
+                    3,
+                    1
+                  ]
+                ],
+                0,
+                5,
+                3
+              ],
+              "mong": [
+                [
+                  0,
+                  1,
+                  2,
+                  5
+                ],
+                [
+                  0,
+                  1,
+                  5
+                ],
+                [
+                  0,
+                  5
+                ]
+              ]
+            }
           },
           {
             "moTa": {
@@ -463,9 +916,25 @@
                 47,
                 48
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "routesWithinBudget",
+          "kieu": "(int n, int[][] roads, int source, int target, int budget) -> int[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[][] routesWithinBudget(int n, int[][] roads, int source, int target, int budget) {\n        // Write your solution here\n        return new int[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def routesWithinBudget(self, n: int, roads: List[List[int]], source: int, target: int, budget: int) -> List[List[int]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -570,7 +1039,28 @@
               0,
               1,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                2
+              ],
+              "mong": [
+                0,
+                1,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -578,7 +1068,28 @@
               "vi": "Tam giác, 2 ca ⇒ []"
             },
             "goi": "examSlots(3, [[0,1],[1,2],[0,2]], 2)",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                2
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -591,7 +1102,20 @@
               0,
               0,
               0
-            ]
+            ],
+            "du": {
+              "args": [
+                4,
+                [],
+                1
+              ],
+              "mong": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
           },
           {
             "moTa": {
@@ -600,7 +1124,15 @@
             },
             "goi": "examSlots(0, [], 3)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                [],
+                3
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -615,7 +1147,46 @@
               0,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                3
+              ],
+              "mong": [
+                0,
+                1,
+                2,
+                0,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -631,7 +1202,51 @@
               0,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                3
+              ],
+              "mong": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -647,7 +1262,59 @@
               1,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ],
+                2
+              ],
+              "mong": [
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -664,7 +1331,60 @@
               0,
               1
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                7,
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                3
+              ],
+              "mong": [
+                0,
+                1,
+                0,
+                1,
+                2,
+                0,
+                1
+              ]
+            }
           },
           {
             "moTa": {
@@ -680,7 +1400,47 @@
               0,
               2
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                3
+              ],
+              "mong": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                2
+              ]
+            }
           },
           {
             "moTa": {
@@ -732,9 +1492,25 @@
                 0
               ],
               []
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "examSlots",
+          "kieu": "(int n, int[][] conflicts, int k) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] examSlots(int n, int[][] conflicts, int k) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def examSlots(self, n: int, conflicts: List[List[int]], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -766,6 +1542,3433 @@
           "en": "NP-hard",
           "vi": "NP-khó",
           "giaiThich": "chưa ai biết thuật toán đa thức."
+        }
+      ]
+    },
+    {
+      "title": "Club snack box: list every possible combo",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "backtracking",
+        "subsets",
+        "preorder"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The coding club offers a \"build your own snack box\" with the distinct items in <code>items</code>; a box may contain any subset (including the empty box). The menu board lists every combo, each written with its items in the same order as <code>items</code>.</p>\n<p>Write <code>snackSets(items)</code> returning all 2ⁿ combos in this exact order: lexicographic order of the items' <b>positions</b> — <code>[]</code>, <code>[0]</code>, <code>[0,1]</code>, <code>[0,1,2]</code>, <code>[0,2]</code>, <code>[1]</code>, <code>[1,2]</code>, <code>[2]</code> for three items.</p>\n<p>Equivalent LeetCode pattern: <i>Subsets</i>, with a fixed output order. This order is exactly the preorder of the backtracking tree where every node is recorded.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>CLB lập trình có món \"tự chọn hộp đồ ăn vặt\" với các món khác nhau trong <code>items</code>; một hộp có thể chứa tập con bất kỳ (kể cả hộp rỗng). Bảng thực đơn liệt kê mọi combo, mỗi combo ghi các món theo đúng thứ tự trong <code>items</code>.</p>\n<p>Viết <code>snackSets(items)</code> trả về đủ 2ⁿ combo theo đúng thứ tự: thứ tự từ điển của <b>vị trí</b> các món — <code>[]</code>, <code>[0]</code>, <code>[0,1]</code>, <code>[0,1,2]</code>, <code>[0,2]</code>, <code>[1]</code>, <code>[1,2]</code>, <code>[2]</code> với ba món.</p>\n<p>Tương đương dạng LeetCode: <i>Subsets</i>, có cố định thứ tự đầu ra. Thứ tự này chính là tiền thứ tự của cây quay lui ghi lại MỌI nút.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "items — array of distinct strings.|||items — mảng chuỗi khác nhau.",
+      "outputSpec": "string[][] — all subsets in the required order.|||string[][] — mọi tập con theo thứ tự yêu cầu.",
+      "constraints": "0 ≤ n ≤ 15.",
+      "examplesJson": [
+        {
+          "input": "snackSets([\"milk\",\"bun\",\"tea\"])",
+          "output": "[[],[\"milk\"],[\"milk\",\"bun\"],[\"milk\",\"bun\",\"tea\"],[\"milk\",\"tea\"],[\"bun\"],[\"bun\",\"tea\"],[\"tea\"]]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Same template as combinations, but there is no target size: every node of the tree is already a valid combo, so record <code>path</code> as soon as you enter <code>go</code>.|||Cùng khuôn với tổ hợp, nhưng không có cỡ đích: mọi nút của cây đều đã là một combo hợp lệ, nên ghi <code>path</code> ngay khi vào <code>go</code>.",
+        "Loop <code>i</code> from <code>start</code>; recurse with <code>i + 1</code>. Recording before the loop gives exactly the required (preorder) order.|||Lặp <code>i</code> từ <code>start</code>; đệ quy với <code>i + 1</code>. Ghi trước vòng lặp cho đúng thứ tự (tiền thứ tự) yêu cầu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * items: string[] (distinct)\n * returns every subset (items kept in input order), in lexicographic order of positions\n */\nfunction snackSets(items) {\n  // Write your solution here\n  return [[]];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — record the path at every node (preorder), choose later items only.\nfunction snackSets(items) {\n  var out = [], path = [];\n  function go(start) {\n    out.push(path.slice()); // every node of the tree is a subset — record on the way in (preorder)\n    for (var i = start; i < items.length; i++) {\n      path.push(items[i]); // choose\n      go(i + 1);           // explore: later items only\n      path.pop();          // un-choose\n    }\n  }\n  go(0);\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each subset is an increasing sequence of positions, and each increasing sequence is the path to exactly one node of the tree (choose the positions in order). Recording on entry is a preorder walk, and preorder with children tried in increasing position order lists the sequences lexicographically — a prefix comes before its extensions, and smaller next positions first. 2ⁿ nodes, each copied in O(n): O(n · 2ⁿ) time and output, O(n) extra stack.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi tập con là một dãy vị trí tăng dần, và mỗi dãy tăng là đường tới đúng một nút của cây (chọn các vị trí theo thứ tự). Ghi khi vào là duyệt tiền thứ tự, và tiền thứ tự với các con thử theo vị trí tăng dần liệt kê các dãy theo thứ tự từ điển — tiền tố đứng trước các phần mở rộng của nó, vị trí kế tiếp nhỏ hơn đứng trước. 2ⁿ nút, mỗi nút chép O(n): O(n · 2ⁿ) thời gian và đầu ra, O(n) ngăn xếp phụ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "8 combos in preorder",
+              "vi": "8 combo theo tiền thứ tự"
+            },
+            "goi": "snackSets([\"milk\",\"bun\",\"tea\"])",
+            "mongDoi": [
+              [],
+              [
+                "milk"
+              ],
+              [
+                "milk",
+                "bun"
+              ],
+              [
+                "milk",
+                "bun",
+                "tea"
+              ],
+              [
+                "milk",
+                "tea"
+              ],
+              [
+                "bun"
+              ],
+              [
+                "bun",
+                "tea"
+              ],
+              [
+                "tea"
+              ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "milk",
+                  "bun",
+                  "tea"
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  "milk"
+                ],
+                [
+                  "milk",
+                  "bun"
+                ],
+                [
+                  "milk",
+                  "bun",
+                  "tea"
+                ],
+                [
+                  "milk",
+                  "tea"
+                ],
+                [
+                  "bun"
+                ],
+                [
+                  "bun",
+                  "tea"
+                ],
+                [
+                  "tea"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "No items ⇒ only the empty box",
+              "vi": "Không có món ⇒ chỉ hộp rỗng"
+            },
+            "goi": "snackSets([])",
+            "mongDoi": [
+              []
+            ],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": [
+                []
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "[[], [\"x\"]]",
+              "vi": "[[], [\"x\"]]"
+            },
+            "goi": "snackSets([\"x\"])",
+            "mongDoi": [
+              [],
+              [
+                "x"
+              ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "x"
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  "x"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Keep the given order",
+              "vi": "Giữ thứ tự cho sẵn"
+            },
+            "goi": "snackSets([\"b\",\"a\"])",
+            "mongDoi": [
+              [],
+              [
+                "b"
+              ],
+              [
+                "b",
+                "a"
+              ],
+              [
+                "a"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "b",
+                  "a"
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  "b"
+                ],
+                [
+                  "b",
+                  "a"
+                ],
+                [
+                  "a"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "snackSets([\"p\",\"q\",\"r\",\"s\"])",
+            "mongDoi": [
+              [],
+              [
+                "p"
+              ],
+              [
+                "p",
+                "q"
+              ],
+              [
+                "p",
+                "q",
+                "r"
+              ],
+              [
+                "p",
+                "q",
+                "r",
+                "s"
+              ],
+              [
+                "p",
+                "q",
+                "s"
+              ],
+              [
+                "p",
+                "r"
+              ],
+              [
+                "p",
+                "r",
+                "s"
+              ],
+              [
+                "p",
+                "s"
+              ],
+              [
+                "q"
+              ],
+              [
+                "q",
+                "r"
+              ],
+              [
+                "q",
+                "r",
+                "s"
+              ],
+              [
+                "q",
+                "s"
+              ],
+              [
+                "r"
+              ],
+              [
+                "r",
+                "s"
+              ],
+              [
+                "s"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "p",
+                  "q",
+                  "r",
+                  "s"
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  "p"
+                ],
+                [
+                  "p",
+                  "q"
+                ],
+                [
+                  "p",
+                  "q",
+                  "r"
+                ],
+                [
+                  "p",
+                  "q",
+                  "r",
+                  "s"
+                ],
+                [
+                  "p",
+                  "q",
+                  "s"
+                ],
+                [
+                  "p",
+                  "r"
+                ],
+                [
+                  "p",
+                  "r",
+                  "s"
+                ],
+                [
+                  "p",
+                  "s"
+                ],
+                [
+                  "q"
+                ],
+                [
+                  "q",
+                  "r"
+                ],
+                [
+                  "q",
+                  "r",
+                  "s"
+                ],
+                [
+                  "q",
+                  "s"
+                ],
+                [
+                  "r"
+                ],
+                [
+                  "r",
+                  "s"
+                ],
+                [
+                  "s"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "snackSets([\"1\",\"2\",\"3\",\"4\",\"5\"])",
+            "mongDoi": [
+              [],
+              [
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ],
+              [
+                "1",
+                "2",
+                "3"
+              ],
+              [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              [
+                "1",
+                "2",
+                "3",
+                "5"
+              ],
+              [
+                "1",
+                "2",
+                "4"
+              ],
+              [
+                "1",
+                "2",
+                "4",
+                "5"
+              ],
+              [
+                "1",
+                "2",
+                "5"
+              ],
+              [
+                "1",
+                "3"
+              ],
+              [
+                "1",
+                "3",
+                "4"
+              ],
+              [
+                "1",
+                "3",
+                "4",
+                "5"
+              ],
+              [
+                "1",
+                "3",
+                "5"
+              ],
+              [
+                "1",
+                "4"
+              ],
+              [
+                "1",
+                "4",
+                "5"
+              ],
+              [
+                "1",
+                "5"
+              ],
+              [
+                "2"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              [
+                "2",
+                "3",
+                "5"
+              ],
+              [
+                "2",
+                "4"
+              ],
+              [
+                "2",
+                "4",
+                "5"
+              ],
+              [
+                "2",
+                "5"
+              ],
+              [
+                "3"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "3",
+                "4",
+                "5"
+              ],
+              [
+                "3",
+                "5"
+              ],
+              [
+                "4"
+              ],
+              [
+                "4",
+                "5"
+              ],
+              [
+                "5"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  "1"
+                ],
+                [
+                  "1",
+                  "2"
+                ],
+                [
+                  "1",
+                  "2",
+                  "3"
+                ],
+                [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                [
+                  "1",
+                  "2",
+                  "3",
+                  "5"
+                ],
+                [
+                  "1",
+                  "2",
+                  "4"
+                ],
+                [
+                  "1",
+                  "2",
+                  "4",
+                  "5"
+                ],
+                [
+                  "1",
+                  "2",
+                  "5"
+                ],
+                [
+                  "1",
+                  "3"
+                ],
+                [
+                  "1",
+                  "3",
+                  "4"
+                ],
+                [
+                  "1",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                [
+                  "1",
+                  "3",
+                  "5"
+                ],
+                [
+                  "1",
+                  "4"
+                ],
+                [
+                  "1",
+                  "4",
+                  "5"
+                ],
+                [
+                  "1",
+                  "5"
+                ],
+                [
+                  "2"
+                ],
+                [
+                  "2",
+                  "3"
+                ],
+                [
+                  "2",
+                  "3",
+                  "4"
+                ],
+                [
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                [
+                  "2",
+                  "3",
+                  "5"
+                ],
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "2",
+                  "4",
+                  "5"
+                ],
+                [
+                  "2",
+                  "5"
+                ],
+                [
+                  "3"
+                ],
+                [
+                  "3",
+                  "4"
+                ],
+                [
+                  "3",
+                  "4",
+                  "5"
+                ],
+                [
+                  "3",
+                  "5"
+                ],
+                [
+                  "4"
+                ],
+                [
+                  "4",
+                  "5"
+                ],
+                [
+                  "5"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Reverse-alphabetical input stays as given",
+              "vi": "Đầu vào ngược a–z vẫn giữ nguyên"
+            },
+            "goi": "snackSets([\"z\",\"y\",\"x\"])",
+            "mongDoi": [
+              [],
+              [
+                "z"
+              ],
+              [
+                "z",
+                "y"
+              ],
+              [
+                "z",
+                "y",
+                "x"
+              ],
+              [
+                "z",
+                "x"
+              ],
+              [
+                "y"
+              ],
+              [
+                "y",
+                "x"
+              ],
+              [
+                "x"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "z",
+                  "y",
+                  "x"
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  "z"
+                ],
+                [
+                  "z",
+                  "y"
+                ],
+                [
+                  "z",
+                  "y",
+                  "x"
+                ],
+                [
+                  "z",
+                  "x"
+                ],
+                [
+                  "y"
+                ],
+                [
+                  "y",
+                  "x"
+                ],
+                [
+                  "x"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "7 items ⇒ 128 combos",
+              "vi": "7 món ⇒ 128 combo"
+            },
+            "goi": "snackSets([\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\"])",
+            "mongDoi": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a",
+                "b"
+              ],
+              [
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "d",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "e"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "d"
+              ],
+              [
+                "a",
+                "b",
+                "d",
+                "e"
+              ],
+              [
+                "a",
+                "b",
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "d",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "d",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "e"
+              ],
+              [
+                "a",
+                "b",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "f"
+              ],
+              [
+                "a",
+                "b",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "b",
+                "g"
+              ],
+              [
+                "a",
+                "c"
+              ],
+              [
+                "a",
+                "c",
+                "d"
+              ],
+              [
+                "a",
+                "c",
+                "d",
+                "e"
+              ],
+              [
+                "a",
+                "c",
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "c",
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "c",
+                "d",
+                "f"
+              ],
+              [
+                "a",
+                "c",
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "c",
+                "d",
+                "g"
+              ],
+              [
+                "a",
+                "c",
+                "e"
+              ],
+              [
+                "a",
+                "c",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "c",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "c",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "c",
+                "f"
+              ],
+              [
+                "a",
+                "c",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "c",
+                "g"
+              ],
+              [
+                "a",
+                "d"
+              ],
+              [
+                "a",
+                "d",
+                "e"
+              ],
+              [
+                "a",
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "d",
+                "f"
+              ],
+              [
+                "a",
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "d",
+                "g"
+              ],
+              [
+                "a",
+                "e"
+              ],
+              [
+                "a",
+                "e",
+                "f"
+              ],
+              [
+                "a",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "e",
+                "g"
+              ],
+              [
+                "a",
+                "f"
+              ],
+              [
+                "a",
+                "f",
+                "g"
+              ],
+              [
+                "a",
+                "g"
+              ],
+              [
+                "b"
+              ],
+              [
+                "b",
+                "c"
+              ],
+              [
+                "b",
+                "c",
+                "d"
+              ],
+              [
+                "b",
+                "c",
+                "d",
+                "e"
+              ],
+              [
+                "b",
+                "c",
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "c",
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "b",
+                "c",
+                "d",
+                "f"
+              ],
+              [
+                "b",
+                "c",
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "c",
+                "d",
+                "g"
+              ],
+              [
+                "b",
+                "c",
+                "e"
+              ],
+              [
+                "b",
+                "c",
+                "e",
+                "f"
+              ],
+              [
+                "b",
+                "c",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "c",
+                "e",
+                "g"
+              ],
+              [
+                "b",
+                "c",
+                "f"
+              ],
+              [
+                "b",
+                "c",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "c",
+                "g"
+              ],
+              [
+                "b",
+                "d"
+              ],
+              [
+                "b",
+                "d",
+                "e"
+              ],
+              [
+                "b",
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "b",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "b",
+                "d",
+                "f"
+              ],
+              [
+                "b",
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "d",
+                "g"
+              ],
+              [
+                "b",
+                "e"
+              ],
+              [
+                "b",
+                "e",
+                "f"
+              ],
+              [
+                "b",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "e",
+                "g"
+              ],
+              [
+                "b",
+                "f"
+              ],
+              [
+                "b",
+                "f",
+                "g"
+              ],
+              [
+                "b",
+                "g"
+              ],
+              [
+                "c"
+              ],
+              [
+                "c",
+                "d"
+              ],
+              [
+                "c",
+                "d",
+                "e"
+              ],
+              [
+                "c",
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "c",
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "c",
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "c",
+                "d",
+                "f"
+              ],
+              [
+                "c",
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "c",
+                "d",
+                "g"
+              ],
+              [
+                "c",
+                "e"
+              ],
+              [
+                "c",
+                "e",
+                "f"
+              ],
+              [
+                "c",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "c",
+                "e",
+                "g"
+              ],
+              [
+                "c",
+                "f"
+              ],
+              [
+                "c",
+                "f",
+                "g"
+              ],
+              [
+                "c",
+                "g"
+              ],
+              [
+                "d"
+              ],
+              [
+                "d",
+                "e"
+              ],
+              [
+                "d",
+                "e",
+                "f"
+              ],
+              [
+                "d",
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "d",
+                "e",
+                "g"
+              ],
+              [
+                "d",
+                "f"
+              ],
+              [
+                "d",
+                "f",
+                "g"
+              ],
+              [
+                "d",
+                "g"
+              ],
+              [
+                "e"
+              ],
+              [
+                "e",
+                "f"
+              ],
+              [
+                "e",
+                "f",
+                "g"
+              ],
+              [
+                "e",
+                "g"
+              ],
+              [
+                "f"
+              ],
+              [
+                "f",
+                "g"
+              ],
+              [
+                "g"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ]
+              ],
+              "mong": [
+                [],
+                [
+                  "a"
+                ],
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "e"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d",
+                  "e"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "d",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "e"
+                ],
+                [
+                  "a",
+                  "b",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "f"
+                ],
+                [
+                  "a",
+                  "b",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "b",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d",
+                  "e"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d",
+                  "f"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c",
+                  "d",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c",
+                  "e"
+                ],
+                [
+                  "a",
+                  "c",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "c",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c",
+                  "f"
+                ],
+                [
+                  "a",
+                  "c",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "c",
+                  "g"
+                ],
+                [
+                  "a",
+                  "d"
+                ],
+                [
+                  "a",
+                  "d",
+                  "e"
+                ],
+                [
+                  "a",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "d",
+                  "f"
+                ],
+                [
+                  "a",
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "d",
+                  "g"
+                ],
+                [
+                  "a",
+                  "e"
+                ],
+                [
+                  "a",
+                  "e",
+                  "f"
+                ],
+                [
+                  "a",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "e",
+                  "g"
+                ],
+                [
+                  "a",
+                  "f"
+                ],
+                [
+                  "a",
+                  "f",
+                  "g"
+                ],
+                [
+                  "a",
+                  "g"
+                ],
+                [
+                  "b"
+                ],
+                [
+                  "b",
+                  "c"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d",
+                  "e"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "c",
+                  "d",
+                  "g"
+                ],
+                [
+                  "b",
+                  "c",
+                  "e"
+                ],
+                [
+                  "b",
+                  "c",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "c",
+                  "e",
+                  "g"
+                ],
+                [
+                  "b",
+                  "c",
+                  "f"
+                ],
+                [
+                  "b",
+                  "c",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "c",
+                  "g"
+                ],
+                [
+                  "b",
+                  "d"
+                ],
+                [
+                  "b",
+                  "d",
+                  "e"
+                ],
+                [
+                  "b",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "b",
+                  "d",
+                  "f"
+                ],
+                [
+                  "b",
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "d",
+                  "g"
+                ],
+                [
+                  "b",
+                  "e"
+                ],
+                [
+                  "b",
+                  "e",
+                  "f"
+                ],
+                [
+                  "b",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "e",
+                  "g"
+                ],
+                [
+                  "b",
+                  "f"
+                ],
+                [
+                  "b",
+                  "f",
+                  "g"
+                ],
+                [
+                  "b",
+                  "g"
+                ],
+                [
+                  "c"
+                ],
+                [
+                  "c",
+                  "d"
+                ],
+                [
+                  "c",
+                  "d",
+                  "e"
+                ],
+                [
+                  "c",
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "c",
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "c",
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "c",
+                  "d",
+                  "f"
+                ],
+                [
+                  "c",
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "c",
+                  "d",
+                  "g"
+                ],
+                [
+                  "c",
+                  "e"
+                ],
+                [
+                  "c",
+                  "e",
+                  "f"
+                ],
+                [
+                  "c",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "c",
+                  "e",
+                  "g"
+                ],
+                [
+                  "c",
+                  "f"
+                ],
+                [
+                  "c",
+                  "f",
+                  "g"
+                ],
+                [
+                  "c",
+                  "g"
+                ],
+                [
+                  "d"
+                ],
+                [
+                  "d",
+                  "e"
+                ],
+                [
+                  "d",
+                  "e",
+                  "f"
+                ],
+                [
+                  "d",
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "d",
+                  "e",
+                  "g"
+                ],
+                [
+                  "d",
+                  "f"
+                ],
+                [
+                  "d",
+                  "f",
+                  "g"
+                ],
+                [
+                  "d",
+                  "g"
+                ],
+                [
+                  "e"
+                ],
+                [
+                  "e",
+                  "f"
+                ],
+                [
+                  "e",
+                  "f",
+                  "g"
+                ],
+                [
+                  "e",
+                  "g"
+                ],
+                [
+                  "f"
+                ],
+                [
+                  "f",
+                  "g"
+                ],
+                [
+                  "g"
+                ]
+              ]
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "snackSets",
+          "kieu": "(string[] items) -> string[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[][] snackSets(String[] items) {\n        // Write your solution here\n        return new String[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def snackSets(self, items: List[str]) -> List[List[str]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "The \"doubling\" loop (start with [[]], append each item to every existing subset): correct set of subsets, different order.|||Vòng \"nhân đôi\" (bắt đầu [[]], nối mỗi món vào mọi tập đã có): đúng tập hợp các tập con, sai thứ tự."
+        },
+        {
+          "loi": "Include/exclude recursion recording only at the leaves: also all subsets, but in another order.|||Đệ quy chọn/không chọn chỉ ghi ở lá: cũng đủ tập con, nhưng thứ tự khác."
+        },
+        {
+          "loi": "Forgetting the empty combo.|||Quên combo rỗng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "subset",
+          "vi": "tập con"
+        },
+        {
+          "en": "power set",
+          "vi": "tập lũy thừa (mọi tập con)"
+        },
+        {
+          "en": "preorder",
+          "vi": "tiền thứ tự"
+        },
+        {
+          "en": "record at every node",
+          "vi": "ghi ở mọi nút"
+        }
+      ]
+    },
+    {
+      "title": "Presentation order: every distinct line-up of the speakers",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "backtracking",
+        "permutations with duplicates",
+        "deduplication"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>For a seminar, each group sends speakers whose names are in <code>names</code>; several speakers can share a first name, and two line-ups that differ only by swapping two people with the same name look identical on the printed programme.</p>\n<p>Write <code>uniqueLineups(names)</code> returning every <b>distinct</b> ordering of the names, sorted in lexicographic order (compare element by element with normal string comparison).</p>\n<p>Equivalent LeetCode pattern: <i>Permutations II</i>. Large check: 13 speakers, ten of them named \"An\" — only 858 distinct line-ups, but 6.2·10⁹ raw permutations: generating them all and removing duplicates afterwards times out.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cho một seminar, mỗi nhóm cử diễn giả có tên trong <code>names</code>; nhiều diễn giả có thể trùng tên, và hai cách xếp chỉ khác nhau bởi việc đổi chỗ hai người cùng tên trông y hệt nhau trên chương trình in.</p>\n<p>Viết <code>uniqueLineups(names)</code> trả về mọi thứ tự <b>khác nhau</b> của các tên, sắp theo thứ tự từ điển (so từng phần tử bằng phép so chuỗi thông thường).</p>\n<p>Tương đương dạng LeetCode: <i>Permutations II</i>. Kiểm lớn: 13 diễn giả, mười người tên \"An\" — chỉ có 858 cách xếp khác nhau, nhưng 6,2·10⁹ hoán vị thô: sinh hết rồi mới bỏ trùng sẽ hết giờ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "names — array of strings (duplicates allowed).|||names — mảng chuỗi (có thể trùng).",
+      "outputSpec": "string[][] — distinct orderings, lexicographic.|||string[][] — các thứ tự khác nhau, theo thứ tự từ điển.",
+      "constraints": "0 ≤ n ≤ 13; at most 20 000 distinct orderings.\nDo not modify the input.|||0 ≤ n ≤ 13; tối đa 20 000 thứ tự khác nhau.\nKhông sửa đầu vào.",
+      "examplesJson": [
+        {
+          "input": "uniqueLineups([\"An\",\"Binh\",\"An\"])",
+          "output": "[[\"An\",\"An\",\"Binh\"],[\"An\",\"Binh\",\"An\"],[\"Binh\",\"An\",\"An\"]]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Sort a copy so equal names are adjacent, then use the permutation template with a <code>used</code> array.|||Sắp một bản sao để tên trùng đứng cạnh nhau, rồi dùng khuôn hoán vị với mảng <code>used</code>.",
+        "Skip copy i when <code>a[i] === a[i−1]</code> and copy i−1 is not used: equal names must be placed in their sorted order, so each distinct line-up is built once.|||Bỏ bản i khi <code>a[i] === a[i−1]</code> và bản i−1 chưa được dùng: các tên trùng phải được đặt theo thứ tự đã sắp, nên mỗi cách xếp khác nhau chỉ dựng một lần."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * names: string[] (may repeat)\n * returns every distinct ordering, sorted lexicographically\n */\nfunction uniqueLineups(names) {\n  // Write your solution here\n  return [names.slice()];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — sort a copy; permutation template; skip a duplicate whose previous copy is unused.\nfunction uniqueLineups(names) {\n  var a = names.slice().sort(); // equal names become neighbours; default sort = the output order we want\n  var out = [], path = [], used = new Array(a.length).fill(false);\n  function go() {\n    if (path.length === a.length) { out.push(path.slice()); return; }\n    for (var i = 0; i < a.length; i++) {\n      if (used[i]) continue;\n      // Same name as the previous copy, and that copy is NOT in the current path ⇒ putting this copy here\n      // would build exactly the subtree the previous copy already built at this level. Skip it.\n      if (i > 0 && a[i] === a[i - 1] && !used[i - 1]) continue;\n      used[i] = true; path.push(a[i]);\n      go();\n      path.pop(); used[i] = false;\n    }\n  }\n  go();\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Rule \"among equal names, the copies are used in index order\" picks one canonical permutation of indices for every distinct line-up. The condition <code>a[i] === a[i−1] && !used[i−1]</code> forbids exactly the index permutations that break that rule, so each distinct line-up is generated once, and since the sorted copy is tried in increasing order the output is lexicographic. Work is O(n · number of distinct line-ups) plus the pruned branches; memory O(n) plus the output.</p>",
+      "solutionExplanationHtmlVi": "<p>Luật \"trong các tên bằng nhau, các bản được dùng theo thứ tự chỉ số\" chọn đúng một hoán vị chỉ số chuẩn cho mỗi cách xếp khác nhau. Điều kiện <code>a[i] === a[i−1] && !used[i−1]</code> cấm đúng những hoán vị chỉ số phá luật đó, nên mỗi cách xếp sinh đúng một lần, và vì bản sao đã sắp được thử theo thứ tự tăng nên đầu ra theo thứ tự từ điển. Khối lượng O(n · số cách xếp khác nhau) cộng các nhánh bị cắt; bộ nhớ O(n) cộng đầu ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "3 distinct line-ups",
+              "vi": "3 cách xếp khác nhau"
+            },
+            "goi": "uniqueLineups([\"An\",\"Binh\",\"An\"])",
+            "mongDoi": [
+              [
+                "An",
+                "An",
+                "Binh"
+              ],
+              [
+                "An",
+                "Binh",
+                "An"
+              ],
+              [
+                "Binh",
+                "An",
+                "An"
+              ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "An",
+                  "Binh",
+                  "An"
+                ]
+              ],
+              "mong": [
+                [
+                  "An",
+                  "An",
+                  "Binh"
+                ],
+                [
+                  "An",
+                  "Binh",
+                  "An"
+                ],
+                [
+                  "Binh",
+                  "An",
+                  "An"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "All distinct ⇒ 6, sorted",
+              "vi": "Khác nhau hết ⇒ 6, đã sắp"
+            },
+            "goi": "uniqueLineups([\"Chi\",\"An\",\"Binh\"])",
+            "mongDoi": [
+              [
+                "An",
+                "Binh",
+                "Chi"
+              ],
+              [
+                "An",
+                "Chi",
+                "Binh"
+              ],
+              [
+                "Binh",
+                "An",
+                "Chi"
+              ],
+              [
+                "Binh",
+                "Chi",
+                "An"
+              ],
+              [
+                "Chi",
+                "An",
+                "Binh"
+              ],
+              [
+                "Chi",
+                "Binh",
+                "An"
+              ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "Chi",
+                  "An",
+                  "Binh"
+                ]
+              ],
+              "mong": [
+                [
+                  "An",
+                  "Binh",
+                  "Chi"
+                ],
+                [
+                  "An",
+                  "Chi",
+                  "Binh"
+                ],
+                [
+                  "Binh",
+                  "An",
+                  "Chi"
+                ],
+                [
+                  "Binh",
+                  "Chi",
+                  "An"
+                ],
+                [
+                  "Chi",
+                  "An",
+                  "Binh"
+                ],
+                [
+                  "Chi",
+                  "Binh",
+                  "An"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Nobody ⇒ [[]]",
+              "vi": "Không ai ⇒ [[]]"
+            },
+            "goi": "uniqueLineups([])",
+            "mongDoi": [
+              []
+            ],
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": [
+                []
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Everyone the same ⇒ one line-up",
+              "vi": "Ai cũng cùng tên ⇒ một cách xếp"
+            },
+            "goi": "uniqueLineups([\"Lan\",\"Lan\",\"Lan\"])",
+            "mongDoi": [
+              [
+                "Lan",
+                "Lan",
+                "Lan"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Lan",
+                  "Lan",
+                  "Lan"
+                ]
+              ],
+              "mong": [
+                [
+                  "Lan",
+                  "Lan",
+                  "Lan"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "uniqueLineups([\"A\",\"B\",\"A\",\"B\"])",
+            "mongDoi": [
+              [
+                "A",
+                "A",
+                "B",
+                "B"
+              ],
+              [
+                "A",
+                "B",
+                "A",
+                "B"
+              ],
+              [
+                "A",
+                "B",
+                "B",
+                "A"
+              ],
+              [
+                "B",
+                "A",
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "A",
+                "B",
+                "A"
+              ],
+              [
+                "B",
+                "B",
+                "A",
+                "A"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "A",
+                  "B",
+                  "A",
+                  "B"
+                ]
+              ],
+              "mong": [
+                [
+                  "A",
+                  "A",
+                  "B",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B",
+                  "A",
+                  "B"
+                ],
+                [
+                  "A",
+                  "B",
+                  "B",
+                  "A"
+                ],
+                [
+                  "B",
+                  "A",
+                  "A",
+                  "B"
+                ],
+                [
+                  "B",
+                  "A",
+                  "B",
+                  "A"
+                ],
+                [
+                  "B",
+                  "B",
+                  "A",
+                  "A"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "uniqueLineups([\"x\"])",
+            "mongDoi": [
+              [
+                "x"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "x"
+                ]
+              ],
+              "mong": [
+                [
+                  "x"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "uniqueLineups([\"b\",\"a\",\"c\",\"a\",\"b\"])",
+            "mongDoi": [
+              [
+                "a",
+                "a",
+                "b",
+                "b",
+                "c"
+              ],
+              [
+                "a",
+                "a",
+                "b",
+                "c",
+                "b"
+              ],
+              [
+                "a",
+                "a",
+                "c",
+                "b",
+                "b"
+              ],
+              [
+                "a",
+                "b",
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "a",
+                "b",
+                "a",
+                "c",
+                "b"
+              ],
+              [
+                "a",
+                "b",
+                "b",
+                "a",
+                "c"
+              ],
+              [
+                "a",
+                "b",
+                "b",
+                "c",
+                "a"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "a",
+                "b"
+              ],
+              [
+                "a",
+                "b",
+                "c",
+                "b",
+                "a"
+              ],
+              [
+                "a",
+                "c",
+                "a",
+                "b",
+                "b"
+              ],
+              [
+                "a",
+                "c",
+                "b",
+                "a",
+                "b"
+              ],
+              [
+                "a",
+                "c",
+                "b",
+                "b",
+                "a"
+              ],
+              [
+                "b",
+                "a",
+                "a",
+                "b",
+                "c"
+              ],
+              [
+                "b",
+                "a",
+                "a",
+                "c",
+                "b"
+              ],
+              [
+                "b",
+                "a",
+                "b",
+                "a",
+                "c"
+              ],
+              [
+                "b",
+                "a",
+                "b",
+                "c",
+                "a"
+              ],
+              [
+                "b",
+                "a",
+                "c",
+                "a",
+                "b"
+              ],
+              [
+                "b",
+                "a",
+                "c",
+                "b",
+                "a"
+              ],
+              [
+                "b",
+                "b",
+                "a",
+                "a",
+                "c"
+              ],
+              [
+                "b",
+                "b",
+                "a",
+                "c",
+                "a"
+              ],
+              [
+                "b",
+                "b",
+                "c",
+                "a",
+                "a"
+              ],
+              [
+                "b",
+                "c",
+                "a",
+                "a",
+                "b"
+              ],
+              [
+                "b",
+                "c",
+                "a",
+                "b",
+                "a"
+              ],
+              [
+                "b",
+                "c",
+                "b",
+                "a",
+                "a"
+              ],
+              [
+                "c",
+                "a",
+                "a",
+                "b",
+                "b"
+              ],
+              [
+                "c",
+                "a",
+                "b",
+                "a",
+                "b"
+              ],
+              [
+                "c",
+                "a",
+                "b",
+                "b",
+                "a"
+              ],
+              [
+                "c",
+                "b",
+                "a",
+                "a",
+                "b"
+              ],
+              [
+                "c",
+                "b",
+                "a",
+                "b",
+                "a"
+              ],
+              [
+                "c",
+                "b",
+                "b",
+                "a",
+                "a"
+              ]
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "c",
+                  "a",
+                  "b"
+                ]
+              ],
+              "mong": [
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "b",
+                  "c"
+                ],
+                [
+                  "a",
+                  "a",
+                  "b",
+                  "c",
+                  "b"
+                ],
+                [
+                  "a",
+                  "a",
+                  "c",
+                  "b",
+                  "b"
+                ],
+                [
+                  "a",
+                  "b",
+                  "a",
+                  "b",
+                  "c"
+                ],
+                [
+                  "a",
+                  "b",
+                  "a",
+                  "c",
+                  "b"
+                ],
+                [
+                  "a",
+                  "b",
+                  "b",
+                  "a",
+                  "c"
+                ],
+                [
+                  "a",
+                  "b",
+                  "b",
+                  "c",
+                  "a"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "a",
+                  "b"
+                ],
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "b",
+                  "a"
+                ],
+                [
+                  "a",
+                  "c",
+                  "a",
+                  "b",
+                  "b"
+                ],
+                [
+                  "a",
+                  "c",
+                  "b",
+                  "a",
+                  "b"
+                ],
+                [
+                  "a",
+                  "c",
+                  "b",
+                  "b",
+                  "a"
+                ],
+                [
+                  "b",
+                  "a",
+                  "a",
+                  "b",
+                  "c"
+                ],
+                [
+                  "b",
+                  "a",
+                  "a",
+                  "c",
+                  "b"
+                ],
+                [
+                  "b",
+                  "a",
+                  "b",
+                  "a",
+                  "c"
+                ],
+                [
+                  "b",
+                  "a",
+                  "b",
+                  "c",
+                  "a"
+                ],
+                [
+                  "b",
+                  "a",
+                  "c",
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "a",
+                  "c",
+                  "b",
+                  "a"
+                ],
+                [
+                  "b",
+                  "b",
+                  "a",
+                  "a",
+                  "c"
+                ],
+                [
+                  "b",
+                  "b",
+                  "a",
+                  "c",
+                  "a"
+                ],
+                [
+                  "b",
+                  "b",
+                  "c",
+                  "a",
+                  "a"
+                ],
+                [
+                  "b",
+                  "c",
+                  "a",
+                  "a",
+                  "b"
+                ],
+                [
+                  "b",
+                  "c",
+                  "a",
+                  "b",
+                  "a"
+                ],
+                [
+                  "b",
+                  "c",
+                  "b",
+                  "a",
+                  "a"
+                ],
+                [
+                  "c",
+                  "a",
+                  "a",
+                  "b",
+                  "b"
+                ],
+                [
+                  "c",
+                  "a",
+                  "b",
+                  "a",
+                  "b"
+                ],
+                [
+                  "c",
+                  "a",
+                  "b",
+                  "b",
+                  "a"
+                ],
+                [
+                  "c",
+                  "b",
+                  "a",
+                  "a",
+                  "b"
+                ],
+                [
+                  "c",
+                  "b",
+                  "a",
+                  "b",
+                  "a"
+                ],
+                [
+                  "c",
+                  "b",
+                  "b",
+                  "a",
+                  "a"
+                ]
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 13 speakers, ten named \"An\" ⇒ 858 line-ups (all 13! permutations + dedupe ⇒ times out)",
+              "vi": "Hiệu năng: 13 diễn giả, mười người tên \"An\" ⇒ 858 cách xếp (sinh 13! hoán vị + khử trùng ⇒ hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = [\"Binh\", \"An\", \"An\", \"Chi\", \"An\", \"An\", \"An\", \"Binh\", \"An\", \"An\", \"An\", \"An\", \"An\"]; var r = uniqueLineups(n); return { count: r.length, first: r[0].join(), last: r[r.length - 1].join(), input: n.join() };\n})()",
+            "mongDoi": {
+              "count": 858,
+              "first": "An,An,An,An,An,An,An,An,An,An,Binh,Binh,Chi",
+              "last": "Chi,Binh,Binh,An,An,An,An,An,An,An,An,An,An",
+              "input": "Binh,An,An,Chi,An,An,An,Binh,An,An,An,An,An"
+            },
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "uniqueLineups",
+          "kieu": "(string[] names) -> string[][]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[][] uniqueLineups(String[] names) {\n        // Write your solution here\n        return new String[0][];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def uniqueLineups(self, names: List[str]) -> List[List[str]]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Generating all n! permutations and deduplicating with a Set: right output, 6.2·10⁹ permutations on the large check.|||Sinh đủ n! hoán vị rồi khử trùng bằng Set: đầu ra đúng, 6,2·10⁹ hoán vị ở kiểm lớn."
+        },
+        {
+          "loi": "Skipping every copy that equals the previous one (without looking at <code>used</code>): line-ups containing the same name twice disappear.|||Bỏ mọi bản bằng bản trước (không nhìn <code>used</code>): các cách xếp chứa cùng một tên hai lần biến mất."
+        },
+        {
+          "loi": "Forgetting to sort first: equal names are not adjacent, so the skip rule misses duplicates.|||Quên sắp trước: tên trùng không đứng cạnh nhau, nên luật bỏ trùng không bắt hết."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "permutation",
+          "vi": "hoán vị"
+        },
+        {
+          "en": "multiset permutation",
+          "vi": "hoán vị của đa tập"
+        },
+        {
+          "en": "used array",
+          "vi": "mảng đã dùng"
+        },
+        {
+          "en": "canonical order",
+          "vi": "thứ tự chuẩn"
+        }
+      ]
+    },
+    {
+      "title": "Lost spaces: every way to read a run-together sentence",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 40,
+      "points": 30,
+      "concepts": [
+        "backtracking",
+        "pruning with DP",
+        "word break"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>An old student chat export lost all its spaces. Given a message <code>s</code> (lowercase, no spaces) and a dictionary <code>words</code>, list <b>every</b> way to insert spaces so that each piece is a dictionary word (words may be reused).</p>\n<p>Write <code>wordBreakSentences(s, words)</code> returning the sentences (words joined by single spaces) sorted in ascending string order (JavaScript's default sort). If <code>s</code> cannot be split, return <code>[]</code>.</p>\n<p>Equivalent LeetCode pattern: <i>Word Break II</i>. Large check: 60 a's followed by \"b\" with dictionary a … aaaaaa — there is no answer, but plain backtracking explores billions of splits of the a's before discovering that. Prune with a table of \"suffixes that can be split\" first.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một bản xuất tin nhắn cũ của sinh viên bị mất hết dấu cách. Cho tin nhắn <code>s</code> (chữ thường, không dấu cách) và từ điển <code>words</code>, liệt kê <b>mọi</b> cách chèn dấu cách để mỗi mảnh là một từ trong từ điển (được dùng lại từ).</p>\n<p>Viết <code>wordBreakSentences(s, words)</code> trả về các câu (từ nối bằng một dấu cách) sắp theo thứ tự chuỗi tăng dần (sort mặc định của JavaScript). Nếu <code>s</code> không tách được, trả <code>[]</code>.</p>\n<p>Tương đương dạng LeetCode: <i>Word Break II</i>. Kiểm lớn: 60 chữ a rồi \"b\" với từ điển a … aaaaaa — không có đáp án nào, nhưng quay lui trần đi qua hàng tỉ cách tách chuỗi a rồi mới phát hiện ra. Hãy cắt nhánh bằng bảng \"hậu tố tách được\" trước.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "s — lowercase string; words — array of non-empty lowercase strings.|||s — chuỗi chữ thường; words — mảng chuỗi chữ thường không rỗng.",
+      "outputSpec": "string[] — all sentences, sorted.|||string[] — mọi câu, đã sắp.",
+      "constraints": "0 ≤ s.length ≤ 100; 1 ≤ words.length ≤ 1 000; word length ≤ 10; at most 10 000 sentences.|||0 ≤ s.length ≤ 100; 1 ≤ words.length ≤ 1 000; độ dài từ ≤ 10; tối đa 10 000 câu.",
+      "examplesJson": [
+        {
+          "input": "wordBreakSentences(\"catsanddog\", [\"cat\",\"cats\",\"and\",\"sand\",\"dog\"])",
+          "output": "[\"cat sand dog\",\"cats and dog\"]",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Backtracking: at position <code>pos</code>, try every dictionary word that starts there, recurse after it, pop it.|||Quay lui: ở vị trí <code>pos</code>, thử mọi từ trong từ điển bắt đầu tại đó, đệ quy sau nó, rồi bỏ nó ra.",
+        "First compute <code>ok[i]</code> = \"s[i..] can be split\" with the DP from lesson 9.4 (from right to left). Then only recurse into positions with <code>ok[pos + len]</code> true — every branch you enter leads to at least one sentence.|||Trước hết tính <code>ok[i]</code> = \"s[i..] tách được\" bằng DP của bài 9.4 (từ phải sang trái). Rồi chỉ đệ quy vào vị trí có <code>ok[pos + len]</code> đúng — mọi nhánh bạn đi vào đều dẫn tới ít nhất một câu.",
+        "Empty string ⇒ one sentence, the empty string <code>[\"\"]</code>.|||Chuỗi rỗng ⇒ một câu là chuỗi rỗng <code>[\"\"]</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * s: string without spaces, words: string[] (dictionary, reusable)\n * returns every way to split s into dictionary words, as sentences sorted ascending\n */\nfunction wordBreakSentences(s, words) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — DP table of splittable suffixes, then backtracking that only enters splittable positions.\nfunction wordBreakSentences(s, words) {\n  var dict = new Set(words), n = s.length, maxLen = 0;\n  dict.forEach(function (w) { if (w.length > maxLen) maxLen = w.length; });\n  // ok[i] = can s[i..] be split into dictionary words? (DP from the right) — the pruning table\n  var ok = new Array(n + 1).fill(false);\n  ok[n] = true;\n  for (var i = n - 1; i >= 0; i--) {\n    for (var len = 1; len <= maxLen && i + len <= n; len++) if (ok[i + len] && dict.has(s.slice(i, i + len))) { ok[i] = true; break; }\n  }\n  var out = [], path = [];\n  function go(pos) {\n    if (pos === n) { out.push(path.join(' ')); return; }\n    for (var l = 1; l <= maxLen && pos + l <= n; l++) {\n      if (!ok[pos + l]) continue;            // PRUNE: the rest after this word can never be split\n      var w = s.slice(pos, pos + l);\n      if (!dict.has(w)) continue;\n      path.push(w); go(pos + l); path.pop(); // choose / explore / un-choose\n    }\n  }\n  if (ok[0]) go(0);\n  return out.sort();\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>ok[i] is computed right to left: s[i..] splits iff some word s[i..i+len) is in the dictionary and s[i+len..] splits. The backtracking then enters position p only if ok[p] holds, so every node of the search tree lies on a path to at least one sentence — the search does O(total length of the output × maxLen) work instead of exploring dead branches. The DP is O(n · maxLen) slices. Words may repeat because the dictionary is a set and every position can reuse it. Memory O(n) plus the output.</p>",
+      "solutionExplanationHtmlVi": "<p>ok[i] tính từ phải sang trái: s[i..] tách được khi và chỉ khi có một từ s[i..i+len) trong từ điển và s[i+len..] tách được. Phần quay lui sau đó chỉ đi vào vị trí p khi ok[p] đúng, nên mọi nút của cây tìm kiếm nằm trên đường tới ít nhất một câu — khối lượng O(tổng độ dài đầu ra × maxLen) thay vì đi qua các nhánh chết. DP là O(n · maxLen) lần cắt chuỗi. Từ được dùng lại vì từ điển là một tập và vị trí nào cũng dùng lại được. Bộ nhớ O(n) cộng đầu ra.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "\"cat sand dog\", \"cats and dog\"",
+              "vi": "\"cat sand dog\", \"cats and dog\""
+            },
+            "goi": "wordBreakSentences(\"catsanddog\", [\"cat\",\"cats\",\"and\",\"sand\",\"dog\"])",
+            "mongDoi": [
+              "cat sand dog",
+              "cats and dog"
+            ],
+            "du": {
+              "args": [
+                "catsanddog",
+                [
+                  "cat",
+                  "cats",
+                  "and",
+                  "sand",
+                  "dog"
+                ]
+              ],
+              "mong": [
+                "cat sand dog",
+                "cats and dog"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Four readings",
+              "vi": "Bốn cách đọc"
+            },
+            "goi": "wordBreakSentences(\"studyhardplayhard\", [\"study\",\"hard\",\"play\",\"playhard\",\"stud\",\"yhard\"])",
+            "mongDoi": [
+              "stud yhard play hard",
+              "stud yhard playhard",
+              "study hard play hard",
+              "study hard playhard"
+            ],
+            "du": {
+              "args": [
+                "studyhardplayhard",
+                [
+                  "study",
+                  "hard",
+                  "play",
+                  "playhard",
+                  "stud",
+                  "yhard"
+                ]
+              ],
+              "mong": [
+                "stud yhard play hard",
+                "stud yhard playhard",
+                "study hard play hard",
+                "study hard playhard"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "No reading ⇒ []",
+              "vi": "Không đọc được ⇒ []"
+            },
+            "goi": "wordBreakSentences(\"catsandog\", [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"])",
+            "mongDoi": [],
+            "du": {
+              "args": [
+                "catsandog",
+                [
+                  "cats",
+                  "dog",
+                  "sand",
+                  "and",
+                  "cat"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Empty message ⇒ [\"\"]",
+              "vi": "Tin rỗng ⇒ [\"\"]"
+            },
+            "goi": "wordBreakSentences(\"\", [\"a\"])",
+            "mongDoi": [
+              ""
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "",
+                [
+                  "a"
+                ]
+              ],
+              "mong": [
+                ""
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Words reused ⇒ 5 sentences",
+              "vi": "Dùng lại từ ⇒ 5 câu"
+            },
+            "goi": "wordBreakSentences(\"aaaa\", [\"a\",\"aa\"])",
+            "mongDoi": [
+              "a a a a",
+              "a a aa",
+              "a aa a",
+              "aa a a",
+              "aa aa"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "aaaa",
+                [
+                  "a",
+                  "aa"
+                ]
+              ],
+              "mong": [
+                "a a a a",
+                "a a aa",
+                "a aa a",
+                "aa a a",
+                "aa aa"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "wordBreakSentences(\"pineapplepenapple\", [\"apple\",\"pen\",\"applepen\",\"pine\",\"pineapple\"])",
+            "mongDoi": [
+              "pine apple pen apple",
+              "pine applepen apple",
+              "pineapple pen apple"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "pineapplepenapple",
+                [
+                  "apple",
+                  "pen",
+                  "applepen",
+                  "pine",
+                  "pineapple"
+                ]
+              ],
+              "mong": [
+                "pine apple pen apple",
+                "pine applepen apple",
+                "pineapple pen apple"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "wordBreakSentences(\"abc\", [\"abc\",\"a\",\"b\",\"c\",\"ab\",\"bc\"])",
+            "mongDoi": [
+              "a b c",
+              "a bc",
+              "ab c",
+              "abc"
+            ],
+            "an": true,
+            "du": {
+              "args": [
+                "abc",
+                [
+                  "abc",
+                  "a",
+                  "b",
+                  "c",
+                  "ab",
+                  "bc"
+                ]
+              ],
+              "mong": [
+                "a b c",
+                "a bc",
+                "ab c",
+                "abc"
+              ]
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "wordBreakSentences(\"xyz\", [\"x\",\"y\"])",
+            "mongDoi": [],
+            "an": true,
+            "du": {
+              "args": [
+                "xyz",
+                [
+                  "x",
+                  "y"
+                ]
+              ],
+              "mong": []
+            }
+          },
+          {
+            "moTa": {
+              "en": "Performance: 60 a's + \"b\" (no answer) and a solvable 24-letter message (plain backtracking ⇒ billions of dead splits)",
+              "vi": "Hiệu năng: 60 chữ a + \"b\" (vô nghiệm) và một tin 24 chữ tách được (quay lui trần ⇒ hàng tỉ cách tách chết)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar w = [], p = \"\"; for (var i = 0; i < 6; i++) { p += \"a\"; w.push(p); } var s = \"\"; for (var j = 0; j < 60; j++) s += \"a\"; var r1 = wordBreakSentences(s + \"b\", w); var r2 = wordBreakSentences(\"catsanddogcatsanddogsand\", [\"cat\", \"cats\", \"and\", \"sand\", \"dog\", \"dogs\"]); return [r1.length, r2.length, r2[0], r2[r2.length - 1]];\n})()",
+            "mongDoi": [
+              0,
+              8,
+              "cat sand dog cat sand dog sand",
+              "cats and dog cats and dogs and"
+            ],
+            "du": {
+              "sinh": 1
+            }
+          }
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "wordBreakSentences",
+          "kieu": "(string s, string[] words) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] wordBreakSentences(String s, String[] words) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def wordBreakSentences(self, s: str, words: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Backtracking without the <code>ok</code> table: on inputs with no answer it explores an exponential number of dead splits.|||Quay lui không có bảng <code>ok</code>: với đầu vào vô nghiệm nó đi qua số cách tách chết theo hàm mũ."
+        },
+        {
+          "loi": "Using each dictionary word at most once: \"aaaa\" with [\"a\", \"aa\"] has 5 sentences, not 1.|||Mỗi từ trong từ điển chỉ dùng một lần: \"aaaa\" với [\"a\", \"aa\"] có 5 câu, không phải 1."
+        },
+        {
+          "loi": "Forgetting to sort the result.|||Quên sắp kết quả."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "word break",
+          "vi": "tách từ"
+        },
+        {
+          "en": "suffix",
+          "vi": "hậu tố"
+        },
+        {
+          "en": "feasibility table",
+          "vi": "bảng khả thi"
+        },
+        {
+          "en": "dead branch",
+          "vi": "nhánh chết"
         }
       ]
     }

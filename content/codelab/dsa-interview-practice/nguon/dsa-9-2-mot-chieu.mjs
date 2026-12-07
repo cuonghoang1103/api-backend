@@ -14,7 +14,7 @@ function stairWays(n, broken) {
   return prev1;
 }
 const P1 = bai({
-  ten: 'Wet stairs: count the safe ways up', kho: 'EASY', phut: 15, ham: 'stairWays',
+  ten: 'Wet stairs: count the safe ways up', kho: 'EASY', phut: 15, ham: 'stairWays', kieu: '(int n, int[] broken) -> int',
   en: `<p>After the rain, some steps of the outdoor staircase to the Alpha building are wet and slippery. A student standing on the ground (step 0) wants to reach step <code>n</code>, moving up <b>1 or 2 steps</b> at a time and never landing on a step listed in <code>broken</code>.</p>
 <p>Write <code>stairWays(n, broken)</code> that returns the number of different ways to reach step <code>n</code>, <b>modulo 1 000 000 007</b>. If step <code>n</code> itself is wet, the answer is 0.</p>`,
   vi: `<p>Sau cơn mưa, vài bậc của cầu thang ngoài trời lên toà Alpha bị ướt và trơn. Một sinh viên đứng ở mặt đất (bậc 0) muốn lên bậc <code>n</code>, mỗi lần bước lên <b>1 hoặc 2 bậc</b> và không bao giờ đặt chân lên bậc có trong <code>broken</code>.</p>
@@ -77,7 +77,7 @@ function maxShiftPay(pay) {
   return Math.max(r, w1, w2);
 }
 const P2 = bai({
-  ten: 'Part-time shifts: never three days in a row', kho: 'MEDIUM', phut: 20, ham: 'maxShiftPay',
+  ten: 'Part-time shifts: never three days in a row', kho: 'MEDIUM', phut: 20, ham: 'maxShiftPay', kieu: '(int[] pay) -> long',
   en: `<p>A student works part-time at a coffee shop near campus. <code>pay[i]</code> is what the shift on day <code>i</code> pays (in thousand VND). Because of classes, the student refuses to work <b>three days in a row</b> — at most two consecutive working days, then at least one day off.</p>
 <p>Write <code>maxShiftPay(pay)</code> returning the maximum total pay over the whole period. Working on no day at all (total 0) is allowed.</p>`,
   vi: `<p>Một sinh viên làm thêm ở quán cà phê gần trường. <code>pay[i]</code> là tiền ca ngày <code>i</code> (nghìn đồng). Vì còn đi học, bạn ấy không chịu làm <b>ba ngày liền</b> — tối đa hai ngày làm liên tiếp, rồi nghỉ ít nhất một ngày.</p>
@@ -144,7 +144,7 @@ function maxBookingRevenue(bookings) {
   return dp[b.length];
 }
 const P3 = bai({
-  ten: 'Meeting room: accept the bookings that earn the most', kho: 'HARD', phut: 35, ham: 'maxBookingRevenue',
+  ten: 'Meeting room: accept the bookings that earn the most', kho: 'HARD', phut: 35, ham: 'maxBookingRevenue', kieu: '(int[][] bookings) -> int',
   en: `<p>The startup incubator rents out its one big meeting room. Each request in <code>bookings</code> is <code>[start, end, price]</code> (times in minutes, <code>start &lt; end</code>). The room can host one booking at a time; times are <b>half-open</b>, so a booking ending at 600 and another starting at 600 do not clash.</p>
 <p>Write <code>maxBookingRevenue(bookings)</code> returning the maximum total price of a set of non-overlapping bookings. Do not modify the input array.</p>`,
   vi: `<p>Vườn ươm khởi nghiệp cho thuê phòng họp lớn duy nhất của mình. Mỗi yêu cầu trong <code>bookings</code> là <code>[start, end, price]</code> (thời gian tính bằng phút, <code>start &lt; end</code>). Phòng chỉ phục vụ một lịch tại một thời điểm; thời gian là <b>nửa mở</b>, nên lịch kết thúc lúc 600 và lịch bắt đầu lúc 600 không đụng nhau.</p>
@@ -195,4 +195,210 @@ function maxBookingRevenue(bookings) {
   ],
 });
 
-export default mod('dsa-9-2-mot-chieu', '9.2 1D dynamic programming: count, extra state, sorted DP', [P1, P2, P3]);
+/* ── 4 (đợt 2). Đếm cách giải mã — trạng thái tiền tố, hai chuyển có điều kiện ── */
+function decodeWays(s) {
+  var MOD = 1000000007, n = s.length;
+  var prev2 = 1, prev1 = s.charCodeAt(0) === 48 ? 0 : 1; // ways(0) = 1 (empty prefix), ways(1)
+  if (n === 0) return 1;
+  for (var i = 2; i <= n; i++) {
+    var one = s.charCodeAt(i - 1) - 48, ten = s.charCodeAt(i - 2) - 48, two = ten * 10 + one;
+    var cur = 0;
+    if (one !== 0) cur = prev1;                          // last letter uses one digit 1..9
+    if (ten !== 0 && two <= 26) cur = (cur + prev2) % MOD; // last letter uses two digits 10..26 (no leading zero)
+    prev2 = prev1; prev1 = cur;
+  }
+  return prev1;
+}
+const P4 = bai({
+  ten: 'Old SMS code: in how many ways can the digits be read as letters?', kho: 'MEDIUM', phut: 20, ham: 'decodeWays',
+  kieu: '(string s) -> int',
+  en: `<p>A student found an old phone where messages were typed with the code A = 1, B = 2, …, Z = 26 and the separators were lost, leaving only the digit string <code>s</code>. A letter uses one digit (1–9) or two digits (10–26); a piece may not start with 0, so <code>"06"</code> is not a letter.</p>
+<p>Write <code>decodeWays(s)</code> returning the number of ways to read <code>s</code> as letters, <b>modulo 1 000 000 007</b>. The empty string has 1 reading.</p>
+<p>Equivalent LeetCode pattern: <i>Decode Ways</i>. Large check: a million digits.</p>`,
+  vi: `<p>Một sinh viên tìm được chiếc điện thoại cũ nhắn tin theo mã A = 1, B = 2, …, Z = 26 và mất hết dấu phân cách, chỉ còn chuỗi chữ số <code>s</code>. Một chữ cái dùng một chữ số (1–9) hoặc hai chữ số (10–26); một mảnh không được bắt đầu bằng 0, nên <code>"06"</code> không phải chữ cái.</p>
+<p>Viết <code>decodeWays(s)</code> trả về số cách đọc <code>s</code> thành chữ cái, <b>modulo 1 000 000 007</b>. Chuỗi rỗng có 1 cách đọc.</p>
+<p>Tương đương dạng LeetCode: <i>Decode Ways</i>. Kiểm lớn: một triệu chữ số.</p>`,
+  dauVao: ['s — string of digits.', 's — chuỗi chữ số.'],
+  dauRa: ['A number in [0, 1 000 000 007).', 'Một số trong [0, 1 000 000 007).'],
+  rangBuoc: [['0 ≤ s.length ≤ 10⁶.', '0 ≤ s.length ≤ 10⁶.'], ['Target O(n) time, O(1) memory.', 'Mục tiêu O(n) thời gian, O(1) bộ nhớ.']],
+  goiY: [
+    ['State: <code>ways[i]</code> = readings of the first i digits. The last letter uses either digit i alone or digits i−1, i together.', 'Trạng thái: <code>ways[i]</code> = số cách đọc i chữ số đầu. Chữ cái cuối dùng hoặc riêng chữ số i, hoặc chữ số i−1 và i cùng nhau.'],
+    ['Add <code>ways[i−1]</code> if digit i is not 0; add <code>ways[i−2]</code> if the two-digit number is between 10 and 26. Keep two variables, modulo at each step.', 'Cộng <code>ways[i−1]</code> nếu chữ số i khác 0; cộng <code>ways[i−2]</code> nếu số hai chữ số nằm trong 10 … 26. Giữ hai biến, lấy modulo mỗi bước.'],
+  ],
+  loi: [
+    ['Accepting "0" as a one-digit letter or "05" as a two-digit letter.', 'Chấp nhận "0" là chữ cái một chữ số hoặc "05" là chữ cái hai chữ số.'],
+    ['Plain recursion <code>f(i) = f(i+1) + f(i+2)</code>: exponential (and a million deep).', 'Đệ quy trần <code>f(i) = f(i+1) + f(i+2)</code>: hàm mũ (và sâu một triệu tầng).'],
+    ['Comparing the two-digit piece as a string (<code>"3" &lt; "26"</code> is false but <code>"100" &lt; "26"</code> is true).', 'So mảnh hai chữ số dạng chuỗi (<code>"3" &lt; "26"</code> là sai nhưng <code>"100" &lt; "26"</code> lại đúng).'],
+  ],
+  gt: ['Every reading of the first i digits ends with a letter made of the last one or last two digits; these cases are disjoint, and each is valid only under its digit condition — so ways[i] is the sum of the valid cases. Base ways[0] = 1, ways[1] = (s[0] ≠ "0"). A zero that cannot be paired (like "30" or "00") makes ways 0 from then on, automatically. One pass, two variables: O(n) time, O(1) memory; char codes avoid creating substrings.', 'Mọi cách đọc i chữ số đầu đều kết thúc bằng một chữ cái làm từ chữ số cuối hoặc hai chữ số cuối; hai trường hợp tách rời, và mỗi trường hợp chỉ hợp lệ khi thoả điều kiện chữ số của nó — nên ways[i] là tổng các trường hợp hợp lệ. Cơ sở ways[0] = 1, ways[1] = (s[0] ≠ "0"). Một số 0 không ghép được (như "30" hay "00") tự động làm ways bằng 0 từ đó về sau. Một lượt, hai biến: O(n) thời gian, O(1) bộ nhớ; dùng mã ký tự để khỏi tạo chuỗi con.'],
+  kn: ['1D dynamic programming', 'counting', 'string parsing'],
+  tns: [tn('decode', 'giải mã'), tn('prefix state', 'trạng thái tiền tố'), tn('leading zero', 'số 0 đứng đầu'), tn('modulo', 'lấy dư')],
+  dau: `/**
+ * s: string of digits
+ * returns the number of ways to read s with A=1 … Z=26, modulo 1 000 000 007
+ */
+function decodeWays(s) {
+  // Write your solution here
+  return 1;
+}
+`,
+  giai: '// Reference solution — ways[i] from ways[i-1] (one digit, not 0) and ways[i-2] (two digits 10..26), rolled.\n' + nguon(decodeWays),
+  cases: [
+    { args: ['226'], moTa: ['2 2 6 · 22 6 · 2 26 ⇒ 3', '2 2 6 · 22 6 · 2 26 ⇒ 3'] },
+    { args: ['12'], moTa: ['AB or L ⇒ 2', 'AB hoặc L ⇒ 2'] },
+    { args: ['06'], moTa: ['Leading zero ⇒ 0', 'Số 0 đứng đầu ⇒ 0'] },
+    { args: [''], an: true },
+    { args: ['10'], an: true, moTa: ['Only "10" ⇒ 1', 'Chỉ "10" ⇒ 1'] },
+    { args: ['100'], an: true, moTa: ['The last 0 cannot be read ⇒ 0', 'Số 0 cuối không đọc được ⇒ 0'] },
+    { args: ['2101'], an: true },
+    { args: ['27'], an: true, moTa: ['27 is not a letter ⇒ 1', '27 không phải chữ cái ⇒ 1'] },
+    { args: ['1111111111111111111111111'], an: true, moTa: ['25 ones ⇒ Fibonacci', '25 chữ số 1 ⇒ Fibonacci'] },
+  ],
+  perf: [{
+    moTa: ['Performance: a million digits (plain recursion ⇒ exponential / stack overflow)', 'Hiệu năng: một triệu chữ số (đệ quy trần ⇒ hàm mũ / tràn ngăn xếp)'],
+    than: 'var a = new Array(1000000); for (var i = 0; i < a.length; i++) a[i] = R(9) === 0 ? "0" : String(1 + R(2)); for (var j = 0; j < a.length; j++) if (a[j] === "0" && (j === 0 || a[j - 1] === "0")) a[j] = "1"; var s = a.join(""); return [decodeWays(s), decodeWays(s.slice(0, 1000))];',
+  }],
+  saiMau: [
+    { ten: ['Plain recursion', 'Đệ quy trần'], chiHieuNang: true, ma: 'function decodeWays(s) {\n  function f(i) { if (i === s.length) return 1; if (s[i] === "0") return 0; var t = f(i + 1); if (i + 1 < s.length && Number(s.slice(i, i + 2)) <= 26) t += f(i + 2); return t % 1000000007; }\n  return f(0);\n}\n' },
+    { ten: ['Zero accepted as a letter', 'Chấp nhận 0 là chữ cái'], ma: 'function decodeWays(s) {\n  var a = 1, b = 1;\n  for (var i = 2; i <= s.length; i++) { var two = Number(s.slice(i - 2, i)), c = b; if (two <= 26) c += a; a = b; b = c % 1000000007; }\n  return b;\n}\n' },
+  ],
+});
+
+/* ── 5 (đợt 2). Ít tờ tiền nhất — DP trên số tiền (tham lam sai với mệnh giá lạ) ── */
+function fewestNotes(notes, amount) {
+  var INF = 1e9, best = new Array(amount + 1).fill(INF);
+  best[0] = 0;
+  for (var a = 1; a <= amount; a++) {
+    for (var j = 0; j < notes.length; j++) {
+      var c = notes[j];
+      if (c <= a && best[a - c] + 1 < best[a]) best[a] = best[a - c] + 1; // the LAST note handed over is c
+    }
+  }
+  return best[amount] >= INF ? -1 : best[amount];
+}
+const P5 = bai({
+  ten: 'Campus game tokens: pay exactly with the fewest tokens', kho: 'MEDIUM', phut: 20, ham: 'fewestNotes',
+  kieu: '(int[] notes, int amount) -> int',
+  en: `<p>The campus arcade uses tokens of the values in <code>notes</code> (distinct, unlimited supply) — and the values are odd, like 1, 3 and 4. A game costs <code>amount</code>; pay exactly with as few tokens as possible.</p>
+<p>Write <code>fewestNotes(notes, amount)</code> returning the minimum number of tokens, or <code>-1</code> if the amount cannot be paid exactly. <code>amount = 0</code> needs 0 tokens.</p>
+<p>Equivalent LeetCode pattern: <i>Coin Change</i>. "Biggest token first" fails here (6 = 4 + 1 + 1 uses 3, but 3 + 3 uses 2) — lesson 9.5 shows why. Large check: amount 100 000.</p>`,
+  vi: `<p>Khu trò chơi trong trường dùng token có giá trị trong <code>notes</code> (không trùng, không giới hạn số lượng) — và các giá trị khá lạ, như 1, 3 và 4. Một lượt chơi giá <code>amount</code>; trả đúng bằng ít token nhất.</p>
+<p>Viết <code>fewestNotes(notes, amount)</code> trả về số token ít nhất, hoặc <code>-1</code> nếu không trả đúng được. <code>amount = 0</code> cần 0 token.</p>
+<p>Tương đương dạng LeetCode: <i>Coin Change</i>. "Token lớn nhất trước" sai ở đây (6 = 4 + 1 + 1 dùng 3, nhưng 3 + 3 chỉ dùng 2) — bài 9.5 giải thích vì sao. Kiểm lớn: số tiền 100 000.</p>`,
+  dauVao: ['notes — distinct positive integers; amount ≥ 0.', 'notes — số nguyên dương không trùng; amount ≥ 0.'],
+  dauRa: ['number — minimum tokens, or -1.', 'number — số token ít nhất, hoặc -1.'],
+  rangBuoc: [['1 ≤ notes.length ≤ 12; 1 ≤ notes[i] ≤ 10 000; 0 ≤ amount ≤ 100 000.', '1 ≤ notes.length ≤ 12; 1 ≤ notes[i] ≤ 10 000; 0 ≤ amount ≤ 100 000.'], ['Target O(amount · notes).', 'Mục tiêu O(amount · notes).']],
+  goiY: [
+    ['State: <code>best[a]</code> = fewest tokens for amount a. The last token is some c ≤ a, so <code>best[a] = 1 + min best[a − c]</code>.', 'Trạng thái: <code>best[a]</code> = ít token nhất cho số tiền a. Token cuối là một c ≤ a, nên <code>best[a] = 1 + min best[a − c]</code>.'],
+    ['Fill a = 1 … amount in order with "infinity" for unreachable amounts; return −1 if <code>best[amount]</code> stays infinite.', 'Điền a = 1 … amount theo thứ tự với "vô cực" cho số tiền không đạt được; trả −1 nếu <code>best[amount]</code> vẫn vô cực.'],
+  ],
+  loi: [
+    ['Greedy largest token first: 6 with [1, 3, 4] gives 3 tokens, the optimum is 2.', 'Tham lam token lớn nhất trước: 6 với [1, 3, 4] cho 3 token, tối ưu là 2.'],
+    ['Plain recursion over the last token without memo: exponential in the amount.', 'Đệ quy trần theo token cuối không nhớ: hàm mũ theo số tiền.'],
+    ['Initialising unreachable amounts with 0 or <code>amount</code>: the minimum then picks up impossible values.', 'Khởi tạo số tiền không đạt được bằng 0 hoặc <code>amount</code>: phép min nhặt nhầm giá trị không thể.'],
+  ],
+  gt: ['Any optimal payment of a ends with some token c, and the rest is a payment of a − c, which must itself be optimal (otherwise improve it). So best[a] = 1 + min over c of best[a − c], with best[0] = 0 and unreachable amounts infinite. Increasing a guarantees every best[a − c] is ready. O(amount · notes) = 1.2·10⁶ steps for the big check; memory O(amount).', 'Mọi cách trả tối ưu cho a đều kết thúc bằng một token c, phần còn lại là một cách trả a − c, mà bản thân nó phải tối ưu (không thì cải thiện được). Vậy best[a] = 1 + min theo c của best[a − c], với best[0] = 0 và số tiền không đạt được là vô cực. a tăng dần bảo đảm mọi best[a − c] đã sẵn. O(amount · notes) = 1,2·10⁶ bước ở kiểm lớn; bộ nhớ O(amount).'],
+  kn: ['1D dynamic programming', 'coin change', 'greedy counterexample'],
+  tns: [tn('coin change', 'đổi tiền'), tn('unbounded', 'không giới hạn số lượng'), tn('infinity sentinel', 'giá trị canh vô cực'), tn('optimal substructure', 'cấu trúc con tối ưu')],
+  dau: `/**
+ * notes: number[] (distinct token values, unlimited), amount: number
+ * returns the fewest tokens summing exactly to amount, or -1
+ */
+function fewestNotes(notes, amount) {
+  // Write your solution here
+  return -1;
+}
+`,
+  giai: '// Reference solution — best[a] = 1 + min best[a - c] over token values c, filled for a = 1..amount.\n' + nguon(fewestNotes),
+  cases: [
+    { args: [[1, 3, 4], 6], moTa: ['3 + 3 ⇒ 2 (greedy says 3)', '3 + 3 ⇒ 2 (tham lam ra 3)'] },
+    { args: [[2], 3], moTa: ['Odd amount with 2s ⇒ -1', 'Số lẻ với token 2 ⇒ -1'] },
+    { args: [[5, 10], 0], moTa: ['Nothing to pay ⇒ 0', 'Không phải trả ⇒ 0'] },
+    { args: [[1, 2, 5], 11], an: true },
+    { args: [[7], 7], an: true },
+    { args: [[3, 7], 11], an: true, moTa: ['Unreachable ⇒ -1', 'Không trả được ⇒ -1'] },
+    { args: [[9, 6, 5, 1], 11], an: true, moTa: ['6 + 5 ⇒ 2', '6 + 5 ⇒ 2'] },
+    { args: [[2, 5], 23], an: true },
+    { args: [[1, 4, 6, 9], 30], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: amount 100 000 with 12 token values (plain recursion ⇒ exponential)', 'Hiệu năng: số tiền 100 000 với 12 mệnh giá (đệ quy trần ⇒ hàm mũ)'],
+    than: 'var c = [7, 13, 29, 31, 101, 211, 503, 997, 1009, 2003, 4999, 9973]; return [fewestNotes(c, 100000), fewestNotes([3, 7, 11], 99999), fewestNotes([1000, 2000], 99999)];',
+  }],
+  saiMau: [
+    { ten: ['Plain recursion over the last token', 'Đệ quy trần theo token cuối'], chiHieuNang: true, ma: 'function fewestNotes(notes, amount) {\n  function f(a) { if (a === 0) return 0; var b = Infinity; for (var c of notes) if (c <= a) b = Math.min(b, 1 + f(a - c)); return b; }\n  var r = f(amount);\n  return r === Infinity ? -1 : r;\n}\n' },
+    { ten: ['Greedy: biggest token first', 'Tham lam: token lớn nhất trước'], ma: 'function fewestNotes(notes, amount) {\n  var c = notes.slice().sort(function (a, b) { return b - a; }), k = 0;\n  for (var x of c) { k += Math.floor(amount / x); amount %= x; }\n  return amount ? -1 : k;\n}\n' },
+  ],
+});
+
+/* ── 6 (đợt 2). Đoạn ngoặc hợp lệ dài nhất — DP "kết thúc tại đây" ── */
+function longestBalanced(s) {
+  var n = s.length, best = 0, dp = new Int32Array(n); // dp[i] = length of the longest valid segment ENDING at i
+  for (var i = 1; i < n; i++) {
+    if (s.charCodeAt(i) !== 41) continue; // only ')' can end a valid segment
+    if (s.charCodeAt(i - 1) === 40) dp[i] = (i >= 2 ? dp[i - 2] : 0) + 2; // "...()"
+    else {
+      var j = i - dp[i - 1] - 1; // the char just before the valid block that ends at i-1
+      if (j >= 0 && s.charCodeAt(j) === 40) dp[i] = dp[i - 1] + 2 + (j >= 1 ? dp[j - 1] : 0); // "( block )" + whatever ends before it
+    }
+    if (dp[i] > best) best = dp[i];
+  }
+  return best;
+}
+const P6 = bai({
+  ten: 'Session log repair: the longest well-formed stretch', kho: 'HARD', phut: 35, ham: 'longestBalanced',
+  kieu: '(string s) -> int',
+  en: `<p>A study-timer app logs <code>(</code> when a session opens and <code>)</code> when it closes; a crash corrupted the log <code>s</code>. The engineers want the length of the longest <b>contiguous</b> stretch of the log that is well-formed on its own (every <code>)</code> closes an earlier <code>(</code> inside the stretch, and everything opened is closed).</p>
+<p>Write <code>longestBalanced(s)</code> returning that length (0 if none).</p>
+<p>Equivalent LeetCode pattern: <i>Longest Valid Parentheses</i>. State "ending here": <code>dp[i]</code> = length of the longest well-formed stretch ending exactly at i. Large check: 600 000 characters, including a long nested block — checking every start position is O(n²).</p>`,
+  vi: `<p>App hẹn giờ học ghi <code>(</code> khi mở một phiên và <code>)</code> khi đóng; một lần sập làm hỏng nhật ký <code>s</code>. Kỹ sư muốn độ dài đoạn <b>liên tiếp</b> dài nhất của nhật ký mà tự thân hợp lệ (mọi <code>)</code> đóng một <code>(</code> mở trước đó trong đoạn, và mọi thứ mở đều được đóng).</p>
+<p>Viết <code>longestBalanced(s)</code> trả về độ dài đó (0 nếu không có).</p>
+<p>Tương đương dạng LeetCode: <i>Longest Valid Parentheses</i>. Trạng thái "kết thúc tại đây": <code>dp[i]</code> = độ dài đoạn hợp lệ dài nhất kết thúc đúng tại i. Kiểm lớn: 600 000 ký tự, có một khối lồng rất dài — xét mọi vị trí bắt đầu là O(n²).</p>`,
+  dauVao: ['s — string of "(" and ")".', 's — chuỗi gồm "(" và ")".'],
+  dauRa: ['number — the longest valid length.', 'number — độ dài hợp lệ dài nhất.'],
+  rangBuoc: [['0 ≤ s.length ≤ 600 000.', '0 ≤ s.length ≤ 600 000.'], ['Target O(n).', 'Mục tiêu O(n).']],
+  goiY: [
+    ['A valid stretch ends with <code>)</code>. If <code>s[i−1] = (</code>, then <code>dp[i] = dp[i−2] + 2</code> — a pair glued after whatever ended at i−2.', 'Đoạn hợp lệ kết thúc bằng <code>)</code>. Nếu <code>s[i−1] = (</code> thì <code>dp[i] = dp[i−2] + 2</code> — một cặp dán sau đoạn kết thúc tại i−2.'],
+    ['If <code>s[i−1] = )</code>, skip the block ending at i−1: look at <code>j = i − dp[i−1] − 1</code>. If <code>s[j] = (</code>, it matches s[i]: <code>dp[i] = dp[i−1] + 2 + dp[j−1]</code> (glue the stretch that ends right before j).', 'Nếu <code>s[i−1] = )</code>, bỏ qua khối kết thúc tại i−1: xét <code>j = i − dp[i−1] − 1</code>. Nếu <code>s[j] = (</code>, nó khớp với s[i]: <code>dp[i] = dp[i−1] + 2 + dp[j−1]</code> (dán đoạn kết thúc ngay trước j).'],
+    ['(An equally good O(n) alternative keeps a stack of indices with a "last unmatched" sentinel.)', '(Cách O(n) khác cũng tốt: ngăn xếp chỉ số với một lính canh "vị trí không khớp cuối cùng".)'],
+  ],
+  loi: [
+    ['Counting all matched pairs in the whole string: <code>"()(()"</code> has 2 matched pairs but the longest contiguous valid stretch is 2, not 4.', 'Đếm mọi cặp khớp trong cả chuỗi: <code>"()(()"</code> có 2 cặp khớp nhưng đoạn liên tiếp hợp lệ dài nhất là 2, không phải 4.'],
+    ['Forgetting to glue <code>dp[j − 1]</code>: <code>"()(())"</code> gives 4 instead of 6.', 'Quên dán <code>dp[j − 1]</code>: <code>"()(())"</code> cho 4 thay vì 6.'],
+    ['Trying every start position with a counter: O(n²) on long nested blocks.', 'Thử mọi vị trí bắt đầu với một bộ đếm: O(n²) trên khối lồng dài.'],
+  ],
+  gt: ['dp[i] is defined for segments ending exactly at i, so the answer is max dp[i]. A valid segment ending in ")" either ends with "()" (then it is that pair plus the valid segment ending at i−2, possibly empty) or ends with ")" closing a "(" at j that wraps the maximal valid block ending at i−1 — maximal because any longer valid block would also be wrapped. Preceding valid text that ends at j−1 is glued on. Each i is O(1): O(n) time, O(n) memory (Int32Array).', 'dp[i] định nghĩa cho các đoạn kết thúc đúng tại i, nên đáp án là max dp[i]. Một đoạn hợp lệ kết thúc bằng ")" hoặc kết thúc bằng "()" (khi đó là cặp đó cộng đoạn hợp lệ kết thúc tại i−2, có thể rỗng), hoặc kết thúc bằng ")" đóng một "(" ở j bao lấy khối hợp lệ lớn nhất kết thúc tại i−1 — lớn nhất vì mọi khối hợp lệ dài hơn cũng sẽ bị bao. Đoạn hợp lệ đứng trước kết thúc tại j−1 được dán thêm. Mỗi i O(1): O(n) thời gian, O(n) bộ nhớ (Int32Array).'],
+  kn: ['1D dynamic programming', 'ending-here state', 'parentheses'],
+  tns: [tn('well-formed', 'hợp lệ / cân bằng'), tn('contiguous', 'liên tiếp'), tn('ending here', 'kết thúc tại đây'), tn('sentinel', 'lính canh')],
+  dau: `/**
+ * s: string of '(' and ')'
+ * returns the length of the longest contiguous well-formed substring
+ */
+function longestBalanced(s) {
+  // Write your solution here
+  return 0;
+}
+`,
+  giai: '// Reference solution — dp[i] = longest valid segment ending at i, glueing the block before the matching "(".\n' + nguon(longestBalanced),
+  cases: [
+    { args: ['(()'], moTa: ['"()" ⇒ 2', '"()" ⇒ 2'] },
+    { args: [')()())'], moTa: ['"()()" ⇒ 4', '"()()" ⇒ 4'] },
+    { args: [''], moTa: ['Empty ⇒ 0', 'Rỗng ⇒ 0'] },
+    { args: ['()(())'], an: true, moTa: ['Glue the block before ⇒ 6', 'Dán khối phía trước ⇒ 6'] },
+    { args: ['()(()'], an: true, moTa: ['Two pairs, not contiguous ⇒ 2', 'Hai cặp, không liên tiếp ⇒ 2'] },
+    { args: ['))))(((('], an: true },
+    { args: ['((()))())('], an: true },
+    { args: [')(((((()())()()))()(()))('], an: true },
+    { args: ['()'], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 600 000 characters — a 300 000-deep nested block plus random noise (every-start scan ⇒ O(n²))', 'Hiệu năng: 600 000 ký tự — một khối lồng sâu 300 000 cộng nhiễu ngẫu nhiên (quét mọi điểm đầu ⇒ O(n²))'],
+    than: 'var a = []; for (var i = 0; i < 150000; i++) a.push("("); for (var j = 0; j < 150000; j++) a.push(")"); for (var k = 0; k < 300000; k++) a.push(R(2) ? "(" : ")"); a.splice(R(1000), 0, ")"); var s = a.join(""); return [longestBalanced(s), longestBalanced(s.slice(300000))];',
+  }],
+  saiMau: [
+    { ten: ['Every start position with a counter', 'Mọi vị trí bắt đầu với bộ đếm'], chiHieuNang: true, ma: 'function longestBalanced(s) {\n  var best = 0;\n  for (var i = 0; i < s.length; i++) { var bal = 0; for (var j = i; j < s.length; j++) { bal += s[j] === "(" ? 1 : -1; if (bal < 0) break; if (bal === 0 && j - i + 1 > best) best = j - i + 1; } }\n  return best;\n}\n' },
+    { ten: ['Counts all matched pairs', 'Đếm mọi cặp khớp'], ma: 'function longestBalanced(s) {\n  var open = 0, pairs = 0;\n  for (var c of s) { if (c === "(") open++; else if (open) { open--; pairs++; } }\n  return 2 * pairs;\n}\n' },
+  ],
+});
+
+export default mod('dsa-9-2-mot-chieu', '9.2 1D dynamic programming: count, extra state, sorted DP', [P1, P2, P3, P4, P5, P6]);

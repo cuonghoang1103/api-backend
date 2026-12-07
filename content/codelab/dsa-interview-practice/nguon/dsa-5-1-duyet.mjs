@@ -205,4 +205,140 @@ function columnView(root) {
   ],
 });
 
-export default mod('dsa-5-1-duyet', '5.1 Tree traversal: DFS orders and BFS by level', [D1, D2, D3]);
+/* ── 4 (đợt 2). Nhìn từ cửa sổ bên phải — BFS theo tầng, lấy phần tử CUỐI mỗi tầng ── */
+function visibleFromRight(root) {
+  var out = [];
+  if (!root) return out;
+  var q = [root], head = 0;
+  while (head < q.length) {
+    var size = q.length - head; // snapshot the size of this level
+    for (var i = 0; i < size; i++) {
+      var node = q[head++];
+      if (i === size - 1) out.push(node.val); // the last node of the level is the one seen from the right
+      if (node.left) q.push(node.left);
+      if (node.right) q.push(node.right);
+    }
+  }
+  return out;
+}
+const D4 = bai({
+  ten: 'Org chart on the glass wall: who is visible from the right?', kho: 'EASY', phut: 15, ham: 'visibleFromRight',
+  kieu: { args: ['TreeNode?'], ra: 'int[]' },
+  en: `<p>A start-up prints its org chart (a binary tree of employee IDs) on a glass wall. Standing at the <b>right</b> side of the wall, you see exactly one person per level: the rightmost one on that level.</p>
+<p>Write <code>visibleFromRight(root)</code> returning the IDs you see, from the top level down. An empty chart gives <code>[]</code>.</p>
+<p>Equivalent LeetCode pattern: <i>Binary Tree Right Side View</i>. Note that the visible person on a level may sit in the LEFT subtree if the right subtree is shallower.</p>`,
+  vi: `<p>Một start-up in sơ đồ tổ chức (cây nhị phân mã nhân viên) lên vách kính. Đứng ở bên <b>phải</b> vách, bạn thấy đúng một người mỗi tầng: người ngoài cùng bên phải của tầng đó.</p>
+<p>Viết <code>visibleFromRight(root)</code> trả về các mã nhìn thấy, từ tầng trên xuống. Sơ đồ rỗng cho <code>[]</code>.</p>
+<p>Tương đương dạng LeetCode: <i>Binary Tree Right Side View</i>. Chú ý người nhìn thấy ở một tầng có thể nằm trong cây con TRÁI nếu cây con phải nông hơn.</p>`,
+  dauVao: ['root — tree node { val, left, right } or null.', 'root — nút cây { val, left, right } hoặc null.'],
+  dauRa: ['number[] — one value per level, top to bottom.', 'number[] — mỗi tầng một giá trị, từ trên xuống.'],
+  rangBuoc: [['0 ≤ nodes ≤ 10⁵.', '0 ≤ số nút ≤ 10⁵.']],
+  goiY: [
+    ['Level-order BFS with the "snapshot the queue size" trick from the lesson: each outer iteration processes exactly one level.', 'BFS theo tầng với mẹo "chụp kích thước hàng đợi" của bài: mỗi vòng ngoài xử lý đúng một tầng.'],
+    ['Record the last node processed in each level. (Alternative: DFS visiting right before left, recording the first node seen at each new depth.)', 'Ghi nút xử lý cuối cùng của mỗi tầng. (Cách khác: DFS thăm phải trước trái, ghi nút đầu tiên gặp ở mỗi độ sâu mới.)'],
+  ],
+  loi: [
+    ['Following only <code>.right</code> pointers from the root: misses levels where only a left-side node exists.', 'Chỉ đi theo con trỏ <code>.right</code> từ gốc: bỏ sót những tầng chỉ có nút bên trái.'],
+    ['Using <code>queue.length</code> inside the loop condition while pushing children: levels get mixed together.', 'Dùng <code>queue.length</code> ngay trong điều kiện vòng lặp trong khi đẩy con vào: các tầng trộn lẫn nhau.'],
+    ['<code>queue.shift()</code> on a big tree: each shift is O(n), so the BFS becomes O(n²) — use a head index.', '<code>queue.shift()</code> trên cây lớn: mỗi lần shift là O(n), BFS thành O(n²) — dùng chỉ số đầu hàng.'],
+  ],
+  gt: ['BFS visits nodes level by level and, within a level, from left to right (children are enqueued left before right). Snapshotting the queue size separates the levels, and the last node of each level is the rightmost one — exactly the visible person. Every node is enqueued and dequeued once: O(n) time, O(width) memory for the queue (O(n) with the array-plus-head approach).', 'BFS thăm nút theo từng tầng và, trong một tầng, từ trái sang phải (con trái vào hàng trước con phải). Chụp kích thước hàng đợi tách các tầng ra, và nút cuối của mỗi tầng là nút ngoài cùng bên phải — đúng người nhìn thấy. Mỗi nút vào và ra hàng đợi một lần: O(n) thời gian, O(chiều rộng) bộ nhớ cho hàng đợi (O(n) với cách mảng + chỉ số đầu).'],
+  kn: ['BFS', 'level order', 'tree view'],
+  tns: [tn('right side view', 'góc nhìn bên phải'), tn('level order', 'theo tầng'), tn('queue snapshot', 'chụp kích thước hàng đợi'), tn('depth', 'độ sâu')],
+  dau: `/**
+ * root: { val, left, right } | null
+ * returns the value of the rightmost node of every level, top to bottom
+ */
+function visibleFromRight(root) {
+  // Write your solution here
+  var out = [];
+  for (var n = root; n; n = n.right) out.push(n.val);
+  return out;
+}
+`,
+  giai: '// Reference solution — level-order BFS, keep the last node of each level.\n' + nguon(visibleFromRight),
+  cases: [
+    { ...T('visibleFromRight', [1, 2, 3, null, 5, null, 4]), moTa: ['1, 3, 4', '1, 3, 4'] },
+    { ...T('visibleFromRight', [1, 2, 3, 4]), moTa: ['The deepest level is on the left ⇒ 1, 3, 4', 'Tầng sâu nhất nằm bên trái ⇒ 1, 3, 4'] },
+    { ...T('visibleFromRight', []), moTa: ['Empty chart', 'Sơ đồ rỗng'] },
+    { ...T('visibleFromRight', [7]), an: true },
+    { ...T('visibleFromRight', [1, 2, null, 3, null, 4]), an: true, moTa: ['A left-only chain', 'Chuỗi chỉ có con trái'] },
+    { ...T('visibleFromRight', [10, 5, 15, 3, 8, 12, 20, 1, null, 7, 9]), an: true },
+    { ...T('visibleFromRight', [1, 2, 3, null, 4, 5, null, 6, null, null, 7]), an: true },
+    { ...T('visibleFromRight', XICH(1000)), an: true, moTa: ['Right-leaning chain of 1 000 levels', 'Chuỗi lệch phải 1 000 tầng'] },
+  ],
+  saiMau: [
+    { ten: ['Follow right pointers only', 'Chỉ đi theo con phải'], ma: 'function visibleFromRight(root) {\n  var out = [];\n  for (var n = root; n; n = n.right || null) out.push(n.val);\n  return out;\n}\n' },
+    { ten: ['Records the FIRST node of each level (left view)', 'Ghi nút ĐẦU mỗi tầng (góc nhìn trái)'], ma: 'function visibleFromRight(root) {\n  var out = [], q = root ? [root] : [];\n  while (q.length) { var nx = []; out.push(q[0].val); for (var n of q) { if (n.left) nx.push(n.left); if (n.right) nx.push(n.right); } q = nx; }\n  return out;\n}\n' },
+  ],
+});
+
+/* ── 5 (đợt 2). Đọc theo hình rắn — BFS theo tầng, đảo chiều tầng lẻ ── */
+function zigzagLevels(root) {
+  var out = [];
+  if (!root) return out;
+  var q = [root], head = 0, leftToRight = true;
+  while (head < q.length) {
+    var size = q.length - head, level = new Array(size);
+    for (var i = 0; i < size; i++) {
+      var node = q[head++];
+      level[leftToRight ? i : size - 1 - i] = node.val; // write into the right slot instead of reversing afterwards
+      if (node.left) q.push(node.left);
+      if (node.right) q.push(node.right);
+    }
+    out.push(level);
+    leftToRight = !leftToRight; // the QUEUE order never changes — only where we write
+  }
+  return out;
+}
+const D5 = bai({
+  ten: 'Graduation photo call: read the rows in snake order', kho: 'MEDIUM', phut: 20, ham: 'zigzagLevels',
+  kieu: { args: ['TreeNode?'], ra: 'int[][]' },
+  en: `<p>For the faculty graduation photo, students stand in a tree-shaped formation (a binary tree of student IDs). The photographer calls names row by row in <b>snake order</b>: the first row left to right, the second row right to left, the third left to right again, and so on.</p>
+<p>Write <code>zigzagLevels(root)</code> returning the IDs level by level in that order, as an array of arrays.</p>
+<p>Equivalent LeetCode pattern: <i>Binary Tree Zigzag Level Order Traversal</i>. Do not change the order you push children into the queue — that breaks the next level.</p>`,
+  vi: `<p>Chụp ảnh tốt nghiệp của khoa, sinh viên đứng theo đội hình hình cây (cây nhị phân mã sinh viên). Thợ ảnh gọi tên theo từng hàng kiểu <b>rắn</b>: hàng đầu trái sang phải, hàng hai phải sang trái, hàng ba lại trái sang phải, cứ thế.</p>
+<p>Viết <code>zigzagLevels(root)</code> trả về các mã theo từng tầng đúng thứ tự đó, dạng mảng các mảng.</p>
+<p>Tương đương dạng LeetCode: <i>Binary Tree Zigzag Level Order Traversal</i>. Đừng đổi thứ tự đẩy con vào hàng đợi — làm vậy hỏng tầng kế tiếp.</p>`,
+  dauVao: ['root — tree node or null.', 'root — nút cây hoặc null.'],
+  dauRa: ['number[][] — one array per level, alternating direction.', 'number[][] — mỗi tầng một mảng, đổi chiều xen kẽ.'],
+  rangBuoc: [['0 ≤ nodes ≤ 10⁵.', '0 ≤ số nút ≤ 10⁵.']],
+  goiY: [
+    ['Do a normal level-order BFS (children always left then right). Only the way you WRITE each level changes.', 'Làm BFS theo tầng bình thường (con luôn trái rồi phải). Chỉ cách bạn GHI mỗi tầng là thay đổi.'],
+    ['Flip a boolean per level; on right-to-left levels write value i at position <code>size − 1 − i</code> (or reverse the level array).', 'Lật một biến đúng/sai mỗi tầng; ở tầng phải-sang-trái ghi giá trị i vào vị trí <code>size − 1 − i</code> (hoặc đảo mảng của tầng).'],
+  ],
+  loi: [
+    ['Swapping the order children are enqueued on odd levels: the level after next comes out scrambled.', 'Đổi thứ tự đưa con vào hàng ở tầng lẻ: tầng sau nữa ra lộn xộn.'],
+    ['Starting right-to-left on the root level.', 'Bắt đầu phải-sang-trái ngay ở tầng gốc.'],
+    ['Returning a flat array instead of one array per level.', 'Trả một mảng phẳng thay vì mỗi tầng một mảng.'],
+  ],
+  gt: ['The queue always holds each level in left-to-right order (that is a property of BFS with left-before-right enqueueing). Writing the k-th dequeued value at index k or size − 1 − k produces the level in the required direction without disturbing the queue, so every later level is still correct. O(n) time, O(n) memory for the output and queue.', 'Hàng đợi luôn giữ mỗi tầng theo thứ tự trái-sang-phải (đó là tính chất của BFS đẩy con trái trước con phải). Ghi giá trị lấy ra thứ k vào chỉ số k hoặc size − 1 − k cho ra tầng đúng chiều mà không đụng tới hàng đợi, nên mọi tầng sau vẫn đúng. O(n) thời gian, O(n) bộ nhớ cho đầu ra và hàng đợi.'],
+  kn: ['BFS', 'level order', 'zigzag'],
+  tns: [tn('zigzag', 'hình rắn / zic-zắc'), tn('level', 'tầng'), tn('direction flag', 'cờ chiều'), tn('queue', 'hàng đợi')],
+  dau: `/**
+ * root: { val, left, right } | null
+ * returns values level by level, alternating left-to-right and right-to-left
+ */
+function zigzagLevels(root) {
+  // Write your solution here
+  return [];
+}
+`,
+  giai: '// Reference solution — normal level-order BFS; write each level forwards or backwards.\n' + nguon(zigzagLevels),
+  cases: [
+    { ...T('zigzagLevels', [3, 9, 20, null, null, 15, 7]), moTa: ['[[3], [20, 9], [15, 7]]', '[[3], [20, 9], [15, 7]]'] },
+    { ...T('zigzagLevels', [1]), moTa: ['One student', 'Một sinh viên'] },
+    { ...T('zigzagLevels', []), moTa: ['Nobody', 'Không ai'] },
+    { ...T('zigzagLevels', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]), an: true, moTa: ['Four full levels — the 4th exposes wrong enqueue order', 'Bốn tầng đầy — tầng 4 lộ thứ tự đẩy sai'] },
+    { ...T('zigzagLevels', [1, 2, 3, 4, null, null, 5]), an: true },
+    { ...T('zigzagLevels', [1, null, 2, 3, null, 4]), an: true },
+    { ...T('zigzagLevels', [5, 4, 6, 3, null, null, 7, 2, null, null, 8]), an: true },
+    { ...T('zigzagLevels', [0, -1, 1, -2, -3, 2, 3]), an: true },
+  ],
+  saiMau: [
+    { ten: ['Swaps the enqueue order on odd levels', 'Đổi thứ tự đẩy con ở tầng lẻ'], ma: 'function zigzagLevels(root) {\n  var out = [], cur = root ? [root] : [], ltr = true;\n  while (cur.length) {\n    out.push(cur.map(function (n) { return n.val; }));\n    var nx = [];\n    for (var i = cur.length - 1; i >= 0; i--) { var n = cur[i]; if (ltr) { if (n.right) nx.push(n.right); if (n.left) nx.push(n.left); } else { if (n.left) nx.push(n.left); if (n.right) nx.push(n.right); } }\n    cur = nx.reverse(); ltr = !ltr;\n  }\n  return out;\n}\n' },
+    { ten: ['Plain level order (no zigzag)', 'Theo tầng thường (không rắn)'], ma: 'function zigzagLevels(root) {\n  var out = [], cur = root ? [root] : [];\n  while (cur.length) { out.push(cur.map(function (n) { return n.val; })); var nx = []; for (var n of cur) { if (n.left) nx.push(n.left); if (n.right) nx.push(n.right); } cur = nx; }\n  return out;\n}\n' },
+  ],
+});
+
+export default mod('dsa-5-1-duyet', '5.1 Tree traversal: DFS orders and BFS by level', [D1, D2, D3, D4, D5]);

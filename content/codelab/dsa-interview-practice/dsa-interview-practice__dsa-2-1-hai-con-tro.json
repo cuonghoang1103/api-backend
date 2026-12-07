@@ -664,6 +664,641 @@
           "vi": "không quá (≤)"
         }
       ]
+    },
+    {
+      "title": "Thermostat log: squared deviations, still in order",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "two pointers",
+        "merge"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The server-room thermostat stores each reading's deviation from the target temperature, already <b>sorted in non-decreasing order</b> (<code>devs</code>, negative = too cold). The analytics job needs the <b>squared</b> deviations, also in non-decreasing order.</p>\n<p>Write <code>squaredDeviations(devs)</code> returning the sorted squares in O(n) — without calling a sort. (Same idea as LeetCode \"Squares of a Sorted Array\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bộ điều nhiệt phòng máy chủ lưu độ lệch của mỗi lần đo so với nhiệt độ mục tiêu, đã <b>sắp không giảm</b> (<code>devs</code>, âm = quá lạnh). Tác vụ phân tích cần các độ lệch <b>bình phương</b>, cũng theo thứ tự không giảm.</p>\n<p>Viết <code>squaredDeviations(devs)</code> trả về các bình phương đã sắp trong O(n) — không gọi hàm sắp xếp. (Cùng ý với \"Squares of a Sorted Array\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "devs — integers sorted in non-decreasing order.|||devs — số nguyên đã sắp không giảm.",
+      "outputSpec": "number[] — the squares, in non-decreasing order.|||number[] — các bình phương, theo thứ tự không giảm.",
+      "constraints": "0 ≤ n ≤ 2·10⁵; |devs[i]| ≤ 10⁴.\nTarget: O(n) with two pointers (squaring then sorting is O(n log n)).|||0 ≤ n ≤ 2·10⁵; |devs[i]| ≤ 10⁴.\nMục tiêu: O(n) với hai con trỏ (bình phương rồi sắp là O(n log n)).",
+      "examplesJson": [
+        {
+          "input": "squaredDeviations([-7,-3,0,2,5])",
+          "output": "[0,4,9,25,49]",
+          "explanation": "Ends compared by absolute value: 49, then 25, 9, 4, 0 — written from the back.|||So hai đầu theo giá trị tuyệt đối: 49, rồi 25, 9, 4, 0 — ghi từ cuối lên."
+        },
+        {
+          "input": "squaredDeviations([-4,-2,-1])",
+          "output": "[1,4,16]",
+          "explanation": "All negative: the order fully reverses.|||Toàn số âm: thứ tự đảo ngược hoàn toàn."
+        }
+      ],
+      "hintsJson": [
+        "Squaring breaks the order only for the negative part: −9 is \"small\" but 81 is big. Where is the LARGEST square?|||Bình phương chỉ làm hỏng thứ tự ở phần âm: −9 thì \"nhỏ\" nhưng 81 thì lớn. Bình phương LỚN NHẤT nằm ở đâu?",
+        "It is at one of the two ends. Put pointers at both ends, compare absolute values, and fill the output from the back.|||Nó nằm ở một trong hai đầu. Đặt con trỏ ở hai đầu, so giá trị tuyệt đối, và điền kết quả từ cuối lên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * devs: number[] — sorted, may contain negatives\n * returns the squares in non-decreasing order\n */\nfunction squaredDeviations(devs) {\n  // Write your solution here\n  return devs.map(x => x * x);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — two pointers at the ends, write the larger square from the back.\nfunction squaredDeviations(devs) {\n  const n = devs.length, out = new Array(n);\n  let l = 0, r = n - 1;\n  for (let k = n - 1; k >= 0; k--) {       // the largest square is always at one of the two ENDS\n    if (Math.abs(devs[l]) > Math.abs(devs[r])) { out[k] = devs[l] * devs[l]; l++; }\n    else { out[k] = devs[r] * devs[r]; r--; }\n  }\n  return out;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The squares of a sorted array form a \"valley\": decreasing over the negatives, increasing over the non-negatives. The biggest remaining square is therefore always at the left or right end of the unprocessed part, so taking the larger end and writing from the back produces the sorted output in one pass: O(n) time, O(n) for the result. Squaring and sorting is O(n log n) — accepted by the grader, but the point of the exercise is the O(n) merge.</p>",
+      "solutionExplanationHtmlVi": "<p>Bình phương của một mảng đã sắp tạo thành \"thung lũng\": giảm trên phần âm, tăng trên phần không âm. Vì vậy bình phương lớn nhất còn lại luôn ở đầu trái hoặc đầu phải của phần chưa xử lý, nên lấy đầu lớn hơn và ghi từ cuối lên cho ra kết quả đã sắp trong một lượt: O(n) thời gian, O(n) cho kết quả. Bình phương rồi sắp là O(n log n) — máy chấm vẫn nhận, nhưng điểm chính của bài là phép trộn O(n).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: squaredDeviations([-7,-3,0,2,5])",
+              "vi": "Ca 1"
+            },
+            "goi": "squaredDeviations([-7,-3,0,2,5])",
+            "mongDoi": [
+              0,
+              4,
+              9,
+              25,
+              49
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: squaredDeviations([-4,-2,-1])",
+              "vi": "Ca 2"
+            },
+            "goi": "squaredDeviations([-4,-2,-1])",
+            "mongDoi": [
+              1,
+              4,
+              16
+            ]
+          },
+          {
+            "moTa": {
+              "en": "No readings",
+              "vi": "Không có lần đo"
+            },
+            "goi": "squaredDeviations([])",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "squaredDeviations([6])",
+            "mongDoi": [
+              36
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "squaredDeviations([1,2,3])",
+            "mongDoi": [
+              1,
+              4,
+              9
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Equal absolute values",
+              "vi": "Giá trị tuyệt đối bằng nhau"
+            },
+            "goi": "squaredDeviations([-3,-3,3,3])",
+            "mongDoi": [
+              9,
+              9,
+              9,
+              9
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "squaredDeviations([-10000,-1,0,0,9999])",
+            "mongDoi": [
+              0,
+              0,
+              1,
+              99980001,
+              100000000
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "squaredDeviations([-5,-4,1,2,3,4,6])",
+            "mongDoi": [
+              1,
+              4,
+              9,
+              16,
+              16,
+              25,
+              36
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Squaring in place and returning without re-ordering: <code>[−3, 1]</code> becomes <code>[9, 1]</code>.|||Bình phương tại chỗ rồi trả về không sắp lại: <code>[−3, 1]</code> thành <code>[9, 1]</code>."
+        },
+        {
+          "loi": "Comparing <code>devs[l] &gt; devs[r]</code> instead of their absolute values.|||So <code>devs[l] &gt; devs[r]</code> thay vì so giá trị tuyệt đối."
+        },
+        {
+          "loi": "Filling the output from the front: the two ends give the largest squares, not the smallest.|||Điền kết quả từ đầu: hai đầu cho bình phương lớn nhất, không phải nhỏ nhất."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "two pointers",
+          "vi": "hai con trỏ"
+        },
+        {
+          "en": "absolute value",
+          "vi": "giá trị tuyệt đối"
+        },
+        {
+          "en": "non-decreasing",
+          "vi": "không giảm"
+        }
+      ]
+    },
+    {
+      "title": "Expense audit: every distinct trio of transactions that cancels out",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "two pointers",
+        "sorting",
+        "deduplication"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The student union's books contain transaction amounts <code>amounts</code> (positive = income, negative = spending). An auditor suspects money moved in circles and wants every <b>distinct</b> triple of values <code>[a, b, c]</code> taken from three <b>different</b> transactions with <code>a + b + c = 0</code>.</p>\n<p>Write <code>zeroSumTriples(amounts)</code> returning the triples, each sorted ascending, the list sorted lexicographically, and no triple repeated even if the values appear many times. (Same idea as LeetCode \"3Sum\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sổ sách của hội sinh viên chứa các khoản giao dịch <code>amounts</code> (dương = thu, âm = chi). Kiểm toán viên nghi tiền bị quay vòng và muốn mọi bộ ba giá trị <b>khác nhau</b> <code>[a, b, c]</code> lấy từ ba giao dịch <b>khác nhau</b> có <code>a + b + c = 0</code>.</p>\n<p>Viết <code>zeroSumTriples(amounts)</code> trả về các bộ ba, mỗi bộ sắp tăng dần, danh sách sắp theo thứ tự từ điển, và không bộ ba nào lặp lại dù giá trị xuất hiện nhiều lần. (Cùng ý với \"3Sum\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "amounts — array of integers.|||amounts — mảng số nguyên.",
+      "outputSpec": "number[][] — distinct triples [a, b, c], a ≤ b ≤ c, sorted lexicographically.|||number[][] — các bộ ba khác nhau [a, b, c], a ≤ b ≤ c, sắp theo thứ tự từ điển.",
+      "constraints": "0 ≤ n ≤ 3000; |amounts[i]| ≤ 10⁵.\nTarget: O(n²). Three nested loops are O(n³) ≈ 4.5·10⁹ for n = 3000.|||0 ≤ n ≤ 3000; |amounts[i]| ≤ 10⁵.\nMục tiêu: O(n²). Ba vòng lồng là O(n³) ≈ 4,5·10⁹ với n = 3000.",
+      "examplesJson": [
+        {
+          "input": "zeroSumTriples([-50,20,30,-20,0,50,-50])",
+          "output": "[[-50,0,50],[-50,20,30],[-20,0,20]]",
+          "explanation": "−50 + 0 + 50, −50 + 20 + 30, −20 + 0 + 20; −50 appears twice but each triple is listed once.|||−50 + 0 + 50, −50 + 20 + 30, −20 + 0 + 20; −50 xuất hiện hai lần nhưng mỗi bộ ba chỉ liệt kê một lần."
+        },
+        {
+          "input": "zeroSumTriples([0,0,0,0])",
+          "output": "[[0,0,0]]",
+          "explanation": "Three different transactions of 0 ⇒ one triple.|||Ba giao dịch khác nhau bằng 0 ⇒ một bộ ba."
+        }
+      ],
+      "hintsJson": [
+        "Sort a copy. Fix the smallest value <code>a[i]</code>; now you need two values in <code>a[i+1..]</code> summing to <code>−a[i]</code> — the sorted two-pointer pair problem.|||Sắp một bản sao. Cố định giá trị nhỏ nhất <code>a[i]</code>; giờ cần hai giá trị trong <code>a[i+1..]</code> có tổng <code>−a[i]</code> — bài cặp hai con trỏ trên mảng đã sắp.",
+        "Duplicates: skip <code>i</code> when <code>a[i] === a[i − 1]</code>, and after a hit move <code>l</code> and <code>r</code> past equal neighbours. Then the triples come out in lexicographic order for free.|||Trùng lặp: bỏ qua <code>i</code> khi <code>a[i] === a[i − 1]</code>, và sau mỗi lần khớp đẩy <code>l</code>, <code>r</code> qua các giá trị bằng nhau. Khi đó các bộ ba tự ra đúng thứ tự từ điển."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * amounts: number[]\n * returns all distinct [a, b, c] (a <= b <= c) from three different positions with a + b + c === 0, sorted\n */\nfunction zeroSumTriples(amounts) {\n  // Write your solution here\n  return [];\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — sort a copy, fix the first value, two pointers for the other two, skip duplicates.\nfunction zeroSumTriples(amounts) {\n  const a = amounts.slice().sort((x, y) => x - y);\n  const out = [];\n  for (let i = 0; i < a.length - 2; i++) {\n    if (i > 0 && a[i] === a[i - 1]) continue;          // same first value ⇒ same triples: skip\n    if (a[i] > 0) break;                                // smallest of the three is positive ⇒ no zero sum\n    let l = i + 1, r = a.length - 1;\n    while (l < r) {\n      const s = a[i] + a[l] + a[r];\n      if (s < 0) l++;\n      else if (s > 0) r--;\n      else {\n        out.push([a[i], a[l], a[r]]);\n        while (l < r && a[l] === a[l + 1]) l++;         // skip duplicates of the second value\n        while (l < r && a[r] === a[r - 1]) r--;         // … and of the third\n        l++; r--;\n      }\n    }\n  }\n  return out; // generated in lexicographic order already\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>After sorting, for a fixed smallest element the pair sum over a[l..r] moves monotonically with the pointers: too small ⇒ l++, too big ⇒ r−−, so each i costs O(n) and the whole search O(n²). Skipping equal values for the first element and after each hit guarantees every distinct triple appears exactly once, and because i, then l increase, the output is already lexicographic. O(n²) time, O(n) for the sorted copy (plus the output).</p>",
+      "solutionExplanationHtmlVi": "<p>Sau khi sắp, với phần tử nhỏ nhất cố định, tổng cặp trên a[l..r] thay đổi đơn điệu theo con trỏ: nhỏ quá ⇒ l++, lớn quá ⇒ r−−, nên mỗi i tốn O(n) và cả việc tìm O(n²). Bỏ qua giá trị bằng nhau ở phần tử đầu và sau mỗi lần khớp bảo đảm mỗi bộ ba khác nhau xuất hiện đúng một lần, và vì i rồi l đều tăng nên kết quả đã theo thứ tự từ điển. O(n²) thời gian, O(n) cho bản sao đã sắp (cộng kết quả).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: zeroSumTriples([-50,20,30,-20,0,50,-50])",
+              "vi": "Ca 1"
+            },
+            "goi": "zeroSumTriples([-50,20,30,-20,0,50,-50])",
+            "mongDoi": [
+              [
+                -50,
+                0,
+                50
+              ],
+              [
+                -50,
+                20,
+                30
+              ],
+              [
+                -20,
+                0,
+                20
+              ]
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: zeroSumTriples([0,0,0,0])",
+              "vi": "Ca 2"
+            },
+            "goi": "zeroSumTriples([0,0,0,0])",
+            "mongDoi": [
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "moTa": {
+              "en": "No triple",
+              "vi": "Không có bộ ba"
+            },
+            "goi": "zeroSumTriples([1,2,-4])",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "zeroSumTriples([])",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Only two transactions",
+              "vi": "Chỉ có hai giao dịch"
+            },
+            "goi": "zeroSumTriples([0,0])",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "zeroSumTriples([-1,-1,0,1,1,2,-2,2])",
+            "mongDoi": [
+              [
+                -2,
+                0,
+                2
+              ],
+              [
+                -2,
+                1,
+                1
+              ],
+              [
+                -1,
+                -1,
+                2
+              ],
+              [
+                -1,
+                0,
+                1
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "zeroSumTriples([3,-6,3,3,-6,0])",
+            "mongDoi": [
+              [
+                -6,
+                3,
+                3
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "zeroSumTriples([-100000,50000,50000,100000,0,-100000])",
+            "mongDoi": [
+              [
+                -100000,
+                0,
+                100000
+              ],
+              [
+                -100000,
+                50000,
+                50000
+              ]
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The input must not be modified",
+              "vi": "Không được sửa đầu vào"
+            },
+            "goi": "(function () { var a = [2, -1, -1]; zeroSumTriples(a); return a; })()",
+            "mongDoi": [
+              2,
+              -1,
+              -1
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 3 000 transactions (three nested loops time out)",
+              "vi": "Hiệu năng: 3 000 giao dịch (ba vòng lồng thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 3000; i++) a.push(R(40001) - 20000); var r = zeroSumTriples(a); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k][0] * 7 + r[k][1] + 1000003) % 1000000007; return { count: r.length, first: r[0], h: h };\n})()",
+            "mongDoi": {
+              "count": 75877,
+              "first": [
+                -19999,
+                113,
+                19886
+              ],
+              "h": 54350530
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "No duplicate skipping: <code>[−1, −1, 0, 1, 1]</code> reports <code>[−1, 0, 1]</code> several times.|||Không bỏ trùng: <code>[−1, −1, 0, 1, 1]</code> báo <code>[−1, 0, 1]</code> nhiều lần."
+        },
+        {
+          "loi": "Using the same transaction twice (e.g. <code>[0]</code> → <code>[0, 0, 0]</code>): the three must be different positions.|||Dùng một giao dịch hai lần (ví dụ <code>[0]</code> → <code>[0, 0, 0]</code>): ba giá trị phải ở ba vị trí khác nhau."
+        },
+        {
+          "loi": "Three nested loops + a Set of strings: correct, O(n³) ⇒ times out at n = 3000.|||Ba vòng lồng + một Set chuỗi: đúng, O(n³) ⇒ hết giờ khi n = 3000."
+        },
+        {
+          "loi": "Sorting the input array in place.|||Sắp mảng đầu vào tại chỗ."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "3Sum",
+          "vi": "bài toán ba số"
+        },
+        {
+          "en": "deduplication",
+          "vi": "khử trùng"
+        },
+        {
+          "en": "lexicographic order",
+          "vi": "thứ tự từ điển"
+        }
+      ]
+    },
+    {
+      "title": "Rooftop garden: how much rain stays between the planter walls",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "two pointers",
+        "prefix maximum"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The rooftop garden of building Alpha is a row of 1-metre-wide planter sections with wall heights <code>heights[i]</code> (cm). After a heavy rain, water stays above section <code>i</code> up to the height of the <b>lower</b> of the tallest wall on its left and the tallest wall on its right; water over the edges runs off.</p>\n<p>Write <code>trappedRain(heights)</code> returning the total water (sum over sections of the water depth, in cm·m) — in one pass and O(1) extra memory. (Same idea as LeetCode \"Trapping Rain Water\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Vườn sân thượng toà Alpha là một dãy ô bồn cây rộng 1 mét với chiều cao vách <code>heights[i]</code> (cm). Sau một trận mưa lớn, nước đọng trên ô <code>i</code> tới độ cao của vách <b>thấp hơn</b> trong hai vách: vách cao nhất bên trái và vách cao nhất bên phải; nước tràn qua mép thì chảy mất.</p>\n<p>Viết <code>trappedRain(heights)</code> trả về tổng lượng nước (tổng độ sâu nước trên các ô, đơn vị cm·m) — trong một lượt và O(1) bộ nhớ thêm. (Cùng ý với \"Trapping Rain Water\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "heights — array of non-negative integers.|||heights — mảng số nguyên không âm.",
+      "outputSpec": "number — total trapped water (up to ~2·10⁹: long in Java).|||number — tổng lượng nước đọng (tới ~2·10⁹: Java dùng long).",
+      "constraints": "0 ≤ n ≤ 2·10⁵; 0 ≤ heights[i] ≤ 10⁴.\nTarget: O(n) time, O(1) memory. Scanning left and right from every section is O(n²).|||0 ≤ n ≤ 2·10⁵; 0 ≤ heights[i] ≤ 10⁴.\nMục tiêu: O(n) thời gian, O(1) bộ nhớ. Quét trái và phải từ mọi ô là O(n²).",
+      "examplesJson": [
+        {
+          "input": "trappedRain([0,30,0,20,10,0,10,30,20,10,20,10])",
+          "output": "120",
+          "explanation": "Between the two 30 cm walls the water level is 30; between 20 and 20 near the end it is 20.|||Giữa hai vách 30 cm mực nước là 30; giữa hai vách 20 ở gần cuối là 20."
+        },
+        {
+          "input": "trappedRain([40,20,0,30,20,50])",
+          "output": "90",
+          "explanation": "Water up to 40 everywhere between the 40 and 50 walls: 20 + 40 + 10 + 20 = 90.|||Nước tới 40 ở mọi ô giữa vách 40 và 50: 20 + 40 + 10 + 20 = 90."
+        }
+      ],
+      "hintsJson": [
+        "Water over i = <code>min(maxLeft(i), maxRight(i)) − heights[i]</code> (if positive). Two prefix-max arrays give O(n) time and O(n) memory.|||Nước trên ô i = <code>min(maxTrái(i), maxPhải(i)) − heights[i]</code> (nếu dương). Hai mảng max tiền tố cho O(n) thời gian và O(n) bộ nhớ.",
+        "To drop the arrays: keep pointers at both ends with <code>leftMax</code>, <code>rightMax</code>. If <code>heights[l] &lt; heights[r]</code>, the right side already has a wall at least as high, so the water over l is decided by <code>leftMax</code> alone.|||Để bỏ hai mảng: giữ con trỏ ở hai đầu với <code>leftMax</code>, <code>rightMax</code>. Nếu <code>heights[l] &lt; heights[r]</code>, phía phải đã có một vách cao ít nhất bằng, nên nước trên l chỉ do <code>leftMax</code> quyết định.",
+        "Move the pointer on the LOWER side; add <code>leftMax − heights[l]</code> (or the right version) when positive.|||Di chuyển con trỏ ở phía THẤP hơn; cộng <code>leftMax − heights[l]</code> (hoặc bản bên phải) khi dương."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * heights: number[] — wall heights of the planter sections\n * returns the total water trapped after the rain\n */\nfunction trappedRain(heights) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — two pointers; the lower side is settled by its own running max.\nfunction trappedRain(heights) {\n  let l = 0, r = heights.length - 1, leftMax = 0, rightMax = 0, water = 0;\n  while (l < r) {\n    // the lower side decides: water over it is bounded by ITS max, the other side is at least as tall\n    if (heights[l] < heights[r]) {\n      if (heights[l] >= leftMax) leftMax = heights[l]; else water += leftMax - heights[l];\n      l++;\n    } else {\n      if (heights[r] >= rightMax) rightMax = heights[r]; else water += rightMax - heights[r];\n      r--;\n    }\n  }\n  return water;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Water over i is min(maxLeft(i), maxRight(i)) − h[i]. We always advance the LOWER side, so every wall passed on the left was lower than some wall still standing on the right: when we settle l, maxRight(l) ≥ leftMax, and leftMax is exactly maxLeft(l). Hence the water over l is leftMax − h[l] (or 0) — no need to know the rest of the right side. Symmetrically for r. Each step settles one section: O(n) time, O(1) memory. The sum can exceed 2³¹ (2·10⁵ × 10⁴), hence long in Java.</p>",
+      "solutionExplanationHtmlVi": "<p>Nước trên i là min(maxTrái(i), maxPhải(i)) − h[i]. Ta luôn đẩy phía THẤP hơn, nên mọi vách đã đi qua bên trái đều thấp hơn một vách còn đứng bên phải: khi chốt ô l, maxPhải(l) ≥ leftMax, và leftMax đúng bằng maxTrái(l). Vì vậy nước trên l là leftMax − h[l] (hoặc 0) — không cần biết phần còn lại của bên phải. Đối xứng với r. Mỗi bước chốt một ô: O(n) thời gian, O(1) bộ nhớ. Tổng có thể vượt 2³¹ (2·10⁵ × 10⁴), nên Java dùng long.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: trappedRain([0,30,0,20,10,0,10,30,20,10,20,10])",
+              "vi": "Ca 1"
+            },
+            "goi": "trappedRain([0,30,0,20,10,0,10,30,20,10,20,10])",
+            "mongDoi": 120
+          },
+          {
+            "moTa": {
+              "en": "Case 2: trappedRain([40,20,0,30,20,50])",
+              "vi": "Ca 2"
+            },
+            "goi": "trappedRain([40,20,0,30,20,50])",
+            "mongDoi": 90
+          },
+          {
+            "moTa": {
+              "en": "No sections",
+              "vi": "Không có ô nào"
+            },
+            "goi": "trappedRain([])",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "trappedRain([5])",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Only rising: nothing stays",
+              "vi": "Chỉ đi lên: không đọng gì"
+            },
+            "goi": "trappedRain([1,2,3,4,5])",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "trappedRain([5,0,5])",
+            "mongDoi": 5,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The lower wall decides",
+              "vi": "Vách thấp hơn quyết định"
+            },
+            "goi": "trappedRain([3,0,0,0,1])",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "trappedRain([2,0,2,0,2,0,2])",
+            "mongDoi": 6,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "trappedRain([10000,0,0,0,10000])",
+            "mongDoi": 30000,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 sections (scanning both sides per section times out)",
+              "vi": "Hiệu năng: 200 000 ô (quét hai phía cho mỗi ô thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = R(10001); a[0] = 10000; a[n - 1] = 10000; var b = new Array(n); for (var j = 0; j < n; j++) b[j] = R(100); return [trappedRain(a), trappedRain(b)];\n})()",
+            "mongDoi": [
+              999717017,
+              9908684
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using only the nearest taller wall on each side instead of the tallest one.|||Chỉ dùng vách cao hơn gần nhất mỗi bên thay vì vách cao nhất."
+        },
+        {
+          "loi": "Moving the pointer on the TALLER side: its water depends on the unknown max on the other side.|||Di chuyển con trỏ ở phía CAO hơn: nước ở đó phụ thuộc max chưa biết của phía bên kia."
+        },
+        {
+          "loi": "Scanning left and right for every section: O(n²) = 4·10¹⁰ ⇒ times out.|||Quét trái và phải cho từng ô: O(n²) = 4·10¹⁰ ⇒ hết giờ."
+        },
+        {
+          "loi": "Counting water over the two edge sections: nothing holds it there.|||Tính nước trên hai ô ở mép: không có gì giữ nước ở đó."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "prefix maximum",
+          "vi": "max tiền tố"
+        },
+        {
+          "en": "bottleneck",
+          "vi": "nút cổ chai (vách thấp hơn quyết định)"
+        },
+        {
+          "en": "invariant",
+          "vi": "bất biến"
+        }
+      ]
     }
   ]
 }

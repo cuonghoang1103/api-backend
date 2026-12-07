@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 07/12/2026 — Code Lab /code-lab/phong-van — hàng đề #1 biến mất, tiêu đề bảng che lên nó (lỗi lúc dựng, chưa lên web)
+- **Triệu chứng:** ảnh chụp bản nháp: bảng đề bắt đầu từ #2, có một dải trống phía trên tiêu đề cột; ảnh "sáng" và "tối" khi đăng nhập ra giống nhau (đều tối).
+- **Nguyên nhân:** `frontend/src/app/code-lab/phong-van/phong-van.css` (bản nháp) đặt `thead th { position: sticky; top: 64px }` trong khi bảng nằm trong khung `overflow-x: auto` ⇒ sticky bám vào KHUNG đó (không phải trang) và tụt 64px đè lên hàng 1. Ảnh: `ThemeContext.tsx` đồng bộ theme từ `/users/me/preferences` sau đăng nhập ⇒ đè `localStorage.theme` mà script chụp đặt.
+- **Cách sửa:** bỏ sticky ở tiêu đề bảng (giữ `overflow-x` để bảng cuộn ngang trên di động); script chụp chặn `GET /users/me/preferences` trả đúng theme cần chụp. Cùng commit với trang.
+- **Ảnh hưởng:** không — phát hiện trên server dev local trước khi commit.
+- **Bài học:** `position: sticky` bám vào tổ tiên cuộn GẦN NHẤT — bọc bảng trong `overflow:auto` là mất sticky theo trang; muốn cả hai thì sticky phải nằm ngoài khung cuộn. Chụp ảnh nghiệm thu theme khi đã đăng nhập phải khoá cả nguồn theme từ máy chủ.
+
 ### 01/12/2026 — IELTS Tập 1 — người học từ số 0 không theo được: bài tập Ngày 1–3 đòi ngữ pháp chưa dạy
 - **Triệu chứng:** soát lộ trình tiếng Anh cho người học "gần như bằng 0": Tập 1 Ngày 1 vào thẳng câu S-V-O/C/A + Writing Task 2, không có bài số đếm, không dạy to be/phiên âm trước khi dùng; bài tập Ngày 1–3 bắt dịch/chọn câu ở quá khứ đơn ("Họ gọi cho tôi tối qua", "posted up", "checked in" — dạy ở Ngày 9), so sánh hơn (Ngày 7), câu hỏi quá khứ, will. Cụm "post up" không tự nhiên.
 - **Nguyên nhân:** `ielts/data.ts:550,864,866` + `ielts/ngay/ngay3.ts:161,206,246,411,601,1034` — câu mẫu/bài tập viết theo sách mà không đối chiếu "đã dạy tới đâu"; khoá không có chặng nền nào trước Tập 1 (Giao tiếp 30 ngày cũng bắt đầu ở A2).
